@@ -4,6 +4,9 @@ extends SceneTree
 
 ## name: [x, z, height above ground, yaw, pitch, hour]
 const VIEWS := {
+	"inicio": [-34.0, 158.0, 1.7, -57.0, -3.0, 17.8],
+	"inicio_dia": [-34.0, 158.0, 1.7, -57.0, -3.0, 13.0],
+	"calle": [-20.0, 143.0, 1.7, 0.0, -3.0, 9.5],
 	"puerta_norte": [-20.0, 112.0, 1.7, -5.6, 1.0, 18.0],
 	"plaza": [-9.0, 172.0, 3.5, 22.0, -6.0, 17.5],
 	"plaza_noche": [-30.0, 133.0, 2.5, 200.0, -4.0, 21.5],

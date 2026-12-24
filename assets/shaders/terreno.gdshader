@@ -14,6 +14,7 @@ uniform int capa_acantilado = 5;
 uniform vec2 terreno_origen = vec2(-128.0);
 uniform vec2 terreno_tam = vec2(256.0);
 uniform float metros_por_textura = 3.0;
+uniform float contraste_suelo : hint_range(0.0, 1.0) = 0.62;
 
 varying vec3 w_pos;
 varying vec3 w_nor;
@@ -63,7 +64,9 @@ void fragment() {
 		hs[k] = -10.0;
 		if (wt[k] > 0.01) {
 			vec3 t = vec3(uv, float(capas[id[k]]));
-			als[k] = textureGrad(terreno_albedo, t, dx, dy).rgb;
+			// Pull each layer towards its own mean: painted masses instead of speckle.
+			vec3 mean = textureLod(terreno_albedo, t, 7.0).rgb;
+			als[k] = mix(mean, textureGrad(terreno_albedo, t, dx, dy).rgb, id[k] == 6 ? 0.85 : contraste_suelo);
 			orms[k] = textureGrad(terreno_orm, t, dx, dy).rgb;
 			nrms[k] = textureGrad(terreno_normal, t, dx, dy).rg * 2.0 - 1.0;
 			hs[k] = wt[k] * 1.6 + orms[k].b * 0.7;

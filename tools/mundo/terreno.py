@@ -187,26 +187,42 @@ ash = np.maximum(ash, disc(-95, -35, 16, 14, n2 * 8))
 w[4] = ash * 1.4
 w[7] = smooth(0.55, 0.9, humid + n2 * 0.25) * (0.35 + forest) * 0.9
 w[3] = (1 - smooth(0.8, 3.8, wd + n2 * 2.0)) * 2.2 + smooth(0.45, 0.8, n1 + humid * 0.5 - 0.3) * (1 - smooth(0.5, 4, road_d)) * 0.8
-w[6] = smooth(27, 36, slope + n2 * 6) * 0.9 + (under & (rd < 8)) * 2.0
+# slot 6 is cobble (village and crypt forecourt); slopes and river bed use rock and mud
+w[3] += (under & (rd < 8)) * 2.0
 w[5] = smooth(34, 44, slope + n2 * 5) * 3.0
 road = 1 - smooth(-0.5, 0.7, road_d + n2 * 0.9)
 w[2] = road * 2.6
-w[6] += (1 - smooth(0.2, 1.8, np.abs(road_d - 0.4) + n1)) * 0.35
-# village plaza and crypt forecourt: trodden dirt and gravel
-plaza = disc(-20, 150, 19, 8, n2 * 6 + n1 * 5)
+w[1] += (1 - smooth(0.2, 1.8, np.abs(road_d - 0.6) + n1)) * 0.5  # grassy verges
+# village: cobbled heart and street, worn paths, tufted edges
+def lines(spec):
+    out = np.full((N, N), 1e9, np.float32)
+    for half, pts in spec:
+        out = np.minimum(out, along(catmull(pts, 0.5))[0] - half)
+    return out
+
+
+n3 = fbm(4, 75, 3)
 yard = disc(-20, 150, 40, 10, n1 * 14)
-w[2] = np.maximum(w[2], plaza * 2.2)
-w[6] = np.maximum(w[6], plaza * (0.6 + n2) * 1.6 + disc(10, -190, 17, 8, n2 * 4) * 2.0)
-w[1] += yard * 0.3
+cx, cz, cr = getattr(L, "COBBLE_DISC", (0, 0, 0))
+street = 1 - smooth(-0.5, 0.6, lines(getattr(L, "COBBLE_STREETS", [])) + n3 * 0.9) if cr else np.zeros((N, N), np.float32)
+cobble = np.maximum(street, disc(cx, cz, cr, 2.5, n2 * 4 + n3 * 1.5)) if cr else street
+path = 1 - smooth(-0.4, 0.9, lines(getattr(L, "PATHS", [])) + n2 * 0.7 + n3 * 0.5)
 w[0] *= 1 - yard * 0.9
+w[1] += yard * 0.45
+w[2] *= 1 - yard * 0.55 * (1 - path)
+w[2] = np.maximum(w[2], path * 2.4)
+w[2] += yard * smooth(0.05, 0.5, fbm(9, 76, 3)) * 0.7  # trodden patches
+w *= 1 - cobble * 0.93
+w[6] = np.maximum(cobble * 3.0, disc(10, -190, 15, 7, n2 * 4) * 2.2)
 w = np.clip(w, 0, None)
 w /= np.maximum(w.sum(0), 1e-4)
 
 # vegetation shade / AO baked into vertex colour
 ao = np.clip(1.0 - ndimage.gaussian_filter(forest, 4) * 0.42 - smooth(0.0, 2.5, curv) * 0.3, 0.3, 1)
 grass = np.clip(w[1] * 1.5 + w[0] * 0.28 + w[7] * 0.45, 0, 1) * smooth(0.15, 1.6, road_d) * (1 - smooth(30, 38, slope)) * smooth(0.4, 1.5, wd)
-grass *= (1 - plaza * 0.95) * (1 - disc(10, -188, 14, 6))
+grass = np.maximum(grass, yard * 0.62)
 grass *= smooth(-0.55, 0.15, fbm(13, 74, 3)) * 0.75 + 0.25
+grass = np.clip(grass * 1.15, 0, 1) * (1 - cobble) * (1 - path * 0.95) * (1 - disc(10, -188, 14, 6))
 grass[under] = 0
 
 surface = np.zeros((N, N), np.uint8)  # 0 tierra 1 piedra 2 madera 3 nieve 4 agua
@@ -343,6 +359,16 @@ u8(ao).tofile(os.path.join(OUT, "ao.bin"))
 u8(grass).tofile(os.path.join(OUT, "pasto.bin"))
 surface.tofile(os.path.join(OUT, "superficie.bin"))
 u8(tint).tofile(os.path.join(OUT, "tinte.bin"))
+# painted borders: ferns and flowers hugging paths, verges and the cobbles
+x, z = candidates(1.5)
+edge = np.minimum(np.minimum(road_d, lines(getattr(L, "PATHS", []))), lines(getattr(L, "COBBLE_STREETS", [])))
+e = sample(edge, x, z)
+m = (e > 0.35) & (e < 1.8) & (sample(cobble, x, z) < 0.1) & (sample(wd, x, z) > 1.0) & (sample(slope, x, z) < 25)
+m &= rng.random(x.size) < smooth(-0.05, 0.45, sample(fbm(7, 99, 2), x, z)) * 0.5
+x, z = x[m], z[m]
+kind = rng.integers(0, 4, x.size)
+for k, (name, lo, hi) in enumerate((("flor_a", 0.6, 1.0), ("flor_b", 0.6, 1.0), ("helecho", 0.35, 0.65), ("helecho", 0.5, 0.8))):
+    put(name, x[kind == k], z[kind == k], lo, hi, 0.03)
 json.dump(dispersion, open(os.path.join(OUT, "dispersion.json"), "w"))
 json.dump(senderos, open(os.path.join(OUT, "senderos.json"), "w"))
 json.dump({"river": [[round(float(a), 2), round(float(b), 2), round(float(c), 2)] for a, b, c in river[::4]],
