@@ -8,42 +8,42 @@
 [ext_resource type="Script" path="res://src/world/build/note.gd" id="6_hgh2i"]
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="7_efiic"]
 
-[node name="ErmitaHundida" type="Node3D" unique_id=701520756]
+[node name="ErmitaHundida" type="Node3D" unique_id=1675854365]
 
 [node name="muro_arco_ciego" parent="." unique_id=524412250 instance=ExtResource("1_4r3lj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.042413235, -6.5)
 
-[node name="muro_arco_ciego2" parent="." unique_id=71065584 instance=ExtResource("1_4r3lj")]
+[node name="muro_arco_ciego2" parent="." unique_id=234229819 instance=ExtResource("1_4r3lj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09931803, -6.5)
 
-[node name="muro_arco_ciego3" parent="." unique_id=192741141 instance=ExtResource("1_4r3lj")]
+[node name="muro_arco_ciego3" parent="." unique_id=1274564283 instance=ExtResource("1_4r3lj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.07686424, -6.5)
 
-[node name="muro_arco_ciego4" parent="." unique_id=2052891713 instance=ExtResource("1_4r3lj")]
+[node name="muro_arco_ciego4" parent="." unique_id=668374523 instance=ExtResource("1_4r3lj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4, 0.026731014, 6.5)
 
-[node name="muro_arco_ciego5" parent="." unique_id=736435505 instance=ExtResource("1_4r3lj")]
+[node name="muro_arco_ciego5" parent="." unique_id=1468561614 instance=ExtResource("1_4r3lj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 0.20585632, 6.5)
 
 [node name="muro_danado" parent="." unique_id=431654521 instance=ExtResource("2_yboy7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0.10989237, -3)
 
-[node name="muro_danado2" parent="." unique_id=1373670248 instance=ExtResource("2_yboy7")]
+[node name="muro_danado2" parent="." unique_id=996359681 instance=ExtResource("2_yboy7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0.27928972, 3)
 
 [node name="pilar_roto" parent="." unique_id=68390069 instance=ExtResource("3_opq0o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.42828846, -4)
 
-[node name="pilar_roto2" parent="." unique_id=1572130405 instance=ExtResource("3_opq0o")]
+[node name="pilar_roto2" parent="." unique_id=1447708101 instance=ExtResource("3_opq0o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.02090025, 4)
 
-[node name="pilar_roto3" parent="." unique_id=1178516139 instance=ExtResource("3_opq0o")]
+[node name="pilar_roto3" parent="." unique_id=68190894 instance=ExtResource("3_opq0o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.18252134, -3)
 
-[node name="pilar_roto4" parent="." unique_id=501204453 instance=ExtResource("3_opq0o")]
+[node name="pilar_roto4" parent="." unique_id=739604719 instance=ExtResource("3_opq0o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.30614662, 3)
 
-[node name="GlifosErmita" type="Node3D" parent="." unique_id=2140869737]
+[node name="GlifosErmita" type="Node3D" parent="." unique_id=1905618093]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.5, 0.07364988, 0)
 script = ExtResource("4_vdsbn")
 uid = &"valle/ermita_glifos"
@@ -51,7 +51,7 @@ order = Array[int]([1, 2, 0])
 symbols = Array[String](["≈", "Ψ", "◉"])
 reveals = Array[NodePath]([NodePath("../secreto_ermita")])
 
-[node name="secreto_ermita" type="Area3D" parent="." unique_id=551927729]
+[node name="secreto_ermita" type="Area3D" parent="." unique_id=2052723061]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0.59504795, -4.800003)
 script = ExtResource("5_bj8ne")
 tier = "raro"
@@ -59,13 +59,13 @@ level = 7
 hidden = true
 uid = &"valle/secreto_ermita"
 
-[node name="pista_ermita" type="Area3D" parent="." unique_id=1643236022]
-transform = Transform3D(0.13415058, 0, 0.99096096, 0, 1, 0, -0.99096096, 0, 0.13415058, -13, 1.8960252, -2)
+[node name="pista_ermita" type="Area3D" parent="." unique_id=283600023]
+transform = Transform3D(0.7076739, 0, -0.7065392, 0, 1, 0, 0.7065392, 0, 0.7076739, -13, 1.8960252, -2)
 script = ExtResource("6_hgh2i")
 dialogue_id = &"pista_ermita"
 uid = &"valle/pista_ermita"
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=258190550 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1064717424 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.1205435, 0)
 light_color = Color(0.45, 0.8, 1, 1)
 light_energy = 2.0
@@ -74,7 +74,7 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="Spawner_ermita" type="Node3D" parent="." unique_id=1522559277]
+[node name="Spawner_ermita" type="Node3D" parent="." unique_id=1794799881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2.412281, -10)
 script = ExtResource("7_efiic")
 spawner_id = &"valle/ermita"

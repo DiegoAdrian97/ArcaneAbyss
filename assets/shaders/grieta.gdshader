@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, cull_disabled, depth_draw_never, blend_premul_alpha, shadows_disabled;
+render_mode unshaded, cull_disabled, depth_draw_never, blend_premul_alpha, shadows_disabled, fog_disabled;
 // Fracture vein on a flat 3 x 1.4 m quad: broken lips, a dark crevice with a hot seam deep inside, glow spill.
 #include "res://assets/shaders/comun.gdshaderinc"
 
@@ -43,7 +43,7 @@ void fragment() {
 	float seam = exp(-seam_d * seam_d / max(width * width * 0.12, 0.00001)) * taper;
 	float pulse = 0.85 + 0.15 * sin(TIME * 1.7 + x * 4.0 + semilla * 6.0);
 	float lip = exp(-abs(d - width) * 90.0) * taper;
-	float spill = (exp(-d * 9.0) * 0.32 + exp(-d * 3.2) * 0.07) * taper * smoothstep(0.7, 0.45, abs(o_pos.z));
+	float spill = (exp(-d * 9.0) * 0.32 + exp(-d * 3.2) * 0.07) * taper * (1.0 - smoothstep(0.45, 0.7, abs(o_pos.z)));
 	vec3 inside = color * 0.05 + color * seam * 3.6 + vec3(1.0, 0.75, 0.95) * seam * seam * 2.0;
 	ALBEDO = mix(color * (spill + lip * 0.9), inside, crevice) * pulse;
 	ALPHA = crevice * 0.96;

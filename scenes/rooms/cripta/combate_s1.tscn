@@ -1,361 +1,373 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/dungeon/room_template.gd" id="1_syanr"]
-[ext_resource type="Script" path="res://src/dungeon/door_socket.gd" id="2_40luw"]
-[ext_resource type="Script" path="res://src/dungeon/kit_piece.gd" id="3_corqo"]
-[ext_resource type="Script" path="res://src/gfx/dynamic_light.gd" id="4_tlfj3"]
+[ext_resource type="Script" path="res://src/dungeon/room_template.gd" id="1_40luw"]
+[ext_resource type="Script" path="res://src/dungeon/door_socket.gd" id="2_corqo"]
+[ext_resource type="Script" path="res://src/dungeon/kit_piece.gd" id="3_tlfj3"]
+[ext_resource type="Script" path="res://src/gfx/dynamic_light.gd" id="4_hl6ew"]
+[ext_resource type="Script" path="res://src/gfx/flame_fx.gd" id="5_goxen"]
 
-[node name="combate_s1" type="Node3D" unique_id=435023520]
-script = ExtResource("1_syanr")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lvesb"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.75, 0.8, 1, 0.35)
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_s8pdi"]
+material = SubResource("StandardMaterial3D_lvesb")
+size = Vector2(0.018, 0.018)
+
+[node name="combate_s1" type="Node3D" unique_id=2017010695]
+script = ExtResource("1_40luw")
 template_id = &"combate_s1"
 size = Vector2i(3, 3)
 
-[node name="boca_0" type="Marker3D" parent="." unique_id=2126144801]
+[node name="boca_0" type="Marker3D" parent="." unique_id=1326071952]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 12)
-script = ExtResource("2_40luw")
+script = ExtResource("2_corqo")
 cell = Vector2i(1, 2)
 dir = 2
 
-[node name="boca_1" type="Marker3D" parent="." unique_id=530876023]
+[node name="boca_1" type="Marker3D" parent="." unique_id=1117359194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
-script = ExtResource("2_40luw")
+script = ExtResource("2_corqo")
 index = 1
 cell = Vector2i(1, 0)
 
-[node name="boca_2" type="Marker3D" parent="." unique_id=926926533]
+[node name="boca_2" type="Marker3D" parent="." unique_id=839926225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 2)
-script = ExtResource("2_40luw")
+script = ExtResource("2_corqo")
 index = 2
 cell = Vector2i(2, 0)
 dir = 1
 
-[node name="boca_3" type="Marker3D" parent="." unique_id=1107687099]
+[node name="boca_3" type="Marker3D" parent="." unique_id=730521378]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
-script = ExtResource("2_40luw")
+script = ExtResource("2_corqo")
 index = 3
 cell = Vector2i(0, 1)
 dir = 3
 
-[node name="piso_b" type="Node3D" parent="." unique_id=181034952]
+[node name="piso_b" type="Node3D" parent="." unique_id=824063265]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 2, 0, 2)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"piso_b"
 
-[node name="piso_b2" type="Node3D" parent="." unique_id=1692470109]
+[node name="piso_b2" type="Node3D" parent="." unique_id=1776680435]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 2, 0, 6)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"piso_b"
 
-[node name="piso_a" type="Node3D" parent="." unique_id=1837514217]
+[node name="piso_a" type="Node3D" parent="." unique_id=1272150710]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 2, 0, 10)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"piso_a"
 
-[node name="piso_a2" type="Node3D" parent="." unique_id=1906609162]
+[node name="piso_a2" type="Node3D" parent="." unique_id=633301861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"piso_a"
 
-[node name="piso_a3" type="Node3D" parent="." unique_id=524245768]
+[node name="piso_a3" type="Node3D" parent="." unique_id=1655131502]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, 6)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"piso_a"
 
-[node name="piso_b3" type="Node3D" parent="." unique_id=1549529505]
+[node name="piso_b3" type="Node3D" parent="." unique_id=350711279]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 10)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"piso_b"
 
-[node name="piso_a4" type="Node3D" parent="." unique_id=722950603]
+[node name="piso_a4" type="Node3D" parent="." unique_id=1316076003]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10, 0, 2)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"piso_a"
 
-[node name="piso_a5" type="Node3D" parent="." unique_id=1046225764]
+[node name="piso_a5" type="Node3D" parent="." unique_id=2101705751]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 0, 6)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"piso_a"
 
-[node name="piso_roto" type="Node3D" parent="." unique_id=1449582564]
+[node name="piso_roto" type="Node3D" parent="." unique_id=290878439]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 10, 0, 10)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"piso_roto"
 
-[node name="muro" type="Node3D" parent="." unique_id=1242476291]
+[node name="muro" type="Node3D" parent="." unique_id=12900476]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, 0.29999995)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"muro"
 
-[node name="muro2" type="Node3D" parent="." unique_id=202857762]
+[node name="muro2" type="Node3D" parent="." unique_id=1346165313]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.29999995, 0, 2)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"muro"
 
-[node name="muro3" type="Node3D" parent="." unique_id=1647519227]
+[node name="muro3" type="Node3D" parent="." unique_id=1395339625]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.29999995, 0, 6)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"muro"
 socket = 3
 closed = true
 
-[node name="muro_puerta" type="Node3D" parent="." unique_id=342213634]
+[node name="muro_puerta" type="Node3D" parent="." unique_id=1628473567]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.29999995, 0, 6)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"muro_puerta"
 socket = 3
 
-[node name="muro_danado" type="Node3D" parent="." unique_id=1741025558]
+[node name="muro_danado" type="Node3D" parent="." unique_id=1783834693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 11.7)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"muro_danado"
 
-[node name="muro4" type="Node3D" parent="." unique_id=355039208]
+[node name="muro4" type="Node3D" parent="." unique_id=133026142]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.29999995, 0, 10)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"muro"
 
-[node name="muro5" type="Node3D" parent="." unique_id=1415891109]
+[node name="muro5" type="Node3D" parent="." unique_id=584802766]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, 0.29999995)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"muro"
 socket = 1
 closed = true
 
-[node name="muro_puerta2" type="Node3D" parent="." unique_id=1513877753]
+[node name="muro_puerta2" type="Node3D" parent="." unique_id=360939745]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, 0.29999995)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"muro_puerta"
 socket = 1
 
-[node name="muro6" type="Node3D" parent="." unique_id=290655808]
+[node name="muro6" type="Node3D" parent="." unique_id=1241918492]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 11.7)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"muro"
 socket = 0
 closed = true
 
-[node name="muro_puerta3" type="Node3D" parent="." unique_id=2138718050]
+[node name="muro_puerta3" type="Node3D" parent="." unique_id=198878088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 11.7)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"muro_puerta"
 socket = 0
 
-[node name="muro_arco_ciego" type="Node3D" parent="." unique_id=1111550682]
+[node name="muro_arco_ciego" type="Node3D" parent="." unique_id=1760231642]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10, 0, 0.29999995)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"muro_arco_ciego"
 
-[node name="muro7" type="Node3D" parent="." unique_id=1230852611]
+[node name="muro7" type="Node3D" parent="." unique_id=2021408943]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.7, 0, 2)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"muro"
 socket = 2
 closed = true
 
-[node name="muro_puerta4" type="Node3D" parent="." unique_id=1405530652]
+[node name="muro_puerta4" type="Node3D" parent="." unique_id=281720256]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.7, 0, 2)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"muro_puerta"
 socket = 2
 
-[node name="muro_arco_ciego2" type="Node3D" parent="." unique_id=1022194064]
+[node name="muro_arco_ciego2" type="Node3D" parent="." unique_id=394898780]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.7, 0, 6)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"muro_arco_ciego"
 
-[node name="muro_arco_ciego3" type="Node3D" parent="." unique_id=375232500]
+[node name="muro_arco_ciego3" type="Node3D" parent="." unique_id=615137768]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.7, 0, 10)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"muro_arco_ciego"
 
-[node name="muro_danado2" type="Node3D" parent="." unique_id=749245642]
+[node name="muro_danado2" type="Node3D" parent="." unique_id=146316409]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 11.7)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"muro_danado"
 
-[node name="esquina" type="Node3D" parent="." unique_id=618772663]
+[node name="esquina" type="Node3D" parent="." unique_id=711989049]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 0.45)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"esquina"
 
-[node name="esquina2" type="Node3D" parent="." unique_id=60247236]
+[node name="esquina2" type="Node3D" parent="." unique_id=1350881508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 11.55)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"esquina"
 
-[node name="esquina3" type="Node3D" parent="." unique_id=552408039]
+[node name="esquina3" type="Node3D" parent="." unique_id=1315856854]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.55, 0, 0.45)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"esquina"
 
-[node name="esquina4" type="Node3D" parent="." unique_id=639936808]
+[node name="esquina4" type="Node3D" parent="." unique_id=1195208224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.55, 0, 11.55)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"esquina"
 
-[node name="techo_boveda" type="Node3D" parent="." unique_id=1468626945]
+[node name="techo_boveda" type="Node3D" parent="." unique_id=1289580488]
 transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 3, 6, 0, 6)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"techo_boveda"
 
-[node name="piso_a6" type="Node3D" parent="." unique_id=2035221779]
+[node name="piso_a6" type="Node3D" parent="." unique_id=36779370]
 transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 0.9, 6, 0.3, 6)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"piso_a"
 
-[node name="tarima" type="Node3D" parent="." unique_id=1158905456]
+[node name="tarima" type="Node3D" parent="." unique_id=1786210648]
 transform = Transform3D(1.38, 0, 0, 0, 0.28, 0, 0, 0, 0.4, 5.3, 0, 4.4)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"tarima"
 
-[node name="tarima2" type="Node3D" parent="." unique_id=1999707201]
+[node name="tarima2" type="Node3D" parent="." unique_id=1326460008]
 transform = Transform3D(1.38, 0, 0, 0, 0.28, 0, 0, 0, 0.4, 5.3, 0, 7.6)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"tarima"
 
-[node name="tarima3" type="Node3D" parent="." unique_id=68577143]
+[node name="tarima3" type="Node3D" parent="." unique_id=854845310]
 transform = Transform3D(1.38, 0, 0, 0, 0.28, 0, 0, 0, 0.4, 6.7, 0, 4.4)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"tarima"
 
-[node name="tarima4" type="Node3D" parent="." unique_id=1561301137]
+[node name="tarima4" type="Node3D" parent="." unique_id=1483550033]
 transform = Transform3D(1.38, 0, 0, 0, 0.28, 0, 0, 0, 0.4, 6.7, 0, 7.6)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"tarima"
 
-[node name="tarima5" type="Node3D" parent="." unique_id=33753726]
+[node name="tarima5" type="Node3D" parent="." unique_id=32460781]
 transform = Transform3D(0.4, 0, 0, 0, 0.28, 0, 0, 0, 1.78, 4.8, 0, 5.1)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"tarima"
 
-[node name="tarima6" type="Node3D" parent="." unique_id=1900388911]
+[node name="tarima6" type="Node3D" parent="." unique_id=47889286]
 transform = Transform3D(0.4, 0, 0, 0, 0.28, 0, 0, 0, 1.78, 7.2, 0, 5.1)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"tarima"
 
-[node name="tarima7" type="Node3D" parent="." unique_id=2106051428]
+[node name="tarima7" type="Node3D" parent="." unique_id=1331029577]
 transform = Transform3D(0.4, 0, 0, 0, 0.28, 0, 0, 0, 1.78, 4.8, 0, 6.9)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"tarima"
 
-[node name="tarima8" type="Node3D" parent="." unique_id=549469272]
+[node name="tarima8" type="Node3D" parent="." unique_id=1753503269]
 transform = Transform3D(0.4, 0, 0, 0, 0.28, 0, 0, 0, 1.78, 7.2, 0, 6.9)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"tarima"
 
-[node name="gradas" type="Node3D" parent="." unique_id=920993309]
+[node name="gradas" type="Node3D" parent="." unique_id=815238822]
 transform = Transform3D(2.8, 0, 0, 0, 0.3, 0, 0, 0, 0.5, 6, 0, 8.05)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"gradas"
 
-[node name="sarcofago" type="Node3D" parent="." unique_id=1304104159]
+[node name="sarcofago" type="Node3D" parent="." unique_id=412457547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.3, 6)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"sarcofago"
 
-[node name="sarcofago_tapa" type="Node3D" parent="." unique_id=1747903565]
+[node name="sarcofago_tapa" type="Node3D" parent="." unique_id=157008118]
 transform = Transform3D(0.98768836, 0, 0.15643448, 0, 1, 0, -0.15643448, 0, 0.98768836, 6.45, 1.2, 6.2)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"sarcofago_tapa"
 
-[node name="pilar_roto" type="Node3D" parent="." unique_id=2072655041]
+[node name="pilar_roto" type="Node3D" parent="." unique_id=1632246212]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 3, 0, 3.4)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"pilar_roto"
 
-[node name="pilar_roto2" type="Node3D" parent="." unique_id=1730232364]
+[node name="pilar_roto2" type="Node3D" parent="." unique_id=686495048]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 9.2, 0, 8.8)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"pilar_roto"
 
-[node name="velas" type="Node3D" parent="." unique_id=1620571155]
+[node name="velas" type="Node3D" parent="." unique_id=1163226452]
 transform = Transform3D(-0.7780322, 0, -0.6282244, 0, 1, 0, 0.6282244, 0, -0.7780322, 4.9, 0.3, 4.6)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"velas"
 
-[node name="luz" type="OmniLight3D" parent="." unique_id=1293731408]
+[node name="luz" type="OmniLight3D" parent="." unique_id=249088625]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0.9, 4.6)
 light_color = Color(1, 0.54, 0.22, 1)
 light_energy = 0.8
 omni_range = 4.0
 omni_attenuation = 1.2
-script = ExtResource("4_tlfj3")
+script = ExtResource("4_hl6ew")
 parpadeo = 0.1
 puede_sombra = false
 
-[node name="velas2" type="Node3D" parent="." unique_id=1436675507]
+[node name="velas2" type="Node3D" parent="." unique_id=2048351538]
 transform = Transform3D(0.5331143, 0, -0.8460432, 0, 1, 0, 0.8460432, 0, 0.5331143, 7.1, 0.3, 7.4)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"velas"
 
-[node name="antorcha" type="Node3D" parent="." unique_id=586380628]
+[node name="antorcha" type="Node3D" parent="." unique_id=1138555982]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.64, 2.5, 2)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"antorcha"
 
-[node name="fuego" type="Node3D" parent="." unique_id=746827546]
+[node name="llama" type="Node3D" parent="." unique_id=1954565047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 2.92, 2)
-script = ExtResource("3_corqo")
-piece = &"fuego"
+script = ExtResource("5_goxen")
+size = 0.55
 
-[node name="luz2" type="OmniLight3D" parent="." unique_id=906024430]
+[node name="luz2" type="OmniLight3D" parent="." unique_id=22343968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.21, 2.9450002, 2)
 light_color = Color(1, 0.54, 0.22, 1)
 light_energy = 2.6
 omni_range = 9.5
 omni_attenuation = 1.2
-script = ExtResource("4_tlfj3")
+script = ExtResource("4_hl6ew")
 parpadeo = 0.16
 
-[node name="antorcha2" type="Node3D" parent="." unique_id=305052392]
+[node name="antorcha2" type="Node3D" parent="." unique_id=1897408939]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.36, 2.5, 10)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"antorcha"
 
-[node name="fuego2" type="Node3D" parent="." unique_id=630256650]
+[node name="llama2" type="Node3D" parent="." unique_id=1598272780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.04, 2.92, 10)
-script = ExtResource("3_corqo")
-piece = &"fuego"
+script = ExtResource("5_goxen")
+size = 0.55
 
-[node name="luz3" type="OmniLight3D" parent="." unique_id=21408720]
+[node name="luz3" type="OmniLight3D" parent="." unique_id=2030438884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.79, 2.9450002, 10)
 light_color = Color(1, 0.54, 0.22, 1)
 light_energy = 2.6
 omni_range = 9.5
 omni_attenuation = 1.2
-script = ExtResource("4_tlfj3")
+script = ExtResource("4_hl6ew")
 parpadeo = 0.16
 
-[node name="veta" type="Node3D" parent="." unique_id=1099219645]
+[node name="veta" type="Node3D" parent="." unique_id=849355665]
 transform = Transform3D(-0.39999995, 0, -1.3201865, 0, 1, 0, 1.1333333, 0, -0.4659481, 7.7999997, 0.015, 2.7)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"grieta"
 
-[node name="luz4" type="OmniLight3D" parent="." unique_id=574378323]
+[node name="luz4" type="OmniLight3D" parent="." unique_id=948502425]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7999997, 0.365, 2.7)
 light_color = Color(1, 0.18, 0.7, 1)
 light_energy = 0.9
 omni_range = 4.5
 omni_attenuation = 1.2
-script = ExtResource("4_tlfj3")
+script = ExtResource("4_hl6ew")
 parpadeo = 0.0
 puede_sombra = false
 
-[node name="grieta" type="Node3D" parent="." unique_id=353688455]
+[node name="grieta" type="Node3D" parent="." unique_id=1727171585]
 transform = Transform3D(-0.34202015, -1.2849804e-07, -0.9396926, 0.9396926, -1.4950176e-08, -0.34202015, 2.9900352e-08, -1, 1.2586193e-07, 9.4, 2.2, 0.67999995)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"grieta"
 
-[node name="luz5" type="OmniLight3D" parent="." unique_id=430439982]
+[node name="luz5" type="OmniLight3D" parent="." unique_id=1032247198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 2.2, 1.1299999)
 light_color = Color(1, 0.18, 0.7, 1)
 light_energy = 1.1
 omni_attenuation = 1.2
-script = ExtResource("4_tlfj3")
+script = ExtResource("4_hl6ew")
 parpadeo = 0.0
 puede_sombra = false
 
-[node name="haz" type="SpotLight3D" parent="." unique_id=36847771]
+[node name="haz" type="SpotLight3D" parent="." unique_id=2056754291]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6, 4.4, 6)
 light_color = Color(0.45, 0.6, 1, 1)
 light_energy = 2.6
@@ -365,57 +377,75 @@ spot_range = 6.4
 spot_angle = 22.0
 spot_angle_attenuation = 1.4
 
-[node name="escombros" type="Node3D" parent="." unique_id=190973642]
+[node name="polvo" type="CPUParticles3D" parent="." unique_id=929559050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.98, 6)
+cast_shadow = 0
+visibility_range_end = 40.0
+amount = 40
+lifetime = 9.0
+preprocess = 9.0
+mesh = SubResource("QuadMesh_s8pdi")
+emission_shape = 3
+emission_box_extents = Vector3(1.0666293, 1.98, 1.0666293)
+direction = Vector3(0, -1, 0)
+spread = 40.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.02
+initial_velocity_max = 0.09
+scale_amount_min = 0.4
+scale_amount_max = 1.3
+
+[node name="escombros" type="Node3D" parent="." unique_id=917848839]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 10.4, 0, 2)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"escombros"
 
-[node name="huesos" type="Node3D" parent="." unique_id=434932928]
+[node name="huesos" type="Node3D" parent="." unique_id=1881975837]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 9.4)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"huesos"
 
-[node name="telarana" type="Node3D" parent="." unique_id=1409876701]
+[node name="telarana" type="Node3D" parent="." unique_id=323887633]
 transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 11.35, 4, 11.35)
-script = ExtResource("3_corqo")
+script = ExtResource("3_tlfj3")
 piece = &"telarana"
 
-[node name="centro" type="Marker3D" parent="." unique_id=998327994]
+[node name="centro" type="Marker3D" parent="." unique_id=678683080]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 3)
 metadata/role = &"centro"
 
-[node name="melee" type="Marker3D" parent="." unique_id=1579054732]
+[node name="melee" type="Marker3D" parent="." unique_id=2060702039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 6.5)
 metadata/role = &"melee"
 
-[node name="melee2" type="Marker3D" parent="." unique_id=1874444991]
+[node name="melee2" type="Marker3D" parent="." unique_id=1083869486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 4)
 metadata/role = &"melee"
 
-[node name="melee3" type="Marker3D" parent="." unique_id=271188865]
+[node name="melee3" type="Marker3D" parent="." unique_id=1466710785]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2.6)
 metadata/role = &"melee"
 
-[node name="melee4" type="Marker3D" parent="." unique_id=2063400623]
+[node name="melee4" type="Marker3D" parent="." unique_id=47696956]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0, 6.6)
 metadata/role = &"melee"
 
-[node name="ranged" type="Marker3D" parent="." unique_id=40397070]
+[node name="ranged" type="Marker3D" parent="." unique_id=150820000]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
 metadata/role = &"ranged"
 
-[node name="ranged2" type="Marker3D" parent="." unique_id=1951612277]
+[node name="ranged2" type="Marker3D" parent="." unique_id=1682695175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 10)
 metadata/role = &"ranged"
 
-[node name="detritus" type="Marker3D" parent="." unique_id=1123170003]
+[node name="detritus" type="Marker3D" parent="." unique_id=1593502856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 6)
 metadata/role = &"detritus"
 
-[node name="detritus2" type="Marker3D" parent="." unique_id=193453858]
+[node name="detritus2" type="Marker3D" parent="." unique_id=1573756801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3, 0, 6.2)
 metadata/role = &"detritus"
 
-[node name="detritus3" type="Marker3D" parent="." unique_id=2006764162]
+[node name="detritus3" type="Marker3D" parent="." unique_id=22422520]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 10.5)
 metadata/role = &"detritus"

@@ -61,7 +61,7 @@ void sky() {
 		float y = max(d.y, 0.0);
 		float toward = dot(normalize(d.xz + 0.0001), normalize(sol_dir.xz + 0.0001)) * 0.5 + 0.5;
 		vec3 col = mix(mix(contraluz, horizonte, toward * toward), medio, smoothstep(0.02, 0.22, y));
-		col = mix(col, cenit, smoothstep(0.16, 0.62, y));
+		col = mix(col, cenit, smoothstep(0.1, 0.46, y));
 		col = mix(col, suelo, smoothstep(0.0, -0.18, d.y));
 		float sd = dot(d, sol_dir);
 		col += sol_color * (pow(max(sd, 0.0), 6.0) * 0.28 + pow(max(sd, 0.0), 90.0) * 0.6) * sol_visible;

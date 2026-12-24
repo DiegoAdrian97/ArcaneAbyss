@@ -34,6 +34,12 @@ func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var frames := int(args[0]) if args.size() > 0 else 8
 	var wanted := args.slice(1)
+	# calidad=<preset> measures a quality level.
+	if wanted.size() > 0 and wanted[0].begins_with("calidad="):
+		var quality := root.get_node(^"GfxQuality")
+		quality.set(&"dynamic", false)
+		quality.call(&"apply", wanted[0].get_slice("=", 1))
+		wanted = wanted.slice(1)
 	var region := (load("res://scenes/regions/valle.tscn") as PackedScene).instantiate() as Node3D
 	region.set(&"hora", 16.0)
 	var camera := Camera3D.new()
@@ -52,6 +58,7 @@ func _run() -> void:
 		var v: Array = VIEWS[view]
 		camera.position = Vector3(v[0], float(region.call(&"height_at", v[0], v[1])) + float(v[2]), v[1])
 		camera.rotation_degrees = Vector3(v[4], v[3], 0)
+		atmosphere.set(&"avanzar_hora", false)
 		atmosphere.set(&"hora", v[5])
 		(game.get(&"world") as Object).set(&"hour", v[5])
 		(root.get_node(^"EventBus") as Node).emit_signal(&"hour_changed", float(v[5]))

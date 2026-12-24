@@ -1,24 +1,25 @@
 [gd_scene format=4]
 
-[ext_resource type="PackedScene" path="res://assets/models/env/cripta/muro_puerta.glb" id="1_yvj3f"]
-[ext_resource type="PackedScene" path="res://assets/models/env/cripta/pilar.glb" id="2_tmlmf"]
-[ext_resource type="PackedScene" path="res://assets/models/env/cripta/muro_arco_ciego.glb" id="3_p2us5"]
-[ext_resource type="PackedScene" path="res://assets/models/env/cripta/estatua_guardian.glb" id="4_53imh"]
-[ext_resource type="PackedScene" path="res://assets/models/env/cripta/brasero.glb" id="5_lf78x"]
-[ext_resource type="Script" path="res://src/gfx/flame_fx.gd" id="6_yh8or"]
-[ext_resource type="Script" path="res://src/gfx/dynamic_light.gd" id="7_nnogg"]
-[ext_resource type="Shader" path="res://assets/shaders/vfx/swirl.gdshader" id="8_6uasi"]
-[ext_resource type="Texture2D" path="res://assets/textures/vfx/ruido_rgba.png" id="9_j6d6l"]
-[ext_resource type="Shader" path="res://assets/shaders/haz.gdshader" id="10_lok01"]
-[ext_resource type="Script" path="res://src/world/interact/portal.gd" id="11_b813b"]
-[ext_resource type="PackedScene" path="res://assets/models/env/cripta/velas.glb" id="12_fy610"]
-[ext_resource type="Script" path="res://src/world/interact/shrine.gd" id="13_h78yn"]
-[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="14_mjv8j"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ruinas/puerta_cripta.glb" id="1_tmlmf"]
+[ext_resource type="PackedScene" path="res://assets/models/env/cripta/pilar.glb" id="2_p2us5"]
+[ext_resource type="PackedScene" path="res://assets/models/env/cripta/muro_arco_ciego.glb" id="3_53imh"]
+[ext_resource type="PackedScene" path="res://assets/models/env/cripta/estatua_guardian.glb" id="4_lf78x"]
+[ext_resource type="PackedScene" path="res://assets/models/env/cripta/brasero.glb" id="5_yh8or"]
+[ext_resource type="Script" path="res://src/gfx/flame_fx.gd" id="6_nnogg"]
+[ext_resource type="Script" path="res://src/gfx/dynamic_light.gd" id="7_6uasi"]
+[ext_resource type="Shader" path="res://assets/shaders/vfx/swirl.gdshader" id="8_j6d6l"]
+[ext_resource type="Texture2D" path="res://assets/textures/vfx/ruido_rgba.png" id="9_lok01"]
+[ext_resource type="Shader" path="res://assets/shaders/haz.gdshader" id="10_b813b"]
+[ext_resource type="Script" path="res://src/world/interact/portal.gd" id="11_fy610"]
+[ext_resource type="PackedScene" path="res://assets/models/env/cripta/velas.glb" id="12_h78yn"]
+[ext_resource type="Script" path="res://src/world/interact/shrine.gd" id="13_mjv8j"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ruinas/menhir.glb" id="14_5guog"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="15_peigx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dhoyt"]
 resource_name = "piedra_sillar"
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_5guog"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_b10qb"]
 _surfaces = [{
 "aabb": AABB(-6.25, 0, -1, 12.5, 1.4, 2),
 "attribute_data": PackedByteArray("9wAAAAAASMAzMzO/9wAAAAAASEAzMzO/jAAAAAAASEAAAACA9wAAAAAASMAzMzO/jAAAAAAASEAAAACAjAAAAAAASMAAAACA9wAAAAAASEAzMzO/9wAAAAAASMAzMzO/jAAAAAAASMAAAACA9wAAAAAASEAzMzO/jAAAAAAASMAAAACAjAAAAAAASEAAAACA9wAAAAAAAD8zMzO/9wAAAAAAAL8zMzO/jAAAAAAAAL8AAACA9wAAAAAAAD8zMzO/jAAAAAAAAL8AAACAjAAAAAAAAD8AAACA9wAAAAAAAL8zMzO/9wAAAAAAAD8zMzO/jAAAAAAAAD8AAACA9wAAAAAAAL8zMzO/jAAAAAAAAD8AAACAjAAAAAAAAL8AAACA9wAAAAAASMAAAAA/9wAAAAAASEAAAAA/9wAAAAAASEAAAAC/9wAAAAAASMAAAAA/9wAAAAAASEAAAAC/9wAAAAAASMAAAAC/jAAAAAAASMAAAAC/jAAAAAAASEAAAAC/jAAAAAAASEAAAAA/jAAAAAAASMAAAAC/jAAAAAAASEAAAAA/jAAAAAAASMAAAAA/"),
@@ -31,10 +32,10 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AADIwDMzsz8AAIC/AADIQDMzsz8AAIC/AADIQAAAAAAAAIC/AADIwDMzsz8AAIC/AADIQAAAAAAAAIC/AADIwAAAAAAAAIC/AADIQDMzsz8AAIA/AADIwDMzsz8AAIA/AADIwAAAAAAAAIA/AADIQDMzsz8AAIA/AADIwAAAAAAAAIA/AADIQAAAAAAAAIA/AADIwDMzsz8AAIA/AADIwDMzsz8AAIC/AADIwAAAAAAAAIC/AADIwDMzsz8AAIA/AADIwAAAAAAAAIC/AADIwAAAAAAAAIA/AADIQDMzsz8AAIC/AADIQDMzsz8AAIA/AADIQAAAAAAAAIA/AADIQDMzsz8AAIC/AADIQAAAAAAAAIA/AADIQAAAAAAAAIC/AADIwDMzsz8AAIA/AADIQDMzsz8AAIA/AADIQDMzsz8AAIC/AADIwDMzsz8AAIA/AADIQDMzsz8AAIC/AADIwDMzsz8AAIC/AADIwAAAAAAAAIC/AADIQAAAAAAAAIC/AADIQAAAAAAAAIA/AADIwAAAAAAAAIC/AADIQAAAAAAAAIA/AADIwAAAAAAAAIA//3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
 }]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_peigx"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6vq23"]
 render_priority = 0
-shader = ExtResource("8_6uasi")
-shader_parameter/noise_tex = ExtResource("9_j6d6l")
+shader = ExtResource("8_j6d6l")
+shader_parameter/noise_tex = ExtResource("9_lok01")
 shader_parameter/col_core = Color(0.9175, 0.516, 0.791, 1)
 shader_parameter/col_mid = Color(0.63750005, 0.089999996, 0.465, 1)
 shader_parameter/col_dark = Color(0.04250001, 0.0060000014, 0.031000007, 1)
@@ -42,182 +43,154 @@ shader_parameter/twist = 3.5
 shader_parameter/speed = null
 shader_parameter/rim = 1.0
 
-[sub_resource type="QuadMesh" id="QuadMesh_b10qb"]
-material = SubResource("ShaderMaterial_peigx")
-size = Vector2(5.6, 7.4)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6vq23"]
-render_priority = 0
-shader = ExtResource("10_lok01")
-shader_parameter/color = Color(1, 0.15, 0.68, 1)
-
 [sub_resource type="QuadMesh" id="QuadMesh_jq406"]
 material = SubResource("ShaderMaterial_6vq23")
+size = Vector2(5.6, 7.4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rqtms"]
+render_priority = 0
+shader = ExtResource("10_b813b")
+shader_parameter/color = Color(1, 0.15, 0.68, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_xrcrr"]
+material = SubResource("ShaderMaterial_rqtms")
 size = Vector2(8.1, 90)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nohl5"]
-resource_name = "piedra_rustica"
+[node name="CriptaFractura" type="Node3D" unique_id=1225939787]
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_2odp4"]
-_surfaces = [{
-"aabb": AABB(-0.55, 0, -0.47631398, 1.1, 2.4, 0.95262796),
-"attribute_data": PackedByteArray("jAAAAAAAAAAAAACAjAAAAG3fcz4AAACA/wAAAIEFBT6amZm/jAAAAAAAAAAAAACA/wAAAIEFBT6amZm//wAAAAAAAACamZm//wAAAAAAAAAAAAAA/wAAAJqZGT4AAAAA/wAAAJqZmT2BBQU+jAAAAM3MDD4AAACAjAAAAM3MDL4AAACA/wAAAJqZmb2amZm/jAAAAM3MDD4AAACA/wAAAJqZmb2amZm//wAAAJqZmT2amZm//wAAAAAAAAAAAAAA/wAAAJqZmT2BBQU+/wAAAJqZmb2BBQU+jAAAAG3fcz4AAACAjAAAALdPGyQAAACA/wAAADxuqSOamZm/jAAAAG3fcz4AAACA/wAAADxuqSOamZm//wAAAIEFBT6amZm//wAAAAAAAAAAAAAA/wAAAJqZmb2BBQU+/wAAAJqZGb48bqkjjAAAALdPGyQAAACAjAAAAG3fc74AAACA/wAAAIEFBb6amZm/jAAAALdPGyQAAACA/wAAAIEFBb6amZm//wAAADxuqSOamZm//wAAAAAAAAAAAAAA/wAAAJqZGb48bqkj/wAAAJqZmb2BBQW+jAAAAM3MDL4AAACAjAAAAM3MDD4AAACA/wAAAJqZmT2amZm/jAAAAM3MDL4AAACA/wAAAJqZmT2amZm//wAAAJqZmb2amZm//wAAAAAAAAAAAAAA/wAAAJqZmb2BBQW+/wAAAJqZmT2BBQW+jAAAAG3fc74AAACAjAAAALdPm6QAAACA/wAAADxuKaSamZm/jAAAAG3fc74AAACA/wAAADxuKaSamZm//wAAAIEFBb6amZm//wAAAAAAAAAAAAAA/wAAAJqZmT2BBQW+/wAAAJqZGT48bimk"),
-"format": 34359738399,
-"material": SubResource("StandardMaterial3D_nohl5"),
-"name": "piedra_rustica",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 54,
-"vertex_data": PackedByteArray("zcwMPwAAAAAAAAAAzcyMPgAAAABt3/M+mpkZPpqZGUCBBYU+zcwMPwAAAAAAAAAAmpkZPpqZGUCBBYU+mpmZPpqZGUAAAAAAAAAAAJqZGUAAAAAAmpmZPpqZGUAAAAAAmpkZPpqZGUCBBYU+zcyMPgAAAABt3/M+zcyMvgAAAABt3/M+mpkZvpqZGUCBBYU+zcyMPgAAAABt3/M+mpkZvpqZGUCBBYU+mpkZPpqZGUCBBYU+AAAAAJqZGUAAAAAAmpkZPpqZGUCBBYU+mpkZvpqZGUCBBYU+zcyMvgAAAABt3/M+zcwMvwAAAAC3T5skmpmZvpqZGUA8bikkzcyMvgAAAABt3/M+mpmZvpqZGUA8bikkmpkZvpqZGUCBBYU+AAAAAJqZGUAAAAAAmpkZvpqZGUCBBYU+mpmZvpqZGUA8bikkzcwMvwAAAAC3T5skzcyMvgAAAABt3/O+mpkZvpqZGUCBBYW+zcwMvwAAAAC3T5skmpkZvpqZGUCBBYW+mpmZvpqZGUA8bikkAAAAAJqZGUAAAAAAmpmZvpqZGUA8bikkmpkZvpqZGUCBBYW+zcyMvgAAAABt3/O+zcyMPgAAAABt3/O+mpkZPpqZGUCBBYW+zcyMvgAAAABt3/O+mpkZPpqZGUCBBYW+mpkZvpqZGUCBBYW+AAAAAJqZGUAAAAAAmpkZvpqZGUCBBYW+mpkZPpqZGUCBBYW+zcyMPgAAAABt3/O+zcwMPwAAAAC3TxulmpmZPpqZGUA8bqmkzcyMPgAAAABt3/O+mpmZPpqZGUA8bqmkmpkZPpqZGUCBBYW+AAAAAJqZGUAAAAAAmpkZPpqZGUCBBYW+mpmZPpqZGUA8bqmkHszthyVR/z8ezO2HJVH/Px7M7YclUf8/HszthyVR/z8ezO2HJVH/Px7M7YclUf8//3///////7//f///////v/9///////+//3+Wiv///7//f5aK////v/9/lor///+//3+Wiv///7//f5aK////v/9/lor///+//3///////7//f///////v/9///////+/4DPth9mu/7/gM+2H2a7/v+Az7YfZrv+/4DPth9mu/7/gM+2H2a7/v+Az7YfZrv+//3///////7//f///////v/9///////+/7QfgsyVR/7/tB+CzJVH/v+0H4LMlUf+/7QfgsyVR/7/tB+CzJVH/v+0H4LMlUf+//3///////7//f///////v/9///////+/Z/X//////z9n9f//////P2f1//////8/Z/X//////z9n9f//////P2f1//////8//3///////7//f///////v/9///////+/Efjgs9mu/z8R+OCz2a7/PxH44LPZrv8/Efjgs9mu/z8R+OCz2a7/PxH44LPZrv8//3///////7//f///////v/9///////+/")
-}]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_rqtms"]
-size = Vector3(0.9, 2.4, 0.9)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_xrcrr"]
-size = Vector3(0.9, 2.4, 0.9)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_hs5xc"]
-size = Vector3(0.9, 2.4, 0.9)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_la72b"]
-size = Vector3(0.9, 2.4, 0.9)
-
-[node name="CriptaFractura" type="Node3D" unique_id=1555232693]
-
-[node name="puerta_cripta" parent="." unique_id=324217793 instance=ExtResource("1_yvj3f")]
+[node name="puerta_cripta" parent="." unique_id=1787246713 instance=ExtResource("1_tmlmf")]
 transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, 0, 1.6872807, -10.600006)
 
-[node name="pilar" parent="." unique_id=1131839972 instance=ExtResource("2_tmlmf")]
+[node name="pilar" parent="." unique_id=1131839972 instance=ExtResource("2_p2us5")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, -5.4, 0.17527771, -9.600006)
 
-[node name="pilar2" parent="." unique_id=493567537 instance=ExtResource("2_tmlmf")]
+[node name="pilar2" parent="." unique_id=262792609 instance=ExtResource("2_p2us5")]
 transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, -9.5, -0.24240494, -8.5)
 
-[node name="muro_arco_ciego" parent="." unique_id=524412250 instance=ExtResource("3_p2us5")]
+[node name="muro_arco_ciego" parent="." unique_id=524412250 instance=ExtResource("3_53imh")]
 transform = Transform3D(-1.5, 0, -1.3113416e-07, 0, 1.5, 0, 1.3113416e-07, 0, -1.5, -7.5, -0.1457882, -10.800003)
 
-[node name="estatua_guardian" parent="." unique_id=986002371 instance=ExtResource("4_53imh")]
+[node name="estatua_guardian" parent="." unique_id=986002371 instance=ExtResource("4_lf78x")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7, 0.075193405, -3.5)
 
-[node name="brasero" parent="." unique_id=743859023 instance=ExtResource("5_lf78x")]
+[node name="brasero" parent="." unique_id=743859023 instance=ExtResource("5_yh8or")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8000002, 0.72742844, -6.5)
 
-[node name="Llama" type="Node3D" parent="." unique_id=1918511260]
+[node name="Llama" type="Node3D" parent="." unique_id=1776321203]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8000002, 2.0274277, -6.5)
-script = ExtResource("6_yh8or")
+script = ExtResource("6_nnogg")
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=2006325086]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=269988937]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8000002, 2.627428, -6.5)
 light_color = Color(1, 0.3, 0.55, 1)
 light_energy = 3.0
 omni_range = 12.0
-script = ExtResource("7_nnogg")
+script = ExtResource("7_6uasi")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="brasero2" parent="." unique_id=236280702 instance=ExtResource("5_lf78x")]
+[node name="brasero2" parent="." unique_id=1081107881 instance=ExtResource("5_yh8or")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.028049469, 4)
 
-[node name="Llama2" type="Node3D" parent="." unique_id=546777370]
+[node name="Llama2" type="Node3D" parent="." unique_id=985206351]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.3280506, 4)
-script = ExtResource("6_yh8or")
+script = ExtResource("6_nnogg")
 
-[node name="Luz2" type="OmniLight3D" parent="." unique_id=1944364181]
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=1693097608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.928051, 4)
 light_color = Color(1, 0.55, 0.2, 1)
 light_energy = 3.0
 omni_range = 12.0
-script = ExtResource("7_nnogg")
+script = ExtResource("7_6uasi")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="brasero3" parent="." unique_id=617009310 instance=ExtResource("5_lf78x")]
+[node name="brasero3" parent="." unique_id=459337074 instance=ExtResource("5_yh8or")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -0.14439774, 15)
 
-[node name="Llama3" type="Node3D" parent="." unique_id=1343775879]
+[node name="Llama3" type="Node3D" parent="." unique_id=1003085]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.1556015, 15)
-script = ExtResource("6_yh8or")
+script = ExtResource("6_nnogg")
 
-[node name="Luz3" type="OmniLight3D" parent="." unique_id=379847102]
+[node name="Luz3" type="OmniLight3D" parent="." unique_id=1142372992]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.7556019, 15)
 light_color = Color(1, 0.55, 0.2, 1)
 light_energy = 2.0
 omni_range = 12.0
-script = ExtResource("7_nnogg")
+script = ExtResource("7_6uasi")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="pilar3" parent="." unique_id=840654416 instance=ExtResource("2_tmlmf")]
+[node name="pilar3" parent="." unique_id=1950357936 instance=ExtResource("2_p2us5")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, 5.3999996, 0.15068817, -9.600006)
 
-[node name="pilar4" parent="." unique_id=157837792 instance=ExtResource("2_tmlmf")]
+[node name="pilar4" parent="." unique_id=1033271617 instance=ExtResource("2_p2us5")]
 transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 9.5, -0.25569344, -8.5)
 
-[node name="muro_arco_ciego2" parent="." unique_id=1610253683 instance=ExtResource("3_p2us5")]
+[node name="muro_arco_ciego2" parent="." unique_id=709202262 instance=ExtResource("3_53imh")]
 transform = Transform3D(-1.5, 0, -1.3113416e-07, 0, 1.5, 0, 1.3113416e-07, 0, -1.5, 7.5, -0.15468788, -10.800003)
 
-[node name="estatua_guardian2" parent="." unique_id=347278384 instance=ExtResource("4_53imh")]
+[node name="estatua_guardian2" parent="." unique_id=388537634 instance=ExtResource("4_lf78x")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7, 0.07402611, -3.5)
 
-[node name="brasero4" parent="." unique_id=314286759 instance=ExtResource("5_lf78x")]
+[node name="brasero4" parent="." unique_id=1119761445 instance=ExtResource("5_yh8or")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8000002, 0.61019516, -6.5)
 
-[node name="Llama4" type="Node3D" parent="." unique_id=990966574]
+[node name="Llama4" type="Node3D" parent="." unique_id=747198727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8000002, 1.9101944, -6.5)
-script = ExtResource("6_yh8or")
+script = ExtResource("6_nnogg")
 
-[node name="Luz4" type="OmniLight3D" parent="." unique_id=2115734734]
+[node name="Luz4" type="OmniLight3D" parent="." unique_id=740975416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8000002, 2.5101948, -6.5)
 light_color = Color(1, 0.3, 0.55, 1)
 light_energy = 3.0
 omni_range = 12.0
-script = ExtResource("7_nnogg")
+script = ExtResource("7_6uasi")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="brasero5" parent="." unique_id=1441584307 instance=ExtResource("5_lf78x")]
+[node name="brasero5" parent="." unique_id=829740504 instance=ExtResource("5_yh8or")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6000004, 0.022968292, 4)
 
-[node name="Llama5" type="Node3D" parent="." unique_id=730563180]
+[node name="Llama5" type="Node3D" parent="." unique_id=1501590656]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6000004, 1.3229694, 4)
-script = ExtResource("6_yh8or")
+script = ExtResource("6_nnogg")
 
-[node name="Luz5" type="OmniLight3D" parent="." unique_id=1032427359]
+[node name="Luz5" type="OmniLight3D" parent="." unique_id=1864027472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6000004, 1.9229698, 4)
 light_color = Color(1, 0.55, 0.2, 1)
 light_energy = 3.0
 omni_range = 12.0
-script = ExtResource("7_nnogg")
+script = ExtResource("7_6uasi")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="brasero6" parent="." unique_id=1904810748 instance=ExtResource("5_lf78x")]
+[node name="brasero6" parent="." unique_id=372442052 instance=ExtResource("5_yh8or")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.045560837, 15)
 
-[node name="Llama6" type="Node3D" parent="." unique_id=1591960656]
+[node name="Llama6" type="Node3D" parent="." unique_id=220135947]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.3455601, 15)
-script = ExtResource("6_yh8or")
+script = ExtResource("6_nnogg")
 
-[node name="Luz6" type="OmniLight3D" parent="." unique_id=1889778779]
+[node name="Luz6" type="OmniLight3D" parent="." unique_id=1938230051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.9455605, 15)
 light_color = Color(1, 0.55, 0.2, 1)
 light_energy = 2.0
 omni_range = 12.0
-script = ExtResource("7_nnogg")
+script = ExtResource("7_6uasi")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="Dintel" type="MeshInstance3D" parent="." unique_id=1674175125]
+[node name="Dintel" type="MeshInstance3D" parent="." unique_id=1682126220]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.972166, -10)
-mesh = SubResource("ArrayMesh_5guog")
+mesh = SubResource("ArrayMesh_b10qb")
 
-[node name="Resplandor_puerta" type="MeshInstance3D" parent="." unique_id=1989215009]
+[node name="Resplandor_puerta" type="MeshInstance3D" parent="." unique_id=1698734144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.364023, -11.300003)
 cast_shadow = 0
-mesh = SubResource("QuadMesh_b10qb")
+mesh = SubResource("QuadMesh_jq406")
 
-[node name="Luz7" type="OmniLight3D" parent="." unique_id=1401439788 groups=["antorchas"]]
+[node name="Luz7" type="OmniLight3D" parent="." unique_id=756082653 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.290327, -8.5)
 light_color = Color(1, 0.18, 0.7, 1)
 light_energy = 3.5
@@ -227,7 +200,7 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 20.0
 
-[node name="Luz8" type="OmniLight3D" parent="." unique_id=803472512 groups=["antorchas"]]
+[node name="Luz8" type="OmniLight3D" parent="." unique_id=1935295497 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.552509, -5)
 light_color = Color(0.85, 0.2, 0.9, 1)
 light_energy = 2.5
@@ -236,103 +209,59 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 26.0
 
-[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=1019924294]
+[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=1091305174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 55.96402, -11)
 cast_shadow = 0
-mesh = SubResource("QuadMesh_jq406")
+mesh = SubResource("QuadMesh_xrcrr")
 
-[node name="cripta_portal" type="Area3D" parent="." unique_id=708542553]
+[node name="cripta_portal" type="Area3D" parent="." unique_id=1269299283]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.3844852, -9)
-script = ExtResource("11_b813b")
+script = ExtResource("11_fy610")
 kind = "cripta"
 unlock_flag = &"atalaya_libre"
 velo = false
 locked_text = "Un sello de runas cierra la cripta."
 uid = &"valle/cripta_portal"
 
-[node name="velas" parent="." unique_id=1101471394 instance=ExtResource("12_fy610")]
+[node name="velas" parent="." unique_id=1101471394 instance=ExtResource("12_h78yn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.2186699, -7.899994)
 
-[node name="velas2" parent="." unique_id=1101839516 instance=ExtResource("12_fy610")]
+[node name="velas2" parent="." unique_id=596722056 instance=ExtResource("12_h78yn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8000002, 1.2884216, -8.100006)
 
-[node name="velas3" parent="." unique_id=1262868672 instance=ExtResource("12_fy610")]
+[node name="velas3" parent="." unique_id=1342913055 instance=ExtResource("12_h78yn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6000004, 1.2526627, -8.300003)
 
-[node name="velas4" parent="." unique_id=776818589 instance=ExtResource("12_fy610")]
+[node name="velas4" parent="." unique_id=1777285214 instance=ExtResource("12_h78yn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6000004, 1.2526627, -8.300003)
 
-[node name="velas5" parent="." unique_id=1887474305 instance=ExtResource("12_fy610")]
+[node name="velas5" parent="." unique_id=811565352 instance=ExtResource("12_h78yn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8000002, 1.2884216, -8.100006)
 
-[node name="velas6" parent="." unique_id=1509853597 instance=ExtResource("12_fy610")]
+[node name="velas6" parent="." unique_id=372306593 instance=ExtResource("12_h78yn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.2166691, -7.899994)
 
-[node name="santuario_cripta" type="Area3D" parent="." unique_id=1837805784]
+[node name="santuario_cripta" type="Area3D" parent="." unique_id=1984802964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, -1.444397, 27)
-script = ExtResource("13_h78yn")
+script = ExtResource("13_mjv8j")
 shrine_name = "Santuario del Umbral"
 uid = &"valle/santuario_cripta"
 
-[node name="menhir" type="Node3D" parent="." unique_id=949104134]
+[node name="menhir" parent="." unique_id=1262136054 instance=ExtResource("14_5guog")]
 transform = Transform3D(-0.58516777, 0, 0.81091225, 0, 1, 0, -0.81091225, 0, -0.58516777, -21.55821, -1.4778814, 29.898987)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="menhir" unique_id=247933592]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
-mesh = SubResource("ArrayMesh_2odp4")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="menhir" unique_id=1172069733]
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="menhir/StaticBody3D" unique_id=596446783]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-shape = SubResource("BoxShape3D_rqtms")
-
-[node name="menhir2" type="Node3D" parent="." unique_id=624109968]
+[node name="menhir2" parent="." unique_id=1875531004 instance=ExtResource("14_5guog")]
 transform = Transform3D(-0.8532759, 0, 0.5214597, 0, 1, 0, -0.5214597, 0, -0.8532759, -27.89898, -1.3944721, 30.441788)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="menhir2" unique_id=304740939]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
-mesh = SubResource("ArrayMesh_2odp4")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="menhir2" unique_id=1868379011]
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="menhir2/StaticBody3D" unique_id=196727780]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-shape = SubResource("BoxShape3D_xrcrr")
-
-[node name="menhir3" type="Node3D" parent="." unique_id=1263703554]
+[node name="menhir3" parent="." unique_id=1916024818 instance=ExtResource("14_5guog")]
 transform = Transform3D(-0.05543868, 0, -0.9984621, 0, 1, 0, 0.9984621, 0, -0.05543868, -28.44179, -1.4334316, 24.101013)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="menhir3" unique_id=1117376416]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
-mesh = SubResource("ArrayMesh_2odp4")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="menhir3" unique_id=1222464007]
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="menhir3/StaticBody3D" unique_id=3190803]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-shape = SubResource("BoxShape3D_hs5xc")
-
-[node name="menhir4" type="Node3D" parent="." unique_id=116739067]
+[node name="menhir4" parent="." unique_id=1100770165 instance=ExtResource("14_5guog")]
 transform = Transform3D(0.5626699, 0, -0.8266817, 0, 1, 0, 0.8266817, 0, 0.5626699, -22.10102, -1.3927212, 23.558212)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="menhir4" unique_id=450752050]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
-mesh = SubResource("ArrayMesh_2odp4")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="menhir4" unique_id=867881017]
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="menhir4/StaticBody3D" unique_id=45607019]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-shape = SubResource("BoxShape3D_la72b")
-
-[node name="Zona_cripta_fractura" type="Area3D" parent="." unique_id=636404086]
+[node name="Zona_cripta_fractura" type="Area3D" parent="." unique_id=1079861503]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
-script = ExtResource("14_mjv8j")
+script = ExtResource("15_peigx")
 reach_id = &"cripta_fractura"
 size = Vector3(28, 10, 22)
 title = "Cripta de la Fractura"

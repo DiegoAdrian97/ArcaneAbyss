@@ -66,7 +66,8 @@ void fragment() {
 			vec3 t = vec3(uv, float(capas[id[k]]));
 			// Pull each layer towards its own mean: painted masses instead of speckle.
 			vec3 mean = textureLod(terreno_albedo, t, 7.0).rgb;
-			als[k] = mix(mean, textureGrad(terreno_albedo, t, dx, dy).rgb, id[k] == 6 ? 0.85 : contraste_suelo);
+			// Slot 6 is cobble: keeps its joints but sits darker than the pale source set.
+			als[k] = mix(mean, textureGrad(terreno_albedo, t, dx, dy).rgb, id[k] == 6 ? 0.8 : contraste_suelo) * (id[k] == 6 ? 0.72 : 1.0);
 			orms[k] = textureGrad(terreno_orm, t, dx, dy).rgb;
 			nrms[k] = textureGrad(terreno_normal, t, dx, dy).rg * 2.0 - 1.0;
 			hs[k] = wt[k] * 1.6 + orms[k].b * 0.7;

@@ -1,297 +1,298 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/dungeon/room_template.gd" id="1_f46y3"]
-[ext_resource type="Script" path="res://src/dungeon/door_socket.gd" id="2_w1yfl"]
-[ext_resource type="Script" path="res://src/dungeon/kit_piece.gd" id="3_x8euc"]
-[ext_resource type="Script" path="res://src/gfx/dynamic_light.gd" id="4_nssmg"]
+[ext_resource type="Script" path="res://src/dungeon/room_template.gd" id="1_w1yfl"]
+[ext_resource type="Script" path="res://src/dungeon/door_socket.gd" id="2_x8euc"]
+[ext_resource type="Script" path="res://src/dungeon/kit_piece.gd" id="3_nssmg"]
+[ext_resource type="Script" path="res://src/gfx/flame_fx.gd" id="4_xrqh3"]
+[ext_resource type="Script" path="res://src/gfx/dynamic_light.gd" id="5_ll2o7"]
 
-[node name="trampa" type="Node3D" unique_id=1669877575]
-script = ExtResource("1_f46y3")
+[node name="trampa" type="Node3D" unique_id=880119950]
+script = ExtResource("1_w1yfl")
 template_id = &"trampa"
 size = Vector2i(2, 4)
 
-[node name="boca_0" type="Marker3D" parent="." unique_id=946532563]
+[node name="boca_0" type="Marker3D" parent="." unique_id=420552159]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 16)
-script = ExtResource("2_w1yfl")
+script = ExtResource("2_x8euc")
 cell = Vector2i(0, 3)
 dir = 2
 
-[node name="boca_1" type="Marker3D" parent="." unique_id=1751709644]
+[node name="boca_1" type="Marker3D" parent="." unique_id=286593037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
-script = ExtResource("2_w1yfl")
+script = ExtResource("2_x8euc")
 index = 1
 cell = Vector2i(1, 0)
 
-[node name="piso_b" type="Node3D" parent="." unique_id=925167296]
+[node name="piso_b" type="Node3D" parent="." unique_id=930170630]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, 2)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"piso_b"
 
-[node name="piso_roto" type="Node3D" parent="." unique_id=1619503607]
+[node name="piso_roto" type="Node3D" parent="." unique_id=1392683500]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, 6)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"piso_roto"
 
-[node name="piso_roto2" type="Node3D" parent="." unique_id=1536385643]
+[node name="piso_roto2" type="Node3D" parent="." unique_id=893190274]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 2, 0, 10)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"piso_roto"
 
-[node name="piso_roto3" type="Node3D" parent="." unique_id=432380650]
+[node name="piso_roto3" type="Node3D" parent="." unique_id=488653163]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, 14)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"piso_roto"
 
-[node name="piso_a" type="Node3D" parent="." unique_id=1007962375]
+[node name="piso_a" type="Node3D" parent="." unique_id=64822361]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, 2)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"piso_a"
 
-[node name="piso_b2" type="Node3D" parent="." unique_id=1751740940]
+[node name="piso_b2" type="Node3D" parent="." unique_id=1061506937]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 6, 0, 6)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"piso_b"
 
-[node name="piso_b3" type="Node3D" parent="." unique_id=49310527]
+[node name="piso_b3" type="Node3D" parent="." unique_id=1712833060]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, 10)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"piso_b"
 
-[node name="piso_roto4" type="Node3D" parent="." unique_id=1529491827]
+[node name="piso_roto4" type="Node3D" parent="." unique_id=567014075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 14)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"piso_roto"
 
-[node name="muro" type="Node3D" parent="." unique_id=733161864]
+[node name="muro" type="Node3D" parent="." unique_id=1529582282]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, 0.29999995)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"muro"
 
-[node name="muro_arco_ciego" type="Node3D" parent="." unique_id=681408684]
+[node name="muro_arco_ciego" type="Node3D" parent="." unique_id=1939668494]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.29999995, 0, 2)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"muro_arco_ciego"
 
-[node name="muro_arco_ciego2" type="Node3D" parent="." unique_id=620505832]
+[node name="muro_arco_ciego2" type="Node3D" parent="." unique_id=1959157573]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.29999995, 0, 6)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"muro_arco_ciego"
 
-[node name="muro2" type="Node3D" parent="." unique_id=874041740]
+[node name="muro2" type="Node3D" parent="." unique_id=345554955]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.29999995, 0, 10)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"muro"
 
-[node name="muro3" type="Node3D" parent="." unique_id=609422106]
+[node name="muro3" type="Node3D" parent="." unique_id=2132626530]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 15.7)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"muro"
 socket = 0
 closed = true
 
-[node name="muro_puerta" type="Node3D" parent="." unique_id=1620911728]
+[node name="muro_puerta" type="Node3D" parent="." unique_id=1693614559]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 15.7)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"muro_puerta"
 socket = 0
 
-[node name="muro4" type="Node3D" parent="." unique_id=1341650568]
+[node name="muro4" type="Node3D" parent="." unique_id=1263258079]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.29999995, 0, 14)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"muro"
 
-[node name="muro5" type="Node3D" parent="." unique_id=1131679110]
+[node name="muro5" type="Node3D" parent="." unique_id=1294917759]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, 0.29999995)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"muro"
 socket = 1
 closed = true
 
-[node name="muro_puerta2" type="Node3D" parent="." unique_id=445214539]
+[node name="muro_puerta2" type="Node3D" parent="." unique_id=493193731]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, 0.29999995)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"muro_puerta"
 socket = 1
 
-[node name="muro_arco_ciego3" type="Node3D" parent="." unique_id=1534246747]
+[node name="muro_arco_ciego3" type="Node3D" parent="." unique_id=1686868369]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.7, 0, 2)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"muro_arco_ciego"
 
-[node name="muro_danado" type="Node3D" parent="." unique_id=1754835438]
+[node name="muro_danado" type="Node3D" parent="." unique_id=258642589]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.7, 0, 6)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"muro_danado"
 
-[node name="muro_arco_ciego4" type="Node3D" parent="." unique_id=187020909]
+[node name="muro_arco_ciego4" type="Node3D" parent="." unique_id=1781498221]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.7, 0, 10)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"muro_arco_ciego"
 
-[node name="muro_arco_ciego5" type="Node3D" parent="." unique_id=205923590]
+[node name="muro_arco_ciego5" type="Node3D" parent="." unique_id=2132162077]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.7, 0, 14)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"muro_arco_ciego"
 
-[node name="muro_danado2" type="Node3D" parent="." unique_id=1810560859]
+[node name="muro_danado2" type="Node3D" parent="." unique_id=1964287092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 15.7)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"muro_danado"
 
-[node name="esquina" type="Node3D" parent="." unique_id=1569942983]
+[node name="esquina" type="Node3D" parent="." unique_id=2078713637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 0.45)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"esquina"
 
-[node name="esquina2" type="Node3D" parent="." unique_id=815984904]
+[node name="esquina2" type="Node3D" parent="." unique_id=1150387651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 15.55)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"esquina"
 
-[node name="esquina3" type="Node3D" parent="." unique_id=709702849]
+[node name="esquina3" type="Node3D" parent="." unique_id=1711569799]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.55, 0, 0.45)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"esquina"
 
-[node name="esquina4" type="Node3D" parent="." unique_id=1150904802]
+[node name="esquina4" type="Node3D" parent="." unique_id=1517905750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.55, 0, 15.55)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"esquina"
 
-[node name="techo_boveda" type="Node3D" parent="." unique_id=634498920]
+[node name="techo_boveda" type="Node3D" parent="." unique_id=696639480]
 transform = Transform3D(2, 0, 0, 0, 0.9, 0, 0, 0, 2, 4, 0.5, 4)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"techo_boveda"
 
-[node name="techo_boveda2" type="Node3D" parent="." unique_id=553690601]
+[node name="techo_boveda2" type="Node3D" parent="." unique_id=1291352642]
 transform = Transform3D(2, 0, 0, 0, 0.9, 0, 0, 0, 2, 4, 0.5, 12)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"techo_boveda"
 
-[node name="pilar" type="Node3D" parent="." unique_id=680429129]
+[node name="pilar" type="Node3D" parent="." unique_id=834394237]
 transform = Transform3D(0.6, 0, 0, 0, 0.676, 0, 0, 0, 0.6, 0.72, 0, 8)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"pilar"
 
-[node name="pilar2" type="Node3D" parent="." unique_id=570991618]
+[node name="pilar2" type="Node3D" parent="." unique_id=1342680870]
 transform = Transform3D(0.6, 0, 0, 0, 0.676, 0, 0, 0, 0.6, 7.28, 0, 8)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"pilar"
 
-[node name="trampa" type="Marker3D" parent="." unique_id=1684464261]
+[node name="trampa" type="Marker3D" parent="." unique_id=83032293]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 10.6)
 metadata/role = &"trampa"
 metadata/kind = "pinchos"
 
-[node name="trampa2" type="Marker3D" parent="." unique_id=943308098]
+[node name="trampa2" type="Marker3D" parent="." unique_id=1271744294]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, 5.8)
 metadata/role = &"trampa"
 metadata/kind = "pinchos"
 
-[node name="jaula" type="Node3D" parent="." unique_id=478968791]
+[node name="jaula" type="Node3D" parent="." unique_id=800367250]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 2.2, 4, 6)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"jaula"
 
-[node name="jaula2" type="Node3D" parent="." unique_id=1269218379]
+[node name="jaula2" type="Node3D" parent="." unique_id=414878987]
 transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 6, 4.3, 11)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"jaula"
 
-[node name="cadena" type="Node3D" parent="." unique_id=956644743]
+[node name="cadena" type="Node3D" parent="." unique_id=1191726548]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.2, 8)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"cadena"
 
-[node name="huesos" type="Node3D" parent="." unique_id=123210685]
+[node name="huesos" type="Node3D" parent="." unique_id=1840186604]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, 9.6)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"huesos"
 
-[node name="calaveras" type="Node3D" parent="." unique_id=1400283694]
+[node name="calaveras" type="Node3D" parent="." unique_id=1461883067]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 6.8)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"calaveras"
 
-[node name="huesos2" type="Node3D" parent="." unique_id=2113584446]
+[node name="huesos2" type="Node3D" parent="." unique_id=656141232]
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 5.4, 0, 4.6)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"huesos"
 
-[node name="antorcha" type="Node3D" parent="." unique_id=966816649]
+[node name="antorcha" type="Node3D" parent="." unique_id=910700684]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.64, 2.4, 6)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"antorcha"
 
-[node name="fuego" type="Node3D" parent="." unique_id=2125642249]
+[node name="llama" type="Node3D" parent="." unique_id=461383028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 2.8200002, 6)
-script = ExtResource("3_x8euc")
-piece = &"fuego"
+script = ExtResource("4_xrqh3")
+size = 0.55
 
-[node name="luz" type="OmniLight3D" parent="." unique_id=226731028]
+[node name="luz" type="OmniLight3D" parent="." unique_id=1259271261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.21, 2.8450003, 6)
 light_color = Color(1, 0.54, 0.22, 1)
 light_energy = 2.6
 omni_range = 9.5
 omni_attenuation = 1.2
-script = ExtResource("4_nssmg")
+script = ExtResource("5_ll2o7")
 parpadeo = 0.16
 
-[node name="antorcha2" type="Node3D" parent="." unique_id=643409648]
+[node name="antorcha2" type="Node3D" parent="." unique_id=1775624383]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.36, 2.4, 10)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"antorcha"
 
-[node name="fuego2" type="Node3D" parent="." unique_id=908920877]
+[node name="llama2" type="Node3D" parent="." unique_id=1502096003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.04, 2.8200002, 10)
-script = ExtResource("3_x8euc")
-piece = &"fuego"
+script = ExtResource("4_xrqh3")
+size = 0.55
 
-[node name="luz2" type="OmniLight3D" parent="." unique_id=1563449941]
+[node name="luz2" type="OmniLight3D" parent="." unique_id=1889398689]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.79, 2.8450003, 10)
 light_color = Color(1, 0.54, 0.22, 1)
 light_energy = 2.6
 omni_range = 9.5
 omni_attenuation = 1.2
-script = ExtResource("4_nssmg")
+script = ExtResource("5_ll2o7")
 parpadeo = 0.16
 
-[node name="veta" type="Node3D" parent="." unique_id=1460475375]
+[node name="veta" type="Node3D" parent="." unique_id=434273515]
 transform = Transform3D(1.9333335, 0, -1.2604884, 0, 1, 0, 3.9999998, 0, 0.6092362, 3.9, 0.015, 8)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"grieta"
 
-[node name="luz3" type="OmniLight3D" parent="." unique_id=1699336293]
+[node name="luz3" type="OmniLight3D" parent="." unique_id=139838547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0.365, 8)
 light_color = Color(1, 0.18, 0.7, 1)
 light_energy = 0.9
 omni_range = 4.5
 omni_attenuation = 1.2
-script = ExtResource("4_nssmg")
+script = ExtResource("5_ll2o7")
 parpadeo = 0.0
 puede_sombra = false
 
-[node name="telarana" type="Node3D" parent="." unique_id=1809918283]
+[node name="telarana" type="Node3D" parent="." unique_id=1364975454]
 transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 7.35, 4, 15.35)
-script = ExtResource("3_x8euc")
+script = ExtResource("3_nssmg")
 piece = &"telarana"
 
-[node name="centro" type="Marker3D" parent="." unique_id=1312697110]
+[node name="centro" type="Marker3D" parent="." unique_id=2147289384]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 13)
 metadata/role = &"centro"
 
-[node name="melee" type="Marker3D" parent="." unique_id=97551672]
+[node name="melee" type="Marker3D" parent="." unique_id=5468109]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 2.6)
 metadata/role = &"melee"
 
-[node name="melee2" type="Marker3D" parent="." unique_id=1689022125]
+[node name="melee2" type="Marker3D" parent="." unique_id=1492861535]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 3)
 metadata/role = &"melee"
 
-[node name="detritus" type="Marker3D" parent="." unique_id=253197667]
+[node name="detritus" type="Marker3D" parent="." unique_id=1022939165]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, 14.6)
 metadata/role = &"detritus"
 
-[node name="detritus2" type="Marker3D" parent="." unique_id=42366659]
+[node name="detritus2" type="Marker3D" parent="." unique_id=1567269625]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 1.6)
 metadata/role = &"detritus"
