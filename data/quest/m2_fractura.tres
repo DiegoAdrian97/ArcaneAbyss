@@ -43,7 +43,7 @@ id = &"crear_hechizo"
 text = "Uní fuego y proyectil"
 type = &"tutorial_action"
 target = &"crear_hechizo"
-hint = "Abrí el grimorio con {grimorio}, combiná las runas y asignalo a {habilidad_q}."
+hint = "En el banco de hechizos de Rescoldo, uní las runas y asignalo a {habilidad_q}."
 
 [sub_resource type="Resource" id="Resource_emltp"]
 script = ExtResource("2_hwt2y")

@@ -14,6 +14,7 @@ func _setup() -> void:
 	# Bando enemigo para que los hechizos lo alcancen.
 	var c := add_hittable(Vector3(0.5, 1.7, 0.5), Combatant.Faction.ENEMY, 1000000.0)
 	_combatant = c
+	c.set_meta(&"practica", true) # practicar no es pelear
 	c.body().add_child(Props.model("muneco", Vector3(0.45, 1.6, 0.35), Color(0.6, 0.48, 0.25)))
 	_label = Props.label("", Color.WHITE, Vector3(0, 2.1, 0))
 	add_child(_label)

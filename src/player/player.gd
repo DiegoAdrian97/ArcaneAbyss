@@ -344,7 +344,9 @@ func _on_died() -> void:
 	var ui := get_node_or_null(^"/root/UiManager")
 	if ui and ResourceLoader.exists("res://scenes/ui/muerte.tscn"):
 		_death_left = -1.0
-		ui.call(&"open", &"muerte", {})
+		# Con HUD la abre él (con lo perdido) tras un instante; abrirla dos veces la reabría ya vivo.
+		if ui.get("_hud") == null:
+			ui.call(&"open", &"muerte", {})
 
 func _tick_dead(delta: float) -> void:
 	velocity += get_gravity() * delta

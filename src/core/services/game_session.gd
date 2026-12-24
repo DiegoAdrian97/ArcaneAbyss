@@ -249,6 +249,8 @@ func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 			_wear(guard, BLOCKS_PER_WEAR)
 		if target == me and r.final > 0.0 and not hit.tags.has(&"dot"):
 			_wear([&"torso", &"cabeza", &"manos", &"piernas", &"botas"])
+	if target.has_meta(&"practica") or (is_instance_valid(hit.source) and hit.source.has_meta(&"practica")):
+		return
 	if (src_player and target.faction == Combatant.Faction.ENEMY) or target.faction == Combatant.Faction.PLAYER:
 		set_in_combat(true)
 

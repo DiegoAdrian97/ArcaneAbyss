@@ -1,0 +1,861 @@
+extends Node
+## El bot juega con PlayerCommand sobre las escenas reales: camina por la navmesh, usa con F,
+## pelea con sus armas y habla eligiendo opciones. Para ahorrar tiempo se teletransporta por el
+## camino hasta unos metros antes de cada destino (y exige que el camino exista).
+
+const SLOT := 1
+const NEAR := 9.0
+
+var player: Player:
+	get:
+		return World.current.player if World.current else null
+var cmd := PlayerCommand.new()
+var fails: PackedStringArray = []
+var passes := 0
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	process_physics_priority = -100
+	SettingsService.set(&"path", "user://test/settings.cfg")
+	SaveService.dir = "user://test/saves_bot"
+	SaveService.delete(SLOT)
+	_run.call_deferred()
+
+
+func _physics_process(delta: float) -> void:
+	if player and not get_tree().paused:
+		player.get_node(^"PlayerInput").set_physics_process(false)
+		cmd.tick += 1
+		player.apply_command(cmd, delta)
+
+
+# ------------------------------------------------------------------ reporte
+
+func check(ok: bool, what: String, why: String = "") -> bool:
+	if ok:
+		passes += 1
+		print("OK    ", what)
+	else:
+		fails.append(what)
+		print("FALLA ", what, "  ", why, "  [jugador ", str(player.global_position.round()) if player else "-", "]")
+	return ok
+
+
+func step_id(q: StringName) -> String:
+	var s := QuestService.current_step(q)
+	return String(s.id) if s else String(QuestService.state(q))
+
+
+## El paso actual de la misión cambió (o la misión terminó).
+func passed(q: StringName, step: String, seconds: float = 3.0, why: String = "") -> bool:
+	for i in int(seconds * 60):
+		if done_step(q, step):
+			break
+		await frames(1)
+	return check(done_step(q, step), "%s/%s" % [q, step], why if why != "" else "sigue en '%s'" % step_id(q))
+
+
+func done_step(q: StringName, step: String) -> bool:
+	if QuestService.state(q) == &"completada":
+		return true
+	if QuestService.state(q) != &"activa":
+		return false
+	var steps := (Database.get_def(&"quest", q) as QuestDefinition).steps
+	for i in steps.size():
+		if String(steps[i].id) == step:
+			return int(GameSession.character.quests[q][&"step"]) > i
+	return false
+
+
+# ------------------------------------------------------------------ primitivas
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func press(bit: int, held: int = 2) -> void:
+	cmd.buttons |= bit
+	await frames(held)
+	cmd.buttons &= ~bit
+	await frames(2)
+
+
+func face(point: Vector3) -> void:
+	var to := point - player.eye_position()
+	cmd.yaw = atan2(-to.x, -to.z)
+	cmd.pitch = atan2(to.y, Vector2(to.x, to.z).length())
+
+
+func flat_dist(a: Vector3, b: Vector3) -> float:
+	return Vector2(a.x - b.x, a.z - b.z).length()
+
+
+func route(from: Vector3, to: Vector3) -> PackedVector3Array:
+	var query := NavigationPathQueryParameters3D.new()
+	query.map = player.get_world_3d().navigation_map
+	query.start_position = from
+	query.target_position = to
+	query.path_search_max_polygons = 0
+	var result := NavigationPathQueryResult3D.new()
+	NavigationServer3D.query_path(query, result)
+	return result.path
+
+
+func teleport(at: Vector3) -> void:
+	player.global_position = at + Vector3.UP * 0.1
+	player.velocity = Vector3.ZERO
+	player.reset_physics_interpolation()
+	await frames(3)
+
+
+## Camina en línea hacia un punto; salta si se traba. true = llegó a `near` metros.
+func walk_line(to: Vector3, near: float, seconds: float = 6.0) -> bool:
+	var last := player.global_position
+	for i in int(seconds * 60):
+		if flat_dist(player.global_position, to) <= near:
+			cmd.move = Vector2.ZERO
+			return true
+		var d := to - player.global_position
+		cmd.yaw = atan2(-d.x, -d.z)
+		cmd.pitch = 0.0
+		cmd.move = Vector2(0, 1)
+		await frames(1)
+		if i % 30 == 29:
+			if flat_dist(player.global_position, last) < 0.5:
+				cmd.buttons |= PlayerCommand.JUMP
+				await frames(2)
+				cmd.buttons &= ~PlayerCommand.JUMP
+			last = player.global_position
+	cmd.move = Vector2.ZERO
+	return flat_dist(player.global_position, to) <= near
+
+
+func walk_path(path: PackedVector3Array, near: float) -> bool:
+	for i in range(1, path.size()):
+		var goal := near if i == path.size() - 1 else 0.5
+		if await walk_line(path[i], goal, 3.0 + flat_dist(player.global_position, path[i]) / 3.0):
+			continue
+		# Trabado: rodear de costado (una urna o un escombro puesto después de la navmesh).
+		# Ocho direcciones con salto: lo que haría un jugador. Si ninguna libra, es una trampa real.
+		var through := false
+		var was := player.global_position
+		for n in 8:
+			await press(PlayerCommand.ATTACK)
+			cmd.yaw = TAU * n / 8.0
+			cmd.move = Vector2(0, 1)
+			cmd.buttons |= PlayerCommand.JUMP
+			await frames(20)
+			cmd.buttons &= ~PlayerCommand.JUMP
+			await frames(20)
+			if await walk_line(path[i], maxf(goal, 0.9), 2.5):
+				through = true
+				break
+		if not through:
+			for c in player.get_slide_collision_count():
+				var hit := player.get_slide_collision(c)
+				print("      ui=", UiManager.current, " pausa=", get_tree().paused, " choco con ", (hit.get_collider() as Node).get_path(), " en ", hit.get_position(), " camino ", path, " tramo ", i)
+			return false
+	return true
+
+
+## Va hasta `near` metros de un punto: camino completo por navmesh, salto al tramo final y caminata.
+func go(to: Vector3, near: float = 1.6, what: String = "") -> bool:
+	# La navmesh no entra a lo de Ysra: se sale y se entra por la puerta, como el jugador.
+	var inside := in_house(to)
+	if in_house(player.global_position) and not inside:
+		await door(false)
+	elif inside:
+		if not in_house(player.global_position):
+			await go(house_point(1.1, -4.6, to.y), 0.6, what)
+			await door(true)
+		return await walk_line(to, near) or check(false, "caminar " + what, "trabado dentro de la casa")
+	var path := route(player.global_position, to)
+	if path.is_empty() or flat_dist(path[-1], to) > 3.5:
+		return check(false, "camino " + what, "sin camino a %s (corta en %s)" % [to.round(), "-" if path.is_empty() else str(path[-1].round())])
+	var left := 0.0
+	for i in range(path.size() - 1, 0, -1):
+		var seg := path[i].distance_to(path[i - 1])
+		if left + seg > NEAR:
+			await teleport(path[i].lerp(path[i - 1], (NEAR - left) / seg))
+			path = route(player.global_position, to)
+			break
+		left += seg
+	if not await walk_path(path, near) and flat_dist(player.global_position, to) > near + 0.6:
+		return check(false, "caminar " + what, "trabado yendo a %s" % to.round())
+	return true
+
+
+func house_point(x: float, z: float, y: float) -> Vector3:
+	var at := PoiRescoldo.ysra_point(x, z)
+	return Vector3(at.x, y, at.y)
+
+
+func in_house(p: Vector3) -> bool:
+	var v := Vector3(p.x - PoiRescoldo.YSRA.x, 0, p.z - PoiRescoldo.YSRA.y).rotated(Vector3.UP,
+		-RegionKit.face(PoiRescoldo.YSRA.x, PoiRescoldo.YSRA.y, PoiRescoldo.C.x, PoiRescoldo.C.y)) / PoiRescoldo.YSRA_SCALE
+	return absf(v.x) < 3.2 and absf(v.z) < 2.8
+
+
+func door(entering: bool) -> void:
+	var points: Array = [Vector2(1.1, -1.6), Vector2(1.1, -4.2)]
+	if entering:
+		points.reverse()
+	for p: Vector2 in points:
+		if not await walk_line(house_point(p.x, p.y, player.global_position.y), 0.35, 5.0):
+			check(false, "puerta de lo de Ysra", "trabado al %s" % ("entrar" if entering else "salir"))
+
+
+func interactable(uid: String) -> Interactable:
+	for n: Node in get_tree().get_nodes_in_group(&"interactable"):
+		var a := n as Interactable
+		if a and (String(a.uid) == uid or String(a.uid) == "valle/" + uid):
+			return a
+	return null
+
+
+## Enfoca el objeto con la mira (como el jugador) y aprieta F.
+func use(node: Interactable, what: String) -> bool:
+	if node == null:
+		return check(false, what, "no existe el interactuable")
+	var center := node.global_position + Vector3.UP * minf(node.use_size.y * 0.5, 0.8)
+	if flat_dist(player.global_position, center) > 2.2 or in_house(center) != in_house(player.global_position):
+		if not await go(node.global_position, 1.9, what):
+			return false
+	for attempt in 9:
+		if attempt > 0:
+			var around := node.global_position + Vector3(1.9, 0, 0).rotated(Vector3.UP, TAU * attempt / 8.0)
+			await walk_line(around, 0.3, 2.0)
+		if attempt == 1:
+			# Puede haber quedado una pared en el medio: seguir el camino hasta pegarse.
+			if in_house(node.global_position):
+				await walk_line(node.global_position, 1.2, 3.0)
+			else:
+				await walk_path(route(player.global_position, node.global_position), 0.9)
+		face(center)
+		await frames(3)
+		if player.interactor.target == node:
+			await press(PlayerCommand.INTERACT)
+			return true
+	var t := player.interactor.target
+	var path := route(player.global_position, node.global_position)
+	return check(false, what, "no se puede enfocar (enabled=%s, foco=%s, a %.1f m, objeto en %s, camino termina en %s)" % [node.enabled,
+		t.name if t else "nada", player.global_position.distance_to(node.global_position), node.global_position,
+		"-" if path.is_empty() else str(path[-1])])
+
+
+func npc(id: StringName) -> Npc:
+	for n: Node in get_tree().get_nodes_in_group(&"npcs"):
+		if (n as Npc).npc_id == id:
+			return n as Npc
+	return null
+
+
+## Habla con el NPC y elige, en orden, las opciones cuyo texto se pasa.
+func talk(id: StringName, choices: Array, what: String) -> bool:
+	var who := npc(id)
+	if who == null:
+		return check(false, what, "no está el NPC " + id)
+	if GameSession.in_combat:
+		await clear_around(player.global_position, 36.0)
+	for i in 900:
+		if not who.walking and not GameSession.in_combat:
+			break
+		await frames(1)
+	if not await use(who.talk_area, what):
+		return false
+	await frames(2)
+	if UiManager.current != &"dialogo":
+		return check(false, what, "no se abrió el diálogo (%s, ánimo %s, combate %s, lejos %.1f)" % [UiManager.current, who.mood(), GameSession.in_combat,
+			who.global_position.distance_to(player.global_position)])
+	var screen: Node = UiManager.get("_screen")
+	for text: String in choices:
+		var options: Array = screen.call(&"options")
+		var found := options.filter(func(o: Dictionary) -> bool: return String(o.text) == text)
+		if found.is_empty():
+			var seen := options.map(func(o: Dictionary) -> String: return o.text)
+			UiManager.close()
+			return check(false, what, "falta la opción '%s' (hay %s)" % [text, seen])
+		screen.call(&"pick", found[0])
+		if UiManager.current != &"dialogo":
+			break
+	UiManager.close()
+	await frames(3)
+	return true
+
+
+func enemies(id: StringName, around: Vector3, radius: float) -> Array:
+	return get_tree().get_nodes_in_group(&"enemies").filter(func(n: Node) -> bool:
+		var e := n as Enemy
+		return e != null and not e.is_dead() and not e.is_queued_for_deletion() \
+			and (id == &"" or e.def.id == id) and e.global_position.distance_to(around) < radius)
+
+
+## Ataca con el arma hasta que el enemigo muera.
+func kill(e: Enemy, seconds: float = 40.0) -> bool:
+	var ticks := 0
+	while is_instance_valid(e) and not e.is_dead() and ticks < seconds * 60:
+		if player.dead:
+			return false
+		var at := e.global_position
+		if flat_dist(player.global_position, at) > 2.0:
+			if flat_dist(player.global_position, at) > 14.0 or absf(at.y - player.global_position.y) > 2.0:
+				await teleport(route(player.global_position, at)[-1] if route(player.global_position, at).size() > 0 else at)
+			await walk_line(at, 1.7, 0.5)
+			ticks += 30
+		if not is_instance_valid(e):
+			break
+		# Stats generosas: acá se prueba el recorrido, no la dificultad (la muerte se prueba con el jefe).
+		player.combatant.health = player.combatant.max_health()
+		face(e.combatant.aim_point())
+		await press(PlayerCommand.ATTACK, 2)
+		await frames(14)
+		ticks += 18
+	return not is_instance_valid(e) or e.is_dead()
+
+
+## Mata enemigos (del tipo dado) hasta que avance el paso.
+func hunt(q: StringName, id: StringName, around: Vector3, radius: float = 45.0) -> bool:
+	var step := step_id(q)
+	await frames(20)
+	for n in 12:
+		if step_id(q) != step:
+			break
+		var list := enemies(id, around, radius)
+		if list.is_empty():
+			await frames(60)
+			continue
+		list.sort_custom(func(a: Enemy, b: Enemy) -> bool:
+			return a.global_position.distance_to(player.global_position) < b.global_position.distance_to(player.global_position))
+		if not await kill(list[0]):
+			print("      no pude matar a ", (list[0] as Enemy).def.id if is_instance_valid(list[0]) else "?")
+	return await passed(q, step, 2.0, "quedan %d %s cerca" % [enemies(id, around, radius).size(), id])
+
+
+func pos_of(uid: String) -> Vector3:
+	var a := interactable(uid)
+	return a.global_position if a else Vector3.ZERO
+
+
+func zone(id: String) -> Vector3:
+	for n: Node in World.current.level_root.find_children("Zona_" + id, "Area3D", true, false):
+		var at := (n as Node3D).global_position
+		return Vector3(at.x, World.current.level_root.call(&"height_at", at.x, at.z), at.z)
+	return Vector3.ZERO
+
+
+func reach(q: StringName, id: String) -> bool:
+	var step := step_id(q)
+	await go(zone(id), 3.0, id)
+	return await passed(q, step)
+
+
+## Banco de hechizos real: abre la pantalla en el mundo, pone las runas y la inscribe en Q.
+func forge(element: StringName, form: StringName, what: String) -> bool:
+	if not await use(interactable("banco_rescoldo"), what):
+		return false
+	await frames(2)
+	if UiManager.current != &"banco_hechizos":
+		return check(false, what, "no abrió el banco")
+	var screen: Node = UiManager.get("_screen")
+	# Poner una runa ya puesta la saca.
+	var i := 0
+	for rune: StringName in [element, form]:
+		if (screen.get(&"picked") as Array)[i] != rune:
+			screen.call(&"put", i, rune)
+		i += 1
+	screen.call(&"inscribe", &"q")
+	UiManager.close()
+	await frames(3)
+	return true
+
+
+func cast_q() -> void:
+	player.combatant.mana = player.combatant.max_mana()
+	cmd.pitch = 0.0
+	await press(PlayerCommand.SKILL_Q, 3)
+	await frames(60)
+
+
+func buff() -> void:
+	# Estadísticas generosas: el bot prueba el recorrido, no la dificultad.
+	GameSession.character.attr[&"vitalidad"] = 400
+	GameSession.character.attr[&"destreza"] = 120
+	GameSession.character.attr[&"intelecto"] = 120
+	GameSession.character.attr[&"voluntad"] = 100
+	GameSession.character.attr[&"fortaleza"] = 100
+	GameSession.rebuild_stats()
+	player.combatant.refill()
+
+
+func loaded() -> void:
+	for i in 3000:
+		if not SceneRouter.busy and player:
+			break
+		await get_tree().process_frame
+	await frames(20)
+	# La navmesh se sincroniza en otro hilo; sin ventana el juego corre más rápido que eso.
+	var map := player.get_world_3d().navigation_map
+	for i in 600:
+		if NavigationServer3D.map_get_closest_point(map, player.global_position) != Vector3.ZERO:
+			break
+		OS.delay_msec(100)
+		await get_tree().physics_frame
+
+
+# ------------------------------------------------------------------ recorrido
+
+func _run() -> void:
+	await get_tree().process_frame
+	GameSession.new_game(SLOT, "Bot", &"normal")
+	await SceneRouter.start_game(SLOT)
+	await loaded()
+	var t0 := Time.get_ticks_msec()
+	await m1()
+	await m2()
+	await m3()
+	await save_reload()
+	await s1()
+	await s2()
+	await s3()
+	await s4()
+	await s5()
+	await m4_m5()
+	print("BOT %s: %d pasos bien, %d fallas (%.0f s)" % ["OK" if fails.is_empty() else "MAL", passes, fails.size(),
+		(Time.get_ticks_msec() - t0) / 1000.0])
+	for f in fails:
+		print("  - ", f)
+	SaveService.delete(SLOT)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func m1() -> void:
+	var house := PoiRescoldo.ysra_point(0, 0)
+	var ysra := npc(&"ysra")
+	check(Vector2(player.global_position.x, player.global_position.z).distance_to(house) < 3.0, "despertar dentro de la casa")
+	check(ysra != null and ysra.global_position.distance_to(player.global_position) < 2.5, "Ysra al lado al despertar",
+		"a %.1f m" % (ysra.global_position.distance_to(player.global_position) if ysra else -1.0))
+	for i in 20:
+		cmd.yaw += 0.15
+		await frames(1)
+	await passed(&"m1_despertar", "mirar")
+	for side: Vector2 in [Vector2(0, 1), Vector2(-1, 0), Vector2(0, -1), Vector2(1, 0), Vector2(0, 1), Vector2(0, -1)]:
+		cmd.move = side
+		await frames(30)
+	cmd.move = Vector2.ZERO
+	await passed(&"m1_despertar", "mover")
+	await press(PlayerCommand.JUMP)
+	await frames(40)
+	await passed(&"m1_despertar", "saltar")
+	await talk(&"ysra", ["Tengo que contarte algo.", "¿Dónde estoy?", "Me voy a mover un poco."], "m1 hablar con Ysra")
+	await passed(&"m1_despertar", "hablar")
+	await use(interactable("espada_mesa"), "m1 espada de la mesa")
+	await passed(&"m1_despertar", "agarrar")
+	check(player.combat.weapon_kind() == &"espada", "la espada queda en la mano")
+	var dummy := interactable("muneco_practica")
+	await go(dummy.global_position, 1.8, "muñeco")
+	for i in 8:
+		if step_id(&"m1_despertar") != "golpear":
+			break
+		face(dummy.global_position + Vector3.UP * 1.1)
+		await press(PlayerCommand.ATTACK)
+		await frames(40)
+	await passed(&"m1_despertar", "golpear")
+	cmd.move = Vector2(1, 0)
+	await press(PlayerCommand.DODGE)
+	cmd.move = Vector2.ZERO
+	await frames(30)
+	await passed(&"m1_despertar", "esquivar")
+	await use(interactable("cofre_ysra"), "m1 cofre del galpón")
+	await passed(&"m1_despertar", "abrir_cofre")
+	if step_id(&"m1_despertar") == "equipar":
+		var shield := GameSession.character.inventory.filter(func(i: ItemInstance) -> bool: return i.base_id == &"escudo_madera")
+		check(not shield.is_empty() and InventoryService.equip(shield[0].uid) == &"", "equipar el escudo desde el inventario")
+	await passed(&"m1_despertar", "equipar")
+	await go(dummy.global_position, 1.7, "muñeco")
+	face(dummy.global_position + Vector3.UP * 1.1)
+	cmd.buttons |= PlayerCommand.SECONDARY
+	await passed(&"m1_despertar", "bloquear", 8.0)
+	cmd.buttons &= ~PlayerCommand.SECONDARY
+	await talk(&"ysra", ["Tengo que contarte algo.", "Hice lo del patio.", "Voy."], "m1 volver con Ysra")
+	await passed(&"m1_despertar", "informar")
+	buff()
+
+
+func m2() -> void:
+	const Q := &"m2_fractura"
+	await reach(Q, "primera_fractura")
+	await hunt(Q, &"acechador", zone("primera_fractura"))
+	await use(interactable("fractura_primera_toque"), "m2 tocar la fractura")
+	await passed(Q, "tocar")
+	check(GameSession.character.runes.has(&"fuego") and GameSession.character.runes.has(&"proyectil"), "runas fuego y proyectil")
+	await forge(&"fuego", &"proyectil", "m2 forjar en el banco")
+	await passed(Q, "crear_hechizo")
+	await cast_q()
+	await passed(Q, "lanzar")
+	await talk(&"ysra", ["Sobre lo del bosque.", "La fractura me dio algo.", "No sé cómo lo hice.", "La traigo."], "m2 informar")
+	await passed(Q, "informar")
+
+
+func m3() -> void:
+	const Q := &"m3_runa"
+	await reach(Q, "atalaya_rota")
+	await hunt(Q, &"guardian", zone("atalaya_rota"))
+	await climb_tower()
+	await passed(Q, "tomar")
+	check(GameSession.character.runes.has(&"hielo"), "runa de hielo")
+	await forge(&"hielo", &"proyectil", "m3 forjar hielo")
+	await cast_q()
+	await passed(Q, "probar")
+	await talk(&"ysra", ["Sobre lo del bosque.", "Traje el frío de la atalaya.", "Voy a bajar."], "m3 informar")
+	await passed(Q, "informar")
+
+
+## La runa está arriba: se sube por las rampas de la torre, caminando.
+func climb_tower() -> void:
+	var rune := interactable("runa_hielo_atalaya")
+	var base := Vector3(135, World.current.level_root.call(&"height_at", 135.0, -25.0), -25)
+	var corners: Array[Vector2] = [Vector2(-3.9, -3.9), Vector2(3.9, -3.9), Vector2(3.9, 3.9), Vector2(-3.9, 3.9)]
+	await go(base + Vector3(-3.9, 0, -5.5), 0.8, "pie de la atalaya")
+	for i in 4:
+		var a := corners[i]
+		var b := corners[(i + 1) % 4]
+		var dir := (b - a).normalized()
+		for p: Vector2 in [a, a + dir * 0.9, b - dir * 0.9, b]:
+			if not await walk_line(base + Vector3(p.x, 0, p.y), 0.35, 5.0):
+				check(false, "subir la atalaya", "trabado en la rampa %d (altura %.1f)" % [i, player.global_position.y - base.y])
+				return
+	await walk_line(base + Vector3(-1.5, 0, -1.5), 0.6, 5.0)
+	check(player.global_position.y - base.y > 10.5, "subir la atalaya", "altura %.1f" % (player.global_position.y - base.y))
+	await use(rune, "m3 tomar la runa")
+
+
+func state_digest() -> String:
+	var c := GameSession.character.to_dict()
+	c.erase("stats_log")
+	var w := GameSession.world.to_dict()
+	for k: String in ["position", "yaw", "hour", "weather", "day"]:
+		w.erase(k)
+	return JSON.stringify(rounded(JSON.parse_string(JSON.stringify([c, w]))))
+
+
+## La última cifra de un float no sobrevive al guardado y no importa.
+func rounded(v: Variant) -> Variant:
+	if v is float:
+		return snappedf(v, 0.001)
+	if v is Array:
+		return (v as Array).map(rounded)
+	if v is Dictionary:
+		var out := {}
+		for k: Variant in v:
+			out[k] = rounded(v[k])
+		return out
+	return v
+
+
+func save_reload() -> void:
+	await frames(400)
+	var at := player.global_position
+	check(SaveService.save(SLOT) == OK, "guardar a mitad de partida")
+	var before := state_digest()
+	GameSession.new_game(0, "Otro", &"normal")
+	check(SaveService.load(SLOT) == OK, "cargar la ranura")
+	var after := state_digest()
+	var diff := 0
+	while diff < mini(before.length(), after.length()) and before[diff] == after[diff]:
+		diff += 1
+	check(before == after, "estado igual tras cargar", "difiere en …%s / …%s" % [before.substr(maxi(0, diff - 80), 160), after.substr(maxi(0, diff - 80), 160)])
+	await SceneRouter.start_game(SLOT)
+	await loaded()
+	check(player.global_position.distance_to(at) < 3.0, "reaparecés donde guardaste", "%.1f m" % player.global_position.distance_to(at))
+	buff()
+
+
+func s1() -> void:
+	const Q := &"s1_nara"
+	await talk(&"lio", ["¿Algún problema cerca?", "Busco a Nara.", "Se lo digo."], "s1 pedido de Lio")
+	await reach(Q, "campamento_nara") if step_id(Q) == "campamento" else check(true, "s1/campamento")
+	await clear_around(zone("campamento_nara"), 30.0)
+	await talk(&"nara", ["Te buscan en Rescoldo.", "Los espanto yo."], "s1 hablar con Nara")
+	await passed(Q, "encontrar")
+	await hunt(Q, &"acechador", zone("campamento_nara"))
+	await talk(&"nara", ["Listo, se fueron.", "El anillo."], "s1 elegir")
+	await passed(Q, "decidir")
+
+
+func s2() -> void:
+	const Q := &"s2_herramientas"
+	await talk(&"bram", ["Sobre tus herramientas.", "Te las traigo.", "Lo encuentro."], "s2 pedido de Bram")
+	await reach(Q, "mina_vieja")
+	await hunt(Q, &"esbirro_oseo", zone("mina_vieja"))
+	await use(interactable("herramientas_mina"), "s2 herramientas")
+	await passed(Q, "tomar")
+	await talk(&"bram", ["Sobre tus herramientas.", "Acá las tenés.", "Queda entre nosotros."], "s2 entregar")
+	await passed(Q, "entregar")
+
+
+func s3() -> void:
+	const Q := &"s3_santuario"
+	await talk(&"aldeana", ["¿Oír qué?", "Voy a mirarla.", "Sin vueltas."], "s3 pedido de Dina")
+	await reach(Q, "santuario_mudo")
+	await clear_around(pos_of("santuario_mudo_runa"), 25.0)
+	await use(interactable("santuario_mudo_runa"), "s3 mirar la campana")
+	await passed(Q, "badajo")
+	await talk(&"aldeana", ["Encontré algo en la campana.", "No estabas loca."], "s3 contar a Dina")
+	await passed(Q, "contar")
+
+
+func clear_around(at: Vector3, radius: float) -> void:
+	for e: Enemy in enemies(&"", at, radius):
+		if is_instance_valid(e):
+			await kill(e)
+
+
+func s4() -> void:
+	const Q := &"s4_materiales"
+	await talk(&"ysra", ["¿Precisás algo?", "Junto lo del invierno.", "Hecho."], "s4 pedido de Ysra")
+	for kind: StringName in [&"madera", &"hierba"]:
+		var nodes := get_tree().get_nodes_in_group(&"interactable").filter(func(n: Node) -> bool:
+			return n is ResourceNode and (n as ResourceNode).kind == String(kind))
+		var want := 20 if kind == &"madera" else 8
+		for n: ResourceNode in nodes:
+			if GameSession.resource(kind) >= want:
+				break
+			if n.depleted():
+				continue
+			if not await go(n.global_position, 1.6, "recurso " + String(n.uid)):
+				continue
+			await clear_around(player.global_position, 12.0)
+			if kind == &"madera":
+				for i in 8:
+					if n.depleted():
+						break
+					face(n.global_position + Vector3.UP * 1.2)
+					await press(PlayerCommand.ATTACK)
+					await frames(40)
+			else:
+				await use(n, "s4 juntar hierba")
+			await frames(60)
+			for d: Node in World.current.drops.get_children():
+				if not is_instance_valid(d):
+					continue
+				var drop := d as LootDrop
+				if drop and drop.resource == kind and not drop.is_queued_for_deletion():
+					await walk_line(drop.global_position, 0.4, 3.0)
+					await frames(20)
+		check(GameSession.resource(kind) >= want, "s4 juntar " + kind, "tengo %d de %d (%d fuentes)" % [GameSession.resource(kind), want, nodes.size()])
+	await talk(&"ysra", ["¿Precisás algo?", "Acá está la leña y la hierba.", "La capucha."], "s4 entregar")
+	await passed(Q, "elegir")
+
+
+func s5() -> void:
+	const Q := &"s5_luces"
+	await talk(&"lio", ["¿Algún problema cerca?", "Miro esas luces.", "Las miro lo justo."], "s5 pedido de Lio")
+	await reach(Q, "cueva_luces")
+	await clear_around(zone("cueva_luces"), 30.0)
+	for i in 3:
+		await use(interactable("luz_cueva_%d" % (i + 1)), "s5 apagar luz %d" % (i + 1))
+	await passed(Q, "luces")
+	await use(interactable("runa_gravedad_cueva"), "s5 runa")
+	await passed(Q, "runa")
+	check(GameSession.character.runes.has(&"gravedad"), "runa de gravedad")
+
+
+# ------------------------------------------------------------------ cripta
+
+var dungeon: DungeonBuilder:
+	get:
+		return World.current.level_root as DungeonBuilder
+
+
+func room_center(id: int) -> Vector3:
+	var room := dungeon.rooms[id]
+	return room.transform * room.markers(&"centro")[0].position
+
+
+## Pasos de sala en sala respetando cerraduras. Devuelve los enlaces a cruzar.
+func room_path(from: int, to: int) -> Array:
+	var prev := {from: []}
+	var queue := [from]
+	while not queue.is_empty():
+		var at: int = queue.pop_front()
+		for l: Dictionary in dungeon.layout.links:
+			var next: int = l.b if l.a == at else (l.a if l.b == at else -1)
+			if next < 0 or prev.has(next):
+				continue
+			var shut := dungeon.locks.any(func(s: ShortcutDoor) -> bool:
+				return s.get_meta(&"link") == l and not s.is_open() and s.key_flag == &"")
+			if shut or (l.lock == "llave" and not GameSession.flag(StringName(dungeon.get("_uid") + "_llave"), false)):
+				continue
+			prev[next] = prev[at] + [[l, next]]
+			queue.append(next)
+	return prev.get(to, [null])
+
+
+func fight_room(id: int) -> void:
+	var enc := dungeon.encounters.get(id) as DungeonEncounter
+	if enc == null or enc.boss:
+		return
+	enc.activate(World.current.actors)
+	await frames(10)
+	for n in 30:
+		var alive := enc.alive.filter(func(e: Variant) -> bool: return is_instance_valid(e) and not (e as Enemy).is_dead())
+		if alive.is_empty():
+			return
+		await kill(alive[0], 30.0)
+	check(false, "limpiar sala %s" % enc.name, "quedan %d" % enc.alive.size())
+
+
+## Camina sala por sala hasta `target`, peleando en cada una.
+func to_room(target: int) -> bool:
+	var from := dungeon.room_at(player.global_position)
+	if from == target:
+		return true
+	var path := room_path(maxi(from, 0), target)
+	if path == [null]:
+		return check(false, "cripta: ruta a la sala %d" % target, "cerrada desde %d" % from)
+	var at := maxi(from, 0)
+	for hop: Array in path:
+		var l: Dictionary = hop[0]
+		var socket: int = l.sa if l.a == at else l.sb
+		var mouth := dungeon.socket_transform(at, socket)
+		var inside := mouth.origin + mouth.basis.z * 1.3
+		var beyond := mouth.origin - mouth.basis.z * 1.5
+		if not await walk_path(route(player.global_position, inside), 0.6):
+			return check(false, "cripta: llegar a la puerta %d→%d" % [at, hop[1]], "%s" % inside.round())
+		for s: ShortcutDoor in dungeon.locks:
+			if s.get_meta(&"link") == l and not s.is_open():
+				face(s.global_position + Vector3.UP * 1.2)
+				await frames(3)
+				await press(PlayerCommand.INTERACT)
+				await frames(120)
+				check(s.is_open(), "cripta: abrir la reja con la llave")
+		if not await walk_line(beyond, 0.6, 8.0):
+			return check(false, "cripta: cruzar %d→%d" % [at, hop[1]], "trabado en %s" % player.global_position.round())
+		at = hop[1]
+		await frames(20)
+		await fight_room(at)
+	await walk_path(route(player.global_position, room_center(target)), 1.5)
+	return true
+
+
+func dungeon_node(match_: Callable) -> Node:
+	for n: Node in dungeon.find_children("*", "Area3D", true, false):
+		if n is Interactable and match_.call(n):
+			return n
+	return null
+
+
+func boss_enc() -> DungeonEncounter:
+	return dungeon.encounters.get(dungeon.layout.boss) as DungeonEncounter
+
+
+func boss() -> Boss:
+	var enc := boss_enc()
+	return enc.alive[0] as Boss if enc and not enc.alive.is_empty() and is_instance_valid(enc.alive[0]) else null
+
+
+func m4_m5() -> void:
+	const Q := &"m4_cripta"
+	await reach(Q, "cripta_fractura")
+	await clear_around(pos_of("cripta_portal"), 20.0)
+	await frames(400)
+	await use(interactable("cripta_portal"), "entrar a la cripta")
+	await frames(10)
+	await loaded()
+	if not check(dungeon != null and not dungeon.layout.is_empty(), "cripta generada"):
+		return
+	buff()
+	var ids: Dictionary = dungeon.layout.ids
+	await to_room(ids[9])
+	await fight_room(ids[9])
+	var chest := dungeon_node(func(n: Node) -> bool: return (n as Interactable).quest_id == &"cripta_cofre_bifurcacion") as Interactable
+	await use(chest, "m4 cofre de la bifurcación")
+	await passed(Q, "bifurcacion")
+	check(GameSession.character.runes.has(&"encadenamiento"), "runa de encadenamiento")
+	await to_room(ids[5])
+	await use(dungeon_node(func(n: Node) -> bool: return n is Shrine) as Interactable, "santuario de la cripta")
+	await frames(10)
+	check(GameSession.world.shrines.has(&"cripta/santuario"), "santuario de la cripta activado", "en combate %s, santuarios %s" % [GameSession.in_combat, GameSession.world.shrines.keys()])
+	if UiManager.current != &"":
+		UiManager.close()
+	await to_room(ids[12])
+	var key := dungeon_node(func(n: Node) -> bool: return n is DungeonKey) as Interactable
+	await use(key, "tomar la llave")
+	await to_room(ids[7])
+	await fight_room(ids[7])
+	await passed(Q, "elite")
+	check(GameSession.character.runes.has(&"area") and QuestService.state(Q) == &"completada", "m4 completa")
+	await boss_fight()
+
+
+func boss_fight() -> void:
+	const Q := &"m5_custodio"
+	await frames(400)
+	await to_room(dungeon.layout.boss)
+	await frames(60)
+	var b := boss()
+	if b:
+		await walk_line(b.home, 7.0)
+		await frames(10)
+	if not check(b != null and b.fighting, "el Custodio empieza la pelea", "sala %d (jefe %d), jefe %s en %s, centro %s" % [
+			dungeon.room_at(player.global_position), dungeon.layout.boss, b != null, b.home if b else Vector3.ZERO, room_center(dungeon.layout.boss)]):
+		return
+	await frames(150)
+	await walk_path(route(player.global_position, b.home), 3.0)
+	await frames(10)
+	check(not dungeon.get("_seals").is_empty(), "la arena se cierra")
+	# Morir a propósito: se vuelve al santuario y la pelea empieza de cero.
+	b.combatant.health = b.combatant.max_health() * 0.5
+	await frames(120)
+	player.combatant.health = 1.0
+	var hit := HitInfo.make(b.combatant, 100000.0, &"fisico", [&"melee"])
+	hit.blockable = false
+	hit.dodgeable = false
+	player.combatant.dodge_time = 0.0
+	player.combatant.receive(hit)
+	await frames(150)
+	check(player.dead and UiManager.current == &"muerte", "morir contra el jefe")
+	if UiManager.current == &"muerte":
+		(UiManager.get("_screen") as Node).call(&"_respawn")
+	await frames(400)
+	b = boss()
+	var shrine := dungeon_node(func(n: Node) -> bool: return n is Shrine) as Node3D
+	check(not player.dead and player.global_position.distance_to(shrine.global_position) < 4.0, "reaparecés en el santuario",
+		"a %.1f m" % player.global_position.distance_to(shrine.global_position))
+	check(b != null and not b.fighting and b.phase == 1 and b.combatant.health == b.combatant.max_health(), "jefe reiniciado")
+	check(dungeon.get("_seals").is_empty(), "la arena se vuelve a abrir")
+	buff()
+	await to_room(dungeon.layout.boss)
+	await walk_line(boss().home, 7.0)
+	var seen := {}
+	var braziers := 0
+	for i in 2000:
+		b = boss()
+		if b == null or b.is_dead() or player.dead:
+			break
+		seen[b.phase] = true
+		braziers = maxi(braziers, (b as BossCustodio).lit_braziers())
+		player.combatant.health = player.combatant.max_health()
+		player.combatant.stamina = player.combatant.max_stamina()
+		if flat_dist(player.global_position, b.global_position) > 2.6:
+			await walk_line(b.global_position, 2.3, 1.0)
+		face(b.combatant.aim_point())
+		await press(PlayerCommand.ATTACK)
+		await frames(12)
+	check(boss() == null or boss().is_dead(), "Custodio derrotado", "vida %.0f%%" % (100.0 * boss().combatant.health / boss().combatant.max_health()) if boss() else "")
+	check(seen.has(2) and seen.has(3), "fases 65 % y 30 %", str(seen.keys()))
+	check(braziers == 2, "aparecen los braseros", str(braziers))
+	await passed(Q, "jefe")
+	check(GameSession.character.runes.has(&"explosion"), "runa de explosión")
+	check(dungeon.get("_seals").is_empty(), "la arena se abre al ganar")
+	await frames(400)
+	var portal := dungeon_node(func(n: Node) -> bool: return n is Portal) as Interactable
+	await use(portal, "portal de salida")
+	await frames(10)
+	await loaded()
+	check(World.current.level_root is Region and GameSession.world.region == &"valle", "de vuelta en el valle")
+	await talk(&"ysra", ["Sobre lo del bosque.", "El Custodio cayó.", "Voy a volver."], "m5 contar a Ysra")
+	await passed(Q, "informar")
+	check(QuestService.state(Q) == &"completada", "Acto I completo")
