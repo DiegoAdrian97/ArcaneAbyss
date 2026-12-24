@@ -50,7 +50,7 @@ func _correr() -> void:
 		await _desglose(1.0)
 		get_tree().quit()
 		return
-	for q: String in ["alto", "ultra", "medio"]:
+	for q: String in (["mac", "bajo", "medio"] if OS.get_name() == "macOS" else ["alto", "ultra", "medio"]):
 		await _pasada(q, false)
 	await _pasada("auto", true)
 	await _cripta()

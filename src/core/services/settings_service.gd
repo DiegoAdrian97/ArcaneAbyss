@@ -25,6 +25,9 @@ const ACTIONS := {
 	&"mapa": "k:M", &"misiones": "k:L", &"personaje": "k:P", &"construir": "k:B", &"pausa": "k:Escape",
 }
 
+## Tecla libre junto a Shift. En Mac, Ctrl + clic es clic derecho: correr con Ctrl y pegar bloquearía.
+static var spare_key: String = "k:" + OS.get_keycode_string(KEY_ALT if OS.get_name() == "macOS" else KEY_CTRL)
+
 ## Versión del cfg: sube cuando hay que corregir algo guardado.
 const CFG_VERSION := 3
 
@@ -39,6 +42,7 @@ func _ready() -> void:
 func load_settings() -> void:
 	_values = DEFAULTS.duplicate(true)
 	_binds.assign(ACTIONS)
+	_binds[&"correr"] = spare_key
 	var cfg := ConfigFile.new()
 	if cfg.load(path) == OK:
 		for section: StringName in DEFAULTS:
@@ -90,8 +94,8 @@ func set_value(section: StringName, key: StringName, value: Variant) -> void:
 	_values[section][key] = value
 	if key == &"shift_mode":
 		var sprint: bool = value == "correr"
-		_binds[&"correr"] = "k:Shift" if sprint else "k:Ctrl"
-		_binds[&"esquivar"] = "k:Ctrl" if sprint else "k:Shift"
+		_binds[&"correr"] = "k:Shift" if sprint else spare_key
+		_binds[&"esquivar"] = spare_key if sprint else "k:Shift"
 		_apply_bind(&"correr")
 		_apply_bind(&"esquivar")
 	if key in [&"window_mode", &"vsync", &"max_fps"]:
@@ -154,6 +158,7 @@ func remap(action: StringName, event: InputEvent, swap: bool = false) -> StringN
 
 func reset_binds() -> void:
 	_binds.assign(ACTIONS)
+	_binds[&"correr"] = spare_key
 	for action: StringName in ACTIONS:
 		_apply_bind(action)
 	save_settings()

@@ -103,7 +103,7 @@ func _pct(v: float) -> String:
 	return "%d %%" % roundi(v * 100.0)
 
 func _tab_video() -> void:
-	_set_row("Calidad gráfica", &"video", &"calidad", [["auto", "Automática (%s)" % GfxQuality.preset], ["bajo", "Baja"], ["medio", "Media"], ["alto", "Alta"], ["ultra", "Ultra"]])
+	_set_row("Calidad gráfica", &"video", &"calidad", [["auto", "Automática (%s)" % GfxQuality.preset], ["bajo", "Baja"]] + ([["mac", "MacBook"]] if OS.get_name() == "macOS" else []) + [["medio", "Media"], ["alto", "Alta"], ["ultra", "Ultra"]])
 	_bool_row("Resolución dinámica", &"video", &"resolucion_dinamica", "Baja la resolución 3D para sostener los cuadros.")
 	_set_row("Modo de ventana", &"video", &"window_mode", [["exclusivo", "Pantalla completa exclusiva"], ["completa", "Pantalla completa"], ["ventana", "Ventana"]])
 	_bool_row("Sincronización vertical", &"video", &"vsync")
@@ -152,7 +152,7 @@ func _tab_juego() -> void:
 	_slider_row("Opacidad del radar", &"gameplay", &"radar_opacity", 0.4, 1.0, 0.1, _pct)
 
 func _tab_controles() -> void:
-	_set_row("Tecla Shift", &"controls", &"shift_mode", [["esquivar", "Esquivar (Ctrl corre)"], ["correr", "Correr (Ctrl esquiva)"]])
+	_set_row("Tecla Shift", &"controls", &"shift_mode", [["esquivar", "Esquivar (%s corre)" % SettingsService.spare_key.substr(2)], ["correr", "Correr (%s esquiva)" % SettingsService.spare_key.substr(2)]])
 	_slider_row("Sensibilidad del mouse", &"controls", &"sensitivity", 0.05, 1.0, 0.01, _pct)
 	_bool_row("Invertir cámara vertical", &"controls", &"invert_y")
 	_holds()

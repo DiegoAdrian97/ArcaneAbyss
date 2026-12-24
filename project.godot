@@ -19,6 +19,7 @@ gdscript/warnings/narrowing_conversion=0
 
 [display]
 
+window/dpi/allow_hidpi.macos=false
 window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"

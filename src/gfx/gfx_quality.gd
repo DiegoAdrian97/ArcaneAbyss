@@ -9,15 +9,20 @@ const GPU_TABLE: Array = [
 	["RTX 50", "ultra"], ["RX 66", "ultra"], ["RX 67", "ultra"], ["RX 68", "ultra"], ["RX 69", "ultra"], ["RX 7", "ultra"], ["RX 9", "ultra"],
 	["RTX 3050", "alto"], ["GTX 1650 SUPER", "alto"], ["GTX 1660", "alto"], ["GTX 1070", "alto"], ["GTX 1080", "alto"],
 	["RX 580", "alto"], ["RX 590", "alto"], ["RX 5600", "alto"], ["RX 5700", "alto"],
-	["GTX 1650", "medio"], ["GTX 1060", "medio"], ["GTX 1050", "bajo"], ["APPLE M", "medio"],
+	["GTX 1650", "medio"], ["GTX 1060", "medio"], ["GTX 1050", "bajo"], ["APPLE M1", "mac"], ["APPLE M", "medio"],
 	["UHD", "bajo"], ["IRIS", "bajo"], ["VEGA", "bajo"],
 ]
-## escala_modo: 0 bilinear, 1 FSR1, 2 FSR2 (temporal AA). aa: 0 none, 1 FXAA, 2 SMAA.
+## escala_modo: 0 bilinear, 1 FSR1, 2 FSR2 (temporal AA), 3 MetalFX espacial, 4 MetalFX temporal (solo Mac; Godot cae solo a FSR2). aa: 0 none, 1 FXAA, 2 SMAA.
 const PRESETS: Dictionary = {
 	"bajo": {"escala": 0.67, "escala_modo": 1, "aa": 1, "sombra_tam": 2048, "sombra_dist": 45.0, "cascadas": 2,
 		"filtro_sombra": 1, "atlas_pos": 2048, "luces_sombra": 1, "ssao": false, "ssao_cal": 0, "ssil": false,
 		"ssr": false, "sdfgi": false, "volumetrica": false, "vol_tam": 48, "vol_prof": 48, "glow": true,
 		"contacto": false, "pasto_densidad": 0.3, "pasto_dist": 25.0, "lod": 4.0, "particulas": 0.4, "decals": 32, "aniso": 2},
+	# MacBook Air M1: mitad de GPU que la GTX 1650 Super, sin ventilador y con la memoria compartida.
+	"mac": {"escala": 0.7, "escala_modo": 4, "aa": 0, "sombra_tam": 2048, "sombra_dist": 50.0, "cascadas": 2,
+		"filtro_sombra": 1, "atlas_pos": 2048, "luces_sombra": 1, "ssao": false, "ssao_cal": 0, "ssil": false,
+		"ssr": false, "sdfgi": false, "volumetrica": false, "vol_tam": 48, "vol_prof": 48, "glow": true,
+		"contacto": false, "pasto_densidad": 0.4, "pasto_dist": 28.0, "lod": 3.0, "particulas": 0.6, "decals": 48, "aniso": 2},
 	"medio": {"escala": 0.77, "escala_modo": 2, "aa": 0, "sombra_tam": 2048, "sombra_dist": 65.0, "cascadas": 4,
 		"filtro_sombra": 2, "atlas_pos": 2048, "luces_sombra": 2, "ssao": true, "ssao_cal": 1, "ssil": false,
 		"ssr": false, "sdfgi": false, "volumetrica": true, "vol_tam": 64, "vol_prof": 48, "glow": true,
@@ -33,7 +38,7 @@ const PRESETS: Dictionary = {
 }
 ## Effects dropped, in order, when minimum scale is still not enough.
 const STEP_DOWN: Array = [["sdfgi", false], ["ssil", false], ["ssr", false], ["sombra_tam", 2048], ["contacto", false],
-	["ssao_cal", 1], ["filtro_sombra", 1], ["vol_tam", 64], ["luces_sombra", 2], ["volumetrica", false], ["ssao", false]]
+	["ssao_cal", 1], ["filtro_sombra", 1], ["vol_tam", 64], ["luces_sombra", 2], ["volumetrica", false], ["ssao", false], ["escala_modo", 3]]
 const BUDGET_MS := 15.5
 const MIN_SCALE := 0.6
 
@@ -47,6 +52,10 @@ var _fast_windows := 0
 var _slow_windows := 0
 var _step := 0
 var _cooldown := 2.0
+var _last_usec := 0
+var _blind := false ## La placa no informa sus tiempos.
+var _patience := 16
+var _since_up := 1000 ## Ventanas desde la última subida.
 
 
 func _ready() -> void:
@@ -146,25 +155,37 @@ func _apply_values() -> void:
 
 
 func _process(delta: float) -> void:
+	var now := Time.get_ticks_usec()
+	var frame := (now - _last_usec) / 1000.0
+	_last_usec = now
 	if not dynamic:
 		return
 	_cooldown -= delta
 	if _cooldown > 0.0:
 		return
 	var gpu := RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())
-	if gpu <= 0.0:
-		return
-	_sum += gpu
+	# Metal puede no medir la GPU: ahí manda lo que tarda el cuadro, sin dejar que un tirón suelto pese de más.
+	var cap := 1000.0 / clampf(Engine.max_fps if Engine.max_fps > 0 else 60, 30, 60)
+	_blind = gpu <= 0.0
+	_sum += minf(frame, cap * 2.0) if _blind else gpu
 	_count += 1
 	if _count < 30:
 		return
 	var avg := _sum / _count
 	_sum = 0.0
 	_count = 0
-	if avg > BUDGET_MS:
+	_judge(avg, cap * 1.06 if _blind else BUDGET_MS)
+
+
+## Una ventana de 30 cuadros: `avg` ms contra `limit` ms.
+func _judge(avg: float, limit: float) -> void:
+	if avg > limit:
+		if _blind and _since_up < 6: # el último intento de subir no aguantó: el próximo, más tarde
+			_patience = mini(_patience * 2, 256)
+		_since_up = 1000
 		_fast_windows = 0
 		if scale > MIN_SCALE + 0.001:
-			_set_scale(scale - (0.1 if avg > BUDGET_MS * 1.35 else 0.05))
+			_set_scale(scale - (0.1 if avg > limit * 1.35 else 0.05))
 		else:
 			_slow_windows += 1
 			# shortcut: effects only step down (never back up) until the preset is re-applied, to avoid oscillation.
@@ -178,9 +199,12 @@ func _process(delta: float) -> void:
 				_apply_values()
 	else:
 		_slow_windows = 0
-		_fast_windows = _fast_windows + 1 if avg < BUDGET_MS * 0.8 else 0
-		if _fast_windows >= 4 and scale < 1.0:
+		_since_up += 1
+		# A ciegas no se sabe cuánto sobra: se prueba subir de a poco, y cada vez con más espera.
+		_fast_windows = _fast_windows + 1 if _blind or avg < limit * 0.8 else 0
+		if _fast_windows >= (_patience if _blind else 4) and scale < 1.0:
 			_fast_windows = 0
+			_since_up = 0
 			_set_scale(scale + 0.05)
 
 
