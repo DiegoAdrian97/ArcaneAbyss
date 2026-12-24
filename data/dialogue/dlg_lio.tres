@@ -1,0 +1,157 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_c5tnr"]
+
+[resource]
+script = ExtResource("1_c5tnr")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "chisme",
+"text": "¿Qué se dice?"
+}, {
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "lio",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "¿Qué tenés para vender?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "problemas",
+"text": "¿Algún problema cerca?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Nada por hoy."
+}],
+"speaker": "Lio",
+"text": "¿Chisme, trago o las dos cosas?"
+}, {
+"id": "chisme",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "deysra",
+"text": "¿Y de Ysra?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Buen material."
+}],
+"speaker": "Lio",
+"text": "Que Bram le habla al yunque. Que Dina oye campanas. Que Tobías vendió la misma pala tres veces al mismo tipo."
+}, {
+"id": "deysra",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No escuché nada."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Gracias por decírmelo."
+}],
+"speaker": "Lio",
+"text": "Que enterró a dos hijos y no habla de eso. Y que hace sopa para tres desde entonces. Eso no te lo dije."
+}, {
+"id": "problemas",
+"options": [{
+"conditions": [{
+"id": "s1_nara",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m1_despertar",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "s1_nara",
+"type": "quest_start"
+}],
+"next": "nara",
+"text": "Busco a Nara."
+}, {
+"conditions": [{
+"id": "s5_luces",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m2_fractura",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "s5_luces",
+"type": "quest_start"
+}],
+"next": "luces",
+"text": "Miro esas luces."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Después veo."
+}],
+"speaker": "Lio",
+"text": "Nara no volvió. Y los pastores andan atrás de unas luces en el sudoeste. Elegí tu desgracia."
+}, {
+"id": "nara",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Se lo digo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "nara2",
+"text": "¿Y si no está bien?"
+}],
+"speaker": "Lio",
+"text": "Campamento al noroeste, pasando el río. Si está bien, decile que la cuenta sigue abierta."
+}, {
+"id": "nara2",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Voy."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Va a estar bien."
+}],
+"speaker": "Lio",
+"text": "Entonces cerrás la cuenta vos y no me contás cómo la encontraste."
+}, {
+"id": "luces",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Las miro lo justo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "¿Cuánto es lo justo?"
+}],
+"speaker": "Lio",
+"text": "Son lindas, según los que volvieron. No las mires mucho."
+}])
+id = &"dlg_lio"
+display_name = "Lio"

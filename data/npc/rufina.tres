@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_nht21"]
+
+[resource]
+script = ExtResource("1_nht21")
+region = &"marjal"
+dialogue = &"dlg_rufina"
+scene_path = "res://assets/models/chars/anciana_ysra.tscn"
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 6,
+"point": "palafitos_secadero"
+}, {
+"anim": "sit",
+"hour": 18,
+"point": "palafitos_hamaca"
+}])
+greetings = {
+1: ["Sentate donde no esté mojado. No hay.", "Yo cuento redes. No me hagas perder la cuenta."],
+10: ["Cuarenta y una, cuarenta y dos. Hola."],
+25: ["Te hice un nudo para la suerte. No lo desates."],
+50: ["Las redes salen llenas cuando pasás. Peces raros, con la boca abierta."],
+75: ["Perdí la cuenta. Primera vez desde que enviudé."],
+"extra": [{
+"conditions": [],
+"hours": [20, 6],
+"lines": ["A esta hora las redes se mueven solas. No las mires."]
+}, {
+"conditions": [{
+"id": "m7_ecos",
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Desde lo del árbol el agua no contesta. Contestaba lindo mi madre."]
+}]
+}
+id = &"rufina"
+display_name = "Rufina"

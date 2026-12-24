@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_hbyf1"]
+
+[resource]
+script = ExtResource("1_hbyf1")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_04",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Lápida sin nombre",
+"text": "Aquí yace quien tocó la piedra que flotaba. Volvió hablando con palabras que nadie le enseñó, hizo florecer el manzano en julio y después se apagó, contento. No lo lloren demasiado. El manzano sigue dando fruta y es, sin discusión, la mejor del valle."
+}])
+id = &"nota_04"
+display_name = "Lápida sin nombre"
+description = "nota/valle"

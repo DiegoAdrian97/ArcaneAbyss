@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_7uu2r"]
+
+[resource]
+script = ExtResource("1_7uu2r")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "huerta",
+"text": "¿Cómo viene la huerta?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "nove",
+"text": "¿Alguna novedad?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Siga nomás."
+}],
+"speaker": "Ramón",
+"text": "¿Precisa algo? Tengo las manos con barro."
+}, {
+"id": "huerta",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Me alegro."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Se lo ve gris."
+}],
+"speaker": "Ramón",
+"text": "Gris por fuera, verde por dentro. Como yo."
+}, {
+"id": "nove",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "La voy a ver."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Descanse."
+}],
+"speaker": "Ramón",
+"text": "Mi vecina Dina anda con lo de la campana. Yo oigo ronquidos, que es lo mío."
+}])
+id = &"dlg_aldeano"
+display_name = "Ramón"

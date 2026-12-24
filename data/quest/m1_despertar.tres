@@ -1,0 +1,136 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_k668f"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_rt5j3"]
+
+[sub_resource type="Resource" id="Resource_k668f"]
+script = ExtResource("2_rt5j3")
+id = &"mirar"
+text = "Mirá alrededor"
+type = &"tutorial_action"
+target = &"mirar"
+hint = "Mové el mouse para mirar."
+marker = &"ysra"
+
+[sub_resource type="Resource" id="Resource_rt5j3"]
+script = ExtResource("2_rt5j3")
+id = &"mover"
+text = "Levantate y caminá"
+type = &"tutorial_action"
+target = &"mover"
+hint = "Caminá con {mover_adelante} {mover_izquierda} {mover_atras} {mover_derecha}."
+
+[sub_resource type="Resource" id="Resource_42x1x"]
+script = ExtResource("2_rt5j3")
+id = &"saltar"
+text = "Saltá el baúl volcado"
+type = &"tutorial_action"
+target = &"saltar"
+hint = "Saltá con {saltar}."
+
+[sub_resource type="Resource" id="Resource_0d8ww"]
+script = ExtResource("2_rt5j3")
+id = &"hablar"
+text = "Hablá con Ysra"
+type = &"tutorial_action"
+target = &"hablar"
+hint = "Mirala de cerca y apretá {interactuar}."
+marker = &"ysra"
+
+[sub_resource type="Resource" id="Resource_valht"]
+script = ExtResource("2_rt5j3")
+id = &"agarrar"
+text = "Agarrá la espada de la mesa"
+type = &"tutorial_action"
+target = &"agarrar"
+effects = Array[Dictionary]([{
+"id": "espada_oxidada",
+"type": "item"
+}, {
+"id": "m1_espada",
+"type": "flag",
+"value": true
+}])
+hint = "Con la mira encima, {interactuar}."
+marker = &"espada_mesa"
+
+[sub_resource type="Resource" id="Resource_a2t6j"]
+script = ExtResource("2_rt5j3")
+id = &"golpear"
+text = "Golpeá el muñeco del patio"
+type = &"tutorial_action"
+target = &"golpear"
+count = 3
+hint = "Atacá con {atacar}."
+marker = &"muneco_practica"
+
+[sub_resource type="Resource" id="Resource_cljg7"]
+script = ExtResource("2_rt5j3")
+id = &"esquivar"
+text = "Esquivá la bolsa que cuelga"
+type = &"tutorial_action"
+target = &"esquivar"
+hint = "Apretá {esquivar} mientras te movés. Gasta resistencia."
+marker = &"muneco_practica"
+
+[sub_resource type="Resource" id="Resource_t0epu"]
+script = ExtResource("2_rt5j3")
+id = &"abrir_cofre"
+text = "Abrí el cofre del galpón"
+type = &"tutorial_action"
+target = &"abrir_cofre"
+effects = Array[Dictionary]([{
+"id": "escudo_madera",
+"type": "item"
+}, {
+"id": "m1_escudo",
+"type": "flag",
+"value": true
+}])
+hint = "{interactuar} sobre el cofre."
+marker = &"cofre_ysra"
+
+[sub_resource type="Resource" id="Resource_vv6k3"]
+script = ExtResource("2_rt5j3")
+id = &"equipar"
+text = "Equipá el escudo"
+type = &"equip"
+target = &"escudo_madera"
+hint = "Abrí el inventario con {inventario} y equipalo."
+
+[sub_resource type="Resource" id="Resource_o6xht"]
+script = ExtResource("2_rt5j3")
+id = &"bloquear"
+text = "Cubrite del golpe"
+type = &"tutorial_action"
+target = &"bloquear"
+hint = "Mantené {secundario} para bloquear. Justo a tiempo, devolvés el golpe."
+marker = &"muneco_practica"
+
+[sub_resource type="Resource" id="Resource_vcfvy"]
+script = ExtResource("2_rt5j3")
+id = &"informar"
+text = "Volvé con Ysra"
+type = &"interact"
+target = &"charla_ysra_m1"
+marker = &"ysra"
+
+[resource]
+script = ExtResource("1_k668f")
+main = true
+region = &"valle"
+steps = Array[ExtResource("2_rt5j3")]([SubResource("Resource_k668f"), SubResource("Resource_rt5j3"), SubResource("Resource_42x1x"), SubResource("Resource_0d8ww"), SubResource("Resource_valht"), SubResource("Resource_a2t6j"), SubResource("Resource_cljg7"), SubResource("Resource_t0epu"), SubResource("Resource_vv6k3"), SubResource("Resource_o6xht"), SubResource("Resource_vcfvy")])
+rewards = {
+"flags": {
+"m1_hecho": true
+},
+"resources": {
+"oro": 20
+},
+"xp": 150
+}
+auto_start = true
+skippable = true
+id = &"m1_despertar"
+display_name = "Despertar"
+description = "Abrís los ojos en una casa que huele a sopa. La vieja Ysra quiere saber si todavía servís para algo."

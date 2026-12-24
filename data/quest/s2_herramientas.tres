@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_ebrmt"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_2hawe"]
+
+[sub_resource type="Resource" id="Resource_ebrmt"]
+script = ExtResource("2_2hawe")
+id = &"mina"
+text = "Andá a la Mina Vieja, al sudeste"
+type = &"reach"
+target = &"mina_vieja"
+marker = &"mina_vieja"
+
+[sub_resource type="Resource" id="Resource_2hawe"]
+script = ExtResource("2_2hawe")
+id = &"huesos"
+text = "Sacá a los inquilinos"
+type = &"kill"
+target = &"esbirro_oseo"
+count = 3
+marker = &"mina_vieja"
+
+[sub_resource type="Resource" id="Resource_0qcor"]
+script = ExtResource("2_2hawe")
+id = &"tomar"
+text = "Recuperá las herramientas"
+type = &"interact"
+target = &"herramientas_mina"
+effects = Array[Dictionary]([{
+"id": "herramientas_bram",
+"type": "item"
+}])
+marker = &"mina_vieja"
+
+[sub_resource type="Resource" id="Resource_ny82r"]
+script = ExtResource("2_2hawe")
+id = &"entregar"
+text = "Devolvéselas a Bram"
+type = &"interact"
+target = &"charla_bram_herramientas"
+marker = &"bram"
+
+[resource]
+script = ExtResource("1_ebrmt")
+act = 0
+giver = &"bram"
+region = &"valle"
+level = 3
+steps = Array[ExtResource("2_2hawe")]([SubResource("Resource_ebrmt"), SubResource("Resource_2hawe"), SubResource("Resource_0qcor"), SubResource("Resource_ny82r")])
+rewards = {
+"flags": {
+"descuento_bram": true,
+"herreria_encendida": true,
+"receta_bram": true
+},
+"resources": {
+"oro": 60
+},
+"xp": 353
+}
+prerequisites = Array[StringName]([&"m1_despertar"])
+id = &"s2_herramientas"
+display_name = "El orgullo del herrero"
+description = "Bram dejó sus herramientas en la Mina Vieja. Jura que no salió corriendo."

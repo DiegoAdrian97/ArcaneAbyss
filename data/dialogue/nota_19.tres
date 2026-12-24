@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_033re"]
+
+[resource]
+script = ExtResource("1_033re")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_19",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Aviso de la Ciudad Invertida",
+"text": "Vecinos: desde el martes el abajo queda arriba. Aten las ollas. Los niños dormirán con cinturón. Quien encuentre una torre caída al cielo, avise al consejo. No se alarmen, el maestro asegura que es transitorio y que en cuanto termine la frase vuelve todo."
+}])
+id = &"nota_19"
+display_name = "Aviso de la Ciudad Invertida"
+description = "nota/abismo"

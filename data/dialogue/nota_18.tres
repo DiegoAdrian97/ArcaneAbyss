@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_a86bq"]
+
+[resource]
+script = ExtResource("1_a86bq")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_18",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Placa de la Forja Dormida",
+"text": "Aquí se fundieron los cuernos que debían sonar más fuerte que él, para taparle la voz. Sonaron un siglo entero. Él no alzó la suya ni una vez. Los hornos siguen prendidos porque nadie quiso ser el último en irse."
+}])
+id = &"nota_18"
+display_name = "Placa de la Forja Dormida"
+description = "nota/abismo"

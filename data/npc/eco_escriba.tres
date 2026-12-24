@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vqcxa"]
+
+[resource]
+script = ExtResource("1_vqcxa")
+region = &"abismo"
+dialogue = &"dlg_eco_escriba"
+scene_path = "res://assets/models/chars/erudito.tscn"
+greetings = {
+1: ["No me interrumpa, estoy copiando."],
+50: ["Su letra ya figura en mis márgenes. No la escribí yo."]
+}
+id = &"eco_escriba"
+display_name = "Eco de un escriba"

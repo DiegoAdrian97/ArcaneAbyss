@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_jrvof"]
+
+[resource]
+script = ExtResource("1_jrvof")
+region = &"valle"
+dialogue = &"dlg_aldeano"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 6,
+"point": "rescoldo_huerta"
+}, {
+"anim": "sit",
+"hour": 19,
+"point": "taberna_mesa"
+}, {
+"anim": "sit",
+"hour": 23,
+"point": "casa_ramon"
+}])
+greetings = {
+1: ["Vos sos el de la zanja. Era mi zanja.", "No piso el bosque. Tengo puerros."],
+10: ["Buena mano para el muñeco, dicen. Los puerros no se defienden solos tampoco."],
+25: ["Mi mujer quiere que te convide. Vino aguado, pero con ganas."],
+50: ["Le puse tu nombre a un chancho. Con respeto."],
+75: ["Yo me saco el sombrero y sigo de largo, si no le molesta."],
+"extra": [{
+"conditions": [],
+"lines": ["Lluvia. Los puerros agradecen. Mis rodillas no."],
+"weather": ["lluvia"]
+}, {
+"conditions": [{
+"id": "m2_fractura",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m3_runa",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Cae menos ceniza en la huerta. Algo habrás hecho, o algo habrá dejado de hacer."]
+}, {
+"conditions": [{
+"id": "final",
+"type": "flag",
+"value": "sellar"
+}],
+"lines": ["Primer puerro sin ceniza. Tiene gusto a puerro. Una desilusión."]
+}]
+}
+id = &"aldeano"
+display_name = "Ramón"

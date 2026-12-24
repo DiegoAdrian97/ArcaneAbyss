@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_bvil2"]
+
+[resource]
+script = ExtResource("1_bvil2")
+region = &"marjal"
+dialogue = &"dlg_ciro"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 6,
+"point": "palafitos_muelle"
+}, {
+"anim": "walk",
+"hour": 14,
+"point": "palafitos_barca"
+}, {
+"anim": "sit",
+"hour": 22,
+"point": "palafitos_hamaca"
+}])
+greetings = {
+1: ["El viaje es barato. La vuelta se conversa.", "No metas la mano en el agua. No por frío."],
+10: ["Remás con la cara, vos. Sufrís bonito."],
+25: ["A vos no te cobro. Pesás poco para lo que traés encima."],
+50: ["El agua se aparta del bote cuando vas. Ahorro brazo y pierdo sueño."],
+75: ["Subí, subí. Ni me mires."],
+"extra": [{
+"conditions": [],
+"lines": ["Con esta niebla navego de memoria. Mi memoria es regular."],
+"weather": ["niebla"]
+}, {
+"conditions": [{
+"id": "m7_ecos",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m8_cristal",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["La Madre se calló. Mi suegra también. Todo no se puede perder en un día."]
+}]
+}
+id = &"ciro"
+display_name = "Ciro el barquero"

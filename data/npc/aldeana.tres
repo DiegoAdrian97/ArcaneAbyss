@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_6ueab"]
+
+[resource]
+script = ExtResource("1_6ueab")
+region = &"valle"
+dialogue = &"dlg_aldeana"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{
+"anim": "sit",
+"hour": 7,
+"point": "capilla_banco"
+}, {
+"anim": "work",
+"hour": 12,
+"point": "rescoldo_pozo"
+}, {
+"anim": "sit",
+"hour": 18,
+"point": "capilla_banco"
+}])
+greetings = {
+1: ["Hablá bajito. Estoy escuchando.", "Ysra te tiene fe. No lo arruines."],
+10: ["Rezo por vos de a ratos. Cuando me acuerdo."],
+25: ["Ahora rezan a la par mía tres más. Por vos. O de miedo a vos, no pregunté."],
+50: ["Te prendí una vela. Se consumió en un minuto. No sé qué quiere decir."],
+75: ["No te arrodilles conmigo, que me da vergüenza al revés."],
+"extra": [{
+"conditions": [{
+"id": "campana_suena",
+"type": "flag",
+"value": true
+}],
+"lines": ["¿La oís? Desafinada como siempre. Qué lindo."]
+}, {
+"conditions": [{
+"id": "m4_cripta",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m5_custodio",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Bajaste a la cripta. Los muertos de acá son gente tranquila; los de abajo, no sé."]
+}]
+}
+id = &"aldeana"
+display_name = "Dina"

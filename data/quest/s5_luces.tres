@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_bli38"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_2vna1"]
+
+[sub_resource type="Resource" id="Resource_bli38"]
+script = ExtResource("2_2vna1")
+id = &"cueva"
+text = "Encontrá la Cueva de las Luces"
+type = &"reach"
+target = &"cueva_luces"
+marker = &"cueva_luces"
+
+[sub_resource type="Resource" id="Resource_2vna1"]
+script = ExtResource("2_2vna1")
+id = &"luces"
+text = "Apagá las tres luces"
+type = &"interact"
+target = &"luz_cueva"
+count = 3
+marker = &"cueva_luces"
+
+[sub_resource type="Resource" id="Resource_lnh43"]
+script = ExtResource("2_2vna1")
+id = &"runa"
+text = "Tomá lo que las hacía girar"
+type = &"interact"
+target = &"runa_gravedad_cueva"
+effects = Array[Dictionary]([{
+"id": "gravedad",
+"type": "rune"
+}])
+marker = &"cueva_luces"
+
+[resource]
+script = ExtResource("1_bli38")
+act = 0
+giver = &"lio"
+region = &"valle"
+level = 6
+steps = Array[ExtResource("2_2vna1")]([SubResource("Resource_bli38"), SubResource("Resource_2vna1"), SubResource("Resource_lnh43")])
+rewards = {
+"flags": {
+"luces_apagadas": true
+},
+"resources": {
+"oro": 90
+},
+"xp": 898
+}
+prerequisites = Array[StringName]([&"m2_fractura"])
+id = &"s5_luces"
+display_name = "Luces en el bosque"
+description = "De noche hay luces en el sudoeste. Tres pastores las siguieron. Dos volvieron muy contentos, que es peor."

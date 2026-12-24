@@ -1,0 +1,149 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_wqnjf"]
+
+[resource]
+script = ExtResource("1_wqnjf")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "s3_santuario",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m2_fractura",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "campana",
+"text": "¿Oír qué?"
+}, {
+"conditions": [{
+"id": "s3_santuario",
+"type": "quest_step",
+"value": "contar"
+}],
+"effects": [],
+"next": "contar",
+"text": "Encontré algo en la campana."
+}, {
+"conditions": [],
+"effects": [],
+"next": "estas",
+"text": "¿Cómo estás?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Te dejo."
+}],
+"speaker": "Dina",
+"text": "¿Vos también la oís?"
+}, {
+"id": "campana",
+"options": [{
+"conditions": [{
+"id": "s3_santuario",
+"type": "quest_state",
+"value": ""
+}],
+"effects": [{
+"id": "s3_santuario",
+"type": "quest_start"
+}],
+"next": "va",
+"text": "Voy a mirarla."
+}, {
+"conditions": [],
+"effects": [],
+"next": "viento",
+"text": "Será el viento."
+}],
+"speaker": "Dina",
+"text": "La campana del santuario del este. No suena hace un año y yo la sigo oyendo, hacia adentro."
+}, {
+"id": "va",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Sin vueltas."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ojalá no."
+}],
+"speaker": "Dina",
+"text": "Gracias. Si está rota, decímelo así, sin vueltas."
+}, {
+"id": "viento",
+"options": [{
+"conditions": [{
+"id": "s3_santuario",
+"type": "quest_state",
+"value": ""
+}],
+"effects": [{
+"id": "s3_santuario",
+"type": "quest_start"
+}],
+"next": "va",
+"text": "Está bien, voy."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No tengo tiempo."
+}],
+"speaker": "Dina",
+"text": "El viento no cuenta hasta doce."
+}, {
+"id": "contar",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_dina_santuario",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "No estabas loca."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_dina_santuario",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Un poco, igual."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora te cuento bien."
+}],
+"speaker": "Dina",
+"text": "Una runa trabada en el badajo. Entonces no estaba loca; la campana estaba tragando."
+}, {
+"id": "estas",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Sentate un rato."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Te entiendo."
+}],
+"speaker": "Dina",
+"text": "Vieja para la edad que tengo."
+}])
+id = &"dlg_aldeana"
+display_name = "Dina"

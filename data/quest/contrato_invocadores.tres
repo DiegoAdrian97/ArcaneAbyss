@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_poc32"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_x3au0"]
+
+[sub_resource type="Resource" id="Resource_poc32"]
+script = ExtResource("2_x3au0")
+id = &"cazar"
+text = "Matá 3 invocadores"
+type = &"kill"
+target = &"invocador"
+count = 3
+
+[resource]
+script = ExtResource("1_poc32")
+act = 0
+region = &"ciudad"
+level = 20
+steps = Array[ExtResource("2_x3au0")]([SubResource("Resource_poc32")])
+rewards = {
+"resources": {
+"fragmento_runa": 1,
+"oro": 240
+},
+"xp": 2283
+}
+prerequisites = Array[StringName]([&"m6_agujas"])
+repeatable = true
+id = &"contrato_invocadores"
+display_name = "Contrato: visitas no anunciadas"
+description = "Alguien sigue llamando cosas. Que deje de llamar."

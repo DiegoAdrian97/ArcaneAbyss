@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_bgxn1"]
+
+[resource]
+script = ExtResource("1_bgxn1")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_03",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Hoja de la mina",
+"text": "Turno de noche suspendido. Abajo encontramos huesos acomodados por tamaño, como herramientas. Gómez dice que alguno se movió. Gómez toma. Yo no tomo y también lo vi. Dejamos todo y subimos. El que quiera su pico, que vaya de día y acompañado."
+}])
+id = &"nota_03"
+display_name = "Hoja de la mina"
+description = "nota/valle"

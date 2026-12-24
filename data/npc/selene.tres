@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_1v1cm"]
+
+[resource]
+script = ExtResource("1_1v1cm")
+region = &"ciudad"
+faction = &"circulo_vacio"
+dialogue = &"dlg_selene"
+scene_path = "res://assets/models/chars/maga_circulo.tscn"
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 10,
+"point": "sede_circulo_mesa"
+}, {
+"anim": "sit",
+"hour": 17,
+"point": "biblioteca_mesa"
+}, {
+"anim": "idle",
+"hour": 22,
+"point": "plaza_pozo_borde"
+}])
+greetings = {
+1: ["No tenés magia y la usás igual. ¿Me dejás mirarte las manos?", "Sentate. No te voy a abrir, es solo una pregunta."],
+10: ["Contame qué sentís al lanzar. No \"calor\". Antes del calor."],
+25: ["Cada vez que venís cambiás un poco. Anoto. No te ofendas."],
+50: ["Dormí en la escalera para verte pasar. No se lo digas a nadie, ni a mí."],
+75: ["Ya no sé si te estudio o si me estás estudiando vos."],
+"extra": [{
+"conditions": [{
+"id": "circulo_vacio",
+"type": "reputation_min",
+"value": 25
+}],
+"lines": ["Guardé una silla para vos. Y un frasco, por las dudas."]
+}, {
+"conditions": [{
+"id": "m9_ruptura",
+"type": "decision",
+"value": "sello"
+}],
+"lines": ["Elegiste la tapa antes que la olla. Me intriga, en serio."]
+}, {
+"conditions": [{
+"id": "final",
+"type": "flag",
+"value": "dominar"
+}],
+"lines": ["¿Cómo se ve desde ahí? Todo. Cómo se ve todo."]
+}, {
+"conditions": [{
+"id": "final",
+"type": "flag",
+"value": "sellar"
+}],
+"lines": ["Se está callando. Nunca pensé que el silencio me iba a dar tantas preguntas."]
+}]
+}
+id = &"selene"
+display_name = "Maga Selene"

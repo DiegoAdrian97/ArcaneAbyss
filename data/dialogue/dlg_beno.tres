@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_xldo0"]
+
+[resource]
+script = ExtResource("1_xldo0")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "arbol",
+"text": "Vi un árbol enorme."
+}, {
+"conditions": [],
+"effects": [],
+"next": "pesca",
+"text": "¿Qué pescás?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Otro día."
+}],
+"speaker": "Beno",
+"text": "¿Me contás algo?"
+}, {
+"id": "arbol",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No miré tanto."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No te acerques a ese."
+}],
+"speaker": "Beno",
+"text": "¿Tenía ojos? El que yo digo tiene ojos, pero para adentro."
+}, {
+"id": "pesca",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Seguí, vas bien."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Te falta poco."
+}],
+"speaker": "Beno",
+"text": "Botas. Llevo cuatro, ningún par."
+}])
+id = &"dlg_beno"
+display_name = "Beno"

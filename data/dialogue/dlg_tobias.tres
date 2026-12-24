@@ -1,0 +1,138 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_oe53a"]
+
+[resource]
+script = ExtResource("1_oe53a")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "tobias",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Ver mercadería."
+}, {
+"conditions": [{
+"id": "s1_nara",
+"type": "decision",
+"value": "anillo"
+}, {
+"id": "rayo",
+"not": true,
+&"type": "rune"
+}],
+"effects": [],
+"next": "runa",
+"text": "¿Tenés alguna runa?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "condol",
+"text": "Me vendés condolencias, ¿no?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Nada."
+}],
+"speaker": "Tobías",
+"text": "¿Qué le envuelvo?"
+}, {
+"id": "runa",
+"options": [{
+"conditions": [{
+"id": "oro",
+"type": "resource_min",
+"value": 300
+}, {
+"id": "rayo",
+"not": true,
+&"type": "rune"
+}],
+"effects": [{
+"id": "oro",
+"type": "resource",
+"value": -300
+}, {
+"id": "rayo",
+"type": "rune"
+}],
+"next": "",
+"text": "Trescientas. Hecho."
+}, {
+"conditions": [],
+"effects": [],
+"next": "robo",
+"text": "Es un robo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Tobías",
+"text": "Una de rayo. Se la compré a una señorita que juró no haberla visto. Trescientas, y no me pregunte por el olor a quemado."
+}, {
+"id": "robo",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Está bien, me voy."
+}, {
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "tobias",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Volvamos a la mercadería."
+}],
+"speaker": "Tobías",
+"text": "Un robo es cuando no hay recibo. Yo le doy recibo."
+}, {
+"id": "condol",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "triste",
+"text": "Qué negocio triste."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Guardátelas."
+}],
+"speaker": "Tobías",
+"text": "Por los padres, dos monedas. Por el perro, tres: la gente lo siente más."
+}, {
+"id": "triste",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Chau, Tobías."
+}, {
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "tobias",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Mostrame cosas alegres."
+}],
+"speaker": "Tobías",
+"text": "Es el único que no baja en invierno."
+}])
+id = &"dlg_tobias"
+display_name = "Tobías"

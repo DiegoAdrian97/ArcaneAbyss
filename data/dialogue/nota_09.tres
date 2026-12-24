@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_3of36"]
+
+[resource]
+script = ExtResource("1_3of36")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_09",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Libreta de la Liga",
+"text": "El ascensor baja setenta brazas y la cuerda mide cincuenta. Medí tres veces. La cuerda no se estira. Anoto: el pozo pone el resto. Para la planilla dejo setenta, porque si escribo lo que pienso no me firman más el presupuesto de aceite. V."
+}])
+id = &"nota_09"
+display_name = "Libreta de la Liga"
+description = "nota/ciudad"

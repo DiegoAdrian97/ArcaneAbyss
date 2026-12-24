@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_34fjs"]
+
+[resource]
+script = ExtResource("1_34fjs")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_07",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Edicto pegado en la muralla",
+"text": "Por orden del Sello, queda prohibido encender, levantar, enfriar o atraer cosa alguna sin licencia. Los adeptos sin papeles serán conducidos a conversar. La conversación no tiene duración establecida. Se recuerda que denunciar a un pariente otorga descuento en velas bendecidas."
+}])
+id = &"nota_07"
+display_name = "Edicto pegado en la muralla"
+description = "nota/ciudad"

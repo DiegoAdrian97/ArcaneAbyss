@@ -1,0 +1,90 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dmii2"]
+
+[resource]
+script = ExtResource("1_dmii2")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "quiere",
+"text": "¿Qué querés de mí?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "duda",
+"text": "¿Nunca dudás?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Nada."
+}],
+"speaker": "Gran Inquisidor Voss",
+"text": "Hable. Ya sé lo que va a decir."
+}, {
+"id": "quiere",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Planificá bien."
+}, {
+"conditions": [],
+"effects": [],
+"next": "plan",
+"text": "¿Planificás qué?"
+}],
+"speaker": "Gran Inquisidor Voss",
+"text": "Que no lance más. Ya sé que no va a pasar, así que planifico."
+}, {
+"id": "plan",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahí estaré."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ojalá no."
+}],
+"speaker": "Gran Inquisidor Voss",
+"text": "El día que nos toque. Va a ser en una plaza."
+}, {
+"id": "duda",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "herm",
+"text": "¿Qué le pasó?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No quiero saber."
+}],
+"speaker": "Gran Inquisidor Voss",
+"text": "Dudé una vez. Tenía una hermana que hacía luces con los dedos."
+}, {
+"id": "herm",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo siento."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Eso no me hace culpable."
+}],
+"speaker": "Gran Inquisidor Voss",
+"text": "Las luces siguieron después de ella. Por eso no dudo."
+}])
+id = &"dlg_voss"
+display_name = "Gran Inquisidor Voss"

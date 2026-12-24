@@ -1,0 +1,352 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_novmw"]
+
+[resource]
+script = ExtResource("1_novmw")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "conoce_liga",
+"not": true,
+"type": "flag",
+"value": true
+}, {
+"id": "m6_agujas",
+"type": "quest_step",
+"value": "ordenes"
+}],
+"effects": [],
+"next": "liga",
+"text": "¿Qué hace la Liga?"
+}, {
+"conditions": [{
+"id": "m7_ecos",
+"type": "quest_state",
+"value": "activa"
+}],
+"effects": [],
+"next": "frag",
+"text": "Sobre los fragmentos."
+}, {
+"conditions": [{
+"id": "m8_cristal",
+"type": "quest_state",
+"value": "activa"
+}],
+"effects": [],
+"next": "frag8",
+"text": "Sobre los fragmentos."
+}, {
+"conditions": [{
+"id": "m9_ruptura",
+"type": "quest_step",
+"value": "aviso"
+}],
+"effects": [],
+"next": "aviso",
+"text": "Tenemos los dos."
+}, {
+"conditions": [{
+"id": "conoce_liga",
+"type": "flag",
+"value": true
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "taller",
+"text": "Taller y ascensor."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Seguí nomás."
+}],
+"speaker": "Ingeniera Vera",
+"text": "Hablá mientras ajusto."
+}, {
+"id": "liga",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "soy",
+"text": "¿Y yo qué soy?"
+}, {
+"conditions": [],
+"effects": [{
+"id": "conoce_liga",
+"type": "flag",
+"value": true
+}, {
+"id": "presentacion_orden",
+"type": "notify",
+"value": "interact"
+}],
+"next": "bien",
+"text": "Me sirve."
+}],
+"speaker": "Ingeniera Vera",
+"text": "Hacemos que las cosas sigan paradas. Los otros discuten por qué se caen."
+}, {
+"id": "soy",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "conoce_liga",
+"type": "flag",
+"value": true
+}, {
+"id": "presentacion_orden",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Buen dato."
+}, {
+"conditions": [],
+"effects": [],
+"next": "bien",
+"text": "Prefiero persona."
+}],
+"speaker": "Ingeniera Vera",
+"text": "Una pieza sin plano. No me asusta; la mitad del ascensor es así."
+}, {
+"id": "bien",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "conoce_liga",
+"type": "flag",
+"value": true
+}, {
+"id": "presentacion_orden",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Vuelvo."
+}, {
+"conditions": [],
+"effects": [{
+"id": "conoce_liga",
+"type": "flag",
+"value": true
+}, {
+"id": "presentacion_orden",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Si puedo."
+}],
+"speaker": "Ingeniera Vera",
+"text": "Persona, pieza. Comé algo y volvé, hay trabajo."
+}, {
+"id": "frag",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_vera_m7",
+"type": "notify",
+"value": "interact"
+}],
+"next": "frag_ok",
+"text": "Acá está."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Todavía no."
+}],
+"speaker": "Ingeniera Vera",
+"text": "Uno está en el marjal. ¿Lo tenés? Ponelo acá, sobre el trapo."
+}, {
+"id": "frag_ok",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Subo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "dice",
+"text": "¿Qué dice?"
+}],
+"speaker": "Ingeniera Vera",
+"text": "Vibra. El otro está en la cordillera, arriba del todo. Abrigate, que no tengo repuesto tuyo."
+}, {
+"id": "dice",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Acostate."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Subo ya."
+}],
+"speaker": "Ingeniera Vera",
+"text": "Media palabra. Si supiera cuál, no me acostaba nunca más, o sea como ahora."
+}, {
+"id": "frag8",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_vera_m8",
+"type": "notify",
+"value": "interact"
+}],
+"next": "frag8_ok",
+"text": "Buenas noticias."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ni una cosa ni la otra."
+}],
+"speaker": "Ingeniera Vera",
+"text": "Segundo fragmento. Dame buenas noticias o dame café."
+}, {
+"id": "frag8_ok",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Hablemos."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Después."
+}],
+"speaker": "Ingeniera Vera",
+"text": "Encajan. Antes de que corras a ningún lado, sentate. Después hablamos de a quién se los das."
+}, {
+"id": "aviso",
+"options": [{
+"conditions": [{
+"id": "m9_ruptura",
+"type": "quest_step",
+"value": "aviso"
+}],
+"effects": [],
+"next": "vera_op",
+"text": "¿Vos a quién se los darías?"
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_vera_aviso",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Entendido."
+}],
+"speaker": "Ingeniera Vera",
+"text": "Escuchá una vez. Se los das a la Orden o al Círculo, y el otro viene a matarte en la plaza. Yo guardo la gente adentro, nada más."
+}, {
+"id": "vera_op",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_vera_aviso",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Voy a pensarlo."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_vera_aviso",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Gracias por no mentirme."
+}],
+"speaker": "Ingeniera Vera",
+"text": "Al que haga menos ruido de noche. No hay. Aurelio está en su sede, Selene en la suya, cuando estés seguro."
+}, {
+"id": "taller",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "banco_hechizos",
+"npc": "vera",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Abrí el banco."
+}, {
+"conditions": [{
+"id": "s12_liga_ascensor",
+"type": "quest_state",
+"value": ""
+}],
+"effects": [{
+"id": "s12_liga_ascensor",
+"type": "quest_start"
+}],
+"next": "eng",
+"text": "Te busco el engranaje."
+}, {
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "vera",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Vendeme algo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Volvé a lo tuyo."
+}],
+"speaker": "Ingeniera Vera",
+"text": "El banco está libre. El ascensor no, le falta un engranaje desde hace un mes."
+}, {
+"id": "eng",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No pregunto."
+}, {
+"conditions": [],
+"effects": [],
+"next": "carrero",
+"text": "¿Qué le pasó?"
+}],
+"speaker": "Ingeniera Vera",
+"text": "Granja quemada, afueras. Lo llevó un carro que no llegó. No preguntes por el carrero."
+}, {
+"id": "carrero",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Voy."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo siento."
+}],
+"speaker": "Ingeniera Vera",
+"text": "Lo que pasa afueras. Traé el engranaje."
+}])
+id = &"dlg_vera"
+display_name = "Ingeniera Vera"

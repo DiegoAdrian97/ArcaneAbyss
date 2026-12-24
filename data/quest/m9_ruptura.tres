@@ -1,0 +1,94 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_nnfso"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_mhkpd"]
+
+[sub_resource type="Resource" id="Resource_nnfso"]
+script = ExtResource("2_mhkpd")
+id = &"aviso"
+text = "Hablá con Vera antes de entregar nada"
+type = &"interact"
+target = &"charla_vera_aviso"
+marker = &"vera"
+
+[sub_resource type="Resource" id="Resource_mhkpd"]
+script = ExtResource("2_mhkpd")
+id = &"decidir"
+text = "Entregá los fragmentos a la Orden o al Círculo"
+type = &"choice"
+options = Array[Dictionary]([{
+"effects": [],
+"id": "sello",
+"rewards": {
+"flags": {
+"m9_rival": "selene"
+},
+"reputation": {
+"circulo_vacio": -25,
+"orden_sello": 25
+}
+},
+"text": "Entregar los fragmentos a la Orden del Sello"
+}, {
+"effects": [],
+"id": "circulo",
+"rewards": {
+"flags": {
+"m9_rival": "voss"
+},
+"reputation": {
+"circulo_vacio": 25,
+"orden_sello": -25
+}
+},
+"text": "Entregar los fragmentos al Círculo del Vacío"
+}])
+hint = "No hay vuelta atrás."
+marker = &"plaza_pozo"
+
+[sub_resource type="Resource" id="Resource_adc5n"]
+script = ExtResource("2_mhkpd")
+id = &"rival"
+text = "La otra casa viene a buscarte"
+type = &"boss"
+target = &"humano"
+effects = Array[Dictionary]([{
+"id": "rival_vencido",
+"type": "flag",
+"value": true
+}])
+hint = "Los hechiceros bajan la guardia al canalizar."
+marker = &"arena_ruptura"
+
+[sub_resource type="Resource" id="Resource_ngmtu"]
+script = ExtResource("2_mhkpd")
+id = &"informar"
+text = "Volvé con quien elegiste"
+type = &"interact"
+target = &"charla_m9_despues"
+marker = &"plaza_pozo"
+
+[resource]
+script = ExtResource("1_nnfso")
+act = 2
+main = true
+giver = &"vera"
+region = &"ciudad"
+level = 30
+steps = Array[ExtResource("2_mhkpd")]([SubResource("Resource_nnfso"), SubResource("Resource_mhkpd"), SubResource("Resource_adc5n"), SubResource("Resource_ngmtu")])
+rewards = {
+"flags": {
+"abismo_hondo": true,
+"ruptura_consumada": true
+},
+"resources": {
+"esencia": 15,
+"oro": 700
+},
+"xp": 14798
+}
+prerequisites = Array[StringName]([&"m8_cristal"])
+auto_start = true
+id = &"m9_ruptura"
+display_name = "La Ruptura"
+description = "Dos fragmentos, dos puertas que golpear. La que no elijas no se va a quedar mirando."

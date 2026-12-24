@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_xsyn5"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_4ujgj"]
+
+[sub_resource type="Resource" id="Resource_xsyn5"]
+script = ExtResource("2_4ujgj")
+id = &"cazar"
+text = "Derribá 10 esbirros óseos"
+type = &"kill"
+target = &"esbirro_oseo"
+count = 10
+
+[resource]
+script = ExtResource("1_xsyn5")
+act = 0
+region = &"ciudad"
+level = 10
+steps = Array[ExtResource("2_4ujgj")]([SubResource("Resource_xsyn5")])
+rewards = {
+"resources": {
+"esencia": 2,
+"oro": 140
+},
+"xp": 896
+}
+prerequisites = Array[StringName]([&"m6_agujas"])
+repeatable = true
+id = &"contrato_huesos"
+display_name = "Contrato: que se queden quietos"
+description = "El cementerio de las afueras tiene movimiento."

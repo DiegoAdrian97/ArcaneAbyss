@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_i0avo"]
+
+[resource]
+script = ExtResource("1_i0avo")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_02",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Cartel junto al pozo",
+"text": "Se ruega no tirar al pozo monedas, deseos ni cuñados. El último deseo contestó, y lo que contestó no fue lo pedido. El pozo queda para agua. Para lo demás está la capilla, los jueves, con Dina, que escucha más que cualquier agujero. Firmado: la aldea."
+}])
+id = &"nota_02"
+display_name = "Cartel junto al pozo"
+description = "nota/valle"

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_wdd0f"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_haq2m"]
+
+[sub_resource type="Resource" id="Resource_wdd0f"]
+script = ExtResource("2_haq2m")
+id = &"afinar"
+text = "Afiná los tres cristales cantores"
+type = &"interact"
+target = &"cristal_cantor"
+count = 3
+hint = "Golpealos en orden de grave a agudo."
+marker = &"refugio_escarcha"
+
+[sub_resource type="Resource" id="Resource_haq2m"]
+script = ExtResource("2_haq2m")
+id = &"volver"
+text = "Volvé al Refugio de Escarcha"
+type = &"interact"
+target = &"charla_tadeo_cristal"
+marker = &"tadeo"
+
+[resource]
+script = ExtResource("1_wdd0f")
+act = 0
+giver = &"tadeo"
+region = &"cordillera"
+level = 22
+steps = Array[ExtResource("2_haq2m")]([SubResource("Resource_wdd0f"), SubResource("Resource_haq2m")])
+rewards = {
+"flags": {
+"aludes_menos": true
+},
+"resources": {
+"fragmento_gravedad": 1,
+"oro": 300
+},
+"xp": 5192
+}
+prerequisites = Array[StringName]([&"m7_ecos"])
+id = &"s8_eco_cristal"
+display_name = "Afinación"
+description = "Tres cristales chicos cantan medio tono abajo. Tadeo dice que así empiezan los aludes."

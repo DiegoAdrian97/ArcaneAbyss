@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_fkeca"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_8ntjk"]
+
+[sub_resource type="Resource" id="Resource_fkeca"]
+script = ExtResource("2_8ntjk")
+id = &"forja"
+text = "Llegá a la Forja Dormida"
+type = &"reach"
+target = &"umbral_estrato_3"
+
+[sub_resource type="Resource" id="Resource_8ntjk"]
+script = ExtResource("2_8ntjk")
+id = &"inscripcion"
+text = "Leé la inscripción de la forja apagada"
+type = &"interact"
+target = &"inscripcion_forja"
+
+[sub_resource type="Resource" id="Resource_2ufhb"]
+script = ExtResource("2_8ntjk")
+id = &"invertida"
+text = "Llegá a la Ciudad Invertida"
+type = &"reach"
+target = &"umbral_estrato_4"
+
+[sub_resource type="Resource" id="Resource_lkkvp"]
+script = ExtResource("2_8ntjk")
+id = &"revelacion"
+text = "Escuchá al eco que te espera"
+type = &"interact"
+target = &"charla_eco_arcanista"
+marker = &"eco_arcanista"
+
+[resource]
+script = ExtResource("1_fkeca")
+act = 3
+main = true
+giver = &"erudito"
+region = &"abismo"
+level = 45
+steps = Array[ExtResource("2_8ntjk")]([SubResource("Resource_fkeca"), SubResource("Resource_8ntjk"), SubResource("Resource_2ufhb"), SubResource("Resource_lkkvp")])
+rewards = {
+"flags": {
+"verdad_revelada": true
+},
+"resources": {
+"fragmento_arcano": 2,
+"oro": 1200
+},
+"xp": 25581
+}
+prerequisites = Array[StringName]([&"m10_descenso"])
+auto_start = true
+id = &"m11_origen"
+display_name = "El origen"
+description = "Lázaro cree que el Abismo es una oración a medio decir. Falta saber quién la empezó, y para qué."

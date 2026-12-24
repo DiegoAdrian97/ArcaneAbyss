@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_vu5mi"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_4t8rk"]
+
+[sub_resource type="Resource" id="Resource_vu5mi"]
+script = ExtResource("2_4t8rk")
+id = &"cazar"
+text = "Matá 2 criaturas de élite"
+type = &"kill"
+target = &"elite"
+count = 2
+
+[resource]
+script = ExtResource("1_vu5mi")
+act = 0
+region = &"ciudad"
+level = 30
+steps = Array[ExtResource("2_4t8rk")]([SubResource("Resource_vu5mi")])
+rewards = {
+"resources": {
+"fragmento_runa": 1,
+"oro": 420
+},
+"xp": 3946
+}
+prerequisites = Array[StringName]([&"m7_ecos"])
+repeatable = true
+id = &"contrato_elite"
+display_name = "Contrato: cabezas con nombre"
+description = "Dos criaturas ya tienen apodo. Es mala señal."

@@ -1,0 +1,42 @@
+{
+ "_formato": "La pantalla epilogo muestra, en orden de secciones, cada entrada cuyas conditions pasan QuestService.check_conditions(). 'cambios' documenta qué hace el mundo después (flags final, cielo, abismo_regla).",
+ "secciones": ["final", "facciones", "gente", "cierre"],
+ "entradas": [
+  {"seccion": "final", "conditions": [{"type": "flag", "id": "final", "value": "sellar"}], "text": "Cerraste la frase. Ilse murió una tarde de hace novecientos años, que por fin pasó. Esa noche dejó de caer ceniza y en Rescoldo nadie supo qué hacer con un cielo tan grande. Tu fuego tardó un invierno en apagarse. El último hechizo lo usaste para calentar la sopa."},
+  {"seccion": "final", "conditions": [{"type": "flag", "id": "final", "value": "dominar"}], "text": "Tomaste la palabra donde él la dejó. El pozo obedece, los cristales cantan en tu tono y nadie muere cerca si no querés. Ilse sigue en su tarde. Ahora la sostenés vos, y ya entendiste por qué no pudo soltarla."},
+  {"seccion": "final", "conditions": [{"type": "flag", "id": "final", "value": "limitar"}], "text": "Buscaste la oración corta adentro de la larga. Decía: \"quedate un rato\". Ilse se quedó un rato y después se fue. Queda magia para una estufa, una herida, una tormenta chica. El pozo tiene fondo en cada vuelta, y alguien va a tener que ir a mirarlo."},
+  {"seccion": "facciones", "conditions": [{"type": "flag", "id": "final", "value": "sellar"}, {"type": "decision", "id": "m9_ruptura", "value": "sello"}], "text": "La Orden del Sello declaró cumplida su misión y se reunió a decidir la siguiente. Siguen reunidos. El padre Aurelio propone sellar las tabernas."},
+  {"seccion": "facciones", "conditions": [{"type": "flag", "id": "final", "value": "sellar"}, {"type": "decision", "id": "m9_ruptura", "value": "circulo"}], "text": "Voss vio cerrarse aquello que juró cerrar, y no lo cerró él. Fue a tu puerta, se quitó el guante y no supo qué decir. Volvió al día siguiente."},
+  {"seccion": "facciones", "conditions": [{"type": "flag", "id": "final", "value": "dominar"}, {"type": "decision", "id": "m9_ruptura", "value": "sello"}], "text": "La Orden imprimió un catecismo nuevo donde siempre estuviste de su lado. Aurelio te manda el primer ejemplar, dedicado, con un marcador en la página sobre la obediencia."},
+  {"seccion": "facciones", "conditions": [{"type": "flag", "id": "final", "value": "dominar"}, {"type": "decision", "id": "m9_ruptura", "value": "circulo"}], "text": "El Círculo del Vacío pasó a llamarse Círculo, a secas. Selene pregunta todo lo que se le ocurre y vos contestás. Algunas respuestas pasan a ser ciertas recién cuando las decís."},
+  {"seccion": "facciones", "conditions": [{"type": "flag", "id": "final", "value": "limitar"}, {"type": "decision", "id": "m9_ruptura", "value": "sello"}], "text": "La Orden quedó a cargo de las licencias. Las otorga de mala gana y con fecha de vencimiento, que es la primera cosa del reino con medidas claras."},
+  {"seccion": "facciones", "conditions": [{"type": "flag", "id": "final", "value": "limitar"}, {"type": "decision", "id": "m9_ruptura", "value": "circulo"}], "text": "Selene abrió una escuela de magia chica. Primera lección: saber cuándo terminar. La segunda todavía la están discutiendo."},
+  {"seccion": "facciones", "conditions": [{"type": "reputation_min", "id": "liga_artesanos", "value": 15}], "text": "La Liga volvió a hacer que las cosas sigan paradas. Vera durmió once horas seguidas y lo anotó como incidente."},
+  {"seccion": "facciones", "conditions": [{"type": "reputation_min", "id": "liga_artesanos", "value": 15, "not": true}], "text": "La Liga siguió apuntalando lo que se caía, sin preguntar quién lo había movido."},
+  {"seccion": "gente", "conditions": [{"type": "decision", "id": "s1_nara", "value": "runa"}], "text": "Nara partió a mapear el marjal, la cordillera y un lugar que se inventó. Manda cartas sin remitente y con barro."},
+  {"seccion": "gente", "conditions": [{"type": "decision", "id": "s1_nara", "value": "anillo"}], "text": "Nara dejó de subir riscos sin soga. Casi siempre. A veces te pregunta por el anillo, como quien pregunta por su madre."},
+  {"seccion": "gente", "conditions": [{"type": "quest_state", "id": "s1_nara", "value": "completada", "not": true}], "text": "Nara volvió a Rescoldo dos semanas tarde, rengueando y sin bota. Dice que no precisaba ayuda."},
+  {"seccion": "gente", "conditions": [{"type": "quest_state", "id": "s2_herramientas", "value": "completada"}], "text": "Bram tomó un aprendiz. Le prohíbe tocar el martillo de mango negro y después se lo enseña."},
+  {"seccion": "gente", "conditions": [{"type": "quest_state", "id": "s2_herramientas", "value": "completada", "not": true}], "text": "Bram trabajó con un martillo prestado y se quejó de él hasta el final."},
+  {"seccion": "gente", "conditions": [{"type": "quest_state", "id": "s3_santuario", "value": "completada"}], "text": "La campana del este suena a las horas que quiere. Dina dice que son las correctas."},
+  {"seccion": "gente", "conditions": [{"type": "quest_state", "id": "s4_materiales", "value": "completada"}], "text": "Ese invierno nadie de Rescoldo pasó frío. La viuda Paz usó la leña y además la contó."},
+  {"seccion": "gente", "conditions": [{"type": "quest_state", "id": "s4_materiales", "value": "completada", "not": true}], "text": "El invierno fue largo. Ysra repartió lo que tenía y no habla de lo que faltó."},
+  {"seccion": "gente", "conditions": [{"type": "quest_state", "id": "s5_luces", "value": "completada"}], "text": "Los pastores volvieron a perderse solos, como antes, sin ayuda de ninguna luz."},
+  {"seccion": "gente", "conditions": [{"type": "decision", "id": "s6_voces", "value": "soltar"}], "text": "Ona soltó el salero. Cena en silencio y a veces, sin querer, pone dos platos."},
+  {"seccion": "gente", "conditions": [{"type": "decision", "id": "s6_voces", "value": "guardar"}], "text": "Ona guarda el frasco junto a la sal. La voz pide, ella contesta, y ninguno de los dos se queja."},
+  {"seccion": "gente", "conditions": [{"type": "quest_state", "id": "s7_alambique", "value": "completada"}], "text": "El alambique de Mara curó la fiebre de agua en tres casas y arruinó el olor de todas."},
+  {"seccion": "gente", "conditions": [{"type": "quest_state", "id": "s8_eco_cristal", "value": "completada"}], "text": "Los cristales chicos siguen afinados. Ese año hubo un solo alud y pidió disculpas por el lado vacío."},
+  {"seccion": "gente", "conditions": [{"type": "decision", "id": "s9_expedicion", "value": "tadeo"}], "text": "Tadeo leyó el diario en voz alta seis noches. Después guardó los cuencos y puso uno solo."},
+  {"seccion": "gente", "conditions": [{"type": "decision", "id": "s9_expedicion", "value": "tobias"}], "text": "El diario de la expedición se vende encuadernado, con prólogo de Tobías. Tadeo no compró."},
+  {"seccion": "gente", "conditions": [{"type": "quest_state", "id": "s10_orden_grietas", "value": "completada"}], "text": "Las grietas de las afueras quedaron selladas con cera. Los chicos la rascan."},
+  {"seccion": "gente", "conditions": [{"type": "quest_state", "id": "s11_circulo_muestras", "value": "completada"}], "text": "Los tres frascos siguen en un estante. Uno aprendió a golpear el vidrio para pedir luz."},
+  {"seccion": "gente", "conditions": [{"type": "quest_state", "id": "s12_liga_ascensor", "value": "completada"}], "text": "El ascensor de la Liga sube y baja. Cobran boleto."},
+  {"seccion": "cierre", "conditions": [{"type": "level_min", "value": 75}], "text": "Los chicos juegan a ser vos. Nadie quiere hacer de la gente común."},
+  {"seccion": "cierre", "conditions": [{"type": "level_min", "value": 75, "not": true}], "text": "Ysra te guardó el plato. Se enfrió hace rato, pero está."}
+ ],
+ "cambios": {
+  "sellar": {"cielo": "despejado", "abismo_regla": "residual", "nota": "Sin ceniza ni niebla arcana. El Abismo queda como ecos: menos esencia, jefes repetidos sin voz."},
+  "dominar": {"cielo": "violeta", "abismo_regla": "obediente", "nota": "Cielo violeta. El jugador puede elegir modificadores de expedición; NPC con temor."},
+  "limitar": {"cielo": "amanecer", "abismo_regla": "con_fondo", "nota": "Amanecer lento. Cada ciclo de 5 estratos tiene fondo y santuario."}
+ }
+}

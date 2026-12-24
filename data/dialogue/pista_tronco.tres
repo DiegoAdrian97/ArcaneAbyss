@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dugs8"]
+
+[resource]
+script = ExtResource("1_dugs8")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_pista_tronco",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Marcas de hachero",
+"text": "El tronco inclinado sobre el Pardo aguanta un golpe más. Lo dejamos así a propósito: el que sepa dónde pegar cruza sin ir hasta el puente. Tres muescas del lado de la corteza negra. No pegues del otro, que cae sobre vos."
+}])
+id = &"pista_tronco"
+display_name = "Marcas de hachero"
+description = "pista/valle"

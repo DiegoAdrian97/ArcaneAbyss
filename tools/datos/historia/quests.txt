@@ -1,0 +1,247 @@
+# @id|nombre|acto|marcas(main auto rep skip)|quien_da|region|nivel|previas
+# R recompensas ; S id|tipo|objetivo|cant|marcador|texto|pista|efectos ; O id|texto|recompensas|efectos (opciones del paso choice anterior)
+
+@m1_despertar|Despertar|1|main auto skip||valle|1|
+- Abrís los ojos en una casa que huele a sopa. La vieja Ysra quiere saber si todavía servís para algo.
+R res:oro=20; flag:m1_hecho
+S mirar|tutorial_action|mirar|1|ysra|Mirá alrededor|Mové el mouse para mirar.|
+S mover|tutorial_action|mover|1||Levantate y caminá|Caminá con {mover_adelante} {mover_izquierda} {mover_atras} {mover_derecha}.|
+S saltar|tutorial_action|saltar|1||Saltá el baúl volcado|Saltá con {saltar}.|
+S hablar|tutorial_action|hablar|1|ysra|Hablá con Ysra|Mirala de cerca y apretá {interactuar}.|
+S agarrar|tutorial_action|agarrar|1|espada_mesa|Agarrá la espada de la mesa|Con la mira encima, {interactuar}.|item:espada_oxidada; flag:m1_espada
+S golpear|tutorial_action|golpear|3|muneco_practica|Golpeá el muñeco del patio|Atacá con {atacar}.|
+S esquivar|tutorial_action|esquivar|1|muneco_practica|Esquivá la bolsa que cuelga|Apretá {esquivar} mientras te movés. Gasta resistencia.|
+S abrir_cofre|tutorial_action|abrir_cofre|1|cofre_ysra|Abrí el cofre del galpón|{interactuar} sobre el cofre.|item:escudo_madera; flag:m1_escudo
+S equipar|equip|escudo_madera|1||Equipá el escudo|Abrí el inventario con {inventario} y equipalo.|
+S bloquear|tutorial_action|bloquear|1|muneco_practica|Cubrite del golpe|Mantené {secundario} para bloquear. Justo a tiempo, devolvés el golpe.|
+S informar|interact|charla_ysra_m1|1|ysra|Volvé con Ysra||
+
+@m2_fractura|La fractura del bosque|1|main auto|ysra|valle|2|m1_despertar
+- Algo se abrió en el claro del oeste. Los animales volvieron distintos. Ysra quiere que mires, no que toques.
+R res:oro=40; res:esencia=2; flag:fractura_cerrada; flag:ceniza_menos
+S llegar|reach|primera_fractura|1|primera_fractura|Encontrá la fractura del bosque, al oeste del Cruce||
+S cazar|kill|acechador|3|primera_fractura|Matá a los acechadores del claro|Cuando brillen, van a saltar.|
+S tocar|interact|fractura_primera_toque|1|primera_fractura|Tocá la fractura|Ysra dijo que no. La fractura opina distinto.|rune:fuego; rune:proyectil
+S crear_hechizo|tutorial_action|crear_hechizo|1||Uní fuego y proyectil|Abrí el grimorio con {grimorio}, combiná las runas y asignalo a {habilidad_q}.|
+S lanzar|cast||1||Lanzá tu primer hechizo|Apretá {habilidad_q}. Cuesta maná.|
+S informar|interact|charla_ysra_m2|1|ysra|Contale a Ysra lo que pasó||
+
+@m3_runa|La runa fría|1|main auto|ysra|valle|3|m2_fractura
+- En la Atalaya Rota quedó una runa de hielo. También quedó quien la cuida.
+R res:oro=60; res:fragmento_hielo=1; flag:atalaya_libre
+S llegar|reach|atalaya_rota|1|atalaya_rota|Subí a la Atalaya Rota, al este||
+S guardian|kill|guardian|1|atalaya_rota|Derribá al guardián|Su punto débil brilla en la espalda.|
+S tomar|interact|runa_hielo_atalaya|1|atalaya_rota|Tomá la runa de hielo||rune:hielo
+S probar|cast|hielo.proyectil.ninguno|1|banco_rescoldo|Forjá un Proyectil de hielo y probalo en el banco de pruebas|Banco de hechizos: hielo y proyectil.|
+S informar|interact|charla_ysra_m3|1|ysra|Volvé con Ysra||
+
+@m4_cripta|La Cripta de la Fractura|1|main auto|ysra|valle|5|m3_runa
+- La cripta del norte respira desde que tocaste la fractura. Alguien tiene que bajar, y no va a ser Ysra.
+R res:oro=90; res:esencia=4; flag:cripta_abierta
+S llegar|reach|cripta_fractura|1|cripta_fractura|Entrá a la Cripta de la Fractura, al norte||
+S bifurcacion|interact|cripta_cofre_bifurcacion|1|cripta_fractura|Abrí el cofre de la bifurcación||rune:encadenamiento
+S elite|interact|cripta_sala_elite|1|cripta_fractura|Vaciá la sala del guardia mayor||rune:area
+
+@m5_custodio|El Custodio de Ceniza|1|main auto|ysra|valle|8|m4_cripta
+- Al fondo de la cripta hay algo que lleva novecientos años parado. Todavía no se cansó.
+R res:oro=200; res:fragmento_runa=2; flag:portal_abismo; flag:paso_agujas; flag:rescoldo_reconstruye
+S jefe|boss|custodio|1|cripta_fractura|Derrotá al Custodio de Ceniza|Guardá resistencia para cuando golpee el piso.|rune:explosion
+S informar|interact|charla_ysra_m5|1|ysra|Volvé a Rescoldo y contale a Ysra||
+
+@m6_agujas|La ciudad sobre el pozo|2|main auto|ysra|ciudad|10|m5_custodio
+- En las Agujas hay tres gremios que quieren explicarte lo que sos. Escuchá a los tres antes de creerle a uno.
+R res:oro=250; flag:puerta_oeste
+S llegar|reach|ciudad|1|puerta_norte|Viajá a la Ciudad de las Agujas||
+S ordenes|interact|presentacion_orden|3|plaza_pozo|Presentate ante la Orden del Sello, el Círculo y la Liga||
+
+@m7_ecos|Voces en el marjal|2|main auto|vera|marjal|14|m6_agujas
+- El primer fragmento del Sello se hundió en el marjal. Desde entonces el agua repite cosas.
+R res:oro=350; res:esencia=8; flag:puerta_este; flag:marjal_en_silencio
+S llegar|reach|marjal|1|puerta_oeste|Cruzá al Marjal de los Ecos||
+S ecos|interact|piedra_eco|3|piedra_eco_1|Escuchá las tres piedras de eco||
+S jefe|boss|madre_ecos|1|arbol_madre|Enfrentá a la Madre de los Ecos|Cuidado con las copias: solo una respira.|rune:oscuridad; item:fragmento_sello_1
+S informar|interact|charla_vera_m7|1|vera|Llevale el fragmento a Vera||
+
+@m8_cristal|La corona de cristal|2|main auto|vera|cordillera|24|m7_ecos
+- El segundo fragmento está arriba de todo, donde la montaña afina. Alguien lo usa de diente.
+R res:oro=500; res:fragmento_runa=3; flag:aurora_quieta
+S llegar|reach|cordillera|1|puerta_este|Subí a la Cordillera de Cristal||
+S cristales|interact|cristal_afinar|3|cristal_1|Afiná los tres cristales||
+S jefe|boss|coloso_prismatico|1|corona_prismatica|Derrotá al Coloso Prismático|Rompé los prismas antes de que junten luz.|item:fragmento_sello_2
+S informar|interact|charla_vera_m8|1|vera|Volvé con Vera||
+
+@m9_ruptura|La Ruptura|2|main auto|vera|ciudad|30|m8_cristal
+- Dos fragmentos, dos puertas que golpear. La que no elijas no se va a quedar mirando.
+R res:oro=700; res:esencia=15; flag:ruptura_consumada; flag:abismo_hondo
+S aviso|interact|charla_vera_aviso|1|vera|Hablá con Vera antes de entregar nada||
+S decidir|choice||1|plaza_pozo|Entregá los fragmentos a la Orden o al Círculo|No hay vuelta atrás.|
+O sello|Entregar los fragmentos a la Orden del Sello|rep:orden_sello=25; rep:circulo_vacio=-25; flag:m9_rival=selene|
+O circulo|Entregar los fragmentos al Círculo del Vacío|rep:circulo_vacio=25; rep:orden_sello=-25; flag:m9_rival=voss|
+S rival|boss|humano|1|arena_ruptura|La otra casa viene a buscarte|Los hechiceros bajan la guardia al canalizar.|flag:rival_vencido
+S informar|interact|charla_m9_despues|1|plaza_pozo|Volvé con quien elegiste||
+
+@m10_descenso|El descenso|3|main auto|erudito|abismo|35|m9_ruptura
+- El ascensor del pozo baja. Lo que hay abajo no es un lugar, pero tiene pisos.
+R res:oro=900; res:fragmento_runa=3; flag:erudito_cree
+S estrato1|reach|umbral_estrato_1|1|ascensor_pozo|Bajá a las Galerías de Hueso||
+S jefe1|boss|jefe|1||Derrotá a quien manda en las Galerías||
+S estrato2|reach|umbral_estrato_2|1||Llegá al Bosque Hondo||
+S jefe2|boss|jefe|1||Derrotá a quien manda en el Bosque||
+S informar|interact|charla_erudito_m10|1|erudito|Contale a Lázaro lo que viste||
+
+@m11_origen|El origen|3|main auto|erudito|abismo|45|m10_descenso
+- Lázaro cree que el Abismo es una oración a medio decir. Falta saber quién la empezó, y para qué.
+R res:oro=1200; res:fragmento_arcano=2; flag:verdad_revelada
+S forja|reach|umbral_estrato_3|1||Llegá a la Forja Dormida||
+S inscripcion|interact|inscripcion_forja|1||Leé la inscripción de la forja apagada||
+S invertida|reach|umbral_estrato_4|1||Llegá a la Ciudad Invertida||
+S revelacion|interact|charla_eco_arcanista|1|eco_arcanista|Escuchá al eco que te espera||
+
+@m12_arcanista|El Primer Arcanista|3|main auto|eco_arcanista|abismo|55|m11_origen
+- Está en el último estrato, todavía hablando. Para callarlo vas a tener que interrumpirlo.
+R res:oro=2000; res:fragmento_arcano=4; item:espada_abismo; flag:arcanista_callado
+S vacio|reach|umbral_estrato_5|1||Bajá al Vacío||
+S jefe|boss|primer_arcanista|1|arena_arcanista|Derrotá al Primer Arcanista|Cuando pronuncie, moverte no alcanza: cortale la frase.|
+
+@m13_decision|La última sílaba|3|main auto||abismo|60|m12_arcanista
+- El hechizo quedó sin voz. Alguien tiene que terminarlo, quedárselo o acortarlo.
+R flag:juego_completo
+S decidir|choice||1|nucleo_hechizo|Decidí qué hacer con el hechizo|Tocá el núcleo. No hay apuro: lleva novecientos años así.|
+O sellar|Sellar: terminar la frase||flag:final=sellar; flag:cielo=despejado; flag:abismo_regla=residual; open:epilogo=sellar
+O dominar|Dominar: seguirla con tu voz||flag:final=dominar; flag:cielo=violeta; flag:abismo_regla=obediente; open:epilogo=dominar
+O limitar|Limitar: acortarla a lo que se pueda sostener||flag:final=limitar; flag:cielo=amanecer; flag:abismo_regla=con_fondo; open:epilogo=limitar
+
+@s1_nara|La exploradora|0||lio|valle|3|m1_despertar
+- Nara salió hace tres días a "mirar de cerca". Lio dice que volvería por la cerveza, si pudiera.
+R res:oro=80; flag:nara_rescatada
+S campamento|reach|campamento_nara|1|campamento_nara|Buscá el campamento de Nara, al noroeste||
+S encontrar|interact|charla_nara_herida|1|nara|Hablá con Nara||
+S defender|kill|acechador|2|campamento_nara|Espantá lo que la tenía rodeada||
+S decidir|choice||1|nara|Elegí lo que te ofrece Nara||
+O runa|La runa que encontró|rune:rayo|
+O anillo|El anillo de su madre|item:anillo_plata|
+
+@s2_herramientas|El orgullo del herrero|0||bram|valle|3|m1_despertar
+- Bram dejó sus herramientas en la Mina Vieja. Jura que no salió corriendo.
+R res:oro=60; flag:receta_bram; flag:descuento_bram; flag:herreria_encendida
+S mina|reach|mina_vieja|1|mina_vieja|Andá a la Mina Vieja, al sudeste||
+S huesos|kill|esbirro_oseo|3|mina_vieja|Sacá a los inquilinos||
+S tomar|interact|herramientas_mina|1|mina_vieja|Recuperá las herramientas||item:herramientas_bram
+S entregar|interact|charla_bram_herramientas|1|bram|Devolvéselas a Bram||
+
+@s3_santuario|El santuario mudo|0||aldeana|valle|5|m2_fractura
+- La campana del santuario del este dejó de sonar. Dina dice que sigue tocando, solo que hacia adentro.
+R res:oro=70; res:esencia=3; flag:campana_suena
+S llegar|reach|santuario_mudo|1|santuario_mudo|Visitá el Santuario Mudo||
+S badajo|interact|santuario_mudo_runa|1|santuario_mudo|Mirá dentro de la campana||rune:persistencia; flag:pista_santuario
+S contar|interact|charla_dina_santuario|1|aldeana|Contale a Dina||
+
+@s4_materiales|Antes del invierno|0||ysra|valle|2|m1_despertar
+- Leña y hierbas para los que ya no pueden juntarlas. Ysra no lo pide. Lo ordena.
+R flag:invierno_resuelto
+S madera|collect|madera|20||Juntá 20 de madera|Talá árboles caídos.|
+S hierba|collect|hierba|8||Juntá 8 de hierba medicinal||
+S elegir|choice||1|ysra|Entregale todo a Ysra y aceptá algo a cambio||
+O abrigo|Una capucha remendada|item:capucha_viajero|
+O monedas|Las monedas del tarro|res:oro=150|
+O frascos|Frascos de la alacena|item:pocion_vida; item:pocion_vida; item:pocion_mana|
+
+@s5_luces|Luces en el bosque|0||lio|valle|6|m2_fractura
+- De noche hay luces en el sudoeste. Tres pastores las siguieron. Dos volvieron muy contentos, que es peor.
+R res:oro=90; flag:luces_apagadas
+S cueva|reach|cueva_luces|1|cueva_luces|Encontrá la Cueva de las Luces||
+S luces|interact|luz_cueva|3|cueva_luces|Apagá las tres luces||
+S runa|interact|runa_gravedad_cueva|1|cueva_luces|Tomá lo que las hacía girar||rune:gravedad
+
+@s6_voces|Voces prestadas|0||ona|marjal|14|m6_agujas
+- En Palafitos el agua habla con la voz de los que se ahogaron. Ona quiere dormir.
+R res:oro=200; flag:palafitos_duerme
+S juntar|interact|voz_ahogada|3|palafitos|Encerrá tres voces en frascos||
+S frasco|interact|charla_ona_voces|1|ona|Llevale las voces a Ona||item:voz_embotellada
+S decidir|choice||1|ona|Decidí qué hacer con la voz que queda||
+O soltar|Soltarla en el agua|rep:orden_sello=5; res:esencia=6|flag:voz_libre
+O guardar|Guardarla para Ona|item:amuleto_hueso|flag:voz_guardada
+
+@s7_alambique|El alambique|0||mara|marjal|15|m6_agujas
+- Mara destilaba remedios hasta que el serpentín se fue flotando. Literalmente.
+R res:oro=220; res:hierba=10; flag:receta_alambique; flag:alambique_humea
+S osario|reach|osario_flotante|1|osario_flotante|Remá hasta el Osario Flotante||
+S pieza|interact|serpentin_osario|1|osario_flotante|Recuperá el serpentín||item:pieza_alambique
+S espectros|kill|espectro_pantano|2|alambique_marjal|Limpiá el alambique||
+S reparar|interact|reparar_alambique|1|alambique_marjal|Colocá el serpentín||
+
+@s8_eco_cristal|Afinación|0||tadeo|cordillera|22|m7_ecos
+- Tres cristales chicos cantan medio tono abajo. Tadeo dice que así empiezan los aludes.
+R res:oro=300; res:fragmento_gravedad=1; flag:aludes_menos
+S afinar|interact|cristal_cantor|3|refugio_escarcha|Afiná los tres cristales cantores|Golpealos en orden de grave a agudo.|
+S volver|interact|charla_tadeo_cristal|1|tadeo|Volvé al Refugio de Escarcha||
+
+@s9_expedicion|La expedición perdida|0||tadeo|cordillera|26|m7_ecos
+- Seis subieron a medir la aurora. Tadeo guarda seis cuencos limpios.
+R res:oro=350; flag:cuencos_guardados
+S campamento|reach|expedicion_perdida|1|expedicion_perdida|Encontrá el campamento de la expedición||
+S lobos|kill|acechador_hielo|3|expedicion_perdida|Alejá a las bestias||
+S diario|interact|diario_nieve|1|expedicion_perdida|Buscá el diario bajo la nieve||item:diario_expedicion
+S decidir|choice||1|tadeo|Decidí a quién darle el diario||
+O tadeo|A Tadeo, que los esperó|item:amuleto_plata; rep:liga_artesanos=5|flag:diario_leido
+O tobias|A Tobías, que paga|res:oro=600|flag:diario_vendido
+
+@s10_orden_grietas|Cera sobre la herida|0||aurelio|ciudad|12|m6_agujas
+- La Orden quiere cerradas las tres grietas de las afueras. El padre Aurelio lo pide con una sonrisa que no admite calendario.
+R res:oro=250; rep:orden_sello=15; rep:circulo_vacio=-5; flag:grietas_selladas
+S sellar|interact|grieta_ciudad|3|grieta_1|Sellá las tres grietas de las afueras||
+S informar|interact|charla_aurelio_grietas|1|aurelio|Volvé con Aurelio||
+
+@s11_circulo_muestras|Lo que gotea|0||selene|ciudad|14|m6_agujas
+- Selene necesita muestras de las grietas antes de que alguien las tape.
+R res:oro=250; res:esencia=8; rep:circulo_vacio=15; rep:orden_sello=-5; flag:muestras_archivadas
+S juntar|interact|muestra_grieta|3|grieta_1|Juntá tres muestras|Con las grietas abiertas o su cicatriz, sirve igual.|
+S informar|interact|charla_selene_muestras|1|selene|Llevale los frascos a Selene||item:muestra_abismo
+
+@s12_liga_ascensor|El ascensor|0||vera|ciudad|16|m6_agujas
+- Falta un engranaje y sobran excusas. Vera no durmió, así que no discutas.
+R res:oro=300; res:mineral=20; rep:liga_artesanos=15; flag:ascensor_reparado
+S buscar|interact|engranaje_almacen|1|almacen_quemado|Buscá el engranaje en la granja quemada||item:pieza_ascensor
+S guardianes|kill|guardian|1|almacen_quemado|Sacate de encima al que lo cuida||
+S montar|interact|montar_engranaje|1|ascensor_pozo|Montá el engranaje en el ascensor||
+
+@contrato_acechadores|Contrato: colmillos|0|rep||valle|4|m6_agujas
+- Se paga por cada bestia menos en el camino del valle.
+R res:oro=120
+S cazar|kill|acechador|6||Matá 6 acechadores||
+
+@contrato_huesos|Contrato: que se queden quietos|0|rep||ciudad|10|m6_agujas
+- El cementerio de las afueras tiene movimiento.
+R res:oro=140; res:esencia=2
+S cazar|kill|esbirro_oseo|10||Derribá 10 esbirros óseos||
+
+@contrato_magos|Contrato: sin licencia|0|rep||ciudad|18|m6_agujas
+- Hechiceros sueltos. La ciudad no pregunta a qué casa pertenecían.
+R res:oro=220; res:esencia=3
+S cazar|kill|hechicero|5||Matá 5 hechiceros||
+
+@contrato_invocadores|Contrato: visitas no anunciadas|0|rep||ciudad|20|m6_agujas
+- Alguien sigue llamando cosas. Que deje de llamar.
+R res:oro=240; res:fragmento_runa=1
+S cazar|kill|invocador|3||Matá 3 invocadores||
+
+@contrato_marjal|Contrato: luces que no alumbran|0|rep||marjal|20|m7_ecos
+- Los barqueros pagan en moneda húmeda.
+R res:oro=260; res:hierba=6
+S cazar|kill|espectro_pantano|5||Disipá 5 espectros del pantano||
+
+@contrato_nieve|Contrato: paso despejado|0|rep||cordillera|28|m8_cristal
+- La caravana sube si alguien corre las piedras que pegan.
+R res:oro=340; res:mineral=12
+S cazar|kill|guardian_hielo|4||Derribá 4 guardianes de la escarcha||
+
+@contrato_elite|Contrato: cabezas con nombre|0|rep||ciudad|30|m7_ecos
+- Dos criaturas ya tienen apodo. Es mala señal.
+R res:oro=420; res:fragmento_runa=1
+S cazar|kill|elite|2||Matá 2 criaturas de élite||
+
+@contrato_mineral|Contrato: hierro para la Liga|0|rep||ciudad|12|m6_agujas
+- La Liga compra mineral. Paga mejor que Tobías, que no es decir mucho.
+R res:oro=200
+S juntar|collect|mineral|30||Juntá 30 de mineral||
+S entregar|interact|entrega_mineral|1|tablon|Entregá el mineral en el tablón||

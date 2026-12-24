@@ -1,0 +1,148 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_7f17q"]
+
+[resource]
+script = ExtResource("1_7f17q")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "m11_origen",
+"type": "quest_step",
+"value": "revelacion"
+}],
+"effects": [],
+"next": "verdad1",
+"text": "Contame."
+}, {
+"conditions": [{
+"id": "m11_origen",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "sabido",
+"text": "Ya lo sé."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Eco del Primer Arcanista",
+"text": "Sentate, si te quedan piernas. Te voy a contar qué sos."
+}, {
+"id": "verdad1",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "verdad2",
+"text": "¿El Abismo es eso?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "ella",
+"text": "¿Y ella?"
+}],
+"speaker": "Eco del Primer Arcanista",
+"text": "Mi hija se moría. Empecé una frase para que la tarde no terminara, y mientras no la cierre, no termina."
+}, {
+"id": "ella",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "verdad2",
+"text": "Tenés que soltarla."
+}, {
+"conditions": [],
+"effects": [],
+"next": "verdad2",
+"text": "No sé qué decirte."
+}],
+"speaker": "Eco del Primer Arcanista",
+"text": "Está en la última palabra, la que no digo. Novecientos años a punto de morirse. Sé lo que hice."
+}, {
+"id": "verdad2",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_eco_arcanista",
+"type": "notify",
+"value": "interact"
+}],
+"next": "callar",
+"text": "Voy a callarte."
+}, {
+"conditions": [],
+"effects": [],
+"next": "tuyo",
+"text": "Entonces soy tuyo."
+}],
+"speaker": "Eco del Primer Arcanista",
+"text": "Las fracturas son donde la frase se traba. Vos sos una sílaba que se me cayó. Por eso tocás y combinás: estás hecho de lo mismo."
+}, {
+"id": "tuyo",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_eco_arcanista",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Voy a callarte."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_eco_arcanista",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Voy a bajar igual."
+}],
+"speaker": "Eco del Primer Arcanista",
+"text": "Fuiste. Las palabras que caen se quedan con quien las levanta, y a vos te levantó una vieja con sopa."
+}, {
+"id": "callar",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_eco_arcanista",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Lo sé."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_eco_arcanista",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Aprendé."
+}],
+"speaker": "Eco del Primer Arcanista",
+"text": "Eso espero. No voy a poder dejarte hacerlo sin pelear; nunca supe soltar."
+}, {
+"id": "sabido",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Voy."
+}, {
+"conditions": [],
+"effects": [],
+"next": "verdad1",
+"text": "Contame de nuevo."
+}],
+"speaker": "Eco del Primer Arcanista",
+"text": "Entonces bajá. Cada piso que tardás, ella vuelve a no morirse."
+}])
+id = &"dlg_eco_arcanista"
+display_name = "Eco del Primer Arcanista"

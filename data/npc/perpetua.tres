@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_ipmx6"]
+
+[resource]
+script = ExtResource("1_ipmx6")
+region = &"ciudad"
+dialogue = &"dlg_perpetua"
+scene_path = "res://assets/models/chars/tabernera_lio.tscn"
+merchant = true
+stock = Array[StringName]([&"pocion_vida", &"pocion_vida_grande", &"pocion_vida_suprema", &"pocion_mana", &"pocion_mana_grande", &"antidoto", &"pocion_resist_fuego", &"pocion_resist_electricidad", &"elixir_regeneracion"])
+services = Array[StringName]([&"alquimia"])
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 7,
+"point": "mercado_botica"
+}, {
+"anim": "sit",
+"hour": 19,
+"point": "mercado_botica_fondo"
+}])
+greetings = {
+1: ["Primero paga, después sana."],
+10: ["Volvió. Mis pociones funcionan o usted tiene suerte."],
+25: ["Le aparté lo fresco."],
+50: ["No sé si venderle remedios o pedirle uno."],
+75: ["Si algo lo lastima, no quiero saber qué es."],
+"extra": [{
+"conditions": [],
+"lines": ["Lluvia sobre adoquín: torceduras. Buena semana."],
+"weather": ["lluvia"]
+}]
+}
+id = &"perpetua"
+display_name = "Perpetua, boticaria"

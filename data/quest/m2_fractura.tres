@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_shcsa"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_hwt2y"]
+
+[sub_resource type="Resource" id="Resource_shcsa"]
+script = ExtResource("2_hwt2y")
+id = &"llegar"
+text = "Encontrá la fractura del bosque, al oeste del Cruce"
+type = &"reach"
+target = &"primera_fractura"
+marker = &"primera_fractura"
+
+[sub_resource type="Resource" id="Resource_hwt2y"]
+script = ExtResource("2_hwt2y")
+id = &"cazar"
+text = "Matá a los acechadores del claro"
+type = &"kill"
+target = &"acechador"
+count = 3
+hint = "Cuando brillen, van a saltar."
+marker = &"primera_fractura"
+
+[sub_resource type="Resource" id="Resource_pmwwi"]
+script = ExtResource("2_hwt2y")
+id = &"tocar"
+text = "Tocá la fractura"
+type = &"interact"
+target = &"fractura_primera_toque"
+effects = Array[Dictionary]([{
+"id": "fuego",
+"type": "rune"
+}, {
+"id": "proyectil",
+"type": "rune"
+}])
+hint = "Ysra dijo que no. La fractura opina distinto."
+marker = &"primera_fractura"
+
+[sub_resource type="Resource" id="Resource_1jyao"]
+script = ExtResource("2_hwt2y")
+id = &"crear_hechizo"
+text = "Uní fuego y proyectil"
+type = &"tutorial_action"
+target = &"crear_hechizo"
+hint = "Abrí el grimorio con {grimorio}, combiná las runas y asignalo a {habilidad_q}."
+
+[sub_resource type="Resource" id="Resource_emltp"]
+script = ExtResource("2_hwt2y")
+id = &"lanzar"
+text = "Lanzá tu primer hechizo"
+type = &"cast"
+hint = "Apretá {habilidad_q}. Cuesta maná."
+
+[sub_resource type="Resource" id="Resource_s2vif"]
+script = ExtResource("2_hwt2y")
+id = &"informar"
+text = "Contale a Ysra lo que pasó"
+type = &"interact"
+target = &"charla_ysra_m2"
+marker = &"ysra"
+
+[resource]
+script = ExtResource("1_shcsa")
+main = true
+giver = &"ysra"
+region = &"valle"
+level = 2
+steps = Array[ExtResource("2_hwt2y")]([SubResource("Resource_shcsa"), SubResource("Resource_hwt2y"), SubResource("Resource_pmwwi"), SubResource("Resource_1jyao"), SubResource("Resource_emltp"), SubResource("Resource_s2vif")])
+rewards = {
+"flags": {
+"ceniza_menos": true,
+"fractura_cerrada": true
+},
+"resources": {
+"esencia": 2,
+"oro": 40
+},
+"xp": 383
+}
+prerequisites = Array[StringName]([&"m1_despertar"])
+auto_start = true
+id = &"m2_fractura"
+display_name = "La fractura del bosque"
+description = "Algo se abrió en el claro del oeste. Los animales volvieron distintos. Ysra quiere que mires, no que toques."

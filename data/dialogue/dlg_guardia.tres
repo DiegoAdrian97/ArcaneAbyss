@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_x5lch"]
+
+[resource]
+script = ExtResource("1_x5lch")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "vigila",
+"text": "¿Qué vigilás?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "camino",
+"text": "¿Cómo está el camino?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ninguna."
+}],
+"speaker": "Guardia Teo",
+"text": "¿Novedades?"
+}, {
+"id": "vigila",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Seguí así."
+}, {
+"conditions": [],
+"effects": [],
+"next": "patas",
+"text": "¿Y la tienen?"
+}],
+"speaker": "Guardia Teo",
+"text": "El bosque. Antes miraba lobos. Ahora miro si las cosas tienen la cantidad correcta de patas."
+}, {
+"id": "patas",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Me quedo cerca."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Suerte con eso."
+}],
+"speaker": "Guardia Teo",
+"text": "No siempre."
+}, {
+"id": "camino",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Anotado."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Optimista."
+}],
+"speaker": "Guardia Teo",
+"text": "De día se camina. De noche también, pero una sola vez."
+}])
+id = &"dlg_guardia"
+display_name = "Guardia Teo"

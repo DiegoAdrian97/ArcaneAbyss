@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_mc8bn"]
+
+[resource]
+script = ExtResource("1_mc8bn")
+region = &"ciudad"
+faction = &"orden_sello"
+dialogue = &"dlg_aurelio"
+scene_path = "res://assets/models/chars/sacerdote_orden.tscn"
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 7,
+"point": "sede_orden_altar"
+}, {
+"anim": "walk",
+"hour": 13,
+"point": "plaza_pozo"
+}, {
+"anim": "sit",
+"hour": 19,
+"point": "sede_orden_estudio"
+}])
+greetings = {
+1: ["Bienvenido. Qué alegría que todavía no haya roto nada nuestro.", "Pase. Las preguntas se hacen sentado; las respuestas, de rodillas. Bromeo."],
+10: ["Su nombre llega a mi escritorio con frecuencia. Guardo cada hoja."],
+25: ["Admiro su trabajo. Me gustaría admirarlo desde más cerca, y con un contrato."],
+50: ["Rezamos por usted todas las noches. Somos muchos, y muy insistentes."],
+75: ["Le ofrecería la silla grande. Sospecho que ya es suya."],
+"extra": [{
+"conditions": [{
+"id": "orden_sello",
+"type": "reputation_min",
+"value": 25
+}],
+"lines": ["Hijo mío. Su lugar está tibio."]
+}, {
+"conditions": [{
+"id": "m9_ruptura",
+"type": "decision",
+"value": "circulo"
+}],
+"lines": ["Qué generoso, visitar la casa a la que le cerró la puerta. No la voy a olvidar."]
+}, {
+"conditions": [{
+"id": "final",
+"type": "flag",
+"value": "sellar"
+}],
+"lines": ["Está cumplido. Y no sé qué hacer con las manos."]
+}, {
+"conditions": [{
+"id": "final",
+"type": "flag",
+"value": "dominar"
+}],
+"lines": ["Excelencia. La Orden se adapta. Siempre se adapta."]
+}]
+}
+id = &"aurelio"
+display_name = "Padre Aurelio"

@@ -1,0 +1,230 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_57aa3"]
+
+[resource]
+script = ExtResource("1_57aa3")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "cerca",
+"text": "Caza cercana."
+}, {
+"conditions": [],
+"effects": [],
+"next": "lejos",
+"text": "Caza lejana y encargos."
+}, {
+"conditions": [{
+"id": "contrato_mineral",
+"type": "quest_step",
+"value": "entregar"
+}, {
+"id": "mineral",
+"type": "resource_min",
+"value": 30
+}],
+"effects": [],
+"next": "mineral",
+"text": "Entregar mineral."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Dejar el tablón."
+}],
+"speaker": "Tablón de contratos",
+"text": "Papeles clavados unos encima de otros. Algunos tienen manchas que no son de tinta."
+}, {
+"id": "cerca",
+"options": [{
+"conditions": [{
+"id": "contrato_acechadores",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_acechadores",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Colmillos: seis acechadores."
+}, {
+"conditions": [{
+"id": "contrato_huesos",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_huesos",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Cementerio: diez esbirros."
+}, {
+"conditions": [{
+"id": "contrato_magos",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_magos",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Sin licencia: cinco hechiceros."
+}, {
+"conditions": [{
+"id": "contrato_invocadores",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_invocadores",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Visitas: tres invocadores."
+}, {
+"conditions": [],
+"effects": [],
+"next": "inicio",
+"text": "Volver."
+}],
+"speaker": "Tablón de contratos",
+"text": "Trabajos a un día de camino."
+}, {
+"id": "lejos",
+"options": [{
+"conditions": [{
+"id": "contrato_marjal",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m7_ecos",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_marjal",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Marjal: cinco espectros."
+}, {
+"conditions": [{
+"id": "contrato_nieve",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m8_cristal",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_nieve",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Cordillera: cuatro guardianes."
+}, {
+"conditions": [{
+"id": "contrato_elite",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m7_ecos",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_elite",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Con nombre: dos de élite."
+}, {
+"conditions": [{
+"id": "contrato_mineral",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_mineral",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Hierro: treinta de mineral."
+}, {
+"conditions": [],
+"effects": [],
+"next": "inicio",
+"text": "Volver."
+}],
+"speaker": "Tablón de contratos",
+"text": "Letra más chica, paga más grande."
+}, {
+"id": "mineral",
+"options": [{
+"conditions": [{
+"id": "contrato_mineral",
+"type": "quest_step",
+"value": "entregar"
+}, {
+"id": "mineral",
+"type": "resource_min",
+"value": 30
+}],
+"effects": [{
+"id": "mineral",
+"type": "resource",
+"value": -30
+}, {
+"id": "entrega_mineral",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Entregar 30."
+}, {
+"conditions": [],
+"effects": [],
+"next": "inicio",
+"text": "Todavía no."
+}],
+"speaker": "Tablón de contratos",
+"text": "Dejás los sacos. Alguien de la Liga los cuenta dos veces."
+}])
+id = &"tablon_contratos"
+display_name = "Tablón de contratos"

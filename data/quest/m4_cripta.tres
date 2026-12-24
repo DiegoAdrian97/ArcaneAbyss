@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_vm4l4"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_34wp6"]
+
+[sub_resource type="Resource" id="Resource_vm4l4"]
+script = ExtResource("2_34wp6")
+id = &"llegar"
+text = "Entrá a la Cripta de la Fractura, al norte"
+type = &"reach"
+target = &"cripta_fractura"
+marker = &"cripta_fractura"
+
+[sub_resource type="Resource" id="Resource_34wp6"]
+script = ExtResource("2_34wp6")
+id = &"bifurcacion"
+text = "Abrí el cofre de la bifurcación"
+type = &"interact"
+target = &"cripta_cofre_bifurcacion"
+effects = Array[Dictionary]([{
+"id": "encadenamiento",
+"type": "rune"
+}])
+marker = &"cripta_fractura"
+
+[sub_resource type="Resource" id="Resource_3gc4p"]
+script = ExtResource("2_34wp6")
+id = &"elite"
+text = "Vaciá la sala del guardia mayor"
+type = &"interact"
+target = &"cripta_sala_elite"
+effects = Array[Dictionary]([{
+"id": "area",
+"type": "rune"
+}])
+marker = &"cripta_fractura"
+
+[resource]
+script = ExtResource("1_vm4l4")
+main = true
+giver = &"ysra"
+region = &"valle"
+level = 5
+steps = Array[ExtResource("2_34wp6")]([SubResource("Resource_vm4l4"), SubResource("Resource_34wp6"), SubResource("Resource_3gc4p")])
+rewards = {
+"flags": {
+"cripta_abierta": true
+},
+"resources": {
+"esencia": 4,
+"oro": 90
+},
+"xp": 1317
+}
+prerequisites = Array[StringName]([&"m3_runa"])
+auto_start = true
+id = &"m4_cripta"
+display_name = "La Cripta de la Fractura"
+description = "La cripta del norte respira desde que tocaste la fractura. Alguien tiene que bajar, y no va a ser Ysra."

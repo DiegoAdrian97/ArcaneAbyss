@@ -1,0 +1,612 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_5w8kl"]
+
+[resource]
+script = ExtResource("1_5w8kl")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "m1_despertar",
+"type": "quest_state",
+"value": "activa"
+}],
+"effects": [],
+"next": "informes",
+"text": "Tengo que contarte algo."
+}, {
+"conditions": [{
+"id": "m1_despertar",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}],
+"effects": [],
+"next": "informes",
+"text": "Sobre lo del bosque."
+}, {
+"conditions": [{
+"id": "m1_despertar",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "recados",
+"text": "¿Precisás algo?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Nada. Me voy."
+}],
+"speaker": "Ysra",
+"text": "¿Y bien?"
+}, {
+"id": "informes",
+"options": [{
+"conditions": [{
+"id": "m1_despertar",
+"type": "quest_state",
+"value": "activa"
+}],
+"effects": [{
+"id": "hablar",
+"type": "notify",
+"value": "tutorial_action"
+}],
+"next": "donde",
+"text": "¿Dónde estoy?"
+}, {
+"conditions": [{
+"id": "m1_despertar",
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m1_espada",
+"not": true,
+"type": "flag",
+"value": true
+}],
+"effects": [],
+"next": "saltear",
+"text": "Ya sé pelear. Ahorrame el patio."
+}, {
+"conditions": [{
+"id": "m1_despertar",
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m1_espada",
+"type": "flag",
+"value": true
+}, {
+"id": "m1_escudo",
+"not": true,
+"type": "flag",
+"value": true
+}],
+"effects": [],
+"next": "saltear2",
+"text": "Ya sé pelear. Dame el escudo y listo."
+}, {
+"conditions": [{
+"id": "m1_despertar",
+"type": "quest_step",
+"value": "informar"
+}],
+"effects": [],
+"next": "post_m1",
+"text": "Hice lo del patio."
+}, {
+"conditions": [{
+"id": "m2_fractura",
+"type": "quest_step",
+"value": "informar"
+}],
+"effects": [],
+"next": "post_m2",
+"text": "La fractura me dio algo."
+}, {
+"conditions": [{
+"id": "m3_runa",
+"type": "quest_step",
+"value": "informar"
+}],
+"effects": [],
+"next": "post_m3",
+"text": "Traje el frío de la atalaya."
+}, {
+"conditions": [{
+"id": "m5_custodio",
+"type": "quest_step",
+"value": "informar"
+}],
+"effects": [],
+"next": "post_m5",
+"text": "El Custodio cayó."
+}, {
+"conditions": [],
+"effects": [],
+"next": "inicio",
+"text": "Después te cuento."
+}],
+"speaker": "Ysra",
+"text": "Hablá. Tengo la olla al fuego."
+}, {
+"id": "donde",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "gracias",
+"text": "Gracias."
+}, {
+"conditions": [],
+"effects": [],
+"next": "quien",
+"text": "¿Quién soy?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Me voy a mover un poco."
+}],
+"speaker": "Ysra",
+"text": "En Rescoldo. Te encontré en la zanja, sin nombre en la boca y con ceniza en los pulmones. Levantate, que la cama es mía."
+}, {
+"id": "gracias",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "La voy a agarrar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "quien",
+"text": "¿Y para qué la quiero?"
+}],
+"speaker": "Ysra",
+"text": "No me agradezcas hasta ver la cuenta. En la mesa hay una espada que nadie usa."
+}, {
+"id": "quien",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Entonces trabajo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "consuelo",
+"text": "Qué consuelo."
+}],
+"speaker": "Ysra",
+"text": "Eso lo sabrás vos. Yo sé que respirás y que tenés brazos, y acá con eso alcanza para trabajar."
+}, {
+"id": "consuelo",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Voy."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ya voy, ya voy."
+}],
+"speaker": "Ysra",
+"text": "El consuelo está en la olla. Primero la espada, el muñeco y el galpón."
+}, {
+"id": "saltear",
+"options": [{
+"conditions": [{
+"id": "m1_despertar",
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m1_espada",
+"not": true,
+"type": "flag",
+"value": true
+}],
+"effects": [{
+"id": "espada_oxidada",
+"type": "item"
+}, {
+"id": "escudo_madera",
+"type": "item"
+}, {
+"id": "m1_espada",
+"type": "flag",
+"value": true
+}, {
+"id": "m1_escudo",
+"type": "flag",
+"value": true
+}, {
+"id": "m1_despertar",
+"type": "quest_skip"
+}],
+"next": "",
+"text": "Trato."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Mejor hago el patio."
+}],
+"speaker": "Ysra",
+"text": "Bueno. Llevate la espada y el escudo de mi difunto. Si te pegan, no vengas a decirme que sabías."
+}, {
+"id": "saltear2",
+"options": [{
+"conditions": [{
+"id": "m1_despertar",
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m1_escudo",
+"not": true,
+"type": "flag",
+"value": true
+}],
+"effects": [{
+"id": "escudo_madera",
+"type": "item"
+}, {
+"id": "m1_escudo",
+"type": "flag",
+"value": true
+}, {
+"id": "m1_despertar",
+"type": "quest_skip"
+}],
+"next": "",
+"text": "Trato."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Mejor sigo practicando."
+}],
+"speaker": "Ysra",
+"text": "El escudo de mi difunto. Cuidalo más que él a la tranquera."
+}, {
+"id": "post_m1",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_ysra_m1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Voy."
+}, {
+"conditions": [],
+"effects": [],
+"next": "fractura",
+"text": "¿Qué es una fractura?"
+}],
+"speaker": "Ysra",
+"text": "Servís. En el claro del oeste se abrió algo y los bichos volvieron con los ojos cambiados. Andá a mirar. A mirar."
+}, {
+"id": "fractura",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_ysra_m1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Voy a ver."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Dame un rato."
+}],
+"speaker": "Ysra",
+"text": "Un lugar donde el mundo está mal cosido. Mi abuela les tiraba sal. No servía."
+}, {
+"id": "post_m2",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "silaba",
+"text": "No sé cómo lo hice."
+}, {
+"conditions": [],
+"effects": [],
+"next": "facil",
+"text": "Fue fácil."
+}],
+"speaker": "Ysra",
+"text": "Vi el fogonazo desde la huerta. Acá nadie tiene magia hace cuatro generaciones, y venís vos y prendés un claro."
+}, {
+"id": "silaba",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_ysra_m2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "La traigo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "facil",
+"text": "¿Y si no puedo?"
+}],
+"speaker": "Ysra",
+"text": "Entonces aprendé antes de que te salga dormido. En la Atalaya quedó una runa fría; te va a venir bien para apagarte."
+}, {
+"id": "facil",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_ysra_m2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Está bien."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Vuelvo más tarde."
+}],
+"speaker": "Ysra",
+"text": "Fácil fue caerse a la zanja. Traé la runa de la Atalaya y probala en el banco antes de probarla en mi gallina."
+}, {
+"id": "post_m3",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_ysra_m3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Voy a bajar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "porvos",
+"text": "¿Vos creés que es por mí?"
+}],
+"speaker": "Ysra",
+"text": "Hielo y fuego en la misma mano. La cripta del norte está respirando desde ayer, y no creo que sea casualidad."
+}, {
+"id": "porvos",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_ysra_m3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Justo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Dejame pensarlo."
+}],
+"speaker": "Ysra",
+"text": "Sí. Y por eso bajás vos."
+}, {
+"id": "post_m5",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_ysra_m5",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Voy a volver."
+}, {
+"conditions": [],
+"effects": [],
+"next": "noviene",
+"text": "¿No venís?"
+}],
+"speaker": "Ysra",
+"text": "Entonces se abrió el paso a las Agujas. Allá te van a explicar lo que sos con palabras largas. Comé antes de irte."
+}, {
+"id": "noviene",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_ysra_m5",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Te escribo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Me quedo un poco."
+}],
+"speaker": "Ysra",
+"text": "¿A las Agujas? Tengo gallinas. Escribí, aunque no sepa leer tu letra."
+}, {
+"id": "recados",
+"options": [{
+"conditions": [{
+"id": "s4_materiales",
+"type": "quest_state",
+"value": ""
+}],
+"effects": [{
+"id": "s4_materiales",
+"type": "quest_start"
+}],
+"next": "invierno",
+"text": "Junto lo del invierno."
+}, {
+"conditions": [{
+"id": "s4_materiales",
+"type": "quest_step",
+"value": "elegir"
+}, {
+"id": "madera",
+"type": "resource_min",
+"value": 20
+}, {
+"id": "hierba",
+"type": "resource_min",
+"value": 8
+}],
+"effects": [],
+"next": "entrega",
+"text": "Acá está la leña y la hierba."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Ysra",
+"text": "Siempre hay algo. El frío no pregunta quién anda salvando qué."
+}, {
+"id": "invierno",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Hecho."
+}, {
+"conditions": [],
+"effects": [],
+"next": "gano",
+"text": "¿Y yo qué gano?"
+}],
+"speaker": "Ysra",
+"text": "Veinte de leña y ocho de hierba. Los Lagos no pueden agacharse y a la viuda Paz no le da la cabeza."
+}, {
+"id": "gano",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Así sí."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Me alcanza con la gratitud."
+}],
+"speaker": "Ysra",
+"text": "Gratitud. Y algo de mi alacena, que te conozco."
+}, {
+"id": "entrega",
+"options": [{
+"conditions": [{
+"id": "s4_materiales",
+"type": "quest_step",
+"value": "elegir"
+}, {
+"id": "madera",
+"type": "resource_min",
+"value": 20
+}, {
+"id": "hierba",
+"type": "resource_min",
+"value": 8
+}],
+"effects": [{
+"id": "madera",
+"type": "resource",
+"value": -20
+}, {
+"id": "hierba",
+"type": "resource",
+"value": -8
+}, {
+"id": "s4_materiales",
+"type": "choice",
+"value": "abrigo"
+}],
+"next": "",
+"text": "La capucha."
+}, {
+"conditions": [{
+"id": "s4_materiales",
+"type": "quest_step",
+"value": "elegir"
+}, {
+"id": "madera",
+"type": "resource_min",
+"value": 20
+}, {
+"id": "hierba",
+"type": "resource_min",
+"value": 8
+}],
+"effects": [{
+"id": "madera",
+"type": "resource",
+"value": -20
+}, {
+"id": "hierba",
+"type": "resource",
+"value": -8
+}, {
+"id": "s4_materiales",
+"type": "choice",
+"value": "monedas"
+}],
+"next": "",
+"text": "Las monedas."
+}, {
+"conditions": [{
+"id": "s4_materiales",
+"type": "quest_step",
+"value": "elegir"
+}, {
+"id": "madera",
+"type": "resource_min",
+"value": 20
+}, {
+"id": "hierba",
+"type": "resource_min",
+"value": 8
+}],
+"effects": [{
+"id": "madera",
+"type": "resource",
+"value": -20
+}, {
+"id": "hierba",
+"type": "resource",
+"value": -8
+}, {
+"id": "s4_materiales",
+"type": "choice",
+"value": "frascos"
+}],
+"next": "",
+"text": "Los frascos."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Todavía no."
+}],
+"speaker": "Ysra",
+"text": "Bien. Elegí: la capucha del finado, el tarro de monedas o los frascos. Una cosa."
+}])
+id = &"dlg_ysra"
+display_name = "Ysra"

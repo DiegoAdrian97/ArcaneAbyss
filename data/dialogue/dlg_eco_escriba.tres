@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_y2wrt"]
+
+[resource]
+script = ExtResource("1_y2wrt")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "verbo",
+"text": "¿Qué pasa si lo hay?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "mano",
+"text": "Descansá la mano."
+}],
+"speaker": "Eco de un escriba",
+"text": "Anoto cada palabra del maestro. Voy por la novecienta mil. Todavía no hubo verbo principal."
+}, {
+"id": "verbo",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "detiene",
+"text": "¿Qué detiene?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ya veo."
+}],
+"speaker": "Eco de un escriba",
+"text": "Se termina. Y lo que la frase estaba deteniendo, pasa."
+}, {
+"id": "detiene",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No lo culpo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Yo sí."
+}],
+"speaker": "Eco de un escriba",
+"text": "Una tarde. Una sola. Él prefirió esto."
+}, {
+"id": "mano",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo siento."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Seguí, entonces."
+}],
+"speaker": "Eco de un escriba",
+"text": "No la siento desde el siglo segundo."
+}])
+id = &"dlg_eco_escriba"
+display_name = "Eco de un escriba"

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_ikquf"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_ggqgv"]
+
+[sub_resource type="Resource" id="Resource_ikquf"]
+script = ExtResource("2_ggqgv")
+id = &"llegar"
+text = "Viajá a la Ciudad de las Agujas"
+type = &"reach"
+target = &"ciudad"
+marker = &"puerta_norte"
+
+[sub_resource type="Resource" id="Resource_ggqgv"]
+script = ExtResource("2_ggqgv")
+id = &"ordenes"
+text = "Presentate ante la Orden del Sello, el Círculo y la Liga"
+type = &"interact"
+target = &"presentacion_orden"
+count = 3
+marker = &"plaza_pozo"
+
+[resource]
+script = ExtResource("1_ikquf")
+act = 2
+main = true
+giver = &"ysra"
+region = &"ciudad"
+level = 10
+steps = Array[ExtResource("2_ggqgv")]([SubResource("Resource_ikquf"), SubResource("Resource_ggqgv")])
+rewards = {
+"flags": {
+"puerta_oeste": true
+},
+"resources": {
+"oro": 250
+},
+"xp": 3359
+}
+prerequisites = Array[StringName]([&"m5_custodio"])
+auto_start = true
+id = &"m6_agujas"
+display_name = "La ciudad sobre el pozo"
+description = "En las Agujas hay tres gremios que quieren explicarte lo que sos. Escuchá a los tres antes de creerle a uno."

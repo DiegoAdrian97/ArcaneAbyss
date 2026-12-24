@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_fwj7d"]
+
+[resource]
+script = ExtResource("1_fwj7d")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_pista_ermita",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Glifos gastados",
+"text": "Cuervo, ojo, agua. El que empiece por el agua se moja los pies y aprende. Debajo de la tercera losa dejamos lo que escuda y lo que no tiene color, para quien sepa esperar. No las juntamos con las otras porque se llevan mal con la prisa."
+}])
+id = &"pista_ermita"
+display_name = "Glifos gastados"
+description = "pista/valle"

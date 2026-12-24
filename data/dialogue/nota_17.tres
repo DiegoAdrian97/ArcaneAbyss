@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_kdk1m"]
+
+[resource]
+script = ExtResource("1_kdk1m")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_17",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Hueso escrito",
+"text": "Ordenamos a los nuestros por largo y por hermano. Si bajaste hasta acá, no los revuelvas. No somos guardianes de nada. Somos los que vinieron a pedirle al maestro que terminara, y esperaron en la puerta hasta que la espera fue esto."
+}])
+id = &"nota_17"
+display_name = "Hueso escrito"
+description = "nota/abismo"

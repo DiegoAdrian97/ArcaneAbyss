@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_h5b41"]
+
+[resource]
+script = ExtResource("1_h5b41")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "siempre",
+"text": "¿Siempre viviste acá?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "saber",
+"text": "¿Qué me conviene saber?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ninguna de las dos."
+}],
+"speaker": "Rufina",
+"text": "¿Traés hilo o preguntas?"
+}, {
+"id": "siempre",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Cuenta igual."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Tiene su duda."
+}],
+"speaker": "Rufina",
+"text": "Nací arriba de estas tablas. Las cambiaron todas dos veces, así que no sé si cuenta."
+}, {
+"id": "saber",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Gracias."
+}, {
+"conditions": [],
+"effects": [],
+"next": "serias",
+"text": "¿Y las que no se ríen?"
+}],
+"speaker": "Rufina",
+"text": "Los hongos celestes curan, el gas verde no, y las luces que se ríen mienten."
+}, {
+"id": "serias",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo tendré en cuenta."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Qué tranquilidad."
+}],
+"speaker": "Rufina",
+"text": "Mienten serias."
+}])
+id = &"dlg_rufina"
+display_name = "Rufina"

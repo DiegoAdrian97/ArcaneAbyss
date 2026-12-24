@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_ulih3"]
+
+[resource]
+script = ExtResource("1_ulih3")
+region = &"ciudad"
+dialogue = &"dlg_sabas"
+scene_path = "res://assets/models/chars/mercader_tobias.tscn"
+merchant = true
+stock = Array[StringName]([&"anillo_cobre", &"anillo_plata", &"anillo_hierro_frio", &"anillo_obsidiana", &"amuleto_hueso", &"amuleto_plata", &"amuleto_ambar", &"amuleto_prisma", &"orbe"])
+services = Array[StringName]([&"encantamiento"])
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 10,
+"point": "mercado_joyas"
+}, {
+"anim": "sit",
+"hour": 18,
+"point": "taberna_ciudad"
+}])
+greetings = {
+1: ["Las manos limpias, por favor. Bueno, las manos."],
+10: ["Ese dedo pide algo mejor."],
+25: ["Tengo una piedra que se entibia cuando entra usted."],
+50: ["Todas se entibian. Me arruina el inventario."],
+75: ["Llévese el brillo y déjeme la tienda en pie."],
+"extra": [{
+"conditions": [{
+"id": "liga_artesanos",
+"type": "reputation_min",
+"value": 15
+}],
+"lines": ["Los de la Liga hablan bien de usted. Raro en ellos hablar bien."]
+}]
+}
+id = &"sabas"
+display_name = "Sabas, joyero"

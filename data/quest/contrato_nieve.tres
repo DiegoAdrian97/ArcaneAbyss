@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_warwi"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_etbv5"]
+
+[sub_resource type="Resource" id="Resource_warwi"]
+script = ExtResource("2_etbv5")
+id = &"cazar"
+text = "Derribá 4 guardianes de la escarcha"
+type = &"kill"
+target = &"guardian_hielo"
+count = 4
+
+[resource]
+script = ExtResource("1_warwi")
+act = 0
+region = &"cordillera"
+level = 28
+steps = Array[ExtResource("2_etbv5")]([SubResource("Resource_warwi")])
+rewards = {
+"resources": {
+"mineral": 12,
+"oro": 340
+},
+"xp": 3595
+}
+prerequisites = Array[StringName]([&"m8_cristal"])
+repeatable = true
+id = &"contrato_nieve"
+display_name = "Contrato: paso despejado"
+description = "La caravana sube si alguien corre las piedras que pegan."

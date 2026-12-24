@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_06ool"]
+
+[resource]
+script = ExtResource("1_06ool")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_15",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Observación de la aurora",
+"text": "Día dieciséis. La luz verde no sigue al sol ni al viento. Se inclina hacia la cumbre como quien se acerca a oír. Probamos callarnos y bajó. Probamos cantar y se retiró, ofendida. Proponemos subir mañana los seis, en silencio y con cuerdas."
+}])
+id = &"nota_15"
+display_name = "Observación de la aurora"
+description = "nota/cordillera"

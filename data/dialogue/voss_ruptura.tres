@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_obfvj"]
+
+[resource]
+script = ExtResource("1_obfvj")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "irse",
+"text": "Todavía podés irte."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Vení."
+}],
+"speaker": "Gran Inquisidor Voss",
+"text": "Le di una oportunidad de equivocarse hacia nuestro lado. La desperdició."
+}, {
+"id": "irse",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Qué lástima."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Yo también."
+}],
+"speaker": "Gran Inquisidor Voss",
+"text": "No. Estoy seguro."
+}])
+id = &"voss_ruptura"
+display_name = "Gran Inquisidor Voss"

@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_af4k5"]
+
+[resource]
+script = ExtResource("1_af4k5")
+region = &"valle"
+dialogue = &"dlg_ysra"
+scene_path = "res://assets/models/chars/anciana_ysra.tscn"
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 6,
+"point": "casa_ysra_cocina"
+}, {
+"anim": "sit",
+"hour": 13,
+"point": "rescoldo_plaza"
+}, {
+"anim": "sit",
+"hour": 19,
+"point": "casa_ysra_cama"
+}])
+greetings = {
+1: ["Comé algo. Después te morís si querés.", "Seguís flaco de ideas. Sentate."],
+10: ["Volviste entero. Me sorprende menos que antes."],
+25: ["Ya no te reto. Te escucho, que es peor para mí."],
+50: ["La gente baja la voz cuando pasás. Yo no. Limpiate las botas."],
+75: ["No sé si queda algo del que arrastré hasta acá. Decime que sí."],
+"extra": [{
+"conditions": [],
+"hours": [20, 6],
+"lines": ["Es de noche. Hablá bajo, que las paredes repiten."]
+}, {
+"conditions": [],
+"lines": ["Cerrá la puerta. Entra agua y entran cosas."],
+"weather": ["lluvia", "tormenta"]
+}, {
+"conditions": [{
+"id": "m1_despertar",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m2_fractura",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Tenés manos. Ahora usalas lejos de mi vajilla."]
+}, {
+"conditions": [{
+"id": "m5_custodio",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m6_agujas",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Novecientos años parado, y vino a caerse con vos."]
+}, {
+"conditions": [{
+"id": "m9_ruptura",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m10_descenso",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Elegiste. No me cuentes por qué; después uno se arrepiente dos veces."]
+}, {
+"conditions": [{
+"id": "m12_arcanista",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m13_decision",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Tenés cara de tener que decidir algo. Comé primero."]
+}, {
+"conditions": [{
+"id": "final",
+"type": "flag",
+"value": "sellar"
+}],
+"lines": ["Hoy se ve el cerro entero. Me había olvidado de que era tan feo."]
+}, {
+"conditions": [{
+"id": "final",
+"type": "flag",
+"value": "dominar"
+}],
+"lines": ["El cielo está de tu color. No me gusta, y se nota que lo sabés."]
+}, {
+"conditions": [{
+"id": "final",
+"type": "flag",
+"value": "limitar"
+}],
+"lines": ["Amaneció tarde, pero amaneció. Como vos."]
+}]
+}
+id = &"ysra"
+display_name = "Ysra"

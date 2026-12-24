@@ -1,0 +1,121 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_2d3ld"]
+
+[resource]
+script = ExtResource("1_2d3ld")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "m10_descenso",
+"type": "quest_step",
+"value": "informar"
+}],
+"effects": [],
+"next": "m10",
+"text": "Llegué al Bosque Hondo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "abismo",
+"text": "¿Qué es el Abismo?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Vuelvo otro día."
+}],
+"speaker": "Erudito Lázaro",
+"text": "¿Consulta?"
+}, {
+"id": "abismo",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "dequien",
+"text": "¿Una oración de quién?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Gracias, Lázaro."
+}],
+"speaker": "Erudito Lázaro",
+"text": "Mi opinión, que nadie pidió: no es un pozo. Es una oración que todavía no llegó al punto."
+}, {
+"id": "dequien",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Entiendo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "cobarde",
+"text": "Cobarde."
+}],
+"speaker": "Erudito Lázaro",
+"text": "Del Primer Arcanista. Para averiguar qué decía habría que bajar, y ahí termina mi vocación."
+}, {
+"id": "cobarde",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Chau."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Me caés bien."
+}],
+"speaker": "Erudito Lázaro",
+"text": "Documentadamente."
+}, {
+"id": "m10",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_erudito_m10",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Sigo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "sint",
+"text": "No entendí nada."
+}],
+"speaker": "Erudito Lázaro",
+"text": "Un bosque bajo una galería. No es geología, es sintaxis: cada piso califica al anterior. Siga. Busque dónde empieza."
+}, {
+"id": "sint",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_erudito_m10",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Ahora sí."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_erudito_m10",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Igual bajo."
+}],
+"speaker": "Erudito Lázaro",
+"text": "El de arriba explica al de abajo. Abajo de todo está el verbo."
+}])
+id = &"dlg_erudito"
+display_name = "Erudito Lázaro"

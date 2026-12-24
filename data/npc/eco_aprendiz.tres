@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_3un4i"]
+
+[resource]
+script = ExtResource("1_3un4i")
+region = &"abismo"
+dialogue = &"dlg_eco_aprendiz"
+scene_path = "res://assets/models/chars/maga_circulo.tscn"
+greetings = {
+1: ["Perdón. ¿Ya terminó la lección?"],
+50: ["Maestro. No, usted no es. Camina parecido."]
+}
+id = &"eco_aprendiz"
+display_name = "Eco de una aprendiz"

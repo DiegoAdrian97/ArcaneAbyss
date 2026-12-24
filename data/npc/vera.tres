@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_nw447"]
+
+[resource]
+script = ExtResource("1_nw447")
+region = &"ciudad"
+faction = &"liga_artesanos"
+dialogue = &"dlg_vera"
+scene_path = "res://assets/models/chars/ingeniera_liga.tscn"
+merchant = true
+stock = Array[StringName]([&"varita_cristal", &"baston_aprendiz", &"orbe", &"grimorio", &"anillo_plata", &"amuleto_plata"])
+stock_size = 6
+services = Array[StringName]([&"encantamiento", &"banco", &"reparar", &"respec"])
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 5,
+"point": "sede_liga_banco"
+}, {
+"anim": "work",
+"hour": 14,
+"point": "ascensor_pozo"
+}, {
+"anim": "sit",
+"hour": 2,
+"point": "sede_liga_banco"
+}])
+greetings = {
+1: ["Si no traés herramientas, no estorbes.", "Cuidado con ese perno. Es el último."],
+10: ["Bien, rompés menos de lo que calculé."],
+25: ["Tu ayuda rinde. Lo puse en una planilla, que es mi forma de abrazar."],
+50: ["Calculé cuánto de la ciudad podrías tirar abajo. Rompí el papel."],
+75: ["Ya no entrás en mis tablas. Hice una tabla aparte."],
+"extra": [{
+"conditions": [],
+"hours": [23, 6],
+"lines": ["No me digas la hora. Si no la sé, todavía no es tarde."]
+}, {
+"conditions": [{
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m7_ecos",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Los tres te hablaron lindo. Yo fui la única que te dio agua."]
+}, {
+"conditions": [{
+"id": "m8_cristal",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m9_ruptura",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Dos fragmentos en la mochila y vos comprando pociones. Dormí menos que de costumbre."]
+}, {
+"conditions": [{
+"id": "ascensor_reparado",
+"type": "flag",
+"value": true
+}],
+"lines": ["El ascensor anda. No lo mires, que se da cuenta."]
+}, {
+"conditions": [{
+"id": "final",
+"type": "flag",
+"value": "limitar"
+}],
+"lines": ["Un hechizo con medidas. Por fin algo que se puede mantener."]
+}]
+}
+id = &"vera"
+display_name = "Ingeniera Vera"

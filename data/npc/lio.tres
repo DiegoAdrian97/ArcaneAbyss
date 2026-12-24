@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_amsho"]
+
+[resource]
+script = ExtResource("1_amsho")
+region = &"valle"
+dialogue = &"dlg_lio"
+scene_path = "res://assets/models/chars/tabernera_lio.tscn"
+merchant = true
+stock = Array[StringName]([&"pocion_vida", &"pocion_mana", &"pocion_resistencia", &"antidoto", &"pocion_vida_grande"])
+stock_size = 5
+services = Array[StringName]([&"alquimia"])
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 9,
+"point": "taberna_barra"
+}, {
+"anim": "walk",
+"hour": 15,
+"point": "rescoldo_puestos"
+}, {
+"anim": "work",
+"hour": 18,
+"point": "taberna_barra"
+}])
+greetings = {
+1: ["Así que vos sos lo que Ysra sacó de la zanja. Me debe una apuesta.", "Sentate. No fío, pero escucho gratis."],
+10: ["Ya se habla de vos en dos mesas. En una, bien."],
+25: ["Te guardé la mesa del fondo. La pidieron tres y les dije que mordías."],
+50: ["Cuando entrás se callan todos. Es malísimo para el negocio y para mí."],
+75: ["Un viajante dice que sos más alto. Le cobré de más por mentiroso."],
+"extra": [{
+"conditions": [],
+"hours": [20, 6],
+"lines": ["A esta hora se cuenta lo que de día se niega."]
+}, {
+"conditions": [],
+"lines": ["Con este aire la gente toma doble. Benditos sean."],
+"weather": ["niebla", "ceniza"]
+}, {
+"conditions": [{
+"id": "m1_despertar",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m2_fractura",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Te vieron pegándole al muñeco. Dicen que hubo empate."]
+}, {
+"conditions": [{
+"id": "m4_cripta",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m5_custodio",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["El sepulturero jura que la cripta roncaba menos anoche."]
+}, {
+"conditions": [{
+"id": "m7_ecos",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m8_cristal",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Un barquero cuenta que el marjal se calló. Dice que extraña a su suegra."]
+}, {
+"conditions": [{
+"id": "m10_descenso",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m11_origen",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["¿Es verdad que abajo hay un bosque? Decime que no, así puedo decir que sí."]
+}, {
+"conditions": [{
+"id": "m9_ruptura",
+"type": "decision",
+"value": "sello"
+}],
+"lines": ["La Orden manda cera y sermones. Vos firmaste, ¿no? No me mires así."]
+}, {
+"conditions": [{
+"id": "m9_ruptura",
+"type": "decision",
+"value": "circulo"
+}],
+"lines": ["Hay uno del Círculo que toma acá y no paga con nada que yo conozca. Gracias por eso."]
+}, {
+"conditions": [{
+"id": "final",
+"type": "flag",
+"value": "sellar"
+}],
+"lines": ["Sin ceniza se ven las manchas de los vasos. Gracias, eh."]
+}]
+}
+id = &"lio"
+display_name = "Lio"

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_m4e2b"]
+
+[resource]
+script = ExtResource("1_m4e2b")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_pista_torre",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Tiza en la atalaya",
+"text": "Cuando truena, el hierro de arriba canta. No es momento de estar en la torre, y por eso mismo nadie miró nunca qué queda prendido en la veleta. Subí con la tormenta y con botas de suela gruesa. Agarrá lo que brilla, no discutas con el cielo y bajá rápido."
+}])
+id = &"pista_torre"
+display_name = "Tiza en la atalaya"
+description = "pista/valle"

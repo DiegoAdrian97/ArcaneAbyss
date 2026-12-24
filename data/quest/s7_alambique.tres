@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_aoj2n"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_727qf"]
+
+[sub_resource type="Resource" id="Resource_aoj2n"]
+script = ExtResource("2_727qf")
+id = &"osario"
+text = "Remá hasta el Osario Flotante"
+type = &"reach"
+target = &"osario_flotante"
+marker = &"osario_flotante"
+
+[sub_resource type="Resource" id="Resource_727qf"]
+script = ExtResource("2_727qf")
+id = &"pieza"
+text = "Recuperá el serpentín"
+type = &"interact"
+target = &"serpentin_osario"
+effects = Array[Dictionary]([{
+"id": "pieza_alambique",
+"type": "item"
+}])
+marker = &"osario_flotante"
+
+[sub_resource type="Resource" id="Resource_73ub8"]
+script = ExtResource("2_727qf")
+id = &"espectros"
+text = "Limpiá el alambique"
+type = &"kill"
+target = &"espectro_pantano"
+count = 2
+marker = &"alambique_marjal"
+
+[sub_resource type="Resource" id="Resource_p2idn"]
+script = ExtResource("2_727qf")
+id = &"reparar"
+text = "Colocá el serpentín"
+type = &"interact"
+target = &"reparar_alambique"
+marker = &"alambique_marjal"
+
+[resource]
+script = ExtResource("1_aoj2n")
+act = 0
+giver = &"mara"
+region = &"marjal"
+level = 15
+steps = Array[ExtResource("2_727qf")]([SubResource("Resource_aoj2n"), SubResource("Resource_727qf"), SubResource("Resource_73ub8"), SubResource("Resource_p2idn")])
+rewards = {
+"flags": {
+"alambique_humea": true,
+"receta_alambique": true
+},
+"resources": {
+"hierba": 10,
+"oro": 220
+},
+"xp": 3096
+}
+prerequisites = Array[StringName]([&"m6_agujas"])
+id = &"s7_alambique"
+display_name = "El alambique"
+description = "Mara destilaba remedios hasta que el serpentín se fue flotando. Literalmente."

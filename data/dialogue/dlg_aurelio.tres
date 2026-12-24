@@ -1,0 +1,292 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_upofe"]
+
+[resource]
+script = ExtResource("1_upofe")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "conoce_orden",
+"not": true,
+"type": "flag",
+"value": true
+}, {
+"id": "m6_agujas",
+"type": "quest_step",
+"value": "ordenes"
+}],
+"effects": [],
+"next": "orden",
+"text": "¿Qué es la Orden?"
+}, {
+"conditions": [{
+"id": "m9_ruptura",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [],
+"next": "entrega",
+"text": "Vengo a entregar los fragmentos."
+}, {
+"conditions": [{
+"id": "m9_ruptura",
+"type": "quest_step",
+"value": "informar"
+}, {
+"id": "m9_ruptura",
+"type": "decision",
+"value": "sello"
+}],
+"effects": [],
+"next": "despues",
+"text": "Selene cayó."
+}, {
+"conditions": [{
+"id": "conoce_orden",
+"type": "flag",
+"value": true
+}, {
+"id": "s10_orden_grietas",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "grietas",
+"text": "Sobre las grietas."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Con permiso."
+}],
+"speaker": "Padre Aurelio",
+"text": "La Orden lo escucha."
+}, {
+"id": "orden",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "soy",
+"text": "¿Y yo qué soy?"
+}, {
+"conditions": [],
+"effects": [{
+"id": "conoce_orden",
+"type": "flag",
+"value": true
+}, {
+"id": "presentacion_orden",
+"type": "notify",
+"value": "interact"
+}],
+"next": "enc",
+"text": "Encantado."
+}],
+"speaker": "Padre Aurelio",
+"text": "Gente que cierra lo que otros abren. La magia es una puerta, y nosotros somos una familia muy preocupada por las corrientes de aire."
+}, {
+"id": "soy",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "conoce_orden",
+"type": "flag",
+"value": true
+}, {
+"id": "presentacion_orden",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Lo voy a pensar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "enc",
+"text": "Suena a amenaza."
+}],
+"speaker": "Padre Aurelio",
+"text": "Una ventana abierta. Lo digo con todo el cariño que permite el reglamento."
+}, {
+"id": "enc",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "conoce_orden",
+"type": "flag",
+"value": true
+}, {
+"id": "presentacion_orden",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Hasta luego."
+}, {
+"conditions": [],
+"effects": [{
+"id": "conoce_orden",
+"type": "flag",
+"value": true
+}, {
+"id": "presentacion_orden",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Volveré si me conviene."
+}],
+"speaker": "Padre Aurelio",
+"text": "Una amenaza sería más breve. Vuelva cuando quiera; lo vamos a saber antes."
+}, {
+"id": "grietas",
+"options": [{
+"conditions": [{
+"id": "s10_orden_grietas",
+"type": "quest_state",
+"value": ""
+}],
+"effects": [{
+"id": "s10_orden_grietas",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Las sello."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_aurelio_grietas",
+"type": "notify",
+"value": "interact"
+}],
+"next": "sellada",
+"text": "Están selladas."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Hoy no."
+}],
+"speaker": "Padre Aurelio",
+"text": "Tres en las afueras. Sería una lástima que alguien cayera en una. Alguien querido, digo."
+}, {
+"id": "sellada",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Qué alivio."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Me preocupa igual."
+}],
+"speaker": "Padre Aurelio",
+"text": "Impecable. Anoté su nombre en el libro bueno. Cuesta mucho pasar al otro, no se preocupe."
+}, {
+"id": "entrega",
+"options": [{
+"conditions": [{
+"id": "m9_ruptura",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "m9_ruptura",
+"type": "choice",
+"value": "sello"
+}],
+"next": "hecho",
+"text": "Los fragmentos son suyos."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Todavía no."
+}],
+"speaker": "Padre Aurelio",
+"text": "Entréguelos y Selene vendrá por usted esta misma noche. La esperaremos juntos. Piénselo: después no hay después."
+}, {
+"id": "hecho",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Voy."
+}, {
+"conditions": [],
+"effects": [],
+"next": "ayuda",
+"text": "¿No me ayuda?"
+}],
+"speaker": "Padre Aurelio",
+"text": "Sabia decisión. Ahora salga a la plaza, con el escudo alto. Ella no sabe perder, y usted tampoco debería."
+}, {
+"id": "ayuda",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Claro."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ya veo."
+}],
+"speaker": "Padre Aurelio",
+"text": "Con todo mi corazón. Desde adentro."
+}, {
+"id": "despues",
+"options": [{
+"conditions": [{
+"id": "m9_ruptura",
+"type": "quest_step",
+"value": "informar"
+}],
+"effects": [],
+"next": "ahora",
+"text": "¿Qué hay ahora?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "ahora",
+"text": "No me alcanza."
+}],
+"speaker": "Padre Aurelio",
+"text": "Salió de la plaza por sus propios pies, lástima. Le requisamos las notas, para que nadie las moleste leyéndolas."
+}, {
+"id": "ahora",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_m9_despues",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Iré."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_m9_despues",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Iré, pero no a contarle."
+}],
+"speaker": "Padre Aurelio",
+"text": "El pozo se abrió más hondo. Lázaro, en la biblioteca, delira con método. Escúchelo y después me cuenta."
+}])
+id = &"dlg_aurelio"
+display_name = "Padre Aurelio"

@@ -1,0 +1,146 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_j3seq"]
+
+[resource]
+script = ExtResource("1_j3seq")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "s6_voces",
+"type": "quest_state",
+"value": ""
+}],
+"effects": [],
+"next": "voces",
+"text": "¿Qué voces?"
+}, {
+"conditions": [{
+"id": "s6_voces",
+"type": "quest_step",
+"value": "frasco"
+}],
+"effects": [],
+"next": "frascos",
+"text": "Traje los frascos."
+}, {
+"conditions": [{
+"id": "s6_voces",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [],
+"next": "queda",
+"text": "Sobre la voz que quedó."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Por el aire, nomás."
+}],
+"speaker": "Ona",
+"text": "¿Venís por el agua o por las voces?"
+}, {
+"id": "voces",
+"options": [{
+"conditions": [{
+"id": "s6_voces",
+"type": "quest_state",
+"value": ""
+}],
+"effects": [{
+"id": "s6_voces",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Las voy a encerrar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "siento",
+"text": "Lo siento mucho."
+}],
+"speaker": "Ona",
+"text": "Las de los ahogados. Llaman a la hora de la cena. Mi marido entre ellos, pidiendo la sal."
+}, {
+"id": "siento",
+"options": [{
+"conditions": [{
+"id": "s6_voces",
+"type": "quest_state",
+"value": ""
+}],
+"effects": [{
+"id": "s6_voces",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Después."
+}],
+"speaker": "Ona",
+"text": "Sentilo remando. Tres frascos, por el caserío."
+}, {
+"id": "frascos",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_ona_voces",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Tomalo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Esperá un poco."
+}],
+"speaker": "Ona",
+"text": "Dejalos ahí. ...Ese es él. Lo conozco por cómo carraspea."
+}, {
+"id": "queda",
+"options": [{
+"conditions": [{
+"id": "s6_voces",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "s6_voces",
+"type": "choice",
+"value": "soltar"
+}],
+"next": "",
+"text": "Que descanse."
+}, {
+"conditions": [{
+"id": "s6_voces",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "s6_voces",
+"type": "choice",
+"value": "guardar"
+}],
+"next": "",
+"text": "Quedátelo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No me toca."
+}],
+"speaker": "Ona",
+"text": "Si lo soltás, se va del todo. Si lo guardás, me va a pedir la sal para siempre. Decidí vos, que yo no puedo."
+}])
+id = &"dlg_ona"
+display_name = "Ona"

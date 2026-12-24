@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_wdkt2"]
+
+[resource]
+script = ExtResource("1_wdkt2")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_12",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Diario del cura hundido",
+"text": "La capilla baja un palmo por semana. Los fieles ahora vienen en bote. Predico desde la ventana y el eco me corrige las citas. Ayer me corrigió bien. Temo que sabe más teología que yo, y que tarde o temprano va a pedir el púlpito."
+}])
+id = &"nota_12"
+display_name = "Diario del cura hundido"
+description = "nota/marjal"

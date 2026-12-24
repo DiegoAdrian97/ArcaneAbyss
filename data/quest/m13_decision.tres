@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_3jc1i"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_xfeoo"]
+
+[sub_resource type="Resource" id="Resource_3jc1i"]
+script = ExtResource("2_xfeoo")
+id = &"decidir"
+text = "Decidí qué hacer con el hechizo"
+type = &"choice"
+options = Array[Dictionary]([{
+"effects": [{
+"id": "final",
+"type": "flag",
+"value": "sellar"
+}, {
+"id": "cielo",
+"type": "flag",
+"value": "despejado"
+}, {
+"id": "abismo_regla",
+"type": "flag",
+"value": "residual"
+}, {
+"final": "sellar",
+"id": "epilogo",
+"type": "open",
+"value": "sellar"
+}],
+"id": "sellar",
+"rewards": {},
+"text": "Sellar: terminar la frase"
+}, {
+"effects": [{
+"id": "final",
+"type": "flag",
+"value": "dominar"
+}, {
+"id": "cielo",
+"type": "flag",
+"value": "violeta"
+}, {
+"id": "abismo_regla",
+"type": "flag",
+"value": "obediente"
+}, {
+"final": "dominar",
+"id": "epilogo",
+"type": "open",
+"value": "dominar"
+}],
+"id": "dominar",
+"rewards": {},
+"text": "Dominar: seguirla con tu voz"
+}, {
+"effects": [{
+"id": "final",
+"type": "flag",
+"value": "limitar"
+}, {
+"id": "cielo",
+"type": "flag",
+"value": "amanecer"
+}, {
+"id": "abismo_regla",
+"type": "flag",
+"value": "con_fondo"
+}, {
+"final": "limitar",
+"id": "epilogo",
+"type": "open",
+"value": "limitar"
+}],
+"id": "limitar",
+"rewards": {},
+"text": "Limitar: acortarla a lo que se pueda sostener"
+}])
+hint = "Tocá el núcleo. No hay apuro: lleva novecientos años así."
+marker = &"nucleo_hechizo"
+
+[resource]
+script = ExtResource("1_3jc1i")
+act = 3
+main = true
+region = &"abismo"
+level = 60
+steps = Array[ExtResource("2_xfeoo")]([SubResource("Resource_3jc1i")])
+rewards = {
+"flags": {
+"juego_completo": true
+},
+"xp": 37722
+}
+prerequisites = Array[StringName]([&"m12_arcanista"])
+auto_start = true
+id = &"m13_decision"
+display_name = "La última sílaba"
+description = "El hechizo quedó sin voz. Alguien tiene que terminarlo, quedárselo o acortarlo."

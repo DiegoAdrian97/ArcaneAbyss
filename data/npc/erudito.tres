@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_kqx67"]
+
+[resource]
+script = ExtResource("1_kqx67")
+region = &"ciudad"
+dialogue = &"dlg_erudito"
+scene_path = "res://assets/models/chars/erudito.tscn"
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 9,
+"point": "biblioteca_mesa"
+}, {
+"anim": "idle",
+"hour": 21,
+"point": "biblioteca_estante"
+}])
+greetings = {
+1: ["Silencio. Ah, no hace falta, nadie entra nunca.", "¿Sabe leer? No importa. Yo leo por dos."],
+10: ["Usted es la nota al pie que me faltaba."],
+25: ["Mi tesis mejora cada vez que usted sobrevive."],
+50: ["Escribí \"posiblemente humano\" en la página ocho. Lo sostengo."],
+75: ["Temo que lo que escriba sobre usted se vuelva verdad. Escribo cosas amables."],
+"extra": [{
+"conditions": [{
+"id": "m9_ruptura",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m10_descenso",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Baje. Por favor. Tengo las rodillas y la cobardía en mal estado."]
+}, {
+"conditions": [{
+"id": "m11_origen",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m12_arcanista",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Novecientos años de teoría y era un padre que no quería cortar una frase."]
+}, {
+"conditions": [{
+"id": "final",
+"type": "flag",
+"value": "sellar"
+}],
+"lines": ["Los libros de magia ahora son historia. Los cambié de estante y lloré un poco."]
+}]
+}
+id = &"erudito"
+display_name = "Erudito Lázaro"

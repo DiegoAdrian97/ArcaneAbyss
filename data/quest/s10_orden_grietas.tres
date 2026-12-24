@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_l0qti"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_7ruvl"]
+
+[sub_resource type="Resource" id="Resource_l0qti"]
+script = ExtResource("2_7ruvl")
+id = &"sellar"
+text = "Sellá las tres grietas de las afueras"
+type = &"interact"
+target = &"grieta_ciudad"
+count = 3
+marker = &"grieta_1"
+
+[sub_resource type="Resource" id="Resource_7ruvl"]
+script = ExtResource("2_7ruvl")
+id = &"informar"
+text = "Volvé con Aurelio"
+type = &"interact"
+target = &"charla_aurelio_grietas"
+marker = &"aurelio"
+
+[resource]
+script = ExtResource("1_l0qti")
+act = 0
+giver = &"aurelio"
+region = &"ciudad"
+level = 12
+steps = Array[ExtResource("2_7ruvl")]([SubResource("Resource_l0qti"), SubResource("Resource_7ruvl")])
+rewards = {
+"flags": {
+"grietas_selladas": true
+},
+"reputation": {
+"circulo_vacio": -5,
+"orden_sello": 15
+},
+"resources": {
+"oro": 250
+},
+"xp": 2290
+}
+prerequisites = Array[StringName]([&"m6_agujas"])
+id = &"s10_orden_grietas"
+display_name = "Cera sobre la herida"
+description = "La Orden quiere cerradas las tres grietas de las afueras. El padre Aurelio lo pide con una sonrisa que no admite calendario."

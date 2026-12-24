@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_wwluj"]
+
+[resource]
+script = ExtResource("1_wwluj")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_pista_abismo",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Voz en el vacío",
+"text": "La frase tiene un hueco del largo de tu nombre. No lo llenes por apuro. El que la termine la puede también acortar: toda oración larga esconde una corta que dice la verdad. Buscala antes de elegir. Yo no la busqué: me gustaba demasiado cómo sonaba."
+}])
+id = &"pista_abismo"
+display_name = "Voz en el vacío"
+description = "pista/abismo"

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_gwifr"]
+
+[resource]
+script = ExtResource("1_gwifr")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "hablar",
+"text": "Podemos hablarlo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Mirá, entonces."
+}],
+"speaker": "Archimaga Selene",
+"text": "No te odio. Quiero ver qué pasa cuando una sílaba pelea contra quien sabe leerla."
+}, {
+"id": "hablar",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Como quieras."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo siento, Selene."
+}],
+"speaker": "Archimaga Selene",
+"text": "Hablamos después, con el que quede."
+}])
+id = &"selene_ruptura"
+display_name = "Archimaga Selene"

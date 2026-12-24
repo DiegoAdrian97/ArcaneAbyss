@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_bug3e"]
+
+[resource]
+script = ExtResource("1_bug3e")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "que",
+"text": "¿Qué hay en el marjal?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "luces",
+"text": "¿Y las luces verdes?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "A ningún lado."
+}],
+"speaker": "Ciro el barquero",
+"text": "¿Adónde?"
+}, {
+"id": "que",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No pregunto."
+}, {
+"conditions": [],
+"effects": [],
+"next": "deque",
+"text": "¿De qué?"
+}],
+"speaker": "Ciro el barquero",
+"text": "Piedras que contestan, una capilla hundida y un árbol que es madre de algo. No preguntes de qué."
+}, {
+"id": "deque",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Seguimos otro día."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Me quedo con la capilla."
+}],
+"speaker": "Ciro el barquero",
+"text": "De todo lo que repite."
+}, {
+"id": "luces",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Sigo las feas."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Me arriesgo."
+}],
+"speaker": "Ciro el barquero",
+"text": "Algunas guían y otras se ríen. Las que se ríen son más lindas."
+}])
+id = &"dlg_ciro"
+display_name = "Ciro el barquero"

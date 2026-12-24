@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_j1guq"]
+
+[resource]
+script = ExtResource("1_j1guq")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_pista_santuario",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Raspado dentro de la campana",
+"text": "La que canta hacia adentro guarda lo que dura. Tres sombras señalan la ermita cuando el sol está bajo: primero el cuervo, después la piedra con ojo, al final el agua quieta. No se abre con fuerza. Se abre en el orden en que se apagan."
+}])
+id = &"pista_santuario"
+display_name = "Raspado dentro de la campana"
+description = "pista/valle"

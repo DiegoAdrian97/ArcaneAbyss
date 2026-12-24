@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_el6nr"]
+
+[resource]
+script = ExtResource("1_el6nr")
+region = &"ciudad"
+faction = &"liga_artesanos"
+dialogue = &"dlg_olmo"
+scene_path = "res://assets/models/chars/herrero_bram.tscn"
+merchant = true
+stock = Array[StringName]([&"espada_hierro", &"espada_runica", &"arco_caza", &"arco_tejo", &"escudo_hierro", &"placas_torso_1", &"placas_cabeza_1", &"cuero_torso_2", &"cuero_botas_2", &"placas_piernas_2"])
+stock_size = 10
+services = Array[StringName]([&"reparar"])
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 8,
+"point": "mercado_armas"
+}, {
+"anim": "sit",
+"hour": 20,
+"point": "taberna_ciudad"
+}])
+greetings = {
+1: ["Mirar es gratis. Babear, no."],
+10: ["Buen desgaste. Se nota uso, no descuido."],
+25: ["Para vos saco lo de atrás."],
+50: ["Elegí tranquilo. Cerré la puerta por los otros clientes."],
+75: ["No sé para qué querés una espada vos. Te la vendo igual."],
+"extra": [{
+"conditions": [{
+"id": "m9_ruptura",
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Después de lo de la plaza vendí todos los escudos. Quedan estos, con abolladura."]
+}]
+}
+id = &"olmo"
+display_name = "Olmo, armero"

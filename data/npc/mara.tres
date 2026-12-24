@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_n3skl"]
+
+[resource]
+script = ExtResource("1_n3skl")
+region = &"marjal"
+dialogue = &"dlg_mara"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+merchant = true
+stock = Array[StringName]([&"pocion_vida", &"pocion_mana", &"antidoto", &"pocion_resist_oscuridad", &"pocion_vida_grande", &"pocion_mana_grande"])
+stock_size = 6
+services = Array[StringName]([&"alquimia"])
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 7,
+"point": "palafitos_secadero"
+}, {
+"anim": "walk",
+"hour": 16,
+"point": "alambique_marjal"
+}, {
+"anim": "sit",
+"hour": 20,
+"point": "palafitos_cocina"
+}])
+greetings = {
+1: ["¿Tos, fiebre o curiosidad? Las dos primeras tienen remedio.", "No huelas eso. Ya es tarde."],
+10: ["Tenés buen color. Para este lugar, que es verdoso."],
+25: ["Te preparé algo sin que lo pidas. Tomalo sin preguntar."],
+50: ["Tu sangre debe destilar cosas raras. No te la pido. Todavía."],
+75: ["Lo que yo curo con hierbas vos lo mirás y se asusta."],
+"extra": [{
+"conditions": [{
+"id": "alambique_humea",
+"type": "flag",
+"value": true
+}],
+"lines": ["El alambique humea de nuevo. Huele horrible. Qué alegría."]
+}]
+}
+id = &"mara"
+display_name = "Mara"

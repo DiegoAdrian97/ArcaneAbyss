@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_lb08b"]
+
+[resource]
+script = ExtResource("1_lb08b")
+region = &"marjal"
+dialogue = &"dlg_beno"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{
+"anim": "walk",
+"hour": 8,
+"point": "palafitos_muelle"
+}, {
+"anim": "sit",
+"hour": 19,
+"point": "palafitos_cocina"
+}])
+greetings = {
+1: ["Tengo siete años y un anzuelo.", "Mi abuela dice que no hable con vos. Hola."],
+10: ["¿Matás bichos grandes? ¿Cuán grandes? Mostrame con los brazos."],
+25: ["Juego a que soy vos y Ciro es el monstruo. Ciro no sabe."],
+50: ["¿Me hacés una lucecita? Chiquita."],
+75: ["Mi abuela dice que no te mire. Te miro de costado."]
+}
+id = &"beno"
+display_name = "Beno"

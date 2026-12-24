@@ -1,0 +1,150 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_un3mx"]
+
+[resource]
+script = ExtResource("1_un3mx")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "tadeo",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Vendeme víveres."
+}, {
+"conditions": [],
+"effects": [],
+"next": "preo",
+"text": "¿Qué te preocupa?"
+}, {
+"conditions": [{
+"id": "s8_eco_cristal",
+"type": "quest_state",
+"value": "activa"
+}],
+"effects": [],
+"next": "noticias",
+"text": "Traigo noticias."
+}, {
+"conditions": [{
+"id": "s9_expedicion",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [],
+"next": "diario",
+"text": "Encontré su diario."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Sigo viaje."
+}],
+"speaker": "Tadeo",
+"text": "Sentate cerca del fuego."
+}, {
+"id": "preo",
+"options": [{
+"conditions": [{
+"id": "s8_eco_cristal",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m7_ecos",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "s8_eco_cristal",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Afino los cristales."
+}, {
+"conditions": [{
+"id": "s9_expedicion",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m7_ecos",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "s9_expedicion",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Busco a los seis."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No puedo ahora."
+}],
+"speaker": "Tadeo",
+"text": "Los cristales chicos cantan bajo, y seis que subieron en otoño no bajaron."
+}, {
+"id": "noticias",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_tadeo_cristal",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Listo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Todavía falta."
+}],
+"speaker": "Tadeo",
+"text": "A ver. Escucho... ya no desafinan."
+}, {
+"id": "diario",
+"options": [{
+"conditions": [{
+"id": "s9_expedicion",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "s9_expedicion",
+"type": "choice",
+"value": "tadeo"
+}],
+"next": "",
+"text": "Es tuyo."
+}, {
+"conditions": [{
+"id": "s9_expedicion",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "s9_expedicion",
+"type": "choice",
+"value": "tobias"
+}],
+"next": "",
+"text": "Lo vendo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Tadeo",
+"text": "No lo abras acá. ¿Es para mí, o le vas a sacar plata? Tobías paga, me consta."
+}])
+id = &"dlg_tadeo"
+display_name = "Tadeo"

@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_o36u7"]
+
+[resource]
+script = ExtResource("1_o36u7")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "m13_decision",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [],
+"next": "sellar",
+"text": "Terminarla. Que pase la tarde."
+}, {
+"conditions": [{
+"id": "m13_decision",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [],
+"next": "dominar",
+"text": "Tomarla con tu voz."
+}, {
+"conditions": [{
+"id": "m13_decision",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [],
+"next": "limitar",
+"text": "Acortarla a lo que se pueda sostener."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Todavía no."
+}],
+"speaker": "El hechizo",
+"text": "La frase cuelga delante tuyo, abierta. Detrás, muy chica, una tarde que no pasa."
+}, {
+"id": "sellar",
+"options": [{
+"conditions": [{
+"id": "m13_decision",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "m13_decision",
+"type": "choice",
+"value": "sellar"
+}],
+"next": "",
+"text": "Sellar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "inicio",
+"text": "Volver atrás."
+}],
+"speaker": "El hechizo",
+"text": "Si la cerrás, ella muere, la ceniza para y la magia se va apagando. También la tuya."
+}, {
+"id": "dominar",
+"options": [{
+"conditions": [{
+"id": "m13_decision",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "m13_decision",
+"type": "choice",
+"value": "dominar"
+}],
+"next": "",
+"text": "Dominar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "inicio",
+"text": "Volver atrás."
+}],
+"speaker": "El hechizo",
+"text": "Si la seguís vos, todo obedece, el Abismo incluido. Vas a tener que hablar para siempre."
+}, {
+"id": "limitar",
+"options": [{
+"conditions": [{
+"id": "m13_decision",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "m13_decision",
+"type": "choice",
+"value": "limitar"
+}],
+"next": "",
+"text": "Limitar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "inicio",
+"text": "Volver atrás."
+}],
+"speaker": "El hechizo",
+"text": "Podés dejarla como una oración corta: ella se va, la magia queda poca y el pozo gana un fondo en cada vuelta."
+}])
+id = &"decision_final"
+display_name = "El hechizo"

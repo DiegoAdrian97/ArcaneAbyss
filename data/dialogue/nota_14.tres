@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_ymddc"]
+
+[resource]
+script = ExtResource("1_ymddc")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_14",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Muesca en el refugio",
+"text": "Se cuenta el que llega y se cuenta el que sale. Si las dos cuentas no dan, se deja la lámpara encendida tres noches. Después se apaga, porque la leña es de los vivos. Debajo, con otra letra: yo la dejé cinco. No me arrepiento."
+}])
+id = &"nota_14"
+display_name = "Muesca en el refugio"
+description = "nota/cordillera"

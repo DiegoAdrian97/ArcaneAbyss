@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_emlal"]
+
+[resource]
+script = ExtResource("1_emlal")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_06",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Inscripción de la atalaya",
+"text": "Guardia de la Atalaya: si el frío sube por la escalera, no lo persigas. La runa que cuidamos no muerde, pero el que la cuida ya no distingue a los nuestros. Décimo invierno sin relevo. Dejamos la reja cerrada desde adentro. Que alguien se acuerde."
+}])
+id = &"nota_06"
+display_name = "Inscripción de la atalaya"
+description = "nota/valle"

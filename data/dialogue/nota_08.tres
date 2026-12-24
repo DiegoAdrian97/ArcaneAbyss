@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_q4mv6"]
+
+[resource]
+script = ExtResource("1_q4mv6")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_08",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Margen de un tratado",
+"text": "Argumentan que sellar salva. Pregunto: ¿salva a quién? Si la magia es la respiración de algo, taparle la boca no es prudencia. Argumentan que abrir libera. Pregunto lo mismo. Ambos bandos hablan del pozo como si no escuchara. Yo ya susurro. S."
+}])
+id = &"nota_08"
+display_name = "Margen de un tratado"
+description = "nota/ciudad"

@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_q5d6g"]
+
+[resource]
+script = ExtResource("1_q5d6g")
+region = &"valle"
+dialogue = &"dlg_guardia"
+scene_path = "res://assets/models/chars/guardia.tscn"
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 6,
+"point": "rescoldo_torre"
+}, {
+"anim": "walk",
+"hour": 14,
+"point": "salida_sur"
+}, {
+"anim": "sit",
+"hour": 22,
+"point": "taberna_mesa"
+}])
+greetings = {
+1: ["Circulá. Y no prendas nada.", "Si ves algo en el bosque, avisame. De lejos."],
+10: ["Buen día. O lo que sea esto."],
+25: ["Con vos en la aldea duermo la guardia entera. No lo anotes."],
+50: ["Señor. Señora. Lo que prefiera, pero no se enoje."],
+75: ["Yo no vi nada, pase lo que pase."],
+"extra": [{
+"conditions": [],
+"hours": [20, 6],
+"lines": ["Alto. Ah, sos vos. Pasá, pasá."]
+}, {
+"conditions": [{
+"id": "paso_agujas",
+"not": true,
+"type": "flag",
+"value": true
+}],
+"lines": ["El paso del sur sigue tapado. Los ingenieros dicen \"pronto\", que es una fecha rara."]
+}, {
+"conditions": [{
+"id": "paso_agujas",
+"type": "flag",
+"value": true
+}, {
+"id": "m6_agujas",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Despejaron el derrumbe. Las Agujas te quedan derecho."]
+}]
+}
+id = &"guardia"
+display_name = "Guardia Teo"

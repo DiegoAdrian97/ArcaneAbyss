@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_rlx0x"]
+
+[resource]
+script = ExtResource("1_rlx0x")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_pista_reja",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Nota en una botella",
+"text": "La reja de la atalaya no tiene llave. Se abre desde adentro, como casi todo lo que vale la pena. Entrá por arriba la primera vez y dejala levantada. El que venga después te lo va a agradecer sin saber tu nombre."
+}])
+id = &"pista_reja"
+display_name = "Nota en una botella"
+description = "pista/valle"

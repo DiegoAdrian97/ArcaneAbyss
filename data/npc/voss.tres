@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_xf6ad"]
+
+[resource]
+script = ExtResource("1_xf6ad")
+region = &"ciudad"
+faction = &"orden_sello"
+dialogue = &"dlg_voss"
+scene_path = "res://assets/models/chars/sacerdote_orden.tscn"
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 8,
+"point": "sede_orden_patio"
+}, {
+"anim": "work",
+"hour": 20,
+"point": "sede_orden_altar"
+}])
+greetings = {
+1: ["No le temo a lo que puede hacer. Sé cómo termina."],
+10: ["Cada prodigio deja un muerto. Todavía no encontré el suyo. Lo voy a encontrar."],
+25: ["Duerma tranquilo mientras pueda."],
+50: ["Ya es lo que juré cerrar. No es nada personal."],
+75: ["Aun así, lo voy a intentar."],
+"extra": [{
+"conditions": [{
+"id": "m9_ruptura",
+"type": "decision",
+"value": "circulo"
+}],
+"lines": ["Me ganó. No confunda eso con tener razón."]
+}, {
+"conditions": [{
+"id": "m9_ruptura",
+"type": "decision",
+"value": "sello"
+}],
+"lines": ["Hizo lo correcto una vez. Lo estoy vigilando para la segunda."]
+}]
+}
+id = &"voss"
+display_name = "Gran Inquisidor Voss"

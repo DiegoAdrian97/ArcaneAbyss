@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_f88yt"]
+
+[resource]
+script = ExtResource("1_f88yt")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "cuanto",
+"text": "¿Hace cuánto?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "bajar",
+"text": "Podés bajarla."
+}],
+"speaker": "Eco de una aprendiz",
+"text": "Me dijeron que sostuviera la vela hasta que él acabara de hablar."
+}, {
+"id": "cuanto",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Te acompaño un rato."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Tengo que seguir."
+}],
+"speaker": "Eco de una aprendiz",
+"text": "La cera no baja. Así es difícil saber."
+}, {
+"id": "bajar",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "ella",
+"text": "¿Quién es ella?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Entiendo."
+}],
+"speaker": "Eco de una aprendiz",
+"text": "No. Si la bajo y ella se muere, fui yo."
+}, {
+"id": "ella",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Me la voy a acordar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Seguí sosteniéndola."
+}],
+"speaker": "Eco de una aprendiz",
+"text": "La nena. Ilse. Le gustaba que la vela hiciera sombras de perro."
+}])
+id = &"dlg_eco_aprendiz"
+display_name = "Eco de una aprendiz"

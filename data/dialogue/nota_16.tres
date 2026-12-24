@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_klua0"]
+
+[resource]
+script = ExtResource("1_klua0")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_16",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Piedra del paso",
+"text": "Los que tallaron los cristales grandes no eran nuestros. Los afinaban como campanas, uno por cada cosa que no querían que cayera: la nieve, la roca, el cielo. Si uno desafina, algo se acuerda de su peso. Golpeá suave. Escuchá antes de golpear de nuevo."
+}])
+id = &"nota_16"
+display_name = "Piedra del paso"
+description = "nota/cordillera"

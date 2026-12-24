@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_2xs2t"]
+
+[resource]
+script = ExtResource("1_2xs2t")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_20",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Última hoja del escriba",
+"text": "Hoy quiso decir \"basta\" y le salió el nombre de ella. Siempre le sale el nombre. Creo que la frase no puede cerrar porque él solo conoce esa palabra ya. Haría falta otra boca. Una que la haya aprendido de él y no sea él."
+}])
+id = &"nota_20"
+display_name = "Última hoja del escriba"
+description = "nota/abismo"

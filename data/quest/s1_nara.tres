@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_446j4"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_n8vln"]
+
+[sub_resource type="Resource" id="Resource_446j4"]
+script = ExtResource("2_n8vln")
+id = &"campamento"
+text = "Buscá el campamento de Nara, al noroeste"
+type = &"reach"
+target = &"campamento_nara"
+marker = &"campamento_nara"
+
+[sub_resource type="Resource" id="Resource_n8vln"]
+script = ExtResource("2_n8vln")
+id = &"encontrar"
+text = "Hablá con Nara"
+type = &"interact"
+target = &"charla_nara_herida"
+marker = &"nara"
+
+[sub_resource type="Resource" id="Resource_4hmbd"]
+script = ExtResource("2_n8vln")
+id = &"defender"
+text = "Espantá lo que la tenía rodeada"
+type = &"kill"
+target = &"acechador"
+count = 2
+marker = &"campamento_nara"
+
+[sub_resource type="Resource" id="Resource_qvca5"]
+script = ExtResource("2_n8vln")
+id = &"decidir"
+text = "Elegí lo que te ofrece Nara"
+type = &"choice"
+options = Array[Dictionary]([{
+"effects": [],
+"id": "runa",
+"rewards": {
+"runes": ["rayo"]
+},
+"text": "La runa que encontró"
+}, {
+"effects": [],
+"id": "anillo",
+"rewards": {
+"items": ["anillo_plata"]
+},
+"text": "El anillo de su madre"
+}])
+marker = &"nara"
+
+[resource]
+script = ExtResource("1_446j4")
+act = 0
+giver = &"lio"
+region = &"valle"
+level = 3
+steps = Array[ExtResource("2_n8vln")]([SubResource("Resource_446j4"), SubResource("Resource_n8vln"), SubResource("Resource_4hmbd"), SubResource("Resource_qvca5")])
+rewards = {
+"flags": {
+"nara_rescatada": true
+},
+"resources": {
+"oro": 80
+},
+"xp": 353
+}
+prerequisites = Array[StringName]([&"m1_despertar"])
+id = &"s1_nara"
+display_name = "La exploradora"
+description = "Nara salió hace tres días a \"mirar de cerca\". Lio dice que volvería por la cerveza, si pudiera."

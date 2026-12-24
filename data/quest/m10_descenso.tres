@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_gbud5"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_k215o"]
+
+[sub_resource type="Resource" id="Resource_gbud5"]
+script = ExtResource("2_k215o")
+id = &"estrato1"
+text = "Bajá a las Galerías de Hueso"
+type = &"reach"
+target = &"umbral_estrato_1"
+marker = &"ascensor_pozo"
+
+[sub_resource type="Resource" id="Resource_k215o"]
+script = ExtResource("2_k215o")
+id = &"jefe1"
+text = "Derrotá a quien manda en las Galerías"
+type = &"boss"
+target = &"jefe"
+
+[sub_resource type="Resource" id="Resource_f70mp"]
+script = ExtResource("2_k215o")
+id = &"estrato2"
+text = "Llegá al Bosque Hondo"
+type = &"reach"
+target = &"umbral_estrato_2"
+
+[sub_resource type="Resource" id="Resource_lo3bm"]
+script = ExtResource("2_k215o")
+id = &"jefe2"
+text = "Derrotá a quien manda en el Bosque"
+type = &"boss"
+target = &"jefe"
+
+[sub_resource type="Resource" id="Resource_515kf"]
+script = ExtResource("2_k215o")
+id = &"informar"
+text = "Contale a Lázaro lo que viste"
+type = &"interact"
+target = &"charla_erudito_m10"
+marker = &"erudito"
+
+[resource]
+script = ExtResource("1_gbud5")
+act = 3
+main = true
+giver = &"erudito"
+region = &"abismo"
+level = 35
+steps = Array[ExtResource("2_k215o")]([SubResource("Resource_gbud5"), SubResource("Resource_k215o"), SubResource("Resource_f70mp"), SubResource("Resource_lo3bm"), SubResource("Resource_515kf")])
+rewards = {
+"flags": {
+"erudito_cree": true
+},
+"resources": {
+"fragmento_runa": 3,
+"oro": 900
+},
+"xp": 18222
+}
+prerequisites = Array[StringName]([&"m9_ruptura"])
+auto_start = true
+id = &"m10_descenso"
+display_name = "El descenso"
+description = "El ascensor del pozo baja. Lo que hay abajo no es un lugar, pero tiene pisos."

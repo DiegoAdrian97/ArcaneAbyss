@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_m6hy5"]
+
+[resource]
+script = ExtResource("1_m6hy5")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_11",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Tabla del muelle",
+"text": "Reglas de Palafitos. Uno: de noche no se contesta al agua. Dos: si la voz es de tu madre, tampoco. Tres: el que contestó una vez duerme atado por un año. Cuatro: la sal se deja en la mesa, por las dudas, y nadie pregunta para quién."
+}])
+id = &"nota_11"
+display_name = "Tabla del muelle"
+description = "nota/marjal"

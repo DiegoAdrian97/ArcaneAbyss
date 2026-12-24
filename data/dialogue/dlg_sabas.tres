@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_jf4xp"]
+
+[resource]
+script = ExtResource("1_jf4xp")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "sabas",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Muéstreme."
+}, {
+"conditions": [],
+"effects": [],
+"next": "dif",
+"text": "¿Hay diferencia?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Nada, gracias."
+}],
+"speaker": "Sabas, joyero",
+"text": "¿Algo para lucir o para sobrevivir?"
+}, {
+"id": "dif",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "sabas",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Muéstreme igual."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Me voy con lo puesto."
+}],
+"speaker": "Sabas, joyero",
+"text": "El precio."
+}])
+id = &"dlg_sabas"
+display_name = "Sabas, joyero"

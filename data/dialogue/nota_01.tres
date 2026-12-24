@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_bwmh5"]
+
+[resource]
+script = ExtResource("1_bwmh5")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_01",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Cuaderno de huerta",
+"text": "Tercer año de ceniza. Los puerros salen grises por fuera y dulces por dentro. Mi madre decía que antes llovía agua sola. No le creo, pero planto como si fuera a volver. Hoy tapé los almácigos con la camisa de Julián, que ya no la va a pedir."
+}])
+id = &"nota_01"
+display_name = "Cuaderno de huerta"
+description = "nota/valle"

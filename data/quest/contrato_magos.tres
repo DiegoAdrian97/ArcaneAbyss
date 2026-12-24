@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_jyytd"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_d6opi"]
+
+[sub_resource type="Resource" id="Resource_jyytd"]
+script = ExtResource("2_d6opi")
+id = &"cazar"
+text = "Matá 5 hechiceros"
+type = &"kill"
+target = &"hechicero"
+count = 5
+
+[resource]
+script = ExtResource("1_jyytd")
+act = 0
+region = &"ciudad"
+level = 18
+steps = Array[ExtResource("2_d6opi")]([SubResource("Resource_jyytd")])
+rewards = {
+"resources": {
+"esencia": 3,
+"oro": 220
+},
+"xp": 1980
+}
+prerequisites = Array[StringName]([&"m6_agujas"])
+repeatable = true
+id = &"contrato_magos"
+display_name = "Contrato: sin licencia"
+description = "Hechiceros sueltos. La ciudad no pregunta a qué casa pertenecían."

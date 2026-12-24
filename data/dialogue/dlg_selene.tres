@@ -1,0 +1,292 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_s02i8"]
+
+[resource]
+script = ExtResource("1_s02i8")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "conoce_circulo",
+"not": true,
+"type": "flag",
+"value": true
+}, {
+"id": "m6_agujas",
+"type": "quest_step",
+"value": "ordenes"
+}],
+"effects": [],
+"next": "circulo",
+"text": "¿Qué es el Círculo?"
+}, {
+"conditions": [{
+"id": "m9_ruptura",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [],
+"next": "entrega",
+"text": "Vengo a entregar los fragmentos."
+}, {
+"conditions": [{
+"id": "m9_ruptura",
+"type": "quest_step",
+"value": "informar"
+}, {
+"id": "m9_ruptura",
+"type": "decision",
+"value": "circulo"
+}],
+"effects": [],
+"next": "despues",
+"text": "Voss cayó."
+}, {
+"conditions": [{
+"id": "conoce_circulo",
+"type": "flag",
+"value": true
+}, {
+"id": "s11_circulo_muestras",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "muestras",
+"text": "Sobre las muestras."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Nada raro hoy."
+}],
+"speaker": "Maga Selene",
+"text": "Decime que traés algo raro."
+}, {
+"id": "circulo",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "soy",
+"text": "¿Y yo qué soy?"
+}, {
+"conditions": [],
+"effects": [{
+"id": "conoce_circulo",
+"type": "flag",
+"value": true
+}, {
+"id": "presentacion_orden",
+"type": "notify",
+"value": "interact"
+}],
+"next": "chau",
+"text": "Interesante."
+}],
+"speaker": "Maga Selene",
+"text": "Los que preguntan qué hay del otro lado antes de clavar la tabla. A veces nos come algo. Es información."
+}, {
+"id": "soy",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "conoce_circulo",
+"type": "flag",
+"value": true
+}, {
+"id": "presentacion_orden",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Gracias, creo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "chau",
+"text": "No me gusta."
+}],
+"speaker": "Maga Selene",
+"text": "Algo que habla y no debería. Te lo digo como un cumplido enorme."
+}, {
+"id": "chau",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "conoce_circulo",
+"type": "flag",
+"value": true
+}, {
+"id": "presentacion_orden",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Puede ser."
+}, {
+"conditions": [],
+"effects": [{
+"id": "conoce_circulo",
+"type": "flag",
+"value": true
+}, {
+"id": "presentacion_orden",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "No cuentes con eso."
+}],
+"speaker": "Maga Selene",
+"text": "Vas a volver. La gente que no sabe qué es siempre vuelve."
+}, {
+"id": "muestras",
+"options": [{
+"conditions": [{
+"id": "s11_circulo_muestras",
+"type": "quest_state",
+"value": ""
+}],
+"effects": [{
+"id": "s11_circulo_muestras",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Los junto."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_selene_muestras",
+"type": "notify",
+"value": "interact"
+}],
+"next": "frascos",
+"text": "Acá están."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Maga Selene",
+"text": "Tres frascos, de las grietas de afuera. Si gotea hacia arriba, mejor."
+}, {
+"id": "frascos",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Al verme."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Prefiero no saber."
+}],
+"speaker": "Maga Selene",
+"text": "Mirá, este late. ¿Latía cuando lo tapaste o empezó al verte?"
+}, {
+"id": "entrega",
+"options": [{
+"conditions": [{
+"id": "m9_ruptura",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "m9_ruptura",
+"type": "choice",
+"value": "circulo"
+}],
+"next": "hecho",
+"text": "Tomalos."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Todavía no."
+}],
+"speaker": "Maga Selene",
+"text": "Con los fragmentos puedo leer la frase entera. La Orden va a mandar a Voss, y Voss no duda nunca. ¿Vos dudás?"
+}, {
+"id": "hecho",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Voy."
+}, {
+"conditions": [],
+"effects": [],
+"next": "yo",
+"text": "¿Y vos?"
+}],
+"speaker": "Maga Selene",
+"text": "Gracias. Andá a la plaza. No lo dejes hablar mucho, que convence."
+}, {
+"id": "yo",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Qué apoyo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Anotá bien."
+}],
+"speaker": "Maga Selene",
+"text": "Yo miro. Alguien tiene que anotar cómo ganás."
+}, {
+"id": "despues",
+"options": [{
+"conditions": [{
+"id": "m9_ruptura",
+"type": "quest_step",
+"value": "informar"
+}],
+"effects": [],
+"next": "donde",
+"text": "¿Dónde está?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "donde",
+"text": "No festejo."
+}],
+"speaker": "Maga Selene",
+"text": "Se fue rengueando y diciendo \"seguro\". Qué envidia. Ahora el pozo bajó, y Lázaro cree saber hasta dónde."
+}, {
+"id": "donde",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_m9_despues",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Voy."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_m9_despues",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Ya lo busco."
+}],
+"speaker": "Maga Selene",
+"text": "En la biblioteca, discutiendo con un estante. Andá."
+}])
+id = &"dlg_selene"
+display_name = "Maga Selene"

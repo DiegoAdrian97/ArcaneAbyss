@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_6ocmw"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_wf4uk"]
+
+[sub_resource type="Resource" id="Resource_6ocmw"]
+script = ExtResource("2_wf4uk")
+id = &"juntar"
+text = "Encerrá tres voces en frascos"
+type = &"interact"
+target = &"voz_ahogada"
+count = 3
+marker = &"palafitos"
+
+[sub_resource type="Resource" id="Resource_wf4uk"]
+script = ExtResource("2_wf4uk")
+id = &"frasco"
+text = "Llevale las voces a Ona"
+type = &"interact"
+target = &"charla_ona_voces"
+effects = Array[Dictionary]([{
+"id": "voz_embotellada",
+"type": "item"
+}])
+marker = &"ona"
+
+[sub_resource type="Resource" id="Resource_up5gr"]
+script = ExtResource("2_wf4uk")
+id = &"decidir"
+text = "Decidí qué hacer con la voz que queda"
+type = &"choice"
+options = Array[Dictionary]([{
+"effects": [{
+"id": "voz_libre",
+"type": "flag",
+"value": true
+}],
+"id": "soltar",
+"rewards": {
+"reputation": {
+"orden_sello": 5
+},
+"resources": {
+"esencia": 6
+}
+},
+"text": "Soltarla en el agua"
+}, {
+"effects": [{
+"id": "voz_guardada",
+"type": "flag",
+"value": true
+}],
+"id": "guardar",
+"rewards": {
+"items": ["amuleto_hueso"]
+},
+"text": "Guardarla para Ona"
+}])
+marker = &"ona"
+
+[resource]
+script = ExtResource("1_6ocmw")
+act = 0
+giver = &"ona"
+region = &"marjal"
+level = 14
+steps = Array[ExtResource("2_wf4uk")]([SubResource("Resource_6ocmw"), SubResource("Resource_wf4uk"), SubResource("Resource_up5gr")])
+rewards = {
+"flags": {
+"palafitos_duerme": true
+},
+"resources": {
+"oro": 200
+},
+"xp": 2821
+}
+prerequisites = Array[StringName]([&"m6_agujas"])
+id = &"s6_voces"
+display_name = "Voces prestadas"
+description = "En Palafitos el agua habla con la voz de los que se ahogaron. Ona quiere dormir."

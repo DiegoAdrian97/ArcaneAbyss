@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_02ql4"]
+
+[resource]
+script = ExtResource("1_02ql4")
+region = &"cordillera"
+dialogue = &"dlg_tadeo"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+merchant = true
+stock = Array[StringName]([&"pocion_vida_grande", &"pocion_mana_grande", &"pocion_resist_hielo", &"pocion_resistencia", &"capucha_viajero"])
+stock_size = 5
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 6,
+"point": "refugio_escarcha_hogar"
+}, {
+"anim": "idle",
+"hour": 17,
+"point": "refugio_escarcha_puerta"
+}, {
+"anim": "sit",
+"hour": 22,
+"point": "refugio_escarcha_catre"
+}])
+greetings = {
+1: ["Cerrá. El calor cuesta leña y la leña cuesta espalda.", "Hay caldo. No hay charla larga."],
+10: ["Llegaste con todos los dedos. Bien."],
+25: ["Te dejo la frazada buena."],
+50: ["La aurora baja cuando dormís acá. Dormí igual, pero avisá."],
+75: ["He visto aludes. Nunca uno que pida permiso para entrar."],
+"extra": [{
+"conditions": [],
+"lines": ["Con esta ventisca no sale nadie. Vos sos nadie o sos terco."],
+"weather": ["ventisca"]
+}, {
+"conditions": [{
+"id": "diario_leido",
+"type": "flag",
+"value": true
+}],
+"lines": ["Leí la última hoja. Guardé cinco cuencos. Uno lo dejo."]
+}, {
+"conditions": [{
+"id": "aurora_quieta",
+"type": "flag",
+"value": true
+}],
+"lines": ["El cielo se quedó quieto. Como esperando que le hablen."]
+}]
+}
+id = &"tadeo"
+display_name = "Tadeo"

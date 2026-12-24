@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_eujpq"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_k3fht"]
+
+[sub_resource type="Resource" id="Resource_eujpq"]
+script = ExtResource("2_k3fht")
+id = &"llegar"
+text = "Visitá el Santuario Mudo"
+type = &"reach"
+target = &"santuario_mudo"
+marker = &"santuario_mudo"
+
+[sub_resource type="Resource" id="Resource_k3fht"]
+script = ExtResource("2_k3fht")
+id = &"badajo"
+text = "Mirá dentro de la campana"
+type = &"interact"
+target = &"santuario_mudo_runa"
+effects = Array[Dictionary]([{
+"id": "persistencia",
+"type": "rune"
+}, {
+"id": "pista_santuario",
+"type": "flag",
+"value": true
+}])
+marker = &"santuario_mudo"
+
+[sub_resource type="Resource" id="Resource_b14g7"]
+script = ExtResource("2_k3fht")
+id = &"contar"
+text = "Contale a Dina"
+type = &"interact"
+target = &"charla_dina_santuario"
+marker = &"aldeana"
+
+[resource]
+script = ExtResource("1_eujpq")
+act = 0
+giver = &"aldeana"
+region = &"valle"
+level = 5
+steps = Array[ExtResource("2_k3fht")]([SubResource("Resource_eujpq"), SubResource("Resource_k3fht"), SubResource("Resource_b14g7")])
+rewards = {
+"flags": {
+"campana_suena": true
+},
+"resources": {
+"esencia": 3,
+"oro": 70
+},
+"xp": 702
+}
+prerequisites = Array[StringName]([&"m2_fractura"])
+id = &"s3_santuario"
+display_name = "El santuario mudo"
+description = "La campana del santuario del este dejó de sonar. Dina dice que sigue tocando, solo que hacia adentro."

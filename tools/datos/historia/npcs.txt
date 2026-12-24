@@ -1,0 +1,891 @@
+# @id|nombre|region|faccion|modelo ; = hora punto anim ; $ cant|servicios|stock ; ~nivel frase ; + condiciones|horas|climas|frase
+# # nodo|texto ; > texto|siguiente|condiciones|efectos
+
+@ysra|Ysra|valle||anciana_ysra
+= 6 casa_ysra_cocina work
+= 13 rescoldo_plaza sit
+= 19 casa_ysra_cama sit
+~1 Comé algo. Después te morís si querés.
+~1 Seguís flaco de ideas. Sentate.
+~10 Volviste entero. Me sorprende menos que antes.
+~25 Ya no te reto. Te escucho, que es peor para mí.
+~50 La gente baja la voz cuando pasás. Yo no. Limpiate las botas.
+~75 No sé si queda algo del que arrastré hasta acá. Decime que sí.
++ |20,6||Es de noche. Hablá bajo, que las paredes repiten.
++ ||lluvia,tormenta|Cerrá la puerta. Entra agua y entran cosas.
++ q:m1_despertar=completada;!q:m2_fractura=completada|||Tenés manos. Ahora usalas lejos de mi vajilla.
++ q:m5_custodio=completada;!q:m6_agujas=completada|||Novecientos años parado, y vino a caerse con vos.
++ q:m9_ruptura=completada;!q:m10_descenso=completada|||Elegiste. No me cuentes por qué; después uno se arrepiente dos veces.
++ q:m12_arcanista=completada;!q:m13_decision=completada|||Tenés cara de tener que decidir algo. Comé primero.
++ flag:final=sellar|||Hoy se ve el cerro entero. Me había olvidado de que era tan feo.
++ flag:final=dominar|||El cielo está de tu color. No me gusta, y se nota que lo sabés.
++ flag:final=limitar|||Amaneció tarde, pero amaneció. Como vos.
+# inicio|¿Y bien?
+> Tengo que contarte algo.|informes|q:m1_despertar=activa|
+> Sobre lo del bosque.|informes|!q:m1_despertar=activa|
+> ¿Precisás algo?|recados|q:m1_despertar=completada|
+> Nada. Me voy.|||
+# informes|Hablá. Tengo la olla al fuego.
+> ¿Dónde estoy?|donde|q:m1_despertar=activa|tut:hablar
+> Ya sé pelear. Ahorrame el patio.|saltear|q:m1_despertar=activa;!flag:m1_espada|
+> Ya sé pelear. Dame el escudo y listo.|saltear2|q:m1_despertar=activa;flag:m1_espada;!flag:m1_escudo|
+> Hice lo del patio.|post_m1|step:m1_despertar=informar|
+> La fractura me dio algo.|post_m2|step:m2_fractura=informar|
+> Traje el frío de la atalaya.|post_m3|step:m3_runa=informar|
+> El Custodio cayó.|post_m5|step:m5_custodio=informar|
+> Después te cuento.|inicio||
+# donde|En Rescoldo. Te encontré en la zanja, sin nombre en la boca y con ceniza en los pulmones. Levantate, que la cama es mía.
+> Gracias.|gracias||
+> ¿Quién soy?|quien||
+> Me voy a mover un poco.|||
+# gracias|No me agradezcas hasta ver la cuenta. En la mesa hay una espada que nadie usa.
+> La voy a agarrar.|||
+> ¿Y para qué la quiero?|quien||
+# quien|Eso lo sabrás vos. Yo sé que respirás y que tenés brazos, y acá con eso alcanza para trabajar.
+> Entonces trabajo.|||
+> Qué consuelo.|consuelo||
+# consuelo|El consuelo está en la olla. Primero la espada, el muñeco y el galpón.
+> Voy.|||
+> Ya voy, ya voy.|||
+# saltear|Bueno. Llevate la espada y el escudo de mi difunto. Si te pegan, no vengas a decirme que sabías.
+> Trato.||q:m1_despertar=activa;!flag:m1_espada|item:espada_oxidada; item:escudo_madera; flag:m1_espada; flag:m1_escudo; skip:m1_despertar
+> Mejor hago el patio.|||
+# saltear2|El escudo de mi difunto. Cuidalo más que él a la tranquera.
+> Trato.||q:m1_despertar=activa;!flag:m1_escudo|item:escudo_madera; flag:m1_escudo; skip:m1_despertar
+> Mejor sigo practicando.|||
+# post_m1|Servís. En el claro del oeste se abrió algo y los bichos volvieron con los ojos cambiados. Andá a mirar. A mirar.
+> Voy.|||notify:charla_ysra_m1
+> ¿Qué es una fractura?|fractura||
+# fractura|Un lugar donde el mundo está mal cosido. Mi abuela les tiraba sal. No servía.
+> Voy a ver.|||notify:charla_ysra_m1
+> Dame un rato.|||
+# post_m2|Vi el fogonazo desde la huerta. Acá nadie tiene magia hace cuatro generaciones, y venís vos y prendés un claro.
+> No sé cómo lo hice.|silaba||
+> Fue fácil.|facil||
+# silaba|Entonces aprendé antes de que te salga dormido. En la Atalaya quedó una runa fría; te va a venir bien para apagarte.
+> La traigo.|||notify:charla_ysra_m2
+> ¿Y si no puedo?|facil||
+# facil|Fácil fue caerse a la zanja. Traé la runa de la Atalaya y probala en el banco antes de probarla en mi gallina.
+> Está bien.|||notify:charla_ysra_m2
+> Vuelvo más tarde.|||
+# post_m3|Hielo y fuego en la misma mano. La cripta del norte está respirando desde ayer, y no creo que sea casualidad.
+> Voy a bajar.|||notify:charla_ysra_m3
+> ¿Vos creés que es por mí?|porvos||
+# porvos|Sí. Y por eso bajás vos.
+> Justo.|||notify:charla_ysra_m3
+> Dejame pensarlo.|||
+# post_m5|Entonces se abrió el paso a las Agujas. Allá te van a explicar lo que sos con palabras largas. Comé antes de irte.
+> Voy a volver.|||notify:charla_ysra_m5
+> ¿No venís?|noviene||
+# noviene|¿A las Agujas? Tengo gallinas. Escribí, aunque no sepa leer tu letra.
+> Te escribo.|||notify:charla_ysra_m5
+> Me quedo un poco.|||
+# recados|Siempre hay algo. El frío no pregunta quién anda salvando qué.
+> Junto lo del invierno.|invierno|q:s4_materiales=|start:s4_materiales
+> Acá está la leña y la hierba.|entrega|step:s4_materiales=elegir;res:madera=20;res:hierba=8|
+> Ahora no.|||
+# invierno|Veinte de leña y ocho de hierba. Los Lagos no pueden agacharse y a la viuda Paz no le da la cabeza.
+> Hecho.|||
+> ¿Y yo qué gano?|gano||
+# gano|Gratitud. Y algo de mi alacena, que te conozco.
+> Así sí.|||
+> Me alcanza con la gratitud.|||
+# entrega|Bien. Elegí: la capucha del finado, el tarro de monedas o los frascos. Una cosa.
+> La capucha.||step:s4_materiales=elegir;res:madera=20;res:hierba=8|res:madera=-20; res:hierba=-8; choice:s4_materiales=abrigo
+> Las monedas.||step:s4_materiales=elegir;res:madera=20;res:hierba=8|res:madera=-20; res:hierba=-8; choice:s4_materiales=monedas
+> Los frascos.||step:s4_materiales=elegir;res:madera=20;res:hierba=8|res:madera=-20; res:hierba=-8; choice:s4_materiales=frascos
+> Todavía no.|||
+
+@bram|Bram|valle||herrero_bram
+= 7 rescoldo_herreria work
+= 20 taberna_barra sit
+= 23 rescoldo_herreria_catre sit
+$ 6|herreria reparar|espada_hierro escudo_madera escudo_hierro arco_caza placas_cabeza_1 cuero_torso_1 placas_manos_0
+~1 No toqués nada. Sobre todo lo que está rojo.
+~1 ¿Otra vez vos? El muñeco te ganó, me contaron.
+~10 Vení, que te miro ese filo. Lo tratás como a un pariente.
+~25 Te hice el borde más fino. No digas nada.
+~50 Antes te retaba. Ahora lo pienso dos veces y te reto igual.
+~75 Los pibes juegan a ser vos. Uno se quemó las cejas. Ojo con eso.
++ |20,6||Cerrado. Bueno, pasá, pero no me hagas pensar.
++ ||lluvia,tormenta|Con esta humedad se oxida hasta el ánimo.
++ q:m2_fractura=completada;!q:m3_runa=completada|||Con fuego propio me ahorrás carbón. No te acostumbres a que te lo pida.
++ q:m5_custodio=completada;!q:m6_agujas=completada|||Volviste. No es que haya estado mirando el camino.
++ q:m8_cristal=completada;!q:m9_ruptura=completada|||Dicen que volteaste una montaña. Y la hebilla se te suelta igual.
++ flag:final=sellar|||Sin magia vuelven a pedir herraduras. Por fin un trabajo que entiendo.
++ flag:final=dominar|||Decime qué hago y lo hago. No me gusta cómo suena eso, viniendo de mí.
++ flag:final=limitar|||Queda fuego para la fragua y para vos. Me arreglo.
+# inicio|¿Qué se rompió ahora?
+> Mostrame lo que vendés.|||open:comercio
+> ¿Cómo andás?|charla||
+> Sobre tus herramientas.|herr|!q:s2_herramientas=completada|
+> Nada. Seguí.|||
+# charla|Me duele el hombro, el carbón está caro y la mina tiene huesos que caminan. De lo demás, bárbaro.
+> ¿Huesos que caminan?|herr|!q:s2_herramientas=completada|
+> Cuidate ese hombro.|hombro||
+> Chau.|||
+# hombro|No me cuides. Traeme mineral, que eso sí me cuida.
+> Lo traigo.|||
+> Sos imposible.|||
+# herr|Dejé las herramientas en la Mina Vieja. No salí corriendo: me retiré con apuro.
+> Te las traigo.|gracias_h|q:s2_herramientas=|start:s2_herramientas
+> Acá las tenés.|devuelve||notify:charla_bram_herramientas
+> Otro día.|||
+# gracias_h|No te lo pedí. Si vas, el martillo de mango negro es el que importa. Era de mi viejo.
+> Lo encuentro.|||
+> ¿Y las tenazas?|tenazas||
+# tenazas|Las tenazas también eran de él. Todo era de él, carajo. Andá.
+> Voy.|||
+> Cuidalo vos también.|||
+# devuelve|Mi viejo lo agarraba así. ...Te enseño a hacer escudos de hierro y te cobro de menos. Que no se sepa.
+> Queda entre nosotros.|||
+> Ya se lo cuento a Lio.|||
+
+@lio|Lio|valle||tabernera_lio
+= 9 taberna_barra work
+= 15 rescoldo_puestos walk
+= 18 taberna_barra work
+$ 5|alquimia|pocion_vida pocion_mana pocion_resistencia antidoto pocion_vida_grande
+~1 Así que vos sos lo que Ysra sacó de la zanja. Me debe una apuesta.
+~1 Sentate. No fío, pero escucho gratis.
+~10 Ya se habla de vos en dos mesas. En una, bien.
+~25 Te guardé la mesa del fondo. La pidieron tres y les dije que mordías.
+~50 Cuando entrás se callan todos. Es malísimo para el negocio y para mí.
+~75 Un viajante dice que sos más alto. Le cobré de más por mentiroso.
++ |20,6||A esta hora se cuenta lo que de día se niega.
++ ||niebla,ceniza|Con este aire la gente toma doble. Benditos sean.
++ q:m1_despertar=completada;!q:m2_fractura=completada|||Te vieron pegándole al muñeco. Dicen que hubo empate.
++ q:m4_cripta=completada;!q:m5_custodio=completada|||El sepulturero jura que la cripta roncaba menos anoche.
++ q:m7_ecos=completada;!q:m8_cristal=completada|||Un barquero cuenta que el marjal se calló. Dice que extraña a su suegra.
++ q:m10_descenso=completada;!q:m11_origen=completada|||¿Es verdad que abajo hay un bosque? Decime que no, así puedo decir que sí.
++ dec:m9_ruptura=sello|||La Orden manda cera y sermones. Vos firmaste, ¿no? No me mires así.
++ dec:m9_ruptura=circulo|||Hay uno del Círculo que toma acá y no paga con nada que yo conozca. Gracias por eso.
++ flag:final=sellar|||Sin ceniza se ven las manchas de los vasos. Gracias, eh.
+# inicio|¿Chisme, trago o las dos cosas?
+> ¿Qué se dice?|chisme||
+> ¿Qué tenés para vender?|||open:comercio
+> ¿Algún problema cerca?|problemas||
+> Nada por hoy.|||
+# chisme|Que Bram le habla al yunque. Que Dina oye campanas. Que Tobías vendió la misma pala tres veces al mismo tipo.
+> ¿Y de Ysra?|deysra||
+> Buen material.|||
+# deysra|Que enterró a dos hijos y no habla de eso. Y que hace sopa para tres desde entonces. Eso no te lo dije.
+> No escuché nada.|||
+> Gracias por decírmelo.|||
+# problemas|Nara no volvió. Y los pastores andan atrás de unas luces en el sudoeste. Elegí tu desgracia.
+> Busco a Nara.|nara|q:s1_nara=;q:m1_despertar=completada|start:s1_nara
+> Miro esas luces.|luces|q:s5_luces=;q:m2_fractura=completada|start:s5_luces
+> Después veo.|||
+# nara|Campamento al noroeste, pasando el río. Si está bien, decile que la cuenta sigue abierta.
+> Se lo digo.|||
+> ¿Y si no está bien?|nara2||
+# nara2|Entonces cerrás la cuenta vos y no me contás cómo la encontraste.
+> Voy.|||
+> Va a estar bien.|||
+# luces|Son lindas, según los que volvieron. No las mires mucho.
+> Las miro lo justo.|||
+> ¿Cuánto es lo justo?|||
+
+@tobias|Tobías|valle||mercader_tobias
+= 8 rescoldo_puestos work
+= 19 taberna_mesa sit
+$ 10||pocion_vida pocion_mana antidoto pocion_resist_fuego pocion_resist_hielo anillo_cobre capucha_viajero varita_roble espada_hierro arco_caza grimorio
+~1 Cliente nuevo. Tengo de todo, incluso mis condolencias, a dos monedas.
+~1 No toque sin comprar. Tocar también se cobra.
+~10 ¡Mi comprador predilecto! Desde hace un rato.
+~25 Para usted, precio de amigo. Es el mismo precio, pero con afecto.
+~50 Lleve lo que quiera. Después hablamos. O no. No hace falta.
+~75 Tengo un frasco con ceniza que usted pisó. Se vende bien. Puedo dejarle un porcentaje.
++ |20,6||De noche vendo lo mismo, pero en voz baja, y sale más caro.
++ ||lluvia,tormenta|Capuchas. Recién llegadas. Recién subidas de precio.
++ q:m5_custodio=completada;!q:m6_agujas=completada|||Murió el Custodio. Lo acompaño en el sentimiento, no sé si le tenía cariño. Dos monedas.
++ q:m9_ruptura=completada|||Con la Ruptura subió la cera, subió el hollín y subieron mis condolencias.
++ flag:final=sellar|||La magia se apaga. Liquido varitas. Palitos finos, muy elegantes.
++ flag:final=dominar|||Excelencia. Todo gratis. Bueno, gratis no. Fiado eterno.
+# inicio|¿Qué le envuelvo?
+> Ver mercadería.|||open:comercio
+> ¿Tenés alguna runa?|runa|dec:s1_nara=anillo;!rune:rayo|
+> Me vendés condolencias, ¿no?|condol||
+> Nada.|||
+# runa|Una de rayo. Se la compré a una señorita que juró no haberla visto. Trescientas, y no me pregunte por el olor a quemado.
+> Trescientas. Hecho.||res:oro=300;!rune:rayo|res:oro=-300; rune:rayo
+> Es un robo.|robo||
+> Lo pienso.|||
+# robo|Un robo es cuando no hay recibo. Yo le doy recibo.
+> Está bien, me voy.|||
+> Volvamos a la mercadería.|||open:comercio
+# condol|Por los padres, dos monedas. Por el perro, tres: la gente lo siente más.
+> Qué negocio triste.|triste||
+> Guardátelas.|||
+# triste|Es el único que no baja en invierno.
+> Chau, Tobías.|||
+> Mostrame cosas alegres.|||open:comercio
+
+@nara|Nara|valle||exploradora_nara
+= 6 campamento_nara idle
+= 20 campamento_nara_fuego sit
+~1 Si venís a retarme, hacé fila.
+~1 ¿Ves ese risco? Lo subí sin soga. Bajarlo es otro tema.
+~10 Me sacás ventaja. Por ahora.
+~25 Vos vas adelante. Yo anoto dónde no hay que pisar, o sea dónde pisás.
+~50 Antes te corría una carrera. Ahora ni largo.
+~75 Te miro y me dan ganas de ser prudente. Qué horror.
++ ||niebla|Niebla. Ideal para meterse donde no se ve nada. Vamos.
++ flag:nara_rescatada;q:m6_agujas=completada|||Quiero ver el marjal. Me dijeron que no, así que salgo el jueves.
++ q:m12_arcanista=completada|||Bajaste hasta el final y no me llevaste. Anotado.
+# inicio|¿Qué mirás? Es un rasguño.
+> Te buscan en Rescoldo.|herida|step:s1_nara=encontrar|
+> ¿Estás sola acá?|sola|q:s1_nara=|start:s1_nara; reach:campamento_nara
+> Listo, se fueron.|premio|step:s1_nara=decidir|
+> Seguí descansando.|||
+# sola|Yo y los que me rodean, que tienen cuatro patas. Ya que viniste, hablemos.
+> Contame.|herida||
+> Volvé conmigo.|herida||
+# herida|El rasguño llega hasta el hueso, está bien. Antes de irme hay dos bichos que me deben una bota.
+> Los espanto yo.|||notify:charla_nara_herida
+> Estás loca.|loca||
+# loca|Loca es quedarse en la aldea mirando crecer el puerro. ¿Los espantás o voy rengueando?
+> Voy yo.|||notify:charla_nara_herida
+> Dame un momento.|||
+# premio|Te debo una pata. Elegí: una runa que encontré y no entiendo, o el anillo de mi vieja, que sí entiendo y por eso pesa.
+> La runa.||step:s1_nara=decidir|choice:s1_nara=runa
+> El anillo.||step:s1_nara=decidir|choice:s1_nara=anillo
+> Esperá que lo piense.|||
+
+@guardia|Guardia Teo|valle||guardia
+= 6 rescoldo_torre idle
+= 14 salida_sur walk
+= 22 taberna_mesa sit
+~1 Circulá. Y no prendas nada.
+~1 Si ves algo en el bosque, avisame. De lejos.
+~10 Buen día. O lo que sea esto.
+~25 Con vos en la aldea duermo la guardia entera. No lo anotes.
+~50 Señor. Señora. Lo que prefiera, pero no se enoje.
+~75 Yo no vi nada, pase lo que pase.
++ |20,6||Alto. Ah, sos vos. Pasá, pasá.
++ !flag:paso_agujas|||El paso del sur sigue tapado. Los ingenieros dicen "pronto", que es una fecha rara.
++ flag:paso_agujas;!q:m6_agujas=completada|||Despejaron el derrumbe. Las Agujas te quedan derecho.
+# inicio|¿Novedades?
+> ¿Qué vigilás?|vigila||
+> ¿Cómo está el camino?|camino||
+> Ninguna.|||
+# vigila|El bosque. Antes miraba lobos. Ahora miro si las cosas tienen la cantidad correcta de patas.
+> Seguí así.|||
+> ¿Y la tienen?|patas||
+# patas|No siempre.
+> Me quedo cerca.|||
+> Suerte con eso.|||
+# camino|De día se camina. De noche también, pero una sola vez.
+> Anotado.|||
+> Optimista.|||
+
+@aldeano|Ramón|valle||aldeano
+= 6 rescoldo_huerta work
+= 19 taberna_mesa sit
+= 23 casa_ramon sit
+~1 Vos sos el de la zanja. Era mi zanja.
+~1 No piso el bosque. Tengo puerros.
+~10 Buena mano para el muñeco, dicen. Los puerros no se defienden solos tampoco.
+~25 Mi mujer quiere que te convide. Vino aguado, pero con ganas.
+~50 Le puse tu nombre a un chancho. Con respeto.
+~75 Yo me saco el sombrero y sigo de largo, si no le molesta.
++ ||lluvia|Lluvia. Los puerros agradecen. Mis rodillas no.
++ q:m2_fractura=completada;!q:m3_runa=completada|||Cae menos ceniza en la huerta. Algo habrás hecho, o algo habrá dejado de hacer.
++ flag:final=sellar|||Primer puerro sin ceniza. Tiene gusto a puerro. Una desilusión.
+# inicio|¿Precisa algo? Tengo las manos con barro.
+> ¿Cómo viene la huerta?|huerta||
+> ¿Alguna novedad?|nove||
+> Siga nomás.|||
+# huerta|Gris por fuera, verde por dentro. Como yo.
+> Me alegro.|||
+> Se lo ve gris.|||
+# nove|Mi vecina Dina anda con lo de la campana. Yo oigo ronquidos, que es lo mío.
+> La voy a ver.|||
+> Descanse.|||
+
+@aldeana|Dina|valle||aldeana
+= 7 capilla_banco sit
+= 12 rescoldo_pozo work
+= 18 capilla_banco sit
+~1 Hablá bajito. Estoy escuchando.
+~1 Ysra te tiene fe. No lo arruines.
+~10 Rezo por vos de a ratos. Cuando me acuerdo.
+~25 Ahora rezan a la par mía tres más. Por vos. O de miedo a vos, no pregunté.
+~50 Te prendí una vela. Se consumió en un minuto. No sé qué quiere decir.
+~75 No te arrodilles conmigo, que me da vergüenza al revés.
++ flag:campana_suena|||¿La oís? Desafinada como siempre. Qué lindo.
++ q:m4_cripta=completada;!q:m5_custodio=completada|||Bajaste a la cripta. Los muertos de acá son gente tranquila; los de abajo, no sé.
+# inicio|¿Vos también la oís?
+> ¿Oír qué?|campana|q:s3_santuario=;q:m2_fractura=completada|
+> Encontré algo en la campana.|contar|step:s3_santuario=contar|
+> ¿Cómo estás?|estas||
+> Te dejo.|||
+# campana|La campana del santuario del este. No suena hace un año y yo la sigo oyendo, hacia adentro.
+> Voy a mirarla.|va|q:s3_santuario=|start:s3_santuario
+> Será el viento.|viento||
+# va|Gracias. Si está rota, decímelo así, sin vueltas.
+> Sin vueltas.|||
+> Ojalá no.|||
+# viento|El viento no cuenta hasta doce.
+> Está bien, voy.|va|q:s3_santuario=|start:s3_santuario
+> No tengo tiempo.|||
+# contar|Una runa trabada en el badajo. Entonces no estaba loca; la campana estaba tragando.
+> No estabas loca.|||notify:charla_dina_santuario
+> Un poco, igual.|||notify:charla_dina_santuario
+> Ahora te cuento bien.|||
+# estas|Vieja para la edad que tengo.
+> Sentate un rato.|||
+> Te entiendo.|||
+
+@aurelio|Padre Aurelio|ciudad|orden_sello|sacerdote_orden
+= 7 sede_orden_altar work
+= 13 plaza_pozo walk
+= 19 sede_orden_estudio sit
+~1 Bienvenido. Qué alegría que todavía no haya roto nada nuestro.
+~1 Pase. Las preguntas se hacen sentado; las respuestas, de rodillas. Bromeo.
+~10 Su nombre llega a mi escritorio con frecuencia. Guardo cada hoja.
+~25 Admiro su trabajo. Me gustaría admirarlo desde más cerca, y con un contrato.
+~50 Rezamos por usted todas las noches. Somos muchos, y muy insistentes.
+~75 Le ofrecería la silla grande. Sospecho que ya es suya.
++ rep:orden_sello=25|||Hijo mío. Su lugar está tibio.
++ dec:m9_ruptura=circulo|||Qué generoso, visitar la casa a la que le cerró la puerta. No la voy a olvidar.
++ flag:final=sellar|||Está cumplido. Y no sé qué hacer con las manos.
++ flag:final=dominar|||Excelencia. La Orden se adapta. Siempre se adapta.
+# inicio|La Orden lo escucha.
+> ¿Qué es la Orden?|orden|!flag:conoce_orden;step:m6_agujas=ordenes|
+> Vengo a entregar los fragmentos.|entrega|step:m9_ruptura=decidir|
+> Selene cayó.|despues|step:m9_ruptura=informar;dec:m9_ruptura=sello|
+> Sobre las grietas.|grietas|flag:conoce_orden;!q:s10_orden_grietas=completada;q:m6_agujas=completada|
+> Con permiso.|||
+# orden|Gente que cierra lo que otros abren. La magia es una puerta, y nosotros somos una familia muy preocupada por las corrientes de aire.
+> ¿Y yo qué soy?|soy||
+> Encantado.|enc||flag:conoce_orden; notify:presentacion_orden
+# soy|Una ventana abierta. Lo digo con todo el cariño que permite el reglamento.
+> Lo voy a pensar.|||flag:conoce_orden; notify:presentacion_orden
+> Suena a amenaza.|enc||
+# enc|Una amenaza sería más breve. Vuelva cuando quiera; lo vamos a saber antes.
+> Hasta luego.|||flag:conoce_orden; notify:presentacion_orden
+> Volveré si me conviene.|||flag:conoce_orden; notify:presentacion_orden
+# grietas|Tres en las afueras. Sería una lástima que alguien cayera en una. Alguien querido, digo.
+> Las sello.||q:s10_orden_grietas=|start:s10_orden_grietas
+> Están selladas.|sellada||notify:charla_aurelio_grietas
+> Hoy no.|||
+# sellada|Impecable. Anoté su nombre en el libro bueno. Cuesta mucho pasar al otro, no se preocupe.
+> Qué alivio.|||
+> Me preocupa igual.|||
+# entrega|Entréguelos y Selene vendrá por usted esta misma noche. La esperaremos juntos. Piénselo: después no hay después.
+> Los fragmentos son suyos.|hecho|step:m9_ruptura=decidir|choice:m9_ruptura=sello
+> Todavía no.|||
+# hecho|Sabia decisión. Ahora salga a la plaza, con el escudo alto. Ella no sabe perder, y usted tampoco debería.
+> Voy.|||
+> ¿No me ayuda?|ayuda||
+# ayuda|Con todo mi corazón. Desde adentro.
+> Claro.|||
+> Ya veo.|||
+# despues|Salió de la plaza por sus propios pies, lástima. Le requisamos las notas, para que nadie las moleste leyéndolas.
+> ¿Qué hay ahora?|ahora|step:m9_ruptura=informar|
+> No me alcanza.|ahora||
+# ahora|El pozo se abrió más hondo. Lázaro, en la biblioteca, delira con método. Escúchelo y después me cuenta.
+> Iré.|||notify:charla_m9_despues
+> Iré, pero no a contarle.|||notify:charla_m9_despues
+
+@selene|Maga Selene|ciudad|circulo_vacio|maga_circulo
+= 10 sede_circulo_mesa work
+= 17 biblioteca_mesa sit
+= 22 plaza_pozo_borde idle
+~1 No tenés magia y la usás igual. ¿Me dejás mirarte las manos?
+~1 Sentate. No te voy a abrir, es solo una pregunta.
+~10 Contame qué sentís al lanzar. No "calor". Antes del calor.
+~25 Cada vez que venís cambiás un poco. Anoto. No te ofendas.
+~50 Dormí en la escalera para verte pasar. No se lo digas a nadie, ni a mí.
+~75 Ya no sé si te estudio o si me estás estudiando vos.
++ rep:circulo_vacio=25|||Guardé una silla para vos. Y un frasco, por las dudas.
++ dec:m9_ruptura=sello|||Elegiste la tapa antes que la olla. Me intriga, en serio.
++ flag:final=dominar|||¿Cómo se ve desde ahí? Todo. Cómo se ve todo.
++ flag:final=sellar|||Se está callando. Nunca pensé que el silencio me iba a dar tantas preguntas.
+# inicio|Decime que traés algo raro.
+> ¿Qué es el Círculo?|circulo|!flag:conoce_circulo;step:m6_agujas=ordenes|
+> Vengo a entregar los fragmentos.|entrega|step:m9_ruptura=decidir|
+> Voss cayó.|despues|step:m9_ruptura=informar;dec:m9_ruptura=circulo|
+> Sobre las muestras.|muestras|flag:conoce_circulo;!q:s11_circulo_muestras=completada;q:m6_agujas=completada|
+> Nada raro hoy.|||
+# circulo|Los que preguntan qué hay del otro lado antes de clavar la tabla. A veces nos come algo. Es información.
+> ¿Y yo qué soy?|soy||
+> Interesante.|chau||flag:conoce_circulo; notify:presentacion_orden
+# soy|Algo que habla y no debería. Te lo digo como un cumplido enorme.
+> Gracias, creo.|||flag:conoce_circulo; notify:presentacion_orden
+> No me gusta.|chau||
+# chau|Vas a volver. La gente que no sabe qué es siempre vuelve.
+> Puede ser.|||flag:conoce_circulo; notify:presentacion_orden
+> No cuentes con eso.|||flag:conoce_circulo; notify:presentacion_orden
+# muestras|Tres frascos, de las grietas de afuera. Si gotea hacia arriba, mejor.
+> Los junto.||q:s11_circulo_muestras=|start:s11_circulo_muestras
+> Acá están.|frascos||notify:charla_selene_muestras
+> Ahora no.|||
+# frascos|Mirá, este late. ¿Latía cuando lo tapaste o empezó al verte?
+> Al verme.|||
+> Prefiero no saber.|||
+# entrega|Con los fragmentos puedo leer la frase entera. La Orden va a mandar a Voss, y Voss no duda nunca. ¿Vos dudás?
+> Tomalos.|hecho|step:m9_ruptura=decidir|choice:m9_ruptura=circulo
+> Todavía no.|||
+# hecho|Gracias. Andá a la plaza. No lo dejes hablar mucho, que convence.
+> Voy.|||
+> ¿Y vos?|yo||
+# yo|Yo miro. Alguien tiene que anotar cómo ganás.
+> Qué apoyo.|||
+> Anotá bien.|||
+# despues|Se fue rengueando y diciendo "seguro". Qué envidia. Ahora el pozo bajó, y Lázaro cree saber hasta dónde.
+> ¿Dónde está?|donde|step:m9_ruptura=informar|
+> No festejo.|donde||
+# donde|En la biblioteca, discutiendo con un estante. Andá.
+> Voy.|||notify:charla_m9_despues
+> Ya lo busco.|||notify:charla_m9_despues
+
+@vera|Ingeniera Vera|ciudad|liga_artesanos|ingeniera_liga
+= 5 sede_liga_banco work
+= 14 ascensor_pozo work
+= 2 sede_liga_banco sit
+$ 6|encantamiento banco reparar respec|varita_cristal baston_aprendiz orbe grimorio anillo_plata amuleto_plata
+~1 Si no traés herramientas, no estorbes.
+~1 Cuidado con ese perno. Es el último.
+~10 Bien, rompés menos de lo que calculé.
+~25 Tu ayuda rinde. Lo puse en una planilla, que es mi forma de abrazar.
+~50 Calculé cuánto de la ciudad podrías tirar abajo. Rompí el papel.
+~75 Ya no entrás en mis tablas. Hice una tabla aparte.
++ |23,6||No me digas la hora. Si no la sé, todavía no es tarde.
++ q:m6_agujas=completada;!q:m7_ecos=completada|||Los tres te hablaron lindo. Yo fui la única que te dio agua.
++ q:m8_cristal=completada;!q:m9_ruptura=completada|||Dos fragmentos en la mochila y vos comprando pociones. Dormí menos que de costumbre.
++ flag:ascensor_reparado|||El ascensor anda. No lo mires, que se da cuenta.
++ flag:final=limitar|||Un hechizo con medidas. Por fin algo que se puede mantener.
+# inicio|Hablá mientras ajusto.
+> ¿Qué hace la Liga?|liga|!flag:conoce_liga;step:m6_agujas=ordenes|
+> Sobre los fragmentos.|frag|q:m7_ecos=activa|
+> Sobre los fragmentos.|frag8|q:m8_cristal=activa|
+> Tenemos los dos.|aviso|step:m9_ruptura=aviso|
+> Taller y ascensor.|taller|flag:conoce_liga;q:m6_agujas=completada|
+> Seguí nomás.|||
+# liga|Hacemos que las cosas sigan paradas. Los otros discuten por qué se caen.
+> ¿Y yo qué soy?|soy||
+> Me sirve.|bien||flag:conoce_liga; notify:presentacion_orden
+# soy|Una pieza sin plano. No me asusta; la mitad del ascensor es así.
+> Buen dato.|||flag:conoce_liga; notify:presentacion_orden
+> Prefiero persona.|bien||
+# bien|Persona, pieza. Comé algo y volvé, hay trabajo.
+> Vuelvo.|||flag:conoce_liga; notify:presentacion_orden
+> Si puedo.|||flag:conoce_liga; notify:presentacion_orden
+# frag|Uno está en el marjal. ¿Lo tenés? Ponelo acá, sobre el trapo.
+> Acá está.|frag_ok||notify:charla_vera_m7
+> Todavía no.|||
+# frag_ok|Vibra. El otro está en la cordillera, arriba del todo. Abrigate, que no tengo repuesto tuyo.
+> Subo.|||
+> ¿Qué dice?|dice||
+# dice|Media palabra. Si supiera cuál, no me acostaba nunca más, o sea como ahora.
+> Acostate.|||
+> Subo ya.|||
+# frag8|Segundo fragmento. Dame buenas noticias o dame café.
+> Buenas noticias.|frag8_ok||notify:charla_vera_m8
+> Ni una cosa ni la otra.|||
+# frag8_ok|Encajan. Antes de que corras a ningún lado, sentate. Después hablamos de a quién se los das.
+> Hablemos.|||
+> Después.|||
+# aviso|Escuchá una vez. Se los das a la Orden o al Círculo, y el otro viene a matarte en la plaza. Yo guardo la gente adentro, nada más.
+> ¿Vos a quién se los darías?|vera_op|step:m9_ruptura=aviso|
+> Entendido.|||notify:charla_vera_aviso
+# vera_op|Al que haga menos ruido de noche. No hay. Aurelio está en su sede, Selene en la suya, cuando estés seguro.
+> Voy a pensarlo.|||notify:charla_vera_aviso
+> Gracias por no mentirme.|||notify:charla_vera_aviso
+# taller|El banco está libre. El ascensor no, le falta un engranaje desde hace un mes.
+> Abrí el banco.|||open:banco_hechizos
+> Te busco el engranaje.|eng|q:s12_liga_ascensor=|start:s12_liga_ascensor
+> Vendeme algo.|||open:comercio
+> Volvé a lo tuyo.|||
+# eng|Granja quemada, afueras. Lo llevó un carro que no llegó. No preguntes por el carrero.
+> No pregunto.|||
+> ¿Qué le pasó?|carrero||
+# carrero|Lo que pasa afueras. Traé el engranaje.
+> Voy.|||
+> Lo siento.|||
+
+@erudito|Erudito Lázaro|ciudad||erudito
+= 9 biblioteca_mesa work
+= 21 biblioteca_estante idle
+~1 Silencio. Ah, no hace falta, nadie entra nunca.
+~1 ¿Sabe leer? No importa. Yo leo por dos.
+~10 Usted es la nota al pie que me faltaba.
+~25 Mi tesis mejora cada vez que usted sobrevive.
+~50 Escribí "posiblemente humano" en la página ocho. Lo sostengo.
+~75 Temo que lo que escriba sobre usted se vuelva verdad. Escribo cosas amables.
++ q:m9_ruptura=completada;!q:m10_descenso=completada|||Baje. Por favor. Tengo las rodillas y la cobardía en mal estado.
++ q:m11_origen=completada;!q:m12_arcanista=completada|||Novecientos años de teoría y era un padre que no quería cortar una frase.
++ flag:final=sellar|||Los libros de magia ahora son historia. Los cambié de estante y lloré un poco.
+# inicio|¿Consulta?
+> Llegué al Bosque Hondo.|m10|step:m10_descenso=informar|
+> ¿Qué es el Abismo?|abismo||
+> Vuelvo otro día.|||
+# abismo|Mi opinión, que nadie pidió: no es un pozo. Es una oración que todavía no llegó al punto.
+> ¿Una oración de quién?|dequien||
+> Gracias, Lázaro.|||
+# dequien|Del Primer Arcanista. Para averiguar qué decía habría que bajar, y ahí termina mi vocación.
+> Entiendo.|||
+> Cobarde.|cobarde||
+# cobarde|Documentadamente.
+> Chau.|||
+> Me caés bien.|||
+# m10|Un bosque bajo una galería. No es geología, es sintaxis: cada piso califica al anterior. Siga. Busque dónde empieza.
+> Sigo.|||notify:charla_erudito_m10
+> No entendí nada.|sint||
+# sint|El de arriba explica al de abajo. Abajo de todo está el verbo.
+> Ahora sí.|||notify:charla_erudito_m10
+> Igual bajo.|||notify:charla_erudito_m10
+
+@voss|Gran Inquisidor Voss|ciudad|orden_sello|sacerdote_orden
+= 8 sede_orden_patio idle
+= 20 sede_orden_altar work
+~1 No le temo a lo que puede hacer. Sé cómo termina.
+~10 Cada prodigio deja un muerto. Todavía no encontré el suyo. Lo voy a encontrar.
+~25 Duerma tranquilo mientras pueda.
+~50 Ya es lo que juré cerrar. No es nada personal.
+~75 Aun así, lo voy a intentar.
++ dec:m9_ruptura=circulo|||Me ganó. No confunda eso con tener razón.
++ dec:m9_ruptura=sello|||Hizo lo correcto una vez. Lo estoy vigilando para la segunda.
+# inicio|Hable. Ya sé lo que va a decir.
+> ¿Qué querés de mí?|quiere||
+> ¿Nunca dudás?|duda||
+> Nada.|||
+# quiere|Que no lance más. Ya sé que no va a pasar, así que planifico.
+> Planificá bien.|||
+> ¿Planificás qué?|plan||
+# plan|El día que nos toque. Va a ser en una plaza.
+> Ahí estaré.|||
+> Ojalá no.|||
+# duda|Dudé una vez. Tenía una hermana que hacía luces con los dedos.
+> ¿Qué le pasó?|herm||
+> No quiero saber.|||
+# herm|Las luces siguieron después de ella. Por eso no dudo.
+> Lo siento.|||
+> Eso no me hace culpable.|||
+
+@ona|Ona|marjal||aldeana
+= 5 palafitos_muelle work
+= 12 palafitos_cocina work
+= 21 palafitos_hamaca sit
+~1 Seco no vas a quedar. Pasá igual.
+~1 Hablá fuerte, que acá el agua repite bajito y confunde.
+~10 Caminás bien las tablas. Para ser de tierra.
+~25 Te guardo pescado. No preguntes de cuándo.
+~50 Desde que venís, los chicos no lloran de noche. Miran la puerta, nomás.
+~75 Los viejos dicen que el agua te hace lugar. No me gusta que te haga lugar.
++ |20,6||De noche no contestes si te llaman por el nombre.
++ flag:marjal_en_silencio|||Está callado. Cuarenta años pidiéndolo y ahora no pego un ojo.
++ flag:palafitos_duerme|||Dormí de un tirón. Soñé con pescado, qué vergüenza.
+# inicio|¿Venís por el agua o por las voces?
+> ¿Qué voces?|voces|q:s6_voces=|
+> Traje los frascos.|frascos|step:s6_voces=frasco|
+> Sobre la voz que quedó.|queda|step:s6_voces=decidir|
+> Por el aire, nomás.|||
+# voces|Las de los ahogados. Llaman a la hora de la cena. Mi marido entre ellos, pidiendo la sal.
+> Las voy a encerrar.||q:s6_voces=|start:s6_voces
+> Lo siento mucho.|siento||
+# siento|Sentilo remando. Tres frascos, por el caserío.
+> Voy.||q:s6_voces=|start:s6_voces
+> Después.|||
+# frascos|Dejalos ahí. ...Ese es él. Lo conozco por cómo carraspea.
+> Tomalo.|||notify:charla_ona_voces
+> Esperá un poco.|||
+# queda|Si lo soltás, se va del todo. Si lo guardás, me va a pedir la sal para siempre. Decidí vos, que yo no puedo.
+> Que descanse.||step:s6_voces=decidir|choice:s6_voces=soltar
+> Quedátelo.||step:s6_voces=decidir|choice:s6_voces=guardar
+> No me toca.|||
+
+@ciro|Ciro el barquero|marjal||aldeano
+= 6 palafitos_muelle work
+= 14 palafitos_barca walk
+= 22 palafitos_hamaca sit
+~1 El viaje es barato. La vuelta se conversa.
+~1 No metas la mano en el agua. No por frío.
+~10 Remás con la cara, vos. Sufrís bonito.
+~25 A vos no te cobro. Pesás poco para lo que traés encima.
+~50 El agua se aparta del bote cuando vas. Ahorro brazo y pierdo sueño.
+~75 Subí, subí. Ni me mires.
++ ||niebla|Con esta niebla navego de memoria. Mi memoria es regular.
++ q:m7_ecos=completada;!q:m8_cristal=completada|||La Madre se calló. Mi suegra también. Todo no se puede perder en un día.
+# inicio|¿Adónde?
+> ¿Qué hay en el marjal?|que||
+> ¿Y las luces verdes?|luces||
+> A ningún lado.|||
+# que|Piedras que contestan, una capilla hundida y un árbol que es madre de algo. No preguntes de qué.
+> No pregunto.|||
+> ¿De qué?|deque||
+# deque|De todo lo que repite.
+> Seguimos otro día.|||
+> Me quedo con la capilla.|||
+# luces|Algunas guían y otras se ríen. Las que se ríen son más lindas.
+> Sigo las feas.|||
+> Me arriesgo.|||
+
+@mara|Mara|marjal||aldeana
+= 7 palafitos_secadero work
+= 16 alambique_marjal walk
+= 20 palafitos_cocina sit
+$ 6|alquimia|pocion_vida pocion_mana antidoto pocion_resist_oscuridad pocion_vida_grande pocion_mana_grande
+~1 ¿Tos, fiebre o curiosidad? Las dos primeras tienen remedio.
+~1 No huelas eso. Ya es tarde.
+~10 Tenés buen color. Para este lugar, que es verdoso.
+~25 Te preparé algo sin que lo pidas. Tomalo sin preguntar.
+~50 Tu sangre debe destilar cosas raras. No te la pido. Todavía.
+~75 Lo que yo curo con hierbas vos lo mirás y se asusta.
++ flag:alambique_humea|||El alambique humea de nuevo. Huele horrible. Qué alegría.
+# inicio|Decime qué te duele.
+> Vendeme remedios.|||open:comercio
+> ¿Qué pasa con el alambique?|alamb|!q:s7_alambique=completada|
+> Nada, por suerte.|||
+# alamb|La crecida se llevó el serpentín hasta el Osario Flotante. Sin eso, hervir no es destilar, es hervir.
+> Te lo traigo.||q:s7_alambique=;q:m6_agujas=completada|start:s7_alambique
+> ¿Qué es el Osario?|osario||
+# osario|Una isla de huesos que cambia de lugar. Por las mañanas suele estar al este.
+> Voy por la mañana.|||
+> Qué lindo barrio.|||
+
+@beno|Beno|marjal||aldeano
+= 8 palafitos_muelle walk
+= 19 palafitos_cocina sit
+~1 Tengo siete años y un anzuelo.
+~1 Mi abuela dice que no hable con vos. Hola.
+~10 ¿Matás bichos grandes? ¿Cuán grandes? Mostrame con los brazos.
+~25 Juego a que soy vos y Ciro es el monstruo. Ciro no sabe.
+~50 ¿Me hacés una lucecita? Chiquita.
+~75 Mi abuela dice que no te mire. Te miro de costado.
+# inicio|¿Me contás algo?
+> Vi un árbol enorme.|arbol||
+> ¿Qué pescás?|pesca||
+> Otro día.|||
+# arbol|¿Tenía ojos? El que yo digo tiene ojos, pero para adentro.
+> No miré tanto.|||
+> No te acerques a ese.|||
+# pesca|Botas. Llevo cuatro, ningún par.
+> Seguí, vas bien.|||
+> Te falta poco.|||
+
+@rufina|Rufina|marjal||anciana_ysra
+= 6 palafitos_secadero work
+= 18 palafitos_hamaca sit
+~1 Sentate donde no esté mojado. No hay.
+~1 Yo cuento redes. No me hagas perder la cuenta.
+~10 Cuarenta y una, cuarenta y dos. Hola.
+~25 Te hice un nudo para la suerte. No lo desates.
+~50 Las redes salen llenas cuando pasás. Peces raros, con la boca abierta.
+~75 Perdí la cuenta. Primera vez desde que enviudé.
++ |20,6||A esta hora las redes se mueven solas. No las mires.
++ q:m7_ecos=completada|||Desde lo del árbol el agua no contesta. Contestaba lindo mi madre.
+# inicio|¿Traés hilo o preguntas?
+> ¿Siempre viviste acá?|siempre||
+> ¿Qué me conviene saber?|saber||
+> Ninguna de las dos.|||
+# siempre|Nací arriba de estas tablas. Las cambiaron todas dos veces, así que no sé si cuenta.
+> Cuenta igual.|||
+> Tiene su duda.|||
+# saber|Los hongos celestes curan, el gas verde no, y las luces que se ríen mienten.
+> Gracias.|||
+> ¿Y las que no se ríen?|serias||
+# serias|Mienten serias.
+> Lo tendré en cuenta.|||
+> Qué tranquilidad.|||
+
+@tadeo|Tadeo|cordillera||aldeano
+= 6 refugio_escarcha_hogar work
+= 17 refugio_escarcha_puerta idle
+= 22 refugio_escarcha_catre sit
+$ 5||pocion_vida_grande pocion_mana_grande pocion_resist_hielo pocion_resistencia capucha_viajero
+~1 Cerrá. El calor cuesta leña y la leña cuesta espalda.
+~1 Hay caldo. No hay charla larga.
+~10 Llegaste con todos los dedos. Bien.
+~25 Te dejo la frazada buena.
+~50 La aurora baja cuando dormís acá. Dormí igual, pero avisá.
+~75 He visto aludes. Nunca uno que pida permiso para entrar.
++ ||ventisca|Con esta ventisca no sale nadie. Vos sos nadie o sos terco.
++ flag:diario_leido|||Leí la última hoja. Guardé cinco cuencos. Uno lo dejo.
++ flag:aurora_quieta|||El cielo se quedó quieto. Como esperando que le hablen.
+# inicio|Sentate cerca del fuego.
+> Vendeme víveres.|||open:comercio
+> ¿Qué te preocupa?|preo||
+> Traigo noticias.|noticias|q:s8_eco_cristal=activa|
+> Encontré su diario.|diario|step:s9_expedicion=decidir|
+> Sigo viaje.|||
+# preo|Los cristales chicos cantan bajo, y seis que subieron en otoño no bajaron.
+> Afino los cristales.||q:s8_eco_cristal=;q:m7_ecos=completada|start:s8_eco_cristal
+> Busco a los seis.||q:s9_expedicion=;q:m7_ecos=completada|start:s9_expedicion
+> No puedo ahora.|||
+# noticias|A ver. Escucho... ya no desafinan.
+> Listo.|||notify:charla_tadeo_cristal
+> Todavía falta.|||
+# diario|No lo abras acá. ¿Es para mí, o le vas a sacar plata? Tobías paga, me consta.
+> Es tuyo.||step:s9_expedicion=decidir|choice:s9_expedicion=tadeo
+> Lo vendo.||step:s9_expedicion=decidir|choice:s9_expedicion=tobias
+> Lo pienso.|||
+
+@olmo|Olmo, armero|ciudad|liga_artesanos|herrero_bram
+= 8 mercado_armas work
+= 20 taberna_ciudad sit
+$ 10|reparar|espada_hierro espada_runica arco_caza arco_tejo escudo_hierro placas_torso_1 placas_cabeza_1 cuero_torso_2 cuero_botas_2 placas_piernas_2
+~1 Mirar es gratis. Babear, no.
+~10 Buen desgaste. Se nota uso, no descuido.
+~25 Para vos saco lo de atrás.
+~50 Elegí tranquilo. Cerré la puerta por los otros clientes.
+~75 No sé para qué querés una espada vos. Te la vendo igual.
++ q:m9_ruptura=completada|||Después de lo de la plaza vendí todos los escudos. Quedan estos, con abolladura.
+# inicio|¿Filo o chapa?
+> A ver.|||open:comercio
+> ¿Cómo anda el negocio?|neg||
+> Ninguno.|||
+# neg|Cuando hay grietas, bien. Que no se entere mi madre.
+> No le digo.|||
+> Qué horror.|||
+
+@perpetua|Perpetua, boticaria|ciudad||tabernera_lio
+= 7 mercado_botica work
+= 19 mercado_botica_fondo sit
+$ 8|alquimia|pocion_vida pocion_vida_grande pocion_vida_suprema pocion_mana pocion_mana_grande antidoto pocion_resist_fuego pocion_resist_electricidad elixir_regeneracion
+~1 Primero paga, después sana.
+~10 Volvió. Mis pociones funcionan o usted tiene suerte.
+~25 Le aparté lo fresco.
+~50 No sé si venderle remedios o pedirle uno.
+~75 Si algo lo lastima, no quiero saber qué es.
++ ||lluvia|Lluvia sobre adoquín: torceduras. Buena semana.
+# inicio|¿Síntomas?
+> Quiero comprar.|||open:comercio
+> Cansancio.|cans||
+> Ninguno.|||
+# cans|Eso no se vende. Se duerme.
+> No puedo.|||
+> Vendeme algo parecido.|||open:comercio
+
+@sabas|Sabas, joyero|ciudad||mercader_tobias
+= 10 mercado_joyas work
+= 18 taberna_ciudad sit
+$ 8|encantamiento|anillo_cobre anillo_plata anillo_hierro_frio anillo_obsidiana amuleto_hueso amuleto_plata amuleto_ambar amuleto_prisma orbe
+~1 Las manos limpias, por favor. Bueno, las manos.
+~10 Ese dedo pide algo mejor.
+~25 Tengo una piedra que se entibia cuando entra usted.
+~50 Todas se entibian. Me arruina el inventario.
+~75 Llévese el brillo y déjeme la tienda en pie.
++ rep:liga_artesanos=15|||Los de la Liga hablan bien de usted. Raro en ellos hablar bien.
+# inicio|¿Algo para lucir o para sobrevivir?
+> Muéstreme.|||open:comercio
+> ¿Hay diferencia?|dif||
+> Nada, gracias.|||
+# dif|El precio.
+> Muéstreme igual.|||open:comercio
+> Me voy con lo puesto.|||
+
+@eco_aprendiz|Eco de una aprendiz|abismo||maga_circulo
+~1 Perdón. ¿Ya terminó la lección?
+~50 Maestro. No, usted no es. Camina parecido.
+# inicio|Me dijeron que sostuviera la vela hasta que él acabara de hablar.
+> ¿Hace cuánto?|cuanto||
+> Podés bajarla.|bajar||
+# cuanto|La cera no baja. Así es difícil saber.
+> Te acompaño un rato.|||
+> Tengo que seguir.|||
+# bajar|No. Si la bajo y ella se muere, fui yo.
+> ¿Quién es ella?|ella||
+> Entiendo.|||
+# ella|La nena. Ilse. Le gustaba que la vela hiciera sombras de perro.
+> Me la voy a acordar.|||
+> Seguí sosteniéndola.|||
+
+@eco_escriba|Eco de un escriba|abismo||erudito
+~1 No me interrumpa, estoy copiando.
+~50 Su letra ya figura en mis márgenes. No la escribí yo.
+# inicio|Anoto cada palabra del maestro. Voy por la novecienta mil. Todavía no hubo verbo principal.
+> ¿Qué pasa si lo hay?|verbo||
+> Descansá la mano.|mano||
+# verbo|Se termina. Y lo que la frase estaba deteniendo, pasa.
+> ¿Qué detiene?|detiene||
+> Ya veo.|||
+# detiene|Una tarde. Una sola. Él prefirió esto.
+> No lo culpo.|||
+> Yo sí.|||
+# mano|No la siento desde el siglo segundo.
+> Lo siento.|||
+> Seguí, entonces.|||
+
+@eco_arcanista|Eco del Primer Arcanista|abismo||erudito
+~1 Llegó la sílaba que me faltaba.
+~50 Te pronuncié sin querer. Saliste entera.
++ q:m12_arcanista=completada|||Ya no hablo. Esto es lo que rebota.
+# inicio|Sentate, si te quedan piernas. Te voy a contar qué sos.
+> Contame.|verdad1|step:m11_origen=revelacion|
+> Ya lo sé.|sabido|q:m11_origen=completada|
+> Ahora no.|||
+# verdad1|Mi hija se moría. Empecé una frase para que la tarde no terminara, y mientras no la cierre, no termina.
+> ¿El Abismo es eso?|verdad2||
+> ¿Y ella?|ella||
+# ella|Está en la última palabra, la que no digo. Novecientos años a punto de morirse. Sé lo que hice.
+> Tenés que soltarla.|verdad2||
+> No sé qué decirte.|verdad2||
+# verdad2|Las fracturas son donde la frase se traba. Vos sos una sílaba que se me cayó. Por eso tocás y combinás: estás hecho de lo mismo.
+> Voy a callarte.|callar||notify:charla_eco_arcanista
+> Entonces soy tuyo.|tuyo||
+# tuyo|Fuiste. Las palabras que caen se quedan con quien las levanta, y a vos te levantó una vieja con sopa.
+> Voy a callarte.|||notify:charla_eco_arcanista
+> Voy a bajar igual.|||notify:charla_eco_arcanista
+# callar|Eso espero. No voy a poder dejarte hacerlo sin pelear; nunca supe soltar.
+> Lo sé.|||notify:charla_eco_arcanista
+> Aprendé.|||notify:charla_eco_arcanista
+# sabido|Entonces bajá. Cada piso que tardás, ella vuelve a no morirse.
+> Voy.|||
+> Contame de nuevo.|verdad1||
+
+@@tablon_contratos|Tablón de contratos
+# inicio|Papeles clavados unos encima de otros. Algunos tienen manchas que no son de tinta.
+> Caza cercana.|cerca||
+> Caza lejana y encargos.|lejos||
+> Entregar mineral.|mineral|step:contrato_mineral=entregar;res:mineral=30|
+> Dejar el tablón.|||
+# cerca|Trabajos a un día de camino.
+> Colmillos: seis acechadores.||!q:contrato_acechadores=activa;q:m6_agujas=completada|start:contrato_acechadores
+> Cementerio: diez esbirros.||!q:contrato_huesos=activa;q:m6_agujas=completada|start:contrato_huesos
+> Sin licencia: cinco hechiceros.||!q:contrato_magos=activa;q:m6_agujas=completada|start:contrato_magos
+> Visitas: tres invocadores.||!q:contrato_invocadores=activa;q:m6_agujas=completada|start:contrato_invocadores
+> Volver.|inicio||
+# lejos|Letra más chica, paga más grande.
+> Marjal: cinco espectros.||!q:contrato_marjal=activa;q:m7_ecos=completada|start:contrato_marjal
+> Cordillera: cuatro guardianes.||!q:contrato_nieve=activa;q:m8_cristal=completada|start:contrato_nieve
+> Con nombre: dos de élite.||!q:contrato_elite=activa;q:m7_ecos=completada|start:contrato_elite
+> Hierro: treinta de mineral.||!q:contrato_mineral=activa;q:m6_agujas=completada|start:contrato_mineral
+> Volver.|inicio||
+# mineral|Dejás los sacos. Alguien de la Liga los cuenta dos veces.
+> Entregar 30.||step:contrato_mineral=entregar;res:mineral=30|res:mineral=-30; notify:entrega_mineral
+> Todavía no.|inicio||
+
+@@decision_final|El hechizo
+# inicio|La frase cuelga delante tuyo, abierta. Detrás, muy chica, una tarde que no pasa.
+> Terminarla. Que pase la tarde.|sellar|step:m13_decision=decidir|
+> Tomarla con tu voz.|dominar|step:m13_decision=decidir|
+> Acortarla a lo que se pueda sostener.|limitar|step:m13_decision=decidir|
+> Todavía no.|||
+# sellar|Si la cerrás, ella muere, la ceniza para y la magia se va apagando. También la tuya.
+> Sellar.||step:m13_decision=decidir|choice:m13_decision=sellar
+> Volver atrás.|inicio||
+# dominar|Si la seguís vos, todo obedece, el Abismo incluido. Vas a tener que hablar para siempre.
+> Dominar.||step:m13_decision=decidir|choice:m13_decision=dominar
+> Volver atrás.|inicio||
+# limitar|Podés dejarla como una oración corta: ella se va, la magia queda poca y el pozo gana un fondo en cada vuelta.
+> Limitar.||step:m13_decision=decidir|choice:m13_decision=limitar
+> Volver atrás.|inicio||
+
+@@voss_ruptura|Gran Inquisidor Voss
+# inicio|Le di una oportunidad de equivocarse hacia nuestro lado. La desperdició.
+> Todavía podés irte.|irse||
+> Vení.|||
+# irse|No. Estoy seguro.
+> Qué lástima.|||
+> Yo también.|||
+
+@@selene_ruptura|Archimaga Selene
+# inicio|No te odio. Quiero ver qué pasa cuando una sílaba pelea contra quien sabe leerla.
+> Podemos hablarlo.|hablar||
+> Mirá, entonces.|||
+# hablar|Hablamos después, con el que quede.
+> Como quieras.|||
+> Lo siento, Selene.|||

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_xrsrb"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_13837"]
+
+[sub_resource type="Resource" id="Resource_xrsrb"]
+script = ExtResource("2_13837")
+id = &"cazar"
+text = "Disipá 5 espectros del pantano"
+type = &"kill"
+target = &"espectro_pantano"
+count = 5
+
+[resource]
+script = ExtResource("1_xrsrb")
+act = 0
+region = &"marjal"
+level = 20
+steps = Array[ExtResource("2_13837")]([SubResource("Resource_xrsrb")])
+rewards = {
+"resources": {
+"hierba": 6,
+"oro": 260
+},
+"xp": 2283
+}
+prerequisites = Array[StringName]([&"m7_ecos"])
+repeatable = true
+id = &"contrato_marjal"
+display_name = "Contrato: luces que no alumbran"
+description = "Los barqueros pagan en moneda húmeda."

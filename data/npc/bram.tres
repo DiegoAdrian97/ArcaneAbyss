@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_be603"]
+
+[resource]
+script = ExtResource("1_be603")
+region = &"valle"
+dialogue = &"dlg_bram"
+scene_path = "res://assets/models/chars/herrero_bram.tscn"
+merchant = true
+stock = Array[StringName]([&"espada_hierro", &"escudo_madera", &"escudo_hierro", &"arco_caza", &"placas_cabeza_1", &"cuero_torso_1", &"placas_manos_0"])
+stock_size = 6
+services = Array[StringName]([&"herreria", &"reparar"])
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 7,
+"point": "rescoldo_herreria"
+}, {
+"anim": "sit",
+"hour": 20,
+"point": "taberna_barra"
+}, {
+"anim": "sit",
+"hour": 23,
+"point": "rescoldo_herreria_catre"
+}])
+greetings = {
+1: ["No toqués nada. Sobre todo lo que está rojo.", "¿Otra vez vos? El muñeco te ganó, me contaron."],
+10: ["Vení, que te miro ese filo. Lo tratás como a un pariente."],
+25: ["Te hice el borde más fino. No digas nada."],
+50: ["Antes te retaba. Ahora lo pienso dos veces y te reto igual."],
+75: ["Los pibes juegan a ser vos. Uno se quemó las cejas. Ojo con eso."],
+"extra": [{
+"conditions": [],
+"hours": [20, 6],
+"lines": ["Cerrado. Bueno, pasá, pero no me hagas pensar."]
+}, {
+"conditions": [],
+"lines": ["Con esta humedad se oxida hasta el ánimo."],
+"weather": ["lluvia", "tormenta"]
+}, {
+"conditions": [{
+"id": "m2_fractura",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m3_runa",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Con fuego propio me ahorrás carbón. No te acostumbres a que te lo pida."]
+}, {
+"conditions": [{
+"id": "m5_custodio",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m6_agujas",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Volviste. No es que haya estado mirando el camino."]
+}, {
+"conditions": [{
+"id": "m8_cristal",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m9_ruptura",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Dicen que volteaste una montaña. Y la hebilla se te suelta igual."]
+}, {
+"conditions": [{
+"id": "final",
+"type": "flag",
+"value": "sellar"
+}],
+"lines": ["Sin magia vuelven a pedir herraduras. Por fin un trabajo que entiendo."]
+}, {
+"conditions": [{
+"id": "final",
+"type": "flag",
+"value": "dominar"
+}],
+"lines": ["Decime qué hago y lo hago. No me gusta cómo suena eso, viniendo de mí."]
+}, {
+"conditions": [{
+"id": "final",
+"type": "flag",
+"value": "limitar"
+}],
+"lines": ["Queda fuego para la fragua y para vos. Me arreglo."]
+}]
+}
+id = &"bram"
+display_name = "Bram"

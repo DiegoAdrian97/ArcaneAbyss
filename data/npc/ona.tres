@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_srl5n"]
+
+[resource]
+script = ExtResource("1_srl5n")
+region = &"marjal"
+dialogue = &"dlg_ona"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 5,
+"point": "palafitos_muelle"
+}, {
+"anim": "work",
+"hour": 12,
+"point": "palafitos_cocina"
+}, {
+"anim": "sit",
+"hour": 21,
+"point": "palafitos_hamaca"
+}])
+greetings = {
+1: ["Seco no vas a quedar. Pasá igual.", "Hablá fuerte, que acá el agua repite bajito y confunde."],
+10: ["Caminás bien las tablas. Para ser de tierra."],
+25: ["Te guardo pescado. No preguntes de cuándo."],
+50: ["Desde que venís, los chicos no lloran de noche. Miran la puerta, nomás."],
+75: ["Los viejos dicen que el agua te hace lugar. No me gusta que te haga lugar."],
+"extra": [{
+"conditions": [],
+"hours": [20, 6],
+"lines": ["De noche no contestes si te llaman por el nombre."]
+}, {
+"conditions": [{
+"id": "marjal_en_silencio",
+"type": "flag",
+"value": true
+}],
+"lines": ["Está callado. Cuarenta años pidiéndolo y ahora no pego un ojo."]
+}, {
+"conditions": [{
+"id": "palafitos_duerme",
+"type": "flag",
+"value": true
+}],
+"lines": ["Dormí de un tirón. Soñé con pescado, qué vergüenza."]
+}]
+}
+id = &"ona"
+display_name = "Ona"

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_yrnba"]
+
+[resource]
+script = ExtResource("1_yrnba")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "olmo",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "A ver."
+}, {
+"conditions": [],
+"effects": [],
+"next": "neg",
+"text": "¿Cómo anda el negocio?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ninguno."
+}],
+"speaker": "Olmo, armero",
+"text": "¿Filo o chapa?"
+}, {
+"id": "neg",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No le digo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Qué horror."
+}],
+"speaker": "Olmo, armero",
+"text": "Cuando hay grietas, bien. Que no se entere mi madre."
+}])
+id = &"dlg_olmo"
+display_name = "Olmo, armero"

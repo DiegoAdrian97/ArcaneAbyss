@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_hn4cx"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_b47k2"]
+
+[sub_resource type="Resource" id="Resource_hn4cx"]
+script = ExtResource("2_b47k2")
+id = &"vacio"
+text = "Bajá al Vacío"
+type = &"reach"
+target = &"umbral_estrato_5"
+
+[sub_resource type="Resource" id="Resource_b47k2"]
+script = ExtResource("2_b47k2")
+id = &"jefe"
+text = "Derrotá al Primer Arcanista"
+type = &"boss"
+target = &"primer_arcanista"
+hint = "Cuando pronuncie, moverte no alcanza: cortale la frase."
+marker = &"arena_arcanista"
+
+[resource]
+script = ExtResource("1_hn4cx")
+act = 3
+main = true
+giver = &"eco_arcanista"
+region = &"abismo"
+level = 55
+steps = Array[ExtResource("2_b47k2")]([SubResource("Resource_hn4cx"), SubResource("Resource_b47k2")])
+rewards = {
+"flags": {
+"arcanista_callado": true
+},
+"items": ["espada_abismo"],
+"resources": {
+"fragmento_arcano": 4,
+"oro": 2000
+},
+"xp": 33542
+}
+prerequisites = Array[StringName]([&"m11_origen"])
+auto_start = true
+id = &"m12_arcanista"
+display_name = "El Primer Arcanista"
+description = "Está en el último estrato, todavía hablando. Para callarlo vas a tener que interrumpirlo."

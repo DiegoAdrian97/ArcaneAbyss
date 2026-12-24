@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_7j0bi"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_afqao"]
+
+[sub_resource type="Resource" id="Resource_7j0bi"]
+script = ExtResource("2_afqao")
+id = &"llegar"
+text = "Cruzá al Marjal de los Ecos"
+type = &"reach"
+target = &"marjal"
+marker = &"puerta_oeste"
+
+[sub_resource type="Resource" id="Resource_afqao"]
+script = ExtResource("2_afqao")
+id = &"ecos"
+text = "Escuchá las tres piedras de eco"
+type = &"interact"
+target = &"piedra_eco"
+count = 3
+marker = &"piedra_eco_1"
+
+[sub_resource type="Resource" id="Resource_xekvw"]
+script = ExtResource("2_afqao")
+id = &"jefe"
+text = "Enfrentá a la Madre de los Ecos"
+type = &"boss"
+target = &"madre_ecos"
+effects = Array[Dictionary]([{
+"id": "oscuridad",
+"type": "rune"
+}, {
+"id": "fragmento_sello_1",
+"type": "item"
+}])
+hint = "Cuidado con las copias: solo una respira."
+marker = &"arbol_madre"
+
+[sub_resource type="Resource" id="Resource_5l6c2"]
+script = ExtResource("2_afqao")
+id = &"informar"
+text = "Llevale el fragmento a Vera"
+type = &"interact"
+target = &"charla_vera_m7"
+marker = &"vera"
+
+[resource]
+script = ExtResource("1_7j0bi")
+act = 2
+main = true
+giver = &"vera"
+region = &"marjal"
+level = 14
+steps = Array[ExtResource("2_afqao")]([SubResource("Resource_7j0bi"), SubResource("Resource_afqao"), SubResource("Resource_xekvw"), SubResource("Resource_5l6c2")])
+rewards = {
+"flags": {
+"marjal_en_silencio": true,
+"puerta_este": true
+},
+"resources": {
+"esencia": 8,
+"oro": 350
+},
+"xp": 5289
+}
+prerequisites = Array[StringName]([&"m6_agujas"])
+auto_start = true
+id = &"m7_ecos"
+display_name = "Voces en el marjal"
+description = "El primer fragmento del Sello se hundió en el marjal. Desde entonces el agua repite cosas."

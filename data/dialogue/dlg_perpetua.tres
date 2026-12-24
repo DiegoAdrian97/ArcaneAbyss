@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_sbdgq"]
+
+[resource]
+script = ExtResource("1_sbdgq")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "perpetua",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Quiero comprar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "cans",
+"text": "Cansancio."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ninguno."
+}],
+"speaker": "Perpetua, boticaria",
+"text": "¿Síntomas?"
+}, {
+"id": "cans",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No puedo."
+}, {
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "perpetua",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Vendeme algo parecido."
+}],
+"speaker": "Perpetua, boticaria",
+"text": "Eso no se vende. Se duerme."
+}])
+id = &"dlg_perpetua"
+display_name = "Perpetua, boticaria"

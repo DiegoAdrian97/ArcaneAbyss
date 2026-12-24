@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_rv07e"]
+
+[resource]
+script = ExtResource("1_rv07e")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_10",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Volante de Tobías",
+"text": "¡CONDOLENCIAS A MEDIDA! Sentidas, sobrias o con lágrima (suplemento). Atendemos pérdidas de familiares, mascotas, ahorros y extremidades. Grupos a convenir. No se devuelve el pésame una vez entregado. Tobías lo acompaña, desde una distancia prudente y previo pago. Consulte por nuestro plan anual, ideal para familias numerosas o imprudentes."
+}])
+id = &"nota_10"
+display_name = "Volante de Tobías"
+description = "nota/ciudad"

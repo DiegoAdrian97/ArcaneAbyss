@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_01n1h"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_m4e56"]
+
+[sub_resource type="Resource" id="Resource_01n1h"]
+script = ExtResource("2_m4e56")
+id = &"buscar"
+text = "Buscá el engranaje en la granja quemada"
+type = &"interact"
+target = &"engranaje_almacen"
+effects = Array[Dictionary]([{
+"id": "pieza_ascensor",
+"type": "item"
+}])
+marker = &"almacen_quemado"
+
+[sub_resource type="Resource" id="Resource_m4e56"]
+script = ExtResource("2_m4e56")
+id = &"guardianes"
+text = "Sacate de encima al que lo cuida"
+type = &"kill"
+target = &"guardian"
+marker = &"almacen_quemado"
+
+[sub_resource type="Resource" id="Resource_auuir"]
+script = ExtResource("2_m4e56")
+id = &"montar"
+text = "Montá el engranaje en el ascensor"
+type = &"interact"
+target = &"montar_engranaje"
+marker = &"ascensor_pozo"
+
+[resource]
+script = ExtResource("1_01n1h")
+act = 0
+giver = &"vera"
+region = &"ciudad"
+level = 16
+steps = Array[ExtResource("2_m4e56")]([SubResource("Resource_01n1h"), SubResource("Resource_m4e56"), SubResource("Resource_auuir")])
+rewards = {
+"flags": {
+"ascensor_reparado": true
+},
+"reputation": {
+"liga_artesanos": 15
+},
+"resources": {
+"mineral": 20,
+"oro": 300
+},
+"xp": 3378
+}
+prerequisites = Array[StringName]([&"m6_agujas"])
+id = &"s12_liga_ascensor"
+display_name = "El ascensor"
+description = "Falta un engranaje y sobran excusas. Vera no durmió, así que no discutas."

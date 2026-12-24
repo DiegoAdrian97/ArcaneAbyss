@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_qy6mc"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_iifss"]
+
+[sub_resource type="Resource" id="Resource_qy6mc"]
+script = ExtResource("2_iifss")
+id = &"juntar"
+text = "Juntá 30 de mineral"
+type = &"collect"
+target = &"mineral"
+count = 30
+
+[sub_resource type="Resource" id="Resource_iifss"]
+script = ExtResource("2_iifss")
+id = &"entregar"
+text = "Entregá el mineral en el tablón"
+type = &"interact"
+target = &"entrega_mineral"
+marker = &"tablon"
+
+[resource]
+script = ExtResource("1_qy6mc")
+act = 0
+region = &"ciudad"
+level = 12
+steps = Array[ExtResource("2_iifss")]([SubResource("Resource_qy6mc"), SubResource("Resource_iifss")])
+rewards = {
+"resources": {
+"oro": 200
+},
+"xp": 1145
+}
+prerequisites = Array[StringName]([&"m6_agujas"])
+repeatable = true
+id = &"contrato_mineral"
+display_name = "Contrato: hierro para la Liga"
+description = "La Liga compra mineral. Paga mejor que Tobías, que no es decir mucho."

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_oswmm"]
+
+[resource]
+script = ExtResource("1_oswmm")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_05",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Carta sin enviar",
+"text": "Nara: dejaste la soga. Otra vez. No te escribo para retarte, te escribo porque dejaste la soga y después decís que los riscos son generosos. Acá te guardo guiso. Si volvés con la pierna rota, el guiso es igual. Si no volvés, me lo como llorando."
+}])
+id = &"nota_05"
+display_name = "Carta sin enviar"
+description = "nota/valle"

@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_s7um2"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_qchx2"]
+
+[sub_resource type="Resource" id="Resource_s7um2"]
+script = ExtResource("2_qchx2")
+id = &"campamento"
+text = "Encontrá el campamento de la expedición"
+type = &"reach"
+target = &"expedicion_perdida"
+marker = &"expedicion_perdida"
+
+[sub_resource type="Resource" id="Resource_qchx2"]
+script = ExtResource("2_qchx2")
+id = &"lobos"
+text = "Alejá a las bestias"
+type = &"kill"
+target = &"acechador_hielo"
+count = 3
+marker = &"expedicion_perdida"
+
+[sub_resource type="Resource" id="Resource_t26ak"]
+script = ExtResource("2_qchx2")
+id = &"diario"
+text = "Buscá el diario bajo la nieve"
+type = &"interact"
+target = &"diario_nieve"
+effects = Array[Dictionary]([{
+"id": "diario_expedicion",
+"type": "item"
+}])
+marker = &"expedicion_perdida"
+
+[sub_resource type="Resource" id="Resource_h0lqr"]
+script = ExtResource("2_qchx2")
+id = &"decidir"
+text = "Decidí a quién darle el diario"
+type = &"choice"
+options = Array[Dictionary]([{
+"effects": [{
+"id": "diario_leido",
+"type": "flag",
+"value": true
+}],
+"id": "tadeo",
+"rewards": {
+"items": ["amuleto_plata"],
+"reputation": {
+"liga_artesanos": 5
+}
+},
+"text": "A Tadeo, que los esperó"
+}, {
+"effects": [{
+"id": "diario_vendido",
+"type": "flag",
+"value": true
+}],
+"id": "tobias",
+"rewards": {
+"resources": {
+"oro": 600
+}
+},
+"text": "A Tobías, que paga"
+}])
+marker = &"tadeo"
+
+[resource]
+script = ExtResource("1_s7um2")
+act = 0
+giver = &"tadeo"
+region = &"cordillera"
+level = 26
+steps = Array[ExtResource("2_qchx2")]([SubResource("Resource_s7um2"), SubResource("Resource_qchx2"), SubResource("Resource_t26ak"), SubResource("Resource_h0lqr")])
+rewards = {
+"flags": {
+"cuencos_guardados": true
+},
+"resources": {
+"oro": 350
+},
+"xp": 6506
+}
+prerequisites = Array[StringName]([&"m7_ecos"])
+id = &"s9_expedicion"
+display_name = "La expedición perdida"
+description = "Seis subieron a medir la aurora. Tadeo guarda seis cuencos limpios."

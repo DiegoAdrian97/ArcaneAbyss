@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_lxis0"]
+
+[resource]
+script = ExtResource("1_lxis0")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_13",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Receta manchada",
+"text": "Para la fiebre de agua: hongo celeste secado a la sombra, tres hervores, un hilo de miel. No usar el hongo que brilla más fuerte; ese quita la fiebre y también el apellido. Mi tía tardó un invierno en recordarlo, y lo recordó mal."
+}])
+id = &"nota_13"
+display_name = "Receta manchada"
+description = "nota/marjal"

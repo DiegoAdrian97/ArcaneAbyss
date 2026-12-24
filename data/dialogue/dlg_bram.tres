@@ -1,0 +1,161 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_peljb"]
+
+[resource]
+script = ExtResource("1_peljb")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "bram",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Mostrame lo que vendés."
+}, {
+"conditions": [],
+"effects": [],
+"next": "charla",
+"text": "¿Cómo andás?"
+}, {
+"conditions": [{
+"id": "s2_herramientas",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "herr",
+"text": "Sobre tus herramientas."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Nada. Seguí."
+}],
+"speaker": "Bram",
+"text": "¿Qué se rompió ahora?"
+}, {
+"id": "charla",
+"options": [{
+"conditions": [{
+"id": "s2_herramientas",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "herr",
+"text": "¿Huesos que caminan?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "hombro",
+"text": "Cuidate ese hombro."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Chau."
+}],
+"speaker": "Bram",
+"text": "Me duele el hombro, el carbón está caro y la mina tiene huesos que caminan. De lo demás, bárbaro."
+}, {
+"id": "hombro",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo traigo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Sos imposible."
+}],
+"speaker": "Bram",
+"text": "No me cuides. Traeme mineral, que eso sí me cuida."
+}, {
+"id": "herr",
+"options": [{
+"conditions": [{
+"id": "s2_herramientas",
+"type": "quest_state",
+"value": ""
+}],
+"effects": [{
+"id": "s2_herramientas",
+"type": "quest_start"
+}],
+"next": "gracias_h",
+"text": "Te las traigo."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_bram_herramientas",
+"type": "notify",
+"value": "interact"
+}],
+"next": "devuelve",
+"text": "Acá las tenés."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Otro día."
+}],
+"speaker": "Bram",
+"text": "Dejé las herramientas en la Mina Vieja. No salí corriendo: me retiré con apuro."
+}, {
+"id": "gracias_h",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo encuentro."
+}, {
+"conditions": [],
+"effects": [],
+"next": "tenazas",
+"text": "¿Y las tenazas?"
+}],
+"speaker": "Bram",
+"text": "No te lo pedí. Si vas, el martillo de mango negro es el que importa. Era de mi viejo."
+}, {
+"id": "tenazas",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Voy."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Cuidalo vos también."
+}],
+"speaker": "Bram",
+"text": "Las tenazas también eran de él. Todo era de él, carajo. Andá."
+}, {
+"id": "devuelve",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Queda entre nosotros."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ya se lo cuento a Lio."
+}],
+"speaker": "Bram",
+"text": "Mi viejo lo agarraba así. ...Te enseño a hacer escudos de hierro y te cobro de menos. Que no se sepa."
+}])
+id = &"dlg_bram"
+display_name = "Bram"

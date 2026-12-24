@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_fvkll"]
+
+[resource]
+script = ExtResource("1_fvkll")
+region = &"valle"
+dialogue = &"dlg_tobias"
+scene_path = "res://assets/models/chars/mercader_tobias.tscn"
+merchant = true
+stock = Array[StringName]([&"pocion_vida", &"pocion_mana", &"antidoto", &"pocion_resist_fuego", &"pocion_resist_hielo", &"anillo_cobre", &"capucha_viajero", &"varita_roble", &"espada_hierro", &"arco_caza", &"grimorio"])
+stock_size = 10
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 8,
+"point": "rescoldo_puestos"
+}, {
+"anim": "sit",
+"hour": 19,
+"point": "taberna_mesa"
+}])
+greetings = {
+1: ["Cliente nuevo. Tengo de todo, incluso mis condolencias, a dos monedas.", "No toque sin comprar. Tocar también se cobra."],
+10: ["¡Mi comprador predilecto! Desde hace un rato."],
+25: ["Para usted, precio de amigo. Es el mismo precio, pero con afecto."],
+50: ["Lleve lo que quiera. Después hablamos. O no. No hace falta."],
+75: ["Tengo un frasco con ceniza que usted pisó. Se vende bien. Puedo dejarle un porcentaje."],
+"extra": [{
+"conditions": [],
+"hours": [20, 6],
+"lines": ["De noche vendo lo mismo, pero en voz baja, y sale más caro."]
+}, {
+"conditions": [],
+"lines": ["Capuchas. Recién llegadas. Recién subidas de precio."],
+"weather": ["lluvia", "tormenta"]
+}, {
+"conditions": [{
+"id": "m5_custodio",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "m6_agujas",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Murió el Custodio. Lo acompaño en el sentimiento, no sé si le tenía cariño. Dos monedas."]
+}, {
+"conditions": [{
+"id": "m9_ruptura",
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Con la Ruptura subió la cera, subió el hollín y subieron mis condolencias."]
+}, {
+"conditions": [{
+"id": "final",
+"type": "flag",
+"value": "sellar"
+}],
+"lines": ["La magia se apaga. Liquido varitas. Palitos finos, muy elegantes."]
+}, {
+"conditions": [{
+"id": "final",
+"type": "flag",
+"value": "dominar"
+}],
+"lines": ["Excelencia. Todo gratis. Bueno, gratis no. Fiado eterno."]
+}]
+}
+id = &"tobias"
+display_name = "Tobías"

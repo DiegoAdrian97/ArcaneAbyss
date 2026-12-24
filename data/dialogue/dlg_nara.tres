@@ -1,0 +1,143 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_yt8ix"]
+
+[resource]
+script = ExtResource("1_yt8ix")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "s1_nara",
+"type": "quest_step",
+"value": "encontrar"
+}],
+"effects": [],
+"next": "herida",
+"text": "Te buscan en Rescoldo."
+}, {
+"conditions": [{
+"id": "s1_nara",
+"type": "quest_state",
+"value": ""
+}],
+"effects": [{
+"id": "s1_nara",
+"type": "quest_start"
+}, {
+"id": "campamento_nara",
+"type": "notify",
+"value": "reach"
+}],
+"next": "sola",
+"text": "¿Estás sola acá?"
+}, {
+"conditions": [{
+"id": "s1_nara",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [],
+"next": "premio",
+"text": "Listo, se fueron."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Seguí descansando."
+}],
+"speaker": "Nara",
+"text": "¿Qué mirás? Es un rasguño."
+}, {
+"id": "sola",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "herida",
+"text": "Contame."
+}, {
+"conditions": [],
+"effects": [],
+"next": "herida",
+"text": "Volvé conmigo."
+}],
+"speaker": "Nara",
+"text": "Yo y los que me rodean, que tienen cuatro patas. Ya que viniste, hablemos."
+}, {
+"id": "herida",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_nara_herida",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Los espanto yo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "loca",
+"text": "Estás loca."
+}],
+"speaker": "Nara",
+"text": "El rasguño llega hasta el hueso, está bien. Antes de irme hay dos bichos que me deben una bota."
+}, {
+"id": "loca",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_nara_herida",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Voy yo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Dame un momento."
+}],
+"speaker": "Nara",
+"text": "Loca es quedarse en la aldea mirando crecer el puerro. ¿Los espantás o voy rengueando?"
+}, {
+"id": "premio",
+"options": [{
+"conditions": [{
+"id": "s1_nara",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "s1_nara",
+"type": "choice",
+"value": "runa"
+}],
+"next": "",
+"text": "La runa."
+}, {
+"conditions": [{
+"id": "s1_nara",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "s1_nara",
+"type": "choice",
+"value": "anillo"
+}],
+"next": "",
+"text": "El anillo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Esperá que lo piense."
+}],
+"speaker": "Nara",
+"text": "Te debo una pata. Elegí: una runa que encontré y no entiendo, o el anillo de mi vieja, que sí entiendo y por eso pesa."
+}])
+id = &"dlg_nara"
+display_name = "Nara"

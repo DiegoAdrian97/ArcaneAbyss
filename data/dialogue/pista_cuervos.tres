@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_n303u"]
+
+[resource]
+script = ExtResource("1_n303u")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_pista_cuervos",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Carta del cazador",
+"text": "Los cuervos no marcan carroña. Marcan monedas. Donde haya tres quietos mirando el mismo punto, cavá. Perdí dos años creyendo que me esperaban a mí. Les debo la casa, y la casa está mal hecha porque me apuré en agradecer."
+}])
+id = &"pista_cuervos"
+display_name = "Carta del cazador"
+description = "pista/valle"

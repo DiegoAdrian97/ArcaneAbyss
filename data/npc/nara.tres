@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_ubcg0"]
+
+[resource]
+script = ExtResource("1_ubcg0")
+region = &"valle"
+dialogue = &"dlg_nara"
+scene_path = "res://assets/models/chars/exploradora_nara.tscn"
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 6,
+"point": "campamento_nara"
+}, {
+"anim": "sit",
+"hour": 20,
+"point": "campamento_nara_fuego"
+}])
+greetings = {
+1: ["Si venís a retarme, hacé fila.", "¿Ves ese risco? Lo subí sin soga. Bajarlo es otro tema."],
+10: ["Me sacás ventaja. Por ahora."],
+25: ["Vos vas adelante. Yo anoto dónde no hay que pisar, o sea dónde pisás."],
+50: ["Antes te corría una carrera. Ahora ni largo."],
+75: ["Te miro y me dan ganas de ser prudente. Qué horror."],
+"extra": [{
+"conditions": [],
+"lines": ["Niebla. Ideal para meterse donde no se ve nada. Vamos."],
+"weather": ["niebla"]
+}, {
+"conditions": [{
+"id": "nara_rescatada",
+"type": "flag",
+"value": true
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Quiero ver el marjal. Me dijeron que no, así que salgo el jueves."]
+}, {
+"conditions": [{
+"id": "m12_arcanista",
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Bajaste hasta el final y no me llevaste. Anotado."]
+}]
+}
+id = &"nara"
+display_name = "Nara"
