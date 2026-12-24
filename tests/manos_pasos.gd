@@ -39,6 +39,9 @@ func _release_all() -> void:
 		_hold(action, false)
 
 func _run() -> void:
+	if OS.get_cmdline_user_args().has("todo"):
+		await super._run()
+		return
 	DisplayServer.window_move_to_foreground()
 	check(DisplayServer.get_name() != "headless", "hay ventana y mouse capturable")
 	GameSession.new_game(SLOT, "Manos", &"normal")
