@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_b5i36"]
+
+[resource]
+script = ExtResource("1_b5i36")
+item_base = &"escudo_hierro"
+flags = Array[StringName]([&"parada_explosiva"])
+min_level = 10
+id = &"replica_hierro"
+display_name = "Réplica de hierro"
+description = "La parada perfecta suelta una onda arcana. «Contestaba cada golpe, y cada insulto.»"

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_cr615"]
+
+[resource]
+script = ExtResource("1_cr615")
+entries = Array[Dictionary]([{
+"item": "tunica_torso_1",
+"weight": 1.0
+}, {
+"item": "tunica_torso_3",
+"weight": 1.0
+}, {
+"item": "grimorio",
+"weight": 1.0
+}, {
+"item": "orbe",
+"weight": 1.0
+}, {
+"item": "amuleto_hueso",
+"weight": 1.0
+}, {
+"item": "baston_ceniza",
+"weight": 1.0
+}, {
+"item": "pocion_mana",
+"weight": 2.0
+}])
+drop_chance = 0.15
+gold_min = 3
+gold_max = 7
+materials = Array[Dictionary]([{
+"chance": 0.12,
+"id": "esencia",
+"max": 2,
+"min": 1
+}])
+id = &"arq_invocador"
+display_name = "Arq Invocador"

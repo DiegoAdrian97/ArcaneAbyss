@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_cppwl"]
+
+[resource]
+script = ExtResource("1_cppwl")
+slot = &"arma_secundaria"
+category = &"escudo"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 5.0
+})
+level_req = 25
+droppable = false
+model_path = "res://assets/models/armas/escudo_custodio.glb"
+icon_path = "res://assets/textures/iconos/escudo_custodio.png"
+id = &"escudo_custodio"
+display_name = "Rodela del Custodio"
+description = "Huele a brasero apagado."
+metadata/arma = {
+"alcance": 0.0,
+"elemento": "fuego",
+"equilibrio": 50.0,
+"velocidad": 0.95
+}

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AffixDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/affix_definition.gd" id="1_yd6wm"]
+
+[resource]
+script = ExtResource("1_yd6wm")
+stat = &"oro_pct"
+min_value = 6.0
+max_value = 14.0
+per_level = 0.006
+slots = Array[StringName]([&"amuleto", &"anillo"])
+weight = 0.4
+id = &"avaro"
+display_name = "del avaro"

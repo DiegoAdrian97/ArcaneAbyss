@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExpeditionModifierDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/expedition_modifier_definition.gd" id="1_kwwaa"]
+
+[resource]
+script = ExtResource("1_kwwaa")
+reward_mult = 1.25
+flags = Array[StringName]([&"suelo_inestable"])
+id = &"suelo_inestable"
+display_name = "Suelo inestable"
+description = "Partes del piso se derrumban tras avisar. Recompensas +25 %."

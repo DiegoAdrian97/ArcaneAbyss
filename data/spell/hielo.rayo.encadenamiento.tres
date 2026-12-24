@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_8tf40"]
+
+[resource]
+script = ExtResource("1_8tf40")
+id = &"hielo.rayo.encadenamiento"
+display_name = "Telaraña de escarcha"
+description = "Arcos de frío que pasan de un enemigo al siguiente."

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_xgrlh"]
+
+[resource]
+script = ExtResource("1_xgrlh")
+slot = &"torso"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 6.2,
+&"vida_max": 5.6000000000000005
+})
+level_req = 65
+icon_path = "res://assets/textures/iconos/placas_torso_4.png"
+tags = Array[StringName]([&"placas"])
+id = &"placas_torso_4"
+display_name = "Peto del último rey"
+description = "Hierro que aguanta lo que vos no."

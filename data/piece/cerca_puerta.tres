@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BuildPieceDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/build_piece_definition.gd" id="1_4wejg"]
+
+[resource]
+script = ExtResource("1_4wejg")
+category = &"estructura"
+scene_path = "res://assets/models/env/aldea/cerca_puerta.glb"
+size = Vector3i(2, 1, 1)
+cost = Dictionary[StringName, int]({
+&"madera": 4,
+&"mineral": 1
+})
+id = &"cerca_puerta"
+display_name = "Tranquera"

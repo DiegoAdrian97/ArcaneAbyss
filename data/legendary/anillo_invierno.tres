@@ -6,5 +6,9 @@
 script = ExtResource("1_ycod0")
 item_base = &"anillo_cobre"
 flags = Array[StringName]([&"onda_invierno"])
+stats = Dictionary[StringName, float]({
+&"dano_hielo_pct": 10.0
+})
 id = &"anillo_invierno"
 display_name = "Anillo del Invierno"
+description = "Los congelados que mueren liberan una onda helada. «Ella dijo que volvía en primavera.»"

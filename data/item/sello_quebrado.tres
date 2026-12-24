@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_8q1oi"]
+
+[resource]
+script = ExtResource("1_8q1oi")
+category = &"material"
+max_durability = 0
+value = 22
+max_stack = 50
+droppable = false
+icon_path = "res://assets/textures/iconos/sello_quebrado.png"
+id = &"sello_quebrado"
+display_name = "Sello roto"
+description = "La cera es del Sello. La grieta, no."

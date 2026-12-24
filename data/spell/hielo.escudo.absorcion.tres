@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_ahwgj"]
+
+[resource]
+script = ExtResource("1_ahwgj")
+id = &"hielo.escudo.absorcion"
+display_name = "Hielo que bebe"
+description = "Lo que golpea la barrera te vuelve como maná."

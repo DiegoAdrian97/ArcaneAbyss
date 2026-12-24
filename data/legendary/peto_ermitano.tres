@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_qfftq"]
+
+[resource]
+script = ExtResource("1_qfftq")
+item_base = &"placas_torso_4"
+flags = Array[StringName]([&"leg_espinas_quieto"])
+stats = Dictionary[StringName, float]({
+&"resist_fuego": 10.0
+})
+min_level = 28
+id = &"peto_ermitano"
+display_name = "Peto del ermitaño"
+description = "Quieto, te rodea un aura de espinas. «Pidió que lo dejaran en paz.»"

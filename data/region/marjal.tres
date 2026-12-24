@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="RegionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/region_definition.gd" id="1_fmh8o"]
+
+[resource]
+script = ExtResource("1_fmh8o")
+scene_path = "res://scenes/regions/marjal.tscn"
+level_min = 12
+level_max = 22
+music = &"marjal"
+ambience_day = Array[StringName]([&"pantano"])
+ambience_night = Array[StringName]([&"pantano"])
+enemies = Array[Dictionary]([{
+"id": "acechador_pantano",
+"weight": 4.0
+}, {
+"id": "espectro_pantano",
+"weight": 3.0
+}, {
+"id": "invocador_pantano",
+"weight": 2.0
+}, {
+"id": "hechicero_pantano",
+"weight": 1.0
+}])
+weather = {
+"despejado": 1,
+"lluvia": 3,
+"niebla": 5
+}
+id = &"marjal"
+display_name = "Marjal de los Ecos"
+description = "Agua quieta, niebla verde y voces que no son tuyas."

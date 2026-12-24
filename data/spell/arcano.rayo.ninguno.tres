@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_3qk7p"]
+
+[resource]
+script = ExtResource("1_3qk7p")
+id = &"arcano.rayo.ninguno"
+display_name = "Trazo del escriba"
+description = "Una línea recta escrita sobre el enemigo."

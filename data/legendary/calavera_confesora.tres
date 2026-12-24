@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_woihn"]
+
+[resource]
+script = ExtResource("1_woihn")
+item_base = &"placas_cabeza_2"
+flags = Array[StringName]([&"leg_anima_critico"])
+stats = Dictionary[StringName, float]({
+&"critico_prob": 4.0
+})
+min_level = 22
+id = &"calavera_confesora"
+display_name = "Yelmo del confesor"
+description = "Tus críticos con hechizos pueden levantar un ánima. «Escuchaba. Después se los quedaba.»"

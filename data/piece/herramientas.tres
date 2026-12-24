@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BuildPieceDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/build_piece_definition.gd" id="1_nk3te"]
+
+[resource]
+script = ExtResource("1_nk3te")
+category = &"decoracion"
+scene_path = "res://assets/models/env/aldea/herramientas.glb"
+size = Vector3i(2, 1, 1)
+cost = Dictionary[StringName, int]({
+&"madera": 3,
+&"mineral": 4
+})
+level_req = 2
+id = &"herramientas"
+display_name = "Panel de herramientas"

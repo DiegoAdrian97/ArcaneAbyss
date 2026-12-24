@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_ph5hp"]
+
+[resource]
+script = ExtResource("1_ph5hp")
+pieces = Array[StringName]([&"tizon_caballero", &"rodela_custodio", &"peto_ermitano"])
+bonuses = {
+2: {
+"armadura": 30.0,
+"vida_max": 60.0
+},
+3: {
+"dano_arma_pct": 30.0
+}
+}
+flag_bonuses = {
+3: "golpe_runico"
+}
+id = &"reliquias_caballero"
+display_name = "Panoplia del último caballero"
+description = "Juró defender algo que ya no está en ningún mapa."

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_bamph"]
+
+[resource]
+script = ExtResource("1_bamph")
+drop_chance = 1.0
+gold_min = 10
+gold_max = 16
+materials = Array[Dictionary]([{
+"chance": 1.0,
+"id": "esencia",
+"max": 6,
+"min": 4
+}, {
+"chance": 0.8,
+"id": "fragmento_arcano",
+"max": 2,
+"min": 1
+}])
+id = &"jefe_archimaga"
+display_name = "Jefe Archimaga"

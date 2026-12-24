@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_5hxfg"]
+
+[resource]
+script = ExtResource("1_5hxfg")
+item_base = &"anillo_hierro_frio"
+flags = Array[StringName]([&"cosecha_sombria"])
+stats = Dictionary[StringName, float]({
+&"dano_oscuridad_pct": 8.0
+})
+min_level = 14
+id = &"cosecha_sombria"
+display_name = "Anillo del sepulturero"
+description = "Matar malditos te cura. «Cobraba por pala y por suspiro.»"

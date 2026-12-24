@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ExpeditionModifierDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/expedition_modifier_definition.gd" id="1_bruxd"]
+
+[resource]
+script = ExtResource("1_bruxd")
+enemy_stats = Dictionary[StringName, float]({
+&"resist_fuego": 50.0
+})
+reward_mult = 1.25
+id = &"resistentes_fuego"
+display_name = "Piel de ceniza"
+description = "Los enemigos resisten 50 % del fuego. Recompensas +25 %."

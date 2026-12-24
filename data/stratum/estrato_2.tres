@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="StratumDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/stratum_definition.gd" id="1_0dlif"]
+
+[resource]
+script = ExtResource("1_0dlif")
+index = 2
+biome = &"bosque_hondo"
+base_level = 40
+enemies = Array[Dictionary]([{
+"id": "acechador",
+"weight": 4.0
+}, {
+"id": "invocador",
+"weight": 2.0
+}, {
+"id": "espectro_pantano",
+"weight": 2.0
+}, {
+"id": "hechicero_pantano",
+"weight": 1.0
+}])
+boss = &"madre_ecos"
+alt_bosses = Array[StringName]([&"coloso_prismatico"])
+loot_table = &"estrato_2"
+resources = Array[StringName]([&"hierba", &"madera", &"esencia"])
+ambience = Array[StringName]([&"abismo", &"caverna"])
+main_path = 7
+fog_color = Color(0.10980392, 0.18431373, 0.15686275, 1)
+accent_color = Color(0.24705882, 0.8784314, 0.7529412, 1)
+id = &"estrato_2"
+display_name = "Bosque Hondo"
+description = "Un bosque que nunca vio el sol y no lo extraña."

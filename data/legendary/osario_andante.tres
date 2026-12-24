@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_led5l"]
+
+[resource]
+script = ExtResource("1_led5l")
+item_base = &"grimorio"
+flags = Array[StringName]([&"leg_legion_inestable"])
+stats = Dictionary[StringName, float]({
+&"poder_invocacion_pct": 15.0
+})
+min_level = 15
+id = &"osario_andante"
+display_name = "Libro del osario"
+description = "Un ánima más, y todas estallan al morir. «Los nombres están tachados de a uno.»"

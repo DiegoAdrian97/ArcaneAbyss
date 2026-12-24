@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_xc3fo"]
+
+[resource]
+script = ExtResource("1_xc3fo")
+slot = &"piernas"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 2.5,
+&"resistencia_max": 5.0
+})
+level_req = 25
+icon_path = "res://assets/textures/iconos/cuero_piernas_2.png"
+tags = Array[StringName]([&"cuero"])
+id = &"cuero_piernas_2"
+display_name = "Calzas de sombra"
+description = "Cuero liviano: deja moverse."

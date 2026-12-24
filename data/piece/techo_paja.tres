@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BuildPieceDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/build_piece_definition.gd" id="1_g0w1o"]
+
+[resource]
+script = ExtResource("1_g0w1o")
+category = &"estructura"
+scene_path = "res://assets/models/env/aldea/pieza_techo_paja.glb"
+size = Vector3i(2, 1, 2)
+cost = Dictionary[StringName, int]({
+&"hierba": 4,
+&"madera": 3
+})
+id = &"techo_paja"
+display_name = "Techo de paja"

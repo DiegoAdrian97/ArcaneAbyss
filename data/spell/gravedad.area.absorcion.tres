@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_o0lna"]
+
+[resource]
+script = ExtResource("1_o0lna")
+id = &"gravedad.area.absorcion"
+display_name = "Pozo de los deseos"
+description = "Lo que cae adentro te devuelve salud."

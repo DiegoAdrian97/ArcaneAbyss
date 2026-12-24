@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_4hp8p"]
+
+[resource]
+script = ExtResource("1_4hp8p")
+pieces = Array[StringName]([&"baston_vacio", &"ojo_pozo", &"yunque_cielo"])
+bonuses = {
+2: {
+"dano_gravedad_pct": 20.0
+},
+3: {
+"radio_area_pct": 25.0
+}
+}
+flag_bonuses = {
+3: "leg_explosion_mayor"
+}
+id = &"reliquias_pozo"
+display_name = "Restos del pozo"
+description = "Algo tiraron. Algo devolvió."

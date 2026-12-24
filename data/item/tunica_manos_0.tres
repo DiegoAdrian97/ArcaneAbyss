@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_dkv65"]
+
+[resource]
+script = ExtResource("1_dkv65")
+slot = &"manos"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 0.7000000000000001,
+&"mana_max": 2.4000000000000004,
+&"poder_magico": 0.6000000000000001
+})
+icon_path = "res://assets/textures/iconos/tunica_manos_0.png"
+tags = Array[StringName]([&"tunica"])
+id = &"tunica_manos_0"
+display_name = "Mitones de novicio"
+description = "Paño rúnico: guarda más magia que golpes."

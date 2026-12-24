@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_tdr5v"]
+
+[resource]
+script = ExtResource("1_tdr5v")
+profession = &"alquimia"
+level_req = 8
+cost = Dictionary[StringName, int]({
+&"esencia": 8,
+&"fragmento_runa": 1,
+&"hierba": 12
+})
+output_item = &"elixir_titan"
+xp = 100
+station = &"mesa_alquimia"
+id = &"elixir_titan"
+display_name = "Elixir del coloso"

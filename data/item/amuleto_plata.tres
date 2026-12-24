@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_v6rl6"]
+
+[resource]
+script = ExtResource("1_v6rl6")
+slot = &"amuleto"
+category = &"joya"
+base_stats = Dictionary[StringName, float]({
+&"mana_max": 10.0
+})
+level_req = 25
+max_durability = 0
+icon_path = "res://assets/textures/iconos/amuleto_plata.png"
+id = &"amuleto_plata"
+display_name = "Medallón de plata"
+description = "El retrato está borrado."

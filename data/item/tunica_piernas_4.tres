@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_pkjgi"]
+
+[resource]
+script = ExtResource("1_pkjgi")
+slot = &"piernas"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 1.8,
+&"mana_max": 5.9,
+&"poder_magico": 1.6
+})
+level_req = 65
+icon_path = "res://assets/textures/iconos/tunica_piernas_4.png"
+tags = Array[StringName]([&"tunica"])
+id = &"tunica_piernas_4"
+display_name = "Calzones del hechizo inconcluso"
+description = "Paño rúnico: guarda más magia que golpes."

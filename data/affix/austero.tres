@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AffixDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/affix_definition.gd" id="1_skthy"]
+
+[resource]
+script = ExtResource("1_skthy")
+stat = &"reduccion_costo"
+min_value = 2.0
+max_value = 4.0
+per_level = 0.004
+slots = Array[StringName]([&"cabeza", &"torso", &"piernas", &"amuleto", &"anillo", &"arma_secundaria"])
+weight = 0.7
+min_level = 12
+id = &"austero"
+display_name = "del asceta"

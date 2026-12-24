@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_wrx4b"]
+
+[resource]
+script = ExtResource("1_wrx4b")
+id = &"electricidad.rayo.encadenamiento"
+display_name = "Descarga en cadena"
+description = "La corriente busca al siguiente, y al siguiente."

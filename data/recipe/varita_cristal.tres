@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_exhje"]
+
+[resource]
+script = ExtResource("1_exhje")
+profession = &"encantamiento"
+level_req = 4
+cost = Dictionary[StringName, int]({
+&"esencia": 10,
+&"mineral": 4
+})
+input_item = &"varita_roble"
+output_item = &"varita_cristal"
+output_rarity = &"magico"
+xp = 70
+station = &"mesa_encantamiento"
+id = &"varita_cristal"
+display_name = "Varita de cristal"

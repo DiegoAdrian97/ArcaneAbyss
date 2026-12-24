@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AffixDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/affix_definition.gd" id="1_h7qx6"]
+
+[resource]
+script = ExtResource("1_h7qx6")
+stat = &"espinas"
+min_value = 3.0
+max_value = 7.0
+per_level = 0.07
+slots = Array[StringName]([&"cabeza", &"torso", &"manos", &"piernas", &"botas", &"arma_secundaria"])
+weight = 0.4
+min_level = 10
+id = &"erizo"
+display_name = "del erizo"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_b0hku"]
+
+[resource]
+script = ExtResource("1_b0hku")
+school = &"arcana"
+tier = 2
+max_rank = 3
+requires = Array[StringName]([&"arcana_gramatica"])
+stats_per_rank = Dictionary[StringName, float]({
+&"reduccion_costo": 5.0
+})
+icon_path = "res://assets/textures/iconos/talento_arcana_ahorro.png"
+id = &"arcana_ahorro"
+display_name = "Economía del verbo"
+description = "−5 % de costo por rango."

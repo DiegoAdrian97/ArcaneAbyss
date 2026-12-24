@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_75yc6"]
+
+[resource]
+script = ExtResource("1_75yc6")
+id = &"gravedad.rayo.explosion"
+display_name = "Martillo sin mango"
+description = "El rayo termina en un golpe de gravedad."

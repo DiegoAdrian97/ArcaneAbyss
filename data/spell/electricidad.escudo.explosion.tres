@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_wh0g6"]
+
+[resource]
+script = ExtResource("1_wh0g6")
+id = &"electricidad.escudo.explosion"
+display_name = "Fusible"
+description = "Al romperse, suelta toda la carga de golpe."

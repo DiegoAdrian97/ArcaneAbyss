@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_usv6r"]
+
+[resource]
+script = ExtResource("1_usv6r")
+category = &"material"
+max_durability = 0
+value = 6
+max_stack = 50
+droppable = false
+icon_path = "res://assets/textures/iconos/piel_acechador.png"
+id = &"piel_acechador"
+display_name = "Piel de acechador"
+description = "Todavía huele a bosque."

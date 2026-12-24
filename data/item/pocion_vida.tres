@@ -9,8 +9,10 @@ max_durability = 0
 value = 15
 max_stack = 10
 droppable = false
+icon_path = "res://assets/textures/iconos/pocion_vida.png"
 use_effects = {
 "vida": 50.0
 }
 id = &"pocion_vida"
 display_name = "Poción de vida"
+description = "Sabe a óxido. Funciona."

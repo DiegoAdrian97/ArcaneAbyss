@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_o8wvb"]
+
+[resource]
+script = ExtResource("1_o8wvb")
+item_base = &"tunica_cabeza_4"
+flags = Array[StringName]([&"leg_mit_sobrecarga"])
+mythic = true
+restriction = &"sin_amuleto"
+min_level = 45
+id = &"corona_inconclusa"
+display_name = "Corona inconclusa"
+description = "Tus hechizos pegan mucho más, pero cada uno te cuesta vida. «La sílaba que faltaba era él.» Sin amuleto."

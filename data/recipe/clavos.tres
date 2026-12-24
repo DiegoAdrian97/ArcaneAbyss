@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_pjldn"]
+
+[resource]
+script = ExtResource("1_pjldn")
+profession = &"construccion"
+level_req = 2
+cost = Dictionary[StringName, int]({
+&"mineral": 4
+})
+output_item = &"clavos"
+output_count = 2
+station = &"banco_carpintero"
+id = &"clavos"
+display_name = "Clavos de hierro"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_lgaq8"]
+
+[resource]
+script = ExtResource("1_lgaq8")
+profession = &"encantamiento"
+cost = Dictionary[StringName, int]({
+&"esencia": 2,
+&"hierba": 4
+})
+output_item = &"tunica_torso_0"
+xp = 25
+station = &"mesa_encantamiento"
+id = &"tunica_novicio"
+display_name = "Túnica de novicio"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_xcib8"]
+
+[resource]
+script = ExtResource("1_xcib8")
+profession = &"encantamiento"
+level_req = 7
+cost = Dictionary[StringName, int]({
+&"esencia": 30,
+&"fragmento_runa": 4
+})
+input_item = &"tunica_torso_2"
+output_item = &"tunica_torso_3"
+output_rarity = &"raro"
+xp = 160
+station = &"mesa_encantamiento"
+id = &"tunica_arconte"
+display_name = "Túnica de arconte"

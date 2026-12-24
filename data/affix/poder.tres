@@ -6,7 +6,9 @@
 script = ExtResource("1_jwetb")
 stat = &"poder_magico"
 min_value = 2.0
-max_value = 5.0
-per_level = 0.05
+max_value = 4.0
+per_level = 0.07
+slots = Array[StringName]([&"arma_principal", &"arma_secundaria", &"amuleto", &"anillo", &"manos"])
+weight = 1.3
 id = &"poder"
 display_name = "del sabio"

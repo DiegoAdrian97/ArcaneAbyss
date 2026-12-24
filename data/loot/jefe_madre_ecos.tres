@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_didsp"]
+
+[resource]
+script = ExtResource("1_didsp")
+drop_chance = 1.0
+gold_min = 8
+gold_max = 12
+materials = Array[Dictionary]([{
+"chance": 1.0,
+"id": "hierba",
+"max": 10,
+"min": 6
+}, {
+"chance": 0.6,
+"id": "fragmento_oscuridad",
+"max": 2,
+"min": 1
+}])
+id = &"jefe_madre_ecos"
+display_name = "Jefe Madre Ecos"

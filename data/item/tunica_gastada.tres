@@ -7,7 +7,9 @@ script = ExtResource("1_3fulu")
 slot = &"torso"
 category = &"armadura"
 base_stats = Dictionary[StringName, float]({
-&"armadura": 7.0
+&"armadura": 2.0
 })
+icon_path = "res://assets/textures/iconos/tunica_gastada.png"
 id = &"tunica_gastada"
 display_name = "Túnica gastada"
+description = "La remendó Ysra. Dos veces."

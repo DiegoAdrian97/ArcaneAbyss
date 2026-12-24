@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_x6uwg"]
+
+[resource]
+script = ExtResource("1_x6uwg")
+id = &"gravedad.escudo.encadenamiento"
+display_name = "Campo de guarda"
+description = "Envuelve a los tuyos y aplasta al que los toca."

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_hahdr"]
+
+[resource]
+script = ExtResource("1_hahdr")
+item_base = &"varita_roble"
+flags = Array[StringName]([&"pira_contagiosa"])
+stats = Dictionary[StringName, float]({
+&"dano_fuego_pct": 10.0
+})
+min_level = 12
+id = &"pira_contagiosa"
+display_name = "Varita del inquisidor"
+description = "Los quemados estallan al morir. «Una hoguera nunca le alcanzaba.»"

@@ -10,5 +10,7 @@ base_stats = Dictionary[StringName, float]({
 &"mana_max": 5.0
 })
 max_durability = 0
+icon_path = "res://assets/textures/iconos/anillo_cobre.png"
 id = &"anillo_cobre"
 display_name = "Anillo de cobre"
+description = "Deja el dedo verde."

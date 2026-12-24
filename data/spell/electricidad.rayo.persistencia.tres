@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_marvb"]
+
+[resource]
+script = ExtResource("1_marvb")
+id = &"electricidad.rayo.persistencia"
+display_name = "Arco sostenido"
+description = "Corriente canalizada que marca al que atrapa."

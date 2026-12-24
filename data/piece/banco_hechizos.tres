@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildPieceDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/build_piece_definition.gd" id="1_q1e4m"]
+
+[resource]
+script = ExtResource("1_q1e4m")
+category = &"mueble"
+scene_path = "res://assets/models/env/aldea/banco_hechizos.glb"
+size = Vector3i(2, 1, 1)
+cost = Dictionary[StringName, int]({
+&"esencia": 5,
+&"madera": 10,
+&"mineral": 4
+})
+level_req = 3
+id = &"banco_hechizos"
+display_name = "Banco de hechizos"

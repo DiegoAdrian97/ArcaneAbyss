@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AffixDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/affix_definition.gd" id="1_1qr73"]
+
+[resource]
+script = ExtResource("1_1qr73")
+stat = &"mana_regen"
+min_value = 0.4
+max_value = 0.8
+per_level = 0.006
+slots = Array[StringName]([&"amuleto", &"anillo"])
+weight = 0.6
+min_level = 4
+id = &"manantial_vivo"
+display_name = "de la fuente"

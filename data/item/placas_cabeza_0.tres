@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_1kdd2"]
+
+[resource]
+script = ExtResource("1_1kdd2")
+slot = &"cabeza"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 2.2,
+&"vida_max": 2.0
+})
+icon_path = "res://assets/textures/iconos/placas_cabeza_0.png"
+tags = Array[StringName]([&"placas"])
+id = &"placas_cabeza_0"
+display_name = "Yelmo de recluta"
+description = "Hierro que aguanta lo que vos no."

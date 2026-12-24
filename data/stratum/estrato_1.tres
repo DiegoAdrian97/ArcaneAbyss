@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="StratumDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/stratum_definition.gd" id="1_d5nwd"]
+
+[resource]
+script = ExtResource("1_d5nwd")
+biome = &"galerias_hueso"
+enemies = Array[Dictionary]([{
+"id": "esbirro_oseo",
+"weight": 4.0
+}, {
+"id": "guardian",
+"weight": 2.0
+}, {
+"id": "espectro",
+"weight": 2.0
+}, {
+"id": "hechicero",
+"weight": 1.0
+}])
+boss = &"custodio"
+alt_bosses = Array[StringName]([&"madre_ecos"])
+loot_table = &"estrato_1"
+resources = Array[StringName]([&"mineral", &"esencia"])
+ambience = Array[StringName]([&"abismo", &"caverna"])
+fog_color = Color(0.23137255, 0.20784314, 0.17254902, 1)
+accent_color = Color(0.8509804, 0.77254903, 0.5411765, 1)
+id = &"estrato_1"
+display_name = "Galerías de Hueso"
+description = "Alguien ordenó los huesos. Con esmero."

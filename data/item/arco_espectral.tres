@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_joo03"]
+
+[resource]
+script = ExtResource("1_joo03")
+slot = &"arma_principal"
+category = &"arco"
+two_handed = true
+base_stats = Dictionary[StringName, float]({
+&"dano_arma": 14.0,
+&"poder_magico": 5.0
+})
+level_req = 65
+model_path = "res://assets/models/armas/arco_espectral.glb"
+icon_path = "res://assets/textures/iconos/arco_espectral.png"
+id = &"arco_espectral"
+display_name = "Arco espectral"
+description = "La cuerda no se ve."
+metadata/arma = {
+"alcance": 50.0,
+"elemento": "oscuridad",
+"equilibrio": 22.0,
+"velocidad": 0.95
+}

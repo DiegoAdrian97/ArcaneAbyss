@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_35cix"]
+
+[resource]
+script = ExtResource("1_35cix")
+entries = Array[Dictionary]([{
+"item": "anillo_plata",
+"weight": 1.0
+}, {
+"item": "anillo_hierro_frio",
+"weight": 1.0
+}, {
+"item": "anillo_obsidiana",
+"weight": 1.0
+}, {
+"item": "amuleto_plata",
+"weight": 1.0
+}, {
+"item": "amuleto_prisma",
+"weight": 1.0
+}, {
+"item": "orbe",
+"weight": 1.0
+}, {
+"item": "grimorio",
+"weight": 1.0
+}])
+drop_chance = 1.0
+gold_min = 30
+gold_max = 60
+materials = Array[Dictionary]([{
+"chance": 0.5,
+"id": "fragmento_runa",
+"max": 2,
+"min": 1
+}])
+id = &"cofre_oculto"
+display_name = "Cofre Oculto"

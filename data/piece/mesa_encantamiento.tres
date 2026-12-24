@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildPieceDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/build_piece_definition.gd" id="1_e0x32"]
+
+[resource]
+script = ExtResource("1_e0x32")
+category = &"mueble"
+scene_path = "res://assets/models/env/aldea/mesa_encantamiento.glb"
+size = Vector3i(2, 1, 1)
+cost = Dictionary[StringName, int]({
+&"esencia": 6,
+&"madera": 8,
+&"mineral": 8
+})
+level_req = 4
+id = &"mesa_encantamiento"
+display_name = "Mesa de encantamiento"

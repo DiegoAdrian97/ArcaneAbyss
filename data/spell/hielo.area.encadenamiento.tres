@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_7tppr"]
+
+[resource]
+script = ExtResource("1_7tppr")
+cost = 30.0
+cooldown = 8.0
+duration = 4.0
+jumps = 3
+jump_falloff = 0.25
+id = &"hielo.area.encadenamiento"
+display_name = "Hielo encadenado"
+description = "Zona de escarcha que ralentiza y lanza pulsos a los cercanos."

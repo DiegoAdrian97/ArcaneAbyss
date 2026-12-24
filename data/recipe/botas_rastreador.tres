@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_j3xrb"]
+
+[resource]
+script = ExtResource("1_j3xrb")
+profession = &"herreria"
+cost = Dictionary[StringName, int]({
+&"hierba": 3,
+&"mineral": 1
+})
+output_item = &"cuero_botas_0"
+xp = 15
+station = &"yunque"
+id = &"botas_rastreador"
+display_name = "Botas de rastreador"

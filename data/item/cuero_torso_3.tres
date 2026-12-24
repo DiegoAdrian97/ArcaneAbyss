@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_qvqc7"]
+
+[resource]
+script = ExtResource("1_qvqc7")
+slot = &"torso"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 3.9000000000000004,
+&"resistencia_max": 7.800000000000001
+})
+level_req = 45
+icon_path = "res://assets/textures/iconos/cuero_torso_3.png"
+tags = Array[StringName]([&"cuero"])
+id = &"cuero_torso_3"
+display_name = "Jubón de acechador"
+description = "Cuero liviano: deja moverse."

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_b6ymp"]
+
+[resource]
+script = ExtResource("1_b6ymp")
+item_base = &"escudo_custodio"
+flags = Array[StringName]([&"leg_reflejo_escudo", &"leg_parada_llama"])
+min_level = 8
+sources = Array[StringName]([&"custodio"])
+id = &"rodela_custodio"
+display_name = "Guardia del Custodio"
+description = "Devolvés proyectiles con el escudo, y la parada perfecta suelta una llamarada. «Sigue custodiando nada.»"

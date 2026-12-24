@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_j5cf7"]
+
+[resource]
+script = ExtResource("1_j5cf7")
+school = &"arcana"
+tier = 8
+requires = Array[StringName]([&"arcana_dividir"])
+stats_per_rank = Dictionary[StringName, float]({
+&"dano_arcano_pct": 15.0
+})
+flags = Array[StringName]([&"leg_proyectil_gratis"])
+icon_path = "res://assets/textures/iconos/talento_arcana_palabra_final.png"
+id = &"arcana_palabra_final"
+display_name = "Palabra final"
+description = "Capstone: cada cuarto proyectil es gratis."

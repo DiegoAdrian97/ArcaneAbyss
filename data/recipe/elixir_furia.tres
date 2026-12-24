@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_wv3tn"]
+
+[resource]
+script = ExtResource("1_wv3tn")
+profession = &"alquimia"
+level_req = 6
+cost = Dictionary[StringName, int]({
+&"esencia": 5,
+&"hierba": 8
+})
+output_item = &"elixir_furia"
+xp = 70
+station = &"mesa_alquimia"
+id = &"elixir_furia"
+display_name = "Elixir de furia"

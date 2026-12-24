@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_huygn"]
+
+[resource]
+script = ExtResource("1_huygn")
+school = &"piromancia"
+max_rank = 3
+stats_per_rank = Dictionary[StringName, float]({
+&"reduccion_costo": 4.0
+})
+icon_path = "res://assets/textures/iconos/talento_piromancia_pulso_caliente.png"
+id = &"piromancia_pulso_caliente"
+display_name = "Pulso caliente"
+description = "−4 % de costo de maná por rango."

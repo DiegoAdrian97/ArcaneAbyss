@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_a8dvb"]
+
+[resource]
+script = ExtResource("1_a8dvb")
+profession = &"herreria"
+level_req = 2
+cost = Dictionary[StringName, int]({
+&"mineral": 8
+})
+output_item = &"placas_cabeza_0"
+xp = 30
+station = &"yunque"
+id = &"yelmo_recluta"
+display_name = "Yelmo de recluta"

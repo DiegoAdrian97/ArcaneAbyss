@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AffixDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/affix_definition.gd" id="1_4t0mq"]
+
+[resource]
+script = ExtResource("1_4t0mq")
+stat = &"xp_pct"
+min_value = 2.0
+max_value = 5.0
+slots = Array[StringName]([&"amuleto", &"anillo"])
+weight = 0.3
+id = &"erudito"
+display_name = "del erudito"

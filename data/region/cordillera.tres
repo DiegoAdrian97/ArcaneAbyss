@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="RegionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/region_definition.gd" id="1_efsli"]
+
+[resource]
+script = ExtResource("1_efsli")
+scene_path = "res://scenes/regions/cordillera.tscn"
+level_min = 20
+level_max = 32
+music = &"cordillera"
+ambience_day = Array[StringName]([&"montana"])
+ambience_night = Array[StringName]([&"montana"])
+enemies = Array[Dictionary]([{
+"id": "acechador_hielo",
+"weight": 3.0
+}, {
+"id": "guardian_hielo",
+"weight": 3.0
+}, {
+"id": "espectro_hielo",
+"weight": 2.0
+}, {
+"id": "hechicero_hielo",
+"weight": 2.0
+}])
+weather = {
+"despejado": 3,
+"nieve": 4,
+"ventisca": 2
+}
+id = &"cordillera"
+display_name = "Cordillera de Cristal"
+description = "Nieve, cristal y un cielo que se mueve."

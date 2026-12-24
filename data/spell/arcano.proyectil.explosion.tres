@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_au5ni"]
+
+[resource]
+script = ExtResource("1_au5ni")
+id = &"arcano.proyectil.explosion"
+display_name = "Glifo estallante"
+description = "Se abre en un círculo de símbolos que revienta."

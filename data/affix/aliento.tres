@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AffixDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/affix_definition.gd" id="1_2yka0"]
+
+[resource]
+script = ExtResource("1_2yka0")
+stat = &"resistencia_max"
+min_value = 6.0
+max_value = 12.0
+per_level = 0.04
+slots = Array[StringName]([&"cabeza", &"torso", &"manos", &"piernas", &"botas", &"arma_secundaria"])
+weight = 0.8
+id = &"aliento"
+display_name = "del aliento"

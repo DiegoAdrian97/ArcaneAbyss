@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_616pa"]
+
+[resource]
+script = ExtResource("1_616pa")
+school = &"electromancia"
+tier = 6
+exclusive_group = &"rayo_filo"
+flags = Array[StringName]([&"leg_mana_critico"])
+icon_path = "res://assets/textures/iconos/talento_electromancia_retorno.png"
+id = &"electromancia_retorno"
+display_name = "Retorno estático"
+description = "Los críticos devuelven maná. Excluye Tercer relámpago."

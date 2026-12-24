@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_mwnl4"]
+
+[resource]
+script = ExtResource("1_mwnl4")
+id = &"oscuridad.escudo.absorcion"
+display_name = "Diezmo"
+description = "Cada golpe contra la barrera te paga en maná."

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_mj5o1"]
+
+[resource]
+script = ExtResource("1_mj5o1")
+id = &"gravedad.escudo.absorcion"
+display_name = "Horizonte"
+description = "Lo que golpea la barrera cae y sale como maná."

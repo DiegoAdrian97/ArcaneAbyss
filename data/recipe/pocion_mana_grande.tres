@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_o2apn"]
+
+[resource]
+script = ExtResource("1_o2apn")
+profession = &"alquimia"
+level_req = 3
+cost = Dictionary[StringName, int]({
+&"esencia": 1,
+&"hierba": 6
+})
+output_item = &"pocion_mana_grande"
+xp = 30
+station = &"mesa_alquimia"
+id = &"pocion_mana_grande"
+display_name = "Poción de maná mayor"

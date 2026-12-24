@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_ghq2q"]
+
+[resource]
+script = ExtResource("1_ghq2q")
+id = &"electricidad.area.encadenamiento"
+display_name = "Nido de víboras azules"
+description = "La zona lanza pulsos que saltan entre enemigos."

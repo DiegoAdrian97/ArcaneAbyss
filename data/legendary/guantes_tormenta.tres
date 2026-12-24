@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_hspda"]
+
+[resource]
+script = ExtResource("1_hspda")
+item_base = &"tunica_manos_2"
+flags = Array[StringName]([&"leg_rayo_extra"])
+stats = Dictionary[StringName, float]({
+&"dano_electricidad_pct": 10.0
+})
+min_level = 8
+id = &"guantes_tormenta"
+display_name = "Guantes de la Tormenta"
+description = "Cada tercer rayo encadena un objetivo más. «El tercero nunca avisa.»"

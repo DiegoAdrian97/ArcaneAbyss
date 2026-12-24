@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_7xstg"]
+
+[resource]
+script = ExtResource("1_7xstg")
+school = &"gravitomancia"
+max_rank = 3
+stats_per_rank = Dictionary[StringName, float]({
+&"armadura": 4.0,
+&"res_control": 8.0
+})
+icon_path = "res://assets/textures/iconos/talento_gravitomancia_anclado.png"
+id = &"gravitomancia_anclado"
+display_name = "Anclado"
+description = "+8 % de resistencia al control y +4 de armadura."

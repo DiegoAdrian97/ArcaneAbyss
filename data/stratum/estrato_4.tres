@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="StratumDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/stratum_definition.gd" id="1_7bk3a"]
+
+[resource]
+script = ExtResource("1_7bk3a")
+index = 4
+biome = &"ciudad_invertida"
+base_level = 50
+enemies = Array[Dictionary]([{
+"id": "espectro_hielo",
+"weight": 3.0
+}, {
+"id": "guardian_hielo",
+"weight": 2.0
+}, {
+"id": "adepto_circulo",
+"weight": 3.0
+}, {
+"id": "acechador_hielo",
+"weight": 2.0
+}])
+boss = &"gran_inquisidor"
+alt_bosses = Array[StringName]([&"madre_ecos", &"coloso_prismatico"])
+loot_table = &"estrato_4"
+resources = Array[StringName]([&"esencia", &"fragmento_hielo", &"fragmento_gravedad"])
+ambience = Array[StringName]([&"abismo", &"caverna"])
+main_path = 8
+branches = 4
+fog_color = Color(0.101960786, 0.14117648, 0.2509804, 1)
+accent_color = Color(0.30980393, 0.8901961, 1, 1)
+id = &"estrato_4"
+display_name = "Ciudad Invertida"
+description = "Las agujas cuelgan. Nadie preguntó de dónde."

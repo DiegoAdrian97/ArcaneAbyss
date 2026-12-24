@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_scrlt"]
+
+[resource]
+script = ExtResource("1_scrlt")
+slot = &"cabeza"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 2.6,
+&"vida_max": 2.4000000000000004
+})
+level_req = 25
+icon_path = "res://assets/textures/iconos/placas_cabeza_2.png"
+tags = Array[StringName]([&"placas"])
+id = &"placas_cabeza_2"
+display_name = "Yelmo del Sello"
+description = "Hierro que aguanta lo que vos no."

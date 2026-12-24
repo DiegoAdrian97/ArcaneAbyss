@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_hn0a7"]
+
+[resource]
+script = ExtResource("1_hn0a7")
+id = &"arcano.escudo.ninguno"
+display_name = "Égida rúnica"
+description = "Una barrera de letras que detiene golpes."

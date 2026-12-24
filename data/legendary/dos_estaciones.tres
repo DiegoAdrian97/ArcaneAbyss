@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_1m6mh"]
+
+[resource]
+script = ExtResource("1_1m6mh")
+item_base = &"anillo_obsidiana"
+flags = Array[StringName]([&"leg_fuego_hielo"])
+min_level = 25
+id = &"dos_estaciones"
+display_name = "Alianza de dos estaciones"
+description = "Alternar fuego y hielo pega mucho más. «Se casaron igual.»"

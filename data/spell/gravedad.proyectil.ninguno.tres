@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_vaksj"]
+
+[resource]
+script = ExtResource("1_vaksj")
+id = &"gravedad.proyectil.ninguno"
+display_name = "Plomada"
+description = "Un peso invisible que empuja y frena."

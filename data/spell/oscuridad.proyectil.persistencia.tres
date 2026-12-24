@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_fqs8p"]
+
+[resource]
+script = ExtResource("1_fqs8p")
+id = &"oscuridad.proyectil.persistencia"
+display_name = "Rastro de luto"
+description = "Deja una mancha de sombra que sigue royendo."

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_xjkb0"]
+
+[resource]
+script = ExtResource("1_xjkb0")
+slot = &"arma_principal"
+category = &"baston"
+two_handed = true
+base_stats = Dictionary[StringName, float]({
+&"dano_arma": 10.0,
+&"poder_magico": 10.0
+})
+level_req = 45
+model_path = "res://assets/models/armas/baston_ceniza.glb"
+icon_path = "res://assets/textures/iconos/baston_ceniza.png"
+id = &"baston_ceniza"
+display_name = "Bastón de ceniza"
+description = "Tallado de un árbol que ardió dos veces."
+metadata/arma = {
+"alcance": 30.0,
+"elemento": "fuego",
+"equilibrio": 14.0,
+"velocidad": 0.8
+}

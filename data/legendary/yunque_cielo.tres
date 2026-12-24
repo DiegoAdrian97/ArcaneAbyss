@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_7arh6"]
+
+[resource]
+script = ExtResource("1_7arh6")
+item_base = &"placas_torso_3"
+flags = Array[StringName]([&"leg_explosion_mayor"])
+min_level = 24
+id = &"yunque_cielo"
+display_name = "Yunque caído"
+description = "Tus explosiones son mucho más grandes. «El herrero miró para arriba demasiado tarde.»"

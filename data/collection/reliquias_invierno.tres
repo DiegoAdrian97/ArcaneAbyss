@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_nddbo"]
+
+[resource]
+script = ExtResource("1_nddbo")
+pieces = Array[StringName]([&"anillo_invierno", &"huellas_escarcha", &"campana_doble"])
+bonuses = {
+2: {
+"dano_hielo_pct": 20.0
+},
+3: {
+"dano_congelados_pct": 30.0
+}
+}
+flag_bonuses = {
+3: "onda_invierno"
+}
+id = &"reliquias_invierno"
+display_name = "Reliquias del invierno largo"
+description = "Lo que quedó de una casa que no volvió a calentarse."

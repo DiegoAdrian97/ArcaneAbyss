@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_gwuc4"]
+
+[resource]
+script = ExtResource("1_gwuc4")
+id = &"arcano.proyectil.encadenamiento"
+display_name = "Silogismo"
+description = "Una conclusión que salta de un enemigo a otro."

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_0whhx"]
+
+[resource]
+script = ExtResource("1_0whhx")
+drop_chance = 0.14
+gold_min = 4
+gold_max = 9
+materials = Array[Dictionary]([{
+"chance": 0.35,
+"id": "mineral",
+"max": 4,
+"min": 2
+}, {
+"chance": 0.02,
+"id": "fragmento_fuego",
+"max": 1,
+"min": 1
+}])
+id = &"estrato_3"
+display_name = "Estrato 3"

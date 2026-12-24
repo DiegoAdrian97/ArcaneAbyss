@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_pspio"]
+
+[resource]
+script = ExtResource("1_pspio")
+entries = Array[Dictionary]([{
+"item": "sello_quebrado",
+"weight": 2.0
+}, {
+"item": "espada_hierro",
+"weight": 1.0
+}, {
+"item": "espada_runica",
+"weight": 1.0
+}, {
+"item": "arco_caza",
+"weight": 1.0
+}, {
+"item": "arco_tejo",
+"weight": 1.0
+}, {
+"item": "cuero_torso_1",
+"weight": 1.0
+}, {
+"item": "cuero_torso_3",
+"weight": 1.0
+}, {
+"item": "placas_piernas_2",
+"weight": 1.0
+}, {
+"item": "pocion_vida",
+"weight": 2.0
+}, {
+"item": "pocion_vida_grande",
+"weight": 1.0
+}])
+drop_chance = 0.18
+gold_min = 5
+gold_max = 12
+id = &"arq_humano"
+display_name = "Arq Humano"

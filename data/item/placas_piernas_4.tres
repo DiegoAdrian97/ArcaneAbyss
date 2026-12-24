@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_7ex5k"]
+
+[resource]
+script = ExtResource("1_7ex5k")
+slot = &"piernas"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 4.3,
+&"vida_max": 3.9000000000000004
+})
+level_req = 65
+icon_path = "res://assets/textures/iconos/placas_piernas_4.png"
+tags = Array[StringName]([&"placas"])
+id = &"placas_piernas_4"
+display_name = "Grebas del último rey"
+description = "Hierro que aguanta lo que vos no."

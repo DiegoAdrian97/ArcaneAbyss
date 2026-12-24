@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_p5mvr"]
+
+[resource]
+script = ExtResource("1_p5mvr")
+school = &"arcana"
+tier = 3
+max_rank = 3
+exclusive_group = &"arcano_estilo"
+stats_per_rank = Dictionary[StringName, float]({
+&"armadura": 8.0,
+&"vida_max": 20.0
+})
+icon_path = "res://assets/textures/iconos/talento_arcana_guardian_sello.png"
+id = &"arcana_guardian_sello"
+display_name = "Guardián del sello"
+description = "+8 armadura y +20 vida por rango. Excluye Erudito."

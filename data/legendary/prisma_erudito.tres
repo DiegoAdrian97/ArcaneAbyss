@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_ftmb7"]
+
+[resource]
+script = ExtResource("1_ftmb7")
+item_base = &"orbe"
+flags = Array[StringName]([&"leg_rotacion"])
+min_level = 22
+id = &"prisma_erudito"
+display_name = "Prisma del erudito"
+description = "Cada elemento distinto seguido suma daño; repetir reinicia. «Se aburría de repetirse.»"

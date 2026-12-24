@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AffixDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/affix_definition.gd" id="1_y8wch"]
+
+[resource]
+script = ExtResource("1_y8wch")
+stat = &"armadura"
+min_value = 3.0
+max_value = 5.0
+per_level = 0.05
+slots = Array[StringName]([&"cabeza", &"torso", &"manos", &"piernas", &"botas", &"arma_secundaria"])
+weight = 0.5
+min_level = 35
+id = &"baluarte"
+display_name = "del baluarte"

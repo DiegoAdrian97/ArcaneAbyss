@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_1qav7"]
+
+[resource]
+script = ExtResource("1_1qav7")
+id = &"arcano.rayo.explosion"
+display_name = "Punto final"
+description = "El rayo termina en una detonación arcana."

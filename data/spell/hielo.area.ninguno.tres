@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_gimd3"]
+
+[resource]
+script = ExtResource("1_gimd3")
+id = &"hielo.area.ninguno"
+display_name = "Escarchal"
+description = "Un parche de hielo que muerde los tobillos."

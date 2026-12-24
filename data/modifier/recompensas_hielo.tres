@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ExpeditionModifierDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/expedition_modifier_definition.gd" id="1_wppi2"]
+
+[resource]
+script = ExtResource("1_wppi2")
+enemy_stats = Dictionary[StringName, float]({
+&"resist_hielo": 30.0
+})
+reward_mult = 1.15
+reward_element = &"hielo"
+id = &"recompensas_hielo"
+display_name = "Veta de escarcha"
+description = "Los enemigos resisten 30 % del hielo. Caen más fragmentos de hielo y +15 % de recompensas."

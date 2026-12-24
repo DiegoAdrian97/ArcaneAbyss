@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_glnod"]
+
+[resource]
+script = ExtResource("1_glnod")
+profession = &"alquimia"
+level_req = 5
+cost = Dictionary[StringName, int]({
+&"esencia": 3,
+&"hierba": 10
+})
+output_item = &"elixir_regeneracion"
+xp = 60
+station = &"mesa_alquimia"
+unlock_flag = &"receta_alambique"
+id = &"elixir_regeneracion"
+display_name = "Elixir de regeneración"

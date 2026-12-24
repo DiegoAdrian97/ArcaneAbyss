@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_6pgkg"]
+
+[resource]
+script = ExtResource("1_6pgkg")
+slot = &"amuleto"
+category = &"joya"
+base_stats = Dictionary[StringName, float]({
+&"vida_max": 9.0
+})
+max_durability = 0
+icon_path = "res://assets/textures/iconos/amuleto_hueso.png"
+id = &"amuleto_hueso"
+display_name = "Amuleto de hueso"
+description = "Una vértebra con un hilo."

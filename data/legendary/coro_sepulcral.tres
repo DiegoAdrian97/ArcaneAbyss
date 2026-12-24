@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_vahq7"]
+
+[resource]
+script = ExtResource("1_vahq7")
+item_base = &"grimorio"
+flags = Array[StringName]([&"leg_mit_legion"])
+mythic = true
+restriction = &"sin_amuleto"
+min_level = 40
+id = &"coro_sepulcral"
+display_name = "Coro sepulcral"
+description = "Tres ánimas más y más fuertes; tus hechizos directos pegan menos. «Cantan sin vos.» Sin amuleto."

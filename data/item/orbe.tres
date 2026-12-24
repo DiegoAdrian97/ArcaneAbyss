@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_oh73a"]
+
+[resource]
+script = ExtResource("1_oh73a")
+slot = &"arma_secundaria"
+category = &"grimorio"
+base_stats = Dictionary[StringName, float]({
+&"poder_magico": 6.0
+})
+level_req = 25
+model_path = "res://assets/models/armas/orbe.glb"
+icon_path = "res://assets/textures/iconos/orbe.png"
+id = &"orbe"
+display_name = "Orbe turbio"
+description = "Algo se mueve adentro, despacio."
+metadata/arma = {
+"alcance": 0.0,
+"elemento": "gravedad",
+"equilibrio": 0.0,
+"velocidad": 1.0
+}

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_2jwww"]
+
+[resource]
+script = ExtResource("1_2jwww")
+drop_chance = 1.0
+gold_min = 14
+gold_max = 22
+materials = Array[Dictionary]([{
+"chance": 1.0,
+"id": "fragmento_runa",
+"max": 5,
+"min": 3
+}, {
+"chance": 1.0,
+"id": "fragmento_arcano",
+"max": 3,
+"min": 2
+}])
+id = &"jefe_arcanista"
+display_name = "Jefe Arcanista"

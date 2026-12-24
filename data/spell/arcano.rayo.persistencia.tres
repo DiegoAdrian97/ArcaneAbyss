@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_hjyt8"]
+
+[resource]
+script = ExtResource("1_hjyt8")
+id = &"arcano.rayo.persistencia"
+display_name = "Letanía del Arcanista"
+description = "Haz canalizado que deja su marca."

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_1hr8m"]
+
+[resource]
+script = ExtResource("1_1hr8m")
+id = &"electricidad.proyectil.persistencia"
+display_name = "Nube rezagada"
+description = "Deja un rastro cargado que sigue descargando."

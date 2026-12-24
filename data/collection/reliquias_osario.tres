@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_5s2pc"]
+
+[resource]
+script = ExtResource("1_5s2pc")
+pieces = Array[StringName]([&"osario_andante", &"calavera_confesora", &"cosecha_sombria"])
+bonuses = {
+2: {
+"poder_invocacion_pct": 25.0
+},
+3: {
+"dano_malditos_pct": 30.0
+}
+}
+flag_bonuses = {
+3: "leg_cadena_malditos"
+}
+id = &"reliquias_osario"
+display_name = "Herencia del sepulturero"
+description = "Se hereda el oficio, no las ganas."

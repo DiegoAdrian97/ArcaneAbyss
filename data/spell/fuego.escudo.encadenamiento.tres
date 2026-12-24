@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_83fs1"]
+
+[resource]
+script = ExtResource("1_83fs1")
+id = &"fuego.escudo.encadenamiento"
+display_name = "Vigilia ardiente"
+description = "Cubre también a tus aliados y quema a quien los golpea."

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="RegionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/region_definition.gd" id="1_5s7jm"]
+
+[resource]
+script = ExtResource("1_5s7jm")
+scene_path = "res://scenes/regions/valle.tscn"
+music = &"valle"
+ambience_day = Array[StringName]([&"bosque_dia", &"aldea"])
+ambience_night = Array[StringName]([&"bosque_noche"])
+enemies = Array[Dictionary]([{
+"id": "acechador",
+"weight": 5.0
+}, {
+"id": "esbirro_oseo",
+"weight": 3.0
+}, {
+"id": "guardian",
+"weight": 1.0
+}, {
+"id": "hechicero",
+"weight": 1.0
+}])
+weather = {
+"ceniza": 3,
+"despejado": 4,
+"lluvia": 2,
+"niebla": 2,
+"tormenta": 1
+}
+id = &"valle"
+display_name = "Valle de Ceniza"
+description = "Bosque húmedo donde la ceniza cae sin apuro."

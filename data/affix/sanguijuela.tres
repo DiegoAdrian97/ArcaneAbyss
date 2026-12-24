@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AffixDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/affix_definition.gd" id="1_1bifs"]
+
+[resource]
+script = ExtResource("1_1bifs")
+stat = &"robo_vida"
+max_value = 2.0
+per_level = 0.006
+slots = Array[StringName]([&"arma_principal", &"arma_secundaria", &"amuleto", &"anillo", &"manos"])
+weight = 0.4
+min_level = 20
+id = &"sanguijuela"
+display_name = "de la sanguijuela"

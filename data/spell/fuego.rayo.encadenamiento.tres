@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_6pgoa"]
+
+[resource]
+script = ExtResource("1_6pgoa")
+id = &"fuego.rayo.encadenamiento"
+display_name = "Látigo de fragua"
+description = "Del primer blanco saltan arcos de fuego a los de al lado."

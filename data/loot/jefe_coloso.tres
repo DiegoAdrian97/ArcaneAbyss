@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_25hqh"]
+
+[resource]
+script = ExtResource("1_25hqh")
+drop_chance = 1.0
+gold_min = 8
+gold_max = 12
+materials = Array[Dictionary]([{
+"chance": 1.0,
+"id": "mineral",
+"max": 14,
+"min": 8
+}, {
+"chance": 0.4,
+"id": "fragmento_gravedad",
+"max": 1,
+"min": 1
+}, {
+"chance": 0.6,
+"id": "fragmento_hielo",
+"max": 2,
+"min": 1
+}])
+id = &"jefe_coloso"
+display_name = "Jefe Coloso"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_6jmcj"]
+
+[resource]
+script = ExtResource("1_6jmcj")
+school = &"nigromancia"
+max_rank = 5
+stats_per_rank = Dictionary[StringName, float]({
+&"poder_invocacion_pct": 10.0
+})
+icon_path = "res://assets/textures/iconos/talento_nigromancia_pastor.png"
+id = &"nigromancia_pastor"
+display_name = "Pastor de ánimas"
+description = "+10 % de poder de tus ánimas por rango."

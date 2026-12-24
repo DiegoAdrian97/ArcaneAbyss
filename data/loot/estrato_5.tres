@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_hy6rc"]
+
+[resource]
+script = ExtResource("1_hy6rc")
+drop_chance = 0.15
+gold_min = 5
+gold_max = 11
+materials = Array[Dictionary]([{
+"chance": 0.25,
+"id": "esencia",
+"max": 3,
+"min": 1
+}, {
+"chance": 0.03,
+"id": "fragmento_arcano",
+"max": 1,
+"min": 1
+}, {
+"chance": 0.04,
+"id": "fragmento_runa",
+"max": 1,
+"min": 1
+}])
+id = &"estrato_5"
+display_name = "Estrato 5"

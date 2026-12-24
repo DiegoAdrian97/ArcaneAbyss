@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_jox08"]
+
+[resource]
+script = ExtResource("1_jox08")
+slot = &"arma_principal"
+category = &"varita"
+base_stats = Dictionary[StringName, float]({
+&"dano_arma": 6.0,
+&"poder_magico": 6.5
+})
+level_req = 45
+model_path = "res://assets/models/armas/varita_tormenta.glb"
+icon_path = "res://assets/textures/iconos/varita_tormenta.png"
+id = &"varita_tormenta"
+display_name = "Varita de tormenta"
+description = "Da calambre al guardarla."
+metadata/arma = {
+"alcance": 24.0,
+"elemento": "electricidad",
+"equilibrio": 6.0,
+"velocidad": 1.6
+}

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_mde84"]
+
+[resource]
+script = ExtResource("1_mde84")
+drop_chance = 1.0
+gold_min = 8
+gold_max = 20
+materials = Array[Dictionary]([{
+"chance": 0.4,
+"id": "madera",
+"max": 5,
+"min": 2
+}, {
+"chance": 0.4,
+"id": "mineral",
+"max": 3,
+"min": 1
+}, {
+"chance": 0.3,
+"id": "hierba",
+"max": 3,
+"min": 1
+}])
+id = &"cofre_comun"
+display_name = "Cofre Comun"

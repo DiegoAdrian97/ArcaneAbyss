@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_wdemf"]
+
+[resource]
+script = ExtResource("1_wdemf")
+item_base = &"baston_glacial"
+flags = Array[StringName]([&"leg_mit_invierno"])
+stats = Dictionary[StringName, float]({
+&"poder_magico": 10.0
+})
+mythic = true
+restriction = &"sin_arma_secundaria"
+min_level = 40
+id = &"invierno_perpetuo"
+display_name = "Invierno Perpetuo"
+description = "Todo hechizo enfría; el fuego pierde la mitad. «No hubo otra primavera.» Sin arma secundaria."

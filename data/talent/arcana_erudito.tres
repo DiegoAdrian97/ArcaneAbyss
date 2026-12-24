@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_mq8gq"]
+
+[resource]
+script = ExtResource("1_mq8gq")
+school = &"arcana"
+tier = 3
+max_rank = 3
+exclusive_group = &"arcano_estilo"
+stats_per_rank = Dictionary[StringName, float]({
+&"poder_magico": 8.0
+})
+icon_path = "res://assets/textures/iconos/talento_arcana_erudito.png"
+id = &"arcana_erudito"
+display_name = "Erudito"
+description = "+8 de poder mágico por rango. Excluye Guardián del sello."

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_dbbvb"]
+
+[resource]
+script = ExtResource("1_dbbvb")
+slot = &"cabeza"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 1.3,
+&"mana_max": 4.2,
+&"poder_magico": 1.1
+})
+level_req = 65
+icon_path = "res://assets/textures/iconos/tunica_cabeza_4.png"
+tags = Array[StringName]([&"tunica"])
+id = &"tunica_cabeza_4"
+display_name = "Cofia del hechizo inconcluso"
+description = "Paño rúnico: guarda más magia que golpes."

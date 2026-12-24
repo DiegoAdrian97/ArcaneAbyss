@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_xgfbg"]
+
+[resource]
+script = ExtResource("1_xgfbg")
+profession = &"herreria"
+level_req = 4
+cost = Dictionary[StringName, int]({
+&"esencia": 4,
+&"mineral": 24
+})
+input_item = &"placas_torso_0"
+output_item = &"placas_torso_1"
+output_rarity = &"magico"
+xp = 80
+station = &"yunque"
+id = &"peto_guardia"
+display_name = "Peto de la guardia"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuildPieceDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/build_piece_definition.gd" id="1_wrstq"]
+
+[resource]
+script = ExtResource("1_wrstq")
+category = &"mueble"
+scene_path = "res://assets/models/env/aldea/yunque.glb"
+cost = Dictionary[StringName, int]({
+&"mineral": 14
+})
+level_req = 2
+id = &"yunque"
+display_name = "Yunque"

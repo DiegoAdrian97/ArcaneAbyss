@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_16070"]
+
+[resource]
+script = ExtResource("1_16070")
+school = &"arcana"
+tier = 6
+exclusive_group = &"arcano_filo"
+flags = Array[StringName]([&"leg_rotacion"])
+icon_path = "res://assets/textures/iconos/talento_arcana_rotacion.png"
+id = &"arcana_rotacion"
+display_name = "Rotación"
+description = "Cambiar de elemento acumula daño. Excluye Sifón."

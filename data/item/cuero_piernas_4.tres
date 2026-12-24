@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_yoryn"]
+
+[resource]
+script = ExtResource("1_yoryn")
+slot = &"piernas"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 2.9000000000000004,
+&"resistencia_max": 5.9
+})
+level_req = 65
+icon_path = "res://assets/textures/iconos/cuero_piernas_4.png"
+tags = Array[StringName]([&"cuero"])
+id = &"cuero_piernas_4"
+display_name = "Calzas del alba rota"
+description = "Cuero liviano: deja moverse."

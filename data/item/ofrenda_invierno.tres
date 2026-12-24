@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_apcql"]
+
+[resource]
+script = ExtResource("1_apcql")
+category = &"material"
+max_durability = 0
+droppable = false
+icon_path = "res://assets/textures/iconos/ofrenda_invierno.png"
+tags = Array[StringName]([&"mision"])
+id = &"ofrenda_invierno"
+display_name = "Fardo de invierno"
+description = "Leña y víveres para quien no puede juntarlos."

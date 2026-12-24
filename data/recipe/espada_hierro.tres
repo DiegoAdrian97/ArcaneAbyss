@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_kinf8"]
+
+[resource]
+script = ExtResource("1_kinf8")
+profession = &"herreria"
+cost = Dictionary[StringName, int]({
+&"madera": 2,
+&"mineral": 6
+})
+output_item = &"espada_hierro"
+xp = 25
+station = &"yunque"
+id = &"espada_hierro"
+display_name = "Espada de hierro"

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_0n0h8"]
+
+[resource]
+script = ExtResource("1_0n0h8")
+entries = Array[Dictionary]([{
+"item": "polvo_oseo",
+"weight": 5.0
+}, {
+"item": "espada_oxidada",
+"weight": 1.0
+}, {
+"item": "escudo_madera",
+"weight": 1.0
+}, {
+"item": "pocion_vida",
+"weight": 1.0
+}])
+drop_chance = 0.08
+gold_max = 3
+id = &"arq_esbirro"
+display_name = "Arq Esbirro"

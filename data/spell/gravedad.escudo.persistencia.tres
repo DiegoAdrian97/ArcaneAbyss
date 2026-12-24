@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_npgk3"]
+
+[resource]
+script = ExtResource("1_npgk3")
+id = &"gravedad.escudo.persistencia"
+display_name = "Órbita menor"
+description = "Escombros que vuelven a rodearte una y otra vez."

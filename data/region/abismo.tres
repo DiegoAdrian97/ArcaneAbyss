@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="RegionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/region_definition.gd" id="1_8gq76"]
+
+[resource]
+script = ExtResource("1_8gq76")
+scene_path = "res://scenes/regions/abismo.tscn"
+level_min = 35
+level_max = 100
+music = &"abismo"
+ambience_day = Array[StringName]([&"abismo"])
+ambience_night = Array[StringName]([&"abismo"])
+enemies = Array[Dictionary]([{
+"id": "espectro_vacio",
+"weight": 2.0
+}, {
+"id": "guardian_vacio",
+"weight": 2.0
+}, {
+"id": "hechicero_vacio",
+"weight": 2.0
+}])
+weather = {
+"despejado": 1
+}
+id = &"abismo"
+display_name = "El Abismo"
+description = "No es un lugar. Es un hechizo todavía lanzándose."

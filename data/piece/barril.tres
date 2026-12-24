@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuildPieceDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/build_piece_definition.gd" id="1_hi1up"]
+
+[resource]
+script = ExtResource("1_hi1up")
+category = &"decoracion"
+scene_path = "res://assets/models/env/aldea/barril.glb"
+cost = Dictionary[StringName, int]({
+&"madera": 4,
+&"mineral": 1
+})
+id = &"barril"
+display_name = "Barril"

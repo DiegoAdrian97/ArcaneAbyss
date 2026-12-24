@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_cul0f"]
+
+[resource]
+script = ExtResource("1_cul0f")
+profession = &"alquimia"
+level_req = 2
+cost = Dictionary[StringName, int]({
+&"hierba": 3
+})
+output_item = &"antidoto"
+xp = 15
+station = &"mesa_alquimia"
+id = &"antidoto"
+display_name = "Antídoto"

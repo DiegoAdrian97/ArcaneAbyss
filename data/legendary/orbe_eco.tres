@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_3yuol"]
+
+[resource]
+script = ExtResource("1_3yuol")
+item_base = &"orbe"
+flags = Array[StringName]([&"leg_mit_eco"])
+mythic = true
+min_level = 45
+id = &"orbe_eco"
+display_name = "El Eco Eterno"
+description = "Cada hechizo se repite solo, pero recarga más lento. «Lo dijo una vez. Todavía se oye.»"

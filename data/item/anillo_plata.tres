@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_dalrs"]
+
+[resource]
+script = ExtResource("1_dalrs")
+slot = &"anillo"
+category = &"joya"
+base_stats = Dictionary[StringName, float]({
+&"mana_max": 6.0,
+&"poder_magico": 1.0
+})
+level_req = 12
+max_durability = 0
+icon_path = "res://assets/textures/iconos/anillo_plata.png"
+id = &"anillo_plata"
+display_name = "Anillo de plata"
+description = "Alguien lo empeñó y no volvió."

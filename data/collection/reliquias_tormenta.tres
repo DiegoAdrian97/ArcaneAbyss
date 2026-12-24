@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_r26kp"]
+
+[resource]
+script = ExtResource("1_r26kp")
+pieces = Array[StringName]([&"guantes_tormenta", &"sobrecarga_estatica", &"lagrima_arcanista"])
+bonuses = {
+2: {
+"dano_electricidad_pct": 20.0
+},
+3: {
+"critico_dano": 30.0
+}
+}
+flag_bonuses = {
+3: "leg_mana_critico"
+}
+id = &"reliquias_tormenta"
+display_name = "Ajuar del cazatormentas"
+description = "Tres cosas que un hombre usó la noche que quiso hablar con el cielo."

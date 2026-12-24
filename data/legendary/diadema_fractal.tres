@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_4cetf"]
+
+[resource]
+script = ExtResource("1_4cetf")
+item_base = &"tunica_cabeza_3"
+flags = Array[StringName]([&"leg_proyectil_divide"])
+min_level = 20
+id = &"diadema_fractal"
+display_name = "Diadema partida"
+description = "Al impactar, tus proyectiles se parten en esquirlas. «Pensaba en tres cosas a la vez. Ninguna buena.»"

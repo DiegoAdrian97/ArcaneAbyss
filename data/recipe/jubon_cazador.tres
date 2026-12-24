@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_6yuq5"]
+
+[resource]
+script = ExtResource("1_6yuq5")
+profession = &"herreria"
+level_req = 3
+cost = Dictionary[StringName, int]({
+&"esencia": 3,
+&"hierba": 10,
+&"mineral": 6
+})
+input_item = &"cuero_torso_0"
+output_item = &"cuero_torso_1"
+output_rarity = &"magico"
+xp = 60
+station = &"yunque"
+id = &"jubon_cazador"
+display_name = "Jubón de cazador"

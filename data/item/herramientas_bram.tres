@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_uecq4"]
+
+[resource]
+script = ExtResource("1_uecq4")
+category = &"material"
+max_durability = 0
+droppable = false
+icon_path = "res://assets/textures/iconos/herramientas_bram.png"
+tags = Array[StringName]([&"mision"])
+id = &"herramientas_bram"
+display_name = "Herramientas de Bram"
+description = "Un martillo, unas tenazas y mucho orgullo."

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_5xy4a"]
+
+[resource]
+script = ExtResource("1_5xy4a")
+school = &"gravitomancia"
+max_rank = 5
+stats_per_rank = Dictionary[StringName, float]({
+&"dano_gravedad_pct": 5.0
+})
+icon_path = "res://assets/textures/iconos/talento_gravitomancia_masa.png"
+id = &"gravitomancia_masa"
+display_name = "Masa"
+description = "+5 % de daño de gravedad por rango."

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_vfx2l"]
+
+[resource]
+script = ExtResource("1_vfx2l")
+school = &"gravitomancia"
+tier = 3
+max_rank = 3
+exclusive_group = &"grav_estilo"
+stats_per_rank = Dictionary[StringName, float]({
+&"dano_explosion_pct": 10.0
+})
+icon_path = "res://assets/textures/iconos/talento_gravitomancia_impacto.png"
+id = &"gravitomancia_impacto"
+display_name = "Impacto"
+description = "Explosiones +10 % por rango. Excluye Órbita."

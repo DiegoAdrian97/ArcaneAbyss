@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_wd3mh"]
+
+[resource]
+script = ExtResource("1_wd3mh")
+item_base = &"placas_manos_2"
+flags = Array[StringName]([&"leg_cadena_malditos"])
+stats = Dictionary[StringName, float]({
+&"dano_oscuridad_pct": 8.0
+})
+min_level = 18
+id = &"grillete_penitente"
+display_name = "Grillete del penitente"
+description = "Las cadenas no pierden daño al saltar a malditos. «La culpa también se contagia sin descuento.»"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_umtxl"]
+
+[resource]
+script = ExtResource("1_umtxl")
+slot = &"cabeza"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 1.7000000000000002,
+&"resistencia_max": 3.3000000000000003
+})
+level_req = 12
+icon_path = "res://assets/textures/iconos/cuero_cabeza_1.png"
+tags = Array[StringName]([&"cuero"])
+id = &"cuero_cabeza_1"
+display_name = "Capucha de cazador"
+description = "Cuero liviano: deja moverse."

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_ywnk4"]
+
+[resource]
+script = ExtResource("1_ywnk4")
+slot = &"anillo"
+category = &"joya"
+base_stats = Dictionary[StringName, float]({
+&"poder_magico": 3.0
+})
+level_req = 45
+max_durability = 0
+icon_path = "res://assets/textures/iconos/anillo_obsidiana.png"
+id = &"anillo_obsidiana"
+display_name = "Anillo de obsidiana"
+description = "Cortado de la Forja Dormida."

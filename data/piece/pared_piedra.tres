@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BuildPieceDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/build_piece_definition.gd" id="1_d1y0p"]
+
+[resource]
+script = ExtResource("1_d1y0p")
+category = &"estructura"
+scene_path = "res://assets/models/env/aldea/pieza_pared_piedra.glb"
+size = Vector3i(2, 3, 1)
+cost = Dictionary[StringName, int]({
+&"mineral": 8
+})
+level_req = 3
+id = &"pared_piedra"
+display_name = "Pared de piedra"

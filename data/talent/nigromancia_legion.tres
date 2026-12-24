@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_sv0h0"]
+
+[resource]
+script = ExtResource("1_sv0h0")
+school = &"nigromancia"
+tier = 6
+exclusive_group = &"sombra_filo"
+flags = Array[StringName]([&"leg_legion_inestable"])
+icon_path = "res://assets/textures/iconos/talento_nigromancia_legion.png"
+id = &"nigromancia_legion"
+display_name = "Legión inestable"
+description = "+1 ánima y estallan al morir. Excluye Confesor."

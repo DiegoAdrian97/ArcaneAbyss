@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_mccwu"]
+
+[resource]
+script = ExtResource("1_mccwu")
+item_base = &"amuleto_ambar"
+flags = Array[StringName]([&"leg_fuego_libre"])
+stats = Dictionary[StringName, float]({
+&"dano_fuego_pct": 8.0
+})
+min_level = 14
+id = &"pacto_brasa"
+display_name = "Pacto de la brasa"
+description = "Con poca vida, el fuego es gratis. «Cuando ya no queda casi nada, arde barato.»"

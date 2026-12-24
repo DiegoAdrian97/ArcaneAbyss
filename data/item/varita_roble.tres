@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_vkjut"]
+
+[resource]
+script = ExtResource("1_vkjut")
+slot = &"arma_principal"
+category = &"varita"
+base_stats = Dictionary[StringName, float]({
+&"dano_arma": 5.0,
+&"poder_magico": 5.0
+})
+model_path = "res://assets/models/armas/varita_roble.glb"
+icon_path = "res://assets/textures/iconos/varita_roble.png"
+id = &"varita_roble"
+display_name = "Varita de roble"
+description = "Rápida y sin pretensiones."
+metadata/arma = {
+"alcance": 24.0,
+"elemento": "arcano",
+"equilibrio": 6.0,
+"velocidad": 1.5
+}

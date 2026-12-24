@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_q7j33"]
+
+[resource]
+script = ExtResource("1_q7j33")
+profession = &"encantamiento"
+level_req = 2
+cost = Dictionary[StringName, int]({
+&"esencia": 3,
+&"mineral": 6
+})
+input_item = &"anillo_cobre"
+output_item = &"anillo_plata"
+output_rarity = &"magico"
+xp = 40
+station = &"mesa_encantamiento"
+id = &"anillo_plata"
+display_name = "Anillo de plata"

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_anbyx"]
+
+[resource]
+script = ExtResource("1_anbyx")
+id = &"electricidad.proyectil.ninguno"
+display_name = "Centella"
+description = "Un nudo de rayo que deja al blanco más expuesto."

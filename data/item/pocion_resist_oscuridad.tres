@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_8gujy"]
+
+[resource]
+script = ExtResource("1_8gujy")
+category = &"consumible"
+max_durability = 0
+value = 30
+max_stack = 10
+droppable = false
+icon_path = "res://assets/textures/iconos/pocion_resist_oscuridad.png"
+use_effects = {
+"seconds": 300.0,
+"stats": {
+"resist_oscuridad": 30.0
+}
+}
+id = &"pocion_resist_oscuridad"
+display_name = "Poción de vela"
+description = "Un poco de luz en el cuerpo."

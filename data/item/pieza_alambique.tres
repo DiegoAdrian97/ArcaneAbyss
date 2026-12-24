@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_q8d5h"]
+
+[resource]
+script = ExtResource("1_q8d5h")
+category = &"material"
+max_durability = 0
+droppable = false
+icon_path = "res://assets/textures/iconos/pieza_alambique.png"
+tags = Array[StringName]([&"mision"])
+id = &"pieza_alambique"
+display_name = "Serpentín del alambique"
+description = "Cobre torcido con un propósito."

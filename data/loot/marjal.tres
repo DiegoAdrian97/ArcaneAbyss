@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_srb68"]
+
+[resource]
+script = ExtResource("1_srb68")
+region = &"marjal"
+gold_min = 2
+gold_max = 5
+materials = Array[Dictionary]([{
+"chance": 0.3,
+"id": "hierba",
+"max": 3,
+"min": 1
+}, {
+"chance": 0.05,
+"id": "esencia",
+"max": 1,
+"min": 1
+}])
+id = &"marjal"
+display_name = "Marjal"

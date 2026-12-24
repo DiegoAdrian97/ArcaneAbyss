@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_h8bu5"]
+
+[resource]
+script = ExtResource("1_h8bu5")
+slot = &"cabeza"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 1.5,
+&"resistencia_max": 3.0
+})
+icon_path = "res://assets/textures/iconos/cuero_cabeza_0.png"
+tags = Array[StringName]([&"cuero"])
+id = &"cuero_cabeza_0"
+display_name = "Capucha de rastreador"
+description = "Cuero liviano: deja moverse."

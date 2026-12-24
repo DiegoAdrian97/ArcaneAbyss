@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_i1ubs"]
+
+[resource]
+script = ExtResource("1_i1ubs")
+slot = &"torso"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 3.6,
+&"resistencia_max": 7.2
+})
+level_req = 25
+icon_path = "res://assets/textures/iconos/cuero_torso_2.png"
+tags = Array[StringName]([&"cuero"])
+id = &"cuero_torso_2"
+display_name = "Jubón de sombra"
+description = "Cuero liviano: deja moverse."

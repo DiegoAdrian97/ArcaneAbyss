@@ -7,7 +7,9 @@ script = ExtResource("1_45uw7")
 slot = &"cabeza"
 category = &"armadura"
 base_stats = Dictionary[StringName, float]({
-&"armadura": 4.0
+&"armadura": 1.0
 })
+icon_path = "res://assets/textures/iconos/capucha_viajero.png"
 id = &"capucha_viajero"
 display_name = "Capucha de viajero"
+description = "Huele a camino."

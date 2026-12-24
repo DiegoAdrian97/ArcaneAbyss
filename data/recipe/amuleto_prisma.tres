@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_fj0a6"]
+
+[resource]
+script = ExtResource("1_fj0a6")
+profession = &"encantamiento"
+level_req = 8
+cost = Dictionary[StringName, int]({
+&"esencia": 25,
+&"fragmento_arcano": 2,
+&"fragmento_runa": 4
+})
+input_item = &"amuleto_plata"
+output_item = &"amuleto_prisma"
+output_rarity = &"raro"
+xp = 180
+station = &"mesa_encantamiento"
+id = &"amuleto_prisma"
+display_name = "Amuleto prismático"

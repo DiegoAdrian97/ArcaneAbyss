@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AffixDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/affix_definition.gd" id="1_vat7c"]
+
+[resource]
+script = ExtResource("1_vat7c")
+stat = &"radio_area_pct"
+min_value = 5.0
+max_value = 10.0
+per_level = 0.005
+slots = Array[StringName]([&"amuleto", &"anillo"])
+weight = 0.5
+min_level = 12
+id = &"agrimensor"
+display_name = "del agrimensor"

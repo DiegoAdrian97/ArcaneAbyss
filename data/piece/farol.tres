@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BuildPieceDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/build_piece_definition.gd" id="1_4hjnh"]
+
+[resource]
+script = ExtResource("1_4hjnh")
+category = &"decoracion"
+scene_path = "res://assets/models/env/aldea/farol.glb"
+size = Vector3i(1, 3, 1)
+cost = Dictionary[StringName, int]({
+&"madera": 2,
+&"mineral": 3
+})
+id = &"farol"
+display_name = "Farol"

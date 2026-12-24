@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_q776p"]
+
+[resource]
+script = ExtResource("1_q776p")
+id = &"arcano.proyectil.absorcion"
+display_name = "Cobro antiguo"
+description = "Arranca al blanco parte de lo que sos."

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_16hou"]
+
+[resource]
+script = ExtResource("1_16hou")
+entries = Array[Dictionary]([{
+"item": "velo_espectral",
+"weight": 4.0
+}, {
+"item": "amuleto_plata",
+"weight": 1.0
+}, {
+"item": "anillo_hierro_frio",
+"weight": 1.0
+}, {
+"item": "arco_espectral",
+"weight": 1.0
+}, {
+"item": "tunica_torso_4",
+"weight": 1.0
+}])
+drop_chance = 0.14
+gold_min = 2
+materials = Array[Dictionary]([{
+"chance": 0.2,
+"id": "esencia",
+"max": 1,
+"min": 1
+}])
+id = &"arq_espectro"
+display_name = "Arq Espectro"

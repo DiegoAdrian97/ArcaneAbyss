@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_1ieat"]
+
+[resource]
+script = ExtResource("1_1ieat")
+slot = &"arma_secundaria"
+category = &"grimorio"
+base_stats = Dictionary[StringName, float]({
+&"mana_max": 8.0,
+&"poder_magico": 4.0
+})
+model_path = "res://assets/models/armas/grimorio_mano.glb"
+icon_path = "res://assets/textures/iconos/grimorio.png"
+id = &"grimorio"
+display_name = "Grimorio de viaje"
+description = "Márgenes llenos de anotaciones ajenas."
+metadata/arma = {
+"alcance": 0.0,
+"elemento": "arcano",
+"equilibrio": 0.0,
+"velocidad": 1.0
+}

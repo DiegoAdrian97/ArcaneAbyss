@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_8j4oc"]
+
+[resource]
+script = ExtResource("1_8j4oc")
+id = &"gravedad.rayo.encadenamiento"
+display_name = "Cadena de anclas"
+description = "Ata con peso a un enemigo tras otro."

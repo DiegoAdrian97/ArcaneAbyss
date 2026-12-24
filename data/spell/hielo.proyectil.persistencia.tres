@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_kb7q2"]
+
+[resource]
+script = ExtResource("1_kb7q2")
+id = &"hielo.proyectil.persistencia"
+display_name = "Huella de invierno"
+description = "Deja una estela de escarcha que frena a los que la pisan."

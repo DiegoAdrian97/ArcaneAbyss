@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AffixDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/affix_definition.gd" id="1_1g7o1"]
+
+[resource]
+script = ExtResource("1_1g7o1")
+stat = &"dano_arma_pct"
+min_value = 10.0
+max_value = 16.0
+per_level = 0.008
+slots = Array[StringName]([&"arma_principal"])
+weight = 0.5
+min_level = 30
+id = &"verdugo_arma"
+display_name = "del verdugo"

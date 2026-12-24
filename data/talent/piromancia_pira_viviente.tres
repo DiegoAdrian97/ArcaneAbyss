@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_xfbh6"]
+
+[resource]
+script = ExtResource("1_xfbh6")
+school = &"piromancia"
+tier = 8
+requires = Array[StringName]([&"piromancia_contagio"])
+stats_per_rank = Dictionary[StringName, float]({
+&"dano_fuego_pct": 15.0
+})
+flags = Array[StringName]([&"leg_nova_muerte"])
+icon_path = "res://assets/textures/iconos/talento_piromancia_pira_viviente.png"
+id = &"piromancia_pira_viviente"
+display_name = "Pira viviente"
+description = "Capstone: cada muerte que causás estalla en una nova del elemento usado."

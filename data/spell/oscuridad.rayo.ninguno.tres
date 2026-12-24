@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_of6vb"]
+
+[resource]
+script = ExtResource("1_of6vb")
+id = &"oscuridad.rayo.ninguno"
+display_name = "Dedo del sepulcro"
+description = "Una línea de sombra que señala al condenado."

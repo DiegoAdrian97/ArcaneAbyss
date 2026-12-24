@@ -5,11 +5,18 @@
 [resource]
 script = ExtResource("1_3n856")
 region = &"valle"
-max_level = 15
+gold_min = 2
+gold_max = 5
 materials = Array[Dictionary]([{
 "chance": 0.15,
 "id": "hierba",
 "max": 2,
 "min": 1
+}, {
+"chance": 0.12,
+"id": "madera",
+"max": 3,
+"min": 1
 }])
 id = &"valle"
+display_name = "Valle"

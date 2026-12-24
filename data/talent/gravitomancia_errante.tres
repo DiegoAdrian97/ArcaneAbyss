@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_il0en"]
+
+[resource]
+script = ExtResource("1_il0en")
+school = &"gravitomancia"
+tier = 6
+exclusive_group = &"grav_filo"
+flags = Array[StringName]([&"leg_zona_errante"])
+icon_path = "res://assets/textures/iconos/talento_gravitomancia_errante.png"
+id = &"gravitomancia_errante"
+display_name = "Zonas errantes"
+description = "Tus zonas persiguen. Excluye Singularidad."

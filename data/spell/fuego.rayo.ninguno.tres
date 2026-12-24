@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_juut7"]
+
+[resource]
+script = ExtResource("1_juut7")
+id = &"fuego.rayo.ninguno"
+display_name = "Lanza de llamas"
+description = "Un dardo de fuego que llega antes de que lo veas."

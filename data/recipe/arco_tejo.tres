@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_2qwaj"]
+
+[resource]
+script = ExtResource("1_2qwaj")
+profession = &"herreria"
+level_req = 3
+cost = Dictionary[StringName, int]({
+&"esencia": 3,
+&"madera": 20
+})
+input_item = &"arco_caza"
+output_item = &"arco_tejo"
+output_rarity = &"magico"
+xp = 60
+station = &"yunque"
+id = &"arco_tejo"
+display_name = "Arco de tejo"

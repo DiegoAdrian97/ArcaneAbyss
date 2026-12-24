@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_x7sll"]
+
+[resource]
+script = ExtResource("1_x7sll")
+id = &"arcano.area.persistencia"
+display_name = "Sello inconcluso"
+description = "Un círculo que sigue lanzándose un buen rato."

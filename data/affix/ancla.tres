@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AffixDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/affix_definition.gd" id="1_6accl"]
+
+[resource]
+script = ExtResource("1_6accl")
+stat = &"resist_gravedad"
+min_value = 5.0
+max_value = 10.0
+per_level = 0.006
+slots = Array[StringName]([&"cabeza", &"torso", &"piernas", &"amuleto", &"anillo", &"arma_secundaria"])
+weight = 0.4
+min_level = 10
+id = &"ancla"
+display_name = "del ancla"

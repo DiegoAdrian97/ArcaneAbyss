@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_47hsi"]
+
+[resource]
+script = ExtResource("1_47hsi")
+entries = Array[Dictionary]([{
+"item": "tunica_cabeza_1",
+"weight": 1.0
+}, {
+"item": "tunica_torso_2",
+"weight": 1.0
+}, {
+"item": "tunica_cabeza_3",
+"weight": 1.0
+}, {
+"item": "varita_roble",
+"weight": 1.0
+}, {
+"item": "varita_cristal",
+"weight": 1.0
+}, {
+"item": "grimorio",
+"weight": 1.0
+}, {
+"item": "pocion_mana",
+"weight": 2.0
+}, {
+"item": "anillo_plata",
+"weight": 1.0
+}])
+drop_chance = 0.15
+gold_min = 3
+gold_max = 7
+materials = Array[Dictionary]([{
+"chance": 0.1,
+"id": "esencia",
+"max": 1,
+"min": 1
+}])
+id = &"arq_hechicero"
+display_name = "Arq Hechicero"

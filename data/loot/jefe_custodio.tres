@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_of5ra"]
+
+[resource]
+script = ExtResource("1_of5ra")
+drop_chance = 1.0
+gold_min = 6
+gold_max = 10
+materials = Array[Dictionary]([{
+"chance": 1.0,
+"id": "mineral",
+"max": 8,
+"min": 4
+}, {
+"chance": 0.5,
+"id": "fragmento_fuego",
+"max": 1,
+"min": 1
+}])
+id = &"jefe_custodio"
+display_name = "Jefe Custodio"

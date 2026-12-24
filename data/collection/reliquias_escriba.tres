@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_8ex4q"]
+
+[resource]
+script = ExtResource("1_8ex4q")
+pieces = Array[StringName]([&"filo_escriba", &"prisma_erudito", &"sortija_usurero"])
+bonuses = {
+2: {
+"mana_max": 50.0
+},
+3: {
+"dano_arcano_pct": 30.0
+}
+}
+flag_bonuses = {
+3: "leg_proyectil_divide"
+}
+id = &"reliquias_escriba"
+display_name = "Escritorio del escriba"
+description = "Tinta, pluma y un préstamo sin devolver."

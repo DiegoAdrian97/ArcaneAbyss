@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_j7x5l"]
+
+[resource]
+script = ExtResource("1_j7x5l")
+profession = &"encantamiento"
+level_req = 2
+cost = Dictionary[StringName, int]({
+&"esencia": 4,
+&"fragmento_hielo": 1
+})
+input_item = &"baston_aprendiz"
+output_item = &"baston_glacial"
+output_rarity = &"magico"
+xp = 60
+station = &"mesa_encantamiento"
+id = &"mejora_glacial"
+display_name = "Mejora glacial"

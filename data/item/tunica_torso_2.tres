@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_eatin"]
+
+[resource]
+script = ExtResource("1_eatin")
+slot = &"torso"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 2.2,
+&"mana_max": 7.2,
+&"poder_magico": 1.9000000000000001
+})
+level_req = 25
+icon_path = "res://assets/textures/iconos/tunica_torso_2.png"
+tags = Array[StringName]([&"tunica"])
+id = &"tunica_torso_2"
+display_name = "Túnica del Círculo"
+description = "Paño rúnico: guarda más magia que golpes."

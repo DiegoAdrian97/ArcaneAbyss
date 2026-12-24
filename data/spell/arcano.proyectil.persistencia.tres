@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_nm1fy"]
+
+[resource]
+script = ExtResource("1_nm1fy")
+id = &"arcano.proyectil.persistencia"
+display_name = "Tinta indeleble"
+description = "Deja un trazo ardiente de runas en el suelo."

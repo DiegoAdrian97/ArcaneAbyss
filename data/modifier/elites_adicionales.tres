@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExpeditionModifierDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/expedition_modifier_definition.gd" id="1_3emvi"]
+
+[resource]
+script = ExtResource("1_3emvi")
+reward_mult = 1.35
+extra_elites = 3
+id = &"elites_adicionales"
+display_name = "Jerarquía"
+description = "Tres élites adicionales. Recompensas +35 %."

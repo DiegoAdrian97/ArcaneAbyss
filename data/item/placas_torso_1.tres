@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_rurje"]
+
+[resource]
+script = ExtResource("1_rurje")
+slot = &"torso"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 4.800000000000001,
+&"vida_max": 4.4
+})
+level_req = 12
+icon_path = "res://assets/textures/iconos/placas_torso_1.png"
+tags = Array[StringName]([&"placas"])
+id = &"placas_torso_1"
+display_name = "Peto de la guardia"
+description = "Hierro que aguanta lo que vos no."

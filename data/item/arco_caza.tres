@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_msdor"]
+
+[resource]
+script = ExtResource("1_msdor")
+slot = &"arma_principal"
+category = &"arco"
+two_handed = true
+base_stats = Dictionary[StringName, float]({
+&"dano_arma": 12.0
+})
+model_path = "res://assets/models/armas/arco_caza.glb"
+icon_path = "res://assets/textures/iconos/arco_caza.png"
+id = &"arco_caza"
+display_name = "Arco de caza"
+description = "De un cazador que ya no lo necesita."
+metadata/arma = {
+"alcance": 40.0,
+"elemento": "fisico",
+"equilibrio": 16.0,
+"velocidad": 0.9
+}

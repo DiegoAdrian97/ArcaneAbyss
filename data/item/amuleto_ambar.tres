@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_5i44x"]
+
+[resource]
+script = ExtResource("1_5i44x")
+slot = &"amuleto"
+category = &"joya"
+base_stats = Dictionary[StringName, float]({
+&"resistencia_max": 8.0,
+&"vida_max": 5.0
+})
+level_req = 12
+max_durability = 0
+icon_path = "res://assets/textures/iconos/amuleto_ambar.png"
+id = &"amuleto_ambar"
+display_name = "Amuleto de ámbar"
+description = "Con un bicho adentro, muy quieto."

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_d4gyy"]
+
+[resource]
+script = ExtResource("1_d4gyy")
+damage = 25.0
+cost = 10.0
+id = &"fuego.proyectil.ninguno"
+display_name = "Chispa"
+description = "Una llama mínima que igual alcanza para prender algo."

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_007w4"]
+
+[resource]
+script = ExtResource("1_007w4")
+id = &"arcano.area.encadenamiento"
+display_name = "Teorema"
+description = "La zona emite pulsos que saltan de prueba en prueba."

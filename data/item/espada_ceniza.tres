@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_tjg8c"]
+
+[resource]
+script = ExtResource("1_tjg8c")
+slot = &"arma_principal"
+category = &"espada"
+base_stats = Dictionary[StringName, float]({
+&"dano_arma": 15.0
+})
+level_req = 25
+droppable = false
+model_path = "res://assets/models/armas/espada_ceniza.glb"
+icon_path = "res://assets/textures/iconos/espada_ceniza.png"
+id = &"espada_ceniza"
+display_name = "Hoja cenicienta"
+description = "Sigue tibia."
+metadata/arma = {
+"alcance": 2.4,
+"elemento": "fuego",
+"equilibrio": 26.0,
+"velocidad": 1.0
+}

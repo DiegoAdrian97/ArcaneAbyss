@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_fhul7"]
+
+[resource]
+script = ExtResource("1_fhul7")
+pieces = Array[StringName]([&"arco_retorno", &"manto_senuelo", &"botas_ausente"])
+bonuses = {
+2: {
+"critico_prob": 6.0,
+"vel_mov": 8.0
+},
+3: {
+"dano_arma_pct": 25.0
+}
+}
+flag_bonuses = {
+3: "leg_perforante"
+}
+id = &"reliquias_cazador"
+display_name = "Aparejo del desertor"
+description = "Para irse rápido y no dejar rastro."

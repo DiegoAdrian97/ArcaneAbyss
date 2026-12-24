@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_l34wd"]
+
+[resource]
+script = ExtResource("1_l34wd")
+id = &"fuego.escudo.absorcion"
+display_name = "Crisol"
+description = "El daño que recibe la barrera se funde en maná."

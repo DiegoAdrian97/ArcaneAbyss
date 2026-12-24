@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_ewaql"]
+
+[resource]
+script = ExtResource("1_ewaql")
+id = &"arcano.escudo.persistencia"
+display_name = "Cláusula perpetua"
+description = "La barrera se reescribe sola."

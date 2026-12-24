@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_pe1ff"]
+
+[resource]
+script = ExtResource("1_pe1ff")
+id = &"gravedad.escudo.explosion"
+display_name = "Colapso"
+description = "Al romperse, implosiona sobre los que están cerca."

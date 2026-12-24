@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_q7co8"]
+
+[resource]
+script = ExtResource("1_q7co8")
+school = &"electromancia"
+max_rank = 3
+stats_per_rank = Dictionary[StringName, float]({
+&"vel_lanzamiento": 6.0
+})
+icon_path = "res://assets/textures/iconos/talento_electromancia_nervio.png"
+id = &"electromancia_nervio"
+display_name = "Nervio vivo"
+description = "+6 % de velocidad de lanzamiento por rango."

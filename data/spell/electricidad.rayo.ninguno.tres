@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_42l26"]
+
+[resource]
+script = ExtResource("1_42l26")
+id = &"electricidad.rayo.ninguno"
+display_name = "Rayo"
+description = "Un golpe seco en línea recta, sin aviso."

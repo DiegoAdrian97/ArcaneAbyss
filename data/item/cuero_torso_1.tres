@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_aukye"]
+
+[resource]
+script = ExtResource("1_aukye")
+slot = &"torso"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 3.3000000000000003,
+&"resistencia_max": 6.6000000000000005
+})
+level_req = 12
+icon_path = "res://assets/textures/iconos/cuero_torso_1.png"
+tags = Array[StringName]([&"cuero"])
+id = &"cuero_torso_1"
+display_name = "Jubón de cazador"
+description = "Cuero liviano: deja moverse."

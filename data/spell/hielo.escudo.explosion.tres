@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_8yiwd"]
+
+[resource]
+script = ExtResource("1_8yiwd")
+id = &"hielo.escudo.explosion"
+display_name = "Cáscara quebradiza"
+description = "Cuando se rompe, las esquirlas salen para todos lados."

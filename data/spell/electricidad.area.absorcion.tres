@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_og5mc"]
+
+[resource]
+script = ExtResource("1_og5mc")
+id = &"electricidad.area.absorcion"
+display_name = "Pila viva"
+description = "Un campo que daña y recarga tu cuerpo."

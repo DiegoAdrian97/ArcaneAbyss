@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_aq13a"]
+
+[resource]
+script = ExtResource("1_aq13a")
+id = &"fuego.escudo.explosion"
+display_name = "Corazón de fragua"
+description = "Al romperse, el escudo estalla en llamas."

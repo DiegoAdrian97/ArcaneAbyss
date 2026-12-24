@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_3a77i"]
+
+[resource]
+script = ExtResource("1_3a77i")
+item_base = &"arco_tejo"
+flags = Array[StringName]([&"leg_perforante"])
+stats = Dictionary[StringName, float]({
+&"vel_proyectil_pct": 20.0
+})
+min_level = 12
+id = &"arco_largo_luto"
+display_name = "Luto largo"
+description = "Tus proyectiles atraviesan dos enemigos más. «Una sola flecha alcanzó para toda la fila.»"

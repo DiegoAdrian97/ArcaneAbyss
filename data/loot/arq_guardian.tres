@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_obkyr"]
+
+[resource]
+script = ExtResource("1_obkyr")
+entries = Array[Dictionary]([{
+"item": "placa_guardian",
+"weight": 3.0
+}, {
+"item": "placas_torso_1",
+"weight": 1.0
+}, {
+"item": "placas_cabeza_1",
+"weight": 1.0
+}, {
+"item": "placas_cabeza_2",
+"weight": 1.0
+}, {
+"item": "placas_torso_3",
+"weight": 1.0
+}, {
+"item": "espada_hierro",
+"weight": 1.0
+}, {
+"item": "escudo_hierro",
+"weight": 1.0
+}, {
+"item": "escudo_madera",
+"weight": 1.0
+}])
+drop_chance = 0.16
+gold_min = 3
+gold_max = 8
+materials = Array[Dictionary]([{
+"chance": 0.35,
+"id": "mineral",
+"max": 3,
+"min": 1
+}])
+id = &"arq_guardian"
+display_name = "Arq Guardian"

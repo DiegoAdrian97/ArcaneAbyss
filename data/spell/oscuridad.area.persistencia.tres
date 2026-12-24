@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_fb5xc"]
+
+[resource]
+script = ExtResource("1_fb5xc")
+id = &"oscuridad.area.persistencia"
+display_name = "Cementerio prestado"
+description = "Un terreno maldito que dura más de lo decente."

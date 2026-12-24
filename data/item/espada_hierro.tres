@@ -9,5 +9,15 @@ category = &"espada"
 base_stats = Dictionary[StringName, float]({
 &"dano_arma": 14.0
 })
+level_req = 12
+model_path = "res://assets/models/armas/espada_hierro.glb"
+icon_path = "res://assets/textures/iconos/espada_hierro.png"
 id = &"espada_hierro"
 display_name = "Espada de hierro"
+description = "Forja honesta de Rescoldo."
+metadata/arma = {
+"alcance": 2.3,
+"elemento": "fisico",
+"equilibrio": 22.0,
+"velocidad": 1.0
+}

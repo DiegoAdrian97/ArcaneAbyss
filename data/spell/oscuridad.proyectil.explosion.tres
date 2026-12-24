@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_tgqm6"]
+
+[resource]
+script = ExtResource("1_tgqm6")
+id = &"oscuridad.proyectil.explosion"
+display_name = "Cráneo hueco"
+description = "Revienta en un grito que maldice a los cercanos."

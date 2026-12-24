@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_hgu3h"]
+
+[resource]
+script = ExtResource("1_hgu3h")
+id = &"gravedad.escudo.ninguno"
+display_name = "Lastre"
+description = "Una cáscara densa que amortigua golpes."

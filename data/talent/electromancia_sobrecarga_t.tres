@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_nanqr"]
+
+[resource]
+script = ExtResource("1_nanqr")
+school = &"electromancia"
+tier = 6
+requires = Array[StringName]([&"electromancia_conductor"])
+flags = Array[StringName]([&"sobrecarga_estatica"])
+icon_path = "res://assets/textures/iconos/talento_electromancia_sobrecarga_t.png"
+id = &"electromancia_sobrecarga_t"
+display_name = "Sobrecarga estática"
+description = "Los críticos contra electrizados saltan a otro enemigo."

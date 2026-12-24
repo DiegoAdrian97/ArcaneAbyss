@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RegionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/region_definition.gd" id="1_l4f1j"]
+
+[resource]
+script = ExtResource("1_l4f1j")
+scene_path = "res://scenes/regions/ciudad.tscn"
+level_min = 10
+level_max = 35
+music = &"ciudad"
+ambience_day = Array[StringName]([&"ciudad"])
+ambience_night = Array[StringName]([&"ciudad"])
+enemies = Array[Dictionary]([{
+"id": "guardia_orden",
+"weight": 3.0
+}, {
+"id": "adepto_circulo",
+"weight": 3.0
+}, {
+"id": "acechador",
+"weight": 1.0
+}])
+weather = {
+"despejado": 3,
+"lluvia": 4,
+"niebla": 2
+}
+id = &"ciudad"
+display_name = "Ciudad de las Agujas"
+description = "Comercio, rezos y engranajes sobre el pozo."

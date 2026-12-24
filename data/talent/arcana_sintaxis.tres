@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_gcuvq"]
+
+[resource]
+script = ExtResource("1_gcuvq")
+school = &"arcana"
+max_rank = 3
+stats_per_rank = Dictionary[StringName, float]({
+&"reduccion_enfriamiento": 4.0
+})
+icon_path = "res://assets/textures/iconos/talento_arcana_sintaxis.png"
+id = &"arcana_sintaxis"
+display_name = "Sintaxis"
+description = "−4 % de recarga por rango."

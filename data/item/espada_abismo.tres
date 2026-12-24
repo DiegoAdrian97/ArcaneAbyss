@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_451uo"]
+
+[resource]
+script = ExtResource("1_451uo")
+slot = &"arma_principal"
+category = &"espada"
+base_stats = Dictionary[StringName, float]({
+&"dano_arma": 14.0,
+&"poder_magico": 5.0
+})
+level_req = 65
+droppable = false
+model_path = "res://assets/models/armas/espada_abismo.glb"
+icon_path = "res://assets/textures/iconos/espada_abismo.png"
+id = &"espada_abismo"
+display_name = "Filo del Abismo"
+description = "No refleja nada."
+metadata/arma = {
+"alcance": 2.6,
+"elemento": "oscuridad",
+"equilibrio": 28.0,
+"velocidad": 1.1
+}

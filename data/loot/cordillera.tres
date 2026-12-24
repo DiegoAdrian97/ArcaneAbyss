@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_3pfjd"]
+
+[resource]
+script = ExtResource("1_3pfjd")
+region = &"cordillera"
+gold_min = 3
+materials = Array[Dictionary]([{
+"chance": 0.2,
+"id": "mineral",
+"max": 3,
+"min": 1
+}, {
+"chance": 0.01,
+"id": "fragmento_hielo",
+"max": 1,
+"min": 1
+}])
+id = &"cordillera"
+display_name = "Cordillera"

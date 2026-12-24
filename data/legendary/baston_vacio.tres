@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_5cyqr"]
+
+[resource]
+script = ExtResource("1_5cyqr")
+item_base = &"baston_vacio"
+flags = Array[StringName]([&"leg_proyectiles_atraen"])
+stats = Dictionary[StringName, float]({
+&"dano_gravedad_pct": 10.0
+})
+min_level = 15
+id = &"baston_vacio"
+display_name = "Bastón del Vacío"
+description = "Tus proyectiles atraen enemigos antes del impacto. «Todo lo que se va, se va hacia acá.»"

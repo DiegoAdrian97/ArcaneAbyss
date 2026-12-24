@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_sg5j7"]
+
+[resource]
+script = ExtResource("1_sg5j7")
+id = &"arcano.escudo.encadenamiento"
+display_name = "Pacto de tiza"
+description = "Protege aliados y devuelve el agravio al atacante."

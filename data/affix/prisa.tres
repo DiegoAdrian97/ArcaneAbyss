@@ -5,8 +5,10 @@
 [resource]
 script = ExtResource("1_6yo0m")
 stat = &"vel_mov"
-min_value = 2.0
-max_value = 5.0
-per_level = 0.05
+min_value = 3.0
+max_value = 6.0
+per_level = 0.004
+slots = Array[StringName]([&"cabeza", &"torso", &"manos", &"piernas", &"botas", &"arma_secundaria"])
+weight = 0.6
 id = &"prisa"
 display_name = "de la prisa"

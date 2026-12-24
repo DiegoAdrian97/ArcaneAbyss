@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_ua0al"]
+
+[resource]
+script = ExtResource("1_ua0al")
+profession = &"herreria"
+level_req = 2
+cost = Dictionary[StringName, int]({
+&"madera": 2,
+&"mineral": 10
+})
+input_item = &"escudo_madera"
+output_item = &"escudo_hierro"
+xp = 35
+station = &"yunque"
+unlock_flag = &"receta_bram"
+id = &"escudo_hierro"
+display_name = "Escudo de hierro"

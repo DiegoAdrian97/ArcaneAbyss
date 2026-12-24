@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_t4um7"]
+
+[resource]
+script = ExtResource("1_t4um7")
+id = &"fuego.area.persistencia"
+display_name = "Muro ígneo"
+description = "Levanta una pared de fuego que tarda en apagarse."

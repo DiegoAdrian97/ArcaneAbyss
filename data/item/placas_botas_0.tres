@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_ccr8u"]
+
+[resource]
+script = ExtResource("1_ccr8u")
+slot = &"botas"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 1.8,
+&"vida_max": 1.6
+})
+icon_path = "res://assets/textures/iconos/placas_botas_0.png"
+tags = Array[StringName]([&"placas"])
+id = &"placas_botas_0"
+display_name = "Escarpes de recluta"
+description = "Hierro que aguanta lo que vos no."

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_tgr6t"]
+
+[resource]
+script = ExtResource("1_tgr6t")
+school = &"electromancia"
+tier = 3
+max_rank = 3
+exclusive_group = &"rayo_estilo"
+stats_per_rank = Dictionary[StringName, float]({
+&"critico_dano": 10.0,
+&"dano_rayo_pct": 8.0
+})
+icon_path = "res://assets/textures/iconos/talento_electromancia_voltaje.png"
+id = &"electromancia_voltaje"
+display_name = "Voltaje"
+description = "Rayos +8 % y críticos +10 %. Excluye Ramificado."

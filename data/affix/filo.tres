@@ -6,6 +6,7 @@
 script = ExtResource("1_a64mm")
 stat = &"critico_prob"
 max_value = 3.0
-per_level = 0.05
+per_level = 0.008
+slots = Array[StringName]([&"arma_principal", &"arma_secundaria", &"amuleto", &"anillo", &"manos"])
 id = &"filo"
 display_name = "del filo"

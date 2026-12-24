@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_te8mg"]
+
+[resource]
+script = ExtResource("1_te8mg")
+item_base = &"tunica_torso_2"
+flags = Array[StringName]([&"sifon_escudo", &"furia_baja_vida"])
+min_level = 20
+id = &"sudario_avaro"
+display_name = "Sudario del avaro"
+description = "El escudo te paga en maná, y herido pegás más fuerte. «Ni muerto quiso soltar nada.»"

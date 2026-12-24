@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_23asx"]
+
+[resource]
+script = ExtResource("1_23asx")
+slot = &"arma_secundaria"
+category = &"escudo"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 3.5,
+&"mana_max": 6.0
+})
+level_req = 45
+model_path = "res://assets/models/armas/escudo_runico.glb"
+icon_path = "res://assets/textures/iconos/escudo_runico.png"
+id = &"escudo_runico"
+display_name = "Escudo rúnico"
+description = "Las runas absorben parte del ruido."
+metadata/arma = {
+"alcance": 0.0,
+"elemento": "arcano",
+"equilibrio": 35.0,
+"velocidad": 1.0
+}

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BuildPieceDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/build_piece_definition.gd" id="1_pl2yn"]
+
+[resource]
+script = ExtResource("1_pl2yn")
+category = &"estructura"
+scene_path = "res://assets/models/env/aldea/pieza_pared_ventana.glb"
+size = Vector3i(2, 3, 1)
+cost = Dictionary[StringName, int]({
+&"madera": 7,
+&"mineral": 1
+})
+level_req = 2
+id = &"pared_ventana"
+display_name = "Pared con ventana"

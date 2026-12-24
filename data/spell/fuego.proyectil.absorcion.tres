@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_ox5ye"]
+
+[resource]
+script = ExtResource("1_ox5ye")
+id = &"fuego.proyectil.absorcion"
+display_name = "Ascua sanguijuela"
+description = "Quema al blanco y te devuelve parte de su calor como vida."

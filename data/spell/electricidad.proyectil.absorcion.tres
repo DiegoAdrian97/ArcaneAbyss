@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_vkosl"]
+
+[resource]
+script = ExtResource("1_vkosl")
+id = &"electricidad.proyectil.absorcion"
+display_name = "Sanguijuela estática"
+description = "Roba pulso al blanco: vida y maná para vos."

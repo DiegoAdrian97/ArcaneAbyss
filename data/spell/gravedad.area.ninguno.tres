@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_cuhhl"]
+
+[resource]
+script = ExtResource("1_cuhhl")
+id = &"gravedad.area.ninguno"
+display_name = "Suelo pesado"
+description = "Un parche donde cada paso cuesta."

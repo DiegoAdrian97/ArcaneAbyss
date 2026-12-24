@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_64vu1"]
+
+[resource]
+script = ExtResource("1_64vu1")
+profession = &"herreria"
+level_req = 7
+cost = Dictionary[StringName, int]({
+&"esencia": 14,
+&"fragmento_runa": 3,
+&"mineral": 50
+})
+input_item = &"placas_torso_2"
+output_item = &"placas_torso_3"
+output_rarity = &"raro"
+xp = 160
+station = &"yunque"
+id = &"peto_bastion"
+display_name = "Peto de bastión"

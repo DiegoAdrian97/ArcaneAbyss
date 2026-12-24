@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/spell_definition.gd" id="1_ey2aj"]
+
+[resource]
+script = ExtResource("1_ey2aj")
+id = &"fuego.rayo.absorcion"
+display_name = "Sed de la llama"
+description = "Drena calor ajeno y lo convierte en tuyo."

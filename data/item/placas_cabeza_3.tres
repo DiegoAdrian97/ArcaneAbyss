@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_hxfdj"]
+
+[resource]
+script = ExtResource("1_hxfdj")
+slot = &"cabeza"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 2.9000000000000004,
+&"vida_max": 2.6
+})
+level_req = 45
+icon_path = "res://assets/textures/iconos/placas_cabeza_3.png"
+tags = Array[StringName]([&"placas"])
+id = &"placas_cabeza_3"
+display_name = "Yelmo de bastión"
+description = "Hierro que aguanta lo que vos no."

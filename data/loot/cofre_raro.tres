@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_rpurr"]
+
+[resource]
+script = ExtResource("1_rpurr")
+drop_chance = 1.0
+gold_min = 25
+gold_max = 50
+materials = Array[Dictionary]([{
+"chance": 1.0,
+"id": "esencia",
+"max": 3,
+"min": 1
+}, {
+"chance": 0.25,
+"id": "fragmento_runa",
+"max": 1,
+"min": 1
+}])
+id = &"cofre_raro"
+display_name = "Cofre Raro"

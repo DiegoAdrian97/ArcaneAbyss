@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_hoedf"]
+
+[resource]
+script = ExtResource("1_hoedf")
+item_base = &"cuero_botas_2"
+flags = Array[StringName]([&"leg_parpadeo"])
+stats = Dictionary[StringName, float]({
+&"vel_mov": 6.0
+})
+min_level = 20
+id = &"botas_ausente"
+display_name = "Botas del ausente"
+description = "La esquiva te lleva mucho más lejos. «Nunca estaba cuando lo buscaban.»"

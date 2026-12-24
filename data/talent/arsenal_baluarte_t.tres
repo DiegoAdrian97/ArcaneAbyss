@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_8wo1v"]
+
+[resource]
+script = ExtResource("1_8wo1v")
+school = &"arsenal"
+tier = 3
+max_rank = 3
+exclusive_group = &"arma_estilo"
+stats_per_rank = Dictionary[StringName, float]({
+&"armadura": 8.0,
+&"bloqueo_pct": 8.0
+})
+icon_path = "res://assets/textures/iconos/talento_arsenal_baluarte_t.png"
+id = &"arsenal_baluarte_t"
+display_name = "Baluarte"
+description = "+8 % de bloqueo y +8 de armadura. Excluye Frenesí."

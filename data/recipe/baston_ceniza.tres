@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_8yxhx"]
+
+[resource]
+script = ExtResource("1_8yxhx")
+profession = &"encantamiento"
+level_req = 6
+cost = Dictionary[StringName, int]({
+&"esencia": 18,
+&"fragmento_fuego": 2,
+&"madera": 20
+})
+input_item = &"baston_glacial"
+output_item = &"baston_ceniza"
+output_rarity = &"raro"
+xp = 140
+station = &"mesa_encantamiento"
+id = &"baston_ceniza"
+display_name = "Bastón de ceniza"
