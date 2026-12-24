@@ -1,0 +1,8 @@
+ARCANE: ABYSS — versión de prueba local
+
+Jugar: menú Inicio > Arcane Abyss.
+Medir FPS: menú Inicio > Arcane Abyss > Medir rendimiento (deja un informe en la carpeta de datos).
+
+Datos (partidas, opciones, registros): %APPDATA%\ArcaneAbyss
+Requisitos: Windows 10/11 de 64 bits y placa con Vulkan 1.2 (GTX 900 o posterior).
+No usa internet.
