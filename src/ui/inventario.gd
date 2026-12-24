@@ -1,6 +1,7 @@
 extends UiScreen
 ## Inventory: silhouette with 10 slots, 40-slot grid, detail panel with instant comparison.
 
+const U := preload("res://src/ui/ui2.gd")
 const EQUIP_LEFT: Array[StringName] = [&"cabeza", &"torso", &"manos", &"piernas", &"botas"]
 const EQUIP_RIGHT: Array[StringName] = [&"amuleto", &"anillo_1", &"anillo_2", &"arma_principal", &"arma_secundaria"]
 const ERRORS := {&"nivel": "Todavía no tenés el nivel para usarlo.", &"inventario_lleno": "No hay lugar en el inventario.",
@@ -167,26 +168,43 @@ func _draw_figure() -> void:
 
 func _resources() -> Control:
 	var c := GameSession.character
-	var row := UiKit.hbox(30)
-	var ids: Array = [&"oro", &"madera", &"mineral", &"esencia", &"fragmento_runa"]
+	var row := UiKit.hbox(6)
+	var ids: Array = [&"oro", &"madera", &"mineral", &"hierba", &"esencia", &"fragmento_runa"]
 	for id: StringName in c.resources:
 		if not ids.has(id) and int(c.resources[id]) > 0:
 			ids.append(id)
 	for id: StringName in ids:
-		var pair := UiKit.hbox(8)
-		var name_l := UiKit.label(UiKit.RESOURCE_NAMES.get(id, String(id).capitalize()), UiKit.SMALL, UiKit.ASH)
-		pair.add_child(name_l)
-		pair.add_child(UiKit.label(str(int(c.resources.get(id, 0))), UiKit.BODY, UiKit.BONE, UiKit.bold()))
-		var risk := int(c.unsecured.get(id, 0))
-		if risk > 0:
-			pair.add_child(UiKit.label("(%d en riesgo)" % risk, UiKit.SMALL, UiKit.BAD))
-		row.add_child(pair)
+		var tile := UiMaterial.new(id, int(c.resources.get(id, 0)))
+		tile.focus_entered.connect(_show_material.bind(id))
+		tile.mouse_entered.connect(_show_material.bind(id))
+		tile.mouse_exited.connect(func() -> void: _show(_selected))
+		row.add_child(tile)
 	var flow := ScrollContainer.new()
 	flow.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	flow.follow_focus = true
-	flow.custom_minimum_size.y = UiKit.fs(UiKit.BODY) * 1.8
+	flow.custom_minimum_size.y = 78 + UiKit.fs(19) + 14
 	flow.add_child(row)
-	return flow
+	var col := UiKit.vbox(6)
+	col.add_child(UiKit.title("Materiales", UiKit.BODY + 2))
+	col.add_child(flow)
+	return col
+
+func _show_material(id: StringName) -> void:
+	if not is_instance_valid(_detail):
+		return
+	for ch in _detail.get_children():
+		_detail.remove_child(ch)
+		ch.queue_free()
+	var c := GameSession.character
+	_detail.add_child(UiKit.wrap_label(UiKit.RESOURCE_NAMES.get(id, String(id).capitalize()), UiKit.H3 + 4, UiMaterial.color_of(id), 0.0, UiKit.display()))
+	_detail.add_child(UiKit.label("Tenés %d. No ocupa lugar." % int(c.resources.get(id, 0)), UiKit.BODY))
+	_detail.add_child(UiKit.rule())
+	for text in UiMaterial.about(id):
+		if text != "":
+			_detail.add_child(UiKit.wrap_label(text, UiKit.BODY, UiKit.ASH))
+	var risk := int(c.unsecured.get(id, 0))
+	if risk > 0:
+		_detail.add_child(UiKit.wrap_label("%d en riesgo hasta que vuelvas de la expedición." % risk, UiKit.BODY, UiKit.BAD))
 
 func _matches(it: ItemInstance) -> bool:
 	var d := it.definition()
@@ -251,8 +269,7 @@ func _show(uid: String) -> void:
 	var color: Color = UiKit.RARITY.get(it.rarity, UiKit.BONE)
 	var leg := it.legendary()
 	_detail.add_child(UiKit.wrap_label(it.display_name(), UiKit.H3 + 4, color, 0.0, UiKit.display()))
-	var kind: String = UiKit.SLOT_NAMES.get(d.slot, d.category.capitalize()) if d else ""
-	_detail.add_child(UiKit.wrap_label("%s, %s, nivel %d" % [UiKit.RARITY_NAMES[it.rarity], kind.to_lower(), it.level], UiKit.SMALL, UiKit.ASH))
+	U.item_header(_detail, it)
 	if it.favorite or it.junk:
 		_detail.add_child(UiKit.label("Favorito" if it.favorite else "Marcado como basura", UiKit.SMALL, UiKit.BRASS if it.favorite else UiKit.BAD))
 	_detail.add_child(UiKit.rule())
@@ -282,7 +299,7 @@ func _show(uid: String) -> void:
 		if not changed:
 			_detail.add_child(UiKit.label("Sin cambios en tus atributos.", UiKit.SMALL, UiKit.ASH))
 		var err := InventoryService.can_equip(it, slot_id)
-		if err != &"":
+		if err != &"" and err != &"nivel": # el nivel ya está dicho arriba
 			_detail.add_child(UiKit.wrap_label(ERRORS.get(err, "No se puede equipar."), UiKit.SMALL, UiKit.BAD))
 	elif worn:
 		_detail.add_child(UiKit.label("Lo tenés puesto.", UiKit.SMALL, UiKit.BRASS))
@@ -351,6 +368,10 @@ func _use_or_equip(uid: String) -> void:
 
 func _equip_item(uid: String, slot_id: StringName) -> void:
 	var err := InventoryService.equip(uid, slot_id)
+	if err == &"nivel":
+		UiKit.sound(&"error")
+		EventBus.toast.emit(U.level_text(InventoryService.find(uid)) + ".", &"mal")
+		return
 	_report(err)
 	if err == &"":
 		UiKit.sound(&"equipar")

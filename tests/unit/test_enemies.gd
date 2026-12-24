@@ -13,3 +13,14 @@ func test_enemies_arena() -> void:
 		if line.begins_with("ENEMIGOS") or line.begins_with("FALLA") or "SCRIPT ERROR" in line:
 			report.append(line)
 	ok(code == 0 and text.contains("ENEMIGOS OK") and not text.contains("SCRIPT ERROR"), "arena: " + "\n".join(report.slice(0, 30)))
+
+func test_ethereal_spectre_stays_visible() -> void:
+	var e := EnemyFactory.spawn(&"espectro", 3, Vector3.ZERO) as Espectro
+	var solid := e.tint
+	e._set_ethereal(true)
+	for m in EnemyFx.meshes(e.model):
+		ok(m.transparency <= 0.4, "el espectro etéreo se tiene que ver")
+	ok(e._light.visible and e.tint.b > 1.0, "etéreo brilla")
+	e._set_ethereal(false)
+	eq(e.tint, solid, "vuelve a su color")
+	e.free()

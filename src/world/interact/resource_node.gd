@@ -49,6 +49,9 @@ func depleted() -> bool:
 func _refresh() -> void:
 	enabled = not depleted()
 	_visual.visible = enabled
+	if _combatant: # agotada no deja una caja invisible
+		for cs: CollisionShape3D in _combatant.body().find_children("*", "CollisionShape3D", true, false):
+			cs.set_deferred(&"disabled", not enabled)
 
 func _use(_player: Node) -> bool:
 	if depleted():

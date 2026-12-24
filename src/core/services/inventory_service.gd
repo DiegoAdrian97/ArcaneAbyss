@@ -117,7 +117,7 @@ func can_equip(item: ItemInstance, slot: StringName) -> StringName:
 		return &"no_equipable"
 	if not (slot == d.slot or (d.slot == &"anillo" and (slot == &"anillo_1" or slot == &"anillo_2"))):
 		return &"ranura_invalida"
-	if maxi(d.level_req, 1) > _c.level:
+	if item.required_level() > _c.level:
 		return &"nivel"
 	var leg := item.legendary()
 	for s: StringName in _c.equipment:

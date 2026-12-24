@@ -12,6 +12,8 @@ const LIFE_PER_LEVEL := 6.0
 const MANA_PER_LEVEL := 2.0
 const ATTR_PER_LEVEL := 3
 const TALENT_PER_LEVEL := 1
+## Alcance máximo de cualquier habilidad (m).
+const MAX_CAST_RANGE := 24.0
 const REGEN_DELAY := 1.0
 ## Curación en reposo del jugador: arranca tras tantos segundos sin recibir daño y de 0 a 100 % tarda cinco minutos.
 const REST_HEAL_DELAY := 30.0

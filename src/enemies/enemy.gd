@@ -631,7 +631,7 @@ func summon(a: Dictionary) -> void:
 	var count := mini(int(a.get("count", 2)), int(a.get("max", 3)) - _alive_summons())
 	for i in count:
 		var p := global_position + Vector3.FORWARD.rotated(Vector3.UP, rotation.y + (i - (count - 1) * 0.5) * 1.3) * 2.2
-		var e := EnemyFactory.spawn(def.summons[i % def.summons.size()], level, EnemyFx.ground_point(get_world_3d(), p),
+		var e := EnemyFactory.spawn(def.summons[i % def.summons.size()], level, EnemyFx.free_spot(get_world_3d(), global_position, p),
 			{"parent": get_parent(), "state": &"aparicion", "group": group_id, "summoned": true})
 		if e:
 			_summons.append(e)

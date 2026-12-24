@@ -19,6 +19,12 @@ var rerolls: int = 0
 func definition() -> ItemDefinition:
 	return Database.get_def(&"item", base_id) as ItemDefinition
 
+## Nivel que hace falta para ponérselo. Nunca más que la potencia del objeto: lo que cae, se compra o se
+## fabrica a tu altura siempre te lo podés poner.
+func required_level() -> int:
+	var d := definition()
+	return clampi(d.level_req, 1, maxi(1, level)) if d else 1
+
 func legendary() -> LegendaryDefinition:
 	if legendary_id == &"":
 		return null

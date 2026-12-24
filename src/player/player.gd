@@ -82,6 +82,7 @@ func _ready() -> void:
 	caster.name = "SpellCaster"
 	add_child(caster)
 	look_yaw = rotation.y
+	_tick_look = Vector2(look_yaw, look_pitch)
 	respawn_point = global_transform
 	($WaterSensor as Area3D).area_entered.connect(_on_area.bind(1))
 	($WaterSensor as Area3D).area_exited.connect(_on_area.bind(-1))

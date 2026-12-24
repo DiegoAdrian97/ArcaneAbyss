@@ -54,7 +54,7 @@ func attack(origin: Vector3, dir: Vector3) -> void:
 	s.form = &"proyectil"
 	s.damage *= BOLT_MULT
 	s.speed = 38.0
-	s.range = 24.0
+	s.range = Formulas.MAX_CAST_RANGE
 	s.radius = 0.3
 	SpellProjectile.spawn(owner_c, s, origin, dir, {"plain": true})
 	MagicUtil.sfx("lanzar_%s" % element, origin, -6.0)

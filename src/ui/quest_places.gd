@@ -10,7 +10,7 @@ const RETRY_SECONDS := 15.0
 
 static var _index: Dictionary = {}
 static var _level := 0
-static var _missed: Dictionary = {} ## id -> segundo de la última búsqueda fallida
+static var _scanned := -INF ## segundo del último recorrido del árbol
 
 static func _root() -> Node3D:
 	return World.current.level_root if is_instance_valid(World.current) and is_instance_valid(World.current.level_root) else null
@@ -20,21 +20,16 @@ static func find(id: StringName) -> Dictionary:
 	var root := _root()
 	if root == null or id == &"":
 		return {}
-	if _level != root.get_instance_id():
-		_level = root.get_instance_id()
-		_index = UiMap.places(root)
-		_missed.clear()
-	var hit: Dictionary = _index.get(id, {})
-	if not hit.is_empty() and not is_instance_valid(hit.node):
-		hit = {}
-	if hit.is_empty():
-		var now := Time.get_ticks_msec() / 1000.0
-		if now - float(_missed.get(id, -INF)) < RETRY_SECONDS:
+	var now := Time.get_ticks_msec() / 1000.0
+	var hit: Dictionary = _index.get(id, {}) if _level == root.get_instance_id() else {}
+	if hit.is_empty() or not is_instance_valid(hit.node):
+		if _level == root.get_instance_id() and now - _scanned < RETRY_SECONDS:
 			return {}
+		_level = root.get_instance_id()
+		_scanned = now
 		_index = UiMap.places(root)
 		hit = _index.get(id, {})
 		if hit.is_empty():
-			_missed[id] = now
 			return {}
 	return _live(id, hit)
 
@@ -56,7 +51,7 @@ static func of_step(step: QuestStep) -> Dictionary:
 		place = find(step.target)
 	if place.is_empty() and step.type == &"collect":
 		place = _nearest(&"interactable", func(n: Node) -> bool:
-			return n is ResourceNode and StringName((n as ResourceNode).kind) == step.target and not (n as ResourceNode).is_done(),
+			return n is ResourceNode and StringName((n as ResourceNode).kind) == step.target and not (n as ResourceNode).depleted(),
 			LootDrop.resource_name(step.target))
 	if place.is_empty() and step.type in [&"kill", &"boss"]:
 		var def := Database.get_def(&"enemy", step.target) as EnemyDefinition

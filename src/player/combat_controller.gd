@@ -321,9 +321,9 @@ func _sweep(arc: Array, from_p: float, to_p: float, heavy: bool) -> void:
 			# El piso no chispea: solo superficies verticales.
 			if not wall.is_empty() and absf((wall.normal as Vector3).y) < 0.7:
 				_sparked = true
-				var woods := (wall.collider as Node).get_parent() as Vegetation
-				if woods and not woods.tree_near(wall.position).is_empty():
-					woods.chop(woods.tree_near(wall.position), player.global_position)
+				var tree := Vegetation.tree_of(wall)
+				if not tree.is_empty():
+					((wall.collider as Node).get_parent() as Vegetation).chop(tree, player.global_position)
 					player.head.add_recoil(1.2)
 					continue
 				_sparks(wall.position, wall.normal)

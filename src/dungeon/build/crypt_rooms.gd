@@ -104,7 +104,8 @@ func combate_m1(c: C) -> void:
 	c.prop(&"escombros", 1.8, 14.2, 110)
 	c.mark(&"centro", 5, 8)
 	c.marks(&"melee", [Vector2(5.0, 5.6), Vector2(10.6, 7.4), Vector2(6.0, 10.6), Vector2(8.0, 3.6), Vector2(3.0, 6.0)])
-	c.marks(&"ranged", [Vector2(14.0, 3.6), Vector2(1.8, 12.0), Vector2(12.6, 1.8)])
+	c.marks(&"ranged", [Vector2(1.8, 12.0), Vector2(9.4, 1.8)])
+	c.mark(&"ranged", 14.0, 3.6, 1.05)
 	c.mark(&"ranged", 11.8, 3.8, 1.05)
 	c.marks(&"heavy", [Vector2(5.6, 8.0)])
 	c.marks(&"detritus", [Vector2(14.2, 14.0), Vector2(6.0, 1.6), Vector2(1.6, 9.8), Vector2(10.0, 14.4)])
@@ -439,7 +440,7 @@ func biblioteca(c: C) -> void:
 	c.web(0.65, 0.65, 4.6, 45)
 	c.web(15.35, 0.65, 4.4, -45)
 	c.mark(&"centro", 8, 11)
-	c.marks(&"melee", [Vector2(7.0, 8.0), Vector2(12.0, 12.0)])
+	c.marks(&"melee", [Vector2(6.2, 8.4), Vector2(12.0, 12.0)])
 	c.marks(&"ranged", [Vector2(14.0, 3.0), Vector2(2.6, 14.0)])
 	c.marks(&"detritus", [Vector2(14.0, 14.0), Vector2(13.0, 8.0)])
 

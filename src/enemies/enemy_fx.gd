@@ -109,5 +109,15 @@ static func ground_point(world: World3D, pos: Vector3, depth: float = 30.0) -> V
 	var hit := world.direct_space_state.intersect_ray(q)
 	return hit.position if hit else pos
 
+## Lugar donde puede aparecer alguien que viene de `from`: nunca del otro lado de una pared ni sobre un vacío.
+static func free_spot(world: World3D, from: Vector3, want: Vector3) -> Vector3:
+	var a := from + Vector3.UP
+	var b := Vector3(want.x, a.y, want.z)
+	var hit := world.direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(a, b, 1))
+	if hit:
+		b = a + a.direction_to(b) * maxf(a.distance_to(hit.position) - 0.7, 0.0)
+	var down := world.direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(b, b + Vector3.DOWN * 3.0, 1))
+	return down.position if down else from
+
 static func clear_line(world: World3D, from: Vector3, to: Vector3) -> bool:
 	return world.direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 1)).is_empty()

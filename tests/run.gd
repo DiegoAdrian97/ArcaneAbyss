@@ -31,7 +31,7 @@ func _run() -> void:
 				continue
 			total += 1
 			suite.call(&"reset")
-			suite.call(name)
+			await suite.call(name)
 			var errors: Array = suite.get(&"failures")
 			if not errors.is_empty() or suite.get(&"asserts") == 0:
 				failed += 1

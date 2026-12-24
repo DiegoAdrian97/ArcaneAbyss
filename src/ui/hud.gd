@@ -453,6 +453,10 @@ func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 		return
 	var text := "Bloqueado" if r.blocked and r.final < 1.0 else ("Esquivado" if r.dodged else str(roundi(r.final)))
 	var color: Color = UiKit.ELEMENT.get(hit.element, UiKit.BONE)
+	var ghost := target.owner_actor as Espectro
+	if ghost and ghost.ethereal:
+		text += " etéreo"
+		color = Color(0.35, 0.8, 1.0)
 	_numbers.append({"pos": target.aim_point() + Vector3(randf_range(-0.25, 0.25), 0.4, randf_range(-0.25, 0.25)),
 		"text": text + ("!" if r.crit else ""), "color": color.lightened(0.25), "size": 40 if r.crit else (22 if hit.tags.has(&"dot") else 28), "t": 0.0})
 	if _numbers.size() > 40:
@@ -552,8 +556,9 @@ func _update_player(_delta: float) -> void:
 	for i in _skills.size():
 		var s := _skills[i]
 		var spec := _spec(s.spell)
-		s.lacks_mana = spec != null and spec.cost > c.mana
-		s.cost = roundi(spec.cost) if spec else 0
+		var cost: float = (caster as SpellCaster).cost_of(spec) if spec and caster is SpellCaster else 0.0
+		s.lacks_mana = cost > c.mana
+		s.cost = roundi(cost)
 		if spec and caster and caster.has_method(&"cooldown_left"):
 			s.set_cooldown(float(caster.call(&"cooldown_left", s.spell)), spec.cooldown)
 	var sig := ""

@@ -314,7 +314,7 @@ func kill(e: Enemy, seconds: float = 40.0) -> bool:
 			return false
 		var at := e.global_position
 		if flat_dist(player.global_position, at) > 2.0:
-			if flat_dist(player.global_position, at) > 14.0 or absf(at.y - player.global_position.y) > 2.0:
+			if flat_dist(player.global_position, at) > 14.0 or absf(at.y - player.global_position.y) > 1.5:
 				await teleport(route(player.global_position, at)[-1] if route(player.global_position, at).size() > 0 else at)
 			await walk_line(at, 1.7, 0.5)
 			ticks += 30
@@ -631,39 +631,57 @@ func clear_around(at: Vector3, radius: float) -> void:
 			await kill(e)
 
 
+func pick_up(kind: StringName) -> void:
+	await frames(60)
+	for d: Node in World.current.drops.get_children():
+		var drop := d as LootDrop if is_instance_valid(d) else null
+		if drop and drop.resource == kind and not drop.is_queued_for_deletion():
+			await walk_line(drop.global_position, 0.4, 3.0)
+			await frames(20)
+
+
+## Tala árboles comunes del decorado, a golpes.
+func chop_wood(want: int) -> void:
+	var woods := World.current.level_root.find_children("*", "Vegetation", true, false)[0] as Vegetation
+	for cell: Vector2i in woods.get("_trees"):
+		if GameSession.resource(&"madera") >= want:
+			break
+		var tree: Dictionary = woods.get("_trees")[cell][0]
+		var trunk: Vector3 = (tree["xf"] as Transform3D).origin
+		var stand := trunk + Vector3(1.8, 0, 0.4)
+		stand.y = World.current.level_root.call(&"height_at", stand.x, stand.z)
+		if absf(trunk.x) > 200.0 or absf(trunk.z) > 200.0 or absf(stand.y - trunk.y) > 0.8:
+			continue
+		await teleport(stand)
+		await frames(30)
+		await clear_around(player.global_position, 12.0)
+		if flat_dist(player.global_position, trunk) > 2.2:
+			await teleport(stand)
+		for i in 6:
+			if woods.is_felled(tree):
+				break
+			face(trunk + Vector3.UP * 1.2)
+			await press(PlayerCommand.ATTACK)
+			await frames(45)
+		await pick_up(&"madera")
+	check(GameSession.resource(&"madera") >= want, "s4 juntar madera", "tengo %d de %d" % [GameSession.resource(&"madera"), want])
+
+
 func s4() -> void:
 	const Q := &"s4_materiales"
 	await talk(&"ysra", ["¿Precisás algo?", "Junto lo del invierno.", "Hecho."], "s4 pedido de Ysra")
-	for kind: StringName in [&"madera", &"hierba"]:
-		var nodes := get_tree().get_nodes_in_group(&"interactable").filter(func(n: Node) -> bool:
-			return n is ResourceNode and (n as ResourceNode).kind == String(kind))
-		var want := 20 if kind == &"madera" else 8
-		for n: ResourceNode in nodes:
-			if GameSession.resource(kind) >= want:
-				break
-			if n.depleted():
-				continue
-			if not await go(n.global_position, 1.6, "recurso " + String(n.uid)):
-				continue
-			await clear_around(player.global_position, 12.0)
-			if kind == &"madera":
-				for i in 8:
-					if n.depleted():
-						break
-					face(n.global_position + Vector3.UP * 1.2)
-					await press(PlayerCommand.ATTACK)
-					await frames(40)
-			else:
-				await use(n, "s4 juntar hierba")
-			await frames(60)
-			for d: Node in World.current.drops.get_children():
-				if not is_instance_valid(d):
-					continue
-				var drop := d as LootDrop
-				if drop and drop.resource == kind and not drop.is_queued_for_deletion():
-					await walk_line(drop.global_position, 0.4, 3.0)
-					await frames(20)
-		check(GameSession.resource(kind) >= want, "s4 juntar " + kind, "tengo %d de %d (%d fuentes)" % [GameSession.resource(kind), want, nodes.size()])
+	await chop_wood(20)
+	var herbs := get_tree().get_nodes_in_group(&"interactable").filter(func(n: Node) -> bool:
+		return n is ResourceNode and (n as ResourceNode).kind == "hierba")
+	for n: ResourceNode in herbs:
+		if GameSession.resource(&"hierba") >= 8:
+			break
+		if n.depleted() or not await go(n.global_position, 1.6, "recurso " + String(n.uid)):
+			continue
+		await clear_around(player.global_position, 12.0)
+		await use(n, "s4 juntar hierba")
+		await pick_up(&"hierba")
+	check(GameSession.resource(&"hierba") >= 8, "s4 juntar hierba", "tengo %d" % GameSession.resource(&"hierba"))
 	await talk(&"ysra", ["¿Precisás algo?", "Acá está la leña y la hierba.", "La capucha."], "s4 entregar")
 	await passed(Q, "elegir")
 

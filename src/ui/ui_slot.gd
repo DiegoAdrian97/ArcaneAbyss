@@ -43,6 +43,9 @@ func _draw() -> void:
 		if item.junk:
 			draw_line(Vector2(11, 11), Vector2(25, 25), UiKit.BAD, 3.0, true)
 			draw_line(Vector2(25, 11), Vector2(11, 25), UiKit.BAD, 3.0, true)
+		if item.definition() and item.definition().slot != &"" and item.required_level() > GameSession.character.level:
+			draw_rect(r.grow(-5), Color(UiKit.BAD, 0.16))
+			draw_string(f, Vector2(9, UiKit.fs(17) + 4), "nv %d" % item.required_level(), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(17), UiKit.BAD)
 		if item.broken():
 			draw_polyline([Vector2(10, size.y - 10), Vector2(size.x * 0.4, size.y * 0.55), Vector2(size.x * 0.55, size.y * 0.62), Vector2(size.x - 12, 14)], UiKit.BAD, 2.0, true)
 	if has_focus():

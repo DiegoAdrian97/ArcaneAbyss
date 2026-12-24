@@ -238,6 +238,8 @@ func _physics_process(delta: float) -> void:
 				var cs := CollisionShape3D.new()
 				cs.shape = s[0]
 				cs.transform = s[1]
+				if not s[2].is_empty():
+					cs.set_meta(&"tree", s[2])
 				body.add_child(cs)
 			add_child(body)
 			_bodies[cell] = body
@@ -249,27 +251,17 @@ func is_felled(tree: Dictionary) -> bool:
 	return int(GameSession.world.opened.get(tree["uid"], 0)) >= GameSession.world.day
 
 
-## Árbol cuyo tronco está en ese punto ({} = ninguno).
-func tree_near(point: Vector3) -> Dictionary:
-	var best := {}
-	var best_d := 2.2
-	var here := Vector2i((Vector2(point.x, point.z) / BODY_CELL).floor())
-	for dz in range(-1, 2):
-		for dx in range(-1, 2):
-			for t: Dictionary in _trees.get(here + Vector2i(dx, dz), []):
-				var at: Vector3 = (t["xf"] as Transform3D).origin
-				var d := Vector2(at.x - point.x, at.z - point.z).length()
-				if d < best_d and not is_felled(t):
-					best_d = d
-					best = t
-	return best
+## Árbol del tronco que tocó un rayo ({} = roca, raíz, pared… o ya talado).
+static func tree_of(hit: Dictionary) -> Dictionary:
+	var body := hit.get("collider") as StaticBody3D
+	if body == null or not body.get_parent() is Vegetation:
+		return {}
+	var tree: Dictionary = (body.shape_owner_get_owner(body.shape_find_owner(hit["shape"])) as Node).get_meta(&"tree", {})
+	return {} if tree.is_empty() or (body.get_parent() as Vegetation).is_felled(tree) else tree
 
 
-## Para Interactor: lo que hay que mostrar al apuntar a ese punto.
-func target_at(point: Vector3) -> Node:
-	var tree := tree_near(point)
-	if tree.is_empty():
-		return null
+## Para Interactor: lo que hay que mostrar al apuntar a ese árbol.
+func target_for(tree: Dictionary) -> Node:
 	if not is_instance_valid(_target) or _target.tree["uid"] != tree["uid"]:
 		if is_instance_valid(_target):
 			_target.queue_free()

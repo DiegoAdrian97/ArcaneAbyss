@@ -58,8 +58,10 @@ func _find() -> Node:
 			if wall.is_empty() or (wall.position as Vector3).distance_to(at) < 0.5:
 				best = a
 				best_dot = d
-	if best == null and not hit.is_empty() and (hit.collider as Node).get_parent() is Vegetation:
-		return ((hit.collider as Node).get_parent() as Vegetation).target_at(hit.position)
+	if best == null and not hit.is_empty():
+		var tree := Vegetation.tree_of(hit)
+		if not tree.is_empty():
+			return ((hit.collider as Node).get_parent() as Vegetation).target_for(tree)
 	return best
 
 ## Contrato de botín automático: grupo "pickup_auto" con método collect(player).

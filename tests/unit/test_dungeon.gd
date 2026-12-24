@@ -48,3 +48,27 @@ func test_room_scenes_match_catalog() -> void:
 		if def.role != &"pasillo" and def.role != &"entrada":
 			ok(not room.markers(&"centro").is_empty(), "%s sin centro" % id)
 		room.free()
+
+## Un puesto metido en una tarima o una columna deja al enemigo escondido y a cubierto de todos los golpes.
+func test_spawn_points_are_clear() -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	for id: StringName in RoomCatalog.ROOMS:
+		var room := RoomCatalog.scene(id).instantiate() as RoomTemplate
+		tree.root.add_child(room)
+		room.assemble([])
+		await tree.physics_frame
+		await tree.physics_frame
+		var space := room.get_world_3d().direct_space_state
+		for role: StringName in [&"melee", &"ranged", &"heavy", &"elite", &"boss"]:
+			for m in room.markers(role):
+				var q := PhysicsShapeQueryParameters3D.new()
+				var body := CapsuleShape3D.new()
+				body.radius = 0.5
+				body.height = 1.7
+				q.shape = body
+				q.collision_mask = 1
+				q.transform.origin = m.global_position + Vector3.UP * 1.05
+				ok(space.intersect_shape(q, 1).is_empty(), "%s: puesto %s tapado en %s" % [id, role, m.position])
+				var floor_hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(m.global_position + Vector3.UP, m.global_position + Vector3.DOWN * 0.5, 1))
+				ok(not floor_hit.is_empty(), "%s: puesto %s sin piso en %s" % [id, role, m.position])
+		room.free()

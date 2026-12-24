@@ -102,7 +102,9 @@ static func spec(key: StringName) -> SpellSpec:
 
 ## Name, kind and real totals of an item, plain text (tooltips).
 static func item_tip(it: ItemInstance) -> String:
-	var lines := PackedStringArray([it.display_name(), "%s, nivel %d" % [UiKit.RARITY_NAMES[it.rarity], it.level]])
+	var lines := PackedStringArray([it.display_name(), "%s, potencia %d" % [UiKit.RARITY_NAMES[it.rarity], it.level]])
+	if level_text(it) != "":
+		lines.append(level_text(it))
 	var totals := it.stat_totals()
 	for s: StringName in totals:
 		lines.append("%s %s" % [UiKit.stat_name(s), UiKit.stat_value(s, totals[s], true)])
@@ -110,14 +112,31 @@ static func item_tip(it: ItemInstance) -> String:
 		lines.append("Roto")
 	return "\n".join(lines)
 
+## "Pide nivel 12 (tenés 7)"; "" si no es para ponerse.
+static func level_text(it: ItemInstance) -> String:
+	var d := it.definition()
+	if d == null or d.slot == &"":
+		return ""
+	var mine := GameSession.character.level
+	return "Pide nivel %d" % it.required_level() + (" (tenés %d)" % mine if it.required_level() > mine else "")
+
+## Rareza, tipo y potencia; debajo, qué nivel pide, en rojo si no llegás.
+static func item_header(col: Container, it: ItemInstance) -> void:
+	var d := it.definition()
+	var kind: String = UiKit.SLOT_NAMES.get(d.slot, String(d.category).capitalize()) if d else ""
+	var worn_kind := d != null and d.slot != &""
+	col.add_child(UiKit.wrap_label("%s, %s" % [UiKit.RARITY_NAMES[it.rarity], kind.to_lower()] + (", potencia %d" % it.level if worn_kind else ""), UiKit.SMALL, UiKit.ASH))
+	if worn_kind:
+		var short := it.required_level() > GameSession.character.level
+		col.add_child(UiKit.label(level_text(it), UiKit.SMALL + 1, UiKit.BAD if short else UiKit.GOOD, UiKit.bold()))
+
 ## Item header and stats into `col`; with `compare`, what would change on equipping it.
 static func item_card(col: Container, it: ItemInstance, compare := true) -> void:
 	var d := it.definition()
 	var color: Color = UiKit.RARITY.get(it.rarity, UiKit.BONE)
 	var title := it.display_name() + (" +%d" % it.upgrade if it.upgrade > 0 else "") + (" ×%d" % it.count if it.count > 1 else "")
 	col.add_child(UiKit.wrap_label(title, UiKit.H3, color, 0.0, UiKit.display()))
-	var kind: String = UiKit.SLOT_NAMES.get(d.slot, String(d.category).capitalize()) if d else ""
-	col.add_child(UiKit.wrap_label("%s, %s, nivel %d" % [UiKit.RARITY_NAMES[it.rarity], kind.to_lower(), it.level], UiKit.SMALL, UiKit.ASH))
+	item_header(col, it)
 	col.add_child(UiKit.rule())
 	var totals := it.stat_totals()
 	for s: StringName in totals:

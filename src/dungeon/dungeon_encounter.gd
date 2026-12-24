@@ -26,7 +26,10 @@ func activate(parent: Node) -> void:
 		var k := int(used.get(role, 0))
 		used[role] = k + 1
 		# Si sobran enemigos para los puestos, se corren al costado.
-		var pos: Vector3 = pool[k % pool.size()] + Vector3(k / pool.size() * 1.2, 0.1, 0)
+		var pos: Vector3 = pool[k % pool.size()]
+		if k >= pool.size():
+			pos = EnemyFx.free_spot(get_world_3d(), pos, pos + Vector3(k / pool.size() * 1.2, 0, 0))
+		pos.y += 0.1
 		var opts := {"parent": parent, "group": StringName(name), "elite": i < elites}
 		if boss:
 			opts.arena_radius = 11.0

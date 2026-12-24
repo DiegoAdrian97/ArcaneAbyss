@@ -44,7 +44,12 @@ func _ready() -> void:
 				UiManager.close()
 				await _frames(1)
 			"dar":
-				InventoryService.add(LootService.make_item(StringName(v.get_slice(",", 0)), 1))
+				InventoryService.add(LootService.make_item(StringName(v.get_slice(",", 0)), maxi(1, v.get_slice(",", 1).to_int() if "," in v else 1)))
+			"recurso":
+				GameSession.add_resource(StringName(v.get_slice(",", 0)), v.get_slice(",", 1).to_int())
+			"enfocar":
+				(UiManager.get_child(-1).find_child(v, true, false) as Control).grab_focus()
+				await _frames(2)
 			"hechizo":
 				GameSession.character.loadout[&"q"] = StringName(v)
 				EventBus.loadout_changed.emit()

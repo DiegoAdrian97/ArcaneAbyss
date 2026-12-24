@@ -17,7 +17,7 @@ var _next := 0.0
 var _falling: Array[Dictionary] = []
 
 func _begin(origin: Vector3, dir: Vector3) -> void:
-	_center = MagicUtil.aim_ground(self, owner_c.world_position(), origin, dir, 30.0)
+	_center = MagicUtil.aim_ground(self, owner_c.world_position(), origin, dir, Formulas.MAX_CAST_RANGE)
 	left = COUNT * INTERVAL + FALL + 0.5
 	SpellVfx.telegraph(_center, ZONE, 1.5, spec.color)
 
