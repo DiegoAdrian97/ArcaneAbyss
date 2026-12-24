@@ -254,7 +254,7 @@ func test_freeze_shatter_anima_and_gravity() -> void:
 func test_caps() -> void:
 	var c := _scene()
 	c.free_mode = true
-	var zone := _spec("fuego.area.ninguno", c)
+	var zone := _spec("hielo.area.ninguno", c)
 	for i in 12:
 		_dummy(Vector3(cos(i) * 2.0, 0, -6 + sin(i) * 2.0))
 	_cast(c, zone)
@@ -341,7 +341,7 @@ func test_legendary_hooks() -> void:
 	_sim(3.0)
 	st.remove_source(&"t")
 	st.add_flag(&"t", &"leg_proyectiles_atraen")
-	var far := foes[3].body()
+	var far := foes[1].body()
 	var x := far.position.x
 	_cast(c, _spec("fuego.proyectil.ninguno", c))
 	_sim(0.4)
@@ -355,6 +355,7 @@ func test_legendary_hooks() -> void:
 	eq(me.world_position().z, -5.0, "parpadeo 5 m")
 	st.remove_source(&"t")
 	st.add_flag(&"t", &"leg_salvar_muerte")
+	me.dodge_time = 0.0
 	var deaths := [0]
 	me.died.connect(func(_h: HitInfo) -> void: deaths[0] += 1)
 	_enemy_hit(foes[0], me, 100000.0)
