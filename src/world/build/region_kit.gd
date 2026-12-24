@@ -364,7 +364,7 @@ func trigger(parent: Node3D, id: String, x: float, z: float, size: Vector3, titl
 
 
 func spawner(parent: Node3D, id: String, x: float, z: float, enemies: Array, count: int, lo: int, hi: int,
-		radius: float = 6.0, night: bool = false) -> void:
+		radius: float = 6.0, night: bool = false) -> EnemySpawner:
 	var s: EnemySpawner = NightSpawner.new() if night else EnemySpawner.new()
 	s.spawner_id = StringName("valle/" + id)
 	var ids: Array[StringName] = []
@@ -376,3 +376,23 @@ func spawner(parent: Node3D, id: String, x: float, z: float, enemies: Array, cou
 	s.level_max = hi
 	s.radius = radius
 	add(parent, s, x, z, 0.0, 0.0, "Spawner_" + id)
+	return s
+
+
+## Group that is there only while its quest is active.
+func quest_spawner(parent: Node3D, quest_id: String, id: String, x: float, z: float, enemies: Array, count: int, level: int,
+		radius: float = 6.0, elite: float = 0.0) -> void:
+	var s := spawner(parent, id, x, z, enemies, count, level, level, radius)
+	s.only_quest = StringName(quest_id)
+	s.elite_chance = elite
+
+
+func siege(parent: Node3D, id: String, look: String, x: float, z: float, waves: Array, level: int, from := Vector3.ZERO, ring: float = 10.0) -> void:
+	var q := Siege.new()
+	q.look = look
+	q.quest_id = StringName(id)
+	q.waves = waves
+	q.level = level
+	q.from = from
+	q.ring = ring
+	interact(parent, q, id, x, z)

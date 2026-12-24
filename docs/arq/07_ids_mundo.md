@@ -67,6 +67,16 @@
 | `engranaje_almacen` / `montar_engranaje` | interact | granja quemada / ascensor | |
 | `runa_electricidad_torre` | secreto | veleta de la Atalaya, clima `tormenta` | el mundo llama `GameSession.unlock_rune(&"electricidad")` |
 | `ermita_glifos` | secreto | Ermita Hundida (185,110) | orden cuervo, ojo, agua → `unlock_rune(&"arcano")` y `unlock_rune(&"escudo")` |
+| `fisura_valle` | interact ×3 | Valle (−77,10) (52,−118) (150,38) | `v1_costuras`: 3 enemigos en cada una |
+| `guarida_colmillo` / `guarida_botin` | reach / interact | Valle (−171,−88) | `v3_colmillo`: `acechador_colmillo` y 3 crías |
+| `claro_rayo` / `mastil_rayo` / `tormenta_centro` | reach / interact ×3 / oleadas | Valle (151,−93) | `v4_tormenta`: 2 oleadas |
+| `caravana_tobias` / `carga_caravana` | reach / interact ×3 | Valle (72,11) | `v5_caravana`: 3 `hechicero`, 2 `esbirro_oseo` |
+| `camposanto` / `tumba_abierta` / `lapida_sin_nombre` | reach / interact ×4 / interact | Valle (63,170) | `v6_camposanto`: 4 `espectro` |
+| `ermita_hundida` / `inscripcion_ermita` / `altar_ermita` | reach / interact ×3 / interact | Valle (185,110) | `v8_letra` |
+| `badajo_mudo` | interact | Santuario Mudo | `v10_campanero`: `espectro_campanero` |
+| `faro_rescoldo` / `asedio_rescoldo` | interact ×3 / oleadas | alrededores y puerta norte de Rescoldo | `v11_noche`: 4 oleadas |
+| `corazon_fractura` | interact | Primera Fractura | `v12_primero`: `guardian_primero` |
+| `banco_rescoldo` | banco de hechizos | Rescoldo | marca de `v9_mano` |
 | `ysra` `bram` `lio` `tobias` `nara` `guardia` `aldeano` `aldeana` | NPC | Valle | |
 | `aurelio` `selene` `vera` `erudito` `voss` `olmo` `perpetua` `sabas` | NPC | Ciudad | |
 | `ona` `ciro` `mara` `beno` `rufina` | NPC | Palafitos | |
@@ -83,4 +93,4 @@
 Pistas: `pista_santuario` campana · `pista_ermita` Ermita Hundida · `pista_torre` Atalaya · `pista_tronco` orilla del Pardo (atajo del tronco) · `pista_reja` Atalaya · `pista_cuervos` cofre oculto (tres cuervos) · `pista_pared` cripta (pared ilusoria) · `pista_abismo` El Vacío.
 
 ## Enemigos usados por pasos
-`acechador` `guardian` `esbirro_oseo` `custodio` `madre_ecos` `coloso_prismatico` `archimaga_selene` `gran_inquisidor` `primer_arcanista` `espectro_pantano` `acechador_hielo` `guardian_hielo` `hechicero` `invocador` (y "élite" para `contrato_elite`).
+`acechador` `guardian` `esbirro_oseo` `custodio` `madre_ecos` `coloso_prismatico` `archimaga_selene` `gran_inquisidor` `primer_arcanista` `espectro` `acechador_colmillo` `espectro_campanero` `guardian_primero` `espectro_pantano` `acechador_hielo` `guardian_hielo` `hechicero` `invocador` (y "élite" para `contrato_elite`).

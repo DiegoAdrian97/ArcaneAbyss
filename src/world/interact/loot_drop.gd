@@ -65,23 +65,23 @@ func _setup() -> void:
 	add_child(Props.label(text, color, Vector3(0, 0.55, 0)))
 	var h: float = BEAM.get(rarity, 0.0)
 	if h > 0.0:
-		add_child(_beam(color, h))
+		add_child(beam(color, h * 1.4, 0.55))
 		add_child(Props.light(color, 0.6, 2.5, Vector3(0, 0.4, 0)))
 	if rarity == &"legendario" or rarity == &"mitico":
 		sound(StringName("botin_" + rarity))
 
 static var _beams: Dictionary = {}
 
-static func _beam(color: Color, height: float) -> MeshInstance3D:
+static func beam(color: Color, height: float, width: float) -> MeshInstance3D:
 	if not _beams.has(color):
 		_beams[color] = MaterialLibrary.shader_material("haz")
 		_beams[color].set_shader_parameter(&"color", color)
 	var quad := QuadMesh.new()
-	quad.size = Vector2(0.55, height * 1.4)
+	quad.size = Vector2(width, height)
 	quad.material = _beams[color]
 	var mi := MeshInstance3D.new()
 	mi.mesh = quad
-	mi.position.y = height * 0.7
+	mi.position.y = height * 0.5
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi
 

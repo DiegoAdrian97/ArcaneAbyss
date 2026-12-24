@@ -151,8 +151,8 @@ func _dressing(p: Node3D) -> void:
 			# cart and hay by the south path
 			["carro", -16.5, 167, 0.7], ["heno", -14.5, 165.5], ["costal", -15.5, 169], ["barril", -13.6, 168.2],
 			# tavern terrace
-			["mesa", -8, 153.5], ["silla", -9.35, 153.3, 1.57], ["silla", -6.65, 153.9, -1.57], ["barril", -5.6, 156],
-			["barril", -5, 155], ["olla", -8.2, 156], ["mesa", -4, 150], ["silla", -4, 148.65, 0.0],
+			["mesa", -8, 153.5], ["silla", -9.35, 153.3, -1.57], ["silla", -6.65, 153.9, 1.57], ["barril", -5.6, 156],
+			["barril", -5, 155], ["olla", -8.2, 156], ["mesa", -4, 150], ["silla", -4, 148.65, PI],
 			# market goods
 			["caja", -27.5, 158.5], ["caja", -27.3, 159.8], ["costal", -30.8, 158.2], ["barril", -11, 138.4],
 			["caja", -7.5, 141.5], ["costal", -33, 137.5],

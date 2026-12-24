@@ -35,7 +35,10 @@ static func model(name: String, size: Vector3, color: Color) -> Node3D:
 			paths.append(k + name + ".glb")
 	for p in paths:
 		if p != "" and ResourceLoader.exists(p):
-			return (load(p) as PackedScene).instantiate() as Node3D
+			var n := (load(p) as PackedScene).instantiate() as Node3D
+			for far: Node in n.find_children("*_lod[1-9]", "MeshInstance3D", true, false):
+				(far as MeshInstance3D).visible = false # suelto se ve siempre de cerca
+			return n
 	var root := Node3D.new()
 	if not _made(name, root):
 		root.add_child(box(size, color, Vector3(0, size.y * 0.5, 0)))
@@ -45,31 +48,31 @@ static func model(name: String, size: Vector3, color: Color) -> Node3D:
 static func _made(name: String, root: Node3D) -> bool:
 	match name:
 		"muneco":
-			_part(root, _drum(0.07, 0.08, 1.75), "madera_viga", Vector3(0, 0.87, 0))
-			_part(root, _drum(0.05, 0.05, 1.15), "madera_viga", Vector3(0, 1.32, 0), Vector3(0, 0, PI / 2.0))
-			_part(root, _drum(0.2, 0.25, 0.72), "paja", Vector3(0, 1.08, 0))
+			part(root, drum(0.07, 0.08, 1.75), "madera_viga", Vector3(0, 0.87, 0))
+			part(root, drum(0.05, 0.05, 1.15), "madera_viga", Vector3(0, 1.32, 0), Vector3(0, 0, PI / 2.0))
+			part(root, drum(0.2, 0.25, 0.72), "paja", Vector3(0, 1.08, 0))
 			for y: float in [0.82, 1.08, 1.34]:
-				_part(root, _drum(0.252 - (y - 0.82) * 0.07, 0.256 - (y - 0.82) * 0.07, 0.045), "cuero", Vector3(0, y, 0))
+				part(root, drum(0.252 - (y - 0.82) * 0.07, 0.256 - (y - 0.82) * 0.07, 0.045), "cuero", Vector3(0, y, 0))
 			for x: float in [-0.5, 0.5]:
-				_part(root, _drum(0.1, 0.08, 0.24), "paja", Vector3(x, 1.32, 0), Vector3(0, 0, PI / 2.0))
-			_part(root, _ball(0.17), "tela", Vector3(0, 1.66, 0))
-			_part(root, _drum(0.06, 0.13, 0.06), "cuero", Vector3(0, 1.5, 0))
+				part(root, drum(0.1, 0.08, 0.24), "paja", Vector3(x, 1.32, 0), Vector3(0, 0, PI / 2.0))
+			part(root, ball(0.17), "tela", Vector3(0, 1.66, 0))
+			part(root, drum(0.06, 0.13, 0.06), "cuero", Vector3(0, 1.5, 0))
 			for a: float in [0.0, PI / 2.0]:
-				_part(root, _slab(Vector3(0.95, 0.1, 0.12)), "madera_viga", Vector3(0, 0.05, 0), Vector3(0, a, 0))
+				part(root, _slab(Vector3(0.95, 0.1, 0.12)), "madera_viga", Vector3(0, 0.05, 0), Vector3(0, a, 0))
 		"pedestal":
-			_part(root, _slab(Vector3(0.72, 0.14, 0.72)), "piedra_tallada", Vector3(0, 0.07, 0))
-			_part(root, _drum(0.2, 0.26, 0.62), "piedra_tallada", Vector3(0, 0.45, 0))
-			_part(root, _drum(0.36, 0.24, 0.14), "piedra_tallada", Vector3(0, 0.83, 0))
+			part(root, _slab(Vector3(0.72, 0.14, 0.72)), "piedra_tallada", Vector3(0, 0.07, 0))
+			part(root, drum(0.2, 0.26, 0.62), "piedra_tallada", Vector3(0, 0.45, 0))
+			part(root, drum(0.36, 0.24, 0.14), "piedra_tallada", Vector3(0, 0.83, 0))
 		"inscripcion":
-			_part(root, _slab(Vector3(1.05, 0.2, 0.42)), "piedra_tallada", Vector3(0, 0.1, 0))
-			_part(root, _slab(Vector3(0.8, 1.05, 0.16)), "piedra_tallada", Vector3(0, 0.7, 0), Vector3(-0.06, 0, 0))
+			part(root, _slab(Vector3(1.05, 0.2, 0.42)), "piedra_tallada", Vector3(0, 0.1, 0))
+			part(root, _slab(Vector3(0.8, 1.05, 0.16)), "piedra_tallada", Vector3(0, 0.7, 0), Vector3(-0.06, 0, 0))
 			for i in 5:
-				_part(root, _slab(Vector3([0.52, 0.44, 0.56, 0.38, 0.48][i], 0.035, 0.02)), "obsidiana", Vector3(0, 1.02 - i * 0.14, 0.085 + (0.32 - i * 0.14) * -0.06), Vector3(-0.06, 0, 0))
+				part(root, _slab(Vector3([0.52, 0.44, 0.56, 0.38, 0.48][i], 0.035, 0.02)), "obsidiana", Vector3(0, 1.02 - i * 0.14, 0.085 + (0.32 - i * 0.14) * -0.06), Vector3(-0.06, 0, 0))
 		_:
 			return false
 	return true
 
-static func _part(root: Node3D, mesh: PrimitiveMesh, mat: String, at: Vector3, turn := Vector3.ZERO) -> void:
+static func part(root: Node3D, mesh: PrimitiveMesh, mat: String, at: Vector3, turn := Vector3.ZERO) -> void:
 	mesh.material = MaterialLibrary.get_material(StringName(mat))
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
@@ -77,7 +80,7 @@ static func _part(root: Node3D, mesh: PrimitiveMesh, mat: String, at: Vector3, t
 	mi.rotation = turn
 	root.add_child(mi)
 
-static func _drum(top: float, bottom: float, height: float) -> CylinderMesh:
+static func drum(top: float, bottom: float, height: float) -> CylinderMesh:
 	var m := CylinderMesh.new()
 	m.top_radius = top
 	m.bottom_radius = bottom
@@ -85,7 +88,7 @@ static func _drum(top: float, bottom: float, height: float) -> CylinderMesh:
 	m.radial_segments = 14
 	return m
 
-static func _ball(r: float) -> SphereMesh:
+static func ball(r: float) -> SphereMesh:
 	var m := SphereMesh.new()
 	m.radius = r
 	m.height = r * 2.0

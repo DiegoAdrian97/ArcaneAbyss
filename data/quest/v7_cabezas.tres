@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_v7_0"]
+script = ExtResource("2_paso")
+id = &"elite"
+text = "Matá a tres enemigos de élite"
+type = &"kill"
+target = &"elite"
+count = 3
+hint = "Los de élite brillan y tienen un nombre más largo."
+
+[sub_resource type="Resource" id="Resource_v7_1"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Cobrá con el guardia"
+type = &"interact"
+target = &"charla_guardia_cabezas"
+marker = &"guardia"
+
+[resource]
+script = ExtResource("1_mision")
+act = 0
+giver = &"guardia"
+region = &"valle"
+level = 14
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_v7_0"), SubResource("Resource_v7_1")])
+rewards = {
+"items": ["anillo_hierro_frio"],
+"resources": {
+"fragmento_runa": 2,
+"oro": 600
+},
+"xp": 2997
+}
+prerequisites = Array[StringName]([&"v3_colmillo"])
+id = &"v7_cabezas"
+display_name = "Cabezas con precio"
+description = "Tres bichos con nombre propio cruzaron el río. El guardia tiene la lista y ninguna gana de ir."

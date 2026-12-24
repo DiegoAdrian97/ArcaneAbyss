@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_v9_0"]
+script = ExtResource("2_paso")
+id = &"rayo"
+text = "Lanzá electricidad"
+type = &"cast"
+target = &"electricidad"
+count = 3
+hint = "Los hechizos se arman en el banco de hechizos: elemento, forma y modificador."
+marker = &"banco_rescoldo"
+
+[sub_resource type="Resource" id="Resource_v9_1"]
+script = ExtResource("2_paso")
+id = &"sombra"
+text = "Lanzá oscuridad"
+type = &"cast"
+target = &"oscuridad"
+count = 3
+marker = &"banco_rescoldo"
+
+[sub_resource type="Resource" id="Resource_v9_2"]
+script = ExtResource("2_paso")
+id = &"arcano"
+text = "Lanzá arcano"
+type = &"cast"
+target = &"arcano"
+count = 3
+marker = &"banco_rescoldo"
+
+[sub_resource type="Resource" id="Resource_v9_3"]
+script = ExtResource("2_paso")
+id = &"barrera"
+text = "Levantá un escudo"
+type = &"cast"
+target = &"escudo"
+count = 2
+marker = &"banco_rescoldo"
+
+[sub_resource type="Resource" id="Resource_v9_4"]
+script = ExtResource("2_paso")
+id = &"sorber"
+text = "Lanzá algo con absorción"
+type = &"cast"
+target = &"absorcion"
+count = 2
+marker = &"banco_rescoldo"
+
+[sub_resource type="Resource" id="Resource_v9_5"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Mostrale las manos a Ysra"
+type = &"interact"
+target = &"charla_ysra_mano"
+marker = &"ysra"
+
+[resource]
+script = ExtResource("1_mision")
+act = 0
+giver = &"ysra"
+region = &"valle"
+level = 16
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_v9_0"), SubResource("Resource_v9_1"), SubResource("Resource_v9_2"), SubResource("Resource_v9_3"), SubResource("Resource_v9_4"), SubResource("Resource_v9_5")])
+rewards = {
+"resources": {
+"esencia": 15,
+"fragmento_runa": 4
+},
+"xp": 3589
+}
+prerequisites = Array[StringName]([&"v8_letra", &"v4_tormenta", &"v3_colmillo"])
+id = &"v9_mano"
+display_name = "Examen de mano"
+description = "Tenés más runas que dedos. Ysra quiere ver si sabés cuál es cuál."

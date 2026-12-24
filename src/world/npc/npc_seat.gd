@@ -2,6 +2,9 @@ class_name NpcSeat
 extends Node3D
 ## Una silla de verdad por vecino y por punto donde su rutina dice sentarse: nadie se sienta en el aire.
 
+## La animación de sentarse lleva la cadera hacia atrás: el vecino se para un poco delante de la silla.
+const FORWARD := Vector3(0, 0, -0.92)
+
 ## Lugar propio (x, z, hacia dónde mira x, z) cuando el punto no sirve de asiento; `true` = la silla ya está en el mapa.
 const PLACES := {
 	&"taberna_mesa": [[-9.35, 153.3, -8.0, 153.3, true], [-6.65, 153.9, -8.0, 153.9, true], [-4.0, 148.65, -4.0, 150.0, true]],
@@ -31,10 +34,13 @@ static func take(at: Node3D) -> NpcSeat:
 	seat._settle()
 	var chair := Props.model("silla", Vector3(0.5, 0.5, 0.5), Color(0.35, 0.24, 0.15))
 	MaterialLibrary.apply(chair)
-	chair.rotation.y = PI # el respaldo del modelo mira a -Z, los vecinos también
 	seat.add_child(chair)
 	seat.add_child(Props.solid(Vector3(0.5, 0.9, 0.5)))
 	return seat
+
+## Dónde van los pies del vecino para quedar sentado encima.
+func stand() -> Vector3:
+	return to_global(FORWARD)
 
 func _settle() -> void:
 	var y := World.ground_y(global_position)

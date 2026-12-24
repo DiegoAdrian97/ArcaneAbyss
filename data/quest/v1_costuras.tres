@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_v1_0"]
+script = ExtResource("2_paso")
+id = &"coser"
+text = "Cosé las tres fisuras del valle"
+type = &"interact"
+target = &"fisura_valle"
+count = 3
+effects = Array[Dictionary]([{
+"id": "escudo",
+"type": "rune"
+}])
+
+[sub_resource type="Resource" id="Resource_v1_1"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Contale a Ysra"
+type = &"interact"
+target = &"charla_ysra_costuras"
+marker = &"ysra"
+
+[resource]
+script = ExtResource("1_mision")
+act = 0
+giver = &"ysra"
+region = &"valle"
+level = 8
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_v1_0"), SubResource("Resource_v1_1")])
+rewards = {
+"flags": {
+"fisuras_cosidas": true
+},
+"resources": {
+"esencia": 4,
+"oro": 180
+},
+"xp": 1408
+}
+prerequisites = Array[StringName]([&"m5_custodio"])
+id = &"v1_costuras"
+display_name = "Costuras sueltas"
+description = "Cerraste el agujero grande. Quedaron tres chicos, y por los chicos también entra frío."

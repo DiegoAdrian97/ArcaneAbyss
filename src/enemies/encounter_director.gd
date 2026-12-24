@@ -51,7 +51,7 @@ func _next_wave() -> void:
 	for i in ids.size():
 		var a := TAU * i / ids.size() + wave
 		var pos := EnemyFx.ground_point(get_world_3d(), global_position + Vector3(cos(a), 0, sin(a)) * radius * 0.8)
-		var e := EnemyFactory.spawn(StringName(ids[i]), level, pos, {"parent": get_parent(), "group": StringName(name),
+		var e := EnemyFactory.spawn(StringName(ids[i]), EnemyFactory.level_for(level), pos, {"parent": EnemyFactory.default_parent(), "group": StringName(name),
 			"state": &"aparicion", "elite": i == 0 and randf() < elite_chance})
 		if e == null:
 			continue

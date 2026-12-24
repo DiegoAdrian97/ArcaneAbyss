@@ -22,6 +22,8 @@ const SUFFIX := {&"marjal": "pantano", &"cordillera": "hielo", &"abismo": "vacio
 ## rest = vuelve al descansar en un santuario; day = al cambiar de día; never = único.
 @export_enum("rest", "day", "never") var respawn: String = "rest"
 @export var radius: float = 6.0
+## Solo mientras esta misión está activa (vacío = siempre).
+@export var only_quest: StringName
 
 var alive: Array[Enemy] = []
 var _quest_step := ""
@@ -85,9 +87,9 @@ func _physics_process(delta: float) -> void:
 			if e.global_position.distance_to(p.global_position) > NEAR:
 				e.queue_free()
 
-## Hoy, a esta hora, ¿tiene que haber grupo?
+## Hoy, a esta hora y con estas misiones, ¿tiene que haber grupo?
 func wanted() -> bool:
-	return true
+	return only_quest == &"" or QuestService.state(only_quest) == &"activa"
 
 func spawn_group() -> void:
 	if is_inside_tree() and wanted():
@@ -103,7 +105,7 @@ func _spawn_one(i: int) -> bool:
 	rng.seed = hash([spawner_id, GameSession.world.day, i])
 	# El primero de la lista siempre está: un grupo mixto no puede salir todo de lo mismo.
 	var id := enemy_ids[i] if i < enemy_ids.size() else enemy_ids[rng.randi() % enemy_ids.size()]
-	var level := rng.randi_range(level_min, maxi(level_min, level_max))
+	var level := EnemyFactory.level_for(rng.randi_range(level_min, maxi(level_min, level_max)), rng.randi_range(-1, 1))
 	var elite := rng.randf() < elite_chance
 	var variant := StringName("%s_%s" % [id, SUFFIX.get(region_tag, region_tag)])
 	if region_tag != &"" and Database.get_def(&"enemy", variant):

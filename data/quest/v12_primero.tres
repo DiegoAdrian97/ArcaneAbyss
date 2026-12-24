@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_v12_0"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derribá al Primer Guardia en la Primera Fractura"
+type = &"kill"
+target = &"guardian_primero"
+marker = &"primera_fractura"
+
+[sub_resource type="Resource" id="Resource_v12_1"]
+script = ExtResource("2_paso")
+id = &"corazon"
+text = "Apagá el corazón de la grieta"
+type = &"interact"
+target = &"corazon_fractura"
+marker = &"primera_fractura"
+
+[sub_resource type="Resource" id="Resource_v12_2"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé a casa"
+type = &"interact"
+target = &"charla_ysra_primero"
+marker = &"ysra"
+
+[resource]
+script = ExtResource("1_mision")
+act = 0
+giver = &"ysra"
+region = &"valle"
+level = 19
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_v12_0"), SubResource("Resource_v12_1"), SubResource("Resource_v12_2")])
+rewards = {
+"flags": {
+"valle_a_salvo": true
+},
+"items": ["rodela_custodio"],
+"resources": {
+"esencia": 20,
+"fragmento_runa": 6,
+"oro": 1500
+},
+"xp": 5325
+}
+prerequisites = Array[StringName]([&"v11_noche", &"v10_campanero"])
+id = &"v12_primero"
+display_name = "El Primer Guardia"
+description = "Donde se abrió la primera grieta se levantó el que la cuidaba. Sigue de guardia. Ya no sabe de qué lado."

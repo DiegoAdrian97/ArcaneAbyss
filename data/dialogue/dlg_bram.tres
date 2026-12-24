@@ -8,6 +8,32 @@ start = &"inicio"
 nodes = Array[Dictionary]([{
 "id": "inicio",
 "options": [{
+"conditions": [{
+"id": "v2_acero",
+"type": "quest_step",
+"value": "elegir"
+}],
+"effects": [],
+"next": "v2_elige",
+"text": "Mineral y placas, como pediste."
+}, {
+"conditions": [{
+"id": "v2_acero",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m5_custodio",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "s2_herramientas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "v2_pide",
+"text": "¿Qué forjás ahora?"
+}, {
 "conditions": [],
 "effects": [{
 "id": "comercio",
@@ -160,6 +186,120 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Bram",
 "text": "Mi viejo lo agarraba así. ...Te enseño a hacer escudos de hierro y te cobro de menos. Que no se sepa."
+}, {
+"id": "v2_pide",
+"options": [{
+"conditions": [{
+"id": "v2_acero",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m5_custodio",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "s2_herramientas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v2_acero",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Te las traigo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "v2_mas",
+"text": "¿Y yo qué gano?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Bram",
+"text": "Nada, si no me traés con qué. Mineral, y las placas de tres guardianes. Pegales por la espalda: de frente son una pared con mal genio."
+}, {
+"id": "v2_mas",
+"options": [{
+"conditions": [{
+"id": "v2_acero",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m5_custodio",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "s2_herramientas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v2_acero",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Te las traigo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Bram",
+"text": "Elegís vos qué sale del yunque. Yo elijo no preguntar de dónde lo sacaste."
+}, {
+"id": "v2_elige",
+"options": [{
+"conditions": [{
+"id": "v2_acero",
+"type": "quest_step",
+"value": "elegir"
+}],
+"effects": [{
+"id": "v2_acero",
+"type": "choice",
+"value": "espada"
+}],
+"next": "",
+"text": "Una espada."
+}, {
+"conditions": [{
+"id": "v2_acero",
+"type": "quest_step",
+"value": "elegir"
+}],
+"effects": [{
+"id": "v2_acero",
+"type": "choice",
+"value": "baston"
+}],
+"next": "",
+"text": "Un bastón."
+}, {
+"conditions": [{
+"id": "v2_acero",
+"type": "quest_step",
+"value": "elegir"
+}],
+"effects": [{
+"id": "v2_acero",
+"type": "choice",
+"value": "escudo"
+}],
+"next": "",
+"text": "Un escudo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Dejame pensarlo."
+}],
+"speaker": "Bram",
+"text": "Mirá vos. Todavía están tibias. ¿Qué te hago? Pensalo, que el acero no se arrepiente."
 }])
 id = &"dlg_bram"
 display_name = "Bram"

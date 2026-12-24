@@ -8,6 +8,28 @@ start = &"inicio"
 nodes = Array[Dictionary]([{
 "id": "inicio",
 "options": [{
+"conditions": [{
+"id": "v5_caravana",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [],
+"next": "v5_decide",
+"text": "Encontré sus «palas»."
+}, {
+"conditions": [{
+"id": "v5_caravana",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v2_acero",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "v5_pide",
+"text": "Se lo ve pálido, Tobías."
+}, {
 "conditions": [],
 "effects": [{
 "id": "comercio",
@@ -133,6 +155,99 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Tobías",
 "text": "Es el único que no baja en invierno."
+}, {
+"id": "v5_pide",
+"options": [{
+"conditions": [{
+"id": "v5_caravana",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v2_acero",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v5_caravana",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Le traigo las palas."
+}, {
+"conditions": [],
+"effects": [],
+"next": "v5_mas",
+"text": "¿Palas?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Tobías",
+"text": "Tres carros, joven. Camino a la Atalaya. Se los quedaron unos señores de sombrero. Llevaban… palas. Palas muy caras."
+}, {
+"id": "v5_mas",
+"options": [{
+"conditions": [{
+"id": "v5_caravana",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v2_acero",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v5_caravana",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Le traigo las palas."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Tobías",
+"text": "Palas. Si alguna viniera envuelta en terciopelo, no la desenvuelva."
+}, {
+"id": "v5_decide",
+"options": [{
+"conditions": [{
+"id": "v5_caravana",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "v5_caravana",
+"type": "choice",
+"value": "devolver"
+}],
+"next": "",
+"text": "Tome, las tres."
+}, {
+"conditions": [{
+"id": "v5_caravana",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "v5_caravana",
+"type": "choice",
+"value": "quedarse"
+}],
+"next": "",
+"text": "Una se cayó en mi bolsillo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Después hablamos."
+}],
+"speaker": "Tobías",
+"text": "¡Las tres! ¿Están las tres? No me diga que las contó."
 }])
 id = &"dlg_tobias"
 display_name = "Tobías"

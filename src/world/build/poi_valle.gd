@@ -429,6 +429,130 @@ func ermita() -> Node3D:
 	return p
 
 
+## Colmillo's den: a horseshoe of boulders full of bones.
+func guarida() -> Node3D:
+	var c := Vector2(-171, -88)
+	var p := _poi("GuaridaColmillo", c.x, c.y)
+	clear(c.x, c.y, 11.0)
+	var mouth := RegionKit.face(c.x, c.y, -141, -87)
+	for i in 13:
+		var a := TAU * i / 13
+		if absf(angle_difference(a, atan2(-cos(mouth), -sin(mouth)))) < 0.75:
+			continue
+		_rock(p, Vector3(3.4, 3.0 + (i % 3) * 1.3, 3.4), c.x + cos(a) * 9.0, c.y + sin(a) * 9.0, 0.9)
+	for i in 6:
+		kit.piece(p, ["huesos", "calaveras"].slice(i % 2), c.x + cos(i * 2.1) * (2.5 + i % 3), c.y + sin(i * 2.1) * (2.5 + i % 3), i * 1.7)
+	kit.scatter("arbol_muerto_a", c.x + 7.0, c.y - 8.5, 1.3, 0.4, -0.2)
+	kit.scatter("arbol_muerto_b", c.x - 9.0, c.y + 8.0, 1.2, 2.0, -0.2)
+	kit.quest(p, "guarida_botin", "guarida", c.x - 4.0, c.y + 0.5)
+	kit.trigger(p, "guarida_colmillo", c.x, c.y, Vector3(26, 10, 26), "Guarida de Colmillo")
+	kit.quest_spawner(p, "v3_colmillo", "colmillo", c.x + 1.0, c.y, ["acechador_colmillo"], 1, 10, 2.0)
+	kit.quest_spawner(p, "v3_colmillo", "colmillo_cria", c.x + 3.0, c.y + 2.0, ["acechador"], 3, 9, 5.0)
+	return p
+
+
+## Three iron masts among split trees: lightning keeps coming back here.
+func claro_rayo() -> Node3D:
+	var c := Vector2(151, -93)
+	var p := _poi("ClaroRayo", c.x, c.y)
+	clear(c.x, c.y, 11.0)
+	kit.piece(p, ["piso_circular"], c.x, c.y, 0.3, func() -> Node3D: return kit.cylinder(3.5, 3.5, 0.15, "piedra_tallada"), 0.8, -0.05)
+	for i in 3:
+		var a := TAU * i / 3 + 0.5
+		kit.quest(p, "mastil_rayo_%d" % (i + 1), "mastil", c.x + cos(a) * 7.5, c.y + sin(a) * 7.5, 0.0, "", "mastil_rayo")
+	for i in 6:
+		var a := TAU * i / 6 + 0.1
+		kit.scatter(["arbol_muerto_a", "arbol_muerto_b"][i % 2], c.x + cos(a) * 12.5, c.y + sin(a) * 12.5, 1.0 + (i % 3) * 0.25, i * 1.1, -0.2)
+	kit.siege(p, "tormenta_centro", "runa", c.x, c.y, [["hechicero", "acechador", "acechador"], ["espectro", "hechicero", "hechicero"]], 11, Vector3.ZERO, 11.0)
+	kit.light(p, Color(0.6, 0.55, 1.0), 1.4, 14.0, c.x, c.y, 4.0)
+	kit.trigger(p, "claro_rayo", c.x, c.y, Vector3(26, 10, 26), "Claro del Rayo")
+	return p
+
+
+## Burial ground of the refugees who never made it past the river.
+func camposanto() -> Node3D:
+	var c := Vector2(63, 170)
+	var p := _poi("Camposanto", c.x, c.y)
+	clear(c.x, c.y, 12.0)
+	for row in 3:
+		for i in 5:
+			var x := c.x - 7.0 + i * 3.5
+			var z := c.y - 5.0 + row * 4.6
+			if row == 1 and i == 2:
+				continue
+			if [row, i] in [[0, 1], [0, 4], [2, 0], [2, 3]]:
+				kit.quest(p, "tumba_abierta_%d_%d" % [row, i], "tumba", x, z, 0.0, "", "tumba_abierta")
+			else:
+				kit.piece(p, [["tumba_a", "tumba_b"][(row + i) % 2]], x, z, PI + kit.rng.randf_range(-0.15, 0.15),
+					func() -> Node3D: return kit.block(Vector3(0.9, 1.0, 0.25), "piedra_rustica"))
+	kit.quest(p, "lapida_sin_nombre", "lapida", c.x, c.y - 0.4)
+	kit.piece(p, ["estatua_llorona"], c.x, c.y - 9.0, PI, func() -> Node3D: return kit.block(Vector3(1.0, 2.4, 1.0), "piedra_tallada"))
+	fence(p, [Vector2(c.x - 3, c.y + 9), Vector2(c.x - 11, c.y + 9), Vector2(c.x - 11, c.y - 11), Vector2(c.x + 11, c.y - 11), Vector2(c.x + 11, c.y + 9), Vector2(c.x + 3, c.y + 9)])
+	lantern(p, c.x - 3, c.y + 10.5)
+	kit.scatter("arbol_muerto_a", c.x + 8.5, c.y - 8.5, 1.3, 1.0, -0.2)
+	kit.light(p, Color(0.5, 0.4, 0.9), 1.2, 13.0, c.x, c.y, 3.0)
+	kit.trigger(p, "camposanto", c.x, c.y, Vector3(26, 10, 26), "Camposanto")
+	kit.quest_spawner(p, "v6_camposanto", "camposanto", c.x, c.y + 3.5, ["espectro"], 4, 12, 8.0)
+	return p
+
+
+## What is left of Tobías's three carts.
+func caravana() -> Node3D:
+	var c := Vector2(72, 11)
+	var p := _poi("CaravanaTobias", c.x, c.y)
+	clear(c.x, c.y, 9.0)
+	for q: Array in [["carro", -4, -2, 0.4], ["carro", 1.5, 3, 2.1], ["carro", 5.5, -3.5, 3.9], ["barril", -1, -4, 0.0], ["barril", 4, 1, 0.0],
+			["costal", -5.5, 2, 0.0], ["caja", 7, 2, 0.6], ["caja", -2, 5, 0.2]]:
+		prop(p, q[0], c.x + q[1], c.y + q[2], q[3])
+	var i := 1
+	for at: Array in [[-6.5, -4.5], [2.0, 6.0], [7.5, -1.0]]:
+		kit.quest(p, "carga_caravana_%d" % i, "carga", c.x + at[0], c.y + at[1], 0.0, "", "carga_caravana")
+		i += 1
+	kit.trigger(p, "caravana_tobias", c.x, c.y, Vector3(24, 10, 24), "Caravana de Tobías")
+	kit.quest_spawner(p, "v5_caravana", "caravana", c.x, c.y - 1.0, ["hechicero", "hechicero", "hechicero", "esbirro_oseo", "esbirro_oseo"], 5, 11, 7.0)
+	return p
+
+
+## Small things the level 8 to 20 quests need in places that already exist.
+func rastros() -> Node3D:
+	var p := Node3D.new()
+	p.name = "Rastros"
+	var i := 1
+	for at: Array in [[-77, 10], [52, -118], [150, 38]]:
+		clear(at[0], at[1], 6.0)
+		kit.quest(p, "fisura_valle_%d" % i, "fisura", at[0], at[1], 0.0, "", "fisura_valle")
+		kit.quest_spawner(p, "v1_costuras", "fisura_%d" % i, at[0] + 1.0, at[1] + 5.0, ["espectro", "esbirro_oseo"], 3, 8, 5.0)
+		i += 1
+	i = 1
+	for at: Array in [[-95, -118], [190, 30], [-140, 140]]:
+		kit.quest_spawner(p, "v7_cabezas", "cabeza_%d" % i, at[0], at[1], [["guardian"], ["invocador"], ["acechador"]][i - 1], 1, 14, 2.0, 1.0)
+		kit.quest_spawner(p, "v7_cabezas", "cabeza_%d_banda" % i, at[0], at[1], ["esbirro_oseo", "hechicero"], 3, 13, 6.0)
+		i += 1
+	# The hermitage: three inscriptions and the altar that answers them
+	i = 1
+	for at: Array in [[180.5, 107.5], [184.5, 114.5], [186.5, 105.8]]:
+		kit.quest(p, "inscripcion_ermita_%d" % i, "inscripcion", at[0], at[1], 0.0, "", "inscripcion_ermita")
+		i += 1
+	kit.quest(p, "altar_ermita", "altar", 186.0, 110.0, 0.0)
+	kit.trigger(p, "ermita_hundida", 185, 110, Vector3(24, 10, 20), "Ermita Hundida")
+	# The bell ringer
+	kit.quest(p, "badajo_mudo", "badajo", 165.0, -155.0)
+	kit.quest_spawner(p, "v10_campanero", "campanero", 170, -143, ["espectro_campanero"], 1, 17, 2.0)
+	# The long night: three beacons and the alarm at the north gate
+	i = 1
+	for at: Array in [[-80, 133], [50, 140], [-8, 206]]:
+		clear(at[0], at[1], 2.5)
+		kit.quest(p, "faro_rescoldo_%d" % i, "faro", at[0], at[1], 0.0, "", "faro_rescoldo")
+		i += 1
+	kit.siege(p, "asedio_rescoldo", "alarma", -13, 112.5, [["esbirro_oseo", "esbirro_oseo", "esbirro_oseo", "acechador"], ["acechador", "acechador", "hechicero", "hechicero"],
+		["guardian", "esbirro_oseo", "esbirro_oseo", "invocador"], ["guardian", "espectro", "espectro", "hechicero"]], 18, Vector3(-7, 0, -22), 8.0)
+	# Where it all began
+	kit.quest_spawner(p, "v12_primero", "primero", -95, -29, ["guardian_primero"], 1, 19, 2.0)
+	kit.quest_spawner(p, "v12_primero", "primero_corte", -95, -29, ["hechicero", "invocador"], 3, 18, 9.0)
+	kit.quest(p, "corazon_fractura", "corazon", -93.0, -39.0)
+	return p
+
+
 func salida_sur() -> Node3D:
 	var p := _poi("SalidaSur", 0, 232)
 	var rubble := kit.group(p, "Derrumbe")

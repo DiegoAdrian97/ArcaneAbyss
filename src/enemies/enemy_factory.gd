@@ -16,13 +16,19 @@ const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1
 ## ruta -> PackedScene. Sin guardarla, cada aparición releía el modelo del disco (130 a 500 ms).
 static var _scenes: Dictionary = {}
 
+## El mundo crece con el jugador: nunca menos que lo propio del lugar, y desde ahí a su nivel (uno más, uno menos).
+## Vida, daño y experiencia salen del nivel (Formulas.enemy_*). `sway` de -1 a 1.
+static func level_for(base: int, sway: int = 0) -> int:
+	var c := GameSession.character
+	return clampi(maxi(base, (c.level if c else 1) + sway), 1, Formulas.MAX_LEVEL)
+
 ## opts: parent, state, group, uid, affixes (Array), elite (bool), summoned, alternate, arena_radius.
 static func spawn(id: StringName, level: int, pos: Vector3, opts: Dictionary = {}) -> Enemy:
 	var def := Database.get_def(&"enemy", id) as EnemyDefinition
 	if def == null:
 		push_error("enemigo desconocido: " + id)
 		return null
-	var parent: Node = opts.get("parent", _default_parent())
+	var parent: Node = opts.get("parent", default_parent())
 	var e := _instance(def)
 	e.def = def
 	e.level = clampi(level, 1, Formulas.MAX_LEVEL)
@@ -96,7 +102,7 @@ static func spawn(id: StringName, level: int, pos: Vector3, opts: Dictionary = {
 	parent.add_child(e)
 	return e
 
-static func _default_parent() -> Node:
+static func default_parent() -> Node:
 	if ResourceLoader.exists(WORLD_SCRIPT):
 		var world: Variant = load(WORLD_SCRIPT).get(&"current")
 		if is_instance_valid(world):

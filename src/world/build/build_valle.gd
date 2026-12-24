@@ -57,7 +57,8 @@ func build() -> void:
 	var pois: Array[Node3D] = [village.rescoldo(), village.casa_jugador(), places.puente(), places.cruce(),
 		places.fractura(), places.atalaya(), places.cripta(), places.campamento(), places.mina(),
 		places.santuario_mudo(), places.cueva(), places.ermita(), places.salida_sur(), places.caminos(),
-		places.secretos(), places.encuentros()]
+		places.secretos(), places.encuentros(), places.guarida(), places.claro_rayo(), places.camposanto(),
+		places.caravana(), places.rastros()]
 
 	var wake := PoiRescoldo.ysra_point(1.7, 1.2) # beside the bed, inside Ysra's house
 	var ysra := PoiRescoldo.ysra_point(0.6, 1.0)

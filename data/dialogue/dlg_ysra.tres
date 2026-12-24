@@ -9,6 +9,106 @@ nodes = Array[Dictionary]([{
 "id": "inicio",
 "options": [{
 "conditions": [{
+"id": "v12_primero",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "v12_fin",
+"text": "Terminó la guardia."
+}, {
+"conditions": [{
+"id": "v12_primero",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v11_noche",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v10_campanero",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "v12_pide",
+"text": "¿Por qué no se festeja?"
+}, {
+"conditions": [{
+"id": "v9_mano",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "v9_fin",
+"text": "¿Aprobé?"
+}, {
+"conditions": [{
+"id": "v9_mano",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v8_letra",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v4_tormenta",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v3_colmillo",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "v9_pide",
+"text": "¿Te sirvo de algo con tantas runas?"
+}, {
+"conditions": [{
+"id": "v8_letra",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "v8_fin",
+"text": "Leí lo que tachó tu abuela."
+}, {
+"conditions": [{
+"id": "v8_letra",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v6_camposanto",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "v8_pide",
+"text": "Dina dice que vos sabés de runas viejas."
+}, {
+"conditions": [{
+"id": "v1_costuras",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "v1_fin",
+"text": "Las tres están cerradas."
+}, {
+"conditions": [{
+"id": "v1_costuras",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m5_custodio",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "v1_pide",
+"text": "¿Se terminó, entonces?"
+}, {
+"conditions": [{
 "id": "m1_despertar",
 "type": "quest_state",
 "value": "activa"
@@ -607,6 +707,350 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Ysra",
 "text": "Bien. Elegí: la capucha del finado, el tarro de monedas o los frascos. Una cosa."
+}, {
+"id": "v1_pide",
+"options": [{
+"conditions": [{
+"id": "v1_costuras",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m5_custodio",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v1_costuras",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Las coso."
+}, {
+"conditions": [],
+"effects": [],
+"next": "v1_mas",
+"text": "¿Con qué se cose una grieta?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Ysra",
+"text": "Se terminó lo grande. Quedaron tres fisuras: una al oeste del cruce, una al norte y una pasando la mina. Chicas. Como las ratas."
+}, {
+"id": "v1_mas",
+"options": [{
+"conditions": [{
+"id": "v1_costuras",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m5_custodio",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v1_costuras",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Las coso."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Ysra",
+"text": "Con la mano y con ganas. Mi abuela usaba sal. Ya te dije cómo le fue."
+}, {
+"id": "v1_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_ysra_costuras",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "La practico afuera."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_ysra_costuras",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Salió sola."
+}],
+"speaker": "Ysra",
+"text": "Se nota. La olla dejó de hervir para el otro lado. ¿Y esa barrera que te sale de las manos? No me la muestres adentro."
+}, {
+"id": "v8_pide",
+"options": [{
+"conditions": [{
+"id": "v8_letra",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v6_camposanto",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v8_letra",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a leerlas."
+}, {
+"conditions": [],
+"effects": [],
+"next": "v8_mas",
+"text": "¿Qué tachó?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Ysra",
+"text": "Dina habla de más. En la Ermita Hundida hay tres piedras escritas. La letra es de mi abuela. Lo tachado, también."
+}, {
+"id": "v8_mas",
+"options": [{
+"conditions": [{
+"id": "v8_letra",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v6_camposanto",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v8_letra",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a leerlas."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Ysra",
+"text": "Si lo supiera no te mandaba a vos. Fijate en el altar cuando termines, y no toques nada con hambre."
+}, {
+"id": "v8_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_ysra_letra",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Es la más honesta de todas."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_ysra_letra",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Decía tu nombre."
+}],
+"speaker": "Ysra",
+"text": "No me lo digas. Con verte la cara alcanza. Esa luz no quema ni enfría, ¿no? Pega y listo. Era como ella."
+}, {
+"id": "v9_pide",
+"options": [{
+"conditions": [{
+"id": "v9_mano",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v8_letra",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v4_tormenta",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v3_colmillo",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v9_mano",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Mirá y aprendé."
+}, {
+"conditions": [],
+"effects": [],
+"next": "v9_mas",
+"text": "¿Es un examen?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Ysra",
+"text": "Eso quiero ver. Andá al banco y armá: rayo, sombra, esa luz sin nombre, una barrera y algo que chupe. En ese orden. Lejos de la gallina."
+}, {
+"id": "v9_mas",
+"options": [{
+"conditions": [{
+"id": "v9_mano",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v8_letra",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v4_tormenta",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v3_colmillo",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v9_mano",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Mirá y aprendé."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Ysra",
+"text": "Es una vieja mirando si te vas a matar. Tomalo como quieras."
+}, {
+"id": "v9_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_ysra_mano",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Gracias, maestra."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_ysra_mano",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "La gallina me tiene miedo."
+}],
+"speaker": "Ysra",
+"text": "Tenés los diez dedos y la gallina también está entera. Aprobaste. Guardá esto para el banco."
+}, {
+"id": "v12_pide",
+"options": [{
+"conditions": [{
+"id": "v12_primero",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v11_noche",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v10_campanero",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v12_primero",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a relevarlo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "v12_mas",
+"text": "¿Lo conocés?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Ysra",
+"text": "Porque falta uno. En el claro donde se abrió la primera grieta se levantó el que la cuidaba. Antes del pueblo ya estaba. No sabe que perdió."
+}, {
+"id": "v12_mas",
+"options": [{
+"conditions": [{
+"id": "v12_primero",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v11_noche",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v10_campanero",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v12_primero",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a relevarlo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Ysra",
+"text": "Mi abuela le llevaba pan. Después dejó de llevarle y puso sal. Terminalo rápido, que ya esperó bastante."
+}, {
+"id": "v12_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_ysra_primero",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Lo quiero."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_ysra_primero",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Hay pan?"
+}],
+"speaker": "Ysra",
+"text": "Sentate. No, en la silla buena. Hoy hice sopa para cuatro y no me preguntes por qué. El valle es tuyo, si lo querés. Con las goteras y todo."
 }])
 id = &"dlg_ysra"
 display_name = "Ysra"

@@ -156,7 +156,7 @@ func apply_routine(hour: float, teleport: bool = false) -> void:
 	_seat = seat
 	if routine_anim == &"sit" and _seat == null:
 		routine_anim = &"idle"
-	var new_goal := _seat.global_position if _seat else (at.global_position if at else _home.origin)
+	var new_goal := _seat.stand() if _seat else (at.global_position if at else _home.origin)
 	# shortcut: la navmesh no entra a lo de Ysra (puerta angosta); entra y sale sin caminar.
 	if _indoors(goal) or _indoors(new_goal):
 		teleport = teleport or new_goal.distance_to(global_position) > 0.7
@@ -315,7 +315,7 @@ func _physics_process(delta: float) -> void:
 	var feeling := mood()
 	_talking(dist)
 	_bark(dist, feeling)
-	if _seat and feeling != &"miedo" and _flat(_seat.global_position - global_position) < SEAT_REACH and (_seated or _talk_left <= 0.0):
+	if _seat and feeling != &"miedo" and _flat(_seat.stand() - global_position) < SEAT_REACH and (_seated or _talk_left <= 0.0):
 		_sit(delta)
 		return
 	if _seated:
@@ -368,7 +368,7 @@ func _sit(delta: float) -> void:
 	_seated = true
 	walking = false
 	velocity = Vector3.ZERO
-	global_position = global_position.move_toward(_seat.global_position, delta * 2.5)
+	global_position = global_position.move_toward(_seat.stand(), delta * 2.5)
 	model.rotation.y = lerp_angle(model.rotation.y, _seat.global_rotation.y - global_rotation.y, minf(1.0, delta * 8.0))
 	play(&"sit")
 

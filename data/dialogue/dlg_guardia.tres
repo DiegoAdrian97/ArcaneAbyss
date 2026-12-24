@@ -8,6 +8,76 @@ start = &"inicio"
 nodes = Array[Dictionary]([{
 "id": "inicio",
 "options": [{
+"conditions": [{
+"id": "v11_noche",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "v11_fin",
+"text": "No pasó ninguno."
+}, {
+"conditions": [{
+"id": "v11_noche",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v7_cabezas",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v9_mano",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "v11_pide",
+"text": "Se te llenó la hoja."
+}, {
+"conditions": [{
+"id": "v7_cabezas",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "v7_fin",
+"text": "Tachá los tres."
+}, {
+"conditions": [{
+"id": "v7_cabezas",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v3_colmillo",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "v7_pide",
+"text": "¿Qué es esa lista?"
+}, {
+"conditions": [{
+"id": "v3_colmillo",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "v3_fin",
+"text": "Colmillo no molesta más."
+}, {
+"conditions": [{
+"id": "v3_colmillo",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v1_costuras",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "v3_pide",
+"text": "¿Alguna queja de los pastores?"
+}, {
 "conditions": [],
 "effects": [],
 "next": "vigila",
@@ -70,6 +140,254 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Guardia Teo",
 "text": "De día se camina. De noche también, pero una sola vez."
+}, {
+"id": "v3_pide",
+"options": [{
+"conditions": [{
+"id": "v3_colmillo",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v1_costuras",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v3_colmillo",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy por él."
+}, {
+"conditions": [],
+"effects": [],
+"next": "v3_mas",
+"text": "¿Por qué no vas vos?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Guardia Teo",
+"text": "Una sola, y con dientes. Le dicen Colmillo. Duerme al noroeste, cerca de lo de Nara, y se come la magia que gotea de las grietas."
+}, {
+"id": "v3_mas",
+"options": [{
+"conditions": [{
+"id": "v3_colmillo",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v1_costuras",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v3_colmillo",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy por él."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Guardia Teo",
+"text": "Porque alguien tiene que cuidar la torre. Y porque lo vi."
+}, {
+"id": "v3_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_guardia_colmillo",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Lo voy a cuidar."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_guardia_colmillo",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Ovejas a salvo."
+}],
+"speaker": "Guardia Teo",
+"text": "¿Solo? ¿Y entero? Llevate este amuleto. Era del pastor. Él no lo va a pedir."
+}, {
+"id": "v7_pide",
+"options": [{
+"conditions": [{
+"id": "v7_cabezas",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v3_colmillo",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v7_cabezas",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Dame la lista."
+}, {
+"conditions": [],
+"effects": [],
+"next": "v7_mas",
+"text": "¿Quién les puso nombre?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Guardia Teo",
+"text": "Tres nombres. Uno blindado, uno que llama huesos y uno que corre. Cruzaron el río y traen banda. Pago por cabeza."
+}, {
+"id": "v7_mas",
+"options": [{
+"conditions": [{
+"id": "v7_cabezas",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v3_colmillo",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v7_cabezas",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Dame la lista."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Guardia Teo",
+"text": "El que los vio y volvió. Fue uno solo, así que discutir no hubo discusión."
+}, {
+"id": "v7_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_guardia_cabezas",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Avisame cuando se llene."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_guardia_cabezas",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Pagá y no agüés la fiesta."
+}],
+"speaker": "Guardia Teo",
+"text": "Tachados. Me queda la hoja en blanco y no me gusta. Una hoja en blanco siempre se llena."
+}, {
+"id": "v11_pide",
+"options": [{
+"conditions": [{
+"id": "v11_noche",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v7_cabezas",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v9_mano",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v11_noche",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Que vengan."
+}, {
+"conditions": [],
+"effects": [],
+"next": "v11_mas",
+"text": "¿Cuántos son?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Guardia Teo",
+"text": "De los dos lados. Todo lo que echaste está del otro lado del río, y viene junto. Encendé los tres faros y tocá la alarma en la puerta norte. Yo te abro… y cierro atrás tuyo."
+}, {
+"id": "v11_mas",
+"options": [{
+"conditions": [{
+"id": "v11_noche",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v7_cabezas",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v9_mano",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v11_noche",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Que vengan."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Guardia Teo",
+"text": "Dejé de contar cuando tuve que dar vuelta la hoja. Una pared en la puerta te va a servir más que yo."
+}, {
+"id": "v11_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_guardia_noche",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Te espero abajo."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_guardia_noche",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "La puerta aguantó."
+}],
+"speaker": "Guardia Teo",
+"text": "Los miré desde arriba. Todos. Nunca vi a nadie quedarse parado en una puerta tanto tiempo. La próxima bajo. Creo."
 }])
 id = &"dlg_guardia"
 display_name = "Guardia Teo"

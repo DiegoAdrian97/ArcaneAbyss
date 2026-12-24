@@ -4,11 +4,15 @@ extends "res://tests/test_case.gd"
 const SCENE := "res://scenes/regions/valle.tscn"
 const INTERACTS: Array[String] = ["espada_mesa", "muneco_practica", "cofre_ysra", "banco_rescoldo", "tablon", "salida_sur",
 	"fractura_primera_toque", "runa_hielo_atalaya", "herramientas_mina", "santuario_mudo_runa", "luz_cueva_1",
-	"luz_cueva_2", "luz_cueva_3", "runa_gravedad_cueva", "runa_electricidad_torre", "cripta_portal",
+	"luz_cueva_2", "luz_cueva_3", "fisura_valle_1", "fisura_valle_2", "fisura_valle_3", "guarida_botin", "mastil_rayo_1", "mastil_rayo_2",
+	"mastil_rayo_3", "tormenta_centro", "carga_caravana_1", "carga_caravana_2", "carga_caravana_3", "tumba_abierta_0_1", "tumba_abierta_0_4",
+	"tumba_abierta_2_0", "tumba_abierta_2_3", "lapida_sin_nombre", "inscripcion_ermita_1", "inscripcion_ermita_2", "inscripcion_ermita_3",
+	"altar_ermita", "badajo_mudo", "faro_rescoldo_1", "faro_rescoldo_2", "faro_rescoldo_3", "asedio_rescoldo", "corazon_fractura", "runa_gravedad_cueva", "runa_electricidad_torre", "cripta_portal",
 	"nota_01", "nota_02", "nota_03", "nota_04", "nota_05", "nota_06", "pista_santuario", "pista_ermita",
 	"pista_torre", "pista_tronco", "pista_reja", "pista_cuervos"]
 const REACH: Array[String] = ["primera_fractura", "atalaya_rota", "cripta_fractura", "campamento_nara", "mina_vieja",
-	"santuario_mudo", "cueva_luces", "rescoldo_plaza", "cruce", "salida_sur"]
+	"santuario_mudo", "cueva_luces", "rescoldo_plaza", "cruce", "salida_sur",
+	"guarida_colmillo", "claro_rayo", "caravana_tobias", "camposanto", "ermita_hundida"]
 const SPOTS: Array[String] = ["casa_ysra_cocina", "casa_ysra_cama", "rescoldo_plaza", "rescoldo_herreria",
 	"rescoldo_herreria_catre", "rescoldo_puestos", "rescoldo_torre", "rescoldo_huerta", "rescoldo_pozo", "casa_ramon",
 	"capilla_banco", "taberna_barra", "taberna_mesa", "salida_sur", "campamento_nara", "campamento_nara_fuego"]
@@ -70,6 +74,8 @@ func test_valle() -> void:
 	var targets: Dictionary = found.reach.duplicate()
 	targets.merge(found.spots)
 	targets.merge(found.spawners)
+	for id in INTERACTS.slice(INTERACTS.find("fisura_valle_1"), INTERACTS.find("corazon_fractura") + 1):
+		targets[id] = found.uids[id]
 	for id: String in targets:
 		var goal: Vector3 = targets[id]
 		# map_get_path corta la búsqueda a los 4096 polígonos; el valle tiene muchos más.

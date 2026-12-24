@@ -82,10 +82,10 @@ func _day() -> void:
 			if n.anim and n.anim.current_animation == &"sit":
 				var seat := n._seat
 				sat[n.npc_id] = true
-				check(is_instance_valid(seat) and n.global_position.distance_to(seat.global_position) < 0.1 and absf(seat.global_position.y - World.ground_y(seat.global_position)) < 0.12 \
+				check(is_instance_valid(seat) and n.global_position.distance_to(seat.stand()) < 0.1 and absf(seat.global_position.y - World.ground_y(seat.global_position)) < 0.12 \
 						and _chair_near(seat.global_position), "a las %d %s se sienta en una silla" % [h, n.npc_id], str(n.global_position))
 			elif n._seat:
-				print("  a las %d %s no llegó a su silla: le faltan %.1f m" % [h, n.npc_id, flat_dist(n.global_position, n._seat.global_position)])
+				print("  a las %d %s no llegó a su silla: le faltan %.1f m" % [h, n.npc_id, flat_dist(n.global_position, n._seat.stand())])
 			if n.walking:
 				print("  a las %d %s sigue en camino, a %.1f m" % [h, n.npc_id, flat_dist(n.global_position, n.goal)])
 		for i in people.size():

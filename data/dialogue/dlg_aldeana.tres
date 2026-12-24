@@ -9,6 +9,54 @@ nodes = Array[Dictionary]([{
 "id": "inicio",
 "options": [{
 "conditions": [{
+"id": "v10_campanero",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "v10_fin",
+"text": "Le traje el badajo."
+}, {
+"conditions": [{
+"id": "v10_campanero",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v6_camposanto",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "v10_pide",
+"text": "Estás blanca, Dina."
+}, {
+"conditions": [{
+"id": "v6_camposanto",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "v6_fin",
+"text": "Ya no falta ninguno."
+}, {
+"conditions": [{
+"id": "v6_camposanto",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v1_costuras",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "s3_santuario",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "v6_pide",
+"text": "¿Seguís contando campanas?"
+}, {
+"conditions": [{
 "id": "s3_santuario",
 "type": "quest_state",
 "value": ""
@@ -144,6 +192,174 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Dina",
 "text": "Vieja para la edad que tengo."
+}, {
+"id": "v6_pide",
+"options": [{
+"conditions": [{
+"id": "v6_camposanto",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v1_costuras",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "s3_santuario",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v6_camposanto",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Los mando a acostar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "v6_mas",
+"text": "¿Quiénes son?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Dina",
+"text": "Anoche fueron dieciséis. En el camposanto del sudeste hay doce tumbas. Alguien se está levantando a completar la cuenta."
+}, {
+"id": "v6_mas",
+"options": [{
+"conditions": [{
+"id": "v6_camposanto",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v1_costuras",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "s3_santuario",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v6_camposanto",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Los mando a acostar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Dina",
+"text": "Los del barco. Cruzaron el río escapando y no llegaron a la orilla. Les pusimos piedra, no nombre."
+}, {
+"id": "v6_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_dina_camposanto",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Que descansen."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_dina_camposanto",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Me quedó la sombra pegada."
+}],
+"speaker": "Dina",
+"text": "Doce. Sí, ahora son doce. ¿Leíste la lápida? Yo tampoco puedo dejar de pensar en lo que no dice."
+}, {
+"id": "v10_pide",
+"options": [{
+"conditions": [{
+"id": "v10_campanero",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v6_camposanto",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v10_campanero",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a callarla."
+}, {
+"conditions": [],
+"effects": [],
+"next": "v10_mas",
+"text": "¿Y si no contesto?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Dina",
+"text": "Toca tu nombre. La campana del santuario. No tiene badajo, no tiene cuerda y toca tu nombre, sílaba por sílaba."
+}, {
+"id": "v10_mas",
+"options": [{
+"conditions": [{
+"id": "v10_campanero",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v6_camposanto",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v10_campanero",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a callarla."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Dina",
+"text": "Entonces va a tocar el mío. Le pregunté."
+}, {
+"id": "v10_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_dina_campanero",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Que no te suene más."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_dina_campanero",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Escuchá: silencio."
+}],
+"speaker": "Dina",
+"text": "Pesa menos de lo que pensaba. Quedátelo. En tus manos suena distinto, como si pidiera permiso."
 }])
 id = &"dlg_aldeana"
 display_name = "Dina"

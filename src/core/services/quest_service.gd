@@ -83,6 +83,8 @@ func skip(id: StringName) -> bool:
 	_finish(id)
 	return true
 
+const CONTRACT_XP := 0.2 ## Parte del nivel actual que paga un contrato, como mínimo.
+
 ## Hechos del tutorial que cuentan aunque el paso todavía no haya llegado: objetivo del paso -> aviso.
 const EARLY := {&"hablar": &"hablar", &"golpear": &"golpear_muneco"}
 
@@ -183,7 +185,11 @@ func _finish(id: StringName) -> void:
 func _complete(id: StringName) -> void:
 	var q := Database.get_def(&"quest", id) as QuestDefinition
 	_c.quests[id][&"state"] = &"completada"
-	_give(q.rewards)
+	var pay := q.rewards
+	if q.repeatable: # un contrato repetido no deja de servir porque hayas crecido
+		pay = pay.duplicate()
+		pay["xp"] = maxi(int(pay.get("xp", 0)), roundi(Formulas.xp_to_next(_c.level) * CONTRACT_XP))
+	_give(pay)
 	EventBus.quest_completed.emit(id)
 	check_auto_start()
 

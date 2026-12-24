@@ -1,5 +1,5 @@
 extends Node
-## Recorrido real con capturas: gd flujo <carpeta> <paso>…  Pasos: menu | juego | hora=H | ir=x,z,yaw[,pitch] | cripta[=sala] | ui=pantalla | foto=nombre | esperar=n | accion=nombre | mision=limpiar | mision=id,estado,paso,progreso | enemigo=id
+## Recorrido real con capturas: gd flujo <carpeta> <paso>…  Pasos: menu | juego | hora=H | ir=x,z,yaw[,pitch] | cripta[=sala] | ui=pantalla | foto=nombre | esperar=n | accion=nombre | mision=limpiar | mision=id,estado,paso,progreso | enemigo=id | nivel=n
 var dir := ""
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -47,6 +47,11 @@ func _ready() -> void:
 				who.look_pitch = deg_to_rad(-38.0 if v == "encima" else -20.0)
 				who.reset_physics_interpolation()
 				await _frames(4)
+			"nivel": # sube al nivel pedido y no muere: para mirar lugares con enemigos
+				GameSession.character.level = v.to_int()
+				GameSession.character.attr[&"vitalidad"] = 5000
+				GameSession.rebuild_stats()
+				World.current.player.combatant.refill()
 			"ui":
 				UiManager.open(StringName(v))
 				await _frames(3)

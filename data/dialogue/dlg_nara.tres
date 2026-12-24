@@ -9,6 +9,32 @@ nodes = Array[Dictionary]([{
 "id": "inicio",
 "options": [{
 "conditions": [{
+"id": "v4_tormenta",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "v4_fin",
+"text": "Los rayos salían de una runa."
+}, {
+"conditions": [{
+"id": "v4_tormenta",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v1_costuras",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "s1_nara",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "v4_pide",
+"text": "¿Viste algo raro desde acá?"
+}, {
+"conditions": [{
 "id": "s1_nara",
 "type": "quest_step",
 "value": "encontrar"
@@ -138,6 +164,94 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Nara",
 "text": "Te debo una pata. Elegí: una runa que encontré y no entiendo, o el anillo de mi vieja, que sí entiendo y por eso pesa."
+}, {
+"id": "v4_pide",
+"options": [{
+"conditions": [{
+"id": "v4_tormenta",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v1_costuras",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "s1_nara",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v4_tormenta",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a ver para qué."
+}, {
+"conditions": [],
+"effects": [],
+"next": "v4_mas",
+"text": "¿Fuiste a mirar?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Nara",
+"text": "Rayos. Once en el mismo claro, camino al santuario del este, y ni una nube. Hay tres mástiles de hierro. Alguien los puso para algo."
+}, {
+"id": "v4_mas",
+"options": [{
+"conditions": [{
+"id": "v4_tormenta",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "v1_costuras",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "s1_nara",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "v4_tormenta",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a ver para qué."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Nara",
+"text": "Me acerqué hasta que se me paró el pelo. Después me acordé de que soy exploradora, no pararrayos."
+}, {
+"id": "v4_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_nara_tormenta",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Prometo no saludar."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_nara_tormenta",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Todavía me zumban los dientes."
+}],
+"speaker": "Nara",
+"text": "Y ahora salen de vos. Hacete para allá, que tengo hebillas de metal."
 }])
 id = &"dlg_nara"
 display_name = "Nara"

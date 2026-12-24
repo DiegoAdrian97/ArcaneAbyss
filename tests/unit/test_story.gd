@@ -76,8 +76,8 @@ func test_counts_and_references() -> void:
 	var mains := _quests().filter(func(q: QuestDefinition) -> bool: return q.main)
 	var contracts := _quests().filter(func(q: QuestDefinition) -> bool: return q.repeatable)
 	eq(mains.size(), 13, "principales")
-	eq(contracts.size(), 8, "contratos")
-	eq(_quests().size() - mains.size() - contracts.size(), 12, "secundarias")
+	eq(contracts.size(), 11, "contratos")
+	eq(_quests().size() - mains.size() - contracts.size(), 24, "secundarias")
 	for q: QuestDefinition in _quests():
 		var ids := {}
 		for s: QuestStep in q.steps:
@@ -93,7 +93,7 @@ func test_counts_and_references() -> void:
 
 func _check_rewards(where: String, r: Dictionary) -> void:
 	for i: String in r.get("items", []):
-		ok(Database.get_def(&"item", StringName(i)) != null, "%s: premio %s" % [where, i])
+		ok(Database.get_def(&"item", StringName(i)) != null or Database.get_def(&"legendary", StringName(i)) != null, "%s: premio %s" % [where, i])
 	for i: String in r.get("runes", []):
 		ok(Database.get_def(&"rune", StringName(i)) != null, "%s: runa %s" % [where, i])
 
@@ -203,6 +203,42 @@ func test_campaign_every_branch_and_ending() -> void:
 			eq(shown.filter(func(e: Dictionary) -> bool: return e.seccion == "final").size(), 1, "texto de final")
 			ok(shown.any(func(e: Dictionary) -> bool: return e.seccion == "facciones"), "facciones")
 
+## Las secundarias que tienen que estar hechas para que ofrezcan esta.
+func _before(q: QuestDefinition) -> void:
+	for p: StringName in q.prerequisites:
+		if QuestService.state(p) == &"":
+			_before(Database.get_def(&"quest", p))
+			ok(_say("quest_start", String(p)), "%s: nadie la ofrece" % p)
+			_play(p)
+
+## Rescoldo alcanza hasta el nivel 20 y reparte todas las runas: elementos, formas y modificadores.
+func test_first_town_reaches_level_twenty() -> void:
+	RegionDefinition.story_test = false
+	QuestService.check_auto_start()
+	for id: StringName in _main_ids().slice(0, 5):
+		_play(id)
+	for q: QuestDefinition in _quests():
+		if q.region == &"valle" and not q.repeatable and QuestService.state(q.id) == &"":
+			_before(q)
+			if QuestService.state(q.id) == &"":
+				ok(_say("quest_start", String(q.id)), "%s: nadie la ofrece" % q.id)
+				_play(q.id)
+	for q: QuestDefinition in _quests():
+		if q.region == &"valle":
+			ok(q.repeatable or QuestService.state(q.id) == &"completada", "%s queda sin hacer" % q.id)
+	ok(GameSession.character.level >= 17 and GameSession.character.level <= 20, "solo con premios llega a %d" % GameSession.character.level)
+	for r: RuneDefinition in Database.all(&"rune"):
+		ok(GameSession.character.runes.has(r.id), "runa %s en el valle" % r.id)
+
+func test_enemies_grow_with_the_player() -> void:
+	var c := GameSession.character
+	c.level = 1
+	eq(EnemyFactory.level_for(7), 7, "lejos sigue siendo difícil al principio")
+	c.level = 15
+	eq(EnemyFactory.level_for(2), 15, "cerca de la aldea crecen con vos")
+	eq(EnemyFactory.level_for(2, -1), 14, "con uno de diferencia")
+	ok(Formulas.enemy_xp(20, 15) > Formulas.enemy_xp(20, 2) * 4, "y pagan más experiencia")
+
 func test_side_quests_and_contracts() -> void:
 	for q: QuestDefinition in _quests():
 		if q.main:
@@ -216,6 +252,7 @@ func test_side_quests_and_contracts() -> void:
 			QuestService.check_auto_start()
 			for id: StringName in _main_ids().slice(0, 8):
 				_play(id)
+			_before(q)
 			ok(_say("quest_start", String(q.id)), "%s: nadie la ofrece" % q.id)
 			_play(q.id, {q.id: pick} if pick != "" else {})
 			if q.repeatable:

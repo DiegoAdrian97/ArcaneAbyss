@@ -626,7 +626,7 @@ func s3() -> void:
 
 
 func clear_around(at: Vector3, radius: float) -> void:
-	for e: Enemy in enemies(&"", at, radius):
+	for e: Variant in enemies(&"", at, radius):
 		if is_instance_valid(e):
 			await kill(e)
 

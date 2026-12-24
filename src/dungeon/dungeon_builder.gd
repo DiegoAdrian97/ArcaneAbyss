@@ -46,7 +46,7 @@ func build(params: Dictionary) -> void:
 		level = Expedition.level_for(_stratum, depth)
 	else:
 		layout = DungeonGenerator.generate(&"cripta", seed_value)
-		level = clampi(GameSession.character.level, 3, 10) + (depth - 1) * 2
+		level = maxi(GameSession.character.level, 3) + (depth - 1) * 2
 	if layout.is_empty():
 		return
 	if not EventBus.boss_ended.is_connected(_open_arena):

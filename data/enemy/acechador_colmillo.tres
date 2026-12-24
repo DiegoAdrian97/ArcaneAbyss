@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"acechador_colmillo"
+display_name = "Colmillo"
+archetype = &"bestia"
+base_hp = 430.0
+base_damage = 12.0
+base_xp = 170.0
+armor = 0.0
+resists = Dictionary[StringName, float]({})
+boss = false
+scene_path = "res://assets/models/chars/acechador.tscn"
+model_scale = 1.60
+elite_allowed = false
+move_speed = 2.5
+run_speed = 6.0
+sight_range = 18.0
+sight_angle = 140.0
+hearing_range = 14.0
+attack_range = 2.0
+retreat_hp = 0.0
+poise = 140.0
+phases = Array[float]([])
+summons = Array[StringName]([&"acechador"])
+tags = Array[StringName]([])
+attacks = Array[Dictionary]([{"id": &"llamar", "shape": &"summon", "kind": &"invocacion", "anim": &"taunt", "damage_mult": 0.0, "windup": 1.4, "recover": 1.0, "cooldown": 18.0, "range": 30.0, "element": &"oscuridad", "count": 2, "max": 2, "weight": 2.0}, {"id": &"zarpazo", "shape": &"arc", "kind": &"melee", "anim": &"attack_a", "damage_mult": 0.8, "windup": 0.45, "recover": 0.5, "cooldown": 1.6, "range": 2.2, "element": &"fisico", "arc": 100}, {"id": &"salto", "shape": &"lunge", "kind": &"melee", "anim": &"attack_b", "damage_mult": 1.3, "windup": 0.65, "recover": 1.0, "cooldown": 4.0, "range": 7.0, "element": &"fisico", "min_range": 2.5, "speed": 13.0, "active": 0.45, "knockback": 4.0}])
+description = "El acechador más viejo del valle. Llama a los suyos cuando le duele."
+loot_table = &"arq_bestia"

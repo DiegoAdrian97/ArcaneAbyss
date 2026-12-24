@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_v6_0"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Andá al camposanto, al sudeste de Rescoldo"
+type = &"reach"
+target = &"camposanto"
+marker = &"camposanto"
+
+[sub_resource type="Resource" id="Resource_v6_1"]
+script = ExtResource("2_paso")
+id = &"cerrar"
+text = "Cerrá las cuatro tumbas abiertas"
+type = &"interact"
+target = &"tumba_abierta"
+count = 4
+marker = &"camposanto"
+
+[sub_resource type="Resource" id="Resource_v6_2"]
+script = ExtResource("2_paso")
+id = &"dormir"
+text = "Mandá a dormir a los cuatro que salieron"
+type = &"kill"
+target = &"espectro"
+count = 4
+marker = &"camposanto"
+
+[sub_resource type="Resource" id="Resource_v6_3"]
+script = ExtResource("2_paso")
+id = &"lapida"
+text = "Leé la lápida sin nombre"
+type = &"interact"
+target = &"lapida_sin_nombre"
+effects = Array[Dictionary]([{
+"id": "oscuridad",
+"type": "rune"
+}])
+marker = &"camposanto"
+
+[sub_resource type="Resource" id="Resource_v6_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Contale a Dina"
+type = &"interact"
+target = &"charla_dina_camposanto"
+marker = &"aldeana"
+
+[resource]
+script = ExtResource("1_mision")
+act = 0
+giver = &"aldeana"
+region = &"valle"
+level = 13
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_v6_0"), SubResource("Resource_v6_1"), SubResource("Resource_v6_2"), SubResource("Resource_v6_3"), SubResource("Resource_v6_4")])
+rewards = {
+"flags": {
+"camposanto_en_paz": true
+},
+"resources": {
+"esencia": 4,
+"oro": 300
+},
+"xp": 2712
+}
+prerequisites = Array[StringName]([&"v1_costuras", &"s3_santuario"])
+id = &"v6_camposanto"
+display_name = "Los que no bajaron"
+description = "Dina contó doce campanadas y doce tumbas. Anoche contó dieciséis campanadas."

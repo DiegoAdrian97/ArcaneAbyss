@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_v11_0"]
+script = ExtResource("2_paso")
+id = &"faros"
+text = "Encendé los tres faros alrededor de Rescoldo"
+type = &"interact"
+target = &"faro_rescoldo"
+count = 3
+
+[sub_resource type="Resource" id="Resource_v11_1"]
+script = ExtResource("2_paso")
+id = &"asedio"
+text = "Tocá la alarma y defendé la puerta norte"
+type = &"interact"
+target = &"asedio_rescoldo"
+hint = "Son cuatro oleadas. Una pared de hechizo en la puerta las frena."
+marker = &"asedio_rescoldo"
+
+[sub_resource type="Resource" id="Resource_v11_2"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Buscá al guardia"
+type = &"interact"
+target = &"charla_guardia_noche"
+marker = &"guardia"
+
+[resource]
+script = ExtResource("1_mision")
+act = 0
+giver = &"guardia"
+region = &"valle"
+level = 18
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_v11_0"), SubResource("Resource_v11_1"), SubResource("Resource_v11_2")])
+rewards = {
+"flags": {
+"rescoldo_aguanto": true
+},
+"resources": {
+"esencia": 10,
+"oro": 700
+},
+"xp": 4208
+}
+prerequisites = Array[StringName]([&"v7_cabezas", &"v9_mano"])
+id = &"v11_noche"
+display_name = "La noche larga"
+description = "Todo lo que echaste del valle se juntó del otro lado del río. Vienen esta noche."

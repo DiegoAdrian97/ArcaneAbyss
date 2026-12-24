@@ -29,5 +29,6 @@ weather = {
 "tormenta": 1
 }
 id = &"valle"
+level_max = 20
 display_name = "Valle de Ceniza"
 description = "Bosque húmedo donde la ceniza cae sin apuro."

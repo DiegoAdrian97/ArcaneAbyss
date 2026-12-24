@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_v3_0"]
+script = ExtResource("2_paso")
+id = &"guarida"
+text = "Encontrá la guarida de Colmillo, al sur del campamento de Nara"
+type = &"reach"
+target = &"guarida_colmillo"
+marker = &"guarida_colmillo"
+
+[sub_resource type="Resource" id="Resource_v3_1"]
+script = ExtResource("2_paso")
+id = &"matar"
+text = "Matá a Colmillo"
+type = &"kill"
+target = &"acechador_colmillo"
+marker = &"guarida_colmillo"
+
+[sub_resource type="Resource" id="Resource_v3_2"]
+script = ExtResource("2_paso")
+id = &"revisar"
+text = "Revisá lo que juntó en la guarida"
+type = &"interact"
+target = &"guarida_botin"
+effects = Array[Dictionary]([{
+"id": "absorcion",
+"type": "rune"
+}])
+marker = &"guarida_colmillo"
+
+[sub_resource type="Resource" id="Resource_v3_3"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Avisale al guardia"
+type = &"interact"
+target = &"charla_guardia_colmillo"
+marker = &"guardia"
+
+[resource]
+script = ExtResource("1_mision")
+act = 0
+giver = &"guardia"
+region = &"valle"
+level = 10
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_v3_0"), SubResource("Resource_v3_1"), SubResource("Resource_v3_2"), SubResource("Resource_v3_3")])
+rewards = {
+"flags": {
+"colmillo_muerto": true
+},
+"items": ["amuleto_hueso"],
+"resources": {
+"oro": 260
+},
+"xp": 1903
+}
+prerequisites = Array[StringName]([&"v1_costuras"])
+id = &"v3_colmillo"
+display_name = "Colmillo"
+description = "El acechador viejo del noroeste se come la magia de las grietas. Y a las ovejas, y al que cuida las ovejas."
