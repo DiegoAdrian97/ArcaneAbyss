@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_jaemp")
 school = &"gravitomancia"
-tier = 6
+tier = 3
 exclusive_group = &"grav_filo"
 flags = Array[StringName]([&"leg_singularidad"])
 icon_path = "res://assets/textures/iconos/talento_gravitomancia_singular.png"

@@ -58,6 +58,9 @@ static func _equipment(c: CharacterState, s: StatBlock) -> void:
 			# El arma equipada reemplaza el golpe desarmado.
 			if st == &"dano_arma" and slot == &"arma_principal":
 				s.set_base(&"dano_arma", 0.0)
+			# El bloqueo del escudo reemplaza al del arma.
+			if st == &"bloqueo_pct" and slot == &"arma_secundaria":
+				s.set_base(&"bloqueo_pct", 0.0)
 			s.add_mod(src, st, totals[st])
 		var leg := it.legendary()
 		if leg:

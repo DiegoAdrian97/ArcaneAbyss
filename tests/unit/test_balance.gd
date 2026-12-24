@@ -162,7 +162,7 @@ func _simulate(b: Dictionary, level: int, attr: Dictionary) -> Dictionary:
 	# Ánimas: no hay simulación de IA, se estima como fracción del daño de hechizos.
 	dps *= 1.0 + float(b.get("animas", 0.0)) * (1.0 + st.get_stat(&"poder_invocacion_pct") / 100.0)
 	var weapon := c.equipment[&"arma_principal"].definition() as ItemDefinition
-	var swing: float = weapon.get_meta(&"arma").velocidad * st.get_stat(&"vel_ataque") / 100.0
+	var swing: float = weapon.weapon_speed * st.get_stat(&"vel_ataque") / 100.0
 	var free := clampf(1.0 - rate * cast_time, 0.0, 1.0)
 	dps += st.get_stat(&"dano_arma") * (1.0 + st.get_stat(&"dano_arma_pct") / 100.0) * swing * crit * mit * free * WEAPON_UPTIME
 	var regen_share := clampf(1.0 - Formulas.REGEN_DELAY * rate, 0.0, 1.0)
@@ -242,7 +242,7 @@ func test_talent_trees() -> void:
 			for t: TalentDefinition in list:
 				if TalentService.learn(t.id) == &"":
 					progress = true
-		var capstone := list.filter(func(t: TalentDefinition) -> bool: return t.tier == 8)
+		var capstone := list.filter(func(t: TalentDefinition) -> bool: return t.tier == 4)
 		ok(capstone.size() == 1 and TalentService.rank(capstone[0].id) == 1, school + " capstone alcanzable")
 		var groups := {}
 		for t: TalentDefinition in list:

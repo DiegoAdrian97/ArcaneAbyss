@@ -6,8 +6,11 @@
 script = ExtResource("1_rwiog")
 slot = &"arma_secundaria"
 category = &"escudo"
+weapon_speed = 0.95
+poise = 40.0
 base_stats = Dictionary[StringName, float]({
-&"armadura": 3.0
+&"armadura": 3.0,
+&"bloqueo_pct": 55.0
 })
 level_req = 12
 model_path = "res://assets/models/armas/escudo_hierro.glb"
@@ -15,9 +18,3 @@ icon_path = "res://assets/textures/iconos/escudo_hierro.png"
 id = &"escudo_hierro"
 display_name = "Escudo de hierro"
 description = "Pesa, que es justamente la idea."
-metadata/arma = {
-"alcance": 0.0,
-"elemento": "fisico",
-"equilibrio": 40.0,
-"velocidad": 0.95
-}

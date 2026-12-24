@@ -327,7 +327,7 @@ func sell_junk() -> int:
 		total += sell(it.uid)
 	return total
 
-## Consume un consumible del inventario sobre el jugador.
+## Consume un consumible del inventario sobre el jugador. No se gasta si no haría nada.
 func use(uid: String) -> StringName:
 	var it := find(uid)
 	if it == null or not _c.inventory.has(it):
@@ -336,11 +336,25 @@ func use(uid: String) -> StringName:
 	var c := GameSession.player_combatant()
 	if e.is_empty() or c == null or not c.is_alive():
 		return &"no_usable"
-	c.heal(float(e.get("vida", 0.0)))
-	c.mana = minf(c.max_mana(), c.mana + float(e.get("mana", 0.0)))
-	c.stamina = minf(c.max_stamina(), c.stamina + float(e.get("resistencia", 0.0)))
+	var life := float(e.get("vida", 0.0))
+	var mana := float(e.get("mana", 0.0))
+	var stamina := float(e.get("resistencia", 0.0))
+	var cure := StringName(e.get("cura_estado", ""))
+	var bonus: Dictionary = e.get("stats", {})
+	var seconds := float(e.get("seconds", 0.0))
+	if not ((life > 0.0 and c.health < c.max_health()) or (mana > 0.0 and c.mana < c.max_mana())
+			or (stamina > 0.0 and c.stamina < c.max_stamina()) or (cure != &"" and c.has_status(cure))
+			or (not bonus.is_empty() and seconds > 0.0) or e.has("status")):
+		return &"sin_efecto"
+	c.heal(life)
+	c.mana = minf(c.max_mana(), c.mana + mana)
+	c.stamina = minf(c.max_stamina(), c.stamina + stamina)
 	c.resources_changed.emit()
+	if cure != &"":
+		c.remove_status(cure)
+	if not bonus.is_empty() and seconds > 0.0:
+		GameSession.add_buff(it.base_id, bonus, seconds)
 	if e.has("status"):
-		c.apply_status(StringName(e.status), float(e.get("seconds", 0.0)), float(e.get("potency", 0.0)), c)
+		c.apply_status(StringName(e.status), seconds, float(e.get("potency", 0.0)), c)
 	remove(uid, 1)
 	return &""

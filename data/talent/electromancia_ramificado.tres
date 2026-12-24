@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_il8cn")
 school = &"electromancia"
-tier = 3
-max_rank = 2
+tier = 2
+max_rank = 3
 exclusive_group = &"rayo_estilo"
 stats_per_rank = Dictionary[StringName, float]({
 &"saltos_extra": 1.0

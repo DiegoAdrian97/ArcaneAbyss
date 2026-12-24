@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_61wle")
 school = &"piromancia"
-tier = 2
+tier = 1
 max_rank = 5
 requires = Array[StringName]([&"piromancia_yesca"])
 stats_per_rank = Dictionary[StringName, float]({

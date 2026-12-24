@@ -7,6 +7,9 @@ script = ExtResource("1_pn853")
 slot = &"arma_principal"
 category = &"arco"
 two_handed = true
+weapon_speed = 0.9
+reach = 45.0
+poise = 20.0
 base_stats = Dictionary[StringName, float]({
 &"dano_arma": 19.0
 })
@@ -16,9 +19,3 @@ icon_path = "res://assets/textures/iconos/arco_tejo.png"
 id = &"arco_tejo"
 display_name = "Arco de tejo"
 description = "Tejo curado tres inviernos."
-metadata/arma = {
-"alcance": 45.0,
-"elemento": "fisico",
-"equilibrio": 20.0,
-"velocidad": 0.9
-}

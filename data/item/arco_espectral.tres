@@ -7,6 +7,10 @@ script = ExtResource("1_joo03")
 slot = &"arma_principal"
 category = &"arco"
 two_handed = true
+weapon_speed = 0.95
+reach = 50.0
+poise = 22.0
+element = &"oscuridad"
 base_stats = Dictionary[StringName, float]({
 &"dano_arma": 14.0,
 &"poder_magico": 5.0
@@ -17,9 +21,3 @@ icon_path = "res://assets/textures/iconos/arco_espectral.png"
 id = &"arco_espectral"
 display_name = "Arco espectral"
 description = "La cuerda no se ve."
-metadata/arma = {
-"alcance": 50.0,
-"elemento": "oscuridad",
-"equilibrio": 22.0,
-"velocidad": 0.95
-}

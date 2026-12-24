@@ -48,9 +48,10 @@ func stat_totals() -> Dictionary[StringName, float]:
 	var d := definition()
 	if d == null or broken():
 		return out
-	var scale := Formulas.item_level_mult(level) * Formulas.upgrade_mult(upgrade)
+	var up := Formulas.upgrade_mult(upgrade)
+	var by_level := Formulas.item_level_mult(level)
 	for s: StringName in d.base_stats:
-		out[s] = out.get(s, 0.0) + d.base_stats[s] * scale
+		out[s] = out.get(s, 0.0) + d.base_stats[s] * up * (1.0 if Formulas.is_percent_stat(s) else by_level)
 	for a: Dictionary in affixes:
 		var def := Database.get_def(&"affix", a.id) as AffixDefinition
 		if def:

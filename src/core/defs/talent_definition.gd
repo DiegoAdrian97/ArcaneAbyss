@@ -2,9 +2,9 @@ class_name TalentDefinition
 extends Def
 ## Talento. 1 punto por rango.
 
-## piromancia criomancia electromancia nigromancia arcana gravitomancia combate.
+## piromancia criomancia electromancia nigromancia arcana gravitomancia arsenal.
 @export var school: StringName
-## Escalón 0..n; requiere 3×tier puntos gastados en la escuela.
+## Escalón 0..4; puntos requeridos en TalentService.TIER_POINTS.
 @export var tier: int = 0
 ## Rangos máximos.
 @export var max_rank: int = 1

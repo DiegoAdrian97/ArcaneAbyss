@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_etugl")
 school = &"gravitomancia"
-tier = 8
+tier = 4
 requires = Array[StringName]([&"gravitomancia_traccion"])
 stats_per_rank = Dictionary[StringName, float]({
 &"dano_gravedad_pct": 15.0

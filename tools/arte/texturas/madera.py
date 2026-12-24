@@ -98,7 +98,7 @@ def madera_viga(t):
 	ids = np.zeros((n, n), np.int32)
 	late, fib, knot, kr, ck = grain(t, ids, 4, dens=22)
 	w = t.warp(4, 0.02)
-	adze = t.facets(5, 0.045, warp=w) + t.facets(9, 0.025, warp=w)
+	adze = t.facets(4, 0.025, warp=w, soft=1 / 80) + t.facets(8, 0.012, warp=w, soft=1 / 120)
 	big = smooth(0.45, 0.6, t.fbm(20, 4, fy=1, warp=t.warp(3, 0.02, 4))) * smooth(-0.1, 0.25, t.fbm(3, 3, fy=2))
 	ck = np.maximum(ck, big).astype(S)
 	h = (adze + wood_height(late, fib, knot, kr, ck) - big * S(0.012) + t.fbm(6, 4, fy=2) * S(0.006)).astype(S)
@@ -112,7 +112,7 @@ def bark_maps(t, gx, gy, warp_amp, depth, furrow):
 	inner = edge * t.size - 0.006 + t.fbm(40, 4, fy=12, warp=w) * S(0.012)
 	plate = smooth(0.0, furrow, inner)
 	ridge = t.fbm(48, 4, fy=5, warp=w, ridged=True)
-	layers = t.facets(9, 0.09, warp=w)
+	layers = t.facets(9, 0.09, warp=w, soft=1 / 200)
 	h = (plate * S(depth) + ridge * S(0.006) + layers * plate + t.per_id(ids) * plate * S(0.008) + t.fbm(100, 3, fy=30) * S(0.0015)).astype(S)
 	return h, plate, ids, ridge, w
 

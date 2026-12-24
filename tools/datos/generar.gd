@@ -92,8 +92,10 @@ func _items() -> void:
 		d.level_req = tiers[w[5]][0]
 		d.base_stats = flt(w[6])
 		d.droppable = w[9]
-		# ItemDefinition no tiene campos de arma: van como metadata editable en el inspector.
-		d.set_meta(&"arma", {"velocidad": float(w[7][0]), "alcance": float(w[7][1]), "equilibrio": float(w[7][2]), "elemento": w[7][3]})
+		d.weapon_speed = float(w[7][0])
+		d.reach = float(w[7][1])
+		d.poise = float(w[7][2])
+		d.element = &"" if w[7][3] == "fisico" else StringName(w[7][3])
 		d.model_path = "res://assets/models/armas/%s.glb" % ("grimorio_mano" if w[0] == "grimorio" else w[0])
 		save("item", d)
 	for fam: String in t.FAMILIES:

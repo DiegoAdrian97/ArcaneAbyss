@@ -4,7 +4,7 @@ extends RefCounted
 ## Multiplicador de estadísticas y nivel requerido por escalón.
 const TIERS := [[1, 1.0], [12, 1.1], [25, 1.2], [45, 1.3], [65, 1.4]]
 
-## [id, nombre, categoría, ranura, 2 manos, escalón, {stats}, {velocidad, alcance, equilibrio, elemento}, descripción, droppable]
+## [id, nombre, categoría, ranura, 2 manos, escalón, {stats}, [weapon_speed, reach, poise, element], descripción, droppable]
 const WEAPONS := [
 	["espada_oxidada","Espada oxidada","espada","arma_principal",false,0,{"dano_arma":11.0},[1.0,2.2,18,"fisico"],"Todavía corta, si insistís.",true],
 	["espada_hierro","Espada de hierro","espada","arma_principal",false,0,{"dano_arma":14.0},[1.0,2.3,22,"fisico"],"Forja honesta de Rescoldo.",true],
@@ -22,10 +22,10 @@ const WEAPONS := [
 	["arco_caza","Arco de caza","arco","arma_principal",true,0,{"dano_arma":18.0},[0.9,40.0,16,"fisico"],"De un cazador que ya no lo necesita.",true],
 	["arco_tejo","Arco de tejo","arco","arma_principal",true,2,{"dano_arma":19.0},[0.9,45.0,20,"fisico"],"Tejo curado tres inviernos.",true],
 	["arco_espectral","Arco espectral","arco","arma_principal",true,4,{"dano_arma":14.0,"poder_magico":5.0},[0.95,50.0,22,"oscuridad"],"La cuerda no se ve.",true],
-	["escudo_madera","Escudo de madera","escudo","arma_secundaria",false,0,{"armadura":2.0},[1.0,0.0,30,"fisico"],"Tablas y un aro de hierro.",true],
-	["escudo_hierro","Escudo de hierro","escudo","arma_secundaria",false,1,{"armadura":3.0},[0.95,0.0,40,"fisico"],"Pesa, que es justamente la idea.",true],
-	["escudo_runico","Escudo rúnico","escudo","arma_secundaria",false,3,{"armadura":2.5,"mana_max":6.0},[1.0,0.0,35,"arcano"],"Las runas absorben parte del ruido.",true],
-	["escudo_custodio","Rodela del Custodio","escudo","arma_secundaria",false,2,{"armadura":3.5},[0.95,0.0,50,"fuego"],"Huele a brasero apagado.",false],
+	["escudo_madera","Escudo de madera","escudo","arma_secundaria",false,0,{"armadura":2.0,"bloqueo_pct":45.0},[1.0,0.0,30,"fisico"],"Tablas y un aro de hierro.",true],
+	["escudo_hierro","Escudo de hierro","escudo","arma_secundaria",false,1,{"armadura":3.0,"bloqueo_pct":55.0},[0.95,0.0,40,"fisico"],"Pesa, que es justamente la idea.",true],
+	["escudo_runico","Escudo rúnico","escudo","arma_secundaria",false,3,{"armadura":2.5,"mana_max":6.0,"bloqueo_pct":65.0},[1.0,0.0,35,"arcano"],"Las runas absorben parte del ruido.",true],
+	["escudo_custodio","Rodela del Custodio","escudo","arma_secundaria",false,2,{"armadura":3.5,"bloqueo_pct":75.0},[0.95,0.0,50,"fuego"],"Huele a brasero apagado.",false],
 	["grimorio","Grimorio de viaje","grimorio","arma_secundaria",false,0,{"poder_magico":4.0,"mana_max":8.0},[1.0,0.0,0,"arcano"],"Márgenes llenos de anotaciones ajenas.",true],
 	["orbe","Orbe turbio","grimorio","arma_secundaria",false,2,{"poder_magico":6.0},[1.0,0.0,0,"gravedad"],"Algo se mueve adentro, despacio.",true],
 ]

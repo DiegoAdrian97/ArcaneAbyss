@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_u56e4")
 school = &"arsenal"
-tier = 6
+tier = 3
 requires = Array[StringName]([&"arsenal_punteria"])
 flags = Array[StringName]([&"golpe_runico"])
 icon_path = "res://assets/textures/iconos/talento_arsenal_runas_filo.png"

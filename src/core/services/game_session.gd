@@ -15,6 +15,8 @@ var slot: int = 0
 var player: CharacterBody3D
 var in_combat: bool = false
 var stats := StatBlock.new()
+## Mejoras temporales: id -> {stats: {stat: valor}, left: segundos}. No se guardan.
+var buffs: Dictionary = {}
 var difficulty: StringName:
 	get:
 		return StringName(world.flags.get(&"dificultad", &"normal")) if world else &"normal"
@@ -42,6 +44,7 @@ func _ready() -> void:
 		secure_resources())
 
 func _process(delta: float) -> void:
+	_tick_buffs(delta)
 	_playtime += delta
 	if _playtime >= 1.0:
 		_playtime -= 1.0
@@ -64,6 +67,7 @@ func load_state(new_slot: int, c: CharacterState, w: WorldState) -> void:
 	character = c
 	world = w
 	in_combat = false
+	buffs.clear()
 	rebuild_stats()
 
 ## Solo fuera de combate.
@@ -75,6 +79,10 @@ func set_difficulty(d: StringName) -> bool:
 
 func rebuild_stats() -> void:
 	CharacterStats.build(character, stats)
+	for id: StringName in buffs:
+		var bonus: Dictionary = buffs[id].stats
+		for st: Variant in bonus:
+			stats.add_mod(StringName("buff:" + id), StringName(st), float(bonus[st]))
 	var c := player_combatant()
 	if c:
 		c.stats = stats
@@ -84,6 +92,21 @@ func rebuild_stats() -> void:
 		c.stamina = minf(c.stamina, c.max_stamina())
 		c.health_changed.emit(c.health, c.max_health())
 		c.resources_changed.emit()
+
+## Volver a aplicar el mismo id renueva la duración (no acumula).
+func add_buff(id: StringName, bonus: Dictionary, seconds: float) -> void:
+	buffs[id] = {&"stats": bonus, &"left": seconds}
+	rebuild_stats()
+
+func _tick_buffs(delta: float) -> void:
+	var expired := false
+	for id: StringName in buffs.keys():
+		buffs[id].left -= delta
+		if buffs[id].left <= 0.0:
+			buffs.erase(id)
+			expired = true
+	if expired:
+		rebuild_stats()
 
 func player_combatant() -> Combatant:
 	return player.get_node_or_null(^"Combatant") as Combatant if is_instance_valid(player) else null
@@ -162,6 +185,7 @@ func apply_death_penalty() -> void:
 			var lost := ceili(int(character.unsecured[id]) * DEATH_LOSS)
 			add_resource(id, -lost)
 	secure_resources()
+	buffs.clear()
 	rebuild_stats()
 
 func set_flag(key: StringName, value: Variant) -> void:

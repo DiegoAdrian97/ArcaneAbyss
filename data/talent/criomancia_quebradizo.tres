@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_onrtk")
 school = &"criomancia"
-tier = 2
+tier = 1
 max_rank = 5
 requires = Array[StringName]([&"criomancia_escarcha_interna"])
 stats_per_rank = Dictionary[StringName, float]({

@@ -11,6 +11,7 @@
   - `tools/gd run <args>` corre headless (`tools/gd run -s res://tests/run.gd`).
   - `tools/gd shot <escena.tscn> <salida.png> [frames] [WxH]` captura con render real (Forward+ por software, ~1 fps: usá pocos frames).
   - `tools/gd check` parsea todos los scripts y falla si hay errores.
+- La CPU es el cuello de botella: mientras iterás corré solo TU prueba (`tools/gd run -s res://tests/run.gd -- magic`), capturas de ≤12 cuadros a 960x540, y previews de Blender ≤48 muestras y ≤1000 px. La batería completa, una vez al final.
 - Nada está terminado sin evidencia: test que pasa o captura mirada con Read. Mirá tus capturas con ojo crítico y corregí (máx. 4 vueltas por asset).
 - Commits: solo tus rutas (`git add <rutas>`; nunca `-A`), mensaje corto en español, sin Co-Authored-By. Si hay lock de git, reintentá.
 - Informe final: máx. 15 líneas en español: hecho / evidencia (rutas) / falta / PEDIDOS. Sin pegar código.

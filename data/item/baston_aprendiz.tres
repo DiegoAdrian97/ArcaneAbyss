@@ -7,6 +7,10 @@ script = ExtResource("1_sjtsl")
 slot = &"arma_principal"
 category = &"baston"
 two_handed = true
+weapon_speed = 0.8
+reach = 30.0
+poise = 12.0
+element = &"arcano"
 base_stats = Dictionary[StringName, float]({
 &"dano_arma": 8.0,
 &"poder_magico": 8.0
@@ -16,9 +20,3 @@ icon_path = "res://assets/textures/iconos/baston_aprendiz.png"
 id = &"baston_aprendiz"
 display_name = "Bastón de aprendiz"
 description = "Madera, hierro y bastante fe."
-metadata/arma = {
-"alcance": 30.0,
-"elemento": "arcano",
-"equilibrio": 12.0,
-"velocidad": 0.8
-}

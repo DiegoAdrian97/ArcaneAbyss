@@ -6,6 +6,10 @@
 script = ExtResource("1_jox08")
 slot = &"arma_principal"
 category = &"varita"
+weapon_speed = 1.6
+reach = 24.0
+poise = 6.0
+element = &"electricidad"
 base_stats = Dictionary[StringName, float]({
 &"dano_arma": 6.0,
 &"poder_magico": 6.5
@@ -16,9 +20,3 @@ icon_path = "res://assets/textures/iconos/varita_tormenta.png"
 id = &"varita_tormenta"
 display_name = "Varita de tormenta"
 description = "Da calambre al guardarla."
-metadata/arma = {
-"alcance": 24.0,
-"elemento": "electricidad",
-"equilibrio": 6.0,
-"velocidad": 1.6
-}

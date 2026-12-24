@@ -156,17 +156,16 @@ class Pieza:
             for f in res["faces"]:
                 f[capa] = 1
         if bisel:
-            grupos = [[], []]
-            for e in bm.edges:
-                grupos[rng.random() < .3].append(e)
-            # dos anchos de bisel: el canto nunca queda parejo
-            for i, ancho in enumerate((bisel, bisel * 1.9)):
-                eds = [e for e in grupos[i] if e.is_valid]
-                if eds:
-                    res = bmesh.ops.bevel(bm, geom=eds, affect="EDGES", segments=1, profile=.5,
-                                          offset=min(ancho, menor * .3), clamp_overlap=True)
-                    for f in res["faces"]:
-                        f[capa] = 1
+            res = bmesh.ops.bevel(bm, geom=bm.edges[:], affect="EDGES", segments=1, profile=.5,
+                                  offset=min(bisel * rng.uniform(.85, 1.6), menor * .3),
+                                  clamp_overlap=True)
+            for f in res["faces"]:
+                f[capa] = 1
+            for v in bm.verts:  # el canto nunca queda parejo (sin tocar los lados fijos)
+                for i in range(3):
+                    lado = ("+" if v.co[i] > 0 else "-") + "xyz"[i]
+                    if lado not in fijo:
+                        v.co[i] += rng.uniform(-1, 1) * bisel * .2
         self.add(bm, mat, (M or Matrix()) @ T(*pos), **kw)
 
     def caja(self, pos, dim, bisel=0.015, mat="piedra_tallada", M=None, **kw):
@@ -360,10 +359,57 @@ class Pieza:
         rz = R(self.rng.random() * 6.3) @ R(self.rng.uniform(-.4, .4), "X")
         self.add(bm, mat, (M or Matrix()) @ T(*pos) @ rz, **kw)
 
+    def grabar(self, ancho, alto, trazos, M, grosor=0.05, prof=0.026, ancho_t=0.03,
+               mat="piedra_tallada", mat_fondo=None, contorno=None):
+        """Placa con surcos tallados. Local: plano XY, cara hacia +Z (M la orienta).
+        trazos: polilíneas [(x, y), ...] en metros. contorno: polígono exterior (def. rectángulo)."""
+        from mathutils.geometry import delaunay_2d_cdt
+        hw, hh = ancho / 2, alto / 2
+        borde = contorno or [(-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)]
+        pts, caras = [Vector(p) for p in borde], [list(range(len(borde)))]
+        for linea in trazos:
+            for a, b in zip(linea, linea[1:]):
+                a, b = Vector(a), Vector(b)
+                d = (b - a).normalized() * ancho_t / 2
+                n = Vector((-d.y, d.x))
+                i = len(pts)
+                pts += [a - d - n, b + d - n, b + d + n, a - d + n]
+                caras.append([i, i + 1, i + 2, i + 3])
+        vs, _, fs, _, _, orig = delaunay_2d_cdt(pts, [], caras, 1, 1e-5)
+        surco = [any(j > 0 for j in o) for o in orig]
+        lados = {}
+        for fi, f in enumerate(fs):
+            for i in range(len(f)):
+                lados.setdefault(frozenset((f[i], f[(i + 1) % len(f)])), []).append((fi, f[i], f[(i + 1) % len(f)]))
+        for fondo in (False, True):
+            bm = bmesh.new()
+            cache = {}
+
+            def v(i, z):
+                if (i, z) not in cache:
+                    cache[i, z] = bm.verts.new((vs[i].x, vs[i].y, z))
+                return cache[i, z]
+            for fi, f in enumerate(fs):
+                if surco[fi] == fondo:
+                    bm.faces.new([v(i, -prof if fondo else 0.0) for i in f])
+            for usos in lados.values():
+                if len(usos) == 1 and not fondo:  # faldón exterior
+                    _, a, b = usos[0]
+                    bm.faces.new((v(b, 0.0), v(a, 0.0), v(a, -grosor), v(b, -grosor)))
+                elif len(usos) == 2 and surco[usos[0][0]] != surco[usos[1][0]] and fondo:
+                    fi, a, b = usos[0] if surco[usos[0][0]] else usos[1]
+                    bm.faces.new((v(a, -prof), v(b, -prof), v(b, 0.0), v(a, 0.0)))
+            if not fondo:
+                bmesh.ops.dissolve_limit(bm, angle_limit=.02, verts=bm.verts[:], edges=bm.edges[:])
+            if bm.faces:
+                self.add(bm, (mat_fondo or mat) if fondo else mat, M, ao=.4 if fondo else 1.0)
+            else:
+                bm.free()
+
     # ---------------------------------------------------------------- mampostería
     def muro_bloques(self, x0, x1, z0, z1, espesor, hilada=0.55, largo=(0.7, 1.35), junta=0.018,
                      prof=0.035, faltan=0.0, rajas=0.0, hueco=None, bisel=0.032, y=0.0,
-                     M=None, mat="piedra_tallada", nucleo=True, filas=None, astillas=0.3):
+                     M=None, mat="piedra_tallada", nucleo=True, filas=None, astillas=0.3, partidas=0.0):
         """Hiladas con juntas trabadas en el plano XZ (extremos x0/x1 a ras).
         hueco(x, z)->True deja vacío (vanos). filas: alturas explícitas [z0, ..., z1]."""
         rng = self.rng
@@ -406,6 +452,12 @@ class Pieza:
                                  [(c - s + .008, h0), (qb, h0), (qb, h1), (c + s + .008, h1)]):
                         self.prisma(poli, y - e / 2 + rng.uniform(-.012, .012), y + e / 2,
                                     bisel=bisel * .8, mat=mat, M=M, jit=.008)
+                elif partidas and not falta and b - a > .5 and rng.random() < partidas:
+                    h = (b - a) * rng.uniform(.4, .6)
+                    for z0_, z1_ in ((a, a + h), (a + h, b)):
+                        self.bloque((centro[0], centro[1] + rng.uniform(-prof, prof) * .3, (z0_ + z1_) / 2),
+                                    (dim[0], e + rng.uniform(-prof, 0), z1_ - z0_ - junta), bisel=bisel,
+                                    astillas=astillas, fijo=fijo, mat=mat, M=M)
                 else:
                     self.bloque(centro, dim, bisel=bisel, astillas=astillas, fijo=fijo, mat=mat, M=M)
         if nucleo:
@@ -627,6 +679,19 @@ def sd_corte(a, b):
 
 
 # -------------------------------------------------------------------- salida
+def importar(ruta):
+    """Carga un GLB para preview; devuelve la raíz (colisiones ocultas, color renombrado a Col)."""
+    antes = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=ruta)
+    nuevos = [o for o in bpy.data.objects if o not in antes]
+    for o in nuevos:
+        if "colonly" in o.name:
+            bpy.data.objects.remove(o)
+        elif o.type == "MESH" and o.data.color_attributes:
+            o.data.color_attributes[0].name = "Col"
+    return next(o for o in bpy.data.objects if o not in antes and o.parent is None and o.type == "MESH")
+
+
 def exportar(obj, carpeta, nombre=None):
     """GLB con el objeto y sus colisiones/marcas. Llamar antes de preview()."""
     os.makedirs(carpeta, exist_ok=True)

@@ -6,6 +6,10 @@
 script = ExtResource("1_451uo")
 slot = &"arma_principal"
 category = &"espada"
+weapon_speed = 1.1
+reach = 2.6
+poise = 28.0
+element = &"oscuridad"
 base_stats = Dictionary[StringName, float]({
 &"dano_arma": 14.0,
 &"poder_magico": 5.0
@@ -17,9 +21,3 @@ icon_path = "res://assets/textures/iconos/espada_abismo.png"
 id = &"espada_abismo"
 display_name = "Filo del Abismo"
 description = "No refleja nada."
-metadata/arma = {
-"alcance": 2.6,
-"elemento": "oscuridad",
-"equilibrio": 28.0,
-"velocidad": 1.1
-}

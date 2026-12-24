@@ -6,6 +6,9 @@
 script = ExtResource("1_tjg8c")
 slot = &"arma_principal"
 category = &"espada"
+reach = 2.4
+poise = 26.0
+element = &"fuego"
 base_stats = Dictionary[StringName, float]({
 &"dano_arma": 15.0
 })
@@ -16,9 +19,3 @@ icon_path = "res://assets/textures/iconos/espada_ceniza.png"
 id = &"espada_ceniza"
 display_name = "Hoja cenicienta"
 description = "Sigue tibia."
-metadata/arma = {
-"alcance": 2.4,
-"elemento": "fuego",
-"equilibrio": 26.0,
-"velocidad": 1.0
-}

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_qsb5y")
 school = &"piromancia"
-tier = 6
+tier = 3
 exclusive_group = &"fuego_filo"
 flags = Array[StringName]([&"leg_explosion_mayor"])
 icon_path = "res://assets/textures/iconos/talento_piromancia_detonador.png"

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_aficf")
 school = &"electromancia"
-tier = 8
+tier = 4
 requires = Array[StringName]([&"electromancia_sobrecarga_t"])
 stats_per_rank = Dictionary[StringName, float]({
 &"critico_prob": 5.0,

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_j5cf7")
 school = &"arcana"
-tier = 8
+tier = 4
 requires = Array[StringName]([&"arcana_dividir"])
 stats_per_rank = Dictionary[StringName, float]({
 &"dano_arcano_pct": 15.0

@@ -7,6 +7,10 @@ script = ExtResource("1_daj5y")
 slot = &"arma_principal"
 category = &"baston"
 two_handed = true
+weapon_speed = 0.8
+reach = 32.0
+poise = 14.0
+element = &"gravedad"
 base_stats = Dictionary[StringName, float]({
 &"dano_arma": 10.0,
 &"poder_magico": 11.0
@@ -18,9 +22,3 @@ icon_path = "res://assets/textures/iconos/baston_vacio.png"
 id = &"baston_vacio"
 display_name = "Vara del vacío"
 description = "Pesa hacia adentro."
-metadata/arma = {
-"alcance": 32.0,
-"elemento": "gravedad",
-"equilibrio": 14.0,
-"velocidad": 0.8
-}

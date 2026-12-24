@@ -6,8 +6,11 @@
 script = ExtResource("1_23asx")
 slot = &"arma_secundaria"
 category = &"escudo"
+poise = 35.0
+element = &"arcano"
 base_stats = Dictionary[StringName, float]({
 &"armadura": 2.5,
+&"bloqueo_pct": 65.0,
 &"mana_max": 6.0
 })
 level_req = 45
@@ -16,9 +19,3 @@ icon_path = "res://assets/textures/iconos/escudo_runico.png"
 id = &"escudo_runico"
 display_name = "Escudo rúnico"
 description = "Las runas absorben parte del ruido."
-metadata/arma = {
-"alcance": 0.0,
-"elemento": "arcano",
-"equilibrio": 35.0,
-"velocidad": 1.0
-}

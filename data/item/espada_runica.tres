@@ -6,6 +6,10 @@
 script = ExtResource("1_w5twl")
 slot = &"arma_principal"
 category = &"espada"
+weapon_speed = 1.05
+reach = 2.4
+poise = 22.0
+element = &"arcano"
 base_stats = Dictionary[StringName, float]({
 &"dano_arma": 17.0,
 &"poder_magico": 6.0
@@ -16,9 +20,3 @@ icon_path = "res://assets/textures/iconos/espada_runica.png"
 id = &"espada_runica"
 display_name = "Espada rúnica"
 description = "Las runas del filo zumban cerca de una fractura."
-metadata/arma = {
-"alcance": 2.4,
-"elemento": "arcano",
-"equilibrio": 22.0,
-"velocidad": 1.05
-}

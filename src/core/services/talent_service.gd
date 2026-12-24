@@ -2,8 +2,8 @@ class_name TalentService
 extends RefCounted
 ## Talentos: escalones, exclusiones y reasignación en la aldea. Errores como StringName ("" = ok).
 
-## Puntos gastados en la escuela necesarios por escalón.
-const POINTS_PER_TIER := 3
+## Puntos gastados en el árbol necesarios para cada escalón (índice = tier).
+const TIER_POINTS: Array[int] = [0, 5, 10, 18, 25]
 const VILLAGE_REGIONS: Array[StringName] = [&"valle", &"ciudad", &"agujas"]
 
 static func rank(id: StringName) -> int:
@@ -17,6 +17,9 @@ static func points_in(school: StringName) -> int:
 			n += rank(id)
 	return n
 
+static func points_needed(tier: int) -> int:
+	return TIER_POINTS[clampi(tier, 0, TIER_POINTS.size() - 1)]
+
 static func can_learn(id: StringName) -> StringName:
 	var t := Database.get_def(&"talent", id) as TalentDefinition
 	if t == null:
@@ -25,7 +28,7 @@ static func can_learn(id: StringName) -> StringName:
 		return &"maximo"
 	if GameSession.character.talent_points <= 0:
 		return &"sin_puntos"
-	if points_in(t.school) < t.tier * POINTS_PER_TIER:
+	if points_in(t.school) < points_needed(t.tier):
 		return &"escalon"
 	for r in t.requires:
 		if rank(r) <= 0:

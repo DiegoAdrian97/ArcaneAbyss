@@ -8,6 +8,16 @@ extends Def
 @export var category: StringName
 ## Ocupa las dos manos.
 @export var two_handed: bool = false
+@export_group("Arma")
+## Golpes (o disparos) por segundo.
+@export var weapon_speed: float = 1.0
+## Alcance en metros.
+@export var reach: float = 0.0
+## Daño de equilibrio (tambaleo) por golpe.
+@export var poise: float = 0.0
+## Elemento del golpe; vacío = físico.
+@export var element: StringName
+@export_group("")
 ## Stats planas al equipar {stat: valor}; las armas usan "dano_arma".
 @export var base_stats: Dictionary[StringName, float] = {}
 ## Nivel requerido.

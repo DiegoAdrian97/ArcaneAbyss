@@ -6,6 +6,10 @@
 script = ExtResource("1_vkjut")
 slot = &"arma_principal"
 category = &"varita"
+weapon_speed = 1.5
+reach = 24.0
+poise = 6.0
+element = &"arcano"
 base_stats = Dictionary[StringName, float]({
 &"dano_arma": 5.0,
 &"poder_magico": 5.0
@@ -15,9 +19,3 @@ icon_path = "res://assets/textures/iconos/varita_roble.png"
 id = &"varita_roble"
 display_name = "Varita de roble"
 description = "Rápida y sin pretensiones."
-metadata/arma = {
-"alcance": 24.0,
-"elemento": "arcano",
-"equilibrio": 6.0,
-"velocidad": 1.5
-}

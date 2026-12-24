@@ -65,16 +65,18 @@ func test_talents_and_crafting() -> void:
 		t.max_rank = 3
 		t.stats_per_rank = {&"poder_magico": 5.0}
 		Database.register(t)
-	GameSession.character.talent_points = 5
+	GameSession.character.talent_points = 6
 	eq(TalentService.learn(&"t_d"), &"escalon", "escalón")
 	eq(TalentService.learn(&"t_b"), &"", "aprende")
 	eq(TalentService.learn(&"t_c"), &"exclusivo", "exclusivo")
 	TalentService.learn(&"t_a")
 	TalentService.learn(&"t_a")
-	eq(TalentService.learn(&"t_d"), &"", "escalón 1")
-	eq(GameSession.stats.get_stat(&"poder_magico"), 20.0, "stats")
+	TalentService.learn(&"t_a")
+	TalentService.learn(&"t_b")
+	eq(TalentService.learn(&"t_d"), &"", "escalón 1 con 5 puntos")
+	eq(GameSession.stats.get_stat(&"poder_magico"), 30.0, "stats")
 	ok(TalentService.respec(), "reasigna")
-	eq(GameSession.character.talent_points, 5, "puntos devueltos")
+	eq(GameSession.character.talent_points, 6, "puntos devueltos")
 	var r := RecipeDefinition.new()
 	r.id = &"t_baston"
 	r.profession = &"herreria"

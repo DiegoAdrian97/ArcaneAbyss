@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_uavwi")
 school = &"gravitomancia"
-tier = 3
+tier = 2
 max_rank = 3
 exclusive_group = &"grav_estilo"
 stats_per_rank = Dictionary[StringName, float]({

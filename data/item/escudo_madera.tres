@@ -6,17 +6,13 @@
 script = ExtResource("1_sfmmu")
 slot = &"arma_secundaria"
 category = &"escudo"
+poise = 30.0
 base_stats = Dictionary[StringName, float]({
-&"armadura": 2.0
+&"armadura": 2.0,
+&"bloqueo_pct": 45.0
 })
 model_path = "res://assets/models/armas/escudo_madera.glb"
 icon_path = "res://assets/textures/iconos/escudo_madera.png"
 id = &"escudo_madera"
 display_name = "Escudo de madera"
 description = "Tablas y un aro de hierro."
-metadata/arma = {
-"alcance": 0.0,
-"elemento": "fisico",
-"equilibrio": 30.0,
-"velocidad": 1.0
-}

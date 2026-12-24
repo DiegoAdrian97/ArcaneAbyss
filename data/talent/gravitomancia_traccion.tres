@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_s53cw")
 school = &"gravitomancia"
-tier = 6
+tier = 3
 requires = Array[StringName]([&"gravitomancia_compresion"])
 flags = Array[StringName]([&"leg_proyectiles_atraen"])
 icon_path = "res://assets/textures/iconos/talento_gravitomancia_traccion.png"

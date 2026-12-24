@@ -190,7 +190,7 @@ def roca(t):
 
 def revoque(t):
 	s1 = t.strokes(520, 0.085, 0.032, 0.2, 3.1, 0.85, warp=t.warp(8, 0.012))
-	peel = smooth(0.34, 0.38, t.fbm(3, 6, 0.55))
+	peel = smooth(0.36, 0.40, t.fbm(6, 5, 0.55))
 	br = blocks(t, rows_layout(t, 14, 5, 0.06, 0.2), gap=0.006, bevel=0.012, height=0.012, tilt=0.006, chip=0.004)
 	bstone = (br['id'] >= 0).astype(S)
 	cr = cracks(t, 5, 0.0025, 0.0, 0.05) * (1 - peel)

@@ -55,6 +55,12 @@ const DISMANTLE := {
 	&"mitico": {&"esencia": 25, &"fragmento_runa": 8},
 }
 
+## Stats en %: no crecen con el nivel del objeto.
+static func is_percent_stat(stat: StringName) -> bool:
+	var s := String(stat)
+	return s.ends_with("_pct") or s.begins_with("reduccion_") or s.begins_with("vel_") or s.begins_with("resist_") \
+		or stat in [&"critico_prob", &"critico_dano", &"robo_vida", &"mana_regen", &"hallazgo_magico", &"res_control"]
+
 static func xp_to_next(level: int) -> int:
 	return roundi(100.0 * pow(level, 1.35))
 

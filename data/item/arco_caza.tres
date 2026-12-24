@@ -7,6 +7,9 @@ script = ExtResource("1_msdor")
 slot = &"arma_principal"
 category = &"arco"
 two_handed = true
+weapon_speed = 0.9
+reach = 40.0
+poise = 16.0
 base_stats = Dictionary[StringName, float]({
 &"dano_arma": 18.0
 })
@@ -15,9 +18,3 @@ icon_path = "res://assets/textures/iconos/arco_caza.png"
 id = &"arco_caza"
 display_name = "Arco de caza"
 description = "De un cazador que ya no lo necesita."
-metadata/arma = {
-"alcance": 40.0,
-"elemento": "fisico",
-"equilibrio": 16.0,
-"velocidad": 0.9
-}

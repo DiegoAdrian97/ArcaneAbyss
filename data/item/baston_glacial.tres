@@ -7,6 +7,10 @@ script = ExtResource("1_paqws")
 slot = &"arma_principal"
 category = &"baston"
 two_handed = true
+weapon_speed = 0.8
+reach = 30.0
+poise = 12.0
+element = &"hielo"
 base_stats = Dictionary[StringName, float]({
 &"dano_arma": 9.0,
 &"poder_magico": 10.0
@@ -17,9 +21,3 @@ icon_path = "res://assets/textures/iconos/baston_glacial.png"
 id = &"baston_glacial"
 display_name = "Bastón glacial"
 description = "La escarcha nunca se le va del todo."
-metadata/arma = {
-"alcance": 30.0,
-"elemento": "hielo",
-"equilibrio": 12.0,
-"velocidad": 0.8
-}

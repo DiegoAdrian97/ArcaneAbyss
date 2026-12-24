@@ -105,3 +105,47 @@ func test_wear_by_use() -> void:
 	for i in GameSession.HITS_PER_WEAR:
 		foe.receive(HitInfo.make(me, 5, &"fisico", [&"arma", &"melee"]))
 	eq(sword.durability, 99, "desgaste")
+
+func test_percent_stats_and_shield_block() -> void:
+	var shield := LootService.make_item(&"escudo_madera", 30, &"comun", _rng)
+	eq(shield.stat_totals()[&"bloqueo_pct"], 45.0, "% no escala")
+	eq(shield.stat_totals()[&"armadura"], 2.0 * Formulas.item_level_mult(30), "plano escala")
+	InventoryService.add(shield)
+	GameSession.character.level = 30
+	InventoryService.equip(shield.uid)
+	eq(GameSession.stats.get_stat(&"bloqueo_pct"), 45.0, "reemplaza el bloqueo base")
+
+func _player() -> Combatant:
+	var body := CharacterBody3D.new()
+	var c := Combatant.new()
+	c.name = "Combatant"
+	c.setup(GameSession.stats, 1, Combatant.Faction.PLAYER)
+	body.add_child(c)
+	tree.root.add_child(body)
+	_nodes.append(body)
+	GameSession.player = body
+	return c
+
+func test_use_consumables() -> void:
+	var c := _player()
+	var potion := _give(&"pocion_vida")
+	eq(InventoryService.use(potion.uid), &"sin_efecto", "vida llena no gasta")
+	c.health = 10.0
+	eq(InventoryService.use(potion.uid), &"", "cura")
+	eq(c.health, 60.0, "+50")
+	eq(InventoryService.count_of(&"pocion_vida"), 0, "gastada")
+	var cure := _give(&"antidoto")
+	eq(InventoryService.use(cure.uid), &"sin_efecto", "sin veneno")
+	c.apply_status(&"envenenado", 6.0, 1.0)
+	eq(InventoryService.use(cure.uid), &"", "antídoto")
+	ok(not c.has_status(&"envenenado"), "curado")
+	var brew := _give(&"pocion_resist_fuego")
+	eq(InventoryService.use(brew.uid), &"", "buff")
+	eq(GameSession.stats.get_stat(&"resist_fuego"), 30.0, "resistencia")
+	GameSession.rebuild_stats()
+	eq(GameSession.stats.get_stat(&"resist_fuego"), 30.0, "sobrevive al recálculo")
+	GameSession._process(299.0)
+	eq(GameSession.stats.get_stat(&"resist_fuego"), 30.0, "sigue")
+	GameSession._process(2.0)
+	eq(GameSession.stats.get_stat(&"resist_fuego"), 0.0, "vence")
+	GameSession.player = null

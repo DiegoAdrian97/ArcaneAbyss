@@ -6,6 +6,8 @@
 script = ExtResource("1_8d4wx")
 slot = &"arma_principal"
 category = &"espada"
+reach = 2.3
+poise = 22.0
 base_stats = Dictionary[StringName, float]({
 &"dano_arma": 14.0
 })
@@ -14,9 +16,3 @@ icon_path = "res://assets/textures/iconos/espada_hierro.png"
 id = &"espada_hierro"
 display_name = "Espada de hierro"
 description = "Forja honesta de Rescoldo."
-metadata/arma = {
-"alcance": 2.3,
-"elemento": "fisico",
-"equilibrio": 22.0,
-"velocidad": 1.0
-}
