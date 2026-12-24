@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"cripta"
 interior = true
-ambiente_dia = Color(0.18, 0.36, 0.75, 1)
+ambiente_dia = Color(0.14, 0.34, 0.82, 1)
 ambiente_energia = 0.9
 niebla_color = Color(0.07, 0.09, 0.15, 1)
 niebla_densidad = 0.014

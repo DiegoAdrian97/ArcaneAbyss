@@ -5,6 +5,8 @@ render_mode use_half_res_pass;
 
 uniform vec3 cenit : source_color = vec3(0.10, 0.20, 0.38);
 uniform vec3 horizonte : source_color = vec3(0.45, 0.50, 0.55);
+uniform vec3 medio : source_color = vec3(0.30, 0.36, 0.52);
+uniform vec3 contraluz : source_color = vec3(0.45, 0.50, 0.55);
 uniform vec3 suelo : source_color = vec3(0.08, 0.07, 0.06);
 uniform vec3 sol_dir = vec3(0.3, 0.6, 0.3);
 uniform vec3 sol_color : source_color = vec3(1.0, 0.85, 0.65);
@@ -57,7 +59,9 @@ void sky() {
 		ALPHA = c.a;
 	} else {
 		float y = max(d.y, 0.0);
-		vec3 col = mix(horizonte, cenit, pow(y, 0.55));
+		float toward = dot(normalize(d.xz + 0.0001), normalize(sol_dir.xz + 0.0001)) * 0.5 + 0.5;
+		vec3 col = mix(mix(contraluz, horizonte, toward * toward), medio, smoothstep(0.02, 0.22, y));
+		col = mix(col, cenit, smoothstep(0.16, 0.62, y));
 		col = mix(col, suelo, smoothstep(0.0, -0.18, d.y));
 		float sd = dot(d, sol_dir);
 		col += sol_color * (pow(max(sd, 0.0), 6.0) * 0.28 + pow(max(sd, 0.0), 90.0) * 0.6) * sol_visible;

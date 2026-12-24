@@ -138,25 +138,32 @@ func _update(delta: float) -> void:
 	var elev := sun_dir.y
 	var day := smoothstep(-0.05, 0.3, elev)
 	var dusk := 1.0 - smoothstep(0.02, 0.45, absf(elev))
-	var night := 1.0 - smoothstep(-0.12, 0.12, elev)
+	var night := 1.0 - smoothstep(-0.16, 0.05, elev)
 	var moon_dir := Vector3(-cos(sun_angle) * 0.6, maxf(0.45, -sin(sun_angle) * 0.8), -0.5).normalized()
 	var cloud := clampf(region.nubes + _w[0], 0.0, 1.0)
 
 	# Lights
-	var sun_energy := 0.0 if indoor else region.sol_energia * smoothstep(-0.02, 0.16, elev) * _w[3]
+	var sun_energy := 0.0 if indoor else region.sol_energia * smoothstep(-0.05, 0.09, elev) * _w[3]
 	var moon_energy := 0.0 if indoor else region.luna_energia * night * lerpf(1.0, _w[3], 0.5)
 	var sun_color := region.sol_ocaso.lerp(region.sol_color, smoothstep(0.04, 0.55, elev))
 	_aim(sun, Vector3(sun_dir.x, maxf(sun_dir.y, 0.22), sun_dir.z), sun_color, sun_energy)
 	_aim(moon, moon_dir, region.luna_color, moon_energy)
 	moon.shadow_enabled = not sun.visible
 
-	# Sky
-	var zenith := region.cenit_noche.lerp(region.cenit_dia, day)
-	var horizon := region.horizonte_noche.lerp(region.horizonte_dia, day).lerp(region.horizonte_ocaso, dusk * 0.75)
+	# Sky: amber at the sun, rose above, slate on top. Never one hue.
+	var zenith := region.cenit_noche.lerp(region.cenit_dia, day).lerp(Color(0.13, 0.17, 0.33), dusk * 0.6)
+	var base_horizon := region.horizonte_noche.lerp(region.horizonte_dia, day)
+	var horizon := base_horizon.lerp(region.horizonte_ocaso, dusk * 0.9)
+	var middle := base_horizon.lerp(zenith, 0.45).lerp(region.medio_ocaso, dusk * 0.85)
+	var opposite := base_horizon.lerp(Color(0.33, 0.34, 0.52), dusk * 0.8)
 	var overcast := clampf(1.0 - _w[3], 0.0, 1.0)
 	var grey := Color(0.3, 0.32, 0.36) * lerpf(0.22, 1.0, day)
 	zenith = zenith.lerp(grey * 0.8, overcast * 0.75)
 	horizon = horizon.lerp(grey * 1.25, overcast * 0.75)
+	middle = middle.lerp(grey, overcast * 0.75)
+	opposite = opposite.lerp(grey * 1.25, overcast * 0.75)
+	_sky_mat.set_shader_parameter(&"medio", middle)
+	_sky_mat.set_shader_parameter(&"contraluz", opposite)
 	_sky_mat.set_shader_parameter(&"cenit", zenith)
 	_sky_mat.set_shader_parameter(&"horizonte", horizon)
 	_sky_mat.set_shader_parameter(&"suelo", horizon.darkened(0.7))
@@ -168,35 +175,37 @@ func _update(delta: float) -> void:
 	_sky_mat.set_shader_parameter(&"estrellas", night * (1.0 - overcast))
 	_sky_mat.set_shader_parameter(&"aurora", region.aurora * night * (1.0 - overcast))
 	_sky_mat.set_shader_parameter(&"nubes", cloud)
-	var lit := Color(0.14, 0.17, 0.28).lerp(Color(0.9, 0.86, 0.82), day).lerp(region.horizonte_ocaso.lightened(0.25), dusk * 0.8)
+	var lit := Color(0.14, 0.17, 0.28).lerp(Color(0.9, 0.86, 0.82), day).lerp(region.horizonte_ocaso.lightened(0.3), dusk * 0.75)
 	_sky_mat.set_shader_parameter(&"nube_luz", lit.lerp(grey * 1.5, overcast))
-	_sky_mat.set_shader_parameter(&"nube_sombra", zenith.lerp(horizon, 0.5) * 0.75)
+	_sky_mat.set_shader_parameter(&"nube_sombra", zenith.lerp(middle, 0.55) * 0.8)
 	_sky_mat.set_shader_parameter(&"fractura", region.fractura * lerpf(0.55, 1.0, 1.0 - day) * (1.0 - overcast * 0.6))
 
 	# Ambient and fog
-	var ambient := region.ambiente_dia if indoor else region.ambiente_noche.lerp(region.ambiente_dia, day).lerp(Color(0.5, 0.38, 0.66), dusk * 0.6)
+	var ambient := region.ambiente_dia if indoor else region.ambiente_noche.lerp(region.ambiente_dia, day).lerp(Color(0.32, 0.42, 0.78), dusk * 0.75)
 	env.ambient_light_color = ambient
 	# Low sun and night get a stronger fill so gameplay never crushes to black.
-	var fill := 1.0 if indoor else lerpf(1.9, 1.0, smoothstep(0.1, 0.45, elev))
+	var fill := 1.0 if indoor else lerpf(1.7, 1.0, smoothstep(0.1, 0.45, elev))
 	env.ambient_light_energy = region.ambiente_energia * fill * lerpf(1.0, 1.2, overcast) + _flash * 1.2
 	var fog := region.niebla_color
 	if not indoor:
 		fog = region.niebla_color * lerpf(0.3, 1.0, day)
-		fog = fog.lerp(horizon, 0.45)
+		fog = fog.lerp(opposite, lerpf(0.45, 0.25, dusk))
+		fog = fog.lerp(Color(0.34, 0.34, 0.5), dusk * 0.6)
 	if clima == &"ceniza":
 		fog = fog.lerp(Color(0.24, 0.19, 0.16) * lerpf(0.3, 1.0, day), 0.6)
 	if not indoor:
 		# The wound in the sky stains the haze, most at night.
-		fog = fog.lerp(Color(0.5, 0.12, 0.62) * lerpf(0.35, 0.9, day), clampf(region.fractura * lerpf(0.16, 0.07, day), 0.0, 0.3))
+		fog = fog.lerp(Color(0.5, 0.12, 0.62) * lerpf(0.35, 0.9, day), clampf(region.fractura * lerpf(0.16, 0.035, day), 0.0, 0.3))
 	env.fog_light_color = fog
 	env.fog_density = region.niebla_densidad * _w[1]
 	env.fog_height = region.niebla_altura
 	env.fog_height_density = region.niebla_altura_densidad * _w[1]
-	env.fog_sun_scatter = 0.0 if indoor else 0.3 * (1.0 - overcast)
-	env.volumetric_fog_density = region.volumetrica * _w[2]
+	env.fog_sun_scatter = 0.0 if indoor else lerpf(0.12, 0.3, dusk) * (1.0 - overcast)
+	# Thin air at noon, thicker shafts when the sun is low.
+	env.volumetric_fog_density = region.volumetrica * _w[2] * (1.0 if indoor else lerpf(1.0, 0.45, smoothstep(0.2, 0.6, elev)))
 	env.volumetric_fog_albedo = region.volumetrica_albedo
 	env.volumetric_fog_emission = region.volumetrica_emision if indoor else fog * 0.012
-	env.tonemap_exposure = region.exposicion * lerpf(1.3, 1.0, 1.0 if indoor else smoothstep(0.1, 0.45, elev))
+	env.tonemap_exposure = region.exposicion * lerpf(1.2, 1.0, 1.0 if indoor else smoothstep(0.1, 0.45, elev))
 
 	# Weather, surfaces, particles
 	var target_wet := maxf(region.humedad, _w[7])

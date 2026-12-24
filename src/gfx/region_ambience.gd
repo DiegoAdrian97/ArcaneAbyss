@@ -16,6 +16,7 @@ extends Resource
 @export var cenit_noche := Color(0.012, 0.018, 0.05)
 @export var horizonte_noche := Color(0.06, 0.08, 0.15)
 @export var horizonte_ocaso := Color(0.85, 0.38, 0.2)
+@export var medio_ocaso := Color(0.62, 0.32, 0.45)
 @export_range(0.0, 1.0) var nubes := 0.45
 @export_range(0.0, 1.0) var aurora := 0.0
 @export_range(0.0, 2.0) var fractura := 1.0
