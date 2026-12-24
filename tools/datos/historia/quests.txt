@@ -139,8 +139,8 @@ S contar|interact|charla_dina_santuario|1|aldeana|Contale a Dina||
 @s4_materiales|Antes del invierno|0||ysra|valle|2|m1_despertar
 - Leña y hierbas para los que ya no pueden juntarlas. Ysra no lo pide. Lo ordena.
 R flag:invierno_resuelto
-S madera|collect|madera|20||Juntá 20 de madera|Talá árboles caídos.|
-S hierba|collect|hierba|8||Juntá 8 de hierba medicinal||
+S madera|collect|madera|20||Juntá 20 de madera|Cualquier árbol sirve y no hace falta herramienta: de cerca, {interactuar} tres veces, o a golpes.|
+S hierba|collect|hierba|8||Juntá 8 de hierba medicinal|Matas verde claro con un destello encima. Hay varias alrededor del pueblo: {interactuar} de cerca.|
 S elegir|choice||1|ysra|Entregale todo a Ysra y aceptá algo a cambio||
 O abrigo|Una capucha remendada|item:capucha_viajero|
 O monedas|Las monedas del tarro|res:oro=150|
@@ -243,5 +243,5 @@ S cazar|kill|elite|2||Matá 2 criaturas de élite||
 @contrato_mineral|Contrato: hierro para la Liga|0|rep||valle|4|m2_fractura
 - La Liga compra mineral. Paga mejor que Tobías, que no es decir mucho.
 R res:oro=120
-S juntar|collect|mineral|30||Juntá 30 de mineral||
+S juntar|collect|mineral|30||Juntá 30 de mineral|Vetas con un destello encima, en la roca: {interactuar} tres veces, o a golpes.|
 S entregar|interact|entrega_mineral|1|tablon|Entregá el mineral en el tablón||

@@ -10,7 +10,7 @@ text = "Juntá 20 de madera"
 type = &"collect"
 target = &"madera"
 count = 20
-hint = "Talá árboles caídos."
+hint = "Cualquier árbol sirve y no hace falta herramienta: de cerca, {interactuar} tres veces, o a golpes."
 
 [sub_resource type="Resource" id="Resource_8q056"]
 script = ExtResource("2_8q056")
@@ -19,6 +19,7 @@ text = "Juntá 8 de hierba medicinal"
 type = &"collect"
 target = &"hierba"
 count = 8
+hint = "Matas verde claro con un destello encima. Hay varias alrededor del pueblo: {interactuar} de cerca."
 
 [sub_resource type="Resource" id="Resource_wci2u"]
 script = ExtResource("2_8q056")

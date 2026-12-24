@@ -537,9 +537,9 @@ func encuentros() -> Node3D:
 	for n: Array in [["noche_cruce", 30, 40, 3], ["noche_fractura", -55, -30, 4], ["noche_norte", 20, -110, 7],
 			["noche_este", 100, -40, 6], ["noche_oeste", -110, 100, 4]]:
 		kit.spawner(p, n[0], n[1], n[2], ["espectro"], 2, n[3], n[3] + 2, 8.0, true)
-	for at: Array in [[-70, 100], [-95, 130], [50, 150], [58, -8], [-40, 10], [-130, -60], [60, -130], [-170, 20]]:
-		kit.resource(p, "madera", at[0], at[1])
-	for at: Array in [[-55, 165], [30, 150], [44, 176], [-30, 40], [36, 36], [-84, -12], [126, 70], [-160, 90], [2, -55], [155, -130]]:
+	# La madera sale de cualquier árbol (Vegetation).
+	for at: Array in [[-62, 178], [18, 186], [-70, 118], [52, 128], [6, 88], [-48, 78], [78, 20], [-20, -30],
+			[-55, 165], [30, 150], [44, 176], [-30, 40], [36, 36], [-84, -12], [126, 70], [-160, 90], [2, -55], [155, -130]]:
 		kit.resource(p, "hierba", at[0], at[1])
 	for at: Array in [[-200, -100], [205, -100], [-150, 160]]:
 		kit.resource(p, "mineral", at[0], at[1])

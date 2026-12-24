@@ -8,6 +8,8 @@ var cooldown_left := 0.0
 var cooldown_total := 0.0
 var locked := false
 var lacks_mana := false
+## Maná que gasta (0 = no se muestra).
+var cost := 0
 var ready_flash := 0.0
 
 func _init(px := 76.0) -> void:
@@ -52,6 +54,10 @@ func _draw() -> void:
 		draw_string(UiKit.bold(), Vector2(0, c.y + UiKit.fs(24) * 0.34), text.replace(".", ","), HORIZONTAL_ALIGNMENT_CENTER, px, UiKit.fs(24), UiKit.BONE)
 	if ready_flash > 0.0:
 		draw_arc(c, r + 2.0 + (1.0 - ready_flash) * 8.0, 0, TAU, 40, Color(UiKit.BONE, ready_flash), 2.0, true)
+	if cost > 0 and spell != &"":
+		var tag := Vector2(px * 0.5, UiKit.fs(17) * 0.72)
+		draw_string_outline(UiKit.bold(), tag, str(cost), HORIZONTAL_ALIGNMENT_RIGHT, px * 0.5, UiKit.fs(18), 6, UiKit.OBSIDIAN)
+		draw_string(UiKit.bold(), tag, str(cost), HORIZONTAL_ALIGNMENT_RIGHT, px * 0.5, UiKit.fs(18), UiKit.BAD if lacks_mana else UiKit.MANA.lightened(0.45))
 	var y := px + UiKit.fs(20)
 	draw_string_outline(UiKit.bold(), Vector2(-10, y), key_text, HORIZONTAL_ALIGNMENT_CENTER, px + 20, UiKit.fs(18), 6, UiKit.OBSIDIAN)
 	draw_string(UiKit.bold(), Vector2(-10, y), key_text, HORIZONTAL_ALIGNMENT_CENTER, px + 20, UiKit.fs(18), UiKit.BONE)

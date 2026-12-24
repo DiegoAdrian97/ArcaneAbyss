@@ -22,6 +22,20 @@ const CLASSES: Dictionary = {
 const BODY_CELL := 32.0
 const REACH := 56.0
 
+## Golpes para voltear un árbol y madera que da.
+const CHOPS := 3
+const WOOD := [3, 6]
+const FELLED := "arbol@" ## prefijo en WorldState.opened: uid -> día en que se taló
+
+## Lo que Interactor ve al apuntar a un tronco.
+class ChopTarget:
+	extends Node
+	var prompt := "Talar"
+	var enabled := true
+	var tree: Dictionary
+	func interact(player: Node) -> void:
+		(get_parent() as Vegetation).chop(tree, (player as Node3D).global_position)
+
 @export var data: VegData
 
 static var _models: Dictionary = {}
@@ -29,6 +43,11 @@ static var _models: Dictionary = {}
 var missing: PackedStringArray = []
 var _solids: Dictionary = {} ## Vector2i -> [[shape, transform]...]
 var _bodies: Dictionary = {}
+## Vector2i (BODY_CELL) -> [{uid, xf, mesh, falls, hits, slots: [[MultiMesh, índice, transform]], stump}]
+var _trees: Dictionary = {}
+var _felled: Array[Dictionary] = []
+var _target: ChopTarget
+var _day := 0
 var _tick := 0.0
 
 
@@ -108,12 +127,16 @@ func _ready() -> void:
 		if m.is_empty():
 			missing.append(species)
 			continue
-		_add_species(m, data.instances[species])
+		_add_species(m, data.instances[species], species)
+	_restore_felled()
+	EventBus.hour_changed.connect(func(_h: float) -> void: _regrow())
 	if not missing.is_empty():
 		print("vegetación sin modelo: ", ", ".join(missing))
 
 
-func _add_species(m: Dictionary, list: PackedFloat32Array) -> void:
+func _add_species(m: Dictionary, list: PackedFloat32Array, species: String) -> void:
+	var gives_wood: bool = m["class"] == "arbol" or species == "tronco_caido"
+	var mine: Array[Dictionary] = []
 	var cls: Array = CLASSES[m["class"]]
 	var near: Dictionary = {}
 	var far: Dictionary = {}
@@ -122,22 +145,38 @@ func _add_species(m: Dictionary, list: PackedFloat32Array) -> void:
 		var flat := Vector2(xf.origin.x, xf.origin.z)
 		(near.get_or_add(Vector2i((flat / float(cls[3])).floor()), []) as Array).append(xf)
 		(far.get_or_add(Vector2i((flat / 64.0).floor()), []) as Array).append(xf)
+		var tree := {}
+		if gives_wood:
+			var near_cell := Vector2i((flat / float(cls[3])).floor())
+			var far_cell := Vector2i((flat / 64.0).floor())
+			tree = {"uid": StringName("%s%d,%d" % [FELLED, roundi(flat.x), roundi(flat.y)]), "xf": xf, "mesh": m["lods"][0], "falls": m["class"] == "arbol",
+				"hits": 0, "slots": [], "near": [near_cell, near[near_cell].size() - 1], "far": [far_cell, far[far_cell].size() - 1]}
+			mine.append(tree)
+			(_trees.get_or_add(Vector2i((flat / BODY_CELL).floor()), []) as Array).append(tree)
 		if not (m["shapes"] as Array).is_empty():
 			var solids: Array = _solids.get_or_add(Vector2i((flat / BODY_CELL).floor()), [])
 			for s: Array in m["shapes"]:
-				solids.append([s[0], xf * (s[1] as Transform3D)])
+				solids.append([s[0], xf * (s[1] as Transform3D), tree])
+	var near_mm := {}
+	var far_mm := {}
 	var lods: Array = m["lods"]
 	# La sombra de un árbol sale de su silueta (4 triángulos): dibujar cada hoja en el mapa de sombras
 	# costaba más de la mitad del cuadro en el bosque.
 	var proxy := m["shadow"] as Mesh
 	for cell: Vector2i in near:
-		_batch(lods[0], near[cell], 0.0, cls[0], cls[4] and proxy == null)
-		_batch(lods[1] if lods[1] != null else lods[0], near[cell], cls[0], cls[1], cls[4] and m["class"] != "medio" and proxy == null)
+		near_mm[cell] = [_batch(lods[0], near[cell], 0.0, cls[0], cls[4] and proxy == null),
+			_batch(lods[1] if lods[1] != null else lods[0], near[cell], cls[0], cls[1], cls[4] and m["class"] != "medio" and proxy == null)]
 		if proxy != null:
-			_batch(proxy, near[cell], 0.0, cls[1], true).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+			var shade := _batch(proxy, near[cell], 0.0, cls[1], true)
+			shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+			near_mm[cell].append(shade)
 	if float(cls[2]) > 0.0 and lods[2] != null:
 		for cell: Vector2i in far:
-			_batch(lods[2], far[cell], cls[1], cls[2], false)
+			far_mm[cell] = [_batch(lods[2], far[cell], cls[1], cls[2], false)]
+	for t in mine:
+		for part: Array in [[near_mm, t["near"]], [far_mm, t["far"]]]:
+			for mmi: MultiMeshInstance3D in (part[0] as Dictionary).get(part[1][0], []):
+				t["slots"].append([mmi.multimesh, part[1][1], mmi.multimesh.get_instance_transform(part[1][1])])
 
 
 func _batch(mesh: Mesh, list: Array, begin: float, end: float, shadows: bool) -> MultiMeshInstance3D:
@@ -194,9 +233,144 @@ func _physics_process(delta: float) -> void:
 			body.collision_layer = 1
 			body.collision_mask = 0
 			for s: Array in _solids[cell]:
+				if not s[2].is_empty() and is_felled(s[2]):
+					continue
 				var cs := CollisionShape3D.new()
 				cs.shape = s[0]
 				cs.transform = s[1]
 				body.add_child(cs)
 			add_child(body)
 			_bodies[cell] = body
+
+
+# --- Tala: cualquier árbol o tronco caído da madera y vuelve al día siguiente ---
+
+func is_felled(tree: Dictionary) -> bool:
+	return int(GameSession.world.opened.get(tree["uid"], 0)) >= GameSession.world.day
+
+
+## Árbol cuyo tronco está en ese punto ({} = ninguno).
+func tree_near(point: Vector3) -> Dictionary:
+	var best := {}
+	var best_d := 2.2
+	var here := Vector2i((Vector2(point.x, point.z) / BODY_CELL).floor())
+	for dz in range(-1, 2):
+		for dx in range(-1, 2):
+			for t: Dictionary in _trees.get(here + Vector2i(dx, dz), []):
+				var at: Vector3 = (t["xf"] as Transform3D).origin
+				var d := Vector2(at.x - point.x, at.z - point.z).length()
+				if d < best_d and not is_felled(t):
+					best_d = d
+					best = t
+	return best
+
+
+## Para Interactor: lo que hay que mostrar al apuntar a ese punto.
+func target_at(point: Vector3) -> Node:
+	var tree := tree_near(point)
+	if tree.is_empty():
+		return null
+	if not is_instance_valid(_target) or _target.tree["uid"] != tree["uid"]:
+		if is_instance_valid(_target):
+			_target.queue_free()
+		_target = ChopTarget.new()
+		_target.tree = tree
+		add_child(_target)
+	_label()
+	return _target
+
+
+func _label() -> void:
+	var hits: int = _target.tree["hits"]
+	_target.prompt = "Talar" + ("  %d/%d" % [hits, CHOPS] if hits > 0 else "")
+
+
+## Un golpe de arma o una F. `from` = quien pega: el árbol cae para el otro lado.
+func chop(tree: Dictionary, from: Vector3) -> void:
+	if tree.is_empty() or is_felled(tree):
+		return
+	var xf: Transform3D = tree["xf"]
+	var side := (from - xf.origin).slide(Vector3.UP).normalized()
+	tree["hits"] += 1
+	EnemyFx.burst(self, xf.origin + side * 0.5 + Vector3.UP * 1.1, Color(0.55, 0.4, 0.24), 14)
+	AudioService.play(&"talar", xf.origin + Vector3.UP)
+	if tree["hits"] < CHOPS:
+		if is_instance_valid(_target) and _target.tree["uid"] == tree["uid"]:
+			_label()
+			EventBus.interaction_focus.emit(_target)
+		return
+	tree["hits"] = 0
+	GameSession.world.opened[tree["uid"]] = GameSession.world.day
+	_set_felled(tree, true)
+	if tree["falls"]:
+		_fall(tree, -side if side != Vector3.ZERO else Vector3.FORWARD)
+	var rng := LootService.seeded(hash([tree["uid"], GameSession.world.day]))
+	World.spill(self, xf.origin + side * 1.3 + Vector3.UP * 0.9, {"items": [], "resources": {&"madera": rng.randi_range(WOOD[0], WOOD[1])}})
+
+
+func _set_felled(tree: Dictionary, down: bool) -> void:
+	for slot: Array in tree["slots"]:
+		var xf: Transform3D = slot[2]
+		(slot[0] as MultiMesh).set_instance_transform(slot[1], Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), xf.origin) if down else xf)
+	var at: Vector3 = (tree["xf"] as Transform3D).origin
+	var cell := Vector2i((Vector2(at.x, at.z) / BODY_CELL).floor())
+	if _bodies.has(cell): # se rearma sin ese tronco
+		(_bodies[cell] as Node).queue_free()
+		_bodies.erase(cell)
+		_tick = 0.0
+	if down:
+		_felled.append(tree)
+		var stump := model("tocon")
+		if tree["falls"] and not stump.is_empty():
+			var mi := MeshInstance3D.new()
+			mi.mesh = stump["lods"][1] if stump["lods"][1] != null else stump["lods"][0]
+			mi.transform = Transform3D((tree["xf"] as Transform3D).basis * 0.7, at)
+			mi.visibility_range_end = 60.0
+			add_child(mi)
+			tree["stump"] = mi
+	elif is_instance_valid(tree.get("stump")):
+		(tree["stump"] as Node).queue_free()
+
+
+func _fall(tree: Dictionary, away: Vector3) -> void:
+	var xf: Transform3D = tree["xf"]
+	var mi := MeshInstance3D.new()
+	mi.mesh = tree["mesh"]
+	mi.transform = xf
+	add_child(mi)
+	var axis := Vector3.UP.cross(away).normalized()
+	var tw := mi.create_tween()
+	tw.tween_method(func(a: float) -> void: mi.basis = Basis(axis, a) * xf.basis, 0.0, 1.45, 1.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func() -> void:
+		AudioService.play(&"talar", xf.origin + away * 3.0, 0.02, 4.0)
+		EnemyFx.burst(self, xf.origin + away * 3.0 + Vector3.UP * 0.4, Color(0.4, 0.36, 0.26), 26))
+	tw.tween_interval(1.2)
+	tw.tween_property(mi, ^"position:y", xf.origin.y - 2.5, 1.4)
+	tw.tween_callback(mi.queue_free)
+
+
+func _restore_felled() -> void:
+	_day = GameSession.world.day
+	var opened: Dictionary = GameSession.world.opened
+	var any := false
+	for key: Variant in opened.keys():
+		if String(key).begins_with(FELLED):
+			if int(opened[key]) < _day:
+				opened.erase(key)
+			else:
+				any = true
+	if any:
+		for cell: Vector2i in _trees:
+			for t: Dictionary in _trees[cell]:
+				if is_felled(t):
+					_set_felled(t, true)
+
+
+func _regrow() -> void:
+	if _day == GameSession.world.day:
+		return
+	_day = GameSession.world.day
+	for t in _felled:
+		GameSession.world.opened.erase(t["uid"])
+		_set_felled(t, false)
+	_felled.clear()

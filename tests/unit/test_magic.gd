@@ -35,7 +35,7 @@ func test_tiers_and_caster_bonuses() -> void:
 	c.stats.set_base(&"saltos_extra", 2.0)
 	var s := SpellFactory.build(&"fuego", &"proyectil", &"encadenamiento", c)
 	eq(s.damage, 50.0, "poder mágico")
-	eq(s.cost, 7.5, "reducción")
+	eq(s.cost, 7.5 * pow(2.0, 0.3), "reducción")
 	eq(s.jumps, 5, "saltos extra")
 
 func test_validate_runes() -> void:

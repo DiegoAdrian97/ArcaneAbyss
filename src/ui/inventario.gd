@@ -317,6 +317,19 @@ func _show(uid: String) -> void:
 		actions.add_child(dm)
 	_detail.add_child(UiKit.spacer(Vector2(1, 8)))
 	_detail.add_child(actions)
+	if _drinkable(it) and not worn:
+		_detail.add_child(UiKit.label("Llevarlo a mano en la tecla", UiKit.SMALL, UiKit.ASH))
+		var keys := UiKit.hbox(10)
+		for i in 3:
+			var kb := UiKit.button(UiKit.key_label(StringName("consumible_%d" % (i + 1))), func() -> void: InventoryService.set_quick(i, it.base_id))
+			kb.name = "a_mano_%d" % (i + 1)
+			kb.toggle_mode = true
+			kb.button_pressed = GameSession.character.consumables[i] == it.base_id
+			keys.add_child(kb)
+		_detail.add_child(keys)
+
+func _drinkable(it: ItemInstance) -> bool:
+	return it.definition() != null and not it.definition().use_effects.is_empty()
 
 func _line(what: String, value: String, color: Color) -> Control:
 	var row := UiKit.hbox(12)
@@ -373,6 +386,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var it := InventoryService.find(_selected)
 	if it == null:
 		return
+	if _drinkable(it):
+		for i in 3:
+			if event.is_action_pressed(StringName("consumible_%d" % (i + 1))):
+				InventoryService.set_quick(i, it.base_id)
+				get_viewport().set_input_as_handled()
+				return
 	match k.physical_keycode if k.physical_keycode else k.keycode:
 		KEY_F: InventoryService.set_favorite(_selected, not it.favorite)
 		KEY_X: InventoryService.set_junk(_selected, not it.junk)

@@ -55,9 +55,8 @@ var _from: Array[Dictionary] = []
 var _lost: Dictionary = {}
 var _hurt := 0.0
 var _focus_target: Node
-## id de marcador -> {node, name} (MapScreen.places); se rearma al cambiar la misión.
-var _places: Dictionary = {}
-var _places_missed := {} ## "id@nivel" -> segundo de la última búsqueda fallida
+var _goals_now: Array = []
+var _goals_at := -1000
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -100,6 +99,8 @@ func _ready() -> void:
 	b.player_died.connect(_on_died)
 	b.player_respawned.connect(func() -> void: _lost.clear())
 	SettingsService.changed.connect(_on_settings)
+	for it: ItemInstance in GameSession.character.inventory: # partidas de antes de los accesos rápidos
+		InventoryService.fill_quick(it.base_id)
 	_refresh_quests()
 
 func _on_settings(_s: StringName, key: StringName) -> void:
@@ -150,6 +151,11 @@ func _build() -> void:
 	_place(_compass, PRESET_CENTER_TOP, Rect2(-380, 18, 760, 64))
 
 	var vitals := UiKit.vbox(4)
+	var quick := UiKit.hbox(8)
+	quick.name = "consumibles"
+	for i in 3:
+		quick.add_child(UiQuickItem.new(i))
+	vitals.add_child(quick)
 	_status_row = UiKit.hbox(8)
 	vitals.add_child(_status_row)
 	_health = UiBar.new(UiKit.HEALTH, Vector2(440, 26), 4.0)
@@ -547,6 +553,7 @@ func _update_player(_delta: float) -> void:
 		var s := _skills[i]
 		var spec := _spec(s.spell)
 		s.lacks_mana = spec != null and spec.cost > c.mana
+		s.cost = roundi(spec.cost) if spec else 0
 		if spec and caster and caster.has_method(&"cooldown_left"):
 			s.set_cooldown(float(caster.call(&"cooldown_left", s.spell)), spec.cooldown)
 	var sig := ""
@@ -559,7 +566,7 @@ func _update_player(_delta: float) -> void:
 		var ratio := c.health / c.max_health()
 		_post.set_shader_parameter(&"vida_baja", 1.0 - smoothstep(0.12, 0.45, ratio))
 		_post.set_shader_parameter(&"maldicion", 1.0 if c.has_status(&"maldito") else 0.0)
-		_post.set_shader_parameter(&"destello", _hurt * float(SettingsService.get_value(&"accessibility", &"flashes")))
+		_post.set_shader_parameter(&"dano", _hurt * float(SettingsService.get_value(&"accessibility", &"flashes")))
 	if is_instance_valid(_boss) and _boss_bar:
 		var bc := _boss.get_node_or_null(^"Combatant") as Combatant
 		if bc:
@@ -681,7 +688,8 @@ func _draw_compass() -> void:
 			c.draw_string(UiKit.display(), Vector2(x - 20, 24), letter, HORIZONTAL_ALIGNMENT_CENTER, 40, UiKit.fs(26), UiKit.BONE)
 		else:
 			c.draw_line(Vector2(x, 30), Vector2(x, 22 if i % 3 == 0 else 26), Color(UiKit.BRASS, 0.8), 1.5)
-	var markers: Array = UiMap.quest_marks().keys()
+	var goals := _goals()
+	var markers := goals.map(func(g: Dictionary) -> StringName: return g.id)
 	for n: Node in get_tree().get_nodes_in_group(&"poi"):
 		var poi := n as Node3D
 		if poi == null:
@@ -697,39 +705,29 @@ func _draw_compass() -> void:
 		if absf(x - w / 2.0) < 60.0:
 			_compass_label(Vector2(x, 68), "%s, %d m" % [poi.get_meta(&"label", String(id).capitalize()), roundi(d.length())])
 	# Los de misión van siempre: fuera del campo, pegados al borde del lado que corresponde.
-	for i in markers.size():
-		var at := _place_of(markers[i])
-		if at == null:
+	for i in goals.size():
+		if not is_instance_valid(goals[i].node):
 			continue
-		var d := at.global_position - cam.global_position
+		var d := (goals[i].node as Node3D).global_position - cam.global_position
 		var x := clampf(x_of.call(atan2(d.x, -d.z)), w * 0.04, w * 0.93)
 		UiGlyphs.diamond(c, Vector2(x, 42), 7.0, UiKit.FRACTURE, true)
 		# La seguida (primera) siempre con nombre; las otras, al mirarlas.
 		if i == 0 or absf(x - w / 2.0) < 60.0:
 			_compass_label(Vector2(clampf(x, minf(200.0, w / 2.0), maxf(w - 200.0, w / 2.0)), 68 if i == 0 else 92),
-				"%s, %d m" % [_places[markers[i]].name, roundi(d.length())])
+				"%s, %d m" % [goals[i].name, roundi(d.length())])
 
 func _compass_label(at: Vector2, text: String) -> void:
 	var from := at - Vector2(200, 0)
 	_compass.draw_string_outline(UiKit.font(), from, text, HORIZONTAL_ALIGNMENT_CENTER, 400, UiKit.fs(19), 7, UiKit.OBSIDIAN)
 	_compass.draw_string(UiKit.font(), from, text, HORIZONTAL_ALIGNMENT_CENTER, 400, UiKit.fs(19), UiKit.BONE)
 
-## Nodo del marcador (los NPC caminan: se lee su posición viva). El árbol se recorre solo al
-## cambiar de marcador o de nivel; lo que no está en este nivel se vuelve a buscar cada 15 s.
-func _place_of(id: StringName) -> Node3D:
-	var found: Variant = _places.get(id, {}).get("node")
-	if not is_instance_valid(found):
-		var now := Time.get_ticks_msec() / 1000.0
-		if not is_instance_valid(World.current) or not is_instance_valid(World.current.level_root):
-			return null
-		var key := "%s@%d" % [id, World.current.level_root.get_instance_id()]
-		if now - float(_places_missed.get(key, -INF)) < 15.0:
-			return null
-		_places = UiMap.places(World.current.level_root)
-		found = _places.get(id, {}).get("node")
-		if not is_instance_valid(found):
-			_places_missed[key] = now
-	return found as Node3D if is_instance_valid(found) else null
+## Dónde se cumple cada misión activa (QuestPlaces), al día cuatro veces por segundo.
+func _goals() -> Array:
+	var now := Time.get_ticks_msec()
+	if now - _goals_at > 250:
+		_goals_at = now
+		_goals_now = QuestService.active_quests().map(QuestPlaces.objective).filter(func(g: Dictionary) -> bool: return not g.is_empty())
+	return _goals_now
 
 func _draw_world() -> void:
 	var c := _world

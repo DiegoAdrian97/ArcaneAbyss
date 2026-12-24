@@ -13,7 +13,7 @@ func _ready() -> void:
 			continue
 		for s in q.steps:
 			var p := QuestPlaces.of_step(s)
-			if p.is_empty() and s.type != &"cast":
+			if p.is_empty() and s.type != &"cast" and s.target != &"madera": # madera: cualquier árbol
 				bad += 1
 			print("%-22s %-14s -> %s" % [q.id, s.id, "%s %s" % [p.name, p.pos.round()] if not p.is_empty() else "SIN LUGAR"])
 		print("%-22s entrega        -> %s" % [q.id, QuestPlaces.turn_in(q.id).get("name", "-")])

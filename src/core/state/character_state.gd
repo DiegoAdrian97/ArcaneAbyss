@@ -9,7 +9,7 @@ const LOADOUT_KEYS: Array[StringName] = [&"q", &"e", &"rapido_1", &"rapido_2", &
 ## Propiedades simples que se guardan tal cual.
 const PLAIN: Array[StringName] = [&"name", &"level", &"xp", &"attr", &"attr_points", &"talents", &"talent_points",
 	&"resources", &"unsecured", &"runes", &"grimoire", &"loadout", &"professions", &"specialization",
-	&"reputation", &"quests", &"decisions", &"collections", &"recipes", &"pity", &"last_shrine", &"house", &"stats_log"]
+	&"reputation", &"quests", &"decisions", &"collections", &"recipes", &"pity", &"last_shrine", &"house", &"stats_log", &"consumables"]
 
 var name: String = "Sin nombre"
 var level: int = 1
@@ -41,6 +41,8 @@ var decisions: Dictionary = {}
 var collections: Dictionary = {}
 ## Recetas aprendidas por recompensa (world flags aparte).
 var recipes: Array = []
+## Accesos rápidos de consumibles (teclas consumible_1..3): id de objeto o "".
+var consumables: Array = [&"", &"", &""]
 var pity: int = 0
 var last_shrine: StringName
 ## {pieces: [{id, pos:[x,y,z], rot}], storage: {}}
@@ -79,6 +81,7 @@ static func from_dict(d: Dictionary) -> CharacterState:
 				c.set(p, StringName(str(v)))
 	c.runes = c.runes.map(func(r: Variant) -> StringName: return StringName(r))
 	c.recipes = c.recipes.map(func(r: Variant) -> StringName: return StringName(r))
+	c.consumables = range(3).map(func(i: int) -> StringName: return StringName(c.consumables[i]) if i < c.consumables.size() else &"")
 	for k: StringName in c.loadout:
 		c.loadout[k] = StringName(c.loadout[k])
 	for k: StringName in c.decisions:

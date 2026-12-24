@@ -34,6 +34,7 @@ var block_started: float = -100.0
 ## Reloj propio (avanza con CombatResolver.tick).
 var clock: float = 0.0
 var last_mana_spend: float = -100.0
+var last_hurt: float = -100.0
 var last_stamina_spend: float = -100.0
 ## id -> {time, potency, source, acc, position}
 var statuses: Dictionary[StringName, Dictionary] = {}

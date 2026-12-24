@@ -43,6 +43,14 @@ func _ready() -> void:
 			"cerrar":
 				UiManager.close()
 				await _frames(1)
+			"dar":
+				InventoryService.add(LootService.make_item(StringName(v.get_slice(",", 0)), 1))
+			"hechizo":
+				GameSession.character.loadout[&"q"] = StringName(v)
+				EventBus.loadout_changed.emit()
+			"golpe":
+				World.current.player.combatant.receive(HitInfo.make(null, v.to_float(), &"fisico"))
+				await _frames(1)
 			"accion":
 				Input.action_press(v)
 				await _frames(2)

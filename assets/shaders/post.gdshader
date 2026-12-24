@@ -7,6 +7,7 @@ uniform float grano : hint_range(0.0, 0.2) = 0.0;
 uniform float vida_baja : hint_range(0.0, 1.0) = 0.0;
 uniform float destello : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 destello_color : source_color = vec3(0.7, 0.05, 0.03);
+uniform float dano : hint_range(0.0, 1.0) = 0.0; // golpe recibido: solo los bordes
 uniform float maldicion : hint_range(0.0, 1.0) = 0.0;
 uniform float pulso = 1.0;
 
@@ -23,6 +24,7 @@ void fragment() {
 	float beat = 1.0 + sin(TIME * 4.2) * 0.18 * pulso;
 	c = over(vec4(0.28, 0.0, 0.01, clamp(edge * vida_baja * beat, 0.0, 0.8)), c);
 	c = over(vec4(0.20, 0.02, 0.36, edge * maldicion * 0.6), c);
+	c = over(vec4(0.72, 0.02, 0.015, smoothstep(0.34, 0.68, r) * dano * 0.9), c);
 	c = over(vec4(destello_color, destello * (0.12 + edge * 0.7)), c);
 	if (grano > 0.0) {
 		float n = fract(sin(dot(FRAGCOORD.xy + fract(TIME) * 61.7, vec2(12.9898, 78.233))) * 43758.5453);

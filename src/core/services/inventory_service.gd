@@ -44,8 +44,10 @@ func count_of(base_id: StringName) -> int:
 
 ## Agrega (apilando). false = no entra; no cambia nada.
 func add(item: ItemInstance) -> bool:
+	var base := item.base_id
 	if not _put(_c.inventory, CharacterState.INVENTORY_SIZE, item):
 		return false
+	fill_quick(base)
 	EventBus.inventory_changed.emit()
 	return true
 
@@ -333,6 +335,21 @@ func sell_junk() -> int:
 	for it: ItemInstance in _c.inventory.filter(func(i: ItemInstance) -> bool: return i.junk):
 		total += sell(it.uid)
 	return total
+
+## Accesos rápidos de consumibles. Un mismo objeto ocupa un solo lugar.
+func set_quick(index: int, base_id: StringName) -> void:
+	for i in _c.consumables.size():
+		if _c.consumables[i] == base_id:
+			_c.consumables[i] = _c.consumables[index]
+	_c.consumables[index] = base_id
+	EventBus.inventory_changed.emit()
+
+## Lo primero que se puede tomar ocupa solo un lugar vacío.
+func fill_quick(base_id: StringName) -> void:
+	var d := Database.get_def(&"item", base_id) as ItemDefinition
+	var free := _c.consumables.find(&"")
+	if d != null and not d.use_effects.is_empty() and free >= 0 and not _c.consumables.has(base_id):
+		_c.consumables[free] = base_id
 
 ## Consume un consumible del inventario sobre el jugador. No se gasta si no haría nada.
 func use(uid: String) -> StringName:

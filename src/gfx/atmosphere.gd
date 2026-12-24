@@ -39,6 +39,7 @@ var _motes: GPUParticles3D
 var _wet := 0.0
 var _flash := 0.0
 var _damage := 0.0
+var _hurt := 0.0 ## borde rojo al recibir un golpe
 var _damage_color := Color(0.7, 0.05, 0.03)
 var _low_health := 0.0
 var _curse := 0.0
@@ -60,6 +61,9 @@ func _ready() -> void:
 	set_weather(clima_inicial if clima_inicial != &"" else region.clima, 0.0)
 	_wet = maxf(region.humedad, _w[7])
 	_connect_bus(&"screen_flash", func(color: Color, strength: float) -> void: flash_screen(color, strength))
+	_connect_bus(&"actor_damaged", func(target: Combatant, _hit: HitInfo, r: HitResult) -> void:
+		if target.faction == Combatant.Faction.PLAYER and target.body() == _player():
+			hurt((r.final + r.absorbed) / target.max_health()))
 	_connect_bus(&"weather_changed", func(id: StringName) -> void:
 		if id != clima:
 			set_weather(id))
@@ -113,7 +117,13 @@ func set_weather(id: StringName, seconds: float = 8.0) -> void:
 ## Damage/heal/any full-screen tint; strength 0..1.
 func flash_screen(color: Color, strength: float) -> void:
 	_damage_color = color
-	_damage = maxf(_damage, clampf(strength, 0.0, 1.0) * (0.3 if _reduce_flashes() else 1.0))
+	_damage = maxf(_damage, clampf(strength, 0.0, 1.0) * _flashes())
+
+
+## Golpe recibido: destello rojo y corto en los bordes, más fuerte cuanta más vida saca (`share` 0..1).
+func hurt(share: float) -> void:
+	if share > 0.0:
+		_hurt = maxf(_hurt, clampf(0.45 + share * 3.0, 0.0, 1.0) * _flashes())
 
 
 ## Only needed when there is no GameSession.player to poll.
@@ -247,7 +257,7 @@ func _update_lightning(delta: float, outdoor: float) -> void:
 		if _next_bolt <= 0.0:
 			_next_bolt = randf_range(5.0, 17.0)
 			strike_lightning(randf_range(80.0, 1500.0))
-	var shown := _flash * (0.6 + 0.4 * signf(sin(_flash * 23.0))) * (0.2 if _reduce_flashes() else 1.0)
+	var shown := _flash * (0.6 + 0.4 * signf(sin(_flash * 23.0))) * _flashes()
 	_flash_light.visible = shown > 0.01
 	_flash_light.light_energy = shown * 2.5
 	_sky_mat.set_shader_parameter(&"destello", shown)
@@ -266,11 +276,13 @@ func _update_post(delta: float, player: Node3D) -> void:
 			set_health_ratio(float(combatant.get("health")) / maxf(float(combatant.call(&"max_health")), 1.0))
 			set_curse(1.0 if combatant.call(&"has_status", &"maldito") else 0.0)
 	_damage = move_toward(_damage, 0.0, delta * 2.2)
+	_hurt = move_toward(_hurt, 0.0, delta * 3.2)
+	_post_mat.set_shader_parameter(&"dano", _hurt)
 	_post_mat.set_shader_parameter(&"vida_baja", _low_health)
 	_post_mat.set_shader_parameter(&"destello", _damage)
 	_post_mat.set_shader_parameter(&"destello_color", _damage_color)
 	_post_mat.set_shader_parameter(&"maldicion", _curse)
-	_post_mat.set_shader_parameter(&"pulso", 0.0 if _reduce_flashes() else 1.0)
+	_post_mat.set_shader_parameter(&"pulso", 1.0 if _flashes() > 0.3 else 0.0)
 	env.adjustment_saturation = region.saturacion * (1.0 - _low_health * 0.6)
 	env.adjustment_contrast = region.contraste
 
@@ -484,9 +496,9 @@ func _player() -> Node3D:
 	return p as Node3D if is_instance_valid(p) else null
 
 
-func _reduce_flashes() -> bool:
-	var quality := get_node_or_null(^"/root/GfxQuality")
-	return quality != null and bool(quality.call(&"setting", "reducir_destellos", false))
+func _flashes() -> float:
+	var settings := get_node_or_null(^"/root/SettingsService")
+	return float(settings.call(&"get_value", &"accessibility", &"flashes")) if settings != null else 1.0
 
 
 func _connect_bus(sig: StringName, fn: Callable) -> void:

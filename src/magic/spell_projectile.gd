@@ -51,7 +51,7 @@ static func spawn(source: Combatant, s: SpellSpec, origin: Vector3, dir: Vector3
 	var feel: Dictionary = FEEL.get(s.element, {})
 	var speed: float = (s.speed if s.speed > 0.0 else 28.0) * feel.get("speed", 1.0)
 	p.velocity = dir.normalized() * speed
-	p.life = (s.range if s.range > 0.0 else 40.0) / speed
+	p.life = (s.range if s.range > 0.0 else 24.0) / speed
 	p.turn = feel.get("turn", 0.0) + (PLAYER_ASSIST if source.faction == Combatant.Faction.PLAYER else 0.0)
 	p.drop = feel.get("drop", 0.0)
 	p.pierce = feel.get("pierce", 0)
@@ -243,6 +243,7 @@ func _expire() -> void:
 			_burst(hit_uids)
 		elif spec.modifier == &"persistencia":
 			SpellArea.puddle(caster, spec, MagicUtil.ground(self, global_position, caster.world_position().y))
+	SpellVfx.impact(spec, global_position, -velocity.normalized()) # se apaga a la vista: ahí termina el alcance
 	_finish()
 
 func _split(source: Combatant) -> void:

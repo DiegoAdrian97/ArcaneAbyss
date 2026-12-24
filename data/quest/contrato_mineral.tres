@@ -10,6 +10,7 @@ text = "Juntá 30 de mineral"
 type = &"collect"
 target = &"mineral"
 count = 30
+hint = "Vetas con un destello encima, en la roca: {interactuar} tres veces, o a golpes."
 
 [sub_resource type="Resource" id="Resource_iifss"]
 script = ExtResource("2_iifss")

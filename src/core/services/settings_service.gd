@@ -18,9 +18,13 @@ const ACTIONS := {
 	&"saltar": "k:Space", &"esquivar": "k:Shift", &"correr": "k:Ctrl", &"atacar": "m:1", &"secundario": "m:2",
 	&"habilidad_q": "k:Q", &"habilidad_e": "k:E", &"definitiva": "k:R",
 	&"rapido_1": "k:1", &"rapido_2": "k:2", &"rapido_3": "k:3", &"rapido_4": "k:4",
+	&"consumible_1": "k:Z", &"consumible_2": "k:X", &"consumible_3": "k:C",
 	&"interactuar": "k:F", &"luz": "k:V", &"inventario": "k:I", &"grimorio": "k:G", &"talentos": "k:T",
-	&"mapa": "k:M", &"misiones": "k:J", &"personaje": "k:C", &"construir": "k:B", &"pausa": "k:Escape",
+	&"mapa": "k:M", &"misiones": "k:J", &"personaje": "k:P", &"construir": "k:B", &"pausa": "k:Escape",
 }
+
+## Versión del cfg: sube cuando hay que corregir algo guardado.
+const CFG_VERSION := 2
 
 var path := "user://settings.cfg"
 var _values: Dictionary = {}
@@ -42,6 +46,9 @@ func load_settings() -> void:
 					_values[section][key] = v
 		for action: StringName in ACTIONS:
 			_binds[action] = str(cfg.get_value("binds", action, _binds[action]))
+		# v2: la C pasó a los consumibles; Personaje va a la P si nadie la usa.
+		if int(cfg.get_value("meta", "version", 1)) < 2 and _binds[&"personaje"] == "k:C" and conflict(&"personaje", "k:P") == &"":
+			_binds[&"personaje"] = "k:P"
 	for action: StringName in ACTIONS:
 		_apply_bind(action)
 	_apply_window()
@@ -53,6 +60,7 @@ func save_settings() -> Error:
 			cfg.set_value(section, key, _values[section][key])
 	for action: StringName in _binds:
 		cfg.set_value("binds", action, _binds[action])
+	cfg.set_value("meta", "version", CFG_VERSION)
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	return cfg.save(path)
 

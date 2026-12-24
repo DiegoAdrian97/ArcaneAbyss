@@ -113,6 +113,8 @@ func resolve(hit: HitInfo) -> HitResult:
 		t.procs[&"ultimo_aliento"] = t.clock + 60.0
 		r.final = maxf(0.0, t.health - 1.0)
 		t.add_shield(t.max_health() * 0.25)
+	if r.final + r.absorbed > 0.0:
+		t.last_hurt = t.clock
 	var life_before := t.health
 	t.health = maxf(0.0, t.health - r.final)
 	r.killed = t.health <= 0.0
@@ -305,6 +307,8 @@ func tick(c: Combatant, delta: float) -> void:
 		if e.time <= 0.0001 or (id == &"helado" and e.potency <= 0.0):
 			c.remove_status(id)
 	var vr := c.stats.get_stat(&"vida_regen")
+	if c.faction == Combatant.Faction.PLAYER and c.clock - c.last_hurt >= Formulas.REST_HEAL_DELAY:
+		vr += c.max_health() / Formulas.REST_HEAL_SECONDS
 	if vr > 0.0 and c.health < c.max_health():
 		c.health = minf(c.max_health(), c.health + vr * delta)
 		c.health_changed.emit(c.health, c.max_health())

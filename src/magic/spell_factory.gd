@@ -68,10 +68,12 @@ static func build(element: StringName, form: StringName, modifier: StringName = 
 		bonus *= 1.3
 	var power := st.get_stat(&"poder_magico")
 	var base_damage: float = o.damage if o.damage >= 0.0 else Formulas.BASE_POWER * e.damage_mult * f.damage_mult * m.damage_mult
-	s.damage = base_damage * (1.0 + power / 100.0) * bonus
+	var growth := (1.0 + power / 100.0) * bonus
+	s.damage = base_damage * growth
 
 	var base_cost: float = o.cost if o.cost >= 0.0 else Formulas.BASE_COST * e.cost_mult * f.cost_mult * m.cost_mult
-	s.cost = base_cost * (1.0 - clampf(st.get_stat(&"reduccion_costo") / 100.0, 0.0, 0.75))
+	# Pegar más fuerte cuesta más: el doble de daño, casi un cuarto más de maná.
+	s.cost = base_cost * pow(maxf(1.0, growth), 0.3) * (1.0 - clampf(st.get_stat(&"reduccion_costo") / 100.0, 0.0, 0.75))
 	var base_cd: float = o.cooldown if o.cooldown >= 0.0 else f.cooldown * m.cooldown_mult * e.cooldown_mult
 	s.cooldown = base_cd * (1.0 - clampf(st.get_stat(&"reduccion_enfriamiento") / 100.0, 0.0, 0.6))
 

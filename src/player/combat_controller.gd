@@ -112,6 +112,9 @@ func update(cmd: PlayerCommand, pressed: int, released: int, delta: float) -> vo
 	for bit: int in SLOT_BITS:
 		if pressed & bit:
 			_use_slot(SLOT_BITS[bit], bit)
+	for i in 3:
+		if pressed & (PlayerCommand.ITEM_1 << i):
+			use_item_slot(i)
 	_update_channel(cmd)
 
 	# En forma elemental el ataque principal son las descargas de la forma.
@@ -205,8 +208,10 @@ func _advance(cmd: PlayerCommand, released: int, delta: float) -> void:
 				action = &""
 		&"drink":
 			if _drink_uid != "" and _t >= 0.45:
-				InventoryService.use(_drink_uid)
-				AudioService.play(&"pocion")
+				if InventoryService.use(_drink_uid) == &"":
+					AudioService.play(&"pocion")
+				else:
+					EventBus.toast.emit("Ahora no te hace falta.", &"info")
 				_drink_uid = ""
 			if _t >= 0.7:
 				action = &""
@@ -316,6 +321,11 @@ func _sweep(arc: Array, from_p: float, to_p: float, heavy: bool) -> void:
 			# El piso no chispea: solo superficies verticales.
 			if not wall.is_empty() and absf((wall.normal as Vector3).y) < 0.7:
 				_sparked = true
+				var woods := (wall.collider as Node).get_parent() as Vegetation
+				if woods and not woods.tree_near(wall.position).is_empty():
+					woods.chop(woods.tree_near(wall.position), player.global_position)
+					player.head.add_recoil(1.2)
+					continue
 				_sparks(wall.position, wall.normal)
 				AudioService.play(&"impacto_piedra", wall.position)
 				player.head.add_recoil(1.2)
@@ -537,6 +547,19 @@ func _update_channel(cmd: PlayerCommand) -> void:
 	else:
 		player.caster.stop_channel()
 		_channel_bit = 0
+
+## Consumible asignado a la tecla i (0..2).
+func use_item_slot(i: int) -> void:
+	if action in [&"spell_charge", &"drink", &"equip", &"cast"]:
+		return
+	var id: StringName = GameSession.character.consumables[i]
+	var d := Database.get_def(&"item", id) as ItemDefinition
+	if d == null:
+		EventBus.toast.emit("Ese lugar está vacío. Elegí qué va ahí desde el inventario (%s)." % SettingsService.binding_label(&"inventario"), &"info")
+	elif InventoryService.count_of(id) <= 0:
+		EventBus.toast.emit("No te queda %s." % d.display_name.to_lower(), &"mal")
+	else:
+		_drink(id)
 
 func _drink(id: StringName) -> void:
 	for it: ItemInstance in GameSession.character.inventory:
