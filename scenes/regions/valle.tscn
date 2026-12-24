@@ -70,147 +70,147 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAA5QwAAyEAAANxCAABJQwAAyEAAANxCTLFIQwAAyEAuPuJCNshHQwAAyEDxPuhCs01GQwAAyEA7x+1CT1BEQwAAyECeoPJCnuNBQwAAyEBmm/ZCeR8/QwAAyEBskPlCFx88QwAAyECYYvtCAAA5QwAAyEAAAPxC6eA1QwAAyECYYvtCh+AyQwAAyEBskPlCYhwwQwAAyEBmm/ZCsa8tQwAAyECeoPJCTbIrQwAAyEA7x+1CyjcqQwAAyEDxPuhCtE4pQwAAyEAuPuJCAAApQwAAyEAAANxCtE4pQwAAyEDSwdVCyjcqQwAAyEAPwc9CTbIrQwAAyEDFOMpCsa8tQwAAyEBiX8VCYhwwQwAAyECaZMFCh+AyQwAAyECUb75C6eA1QwAAyEBonbxCAAA5QwAAyEAAALxCFx88QwAAyEBonbxCeR8/QwAAyECUb75CnuNBQwAAyECaZMFCT1BEQwAAyEBiX8VCs01GQwAAyEDFOMpCNshHQwAAyEAPwc9CTLFIQwAAyEDSwdVCAABJQwAAyEAAANxC/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/78=")
 }]
 
-[node name="Valle" type="Node3D" unique_id=562123135]
+[node name="Valle" type="Node3D" unique_id=12230914]
 script = ExtResource("1_ns2oi")
 
-[node name="Spots" type="Node3D" parent="." unique_id=1008465305]
+[node name="Spots" type="Node3D" parent="." unique_id=1228509162]
 
-[node name="casa_ysra_cocina" type="Marker3D" parent="Spots" unique_id=949595360 groups=["spots"]]
+[node name="casa_ysra_cocina" type="Marker3D" parent="Spots" unique_id=638994164 groups=["spots"]]
 transform = Transform3D(0.6, 0, -0.8, 0, 1, 0, 0.8, 0, 0.6, -36, 10.55207, 162)
 
-[node name="casa_ysra_cama" type="Marker3D" parent="Spots" unique_id=1323709985 groups=["spots"]]
+[node name="casa_ysra_cama" type="Marker3D" parent="Spots" unique_id=300644535 groups=["spots"]]
 transform = Transform3D(0.5110754, 0, -0.8595359, 0, 1, 0, 0.8595359, 0, 0.5110754, -38.5, 10.528501, 161)
 
-[node name="rescoldo_plaza" type="Marker3D" parent="Spots" unique_id=888114529 groups=["spots"]]
+[node name="rescoldo_plaza" type="Marker3D" parent="Spots" unique_id=16479408 groups=["spots"]]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -24, 10.586854, 154)
 
-[node name="rescoldo_pozo" type="Marker3D" parent="Spots" unique_id=1713703304 groups=["spots"]]
+[node name="rescoldo_pozo" type="Marker3D" parent="Spots" unique_id=2130071415 groups=["spots"]]
 transform = Transform3D(-0.5547002, 0, -0.83205026, 0, 1, 0, 0.83205026, 0, -0.5547002, -26, 10.468268, 146)
 
-[node name="rescoldo_herreria" type="Marker3D" parent="Spots" unique_id=92906281 groups=["spots"]]
+[node name="rescoldo_herreria" type="Marker3D" parent="Spots" unique_id=1865159124 groups=["spots"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 10.5763235, 135.5)
 
-[node name="rescoldo_herreria_catre" type="Marker3D" parent="Spots" unique_id=380065586 groups=["spots"]]
+[node name="rescoldo_herreria_catre" type="Marker3D" parent="Spots" unique_id=1392284783 groups=["spots"]]
 transform = Transform3D(-0.39054987, 0, 0.92058176, 0, 1, 0, -0.92058176, 0, -0.39054987, -3.5, 10.60971, 143)
 
-[node name="rescoldo_puestos" type="Marker3D" parent="Spots" unique_id=1138534375 groups=["spots"]]
+[node name="rescoldo_puestos" type="Marker3D" parent="Spots" unique_id=698023882 groups=["spots"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10.563148, 142.5)
 
-[node name="rescoldo_torre" type="Marker3D" parent="Spots" unique_id=1923005845 groups=["spots"]]
+[node name="rescoldo_torre" type="Marker3D" parent="Spots" unique_id=327674160 groups=["spots"]]
 transform = Transform3D(-0.31622776, 0, -0.9486833, 0, 1, 0, 0.9486833, 0, -0.31622776, -3, 10.620537, 122)
 
-[node name="rescoldo_huerta" type="Marker3D" parent="Spots" unique_id=784522724 groups=["spots"]]
+[node name="rescoldo_huerta" type="Marker3D" parent="Spots" unique_id=573299163 groups=["spots"]]
 transform = Transform3D(0.19611609, 0, 0.9805807, 0, 1, 0, -0.9805807, 0, 0.19611609, -47, 10.530758, 165)
 
-[node name="casa_ramon" type="Marker3D" parent="Spots" unique_id=1423078835 groups=["spots"]]
+[node name="casa_ramon" type="Marker3D" parent="Spots" unique_id=766285363 groups=["spots"]]
 transform = Transform3D(0.47709182, 0, 0.87885344, 0, 1, 0, -0.87885344, 0, 0.47709182, 15, 10.583281, 169)
 
-[node name="capilla_banco" type="Marker3D" parent="Spots" unique_id=585951437 groups=["spots"]]
+[node name="capilla_banco" type="Marker3D" parent="Spots" unique_id=1512977208 groups=["spots"]]
 transform = Transform3D(-0.049937613, 0, -0.99875236, 0, 1, 0, 0.99875236, 0, -0.049937613, -40, 10.65911, 149)
 
-[node name="taberna_barra" type="Marker3D" parent="Spots" unique_id=1091802114 groups=["spots"]]
+[node name="taberna_barra" type="Marker3D" parent="Spots" unique_id=1248660165 groups=["spots"]]
 transform = Transform3D(0.62469506, 0, 0.7808688, 0, 1, 0, -0.7808688, 0, 0.62469506, -5, 10.530466, 162)
 
-[node name="taberna_mesa" type="Marker3D" parent="Spots" unique_id=128925852 groups=["spots"]]
+[node name="taberna_mesa" type="Marker3D" parent="Spots" unique_id=1341570234 groups=["spots"]]
 transform = Transform3D(0.7719302, 0, 0.63570726, 0, 1, 0, -0.63570726, 0, 0.7719302, -6, 10.511978, 167)
 
-[node name="campamento_nara" type="Marker3D" parent="Spots" unique_id=1684444049 groups=["spots"]]
+[node name="campamento_nara" type="Marker3D" parent="Spots" unique_id=827448833 groups=["spots"]]
 transform = Transform3D(0.62469506, 0, 0.7808688, 0, 1, 0, -0.7808688, 0, 0.62469506, -147.5, 15.892063, -128)
 
-[node name="campamento_nara_fuego" type="Marker3D" parent="Spots" unique_id=252316609 groups=["spots"]]
+[node name="campamento_nara_fuego" type="Marker3D" parent="Spots" unique_id=205906034 groups=["spots"]]
 transform = Transform3D(0.7498379, 0, -0.66162163, 0, 1, 0, 0.66162163, 0, 0.7498379, -151.5, 15.9831505, -128.3)
 
-[node name="salida_sur" type="Marker3D" parent="Spots" unique_id=73655455 groups=["spots"]]
+[node name="salida_sur" type="Marker3D" parent="Spots" unique_id=2098414977 groups=["spots"]]
 transform = Transform3D(-0.97014254, 0, 0.24253555, 0, 1, 0, -0.24253555, 0, -0.97014254, 3, 13.070252, 228)
 
-[node name="Entradas" type="Node3D" parent="." unique_id=1014980199]
+[node name="Entradas" type="Node3D" parent="." unique_id=1611963523]
 
-[node name="inicio" type="Marker3D" parent="Entradas" unique_id=1361860162]
+[node name="inicio" type="Marker3D" parent="Entradas" unique_id=2091027360]
 transform = Transform3D(0.5407576, 0, -0.8411785, 0, 1, 0, 0.8411785, 0, 0.5407576, -34, 10.683953, 158)
 
-[node name="cripta" type="Marker3D" parent="Entradas" unique_id=265513901]
+[node name="cripta" type="Marker3D" parent="Entradas" unique_id=1290212435]
 transform = Transform3D(-0.9872411, 0, 0.15923253, 0, 1, 0, -0.15923253, 0, -0.9872411, 9, 17.121376, -181)
 
-[node name="sur" type="Marker3D" parent="Entradas" unique_id=837776553]
+[node name="sur" type="Marker3D" parent="Entradas" unique_id=1432705690]
 transform = Transform3D(0.9728062, 0, 0.23162052, 0, 1, 0, -0.23162052, 0, 0.9728062, 0, 13.023779, 222)
 
-[node name="ciudad" type="Marker3D" parent="Entradas" unique_id=272273403]
+[node name="ciudad" type="Marker3D" parent="Entradas" unique_id=1991857697]
 transform = Transform3D(0.9728062, 0, 0.23162052, 0, 1, 0, -0.23162052, 0, 0.9728062, 0, 13.023779, 222)
 
-[node name="cruce" type="Marker3D" parent="Entradas" unique_id=1927998732]
+[node name="cruce" type="Marker3D" parent="Entradas" unique_id=243478976]
 transform = Transform3D(0.9919979, 0, 0.12625428, 0, 1, 0, -0.12625428, 0, 0.9919979, 19, 11.1650505, 25)
 
-[node name="Terrain" type="Node3D" parent="." unique_id=1606886771]
+[node name="Terrain" type="Node3D" parent="." unique_id=1031104647]
 script = ExtResource("2_23or1")
 data = ExtResource("3_7muf5")
 
-[node name="Vegetation" type="Node3D" parent="." unique_id=387205348]
+[node name="Vegetation" type="Node3D" parent="." unique_id=1276497872]
 script = ExtResource("4_c60e5")
 data = ExtResource("5_fiqku")
 
-[node name="GrassField" type="Node3D" parent="." unique_id=1053044951]
+[node name="GrassField" type="Node3D" parent="." unique_id=932682986]
 script = ExtResource("6_uhb6c")
 
-[node name="Atmosphere" parent="." unique_id=1690210600 instance=ExtResource("7_jtpq5")]
+[node name="Atmosphere" parent="." unique_id=298486748 instance=ExtResource("7_jtpq5")]
 
-[node name="Agua" type="Node3D" parent="." unique_id=13145705]
+[node name="Agua" type="Node3D" parent="." unique_id=1701962284]
 
-[node name="Rio" type="MeshInstance3D" parent="Agua" unique_id=651755636]
+[node name="Rio" type="MeshInstance3D" parent="Agua" unique_id=760354018]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_6d2vb")
 
-[node name="Laguna" type="MeshInstance3D" parent="Agua" unique_id=51506547]
+[node name="Laguna" type="MeshInstance3D" parent="Agua" unique_id=421307423]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_yq4bt")
 
-[node name="AguaErmita" type="MeshInstance3D" parent="Agua" unique_id=2060564627]
+[node name="AguaErmita" type="MeshInstance3D" parent="Agua" unique_id=776315956]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_tbrl6")
 
-[node name="Navegacion" type="NavigationRegion3D" parent="." unique_id=2039489227]
+[node name="Navegacion" type="NavigationRegion3D" parent="." unique_id=1448013279]
 navigation_mesh = ExtResource("8_x45m4")
 
-[node name="Rescoldo" parent="." unique_id=352118504 instance=ExtResource("9_epgha")]
+[node name="Rescoldo" parent="." unique_id=694852774 instance=ExtResource("9_epgha")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 10.398485, 150)
 
-[node name="CasaJugador" parent="." unique_id=1299593659 instance=ExtResource("10_5dxpc")]
+[node name="CasaJugador" parent="." unique_id=1132035549 instance=ExtResource("10_5dxpc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68, 10.877499, 130)
 
-[node name="Puente" parent="." unique_id=1370791735 instance=ExtResource("11_533pu")]
+[node name="Puente" parent="." unique_id=1251919488 instance=ExtResource("11_533pu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 7.538436, 70.5)
 
-[node name="Cruce" parent="." unique_id=555422118 instance=ExtResource("12_m6xus")]
+[node name="Cruce" parent="." unique_id=1400521948 instance=ExtResource("12_m6xus")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 10.848386, 20)
 
-[node name="PrimeraFractura" parent="." unique_id=1855364016 instance=ExtResource("13_1kfly")]
+[node name="PrimeraFractura" parent="." unique_id=285591083 instance=ExtResource("13_1kfly")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95, 11.82291, -35)
 
-[node name="AtalayaRota" parent="." unique_id=276897189 instance=ExtResource("14_koxut")]
+[node name="AtalayaRota" parent="." unique_id=1916598314 instance=ExtResource("14_koxut")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135, 24.82441, -25)
 
-[node name="CriptaFractura" parent="." unique_id=1696352176 instance=ExtResource("15_dr6p0")]
+[node name="CriptaFractura" parent="." unique_id=488972753 instance=ExtResource("15_dr6p0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 16.949797, -192)
 
-[node name="CampamentoNara" parent="." unique_id=1712511374 instance=ExtResource("16_wrlv1")]
+[node name="CampamentoNara" parent="." unique_id=1616382603 instance=ExtResource("16_wrlv1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 15.826825, -130)
 
-[node name="MinaVieja" parent="." unique_id=493404719 instance=ExtResource("17_what3")]
+[node name="MinaVieja" parent="." unique_id=846532750 instance=ExtResource("17_what3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 11.408121, 85)
 
-[node name="SantuarioMudo" parent="." unique_id=1128536937 instance=ExtResource("18_camw1")]
+[node name="SantuarioMudo" parent="." unique_id=787273549 instance=ExtResource("18_camw1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 20.922232, -150)
 
-[node name="CuevaLuces" parent="." unique_id=315934922 instance=ExtResource("19_vy4od")]
+[node name="CuevaLuces" parent="." unique_id=1224291814 instance=ExtResource("19_vy4od")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -187, 12.558578, 59)
 
-[node name="ErmitaHundida" parent="." unique_id=2138305248 instance=ExtResource("20_wrpbt")]
+[node name="ErmitaHundida" parent="." unique_id=814640931 instance=ExtResource("20_wrpbt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185, 5.5893707, 110)
 
-[node name="SalidaSur" parent="." unique_id=612545005 instance=ExtResource("21_gdk28")]
+[node name="SalidaSur" parent="." unique_id=613445145 instance=ExtResource("21_gdk28")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.071069, 232)
 
-[node name="Caminos" parent="." unique_id=747048043 instance=ExtResource("22_718o2")]
+[node name="Caminos" parent="." unique_id=73322155 instance=ExtResource("22_718o2")]
 
-[node name="Secretos" parent="." unique_id=277246583 instance=ExtResource("23_5sy7p")]
+[node name="Secretos" parent="." unique_id=1105630201 instance=ExtResource("23_5sy7p")]
 
-[node name="Encuentros" parent="." unique_id=1063931157 instance=ExtResource("24_meq7c")]
+[node name="Encuentros" parent="." unique_id=1901569471 instance=ExtResource("24_meq7c")]

@@ -1,5 +1,5 @@
 .godot/
-build/
+/build/
 *.tmp
 __pycache__/
 *.blend1

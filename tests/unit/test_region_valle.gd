@@ -72,7 +72,15 @@ func test_valle() -> void:
 	targets.merge(found.spawners)
 	for id: String in targets:
 		var goal: Vector3 = targets[id]
-		var path := NavigationServer3D.map_get_path(map, start, goal, true)
+		# map_get_path corta la búsqueda a los 4096 polígonos; el valle tiene muchos más.
+		var query := NavigationPathQueryParameters3D.new()
+		query.map = map
+		query.start_position = start
+		query.target_position = goal
+		query.path_search_max_polygons = 0
+		var result := NavigationPathQueryResult3D.new()
+		NavigationServer3D.query_path(query, result)
+		var path := result.path
 		var flat := INF if path.is_empty() else Vector2(path[-1].x - goal.x, path[-1].z - goal.z).length()
 		ok(flat < 3.5, "sin camino a %s (queda a %.1f m, corta en %s)" % [id, flat, "-" if path.is_empty() else str(path[-1].round())])
 	for id: String in found.spawners:

@@ -70,7 +70,8 @@ func _run() -> void:
 	await _test_build()
 	remove_child(world)
 	world.queue_free()
-	await frames(10)
+	# Las partículas sueltas se liberan solas al terminar (0,7 s).
+	await frames(90)
 	var left := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)) - base_nodes
 	# AudioService deja música/ambiente y sonidos terminando: se toleran esos pocos.
 	for p: Node in AudioService.get_children():
@@ -101,9 +102,10 @@ func _test_interactables() -> void:
 	locked.global_position = Vector3(7, 0, 0)
 
 	var drop := LootDrop.spawn(world.drops, Vector3(0, 0.5, 3), LootDrop.of_resource(&"oro", 9))
-	var gold := GameSession.resource(&"oro")
 	await frames(90)
 	ok(drop.is_in_group(&"pickup_auto"), "oro se recoge solo")
+	# El botín del cofre trampa puede juntarse solo mientras tanto: se mide justo antes.
+	var gold := GameSession.resource(&"oro")
 	drop.collect(player)
 	ok(GameSession.resource(&"oro") == gold + 9, "oro sumado")
 	var it := LootService.make_item(&"espada_hierro", 2, &"legendario", LootService.seeded(3))
@@ -113,6 +115,8 @@ func _test_interactables() -> void:
 	item_drop.interact(player)
 	ok(InventoryService.find(it.uid) != null, "objeto recogido")
 
+	# El cofre trampa lo dejó "en combate" y así el santuario no deja descansar.
+	GameSession.set_in_combat(false)
 	var shrine := make(Shrine.new(), "santuario_a", Vector3(-5, 0, 0)) as Shrine
 	player.combatant.health = 5.0
 	shrine.interact(player)

@@ -4,9 +4,9 @@
 [ext_resource type="Script" path="res://src/world/build/night_spawner.gd" id="2_m2hyl"]
 [ext_resource type="Script" path="res://src/world/interact/resource_node.gd" id="3_dljcw"]
 
-[node name="Encuentros" type="Node3D" unique_id=1063931157]
+[node name="Encuentros" type="Node3D" unique_id=1901569471]
 
-[node name="Spawner_bosque_cruce" type="Node3D" parent="." unique_id=147813529]
+[node name="Spawner_bosque_cruce" type="Node3D" parent="." unique_id=1149140282]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 17.000864, -20)
 script = ExtResource("1_od1wd")
 spawner_id = &"valle/bosque_cruce"
@@ -14,7 +14,7 @@ enemy_ids = Array[StringName]([&"acechador"])
 count = 2
 level_min = 2
 
-[node name="Spawner_camino_norte" type="Node3D" parent="." unique_id=1194637116]
+[node name="Spawner_camino_norte" type="Node3D" parent="." unique_id=1067333563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 17.001421, -70)
 script = ExtResource("1_od1wd")
 spawner_id = &"valle/camino_norte"
@@ -22,7 +22,7 @@ enemy_ids = Array[StringName]([&"esbirro_oseo"])
 level_min = 3
 level_max = 4
 
-[node name="Spawner_claro_este" type="Node3D" parent="." unique_id=678719723]
+[node name="Spawner_claro_este" type="Node3D" parent="." unique_id=1257273457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 17.005283, -45)
 script = ExtResource("1_od1wd")
 spawner_id = &"valle/claro_este"
@@ -30,7 +30,7 @@ enemy_ids = Array[StringName]([&"acechador", &"esbirro_oseo"])
 level_min = 3
 level_max = 4
 
-[node name="Spawner_claro_ceniza" type="Node3D" parent="." unique_id=1555338036]
+[node name="Spawner_claro_ceniza" type="Node3D" parent="." unique_id=1060800130]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 18.865055, -90)
 script = ExtResource("1_od1wd")
 spawner_id = &"valle/claro_ceniza"
@@ -39,7 +39,7 @@ level_min = 4
 level_max = 5
 radius = 7.0
 
-[node name="Spawner_alto_norte" type="Node3D" parent="." unique_id=1632018372]
+[node name="Spawner_alto_norte" type="Node3D" parent="." unique_id=398843107]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 17.001554, -135)
 script = ExtResource("1_od1wd")
 spawner_id = &"valle/alto_norte"
@@ -48,7 +48,7 @@ count = 2
 level_min = 6
 level_max = 8
 
-[node name="Spawner_claro_noreste" type="Node3D" parent="." unique_id=1753217102]
+[node name="Spawner_claro_noreste" type="Node3D" parent="." unique_id=1736444334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 17.070822, -90)
 script = ExtResource("1_od1wd")
 spawner_id = &"valle/claro_noreste"
@@ -57,7 +57,7 @@ level_min = 5
 level_max = 7
 radius = 7.0
 
-[node name="Spawner_orilla_oeste" type="Node3D" parent="." unique_id=1255939076]
+[node name="Spawner_orilla_oeste" type="Node3D" parent="." unique_id=781260056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -105, 17, 80)
 script = ExtResource("1_od1wd")
 spawner_id = &"valle/orilla_oeste"
@@ -66,7 +66,7 @@ count = 2
 level_min = 3
 level_max = 4
 
-[node name="Spawner_noche_cruce" type="Node3D" parent="." unique_id=2025749040]
+[node name="Spawner_noche_cruce" type="Node3D" parent="." unique_id=1245587187]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 16.41588, 40)
 script = ExtResource("2_m2hyl")
 spawner_id = &"valle/noche_cruce"
@@ -76,7 +76,7 @@ level_min = 3
 level_max = 5
 radius = 8.0
 
-[node name="Spawner_noche_fractura" type="Node3D" parent="." unique_id=923452330]
+[node name="Spawner_noche_fractura" type="Node3D" parent="." unique_id=1391926815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, 17.000284, -30)
 script = ExtResource("2_m2hyl")
 spawner_id = &"valle/noche_fractura"
@@ -86,7 +86,7 @@ level_min = 4
 level_max = 6
 radius = 8.0
 
-[node name="Spawner_noche_norte" type="Node3D" parent="." unique_id=1655720116]
+[node name="Spawner_noche_norte" type="Node3D" parent="." unique_id=1738250293]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 17.002287, -110)
 script = ExtResource("2_m2hyl")
 spawner_id = &"valle/noche_norte"
@@ -96,7 +96,7 @@ level_min = 7
 level_max = 9
 radius = 8.0
 
-[node name="Spawner_noche_este" type="Node3D" parent="." unique_id=1687307784]
+[node name="Spawner_noche_este" type="Node3D" parent="." unique_id=121990245]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 18.606174, -40)
 script = ExtResource("2_m2hyl")
 spawner_id = &"valle/noche_este"
@@ -106,7 +106,7 @@ level_min = 6
 level_max = 8
 radius = 8.0
 
-[node name="Spawner_noche_oeste" type="Node3D" parent="." unique_id=1755553132]
+[node name="Spawner_noche_oeste" type="Node3D" parent="." unique_id=423464892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110, 17, 100)
 script = ExtResource("2_m2hyl")
 spawner_id = &"valle/noche_oeste"
@@ -116,119 +116,119 @@ level_min = 4
 level_max = 6
 radius = 8.0
 
-[node name="recurso_madera_-70_100" type="Area3D" parent="." unique_id=454324252]
+[node name="recurso_madera_-70_100" type="Area3D" parent="." unique_id=1626297684]
 transform = Transform3D(-0.97383845, 0, 0.2272415, 0, 1, 0, -0.2272415, 0, -0.97383845, -70, 17, 100)
 script = ExtResource("3_dljcw")
 uid = &"valle/recurso_madera_-70_100"
 
-[node name="recurso_madera_-95_130" type="Area3D" parent="." unique_id=1879273471]
+[node name="recurso_madera_-95_130" type="Area3D" parent="." unique_id=1046663346]
 transform = Transform3D(-0.093012564, 0, 0.99566495, 0, 1, 0, -0.99566495, 0, -0.093012564, -95, 16.937414, 130)
 script = ExtResource("3_dljcw")
 uid = &"valle/recurso_madera_-95_130"
 
-[node name="recurso_madera_50_150" type="Area3D" parent="." unique_id=1359638278]
+[node name="recurso_madera_50_150" type="Area3D" parent="." unique_id=1801319707]
 transform = Transform3D(0.77097166, 0, -0.6368695, 0, 1, 0, 0.6368695, 0, 0.77097166, 50, 16.888548, 150)
 script = ExtResource("3_dljcw")
 uid = &"valle/recurso_madera_50_150"
 
-[node name="recurso_madera_58_-8" type="Area3D" parent="." unique_id=825074905]
+[node name="recurso_madera_58_-8" type="Area3D" parent="." unique_id=1720569648]
 transform = Transform3D(-0.58117515, 0, -0.8137785, 0, 1, 0, 0.8137785, 0, -0.58117515, 58, 17.000202, -8)
 script = ExtResource("3_dljcw")
 uid = &"valle/recurso_madera_58_-8"
 
-[node name="recurso_madera_-40_10" type="Area3D" parent="." unique_id=855462143]
+[node name="recurso_madera_-40_10" type="Area3D" parent="." unique_id=671887539]
 transform = Transform3D(-0.07522971, 0, 0.9971662, 0, 1, 0, -0.9971662, 0, -0.07522971, -40, 17, 10)
 script = ExtResource("3_dljcw")
 uid = &"valle/recurso_madera_-40_10"
 
-[node name="recurso_madera_-130_-60" type="Area3D" parent="." unique_id=876964225]
+[node name="recurso_madera_-130_-60" type="Area3D" parent="." unique_id=779169460]
 transform = Transform3D(-0.9977956, 0, 0.066362604, 0, 1, 0, -0.066362604, 0, -0.9977956, -130, 17.000202, -60)
 script = ExtResource("3_dljcw")
 uid = &"valle/recurso_madera_-130_-60"
 
-[node name="recurso_madera_60_-130" type="Area3D" parent="." unique_id=798508390]
+[node name="recurso_madera_60_-130" type="Area3D" parent="." unique_id=1510465702]
 transform = Transform3D(0.8890251, 0, 0.4578585, 0, 1, 0, -0.4578585, 0, 0.8890251, 60, 17.004211, -130)
 script = ExtResource("3_dljcw")
 uid = &"valle/recurso_madera_60_-130"
 
-[node name="recurso_madera_-170_20" type="Area3D" parent="." unique_id=1895035015]
+[node name="recurso_madera_-170_20" type="Area3D" parent="." unique_id=932327017]
 transform = Transform3D(-0.9404957, 0, -0.33980548, 0, 1, 0, 0.33980548, 0, -0.9404957, -170, 10.745696, 20)
 script = ExtResource("3_dljcw")
 uid = &"valle/recurso_madera_-170_20"
 
-[node name="recurso_hierba_-55_165" type="Area3D" parent="." unique_id=1583464313]
+[node name="recurso_hierba_-55_165" type="Area3D" parent="." unique_id=2132967260]
 transform = Transform3D(-0.9204316, 0, -0.3909036, 0, 1, 0, 0.3909036, 0, -0.9204316, -55, 10.458785, 165)
 script = ExtResource("3_dljcw")
 kind = "hierba"
 uid = &"valle/recurso_hierba_-55_165"
 
-[node name="recurso_hierba_30_150" type="Area3D" parent="." unique_id=1232162440]
+[node name="recurso_hierba_30_150" type="Area3D" parent="." unique_id=93383932]
 transform = Transform3D(-0.9468579, 0, -0.32165202, 0, 1, 0, 0.32165202, 0, -0.9468579, 30, 10.578646, 150)
 script = ExtResource("3_dljcw")
 kind = "hierba"
 uid = &"valle/recurso_hierba_30_150"
 
-[node name="recurso_hierba_44_176" type="Area3D" parent="." unique_id=279157001]
+[node name="recurso_hierba_44_176" type="Area3D" parent="." unique_id=2132896192]
 transform = Transform3D(0.5792626, 0, 0.81514096, 0, 1, 0, -0.81514096, 0, 0.5792626, 44, 16.627192, 176)
 script = ExtResource("3_dljcw")
 kind = "hierba"
 uid = &"valle/recurso_hierba_44_176"
 
-[node name="recurso_hierba_-30_40" type="Area3D" parent="." unique_id=772878449]
+[node name="recurso_hierba_-30_40" type="Area3D" parent="." unique_id=995078253]
 transform = Transform3D(0.8072092, 0, 0.59026545, 0, 1, 0, -0.59026545, 0, 0.8072092, -30, 17, 40)
 script = ExtResource("3_dljcw")
 kind = "hierba"
 uid = &"valle/recurso_hierba_-30_40"
 
-[node name="recurso_hierba_36_36" type="Area3D" parent="." unique_id=1035512772]
+[node name="recurso_hierba_36_36" type="Area3D" parent="." unique_id=933592315]
 transform = Transform3D(-0.8732441, 0, 0.487283, 0, 1, 0, -0.487283, 0, -0.8732441, 36, 15.276439, 36)
 script = ExtResource("3_dljcw")
 kind = "hierba"
 uid = &"valle/recurso_hierba_36_36"
 
-[node name="recurso_hierba_-84_-12" type="Area3D" parent="." unique_id=1693562025]
+[node name="recurso_hierba_-84_-12" type="Area3D" parent="." unique_id=2000567688]
 transform = Transform3D(0.90344846, 0, -0.42869672, 0, 1, 0, 0.42869672, 0, 0.90344846, -84, 13.758399, -12)
 script = ExtResource("3_dljcw")
 kind = "hierba"
 uid = &"valle/recurso_hierba_-84_-12"
 
-[node name="recurso_hierba_126_70" type="Area3D" parent="." unique_id=1264608141]
+[node name="recurso_hierba_126_70" type="Area3D" parent="." unique_id=892773894]
 transform = Transform3D(-0.35970742, 0, 0.9330652, 0, 1, 0, -0.9330652, 0, -0.35970742, 126, 18.903784, 70)
 script = ExtResource("3_dljcw")
 kind = "hierba"
 uid = &"valle/recurso_hierba_126_70"
 
-[node name="recurso_hierba_-160_90" type="Area3D" parent="." unique_id=438506102]
+[node name="recurso_hierba_-160_90" type="Area3D" parent="." unique_id=1923606170]
 transform = Transform3D(0.31856835, 0, -0.9478999, 0, 1, 0, 0.9478999, 0, 0.31856835, -160, 17.001488, 90)
 script = ExtResource("3_dljcw")
 kind = "hierba"
 uid = &"valle/recurso_hierba_-160_90"
 
-[node name="recurso_hierba_2_-55" type="Area3D" parent="." unique_id=1907586609]
+[node name="recurso_hierba_2_-55" type="Area3D" parent="." unique_id=831272829]
 transform = Transform3D(0.3177759, 0, -0.94816583, 0, 1, 0, 0.94816583, 0, 0.3177759, 2, 17.000708, -55)
 script = ExtResource("3_dljcw")
 kind = "hierba"
 uid = &"valle/recurso_hierba_2_-55"
 
-[node name="recurso_hierba_155_-130" type="Area3D" parent="." unique_id=1105435991]
+[node name="recurso_hierba_155_-130" type="Area3D" parent="." unique_id=335323167]
 transform = Transform3D(-0.95403063, 0, -0.29970905, 0, 1, 0, 0.29970905, 0, -0.95403063, 155, 19.073263, -130)
 script = ExtResource("3_dljcw")
 kind = "hierba"
 uid = &"valle/recurso_hierba_155_-130"
 
-[node name="recurso_mineral_-200_-100" type="Area3D" parent="." unique_id=981442136]
+[node name="recurso_mineral_-200_-100" type="Area3D" parent="." unique_id=1197236225]
 transform = Transform3D(-0.77693284, 0, -0.6295835, 0, 1, 0, 0.6295835, 0, -0.77693284, -200, 17.309385, -100)
 script = ExtResource("3_dljcw")
 kind = "mineral"
 uid = &"valle/recurso_mineral_-200_-100"
 
-[node name="recurso_mineral_205_-100" type="Area3D" parent="." unique_id=1985498607]
+[node name="recurso_mineral_205_-100" type="Area3D" parent="." unique_id=1792558921]
 transform = Transform3D(-0.10358648, 0, -0.99462044, 0, 1, 0, 0.99462044, 0, -0.10358648, 205, 17.342136, -100)
 script = ExtResource("3_dljcw")
 kind = "mineral"
 uid = &"valle/recurso_mineral_205_-100"
 
-[node name="recurso_mineral_-150_160" type="Area3D" parent="." unique_id=338358235]
+[node name="recurso_mineral_-150_160" type="Area3D" parent="." unique_id=2016639877]
 transform = Transform3D(0.99740076, 0, -0.07205371, 0, 1, 0, 0.07205371, 0, 0.99740076, -150, 17.00998, 160)
 script = ExtResource("3_dljcw")
 kind = "mineral"
