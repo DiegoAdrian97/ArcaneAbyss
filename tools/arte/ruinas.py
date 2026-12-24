@@ -324,6 +324,318 @@ def menhir():
     return p, dict(musgo=1.0)
 
 
+# ------------------------------------------------------------------ muros, arco, columnas
+def mordida(rng, base, amp, paso=1.0):
+    """Borde superior roto: hueco(x, z) por encima de una línea dentada."""
+    alt = [base + rng.uniform(-amp, amp) for _ in range(40)]
+    return lambda x, z: z > alt[int((x + 20) / paso) % 40]
+
+
+def ruina(p, x0, x1, z0, z1, esp, hueco, M=None, prof=.04, **kw):
+    """muro_bloques con vanos o borde roto: el alma se retira un bloque del borde para que no asome."""
+    p.muro_bloques(x0, x1, z0, z1, esp, hueco=hueco, M=M, prof=prof, nucleo=False, **kw)
+    cerca = lambda x, z: any(hueco(x + dx, z + dz) for dx, dz in ((0, 0), (-.55, 0), (.55, 0), (0, .55), (0, -.3)))
+    p.nucleo(x0 + .05, x1 - .05, z0, z1, esp - 2 * (prof + .06), cerca, M=M, paso=.3)
+
+
+def muro_roto(p, nombre_alto, amp, hueco=None, x0=-2.0, x1=2.0):
+    corte = mordida(p.rng, nombre_alto, amp, .8)
+    h = (lambda x, z: corte(x, z) or hueco(x, z)) if hueco else corte
+    ruina(p, x0, x1, 0, nombre_alto + amp, .6, h, hilada=.44, largo=(.55, 1.1), prof=.05, rajas=.12, astillas=.6)
+
+
+@pieza
+def muro_a():
+    p = Pieza("muro_a", 41)
+    muro_roto(p, 2.9, .45)
+    p.caja((0, 0, .2), (4.0, .76, .4), bisel=.06, astillas=.8)
+    K.cascotes(p, .6, .7, 1.2, .3, 9)
+    p.col_caja((0, 0, 1.35), (4, .6, 2.7))
+    return p, dict(musgo=1.2)
+
+
+@pieza
+def muro_b():
+    p = Pieza("muro_b", 43)
+    vano = lambda x, z: abs(x - .5) < .55 and .9 < z < .9 + kit.arco_apuntado(x - .5, .55, 1.2)
+    corte = lambda x, z: z > 1.0 + 2.2 * max(0.0, min(1.0, (1.4 - x) / 2.6)) + .2 * math.sin(x * 7)
+    ruina(p, -2, 2, 0, 3.3, .6, lambda x, z: vano(x, z) or corte(x, z), hilada=.44, largo=(.5, 1.0),
+          prof=.05, rajas=.15, astillas=.6)
+    p.caja((.5, 0, .84), (1.35, .78, .14), bisel=.03, mat="losa")
+    p.col_caja((-1.15, 0, 1.45), (1.7, .6, 2.9))
+    p.col_caja((.85, 0, .5), (2.3, .6, 1.0))
+    K.cascotes(p, 1.3, .7, .9, .45, 14, alto=.2)
+    return p, dict(musgo=1.2)
+
+
+@pieza
+def arco():
+    p = Pieza("arco", 45)
+    semi, z_arr, flecha = 1.5, 3.0, 1.9
+    for s in (-1, 1):
+        cx = s * 1.95
+        p.muro_bloques(cx - .45, cx + .45, 0, z_arr, .8, hilada=.5, largo=(.9, 1.0), prof=.02, astillas=.6)
+        p.caja((cx, 0, .2), (1.15, 1.05, .4), bisel=.07, astillas=.8)
+        p.caja((cx, 0, z_arr - .08), (1.08, 1.0, .22), bisel=.05)
+        p.col_caja((cx, 0, z_arr / 2), (.9, .8, z_arr))
+    p.dovelas(0, z_arr, semi, flecha, .55, .75, n=13, salto=(11,))
+    corte = mordida(p.rng, 5.3, .5, .7)
+    fuera = lambda x, z: (abs(x) < semi + .55 and z - z_arr < kit.arco_apuntado(x, semi + .55, flecha + .63)) \
+        or corte(x, z) or x > 1.4 + (5.6 - z) * .5
+    ruina(p, -2.4, 2.4, z_arr, 5.8, .6, fuera, hilada=.45, largo=(.5, 1.0))
+    p.col_caja((-1.9, 0, 4.0), (1.0, .7, 2.0))
+    K.cascotes(p, 2.2, .7, .8, .5, 10)
+    return p, dict(musgo=1.1)
+
+
+def basa(p, x=0.0, y=0.0):
+    p.caja((x, y, .17), (1.35, 1.35, .34), bisel=.06, astillas=.8, desorden=.01)
+    p.torno([(.66, .34), (.7, .46), (.58, .54), (.52, .64)], seg=16, M=T(x, y, 0))
+
+
+def tambor(p, z0, z1, r, M=None):
+    p.torno([(r - .04, z0 + .012), (r, z0 + .05), (r * .985, z1 - .05), (r - .05, z1 - .012)], seg=20,
+            estrias=10, prof=.04, M=M, jit=.006)
+
+
+@pieza
+def columna_a():
+    p = Pieza("columna_a", 47)
+    basa(p)
+    z = .64
+    for i in range(4):
+        tambor(p, z, z + .86, .5 - .015 * i, T(p.rng.uniform(-.02, .02), p.rng.uniform(-.02, .02), 0)
+               @ R(p.rng.random()))
+        z += .86
+    p.torno([(.45, z), (.5, z + .08), (.68, z + .3)], seg=8, M=R(PI / 8))
+    p.caja((0, 0, z + .45), (1.4, 1.4, .3), bisel=.06, astillas=.9)
+    p.col_caja((0, 0, 2.4), (.95, .95, 4.8))
+    return p, {}
+
+
+@pieza
+def columna_b():
+    p = Pieza("columna_b", 49)
+    basa(p)
+    tambor(p, .64, 1.5, .5)
+    tambor(p, 1.5, 2.2, .485, R(.6))
+    for i in range(7):  # quiebre dentado
+        a = i * .9
+        x, y = .26 * math.cos(a), .26 * math.sin(a)
+        p.torno([(.2, 2.16), (.16, 2.3), (.02, 2.35 + p.rng.random() * .5 * (i < 4))], seg=5, M=T(x, y, 0))
+    K.cascotes(p, .5, .6, .8, .6, 9)
+    p.col_caja((0, 0, 1.2), (.95, .95, 2.4))
+    return p, dict(musgo=1.2)
+
+
+@pieza
+def columna_caida():
+    p = Pieza("columna_caida", 51)
+    x = -2.6
+    for i, (largo, giro, dy) in enumerate(((1.2, .03, 0), (1.0, -.1, .08), (.9, .22, -.1), (.8, -.35, .35))):
+        M = T(x, dy, .43 - .05 * (i == 3)) @ R(giro) @ R(PI / 2, "Y")
+        tambor(p, 0, largo, .48, M)
+        p.col_caja((x + largo / 2, dy, .42), (largo, .9, .84))
+        x += largo + .12 + .12 * i
+    basa(p, -3.55, .05)
+    p.col_caja((-3.55, .05, .3), (1.3, 1.3, .6))
+    p.caja((x + .2, .5, .2), (1.3, 1.3, .3), bisel=.06, astillas=.9, M=R(.05, "Y"))
+    K.cascotes(p, .5, .3, 2.6, .9, 16)
+    return p, dict(musgo=1.3)
+
+
+# ------------------------------------------------------------------ torre
+@pieza
+def torre():
+    """6×6 m, ~14 m. Puerta al frente; 7 tramos de escalera adentro hasta el mirador (z = 11.2)."""
+    p = Pieza("torre", 53)
+    sube, piso = 1.6, 11.2
+    for k in range(4):
+        M = R(-k * PI / 2) @ T(0, 2.7, 0)
+        ancho = 3.0 if k % 2 == 0 else 2.4
+        corte = mordida(p.rng, (13.2, 12.5, 13.6, 12.4)[k], .7, .75)
+
+        def hueco(x, z, corte=corte):
+            vent = any(abs(x - vx) < .3 and vz < z < vz + 1.1 for vx, vz in ((.6, 3.4), (-.7, 7.3)))
+            almena = z > piso + 1.0 and abs(abs(x) - 1.0) < .35 and z < piso + 2.2
+            return vent or almena or corte(x, z)
+        # el vano de la puerta se arma por tramos para que quede limpio
+        tramos = ((-3, -2.4, 0), (-2.4, -1.1, 2.45), (-1.1, 3, 0)) if k == 0 else ((-ancho, ancho, 0),)
+        for x0, x1, z0 in tramos:
+            ruina(p, x0, x1, z0, 14.2, .6, hueco, hilada=.58, largo=(.7, 1.4), M=M, rajas=.06)
+        # colisión del muro (maciza salvo el vano de la puerta)
+        if k == 0:
+            p.col_caja((.95, 0, 6.1), (4.1, .6, 12.2), M=M)
+            p.col_caja((-2.7, 0, 6.1), (.6, .6, 12.2), M=M)
+            p.col_caja((-1.75, 0, 7.35), (1.3, .6, 9.7), M=M)
+            p.caja((-1.75, 0, 2.55), (1.7, .75, .3), bisel=.04, M=M)
+        else:
+            p.col_caja((0, 0, 6.1), (ancho * 2, .6, 12.2), M=M)
+    for sx in (-1, 1):  # contrafuertes
+        for sy in (-1, 1):
+            for z0, z1, a in ((0, 3.5, 1.1), (3.5, 7.0, .85)):
+                p.caja((sx * 2.95, sy * 2.95, (z0 + z1) / 2), (a, a, z1 - z0), bisel=.12, astillas=.6)
+    for s in range(7):
+        M = R(-s * PI / 2)
+        z0, n = sube * s, 8
+        for i in range(n):
+            x = -1.2 + 2.4 * (i + .5) / n
+            z = z0 + sube * (i + 1) / n
+            p.bloque((x, 1.8, z - .14), (2.4 / n + .02, 1.16, .28), bisel=.025, mat="losa", M=M)
+        p.bloque((1.8, 1.8, z0 + sube - .14), (1.19, 1.19, .28), bisel=.03, mat="losa", M=M)
+        p.col_caja((1.8, 1.8, z0 + sube - .12), (1.2, 1.2, .24), M=M)
+        # rampa de colisión bajo los peldaños
+        p.col_convexa([M @ Vector((x, y, z)) for y in (1.2, 2.4) for x, z in
+                       ((-1.2, z0), (1.2, z0 + sube), (-1.2, z0 - .25), (1.2, z0 + sube - .25))])
+    for x0, x1, y0, y1 in ((-2.4, 1.2, -1.2, 2.4), (-2.4, -1.2, -2.4, -1.2)):  # mirador
+        for i in range(round((x1 - x0) / .4)):
+            p.caja((x0 + .4 * (i + .5), (y0 + y1) / 2, piso - .06), (.385, y1 - y0, .11), bisel=.012,
+                   mat="madera_tabla", uv_dir=(0, 1, 0))
+        p.col_caja(((x0 + x1) / 2, (y0 + y1) / 2, piso - .1), (x1 - x0, y1 - y0, .2))
+    for y in (-1.0, .4, 1.8):
+        C.tabla(p, (-2.6, y, piso - .24), (1.2, y, piso - .24), .18, .22)
+    K.cascotes(p, 3.6, 1.5, 1.0, 2.0, 18, r=(.12, .4))
+    K.cascotes(p, -.3, -.3, .7, .7, 8)
+    p.marca("spot_mirador", (-.5, 0, piso))
+    p.marca("luz_entrada", (-.5, .5, 2.2))
+    return p, dict(musgo=.9)
+
+
+# ------------------------------------------------------------------ escalinata, altar, piso, tumbas
+@pieza
+def escalinata():
+    """6 m de ancho, sube 1.6 m hacia -Y (atrás)."""
+    p = Pieza("escalinata", 55)
+    n, h, huella = 8, .2, .4
+    C.escalones(p, 0, -1.6, n, 5.0, huella, h)
+    for s in (-1, 1):
+        for i in range(4):
+            y, z = -1.6 + .8 * i + .4, 2.0 - .4 * i
+            p.bloque((s * 2.85, y, z / 2), (.66, .78, z), bisel=.06, astillas=.7)
+            p.bloque((s * 2.85, y, z + .07), (.8, .84, .14), bisel=.04)
+        p.col_convexa([(s * 2.85 + dx, y, z) for dx in (-.4, .4) for y, z in
+                       ((-1.6, 0), (1.6, 0), (-1.6, 2.1), (1.6, .9))])
+    return p, {}
+
+
+@pieza
+def altar_antiguo():
+    p = Pieza("altar_antiguo", 57)
+    losas_radiales(p, .01, 1.0, 0, .18, 6)
+    losas_radiales(p, 1.0, 1.7, 0, .12, 14, faltan=.1)
+    for s in (-1, 1):
+        p.bloque((s * .75, 0, .55), (.45, .85, .78), bisel=.06, astillas=.6)
+    p.bloque((0, 0, 1.05), (2.3, 1.15, .26), bisel=.07, astillas=.7, mat="piedra_tallada")
+    p.grabar(1.9, .24, K.runas(8, -.85, .85, .15, p.rng), K.cara(0, .6, 1.05), grosor=.05, ancho_t=.022,
+             mat_fondo="cristal_arcano")
+    p.torno([(.1, 1.18), (.22, 1.22), (.34, 1.38), (.29, 1.38), (.18, 1.28), (.01, 1.27)], seg=14, mat="bronce",
+            tapas=False)
+    for x, y in ((-.8, .2), (-.65, -.3), (.82, -.15)):
+        K.vela(p, x, y, 1.18, p.rng.uniform(.1, .22), .035)
+    p.col_caja((0, 0, .6), (2.3, 1.15, 1.2))
+    p.col_convexa([(1.7 * math.cos(i * PI / 6), 1.7 * math.sin(i * PI / 6), z) for i in range(12) for z in (0, .12)])
+    p.marca("luz_altar", (0, 0, 1.7))
+    return p, dict(musgo=.8)
+
+
+@pieza
+def piso_circular():
+    p = Pieza("piso_circular", 59)
+    losas_radiales(p, .01, 1.0, -.1, .08, 7)
+    corona_runas(p, 1.0, 1.55, .08, 10)
+    losas_radiales(p, 1.0, 1.55, -.1, .03, 10)
+    losas_radiales(p, 1.55, 2.6, -.1, .08, 18, faltan=.04)
+    losas_radiales(p, 2.6, 3.7, -.1, .075, 24, giro=.13, faltan=.08)
+    losas_radiales(p, 3.7, 4.0, -.1, .14, 30, mat="piedra_tallada", faltan=.15)
+    losas_radiales(p, 4.0, 4.9, -.1, .05, 26, giro=.07, faltan=.35)
+    p.col_convexa([(4.9 * math.cos(i * PI / 8), 4.9 * math.sin(i * PI / 8), z) for i in range(16) for z in (-.1, .07)])
+    return p, dict(musgo=1.3)
+
+
+@pieza
+def tumba_a():
+    p = Pieza("tumba_a", 61)
+    M = T(0, -.8, 0) @ R(-.09, "X") @ R(.06, "Y")
+    cont = [(-.42, -.6), (.42, -.6), (.42, .35), (.24, .6), (0, .72), (-.24, .6), (-.42, .35)]
+    runa = [[(0, -.05), (0, .5)], [(-.18, .34), (.18, .34)]] + K.runas(4, -.3, .3, .14, p.rng)
+    runa[2:] = [[(x, y - .22) for x, y in l] for l in runa[2:]]
+    p.grabar(1, 1, runa, M @ T(0, .09, .6) @ R(PI) @ R(PI / 2, "X"), grosor=.18, ancho_t=.028,
+             contorno=cont, mat="piedra_tallada")
+    p.caja((0, -.82, .07), (1.1, .42, .16), bisel=.05, astillas=.9)
+    for i in range(4):
+        p.bloque((p.rng.uniform(-.05, .05), -.3 + i * .42, .05), (.8 - .03 * i, .4, .12), bisel=.035,
+                 desorden=.04, astillas=.8, mat="losa")
+    for s in (-1, 1):
+        for i in range(6):
+            p.roca((s * .5, -.5 + i * .34, .05), p.rng.uniform(.08, .15), escala=(1, 1.3, .7))
+    p.col_caja((0, -.8, .65), (.9, .25, 1.3))
+    return p, dict(musgo=1.4)
+
+
+@pieza
+def tumba_b():
+    p = Pieza("tumba_b", 63)
+    p.caja((0, 0, .1), (1.45, 2.5, .2), bisel=.05, astillas=.8)
+    for s in (-1, 1):
+        p.bloque((s * .48, 0, .52), (.18, 2.1, .66), bisel=.035, astillas=.5)
+        p.bloque((0, s * .99, .52), (.8, .16, .66), bisel=.03, astillas=.5)
+        for y in (-.55, .55):
+            p.caja((s * .6, y, .52), (.07, .22, .62), bisel=.02)
+    p.caja((0, 0, .26), (.8, 1.8, .1), bisel=0, mat=kit.MORTERO, ao=.3)
+    M = T(.2, .08, .93) @ R(.13) @ R(.05, "Y")
+    p.prisma([(-.66, -.09), (.66, -.09), (.66, .03), (.4, .12), (-.4, .12), (-.66, .03)], -1.18, 1.18, bisel=.035, M=M)
+    p.grabar(.5, 1.5, [[(0, -.65), (0, .65)], [(-.18, .3), (.18, .3)]], M @ T(0, 0, .15), grosor=.04,
+             ancho_t=.035)
+    p.col_caja((0, 0, .55), (1.3, 2.35, 1.1))
+    K.cascotes(p, -.9, .8, .4, .7, 6)
+    return p, dict(musgo=1.0)
+
+
+# ------------------------------------------------------------------ marco de la fractura
+@pieza
+def fractura_marco():
+    """Aro de piedra desgarrado, ~6.5 m; se atraviesa por el medio."""
+    p = Pieza("fractura_marco", 65)
+    hz, n = 2.7, 18
+    for i in range(n):
+        a = -PI / 2 + i * math.tau / n
+        b = a + math.tau / n - .03
+        if i in (6, 13):
+            continue
+        r0 = 2.35 + p.rng.uniform(-.2, .15)
+        r1 = 3.15 + p.rng.uniform(-.2, .3)
+        d = p.rng.uniform(-.25, .25) * (i > 1 and i < n - 1)
+        poli = [(r * math.cos(t), hz + r * math.sin(t)) for r, t in
+                ((r0, a), (r0 - .12, (a + b) / 2), (r0, b), (r1, b), (r1 + .12, (a * 2 + b) / 3), (r1, a))]
+        p.prisma(poli, d - .34, d + .34, bisel=.07, jit=.05)
+        m = (a + b) / 2
+        # filo encendido del desgarro
+        p.tubo([((r0 - .1) * math.cos(t), d + p.rng.uniform(-.1, .1), hz + (r0 - .1) * math.sin(t))
+                for t in (a + .02, m, b - .02)], [.02, .05, .015], seg=4, mat="cristal_arcano")
+        if i % 3 == 1:
+            p.torno([(.16, 0), (.09, .3), (.005, .8)], seg=4, mat="cristal_arcano" if i % 2 else "obsidiana",
+                    M=T((r0 - .05) * math.cos(m), d, hz + (r0 - .05) * math.sin(m)) @ R(-PI / 2 - m, "Y"))
+        z = hz + (r0 + .4) * math.sin(m)
+        if z > 0:
+            p.col_caja(((r0 + .4) * math.cos(m), d, z), (.9, .65, .9))
+    for i in (6, 13, 4, 9):  # esquirlas arrancadas que flotan
+        a = -PI / 2 + (i + .5) * math.tau / n
+        for j in range(3):
+            r = 3.0 + j * .55 + p.rng.random() * .3
+            p.roca((r * math.cos(a + j * .1), p.rng.uniform(-.5, .5), hz + r * math.sin(a + j * .1)),
+                   .3 - j * .07, escala=(1, .7, 1.2), ruido=.45)
+    pts = [(p.rng.uniform(-.28, .28) * math.sin(PI * i / 8), p.rng.uniform(-.06, .06), hz - 1.9 + i * .47)
+           for i in range(9)]
+    p.tubo(pts, [.01, .05, .09, .16, .12, .17, .08, .05, .008], seg=5, mat="emisivo_arcano")
+    for i in (2, 4, 5):
+        x, y, z = pts[i]
+        p.tubo([(x, y, z), (x + (-1) ** i * .5, y, z + .25), (x + (-1) ** i * .95, y, z + .2)],
+               [.035, .02, .004], seg=4, mat="emisivo_arcano")
+    K.cascotes(p, 0, 0, 3.4, 1.1, 18, r=(.1, .3))
+    p.marca("luz_fractura", (0, 0, hz))
+    return p, dict(musgo=.4)
+
+
 def ver(png, nombre, vista=(.55, 1.0, .35)):
     kit.reset()
     o = C.traer("ruinas", nombre)
