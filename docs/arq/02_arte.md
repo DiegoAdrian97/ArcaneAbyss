@@ -8,11 +8,12 @@ Rarezas: común `b9b4a8` · mágico `5a8dff` · raro `f2d04e` · legendario `ff8
 
 ## Convenciones
 Metros. En Godot: Y arriba, frente = −Z, pivote en el centro de la BASE (muros: centro de la base del tramo). Aplicar transformaciones. GLB con materiales vacíos cuyo NOMBRE es el del material compartido (el juego los reemplaza). UV de entorno por proyección de caja: **1 unidad UV = 2 m** (roca: 4 m). Colores de vértice (COLOR_0): R = oclusión horneada (1 = libre), G = máscara de musgo/nieve/ceniza, B = desgaste de canto, A = peso de viento (0 en lo rígido). Colisión: malla extra con sufijo `-colonly` (cajas/convexas simples) o `-convcolonly`.
+Muros, pisos y torres cercanos se MODELAN bloque a bloque (cada bloque con bisel y leve desorden) usando `piedra_tallada`; los sets con patrón (`piedra_sillar`, `piedra_rustica`…) son para superficies grandes o lejanas. Igual con madera: tablas y vigas modeladas con `madera_viga`.
 Generadores en `tools/arte/` (Python: `/home/claude/tools/bl/bin/python`, bpy 5.3.1, numpy; C con gcc para lazos por píxel). Reproducibles con un comando. Helpers comunes en `tools/arte/lib/`.
 
 ## Texturas PBR → `assets/textures/pbr/<set>_{albedo,normal,orm}.png`
 Tileables perfectas. Normal OpenGL (Y+). ORM: R AO, G rugosidad, B metal (en sets de terreno B = ALTURA). 2048 px (★) o 1024.
-Construcción: `piedra_sillar★ piedra_rustica★ losa★ adoquin★ roca★ madera_tabla★ madera_viga corteza corteza_muerta teja paja revoque hierro bronce oro cuero tela hueso cera obsidiana marmol_aguja★ hielo cristal ladrillo_oscuro★`
+Construcción: `piedra_tallada★`(superficie de un bloque, SIN juntas: va sobre bloques modelados) `piedra_sillar★ piedra_rustica★ losa★ adoquin★ roca★ madera_tabla★ madera_viga corteza corteza_muerta teja paja revoque hierro bronce oro cuero tela hueso cera obsidiana marmol_aguja★ hielo cristal ladrillo_oscuro★`
 Terreno (16 capas, índice fijo, 1024 c/u, además empaquetadas en tira vertical `terreno_{albedo,normal,orm}.png`): 0 suelo_bosque 1 pasto_tierra 2 sendero 3 barro 4 ceniza 5 roca 6 grava 7 adoquin 8 nieve 9 hielo_suelo 10 roca_helada 11 musgo 12 roca_volcanica 13 suelo_fungico 14 arena_cristal 15 losa_rota
 VFX → `assets/textures/vfx/`: `humo llama(atlas 8x8 animado) chispa brillo anillo estela esquirla copo rayo grieta alma polvo runa_{fuego,hielo,electricidad,oscuridad,arcano,gravedad} ruido_rgba(512, 4 ruidos tileables) quemadura escarcha salpicadura telarana`
 
