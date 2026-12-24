@@ -225,8 +225,20 @@ func case_staff() -> void:
 	player.combatant.mana = 0.0
 	await press(PlayerCommand.ATTACK)
 	await step(1.0)
-	ok(player.combatant.mana == 0.0, "la chispa débil es gratis")
+	ok(absf(player.combatant.mana - player.combatant.max_mana() * 0.05) < 0.1, "la chispa débil es gratis y al pegar devuelve 5 %%: %.1f" % player.combatant.mana)
 	ok(hits.size() == 1 and hits[0] < 15.0, "chispa débil al 40 %%: %s" % [hits])
+	hits.clear()
+	player.combatant.mana = player.combatant.max_mana()
+	mana = player.combatant.mana
+	cmd.buttons = PlayerCommand.ATTACK
+	await step(1.3)
+	ok(hits.is_empty(), "mantener carga, no dispara")
+	cmd.buttons = 0
+	await step(0.1)
+	ok(absf(mana - player.combatant.mana - 12.0 * Formulas.charge_cost(2.5)) < 0.6, "cargado al máximo cuesta más: %.2f" % (mana - player.combatant.mana))
+	await step(0.8)
+	ok(hits.size() >= 1 and hits[0] >= 25.0 * 2.4, "y pega más: %s" % [hits])
+	ok(absf(mana - player.combatant.mana - 6.0 * Formulas.charge_cost(2.5)) < 0.6, "al acertar vuelve la mitad: %.2f" % (mana - player.combatant.mana))
 
 func case_respawn() -> void:
 	GameSession.world.expedition[&"active"] = true

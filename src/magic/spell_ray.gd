@@ -12,6 +12,8 @@ var spec: SpellSpec
 var origin: Vector3
 var dir: Vector3
 var extra_jumps := 0
+## Maná por pulso mientras se sostiene.
+var upkeep := 0.0
 var left := 0.0
 var _acc := 0.0
 var _beam: Node3D
@@ -63,6 +65,9 @@ func step(delta: float) -> void:
 	_acc += delta
 	if _acc >= spec.tick - 0.0001:
 		_acc -= spec.tick
+		if upkeep > 0.0 and not caster.spend_mana(upkeep):
+			_end()
+			return
 		_tick()
 	else:
 		_draw(_trace()[1])

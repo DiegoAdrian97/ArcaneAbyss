@@ -10,7 +10,9 @@ const DEFAULTS := {
 	&"controls": {&"sensitivity": 0.25, &"invert_y": false, &"shift_mode": "esquivar", &"hold_sprint": true,
 		&"hold_block": true, &"hold_cast": true},
 	&"accessibility": {&"subtitles": true, &"text_size": 1.0, &"shake": 1.0, &"flashes": 1.0},
-	&"gameplay": {&"death_penalty": true, &"difficulty": "normal", &"tutorials": true, &"damage_numbers": true},
+	&"gameplay": {&"death_penalty": true, &"difficulty": "normal", &"tutorials": true, &"damage_numbers": true,
+		&"quest_markers": true, &"tracker": true, &"radar": true, &"radar_size": 1.0, &"radar_range": 70, &"radar_rotates": true,
+		&"radar_enemies": true, &"radar_opacity": 0.9},
 }
 ## Acción -> evento por defecto: "k:<tecla física>" o "m:<botón>".
 const ACTIONS := {
@@ -20,11 +22,11 @@ const ACTIONS := {
 	&"rapido_1": "k:1", &"rapido_2": "k:2", &"rapido_3": "k:3", &"rapido_4": "k:4",
 	&"consumible_1": "k:Z", &"consumible_2": "k:X", &"consumible_3": "k:C",
 	&"interactuar": "k:F", &"luz": "k:V", &"inventario": "k:I", &"grimorio": "k:G", &"talentos": "k:T",
-	&"mapa": "k:M", &"misiones": "k:J", &"personaje": "k:P", &"construir": "k:B", &"pausa": "k:Escape",
+	&"mapa": "k:M", &"misiones": "k:L", &"personaje": "k:P", &"construir": "k:B", &"pausa": "k:Escape",
 }
 
 ## Versión del cfg: sube cuando hay que corregir algo guardado.
-const CFG_VERSION := 2
+const CFG_VERSION := 3
 
 var path := "user://settings.cfg"
 var _values: Dictionary = {}
@@ -54,12 +56,16 @@ func load_settings() -> void:
 			for action: StringName in [&"consumible_1", &"consumible_2", &"consumible_3"]:
 				if conflict(action, _binds[action]) != &"":
 					_binds[action] = ""
+		# v3: el diario pasó de J a L. Solo si seguía en J y la L no está tomada por otra cosa.
+		if int(cfg.get_value("meta", "version", 1)) < 3 and _binds[&"misiones"] == "k:J" and conflict(&"misiones", "k:L") == &"":
+			_binds[&"misiones"] = "k:L"
 	for action: StringName in ACTIONS:
 		_apply_bind(action)
 	_apply_window()
 
 func save_settings() -> Error:
 	var cfg := ConfigFile.new()
+	cfg.set_value("meta", "version", CFG_VERSION)
 	for section: StringName in _values:
 		for key: StringName in _values[section]:
 			cfg.set_value(section, key, _values[section][key])

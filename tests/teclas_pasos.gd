@@ -309,7 +309,6 @@ func quests() -> void:
 	check(QuestService.state(&"s2_herramientas") == &"activa", "s2_herramientas tomada")
 	await talk(&"ysra", ["¿Precisás algo?", "Junto lo del invierno.", "Hecho."], "!")
 	check(QuestService.state(&"s4_materiales") == &"activa", "s4_materiales tomada")
-	var hud: Node = UiManager.get("_hud")
 	await frames(70)
 	for id: StringName in [&"campamento_nara", &"mina_vieja", &"nara", &"bram", &"tablon", &"cofre_ysra"]:
 		check(not QuestPlaces.find(id).is_empty(), "brújula encuentra " + id)

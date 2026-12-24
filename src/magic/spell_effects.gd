@@ -36,6 +36,9 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 	var r := target.receive(h)
 	if r.dodged or r.parried:
 		return r
+	if src and spec.basic and r.final > 0.0:
+		spec.basic = false
+		src.restore_mana(Formulas.basic_mana_back(spec.spent, src.max_mana()))
 	if spec.element == &"gravedad" and not r.killed:
 		MagicUtil.pull_to(target, pull, 0.8)
 	if shatter and not tags.has(&"dot"):

@@ -43,5 +43,17 @@ func _run() -> void:
 		far = maxf(far, shot.global_position.distance_to(from))
 		await frames(1)
 	check(far > 18.0 and far < 26.0, "el fuego se apaga a unos 24 m", "%.1f m" % far)
+	# La misma tecla mantenida: gasta más.
+	await frames(240)
+	player.combatant.mana = player.combatant.max_mana()
+	mana = player.combatant.mana
+	cmd.buttons |= PlayerCommand.SKILL_Q
+	await frames(80)
+	check(player.combat.charge_shown() > 0.99 and player.combatant.mana >= mana, "mantener la Q carga", "%.2f" % player.combat.charge_shown())
+	cmd.buttons &= ~PlayerCommand.SKILL_Q
+	await frames(4)
+	check(mana - player.combatant.mana > 1.0 and player.combat.charge_shown() == 0.0, "al soltar sale", "%.1f de maná" % (mana - player.combatant.mana))
+	var spec := SpellFactory.build(&"fuego", &"proyectil", &"ninguno", player.combatant)
+	check(absf(mana - player.combatant.mana - spec.cost * Formulas.charge_cost(1.5)) < 0.6, "y gasta más que un toque (%.1f)" % spec.cost, "%.1f" % (mana - player.combatant.mana))
 	print("MANOS %s: %d bien, %d fallas" % ["OK" if fails.is_empty() else "MAL", passes, fails.size()])
 	get_tree().quit(1 if fails else 0)

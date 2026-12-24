@@ -204,9 +204,9 @@ func test_double_cast_overcharge_and_milestone_wall() -> void:
 	_sim(2.0)
 	foe.statuses.clear()
 	eq(c.begin_hold(s), &"", "prepara")
-	c.update_hold(EYE, AHEAD, 1.0)
+	c.update_hold(EYE, AHEAD, 1.2)
 	ok(c.release(EYE, AHEAD), "suelta")
-	eq(_dealt(), s.damage * 1.6, "sobrecarga x1.6")
+	eq(_dealt(), s.damage * 2.0, "con el hito, la carga llega a x2")
 	var wall := SpellArea.cast(c.combatant, _spec("fuego.area.persistencia", c), Vector3(0, 0, -6), AHEAD)
 	eq(wall.mode, &"wall", "muro ígneo")
 	ok(absf(wall.global_basis.x.dot(AHEAD)) < 0.01, "perpendicular a la mira")
@@ -428,3 +428,47 @@ func test_spell_lab() -> void:
 	SpellEffects.hit(c.combatant, _spec("fuego.rayo.ninguno", c), target, 100.0)
 	_sim(SpellLab.RESPAWN + 0.2)
 	ok(target.is_alive(), "reaparece")
+
+func test_holding_charges_damage_and_mana() -> void:
+	var c := _scene()
+	_dummy(Vector3(0, 0, -6))
+	var s := _spec("hielo.rayo.ninguno", c)
+	s.cost = 20.0
+	var me := c.combatant
+	me.mana = me.max_mana()
+	c.begin_hold(s)
+	c.update_hold(EYE, AHEAD, 0.1)
+	eq(c.overcharge_mult(), 1.0, "un toque no carga")
+	c.update_hold(EYE, AHEAD, 0.9)
+	var before := me.mana
+	ok(c.release(EYE, AHEAD), "suelta")
+	eq(_dealt(), s.damage * 1.5, "cargado al máximo pega x1.5")
+	ok(absf(before - me.mana - 20.0 * Formulas.charge_cost(1.5)) < 0.01, "y cuesta más: %.1f" % (before - me.mana))
+	# Sin maná de sobra carga solo hasta lo que puede pagar.
+	_sim(3.0)
+	_hits.clear()
+	me.statuses.clear()
+	me.mana = 20.0
+	c.begin_hold(s)
+	c.update_hold(EYE, AHEAD, 2.0)
+	eq(c.overcharge_mult(), 1.0, "no promete daño que no puede pagar")
+	ok(c.release(EYE, AHEAD), "sale igual, sin carga")
+	ok(me.mana >= 0.0 and me.mana < 0.01, "gasta justo lo que tenía")
+
+func test_basic_attack_gives_mana_back() -> void:
+	var c := _scene()
+	_dummy(Vector3(0, 0, -6))
+	var me := c.combatant
+	var s := _spec("arcano.proyectil.ninguno", c)
+	s.basic = true
+	s.cost = 10.0
+	me.mana = 50.0
+	ok(c.cast(s, EYE, AHEAD, 2.0), "básico cargado")
+	eq(me.mana, 50.0 - 10.0 * Formulas.charge_cost(2.0), "cargado gasta más")
+	var left := me.mana
+	_sim(0.5)
+	ok(absf(me.mana - left - 10.0 * Formulas.charge_cost(2.0) * 0.5) < 0.01, "al acertar vuelve la mitad de lo gastado")
+	me.mana = 0.0
+	ok(c.cast_weak_spark(EYE, AHEAD), "chispa gratis")
+	_sim(0.5)
+	eq(me.mana, me.max_mana() * 0.05, "si no gastó, vuelve el 5 % del total")

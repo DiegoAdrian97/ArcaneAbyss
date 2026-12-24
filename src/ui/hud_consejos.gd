@@ -1,0 +1,160 @@
+class_name HudConsejos
+extends RefCounted
+## Enseña cada tecla cuando hace falta: de a una, una sola vez por personaje. Usa el panel _hint del HUD.
+
+const SECONDS := 10.0
+## Lo que la pista de un paso ya enseñó no se repite como consejo.
+const TAUGHT := {"{inventario}": &"inventario", "{esquivar}": &"esquivar", "{secundario}": &"combate"}
+
+var _hud: Control
+var _queue: Array[StringName] = []
+var _text := ""
+var _quest: StringName
+var _step: StringName
+var _left := 0.0
+
+func _init(hud: Control) -> void:
+	_hud = hud
+	var b := EventBus
+	b.quest_completed.connect(offer.bind(&"misiones").unbind(1))
+	b.quest_started.connect(_on_quest)
+	b.item_looted.connect(offer.bind(&"inventario").unbind(1))
+	b.equipment_changed.connect(_on_equipment)
+	b.combat_state_changed.connect(_on_combat)
+	b.actor_damaged.connect(_on_damaged)
+	b.level_up.connect(offer.bind(&"progreso").unbind(1))
+	b.rune_unlocked.connect(offer.bind(&"grimorio").unbind(1))
+	b.loadout_changed.connect(_on_loadout)
+	b.poi_discovered.connect(_on_poi)
+
+func _on_quest(id: StringName) -> void:
+	if id != &"m1_despertar":
+		offer(&"misiones")
+
+func _on_equipment(slot: StringName) -> void:
+	if slot == &"arma_principal" and GameSession.character.equipment.has(slot):
+		offer(&"combate")
+
+func _on_combat(on: bool) -> void:
+	if on:
+		offer(&"combate")
+
+func _on_damaged(target: Combatant, _hit: HitInfo, r: HitResult) -> void:
+	if target.faction != Combatant.Faction.PLAYER or r.final <= 0.0:
+		return
+	offer(&"esquivar")
+	if target.health < target.max_health() * 0.5:
+		offer(&"pocion")
+
+func _on_loadout() -> void:
+	if GameSession.character.loadout.get(&"q", &"") != &"":
+		offer(&"hechizo")
+
+func _on_poi(id: StringName) -> void:
+	if not String(id).begins_with("rescoldo"):
+		offer(&"mapa")
+
+## Frase del consejo, o "" si todavía no se puede usar.
+func text_of(id: StringName) -> String:
+	match id:
+		&"misiones": return "{misiones} abre el diario: todas tus misiones y dónde se hacen."
+		&"inventario": return "{inventario} abre la mochila: lo que juntaste está ahí."
+		&"combate":
+			var p := GameSession.player as Player
+			var weapon: StringName = p.combat.weapon_kind() if is_instance_valid(p) and p.combat else &""
+			return "{atacar} dispara. Mantenelo para cargar: pega más. Acertar te devuelve maná." if weapon in [&"arco", &"baston", &"varita"] \
+				else "{atacar} golpea, {secundario} bloquea. Mantené {atacar} para un golpe fuerte. Acertar te devuelve maná."
+		&"esquivar": return "{esquivar} esquiva el golpe. Gasta resistencia."
+		&"pocion": return _potion()
+		&"progreso": return "{personaje} reparte tus puntos, {talentos} elige un talento."
+		&"grimorio": return "{grimorio} abre el grimorio, con tus runas y hechizos."
+		&"hechizo": return "{habilidad_q} lanza tu hechizo. Mantenela para cargarlo: pega más y gasta más maná."
+		&"mapa": return "{mapa} abre el mapa."
+		&"luz": return "{luz} enciende una luz que te acompaña."
+		&"definitiva": return "{definitiva} desata tu definitiva: ya está cargada."
+	return ""
+
+func _potion() -> String:
+	var c := GameSession.character
+	for i in c.consumables.size():
+		if InventoryService.count_of(c.consumables[i]) > 0 and _heals(c.consumables[i]) and UiKit.key_label(StringName("consumible_%d" % (i + 1))) != "":
+			return "{consumible_%d} toma la poción y te cura. Los cuadritos sobre la vida son tus consumibles." % (i + 1)
+	for it: ItemInstance in c.inventory:
+		if _heals(it.base_id):
+			return "Tenés una poción: abrí la mochila con {inventario} y tomala."
+	return ""
+
+func _heals(id: StringName) -> bool:
+	var d := Database.get_def(&"item", id) as ItemDefinition
+	return d != null and float(d.use_effects.get("vida", 0)) > 0.0
+
+func offer(id: StringName) -> void:
+	# Mientras dura el tutorial enseñan los pasos.
+	if not SettingsService.get_value(&"gameplay", &"tutorials") or QuestService.state(&"m1_despertar") == &"activa" \
+			or _queue.has(id) or GameSession.flag(StringName("tecla_" + id), false):
+		return
+	if text_of(id) != "":
+		_queue.append(id)
+
+## Pista de un paso de misión: se muestra ya, en lugar de lo que hubiera.
+func step(template: String, quest: StringName) -> void:
+	for token: String in TAUGHT:
+		if template.contains(token):
+			GameSession.set_flag(StringName("tecla_" + TAUGHT[token]), true)
+			_queue.erase(TAUGHT[token])
+	_quest = quest
+	var s := QuestService.current_step(quest)
+	_step = s.id if s else &""
+	_show(template)
+
+func _show(template: String) -> void:
+	_text = template
+	_left = SECONDS
+	redraw()
+
+## El HUD se rearma al cambiar el tamaño del texto o las teclas.
+func redraw() -> void:
+	var panel: PanelContainer = _hud.get(&"_hint")
+	for c in panel.get_children():
+		panel.remove_child(c)
+		c.queue_free()
+	panel.visible = _text != ""
+	if _text == "":
+		return
+	panel.add_child(UiKit.keyed(_text, 24, UiKit.BONE, 400.0, 28))
+	panel.reset_size.call_deferred()
+
+func clear() -> void:
+	_text = ""
+	redraw()
+
+func tick(delta: float) -> void:
+	if Lantern.is_night(GameSession.world.hour) or (is_instance_valid(World.current) and World.current.level_root \
+			and World.current.level_root.has_method(&"layout_map")):
+		offer(&"luz")
+	var p := GameSession.player as Player
+	if is_instance_valid(p) and p.ultimate_charge >= 1.0:
+		offer(&"definitiva")
+	if _text != "":
+		_left -= delta
+		var s := QuestService.current_step(_quest) if _quest != &"" else null
+		if _left <= 0.0 or (_quest != &"" and (s == null or s.id != _step)):
+			clear()
+		return
+	if _queue.is_empty() or not SettingsService.get_value(&"gameplay", &"tutorials"):
+		return
+	var id: StringName = _queue.pop_front()
+	var template := text_of(id)
+	if template != "":
+		GameSession.set_flag(StringName("tecla_" + id), true)
+		_quest = &""
+		_show(template)
+
+## Se va al usar la tecla que enseña (con un momento para alcanzar a leerlo).
+func input(event: InputEvent) -> void:
+	if _text == "" or _left > SECONDS - 1.0 or UiManager.is_open():
+		return
+	for a: StringName in SettingsService.ACTIONS:
+		if _text.contains("{%s}" % a) and event.is_action_pressed(a):
+			clear()
+			return

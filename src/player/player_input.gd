@@ -118,9 +118,13 @@ func _secondary(cmd: PlayerCommand) -> void:
 	if _secondary_toggle:
 		cmd.buttons |= PlayerCommand.SECONDARY
 
-## Sin "mantener": con sobrecarga, un toque carga y otro lanza.
+## Sin "mantener": un toque carga y otro lanza.
 func _skills(cmd: PlayerCommand) -> void:
-	var toggle: bool = not SettingsService.get_value(&"controls", &"hold_cast") and player.combatant.stats.has_flag(&"sobrecarga")
+	var toggle: bool = not SettingsService.get_value(&"controls", &"hold_cast")
+	# Lo que no se carga ni se sostiene (o no salió) no queda "apretado" para el toque siguiente.
+	if toggle and _skill_toggles != 0 and player.combat.action != &"spell_charge" and not is_instance_valid(player.caster.channel if player.caster else null) \
+			and player.combat.action != &"cast":
+		_skill_toggles = 0
 	for action: StringName in SKILLS:
 		var bit: int = SKILLS[action]
 		if not toggle:

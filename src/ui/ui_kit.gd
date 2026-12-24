@@ -278,6 +278,44 @@ static func spacer(min_size := Vector2.ZERO) -> Control:
 		c.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	return c
 
+## Tapa de tecla.
+static func keycap(key: String, size := SMALL - 2) -> PanelContainer:
+	var k := PanelContainer.new()
+	k.add_theme_stylebox_override(&"panel", UiInkBox.make(SLATE, BRASS_DIM, 10.0, 8.0))
+	k.add_child(label(key, size, BONE, bold()))
+	k.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	k.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return k
+
+## Frase con {accion} dibujadas como tapas de tecla; corta renglón entre palabras.
+static func keyed(template: String, size := BODY, color := BONE, width := 400.0, key_size := 0) -> HFlowContainer:
+	var flow := HFlowContainer.new()
+	flow.custom_minimum_size.x = width
+	flow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	flow.add_theme_constant_override(&"h_separation", roundi(fs(size) * 0.26))
+	flow.add_theme_constant_override(&"v_separation", 4)
+	var word := func(text: String) -> Label:
+		var l := label(text, size, color)
+		l.add_theme_color_override(&"font_outline_color", Color(OBSIDIAN, 0.9))
+		l.add_theme_constant_override(&"outline_size", 6)
+		return l
+	for token: String in template.split(" ", false):
+		var a := token.find("{")
+		var b := token.find("}")
+		if a < 0 or b < a:
+			flow.add_child(word.call(token))
+			continue
+		# La puntuación pegada a la tecla no puede quedar sola en el renglón siguiente.
+		var row := hbox(2)
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if a > 0:
+			row.add_child(word.call(token.left(a)))
+		row.add_child(keycap(key_label(StringName(token.substr(a + 1, b - a - 1))), key_size if key_size > 0 else size - 2))
+		if b + 1 < token.length():
+			row.add_child(word.call(token.substr(b + 1)))
+		flow.add_child(row)
+	return flow
+
 ## Hairline that fades out before reaching the end.
 static func rule(color := BRASS_DIM) -> Control:
 	var c := spacer(Vector2(40, 10))

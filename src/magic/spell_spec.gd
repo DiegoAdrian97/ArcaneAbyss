@@ -30,6 +30,9 @@ var count: int = 1
 var statuses: Array[Dictionary] = []
 var color: Color = Color.WHITE
 var tier: int = 0
+## Ataque básico del arma: al acertar devuelve maná según lo gastado (una vez por disparo).
+var basic: bool = false
+var spent: float = 0.0
 var valid: bool = false
 var invalid_reason: StringName
 

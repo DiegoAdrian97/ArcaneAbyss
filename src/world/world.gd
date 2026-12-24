@@ -142,7 +142,8 @@ func _warm_up(boss: StringName = &"") -> void:
 		for m in EnemyFactory.preview(id):
 			m.scale = Vector3.ONE * 0.2
 			holder.add_child(m)
-	for i in 4:
+	# Con 4 cuadros quedaba a la vista la bruma violeta de los hechizos precalentados.
+	for i in 12:
 		await get_tree().process_frame
 	holder.queue_free()
 

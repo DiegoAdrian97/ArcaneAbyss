@@ -27,8 +27,9 @@ var talk_area: TalkArea
 var routine_anim: StringName = &"idle"
 var goal := Vector3.ZERO
 var walking := false
+## &"" | &"ofrece" | &"entrega": lo dibuja el HUD (marcadores, radar, brújula).
+var marker_kind: StringName = &""
 var _nav: NavigationAgent3D
-var _marker: Label3D
 var _home := Transform3D.IDENTITY
 var _bark_cd := 0.0
 var _talk_left := 0.0
@@ -67,9 +68,6 @@ func _ready() -> void:
 	talk_area.prompt = "Hablar con " + def.display_name
 	talk_area.use_size = Vector3(1.1, 2.0, 1.1)
 	add_child(talk_area)
-	_marker = Props.label("", Color(1.0, 0.82, 0.2), Vector3(0, 2.3, 0))
-	_marker.font_size = 110
-	add_child(_marker)
 	EventBus.hour_changed.connect(func(h: float) -> void: apply_routine(h))
 	for s: Signal in [EventBus.quest_started, EventBus.quest_updated, EventBus.quest_completed]:
 		s.connect(func(_id: StringName) -> void: update_marker())
@@ -205,7 +203,7 @@ func quest_marker() -> String:
 	return ""
 
 func update_marker() -> void:
-	_marker.text = quest_marker()
+	marker_kind = {"!": &"ofrece", "?": &"entrega"}.get(quest_marker(), &"")
 
 func talk(player: Node) -> bool:
 	if mood() == &"miedo":

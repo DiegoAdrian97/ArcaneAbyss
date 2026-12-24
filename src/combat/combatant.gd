@@ -134,6 +134,10 @@ func spend_mana(v: float) -> bool:
 	resources_changed.emit()
 	return true
 
+func restore_mana(v: float) -> void:
+	mana = minf(max_mana(), mana + v)
+	resources_changed.emit()
+
 func spend_stamina(v: float) -> bool:
 	if stamina < v:
 		return false

@@ -12,6 +12,7 @@ const HEAVY := [0.08, 0.14, 0.38, 1.6, 18.0]
 const ARCS := [[-55.0, 55.0, 14.0, -12.0], [55.0, -55.0, -8.0, 10.0], [12.0, -12.0, 42.0, -34.0], [-75.0, 75.0, 24.0, -20.0]]
 const BOW_DRAW := 0.7
 const STAFF_CHARGE := 1.0
+const STAFF_TAP := 0.15 ## Por debajo de esta carga es un toque: disparo normal.
 const SLOT_BITS := {PlayerCommand.SKILL_Q: &"q", PlayerCommand.SKILL_E: &"e", PlayerCommand.SLOT_1: &"rapido_1",
 	PlayerCommand.SLOT_2: &"rapido_2", PlayerCommand.SLOT_3: &"rapido_3", PlayerCommand.SLOT_4: &"rapido_4"}
 const CAST_CLIPS := {&"proyectil": &"spell_cast_throw", &"rayo": &"spell_cast_beam", &"area": &"spell_cast_ground", &"escudo": &"spell_cast_shield"}
@@ -33,6 +34,7 @@ var _damage_mult := 1.0
 var _cast_spec: SpellSpec
 var _cast_at := 0.0
 var _charge_bit := 0
+var _mana_paid := false ## El tajo en curso ya devolvió maná.
 var _drink_uid := ""
 var _orb: LightOrb
 var _channel_bit := 0
@@ -80,10 +82,18 @@ func _is_melee() -> bool:
 func _uses_block() -> bool:
 	return has_shield() or _is_melee()
 
+## 0..1 de lo que se está cargando, para el aro de la mira.
+func charge_shown() -> float:
+	match action:
+		&"heavy_charge", &"bow": return charge
+		&"staff_charge": return clampf((charge - STAFF_TAP) / (1.0 - STAFF_TAP), 0.0, 1.0)
+		&"spell_charge": return player.caster.charge_ratio()
+	return 0.0
+
 func move_mult() -> float:
 	if player.combatant.blocking:
 		return Player.BLOCK_MOVE
-	return float({&"heavy_charge": 0.6, &"bow": 0.65, &"staff_charge": 0.7, &"spell_charge": 0.7, &"drink": 0.6}.get(action, 1.0))
+	return float({&"heavy_charge": 0.6, &"bow": 0.65, &"staff_charge": 0.7, &"spell_charge": 0.7, &"drink": 0.6}.get(action, 1.0)) if action != &"staff_charge" or charge > STAFF_TAP else 1.0
 
 func _attack_speed() -> float:
 	return maxf(0.3, player.combatant.stats.get_stat(&"vel_ataque") / 100.0 * weapon_rate())
@@ -144,10 +154,13 @@ func _update_melee(_cmd: PlayerCommand, pressed: int) -> void:
 		_buffered = true
 
 func _update_caster_weapon(cmd: PlayerCommand, pressed: int) -> void:
-	if cmd.has(PlayerCommand.ATTACK) and _attack_cd <= 0.0 and action == &"":
-		_fire_basic(1.0, 1.0)
-	if pressed & PlayerCommand.SECONDARY and not has_shield() and action == &"":
+	# Un toque dispara; mantener (cualquiera de los dos botones) carga y al soltar pega más y gasta más.
+	var bit := PlayerCommand.ATTACK if cmd.has(PlayerCommand.ATTACK) and _attack_cd <= 0.0 else 0
+	if bit == 0 and pressed & PlayerCommand.SECONDARY and not has_shield():
+		bit = PlayerCommand.SECONDARY
+	if bit != 0 and action == &"":
 		action = &"staff_charge"
+		_charge_bit = bit
 		charge = 0.0
 		player.viewmodel.play(&"staff_charge", STAFF_CHARGE / _cast_speed())
 
@@ -189,9 +202,9 @@ func _advance(cmd: PlayerCommand, released: int, delta: float) -> void:
 				_start_heavy()
 		&"staff_charge":
 			charge = minf(1.0, charge + delta * _cast_speed() / STAFF_CHARGE)
-			if not cmd.has(PlayerCommand.SECONDARY):
+			if not cmd.has(_charge_bit):
 				action = &""
-				_fire_basic(lerpf(1.0, 2.5, charge), lerpf(1.0, 2.0, charge))
+				_fire_basic(lerpf(1.0, 2.5, clampf((charge - STAFF_TAP) / (1.0 - STAFF_TAP), 0.0, 1.0)))
 		&"bow":
 			charge = minf(1.0, charge + delta / _draw_time())
 			if not cmd.has(PlayerCommand.ATTACK):
@@ -243,6 +256,7 @@ func _start_swing(index: int) -> void:
 	_t = 0.0
 	_buffered = false
 	_hit_ids.clear()
+	_mana_paid = false
 	_sparked = false
 	_sweep_p = 0.0
 	_damage_mult = d[3]
@@ -255,6 +269,7 @@ func _start_heavy() -> void:
 	action = &"heavy"
 	_t = 0.0
 	_hit_ids.clear()
+	_mana_paid = false
 	_sparked = false
 	_sweep_p = 0.0
 	_damage_mult = HEAVY[3] + 0.8 * charge
@@ -354,6 +369,9 @@ func _melee_hit(target: Combatant, at: Vector3, heavy: bool) -> void:
 	var r := target.receive(h)
 	if r.dodged:
 		return
+	if r.final > 0.0 and not _mana_paid:
+		_mana_paid = true
+		player.combatant.restore_mana(Formulas.basic_mana_back(0.0, player.combatant.max_mana()))
 	QuestService.notify(&"tutorial_action", &"golpear")
 	EventBus.hit_stop.emit(85 if heavy else 45)
 	EventBus.screen_shake.emit(0.42 if heavy else 0.22, 0.18)
@@ -398,7 +416,7 @@ func _aim_from(origin: Vector3) -> Vector3:
 	var point: Vector3 = far if hit.is_empty() else hit.position
 	return (point - origin).normalized() if point.distance_to(eye) > 1.5 else player.aim_dir()
 
-func _fire_basic(power: float, cost_mult: float) -> void:
+func _fire_basic(power: float) -> void:
 	if player.caster == null:
 		return
 	var element := weapon_element()
@@ -407,7 +425,8 @@ func _fire_basic(power: float, cost_mult: float) -> void:
 		return
 	var wand := weapon_kind() == &"varita"
 	spec.damage *= 0.55 if wand else 1.0
-	spec.cost *= cost_mult * (0.5 if wand else 1.0)
+	spec.cost *= 0.5 if wand else 1.0
+	spec.basic = true
 	spec.cooldown = 0.35 if wand else spec.cooldown
 	if power >= 2.4:
 		spec.tier += 1
@@ -498,9 +517,8 @@ func _use_slot(slot: StringName, bit: int) -> void:
 	_speed = _cast_speed()
 	_basic_power = 0.0
 	_charge_bit = bit
-	# Área necesita vista previa; con sobrecarga hay que poder mantener.
-	if spec.form == &"area" or (spec.form != &"escudo" and player.combatant.stats.has_flag(&"sobrecarga") \
-			and not (spec.form == &"rayo" and spec.modifier == &"persistencia")):
+	# Todo hechizo se puede mantener para cargarlo, salvo el escudo (tiene que salir ya) y el rayo sostenido.
+	if spec.form != &"escudo" and not (spec.form == &"rayo" and spec.modifier == &"persistencia"):
 		player.caster.begin_hold(spec)
 		action = &"spell_charge"
 		player.viewmodel.play(&"spell_charge", 0.8 / _speed)
@@ -524,8 +542,8 @@ func _release_spell() -> void:
 		player.viewmodel.stop()
 		return
 	var mult := player.caster.overcharge_mult()
-	if mult > 1.0:
-		spec.radius *= 1.3 if mult < 2.0 else 1.6
+	spec.radius *= 1.0 + (mult - 1.0) * 0.5
+	if mult >= 1.45:
 		spec.tier += 1 if mult < 2.0 else 2
 		EventBus.screen_shake.emit(0.3 if mult < 2.0 else 0.55, 0.25)
 	var from := _muzzle_origin(-0.2)

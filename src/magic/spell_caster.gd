@@ -8,7 +8,11 @@ signal ultimate_charge_changed(ratio: float)
 
 const BASE_RECOVERY := 0.25
 const DOUBLE_DELAY := 0.15
-const OVERCHARGE := [{"flag": &"sobrecarga_2", "hold": 1.6, "mult": 2.2}, {"flag": &"sobrecarga", "hold": 0.8, "mult": 1.6}]
+## Mantener la tecla carga el hechizo: el daño sube parejo hasta "mult" a los "hold" segundos. Los hitos suben el tope.
+const OVERCHARGE := [{"flag": &"sobrecarga_2", "hold": 1.6, "mult": 2.4}, {"flag": &"sobrecarga", "hold": 1.2, "mult": 2.0},
+	{"flag": &"", "hold": 1.0, "mult": 1.5}]
+## Un toque corto no llega a cargar.
+const TAP := 0.15
 ## Daño necesario para cargar la definitiva, en múltiplos de la potencia base.
 const ULT_DAMAGE := 14.0
 ## En orden de desbloqueo.
@@ -107,8 +111,10 @@ func cast(spec: SpellSpec, origin: Vector3, dir: Vector3, charge: float = 1.0) -
 		return false
 	var c := combatant
 	stop_channel()
-	var cost := cost_of(spec)
+	charge = minf(charge, affordable_charge(spec))
+	var cost := cost_of(spec) * Formulas.charge_cost(charge)
 	var s := hooks.modify(spec)
+	s.spent = cost
 	s.damage *= charge
 	s.shield *= charge
 	if cost > 0.0:
@@ -141,6 +147,7 @@ func cast_weak_spark(origin: Vector3, dir: Vector3, element: StringName = &"arca
 	var s := SpellFactory.build(element, &"proyectil", &"ninguno", c)
 	s.key = &""
 	s.damage *= Formulas.WEAK_SPARK_MULT
+	s.basic = true
 	s.statuses.clear()
 	s.count = 1
 	cooldowns[&"chispa_debil"] = 0.5
@@ -172,6 +179,9 @@ func _launch(s: SpellSpec, origin: Vector3, dir: Vector3) -> void:
 			var ray := SpellRay.fire(c, s, origin, dir, hooks.ray_jumps())
 			if s.modifier == &"persistencia":
 				channel = ray
+				# Sostenerlo suma daño, así que también suma maná.
+				if not free_mode and s.duration > 0.0:
+					ray.upkeep = s.spent * Formulas.CHARGE_COST * s.tick / s.duration
 		&"area":
 			SpellArea.cast(c, s, aim_point(s, origin, dir), dir)
 		&"escudo":
@@ -215,20 +225,34 @@ func update_hold(origin: Vector3, dir: Vector3, delta: float) -> void:
 		var flat := Vector3(dir.x, 0.0, dir.z).normalized()
 		if flat != Vector3.ZERO:
 			_preview.global_basis = Basis.looking_at(flat)
-	if combatant.stats.has_flag(&"sobrecarga") and holding.form != &"escudo":
+	if holding.form != &"escudo" and hold_time > TAP:
 		if not is_instance_valid(_glow) and combatant.body():
 			_glow = SpellVfx.overcharge_glow(holding, combatant.body())
 			if _glow:
 				_glow.global_position = origin + dir * 0.4
-		SpellVfx.overcharge_update(_glow, hold_time / float(OVERCHARGE[1].hold))
+		SpellVfx.overcharge_update(_glow, hold_time / float(_overcharge().hold))
 
-func overcharge_mult() -> float:
-	if holding and holding.form == &"escudo":
-		return 1.0
+func _overcharge() -> Dictionary:
 	for o: Dictionary in OVERCHARGE:
-		if combatant.stats.has_flag(o.flag) and hold_time >= o.hold - 0.0001:
-			return o.mult
-	return 1.0
+		if o.flag == &"" or combatant.stats.has_flag(o.flag):
+			return o
+	return OVERCHARGE[-1]
+
+## 0..1 de lo que se está preparando.
+func charge_ratio() -> float:
+	if holding == null or holding.form == &"escudo":
+		return 0.0
+	return clampf((hold_time - TAP) / (float(_overcharge().hold) - TAP), 0.0, 1.0)
+
+## Daño del hechizo que se está cargando, en múltiplos del normal. No pasa de lo que el maná alcanza a pagar.
+func overcharge_mult() -> float:
+	if holding == null:
+		return 1.0
+	return minf(lerpf(1.0, float(_overcharge().mult), charge_ratio()), affordable_charge(holding))
+
+func affordable_charge(spec: SpellSpec) -> float:
+	var cost := cost_of(spec)
+	return INF if cost <= 0.0 else maxf(1.0, 1.0 + (combatant.mana / cost - 1.0) / Formulas.CHARGE_COST)
 
 ## Suelta: lanza lo que se venía preparando o corta el canalizado.
 func release(origin: Vector3, dir: Vector3) -> bool:

@@ -19,6 +19,11 @@ const REGEN_DELAY := 1.0
 const REST_HEAL_DELAY := 30.0
 const REST_HEAL_SECONDS := 300.0
 const MANA_REGEN_PCT := 6.0
+## Ataque básico que acierta: devuelve esta parte del maná que gastó, o este % del total si no gasta.
+const BASIC_REFUND := 0.5
+const BASIC_FREE_PCT := 5.0
+## Cargar sube el costo casi tanto como el daño: +10 % de daño cuesta +7 % de maná.
+const CHARGE_COST := 0.7
 const STAMINA_REGEN := 22.0
 const DODGE_COST := 20.0
 const WEAK_SPARK_MULT := 0.4
@@ -132,3 +137,10 @@ static func reroll_cost(level: int, times: int) -> Dictionary:
 
 static func profession_xp_to_next(level: int) -> int:
 	return roundi(50.0 * pow(level, 1.5))
+
+## Costo de un ataque cargado, en múltiplos del costo normal.
+static func charge_cost(damage_mult: float) -> float:
+	return 1.0 + maxf(0.0, damage_mult - 1.0) * CHARGE_COST
+
+static func basic_mana_back(spent: float, max_mana: float) -> float:
+	return spent * BASIC_REFUND if spent > 0.0 else max_mana * BASIC_FREE_PCT / 100.0

@@ -1,5 +1,5 @@
 extends Node
-## Recorrido real con capturas: gd flujo <carpeta> <paso>…  Pasos: menu | juego | hora=H | ir=x,z,yaw[,pitch] | cripta[=sala] | ui=pantalla | foto=nombre | esperar=n | accion=nombre
+## Recorrido real con capturas: gd flujo <carpeta> <paso>…  Pasos: menu | juego | hora=H | ir=x,z,yaw[,pitch] | cripta[=sala] | ui=pantalla | foto=nombre | esperar=n | accion=nombre | mision=limpiar | mision=id,estado,paso,progreso | enemigo=id
 var dir := ""
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -53,6 +53,18 @@ func _ready() -> void:
 			"hechizo":
 				GameSession.character.loadout[&"q"] = StringName(v)
 				EventBus.loadout_changed.emit()
+			"mision": # id,estado,paso,progreso   (primero "limpiar" para sacar el tutorial)
+				if v == "limpiar":
+					GameSession.character.quests.clear()
+				else:
+					var q := v.split(",")
+					GameSession.character.quests[StringName(q[0])] = {&"state": StringName(q[1]), &"step": q[2].to_int(), &"progress": q[3].to_int()}
+				EventBus.quest_updated.emit(&"")
+				await _frames(2)
+			"enemigo":
+				var foe := World.current.player
+				EnemyFactory.spawn(StringName(v), 3, foe.global_position + -foe.global_basis.z * 5.0, {"parent": World.current.actors})
+				await _frames(3)
 			"golpe":
 				World.current.player.combatant.receive(HitInfo.make(null, v.to_float(), &"fisico"))
 				await _frames(1)
