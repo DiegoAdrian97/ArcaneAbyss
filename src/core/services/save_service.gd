@@ -1,0 +1,129 @@
+extends Node
+## Autoload SaveService: JSON versionado con escritura segura (tmp → verificar → bak → reemplazo).
+
+const SCHEMA := 1
+const SLOTS := 3
+const AUTOSAVE_SECONDS := 180.0
+
+## versión origen -> Callable(data: Dictionary) -> Dictionary que la sube en 1.
+var migrations: Dictionary[int, Callable] = {}
+var dir := "user://saves"
+var autosave_enabled := true
+var _timer := 0.0
+
+func _ready() -> void:
+	EventBus.shrine_activated.connect(func(_id: StringName) -> void: autosave.call_deferred())
+	EventBus.region_entered.connect(func(_id: StringName) -> void: autosave.call_deferred())
+
+func _process(delta: float) -> void:
+	_timer += delta
+	if _timer >= AUTOSAVE_SECONDS and not GameSession.in_combat:
+		autosave()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		autosave()
+
+## Guarda la partida activa si hay una (slot >= 1), fuera de combate y con el jugador vivo.
+func autosave() -> void:
+	_timer = 0.0
+	var c := GameSession.player_combatant()
+	if autosave_enabled and GameSession.slot > 0 and not GameSession.in_combat and (c == null or c.is_alive()):
+		save(GameSession.slot)
+
+func path(slot: int) -> String:
+	return "%s/slot_%d.json" % [dir, slot]
+
+func has_save(slot: int) -> bool:
+	return FileAccess.file_exists(path(slot)) or FileAccess.file_exists(path(slot) + ".bak")
+
+func snapshot() -> Dictionary:
+	var p := GameSession.player
+	if is_instance_valid(p) and p.is_inside_tree():
+		GameSession.world.position = p.global_position
+		GameSession.world.yaw = p.global_rotation.y
+	return {"schema": SCHEMA, "saved_at": int(Time.get_unix_time_from_system()),
+		"character": GameSession.character.to_dict(), "world": GameSession.world.to_dict()}
+
+func save(slot: int) -> Error:
+	var err := write(path(slot), JSON.stringify(snapshot(), "\t", true, true))
+	if err != OK:
+		EventBus.toast.emit("No se pudo guardar", &"mal")
+	return err
+
+## Escritura atómica; el respaldo solo se pisa con un principal sano.
+func write(main: String, text: String) -> Error:
+	DirAccess.make_dir_recursive_absolute(main.get_base_dir())
+	var tmp := main + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		return FileAccess.get_open_error()
+	f.store_string(text)
+	f.close()
+	if FileAccess.get_file_as_string(tmp) != text:
+		return ERR_FILE_CORRUPT
+	if FileAccess.file_exists(main):
+		if _parse(main).is_empty():
+			DirAccess.remove_absolute(main)
+		else:
+			if FileAccess.file_exists(main + ".bak"):
+				DirAccess.remove_absolute(main + ".bak")
+			var e := DirAccess.rename_absolute(main, main + ".bak")
+			if e != OK:
+				return e
+	return DirAccess.rename_absolute(tmp, main)
+
+## {} si falta, está roto o es de una versión desconocida.
+func _parse(file: String) -> Dictionary:
+	if not FileAccess.file_exists(file):
+		return {}
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(file)) != OK or not json.data is Dictionary:
+		return {}
+	var d: Dictionary = json.data
+	if not (d.get("character") is Dictionary and d.get("world") is Dictionary) or int(d.get("schema", -1)) > SCHEMA:
+		return {}
+	return d
+
+func migrate(data: Dictionary) -> Dictionary:
+	var v := int(data.get("schema", 0))
+	while v < SCHEMA:
+		if migrations.has(v):
+			data = migrations[v].call(data)
+		v += 1
+		data["schema"] = v
+	return data
+
+## Principal; si falla, respaldo; si no, el temporal de una escritura interrumpida.
+func read(slot: int) -> Dictionary:
+	for suffix: String in ["", ".bak", ".tmp"]:
+		var d := _parse(path(slot) + suffix)
+		if not d.is_empty():
+			return migrate(d)
+	return {}
+
+func load(slot: int) -> Error:
+	var d := read(slot)
+	if d.is_empty():
+		return ERR_FILE_CORRUPT if has_save(slot) else ERR_FILE_NOT_FOUND
+	GameSession.load_state(slot, CharacterState.from_dict(d.character), WorldState.from_dict(d.world))
+	_timer = 0.0
+	return OK
+
+## [{slot, exists, name, level, region, time, saved_at}] para los SLOTS ranuras.
+func list_slots() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for slot in range(1, SLOTS + 1):
+		var d := read(slot)
+		var info := {"slot": slot, "exists": not d.is_empty()}
+		if not d.is_empty():
+			info.merge({"name": d.character.get("name", ""), "level": int(d.character.get("level", 1)),
+				"region": d.world.get("region", ""), "saved_at": int(d.get("saved_at", 0)),
+				"time": int(d.character.get("stats_log", {}).get("tiempo", 0))})
+		out.append(info)
+	return out
+
+func delete(slot: int) -> void:
+	for suffix: String in ["", ".bak", ".tmp"]:
+		if FileAccess.file_exists(path(slot) + suffix):
+			DirAccess.remove_absolute(path(slot) + suffix)

@@ -1,0 +1,346 @@
+extends Node
+## Autoload InventoryService: opera sobre GameSession.character. Errores como StringName ("" = ok).
+
+const RARITY_ORDER := {&"mitico": 0, &"legendario": 1, &"raro": 2, &"magico": 3, &"comun": 4}
+## Restricción mítica -> ranura que debe quedar vacía.
+const RESTRICTIONS := {&"sin_arma_secundaria": &"arma_secundaria", &"sin_amuleto": &"amuleto"}
+
+var _c: CharacterState:
+	get:
+		return GameSession.character
+
+func _ready() -> void:
+	EventBus.item_looted.connect(func(it: ItemInstance) -> void:
+		if RARITY_ORDER.get(it.rarity, 4) <= 1:
+			_c.pity = 0
+			GameSession.world.expedition[&"standout"] = true)
+	EventBus.expedition_ended.connect(func(_d: Dictionary, _s: bool) -> void:
+		if not GameSession.world.expedition.get(&"standout", false):
+			_c.pity += 1
+		GameSession.world.expedition[&"standout"] = false)
+
+func find(uid: String) -> ItemInstance:
+	for it: ItemInstance in _c.inventory:
+		if it.uid == uid:
+			return it
+	for it: ItemInstance in _c.stash:
+		if it.uid == uid:
+			return it
+	for slot: StringName in _c.equipment:
+		if _c.equipment[slot].uid == uid:
+			return _c.equipment[slot]
+	return null
+
+func count_of(base_id: StringName) -> int:
+	var n := 0
+	for it: ItemInstance in _c.inventory:
+		if it.base_id == base_id:
+			n += it.count
+	return n
+
+## Agrega (apilando). false = no entra; no cambia nada.
+func add(item: ItemInstance) -> bool:
+	if not _put(_c.inventory, CharacterState.INVENTORY_SIZE, item):
+		return false
+	EventBus.inventory_changed.emit()
+	return true
+
+## Como add, y además avisa que es botín (misiones, piedad).
+func loot(item: ItemInstance) -> bool:
+	if not add(item):
+		EventBus.toast.emit("Inventario lleno", &"mal")
+		return false
+	EventBus.item_looted.emit(item)
+	return true
+
+func _put(list: Array[ItemInstance], size: int, item: ItemInstance) -> bool:
+	var d := item.definition()
+	var max_stack := d.max_stack if d else 1
+	if max_stack > 1:
+		var room := 0
+		var stacks := list.filter(func(i: ItemInstance) -> bool: return i.base_id == item.base_id and i.rarity == item.rarity and i.level == item.level)
+		for s: ItemInstance in stacks:
+			room += max_stack - s.count
+		if item.count > room and list.size() >= size:
+			return false
+		for s: ItemInstance in stacks:
+			var moved := mini(max_stack - s.count, item.count)
+			s.count += moved
+			item.count -= moved
+		if item.count <= 0:
+			return true
+	elif list.size() >= size:
+		return false
+	list.append(item)
+	return true
+
+## Quita count unidades del inventario; devuelve lo quitado o null.
+func remove(uid: String, count: int = -1) -> ItemInstance:
+	for i in _c.inventory.size():
+		var it := _c.inventory[i]
+		if it.uid != uid:
+			continue
+		var out := it
+		if count > 0 and count < it.count:
+			out = ItemInstance.from_dict(it.to_dict())
+			out.uid = LootService.new_uid()
+			out.count = count
+			it.count -= count
+		else:
+			_c.inventory.remove_at(i)
+		EventBus.inventory_changed.emit()
+		return out
+	return null
+
+## Ranura destino de un objeto ("" si no es equipable).
+func target_slot(item: ItemInstance) -> StringName:
+	var d := item.definition()
+	if d == null or d.slot == &"":
+		return &""
+	if d.slot != &"anillo":
+		return d.slot
+	if not _c.equipment.has(&"anillo_1"):
+		return &"anillo_1"
+	return &"anillo_2" if not _c.equipment.has(&"anillo_2") else &"anillo_1"
+
+func can_equip(item: ItemInstance, slot: StringName) -> StringName:
+	var d := item.definition()
+	if d == null or d.slot == &"":
+		return &"no_equipable"
+	if not (slot == d.slot or (d.slot == &"anillo" and (slot == &"anillo_1" or slot == &"anillo_2"))):
+		return &"ranura_invalida"
+	if maxi(d.level_req, 1) > _c.level:
+		return &"nivel"
+	var leg := item.legendary()
+	for s: StringName in _c.equipment:
+		if s == slot:
+			continue
+		var other: LegendaryDefinition = _c.equipment[s].legendary()
+		if other == null or not other.mythic:
+			continue
+		if leg and leg.mythic:
+			return &"mitico_unico"
+		if RESTRICTIONS.get(other.restriction, &"") == slot:
+			return &"restriccion"
+		if other.restriction == &"un_solo_anillo" and s.begins_with("anillo") and slot.begins_with("anillo"):
+			return &"restriccion"
+	if leg and leg.mythic:
+		if RESTRICTIONS.has(leg.restriction) and _c.equipment.has(RESTRICTIONS[leg.restriction]):
+			return &"restriccion"
+		if leg.restriction == &"un_solo_anillo" and _c.equipment.has(&"anillo_2" if slot == &"anillo_1" else &"anillo_1"):
+			return &"restriccion"
+	return &""
+
+func equip(uid: String, slot: StringName = &"") -> StringName:
+	var idx := -1
+	for i in _c.inventory.size():
+		if _c.inventory[i].uid == uid:
+			idx = i
+	if idx < 0:
+		return &"no_existe"
+	var item := _c.inventory[idx]
+	if slot == &"":
+		slot = target_slot(item)
+	var err := can_equip(item, slot)
+	if err != &"":
+		return err
+	var out: Array[StringName] = []
+	if _c.equipment.has(slot):
+		out.append(slot)
+	if slot == &"arma_principal" and item.definition().two_handed and _c.equipment.has(&"arma_secundaria"):
+		out.append(&"arma_secundaria")
+	if slot == &"arma_secundaria" and _c.equipment.has(&"arma_principal") and _c.equipment[&"arma_principal"].definition().two_handed:
+		out.append(&"arma_principal")
+	# El objeto equipado libera un lugar.
+	if _c.inventory.size() - 1 + out.size() > CharacterState.INVENTORY_SIZE:
+		return &"inventario_lleno"
+	_c.inventory.remove_at(idx)
+	for s in out:
+		_c.inventory.append(_c.equipment[s])
+		_c.equipment.erase(s)
+	_c.equipment[slot] = item
+	for s in out:
+		if s != slot:
+			EventBus.equipment_changed.emit(s)
+	EventBus.equipment_changed.emit(slot)
+	EventBus.inventory_changed.emit()
+	return &""
+
+func unequip(slot: StringName) -> StringName:
+	if not _c.equipment.has(slot):
+		return &"no_existe"
+	if _c.inventory.size() >= CharacterState.INVENTORY_SIZE:
+		return &"inventario_lleno"
+	_c.inventory.append(_c.equipment[slot])
+	_c.equipment.erase(slot)
+	EventBus.equipment_changed.emit(slot)
+	EventBus.inventory_changed.emit()
+	return &""
+
+## {stat: diferencia} si se equipara item en slot.
+func compare(item: ItemInstance, slot: StringName = &"") -> Dictionary:
+	if slot == &"":
+		slot = target_slot(item)
+		if slot.begins_with("anillo"):
+			slot = &"anillo_1"
+	var diff := item.stat_totals()
+	var worn: Array[StringName] = [slot]
+	if slot == &"arma_principal" and item.definition().two_handed:
+		worn.append(&"arma_secundaria")
+	for s in worn:
+		if _c.equipment.has(s):
+			var cur: Dictionary = _c.equipment[s].stat_totals()
+			for st: StringName in cur:
+				diff[st] = diff.get(st, 0.0) - cur[st]
+	return diff
+
+## Desmonta del inventario. {} = no se puede (favorito o inexistente).
+func dismantle(uid: String) -> Dictionary:
+	var it := find(uid)
+	if it == null or it.favorite or not _c.inventory.has(it):
+		return {}
+	var d := it.definition()
+	if d == null or d.slot == &"":
+		return {}
+	_c.inventory.erase(it)
+	var yields: Dictionary = Formulas.DISMANTLE[it.rarity].duplicate()
+	if d.category in [&"baston", &"arco", &"varita"] and yields.has(&"mineral"):
+		yields[&"madera"] = yields[&"mineral"]
+		yields.erase(&"mineral")
+	for id: StringName in yields:
+		GameSession.add_resource(id, yields[id])
+	EventBus.inventory_changed.emit()
+	return yields
+
+func dismantle_junk() -> Dictionary:
+	var total := {}
+	for it: ItemInstance in _c.inventory.filter(func(i: ItemInstance) -> bool: return i.junk and not i.favorite):
+		var y := dismantle(it.uid)
+		for id: StringName in y:
+			total[id] = total.get(id, 0) + y[id]
+	return total
+
+## mode: rareza | tipo | nivel | nombre. Favoritos primero.
+func sort_inventory(mode: StringName = &"rareza") -> void:
+	var key := func(i: ItemInstance) -> Array:
+		var d := i.definition()
+		var main: Variant = RARITY_ORDER.get(i.rarity, 4)
+		match mode:
+			&"tipo": main = String(d.slot) + String(d.category) if d else ""
+			&"nivel": main = -i.level
+			&"nombre": main = i.display_name()
+		return [0 if i.favorite else 1, main, RARITY_ORDER.get(i.rarity, 4), -i.level, i.uid]
+	_c.inventory.sort_custom(func(a: ItemInstance, b: ItemInstance) -> bool: return key.call(a) < key.call(b))
+	EventBus.inventory_changed.emit()
+
+## rarity "" = todas; slot "" = todas.
+func filtered(rarity: StringName = &"", slot: StringName = &"") -> Array[ItemInstance]:
+	return _c.inventory.filter(func(i: ItemInstance) -> bool:
+		return (rarity == &"" or i.rarity == rarity) and (slot == &"" or (i.definition() and i.definition().slot == slot)))
+
+func set_favorite(uid: String, on: bool) -> void:
+	var it := find(uid)
+	if it:
+		it.favorite = on
+		if on:
+			it.junk = false
+		EventBus.inventory_changed.emit()
+
+func set_junk(uid: String, on: bool) -> void:
+	var it := find(uid)
+	if it:
+		it.junk = on and not it.favorite
+		EventBus.inventory_changed.emit()
+
+func move_to_stash(uid: String) -> StringName:
+	return _move(uid, _c.inventory, _c.stash, CharacterState.STASH_SIZE)
+
+func move_from_stash(uid: String) -> StringName:
+	return _move(uid, _c.stash, _c.inventory, CharacterState.INVENTORY_SIZE)
+
+func _move(uid: String, from: Array[ItemInstance], to: Array[ItemInstance], size: int) -> StringName:
+	for i in from.size():
+		var it := from[i]
+		if it.uid == uid:
+			var before := it.count
+			if not _put(to, size, it):
+				it.count = before
+				return &"lleno"
+			from.remove_at(i)
+			EventBus.inventory_changed.emit()
+			return &""
+	return &"no_existe"
+
+# --- Comercio ---
+
+## Inventario del mercader para el día actual (determinista), sin lo ya comprado.
+func merchant_stock(npc_id: StringName) -> Array[ItemInstance]:
+	var out: Array[ItemInstance] = []
+	var npc := Database.get_def(&"npc", npc_id) as NpcDefinition
+	if npc == null or npc.stock.is_empty():
+		return out
+	var day := GameSession.world.day
+	var rng := LootService.seeded(hash("%s:%d" % [npc_id, day]))
+	for i in npc.stock_size:
+		var base: StringName = npc.stock[rng.randi() % npc.stock.size()]
+		var rarity := &"magico" if rng.randf() < 0.25 else &"comun"
+		var d := Database.get_def(&"item", base) as ItemDefinition
+		if d == null:
+			continue
+		var it := LootService.make_item(base, _c.level, rarity if d.slot != &"" else &"comun", rng)
+		if not GameSession.world.merchant_day.get(StringName("%s:%d:%s" % [npc_id, day, it.uid]), false):
+			out.append(it)
+	return out
+
+func buy(npc_id: StringName, uid: String) -> StringName:
+	for it: ItemInstance in merchant_stock(npc_id):
+		if it.uid != uid:
+			continue
+		var price := it.buy_price()
+		if GameSession.resource(&"oro") < price:
+			return &"sin_oro"
+		var sold_key := StringName("%s:%d:%s" % [npc_id, GameSession.world.day, uid])
+		if not add(it):
+			return &"inventario_lleno"
+		GameSession.spend_resources({&"oro": price})
+		GameSession.world.merchant_day[sold_key] = true
+		return &""
+	return &"no_existe"
+
+## Precio de venta (25 % de compra) por unidad.
+func sell_value(it: ItemInstance) -> int:
+	return Formulas.sell_price(it.buy_price())
+
+## Devuelve el oro obtenido (0 = no se pudo).
+func sell(uid: String) -> int:
+	var it := find(uid)
+	if it == null or it.favorite or not _c.inventory.has(it):
+		return 0
+	var gold := sell_value(it) * it.count
+	remove(uid)
+	GameSession.add_resource(&"oro", gold, true)
+	return gold
+
+func sell_junk() -> int:
+	var total := 0
+	for it: ItemInstance in _c.inventory.filter(func(i: ItemInstance) -> bool: return i.junk):
+		total += sell(it.uid)
+	return total
+
+## Consume un consumible del inventario sobre el jugador.
+func use(uid: String) -> StringName:
+	var it := find(uid)
+	if it == null or not _c.inventory.has(it):
+		return &"no_existe"
+	var e: Dictionary = it.definition().use_effects
+	var c := GameSession.player_combatant()
+	if e.is_empty() or c == null or not c.is_alive():
+		return &"no_usable"
+	c.heal(float(e.get("vida", 0.0)))
+	c.mana = minf(c.max_mana(), c.mana + float(e.get("mana", 0.0)))
+	c.stamina = minf(c.max_stamina(), c.stamina + float(e.get("resistencia", 0.0)))
+	c.resources_changed.emit()
+	if e.has("status"):
+		c.apply_status(StringName(e.status), float(e.get("seconds", 0.0)), float(e.get("potency", 0.0)), c)
+	remove(uid, 1)
+	return &""

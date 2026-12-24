@@ -1,0 +1,161 @@
+class_name CraftingService
+extends RefCounted
+## Recetas, mejora, reforja de afijos, reparación y oficios. Errores como StringName ("" = ok).
+
+const PROFESSIONS: Array[StringName] = [&"herreria", &"encantamiento", &"alquimia", &"construccion"]
+const SPECIAL_DISCOUNT := 0.75
+
+static func profession_level(prof: StringName) -> int:
+	return int(GameSession.character.professions.get(prof, {}).get(&"level", 1))
+
+static func add_profession_xp(prof: StringName, xp: int) -> void:
+	var p: Dictionary = GameSession.character.professions.get(prof, {})
+	if p.is_empty():
+		return
+	p[&"xp"] += xp
+	while p[&"level"] < Formulas.MAX_PROFESSION and p[&"xp"] >= Formulas.profession_xp_to_next(p[&"level"]):
+		p[&"xp"] -= Formulas.profession_xp_to_next(p[&"level"])
+		p[&"level"] += 1
+		EventBus.toast.emit("%s nivel %d" % [String(prof).capitalize(), p[&"level"]], &"bien")
+
+static func set_specialization(prof: StringName) -> bool:
+	if not PROFESSIONS.has(prof):
+		return false
+	GameSession.character.specialization = prof
+	return true
+
+## Costo real (especialización: −25 %).
+static func effective_cost(cost: Dictionary, prof: StringName) -> Dictionary:
+	var out := {}
+	var special := GameSession.character.specialization == prof
+	for id: StringName in cost:
+		out[id] = ceili(cost[id] * SPECIAL_DISCOUNT) if special else int(cost[id])
+	return out
+
+static func is_unlocked(r: RecipeDefinition) -> bool:
+	return r.unlock_flag == &"" or bool(GameSession.flag(r.unlock_flag, false)) or GameSession.character.recipes.has(r.id)
+
+## station "" = no se exige estación.
+static func can_craft(recipe_id: StringName, station: StringName = &"") -> StringName:
+	var r := Database.get_def(&"recipe", recipe_id) as RecipeDefinition
+	if r == null:
+		return &"no_existe"
+	if not is_unlocked(r):
+		return &"bloqueada"
+	if station != &"" and r.station != &"" and r.station != station:
+		return &"estacion"
+	if profession_level(r.profession) < r.level_req:
+		return &"nivel_oficio"
+	if r.output_rune != &"" and GameSession.character.runes.has(r.output_rune):
+		return &"ya_conocida"
+	if r.input_item != &"" and _input(r) == null:
+		return &"falta_objeto"
+	if not GameSession.can_afford(effective_cost(r.cost, r.profession)):
+		return &"recursos"
+	if r.output_item != &"" and r.input_item == &"" and GameSession.character.inventory.size() >= CharacterState.INVENTORY_SIZE:
+		return &"inventario_lleno"
+	return &""
+
+static func _input(r: RecipeDefinition) -> ItemInstance:
+	for it: ItemInstance in GameSession.character.inventory:
+		if it.base_id == r.input_item and not it.favorite:
+			return it
+	return null
+
+static func craft(recipe_id: StringName, station: StringName = &"", rng: RandomNumberGenerator = null) -> StringName:
+	var err := can_craft(recipe_id, station)
+	if err != &"":
+		return err
+	var r := Database.get_def(&"recipe", recipe_id) as RecipeDefinition
+	var source: ItemInstance = _input(r) if r.input_item != &"" else null
+	GameSession.spend_resources(effective_cost(r.cost, r.profession))
+	if source:
+		InventoryService.remove(source.uid, 1)
+	if r.output_rune != &"":
+		GameSession.unlock_rune(r.output_rune)
+	if r.output_item != &"":
+		var level := source.level if source else GameSession.character.level
+		var it := LootService.make_item(r.output_item, level, r.output_rarity, rng)
+		it.count = r.output_count
+		var d := it.definition()
+		if d.slot != &"":
+			if source:
+				it.upgrade = source.upgrade
+			if GameSession.character.specialization == r.profession:
+				it.upgrade = mini(Formulas.MAX_UPGRADE, it.upgrade + 1)
+		InventoryService.add(it)
+	add_profession_xp(r.profession, r.xp)
+	QuestService.notify(&"craft", r.output_item if r.output_item != &"" else r.id, 1, [r.id])
+	return &""
+
+static func upgrade(uid: String) -> StringName:
+	var it := InventoryService.find(uid)
+	if it == null or it.definition().slot == &"":
+		return &"no_existe"
+	if it.upgrade >= Formulas.MAX_UPGRADE:
+		return &"maximo"
+	if not GameSession.spend_resources(effective_cost(Formulas.upgrade_cost(it.upgrade, it.level), &"herreria")):
+		return &"recursos"
+	it.upgrade += 1
+	add_profession_xp(&"herreria", 15 * it.upgrade)
+	_notify_item(uid)
+	return &""
+
+## Cambia un afijo por otro al azar.
+static func reroll(uid: String, index: int, rng: RandomNumberGenerator = null) -> StringName:
+	var it := InventoryService.find(uid)
+	if it == null or index < 0 or index >= it.affixes.size():
+		return &"no_existe"
+	if rng == null:
+		rng = RandomNumberGenerator.new()
+		rng.randomize()
+	var used: Array = []
+	for i in it.affixes.size():
+		used.append((Database.get_def(&"affix", it.affixes[i].id) as AffixDefinition).stat)
+	var rolled := LootService.roll_affixes(it.definition(), it.level, 1, rng, used)
+	if rolled.is_empty():
+		return &"sin_opciones"
+	if not GameSession.spend_resources(effective_cost(Formulas.reroll_cost(it.level, it.rerolls), &"encantamiento")):
+		return &"recursos"
+	it.affixes[index] = rolled[0]
+	it.rerolls += 1
+	add_profession_xp(&"encantamiento", 20)
+	_notify_item(uid)
+	return &""
+
+static func repair_cost(it: ItemInstance) -> int:
+	var d := it.definition()
+	return Formulas.repair_cost(it.buy_price(), it.durability, d.max_durability)
+
+static func repair(uid: String) -> StringName:
+	var it := InventoryService.find(uid)
+	if it == null:
+		return &"no_existe"
+	var cost := repair_cost(it)
+	if cost == 0:
+		return &"sano"
+	if not GameSession.spend_resources({&"oro": cost}):
+		return &"recursos"
+	it.durability = it.definition().max_durability
+	_notify_item(uid)
+	return &""
+
+static func repair_all_cost() -> int:
+	var total := 0
+	for it: ItemInstance in GameSession.character.equipment.values() + GameSession.character.inventory:
+		total += repair_cost(it)
+	return total
+
+static func repair_all() -> StringName:
+	for it: ItemInstance in GameSession.character.equipment.values() + GameSession.character.inventory:
+		if repair_cost(it) > 0:
+			var err := repair(it.uid)
+			if err != &"":
+				return err
+	return &""
+
+static func _notify_item(uid: String) -> void:
+	for slot: StringName in GameSession.character.equipment:
+		if GameSession.character.equipment[slot].uid == uid:
+			EventBus.equipment_changed.emit(slot)
+	EventBus.inventory_changed.emit()
