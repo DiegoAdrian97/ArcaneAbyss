@@ -119,6 +119,7 @@ func _animation(clip: Dictionary, skel: Skeleton3D, path: String) -> Animation:
 
 func _material(id: String, meta: Dictionary) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED  # telas de una sola cara
 	var tex := func(k: String) -> Texture2D: return load("%s%s_%s.png" % [DIR, id, k])
 	m.albedo_texture = tex.call("albedo")
 	m.normal_enabled = true

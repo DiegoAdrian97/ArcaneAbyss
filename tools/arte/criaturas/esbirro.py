@@ -19,7 +19,7 @@ def build(cid="esbirro_oseo", pal=None):
     c.mouth, c.centre = (0, -0.3, 1.15), (0, 0, 0.9)
     eye = pal.get("eye", "5dffb0")
     c.mats = dict(
-        bone=dict(c=pal.get("bone", "a89a7c"), c2=pal.get("bone2", "73654e"), kind="bone", rough=0.75, moss=pal.get("moss", 0), frost=pal.get("frost", 0)),
+        bone=dict(c=pal.get("bone", "d8c9a2"), c2=pal.get("bone2", "a8916a"), kind="bone", rough=0.7, cav=0.55, moss=pal.get("moss", 0), frost=pal.get("frost", 0)),
         dark=dict(c="2a2019", kind="bone"),
         wire=dict(c="4a4640", kind="metal", rough=0.45, metal=0.85),
         iron=dict(c="55585c", kind="metal", rough=0.45, metal=0.85, rusty=0.85, rust="6a3a20", hi=0.9),
