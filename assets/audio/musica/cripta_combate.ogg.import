@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://oyxrampxfjok"
+path="res://.godot/imported/cripta_combate.ogg-4a4a9517adf8543832a3b00f7cd24f2a.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/cripta_combate.ogg"
+dest_files=["res://.godot/imported/cripta_combate.ogg-4a4a9517adf8543832a3b00f7cd24f2a.oggvorbisstr"]
 
 [params]
 

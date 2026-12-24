@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://br5x7mperi3tg"
+path="res://.godot/imported/cripta_explora.ogg-5ee4a667b8d119fc01ca51c0e83c6d36.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/cripta_explora.ogg"
+dest_files=["res://.godot/imported/cripta_explora.ogg-5ee4a667b8d119fc01ca51c0e83c6d36.oggvorbisstr"]
 
 [params]
 

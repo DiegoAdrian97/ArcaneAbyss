@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://cly180157s0fq"
+path="res://.godot/imported/abismo_explora.ogg-5347eea94c9a9a399f276f14d131f7cd.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/abismo_explora.ogg"
+dest_files=["res://.godot/imported/abismo_explora.ogg-5347eea94c9a9a399f276f14d131f7cd.oggvorbisstr"]
 
 [params]
 

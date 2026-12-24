@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://bsrfqmbcygfo4"
+path="res://.godot/imported/victoria.ogg-a68691cf2410c658a0ef7cfa5a0edd87.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/victoria.ogg"
+dest_files=["res://.godot/imported/victoria.ogg-a68691cf2410c658a0ef7cfa5a0edd87.oggvorbisstr"]
 
 [params]
 

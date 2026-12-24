@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://dr1x0uwitdduv"
+path="res://.godot/imported/pantano_explora.ogg-4cc5569a84084433361681dd721416d4.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/pantano_explora.ogg"
+dest_files=["res://.godot/imported/pantano_explora.ogg-4cc5569a84084433361681dd721416d4.oggvorbisstr"]
 
 [params]
 

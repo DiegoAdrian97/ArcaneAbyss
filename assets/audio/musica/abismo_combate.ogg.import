@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://c8yrahn6vlruq"
+path="res://.godot/imported/abismo_combate.ogg-a91205cde1c8d3cf2079fdd76f7cf403.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/abismo_combate.ogg"
+dest_files=["res://.godot/imported/abismo_combate.ogg-a91205cde1c8d3cf2079fdd76f7cf403.oggvorbisstr"]
 
 [params]
 

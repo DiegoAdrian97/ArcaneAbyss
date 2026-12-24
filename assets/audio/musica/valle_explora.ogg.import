@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://b5ld5d0d3tyrw"
+path="res://.godot/imported/valle_explora.ogg-5b1ae7a034e028579888dccad9804b83.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/valle_explora.ogg"
+dest_files=["res://.godot/imported/valle_explora.ogg-5b1ae7a034e028579888dccad9804b83.oggvorbisstr"]
 
 [params]
 

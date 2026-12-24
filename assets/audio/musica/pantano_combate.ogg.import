@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://bcieu7dtfqxf"
+path="res://.godot/imported/pantano_combate.ogg-951c6d05413e472d4917cd5e57bc662b.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/pantano_combate.ogg"
+dest_files=["res://.godot/imported/pantano_combate.ogg-951c6d05413e472d4917cd5e57bc662b.oggvorbisstr"]
 
 [params]
 

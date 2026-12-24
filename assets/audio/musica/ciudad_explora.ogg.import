@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://guxwogrpmo86"
+path="res://.godot/imported/ciudad_explora.ogg-cc6de41a27ce79376328c8f7012ae979.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/ciudad_explora.ogg"
+dest_files=["res://.godot/imported/ciudad_explora.ogg-cc6de41a27ce79376328c8f7012ae979.oggvorbisstr"]
 
 [params]
 

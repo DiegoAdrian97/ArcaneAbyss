@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://dtjxn5sr16tlx"
+path="res://.godot/imported/jefe.ogg-f3516f45408ac954d26167ccfe433d9b.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/jefe.ogg"
+dest_files=["res://.godot/imported/jefe.ogg-f3516f45408ac954d26167ccfe433d9b.oggvorbisstr"]
 
 [params]
 

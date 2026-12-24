@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://dbj5c3vitbqs8"
+path="res://.godot/imported/montana_combate.ogg-f2f2cc0298181e665441b024a24eef61.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/montana_combate.ogg"
+dest_files=["res://.godot/imported/montana_combate.ogg-f2f2cc0298181e665441b024a24eef61.oggvorbisstr"]
 
 [params]
 

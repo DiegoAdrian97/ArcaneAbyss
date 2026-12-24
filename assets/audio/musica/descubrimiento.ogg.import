@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://yld2tt7xeinf"
+path="res://.godot/imported/descubrimiento.ogg-3615375023fd4cd9600ce3697cb1de4a.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/descubrimiento.ogg"
+dest_files=["res://.godot/imported/descubrimiento.ogg-3615375023fd4cd9600ce3697cb1de4a.oggvorbisstr"]
 
 [params]
 

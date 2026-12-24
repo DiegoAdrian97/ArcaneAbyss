@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://b58mfubxuw2gu"
+path="res://.godot/imported/montana_explora.ogg-3ea089ec9ae4d23526f4e9ac87651057.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/montana_explora.ogg"
+dest_files=["res://.godot/imported/montana_explora.ogg-3ea089ec9ae4d23526f4e9ac87651057.oggvorbisstr"]
 
 [params]
 

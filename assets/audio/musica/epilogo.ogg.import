@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://bfbs5kw4hcwx5"
+path="res://.godot/imported/epilogo.ogg-d58d37b706d6c62931779b2d4c8260de.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/epilogo.ogg"
+dest_files=["res://.godot/imported/epilogo.ogg-d58d37b706d6c62931779b2d4c8260de.oggvorbisstr"]
 
 [params]
 

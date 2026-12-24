@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://b3jbs25pkbuby"
+path="res://.godot/imported/ciudad_combate.ogg-4c77cbf528c846d40ff7c25801e6f1be.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/ciudad_combate.ogg"
+dest_files=["res://.godot/imported/ciudad_combate.ogg-4c77cbf528c846d40ff7c25801e6f1be.oggvorbisstr"]
 
 [params]
 

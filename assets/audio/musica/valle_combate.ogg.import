@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://dmyec45nh2snr"
+path="res://.godot/imported/valle_combate.ogg-6a6fc30aa7faae22a3e9691eb0144a2e.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/valle_combate.ogg"
+dest_files=["res://.godot/imported/valle_combate.ogg-6a6fc30aa7faae22a3e9691eb0144a2e.oggvorbisstr"]
 
 [params]
 

@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://fxnc1obiugy4"
+path="res://.godot/imported/aldea.ogg-17cc9ca72d3a511fd778aae6837bd548.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/aldea.ogg"
+dest_files=["res://.godot/imported/aldea.ogg-17cc9ca72d3a511fd778aae6837bd548.oggvorbisstr"]
 
 [params]
 

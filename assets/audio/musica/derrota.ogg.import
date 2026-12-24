@@ -2,10 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://c0brv8tmrw3iu"
+path="res://.godot/imported/derrota.ogg-9a8266f2b0baa9862d7091da33139aa2.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/musica/derrota.ogg"
+dest_files=["res://.godot/imported/derrota.ogg-9a8266f2b0baa9862d7091da33139aa2.oggvorbisstr"]
 
 [params]
 
