@@ -1,0 +1,115 @@
+class_name PlayerCamera
+extends Node3D
+## Cámara de primera persona: interpolada por frame, con FOV, balanceo, retroceso, sacudida y hit-stop.
+
+const BOB_Y := 0.028
+const BOB_X := 0.018
+const SPRING := 190.0
+const DAMP := 20.0
+const HITSTOP_SCALE := 0.08
+
+## Reducción de FOV al apuntar (grados), la fija CombatController.
+var aim_zoom := 0.0
+
+var _prev := Vector3.ZERO
+var _curr := Vector3.ZERO
+var _step_offset := 0.0
+var _dip := 0.0
+var _dip_vel := 0.0
+var _recoil := Vector2.ZERO
+var _recoil_vel := Vector2.ZERO
+var _trauma := 0.0
+var _trauma_decay := 2.0
+var _fov_kick := 0.0
+var _fov_extra := 0.0
+var _roll := 0.0
+var _bob := 0.0
+var _time := 0.0
+var _noise := FastNoiseLite.new()
+var _stopping := false
+
+@onready var player: Player = get_parent() as Player
+@onready var camera: Camera3D = $Camera3D
+
+func _ready() -> void:
+	top_level = true
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	process_priority = 10
+	_noise.frequency = 1.0
+	camera.current = true
+	snap.call_deferred()
+	EventBus.screen_shake.connect(_on_shake)
+	EventBus.hit_stop.connect(_on_hit_stop)
+	player.landed.connect(func(speed: float) -> void: _dip_vel -= clampf(speed * 0.09, 0.2, 1.6))
+	player.dodged.connect(func() -> void: _fov_kick = 9.0)
+
+func _exit_tree() -> void:
+	if _stopping:
+		Engine.time_scale = 1.0
+
+func snap() -> void:
+	_curr = player.global_position
+	_prev = _curr
+	_step_offset = 0.0
+
+func on_step(rise: float) -> void:
+	_step_offset -= rise
+	_curr.y += rise
+
+func add_recoil(pitch_deg: float, yaw_deg: float = 0.0) -> void:
+	_recoil_vel += Vector2(yaw_deg, pitch_deg) * 0.3
+
+func _physics_process(_delta: float) -> void:
+	_prev = _curr
+	_curr = player.global_position
+	if _prev.distance_squared_to(_curr) > 4.0:
+		_prev = _curr
+
+func _process(delta: float) -> void:
+	_time += delta
+	_step_offset = move_toward(_step_offset, 0.0, delta * maxf(2.0, absf(_step_offset) * 14.0))
+	_dip_vel += (-_dip * 140.0 - _dip_vel * 16.0) * delta
+	_dip += _dip_vel * delta
+	_recoil_vel += (-_recoil * SPRING - _recoil_vel * DAMP) * delta
+	_recoil += _recoil_vel * delta
+	_fov_kick = move_toward(_fov_kick, 0.0, delta * 30.0)
+
+	var local_vel := Basis(Vector3.UP, -player.look_yaw) * player.velocity
+	var moving := player.is_on_floor() and player.dodge_left <= 0.0
+	var amount := clampf(Vector2(local_vel.x, local_vel.z).length() / Player.WALK, 0.0, 1.4) if moving else 0.0
+	_bob = lerpf(_bob, amount, 1.0 - exp(-10.0 * delta))
+	var phase := player.stride * PI
+	_roll = lerpf(_roll, -local_vel.x / Player.SPRINT * deg_to_rad(1.6), 1.0 - exp(-8.0 * delta))
+
+	var shake_scale: float = SettingsService.get_value(&"accessibility", &"shake")
+	_trauma = maxf(0.0, _trauma - _trauma_decay * delta)
+	var s := _trauma * _trauma * shake_scale
+	var shake := Vector3(_noise.get_noise_2d(_time * 25.0, 0.0), _noise.get_noise_2d(_time * 25.0, 40.0),
+		_noise.get_noise_2d(_time * 25.0, 80.0)) * s * 0.11
+
+	var eye := Player.EYE_HEIGHT if not player.dead else 0.35
+	_fov_extra = lerpf(_fov_extra, (7.0 if player.sprinting else 0.0) - aim_zoom, 1.0 - exp(-9.0 * delta))
+	var pos := _prev.lerp(_curr, Engine.get_physics_interpolation_fraction())
+	var basis_now := Basis.from_euler(Vector3(
+		player.look_pitch + deg_to_rad(_recoil.y) + shake.x,
+		player.look_yaw + deg_to_rad(_recoil.x) + shake.y,
+		_roll + shake.z + (0.5 if player.dead else 0.0)))
+	var bob := basis_now.x * sin(phase) * BOB_X * _bob + Vector3.UP * (absf(cos(phase)) - 0.6) * BOB_Y * _bob
+	pos.y += _step_offset + _dip * 0.35
+	var target_eye := lerpf(position.y - pos.y, eye, 1.0 - exp(-4.0 * delta)) if player.dead else eye
+	global_transform = Transform3D(basis_now, pos + Vector3.UP * target_eye + bob)
+	camera.fov = clampf(float(SettingsService.get_value(&"video", &"fov")) + _fov_extra + _fov_kick, 30.0, 120.0)
+
+func _on_shake(strength: float, seconds: float) -> void:
+	_trauma = clampf(maxf(_trauma, strength), 0.0, 1.0)
+	_trauma_decay = _trauma / maxf(seconds, 0.05)
+
+func _on_hit_stop(ms: int) -> void:
+	# null = ajuste todavía inexistente en SettingsService.
+	if _stopping or SettingsService.get_value(&"accessibility", &"hit_stop") == false:
+		return
+	_stopping = true
+	Engine.time_scale = HITSTOP_SCALE
+	await get_tree().create_timer(ms / 1000.0, true, false, true).timeout
+	Engine.time_scale = 1.0
+	_stopping = false

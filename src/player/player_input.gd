@@ -1,0 +1,116 @@
+class_name PlayerInput
+extends Node
+## InputMap -> PlayerCommand cada tick; el mouse mueve la mirada en cada frame.
+
+const PITCH_LIMIT := 1.53
+## Grados por píxel con sensibilidad 1.0.
+const MOUSE_DEG := 0.4
+const TAP_SECONDS := 0.2
+const SKILLS := {&"habilidad_q": PlayerCommand.SKILL_Q, &"habilidad_e": PlayerCommand.SKILL_E,
+	&"rapido_1": PlayerCommand.SLOT_1, &"rapido_2": PlayerCommand.SLOT_2,
+	&"rapido_3": PlayerCommand.SLOT_3, &"rapido_4": PlayerCommand.SLOT_4}
+const PLAIN := {&"saltar": PlayerCommand.JUMP, &"atacar": PlayerCommand.ATTACK,
+	&"definitiva": PlayerCommand.ULTIMATE, &"interactuar": PlayerCommand.INTERACT, &"luz": PlayerCommand.LIGHT}
+
+@onready var player: Player = get_parent() as Player
+
+var _tick: int = 0
+var _sprint_toggle := false
+var _secondary_toggle := false
+var _skill_toggles: int = 0
+var _shift_held: float = 0.0
+
+func _ready() -> void:
+	if DisplayServer.get_name() != "headless":
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _ui_open() -> bool:
+	var ui := get_node_or_null(^"/root/UiManager")
+	return ui != null and ui.call(&"is_open")
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _ui_open():
+		return
+	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not player.dead:
+		var k := deg_to_rad(MOUSE_DEG * float(SettingsService.get_value(&"controls", &"sensitivity")))
+		var inv := -1.0 if SettingsService.get_value(&"controls", &"invert_y") else 1.0
+		var rel: Vector2 = (event as InputEventMouseMotion).screen_relative
+		player.look_yaw = wrapf(player.look_yaw - rel.x * k, -PI, PI)
+		player.look_pitch = clampf(player.look_pitch - rel.y * k * inv, -PITCH_LIMIT, PITCH_LIMIT)
+
+func _physics_process(delta: float) -> void:
+	_tick += 1
+	player.apply_command(build_command(delta), delta)
+
+func build_command(delta: float) -> PlayerCommand:
+	var cmd := PlayerCommand.new()
+	cmd.tick = _tick
+	cmd.yaw = player.look_yaw
+	cmd.pitch = player.look_pitch
+	if _ui_open():
+		_secondary_toggle = false
+		_skill_toggles = 0
+		_shift_held = 0.0
+		return cmd
+	var v := Input.get_vector(&"mover_izquierda", &"mover_derecha", &"mover_atras", &"mover_adelante")
+	cmd.move = v
+	for action: StringName in PLAIN:
+		if _down(action):
+			cmd.buttons |= PLAIN[action]
+	_dodge_and_sprint(cmd, delta)
+	_secondary(cmd)
+	_skills(cmd)
+	return cmd
+
+## just_pressed cubre toques más cortos que un tick.
+func _down(action: StringName) -> bool:
+	return Input.is_action_pressed(action) or Input.is_action_just_pressed(action)
+
+func _dodge_and_sprint(cmd: PlayerCommand, delta: float) -> void:
+	var hold: bool = SettingsService.get_value(&"controls", &"hold_sprint")
+	var sprint := false
+	if SettingsService.get_value(&"controls", &"shift_mode") == "ambas":
+		# Un toque esquiva (al soltar); mantener corre.
+		if Input.is_action_pressed(&"esquivar"):
+			_shift_held += delta
+		elif _shift_held > 0.0 or Input.is_action_just_pressed(&"esquivar"):
+			if _shift_held <= TAP_SECONDS:
+				cmd.buttons |= PlayerCommand.DODGE
+			_shift_held = 0.0
+		sprint = _shift_held > TAP_SECONDS
+	elif _down(&"esquivar"):
+		cmd.buttons |= PlayerCommand.DODGE
+	if hold:
+		sprint = sprint or _down(&"correr")
+	else:
+		if Input.is_action_just_pressed(&"correr"):
+			_sprint_toggle = not _sprint_toggle
+		if cmd.move.y <= 0.0:
+			_sprint_toggle = false
+		sprint = sprint or _sprint_toggle
+	if sprint:
+		cmd.buttons |= PlayerCommand.SPRINT
+
+func _secondary(cmd: PlayerCommand) -> void:
+	var key: StringName = &"hold_cast" if player.combat.weapon_kind() in [&"baston", &"arco"] else &"hold_block"
+	if SettingsService.get_value(&"controls", key):
+		_secondary_toggle = _down(&"secundario")
+	elif Input.is_action_just_pressed(&"secundario"):
+		_secondary_toggle = not _secondary_toggle
+	if _secondary_toggle:
+		cmd.buttons |= PlayerCommand.SECONDARY
+
+## Sin "mantener": con sobrecarga, un toque carga y otro lanza.
+func _skills(cmd: PlayerCommand) -> void:
+	var toggle: bool = not SettingsService.get_value(&"controls", &"hold_cast") and player.combatant.stats.has_flag(&"sobrecarga")
+	for action: StringName in SKILLS:
+		var bit: int = SKILLS[action]
+		if not toggle:
+			if _down(action):
+				cmd.buttons |= bit
+			continue
+		if Input.is_action_just_pressed(action):
+			_skill_toggles ^= bit
+		cmd.buttons |= _skill_toggles & bit

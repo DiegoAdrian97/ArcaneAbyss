@@ -1,0 +1,373 @@
+class_name Player
+extends CharacterBody3D
+## Jugador: simulación de movimiento dirigida por PlayerCommand. Ver GDD 04.
+
+signal footstep(surface: StringName)
+signal jumped()
+signal dodged()
+signal landed(speed: float)
+
+const WALK := 4.6
+const SPRINT := 7.2
+const BLOCK_MOVE := 0.55
+const WATER_MOVE := 0.6
+const ACCEL := 55.0
+const FRICTION := 48.0
+const AIR_ACCEL := 14.0
+const JUMP_SPEED := 6.3
+const COYOTE := 0.12
+const JUMP_BUFFER := 0.12
+const STEP_HEIGHT := 0.45
+const DODGE_TIME := 0.32
+const DODGE_SPEED := 13.0
+const DODGE_IFRAMES := 0.28
+const GLIDE_FALL := 2.5
+const FALL_SAFE_SPEED := 14.0
+## Fracción de vida máxima por cada m/s por encima del umbral.
+const FALL_DAMAGE := 0.05
+const EYE_HEIGHT := 1.62
+const RESPAWN_DELAY := 4.0
+const KNOCK_FRICTION := 30.0
+const PULL_MAX := 8.0
+
+## Mirada (radianes). La escriben PlayerInput (cada frame) o el último comando.
+var look_yaw: float = 0.0
+var look_pitch: float = 0.0
+## Forma elemental: vuelo libre en la dirección de la mirada.
+var modo_vuelo := false
+var dead := false
+var respawn_point := Transform3D.IDENTITY
+var sprinting := false
+var dodge_left := 0.0
+## Ticks desde que se fijó, para el balanceo de cámara y manos.
+var stride := 0.0
+
+var caster: SpellCaster
+## Para el HUD.
+var ultimate_charge: float:
+	get:
+		return caster.ult_charge if caster else 0.0
+var ultimate_element: StringName:
+	get:
+		return caster.dominant_element() if caster else &""
+var _buttons: int = 0
+var _coyote := 0.0
+var _buffer := 0.0
+var _air_jumps := 0
+var _dodge_dir := Vector3.ZERO
+var _fall_speed := 0.0
+var _was_on_floor := true
+var _step_distance := 0.0
+var _water: int = 0
+var _death_left := 0.0
+var _knock := Vector3.ZERO
+## Acumulados para el tutorial (-INF = ya avisado).
+var _looked := 0.0
+var _walked := 0.0
+
+@onready var combatant: Combatant = $Combatant
+@onready var head: PlayerCamera = $Head
+@onready var viewmodel: Viewmodel = $Viewmodel
+@onready var interactor: Interactor = $Interactor
+@onready var combat: CombatController = $Combat
+
+func _ready() -> void:
+	add_to_group(&"player")
+	GameSession.player = self
+	combatant.setup(GameSession.stats, GameSession.character.level, Combatant.Faction.PLAYER)
+	GameSession.rebuild_stats()
+	combatant.refill()
+	caster = SpellCaster.new()
+	caster.name = "SpellCaster"
+	add_child(caster)
+	look_yaw = rotation.y
+	respawn_point = global_transform
+	($WaterSensor as Area3D).area_entered.connect(_on_area.bind(1))
+	($WaterSensor as Area3D).area_exited.connect(_on_area.bind(-1))
+	EventBus.player_died.connect(_on_died)
+	combatant.damaged.connect(_on_hurt)
+	EventBus.shrine_activated.connect(func(_id: StringName) -> void: respawn_point = global_transform)
+
+func _exit_tree() -> void:
+	if GameSession.player == self:
+		GameSession.player = null
+
+# --- Exposición para HUD ---
+
+func health_ratio() -> float:
+	return combatant.health / combatant.max_health()
+
+func mana_ratio() -> float:
+	return combatant.mana / maxf(1.0, combatant.max_mana())
+
+func stamina_ratio() -> float:
+	return combatant.stamina / maxf(1.0, combatant.max_stamina())
+
+# --- Puntería (no depende de la cámara: sirve a bots y red) ---
+
+func eye_position() -> Vector3:
+	return global_position + Vector3.UP * EYE_HEIGHT
+
+func aim_basis() -> Basis:
+	return Basis.from_euler(Vector3(look_pitch, look_yaw, 0.0))
+
+func aim_dir() -> Vector3:
+	return -aim_basis().z
+
+## Primer combatiente dueño de un collider (cuerpo o hurtbox).
+static func find_combatant(node: Object) -> Combatant:
+	var n := node as Node
+	for i in 3:
+		if n == null:
+			return null
+		var c := n.get_node_or_null(^"Combatant") as Combatant
+		if c:
+			return c
+		n = n.get_parent()
+	return null
+
+# --- Simulación ---
+
+func apply_command(cmd: PlayerCommand, delta: float) -> void:
+	var pressed := cmd.buttons & ~_buttons
+	var released := _buttons & ~cmd.buttons
+	_buttons = cmd.buttons
+	if dead:
+		_tick_dead(delta)
+		return
+	_looked += absf(wrapf(cmd.yaw - look_yaw, -PI, PI))
+	if _looked > 1.5:
+		_looked = -INF
+		QuestService.notify(&"tutorial_action", &"mirar")
+	look_yaw = cmd.yaw
+	look_pitch = clampf(cmd.pitch, -PlayerInput.PITCH_LIMIT, PlayerInput.PITCH_LIMIT)
+	rotation.y = look_yaw
+	combat.update(cmd, pressed, released, delta)
+	_move(cmd, pressed, delta)
+	if pressed & PlayerCommand.INTERACT:
+		interactor.interact()
+
+func _move(cmd: PlayerCommand, pressed: int, delta: float) -> void:
+	var control := combatant.speed_mult()
+	var wish := Basis(Vector3.UP, look_yaw) * Vector3(cmd.move.x, 0.0, -cmd.move.y)
+	wish = wish.limit_length(1.0)
+	var on_floor := is_on_floor()
+	_coyote = COYOTE if on_floor else maxf(0.0, _coyote - delta)
+	_buffer = JUMP_BUFFER if pressed & PlayerCommand.JUMP else maxf(0.0, _buffer - delta)
+	if on_floor:
+		_air_jumps = 1 if combatant.stats.has_flag(&"doble_salto") else 0
+	sprinting = cmd.has(PlayerCommand.SPRINT) and cmd.move.y > 0.1 and not combatant.blocking and control > 0.0
+	if pressed & PlayerCommand.DODGE and control > 0.0:
+		_start_dodge(wish)
+
+	var speed := (SPRINT if sprinting else WALK) * combatant.stats.get_stat(&"vel_mov") / 100.0 * control
+	speed *= combat.move_mult()
+	if _water > 0:
+		speed *= WATER_MOVE
+
+	if modo_vuelo or combatant.stats.has_flag(&"vuelo"):
+		var fly := aim_basis() * Vector3(cmd.move.x, 0.0, -cmd.move.y)
+		fly.y += 1.0 if cmd.has(PlayerCommand.JUMP) else 0.0
+		velocity = velocity.move_toward(fly.limit_length(1.0) * SPRINT * 1.4 * control, ACCEL * delta)
+	elif dodge_left > 0.0:
+		dodge_left -= delta
+		var t := clampf(1.0 - dodge_left / DODGE_TIME, 0.0, 1.0)
+		var v := _dodge_dir * lerpf(DODGE_SPEED, WALK, t * t)
+		velocity.x = v.x
+		velocity.z = v.z
+		velocity += get_gravity() * delta * 0.5
+	else:
+		var flat := Vector3(velocity.x, 0.0, velocity.z)
+		var rate := AIR_ACCEL
+		if on_floor:
+			rate = ACCEL if wish.length_squared() > 0.01 else FRICTION
+		# En el aire sin input se conserva el impulso.
+		if on_floor or wish.length_squared() > 0.01:
+			flat = flat.move_toward(wish * speed, rate * delta)
+		velocity.x = flat.x
+		velocity.z = flat.z
+		velocity += get_gravity() * delta
+		if _buffer > 0.0 and control > 0.0:
+			if _coyote > 0.0:
+				_jump()
+			elif _air_jumps > 0:
+				_air_jumps -= 1
+				_jump()
+		if cmd.has(PlayerCommand.JUMP) and velocity.y < -GLIDE_FALL and combatant.stats.has_flag(&"planeo"):
+			velocity.y = -GLIDE_FALL
+
+	if not is_on_floor():
+		_fall_speed = maxf(_fall_speed, -velocity.y)
+	if on_floor and velocity.y <= 0.0:
+		_step_up(delta)
+	move_and_slide()
+	_apply_forces(delta)
+	_after_move(delta)
+
+func _on_hurt(hit: HitInfo, result: HitResult) -> void:
+	if hit.knockback <= 0.0 or hit.tags.has(&"dot"):
+		return
+	_knock = hit.direction.slide(Vector3.UP).normalized() * minf(hit.knockback, 8.0) * (0.4 if result.blocked else 1.0)
+
+## Empuje recibido y atracción (gravedad), aparte de la velocidad propia.
+func _apply_forces(delta: float) -> void:
+	var push := _knock
+	_knock = _knock.move_toward(Vector3.ZERO, KNOCK_FRICTION * delta)
+	if combatant.has_status(&"atraido"):
+		var status: Dictionary = combatant.statuses[&"atraido"]
+		var to: Vector3 = ((status.position as Vector3) - global_position).slide(Vector3.UP)
+		if status.position != Vector3.ZERO and to.length() > 0.3:
+			push += to.normalized() * minf(status.potency, PULL_MAX)
+	if push != Vector3.ZERO:
+		move_and_collide(push * delta)
+
+func _jump() -> void:
+	velocity.y = JUMP_SPEED
+	_buffer = 0.0
+	_coyote = 0.0
+	_fall_speed = 0.0
+	jumped.emit()
+	QuestService.notify(&"tutorial_action", &"saltar")
+	AudioService.play(&"salto")
+	EventBus.noise_made.emit(global_position, 6.0, self)
+
+func _start_dodge(wish: Vector3) -> void:
+	if dodge_left > 0.0 or modo_vuelo:
+		return
+	var cost := Formulas.DODGE_COST * maxf(0.2, 1.0 + combatant.stats.get_stat(&"costo_esquiva_pct") / 100.0)
+	if not combatant.spend_stamina(cost):
+		return
+	_dodge_dir = wish.normalized() if wish.length_squared() > 0.01 else Basis(Vector3.UP, look_yaw).z
+	dodge_left = DODGE_TIME
+	combatant.dodge_time = DODGE_IFRAMES
+	combat.cancel()
+	dodged.emit()
+	QuestService.notify(&"tutorial_action", &"esquivar")
+	AudioService.play(&"esquiva")
+
+## Sube escalones de hasta STEP_HEIGHT: prueba arriba-adelante-abajo antes de mover.
+func _step_up(delta: float) -> void:
+	var motion := Vector3(velocity.x, 0.0, velocity.z) * delta
+	if motion.length_squared() < 0.000001:
+		return
+	var from := global_transform
+	var hit := KinematicCollision3D.new()
+	if not test_move(from, motion, hit) or hit.get_normal().y > cos(floor_max_angle):
+		return
+	var up := from.translated(Vector3.UP * STEP_HEIGHT)
+	# Avanzar al menos el radio para apoyar sobre el escalón y no sobre su canto.
+	var forward := motion.normalized() * maxf(motion.length(), 0.12)
+	if test_move(from, Vector3.UP * STEP_HEIGHT) or test_move(up, forward):
+		return
+	var down := KinematicCollision3D.new()
+	if not test_move(up.translated(forward), Vector3.DOWN * STEP_HEIGHT, down) or down.get_normal().y < 0.7:
+		return
+	var rise := STEP_HEIGHT + down.get_travel().y
+	if rise > 0.02:
+		global_position.y += rise
+		head.on_step(rise)
+
+func _after_move(delta: float) -> void:
+	var on_floor := is_on_floor()
+	if on_floor and not _was_on_floor:
+		_land(_fall_speed)
+	if on_floor:
+		_fall_speed = 0.0
+	_was_on_floor = on_floor
+	var flat := Vector2(velocity.x, velocity.z).length()
+	if on_floor and dodge_left <= 0.0 and flat > 0.6:
+		stride += flat * delta
+		_walked += flat * delta
+		if _walked > 4.0:
+			_walked = -INF
+			QuestService.notify(&"tutorial_action", &"mover")
+		_step_distance += flat * delta
+		var length := 2.6 if sprinting else 2.0
+		if _step_distance >= length:
+			_step_distance -= length
+			_footstep()
+
+func _land(speed: float) -> void:
+	if speed < 3.0:
+		return
+	landed.emit(speed)
+	AudioService.play(&"aterrizaje", null, 0.06, linear_to_db(clampf(speed / 10.0, 0.3, 1.0)))
+	EventBus.noise_made.emit(global_position, clampf(speed, 4.0, 16.0), self)
+	if speed > FALL_SAFE_SPEED and _water == 0:
+		var hit := HitInfo.make(null, combatant.max_health() * (speed - FALL_SAFE_SPEED) * FALL_DAMAGE, &"fisico", [&"dot", &"caida"])
+		hit.can_crit = false
+		hit.blockable = false
+		hit.dodgeable = false
+		combatant.receive(hit)
+
+func _footstep() -> void:
+	var surface := surface_type()
+	footstep.emit(surface)
+	AudioService.play(StringName("paso_%s" % surface), null, 0.08, -4.0 if sprinting else -9.0)
+	EventBus.noise_made.emit(global_position, 10.0 if sprinting else 5.0, self)
+
+## Metadato `superficie` del collider pisado; si no, Region.surface_at(x, z).
+func surface_type() -> StringName:
+	if _water > 0:
+		return &"agua"
+	for i in get_slide_collision_count():
+		var c := get_slide_collision(i)
+		var body := c.get_collider() as Node
+		if body == null or c.get_normal().y < 0.5:
+			continue
+		if body.has_meta(&"superficie"):
+			return StringName(body.get_meta(&"superficie"))
+		var n := body
+		while n:
+			if n.has_method(&"surface_at"):
+				return StringName(n.call(&"surface_at", global_position.x, global_position.z))
+			n = n.get_parent()
+	return &"piedra"
+
+## Las áreas de agua van en la capa 8 (gatillo) y en el grupo "agua".
+func _on_area(area: Area3D, change: int) -> void:
+	if area.is_in_group(&"agua"):
+		_water = maxi(0, _water + change)
+
+# --- Muerte y reaparición ---
+
+func _on_died() -> void:
+	if dead or not combatant.dead:
+		return
+	dead = true
+	combat.cancel()
+	dodge_left = 0.0
+	modo_vuelo = false
+	velocity = Vector3.ZERO
+	GameSession.set_in_combat(false)
+	_death_left = RESPAWN_DELAY
+	var ui := get_node_or_null(^"/root/UiManager")
+	if ui and ResourceLoader.exists("res://scenes/ui/muerte.tscn"):
+		_death_left = -1.0
+		ui.call(&"open", &"muerte", {})
+
+func _tick_dead(delta: float) -> void:
+	velocity += get_gravity() * delta
+	velocity.x = 0.0
+	velocity.z = 0.0
+	move_and_slide()
+	if _death_left > 0.0:
+		_death_left -= delta
+		if _death_left <= 0.0:
+			respawn()
+
+## La penalización de recursos ya la aplicó GameSession al morir.
+func respawn() -> void:
+	if not dead:
+		return
+	dead = false
+	global_transform = respawn_point
+	look_yaw = rotation.y
+	look_pitch = 0.0
+	velocity = Vector3.ZERO
+	_fall_speed = 0.0
+	_knock = Vector3.ZERO
+	combatant.refill()
+	reset_physics_interpolation()
+	head.snap()
+	EventBus.player_respawned.emit()
