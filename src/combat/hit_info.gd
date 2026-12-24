@@ -20,6 +20,8 @@ var statuses: Array[Dictionary] = []
 var blockable: bool = true
 var dodgeable: bool = true
 var spell: SpellSpec
+## En daño en el tiempo: clave del hechizo que puso el estado.
+var origin_spell: StringName
 
 static func make(src: Combatant, amt: float, elem: StringName = &"fisico", hit_tags: Array[StringName] = []) -> HitInfo:
 	var h := HitInfo.new()

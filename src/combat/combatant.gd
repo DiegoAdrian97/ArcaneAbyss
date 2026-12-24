@@ -33,7 +33,8 @@ var blocking: bool = false
 var block_started: float = -100.0
 ## Reloj propio (avanza con CombatResolver.tick).
 var clock: float = 0.0
-var last_spend: float = -100.0
+var last_mana_spend: float = -100.0
+var last_stamina_spend: float = -100.0
 ## id -> {time, potency, source, acc, position}
 var statuses: Dictionary[StringName, Dictionary] = {}
 ## Momentos de controles recibidos (rendimientos decrecientes).
@@ -63,7 +64,7 @@ func setup(new_stats: StatBlock, new_level: int, new_faction: Faction) -> void:
 
 func refill() -> void:
 	dead = false
-	statuses.clear()
+	clear_statuses()
 	control_log.clear()
 	control_immune_until = 0.0
 	health = max_health()
@@ -128,7 +129,7 @@ func spend_mana(v: float) -> bool:
 	if mana < v:
 		return false
 	mana -= v
-	last_spend = clock
+	last_mana_spend = clock
 	resources_changed.emit()
 	return true
 
@@ -136,7 +137,7 @@ func spend_stamina(v: float) -> bool:
 	if stamina < v:
 		return false
 	stamina -= v
-	last_spend = clock
+	last_stamina_spend = clock
 	resources_changed.emit()
 	return true
 
@@ -151,6 +152,10 @@ func apply_status(id: StringName, seconds: float = 0.0, potency: float = 0.0, so
 func remove_status(id: StringName) -> void:
 	if statuses.erase(id):
 		status_removed.emit(id)
+
+func clear_statuses() -> void:
+	for id: StringName in statuses.keys():
+		remove_status(id)
 
 func has_status(id: StringName) -> bool:
 	return statuses.has(id)

@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		autosave()
+		save_on_exit()
 
 ## Guarda la partida activa si hay una (slot >= 1), fuera de combate y con el jugador vivo.
 func autosave() -> void:
@@ -31,15 +31,27 @@ func autosave() -> void:
 	if autosave_enabled and GameSession.slot > 0 and not GameSession.in_combat and (c == null or c.is_alive()):
 		save(GameSession.slot)
 
+## Al salir (menú o cerrar la ventana) se guarda siempre: en combate también; muerto, reaparece antes.
+func save_on_exit() -> Error:
+	if not autosave_enabled or GameSession.slot <= 0:
+		return OK
+	var c := GameSession.player_combatant()
+	if c and not c.is_alive():
+		if GameSession.player.has_method(&"respawn"):
+			GameSession.player.call(&"respawn")
+		else:
+			c.refill()
+	return save(GameSession.slot)
+
 func path(slot: int) -> String:
 	return "%s/slot_%d.json" % [dir, slot]
 
 func has_save(slot: int) -> bool:
-	return FileAccess.file_exists(path(slot)) or FileAccess.file_exists(path(slot) + ".bak")
+	return [".bak", ".tmp", ""].any(func(s: String) -> bool: return FileAccess.file_exists(path(slot) + s))
 
 func snapshot() -> Dictionary:
 	var p := GameSession.player
-	if is_instance_valid(p) and p.is_inside_tree():
+	if is_instance_valid(p) and p.is_inside_tree() and not SceneRouter.busy:
 		GameSession.world.position = p.global_position
 		GameSession.world.yaw = p.global_rotation.y
 	return {"schema": SCHEMA, "saved_at": int(Time.get_unix_time_from_system()),
@@ -68,10 +80,20 @@ func write(main: String, text: String) -> Error:
 		else:
 			if FileAccess.file_exists(main + ".bak"):
 				DirAccess.remove_absolute(main + ".bak")
-			var e := DirAccess.rename_absolute(main, main + ".bak")
+			var e := _rename(main, main + ".bak")
 			if e != OK:
 				return e
-	return DirAccess.rename_absolute(tmp, main)
+	return _rename(tmp, main)
+
+## El antivirus de Windows puede tener el archivo abierto un instante.
+func _rename(from: String, to: String) -> Error:
+	var e := FAILED
+	for i in 3:
+		e = DirAccess.rename_absolute(from, to)
+		if e == OK:
+			break
+		OS.delay_msec(50)
+	return e
 
 ## {} si falta, está roto o es de una versión desconocida.
 func _parse(file: String) -> Dictionary:
@@ -94,9 +116,9 @@ func migrate(data: Dictionary) -> Dictionary:
 		data["schema"] = v
 	return data
 
-## Principal; si falla, respaldo; si no, el temporal de una escritura interrumpida.
+## Principal; si falla, el temporal completo (más nuevo); si no, el respaldo.
 func read(slot: int) -> Dictionary:
-	for suffix: String in ["", ".bak", ".tmp"]:
+	for suffix: String in ["", ".tmp", ".bak"]:
 		var d := _parse(path(slot) + suffix)
 		if not d.is_empty():
 			return migrate(d)
@@ -124,6 +146,9 @@ func list_slots() -> Array[Dictionary]:
 	return out
 
 func delete(slot: int) -> void:
+	# Si no, el autoguardado volvería a crear la partida borrada.
+	if slot == GameSession.slot:
+		GameSession.slot = 0
 	for suffix: String in ["", ".bak", ".tmp"]:
 		if FileAccess.file_exists(path(slot) + suffix):
 			DirAccess.remove_absolute(path(slot) + suffix)

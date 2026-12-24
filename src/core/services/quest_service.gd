@@ -3,7 +3,7 @@ extends Node
 ##
 ## Objetivos (QuestStep.type): talk reach kill collect interact cast craft equip tutorial_action boss choice.
 ## reach/kill/collect/cast/equip/talk se detectan solos; interact y tutorial_action: llamar notify().
-## Efectos (diálogos y pasos): [{type: quest_start|quest_skip|choice|flag|reputation|resource|item|rune|xp|notify|open, id, value}].
+## Efectos (diálogos y pasos): [{type: quest_start|quest_skip|choice|flag|reputation|resource|item|item_remove|rune|xp|notify|open, id, value}] (flag sin value = true).
 ## Condiciones: [{type: quest_state|quest_step|flag|level_min|rune|reputation_min|decision|resource_min, id, value, not}].
 
 var _c: CharacterState:
@@ -142,6 +142,8 @@ func _enter_step(id: StringName) -> void:
 			_c.quests[id][&"progress"] = mini(have, s.count)
 			if have >= s.count:
 				_advance(id)
+	elif s.type == &"reach" and GameSession.world.pois.has(s.target):
+		_advance(id)
 	elif s.type == &"equip":
 		for it: ItemInstance in _c.equipment.values():
 			if it.base_id == s.target:
@@ -207,14 +209,30 @@ func apply_effects(effects: Array) -> void:
 			"quest_start": start(id)
 			"quest_skip": skip(id)
 			"choice": choose(id, StringName(value))
-			"flag": GameSession.set_flag(id, value)
+			"flag": GameSession.set_flag(id, e.get("value", true))
 			"reputation": add_reputation(id, int(value))
 			"resource": GameSession.add_resource(id, int(value), true)
 			"item": _give_item(id)
+			"item_remove": _take_item(id, int(value))
 			"rune": GameSession.unlock_rune(id)
 			"xp": GameSession.grant_xp(int(value))
 			"notify": notify(StringName(value), id)
 			"open": UiManager.open(id, e)
+
+## Quita count unidades de un objeto del inventario.
+func _take_item(base_id: StringName, count: int) -> void:
+	for it: ItemInstance in _c.inventory.duplicate():
+		if it.base_id == base_id and count > 0:
+			var n := mini(count, it.count)
+			InventoryService.remove(it.uid, n)
+			count -= n
+
+## Igualdad tolerante: true, 1 y 1.0 valen lo mismo; el resto se compara como texto.
+static func _same(a: Variant, b: Variant) -> bool:
+	const NUMERIC := [TYPE_BOOL, TYPE_INT, TYPE_FLOAT]
+	if NUMERIC.has(typeof(a)) and NUMERIC.has(typeof(b)):
+		return float(a) == float(b)
+	return str(a) == str(b)
 
 func check_conditions(conditions: Array) -> bool:
 	for c: Dictionary in conditions:
@@ -224,7 +242,7 @@ func check_conditions(conditions: Array) -> bool:
 		match String(c.get("type", "")):
 			"quest_state": ok = state(id) == StringName(value)
 			"quest_step": ok = current_step(id) != null and current_step(id).id == StringName(value)
-			"flag": ok = GameSession.flag(id, false) == value
+			"flag": ok = _same(GameSession.flag(id, false), value)
 			"level_min": ok = _c.level >= int(value)
 			"rune": ok = _c.runes.has(id)
 			"reputation_min": ok = int(_c.reputation.get(id, 0)) >= int(value)

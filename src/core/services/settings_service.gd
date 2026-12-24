@@ -75,7 +75,7 @@ func set_value(section: StringName, key: StringName, value: Variant) -> void:
 		_binds[&"esquivar"] = "k:Ctrl" if sprint else "k:Shift"
 		_apply_bind(&"correr")
 		_apply_bind(&"esquivar")
-	if section == &"video":
+	if key in [&"window_mode", &"vsync", &"max_fps"]:
 		_apply_window()
 	if key == &"difficulty":
 		GameSession.set_difficulty(StringName(value))

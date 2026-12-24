@@ -100,9 +100,9 @@ func test_resources_and_death_penalty() -> void:
 func test_wear_by_use() -> void:
 	var sword := _give(&"espada_hierro")
 	InventoryService.equip(sword.uid)
-	var me := actor(Combatant.Faction.PLAYER)
+	var me := _player()
 	var foe := actor(Combatant.Faction.ENEMY, 10000)
-	for i in GameSession.HITS_PER_WEAR:
+	for i in GameSession.WEAPON_HITS_PER_WEAR:
 		foe.receive(HitInfo.make(me, 5, &"fisico", [&"arma", &"melee"]))
 	eq(sword.durability, 99, "desgaste")
 

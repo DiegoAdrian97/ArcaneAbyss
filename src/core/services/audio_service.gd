@@ -11,7 +11,10 @@ const REVERB := {&"cueva": [0.75, 0.35], &"cripta": [0.6, 0.28], &"exterior": [0
 const SILENT_DB := -60.0
 
 var _cache: Dictionary = {}
-var _music: Array[AudioStreamPlayer] = []  # [explora, combate]
+var _music: AudioStreamPlayer
+var _layers: AudioStreamSynchronized
+var _layer_mix := 0.0
+var _mix_tween: Tween
 var _music_id: StringName
 var _combat := false
 var _amb: Dictionary = {}
@@ -111,54 +114,81 @@ func loop(id: StringName, parent: Node) -> Node:
 		var p2 := AudioStreamPlayer.new()
 		p2.bus = &"SFX"
 		p = p2
-	p.set(&"stream", streams[0])
+	p.set(&"stream", streams.pick_random())
 	p.connect(&"finished", Callable(p, &"play"))
 	p.set(&"autoplay", true)
 	parent.add_child(p)
 	return p
 
-## Música con capas sincronizadas <id>_explora / <id>_combate, o un único <id>. "" = silencio.
+## Música con capas <id>_explora / <id>_combate en un único stream sincronizado, o un <id> suelto. "" = silencio.
 func music(id: StringName, fade: float = 2.0) -> void:
 	if id == _music_id:
 		return
 	_music_id = id
-	for p in _music:
-		var t := create_tween()
-		t.tween_property(p, ^"volume_db", SILENT_DB, fade)
-		t.tween_callback(p.queue_free)
-	_music.clear()
+	if _music:
+		var old := _music
+		_fade(old, SILENT_DB, fade).tween_callback(old.queue_free)
+		_music = null
+	_layers = null
 	if id == &"":
 		return
-	var layers: Array = []
-	if ResourceLoader.exists(MUSIC + id + "_explora.ogg"):
-		layers = [id + "_explora", id + "_combate"]
+	var stream: AudioStream = null
+	if ResourceLoader.exists(MUSIC + id + "_explora.ogg") and ResourceLoader.exists(MUSIC + id + "_combate.ogg"):
+		_layers = AudioStreamSynchronized.new()
+		_layers.stream_count = 2
+		_layers.set_sync_stream(0, _looped(load(MUSIC + id + "_explora.ogg")))
+		_layers.set_sync_stream(1, _looped(load(MUSIC + id + "_combate.ogg")))
+		_layer_mix = 1.0 if _combat else 0.0
+		_set_mix(_layer_mix)
+		stream = _layers
 	else:
-		layers = [id]
-	for name_: String in layers:
-		var streams := _streams(MUSIC, StringName(name_), ".ogg")
-		if streams.is_empty():
-			continue
-		var s: AudioStream = streams[0]
-		if s is AudioStreamOggVorbis:
-			s.loop = true
-		var p := AudioStreamPlayer.new()
-		p.bus = &"Musica"
-		p.stream = s
-		p.volume_db = SILENT_DB
-		add_child(p)
-		_music.append(p)
-	for p in _music:
-		p.play()
-	_fade_layers(fade)
+		var streams := _streams(MUSIC, id, ".ogg")
+		if not streams.is_empty():
+			stream = _looped(streams.pick_random())
+	if stream == null:
+		return
+	_music = _voice(&"Musica", stream)
+	_fade(_music, 0.0, fade)
 
 func set_combat(on: bool) -> void:
 	_combat = on
-	_fade_layers(1.2 if on else 3.0)
+	if _layers == null:
+		return
+	if _mix_tween:
+		_mix_tween.kill()
+	_mix_tween = create_tween()
+	_mix_tween.tween_method(_set_mix, _layer_mix, 1.0 if on else 0.0, 1.2 if on else 3.0)
 
-func _fade_layers(seconds: float) -> void:
-	for i in _music.size():
-		var on := _music.size() == 1 or (i == 1) == _combat
-		create_tween().tween_property(_music[i], ^"volume_db", 0.0 if on else SILENT_DB, seconds)
+## 0 = exploración, 1 = combate (mezcla de igual potencia).
+func _set_mix(mix: float) -> void:
+	_layer_mix = mix
+	if _layers:
+		_layers.set_sync_stream_volume(0, maxf(SILENT_DB, linear_to_db(cos(mix * PI * 0.5))))
+		_layers.set_sync_stream_volume(1, maxf(SILENT_DB, linear_to_db(sin(mix * PI * 0.5))))
+
+func _looped(s: AudioStream) -> AudioStream:
+	if s is AudioStreamOggVorbis:
+		s.loop = true
+	return s
+
+## Player en silencio ya sonando.
+func _voice(bus: StringName, stream: AudioStream) -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	p.bus = bus
+	p.stream = stream
+	p.volume_db = SILENT_DB
+	add_child(p)
+	p.play()
+	return p
+
+## Funde el volumen cortando el fundido anterior del mismo player.
+func _fade(p: AudioStreamPlayer, db: float, seconds: float) -> Tween:
+	if p.has_meta(&"tween"):
+		(p.get_meta(&"tween") as Tween).kill()
+	var t := create_tween()
+	t.tween_property(p, ^"volume_db", db, seconds)
+	p.set_meta(&"tween", t)
+	return t
 
 ## Fija el conjunto de ambientes activos (funde los que entran y salen).
 func ambience(ids: Array, fade: float = 3.0) -> void:
@@ -166,9 +196,7 @@ func ambience(ids: Array, fade: float = 3.0) -> void:
 		if not ids.has(id):
 			var old: AudioStreamPlayer = _amb[id]
 			_amb.erase(id)
-			var t := create_tween()
-			t.tween_property(old, ^"volume_db", SILENT_DB, fade)
-			t.tween_callback(old.queue_free)
+			_fade(old, SILENT_DB, fade).tween_callback(old.queue_free)
 	for raw: Variant in ids:
 		var id := StringName(raw)
 		if _amb.has(id):
@@ -176,14 +204,5 @@ func ambience(ids: Array, fade: float = 3.0) -> void:
 		var streams := _streams(AMB, id, ".ogg")
 		if streams.is_empty():
 			continue
-		var s: AudioStream = streams[0]
-		if s is AudioStreamOggVorbis:
-			s.loop = true
-		var p := AudioStreamPlayer.new()
-		p.bus = &"Ambiente"
-		p.stream = s
-		p.volume_db = SILENT_DB
-		add_child(p)
-		p.play()
-		create_tween().tween_property(p, ^"volume_db", 0.0, fade)
-		_amb[id] = p
+		_amb[id] = _voice(&"Ambiente", _looped(streams.pick_random()))
+		_fade(_amb[id], 0.0, fade)

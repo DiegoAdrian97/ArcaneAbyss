@@ -14,7 +14,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func to_menu() -> void:
-	SaveService.autosave()
+	SaveService.save_on_exit()
 	UiManager.close_all()
 	await _change(MENU)
 	UiManager.hide_hud()

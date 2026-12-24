@@ -2,6 +2,7 @@ extends Node
 ## Autoload InventoryService: opera sobre GameSession.character. Errores como StringName ("" = ok).
 
 const RARITY_ORDER := {&"mitico": 0, &"legendario": 1, &"raro": 2, &"magico": 3, &"comun": 4}
+const PITY_KILLS := 10
 ## Restricción mítica -> ranura que debe quedar vacía.
 const RESTRICTIONS := {&"sin_arma_secundaria": &"arma_secundaria", &"sin_amuleto": &"amuleto"}
 
@@ -14,10 +15,13 @@ func _ready() -> void:
 		if RARITY_ORDER.get(it.rarity, 4) <= 1:
 			_c.pity = 0
 			GameSession.world.expedition[&"standout"] = true)
-	EventBus.expedition_ended.connect(func(_d: Dictionary, _s: bool) -> void:
-		if not GameSession.world.expedition.get(&"standout", false):
+	# La piedad solo sube si la expedición valió: salió bien o hubo al menos PITY_KILLS bajas.
+	EventBus.expedition_ended.connect(func(_d: Dictionary, success: bool) -> void:
+		var e: Dictionary = GameSession.world.expedition
+		if not e.get(&"standout", false) and (success or int(e.get(&"kills", 0)) >= PITY_KILLS):
 			_c.pity += 1
-		GameSession.world.expedition[&"standout"] = false)
+		e[&"standout"] = false
+		e[&"kills"] = 0)
 
 func find(uid: String) -> ItemInstance:
 	for it: ItemInstance in _c.inventory:
@@ -47,10 +51,12 @@ func add(item: ItemInstance) -> bool:
 
 ## Como add, y además avisa que es botín (misiones, piedad).
 func loot(item: ItemInstance) -> bool:
+	# add() puede vaciar la pila original al apilar: se avisa con la copia previa.
+	var looted := ItemInstance.from_dict(item.to_dict())
 	if not add(item):
 		EventBus.toast.emit("Inventario lleno", &"mal")
 		return false
-	EventBus.item_looted.emit(item)
+	EventBus.item_looted.emit(looted)
 	return true
 
 func _put(list: Array[ItemInstance], size: int, item: ItemInstance) -> bool:
@@ -158,6 +164,7 @@ func equip(uid: String, slot: StringName = &"") -> StringName:
 	for s in out:
 		_c.inventory.append(_c.equipment[s])
 		_c.equipment.erase(s)
+	item.junk = false
 	_c.equipment[slot] = item
 	for s in out:
 		if s != slot:

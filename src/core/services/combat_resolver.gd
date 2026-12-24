@@ -60,6 +60,7 @@ func resolve(hit: HitInfo) -> HitResult:
 			if s:
 				apply_status(s, &"aturdido", 1.0, 0.0, t)
 				if t.stats.has_flag(&"parada_explosiva"):
+					s.receive(_secondary(t, amount * 1.5, &"arcano"))
 					_wave(t, s, s.world_position(), 4.0, amount * 1.5, &"arcano", [])
 			EventBus.actor_damaged.emit(t, hit, r)
 			return r
@@ -112,17 +113,21 @@ func resolve(hit: HitInfo) -> HitResult:
 		t.procs[&"ultimo_aliento"] = t.clock + 60.0
 		r.final = maxf(0.0, t.health - 1.0)
 		t.add_shield(t.max_health() * 0.25)
+	var life_before := t.health
 	t.health = maxf(0.0, t.health - r.final)
 	r.killed = t.health <= 0.0
 	if r.killed:
 		t.dead = true
-	if not dot:
-		t.last_spend = maxf(t.last_spend, t.clock - Formulas.REGEN_DELAY)
 
 	if not r.killed:
 		for st: Dictionary in hit.statuses:
 			if not r.blocked:
 				apply_status(t, StringName(st.id), float(st.get("seconds", 0.0)), float(st.get("potency", 0.0)), s, hit.position)
+	# Para atribuir al hechizo las muertes por daño en el tiempo.
+	if hit.spell:
+		for st: Dictionary in hit.spell.statuses:
+			if t.statuses.has(st.id):
+				t.statuses[st.id].origin = hit.spell.key
 
 	var tags := hit.tags.duplicate()
 	if hit.spell:
@@ -132,7 +137,7 @@ func resolve(hit: HitInfo) -> HitResult:
 	t.damaged.emit(hit, r)
 	EventBus.actor_damaged.emit(t, hit, r)
 	if s and not secondary:
-		_on_hit(s, t, hit, r)
+		_on_hit(s, t, hit, r, life_before)
 	if r.killed:
 		_on_death(s, t, hit)
 	return r
@@ -170,10 +175,10 @@ func _source_bonus(s: Combatant, t: Combatant, hit: HitInfo) -> float:
 		m *= 1.5
 	return m
 
-func _on_hit(s: Combatant, t: Combatant, hit: HitInfo, r: HitResult) -> void:
+func _on_hit(s: Combatant, t: Combatant, hit: HitInfo, r: HitResult, life_before: float) -> void:
 	var steal := s.stats.get_stat(&"robo_vida") / 100.0
 	if steal > 0.0:
-		s.heal(r.final * steal)
+		s.heal(minf(r.final, life_before) * steal)
 	if hit.tags.has(&"melee"):
 		var thorns := t.stats.get_stat(&"espinas")
 		if thorns > 0.0 and not s.dead:
@@ -196,7 +201,7 @@ func _on_death(s: Combatant, t: Combatant, hit: HitInfo) -> void:
 	emit_event(&"death", s, t, 0.0, hit.element)
 	t.died.emit(hit)
 	EventBus.actor_died.emit(t, hit)
-	if t.faction == Combatant.Faction.PLAYER:
+	if t == GameSession.player_combatant():
 		EventBus.player_died.emit()
 	if s and not s.dead:
 		s.heal(s.stats.get_stat(&"vida_al_matar"))
@@ -208,7 +213,7 @@ func _on_death(s: Combatant, t: Combatant, hit: HitInfo) -> void:
 			_wave(s, t, at, 3.5, t.max_health() * 0.15, &"fuego", [{"id": &"quemado", "seconds": 4.0, "potency": t.max_health() * 0.02}])
 		if t.has_status(&"maldito") and s.stats.has_flag(&"cosecha_sombria"):
 			s.heal(s.max_health() * 0.08)
-	t.statuses.clear()
+	t.clear_statuses()
 
 ## Combatientes vivos del mismo bando que ref (sin ref) a menos de radius, del más cercano al más lejano.
 func nearby(ref: Combatant, at: Vector3, radius: float) -> Array[Combatant]:
@@ -289,6 +294,7 @@ func tick(c: Combatant, delta: float) -> void:
 				h.can_crit = false
 				h.blockable = false
 				h.dodgeable = false
+				h.origin_spell = e.get("origin", &"")
 				c.receive(h)
 				if id == &"quemado":
 					_spread_fire(c, e)
@@ -302,12 +308,15 @@ func tick(c: Combatant, delta: float) -> void:
 	if vr > 0.0 and c.health < c.max_health():
 		c.health = minf(c.max_health(), c.health + vr * delta)
 		c.health_changed.emit(c.health, c.max_health())
-	if c.clock - c.last_spend >= Formulas.REGEN_DELAY:
+	var mana_ready := c.clock - c.last_mana_spend >= Formulas.REGEN_DELAY
+	var stamina_ready := c.clock - c.last_stamina_spend >= Formulas.REGEN_DELAY and not c.blocking
+	if mana_ready or stamina_ready:
 		var mm := c.max_mana()
 		var sm := c.max_stamina()
-		if c.mana < mm or c.stamina < sm:
-			c.mana = minf(mm, c.mana + mm * c.stats.get_stat(&"mana_regen") / 100.0 * delta)
-			if not c.blocking:
+		if (mana_ready and c.mana < mm) or (stamina_ready and c.stamina < sm):
+			if mana_ready:
+				c.mana = minf(mm, c.mana + mm * c.stats.get_stat(&"mana_regen") / 100.0 * delta)
+			if stamina_ready:
 				c.stamina = minf(sm, c.stamina + c.stats.get_stat(&"resistencia_regen") * delta)
 			c.resources_changed.emit()
 
@@ -320,4 +329,5 @@ func _spread_fire(c: Combatant, e: Dictionary) -> void:
 			e.spread = true
 			if apply_status(other, &"quemado", e.time, e.potency * 0.5, e.source if _ok(e.source) else null):
 				other.statuses[&"quemado"].spread = true
+				other.statuses[&"quemado"].origin = e.get("origin", &"")
 			return

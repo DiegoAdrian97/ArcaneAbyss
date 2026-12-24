@@ -32,7 +32,7 @@ static func from_json(v: Variant) -> Variant:
 		TYPE_ARRAY:
 			return (v as Array).map(from_json)
 		TYPE_FLOAT:
-			return int(v) if is_equal_approx(v, roundf(v)) and absf(v) < 9e15 else v
+			return int(v) if v == roundf(v) and absf(v) < 9e15 else v
 		_:
 			return v
 

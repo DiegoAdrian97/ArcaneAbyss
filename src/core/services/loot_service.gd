@@ -64,6 +64,11 @@ static func make_item(base_id: StringName, level: int = 1, rarity: StringName = 
 	if d == null:
 		push_error("Objeto inexistente: " + base_id)
 		return null
+	# Consumibles y materiales: siempre comunes de nivel 1 (apilan y su precio no escala).
+	if d.slot == &"":
+		rarity = &"comun"
+		legendary_id = &""
+		level = 1
 	var it := ItemInstance.new()
 	it.uid = new_uid(rng)
 	it.base_id = base_id

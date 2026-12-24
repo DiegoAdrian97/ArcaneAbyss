@@ -38,6 +38,6 @@ func on_dealt(r: HitResult, c: Combatant, a: Dictionary) -> void:
 	if r.final > 0.0 and c.max_mana() > 0.0:
 		var drained := minf(c.mana, MANA_DRAIN)
 		c.mana -= drained
-		c.last_spend = c.clock
+		c.last_mana_spend = c.clock
 		c.resources_changed.emit()
 		combatant.heal(drained * 0.5)

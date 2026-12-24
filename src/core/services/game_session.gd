@@ -7,6 +7,8 @@ const DEATH_LOSS := 0.5
 const DEATH_WEAR := 0.1
 ## Cada cuántos golpes (dados con arma o recibidos) se pierde 1 de durabilidad.
 const HITS_PER_WEAR := 8
+const WEAPON_HITS_PER_WEAR := 4
+const BLOCKS_PER_WEAR := 2
 
 var character: CharacterState
 var world: WorldState
@@ -66,8 +68,11 @@ func load_state(new_slot: int, c: CharacterState, w: WorldState) -> void:
 	slot = new_slot
 	character = c
 	world = w
-	in_combat = false
+	set_in_combat(false)
 	buffs.clear()
+	# La partida manda sobre el ajuste guardado (slot 0 = sin partida: se respeta la preferencia).
+	if new_slot > 0:
+		SettingsService.set_value(&"gameplay", &"difficulty", String(difficulty))
 	rebuild_stats()
 
 ## Solo fuera de combate.
@@ -214,13 +219,13 @@ func set_in_combat(on: bool) -> void:
 		EventBus.combat_state_changed.emit(on)
 
 ## Desgaste por uso: arma al pegar, armadura al recibir.
-func _wear(slots: Array[StringName]) -> void:
+func _wear(slots: Array[StringName], every: int = HITS_PER_WEAR) -> void:
 	var worn: Array = slots.filter(func(s: StringName) -> bool: return character.equipment.has(s))
 	if worn.is_empty():
 		return
 	var key: StringName = slots[0]
 	_wear_hits[key] = int(_wear_hits.get(key, 0)) + 1
-	if _wear_hits[key] < HITS_PER_WEAR:
+	if _wear_hits[key] < every:
 		return
 	_wear_hits[key] = 0
 	var it: ItemInstance = character.equipment[worn.pick_random()]
@@ -228,21 +233,30 @@ func _wear(slots: Array[StringName]) -> void:
 		it.durability -= 1
 		if it.broken():
 			EventBus.toast.emit("Se rompió: " + it.display_name(), &"mal")
-			rebuild_stats()
+		for s: StringName in worn:
+			if character.equipment[s] == it and it.broken():
+				EventBus.equipment_changed.emit(s)
 
 func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 	var src_player: bool = is_instance_valid(hit.source) and hit.source.faction == Combatant.Faction.PLAYER
-	if src_player and hit.tags.has(&"arma"):
-		_wear([&"arma_principal"])
-	if target.faction == Combatant.Faction.PLAYER and r.final > 0.0 and not hit.tags.has(&"dot"):
-		_wear([&"torso", &"cabeza", &"manos", &"piernas", &"botas", &"arma_secundaria"])
+	var me := player_combatant()
+	if me:
+		# Único lugar de desgaste por uso: arma al pegar, escudo/arma al bloquear, armadura al recibir.
+		if hit.source == me and hit.tags.has(&"arma"):
+			_wear([&"arma_principal"], WEAPON_HITS_PER_WEAR)
+		if target == me and r.blocked:
+			var guard: Array[StringName] = [&"arma_secundaria" if character.equipment.has(&"arma_secundaria") else &"arma_principal"]
+			_wear(guard, BLOCKS_PER_WEAR)
+		if target == me and r.final > 0.0 and not hit.tags.has(&"dot"):
+			_wear([&"torso", &"cabeza", &"manos", &"piernas", &"botas"])
 	if (src_player and target.faction == Combatant.Faction.ENEMY) or target.faction == Combatant.Faction.PLAYER:
 		set_in_combat(true)
 
 func _on_died(_target: Combatant, hit: HitInfo) -> void:
-	if hit.spell and is_instance_valid(hit.source) and hit.source.faction == Combatant.Faction.PLAYER:
-		discover_spell(hit.spell.key)
-		character.grimoire[hit.spell.key][&"kills"] += 1
+	var key := hit.spell.key if hit.spell else hit.origin_spell
+	if key != &"" and is_instance_valid(hit.source) and hit.source.faction == Combatant.Faction.PLAYER:
+		discover_spell(key)
+		character.grimoire[key][&"kills"] += 1
 
 func _on_spell_cast(spec: SpellSpec, caster: Combatant) -> void:
 	if caster and caster.faction == Combatant.Faction.PLAYER:
@@ -252,6 +266,8 @@ func _on_spell_cast(spec: SpellSpec, caster: Combatant) -> void:
 ## La XP de las muertes se otorga SOLO acá (los enemigos no llaman a grant_xp).
 func _on_enemy_killed(info: Dictionary) -> void:
 	character.stats_log[&"enemigos"] = int(character.stats_log.get(&"enemigos", 0)) + 1
+	if world.expedition.get(&"active", false):
+		world.expedition[&"kills"] = int(world.expedition.get(&"kills", 0)) + 1
 	var d := Database.get_def(&"enemy", StringName(info.get("id", ""))) as EnemyDefinition
 	if d:
 		var mult := 2 if info.get("elite", false) else 1
