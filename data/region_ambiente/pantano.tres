@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RegionAmbience" format=3]
+
+[ext_resource type="Script" path="res://src/gfx/region_ambience.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pantano"
+sol_color = Color(0.82, 0.86, 0.62, 1)
+sol_energia = 1.1
+cenit_dia = Color(0.12, 0.19, 0.17, 1)
+horizonte_dia = Color(0.38, 0.46, 0.32, 1)
+horizonte_noche = Color(0.05, 0.11, 0.09, 1)
+horizonte_ocaso = Color(0.55, 0.38, 0.16, 1)
+nubes = 0.7
+ambiente_dia = Color(0.36, 0.48, 0.38, 1)
+ambiente_noche = Color(0.12, 0.24, 0.24, 1)
+niebla_color = Color(0.3, 0.4, 0.28, 1)
+niebla_densidad = 0.018
+niebla_altura = 1.5
+niebla_altura_densidad = 0.35
+volumetrica = 0.045
+volumetrica_albedo = Color(0.6, 0.75, 0.55, 1)
+color_region = Color(0.47, 0.52, 0.45, 1)
+musgo = 0.6
+humedad = 0.55
+viento = 0.25
+motas = 0.6
+motas_color = Color(0.55, 1, 0.5, 0.8)
+clima = &"niebla"

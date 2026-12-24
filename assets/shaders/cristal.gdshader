@@ -1,0 +1,45 @@
+shader_type spatial;
+render_mode cull_back, specular_schlick_ggx;
+#include "res://assets/shaders/comun.gdshaderinc"
+// Arcane crystal / glowing glass: faceted, fake parallax interior, fresnel rim.
+
+uniform vec3 color : source_color = vec3(1.0, 0.184, 0.702);
+uniform vec3 cuerpo : source_color = vec3(0.07, 0.04, 0.09);
+uniform float energia = 3.5;
+uniform float interior_escala = 0.55;
+uniform float pulso = 0.25;
+uniform float facetas : hint_range(0.0, 1.0) = 1.0;
+uniform float rugosidad = 0.07;
+
+varying vec3 o_pos;
+varying vec3 o_cam;
+varying float fase;
+
+void vertex() {
+	vec3 sc = vec3(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz), length(MODEL_MATRIX[2].xyz));
+	o_pos = VERTEX * sc;
+	o_cam = (inverse(MODEL_MATRIX) * vec4(CAMERA_POSITION_WORLD, 1.0)).xyz * sc;
+	fase = dot(MODEL_MATRIX[3].xyz, vec3(1.3, 0.7, 2.1));
+}
+
+void fragment() {
+	vec3 flat_n = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)));
+	if (dot(flat_n, VIEW) < 0.0) flat_n = -flat_n;
+	NORMAL = normalize(mix(NORMAL, flat_n, facetas));
+	vec3 ray = normalize(o_pos - o_cam);
+	float inner = 0.0;
+	for (int i = 1; i <= 3; i++) {
+		vec3 p = (o_pos + ray * 0.22 * float(i)) * interior_escala;
+		float a = ruido(p.xy + vec2(p.z * 0.6, TIME * 0.015 * float(i))).r;
+		float b = ruido(p.zy * 1.3 - vec2(TIME * 0.011, p.x * 0.5)).g;
+		inner += smoothstep(0.50, 0.85, a * 0.6 + b * 0.55) / float(i);
+	}
+	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.5);
+	float beat = 1.0 + sin(TIME * 1.7 + fase) * pulso;
+	// Facet-dependent value so each face reads separately.
+	float face = fract(dot(floor(flat_n * 3.0 + 0.5), vec3(0.37, 0.61, 0.23))) ;
+	ALBEDO = cuerpo + color * 0.08;
+	ROUGHNESS = rugosidad;
+	SPECULAR = 0.8;
+	EMISSION = color * (0.06 + face * 0.22 + inner * 0.6 + fres * 0.9) * energia * beat + vec3(fres * inner * 0.6) * energia * 0.2;
+}

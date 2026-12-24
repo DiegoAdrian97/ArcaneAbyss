@@ -1,0 +1,329 @@
+class_name MaterialLibrary
+## Shared materials by name. `apply()` swaps the empty GLB materials for these.
+
+const PBR := "res://assets/textures/pbr/%s_%s.png"
+const SHADERS := "res://assets/shaders/%s.gdshader"
+
+## Placeholder colour (02_arte palette) used when a PBR set is missing: also the list of known sets.
+const SETS: Dictionary = {
+	"piedra_tallada": "5b5a58", "piedra_sillar": "6f6a63", "piedra_rustica": "55524e", "losa": "4f4d4b",
+	"adoquin": "55514c", "roca": "45474a", "madera_tabla": "6a5440", "madera_viga": "4a3a2c",
+	"corteza": "41342a", "corteza_muerta": "55504a", "teja": "5a3b33", "paja": "8a7444", "revoque": "8d8371",
+	"hierro": "3d4046", "bronce": "7a5c34", "oro": "b08a3a", "cuero": "4a3526", "tela": "55343a",
+	"hueso": "b8ab8e", "cera": "c9b98f", "obsidiana": "1c1a22", "marmol_aguja": "8b8a90", "hielo": "8fb4c8",
+	"cristal": "6a3a78", "ladrillo_oscuro": "3f322f",
+}
+const TERRAIN_LAYERS: Array[String] = ["suelo_bosque", "pasto_tierra", "sendero", "barro", "ceniza", "roca",
+	"grava", "adoquin", "nieve", "hielo_suelo", "roca_helada", "musgo", "roca_volcanica", "suelo_fungico",
+	"arena_cristal", "losa_rota"]
+const TERRAIN_COLORS: Array[String] = ["35331f", "4b4a2a", "5a4732", "33291f", "5d5955", "4d4c4b", "605a52",
+	"55514c", "b4bfcd", "7fa6bd", "67727c", "3d4826", "2b2321", "2f3a3d", "6a5a7a", "4a4846"]
+const METALS: Array[String] = ["hierro", "bronce", "oro"]
+## Foliage card materials: name -> [leaf colour, translucency, wind]
+const FOLIAGE: Dictionary = {
+	"hojas": ["46512c", "7d8c33", 1.0], "hojas_oscuras": ["313d27", "52682e", 1.0],
+	"hojas_pantano": ["43492f", "6f7a3a", 1.0], "agujas": ["2c3c30", "49603a", 0.6],
+	"agujas_nevadas": ["55675f", "6d8a80", 0.5], "helecho": ["3c5229", "79993a", 0.9],
+	"arbusto": ["3f4a2a", "6d8230", 0.8], "flor": ["8a6f8c", "b07ab0", 0.9], "junco": ["5b5a32", "8c8a40", 1.2],
+	"nenufar": ["35452b", "5c7a34", 0.1], "enredadera": ["38482a", "66803a", 0.3],
+}
+const ELEMENT_COLORS: Dictionary = {
+	"fuego": "ff7a1a", "hielo": "4fe3ff", "electricidad": "a56bff", "oscuridad": "6a1fb0",
+	"arcano": "ff2fb3", "gravedad": "3a3cff",
+}
+
+static var _cache: Dictionary = {}
+static var _noise: ImageTexture
+static var _waves: ImageTexture
+static var _terrain: Array[TextureLayered] = []
+
+
+## Binds the global noise sampler. Safe to call often.
+static func init_globals() -> void:
+	if _noise == null:
+		_noise = _make_noise_rgba()
+		RenderingServer.global_shader_parameter_set(&"g_ruido", _noise)
+
+
+static func get_material(name: StringName) -> Material:
+	init_globals()
+	if _cache.has(name):
+		return _cache[name]
+	var m := _build(String(name))
+	if m != null:
+		m.resource_name = name
+	_cache[name] = m
+	return m
+
+
+## Replaces every surface whose material (or surface) name is known. Unknown names are left alone.
+static func apply(root: Node) -> void:
+	var mi := root as MeshInstance3D
+	if mi != null and mi.mesh != null:
+		for i in mi.mesh.get_surface_count():
+			var shared := get_material(_surface_name(mi.mesh, i))
+			if shared != null:
+				mi.set_surface_override_material(i, shared)
+	var mmi := root as MultiMeshInstance3D
+	if mmi != null and mmi.multimesh != null and mmi.multimesh.mesh != null:
+		var mesh := mmi.multimesh.mesh
+		for i in mesh.get_surface_count():
+			var shared := get_material(_surface_name(mesh, i))
+			if shared != null:
+				mesh.surface_set_material(i, shared)
+	for child in root.get_children():
+		apply(child)
+
+
+static func _surface_name(mesh: Mesh, i: int) -> StringName:
+	var m := mesh.surface_get_material(i)
+	if m != null and m.resource_name != "":
+		return StringName(m.resource_name)
+	var am := mesh as ArrayMesh
+	return StringName(am.surface_get_name(i)) if am != null else &""
+
+
+static func _build(n: String) -> Material:
+	if SETS.has(n) and n != "cristal" and n != "hielo":
+		return _surface(n)
+	if FOLIAGE.has(n):
+		return _foliage(n)
+	if n.begins_with("cristal"):
+		var el := n.trim_prefix("cristal_")
+		return _crystal(Color(String(ELEMENT_COLORS.get(el, "ff2fb3"))), 3.2)
+	match n:
+		"vidrio_luz":
+			var g := _crystal(Color("ffae52"), 3.0)
+			g.set_shader_parameter(&"facetas", 0.15)
+			g.set_shader_parameter(&"pulso", 0.05)
+			return g
+		"hielo":
+			var h := _crystal(Color("4fe3ff"), 0.55)
+			h.set_shader_parameter(&"cuerpo", Color(0.16, 0.30, 0.40))
+			h.set_shader_parameter(&"pulso", 0.0)
+			return h
+		"runa":
+			return _glow("cristal", Color("ff2fb3"), 4.0)
+		"brasa":
+			return _glow("roca", Color("ff5a0a"), 3.0)
+		"vela":
+			return _glow("cera", Color("ffb45a"), 0.5)
+		"llama":
+			return _glow("cera", Color("ff7a14"), 4.0)
+		"hongo":
+			var f := _glow("cera", Color("35d6b0"), 2.4)
+			f.set_shader_parameter(&"tinte", Color(0.35, 0.55, 0.55))
+			return f
+		"lava":
+			return shader_material("lava")
+		"pasto":
+			return shader_material("pasto")
+		"agua", "agua_rio", "agua_pantano", "agua_hielo":
+			return water(StringName(n))
+	return null
+
+
+static func shader_material(shader: String) -> ShaderMaterial:
+	init_globals()
+	var m := ShaderMaterial.new()
+	m.shader = load(SHADERS % shader)
+	return m
+
+
+static func _surface(set_name: String) -> ShaderMaterial:
+	var m := shader_material("entorno")
+	m.set_shader_parameter(&"albedo_tex", _pbr(set_name, "albedo"))
+	m.set_shader_parameter(&"normal_tex", _pbr(set_name, "normal"))
+	m.set_shader_parameter(&"orm_tex", _pbr(set_name, "orm"))
+	if set_name in METALS:
+		m.set_shader_parameter(&"metal", 1.0)
+		m.set_shader_parameter(&"acumula", 0.3)
+		m.set_shader_parameter(&"variacion", 0.4)
+	if set_name in ["cuero", "tela", "hueso", "cera", "oro"]:
+		m.set_shader_parameter(&"acumula", 0.0)
+	return m
+
+
+static func _glow(set_name: String, color: Color, energy: float) -> ShaderMaterial:
+	var m := _surface(set_name)
+	m.set_shader_parameter(&"emision", color)
+	m.set_shader_parameter(&"emision_energia", energy)
+	m.set_shader_parameter(&"acumula", 0.0)
+	return m
+
+
+static func _crystal(color: Color, energy: float) -> ShaderMaterial:
+	var m := shader_material("cristal")
+	m.set_shader_parameter(&"color", color)
+	m.set_shader_parameter(&"energia", energy)
+	return m
+
+
+## Presets: agua, agua_rio, agua_pantano, agua_hielo.
+static func water(preset: StringName) -> ShaderMaterial:
+	var m := shader_material("agua")
+	if _waves == null:
+		var fn := FastNoiseLite.new()
+		fn.seed = 11
+		fn.frequency = 0.03
+		fn.fractal_octaves = 4
+		var img := fn.get_seamless_image(256, 256)
+		img.convert(Image.FORMAT_RGBA8)
+		img.bump_map_to_normal_map(5.0)
+		img.generate_mipmaps()
+		_waves = ImageTexture.create_from_image(img)
+	m.set_shader_parameter(&"normal_olas", _waves)
+	var p: Dictionary = {}
+	match preset:
+		&"agua_pantano":
+			p = {"color_somero": Color("3b4526"), "color_profundo": Color("101608"), "color_espuma": Color("6f7a4a"),
+				"claridad": 0.6, "olas_fuerza": 0.16, "flujo": Vector2(0.004, 0.003), "espuma_ancho": 0.25,
+				"refraccion": 0.01, "rugosidad": 0.1}
+		&"agua_rio":
+			p = {"color_somero": Color("3f625c"), "color_profundo": Color("0c2430"), "claridad": 1.8,
+				"olas_fuerza": 0.65, "flujo": Vector2(0.09, 0.02), "espuma_ancho": 0.5}
+		&"agua_hielo":
+			p = {"color_somero": Color("7aa9bd"), "color_profundo": Color("14374c"), "color_espuma": Color("c8dbe6"),
+				"claridad": 1.2, "olas_fuerza": 0.12, "hielo": 1.0, "espuma_ancho": 0.4}
+	for k: String in p:
+		m.set_shader_parameter(k, p[k])
+	return m
+
+
+static func _foliage(n: String) -> ShaderMaterial:
+	var d: Array = FOLIAGE[n]
+	var m := shader_material("follaje")
+	var tex: Texture2D
+	if ResourceLoader.exists(PBR % [n, "albedo"]):
+		tex = load(PBR % [n, "albedo"])
+	else:
+		tex = _leaf_card(Color(String(d[0])), n.begins_with("agujas"))
+	m.set_shader_parameter(&"albedo_tex", tex)
+	m.set_shader_parameter(&"translucidez", Color(String(d[1])))
+	m.set_shader_parameter(&"viento", float(d[2]))
+	return m
+
+
+## Terrain material. `layers`: the 8 layer indices (TERRAIN_LAYERS) weighted by control0.rgba + control1.rgba.
+static func terrain_material(control0: Texture2D, control1: Texture2D, layers: PackedInt32Array,
+		origin: Vector2, size: Vector2, cliff_layer: int = 5) -> ShaderMaterial:
+	var m := shader_material("terreno")
+	if _terrain.is_empty():
+		for kind: String in ["albedo", "normal", "orm"]:
+			_terrain.append(_terrain_array(kind))
+	m.set_shader_parameter(&"terreno_albedo", _terrain[0])
+	m.set_shader_parameter(&"terreno_normal", _terrain[1])
+	m.set_shader_parameter(&"terreno_orm", _terrain[2])
+	m.set_shader_parameter(&"control0", control0)
+	m.set_shader_parameter(&"control1", control1)
+	var ids := layers.duplicate()
+	ids.resize(8)
+	m.set_shader_parameter(&"capas", ids)
+	m.set_shader_parameter(&"capa_acantilado", cliff_layer)
+	m.set_shader_parameter(&"terreno_origen", origin)
+	m.set_shader_parameter(&"terreno_tam", size)
+	return m
+
+
+## The vertical strip should be imported as Texture2DArray (1x16); a plain texture is sliced at runtime.
+static func _terrain_array(kind: String) -> TextureLayered:
+	var path := "res://assets/textures/pbr/terreno_%s.png" % kind
+	var images: Array[Image] = []
+	if ResourceLoader.exists(path):
+		var res: Resource = load(path)
+		if res is TextureLayered:
+			return res
+		# shortcut: uncompressed VRAM when the strip is not imported as array; fix the .import to reclaim it.
+		var strip := (res as Texture2D).get_image()
+		if strip.is_compressed():
+			strip.decompress()
+		strip.clear_mipmaps()
+		var side := strip.get_width()
+		for i in TERRAIN_LAYERS.size():
+			images.append(strip.get_region(Rect2i(0, i * side, side, side)))
+	else:
+		for i in TERRAIN_LAYERS.size():
+			images.append(_placeholder_image(Color(TERRAIN_COLORS[i]), kind, i))
+	for img in images:
+		img.generate_mipmaps(kind == "normal")
+	var arr := Texture2DArray.new()
+	arr.create_from_images(images)
+	return arr
+
+
+static func _pbr(set_name: String, kind: String) -> Texture2D:
+	var path := PBR % [set_name, kind]
+	if ResourceLoader.exists(path):
+		return load(path)
+	var img := _placeholder_image(Color(String(SETS[set_name])), kind, set_name.hash())
+	img.generate_mipmaps(kind == "normal")
+	return ImageTexture.create_from_image(img)
+
+
+static func _placeholder_image(color: Color, kind: String, seed_value: int) -> Image:
+	var fn := FastNoiseLite.new()
+	fn.seed = seed_value
+	fn.frequency = 0.02
+	fn.fractal_octaves = 4
+	var img := fn.get_seamless_image(256, 256)
+	img.convert(Image.FORMAT_RGBA8)
+	if kind == "normal":
+		img.bump_map_to_normal_map(4.0)
+		return img
+	var data := img.get_data()
+	var orm := kind == "orm"
+	for i in range(0, data.size(), 4):
+		var v := data[i] / 255.0
+		if orm:
+			# R = AO, G = roughness, B = height (terrain) — metal is scaled by the `metal` uniform.
+			data[i] = int(lerpf(0.7, 1.0, v) * 255.0)
+			data[i + 1] = 215
+			data[i + 2] = int(v * 255.0)
+		else:
+			var k := 0.8 + v * 0.4
+			data[i] = mini(int(color.r * k * 255.0), 255)
+			data[i + 1] = mini(int(color.g * k * 255.0), 255)
+			data[i + 2] = mini(int(color.b * k * 255.0), 255)
+	return Image.create_from_data(256, 256, false, Image.FORMAT_RGBA8, data)
+
+
+static func _make_noise_rgba() -> ImageTexture:
+	var out := PackedByteArray()
+	out.resize(256 * 256 * 4)
+	for c in 4:
+		var fn := FastNoiseLite.new()
+		fn.seed = 101 + c * 17
+		fn.frequency = 0.02 if c < 3 else 0.09
+		fn.fractal_octaves = 4
+		var img := fn.get_seamless_image(256, 256)
+		img.convert(Image.FORMAT_L8)
+		var data := img.get_data()
+		for i in data.size():
+			out[i * 4 + c] = data[i]
+	var full := Image.create_from_data(256, 256, false, Image.FORMAT_RGBA8, out)
+	full.generate_mipmaps()
+	return ImageTexture.create_from_image(full)
+
+
+## Procedural alpha card (a cluster of leaves or needles) until a painted one exists.
+static func _leaf_card(color: Color, needles: bool) -> ImageTexture:
+	var img := Image.create_empty(256, 256, false, Image.FORMAT_RGBA8)
+	img.fill(Color(color, 0.0))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(color)
+	for i in (260 if needles else 120):
+		var c := Vector2.from_angle(rng.randf() * TAU) * sqrt(rng.randf()) * 104.0 + Vector2(128, 128)
+		var dir := Vector2.from_angle((c - Vector2(128, 128)).angle() + rng.randf_range(-0.7, 0.7))
+		var half := Vector2(rng.randf_range(16.0, 27.0), rng.randf_range(2.0, 3.0) if needles else rng.randf_range(7.0, 12.0))
+		var shade := rng.randf_range(0.65, 1.45)
+		var r := int(half.x) + 1
+		for y in range(maxi(int(c.y) - r, 0), mini(int(c.y) + r, 256)):
+			for x in range(maxi(int(c.x) - r, 0), mini(int(c.x) + r, 256)):
+				var q := Vector2(x, y) - c
+				var lx := q.dot(dir) / half.x
+				var ly := q.dot(dir.orthogonal()) / half.y
+				if lx * lx + ly * ly <= 1.0:
+					var k := shade * (1.0 if ly > 0.12 else 0.78) * (1.25 if absf(ly) < 0.12 else 1.0)
+					img.set_pixel(x, y, Color(color.r * k, color.g * k, color.b * k, 1.0))
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)

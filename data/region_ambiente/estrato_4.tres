@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RegionAmbience" format=3]
+
+[ext_resource type="Script" path="res://src/gfx/region_ambience.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"estrato_4"
+interior = true
+ambiente_dia = Color(0.26, 0.4, 0.68, 1)
+ambiente_energia = 0.8
+niebla_color = Color(0.11, 0.2, 0.36, 1)
+niebla_densidad = 0.012
+volumetrica = 0.022
+volumetrica_albedo = Color(0.65, 0.8, 1, 1)
+volumetrica_emision = Color(0.008, 0.016, 0.035, 1)
+color_region = Color(0.45, 0.5, 0.57, 1)
+nieve = 0.55
+viento = 0.6
+motas = 0.5
+motas_color = Color(0.6, 0.85, 1, 0.8)
+motas_suben = true

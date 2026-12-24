@@ -1,0 +1,481 @@
+class_name Atmosphere
+extends Node3D
+## Sky, lights, fog, post overlay, day/night and weather. Instance scenes/gfx/atmosphere.tscn once per world.
+## In group "atmosfera". Reads GameSession.world (hour, weather) when it exists.
+
+signal trueno(distancia: float) ## metres; AudioService delays the thunder by distancia / 340.
+
+const HOURS_PER_SECOND := 24.0 / (24.0 * 60.0)
+## nubes, fog mult, volumetric mult, sun mult, rain, snow, ash, wetness, wind add, lightning
+const WEATHER: Dictionary = {
+	&"despejado": [0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+	&"niebla": [0.2, 3.6, 2.4, 0.55, 0.0, 0.0, 0.0, 0.15, -0.2, 0.0],
+	&"lluvia": [0.45, 1.9, 1.3, 0.35, 0.7, 0.0, 0.0, 1.0, 0.2, 0.0],
+	&"tormenta": [0.55, 2.3, 1.6, 0.18, 1.0, 0.0, 0.0, 1.0, 0.7, 1.0],
+	&"ceniza": [0.35, 2.2, 1.7, 0.55, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0],
+	&"nieve": [0.4, 2.0, 1.3, 0.55, 0.0, 0.7, 0.0, 0.0, 0.1, 0.0],
+	&"ventisca": [0.55, 5.0, 2.6, 0.28, 0.0, 1.0, 0.0, 0.0, 1.2, 0.0],
+}
+
+@export var region_id: StringName = &"valle"
+@export_range(0.0, 24.0) var hora := 13.0 ## used when there is no GameSession
+@export var avanzar_hora := true
+@export var clima_inicial: StringName = &""
+
+var region: RegionAmbience
+var clima: StringName = &"despejado"
+var env: Environment
+var sun: DirectionalLight3D
+var moon: DirectionalLight3D
+
+var _sky_mat: ShaderMaterial
+var _post_mat: ShaderMaterial
+var _flash_light: DirectionalLight3D
+var _w: PackedFloat32Array
+var _rain: GPUParticles3D
+var _snow: GPUParticles3D
+var _ash: GPUParticles3D
+var _motes: GPUParticles3D
+var _wet := 0.0
+var _flash := 0.0
+var _damage := 0.0
+var _damage_color := Color(0.7, 0.05, 0.03)
+var _low_health := 0.0
+var _curse := 0.0
+var _next_bolt := 6.0
+var _last_hour_emitted := -1
+
+
+func _ready() -> void:
+	add_to_group(&"atmosfera")
+	MaterialLibrary.init_globals()
+	_build_nodes()
+	var world := _world()
+	if world != null:
+		hora = float(world.get("hour"))
+		region_id = world.get("region") if String(world.get("region")) != "" else region_id
+		if clima_inicial == &"" and String(world.get("weather")) != "":
+			clima_inicial = StringName(world.get("weather"))
+	set_region(region_id)
+	set_weather(clima_inicial if clima_inicial != &"" else region.clima, 0.0)
+	_wet = maxf(region.humedad, _w[7])
+	_connect_bus(&"screen_flash", func(color: Color, strength: float) -> void: flash_screen(color, strength))
+	_connect_bus(&"weather_changed", func(id: StringName) -> void:
+		if id != clima:
+			set_weather(id))
+	_connect_bus(&"region_entered", func(id: StringName) -> void:
+		if ResourceLoader.exists("res://data/region_ambiente/%s.tres" % id):
+			set_region(id))
+	var quality := get_node_or_null(^"/root/GfxQuality")
+	if quality != null:
+		quality.connect(&"changed", _apply_quality)
+	_apply_quality()
+	_update(1000.0)
+
+
+func set_region(id: StringName) -> void:
+	region_id = id
+	region = load("res://data/region_ambiente/%s.tres" % id) as RegionAmbience
+	if region == null:
+		region = RegionAmbience.new()
+	var indoor := region.interior
+	env.background_mode = Environment.BG_COLOR if indoor else Environment.BG_SKY
+	env.background_color = region.niebla_color * 0.35
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_BG if indoor else Environment.REFLECTION_SOURCE_SKY
+	_tint_particles(_motes, region.motas_color)
+	var motes_mat := _motes.process_material as ParticleProcessMaterial
+	motes_mat.gravity = Vector3(0, 0.12 if region.motas_suben else -0.02, 0)
+
+
+func set_weather(id: StringName, seconds: float = 8.0) -> void:
+	if not WEATHER.has(id):
+		push_warning("clima desconocido: %s" % id)
+		return
+	clima = id
+	var target := PackedFloat32Array(WEATHER[id])
+	if seconds <= 0.0 or _w.is_empty():
+		_w = target
+		_wet = target[7]
+	else:
+		var from := _w.duplicate()
+		var tw := create_tween()
+		tw.tween_method(func(t: float) -> void:
+			for i in target.size():
+				_w[i] = lerpf(from[i], target[i], t), 0.0, 1.0, seconds)
+	var world := _world()
+	if world != null:
+		world.set("weather", id)
+		var bus := get_node_or_null(^"/root/EventBus")
+		if bus != null and bus.has_signal(&"weather_changed"):
+			bus.emit_signal(&"weather_changed", id)
+
+
+## Damage/heal/any full-screen tint; strength 0..1.
+func flash_screen(color: Color, strength: float) -> void:
+	_damage_color = color
+	_damage = maxf(_damage, clampf(strength, 0.0, 1.0) * (0.3 if _reduce_flashes() else 1.0))
+
+
+## Only needed when there is no GameSession.player to poll.
+func set_health_ratio(ratio: float) -> void:
+	_low_health = 1.0 - smoothstep(0.12, 0.45, ratio)
+
+
+func set_curse(amount: float) -> void:
+	_curse = clampf(amount, 0.0, 1.0)
+
+
+func _process(delta: float) -> void:
+	_update(delta)
+
+
+func _update(delta: float) -> void:
+	_advance_hour(delta)
+	var cam := get_viewport().get_camera_3d()
+	var indoor := region.interior
+	var sun_angle := (hora - 6.0) / 12.0 * PI
+	var sun_dir := Vector3(cos(sun_angle), sin(sun_angle) * 0.82, 0.42).normalized()
+	var elev := sun_dir.y
+	var day := smoothstep(-0.05, 0.3, elev)
+	var dusk := 1.0 - smoothstep(0.02, 0.45, absf(elev))
+	var night := 1.0 - smoothstep(-0.12, 0.12, elev)
+	var moon_dir := Vector3(-cos(sun_angle) * 0.6, maxf(0.45, -sin(sun_angle) * 0.8), -0.5).normalized()
+	var cloud := clampf(region.nubes + _w[0], 0.0, 1.0)
+
+	# Lights
+	var sun_energy := 0.0 if indoor else region.sol_energia * smoothstep(-0.02, 0.16, elev) * _w[3]
+	var moon_energy := 0.0 if indoor else region.luna_energia * night * lerpf(1.0, _w[3], 0.5)
+	var sun_color := region.sol_ocaso.lerp(region.sol_color, smoothstep(0.04, 0.55, elev))
+	_aim(sun, Vector3(sun_dir.x, maxf(sun_dir.y, 0.09), sun_dir.z), sun_color, sun_energy)
+	_aim(moon, moon_dir, region.luna_color, moon_energy)
+	moon.shadow_enabled = not sun.visible
+
+	# Sky
+	var zenith := region.cenit_noche.lerp(region.cenit_dia, day)
+	var horizon := region.horizonte_noche.lerp(region.horizonte_dia, day).lerp(region.horizonte_ocaso, dusk * 0.9)
+	var overcast := clampf(1.0 - _w[3], 0.0, 1.0)
+	var grey := Color(0.3, 0.32, 0.36) * lerpf(0.22, 1.0, day)
+	zenith = zenith.lerp(grey * 0.8, overcast * 0.75)
+	horizon = horizon.lerp(grey * 1.25, overcast * 0.75)
+	_sky_mat.set_shader_parameter(&"cenit", zenith)
+	_sky_mat.set_shader_parameter(&"horizonte", horizon)
+	_sky_mat.set_shader_parameter(&"suelo", horizon.darkened(0.7))
+	_sky_mat.set_shader_parameter(&"sol_dir", sun_dir)
+	_sky_mat.set_shader_parameter(&"sol_color", sun_color)
+	_sky_mat.set_shader_parameter(&"sol_visible", smoothstep(-0.1, 0.05, elev) * (1.0 - overcast))
+	_sky_mat.set_shader_parameter(&"luna_dir", moon_dir)
+	_sky_mat.set_shader_parameter(&"luna_visible", night * (1.0 - overcast))
+	_sky_mat.set_shader_parameter(&"estrellas", night * (1.0 - overcast))
+	_sky_mat.set_shader_parameter(&"aurora", region.aurora * night * (1.0 - overcast))
+	_sky_mat.set_shader_parameter(&"nubes", cloud)
+	var lit := Color(0.14, 0.17, 0.28).lerp(Color(0.9, 0.86, 0.82), day).lerp(region.horizonte_ocaso.lightened(0.25), dusk * 0.8)
+	_sky_mat.set_shader_parameter(&"nube_luz", lit.lerp(grey * 1.5, overcast))
+	_sky_mat.set_shader_parameter(&"nube_sombra", zenith.lerp(horizon, 0.5) * 0.75)
+	_sky_mat.set_shader_parameter(&"fractura", region.fractura * lerpf(0.55, 1.0, 1.0 - day) * (1.0 - overcast * 0.6))
+
+	# Ambient and fog
+	var ambient := region.ambiente_dia if indoor else region.ambiente_noche.lerp(region.ambiente_dia, day).lerp(region.horizonte_ocaso, dusk * 0.18)
+	env.ambient_light_color = ambient
+	env.ambient_light_energy = region.ambiente_energia * lerpf(1.0, 1.2, overcast) + _flash * 1.2
+	var fog := region.niebla_color
+	if not indoor:
+		fog = region.niebla_color * lerpf(0.16, 1.0, day)
+		fog = fog.lerp(horizon, 0.45)
+	if clima == &"ceniza":
+		fog = fog.lerp(Color(0.24, 0.19, 0.16) * lerpf(0.3, 1.0, day), 0.6)
+	env.fog_light_color = fog
+	env.fog_density = region.niebla_densidad * _w[1]
+	env.fog_height = region.niebla_altura
+	env.fog_height_density = region.niebla_altura_densidad * _w[1]
+	env.fog_sun_scatter = 0.0 if indoor else 0.3 * (1.0 - overcast)
+	env.volumetric_fog_density = region.volumetrica * _w[2]
+	env.volumetric_fog_albedo = region.volumetrica_albedo
+	env.volumetric_fog_emission = region.volumetrica_emision if indoor else fog * 0.012
+	env.tonemap_exposure = region.exposicion * lerpf(1.12, 1.0, day if not indoor else 1.0)
+
+	# Weather, surfaces, particles
+	var target_wet := maxf(region.humedad, _w[7])
+	_wet = move_toward(_wet, target_wet, delta * (0.12 if target_wet > _wet else 0.02))
+	var outdoor := 0.0 if indoor else 1.0
+	var wind := maxf(region.viento + _w[8], 0.05)
+	var gust := sin(Time.get_ticks_msec() * 0.00043) * 0.5 + 0.5
+	RenderingServer.global_shader_parameter_set(&"g_humedad", _wet)
+	RenderingServer.global_shader_parameter_set(&"g_nieve", clampf(region.nieve + _w[5] * outdoor * 0.4, 0.0, 1.0))
+	RenderingServer.global_shader_parameter_set(&"g_ceniza", clampf(region.ceniza + _w[6] * outdoor * 0.45, 0.0, 1.0))
+	RenderingServer.global_shader_parameter_set(&"g_musgo", region.musgo)
+	RenderingServer.global_shader_parameter_set(&"g_viento", Vector4(0.86, 0.5, wind, gust * wind))
+	RenderingServer.global_shader_parameter_set(&"g_tiempo_dia", hora)
+	RenderingServer.global_shader_parameter_set(&"g_color_region", region.color_region)
+	var center := cam.global_position if cam != null else global_position
+	var forward := -cam.global_basis.z if cam != null else Vector3.FORWARD
+	forward.y = 0.0
+	center += forward.normalized() * 6.0
+	_drive(_rain, _w[4] * outdoor, center + Vector3(0, 9, 0))
+	_drive(_snow, _w[5] * outdoor, center + Vector3(0, 6, 0))
+	_drive(_ash, _w[6] * outdoor, center + Vector3(0, 4, 0))
+	_drive(_motes, region.motas * (1.0 - _w[4] * outdoor), center + Vector3(0, 0.5, 0))
+	var player := _player()
+	var player_pos := Vector3(0, -1000, 0)
+	if player != null:
+		player_pos = player.global_position
+	elif cam != null:
+		player_pos = cam.global_position - Vector3(0, 1.7, 0)
+	RenderingServer.global_shader_parameter_set(&"g_jugador_pos", player_pos)
+
+	_update_lightning(delta, outdoor)
+	_update_post(delta, player)
+
+
+func _update_lightning(delta: float, outdoor: float) -> void:
+	_flash = move_toward(_flash, 0.0, delta * 3.5)
+	if _w[9] * outdoor > 0.5:
+		_next_bolt -= delta
+		if _next_bolt <= 0.0:
+			_next_bolt = randf_range(5.0, 17.0)
+			strike_lightning(randf_range(80.0, 1500.0))
+	var shown := _flash * (0.6 + 0.4 * signf(sin(_flash * 23.0))) * (0.2 if _reduce_flashes() else 1.0)
+	_flash_light.visible = shown > 0.01
+	_flash_light.light_energy = shown * 2.5
+	_sky_mat.set_shader_parameter(&"destello", shown)
+
+
+func strike_lightning(distance: float) -> void:
+	_flash = 1.0
+	_flash_light.rotation = Vector3(-0.9, randf() * TAU, 0.0)
+	trueno.emit(distance)
+
+
+func _update_post(delta: float, player: Node3D) -> void:
+	if player != null:
+		var combatant := player.get_node_or_null(^"Combatant")
+		if combatant != null and combatant.has_method(&"max_health"):
+			set_health_ratio(float(combatant.get("health")) / maxf(float(combatant.call(&"max_health")), 1.0))
+			set_curse(1.0 if combatant.call(&"has_status", &"maldito") else 0.0)
+	_damage = move_toward(_damage, 0.0, delta * 2.2)
+	_post_mat.set_shader_parameter(&"vida_baja", _low_health)
+	_post_mat.set_shader_parameter(&"destello", _damage)
+	_post_mat.set_shader_parameter(&"destello_color", _damage_color)
+	_post_mat.set_shader_parameter(&"maldicion", _curse)
+	_post_mat.set_shader_parameter(&"pulso", 0.0 if _reduce_flashes() else 1.0)
+	env.adjustment_saturation = region.saturacion * (1.0 - _low_health * 0.6)
+	env.adjustment_contrast = region.contraste
+
+
+func _advance_hour(delta: float) -> void:
+	var world := _world()
+	if world != null:
+		hora = float(world.get("hour"))
+	if not avanzar_hora or delta > 100.0:
+		return
+	var next := hora + delta * HOURS_PER_SECOND
+	if next >= 24.0 and world != null:
+		world.set("day", int(world.get("day")) + 1)
+	hora = fposmod(next, 24.0)
+	if world != null:
+		world.set("hour", hora)
+	if int(hora) != _last_hour_emitted:
+		_last_hour_emitted = int(hora)
+		var bus := get_node_or_null(^"/root/EventBus")
+		if bus != null and bus.has_signal(&"hour_changed"):
+			bus.emit_signal(&"hour_changed", hora)
+
+
+func _build_nodes() -> void:
+	env = Environment.new()
+	_sky_mat = MaterialLibrary.shader_material("cielo")
+	var sky := Sky.new()
+	sky.sky_material = _sky_mat
+	sky.radiance_size = Sky.RADIANCE_SIZE_128
+	sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	env.tonemap_agx_contrast = 1.35
+	env.glow_enabled = true
+	env.glow_intensity = 0.55
+	env.glow_bloom = 0.02
+	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN
+	env.glow_hdr_threshold = 1.0
+	env.fog_enabled = true
+	env.fog_aerial_perspective = 0.3
+	env.fog_sky_affect = 0.12
+	env.volumetric_fog_anisotropy = 0.55
+	env.volumetric_fog_length = 56.0
+	env.volumetric_fog_sky_affect = 0.0
+	env.volumetric_fog_ambient_inject = 0.3
+	env.ssao_radius = 1.2
+	env.ssao_intensity = 2.6
+	env.ssao_power = 1.5
+	env.ssil_radius = 4.0
+	env.ssil_intensity = 0.9
+	env.ssr_max_steps = 48
+	env.sdfgi_use_occlusion = true
+	env.sdfgi_min_cell_size = 0.25
+	env.adjustment_enabled = true
+	var we := WorldEnvironment.new()
+	we.environment = env
+	add_child(we)
+	sun = _directional()
+	moon = _directional()
+	moon.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+	sun.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+	_flash_light = _directional()
+	_flash_light.light_color = Color(0.7, 0.75, 1.0)
+	_flash_light.shadow_enabled = false
+	_flash_light.visible = false
+
+	_rain = _particles(3500, 0.9, Vector3(14, 1, 14), Vector2(0.014, 0.6), Color(0.62, 0.72, 0.88, 0.45), false)
+	var rm := _rain.process_material as ParticleProcessMaterial
+	rm.direction = Vector3(0.12, -1, 0.06)
+	rm.spread = 2.0
+	rm.initial_velocity_min = 16.0
+	rm.initial_velocity_max = 20.0
+	rm.gravity = Vector3.ZERO
+	(_rain.draw_pass_1.surface_get_material(0) as StandardMaterial3D).billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+	_snow = _particles(3000, 6.0, Vector3(16, 4, 16), Vector2(0.045, 0.045), Color(0.9, 0.94, 1.0, 0.85), false)
+	_fall(_snow, 1.6, 0.6)
+	_ash = _particles(900, 9.0, Vector3(16, 6, 16), Vector2(0.05, 0.035), Color(0.55, 0.5, 0.47, 0.8), false)
+	_fall(_ash, 0.5, 0.9)
+	_motes = _particles(260, 9.0, Vector3(11, 3, 11), Vector2(0.035, 0.035), Color(1, 0.8, 0.5, 0.7), true)
+	_fall(_motes, 0.05, 1.2)
+
+	var layer := CanvasLayer.new()
+	layer.layer = -1
+	add_child(layer)
+	var rect := ColorRect.new()
+	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_post_mat = MaterialLibrary.shader_material("post")
+	rect.material = _post_mat
+	layer.add_child(rect)
+
+
+func _directional() -> DirectionalLight3D:
+	var l := DirectionalLight3D.new()
+	l.shadow_enabled = true
+	l.shadow_blur = 1.2
+	l.shadow_bias = 0.04
+	l.shadow_normal_bias = 1.2
+	l.directional_shadow_blend_splits = true
+	add_child(l)
+	return l
+
+
+func _aim(light: DirectionalLight3D, dir: Vector3, color: Color, energy: float) -> void:
+	light.visible = energy > 0.01
+	light.light_energy = energy
+	light.light_color = color
+	light.basis = Basis.looking_at(-dir.normalized())
+
+
+func _particles(amount: int, lifetime: float, box: Vector3, size: Vector2, color: Color, additive: bool) -> GPUParticles3D:
+	var p := GPUParticles3D.new()
+	p.amount = amount
+	p.lifetime = lifetime
+	p.preprocess = lifetime
+	p.local_coords = false
+	p.emitting = false
+	p.visibility_aabb = AABB(Vector3(-30, -30, -30), Vector3(60, 60, 60))
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var pm := ParticleProcessMaterial.new()
+	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	pm.emission_box_extents = box
+	p.process_material = pm
+	var m := StandardMaterial3D.new()
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if additive else BaseMaterial3D.BLEND_MODE_MIX
+	m.albedo_color = color
+	m.disable_receive_shadows = true
+	var g := Gradient.new()
+	g.set_color(0, Color.WHITE)
+	g.set_color(1, Color(1, 1, 1, 0))
+	g.add_point(0.45, Color(1, 1, 1, 0.9))
+	var t := GradientTexture2D.new()
+	t.gradient = g
+	t.fill = GradientTexture2D.FILL_RADIAL
+	t.fill_from = Vector2(0.5, 0.5)
+	t.fill_to = Vector2(0.5, 0.0)
+	t.width = 32
+	t.height = 32
+	m.albedo_texture = t
+	var q := QuadMesh.new()
+	q.size = size
+	q.material = m
+	p.draw_pass_1 = q
+	add_child(p)
+	return p
+
+
+func _fall(p: GPUParticles3D, speed: float, turbulence: float) -> void:
+	var pm := p.process_material as ParticleProcessMaterial
+	pm.direction = Vector3(0.3, -1, 0.2)
+	pm.spread = 25.0
+	pm.initial_velocity_min = speed * 0.6
+	pm.initial_velocity_max = speed
+	pm.gravity = Vector3(0, -0.02, 0)
+	pm.scale_min = 0.5
+	pm.scale_max = 1.3
+	pm.turbulence_enabled = true
+	pm.turbulence_noise_scale = 3.0
+	pm.turbulence_noise_strength = turbulence
+	pm.turbulence_influence_min = 0.04
+	pm.turbulence_influence_max = 0.12
+
+
+func _tint_particles(p: GPUParticles3D, color: Color) -> void:
+	var m := p.draw_pass_1.surface_get_material(0) as StandardMaterial3D
+	m.albedo_color = Color(color.r * 1.8, color.g * 1.8, color.b * 1.8, color.a)
+
+
+func _drive(p: GPUParticles3D, intensity: float, at: Vector3) -> void:
+	p.global_position = at
+	p.emitting = intensity > 0.01
+	var mult := 1.0
+	var quality := get_node_or_null(^"/root/GfxQuality")
+	if quality != null:
+		mult = float(quality.call(&"get_value", "particulas"))
+	p.amount_ratio = clampf(intensity * mult, 0.0, 1.0)
+
+
+func _apply_quality() -> void:
+	var quality := get_node_or_null(^"/root/GfxQuality")
+	if quality == null:
+		return
+	env.ssao_enabled = bool(quality.call(&"get_value", "ssao"))
+	env.ssil_enabled = bool(quality.call(&"get_value", "ssil"))
+	env.ssr_enabled = bool(quality.call(&"get_value", "ssr"))
+	env.sdfgi_enabled = bool(quality.call(&"get_value", "sdfgi")) and not region.interior
+	env.volumetric_fog_enabled = bool(quality.call(&"get_value", "volumetrica"))
+	env.glow_enabled = bool(quality.call(&"get_value", "glow"))
+	var contacts := bool(quality.call(&"get_value", "contacto"))
+	for l: DirectionalLight3D in [sun, moon]:
+		l.directional_shadow_max_distance = float(quality.call(&"get_value", "sombra_dist"))
+		var splits := int(quality.call(&"get_value", "cascadas"))
+		l.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if splits == 4 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+		l.shadow_contact_shadows_allow = contacts
+
+
+func _world() -> Object:
+	var gs := get_node_or_null(^"/root/GameSession")
+	return gs.get("world") if gs != null else null
+
+
+func _player() -> Node3D:
+	var gs := get_node_or_null(^"/root/GameSession")
+	if gs == null:
+		return null
+	var p: Variant = gs.get("player")
+	return p as Node3D if is_instance_valid(p) else null
+
+
+func _reduce_flashes() -> bool:
+	var quality := get_node_or_null(^"/root/GfxQuality")
+	return quality != null and bool(quality.call(&"setting", "reducir_destellos", false))
+
+
+func _connect_bus(sig: StringName, fn: Callable) -> void:
+	var bus := get_node_or_null(^"/root/EventBus")
+	if bus != null and bus.has_signal(sig):
+		bus.connect(sig, fn)

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RegionAmbience" format=3]
+
+[ext_resource type="Script" path="res://src/gfx/region_ambience.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ciudad"
+sol_color = Color(1, 0.82, 0.62, 1)
+cenit_dia = Color(0.16, 0.2, 0.38, 1)
+horizonte_dia = Color(0.6, 0.53, 0.55, 1)
+horizonte_ocaso = Color(0.9, 0.36, 0.3, 1)
+niebla_color = Color(0.48, 0.44, 0.55, 1)
+niebla_densidad = 0.004
+volumetrica = 0.012
+musgo = 0.12
+fractura = 1.15
+viento = 0.4
+motas = 0.2
+motas_color = Color(1, 0.5, 0.85, 0.5)
