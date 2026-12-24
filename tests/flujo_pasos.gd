@@ -28,10 +28,10 @@ func _ready() -> void:
 				var y: float = World.current.level_root.call(&"height_at", p[0], p[1]) if World.current.level_root.has_method(&"height_at") else p[4]
 				pl.global_position = Vector3(p[0], y + 0.05, p[1])
 				pl.velocity = Vector3.ZERO
-				pl.set(&"yaw", deg_to_rad(p[2]))
+				pl.look_yaw = deg_to_rad(p[2])
 				pl.rotation.y = deg_to_rad(p[2])
 				if p.size() > 3:
-					pl.set(&"pitch", deg_to_rad(p[3]))
+					pl.look_pitch = deg_to_rad(p[3])
 				pl.reset_physics_interpolation()
 				await _frames(6)
 			"cripta":
