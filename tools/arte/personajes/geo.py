@@ -467,7 +467,7 @@ class Ctx:
         B = np.cross(T, up)
         bad = np.linalg.norm(B, axis=1) < 1e-4
         B[bad] = np.cross(T[bad], (1, 0, 0))
-        B /= np.linalg.norm(B, axis=1, keepdims=True)
+        B /= np.maximum(np.linalg.norm(B, axis=1, keepdims=True), 1e-9)  # puntos repetidos en la trayectoria
         N = np.cross(B, T)
         a = np.arange(n) * 2 * math.pi / n
         rings = [path[i] + (np.cos(a + twist * i)[:, None] * B[i] + np.sin(a + twist * i)[:, None] * N[i] * squash) * radii[i]

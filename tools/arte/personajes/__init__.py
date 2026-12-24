@@ -1,8 +1,7 @@
 """Pipeline de personajes (MakeHuman CC0 + animaciones KayKit CC0). Uso:
-  1) python tools/arte/personajes/anim.py                    # humanoide.res (fuente: kaykit) -> /tmp/personajes/anim.json
-  2) python tools/arte/personajes/build.py <id>...           # glb + texturas + meta   (--preview: stills Blender)
-  3) tools/gd import && tools/gd run -s res://tools/arte/personajes/godot_build.gd -- <id>...   # .res + .tscn
-  Todo junto: tools/arte/personajes/todo.sh <id>...
+  tools/arte/personajes/todo.sh <id>... [--preview]
+  = build.py (glb + texturas + meta; genera /tmp/personajes/anim.json con anim.py si falta) -> tools/gd import
+    -> tools/arte/criaturas/godot_build.gd (.tscn + <id>_anims.res con los pies ajustados a cada cuerpo).
 Personaje nuevo = función en npcs.py (o módulo propio registrado en CHARS): recibe geo.Ctx y agrega piezas.
   ctx.body/shell/loft/tube/plate/hair… crean geometría pesada sobre el cuerpo en T; ctx.st(kind, color…) define la pintura.
   Clips extra/alias: campo `anims` del personaje {lógico: clip}; clips compuestos en anim.py (compose()).

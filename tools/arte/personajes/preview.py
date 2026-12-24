@@ -135,3 +135,29 @@ def sheet(paths, out):
         s.paste(i, (x, 0))
         x += i.width
     s.save(out)
+
+
+def mini(cid, ob, arm, maps, meta):
+    """Vista 3/4 en idle + cara, para hojas con varios personajes (sheet de *_mini.png)."""
+    from PIL import Image
+    material(ob, maps, meta)
+    cam = setup(12)
+    idle = meta["clips"]["idle"]["tracks"]
+    for n, tr in idle.items():
+        pb = arm.pose.bones[n]
+        pb.rotation_mode = "QUATERNION"
+        pb.rotation_quaternion = Quaternion(tr["q"][0])
+        if tr["p"]:
+            pb.location = Vector(tr["p"][0])
+    bpy.context.view_layer.update()
+    tmp = f"/tmp/personajes/pv/{cid}"
+    h = meta["height"]
+    shoot(cam, tmp + "_b.png", (0, 0, 1.15), 5.6, 28, (420, 760))
+    shoot(cam, tmp + "_h.png", (0, 0, meta["mouth"][2] + 0.03), 1.15, 20, (420, 420), lens=85)
+    s = Image.new("RGB", (420, 1180))
+    s.paste(Image.open(tmp + "_b.png"), (0, 0))
+    s.paste(Image.open(tmp + "_h.png"), (0, 760))
+    s.save(tmp + "_mini.png")
+    for pb in arm.pose.bones:
+        pb.rotation_quaternion = (1, 0, 0, 0)
+        pb.location = (0, 0, 0)

@@ -24,6 +24,52 @@ LOGICAL = dict(idle="Idle", idle_b="Idle_B", walk="Walking_A", talk="talk", work
                cheer="Cheer", afraid="afraid")
 
 
+# enemigos humanoides (nombres lógicos de docs/arq/02_arte.md)
+ENEMY = dict(idle="Idle_Combat", walk="Walking_A", run="Running_A", attack_a="1H_Melee_Attack_Stab",
+             attack_b="2H_Melee_Attack_Chop", attack_c="Running_B", cast="Spellcast_Shoot", cast_big="Spellcast_Raise",
+             summon="Spellcast_Summon", hit="Hit_A", stagger="Hit_B", block="Blocking", death="Death_A",
+             spawn="Spawn_Ground", taunt="Taunt", dodge="Dodge_Backward")
+ENEMY_LOOPS = ("idle", "walk", "run", "attack_c", "block")
+
+
+def is_planted(name):
+    return name.startswith("Sit_Chair") or (any(p in name for p in PLANTED + ("talk", "work", "afraid"))
+                                            and "Jump" not in name)
+
+
+def char_clips(J, clips, overrides=None, enemy=False):
+    """{lógico: {len, loop, tracks}} para un cuerpo concreto (formato de godot_build), con los pies en el piso."""
+    ours, _, _, _ = reference()
+    skel = Skel(kk.load()["rest"][:, :3, :3], np.array([J[n] for n in kk.NAMES]))
+    hips = float(J["hips"][2])
+    pts = sole_points(skel)
+    out = {}
+    for logical, src in dict(ENEMY if enemy else LOGICAL, **(overrides or {})).items():
+        c = clips[src]
+        fr = np.array(c["basis"], float)
+        if is_planted(src):
+            for f in fr:
+                lift(skel, f, -sole_z(skel, f, pts, hips), hips)
+        tracks = {n: dict(q=np.round(fr[:, i, 3:], 5).tolist(),
+                          p=np.round(fr[:, i, :3] * hips, 5).tolist() if n in ("root", "hips") else None)
+                  for i, n in enumerate(kk.NAMES)}
+        loop = logical in ENEMY_LOOPS if enemy else True
+        out[logical] = dict(len=c["len"], loop=loop, tracks=tracks)
+    return out
+
+
+def idle_to_rest(J, clips, bone, src="Idle"):
+    """(posición del hueso en idle, función punto-en-idle -> espacio de reposo): para objetos en la mano."""
+    skel = Skel(kk.load()["rest"][:, :3, :3], np.array([J[n] for n in kk.NAMES]))
+    hips = float(J["hips"][2])
+    f = np.array(clips[src]["basis"][0], float)
+    lift(skel, f, -sole_z(skel, f, sole_points(skel), hips), hips)
+    R, P = skel.fk(f, hips)
+    Rr, Pr = skel.fk(np.tile((0, 0, 0, 1.0, 0, 0, 0), (len(kk.NAMES), 1)), 1.0)
+    i = IX[bone]
+    return P[i].copy(), lambda p: Pr[i] + (np.asarray(p, float) - P[i]) @ R[i] @ Rr[i].T
+
+
 def is_loop(name):
     return any(k in name for k in LOOPS) and "Attack" not in name or name.endswith("Spinning")
 
@@ -129,10 +175,9 @@ def lift(skel, frame, delta, hips):
     frame[IX["hips"], :3] += skel.parent_frame(R, "hips").T @ (0, 0, delta) / hips
 
 
-def sole_points():
+def sole_points(skel=None):
     """Talón, metatarso y punta de cada pie, en el espacio local de su hueso."""
-    ours, _, _, _ = reference()
-    Rr, Pr = ours.fk(np.tile((0, 0, 0, 1.0, 0, 0, 0), (len(kk.NAMES), 1)), 1.0)
+    Rr, Pr = (skel or reference()[0]).fk(np.tile((0, 0, 0, 1.0, 0, 0, 0), (len(kk.NAMES), 1)), 1.0)
     out = []
     for s in "lr":
         a, t = Pr[IX[f"foot.{s}"]], Pr[IX[f"toes.{s}"]]

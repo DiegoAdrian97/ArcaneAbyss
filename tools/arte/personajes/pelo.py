@@ -18,7 +18,7 @@ def _hairline(ctx, V, front=0.072, temple=0.035, nape=-0.075):
     return z + (nape + 0.012) * smooth(1.8, 2.5, a)
 
 
-def cap(ctx, style, off=0.008, rough=0.004, budget=700, **line):
+def cap(ctx, style, off=0.012, rough=0.0025, budget=1100, **line):
     def field(V):
         return np.maximum(_hairline(ctx, V, **line) - V[:, 2], np.abs(V[:, 0]) - 0.16)
 
@@ -99,7 +99,8 @@ def short(ctx, style, n=22, length=0.085, radius=0.026, sweep=(0.3, 0.7, -0.2), 
         if p[2] < _hairline(ctx, p[None])[0] - 0.005:
             continue
         d = np.array(sweep) + (ctx.rng.uniform(-0.25, 0.25), ctx.rng.uniform(-0.2, 0.2), 0)
-        lock(ctx, style, p, d, length * ctx.rng.uniform(0.7, 1.2), radius, lift=0.006, gravity=0.45, seg=5, w="head", squash=0.3)
+        lock(ctx, style, p, d, length * ctx.rng.uniform(0.85, 1.15), radius * 1.15, lift=0.001, gravity=0.55, seg=6,
+             w="head", squash=0.35, n=6)
 
 
 def bun(ctx, style, th=math.pi, up=0.45, size=0.055):

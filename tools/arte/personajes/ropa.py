@@ -165,8 +165,8 @@ def boots(ctx, style, top=None, sole=None, trim=None, budget=420, cuff=True, poi
         ya = float(ctx.J[f"foot.{s}"][1])
         u = np.array([0, .03, .1, .25, .45, .62, .78, .9, .97, 1.0])
         ys = yb + (yf - yb) * u
-        wid = half * np.array([.25, .6, .84, .92, .9, 1.02, 1.05, .9, .6, .2])
-        hgt = np.array([.04, .075, .10, .135, .115, .08, .065, .055, .04, .022])
+        wid = half * np.array([.04, .62, .86, .93, .92, 1.02, 1.04, .9, .62, .03])
+        hgt = np.array([.03, .08, .105, .135, .115, .082, .068, .058, .042, .012])
         xs = cx + (toe_cx - cx) * smooth(0.2, 0.8, u)
         nu = 24
         th = np.arange(nu) * 2 * math.pi / nu

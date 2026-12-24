@@ -1,7 +1,9 @@
 """Ensambla personajes: cuerpo + prendas -> decimado -> UV atlas -> horneado -> assets/models/chars/<id>.glb + texturas."""
+import functools
 import json
 import math
 import os
+import subprocess
 import sys
 import time
 
@@ -12,6 +14,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
+import anim
 import geo
 import mh
 import rig
@@ -21,6 +24,8 @@ from mh import BONES
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 OUT = f"{ROOT}/assets/models/chars"
+META = "/tmp/criaturas/meta"  # formato que lee criaturas/godot_build.gd (se reusa tal cual)
+MAX_TRIS = 13700
 
 
 def mesh_data(name, V, F, UV):
@@ -195,6 +200,14 @@ def loop_data(ob, uvs, luvs, rots):
     return low
 
 
+@functools.lru_cache(None)
+def clips():
+    path = f"{TMP}/anim.json"
+    if not os.path.exists(path):
+        subprocess.run([sys.executable, anim.__file__], check=True)
+    return json.load(open(path))
+
+
 def make(cid, spec, tex_size=1024, paint_size=2048):
     """Devuelve (objeto, armadura, meta) ya horneado, en ejes de construcción (frente -Y)."""
     t0 = time.time()
@@ -205,6 +218,7 @@ def make(cid, spec, tex_size=1024, paint_size=2048):
     V, J, Wm, Wmh = rig.build(V, spec["height"], **spec.get("rig", {}))
     ctx = geo.Ctx(V, J, Wm, Wmh, detail_seed=spec.get("seed", 1))
     ctx.extra_bones = {}
+    ctx.clips = clips()
     spec["fn"](ctx)
     for m in ctx.parts:
         if m.style.get("kind") == "skin":
@@ -214,6 +228,14 @@ def make(cid, spec, tex_size=1024, paint_size=2048):
         if "edge" not in m.A:
             m.edge_distance()
     tex.vertex_ao(ctx.parts)
+    # presupuesto global: achica lo decimable para entrar en MAX_TRIS (la cabeza se toca menos: caras legibles)
+    fixed = sum(len(m.F) for m in ctx.parts if not m.budget)
+    dec = [m for m in ctx.parts if m.budget]
+    want = sum(min(len(m.F), m.budget) for m in dec if m.name != "head")
+    head = sum(min(len(m.F), m.budget) for m in dec if m.name == "head")
+    k = min(1.0, (MAX_TRIS - fixed - min(head, 2800)) / max(want, 1))
+    for m in dec:
+        m.budget = min(len(m.F), 2800) if m.name == "head" else max(int(min(len(m.F), m.budget) * k), 40)
     lows = [decimate(m) for m in ctx.parts]
     if os.environ.get("CHAR_STATS"):
         agg = {}
@@ -229,7 +251,8 @@ def make(cid, spec, tex_size=1024, paint_size=2048):
     tris = len(ob.data.polygons)
     meta = dict(id=cid, tris=tris, height=height, hips=float(J["hips"][2]), maps=sorted(maps),
                 bones=list(arm.data.bones.keys()), mouth=ctx.mouth.tolist(), chest_z=float(J["chest"][2]) + 0.1,
-                anims=spec.get("anims", {}), springs=[b for b in ctx.extra_bones], tex=tex_size)
+                anims=spec.get("anims", {}), springs=[b for b in ctx.extra_bones], tex=tex_size,
+                clips=anim.char_clips(J, clips(), spec.get("anims"), spec.get("enemy", False)))
     print(f"{cid}: {tris} tris, {len(ctx.parts)} piezas, {time.time() - t0:.0f}s")
     return ob, arm, maps, meta
 
@@ -260,8 +283,13 @@ def export(cid, ob, arm, maps, meta):
     bpy.ops.export_scene.gltf(filepath=f"{OUT}/{cid}.glb", use_selection=True, export_format="GLB",
                               export_tangents=True, export_animations=False, export_materials="EXPORT",
                               export_image_format="NONE", export_def_bones=False, export_skins=True)
-    os.makedirs(TMP, exist_ok=True)
-    json.dump(meta, open(f"{TMP}/{cid}.json", "w"))
+    # ejes de Godot: frente -Z, Y arriba
+    g = lambda x, y, z: [round(float(-x), 4), round(float(z), 4), round(float(y), 4)]
+    mx, my, mz = meta["mouth"]
+    meta.update(hands=["handslot.r", "handslot.l"], mouth=g(mx, my - 0.03, mz), centre=g(0, 0, meta["chest_z"]),
+                core=None, veil=None, emis=2.0)
+    os.makedirs(META, exist_ok=True)
+    json.dump(meta, open(f"{META}/{cid}.json", "w"))
 
 
 def registry():
@@ -280,5 +308,5 @@ if __name__ == "__main__":
         ob, arm, maps, meta = make(cid, chars[cid])
         if prev:
             import preview
-            preview.stills(cid, ob, arm, maps, meta)
+            (preview.stills if "--full" in sys.argv else preview.mini)(cid, ob, arm, maps, meta)
         export(cid, ob, arm, maps, meta)
