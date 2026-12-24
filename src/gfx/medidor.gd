@@ -1,0 +1,114 @@
+class_name Medidor
+extends Node
+## Medición en la PC real: ArcaneAbyss.exe -- --medir[=ruta.txt]. Recorre valle, cripta y combate con cada preset
+## y escribe FPS, ms de GPU/CPU, RAM y VRAM. No toca partidas (ranura 0 no se guarda).
+
+const VISTAS := {"plaza": [-9.0, 172.0, 22.0, 17.5], "aldea_noche": [-30.0, 133.0, 200.0, 21.5], "cruce": [22.0, 32.0, 5.0, 16.5],
+	"bosque": [-42.0, -8.0, 55.0, 11.0], "fractura": [-74.0, -22.0, 58.0, 19.0], "cripta_ext": [7.0, -165.0, -5.0, 18.5]}
+const HECHIZOS := [[&"fuego", &"proyectil", &"explosion"], [&"hielo", &"area", &"encadenamiento"],
+	[&"electricidad", &"rayo", &"encadenamiento"], [&"gravedad", &"area", &"explosion"], [&"fuego", &"area", &"persistencia"]]
+var salida := "user://rendimiento.txt"
+var texto := PackedStringArray()
+var cartel := Label.new()
+
+static func pedido() -> String:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--medir"):
+			return a.get_slice("=", 1) if "=" in a else "user://rendimiento.txt"
+	return ""
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	var capa := CanvasLayer.new()
+	capa.layer = 120
+	cartel.position = Vector2(24, 24)
+	cartel.add_theme_font_size_override(&"font_size", 26)
+	cartel.add_theme_color_override(&"font_outline_color", Color.BLACK)
+	cartel.add_theme_constant_override(&"outline_size", 8)
+	capa.add_child(cartel)
+	add_child(capa)
+	_correr()
+
+func _anotar(s: String) -> void:
+	texto.append(s)
+	print(s)
+	var f := FileAccess.open(salida, FileAccess.WRITE)
+	if f:
+		f.store_string("\n".join(texto) + "\n")
+
+func _correr() -> void:
+	GameSession.new_game(0, "Medición", &"normal")
+	_anotar("Arcane: Abyss %s · Godot %s · %s" % [ProjectSettings.get_setting("application/config/version"), Engine.get_version_info().string, Time.get_datetime_string_from_system(false, true)])
+	_anotar("GPU: %s (%s) · CPU: %s ×%d · RAM %d MB · pantalla %s" % [RenderingServer.get_video_adapter_name(), RenderingServer.get_video_adapter_api_version(),
+		OS.get_processor_name(), OS.get_processor_count(), OS.get_memory_info().physical / 1048576, DisplayServer.screen_get_size()])
+	_anotar("Calidad elegida sola: %s" % GfxQuality.detect())
+	var t := Time.get_ticks_msec()
+	await SceneRouter.start_game(0)
+	_anotar("Carga del valle: %.1f s" % ((Time.get_ticks_msec() - t) / 1000.0))
+	EventBus.combat_state_changed.emit(false)
+	for q: String in ["alto", "ultra", "medio"]:
+		await _pasada(q, false)
+	await _pasada("auto", true)
+	await _cripta()
+	_anotar("FIN")
+	cartel.text = "Listo. Informe: " + ProjectSettings.globalize_path(salida)
+	await get_tree().create_timer(4.0).timeout
+	get_tree().quit()
+
+func _libre(q: String, dinamica: bool) -> void:
+	GfxQuality.dynamic = dinamica
+	GfxQuality.apply(q)
+	Engine.max_fps = 60 if dinamica else 0
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+
+func _pasada(q: String, dinamica: bool) -> void:
+	_anotar("\n== %s%s" % [q, " (resolución dinámica, tope 60)" if dinamica else " (sin tope)"])
+	_libre(q, dinamica)
+	for v: String in VISTAS:
+		var d: Array = VISTAS[v]
+		cartel.text = "Midiendo %s · %s" % [q, v]
+		GameSession.world.hour = d[3]
+		var p := World.current.player
+		p.global_position = Vector3(d[0], World.current.level_root.call(&"height_at", d[0], d[1]) + 0.1, d[1])
+		p.velocity = Vector3.ZERO
+		p.reset_physics_interpolation()
+		p.look_yaw = deg_to_rad(d[2])
+		p.look_pitch = 0.0
+		await get_tree().create_timer(2.5).timeout
+		create_tween().tween_method(func(a: float) -> void: p.look_yaw = a, p.look_yaw, p.look_yaw + PI * 0.6, 4.0)
+		_fila(v, await GfxQuality.benchmark(4.0))
+
+func _cripta() -> void:
+	cartel.text = "Midiendo cripta y combate"
+	await SceneRouter.goto_dungeon({&"id": &"cripta_fractura", &"active": true, &"seed": 7, &"stratum": 0, &"depth": 1, &"modifiers": []})
+	_anotar("\n== cripta y combate")
+	for q: String in ["alto", "auto"]:
+		_libre(q, q == "auto")
+		await get_tree().create_timer(2.0).timeout
+		_fila("cripta " + q, await GfxQuality.benchmark(4.0))
+		var p := World.current.player
+		var frente: Vector3 = -Basis(Vector3.UP, p.look_yaw).z
+		p.combatant.stats.add_mod(&"medicion", &"vida_max", 1e6, StatBlock.FLAT)
+		p.combatant.refill()
+		for i in 5:
+			EnemyFactory.spawn([&"acechador", &"esbirro_oseo", &"hechicero", &"guardian", &"espectro"][i], 1,
+				p.global_position + frente * (5.0 + i) + Vector3(i - 2.0, 0.2, 0), {})
+		p.caster.free_mode = true
+		var fin := Time.get_ticks_msec() + 8000
+		_lanzar(p, fin)
+		_fila("combate " + q, await GfxQuality.benchmark(8.0))
+
+func _lanzar(p: Player, fin: int) -> void:
+	var i := 0
+	while Time.get_ticks_msec() < fin:
+		var h: Array = HECHIZOS[i % HECHIZOS.size()]
+		var dir := -(Basis.from_euler(Vector3(p.look_pitch, p.look_yaw, 0)).z)
+		p.caster.cast(SpellFactory.build(h[0], h[1], h[2], p.combatant), p.global_position + Vector3.UP * 1.5 + dir * 0.6, dir)
+		i += 1
+		await get_tree().create_timer(0.45).timeout
+
+func _fila(nombre: String, r: Dictionary) -> void:
+	_anotar("%-16s %6.1f fps · peor 1%% %6.1f · GPU %5.1f ms · CPU %4.1f ms · escala %.2f · dibujos %d · %.2f M tris · VRAM %d MB · RAM %d MB" % [nombre,
+		r.avg_fps, r.low_1_fps, r.gpu_ms, r.cpu_ms, r.escala, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6,
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576, OS.get_static_memory_usage() / 1048576])

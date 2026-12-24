@@ -1,8 +1,11 @@
 extends Node
-## Arranque: va al menú principal.
+## Arranque: menú principal, o medición de rendimiento con `-- --medir[=ruta]`.
 
 func _ready() -> void:
-	if ResourceLoader.exists(SceneRouter.MENU):
-		SceneRouter.to_menu.call_deferred()
-	else:
-		push_warning("Todavía no existe la escena de menú: " + SceneRouter.MENU)
+	var medir := Medidor.pedido()
+	if medir != "":
+		var m := Medidor.new()
+		m.salida = medir
+		get_tree().root.add_child.call_deferred(m)
+		return
+	SceneRouter.to_menu.call_deferred()
