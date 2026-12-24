@@ -21,7 +21,7 @@ const TERRAIN_COLORS: Array[String] = ["35331f", "4b4a2a", "5a4732", "33291f", "
 	"55514c", "b4bfcd", "7fa6bd", "67727c", "3d4826", "2b2321", "2f3a3d", "6a5a7a", "4a4846"]
 const METALS: Array[String] = ["hierro", "bronce", "oro"]
 const SMALL_PROPS: Array[String] = ["barril", "caja", "costal", "lena", "carro", "heno", "mesa", "silla", "olla",
-	"herramientas", "escalera_mano", "rueda", "velas", "cerca", "yunque", "Tendedero"]
+	"herramientas", "escalera_mano", "rueda", "velas", "cerca", "yunque", "Tendedero", "Farol"]
 ## Foliage card materials: name -> [leaf colour, translucency, wind]
 const FOLIAGE: Dictionary = {
 	"hojas": ["46512c", "7d8c33", 1.0], "hojas_oscuras": ["313d27", "52682e", 1.0],
@@ -63,7 +63,7 @@ static func get_material(name: StringName) -> Material:
 static func apply(root: Node) -> void:
 	# Clutter stops being drawn (and casting) past a few dozen metres; fences and laundry too.
 	if root is Node3D and String(root.name).rstrip("0123456789_") in SMALL_PROPS:
-		_cull_far(root, 70.0)
+		_cull_far(root, 55.0)
 	var mi := root as MeshInstance3D
 	if mi != null and mi.mesh != null:
 		for i in mi.mesh.get_surface_count():

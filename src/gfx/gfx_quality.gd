@@ -22,7 +22,7 @@ const PRESETS: Dictionary = {
 		"filtro_sombra": 2, "atlas_pos": 2048, "luces_sombra": 2, "ssao": true, "ssao_cal": 1, "ssil": false,
 		"ssr": false, "sdfgi": false, "volumetrica": true, "vol_tam": 64, "vol_prof": 48, "glow": true,
 		"contacto": false, "pasto_densidad": 0.6, "pasto_dist": 35.0, "lod": 2.0, "particulas": 0.7, "decals": 64, "aniso": 3},
-	"alto": {"escala": 0.85, "escala_modo": 2, "aa": 0, "sombra_tam": 4096, "sombra_dist": 90.0, "cascadas": 4,
+	"alto": {"escala": 0.85, "escala_modo": 2, "aa": 0, "sombra_tam": 4096, "sombra_dist": 70.0, "cascadas": 2,
 		"filtro_sombra": 2, "atlas_pos": 4096, "luces_sombra": 4, "ssao": true, "ssao_cal": 2, "ssil": false,
 		"ssr": false, "sdfgi": false, "volumetrica": true, "vol_tam": 80, "vol_prof": 64, "glow": true,
 		"contacto": true, "pasto_densidad": 0.85, "pasto_dist": 45.0, "lod": 1.0, "particulas": 1.0, "decals": 128, "aniso": 4},
