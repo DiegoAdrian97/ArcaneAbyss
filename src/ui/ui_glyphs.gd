@@ -3,6 +3,7 @@ extends RefCounted
 ## Code-drawn iconography: the 14 runes, composed spell sigils, rarity marks, item silhouettes.
 ## Glyphs are polylines in a [-10, 10] square.
 
+const QUEST_GOLD := Color("f2d04e")
 const RUNES := {
 	&"fuego": [[0,-10, 4,-4, 3,0, 7,-3, 6,5, 2,9, -3,9, -7,4, -5,-2, -3,1, -2,-4, 0,-10], [0,8, -2,4, 1,0, 3,5, 0,8]],
 	&"hielo": [[0,-10, 6,-3, 4,6, 0,10, -4,6, -6,-3, 0,-10], [0,-10, 0,10], [-6,-3, 0,1, 6,-3], [-4,6, 0,1, 4,6]],
@@ -96,3 +97,36 @@ static func diamond(ci: CanvasItem, center: Vector2, r: float, color: Color, fil
 	else:
 		pts.append(pts[0])
 		ci.draw_polyline(pts, color, 1.5, true)
+
+## Marca de lugar, igual en brújula, radar, mapa y sobre la gente. kind: vos | mision | entrega | ofrece | santuario | lugar | enemigo.
+## Dorado = alguien te habla (! ofrece, ? entrega). Magenta = ahí se hace.
+static func mark(ci: CanvasItem, kind: StringName, at: Vector2, r: float, yaw := 0.0) -> void:
+	match kind:
+		&"vos":
+			var f := Vector2(-sin(yaw), -cos(yaw))
+			var s := f.orthogonal()
+			var pts := PackedVector2Array([at + f * r * 1.5, at - f * r + s * r, at - f * r * 0.3, at - f * r - s * r])
+			ci.draw_colored_polygon(pts, UiKit.BONE)
+			pts.append(pts[0])
+			ci.draw_polyline(pts, UiKit.OBSIDIAN, 2.0, true)
+		&"ofrece", &"entrega":
+			ci.draw_circle(at, r * 1.25, UiKit.OBSIDIAN, true, -1.0, true)
+			ci.draw_arc(at, r * 1.25, 0.0, TAU, 32, QUEST_GOLD, maxf(1.5, r * 0.14), true)
+			var glyph := "!" if kind == &"ofrece" else "?"
+			var px := int(r * 2.1)
+			var f := UiKit.bold()
+			var w := f.get_string_size(glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+			ci.draw_string(f, at + Vector2(-w / 2.0, px * 0.34), glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, px, QUEST_GOLD)
+		&"mision":
+			diamond(ci, at, r * 1.3, UiKit.OBSIDIAN)
+			diamond(ci, at, r, UiKit.FRACTURE)
+		&"santuario":
+			ci.draw_circle(at, r, UiKit.OBSIDIAN)
+			ci.draw_arc(at, r, 0, TAU, 24, UiKit.MANA.lightened(0.4), 2.5, true)
+			ci.draw_line(at + Vector2(0, -r * 0.6), at + Vector2(0, r * 0.6), UiKit.BONE, 2.0, true)
+		&"enemigo":
+			ci.draw_circle(at, r * 1.35, UiKit.OBSIDIAN)
+			ci.draw_circle(at, r, UiKit.BAD)
+		_:
+			diamond(ci, at, r, UiKit.OBSIDIAN)
+			diamond(ci, at, r * 0.65, UiKit.BRASS)

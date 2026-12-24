@@ -44,6 +44,7 @@ text = "Uní fuego y proyectil"
 type = &"tutorial_action"
 target = &"crear_hechizo"
 hint = "En el banco de hechizos de Rescoldo, uní las runas y asignalo a {habilidad_q}."
+marker = &"banco_rescoldo"
 
 [sub_resource type="Resource" id="Resource_emltp"]
 script = ExtResource("2_hwt2y")

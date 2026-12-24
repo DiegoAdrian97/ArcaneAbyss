@@ -61,7 +61,8 @@ var _step_distance := 0.0
 var _water: int = 0
 var _death_left := 0.0
 var _knock := Vector3.ZERO
-## Acumulados para el tutorial (-INF = ya avisado).
+## Acumulados para el tutorial. Se avisa cada vez que se completan: el paso puede empezar más tarde.
+var _tick_look := Vector2.ZERO
 var _looked := 0.0
 var _walked := 0.0
 
@@ -135,9 +136,11 @@ func apply_command(cmd: PlayerCommand, delta: float) -> void:
 	if dead:
 		_tick_dead(delta)
 		return
-	_looked += absf(wrapf(cmd.yaw - look_yaw, -PI, PI))
+	# Contra el tick anterior: el mouse ya movió look_yaw antes de llegar acá.
+	_looked += absf(wrapf(cmd.yaw - _tick_look.x, -PI, PI)) + absf(cmd.pitch - _tick_look.y)
+	_tick_look = Vector2(cmd.yaw, cmd.pitch)
 	if _looked > 1.5:
-		_looked = -INF
+		_looked = 0.0
 		QuestService.notify(&"tutorial_action", &"mirar")
 	look_yaw = cmd.yaw
 	look_pitch = clampf(cmd.pitch, -PlayerInput.PITCH_LIMIT, PlayerInput.PITCH_LIMIT)
@@ -279,7 +282,7 @@ func _after_move(delta: float) -> void:
 		stride += flat * delta
 		_walked += flat * delta
 		if _walked > 4.0:
-			_walked = -INF
+			_walked = 0.0
 			QuestService.notify(&"tutorial_action", &"mover")
 		_step_distance += flat * delta
 		var length := 2.6 if sprinting else 2.0

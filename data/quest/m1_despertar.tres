@@ -19,6 +19,7 @@ text = "Levantate y caminá"
 type = &"tutorial_action"
 target = &"mover"
 hint = "Caminá con {mover_adelante} {mover_izquierda} {mover_atras} {mover_derecha}."
+marker = &"ysra"
 
 [sub_resource type="Resource" id="Resource_42x1x"]
 script = ExtResource("2_rt5j3")
@@ -27,6 +28,7 @@ text = "Saltá el baúl volcado"
 type = &"tutorial_action"
 target = &"saltar"
 hint = "Saltá con {saltar}."
+marker = &"ysra"
 
 [sub_resource type="Resource" id="Resource_0d8ww"]
 script = ExtResource("2_rt5j3")
@@ -97,6 +99,7 @@ text = "Equipá el escudo"
 type = &"equip"
 target = &"escudo_madera"
 hint = "Abrí el inventario con {inventario} y equipalo."
+marker = &"muneco_practica"
 
 [sub_resource type="Resource" id="Resource_o6xht"]
 script = ExtResource("2_rt5j3")

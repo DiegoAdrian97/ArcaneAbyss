@@ -5,14 +5,14 @@
 - Abrís los ojos en una casa que huele a sopa. La vieja Ysra quiere saber si todavía servís para algo.
 R res:oro=20; flag:m1_hecho
 S mirar|tutorial_action|mirar|1|ysra|Mirá alrededor|Mové el mouse para mirar.|
-S mover|tutorial_action|mover|1||Levantate y caminá|Caminá con {mover_adelante} {mover_izquierda} {mover_atras} {mover_derecha}.|
-S saltar|tutorial_action|saltar|1||Saltá el baúl volcado|Saltá con {saltar}.|
+S mover|tutorial_action|mover|1|ysra|Levantate y caminá|Caminá con {mover_adelante} {mover_izquierda} {mover_atras} {mover_derecha}.|
+S saltar|tutorial_action|saltar|1|ysra|Saltá el baúl volcado|Saltá con {saltar}.|
 S hablar|tutorial_action|hablar|1|ysra|Hablá con Ysra|Mirala de cerca y apretá {interactuar}.|
 S agarrar|tutorial_action|agarrar|1|espada_mesa|Agarrá la espada de la mesa|Con la mira encima, {interactuar}.|item:espada_oxidada; flag:m1_espada
 S golpear|tutorial_action|golpear|3|muneco_practica|Golpeá el muñeco del patio|Atacá con {atacar}.|
 S esquivar|tutorial_action|esquivar|1|muneco_practica|Esquivá la bolsa que cuelga|Apretá {esquivar} mientras te movés. Gasta resistencia.|
 S abrir_cofre|tutorial_action|abrir_cofre|1|cofre_ysra|Abrí el cofre del galpón|{interactuar} sobre el cofre.|item:escudo_madera; flag:m1_escudo
-S equipar|equip|escudo_madera|1||Equipá el escudo|Abrí el inventario con {inventario} y equipalo.|
+S equipar|equip|escudo_madera|1|muneco_practica|Equipá el escudo|Abrí el inventario con {inventario} y equipalo.|
 S bloquear|tutorial_action|bloquear|1|muneco_practica|Cubrite del golpe|Mantené {secundario} para bloquear. Justo a tiempo, devolvés el golpe.|
 S informar|interact|charla_ysra_m1|1|ysra|Volvé con Ysra||
 
@@ -22,7 +22,7 @@ R res:oro=40; res:esencia=2; flag:fractura_cerrada; flag:ceniza_menos
 S llegar|reach|primera_fractura|1|primera_fractura|Encontrá la fractura del bosque, al oeste del Cruce||
 S cazar|kill|acechador|3|primera_fractura|Matá a los acechadores del claro|Cuando brillen, van a saltar.|
 S tocar|interact|fractura_primera_toque|1|primera_fractura|Tocá la fractura|Ysra dijo que no. La fractura opina distinto.|rune:fuego; rune:proyectil
-S crear_hechizo|tutorial_action|crear_hechizo|1||Uní fuego y proyectil|Abrí el grimorio con {grimorio}, combiná las runas y asignalo a {habilidad_q}.|
+S crear_hechizo|tutorial_action|crear_hechizo|1|banco_rescoldo|Uní fuego y proyectil|Abrí el grimorio con {grimorio}, combiná las runas y asignalo a {habilidad_q}.|
 S lanzar|cast||1||Lanzá tu primer hechizo|Apretá {habilidad_q}. Cuesta maná.|
 S informar|interact|charla_ysra_m2|1|ysra|Contale a Ysra lo que pasó||
 
