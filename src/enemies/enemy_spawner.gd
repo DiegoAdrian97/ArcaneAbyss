@@ -30,6 +30,7 @@ func _ready() -> void:
 	spawn_group.call_deferred()
 	for s: Signal in [EventBus.quest_started, EventBus.quest_updated]:
 		s.connect(func(_id: StringName) -> void: _ensure_quest_targets())
+	EventBus.quest_completed.connect(func(_id: StringName) -> void: _quest_step = "") # un contrato repetido vuelve a poblar
 	_ensure_quest_targets.call_deferred()
 
 ## Un paso "matar" nunca queda sin blancos: si no alcanzan los vivos, el grupo vuelve.

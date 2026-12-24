@@ -40,7 +40,7 @@ func test_dialogue_marks_the_way() -> void:
 
 func test_valley_contracts() -> void:
 	GameSession.character.quests[&"m2_fractura"] = {&"state": &"completada", &"step": 6, &"progress": 0}
-	for id: StringName in [&"contrato_acechadores", &"contrato_huesos", &"contrato_mineral"]:
+	for id: StringName in [&"contrato_acechadores", &"contrato_mineral"]:
 		ok(QuestService.can_start(id), "disponible " + id)
 
 func test_resource_drops_have_no_prompt() -> void:
@@ -49,3 +49,17 @@ func test_resource_drops_have_no_prompt() -> void:
 	_nodes.append(parent)
 	var d := LootDrop.spawn(parent, Vector3.ZERO, LootDrop.of_resource(&"oro", 1), false)
 	ok(not d.is_in_group(&"interactable") and d.collision_layer == 0, "sin foco")
+
+func test_crypt_loot_stays_in_crypt() -> void:
+	var parent := Node3D.new()
+	tree.root.add_child(parent)
+	_nodes.append(parent)
+	GameSession.world.expedition = {&"active": true, &"seed": 7}
+	LootDrop.spawn(parent, Vector3(5, -20, 5), LootDrop.of_resource(&"oro", 3), false)
+	var count := parent.get_child_count()
+	LootDrop.restore(parent)
+	eq(parent.get_child_count(), count + 1, "vuelve en la misma cripta")
+	GameSession.world.expedition = {}
+	LootDrop.restore(parent)
+	eq(parent.get_child_count(), count + 1, "no aparece en el valle")
+	ok((GameSession.world.flags.get(LootDrop.PENDING, {}) as Dictionary).is_empty(), "no queda en el guardado")

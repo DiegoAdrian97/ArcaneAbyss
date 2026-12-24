@@ -5,7 +5,8 @@ func _run() -> void:
 	GameSession.new_game(0, "Semillas", &"normal")
 	await SceneRouter.start_game(0)
 	await loaded()
-	for s in range(1, 7):
+	var desde := int(OS.get_cmdline_user_args()[0]) if OS.get_cmdline_user_args() else 1
+	for s in range(desde, desde + 6):
 		await SceneRouter.goto_dungeon({&"id": &"cripta_fractura", &"active": true, &"seed": s * 101, &"stratum": 0, &"depth": 1, &"modifiers": []})
 		await frames(30)
 		buff()

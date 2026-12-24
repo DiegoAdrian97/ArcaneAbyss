@@ -168,6 +168,9 @@ func _process(delta: float) -> void:
 		else:
 			_slow_windows += 1
 			# shortcut: effects only step down (never back up) until the preset is re-applied, to avoid oscillation.
+			# Los pasos que en esta calidad ya están así o más baratos no gastan tiempo.
+			while _step < STEP_DOWN.size() and float(_values[STEP_DOWN[_step][0]]) <= float(STEP_DOWN[_step][1]):
+				_step += 1
 			if _slow_windows >= 2 and _step < STEP_DOWN.size():
 				_slow_windows = 0
 				_values[STEP_DOWN[_step][0]] = STEP_DOWN[_step][1]

@@ -121,9 +121,13 @@ func _use(_player: Node) -> bool:
 	_forget()
 	return true
 
+## En una mazmorra la región sigue siendo la de afuera: se anota aparte para no recrearlo en el valle.
+static func _place() -> String:
+	return "mazmorra/%s" % GameSession.world.expedition.get(&"seed", 0) if Expedition.active() else String(GameSession.world.region)
+
 func _remember() -> void:
 	var all: Dictionary = GameSession.world.flags.get_or_add(PENDING, {})
-	all[uid] = {"region": String(GameSession.world.region), "pos": [position.x, position.y, position.z],
+	all[uid] = {"region": _place(), "pos": [position.x, position.y, position.z],
 		"item": item.to_dict() if item else {}, "res": String(resource), "n": amount}
 
 func _forget() -> void:
@@ -137,7 +141,10 @@ static func restore(parent: Node) -> void:
 	var all: Dictionary = GameSession.world.flags.get(PENDING, {})
 	for key: Variant in all.keys():
 		var e: Dictionary = all[key]
-		if StringName(e.get("region", "")) != GameSession.world.region:
+		var place := String(e.get("region", ""))
+		if place != _place():
+			if place.begins_with("mazmorra/"):
+				all.erase(key) # esa mazmorra ya no existe
 			continue
 		var d := LootDrop.new()
 		var data: Dictionary = e.get("item", {})

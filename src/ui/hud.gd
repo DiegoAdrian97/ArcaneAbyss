@@ -57,7 +57,7 @@ var _hurt := 0.0
 var _focus_target: Node
 ## id de marcador -> {node, name} (MapScreen.places); se rearma al cambiar la misión.
 var _places: Dictionary = {}
-var _places_age := 0.0
+var _places_missed := {} ## "id@nivel" -> segundo de la última búsqueda fallida
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -715,16 +715,20 @@ func _compass_label(at: Vector2, text: String) -> void:
 	_compass.draw_string(UiKit.font(), from, text, HORIZONTAL_ALIGNMENT_CENTER, 400, UiKit.fs(19), UiKit.BONE)
 
 ## Nodo del marcador (los NPC caminan: se lee su posición viva). El árbol se recorre solo al
-## cambiar de marcador o de nivel, y como mucho una vez por segundo.
+## cambiar de marcador o de nivel; lo que no está en este nivel se vuelve a buscar cada 15 s.
 func _place_of(id: StringName) -> Node3D:
 	var found: Variant = _places.get(id, {}).get("node")
 	if not is_instance_valid(found):
 		var now := Time.get_ticks_msec() / 1000.0
-		if now - _places_age < 1.0 or not is_instance_valid(World.current):
+		if not is_instance_valid(World.current) or not is_instance_valid(World.current.level_root):
 			return null
-		_places_age = now
+		var key := "%s@%d" % [id, World.current.level_root.get_instance_id()]
+		if now - float(_places_missed.get(key, -INF)) < 15.0:
+			return null
 		_places = UiMap.places(World.current.level_root)
 		found = _places.get(id, {}).get("node")
+		if not is_instance_valid(found):
+			_places_missed[key] = now
 	return found as Node3D if is_instance_valid(found) else null
 
 func _draw_world() -> void:

@@ -104,7 +104,8 @@ func load_dungeon(params: Dictionary) -> void:
 	AudioService.music(stratum.music if stratum else &"cripta")
 	AudioService.ambience(stratum.ambience if stratum else [&"cripta"])
 	AudioService.set_reverb(&"cripta")
-	await _warm_up()
+	LootDrop.restore(drops)
+	await _warm_up(stratum.boss if stratum else &"custodio")
 
 ## Viaje rápido a un santuario activo.
 func travel(shrine_uid: StringName) -> bool:
@@ -125,7 +126,7 @@ func travel(shrine_uid: StringName) -> bool:
 
 ## Dibuja una vez, detrás de la pantalla de carga, lo que aparece peleando: si no, el primer golpe o
 ## hechizo congela el juego mientras la placa compila.
-func _warm_up() -> void:
+func _warm_up(boss: StringName = &"") -> void:
 	if DisplayServer.get_name() == "headless" or player == null:
 		return
 	var holder := Node3D.new()
@@ -135,7 +136,7 @@ func _warm_up() -> void:
 	var seen := {}
 	for n: Node in get_tree().get_nodes_in_group(&"enemies"):
 		seen[(n as Enemy).def.id] = true
-	for id: StringName in [&"acechador", &"esbirro_oseo", &"guardian", &"hechicero", &"invocador", &"espectro"]:
+	for id: StringName in [&"acechador", &"esbirro_oseo", &"guardian", &"hechicero", &"invocador", &"espectro", boss]:
 		seen[id] = true
 	for id: StringName in seen:
 		for m in EnemyFactory.preview(id):

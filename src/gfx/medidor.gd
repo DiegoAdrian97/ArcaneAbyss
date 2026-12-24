@@ -104,12 +104,14 @@ func _desglose(segundos: float) -> void:
 		_anotar("\n== desglose %s (alto)" % v)
 		_ubicar(v)
 		await get_tree().create_timer(2.0).timeout
+		aire.set_process(false) # si no, vuelve a prender la sombra de la luna en cada cuadro
 		for k: String in pruebas:
 			cartel.text = "Desglose %s · %s" % [v, k]
 			(pruebas[k][0] as Callable).call()
 			await get_tree().create_timer(0.7).timeout
 			_fila(k, await GfxQuality.benchmark(segundos))
 			(pruebas[k][1] as Callable).call()
+		aire.set_process(true)
 
 func _pasada(q: String, dinamica: bool) -> void:
 	_anotar("\n== %s%s" % [q, " (resolución dinámica, tope 60)" if dinamica else " (sin tope)"])
@@ -152,7 +154,7 @@ func _lanzar(p: Player, fin: int) -> void:
 		await get_tree().create_timer(0.45).timeout
 
 func _fila(nombre: String, r: Dictionary) -> void:
-	_anotar("%-16s %6.1f fps · peor 1%% %6.1f · GPU %5.1f ms · CPU %4.1f ms · escala %.2f · dibujos %d · %.2f M tris · VRAM %d MB · RAM %d MB" % [nombre,
+	_anotar("%-16s %6.1f fps · peor 1%% %6.1f · GPU %5.1f ms · CPU %4.1f ms · escala %.2f · dibujos %d · %.2f M tris · VRAM %d MB" % [nombre,
 		r.avg_fps, r.low_1_fps, r.gpu_ms, r.cpu_ms, r.escala, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
 		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6,
-		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576, OS.get_static_memory_usage() / 1048576])
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576])
