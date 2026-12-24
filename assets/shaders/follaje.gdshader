@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled, diffuse_lambert_wrap, specular_schlick_ggx, world_vertex_coords;
+render_mode cull_disabled, specular_disabled, world_vertex_coords;
 #include "res://assets/shaders/comun.gdshaderinc"
 // Leaf cards: alpha scissor, translucency, wind by COLOR.a, rounded normals, per-instance hue.
 
@@ -7,9 +7,9 @@ uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, r
 uniform vec3 tinte : source_color = vec3(1.0);
 uniform vec3 translucidez : source_color = vec3(0.45, 0.55, 0.2);
 uniform float centro_y = 3.5;
-uniform float esfericidad : hint_range(0.0, 1.0) = 0.7;
+uniform float esfericidad : hint_range(0.0, 1.0) = 0.85;
 uniform float viento = 1.0;
-uniform float corte = 0.5;
+uniform float corte = 0.45;
 uniform float variacion = 1.0;
 
 varying vec3 w_pos;
@@ -42,8 +42,11 @@ void fragment() {
 	vec3 alb = t.rgb * tinte;
 	alb *= mix(vec3(1.0), vec3(1.25, 1.02, 0.62), (semilla - 0.5) * variacion);
 	alb *= 0.8 + fract(semilla * 7.31) * 0.4 * variacion;
+	// Painterly clumps: warm/cool drift across one canopy.
+	float patch_n = ruido(w_pos.xz * 0.11 + w_pos.y * 0.07).r;
+	alb *= mix(vec3(0.82, 0.98, 1.08), vec3(1.28, 1.12, 0.7), smoothstep(0.3, 0.7, patch_n));
 	alb = region_tint(alb, 0.35);
-	alb *= mix(0.45, 1.05, interior);
+	alb *= mix(0.8, 1.35, interior);
 	float rough = 0.85;
 	float cover;
 	accumulate(w_pos, w_nor.y * 0.9, 1.0, 0.85, alb, rough, cover);
@@ -54,6 +57,15 @@ void fragment() {
 	}
 	ALBEDO = alb;
 	ROUGHNESS = mix(rough, 0.5, g_humedad);
-	SPECULAR = 0.15;
-	BACKLIGHT = alb * translucidez * 2.2 * (1.0 - cover);
+	BACKLIGHT = translucidez * (1.0 - cover);
+	// Fake sky fill so the shaded side of a canopy keeps its leaf shapes.
+	AO = 1.0;
+}
+
+void light() {
+	float wrap = clamp((dot(NORMAL, LIGHT) + 0.6) / 1.6, 0.0, 1.0);
+	// Thin leaves glow when the sun is behind them; shadowed cards still pass a little.
+	float back = pow(clamp(dot(VIEW, -LIGHT), 0.0, 1.0), 3.0);
+	float shade = LIGHT_IS_DIRECTIONAL ? mix(0.22, 1.0, ATTENUATION) : ATTENUATION;
+	DIFFUSE_LIGHT += LIGHT_COLOR / PI * (wrap * shade + BACKLIGHT * (0.25 + back * 2.5) * (LIGHT_IS_DIRECTIONAL ? mix(0.4, 1.0, ATTENUATION) : ATTENUATION));
 }
