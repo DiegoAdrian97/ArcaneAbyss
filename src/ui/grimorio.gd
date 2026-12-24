@@ -44,11 +44,15 @@ func _spells(row: HBoxContainer) -> void:
 	var c := GameSession.character
 	var left := UiKit.vbox(12)
 	row.add_child(left)
-	var elements: Array = SpellFactory.ELEMENTS.map(func(e: StringName) -> Array: return [e, U.ELEMENT_NAMES[e] if c.runes.has(e) else "¿?"])
-	left.add_child(U.tabs(elements, element, func(e: StringName) -> void:
+	var elements: Array = SpellFactory.ELEMENTS.map(func(e: StringName) -> Array: return [e, U.ELEMENT_NAMES[e] if c.runes.has(e) else ""])
+	var bar := U.tabs(elements, element, func(e: StringName) -> void:
 		element = e
 		selected = SpellFactory.make_key(e, &"proyectil")
-		rebuild()))
+		rebuild())
+	for e: StringName in SpellFactory.ELEMENTS:
+		if not c.runes.has(e):
+			_unknown_element(bar.get_node("tab_" + e) as Button, e)
+	left.add_child(bar)
 	var grid := GridContainer.new()
 	grid.columns = 5
 	grid.add_theme_constant_override(&"h_separation", 10)
@@ -71,6 +75,15 @@ func _spells(row: HBoxContainer) -> void:
 	_detail = p[1]
 	row.add_child(p[0])
 	_show(selected)
+
+## Undiscovered element: only its rune, barely there.
+func _unknown_element(b: Button, e: StringName) -> void:
+	b.custom_minimum_size = Vector2(58, 44)
+	b.tooltip_text = "Runa sin encontrar"
+	var icon := UiIcon.rune(e, 34.0, Color(UiKit.ASH, 0.35))
+	icon.position = Vector2(12, 5)
+	icon.size = Vector2(34, 34)
+	b.add_child(icon)
 
 func _cell(k: StringName) -> Button:
 	var known := GameSession.character.grimoire.has(k)

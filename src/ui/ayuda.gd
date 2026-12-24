@@ -1,19 +1,16 @@
 extends UiScreen
 ## Help grimoire: controls, systems and bestiary.
 
-const TABS := [["controles", "Controles"], ["sistemas", "Sistemas"], ["bestiario", "Bestiario"]]
-const SYSTEMS := [
-	["Recursos", "La vida no se regenera sola. El maná y la resistencia vuelven un segundo después de gastarlos. Sin maná, el bastón lanza una chispa débil gratis."],
-	["Combate", "Los ataques fuertes avisan antes de caer. Esquivar cuesta 20 de resistencia. Bloquear justo a tiempo es una parada y aturde al atacante."],
-	["Hechizos", "Cada hechizo es elemento, forma y modificador. Probá combinaciones en el banco de hechizos; las que descubrís quedan en el grimorio."],
-	["Elementos", "Fuego quema y contagia. Hielo enfría hasta congelar. Electricidad aumenta el daño recibido. Oscuridad maldice. Arcano atraviesa resistencias. Gravedad atrae y frena."],
-	["Botín", "La forma del marco dice la rareza, además del color. Desmontar da materiales. Lo marcado como basura se desmonta todo junto."],
-	["Santuarios", "Descansar guarda la partida, asegura los recursos de la expedición y fija dónde reaparecés."],
-]
+const FILE := "res://data/ayuda.json"
 const ARCHETYPES := {&"bestia": "Bestia veloz", &"guardian": "Guardián pesado", &"hechicero": "Hechicero", &"invocador": "Invocador",
 	&"espectro": "Espectro", &"esbirro": "Esbirro", &"humano": "Humano", &"jefe": "Jefe"}
 
 var tab := "controles"
+
+## Tabs of data/ayuda.json plus the bestiary.
+static func tabs() -> Array:
+	var json: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FILE))
+	return json.tabs + [{"id": "bestiario", "titulo": "Bestiario", "entradas": []}]
 
 func _init() -> void:
 	title = "Grimorio de ayuda"
@@ -26,10 +23,12 @@ func _first_focus() -> Control:
 	return body.find_child("tab_" + tab, true, false) as Control
 
 func _fill() -> void:
-	var bar := UiKit.hbox(8)
-	for t: Array in TABS:
-		var id: String = t[0]
-		var b := UiKit.button(t[1], func() -> void:
+	var bar := HFlowContainer.new()
+	bar.add_theme_constant_override(&"h_separation", 8)
+	var all := tabs()
+	for t: Dictionary in all:
+		var id: String = t.id
+		var b := UiKit.button(t.titulo, func() -> void:
 			tab = id
 			rebuild(), true)
 		b.name = "tab_" + id
@@ -42,7 +41,17 @@ func _fill() -> void:
 	var col := UiKit.vbox(12)
 	var sc := UiKit.scroll(col)
 	body.add_child(sc)
-	call("_tab_" + tab, col)
+	if tab == "bestiario":
+		_tab_bestiario(col)
+		return
+	for t: Dictionary in all:
+		if t.id != tab:
+			continue
+		for e: Dictionary in t.entradas:
+			var text := String(e.texto)
+			for action: StringName in SettingsService.ACTIONS:
+				text = text.replace("{%s}" % action, UiKit.key_label(action))
+			_entry(col, e.titulo, text)
 
 ## Entries are focusable so the page scrolls with the keyboard.
 func _entry(col: Container, heading: String, text: String, extra: Control = null) -> void:
@@ -66,25 +75,6 @@ func _entry(col: Container, heading: String, text: String, extra: Control = null
 	row.add_child(v)
 	b.add_child(row)
 	col.add_child(b)
-
-func _tab_controles(col: VBoxContainer) -> void:
-	var grid := GridContainer.new()
-	grid.columns = 4
-	grid.add_theme_constant_override(&"h_separation", 28)
-	grid.add_theme_constant_override(&"v_separation", 14)
-	for a: StringName in SettingsService.ACTIONS:
-		var n := UiKit.label(UiKit.ACTION_NAMES.get(a, a), UiKit.BODY, UiKit.ASH)
-		n.size_flags_horizontal = SIZE_EXPAND_FILL
-		grid.add_child(n)
-		var k := UiKit.label(UiKit.key_label(a), UiKit.BODY, UiKit.BONE, UiKit.bold())
-		k.custom_minimum_size.x = 220
-		grid.add_child(k)
-	col.add_child(grid)
-	col.add_child(UiKit.label("Las teclas se cambian en Opciones, Controles.", UiKit.SMALL, UiKit.ASH))
-
-func _tab_sistemas(col: VBoxContainer) -> void:
-	for s: Array in SYSTEMS:
-		_entry(col, s[0], s[1])
 
 func _tab_bestiario(col: VBoxContainer) -> void:
 	var all := Database.all(&"enemy")
