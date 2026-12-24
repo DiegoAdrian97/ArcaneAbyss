@@ -119,6 +119,7 @@ bind/25/bone = -1
 bind/25/pose = Transform3D(-1, -1.0172248e-08, -9.5950334e-08, 7.728464e-08, -0.31622759, -0.94868344, 4.4463143e-08, -0.94868356, 0.31622785, 0.21000002, 0.45536795, -0.056921117)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sehbg"]
+cull_mode = 2
 albedo_texture = ExtResource("2_4tkgy")
 metallic = 1.0
 metallic_texture = ExtResource("3_dxegq")
@@ -133,7 +134,7 @@ normal_texture = ExtResource("5_3ar6f")
 ao_enabled = true
 ao_texture = ExtResource("3_dxegq")
 
-[node name="acechador" type="Node3D" unique_id=700653561]
+[node name="acechador" type="Node3D" unique_id=1457111243]
 
 [node name="modelo" parent="." unique_id=1671494035 instance=ExtResource("1_dseq7")]
 
@@ -353,21 +354,21 @@ skin = SubResource("Skin_yp5qp")
 skeleton = NodePath("..")
 surface_material_override/0 = SubResource("StandardMaterial3D_sehbg")
 
-[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" index="1" unique_id=1488968786]
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" index="1" unique_id=1791117986]
 bone_name = "paw_fr"
 bone_idx = 14
 
-[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" index="2" unique_id=1477013008]
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" index="2" unique_id=1762546567]
 bone_name = "paw_fl"
 bone_idx = 10
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=657749608]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1376640546]
 libraries/ = ExtResource("6_ysu5e")
 
-[node name="boca_conjuro" type="Marker3D" parent="." unique_id=1100718231]
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=1126640021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, -1.15)
 
-[node name="centro" type="Marker3D" parent="." unique_id=811888583]
+[node name="centro" type="Marker3D" parent="." unique_id=5744110]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.1)
 
 [editable path="modelo"]

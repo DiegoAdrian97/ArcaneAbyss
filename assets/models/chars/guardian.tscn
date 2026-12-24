@@ -110,6 +110,7 @@ bind/22/bone = -1
 bind/22/pose = Transform3D(1, -2.5777425e-09, 2.8728993e-14, -2.9916915e-12, -1.1920926e-07, -0.99999976, 2.5777283e-09, 1, -1.1920926e-07, -0.33000004, -0.1799999, -0.030000009)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ewnoe"]
+cull_mode = 2
 albedo_texture = ExtResource("2_ctv3g")
 metallic = 1.0
 metallic_texture = ExtResource("3_bkay7")
@@ -124,7 +125,7 @@ normal_texture = ExtResource("5_j8uuu")
 ao_enabled = true
 ao_texture = ExtResource("3_bkay7")
 
-[node name="guardian" type="Node3D" unique_id=815494510]
+[node name="guardian" type="Node3D" unique_id=712603559]
 
 [node name="modelo" parent="." unique_id=1721704800 instance=ExtResource("1_fftf6")]
 
@@ -320,31 +321,31 @@ skin = SubResource("Skin_fwa8w")
 skeleton = NodePath("..")
 surface_material_override/0 = SubResource("StandardMaterial3D_ewnoe")
 
-[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" index="1" unique_id=467989769]
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" index="1" unique_id=350030169]
 bone_name = "handslot.r"
 bone_idx = 14
 
-[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" index="2" unique_id=1434280289]
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" index="2" unique_id=1862256358]
 bone_name = "handslot.l"
 bone_idx = 9
 
-[node name="nucleo_hueso" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" index="3" unique_id=927467512]
+[node name="nucleo_hueso" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" index="3" unique_id=16938210]
 bone_name = "chest"
 bone_idx = 3
 
-[node name="nucleo" type="OmniLight3D" parent="modelo/Armature/Skeleton3D/nucleo_hueso" unique_id=67183823]
+[node name="nucleo" type="OmniLight3D" parent="modelo/Armature/Skeleton3D/nucleo_hueso" unique_id=770945009]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4496036e-08, 0.07000005, -0.62000006)
 light_color = Color(1, 0.5, 0.12, 1)
 light_energy = 1.4
 omni_range = 2.2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1029354830]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=621871261]
 libraries/ = ExtResource("6_ptd24")
 
-[node name="boca_conjuro" type="Marker3D" parent="." unique_id=978920017]
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=2065730369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.96, -0.6)
 
-[node name="centro" type="Marker3D" parent="." unique_id=1276177970]
+[node name="centro" type="Marker3D" parent="." unique_id=691112594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
 
 [editable path="modelo"]
