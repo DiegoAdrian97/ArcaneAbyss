@@ -53,6 +53,7 @@ func save_settings() -> Error:
 			cfg.set_value(section, key, _values[section][key])
 	for action: StringName in _binds:
 		cfg.set_value("binds", action, _binds[action])
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	return cfg.save(path)
 
 ## get_value(seccion, clave); con un solo argumento busca la clave en todas las secciones.
@@ -65,7 +66,7 @@ func get_value(section: StringName, key: StringName = &"") -> Variant:
 	return _values.get(section, {}).get(key, DEFAULTS.get(section, {}).get(key))
 
 func set_value(section: StringName, key: StringName, value: Variant) -> void:
-	if get_value(section, key) == value:
+	if get_value(section, key) == value or (key == &"difficulty" and GameSession.in_combat):
 		return
 	_values[section][key] = value
 	if key == &"shift_mode":

@@ -1,0 +1,107 @@
+extends "res://tests/test_case.gd"
+
+var _rng := LootService.seeded(5)
+
+func _give(id: StringName, rarity: StringName = &"comun", legendary: StringName = &"") -> ItemInstance:
+	var it := LootService.make_item(id, 1, rarity, _rng, legendary)
+	InventoryService.add(it)
+	return it
+
+func _count() -> int:
+	var c := GameSession.character
+	return c.inventory.size() + c.stash.size() + c.equipment.size()
+
+func test_capacity_and_stacks() -> void:
+	var potion := _give(&"pocion_vida")
+	var more := LootService.make_item(&"pocion_vida", 1, &"comun", _rng)
+	more.count = 12
+	InventoryService.add(more)
+	eq(InventoryService.count_of(&"pocion_vida"), 13, "total")
+	eq(potion.count, 10, "pila llena")
+	eq(_count(), 2, "dos pilas")
+	while _count() < 40:
+		_give(&"espada_hierro")
+	ok(not InventoryService.add(LootService.make_item(&"espada_hierro", 1, &"comun", _rng)), "lleno")
+	ok(InventoryService.add(LootService.make_item(&"pocion_vida", 1, &"comun", _rng)), "apila aún lleno")
+	eq(_count(), 40, "tope")
+
+func test_equip_two_handed() -> void:
+	var sword := _give(&"espada_hierro")
+	var shield := _give(&"escudo_madera")
+	var staff := _give(&"baston_aprendiz")
+	eq(InventoryService.equip(sword.uid), &"", "espada")
+	eq(InventoryService.equip(shield.uid), &"", "escudo")
+	eq(InventoryService.equip(staff.uid), &"", "bastón")
+	ok(not GameSession.character.equipment.has(&"arma_secundaria"), "bastón libera escudo")
+	eq(_count(), 3, "no se pierde nada")
+	eq(InventoryService.equip(shield.uid), &"", "escudo otra vez")
+	ok(not GameSession.character.equipment.has(&"arma_principal"), "escudo libera bastón")
+	eq(InventoryService.equip(shield.uid), &"no_existe", "ya equipado")
+
+func test_equip_stats_and_broken() -> void:
+	var sword := _give(&"espada_hierro")
+	eq(GameSession.stats.get_stat(&"dano_arma"), 6.0, "desarmado")
+	InventoryService.equip(sword.uid)
+	eq(GameSession.stats.get_stat(&"dano_arma"), 14.0, "arma")
+	eq(InventoryService.compare(LootService.make_item(&"baston_aprendiz", 1, &"comun", _rng))[&"dano_arma"], -6.0, "comparar")
+	sword.durability = 0
+	GameSession.rebuild_stats()
+	eq(GameSession.stats.get_stat(&"dano_arma"), 6.0, "rota no suma")
+	GameSession.character.resources[&"oro"] = 1000
+	eq(CraftingService.repair(sword.uid), &"", "reparar")
+	eq(sword.durability, 100, "durabilidad")
+
+func test_rings_and_mythic() -> void:
+	var a := _give(&"anillo_cobre")
+	var m1 := _give(&"anillo_cobre", &"mitico", &"corazon_abismo")
+	var m2 := _give(&"anillo_cobre", &"mitico", &"corazon_abismo")
+	eq(InventoryService.equip(a.uid), &"", "anillo 1")
+	eq(InventoryService.equip(m1.uid), &"restriccion", "un solo anillo")
+	InventoryService.unequip(&"anillo_1")
+	eq(InventoryService.equip(m1.uid), &"", "mítico")
+	ok(GameSession.stats.has_flag(&"furia_baja_vida"), "flag")
+	eq(InventoryService.equip(a.uid), &"restriccion", "no otro anillo")
+	eq(InventoryService.equip(m2.uid, &"anillo_2"), &"mitico_unico", "un mítico")
+	eq(InventoryService.equip(m2.uid, &"anillo_1"), &"", "reemplazar sí")
+
+func test_dismantle_favorite_junk_sell() -> void:
+	var a := _give(&"espada_hierro", &"raro")
+	var b := _give(&"espada_hierro")
+	var c := _give(&"escudo_madera")
+	InventoryService.set_favorite(a.uid, true)
+	eq(InventoryService.dismantle(a.uid), {}, "favorito protegido")
+	eq(InventoryService.sell(a.uid), 0, "no se vende")
+	InventoryService.set_junk(b.uid, true)
+	eq(InventoryService.dismantle_junk(), {&"mineral": 1}, "desmontar basura")
+	eq(InventoryService.sell(c.uid), 5, "25 %")
+	eq(GameSession.resource(&"oro"), 5, "oro")
+	eq(InventoryService.filtered(&"raro").size(), 1, "filtro")
+	_give(&"tunica_gastada", &"magico")
+	InventoryService.set_favorite(a.uid, false)
+	InventoryService.sort_inventory(&"rareza")
+	eq(GameSession.character.inventory[0].rarity, &"raro", "orden")
+
+func test_stash() -> void:
+	var a := _give(&"espada_hierro")
+	eq(InventoryService.move_to_stash(a.uid), &"", "al baúl")
+	eq(GameSession.character.stash.size(), 1, "en baúl")
+	eq(InventoryService.move_from_stash(a.uid), &"", "vuelve")
+	eq(GameSession.character.inventory.size(), 1, "en inventario")
+
+func test_resources_and_death_penalty() -> void:
+	GameSession.add_resource(&"madera", 10)
+	GameSession.world.expedition[&"active"] = true
+	GameSession.add_resource(&"madera", 8)
+	EventBus.player_died.emit()
+	eq(GameSession.resource(&"madera"), 14, "pierde la mitad de lo no asegurado")
+	ok(not GameSession.spend_resources({&"madera": 15}), "no alcanza")
+	ok(GameSession.spend_resources({&"madera": 14}), "alcanza")
+
+func test_wear_by_use() -> void:
+	var sword := _give(&"espada_hierro")
+	InventoryService.equip(sword.uid)
+	var me := actor(Combatant.Faction.PLAYER)
+	var foe := actor(Combatant.Faction.ENEMY, 10000)
+	for i in GameSession.HITS_PER_WEAR:
+		foe.receive(HitInfo.make(me, 5, &"fisico", [&"arma", &"melee"]))
+	eq(sword.durability, 99, "desgaste")

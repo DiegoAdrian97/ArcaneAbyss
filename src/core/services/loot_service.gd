@@ -83,7 +83,7 @@ static func roll_affixes(d: ItemDefinition, level: int, n: int, rng: RandomNumbe
 	while out.size() < n and not pool.is_empty():
 		var a: AffixDefinition = _weighted(pool, pool.map(func(x: AffixDefinition) -> float: return x.weight), rng)
 		var value := rng.randf_range(a.min_value, a.max_value) * (1.0 + a.per_level * (level - 1))
-		out.append({"id": a.id, "value": snappedf(value, 0.1)})
+		out.append({"id": a.id, "value": roundf(value * 10.0) / 10.0})
 		pool = pool.filter(func(x: AffixDefinition) -> bool: return x.stat != a.stat)
 	return out
 

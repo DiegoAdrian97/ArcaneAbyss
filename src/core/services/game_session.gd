@@ -5,6 +5,8 @@ const COMBAT_TIMEOUT := 6.0
 ## Fracción de recursos no asegurados que se pierde al morir (si la penalidad está activa).
 const DEATH_LOSS := 0.5
 const DEATH_WEAR := 0.1
+## Cada cuántos golpes (dados con arma o recibidos) se pierde 1 de durabilidad.
+const HITS_PER_WEAR := 8
 
 var character: CharacterState
 var world: WorldState
@@ -19,6 +21,7 @@ var difficulty: StringName:
 
 var _combat_left: float = 0.0
 var _playtime: float = 0.0
+var _wear_hits: Dictionary = {}
 
 func _ready() -> void:
 	new_game(0, "Sin nombre", &"normal")
@@ -186,8 +189,29 @@ func set_in_combat(on: bool) -> void:
 		in_combat = on
 		EventBus.combat_state_changed.emit(on)
 
-func _on_damaged(target: Combatant, hit: HitInfo, _r: HitResult) -> void:
+## Desgaste por uso: arma al pegar, armadura al recibir.
+func _wear(slots: Array[StringName]) -> void:
+	var worn: Array = slots.filter(func(s: StringName) -> bool: return character.equipment.has(s))
+	if worn.is_empty():
+		return
+	var key: StringName = slots[0]
+	_wear_hits[key] = int(_wear_hits.get(key, 0)) + 1
+	if _wear_hits[key] < HITS_PER_WEAR:
+		return
+	_wear_hits[key] = 0
+	var it: ItemInstance = character.equipment[worn.pick_random()]
+	if it.durability > 0:
+		it.durability -= 1
+		if it.broken():
+			EventBus.toast.emit("Se rompió: " + it.display_name(), &"mal")
+			rebuild_stats()
+
+func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 	var src_player: bool = is_instance_valid(hit.source) and hit.source.faction == Combatant.Faction.PLAYER
+	if src_player and hit.tags.has(&"arma"):
+		_wear([&"arma_principal"])
+	if target.faction == Combatant.Faction.PLAYER and r.final > 0.0 and not hit.tags.has(&"dot"):
+		_wear([&"torso", &"cabeza", &"manos", &"piernas", &"botas", &"arma_secundaria"])
 	if (src_player and target.faction == Combatant.Faction.ENEMY) or target.faction == Combatant.Faction.PLAYER:
 		set_in_combat(true)
 
