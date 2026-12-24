@@ -63,7 +63,9 @@ func _ready() -> void:
 				await _frames(2)
 			"enemigo":
 				var foe := World.current.player
-				EnemyFactory.spawn(StringName(v), 3, foe.global_position + -foe.global_basis.z * 5.0, {"parent": World.current.actors})
+				var made := EnemyFactory.spawn(StringName(v), 3, foe.global_position + -foe.global_basis.z * 5.0, {"parent": World.current.actors})
+				if made is Espectro: # su peor momento para verlo
+					made._set_ethereal(true)
 				await _frames(3)
 			"golpe":
 				World.current.player.combatant.receive(HitInfo.make(null, v.to_float(), &"fisico"))

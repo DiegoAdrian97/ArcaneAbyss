@@ -6,6 +6,7 @@ const PLAYER := "res://scenes/player/player.tscn"
 const ATMOSPHERE := "res://scenes/gfx/atmosphere.tscn"
 const DUNGEON := "res://src/dungeon/dungeon_builder.gd"
 const AGGRO_RANGE := 35.0
+const CLOSE_RANGE := 12.0
 
 static var current: World
 
@@ -45,8 +46,11 @@ func _physics_process(delta: float) -> void:
 func enemy_engaged() -> bool:
 	for n: Node in get_tree().get_nodes_in_group(&"enemies"):
 		var e := n as Enemy
-		if e and not e.is_dead() and e.state in [&"persecucion", &"ataque", &"recuperacion"] \
-				and e.global_position.distance_to(player.global_position) < AGGRO_RANGE:
+		if e == null or e.is_dead() or not e.state in [&"persecucion", &"ataque", &"recuperacion"]:
+			continue
+		# El que quedó buscándote del otro lado de una pared no te impide descansar ni viajar.
+		var far := e.global_position.distance_to(player.global_position)
+		if far < CLOSE_RANGE or (far < AGGRO_RANGE and EnemyFx.clear_line(get_world_3d(), player.eye_position(), e.combatant.aim_point())):
 			return true
 	return false
 
