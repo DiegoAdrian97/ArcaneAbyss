@@ -46,7 +46,7 @@ func _fill() -> void:
 	body.add_child(UiKit.spacer())
 	var region: StringName = data.get("region", GameSession.world.region)
 	body.add_child(UiKit.label(UiKit.REGION_NAMES.get(region, String(region).capitalize()), UiKit.H1, UiKit.BONE, UiKit.display()))
-	body.add_child(UiKit.wrap(TIPS[tip % TIPS.size()], UiKit.H3, UiKit.BONE, 0.0, UiKit.italic()))
+	body.add_child(UiKit.wrap_label(TIPS[tip % TIPS.size()], UiKit.H3, UiKit.BONE, 0.0, UiKit.italic()))
 	_bar = UiBar.new(UiKit.FRACTURE, Vector2(100, 14), 1.0)
 	_bar.set_value(float(data.get("progress", 0.0)), 1.0)
 	_bar.lag = _bar.value

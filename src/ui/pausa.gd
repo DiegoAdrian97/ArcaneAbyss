@@ -32,7 +32,7 @@ func _fill() -> void:
 	info.add_child(UiKit.title(c.name, UiKit.H2, UiKit.BONE))
 	info.add_child(UiKit.label("Nivel %d" % c.level, UiKit.BODY, UiKit.ASH))
 	info.add_child(UiKit.rule())
-	info.add_child(UiKit.wrap(UiKit.REGION_NAMES.get(GameSession.world.region, ""), UiKit.BODY))
+	info.add_child(UiKit.wrap_label(UiKit.REGION_NAMES.get(GameSession.world.region, ""), UiKit.BODY))
 	for q: StringName in QuestService.active_quests().slice(0, 3):
 		var def := Database.get_def(&"quest", q) as QuestDefinition
 		if def == null:
@@ -41,7 +41,7 @@ func _fill() -> void:
 		info.add_child(UiKit.title(def.display_name))
 		var step := QuestService.current_step(q)
 		if step:
-			info.add_child(UiKit.wrap(step.text, UiKit.SMALL, UiKit.ASH))
+			info.add_child(UiKit.wrap_label(step.text, UiKit.SMALL, UiKit.ASH))
 	info.add_child(UiKit.spacer(Vector2(1, 10)))
 	info.add_child(UiKit.label("%s de juego" % UiKit.time_text(int(c.stats_log.get(&"tiempo", 0))), UiKit.SMALL, UiKit.ASH))
 	frame.add_child(info)

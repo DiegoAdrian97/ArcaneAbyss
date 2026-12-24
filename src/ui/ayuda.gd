@@ -62,7 +62,7 @@ func _entry(col: Container, heading: String, text: String, extra: Control = null
 	var v := UiKit.vbox(4)
 	v.size_flags_horizontal = SIZE_EXPAND_FILL
 	v.add_child(UiKit.title(heading))
-	v.add_child(UiKit.wrap(text, UiKit.BODY - 1))
+	v.add_child(UiKit.wrap_label(text, UiKit.BODY - 1))
 	row.add_child(v)
 	b.add_child(row)
 	col.add_child(b)
@@ -89,7 +89,7 @@ func _tab_sistemas(col: VBoxContainer) -> void:
 func _tab_bestiario(col: VBoxContainer) -> void:
 	var all := Database.all(&"enemy")
 	if all.is_empty():
-		col.add_child(UiKit.wrap("Todavía no anotaste ninguna criatura.", UiKit.BODY, UiKit.ASH))
+		col.add_child(UiKit.wrap_label("Todavía no anotaste ninguna criatura.", UiKit.BODY, UiKit.ASH))
 	for d: EnemyDefinition in all:
 		var weak := PackedStringArray()
 		var strong := PackedStringArray()

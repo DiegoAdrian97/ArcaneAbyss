@@ -147,7 +147,7 @@ func _panel_nueva(col: VBoxContainer) -> void:
 		b.size_flags_horizontal = SIZE_EXPAND_FILL
 		diffs.add_child(b)
 	col.add_child(diffs)
-	col.add_child(UiKit.wrap(help + " Se puede cambiar después, fuera de combate.", UiKit.SMALL, UiKit.ASH))
+	col.add_child(UiKit.wrap_label(help + " Se puede cambiar después, fuera de combate.", UiKit.SMALL, UiKit.ASH))
 	col.add_child(UiKit.label("Dónde guardar", UiKit.BODY, UiKit.ASH))
 	var used := false
 	for s: Dictionary in SaveService.list_slots():
@@ -207,7 +207,7 @@ func _panel_creditos(col: VBoxContainer) -> void:
 			["Tipografías", "IM Fell English, de Igino Marini. Alegreya Sans, de The Alegreya Sans Project Authors. Ambas bajo SIL Open Font License 1.1."],
 			["Detalle completo", "Las licencias están en docs/CREDITOS.md."]]:
 		col.add_child(UiKit.title(c[0]))
-		col.add_child(UiKit.wrap(c[1], UiKit.BODY))
+		col.add_child(UiKit.wrap_label(c[1], UiKit.BODY))
 	var back_b := UiKit.button("Volver", func() -> void:
 		panel = ""
 		rebuild())

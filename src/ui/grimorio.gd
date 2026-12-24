@@ -106,7 +106,7 @@ func _show(k: StringName) -> void:
 		return
 	var c := GameSession.character
 	if not c.grimoire.has(k):
-		_detail.add_child(UiKit.wrap("Glifo sin terminar", UiKit.H3, UiKit.ASH, 0.0, UiKit.display()))
+		_detail.add_child(UiKit.wrap_label("Glifo sin terminar", UiKit.H3, UiKit.ASH, 0.0, UiKit.display()))
 		var missing := PackedStringArray()
 		for id in [s.element, s.form, s.modifier]:
 			if id != &"ninguno" and not c.runes.has(id):
@@ -116,10 +116,10 @@ func _show(k: StringName) -> void:
 		else:
 			_detail.add_child(U.empty("Te faltan runas."))
 			for m in missing:
-				_detail.add_child(UiKit.wrap(m, UiKit.SMALL, UiKit.ASH))
+				_detail.add_child(UiKit.wrap_label(m, UiKit.SMALL, UiKit.ASH))
 		return
-	_detail.add_child(UiKit.wrap(s.name, UiKit.H2, s.color.lightened(0.25), 0.0, UiKit.display()))
-	_detail.add_child(UiKit.wrap(s.description, UiKit.SMALL + 1, UiKit.ASH, 0.0, UiKit.italic()))
+	_detail.add_child(UiKit.wrap_label(s.name, UiKit.H2, s.color.lightened(0.25), 0.0, UiKit.display()))
+	_detail.add_child(UiKit.wrap_label(s.description, UiKit.SMALL + 1, UiKit.ASH, 0.0, UiKit.italic()))
 	_detail.add_child(UiKit.rule())
 	for e: Array in U.spell_numbers(s):
 		_detail.add_child(U.line(e[0], e[1]))
@@ -150,7 +150,7 @@ func _ultimates(row: HBoxContainer) -> void:
 	var p := U.panel()
 	row.add_child(p[0])
 	var col: VBoxContainer = p[1]
-	col.add_child(UiKit.wrap("Se cargan haciendo daño y toman el color de tu elemento dominante. Tecla %s." % UiKit.key_label(&"definitiva"), UiKit.SMALL, UiKit.ASH))
+	col.add_child(UiKit.wrap_label("Se cargan haciendo daño y toman el color de tu elemento dominante. Tecla %s." % UiKit.key_label(&"definitiva"), UiKit.SMALL, UiKit.ASH))
 	var current := StringName(GameSession.character.loadout.get(&"definitiva", &""))
 	for id in ULTIMATES:
 		var m := Database.get_def(&"milestone", ULT_FLAGS[id]) as MilestoneDefinition
@@ -164,7 +164,7 @@ func _ultimates(row: HBoxContainer) -> void:
 		b.add_theme_font_override(&"font", UiKit.display())
 		b.add_theme_font_size_override(&"font_size", UiKit.fs(UiKit.H3))
 		col.add_child(b)
-		col.add_child(UiKit.wrap(m.description if m and open else "Todavía es un rumor.", UiKit.SMALL, UiKit.ASH))
+		col.add_child(UiKit.wrap_label(m.description if m and open else "Todavía es un rumor.", UiKit.SMALL, UiKit.ASH))
 
 func assign_ultimate(id: StringName) -> void:
 	GameSession.character.loadout[&"definitiva"] = id
@@ -206,6 +206,6 @@ func _lore(row: HBoxContainer) -> void:
 		b.button_pressed = d.id == _note
 		left[1].add_child(b)
 		if d.id == _note:
-			right[1].add_child(UiKit.wrap(note_title(d), UiKit.H3, UiKit.BRASS, 0.0, UiKit.display()))
+			right[1].add_child(UiKit.wrap_label(note_title(d), UiKit.H3, UiKit.BRASS, 0.0, UiKit.display()))
 			for n: Dictionary in d.nodes:
-				right[1].add_child(UiKit.wrap(String(n.get("text", "")), UiKit.BODY + 2, UiKit.BONE, 0.0, UiKit.italic()))
+				right[1].add_child(UiKit.wrap_label(String(n.get("text", "")), UiKit.BODY + 2, UiKit.BONE, 0.0, UiKit.italic()))

@@ -8,7 +8,7 @@ extends RefCounted
 ##   HEALTH MANA STAMINA; ELEMENT[id]; RARITY[id] / RARITY_NAMES[id]. Element colors only for magic.
 ## TYPE: sizes H1 H2 H3 BODY SMALL through fs(n) (applies accessibility text_size). Fonts: display(),
 ##   italic(), font(), bold() (tabular lining figures). Theme variations: &"Title" &"Heading" &"Muted".
-## BUILDERS: label(text, size, color) · title(text, size) · button(text, callback) · flat_button()
+## BUILDERS: label(text, size, color) · title(text, size) · wrap_label(text, size, color, width) · button(text, callback) · flat_button()
 ##   · vbox(sep) · hbox(sep) · scroll(child) · rule() · spacer() · choice(options, current, callback)
 ##   · toggle(on, callback) · slider(min, max, step, value, callback, fmt) · confirm(parent, text, ok, cb)
 ## PANELS: UiFrame.new(padding, crack 0..1) animated brass frame; theme PanelContainer is a quiet box.
@@ -233,7 +233,7 @@ static func label(text: String, size := BODY, color := BONE, f: Font = null) -> 
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
 
-static func wrap(text: String, size := BODY, color := BONE, width := 0.0, f: Font = null) -> Label:
+static func wrap_label(text: String, size := BODY, color := BONE, width := 0.0, f: Font = null) -> Label:
 	var l := label(text, size, color, f)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size.x = width
@@ -357,7 +357,7 @@ static func confirm(parent: Control, text: String, ok_text: String, cb: Callable
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var frame := UiFrame.new(40.0, 1.0)
 	var col := vbox(26)
-	col.add_child(wrap(text, H3, BONE, 620.0))
+	col.add_child(wrap_label(text, H3, BONE, 620.0))
 	var row := hbox(20)
 	var close := func() -> void:
 		veil.queue_free()

@@ -172,20 +172,20 @@ func _detail() -> Control:
 	var col: VBoxContainer = p[1]
 	var reason := invalid_reason()
 	if reason != "":
-		col.add_child(UiKit.wrap("Frase incompleta", UiKit.H3, UiKit.ASH, 0.0, UiKit.display()))
+		col.add_child(UiKit.wrap_label("Frase incompleta", UiKit.H3, UiKit.ASH, 0.0, UiKit.display()))
 		col.add_child(U.empty(reason))
-		col.add_child(UiKit.wrap("Elegí runas a la izquierda. Las apagadas dicen dónde buscarlas.", UiKit.SMALL, UiKit.ASH))
+		col.add_child(UiKit.wrap_label("Elegí runas a la izquierda. Las apagadas dicen dónde buscarlas.", UiKit.SMALL, UiKit.ASH))
 		return p[0]
 	var s := U.spec(key())
-	col.add_child(UiKit.wrap(s.name, UiKit.H2, s.color.lightened(0.25), 0.0, UiKit.display()))
-	col.add_child(UiKit.wrap(s.description, UiKit.SMALL + 1, UiKit.ASH, 0.0, UiKit.italic()))
+	col.add_child(UiKit.wrap_label(s.name, UiKit.H2, s.color.lightened(0.25), 0.0, UiKit.display()))
+	col.add_child(UiKit.wrap_label(s.description, UiKit.SMALL + 1, UiKit.ASH, 0.0, UiKit.italic()))
 	col.add_child(UiKit.rule())
 	var other := U.spec(StringName(GameSession.character.loadout.get(_compare, &"")))
 	var old := {}
 	if other and other.valid:
 		for e: Array in U.spell_numbers(other):
 			old[e[0]] = e[1]
-		var name_of := UiKit.wrap("Al lado, lo que tenés en %s: %s" % [_slot_text(_compare), other.name], UiKit.SMALL - 1, UiKit.BRASS)
+		var name_of := UiKit.wrap_label("Al lado, lo que tenés en %s: %s" % [_slot_text(_compare), other.name], UiKit.SMALL - 1, UiKit.BRASS)
 		col.add_child(name_of)
 	for e: Array in U.spell_numbers(s):
 		var shown: String = e[1]
@@ -237,7 +237,7 @@ func _ceremony(k: StringName) -> void:
 	col.add_child(sigil)
 	for l: Label in [UiKit.label("Una frase que nadie había dicho", UiKit.BODY, UiKit.ASH, UiKit.italic()),
 			UiKit.label(s.name, UiKit.H1, s.color.lightened(0.25), UiKit.display()),
-			UiKit.wrap(s.description, UiKit.BODY, UiKit.BONE, 800.0)]:
+			UiKit.wrap_label(s.description, UiKit.BODY, UiKit.BONE, 800.0)]:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		col.add_child(l)
 	var ok := UiKit.button("Anotada en el grimorio", func() -> void:

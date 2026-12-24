@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/dungeon/room_template.gd" id="1_6nv5n"]
+[ext_resource type="Script" path="res://src/dungeon/door_socket.gd" id="2_os7bf"]
+[ext_resource type="Script" path="res://src/dungeon/kit_piece.gd" id="3_xcgfo"]
+[ext_resource type="Script" path="res://src/gfx/dynamic_light.gd" id="4_d0ggi"]
+
+[node name="pasillo_escalera" type="Node3D" unique_id=433537040]
+script = ExtResource("1_6nv5n")
+template_id = &"pasillo_escalera"
+height = 7.0
+
+[node name="boca_0" type="Marker3D" parent="." unique_id=470481854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 4)
+script = ExtResource("2_os7bf")
+dir = 2
+
+[node name="boca_1" type="Marker3D" parent="." unique_id=1839187907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, 0)
+script = ExtResource("2_os7bf")
+index = 1
+level = 1
+
+[node name="muro" type="Node3D" parent="." unique_id=320520441]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, 0.29999995)
+script = ExtResource("3_xcgfo")
+piece = &"muro"
+socket = 1
+closed = true
+
+[node name="muro2" type="Node3D" parent="." unique_id=1116776629]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 0.4, 0, 8.742278e-08, 0, -1, 2, 5, 0.29999995)
+script = ExtResource("3_xcgfo")
+piece = &"muro"
+socket = 1
+closed = true
+
+[node name="muro3" type="Node3D" parent="." unique_id=1629483496]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.7, 0, 2)
+script = ExtResource("3_xcgfo")
+piece = &"muro"
+
+[node name="muro4" type="Node3D" parent="." unique_id=1096184957]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 0.4, 0, -1, 0, -4.371139e-08, 3.7, 5, 2)
+script = ExtResource("3_xcgfo")
+piece = &"muro"
+
+[node name="muro5" type="Node3D" parent="." unique_id=1633878272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 3.7)
+script = ExtResource("3_xcgfo")
+piece = &"muro"
+socket = 0
+closed = true
+
+[node name="muro6" type="Node3D" parent="." unique_id=1182621948]
+transform = Transform3D(1, 0, 0, 0, 0.4, 0, 0, 0, 1, 2, 5, 3.7)
+script = ExtResource("3_xcgfo")
+piece = &"muro"
+socket = 0
+closed = true
+
+[node name="muro7" type="Node3D" parent="." unique_id=2105237499]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.29999995, 0, 2)
+script = ExtResource("3_xcgfo")
+piece = &"muro"
+
+[node name="muro8" type="Node3D" parent="." unique_id=1570850106]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 0.4, 0, 1, 0, -4.371139e-08, 0.29999995, 5, 2)
+script = ExtResource("3_xcgfo")
+piece = &"muro"
+
+[node name="techo_boveda" type="Node3D" parent="." unique_id=1896888826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, 2)
+script = ExtResource("3_xcgfo")
+piece = &"techo_boveda"
+
+[node name="escalera" type="Node3D" parent="." unique_id=187762097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+script = ExtResource("3_xcgfo")
+piece = &"escalera"
+
+[node name="muro9" type="Node3D" parent="." unique_id=858606823]
+transform = Transform3D(1, 0, 0, 0, 0.4, 0, 0, 0, 1, 2, 5, 3.7)
+script = ExtResource("3_xcgfo")
+piece = &"muro"
+
+[node name="antorcha" type="Node3D" parent="." unique_id=1112146183]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.64, 3.4, 2)
+script = ExtResource("3_xcgfo")
+piece = &"antorcha"
+
+[node name="fuego" type="Node3D" parent="." unique_id=869799786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 3.8200002, 2)
+script = ExtResource("3_xcgfo")
+piece = &"fuego"
+
+[node name="luz" type="OmniLight3D" parent="." unique_id=1104571944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.21, 3.8450003, 2)
+light_color = Color(1, 0.54, 0.22, 1)
+light_energy = 2.6
+omni_range = 9.5
+omni_attenuation = 1.2
+script = ExtResource("4_d0ggi")
+parpadeo = 0.16
+
+[node name="veta" type="Node3D" parent="." unique_id=1471425754]
+transform = Transform3D(0.13333341, 0, -1.3914372, 0, 1, 0, 1.2, 0, 0.15460423, 3.2, 0.02, 2)
+script = ExtResource("3_xcgfo")
+piece = &"grieta"

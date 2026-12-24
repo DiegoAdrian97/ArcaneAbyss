@@ -346,7 +346,7 @@ func _on_hint(id: StringName) -> void:
 		_drop(c as Control)
 	var v := UiKit.vbox(4)
 	v.add_child(UiKit.title("Consejo", 24))
-	v.add_child(UiKit.wrap(text, 23, UiKit.BONE, 400.0))
+	v.add_child(UiKit.wrap_label(text, 23, UiKit.BONE, 400.0))
 	_hint.add_child(v)
 	_hint.visible = true
 	_hint.reset_size()

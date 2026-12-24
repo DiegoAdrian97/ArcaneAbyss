@@ -9,5 +9,6 @@ case $c in
  check) flock -s $L timeout ${T:-300} godot --headless --path . --audio-driver Dummy -s res://tests/check.gd 2>&1 ;;
  shot) s=$1 o=$2 f=${3:-20} r=${4:-1280x720}; shift $(( $#<4 ? $# : 4 ))
    flock -s $L flock /tmp/shot_abyss.lock timeout ${T:-900} xvfb-run -a -s "-screen 0 ${r}x24" godot --path . --rendering-method forward_plus --audio-driver Dummy --resolution $r -s res://tests/shot.gd -- "$s" "$o" "$f" "$@" 2>&1 | grep -vE '^Godot Engine|^Vulkan|^\s*$' ;;
- *) echo "uso: gd import|run|check|shot"; exit 2;;
+ flujo) flock -s $L flock /tmp/shot_abyss.lock timeout ${T:-1500} xvfb-run -a -s "-screen 0 ${R:-960x540}x24" godot --path . --rendering-method forward_plus --audio-driver Dummy --resolution ${R:-960x540} -s res://tests/flujo.gd -- "$@" 2>&1 | grep -vE '^Godot Engine|^Vulkan|^\s*$' ;;
+ *) echo "uso: gd import|run|check|shot|flujo"; exit 2;;
 esac

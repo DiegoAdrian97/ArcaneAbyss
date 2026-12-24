@@ -26,7 +26,7 @@ static func cost_row(cost: Dictionary) -> Control:
 
 static func line(what: String, value: String, color := UiKit.BONE, size := UiKit.SMALL + 1) -> Control:
 	var row := UiKit.hbox(12)
-	row.add_child(UiKit.wrap(what, size, UiKit.ASH))
+	row.add_child(UiKit.wrap_label(what, size, UiKit.ASH))
 	var v := UiKit.label(value, size, color, UiKit.bold())
 	v.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(v)
@@ -54,7 +54,7 @@ static func panel(stretch := 1.0, pad := 24.0) -> Array:
 	return [frame, col]
 
 static func empty(text: String) -> Label:
-	return UiKit.wrap(text, UiKit.BODY, UiKit.ASH, 0.0, UiKit.italic())
+	return UiKit.wrap_label(text, UiKit.BODY, UiKit.ASH, 0.0, UiKit.italic())
 
 static func clear(n: Node) -> void:
 	for c in n.get_children():

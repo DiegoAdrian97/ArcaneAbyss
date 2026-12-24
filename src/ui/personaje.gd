@@ -55,7 +55,7 @@ func _fill() -> void:
 		var names := UiKit.vbox(0)
 		names.size_flags_horizontal = SIZE_EXPAND_FILL
 		names.add_child(UiKit.title(ATTR[a][0]))
-		names.add_child(UiKit.wrap(ATTR[a][1], UiKit.SMALL, UiKit.ASH))
+		names.add_child(UiKit.wrap_label(ATTR[a][1], UiKit.SMALL, UiKit.ASH))
 		line.add_child(names)
 		var extra: int = _pending.get(a, 0)
 		var minus := UiKit.button("−", func() -> void:
@@ -112,7 +112,7 @@ func _fill() -> void:
 			if a == 0.0 and b == 0.0:
 				continue
 			var line := UiKit.hbox(10)
-			line.add_child(UiKit.wrap(UiKit.stat_name(s), UiKit.SMALL + 1))
+			line.add_child(UiKit.wrap_label(UiKit.stat_name(s), UiKit.SMALL + 1))
 			line.add_child(UiKit.label(UiKit.stat_value(s, a), UiKit.SMALL + 1, UiKit.ASH if absf(b - a) > 0.001 else UiKit.BONE, UiKit.bold()))
 			if absf(b - a) > 0.001:
 				line.add_child(UiKit.label("pasa a " + UiKit.stat_value(s, b), UiKit.SMALL + 1, UiKit.GOOD, UiKit.bold()))

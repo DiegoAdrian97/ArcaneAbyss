@@ -75,9 +75,9 @@ func _row(text: String, control: Control, help := "") -> void:
 	var names := UiKit.vbox(0)
 	names.custom_minimum_size.x = 620
 	names.size_flags_vertical = SIZE_SHRINK_CENTER
-	names.add_child(UiKit.wrap(text, UiKit.BODY))
+	names.add_child(UiKit.wrap_label(text, UiKit.BODY))
 	if help != "":
-		names.add_child(UiKit.wrap(help, UiKit.SMALL - 1, UiKit.ASH))
+		names.add_child(UiKit.wrap_label(help, UiKit.SMALL - 1, UiKit.ASH))
 	row.add_child(names)
 	control.custom_minimum_size.x = 480
 	control.size_flags_vertical = SIZE_SHRINK_CENTER
@@ -149,7 +149,7 @@ func _tab_controles() -> void:
 	if not _conflict.is_empty():
 		var warn := UiFrame.new(20.0, 1.0, false)
 		var col := UiKit.vbox(12)
-		col.add_child(UiKit.wrap("Esa tecla ya la usa «%s». ¿Intercambiar las teclas?" % UiKit.ACTION_NAMES.get(_conflict.other, _conflict.other), UiKit.BODY, UiKit.BAD))
+		col.add_child(UiKit.wrap_label("Esa tecla ya la usa «%s». ¿Intercambiar las teclas?" % UiKit.ACTION_NAMES.get(_conflict.other, _conflict.other), UiKit.BODY, UiKit.BAD))
 		var btns := UiKit.hbox(14)
 		var swap := UiKit.button("Intercambiar", func() -> void:
 			SettingsService.remap(_conflict.action, _conflict.event, true)

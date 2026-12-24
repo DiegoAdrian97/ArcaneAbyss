@@ -1,0 +1,16 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+
+[deps]
+
+source_file="res://assets/textures/pbr/terreno_orm.png"
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+mipmaps/generate=true
+slices/horizontal=1
+slices/vertical=16

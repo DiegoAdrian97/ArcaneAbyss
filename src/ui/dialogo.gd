@@ -51,7 +51,7 @@ func _fill() -> void:
 	if _greeting == "" and npc and StringName(_node.get("id", "")) == &"inicio":
 		_greeting = greet(npc)
 	var said := _greeting if StringName(_node.get("id", "")) == &"inicio" and _greeting != "" else String(_node.get("text", ""))
-	_text = UiKit.wrap(said, UiKit.H3, UiKit.BONE, 1100.0)
+	_text = UiKit.wrap_label(said, UiKit.H3, UiKit.BONE, 1100.0)
 	_text.custom_minimum_size.y = UiKit.fs(UiKit.H3) * 3
 	_text.visible_characters = int(_shown)
 	col.add_child(_text)

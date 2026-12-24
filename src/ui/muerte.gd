@@ -27,7 +27,7 @@ func _fill() -> void:
 			parts.append("%d de %s" % [lost[id], String(UiKit.RESOURCE_NAMES.get(id, id)).to_lower()])
 		text = "Perdiste " + ", ".join(parts) + "."
 	for t: Array in [[text, UiKit.BONE if lost.is_empty() else UiKit.BAD], ["El equipo se desgastó un poco. El conjuro, en cambio, todavía no termina con vos.", UiKit.ASH]]:
-		var l := UiKit.wrap(t[0], UiKit.BODY, t[1])
+		var l := UiKit.wrap_label(t[0], UiKit.BODY, t[1])
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		col.add_child(l)
 	col.add_child(UiKit.spacer(Vector2(1, 10)))

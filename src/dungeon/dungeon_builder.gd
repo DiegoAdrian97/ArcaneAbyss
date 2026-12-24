@@ -19,7 +19,7 @@ const NOTES := {
 var layout: Dictionary = {}
 var rooms: Array[RoomTemplate] = []
 var encounters: Dictionary = {}
-var locks: Array[Shortcut] = []
+var locks: Array[ShortcutDoor] = []
 var mods: ExpeditionModifiers
 var level: int = 1
 var navigation: NavigationRegion3D
@@ -171,7 +171,7 @@ func _place_locks() -> void:
 	for l: Dictionary in layout.links:
 		if l.lock == "":
 			continue
-		var s := Shortcut.new()
+		var s := ShortcutDoor.new()
 		s.kind = "reja"
 		s.uid = StringName("%s/reja_%d_%d" % [_uid, l.a, l.b])
 		s.transform = socket_transform(l.a, l.sa)
@@ -187,7 +187,7 @@ func _place_locks() -> void:
 		_dress_gate(s)
 		locks.append(s)
 
-func _dress_gate(s: Shortcut) -> void:
+func _dress_gate(s: ShortcutDoor) -> void:
 	var body := s.get(&"_body") as Node
 	for mesh in body.find_children("*", "MeshInstance3D", true, false):
 		(mesh as MeshInstance3D).visible = false

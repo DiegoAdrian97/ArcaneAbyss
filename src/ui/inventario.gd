@@ -245,14 +245,14 @@ func _show(uid: String) -> void:
 		ch.queue_free()
 	var it := InventoryService.find(uid) if uid != "" else null
 	if it == null:
-		_detail.add_child(UiKit.wrap("Elegí un objeto para ver sus atributos y compararlo con lo que llevás puesto.", UiKit.BODY, UiKit.ASH))
+		_detail.add_child(UiKit.wrap_label("Elegí un objeto para ver sus atributos y compararlo con lo que llevás puesto.", UiKit.BODY, UiKit.ASH))
 		return
 	var d := it.definition()
 	var color: Color = UiKit.RARITY.get(it.rarity, UiKit.BONE)
 	var leg := it.legendary()
-	_detail.add_child(UiKit.wrap(it.display_name(), UiKit.H3 + 4, color, 0.0, UiKit.display()))
+	_detail.add_child(UiKit.wrap_label(it.display_name(), UiKit.H3 + 4, color, 0.0, UiKit.display()))
 	var kind: String = UiKit.SLOT_NAMES.get(d.slot, d.category.capitalize()) if d else ""
-	_detail.add_child(UiKit.wrap("%s, %s, nivel %d" % [UiKit.RARITY_NAMES[it.rarity], kind.to_lower(), it.level], UiKit.SMALL, UiKit.ASH))
+	_detail.add_child(UiKit.wrap_label("%s, %s, nivel %d" % [UiKit.RARITY_NAMES[it.rarity], kind.to_lower(), it.level], UiKit.SMALL, UiKit.ASH))
 	if it.favorite or it.junk:
 		_detail.add_child(UiKit.label("Favorito" if it.favorite else "Marcado como basura", UiKit.SMALL, UiKit.BRASS if it.favorite else UiKit.BAD))
 	_detail.add_child(UiKit.rule())
@@ -260,9 +260,9 @@ func _show(uid: String) -> void:
 	for s: StringName in totals:
 		_detail.add_child(_line(UiKit.stat_name(s), UiKit.stat_value(s, totals[s], true), UiKit.BONE))
 	if leg:
-		_detail.add_child(UiKit.wrap(leg.description if leg.description != "" else "Efecto legendario.", UiKit.BODY, color, 0.0, UiKit.italic()))
+		_detail.add_child(UiKit.wrap_label(leg.description if leg.description != "" else "Efecto legendario.", UiKit.BODY, color, 0.0, UiKit.italic()))
 	elif d and d.description != "":
-		_detail.add_child(UiKit.wrap(d.description, UiKit.SMALL, UiKit.ASH, 0.0, UiKit.italic()))
+		_detail.add_child(UiKit.wrap_label(d.description, UiKit.SMALL, UiKit.ASH, 0.0, UiKit.italic()))
 	if d and d.max_durability > 0:
 		var broken := it.broken()
 		_detail.add_child(_line("Durabilidad", "Roto" if broken else "%d / %d" % [it.durability, d.max_durability], UiKit.BAD if broken else UiKit.ASH))
@@ -272,7 +272,7 @@ func _show(uid: String) -> void:
 		var slot_id := InventoryService.target_slot(it)
 		var current: ItemInstance = GameSession.character.equipment.get(slot_id)
 		_detail.add_child(UiKit.title("Si lo equipás", UiKit.BODY + 2))
-		_detail.add_child(UiKit.wrap("En lugar de %s" % current.display_name() if current else "La ranura está vacía", UiKit.SMALL, UiKit.ASH))
+		_detail.add_child(UiKit.wrap_label("En lugar de %s" % current.display_name() if current else "La ranura está vacía", UiKit.SMALL, UiKit.ASH))
 		var diff := InventoryService.compare(it)
 		var changed := false
 		for s: StringName in diff:
@@ -283,7 +283,7 @@ func _show(uid: String) -> void:
 			_detail.add_child(UiKit.label("Sin cambios en tus atributos.", UiKit.SMALL, UiKit.ASH))
 		var err := InventoryService.can_equip(it, slot_id)
 		if err != &"":
-			_detail.add_child(UiKit.wrap(ERRORS.get(err, "No se puede equipar."), UiKit.SMALL, UiKit.BAD))
+			_detail.add_child(UiKit.wrap_label(ERRORS.get(err, "No se puede equipar."), UiKit.SMALL, UiKit.BAD))
 	elif worn:
 		_detail.add_child(UiKit.label("Lo tenés puesto.", UiKit.SMALL, UiKit.BRASS))
 	if not GameSession.character.inventory.has(it) and not worn:
@@ -320,7 +320,7 @@ func _show(uid: String) -> void:
 
 func _line(what: String, value: String, color: Color) -> Control:
 	var row := UiKit.hbox(12)
-	row.add_child(UiKit.wrap(what, UiKit.SMALL + 1, UiKit.BONE))
+	row.add_child(UiKit.wrap_label(what, UiKit.SMALL + 1, UiKit.BONE))
 	var v := UiKit.label(value, UiKit.SMALL + 1, color, UiKit.bold())
 	v.size_flags_vertical = SIZE_SHRINK_BEGIN
 	row.add_child(v)
