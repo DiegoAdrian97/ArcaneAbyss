@@ -21,7 +21,8 @@ void fragment() {
 	float edge = smoothstep(0.12, 0.0, abs(d - 0.9 + (n2 - 0.5) * 0.12)) * rim;
 	vec3 c = ramp3(col_dark, col_mid, col_core, v * smoothstep(0.02, 0.6, d));
 	c = c * (0.6 + v) + mix(col_mid, col_core, n2) * edge * 2.6;
-	c += col_core * pow(clamp(1.0 - d * 2.2, 0.0, 1.0), 2.0) * rim * 0.9;
+	// Portals fall away into a dark throat; only the lips burn.
+	c *= mix(1.0, mix(0.08, 1.0, smoothstep(0.15, 0.85, d)), rim);
 	float a = rim > 0.5 ? smoothstep(1.0, 0.92, d + (n - 0.5) * 0.1) : smoothstep(1.0, 0.35, d + (0.5 - n) * 0.7) * (0.45 + v * 0.55);
 	ALBEDO = c;
 	ALPHA = a * fade;

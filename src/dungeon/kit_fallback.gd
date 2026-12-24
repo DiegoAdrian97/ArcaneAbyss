@@ -350,15 +350,7 @@ func _build(id: StringName) -> void:
 				p.append_array([Vector3(x, 0, 0.75), Vector3(x, 0, -0.5), Vector3(x, 1, -0.5), Vector3(x, 1, -0.25)])
 			_shapes.append([p, false])
 		&"grieta":
-			# Veta de fractura: cinta quebrada de 3 m sobre el plano XZ, con ramas.
-			var pts: Array[Vector3] = [Vector3(-1.5, 0, 0)]
-			for i in 9:
-				pts.append(Vector3(-1.5 + (i + 1) / 3.0, 0, _rng.randf_range(-0.22, 0.22)))
-			for i in 9:
-				_vein(pts[i], pts[i + 1], 0.055 * sin(PI * (i + 0.5) / 9.0) + 0.012)
-				if i % 3 == 1:
-					_vein(pts[i], pts[i] + Vector3(0.35, 0, (0.5 if i % 2 else -0.5)), 0.018)
+			# Veta de fractura: un plano de 3 x 1,4 m; la forma la dibuja grieta.gdshader.
+			quad(&"veta", Vector3(-1.5, 0, -0.7), Vector3(1.5, 0, -0.7), Vector3(1.5, 0, 0.7), Vector3(-1.5, 0, 0.7))
 
-func _vein(a: Vector3, b: Vector3, w: float) -> void:
-	var side := (b - a).cross(Vector3.UP).normalized() * w
-	quad(&"runa", a - side, a + side, b + side * 0.7, b - side * 0.7)
+

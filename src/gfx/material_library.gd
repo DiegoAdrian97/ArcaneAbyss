@@ -2,6 +2,7 @@ class_name MaterialLibrary
 ## Shared materials by name. `apply()` swaps the empty GLB materials for these.
 
 const PBR := "res://assets/textures/pbr/%s_%s.png"
+const NAT := "res://assets/textures/nat/%s_albedo.png"
 const SHADERS := "res://assets/shaders/%s.gdshader"
 
 ## Placeholder colour (02_arte palette) used when a PBR set is missing: also the list of known sets.
@@ -19,6 +20,8 @@ const TERRAIN_LAYERS: Array[String] = ["suelo_bosque", "pasto_tierra", "sendero"
 const TERRAIN_COLORS: Array[String] = ["35331f", "4b4a2a", "5a4732", "33291f", "5d5955", "4d4c4b", "605a52",
 	"55514c", "b4bfcd", "7fa6bd", "67727c", "3d4826", "2b2321", "2f3a3d", "6a5a7a", "4a4846"]
 const METALS: Array[String] = ["hierro", "bronce", "oro"]
+const SMALL_PROPS: Array[String] = ["barril", "caja", "costal", "lena", "carro", "heno", "mesa", "silla", "olla",
+	"herramientas", "escalera_mano", "rueda", "velas", "cerca", "yunque", "Tendedero"]
 ## Foliage card materials: name -> [leaf colour, translucency, wind]
 const FOLIAGE: Dictionary = {
 	"hojas": ["46512c", "7d8c33", 1.0], "hojas_oscuras": ["313d27", "52682e", 1.0],
@@ -58,6 +61,9 @@ static func get_material(name: StringName) -> Material:
 
 ## Replaces every surface whose material (or surface) name is known. Unknown names are left alone.
 static func apply(root: Node) -> void:
+	# Clutter stops being drawn (and casting) past a few dozen metres; fences and laundry too.
+	if root is Node3D and String(root.name).rstrip("0123456789_") in SMALL_PROPS:
+		_cull_far(root, 70.0)
 	var mi := root as MeshInstance3D
 	if mi != null and mi.mesh != null:
 		for i in mi.mesh.get_surface_count():
@@ -73,6 +79,14 @@ static func apply(root: Node) -> void:
 				mesh.surface_set_material(i, shared)
 	for child in root.get_children():
 		apply(child)
+
+
+static func _cull_far(node: Node, distance: float) -> void:
+	var g := node as GeometryInstance3D
+	if g != null:
+		g.visibility_range_end = distance
+	for c in node.get_children():
+		_cull_far(c, distance)
 
 
 static func _surface_name(mesh: Mesh, i: int) -> StringName:
@@ -104,6 +118,8 @@ static func _build(n: String) -> Material:
 			return h
 		"runa":
 			return _glow("cristal", Color("ff2fb3"), 4.0)
+		"veta":
+			return shader_material("grieta")
 		"brasa":
 			return _glow("roca", Color("ff5a0a"), 3.0)
 		"vela":
@@ -194,8 +210,9 @@ static func _foliage(n: String) -> ShaderMaterial:
 	var d: Array = FOLIAGE[n]
 	var m := shader_material("follaje")
 	var tex: Texture2D
-	if ResourceLoader.exists(PBR % [n, "albedo"]):
-		tex = load(PBR % [n, "albedo"])
+	# The painted atlases live next to the nature kit; its UVs index their quadrants.
+	if ResourceLoader.exists(NAT % n):
+		tex = load(NAT % n)
 	else:
 		tex = _leaf_card(Color(String(d[0])), n.begins_with("agujas"))
 	m.set_shader_parameter(&"albedo_tex", tex)
