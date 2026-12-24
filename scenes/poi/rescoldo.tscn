@@ -1312,10 +1312,10 @@ transform = Transform3D(-0.75566596, 0, 0.65495723, 0, 1, 0, -0.65495723, 0, -0.
 transform = Transform3D(-0.918485, 0, -0.39545584, 0, 1, 0, 0.39545584, 0, -0.918485, 12, 0.12741375, 3.5)
 
 [node name="silla" parent="." unique_id=1655368754 instance=ExtResource("34_spats")]
-transform = Transform3D(0.0007962743, 0, -0.9999997, 0, 1, 0, 0.9999997, 0, 0.0007962743, 10.8, 0.13619614, 3.300003)
+transform = Transform3D(0.0007962743, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, 0.0007962743, 10.65, 0.13619614, 3.300003)
 
 [node name="silla2" parent="." unique_id=119102040 instance=ExtResource("34_spats")]
-transform = Transform3D(0.0007962743, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, 0.0007962743, 13.2, 0.118917465, 3.899994)
+transform = Transform3D(0.0007962743, 0, -0.9999997, 0, 1, 0, 0.9999997, 0, 0.0007962743, 13.35, 0.118917465, 3.899994)
 
 [node name="barril10" parent="." unique_id=2144724160 instance=ExtResource("24_p16xv")]
 transform = Transform3D(0.32025677, 0, 0.9473308, 0, 1, 0, -0.9473308, 0, 0.32025677, 14.4, 0.11186981, 6)
@@ -1330,7 +1330,7 @@ transform = Transform3D(0.15870142, 0, 0.9873266, 0, 1, 0, -0.9873266, 0, 0.1587
 transform = Transform3D(0.38630188, 0, -0.9223724, 0, 1, 0, 0.9223724, 0, 0.38630188, 16, 0.14468575, 0)
 
 [node name="silla3" parent="." unique_id=311787364 instance=ExtResource("34_spats")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.14878178, -1.199997)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.14878178, -1.35)
 
 [node name="caja7" parent="." unique_id=1248169576 instance=ExtResource("25_nk56k")]
 transform = Transform3D(-0.7806227, 0, 0.62500256, 0, 1, 0, -0.62500256, 0, -0.7806227, -7.5, 0.11360645, 8.5)

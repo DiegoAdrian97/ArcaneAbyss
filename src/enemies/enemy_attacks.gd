@@ -51,6 +51,10 @@ static func make_hit(e: Enemy, a: Dictionary, c: Combatant, mult: float = 1.0) -
 	return h
 
 static func strike(e: Enemy, a: Dictionary, c: Combatant, mult: float = 1.0) -> HitResult:
+	if SpellArea.between(e.global_position, c.world_position(), shape(a) == &"beam"):
+		var no := HitResult.new()
+		no.blocked = true
+		return no
 	var r := c.receive(make_hit(e, a, c, mult))
 	e.on_dealt(r, c, a)
 	return r

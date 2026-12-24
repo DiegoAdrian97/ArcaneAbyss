@@ -122,7 +122,8 @@ func _tick() -> void:
 	var trace := _trace()
 	_draw(trace[1])
 	for c: Combatant in trace[0]:
-		SpellEffects.hit(caster, spec, c, CHANNEL_TICK_MULT, {"from": origin, "pull_to": origin})
+		# El haz de gravedad sostenido sujeta: lo deja clavado donde está.
+		SpellEffects.hit(caster, spec, c, CHANNEL_TICK_MULT, {"from": origin, "pull_to": c.world_position(), "knockback": 0.0})
 		c.apply_status(&"marcado", 3.0, 0.0, caster)
 		if extra_jumps > 0:
 			SpellEffects.chain(caster, faction, spec, c, CHANNEL_TICK_MULT, extra_jumps, 0.25)

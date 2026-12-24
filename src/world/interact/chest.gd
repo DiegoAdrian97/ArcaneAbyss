@@ -2,8 +2,8 @@ class_name Chest
 extends Interactable
 ## Cofre por niveles; puede estar cerrado, con trampa u oculto.
 
-const TIERS := {&"comun": [1, Color(0.35, 0.22, 0.12)], &"raro": [1, Color(0.2, 0.28, 0.45)],
-	&"oculto": [2, Color(0.25, 0.2, 0.3)], &"jefe": [3, Color(0.5, 0.35, 0.1)]}
+## Objetos que trae cada nivel.
+const TIERS := {&"comun": 1, &"raro": 1, &"oculto": 2, &"jefe": 3}
 
 @export_enum("comun", "raro", "oculto", "jefe") var tier: String = "comun"
 @export var level: int = 1
@@ -18,12 +18,16 @@ var _lid: Node3D
 func _setup() -> void:
 	use_sound = &"cofre_abrir"
 	prompt = "Abrir cofre"
-	var color: Color = TIERS[StringName(tier)][1]
 	add_child(Props.solid(Vector3(0.9, 0.55, 0.6)))
-	add_child(Props.model("cofre_" + tier, Vector3(0.9, 0.4, 0.6), color))
+	var base := KitLib.visual(&"cofre")
+	base.rotation.y = PI
+	add_child(base)
 	_lid = Node3D.new()
 	_lid.position = Vector3(0, 0.4, -0.3)
-	_lid.add_child(Props.box(Vector3(0.94, 0.16, 0.64), color.lightened(0.12), Vector3(0, 0.08, 0.3)))
+	var lid := KitLib.visual(&"cofre_tapa")
+	lid.rotation.y = PI
+	lid.position = Vector3(0, 0.15, -0.06)
+	_lid.add_child(lid)
 	add_child(_lid)
 	if is_done():
 		_lid.rotation.x = -1.9
@@ -67,7 +71,7 @@ func contents() -> Dictionary:
 	if table == null:
 		table = LootTable.new()
 	var items: Array[ItemInstance] = []
-	for i in int(TIERS[StringName(tier)][0]):
+	for i in int(TIERS[StringName(tier)]):
 		var it := LootService.roll_item(table, level, rng, GameSession.character.pity,
 			GameSession.stats.get_stat(&"hallazgo_magico"))
 		if it:

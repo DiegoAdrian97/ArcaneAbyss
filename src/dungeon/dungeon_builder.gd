@@ -337,21 +337,7 @@ func _chest(room: RoomTemplate, m: Marker3D, r: Dictionary) -> Chest:
 			c.uid = &"cripta_cofre_bifurcacion"
 	c.transform = _marker_transform(room, m)
 	add_child(c)
-	_dress_chest(c)
 	return c
-
-func _dress_chest(c: Chest) -> void:
-	if not ResourceLoader.exists(KitLib.DIR % "cofre") or not ResourceLoader.exists(KitLib.DIR % "cofre_tapa"):
-		return
-	for mesh in c.find_children("*", "MeshInstance3D", true, false):
-		(mesh as MeshInstance3D).visible = false
-	var base := KitLib.visual(&"cofre")
-	base.rotation.y = PI
-	c.add_child(base)
-	var lid := KitLib.visual(&"cofre_tapa")
-	lid.rotation.y = PI
-	lid.position = Vector3(0, 0.15, -0.06)
-	(c.get(&"_lid") as Node3D).add_child(lid)
 
 func _hide(chest: Chest) -> void:
 	if not chest.is_done() and not GameSession.world.opened.has(StringName(chest.uid + ":visto")):

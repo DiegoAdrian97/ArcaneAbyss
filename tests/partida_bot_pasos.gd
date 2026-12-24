@@ -24,7 +24,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if player and not get_tree().paused:
+	if player and not get_tree().paused and not UiManager.is_open():
 		player.get_node(^"PlayerInput").set_physics_process(false)
 		cmd.tick += 1
 		player.apply_command(cmd, delta)

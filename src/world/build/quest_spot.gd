@@ -24,8 +24,7 @@ func _setup() -> void:
 				_visual.add_child(s)
 			_visual.add_child(Props.light(Color(0.9, 0.2, 0.8), 2.5, 10.0, Vector3(0, 1.6, 0)))
 		"herramientas":
-			_visual.add_child(Props.box(Vector3(0.9, 0.3, 0.5), Color(0.3, 0.2, 0.12), Vector3(0, 0.15, 0)))
-			_visual.add_child(Props.box(Vector3(0.7, 0.07, 0.07), Color(0.4, 0.42, 0.45), Vector3(0, 0.34, 0)))
+			_visual.add_child(LootLook.kit("caja_herramientas"))
 			_visual.add_child(Props.light(Color(1.0, 0.75, 0.4), 0.8, 4.0, Vector3(0, 1.0, 0)))
 		"espada":
 			_visual.add_child(Props.box(Vector3(0.9, 0.8, 0.6), Color(0.28, 0.2, 0.13), Vector3(0, 0.4, 0)))

@@ -54,21 +54,41 @@ func _setup() -> void:
 	if item:
 		text = item.display_name() + (" x%d" % item.count if item.count > 1 else "")
 		prompt = "Recoger " + item.display_name()
-		add_child(Props.box(Vector3(0.28, 0.18, 0.28), color, Vector3(0, 0.12, 0), 0.6))
+		add_child(_shape(LootLook.of_item(item)))
 	else:
 		color = Color(1.0, 0.8, 0.25) if resource == &"oro" else Color(0.55, 0.85, 0.6)
 		text = "%s x%d" % [resource_name(resource), amount]
 		# Se junta solo: ni foco ni cartel.
 		remove_from_group(&"interactable")
 		collision_layer = 0
-		add_child(Props.box(Vector3(0.18, 0.12, 0.18), color, Vector3(0, 0.08, 0), 1.2))
+		add_child(_shape(LootLook.of_resource(resource, amount)))
 	add_child(Props.label(text, color, Vector3(0, 0.55, 0)))
 	var h: float = BEAM.get(rarity, 0.0)
 	if h > 0.0:
-		add_child(Props.box(Vector3(0.05, h, 0.05), Color(color, 0.35), Vector3(0, h * 0.5, 0), 3.0))
+		add_child(_beam(color, h))
 		add_child(Props.light(color, 0.6, 2.5, Vector3(0, 0.4, 0)))
 	if rarity == &"legendario" or rarity == &"mitico":
 		sound(StringName("botin_" + rarity))
+
+static var _beams: Dictionary = {}
+
+static func _beam(color: Color, height: float) -> MeshInstance3D:
+	if not _beams.has(color):
+		_beams[color] = MaterialLibrary.shader_material("haz")
+		_beams[color].set_shader_parameter(&"color", color)
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.55, height * 1.4)
+	quad.material = _beams[color]
+	var mi := MeshInstance3D.new()
+	mi.mesh = quad
+	mi.position.y = height * 0.7
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
+
+## Cada cosa cae girada a su manera, siempre igual para el mismo botín.
+func _shape(look: Node3D) -> Node3D:
+	look.rotation.y = float(absi(hash(uid)) % 628) / 100.0
+	return look
 
 func _physics_process(delta: float) -> void:
 	if _velocity != Vector3.ZERO:

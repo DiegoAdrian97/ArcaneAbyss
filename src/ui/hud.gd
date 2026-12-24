@@ -531,6 +531,10 @@ func _process(delta: float) -> void:
 	var covered := UiManager.is_open() and not UiManager.PASSIVE.has(UiManager.current)
 	visible = not covered
 	if covered or get_tree().paused:
+		# El mundo sigue detrás de las pantallas: al volver no aparecen de golpe los golpes viejos. Los carteles sí esperan.
+		_numbers.clear()
+		_from.clear()
+		_hurt = 0.0
 		return
 	if _prompt.visible and (not is_instance_valid(_focus_target) or _focus_target.get("enabled") == false):
 		_on_focus(null)

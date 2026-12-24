@@ -14,7 +14,10 @@ import kk
 import mh
 import rig
 
-CFG = dict(aduccion=math.radians(24), brazo_min=math.radians(8), codo=0.3)
+CFG = dict(aduccion=math.radians(24), brazo_min=math.radians(8), codo=0.3,
+           # clips de gente tranquila: el brazo cuelga al costado y el antebrazo no se va para afuera
+           reposo=math.radians(70), reposo_min=math.radians(11), codo_reposo=0.55, antebrazo_min=math.radians(4))
+RELAXED = ("Idle", "Idle_B", "Sit_Chair_Idle", "Sit_Chair_Pose", "Walking")
 # clips en los que siempre hay un pie apoyado
 PLANTED = ("Idle", "Walking", "Running", "Interact", "Use_Item", "Cheer", "Spellcast", "Blocking", "Aiming", "Taunt",
            "Melee_Attack_Chop", "Melee_Attack_Slice", "Melee_Attack_Stab", "Hit_", "Block", "T-Pose", "Unarmed")
@@ -37,7 +40,28 @@ def is_planted(name):
                                             and "Jump" not in name)
 
 
-def char_clips(J, clips, overrides=None, enemy=False):
+def arm_opening(J, clips, V, W, names):
+    """Ángulo extra para que la mano en reposo quede fuera de la falda o el abrigo (V: ropa y cuerpo, W: pesos)."""
+    skel = Skel(kk.load()["rest"][:, :3, :3], np.array([J[n] for n in kk.NAMES]))
+    hips = float(J["hips"][2])
+    f = np.array(clips["Idle"]["basis"][0], float)
+    lift(skel, f, -sole_z(skel, f, sole_points(skel), hips), hips)
+    _, P = skel.fk(f, hips)
+    arm = [i for i, n in enumerate(names) if n.startswith(("upperarm", "lowerarm", "wrist", "hand"))]
+    body = V[W[:, arm].sum(1) < 0.2]
+    extra = 0.0
+    for s, sx in (("l", 1), ("r", -1)):
+        sh = P[IX[f"upperarm.{s}"]]
+        for bone, grow, room in (("lowerarm", 1.0, 0.055), ("hand", 1.0, 0.045), ("hand", 1.22, 0.035)):
+            h = sh + (P[IX[f"{bone}.{s}"]] - sh) * grow
+            near = body[(np.abs(body[:, 2] - h[2]) < 0.05) & (np.abs(body[:, 1] - h[1]) < 0.07)]
+            if len(near):
+                miss = (near[:, 0] * sx).max() + room - h[0] * sx
+                extra = max(extra, math.asin(np.clip(miss / np.linalg.norm(h - sh), 0, 0.5)))
+    return min(extra, math.radians(14))
+
+
+def char_clips(J, clips, overrides=None, enemy=False, opening=0.0):
     """{lógico: {len, loop, tracks}} para un cuerpo concreto (formato de godot_build), con los pies en el piso."""
     ours, _, _, _ = reference()
     skel = Skel(kk.load()["rest"][:, :3, :3], np.array([J[n] for n in kk.NAMES]))
@@ -47,6 +71,11 @@ def char_clips(J, clips, overrides=None, enemy=False):
     for logical, src in dict(ENEMY if enemy else LOGICAL, **(overrides or {})).items():
         c = clips[src]
         fr = np.array(c["basis"], float)
+        if opening and not enemy and logical in ("idle", "idle_b", "walk", "talk", "sit"):
+            for f in fr:
+                for s, sx in (("l", 1), ("r", -1)):
+                    if logical != "talk" or s == "l":
+                        world_rot(skel, f, f"upperarm.{s}", Y, -sx * opening, hips)
         if is_planted(src):
             for f in fr:
                 lift(skel, f, -sole_z(skel, f, pts, hips), hips)
@@ -158,6 +187,17 @@ def world_rot(skel, frame, name, axis, angle, hips):
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 
 
+def hang(skel, frame, hips):
+    """Brazo y después antebrazo: a lo sumo unos grados hacia afuera de la vertical."""
+    for upper, lower, least in (("upperarm", "lowerarm", CFG["reposo_min"]), ("lowerarm", "hand", CFG["antebrazo_min"])):
+        for s, sx in (("l", 1), ("r", -1)):
+            _, P = skel.fk(frame, hips)
+            d = P[IX[f"{lower}.{s}"]] - P[IX[f"{upper}.{s}"]]
+            out = math.atan2(sx * d[0], max(-d[2], 1e-3))
+            if out > least:
+                world_rot(skel, frame, f"{upper}.{s}", Y, sx * min(out - least, CFG["reposo"]), hips)
+
+
 def adduct(skel, frame, hips):
     for s, sx in (("l", 1), ("r", -1)):
         R, P = skel.fk(frame, hips)
@@ -228,13 +268,18 @@ def retarget(data, name=""):
         out[:, IX[n], :3] = data[:, IX[n], :3] * k / hips
     chair = name in ("Sit_Chair_Idle", "Sit_Chair_Pose")
     relaxed = name.startswith(("Idle", "Walking"))
+    calm = name in RELAXED or name.startswith("Walking")
     for f in out:
         if relaxed:  # codos menos flexionados que en el chibi
             for s in "lr":
                 i = IX[f"lowerarm.{s}"]
-                q = f[i, 3:] * (1 - CFG["codo"]) + np.array((1, 0, 0, 0)) * CFG["codo"] * np.sign(f[i, 3] or 1)
+                k_codo = CFG["codo_reposo" if calm else "codo"]
+                q = f[i, 3:] * (1 - k_codo) + np.array((1, 0, 0, 0)) * k_codo * np.sign(f[i, 3] or 1)
                 f[i, 3:] = q / np.linalg.norm(q)
-        adduct(ours, f, hips)
+        if calm:
+            hang(ours, f, hips)
+        else:
+            adduct(ours, f, hips)
         if chair:
             sit_chair(f, hips)
     planted = chair or (any(p in name for p in PLANTED) and "Jump" not in name)

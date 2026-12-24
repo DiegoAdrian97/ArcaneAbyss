@@ -208,13 +208,13 @@ def eye(s, x):
     dx, dz = (x.p[:, 0] - c0[0]) / r, (x.p[:, 2] - c0[2]) / r
     dz = dz + 0.02
     d = np.sqrt(dx * dx + dz * dz)
-    c = np.tile(col("c9bfb2"), (len(d), 1))
+    c = np.tile(col("b8ada0"), (len(d), 1))
     c = mix(c, col("9a6a60"), smooth(0.6, 1.0, d) * 0.5)
-    iris = smooth(0.52, 0.47, d)
+    iris = smooth(0.62, 0.56, d)
     ic = col(s["color"]) * (0.8 + 0.55 * smooth(0.3, -0.35, dz) + 0.18 * vnoise(np.stack([np.arctan2(dz, dx) * 14, d * 4, d * 0], 1)))[:, None]
-    ic = mix(ic, col(s["color"]) * 0.3, smooth(0.37, 0.48, d))
+    ic = mix(ic, col(s["color"]) * 0.3, smooth(0.44, 0.57, d))
     c = mix(c, ic, iris)
-    c = mix(c, col("0c0908"), smooth(0.23, 0.18, d))
+    c = mix(c, col("0c0908"), smooth(0.27, 0.21, d))
     c *= (1 - 0.45 * smooth(0.05, 0.55, dz))[:, None]  # sombra del párpado
     glint = smooth(0.105, 0.06, np.sqrt((dx - 0.15) ** 2 + (dz - 0.17) ** 2))
     glint += smooth(0.06, 0.03, np.sqrt((dx + 0.14) ** 2 + (dz + 0.16) ** 2)) * 0.45
@@ -305,7 +305,7 @@ def skin(s, x):
     lips = smooth(0.25, 0.55, x.lip) * front
     lc = col(s.get("lips", "8a4a44")) * (1 + vnoise(p, 500)[:, None] * 0.05)
     lc = mix(lc * 0.78, lc * 1.12, smooth(0.001, -0.004, p[:, 2] - mouth[2]))
-    c = mix(c, lc, lips * 0.88)
+    c = mix(c, lc, lips * 0.6)
     line = smooth(0.0022, 0.0005, np.abs(p[:, 2] - mouth[2] - 3.5 * p[:, 0] ** 2 * f.get("smile", 0.0))) * \
         smooth(0.028, 0.019, np.abs(p[:, 0])) * front * (p[:, 1] < mouth[1] + 0.025)
     c = mix(c, col("3a1c1a"), line * 0.85)
@@ -322,7 +322,7 @@ def skin(s, x):
         c = mix(c, base * (0.7, 0.5, 0.4), m * 0.7)
     if s.get("dirt"):
         c = mix(c, col("3f352b"), smooth(0.15, 0.7, vnoise(p, 22, 11) + vnoise(p, 70, 12) * 0.4) * s["dirt"])
-    rough = 0.6 - lips * 0.22 - blob(nose, (0.02, 0.04, 0.02)) * 0.1
+    rough = 0.68 - lips * 0.08 - blob(nose, (0.02, 0.04, 0.02)) * 0.1
     return c, rough, np.zeros(len(c)), h
 
 

@@ -9,6 +9,8 @@ const WALL_TICK := 0.5
 const NOVA_MULT := 2.0
 const SOLID_ELEMENTS: Array[StringName] = [&"fuego", &"hielo", &"gravedad"]
 const BLOCKING: Array[StringName] = [&"hielo", &"gravedad", &"arcano"]
+## Capa que frena a los enemigos. El hielo es materia: además frena al jugador (1 << 9).
+const BARRIER := 1 << 10
 
 var caster: Combatant
 var faction: Combatant.Faction
@@ -132,17 +134,16 @@ func _build_wall(dir: Vector3) -> void:
 	blocks_projectiles = BLOCKING.has(spec.element)
 	add_to_group(&"spell_walls")
 	add_child(SpellVfx.wall_segment(spec, Vector3(wall_length, WALL_HEIGHT, WALL_THICK)))
-	if spec.element == &"hielo":
-		var body := StaticBody3D.new()
-		body.collision_layer = 1 << 9
-		body.collision_mask = 0
-		var shape := CollisionShape3D.new()
-		var box := BoxShape3D.new()
-		box.size = Vector3(wall_length, WALL_HEIGHT, WALL_THICK)
-		shape.shape = box
-		shape.position.y = WALL_HEIGHT * 0.5
-		body.add_child(shape)
-		add_child(body)
+	var body := StaticBody3D.new()
+	body.collision_layer = BARRIER | (1 << 9 if spec.element == &"hielo" else 0)
+	body.collision_mask = 0
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(wall_length, WALL_HEIGHT + 2.0, WALL_THICK) # hundido un metro: en una cuesta no se pasa por abajo
+	shape.shape = box
+	shape.position.y = WALL_HEIGHT * 0.5
+	body.add_child(shape)
+	add_child(body)
 
 ## Cruce de un segmento con el muro: {} o {position, normal}.
 func segment_cross(from: Vector3, to: Vector3) -> Dictionary:
@@ -154,6 +155,24 @@ func segment_cross(from: Vector3, to: Vector3) -> Dictionary:
 	if absf(p.x) > wall_length * 0.5 or p.y < -0.2 or p.y > WALL_HEIGHT:
 		return {}
 	return {"position": to_global(p), "normal": global_basis.z * signf(a.z)}
+
+## Hay un muro de hechizo entre los dos puntos (con `solid`, solo los que también paran proyectiles).
+static func between(from: Vector3, to: Vector3, solid := false) -> bool:
+	return MagicUtil.tree().get_nodes_in_group(&"spell_walls").any(func(n: Node) -> bool:
+		var a := n as SpellArea
+		return (a.blocks_projectiles or not solid) and not a.segment_cross(from + Vector3.UP, to + Vector3.UP).is_empty())
+
+## Por dónde rodear el muro yendo de `from` a `to`, o `to` si no estorba.
+func around(from: Vector3, to: Vector3, body_radius: float) -> Vector3:
+	var a := to_local(from)
+	var b := to_local(to)
+	var tip := wall_length * 0.5 + body_radius + 0.35
+	if a.z * b.z >= 0.0 or absf(a.y) > WALL_HEIGHT + 1.0 or absf(lerpf(a.x, b.x, a.z / (a.z - b.z))) > tip:
+		return to
+	if absf(a.x) >= tip - 0.15: # ya está en la punta: cruza derecho
+		return to_global(Vector3(a.x, a.y, signf(b.z) * (WALL_THICK + body_radius)))
+	var side := signf(b.x + a.x) if absf(b.x + a.x) > 0.5 else 1.0
+	return to_global(Vector3(side * tip, a.y, signf(a.z) * maxf(absf(a.z), WALL_THICK * 0.5 + body_radius + 0.1)))
 
 func _physics_process(delta: float) -> void:
 	step(delta)
@@ -246,7 +265,7 @@ func _wall_contact() -> void:
 	for c: Combatant in MagicUtil.hostiles(faction, global_position, wall_length * 0.5 + 1.0):
 		var p := to_local(c.world_position())
 		var r := MagicUtil.radius_of(c)
-		if absf(p.x) > wall_length * 0.5 + r or absf(p.z) > WALL_THICK * 0.5 + r or absf(p.y) > WALL_HEIGHT:
+		if absf(p.x) > wall_length * 0.5 + r or absf(p.z) > WALL_THICK * 0.5 + r + 0.25 or absf(p.y) > WALL_HEIGHT:
 			continue
 		if _clock - _last.get(c.uid, -10.0) < tick:
 			continue

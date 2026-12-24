@@ -5,6 +5,7 @@ extends CharacterBody3D
 
 signal state_changed(state: StringName)
 
+const HELD := 0.15 ## Lo que camina un enemigo mientras la gravedad lo tiene agarrado.
 const STATES: Array[StringName] = [&"aparicion", &"patrulla", &"alerta", &"persecucion", &"ataque", &"recuperacion", &"retirada", &"aturdido", &"muerte"]
 const GRAVITY := 16.0
 const SLEEP_DIST := 70.0
@@ -85,7 +86,7 @@ var _dead_time: float = 0.0
 func _ready() -> void:
 	add_to_group(&"enemies")
 	collision_layer = 1 << 2
-	collision_mask = 1 | 2 | 4
+	collision_mask = 1 | 2 | 4 | SpellArea.BARRIER
 	home = global_position
 	_patrol_goal = home
 	_stuck_from = home
@@ -558,6 +559,10 @@ func _go(goal: Vector3, speed: float) -> void:
 		var p := nav.get_next_path_position()
 		if not nav.is_navigation_finished() and Vector2(p.x - global_position.x, p.z - global_position.z).length() > 0.2:
 			next = p
+	for n: Node in get_tree().get_nodes_in_group(&"spell_walls"): # no están en la navmesh
+		var past := (n as SpellArea).around(global_position, goal, float(get_meta(&"hit_radius", 0.5)))
+		if past != goal:
+			next = past
 	var dir := next - global_position
 	dir.y = 0.0
 	if dir.length() < 0.15:
@@ -579,6 +584,8 @@ func _turn_to(point: Vector3, delta: float) -> void:
 func _move(delta: float) -> void:
 	var mult := combatant.speed_mult() * speed_factor * buff_speed
 	var want := _desired * mult
+	if combatant.has_status(&"atraido") and not combatant.boss: # el peso no lo deja avanzar por su cuenta
+		want *= HELD
 	if nav and nav.avoidance_enabled:
 		nav.velocity = want
 		if state != &"ataque" and _safe.length_squared() > 0.01 and want.length_squared() > 0.01:

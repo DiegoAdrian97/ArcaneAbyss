@@ -74,7 +74,7 @@ def morph(female, old=0.0, muscle=0.0, weight=0.0, height=0.0, ideal=0.7, race=N
                 add(f"macrodetails/height/{stem}-{'max' if height > 0 else 'min'}height", w * abs(height))
                 add(f"macrodetails/proportions/{stem}-idealproportions", w * ideal)
     for name, w in (detail or {}).items():
-        folder, leaf = name.split("/")
+        folder, leaf = name.rsplit("/", 1)
         if os.path.exists(f"{MH}/targets/{name}.target"):
             add(name, w)
         else:

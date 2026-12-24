@@ -16,58 +16,54 @@ static func element_of(color: Color) -> StringName:
 			best = e
 	return best
 
-static func status(n: VfxNode, id: StringName) -> void:
+static func status(n: VfxNode, id: StringName, body: VfxBody) -> void:
 	VfxElements.seed_rng(hash(id))
+	var h := body.height
+	var k := h / 1.8
 	match id:
-		&"quemado":
-			for i in 5:
-				var a := i * 2.4
-				VfxElements.flame(n, &"fuego", Vector3(cos(a) * 0.28, 0.35 + 0.27 * i, sin(a) * 0.28), Vector3.UP, 0.11, 0.42, 2.0)
-			VfxParticles.add(n, &"embers", &"fuego", 0.8, 0.35, 0.6, false, Vector3(0, 1.0, 0))
-			n.glow(VfxLib.pal(&"fuego")[1], 0.8, 2.5, Vector3(0, 1.0, 0), 0.0, 0.25)
+		&"quemado": # las llamas y la piel son de VfxBody; acá, lo que se desprende
+			VfxParticles.add(n, &"embers", &"fuego", k, 0.25 * k, 0.8, false, Vector3(0, h * 0.5, 0), {"vel": Vector2(0.8, 2.6), "spread": 25.0})
+			VfxParticles.add(n, &"smoke", &"fuego", 0.35 * k, 0.15 * k, 0.4, false, Vector3(0, h * 0.95, 0), {"local": false, "alpha": 0.35})
+			n.glow(VfxLib.pal(&"fuego")[1], 1.4, 2.0 + h, Vector3(0, h * 0.55, 0), 0.0, 0.3)
 		&"helado":
-			VfxParticles.add(n, &"mist", &"hielo", 0.55, 0.4, 0.6, false, Vector3(0, 0.3, 0))
-			VfxParticles.add(n, &"glints", &"hielo", 1.0, 0.5, 1.0, false, Vector3(0, 1.0, 0))
-			for i in 4:
-				var a := i * 1.7
-				var p := Vector3(cos(a) * 0.3, 0.0, sin(a) * 0.3)
-				VfxElements.shard(n, p, Vector3.UP + p, 0.07, 0.32)
-		&"electrizado":
+			VfxParticles.add(n, &"mist", &"hielo", 0.55 * k, 0.3 * k, 0.6, false, Vector3(0, 0.2, 0))
+			VfxParticles.add(n, &"glints", &"hielo", k, 0.3 * k, 0.8, false, Vector3(0, h * 0.55, 0))
+		&"electrizado": # arcos de un hueso a otro
 			var rng := RandomNumberGenerator.new()
 			rng.seed = 4
-			VfxElements.bolts(n, &"electricidad", 1.6, func(_a: float) -> Array:
+			VfxElements.bolts(n, &"electricidad", 1.5, func(_a: float) -> Array:
 				var out: Array = []
-				for i in 3:
-					var a := rng.randf() * TAU
-					var y := rng.randf_range(0.2, 1.7)
-					out.append([Vector3(cos(a) * 0.4, y, sin(a) * 0.4), Vector3(cos(a + 2.0) * 0.4, y + rng.randf_range(-0.6, 0.6), sin(a + 2.0) * 0.4), 0.05])
-				return out, 20.0, 1)
-		&"maldito", &"veneno", &"sangrado":
-			var el: StringName = &"oscuridad"
-			VfxElements.strands(n, el, 4, 0.14, func(i: int, t: float, age: float) -> Vector3:
-				var a := TAU * i / 4.0 + t * 4.0 + age * 2.0
-				return Vector3(cos(a) * 0.45, t * 1.7, sin(a) * 0.45))
-			VfxParticles.add(n, &"dark_smoke", el, 0.7, 0.4, 0.6, false, Vector3(0, 1.0, 0))
-			if id != &"maldito":
-				var tint := Color("8fd13a") if id == &"veneno" else Color("b01822")
-				for c: Node in n.get_children():
-					if c is VfxRibbon:
-						(c as VfxRibbon).set_instance_shader_parameter(&"col_mid", tint)
+				if not is_instance_valid(body):
+					return out
+				var pts := body.points()
+				var mid := Vector3(0, h * 0.55, 0)
+				for i in 4:
+					var from := pts[rng.randi() % pts.size()]
+					var to := pts[rng.randi() % pts.size()]
+					if from.distance_to(to) > 0.12 * h:
+						out.append([from + (from - mid).normalized() * 0.09 * k, to + (to - mid).normalized() * 0.09 * k, 0.035 * k])
+				return out, 16.0, 1)
+			VfxParticles.add(n, &"sparks", &"electricidad", 0.5 * k, 0.25 * k, 0.5, false, Vector3(0, h * 0.5, 0), {"explosive": 0.0})
+		&"maldito":
+			VfxElements.strands(n, &"oscuridad", 3, 0.1 * k, func(i: int, t: float, age: float) -> Vector3:
+				var a := TAU * i / 3.0 + t * 5.0 + age * 1.6
+				return Vector3(cos(a) * 0.3 * k, t * h * 0.95, sin(a) * 0.3 * k))
+			VfxParticles.add(n, &"dark_smoke", &"oscuridad", 0.6 * k, 0.25 * k, 0.6, false, Vector3(0, h * 0.5, 0))
 		&"marcado":
-			var s := VfxElements.sigil(n, &"arcano", 0.28, Vector3(0, 2.35, 0))
+			var s := VfxElements.sigil(n, &"arcano", 0.28 * k, Vector3(0, h + 0.5, 0))
 			VfxElements.spin(n, s, Vector3.UP, 2.0)
 		&"aturdido":
 			var ring := Node3D.new()
-			ring.position.y = 2.15
+			ring.position.y = h + 0.25
 			n.add_child(ring)
 			for i in 3:
 				var a := TAU * i / 3.0
-				VfxElements.flare(ring, &"fisico", 0.13, 2.2, 1.0, Vector3(cos(a), 0, sin(a)) * 0.32)
+				VfxElements.flare(ring, &"fisico", 0.13, 2.2, 1.0, Vector3(cos(a), 0, sin(a)) * 0.32 * k)
 			VfxElements.spin(n, ring, Vector3.UP, 5.0)
-		_:
-			VfxParticles.add(n, &"inward", &"gravedad", 0.8, 0.8, 0.6, false, Vector3(0, 1.0, 0))
+		&"atraido":
+			VfxParticles.add(n, &"inward", &"gravedad", 0.8 * k, 0.7 * k, 0.6, false, Vector3(0, h * 0.55, 0))
 			for i in 2:
-				var t := VfxLib.part(n, &"torus", VfxLib.mat("orb", {&"mode": 2}), &"gravedad", Vector3.ONE * 0.55, Vector3(0, 0.6 + 0.7 * i, 0))
+				var t := VfxLib.part(n, &"torus", VfxLib.mat("orb", {&"mode": 2}), &"gravedad", Vector3.ONE * 0.45 * k, Vector3(0, h * (0.35 + 0.38 * i), 0))
 				t.rotation.x = 0.25 - 0.5 * i
 				VfxElements.spin(n, t, Vector3.UP, 4.0 - i * 7.0)
 

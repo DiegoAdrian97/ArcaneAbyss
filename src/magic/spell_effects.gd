@@ -36,6 +36,8 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 	var r := target.receive(h)
 	if r.dodged or r.parried:
 		return r
+	if target.faction != Combatant.Faction.PLAYER:
+		SpellVfx.body_hit(spec.element, target.body())
 	if src and spec.basic and r.final > 0.0:
 		spec.basic = false
 		src.restore_mana(Formulas.basic_mana_back(spec.spent, src.max_mana()))
@@ -139,5 +141,6 @@ static func _status_off(id: StringName, target: Combatant) -> void:
 	var nodes: Dictionary = target.get_meta(&"magic_vis")
 	var n: Variant = nodes.get(id)
 	nodes.erase(id)
+	SpellVfx.status_end(id, target.body())
 	if is_instance_valid(n):
 		SpellVfx.release(n)

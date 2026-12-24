@@ -213,7 +213,10 @@ def make(cid, spec, tex_size=1024, paint_size=2048):
     t0 = time.time()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     morph = dict(spec["morph"])
-    morph["detail"] = {"eyes/eye-scale-incr": 0.35, "eyes/eye-height2-incr": 0.3, **morph.get("detail", {})}
+    # Mirada en reposo: el párpado tapa el borde del iris y la boca cierra. Más abiertos parecen asustados.
+    ex = "expression/units/caucasian/"
+    morph["detail"] = {"eyes/eye-scale-incr": 0.2, ex + "eye-left-closure": 0.22, ex + "eye-right-closure": 0.22,
+                       ex + "mouth-compression": 0.25, **morph.get("detail", {})}
     V = mh.morph(**morph)
     V, J, Wm, Wmh = rig.build(V, spec["height"], **spec.get("rig", {}))
     ctx = geo.Ctx(V, J, Wm, Wmh, detail_seed=spec.get("seed", 1))
@@ -249,10 +252,13 @@ def make(cid, spec, tex_size=1024, paint_size=2048):
     maps = tex.bake(low, ctx.parts, paint_size, height,
                     dict(albedo=tex_size, normal=tex_size, orm=tex_size // 2, emis=tex_size // 2))
     tris = len(ob.data.polygons)
+    body = [m for m in ctx.parts if not m.name.startswith("eye")]
+    opening = anim.arm_opening(J, clips(), np.vstack([m.V for m in body]), np.vstack([m.W for m in body]), BONES)
+    print(f"{cid}: brazos {math.degrees(opening):.0f}° más abiertos por la ropa")
     meta = dict(id=cid, tris=tris, height=height, hips=float(J["hips"][2]), maps=sorted(maps),
                 bones=list(arm.data.bones.keys()), mouth=ctx.mouth.tolist(), chest_z=float(J["chest"][2]) + 0.1,
                 anims=spec.get("anims", {}), springs=[b for b in ctx.extra_bones], tex=tex_size,
-                clips=anim.char_clips(J, clips(), spec.get("anims"), spec.get("enemy", False)))
+                clips=anim.char_clips(J, clips(), spec.get("anims"), spec.get("enemy", False), opening))
     print(f"{cid}: {tris} tris, {len(ctx.parts)} piezas, {time.time() - t0:.0f}s")
     return ob, arm, maps, meta
 

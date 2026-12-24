@@ -434,16 +434,30 @@ static func status_loop(id: StringName, target: Node3D) -> Node3D:
 	if not is_instance_valid(target):
 		return null
 	var n := VfxNode.new()
-	VfxWorld.status(n, id)
+	var body := VfxBody.of(target)
+	body.hold(id, true)
+	VfxWorld.status(n, id, body)
 	target.add_child(n)
 	return n
 
+## Se fue el estado: la piel se limpia de a poco.
+static func status_end(id: StringName, target: Node3D) -> void:
+	if is_instance_valid(target) and target.has_node(^"estado_cuerpo"):
+		VfxBody.of(target).hold(id, false)
+
+## Un hechizo le pegó: la piel lo acusa con su elemento.
+static func body_hit(element: StringName, target: Node3D) -> void:
+	if is_instance_valid(target) and target.is_inside_tree():
+		VfxBody.of(target).strike(element)
+
 ## Caparazón de hielo sobre un congelado; hijo de `target`.
-static func freeze_shell(target: Node3D, height: float = 1.8) -> Node3D:
+static func freeze_shell(target: Node3D) -> Node3D:
 	if not is_instance_valid(target):
 		return null
 	var n := VfxNode.new()
-	VfxWorld.freeze(n, height)
+	var body := VfxBody.of(target)
+	body.hold(&"congelado", true)
+	VfxWorld.freeze(n, body.height)
 	target.add_child(n)
 	return n
 

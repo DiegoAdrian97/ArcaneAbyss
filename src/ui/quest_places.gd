@@ -7,6 +7,7 @@ extends RefCounted
 const UiMap := preload("res://src/ui/mapa.gd")
 ## Los lugares que no están en este nivel se vuelven a buscar como mucho cada tanto: recorrer el árbol cuesta.
 const RETRY_SECONDS := 15.0
+const AREA := 35.0 ## Hasta dónde llega el lugar de un paso de pelea, en metros.
 
 static var _index: Dictionary = {}
 static var _level := 0
@@ -45,27 +46,52 @@ static func objective(quest: StringName) -> Dictionary:
 		return turn_in(quest) if QuestService.state(quest) == &"eleccion" else {}
 	return of_step(step)
 
+## Primero lo exacto (el objeto, el enemigo, la persona) y recién si no está cargado o no existe, el lugar del paso.
 static func of_step(step: QuestStep) -> Dictionary:
-	var place := find(step.marker)
-	if place.is_empty() and step.type in [&"interact", &"reach"]:
-		place = find(step.target)
-	if place.is_empty() and step.type == &"collect":
-		place = _nearest(&"interactable", func(n: Node) -> bool:
-			return n is ResourceNode and StringName((n as ResourceNode).kind) == step.target and not (n as ResourceNode).depleted(),
-			LootDrop.resource_name(step.target))
-	if place.is_empty() and step.type in [&"kill", &"boss"]:
-		var def := Database.get_def(&"enemy", step.target) as EnemyDefinition
-		place = _nearest(&"enemies", func(n: Node) -> bool:
-			var e := n as Enemy
-			return e != null and not e.is_dead() and (e.def.id == step.target or e.def.tags.has(step.target) or (step.target == &"elite" and e.elite)),
-			def.display_name if def else "Enemigos")
-		if place.is_empty(): # los grupos lejanos no están cargados: sirve el lugar donde aparecen
-			place = _nearest(&"spawners", func(n: Node) -> bool:
-				return (n as EnemySpawner).wanted() and (step.target == &"elite" or (n as EnemySpawner).enemy_ids.any(func(id: StringName) -> bool:
+	var area := find(step.marker)
+	var label: String = area.get("name", "")
+	var at: Vector3 = (area.node as Node3D).global_position if not area.is_empty() else Vector3.INF
+	var place := {}
+	match step.type:
+		&"interact":
+			# Con varios iguales (luces, grietas), el más cercano que falte.
+			place = _nearest(&"interactable", func(n: Node) -> bool:
+				var i := n as Interactable
+				return i.enabled and not i.is_done() and step.target in [i.quest_id, i.uid, StringName(String(i.uid).get_slice("/", 1))],
+				label)
+		&"reach":
+			place = find(step.target)
+		&"collect":
+			place = _nearest(&"interactable", func(n: Node) -> bool:
+				return n is ResourceNode and StringName((n as ResourceNode).kind) == step.target and not (n as ResourceNode).depleted(),
+				LootDrop.resource_name(step.target))
+		&"kill", &"boss":
+			var def := Database.get_def(&"enemy", step.target) as EnemyDefinition
+			if def:
+				label = def.display_name
+			elif label == "":
+				label = "Enemigos"
+			var foe := func(n: Node) -> bool:
+				var e := n as Enemy
+				return e != null and not e.is_dead() and (e.def.id == step.target or e.def.tags.has(step.target) or (step.target == &"elite" and e.elite))
+			var nest := func(n: Node) -> bool: # los grupos lejanos no están cargados: sirve donde aparecen
+				var sp := n as EnemySpawner
+				return sp.wanted() and (step.target == &"elite" or sp.enemy_ids.any(func(id: StringName) -> bool:
 					var d := Database.get_def(&"enemy", id) as EnemyDefinition
-					return id == step.target or (d != null and d.tags.has(step.target)))),
-				def.display_name if def else "Enemigos")
-	return place
+					return id == step.target or (d != null and d.tags.has(step.target))))
+			if area.is_empty():
+				place = _nearest(&"enemies", foe, label)
+				if place.is_empty():
+					place = _nearest(&"spawners", nest, label)
+			else: # los de ese lugar, no uno igual en la otra punta del mapa
+				for t: Array in [[&"enemies", foe, AREA], [&"spawners", nest, AREA], [&"enemies", foe, AREA * 2.5], [&"spawners", nest, AREA * 2.5]]:
+					if place.is_empty():
+						place = _nearest(t[0], func(n: Node) -> bool: return _near(n, at, t[2]) and (t[1] as Callable).call(n), label,
+							Vector3.INF if t[2] == AREA else at)
+	return place if not place.is_empty() else area
+
+static func _near(n: Node3D, at: Vector3, reach: float) -> bool:
+	return Vector2(n.global_position.x - at.x, n.global_position.z - at.z).length() < reach
 
 ## Dónde se entrega: el último paso si lleva a alguien; si no, quien la dio.
 static func turn_in(quest: StringName) -> Dictionary:
@@ -97,14 +123,17 @@ static func offers() -> Array[Dictionary]:
 			out.append({"quest": q.id, "place": place})
 	return out
 
-static func _nearest(group: StringName, want: Callable, label: String) -> Dictionary:
+## Lo más cercano al jugador, o a `from`.
+static func _nearest(group: StringName, want: Callable, label: String, from := Vector3.INF) -> Dictionary:
 	var p := GameSession.player
 	var root := _root()
 	if not is_instance_valid(p) or root == null:
 		return {}
+	if from == Vector3.INF:
+		from = p.global_position
 	var best: Node3D = null
 	for n: Node in root.get_tree().get_nodes_in_group(group):
-		if want.call(n) and (best == null or (n as Node3D).global_position.distance_squared_to(p.global_position) < best.global_position.distance_squared_to(p.global_position)):
+		if want.call(n) and (best == null or (n as Node3D).global_position.distance_squared_to(from) < best.global_position.distance_squared_to(from)):
 			best = n
 	if best == null:
 		return {}

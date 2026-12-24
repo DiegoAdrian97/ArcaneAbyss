@@ -12,6 +12,7 @@ const STUCK_AFTER := 1.2 ## Segundos sin avanzar para buscar otra vuelta.
 const BARK_RANGE := 4.0
 const BARK_COOLDOWN := 45.0
 const FEAR_RANGE := 18.0
+const SEAT_REACH := 1.6 ## Desde acá se acomoda en su silla.
 const DEFAULT_GREETINGS := {
 	1: ["¿Otra vez vos? Comé algo, estás pálido.", "Cuidado por ahí, que no sos de fierro."],
 	10: ["Buenas. Se habla bien de vos.", "Me alegra verte entero."],
@@ -45,6 +46,9 @@ var _mark_left := 1.0
 var _tries := 0
 var _detour := Vector3.ZERO
 var _detour_left := 0.0
+var _seats: Dictionary = {} ## punto -> NpcSeat
+var _seat: NpcSeat ## La silla que le toca a esta hora.
+var _seated := false
 
 class TalkArea:
 	extends Interactable
@@ -94,6 +98,12 @@ func _ready() -> void:
 		EventBus.quest_updated.connect(func(id: StringName) -> void:
 			if id == &"m1_despertar":
 				apply_routine(GameSession.world.hour))
+	for e: Dictionary in def.routine:
+		var point := StringName(e.get("point", ""))
+		if e.get("anim", "") == "sit" and not _seats.has(point):
+			_seats[point] = NpcSeat.take(spot(point))
+	for seat: Node in get_tree().get_nodes_in_group(&"asientos"):
+		(seat as NpcSeat).ignore(self)
 	apply_routine(GameSession.world.hour, true)
 	update_marker()
 
@@ -138,12 +148,19 @@ func spot(point: StringName) -> Node3D:
 func apply_routine(hour: float, teleport: bool = false) -> void:
 	var e := routine_entry(def.routine, hour)
 	routine_anim = StringName(e.get("anim", "idle"))
-	var at := spot(_story_point(StringName(e.get("point", ""))))
-	var new_goal := at.global_position if at else _home.origin
+	var point := _story_point(StringName(e.get("point", "")))
+	var at := spot(point)
+	var seat := _seats.get(point) as NpcSeat if routine_anim == &"sit" else null
+	if _seated and seat != _seat:
+		_stand()
+	_seat = seat
+	if routine_anim == &"sit" and _seat == null:
+		routine_anim = &"idle"
+	var new_goal := _seat.global_position if _seat else (at.global_position if at else _home.origin)
 	# shortcut: la navmesh no entra a lo de Ysra (puerta angosta); entra y sale sin caminar.
 	if _indoors(goal) or _indoors(new_goal):
 		teleport = teleport or new_goal.distance_to(global_position) > 0.7
-	goal = _place_at(new_goal)
+	goal = new_goal if _seat else _place_at(new_goal)
 	_post = goal
 	_still = 0.0
 	_tries = 0
@@ -268,9 +285,10 @@ func talk(player: Node) -> bool:
 		return false
 	walking = false
 	_talk_left = 4.0
-	if player is Node3D:
-		_face((player as Node3D).global_position, 1.0)
-	play(&"talk")
+	if not _seated:
+		if player is Node3D:
+			_face((player as Node3D).global_position, 1.0)
+		play(&"talk")
 	AudioService.play(&"ui_abrir")
 	if def.dialogue != &"":
 		EventBus.dialogue_requested.emit(npc_id, def.dialogue)
@@ -295,6 +313,13 @@ func _physics_process(delta: float) -> void:
 	var p := GameSession.player
 	var dist := p.global_position.distance_to(global_position) if is_instance_valid(p) else INF
 	var feeling := mood()
+	_talking(dist)
+	_bark(dist, feeling)
+	if _seat and feeling != &"miedo" and _flat(_seat.global_position - global_position) < SEAT_REACH and (_seated or _talk_left <= 0.0):
+		_sit(delta)
+		return
+	if _seated:
+		_stand()
 	velocity = Vector3(0, velocity.y - 16.0 * delta if not is_on_floor() else 0.0, 0)
 	if feeling == &"miedo":
 		play(&"afraid")
@@ -327,9 +352,30 @@ func _physics_process(delta: float) -> void:
 	else: # parado a propósito: al retomar cuenta desde acá
 		_mark = global_position
 		_mark_left = 1.0
-	if dist < BARK_RANGE and _bark_cd <= 0.0 and feeling != &"miedo" and _talk_left <= 0.0:
+
+func _bark(dist: float, feeling: StringName) -> void:
+	if dist < BARK_RANGE and _bark_cd <= 0.0 and feeling != &"miedo" and _talk_left <= 0.0 and not UiManager.is_open():
 		_bark_cd = BARK_COOLDOWN
 		EventBus.subtitle.emit(def.display_name, greeting(), 3.5)
+
+## El mundo sigue mientras charlan o comercian: no se va hasta que se cierra la pantalla.
+func _talking(dist: float) -> void:
+	if _talk_left > 0.0 and dist < LOOK_RANGE and UiManager.current in [&"dialogo", &"comercio", &"artesania"]:
+		_talk_left = maxf(_talk_left, 1.0)
+
+## Se acomoda en la silla, mirando para donde mira la silla.
+func _sit(delta: float) -> void:
+	_seated = true
+	walking = false
+	velocity = Vector3.ZERO
+	global_position = global_position.move_toward(_seat.global_position, delta * 2.5)
+	model.rotation.y = lerp_angle(model.rotation.y, _seat.global_rotation.y - global_rotation.y, minf(1.0, delta * 8.0))
+	play(&"sit")
+
+func _stand() -> void:
+	_seated = false
+	if is_instance_valid(_seat):
+		global_position = _on_mesh(_seat.to_global(Vector3(0.75, 0.0, 0.0)))
 
 static func _flat(v: Vector3) -> float:
 	return Vector2(v.x, v.z).length()
@@ -402,7 +448,7 @@ func _watched(at: Vector3) -> bool:
 ## Rutina "walk": da vueltas por la zona con pausas, en vez de marcar el paso parado.
 func _idle_at_post(delta: float) -> void:
 	if routine_anim != &"walk":
-		play(routine_anim)
+		play(&"idle" if routine_anim == &"sit" else routine_anim) # lejos de su silla no se sienta
 		return
 	play(&"idle")
 	_pause -= delta

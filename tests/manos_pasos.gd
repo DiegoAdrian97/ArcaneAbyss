@@ -6,7 +6,7 @@ const MOVES := {&"mover_adelante": Vector2(0, 1), &"mover_atras": Vector2(0, -1)
 var _held := {}
 
 func _physics_process(_delta: float) -> void:
-	if player == null or get_tree().paused:
+	if player == null or get_tree().paused or UiManager.is_open():
 		_release_all()
 		return
 	var k := deg_to_rad(PlayerInput.MOUSE_DEG * float(SettingsService.get_value(&"controls", &"sensitivity")))

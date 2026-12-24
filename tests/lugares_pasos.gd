@@ -11,11 +11,21 @@ func _ready() -> void:
 	for q: QuestDefinition in Database.all(&"quest"):
 		if q.region != &"valle":
 			continue
-		for s in q.steps:
+		for k in q.steps.size():
+			var s: QuestStep = q.steps[k]
+			# Con el paso en curso: los objetos de misión se habilitan recién ahí.
+			GameSession.character.quests = {q.id: {&"state": &"activa", &"step": k, &"progress": 0}} as Dictionary[StringName, Dictionary]
+			EventBus.quest_updated.emit(q.id)
 			var p := QuestPlaces.of_step(s)
+			if s.type == &"interact":
+				var there := get_tree().get_nodes_in_group(&"interactable").filter(func(n: Node) -> bool: return (n as Interactable).quest_id == s.target or (n as Interactable).uid == s.target)
+				if not there.is_empty() and (p.is_empty() or not there.has(p.node)):
+					bad += 1
+					print("NO MARCA EL OBJETO ", q.id, " ", s.id)
 			if p.is_empty() and s.type != &"cast" and s.target != &"madera": # madera: cualquier árbol
 				bad += 1
-			print("%-22s %-14s -> %s" % [q.id, s.id, "%s %s" % [p.name, p.pos.round()] if not p.is_empty() else "SIN LUGAR"])
+			var area := QuestPlaces.find(s.marker)
+			print("%-22s %-14s -> %s" % [q.id, s.id, "%s %s%s" % [p.name, p.pos.round(), "" if area.is_empty() else "  a %d m del centro del lugar" % roundi((p.pos as Vector2).distance_to(area.pos))] if not p.is_empty() else "SIN LUGAR"])
 		print("%-22s entrega        -> %s" % [q.id, QuestPlaces.turn_in(q.id).get("name", "-")])
 	GameSession.character.quests[&"m1_despertar"] = {&"state": &"completada", &"step": 11, &"progress": 0}
 	print("ofrecen: ", QuestPlaces.offers().map(func(o: Dictionary) -> String: return "%s:%s" % [o.place.name, o.quest]))
