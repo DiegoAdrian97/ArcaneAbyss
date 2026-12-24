@@ -285,7 +285,7 @@ func campamento() -> Node3D:
 	npc(p, "nara", -147.5, -128)
 	kit.shrine(p, "nara", "Santuario del Campamento", -141, -138)
 	kit.trigger(p, "campamento_nara", -150, -130, Vector3(26, 8, 26), "Campamento de Nara")
-	kit.spawner(p, "nara", -138, -117, ["acechador"], 2, 2, 3, 4.0)
+	kit.spawner(p, "nara", -131, -110, ["acechador"], 2, 2, 3, 4.0)
 	return p
 
 
@@ -528,6 +528,36 @@ func secretos() -> Node3D:
 	return p
 
 
+## Grupos del bosque: [x, z, enemigos, cuántos, nivel mínimo, máximo]. Más lejos de Rescoldo, más difíciles.
+## Lugares con árboles alrededor, caminables y a más de 27 m de los santuarios y 62 m de la aldea.
+const FOREST := [
+	[-27, 87, ["acechador"], 2, 1, 2], [27, 99, ["esbirro_oseo"], 3, 1, 2], [27, 207, ["acechador"], 2, 1, 2], [-33, 225, ["esbirro_oseo"], 3, 1, 2],
+	[-75, 93, ["acechador"], 2, 1, 2], [69, 135, ["esbirro_oseo"], 3, 1, 2], [-111, 165, ["acechador"], 2, 1, 2], [-93, 225, ["esbirro_oseo"], 3, 1, 2],
+	[-129, 117, ["esbirro_oseo"], 5, 2, 3], [-81, 45, ["acechador"], 4, 2, 3], [-39, 9, ["esbirro_oseo", "acechador"], 4, 2, 4],
+	[69, 39, ["esbirro_oseo"], 5, 2, 3], [-141, 69, ["acechador"], 4, 2, 3], [-165, 171, ["esbirro_oseo", "acechador"], 4, 2, 4],
+	[129, 123, ["esbirro_oseo"], 5, 2, 3], [117, 219, ["acechador"], 4, 2, 3], [141, 171, ["esbirro_oseo", "acechador"], 4, 2, 4],
+	[9, -15, ["esbirro_oseo"], 5, 2, 3], [-105, 3, ["acechador"], 4, 2, 3], [117, 39, ["acechador"], 5, 3, 5],
+	[-201, 105, ["guardian", "esbirro_oseo", "esbirro_oseo"], 4, 4, 5], [153, 75, ["esbirro_oseo", "hechicero"], 4, 3, 5],
+	[-213, 153, ["acechador"], 5, 3, 5], [-153, -9, ["guardian", "esbirro_oseo", "esbirro_oseo"], 4, 4, 5],
+	[-33, -57, ["esbirro_oseo", "hechicero"], 4, 3, 5], [-207, 57, ["acechador"], 5, 3, 5],
+	[189, 177, ["guardian", "esbirro_oseo", "esbirro_oseo"], 4, 4, 5], [33, -75, ["esbirro_oseo", "hechicero"], 4, 3, 5],
+	[-87, -75, ["guardian", "hechicero"], 3, 5, 7], [201, 63, ["invocador", "esbirro_oseo", "esbirro_oseo"], 4, 5, 7],
+	[81, -75, ["acechador", "acechador", "hechicero"], 5, 5, 7], [225, 105, ["espectro", "hechicero"], 3, 5, 7],
+	[-177, -51, ["guardian", "hechicero"], 3, 5, 7], [-15, -105, ["invocador", "esbirro_oseo", "esbirro_oseo"], 4, 5, 7],
+	[201, 15, ["acechador", "acechador", "hechicero"], 5, 5, 7], [-219, -27, ["espectro", "hechicero"], 3, 5, 7],
+	[-141, -87, ["guardian", "hechicero"], 3, 5, 7], [135, -69, ["invocador", "esbirro_oseo", "esbirro_oseo"], 4, 5, 7],
+	[177, -39, ["acechador", "acechador", "hechicero"], 5, 5, 7], [39, -135, ["espectro", "hechicero"], 3, 5, 7],
+	[87, -123, ["guardian", "hechicero"], 3, 5, 7], [-99, -135, ["invocador", "esbirro_oseo", "esbirro_oseo"], 4, 5, 7],
+	[-51, -147, ["acechador", "acechador", "hechicero"], 5, 5, 7], [225, -27, ["espectro", "hechicero"], 3, 5, 7],
+	[135, -117, ["guardian", "hechicero"], 3, 5, 7], [177, -93, ["invocador", "guardian", "esbirro_oseo"], 4, 7, 9],
+	[-219, -117, ["guardian", "hechicero", "hechicero"], 4, 7, 9], [75, -171, ["espectro", "acechador"], 5, 7, 9],
+	[225, -87, ["invocador", "guardian", "esbirro_oseo"], 4, 7, 9], [-51, -195, ["guardian", "hechicero", "hechicero"], 4, 7, 9],
+	[-123, -189, ["espectro", "acechador"], 5, 7, 9], [117, -195, ["invocador", "guardian", "esbirro_oseo"], 4, 7, 9],
+	[-219, -165, ["guardian", "hechicero", "hechicero"], 4, 7, 9], [-177, -189, ["espectro", "acechador"], 5, 7, 9],
+	[183, -171, ["invocador", "guardian", "esbirro_oseo"], 4, 7, 9],
+]
+
+
 func encuentros() -> Node3D:
 	var p := Node3D.new()
 	p.name = "Encuentros"
@@ -539,6 +569,9 @@ func encuentros() -> Node3D:
 	kit.spawner(p, "alto_norte", 8, -135, ["guardian", "hechicero"], 2, 6, 8, 6.0)
 	kit.spawner(p, "claro_noreste", 110, -90, ["acechador", "hechicero"], 3, 5, 7, 7.0)
 	kit.spawner(p, "orilla_oeste", -105, 80, ["acechador"], 2, 3, 4, 6.0)
+	for i in FOREST.size():
+		var g: Array = FOREST[i]
+		kit.spawner(p, "bosque_%d" % i, g[0], g[1], g[2], g[3], g[4], g[5], 7.0)
 	for n: Array in [["noche_cruce", 30, 40, 3], ["noche_fractura", -55, -30, 4], ["noche_norte", 20, -110, 7],
 			["noche_este", 100, -40, 6], ["noche_oeste", -110, 100, 4]]:
 		kit.spawner(p, n[0], n[1], n[2], ["espectro"], 2, n[3], n[3] + 2, 8.0, true)

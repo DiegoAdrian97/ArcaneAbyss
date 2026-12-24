@@ -59,6 +59,12 @@ static func of_step(step: QuestStep) -> Dictionary:
 			var e := n as Enemy
 			return e != null and not e.is_dead() and (e.def.id == step.target or e.def.tags.has(step.target) or (step.target == &"elite" and e.elite)),
 			def.display_name if def else "Enemigos")
+		if place.is_empty(): # los grupos lejanos no están cargados: sirve el lugar donde aparecen
+			place = _nearest(&"spawners", func(n: Node) -> bool:
+				return (n as EnemySpawner).wanted() and (step.target == &"elite" or (n as EnemySpawner).enemy_ids.any(func(id: StringName) -> bool:
+					var d := Database.get_def(&"enemy", id) as EnemyDefinition
+					return id == step.target or (d != null and d.tags.has(step.target)))),
+				def.display_name if def else "Enemigos")
 	return place
 
 ## Dónde se entrega: el último paso si lleva a alguien; si no, quien la dio.

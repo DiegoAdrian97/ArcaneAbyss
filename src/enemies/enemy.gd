@@ -7,7 +7,7 @@ signal state_changed(state: StringName)
 
 const STATES: Array[StringName] = [&"aparicion", &"patrulla", &"alerta", &"persecucion", &"ataque", &"recuperacion", &"retirada", &"aturdido", &"muerte"]
 const GRAVITY := 16.0
-const SLEEP_DIST := 80.0
+const SLEEP_DIST := 70.0
 const FAR_DIST := 30.0
 const FAR_STEP := 0.2
 const LEASH := 34.0
@@ -209,8 +209,10 @@ func _physics_process(delta: float) -> void:
 		if target:
 			_forget()
 		if anim:
-			anim.speed_scale = 0.0
+			anim.active = false # con velocidad 0 igual se evalúa el esqueleto en cada cuadro
 		return
+	if anim and not anim.active:
+		anim.active = true
 	_lod_acc += delta
 	if cam_dist > FAR_DIST and _lod_acc < FAR_STEP:
 		_move(delta)

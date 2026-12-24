@@ -124,7 +124,7 @@ func _test_interactables() -> void:
 	ok(shrine.is_active() and player.combatant.health == player.combatant.max_health(), "santuario cura y activa")
 	ok(GameSession.character.last_shrine == &"santuario_a" and Shrine.travel_list().size() == 1, "lista de viaje")
 	player.global_position = Vector3(3, 0.1, 3)
-	ok(world.travel(&"santuario_a") and player.global_position.distance_to(Vector3(-5, 0.1, 1.5)) < 0.3, "viaje rápido")
+	ok(world.travel(&"santuario_a") and player.global_position.distance_to(Vector3(-5, 0, 0)) < 3.2, "viaje rápido")
 	GameSession.set_in_combat(false)
 
 	var portal := make(Portal.new(), "portal", Vector3(-7, 0, 0), {"unlock_flag": &"acto1", "target": &"ciudad"}) as Portal

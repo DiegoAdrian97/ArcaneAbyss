@@ -208,7 +208,7 @@ func _senses() -> void:
 	var b := spawn(&"esbirro_oseo", Vector3(4, 0, 12), {"group": &"g"})
 	await frames(30)
 	ok(a.target != null and b.target != null, "la alerta se propaga al grupo")
-	dummy.position = Vector3(0, 0, 65)
+	dummy.position = Vector3(0, 0, 55)
 	ok(await until(func() -> bool: return a.state == &"retirada", 12.0), "correa: retirada: " + a.state)
 	await clear()
 
@@ -323,13 +323,14 @@ func _spawner() -> void:
 	sp.count = 3
 	sp.region_tag = &"hielo"
 	actors.add_child(sp)
-	await frames(3)
+	sp.spawn_group()
 	ok(sp.alive.size() == 3 and sp.alive[0].def.id == &"acechador_hielo", "grupo con variante regional")
 	sp.alive[0].combatant.receive(bolt(100000.0))
 	ok(GameSession.world.killed_unique.has(&"prueba/0"), "la muerte persiste")
 	ok(sp.is_dead_slot(0), "no reaparece antes de descansar")
 	EventBus.shrine_activated.emit(&"x")
 	await frames(3)
+	sp.spawn_group()
 	ok(sp.alive.size() == 3 and not GameSession.world.killed_unique.has(&"prueba/0"), "descansar repuebla")
 	await clear()
 	_spawn_dummy(Vector3.ZERO)

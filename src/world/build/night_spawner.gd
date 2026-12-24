@@ -6,16 +6,11 @@ extends EnemySpawner
 func _ready() -> void:
 	super()
 	EventBus.hour_changed.connect(func(h: float) -> void:
-		if Lantern.is_night(h):
-			if alive.is_empty():
-				spawn_group.call_deferred()
-		else:
-			for e: Enemy in alive.duplicate():
-				if is_instance_valid(e) and e.state == &"patrulla":
-					e.queue_free()
-					alive.erase(e))
+		if not Lantern.is_night(h):
+			for e: Variant in alive:
+				if is_instance_valid(e) and (e as Enemy).state == &"patrulla":
+					(e as Enemy).queue_free())
 
 
-func spawn_group() -> void:
-	if Lantern.is_night(GameSession.world.hour):
-		super()
+func wanted() -> bool:
+	return Lantern.is_night(GameSession.world.hour)

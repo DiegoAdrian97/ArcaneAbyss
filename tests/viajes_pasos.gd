@@ -43,16 +43,30 @@ func _run() -> void:
 	World.current.travel(ids[0])
 	await frames(90)
 	check(not player.dead and player.combatant.health >= player.combatant.max_health() * 0.99, "viajar cayendo no mata", "vida %.0f" % player.combatant.health)
-	# Ningún enemigo bajo tierra ni cayendo.
+	# En cada grupo del valle: están todos, sobre el suelo, y al irse se guardan.
+	buff()
 	var sunk: PackedStringArray = []
+	var short: PackedStringArray = []
 	var total := 0
-	for n: Node in get_tree().get_nodes_in_group(&"enemies"):
-		var e := n as Enemy
-		if e and not e.is_dead():
-			total += 1
+	var most := 0
+	for n: Node in get_tree().get_nodes_in_group(&"spawners"):
+		var sp := n as EnemySpawner
+		if not sp.wanted():
+			continue
+		await teleport(World.current.beside(sp.global_position + Vector3(20, 0, 0)))
+		player.combatant.refill()
+		await frames(50)
+		var here := sp.alive.filter(func(e: Variant) -> bool: return is_instance_valid(e))
+		total += here.size()
+		most = maxi(most, get_tree().get_nodes_in_group(&"enemies").size())
+		if here.size() < sp.count:
+			short.append("%s %d/%d" % [sp.spawner_id, here.size(), sp.count])
+		for e: Enemy in here:
 			if absf(e.global_position.y - World.ground_y(e.global_position)) > 1.0:
 				sunk.append("%s %s suelo %.1f" % [e.name, e.global_position.round(), World.ground_y(e.global_position)])
-	check(total > 20 and sunk.is_empty(), "los %d enemigos están sobre el suelo" % total, ", ".join(sunk))
+	check(total > 200 and sunk.is_empty(), "los %d enemigos del valle están sobre el suelo" % total, ", ".join(sunk))
+	check(short.size() <= 2, "los grupos salen completos", ", ".join(short))
+	check(most < 60, "nunca hay demasiados cargados a la vez (máximo %d)" % most)
 	# El borde del mapa no se puede cruzar.
 	for dir: Vector2 in [Vector2(172, 1), Vector2(0, 1), Vector2(-45, -9), Vector2(90, 9)]:
 		var side := Vector3(dir.x, 0, 252) if dir.y == 1 else Vector3(-252 if dir.y == -9 else 252, 0, dir.x)

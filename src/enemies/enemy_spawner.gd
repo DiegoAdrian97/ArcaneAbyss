@@ -4,6 +4,10 @@ extends Node3D
 
 signal cleared
 
+## El grupo existe solo cerca del jugador: el valle puede tener muchos sin que cada uno cueste siempre.
+const NEAR := 90.0
+const FAR := 120.0
+
 ## Región canónica -> sufijo de variante.
 const SUFFIX := {&"marjal": "pantano", &"cordillera": "hielo", &"abismo": "vacio"}
 
@@ -21,13 +25,15 @@ const SUFFIX := {&"marjal": "pantano", &"cordillera": "hielo", &"abismo": "vacio
 
 var alive: Array[Enemy] = []
 var _quest_step := ""
+var _wait := 0.0
 
 func _ready() -> void:
 	if spawner_id == &"":
 		spawner_id = StringName("%s@%d,%d" % [name, roundi(position.x), roundi(position.z)])
 	EventBus.shrine_activated.connect(_on_rest)
 	EventBus.player_respawned.connect(func() -> void: _on_rest(&""))
-	_spawn_when_ready()
+	add_to_group(&"spawners")
+	_wait = randf_range(0.05, 0.5) # no todos en el mismo cuadro
 	for s: Signal in [EventBus.quest_started, EventBus.quest_updated]:
 		s.connect(func(_id: StringName) -> void: _ensure_quest_targets())
 	EventBus.quest_completed.connect(func(_id: StringName) -> void: _quest_step = "") # un contrato repetido vuelve a poblar
@@ -43,11 +49,9 @@ func _ensure_quest_targets() -> void:
 		if key == _quest_step:
 			return
 		_quest_step = key
-		alive = alive.filter(func(e: Variant) -> bool: return is_instance_valid(e) and not (e as Enemy).is_dead())
-		if alive.size() < step.count - QuestService.progress(q):
+		if range(count).filter(func(i: int) -> bool: return not is_dead_slot(i)).size() < step.count - QuestService.progress(q):
 			for i in count:
 				GameSession.world.killed_unique.erase(enemy_uid(i))
-			spawn_group.call_deferred()
 		return
 
 func enemy_uid(i: int) -> StringName:
@@ -58,38 +62,59 @@ func is_dead_slot(i: int) -> bool:
 	var key := enemy_uid(i)
 	if not killed.has(key):
 		return false
-	return respawn != "day" or GameSession.world.day <= int(killed[key])
+	return respawn == "never" or GameSession.world.day <= int(killed[key])
 
-## Recién cargada la región, la física todavía no conoce el suelo ni las paredes.
-func _spawn_when_ready() -> void:
-	for i in 2:
-		await get_tree().physics_frame
-	spawn_group()
+func _physics_process(delta: float) -> void:
+	_wait -= delta
+	if _wait > 0.0:
+		return
+	_wait = 0.4
+	var p := GameSession.player
+	if not is_instance_valid(p):
+		return
+	alive = alive.filter(func(e: Variant) -> bool: return is_instance_valid(e) and not (e as Enemy).is_dead())
+	var far := global_position.distance_to(p.global_position)
+	if far < NEAR and wanted():
+		# De a uno por vuelta: armar varios juntos se nota como un tirón.
+		for i in count:
+			if _spawn_one(i):
+				_wait = 0.03
+				return
+	elif far > FAR:
+		for e: Enemy in alive:
+			if e.global_position.distance_to(p.global_position) > NEAR:
+				e.queue_free()
+
+## Hoy, a esta hora, ¿tiene que haber grupo?
+func wanted() -> bool:
+	return true
 
 func spawn_group() -> void:
-	if enemy_ids.is_empty() or not is_inside_tree():
-		return
+	if is_inside_tree() and wanted():
+		for i in count:
+			_spawn_one(i)
+
+## Crea el enemigo del puesto `i` si falta. Lo que toca en cada puesto sale siempre igual en el día.
+func _spawn_one(i: int) -> bool:
+	var uid := enemy_uid(i)
+	if enemy_ids.is_empty() or is_dead_slot(i) or alive.any(func(e: Variant) -> bool: return is_instance_valid(e) and (e as Enemy).uid == uid and not (e as Enemy).is_queued_for_deletion()):
+		return false
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash([spawner_id, GameSession.world.day])
-	for i in count:
-		# Se consumen los azares aunque el puesto esté muerto: el grupo es estable.
-		var id := enemy_ids[rng.randi() % enemy_ids.size()]
-		var level := rng.randi_range(level_min, maxi(level_min, level_max))
-		var elite := rng.randf() < elite_chance
-		var angle := TAU * i / count + rng.randf()
-		var dist := rng.randf_range(radius * 0.3, radius)
-		var uid := enemy_uid(i)
-		if is_dead_slot(i) or alive.any(func(e: Enemy) -> bool: return is_instance_valid(e) and e.uid == uid):
-			continue
-		var variant := StringName("%s_%s" % [id, SUFFIX.get(region_tag, region_tag)])
-		if region_tag != &"" and Database.get_def(&"enemy", variant):
-			id = variant
-		var pos := _free_place(angle, dist)
-		var e := EnemyFactory.spawn(id, level, pos, {"parent": get_parent(), "group": spawner_id, "uid": uid, "elite": elite})
-		if e == null:
-			continue
-		alive.append(e)
-		e.combatant.died.connect(_on_enemy_died.bind(uid, e))
+	rng.seed = hash([spawner_id, GameSession.world.day, i])
+	# El primero de la lista siempre está: un grupo mixto no puede salir todo de lo mismo.
+	var id := enemy_ids[i] if i < enemy_ids.size() else enemy_ids[rng.randi() % enemy_ids.size()]
+	var level := rng.randi_range(level_min, maxi(level_min, level_max))
+	var elite := rng.randf() < elite_chance
+	var variant := StringName("%s_%s" % [id, SUFFIX.get(region_tag, region_tag)])
+	if region_tag != &"" and Database.get_def(&"enemy", variant):
+		id = variant
+	var pos := _free_place(TAU * i / count + rng.randf(), rng.randf_range(radius * 0.3, radius))
+	var e := EnemyFactory.spawn(id, level, pos, {"parent": get_parent(), "group": spawner_id, "uid": uid, "elite": elite})
+	if e == null:
+		return false
+	alive.append(e)
+	e.combatant.died.connect(_on_enemy_died.bind(uid, e))
+	return true
 
 ## Con piso y sin nada encima (roca, tronco, casa). Si todo está tapado, el centro del grupo.
 func _free_place(angle: float, dist: float) -> Vector3:
@@ -119,8 +144,7 @@ func _on_rest(_shrine: StringName) -> void:
 	for i in count:
 		GameSession.world.killed_unique.erase(enemy_uid(i))
 	# Los vivos vuelven a su puesto con la vida llena.
-	for e: Enemy in alive:
-		if is_instance_valid(e) and not e.is_dead():
-			e.queue_free()
+	for e: Variant in alive:
+		if is_instance_valid(e) and not (e as Enemy).is_dead():
+			(e as Enemy).queue_free()
 	alive.clear()
-	spawn_group.call_deferred()
