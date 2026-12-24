@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib
 import casa as C  # noqa: E402
 import cripta as K  # noqa: E402
 import kit  # noqa: E402
-from kit import R, T, Pieza, Vector  # noqa: E402
+from kit import R, T, Matrix, Pieza, Vector  # noqa: E402
 
 PI = math.pi
 PIEZAS = {}
@@ -1396,6 +1396,124 @@ def escalera_mano():
 
 
 # ------------------------------------------------------------------ previews
+def poner(p, fn, M, marcas=False):
+    """Mete otra pieza del kit (con sus colisiones) dentro de p."""
+    q = fn()[0]
+    base, mapa = len(p.v), []
+    p.v.extend(M @ v for v in q.v)
+    p.f.extend([base + i for i in f] for f in q.f)
+    for m in q.mats:
+        if m not in p.mats:
+            p.mats.append(m)
+        mapa.append(p.mats.index(m))
+    p.fm.extend(mapa[i] for i in q.fm)
+    p.uv.extend(q.uv)
+    p.desg.extend(q.desg)
+    p.ao_f.extend(q.ao_f)
+    p.cols.extend([M @ v for v in c] for c in q.cols)
+
+
+def manojo(p, x, y, z, k=0):
+    """Ramo de hierbas colgado boca abajo desde (x, y, z)."""
+    p.tubo([(x, y, z), (x, y, z - .14)], .006, seg=3, mat="paja")
+    for i in range(7):
+        a, r = i * 2.4, p.rng.uniform(.03, .1)
+        p.torno([(.008, 0), (p.rng.uniform(.03, .055), -.16), (.006, -p.rng.uniform(.24, .34))], seg=4,
+                mat=("paja", "cuero", "tela")[(k + (i == 0)) % 3 if i < 2 else (k % 2) * (i % 2)],
+                M=T(x + r * .5 * math.cos(a), y + r * .5 * math.sin(a), z - .12) @ R(r * 3 * math.cos(a), "Y")
+                @ R(r * 3 * math.sin(a), "X"))
+
+
+@pieza
+def casa_ysra():
+    """Herboristería habitable. El mundo la escala 0.9: vano de 1.45×2.5 → 1.3×2.25."""
+    p = Pieza("casa_ysra", 9)
+    w, d, zp, H, alto, t = 7.0, 6.0, .75, 3.05, 3.1, .3
+    px, z0 = 1.1, .08
+    frente = [(px, z0, 1.45, 2.5, "puerta"), (-1.7, 1.2, 1.3, 1.0, "vent")]
+    interior_base(p, w, d, zp, H, [frente, [(.4, 1.25, 1.0, .95, "vent")], [(1.7, 1.3, .8, .9, "vent")],
+                                   [(-.9, 1.25, .9, .95, "vent")]])
+    M0 = C.lado(w, d, 0, t)[0]
+    C.marco_puerta(p, px, z0, 1.45, 2.5, M0, t, escalon=False)
+    hoja = C.hoja_suelta(p, 1.43, 2.47, M0 @ T(px - .715, .03, z0 + .01))
+    for k in (1, 3):
+        C.hastial(p, d, H, alto, C.lado(w, d, k, t)[0], vent=k == 1)
+    C.techo(p, w, d, H, alto, tipo="paja", vuelo=.45, alero=.65, comba=.24, panza=-.1)
+    C.piso_tablas(p, w - .5, d - .5, z0)
+    C.vigas_techo(p, w - .3, d - .3, H - .02)
+    C.hogar(p, T(-1.7, -d / 2 + t - .02, z0 - .02), ancho=1.8, alto=2.9)
+    C.chimenea(p, -1.7, -d / 2 - .1, 0, 6.9, lado_=.85, inclina=.12)
+    poner(p, cama, T(2.55, -1.55, z0))
+    poner(p, mesa, T(-1.45, .55, z0) @ R(PI / 2))
+    poner(p, silla, T(-.65, .55, z0) @ R(PI / 2))
+    poner(p, estanteria, T(-w / 2 + t + .25, 1.5, z0) @ R(-PI / 2))
+    # hierbas colgadas de una vara sobre la mesa y junto al hogar
+    for y, z, x0, x1, n in ((.95, 2.7, -3.1, -.2, 9), (-1.6, 2.72, -.6, 1.6, 6)):
+        C.tabla(p, (x0, y, z), (x1, y, z), .05, .05)
+        for i in range(n):
+            manojo(p, x0 + (x1 - x0) * (i + .5) / n, y, z - .02, i)
+    olla_x = -1.7
+    p.torno([(.05, 0), (.2, .05), (.24, .18), (.17, .3), (.2, .33)], seg=10, mat="hierro",
+            M=T(olla_x + .3, -d / 2 + t + .75, z0 + .13))
+    for i, (x, y) in enumerate(((3.0, .55), (2.95, 1.05), (2.55, .8))):
+        duelas(p, x, y, z0, .22, .5 + .06 * i, n=8, panza=.04, aros=(.15, .85))
+        p.col_caja((x, y, z0 + .3), (.46, .46, .6))
+    p.bloque((px, d / 2 + .35, .02), (2.0, .8, .08), bisel=.02, mat="losa")
+    for i, x in enumerate((-2.75, -2.15, -1.55, -.95)):  # cantero de hierbas
+        p.caja((x, d / 2 + .3, .14), (.55, .4, .28), bisel=.03, mat="madera_tabla")
+        for _ in range(9):
+            p.torno([(.012, 0), (.05, .1), (.004, p.rng.uniform(.18, .32))], seg=4, mat="paja",
+                    M=T(x + p.rng.uniform(-.22, .22), d / 2 + .3 + p.rng.uniform(-.13, .13), .25))
+    C.torcer(p, inclina=(.07, -.05), alto=6.5, ruido=.022)
+    C.col_muros(p, w, d, H, .34, px, 1.45, 2.58)
+    for n, pos in (("mueble_cama", (2.55, -1.55, z0)), ("mueble_mesa", (-1.45, .55, z0)),
+                   ("mueble_silla", (-.65, .55, z0)), ("mueble_estanteria", (-2.95, 1.5, z0)),
+                   ("luz_techo", (0, 0, 2.6)), ("luz_puerta", (px, d / 2 + .7, 2.4)),
+                   ("spot_entrada", (px, d / 2 - 1.1, z0)), ("spot_hogar", (-1.6, -1.2, z0)),
+                   ("spot_cama", (1.3, -1.5, z0)), ("spot_puerta", (px, d / 2 + 1.2, 0))):
+        p.marca(n, pos)
+    return p, {}, [hoja]
+
+
+@pieza
+def galpon():
+    """Cobertizo abierto al frente, 4×3.4 m, techo a un agua."""
+    p = Pieza("galpon", 12)
+    w, d = 4.0, 3.4
+    for x in (-w / 2, 0, w / 2):
+        for y, h in ((d / 2 - .15, 2.45), (-d / 2 + .15, 1.95)):
+            p.bloque((x, y, .08), (.34, .34, .18), bisel=.04, astillas=.8)
+            poste(p, x, y, .12, h, a=.18)
+        C.tabla(p, (x, -d / 2 - .25, 1.9), (x, d / 2 + .25, 2.52), .11, .14)
+    for y, z in ((d / 2 - .15, 2.42), (-d / 2 + .15, 1.92)):
+        C.torcida(p, (-w / 2 - .2, y, z), (w / 2 + .2, y, z), .15, .15, comba=.04, eje=(0, 0, 1))
+    S = lambda u, v: Vector((-w / 2 - .35 + (w + .7) * u, (d + .7) * (.5 - v),
+                             2.62 - .66 * v - .06 * math.sin(PI * u)))
+    T_ = lambda u, v: S(1 - u, 1 - v)
+    C.faldon(p, T_, w + .7, Matrix(), mat="teja", faltan=.05)
+    n = 17
+    for i in range(n):  # tablas verticales al fondo y a un costado
+        x = -w / 2 + w * (i + .5) / n
+        p.caja((x, -d / 2 + .1, .95 + p.rng.uniform(-.05, .02)), (w / n - .02, .05, 1.8), bisel=0,
+               mat="madera_tabla", uv_dir=(0, 0, 1))
+    for i in range(12):
+        y = -d / 2 + .2 + i * .2
+        p.caja((-w / 2, y, .75 + p.rng.uniform(-.06, .06)), (.05, .185, 1.4), bisel=0, mat="madera_tabla",
+               uv_dir=(0, 0, 1))
+    for i in range(24):  # leña
+        f, c = divmod(i, 8)
+        p.torno([(.09, 0), (.1, .65)], seg=6, mat="madera_viga",
+                M=T(.25 + c * .2 + f * .09, -d / 2 + .15, .1 + f * .17) @ R(-PI / 2, "X"))
+    C.torcer(p, inclina=(.09, .03), alto=3.0, ruido=.02)
+    p.col_caja((0, -d / 2 + .12, .95), (w, .12, 1.9))
+    p.col_caja((-w / 2, 0, .75), (.12, d, 1.5))
+    for x in (-w / 2, 0, w / 2):
+        p.col_caja((x, d / 2 - .15, 1.2), (.2, .2, 2.4))
+    p.col_caja((1.1, -d / 2 + .5, .3), (1.8, .7, .6))
+    p.marca("spot_galpon", (0, 0, 0))
+    return p, {}
+
+
 def ver(png, nombre):
     kit.reset()
     o = C.traer("aldea", nombre)

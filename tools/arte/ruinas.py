@@ -180,6 +180,150 @@ def santuario():
     return p, dict(musgo=.55, liso=65)
 
 
+def relieve(p, x, y, z, k=1.0):
+    """Guardián encapuchado en relieve (~5·k m) apoyado en un plano XZ que mira +Y."""
+    q = Pieza("relieve", 4)
+    cap, el, U = kit.sd_capsula, kit.sd_elipsoide, kit.sd_union
+    falda = K.pliegues(cap((0, 0, .2), (0, 0, 2.6), .82, .46), 11, .07, 0, 2.7)
+    torso = U(el((0, 0, 3.05), (.72, .46, .7)), el((0, 0, 2.5), (.5, .4, .45)), k=.2)
+    hombros = [el((s * .76, .02, 3.45), (.42, .4, .28)) for s in (-1, 1)]
+    brazos = []
+    for s in (-1, 1):
+        brazos += [cap((s * .84, .05, 3.3), (s * .82, .25, 2.55), .22, .18),
+                   cap((s * .82, .25, 2.55), (s * .1, .62, 2.62), .18, .14)]
+    capucha = U(el((0, .05, 4.28), (.44, .46, .52)), cap((0, -.02, 4.55), (0, -.1, 4.98), .26, .03),
+                cap((0, 0, 3.95), (0, 0, 3.6), .36, .6), k=.14)
+    capucha = kit.sd_resta(capucha, el((0, .46, 4.2), (.25, .28, .34)), k=.04)
+    f = U(falda, torso, *hombros, *brazos, capucha, k=.06)
+    f = kit.sd_corte(f, kit.sd_caja((0, .5, 2.6), (1.4, .72, 2.6)))
+    q.sdf(f, (-1.3, -.25, 0), (1.3, 1.0, 5.1), .055, 3200)
+    q.prisma([(0, .15), (.16, .55), (.13, 2.45), (-.13, 2.45), (-.16, .55)], .72, .86, bisel=.03)  # mandoble
+    q.prisma([(-.55, 2.4), (.55, 2.4), (.5, 2.58), (-.5, 2.58)], .68, .92, bisel=.03)
+    q.torno([(.07, 2.58), (.07, 3.0), (.14, 3.08), (.03, 3.2)], seg=6, M=T(0, .8, 0))
+    for s in (-1, 1):  # ojos apenas encendidos
+        q.caja((s * .09, .2, 4.24), (.09, .05, .03), bisel=0, mat="cristal_arcano")
+    injertar(p, q, T(x, y, z) @ kit.Matrix.Scale(k, 4))
+
+
+def brasero(p, x, y, marca):
+    """Cuenco gigante sobre pie de piedra, con fuego."""
+    for z, a, h in ((.18, 1.5, .36), (.55, 1.1, .38)):
+        p.bloque((x, y, z), (a, a, h), bisel=.07, astillas=.8)
+    p.torno([(.42, .74), (.3, 1.0), (.34, 1.35), (.6, 1.5)], seg=8, M=T(x, y, 0))
+    p.torno([(.3, 1.42), (.85, 1.62), (1.12, 1.98), (1.2, 2.18), (1.02, 2.2), (.92, 2.0), (.5, 1.8), (.02, 1.75)],
+            seg=14, mat="bronce", M=T(x, y, 0), tapas=False, jit=.008)
+    for i in range(16):
+        r, a = p.rng.random() ** .5 * .8, p.rng.random() * 6.3
+        p.roca((x + r * math.cos(a), y + r * math.sin(a), 1.93), .14, mat="emisivo_fuego")
+    llama(p, (x, y, 1.95), 1.7, .5, mat="emisivo_fuego", n=7)
+    p.col_caja((x, y, 1.1), (1.8, 1.8, 2.2))
+    p.marca(marca, (x, y, 2.8))
+
+
+# ------------------------------------------------------------------ puerta de la cripta
+@pieza
+def puerta_cripta():
+    """Portal escalonado 12×10 en la roca. Pivote en el plano del frente; el túnel va hacia -Y (5 m)."""
+    p = Pieza("puerta_cripta", 21)
+    z_arr, k = 4.0, .7
+    # tres órdenes escalonados: cuanto más afuera, más adelante
+    for i, (semi, flecha, y) in enumerate(((2.2, 2.6, -.85), (2.75, 3.05, -.25), (3.3, 3.5, .35))):
+        for s in (-1, 1):
+            x0, x1 = sorted((s * semi, s * (semi + .55)))
+            p.muro_bloques(x0, x1, 0, z_arr, .8, hilada=.65, largo=(.55, .6), y=y, prof=.02, nucleo=False)
+            p.caja((s * (semi + .26), y + .04, z_arr - .12), (.72, .92, .24), bisel=.05)
+            p.caja((s * (semi + .27), y + .05, .25), (.74, .94, .5), bisel=.07, astillas=.8)
+        p.dovelas(0, z_arr, semi, flecha, .55, .8, n=13 + 2 * i, y=y, k=k)
+        filete = kit.puntos_arco(semi + .27, flecha + .31, 30, k)
+        if i == 1:
+            for s in (-1, 1):
+                p.tubo([(s * (semi + .27), y + .42, .55), (s * (semi + .27), y + .42, z_arr - .3)], .035, seg=4,
+                       mat="cristal_arcano")
+            p.tubo([(a, y + .42, z_arr + b) for a, b in filete], .035, seg=4, mat="cristal_arcano")
+    # paño de sillería entre el arco y el dintel
+    fuera = lambda x, z: abs(x) < 3.8 and (z < z_arr or (z - z_arr) < kit.arco_apuntado(x, 3.82, 4.1, k))
+    p.muro_bloques(-4.0, 4.0, 0, 8.6, .9, hilada=.62, largo=(.7, 1.3), y=-.55, hueco=fuera, prof=.04)
+    # pilones con los guardianes
+    for s in (-1, 1):
+        cx = s * 4.95
+        p.muro_bloques(cx - 1.05, cx + 1.05, 0, 8.6, 1.5, hilada=.72, largo=(.9, 1.4), y=-.25, prof=.03)
+        p.caja((cx, .2, .45), (2.35, 2.0, .9), bisel=.1, astillas=.8)
+        relieve(p, cx, .5, 2.55, 1.04)
+        p.caja((cx, .75, 2.4), (2.0, .8, .3), bisel=.07)
+        p.caja((cx, .6, 8.05), (2.3, 1.0, .36), bisel=.07)  # guardapolvo
+        for j, (a, h, z) in enumerate(((2.3, .35, 8.75), (1.6, .55, 9.2), (.9, .5, 9.72))):
+            p.bloque((cx, -.3, z), (a, 1.6 - j * .2, h), bisel=.07, astillas=.8)
+        p.col_caja((cx, .1, 4.3), (2.2, 1.9, 8.6))
+        brasero(p, s * 4.2, 2.35, "luz_brasero_%s" % ("a" if s < 0 else "b"))
+    # dintel rúnico y remate
+    p.caja((0, -.25, 8.82), (8.1, 1.3, .24), bisel=.06)
+    for i in range(6):
+        cx = -3.375 + i * 1.35
+        p.grabar(1.33, .75, K.runas(2, -.55, .55, .48, p.rng), K.cara(cx, .3, 9.32), grosor=.5, ancho_t=.06,
+                 mat_fondo="cristal_arcano", prof=.035)
+    p.caja((0, -.2, 9.8), (8.5, 1.45, .24), bisel=.07, astillas=.8)
+    p.prisma([(-1.5, 9.9), (1.5, 9.9), (.8, 10.6), (0, 11.0), (-.8, 10.6)], -.5, .45, bisel=.08)
+    # ojo de la fractura sobre la clave
+    cz = 8.0
+    p.torno([(.62, -.12), (.66, .12), (.45, .2), (.4, .06)], seg=12, mat="piedra_tallada",
+            M=T(0, .12, cz) @ R(-PI / 2, "X"), tapas=False)
+    p.prisma([(0, cz - .5), (.16, cz), (0, cz + .5), (-.16, cz)], -.1, .22, bisel=.03, mat="cristal_arcano")
+    # túnel negro
+    for s in (-1, 1):
+        p.muro_bloques(-5.0, -1.2, 0, 6.8, .6, hilada=.7, largo=(.9, 1.4), y=0, M=T(s * 2.55, 0, 0) @ R(PI / 2),
+                       prof=.04, mat="ladrillo_oscuro", nucleo=False)
+        p.col_caja((s * 2.55, -2.6, 3.4), (.6, 5.0, 6.8))
+        p.col_caja((s * 3.2, -.25, 2.0), (1.6, 1.7, 4.0))
+    p.caja((0, -3.1, 6.95), (5.7, 3.9, .3), bisel=0, mat="obsidiana", ao=.2)
+    p.caja((0, -5.15, 3.5), (5.7, .3, 7.0), bisel=0, mat="obsidiana", ao=.12)
+    p.col_caja((0, -5.15, 3.5), (5.7, .3, 7.0))
+    piso_z = .03
+    for j in range(7):
+        for i in range(4):
+            p.caja((-1.65 + i * 1.1, .7 - j * .85, piso_z - .06), (1.07, .82, .12), bisel=.015, mat="losa",
+                   ao=max(.15, 1 - j * .16))
+    for i, z in enumerate((1.9, 3.3, 4.6)):  # sello interior: runas que flotan en la sombra
+        for l in K.runas(3 - i % 2, -.9, .9, .42, p.rng):
+            for u, v in zip(l, l[1:]):
+                C.tabla(p, (u[0], -4.98, z + u[1]), (v[0], -4.98, z + v[1]), .03, .04, mat="cristal_arcano",
+                        bisel=0, jit=0)
+    # peñasco que abraza el portal
+    for s in (-1, 1):
+        for x, y, z, r, e in ((7.3, -1.6, 1.4, 1.9, (1, 1.1, 1.3)), (7.6, -2.2, 4.6, 1.8, (1, 1, 1.4)),
+                              (6.9, -2.6, 7.6, 1.8, (1.1, 1, 1.2)), (8.6, -.6, .5, 1.3, (1.2, 1.1, .9)),
+                              (4.6, -3.1, 9.3, 2.0, (1.3, 1, .9))):
+            p.roca((s * x, y, z), r, escala=e, ruido=.32, sub=2, mat="roca")
+        p.col_caja((s * 7.4, -1.8, 4.0), (2.8, 3.0, 8.0))
+    p.roca((0, -3.6, 9.7), 2.3, escala=(1.7, 1, .7), ruido=.3, sub=2, mat="roca")
+    K.cascotes(p, -6.6, 1.4, 1.2, .9, 9, r=(.12, .4))
+    K.cascotes(p, 6.6, 1.3, 1.2, .9, 9, r=(.12, .4))
+    p.marca("luz_portal", (0, -2.0, 3.2))
+    p.marca("spot_umbral", (0, 1.6, 0))
+    return p, dict(musgo=.5, ao_dist=1.6)
+
+
+# ------------------------------------------------------------------ menhir
+@pieza
+def menhir():
+    p = Pieza("menhir", 31)
+    cont = [(-.5, -.25), (.46, -.25), (.4, 1.2), (.34, 2.55), (.06, 3.15), (-.3, 2.8), (-.42, 1.5)]
+    trazo = [[(0, .5), (0, 2.45)]]
+    for i, z in enumerate((.75, 1.3, 1.85)):
+        s = 1 if i % 2 else -1
+        trazo += [[(0, z), (s * .18, z + .16), (s * .18, z + .34)]]
+    for frente in (1, -1):
+        M = (R(0) if frente > 0 else R(PI)) @ T(0, .22, 0) @ R(PI, "Z") @ R(PI / 2, "X")
+        p.grabar(1, 1, trazo +
+                 [[(x, y + 2.68) for x, y in l] for l in K.runas(1, -.15, .15, .26, p.rng)],
+                 M, grosor=.23, ancho_t=.028, prof=.022, contorno=cont, mat="roca", mat_fondo="cristal_arcano")
+    for i in range(7):
+        a = i * .9 + p.rng.random() * .4
+        p.roca((.55 * math.cos(a), .4 * math.sin(a), .06), p.rng.uniform(.12, .26), escala=(1.2, 1, .7), mat="roca")
+    p.col_caja((0, 0, 1.4), (.85, .45, 2.8))
+    p.marca("luz_runa", (0, .5, 1.6))
+    return p, dict(musgo=1.0)
+
+
 def ver(png, nombre, vista=(.55, 1.0, .35)):
     kit.reset()
     o = C.traer("ruinas", nombre)
