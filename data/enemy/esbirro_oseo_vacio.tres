@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"esbirro_oseo_vacio"
+display_name = "Esbirro óseo del vacío"
+archetype = &"esbirro"
+base_hp = 44.0
+base_damage = 6.0
+base_xp = 10.0
+armor = 0.0
+resists = Dictionary[StringName, float]({&"oscuridad": 40.0, &"gravedad": 35.0, &"arcano": -20.0})
+boss = false
+elite_allowed = true
+move_speed = 1.8
+run_speed = 4.2
+sight_range = 18.0
+sight_angle = 120.0
+hearing_range = 10.0
+attack_range = 1.8
+retreat_hp = 0.0
+poise = 20.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"vacio"])
+attacks = Array[Dictionary]([{"id": &"tajo", "shape": &"arc", "kind": &"melee", "anim": &"attack_a", "damage_mult": 1.0, "windup": 0.6, "recover": 0.8, "cooldown": 2.0, "range": 2.0, "element": &"gravedad", "arc": 90, "statuses": [{"id": &"maldito", "seconds": 3.0, "potency": 0.0}]}, {"id": &"pliegue", "shape": &"teleport", "kind": &"distancia", "anim": &"dodge", "damage_mult": 0.0, "windup": 0.6, "recover": 0.8, "cooldown": 8.0, "range": 14.0, "element": &"gravedad", "weight": 2.0, "min_range": 5.0}])
+description = "Huesos que obedecen. Frágil, pero nunca viene solo."
+loot_table = &"arq_esbirro"

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"esbirro_oseo_pantano"
+display_name = "Esbirro óseo del pantano"
+archetype = &"esbirro"
+base_hp = 46.0
+base_damage = 6.0
+base_xp = 10.0
+armor = 0.0
+resists = Dictionary[StringName, float]({&"oscuridad": 30.0, &"gravedad": -20.0, &"fuego": -25.0})
+boss = false
+elite_allowed = true
+move_speed = 1.8
+run_speed = 4.2
+sight_range = 18.0
+sight_angle = 120.0
+hearing_range = 10.0
+attack_range = 1.8
+retreat_hp = 0.0
+poise = 20.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"pantano"])
+attacks = Array[Dictionary]([{"id": &"tajo", "shape": &"arc", "kind": &"melee", "anim": &"attack_a", "damage_mult": 1.0, "windup": 0.6, "recover": 0.8, "cooldown": 2.0, "range": 2.0, "element": &"fisico", "arc": 90, "statuses": [{"id": &"envenenado", "seconds": 4.0, "potency": 0.0, "dps": 0.12}]}, {"id": &"escupitajo", "shape": &"projectile", "kind": &"distancia", "anim": &"cast", "damage_mult": 0.7, "windup": 0.8, "recover": 0.8, "cooldown": 6.0, "range": 12.0, "element": &"fisico", "speed": 10.0, "splash": 2.2, "min_range": 3.0, "statuses": [{"id": &"envenenado", "seconds": 4.0, "potency": 0.0, "dps": 0.15}]}])
+description = "Huesos que obedecen. Frágil, pero nunca viene solo."
+loot_table = &"arq_esbirro"

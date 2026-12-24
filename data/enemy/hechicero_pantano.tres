@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"hechicero_pantano"
+display_name = "Hechicero del pantano"
+archetype = &"hechicero"
+base_hp = 80.0
+base_damage = 10.0
+base_xp = 36.0
+armor = 0.0
+resists = Dictionary[StringName, float]({&"fuego": -25.0})
+boss = false
+elite_allowed = true
+move_speed = 2.0
+run_speed = 4.2
+sight_range = 22.0
+sight_angle = 120.0
+hearing_range = 10.0
+attack_range = 11.0
+retreat_hp = 0.0
+poise = 25.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"pantano"])
+attacks = Array[Dictionary]([{"id": &"descarga", "shape": &"projectile", "kind": &"distancia", "anim": &"cast", "damage_mult": 0.9, "windup": 0.7, "recover": 0.8, "cooldown": 2.4, "range": 18.0, "element": &"arcano", "speed": 15.0, "statuses": [{"id": &"envenenado", "seconds": 4.0, "potency": 0.0, "dps": 0.12}]}, {"id": &"andanada", "shape": &"projectile", "kind": &"distancia", "anim": &"cast_big", "damage_mult": 0.7, "windup": 1.0, "recover": 1.2, "cooldown": 7.0, "range": 16.0, "element": &"arcano", "speed": 13.0, "count": 3, "spread": 11.0, "statuses": [{"id": &"envenenado", "seconds": 4.0, "potency": 0.0, "dps": 0.12}]}, {"id": &"parpadeo", "shape": &"teleport", "kind": &"distancia", "anim": &"dodge", "damage_mult": 0.0, "windup": 0.25, "recover": 0.3, "cooldown": 7.0, "range": 10.0, "element": &"fisico", "pressed": true, "weight": 4.0}, {"id": &"velo", "shape": &"shield", "kind": &"distancia", "anim": &"block", "damage_mult": 0.0, "windup": 0.6, "recover": 0.8, "cooldown": 15.0, "range": 20.0, "element": &"arcano", "amount": 0.25, "weight": 0.4, "min_diff": 2}, {"id": &"cienaga", "shape": &"area", "kind": &"area", "anim": &"cast_big", "damage_mult": 0.8, "windup": 1.1, "recover": 0.8, "cooldown": 9.0, "range": 16.0, "element": &"fisico", "radius": 3.0, "linger": 5.0, "statuses": [{"id": &"envenenado", "seconds": 3.0, "potency": 0.0, "dps": 0.12}]}])
+description = "Castiga desde lejos y parpadea cuando lo apretás."
+loot_table = &"arq_hechicero"

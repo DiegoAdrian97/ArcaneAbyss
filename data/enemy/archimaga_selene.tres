@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"archimaga_selene"
+display_name = "Archimaga Selene"
+archetype = &"jefe"
+base_hp = 1100.0
+base_damage = 13.0
+base_xp = 1800.0
+armor = 0.0
+resists = Dictionary[StringName, float]({&"oscuridad": 35.0, &"gravedad": 35.0})
+boss = true
+elite_allowed = false
+move_speed = 2.0
+run_speed = 4.6
+sight_range = 30.0
+sight_angle = 360.0
+hearing_range = 20.0
+attack_range = 11.0
+retreat_hp = 0.0
+poise = 180.0
+phases = Array[float]([0.6, 0.3])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"humano"])
+attacks = Array[Dictionary]([{"id": &"orbes", "shape": &"projectile", "kind": &"distancia", "anim": &"cast", "damage_mult": 0.8, "windup": 0.8, "recover": 0.8, "cooldown": 3.0, "range": 28.0, "element": &"oscuridad", "speed": 12.0, "count": 3, "spread": 13.0, "homing": 0.8}, {"id": &"grietas", "shape": &"custom", "kind": &"distancia", "anim": &"cast_big", "damage_mult": 0.9, "windup": 1.0, "recover": 0.8, "cooldown": 9.0, "range": 35.0, "element": &"gravedad", "fn": &"void_rifts", "weight": 2.0}, {"id": &"paso_del_vacio", "shape": &"custom", "kind": &"distancia", "anim": &"cast", "damage_mult": 0.7, "windup": 0.7, "recover": 0.8, "cooldown": 7.0, "range": 35.0, "element": &"oscuridad", "fn": &"blink_volley"}, {"id": &"lanza_del_vacio", "shape": &"beam", "kind": &"distancia", "anim": &"cast", "damage_mult": 1.3, "windup": 1.2, "recover": 0.8, "cooldown": 8.0, "range": 28.0, "element": &"gravedad", "radius": 0.8, "phase": 2}, {"id": &"expulsion", "shape": &"nova", "kind": &"area", "anim": &"cast_big", "damage_mult": 1.0, "windup": 0.9, "recover": 0.8, "cooldown": 8.0, "range": 4.5, "element": &"gravedad", "radius": 4.5, "knockback": 10.0, "pressed": true, "weight": 4.0}, {"id": &"noche_cerrada", "shape": &"nova", "kind": &"area", "anim": &"cast_big", "damage_mult": 1.2, "windup": 1.5, "recover": 0.8, "cooldown": 14.0, "range": 30.0, "element": &"oscuridad", "radius": 9.0, "alt": true, "statuses": [{"id": &"maldito", "seconds": 4.0, "potency": 0.0}]}])
+description = "Abre grietas y nunca está donde la viste."
+loot_table = &"jefe_archimaga"

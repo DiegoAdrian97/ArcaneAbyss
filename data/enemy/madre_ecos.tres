@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"madre_ecos"
+display_name = "Madre de los Ecos"
+archetype = &"jefe"
+base_hp = 1300.0
+base_damage = 13.0
+base_xp = 900.0
+armor = 0.0
+resists = Dictionary[StringName, float]({&"oscuridad": 40.0, &"fuego": -15.0})
+boss = true
+elite_allowed = false
+move_speed = 1.2
+run_speed = 2.4
+sight_range = 30.0
+sight_angle = 360.0
+hearing_range = 20.0
+attack_range = 6.0
+retreat_hp = 0.0
+poise = 280.0
+phases = Array[float]([0.6, 0.3])
+summons = Array[StringName]([])
+tags = Array[StringName]([])
+attacks = Array[Dictionary]([{"id": &"latigazo", "shape": &"arc", "kind": &"melee", "anim": &"attack_a", "damage_mult": 1.1, "windup": 0.9, "recover": 1.1, "cooldown": 3.0, "range": 5.0, "element": &"fisico", "arc": 150, "knockback": 6.0}, {"id": &"bilis", "shape": &"projectile", "kind": &"distancia", "anim": &"cast", "damage_mult": 0.9, "windup": 0.9, "recover": 0.8, "cooldown": 4.0, "range": 24.0, "element": &"fisico", "speed": 12.0, "splash": 2.5, "count": 3, "spread": 14.0}, {"id": &"charcos", "shape": &"custom", "kind": &"distancia", "anim": &"cast_big", "damage_mult": 0.9, "windup": 1.0, "recover": 0.8, "cooldown": 9.0, "range": 30.0, "element": &"fisico", "fn": &"poison_pools"}, {"id": &"ecos", "shape": &"custom", "kind": &"distancia", "anim": &"summon", "damage_mult": 0.0, "windup": 1.2, "recover": 0.8, "cooldown": 13.0, "range": 40.0, "element": &"oscuridad", "fn": &"spawn_echoes", "weight": 3.0}, {"id": &"grito", "shape": &"custom", "kind": &"distancia", "anim": &"cast_big", "damage_mult": 1.6, "windup": 2.4, "recover": 1.4, "cooldown": 15.0, "range": 40.0, "element": &"oscuridad", "fn": &"scream", "weight": 2.0, "phase": 2}, {"id": &"marea", "shape": &"nova", "kind": &"area", "anim": &"cast_big", "damage_mult": 1.2, "windup": 1.4, "recover": 0.8, "cooldown": 12.0, "range": 8.0, "element": &"fisico", "radius": 8.0, "alt": true, "knockback": 10.0}])
+description = "Devuelve cada hechizo que escucha."
+loot_table = &"jefe_madre_ecos"

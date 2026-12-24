@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"primer_arcanista"
+display_name = "El Primer Arcanista"
+archetype = &"jefe"
+base_hp = 2200.0
+base_damage = 15.0
+base_xp = 5000.0
+armor = 0.0
+resists = Dictionary[StringName, float]({})
+boss = true
+elite_allowed = false
+move_speed = 1.8
+run_speed = 3.6
+sight_range = 30.0
+sight_angle = 360.0
+hearing_range = 20.0
+attack_range = 10.0
+retreat_hp = 0.0
+poise = 350.0
+phases = Array[float]([0.75, 0.5, 0.25])
+summons = Array[StringName]([])
+tags = Array[StringName]([])
+attacks = Array[Dictionary]([{"id": &"andanada", "shape": &"projectile", "kind": &"distancia", "anim": &"cast", "damage_mult": 0.8, "windup": 0.9, "recover": 0.8, "cooldown": 3.5, "range": 35.0, "element": &"arcano", "speed": 13.0, "count": 5, "spread": 12.0}, {"id": &"pulso", "shape": &"nova", "kind": &"area", "anim": &"cast_big", "damage_mult": 1.1, "windup": 1.1, "recover": 0.8, "cooldown": 9.0, "range": 6.0, "element": &"gravedad", "radius": 6.0, "knockback": 9.0}, {"id": &"recitar", "shape": &"custom", "kind": &"distancia", "anim": &"cast", "damage_mult": 1.0, "windup": 1.0, "recover": 0.8, "cooldown": 4.0, "range": 40.0, "element": &"arcano", "fn": &"recite", "phase": 2, "weight": 4.0}, {"id": &"anillo", "shape": &"custom", "kind": &"distancia", "anim": &"cast_big", "damage_mult": 1.1, "windup": 1.0, "recover": 2.4, "cooldown": 12.0, "range": 40.0, "element": &"arcano", "fn": &"ring_sweep", "phase": 3, "weight": 3.0}, {"id": &"completar", "shape": &"custom", "kind": &"distancia", "anim": &"cast_big", "damage_mult": 1.45, "windup": 1.0, "recover": 2.6, "cooldown": 15.0, "range": 40.0, "element": &"arcano", "fn": &"complete_spell", "phase": 4, "weight": 4.0}, {"id": &"eco_del_grimorio", "shape": &"custom", "kind": &"distancia", "anim": &"cast", "damage_mult": 1.1, "windup": 0.7, "recover": 0.8, "cooldown": 6.0, "range": 40.0, "element": &"oscuridad", "fn": &"recite", "alt": true, "weight": 2.0}])
+description = "El hechizo que nunca terminó de decirse."
+loot_table = &"jefe_arcanista"

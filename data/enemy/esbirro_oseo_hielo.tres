@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"esbirro_oseo_hielo"
+display_name = "Esbirro óseo de la escarcha"
+archetype = &"esbirro"
+base_hp = 48.0
+base_damage = 6.0
+base_xp = 10.0
+armor = 0.0
+resists = Dictionary[StringName, float]({&"oscuridad": 30.0, &"gravedad": -20.0, &"hielo": 50.0, &"fuego": -30.0})
+boss = false
+elite_allowed = true
+move_speed = 1.8
+run_speed = 3.7800000000000002
+sight_range = 18.0
+sight_angle = 120.0
+hearing_range = 10.0
+attack_range = 1.8
+retreat_hp = 0.0
+poise = 25.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"hielo"])
+attacks = Array[Dictionary]([{"id": &"tajo", "shape": &"arc", "kind": &"melee", "anim": &"attack_a", "damage_mult": 1.0, "windup": 0.6, "recover": 0.8, "cooldown": 2.0, "range": 2.0, "element": &"hielo", "arc": 90, "statuses": [{"id": &"helado", "seconds": 3.0, "potency": 35.0}]}, {"id": &"escarcha", "shape": &"nova", "kind": &"area", "anim": &"cast_big", "damage_mult": 0.9, "windup": 1.0, "recover": 0.8, "cooldown": 9.0, "range": 4.0, "element": &"hielo", "radius": 3.6, "statuses": [{"id": &"helado", "seconds": 4.0, "potency": 60.0}]}])
+description = "Huesos que obedecen. Frágil, pero nunca viene solo."
+loot_table = &"arq_esbirro"

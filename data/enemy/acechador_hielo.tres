@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"acechador_hielo"
+display_name = "Acechador de la escarcha"
+archetype = &"bestia"
+base_hp = 79.0
+base_damage = 9.0
+base_xp = 24.0
+armor = 0.0
+resists = Dictionary[StringName, float]({&"hielo": 50.0, &"fuego": -30.0})
+boss = false
+elite_allowed = true
+move_speed = 2.5
+run_speed = 5.4
+sight_range = 18.0
+sight_angle = 140.0
+hearing_range = 14.0
+attack_range = 2.0
+retreat_hp = 0.0
+poise = 43.75
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"hielo"])
+attacks = Array[Dictionary]([{"id": &"zarpazo", "shape": &"arc", "kind": &"melee", "anim": &"attack_a", "damage_mult": 0.8, "windup": 0.45, "recover": 0.5, "cooldown": 1.6, "range": 2.2, "element": &"hielo", "arc": 100, "statuses": [{"id": &"helado", "seconds": 3.0, "potency": 35.0}]}, {"id": &"salto", "shape": &"lunge", "kind": &"melee", "anim": &"attack_b", "damage_mult": 1.3, "windup": 0.65, "recover": 1.0, "cooldown": 4.0, "range": 7.0, "element": &"hielo", "min_range": 2.5, "speed": 13.0, "active": 0.45, "knockback": 4.0, "statuses": [{"id": &"helado", "seconds": 3.0, "potency": 35.0}]}, {"id": &"escarcha", "shape": &"nova", "kind": &"area", "anim": &"cast_big", "damage_mult": 0.9, "windup": 1.0, "recover": 0.8, "cooldown": 9.0, "range": 4.0, "element": &"hielo", "radius": 3.6, "statuses": [{"id": &"helado", "seconds": 4.0, "potency": 60.0}]}])
+description = "Bestia veloz que rodea y salta de a dos. Esquivá el salto y castigá la recuperación."
+loot_table = &"arq_bestia"

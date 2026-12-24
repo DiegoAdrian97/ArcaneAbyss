@@ -1,0 +1,758 @@
+class_name Enemy
+extends CharacterBody3D
+## Enemigo genérico: sentidos, máquina de estados, navegación, ataques por datos, reacciones y muerte.
+## Los arquetipos con reglas propias heredan y redefinen los ganchos (filter_hit, tick_extra…).
+
+signal state_changed(state: StringName)
+
+const STATES: Array[StringName] = [&"aparicion", &"patrulla", &"alerta", &"persecucion", &"ataque", &"recuperacion", &"retirada", &"aturdido", &"muerte"]
+const GRAVITY := 16.0
+const SLEEP_DIST := 80.0
+const FAR_DIST := 30.0
+const FAR_STEP := 0.2
+const LEASH := 34.0
+const GROUP_RADIUS := 14.0
+const STAGGER_TIME := 0.9
+## Tras tambalear o ser interrumpido no se lo puede volver a cortar por este tiempo.
+const STAGGER_GUARD := 4.0
+
+var def: EnemyDefinition
+var combatant: EnemyCombatant
+var level: int = 1
+var display_name: String = ""
+## Id único persistente (spawner) o vacío.
+var uid: StringName
+var group_id: StringName
+var affixes: Array[StringName] = []
+var elite: bool = false
+var home: Vector3
+var leash: float = LEASH
+var rng := RandomNumberGenerator.new()
+
+var state: StringName = &"patrulla"
+var state_time: float = 0.0
+var target: Combatant
+var last_seen: Vector3
+var attack: Dictionary = {}
+## Contador de ciclos de ataque completos (tests y telemetría).
+var attacks_done: Dictionary = {}
+
+## Multiplicadores de élites, jefes y auras.
+var damage_mult: float = 1.0
+var speed_factor: float = 1.0
+var cooldown_factor: float = 1.0
+## Estos dos los recalcula cada tick quien los otorga (comandante).
+var buff_damage: float = 1.0
+var buff_speed: float = 1.0
+var turn_speed: float = 8.0
+var stagger_time: float = STAGGER_TIME
+var quadruped: bool = false
+var flying: bool = false
+
+var model: Node3D
+var anim: AnimationPlayer
+var nav: NavigationAgent3D
+var overlay: ShaderMaterial
+var tint := Color.BLACK
+
+var _cooldowns: Dictionary = {}
+var _global_cd: float = 0.0
+var _released: bool = false
+var _locked: Vector3
+var _lunge_dir: Vector3
+var _lunge_hit: Dictionary = {}
+var _telegraph: Telegraph
+var _poise: float = 0.0
+var _stagger_guard: float = 0.0
+var _knock: Vector3
+var _desired: Vector3
+var _safe: Vector3
+var _lod_acc: float = 0.0
+var _brain_step: float = 0.0
+var _lost: float = 0.0
+var _strafe: float = 1.0
+var _patrol_goal: Vector3
+var _stuck_time: float = 0.0
+var _stuck_from: Vector3
+var _sidestep: float = 0.0
+var _retreated: bool = false
+var _returning: bool = false
+var _sense_cd: float = 0.0
+var _bark_cd: float = 3.0
+var _summons: Array[Enemy] = []
+var _dead_time: float = 0.0
+
+func _ready() -> void:
+	add_to_group(&"enemies")
+	collision_layer = 1 << 2
+	collision_mask = 1 | 2 | 4
+	home = global_position
+	_patrol_goal = home
+	_stuck_from = home
+	rng.seed = hash([def.id, home, uid])
+	_strafe = 1.0 if rng.randf() < 0.5 else -1.0
+	EventBus.noise_made.connect(_on_noise)
+	combatant.damaged.connect(_on_damaged)
+	combatant.died.connect(_on_died)
+	combatant.interrupted.connect(_on_interrupted)
+	if state == &"aparicion":
+		play(&"spawn")
+		EnemyFx.burst(self, global_position + Vector3.UP * 0.3, Color(0.5, 0.4, 0.7), 20, 2.5)
+
+# --- API ---
+
+func facing() -> Vector3:
+	return -global_basis.z
+
+func cast_point() -> Vector3:
+	var m: Node3D = model.find_child("boca_conjuro", true, false) as Node3D if model else null
+	return m.global_position if m else global_position + Vector3.UP * 1.5 + facing() * 0.6
+
+func attack_damage(a: Dictionary) -> float:
+	return Formulas.enemy_damage(def.base_damage, level) * float(a.get("damage_mult", 1.0)) * damage_mult * buff_damage
+
+func attack_statuses(a: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for s: Dictionary in a.get("statuses", []):
+		var d := s.duplicate()
+		if d.has("dps"):
+			d["potency"] = attack_damage(a) * float(d.dps)
+		out.append(d)
+	if affixes.has(&"glacial"):
+		out.append({"id": &"helado", "seconds": 3.0, "potency": 35.0})
+	return out
+
+func is_dead() -> bool:
+	return state == &"muerte"
+
+## Fuerza el combate contra c (emboscadas, arenas).
+func engage(c: Combatant) -> void:
+	if is_dead() or c == null:
+		return
+	target = c
+	last_seen = c.world_position()
+	_returning = false
+	if state in [&"patrulla", &"alerta", &"retirada"]:
+		_set_state(&"persecucion")
+
+func alert(at: Vector3, source: Combatant = null) -> void:
+	if is_dead() or state not in [&"patrulla", &"alerta"]:
+		return
+	last_seen = at
+	if source:
+		engage(source)
+		return
+	if state == &"patrulla":
+		_set_state(&"alerta")
+		EnemyFx.sound(self, sound_id("alerta"), global_position)
+
+func play(logical: StringName, speed: float = 1.0) -> void:
+	if anim == null:
+		return
+	var n: StringName = def.anim_map.get(logical, logical)
+	if not anim.has_animation(n):
+		return
+	if anim.current_animation == n and anim.is_playing() and logical in [&"idle", &"walk", &"run"]:
+		return
+	anim.play(n, 0.15, speed)
+
+func sound_id(kind: String) -> String:
+	var base := String(def.id).get_slice("_", 0)
+	return "%s_%s" % [base, kind]
+
+# --- Ganchos ---
+
+## Devuelve false para anular el golpe. Puede modificar hit.amount.
+func filter_hit(hit: HitInfo) -> bool:
+	if def.tags.has(&"escudo") and not hit.tags.has(&"dot") and state != &"aturdido" and is_frontal(hit):
+		hit.amount *= 0.55
+	if affixes.has(&"blindado") and not hit.tags.has(&"dot"):
+		hit.amount *= 0.65
+	if affixes.has(&"espejado") and hit.tags.has(&"proyectil") and is_instance_valid(hit.source) and rng.randf() < 0.35:
+		var dir := hit.source.aim_point() - combatant.aim_point()
+		EnemyProjectile.fire(self, combatant, combatant.aim_point() + dir.normalized(), dir, 16.0,
+			Formulas.enemy_damage(def.base_damage, level), hit.element)
+		return false
+	return true
+
+func tick_extra(_delta: float) -> void:
+	pass
+
+func on_dealt(r: HitResult, c: Combatant, _a: Dictionary) -> void:
+	if affixes.has(&"vampirico") and r.final > 0.0:
+		combatant.heal(r.final * 1.5)
+	if r.parried and not combatant.boss and is_instance_valid(c):
+		_stagger()
+
+## "pressed": solo se usa si el objetivo está encima (parpadeo de escape).
+func can_use(a: Dictionary) -> bool:
+	if a.get("pressed", false):
+		return target != null and global_position.distance_to(target.world_position()) < 4.5
+	return true
+
+## El golpe viene desde delante (por dirección de viaje o posición del atacante).
+func is_frontal(hit: HitInfo) -> bool:
+	var d := hit.direction
+	if d == Vector3.ZERO and is_instance_valid(hit.source):
+		d = global_position - hit.source.world_position()
+	d.y = 0.0
+	return d.length_squared() > 0.001 and facing().dot(-d.normalized()) > 0.3
+
+# --- Bucle ---
+
+func _physics_process(delta: float) -> void:
+	var cam_dist := _player_distance()
+	if is_dead():
+		_tick_death(delta)
+		return
+	if cam_dist > SLEEP_DIST:
+		if target:
+			_forget()
+		if anim:
+			anim.speed_scale = 0.0
+		return
+	_lod_acc += delta
+	if cam_dist > FAR_DIST and _lod_acc < FAR_STEP:
+		_move(delta)
+		return
+	_brain_step = _lod_acc
+	_lod_acc = 0.0
+	if anim:
+		anim.speed_scale = combatant.speed_mult()
+	_think(_brain_step)
+	_move(delta)
+	_update_overlay()
+
+## El jugador quedó demasiado lejos para verlo: vuelve a su puesto sin simular el camino.
+func _forget() -> void:
+	_cancel_attack()
+	target = null
+	_returning = false
+	global_position = home
+	velocity = Vector3.ZERO
+	combatant.refill()
+	_set_state(&"patrulla")
+
+func _think(delta: float) -> void:
+	_tick_timers(delta)
+	_apply_auras()
+	if combatant.has_status(&"congelado") or combatant.has_status(&"aturdido"):
+		_desired = Vector3.ZERO
+		if state == &"ataque":
+			_cancel_attack()
+		if state != &"aturdido":
+			_set_state(&"aturdido")
+		return
+	if target and (not is_instance_valid(target) or not target.is_alive()):
+		target = null
+		_cancel_attack()
+		_set_state(&"retirada")
+		_returning = true
+	EliteAffixes.tick(self, delta)
+	tick_extra(delta)
+	state_time += delta
+	match state:
+		&"aparicion":
+			_desired = Vector3.ZERO
+			if state_time >= 1.0:
+				_set_state(&"persecucion" if target else &"patrulla")
+		&"patrulla": _patrol(delta)
+		&"alerta": _investigate(delta)
+		&"persecucion": _chase(delta)
+		&"ataque": _attacking(delta)
+		&"recuperacion":
+			_desired = Vector3.ZERO
+			if state_time >= float(attack.get("recover", 0.8)):
+				attacks_done[attack.get("id", "")] = int(attacks_done.get(attack.get("id", ""), 0)) + 1
+				_set_state(&"persecucion" if target else &"patrulla")
+		&"retirada": _retreat(delta)
+		&"aturdido":
+			_desired = Vector3.ZERO
+			if state_time >= stagger_time and not combatant.has_status(&"aturdido"):
+				_set_state(&"persecucion" if target else &"alerta")
+
+func _tick_timers(delta: float) -> void:
+	for k: Variant in _cooldowns:
+		_cooldowns[k] -= delta
+	_global_cd -= delta
+	_stagger_guard -= delta
+	_bark_cd -= delta
+	_sense_cd -= delta
+	_poise = maxf(0.0, _poise - def.poise * 0.25 * delta)
+
+func _set_state(s: StringName) -> void:
+	if state == s or state == &"muerte":
+		return
+	if state == &"ataque" and s != &"recuperacion":
+		AttackTokens.release(self)
+	state = s
+	state_time = 0.0
+	if s == &"aturdido":
+		play(&"stagger")
+	state_changed.emit(s)
+
+# --- Sentidos ---
+
+func can_see(c: Combatant) -> bool:
+	var d := c.world_position() - global_position
+	var dist := d.length()
+	if dist > def.sight_range:
+		return false
+	if dist > 2.5 and facing().angle_to(Vector3(d.x, 0, d.z).normalized()) > deg_to_rad(def.sight_angle * 0.5):
+		return false
+	return EnemyFx.clear_line(get_world_3d(), global_position + Vector3.UP * 1.4, c.aim_point())
+
+func _sense() -> void:
+	if _sense_cd > 0.0:
+		return
+	_sense_cd = 0.2
+	for c: Combatant in EnemyAttacks.hostiles(get_tree()):
+		if can_see(c):
+			_alert_group(c)
+			return
+
+func _alert_group(c: Combatant) -> void:
+	var was_idle := state in [&"patrulla", &"alerta"]
+	engage(c)
+	if not was_idle:
+		return
+	EnemyFx.sound(self, sound_id("alerta"), global_position)
+	for n: Node in get_tree().get_nodes_in_group(&"enemies"):
+		var e := n as Enemy
+		if e and e != self and not e.is_dead() and e.state in [&"patrulla", &"alerta"]:
+			var same := group_id != &"" and e.group_id == group_id
+			if same or e.global_position.distance_to(global_position) <= GROUP_RADIUS:
+				e.engage(c)
+
+func _on_noise(pos: Vector3, radius: float, source: Node) -> void:
+	if state not in [&"patrulla", &"alerta"] or source == self:
+		return
+	if global_position.distance_to(pos) <= minf(radius, def.hearing_range * 2.0) + def.hearing_range * 0.5:
+		alert(pos)
+
+# --- Estados ---
+
+func _patrol(_delta: float) -> void:
+	_sense()
+	if state != &"patrulla":
+		return
+	if global_position.distance_to(_patrol_goal) < 1.0 or state_time > 8.0:
+		state_time = 0.0
+		_patrol_goal = home + Vector3(rng.randf_range(-5, 5), 0, rng.randf_range(-5, 5)) if rng.randf() < 0.6 else global_position
+	var goal := global_position.distance_to(_patrol_goal) >= 1.0
+	_go(_patrol_goal, def.move_speed if goal else 0.0)
+	play(&"walk" if goal else &"idle")
+
+func _investigate(_delta: float) -> void:
+	_sense()
+	if state != &"alerta":
+		return
+	var far := global_position.distance_to(last_seen) > 1.5
+	_go(last_seen, def.move_speed * 1.4 if far else 0.0)
+	_turn_to(last_seen, _brain_step)
+	play(&"walk" if far else &"taunt")
+	if state_time > 6.0:
+		_set_state(&"patrulla")
+
+func _chase(delta: float) -> void:
+	if target == null:
+		_set_state(&"patrulla")
+		return
+	var tp := target.world_position()
+	var dist := global_position.distance_to(tp)
+	var sees := dist < def.sight_range * 1.3 and EnemyFx.clear_line(get_world_3d(), global_position + Vector3.UP * 1.4, target.aim_point())
+	_lost = 0.0 if sees else _lost + delta
+	if sees:
+		last_seen = tp
+	if global_position.distance_to(home) > leash or _lost > 8.0:
+		target = null
+		_returning = true
+		_set_state(&"retirada")
+		return
+	if def.retreat_hp > 0.0 and not _retreated and combatant.health < combatant.max_health() * def.retreat_hp:
+		_retreated = true
+		_set_state(&"retirada")
+		return
+	_turn_to(tp, delta)
+	if sees and _global_cd <= 0.0 and _try_attack(dist):
+		return
+	_reposition(tp, dist, sees)
+
+## Sin ficha o con todo en enfriamiento: rodea, se desplaza de costado y provoca, no se queda quieto.
+func _reposition(tp: Vector3, dist: float, sees: bool) -> void:
+	var want := def.attack_range
+	var slack := 0.8
+	if _has_ready_attack():
+		# Con ficha libre entra hasta tener el golpe a tiro; sin ficha espera en un anillo más abierto.
+		if AttackTokens.holders(_main_pool()).size() >= AttackTokens.limit(_main_pool()):
+			want = maxf(def.attack_range + 2.0, 4.0)
+		else:
+			want = def.attack_range * 0.85
+			slack = 0.1
+	if not sees or dist > want + slack:
+		_go(last_seen, def.run_speed)
+		play(&"run")
+		return
+	var away := (global_position - tp)
+	away.y = 0.0
+	away = away.normalized()
+	var side := away.cross(Vector3.UP) * _strafe
+	var radial := away if dist < want - 1.0 else Vector3.ZERO
+	_go(global_position + (side + radial * 1.4).normalized() * 2.0, def.move_speed * (1.5 if quadruped else 1.0))
+	play(&"walk")
+	if rng.randf() < 0.01:
+		_strafe = -_strafe
+	if _bark_cd <= 0.0:
+		_bark_cd = rng.randf_range(3.0, 7.0)
+		play(&"taunt")
+		EnemyFx.sound(self, sound_id("idle"), global_position)
+
+func _usable(a: Dictionary) -> bool:
+	if Formulas.DIFFICULTIES.find(GameSession.difficulty) < int(a.get("min_diff", 0)):
+		return false
+	return _cooldowns.get(a.get("id", ""), 0.0) <= 0.0 and can_use(a)
+
+func _has_ready_attack() -> bool:
+	return def.attacks.any(func(a: Dictionary) -> bool: return _usable(a) and not EnemyAttacks.shape(a) in EnemyAttacks.SUPPORT_SHAPES)
+
+func _main_pool() -> StringName:
+	return EnemyAttacks.pool(def.attacks[0]) if not def.attacks.is_empty() else &"melee"
+
+func _try_attack(dist: float) -> bool:
+	var options: Array[Dictionary] = []
+	var total := 0.0
+	for a: Dictionary in def.attacks:
+		if not _usable(a) or dist > float(a.get("range", 2.0)) or dist < float(a.get("min_range", 0.0)):
+			continue
+		if EnemyAttacks.shape(a) == &"summon" and _alive_summons() >= int(a.get("max", 3)):
+			continue
+		options.append(a)
+		total += float(a.get("weight", 1.0))
+	if options.is_empty():
+		return false
+	var roll := rng.randf() * total
+	for a: Dictionary in options:
+		roll -= float(a.get("weight", 1.0))
+		if roll <= 0.0:
+			return start_attack(a)
+	return start_attack(options.back())
+
+func start_attack(a: Dictionary) -> bool:
+	if not combatant.boss and not EnemyAttacks.shape(a) in EnemyAttacks.SUPPORT_SHAPES:
+		if not AttackTokens.acquire(self, EnemyAttacks.pool(a)):
+			return false
+	attack = a
+	_released = false
+	_lunge_hit.clear()
+	_locked = target.world_position() if target else global_position + facing() * 2.0
+	_set_state(&"ataque")
+	var w := EnemyAttacks.windup(a)
+	play(StringName(a.get("anim", "attack_a")), 1.0 / maxf(w, 0.3))
+	var col := EnemyFx.color(StringName(a.get("element", "fisico")))
+	overlay.set_shader_parameter(&"glow_color", col)
+	if EnemyAttacks.is_strong(a):
+		EnemyFx.sound(self, EnemyAttacks.warning_sound(a), global_position)
+	_telegraph = _make_telegraph(a, col, w)
+	return true
+
+func _make_telegraph(a: Dictionary, col: Color, w: float) -> Telegraph:
+	var to := _locked - global_position
+	var reach := float(a.get("range", 2.0))
+	match EnemyAttacks.shape(a):
+		&"arc":
+			return Telegraph.spawn(self, &"cone", global_position, to, reach + 0.3, float(a.get("arc", 100.0)), col, w)
+		&"lunge", &"charge":
+			return Telegraph.spawn(self, &"line", global_position, to, reach, 1.2, col, w)
+		&"beam":
+			return Telegraph.spawn(self, &"line", global_position, to, reach, float(a.get("radius", 0.7)) * 2.0, col, w)
+		&"area":
+			return Telegraph.spawn(self, &"circle", _locked, to, float(a.get("radius", 3.0)), 0.0, col, w)
+		&"nova":
+			return Telegraph.spawn(self, &"circle", global_position, to, float(a.get("radius", 3.0)), 0.0, col, w)
+		&"summon":
+			return Telegraph.spawn(self, &"circle", global_position, to, 2.5, 0.0, col, w)
+	return null
+
+func _attacking(delta: float) -> void:
+	var w := EnemyAttacks.windup(attack)
+	var sh := EnemyAttacks.shape(attack)
+	if not _released:
+		_desired = Vector3.ZERO
+		# La dirección se fija antes del impacto para que esquivar sirva.
+		if state_time < w * 0.7 and sh in [&"arc", &"lunge", &"charge", &"projectile"] and target:
+			_locked = target.world_position()
+			_turn_to(_locked, delta)
+			if _telegraph and sh != &"projectile":
+				var d := _locked - global_position
+				_telegraph.rotation.y = atan2(-d.x, -d.z)
+		if state_time >= w:
+			_released = true
+			state_time = 0.0
+			_lunge_dir = Vector3(_locked.x - global_position.x, 0, _locked.z - global_position.z).normalized()
+			EnemyFx.sound(self, sound_id("ataque"), global_position)
+			EnemyAttacks.release(self, attack, _locked)
+		return
+	var active := float(attack.get("active", 0.0))
+	if sh in [&"lunge", &"charge"]:
+		active = maxf(active, 0.45 if sh == &"lunge" else 1.0)
+		_desired = _lunge_dir * float(attack.get("speed", 11.0))
+		for c: Combatant in EnemyAttacks.hostiles(get_tree()):
+			if not _lunge_hit.has(c.uid) and c.world_position().distance_to(global_position) < 1.5:
+				_lunge_hit[c.uid] = true
+				EnemyAttacks.strike(self, attack, c)
+		if sh == &"charge" and state_time > 0.15 and is_on_wall():
+			_end_attack()
+			_stagger()
+			return
+	if state_time >= active:
+		_end_attack()
+
+func _end_attack() -> void:
+	_cooldowns[attack.get("id", "")] = float(attack.get("cooldown", 3.0)) * cooldown_factor
+	_global_cd = 0.4
+	_desired = Vector3.ZERO
+	AttackTokens.release(self)
+	_set_state(&"recuperacion")
+	play(&"idle")
+
+func _cancel_attack() -> void:
+	if _telegraph and is_instance_valid(_telegraph):
+		_telegraph.queue_free()
+	_telegraph = null
+	if state == &"ataque":
+		_cooldowns[attack.get("id", "")] = float(attack.get("cooldown", 3.0)) * 0.5
+	AttackTokens.release(self)
+
+func _retreat(_delta: float) -> void:
+	var goal := home
+	if not _returning and target:
+		goal = global_position + (global_position - target.world_position()).normalized() * 4.0
+		if state_time > 2.5:
+			_set_state(&"persecucion")
+			return
+	_go(goal, def.run_speed)
+	_turn_to(goal, _brain_step)
+	play(&"run")
+	if _returning:
+		if state_time > 1.0:
+			_sense()
+			if state != &"retirada" or global_position.distance_to(home) >= leash * 0.6:
+				return
+		if global_position.distance_to(home) < 1.5 or state_time > 15.0:
+			_returning = false
+			combatant.refill()
+			_set_state(&"patrulla")
+
+# --- Movimiento ---
+
+func _go(goal: Vector3, speed: float) -> void:
+	if speed <= 0.0:
+		_desired = Vector3.ZERO
+		return
+	var next := goal
+	if nav and NavigationServer3D.map_get_iteration_id(nav.get_navigation_map()) > 0 and not flying:
+		if nav.target_position.distance_squared_to(goal) > 0.25:
+			nav.target_position = goal
+		var p := nav.get_next_path_position()
+		if not nav.is_navigation_finished() and Vector2(p.x - global_position.x, p.z - global_position.z).length() > 0.2:
+			next = p
+	var dir := next - global_position
+	dir.y = 0.0
+	if dir.length() < 0.15:
+		_desired = Vector3.ZERO
+		return
+	dir = dir.normalized()
+	if _sidestep > 0.0:
+		dir = dir.cross(Vector3.UP) * _strafe
+	_desired = dir * speed
+	if state in [&"patrulla", &"alerta"] or (state == &"persecucion" and dir.dot(facing()) > 0.7):
+		_turn_to(global_position + dir, _brain_step)
+
+func _turn_to(point: Vector3, delta: float) -> void:
+	var d := point - global_position
+	if Vector2(d.x, d.z).length_squared() < 0.01:
+		return
+	rotation.y = rotate_toward(rotation.y, atan2(-d.x, -d.z), turn_speed * combatant.speed_mult() * delta)
+
+func _move(delta: float) -> void:
+	var mult := combatant.speed_mult() * speed_factor * buff_speed
+	var want := _desired * mult
+	if nav and nav.avoidance_enabled:
+		nav.velocity = want
+		if state != &"ataque" and _safe.length_squared() > 0.01 and want.length_squared() > 0.01:
+			want = _safe
+	_knock = _knock.move_toward(Vector3.ZERO, 14.0 * delta)
+	velocity.x = want.x + _knock.x
+	velocity.z = want.z + _knock.z
+	velocity.y = 0.0 if flying or is_on_floor() else velocity.y - GRAVITY * delta
+	move_and_slide()
+	_check_stuck(delta, want.length())
+	if global_position.y < home.y - 30.0:
+		global_position = home
+		velocity = Vector3.ZERO
+	if quadruped and model and is_on_floor():
+		var n := global_basis.inverse() * get_floor_normal()
+		var x := Vector3.FORWARD.cross(n)
+		if x.length_squared() > 0.01:
+			var z := x.cross(n).normalized()
+			var b := Basis(n.cross(z), n, z).orthonormalized()
+			model.basis = model.basis.orthonormalized().slerp(b, clampf(8.0 * delta, 0.0, 1.0)).scaled(Vector3.ONE * def.model_scale)
+
+func _check_stuck(delta: float, wanted: float) -> void:
+	_sidestep -= delta
+	_stuck_time += delta
+	if _stuck_time < 1.0:
+		return
+	if wanted > 0.5 and state != &"ataque" and global_position.distance_to(_stuck_from) < 0.3:
+		_sidestep = 0.7
+		_strafe = -_strafe
+		_patrol_goal = global_position
+		if nav:
+			nav.target_position = global_position
+	_stuck_time = 0.0
+	_stuck_from = global_position
+
+## Teletransporte a un punto libre alrededor del objetivo.
+func blink(dist: float) -> void:
+	var center := target.world_position() if target else global_position
+	for i in 8:
+		var p := center + Vector3.FORWARD.rotated(Vector3.UP, rng.randf() * TAU) * dist
+		p = EnemyFx.ground_point(get_world_3d(), p)
+		if absf(p.y - center.y) < 3.0 and p.distance_to(home) < leash and EnemyFx.clear_line(get_world_3d(), center + Vector3.UP, p + Vector3.UP):
+			EnemyFx.burst(self, global_position + Vector3.UP, Color(0.5, 0.2, 0.9), 24, 3.0)
+			global_position = p
+			reset_physics_interpolation()
+			EnemyFx.burst(self, p + Vector3.UP, Color(0.5, 0.2, 0.9), 24, 3.0)
+			return
+
+func summon(a: Dictionary) -> void:
+	if def.summons.is_empty():
+		return
+	var count := mini(int(a.get("count", 2)), int(a.get("max", 3)) - _alive_summons())
+	for i in count:
+		var p := global_position + Vector3.FORWARD.rotated(Vector3.UP, rotation.y + (i - (count - 1) * 0.5) * 1.3) * 2.2
+		var e := EnemyFactory.spawn(def.summons[i % def.summons.size()], level, EnemyFx.ground_point(get_world_3d(), p),
+			{"parent": get_parent(), "state": &"aparicion", "group": group_id, "summoned": true})
+		if e:
+			_summons.append(e)
+			e.engage(target)
+			e.state = &"aparicion"
+
+func _alive_summons() -> int:
+	_summons = _summons.filter(func(e: Variant) -> bool: return is_instance_valid(e) and not (e as Enemy).is_dead())
+	return _summons.size()
+
+## Atracción/empuje de la magia (MagicUtil.push). Los jefes no llegan acá.
+func magic_push(offset: Vector3) -> void:
+	if not is_dead():
+		_knock = (_knock + offset * 6.0).limit_length(6.0)
+
+# --- Reacciones ---
+
+func _on_damaged(hit: HitInfo, r: HitResult) -> void:
+	if r.killed:
+		return
+	var src: Combatant = hit.source if is_instance_valid(hit.source) else null
+	if src and src.faction != combatant.faction and state in [&"patrulla", &"alerta", &"retirada"]:
+		_returning = false
+		_alert_group(src)
+	if hit.tags.has(&"dot"):
+		return
+	var kb := hit.knockback * (0.25 if combatant.boss or def.poise >= 60.0 else 1.0)
+	if kb > 0.0:
+		var dir := hit.direction
+		dir.y = 0.0
+		_knock = dir.normalized() * minf(kb, 6.0)
+	_poise += r.final + hit.stagger
+	if _poise >= def.poise * (1.0 + 0.2 * (level - 1)) * (2.0 if affixes.has(&"blindado") else 1.0):
+		if _stagger_guard <= 0.0:
+			_stagger()
+	elif state != &"ataque" and r.final > 0.0:
+		play(&"hit")
+	if rng.randf() < 0.5:
+		EnemyFx.sound(self, sound_id("dolor"), global_position)
+
+func _stagger() -> void:
+	if is_dead():
+		return
+	_poise = 0.0
+	stagger_time = STAGGER_TIME
+	_stagger_guard = STAGGER_GUARD
+	_cancel_attack()
+	_set_state(&"aturdido")
+
+## Micro-corte: solo interrumpe durante la preparación y con la misma guarda que el tambaleo.
+func _on_interrupted() -> void:
+	if state == &"ataque" and not _released and not combatant.boss and _stagger_guard <= 0.0:
+		_stagger_guard = STAGGER_GUARD
+		_cancel_attack()
+		_set_state(&"persecucion")
+		play(&"hit")
+
+# --- Muerte ---
+
+func _on_died(_hit: HitInfo) -> void:
+	_cancel_attack()
+	_set_state(&"muerte")
+	_dead_time = 0.0
+	collision_layer = 0
+	collision_mask = 1
+	remove_from_group(&"enemies")
+	for n: Node in find_children("*", "Area3D", true, false):
+		(n as Area3D).set_deferred(&"collision_layer", 0)
+	play(&"death")
+	EnemyFx.sound(self, sound_id("muerte"), global_position)
+	if affixes.has(&"explosivo"):
+		Hazard.spawn(self, null, global_position, {"radius": 3.5, "delay": 1.0, "element": &"fuego",
+			"damage": Formulas.enemy_damage(def.base_damage, level) * 1.5})
+	EventBus.enemy_killed.emit({"id": def.id, "level": level, "elite": elite, "boss": def.boss, "pos": global_position,
+		"uid": uid, "archetype": def.archetype, "tags": def.tags})
+
+func _tick_death(delta: float) -> void:
+	_dead_time += delta
+	if not flying:
+		velocity = Vector3(0, velocity.y - GRAVITY * delta, 0)
+		move_and_slide()
+	if _dead_time > 1.2 and model:
+		var k := clampf((_dead_time - 1.2) / 1.4, 0.0, 1.0)
+		for m in EnemyFx.meshes(model):
+			if not m.material_override is ShaderMaterial or not m.has_meta(&"dissolve"):
+				m.material_override = EnemyFx.material(EnemyFx.DISSOLVE)
+				m.material_overlay = null
+				m.set_meta(&"dissolve", true)
+			(m.material_override as ShaderMaterial).set_shader_parameter(&"amount", k)
+	if _dead_time > 2.7:
+		queue_free()
+
+func _exit_tree() -> void:
+	AttackTokens.release(self)
+
+# --- Varios ---
+
+func _player_distance() -> float:
+	var p := get_tree().get_first_node_in_group(&"player") as Node3D
+	return global_position.distance_to(p.global_position) if p else 0.0
+
+func _apply_auras() -> void:
+	buff_damage = 1.0
+	buff_speed = 1.0
+	if affixes.has(&"comandante"):
+		return
+	for n: Node in get_tree().get_nodes_in_group(&"comandantes"):
+		var c := n as Enemy
+		if c and c != self and not c.is_dead() and c.global_position.distance_to(global_position) < 10.0:
+			buff_damage = 1.25
+			buff_speed = 1.2
+			return
+
+func _update_overlay() -> void:
+	var glow := 0.0
+	if state == &"ataque" and not _released:
+		glow = pow(clampf(state_time / EnemyAttacks.windup(attack), 0.0, 1.0), 2.0) * (1.0 if EnemyAttacks.is_strong(attack) else 0.4)
+	overlay.set_shader_parameter(&"glow", glow)
+	var t := tint
+	if combatant.has_status(&"congelado"):
+		t = Color(0.4, 0.8, 1.0)
+	elif combatant.has_status(&"quemado"):
+		t = tint.lerp(Color(1.0, 0.35, 0.05), 0.6)
+	overlay.set_shader_parameter(&"tint", t)

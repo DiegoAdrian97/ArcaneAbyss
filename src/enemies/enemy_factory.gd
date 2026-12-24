@@ -1,0 +1,162 @@
+class_name EnemyFactory
+extends RefCounted
+## Arma un Enemy completo desde su EnemyDefinition.
+
+const MODEL := "res://assets/models/chars/%s.tscn"
+const WORLD_SCRIPT := "res://src/world/world.gd"
+## id base -> [radio, alto]
+const SIZES := {
+	"acechador": [0.55, 1.2], "guardian": [0.75, 2.4], "hechicero": [0.42, 1.9], "invocador": [0.45, 2.0],
+	"espectro": [0.45, 2.0], "esbirro": [0.33, 1.5], "guardia": [0.42, 1.85], "adepto": [0.4, 1.85],
+	"custodio": [1.1, 3.4], "madre": [1.3, 3.2], "coloso": [1.6, 4.6], "gran": [0.45, 2.1],
+	"archimaga": [0.42, 1.95], "primer": [0.8, 3.2],
+}
+const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
+
+## opts: parent, state, group, uid, affixes (Array), elite (bool), summoned, alternate, arena_radius.
+static func spawn(id: StringName, level: int, pos: Vector3, opts: Dictionary = {}) -> Enemy:
+	var def := Database.get_def(&"enemy", id) as EnemyDefinition
+	if def == null:
+		push_error("enemigo desconocido: " + id)
+		return null
+	var parent: Node = opts.get("parent", _default_parent())
+	var e := _instance(def)
+	e.def = def
+	e.level = clampi(level, 1, Formulas.MAX_LEVEL)
+	e.display_name = def.display_name
+	e.uid = opts.get("uid", &"")
+	e.group_id = opts.get("group", &"")
+	e.name = "%s_%d" % [id, Combatant._next_uid]
+	e.turn_speed = 8.0
+	e.quadruped = def.archetype == &"bestia"
+
+	var dims: Array = SIZES.get(String(id).get_slice("_", 0), [0.45, 1.85])
+	var radius: float = dims[0] * def.model_scale
+	var height: float = dims[1] * def.model_scale
+	e.set_meta(&"height", height)
+	e.set_meta(&"hit_radius", radius)
+	_add_shapes(e, def, radius, height)
+
+	var c := EnemyCombatant.new()
+	c.name = "Combatant"
+	c.owner_actor = e
+	c.boss = def.boss
+	var st := StatBlock.new()
+	st.set_base(&"vida_max", Formulas.enemy_hp(def.base_hp, e.level) * Formulas.DIFF_ENEMY_HP.get(GameSession.difficulty, 1.0))
+	st.set_base(&"armadura", def.armor)
+	for elem: StringName in def.resists:
+		st.set_base(StringName("resist_" + elem), def.resists[elem])
+	c.setup(st, e.level, Combatant.Faction.ENEMY)
+	e.combatant = c
+	e.add_child(c)
+
+	e.model = _model(def, dims[1])
+	e.model.scale = Vector3.ONE * def.model_scale
+	e.add_child(e.model)
+	var players := e.model.find_children("*", "AnimationPlayer", true, false)
+	e.anim = players[0] as AnimationPlayer if not players.is_empty() else null
+	e.overlay = EnemyFx.material(EnemyFx.OVERLAY)
+	for tag: StringName in TINTS:
+		if def.tags.has(tag):
+			e.tint = TINTS[tag]
+	for m in EnemyFx.meshes(e.model):
+		m.material_overlay = e.overlay
+
+	e.nav = NavigationAgent3D.new()
+	e.nav.radius = radius
+	e.nav.height = height
+	e.nav.path_desired_distance = 0.8
+	e.nav.target_desired_distance = 0.8
+	e.nav.avoidance_enabled = not def.boss
+	e.nav.neighbor_distance = 6.0
+	e.nav.max_neighbors = 6
+	e.nav.max_speed = def.run_speed * 1.6
+	e.nav.velocity_computed.connect(func(v: Vector3) -> void: e._safe = v)
+	e.add_child(e.nav)
+
+	if opts.has("state"):
+		e.state = opts.state
+	e.position = (parent as Node3D).to_local(pos) if parent is Node3D and (parent as Node3D).is_inside_tree() else pos
+	var list: Array[StringName] = []
+	list.assign(opts.get("affixes", []))
+	if list.is_empty() and opts.get("elite", false) and def.elite_allowed:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash([id, pos, level])
+		list = EliteAffixes.roll(rng, 2 if level >= 20 else 1)
+	if not list.is_empty():
+		st.set_base(&"vida_max", st.get_stat(&"vida_max") * 1.8)
+		c.refill()
+		e.damage_mult *= 1.15
+		EliteAffixes.apply(e, list)
+	if e is Boss:
+		(e as Boss).configure(opts)
+	parent.add_child(e)
+	return e
+
+static func _default_parent() -> Node:
+	if ResourceLoader.exists(WORLD_SCRIPT):
+		var world: Variant = load(WORLD_SCRIPT).get(&"current")
+		if is_instance_valid(world):
+			return world.get(&"actors")
+	var tree := Engine.get_main_loop() as SceneTree
+	return tree.current_scene if tree.current_scene else tree.root
+
+static func _instance(def: EnemyDefinition) -> Enemy:
+	match def.id:
+		&"custodio": return BossCustodio.new()
+		&"madre_ecos": return BossMadreEcos.new()
+		&"coloso_prismatico": return BossColoso.new()
+		&"gran_inquisidor": return BossInquisidor.new()
+		&"archimaga_selene": return BossSelene.new()
+		&"primer_arcanista": return BossArcanista.new()
+	match def.archetype:
+		&"bestia": return Acechador.new()
+		&"guardian": return Guardian.new()
+		&"espectro": return Espectro.new()
+		&"invocador": return Invocador.new()
+	return Enemy.new()
+
+static func _model(def: EnemyDefinition, height: float) -> Node3D:
+	var base := String(def.id)
+	for suffix: String in ["_pantano", "_hielo", "_vacio"]:
+		base = base.trim_suffix(suffix)
+	for path: String in [def.scene_path, MODEL % def.id, MODEL % base]:
+		if path != "" and ResourceLoader.exists(path):
+			return (load(path) as PackedScene).instantiate() as Node3D
+	return EnemyPlaceholder.build(def, height)
+
+static func _add_shapes(e: Enemy, def: EnemyDefinition, radius: float, height: float) -> void:
+	var cap := CapsuleShape3D.new()
+	cap.radius = radius
+	cap.height = maxf(height, radius * 2.0)
+	var body := CollisionShape3D.new()
+	body.shape = cap
+	body.position.y = cap.height * 0.5
+	e.add_child(body)
+	var centre := Marker3D.new()
+	centre.name = "centro"
+	centre.position.y = height * 0.6
+	e.add_child(centre)
+	var hurt := cap.duplicate() as CapsuleShape3D
+	hurt.radius = radius * 1.15
+	_hurtbox(e, hurt, Vector3(0, cap.height * 0.5, 0), 1.0, "Hurtbox")
+	if def.tags.has(&"nucleo"):
+		var s := SphereShape3D.new()
+		s.radius = height * 0.14
+		_hurtbox(e, s, Vector3(0, height * 0.62, height * 0.2), 2.2, "PuntoDebil")
+
+## Área en la capa 5. Meta "combatant" para quien detecte el impacto.
+static func _hurtbox(e: Enemy, shape: Shape3D, pos: Vector3, mult: float, node_name: String) -> void:
+	var a := Area3D.new()
+	a.name = node_name
+	a.collision_layer = 1 << 4
+	a.collision_mask = 0
+	a.monitoring = false
+	a.set_meta(&"damage_mult", mult)
+	var cs := CollisionShape3D.new()
+	cs.shape = shape
+	a.add_child(cs)
+	a.position = pos
+	e.add_child(a)
+	a.set_meta(&"combatant", e.get_node_or_null(^"Combatant"))
+	e.ready.connect(func() -> void: a.set_meta(&"combatant", e.combatant))

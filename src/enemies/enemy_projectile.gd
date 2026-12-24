@@ -1,0 +1,71 @@
+class_name EnemyProjectile
+extends Node3D
+## Adaptador de proyectiles enemigos: visual de SpellVfx, daño por datos del enemigo, sin maná ni runas.
+
+var source: Combatant
+var velocity: Vector3
+var damage: float = 8.0
+var element: StringName = &"arcano"
+var statuses: Array[Dictionary] = []
+var radius: float = 0.25
+var splash: float = 0.0
+var homing: float = 0.0
+var life: float = 4.0
+var friendly_to_source: bool = false
+
+static func fire(ctx: Node, src: Combatant, origin: Vector3, dir: Vector3, speed: float, dmg: float, elem: StringName, extra: Dictionary = {}) -> EnemyProjectile:
+	var p := EnemyProjectile.new()
+	p.source = src
+	p.velocity = dir.normalized() * speed
+	p.damage = dmg
+	p.element = elem
+	for k: String in extra:
+		if k == "statuses":
+			p.statuses.assign(extra[k])
+		else:
+			p.set(k, extra[k])
+	p.position = origin
+	p.add_to_group(&"enemy_projectiles")
+	var spec := SpellSpec.new()
+	spec.element = elem if elem in SpellFactory.ELEMENTS else &"oscuridad"
+	spec.form = &"proyectil"
+	spec.modifier = &"ninguno"
+	spec.color = EnemyFx.color(elem)
+	p.add_child(SpellVfx.projectile(spec))
+	EnemyFx.root_of(ctx).add_child(p)
+	EnemyFx.sound(p, "lanzar_" + String(elem), origin)
+	return p
+
+func _physics_process(delta: float) -> void:
+	life -= delta
+	var from := global_position
+	var targets := EnemyAttacks.hostiles(get_tree())
+	if homing > 0.0 and not targets.is_empty():
+		var want := (targets[0].aim_point() - from).normalized() * velocity.length()
+		velocity = velocity.slerp(want, clampf(homing * delta, 0.0, 1.0))
+	var to := from + velocity * delta
+	for c: Combatant in targets:
+		var closest := Geometry3D.get_closest_point_to_segment(c.aim_point(), from, to)
+		if closest.distance_to(c.aim_point()) <= radius + 0.45:
+			_hit(c, closest)
+			_end(closest)
+			return
+	if life <= 0.0 or not EnemyFx.clear_line(get_world_3d(), from, to):
+		_end(to)
+		return
+	global_position = to
+
+func _hit(c: Combatant, at: Vector3) -> HitResult:
+	var h := HitInfo.make(source if is_instance_valid(source) else null, damage, element, [&"proyectil"])
+	h.statuses = statuses.duplicate(true)
+	h.position = at
+	h.direction = velocity.normalized()
+	h.knockback = 1.5
+	return c.receive(h)
+
+func _end(at: Vector3) -> void:
+	if splash > 0.0:
+		Hazard.spawn(self, source if is_instance_valid(source) else null, EnemyFx.ground_point(get_world_3d(), at),
+			{"radius": splash, "damage": damage * 0.5, "element": element, "delay": 0.0})
+	EnemyFx.burst(self, at, EnemyFx.color(element), 12, 3.0)
+	queue_free()
