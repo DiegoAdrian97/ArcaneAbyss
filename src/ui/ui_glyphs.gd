@@ -100,33 +100,36 @@ static func diamond(ci: CanvasItem, center: Vector2, r: float, color: Color, fil
 
 ## Marca de lugar, igual en brújula, radar, mapa y sobre la gente. kind: vos | mision | entrega | ofrece | santuario | lugar | enemigo.
 ## Dorado = alguien te habla (! ofrece, ? entrega). Magenta = ahí se hace.
-static func mark(ci: CanvasItem, kind: StringName, at: Vector2, r: float, yaw := 0.0) -> void:
+static func mark(ci: CanvasItem, kind: StringName, at: Vector2, r: float, yaw := 0.0, alpha := 1.0) -> void:
+	var ink := Color(UiKit.OBSIDIAN, alpha)
+	var bone := Color(UiKit.BONE, alpha)
+	var gold := Color(QUEST_GOLD, alpha)
 	match kind:
 		&"vos":
 			var f := Vector2(-sin(yaw), -cos(yaw))
 			var s := f.orthogonal()
 			var pts := PackedVector2Array([at + f * r * 1.5, at - f * r + s * r, at - f * r * 0.3, at - f * r - s * r])
-			ci.draw_colored_polygon(pts, UiKit.BONE)
+			ci.draw_colored_polygon(pts, bone)
 			pts.append(pts[0])
-			ci.draw_polyline(pts, UiKit.OBSIDIAN, 2.0, true)
+			ci.draw_polyline(pts, ink, 2.0, true)
 		&"ofrece", &"entrega":
-			ci.draw_circle(at, r * 1.25, UiKit.OBSIDIAN, true, -1.0, true)
-			ci.draw_arc(at, r * 1.25, 0.0, TAU, 32, QUEST_GOLD, maxf(1.5, r * 0.14), true)
+			ci.draw_circle(at, r * 1.25, ink, true, -1.0, true)
+			ci.draw_arc(at, r * 1.25, 0.0, TAU, 32, gold, maxf(1.5, r * 0.14), true)
 			var glyph := "!" if kind == &"ofrece" else "?"
 			var px := int(r * 2.1)
 			var f := UiKit.bold()
 			var w := f.get_string_size(glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
-			ci.draw_string(f, at + Vector2(-w / 2.0, px * 0.34), glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, px, QUEST_GOLD)
+			ci.draw_string(f, at + Vector2(-w / 2.0, px * 0.34), glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, px, gold)
 		&"mision":
-			diamond(ci, at, r * 1.3, UiKit.OBSIDIAN)
-			diamond(ci, at, r, UiKit.FRACTURE)
+			diamond(ci, at, r * 1.3, ink)
+			diamond(ci, at, r, Color(UiKit.FRACTURE, alpha))
 		&"santuario":
-			ci.draw_circle(at, r, UiKit.OBSIDIAN)
-			ci.draw_arc(at, r, 0, TAU, 24, UiKit.MANA.lightened(0.4), 2.5, true)
-			ci.draw_line(at + Vector2(0, -r * 0.6), at + Vector2(0, r * 0.6), UiKit.BONE, 2.0, true)
+			ci.draw_circle(at, r, ink)
+			ci.draw_arc(at, r, 0, TAU, 24, Color(UiKit.MANA.lightened(0.4), alpha), 2.5, true)
+			ci.draw_line(at + Vector2(0, -r * 0.6), at + Vector2(0, r * 0.6), bone, 2.0, true)
 		&"enemigo":
-			ci.draw_circle(at, r * 1.35, UiKit.OBSIDIAN)
-			ci.draw_circle(at, r, UiKit.BAD)
+			ci.draw_circle(at, r * 1.35, ink)
+			ci.draw_circle(at, r, Color(UiKit.BAD, alpha))
 		_:
-			diamond(ci, at, r, UiKit.OBSIDIAN)
-			diamond(ci, at, r * 0.65, UiKit.BRASS)
+			diamond(ci, at, r, ink)
+			diamond(ci, at, r * 0.65, Color(UiKit.BRASS, alpha))

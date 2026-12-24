@@ -309,11 +309,9 @@ func quests() -> void:
 	check(QuestService.state(&"s2_herramientas") == &"activa", "s2_herramientas tomada")
 	await talk(&"ysra", ["¿Precisás algo?", "Junto lo del invierno.", "Hecho."], "!")
 	check(QuestService.state(&"s4_materiales") == &"activa", "s4_materiales tomada")
-	var hud: Node = UiManager.get("_hud")
 	await frames(70)
 	for id: StringName in [&"campamento_nara", &"mina_vieja", &"nara", &"bram", &"tablon", &"cofre_ysra"]:
-		hud.set("_places_age", 0.0)
-		check(hud.call(&"_place_of", id) != null, "brújula encuentra " + id)
+		check(not QuestPlaces.find(id).is_empty(), "brújula encuentra " + id)
 
 	GameSession.character.quests[&"m2_fractura"] = {&"state": &"completada", &"step": 6, &"progress": 0}
 	var board: NoticeBoard = null

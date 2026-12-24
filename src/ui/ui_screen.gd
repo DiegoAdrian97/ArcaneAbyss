@@ -109,10 +109,7 @@ func _backdrop() -> void:
 
 func hint(key: String, what: String) -> void:
 	var row := UiKit.hbox(10)
-	var k := PanelContainer.new()
-	k.add_theme_stylebox_override(&"panel", UiInkBox.make(UiKit.SLATE, UiKit.BRASS_DIM, 10.0, 8.0))
-	k.add_child(UiKit.label(key, UiKit.SMALL - 2, UiKit.BONE, UiKit.bold()))
-	row.add_child(k)
+	row.add_child(UiKit.keycap(key))
 	row.add_child(UiKit.label(what, UiKit.SMALL - 1, UiKit.ASH))
 	footer.add_child(row)
 

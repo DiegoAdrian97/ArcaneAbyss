@@ -138,6 +138,18 @@ func _tab_juego() -> void:
 	_bool_row("Penalidad al morir", &"gameplay", &"death_penalty", "Perdés la mitad de los recursos sin asegurar.")
 	_bool_row("Consejos de tutorial", &"gameplay", &"tutorials")
 	_bool_row("Números de daño", &"gameplay", &"damage_numbers")
+	_list.add_child(UiKit.title("Marcadores"))
+	_list.add_child(UiKit.rule())
+	_bool_row("Marcas sobre gente y objetivos", &"gameplay", &"quest_markers")
+	_bool_row("Seguimiento de misión", &"gameplay", &"tracker", "El objetivo actual, a la derecha de la pantalla.")
+	_list.add_child(UiKit.title("Radar"))
+	_list.add_child(UiKit.rule())
+	_bool_row("Mostrar radar", &"gameplay", &"radar")
+	_slider_row("Tamaño del radar", &"gameplay", &"radar_size", 0.7, 1.5, 0.1, _pct)
+	_set_row("Alcance del radar", &"gameplay", &"radar_range", [[40, "40 m"], [70, "70 m"], [120, "120 m"]])
+	_bool_row("El radar gira con vos", &"gameplay", &"radar_rotates", "En «No», el norte queda arriba.")
+	_bool_row("Enemigos en el radar", &"gameplay", &"radar_enemies")
+	_slider_row("Opacidad del radar", &"gameplay", &"radar_opacity", 0.4, 1.0, 0.1, _pct)
 
 func _tab_controles() -> void:
 	_set_row("Tecla Shift", &"controls", &"shift_mode", [["esquivar", "Esquivar (Ctrl corre)"], ["correr", "Correr (Ctrl esquiva)"]])
