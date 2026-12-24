@@ -153,11 +153,25 @@ func walk_path(path: PackedVector3Array, near: float) -> bool:
 				through = true
 				break
 		if not through:
-			for c in player.get_slide_collision_count():
-				var hit := player.get_slide_collision(c)
-				print("      ui=", UiManager.current, " pausa=", get_tree().paused, " choco con ", (hit.get_collider() as Node).get_path(), " en ", hit.get_position(), " camino ", path, " tramo ", i)
+			bump()
 			return false
 	return true
+
+
+## Qué traba: el nodo chocado y su interactuable, si es uno.
+func bump() -> void:
+	for c in player.get_slide_collision_count():
+		var hit := player.get_slide_collision(c)
+		var node := hit.get_collider() as Node
+		var owner_ := node
+		while owner_ and not (owner_ is Interactable or owner_ is RoomTemplate):
+			owner_ = owner_.get_parent()
+		var what := ""
+		if owner_ is Interactable:
+			what = "%s %s en %s" % [(owner_.get_script() as Script).get_global_name(), (owner_ as Interactable).uid, (owner_ as Node3D).global_position]
+		elif owner_:
+			what = "sala %s" % owner_.name
+		print("      choca en ", hit.get_position(), " normal ", hit.get_normal(), " con ", node.name, " [", what, "]")
 
 
 ## Va hasta `near` metros de un punto: camino completo por navmesh, salto al tramo final y caminata.
@@ -731,7 +745,10 @@ func to_room(target: int) -> bool:
 				await press(PlayerCommand.INTERACT)
 				await frames(120)
 				check(s.is_open(), "cripta: abrir la reja con la llave")
+		var was := player.global_position
 		if not await walk_line(beyond, 0.6, 8.0):
+			bump()
+			print("      boca ", mouth.origin, " mira ", mouth.basis.z, " link ", l.a, "(", l.sa, ")-", l.b, "(", l.sb, ") roles ", dungeon.layout.rooms[l.a].get("role"), "/", dungeon.layout.rooms[l.b].get("role"), " tpl ", dungeon.layout.rooms[l.a].get("template"), "/", dungeon.layout.rooms[l.b].get("template"), " venía de ", was)
 			return check(false, "cripta: cruzar %d→%d" % [at, hop[1]], "trabado en %s" % player.global_position.round())
 		at = hop[1]
 		await frames(20)
@@ -774,8 +791,16 @@ func m4_m5() -> void:
 	await use(chest, "m4 cofre de la bifurcación")
 	await passed(Q, "bifurcacion")
 	check(GameSession.character.runes.has(&"encadenamiento"), "runa de encadenamiento")
-	await to_room(ids[5])
-	await use(dungeon_node(func(n: Node) -> bool: return n is Shrine) as Interactable, "santuario de la cripta")
+	var rest := dungeon_node(func(n: Node) -> bool: return n is Shrine) as Interactable
+	# Caminando sala por sala: la navmesh no sabe de rejas cerradas.
+	var there := dungeon.room_at(rest.global_position)
+	await to_room(dungeon.room_at(rest.global_position))
+	await clear_around(rest.global_position, 7.0)
+	for i in 900:
+		if not GameSession.in_combat:
+			break
+		await frames(1)
+	await use(rest, "santuario de la cripta")
 	await frames(10)
 	check(GameSession.world.shrines.has(&"cripta/santuario"), "santuario de la cripta activado", "en combate %s, santuarios %s" % [GameSession.in_combat, GameSession.world.shrines.keys()])
 	if UiManager.current != &"":
