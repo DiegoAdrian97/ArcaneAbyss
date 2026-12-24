@@ -68,10 +68,15 @@ func _physics_process(_delta: float) -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	_step_offset = move_toward(_step_offset, 0.0, delta * maxf(2.0, absf(_step_offset) * 14.0))
-	_dip_vel += (-_dip * 140.0 - _dip_vel * 16.0) * delta
-	_dip += _dip_vel * delta
-	_recoil_vel += (-_recoil * SPRING - _recoil_vel * DAMP) * delta
-	_recoil += _recoil_vel * delta
+	# En pasos cortos: con un tirón largo el resorte se dispara y la cámara sale volando.
+	var left := minf(delta, 0.3)
+	while left > 0.0:
+		var d := minf(left, 0.02)
+		left -= d
+		_dip_vel += (-_dip * 140.0 - _dip_vel * 16.0) * d
+		_dip += _dip_vel * d
+		_recoil_vel += (-_recoil * SPRING - _recoil_vel * DAMP) * d
+		_recoil += _recoil_vel * d
 	_fov_kick = move_toward(_fov_kick, 0.0, delta * 30.0)
 
 	var local_vel := Basis(Vector3.UP, -player.look_yaw) * player.velocity

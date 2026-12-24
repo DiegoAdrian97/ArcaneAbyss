@@ -8,7 +8,7 @@ func _setup() -> void:
 	prompt = "Mirar el tablón"
 	use_sound = &"ui_pagina"
 	use_size = Vector3(1.8, 2.0, 0.5)
-	add_child(Props.model("tablon", Vector3(1.6, 1.8, 0.12), Color(0.36, 0.25, 0.15)))
+	add_child(Props.model("tablon_misiones", Vector3(1.6, 1.8, 0.12), Color(0.36, 0.25, 0.15)))
 
 ## Contratos que se pueden tomar ahora (lista vacía = todos los repetibles).
 func available() -> Array[StringName]:

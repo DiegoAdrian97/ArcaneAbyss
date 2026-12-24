@@ -63,10 +63,26 @@ func _ready() -> void:
 				await _frames(2)
 			"enemigo":
 				var foe := World.current.player
-				var made := EnemyFactory.spawn(StringName(v), 3, foe.global_position + -foe.global_basis.z * 5.0, {"parent": World.current.actors})
-				if made is Espectro: # su peor momento para verlo
+				var made := EnemyFactory.spawn(StringName(v.trim_suffix("!")), 3, foe.global_position + -foe.global_basis.z * 3.2 + foe.global_basis.x * (1.2 if v.ends_with("!") else -1.2), {"parent": World.current.actors})
+				if made is Espectro and v.ends_with("!"): # su peor momento para verlo
 					made._set_ethereal(true)
 				await _frames(3)
+			"oclusion":
+				get_viewport().use_occlusion_culling = v == "1"
+				await _frames(2)
+			"dbg":
+				var d := World.current.level_root as DungeonBuilder
+				var cam := get_viewport().get_camera_3d()
+				print("DBG sala ", d.current_room, " en ", d.room_at(cam.global_position), " cam ", cam.global_position, " far ", cam.far, " mask ", cam.cull_mask, " env ", cam.environment)
+				for i in d.rooms.size():
+					if d.rooms[i].visible:
+						var r: Node3D = d.rooms[i]
+						print("DBG visible ", i, " ", d.layout.rooms[i].template, " pos ", r.position, " hijos ", r.get_child_count(), " enarbol ", r.is_visible_in_tree())
+						for c in r.get_children().slice(0, 4):
+							print("   ", c.name, " ", c.get_class(), " ", (c as MultiMeshInstance3D).multimesh.instance_count if c is MultiMeshInstance3D else "")
+				for e in get_tree().root.find_children("*", "WorldEnvironment", true, false):
+					var env := (e as WorldEnvironment).environment
+					print("DBG env ", e.get_path(), " fondo ", env.background_mode, " energia ", env.background_energy_multiplier, " amb ", env.ambient_light_energy, " expo ", env.tonemap_exposure)
 			"golpe":
 				World.current.player.combatant.receive(HitInfo.make(null, v.to_float(), &"fisico"))
 				await _frames(1)

@@ -6,8 +6,8 @@ const ETHEREAL_TIME := 3.0
 const VULNERABLE_TIME := 5.0
 const ETHEREAL_MULT := 0.25
 const MANA_DRAIN := 14.0
-## Traslúcido pero siempre a la vista: en la cripta, más transparencia que esto lo vuelve invisible.
-const ETHEREAL_ALPHA := 0.3
+## Etéreo = brilla en celeste. No se transparenta: el manto ya es fino y en la cripta desaparecía.
+const ETHEREAL_ALPHA := 0.0
 const ETHEREAL_GLOW := Color(0.45, 1.5, 2.2)
 
 var ethereal: bool = false

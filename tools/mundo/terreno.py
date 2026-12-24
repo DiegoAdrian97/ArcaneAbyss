@@ -362,6 +362,16 @@ w[5] += bare
 grass *= 1 - bare
 under &= rim < 0.02
 surface[rim > 0.02] = 1
+# Level ground under each shrine: its stone ring is 4.4 m wide.
+flat = h.copy()
+for x, z in L.SHRINES:
+    k = 1 - smooth(2.5, 6.0, np.hypot(X - x, Z - z))
+    flat += (float(h[int(round(z)) + HALF, int(round(x)) + HALF]) - flat) * k
+moved = (flat - h).astype(np.float32)
+h = flat.astype(np.float32)
+for items in dispersion.values():
+    for i in items:
+        i[1] = round(i[1] + float(ndimage.map_coordinates(moved, [[i[2] + HALF], [i[0] + HALF]], order=1)[0]), 2)
 gz, gx = np.gradient(h)
 slope = np.degrees(np.arccos(1 / np.sqrt(gx * gx + gz * gz + 1)))
 for species in dispersion:
