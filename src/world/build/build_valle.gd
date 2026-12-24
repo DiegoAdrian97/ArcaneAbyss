@@ -59,7 +59,9 @@ func build() -> void:
 		places.santuario_mudo(), places.cueva(), places.ermita(), places.salida_sur(), places.caminos(),
 		places.secretos(), places.encuentros()]
 
-	_entry(entries, "inicio", -34, 158, -20, 149)
+	var wake := PoiRescoldo.ysra_point(1.7, 1.2) # beside the bed, inside Ysra's house
+	var ysra := PoiRescoldo.ysra_point(0.6, 1.0)
+	_entry(entries, "inicio", wake.x, wake.y, ysra.x, ysra.y)
 	_entry(entries, "cripta", 9, -181, 4, -150)
 	_entry(entries, "sur", 0, 222, -10, 180)
 	_entry(entries, "ciudad", 0, 222, -10, 180)

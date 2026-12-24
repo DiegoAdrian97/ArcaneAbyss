@@ -33,6 +33,11 @@ func _ready() -> void:
 			a.avanzar_hora = false
 		if clima != &"":
 			a.set_weather(clima, 0.0)
+	# The art model's door is a loose leaf: leave it open.
+	var house := find_child("casa_ysra", true, false)
+	var door := house.find_child("puerta", true, false) as Node3D if house != null else null
+	if door != null:
+		door.rotation.y -= 1.9
 	var glyphs := find_child("GlifosErmita", true, false)
 	if glyphs != null:
 		glyphs.connect(&"solved", func() -> void:

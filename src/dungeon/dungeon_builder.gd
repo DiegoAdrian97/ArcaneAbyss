@@ -34,6 +34,7 @@ var _elapsed := 0.0
 var _burst_in := 6.0
 var _warned := 0
 var _gravity_changed := false
+var _seals: Array[Node3D] = []
 
 func build(params: Dictionary) -> void:
 	_stratum = Database.get_def(&"stratum", StringName(params.get(&"stratum_id", &""))) as StratumDefinition
@@ -48,6 +49,8 @@ func build(params: Dictionary) -> void:
 		level = clampi(GameSession.character.level, 3, 10) + (depth - 1) * 2
 	if layout.is_empty():
 		return
+	if not EventBus.boss_ended.is_connected(_open_arena):
+		EventBus.boss_ended.connect(_open_arena)
 	_uid = "exp%d" % seed_value
 	_place_rooms()
 	_setup_atmosphere()
@@ -303,6 +306,8 @@ func _quest_interact(id: StringName) -> void:
 
 func _victory() -> void:
 	var room := rooms[layout.boss]
+	if not _stratum:
+		GameSession.world.opened[&"custodio"] = true
 	for m in room.markers(&"portal"):
 		var portal := Portal.new()
 		portal.kind = "salida"
@@ -446,11 +451,48 @@ func _process(delta: float) -> void:
 			if id >= 0 and id != current_room:
 				_enter_room(id)
 		_check_time()
+		_check_arena()
 	if mods.flags.has(&"suelo_inestable") and is_instance_valid(GameSession.player):
 		_burst_in -= delta
 		if _burst_in <= 0.0:
 			_burst_in = randf_range(5.0, 9.0)
 			TrapZone.burst(GameSession.player, &"fisico", 2.0, 1.1)
+
+## La arena se cierra cuando la pelea empieza con el jugador adentro.
+func _check_arena() -> void:
+	var enc := encounters.get(layout.boss) as DungeonEncounter
+	var who := GameSession.player as Node3D
+	if enc == null or not _seals.is_empty() or enc.alive.is_empty() or not is_instance_valid(who) \
+			or room_at(who.global_position) != layout.boss:
+		return
+	var boss := enc.alive[0] as Boss
+	if boss == null or not boss.fighting:
+		return
+	var doors: Array[Transform3D] = []
+	for l: Dictionary in layout.links:
+		if l.a == layout.boss or l.b == layout.boss:
+			var at := socket_transform(layout.boss, l.sa if l.a == layout.boss else l.sb)
+			if at.origin.distance_to(who.global_position) < 2.0:
+				return # todavía en el umbral: cerrar lo dejaría trabado en la reja
+			doors.append(at)
+	for at in doors:
+		var body := StaticBody3D.new()
+		body.transform = at
+		var shape := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(RoomTemplate.CELL, 6.0, 0.5)
+		shape.shape = box
+		shape.position.y = 3.0
+		body.add_child(shape)
+		body.add_child(KitLib.visual(&"reja"))
+		add_child(body)
+		_seals.append(body)
+
+func _open_arena(_boss: Node = null, _victory_: bool = false) -> void:
+	for s in _seals:
+		if is_instance_valid(s):
+			s.queue_free()
+	_seals.clear()
 
 func _check_time() -> void:
 	if mods.time_limit <= 0.0:

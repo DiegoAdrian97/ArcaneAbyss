@@ -3,6 +3,34 @@ extends PoiBase
 ## Rescoldo (irregular plaza around the well, everything facing it) and the player's house with its parcel.
 
 const C := Vector2(-20, 150)
+const YSRA := Vector2(-40, 167)
+const YSRA_SCALE := 0.9
+
+
+## World (x, z) of a point given in Ysra's house local metres (door at -Z, like the art model).
+static func ysra_point(lx: float, lz: float) -> Vector2:
+	var v := Vector3(lx, 0, lz).rotated(Vector3.UP, RegionKit.face(YSRA.x, YSRA.y, C.x, C.y)) * YSRA_SCALE
+	return YSRA + Vector2(v.x, v.z)
+
+
+## Hollow stand-in for casa_ysra.glb: same footprint and door, so the game can start inside.
+func _ysra_house() -> Node3D:
+	var n := Node3D.new()
+	var walls := [[Vector3(7.0, 3.05, 0.3), Vector3(0, 0, 3.0)], [Vector3(0.3, 3.05, 6.0), Vector3(-3.5, 0, 0)],
+		[Vector3(0.3, 3.05, 6.0), Vector3(3.5, 0, 0)], [Vector3(3.8, 3.05, 0.3), Vector3(-1.6, 0, -3.0)],
+		[Vector3(1.6, 3.05, 0.3), Vector3(2.7, 0, -3.0)]]
+	for w: Array in walls:
+		n.add_child(kit.box(w[0], "revoque", w[1]), true)
+		n.add_child(kit.solid(w[0], w[1]), true)
+	n.add_child(kit.box(Vector3(1.6, 0.55, 0.3), "madera_viga", Vector3(1.1, 2.5, -3.0)), true)
+	n.add_child(kit.box(Vector3(6.7, 0.08, 5.7), "madera_tabla", Vector3(0, -0.02, 0)), true)
+	n.add_child(kit.gable(8.0, 7.2, 2.5, "paja", Vector3(0, 3.1, 0)), true)
+	n.add_child(kit.box(Vector3(1.1, 0.45, 2.1), "tela", Vector3(2.7, 0, 1.55)), true)
+	n.add_child(kit.solid(Vector3(1.1, 0.45, 2.1), Vector3(2.7, 0, 1.55)), true)
+	n.add_child(kit.box(Vector3(0.9, 0.8, 1.5), "madera_tabla", Vector3(-1.5, 0, -0.55)), true)
+	n.add_child(kit.solid(Vector3(0.9, 0.8, 1.5), Vector3(-1.5, 0, -0.55)), true)
+	n.add_child(kit.box(Vector3(1.8, 1.2, 0.5), "piedra_rustica", Vector3(-1.7, 0, 2.65)), true)
+	return n
 
 
 func rescoldo() -> Node3D:
@@ -15,7 +43,12 @@ func rescoldo() -> Node3D:
 	clear(-11.5, 156.5, 2.0)
 
 	# Buildings: [models, x, z, size, scale]
-	building(p, ["casa_ysra", "casa_a", "casa_b"], -40, 167, C.x, C.y, Vector3(8, 3.2, 6), 0.9)
+	kit.piece(p, ["casa_ysra"], YSRA.x, YSRA.y, RegionKit.face(YSRA.x, YSRA.y, C.x, C.y), _ysra_house, YSRA_SCALE)
+	clear(YSRA.x, YSRA.y, 5.5)
+	var lamp := ysra_point(0.0, 0.0)
+	kit.light(p, Color(1.0, 0.62, 0.3), 1.4, 7.0, lamp.x, lamp.y, 2.2)
+	# The tipped-over chest of the "jump" step, across the way to the yard.
+	kit.add(p, kit.block(Vector3(1.3, 0.55, 0.55), "madera_tabla"), -34.6, 164.2, 0.7, 0.0, "BaulVolcado")
 	building(p, ["herreria", "casa_b"], 2.5, 137, -18, 141, Vector3(9, 3.0, 7), 0.95)
 	building(p, ["taberna", "casa_b"], 4, 164, -15, 154, Vector3(11, 3.8, 8), 1.22)
 	building(p, ["capilla", "casa_b"], -47, 151, C.x, C.y, Vector3(8, 4.5, 10), 1.12)
@@ -81,8 +114,11 @@ func rescoldo() -> Node3D:
 	var zone: TriggerZone = p.get_node("Zona_rescoldo_plaza")
 	zone.ambience = [&"aldea", &"bosque_dia"] as Array[StringName]
 
-	spot("casa_ysra_cocina", -36, 162)
-	spot("casa_ysra_cama", -38.5, 161)
+	var hearth := ysra_point(-1.6, 1.2)
+	var bedside := ysra_point(0.6, 1.0)
+	spot("casa_ysra_cocina", hearth.x, hearth.y)
+	spot("casa_ysra_cama", bedside.x, bedside.y)
+	spot("casa_ysra_patio", -35.2, 160.0)
 	spot("rescoldo_plaza", -24, 154)
 	spot("rescoldo_pozo", -26, 146)
 	spot("rescoldo_herreria", -5.5, 135.5, -5.5, 130)
@@ -94,7 +130,7 @@ func rescoldo() -> Node3D:
 	spot("capilla_banco", -40, 149)
 	spot("taberna_barra", -5, 162)
 	spot("taberna_mesa", -6, 167)
-	npc(p, "ysra", -36, 162)
+	npc(p, "ysra", hearth.x, hearth.y)
 	npc(p, "bram", -5.5, 135.5)
 	npc(p, "lio", -5, 162)
 	npc(p, "tobias", -9, 142.5)

@@ -73,6 +73,13 @@ func _ready() -> void:
 	EventBus.hour_changed.connect(func(h: float) -> void: apply_routine(h))
 	for s: Signal in [EventBus.quest_started, EventBus.quest_updated, EventBus.quest_completed]:
 		s.connect(func(_id: StringName) -> void: update_marker())
+	if npc_id == &"ysra":
+		EventBus.quest_started.connect(func(id: StringName) -> void:
+			if id == &"m1_despertar":
+				apply_routine(GameSession.world.hour, true))
+		EventBus.quest_updated.connect(func(id: StringName) -> void:
+			if id == &"m1_despertar":
+				apply_routine(GameSession.world.hour))
 	apply_routine(GameSession.world.hour, true)
 	update_marker()
 
@@ -117,7 +124,7 @@ func spot(point: StringName) -> Node3D:
 func apply_routine(hour: float, teleport: bool = false) -> void:
 	var e := routine_entry(def.routine, hour)
 	routine_anim = StringName(e.get("anim", "idle"))
-	var at := spot(StringName(e.get("point", "")))
+	var at := spot(_story_point(StringName(e.get("point", ""))))
 	goal = at.global_position if at else _home.origin
 	if teleport:
 		global_position = goal
@@ -127,6 +134,13 @@ func apply_routine(hour: float, teleport: bool = false) -> void:
 		if walking:
 			_nav.target_position = goal
 	update_marker()
+
+## Durante el despertar Ysra no sigue su rutina: cuida tu cama y después sale al patio.
+func _story_point(point: StringName) -> StringName:
+	var step := QuestService.current_step(&"m1_despertar") if npc_id == &"ysra" else null
+	if step == null:
+		return point
+	return &"casa_ysra_cama" if step.id in [&"mirar", &"mover", &"saltar", &"hablar"] else &"casa_ysra_patio"
 
 ## normal | miedo (combate cerca) | reverencia (jugador temible)
 func mood() -> StringName:

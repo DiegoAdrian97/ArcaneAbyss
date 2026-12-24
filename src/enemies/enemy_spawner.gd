@@ -20,6 +20,7 @@ const SUFFIX := {&"marjal": "pantano", &"cordillera": "hielo", &"abismo": "vacio
 @export var radius: float = 6.0
 
 var alive: Array[Enemy] = []
+var _quest_step := ""
 
 func _ready() -> void:
 	if spawner_id == &"":
@@ -27,6 +28,26 @@ func _ready() -> void:
 	EventBus.shrine_activated.connect(_on_rest)
 	EventBus.player_respawned.connect(func() -> void: _on_rest(&""))
 	spawn_group.call_deferred()
+	for s: Signal in [EventBus.quest_started, EventBus.quest_updated]:
+		s.connect(func(_id: StringName) -> void: _ensure_quest_targets())
+	_ensure_quest_targets.call_deferred()
+
+## Un paso "matar" nunca queda sin blancos: si no alcanzan los vivos, el grupo vuelve.
+func _ensure_quest_targets() -> void:
+	for q: StringName in QuestService.active_quests():
+		var step := QuestService.current_step(q)
+		if step == null or step.type != &"kill" or not step.target in enemy_ids:
+			continue
+		var key := "%s/%s" % [q, step.id]
+		if key == _quest_step:
+			return
+		_quest_step = key
+		alive = alive.filter(func(e: Variant) -> bool: return is_instance_valid(e) and not (e as Enemy).is_dead())
+		if alive.size() < step.count - QuestService.progress(q):
+			for i in count:
+				GameSession.world.killed_unique.erase(enemy_uid(i))
+			spawn_group.call_deferred()
+		return
 
 func enemy_uid(i: int) -> StringName:
 	return StringName("%s/%d" % [spawner_id, i])

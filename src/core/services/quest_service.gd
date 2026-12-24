@@ -136,7 +136,14 @@ func _enter_step(id: StringName) -> void:
 	var s := current_step(id)
 	if s == null:
 		return
-	if s.type == &"collect":
+	if s.hint != "":
+		EventBus.tutorial_hint.emit.call_deferred(s.id)
+	# Lo que se hizo antes de que el paso lo pidiera (cofre, sala, jefe) cuenta igual.
+	var done_before: bool = (s.type in [&"interact", &"boss"] and GameSession.world.opened.has(s.target)) \
+		or (s.id == &"abrir_cofre" and GameSession.world.opened.has(&"valle/cofre_ysra"))
+	if done_before:
+		_advance(id)
+	elif s.type == &"collect":
 		var have := maxi(GameSession.resource(s.target), InventoryService.count_of(s.target))
 		if have > 0:
 			_c.quests[id][&"progress"] = mini(have, s.count)
@@ -194,8 +201,13 @@ func _give_item(id: StringName) -> void:
 		it = LootService.make_item(leg.item_base, _c.level, &"mitico" if leg.mythic else &"legendario", null, id)
 	else:
 		it = LootService.make_item(id, _c.level)
-	if it and not InventoryService.loot(it):
+	if it == null:
+		return
+	var uid := it.uid
+	if not InventoryService.loot(it):
 		_c.stash.append(it)
+	elif not _c.equipment.has(&"arma_principal") and InventoryService.target_slot(it) == &"arma_principal":
+		InventoryService.equip(uid) # la primera arma va directo a la mano
 
 func add_reputation(faction: StringName, delta: int) -> void:
 	_c.reputation[faction] = int(_c.reputation.get(faction, 0)) + delta

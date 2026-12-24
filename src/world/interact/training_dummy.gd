@@ -4,6 +4,8 @@ extends Interactable
 
 var last_damage := 0.0
 var _label: Label3D
+var _combatant: Combatant
+var _swing := 1.0
 
 func _setup() -> void:
 	prompt = "Mirar el muñeco"
@@ -11,6 +13,7 @@ func _setup() -> void:
 	enabled = false
 	# Bando enemigo para que los hechizos lo alcancen.
 	var c := add_hittable(Vector3(0.5, 1.7, 0.5), Combatant.Faction.ENEMY, 1000000.0)
+	_combatant = c
 	c.body().add_child(Props.model("muneco", Vector3(0.45, 1.6, 0.35), Color(0.6, 0.48, 0.25)))
 	_label = Props.label("", Color.WHITE, Vector3(0, 2.1, 0))
 	add_child(_label)
@@ -22,3 +25,26 @@ func _setup() -> void:
 		vfx(Color(0.8, 0.7, 0.4), 6, 1.2)
 		if not h.tags.has(&"dot"):
 			QuestService.notify(&"tutorial_action", &"golpear_muneco"))
+
+## Paso "bloquear" del tutorial: el muñeco del patio devuelve golpes para poder cubrirse.
+func _physics_process(delta: float) -> void:
+	if not String(uid).ends_with("muneco_practica"):
+		return
+	var step := QuestService.current_step(&"m1_despertar")
+	var p := GameSession.player as Player
+	if step == null or step.id != &"bloquear" or not is_instance_valid(p) \
+			or p.global_position.distance_to(global_position) > 3.2:
+		_swing = 1.0
+		return
+	_swing -= delta
+	if _swing > 0.0:
+		return
+	_swing = 2.0
+	sound(&"espada_swing_1")
+	vfx(Color(1.0, 0.3, 0.2), 10, 1.5)
+	if p.combatant.health > 12.0:
+		var hit := HitInfo.make(_combatant, 4.0, &"fisico", [&"melee"])
+		hit.can_crit = false
+		hit.position = global_position + Vector3.UP
+		hit.direction = (p.global_position - global_position).slide(Vector3.UP).normalized()
+		p.combatant.receive(hit)

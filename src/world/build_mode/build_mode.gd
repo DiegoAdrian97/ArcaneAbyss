@@ -19,10 +19,15 @@ var index := 0
 var rot := 0
 var _ghost: Node3D
 var _ghost_material: StandardMaterial3D
-var _hint: Label
+var _hud: CanvasLayer
 var _pos := Vector3.ZERO
 var _error: StringName
+var _shown_error: StringName
 var _tick := 0
+
+## Why the piece cannot go where it is aimed ("" = it can).
+func error_text() -> String:
+	return ERRORS.get(_error, "")
 
 func pieces() -> Array:
 	return Database.all(&"piece").filter(func(p: BuildPieceDefinition) -> bool: return p.category == CATEGORIES[category])
@@ -83,15 +88,16 @@ func set_active(on: bool) -> void:
 	if input:
 		input.set_physics_process(not on)
 	_clear_ghost()
-	if _hint:
-		_hint.get_parent().queue_free()
-		_hint = null
+	if _hud:
+		_hud.queue_free()
+		_hud = null
 	if on:
-		var layer := CanvasLayer.new()
-		_hint = Label.new()
-		_hint.position = Vector2(32, 32)
-		layer.add_child(_hint)
-		add_child(layer)
+		# Not through UiManager: an "open" screen would swallow the build controls.
+		_hud = CanvasLayer.new()
+		var overlay := (load("res://scenes/ui/construccion.tscn") as PackedScene).instantiate() as Control
+		overlay.call(&"setup", {"mode": self})
+		_hud.add_child(overlay)
+		add_child(_hud)
 	changed.emit()
 
 func _report(err: StringName, ok_sound: StringName) -> void:
@@ -139,8 +145,9 @@ func _physics_process(delta: float) -> void:
 	_ghost.global_position = house.to_global(_pos)
 	_ghost.rotation.y = rot * PI * 0.5
 	_ghost_material.albedo_color = Color(0.2, 1.0, 0.3, 0.4) if _error == &"" else Color(1.0, 0.2, 0.2, 0.4)
-	_hint.text = "%s · %s\n%s\nClic: colocar · Clic der.: quitar · Q/E: pieza · 1: girar · 2: categoría · 3: deshacer" % [
-		def.display_name, cost_text(def), ERRORS.get(_error, "")]
+	if _error != _shown_error:
+		_shown_error = _error
+		changed.emit()
 
 static func cost_text(def: BuildPieceDefinition) -> String:
 	var parts := PackedStringArray()

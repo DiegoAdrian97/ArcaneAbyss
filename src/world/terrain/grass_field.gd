@@ -4,7 +4,7 @@ extends Node3D
 ## The grass shader shrinks clumps at g_pasto_dist, so cells are loaded a bit beyond it and never pop.
 
 const CELL := 8.0
-const PER_M2 := 3.2
+const PER_M2 := 4.2
 const MESH := "res://assets/models/nat/pasto_a.glb"
 
 @export var terrain_path: NodePath = ^"../Terrain"
