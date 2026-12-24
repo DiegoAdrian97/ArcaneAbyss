@@ -99,3 +99,73 @@ static func spec(key: StringName) -> SpellSpec:
 	if p.size() != 3:
 		return null
 	return SpellFactory.build(StringName(p[0]), StringName(p[1]), StringName(p[2]), GameSession.player_combatant())
+
+## Name, kind and real totals of an item, plain text (tooltips).
+static func item_tip(it: ItemInstance) -> String:
+	var lines := PackedStringArray([it.display_name(), "%s, nivel %d" % [UiKit.RARITY_NAMES[it.rarity], it.level]])
+	var totals := it.stat_totals()
+	for s: StringName in totals:
+		lines.append("%s %s" % [UiKit.stat_name(s), UiKit.stat_value(s, totals[s], true)])
+	if it.broken():
+		lines.append("Roto")
+	return "\n".join(lines)
+
+## Item header and stats into `col`; with `compare`, what would change on equipping it.
+static func item_card(col: Container, it: ItemInstance, compare := true) -> void:
+	var d := it.definition()
+	var color: Color = UiKit.RARITY.get(it.rarity, UiKit.BONE)
+	var title := it.display_name() + (" +%d" % it.upgrade if it.upgrade > 0 else "") + (" ×%d" % it.count if it.count > 1 else "")
+	col.add_child(UiKit.wrap_label(title, UiKit.H3, color, 0.0, UiKit.display()))
+	var kind: String = UiKit.SLOT_NAMES.get(d.slot, String(d.category).capitalize()) if d else ""
+	col.add_child(UiKit.wrap_label("%s, %s, nivel %d" % [UiKit.RARITY_NAMES[it.rarity], kind.to_lower(), it.level], UiKit.SMALL, UiKit.ASH))
+	col.add_child(UiKit.rule())
+	var totals := it.stat_totals()
+	for s: StringName in totals:
+		col.add_child(line(UiKit.stat_name(s), UiKit.stat_value(s, totals[s], true)))
+	if d and d.description != "":
+		col.add_child(UiKit.wrap_label(d.description, UiKit.SMALL, UiKit.ASH, 0.0, UiKit.italic()))
+	if d and d.max_durability > 0:
+		col.add_child(line("Durabilidad", "%d / %d" % [it.durability, d.max_durability], UiKit.BAD if it.broken() else UiKit.BONE))
+	if compare and d and d.slot != &"" and not GameSession.character.equipment.values().has(it):
+		col.add_child(UiKit.title("Si lo equipás", UiKit.BODY))
+		var diff := InventoryService.compare(it)
+		var any := false
+		for s: StringName in diff:
+			if absf(diff[s]) > 0.001:
+				any = true
+				col.add_child(line(UiKit.stat_name(s), UiKit.stat_value(s, diff[s], true), UiKit.GOOD if diff[s] > 0 else UiKit.BAD))
+		if not any:
+			col.add_child(UiKit.label("Sin cambios.", UiKit.SMALL, UiKit.ASH))
+
+## Fixed-column slot grid. `focus` is called with the item (or null) on focus and hover, `activate` on Enter.
+static func item_grid(items: Array, prefix: String, columns: int, slots: int, focus: Callable, activate: Callable) -> GridContainer:
+	var grid := GridContainer.new()
+	grid.columns = columns
+	grid.add_theme_constant_override(&"h_separation", 8)
+	grid.add_theme_constant_override(&"v_separation", 8)
+	for i in maxi(slots, items.size()):
+		var s := UiSlot.new(88.0)
+		s.name = "%s_%d" % [prefix, i]
+		var it: ItemInstance = items[i] if i < items.size() else null
+		s.item = it
+		s.focus_entered.connect(focus.bind(it))
+		if it:
+			s.tooltip_text = item_tip(it)
+			s.mouse_entered.connect(focus.bind(it))
+			s.activated.connect(activate.bind(it))
+		grid.add_child(s)
+	return grid
+
+## Button that reports why it is disabled in its tooltip.
+static func action(id: String, text: String, cb: Callable, why_not := "") -> Button:
+	var b := UiKit.button(text, cb)
+	b.name = id
+	b.disabled = why_not != ""
+	b.tooltip_text = why_not
+	return b
+
+static func flow(sep := 10) -> HFlowContainer:
+	var f := HFlowContainer.new()
+	f.add_theme_constant_override(&"h_separation", sep)
+	f.add_theme_constant_override(&"v_separation", sep)
+	return f
