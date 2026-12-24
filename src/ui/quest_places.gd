@@ -59,6 +59,8 @@ static func of_step(step: QuestStep) -> Dictionary:
 				var i := n as Interactable
 				return i.enabled and not i.is_done() and step.target in [i.quest_id, i.uid, StringName(String(i.uid).get_slice("/", 1))],
 				label)
+			if label == "" and not place.is_empty():
+				place.name = (place.node as Interactable).prompt
 		&"reach":
 			place = find(step.target)
 		&"collect":
@@ -74,15 +76,25 @@ static func of_step(step: QuestStep) -> Dictionary:
 			var foe := func(n: Node) -> bool:
 				var e := n as Enemy
 				return e != null and not e.is_dead() and (e.def.id == step.target or e.def.tags.has(step.target) or (step.target == &"elite" and e.elite))
+			var fits := func(id: StringName) -> bool:
+				var d := Database.get_def(&"enemy", id) as EnemyDefinition
+				return id == step.target or (d != null and d.tags.has(step.target))
 			var nest := func(n: Node) -> bool: # los grupos lejanos no están cargados: sirve donde aparecen
 				var sp := n as EnemySpawner
-				return sp.wanted() and (step.target == &"elite" or sp.enemy_ids.any(func(id: StringName) -> bool:
-					var d := Database.get_def(&"enemy", id) as EnemyDefinition
-					return id == step.target or (d != null and d.tags.has(step.target))))
+				return sp.wanted() and (step.target == &"elite" or sp.enemy_ids.any(fits))
+			var alive_nest := func(n: Node) -> bool: # y mejor uno donde todavía quede alguno
+				var sp := n as EnemySpawner
+				if not sp.wanted():
+					return false
+				if step.target == &"elite":
+					return sp.elite_chance >= 1.0 and not sp.is_dead_slot(0)
+				return range(sp.count).any(func(i: int) -> bool:
+					return not sp.is_dead_slot(i) and fits.call(sp.enemy_ids[i] if i < sp.enemy_ids.size() else sp.enemy_ids[0]))
 			if area.is_empty():
 				place = _nearest(&"enemies", foe, label)
-				if place.is_empty():
-					place = _nearest(&"spawners", nest, label)
+				for rule: Callable in [alive_nest, nest]:
+					if place.is_empty():
+						place = _nearest(&"spawners", rule, label)
 			else: # los de ese lugar, no uno igual en la otra punta del mapa
 				for t: Array in [[&"enemies", foe, AREA], [&"spawners", nest, AREA], [&"enemies", foe, AREA * 2.5], [&"spawners", nest, AREA * 2.5]]:
 					if place.is_empty():

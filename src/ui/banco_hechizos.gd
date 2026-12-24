@@ -4,12 +4,12 @@ extends UiScreen
 const U := preload("res://src/ui/ui2.gd")
 const KINDS: Array = [[&"elemento", "Elemento"], [&"forma", "Forma"], [&"modificador", "Modificador"]]
 const HINTS := {&"fuego": "Duerme en la primera fractura del bosque.", &"proyectil": "Duerme en la primera fractura del bosque.",
-	&"hielo": "En la cima de la Atalaya Rota, bajo guardia.", &"electricidad": "Sube a la Atalaya cuando truene.",
-	&"oscuridad": "La guarda la Madre de los Ecos, en el Marjal.", &"arcano": "La Ermita Hundida pide cuervo, ojo y agua.",
+	&"hielo": "En la cima de la Atalaya Rota, bajo guardia.", &"electricidad": "Nara vio caer rayos en un claro sin nubes. También baja a la Atalaya cuando truena.",
+	&"oscuridad": "Dina cuenta tumbas en el camposanto. Preguntale.", &"arcano": "Ysra sabe quién escribió en la Ermita Hundida.",
 	&"gravedad": "Las luces del bosque llevan a una cueva.", &"rayo": "La exploradora Nara encontró una. Tobías también vende.",
-	&"area": "En la sala más dura de la Cripta.", &"escudo": "La Ermita Hundida pide cuervo, ojo y agua.",
+	&"area": "En la sala más dura de la Cripta.", &"escudo": "Ysra pide coser lo que dejó abierto la cripta. También la da la Ermita: cuervo, ojo y agua.",
 	&"explosion": "La lleva el Custodio de Ceniza.", &"encadenamiento": "En la bifurcación de la Cripta.",
-	&"persistencia": "Un santuario mudo, al este del valle.", &"absorcion": "Se graba en la mesa de encantamiento: cinco fragmentos."}
+	&"persistencia": "Un santuario mudo, al este del valle.", &"absorcion": "La guarda Colmillo en su guarida. También se graba en la mesa de encantamiento: cinco fragmentos."}
 const SLOTS: Array = [[&"q", "Q", &""], [&"e", "E", &"ranura_e"], [&"rapido_1", "1", &"ranuras_rapidas"], [&"rapido_2", "2", &"ranuras_rapidas"],
 	[&"rapido_3", "3", &"ranuras_rapidas"], [&"rapido_4", "4", &"ranuras_rapidas"]]
 

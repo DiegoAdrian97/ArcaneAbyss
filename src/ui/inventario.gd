@@ -46,7 +46,11 @@ func _refresh() -> void:
 		_pending = true
 		(func() -> void:
 			_pending = false
-			rebuild()).call_deferred()
+			var ask := get_node_or_null(^"Confirmar") # el mundo sigue: no borrar la pregunta que estás por responder
+			if ask and not ask.is_queued_for_deletion():
+				ask.tree_exited.connect(_refresh, CONNECT_ONE_SHOT)
+			elif is_inside_tree():
+				rebuild()).call_deferred()
 
 func _fill() -> void:
 	var c := GameSession.character

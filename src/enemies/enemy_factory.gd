@@ -136,6 +136,7 @@ static func preview(id: StringName) -> Array[Node3D]:
 		for m in EnemyFx.meshes(n):
 			if code == EnemyFx.OVERLAY:
 				m.material_overlay = EnemyFx.material(code)
+				m.material_overlay.next_pass = VfxLib.mat("cuerpo")
 			else:
 				m.material_override = EnemyFx.material(code)
 		out.append(n)

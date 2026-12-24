@@ -13,6 +13,7 @@ func _run() -> void:
 	teleport(Vector3(SPOT.x, World.ground_y(SPOT) + 0.1, SPOT.z))
 	await frames(30)
 	await _walls()
+	await _shots()
 	await _holds()
 	await _running_world()
 	print("paredes: %d fallas" % fails.size())
@@ -76,6 +77,20 @@ func _walls() -> void:
 			check(hurt == 0, "%s: %s no pega a través" % [element, id], str(hurt))
 			print("    ancho %.1f, se arrimó a %.2f, terminó a %.1f m del jugador" % [a.wall_length if is_instance_valid(a) else 0.0, closest, e.global_position.distance_to(player.global_position)])
 			await _drop(e)
+
+## Hielo, gravedad y arcano también paran lo que tiran los enemigos; el fuego no.
+func _shots() -> void:
+	for element: StringName in [&"hielo", &"gravedad", &"fuego"]:
+		var e := _foe(&"hechicero", 9.0)
+		e.set_physics_process(false)
+		var a := SpellArea.cast(player.combatant, SpellFactory.build(element, &"area", &"persistencia", player.combatant), player.global_position + Vector3(0, 0, -4), Vector3(0, 0, -1))
+		a.left = 5.0
+		var life := player.combatant.health
+		var from := e.global_position + Vector3.UP * 1.3
+		EnemyProjectile.fire(e, e.combatant, from, player.combatant.aim_point() - from, 14.0, 20.0, &"arcano", {})
+		await frames(70)
+		check((player.combatant.health < life - 1.0) == (element == &"fuego"), "%s: el tiro %s" % [element, "pasa" if element == &"fuego" else "se frena"])
+		await _drop(e)
 
 func _moved(e: Enemy, n: int) -> float:
 	var from := e.global_position

@@ -473,7 +473,7 @@ func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 		return
 	var text := "Bloqueado" if r.blocked and r.final < 1.0 else ("Esquivado" if r.dodged else str(roundi(r.final)))
 	var color: Color = UiKit.ELEMENT.get(hit.element, UiKit.BONE)
-	var ghost := target.owner_actor as Espectro
+	var ghost := target.get(&"owner_actor") as Espectro # muñecos y urnas no tienen dueño
 	if ghost and ghost.ethereal:
 		text += " etéreo"
 		color = Color(0.35, 0.8, 1.0)
@@ -535,6 +535,8 @@ func _process(delta: float) -> void:
 		_numbers.clear()
 		_from.clear()
 		_hurt = 0.0
+		if is_instance_valid(_combatant) and _combatant.is_alive(): # gastar en un comercio no es perder
+			_lost.clear()
 		return
 	if _prompt.visible and (not is_instance_valid(_focus_target) or _focus_target.get("enabled") == false):
 		_on_focus(null)

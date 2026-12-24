@@ -24,9 +24,13 @@ func _ready() -> void:
 					print("NO MARCA EL OBJETO ", q.id, " ", s.id)
 			if p.is_empty() and s.type != &"cast" and s.target != &"madera": # madera: cualquier árbol
 				bad += 1
+			elif not p.is_empty() and p.name == "":
+				bad += 1
+				print("SIN NOMBRE ", q.id, " ", s.id)
 			var area := QuestPlaces.find(s.marker)
 			print("%-22s %-14s -> %s" % [q.id, s.id, "%s %s%s" % [p.name, p.pos.round(), "" if area.is_empty() else "  a %d m del centro del lugar" % roundi((p.pos as Vector2).distance_to(area.pos))] if not p.is_empty() else "SIN LUGAR"])
 		print("%-22s entrega        -> %s" % [q.id, QuestPlaces.turn_in(q.id).get("name", "-")])
+	bad += _heads()
 	GameSession.character.quests[&"m1_despertar"] = {&"state": &"completada", &"step": 11, &"progress": 0}
 	print("ofrecen: ", QuestPlaces.offers().map(func(o: Dictionary) -> String: return "%s:%s" % [o.place.name, o.quest]))
 	for i in 240:
@@ -41,3 +45,18 @@ func _ready() -> void:
 				print("INALCANZABLE ", r.kind, " ", r.global_position.round())
 	print("lugares: %d fallas" % bad)
 	get_tree().quit(1 if bad else 0)
+
+## Las tres cabezas con precio, una por una: muerta una, la marca pasa a otra que siga viva.
+func _heads() -> int:
+	GameSession.character.quests = {&"v7_cabezas": {&"state": &"activa", &"step": 0, &"progress": 0}} as Dictionary[StringName, Dictionary]
+	var step := QuestService.current_step(&"v7_cabezas")
+	var seen := {}
+	for i in 3:
+		var sp := QuestPlaces.of_step(step).get("node") as EnemySpawner
+		if sp == null or sp.elite_chance < 1.0 or seen.has(sp):
+			print("CABEZA MAL MARCADA ", i, " ", sp.spawner_id if sp else &"-")
+			return 1
+		seen[sp] = true
+		GameSession.world.killed_unique[sp.enemy_uid(0)] = GameSession.world.day
+	GameSession.world.killed_unique.clear()
+	return 0

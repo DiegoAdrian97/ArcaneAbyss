@@ -18,7 +18,6 @@ text = "Tocá la alarma y defendé la puerta norte"
 type = &"interact"
 target = &"asedio_rescoldo"
 hint = "Son cuatro oleadas. Una pared de hechizo en la puerta las frena."
-marker = &"asedio_rescoldo"
 
 [sub_resource type="Resource" id="Resource_v11_2"]
 script = ExtResource("2_paso")

@@ -185,13 +185,17 @@ func _finish(id: StringName) -> void:
 func _complete(id: StringName) -> void:
 	var q := Database.get_def(&"quest", id) as QuestDefinition
 	_c.quests[id][&"state"] = &"completada"
-	var pay := q.rewards
-	if q.repeatable: # un contrato repetido no deja de servir porque hayas crecido
-		pay = pay.duplicate()
-		pay["xp"] = maxi(int(pay.get("xp", 0)), roundi(Formulas.xp_to_next(_c.level) * CONTRACT_XP))
-	_give(pay)
+	_give(pay(q))
 	EventBus.quest_completed.emit(id)
 	check_auto_start()
+
+## Lo que paga hoy. Un contrato repetido no deja de servir porque hayas crecido.
+func pay(q: QuestDefinition) -> Dictionary:
+	if not q.repeatable:
+		return q.rewards
+	var out := q.rewards.duplicate()
+	out["xp"] = maxi(int(out.get("xp", 0)), roundi(Formulas.xp_to_next(_c.level) * CONTRACT_XP))
+	return out
 
 ## {xp, resources:{}, items:[], runes:[], reputation:{}, flags:{}, recipes:[]}
 func _give(rewards: Dictionary) -> void:

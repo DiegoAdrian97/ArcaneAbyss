@@ -44,15 +44,21 @@ static func of_item(it: ItemInstance) -> Node3D:
 		return kit(slot, CLOTH.get(id.get_slice("_", 0), "tela"))
 	return kit("bolsa")
 
+## Guardada: si no, cada bolsa de oro volvía a leer su modelo del disco.
+static func _scene(path: String) -> PackedScene:
+	if not _made.has(path):
+		_made[path] = load(path)
+	return _made[path]
+
 static func kit(name: String, cloth := "cuero") -> Node3D:
-	var n := (load(DIR % name) as PackedScene).instantiate() as Node3D
+	var n := _scene(DIR % name).instantiate() as Node3D
 	MaterialLibrary.apply(n)
 	_paint(n, func(part: String) -> Material:
 		return MaterialLibrary.get_material(StringName(cloth)) if part == "ropa" else null)
 	return _far(n)
 
 static func _flask(color: Color, size: float) -> Node3D:
-	var n := (load(DIR % "frasco") as PackedScene).instantiate() as Node3D
+	var n := _scene(DIR % "frasco").instantiate() as Node3D
 	MaterialLibrary.apply(n)
 	n.scale = Vector3.ONE * size
 	_paint(n, func(part: String) -> Material:
@@ -85,7 +91,7 @@ static func _paint(root: Node, pick: Callable) -> void:
 
 ## Un arma acostada: lo largo sobre el piso y lo finito para arriba, sea cual sea su eje.
 static func _lying(path: String, face_up := false) -> Node3D:
-	var n := (load(path) as PackedScene).instantiate() as Node3D
+	var n := _scene(path).instantiate() as Node3D
 	var box := AABB()
 	var first := true
 	for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false) + ([n] if n is MeshInstance3D else []):

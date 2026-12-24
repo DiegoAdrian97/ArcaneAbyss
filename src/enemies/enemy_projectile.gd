@@ -44,6 +44,9 @@ func _physics_process(delta: float) -> void:
 		var want := (targets[0].aim_point() - from).normalized() * velocity.length()
 		velocity = velocity.slerp(want, clampf(homing * delta, 0.0, 1.0))
 	var to := from + velocity * delta
+	if SpellArea.between(from - Vector3.UP, to - Vector3.UP, true):
+		_end(from)
+		return
 	for c: Combatant in targets:
 		var closest := Geometry3D.get_closest_point_to_segment(c.aim_point(), from, to)
 		if closest.distance_to(c.aim_point()) <= radius + 0.45:

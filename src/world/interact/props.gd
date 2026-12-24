@@ -36,8 +36,8 @@ static func model(name: String, size: Vector3, color: Color) -> Node3D:
 	for p in paths:
 		if p != "" and ResourceLoader.exists(p):
 			var n := (load(p) as PackedScene).instantiate() as Node3D
-			for far: Node in n.find_children("*_lod[1-9]", "MeshInstance3D", true, false):
-				(far as MeshInstance3D).visible = false # suelto se ve siempre de cerca
+			for far: Node in n.find_children("*_lod?", "MeshInstance3D", true, false):
+				(far as MeshInstance3D).visible = far.name.ends_with("0") # suelto se ve siempre de cerca
 			return n
 	var root := Node3D.new()
 	if not _made(name, root):

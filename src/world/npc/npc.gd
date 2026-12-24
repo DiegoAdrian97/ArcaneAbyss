@@ -49,6 +49,7 @@ var _detour_left := 0.0
 var _seats: Dictionary = {} ## punto -> NpcSeat
 var _seat: NpcSeat ## La silla que le toca a esta hora.
 var _seated := false
+var _late := false ## Cambió la hora en medio de una charla: la rutina nueva espera.
 
 class TalkArea:
 	extends Interactable
@@ -146,6 +147,9 @@ func spot(point: StringName) -> Node3D:
 	return null
 
 func apply_routine(hour: float, teleport: bool = false) -> void:
+	_late = _talk_left > 0.0 and _in_talk()
+	if _late:
+		return
 	var e := routine_entry(def.routine, hour)
 	routine_anim = StringName(e.get("anim", "idle"))
 	var point := _story_point(StringName(e.get("point", "")))
@@ -360,8 +364,13 @@ func _bark(dist: float, feeling: StringName) -> void:
 
 ## El mundo sigue mientras charlan o comercian: no se va hasta que se cierra la pantalla.
 func _talking(dist: float) -> void:
-	if _talk_left > 0.0 and dist < LOOK_RANGE and UiManager.current in [&"dialogo", &"comercio", &"artesania"]:
+	if _talk_left > 0.0 and dist < LOOK_RANGE and _in_talk():
 		_talk_left = maxf(_talk_left, 1.0)
+	elif _late and _talk_left <= 0.0:
+		apply_routine(GameSession.world.hour)
+
+func _in_talk() -> bool:
+	return UiManager.current in [&"dialogo", &"comercio", &"artesania"]
 
 ## Se acomoda en la silla, mirando para donde mira la silla.
 func _sit(delta: float) -> void:
@@ -375,7 +384,7 @@ func _sit(delta: float) -> void:
 func _stand() -> void:
 	_seated = false
 	if is_instance_valid(_seat):
-		global_position = _on_mesh(_seat.to_global(Vector3(0.75, 0.0, 0.0)))
+		global_position = _on_mesh(global_position) # si quedó metido en la mesa, al borde
 
 static func _flat(v: Vector3) -> float:
 	return Vector2(v.x, v.z).length()

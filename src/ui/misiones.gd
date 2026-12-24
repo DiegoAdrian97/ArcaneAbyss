@@ -394,7 +394,7 @@ func _detail(col: VBoxContainer, actions: VBoxContainer, id: StringName) -> void
 				actions.add_child(_wrapped(U.action("op_%s" % o.id, String(o.get("text", o.id)), _choose.bind(id, StringName(o.id), String(o.get("text", o.id))))))
 	_choice_made(col, q)
 	col.add_child(UiKit.title("Recompensa", UiKit.BODY + 2))
-	col.add_child(UiKit.wrap_label(reward_text(q.rewards), UiKit.SMALL + 1, UiKit.BONE))
+	col.add_child(UiKit.wrap_label(reward_text(QuestService.pay(q)), UiKit.SMALL + 1, UiKit.BONE))
 	if state == &"eleccion":
 		actions.add_child(UiKit.wrap_label("Elegí una:", UiKit.BODY, UiKit.BRASS))
 		for o: Dictionary in q.reward_choices:
