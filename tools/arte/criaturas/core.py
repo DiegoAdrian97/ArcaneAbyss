@@ -220,7 +220,7 @@ def bake(c, ob, grids, part):
     ao_g = ao_b.grid(voxel=max(0.018, c.centre[2] / 70), pad=0.25) if ao_b.prims else None
 
     size = c.tex
-    tid, bar = paint.rasterize(uv[tl], size)
+    tid, bar = paint.rasterize((uv * (1, -1) + (0, 1))[tl], size)  # fila 0 del PNG = v 1
     mask = tid >= 0
     ys, xs = np.nonzero(mask)
     t = tid[ys, xs]

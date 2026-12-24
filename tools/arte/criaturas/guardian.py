@@ -22,7 +22,7 @@ def build(cid="guardian", pal=None):
     moss = pal.get("moss", 0.9)
     c.mats = dict(
         stone=dict(c=pal.get("stone", "6b675f"), c2=pal.get("stone2", "514e4b"), kind="stone", rough=0.9, moss=moss,
-                   moss_c=pal.get("moss_c", "4b5433"), crack_glow=(glow, 2.3, 0.035, -0.12), frost=pal.get("frost", 0)),
+                   moss_c=pal.get("moss_c", "4b5433"), crack_glow=(glow, 2.3, 0.028, -0.18), frost=pal.get("frost", 0)),
         dark=dict(c=pal.get("dark", "45423f"), c2="34332f", kind="stone", rough=0.92, moss=moss * 0.5),
         iron=dict(c="3d4046", kind="metal", rough=0.55, metal=0.85),
         bronze=dict(c="7a5c34", kind="metal", rough=0.45, metal=0.9, rust="2f3a2a"),
@@ -62,12 +62,12 @@ def build(cid="guardian", pal=None):
     belt.box((0, -0.29, 1.23), (0.075, 0.035, 0.085), round_=0.015, chisel=5)
     # cabeza: bloque hundido con rendija
     hd = part("head", "head", 700, "stone", 0.008, ((0.004, 18, 3),), 0.008)
-    hd.box((0, -0.24, 2.05), (0.165, 0.17, 0.155), (8, 0, 0), round_=0.06, chisel=8)
-    hd.box((0, -0.39, 2.125), (0.155, 0.045, 0.035), (20, 0, 0), round_=0.012)                         # visera
-    hd.box((0, -0.415, 2.04), (0.105, 0.07, 0.022), sub=True, k=0.004, mat="cavity")
-    hd.box((0, -0.415, 1.99), (0.016, 0.06, 0.07), sub=True, k=0.004, mat="cavity")
+    hd.box((0, -0.330, 2.09), (0.165, 0.17, 0.155), (8, 0, 0), round_=0.06, chisel=8)
+    hd.box((0, -0.480, 2.165), (0.155, 0.045, 0.035), (20, 0, 0), round_=0.012)                         # visera
+    hd.box((0, -0.505, 2.08), (0.105, 0.07, 0.022), sub=True, k=0.004, mat="cavity")
+    hd.box((0, -0.505, 2.03), (0.016, 0.06, 0.07), sub=True, k=0.004, mat="cavity")
     eye = part("eye", "head", 120, "hot", 0.007, (), 0.004)
-    eye.box((0, -0.362, 2.04), (0.095, 0.012, 0.016), round_=0.008)
+    eye.box((0, -0.452, 2.08), (0.10, 0.014, 0.022), round_=0.008)
     # hombreras
     for s, x in (("l", 1), ("r", -1)):
         p = part(f"pauld{s}", f"upperarm.{s}", 900)
