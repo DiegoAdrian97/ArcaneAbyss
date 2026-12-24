@@ -115,6 +115,7 @@ bind/25/bone = -1
 bind/25/pose = Transform3D(1, 5.714051e-09, 8.358697e-08, 8.358396e-08, 5.9604623e-08, -0.99999976, -5.7141243e-09, 0.9999999, -2.9802312e-08, -0.113282055, -0.14559208, -0.024953537)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o54ar"]
+cull_mode = 2
 albedo_texture = ExtResource("2_uc3v2")
 metallic = 1.0
 metallic_texture = ExtResource("3_48ma6")
@@ -126,7 +127,7 @@ normal_texture = ExtResource("4_jqsub")
 ao_enabled = true
 ao_texture = ExtResource("3_48ma6")
 
-[node name="exploradora_nara" type="Node3D" unique_id=334381925]
+[node name="exploradora_nara" type="Node3D" unique_id=706873498]
 
 [node name="modelo" parent="." unique_id=1157131986 instance=ExtResource("1_83v10")]
 
@@ -346,21 +347,21 @@ skin = SubResource("Skin_1krwi")
 skeleton = NodePath("..")
 surface_material_override/0 = SubResource("StandardMaterial3D_o54ar")
 
-[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" index="1" unique_id=1508889359]
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" index="1" unique_id=1267508373]
 bone_name = "handslot.r"
 bone_idx = 17
 
-[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" index="2" unique_id=670826776]
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" index="2" unique_id=206288959]
 bone_name = "handslot.l"
 bone_idx = 12
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1466989797]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=303522268]
 libraries/ = ExtResource("5_qy0gu")
 
-[node name="boca_conjuro" type="Marker3D" parent="." unique_id=484625263]
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=1193990541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5509, -0.1822)
 
-[node name="centro" type="Marker3D" parent="." unique_id=161616480]
+[node name="centro" type="Marker3D" parent="." unique_id=611512230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2396, 0)
 
 [editable path="modelo"]

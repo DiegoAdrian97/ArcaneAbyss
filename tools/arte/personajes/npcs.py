@@ -180,7 +180,7 @@ def mercader_tobias(c):
                    size=(0.062, 0.034, 0.066), name=f"pocket{i}")
     c.band("scarf", mustard, c.neck_z - 0.04, 0.07, 0.02, 0.022, tilt=-0.02, w={"chest": 1.0}, xmax=0.1, budget=250)
     pelo.cap(c, hairc, off=0.008, front=0.08, temple=0.035)
-    pelo.beard(c, hairc, length=0.045, radius=0.016, n=26, off=0.008, budget=500)
+    pelo.beard(c, hairc, length=0.045, radius=0.016, n=22, off=0.008, budget=500)
     hat = st("leather", "3c2c20", stitch=1.0)
     z = c.eyes[2] + 0.075
     dome(c, hat, z - 0.012, off=0.022, extra=0.085)
@@ -241,7 +241,7 @@ def guardia(c):
     skirt(c, gamb, bottom=c.knee_z + 0.08, off=0.03, flare=0.04, folds=0.012, name="gambeson_skirt")
     legs(c, st("cloth", "33322e", mud=0.5), st("leather", "2a1e16", mud=0.6))
     for back in (False, True):
-        panel(c, "tabard", blue, c.sh_z - 0.03, c.knee_z - 0.04, half=0.62, off=0.05, back=back)
+        panel(c, "tabard", blue, c.sh_z - 0.03, c.knee_z - 0.04, half=0.62, off=0.062, back=back, flare=0.06)
     ropa.belt(c, leather, height=0.075, off=0.065, buckle=IRON)
     ropa.bracers(c, leather, trim=IRON, a=0.35)
     steel = st("metal", "5c6068", rivets=0.05)
@@ -250,7 +250,7 @@ def guardia(c):
     ring(c, "kettle", steel, z + 0.008, 0.014, 0.11, drop=0.045)
     pelo.cap(c, hairc, off=0.007, front=0.02, temple=0.0, budget=500)
     h = hand_at(c, "r")
-    x, y = h[0] - 0.03, h[1] - 0.015
+    x, y = h[0] - 0.012, h[1] - 0.012
     grab(c, "r", c.tube("shaft", st("wood", "5a4230"), [(x, y, 0.02), (x, y, 2.18)], 0.019, n=8, w="handslot.r"),
          c.tube("socket", IRON, [(x, y, 2.12), (x, y, 2.22)], 0.028, n=8, w="handslot.r"),
          c.tube("spearhead", st("metal", "8a8e96"), [(x, y, 2.2), (x, y, 2.29), (x, y, 2.46)], [0.02, 0.052, 0.002], n=4,
@@ -319,7 +319,7 @@ def sacerdote_orden(c):
     shoes(c, st("leather", "33231a"))
     pelo.cap(c, hairc, off=0.008, front=0.12, temple=0.02, budget=600)
     pelo.beard(c, hairc, length=0.1, radius=0.018, n=24, off=0.007, budget=500)
-    dome(c, gold, c.eyes[2] + 0.095, off=0.004, extra=0.014, name="zucchetto")
+    c.ellipsoid("zucchetto", gold, (0, c.skull[0][1] + 0.025, c.top - 0.028), (0.062, 0.068, 0.042), "head", vmin=0.1, nu=24, nv=8)
 
 
 def maga_circulo(c):
@@ -384,7 +384,7 @@ def erudito(c):
     skirt(c, robe, bottom=c.knee_z - 0.22, flare=0.08, folds=0.018, name="robe")
     legs(c, st("cloth", "2c2a28"), st("leather", "2a1e16"))
     ropa.belt(c, leather, height=0.05, off=0.04)
-    c.band("capelet", st("cloth", "6a5a44", trim="4a3e30"), c.sh_z + 0.02, 0.12, 0.045, 0.03, tilt=-0.035,
+    c.band("capelet", st("cloth", "6a5a44", trim="4a3e30"), c.sh_z - 0.01, 0.09, 0.045, 0.025, tilt=-0.035,
            w={"chest": 1.0}, xmax=0.2, budget=400)
     ropa.strap(c, leather, [(0.12, -0.25, c.sh_z + 0.05), (-0.02, -0.3, c.chest_z), (-0.17, -0.22, c.waist_z - 0.03)],
                width=0.022, off=0.04, name="satchel_strap")
@@ -419,7 +419,7 @@ def guardia_orden(c):
     skirt(c, st("metal", "4a4e54", rough=0.55), bottom=c.knee_z + 0.05, off=0.03, flare=0.05, folds=0.008, name="mail")
     legs(c, st("cloth", "2a2826", mud=0.5), steel, top=c.knee_z + 0.03)
     for back in (False, True):
-        panel(c, "tabard", white, c.sh_z - 0.02, c.knee_z - 0.08, half=0.6, off=0.052, back=back)
+        panel(c, "tabard", white, c.sh_z - 0.02, c.knee_z - 0.08, half=0.6, off=0.064, back=back, flare=0.07)
     c.box("cross_v", red, c.front(0, c.chest_z - 0.03, 0.066), (0.022, 0.01, 0.12), "chest", budget=None)
     c.box("cross_h", red, c.front(0, c.chest_z + 0.02, 0.07), (0.075, 0.01, 0.022), "chest", budget=None)
     ropa.belt(c, leather, height=0.08, off=0.07, buckle=IRON)

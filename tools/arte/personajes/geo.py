@@ -202,7 +202,7 @@ class Mesh:
             a, b = uvmap[(i, j)]
             F += [(j, i, pos[i]), (j, pos[i], pos[j])]
             d = (a - b)[::-1] * (1, -1)
-            d = d / (np.linalg.norm(d) + 1e-12) * depth * 0.5 * (np.linalg.norm(a - b) / (np.linalg.norm(self.V[i] - self.V[j]) + 1e-9))
+            d = d / (np.linalg.norm(d) + 1e-12) * depth * 0.5 * min(np.linalg.norm(a - b) / (np.linalg.norm(self.V[i] - self.V[j]) + 1e-9), 5.0)  # aristas colapsadas
             UV += [(b, a, a + d), (b, a + d, b + d)]
         self.V = np.vstack([self.V, inner])
         self.W = np.vstack([self.W, self.W[ids]])
