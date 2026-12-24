@@ -11,7 +11,9 @@ import bpy
 import core
 
 MODULES = dict(acechador="acechador", guardian="guardian", esbirro_oseo="esbirro", hechicero="hechicero",
-               espectro="espectro", invocador="invocador", custodio="custodio")
+               espectro="espectro", invocador="invocador", custodio="custodio",
+               madre_ecos="madre", coloso_prismatico="coloso", gran_inquisidor="inquisidor",
+               primer_arcanista="arcanista", dragon="dragon")
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]

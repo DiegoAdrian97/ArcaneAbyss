@@ -258,8 +258,10 @@ def tube(name, path, radii, bone, mat, seg=6, closed=False, smooth_=True):
         for k in range(seg):
             F.append((i * seg + k, i * seg + (k + 1) % seg, j * seg + (k + 1) % seg, j * seg + k))
     if not closed:
-        F.append(tuple(range(seg))[::-1])
-        F.append(tuple((n - 1) * seg + k for k in range(seg)))
+        e = (n - 1) * seg
+        for k in range(1, seg - 1):  # abanico: las tangentes solo admiten tris/quads
+            F.append((0, k + 1, k))
+            F.append((e, e + k, e + k + 1))
     return Sheet(name, V, F, W, mat, smooth_)
 
 

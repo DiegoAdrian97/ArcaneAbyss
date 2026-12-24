@@ -19,28 +19,50 @@ func _build(id: String) -> void:
 	model.name = "modelo"
 	root.set_editable_instance(model, true)
 	var skel := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-	var mesh := model.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
 	var mat := _material(id, meta)
-	for i in mesh.mesh.get_surface_count():
-		var m := mat
-		if i > 0:
-			m = mat.duplicate() as StandardMaterial3D
-			m.cull_mode = BaseMaterial3D.CULL_DISABLED
-			if meta.veil != null:
-				m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
-				m.albedo_color.a = float(meta.veil)
-		mesh.set_surface_override_material(i, m)
+	var attach: Dictionary = meta.get("attach", {})
+	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		for i in mesh.mesh.get_surface_count():
+			var m := mat
+			# la 2.ª ranura (o el único slot "velo" de una parte suelta) es translúcida / a dos caras
+			if mesh.mesh.surface_get_material(i).resource_name.ends_with("_velo"):
+				m = mat.duplicate() as StandardMaterial3D
+				m.cull_mode = BaseMaterial3D.CULL_DISABLED
+				if meta.veil != null:
+					m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+					m.albedo_color.a = float(meta.veil)
+			mesh.set_surface_override_material(i, m)
+	for node_name: String in attach:
+		var src := model.find_child(node_name + "_src", true, false) as MeshInstance3D
+		var at := _attach(root, skel, node_name + "_hueso", attach[node_name][0])
+		var axis := Node3D.new()
+		axis.name = node_name + "_eje"
+		axis.transform = skel.get_bone_global_rest(skel.find_bone(at.bone_name)).affine_inverse() * Transform3D(Basis(), _v(attach[node_name][1]))
+		at.add_child(axis)
+		axis.owner = root
+		var mi := MeshInstance3D.new()
+		mi.name = node_name
+		mi.mesh = src.mesh
+		for i in src.mesh.get_surface_count():
+			mi.set_surface_override_material(i, src.get_surface_override_material(i))
+		axis.add_child(mi)
+		mi.owner = root
+		src.mesh = null
+		src.visible = false
 
 	var ap := AnimationPlayer.new()
 	ap.name = "AnimationPlayer"
 	root.add_child(ap)
 	ap.owner = root
 	var path := str(root.get_path_to(skel)) if root.is_inside_tree() else _path(root, skel)
-	var lib := AnimationLibrary.new()
-	for clip_name: String in meta.clips:
-		lib.add_animation(clip_name, _animation(meta.clips[clip_name], skel, path))
 	var lib_path := DIR + id + "_anims.res"
-	ResourceSaver.save(lib, lib_path, ResourceSaver.FLAG_COMPRESS)
+	if meta.get("anims_of") != null:
+		lib_path = DIR + str(meta.anims_of) + "_anims.res"
+	else:
+		var lib := AnimationLibrary.new()
+		for clip_name: String in meta.clips:
+			lib.add_animation(clip_name, _animation(meta.clips[clip_name], skel, path))
+		ResourceSaver.save(lib, lib_path, ResourceSaver.FLAG_COMPRESS)
 	ap.add_animation_library(&"", load(lib_path))
 
 	var hands: Array = meta.hands
@@ -56,7 +78,7 @@ func _build(id: String) -> void:
 		var at := _attach(root, skel, "nucleo_hueso", meta.core_bone)
 		var light := OmniLight3D.new()
 		light.name = "nucleo"
-		light.light_color = Color(1.0, 0.5, 0.12)
+		light.light_color = Color(1.0, 0.5, 0.12) if meta.get("light") == null else Color(str(meta.light))
 		light.light_energy = 1.4
 		light.omni_range = 2.2
 		var bone := skel.find_bone(at.bone_name)
@@ -138,4 +160,7 @@ func _material(id: String, meta: Dictionary) -> StandardMaterial3D:
 		m.emission = Color.BLACK
 		m.emission_texture = tex.call("emis")
 		m.emission_energy_multiplier = meta.emis
+		if meta.get("tint") != null:
+			m.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+			m.emission = Color(str(meta.tint))
 	return m

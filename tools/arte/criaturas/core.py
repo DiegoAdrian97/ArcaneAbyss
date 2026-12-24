@@ -33,6 +33,11 @@ class Creature:
         self.hands = ("handslot.r", "handslot.l")
         self.veil = None                         # opacidad de las telas etéreas
         self.variant_of = None
+        self.attach = {}                         # nodo rígido suelto: nombre -> (hueso, pivote)
+        self.offset = (0, 0, 0)                  # se resta al exportar (origen en el aire)
+        self.light = None                        # color de la luz del núcleo (hex)
+        self.tint = None                         # emisivo en grises teñido desde el material (hex)
+        self.anims_of = None                     # variantes: comparten la AnimationLibrary del base
 
     def body(self, *a, **kw):
         b = sdf.Body(*a, **kw)
@@ -162,6 +167,7 @@ def build(c):
         me.materials.append(bpy.data.materials.new(f"char_{c.id}_velo"))
         me.polygons.foreach_set("material_index", mslot)
     me.polygons.foreach_set("use_smooth", smooth_f)
+    me.attributes.new("part", "INT", "FACE").data.foreach_set("value", np.array(part, np.int32))
     me.set_sharp_from_angle(angle=math.radians(58))
     bpy.context.view_layer.objects.active = ob
     ob.select_set(True)
@@ -183,7 +189,33 @@ def build(c):
     mod.object = arm
     tris = tri_count(F)
     print(f"{c.id}: {tris} tris, {time.time() - t0:.0f}s", flush=True)
+    split(c, ob)
     return ob, arm, maps, tris
+
+
+def split(c, ob):
+    """Partes con nombre "nodo:algo" quedan como MeshInstance aparte (placas, aro), con el mismo atlas."""
+    names = [b.name for b in c.bodies] + [s.name for s in c.sheets]
+    nodes = sorted({n.split(":")[0] for n in names if ":" in n})
+    c.parts_obj = []
+    for node in nodes:
+        ids = [i for i, n in enumerate(names) if n.startswith(node + ":")]
+        me = ob.data
+        a = np.zeros(len(me.polygons), np.int32)
+        me.attributes["part"].data.foreach_get("value", a)
+        sel = np.isin(a, ids)
+        me.vertices.foreach_set("select", np.zeros(len(me.vertices), bool))
+        me.edges.foreach_set("select", np.zeros(len(me.edges), bool))
+        me.polygons.foreach_set("select", sel)
+        bpy.context.view_layer.objects.active = ob
+        before = set(bpy.data.objects)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.context.tool_settings.mesh_select_mode = (False, False, True)
+        bpy.ops.mesh.separate(type="SELECTED")
+        bpy.ops.object.mode_set(mode="OBJECT")
+        new = (set(bpy.data.objects) - before).pop()
+        new.name = node
+        c.parts_obj.append(new)
 
 
 def bake(c, ob, grids, part):
@@ -364,6 +396,17 @@ def preview(c, ob, arm, maps, clips, poses):
         save_png(paths[k], img)
     for i, mat in enumerate(ob.data.materials):
         preview_material(mat, paths, c.emis_energy, c.veil if i else None)
+    if c.tint:  # el tinte lo pone el material en Godot
+        for mat in ob.data.materials:
+            nt = mat.node_tree
+            bsdf = nt.nodes["Principled BSDF"]
+            src = bsdf.inputs["Emission Color"].links[0].from_socket
+            mul = nt.nodes.new("ShaderNodeVectorMath")
+            mul.operation = "MULTIPLY"
+            nt.links.new(src, mul.inputs[0])
+            mul.inputs[1].default_value = [(x / 255) ** 2.2 for x in bytes.fromhex(c.tint)]
+            nt.links.new(mul.outputs[0], bsdf.inputs["Emission Color"])
+    meshes = [ob] + c.parts_obj
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.samples = 24
@@ -410,10 +453,11 @@ def preview(c, ob, arm, maps, clips, poses):
         cam.data.lens = 70
         cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
         sc.render.resolution_x, sc.render.resolution_y = res
-        keep = list(ob.data.materials)
+        keep = [list(o.data.materials) for o in meshes]
         if silh:
-            for i in range(len(keep)):
-                ob.data.materials[i] = black
+            for o in meshes:
+                for i in range(len(o.data.materials)):
+                    o.data.materials[i] = black
             floor.hide_render = True
             bg.inputs[0].default_value = (0.55, 0.57, 0.6, 1)
             sc.view_settings.view_transform = "Standard"
@@ -426,8 +470,9 @@ def preview(c, ob, arm, maps, clips, poses):
         sc.render.filepath = f"{TMP}/{c.id}_{name}.png"
         bpy.ops.render.render(write_still=True)
         if silh:
-            for i, m in enumerate(keep):
-                ob.data.materials[i] = m
+            for o, mm in zip(meshes, keep):
+                for i, m in enumerate(mm):
+                    o.data.materials[i] = m
         return sc.render.filepath
 
     rig = Rig(arm)
@@ -455,17 +500,29 @@ def export(c, ob, arm, maps, clips, tris):
         save_png(p, img)
         write_import(p, k == "normal")
     R = Matrix.Rotation(math.pi, 4, "Z")  # frente -Y -> +Y (Godot -Z)
-    ob.data.transform(R)
-    arm.data.transform(R)
+    off = Vector(c.offset)
+    T = R @ Matrix.Translation(-off)
+    arm.data.transform(T)
     bpy.ops.object.select_all(action="DESELECT")
-    ob.select_set(True)
+    for o in [ob] + c.parts_obj:
+        if o.name in c.attach:
+            o.modifiers.clear()
+            o.vertex_groups.clear()
+            o.parent = None
+            o.data.transform(R @ Matrix.Translation(-Vector(c.attach[o.name][1])))
+            o.name = o.name + "_src"
+        else:
+            o.data.transform(T)
+        o.select_set(True)
     arm.select_set(True)
     bpy.ops.export_scene.gltf(filepath=f"{OUT}/{c.id}.glb", use_selection=True, export_format="GLB",
                               export_tangents=True, export_animations=False, export_materials="EXPORT",
                               export_image_format="NONE", export_def_bones=False, export_skins=True)
     gd = lambda p: [round(float(-p[0]), 4), round(float(p[2]), 4), round(float(p[1]), 4)]  # construcción -> Godot
-    meta = dict(id=c.id, tris=tris, emis=c.emis_energy, veil=c.veil, maps=sorted(maps), hands=list(c.hands),
-                mouth=gd(c.mouth), centre=gd(c.centre), core=gd(c.core) if c.core else None,
+    attach = {n: [b, gd(Vector(p) - off)] for n, (b, p) in c.attach.items()}
+    meta = dict(attach=attach, light=c.light, tint=c.tint, anims_of=c.anims_of, id=c.id, tris=tris, emis=c.emis_energy, veil=c.veil, maps=sorted(maps), hands=list(c.hands),
+                mouth=gd(Vector(c.mouth) - off), centre=gd(Vector(c.centre) - off),
+                core=gd(Vector(c.core) - off) if c.core else None,
                 core_bone=c.core_bone if c.core else None,
                 clips={n: dict(len=round(cl["len"], 4), loop=cl["loop"], tracks={
                     b: dict(q=np.round(tr["q"], 4).tolist(),

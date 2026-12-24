@@ -100,3 +100,19 @@ def skeletal_hand(b, J, s, r=0.014, spread=0.032, length=0.13, claw=0.05, mat=No
     b.limb([h, th, (h[0] + x * 0.09, h[1] - 0.07, h[2] - 0.04), (h[0] + x * 0.12, h[1] - 0.075, h[2] - 0.09)],
            [r * 1.4, r * 1.3, r, 0.003], [bone], k=r * 0.6, mat=mat)
     return tips
+
+
+def strand(name, pts, r0, r1, weights, mat, seg=4, n=12):
+    """Mechón / raíz / cinta: Catmull-Rom por pts, radio r0->r1, pesos = weights(p)."""
+    P = [np.array(p, float) for p in pts]
+    P = [2 * P[0] - P[1], *P, 2 * P[-1] - P[-2]]
+    path = []
+    for k in range(n + 1):
+        x = k / n * (len(P) - 3)
+        i = min(int(x), len(P) - 4)
+        t = x - i
+        a, b, c, d = P[i:i + 4]
+        path.append(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
+    s = sdf.tube(name, path, list(np.linspace(r0, r1, n + 1)), "root", mat, seg=seg)
+    s.W = [weights(p) for p in s.V]
+    return s
