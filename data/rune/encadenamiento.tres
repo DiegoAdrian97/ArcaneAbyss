@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RuneDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/rune_definition.gd" id="1_vp454"]
+
+[resource]
+script = ExtResource("1_vp454")
+kind = &"modificador"
+color = Color(0.627451, 0.8784314, 1, 1)
+cost_mult = 1.25
+jumps = 3
+jump_falloff = 0.25
+id = &"encadenamiento"
+display_name = "Encadenamiento"
+description = "Salta entre enemigos."

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MilestoneDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/milestone_definition.gd" id="1_8qq8g"]
+
+[resource]
+script = ExtResource("1_8qq8g")
+level = 35
+flags = Array[StringName]([&"def_meteoritos"])
+id = &"def_meteoritos"
+display_name = "Lluvia de meteoritos"

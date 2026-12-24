@@ -1,0 +1,169 @@
+class_name Combatant
+extends Node
+## Vida, recursos y estados de un actor. Hijo del nodo del actor.
+
+signal health_changed(cur: float, max_value: float)
+signal damaged(hit: HitInfo, result: HitResult)
+signal died(hit: HitInfo)
+signal status_added(id: StringName)
+signal status_removed(id: StringName)
+signal shield_changed(v: float)
+signal resources_changed()
+## Micro-corte (electricidad) o tambaleo forzado: interrumpir la acción en curso.
+signal interrupted()
+
+enum Faction { PLAYER, ENEMY, NEUTRAL }
+
+static var _next_uid: int = 1
+
+@export var faction: Faction = Faction.ENEMY
+@export var level: int = 1
+@export var boss: bool = false
+
+var uid: int
+var stats: StatBlock
+var health: float = 0.0
+var mana: float = 0.0
+var stamina: float = 0.0
+var shield: float = 0.0
+var dead: bool = false
+## Segundos de invulnerabilidad de esquiva restantes (lo fija quien esquiva).
+var dodge_time: float = 0.0
+var blocking: bool = false
+var block_started: float = -100.0
+## Reloj propio (avanza con CombatResolver.tick).
+var clock: float = 0.0
+var last_spend: float = -100.0
+## id -> {time, potency, source, acc, position}
+var statuses: Dictionary[StringName, Dictionary] = {}
+## Momentos de controles recibidos (rendimientos decrecientes).
+var control_log: Array[float] = []
+var control_immune_until: float = 0.0
+## Cooldowns internos de efectos legendarios: flag -> clock.
+var procs: Dictionary[StringName, float] = {}
+
+func _init() -> void:
+	uid = _next_uid
+	_next_uid += 1
+
+func _ready() -> void:
+	add_to_group(&"combatants")
+	if stats == null:
+		stats = StatBlock.new()
+		stats.set_base(&"vida_max", 100.0)
+	if health <= 0.0 and not dead:
+		refill()
+
+## Asigna stats/nivel/bando y llena recursos.
+func setup(new_stats: StatBlock, new_level: int, new_faction: Faction) -> void:
+	stats = new_stats
+	level = new_level
+	faction = new_faction
+	refill()
+
+func refill() -> void:
+	dead = false
+	statuses.clear()
+	control_log.clear()
+	control_immune_until = 0.0
+	health = max_health()
+	mana = max_mana()
+	stamina = max_stamina()
+	health_changed.emit(health, max_health())
+	resources_changed.emit()
+
+func _physics_process(delta: float) -> void:
+	CombatResolver.tick(self, delta)
+
+func max_health() -> float:
+	return maxf(1.0, stats.get_stat(&"vida_max"))
+
+func max_mana() -> float:
+	return stats.get_stat(&"mana_max")
+
+func max_stamina() -> float:
+	return stats.get_stat(&"resistencia_max")
+
+func is_alive() -> bool:
+	return not dead
+
+func body() -> Node3D:
+	return get_parent() as Node3D
+
+func world_position() -> Vector3:
+	var b := body()
+	return b.global_position if b and b.is_inside_tree() else (b.position if b else Vector3.ZERO)
+
+func aim_point() -> Vector3:
+	var b := body()
+	if b:
+		var m := b.get_node_or_null(^"centro") as Node3D
+		if m and m.is_inside_tree():
+			return m.global_position
+	return world_position() + Vector3.UP
+
+func forward() -> Vector3:
+	var b := body()
+	return -b.global_basis.z if b and b.is_inside_tree() else Vector3.FORWARD
+
+func receive(hit: HitInfo) -> HitResult:
+	hit.target = self
+	return CombatResolver.resolve(hit)
+
+func heal(n: float) -> float:
+	if dead or n <= 0.0:
+		return 0.0
+	var before := health
+	health = minf(max_health(), health + n)
+	if health > before:
+		health_changed.emit(health, max_health())
+		CombatResolver.emit_event(&"heal", self, self, health - before)
+	return health - before
+
+func add_shield(amount: float) -> void:
+	shield = maxf(0.0, shield + amount)
+	shield_changed.emit(shield)
+
+func spend_mana(v: float) -> bool:
+	if mana < v:
+		return false
+	mana -= v
+	last_spend = clock
+	resources_changed.emit()
+	return true
+
+func spend_stamina(v: float) -> bool:
+	if stamina < v:
+		return false
+	stamina -= v
+	last_spend = clock
+	resources_changed.emit()
+	return true
+
+func set_blocking(on: bool) -> void:
+	if on and not blocking:
+		block_started = clock
+	blocking = on
+
+func apply_status(id: StringName, seconds: float = 0.0, potency: float = 0.0, source: Combatant = null) -> bool:
+	return CombatResolver.apply_status(self, id, seconds, potency, source)
+
+func remove_status(id: StringName) -> void:
+	if statuses.erase(id):
+		status_removed.emit(id)
+
+func has_status(id: StringName) -> bool:
+	return statuses.has(id)
+
+## Factor de movimiento/animación por estados (0 = inmovilizado).
+func speed_mult() -> float:
+	var m := 1.0
+	for id: StringName in statuses:
+		var d := Database.get_def(&"status", id) as StatusDefinition
+		if d == null:
+			continue
+		if id == &"helado":
+			m *= 1.0 - 0.5 * clampf(statuses[id].potency / 100.0, 0.0, 1.0)
+		else:
+			m *= d.speed_mult
+	return m

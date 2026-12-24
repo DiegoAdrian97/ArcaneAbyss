@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_ycod0"]
+
+[resource]
+script = ExtResource("1_ycod0")
+item_base = &"anillo_cobre"
+flags = Array[StringName]([&"onda_invierno"])
+id = &"anillo_invierno"
+display_name = "Anillo del Invierno"

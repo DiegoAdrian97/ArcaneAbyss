@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/status_definition.gd" id="1_82ywi"]
+
+[resource]
+script = ExtResource("1_82ywi")
+color = Color(0.47843137, 0.6901961, 0.2509804, 1)
+duration = 6.0
+tick = 1.0
+dot_element = &"veneno"
+id = &"envenenado"
+display_name = "Envenenado"

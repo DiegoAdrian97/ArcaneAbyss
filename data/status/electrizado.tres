@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatusDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/status_definition.gd" id="1_57a7q"]
+
+[resource]
+script = ExtResource("1_57a7q")
+color = Color(0.64705884, 0.41960785, 1, 1)
+damage_taken_mult = 1.15
+id = &"electrizado"
+display_name = "Electrizado"

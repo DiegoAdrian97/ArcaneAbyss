@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MilestoneDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/milestone_definition.gd" id="1_6xjog"]
+
+[resource]
+script = ExtResource("1_6xjog")
+level = 90
+flags = Array[StringName]([&"lanzamiento_doble"])
+id = &"lanzamiento_doble"
+display_name = "Lanzamiento doble"

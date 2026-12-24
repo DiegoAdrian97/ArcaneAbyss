@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RuneDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/rune_definition.gd" id="1_a3kpx"]
+
+[resource]
+script = ExtResource("1_a3kpx")
+kind = &"elemento"
+color = Color(0.30980393, 0.8901961, 1, 1)
+statuses = Array[Dictionary]([{
+"id": "helado",
+"potency": 35.0,
+"seconds": 5.0
+}])
+id = &"hielo"
+display_name = "Hielo"
+description = "Enfría hasta congelar."

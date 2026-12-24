@@ -53,3 +53,55 @@ lights_and_shadows/contact_shadow/enabled=true
 lights_and_shadows/multi_bounce_occlusion/enabled=true
 occlusion_culling/use_occlusion_culling=true
 reflections/specular_occlusion/enabled=true
+
+[shader_globals]
+
+g_humedad={
+"type": "float",
+"value": 0.0
+}
+g_nieve={
+"type": "float",
+"value": 0.0
+}
+g_ceniza={
+"type": "float",
+"value": 0.0
+}
+g_musgo={
+"type": "float",
+"value": 0.0
+}
+g_viento={
+"type": "vec4",
+"value": Vector4(0.86, 0.5, 0.5, 0.2)
+}
+g_jugador_pos={
+"type": "vec3",
+"value": Vector3(0, -1000, 0)
+}
+g_tiempo_dia={
+"type": "float",
+"value": 12.0
+}
+g_color_region={
+"type": "color",
+"value": Color(0.5, 0.5, 0.5, 1)
+}
+g_pasto_dist={
+"type": "float",
+"value": 45.0
+}
+g_ruido={
+"type": "sampler2D",
+"value": ""
+}
+
+[autoload]
+
+EventBus="*res://src/core/services/event_bus.gd"
+Database="*res://src/core/services/database.gd"
+SettingsService="*res://src/core/services/settings_service.gd"
+GameSession="*res://src/core/services/game_session.gd"
+CombatResolver="*res://src/core/services/combat_resolver.gd"
+GfxQuality="*res://src/gfx/gfx_quality.gd"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_3n856"]
+
+[resource]
+script = ExtResource("1_3n856")
+region = &"valle"
+max_level = 15
+materials = Array[Dictionary]([{
+"chance": 0.15,
+"id": "hierba",
+"max": 2,
+"min": 1
+}])
+id = &"valle"

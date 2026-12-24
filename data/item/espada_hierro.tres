@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_8d4wx"]
+
+[resource]
+script = ExtResource("1_8d4wx")
+slot = &"arma_principal"
+category = &"espada"
+base_stats = Dictionary[StringName, float]({
+&"dano_arma": 14.0
+})
+id = &"espada_hierro"
+display_name = "Espada de hierro"

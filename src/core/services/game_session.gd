@@ -1,0 +1,210 @@
+extends Node
+## Autoload GameSession: estado de la partida en curso.
+
+const COMBAT_TIMEOUT := 6.0
+## Fracción de recursos no asegurados que se pierde al morir (si la penalidad está activa).
+const DEATH_LOSS := 0.5
+const DEATH_WEAR := 0.1
+
+var character: CharacterState
+var world: WorldState
+var slot: int = 0
+## Player (CharacterBody3D de src/player) o null.
+var player: CharacterBody3D
+var in_combat: bool = false
+var stats := StatBlock.new()
+var difficulty: StringName:
+	get:
+		return StringName(world.flags.get(&"dificultad", &"normal")) if world else &"normal"
+
+var _combat_left: float = 0.0
+var _playtime: float = 0.0
+
+func _ready() -> void:
+	new_game(0, "Sin nombre", &"normal")
+	EventBus.equipment_changed.connect(func(_s: StringName) -> void: rebuild_stats())
+	EventBus.talents_changed.connect(rebuild_stats)
+	EventBus.attributes_changed.connect(rebuild_stats)
+	EventBus.actor_damaged.connect(_on_damaged)
+	EventBus.actor_died.connect(_on_died)
+	EventBus.enemy_killed.connect(_on_enemy_killed)
+	EventBus.spell_cast.connect(_on_spell_cast)
+	EventBus.player_died.connect(apply_death_penalty)
+	EventBus.expedition_ended.connect(func(_d: Dictionary, success: bool) -> void:
+		if success:
+			secure_resources())
+	EventBus.shrine_activated.connect(func(id: StringName) -> void:
+		character.last_shrine = id
+		world.shrines[id] = true
+		secure_resources())
+
+func _process(delta: float) -> void:
+	_playtime += delta
+	if _playtime >= 1.0:
+		_playtime -= 1.0
+		character.stats_log[&"tiempo"] = int(character.stats_log.get(&"tiempo", 0)) + 1
+	if in_combat:
+		_combat_left -= delta
+		if _combat_left <= 0.0:
+			set_in_combat(false)
+
+func new_game(new_slot: int, char_name: String, new_difficulty: StringName = &"normal") -> void:
+	var c := CharacterState.new()
+	c.name = char_name
+	var w := WorldState.new()
+	w.flags[&"dificultad"] = new_difficulty if Formulas.DIFFICULTIES.has(new_difficulty) else &"normal"
+	load_state(new_slot, c, w)
+
+## Reemplaza la partida (nueva o cargada).
+func load_state(new_slot: int, c: CharacterState, w: WorldState) -> void:
+	slot = new_slot
+	character = c
+	world = w
+	in_combat = false
+	rebuild_stats()
+
+## Solo fuera de combate.
+func set_difficulty(d: StringName) -> bool:
+	if in_combat or not Formulas.DIFFICULTIES.has(d):
+		return false
+	set_flag(&"dificultad", d)
+	return true
+
+func rebuild_stats() -> void:
+	CharacterStats.build(character, stats)
+	var c := player_combatant()
+	if c:
+		c.stats = stats
+		c.level = character.level
+		c.health = minf(c.health, c.max_health())
+		c.mana = minf(c.mana, c.max_mana())
+		c.stamina = minf(c.stamina, c.max_stamina())
+		c.health_changed.emit(c.health, c.max_health())
+		c.resources_changed.emit()
+
+func player_combatant() -> Combatant:
+	return player.get_node_or_null(^"Combatant") as Combatant if is_instance_valid(player) else null
+
+func grant_xp(n: int) -> void:
+	if n <= 0 or character.level >= Formulas.MAX_LEVEL:
+		return
+	var total := roundi(n * (1.0 + stats.get_stat(&"xp_pct") / 100.0))
+	character.xp += total
+	EventBus.xp_gained.emit(total)
+	while character.level < Formulas.MAX_LEVEL and character.xp >= Formulas.xp_to_next(character.level):
+		character.xp -= Formulas.xp_to_next(character.level)
+		character.level += 1
+		character.attr_points += Formulas.ATTR_PER_LEVEL
+		character.talent_points += Formulas.TALENT_PER_LEVEL
+		rebuild_stats()
+		var c := player_combatant()
+		if c and c.is_alive():
+			c.refill()
+		EventBus.level_up.emit(character.level)
+		for m: MilestoneDefinition in Database.all(&"milestone"):
+			if m.level == character.level:
+				EventBus.milestone_unlocked.emit(m.id)
+
+func spend_attribute(attr: StringName, points: int = 1) -> bool:
+	if not character.attr.has(attr) or points <= 0 or character.attr_points < points:
+		return false
+	character.attr[attr] += points
+	character.attr_points -= points
+	EventBus.attributes_changed.emit()
+	return true
+
+## secured=false: durante una expedición queda en riesgo hasta asegurarlo.
+func add_resource(id: StringName, n: int, secured: bool = false) -> void:
+	if n == 0:
+		return
+	var total: int = maxi(0, int(character.resources.get(id, 0)) + n)
+	character.resources[id] = total
+	if n > 0 and not secured and world.expedition.get(&"active", false):
+		character.unsecured[id] = int(character.unsecured.get(id, 0)) + n
+	_clamp_unsecured(id)
+	EventBus.resource_changed.emit(id, total, n)
+
+func resource(id: StringName) -> int:
+	return int(character.resources.get(id, 0))
+
+func can_afford(cost: Dictionary) -> bool:
+	for id: StringName in cost:
+		if resource(id) < int(cost[id]):
+			return false
+	return true
+
+func spend_resources(cost: Dictionary) -> bool:
+	if not can_afford(cost):
+		return false
+	for id: StringName in cost:
+		add_resource(id, -int(cost[id]))
+	return true
+
+func secure_resources() -> void:
+	character.unsecured.clear()
+
+func _clamp_unsecured(id: StringName) -> void:
+	if character.unsecured.has(id):
+		character.unsecured[id] = mini(character.unsecured[id], resource(id))
+
+func apply_death_penalty() -> void:
+	character.stats_log[&"muertes"] = int(character.stats_log.get(&"muertes", 0)) + 1
+	for slot_id: StringName in character.equipment:
+		var it: ItemInstance = character.equipment[slot_id]
+		var d := it.definition()
+		if d and d.max_durability > 0:
+			it.durability = maxi(0, it.durability - ceili(d.max_durability * DEATH_WEAR))
+	if SettingsService.get_value(&"gameplay", &"death_penalty"):
+		for id: StringName in character.unsecured.keys():
+			var lost := ceili(int(character.unsecured[id]) * DEATH_LOSS)
+			add_resource(id, -lost)
+	secure_resources()
+	rebuild_stats()
+
+func set_flag(key: StringName, value: Variant) -> void:
+	world.flags[key] = value
+	EventBus.world_flag_changed.emit(key, value)
+
+func flag(key: StringName, default: Variant = null) -> Variant:
+	return world.flags.get(key, default)
+
+func unlock_rune(id: StringName) -> void:
+	if not character.runes.has(id):
+		character.runes.append(id)
+		EventBus.rune_unlocked.emit(id)
+
+## Anota un hechizo en el grimorio la primera vez que se forja o lanza.
+func discover_spell(key: StringName) -> void:
+	if not character.grimoire.has(key):
+		character.grimoire[key] = {&"casts": 0, &"kills": 0, &"discovered_at": int(character.stats_log.get(&"tiempo", 0))}
+		EventBus.spell_discovered.emit(key)
+
+func set_in_combat(on: bool) -> void:
+	if on:
+		_combat_left = COMBAT_TIMEOUT
+	if on != in_combat:
+		in_combat = on
+		EventBus.combat_state_changed.emit(on)
+
+func _on_damaged(target: Combatant, hit: HitInfo, _r: HitResult) -> void:
+	var src_player: bool = is_instance_valid(hit.source) and hit.source.faction == Combatant.Faction.PLAYER
+	if (src_player and target.faction == Combatant.Faction.ENEMY) or target.faction == Combatant.Faction.PLAYER:
+		set_in_combat(true)
+
+func _on_died(_target: Combatant, hit: HitInfo) -> void:
+	if hit.spell and is_instance_valid(hit.source) and hit.source.faction == Combatant.Faction.PLAYER:
+		discover_spell(hit.spell.key)
+		character.grimoire[hit.spell.key][&"kills"] += 1
+
+func _on_spell_cast(spec: SpellSpec, caster: Combatant) -> void:
+	if caster and caster.faction == Combatant.Faction.PLAYER:
+		discover_spell(spec.key)
+		character.grimoire[spec.key][&"casts"] += 1
+
+## La XP de las muertes se otorga SOLO acá (los enemigos no llaman a grant_xp).
+func _on_enemy_killed(info: Dictionary) -> void:
+	character.stats_log[&"enemigos"] = int(character.stats_log.get(&"enemigos", 0)) + 1
+	var d := Database.get_def(&"enemy", StringName(info.get("id", ""))) as EnemyDefinition
+	if d:
+		var mult := 2 if info.get("elite", false) else 1
+		grant_xp(Formulas.enemy_xp(d.base_xp, int(info.get("level", 1))) * mult)

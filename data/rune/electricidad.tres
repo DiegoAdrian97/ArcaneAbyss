@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RuneDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/rune_definition.gd" id="1_3kleb"]
+
+[resource]
+script = ExtResource("1_3kleb")
+kind = &"elemento"
+color = Color(0.64705884, 0.41960785, 1, 1)
+statuses = Array[Dictionary]([{
+"id": "electrizado",
+"seconds": 4.0
+}])
+id = &"electricidad"
+display_name = "Electricidad"
+description = "Electriza: más daño recibido."

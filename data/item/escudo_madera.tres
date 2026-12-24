@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_sfmmu"]
+
+[resource]
+script = ExtResource("1_sfmmu")
+slot = &"arma_secundaria"
+category = &"escudo"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 8.0,
+&"bloqueo_pct": 25.0
+})
+id = &"escudo_madera"
+display_name = "Escudo de madera"

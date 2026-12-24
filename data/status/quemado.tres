@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/status_definition.gd" id="1_3riu0"]
+
+[resource]
+script = ExtResource("1_3riu0")
+color = Color(1, 0.47843137, 0.101960786, 1)
+tick = 0.5
+dot_element = &"fuego"
+id = &"quemado"
+display_name = "Quemado"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatusDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/status_definition.gd" id="1_mrriv"]
+
+[resource]
+script = ExtResource("1_mrriv")
+color = Color(0.22745098, 0.23529412, 1, 1)
+duration = 1.0
+id = &"atraido"
+display_name = "Atraído"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RuneDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/rune_definition.gd" id="1_mye7x"]
+
+[resource]
+script = ExtResource("1_mye7x")
+kind = &"forma"
+color = Color(0.84705883, 0.83137256, 0.78431374, 1)
+damage_mult = 0.6
+cost_mult = 1.75
+cooldown = 12.0
+radius = 1.6
+duration = 6.0
+max_targets = 0
+shield_mult = 2.4
+id = &"escudo"
+display_name = "Escudo"
+description = "Una barrera que te envuelve."

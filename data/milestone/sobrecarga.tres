@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MilestoneDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/milestone_definition.gd" id="1_oxv3x"]
+
+[resource]
+script = ExtResource("1_oxv3x")
+level = 10
+flags = Array[StringName]([&"sobrecarga"])
+id = &"sobrecarga"
+display_name = "Bola de fuego: Sobrecarga"

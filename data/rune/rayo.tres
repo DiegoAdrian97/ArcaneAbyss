@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RuneDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/rune_definition.gd" id="1_wfs5d"]
+
+[resource]
+script = ExtResource("1_wfs5d")
+kind = &"forma"
+color = Color(0.84705883, 0.83137256, 0.78431374, 1)
+damage_mult = 1.3
+cost_mult = 1.4
+cooldown = 1.5
+cast_range = 18.0
+radius = 0.2
+tick = 0.25
+id = &"rayo"
+display_name = "Rayo"
+description = "Impacto instantáneo en línea."

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RuneDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/rune_definition.gd" id="1_6c1bc"]
+
+[resource]
+script = ExtResource("1_6c1bc")
+kind = &"elemento"
+color = Color(1, 0.18431373, 0.7019608, 1)
+statuses = Array[Dictionary]([{
+"id": "marcado",
+"seconds": 6.0
+}])
+resist_ignore = 0.3
+id = &"arcano"
+display_name = "Arcano"
+description = "Ignora resistencias y marca."
