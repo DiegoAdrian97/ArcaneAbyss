@@ -39,6 +39,14 @@ func _ready() -> void:
 	var cs := CollisionShape3D.new()
 	cs.shape = shape
 	body.add_child(cs)
+	# Pared invisible en el borde, por si alguien trepa el acantilado que lo rodea.
+	for side in 4:
+		var wall := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(data.size, 400.0, 4.0)
+		wall.shape = box
+		wall.transform = Transform3D(Basis(Vector3.UP, side * PI / 2.0), Vector3.ZERO).translated_local(Vector3(0, 100.0, half - 3.0))
+		body.add_child(wall)
 	add_child(body)
 	add_child(_occluder())
 

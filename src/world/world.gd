@@ -76,12 +76,15 @@ func load_region(id: StringName, entry: StringName = &"inicio") -> void:
 		level_root = stub
 	add_child(level_root)
 	_ensure_atmosphere()
+	# Recién cargado, el suelo existe para la física desde el paso siguiente: antes, todo se ubica a ciegas.
+	for i in 2:
+		await get_tree().physics_frame
 	var at: Transform3D
 	if entry == &"guardado":
 		at = Transform3D(Basis(Vector3.UP, GameSession.world.yaw), GameSession.world.position)
 	elif String(entry).begins_with(Shrine.KEY):
 		var d: Dictionary = GameSession.flag(entry, {})
-		at = Transform3D(Basis.IDENTITY, JsonUtil.vec3(d.get("pos")) + Vector3(0, 0.1, 1.5))
+		at = Transform3D(Basis.IDENTITY, beside(shrine_pos(StringName(String(entry).trim_prefix(Shrine.KEY)), JsonUtil.vec3(d.get("pos")))))
 	else:
 		at = level_root.call(&"entry", entry)
 	spawn_player(at)
@@ -107,6 +110,43 @@ func load_dungeon(params: Dictionary) -> void:
 	LootDrop.restore(drops)
 	await _warm_up(stratum.boss if stratum else &"custodio")
 
+## Altura del terreno en ese punto; -INF en una mazmorra o fuera del mapa.
+static func ground_y(at: Vector3) -> float:
+	var root := current.level_root if is_instance_valid(current) else null
+	return float(root.call(&"height_at", at.x, at.z)) if is_instance_valid(root) and root.has_method(&"height_at") else -INF
+
+## El santuario de verdad, si está en este nivel: la posición guardada puede ser de una versión anterior del mapa.
+func shrine_pos(uid: StringName, saved: Vector3) -> Vector3:
+	for n: Node in get_tree().get_nodes_in_group(&"interactable"):
+		if n is Shrine and (n as Shrine).uid == uid and level_root.is_ancestor_of(n):
+			return (n as Shrine).global_position
+	return saved
+
+## Un lugar para pararse al lado de `pos`: con piso, lugar para el cuerpo y sin pared en el medio.
+func beside(pos: Vector3) -> Vector3:
+	var space := get_world_3d().direct_space_state
+	var body := CapsuleShape3D.new()
+	body.radius = 0.4
+	body.height = 1.7
+	var fits := PhysicsShapeQueryParameters3D.new()
+	fits.shape = body
+	fits.collision_mask = 1
+	for reach: float in [1.6, 2.1, 2.8]:
+		for i in 12:
+			# Primero de frente (+Z) y después abriendo hacia los costados.
+			var turn := ceilf(i / 2.0) * TAU / 12.0 * (1.0 if i % 2 else -1.0)
+			var at := pos + Vector3(0, 0, reach).rotated(Vector3.UP, turn)
+			var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(at + Vector3.UP * 2.0, at + Vector3.DOWN * 2.0, 1))
+			if hit.is_empty() or hit.normal.y < 0.75 or absf(hit.position.y - pos.y) > 1.1:
+				continue
+			var stand: Vector3 = hit.position
+			fits.transform.origin = stand + Vector3.UP * 1.0
+			var eye := Vector3.UP * 1.6
+			if space.intersect_shape(fits, 1).is_empty() and space.intersect_ray(PhysicsRayQueryParameters3D.create(pos + eye, stand + eye, 1)).is_empty():
+				return stand + Vector3.UP * 0.05
+	var blind := pos + Vector3(0, 0.1, 1.5)
+	return Vector3(blind.x, maxf(blind.y, ground_y(blind) + 0.1), blind.z)
+
 ## Viaje rápido a un santuario activo.
 func travel(shrine_uid: StringName) -> bool:
 	if GameSession.in_combat:
@@ -116,9 +156,7 @@ func travel(shrine_uid: StringName) -> bool:
 			SaveService.autosave()
 			UiManager.close()
 			if s.region == GameSession.world.region and is_instance_valid(player):
-				player.global_position = s.pos + Vector3(0, 0.1, 1.5)
-				player.velocity = Vector3.ZERO
-				player.reset_physics_interpolation()
+				player.place(Transform3D(player.global_basis, beside(shrine_pos(s.id, s.pos))))
 			else:
 				SceneRouter.goto_region(s.region, StringName(Shrine.KEY + shrine_uid))
 			return true
@@ -151,6 +189,8 @@ func spawn_player(at: Transform3D) -> void:
 	if not ResourceLoader.exists(PLAYER):
 		return
 	player = (load(PLAYER) as PackedScene).instantiate() as Player
+	# Una partida guardada cayendo al vacío vuelve a la superficie.
+	at.origin.y = maxf(at.origin.y, ground_y(at.origin) + 0.05)
 	player.transform = at
 	actors.add_child(player)
 	player.respawn_point = at

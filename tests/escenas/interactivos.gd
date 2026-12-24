@@ -36,11 +36,11 @@ func make(n: Node3D, id: String, pos: Vector3, props: Dictionary = {}) -> Node3D
 func _boot() -> void:
 	world = (load("res://scenes/world/world.tscn") as PackedScene).instantiate() as World
 	add_child(world)
-	world.load_region(&"prueba")
+	await world.load_region(&"prueba")
 	player = world.player
 
 func _show() -> void:
-	_boot()
+	await _boot()
 	var list: Array[Node3D] = [Shrine.new(), Portal.new(), Chest.new(), ShortcutDoor.new(), Lever.new(), Fracture.new(),
 		RunePedestal.new(), Inscription.new(), SecretWall.new(), Breakable.new(), ResourceNode.new(), CraftStation.new(),
 		Stash.new(), NoticeBoard.new(), Bed.new(), TrainingDummy.new(), CrystalTuner.new(), ExpeditionGate.new()]
@@ -60,7 +60,7 @@ func _run() -> void:
 	var routes := routed
 	Portal.router = func(kind: StringName, id: Variant, entry: StringName) -> void: routes.append([kind, id, entry])
 	var base_nodes := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
-	_boot()
+	await _boot()
 	await frames(5)
 	ok(player != null and World.current == world, "mundo con jugador")
 	await _test_interactables()
@@ -132,6 +132,10 @@ func _test_interactables() -> void:
 	ok(routed.is_empty(), "portal bloqueado")
 	GameSession.set_flag(&"acto1", true)
 	portal.interact(player)
+	ok(routed.is_empty() or RegionDefinition.playable(&"ciudad"), "sin región hecha, el portal no manda a la nada")
+	RegionDefinition.story_test = true
+	portal.interact(player)
+	RegionDefinition.story_test = false
 	ok(routed.size() == 1 and routed[0][1] == &"ciudad", "portal viaja")
 
 	var gate := make(ShortcutDoor.new(), "reja", Vector3(9, 0, 0), {"kind": "reja", "inside_only": true}) as ShortcutDoor
@@ -276,7 +280,7 @@ func _test_persistence() -> void:
 	ok(SaveService.save(1) == OK, "guardar")
 	GameSession.new_game(0, "otra")
 	ok(SaveService.load(1) == OK, "cargar")
-	world.load_region(&"prueba", &"guardado")
+	await world.load_region(&"prueba", &"guardado")
 	player = world.player
 	await frames(3)
 	ok(drops().size() == pending, "botín pendiente vuelve (%d/%d)" % [drops().size(), pending])

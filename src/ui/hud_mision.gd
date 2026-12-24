@@ -21,6 +21,8 @@ var _fill := 0.0
 ## Segundos de resaltado que quedan.
 var _new_step := 0.0
 var _new_count := 0.0
+## Ya se pintó sin resaltado: no hace falta tocar nada hasta que algo avance.
+var _calm := false
 
 func _init() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
@@ -74,8 +76,7 @@ func _where(entry: Dictionary, offer: Dictionary) -> String:
 	if entry.is_empty():
 		return ""
 	var q := Database.get_def(&"quest", entry.quest) as QuestDefinition
-	var region := Database.get_def(&"region", q.region) as RegionDefinition
-	if region and region.scene_path != "" and not ResourceLoader.exists(region.scene_path):
+	if not RegionDefinition.playable(q.region):
 		return "Esa región llega en una próxima versión."
 	var place := QuestPlaces.objective(entry.quest)
 	var meters := _meters(place) if not place.is_empty() else INF
@@ -96,6 +97,7 @@ func _rebuild(entries: Array[Dictionary], offer: Dictionary) -> void:
 	_count = null
 	_bar = null
 	_distance = null
+	_calm = false
 	_extra.clear()
 	var seen := {}
 	var sound: StringName = &""
@@ -180,6 +182,9 @@ func _flashes() -> float:
 func _process(delta: float) -> void:
 	_new_step = maxf(0.0, _new_step - delta)
 	_new_count = maxf(0.0, _new_count - delta)
+	if _new_step <= 0.0 and _new_count <= 0.0 and _calm:
+		return
+	_calm = _new_step <= 0.0 and _new_count <= 0.0
 	if _objective:
 		# Con los destellos en 0 el paso nuevo igual queda marcado, en dorado y quieto.
 		var k := clampf(_new_step, 0.0, 1.0)

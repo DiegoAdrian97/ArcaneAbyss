@@ -80,6 +80,8 @@ func _ready() -> void:
 	b.quest_updated.connect(func(_i: StringName) -> void: _refresh_quests())
 	b.quest_completed.connect(func(i: StringName) -> void:
 		_quest_notice("Misión completada", i)
+		if i == &"m5_custodio" and not RegionDefinition.playable(&"ciudad"):
+			_card("Fin del Acto I", "La historia sigue en la Ciudad de las Agujas, en una próxima versión. En Rescoldo te quedan encargos y contratos.", UiKit.BRASS)
 		_refresh_quests())
 	b.boss_started.connect(_on_boss)
 	b.boss_phase.connect(func(_n: Node, _p: int) -> void:

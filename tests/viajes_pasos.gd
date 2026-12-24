@@ -1,0 +1,83 @@
+extends "res://tests/partida_bot_pasos.gd"
+## Viajar a cada santuario (por mapa, tras morir y al cargar) deja al jugador parado, entero y al lado del santuario.
+##   T=500 tools/gd run --fixed-fps 60 -s res://tests/viajes.gd
+
+func _run() -> void:
+	GameSession.new_game(0, "Viajes", &"normal")
+	await SceneRouter.start_game(0)
+	await loaded()
+	var shrines: Array[Shrine] = []
+	for n: Node in get_tree().get_nodes_in_group(&"interactable"):
+		if n is Shrine:
+			shrines.append(n)
+			GameSession.world.shrines[n.uid] = 1
+			GameSession.set_flag(StringName(Shrine.KEY + n.uid), {"nombre": n.shrine_name, "region": "valle",
+				"pos": [n.global_position.x, n.global_position.y, n.global_position.z]})
+	print("santuarios: ", shrines.size())
+	for s in shrines:
+		for from in shrines:
+			if from == s:
+				continue
+			GameSession.set_in_combat(false)
+			player.combatant.refill()
+			World.current.travel(s.uid)
+			await _stays(s, "desde " + from.uid)
+			break
+	var ids := shrines.map(func(s: Shrine) -> StringName: return s.uid)
+	for id: StringName in ids:
+		await SceneRouter.goto_region(&"valle", StringName(Shrine.KEY + id))
+		await loaded()
+		var live: Shrine
+		for n: Node in get_tree().get_nodes_in_group(&"interactable"):
+			if n is Shrine and n.uid == id:
+				live = n
+		await _stays(live, "cargando la región")
+	# Caer al vacío (o cargar una partida guardada ahí) devuelve al suelo sin matar.
+	var at := player.global_position
+	player.global_position = at + Vector3.DOWN * 15.0
+	await frames(120)
+	check(player.is_on_floor() and not player.dead and player.global_position.distance_to(at) < 13.0, "bajo tierra: vuelve al suelo", str(player.global_position))
+	# Viajar cayendo a toda velocidad no mata al llegar.
+	player.global_position = at + Vector3.UP * 60.0
+	await frames(100)
+	World.current.travel(ids[0])
+	await frames(90)
+	check(not player.dead and player.combatant.health >= player.combatant.max_health() * 0.99, "viajar cayendo no mata", "vida %.0f" % player.combatant.health)
+	# Ningún enemigo bajo tierra ni cayendo.
+	var sunk: PackedStringArray = []
+	var total := 0
+	for n: Node in get_tree().get_nodes_in_group(&"enemies"):
+		var e := n as Enemy
+		if e and not e.is_dead():
+			total += 1
+			if absf(e.global_position.y - World.ground_y(e.global_position)) > 1.0:
+				sunk.append("%s %s suelo %.1f" % [e.name, e.global_position.round(), World.ground_y(e.global_position)])
+	check(total > 20 and sunk.is_empty(), "los %d enemigos están sobre el suelo" % total, ", ".join(sunk))
+	# El borde del mapa no se puede cruzar.
+	for dir: Vector2 in [Vector2(172, 1), Vector2(0, 1), Vector2(-45, -9), Vector2(90, 9)]:
+		var side := Vector3(dir.x, 0, 252) if dir.y == 1 else Vector3(-252 if dir.y == -9 else 252, 0, dir.x)
+		var inside := side.move_toward(Vector3.ZERO, 40.0)
+		inside.y = World.ground_y(inside)
+		await teleport(inside)
+		cmd.yaw = atan2(-(side - inside).x, -(side - inside).z)
+		cmd.move = Vector2(0, 1)
+		for i in 700:
+			if i % 25 == 0:
+				cmd.buttons |= PlayerCommand.JUMP
+			else:
+				cmd.buttons &= ~PlayerCommand.JUMP
+			await frames(1)
+		cmd.move = Vector2.ZERO
+		cmd.buttons = 0
+		var p := player.global_position
+		check(maxf(absf(p.x), absf(p.z)) < 254.0 and p.y > World.ground_y(p) - 1.0, "borde cerrado en %s" % side.round(), str(p.round()))
+	print("VIAJES %s: %d bien, %d fallas" % ["OK" if fails.is_empty() else "MAL", passes, fails.size()])
+	get_tree().quit(1 if fails else 0)
+
+func _stays(s: Shrine, how: String) -> void:
+	var life := player.combatant.max_health()
+	var start := player.global_position
+	await frames(150)
+	var d := player.global_position - s.global_position
+	check(player.is_on_floor() and not player.dead and player.combatant.health > life * 0.99 and absf(d.y) < 1.5 and Vector2(d.x, d.z).length() < 4.0,
+		"%s %s" % [s.uid, how], "llega a %s, santuario %s, termina %s, vida %.0f, suelo %s" % [start.snappedf(0.1), s.global_position.snappedf(0.1), player.global_position.snappedf(0.1), player.combatant.health, player.is_on_floor()])

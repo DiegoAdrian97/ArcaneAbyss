@@ -23,3 +23,13 @@ extends Def
 
 func def_kind() -> StringName:
 	return &"region"
+
+## Las pruebas de la historia recorren la campaña entera aunque falten escenas.
+static var story_test := false
+
+## La región existe en esta versión. Sin escena declarada (el Abismo) se arma sola.
+static func playable(id: StringName) -> bool:
+	if story_test:
+		return true
+	var r := Database.get_def(&"region", id) as RegionDefinition
+	return r == null or r.scene_path == "" or ResourceLoader.exists(r.scene_path)

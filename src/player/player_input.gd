@@ -29,6 +29,7 @@ func _ready() -> void:
 	var ui := get_node_or_null(^"/root/UiManager")
 	if ui:
 		ui.connect(&"screen_closed", _on_screen_closed)
+		ui.connect(&"screen_opened", func(_id: StringName) -> void: player.combat.drop_charge())
 
 ## La tecla que cerró el diálogo (1-4, F, clic) no tiene que gastar una poción ni volver a hablar.
 func _on_screen_closed(_id: StringName) -> void:

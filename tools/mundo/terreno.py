@@ -350,6 +350,23 @@ x, z = candidates(7.5)
 m = (sample(slope, x, z) > 47) & (sample(sd, x, z) < 30) & (rng.random(x.size) < 0.6) & ~((np.abs(x - 10) < 22) & (z < -195))
 put("acantilado", x[m], z[m], 0.8, 1.5, 2.2)
 
+# ---------------------------------------------------------------- rim
+# A cliff all the way round, over the river mouths and the south pass too: nothing walks off the map.
+# Raised after the scatter so the rest of the valley keeps every tree and rock where it was.
+rim_d = HALF - np.maximum(np.abs(X), np.abs(Z)) + fbm(16, 57, 3) * 2.0
+rim = smooth(17, 9, rim_d)
+h = (h + rim * (17 + fbm(20, 58, 3) * 5)).astype(np.float32)
+bare = smooth(0.02, 0.3, rim)
+w *= 1 - bare
+w[5] += bare
+grass *= 1 - bare
+under &= rim < 0.02
+surface[rim > 0.02] = 1
+gz, gx = np.gradient(h)
+slope = np.degrees(np.arccos(1 / np.sqrt(gx * gx + gz * gz + 1)))
+for species in dispersion:
+    dispersion[species] = [i for i in dispersion[species] if sample(rim, np.array([i[0]]), np.array([i[2]]))[0] < 0.02]
+
 # ---------------------------------------------------------------- output
 h.astype("<f4").tofile(os.path.join(OUT, "altura.bin"))
 u8 = lambda a: np.clip(a * 255 + 0.5, 0, 255).astype(np.uint8)

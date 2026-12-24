@@ -45,6 +45,9 @@ func _use(_player: Node) -> bool:
 	if not is_unlocked():
 		say(locked_text, &"mal")
 		return false
+	if kind == "region" and not RegionDefinition.playable(target):
+		say("Este camino todavía no lleva a ningún lado: esa región llega en una próxima versión.", &"info")
+		return false
 	if GameSession.in_combat:
 		say("No podés cruzar en pleno combate.", &"mal")
 		return false

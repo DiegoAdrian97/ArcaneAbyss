@@ -80,6 +80,9 @@ static func is_turn_in(quest: StringName) -> bool:
 ## Misiones que alguien de este nivel ofrece ahora: [{quest, place}].
 static func offers() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	var root := _root()
+	if root == null or root.has_method(&"layout_map"):
+		return out # en una mazmorra no hay quien ofrezca nada
 	for q: QuestDefinition in Database.all(&"quest"):
 		if q.auto_start or q.giver == &"" or not QuestService.can_start(q.id):
 			continue

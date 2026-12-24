@@ -27,7 +27,7 @@ func _ready() -> void:
 		spawner_id = StringName("%s@%d,%d" % [name, roundi(position.x), roundi(position.z)])
 	EventBus.shrine_activated.connect(_on_rest)
 	EventBus.player_respawned.connect(func() -> void: _on_rest(&""))
-	spawn_group.call_deferred()
+	_spawn_when_ready()
 	for s: Signal in [EventBus.quest_started, EventBus.quest_updated]:
 		s.connect(func(_id: StringName) -> void: _ensure_quest_targets())
 	EventBus.quest_completed.connect(func(_id: StringName) -> void: _quest_step = "") # un contrato repetido vuelve a poblar
@@ -60,6 +60,12 @@ func is_dead_slot(i: int) -> bool:
 		return false
 	return respawn != "day" or GameSession.world.day <= int(killed[key])
 
+## Recién cargada la región, la física todavía no conoce el suelo ni las paredes.
+func _spawn_when_ready() -> void:
+	for i in 2:
+		await get_tree().physics_frame
+	spawn_group()
+
 func spawn_group() -> void:
 	if enemy_ids.is_empty() or not is_inside_tree():
 		return
@@ -78,12 +84,28 @@ func spawn_group() -> void:
 		var variant := StringName("%s_%s" % [id, SUFFIX.get(region_tag, region_tag)])
 		if region_tag != &"" and Database.get_def(&"enemy", variant):
 			id = variant
-		var pos := EnemyFx.ground_point(get_world_3d(), global_position + Vector3(cos(angle) * dist, 0, sin(angle) * dist))
+		var pos := _free_place(angle, dist)
 		var e := EnemyFactory.spawn(id, level, pos, {"parent": get_parent(), "group": spawner_id, "uid": uid, "elite": elite})
 		if e == null:
 			continue
 		alive.append(e)
 		e.combatant.died.connect(_on_enemy_died.bind(uid, e))
+
+## Con piso y sin nada encima (roca, tronco, casa). Si todo está tapado, el centro del grupo.
+func _free_place(angle: float, dist: float) -> Vector3:
+	var space := get_world_3d().direct_space_state
+	var ball := SphereShape3D.new()
+	ball.radius = 0.45
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = ball
+	q.collision_mask = 1
+	for i in 8:
+		var a := angle + i * TAU / 8.0
+		var pos := EnemyFx.ground_point(get_world_3d(), global_position + Vector3(cos(a) * dist, 0, sin(a) * dist))
+		q.transform.origin = pos + Vector3.UP * 1.1
+		if space.intersect_shape(q, 1).is_empty():
+			return pos
+	return EnemyFx.ground_point(get_world_3d(), global_position)
 
 func _on_enemy_died(_hit: HitInfo, uid: StringName, e: Enemy) -> void:
 	GameSession.world.killed_unique[uid] = GameSession.world.day

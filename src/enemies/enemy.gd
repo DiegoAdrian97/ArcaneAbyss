@@ -587,9 +587,6 @@ func _move(delta: float) -> void:
 	velocity.y = 0.0 if flying or is_on_floor() else velocity.y - GRAVITY * delta
 	move_and_slide()
 	_check_stuck(delta, want.length())
-	if global_position.y < home.y - 30.0:
-		global_position = home
-		velocity = Vector3.ZERO
 	if quadruped and model and is_on_floor():
 		var n := global_basis.inverse() * get_floor_normal()
 		var x := Vector3.FORWARD.cross(n)
@@ -603,6 +600,11 @@ func _check_stuck(delta: float, wanted: float) -> void:
 	_stuck_time += delta
 	if _stuck_time < 1.0:
 		return
+	var ground := World.ground_y(global_position)
+	if global_position.y < ground - 1.5 or global_position.y < home.y - 30.0:
+		global_position = Vector3(global_position.x, ground + 0.1, global_position.z) if ground > -INF else home
+		velocity = Vector3.ZERO
+		reset_physics_interpolation()
 	if wanted > 0.5 and state != &"ataque" and global_position.distance_to(_stuck_from) < 0.3:
 		_sidestep = 0.7
 		_strafe = -_strafe

@@ -105,9 +105,14 @@ static func glow_material(col: Color, energy: float, alpha: float = 1.0) -> Stan
 	return m
 
 static func ground_point(world: World3D, pos: Vector3, depth: float = 30.0) -> Vector3:
+	# En ladera, un punto a la altura del centro del grupo queda enterrado: el rayo saldría de abajo de la tierra.
+	var ground := World.ground_y(pos)
+	pos.y = maxf(pos.y, ground)
 	var q := PhysicsRayQueryParameters3D.create(pos + Vector3.UP * 1.5, pos + Vector3.DOWN * depth, 1)
 	var hit := world.direct_space_state.intersect_ray(q)
-	return hit.position if hit else pos
+	if hit:
+		return hit.position
+	return Vector3(pos.x, ground, pos.z) if ground > -INF else pos
 
 ## Lugar donde puede aparecer alguien que viene de `from`: nunca del otro lado de una pared ni sobre un vacío.
 static func free_spot(world: World3D, from: Vector3, want: Vector3) -> Vector3:

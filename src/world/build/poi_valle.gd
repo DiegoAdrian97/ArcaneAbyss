@@ -320,7 +320,9 @@ func mina() -> Node3D:
 	for v: Array in [[99, 74], [92, 98], [106, 96]]:
 		kit.resource(p, "mineral", v[0], v[1])
 	_elevator(p, 100.0, 72.0)
-	kit.shrine(p, "mina", "Santuario de la Mina", 83, 92)
+	# Lejos de los bichos: se llega viajando y tiene que ser un lugar tranquilo.
+	kit.shrine(p, "mina", "Santuario de la Mina", 76, 98)
+	clear(76, 98, 3.5)
 	clear(107, 85, 7.0)
 	kit.trigger(p, "mina_vieja", 100, 85, Vector3(28, 10, 28), "Mina Vieja")
 	kit.spawner(p, "mina", 96, 84, ["esbirro_oseo"], 3, 3, 4, 7.0)
@@ -400,7 +402,8 @@ func cueva() -> Node3D:
 	var zone: TriggerZone = p.get_node("Zona_cueva_luces")
 	zone.reverb = &"cueva"
 	kit.shrine(p, "cueva", "Santuario de las Luces", -168, 70)
-	kit.spawner(p, "cueva", -160, 62, ["acechador", "esbirro_oseo"], 2, 4, 5, 5.0)
+	clear(-168, 70, 3.5)
+	kit.spawner(p, "cueva", -178, 46, ["acechador", "esbirro_oseo"], 2, 4, 5, 5.0)
 	return p
 
 
@@ -439,7 +442,9 @@ func salida_sur() -> Node3D:
 		beam.rotation.z = 0.5 - k * 0.45
 		beam.name = "Puntal"
 		kit.add(rubble, beam, -6.0 + k * 6.0, 234.5)
-	_flag(p, rubble, "paso_agujas")
+	# Sin ciudad del otro lado, el derrumbe se queda: abrir el paso llevaría a la nada.
+	if ResourceLoader.exists("res://scenes/regions/ciudad.tscn"):
+		_flag(p, rubble, "paso_agujas")
 	var gate := Portal.new()
 	gate.target = &"ciudad"
 	gate.target_entry = &"puerta_norte"

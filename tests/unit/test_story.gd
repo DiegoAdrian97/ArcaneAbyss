@@ -6,6 +6,26 @@ const EFF := ["quest_start", "quest_skip", "choice", "flag", "reputation", "reso
 const SCREENS := ["comercio", "banco_hechizos", "epilogo"]
 const TALK := ["charla_", "presentacion_orden", "entrega_mineral"]
 
+func reset() -> void:
+	RegionDefinition.story_test = true
+	super()
+
+func cleanup() -> void:
+	RegionDefinition.story_test = false
+	super()
+
+func test_story_waits_for_missing_regions() -> void:
+	RegionDefinition.story_test = false
+	var c := GameSession.character
+	for q: StringName in [&"m1_despertar", &"m2_fractura", &"m3_runa", &"m4_cripta", &"m5_custodio"]:
+		c.quests[q] = {&"state": &"completada", &"step": 99, &"progress": 0}
+	c.quests[&"m6_agujas"] = {&"state": &"activa", &"step": 0, &"progress": 0}
+	QuestService.check_auto_start()
+	eq(QuestService.state(&"m6_agujas"), &"", "sin la ciudad hecha, la historia no manda ahí")
+	RegionDefinition.story_test = true
+	QuestService.check_auto_start()
+	eq(QuestService.state(&"m6_agujas"), &"activa", "cuando la ciudad existe, arranca sola")
+
 func _quests() -> Array:
 	return Database.all(&"quest").filter(func(q: QuestDefinition) -> bool: return not String(q.id).begins_with("t_"))
 

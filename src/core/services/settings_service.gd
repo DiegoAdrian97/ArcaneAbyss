@@ -52,7 +52,7 @@ func load_settings() -> void:
 		if int(cfg.get_value("meta", "version", 1)) < 2 and _binds[&"personaje"] == "k:C" and conflict(&"personaje", "k:P") == &"":
 			_binds[&"personaje"] = "k:P"
 		# Una tecla que el jugador ya usaba para otra cosa manda: ese consumible queda sin asignar.
-		if int(cfg.get_value("meta", "version", 1)) < 2:
+		if int(cfg.get_value("meta", "version", 1)) < 3:
 			for action: StringName in [&"consumible_1", &"consumible_2", &"consumible_3"]:
 				if conflict(action, _binds[action]) != &"":
 					_binds[action] = ""

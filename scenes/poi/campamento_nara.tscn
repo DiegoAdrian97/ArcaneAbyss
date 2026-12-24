@@ -50,16 +50,16 @@ billboard_mode = 3
 [sub_resource type="QuadMesh" id="QuadMesh_cc1rl"]
 material = SubResource("StandardMaterial3D_n6iv8")
 
-[node name="CampamentoNara" type="Node3D" unique_id=1933465615]
+[node name="CampamentoNara" type="Node3D" unique_id=647177940]
 
 [node name="fogata" parent="." unique_id=2061547776 instance=ExtResource("1_oiybx")]
 
-[node name="Llama" type="Node3D" parent="." unique_id=1538710588]
+[node name="Llama" type="Node3D" parent="." unique_id=37957294]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10000038, 0)
 script = ExtResource("2_2skar")
 size = 1.2
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=223340665]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1086637570]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1999998, 0)
 light_color = Color(1, 0.55, 0.22, 1)
 light_energy = 3.0
@@ -67,7 +67,7 @@ omni_range = 14.0
 script = ExtResource("3_ft52n")
 parpadeo = 0.14
 
-[node name="Humo" type="GPUParticles3D" parent="." unique_id=2107508606]
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=1279562814]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1999998, 0)
 cast_shadow = 0
 visibility_range_end = 320.0
@@ -90,36 +90,36 @@ transform = Transform3D(-0.8444764, 0, -0.53559273, 0, 1, 0, 0.53559273, 0, -0.8
 [node name="caja" parent="." unique_id=1810059075 instance=ExtResource("7_ac78w")]
 transform = Transform3D(-0.98677087, 0, -0.16212103, 0, 1, 0, 0.16212103, 0, -0.98677087, -7, 0.12270641, 1)
 
-[node name="campamento_cofre" type="Area3D" parent="." unique_id=1943068088]
+[node name="campamento_cofre" type="Area3D" parent="." unique_id=279436383]
 transform = Transform3D(0.62161, 0, 0.7833269, 0, 1, 0, -0.7833269, 0, 0.62161, -6.5, 0.13045597, -5.800003)
 script = ExtResource("8_v28p7")
 level = 3
 uid = &"valle/campamento_cofre"
 
-[node name="nota_05" type="Area3D" parent="." unique_id=646646910]
+[node name="nota_05" type="Area3D" parent="." unique_id=858717356]
 transform = Transform3D(0.0010285495, 0, -0.99999946, 0, 1, 0, 0.99999946, 0, 0.0010285495, 3, 0.14977646, -2)
 script = ExtResource("9_cwbpc")
 dialogue_id = &"nota_05"
 uid = &"valle/nota_05"
 
-[node name="Npc_nara" parent="." unique_id=2062065194 instance=ExtResource("10_dd28o")]
+[node name="Npc_nara" parent="." unique_id=1703852922 instance=ExtResource("10_dd28o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.11523819, 2)
 npc_id = &"nara"
 
-[node name="santuario_nara" type="Area3D" parent="." unique_id=782760442]
+[node name="santuario_nara" type="Area3D" parent="." unique_id=1054822779]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.22731304, -8)
 script = ExtResource("11_nuu8w")
 shrine_name = "Santuario del Campamento"
 uid = &"valle/santuario_nara"
 
-[node name="Zona_campamento_nara" type="Area3D" parent="." unique_id=763275143]
+[node name="Zona_campamento_nara" type="Area3D" parent="." unique_id=949740228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("12_jfk2v")
 reach_id = &"campamento_nara"
 size = Vector3(26, 8, 26)
 title = "Campamento de Nara"
 
-[node name="Spawner_nara" type="Node3D" parent="." unique_id=386564910]
+[node name="Spawner_nara" type="Node3D" parent="." unique_id=1078264381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.58539295, 13)
 script = ExtResource("13_rd25r")
 spawner_id = &"valle/nara"

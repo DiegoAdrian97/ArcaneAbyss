@@ -4,7 +4,7 @@ extends RefCounted
 
 const SECONDS := 10.0
 ## Lo que la pista de un paso ya enseñó no se repite como consejo.
-const TAUGHT := {"{inventario}": &"inventario", "{esquivar}": &"esquivar", "{secundario}": &"combate"}
+const TAUGHT := {"{inventario}": &"inventario", "{esquivar}": &"esquivar"}
 
 var _hud: Control
 var _queue: Array[StringName] = []
@@ -77,7 +77,7 @@ func text_of(id: StringName) -> String:
 func _potion() -> String:
 	var c := GameSession.character
 	for i in c.consumables.size():
-		if InventoryService.count_of(c.consumables[i]) > 0 and _heals(c.consumables[i]) and UiKit.key_label(StringName("consumible_%d" % (i + 1))) != "":
+		if InventoryService.count_of(c.consumables[i]) > 0 and _heals(c.consumables[i]) and SettingsService.binding(StringName("consumible_%d" % (i + 1))) != "":
 			return "{consumible_%d} toma la poción y te cura. Los cuadritos sobre la vida son tus consumibles." % (i + 1)
 	for it: ItemInstance in c.inventory:
 		if _heals(it.base_id):

@@ -53,6 +53,7 @@ func attack(origin: Vector3, dir: Vector3) -> void:
 	var s := MagicUtil.copy_spec(spec)
 	s.form = &"proyectil"
 	s.damage *= BOLT_MULT
+	s.basic = true
 	s.speed = 38.0
 	s.range = Formulas.MAX_CAST_RANGE
 	s.radius = 0.3

@@ -14,7 +14,7 @@ count = 10
 [resource]
 script = ExtResource("1_xsyn5")
 act = 0
-region = &"ciudad"
+region = &"valle"
 level = 10
 steps = Array[ExtResource("2_4ujgj")]([SubResource("Resource_xsyn5")])
 rewards = {

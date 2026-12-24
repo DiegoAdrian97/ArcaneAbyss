@@ -62,8 +62,14 @@ func start(id: StringName) -> bool:
 
 func check_auto_start() -> void:
 	for q: QuestDefinition in Database.all(&"quest"):
-		if q.auto_start and state(q.id) == &"":
+		if not q.auto_start:
+			continue
+		# La historia no manda a una región que esta versión no tiene; al llegar, la misión arranca sola.
+		var ready := RegionDefinition.playable(q.region)
+		if state(q.id) == &"" and ready:
 			start(q.id)
+		elif not ready and _c.quests.get(q.id) == {&"state": &"activa", &"step": 0, &"progress": 0}:
+			_c.quests.erase(q.id)
 
 ## Omitir (tutorial): completa sin pasos, con recompensas.
 func skip(id: StringName) -> bool:

@@ -93,3 +93,12 @@ func test_migration_and_tolerance() -> void:
 	_corrupt(SaveService.path(1), JSON.stringify({"schema": 99, "character": {}, "world": {}}))
 	eq(SaveService.load(1), ERR_FILE_CORRUPT, "versión futura")
 	_clean()
+
+func test_followed_quest_survives_save() -> void:
+	var c := GameSession.character
+	c.quests.clear()
+	for q: StringName in [&"s2_herramientas", &"m2_fractura", &"contrato_huesos"]:
+		c.quests[q] = {&"state": &"activa", &"step": 0, &"progress": 0}
+	eq(SaveService.save(1), OK, "guardar")
+	eq(SaveService.load(1), OK, "cargar")
+	eq(QuestService.active_quests()[0], &"s2_herramientas", "la misión seguida sigue primera")

@@ -13,6 +13,7 @@ var goals: Array[Dictionary] = []
 var marks: Array[Dictionary] = []
 var _rooms: Array[Rect2] = []
 var _tex: Texture2D
+var _tex_region: StringName
 var _wait := 0.0
 
 func _init() -> void:
@@ -33,19 +34,21 @@ func apply() -> void:
 func collect() -> void:
 	marks.clear()
 	_rooms.clear()
-	_tex = null
 	var p := GameSession.player
 	if not is_instance_valid(p) or not is_instance_valid(World.current) or not is_instance_valid(World.current.level_root):
 		return
 	var root := World.current.level_root
 	if root.has_method(&"layout_map"):
+		_tex = null
+		_tex_region = &""
 		for r: Dictionary in (root.call(&"layout_map") as Dictionary).rooms:
 			if r.visited or r.current:
 				_rooms.append(Rect2(Vector2(r.rect.position) * RoomTemplate.CELL, Vector2(r.rect.size) * RoomTemplate.CELL))
-	else:
-		var path := "res://assets/regions/%s/mapa.png" % GameSession.world.region
-		if ResourceLoader.exists(path):
-			_tex = load(path)
+	elif _tex_region != GameSession.world.region:
+		# Una vez por región: si se suelta, se vuelve a leer y descomprimir del disco.
+		_tex_region = GameSession.world.region
+		var path := "res://assets/regions/%s/mapa.png" % _tex_region
+		_tex = load(path) if ResourceLoader.exists(path) else null
 	for n: Node in get_tree().get_nodes_in_group(&"interactable"):
 		if n is Shrine:
 			marks.append({"node": n, "kind": &"santuario"})

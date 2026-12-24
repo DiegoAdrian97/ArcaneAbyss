@@ -307,8 +307,7 @@ func map_note(id: StringName) -> String:
 	if RegionMap.marks_of(id).any(func(m: Dictionary) -> bool: return not m.later):
 		return ""
 	var q := Database.get_def(&"quest", id) as QuestDefinition
-	var region := Database.get_def(&"region", q.region) as RegionDefinition
-	if region and not ResourceLoader.exists(region.scene_path):
+	if not RegionDefinition.playable(q.region):
 		return "Esa región llega en una próxima versión."
 	var where: String = IN_REGION.get(q.region, "otra región")
 	if is_instance_valid(World.current) and World.current.level_root and World.current.level_root.has_method(&"layout_map"):

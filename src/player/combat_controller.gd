@@ -232,6 +232,11 @@ func _advance(cmd: PlayerCommand, released: int, delta: float) -> void:
 			if _t >= 0.3:
 				action = &""
 
+## Abrir un menú suelta lo que se estaba cargando sin dispararlo ni gastarlo.
+func drop_charge() -> void:
+	if action in [&"spell_charge", &"staff_charge", &"bow", &"heavy_charge"]:
+		cancel()
+
 func cancel() -> void:
 	action = &""
 	_buffered = false

@@ -160,12 +160,16 @@ func case_combo() -> void:
 	await equip(&"arma_principal", &"espada_hierro")
 	await place(Vector3(0, 0.05, -0.6))
 	var base: float = player.combatant.stats.get_stat(&"dano_arma")
+	player.combatant.stats.add_mod(&"sim_combo", &"mana_regen", -6.0)
+	player.combatant.mana = 0.0
 	await press(PlayerCommand.ATTACK)
 	await step(0.2)
 	await press(PlayerCommand.ATTACK)
 	await step(0.4)
 	await press(PlayerCommand.ATTACK)
 	await step(1.2)
+	player.combatant.stats.remove_source(&"sim_combo")
+	ok(absf(player.combatant.mana - 15.0) < 0.1, "cada tajo que acierta devuelve 5 %% del maná: %.1f" % player.combatant.mana)
 	ok(hits.size() == 3, "3 golpes de combo, fueron %d %s" % [hits.size(), hits])
 	if hits.size() == 3:
 		ok(hits[0] > base * 0.8 and absf(hits[2] / hits[0] - 1.35) < 0.01, "daño del combo %s (arma %.1f)" % [hits, base])

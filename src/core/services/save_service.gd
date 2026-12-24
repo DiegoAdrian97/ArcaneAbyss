@@ -58,7 +58,8 @@ func snapshot() -> Dictionary:
 		"character": GameSession.character.to_dict(), "world": GameSession.world.to_dict()}
 
 func save(slot: int) -> Error:
-	var err := write(path(slot), JSON.stringify(snapshot(), "\t", true, true))
+	# Sin ordenar las claves: la misión que se sigue es la primera de la lista.
+	var err := write(path(slot), JSON.stringify(snapshot(), "\t", false, true))
 	if err != OK:
 		EventBus.toast.emit("No se pudo guardar", &"mal")
 	return err

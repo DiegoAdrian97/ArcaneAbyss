@@ -61,6 +61,7 @@ var _step_distance := 0.0
 var _water: int = 0
 var _death_left := 0.0
 var _knock := Vector3.ZERO
+var _firm := Transform3D.IDENTITY ## último lugar con suelo
 ## Acumulados para el tutorial. Se avisa cada vez que se completan: el paso puede empezar más tarde.
 var _tick_look := Vector2.ZERO
 var _looked := 0.0
@@ -84,6 +85,7 @@ func _ready() -> void:
 	look_yaw = rotation.y
 	_tick_look = Vector2(look_yaw, look_pitch)
 	respawn_point = global_transform
+	_firm = global_transform
 	($WaterSensor as Area3D).area_entered.connect(_on_area.bind(1))
 	($WaterSensor as Area3D).area_exited.connect(_on_area.bind(-1))
 	EventBus.player_died.connect(_on_died)
@@ -207,6 +209,7 @@ func _move(cmd: PlayerCommand, pressed: int, delta: float) -> void:
 	move_and_slide()
 	_apply_forces(delta)
 	_after_move(delta)
+	_rescue()
 
 func _on_hurt(hit: HitInfo, result: HitResult) -> void:
 	if hit.knockback <= 0.0 or hit.tags.has(&"dot"):
@@ -362,18 +365,42 @@ func _tick_dead(delta: float) -> void:
 		if _death_left <= 0.0:
 			respawn()
 
+## Aparece en un lugar nuevo, quieto: la caída que traía no cuenta al llegar.
+func place(at: Transform3D) -> void:
+	global_transform = at
+	look_yaw = rotation.y
+	velocity = Vector3.ZERO
+	_fall_speed = 0.0
+	_was_on_floor = true
+	_knock = Vector3.ZERO
+	combat.cancel()
+	reset_physics_interpolation()
+	head.snap()
+	_firm = at
+
+## Red de seguridad: si algo te deja bajo tierra o cayendo sin fin, volvés al último lugar firme. No mata.
+func _rescue() -> void:
+	if modo_vuelo:
+		return
+	if is_on_floor() and velocity.length() < 12.0:
+		if global_position.distance_to(_firm.origin) > 4.0:
+			_firm = global_transform
+		return
+	var ground := World.ground_y(global_position)
+	var lost := global_position.y < ground - 2.0 if ground > -INF else global_position.y < _firm.origin.y - 40.0
+	if lost:
+		# Bajo el terreno se sale por arriba; si el último lugar firme quedó cerca, ahí.
+		var to := _firm
+		if ground > -INF and Vector2(global_position.x - to.origin.x, global_position.z - to.origin.z).length() > 12.0:
+			to.origin = Vector3(global_position.x, ground + 0.1, global_position.z)
+		place(to)
+
 ## La penalización de recursos ya la aplicó GameSession al morir.
 func respawn() -> void:
 	if not dead:
 		return
 	dead = false
-	global_transform = respawn_point
-	look_yaw = rotation.y
+	place(respawn_point)
 	look_pitch = 0.0
-	velocity = Vector3.ZERO
-	_fall_speed = 0.0
-	_knock = Vector3.ZERO
 	combatant.refill()
-	reset_physics_interpolation()
-	head.snap()
 	EventBus.player_respawned.emit()
