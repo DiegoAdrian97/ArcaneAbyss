@@ -125,7 +125,11 @@ func apply_routine(hour: float, teleport: bool = false) -> void:
 	var e := routine_entry(def.routine, hour)
 	routine_anim = StringName(e.get("anim", "idle"))
 	var at := spot(_story_point(StringName(e.get("point", ""))))
-	goal = at.global_position if at else _home.origin
+	var new_goal := at.global_position if at else _home.origin
+	# shortcut: la navmesh no entra a lo de Ysra (puerta angosta); entra y sale sin caminar.
+	if _indoors(goal) or _indoors(new_goal):
+		teleport = teleport or new_goal.distance_to(global_position) > 0.7
+	goal = new_goal
 	if teleport:
 		global_position = goal
 		walking = false
@@ -141,6 +145,11 @@ func _story_point(point: StringName) -> StringName:
 	if step == null:
 		return point
 	return &"casa_ysra_cama" if step.id in [&"mirar", &"mover", &"saltar", &"hablar"] else &"casa_ysra_patio"
+
+func _indoors(at: Vector3) -> bool:
+	return [&"casa_ysra_cama", &"casa_ysra_cocina"].any(func(n: StringName) -> bool:
+		var s := spot(n)
+		return s != null and s.global_position.distance_to(at) < 0.5)
 
 ## normal | miedo (combate cerca) | reverencia (jugador temible)
 func mood() -> StringName:
@@ -231,7 +240,7 @@ func _physics_process(delta: float) -> void:
 	var feeling := mood()
 	velocity = Vector3(0, velocity.y - 16.0 * delta if not is_on_floor() else 0.0, 0)
 	if feeling == &"miedo":
-		play(&"cower")
+		play(&"afraid")
 		_face(global_position * 2.0 - p.global_position, delta * 6.0)
 	elif walking and _talk_left <= 0.0:
 		var next := _nav.get_next_path_position()
