@@ -1,13 +1,17 @@
 """Toolbox de sintesis: filtros, resonadores modales, voces, granos, reverb y E/S."""
+import os
 import struct
+import subprocess
 import zlib
 
 import numpy as np
 from numba import njit
 from scipy import signal
+from scipy.ndimage import minimum_filter1d, uniform_filter1d
 
 SR = 44100
 TAU = 2 * np.pi
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 _rng = np.random.default_rng(0)
 
 
@@ -432,3 +436,48 @@ def lufs(x):
     p = 10 ** (l / 10)
     rel = 10 * np.log10(p.mean()) - 10
     return float(10 * np.log10(p[l > rel].mean()))
+
+
+def write_ogg(path, x, loop=True):
+    """OGG Vorbis q5 estereo + .import con el loop (si no existe: Godot le agrega el uid)."""
+    pcm = np.clip(x, -1, 1).astype("<f4").tobytes()
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-",
+                    "-c:a", "libvorbis", "-q:a", "5", "-map_metadata", "-1", "-fflags", "+bitexact",
+                    "-flags:a", "+bitexact", path], input=pcm, check=True)
+    imp = path + ".import"
+    flag = "true" if loop else "false"
+    if os.path.exists(imp):
+        with open(imp) as fh:
+            if f"\nloop={flag}\n" in fh.read():
+                return
+    res = "res://" + os.path.relpath(path, ROOT).replace(os.sep, "/")
+    with open(imp, "w") as fh:
+        fh.write(f'[remap]\n\nimporter="oggvorbisstr"\ntype="AudioStreamOggVorbis"\n\n[deps]\n\nsource_file="{res}"\n\n'
+                 f'[params]\n\nloop={flag}\nloop_offset=0\nbpm=0\nbeat_count=0\nbar_beats=4\n')
+
+
+def master(x, target, loop=True, ceiling=-3.0, comp=True):
+    """EQ suave, compresion lenta, loudness objetivo y limitador. Circular si es loop."""
+    pad = min(len(x), ns(3.0))
+    y = np.concatenate([x[-pad:], x, x[:pad]]) if loop else np.concatenate([np.zeros((pad, 2)), x, np.zeros((pad, 2))])
+    y = hp(y, 28)
+    y += 0.18 * hp(y, 6500, 1) - 0.12 * bp(y, 220, 420, 1)  # aire arriba, menos barro
+    if comp:
+        k = ns(0.05)
+        power = np.convolve(np.mean(y ** 2, axis=1), np.ones(k) / k, "same")
+        lvl = np.sqrt(signal.sosfiltfilt(_sos("lowpass", 3, 1), power).clip(1e-10))
+        th = np.percentile(lvl, 75)
+        y *= (np.maximum(lvl / th, 1.0) ** (1 / 2.2 - 1))[:, None]
+    y *= 10 ** ((target - lufs(y[pad:pad + len(x)])) / 20)
+    ceil = 10 ** ((ceiling - 0.6) / 20)  # margen para el sobrepico de Vorbis
+    over = np.maximum(np.abs(y).max(axis=1) / ceil, 1.0)
+    if over.max() > 1:  # limitador con anticipacion: la ganancia baja antes del pico
+        k = ns(0.004)
+        g = minimum_filter1d(1 / over, 2 * k + 1)
+        g = uniform_filter1d(g, k)
+        y *= g[:, None]
+    y = np.clip(y[pad:pad + len(x)], -ceil, ceil)
+    if not loop:
+        y[:ns(0.004)] *= np.linspace(0, 1, ns(0.004))[:, None]
+        y[-ns(0.05):] *= np.linspace(1, 0, ns(0.05))[:, None]
+    return y
