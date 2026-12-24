@@ -19,10 +19,21 @@ var _sprint_toggle := false
 var _secondary_toggle := false
 var _skill_toggles: int = 0
 var _shift_held: float = 0.0
+## Acciones que venían apretadas al cerrarse una pantalla: se ignoran hasta soltarlas.
+var _stale: Dictionary = {}
 
 func _ready() -> void:
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	var ui := get_node_or_null(^"/root/UiManager")
+	if ui:
+		ui.connect(&"screen_closed", _on_screen_closed)
+
+## La tecla que cerró el diálogo (1-4, F, clic) no tiene que gastar una poción ni volver a hablar.
+func _on_screen_closed(_id: StringName) -> void:
+	for action: StringName in PLAIN.keys() + SKILLS.keys():
+		if Input.is_action_pressed(action) or Input.is_action_just_pressed(action):
+			_stale[action] = true
 
 func _ui_open() -> bool:
 	var ui := get_node_or_null(^"/root/UiManager")
@@ -66,6 +77,10 @@ func build_command(delta: float) -> PlayerCommand:
 
 ## just_pressed cubre toques más cortos que un tick.
 func _down(action: StringName) -> bool:
+	if _stale.has(action):
+		if not Input.is_action_pressed(action):
+			_stale.erase(action)
+		return false
 	return Input.is_action_pressed(action) or Input.is_action_just_pressed(action)
 
 func _dodge_and_sprint(cmd: PlayerCommand, delta: float) -> void:
@@ -111,6 +126,6 @@ func _skills(cmd: PlayerCommand) -> void:
 			if _down(action):
 				cmd.buttons |= bit
 			continue
-		if Input.is_action_just_pressed(action):
+		if Input.is_action_just_pressed(action) and not _stale.erase(action):
 			_skill_toggles ^= bit
 		cmd.buttons |= _skill_toggles & bit

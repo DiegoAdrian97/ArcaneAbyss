@@ -47,8 +47,12 @@ func _ready() -> void:
 
 func _apply_quality() -> void:
 	var quality := get_node(^"/root/GfxQuality")
-	_dist = float(quality.call(&"get_value", "pasto_dist"))
-	_density = float(quality.call(&"get_value", "pasto_densidad"))
+	var dist := float(quality.call(&"get_value", "pasto_dist"))
+	var density := float(quality.call(&"get_value", "pasto_densidad"))
+	if dist == _dist and density == _density and _center.x != 99999:
+		return
+	_dist = dist
+	_density = density
 	for key: Vector2i in _cells.keys():
 		_release(key)
 	_center = Vector2i(99999, 99999)

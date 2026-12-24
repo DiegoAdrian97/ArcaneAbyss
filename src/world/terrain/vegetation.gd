@@ -16,7 +16,7 @@ const SPECIES: Dictionary = {
 }
 ## class -> [lod0 end, lod1 end, lod2 end, near cell size, shadows]
 const CLASSES: Dictionary = {
-	"arbol": [45.0, 100.0, 420.0, 32.0, true], "roca": [70.0, 160.0, 420.0, 64.0, true],
+	"arbol": [32.0, 90.0, 420.0, 32.0, true], "roca": [70.0, 160.0, 420.0, 64.0, true],
 	"medio": [45.0, 100.0, 0.0, 32.0, true], "chico": [30.0, 55.0, 0.0, 16.0, false],
 }
 const BODY_CELL := 32.0
@@ -49,6 +49,10 @@ static func model(species: String) -> Dictionary:
 			var lod := String(mi.name).get_slice("_lod", 1)
 			if String(mi.name).contains("_lod"):
 				lods[clampi(int(lod), 0, 2)] = mi.mesh
+				var far_mat := mi.mesh.surface_get_material(0) as BaseMaterial3D
+				if lod == "2" and far_mat != null and far_mat.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+					# El color de vértice trae alfa 0 (máscara de viento): multiplicado, borraba la silueta entera.
+					far_mat.vertex_color_use_as_albedo = false
 			elif lods[0] == null:
 				lods[0] = mi.mesh
 		var shapes: Array = []
@@ -61,10 +65,34 @@ static func model(species: String) -> Dictionary:
 			shapes.append([cs.shape, xf])
 		root.free()
 		if lods[0] != null:
-			out = {"lods": lods, "shapes": shapes, "scale": float(o[1]), "class": spec[0]}
+			out = {"lods": lods, "shapes": shapes, "scale": float(o[1]), "class": spec[0],
+				"shadow": _shadow_mesh(lods[2], species) if spec[0] == "arbol" and lods[2] != null else null}
 			break
 	_models[species] = out
 	return out
+
+
+## Silueta que proyecta la sombra de un árbol: los dos planos cruzados de la LOD2 más la copa acostada.
+static func _shadow_mesh(silhouette: Mesh, species: String) -> Mesh:
+	if species.begins_with("arbol_muerto"):
+		return silhouette
+	var box := silhouette.get_aabb()
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.append_from(silhouette, 0, Transform3D.IDENTITY)
+	# La mitad de arriba de la textura (0..0.5 en U = primer plano) es solo copa.
+	var r := box.size.x * 0.46
+	var y := box.position.y + box.size.y * 0.55
+	var base := (silhouette as ArrayMesh).surface_get_array_len(0)
+	for c: Array in [[-r, -r, 0.0, 0.0], [r, -r, 0.5, 0.0], [r, r, 0.5, 0.55], [-r, r, 0.0, 0.55]]:
+		st.set_uv(Vector2(c[2], c[3]))
+		st.set_normal(Vector3.UP)
+		st.add_vertex(Vector3(c[0], y, c[1]))
+	for i: int in [0, 1, 2, 0, 2, 3]:
+		st.add_index(base + i)
+	var mesh := st.commit()
+	mesh.surface_set_material(0, silhouette.surface_get_material(0))
+	return mesh
 
 
 static func transform_of(list: PackedFloat32Array, i: int, factor: float) -> Transform3D:
@@ -99,15 +127,20 @@ func _add_species(m: Dictionary, list: PackedFloat32Array) -> void:
 			for s: Array in m["shapes"]:
 				solids.append([s[0], xf * (s[1] as Transform3D)])
 	var lods: Array = m["lods"]
+	# La sombra de un árbol sale de su silueta (4 triángulos): dibujar cada hoja en el mapa de sombras
+	# costaba más de la mitad del cuadro en el bosque.
+	var proxy := m["shadow"] as Mesh
 	for cell: Vector2i in near:
-		_batch(lods[0], near[cell], 0.0, cls[0], cls[4])
-		_batch(lods[1] if lods[1] != null else lods[0], near[cell], cls[0], cls[1], cls[4] and m["class"] != "medio")
+		_batch(lods[0], near[cell], 0.0, cls[0], cls[4] and proxy == null)
+		_batch(lods[1] if lods[1] != null else lods[0], near[cell], cls[0], cls[1], cls[4] and m["class"] != "medio" and proxy == null)
+		if proxy != null:
+			_batch(proxy, near[cell], 0.0, cls[1], true).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	if float(cls[2]) > 0.0 and lods[2] != null:
 		for cell: Vector2i in far:
 			_batch(lods[2], far[cell], cls[1], cls[2], false)
 
 
-func _batch(mesh: Mesh, list: Array, begin: float, end: float, shadows: bool) -> void:
+func _batch(mesh: Mesh, list: Array, begin: float, end: float, shadows: bool) -> MultiMeshInstance3D:
 	var center := Vector3.ZERO
 	for xf: Transform3D in list:
 		center += xf.origin
@@ -128,6 +161,7 @@ func _batch(mesh: Mesh, list: Array, begin: float, end: float, shadows: bool) ->
 	if not shadows:
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mmi)
+	return mmi
 
 
 func _physics_process(delta: float) -> void:

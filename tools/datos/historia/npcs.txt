@@ -129,7 +129,7 @@ $ 6|herreria reparar|espada_hierro escudo_madera escudo_hierro arco_caza placas_
 > Sos imposible.|||
 # herr|Dejé las herramientas en la Mina Vieja. No salí corriendo: me retiré con apuro.
 > Te las traigo.|gracias_h|q:s2_herramientas=|start:s2_herramientas
-> Acá las tenés.|devuelve||notify:charla_bram_herramientas
+> Acá las tenés.|devuelve|step:s2_herramientas=entregar|notify:charla_bram_herramientas
 > Otro día.|||
 # gracias_h|No te lo pedí. Si vas, el martillo de mango negro es el que importa. Era de mi viejo.
 > Lo encuentro.|||
@@ -843,8 +843,8 @@ $ 8|encantamiento|anillo_cobre anillo_plata anillo_hierro_frio anillo_obsidiana 
 > Entregar mineral.|mineral|step:contrato_mineral=entregar;res:mineral=30|
 > Dejar el tablón.|||
 # cerca|Trabajos a un día de camino.
-> Colmillos: seis acechadores.||!q:contrato_acechadores=activa;q:m6_agujas=completada|start:contrato_acechadores
-> Cementerio: diez esbirros.||!q:contrato_huesos=activa;q:m6_agujas=completada|start:contrato_huesos
+> Colmillos: seis acechadores.||!q:contrato_acechadores=activa;q:m2_fractura=completada|start:contrato_acechadores
+> Cementerio: diez esbirros.||!q:contrato_huesos=activa;q:m5_custodio=completada|start:contrato_huesos
 > Sin licencia: cinco hechiceros.||!q:contrato_magos=activa;q:m6_agujas=completada|start:contrato_magos
 > Visitas: tres invocadores.||!q:contrato_invocadores=activa;q:m6_agujas=completada|start:contrato_invocadores
 > Volver.|inicio||
@@ -852,7 +852,7 @@ $ 8|encantamiento|anillo_cobre anillo_plata anillo_hierro_frio anillo_obsidiana 
 > Marjal: cinco espectros.||!q:contrato_marjal=activa;q:m7_ecos=completada|start:contrato_marjal
 > Cordillera: cuatro guardianes.||!q:contrato_nieve=activa;q:m8_cristal=completada|start:contrato_nieve
 > Con nombre: dos de élite.||!q:contrato_elite=activa;q:m7_ecos=completada|start:contrato_elite
-> Hierro: treinta de mineral.||!q:contrato_mineral=activa;q:m6_agujas=completada|start:contrato_mineral
+> Hierro: treinta de mineral.||!q:contrato_mineral=activa;q:m2_fractura=completada|start:contrato_mineral
 > Volver.|inicio||
 # mineral|Dejás los sacos. Alguien de la Liga los cuenta dos veces.
 > Entregar 30.||step:contrato_mineral=entregar;res:mineral=30|res:mineral=-30; notify:entrega_mineral

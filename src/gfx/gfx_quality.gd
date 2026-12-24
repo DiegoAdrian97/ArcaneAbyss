@@ -32,8 +32,8 @@ const PRESETS: Dictionary = {
 		"contacto": true, "pasto_densidad": 1.0, "pasto_dist": 70.0, "lod": 1.0, "particulas": 1.0, "decals": 256, "aniso": 4},
 }
 ## Effects dropped, in order, when minimum scale is still not enough.
-const STEP_DOWN: Array = [["sdfgi", false], ["ssil", false], ["ssr", false], ["contacto", false], ["ssao_cal", 1],
-	["filtro_sombra", 1], ["vol_tam", 64], ["luces_sombra", 2], ["volumetrica", false], ["ssao", false]]
+const STEP_DOWN: Array = [["sdfgi", false], ["ssil", false], ["ssr", false], ["sombra_tam", 2048], ["contacto", false],
+	["ssao_cal", 1], ["filtro_sombra", 1], ["vol_tam", 64], ["luces_sombra", 2], ["volumetrica", false], ["ssao", false]]
 const BUDGET_MS := 15.5
 const MIN_SCALE := 0.6
 
@@ -105,6 +105,8 @@ func _autotune() -> void:
 	await get_tree().create_timer(4.0).timeout
 	var r := await benchmark(3.0)
 	var gpu_ms := float(r.get("gpu_ms", 0.0))
+	if preset != "medio":
+		return # el jugador (o el medidor) eligió otra mientras tanto
 	if gpu_ms > 0.0 and gpu_ms < 8.0:
 		apply("alto")
 	elif gpu_ms > 22.0:
@@ -166,7 +168,7 @@ func _process(delta: float) -> void:
 		else:
 			_slow_windows += 1
 			# shortcut: effects only step down (never back up) until the preset is re-applied, to avoid oscillation.
-			if _slow_windows >= 6 and _step < STEP_DOWN.size():
+			if _slow_windows >= 2 and _step < STEP_DOWN.size():
 				_slow_windows = 0
 				_values[STEP_DOWN[_step][0]] = STEP_DOWN[_step][1]
 				_step += 1

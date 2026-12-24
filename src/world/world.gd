@@ -87,6 +87,7 @@ func load_region(id: StringName, entry: StringName = &"inicio") -> void:
 	spawn_player(at)
 	LootDrop.restore(drops)
 	_update_ambience()
+	await _warm_up()
 
 func load_dungeon(params: Dictionary) -> void:
 	clear()
@@ -103,6 +104,7 @@ func load_dungeon(params: Dictionary) -> void:
 	AudioService.music(stratum.music if stratum else &"cripta")
 	AudioService.ambience(stratum.ambience if stratum else [&"cripta"])
 	AudioService.set_reverb(&"cripta")
+	await _warm_up()
 
 ## Viaje rápido a un santuario activo.
 func travel(shrine_uid: StringName) -> bool:
@@ -120,6 +122,28 @@ func travel(shrine_uid: StringName) -> bool:
 				SceneRouter.goto_region(s.region, StringName(Shrine.KEY + shrine_uid))
 			return true
 	return false
+
+## Dibuja una vez, detrás de la pantalla de carga, lo que aparece peleando: si no, el primer golpe o
+## hechizo congela el juego mientras la placa compila.
+func _warm_up() -> void:
+	if DisplayServer.get_name() == "headless" or player == null:
+		return
+	var holder := Node3D.new()
+	player.head.add_child(holder)
+	holder.position = Vector3(0, 0, -6)
+	SpellVfx.warmup(holder)
+	var seen := {}
+	for n: Node in get_tree().get_nodes_in_group(&"enemies"):
+		seen[(n as Enemy).def.id] = true
+	for id: StringName in [&"acechador", &"esbirro_oseo", &"guardian", &"hechicero", &"invocador", &"espectro"]:
+		seen[id] = true
+	for id: StringName in seen:
+		for m in EnemyFactory.preview(id):
+			m.scale = Vector3.ONE * 0.2
+			holder.add_child(m)
+	for i in 4:
+		await get_tree().process_frame
+	holder.queue_free()
 
 func spawn_player(at: Transform3D) -> void:
 	if not ResourceLoader.exists(PLAYER):

@@ -58,7 +58,9 @@ func _setup() -> void:
 	else:
 		color = Color(1.0, 0.8, 0.25) if resource == &"oro" else Color(0.55, 0.85, 0.6)
 		text = "%s x%d" % [resource_name(resource), amount]
-		prompt = "Recoger " + resource_name(resource)
+		# Se junta solo: ni foco ni cartel.
+		remove_from_group(&"interactable")
+		collision_layer = 0
 		add_child(Props.box(Vector3(0.18, 0.12, 0.18), color, Vector3(0, 0.08, 0), 1.2))
 	add_child(Props.label(text, color, Vector3(0, 0.55, 0)))
 	var h: float = BEAM.get(rarity, 0.0)
@@ -71,11 +73,23 @@ func _setup() -> void:
 func _physics_process(delta: float) -> void:
 	if _velocity != Vector3.ZERO:
 		var next := position + _velocity * delta
+		# Sin esto el salto lo mete adentro de un árbol o una roca y no se puede agarrar.
+		var lift := Vector3.UP * 0.3
+		var to_next := next - position
+		if not _ray(global_position + lift, global_position + lift + Vector3(to_next.x, 0.0, to_next.z) * 4.0).is_empty():
+			_velocity.x = 0.0
+			_velocity.z = 0.0
+			next.x = position.x
+			next.z = position.z
 		_velocity.y -= GRAVITY * delta
 		if _velocity.y < 0.0:
-			var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(
-				global_position + Vector3.UP * 0.5, global_position + Vector3.DOWN * 0.1, 1))
-			if not hit.is_empty() or next.y <= _floor_y - 3.0:
+			var hit := _ray(global_position + Vector3.UP * 0.5, global_position + Vector3.DOWN * 0.1)
+			var fell := next.y <= _floor_y - 3.0
+			if hit.is_empty() and fell:
+				# Atravesó el piso o cae por un barranco: se busca el suelo desde arriba.
+				var top := Vector3(global_position.x, (get_parent() as Node3D).global_position.y + _floor_y + 1.0, global_position.z)
+				hit = _ray(top, top + Vector3.DOWN * 40.0)
+			if not hit.is_empty() or fell:
 				next.y = (get_parent() as Node3D).to_local(hit.position).y if not hit.is_empty() else _floor_y
 				_velocity = Vector3.ZERO
 				_remember()
@@ -84,6 +98,9 @@ func _physics_process(delta: float) -> void:
 	_delay -= delta
 	if _delay <= 0.0 and item == null and not is_in_group(&"pickup_auto"):
 		add_to_group(&"pickup_auto")
+
+func _ray(from: Vector3, to: Vector3) -> Dictionary:
+	return get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 1))
 
 ## Contrato de Interactor para lo automático.
 func collect(_player: Node) -> void:

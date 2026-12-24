@@ -46,10 +46,15 @@ func _correr() -> void:
 	await SceneRouter.start_game(0)
 	_anotar("Carga del valle: %.1f s" % ((Time.get_ticks_msec() - t) / 1000.0))
 	EventBus.combat_state_changed.emit(false)
+	if OS.get_cmdline_user_args().has("--solo-desglose"):
+		await _desglose(1.0)
+		get_tree().quit()
+		return
 	for q: String in ["alto", "ultra", "medio"]:
 		await _pasada(q, false)
 	await _pasada("auto", true)
 	await _cripta()
+	await _desglose(3.0)
 	_anotar("FIN")
 	cartel.text = "Listo. Informe: " + ProjectSettings.globalize_path(salida)
 	await get_tree().create_timer(4.0).timeout
@@ -61,19 +66,58 @@ func _libre(q: String, dinamica: bool) -> void:
 	Engine.max_fps = 60 if dinamica else 0
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 
+func _ubicar(v: String) -> void:
+	var d: Array = VISTAS[v]
+	GameSession.world.hour = d[3]
+	var p := World.current.player
+	p.global_position = Vector3(d[0], World.current.level_root.call(&"height_at", d[0], d[1]) + 0.1, d[1])
+	p.velocity = Vector3.ZERO
+	p.reset_physics_interpolation()
+	p.look_yaw = deg_to_rad(d[2])
+	p.look_pitch = 0.0
+
+## Apaga de a una cosa para saber qué cuesta cada una en esta placa.
+func _desglose(segundos: float) -> void:
+	if World.current.level_root == null or not World.current.level_root.has_method(&"height_at"):
+		await SceneRouter.goto_region(&"valle")
+	_libre("alto", false)
+	var raiz := World.current.level_root
+	var aire := raiz.find_children("*", "Atmosphere", true, false)[0] as Atmosphere
+	var arboles := raiz.find_children("*", "Vegetation", true, false)
+	var pasto := raiz.find_children("*", "GrassField", true, false)
+	var ver := func(lista: Array, on: bool) -> void:
+		for n: Node3D in lista:
+			n.visible = on
+	var sombra := func(on: bool) -> void:
+		aire.sun.shadow_enabled = on
+		aire.moon.shadow_enabled = on
+	var pruebas := {
+		"todo": [func() -> void: pass, func() -> void: pass],
+		"sin sombras": [sombra.bind(false), sombra.bind(true)],
+		"sin arboles": [ver.bind(arboles, false), ver.bind(arboles, true)],
+		"sin pasto": [ver.bind(pasto, false), ver.bind(pasto, true)],
+		"sin ssao": [func() -> void: aire.env.ssao_enabled = false, func() -> void: aire.env.ssao_enabled = true],
+		"sin volumetrica": [func() -> void: aire.env.volumetric_fog_enabled = false, func() -> void: aire.env.volumetric_fog_enabled = true],
+		"sin fsr2": [func() -> void: get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR, func() -> void: get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2],
+	}
+	for v: String in ["bosque", "fractura"]:
+		_anotar("\n== desglose %s (alto)" % v)
+		_ubicar(v)
+		await get_tree().create_timer(2.0).timeout
+		for k: String in pruebas:
+			cartel.text = "Desglose %s · %s" % [v, k]
+			(pruebas[k][0] as Callable).call()
+			await get_tree().create_timer(0.7).timeout
+			_fila(k, await GfxQuality.benchmark(segundos))
+			(pruebas[k][1] as Callable).call()
+
 func _pasada(q: String, dinamica: bool) -> void:
 	_anotar("\n== %s%s" % [q, " (resolución dinámica, tope 60)" if dinamica else " (sin tope)"])
 	_libre(q, dinamica)
 	for v: String in VISTAS:
-		var d: Array = VISTAS[v]
 		cartel.text = "Midiendo %s · %s" % [q, v]
-		GameSession.world.hour = d[3]
+		_ubicar(v)
 		var p := World.current.player
-		p.global_position = Vector3(d[0], World.current.level_root.call(&"height_at", d[0], d[1]) + 0.1, d[1])
-		p.velocity = Vector3.ZERO
-		p.reset_physics_interpolation()
-		p.look_yaw = deg_to_rad(d[2])
-		p.look_pitch = 0.0
 		await get_tree().create_timer(2.5).timeout
 		create_tween().tween_method(func(a: float) -> void: p.look_yaw = a, p.look_yaw, p.look_yaw + PI * 0.6, 4.0)
 		_fila(v, await GfxQuality.benchmark(4.0))

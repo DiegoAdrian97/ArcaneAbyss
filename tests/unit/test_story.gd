@@ -205,8 +205,8 @@ func test_skip_tutorial() -> void:
 	QuestService.check_auto_start()
 	ok(_say("quest_skip", "m1_despertar"), "se puede omitir")
 	eq(QuestService.state(&"m2_fractura"), &"activa", "sigue m2")
-	for i: StringName in [&"espada_oxidada", &"escudo_madera"]:
-		ok(InventoryService.count_of(i) == 1, "entrega " + i)
+	ok((GameSession.character.equipment.get(&"arma_principal") as ItemInstance).base_id == &"espada_oxidada", "la espada va a la mano")
+	ok(InventoryService.count_of(&"escudo_madera") == 1, "entrega el escudo")
 
 func test_decisions_survive_save() -> void:
 	QuestService.check_auto_start()

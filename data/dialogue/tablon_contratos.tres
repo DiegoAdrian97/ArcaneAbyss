@@ -47,7 +47,7 @@ nodes = Array[Dictionary]([{
 "type": "quest_state",
 "value": "activa"
 }, {
-"id": "m6_agujas",
+"id": "m2_fractura",
 "type": "quest_state",
 "value": "completada"
 }],
@@ -64,7 +64,7 @@ nodes = Array[Dictionary]([{
 "type": "quest_state",
 "value": "activa"
 }, {
-"id": "m6_agujas",
+"id": "m5_custodio",
 "type": "quest_state",
 "value": "completada"
 }],
@@ -176,7 +176,7 @@ nodes = Array[Dictionary]([{
 "type": "quest_state",
 "value": "activa"
 }, {
-"id": "m6_agujas",
+"id": "m2_fractura",
 "type": "quest_state",
 "value": "completada"
 }],

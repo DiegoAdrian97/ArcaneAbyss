@@ -205,12 +205,12 @@ S buscar|interact|engranaje_almacen|1|almacen_quemado|Buscá el engranaje en la 
 S guardianes|kill|guardian|1|almacen_quemado|Sacate de encima al que lo cuida||
 S montar|interact|montar_engranaje|1|ascensor_pozo|Montá el engranaje en el ascensor||
 
-@contrato_acechadores|Contrato: colmillos|0|rep||valle|4|m6_agujas
+@contrato_acechadores|Contrato: colmillos|0|rep||valle|4|m2_fractura
 - Se paga por cada bestia menos en el camino del valle.
 R res:oro=120
 S cazar|kill|acechador|6||Matá 6 acechadores||
 
-@contrato_huesos|Contrato: que se queden quietos|0|rep||ciudad|10|m6_agujas
+@contrato_huesos|Contrato: que se queden quietos|0|rep||ciudad|10|m5_custodio
 - El cementerio de las afueras tiene movimiento.
 R res:oro=140; res:esencia=2
 S cazar|kill|esbirro_oseo|10||Derribá 10 esbirros óseos||
@@ -240,8 +240,8 @@ S cazar|kill|guardian_hielo|4||Derribá 4 guardianes de la escarcha||
 R res:oro=420; res:fragmento_runa=1
 S cazar|kill|elite|2||Matá 2 criaturas de élite||
 
-@contrato_mineral|Contrato: hierro para la Liga|0|rep||ciudad|12|m6_agujas
+@contrato_mineral|Contrato: hierro para la Liga|0|rep||valle|4|m2_fractura
 - La Liga compra mineral. Paga mejor que Tobías, que no es decir mucho.
-R res:oro=200
+R res:oro=120
 S juntar|collect|mineral|30||Juntá 30 de mineral||
 S entregar|interact|entrega_mineral|1|tablon|Entregá el mineral en el tablón||

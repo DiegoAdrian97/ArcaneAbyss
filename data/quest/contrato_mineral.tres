@@ -22,16 +22,16 @@ marker = &"tablon"
 [resource]
 script = ExtResource("1_qy6mc")
 act = 0
-region = &"ciudad"
-level = 12
+region = &"valle"
+level = 4
 steps = Array[ExtResource("2_iifss")]([SubResource("Resource_qy6mc"), SubResource("Resource_iifss")])
 rewards = {
 "resources": {
-"oro": 200
+"oro": 120
 },
-"xp": 1145
+"xp": 260
 }
-prerequisites = Array[StringName]([&"m6_agujas"])
+prerequisites = Array[StringName]([&"m2_fractura"])
 repeatable = true
 id = &"contrato_mineral"
 display_name = "Contrato: hierro para la Liga"

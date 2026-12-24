@@ -17,7 +17,10 @@ var _centered := false
 func _init() -> void:
 	title = "Mapa"
 
-## {id: {pos: Vector2, name: String}} of every place, NPC and interactable in the loaded level.
+const NAMES := {&"espada_mesa": "La espada", &"muneco_practica": "Muñeco de práctica",
+	&"cofre_ysra": "Cofre del galpón", &"tablon": "Tablón"}
+
+## {id: {pos: Vector2, name: String, node: Node3D}} of every place, NPC and interactable in the loaded level.
 static func places(root: Node) -> Dictionary:
 	var out := {}
 	if root == null:
@@ -30,11 +33,15 @@ static func places(root: Node) -> Dictionary:
 			label = (n as TriggerZone).title
 		elif n is Npc:
 			id = (n as Npc).npc_id
+			label = (n as Npc).def.display_name
 		elif n is Interactable:
 			id = (n as Interactable).uid
+			# Los marcadores de misión usan el id corto ("valle/tablon" -> "tablon").
+			id = StringName(String(id).trim_prefix("valle/"))
+			label = NAMES.get(id, "")
 		if id != &"" and (n is TriggerZone or not out.has(id)):
 			var at: Vector3 = (n as Node3D).global_position
-			out[id] = {"pos": Vector2(at.x, at.z), "name": label if label != "" else String(id).capitalize(), "poi": n is TriggerZone}
+			out[id] = {"pos": Vector2(at.x, at.z), "name": label if label != "" else String(id).capitalize(), "poi": n is TriggerZone, "node": n}
 	return out
 
 ## Markers of the current step of every active quest.

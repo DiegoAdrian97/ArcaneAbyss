@@ -10,11 +10,15 @@ const LAYER_WORLD := 1
 const LAYER_INTERACT := 1 << 5
 
 var target: Node
+## Se compara por id: un objeto liberado == null y el foco quedaba pegado.
+var _target_id := 0
 @onready var player: Player = get_parent() as Player
 
 func _physics_process(delta: float) -> void:
 	var found := _find() if not player.dead else null
-	if found != target:
+	var id := found.get_instance_id() if found else 0
+	if id != _target_id:
+		_target_id = id
 		target = found
 		EventBus.interaction_focus.emit(target)
 	_pickup(delta)
@@ -32,6 +36,10 @@ func _find() -> Node:
 	var q := PhysicsRayQueryParameters3D.create(eye, eye + player.aim_dir() * RANGE, LAYER_WORLD | LAYER_INTERACT, [player.get_rid()])
 	q.collide_with_areas = true
 	var hit := space.intersect_ray(q)
+	# Un usable apagado (marca de misión, cofre ya abierto) no tapa lo que hay detrás.
+	while not hit.is_empty() and hit.collider is Area3D and not _usable(hit.collider):
+		q.exclude = q.exclude + [hit.rid]
+		hit = space.intersect_ray(q)
 	if not hit.is_empty() and _usable(hit.collider):
 		return hit.collider
 	var best: Node = null
@@ -40,12 +48,14 @@ func _find() -> Node:
 		var a := n as Node3D
 		if a == null or not _usable(a):
 			continue
-		var to := a.global_position - eye
+		# Al centro de la caja de uso: el origen son los pies.
+		var at := a.global_position + Vector3.UP * ((a as Interactable).use_size.y * 0.5 if a is Interactable else 0.0)
+		var to := at - eye
 		var d := player.aim_dir().dot(to.normalized())
 		if to.length() <= RANGE and d > best_dot:
-			var los := PhysicsRayQueryParameters3D.create(eye, a.global_position, LAYER_WORLD, [player.get_rid()])
+			var los := PhysicsRayQueryParameters3D.create(eye, at, LAYER_WORLD, [player.get_rid()])
 			var wall := space.intersect_ray(los)
-			if wall.is_empty() or (wall.position as Vector3).distance_to(a.global_position) < 0.5:
+			if wall.is_empty() or (wall.position as Vector3).distance_to(at) < 0.5:
 				best = a
 				best_dot = d
 	return best
@@ -60,9 +70,11 @@ func _pickup(delta: float) -> void:
 		if p == null or not p.has_method(&"collect"):
 			continue
 		var d := p.global_position.distance_to(at)
+		# El alcance es horizontal: cuesta abajo o en un escalón también se junta.
+		var flat := Vector2(p.global_position.x - at.x, p.global_position.z - at.z).length()
 		if d < 0.7:
 			p.remove_from_group(&"pickup_auto")
 			p.call(&"collect", player)
 			AudioService.play(&"recoger", null, 0.06, -4.0)
-		elif d < PICKUP_RADIUS:
-			p.global_position = p.global_position.move_toward(at, delta * (4.0 + (PICKUP_RADIUS - d) * 6.0))
+		elif flat < PICKUP_RADIUS and absf(p.global_position.y - at.y) < PICKUP_RADIUS:
+			p.global_position = p.global_position.move_toward(at, delta * (4.0 + (PICKUP_RADIUS - flat) * 6.0))

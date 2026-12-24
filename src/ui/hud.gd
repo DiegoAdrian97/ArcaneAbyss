@@ -8,6 +8,8 @@ const ACTION_OF := {&"q": &"habilidad_q", &"e": &"habilidad_e", &"rapido_1": &"r
 const STATUS_TINT := {&"quemado": Color("ff7a1a"), &"helado": Color("4fe3ff"), &"congelado": Color("4fe3ff"),
 	&"envenenado": Color("7fbf4a"), &"electrizado": Color("a56bff"), &"aturdido": Color("e8e0cc"), &"sangrado": Color("b3363b")}
 const CUES := {"aviso_fuerte": "Ataque fuerte", "aviso_area": "Ataque en área", "aviso_proyectil": "Proyectil"}
+const UiMap := preload("res://src/ui/mapa.gd")
+const UiMissions := preload("res://src/ui/misiones.gd")
 const HINTS := {&"moverse": "Movete con {mover_adelante} {mover_izquierda} {mover_atras} {mover_derecha}.", &"mirar": "Mové el ratón para mirar.",
 	&"hablar": "Acercate y apretá {interactuar} para hablar.", &"atacar": "Golpeá con {atacar}.", &"esquivar": "Esquivá con {esquivar}. Gasta resistencia.",
 	&"bloquear": "Mantené {secundario} para bloquear.", &"inventario": "Abrí el inventario con {inventario} y equipá lo que encontraste.",
@@ -53,6 +55,9 @@ var _from: Array[Dictionary] = []
 var _lost: Dictionary = {}
 var _hurt := 0.0
 var _focus_target: Node
+## id de marcador -> {node, name} (MapScreen.places); se rearma al cambiar la misión.
+var _places: Dictionary = {}
+var _places_age := 0.0
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -68,9 +73,13 @@ func _ready() -> void:
 	b.item_looted.connect(func(it: ItemInstance) -> void:
 		pickup(it.display_name() + (" ×%d" % it.count if it.count > 1 else ""), UiKit.RARITY.get(it.rarity, UiKit.BONE), it))
 	b.resource_changed.connect(_on_resource)
-	b.quest_started.connect(func(_i: StringName) -> void: _refresh_quests())
+	b.quest_started.connect(func(i: StringName) -> void:
+		_quest_notice("Misión nueva", i)
+		_refresh_quests())
 	b.quest_updated.connect(func(_i: StringName) -> void: _refresh_quests())
-	b.quest_completed.connect(func(_i: StringName) -> void: _refresh_quests())
+	b.quest_completed.connect(func(i: StringName) -> void:
+		_quest_notice("Misión completada", i)
+		_refresh_quests())
 	b.boss_started.connect(_on_boss)
 	b.boss_phase.connect(func(_n: Node, _p: int) -> void:
 		if _boss_bar:
@@ -214,7 +223,7 @@ func _build() -> void:
 		_ignore_mouse(n)
 	_refresh_skills()
 	_refresh_quests()
-	_on_focus(_focus_target)
+	_on_focus(_focus_target if is_instance_valid(_focus_target) else null)
 	if is_instance_valid(_boss):
 		_on_boss(_boss)
 
@@ -372,6 +381,13 @@ func region_card(id: StringName) -> void:
 	var levels := "Niveles %d a %d" % [def.level_min, def.level_max] if def else ""
 	_card(def.display_name if def else UiKit.REGION_NAMES.get(id, String(id).capitalize()), levels, UiKit.BRASS)
 
+## Con un diálogo abierto el HUD está tapado y el aviso espera: aparece al cerrarlo.
+func _quest_notice(head: String, id: StringName) -> void:
+	var def := Database.get_def(&"quest", id) as QuestDefinition
+	if def:
+		toast("%s: %s" % [head, def.display_name], &"mision")
+		AudioService.play(&"mision_paso")
+
 func _refresh_quests() -> void:
 	for c in _quests.get_children():
 		_quests.remove_child(c)
@@ -388,6 +404,11 @@ func _refresh_quests() -> void:
 		if step and step.count > 1:
 			text += " (%d/%d)" % [QuestService.progress(q), step.count]
 		_quests.add_child(_text(text, 21, UiKit.BONE if shown == 0 else UiKit.ASH, null, HORIZONTAL_ALIGNMENT_RIGHT))
+		# La principal siempre dice cómo seguir, aunque el jugador se haya ido lejos.
+		if def.main and step and step.hint != "":
+			var tip := UiKit.wrap_label(UiMissions._keys(step.hint), 18, UiKit.BRASS, 400.0)
+			tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			_quests.add_child(tip)
 		shown += 1
 	_ignore_mouse(_quests)
 
@@ -481,6 +502,8 @@ func _process(delta: float) -> void:
 	visible = not covered
 	if covered or get_tree().paused:
 		return
+	if _prompt.visible and (not is_instance_valid(_focus_target) or _focus_target.get("enabled") == false):
+		_on_focus(null)
 	_update_player(delta)
 	for f: Array in _fading.duplicate():
 		f[1] -= delta
@@ -658,11 +681,7 @@ func _draw_compass() -> void:
 			c.draw_string(UiKit.display(), Vector2(x - 20, 24), letter, HORIZONTAL_ALIGNMENT_CENTER, 40, UiKit.fs(26), UiKit.BONE)
 		else:
 			c.draw_line(Vector2(x, 30), Vector2(x, 22 if i % 3 == 0 else 26), Color(UiKit.BRASS, 0.8), 1.5)
-	var markers := {}
-	for q: StringName in QuestService.active_quests():
-		var step := QuestService.current_step(q)
-		if step and step.marker != &"":
-			markers[step.marker] = true
+	var markers: Array = UiMap.quest_marks().keys()
 	for n: Node in get_tree().get_nodes_in_group(&"poi"):
 		var poi := n as Node3D
 		if poi == null:
@@ -672,12 +691,41 @@ func _draw_compass() -> void:
 		if x < w * 0.04 or x > w * 0.93:
 			continue
 		var id := StringName(poi.get_meta(&"poi_id", poi.name))
-		var quest := markers.has(id)
-		UiGlyphs.diamond(c, Vector2(x, 42), 7.0 if quest else 5.0, UiKit.FRACTURE if quest else UiKit.BRASS, quest)
+		if markers.has(id):
+			continue # lo dibuja el marcador de misión
+		UiGlyphs.diamond(c, Vector2(x, 42), 5.0, UiKit.BRASS, false)
 		if absf(x - w / 2.0) < 60.0:
-			var text := "%s, %d m" % [poi.get_meta(&"label", String(id).capitalize()), roundi(d.length())]
-			c.draw_string_outline(UiKit.font(), Vector2(x - 200, 68), text, HORIZONTAL_ALIGNMENT_CENTER, 400, UiKit.fs(19), 7, UiKit.OBSIDIAN)
-			c.draw_string(UiKit.font(), Vector2(x - 200, 68), text, HORIZONTAL_ALIGNMENT_CENTER, 400, UiKit.fs(19), UiKit.BONE)
+			_compass_label(Vector2(x, 68), "%s, %d m" % [poi.get_meta(&"label", String(id).capitalize()), roundi(d.length())])
+	# Los de misión van siempre: fuera del campo, pegados al borde del lado que corresponde.
+	for i in markers.size():
+		var at := _place_of(markers[i])
+		if at == null:
+			continue
+		var d := at.global_position - cam.global_position
+		var x := clampf(x_of.call(atan2(d.x, -d.z)), w * 0.04, w * 0.93)
+		UiGlyphs.diamond(c, Vector2(x, 42), 7.0, UiKit.FRACTURE, true)
+		# La seguida (primera) siempre con nombre; las otras, al mirarlas.
+		if i == 0 or absf(x - w / 2.0) < 60.0:
+			_compass_label(Vector2(clampf(x, minf(200.0, w / 2.0), maxf(w - 200.0, w / 2.0)), 68 if i == 0 else 92),
+				"%s, %d m" % [_places[markers[i]].name, roundi(d.length())])
+
+func _compass_label(at: Vector2, text: String) -> void:
+	var from := at - Vector2(200, 0)
+	_compass.draw_string_outline(UiKit.font(), from, text, HORIZONTAL_ALIGNMENT_CENTER, 400, UiKit.fs(19), 7, UiKit.OBSIDIAN)
+	_compass.draw_string(UiKit.font(), from, text, HORIZONTAL_ALIGNMENT_CENTER, 400, UiKit.fs(19), UiKit.BONE)
+
+## Nodo del marcador (los NPC caminan: se lee su posición viva). El árbol se recorre solo al
+## cambiar de marcador o de nivel, y como mucho una vez por segundo.
+func _place_of(id: StringName) -> Node3D:
+	var found: Variant = _places.get(id, {}).get("node")
+	if not is_instance_valid(found):
+		var now := Time.get_ticks_msec() / 1000.0
+		if now - _places_age < 1.0 or not is_instance_valid(World.current):
+			return null
+		_places_age = now
+		_places = UiMap.places(World.current.level_root)
+		found = _places.get(id, {}).get("node")
+	return found as Node3D if is_instance_valid(found) else null
 
 func _draw_world() -> void:
 	var c := _world

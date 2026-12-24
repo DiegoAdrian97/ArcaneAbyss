@@ -7,7 +7,7 @@ extends RefCounted
 
 ## Base por arma: [posición, rotación, dedos].
 const BASE := {
-	&"": {"r": [Vector3(0.23, -0.27, -0.46), Vector3(-10, 8, 12), &"punio"], "l": [Vector3(-0.23, -0.27, -0.46), Vector3(-10, -8, -12), &"punio"]},
+	&"": {"r": [Vector3(0.27, -0.33, -0.48), Vector3(-18, 8, 14), &"relajada"], "l": [Vector3(-0.27, -0.33, -0.48), Vector3(-18, -8, -14), &"relajada"]},
 	&"espada": {"r": [Vector3(0.27, -0.20, -0.55), Vector3(-42, 8, 18), &"agarre"], "l": [Vector3(-0.30, -0.40, -0.44), Vector3(10, -20, -20), &"relajada"]},
 	&"baston": {"r": [Vector3(0.31, -0.29, -0.54), Vector3(-16, 0, 7), &"agarre"], "l": [Vector3(-0.29, -0.37, -0.46), Vector3(20, -20, -25), &"relajada"]},
 	&"varita": {"r": [Vector3(0.22, -0.22, -0.46), Vector3(-62, 14, 6), &"varita"], "l": [Vector3(-0.29, -0.37, -0.46), Vector3(20, -20, -25), &"relajada"]},

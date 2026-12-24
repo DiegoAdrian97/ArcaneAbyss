@@ -43,6 +43,8 @@ var _bob := 0.0
 var _time := 0.0
 var _trail: Trail3D
 var _skeleton: Skeleton3D
+## Palma izquierda en el mundo: SpellCaster pone ahí el destello del conjuro.
+var _mouth := Node3D.new()
 ## pose -> {índice de hueso: Quaternion}, leído de las animaciones de 1 cuadro del GLB.
 var _finger_poses: Dictionary[StringName, Dictionary] = {}
 
@@ -66,6 +68,8 @@ func _ready() -> void:
 		arms.append(arm)
 	_load_arms_glb()
 	_build_trail()
+	_mouth.name = "boca_conjuro"
+	player.add_child.call_deferred(_mouth)
 	player.landed.connect(func(speed: float) -> void: _dip = clampf(speed / 14.0, 0.15, 1.0))
 	refresh_weapons()
 	for arm in arms:
@@ -236,6 +240,15 @@ func _process(delta: float) -> void:
 			_drive_bones(arm, wrist, elbow)
 			_pose_bones(arm, 1.0 - exp(-25.0 * delta))
 	_update_trail()
+	if _mouth.is_inside_tree():
+		_mouth.global_position = _to_world_fov(arms[1].hand.global_transform * Vector3(0.0, 0.02, -0.04))
+
+## Los brazos se dibujan con su propio FOV: el punto del mundo que coincide en pantalla.
+func _to_world_fov(at: Vector3) -> Vector3:
+	var cam := player.head.camera
+	var local := cam.global_transform.affine_inverse() * at
+	var k := tan(deg_to_rad(cam.fov) * 0.5) / tan(deg_to_rad(ViewmodelMeshes.FOV) * 0.5)
+	return cam.global_transform * Vector3(local.x * k, local.y * k, local.z)
 
 # --- GLB de brazos (opcional) ---
 
@@ -313,10 +326,10 @@ func _update_trail() -> void:
 	if arms[0].weapon == null or _kind != &"espada":
 		return
 	var cam := player.head.camera
-	var mid := cam.global_transform.affine_inverse() * (arms[0].hand.global_transform * Vector3(0, 0.55, 0))
+	var mid := cam.global_transform.affine_inverse() * _to_world_fov(arms[0].hand.global_transform * Vector3(0, 0.55, 0))
 	var k := tan(deg_to_rad(cam.fov) * 0.5) / tan(deg_to_rad(ViewmodelMeshes.FOV) * 0.5)
 	var blade := (cam.global_transform.affine_inverse().basis * arms[0].hand.global_basis.y).normalized()
 	blade = Vector3(blade.x * k, blade.y * k, blade.z).normalized()
 	var x := blade
 	var z := x.cross(Vector3.UP if absf(x.y) < 0.95 else Vector3.RIGHT).normalized()
-	_trail.global_transform = cam.global_transform * Transform3D(Basis(x, z.cross(x), z), Vector3(mid.x * k, mid.y * k, mid.z))
+	_trail.global_transform = cam.global_transform * Transform3D(Basis(x, z.cross(x), z), mid)

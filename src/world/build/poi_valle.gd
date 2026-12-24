@@ -104,6 +104,9 @@ func cruce() -> Node3D:
 func fractura() -> Node3D:
 	var p := _poi("PrimeraFractura", -95, -35)
 	kit.quest(p, "fractura_primera_toque", "fractura", -95, -35)
+	var yaw := RegionKit.face(-95, -35, 20, 20)
+	var back := Vector2(sin(yaw), cos(yaw)) * 2.5
+	kit.piece(p, ["fractura_marco"], -95 + back.x, -35 + back.y, yaw)
 	var floating := kit.group(p, "RocasFlotantes")
 	for i in 16:
 		var a := i * 2.4
@@ -135,6 +138,47 @@ func atalaya() -> Node3D:
 	var p := _poi("AtalayaRota", cx, cz)
 	var base := kit.y(cx, cz)
 	var origin := Vector3(cx, base, cz) - p.position
+	var model := kit.piece(p, ["torre"], cx, cz, PI * 0.5)
+	if model == null:
+		_tower_standin(p, origin)
+	# El mirador: punto `spot_mirador` del modelo, o el techo del reemplazo.
+	var top := Vector3(cx, base + 12.0, cz)
+	if model != null:
+		top = model.position + p.position + (model.find_child("spot_mirador", true, false) as Node3D).position.rotated(Vector3.UP, model.rotation.y)
+	var up := top.y - kit.y(cx, cz)
+	kit.quest(p, "runa_hielo_atalaya", "runa", top.x, top.z, up)
+	var vane := RuneVane.new()
+	kit.interact(p, vane, "runa_electricidad_torre", top.x - 1.4, top.z, 0.0, up)
+	brazier(p, top.x + 1.2, top.z - 1.4, up, Color(1.0, 0.6, 0.25), 4.0)
+	kit.beam(p, Color(1.0, 0.55, 0.2), top.x + 1.2, top.z - 1.4, up + 2.3, 9.0, 1.2)
+
+	# Broken courtyard wall, open to the road, with the one-way gate to the east.
+	for i in 16:
+		var a := TAU * i / 16.0
+		var x := cx + cos(a) * 12.5
+		var z := cz + sin(a) * 12.5
+		if i in [0, 5, 6, 7]:
+			continue
+		_wall(p, ["muro_danado", "muro_a"] if i % 3 else ["muro_arco_ciego", "muro_b"], x, z, atan2(-cos(a), -sin(a)), 1.5 + (i * 3 % 4) * 0.7, 0.9)
+	shortcut(p, "reja", "atalaya_reja", cx + 12.5, cz, -PI * 0.5, {"inside_only": true})
+	for dz: float in [-2.0, 2.0]:
+		kit.piece(p, ["pilar_roto", "columna_a"], cx + 12.5, cz + dz, 0.0,
+			func() -> Node3D: return kit.block(Vector3(1.0, 3.2, 1.0), "piedra_tallada"), 0.8)
+	for k in 14:
+		var a := k * 2.1
+		_rock(p, Vector3(1.4, 0.9, 1.2) * (0.5 + (k % 3) * 0.4), cx + cos(a) * (9.0 + k % 4), cz + sin(a) * (9.0 + k % 4), 0.2, false, "piedra_rustica")
+	kit.note(p, "nota_06", cx - 7, cz + 5)
+	kit.note(p, "pista_torre", cx - 8, cz - 4)
+	kit.note(p, "pista_reja", cx + 10.5, cz + 3)
+	kit.chest(p, "secreto_atalaya", cx + 4, cz - 9.5, 0.8, "oculto", 4)
+	kit.chest(p, "atalaya_cofre", cx - 2, cz + 8.5, 3.1, "comun", 3)
+	clear(cx, cz, 13.0)
+	kit.trigger(p, "atalaya_rota", cx, cz, Vector3(30, 20, 30), "Atalaya Rota")
+	kit.spawner(p, "atalaya", cx - 8, cz + 6, ["guardian"], 1, 3, 4, 2.0)
+	return p
+
+
+func _tower_standin(p: Node3D, origin: Vector3) -> void:
 	var body := kit.block(Vector3(6, 12.0, 6), "piedra_sillar", origin - Vector3(0, 0.3, 0))
 	body.name = "Torre"
 	p.add_child(body, true)
@@ -168,36 +212,6 @@ func atalaya() -> Node3D:
 				var pos: Vector3 = [Vector3(t, 12, -2.8), Vector3(2.8, 12, t), Vector3(t, 12, 2.8), Vector3(-2.8, 12, t)][i]
 				p.add_child(kit.block(Vector3(0.8, 0.7 + (k % 2) * 0.5, 0.4) if i % 2 == 0 else Vector3(0.4, 0.7 + (k % 2) * 0.5, 0.8),
 					"piedra_rustica", origin + pos - Vector3(0, 0.3, 0)), true)
-	kit.quest(p, "runa_hielo_atalaya", "runa", cx + 1.0, cz + 1.0, 11.7)
-	var vane := RuneVane.new()
-	kit.interact(p, vane, "runa_electricidad_torre", cx - 1.2, cz + 0.8, 0.0, 11.7)
-	brazier(p, cx + 1.7, cz - 1.7, 11.7, Color(1.0, 0.6, 0.25), 4.0)
-	kit.beam(p, Color(1.0, 0.55, 0.2), cx + 1.7, cz - 1.7, 14.0, 9.0, 1.2)
-
-	# Broken courtyard wall, open to the road, with the one-way gate to the east.
-	for i in 16:
-		var a := TAU * i / 16.0
-		var x := cx + cos(a) * 12.5
-		var z := cz + sin(a) * 12.5
-		if i in [0, 5, 6, 7]:
-			continue
-		_wall(p, ["muro_danado", "muro_a"] if i % 3 else ["muro_arco_ciego", "muro_b"], x, z, atan2(-cos(a), -sin(a)), 1.5 + (i * 3 % 4) * 0.7, 0.9)
-	shortcut(p, "reja", "atalaya_reja", cx + 12.5, cz, -PI * 0.5, {"inside_only": true})
-	for dz: float in [-2.0, 2.0]:
-		kit.piece(p, ["pilar_roto", "columna_a"], cx + 12.5, cz + dz, 0.0,
-			func() -> Node3D: return kit.block(Vector3(1.0, 3.2, 1.0), "piedra_tallada"), 0.8)
-	for k in 14:
-		var a := k * 2.1
-		_rock(p, Vector3(1.4, 0.9, 1.2) * (0.5 + (k % 3) * 0.4), cx + cos(a) * (9.0 + k % 4), cz + sin(a) * (9.0 + k % 4), 0.2, false, "piedra_rustica")
-	kit.note(p, "nota_06", cx - 7, cz + 5)
-	kit.note(p, "pista_torre", cx - 8, cz - 4)
-	kit.note(p, "pista_reja", cx + 10.5, cz + 3)
-	kit.chest(p, "secreto_atalaya", cx + 4, cz - 9.5, 0.8, "oculto", 4)
-	kit.chest(p, "atalaya_cofre", cx - 2, cz + 8.5, 3.1, "comun", 3)
-	clear(cx, cz, 13.0)
-	kit.trigger(p, "atalaya_rota", cx, cz, Vector3(30, 20, 30), "Atalaya Rota")
-	kit.spawner(p, "atalaya", cx - 8, cz + 6, ["guardian"], 1, 3, 4, 2.0)
-	return p
 
 
 func cripta() -> Node3D:
@@ -205,12 +219,14 @@ func cripta() -> Node3D:
 	var p := _poi("CriptaFractura", x, -192)
 	# Monumental front against the cliff: everything frames the magenta mouth.
 	_wall(p, ["puerta_cripta", "muro_puerta"], x, -202.6, PI, 10.0, 2.0)
+	# puerta_cripta trae contrafuertes y arco propios: el relleno solo acompaña al reemplazo provisorio.
+	var model := not kit.missing.has("puerta_cripta")
 	for side: float in [-1.0, 1.0]:
-		kit.piece(p, ["pilar", "columna_a"], x + side * 5.4, -201.6, 0.0,
-			func() -> Node3D: return kit.block(Vector3(1.4, 5.0, 1.4), "piedra_tallada"), 2.4, -0.3)
-		kit.piece(p, ["pilar", "columna_a"], x + side * 9.5, -200.5, 0.0,
-			func() -> Node3D: return kit.block(Vector3(1.4, 5.0, 1.4), "piedra_tallada"), 1.7, -0.3)
-		_wall(p, ["muro_arco_ciego", "muro_a"], x + side * 7.5, -202.8, PI, 7.0, 1.5)
+		if not model:
+			for at: Array in [[5.4, -201.6, 2.4], [9.5, -200.5, 1.7]]:
+				kit.piece(p, ["pilar", "columna_a"], x + side * float(at[0]), at[1], 0.0,
+					func() -> Node3D: return kit.block(Vector3(1.4, 5.0, 1.4), "piedra_tallada"), at[2], -0.3)
+			_wall(p, ["muro_arco_ciego", "muro_a"], x + side * 7.5, -202.8, PI, 7.0, 1.5)
 		var statue := func() -> Node3D:
 			var n := Node3D.new()
 			n.add_child(kit.block(Vector3(1.8, 1.4, 1.8), "piedra_sillar"), true)
@@ -224,7 +240,8 @@ func cripta() -> Node3D:
 		brazier(p, x + side * 5.0, -177, 0.0, Color(1.0, 0.55, 0.2), 2.0)
 		for k in 3:
 			kit.scatter("acantilado", x + side * (15.0 + k * 6.0), -204.0 + k * 1.5, 1.6 - k * 0.2, -1.0, -0.5)
-	kit.add(p, kit.box(Vector3(12.5, 1.4, 2.0), "piedra_sillar"), x, -202.0, 0.0, 10.2, "Dintel")
+	if not model:
+		kit.add(p, kit.box(Vector3(12.5, 1.4, 2.0), "piedra_sillar"), x, -202.0, 0.0, 10.2, "Dintel")
 	kit.add(p, Portal.veil(Vector2(5.6, 7.4), Color(0.85, 0.12, 0.62), Vector3.ZERO), x, -203.3, 0.0, 3.4, "Resplandor_puerta")
 	kit.light(p, Color(1.0, 0.18, 0.7), 3.5, 20.0, x, -200.5, 4.0, true)
 	kit.light(p, Color(0.85, 0.2, 0.9), 2.5, 26.0, x, -197, 13.0)

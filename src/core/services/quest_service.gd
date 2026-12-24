@@ -77,7 +77,13 @@ func skip(id: StringName) -> bool:
 	_finish(id)
 	return true
 
+## Hechos del tutorial que cuentan aunque el paso todavía no haya llegado: objetivo del paso -> aviso.
+const EARLY := {&"hablar": &"hablar", &"golpear": &"golpear_muneco"}
+
 func notify(type: StringName, target: StringName, count: int = 1, tags: Array = []) -> void:
+	if type == &"tutorial_action" and target in EARLY.values() and state(&"m1_despertar") == &"activa":
+		var key := StringName("tut_" + target)
+		GameSession.world.flags[key] = int(GameSession.flag(key, 0)) + count
 	for id: StringName in active_quests():
 		var s := current_step(id)
 		if s == null or s.type != type:
@@ -141,8 +147,11 @@ func _enter_step(id: StringName) -> void:
 	# Lo que se hizo antes de que el paso lo pidiera (cofre, sala, jefe) cuenta igual.
 	var done_before: bool = (s.type in [&"interact", &"boss"] and GameSession.world.opened.has(s.target)) \
 		or (s.id == &"abrir_cofre" and GameSession.world.opened.has(&"valle/cofre_ysra"))
-	if done_before:
+	var early := int(GameSession.flag(StringName("tut_" + String(EARLY.get(s.target, &""))), 0)) if s.type == &"tutorial_action" else 0
+	if done_before or early >= s.count:
 		_advance(id)
+	elif early > 0:
+		_c.quests[id][&"progress"] = early
 	elif s.type == &"collect":
 		var have := maxi(GameSession.resource(s.target), InventoryService.count_of(s.target))
 		if have > 0:

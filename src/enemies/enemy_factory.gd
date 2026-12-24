@@ -13,6 +13,9 @@ const SIZES := {
 }
 const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
 
+## ruta -> PackedScene. Sin guardarla, cada aparición releía el modelo del disco (130 a 500 ms).
+static var _scenes: Dictionary = {}
+
 ## opts: parent, state, group, uid, affixes (Array), elite (bool), summoned, alternate, arena_radius.
 static func spawn(id: StringName, level: int, pos: Vector3, opts: Dictionary = {}) -> Enemy:
 	var def := Database.get_def(&"enemy", id) as EnemyDefinition
@@ -116,13 +119,31 @@ static func _instance(def: EnemyDefinition) -> Enemy:
 		&"invocador": return Invocador.new()
 	return Enemy.new()
 
+## Modelo suelto para precalentar durante la carga: con brillo y con disolución, como se ve al morir.
+static func preview(id: StringName) -> Array[Node3D]:
+	var def := Database.get_def(&"enemy", id) as EnemyDefinition
+	var out: Array[Node3D] = []
+	if def == null:
+		return out
+	for code: String in [EnemyFx.OVERLAY, EnemyFx.DISSOLVE]:
+		var n := _model(def, 1.85)
+		for m in EnemyFx.meshes(n):
+			if code == EnemyFx.OVERLAY:
+				m.material_overlay = EnemyFx.material(code)
+			else:
+				m.material_override = EnemyFx.material(code)
+		out.append(n)
+	return out
+
 static func _model(def: EnemyDefinition, height: float) -> Node3D:
 	var base := String(def.id)
 	for suffix: String in ["_pantano", "_hielo", "_vacio"]:
 		base = base.trim_suffix(suffix)
 	for path: String in [def.scene_path, MODEL % def.id, MODEL % base]:
-		if path != "" and ResourceLoader.exists(path):
-			return (load(path) as PackedScene).instantiate() as Node3D
+		if path != "" and (_scenes.has(path) or ResourceLoader.exists(path)):
+			if not _scenes.has(path):
+				_scenes[path] = load(path)
+			return (_scenes[path] as PackedScene).instantiate() as Node3D
 	return EnemyPlaceholder.build(def, height)
 
 static func _add_shapes(e: Enemy, def: EnemyDefinition, radius: float, height: float) -> void:

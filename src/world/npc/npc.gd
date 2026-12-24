@@ -192,7 +192,9 @@ func greeting() -> String:
 func quest_marker() -> String:
 	for id: StringName in QuestService.active_quests():
 		var s := QuestService.current_step(id)
-		if s and s.type == &"talk" and s.target == npc_id:
+		# Las entregas son pasos interact/choice con marker = NPC; en el tutorial, solo "hablar".
+		if s and ((s.type == &"talk" and s.target == npc_id) or (s.marker == npc_id \
+				and (s.type in [&"talk", &"interact", &"choice"] or s.target == &"hablar"))):
 			return "?"
 		var q := Database.get_def(&"quest", id) as QuestDefinition
 		if QuestService.state(id) == &"eleccion" and q and q.giver == npc_id:

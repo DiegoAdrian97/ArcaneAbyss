@@ -24,7 +24,7 @@ rewards = {
 },
 "xp": 896
 }
-prerequisites = Array[StringName]([&"m6_agujas"])
+prerequisites = Array[StringName]([&"m5_custodio"])
 repeatable = true
 id = &"contrato_huesos"
 display_name = "Contrato: que se queden quietos"

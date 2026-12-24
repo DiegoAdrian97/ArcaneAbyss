@@ -95,7 +95,11 @@ nodes = Array[Dictionary]([{
 "next": "gracias_h",
 "text": "Te las traigo."
 }, {
-"conditions": [],
+"conditions": [{
+"id": "s2_herramientas",
+"type": "quest_step",
+"value": "entregar"
+}],
 "effects": [{
 "id": "charla_bram_herramientas",
 "type": "notify",

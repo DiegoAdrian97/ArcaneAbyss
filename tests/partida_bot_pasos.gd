@@ -530,17 +530,22 @@ func m3() -> void:
 func climb_tower() -> void:
 	var rune := interactable("runa_hielo_atalaya")
 	var base := Vector3(135, World.current.level_root.call(&"height_at", 135.0, -25.0), -25)
-	var corners: Array[Vector2] = [Vector2(-3.9, -3.9), Vector2(3.9, -3.9), Vector2(3.9, 3.9), Vector2(-3.9, 3.9)]
-	await go(base + Vector3(-3.9, 0, -5.5), 0.8, "pie de la atalaya")
-	for i in 4:
-		var a := corners[i]
-		var b := corners[(i + 1) % 4]
-		var dir := (b - a).normalized()
-		for p: Vector2 in [a, a + dir * 0.9, b - dir * 0.9, b]:
-			if not await walk_line(base + Vector3(p.x, 0, p.y), 0.35, 5.0):
-				check(false, "subir la atalaya", "trabado en la rampa %d (altura %.1f)" % [i, player.global_position.y - base.y])
-				return
-	await walk_line(base + Vector3(-1.5, 0, -1.5), 0.6, 5.0)
+	# Escalera interior de torre.glb, en coordenadas del modelo: puerta, seis tramos y mirador.
+	var tower := World.current.level_root.find_child("torre", true, false) as Node3D
+	var loop: Array[Vector2] = [Vector2(-1.8, -1.8), Vector2(1.8, -1.8), Vector2(1.8, 1.8), Vector2(-1.8, 1.8)]
+	var steps: Array[Vector2] = [Vector2(-1.75, -4.5), loop[0]]
+	for i in 7:
+		var a := loop[i % 4]
+		var b := loop[(i + 1) % 4]
+		steps.append_array([a.move_toward(b, 0.6), b.move_toward(a, 0.6), b])
+	steps.resize(steps.size() - 2)
+	await go(tower.to_global(Vector3(-1.75, 0, -4.5)), 0.8, "pie de la atalaya")
+	for p: Vector2 in steps:
+		var at := tower.to_global(Vector3(p.x, 0, p.y))
+		if not await walk_line(at, 0.35, 5.0):
+			check(false, "subir la atalaya", "trabado yendo a %s (altura %.1f)" % [p, player.global_position.y - base.y])
+			return
+	await walk_line(rune.global_position, 1.6, 5.0)
 	check(player.global_position.y - base.y > 10.5, "subir la atalaya", "altura %.1f" % (player.global_position.y - base.y))
 	await use(rune, "m3 tomar la runa")
 
@@ -718,7 +723,8 @@ func fight_room(id: int) -> void:
 		if alive.is_empty():
 			return
 		await kill(alive[0], 30.0)
-	check(false, "limpiar sala %s" % enc.name, "quedan %d" % enc.alive.size())
+	check(false, "limpiar sala %s" % enc.name, "semilla %s, quedan %s" % [dungeon.layout.get("seed", "?"), enc.alive.map(func(e: Variant) -> String:
+		return "%s %s vida %.0f en %s" % [e.def.id, e.state, e.combatant.health, e.global_position.round()] if is_instance_valid(e) else "borrado")])
 
 
 ## Camina sala por sala hasta `target`, peleando en cada una.

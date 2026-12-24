@@ -60,22 +60,72 @@ func _fill() -> void:
 	var i := 0
 	for o: Dictionary in options():
 		i += 1
-		var b := UiKit.button("%d.  %s" % [i, o.get("text", "")], pick.bind(o), true)
+		var mark := mark_of(o)
+		var b := UiKit.button("%d.  %s%s" % [i, mark + "  " if mark != "" else "", o.get("text", "")], pick.bind(o), true)
 		b.name = "opcion_%d" % i
+		if mark != "":
+			for c: StringName in [&"font_color", &"font_focus_color", &"font_hover_color"]:
+				b.add_theme_color_override(c, UiKit.BRASS)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_options.add_child(b)
 	if i == 0:
 		var b := UiKit.button("1.  Seguir.", close, true)
 		b.name = "opcion_1"
 		_options.add_child(b)
+	for q in waiting_on_tutorial():
+		var first := Database.get_def(&"quest", &"m1_despertar") as QuestDefinition
+		_options.add_child(UiKit.label("(Primero terminá «%s».)" % first.display_name, UiKit.BODY, UiKit.ASH, UiKit.italic()))
+		break
 	_options.modulate.a = 1.0 if _text.visible_characters < 0 else 0.0
 	hint("1–4", "Responder")
 	hint("Espacio", "Apurar")
 
-## Options of the current node whose conditions pass.
+## Options of the current node whose conditions pass; the ones leading to a quest go first.
 func options() -> Array:
-	return _node.get("options", []).filter(func(o: Dictionary) -> bool:
-		return QuestService.check_conditions(o.get("conditions", [])))
+	var offered := _offered(_node)
+	var marked := offered.filter(func(o: Dictionary) -> bool: return mark_of(o) != "")
+	return marked + offered.filter(func(o: Dictionary) -> bool: return not marked.has(o))
+
+static func _offered(node: Dictionary) -> Array:
+	return node.get("options", []).filter(func(o: Dictionary) -> bool:
+		# Una misión que todavía no se puede tomar no se ofrece: elegirla no haría nada.
+		return QuestService.check_conditions(o.get("conditions", [])) and o.get("effects", []).all(func(e: Dictionary) -> bool:
+			return e.type != "quest_start" or QuestService.can_start(StringName(e.id))))
+
+## "!" lleva (quizá varios menús adentro) a tomar una misión, "?" a avanzar una activa.
+func mark_of(option: Dictionary) -> String:
+	# Volver al menú actual o al inicial no cuenta como camino.
+	var seen := {StringName(_node.get("id", "")): true, _def.start: true}
+	var stack: Array = [option]
+	var out := ""
+	while not stack.is_empty():
+		var o: Dictionary = stack.pop_back()
+		for e: Dictionary in o.get("effects", []):
+			var id := StringName(e.get("id", ""))
+			match String(e.type):
+				"quest_start":
+					return "!"
+				"choice":
+					var s := QuestService.current_step(id)
+					if s and s.type == &"choice":
+						out = "?"
+				"notify":
+					for q: StringName in QuestService.active_quests():
+						var s := QuestService.current_step(q)
+						if s and s.type == StringName(e.get("value", "")) and s.target == id:
+							out = "?"
+		var next := StringName(o.get("next", ""))
+		if next != &"" and not seen.has(next):
+			seen[next] = true
+			stack.append_array(_offered(_def.node(next)))
+	return out
+
+## Misiones de este NPC a las que solo les falta terminar el tutorial.
+func waiting_on_tutorial() -> Array:
+	return Database.all(&"quest").filter(func(q: QuestDefinition) -> bool:
+		return q.giver == _npc and not q.auto_start and QuestService.state(q.id) == &"" \
+			and QuestService.state(&"m1_despertar") != &"completada" and q.prerequisites.has(&"m1_despertar") \
+			and q.prerequisites.all(func(p: StringName) -> bool: return p == &"m1_despertar" or QuestService.state(p) == &"completada"))
 
 func pick(o: Dictionary) -> void:
 	var was := UiManager.current

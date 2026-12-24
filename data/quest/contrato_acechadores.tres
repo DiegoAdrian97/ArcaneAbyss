@@ -23,7 +23,7 @@ rewards = {
 },
 "xp": 260
 }
-prerequisites = Array[StringName]([&"m6_agujas"])
+prerequisites = Array[StringName]([&"m2_fractura"])
 repeatable = true
 id = &"contrato_acechadores"
 display_name = "Contrato: colmillos"

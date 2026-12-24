@@ -41,7 +41,19 @@ func listed() -> Array[StringName]:
 				done.erase(StringName(id))
 				active.append(StringName(id))
 	active.append_array(done)
+	# El tablón muestra también lo que todavía no se puede tomar, para que no parezca roto.
+	if tab == &"contratos" and data.get("tablon", false):
+		for q: QuestDefinition in Database.all(&"quest"):
+			if q.repeatable and not active.has(q.id) and QuestService.state(q.id) == &"":
+				active.append(q.id)
 	return active
+
+## "" si se puede tomar; si no, qué falta.
+static func locked_reason(q: QuestDefinition) -> String:
+	for p: StringName in q.prerequisites:
+		if QuestService.state(p) != &"completada":
+			return "Todavía no: terminá «%s»." % (Database.get_def(&"quest", p) as QuestDefinition).display_name
+	return ""
 
 ## The tracked quest is the first active one: the HUD shows it on top.
 func track(id: StringName) -> void:
@@ -57,6 +69,14 @@ func accept(id: StringName) -> void:
 	if QuestService.start(id):
 		UiKit.sound(&"aceptar")
 		rebuild()
+
+func deliver_ore() -> void:
+	if GameSession.resource(&"mineral") < 30:
+		return
+	GameSession.add_resource(&"mineral", -30, true)
+	QuestService.notify(&"interact", &"entrega_mineral")
+	UiKit.sound(&"aceptar")
+	rebuild()
 
 func _fill() -> void:
 	body.add_child(U.tabs(TABS, tab, func(t: StringName) -> void:
@@ -85,7 +105,7 @@ func _fill() -> void:
 		if state == &"completada":
 			tag = "  (hecha)"
 		elif state == &"":
-			tag = "  (disponible)"
+			tag = "  (disponible)" if locked_reason(q) == "" else "  (bloqueado)"
 		elif not active.is_empty() and active[0] == id:
 			tag = "  ◆"
 		var b := UiKit.button(q.display_name + tag, func() -> void:
@@ -96,7 +116,7 @@ func _fill() -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.toggle_mode = true
 		b.button_pressed = id == selected
-		if state == &"completada":
+		if state == &"completada" or (state == &"" and locked_reason(q) != ""):
 			b.add_theme_color_override(&"font_color", UiKit.ASH)
 		left[1].add_child(b)
 	_detail(right[1], selected)
@@ -141,10 +161,17 @@ func _detail(col: VBoxContainer, id: StringName) -> void:
 				QuestService.claim_reward(id, StringName(o.id))
 				rebuild()))
 	elif state == &"activa":
+		var step := QuestService.current_step(id)
+		if data.get("tablon", false) and step and step.target == &"entrega_mineral":
+			col.add_child(U.action("entregar", "Entregar 30 de mineral", deliver_ore,
+				"" if GameSession.resource(&"mineral") >= 30 else "Te falta mineral."))
 		var tracked := QuestService.active_quests()[0] == id
 		col.add_child(U.action("seguir", "Siguiéndola" if tracked else "Seguir esta misión", track.bind(id), "Ya la estás siguiendo." if tracked else ""))
 	elif state == &"" or (q.repeatable and data.get("tablon", false) and QuestService.can_start(id)):
-		col.add_child(U.action("aceptar", "Tomar el contrato", accept.bind(id), "" if QuestService.can_start(id) else "Todavía no."))
+		var why := locked_reason(q)
+		if why != "":
+			col.add_child(UiKit.wrap_label(why, UiKit.BODY, UiKit.ASH))
+		col.add_child(U.action("aceptar", "Tomar el contrato", accept.bind(id), why))
 
 func _choose(id: StringName, option: StringName, text: String) -> void:
 	UiKit.confirm(self, "%s. No se puede deshacer." % text, "Elegir", func() -> void:
