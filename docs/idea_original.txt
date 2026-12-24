@@ -1,0 +1,82 @@
+1. Arcane — El origen de la magia
+Un mundo medieval fantástico donde comenzás sin ningún poder mágico. Debés explorar ruinas, derrotar criaturas y descubrir conocimientos ancestrales para desarrollar tus habilidades.
+
+No existen clases predeterminadas. Tu especialización depende de las escuelas de magia que decidas aprender.
+- Piromancia: fuego, explosiones y combustión.
+- Criomancia: hielo, congelación y tormentas.
+- Nigromancia: invocación de criaturas y manipulación de almas.
+- Electromancia: rayos y campos eléctricos.
+- Gravitomancia: gravedad, levitación y atracción.
+- Cronomancia: manipulación temporal.
+- Magia arcana: energía pura y alteración de la realidad.
+Podés combinar escuelas para crear un estilo de combate propio.
+2. Abyss — Las profundidades del abismo
+Existe una enorme mazmorra debajo de una ciudad medieval. Nadie conoce su profundidad real.
+
+Cada nivel tiene diferentes ecosistemas, criaturas, jefes, secretos y objetos legendarios. Algunos niveles son cavernas, otros contienen bosques subterráneos, civilizaciones perdidas o dimensiones enteras.
+
+La ciudad funciona como tu hogar, donde podés comprar propiedades, fabricar equipamiento, aprender magia y almacenar tus tesoros.
+
+Sería especialmente adecuado para incorporar posteriormente expediciones cooperativas online.
+3. Spellforge — El creador de hechizos
+La mecánica principal consiste en fabricar tus propios hechizos.
+
+En lugar de desbloquear habilidades completamente predefinidas, encontrás runas mágicas que determinan cómo funciona cada hechizo.
+Prototipo conceptual de creación de hechizos
+Tormenta de hielo
+Encadenamiento
+
+ElementoFuego
+Hielo
+Electricidad
+Oscuridad
+Arcano
+Gravedad
+
+Forma del hechizoProyectilRayoÁreaEscudo
+
+ModificadorEncadenamientoResultado conceptual
+Energía que ralentiza y congela enemigos. Puede propagarse entre objetivos cercanos.
+Con solo seis elementos, cuatro formas y cuatro modificadores ya tendrías 96 combinaciones básicas, antes de incorporar niveles, estadísticas y equipamiento.
+4. Soulbound — El poder de las almas
+Cada criatura tiene un alma con propiedades únicas. Al derrotarla, podés capturar su esencia e incorporarla a tu personaje.
+
+Derrotar un dragón podría permitirte respirar fuego. Derrotar un espectro podría permitirte atravesar paredes. Derrotar un elemental podría transformar temporalmente tu cuerpo.
+
+Los jefes legendarios proporcionarían habilidades exclusivas, convirtiendo la exploración y el combate en una búsqueda constante de nuevos poderes.
+5. Ascendant — De humano a dios
+Comenzás siendo un humano ordinario en un mundo fantástico.
+
+A medida que progresás, tus capacidades cambian radicalmente. Pasás de lanzar pequeñas bolas de fuego a invocar tormentas, volar, destruir estructuras y enfrentarte a entidades divinas.
+
+El mundo también reacciona a tu poder. Los habitantes pueden admirarte, temerte, contratarte o intentar detenerte.
+
+La progresión no sería solamente numérica, sino también visual y funcional.
+Cómo imaginaría el juego definitivo
+Combinaría Arcane + Abyss + Spellforge + Ascendant en un mismo juego.
+Característica	Diseño
+Perspectiva	Primera persona
+Ambientación	Fantasía medieval oscura
+Mundo	Abierto y explorable
+Combate	Magia, espadas, arcos y escudos
+Progresión	Niveles, atributos y talentos
+Equipamiento	Común, mágico, raro, legendario y mítico
+Habilidades	Hechizos personalizables
+Mazmorras	Jefes y recompensas especiales
+Construcción	Viviendas y bases propias
+Economía	Comercio, fabricación y profesiones
+Modalidad inicial	Single player
+Modalidad futura	Cooperativo y multijugador
+El aspecto más importante: la sensación de poder
+Me gustaría que el progreso del personaje se sintiera realmente.
+Nivel	Ejemplo de poder
+1	Lanzar una pequeña llama
+10	Lanzar bolas de fuego
+20	Crear un muro de fuego
+35	Invocar una lluvia de meteoritos
+50	Transformarse en un elemental
+75	Invocar un dragón de fuego
+100	Desatar una tormenta de fuego devastadora
+También incorporaría el sistema de objetos legendarios de Diablo III, donde encontrar un objeto puede cambiar completamente tu forma de jugar, en lugar de simplemente aumentar tu daño un 5%.
+
+La idea central sería un Diablo III en primera persona, con la exploración de Skyrim, la libertad de Minecraft y la personalización de habilidades de un MMORPG.
