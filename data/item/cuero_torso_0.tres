@@ -7,7 +7,7 @@ script = ExtResource("1_pi6w1")
 slot = &"torso"
 category = &"armadura"
 base_stats = Dictionary[StringName, float]({
-&"armadura": 3.0,
+&"armadura": 1.1,
 &"resistencia_max": 6.0
 })
 icon_path = "res://assets/textures/iconos/cuero_torso_0.png"

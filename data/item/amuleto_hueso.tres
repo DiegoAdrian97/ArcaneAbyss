@@ -7,7 +7,7 @@ script = ExtResource("1_6pgkg")
 slot = &"amuleto"
 category = &"joya"
 base_stats = Dictionary[StringName, float]({
-&"vida_max": 9.0
+&"vida_max": 4.0
 })
 max_durability = 0
 icon_path = "res://assets/textures/iconos/amuleto_hueso.png"

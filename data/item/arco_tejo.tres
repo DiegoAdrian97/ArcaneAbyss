@@ -8,7 +8,7 @@ slot = &"arma_principal"
 category = &"arco"
 two_handed = true
 base_stats = Dictionary[StringName, float]({
-&"dano_arma": 15.0
+&"dano_arma": 19.0
 })
 level_req = 25
 model_path = "res://assets/models/armas/arco_tejo.glb"

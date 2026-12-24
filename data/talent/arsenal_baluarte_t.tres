@@ -9,10 +9,10 @@ tier = 3
 max_rank = 3
 exclusive_group = &"arma_estilo"
 stats_per_rank = Dictionary[StringName, float]({
-&"armadura": 8.0,
+&"armadura": 5.0,
 &"bloqueo_pct": 8.0
 })
 icon_path = "res://assets/textures/iconos/talento_arsenal_baluarte_t.png"
 id = &"arsenal_baluarte_t"
 display_name = "Baluarte"
-description = "+8 % de bloqueo y +8 de armadura. Excluye Frenesí."
+description = "+8 % de bloqueo y +5 de armadura. Excluye Frenesí."

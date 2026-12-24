@@ -6,7 +6,7 @@
 script = ExtResource("1_b0hku")
 school = &"arcana"
 tier = 2
-max_rank = 3
+max_rank = 5
 requires = Array[StringName]([&"arcana_gramatica"])
 stats_per_rank = Dictionary[StringName, float]({
 &"reduccion_costo": 5.0

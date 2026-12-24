@@ -7,7 +7,7 @@ script = ExtResource("1_cppwl")
 slot = &"arma_secundaria"
 category = &"escudo"
 base_stats = Dictionary[StringName, float]({
-&"armadura": 5.0
+&"armadura": 3.5
 })
 level_req = 25
 droppable = false

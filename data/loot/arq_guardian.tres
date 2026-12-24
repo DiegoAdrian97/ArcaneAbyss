@@ -23,6 +23,9 @@ entries = Array[Dictionary]([{
 "item": "espada_hierro",
 "weight": 1.0
 }, {
+"item": "espada_acero",
+"weight": 1.0
+}, {
 "item": "escudo_hierro",
 "weight": 1.0
 }, {

@@ -12,12 +12,12 @@ const GROUPS := {
 }
 
 const AFFIXES := [
-	["vigor","del vigor","vida_max",8,16,0.07,"armadura",1.4,1],
-	["coloso","del coloso","vida_max",16,26,0.07,"defensa",0.6,40],
+	["vigor","del vigor","vida_max",3,5,0.07,"armadura",1.4,1],
+	["coloso","del coloso","vida_max",8,13,0.07,"defensa",0.6,40],
 	["mana","del manantial","mana_max",5,12,0.05,"todo",1.0,1],
 	["aliento","del aliento","resistencia_max",6,12,0.04,"armadura",0.8,1],
-	["guardia","de la guardia","armadura",1,3,0.05,"armadura",1.2,1],
-	["baluarte","del baluarte","armadura",3,5,0.05,"armadura",0.5,35],
+	["guardia","de la guardia","armadura",1,2,0.05,"armadura",1.2,1],
+	["baluarte","del baluarte","armadura",2,4,0.05,"armadura",0.5,35],
 	["poder","del sabio","poder_magico",2,4,0.07,"ofensiva",1.3,1],
 	["archimago","del archimago","poder_magico",4,7,0.07,"ofensiva",0.5,45],
 	["destreza_arma","del duelista","dano_arma_pct",5,10,0.008,"ofensiva",1.1,1],

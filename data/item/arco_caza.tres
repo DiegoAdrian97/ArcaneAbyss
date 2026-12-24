@@ -8,7 +8,7 @@ slot = &"arma_principal"
 category = &"arco"
 two_handed = true
 base_stats = Dictionary[StringName, float]({
-&"dano_arma": 12.0
+&"dano_arma": 18.0
 })
 model_path = "res://assets/models/armas/arco_caza.glb"
 icon_path = "res://assets/textures/iconos/arco_caza.png"

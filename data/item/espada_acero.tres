@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_pj01a"]
+
+[resource]
+script = ExtResource("1_pj01a")
+slot = &"arma_principal"
+category = &"espada"
+base_stats = Dictionary[StringName, float]({
+&"dano_arma": 18.0
+})
+level_req = 12
+model_path = "res://assets/models/armas/espada_acero.glb"
+icon_path = "res://assets/textures/iconos/espada_acero.png"
+id = &"espada_acero"
+display_name = "Espada de acero templado"
+description = "Templada en la Forja. Alguien volvió para contarlo."
+metadata/arma = {
+"alcance": 2.4,
+"elemento": "fisico",
+"equilibrio": 24.0,
+"velocidad": 1.0
+}

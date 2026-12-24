@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_raglp")
 item_base = &"anillo_cobre"
-flags = Array[StringName]([&"leg_mit_hambre"])
+flags = Array[StringName]([&"leg_mit_hambre", &"furia_baja_vida"])
 mythic = true
 restriction = &"un_solo_anillo"
 min_level = 40

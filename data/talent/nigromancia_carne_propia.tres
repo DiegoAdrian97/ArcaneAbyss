@@ -10,9 +10,9 @@ max_rank = 3
 exclusive_group = &"sombra_estilo"
 stats_per_rank = Dictionary[StringName, float]({
 &"robo_vida": 1.0,
-&"vida_max": 20.0
+&"vida_max": 12.0
 })
 icon_path = "res://assets/textures/iconos/talento_nigromancia_carne_propia.png"
 id = &"nigromancia_carne_propia"
 display_name = "Carne prestada"
-description = "+20 de vida y 1 % de robo por rango. Excluye Verbo negro."
+description = "+12 de vida y 1 % de robo por rango. Excluye Verbo negro."

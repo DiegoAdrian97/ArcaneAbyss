@@ -7,7 +7,7 @@ script = ExtResource("1_rwiog")
 slot = &"arma_secundaria"
 category = &"escudo"
 base_stats = Dictionary[StringName, float]({
-&"armadura": 4.0
+&"armadura": 3.0
 })
 level_req = 12
 model_path = "res://assets/models/armas/escudo_hierro.glb"

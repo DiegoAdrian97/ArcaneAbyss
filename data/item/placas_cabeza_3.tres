@@ -7,8 +7,7 @@ script = ExtResource("1_hxfdj")
 slot = &"cabeza"
 category = &"armadura"
 base_stats = Dictionary[StringName, float]({
-&"armadura": 2.9000000000000004,
-&"vida_max": 2.6
+&"armadura": 1.2000000000000002
 })
 level_req = 45
 icon_path = "res://assets/textures/iconos/placas_cabeza_3.png"

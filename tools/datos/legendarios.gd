@@ -41,7 +41,7 @@ const LEGENDARIES := [
 const MYTHICS := [
 	["corona_inconclusa","Corona inconclusa","tunica_cabeza_4","leg_mit_sobrecarga","sin_amuleto",{},"Tus hechizos pegan mucho más, pero cada uno te cuesta vida. «La sílaba que faltaba era él.» Sin amuleto.",45],
 	["orbe_eco","El Eco Eterno","orbe","leg_mit_eco","",{},"Cada hechizo se repite solo, pero recarga más lento. «Lo dijo una vez. Todavía se oye.»",45],
-	["corazon_abismo","Corazón del Abismo","anillo_cobre","leg_mit_hambre","un_solo_anillo",{},"Matar abre una singularidad y devuelve maná; todo hechizo cuesta más. «Late cuando tiene hambre.» Un solo anillo.",40],
+	["corazon_abismo","Corazón del Abismo","anillo_cobre","leg_mit_hambre,furia_baja_vida","un_solo_anillo",{},"Matar abre una singularidad y devuelve maná; todo hechizo cuesta más. «Late cuando tiene hambre.» Un solo anillo.",40],
 	["invierno_perpetuo","Invierno Perpetuo","baston_glacial","leg_mit_invierno","sin_arma_secundaria",{"poder_magico":10.0},"Todo hechizo enfría; el fuego pierde la mitad. «No hubo otra primavera.» Sin arma secundaria.",40],
 	["coro_sepulcral","Coro sepulcral","grimorio","leg_mit_legion","sin_amuleto",{},"Tres ánimas más y más fuertes; tus hechizos directos pegan menos. «Cantan sin vos.» Sin amuleto.",40],
 ]

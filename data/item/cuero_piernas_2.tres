@@ -7,7 +7,7 @@ script = ExtResource("1_xc3fo")
 slot = &"piernas"
 category = &"armadura"
 base_stats = Dictionary[StringName, float]({
-&"armadura": 2.5,
+&"armadura": 0.9,
 &"resistencia_max": 5.0
 })
 level_req = 25

@@ -169,7 +169,7 @@ func _legendaries() -> void:
 	for l: Array in t.MYTHICS:
 		var d := make(LegendaryDefinition, l[0], l[1], l[6]) as LegendaryDefinition
 		d.item_base = StringName(l[2])
-		d.flags = sn([l[3]])
+		d.flags = sn(Array(String(l[3]).split(",")))
 		d.restriction = StringName(l[4])
 		d.stats = flt(l[5])
 		d.min_level = l[7]

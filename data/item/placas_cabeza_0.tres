@@ -7,8 +7,7 @@ script = ExtResource("1_1kdd2")
 slot = &"cabeza"
 category = &"armadura"
 base_stats = Dictionary[StringName, float]({
-&"armadura": 2.2,
-&"vida_max": 2.0
+&"armadura": 0.9
 })
 icon_path = "res://assets/textures/iconos/placas_cabeza_0.png"
 tags = Array[StringName]([&"placas"])

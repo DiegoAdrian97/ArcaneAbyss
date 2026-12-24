@@ -7,7 +7,7 @@ script = ExtResource("1_86l30")
 slot = &"botas"
 category = &"armadura"
 base_stats = Dictionary[StringName, float]({
-&"armadura": 1.2000000000000002,
+&"armadura": 0.4,
 &"resistencia_max": 2.4000000000000004
 })
 icon_path = "res://assets/textures/iconos/cuero_botas_0.png"

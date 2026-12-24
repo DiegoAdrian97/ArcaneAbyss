@@ -7,7 +7,7 @@ script = ExtResource("1_umtxl")
 slot = &"cabeza"
 category = &"armadura"
 base_stats = Dictionary[StringName, float]({
-&"armadura": 1.7000000000000002,
+&"armadura": 0.6000000000000001,
 &"resistencia_max": 3.3000000000000003
 })
 level_req = 12

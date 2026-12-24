@@ -7,7 +7,7 @@ script = ExtResource("1_0mgf7")
 slot = &"cabeza"
 category = &"armadura"
 base_stats = Dictionary[StringName, float]({
-&"armadura": 0.9,
+&"armadura": 0.4,
 &"mana_max": 3.0,
 &"poder_magico": 0.8
 })

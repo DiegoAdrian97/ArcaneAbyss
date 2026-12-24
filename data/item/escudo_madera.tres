@@ -7,7 +7,7 @@ script = ExtResource("1_sfmmu")
 slot = &"arma_secundaria"
 category = &"escudo"
 base_stats = Dictionary[StringName, float]({
-&"armadura": 3.0
+&"armadura": 2.0
 })
 model_path = "res://assets/models/armas/escudo_madera.glb"
 icon_path = "res://assets/textures/iconos/escudo_madera.png"

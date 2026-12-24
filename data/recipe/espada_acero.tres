@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/recipe_definition.gd" id="1_4xt36"]
+
+[resource]
+script = ExtResource("1_4xt36")
+profession = &"herreria"
+level_req = 3
+cost = Dictionary[StringName, int]({
+&"esencia": 3,
+&"madera": 4,
+&"mineral": 20
+})
+input_item = &"espada_hierro"
+output_item = &"espada_acero"
+output_rarity = &"magico"
+xp = 70
+station = &"yunque"
+id = &"espada_acero"
+display_name = "Espada de acero templado"

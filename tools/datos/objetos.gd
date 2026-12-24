@@ -7,8 +7,9 @@ const TIERS := [[1, 1.0], [12, 1.1], [25, 1.2], [45, 1.3], [65, 1.4]]
 ## [id, nombre, categoría, ranura, 2 manos, escalón, {stats}, {velocidad, alcance, equilibrio, elemento}, descripción, droppable]
 const WEAPONS := [
 	["espada_oxidada","Espada oxidada","espada","arma_principal",false,0,{"dano_arma":11.0},[1.0,2.2,18,"fisico"],"Todavía corta, si insistís.",true],
-	["espada_hierro","Espada de hierro","espada","arma_principal",false,1,{"dano_arma":14.0},[1.0,2.3,22,"fisico"],"Forja honesta de Rescoldo.",true],
-	["espada_runica","Espada rúnica","espada","arma_principal",false,3,{"dano_arma":14.0,"poder_magico":6.0},[1.05,2.4,22,"arcano"],"Las runas del filo zumban cerca de una fractura.",true],
+	["espada_hierro","Espada de hierro","espada","arma_principal",false,0,{"dano_arma":14.0},[1.0,2.3,22,"fisico"],"Forja honesta de Rescoldo.",true],
+	["espada_acero","Espada de acero templado","espada","arma_principal",false,1,{"dano_arma":18.0},[1.0,2.4,24,"fisico"],"Templada en la Forja. Alguien volvió para contarlo.",true],
+	["espada_runica","Espada rúnica","espada","arma_principal",false,3,{"dano_arma":17.0,"poder_magico":6.0},[1.05,2.4,22,"arcano"],"Las runas del filo zumban cerca de una fractura.",true],
 	["espada_ceniza","Hoja cenicienta","espada","arma_principal",false,2,{"dano_arma":15.0},[1.0,2.4,26,"fuego"],"Sigue tibia.",false],
 	["espada_abismo","Filo del Abismo","espada","arma_principal",false,4,{"dano_arma":14.0,"poder_magico":5.0},[1.1,2.6,28,"oscuridad"],"No refleja nada.",false],
 	["baston_aprendiz","Bastón de aprendiz","baston","arma_principal",true,0,{"dano_arma":8.0,"poder_magico":8.0},[0.8,30.0,12,"arcano"],"Madera, hierro y bastante fe.",true],
@@ -18,24 +19,24 @@ const WEAPONS := [
 	["varita_roble","Varita de roble","varita","arma_principal",false,0,{"dano_arma":5.0,"poder_magico":5.0},[1.5,24.0,6,"arcano"],"Rápida y sin pretensiones.",true],
 	["varita_cristal","Varita de cristal","varita","arma_principal",false,2,{"dano_arma":6.0,"poder_magico":6.0},[1.55,24.0,6,"hielo"],"Cristal de la Cordillera, afinado a mano.",true],
 	["varita_tormenta","Varita de tormenta","varita","arma_principal",false,3,{"dano_arma":6.0,"poder_magico":6.5},[1.6,24.0,6,"electricidad"],"Da calambre al guardarla.",true],
-	["arco_caza","Arco de caza","arco","arma_principal",true,0,{"dano_arma":12.0},[0.9,40.0,16,"fisico"],"De un cazador que ya no lo necesita.",true],
-	["arco_tejo","Arco de tejo","arco","arma_principal",true,2,{"dano_arma":15.0},[0.9,45.0,20,"fisico"],"Tejo curado tres inviernos.",true],
+	["arco_caza","Arco de caza","arco","arma_principal",true,0,{"dano_arma":18.0},[0.9,40.0,16,"fisico"],"De un cazador que ya no lo necesita.",true],
+	["arco_tejo","Arco de tejo","arco","arma_principal",true,2,{"dano_arma":19.0},[0.9,45.0,20,"fisico"],"Tejo curado tres inviernos.",true],
 	["arco_espectral","Arco espectral","arco","arma_principal",true,4,{"dano_arma":14.0,"poder_magico":5.0},[0.95,50.0,22,"oscuridad"],"La cuerda no se ve.",true],
-	["escudo_madera","Escudo de madera","escudo","arma_secundaria",false,0,{"armadura":3.0},[1.0,0.0,30,"fisico"],"Tablas y un aro de hierro.",true],
-	["escudo_hierro","Escudo de hierro","escudo","arma_secundaria",false,1,{"armadura":4.0},[0.95,0.0,40,"fisico"],"Pesa, que es justamente la idea.",true],
-	["escudo_runico","Escudo rúnico","escudo","arma_secundaria",false,3,{"armadura":3.5,"mana_max":6.0},[1.0,0.0,35,"arcano"],"Las runas absorben parte del ruido.",true],
-	["escudo_custodio","Rodela del Custodio","escudo","arma_secundaria",false,2,{"armadura":5.0},[0.95,0.0,50,"fuego"],"Huele a brasero apagado.",false],
+	["escudo_madera","Escudo de madera","escudo","arma_secundaria",false,0,{"armadura":2.0},[1.0,0.0,30,"fisico"],"Tablas y un aro de hierro.",true],
+	["escudo_hierro","Escudo de hierro","escudo","arma_secundaria",false,1,{"armadura":3.0},[0.95,0.0,40,"fisico"],"Pesa, que es justamente la idea.",true],
+	["escudo_runico","Escudo rúnico","escudo","arma_secundaria",false,3,{"armadura":2.5,"mana_max":6.0},[1.0,0.0,35,"arcano"],"Las runas absorben parte del ruido.",true],
+	["escudo_custodio","Rodela del Custodio","escudo","arma_secundaria",false,2,{"armadura":3.5},[0.95,0.0,50,"fuego"],"Huele a brasero apagado.",false],
 	["grimorio","Grimorio de viaje","grimorio","arma_secundaria",false,0,{"poder_magico":4.0,"mana_max":8.0},[1.0,0.0,0,"arcano"],"Márgenes llenos de anotaciones ajenas.",true],
 	["orbe","Orbe turbio","grimorio","arma_secundaria",false,2,{"poder_magico":6.0},[1.0,0.0,0,"gravedad"],"Algo se mueve adentro, despacio.",true],
 ]
 
 ## familia -> nombres por escalón, ranura -> [prefijo, escalones]
 const FAMILIES := {
-	"cuero": {"adj": ["de rastreador","de cazador","de sombra","de acechador","del alba rota"], "stats": {"armadura": 1.5, "resistencia_max": 3.0},
+	"cuero": {"adj": ["de rastreador","de cazador","de sombra","de acechador","del alba rota"], "stats": {"armadura": 0.55, "resistencia_max": 3.0},
 		"desc": "Cuero liviano: deja moverse.", "nouns": {"cabeza":"Capucha","torso":"Jubón","manos":"Guantes","piernas":"Calzas","botas":"Botas"}},
-	"placas": {"adj": ["de recluta","de la guardia","del Sello","de bastión","del último rey"], "stats": {"armadura": 2.2, "vida_max": 2.0},
+	"placas": {"adj": ["de recluta","de la guardia","del Sello","de bastión","del último rey"], "stats": {"armadura": 0.9},
 		"desc": "Hierro que aguanta lo que vos no.", "nouns": {"cabeza":"Yelmo","torso":"Peto","manos":"Guanteletes","piernas":"Grebas","botas":"Escarpes"}},
-	"tunica": {"adj": ["de novicio","de estudioso","del Círculo","de arconte","del hechizo inconcluso"], "stats": {"armadura": 0.9, "mana_max": 3.0, "poder_magico": 0.8},
+	"tunica": {"adj": ["de novicio","de estudioso","del Círculo","de arconte","del hechizo inconcluso"], "stats": {"armadura": 0.4, "mana_max": 3.0, "poder_magico": 0.8},
 		"desc": "Paño rúnico: guarda más magia que golpes.", "nouns": {"cabeza":"Cofia","torso":"Túnica","manos":"Mitones","piernas":"Calzones","botas":"Sandalias"}},
 }
 ## ranura -> [factor, escalones que existen]
@@ -45,9 +46,9 @@ const SLOTS := {"cabeza": [1.0, [0,1,2,3,4]], "torso": [2.0, [0,1,2,3,4]], "mano
 const JEWELS := [
 	["anillo_cobre","Anillo de cobre","anillo",0,{"mana_max":5.0},"Deja el dedo verde.",true],
 	["anillo_plata","Anillo de plata","anillo",1,{"mana_max":6.0,"poder_magico":1.0},"Alguien lo empeñó y no volvió.",true],
-	["anillo_hierro_frio","Anillo de hierro frío","anillo",2,{"vida_max":10.0},"Frío incluso al sol.",true],
+	["anillo_hierro_frio","Anillo de hierro frío","anillo",2,{"vida_max":7.0},"Frío incluso al sol.",true],
 	["anillo_obsidiana","Anillo de obsidiana","anillo",3,{"poder_magico":3.0},"Cortado de la Forja Dormida.",true],
-	["amuleto_hueso","Amuleto de hueso","amuleto",0,{"vida_max":9.0},"Una vértebra con un hilo.",true],
+	["amuleto_hueso","Amuleto de hueso","amuleto",0,{"vida_max":4.0},"Una vértebra con un hilo.",true],
 	["amuleto_ambar","Amuleto de ámbar","amuleto",1,{"resistencia_max":8.0,"vida_max":5.0},"Con un bicho adentro, muy quieto.",true],
 	["amuleto_plata","Medallón de plata","amuleto",2,{"mana_max":10.0},"El retrato está borrado.",true],
 	["amuleto_prisma","Amuleto prismático","amuleto",4,{"poder_magico":4.0,"mana_max":6.0},"Cada cara muestra un color distinto de magia.",true],

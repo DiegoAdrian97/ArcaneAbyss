@@ -7,7 +7,7 @@ script = ExtResource("1_n3247")
 slot = &"anillo"
 category = &"joya"
 base_stats = Dictionary[StringName, float]({
-&"vida_max": 10.0
+&"vida_max": 7.0
 })
 level_req = 25
 max_durability = 0
