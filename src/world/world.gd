@@ -6,7 +6,7 @@ const PLAYER := "res://scenes/player/player.tscn"
 const ATMOSPHERE := "res://scenes/gfx/atmosphere.tscn"
 const DUNGEON := "res://src/dungeon/dungeon_builder.gd"
 const AGGRO_RANGE := 35.0
-const CLOSE_RANGE := 12.0
+const CLOSE_RANGE := 6.0
 
 static var current: World
 

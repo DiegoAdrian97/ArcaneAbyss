@@ -404,10 +404,10 @@ static func _boom_column(n: VfxNode, base: Node3D, element: StringName, R: float
 		var a := TAU * i / 10.0
 		var p := Vector3(cos(a), 0, sin(a))
 		VfxElements.flame(skirt, element, p * R * 0.5, Vector3.UP * 0.35 + p, R * 0.16, R * 0.55, 2.0)
-	n.tracks.append(func(age: float, _d: float) -> void:
+	n.tracks.append(func(age: float, d: float) -> void:
 		var up := _ease(age, 0.22)
 		column.scale = Vector3(1.0 - 0.45 * clampf(age - 0.3, 0.0, 1.0), 0.1 + 0.95 * up + age * 0.25, 1.0 - 0.45 * clampf(age - 0.3, 0.0, 1.0))
-		column.rotate_y(0.12)
+		column.rotate_y(7.0 * d)
 		skirt.scale = Vector3(0.3 + 1.1 * up, 1.0, 0.3 + 1.1 * up)
 		for group: Node3D in [column, skirt]:
 			for c: Node in group.get_children():

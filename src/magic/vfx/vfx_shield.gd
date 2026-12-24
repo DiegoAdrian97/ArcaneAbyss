@@ -115,8 +115,7 @@ func _fire(k: float) -> void:
 		_pools.append(flames)
 		# El segundo aro se apaga a media capacidad.
 		if tilt < 0.0:
-			_pools.append([frame, Node3D.new()])
-			_body.add_child(_pools.back()[1])
+			_pools.append([_node(_body), frame])
 		VfxElements.spin(self, ring, Vector3.UP, 2.6 * signf(tilt))
 	VfxParticles.add(_body, &"embers", element, k, radius * 0.9, 0.5, false, Vector3(0, -0.5, 0), {"flat": 0.2})
 

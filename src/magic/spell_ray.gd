@@ -92,7 +92,7 @@ func _trace() -> Array:
 		targets.append(f[1])
 	if not targets.is_empty() and targets.size() >= PIERCE.get(spec.element, 1):
 		end = targets[-1].aim_point()
-	return [targets, end, not wall.is_empty() or not targets.is_empty()]
+	return [targets, end, not wall.is_empty() or targets.size() >= PIERCE.get(spec.element, 1)]
 
 func _draw(end: Vector3) -> void:
 	if _beam:

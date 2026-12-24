@@ -103,9 +103,13 @@ func _enter(at: Vector3, dir: Vector3) -> void:
 		add_to_group(&"gravity_wells")
 		add_child(SpellVfx.pull_lens(spec, radius))
 	elif mode != &"nova":
-		var v := SpellVfx.area(spec)
-		if spec.radius > 0.0:
-			v.scale = Vector3.ONE * (radius / maxf(spec.radius, 0.5))
+		var look := spec
+		if not is_equal_approx(radius, maxf(spec.radius, 0.5)):
+			look = MagicUtil.copy_spec(spec)
+			look.radius = radius
+		var v := SpellVfx.area(look)
+		if mode == &"puddle":
+			v.scale.y = 0.4 # un charco es bajo: no lleva la columna de una zona
 		add_child(v)
 		if spec.element == &"gravedad":
 			add_to_group(&"gravity_wells")

@@ -364,8 +364,13 @@ func _test_merchant_and_npc() -> void:
 	ok(npc.mood() == &"reverencia", "reverencia")
 	player.global_position = npc.global_position + Vector3(2, 0.1, 0)
 	GameSession.set_in_combat(true)
+	ok(npc.mood() != &"miedo", "sin enemigos cerca, conversa")
+	var foe := EnemyFactory.spawn(&"esbirro_oseo", 1, npc.global_position + Vector3(6, 0.2, 0), {"parent": world.actors}) as Enemy
+	foe.engage(player.combatant)
 	ok(npc.mood() == &"miedo" and not npc.talk(player), "miedo en combate")
+	foe.queue_free()
 	GameSession.set_in_combat(false)
+	await frames(2)
 	var asked: Array = []
 	var on_said := func(speaker: String, _t: String, _s: float) -> void: asked.append(speaker)
 	EventBus.subtitle.connect(on_said)

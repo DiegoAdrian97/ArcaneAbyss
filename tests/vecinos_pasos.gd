@@ -52,6 +52,8 @@ func _day() -> void:
 	var walked := {}
 	var last := {}
 	var still := {}
+	var steps := {}
+	var since := {}
 	for h in HOURS:
 		GameSession.world.hour = h
 		for n in people:
@@ -68,12 +70,18 @@ func _day() -> void:
 				var k := "%s a las %d" % [n.npc_id, h]
 				if still[n] > 40:
 					stuck[k] = maxi(int(stuck.get(k, 0)), still[n])
+				# Temblar en el lugar cuenta igual: un segundo y medio entero caminando y no llegó a ningún lado.
+				steps[n] = int(steps.get(n, 0)) + 1 if n.anim and n.anim.current_animation == &"walk" else 0
+				if steps[n] == 1 or steps[n] % 90 == 0:
+					if steps[n] >= 90 and flat_dist(n.global_position, since[n]) < 0.35:
+						stuck[k] = maxi(int(stuck.get(k, 0)), 90)
+					since[n] = n.global_position
 		for n in people:
 			if n.walking:
 				print("  a las %d %s sigue en camino, a %.1f m" % [h, n.npc_id, flat_dist(n.global_position, n.goal)])
 		for i in people.size():
 			for j in i:
-				if flat_dist(people[i].global_position, people[j].global_position) < 0.5 and not people[i].walking and not people[j].walking:
+				if flat_dist(people[i].global_position, people[j].global_position) < 0.65 and not people[i].walking and not people[j].walking:
 					check(false, "%s y %s parados uno dentro del otro a las %d" % [people[i].npc_id, people[j].npc_id, h])
 	check(walked.size() > 0, "los vecinos caminan: %s" % ", ".join(walked.keys()))
 	for k: String in stuck:

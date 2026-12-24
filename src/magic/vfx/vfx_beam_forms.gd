@@ -28,6 +28,7 @@ static func tube_node(parent: Node3D, element: StringName) -> MeshInstance3D:
 static func draw_tubes(mi: MeshInstance3D, tubes: Array, sides := 7) -> void:
 	var im := mi.mesh as ImmediateMesh
 	im.clear_surfaces()
+	im.surface_begin(Mesh.PRIMITIVE_TRIANGLES) # una sola superficie: una por aro eran 60 llamadas de dibujo
 	for tube: Array in tubes:
 		var pts: PackedVector3Array = tube[0]
 		var radii: PackedFloat32Array = tube[1]
@@ -42,13 +43,12 @@ static func draw_tubes(mi: MeshInstance3D, tubes: Array, sides := 7) -> void:
 				row.append(x * cos(a) + y * sin(a))
 			rows.append(row)
 		for i in pts.size() - 1:
-			im.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
-			for k in sides + 1:
-				for j: int in [i, i + 1]:
-					var n: Vector3 = rows[j][k]
+			for k in sides:
+				for c: Vector2i in [Vector2i(i, k), Vector2i(i + 1, k), Vector2i(i, k + 1), Vector2i(i, k + 1), Vector2i(i + 1, k), Vector2i(i + 1, k + 1)]:
+					var n: Vector3 = rows[c.x][c.y]
 					im.surface_set_normal(n)
-					im.surface_add_vertex(pts[j] + n * radii[j])
-			im.surface_end()
+					im.surface_add_vertex(pts[c.x] + n * radii[c.x])
+	im.surface_end()
 
 ## Salto de `Vector3.ZERO` a `d`; n ya está en el origen.
 static func chain(n: VfxNode, element: StringName, d: Vector3, tier: int) -> void:

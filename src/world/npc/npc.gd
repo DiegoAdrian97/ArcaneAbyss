@@ -5,7 +5,8 @@ extends CharacterBody3D
 const MODEL := "res://assets/models/chars/%s.tscn"
 const WALK := 1.6
 const LOOK_RANGE := 5.0
-const ARRIVE := 0.7
+const ARRIVE := 0.7 ## Más cerca que esto no hace falta ponerse a caminar.
+const STOP := 0.3
 const ELBOW := 1.1 ## Distancia a la que un vecino se corre de otro.
 const STUCK_AFTER := 1.2 ## Segundos sin avanzar para buscar otra vuelta.
 const BARK_RANGE := 4.0
@@ -39,6 +40,8 @@ var _talk_left := 0.0
 var _post := Vector3.ZERO ## Centro del paseo cuando la rutina es caminar.
 var _pause := 0.0
 var _still := 0.0 ## Segundos caminando sin avanzar.
+var _mark := Vector3.ZERO ## Dónde estaba hace un segundo: temblar en el lugar tampoco es avanzar.
+var _mark_left := 1.0
 var _tries := 0
 var _detour := Vector3.ZERO
 var _detour_left := 0.0
@@ -151,7 +154,7 @@ func apply_routine(hour: float, teleport: bool = false) -> void:
 	else:
 		walking = global_position.distance_to(goal) > ARRIVE
 		if walking:
-			_nav.target_position = goal
+			_start_walk()
 	update_marker()
 
 ## Varios vecinos comparten punto (la taberna, los puestos): el que llega después se para al lado.
@@ -160,11 +163,16 @@ func _place_at(at: Vector3) -> Vector3:
 	for n: Node in get_tree().get_nodes_in_group(&"npcs"):
 		if n != self and (n as Npc).goal.distance_to(at) < 3.0:
 			taken.append((n as Npc).goal)
-	for i in 9:
-		var p := at if i == 0 else at + Vector3.FORWARD.rotated(Vector3.UP, TAU * i / 8.0 + 0.4) * 1.4
+	for i in 17:
+		var p := at if i == 0 else _on_mesh(at + Vector3.FORWARD.rotated(Vector3.UP, TAU * i / 8.0 + 0.4) * (1.4 if i < 9 else 2.4))
 		if taken.all(func(t: Vector3) -> bool: return t.distance_to(p) >= 1.2) and (i == 0 or _free(at, p)):
 			return p
 	return at
+
+## El punto caminable más cercano (sin navmesh, el mismo).
+func _on_mesh(p: Vector3) -> Vector3:
+	var near := NavigationServer3D.map_get_closest_point(get_world_3d().navigation_map, p)
+	return Vector3(near.x, p.y, near.z) if near.distance_to(p) < 3.0 else p
 
 ## Se puede ir de `from` a `to` en línea recta y entra parado ahí.
 func _free(from: Vector3, to: Vector3) -> bool:
@@ -194,10 +202,16 @@ func _indoors(at: Vector3) -> bool:
 
 ## normal | miedo (combate cerca) | reverencia (jugador temible)
 func mood() -> StringName:
-	var p := GameSession.player
-	if GameSession.in_combat and is_instance_valid(p) and p.global_position.distance_to(global_position) < FEAR_RANGE:
+	if GameSession.in_combat and _enemy_near():
 		return &"miedo"
 	return &"reverencia" if GameSession.character.level >= 75 else &"normal"
+
+## Solo asusta lo que pelea cerca: que vengas de una pelea lejos no corta la charla.
+func _enemy_near() -> bool:
+	return get_tree().get_nodes_in_group(&"enemies").any(func(n: Node) -> bool:
+		var e := n as Enemy
+		return e != null and not e.is_dead() and e.state in [&"persecucion", &"ataque", &"recuperacion"] \
+			and e.global_position.distance_to(global_position) < FEAR_RANGE)
 
 static func band(level: int) -> int:
 	for b: int in [75, 50, 25, 10]:
@@ -292,7 +306,7 @@ func _physics_process(delta: float) -> void:
 		if Vector2(to.x, to.z).length() < 0.05:
 			to = goal - global_position
 		to.y = 0.0
-		if _flat(goal - global_position) < ARRIVE:
+		if _flat(goal - global_position) < STOP:
 			walking = false
 		else:
 			if _detour_left > 0.0:
@@ -310,6 +324,9 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if walking and _talk_left <= 0.0 and feeling != &"miedo":
 		_watch_progress(_flat(global_position - before) / delta, delta)
+	else: # parado a propósito: al retomar cuenta desde acá
+		_mark = global_position
+		_mark_left = 1.0
 	if dist < BARK_RANGE and _bark_cd <= 0.0 and feeling != &"miedo" and _talk_left <= 0.0:
 		_bark_cd = BARK_COOLDOWN
 		EventBus.subtitle.emit(def.display_name, greeting(), 3.5)
@@ -331,6 +348,15 @@ func _elbow(heading: Vector3) -> Vector3:
 
 ## Camina solo si se mueve. Trabado: prueba por un costado; si no hay caso, se queda ahí o aparece en su lugar si nadie mira.
 func _watch_progress(speed: float, delta: float) -> void:
+	_mark_left -= delta
+	if _mark_left <= 0.0:
+		var moved := _flat(global_position - _mark)
+		_mark = global_position
+		_mark_left = 1.0
+		if moved < 0.35:
+			play(&"idle")
+			_unstick()
+			return
 	if speed > WALK * 0.35:
 		_still = maxf(0.0, _still - delta)
 		play(&"walk")
@@ -338,9 +364,16 @@ func _watch_progress(speed: float, delta: float) -> void:
 	_still += delta
 	if _still > 0.25:
 		play(&"idle")
-	if _still < STUCK_AFTER:
-		return
+	if _still >= STUCK_AFTER:
+		_unstick()
+
+func _unstick() -> void:
 	_still = 0.0
+	# El camino terminó y el punto exacto no se pisa: hasta acá llega.
+	if _nav.is_navigation_finished() and _flat(goal - global_position) < 3.0:
+		walking = false
+		goal = global_position
+		return
 	_tries += 1
 	if _tries > 3:
 		_tries = 0
@@ -376,8 +409,13 @@ func _idle_at_post(delta: float) -> void:
 	if _pause > 0.0:
 		return
 	_pause = randf_range(2.5, 6.0)
-	var p := _post + Vector3.FORWARD.rotated(Vector3.UP, randf() * TAU) * randf_range(1.5, 5.0)
+	var p := _on_mesh(_post + Vector3.FORWARD.rotated(Vector3.UP, randf() * TAU) * randf_range(1.5, 5.0))
 	if _flat(p - global_position) > 1.5 and _free(global_position, p):
 		goal = p
 		walking = true
-		_nav.target_position = p
+		_start_walk()
+
+func _start_walk() -> void:
+	_nav.target_position = goal
+	_mark = global_position + Vector3.FORWARD # el primer segundo no cuenta
+	_mark_left = 1.0

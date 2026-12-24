@@ -105,7 +105,11 @@ static func strands(node: VfxNode, element: StringName, count: int, width: float
 	p.merge(params, true)
 	var r := VfxRibbon.new(element, p)
 	node.add_child(r)
+	var state := [-1]
 	var build := func(age: float, _d: float) -> void:
+		if int(age * 30.0) == state[0]:
+			return
+		state[0] = int(age * 30.0)
 		r.clear()
 		for i in count:
 			var pts := PackedVector3Array()
