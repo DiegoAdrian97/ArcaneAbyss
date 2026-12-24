@@ -276,7 +276,8 @@ func mina() -> Node3D:
 	var p := _poi("MinaVieja", 100, 85)
 	var floor_y := kit.y(104, 85)
 	# Timbered adit driven into the hill.
-	for i in 6:
+	# The hill rises inwards: the adit stays short so its floor is walkable.
+	for i in 4:
 		var x := 104.0 + i * 1.8
 		var frame := Node3D.new()
 		frame.position = Vector3(x, floor_y, 85) - p.position
@@ -287,12 +288,12 @@ func mina() -> Node3D:
 		frame.add_child(kit.box(Vector3(1.85, 0.6, 5.2), "roca", Vector3(0.9, 3.15, 0)), true)
 		frame.name = "Marco"
 		p.add_child(frame, true)
-	p.add_child(kit.block(Vector3(0.6, 3.6, 5.2), "obsidiana", Vector3(115.0, floor_y - 0.3, 85) - p.position), true)
-	for k in 10:
-		_rock(p, Vector3(3.0, 2.6, 3.0), 106.0 + (k % 5) * 2.0, 85.0 + (3.9 if k < 5 else -3.9), 1.6 + (k % 3) * 0.6, false)
+	p.add_child(kit.block(Vector3(0.6, 3.6, 5.2), "obsidiana", Vector3(111.6, floor_y - 0.3, 85) - p.position), true)
+	for k in 8:
+		_rock(p, Vector3(3.0, 2.6, 3.0), 105.0 + (k % 4) * 2.0, 85.0 + (3.9 if k < 4 else -3.9), 1.6 + (k % 3) * 0.6, false)
 	for side: float in [-0.5, 0.5]:
-		p.add_child(kit.box(Vector3(18, 0.08, 0.1), "hierro", Vector3(103, floor_y + 0.04, 85 + side) - p.position), true)
-	kit.quest(p, "herramientas_mina", "herramientas", 113.0, 85.8, floor_y - kit.y(113, 85.8))
+		p.add_child(kit.box(Vector3(14, 0.08, 0.1), "hierro", Vector3(102, floor_y + 0.04, 85 + side) - p.position), true)
+	kit.quest(p, "herramientas_mina", "herramientas", 109.6, 85.8)
 	kit.light(p, Color(1.0, 0.65, 0.3), 1.6, 9.0, 108, 85, floor_y + 2.4 - kit.y(108, 85))
 	prop(p, "carro", 100, 86.5, PI * 0.5)
 	prop(p, "barril", 101, 80)
@@ -303,7 +304,7 @@ func mina() -> Node3D:
 		kit.resource(p, "mineral", v[0], v[1])
 	_elevator(p, 100.0, 72.0)
 	kit.shrine(p, "mina", "Santuario de la Mina", 83, 92)
-	clear(108, 85, 7.0)
+	clear(107, 85, 7.0)
 	kit.trigger(p, "mina_vieja", 100, 85, Vector3(28, 10, 28), "Mina Vieja")
 	kit.spawner(p, "mina", 96, 84, ["esbirro_oseo"], 3, 3, 4, 7.0)
 	return p

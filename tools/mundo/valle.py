@@ -12,7 +12,7 @@ FLATS = {
     "cripta": (10, -190, 22, 17.0, 16),
     "santuario_cripta": (-15, -165, 8, 15.5, 10),
     "campamento_nara": (-150, -130, 13, 16.0, 12),
-    "mina_vieja": (102, 85, 16, 11.5, 8),  # the adit reaches x=115
+    "mina_vieja": (95, 85, 16, 11.5, 12),
     "santuario_mudo": (170, -150, 17, 21.0, 18),
     "cueva_luces": (-180, 60, 11, 12.5, 10),
     "ermita": (185, 110, 15, 6.0, 12),

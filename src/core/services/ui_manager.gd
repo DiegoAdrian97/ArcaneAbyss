@@ -21,6 +21,8 @@ var _loading: Node
 func _ready() -> void:
 	layer = 10
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	EventBus.dialogue_requested.connect(func(npc: StringName, dialogue: StringName) -> void:
+		open(&"dialogo", {"npc": npc, "dialogue": dialogue}))
 
 func is_open() -> bool:
 	return current != &""
