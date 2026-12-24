@@ -118,6 +118,7 @@ class Malla:
 
     def __init__(self):
         self.v, self.f, self.uv, self.kind, self.attr, self.w, self.liso = [], [], [], [], [], [], []
+        self.g, self.grupo = [], ""  # grupo de cada cara: un objeto (nodo) por grupo
 
     def agregar(self, verts, caras, kind, uv=None, attr=None, pesos=None, liso=True):
         """uv: lista por cara de [(u,v)...] en metros (None = proyección de caja).
@@ -143,6 +144,7 @@ class Malla:
             self.uv.append([tuple(x) for x in uvc])
             self.kind.append(kind)
             self.liso.append(liso)
+            self.g.append(self.grupo)
 
     def rejilla(self, fn, nu, nv, kind, cerrado_u=False, pesos=None, liso=True, voltear=False,
                 medidas=None):

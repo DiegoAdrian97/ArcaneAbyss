@@ -145,6 +145,13 @@ static func atmosphere(parent: Node, region: StringName, hora: float, clima: Str
 	if quality != null:
 		quality.call(&"apply", "alto")
 		quality.set(&"dynamic", false)
+	# Atmosphere follows GameSession.world when it exists: write the requested moment there.
+	var gs := parent.get_node_or_null(^"/root/GameSession")
+	var world: Object = gs.get("world") if gs != null else null
+	if world != null:
+		world.set("hour", hora)
+		world.set("weather", clima)
+		world.set("region", region)
 	var a: Node3D = (load("res://scenes/gfx/atmosphere.tscn") as PackedScene).instantiate()
 	a.set(&"region_id", region)
 	a.set(&"hora", hora)

@@ -5,8 +5,11 @@ import time
 import lib
 import piedra
 import madera
+import varios
+import terreno
+import vfx
 
-SETS = {**piedra.SETS, **madera.SETS}
+SETS = {**piedra.SETS, **madera.SETS, **varios.SETS, **terreno.SETS, **vfx.SETS}
 
 if __name__ == '__main__':
 	for name in sys.argv[1:] or SETS:

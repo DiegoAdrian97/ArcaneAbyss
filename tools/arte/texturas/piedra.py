@@ -112,10 +112,10 @@ def tallada(t):
 	fac = t.facets(4, 0.045, warp=t.warp(5, 0.05), soft=1 / 90) + t.facets(9, 0.022, warp=t.warp(7, 0.025), soft=1 / 160)
 	# chisel grooves: short parallel gouges in loose patches
 	g = t.strokes(1500, 0.028, 0.0048, -0.75, 0.3, 1.0, warp=t.warp(12, 0.003)) * smooth(-0.25, 0.2, t.fbm(5, 3)).astype(S)
-	cr = cracks(t, 3, 0.0028, 0.38, 0.05)
+	cr = cracks(t, 3, 0.0022, 0.48, 0.05) * S(0.6)
 	h = (fac + t.fbm(3, 5) * S(0.012) + t.fbm(36, 4) * S(0.0016) + np.minimum(g, 0) * S(0.0042)
 		- cr * S(0.005) - pits(t, 40, 0.14, 0.34) * S(0.004) - pits(t, 90, 0.2, 0.34) * S(0.0018)).astype(S)
-	a, n, ao, r, h = paint_stone(t, m, h, np.ones_like(z), cr, base='67635e', alt=(), value_var=0.0, edge=0.3)
+	a, n, ao, r, h = paint_stone(t, m, h, np.ones_like(z), cr, base='67635e', alt=(), value_var=0.0, edge=0.14)
 	a = mix(a, '595a5c', smooth(0.0, 0.5, t.fbm(3, 4)) * 0.6)
 	a = mix(a, '746b5e', smooth(0.05, 0.5, t.fbm(4, 4)) * 0.55)
 	finish(t, a, n, ao, r)
@@ -189,24 +189,19 @@ def roca(t):
 
 
 def revoque(t):
-	s1 = t.strokes(520, 0.085, 0.032, 0.2, 3.1, 0.85, warp=t.warp(8, 0.012))
-	peel = smooth(0.36, 0.40, t.fbm(6, 5, 0.55))
-	br = blocks(t, rows_layout(t, 14, 5, 0.06, 0.2), gap=0.006, bevel=0.012, height=0.012, tilt=0.006, chip=0.004)
-	bstone = (br['id'] >= 0).astype(S)
-	cr = cracks(t, 5, 0.0025, 0.0, 0.05) * (1 - peel)
-	h = np.where(peel > 0.5, np.where(bstone > 0, br['H'], -0.004) - 0.016, blur(s1, 2) * S(0.0035) + t.fbm(60, 3) * S(0.0008)
-		+ t.fbm(4, 4) * S(0.008) - cr * S(0.004)).astype(S)
+	"""lime plaster: trowel marks, soft stains, fine cracks. No holes: they give the tile away."""
+	trowel = t.strokes(520, 0.085, 0.032, 0.2, 3.1, 0.85, warp=t.warp(8, 0.012))
+	cr = cracks(t, 6, 0.0022, 0.12, 0.05)
+	h = (blur(trowel, 2) * S(0.0035) + t.fbm(60, 3) * S(0.0008) + t.fbm(5, 4) * S(0.006) - cr * S(0.003)
+		- pits(t, 60, 0.05, 0.3) * S(0.002)).astype(S)
 	nrm, ao, curv = derive(t, h)
 	a = fill(t, '878073')
-	a = mix(a, '6e675a', smooth(-0.1, 0.5, t.fbm(3, 5)))
-	a = mix(a, '958d7c', smooth(0.0, 0.5, t.fbm(5, 4)) * 0.6)
-	drip = smooth(0.0, 0.55, t.fbm(22, 4, fy=2)) * smooth(-0.2, 0.3, t.fbm(3, 3))
-	a = mix(a, '575044', drip * 0.4)
-	bc = mix(fill(t, '5a4a40'), '4a4240', t.per_id(br['id'], 0, 1))
-	bc = np.where(bstone[..., None] > 0, bc, col('6b6254'))
-	a = np.where(peel[..., None] > 0.5, bc, a)
-	a, wear, cav = paint(t, a, h, ao, curv, nrm, edge=0.22, cavity=0.55)
-	a = mix(a, '3c352d', cr * 0.55)
+	a = mix(a, '746d60', smooth(-0.1, 0.55, t.fbm(5, 5)) * 0.75)
+	a = mix(a, '928a79', smooth(0.0, 0.5, t.fbm(7, 4)) * 0.55)
+	drip = smooth(0.0, 0.55, t.fbm(22, 4, fy=3)) * smooth(-0.2, 0.3, t.fbm(5, 3))
+	a = mix(a, '5d574b', drip * 0.25)
+	a, wear, cav = paint(t, a, h, ao, curv, nrm, edge=0.2, cavity=0.5, patches=0.05)
+	a = mix(a, '4a4339', cr * 0.5)
 	finish(t, a, nrm, ao, 0.86 + t.fbm(8, 3) * 0.08 - wear * 0.1)
 
 

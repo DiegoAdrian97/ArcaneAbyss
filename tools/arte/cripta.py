@@ -742,7 +742,10 @@ def estatua_guardian():
     homb = []
     brazos = []
     for k in (-1, 1):
-        homb += [el((k * .45, -.01, z + 1.76), (.22, .24, .17)), el((k * .52, -.01, z + 1.65), (.17, .2, .11))]
+        # hombreras en tres láminas con borde marcado
+        for i, (dx, dz, rx) in enumerate(((.42, 1.8, .23), (.49, 1.7, .2), (.52, 1.61, .16))):
+            lam = el((k * dx, -.01, z + dz), (rx, .25 - i * .025, .12))
+            homb.append(kit.sd_corte(lam, kit.sd_caja((k * dx, 0, z + dz + .12), (.3, .3, .15))))
         brazos += [cap((k * .44, 0, z + 1.68), (k * .45, .09, z + 1.3), .12, .1),
                    cap((k * .45, .09, z + 1.3), (k * .08, .42, z + 1.34), .11, .085),
                    el((k * .07, .45, z + 1.34), (.085, .09, .075))]
@@ -754,10 +757,14 @@ def estatua_guardian():
     yelmo = kit.sd_resta(yelmo, kit.sd_caja((0, .19, z + 2.09), (.11, .07, .018)))
     capa = pliegues(el((0, -.2, z + .9), (.55, .24, 1.0)), 13, .045, z, z + 1.8, 1.0)
     capa = kit.sd_corte(capa, kit.sd_caja((0, -.62, z + .9), (.8, .48, .95)))
-    cuerpo = U(U(falda, capa, k=.05), piernas, U(torso, cinto, k=.02), U(*homb, k=.03), U(*brazos, k=.05),
+    cuerpo = U(U(falda, capa, k=.05), piernas, U(torso, cinto, k=.02), U(*brazos, k=.05),
                capucha, yelmo, k=.025)
+    cuerpo = U(cuerpo, *homb)
     p.sdf(kit.sd_corte(cuerpo, kit.sd_caja((0, 0, z + 1.5), (1, .8, 1.5))),
-          (-.75, -.55, z), (.75, .6, z + 2.55), .022, 4300)
+          (-.75, -.55, z), (.75, .6, z + 2.55), .022, 3700)
+    for k in (-1, 1):  # púas de hombrera
+        p.prisma([(-.05, 0), (.05, 0), (.012, .22)], -.035, .035, bisel=.012,
+                 M=T(k * .5, -.01, z + 1.86) @ R(k * .5, "Y"))
     # mandoble clavado, punta abajo
     y = .47
     p.prisma([(0, z + .02), (.085, z + .24), (.07, z + 1.13), (-.07, z + 1.13), (-.085, z + .24)],
@@ -794,7 +801,7 @@ def estatua_llorona():
         brazos += [cap((k * .24, .22, z + 1.18), (k * .29, .16, z + .7), .075, .03)]
     f = U(cuerpo, velo, cabeza, U(*brazos, k=.035), k=.028)
     f = kit.sd_corte(f, kit.sd_caja((0, 0, z + 1.5), (1, .8, 1.5)))
-    p.sdf(f, (-.62, -.7, z), (.62, .62, z + 1.98), .019, 4800)
+    p.sdf(f, (-.62, -.7, z), (.62, .62, z + 1.98), .019, 3800)
     p.col_caja((0, 0, .25), (1.15, 1.15, .5))
     p.col_caja((0, 0, 1.4), (.9, .8, 1.8))
     return p, dict(musgo=.9, liso=70)
@@ -1016,7 +1023,7 @@ def calaveras():
     for x, y, z, g, incl, rol in ((-.17, .02, .1, .3, .1, .2), (.05, .09, .1, -.25, 0, -.1),
                                   (.22, -.05, .09, -.9, .3, .25), (-.03, -.14, .09, 2.8, -.3, 0),
                                   (-.04, -.01, .24, .1, -.12, .05)):
-        craneo(p, T(x, y, z) @ R(g) @ R(incl, "X") @ R(rol, "Y"), 1.05, 500)
+        craneo(p, T(x, y, z) @ R(g) @ R(incl, "X") @ R(rol, "Y"), 1.05, 380)
     for _ in range(5):
         a = p.rng.random() * 6.28
         c = Vector((math.cos(a) * .3, math.sin(a) * .25, .022))
@@ -1085,16 +1092,16 @@ def urna():
 
 
 # ------------------------------------------------------------------ muebles
-def libro(p, pos, largo, ancho, grueso, giro, M=None, mat="cuero"):
+def libro(p, pos, largo, ancho, grueso, giro, M=None, mat="cuero", lomo=True, cintas=(-.3, .3)):
     """Libro acostado: lomo hacia -y, tapas que sobresalen."""
     m = (M or kit.Matrix()) @ T(*pos) @ R(giro)
     t = min(.014, grueso * .2)
     for z in (t / 2, grueso - t / 2):
-        p.caja((0, 0, z), (largo, ancho, t), bisel=.004, mat=mat, M=m)
-    p.caja((0, -ancho / 2 + t / 2, grueso / 2), (largo, t, grueso - t), bisel=.006, mat=mat, M=m)
+        p.caja((0, 0, z), (largo, ancho, t), bisel=0, mat=mat, M=m)
+    p.caja((0, -ancho / 2 + t / 2, grueso / 2), (largo, t, grueso - t), bisel=.005 if lomo else 0, mat=mat, M=m)
     p.caja((0, t * .7, grueso / 2), (largo - .016, ancho - t * 2.4, grueso - 2 * t), bisel=0, mat="hueso", M=m)
-    for x in (-largo * .3, largo * .3):
-        p.caja((x, -ancho / 2 + .002, grueso / 2), (.018, .012, grueso + .002), bisel=.002, mat="bronce", M=m)
+    for x in cintas:
+        p.caja((largo * x, -ancho / 2 + .002, grueso / 2), (.018, .012, grueso + .002), bisel=0, mat="bronce", M=m)
 
 
 @pieza
@@ -1132,13 +1139,14 @@ def estante():
     for n, z in enumerate(alturas[:4]):
         x = -.78
         while x < .72:
-            g = rng.uniform(.045, .09)
+            g = rng.uniform(.06, .11)
             h = rng.uniform(.27, .4)
             cae = rng.random()
             if cae < .12:
                 x += .2
                 continue
-            libro(p, (0, 0, 0), h, rng.uniform(.2, .27), g, 0, mat=("cuero", "tela", "cuero")[rng.randrange(3)],
+            libro(p, (0, 0, 0), h, rng.uniform(.2, .27), g, 0, mat=("cuero", "tela", "cuero")[rng.randrange(3)], lomo=False,
+                  cintas=(.3,) if rng.random() < .4 else (),
                   M=T(x + g / 2, .03, z + .035 + h / 2) @ R(rng.uniform(.0, .06) if cae < .9 else .2, "Y")
                   @ R(PI) @ R(PI / 2, "Y") @ T(0, 0, -g / 2))
             x += g + .008
@@ -1402,7 +1410,8 @@ def hoja(png, nombres, columnas=None, muestras=24, res=(1400, 900)):
     ch = max(b[1] - a[1] + (b[2] - a[2]) * .8 for a, b in cajas) + .2
     for i, (o, (a, b)) in enumerate(zip(objs, cajas)):
         o.location = ((i % columnas) * cw - (a[0] + b[0]) / 2, -(i // columnas) * ch - (a[1] + b[1]) / 2, -a[2])
-    kit.preview(objs, png, res=res, muestras=muestras, vista=(.25, 1.0, .75), lente=80)
+    _luces_frente()
+    kit.preview(objs, png, res=res, muestras=muestras, vista=(.25, 1.0, .75), lente=80, luces=False)
 
 
 def _luces_frente():

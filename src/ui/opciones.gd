@@ -1,0 +1,200 @@
+extends UiScreen
+## Every option of GDD 12 plus graphics preset, per-effect toggles, live FPS and key remapping.
+
+const TABS := [["video", "Video"], ["audio", "Audio"], ["controles", "Controles"], ["accesibilidad", "Accesibilidad"], ["juego", "Juego"]]
+const EFFECTS := {"ssao": "Oclusión ambiental", "ssil": "Luz indirecta en pantalla", "ssr": "Reflejos en pantalla",
+	"sdfgi": "Iluminación global", "volumetrica": "Niebla volumétrica", "glow": "Resplandor", "contacto": "Sombras de contacto"}
+const DIFFICULTY := [["historia", "Historia"], ["normal", "Normal"], ["dificil", "Difícil"], ["pesadilla", "Pesadilla"]]
+
+var tab := "video"
+var _list: VBoxContainer
+var _fps: Label
+var _capturing: StringName
+## {action, other, event}
+var _conflict: Dictionary = {}
+
+func _init() -> void:
+	title = "Opciones"
+
+func setup(d: Dictionary) -> void:
+	super(d)
+	tab = String(d.get("tab", tab))
+
+func _fill() -> void:
+	var bar := UiKit.hbox(8)
+	for t: Array in TABS:
+		var id: String = t[0]
+		var b := UiKit.button(t[1], func() -> void: _go(id), true)
+		b.name = "tab_" + id
+		b.toggle_mode = true
+		b.button_pressed = id == tab
+		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.add_theme_font_override(&"font", UiKit.display())
+		b.add_theme_font_size_override(&"font_size", UiKit.fs(UiKit.H3))
+		bar.add_child(b)
+	bar.add_child(UiKit.spacer())
+	_fps = UiKit.label("", UiKit.BODY, UiKit.ASH, UiKit.bold())
+	bar.add_child(_fps)
+	body.add_child(bar)
+	_list = UiKit.vbox(10)
+	_list.custom_minimum_size.x = 1100
+	body.add_child(UiKit.scroll(_list))
+	call("_tab_" + tab)
+	_list.add_child(UiKit.spacer(Vector2(1, 16)))
+	var reset := UiKit.button("Restablecer esta sección", func() -> void:
+		UiKit.confirm(self, "¿Volver esta sección a los valores originales?", "Restablecer", _reset))
+	reset.name = "restablecer"
+	reset.size_flags_horizontal = SIZE_SHRINK_BEGIN
+	_list.add_child(reset)
+	hint("Re Pág / Av Pág", "Cambiar pestaña")
+
+func _first_focus() -> Control:
+	return body.find_child("tab_" + tab, true, false) as Control
+
+func _go(id: String) -> void:
+	tab = id
+	_capturing = &""
+	_conflict = {}
+	rebuild()
+
+func _reset() -> void:
+	var section: StringName = {"video": &"video", "audio": &"audio", "controles": &"controls", "accesibilidad": &"accessibility", "juego": &"gameplay"}[tab]
+	SettingsService.reset_section(section)
+	if tab == "video":
+		DirAccess.remove_absolute(UiKit.GFX_FILE)
+		GfxQuality.apply(String(SettingsService.get_value(&"video", &"calidad")))
+	rebuild()
+
+func _process(_delta: float) -> void:
+	if is_instance_valid(_fps):
+		_fps.text = "%d FPS" % Engine.get_frames_per_second()
+		_fps.visible = tab == "video"
+
+func _row(text: String, control: Control, help := "") -> void:
+	var row := UiKit.hbox(24)
+	var names := UiKit.vbox(0)
+	names.custom_minimum_size.x = 620
+	names.size_flags_vertical = SIZE_SHRINK_CENTER
+	names.add_child(UiKit.wrap(text, UiKit.BODY))
+	if help != "":
+		names.add_child(UiKit.wrap(help, UiKit.SMALL - 1, UiKit.ASH))
+	row.add_child(names)
+	control.custom_minimum_size.x = 480
+	control.size_flags_vertical = SIZE_SHRINK_CENTER
+	var focusable: Control = control if control.focus_mode == FOCUS_ALL else control.get_child(0) as Control
+	focusable.name = "opt_" + text.validate_node_name()
+	row.add_child(control)
+	_list.add_child(row)
+
+func _set_row(text: String, section: StringName, key: StringName, options: Array, help := "") -> void:
+	var current: Variant = SettingsService.get_value(section, key)
+	_row(text, UiKit.choice(options, current, func(v: Variant) -> void:
+		SettingsService.set_value(section, key, v)
+		rebuild()), help)
+
+func _bool_row(text: String, section: StringName, key: StringName, help := "") -> void:
+	_row(text, UiKit.toggle(SettingsService.get_value(section, key), func(v: bool) -> void: SettingsService.set_value(section, key, v)), help)
+
+func _slider_row(text: String, section: StringName, key: StringName, lo: float, hi: float, step: float, fmt: Callable, help := "") -> void:
+	_row(text, UiKit.slider(lo, hi, step, float(SettingsService.get_value(section, key)),
+		func(v: float) -> void: SettingsService.set_value(section, key, v), fmt), help)
+
+func _pct(v: float) -> String:
+	return "%d %%" % roundi(v * 100.0)
+
+func _tab_video() -> void:
+	_set_row("Calidad gráfica", &"video", &"calidad", [["auto", "Automática (%s)" % GfxQuality.preset], ["bajo", "Baja"], ["medio", "Media"], ["alto", "Alta"], ["ultra", "Ultra"]])
+	_bool_row("Resolución dinámica", &"video", &"resolucion_dinamica", "Baja la resolución 3D para sostener los cuadros.")
+	_set_row("Modo de ventana", &"video", &"window_mode", [["exclusivo", "Pantalla completa exclusiva"], ["completa", "Pantalla completa"], ["ventana", "Ventana"]])
+	_bool_row("Sincronización vertical", &"video", &"vsync")
+	_set_row("Límite de cuadros", &"video", &"max_fps", [[30, "30"], [60, "60"], [120, "120"], [144, "144"], [0, "Sin límite"]])
+	_slider_row("Campo de visión", &"video", &"fov", 65.0, 110.0, 1.0, func(v: float) -> String: return "%d°" % roundi(v))
+	_slider_row("Brillo", &"video", &"brightness", 0.6, 1.6, 0.05, _pct)
+	_list.add_child(UiKit.title("Efectos"))
+	_list.add_child(UiKit.rule())
+	for key: String in EFFECTS:
+		_row(EFFECTS[key], UiKit.toggle(bool(GfxQuality.get_value(key)), func(v: bool) -> void: UiKit.set_gfx_override(key, v)))
+
+func _tab_audio() -> void:
+	for v: Array in [["Volumen general", &"master"], ["Música", &"music"], ["Ambiente", &"ambience"], ["Efectos", &"sfx"], ["Interfaz", &"ui"], ["Voces", &"voices"]]:
+		_slider_row(v[0], &"audio", v[1], 0.0, 1.0, 0.05, _pct)
+
+func _tab_accesibilidad() -> void:
+	_bool_row("Subtítulos y avisos sonoros", &"accessibility", &"subtitles", "Muestra lo que dicen y de dónde vienen los ataques que no ves.")
+	_slider_row("Tamaño del texto", &"accessibility", &"text_size", 0.8, 1.5, 0.1, _pct)
+	_slider_row("Sacudidas de cámara", &"accessibility", &"shake", 0.0, 1.0, 0.1, _pct)
+	_slider_row("Destellos", &"accessibility", &"flashes", 0.0, 1.0, 0.1, _pct)
+	_slider_row("Sensibilidad del ratón", &"controls", &"sensitivity", 0.05, 1.0, 0.01, _pct)
+	_bool_row("Invertir cámara vertical", &"controls", &"invert_y")
+	_holds()
+
+func _holds() -> void:
+	_bool_row("Correr manteniendo la tecla", &"controls", &"hold_sprint", "En «No», una pulsación activa y otra desactiva.")
+	_bool_row("Bloquear manteniendo el botón", &"controls", &"hold_block")
+	_bool_row("Canalizar hechizos manteniendo el botón", &"controls", &"hold_cast")
+
+func _tab_juego() -> void:
+	_set_row("Dificultad", &"gameplay", &"difficulty", DIFFICULTY, "No se puede cambiar en medio de un combate.")
+	_bool_row("Penalidad al morir", &"gameplay", &"death_penalty", "Perdés la mitad de los recursos sin asegurar.")
+	_bool_row("Consejos de tutorial", &"gameplay", &"tutorials")
+	_bool_row("Números de daño", &"gameplay", &"damage_numbers")
+
+func _tab_controles() -> void:
+	_set_row("Tecla Shift", &"controls", &"shift_mode", [["esquivar", "Esquivar (Ctrl corre)"], ["correr", "Correr (Ctrl esquiva)"]])
+	_slider_row("Sensibilidad del ratón", &"controls", &"sensitivity", 0.05, 1.0, 0.01, _pct)
+	_bool_row("Invertir cámara vertical", &"controls", &"invert_y")
+	_holds()
+	_list.add_child(UiKit.title("Teclas"))
+	_list.add_child(UiKit.rule())
+	if not _conflict.is_empty():
+		var warn := UiFrame.new(20.0, 1.0, false)
+		var col := UiKit.vbox(12)
+		col.add_child(UiKit.wrap("Esa tecla ya la usa «%s». ¿Intercambiar las teclas?" % UiKit.ACTION_NAMES.get(_conflict.other, _conflict.other), UiKit.BODY, UiKit.BAD))
+		var btns := UiKit.hbox(14)
+		var swap := UiKit.button("Intercambiar", func() -> void:
+			SettingsService.remap(_conflict.action, _conflict.event, true)
+			_conflict = {}
+			rebuild())
+		swap.name = "intercambiar"
+		var no := UiKit.button("Cancelar", func() -> void:
+			_conflict = {}
+			rebuild())
+		btns.add_child(swap)
+		btns.add_child(no)
+		col.add_child(btns)
+		warn.add_child(col)
+		_list.add_child(warn)
+		swap.grab_focus.call_deferred()
+	for action: StringName in SettingsService.ACTIONS:
+		var b := UiKit.button("Presioná una tecla… (Esc cancela)" if _capturing == action else UiKit.key_label(action))
+		b.pressed.connect(func() -> void:
+			_conflict = {}
+			_capturing = action
+			b.text = "Presioná una tecla… (Esc cancela)")
+		_row(UiKit.ACTION_NAMES.get(action, action), b)
+
+func _input(event: InputEvent) -> void:
+	if _capturing != &"":
+		var k := event as InputEventKey
+		var m := event as InputEventMouseButton
+		if not ((k and k.pressed and not k.echo) or (m and m.pressed)):
+			return
+		get_viewport().set_input_as_handled()
+		var action := _capturing
+		_capturing = &""
+		if not (k and k.physical_keycode == KEY_ESCAPE and action != &"pausa"):
+			var other := SettingsService.remap(action, event)
+			if other != &"":
+				_conflict = {"action": action, "other": other, "event": event}
+				UiKit.sound(&"error")
+		rebuild()
+		return
+	var key := event as InputEventKey
+	if key and key.pressed and key.keycode in [KEY_PAGEUP, KEY_PAGEDOWN]:
+		var i := 0
+		for n in TABS.size():
+			if TABS[n][0] == tab:
+				i = n
+		get_viewport().set_input_as_handled()
+		_go(TABS[wrapi(i + (1 if key.keycode == KEY_PAGEDOWN else -1), 0, TABS.size())][0])
+		(body.find_child("tab_" + tab, true, false) as Control).grab_focus.call_deferred()

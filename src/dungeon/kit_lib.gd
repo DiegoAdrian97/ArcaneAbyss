@@ -1,0 +1,61 @@
+class_name KitLib
+## Piezas del kit: el GLB si existe, si no un sustituto procedural con las mismas medidas.
+## parts(id) -> {meshes: [[Mesh, Transform3D]], shapes: [[PackedVector3Array, concave: bool]]}
+
+const DIR := "res://assets/models/env/cripta/%s.glb"
+## Material del kit que la librería compartida conoce con otro nombre.
+const ALIAS := {&"emisivo_arcano": &"runa", &"emisivo_fuego": &"brasa"}
+
+static var _cache: Dictionary = {}
+
+static func parts(id: StringName) -> Dictionary:
+	if _cache.has(id):
+		return _cache[id]
+	var out := {"meshes": [], "shapes": []}
+	var path := DIR % id
+	if ResourceLoader.exists(path):
+		var root := (load(path) as PackedScene).instantiate()
+		_walk(root, Transform3D.IDENTITY, out)
+		root.free()
+		for m: Array in out.meshes:
+			_materials(m[0])
+	else:
+		out = KitFallback.make(id)
+	_cache[id] = out
+	return out
+
+static func _walk(n: Node, xf: Transform3D, out: Dictionary) -> void:
+	if n is Node3D:
+		xf = xf * (n as Node3D).transform
+	if n is MeshInstance3D and (n as MeshInstance3D).mesh:
+		out.meshes.append([(n as MeshInstance3D).mesh, xf])
+	if n is CollisionShape3D:
+		var s := (n as CollisionShape3D).shape
+		if s is ConvexPolygonShape3D:
+			out.shapes.append([xf * (s as ConvexPolygonShape3D).points, false])
+		elif s is ConcavePolygonShape3D:
+			out.shapes.append([xf * (s as ConcavePolygonShape3D).get_faces(), true])
+		elif s is BoxShape3D:
+			out.shapes.append([xf * KitFallback.box_points(Vector3.ZERO, (s as BoxShape3D).size), false])
+	for c in n.get_children():
+		_walk(c, xf, out)
+
+static func _materials(mesh: Mesh) -> void:
+	for i in mesh.get_surface_count():
+		var m := mesh.surface_get_material(i)
+		var name := StringName(m.resource_name) if m else &""
+		if name == &"" and mesh is ArrayMesh:
+			name = StringName((mesh as ArrayMesh).surface_get_name(i))
+		var shared := MaterialLibrary.get_material(ALIAS.get(name, name))
+		if shared:
+			mesh.surface_set_material(i, shared)
+
+## Nodo visual suelto (editor, cofres, rejas).
+static func visual(id: StringName) -> Node3D:
+	var root := Node3D.new()
+	for m: Array in parts(id).meshes:
+		var mi := MeshInstance3D.new()
+		mi.mesh = m[0]
+		mi.transform = m[1]
+		root.add_child(mi)
+	return root

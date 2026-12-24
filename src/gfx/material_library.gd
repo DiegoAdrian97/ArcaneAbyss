@@ -254,7 +254,9 @@ static func _terrain_array(kind: String) -> TextureLayered:
 static func _pbr(set_name: String, kind: String) -> Texture2D:
 	var path := PBR % [set_name, kind]
 	if ResourceLoader.exists(path):
-		return load(path)
+		var tex := load(path) as Texture2D
+		if tex != null:
+			return tex
 	var img := _placeholder_image(Color(String(SETS[set_name])), kind, set_name.hash())
 	img.generate_mipmaps(kind == "normal")
 	return ImageTexture.create_from_image(img)

@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1")
 id = &"valle"
-musgo = 0.3
-ceniza = 0.22
+musgo = 0.25
+ceniza = 0.14
 motas = 0.35
 motas_color = Color(1, 0.72, 0.45, 0.7)
 niebla_color = Color(0.45, 0.48, 0.55, 1)

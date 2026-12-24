@@ -1,0 +1,133 @@
+class_name LootDrop
+extends Interactable
+## Botín en el suelo. Oro y materiales se juntan solos; objetos con F.
+## Lo no recogido queda en world.flags[PENDING] y reaparece al volver.
+
+const PENDING := &"botin_pendiente"
+const COLORS := {&"comun": Color(0.75, 0.75, 0.72), &"magico": Color(0.35, 0.6, 1.0), &"raro": Color(1.0, 0.85, 0.2),
+	&"legendario": Color(1.0, 0.45, 0.05), &"mitico": Color(1.0, 0.15, 0.25)}
+const BEAM := {&"comun": 0.0, &"magico": 1.2, &"raro": 2.0, &"legendario": 5.0, &"mitico": 8.0}
+const NAMES := {&"oro": "Oro", &"madera": "Madera", &"mineral": "Mineral", &"esencia": "Esencia arcana",
+	&"fragmento_runa": "Fragmento de runa", &"hierba": "Hierba"}
+const GRAVITY := 14.0
+
+var item: ItemInstance
+var resource: StringName
+var amount: int = 0
+var _velocity := Vector3.ZERO
+var _floor_y := 0.0
+var _delay := 0.0
+
+static func resource_name(id: StringName) -> String:
+	return NAMES.get(id, String(id).replace("_", " ").capitalize())
+
+static func of_item(it: ItemInstance) -> LootDrop:
+	var d := LootDrop.new()
+	d.item = it
+	d.uid = StringName("botin:" + it.uid)
+	return d
+
+static func of_resource(id: StringName, n: int) -> LootDrop:
+	var d := LootDrop.new()
+	d.resource = id
+	d.amount = n
+	d.uid = StringName("botin:" + LootService.new_uid())
+	return d
+
+## pop = salto físico desde pos.
+static func spawn(parent: Node, pos: Vector3, drop: LootDrop, pop: bool = true) -> LootDrop:
+	drop.position = pos
+	drop._floor_y = pos.y
+	if pop:
+		var a := randf() * TAU
+		drop._velocity = Vector3(cos(a) * 1.6, 4.0, sin(a) * 1.6)
+		drop._delay = 0.5
+	parent.add_child(drop)
+	drop._remember()
+	return drop
+
+func _setup() -> void:
+	use_size = Vector3(0.7, 0.6, 0.7)
+	var rarity := item.rarity if item else &"comun"
+	var color: Color = COLORS.get(rarity, Color.WHITE)
+	var text := ""
+	if item:
+		text = item.display_name() + (" x%d" % item.count if item.count > 1 else "")
+		prompt = "Recoger " + item.display_name()
+		add_child(Props.box(Vector3(0.28, 0.18, 0.28), color, Vector3(0, 0.12, 0), 0.6))
+	else:
+		color = Color(1.0, 0.8, 0.25) if resource == &"oro" else Color(0.55, 0.85, 0.6)
+		text = "%s x%d" % [resource_name(resource), amount]
+		prompt = "Recoger " + resource_name(resource)
+		add_child(Props.box(Vector3(0.18, 0.12, 0.18), color, Vector3(0, 0.08, 0), 1.2))
+	add_child(Props.label(text, color, Vector3(0, 0.55, 0)))
+	var h: float = BEAM.get(rarity, 0.0)
+	if h > 0.0:
+		add_child(Props.box(Vector3(0.05, h, 0.05), Color(color, 0.35), Vector3(0, h * 0.5, 0), 3.0))
+		add_child(Props.light(color, 0.6, 2.5, Vector3(0, 0.4, 0)))
+	if rarity == &"legendario" or rarity == &"mitico":
+		sound(StringName("botin_" + rarity))
+
+func _physics_process(delta: float) -> void:
+	if _velocity != Vector3.ZERO:
+		var next := position + _velocity * delta
+		_velocity.y -= GRAVITY * delta
+		if _velocity.y < 0.0:
+			var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(
+				global_position + Vector3.UP * 0.5, global_position + Vector3.DOWN * 0.1, 1))
+			if not hit.is_empty() or next.y <= _floor_y - 3.0:
+				next.y = (get_parent() as Node3D).to_local(hit.position).y if not hit.is_empty() else _floor_y
+				_velocity = Vector3.ZERO
+				_remember()
+		position = next
+		return
+	_delay -= delta
+	if _delay <= 0.0 and item == null and not is_in_group(&"pickup_auto"):
+		add_to_group(&"pickup_auto")
+
+## Contrato de Interactor para lo automático.
+func collect(_player: Node) -> void:
+	if item != null or is_queued_for_deletion():
+		return
+	GameSession.add_resource(resource, amount)
+	_forget()
+
+func _use(_player: Node) -> bool:
+	if item == null:
+		collect(_player)
+		return true
+	var copy := ItemInstance.from_dict(item.to_dict())
+	if not InventoryService.loot(item):
+		item = copy
+		return false
+	use_sound = &"recoger_raro" if item.rarity != &"comun" else &"recoger"
+	_forget()
+	return true
+
+func _remember() -> void:
+	var all: Dictionary = GameSession.world.flags.get_or_add(PENDING, {})
+	all[uid] = {"region": String(GameSession.world.region), "pos": [position.x, position.y, position.z],
+		"item": item.to_dict() if item else {}, "res": String(resource), "n": amount}
+
+func _forget() -> void:
+	(GameSession.world.flags.get(PENDING, {}) as Dictionary).erase(uid)
+	remove_from_group(&"interactable")
+	enabled = false
+	queue_free()
+
+## Recrea lo pendiente de la región actual.
+static func restore(parent: Node) -> void:
+	var all: Dictionary = GameSession.world.flags.get(PENDING, {})
+	for key: Variant in all.keys():
+		var e: Dictionary = all[key]
+		if StringName(e.get("region", "")) != GameSession.world.region:
+			continue
+		var d := LootDrop.new()
+		var data: Dictionary = e.get("item", {})
+		if data.is_empty():
+			d.resource = StringName(e.get("res", ""))
+			d.amount = int(e.get("n", 0))
+		else:
+			d.item = ItemInstance.from_dict(data)
+		d.uid = StringName(key)
+		spawn(parent, JsonUtil.vec3(e.get("pos")), d, false)

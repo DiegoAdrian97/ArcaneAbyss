@@ -1,0 +1,243 @@
+class_name Npc
+extends CharacterBody3D
+## Personaje: rutina por hora, mira al jugador, saluda, marca misiones, habla y comercia.
+
+const MODEL := "res://assets/models/chars/%s.tscn"
+const WALK := 1.6
+const LOOK_RANGE := 5.0
+const BARK_RANGE := 4.0
+const BARK_COOLDOWN := 45.0
+const FEAR_RANGE := 18.0
+const DEFAULT_GREETINGS := {
+	1: ["¿Otra vez vos? Comé algo, estás pálido.", "Cuidado por ahí, que no sos de fierro."],
+	10: ["Buenas. Se habla bien de vos.", "Me alegra verte entero."],
+	25: ["Dicen cosas increíbles de vos. ¿Son ciertas?", "Es un honor, en serio."],
+	50: ["No… no quiero problemas.", "Perdón, ya me corro."],
+	75: ["Por favor, pasá. No te detengo.", "Que las runas nos cuiden… sos vos."],
+}
+const WEATHER_LINES := {&"lluvia": "Con esta lluvia no se seca nada.", &"tormenta": "¡Metete adentro, que caen rayos!",
+	&"ceniza": "Otra vez ceniza. Cubrite la boca.", &"niebla": "No se ve ni la torre con esta niebla.", &"nieve": "Frío como para quedarse junto al fuego."}
+
+@export var npc_id: StringName
+
+var def: NpcDefinition
+var model: Node3D
+var anim: AnimationPlayer
+var talk_area: TalkArea
+var routine_anim: StringName = &"idle"
+var goal := Vector3.ZERO
+var walking := false
+var _nav: NavigationAgent3D
+var _marker: Label3D
+var _home := Transform3D.IDENTITY
+var _bark_cd := 0.0
+var _talk_left := 0.0
+
+class TalkArea:
+	extends Interactable
+	func _use(player: Node) -> bool:
+		return (get_parent() as Npc).talk(player)
+
+func _ready() -> void:
+	add_to_group(&"npcs")
+	def = Database.get_def(&"npc", npc_id) as NpcDefinition
+	if def == null:
+		def = NpcDefinition.new()
+		def.id = npc_id
+		def.display_name = String(npc_id).capitalize()
+	_home = global_transform
+	goal = global_position
+	collision_layer = 1
+	collision_mask = 1
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.35
+	cap.height = 1.75
+	var cs := CollisionShape3D.new()
+	cs.shape = cap
+	cs.position.y = 0.875
+	add_child(cs)
+	_build_model()
+	_nav = NavigationAgent3D.new()
+	_nav.path_desired_distance = 0.6
+	_nav.target_desired_distance = 0.6
+	add_child(_nav)
+	talk_area = TalkArea.new()
+	talk_area.uid = StringName("npc/" + npc_id)
+	talk_area.quest_id = npc_id
+	talk_area.prompt = "Hablar con " + def.display_name
+	talk_area.use_size = Vector3(1.1, 2.0, 1.1)
+	add_child(talk_area)
+	_marker = Props.label("", Color(1.0, 0.82, 0.2), Vector3(0, 2.3, 0))
+	_marker.font_size = 110
+	add_child(_marker)
+	EventBus.hour_changed.connect(func(h: float) -> void: apply_routine(h))
+	for s: Signal in [EventBus.quest_started, EventBus.quest_updated, EventBus.quest_completed]:
+		s.connect(func(_id: StringName) -> void: update_marker())
+	apply_routine(GameSession.world.hour, true)
+	update_marker()
+
+func _build_model() -> void:
+	for path: String in [def.scene_path, MODEL % npc_id]:
+		if path != "" and ResourceLoader.exists(path):
+			model = (load(path) as PackedScene).instantiate() as Node3D
+			break
+	if model == null:
+		model = Node3D.new()
+		var tint := Color.from_hsv(float(absi(hash(npc_id)) % 100) / 100.0, 0.45, 0.45)
+		model.add_child(Props.box(Vector3(0.5, 1.4, 0.32), tint, Vector3(0, 0.7, 0)))
+		model.add_child(Props.box(Vector3(0.32, 0.32, 0.32), Color(0.75, 0.58, 0.46), Vector3(0, 1.6, 0)))
+		model.add_child(Props.box(Vector3(0.08, 0.05, 0.05), Color(0.1, 0.08, 0.08), Vector3(0, 1.62, -0.17)))
+	add_child(model)
+	var players := model.find_children("*", "AnimationPlayer", true, false)
+	anim = players[0] as AnimationPlayer if not players.is_empty() else null
+
+func play(name_: StringName) -> void:
+	if anim and anim.has_animation(name_) and anim.current_animation != name_:
+		anim.play(name_, 0.3)
+
+## Última entrada con hora <= hour (o la última del día anterior).
+static func routine_entry(routine: Array, hour: float) -> Dictionary:
+	var best := {}
+	var latest := {}
+	for e: Dictionary in routine:
+		var h := float(e.get("hour", 0))
+		if latest.is_empty() or h > float(latest.get("hour", 0)):
+			latest = e
+		if h <= hour and (best.is_empty() or h > float(best.get("hour", 0))):
+			best = e
+	return latest if best.is_empty() else best
+
+## Los puntos son Marker3D (u otro Node3D) del grupo "spots" con ese nombre.
+func spot(point: StringName) -> Node3D:
+	for n: Node in get_tree().get_nodes_in_group(&"spots"):
+		if n.name == point:
+			return n as Node3D
+	return null
+
+func apply_routine(hour: float, teleport: bool = false) -> void:
+	var e := routine_entry(def.routine, hour)
+	routine_anim = StringName(e.get("anim", "idle"))
+	var at := spot(StringName(e.get("point", "")))
+	goal = at.global_position if at else _home.origin
+	if teleport:
+		global_position = goal
+		walking = false
+	else:
+		walking = global_position.distance_to(goal) > 0.7
+		if walking:
+			_nav.target_position = goal
+	update_marker()
+
+## normal | miedo (combate cerca) | reverencia (jugador temible)
+func mood() -> StringName:
+	var p := GameSession.player
+	if GameSession.in_combat and is_instance_valid(p) and p.global_position.distance_to(global_position) < FEAR_RANGE:
+		return &"miedo"
+	return &"reverencia" if GameSession.character.level >= 75 else &"normal"
+
+static func band(level: int) -> int:
+	for b: int in [75, 50, 25, 10]:
+		if level >= b:
+			return b
+	return 1
+
+## Saludo: decisión > clima > reputación > nivel. Estable durante el día.
+func greeting() -> String:
+	var c := GameSession.character
+	var pick := absi(hash([npc_id, GameSession.world.day]))
+	var chosen := String(c.decisions.get(&"m9_ruptura", ""))
+	if def.faction != &"" and chosen != "" and def.faction != &"liga_artesanos":
+		return "Sé a quién le entregaste los fragmentos. " + ("Bienvenido." if chosen == String(def.faction) else "No me olvido.")
+	if WEATHER_LINES.has(GameSession.world.weather) and pick % 2 == 0:
+		return WEATHER_LINES[GameSession.world.weather]
+	if def.faction != &"":
+		var rep := int(c.reputation.get(def.faction, 0))
+		if rep >= 20:
+			return "Los nuestros hablan de vos como de un aliado."
+		if rep <= -20:
+			return "Acá no sos bienvenido."
+	var target := band(c.level)
+	var lines: Array = []
+	for k: Variant in def.greetings:
+		if int(k) == target:
+			lines = def.greetings[k]
+	if lines.is_empty():
+		lines = DEFAULT_GREETINGS[target]
+	return lines[pick % lines.size()]
+
+## "" | "!" hay misión | "?" para entregar o hablar
+func quest_marker() -> String:
+	for id: StringName in QuestService.active_quests():
+		var s := QuestService.current_step(id)
+		if s and s.type == &"talk" and s.target == npc_id:
+			return "?"
+		var q := Database.get_def(&"quest", id) as QuestDefinition
+		if QuestService.state(id) == &"eleccion" and q and q.giver == npc_id:
+			return "?"
+	for q: QuestDefinition in Database.all(&"quest"):
+		if q.giver == npc_id and not q.auto_start and QuestService.can_start(q.id):
+			return "!"
+	return ""
+
+func update_marker() -> void:
+	_marker.text = quest_marker()
+
+func talk(player: Node) -> bool:
+	if mood() == &"miedo":
+		EventBus.subtitle.emit(def.display_name, "¡Ahora no!", 2.0)
+		return false
+	walking = false
+	_talk_left = 4.0
+	if player is Node3D:
+		_face((player as Node3D).global_position, 1.0)
+	play(&"talk")
+	AudioService.play(&"ui_abrir")
+	if def.dialogue != &"":
+		EventBus.dialogue_requested.emit(npc_id, def.dialogue)
+	else:
+		EventBus.subtitle.emit(def.display_name, greeting(), 4.0)
+		QuestService.notify(&"talk", npc_id)
+		if def.merchant:
+			UiManager.open(&"comercio", {"npc": npc_id})
+		elif not def.services.is_empty():
+			UiManager.open(&"artesania", {"npc": npc_id, "servicios": def.services})
+	update_marker()
+	return true
+
+func _face(point: Vector3, weight: float) -> void:
+	var to := point - global_position
+	if Vector2(to.x, to.z).length_squared() > 0.01:
+		model.rotation.y = lerp_angle(model.rotation.y, atan2(-to.x, -to.z) - rotation.y, weight)
+
+func _physics_process(delta: float) -> void:
+	_bark_cd = maxf(0.0, _bark_cd - delta)
+	_talk_left = maxf(0.0, _talk_left - delta)
+	var p := GameSession.player
+	var dist := p.global_position.distance_to(global_position) if is_instance_valid(p) else INF
+	var feeling := mood()
+	velocity = Vector3(0, velocity.y - 16.0 * delta if not is_on_floor() else 0.0, 0)
+	if feeling == &"miedo":
+		play(&"cower")
+		_face(global_position * 2.0 - p.global_position, delta * 6.0)
+	elif walking and _talk_left <= 0.0:
+		var next := _nav.get_next_path_position()
+		# shortcut: sin navmesh camina en línea recta; alcanza para pruebas y claros.
+		var to := next - global_position
+		if Vector2(to.x, to.z).length() < 0.05:
+			to = goal - global_position
+		to.y = 0.0
+		if Vector2(goal.x - global_position.x, goal.z - global_position.z).length() < 0.7:
+			walking = false
+		else:
+			velocity += to.normalized() * WALK
+			_face(global_position + to, delta * 8.0)
+			play(&"walk")
+	else:
+		if _talk_left <= 0.0:
+			play(routine_anim)
+		if dist < LOOK_RANGE:
+			_face(p.global_position, delta * 4.0)
+	move_and_slide()
+	if dist < BARK_RANGE and _bark_cd <= 0.0 and feeling != &"miedo" and _talk_left <= 0.0:
+		_bark_cd = BARK_COOLDOWN
+		EventBus.subtitle.emit(def.display_name, greeting(), 3.5)

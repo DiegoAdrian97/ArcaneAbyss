@@ -1,5 +1,6 @@
 """Wood and roofing sets."""
 import numpy as np
+import kern
 from lib import *
 from piedra import blocks, rows_layout, cracks, pits, S
 
@@ -94,14 +95,23 @@ def madera_tabla(t):
 
 
 def madera_viga(t):
+	"""hewn beam: splits run only along the grain; no plate-like facets"""
 	n = t.n
 	ids = np.zeros((n, n), np.int32)
-	late, fib, knot, kr, ck = grain(t, ids, 4, dens=22)
-	w = t.warp(4, 0.02)
-	adze = t.facets(4, 0.025, warp=w, soft=1 / 80) + t.facets(8, 0.012, warp=w, soft=1 / 120)
-	big = smooth(0.45, 0.6, t.fbm(20, 4, fy=1, warp=t.warp(3, 0.02, 4))) * smooth(-0.1, 0.25, t.fbm(3, 3, fy=2))
-	ck = np.maximum(ck, big).astype(S)
-	h = (adze + wood_height(late, fib, knot, kr, ck) - big * S(0.012) + t.fbm(6, 4, fy=2) * S(0.006)).astype(S)
+	late, fib, knot, kr, ck = grain(t, ids, 5, dens=22)
+	# long thin fissures: strokes aligned with the grain, bent by the same low warp
+	w = t.warp(3, 0.012, 3)
+	el = []
+	for _ in range(46):
+		el.append((t.rng.random(), t.rng.random(), np.pi / 2 + t.rng.normal(0, 0.012), t.rng.uniform(0.04, 0.2),
+			t.rng.uniform(0.0016, 0.0042), 1.0, 1.0))
+	split = np.clip(kern.strokes(n, np.array(el), w[0], w[1]), 0, 1)
+	ck = np.maximum(ck * S(0.6), split).astype(S)
+	# splintered lips beside each split and shallow adze scoops
+	lip = np.clip(blur(split, n / 300) * 2 - split * 2, 0, 1)
+	adze = blur(t.strokes(170, 0.07, 0.035, np.pi / 2, 0.08, 1.0), n / 300)
+	h = (adze * S(0.004) + wood_height(late, fib, knot, kr, ck) - split * S(0.008) + lip * S(0.0015)
+		+ t.fbm(5, 4, fy=2) * S(0.006)).astype(S)
 	a, nrm, ao, rg = paint_wood(t, h, ids, late, fib, knot, kr, ck, t.z, None, base='55422e', alt=(), gray=0.3, value_var=0)
 	finish(t, a, nrm, ao, rg, b=t.z)
 

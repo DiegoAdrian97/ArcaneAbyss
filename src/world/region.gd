@@ -1,0 +1,84 @@
+class_name Region
+extends Node3D
+## Root of scenes/regions/<id>.tscn: entries, height queries, shared materials and region-wide rules.
+
+@export var region_id: StringName = &"valle"
+@export var hora := -1.0 ## captures: forces the hour (-1 = leave as is)
+@export var clima: StringName = &"" ## captures: forces the weather
+
+var _wading := false
+var _tick := 0.0
+
+
+func _enter_tree() -> void:
+	# The baked navmesh uses bigger voxels than the engine default.
+	var map := get_world_3d().navigation_map
+	NavigationServer3D.map_set_cell_size(map, 0.4)
+	NavigationServer3D.map_set_cell_height(map, 0.2)
+
+
+func _ready() -> void:
+	get_viewport().use_occlusion_culling = true
+	if hora >= 0.0:
+		GameSession.world.hour = hora
+		EventBus.hour_changed.emit(hora)
+	if clima != &"":
+		GameSession.world.weather = clima
+	MaterialLibrary.apply(self)
+	var atmosphere := find_children("*", "Atmosphere", true, false)
+	if not atmosphere.is_empty():
+		var a := atmosphere[0] as Atmosphere
+		if hora >= 0.0:
+			a.hora = hora
+			a.avanzar_hora = false
+		if clima != &"":
+			a.set_weather(clima, 0.0)
+	var glyphs := find_child("GlifosErmita", true, false)
+	if glyphs != null:
+		glyphs.connect(&"solved", func() -> void:
+			GameSession.unlock_rune(&"arcano")
+			GameSession.unlock_rune(&"escudo"))
+
+
+func entry(id: StringName) -> Transform3D:
+	var marker := get_node_or_null(NodePath("Entradas/" + id)) as Node3D
+	if marker == null:
+		marker = get_node(^"Entradas/inicio") as Node3D
+	return marker.transform
+
+
+func height_at(x: float, z: float) -> float:
+	return (get_node(^"Terrain") as Terrain).height_at(x, z)
+
+
+func normal_at(x: float, z: float) -> Vector3:
+	return (get_node(^"Terrain") as Terrain).normal_at(x, z)
+
+
+func surface_at(x: float, z: float) -> StringName:
+	return (get_node(^"Terrain") as Terrain).surface_at(x, z)
+
+
+## Shallow water slows the player down.
+func _physics_process(delta: float) -> void:
+	_tick -= delta
+	if _tick > 0.0:
+		return
+	_tick = 0.2
+	var p := GameSession.player as Node3D
+	if not is_instance_valid(p):
+		return
+	var at := p.global_position
+	var wet := surface_at(at.x, at.z) == &"agua" and at.y < height_at(at.x, at.z) + 0.3
+	if wet == _wading:
+		return
+	_wading = wet
+	if wet:
+		GameSession.stats.add_mod(&"agua_somera", &"vel_mov", -30.0, StatBlock.PCT)
+	else:
+		GameSession.stats.remove_source(&"agua_somera")
+
+
+func _exit_tree() -> void:
+	if _wading:
+		GameSession.stats.remove_source(&"agua_somera")

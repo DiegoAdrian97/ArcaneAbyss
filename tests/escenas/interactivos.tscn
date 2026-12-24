@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/escenas/interactivos.gd" id="1"]
+
+[node name="Interactivos" type="Node3D"]
+script = ExtResource("1")

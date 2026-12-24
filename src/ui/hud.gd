@@ -1,0 +1,744 @@
+extends Control
+## HUD. Only listens: EventBus, the player's Combatant and SpellCaster (duck-typed), enemies/poi groups.
+## Player members: ultimate_charge, ultimate_element. Enemy members: def, affixes, attack, state_changed.
+
+const SLOTS: Array[StringName] = [&"q", &"e", &"rapido_1", &"rapido_2", &"rapido_3", &"rapido_4"]
+const ACTION_OF := {&"q": &"habilidad_q", &"e": &"habilidad_e", &"rapido_1": &"rapido_1", &"rapido_2": &"rapido_2",
+	&"rapido_3": &"rapido_3", &"rapido_4": &"rapido_4"}
+const STATUS_TINT := {&"quemado": Color("ff7a1a"), &"helado": Color("4fe3ff"), &"congelado": Color("4fe3ff"),
+	&"envenenado": Color("7fbf4a"), &"electrizado": Color("a56bff"), &"aturdido": Color("e8e0cc"), &"sangrado": Color("b3363b")}
+const CUES := {"aviso_fuerte": "Ataque fuerte", "aviso_area": "Ataque en área", "aviso_proyectil": "Proyectil"}
+const HINTS := {&"moverse": "Movete con {mover_adelante} {mover_izquierda} {mover_atras} {mover_derecha}.", &"mirar": "Mové el ratón para mirar.",
+	&"hablar": "Acercate y apretá {interactuar} para hablar.", &"atacar": "Golpeá con {atacar}.", &"esquivar": "Esquivá con {esquivar}. Gasta resistencia.",
+	&"bloquear": "Mantené {secundario} para bloquear.", &"inventario": "Abrí el inventario con {inventario} y equipá lo que encontraste.",
+	&"hechizo": "Lanzá tu hechizo con {habilidad_q}.", &"cofre": "Abrí el cofre con {interactuar}."}
+
+var _root: Control
+var _world: Control
+var _reticle: Control
+var _compass: Control
+var _health: UiBar
+var _mana: UiBar
+var _stamina: UiBar
+var _nums: Array[Label] = []
+var _status_row: HBoxContainer
+var _status_sig := ""
+var _skills: Array[UiSkill] = []
+var _ultimate: Control
+var _boss: Node
+var _boss_box: VBoxContainer
+var _boss_bar: UiBar
+var _quests: VBoxContainer
+var _toasts: VBoxContainer
+var _feed: VBoxContainer
+var _prompt: PanelContainer
+var _prompt_key: Label
+var _prompt_text: Label
+var _subtitle: VBoxContainer
+var _captions: VBoxContainer
+var _hint: PanelContainer
+var _cards: VBoxContainer
+var _post: ShaderMaterial
+var _combatant: Combatant
+## Age-based lifetimes: [control, seconds_left]
+var _fading: Array = []
+## {pos, text, color, size, t, drift}
+var _numbers: Array[Dictionary] = []
+## instance_id of Combatant -> seconds left visible
+var _seen: Dictionary = {}
+## {kind, t}
+var _mark := {"kind": "", "t": 0.0}
+## {pos, t}
+var _from: Array[Dictionary] = []
+var _lost: Dictionary = {}
+var _hurt := 0.0
+var _focus_target: Node
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	mouse_filter = MOUSE_FILTER_IGNORE
+	UiKit.apply_gfx_overrides()
+	_build()
+	var b := EventBus
+	b.actor_damaged.connect(_on_damaged)
+	b.interaction_focus.connect(_on_focus)
+	b.toast.connect(toast)
+	b.subtitle.connect(_on_subtitle)
+	b.tutorial_hint.connect(_on_hint)
+	b.item_looted.connect(func(it: ItemInstance) -> void:
+		pickup(it.display_name() + (" ×%d" % it.count if it.count > 1 else ""), UiKit.RARITY.get(it.rarity, UiKit.BONE), it))
+	b.resource_changed.connect(_on_resource)
+	b.quest_started.connect(func(_i: StringName) -> void: _refresh_quests())
+	b.quest_updated.connect(func(_i: StringName) -> void: _refresh_quests())
+	b.quest_completed.connect(func(_i: StringName) -> void: _refresh_quests())
+	b.boss_started.connect(_on_boss)
+	b.boss_phase.connect(func(_n: Node, _p: int) -> void:
+		if _boss_bar:
+			_boss_bar.flash = 1.0)
+	b.boss_ended.connect(func(_n: Node, _v: bool) -> void: _on_boss(null))
+	b.level_up.connect(func(level: int) -> void:
+		_card("Nivel %d" % level, "Tenés puntos para repartir (%s) y un talento nuevo (%s)." % [UiKit.key_label(&"personaje"), UiKit.key_label(&"talentos")], UiKit.BONE))
+	b.milestone_unlocked.connect(func(id: StringName) -> void:
+		var m := Database.get_def(&"milestone", id) as MilestoneDefinition
+		if m:
+			_card(m.display_name, m.description, UiKit.FRACTURE))
+	b.region_entered.connect(region_card)
+	b.loadout_changed.connect(_refresh_skills)
+	b.rune_unlocked.connect(func(id: StringName) -> void:
+		var r := Database.get_def(&"rune", id) as RuneDefinition
+		if r:
+			_card("Runa de " + r.display_name.to_lower(), r.description, r.color))
+	b.player_died.connect(_on_died)
+	b.player_respawned.connect(func() -> void: _lost.clear())
+	SettingsService.changed.connect(_on_settings)
+	_refresh_quests()
+
+func _on_settings(_s: StringName, key: StringName) -> void:
+	if key == &"text_size" or _s == &"controls":
+		_build.call_deferred()
+
+# --- Layout ---
+
+func _place(c: Control, preset: LayoutPreset, offset: Rect2, grow_h := GROW_DIRECTION_END, grow_v := GROW_DIRECTION_END) -> void:
+	_root.add_child(c)
+	c.set_anchors_preset(preset)
+	c.grow_horizontal = grow_h
+	c.grow_vertical = grow_v
+	c.offset_left = offset.position.x
+	c.offset_top = offset.position.y
+	c.offset_right = offset.end.x
+	c.offset_bottom = offset.end.y
+
+func _layer(paint: Callable) -> Control:
+	var c := Control.new()
+	c.mouse_filter = MOUSE_FILTER_IGNORE
+	c.draw.connect(paint)
+	return c
+
+func _build() -> void:
+	for c in get_children():
+		remove_child(c)
+		c.queue_free()
+	_skills.clear()
+	_nums.clear()
+	_fading.clear()
+	_status_sig = ""
+	theme = UiKit.theme()
+	if get_tree().get_nodes_in_group(&"atmosfera").is_empty():
+		var rect := ColorRect.new()
+		rect.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+		rect.mouse_filter = MOUSE_FILTER_IGNORE
+		_post = ShaderMaterial.new()
+		_post.shader = load("res://assets/shaders/post.gdshader")
+		rect.material = _post
+		add_child(rect)
+	_root = self
+	_world = _layer(_draw_world)
+	_place(_world, PRESET_FULL_RECT, Rect2())
+	_reticle = _layer(_draw_reticle)
+	_place(_reticle, PRESET_CENTER, Rect2())
+	_compass = _layer(_draw_compass)
+	_place(_compass, PRESET_CENTER_TOP, Rect2(-380, 18, 760, 64))
+
+	var vitals := UiKit.vbox(4)
+	_status_row = UiKit.hbox(8)
+	vitals.add_child(_status_row)
+	_health = UiBar.new(UiKit.HEALTH, Vector2(440, 26), 4.0)
+	_mana = UiBar.new(UiKit.MANA, Vector2(390, 19), 4.0)
+	_stamina = UiBar.new(UiKit.STAMINA, Vector2(340, 13), 1.0)
+	for bar: UiBar in [_health, _mana, _stamina]:
+		var row := UiKit.hbox(10)
+		bar.size_flags_vertical = SIZE_SHRINK_CENTER
+		row.add_child(bar)
+		var n := UiKit.label("", 19 if bar != _health else 22, UiKit.BONE, UiKit.bold())
+		_shadow(n)
+		if bar == _stamina:
+			n.visible = false
+		row.add_child(n)
+		_nums.append(n)
+		vitals.add_child(row)
+	_place(vitals, PRESET_BOTTOM_LEFT, Rect2(44, -44, 0, 0), GROW_DIRECTION_END, GROW_DIRECTION_BEGIN)
+
+	var skills := UiKit.hbox(14)
+	for i in SLOTS.size():
+		if i == 2:
+			skills.add_child(UiKit.spacer(Vector2(20, 1)))
+		var s := UiSkill.new(78.0 if i < 2 else 68.0)
+		s.size_flags_vertical = SIZE_SHRINK_END
+		s.key_text = UiKit.key_label(ACTION_OF[SLOTS[i]])
+		_skills.append(s)
+		skills.add_child(s)
+	skills.add_child(UiKit.spacer(Vector2(26, 1)))
+	_ultimate = _layer(_draw_ultimate)
+	_ultimate.custom_minimum_size = Vector2(96, 96 + UiKit.fs(20) + 6)
+	_ultimate.size_flags_vertical = SIZE_SHRINK_END
+	skills.add_child(_ultimate)
+	_place(skills, PRESET_CENTER_BOTTOM, Rect2(40, -30, 0, 0), GROW_DIRECTION_BOTH, GROW_DIRECTION_BEGIN)
+
+	_boss_box = UiKit.vbox(2)
+	_place(_boss_box, PRESET_CENTER_TOP, Rect2(-450, 96, 900, 0))
+	_quests = UiKit.vbox(6)
+	_place(_quests, PRESET_TOP_RIGHT, Rect2(-440, 36, 400, 0))
+	_toasts = UiKit.vbox(8)
+	_place(_toasts, PRESET_TOP_LEFT, Rect2(44, 36, 420, 0))
+	_feed = UiKit.vbox(6)
+	_feed.alignment = BoxContainer.ALIGNMENT_END
+	_place(_feed, PRESET_BOTTOM_RIGHT, Rect2(-520, -190, 476, 0), GROW_DIRECTION_END, GROW_DIRECTION_BEGIN)
+
+	_prompt = PanelContainer.new()
+	_prompt.add_theme_stylebox_override(&"panel", UiInkBox.make(Color(UiKit.OBSIDIAN, 0.85), UiKit.BRASS, 18.0, 24.0))
+	var pr := UiKit.hbox(14)
+	_prompt_key = UiKit.label("", 26, UiKit.FRACTURE.lightened(0.45), UiKit.bold())
+	_prompt_text = UiKit.label("", 26)
+	pr.add_child(_prompt_key)
+	pr.add_child(_prompt_text)
+	_prompt.add_child(pr)
+	_prompt.visible = false
+	_place(_prompt, PRESET_CENTER, Rect2(0, 96, 0, 0), GROW_DIRECTION_BOTH)
+
+	# Bottom-centre stack: cue captions above spoken subtitles, both above the skill row.
+	var voice := UiKit.vbox(10)
+	voice.alignment = BoxContainer.ALIGNMENT_END
+	_captions = UiKit.vbox(4)
+	_subtitle = UiKit.vbox(0)
+	voice.add_child(_captions)
+	voice.add_child(_subtitle)
+	_place(voice, PRESET_CENTER_BOTTOM, Rect2(-520, -165, 1040, 0), GROW_DIRECTION_END, GROW_DIRECTION_BEGIN)
+
+	_hint = PanelContainer.new()
+	_hint.visible = false
+	_place(_hint, PRESET_CENTER_LEFT, Rect2(44, -60, 460, 0))
+	_cards = UiKit.vbox(10)
+	_place(_cards, PRESET_CENTER_TOP, Rect2(-500, 200, 1000, 0))
+	for n: Control in [vitals, skills, _toasts, _quests, _feed, _cards, voice, _boss_box]:
+		_ignore_mouse(n)
+	_refresh_skills()
+	_refresh_quests()
+	_on_focus(_focus_target)
+	if is_instance_valid(_boss):
+		_on_boss(_boss)
+
+func _ignore_mouse(n: Control) -> void:
+	n.mouse_filter = MOUSE_FILTER_IGNORE
+	for c in n.get_children():
+		if c is Control:
+			_ignore_mouse(c)
+
+func _shadow(l: Label) -> void:
+	l.add_theme_color_override(&"font_outline_color", Color(UiKit.OBSIDIAN, 0.9))
+	l.add_theme_constant_override(&"outline_size", 7)
+
+func _text(text: String, size_px: int, color := UiKit.BONE, f: Font = null, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+	var l := UiKit.label(text, size_px, color, f)
+	l.horizontal_alignment = align
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_shadow(l)
+	return l
+
+func _expire(c: Control, seconds: float) -> void:
+	_fading.append([c, seconds])
+
+# --- Data feeds ---
+
+func _on_focus(target: Node) -> void:
+	_focus_target = target if is_instance_valid(target) else null
+	var on: bool = _focus_target != null and _focus_target.get("enabled") != false
+	_prompt.visible = on
+	if on:
+		_prompt_key.text = UiKit.key_label(&"interactuar")
+		_prompt_text.text = str(_focus_target.get("prompt"))
+		_prompt.reset_size()
+
+func toast(text: String, kind: StringName = &"info") -> void:
+	# The reticle already says it where the player is looking.
+	if text == "Sin maná":
+		no_mana()
+		return
+	var color: Color = {&"bien": UiKit.GOOD, &"mal": UiKit.BAD, &"botin": UiKit.RARITY[&"raro"], &"mision": UiKit.BRASS}.get(kind, UiKit.BONE)
+	var box := PanelContainer.new()
+	box.add_theme_stylebox_override(&"panel", UiInkBox.make(Color(UiKit.OBSIDIAN, 0.82), Color(color, 0.8), 16.0, 30.0))
+	box.add_child(_text(text, 22, color if kind == &"mal" else UiKit.BONE))
+	_toasts.add_child(box)
+	_expire(box, 4.0)
+	while _toasts.get_child_count() > 4:
+		_drop(_toasts.get_child(0) as Control)
+
+func pickup(text: String, color: Color, item: ItemInstance = null, tag: StringName = &"", amount := 0) -> void:
+	for row: Node in _feed.get_children():
+		if tag != &"" and row.get_meta(&"tag", &"") == tag:
+			amount += int(row.get_meta(&"amount"))
+			_drop(row as Control)
+	var row := UiKit.hbox(12)
+	row.alignment = BoxContainer.ALIGNMENT_END
+	row.set_meta(&"tag", tag)
+	row.set_meta(&"amount", amount)
+	var l := UiKit.label(("+%d %s" % [amount, text]) if tag != &"" else text, 22, color)
+	_shadow(l)
+	row.add_child(l)
+	if item:
+		var rarity := item.rarity
+		var def := item.definition()
+		row.add_child(UiIcon.new(func(ci: CanvasItem, c: Vector2, r: float) -> void:
+			UiGlyphs.rarity_frame(ci, Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0), rarity)
+			UiGlyphs.item(ci, def, c, r * 0.65, color), 46.0))
+	_feed.add_child(row)
+	_expire(row, 4.5)
+	while _feed.get_child_count() > 5:
+		_drop(_feed.get_child(0) as Control)
+
+func _drop(c: Control) -> void:
+	_fading = _fading.filter(func(f: Array) -> bool: return f[0] != c)
+	c.get_parent().remove_child(c)
+	c.queue_free()
+
+func _on_resource(id: StringName, _total: int, delta: int) -> void:
+	if delta > 0:
+		pickup(String(UiKit.RESOURCE_NAMES.get(id, id)).to_lower(), UiKit.BONE, null, id, delta)
+	elif delta < 0:
+		_lost[id] = int(_lost.get(id, 0)) - delta
+
+func _on_subtitle(speaker: String, text: String, seconds: float) -> void:
+	if not SettingsService.get_value(&"accessibility", &"subtitles"):
+		return
+	for c in _subtitle.get_children():
+		_drop(c as Control)
+	var box := UiKit.vbox(0)
+	if speaker != "":
+		box.add_child(_text(speaker, 24, Color("d9bd85"), UiKit.display(), HORIZONTAL_ALIGNMENT_CENTER))
+	box.add_child(_text(text, 28, UiKit.BONE, null, HORIZONTAL_ALIGNMENT_CENTER))
+	_subtitle.add_child(box)
+	_expire(box, seconds)
+
+## Off-screen attack cue as text, with its side.
+func caption(text: String, pos: Vector3) -> void:
+	if not SettingsService.get_value(&"accessibility", &"subtitles"):
+		return
+	var cam := get_viewport().get_camera_3d()
+	var side := ""
+	if cam:
+		if cam.is_position_in_frustum(pos):
+			return
+		var local := cam.global_transform.affine_inverse() * pos
+		if local.z > absf(local.x):
+			side = " detrás tuyo"
+		else:
+			side = " a tu derecha" if local.x > 0.0 else " a tu izquierda"
+	var l := _text("[%s%s]" % [text, side], 23, Color("f2d9a0"), UiKit.italic(), HORIZONTAL_ALIGNMENT_CENTER)
+	_captions.add_child(l)
+	_expire(l, 2.0)
+	while _captions.get_child_count() > 3:
+		_drop(_captions.get_child(0) as Control)
+
+func _on_hint(id: StringName) -> void:
+	if not SettingsService.get_value(&"gameplay", &"tutorials"):
+		return
+	var text: String = HINTS.get(id, "")
+	if text == "":
+		for q: StringName in QuestService.active_quests():
+			var step := QuestService.current_step(q)
+			if step and (step.id == id or step.target == id):
+				text = step.hint
+	if text == "":
+		return
+	for a: StringName in SettingsService.ACTIONS:
+		text = text.replace("{%s}" % a, UiKit.key_label(a))
+	for c in _hint.get_children():
+		_drop(c as Control)
+	var v := UiKit.vbox(4)
+	v.add_child(UiKit.title("Consejo", 24))
+	v.add_child(UiKit.wrap(text, 23, UiKit.BONE, 400.0))
+	_hint.add_child(v)
+	_hint.visible = true
+	_hint.reset_size()
+	_expire(v, 9.0)
+
+func _card(head: String, text: String, color: Color) -> void:
+	var box := UiKit.vbox(0)
+	var h := _text(head, 76, UiKit.BONE, UiKit.display(), HORIZONTAL_ALIGNMENT_CENTER)
+	box.add_child(h)
+	var rule := UiKit.rule(color)
+	rule.custom_minimum_size.x = 420
+	rule.size_flags_horizontal = SIZE_SHRINK_CENTER
+	box.add_child(rule)
+	if text != "":
+		box.add_child(_text(text, 25, UiKit.BONE, UiKit.italic(), HORIZONTAL_ALIGNMENT_CENTER))
+	_cards.add_child(box)
+	_expire(box, 4.5)
+	while _cards.get_child_count() > 2:
+		_drop(_cards.get_child(0) as Control)
+
+func region_card(id: StringName) -> void:
+	var def := Database.get_def(&"region", id) as RegionDefinition
+	var levels := "Niveles %d a %d" % [def.level_min, def.level_max] if def else ""
+	_card(def.display_name if def else UiKit.REGION_NAMES.get(id, String(id).capitalize()), levels, UiKit.BRASS)
+
+func _refresh_quests() -> void:
+	for c in _quests.get_children():
+		_quests.remove_child(c)
+		c.queue_free()
+	var shown := 0
+	for q: StringName in QuestService.active_quests():
+		var def := Database.get_def(&"quest", q) as QuestDefinition
+		if def == null or shown >= 3:
+			continue
+		var head := _text(def.display_name, 28 if shown == 0 else 23, Color("d9bd85"), UiKit.display(), HORIZONTAL_ALIGNMENT_RIGHT)
+		_quests.add_child(head)
+		var step := QuestService.current_step(q)
+		var text := step.text if step else "Elegí tu recompensa en el diario."
+		if step and step.count > 1:
+			text += " (%d/%d)" % [QuestService.progress(q), step.count]
+		_quests.add_child(_text(text, 21, UiKit.BONE if shown == 0 else UiKit.ASH, null, HORIZONTAL_ALIGNMENT_RIGHT))
+		shown += 1
+	_ignore_mouse(_quests)
+
+func _refresh_skills() -> void:
+	var c := GameSession.character
+	for i in _skills.size():
+		var s := _skills[i]
+		s.spell = c.loadout.get(SLOTS[i], &"")
+		s.locked = (i == 1 and not GameSession.stats.has_flag(&"ranura_e")) or (i >= 2 and not GameSession.stats.has_flag(&"ranuras_rapidas"))
+
+func _spec(key: StringName) -> SpellSpec:
+	var p := String(key).split(".")
+	if p.size() != 3:
+		return null
+	return SpellFactory.build(StringName(p[0]), StringName(p[1]), StringName(p[2]), GameSession.player_combatant())
+
+# --- Combat feedback ---
+
+func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
+	var mine: bool = is_instance_valid(hit.source) and hit.source.faction == Combatant.Faction.PLAYER
+	if target.faction == Combatant.Faction.PLAYER:
+		if r.final > 0.0:
+			_health.flash = 1.0
+			_hurt = 1.0
+		if is_instance_valid(hit.source) and hit.source != target:
+			_from.append({"pos": hit.source.world_position(), "t": 1.2, "blocked": r.blocked or r.parried})
+		if r.blocked or r.parried:
+			_mark = {"kind": "block", "t": 0.3}
+		return
+	_seen[target.get_instance_id()] = 6.0
+	if not mine:
+		return
+	if not hit.tags.has(&"dot"):
+		_mark = {"kind": "kill" if r.killed else ("block" if r.blocked else ("crit" if r.crit else "hit")), "t": 0.45 if r.killed else 0.25}
+	if not SettingsService.get_value(&"gameplay", &"damage_numbers"):
+		return
+	var text := "Bloqueado" if r.blocked and r.final < 1.0 else ("Esquivado" if r.dodged else str(roundi(r.final)))
+	var color: Color = UiKit.ELEMENT.get(hit.element, UiKit.BONE)
+	_numbers.append({"pos": target.aim_point() + Vector3(randf_range(-0.25, 0.25), 0.4, randf_range(-0.25, 0.25)),
+		"text": text + ("!" if r.crit else ""), "color": color.lightened(0.25), "size": 40 if r.crit else (22 if hit.tags.has(&"dot") else 28), "t": 0.0})
+	if _numbers.size() > 40:
+		_numbers.pop_front()
+
+func _on_enemy_state(state: StringName, enemy: Node3D) -> void:
+	if state == &"ataque" and visible:
+		var attack: Dictionary = enemy.get("attack")
+		if EnemyAttacks.is_strong(attack):
+			caption(CUES.get(EnemyAttacks.warning_sound(attack), "Ataque fuerte"), enemy.global_position)
+
+func no_mana() -> void:
+	_mark = {"kind": "mana", "t": 0.5}
+	_mana.flash = 0.7
+
+func _on_boss(boss: Node) -> void:
+	_boss = boss
+	_boss_bar = null
+	for c in _boss_box.get_children():
+		_boss_box.remove_child(c)
+		c.queue_free()
+	if boss == null:
+		return
+	var def := _enemy_def(boss)
+	_boss_box.add_child(_text(def.display_name if def else "Jefe", 34, UiKit.BONE, UiKit.display(), HORIZONTAL_ALIGNMENT_CENTER))
+	_boss_bar = UiBar.new(UiKit.HEALTH, Vector2(900, 22), 1.0)
+	var bar := _boss_bar
+	var phases: Array[float] = def.phases if def else []
+	var marks := _layer(func() -> void: pass)
+	marks.draw.connect(func() -> void:
+		for f: float in phases:
+			var x := (bar.size.x - bar.size.y * 0.6) * f + bar.size.y * 0.3
+			marks.draw_line(Vector2(x + 5, 0), Vector2(x - 5, bar.size.y), UiKit.OBSIDIAN, 5.0)
+			UiGlyphs.diamond(marks, Vector2(x + 6, -3), 5.0, UiKit.BONE))
+	marks.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_boss_bar.add_child(marks)
+	_boss_box.add_child(_boss_bar)
+	_ignore_mouse(_boss_box)
+
+func _enemy_def(body: Node) -> EnemyDefinition:
+	return body.get("def") as EnemyDefinition
+
+func _on_died() -> void:
+	var lost := _lost.duplicate()
+	get_tree().create_timer(1.6).timeout.connect(func() -> void:
+		if is_inside_tree():
+			UiManager.open(&"muerte", {"lost": lost}))
+
+# --- Per frame ---
+
+func _process(delta: float) -> void:
+	var covered := UiManager.is_open() and not UiManager.PASSIVE.has(UiManager.current)
+	visible = not covered
+	if covered or get_tree().paused:
+		return
+	_update_player(delta)
+	for f: Array in _fading.duplicate():
+		f[1] -= delta
+		var c: Control = f[0]
+		c.modulate.a = clampf(f[1] * 2.0, 0.0, 1.0)
+		if f[1] <= 0.0:
+			if c.get_parent() == _hint:
+				_hint.visible = false
+			_drop(c)
+	for id: int in _seen.keys():
+		_seen[id] -= delta
+		if _seen[id] <= 0.0:
+			_seen.erase(id)
+	for n in _numbers:
+		n.t += delta
+	_numbers = _numbers.filter(func(n: Dictionary) -> bool: return n.t < 0.9)
+	for a in _from:
+		a.t -= delta
+	_from = _from.filter(func(a: Dictionary) -> bool: return a.t > 0.0)
+	_mark.t = maxf(0.0, float(_mark.t) - delta)
+	_hurt = maxf(0.0, _hurt - delta * 2.2)
+	if not _lost.is_empty() and _combatant and _combatant.is_alive():
+		_lost.clear()
+	_world.queue_redraw()
+	_reticle.queue_redraw()
+	_compass.queue_redraw()
+	_ultimate.queue_redraw()
+
+func _update_player(_delta: float) -> void:
+	_combatant = GameSession.player_combatant()
+	var c := _combatant
+	if c == null:
+		return
+	_health.set_value(c.health, c.max_health())
+	_mana.set_value(c.mana, c.max_mana())
+	_stamina.set_value(c.stamina, c.max_stamina())
+	_nums[0].text = "%d / %d" % [ceili(c.health), roundi(c.max_health())] + ("  escudo %d" % roundi(c.shield) if c.shield > 0.0 else "")
+	_nums[1].text = "%d / %d" % [floori(c.mana), roundi(c.max_mana())]
+	var caster := GameSession.player.get_node_or_null(^"SpellCaster")
+	for i in _skills.size():
+		var s := _skills[i]
+		var spec := _spec(s.spell)
+		s.lacks_mana = spec != null and spec.cost > c.mana
+		if spec and caster and caster.has_method(&"cooldown_left"):
+			s.set_cooldown(float(caster.call(&"cooldown_left", s.spell)), spec.cooldown)
+	var sig := ""
+	for id: StringName in c.statuses:
+		sig += "%s:%d " % [id, ceili(c.statuses[id].time)]
+	if sig != _status_sig:
+		_status_sig = sig
+		_refresh_statuses(c)
+	if _post:
+		var ratio := c.health / c.max_health()
+		_post.set_shader_parameter(&"vida_baja", 1.0 - smoothstep(0.12, 0.45, ratio))
+		_post.set_shader_parameter(&"maldicion", 1.0 if c.has_status(&"maldito") else 0.0)
+		_post.set_shader_parameter(&"destello", _hurt * float(SettingsService.get_value(&"accessibility", &"flashes")))
+	if is_instance_valid(_boss) and _boss_bar:
+		var bc := _boss.get_node_or_null(^"Combatant") as Combatant
+		if bc:
+			_boss_bar.set_value(bc.health, bc.max_health())
+
+func _refresh_statuses(c: Combatant) -> void:
+	for n in _status_row.get_children():
+		_status_row.remove_child(n)
+		n.queue_free()
+	for id: StringName in c.statuses:
+		var d := Database.get_def(&"status", id) as StatusDefinition
+		if d == null:
+			continue
+		var color := d.color
+		var good := d.beneficial
+		var box := PanelContainer.new()
+		box.add_theme_stylebox_override(&"panel", UiInkBox.make(Color(UiKit.OBSIDIAN, 0.85), color, 10.0, 10.0))
+		var row := UiKit.hbox(8)
+		# Shape tells buff (diamond) from debuff (downward wedge) without relying on colour.
+		row.add_child(UiIcon.new(func(ci: CanvasItem, at: Vector2, r: float) -> void:
+			if good:
+				UiGlyphs.diamond(ci, at, r * 0.8, color)
+			else:
+				ci.draw_colored_polygon([at + Vector2(-r, -r * 0.6) * 0.85, at + Vector2(r, -r * 0.6) * 0.85, at + Vector2(0, r * 0.8)], color), 18.0))
+		row.add_child(UiKit.label("%s %d s" % [d.display_name, ceili(c.statuses[id].time)], 19))
+		box.add_child(row)
+		_status_row.add_child(box)
+	_ignore_mouse(_status_row)
+
+# --- Drawing ---
+
+func _draw_reticle() -> void:
+	var c := _reticle
+	var t: float = _mark.t
+	var kind: String = _mark.kind if t > 0.0 else ""
+	for a: float in [0.0, 0.5, 1.0, 1.5]:
+		c.draw_arc(Vector2.ZERO, 11.0, a * PI + 0.35, a * PI + 0.95, 6, Color(0, 0, 0, 0.6), 3.5, true)
+		c.draw_arc(Vector2.ZERO, 11.0, a * PI + 0.35, a * PI + 0.95, 6, Color(UiKit.BONE, 0.85), 1.5, true)
+	c.draw_circle(Vector2.ZERO, 3.0, Color(0, 0, 0, 0.6))
+	c.draw_circle(Vector2.ZERO, 1.8, UiKit.BONE)
+	match kind:
+		"hit", "crit", "kill":
+			var color := UiKit.BONE if kind == "hit" else (UiKit.FRACTURE if kind == "crit" else UiKit.BAD)
+			var far := 24.0 if kind == "hit" else 34.0
+			for d: Vector2 in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
+				c.draw_line(d.normalized() * 14.0, d.normalized() * far, Color(0, 0, 0, 0.6), 6.0, true)
+				c.draw_line(d.normalized() * 14.0, d.normalized() * far, color, 3.0, true)
+			if kind == "kill":
+				UiGlyphs.diamond(c, Vector2.ZERO, 9.0 + t * 30.0, color, false)
+		"block":
+			c.draw_arc(Vector2.ZERO, 22.0, PI * 0.15, PI * 0.85, 16, UiKit.BRASS, 4.0, true)
+		"mana":
+			var x := sin(t * 60.0) * 5.0
+			for i in 6:
+				c.draw_arc(Vector2(x, 0), 24.0, i * TAU / 6.0, i * TAU / 6.0 + 0.55, 6, UiKit.MANA.lightened(0.3), 3.0, true)
+			c.draw_string_outline(UiKit.bold(), Vector2(-100, 54), "Sin maná", HORIZONTAL_ALIGNMENT_CENTER, 200, UiKit.fs(21), 7, UiKit.OBSIDIAN)
+			c.draw_string(UiKit.bold(), Vector2(-100, 54), "Sin maná", HORIZONTAL_ALIGNMENT_CENTER, 200, UiKit.fs(21), UiKit.MANA.lightened(0.4))
+	var cam := get_viewport().get_camera_3d()
+	for a in _from:
+		if cam == null:
+			break
+		var local: Vector3 = cam.global_transform.affine_inverse() * (a.pos as Vector3)
+		var ang := atan2(local.z, local.x)
+		var color := Color(UiKit.BRASS if a.blocked else Color("e0453a"), minf(1.0, a.t))
+		c.draw_arc(Vector2.ZERO, 150.0, ang - 0.32, ang + 0.32, 20, color, 7.0, true)
+		c.draw_arc(Vector2.ZERO, 162.0, ang - 0.14, ang + 0.14, 10, color, 3.0, true)
+
+func _draw_ultimate() -> void:
+	var u := _ultimate
+	var center := Vector2(48, 48)
+	var p := GameSession.player
+	var charge := 0.0
+	var element: StringName
+	if is_instance_valid(p):
+		var v: Variant = p.get("ultimate_charge")
+		charge = clampf(float(v), 0.0, 1.0) if v != null else 0.0
+		var e: Variant = p.get("ultimate_element")
+		element = StringName(e) if e != null else &""
+	var unlocked := GameSession.stats.has_flag(&"def_meteoritos")
+	var color: Color = UiKit.ELEMENT.get(element, UiKit.BRASS)
+	u.draw_circle(center, 47.0, Color(UiKit.OBSIDIAN, 0.82))
+	u.draw_arc(center, 45.0, 0, TAU, 56, Color(UiKit.BRASS_DIM, 0.7), 3.0, true)
+	if unlocked:
+		u.draw_arc(center, 45.0, -PI / 2.0, -PI / 2.0 + TAU * charge, 56, color.lightened(0.2), 5.0, true)
+		if element != &"":
+			UiGlyphs.rune(u, element, center, 27.0, Color(color.lightened(0.3), 1.0 if charge >= 1.0 else 0.45))
+		else:
+			UiGlyphs.diamond(u, center, 20.0, Color(color, 1.0 if charge >= 1.0 else 0.4), false)
+		if charge >= 1.0:
+			u.draw_arc(center, 51.0 + sin(Time.get_ticks_msec() * 0.006) * 2.0, -0.3, PI * 1.55, 56, UiKit.FRACTURE, 2.0, true)
+	else:
+		u.draw_arc(center + Vector2(0, -7), 9, PI, TAU, 12, UiKit.ASH, 2.0, true)
+		u.draw_rect(Rect2(center + Vector2(-13, -7), Vector2(26, 19)), UiKit.ASH, false, 2.0)
+	var text := UiKit.key_label(&"definitiva")
+	var y := 96 + UiKit.fs(20)
+	u.draw_string_outline(UiKit.bold(), Vector2(0, y), text, HORIZONTAL_ALIGNMENT_CENTER, 96, UiKit.fs(18), 6, UiKit.OBSIDIAN)
+	u.draw_string(UiKit.bold(), Vector2(0, y), text, HORIZONTAL_ALIGNMENT_CENTER, 96, UiKit.fs(18), UiKit.BONE)
+
+func _draw_compass() -> void:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	var c := _compass
+	var w := c.size.x
+	var fwd := -cam.global_basis.z
+	var heading := atan2(fwd.x, -fwd.z)
+	var span := PI * 0.6
+	var x_of := func(bearing: float) -> float: return w / 2.0 + wrapf(bearing - heading, -PI, PI) / span * w / 2.0
+	c.draw_line(Vector2(w * 0.04, 30), Vector2(w * 0.93, 30), Color(UiKit.BRASS, 0.75), 1.5)
+	UiGlyphs.diamond(c, Vector2(w / 2.0, 30), 5.0, UiKit.BONE)
+	for i in 24:
+		var b := i * TAU / 24.0
+		var x: float = x_of.call(b)
+		if x < w * 0.04 or x > w * 0.93:
+			continue
+		if i % 6 == 0:
+			var letter: String = ["N", "E", "S", "O"][i / 6]
+			c.draw_string_outline(UiKit.display(), Vector2(x - 20, 24), letter, HORIZONTAL_ALIGNMENT_CENTER, 40, UiKit.fs(26), 7, UiKit.OBSIDIAN)
+			c.draw_string(UiKit.display(), Vector2(x - 20, 24), letter, HORIZONTAL_ALIGNMENT_CENTER, 40, UiKit.fs(26), UiKit.BONE)
+		else:
+			c.draw_line(Vector2(x, 30), Vector2(x, 22 if i % 3 == 0 else 26), Color(UiKit.BRASS, 0.8), 1.5)
+	var markers := {}
+	for q: StringName in QuestService.active_quests():
+		var step := QuestService.current_step(q)
+		if step and step.marker != &"":
+			markers[step.marker] = true
+	for n: Node in get_tree().get_nodes_in_group(&"poi"):
+		var poi := n as Node3D
+		if poi == null:
+			continue
+		var d := poi.global_position - cam.global_position
+		var x: float = x_of.call(atan2(d.x, -d.z))
+		if x < w * 0.04 or x > w * 0.93:
+			continue
+		var id := StringName(poi.get_meta(&"poi_id", poi.name))
+		var quest := markers.has(id)
+		UiGlyphs.diamond(c, Vector2(x, 42), 7.0 if quest else 5.0, UiKit.FRACTURE if quest else UiKit.BRASS, quest)
+		if absf(x - w / 2.0) < 60.0:
+			var text := "%s, %d m" % [poi.get_meta(&"label", String(id).capitalize()), roundi(d.length())]
+			c.draw_string_outline(UiKit.font(), Vector2(x - 200, 68), text, HORIZONTAL_ALIGNMENT_CENTER, 400, UiKit.fs(19), 7, UiKit.OBSIDIAN)
+			c.draw_string(UiKit.font(), Vector2(x - 200, 68), text, HORIZONTAL_ALIGNMENT_CENTER, 400, UiKit.fs(19), UiKit.BONE)
+
+func _draw_world() -> void:
+	var c := _world
+	if _combatant:
+		for id: StringName in _combatant.statuses:
+			if STATUS_TINT.has(id):
+				_edge(c, STATUS_TINT[id])
+				break
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	var fwd := -cam.global_basis.z
+	for n: Node in get_tree().get_nodes_in_group(&"enemies"):
+		var body := n as Node3D
+		var cb := n.get_node_or_null(^"Combatant") as Combatant
+		if body and n.has_signal(&"state_changed") and not n.is_connected(&"state_changed", _on_enemy_state):
+			n.connect(&"state_changed", _on_enemy_state.bind(body))
+		if body == null or cb == null or not cb.is_alive() or body == _boss:
+			continue
+		var head := cb.aim_point() + Vector3(0, 0.9, 0)
+		var to := head - cam.global_position
+		var looked := to.length() < 30.0 and fwd.angle_to(cb.aim_point() - cam.global_position) < 0.09
+		if cam.is_position_behind(head) or (not looked and not _seen.has(cb.get_instance_id())):
+			continue
+		var at := cam.unproject_position(head)
+		var def := _enemy_def(body)
+		var affixes: Array = body.get("affixes") if body.get("affixes") != null else []
+		var elite: bool = body.get("elite") == true or not affixes.is_empty()
+		var w := 180.0 if elite else 140.0
+		var frac := cb.health / cb.max_health()
+		c.draw_rect(Rect2(at + Vector2(-w / 2 - 2, -2), Vector2(w + 4, 12)), Color(UiKit.OBSIDIAN, 0.85))
+		c.draw_rect(Rect2(at + Vector2(-w / 2, 0), Vector2(w * frac, 8)), UiKit.HEALTH.lightened(0.1))
+		if elite:
+			c.draw_line(at + Vector2(-w / 2 - 2, 12), at + Vector2(w / 2 - 16, 12), UiKit.BRASS, 1.5)
+			UiGlyphs.diamond(c, at + Vector2(-w / 2 - 12, 4), 7.0, UiKit.RARITY[&"raro"])
+		var title := "%s  nv. %d" % [def.display_name if def else "Enemigo", cb.level]
+		var y := at.y - 10.0
+		if elite:
+			var names := ", ".join(PackedStringArray(affixes.map(func(a: Variant) -> String: return String(a).capitalize())))
+			_world_text(names, Vector2(at.x, y), 17, Color("f2d04e"))
+			y -= UiKit.fs(19)
+		_world_text(title, Vector2(at.x, y), 20, UiKit.BONE)
+	for n in _numbers:
+		var pos: Vector3 = n.pos
+		if cam.is_position_behind(pos):
+			continue
+		var t: float = n.t
+		var at := cam.unproject_position(pos) + Vector2(0, -70.0 * t + 40.0 * t * t)
+		var pop := 1.0 + maxf(0.0, 0.12 - t) * 3.0
+		_world_text(n.text, at, int(n.size * pop), Color(n.color, clampf((0.9 - t) * 4.0, 0.0, 1.0)), UiKit.bold())
+
+func _world_text(text: String, at: Vector2, size_px: int, color: Color, f: Font = null) -> void:
+	var font_ := f if f else UiKit.font()
+	_world.draw_string_outline(font_, at - Vector2(200, 0), text, HORIZONTAL_ALIGNMENT_CENTER, 400, UiKit.fs(size_px), 7, Color(UiKit.OBSIDIAN, color.a))
+	_world.draw_string(font_, at - Vector2(200, 0), text, HORIZONTAL_ALIGNMENT_CENTER, 400, UiKit.fs(size_px), color)
+
+func _edge(c: Control, color: Color) -> void:
+	var s := c.size
+	var k := 90.0
+	var on := Color(color, 0.22)
+	var off := Color(color, 0.0)
+	for q: Array in [[Vector2.ZERO, Vector2(s.x, 0), Vector2(s.x - k, k), Vector2(k, k)], [Vector2(0, s.y), s, Vector2(s.x - k, s.y - k), Vector2(k, s.y - k)],
+			[Vector2.ZERO, Vector2(0, s.y), Vector2(k, s.y - k), Vector2(k, k)], [Vector2(s.x, 0), s, Vector2(s.x - k, s.y - k), Vector2(s.x - k, k)]]:
+		c.draw_polygon(PackedVector2Array(q), PackedColorArray([on, on, off, off]))

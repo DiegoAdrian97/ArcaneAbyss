@@ -156,7 +156,7 @@ def save_png(path, img):
 	cv2.imwrite(path, q, [cv2.IMWRITE_PNG_COMPRESSION, 6])
 
 
-def write_import(path, normal=False, array=False, hq=False):
+def write_import(path, normal=False, array=False, hq=False, extra=''):
 	rel = os.path.relpath(path, ROOT)
 	head = '[remap]\n\nimporter="%s"\ntype="%s"\n\n[deps]\n\nsource_file="res://%s"\n\n[params]\n\ncompress/mode=2\n' % (
 		('2d_array_texture', 'CompressedTexture2DArray', rel) if array else ('texture', 'CompressedTexture2D', rel))
@@ -164,7 +164,7 @@ def write_import(path, normal=False, array=False, hq=False):
 	if array:
 		body += 'slices/horizontal=1\nslices/vertical=16\n'
 	else:
-		body += 'compress/normal_map=%d\ndetect_3d/compress_to=0\n' % (1 if normal else 2)
+		body += 'compress/normal_map=%d\ndetect_3d/compress_to=0\n' % (1 if normal else 2) + extra
 	if not os.path.exists(path + '.import'):  # Godot rewrites it after import
 		open(path + '.import', 'w').write(head + body)
 

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="RegionAmbience" format=3]
+
+[ext_resource type="Script" path="res://src/gfx/region_ambience.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"abismo"
+cenit_dia = Color(0.008, 0.004, 0.028, 1)
+horizonte_dia = Color(0.11, 0.03, 0.2, 1)
+cenit_noche = Color(0.008, 0.004, 0.028, 1)
+horizonte_noche = Color(0.11, 0.03, 0.2, 1)
+horizonte_ocaso = Color(0.11, 0.03, 0.2, 1)
+sol_color = Color(0.62, 0.45, 1, 1)
+sol_ocaso = Color(0.62, 0.45, 1, 1)
+sol_energia = 1.0
+luna_energia = 0.7
+nubes = 0.3
+fractura = 1.6
+ambiente_dia = Color(0.32, 0.22, 0.56, 1)
+ambiente_noche = Color(0.32, 0.22, 0.56, 1)
+niebla_color = Color(0.14, 0.05, 0.26, 1)
+niebla_densidad = 0.008
+volumetrica = 0.012
+color_region = Color(0.48, 0.45, 0.56, 1)
+viento = 0.3
+motas = 0.6
+motas_color = Color(0.75, 0.45, 1, 0.8)
+motas_suben = true
