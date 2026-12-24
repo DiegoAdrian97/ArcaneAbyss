@@ -15,7 +15,7 @@ const STAFF_CHARGE := 1.0
 const STAFF_TAP := 0.15 ## Por debajo de esta carga es un toque: disparo normal.
 const SLOT_BITS := {PlayerCommand.SKILL_Q: &"q", PlayerCommand.SKILL_E: &"e", PlayerCommand.SLOT_1: &"rapido_1",
 	PlayerCommand.SLOT_2: &"rapido_2", PlayerCommand.SLOT_3: &"rapido_3", PlayerCommand.SLOT_4: &"rapido_4"}
-const CAST_CLIPS := {&"proyectil": &"spell_cast_throw", &"rayo": &"spell_cast_beam", &"area": &"spell_cast_ground", &"escudo": &"spell_cast_shield"}
+const CAST_CLIPS := "cast_%s_%s" ## Elemento y forma: cada par tiene su gesto.
 const MASK_TARGETS := (1 << 2) | (1 << 4)
 
 var action: StringName = &""
@@ -38,6 +38,7 @@ var _mana_paid := false ## El tajo en curso ya devolvió maná.
 var _drink_uid := ""
 var _orb: LightOrb
 var _channel_bit := 0
+var _channel_clip: StringName
 var _basic_power := 1.0
 var _equipped := []
 
@@ -411,6 +412,13 @@ func _sparks(at: Vector3, normal: Vector3) -> void:
 func _muzzle_origin(side: float) -> Vector3:
 	return player.eye_position() + player.aim_basis() * Vector3(side, -0.14, -0.55)
 
+## El rayo mantenido sale de la palma que se ve, salvo pegado a una pared (saldría del otro lado).
+func _palm_origin() -> Vector3:
+	var eye := player.eye_position()
+	var palm := player.viewmodel.palm() + player.aim_dir() * 0.06
+	var q := PhysicsRayQueryParameters3D.create(eye, palm, 1, [player.get_rid()])
+	return palm if player.get_world_3d().direct_space_state.intersect_ray(q).is_empty() else eye
+
 ## Dirección desde la mano hacia lo que marca la retícula.
 func _aim_from(origin: Vector3) -> Vector3:
 	var eye := player.eye_position()
@@ -526,18 +534,19 @@ func _use_slot(slot: StringName, bit: int) -> void:
 	if spec.form != &"escudo" and not (spec.form == &"rayo" and spec.modifier == &"persistencia"):
 		player.caster.begin_hold(spec)
 		action = &"spell_charge"
-		player.viewmodel.play(&"spell_charge", 0.8 / _speed)
+		player.viewmodel.play(StringName("spell_charge_%s" % spec.element), 0.8 / _speed)
 		return
 	_cast_spec = spec
 	if spec.form == &"rayo" and spec.modifier == &"persistencia":
 		_channel_bit = bit
+		_channel_clip = StringName(CAST_CLIPS % [spec.element, spec.form])
 	_begin_cast(0.12)
 
 func _begin_cast(at: float) -> void:
 	action = &"cast"
 	_t = 0.0
 	_cast_at = at
-	player.viewmodel.play(CAST_CLIPS.get(_cast_spec.form, &"spell_cast_throw"), (at + 0.3) / _speed)
+	player.viewmodel.play(StringName(CAST_CLIPS % [_cast_spec.element, _cast_spec.form]), (at + 0.3) / _speed)
 
 ## La sobrecarga (daño) la aplica SpellCaster; acá se la hace ver más grande.
 func _release_spell() -> void:
@@ -556,7 +565,7 @@ func _release_spell() -> void:
 	action = &"cast"
 	_t = 0.0
 	_cast_at = 0.0
-	player.viewmodel.play(CAST_CLIPS.get(spec.form, &"spell_cast_throw"), 0.3 / _speed)
+	player.viewmodel.play(StringName(CAST_CLIPS % [spec.element, spec.form]), 0.3 / _speed)
 	if player.caster.release(from, dir):
 		player.head.add_recoil(1.5 * mult)
 		QuestService.notify(&"tutorial_action", &"lanzar")
@@ -564,11 +573,17 @@ func _release_spell() -> void:
 func _update_channel(cmd: PlayerCommand) -> void:
 	if _channel_bit == 0 or player.caster == null:
 		return
-	if cmd.has(_channel_bit):
-		var from := _muzzle_origin(-0.2)
+	# Un toque corto suelta la tecla antes de que salga el rayo: se corta recién cuando salió.
+	var coming := action == &"cast" and _cast_spec != null
+	var ray := player.caster.channel
+	var live := is_instance_valid(ray) and not ray.is_queued_for_deletion()
+	if coming or (live and cmd.has(_channel_bit)):
+		var from := _palm_origin()
 		player.caster.set_aim(from, _aim_from(from))
+		player.viewmodel.hold_cast(_channel_clip)
 	else:
 		player.caster.stop_channel()
+		player.viewmodel.hold_cast(&"")
 		_channel_bit = 0
 
 ## Consumible asignado a la tecla i (0..2).

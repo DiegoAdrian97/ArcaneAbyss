@@ -251,6 +251,29 @@ func test_freeze_shatter_anima_and_gravity() -> void:
 		bolt.step(DT)
 	ok(bolt.velocity.z > 0.5 and bolt.velocity.length() < 28.0, "la gravedad curva y frena")
 
+func test_air_burst_leaves_ground_alone() -> void:
+	var c := _scene()
+	c.free_mode = true
+	var ground := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(80, 1, 80)
+	shape.shape = box
+	ground.add_child(shape)
+	_fx.add_child(ground)
+	ground.position.y = -0.5
+	await tree.physics_frame
+	await tree.physics_frame
+	var pool := _spec("fuego.proyectil.persistencia", c)
+	var air := SpellProjectile.spawn(c.combatant, pool, EYE, Vector3(0, 1, -1))
+	air.life = 0.5
+	_sim(1.0)
+	eq(_alive(SpellProjectile), 0, "se apagó en el aire")
+	eq(_alive(SpellArea), 0, "sin charco debajo")
+	SpellProjectile.spawn(c.combatant, pool, EYE, Vector3(0, -1, -1))
+	_sim(0.5)
+	eq(_alive(SpellArea), 1, "contra el piso sí deja charco")
+
 func test_caps() -> void:
 	var c := _scene()
 	c.free_mode = true

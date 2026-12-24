@@ -39,10 +39,10 @@ func _on_combat(on: bool) -> void:
 	if on:
 		offer(&"combate")
 
-func _on_damaged(target: Combatant, _hit: HitInfo, r: HitResult) -> void:
+func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 	if target.faction != Combatant.Faction.PLAYER or r.final <= 0.0:
 		return
-	offer(&"esquivar")
+	offer(&"trampa" if hit.tags.has(&"trampa") else &"esquivar")
 	if target.health < target.max_health() * 0.5:
 		offer(&"pocion")
 
@@ -65,6 +65,7 @@ func text_of(id: StringName) -> String:
 			return "{atacar} dispara. Mantenelo para cargar: pega más. Acertar te devuelve maná." if weapon in [&"arco", &"baston", &"varita"] \
 				else "{atacar} golpea, {secundario} bloquea. Mantené {atacar} para un golpe fuerte. Acertar te devuelve maná."
 		&"esquivar": return "{esquivar} esquiva el golpe. Gasta resistencia."
+		&"trampa": return "Pisaste una placa con pinchos. Tiembla antes de saltar: salí o rodeala por el borde."
 		&"pocion": return _potion()
 		&"progreso": return "{personaje} reparte tus puntos, {talentos} elige un talento."
 		&"grimorio": return "{grimorio} abre el grimorio, con tus runas y hechizos."

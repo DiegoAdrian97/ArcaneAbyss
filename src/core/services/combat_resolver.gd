@@ -306,6 +306,10 @@ func tick(c: Combatant, delta: float) -> void:
 			e.potency -= CHILL_DECAY * delta
 		if e.time <= 0.0001 or (id == &"helado" and e.potency <= 0.0):
 			c.remove_status(id)
+	if c.health > c.max_health(): # se fue un estado o un bono que subía el máximo
+		c.health = c.max_health()
+		c.health_changed.emit(c.health, c.health)
+	c.mana = minf(c.mana, c.max_mana())
 	var vr := c.stats.get_stat(&"vida_regen")
 	if c.faction == Combatant.Faction.PLAYER and c.clock - c.last_hurt >= Formulas.REST_HEAL_DELAY:
 		vr += c.max_health() / Formulas.REST_HEAL_SECONDS

@@ -10,6 +10,9 @@ const Dummy := preload("res://tests/escenas/arena_dummy.gd")
 @export var clip: StringName = &""
 @export var clip_t: float = 0.0
 @export var look_pitch: float = 0.0
+## Capturas de la magia en la mano: "elemento" del destello al soltar / del brillo de carga.
+@export var destello: StringName = &""
+@export var carga: StringName = &""
 @export var con_jugador := true
 
 var player: Player
@@ -51,6 +54,23 @@ func _spawn_player() -> void:
 	player.look_pitch = deg_to_rad(look_pitch)
 	if clip != &"":
 		player.viewmodel.pose.call_deferred(clip, clip_t)
+	if destello != &"" or carga != &"":
+		_hand_vfx.call_deferred()
+
+func _hand_vfx() -> void:
+	for i in 3:
+		await get_tree().process_frame
+	VfxLib.manual = true
+	SpellVfx.root_override = self
+	var mouth := player.get_node(^"boca_conjuro") as Node3D
+	var spec := SpellFactory.build(carga if carga != &"" else destello, &"proyectil", &"ninguno", player.combatant)
+	if carga != &"":
+		var glow := SpellVfx.overcharge_glow(spec, player) as VfxNode
+		SpellVfx.overcharge_update(glow, 1.0)
+		glow.advance(0.3)
+	else:
+		SpellVfx.muzzle(spec, mouth)
+		(get_child(-1) as VfxNode).advance(0.1)
 
 func _environment() -> void:
 	var env := WorldEnvironment.new()

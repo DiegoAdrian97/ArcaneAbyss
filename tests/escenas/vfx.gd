@@ -1,6 +1,6 @@
 extends Node3D
 ## VFX harness. tools/gd shot res://tests/escenas/vfx.tscn out.png 4 960x540 vista=proy tier=3 t=0.5
-## vista: proy rayo area muro escudo impacto explosion tiers meteoro dragon forma tormenta mundo estados hechizo
+## vista: proy rayo rayos rayos_inst rayo_mods rayo_1p cadenas area muro escudo impacto explosion tiers meteoro dragon forma tormenta mundo estados hechizo
 
 @export var vista := "proy"
 @export var elemento := "fuego"
@@ -8,6 +8,7 @@ extends Node3D
 @export var mod := "ninguno"
 @export var tier := 3
 @export var t := 0.5
+@export var fuerza := 1.0
 
 const ELEMENTS: Array[StringName] = [&"fuego", &"hielo", &"electricidad", &"oscuridad", &"arcano", &"gravedad"]
 const STEP := 1.0 / 30.0
@@ -76,6 +77,12 @@ func _room() -> void:
 	shape.shape = box
 	shape.position.y = -0.5
 	col.add_child(shape)
+	var wall := CollisionShape3D.new()
+	var wall_box := BoxShape3D.new()
+	wall_box.size = Vector3(22, 6, 0.6)
+	wall.shape = wall_box
+	wall.position = Vector3(0, 3, -15)
+	col.add_child(wall)
 	add_child(col)
 
 
@@ -138,6 +145,27 @@ func _run() -> void:
 				n.position -= -n.basis.z * 6.0 * t - Vector3(6.0 * t, 0, 0)
 				_movers.append({"node": n, "vel": -n.basis.z * 6.0})
 			_look(Vector3(0, 2.0, 4.2), Vector3(0, 1.6, -1.0))
+		"proy_atras":
+			# Como lo ve quien lanza: fila de abajo a 3 m, fila de arriba a 8 m.
+			for i in 6:
+				for d: float in [3.0, 8.0]:
+					var n := SpellVfx.projectile(_spec(ELEMENTS[i], &"proyectil", StringName(mod)))
+					_put(n, Vector3((i - 2.5) * (0.95 if d < 5.0 else 2.1), 1.2 if d < 5.0 else 2.6, -d + 6.0 * t))
+					_movers.append({"node": n, "vel": Vector3(0, 0, -6.0)})
+			_look(Vector3(0, 1.6, 0), Vector3(0, 1.5, -5))
+		"proy_mods":
+			var mods: Array[StringName] = [&"ninguno", &"explosion", &"encadenamiento", &"persistencia", &"absorcion"]
+			for i in 5:
+				var n := SpellVfx.projectile(_spec(StringName(elemento), &"proyectil", mods[i]))
+				_put(n, Vector3((i % 2) * 5.0 - 1.0 - 6.0 * t, 3.5 - (i / 2) * 1.5, -0.5))
+				n.rotation.y = -PI * 0.5 + 0.3
+				_movers.append({"node": n, "vel": -n.basis.z * 6.0})
+			_look(Vector3(0, 2.4, 5.4), Vector3(0, 1.8, -1.0))
+		"choque":
+			# Contra la pared del fondo (impact con normal horizontal).
+			for i in 6:
+				SpellVfx.impact(_spec(ELEMENTS[i], &"proyectil"), Vector3((i % 3 - 1) * 4.0, 3.6 - (i / 3) * 2.2, -14.69), Vector3.BACK)
+			_look(Vector3(0, 2.6, -6.0), Vector3(0, 2.4, -15.0))
 		"rayo":
 			for i in 6:
 				var b := SpellVfx.beam(_spec(ELEMENTS[i], &"rayo"))
@@ -164,12 +192,54 @@ func _run() -> void:
 				SpellVfx.shield_strength(s, 0.35 if i >= 3 else 1.0)
 				SpellVfx.shield_hit(_spec(ELEMENTS[i], &"escudo"), p + Vector3(0.6, 1.5, 1.2))
 			_look(Vector3(0, 4.0, 5.5), Vector3(0, 0.8, -2.5))
+		"zonas", "escudos":
+			for i in 6:
+				var p := _grid(i, 4.6, 4.8) + Vector3(0, 0, -0.5)
+				_dummy(p)
+				var s := _spec(ELEMENTS[i], &"area" if vista == "zonas" else &"escudo", StringName(mod))
+				if vista == "zonas":
+					_put(SpellVfx.area(s), p)
+				else:
+					var sh := SpellVfx.shield(s)
+					_put(sh, p + Vector3(0, 1.0, 0))
+					SpellVfx.shield_strength(sh, fuerza)
+					if t > 0.3:
+						_advance(t - 0.12)
+						SpellVfx.shield_hit(s, p + Vector3(0.6, 1.5, 1.2))
+						t = 0.12
+			_look(Vector3(0, 5.6, 6.6), Vector3(0, 0.9, -3.0))
+		"zonamods", "escudomods":
+			var mods: Array[StringName] = [&"ninguno", &"explosion", &"encadenamiento", &"persistencia", &"absorcion"]
+			for i in 5:
+				var p := Vector3((i % 3 - 1) * 4.4 + (2.2 if i > 2 else 0.0), 0, -(i / 3) * 4.6 - 0.5)
+				_dummy(p)
+				var s := _spec(StringName(elemento), &"area" if vista == "zonamods" else &"escudo", mods[i])
+				if vista == "escudomods":
+					_put(SpellVfx.shield(s), p + Vector3(0, 1.0, 0))
+				elif mods[i] == &"explosion":
+					SpellVfx.pulse(s, p, s.radius)
+					SpellVfx.explosion(s, p, s.radius)
+				else:
+					_put(SpellVfx.area(s), p)
+			_look(Vector3(0, 5.6, 6.6), Vector3(0, 0.6, -2.5))
+		"roturas":
+			for i in 6:
+				var p := _grid(i, 4.4, 4.6) + Vector3(0, 0, -0.5)
+				SpellVfx.shield_break(_spec(ELEMENTS[i], &"escudo"), p + Vector3(0, 1.2, 0))
+			_look(Vector3(0, 5.0, 6.2), Vector3(0, 0.7, -2.8))
 		"escudo1p":
 			_look(Vector3(0, 1.6, 0), Vector3(0, 1.5, -5))
 			_dummy(Vector3(1.0, 0, -5))
-			var s := SpellVfx.shield(_spec(StringName(elemento), &"escudo"))
+			var s := SpellVfx.shield(_spec(StringName(elemento), &"escudo", StringName(mod)))
 			_put(s, Vector3(0, 1.0, 0))
-			SpellVfx.shield_strength(s, 0.4)
+			SpellVfx.shield_strength(s, fuerza)
+			# Cruz de la mira, para ver que nada la tape.
+			var dot := Label3D.new()
+			dot.text = "+"
+			dot.font_size = 64
+			dot.pixel_size = 0.001
+			dot.no_depth_test = true
+			_put(dot, Vector3(0, 1.58, -1.0))
 		"impacto", "explosion":
 			for i in 6:
 				var p := _grid(i, 4.4, 4.6) + Vector3(0, 0, -0.5)
@@ -199,6 +269,36 @@ func _run() -> void:
 				else:
 					_put(SpellVfx.shield(s), Vector3(x, 1.2, -3.0))
 			_look(Vector3(0, 3.0, 6.0), Vector3(0, 1.2, -2.0))
+		"rayos", "rayos_inst", "rayo_mods":
+			var mods: Array[StringName] = [&"ninguno", &"explosion", &"encadenamiento", &"persistencia", &"absorcion"]
+			for i in (5 if vista == "rayo_mods" else 6):
+				var s := _spec(StringName(elemento) if vista == "rayo_mods" else ELEMENTS[i], &"rayo", mods[i] if vista == "rayo_mods" else &"ninguno")
+				var y := 4.7 - i * (1.05 if vista == "rayo_mods" else 0.9)
+				var a := Vector3(-3.8, y, -1.0)
+				var b := Vector3(3.3, y, -1.6)
+				if vista == "rayos" or s.modifier == &"persistencia":
+					var beam := SpellVfx.beam(s)
+					add_child(beam)
+					SpellVfx.beam_update(beam, a, b)
+				else:
+					SpellVfx.ray(s, a, b)
+			_look(Vector3(0, 2.6, 5.2), Vector3(0, 2.4, -1.0))
+		"rayo_1p":
+			_look(Vector3(0, 1.6, 0), Vector3(0, 1.6, -5))
+			_cam.fov = 75.0
+			_dummy(Vector3(0, 0, -8.4))
+			var beam := SpellVfx.beam(_spec(StringName(elemento), &"rayo", StringName(mod)))
+			add_child(beam)
+			SpellVfx.beam_update(beam, Vector3(-0.2, 1.45, -0.6), Vector3(0, 1.6, -8))
+			var cross := Label.new()
+			cross.text = "+"
+			cross.position = get_viewport().get_visible_rect().size * 0.5 - Vector2(5, 12)
+			add_child(cross)
+		"cadenas":
+			for i in 6:
+				var p := Vector3((i % 2) * 4.6 - 4.0, 3.6 - (i / 2) * 1.5, -1.5)
+				SpellVfx.chain_arc(_spec(ELEMENTS[i], &"rayo"), p, p + Vector3(3.2, 0.1, -0.6))
+			_look(Vector3(0, 2.4, 4.6), Vector3(0, 2.2, -1.5))
 		"varios":
 			# chain, drain, pulse, muzzle, telegraphs
 			var e := StringName(elemento)

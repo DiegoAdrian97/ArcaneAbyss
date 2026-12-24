@@ -152,7 +152,7 @@ static func _surface(set_name: String) -> ShaderMaterial:
 	m.set_shader_parameter(&"normal_tex", _pbr(set_name, "normal"))
 	m.set_shader_parameter(&"orm_tex", _pbr(set_name, "orm"))
 	if set_name in METALS:
-		m.set_shader_parameter(&"metal", 1.0)
+		m.set_shader_parameter(&"metal", 0.45) # Bajo techo no hay cielo que reflejar: con 1.0 el hierro queda negro.
 		m.set_shader_parameter(&"acumula", 0.3)
 		m.set_shader_parameter(&"variacion", 0.4)
 	if set_name in ["cuero", "tela", "hueso", "cera", "oro"]:

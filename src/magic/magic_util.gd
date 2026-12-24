@@ -81,6 +81,14 @@ static func aim_ground(node: Node3D, feet: Vector3, origin: Vector3, dir: Vector
 	p = Vector3(feet.x + flat.x, p.y, feet.z + flat.y)
 	return ground(node, p, feet.y)
 
+## Cuánto baja lo que deja un hechizo: si chocó, cae al pie del golpe; si se apagó en el aire, solo si ya rozaba el piso.
+const FALL_HIT := 2.2
+const FALL_AIR := 0.6
+
+## Piso bajo `p` a no más de `reach`, o {} si está en el aire.
+static func floor_under(node: Node3D, p: Vector3, reach: float) -> Dictionary:
+	return world_ray(node, p + Vector3.UP * 0.3, p + Vector3.DOWN * reach)
+
 static func ground(node: Node3D, p: Vector3, fallback_y: float) -> Vector3:
 	var hit := world_ray(node, p + Vector3.UP * 2.0, p + Vector3.DOWN * 30.0)
 	return Vector3(p.x, hit.position.y if not hit.is_empty() else fallback_y, p.z)

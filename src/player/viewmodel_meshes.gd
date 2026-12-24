@@ -4,6 +4,7 @@ extends RefCounted
 
 const FOV := 62.0
 const Z_CLIP := 0.3
+const METAL := 0.4 ## Cuánto metal conservan las armas en la mano.
 
 ## Sin atravesar paredes ni deformarse con el FOV del mundo.
 static func first_person(m: BaseMaterial3D) -> BaseMaterial3D:
@@ -213,8 +214,10 @@ static func _shared(source: Material) -> Material:
 	var own := source as BaseMaterial3D
 	if own and own.albedo_texture:
 		m = first_person(own.duplicate() as BaseMaterial3D)
+		# Bajo techo no hay cielo que reflejar: un metal puro se ve negro. Con menos metal responde a las antorchas.
+		m.metallic *= METAL
 	elif MaterialLibrary.SETS.has(name):
-		m = mat(Color.WHITE, 1.0, 0.9 if name in MaterialLibrary.METALS else 0.0)
+		m = mat(Color.WHITE, 1.0, METAL if name in MaterialLibrary.METALS else 0.0)
 		var albedo := MaterialLibrary.PBR % [name, "albedo"]
 		if ResourceLoader.exists(albedo):
 			m.albedo_texture = load(albedo)

@@ -146,3 +146,13 @@ func test_session_tracks_kills_and_spells() -> void:
 	eq(GameSession.character.grimoire[spec.key][&"kills"], 1, "muertes")
 	ok(GameSession.in_combat, "en combate")
 	ok(not GameSession.set_difficulty(&"historia"), "no se cambia en combate")
+
+func test_life_never_above_max() -> void:
+	var c := actor(Combatant.Faction.PLAYER, 240.3)
+	c.health = c.max_health()
+	eq(ceili(c.health), roundi(c.max_health()), "la barra llena muestra lo mismo de los dos lados")
+	c.stats.set_base(&"vida_max", 200.0)
+	c.stats.set_base(&"mana_max", 50.0)
+	advance(c, 0.1)
+	eq(c.health, 200.0, "si baja el máximo, baja la vida")
+	eq(c.mana, 50.0, "y el maná")

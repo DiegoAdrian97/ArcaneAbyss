@@ -1091,6 +1091,46 @@ def urna():
     return p, dict(musgo=.5)
 
 
+# ------------------------------------------------------------------ trampa
+_HOYOS = [(-1.25 + .5 * i, -1.25 + .5 * j) for i in range(6) for j in range(6)]
+
+
+@pieza
+def trampa_placa():
+    """Placa de 3,2 m con un agujero por pincho: marco de hierro remachado, losas y aros gastados."""
+    p = Pieza("trampa_placa", 211)
+    rng = p.rng
+    p.caja((0, 0, -.02), (3.1, 3.1, .05), bisel=0, mat="obsidiana", ao=.4)
+    for i in range(6):
+        for j in range(6):
+            x, y, g = -1.25 + .5 * i, -1.25 + .5 * j, .085
+            z = .042 + rng.uniform(-.008, .01)
+            # Cuatro pedazos de losa alrededor del agujero: el hueco queda de verdad.
+            for sx, sy, w, h in ((0, 1, .478, .239 - g), (0, -1, .478, .239 - g), (1, 0, .239 - g, 2 * g), (-1, 0, .239 - g, 2 * g)):
+                p.caja((x + sx * (g + (.239 - g) / 2), y + sy * (g + (.239 - g) / 2), z / 2), (w, h, z), bisel=.007,
+                       mat="losa", desorden=.002)
+            p.torno([(.066, .03), (.068, .056), (.09, .058), (.1, .04)], seg=10, mat="hierro", M=T(x, y, 0), tapas=False, jit=.002)
+    for s in (-1, 1):
+        p.caja((0, s * 1.55, .035), (3.2, .1, .075), bisel=.014, mat="hierro", desorden=.004)
+        p.caja((s * 1.55, 0, .036), (.1, 3.0, .072), bisel=.014, mat="hierro", desorden=.004)
+        for k in range(7):
+            p.torno([(.026, 0), (.021, .014), (.001, .02)], seg=6, mat="hierro", jit=0, M=T(-1.44 + k * .48, s * 1.55, .07), tapas=False)
+            p.torno([(.026, 0), (.021, .014), (.001, .02)], seg=6, mat="hierro", jit=0, M=T(s * 1.55, -1.44 + k * .48, .07), tapas=False)
+    return p, dict(suelo=None, musgo=.2)
+
+
+@pieza
+def trampa_pinchos():
+    """Los 36 pinchos sueltos, base en z=0 y punta en ~0,82: el juego los sube y los baja."""
+    p = Pieza("trampa_pinchos", 223)
+    for x, y in _HOYOS:
+        h = p.rng.uniform(.76, .84)
+        p.torno([(.05, 0), (.05, h * .3), (.034, h * .72), (.002, h)], seg=6, mat="hierro", jit=.002,
+                M=T(x, y, 0) @ R(p.rng.random() * 6) @ R(p.rng.uniform(-.03, .03), "X"), tapas=False)
+        p.torno([(.054, h * .3), (.06, h * .33), (.052, h * .37)], seg=6, mat="hierro", jit=.002, M=T(x, y, 0), tapas=False)
+    return p, dict(suelo=None, musgo=0)
+
+
 # ------------------------------------------------------------------ muebles
 def libro(p, pos, largo, ancho, grueso, giro, M=None, mat="cuero", lomo=True, cintas=(-.3, .3)):
     """Libro acostado: lomo hacia -y, tapas que sobresalen."""

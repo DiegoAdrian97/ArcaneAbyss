@@ -17,6 +17,8 @@ const COLORS := {
 ## Nodo donde cuelgan los efectos sueltos. Vacío = grupo "effects_root", escena actual o raíz.
 static var root_override: Node
 
+const Flight := preload("res://src/magic/vfx/vfx_flight.gd")
+
 static func color_of(element: StringName) -> Color:
 	return COLORS.get(element, Color.WHITE)
 
@@ -74,83 +76,105 @@ static func muzzle(spec: SpellSpec, parent: Node3D) -> void:
 		return
 	var tier := _tier(spec)
 	var element := _element(spec)
-	var s := 0.09 + 0.025 * tier
+	var s := 0.09 + 0.02 * tier
+	VfxElements.seed_rng(tier * 13 + 5)
 	var n := VfxNode.new(0.35)
 	n.fade_time = 0.15
 	_spawn(n, parent.global_position)
 	n.global_basis = parent.global_basis.orthonormalized()
-	var f := VfxElements.flare(n, element, s * 3.0, 2.0, 1.0)
+	# En primera persona la palma no gira: el destello se orienta con la cámara.
+	var cam := n.get_viewport().get_camera_3d()
+	if cam and parent.name == &"boca_conjuro":
+		n.global_basis = cam.global_basis.orthonormalized()
+	var shape := Node3D.new()
+	n.add_child(shape)
+	var f := VfxElements.flare(n, element, s, 2.0)
 	n.tracks.append(func(age: float, _d: float) -> void:
-		f.scale = Vector3.ONE * s * 3.0 * maxf(0.05, 1.0 - age * 5.0))
-	var sig := VfxElements.sigil(n, element, s * 1.8, Vector3(0, 0, -s))
+		f.scale = Vector3.ONE * s * 1.3 * maxf(0.05, 1.0 - age * 6.0))
+	# Forma propia: cuánto crece (de, a) define si estalla o si se traga.
+	var grow := Vector2(0.4, 1.4)
+	match element:
+		&"fuego": # abanico de lenguas hacia adelante y arriba
+			for i in 7:
+				var a := PI * (i / 6.0) * 1.3 - 0.2
+				VfxElements.flame(shape, element, Vector3.ZERO, Vector3(cos(a), sin(a), -0.5), s * 0.45, s * VfxElements.rf(1.6, 2.6), 2.4)
+			VfxParticles.add(n, &"embers", element, 0.4 + 0.08 * tier, s * 0.4, 0.6, true)
+		&"hielo": # estrella plana de esquirlas
+			for i in 8:
+				var a := TAU * i / 8.0
+				var dir := Vector3(cos(a), sin(a), -0.15)
+				VfxElements.shard(shape, dir * s * 0.3, dir, s * 0.2, s * (2.2 if i % 2 == 0 else 1.2))
+			VfxParticles.add(n, &"ice_bits", element, 0.35 + 0.06 * tier, s * 0.3, 0.5, true)
+			grow = Vector2(0.5, 1.1)
+		&"electricidad": # rayos quebrados que se abren
+			var rng := RandomNumberGenerator.new()
+			VfxElements.bolts(n, element, 1.8, func(age: float) -> Array:
+				rng.seed = int(age * 24.0) + 3
+				var out: Array = []
+				for i in 5:
+					var a := TAU * i / 5.0 + rng.randf()
+					out.append([Vector3.ZERO, Vector3(cos(a), sin(a), rng.randf_range(-1.2, -0.3)).normalized() * s * rng.randf_range(1.8, 2.8), s * 0.12])
+				return out, 24.0, 1)
+			VfxParticles.add(n, &"sparks", element, 0.4 + 0.08 * tier, s * 0.2, 0.5, true)
+		&"oscuridad": # zarcillos que se cierran sobre la palma
+			VfxElements.strands(n, element, 5, s * 0.35, func(i: int, t: float, age: float) -> Vector3:
+				var a := TAU * i / 5.0 + t * 2.6 + age * 9.0
+				var rad := s * 2.6 * t * maxf(0.15, 1.0 - age * 2.6)
+				return Vector3(cos(a) * rad, sin(a) * rad, -s * sin(t * PI)))
+			VfxParticles.add(n, &"dark_smoke", element, s * 3.0, s * 1.2, 0.5, true)
+		&"arcano": # dos sellos que giran al revés
+			for i in 2:
+				var sig := VfxElements.sigil(shape, element, s * (1.5 - 0.7 * i), Vector3(0, 0, -s * 1.5 * i))
+				VfxElements.spin(n, sig, Vector3.BACK, 5.0 - 11.0 * i)
+			VfxParticles.add(n, &"glyphs", element, 0.4 + 0.08 * tier, s * 0.6, 0.6, true)
+		&"gravedad": # anillos que se contraen y piedras que caen hacia la mano
+			for i in 3:
+				var ring := VfxLib.part(shape, &"torus", VfxLib.mat("orb", {&"mode": 2}), element,
+					Vector3.ONE * s * (0.8 + 0.6 * i), Vector3(0, 0, -s * 0.7 * i), {&"boost": 1.8})
+				ring.rotation.x = PI / 2.0 - 0.25
+			for i in 5:
+				var a := TAU * i / 5.0
+				VfxElements.rock(shape, element, s * 0.18, Vector3(cos(a), sin(a), 0.0) * s * 1.9)
+			grow = Vector2(1.5, 0.4)
+		_:
+			VfxParticles.add(n, &"streaks", element, 0.5, s * 0.3, 0.5, true, Vector3.ZERO, {"dir": Vector3.FORWARD, "spread": 30.0})
 	n.tracks.append(func(age: float, _d: float) -> void:
-		sig.scale = Vector3.ONE * s * (1.2 + age * 6.0))
-	VfxParticles.add(n, &"streaks", element, 0.5 + 0.12 * tier, s * 0.3, 0.5, true, Vector3.ZERO, {"dir": Vector3.FORWARD, "spread": 30.0, "vel": Vector2(1.0, 4.0)})
+		shape.scale = Vector3.ONE * lerpf(grow.x, grow.y, clampf(age / 0.2, 0.0, 1.0)))
 	n.glow(VfxLib.pal(element)[1], 1.2 + 0.3 * tier, 2.5 + 0.4 * tier, Vector3.ZERO, 0.25)
 
-## Cuerpo del proyectil; -Z es el frente.
+## Cuerpo del proyectil; -Z es el frente. Una forma por elemento: VfxFlight.
 static func projectile(spec: SpellSpec) -> Node3D:
-	var tier := _tier(spec)
-	var element := _element(spec)
-	var r := 0.07 + 0.03 * tier
-	VfxElements.seed_rng(tier * 31 + 7)
-	var n := VfxNode.new()
-	VfxElements.core(n, element, r, tier)
-	VfxElements.travel(n, element, r, 0.45 + 0.16 * tier)
-	if tier == 0:
-		for p: Node in n.find_children("*", "GPUParticles3D", true, false):
-			(p as GPUParticles3D).amount = maxi(1, (p as GPUParticles3D).amount / 3)
-	n.glow(VfxLib.pal(element)[1], 0.7 + 0.45 * tier, 2.5 + 0.8 * tier)
-	var trail := VfxRibbon.new(element, {&"tail": 1.0, &"core": 0.16, &"flow": 0.2 if element == &"arcano" else 0.6, &"nscale": 0.7})
-	trail.top_level = true
-	n.add_child(trail)
-	var history := PackedVector3Array()
-	var max_len := 1.2 + 0.55 * tier
-	n.tracks.append(func(_age: float, _d: float) -> void:
-		if not n.is_inside_tree():
-			return
-		var head := n.global_position
-		if history.is_empty() or history[0].distance_squared_to(head) > 0.0004:
-			history.insert(0, head)
-		var total := 0.0
-		for i in range(1, history.size()):
-			total += history[i - 1].distance_to(history[i])
-			if total > max_len or i > 24:
-				history.resize(i + 1)
-				break
-		trail.global_transform = Transform3D.IDENTITY
-		trail.clear()
-		if history.size() > 1:
-			trail.add(history, r * 2.4, 0.9)
-			if tier >= 3:
-				var side := n.global_basis.x * r * 1.4
-				for sgn: float in [-1.0, 1.0]:
-					var pts := PackedVector3Array()
-					for i in history.size():
-						pts.append(history[i] + side * sgn * cos(i * 0.9) + n.global_basis.y * sin(i * 0.9) * r * 1.4 * sgn)
-					trail.add(pts, r * 0.5, 0.9))
-	return n
+	return Flight.body(spec)
 
 static func impact(spec: SpellSpec, pos: Vector3, normal: Vector3 = Vector3.UP) -> void:
 	var tier := _tier(spec)
 	var element := _element(spec)
 	var R := 0.4 + 0.2 * tier
-	var n := VfxNode.new(1.4)
+	var n := VfxNode.new(1.6)
 	n.fade_time = 0.5
-	_spawn(n, pos + normal * R * 0.18)
-	VfxElements.burst(n, element, R, tier, false)
-	if normal.y > 0.7:
-		VfxParticles.floor_collider(n, -R * 0.18, R * 2.0)
+	_spawn(n, pos)
+	# Solo lo sólido se queda clavado; en el aire o sobre un enemigo no hay dónde.
+	var q := PhysicsRayQueryParameters3D.create(pos + normal * 0.2, pos - normal * 0.3, 1)
+	var on_wall := not (n.get_world_3d().direct_space_state.intersect_ray(q)).is_empty()
+	if not Flight.impact(n, element, R, tier, normal, on_wall):
+		var b := VfxNode.new()
+		b.position = normal * R * 0.18
+		n.add_child(b)
+		VfxElements.burst(b, element, R, tier, false)
+	if normal.y > 0.7 and on_wall:
+		VfxParticles.floor_collider(n, 0.0, R * 2.0)
 		_mark(element, pos, R * 1.1, 3.0 + tier * 0.5)
 	if tier >= 4:
 		VfxLib.shake(0.05 * tier, 0.15)
 
-static func explosion(spec: SpellSpec, pos: Vector3, radius: float) -> void:
+## struck: chocó con algo. Si estalló en el aire, solo toca el piso cuando lo tiene pegado.
+static func explosion(spec: SpellSpec, pos: Vector3, radius: float, struck := true) -> void:
 	var tier := _tier(spec)
 	var element := _element(spec)
 	var n := VfxNode.new(1.9)
 	n.fade_time = 0.7
 	_spawn(n, pos)
+	var y := floor_y(pos, MagicUtil.FALL_HIT if struck else MagicUtil.FALL_AIR)
 	# Compresión: el aire se traga hacia el centro antes del destello.
 	var pre := VfxElements.flare(n, element, radius * 0.6, 2.5, 0.0)
 	pre.set_meta(&"own_fade", true)
@@ -167,8 +191,10 @@ static func explosion(spec: SpellSpec, pos: Vector3, radius: float) -> void:
 		var b := VfxNode.new(1.7)
 		b.fade_time = 0.7
 		n.add_child(b)
-		VfxElements.burst(b, element, radius, tier, true))
-	var y := floor_y(pos)
+		if is_nan(y):
+			VfxElements.burst(b, element, radius * 0.8, tier, true)
+		else:
+			VfxField.boom(b, element, radius, tier, y - pos.y))
 	if not is_nan(y):
 		VfxParticles.floor_collider(n, y - pos.y, radius * 2.0)
 		_mark(element, Vector3(pos.x, y, pos.z), radius * 0.85, 4.0 + tier)
@@ -178,21 +204,23 @@ static func explosion(spec: SpellSpec, pos: Vector3, radius: float) -> void:
 static func ray(spec: SpellSpec, from: Vector3, to: Vector3) -> void:
 	var tier := _tier(spec)
 	var element := _element(spec)
-	var n := VfxBeam.new(element, 0.045 + 0.022 * tier, tier, 0.3)
-	n.fade_time = 0.2
+	var modifier: StringName = spec.modifier if spec else &"ninguno"
+	# El hielo necesita tiempo para brotar y quebrarse; la carga, para latir.
+	var seconds := 0.45 if element == &"hielo" or modifier == &"explosion" else 0.3
+	var n := VfxBeam.new(element, 0.045 + 0.022 * tier, tier, seconds, modifier)
+	n.fade_time = 0.12
 	effects_root().add_child(n)
 	VfxLib.track(n)
 	n.set_ends(from, to)
-	var R := 0.3 + 0.13 * tier
 	var hit := VfxNode.new(1.0)
 	hit.fade_time = 0.4
 	_spawn(hit, to)
-	VfxElements.burst(hit, element, R, tier, false)
+	VfxElements.burst(hit, element, 0.24 + 0.1 * tier, tier, false)
 
 ## Rayo sostenido (canalizado, aliento). Mover con beam_update.
 static func beam(spec: SpellSpec) -> Node3D:
 	var tier := _tier(spec)
-	return VfxBeam.new(_element(spec), 0.06 + 0.022 * tier, tier)
+	return VfxBeam.new(_element(spec), 0.06 + 0.022 * tier, tier, 0.0, spec.modifier if spec else &"ninguno")
 
 static func beam_update(node: Node3D, from: Vector3, to: Vector3) -> void:
 	if is_instance_valid(node) and node is VfxBeam:
@@ -203,28 +231,16 @@ static func chain_arc(spec: SpellSpec, from: Vector3, to: Vector3) -> void:
 	var tier := _tier(spec)
 	var element: StringName = spec.element if spec else &"oscuridad"
 	var n := VfxNode.new(0.45)
-	n.fade_time = 0.25
+	n.fade_time = 0.15
 	_spawn(n, from)
 	var d := to - from
-	var lift := Vector3.UP * minf(d.length() * 0.18, 1.0)
-	var w := 0.1 + 0.02 * tier
-	if element == &"electricidad":
-		VfxElements.bolts(n, element, 1.3, func(_a: float) -> Array:
-			return [[Vector3.ZERO, d, w * 1.3], [Vector3.ZERO, d, w * 0.5]], 26.0, 2)
-	else:
-		VfxElements.strands(n, element, 2, w, func(i: int, t: float, age: float) -> Vector3:
-			var wob := sin(t * 14.0 - age * 20.0 + i * PI) * 0.1 * sin(t * PI)
-			return d * t + lift * sin(t * PI) + Vector3.UP * wob, {&"core": 0.3, &"flow": 0.25})
-	var bead := VfxElements.flare(n, element, w * 2.6, 2.6, 1.0)
-	n.tracks.append(func(age: float, _dt: float) -> void:
-		var t := clampf(age / 0.2, 0.0, 1.0)
-		bead.position = d * t + (lift * sin(t * PI) if element != &"electricidad" else Vector3.ZERO))
+	VfxBeam.Forms.chain(n, element, d, tier)
 	for p: Vector3 in [Vector3.ZERO, d]:
-		VfxElements.flare(n, element, w * 2.0, 1.8, 1.0, p)
+		VfxElements.flare(n, element, 0.14 + 0.03 * tier, 1.8, 1.0, p)
 	VfxParticles.add(n, &"sparks", element, 0.7 + 0.1 * tier, 0.05, 0.6, true, d, {"grav": -4.0, "vel": Vector2(1.0, 4.0)})
 	n.glow(VfxLib.pal(element)[1], 1.5 + 0.2 * tier, 4.0, d, 0.4)
 
-## Motas que vuelven del objetivo al lanzador (absorción).
+## Motas que vuelven del objetivo al lanzador (absorción). Cada elemento devuelve su propia materia.
 static func drain(spec: SpellSpec, from: Vector3, to: Vector3) -> void:
 	var tier := _tier(spec)
 	var element := _element(spec)
@@ -232,10 +248,21 @@ static func drain(spec: SpellSpec, from: Vector3, to: Vector3) -> void:
 	_spawn(n, from)
 	var d := to - from
 	var side := d.cross(Vector3.UP).normalized()
-	var motes: Array[MeshInstance3D] = []
+	var motes: Array[Node3D] = []
 	var count := 7 + tier
+	var r := 0.07 + 0.012 * tier
+	VfxElements.seed_rng(13)
 	for i in count:
-		motes.append(VfxElements.flare(n, element, 0.07 + 0.012 * tier, 2.6, 0.0))
+		var mote := Node3D.new()
+		n.add_child(mote)
+		match element:
+			&"fuego": VfxElements.flame(mote, element, Vector3.ZERO, -d, r * 0.8, r * 3.5)
+			&"hielo": VfxElements.shard(mote, Vector3.ZERO, d, r * 0.5, r * 2.8)
+			&"oscuridad": VfxElements.orb(mote, element, r)
+			&"arcano": VfxElements.sigil(mote, element, r * 1.4)
+			&"gravedad": VfxElements.rock(mote, element, r * 0.9, Vector3.ZERO)
+			_: VfxElements.flare(mote, element, r * 1.6, 2.6, 1.0)
+		motes.append(mote)
 	var path := func(i: int, t: float) -> Vector3:
 		var a := i * 2.4
 		return d * t + (side * cos(a) + Vector3.UP * (sin(a) * 0.6 + 0.7)) * sin(t * PI) * 0.55
@@ -264,7 +291,7 @@ static func area(spec: SpellSpec) -> Node3D:
 	var n := VfxNode.new()
 	n.fade_time = 0.35
 	VfxElements.seed_rng(41)
-	VfxElements.zone(n, _element(spec), maxf(spec.radius, 0.5), _tier(spec))
+	VfxField.zone(n, _element(spec), spec.modifier if spec else &"ninguno", maxf(spec.radius, 0.5), _tier(spec), spec.tick if spec else 1.0)
 	return n
 
 static func pulse(spec: SpellSpec, pos: Vector3, radius: float) -> void:
@@ -298,8 +325,14 @@ static func pulse(spec: SpellSpec, pos: Vector3, radius: float) -> void:
 				VfxElements.rock(teeth, element, h * 0.22, p + Vector3(0, h * 0.3, 0))
 			&"oscuridad":
 				VfxElements.flame(teeth, element, p, Vector3.UP - p * 0.4, h * 0.25, h * 1.7)
+			&"electricidad":
+				var zap := VfxRibbon.new(element, {&"core": 0.25, &"flow": 0.1})
+				teeth.add_child(zap)
+				zap.add(PackedVector3Array([Vector3.ZERO, Vector3(0.12, h * 0.5, -0.08), Vector3(-0.1, h, 0.07), Vector3(0.06, h * 1.6, 0)]), 0.08, 0.7)
+				zap.position = p
 			_:
-				VfxElements.flare(teeth, element, h * 0.5, 2.2, 1.0, p + Vector3(0, 0.2, 0))
+				var prism := VfxLib.part(teeth, &"shard", VfxLib.mat("orb", {&"mode": 3}), element, Vector3(h * 0.16, h * 1.3, h * 0.16), p)
+				prism.rotation.y = a
 	n.tracks.append(func(age: float, _d: float) -> void:
 		var t := 1.0 - pow(1.0 - clampf(age / 0.35, 0.0, 1.0), 3.0)
 		var r := radius * (0.12 + 0.88 * t)
@@ -346,8 +379,11 @@ static func _telegraph(mode: int, pos: Vector3, size: Vector3, seconds: float, c
 ## Lente gravitatoria / singularidad.
 static func pull_lens(spec: SpellSpec, radius: float) -> Node3D:
 	var n := VfxNode.new()
+	n.fade_time = 0.35
 	VfxElements.seed_rng(23)
-	VfxElements.zone(n, &"gravedad", radius, _tier(spec))
+	VfxField._ring(n, &"gravedad", radius, 0.09, 0.06)
+	VfxField.black_hole(n, n, radius, _tier(spec))
+	n.glow(VfxLib.pal(&"gravedad")[1], 1.6 + 0.4 * _tier(spec), radius * 2.0 + 1.0, Vector3(0, 1.2, 0))
 	return n
 
 # ---------------- Escudos ----------------
@@ -355,7 +391,7 @@ static func pull_lens(spec: SpellSpec, radius: float) -> Node3D:
 ## Escudo centrado en el pecho (el padre es el actor, spec.radius el radio).
 static func shield(spec: SpellSpec) -> Node3D:
 	VfxElements.seed_rng(3)
-	return VfxShield.new(_element(spec), spec.radius, _tier(spec))
+	return VfxShield.new(_element(spec), spec.radius, _tier(spec), spec.modifier)
 
 static func shield_hit(spec: SpellSpec, pos: Vector3) -> void:
 	var tree := Engine.get_main_loop() as SceneTree
@@ -389,7 +425,7 @@ static func shield_strength(node: Node3D, ratio: float) -> void:
 		(node as VfxShield).strength(ratio)
 
 static func shield_break(spec: SpellSpec, pos: Vector3) -> void:
-	VfxWorld.shield_break(_spawn(VfxNode.new(1.3), pos), _element(spec), maxf(spec.radius * 0.75, 1.0))
+	VfxField.shield_break(_spawn(VfxNode.new(1.3), pos), _element(spec), maxf(spec.radius * 0.75, 1.0))
 
 # ---------------- Estados ----------------
 
@@ -444,11 +480,70 @@ static func overcharge_glow(spec: SpellSpec, parent: Node3D) -> Node3D:
 		return null
 	var n := VfxNode.new()
 	var tier := _tier(spec)
+	var element := _element(spec)
+	var r := 0.035 + 0.005 * tier
 	VfxElements.seed_rng(2)
-	VfxElements.core(n, _element(spec), 0.035 + 0.006 * tier, tier)
-	VfxParticles.add(n, &"inward", _element(spec), 0.5, 0.35, 0.7)
-	n.glow(VfxLib.pal(_element(spec))[1], 0.6 + 0.1 * tier, 2.5)
+	match element:
+		&"fuego": # llama que sube de la palma
+			for i in 5:
+				var x := (i - 2) * r * 0.6
+				VfxElements.flame(n, element, Vector3(x, 0, 0), Vector3(x * 4.0, 1, 0), r * 0.6, r * (3.6 - absf(i - 2) * 0.8), 2.2)
+			VfxParticles.add(n, &"embers", element, 0.3, r, 0.4)
+		&"hielo": # racimo de cristales que crece
+			for i in 9:
+				var a := TAU * i / 9.0
+				var dir := Vector3(cos(a), sin(a), VfxElements.rf(-0.5, 0.5))
+				VfxElements.shard(n, dir * r * 0.3, dir, r * 0.3, r * VfxElements.rf(1.3, 2.6))
+			VfxParticles.add(n, &"glints", element, 0.4, r * 2.0, 0.6)
+		&"electricidad": # arcos que saltan entre los dedos
+			var rng := RandomNumberGenerator.new()
+			VfxElements.bolts(n, element, 2.0, func(age: float) -> Array:
+				rng.seed = int(age * 18.0) + 9
+				var out: Array = []
+				for i in 4:
+					var a := rng.randf() * TAU
+					var b := a + rng.randf_range(1.6, 3.6)
+					out.append([Vector3(cos(a), sin(a), 0.0) * r * 1.8, Vector3(cos(b), sin(b), 0.0) * r * 2.4, r * 0.22])
+				return out, 18.0, 1)
+			VfxParticles.add(n, &"sparks", element, 0.3, r, 0.3, false, Vector3.ZERO, {"explosive": 0.0, "vel": Vector2(0.4, 1.2), "life": 0.3})
+		&"oscuridad": # humo negro con dedos que se retuercen
+			VfxElements.strands(n, element, 4, r * 0.6, func(i: int, t: float, age: float) -> Vector3:
+				var a := TAU * i / 4.0 + t * 2.2 - age * 4.0
+				var rad := r * (0.4 + 2.0 * sin(t * PI * 0.8))
+				return Vector3(cos(a) * rad, r * (t * 3.2 - 0.6), sin(a) * rad))
+			VfxParticles.add(n, &"dark_smoke", element, r * 5.0, r * 2.0, 0.6)
+		&"arcano": # sellos girando
+			for i in 2:
+				var sig := VfxElements.sigil(n, element, r * (2.4 - i), Vector3(0, r * 1.6 * i, 0))
+				VfxElements.spin(n, sig, Vector3.BACK, 2.5 - 6.0 * i)
+			VfxParticles.add(n, &"glyphs", element, 0.3, r, 0.5)
+		&"gravedad": # piedras en órbita alrededor de un punto negro
+			VfxElements.orb(n, element, r * 0.7, 1.6)
+			var belt := Node3D.new()
+			n.add_child(belt)
+			for i in 6:
+				var a := TAU * i / 6.0
+				VfxElements.rock(belt, element, r * VfxElements.rf(0.25, 0.5), Vector3(cos(a), 0.0, sin(a)) * r * 2.4, 1.4)
+			belt.rotation = Vector3(0.45, 0, 0.25)
+			VfxElements.spin(n, belt, belt.basis.y, 4.0)
+			VfxParticles.add(n, &"inward", element, 0.4, r * 4.0, 0.5)
+		_:
+			VfxElements.core(n, element, r, tier)
+	n.glow(VfxLib.pal(element)[1], 0.6 + 0.1 * tier, 2.5)
 	parent.add_child(n)
+	var mouth := parent.get_node_or_null(^"boca_conjuro") as Node3D
+	if mouth:
+		# Va pegado a la palma (la mano se mueve mientras carga); 12: después del viewmodel.
+		n.process_priority = 12
+		n.tracks.append(func(_age: float, _d: float) -> void:
+			if not is_instance_valid(mouth) or not mouth.is_inside_tree():
+				return
+			var k := n.scale
+			var cam := n.get_viewport().get_camera_3d()
+			if cam:
+				n.global_basis = cam.global_basis.orthonormalized()
+			n.scale = k
+			n.global_position = mouth.global_position + Vector3.UP * r)
 	return n
 
 static func overcharge_update(node: Node3D, ratio: float) -> void:
@@ -536,5 +631,5 @@ static func warmup(parent: Node3D) -> void:
 		VfxElements.burst(holder, element, 0.5, 3, true)
 		VfxLib.part(holder, &"sphere", VfxLib.mat("shield", {&"rune_tex": VfxLib.sigil(element)}), element)
 		i += 1
-	for kind: StringName in [&"spectral", &"ribbon", &"swirl"]:
+	for kind: StringName in [&"spectral", &"ribbon", &"swirl", &"distort", &"wing", &"crystal", &"orb"]:
 		VfxLib.part(n, &"quad", VfxLib.mat(kind), &"arcano")

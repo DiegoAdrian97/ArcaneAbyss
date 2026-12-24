@@ -74,7 +74,7 @@ func step(delta: float) -> void:
 	if left <= 0.0001:
 		_end()
 
-## [objetivos en orden, punto final]
+## [objetivos en orden, punto final, chocó con algo]
 func _trace() -> Array:
 	var end := origin + dir * spec.range
 	var wall := MagicUtil.world_ray(self, origin, end)
@@ -92,7 +92,7 @@ func _trace() -> Array:
 		targets.append(f[1])
 	if not targets.is_empty() and targets.size() >= PIERCE.get(spec.element, 1):
 		end = targets[-1].aim_point()
-	return [targets, end]
+	return [targets, end, not wall.is_empty() or not targets.is_empty()]
 
 func _draw(end: Vector3) -> void:
 	if _beam:
@@ -112,7 +112,7 @@ func _shoot() -> void:
 		if spec.element == &"gravedad":
 			MagicUtil.push(c, dir * 1.5)
 	if spec.modifier == &"explosion":
-		SpellEffects.explosion(caster, faction, spec, end, spec.radius, 0.8, hit_ids)
+		SpellEffects.explosion(caster, faction, spec, end, spec.radius, 0.8, hit_ids, {"struck": trace[2]})
 	var jumps := spec.jumps + extra_jumps
 	if jumps > 0 and not targets.is_empty():
 		SpellEffects.chain(caster, faction, spec, targets[0], 1.0, jumps,

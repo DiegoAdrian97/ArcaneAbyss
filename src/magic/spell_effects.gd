@@ -62,7 +62,7 @@ static func explosion(caster: Combatant, faction: Combatant.Faction, spec: Spell
 		mult: float = 1.0, exclude: Array = [], opts: Dictionary = {}) -> int:
 	if is_instance_valid(caster) and caster.stats.has_flag(&"leg_explosion_mayor"):
 		radius *= 1.0 + LegendaryHooks.param(caster, &"leg_explosion_mayor", "radio_pct") / 100.0
-	SpellVfx.explosion(spec, at, radius)
+	SpellVfx.explosion(spec, at, radius, opts.get("struck", true))
 	MagicUtil.sfx("impacto_%s" % spec.element, at)
 	var n := 0
 	for c: Combatant in MagicUtil.hostiles(faction, at, radius):

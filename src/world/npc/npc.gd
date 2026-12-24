@@ -5,6 +5,9 @@ extends CharacterBody3D
 const MODEL := "res://assets/models/chars/%s.tscn"
 const WALK := 1.6
 const LOOK_RANGE := 5.0
+const ARRIVE := 0.7
+const ELBOW := 1.1 ## Distancia a la que un vecino se corre de otro.
+const STUCK_AFTER := 1.2 ## Segundos sin avanzar para buscar otra vuelta.
 const BARK_RANGE := 4.0
 const BARK_COOLDOWN := 45.0
 const FEAR_RANGE := 18.0
@@ -33,6 +36,12 @@ var _nav: NavigationAgent3D
 var _home := Transform3D.IDENTITY
 var _bark_cd := 0.0
 var _talk_left := 0.0
+var _post := Vector3.ZERO ## Centro del paseo cuando la rutina es caminar.
+var _pause := 0.0
+var _still := 0.0 ## Segundos caminando sin avanzar.
+var _tries := 0
+var _detour := Vector3.ZERO
+var _detour_left := 0.0
 
 class TalkArea:
 	extends Interactable
@@ -40,6 +49,10 @@ class TalkArea:
 		return (get_parent() as Npc).talk(player)
 
 func _ready() -> void:
+	# Entre vecinos no se chocan: se esquivan al caminar (_elbow) y cada uno tiene su lugar (_place_at).
+	for other: Node in get_tree().get_nodes_in_group(&"npcs"):
+		add_collision_exception_with(other)
+		(other as Npc).add_collision_exception_with(self)
 	add_to_group(&"npcs")
 	def = Database.get_def(&"npc", npc_id) as NpcDefinition
 	if def == null:
@@ -127,15 +140,45 @@ func apply_routine(hour: float, teleport: bool = false) -> void:
 	# shortcut: la navmesh no entra a lo de Ysra (puerta angosta); entra y sale sin caminar.
 	if _indoors(goal) or _indoors(new_goal):
 		teleport = teleport or new_goal.distance_to(global_position) > 0.7
-	goal = new_goal
+	goal = _place_at(new_goal)
+	_post = goal
+	_still = 0.0
+	_tries = 0
+	_detour_left = 0.0
 	if teleport:
 		global_position = goal
 		walking = false
 	else:
-		walking = global_position.distance_to(goal) > 0.7
+		walking = global_position.distance_to(goal) > ARRIVE
 		if walking:
 			_nav.target_position = goal
 	update_marker()
+
+## Varios vecinos comparten punto (la taberna, los puestos): el que llega después se para al lado.
+func _place_at(at: Vector3) -> Vector3:
+	var taken: Array[Vector3] = []
+	for n: Node in get_tree().get_nodes_in_group(&"npcs"):
+		if n != self and (n as Npc).goal.distance_to(at) < 3.0:
+			taken.append((n as Npc).goal)
+	for i in 9:
+		var p := at if i == 0 else at + Vector3.FORWARD.rotated(Vector3.UP, TAU * i / 8.0 + 0.4) * 1.4
+		if taken.all(func(t: Vector3) -> bool: return t.distance_to(p) >= 1.2) and (i == 0 or _free(at, p)):
+			return p
+	return at
+
+## Se puede ir de `from` a `to` en línea recta y entra parado ahí.
+func _free(from: Vector3, to: Vector3) -> bool:
+	var space := get_world_3d().direct_space_state
+	var ray := PhysicsRayQueryParameters3D.create(from + Vector3.UP * 0.6, to + Vector3.UP * 0.6, 1, [get_rid()])
+	if not space.intersect_ray(ray).is_empty():
+		return false
+	var q := PhysicsShapeQueryParameters3D.new()
+	var ball := SphereShape3D.new()
+	ball.radius = 0.35
+	q.shape = ball
+	q.transform.origin = to + Vector3.UP * 0.8
+	q.exclude = [get_rid()]
+	return space.intersect_shape(q, 1).is_empty()
 
 ## Durante el despertar Ysra no sigue su rutina: cuida tu cama y después sale al patio.
 func _story_point(point: StringName) -> StringName:
@@ -249,18 +292,92 @@ func _physics_process(delta: float) -> void:
 		if Vector2(to.x, to.z).length() < 0.05:
 			to = goal - global_position
 		to.y = 0.0
-		if Vector2(goal.x - global_position.x, goal.z - global_position.z).length() < 0.7:
+		if _flat(goal - global_position) < ARRIVE:
 			walking = false
 		else:
-			velocity += to.normalized() * WALK
+			if _detour_left > 0.0:
+				_detour_left -= delta
+				to = _detour
+			to = (to.normalized() + _elbow(to)).normalized()
+			velocity += to * WALK
 			_face(global_position + to, delta * 8.0)
-			play(&"walk")
 	else:
 		if _talk_left <= 0.0:
-			play(routine_anim)
+			_idle_at_post(delta)
 		if dist < LOOK_RANGE:
 			_face(p.global_position, delta * 4.0)
+	var before := global_position
 	move_and_slide()
+	if walking and _talk_left <= 0.0 and feeling != &"miedo":
+		_watch_progress(_flat(global_position - before) / delta, delta)
 	if dist < BARK_RANGE and _bark_cd <= 0.0 and feeling != &"miedo" and _talk_left <= 0.0:
 		_bark_cd = BARK_COOLDOWN
 		EventBus.subtitle.emit(def.display_name, greeting(), 3.5)
+
+static func _flat(v: Vector3) -> float:
+	return Vector2(v.x, v.z).length()
+
+## Corrimiento para no llevarse puesto a otro vecino: lejos de él y siempre un poco a la derecha, así de frente no se traban.
+func _elbow(heading: Vector3) -> Vector3:
+	var push := Vector3.ZERO
+	for n: Node in get_tree().get_nodes_in_group(&"npcs"):
+		var away := global_position - (n as Node3D).global_position
+		away.y = 0.0
+		var d := away.length()
+		if n == self or d > ELBOW or d < 0.01:
+			continue
+		push += (away / d + heading.normalized().cross(Vector3.UP)) * (1.0 - d / ELBOW)
+	return push
+
+## Camina solo si se mueve. Trabado: prueba por un costado; si no hay caso, se queda ahí o aparece en su lugar si nadie mira.
+func _watch_progress(speed: float, delta: float) -> void:
+	if speed > WALK * 0.35:
+		_still = maxf(0.0, _still - delta)
+		play(&"walk")
+		return
+	_still += delta
+	if _still > 0.25:
+		play(&"idle")
+	if _still < STUCK_AFTER:
+		return
+	_still = 0.0
+	_tries += 1
+	if _tries > 3:
+		_tries = 0
+		if _flat(goal - global_position) < 3.0:
+			walking = false
+			goal = global_position
+		elif not _watched(global_position) and not _watched(goal):
+			global_position = goal
+			walking = false
+		else:
+			_talk_left = 6.0 # descansa y vuelve a probar
+			play(&"idle")
+		return
+	var side := (goal - global_position).cross(Vector3.UP).normalized()
+	_detour = side * (1.0 if _tries % 2 == 1 else -1.0) - (goal - global_position).normalized() * 0.3
+	_detour.y = 0.0
+	_detour_left = 0.9
+	_nav.target_position = goal
+
+## El jugador podría verlo aparecer o desaparecer ahí.
+func _watched(at: Vector3) -> bool:
+	var cam := get_viewport().get_camera_3d()
+	return cam != null and (cam.global_position.distance_to(at) < 6.0 \
+			or (cam.global_position.distance_to(at) < 45.0 and cam.is_position_in_frustum(at + Vector3.UP)))
+
+## Rutina "walk": da vueltas por la zona con pausas, en vez de marcar el paso parado.
+func _idle_at_post(delta: float) -> void:
+	if routine_anim != &"walk":
+		play(routine_anim)
+		return
+	play(&"idle")
+	_pause -= delta
+	if _pause > 0.0:
+		return
+	_pause = randf_range(2.5, 6.0)
+	var p := _post + Vector3.FORWARD.rotated(Vector3.UP, randf() * TAU) * randf_range(1.5, 5.0)
+	if _flat(p - global_position) > 1.5 and _free(global_position, p):
+		goal = p
+		walking = true
+		_nav.target_position = p

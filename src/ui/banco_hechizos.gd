@@ -105,7 +105,7 @@ func _rune_button(k: int, r: RuneDefinition) -> Button:
 	icon.position = Vector2(23, 8)
 	icon.size = Vector2(62, 62)
 	b.add_child(icon)
-	var n := UiKit.label(r.display_name if known else "¿?", UiKit.SMALL - 4, UiKit.BONE if known else UiKit.ASH)
+	var n := UiKit.label(r.display_name if known else "¿?", UiKit.SMALL - (4 if r.display_name.length() < 12 else 7), UiKit.BONE if known else UiKit.ASH)
 	n.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE, PRESET_MODE_MINSIZE, 6)
 	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	n.clip_text = true

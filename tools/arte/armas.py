@@ -207,7 +207,7 @@ class Arma(arma.Malla):
             lado = [(-wd, 0), (-wd * .66, g * .62), (-w * .32 * cierre, g), (-w * .2 * cierre, fondo),
                     (w * .2 * cierre, fondo), (w * .32 * cierre, g), (wf * .66, g * .62), (wf, 0)]
             aro = [V(x, y + dy, z) for y, x in lado] + [V(-x, y + dy, z) for y, x in lado[-2:0:-1]]
-            aros.append(aro[::-1])
+            aros.append(aro)
         self.anillos(aros, kind, liso=False)
 
 

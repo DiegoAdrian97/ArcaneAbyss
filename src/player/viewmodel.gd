@@ -5,6 +5,7 @@ extends Node3D
 const ARMS_GLB := "res://assets/models/fp/brazos.glb"
 const WEAPONS_GLB := "res://assets/models/armas/%s.glb"
 const BLEND := 0.07
+const HOLD_AT := 0.5 ## Punto de un gesto de lanzar donde la mano está extendida.
 ## Ajuste de ejes mano (tabla) -> hueso `mano` del GLB (Y a lo largo de los dedos).
 const BONE_BASIS := Basis(Vector3(0, 1, 0), Vector3(0, 0, -1), Vector3(-1, 0, 0))
 
@@ -16,8 +17,10 @@ class Arm:
 	var joints: Array
 	var weapon: Node3D
 	var clip: StringName = &""
+	var keys: Array
 	var t := 0.0
 	var duration := 1.0
+	var hold := 0.0 ## Con valor, el clip se queda en ese instante hasta que lo suelten.
 	var blend := 1.0
 	var from_pos := Vector3.ZERO
 	var from_rot := Quaternion.IDENTITY
@@ -29,6 +32,7 @@ var arms: Array[Arm] = []
 var _kind: StringName = &""
 var _shield := false
 var _wand_alt := false
+var _variante: Dictionary[StringName, bool] = {}
 var _rig := Node3D.new()
 var _prop: Node3D
 var _nocked: Node3D
@@ -85,11 +89,13 @@ func play(clip: StringName, duration: float) -> void:
 		clip = &"wand_flick_b" if _wand_alt else &"wand_flick_a"
 	elif _shield and clip in [&"guard", &"parry"]:
 		clip = StringName(clip + "_shield")
+	if clip.begins_with("cast_"):
+		_variante[clip] = not _variante.get(clip, true)
 	var data: Dictionary = ViewmodelPoses.CLIPS.get(clip, {})
 	for arm in arms:
 		if data.has(arm.key):
 			_start(arm, clip, duration)
-		elif arm.clip != &"":
+		elif arm.clip != &"" and arm.hold <= 0.0: # la espada no baja la mano que sostiene un rayo
 			_start(arm, &"", 1.0)
 	_show_prop(clip == &"drink")
 	if _nocked:
@@ -102,6 +108,22 @@ func stop() -> void:
 	_show_prop(false)
 	if _nocked:
 		_nocked.visible = false
+
+## Rayo mantenido: el brazo que lanza se queda extendido en ese gesto, y vuelve a él si algo lo interrumpió. &"" lo baja.
+func hold_cast(clip: StringName) -> void:
+	var data: Dictionary = ViewmodelPoses.CLIPS.get(clip, {})
+	for arm in arms:
+		if clip == &"":
+			arm.hold = 0.0
+		elif data.has(arm.key):
+			if arm.clip == &"":
+				_start(arm, clip, 0.4)
+			if arm.clip == clip:
+				arm.hold = HOLD_AT
+
+## Dónde se ve la palma que lanza, en el mundo.
+func palm() -> Vector3:
+	return _to_world_fov(arms[1].hand.global_transform * Vector3(0.0, 0.0, -0.06))
 
 ## Fija un clip en un instante (capturas y pruebas).
 func pose(clip: StringName, t: float) -> void:
@@ -171,7 +193,12 @@ func _start(arm: Arm, clip: StringName, duration: float) -> void:
 	arm.from_rot = arm.rot
 	arm.blend = 0.0
 	arm.clip = clip
+	if clip != &"":
+		arm.keys = ViewmodelPoses.CLIPS[clip][arm.key]
+		if _variante.get(clip, false):
+			arm.keys = ViewmodelPoses.variante(arm.keys)
 	arm.t = 0.0
+	arm.hold = 0.0
 	arm.duration = maxf(0.05, duration)
 
 func _base(arm: Arm) -> Array:
@@ -187,10 +214,18 @@ func _animate(arm: Arm, delta: float) -> void:
 	if arm.clip != &"":
 		var data: Dictionary = ViewmodelPoses.CLIPS[arm.clip]
 		arm.t = minf(1.0, arm.t + delta / arm.duration) if arm.duration != INF else arm.t
-		var s := ViewmodelPoses.sample(data[arm.key], arm.t, base, data.get("add", false))
+		if arm.hold > 0.0:
+			arm.t = minf(arm.t, arm.hold)
+		var s := ViewmodelPoses.sample(arm.keys, arm.t, base, data.get("add", false))
 		pos = s[0]
 		rot = s[1]
 		arm.fingers = s[2]
+		if arm.clip.begins_with("spell_charge_"):
+			var shake: Vector2 = ViewmodelPoses.TEMBLOR[StringName(arm.clip.trim_prefix("spell_charge_"))]
+			pos += Vector3(sin(_time * shake.y), sin(_time * shake.y * 1.37 + 1.7), 0.0) * shake.x * arm.t
+		elif arm.hold > 0.0:
+			var push: Vector2 = ViewmodelPoses.TEMBLOR[StringName(arm.clip.get_slice("_", 1))]
+			pos += Vector3(sin(_time * push.y), sin(_time * push.y * 1.37 + 1.7), sin(_time * push.y * 0.7) * 1.5) * push.x * 0.6
 		if arm.t >= 1.0 and not data.get("hold", false) and arm.duration != INF:
 			_start(arm, &"", 1.0)
 	arm.blend = minf(1.0, arm.blend + delta / BLEND)
@@ -280,10 +315,28 @@ func _read_finger_poses(scene: Node) -> void:
 			for t in anim.get_track_count():
 				if anim.track_get_type(t) != Animation.TYPE_ROTATION_3D or anim.track_get_key_count(t) == 0:
 					continue
-				var bone := _skeleton.find_bone(anim.track_get_path(t).get_concatenated_subnames())
+				var bone_name := anim.track_get_path(t).get_concatenated_subnames()
+				# El antebrazo y la mano los ubica _drive_bones: si la pose de dedos los toca, el brazo se corre del arma.
+				var bone := -1 if bone_name.begins_with("antebrazo") or bone_name.begins_with("mano") else _skeleton.find_bone(bone_name)
 				if bone >= 0:
 					pose_data[bone] = anim.track_get_key_value(t, 0)
 			_finger_poses[anim_name] = pose_data
+	_mix_finger_poses()
+
+func _mix_finger_poses() -> void:
+	const DEDOS := ["indice", "medio", "anular", "menique", "pulgar"]
+	for pose_name: StringName in ViewmodelPoses.MEZCLAS:
+		var rows: Array = ViewmodelPoses.MEZCLAS[pose_name]
+		var pose_data := {}
+		for f in 5:
+			var from: Dictionary = _finger_poses.get(StringName(rows[f][0]), {})
+			var to: Dictionary = _finger_poses.get(StringName(rows[f][1]), {})
+			for s in 3:
+				for side: String in ["l", "r"]:
+					var bone := _skeleton.find_bone("%s_%d.%s" % [DEDOS[f], s + 1, side])
+					if from.has(bone) and to.has(bone):
+						pose_data[bone] = (from[bone] as Quaternion).slerp(to[bone], rows[f][2 + s])
+		_finger_poses[pose_name] = pose_data
 
 func _pose_bones(arm: Arm, blend: float) -> void:
 	var pose_data: Dictionary = _finger_poses.get(arm.fingers, {})

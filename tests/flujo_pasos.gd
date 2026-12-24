@@ -37,6 +37,16 @@ func _ready() -> void:
 			"cripta":
 				await SceneRouter.goto_dungeon({&"id": &"cripta_fractura", &"active": true, &"seed": 7, &"stratum": 0, &"depth": 1, &"modifiers": []})
 				await _frames(4)
+			"trampa": # frente | encima: junto a la primera placa de pinchos de la cripta
+				var trap := World.current.level_root.find_children("*", "TrapZone", true, false)[0] as TrapZone
+				var who: Player = World.current.player
+				who.global_position = trap.global_transform * (Vector3(1.0, 0.05, 1.0) if v == "encima" else Vector3(1.6, 0.05, 3.4))
+				who.velocity = Vector3.ZERO
+				who.look_yaw = trap.global_rotation.y + (0.6 if v == "encima" else 0.4)
+				who.rotation.y = who.look_yaw
+				who.look_pitch = deg_to_rad(-38.0 if v == "encima" else -20.0)
+				who.reset_physics_interpolation()
+				await _frames(4)
 			"ui":
 				UiManager.open(StringName(v))
 				await _frames(3)
@@ -45,6 +55,12 @@ func _ready() -> void:
 				await _frames(1)
 			"dar":
 				InventoryService.add(LootService.make_item(StringName(v.get_slice(",", 0)), maxi(1, v.get_slice(",", 1).to_int() if "," in v else 1)))
+			"equipar":
+				var it := LootService.make_item(StringName(v), 1)
+				InventoryService.add(it)
+				GameSession.character.level = 30
+				InventoryService.equip(it.uid)
+				await _frames(3)
 			"recurso":
 				GameSession.add_resource(StringName(v.get_slice(",", 0)), v.get_slice(",", 1).to_int())
 			"enfocar":
@@ -86,6 +102,18 @@ func _ready() -> void:
 			"golpe":
 				World.current.player.combatant.receive(HitInfo.make(null, v.to_float(), &"fisico"))
 				await _frames(1)
+			"runas":
+				for r: RuneDefinition in Database.all(&"rune"):
+					GameSession.unlock_rune(r.id)
+				await _frames(2)
+			"mantener", "soltar": # tecla de hechizo sostenida entre fotos
+				if kv[0] == "mantener":
+					World.current.player.caster.cooldowns.clear()
+					World.current.player.combatant.refill()
+					Input.action_press(v)
+				else:
+					Input.action_release(v)
+				await _frames(6)
 			"accion":
 				Input.action_press(v)
 				await _frames(2)

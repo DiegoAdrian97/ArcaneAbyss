@@ -77,11 +77,12 @@ func refill() -> void:
 func _physics_process(delta: float) -> void:
 	CombatResolver.tick(self, delta)
 
+## Entera, como la que se muestra: con decimales la barra decía 241 / 240.
 func max_health() -> float:
-	return maxf(1.0, stats.get_stat(&"vida_max"))
+	return maxf(1.0, roundf(stats.get_stat(&"vida_max")))
 
 func max_mana() -> float:
-	return stats.get_stat(&"mana_max")
+	return roundf(stats.get_stat(&"mana_max"))
 
 func max_stamina() -> float:
 	return stats.get_stat(&"resistencia_max")

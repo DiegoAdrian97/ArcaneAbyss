@@ -67,7 +67,9 @@ static func spawn(source: Combatant, s: SpellSpec, origin: Vector3, dir: Vector3
 	p.add_to_group(&"spell_projectiles")
 	SpellVfx.effects_root().add_child(p)
 	p.global_position = origin
-	p.add_child(SpellVfx.projectile(s))
+	var vis := SpellVfx.projectile(s)
+	vis.set_meta(&"lanzador", weakref(source)) # el hilo de absorción vuelve a quien lanzó
+	p.add_child(vis)
 	p._face()
 	return p
 
@@ -82,7 +84,7 @@ func step(delta: float) -> void:
 	life -= delta
 	if life <= 0.0:
 		SpellVfx.impact(spec, global_position, -velocity.normalized()) # se apaga a la vista: hasta acá llega
-		_expire()
+		_expire(false)
 		return
 	_steer(delta)
 	_drag(delta)
@@ -234,16 +236,18 @@ func _on_wall(wall: Dictionary) -> void:
 		return
 	_expire()
 
-func _burst(exclude: Array) -> void:
-	SpellEffects.explosion(caster, faction, spec, global_position, spec.radius, 0.8, exclude)
+func _burst(exclude: Array, struck := true) -> void:
+	SpellEffects.explosion(caster, faction, spec, global_position, spec.radius, 0.8, exclude, {"struck": struck})
 
-## Fin del vuelo sin objetivo: la explosión y el charco igual suceden.
-func _expire() -> void:
+## Fin del vuelo. struck: chocó con algo. En el aire estalla igual, pero no enciende el piso de abajo.
+func _expire(struck := true) -> void:
 	if not plain and is_instance_valid(caster):
 		if spec.modifier == &"explosion":
-			_burst(hit_uids)
+			_burst(hit_uids, struck)
 		elif spec.modifier == &"persistencia":
-			SpellArea.puddle(caster, spec, MagicUtil.ground(self, global_position, caster.world_position().y))
+			var below := MagicUtil.floor_under(self, global_position, MagicUtil.FALL_HIT if struck else MagicUtil.FALL_AIR)
+			if not below.is_empty():
+				SpellArea.puddle(caster, spec, below.position)
 	_finish()
 
 func _split(source: Combatant) -> void:
