@@ -68,9 +68,9 @@ func _run() -> void:
 	check(short.size() <= 2, "los grupos salen completos", ", ".join(short))
 	check(most < 60, "nunca hay demasiados cargados a la vez (máximo %d)" % most)
 	# El borde del mapa no se puede cruzar.
-	for dir: Vector2 in [Vector2(172, 1), Vector2(0, 1), Vector2(-45, -9), Vector2(90, 9)]:
-		var side := Vector3(dir.x, 0, 252) if dir.y == 1 else Vector3(-252 if dir.y == -9 else 252, 0, dir.x)
-		var inside := side.move_toward(Vector3.ZERO, 40.0)
+	for side: Vector3 in [Vector3(172, 0, 252), Vector3(-252, 0, -45), Vector3(252, 0, 90), Vector3(0, 0, 764)]:
+		var mid := Continent.origin_of(&"ciudad" if side.z > 256.0 else &"valle")
+		var inside := side.move_toward(mid, 40.0)
 		inside.y = World.ground_y(inside)
 		await teleport(inside)
 		cmd.yaw = atan2(-(side - inside).x, -(side - inside).z)
@@ -84,7 +84,7 @@ func _run() -> void:
 		cmd.move = Vector2.ZERO
 		cmd.buttons = 0
 		var p := player.global_position
-		check(maxf(absf(p.x), absf(p.z)) < 254.0 and p.y > World.ground_y(p) - 1.0, "borde cerrado en %s" % side.round(), str(p.round()))
+		check(maxf(absf(p.x - mid.x), absf(p.z - mid.z)) < 254.0 and p.y > World.ground_y(p) - 1.0, "borde cerrado en %s" % side.round(), str(p.round()))
 	print("VIAJES %s: %d bien, %d fallas" % ["OK" if fails.is_empty() else "MAL", passes, fails.size()])
 	get_tree().quit(1 if fails else 0)
 

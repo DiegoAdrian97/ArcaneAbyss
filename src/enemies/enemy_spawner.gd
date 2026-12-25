@@ -6,6 +6,8 @@ signal cleared
 
 ## El grupo existe solo cerca del jugador: el valle puede tener muchos sin que cada uno cueste siempre.
 const NEAR := 90.0
+const CLOSE := 50.0
+const CROWD := 55 ## con tantos a la vez, los grupos de lejos esperan
 const FAR := 120.0
 
 ## Región canónica -> sufijo de variante.
@@ -89,7 +91,7 @@ func _physics_process(delta: float) -> void:
 		return
 	alive = alive.filter(func(e: Variant) -> bool: return is_instance_valid(e) and not (e as Enemy).is_dead())
 	var far := global_position.distance_to(p.global_position)
-	if far < NEAR and wanted():
+	if far < NEAR and wanted() and (far < CLOSE or get_tree().get_node_count_in_group(&"enemies") < CROWD):
 		# De a uno por vuelta: armar varios juntos se nota como un tirón.
 		for i in count:
 			if _spawn_one(i):
