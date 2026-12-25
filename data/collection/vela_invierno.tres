@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_conj")
-pieces = Array[StringName]([&"cj_vela_invierno_cabeza", &"cj_vela_invierno_torso", &"cj_vela_invierno_manos", &"cj_vela_invierno_piernas", &"cj_vela_invierno_botas", &"cj_vela_invierno_amuleto"])
+pieces = Array[StringName]([&"cj_vela_invierno_cabeza", &"cj_vela_invierno_torso", &"cj_vela_invierno_manos", &"cj_vela_invierno_piernas", &"cj_vela_invierno_botas", &"cj_vela_invierno_amuleto", &"cj_vela_invierno_arma_principal"])
 bonuses = {
 2: {"dano_hielo_pct": 20.0},
 6: {"dano_congelados_pct": 60.0}
@@ -21,6 +21,7 @@ texts = {
 }
 gear = true
 min_level = 11
+kind = &"hielo"
 id = &"vela_invierno"
 display_name = "Vela de Invierno"
 description = "La hicieron para velar a alguien. Todavía no saben a quién."

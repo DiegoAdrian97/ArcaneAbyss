@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_conj")
-pieces = Array[StringName]([&"cj_botica_negra_cabeza", &"cj_botica_negra_torso", &"cj_botica_negra_manos", &"cj_botica_negra_piernas", &"cj_botica_negra_botas", &"cj_botica_negra_amuleto"])
+pieces = Array[StringName]([&"cj_botica_negra_cabeza", &"cj_botica_negra_torso", &"cj_botica_negra_manos", &"cj_botica_negra_piernas", &"cj_botica_negra_botas", &"cj_botica_negra_amuleto", &"cj_botica_negra_arma_principal"])
 bonuses = {
 2: {"dano_veneno_pct": 25.0}
 }
@@ -20,6 +20,7 @@ texts = {
 }
 gear = true
 min_level = 5
+kind = &"veneno"
 id = &"botica_negra"
 display_name = "La Botica Negra"
 description = "Curaba a todo el pueblo. Hasta que le pidieron que dejara de hacerlo."

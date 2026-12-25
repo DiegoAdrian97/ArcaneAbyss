@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"piernas"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 0.75,
+&"mana_max": 5.0,
+&"poder_magico": 1.4,
+&"dano_hechizo_pct": 5.5
+})
+level_req = 18
+droppable = false
+icon_path = "res://assets/textures/iconos/tunica_piernas_0.png"
+collection = &"espejo_roto"
+tags = Array[StringName]([&"tunica"])
+id = &"cj_espejo_roto_piernas"
+display_name = "Calzones de vidrio"
+description = "Siete años de mala suerte. Van como cuarenta."

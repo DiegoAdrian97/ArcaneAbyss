@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"torso"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 1.0,
+&"mana_max": 7.2,
+&"poder_magico": 2.1,
+&"dano_hechizo_pct": 8.0
+})
+level_req = 21
+droppable = false
+icon_path = "res://assets/textures/iconos/tunica_torso_1.png"
+collection = &"penitente"
+tags = Array[StringName]([&"tunica"])
+id = &"cj_penitente_torso"
+display_name = "Túnica del penitente"
+description = "Pidió perdón tanto tiempo que se olvidó de qué."

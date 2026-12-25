@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_conj")
-pieces = Array[StringName]([&"cj_zarza_cabeza", &"cj_zarza_torso", &"cj_zarza_manos", &"cj_zarza_piernas", &"cj_zarza_botas", &"cj_zarza_arma_secundaria"])
+pieces = Array[StringName]([&"cj_zarza_cabeza", &"cj_zarza_torso", &"cj_zarza_manos", &"cj_zarza_piernas", &"cj_zarza_botas", &"cj_zarza_arma_secundaria", &"cj_zarza_arma_principal"])
 bonuses = {
 2: {"armadura": 25.0},
 4: {"bloqueo_pct": 8.0}
@@ -21,6 +21,7 @@ texts = {
 }
 gear = true
 min_level = 8
+kind = &"espinas"
 id = &"zarza"
 display_name = "Muralla de Zarzas"
 description = "Un jardinero que se cansó de que le pisaran las flores."

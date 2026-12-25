@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_penitente_cabeza", &"cj_penitente_torso", &"cj_penitente_manos", &"cj_penitente_piernas", &"cj_penitente_botas", &"cj_penitente_arma_principal", &"cj_penitente_amuleto"])
+bonuses = {}
+flag_bonuses = {
+2: "cj_penitente_2",
+4: "cj_penitente_4",
+6: "cj_penitente_6"
+}
+texts = {
+2: "+1 % de todo el daño por cada 2 % de vida que te falte, hasta 40 %.",
+4: "Sin maná, los hechizos se pagan con vida (la mitad del costo, nunca te mata), pegan 40 % más y hacen sangrar.",
+6: "Un golpe mortal te deja en 1 de vida, 4 s sin recibir daño y con +80 % de todo el daño. Cada 90 s."
+}
+gear = true
+min_level = 21
+kind = &"sangrado"
+id = &"penitente"
+display_name = "El Penitente"
+description = "Pidió perdón tanto tiempo que se olvidó de qué."

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_pararrayos_cabeza", &"cj_pararrayos_torso", &"cj_pararrayos_manos", &"cj_pararrayos_piernas", &"cj_pararrayos_botas", &"cj_pararrayos_arma_principal", &"cj_pararrayos_arma_secundaria"])
+bonuses = {
+2: {"dano_electricidad_pct": 15.0, "armadura": 15.0}
+}
+flag_bonuses = {
+2: "cj_pararrayos_2",
+4: "cj_pararrayos_4",
+6: "cj_pararrayos_6"
+}
+texts = {
+2: "+15 % de daño de electricidad y +15 de armadura.",
+4: "Cada cinco golpes que des o recibas, una onda eléctrica a 5 m daña y aturde un instante.",
+6: "Con electrizados cerca, el 20 % de lo que ibas a recibir se descarga en ellos."
+}
+gear = true
+min_level = 6
+kind = &"rayo"
+id = &"pararrayos"
+display_name = "El Pararrayos"
+description = "El campanero subía con lluvia. Alguien tenía que hacerlo, una sola vez."

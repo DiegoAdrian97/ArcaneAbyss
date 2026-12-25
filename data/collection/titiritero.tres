@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_titiritero_cabeza", &"cj_titiritero_torso", &"cj_titiritero_manos", &"cj_titiritero_piernas", &"cj_titiritero_botas", &"cj_titiritero_arma_principal", &"cj_titiritero_anillo"])
+bonuses = {
+2: {"animas_max": 1.0, "poder_invocacion_pct": 30.0}
+}
+flag_bonuses = {
+2: "cj_titiritero_2",
+4: "cj_titiritero_4",
+6: "cj_titiritero_6"
+}
+texts = {
+2: "Siempre te sigue un ánima, podés tener 1 más y pegan 30 % más.",
+4: "Cuando pegás, cada ánima le pega al mismo por el 25 % de tu golpe.",
+6: "El ánima que cae vuelve a los 3 s, una sola vez."
+}
+gear = true
+min_level = 16
+kind = &"animas"
+id = &"titiritero"
+display_name = "El Titiritero"
+description = "Nunca tuvo problemas con sus actores. No tenían cómo quejarse."

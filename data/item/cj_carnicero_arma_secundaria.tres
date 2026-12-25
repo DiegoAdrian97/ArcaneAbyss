@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"arma_secundaria"
+category = &"escudo"
+poise = 30.0
+model_path = "res://assets/models/armas/escudo_madera.glb"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 3.0,
+&"bloqueo_pct": 50.0
+})
+level_req = 5
+droppable = false
+icon_path = "res://assets/textures/iconos/escudo_madera.png"
+collection = &"carnicero"
+id = &"cj_carnicero_arma_secundaria"
+display_name = "Tabla de picar"
+description = "Tiene más marcas que dueños."

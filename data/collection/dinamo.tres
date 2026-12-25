@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_dinamo_cabeza", &"cj_dinamo_torso", &"cj_dinamo_manos", &"cj_dinamo_piernas", &"cj_dinamo_botas", &"cj_dinamo_arma_principal", &"cj_dinamo_anillo"])
+bonuses = {
+2: {"vel_ataque": 8.0, "vel_lanzamiento": 8.0}
+}
+flag_bonuses = {
+2: "cj_dinamo_2",
+4: "cj_dinamo_4",
+6: "cj_dinamo_6"
+}
+texts = {
+2: "+8 % de velocidad de ataque y de lanzamiento.",
+4: "Pegar sin parar junta Corriente (hasta 10, +3 % de velocidad cada una). Se corta a los 2 s sin pegar.",
+6: "Con 10 de Corriente cae un rayo por segundo cerca y tus golpes saltan a dos enemigos más."
+}
+gear = true
+min_level = 12
+kind = &"rayo"
+id = &"dinamo"
+display_name = "Dínamo"
+description = "Pedaleaba para alumbrar el pueblo. No se animaba a parar."

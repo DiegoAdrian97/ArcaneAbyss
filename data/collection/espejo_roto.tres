@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_espejo_roto_cabeza", &"cj_espejo_roto_torso", &"cj_espejo_roto_manos", &"cj_espejo_roto_piernas", &"cj_espejo_roto_botas", &"cj_espejo_roto_arma_principal", &"cj_espejo_roto_amuleto"])
+bonuses = {}
+flag_bonuses = {
+2: "cj_espejo_roto_2",
+4: "cj_espejo_roto_4",
+6: "cj_espejo_roto_6"
+}
+texts = {
+2: "El 15 % de tus hechizos pega dos veces.",
+4: "Cada hechizo deja una esquirla girando (hasta 6): +3 % de todo el daño cada una.",
+6: "Con 6 esquirlas, tu golpe siguiente las dispara todas, cada una de un elemento distinto."
+}
+gear = true
+min_level = 18
+kind = &"mezcla"
+id = &"espejo_roto"
+display_name = "Espejo Roto"
+description = "Siete años de mala suerte. Van como cuarenta."

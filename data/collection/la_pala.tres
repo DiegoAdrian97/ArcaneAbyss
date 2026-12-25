@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_la_pala_cabeza", &"cj_la_pala_torso", &"cj_la_pala_manos", &"cj_la_pala_piernas", &"cj_la_pala_botas", &"cj_la_pala_arma_principal", &"cj_la_pala_amuleto"])
+bonuses = {}
+flag_bonuses = {
+2: "cj_la_pala_2",
+4: "cj_la_pala_4",
+6: "cj_la_pala_6"
+}
+texts = {
+2: "El 35 % de los que matás se levanta como ánima.",
+4: "El 15 % del daño que recibís se lo llevan tus ánimas, y las que desenterrás pegan el doble.",
+6: "Tu golpe pesado desentierra un ánima si no tenés ninguna y manda a todas a pegarle al mismo, en el acto y con cuatro veces su fuerza."
+}
+gear = true
+min_level = 7
+kind = &"animas"
+id = &"la_pala"
+display_name = "La Pala"
+description = "El sepulturero cobraba por entierro. Por eso no le molestaba que salieran."

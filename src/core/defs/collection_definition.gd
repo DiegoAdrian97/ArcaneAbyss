@@ -13,6 +13,8 @@ extends Def
 ## Sus piezas caen con rareza "conjunto", desde min_level.
 @export var gear: bool = false
 @export var min_level: int = 1
+## Tipo (veneno, sangrado, fuego, espinas, hielo, animas, rayo, mezcla): agrupa en la pantalla Conjuntos.
+@export var kind: StringName
 
 ## Cantidades que activan algo, de menor a mayor.
 func steps() -> Array:

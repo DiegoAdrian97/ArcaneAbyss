@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_primera_escarcha_cabeza", &"cj_primera_escarcha_torso", &"cj_primera_escarcha_manos", &"cj_primera_escarcha_piernas", &"cj_primera_escarcha_botas", &"cj_primera_escarcha_arma_principal", &"cj_primera_escarcha_anillo"])
+bonuses = {
+2: {"dano_hielo_pct": 15.0}
+}
+flag_bonuses = {
+2: "cj_primera_escarcha_2",
+4: "cj_primera_escarcha_4",
+6: "cj_primera_escarcha_6"
+}
+texts = {
+2: "+15 % de daño de hielo y +20 % de daño a los helados y congelados.",
+4: "Cada tercer golpe suelta un carámbano que sigue de largo 10 m, hiela y pega a todos en la línea.",
+6: "Matar a un helado deja su estatua 4 s: los enemigos le pegan a ella y al final estalla en hielo."
+}
+gear = true
+min_level = 7
+kind = &"hielo"
+id = &"primera_escarcha"
+display_name = "Primera Escarcha"
+description = "Llegó una mañana sin avisar. Las plantas todavía la odian."

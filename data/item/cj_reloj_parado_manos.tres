@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"manos"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 0.9,
+&"dano_arma_pct": 7.0
+})
+level_req = 23
+droppable = false
+icon_path = "res://assets/textures/iconos/placas_manos_0.png"
+collection = &"reloj_parado"
+tags = Array[StringName]([&"placas"])
+id = &"cj_reloj_parado_manos"
+display_name = "Guanteletes del relojero"
+description = "Marca las tres y cuarto. Algo pasó a las tres y cuarto."

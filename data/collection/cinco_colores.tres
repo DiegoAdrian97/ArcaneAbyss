@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_conj")
-pieces = Array[StringName]([&"cj_cinco_colores_cabeza", &"cj_cinco_colores_torso", &"cj_cinco_colores_manos", &"cj_cinco_colores_piernas", &"cj_cinco_colores_botas", &"cj_cinco_colores_arma_principal"])
+pieces = Array[StringName]([&"cj_cinco_colores_cabeza", &"cj_cinco_colores_torso", &"cj_cinco_colores_manos", &"cj_cinco_colores_piernas", &"cj_cinco_colores_botas", &"cj_cinco_colores_arma_principal", &"cj_cinco_colores_amuleto"])
 bonuses = {
 2: {"dano_fuego_pct": 10.0, "dano_hielo_pct": 10.0, "dano_electricidad_pct": 10.0, "dano_oscuridad_pct": 10.0, "dano_arcano_pct": 10.0, "dano_gravedad_pct": 10.0}
 }
@@ -19,6 +19,7 @@ texts = {
 }
 gear = true
 min_level = 14
+kind = &"mezcla"
 id = &"cinco_colores"
 display_name = "Los Cinco Colores"
 description = "El último dueño nunca pudo decidirse. Le fue mejor que a los decididos."

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"torso"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 2.2,
+&"dano_arma_pct": 8.0
+})
+level_req = 25
+droppable = false
+icon_path = "res://assets/textures/iconos/placas_torso_1.png"
+collection = &"la_veleta"
+tags = Array[StringName]([&"placas"])
+id = &"cj_la_veleta_torso"
+display_name = "Peto de la veleta"
+description = "Cambiaba de opinión según el viento. Vivió muchísimo."

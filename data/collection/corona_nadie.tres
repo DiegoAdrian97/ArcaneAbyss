@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_corona_nadie_cabeza", &"cj_corona_nadie_torso", &"cj_corona_nadie_manos", &"cj_corona_nadie_piernas", &"cj_corona_nadie_botas", &"cj_corona_nadie_arma_principal", &"cj_corona_nadie_amuleto"])
+bonuses = {
+2: {"dano_oscuridad_pct": 20.0, "poder_invocacion_pct": 40.0}
+}
+flag_bonuses = {
+2: "cj_corona_nadie_2",
+4: "cj_corona_nadie_4",
+6: "cj_corona_nadie_6"
+}
+texts = {
+2: "+20 % de daño de oscuridad y +40 % de poder de invocación.",
+4: "Cada muerte levanta un ánima y hace crecer a las tuyas 10 %, hasta 5 veces.",
+6: "Cada 20 s tus ánimas se juntan en una sola, enorme, por 8 s: pega en área y el triple."
+}
+gear = true
+min_level = 24
+kind = &"animas"
+id = &"corona_nadie"
+display_name = "Corona de Nadie"
+description = "La heredó el último de la fila. No quedaba nadie delante."

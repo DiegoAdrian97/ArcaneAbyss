@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_rey_quieto_cabeza", &"cj_rey_quieto_torso", &"cj_rey_quieto_manos", &"cj_rey_quieto_piernas", &"cj_rey_quieto_botas", &"cj_rey_quieto_arma_principal", &"cj_rey_quieto_arma_secundaria"])
+bonuses = {
+2: {"armadura": 20.0, "bloqueo_pct": 10.0}
+}
+flag_bonuses = {
+2: "cj_rey_quieto_2",
+4: "cj_rey_quieto_4",
+6: "cj_rey_quieto_6"
+}
+texts = {
+2: "+20 de armadura y +10 % de bloqueo.",
+4: "Quieto un segundo echás raíces: 25 % menos de daño recibido y el doble de espinas.",
+6: "Cada quinto golpe que recibís devuelve a 5 m el triple de lo que te sacaron esos cinco, y te cura el 10 % de lo que pegue."
+}
+gear = true
+min_level = 20
+kind = &"espinas"
+id = &"rey_quieto"
+display_name = "El Rey Quieto"
+description = "Reinó sin levantarse nunca. Nadie se atrevió a correrlo."

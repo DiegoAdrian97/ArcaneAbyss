@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_pluma_fenix_cabeza", &"cj_pluma_fenix_torso", &"cj_pluma_fenix_manos", &"cj_pluma_fenix_piernas", &"cj_pluma_fenix_botas", &"cj_pluma_fenix_arma_principal", &"cj_pluma_fenix_amuleto"])
+bonuses = {
+2: {"dano_fuego_pct": 25.0}
+}
+flag_bonuses = {
+2: "cj_pluma_fenix_2",
+4: "cj_pluma_fenix_4",
+6: "cj_pluma_fenix_6"
+}
+texts = {
+2: "+25 % de daño de fuego.",
+4: "Cada 8 s, tu hechizo de fuego suelta un ave que cruza 12 m quemando lo que toca.",
+6: "Un golpe mortal te hace renacer con 35 % de la vida y una explosión de 8 m. Cada 120 s."
+}
+gear = true
+min_level = 22
+kind = &"fuego"
+id = &"pluma_fenix"
+display_name = "Pluma de Fénix"
+description = "El fénix dice que se le cayeron. No parecía contento."

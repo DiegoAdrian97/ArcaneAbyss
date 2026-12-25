@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_polvora_mojada_cabeza", &"cj_polvora_mojada_torso", &"cj_polvora_mojada_manos", &"cj_polvora_mojada_piernas", &"cj_polvora_mojada_botas", &"cj_polvora_mojada_arma_principal", &"cj_polvora_mojada_anillo"])
+bonuses = {
+2: {"dano_fuego_pct": 20.0, "radio_area_pct": 20.0}
+}
+flag_bonuses = {
+2: "cj_polvora_mojada_2",
+4: "cj_polvora_mojada_4",
+6: "cj_polvora_mojada_6"
+}
+texts = {
+2: "+20 % de daño de fuego y +20 % de radio de área.",
+4: "Tus golpes pegan una mecha: a los 2 s explota por el 30 % de lo que ese enemigo perdió mientras tanto.",
+6: "Cada mecha que explota prende hasta dos más en los de al lado. Las de segunda mano ya no prenden otras."
+}
+gear = true
+min_level = 14
+kind = &"fuego"
+id = &"polvora_mojada"
+display_name = "Pólvora Mojada"
+description = "Era de un cohetero muy prolijo. Le quedan nueve dedos entre los dos."

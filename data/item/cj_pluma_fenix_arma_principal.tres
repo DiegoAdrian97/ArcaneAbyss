@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"arma_principal"
+category = &"baston"
+two_handed = true
+weapon_speed = 0.8
+reach = 30.0
+poise = 14.0
+element = &"fuego"
+model_path = "res://assets/models/armas/baston_ceniza.glb"
+base_stats = Dictionary[StringName, float]({
+&"dano_arma": 10.0,
+&"poder_magico": 11.0
+})
+level_req = 22
+droppable = false
+icon_path = "res://assets/textures/iconos/baston_ceniza.png"
+collection = &"pluma_fenix"
+id = &"cj_pluma_fenix_arma_principal"
+display_name = "Percha del fénix"
+description = "El ave la quiere de vuelta."

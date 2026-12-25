@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_muda_serpiente_cabeza", &"cj_muda_serpiente_torso", &"cj_muda_serpiente_manos", &"cj_muda_serpiente_piernas", &"cj_muda_serpiente_botas", &"cj_muda_serpiente_arma_principal", &"cj_muda_serpiente_anillo"])
+bonuses = {
+2: {"dano_veneno_pct": 30.0, "vel_mov": 5.0}
+}
+flag_bonuses = {
+2: "cj_muda_serpiente_2",
+4: "cj_muda_serpiente_4",
+6: "cj_muda_serpiente_6"
+}
+texts = {
+2: "+30 % de daño de veneno y +5 % de velocidad de movimiento.",
+4: "Cada segundo, un envenenado contagia al más cercano que no lo esté, hasta 5 m.",
+6: "El primer golpe a alguien sano lo muerde: 1 s aturdido y 180 % de tu poder en veneno. +6 % de todo el daño por cada envenenado a 12 m, hasta 8."
+}
+gear = true
+min_level = 22
+kind = &"veneno"
+id = &"muda_serpiente"
+display_name = "Muda de Serpiente"
+description = "Ella ya consiguió piel nueva. Esta te la dejó barata."

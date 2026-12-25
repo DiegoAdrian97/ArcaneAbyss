@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"amuleto"
+category = &"joya"
+base_stats = Dictionary[StringName, float]({
+&"vida_max": 12.0
+})
+level_req = 7
+droppable = false
+icon_path = "res://assets/textures/iconos/amuleto_hueso.png"
+collection = &"la_pala"
+id = &"cj_la_pala_amuleto"
+display_name = "Tierra en un frasco"
+description = "De un lugar que ya no está lleno."

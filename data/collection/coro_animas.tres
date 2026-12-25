@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_conj")
-pieces = Array[StringName]([&"cj_coro_animas_cabeza", &"cj_coro_animas_torso", &"cj_coro_animas_manos", &"cj_coro_animas_piernas", &"cj_coro_animas_botas", &"cj_coro_animas_arma_secundaria"])
+pieces = Array[StringName]([&"cj_coro_animas_cabeza", &"cj_coro_animas_torso", &"cj_coro_animas_manos", &"cj_coro_animas_piernas", &"cj_coro_animas_botas", &"cj_coro_animas_arma_secundaria", &"cj_coro_animas_arma_principal"])
 bonuses = {
 2: {"dano_oscuridad_pct": 20.0},
 4: {"animas_max": 2.0, "poder_invocacion_pct": 80.0}
@@ -20,6 +20,7 @@ texts = {
 }
 gear = true
 min_level = 11
+kind = &"animas"
 id = &"coro_animas"
 display_name = "Coro de Ánimas"
 description = "Cantan bajito. Mejor no aprenderse la letra."

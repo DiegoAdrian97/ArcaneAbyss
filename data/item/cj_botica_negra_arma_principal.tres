@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"arma_principal"
+category = &"arco"
+two_handed = true
+weapon_speed = 0.9
+reach = 40.0
+poise = 16.0
+model_path = "res://assets/models/armas/arco_caza.glb"
+base_stats = Dictionary[StringName, float]({
+&"dano_arma": 17.0,
+&"golpe_veneno": 3.0
+})
+level_req = 5
+droppable = false
+icon_path = "res://assets/textures/iconos/arco_caza.png"
+collection = &"botica_negra"
+id = &"cj_botica_negra_arma_principal"
+display_name = "Arco de la botica"
+description = "Para recetar a distancia."

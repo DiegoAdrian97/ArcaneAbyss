@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_conj")
-pieces = Array[StringName]([&"cj_carnicero_cabeza", &"cj_carnicero_torso", &"cj_carnicero_manos", &"cj_carnicero_piernas", &"cj_carnicero_botas", &"cj_carnicero_arma_principal"])
+pieces = Array[StringName]([&"cj_carnicero_cabeza", &"cj_carnicero_torso", &"cj_carnicero_manos", &"cj_carnicero_piernas", &"cj_carnicero_botas", &"cj_carnicero_arma_principal", &"cj_carnicero_arma_secundaria"])
 bonuses = {
 2: {"dano_sangrado_pct": 25.0},
 4: {"vida_max": 40.0}
@@ -16,11 +16,12 @@ flag_bonuses = {
 }
 texts = {
 2: "+25 % de daño de sangrado. Tus golpes y hechizos dejan sangrando por el 40 % de lo que pegan.",
-4: "+40 de vida. Los críticos y los golpes pesados a quien sangra pegan 40 % más y te curan 4 % de la vida.",
+4: "+40 de vida. Los críticos y los golpes pesados a quien sangra pegan 50 % más y te curan 4 % de la vida.",
 6: "Cada muerte suma Frenesí por 7 s: +5 % de todo el daño y +3 % de velocidad de ataque y de lanzamiento. Hasta 8 veces."
 }
 gear = true
 min_level = 5
+kind = &"sangrado"
 id = &"carnicero"
 display_name = "El Carnicero Cortés"
 description = "Pedía permiso antes de cada corte. Nunca esperó la respuesta."

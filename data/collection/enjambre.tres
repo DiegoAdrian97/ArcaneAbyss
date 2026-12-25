@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_enjambre_cabeza", &"cj_enjambre_torso", &"cj_enjambre_manos", &"cj_enjambre_piernas", &"cj_enjambre_botas", &"cj_enjambre_arma_principal", &"cj_enjambre_amuleto"])
+bonuses = {
+2: {"dano_veneno_pct": 20.0}
+}
+flag_bonuses = {
+2: "cj_enjambre_2",
+4: "cj_enjambre_4",
+6: "cj_enjambre_6"
+}
+texts = {
+2: "+20 % de daño de veneno. El 30 % de tus golpes suelta una avispa que pica a alguien cercano por el 40 % de tu poder y lo envenena.",
+4: "Hasta 6 avispas te rodean. Cada segundo una sale sola a picar, con la misma ponzoña.",
+6: "Matar a un envenenado suelta tres avispas. Que te peguen suelta otra, a lo sumo una cada medio segundo."
+}
+gear = true
+min_level = 10
+kind = &"veneno"
+id = &"enjambre"
+display_name = "El Enjambre"
+description = "Criaba abejas. Un día las abejas cambiaron de rubro."

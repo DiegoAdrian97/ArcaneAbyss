@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"arma_principal"
+category = &"baston"
+two_handed = true
+weapon_speed = 0.8
+reach = 32.0
+poise = 14.0
+element = &"oscuridad"
+model_path = "res://assets/models/armas/baston_vacio.glb"
+base_stats = Dictionary[StringName, float]({
+&"dano_arma": 10.0,
+&"poder_magico": 11.0
+})
+level_req = 24
+droppable = false
+icon_path = "res://assets/textures/iconos/baston_vacio.png"
+collection = &"corona_nadie"
+id = &"cj_corona_nadie_arma_principal"
+display_name = "Cetro de nadie"
+description = "Manda a los que ya no escuchan."

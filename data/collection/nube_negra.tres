@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_nube_negra_cabeza", &"cj_nube_negra_torso", &"cj_nube_negra_manos", &"cj_nube_negra_piernas", &"cj_nube_negra_botas", &"cj_nube_negra_arma_principal", &"cj_nube_negra_amuleto"])
+bonuses = {
+2: {"dano_electricidad_pct": 25.0}
+}
+flag_bonuses = {
+2: "cj_nube_negra_2",
+4: "cj_nube_negra_4",
+6: "cj_nube_negra_6"
+}
+texts = {
+2: "+25 % de daño de electricidad.",
+4: "Te sigue una nube que cada 2 s fulmina a alguien cercano por el 180 % de tu poder.",
+6: "Tus críticos la hacen descargar en el acto. Cada tercer rayo es en área y pega el doble."
+}
+gear = true
+min_level = 22
+kind = &"rayo"
+id = &"nube_negra"
+display_name = "Nube Negra"
+description = "Tenía mala suerte. Se la trajo consigo."

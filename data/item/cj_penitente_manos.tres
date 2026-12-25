@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"manos"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 0.4,
+&"mana_max": 2.9,
+&"poder_magico": 0.9,
+&"dano_hechizo_pct": 7.0
+})
+level_req = 21
+droppable = false
+icon_path = "res://assets/textures/iconos/tunica_manos_0.png"
+collection = &"penitente"
+tags = Array[StringName]([&"tunica"])
+id = &"cj_penitente_manos"
+display_name = "Mitones del penitente"
+description = "Pidió perdón tanto tiempo que se olvidó de qué."

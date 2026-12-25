@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_rosal_cementerio_cabeza", &"cj_rosal_cementerio_torso", &"cj_rosal_cementerio_manos", &"cj_rosal_cementerio_piernas", &"cj_rosal_cementerio_botas", &"cj_rosal_cementerio_arma_principal", &"cj_rosal_cementerio_arma_secundaria"])
+bonuses = {}
+flag_bonuses = {
+2: "cj_rosal_cementerio_2",
+4: "cj_rosal_cementerio_4",
+6: "cj_rosal_cementerio_6"
+}
+texts = {
+2: "Tus escudos devuelven a quien te pega el 80 % de lo que absorben.",
+4: "Con un escudo activo, un rosal hiere y frena a los que estén a 3,5 m.",
+6: "Al romperse o terminarse, el escudo estalla por el 250 % de lo que absorbió."
+}
+gear = true
+min_level = 13
+kind = &"espinas"
+id = &"rosal_cementerio"
+display_name = "Rosal de Cementerio"
+description = "Crece muy bien. Tiene buena tierra."

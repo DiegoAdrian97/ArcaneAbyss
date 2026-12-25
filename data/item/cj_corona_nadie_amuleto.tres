@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"amuleto"
+category = &"joya"
+base_stats = Dictionary[StringName, float]({
+&"mana_max": 8.0,
+&"poder_magico": 4.0
+})
+level_req = 24
+droppable = false
+icon_path = "res://assets/textures/iconos/amuleto_prisma.png"
+collection = &"corona_nadie"
+id = &"cj_corona_nadie_amuleto"
+display_name = "Corona en miniatura"
+description = "Para cabezas que ya no están."

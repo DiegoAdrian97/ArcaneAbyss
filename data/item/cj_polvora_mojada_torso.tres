@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"torso"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 1.35,
+&"resistencia_max": 7.0,
+&"critico_dano": 16.0
+})
+level_req = 14
+droppable = false
+icon_path = "res://assets/textures/iconos/cuero_torso_1.png"
+collection = &"polvora_mojada"
+tags = Array[StringName]([&"cuero"])
+id = &"cj_polvora_mojada_torso"
+display_name = "Jubón del cohetero"
+description = "Era de un cohetero muy prolijo. Le quedan nueve dedos entre los dos."

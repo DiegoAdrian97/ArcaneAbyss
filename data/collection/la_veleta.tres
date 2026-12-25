@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_la_veleta_cabeza", &"cj_la_veleta_torso", &"cj_la_veleta_manos", &"cj_la_veleta_piernas", &"cj_la_veleta_botas", &"cj_la_veleta_arma_principal", &"cj_la_veleta_arma_secundaria"])
+bonuses = {
+2: {"dano_fuego_pct": 10.0, "dano_hielo_pct": 10.0, "dano_electricidad_pct": 10.0, "dano_oscuridad_pct": 10.0, "dano_arcano_pct": 10.0, "dano_gravedad_pct": 10.0}
+}
+flag_bonuses = {
+2: "cj_la_veleta_2",
+4: "cj_la_veleta_4",
+6: "cj_la_veleta_6"
+}
+texts = {
+2: "+10 % de los seis elementos. Tus golpes de arma suman 20 % en el elemento de turno, que cambia cada 8 s: fuego, hielo, electricidad, oscuridad.",
+4: "Al cambiar el viento, estalla a tu alrededor el elemento que se va.",
+6: "Un enemigo tocado por dos elementos distintos en 5 s recibe 25 % más de todo."
+}
+gear = true
+min_level = 25
+kind = &"mezcla"
+id = &"la_veleta"
+display_name = "La Veleta"
+description = "Cambiaba de opinión según el viento. Vivió muchísimo."

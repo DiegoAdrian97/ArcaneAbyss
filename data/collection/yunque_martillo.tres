@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_yunque_martillo_cabeza", &"cj_yunque_martillo_torso", &"cj_yunque_martillo_manos", &"cj_yunque_martillo_piernas", &"cj_yunque_martillo_botas", &"cj_yunque_martillo_arma_principal", &"cj_yunque_martillo_arma_secundaria"])
+bonuses = {}
+flag_bonuses = {
+2: "cj_yunque_martillo_2",
+4: "cj_yunque_martillo_4",
+6: "cj_yunque_martillo_6"
+}
+texts = {
+2: "Tus golpes de arma suman el 25 % de tu armadura como fuego.",
+4: "Bloquear o parar te pone Al Rojo (hasta 5). El golpe siguiente descarga todo en una explosión de fuego: 150 % de tu poder por carga.",
+6: "Descargar 5 cargas te deja 6 s Incandescente: un anillo quema a 3 m y recibís 25 % menos de daño."
+}
+gear = true
+min_level = 6
+kind = &"fuego"
+id = &"yunque_martillo"
+display_name = "Yunque y Martillo"
+description = "El herrero decía que era de los dos. El yunque no opinaba."

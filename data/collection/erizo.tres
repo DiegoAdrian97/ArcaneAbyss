@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_erizo_cabeza", &"cj_erizo_torso", &"cj_erizo_manos", &"cj_erizo_piernas", &"cj_erizo_botas", &"cj_erizo_arma_principal", &"cj_erizo_anillo"])
+bonuses = {
+2: {"espinas": 8.0}
+}
+flag_bonuses = {
+2: "cj_erizo_2",
+4: "cj_erizo_4",
+6: "cj_erizo_6"
+}
+texts = {
+2: "+8 de espinas. Esquivar dispara púas a 3 m.",
+4: "Esquivar justo un golpe dispara el doble de púas, a 5 m.",
+6: "Las púas quedan clavadas: a la quinta, el enemigo revienta en púas para los que lo rodean."
+}
+gear = true
+min_level = 5
+kind = &"espinas"
+id = &"erizo"
+display_name = "Paño de Erizo"
+description = "Abrazar a quien lo usa está desaconsejado."

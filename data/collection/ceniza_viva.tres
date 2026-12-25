@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_conj")
-pieces = Array[StringName]([&"cj_ceniza_viva_cabeza", &"cj_ceniza_viva_torso", &"cj_ceniza_viva_manos", &"cj_ceniza_viva_piernas", &"cj_ceniza_viva_botas", &"cj_ceniza_viva_amuleto"])
+pieces = Array[StringName]([&"cj_ceniza_viva_cabeza", &"cj_ceniza_viva_torso", &"cj_ceniza_viva_manos", &"cj_ceniza_viva_piernas", &"cj_ceniza_viva_botas", &"cj_ceniza_viva_amuleto", &"cj_ceniza_viva_arma_principal"])
 bonuses = {
 2: {"dano_fuego_pct": 20.0}
 }
@@ -20,6 +20,7 @@ texts = {
 }
 gear = true
 min_level = 8
+kind = &"fuego"
 id = &"ceniza_viva"
 display_name = "Ceniza Viva"
 description = "Se la sacaron a una hoguera. A la hoguera todavía le falta."

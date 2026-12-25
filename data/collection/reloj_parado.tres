@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_reloj_parado_cabeza", &"cj_reloj_parado_torso", &"cj_reloj_parado_manos", &"cj_reloj_parado_piernas", &"cj_reloj_parado_botas", &"cj_reloj_parado_arma_principal", &"cj_reloj_parado_arma_secundaria"])
+bonuses = {
+2: {"reduccion_enfriamiento": 10.0, "vel_lanzamiento": 8.0}
+}
+flag_bonuses = {
+2: "cj_reloj_parado_2",
+4: "cj_reloj_parado_4",
+6: "cj_reloj_parado_6"
+}
+texts = {
+2: "+10 % de reducción de recarga y +8 % de velocidad de lanzamiento.",
+4: "Cada quinto hechizo no cuesta, se recarga al instante y pega el triple.",
+6: "Si bajás del 30 % de vida se para el tiempo 3 s para todos a 12 m. Cuando vuelve, se repite la mitad de lo que les pegaste. Cada 45 s."
+}
+gear = true
+min_level = 23
+kind = &"hielo"
+id = &"reloj_parado"
+display_name = "Reloj Parado"
+description = "Marca las tres y cuarto. Algo pasó a las tres y cuarto."

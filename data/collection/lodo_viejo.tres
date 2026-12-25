@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_lodo_viejo_cabeza", &"cj_lodo_viejo_torso", &"cj_lodo_viejo_manos", &"cj_lodo_viejo_piernas", &"cj_lodo_viejo_botas", &"cj_lodo_viejo_arma_principal", &"cj_lodo_viejo_arma_secundaria"])
+bonuses = {}
+flag_bonuses = {
+2: "cj_lodo_viejo_2",
+4: "cj_lodo_viejo_4",
+6: "cj_lodo_viejo_6"
+}
+texts = {
+2: "Los envenenados te pegan 20 % menos.",
+4: "En combate, caminar deja un charco de veneno cada 3 m (4 s, hasta 5) que envenena y frena a quien lo pisa.",
+6: "Parado sobre tus charcos recuperás 2 % de vida por segundo y pegás 25 % más."
+}
+gear = true
+min_level = 16
+kind = &"veneno"
+id = &"lodo_viejo"
+display_name = "Lodo Viejo"
+description = "Salió del pantano. El pantano no quiso que volviera."

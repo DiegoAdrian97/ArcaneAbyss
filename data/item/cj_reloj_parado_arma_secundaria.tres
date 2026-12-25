@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"arma_secundaria"
+category = &"escudo"
+poise = 35.0
+element = &"arcano"
+model_path = "res://assets/models/armas/escudo_runico.glb"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 2.8,
+&"bloqueo_pct": 60.0,
+&"mana_max": 6.0
+})
+level_req = 23
+droppable = false
+icon_path = "res://assets/textures/iconos/escudo_runico.png"
+collection = &"reloj_parado"
+id = &"cj_reloj_parado_arma_secundaria"
+display_name = "Esfera del reloj"
+description = "Frena golpes. La hora, ya la frenó."

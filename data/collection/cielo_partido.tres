@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_conj")
-pieces = Array[StringName]([&"cj_cielo_partido_cabeza", &"cj_cielo_partido_torso", &"cj_cielo_partido_manos", &"cj_cielo_partido_piernas", &"cj_cielo_partido_botas", &"cj_cielo_partido_anillo"])
+pieces = Array[StringName]([&"cj_cielo_partido_cabeza", &"cj_cielo_partido_torso", &"cj_cielo_partido_manos", &"cj_cielo_partido_piernas", &"cj_cielo_partido_botas", &"cj_cielo_partido_anillo", &"cj_cielo_partido_arma_principal"])
 bonuses = {
 2: {"dano_electricidad_pct": 20.0, "critico_prob": 12.0}
 }
@@ -19,6 +19,7 @@ texts = {
 }
 gear = true
 min_level = 14
+kind = &"rayo"
 id = &"cielo_partido"
 display_name = "Cielo Partido"
 description = "Cosido con la tela de un barrilete que no volvió."

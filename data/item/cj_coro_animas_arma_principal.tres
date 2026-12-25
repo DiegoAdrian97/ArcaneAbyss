@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"arma_principal"
+category = &"varita"
+weapon_speed = 1.5
+reach = 24.0
+poise = 6.0
+element = &"oscuridad"
+model_path = "res://assets/models/armas/varita_roble.glb"
+base_stats = Dictionary[StringName, float]({
+&"dano_arma": 5.5,
+&"poder_magico": 6.5
+})
+level_req = 11
+droppable = false
+icon_path = "res://assets/textures/iconos/varita_roble.png"
+collection = &"coro_animas"
+id = &"cj_coro_animas_arma_principal"
+display_name = "Batuta del coro"
+description = "El que la suelta, canta."

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"arma_principal"
+category = &"espada"
+reach = 2.4
+poise = 24.0
+model_path = "res://assets/models/armas/espada_acero.glb"
+base_stats = Dictionary[StringName, float]({
+&"dano_arma": 16.0
+})
+level_req = 6
+droppable = false
+icon_path = "res://assets/textures/iconos/espada_acero.png"
+collection = &"tres_oficios"
+id = &"cj_tres_oficios_arma_principal"
+display_name = "Sable del primer oficio"
+description = "El único que no empeñó."

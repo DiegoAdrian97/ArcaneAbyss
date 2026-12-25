@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_lago_quieto_cabeza", &"cj_lago_quieto_torso", &"cj_lago_quieto_manos", &"cj_lago_quieto_piernas", &"cj_lago_quieto_botas", &"cj_lago_quieto_arma_principal", &"cj_lago_quieto_amuleto"])
+bonuses = {
+2: {"dano_hielo_pct": 20.0, "duracion_pct": 10.0}
+}
+flag_bonuses = {
+2: "cj_lago_quieto_2",
+4: "cj_lago_quieto_4",
+6: "cj_lago_quieto_6"
+}
+texts = {
+2: "+20 % de daño de hielo y +10 % de duración de efectos.",
+4: "A 5 m tuyo hace frío: hiere y enfría de a poco a todos.",
+6: "Cada 10 s cae la helada: congela a todos a 7 m y les pegás 30 % más durante 4 s."
+}
+gear = true
+min_level = 17
+kind = &"hielo"
+id = &"lago_quieto"
+display_name = "Lago Quieto"
+description = "Nadie tiró nunca una piedra. Los que lo intentaron siguen en la orilla."

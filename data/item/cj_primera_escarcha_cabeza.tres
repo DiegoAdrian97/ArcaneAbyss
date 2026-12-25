@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"cabeza"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 0.75,
+&"resistencia_max": 3.6,
+&"critico_dano": 11.0
+})
+level_req = 7
+droppable = false
+icon_path = "res://assets/textures/iconos/cuero_cabeza_1.png"
+collection = &"primera_escarcha"
+tags = Array[StringName]([&"cuero"])
+id = &"cj_primera_escarcha_cabeza"
+display_name = "Capucha de escarcha"
+description = "Llegó una mañana sin avisar. Las plantas todavía la odian."
