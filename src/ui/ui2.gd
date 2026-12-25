@@ -108,6 +108,8 @@ static func item_tip(it: ItemInstance) -> String:
 	var totals := it.stat_totals()
 	for s: StringName in totals:
 		lines.append("%s %s" % [UiKit.stat_name(s), UiKit.stat_value(s, totals[s], true)])
+	for owner_set: CollectionDefinition in sets_of(it):
+		lines.append("%s, %d de %d" % [owner_set.display_name, pieces_worn(owner_set), owner_set.pieces.size()])
 	if it.broken():
 		lines.append("Roto")
 	return "\n".join(lines)
@@ -130,6 +132,51 @@ static func item_header(col: Container, it: ItemInstance) -> void:
 		var short := it.required_level() > GameSession.character.level
 		col.add_child(UiKit.label(level_text(it), UiKit.SMALL + 1, UiKit.BAD if short else UiKit.GOOD, UiKit.bold()))
 
+## Conjuntos a los que pertenece un objeto, por su base o por su legendario.
+static func sets_of(it: ItemInstance) -> Array:
+	return Database.all(&"collection").filter(func(c: CollectionDefinition) -> bool:
+		return c.pieces.has(it.base_id) or (it.legendary_id != &"" and c.pieces.has(it.legendary_id)))
+
+static func pieces_worn(col: CollectionDefinition) -> int:
+	var worn := CharacterStats.worn_ids(GameSession.character)
+	return col.pieces.filter(func(p: StringName) -> bool: return worn.has(p)).size()
+
+## Nombre, cuántas llevás, qué piezas y qué hace con cada cantidad. Encendido = ya lo tenés.
+static func set_block(box: Container, col: CollectionDefinition, list_pieces := true) -> void:
+	var worn := CharacterStats.worn_ids(GameSession.character)
+	var n := pieces_worn(col)
+	var tint: Color = UiKit.RARITY[&"conjunto" if col.gear else &"legendario"]
+	box.add_child(UiKit.wrap_label("%s, %d de %d" % [col.display_name, n, col.pieces.size()], UiKit.BODY, tint, 0.0, UiKit.bold()))
+	if list_pieces:
+		var missing := PackedStringArray()
+		for p: StringName in col.pieces:
+			if worn.has(p):
+				continue
+			var d: Def = Database.get_def(&"item", p)
+			if d == null:
+				d = Database.get_def(&"legendary", p)
+			missing.append(d.display_name if d else String(p))
+		if not missing.is_empty():
+			box.add_child(UiKit.wrap_label("Faltan: " + ", ".join(missing), UiKit.SMALL, UiKit.ASH))
+	for need: int in col.steps():
+		var on := n >= need
+		var row := UiKit.hbox(10)
+		var tag := UiKit.label(str(need), UiKit.SMALL + 1, tint if on else UiKit.ASH, UiKit.bold())
+		tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		row.add_child(tag)
+		row.add_child(UiKit.wrap_label(String(col.texts.get(need, "")), UiKit.SMALL, UiKit.BONE if on else UiKit.ASH))
+		box.add_child(row)
+
+## Cuánto pega el personaje ahora y cuánto pegaría con `it` puesto.
+static func damage_lines(box: Container, it: ItemInstance, slot: StringName) -> void:
+	var now := DamageSheet.now(GameSession.character)
+	var next := DamageSheet.wearing(GameSession.character, it, slot)
+	for q: Array in [["golpe", "Golpe"], ["segundo", "Daño por segundo"], ["hechizo", "Hechizo"]]:
+		var a := roundi(now[q[0]])
+		var b := roundi(next[q[0]])
+		if a != b:
+			box.add_child(line(q[1], "%d a %d" % [a, b], UiKit.GOOD if b > a else UiKit.BAD))
+
 ## Item header and stats into `col`; with `compare`, what would change on equipping it.
 static func item_card(col: Container, it: ItemInstance, compare := true) -> void:
 	var d := it.definition()
@@ -147,6 +194,7 @@ static func item_card(col: Container, it: ItemInstance, compare := true) -> void
 		col.add_child(line("Durabilidad", "%d / %d" % [it.durability, d.max_durability], UiKit.BAD if it.broken() else UiKit.BONE))
 	if compare and d and d.slot != &"" and not GameSession.character.equipment.values().has(it):
 		col.add_child(UiKit.title("Si lo equipás", UiKit.BODY))
+		damage_lines(col, it, InventoryService.target_slot(it))
 		var diff := InventoryService.compare(it)
 		var any := false
 		for s: StringName in diff:
@@ -155,6 +203,9 @@ static func item_card(col: Container, it: ItemInstance, compare := true) -> void
 				col.add_child(line(UiKit.stat_name(s), UiKit.stat_value(s, diff[s], true), UiKit.GOOD if diff[s] > 0 else UiKit.BAD))
 		if not any:
 			col.add_child(UiKit.label("Sin cambios.", UiKit.SMALL, UiKit.ASH))
+	for owner_set: CollectionDefinition in sets_of(it):
+		col.add_child(UiKit.spacer(Vector2(1, 6)))
+		set_block(col, owner_set)
 
 ## Fixed-column slot grid. `focus` is called with the item (or null) on focus and hover, `activate` on Enter.
 static func item_grid(items: Array, prefix: String, columns: int, slots: int, focus: Callable, activate: Callable) -> GridContainer:

@@ -9,7 +9,8 @@ category = &"armadura"
 base_stats = Dictionary[StringName, float]({
 &"armadura": 0.5,
 &"mana_max": 3.6,
-&"poder_magico": 1.1
+&"poder_magico": 1.1,
+&"dano_hechizo_pct": 5.5
 })
 level_req = 11
 droppable = false

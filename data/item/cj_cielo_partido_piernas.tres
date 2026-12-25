@@ -8,8 +8,8 @@ slot = &"piernas"
 category = &"armadura"
 base_stats = Dictionary[StringName, float]({
 &"armadura": 0.95,
-&"critico_dano": 4.0,
-&"resistencia_max": 5.0
+&"resistencia_max": 5.0,
+&"critico_dano": 11.0
 })
 level_req = 14
 droppable = false

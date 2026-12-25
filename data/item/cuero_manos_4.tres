@@ -9,7 +9,7 @@ category = &"armadura"
 base_stats = Dictionary[StringName, float]({
 &"armadura": 0.6000000000000001,
 &"resistencia_max": 3.4000000000000004,
-&"critico_prob": 1.6
+&"critico_prob": 5.0
 })
 level_req = 65
 icon_path = "res://assets/textures/iconos/cuero_manos_4.png"

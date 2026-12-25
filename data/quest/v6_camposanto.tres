@@ -57,6 +57,7 @@ region = &"valle"
 level = 13
 steps = Array[ExtResource("2_paso")]([SubResource("Resource_v6_0"), SubResource("Resource_v6_1"), SubResource("Resource_v6_2"), SubResource("Resource_v6_3"), SubResource("Resource_v6_4")])
 rewards = {
+"items": ["conjunto"],
 "flags": {
 "camposanto_en_paz": true
 },

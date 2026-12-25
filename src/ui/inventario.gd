@@ -294,6 +294,7 @@ func _show(uid: String) -> void:
 		var current: ItemInstance = GameSession.character.equipment.get(slot_id)
 		_detail.add_child(UiKit.title("Si lo equipás", UiKit.BODY + 2))
 		_detail.add_child(UiKit.wrap_label("En lugar de %s" % current.display_name() if current else "La ranura está vacía", UiKit.SMALL, UiKit.ASH))
+		U.damage_lines(_detail, it, slot_id)
 		var diff := InventoryService.compare(it)
 		var changed := false
 		for s: StringName in diff:
@@ -307,6 +308,10 @@ func _show(uid: String) -> void:
 			_detail.add_child(UiKit.wrap_label(ERRORS.get(err, "No se puede equipar."), UiKit.SMALL, UiKit.BAD))
 	elif worn:
 		_detail.add_child(UiKit.label("Lo tenés puesto.", UiKit.SMALL, UiKit.BRASS))
+	for owner_set: CollectionDefinition in U.sets_of(it):
+		_detail.add_child(UiKit.spacer(Vector2(1, 4)))
+		U.set_block(_detail, owner_set)
+		_detail.add_child(UiKit.spacer(Vector2(1, 4)))
 	if not GameSession.character.inventory.has(it) and not worn:
 		return
 	var actions := HFlowContainer.new()

@@ -8,7 +8,7 @@ slot = &"torso"
 category = &"armadura"
 base_stats = Dictionary[StringName, float]({
 &"armadura": 2.2,
-&"dano_arma_pct": 3.9
+&"dano_arma_pct": 8.0
 })
 level_req = 25
 icon_path = "res://assets/textures/iconos/placas_torso_2.png"

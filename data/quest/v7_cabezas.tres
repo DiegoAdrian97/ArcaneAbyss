@@ -28,7 +28,7 @@ region = &"valle"
 level = 14
 steps = Array[ExtResource("2_paso")]([SubResource("Resource_v7_0"), SubResource("Resource_v7_1")])
 rewards = {
-"items": ["anillo_hierro_frio"],
+"items": ["conjunto", "conjunto", "anillo_hierro_frio"],
 "resources": {
 "fragmento_runa": 2,
 "oro": 600

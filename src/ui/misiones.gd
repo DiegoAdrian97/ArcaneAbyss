@@ -460,7 +460,12 @@ static func reward_text(r: Dictionary) -> String:
 		parts.append("%d de experiencia" % int(r.xp))
 	for id: Variant in r.get("resources", {}):
 		parts.append("%d %s" % [int(r.resources[id]), U.res_name(StringName(id)).to_lower()])
+	var pieces: int = r.get("items", []).count("conjunto")
+	if pieces > 0:
+		parts.append("una pieza de conjunto" if pieces == 1 else "%d piezas de conjunto" % pieces)
 	for i: Variant in r.get("items", []):
+		if String(i) == "conjunto":
+			continue
 		var d := Database.get_def(&"item", StringName(i)) as ItemDefinition
 		if d == null:
 			d = Database.get_def(&"legendary", StringName(i)) as Def

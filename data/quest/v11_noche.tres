@@ -35,6 +35,7 @@ region = &"valle"
 level = 18
 steps = Array[ExtResource("2_paso")]([SubResource("Resource_v11_0"), SubResource("Resource_v11_1"), SubResource("Resource_v11_2")])
 rewards = {
+"items": ["conjunto", "conjunto"],
 "flags": {
 "rescoldo_aguanto": true
 },

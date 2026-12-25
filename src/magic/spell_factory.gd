@@ -69,7 +69,8 @@ static func build(element: StringName, form: StringName, modifier: StringName = 
 	var power := st.get_stat(&"poder_magico")
 	var base_damage: float = o.damage if o.damage >= 0.0 else Formulas.BASE_POWER * e.damage_mult * f.damage_mult * m.damage_mult
 	var growth := (1.0 + power / 100.0) * bonus
-	s.damage = base_damage * growth
+	# Lo que suma la ropa no encarece el hechizo.
+	s.damage = base_damage * growth * (1.0 + st.get_stat(&"dano_hechizo_pct") / 100.0)
 
 	var base_cost: float = o.cost if o.cost >= 0.0 else Formulas.BASE_COST * e.cost_mult * f.cost_mult * m.cost_mult
 	# Pegar más fuerte cuesta más: el doble de daño, casi un cuarto más de maná.

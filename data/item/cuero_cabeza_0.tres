@@ -9,7 +9,7 @@ category = &"armadura"
 base_stats = Dictionary[StringName, float]({
 &"armadura": 0.6000000000000001,
 &"resistencia_max": 3.0,
-&"critico_dano": 3.0
+&"critico_dano": 8.0
 })
 icon_path = "res://assets/textures/iconos/cuero_cabeza_0.png"
 tags = Array[StringName]([&"cuero"])

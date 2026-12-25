@@ -87,7 +87,7 @@ func validate() -> PackedStringArray:
 		if d.giver != &"":
 			_ref(out, d, &"npc", d.giver)
 		for i: String in d.rewards.get("items", []):
-			if get_def(&"legendary", StringName(i)) == null: # un premio puede ser un legendario con nombre
+			if i != "conjunto" and get_def(&"legendary", StringName(i)) == null: # un premio puede ser un legendario con nombre
 				_ref(out, d, &"item", StringName(i))
 	for d: NpcDefinition in all(&"npc"):
 		if d.dialogue != &"":

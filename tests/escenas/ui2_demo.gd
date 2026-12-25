@@ -4,6 +4,7 @@ extends "res://tests/escenas/ui_demo.gd"
 
 ## lote="mapa,misiones:contratos,…" captures each screen (optionally with a tab) into `carpeta`, then quits.
 var lote := ""
+var conjunto := "" ## id de un conjunto: cuatro piezas puestas y dos en la bolsa
 var carpeta := "/home/claude/prev/ui2"
 
 func _ready() -> void:
@@ -60,6 +61,21 @@ func _extra(id: String) -> void:
 	if id == "construccion" and lote != "":
 		_world()
 	var c := GameSession.character
+	if conjunto != "":
+		c.level = 15
+		c.inventory.clear()
+		c.equipment.clear()
+		c.equipment[&"arma_principal"] = LootService.make_item(&"espada_acero", 14, &"raro", LootService.seeded(4))
+		var i := 0
+		for p: StringName in (Database.get_def(&"collection", StringName(conjunto)) as CollectionDefinition).pieces:
+			var it := LootService.make_item(p, 15, &"conjunto", LootService.seeded(i))
+			i += 1
+			if i <= 4:
+				c.equipment[it.definition().slot] = it
+			else:
+				c.inventory.append(it)
+		c.inventory.append(LootService.make_set_piece(15, LootService.seeded(5)))
+		GameSession.rebuild_stats()
 	var n := 3
 	for k: StringName in c.loadout.values() + [&"fuego.proyectil.ninguno", &"fuego.rayo.ninguno", &"hielo.proyectil.ninguno"]:
 		c.grimoire[k] = {&"casts": n * 41, &"kills": n * 7, &"discovered_at": n * 600}

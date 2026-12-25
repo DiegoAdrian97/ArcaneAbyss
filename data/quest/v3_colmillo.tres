@@ -50,7 +50,7 @@ rewards = {
 "flags": {
 "colmillo_muerto": true
 },
-"items": ["amuleto_hueso"],
+"items": ["conjunto", "amuleto_hueso"],
 "resources": {
 "oro": 260
 },

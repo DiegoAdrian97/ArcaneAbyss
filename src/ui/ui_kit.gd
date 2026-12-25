@@ -66,7 +66,7 @@ const STAT_NAMES := {&"vida_max": "Vida", &"mana_max": "Maná", &"resistencia_ma
 	&"dano_quemados_pct": "Daño a quemados", &"dano_electrizados_pct": "Daño a electrizados", &"dano_malditos_pct": "Daño a malditos",
 	&"hallazgo_magico": "Hallazgo mágico", &"oro_pct": "Oro encontrado", &"xp_pct": "Experiencia", &"bloqueo_pct": "Daño bloqueado",
 	&"costo_esquiva_pct": "Costo de esquiva", &"poder_invocacion_pct": "Poder de invocación", &"espinas": "Espinas",
-	&"res_control": "Resistencia a control", &"dano_total_pct": "Todo el daño", &"golpe_fuego": "Fuego por golpe",
+	&"res_control": "Resistencia a control", &"dano_total_pct": "Todo el daño", &"dano_hechizo_pct": "Daño de hechizos", &"golpe_fuego": "Fuego por golpe",
 	&"golpe_hielo": "Hielo por golpe", &"golpe_electricidad": "Electricidad por golpe", &"golpe_veneno": "Veneno por golpe",
 	&"golpe_sangrado": "Sangrado por golpe", &"animas_max": "Ánimas a la vez"}
 ## Stats expressed in percentage points.

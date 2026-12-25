@@ -32,6 +32,7 @@ region = &"valle"
 level = 8
 steps = Array[ExtResource("2_o1hy2")]([SubResource("Resource_ifaq1"), SubResource("Resource_o1hy2")])
 rewards = {
+"items": ["conjunto"],
 "flags": {
 "paso_agujas": true,
 "portal_abismo": true,

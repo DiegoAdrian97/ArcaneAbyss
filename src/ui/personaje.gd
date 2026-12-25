@@ -4,10 +4,12 @@ extends UiScreen
 const ATTR := {&"vitalidad": ["Vitalidad", "Más vida."], &"intelecto": ["Intelecto", "Más poder mágico."],
 	&"destreza": ["Destreza", "Más daño con armas y crítico."], &"voluntad": ["Voluntad", "Más maná y recuperación."],
 	&"fortaleza": ["Fortaleza", "Más resistencia y armadura."]}
+const U := preload("res://src/ui/ui2.gd")
 const GROUPS := {"Recursos": [&"vida_max", &"vida_regen", &"mana_max", &"mana_regen", &"resistencia_max", &"resistencia_regen"],
-	"Ofensa": [&"poder_magico", &"dano_arma", &"dano_arma_pct", &"critico_prob", &"critico_dano", &"vel_ataque", &"vel_lanzamiento",
+	"Ofensa": [&"poder_magico", &"dano_hechizo_pct", &"dano_arma", &"dano_arma_pct", &"critico_prob", &"critico_dano", &"vel_ataque", &"vel_lanzamiento",
 		&"reduccion_enfriamiento", &"reduccion_costo", &"dano_fuego_pct", &"dano_hielo_pct", &"dano_electricidad_pct",
-		&"dano_oscuridad_pct", &"dano_arcano_pct", &"dano_gravedad_pct"],
+		&"dano_oscuridad_pct", &"dano_arcano_pct", &"dano_gravedad_pct", &"dano_total_pct", &"golpe_fuego", &"golpe_hielo",
+		&"golpe_electricidad", &"golpe_veneno", &"golpe_sangrado", &"dano_veneno_pct", &"dano_sangrado_pct"],
 	"Defensa": [&"armadura", &"bloqueo_pct", &"res_control", &"resist_fuego", &"resist_hielo", &"resist_electricidad",
 		&"resist_oscuridad", &"resist_arcano", &"resist_gravedad", &"robo_vida", &"espinas"],
 	"Exploración": [&"vel_mov", &"hallazgo_magico", &"oro_pct", &"xp_pct"]}
@@ -100,6 +102,7 @@ func _fill() -> void:
 	for v: VBoxContainer in columns:
 		v.size_flags_horizontal = SIZE_EXPAND_FILL
 		cols.add_child(v)
+	_damage(columns[0], now, next)
 	var i := 0
 	for group: String in GROUPS:
 		var col: VBoxContainer = columns[0 if i == 0 or i == 2 else 1]
@@ -118,4 +121,45 @@ func _fill() -> void:
 				line.add_child(UiKit.label("pasa a " + UiKit.stat_value(s, b), UiKit.SMALL + 1, UiKit.GOOD, UiKit.bold()))
 			col.add_child(line)
 		col.add_child(UiKit.spacer(Vector2(1, 12)))
+	_sets(columns[1])
 	panel.add_child(UiKit.scroll(cols))
+
+## Cuánto pegás en total y cuánto de eso viene de cada cosa que llevás puesta.
+func _damage(col: VBoxContainer, now: StatBlock, next: StatBlock) -> void:
+	var c := GameSession.character
+	var worn: ItemInstance = c.equipment.get(&"arma_principal")
+	var weapon := worn.definition() if worn and not worn.broken() else null
+	var a := DamageSheet.of(now, weapon)
+	var b := DamageSheet.of(next, weapon)
+	col.add_child(UiKit.title("Daño"))
+	col.add_child(UiKit.rule())
+	for q: Array in [["golpe", "Golpe de tu arma"], ["segundo", "Por segundo"], ["hechizo", "Hechizo básico"]]:
+		var line := UiKit.hbox(10)
+		line.add_child(UiKit.wrap_label(q[1], UiKit.SMALL + 1))
+		var same := roundi(a[q[0]]) == roundi(b[q[0]])
+		line.add_child(UiKit.label(str(roundi(a[q[0]])), UiKit.SMALL + 1, UiKit.BONE if same else UiKit.ASH, UiKit.bold()))
+		if not same:
+			line.add_child(UiKit.label("pasa a %d" % roundi(b[q[0]]), UiKit.SMALL + 1, UiKit.GOOD, UiKit.bold()))
+		col.add_child(line)
+	var parts := DamageSheet.by_piece(c).filter(func(p: Dictionary) -> bool: return p.golpe >= 0.5 or p.hechizo >= 0.5)
+	if not parts.is_empty():
+		col.add_child(UiKit.spacer(Vector2(1, 4)))
+		col.add_child(UiKit.label("Qué suma cada cosa (golpe / hechizo)", UiKit.SMALL, UiKit.ASH))
+		for p: Dictionary in parts:
+			var it: ItemInstance = p.item
+			var line := UiKit.hbox(10)
+			line.add_child(UiKit.wrap_label(it.display_name(), UiKit.SMALL, UiKit.RARITY.get(it.rarity, UiKit.BONE)))
+			line.add_child(UiKit.label("+%d / +%d" % [maxi(0, roundi(p.golpe)), maxi(0, roundi(p.hechizo))], UiKit.SMALL, UiKit.BONE, UiKit.bold()))
+			col.add_child(line)
+	col.add_child(UiKit.spacer(Vector2(1, 12)))
+
+func _sets(col: VBoxContainer) -> void:
+	var mine: Array = Database.all(&"collection").filter(func(s: CollectionDefinition) -> bool: return U.pieces_worn(s) > 0)
+	if mine.is_empty():
+		return
+	mine.sort_custom(func(a: CollectionDefinition, b: CollectionDefinition) -> bool: return U.pieces_worn(a) > U.pieces_worn(b))
+	col.add_child(UiKit.title("Conjuntos"))
+	col.add_child(UiKit.rule())
+	for s: CollectionDefinition in mine:
+		U.set_block(col, s, false)
+		col.add_child(UiKit.spacer(Vector2(1, 8)))

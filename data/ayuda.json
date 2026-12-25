@@ -36,7 +36,10 @@
   ]},
   {"id": "rarezas", "titulo": "Rarezas", "entradas": [
    {"titulo": "Común, mágico, raro", "texto": "Gris, azul y amarillo. Cada escalón suma afijos."},
-   {"titulo": "Legendario y mítico", "texto": "Naranja y carmesí. Cambian cómo funciona una habilidad. Solo podés llevar un mítico."}
+   {"titulo": "Conjunto", "texto": "Verde. Seis piezas que se potencian: con 2, 4 y 6 puestas activan efectos nuevos, como veneno, explosiones o rayos. Las dejan los enemigos de élite, los que tienen nombre, los cofres y varias misiones. Qué hace cada cantidad se lee en la pieza y en Personaje."},
+   {"titulo": "Legendario y mítico", "texto": "Naranja y carmesí. Cambian cómo funciona una habilidad. Solo podés llevar un mítico."},
+   {"titulo": "Cuánto pegás", "texto": "El arma pone el daño del golpe. La placa sube el daño con armas, el cuero los críticos y la túnica los hechizos. En Personaje ves tu daño y cuánto suma cada cosa que llevás puesta. En el inventario, cuánto cambia antes de ponértela."},
+   {"titulo": "Daño por golpe", "texto": "Algunas armas, guantes y joyas suman fuego, hielo, electricidad, veneno o sangrado a cada golpe. El veneno y el sangrado se acumulan hasta cinco veces."}
   ]},
   {"id": "muerte", "titulo": "Muerte", "entradas": [
    {"titulo": "Al caer", "texto": "Volvés al último santuario. El equipo pierde durabilidad y, en expedición, perdés la mitad de los recursos sin asegurar. La penalidad se puede desactivar en Opciones."},

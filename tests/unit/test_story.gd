@@ -93,7 +93,7 @@ func test_counts_and_references() -> void:
 
 func _check_rewards(where: String, r: Dictionary) -> void:
 	for i: String in r.get("items", []):
-		ok(Database.get_def(&"item", StringName(i)) != null or Database.get_def(&"legendary", StringName(i)) != null, "%s: premio %s" % [where, i])
+		ok(i == "conjunto" or Database.get_def(&"item", StringName(i)) != null or Database.get_def(&"legendary", StringName(i)) != null, "%s: premio %s" % [where, i])
 	for i: String in r.get("runes", []):
 		ok(Database.get_def(&"rune", StringName(i)) != null, "%s: runa %s" % [where, i])
 

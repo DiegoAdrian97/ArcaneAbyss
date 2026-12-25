@@ -219,11 +219,14 @@ func _give(rewards: Dictionary) -> void:
 			_c.recipes.append(StringName(r))
 
 ## id de objeto o de legendario. Si no entra en el inventario, va al baúl.
+## "conjunto" = una pieza de conjunto de tu nivel, tirando a completar lo que ya usás.
 func _give_item(id: StringName) -> void:
 	var leg := Database.get_def(&"legendary", id) as LegendaryDefinition
 	var it: ItemInstance
 	if leg:
 		it = LootService.make_item(leg.item_base, _c.level, &"mitico" if leg.mythic else &"legendario", null, id)
+	elif id == &"conjunto":
+		it = LootService.make_set_piece(maxi(_c.level, 5), LootService.seeded(randi()))
 	else:
 		it = LootService.make_item(id, _c.level)
 	if it == null:

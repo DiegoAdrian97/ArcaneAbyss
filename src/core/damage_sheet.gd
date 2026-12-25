@@ -25,7 +25,7 @@ static func of(s: StatBlock, weapon: ItemDefinition) -> Dictionary:
 		if n > 0.0:
 			extra[stat] = n
 			added += n
-	var spell := Formulas.BASE_POWER * (1.0 + s.get_stat(&"poder_magico") / 100.0)
+	var spell := Formulas.BASE_POWER * (1.0 + s.get_stat(&"poder_magico") / 100.0) * (1.0 + s.get_stat(&"dano_hechizo_pct") / 100.0)
 	var element_pct := s.get_stat(StringName("dano_%s_pct" % weapon.element)) if weapon and weapon.element != &"" else 0.0
 	var hit := s.get_stat(&"dano_arma") * (1.0 + s.get_stat(&"dano_arma_pct") / 100.0)
 	if kind in [&"baston", &"varita"]:

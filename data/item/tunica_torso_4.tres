@@ -9,7 +9,8 @@ category = &"armadura"
 base_stats = Dictionary[StringName, float]({
 &"armadura": 1.1,
 &"mana_max": 8.4,
-&"poder_magico": 2.2
+&"poder_magico": 2.2,
+&"dano_hechizo_pct": 9.5
 })
 level_req = 65
 icon_path = "res://assets/textures/iconos/tunica_torso_4.png"
