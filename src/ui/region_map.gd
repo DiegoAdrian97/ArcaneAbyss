@@ -212,7 +212,7 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), UiKit.OBSIDIAN)
 	for sheet: Array in _sheets:
 		var area: Rect2 = sheet[1]
-		draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false)
+		draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false, Color.WHITE if area.size.x <= SPAN else Color(0.62, 0.62, 0.6))
 	if _sheets.is_empty() and _dungeon.is_empty():
 		_label(size / 2.0, 20.0, "Nadie dibujó este lugar.", UiKit.ASH, true)
 	for r: Dictionary in _dungeon.get("rooms", []):

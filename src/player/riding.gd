@@ -6,7 +6,8 @@ extends Node
 signal mounted(id: StringName)
 signal dismounted()
 
-const EYE := 0.75 ## ojos por encima del asiento
+const EYE := 0.6 ## ojos por encima del asiento
+const AHEAD := 0.35 ## el animal se dibuja un poco adelante: así se le ven la cabeza y las orejas
 const HOLD := 0.35
 const REACH := 4.0 ## a esta distancia un toque ya sube
 const LOST := 60.0
@@ -154,7 +155,6 @@ func mount(which: StringName) -> void:
 	body.height = 2.3
 	_set_body(body)
 	player.floor_max_angle = deg_to_rad(def.slope)
-	look.once(&"call" if Time.get_ticks_msec() % 3 == 0 else &"")
 	AudioService.play(StringName("montura_%s" % id), player.global_position)
 	QuestService.notify(&"tutorial_action", &"montar")
 	_chip()
@@ -433,7 +433,7 @@ func _process(delta: float) -> void:
 		var fwd := (-tilt.z).slide(_slope).normalized()
 		tilt = Basis.looking_at(fwd, _slope.lerp(Vector3.UP, 0.4).normalized())
 		look.gait(pace, delta, _burst > 0.0 and id == &"buey")
-	look.global_transform = Transform3D(tilt, at)
+	look.global_transform = Transform3D(tilt, at - tilt.z * AHEAD)
 
 ## Alto se abre la niebla y se ve el continente.
 func _haze(delta: float) -> void:
@@ -450,7 +450,7 @@ func _chip() -> void:
 		return
 	var text: String = Mounts.DEFS[id].name
 	if breath < 0.99:
-		text += " · aliento %d %%" % roundi(breath * 100.0)
+		text += " · aliento %d %%" % (roundi(breath * 20.0) * 5)
 	if _cd > 0.0:
 		text += " · %d s" % ceili(_cd)
 	GameSession.add_buff(&"montura", {}, 1.0, text)

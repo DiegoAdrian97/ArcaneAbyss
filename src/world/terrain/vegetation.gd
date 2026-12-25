@@ -186,7 +186,7 @@ func _add_species(m: Dictionary, list: PackedFloat32Array, species: String) -> v
 			near_mm[cell].append(shade)
 	if float(cls[2]) > 0.0 and lods[2] != null:
 		for cell: Vector2i in far:
-			far_mm[cell] = [_batch(lods[2], far[cell], cls[1], cls[2], false)]
+			far_mm[cell] = [_batch(proxy if proxy != null else lods[2], far[cell], cls[1], cls[2], false)] # con la copa acostada: volando, dos planos cruzados no tapan nada
 	for t in mine:
 		for part: Array in [[near_mm, t["near"]], [far_mm, t["far"]]]:
 			for mmi: MultiMeshInstance3D in (part[0] as Dictionary).get(part[1][0], []):

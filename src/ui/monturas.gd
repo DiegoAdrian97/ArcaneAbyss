@@ -5,6 +5,7 @@ var selected: StringName
 var _detail: VBoxContainer
 var _stage: SubViewport
 var _look: MountLook
+var _cam: Camera3D
 
 func _init() -> void:
 	title = "Monturas"
@@ -45,12 +46,11 @@ func _fill() -> void:
 	_stage.transparent_bg = true
 	_stage.msaa_3d = Viewport.MSAA_2X
 	frame.add_child(_stage)
-	var cam := Camera3D.new()
-	cam.fov = 32.0
-	cam.position = Vector3(0, 1.7, 8.2)
-	cam.rotation_degrees.x = -4.0
-	_stage.add_child(cam)
-	for l: Array in [[Vector3(-35, 40, 0), Color(1.0, 0.86, 0.68), 2.2], [Vector3(-10, -140, 0), Color(0.5, 0.62, 1.0), 1.4]]:
+	_cam = Camera3D.new()
+	_cam.fov = 32.0
+	_cam.rotation_degrees.x = -5.0
+	_stage.add_child(_cam)
+	for l: Array in [[Vector3(-35, 40, 0), Color(1.0, 0.86, 0.68), 2.2], [Vector3(-20, -150, 0), Color(0.62, 0.7, 1.0), 0.45], [Vector3(-12, -30, 0), Color(1.0, 0.9, 0.8), 0.7]]:
 		var lamp := DirectionalLight3D.new()
 		lamp.rotation_degrees = l[0]
 		lamp.light_color = l[1]
@@ -83,6 +83,7 @@ func _show_detail() -> void:
 	_look.rotation.y = 2.4
 	_stage.add_child(_look)
 	_look.loop(&"idle")
+	_cam.position = Vector3(0, 1.55, 6.6 if selected == &"grifo" else 5.4)
 	var def: Dictionary = Mounts.DEFS[selected]
 	var mine := Mounts.owned(selected)
 	_detail.add_child(UiKit.wrap_label("%s, %s" % [def.name, String(def.kind).to_lower()] if mine else def.kind, UiKit.H2, UiKit.BONE, 0.0, UiKit.display()))

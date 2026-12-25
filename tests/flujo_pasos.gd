@@ -59,6 +59,26 @@ func _ready() -> void:
 				for a_: Node in get_tree().get_nodes_in_group(&"atmosfera"):
 					(a_ as Atmosphere).altitude = 100.0
 				await _frames(8)
+			"montar": # id: arriba de una
+				GameSession.set_flag(Mounts.flag(StringName(v)), true)
+				World.current.player.riding.dismount(true)
+				World.current.player.riding.mount(StringName(v))
+				await _frames(20)
+			"suelta": # id: parada adelante, para mirarla
+				GameSession.set_flag(Mounts.flag(StringName(v)), true)
+				var pl2: Player = World.current.player
+				var spot := pl2.global_position - pl2.global_basis.z * (5.5 if v == "grifo" else 3.6)
+				spot.y = World.ground_y(spot) + 0.1
+				MountActor.stand(StringName(v), MountLook.make(StringName(v)), spot, pl2.rotation.y + 2.2)
+				await _frames(20)
+			"galope": # cuadros corriendo hacia donde mira
+				Input.action_press(&"mover_adelante")
+				Input.action_press(&"correr")
+				await _frames(v.to_int())
+			"soltar":
+				Input.action_release(&"mover_adelante")
+				Input.action_release(&"correr")
+				await _frames(30)
 			"cripta":
 				await SceneRouter.goto_dungeon({&"id": &"cripta_fractura", &"active": true, &"seed": 7, &"stratum": 0, &"depth": 1, &"modifiers": []})
 				await _frames(4)

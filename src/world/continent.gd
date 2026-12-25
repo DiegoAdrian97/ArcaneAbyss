@@ -17,6 +17,9 @@ const LOOT := "res://assets/models/env/botin/"
 var regions: Dictionary[StringName, Region] = {}
 var _held: Dictionary[String, Resource] = {}
 var _tick := 0.0
+var _task := -1 ## hilo que arma la región que viene
+var _coming: Array[Region] = []
+var _loose: Array[Array] = [] ## [nodo, padre] que todavía no entraron
 var _walls: Dictionary[String, StaticBody3D] = {}
 
 static func origin_of(id: StringName) -> Vector3:
@@ -48,6 +51,26 @@ func _ready() -> void:
 	if ResourceLoader.exists(FAR_LAND):
 		add_child((load(FAR_LAND) as PackedScene).instantiate())
 
+## Si se entra a una mazmorra con la vecina a medio armar, lo que quedó suelto se borra acá.
+func _exit_tree() -> void:
+	if _task >= 0:
+		_discard(_task, _coming)
+		_coming = []
+	for left in _loose:
+		(left[0] as Node).free()
+	_loose.clear()
+	for r in _coming:
+		r.free()
+	_coming.clear()
+
+## Sin esperar: el hilo necesita al cuadro principal para crear mallas, y esperarlo acá los traba a los dos.
+static func _discard(task: int, box: Array[Region]) -> void:
+	while not WorkerThreadPool.is_task_completed(task):
+		await (Engine.get_main_loop() as SceneTree).process_frame
+	WorkerThreadPool.wait_for_task_completion(task)
+	for r in box:
+		r.free()
+
 func height_at(x: float, z: float) -> float:
 	for r: Region in regions.values():
 		if r.contains(x, z):
@@ -73,21 +96,19 @@ func _bring(def: RegionDefinition) -> void:
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return
-	var box: Array[Region] = []
-	var task := WorkerThreadPool.add_task(func() -> void:
+	var box := _coming
+	_task = WorkerThreadPool.add_task(func() -> void:
 		var r := scene.instantiate() as Region
 		r.position = def.origin
 		r.prepare()
 		box.append(r))
-	while not WorkerThreadPool.is_task_completed(task):
+	while not WorkerThreadPool.is_task_completed(_task):
 		await get_tree().process_frame
 		if not is_inside_tree():
-			break
-	WorkerThreadPool.wait_for_task_completion(task)
-	var region := box[0]
-	if not is_inside_tree():
-		region.free()
-		return
+			return
+	WorkerThreadPool.wait_for_task_completion(_task)
+	_task = -1
+	var region := _coming[0]
 	# La atmósfera es una sola y ya está puesta.
 	for a: Node in region.find_children("*", "Atmosphere", true, false):
 		a.free()
@@ -105,11 +126,10 @@ func _bring(def: RegionDefinition) -> void:
 	for path in paths:
 		await _load(path)
 		if not is_inside_tree():
-			region.free()
 			return
 	for n in people:
 		homes[n].remove_child(n)
-	var parts: Array[Array] = [] ## [nodo, padre], en orden: los barrios, casa por casa
+	var parts := _loose # en orden: los barrios, casa por casa
 	for p in region.get_children():
 		region.remove_child(p)
 		parts.append([p, region])
@@ -121,19 +141,18 @@ func _bring(def: RegionDefinition) -> void:
 		parts.append([n, homes[n]])
 	region.piecemeal = true
 	add_child(region)
-	var i := 0
-	while i < parts.size():
+	_coming.clear()
+	parts.reverse()
+	while not parts.is_empty():
 		var start := Time.get_ticks_usec()
-		while i < parts.size() and Time.get_ticks_usec() - start < BUDGET * 1000.0:
-			var node: Node = parts[i][0]
+		while not parts.is_empty() and Time.get_ticks_usec() - start < BUDGET * 1000.0:
+			var next: Array = parts.pop_back()
+			var node: Node = next[0]
 			node.owner = null
-			(parts[i][1] as Node).add_child(node)
+			(next[1] as Node).add_child(node)
 			MaterialLibrary.apply(node)
-			i += 1
 		await get_tree().process_frame
 		if not is_inside_tree():
-			for left: Array in parts.slice(i):
-				left[0].free()
 			return
 	region.settle()
 	add(region)

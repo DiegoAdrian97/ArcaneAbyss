@@ -59,8 +59,6 @@ func _run() -> void:
 	check(not Expedition.active(), "la expedición terminó")
 	await _tell(&"vera", &"a13_bajada", "Anda. Rechina un poco.", "La próxima bajás vos.")
 
-	await _cross("puerta_norte", &"valle", "salida_sur")
-	await _cross("salida_sur", &"ciudad", "")
 	print("ascensor: %d bien, %d fallas" % [passes, fails.size()])
 	SaveService.delete(SLOT)
 	get_tree().quit(1 if fails else 0)
@@ -113,21 +111,3 @@ func _die() -> void:
 	await frames(60)
 	await loaded()
 	await frames(300)
-
-## Camina hasta el portal de la región, cruza y mira dónde cae.
-func _cross(portal: String, to: StringName, near: String) -> void:
-	var gate: Portal = null
-	for n: Node in get_tree().get_nodes_in_group(&"interactable"):
-		if n is Portal and (n as Portal).kind == "region" and (n as Portal).target == to:
-			gate = n
-	if not check(gate != null, "%s: hay camino a %s" % [portal, to]):
-		return
-	await teleport(gate.global_position + gate.global_basis.z * 2.0 + Vector3.UP * 0.4)
-	await use(gate, "cruzar a " + to)
-	await frames(10)
-	await loaded()
-	check(GameSession.world.region == to and World.current.level_root is Region, "se llega a " + to, String(GameSession.world.region))
-	await frames(120)
-	check(player.is_on_floor() and not player.dead, "de pie al llegar", str(player.global_position.round()))
-	if near != "":
-		check(flat_dist(player.global_position, pos_of(near)) < 30.0, "cerca de " + near, str(player.global_position.round()))

@@ -73,6 +73,11 @@ func text_of(id: StringName) -> String:
 		&"mapa": return "{mapa} abre el mapa."
 		&"luz": return "{luz} enciende una luz que te acompaña."
 		&"definitiva": return "{definitiva} desata tu definitiva: ya está cargada."
+		&"montar_caballo": return "{correr} galopa, {esquivar} arranca de golpe, {montura} baja. Mantené {montura} para elegir otra montura."
+		&"montar_buey": return "{esquivar} embiste. En las alforjas, atrás, está tu baúl. {montura} baja."
+		&"montar_pantera": return "{esquivar} salta sobre el enemigo que mirás. {saltar} trepa lo que otros no. {montura} baja."
+		&"montar_grifo": return "{saltar} levanta vuelo. {montura} baja, en tierra."
+		&"volar": return "Va hacia donde mirás. {saltar} sube, {mover_atras} frena y baja, {correr} apura."
 	return ""
 
 func _potion() -> String:
@@ -136,6 +141,8 @@ func tick(delta: float) -> void:
 	var p := GameSession.player as Player
 	if is_instance_valid(p) and p.ultimate_charge >= 1.0:
 		offer(&"definitiva")
+	if is_instance_valid(p) and p.riding.active():
+		offer(&"volar" if p.riding.flying else StringName("montar_" + p.riding.id))
 	if _text != "":
 		_left -= delta
 		var s := QuestService.current_step(_quest) if _quest != &"" else null

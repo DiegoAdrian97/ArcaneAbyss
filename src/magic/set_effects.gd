@@ -32,7 +32,7 @@ const SETS := "res://src/magic/sets/%s.gd"
 ## Los bonos que juntan cargas se van con las piezas que los dan.
 const STACKING := {&"cj_brasa": &"cj_fuego_6", &"cj_frenesi": &"cj_sangre_6", &"cj_prisma": &"cj_color_4"}
 const STEADY: Array[StringName] = [&"cj_coro", &"cj_carga", &"cj_rencor", &"cj_lodo_viejo_6", &"cj_la_sed_4", &"cj_penitente_2",
-	&"cj_rey_quieto_4", &"cj_muda_serpiente_6", &"cj_yunque_martillo_4", &"cj_corona_nadie_4", &"cj_espejo_roto_4"] ## Duran mientras se cumpla la condición: el HUD no les cuenta segundos.
+	&"cj_rey_quieto_4", &"cj_muda_serpiente_6", &"cj_yunque_martillo_4", &"cj_corona_nadie_4", &"cj_espejo_roto_4", &"montura"] ## Duran mientras se cumpla la condición: el HUD no les cuenta segundos.
 const BURN_STACKS := 5.0
 const RIPPLE := 0.12 ## Las explosiones en cadena salen una detrás de otra.
 

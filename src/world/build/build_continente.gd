@@ -56,12 +56,12 @@ func _trees(root: Node3D) -> void:
 		(cells.get_or_add(Vector3i(floori(list[i] / 128.0), floori(list[i + 2] / 128.0), kind), []) as Array).append(
 			Transform3D(Basis(Vector3.UP, list[i + 3]).scaled(Vector3.ONE * list[i + 4]), Vector3(list[i], list[i + 1], list[i + 2])))
 	for cell: Vector3i in cells:
-		var lods: Array = Vegetation.model(["arbol_bosque_a", "arbol_bosque_b", "arbol_bosque_c"][cell.z]).lods
+		var tree := Vegetation.model(["arbol_bosque_a", "arbol_bosque_b", "arbol_bosque_c"][cell.z])
 		var all: Array = cells[cell]
 		var center: Vector3 = (all[0] as Transform3D).origin
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.mesh = lods[2]
+		mm.mesh = tree.shadow
 		mm.instance_count = all.size()
 		for i in all.size():
 			var xf: Transform3D = all[i]

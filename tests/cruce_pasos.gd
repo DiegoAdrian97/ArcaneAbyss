@@ -18,7 +18,6 @@ func _run() -> void:
 		await get_tree().process_frame
 		var ms := (Time.get_ticks_usec() - f) / 1000.0
 		if ms > 25.0:
-			print("PARTE cuadro %.0f en %d (física %.0f, proceso %.0f)" % [ms, Time.get_ticks_msec(), Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0, Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0])
 			spikes.append(snappedf(ms, 0.1))
 		worst = maxf(worst, ms)
 	check(c.regions.has(&"ciudad"), "la ciudad llega sola", "%d ms" % (Time.get_ticks_msec() - t0))
@@ -44,6 +43,13 @@ func _run() -> void:
 	var e := c.edge(Vector3(0, 60, 700))
 	check(absf(e.left - (768 - 7 - 700)) < 0.1 and e.back == Vector3(0, 0, -1), "borde sur", str(e))
 	check(c.edge(Vector3(0, 60, 256)).left > 200.0, "entre las dos no hay borde", str(c.edge(Vector3(0, 60, 256))))
+	# Entrar a una mazmorra con la vecina a medio armar no deja nada colgado.
+	for wait: int in [1, 40, 160]:
+		await SceneRouter.goto_region(&"valle", &"inicio")
+		await frames(wait)
+		await SceneRouter.goto_dungeon({&"id": &"cripta_fractura", &"active": true, &"seed": 7, &"stratum": 0, &"depth": 1, &"modifiers": []})
+		await frames(30)
+		check(World.current.continent == null and World.current.get_children().filter(func(n: Node) -> bool: return n is Region or n is Continent).is_empty(), "a la mazmorra a los %d cuadros" % wait)
 	print("cruce: %d bien, %d fallas" % [passes, fails.size()])
 	SaveService.delete(SLOT)
 	get_tree().quit(1 if fails else 0)
