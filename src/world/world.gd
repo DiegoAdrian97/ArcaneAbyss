@@ -9,6 +9,8 @@ const AGGRO_RANGE := 35.0
 const CLOSE_RANGE := 6.0
 
 static var current: World
+## Las capturas lo apagan: precalentar todos los efectos no entra en la memoria de una máquina sin placa.
+static var warm := true
 
 @onready var actors: Node3D = $actors
 @onready var effects: Node3D = $effects
@@ -65,11 +67,17 @@ func clear() -> void:
 		level_root = null
 	player = null
 
+## Lo anterior se libera al final del cuadro: cargar encima tendría dos regiones enteras en la memoria de la placa.
+func _let_go() -> void:
+	for i in 2:
+		await get_tree().process_frame
+
 func region_def() -> RegionDefinition:
 	return Database.get_def(&"region", GameSession.world.region) as RegionDefinition
 
 func load_region(id: StringName, entry: StringName = &"inicio") -> void:
 	clear()
+	await _let_go()
 	GameSession.world.region = id
 	var def := region_def()
 	if def and ResourceLoader.exists(def.scene_path):
@@ -98,6 +106,7 @@ func load_region(id: StringName, entry: StringName = &"inicio") -> void:
 
 func load_dungeon(params: Dictionary) -> void:
 	clear()
+	await _let_go()
 	if ResourceLoader.exists(DUNGEON):
 		level_root = (load(DUNGEON) as GDScript).new() as Node3D
 		add_child(level_root)
@@ -169,7 +178,7 @@ func travel(shrine_uid: StringName) -> bool:
 ## Dibuja una vez, detrás de la pantalla de carga, lo que aparece peleando: si no, el primer golpe o
 ## hechizo congela el juego mientras la placa compila.
 func _warm_up(boss: StringName = &"") -> void:
-	if DisplayServer.get_name() == "headless" or player == null:
+	if DisplayServer.get_name() == "headless" or player == null or not warm:
 		return
 	var holder := Node3D.new()
 	player.head.add_child(holder)

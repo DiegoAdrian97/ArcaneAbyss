@@ -1,10 +1,11 @@
 extends Node
-## Recorrido real con capturas: gd flujo <carpeta> <paso>…  Pasos: menu | juego | hora=H | ir=x,z,yaw[,pitch] | cripta[=sala] | ui=pantalla | foto=nombre | esperar=n | accion=nombre | mision=limpiar | mision=id,estado,paso,progreso | enemigo=id | nivel=n | estado=id | conjunto=id | rematar[=cuadros] | estallido=elemento
+## Recorrido real con capturas: gd flujo <carpeta> <paso>…  Pasos: menu | juego | region=id[,entrada] | hora=H | ir=x,z,yaw[,pitch] | cripta[=sala] | ui=pantalla | foto=nombre | esperar=n | accion=nombre | mision=limpiar | mision=id,estado,paso,progreso | enemigo=id | nivel=n | estado=id | conjunto=id | rematar[=cuadros] | estallido=elemento
 var dir := ""
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var a := OS.get_cmdline_user_args()
 	dir = a[0]
+	World.warm = false
 	DirAccess.make_dir_recursive_absolute(dir)
 	await get_tree().process_frame
 	for s: String in a.slice(1):
@@ -17,7 +18,12 @@ func _ready() -> void:
 				await _frames(6)
 			"juego":
 				GameSession.new_game(1, "Prueba", &"normal")
+				if v != "": # juego=ciudad: arranca directo en esa región
+					GameSession.world.region = StringName(v)
 				await SceneRouter.start_game(1)
+				await _frames(4)
+			"region": # id[,entrada]
+				await SceneRouter.goto_region(StringName(v.get_slice(",", 0)), StringName(v.get_slice(",", 1)) if "," in v else &"inicio")
 				await _frames(4)
 			"hora":
 				GameSession.world.hour = v.to_float()
@@ -113,6 +119,13 @@ func _ready() -> void:
 				var eye := World.current.player
 				SpellVfx.gear_burst(StringName(v), eye.global_position - eye.global_basis.z * 5.0 + Vector3.UP * 0.6, 3.5)
 				await _frames(2)
+			"medir":
+				var r := RenderingServer
+				print("MEDIDA %s: video %d MB, texturas %d MB, mallas %d MB, RAM %d MB, triángulos %d mil, dibujos %d, objetos %d" % [v,
+					r.get_rendering_info(r.RENDERING_INFO_VIDEO_MEM_USED) / 1048576, r.get_rendering_info(r.RENDERING_INFO_TEXTURE_MEM_USED) / 1048576,
+					r.get_rendering_info(r.RENDERING_INFO_BUFFER_MEM_USED) / 1048576, OS.get_static_memory_usage() / 1048576,
+					r.get_rendering_info(r.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1000, r.get_rendering_info(r.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+					r.get_rendering_info(r.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME)])
 			"oclusion":
 				get_viewport().use_occlusion_culling = v == "1"
 				await _frames(2)

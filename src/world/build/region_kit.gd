@@ -309,6 +309,26 @@ func smoke(parent: Node3D, x: float, z: float, dy: float, amount: int = 28, size
 	add(parent, p, x, z, 0.0, dy, "Humo")
 
 
+## Invisible box that hides whatever is behind it: what lets a whole town run on a modest card.
+func occluder(parent: Node3D, size: Vector3, x: float, z: float, yaw: float, dy: float = 0.0) -> void:
+	var o := OccluderInstance3D.new()
+	var shape := BoxOccluder3D.new()
+	shape.size = size
+	o.occluder = shape
+	add(parent, o, x, z, yaw, dy + size.y * 0.5, "Tapa")
+
+
+## Position of a named marker inside an art model already placed, in the space of the model's parent.
+static func mark(piece_node: Node3D, name: String) -> Vector3:
+	var m := piece_node.find_child(name, true, false) as Node3D
+	var xf := Transform3D.IDENTITY
+	var n: Node3D = m
+	while n != null and n != piece_node.get_parent():
+		xf = n.transform * xf
+		n = n.get_parent() as Node3D
+	return xf.origin
+
+
 # ------------------------------------------------------------------ gameplay nodes
 
 func interact(parent: Node3D, node: Interactable, uid: String, x: float, z: float, yaw: float = 0.0, dy: float = 0.0) -> Interactable:

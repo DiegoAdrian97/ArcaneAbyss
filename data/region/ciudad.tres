@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_l4f1j")
 scene_path = "res://scenes/regions/ciudad.tscn"
-level_min = 10
-level_max = 35
+level_min = 20
+level_max = 32
 music = &"ciudad"
 ambience_day = Array[StringName]([&"ciudad"])
 ambience_night = Array[StringName]([&"ciudad"])

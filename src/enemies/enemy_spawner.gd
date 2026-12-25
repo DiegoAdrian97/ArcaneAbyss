@@ -24,6 +24,8 @@ const SUFFIX := {&"marjal": "pantano", &"cordillera": "hielo", &"abismo": "vacio
 @export var radius: float = 6.0
 ## Solo mientras esta misión está activa (vacío = siempre).
 @export var only_quest: StringName
+## El grupo se va para siempre cuando este flag está puesto (vacío = nunca).
+@export var until_flag: StringName
 
 var alive: Array[Enemy] = []
 var _quest_step := ""
@@ -89,6 +91,8 @@ func _physics_process(delta: float) -> void:
 
 ## Hoy, a esta hora y con estas misiones, ¿tiene que haber grupo?
 func wanted() -> bool:
+	if until_flag != &"" and GameSession.flag(until_flag, false):
+		return false
 	return only_quest == &"" or QuestService.state(only_quest) == &"activa"
 
 func spawn_group() -> void:

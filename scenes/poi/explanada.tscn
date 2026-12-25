@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/estanteria.glb" id="1_jgxoc"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/mesa.glb" id="2_sjc51"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/silla.glb" id="3_htklb"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/caja.glb" id="4_cek11"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/baul.glb" id="5_opsaa"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ciudad/reja_ornamental.glb" id="6_dotxo"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ciudad/farol_arcano.glb" id="7_10t6c"]
+[ext_resource type="Script" path="res://src/world/build/note.gd" id="8_j3ert"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="9_s1x3f"]
+
+[node name="Explanada" type="Node3D" unique_id=1593190413]
+
+[node name="estanteria" parent="." unique_id=975772430 instance=ExtResource("1_jgxoc")]
+transform = Transform3D(0.3623577, 0, 0.9320391, 0, 1, 0, -0.9320391, 0, 0.3623577, -8.5, -0.033000946, -6)
+
+[node name="estanteria2" parent="." unique_id=241644106 instance=ExtResource("1_jgxoc")]
+transform = Transform3D(0.21900666, 0, 0.9757234, 0, 1, 0, -0.9757234, 0, 0.21900666, -10, -0.01808548, -2.5999985)
+
+[node name="estanteria3" parent="." unique_id=162087435 instance=ExtResource("1_jgxoc")]
+transform = Transform3D(0.3623577, 0, -0.9320391, 0, 1, 0, 0.9320391, 0, 0.3623577, 8.5, -0.048926353, -6)
+
+[node name="estanteria4" parent="." unique_id=1514492664 instance=ExtResource("1_jgxoc")]
+transform = Transform3D(0.21900666, 0, -0.9757234, 0, 1, 0, 0.9757234, 0, 0.21900666, 10, -0.076164246, -2.5999985)
+
+[node name="mesa" parent="." unique_id=79936195 instance=ExtResource("2_sjc51")]
+transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, -4.6, -0.007896423, -7.5)
+
+[node name="silla" parent="." unique_id=1655368754 instance=ExtResource("3_htklb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, -0.0020217896, -6.0999985)
+
+[node name="mesa2" parent="." unique_id=1429769040 instance=ExtResource("2_sjc51")]
+transform = Transform3D(0.9950042, 0, -0.09983342, 0, 1, 0, 0.09983342, 0, 0.9950042, 4.8, 0.010375977, -7.5)
+
+[node name="silla2" parent="." unique_id=325335822 instance=ExtResource("3_htklb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.0041980743, -6.0999985)
+
+[node name="mesa3" parent="." unique_id=217596226 instance=ExtResource("2_sjc51")]
+transform = Transform3D(0.0707372, 0, 0.997495, 0, 1, 0, -0.997495, 0, 0.0707372, -4, 0.014410019, -1.7999992)
+
+[node name="caja" parent="." unique_id=1810059075 instance=ExtResource("4_cek11")]
+transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, 7, -0.026313782, -0.5)
+
+[node name="baul" parent="." unique_id=110707555 instance=ExtResource("5_opsaa")]
+transform = Transform3D(0.7648422, 0, 0.64421767, 0, 1, 0, -0.64421767, 0, 0.7648422, -7.4, 0.0126514435, 0)
+
+[node name="reja_ornamental" parent="." unique_id=1587969474 instance=ExtResource("6_dotxo")]
+transform = Transform3D(0.0007962743, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, 0.0007962743, -12.6, -0.044758797, -0.5999985)
+
+[node name="reja_ornamental2" parent="." unique_id=487713969 instance=ExtResource("6_dotxo")]
+transform = Transform3D(0.0007962743, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, 0.0007962743, -12.6, -0.038126945, 2.4000015)
+
+[node name="farol_arcano" parent="." unique_id=27505270 instance=ExtResource("7_10t6c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, -0.04949379, -11)
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1216150908 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 4.350506, -11)
+light_color = Color(1, 0.7, 0.55, 1)
+light_energy = 1.7
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 12.0
+
+[node name="reja_ornamental3" parent="." unique_id=2132768133 instance=ExtResource("6_dotxo")]
+transform = Transform3D(0.0007962743, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, 0.0007962743, 12.6, -0.11921024, -0.5999985)
+
+[node name="reja_ornamental4" parent="." unique_id=1127392434 instance=ExtResource("6_dotxo")]
+transform = Transform3D(0.0007962743, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, 0.0007962743, 12.6, -0.10500336, 2.4000015)
+
+[node name="farol_arcano2" parent="." unique_id=476837472 instance=ExtResource("7_10t6c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, -0.021818161, -11)
+
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=599535263 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 4.3781815, -11)
+light_color = Color(1, 0.7, 0.55, 1)
+light_energy = 1.7
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 12.0
+
+[node name="nota_08" type="Area3D" parent="." unique_id=1814939094]
+transform = Transform3D(0.17012134, 0, -0.98542315, 0, 1, 0, 0.98542315, 0, 0.17012134, -4.6, 0.89011383, -8.099998)
+script = ExtResource("8_j3ert")
+dialogue_id = &"nota_08"
+uid = &"ciudad/nota_08"
+
+[node name="Luz3" type="OmniLight3D" parent="." unique_id=334477477 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+light_color = Color(0.9, 0.6, 1, 1)
+light_energy = 2.2
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 16.0
+
+[node name="Zona_biblioteca_agujas" type="Area3D" parent="." unique_id=1935075701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9991398, -4)
+script = ExtResource("9_s1x3f")
+reach_id = &"biblioteca_agujas"
+size = Vector3(26, 10, 14)
+title = "Biblioteca al aire"

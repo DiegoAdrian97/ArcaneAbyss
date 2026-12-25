@@ -1,0 +1,313 @@
+class_name PoiCiudad
+extends PoiBase
+## Ciudad de las Agujas inside the wall. The plan (houses, halls, wall) comes from tools/mundo/ciudad.py.
+
+const LAMP := Color(1.0, 0.7, 0.55)
+const MARKET := Vector2(45, 43)
+## [stall x, z, seller spot or ""]: all face the fountain of the market.
+const STALLS := [[36.5, 49.5, "mercado_armas"], [42.0, 54.0, "mercado_botica"], [50.0, 53.5, "mercado_joyas"], [55.0, 46.5, "mercado_telas"],
+	[54.5, 38.0, ""], [47.5, 33.0, ""]]
+## Solid part of each building: width, height, depth of the box that hides what is behind.
+const BODY := {"edificio_a": Vector3(7.6, 11.0, 7.6), "edificio_b": Vector3(8.4, 14.0, 7.6), "edificio_c": Vector3(9.4, 13.0, 8.6),
+	"sede_orden": Vector3(12.4, 9.0, 17.0), "sede_circulo": Vector3(13.0, 8.0, 13.0), "sede_liga": Vector3(12.0, 6.6, 10.0),
+	"aguja_a": Vector3(5.0, 30.0, 5.0), "aguja_b": Vector3(6.0, 46.0, 6.0), "aguja_c": Vector3(10.0, 60.0, 10.0)}
+
+var info: Dictionary
+var halls: Dictionary = {}
+
+
+func _poi(name: String, x: float = 0.0, z: float = 0.0) -> Node3D:
+	var p := Node3D.new()
+	p.name = name
+	p.position = Vector3(x, kit.y(x, z) if absf(x) + absf(z) > 20.0 else kit.y(40, 0), z)
+	return p
+
+
+func _lamp(p: Node3D, x: float, z: float, lit: bool = true) -> void:
+	kit.piece(p, ["farol_arcano"], x, z)
+	if lit:
+		kit.light(p, LAMP, 1.7, 12.0, x, z, 4.4)
+	clear(x, z, 0.6)
+
+
+# ------------------------------------------------------------------ wall and gates
+
+func murallas() -> Node3D:
+	var p := _poi("MurallasAgujas")
+	for w: Array in info["wall"]:
+		var kind: String = w[0]
+		var x: float = w[1]
+		var z: float = w[2]
+		var yaw: float = w[3]
+		match kind:
+			"machon": # pillar that closes the gap between gate wall and tower
+				kit.add(p, kit.block(Vector3(3.4, 11.4, 3.6), "piedra_sillar"), x, z, yaw, -0.3, "Machon")
+				kit.add(p, kit.box(Vector3(3.8, 0.5, 4.0), "marmol_aguja"), x, z, yaw, 11.0, "Cornisa")
+			"puerta_ciudad":
+				var gate := kit.piece(p, [kind], x, z, yaw)
+				var bars := gate.find_child("reja", true, false) as Node3D
+				if bars != null:
+					bars.position.y += 4.6 # raised
+					for shape: Node in bars.find_children("*", "CollisionShape3D", true, false):
+						(shape as CollisionShape3D).disabled = true
+				var out := Vector2(x, z).normalized()
+				for side: float in [-1.0, 1.0]:
+					var at := Vector2(x, z) - out * 6.0 + out.orthogonal() * side * 6.4
+					_lamp(p, at.x, at.y)
+				for side: float in [-1.0, 1.0]:
+					var at := Vector2(x, z) + out * 7.0 + out.orthogonal() * side * 6.0
+					brazier(p, at.x, at.y, 0.0, Color(1.0, 0.55, 0.25), 2.4)
+			_:
+				kit.piece(p, [kind], x, z, yaw)
+		if kind == "muralla":
+			kit.occluder(p, Vector3(11.6, 9.0, 2.0), x, z, yaw)
+		elif kind == "muralla_torre":
+			kit.occluder(p, Vector3(6.0, 17.0, 6.0), x, z, yaw)
+	return p
+
+
+# ------------------------------------------------------------------ houses, halls and spires
+
+func barrios() -> Node3D:
+	var p := _poi("BarriosAgujas")
+	for b: Array in info["buildings"]:
+		var kind: String = b[0]
+		var node := kit.piece(p, [kind], b[1], b[2], b[3])
+		var size: Vector3 = BODY[kind]
+		kit.occluder(p, size, b[1], b[2], b[3])
+		clear(b[1], b[2], maxf(size.x, size.z) * 0.72)
+		if kind.begins_with("sede") or kind == "aguja_c":
+			halls[kind] = p.position + node.position
+			for child: Node in node.find_children("spot_*", "", true, false) + node.find_children("luz_*", "", true, false):
+				halls[kind + "/" + child.name] = p.position + RegionKit.mark(node, child.name)
+	_streets(p)
+	return p
+
+
+## Lamps, planters and clutter along the avenues and the ring street.
+func _streets(p: Node3D) -> void:
+	for way: Vector2 in [Vector2(0, -1), Vector2(-1, 0), Vector2(1, 0)]:
+		var side := way.orthogonal()
+		for i in 5:
+			var s := 1.0 if i % 2 == 0 else -1.0
+			var at := way * (44.0 + i * 11.5) + side * s * 5.4
+			_lamp(p, at.x, at.y)
+	for b: int in [18, 45, 72, 108, 126, 148, 212, 234, 252, 288, 315, 342]:
+		var a := deg_to_rad(b)
+		_lamp(p, sin(a) * 73.5, -cos(a) * 73.5, b % 2 == 0 or b == 45 or b == 315)
+	# Clutter by the arcades: [model, x, z, yaw]
+	for q: Array in [["barril", -5.8, -52], ["barril", -5.6, -53.1], ["caja", 5.9, -61], ["costal", 5.8, -62.2], ["carro", 4.6, -75, 0.1],
+			["caja", -5.8, -83], ["barril", 5.8, -88], ["costal", -5.7, -70], ["barril", -58, 5.8], ["caja", -59.2, 5.9], ["carro", -71, -4.7, 1.6],
+			["costal", -80, 5.8], ["barril", -87, -5.8], ["lena", -48, -5.9], ["caja", 52, -5.8], ["barril", 53.2, -5.8], ["carro", 66, 4.7, 1.5],
+			["costal", 79, -5.8], ["barril", 88, 5.8], ["caja", 86.8, 5.9], ["barril", -66, -34], ["caja", -64.8, -33], ["lena", 64, -33],
+			["barril", 74, 30], ["barril", 73, 31.2], ["caja", 71, 33], ["carro", -74, 28, 0.6], ["heno", -76, 31], ["costal", -63, 43]]:
+		kit.piece(p, [q[0]], q[1], q[2], q[3] if q.size() > 3 else kit.rng.randf() * TAU)
+		clear(q[1], q[2], 0.8)
+	# Trees and beds in the gardens (tools/mundo/ciudad.py leaves earth there).
+	for g: Array in [[-60, -72, 1.0], [-74, -46, 0.9], [70, -34, 0.8], [38, -66, 0.8], [-68, 34, 0.8], [-31, 91, 0.9], [31, 91, 0.9], [-90, 24, 0.7],
+			[90, 24, 0.7], [-90, -24, 0.7], [90, -24, 0.7]]:
+		kit.scatter("arbol_bosque_b", g[0], g[1], g[2], -1.0, -0.1)
+		for i in 9:
+			kit.scatter(["arbusto_b", "flor_a", "helecho", "flor_b"][i % 4], g[0] + kit.rng.randf_range(-3.0, 3.0), g[1] + kit.rng.randf_range(-3.0, 3.0),
+				kit.rng.randf_range(0.5, 0.9))
+
+
+func _hall_spot(name: String, key: String, toward: String = "") -> Vector3:
+	var at: Vector3 = halls[key]
+	var to: Vector3 = halls[toward] if toward != "" else Vector3.ZERO
+	var m := Marker3D.new()
+	m.position = at + Vector3.UP * 0.05
+	m.rotation.y = RegionKit.face(at.x, at.z, to.x, to.z)
+	m.name = name
+	spots.add_child(m, true)
+	m.add_to_group(&"spots", true)
+	return at
+
+
+func gremios() -> Node3D:
+	var p := _poi("Gremios")
+	for l: Array in [["sede_orden/luz_altar", Color(1.0, 0.75, 0.45), 2.2, 9.0], ["sede_orden/luz_nave", Color(1.0, 0.8, 0.55), 2.0, 12.0],
+			["sede_circulo/luz_orrery", Color(1.0, 0.45, 0.85), 2.4, 10.0], ["sede_circulo/luz_puerta", Color(1.0, 0.4, 0.8), 1.4, 7.0],
+			["sede_liga/luz_fragua", Color(1.0, 0.5, 0.2), 2.6, 8.0], ["sede_liga/luz_taller", Color(1.0, 0.72, 0.45), 2.0, 11.0]]:
+		var at: Vector3 = halls[l[0]]
+		kit.light(p, l[1], l[2], l[3], at.x, at.z, at.y - kit.y(at.x, at.z))
+	_hall_spot("sede_orden_altar", "sede_orden/spot_altar", "sede_orden/spot_puerta")
+	_hall_spot("sede_orden_estudio", "sede_orden/spot_estudio", "sede_orden/spot_altar")
+	var yard := _hall_spot("sede_orden_patio", "sede_orden/spot_patio")
+	_hall_spot("sede_circulo_mesa", "sede_circulo/spot_mesa", "sede_circulo")
+	_hall_spot("sede_liga_banco", "sede_liga/spot_banco", "sede_liga")
+	_hall_spot("sede_liga_fragua", "sede_liga/spot_fragua", "sede_liga")
+	# The Order fences its forecourt; two saints watch it.
+	var front := Vector2(yard.x, yard.z)
+	var dir := -front.normalized()
+	for side: float in [-1.0, 1.0]:
+		for k in 3:
+			var at := front + dir * 3.0 + dir.orthogonal() * side * (3.6 + k * 3.0)
+			kit.piece(p, ["reja_ornamental"], at.x, at.y, atan2(-dir.x, -dir.y))
+		var saint := front + dir * 1.2 + dir.orthogonal() * side * 8.6
+		kit.piece(p, ["estatua_guardian"], saint.x, saint.y, RegionKit.face(saint.x, saint.y, 0, 0), func() -> Node3D: return kit.block(Vector3(1.2, 3.0, 1.2), "piedra_tallada"))
+		clear(saint.x, saint.y, 1.5)
+	# Workshop stations at the League, spell bench at the Circle
+	var forge: Vector3 = halls["sede_liga/spot_puerta"]
+	_station(p, "mesa_encantamiento", halls["sede_circulo/spot_puerta"] + Vector3(4.6, 0, 3.4))
+	_station(p, "banco_hechizos", halls["sede_circulo/spot_puerta"] + Vector3(-5.6, 0, -1.6), "banco_agujas")
+	_station(p, "forja", forge + Vector3(-1.0, 0, 5.4))
+	_station(p, "banco_carpintero", forge + Vector3(-5.8, 0, -2.2))
+	kit.note(p, "nota_09", forge.x + 2.2, forge.z - 4.2)
+	return p
+
+
+func _station(p: Node3D, kind: String, at: Vector3, uid: String = "") -> void:
+	var s := CraftStation.new()
+	s.kind = kind
+	kit.interact(p, s, uid if uid != "" else kind, at.x, at.z, RegionKit.face(at.x, at.z, 0, 0))
+	clear(at.x, at.z, 1.5)
+
+
+# ------------------------------------------------------------------ the well
+
+func plaza() -> Node3D:
+	var p := _poi("PlazaPozo")
+	var well := kit.piece(p, ["pozo_abismo"], 0, 0)
+	well.position = Vector3.ZERO
+	var ground := p.position.y
+	# Abyss light from below, and the catch at the bottom: whoever falls is brought back.
+	var deep := kit.light(p, Color(0.45, 0.3, 1.0), 6.0, 24.0, 0, 0, 0.0)
+	deep.position = Vector3(0, -12, 0)
+	var glow := kit.light(p, Color(0.55, 0.4, 1.0), 2.4, 20.0, 0, 0, 0.0)
+	glow.position = Vector3(0, 1.5, 0)
+	var net := FallCatch.new()
+	net.position = Vector3(0, -16, 0)
+	net.back = Vector3(0, 0.2, 24.0)
+	p.add_child(net, true)
+	var lift := ExpeditionGate.new()
+	lift.unlock_flag = &"ascensor_reparado"
+	lift.locked_text = "El ascensor no se mueve. Le falta un engranaje del tamaño de un perro."
+	lift.bare = true
+	lift.uid = &"ciudad/ascensor_portal"
+	lift.position = Vector3(0, 0.0, -10.0)
+	lift.name = "ascensor_portal"
+	p.add_child(lift, true)
+	kit.quest(p, "montar_engranaje", "torno", 3.4, -20.6)
+	spot("ascensor_pozo", 5.4, -21.8, 0, -10)
+	spot("plaza_pozo_borde", 23.5, 3.0, 0, 0)
+	spot("plaza_pozo", 0, 27, 0, 0)
+	kit.shrine(p, "agujas", "Santuario de las Agujas", 13.5, 27.5)
+	clear(13.5, 27.5, 2.5)
+	var board := NoticeBoard.new()
+	kit.interact(p, board, "tablon", -13.5, 26.5, RegionKit.face(-13.5, 26.5, 0, 40))
+	kit.piece(p, ["plaza_monumento"], -27.5, 0.0, RegionKit.face(-27.5, 0, 0, 0))
+	for i in 8:
+		var a := TAU * i / 8 + TAU / 16
+		_lamp(p, cos(a) * 30.0, sin(a) * 30.0, i % 2 == 0)
+	for q: Array in [["banco", 27, -13], ["banco", 27, 13], ["banco", -24, 17], ["banco", -23, -18]]:
+		_bench(p, q[1], q[2])
+	sign_post(p, 7.5, -31.5, [["Valle ↑", 0, -200], ["Marjal", -200, 0], ["Cordillera", 200, 0], ["Orden", -43, -39], ["Círculo", 42, -41]])
+	sign_post(p, -8.0, 33.0, [["Mercado", 45, 43], ["Liga", -43, 37], ["Biblioteca", 0, 56], ["Los Callados", 104, 158]])
+	kit.trigger(p, "plaza_pozo", 0, 0, Vector3(78, 12, 78), "Plaza del Pozo")
+	(p.get_node("Zona_plaza_pozo") as Node3D).position = Vector3(0, -2, 0)
+	assert(absf(ground - kit.y(40, 0)) < 0.01)
+	return p
+
+
+func _bench(p: Node3D, x: float, z: float) -> void:
+	var n := Node3D.new()
+	n.add_child(kit.block(Vector3(2.4, 0.12, 0.6), "madera_tabla", Vector3(0, 0.42, 0)), true)
+	for sx: float in [-0.9, 0.9]:
+		n.add_child(kit.box(Vector3(0.22, 0.42, 0.5), "piedra_tallada", Vector3(sx, 0, 0)), true)
+	kit.add(p, n, x, z, RegionKit.face(x, z, 0, 0), 0.0, "Banco")
+	clear(x, z, 1.4)
+
+
+# ------------------------------------------------------------------ market, tavern and library
+
+func mercado() -> Node3D:
+	var p := _poi("MercadoAgujas", MARKET.x, MARKET.y)
+	kit.piece(p, ["fuente"], MARKET.x, MARKET.y)
+	kit.light(p, Color(0.8, 0.75, 1.0), 1.6, 11.0, MARKET.x, MARKET.y, 4.6)
+	for s: Array in STALLS:
+		var x: float = s[0]
+		var z: float = s[1]
+		var yaw := RegionKit.face(x, z, MARKET.x, MARKET.y)
+		kit.piece(p, ["toldo"], x, z, yaw)
+		clear(x, z, 2.2)
+		var front := (MARKET - Vector2(x, z)).normalized()
+		var side := front.orthogonal()
+		if s[2] != "":
+			var at := Vector2(x, z) + side * 2.5 + front * 0.6
+			spot(s[2], at.x, at.y, at.x + front.x * 5.0, at.y + front.y * 5.0)
+		var pile := Vector2(x, z) - side * 2.3 + front * 0.2
+		kit.piece(p, [["barril", "caja", "costal"][int(absf(x)) % 3]], pile.x, pile.y, kit.rng.randf() * TAU)
+	spot("mercado_botica_fondo", 44.5, 58.0, 45, 50)
+	for l: Array in [[38.0, 41.0], [49.0, 47.5]]:
+		_lamp(p, l[0], l[1])
+	kit.note(p, "nota_10", 57.0, 41.6)
+	# The tavern: terrace in front of the ring house at bearing 122
+	var door := Vector2(66.0, 42.0)
+	for t: Array in [[62.0, 47.5], [63.5, 52.5]]:
+		kit.piece(p, ["mesa"], t[0], t[1], 0.4)
+		clear(t[0], t[1], 2.0)
+		for k: float in [0.0, PI]:
+			var c := Vector2(t[0], t[1]) + Vector2(cos(k + 0.4), -sin(k + 0.4)) * 1.4
+			kit.piece(p, ["silla"], c.x, c.y, RegionKit.face(c.x, c.y, t[0], t[1]))
+	kit.piece(p, ["barril"], door.x - 1.2, door.y + 1.4)
+	kit.piece(p, ["barril"], door.x - 0.4, door.y + 2.2)
+	kit.piece(p, ["olla"], door.x - 2.4, door.y + 3.4)
+	var board := kit.block(Vector3(0.12, 0.9, 1.5), "madera_viga", Vector3(0, 2.3, 0))
+	var name := Label3D.new()
+	name.text = "La Rueda Quieta"
+	name.font_size = 44
+	name.pixel_size = 0.0036
+	name.modulate = Color(0.95, 0.82, 0.55)
+	name.position = Vector3(-0.08, 0.45, 0)
+	name.rotation.y = -PI * 0.5
+	name.visibility_range_end = 30.0
+	board.add_child(name, true)
+	board.add_child(kit.box(Vector3(0.14, 3.3, 0.14), "madera_viga", Vector3(0, -2.3, 0.9)), true)
+	kit.add(p, board, door.x - 0.6, door.y - 1.6, 0.5, 0.0, "Cartel")
+	spot("taberna_ciudad", 60.2, 49.6, 62, 47.5)
+	spot("taberna_agujas_barra", door.x - 1.6, door.y - 0.2, MARKET.x, MARKET.y)
+	_lamp(p, 59.0, 45.0)
+	kit.trigger(p, "mercado_agujas", MARKET.x + 4.0, MARKET.y + 1.0, Vector3(36, 10, 32), "Mercado de las Agujas")
+	var zone: TriggerZone = p.get_node("Zona_mercado_agujas")
+	zone.ambience = [&"ciudad", &"taberna"] as Array[StringName]
+	return p
+
+
+## Lázaro moved the library outdoors when the spire began to hum.
+func explanada() -> Node3D:
+	var p := _poi("Explanada", 0, 58)
+	for q: Array in [["estanteria", -8.5, 52.0, 1.2], ["estanteria", -10.0, 55.4, 1.35], ["estanteria", 8.5, 52.0, -1.2], ["estanteria", 10.0, 55.4, -1.35],
+			["mesa", -4.6, 50.5, 0.1], ["silla", -4.6, 51.9, 0.0], ["mesa", 4.8, 50.5, -0.1], ["silla", 4.8, 51.9, 0.0], ["mesa", -4.0, 56.2, 1.5],
+			["caja", 7.0, 57.5, 0.4], ["baul", -7.4, 58.0, 0.7]]:
+		kit.piece(p, [q[0]], q[1], q[2], q[3])
+		clear(q[1], q[2], 1.2)
+	for sx: float in [-1.0, 1.0]:
+		kit.piece(p, ["reja_ornamental"], sx * 12.6, 57.4, 1.57)
+		kit.piece(p, ["reja_ornamental"], sx * 12.6, 60.4, 1.57)
+		_lamp(p, sx * 6.6, 47.0)
+	kit.note(p, "nota_08", -4.6, 49.9, 0.9)
+	kit.light(p, Color(0.9, 0.6, 1.0), 2.2, 16.0, 0, 58, 7.0)
+	spot("biblioteca_mesa", -2.2, 52.6, -4.6, 50.5)
+	spot("biblioteca_estante", 7.0, 53.2, 9.0, 53.6)
+	spot("biblioteca_banco", 2.6, 53.0, 4.8, 50.5)
+	kit.trigger(p, "biblioteca_agujas", 0, 54, Vector3(26, 10, 14), "Biblioteca al aire")
+	return p
+
+
+# ------------------------------------------------------------------ people
+
+func gente() -> Node3D:
+	var p := _poi("GenteAgujas")
+	for q: Array in [["puerta_norte_guardia", 3.6, -112.5, 0, -140], ["puerta_oeste_guardia", -112.5, 3.8, -140, 6], ["puerta_este_guardia", 112.5, -3.8, 140, -4],
+			["avenida_norte", 2.5, -66, 0, -40], ["avenida_oeste", -66, -2.5, -40, 0], ["avenida_este", 66, 2.5, 40, 0], ["ronda_no", -52, -57, 0, 0],
+			["ronda_ne", 58, -52, 0, 0], ["explanada_sur", 4, 92, 0, 72], ["plaza_norte", -7, -28, 0, 0], ["plaza_este", 29, -8, 0, 0], ["mercado_fuente", 40.5, 46.5, 45, 43]]:
+		spot(q[0], q[1], q[2], q[3], q[4])
+	for q: Array in [["aurelio", "sede_orden_altar"], ["voss", "sede_orden_patio"], ["selene", "sede_circulo_mesa"], ["vera", "sede_liga_banco"],
+			["olmo", "mercado_armas"], ["perpetua", "mercado_botica"], ["sabas", "mercado_joyas"], ["modesta", "mercado_telas"], ["dorotea", "taberna_agujas_barra"],
+			["erudito", "biblioteca_mesa"], ["ines", "puerta_norte_guardia"], ["guardia_puerta_oeste", "puerta_oeste_guardia"], ["guardia_puerta_este", "puerta_este_guardia"],
+			["novicio", "plaza_norte"], ["aprendiza", "ronda_ne"], ["operaria", "ascensor_pozo"], ["pregonero", "plaza_pozo"], ["vecina_agujas", "avenida_oeste"],
+			["vecino_agujas", "avenida_este"]]:
+		var at := spots.get_node(NodePath(q[1])) as Node3D
+		npc(p, q[0], at.position.x, at.position.z)
+	return p

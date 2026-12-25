@@ -3,18 +3,24 @@ extends Interactable
 ## Quest "interact" target: usable only while some active quest waits for it (07_ids_mundo rule 2).
 
 @export_enum("fractura", "runa", "herramientas", "luz", "altar", "espada", "fisura", "mastil", "tumba", "lapida", "carga",
-	"inscripcion", "faro", "alarma", "badajo", "guarida", "corazon") var look: String = "runa"
+	"inscripcion", "faro", "alarma", "badajo", "guarida", "corazon", "torno", "barril", "vela", "polvora", "detonador", "lente", "lista",
+	"frascos", "engranaje", "muestra", "estandarte", "papeles", "telescopio") var look: String = "runa"
 @export var tutorial: StringName ## notifies this tutorial_action too
 
 const PROMPTS := {"fractura": "Tocar la fractura", "runa": "Tomar la runa", "herramientas": "Recoger las herramientas",
 	"luz": "Apagar la luz", "altar": "Tocar el altar", "espada": "Agarrar la espada", "fisura": "Coser la fisura",
 	"mastil": "Tocar el mástil", "tumba": "Cerrar la tumba", "lapida": "Leer la lápida", "carga": "Recuperar la carga",
 	"inscripcion": "Leer la inscripción", "faro": "Encender el faro", "alarma": "Tocar la alarma", "badajo": "Sacar el badajo",
-	"guarida": "Revisar la guarida", "corazon": "Apagar el corazón"}
+	"guarida": "Revisar la guarida", "corazon": "Apagar el corazón", "torno": "Montar el engranaje",
+	"barril": "Recuperar el barril", "vela": "Encender la vela", "polvora": "Colocar la pólvora", "detonador": "Volar el derrumbe",
+	"lente": "Girar la lente", "lista": "Tomar la lista", "frascos": "Decomisar los frascos", "engranaje": "Tomar el engranaje",
+	"muestra": "Juntar una muestra", "estandarte": "Bajar el estandarte", "papeles": "Recoger los papeles", "telescopio": "Mirar por el telescopio"}
 ## Lo que se lleva puesto: suena a bolsillo.
-const PICKED := ["herramientas", "espada", "carga", "badajo"]
+const PICKED := ["herramientas", "espada", "carga", "badajo", "barril", "lista", "frascos", "engranaje", "papeles", "muestra"]
 ## Lo que desaparece al usarlo; el resto queda en el lugar.
-const GONE := ["espada", "herramientas", "luz", "runa", "fisura", "carga", "badajo", "corazon"]
+const GONE := ["espada", "herramientas", "luz", "runa", "fisura", "carga", "badajo", "corazon", "barril", "lista", "frascos", "engranaje", "papeles", "muestra", "estandarte"]
+## Lo que recién aparece encendido o puesto al usarlo.
+const LIGHTS_UP := ["faro", "mastil", "vela", "polvora", "lente", "torno"]
 
 var _visual: Node3D
 var _lit: Node3D ## Lo que se enciende (faro, mástil) o se apaga (tumba) al usarlo.
@@ -78,6 +84,75 @@ func _setup() -> void:
 			Props.part(_visual, Props.drum(0.08, 0.08, 1.9), "madera_viga", Vector3(0, 2.45, 0), Vector3(0, 0, PI / 2.0))
 			Props.part(_visual, Props.drum(0.14, 0.34, 0.55), "bronce", Vector3(0, 2.05, 0))
 			_visual.add_child(Props.solid(Vector3(1.7, 2.4, 0.3)))
+		"torno": # el malacate del ascensor, al que le falta la rueda grande
+			for x: float in [-0.7, 0.7]:
+				Props.part(_visual, Props.drum(0.1, 0.12, 1.7), "madera_viga", Vector3(x, 0.85, 0))
+			Props.part(_visual, Props.drum(0.28, 0.28, 1.3), "hierro", Vector3(0, 1.35, 0), Vector3(0, 0, PI / 2.0))
+			_visual.add_child(Props.solid(Vector3(1.7, 1.7, 0.6)))
+			_glow(Color(1.0, 0.7, 0.35), 1.35)
+			var wheel := LootLook.kit("engranaje")
+			wheel.scale = Vector3.ONE * 3.2
+			wheel.position = Vector3(0.95, -0.6, 0)
+			_lit.add_child(wheel)
+		"barril":
+			_visual.add_child(_model("barril"))
+			_visual.add_child(Props.light(Color(1.0, 0.75, 0.4), 0.8, 4.0, Vector3(0, 1.3, 0)))
+		"vela":
+			_visual.add_child(_model("tumba_a"))
+			_visual.add_child(Props.solid(Vector3(1.0, 1.0, 0.5)))
+			_glow(Color(1.0, 0.72, 0.4), 0.1)
+			var candles := _model("velas")
+			candles.position = Vector3(0, 0, -0.6)
+			_lit.add_child(candles)
+		"polvora":
+			Props.part(_visual, Props.drum(0.5, 0.55, 0.06), "piedra_tallada", Vector3(0, 0.03, 0))
+			_glow(Color(1.0, 0.45, 0.2), 0.0)
+			_lit.add_child(_model("barril"))
+		"detonador":
+			_visual.add_child(_model("caja"))
+			Props.part(_visual, Props.drum(0.03, 0.03, 0.7), "hierro", Vector3(0, 1.05, 0))
+			Props.part(_visual, Props.drum(0.03, 0.03, 0.6), "madera_viga", Vector3(0, 1.4, 0), Vector3(0, 0, PI / 2.0))
+		"lente":
+			Props.part(_visual, Props.drum(0.35, 0.45, 0.4), "piedra_tallada", Vector3(0, 0.2, 0))
+			Props.part(_visual, Props.drum(0.05, 0.08, 1.3), "bronce", Vector3(0, 1.0, 0))
+			Props.part(_visual, Props.drum(0.5, 0.5, 0.1), "vidrio_luz", Vector3(0, 1.95, 0), Vector3(PI / 2.0, 0, 0))
+			_visual.add_child(Props.solid(Vector3(0.8, 2.2, 0.8)))
+			_glow(Color(0.7, 0.55, 1.0), 1.95)
+			_lit.add_child(LootDrop.beam(Color(0.6, 0.4, 1.0), 16.0, 1.0))
+		"lista", "papeles":
+			_visual.add_child(_model("caja"))
+			for i in 3:
+				var roll := LootLook.kit("rollo")
+				roll.position = Vector3(-0.2 + i * 0.2, 0.8, 0.05 * i)
+				roll.rotation.y = i * 0.5
+				_visual.add_child(roll)
+			_visual.add_child(Props.light(Color(1.0, 0.85, 0.6), 0.8, 4.0, Vector3(0, 1.4, 0)))
+		"frascos":
+			_visual.add_child(_model("caja"))
+			for i in 4:
+				var vial := LootLook.kit("frasco")
+				vial.position = Vector3(-0.2 + (i % 2) * 0.4, 0.8, -0.18 + (i / 2) * 0.36)
+				_visual.add_child(vial)
+			_visual.add_child(Props.light(Color(0.75, 0.35, 1.0), 1.0, 5.0, Vector3(0, 1.4, 0)))
+		"engranaje":
+			var gear := LootLook.kit("engranaje")
+			gear.scale = Vector3.ONE * 3.0
+			_visual.add_child(gear)
+			_visual.add_child(Props.light(Color(1.0, 0.75, 0.4), 1.0, 5.0, Vector3(0, 1.2, 0)))
+		"muestra":
+			var vial := LootLook.kit("frasco")
+			vial.scale = Vector3.ONE * 2.2
+			_visual.add_child(vial)
+			_visual.add_child(Props.light(Color(0.9, 0.3, 0.9), 1.2, 5.0, Vector3(0, 1.0, 0)))
+		"estandarte":
+			_visual.add_child(_model("estandarte"))
+			_visual.add_child(Props.light(Color(1.0, 0.3, 0.2), 1.2, 7.0, Vector3(0, 2.0, 0)))
+		"telescopio":
+			Props.part(_visual, Props.drum(0.5, 0.7, 0.7), "piedra_tallada", Vector3(0, 0.35, 0))
+			Props.part(_visual, Props.drum(0.1, 0.14, 1.0), "bronce", Vector3(0, 1.2, 0))
+			Props.part(_visual, Props.drum(0.3, 0.18, 2.6), "bronce", Vector3(0, 2.0, -0.3), Vector3(-0.95, 0, 0))
+			_visual.add_child(Props.solid(Vector3(1.0, 2.0, 1.0)))
+			_glow(Color(0.75, 0.5, 1.0), 2.6)
 		"guarida":
 			for q: Array in [["huesos", Vector3.ZERO, 1.0], ["calaveras", Vector3(0.7, 0, 0.4), 1.0]]:
 				var pile := _model(q[0])
@@ -143,7 +218,7 @@ func _refresh() -> void:
 	# Sword, tools and lights disappear once taken; rift and runes stay, dimmed.
 	_visual.visible = not (is_done() and look in GONE)
 	if _lit:
-		_lit.visible = is_done() if look in ["faro", "mastil"] else not is_done()
+		_lit.visible = is_done() if look in LIGHTS_UP else not is_done()
 
 
 func _use(_player: Node) -> bool:

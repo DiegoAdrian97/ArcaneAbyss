@@ -1,0 +1,82 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://assets/models/env/ciudad/puente_piedra.glb" id="1_xmxny"]
+[ext_resource type="Script" path="res://src/world/interact/lantern.gd" id="2_2ef5b"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8smoc"]
+resource_name = "adoquin"
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_u3nmp"]
+_surfaces = [{
+"aabb": AABB(-3.2038054, 0, -2.8, 6.407611, 1.2, 5.6),
+"attribute_data": PackedByteArray("6AAAACYLzb+amRm/6AAAACYLzT+amRm/jAAAACYLzT8AAACA6AAAACYLzb+amRm/jAAAACYLzT8AAACAjAAAACYLzb8AAACA6AAAACYLzT+amRm/6AAAACYLzb+amRm/jAAAACYLzb8AAACA6AAAACYLzT+amRm/jAAAACYLzb8AAACAjAAAACYLzT8AAACA6AAAADMzsz+amRm/6AAAADMzs7+amRm/jAAAADMzs78AAACA6AAAADMzsz+amRm/jAAAADMzs78AAACAjAAAADMzsz8AAACA6AAAADMzs7+amRm/6AAAADMzsz+amRm/jAAAADMzsz8AAACA6AAAADMzs7+amRm/jAAAADMzsz8AAACAjAAAADMzs78AAACA6AAAACYLzb8zM7M/6AAAACYLzT8zM7M/6AAAACYLzT8zM7O/6AAAACYLzb8zM7M/6AAAACYLzT8zM7O/6AAAACYLzb8zM7O/jAAAACYLzb8zM7O/jAAAACYLzT8zM7O/jAAAACYLzT8zM7M/jAAAACYLzb8zM7O/jAAAACYLzT8zM7M/jAAAACYLzb8zM7M/"),
+"format": 34359738399,
+"material": SubResource("StandardMaterial3D_8smoc"),
+"name": "adoquin",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("JgtNwJqZmT8zMzPAJgtNQJqZmT8zMzPAJgtNQAAAAAAzMzPAJgtNwJqZmT8zMzPAJgtNQAAAAAAzMzPAJgtNwAAAAAAzMzPAJgtNQJqZmT8zMzNAJgtNwJqZmT8zMzNAJgtNwAAAAAAzMzNAJgtNQJqZmT8zMzNAJgtNwAAAAAAzMzNAJgtNQAAAAAAzMzNAJgtNwJqZmT8zMzNAJgtNwJqZmT8zMzPAJgtNwAAAAAAzMzPAJgtNwJqZmT8zMzNAJgtNwAAAAAAzMzPAJgtNwAAAAAAzMzNAJgtNQJqZmT8zMzPAJgtNQJqZmT8zMzNAJgtNQAAAAAAzMzNAJgtNQJqZmT8zMzPAJgtNQAAAAAAzMzNAJgtNQAAAAAAzMzPAJgtNwJqZmT8zMzNAJgtNQJqZmT8zMzNAJgtNQJqZmT8zMzPAJgtNwJqZmT8zMzNAJgtNQJqZmT8zMzPAJgtNwJqZmT8zMzPAJgtNwAAAAAAzMzPAJgtNQAAAAAAzMzPAJgtNQAAAAAAzMzNAJgtNwAAAAAAzMzPAJgtNQAAAAAAzMzNAJgtNwAAAAAAzMzNA/3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fjsjk"]
+size = Vector3(6.407611, 1.2, 5.6)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_dvvbn"]
+_surfaces = [{
+"aabb": AABB(-3.217883, 0, -2.8, 6.435766, 1.2, 5.6),
+"attribute_data": PackedByteArray("6AAAAMzxzb+amRm/6AAAAMzxzT+amRm/jAAAAMzxzT8AAACA6AAAAMzxzb+amRm/jAAAAMzxzT8AAACAjAAAAMzxzb8AAACA6AAAAMzxzT+amRm/6AAAAMzxzb+amRm/jAAAAMzxzb8AAACA6AAAAMzxzT+amRm/jAAAAMzxzb8AAACAjAAAAMzxzT8AAACA6AAAADMzsz+amRm/6AAAADMzs7+amRm/jAAAADMzs78AAACA6AAAADMzsz+amRm/jAAAADMzs78AAACAjAAAADMzsz8AAACA6AAAADMzs7+amRm/6AAAADMzsz+amRm/jAAAADMzsz8AAACA6AAAADMzs7+amRm/jAAAADMzsz8AAACAjAAAADMzs78AAACA6AAAAMzxzb8zM7M/6AAAAMzxzT8zM7M/6AAAAMzxzT8zM7O/6AAAAMzxzb8zM7M/6AAAAMzxzT8zM7O/6AAAAMzxzb8zM7O/jAAAAMzxzb8zM7O/jAAAAMzxzT8zM7O/jAAAAMzxzT8zM7M/jAAAAMzxzb8zM7O/jAAAAMzxzT8zM7M/jAAAAMzxzb8zM7M/"),
+"format": 34359738399,
+"material": SubResource("StandardMaterial3D_8smoc"),
+"name": "adoquin",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("zPFNwJqZmT8zMzPAzPFNQJqZmT8zMzPAzPFNQAAAAAAzMzPAzPFNwJqZmT8zMzPAzPFNQAAAAAAzMzPAzPFNwAAAAAAzMzPAzPFNQJqZmT8zMzNAzPFNwJqZmT8zMzNAzPFNwAAAAAAzMzNAzPFNQJqZmT8zMzNAzPFNwAAAAAAzMzNAzPFNQAAAAAAzMzNAzPFNwJqZmT8zMzNAzPFNwJqZmT8zMzPAzPFNwAAAAAAzMzPAzPFNwJqZmT8zMzNAzPFNwAAAAAAzMzPAzPFNwAAAAAAzMzNAzPFNQJqZmT8zMzPAzPFNQJqZmT8zMzNAzPFNQAAAAAAzMzNAzPFNQJqZmT8zMzPAzPFNQAAAAAAzMzNAzPFNQAAAAAAzMzPAzPFNwJqZmT8zMzNAzPFNQJqZmT8zMzNAzPFNQJqZmT8zMzPAzPFNwJqZmT8zMzNAzPFNQJqZmT8zMzPAzPFNwJqZmT8zMzPAzPFNwAAAAAAzMzPAzPFNQAAAAAAzMzPAzPFNQAAAAAAzMzNAzPFNwAAAAAAzMzPAzPFNQAAAAAAzMzNAzPFNwAAAAAAzMzNA/3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gmysp"]
+size = Vector3(6.435766, 1.2, 5.6)
+
+[node name="PuenteOeste" type="Node3D" unique_id=908789923]
+
+[node name="puente_piedra" parent="." unique_id=1487959795 instance=ExtResource("1_xmxny")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.13383195, 0)
+
+[node name="Rampa" type="Node3D" parent="." unique_id=1870797817]
+transform = Transform3D(0.99881226, -0.048724845, 0, 0.048724845, 0.99881226, 0, 0, 0, 1, -15.600006, -0.26993656, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rampa" unique_id=1339726163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
+mesh = SubResource("ArrayMesh_u3nmp")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Rampa" unique_id=306694150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rampa/StaticBody3D" unique_id=1810004563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_fjsjk")
+
+[node name="Rampa2" type="Node3D" parent="." unique_id=562210089]
+transform = Transform3D(0.99444264, -0.105279945, 0, 0.105279945, 0.99444264, 0, 0, 0, 1, 15.600006, 0.22494698, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rampa2" unique_id=981357360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
+mesh = SubResource("ArrayMesh_dvvbn")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Rampa2" unique_id=791082376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rampa2/StaticBody3D" unique_id=1382677590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_gmysp")
+
+[node name="Farol" type="Node3D" parent="." unique_id=1014858302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, -0.13516808, -4.2)
+script = ExtResource("2_2ef5b")
+
+[node name="Farol2" type="Node3D" parent="." unique_id=259159313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, -0.383152, 4.2)
+script = ExtResource("2_2ef5b")
