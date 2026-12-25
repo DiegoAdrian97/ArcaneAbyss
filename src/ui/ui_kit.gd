@@ -32,10 +32,11 @@ const HEALTH := Color("b3363b")
 const MANA := Color("4a7fc4")
 const STAMINA := Color("8a9a50")
 const ELEMENT := {&"fuego": Color("ff7a1a"), &"hielo": Color("4fe3ff"), &"electricidad": Color("a56bff"),
-	&"oscuridad": Color("8a3fd6"), &"arcano": Color("ff2fb3"), &"gravedad": Color("5a5cff"), &"fisico": Color("e8e0cc")}
-const RARITY := {&"comun": Color("b9b4a8"), &"magico": Color("5a8dff"), &"raro": Color("f2d04e"),
+	&"oscuridad": Color("8a3fd6"), &"arcano": Color("ff2fb3"), &"gravedad": Color("5a5cff"), &"fisico": Color("e8e0cc"),
+	&"veneno": Color("8fd14a"), &"fisico_dot": Color("e0503f")}
+const RARITY := {&"comun": Color("b9b4a8"), &"magico": Color("5a8dff"), &"raro": Color("f2d04e"), &"conjunto": Color("3fd98a"),
 	&"legendario": Color("ff8a2a"), &"mitico": Color("e0335a")}
-const RARITY_NAMES := {&"comun": "Común", &"magico": "Mágico", &"raro": "Raro", &"legendario": "Legendario", &"mitico": "Mítico"}
+const RARITY_NAMES := {&"comun": "Común", &"magico": "Mágico", &"raro": "Raro", &"conjunto": "Conjunto", &"legendario": "Legendario", &"mitico": "Mítico"}
 const SLOT_NAMES := {&"arma_principal": "Arma principal", &"arma_secundaria": "Mano secundaria", &"cabeza": "Cabeza",
 	&"torso": "Torso", &"manos": "Manos", &"piernas": "Piernas", &"botas": "Botas", &"amuleto": "Amuleto",
 	&"anillo": "Anillo", &"anillo_1": "Anillo izquierdo", &"anillo_2": "Anillo derecho"}
@@ -65,7 +66,9 @@ const STAT_NAMES := {&"vida_max": "Vida", &"mana_max": "Maná", &"resistencia_ma
 	&"dano_quemados_pct": "Daño a quemados", &"dano_electrizados_pct": "Daño a electrizados", &"dano_malditos_pct": "Daño a malditos",
 	&"hallazgo_magico": "Hallazgo mágico", &"oro_pct": "Oro encontrado", &"xp_pct": "Experiencia", &"bloqueo_pct": "Daño bloqueado",
 	&"costo_esquiva_pct": "Costo de esquiva", &"poder_invocacion_pct": "Poder de invocación", &"espinas": "Espinas",
-	&"res_control": "Resistencia a control"}
+	&"res_control": "Resistencia a control", &"dano_total_pct": "Todo el daño", &"golpe_fuego": "Fuego por golpe",
+	&"golpe_hielo": "Hielo por golpe", &"golpe_electricidad": "Electricidad por golpe", &"golpe_veneno": "Veneno por golpe",
+	&"golpe_sangrado": "Sangrado por golpe", &"animas_max": "Ánimas a la vez"}
 ## Stats expressed in percentage points.
 const PERCENT := [&"critico_prob", &"critico_dano", &"vel_mov", &"vel_ataque", &"vel_lanzamiento", &"reduccion_enfriamiento",
 	&"reduccion_costo", &"robo_vida", &"hallazgo_magico", &"bloqueo_pct", &"mana_regen", &"res_control"]

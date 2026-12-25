@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"anillo"
+category = &"joya"
+base_stats = Dictionary[StringName, float]({
+&"golpe_electricidad": 3.0
+})
+level_req = 14
+droppable = false
+icon_path = "res://assets/textures/iconos/anillo_plata.png"
+collection = &"cielo_partido"
+id = &"cj_cielo_partido_anillo"
+display_name = "Anillo que zumba"
+description = "Se te duerme el dedo. El resto, no."

@@ -597,6 +597,8 @@ func _update_player(_delta: float) -> void:
 	var sig := ""
 	for id: StringName in c.statuses:
 		sig += "%s:%d " % [id, ceili(c.statuses[id].time)]
+	for id: StringName in GameSession.buffs:
+		sig += "%s:%d:%d " % [id, ceili(GameSession.buffs[id].left), GameSession.buff_stacks(id)]
 	if sig != _status_sig:
 		_status_sig = sig
 		_refresh_statuses(c)
@@ -616,23 +618,27 @@ func _refresh_statuses(c: Combatant) -> void:
 		n.queue_free()
 	for id: StringName in c.statuses:
 		var d := Database.get_def(&"status", id) as StatusDefinition
-		if d == null:
-			continue
-		var color := d.color
-		var good := d.beneficial
-		var box := PanelContainer.new()
-		box.add_theme_stylebox_override(&"panel", UiInkBox.make(Color(UiKit.OBSIDIAN, 0.85), color, 10.0, 10.0))
-		var row := UiKit.hbox(8)
-		# Shape tells buff (diamond) from debuff (downward wedge) without relying on colour.
-		row.add_child(UiIcon.new(func(ci: CanvasItem, at: Vector2, r: float) -> void:
-			if good:
-				UiGlyphs.diamond(ci, at, r * 0.8, color)
-			else:
-				ci.draw_colored_polygon([at + Vector2(-r, -r * 0.6) * 0.85, at + Vector2(r, -r * 0.6) * 0.85, at + Vector2(0, r * 0.8)], color), 18.0))
-		row.add_child(UiKit.label("%s %d s" % [d.display_name, ceili(c.statuses[id].time)], 19))
-		box.add_child(row)
-		_status_row.add_child(box)
+		if d:
+			_status_chip("%s %d s" % [d.display_name, ceili(c.statuses[id].time)], d.color, d.beneficial)
+	for id: StringName in GameSession.buffs:
+		var b: Dictionary = GameSession.buffs[id]
+		if String(b.get(&"label", "")) != "":
+			_status_chip("%s%s %d s" % [b.label, " ×%d" % b.stacks if b.stacks > 1 else "", ceili(b.left)], UiKit.RARITY[&"conjunto"], true)
 	_ignore_mouse(_status_row)
+
+func _status_chip(text: String, color: Color, good: bool) -> void:
+	var box := PanelContainer.new()
+	box.add_theme_stylebox_override(&"panel", UiInkBox.make(Color(UiKit.OBSIDIAN, 0.85), color, 10.0, 10.0))
+	var row := UiKit.hbox(8)
+	# Shape tells buff (diamond) from debuff (downward wedge) without relying on colour.
+	row.add_child(UiIcon.new(func(ci: CanvasItem, at: Vector2, r: float) -> void:
+		if good:
+			UiGlyphs.diamond(ci, at, r * 0.8, color)
+		else:
+			ci.draw_colored_polygon([at + Vector2(-r, -r * 0.6) * 0.85, at + Vector2(r, -r * 0.6) * 0.85, at + Vector2(0, r * 0.8)], color), 18.0))
+	row.add_child(UiKit.label(text, 19))
+	box.add_child(row)
+	_status_row.add_child(box)
 
 # --- Drawing ---
 

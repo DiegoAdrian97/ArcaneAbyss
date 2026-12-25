@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AffixDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/affix_definition.gd" id="1_afijo"]
+
+[resource]
+script = ExtResource("1_afijo")
+stat = &"golpe_electricidad"
+min_value = 1.5
+max_value = 3.0
+per_level = 0.08
+slots = Array[StringName]([&"arma_principal", &"manos", &"anillo", &"amuleto"])
+weight = 0.5
+id = &"chispazo"
+display_name = "del chispazo"

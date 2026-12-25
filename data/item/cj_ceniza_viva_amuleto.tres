@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"amuleto"
+category = &"joya"
+base_stats = Dictionary[StringName, float]({
+&"golpe_fuego": 3.0,
+&"poder_magico": 1.5
+})
+level_req = 8
+droppable = false
+icon_path = "res://assets/textures/iconos/amuleto_ambar.png"
+collection = &"ceniza_viva"
+id = &"cj_ceniza_viva_amuleto"
+display_name = "Brasa que no se apaga"
+description = "Quema un poco. Acompaña bastante."

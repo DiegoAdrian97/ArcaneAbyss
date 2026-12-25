@@ -16,6 +16,10 @@ bonuses = {
 flag_bonuses = {
 3: "leg_mana_critico"
 }
+texts = {
+2: "+20 % de daño de electricidad.",
+3: "+30 % de daño crítico. Los críticos devuelven maná."
+}
 id = &"reliquias_tormenta"
 display_name = "Ajuar del cazatormentas"
 description = "Tres cosas que un hombre usó la noche que quiso hablar con el cielo."

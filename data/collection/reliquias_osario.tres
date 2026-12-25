@@ -16,6 +16,10 @@ bonuses = {
 flag_bonuses = {
 3: "leg_cadena_malditos"
 }
+texts = {
+2: "+25 % de poder de tus ánimas.",
+3: "+30 % de daño a malditos. Tus cadenas no pierden fuerza entre malditos."
+}
 id = &"reliquias_osario"
 display_name = "Herencia del sepulturero"
 description = "Se hereda el oficio, no las ganas."

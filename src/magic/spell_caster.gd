@@ -49,6 +49,10 @@ func _ready() -> void:
 	hooks.name = "Hooks"
 	hooks.setup(self)
 	add_child(hooks)
+	var sets := SetEffects.new()
+	sets.name = "Conjuntos"
+	sets.setup(self)
+	add_child(sets)
 	EventBus.actor_damaged.connect(_on_damaged)
 	EventBus.actor_died.connect(_on_died)
 

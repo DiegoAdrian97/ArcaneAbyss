@@ -17,6 +17,10 @@ bonuses = {
 flag_bonuses = {
 3: "golpe_runico"
 }
+texts = {
+2: "+30 de armadura y +60 de vida.",
+3: "+30 % de daño con armas. Tus golpes de espada marcan."
+}
 id = &"reliquias_caballero"
 display_name = "Panoplia del último caballero"
 description = "Juró defender algo que ya no está en ningún mapa."

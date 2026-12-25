@@ -96,7 +96,7 @@ static func rarity_frame(ci: CanvasItem, rect: Rect2, rarity: StringName) -> voi
 	if tier >= 3:
 		for p: Vector2 in [Vector2(rect.get_center().x, a.y), Vector2(rect.get_center().x, b.y)]:
 			ci.draw_colored_polygon([p + Vector2(0, -5), p + Vector2(7, 0), p + Vector2(0, 5), p + Vector2(-7, 0)], c)
-	if tier >= 4:
+	if tier >= 5:
 		ci.draw_polyline([a + Vector2(14, 0), a + Vector2(8, 13), a + Vector2(17, 19), a + Vector2(9, 34)], UiKit.FRACTURE, 2.0, true)
 
 static func diamond(ci: CanvasItem, center: Vector2, r: float, color: Color, filled := true) -> void:

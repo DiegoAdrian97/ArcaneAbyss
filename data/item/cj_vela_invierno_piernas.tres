@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"piernas"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 1.6,
+&"dano_arma_pct": 3.0
+})
+level_req = 11
+droppable = false
+icon_path = "res://assets/textures/iconos/placas_piernas_0.png"
+collection = &"vela_invierno"
+tags = Array[StringName]([&"placas"])
+id = &"cj_vela_invierno_piernas"
+display_name = "Grebas de vela"
+description = "La hicieron para velar a alguien. Todavía no saben a quién."

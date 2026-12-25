@@ -13,6 +13,8 @@ const PALETTE := {
 	&"oscuridad": [Color("c98bff"), Color("6a1fb0"), Color("0c0216")],
 	&"arcano": [Color("ffd6f1"), Color("ff2fb3"), Color("52054a")],
 	&"gravedad": [Color("b9c0ff"), Color("3a3cff"), Color("06051f")],
+	&"veneno": [Color("e6ffb0"), Color("7ed321"), Color("173a05")],
+	&"sangre": [Color("ffb0a0"), Color("d3201a"), Color("3a0303")],
 	&"fisico": [Color("ffffff"), Color("d8d4c8"), Color("3a3832")]}
 const MAX_LIGHTS := 14
 const MAX_TRANSIENT := 48

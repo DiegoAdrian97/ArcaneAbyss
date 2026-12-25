@@ -437,7 +437,7 @@ func _fire_basic(power: float) -> void:
 	if not spec.valid or player.caster.cooldown_left(spec.key) > 0.0 or player.caster.recovery > 0.0:
 		return
 	var wand := weapon_kind() == &"varita"
-	spec.damage *= 0.55 if wand else 1.0
+	spec.damage = DamageSheet.basic_spell(player.combatant.stats, spec.damage, weapon_kind())
 	spec.cost *= 0.5 if wand else 1.0
 	spec.basic = true
 	spec.cooldown = 0.35 if wand else spec.cooldown

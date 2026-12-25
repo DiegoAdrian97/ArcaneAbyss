@@ -4,9 +4,9 @@ extends Interactable
 ## Lo no recogido queda en world.flags[PENDING] y reaparece al volver.
 
 const PENDING := &"botin_pendiente"
-const COLORS := {&"comun": Color(0.75, 0.75, 0.72), &"magico": Color(0.35, 0.6, 1.0), &"raro": Color(1.0, 0.85, 0.2),
+const COLORS := {&"comun": Color(0.75, 0.75, 0.72), &"magico": Color(0.35, 0.6, 1.0), &"raro": Color(1.0, 0.85, 0.2), &"conjunto": Color(0.2, 1.0, 0.5),
 	&"legendario": Color(1.0, 0.45, 0.05), &"mitico": Color(1.0, 0.15, 0.25)}
-const BEAM := {&"comun": 0.0, &"magico": 1.2, &"raro": 2.0, &"legendario": 5.0, &"mitico": 8.0}
+const BEAM := {&"comun": 0.0, &"magico": 1.2, &"raro": 2.0, &"conjunto": 4.0, &"legendario": 5.0, &"mitico": 8.0}
 const NAMES := {&"oro": "Oro", &"madera": "Madera", &"mineral": "Mineral", &"esencia": "Esencia arcana",
 	&"fragmento_runa": "Fragmento de runa", &"hierba": "Hierba"}
 const GRAVITY := 14.0
@@ -69,6 +69,8 @@ func _setup() -> void:
 		add_child(Props.light(color, 0.6, 2.5, Vector3(0, 0.4, 0)))
 	if rarity == &"legendario" or rarity == &"mitico":
 		sound(StringName("botin_" + rarity))
+	elif rarity == &"conjunto":
+		sound(&"botin_legendario")
 
 static var _beams: Dictionary = {}
 

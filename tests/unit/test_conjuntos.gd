@@ -1,0 +1,281 @@
+extends "res://tests/test_case.gd"
+## El equipo suma al daño, los conjuntos caen, se activan por cantidad y cada efecto hace lo que dice.
+
+const P := Combatant.Faction.PLAYER
+const E := Combatant.Faction.ENEMY
+const DT := 1.0 / 30.0
+
+func _sets() -> Array:
+	return Database.all(&"collection").filter(func(c: CollectionDefinition) -> bool: return c.gear)
+
+func _wear(set_id: StringName, n: int, level := 15) -> void:
+	var c := GameSession.character
+	c.level = maxi(c.level, level)
+	c.equipment.clear()
+	var col := Database.get_def(&"collection", set_id) as CollectionDefinition
+	for p: StringName in col.pieces.slice(0, n):
+		var it := LootService.make_item(p, level, &"conjunto", LootService.seeded(3))
+		it.affixes.clear()
+		var slot := it.definition().slot
+		c.equipment[&"anillo_1" if slot == &"anillo" else slot] = it
+	GameSession.rebuild_stats()
+
+var _fx: Node3D
+
+## Jugador con el lanzador de verdad y las estadísticas del personaje; las armas pegan por HitInfo.
+func _me() -> Combatant:
+	_fx = Node3D.new()
+	tree.root.add_child(_fx)
+	_nodes.append(_fx)
+	SpellVfx.root_override = _fx
+	var body := Node3D.new()
+	var c := Combatant.new()
+	c.name = "Combatant"
+	c.setup(GameSession.stats, GameSession.character.level, P)
+	body.add_child(c)
+	var caster := SpellCaster.new()
+	caster.combatant = c
+	body.add_child(caster)
+	_fx.add_child(body)
+	return c
+
+func _foe(at: Vector3, hp := 100000.0) -> Combatant:
+	var f := actor(E, hp, at, 1)
+	return f
+
+func _fxs(c: Combatant) -> SetEffects:
+	return c.get_parent().find_children("Conjuntos", "", true, false)[0] as SetEffects
+
+func _hit(me: Combatant, foe: Combatant, amount := 100.0, tags: Array[StringName] = [&"arma", &"melee"], element: StringName = &"fisico") -> HitResult:
+	me.clock += 0.3
+	var h := HitInfo.make(me, amount, element, tags)
+	h.can_crit = false
+	return foe.receive(h)
+
+func _wait(me: Combatant, seconds: float) -> void:
+	for i in roundi(seconds / DT):
+		me.clock += DT
+		_fxs(me).step(DT)
+
+func test_armor_and_weapons_add_damage() -> void:
+	var c := GameSession.character
+	c.level = 10
+	c.equipment.clear()
+	var bare := DamageSheet.now(c)
+	var sword := LootService.make_item(&"espada_acero", 10)
+	c.equipment[&"arma_principal"] = sword
+	var armed := DamageSheet.now(c)
+	ok(armed.golpe > bare.golpe * 2.0, "la espada suma: %.0f a %.0f" % [bare.golpe, armed.golpe])
+	for id: StringName in [&"placas_torso_1", &"cuero_torso_1", &"cuero_manos_0", &"placas_manos_0"]:
+		var it := LootService.make_item(id, 10)
+		var after := DamageSheet.wearing(c, it, it.definition().slot)
+		ok(after.golpe > armed.golpe, "%s suma al golpe" % id)
+	var robe := LootService.make_item(&"tunica_torso_1", 10)
+	ok(DamageSheet.wearing(c, robe, &"torso").hechizo > armed.hechizo, "la túnica suma al hechizo")
+	var staff := LootService.make_item(&"baston_aprendiz", 10)
+	ok(DamageSheet.wearing(c, staff, &"arma_principal").golpe > DamageSheet.wearing(c, staff, &"arma_principal").hechizo, "el bastón también pega con su daño de arma")
+	c.equipment[&"torso"] = LootService.make_item(&"placas_torso_1", 10)
+	var parts := DamageSheet.by_piece(c)
+	ok(parts.size() == 2 and parts[0].slot == &"arma_principal" and parts[1].golpe > 0.0, "cuánto suma cada pieza")
+
+func test_elemental_hits() -> void:
+	var me := actor(P)
+	for q: Array in [[&"golpe_fuego", &""], [&"golpe_hielo", &"helado"], [&"golpe_electricidad", &""], [&"golpe_veneno", &"envenenado"], [&"golpe_sangrado", &"sangrado"]]:
+		var foe := _foe(Vector3(0, 0, -2))
+		me.stats.set_base(q[0], 10.0)
+		_hit(me, foe)
+		var lost := foe.max_health() - foe.health
+		if q[1] in [&"envenenado", &"sangrado"]:
+			eq(foe.statuses[q[1]].potency, 2.0, "%s: 10 en 5 s" % q[0])
+			_hit(me, foe)
+			eq(foe.statuses[q[1]].potency, 4.0, "%s: se acumula" % q[0])
+			for i in 9:
+				_hit(me, foe)
+			eq(foe.statuses[q[1]].potency, 10.0, "%s: hasta cinco veces" % q[0])
+		else:
+			eq(lost, 110.0, "%s: +10 de una" % q[0])
+			ok(q[1] == &"" or foe.has_status(q[1]), "%s deja %s" % q)
+		me.stats.set_base(q[0], 0.0)
+
+func test_sets_are_complete_and_drop() -> void:
+	eq(_sets().size(), 8, "ocho conjuntos")
+	for col: CollectionDefinition in _sets():
+		eq(col.pieces.size(), 6, "%s: seis piezas" % col.id)
+		eq(col.steps(), [2, 4, 6], "%s: 2, 4 y 6" % col.id)
+		var slots := {}
+		for p: StringName in col.pieces:
+			var d := Database.get_def(&"item", p) as ItemDefinition
+			ok(d != null and d.collection == col.id and not d.droppable, "%s: pieza %s" % [col.id, p])
+			slots[d.slot] = true
+			ok(d.model_path == "" or ResourceLoader.exists(d.model_path), "%s: modelo" % p)
+		eq(slots.size(), 6, "%s: cada pieza en su ranura" % col.id)
+		for n: int in col.steps():
+			ok(String(col.texts.get(n, "")) != "", "%s: dice qué hace con %d" % [col.id, n])
+			if col.flag_bonuses.has(n):
+				ok(SetEffects.P.has(StringName(col.flag_bonuses[n])) or n == 2, "%s: %s existe" % [col.id, col.flag_bonuses[n]])
+	var rng := LootService.seeded(11)
+	eq(LootService.make_set_piece(1, rng), null, "a nivel 1 no hay conjuntos")
+	var it := LootService.make_set_piece(6, rng)
+	ok(it.rarity == &"conjunto" and it.definition().collection in [&"botica_negra", &"carnicero"], "a nivel 6 salen los primeros")
+	eq(LootService.make_item(&"cj_zarza_torso", 9, &"comun").rarity, &"conjunto", "una pieza de conjunto siempre lo es")
+	var named := LootService.drop({"id": &"acechador_colmillo", "level": 10, "elite": false, "named": true}, rng)
+	ok(named.items.any(func(i: ItemInstance) -> bool: return i.rarity == &"conjunto"), "los que tienen nombre dejan una pieza")
+	# Completar es más probable que juntar repetidos.
+	_wear(&"zarza", 3, 15)
+	var same := 0
+	var repeated := 0
+	for i in 400:
+		var p := LootService.make_set_piece(15, rng)
+		if p.definition().collection == &"zarza":
+			same += 1
+			repeated += int(p.base_id in [&"cj_zarza_cabeza", &"cj_zarza_torso", &"cj_zarza_manos"])
+	ok(same > 400.0 / 8.0 * 1.3 and repeated < same / 2.5, "tira a completar: %d de 400, %d repetidas" % [same, repeated])
+
+func test_bonus_steps() -> void:
+	for col: CollectionDefinition in _sets():
+		for n in 7:
+			_wear(col.id, n)
+			for need: int in col.flag_bonuses:
+				eq(GameSession.stats.has_flag(StringName(col.flag_bonuses[need])), n >= need, "%s con %d piezas: %s" % [col.id, n, col.flag_bonuses[need]])
+	_wear(&"botica_negra", 2)
+	GameSession.character.equipment[&"torso"].durability = 0
+	GameSession.rebuild_stats()
+	ok(not GameSession.stats.has_flag(&"cj_veneno_2"), "una pieza rota no cuenta")
+
+func test_poison_set() -> void:
+	_wear(&"botica_negra", 6)
+	var me := _me()
+	var a := _foe(Vector3(0, 0, -3))
+	var b := _foe(Vector3(1, 0, -3))
+	_hit(me, a)
+	ok(a.has_status(&"envenenado"), "envenena")
+	for i in 3:
+		_hit(me, a)
+	var before := a.health
+	var owed: float = a.statuses[&"envenenado"].potency * a.statuses[&"envenenado"].time
+	_hit(me, a)
+	_hit(me, a)
+	ok(before - a.health > 200.0 + owed, "cobra el veneno de una vez: %.0f, debía %.0f" % [before - a.health, owed])
+	a.health = 1.0
+	_hit(me, a)
+	_wait(me, 0.3)
+	ok(not a.is_alive() and b.has_status(&"envenenado") and b.health < b.max_health(), "la nube envenena al de al lado")
+
+func test_fire_set() -> void:
+	_wear(&"ceniza_viva", 6)
+	var me := _me()
+	var a := _foe(Vector3(0, 0, -3))
+	var b := _foe(Vector3(1, 0, -3))
+	for i in 3:
+		_hit(me, a)
+	ok(a.has_status(&"quemado") and b.health == b.max_health(), "quema, todavía sin explosión")
+	_hit(me, a)
+	ok(b.health < b.max_health(), "el cuarto golpe explota")
+	var c := _foe(Vector3(0, 0, -4), 60.0)
+	c.apply_status(&"quemado", 4.0, 1.0, me)
+	_hit(me, c, 100.0)
+	_wait(me, 0.3)
+	eq(GameSession.buff_stacks(&"cj_brasa"), 1, "matar a un quemado suma Brasa")
+	ok(GameSession.stats.get_stat(&"dano_total_pct") >= 6.0, "y sube todo el daño")
+
+func test_ice_set() -> void:
+	_wear(&"vela_invierno", 6)
+	var me := _me()
+	me.mana = 0.0
+	var a := _foe(Vector3(0, 0, -3))
+	var b := _foe(Vector3(1.5, 0, -3))
+	for i in 9:
+		if a.has_status(&"congelado"):
+			break
+		_hit(me, a, 10.0)
+	ok(a.has_status(&"congelado"), "de tanto enfriar, congela")
+	ok(me.mana > 0.0 and me.shield > 0.0, "congelar devuelve maná y da escudo")
+	_hit(me, a, 10.0)
+	_wait(me, 0.3)
+	ok(b.health < b.max_health() and b.has_status(&"helado"), "las esquirlas alcanzan al de al lado")
+
+func test_storm_set() -> void:
+	_wear(&"cielo_partido", 6)
+	var me := _me()
+	var a := _foe(Vector3(0, 0, -3))
+	var b := _foe(Vector3(3, 0, -3))
+	me.clock += 1.0
+	GameSession.stats.set_base(&"critico_prob", 1000.0)
+	a.receive(HitInfo.make(me, 100.0, &"fisico", [&"arma", &"melee"]))
+	ok(b.health < b.max_health(), "el crítico salta")
+	GameSession.stats.set_base(&"critico_prob", 0.0)
+	var life := b.health
+	_hit(me, a)
+	eq(b.health, life, "sin carga no hay rayo")
+	for i in 40:
+		me.body().position.x += 0.8 * (1 if i % 2 == 0 else -1)
+		_fxs(me).step(DT)
+	_hit(me, a)
+	ok(a.has_status(&"aturdido"), "cargado, el golpe llama un rayo que aturde")
+
+func test_blood_set() -> void:
+	_wear(&"carnicero", 6)
+	var me := _me()
+	var a := _foe(Vector3(0, 0, -3))
+	_hit(me, a)
+	ok(a.has_status(&"sangrado"), "sangra")
+	me.health = me.max_health() * 0.5
+	var life := a.health
+	_hit(me, a, 100.0, [&"arma", &"melee", &"pesado"])
+	ok(life - a.health >= 139.0 and me.health > me.max_health() * 0.5, "el pesado pega más y cura: %.0f" % (life - a.health))
+	for i in 10:
+		_hit(me, _foe(Vector3(0, 0, -5), 1.0))
+	eq(GameSession.buff_stacks(&"cj_frenesi"), 8, "Frenesí hasta 8")
+	ok(GameSession.stats.get_stat(&"vel_ataque") > 120.0, "y más velocidad")
+
+func test_thorn_set() -> void:
+	_wear(&"zarza", 6)
+	var me := _me()
+	me.health = me.max_health()
+	var a := _foe(Vector3(0, 0, -2))
+	var h := HitInfo.make(a, 50.0, &"arcano", [])
+	h.can_crit = false
+	me.receive(h)
+	var back := a.max_health() - a.health
+	ok(back > 20.0, "devuelve parte del daño: %.0f" % back)
+	_wait(me, 8.2)
+	ok(a.max_health() - a.health > back + 60.0, "el rencor estalla a los 8 s: %.0f" % (a.max_health() - a.health))
+	me.blocking = true
+	me.block_started = me.clock - 5.0
+	me.stamina = 100.0
+	var life := a.health
+	h = HitInfo.make(a, 10.0, &"fisico", [])
+	h.direction = Vector3(0, 0, 1)
+	me.receive(h)
+	ok(life - a.health > 20.0, "bloquear hace brotar zarzas: %.0f" % (life - a.health))
+
+func test_choir_set() -> void:
+	_wear(&"coro_animas", 6)
+	var me := _me()
+	var a := _foe(Vector3(0, 0, -3))
+	_hit(me, a, 10.0)
+	ok(a.has_status(&"maldito"), "maldice")
+	a.health = 1.0
+	_hit(me, a)
+	eq(SummonAlly.of(me).size(), 1, "el maldito se levanta")
+	_wait(me, 0.6)
+	eq(GameSession.stats.get_stat(&"dano_total_pct"), 8.0, "cada ánima suma daño")
+	var b := _foe((SummonAlly.of(me)[0] as SummonAlly).global_position)
+	(SummonAlly.of(me)[0] as SummonAlly).expire()
+	_wait(me, 0.8)
+	ok(b.health < b.max_health(), "al irse estalla")
+
+func test_prism_set() -> void:
+	_wear(&"cinco_colores", 6)
+	var me := _me()
+	var a := _foe(Vector3(0, 0, -3))
+	var n := 0
+	for e: StringName in [&"fuego", &"hielo", &"electricidad"]:
+		n += 1
+		_hit(me, a, 10.0, [&"hechizo"], e)
+		eq(GameSession.buff_stacks(&"cj_prisma"), n, "Prisma %d" % n)
+	var b := _foe(Vector3(1, 0, -3))
+	_hit(me, a, 10.0, [&"hechizo"], &"arcano")
+	eq(GameSession.stats.get_stat(&"dano_total_pct"), 40.0, "+10 % por color")
+	_wait(me, 0.8)
+	ok(b.health < b.max_health(), "con cuatro cae un meteoro")

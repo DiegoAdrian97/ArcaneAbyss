@@ -80,7 +80,7 @@ static func can_craft(recipe_id: StringName, station: StringName = &"", uid: Str
 static func _input(r: RecipeDefinition, uid: String = "") -> ItemInstance:
 	var best: ItemInstance = null
 	for it: ItemInstance in GameSession.character.inventory:
-		if it.base_id != r.input_item or it.favorite or it.legendary_id != &"" or it.rarity in [&"legendario", &"mitico"]:
+		if it.base_id != r.input_item or it.favorite or it.legendary_id != &"" or it.rarity in [&"conjunto", &"legendario", &"mitico"]:
 			continue
 		if uid != "":
 			if it.uid == uid:

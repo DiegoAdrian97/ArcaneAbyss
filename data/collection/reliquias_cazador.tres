@@ -17,6 +17,10 @@ bonuses = {
 flag_bonuses = {
 3: "leg_perforante"
 }
+texts = {
+2: "+6 % de crítico y +8 % de velocidad.",
+3: "+25 % de daño con armas. Tus proyectiles atraviesan dos enemigos más."
+}
 id = &"reliquias_cazador"
 display_name = "Aparejo del desertor"
 description = "Para irse rápido y no dejar rastro."

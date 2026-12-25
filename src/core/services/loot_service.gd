@@ -3,11 +3,12 @@ extends RefCounted
 ## Generación de botín, reproducible: el que llama pone la semilla/RNG.
 
 ## Probabilidad (%) por objeto elegible.
-const ODDS := {&"comun": 55.0, &"magico": 30.0, &"raro": 13.0, &"legendario": 1.9, &"mitico": 0.1}
+const ODDS := {&"comun": 50.0, &"magico": 29.0, &"raro": 13.0, &"conjunto": 6.0, &"legendario": 1.9, &"mitico": 0.1}
 ## Puntos porcentuales de legendario por expedición sin destacado.
 const PITY_STEP := 0.5
+const ELITE_SET := 0.34
 const AFFIX_COUNT := {&"comun": Vector2i(0, 0), &"magico": Vector2i(1, 2), &"raro": Vector2i(3, 4),
-	&"legendario": Vector2i(2, 3), &"mitico": Vector2i(3, 4)}
+	&"conjunto": Vector2i(2, 3), &"legendario": Vector2i(2, 3), &"mitico": Vector2i(3, 4)}
 
 static func seeded(seed_value: int) -> RandomNumberGenerator:
 	var rng := RandomNumberGenerator.new()
@@ -23,7 +24,7 @@ static func odds(pity: int = 0, magic_find: float = 0.0) -> Dictionary:
 	if magic_find > 0.0:
 		var total := 0.0
 		for r: StringName in o:
-			if r == &"raro" or r == &"legendario" or r == &"mitico":
+			if r == &"raro" or r == &"conjunto" or r == &"legendario" or r == &"mitico":
 				o[r] *= 1.0 + magic_find / 100.0
 			total += o[r]
 		for r: StringName in o:
@@ -64,6 +65,10 @@ static func make_item(base_id: StringName, level: int = 1, rarity: StringName = 
 	if d == null:
 		push_error("Objeto inexistente: " + base_id)
 		return null
+	if set_of(d): # una pieza de conjunto lo es siempre
+		rarity = &"conjunto"
+	elif rarity == &"conjunto":
+		rarity = &"raro"
 	# Consumibles y materiales: siempre comunes de nivel 1 (apilan y su precio no escala).
 	if d.slot == &"":
 		rarity = &"comun"
@@ -113,6 +118,32 @@ static func _pick_legendary(mythic: bool, level: int, source: StringName, base_i
 		return null
 	return _weighted(pool, pool.map(func(l: LegendaryDefinition) -> float: return l.weight), rng)
 
+static func set_of(d: ItemDefinition) -> CollectionDefinition:
+	var c := Database.get_def(&"collection", d.collection) as CollectionDefinition if d and d.collection != &"" else null
+	return c if c and c.gear else null
+
+## Una pieza de conjunto para ese nivel, o null. Tira a completar lo empezado: pesan más los conjuntos que ya usás
+## y las piezas que todavía no tenés.
+static func make_set_piece(level: int, rng: RandomNumberGenerator, which: StringName = &"") -> ItemInstance:
+	var own := {}
+	var mine := {}
+	var c := GameSession.character
+	if c:
+		for it: ItemInstance in c.equipment.values() + c.inventory + c.stash:
+			var d := it.definition()
+			if d and d.collection != &"":
+				own[it.base_id] = true
+				mine[d.collection] = int(mine.get(d.collection, 0)) + 1
+	var ids: Array = []
+	var weights: Array = []
+	for col: CollectionDefinition in Database.all(&"collection"):
+		if not col.gear or col.min_level > level or (which != &"" and col.id != which):
+			continue
+		for p: StringName in col.pieces:
+			ids.append(p)
+			weights.append((1.0 + mini(int(mine.get(col.id, 0)), 4)) * (0.15 if own.has(p) else 1.0))
+	return make_item(_weighted(ids, weights, rng), level, &"conjunto", rng) if not ids.is_empty() else null
+
 static func table_for(enemy_id: StringName, region: StringName, level: int) -> LootTable:
 	var e := Database.get_def(&"enemy", enemy_id) as EnemyDefinition
 	if e and e.loot_table != &"":
@@ -130,6 +161,11 @@ static func roll_item(table: LootTable, level: int, rng: RandomNumberGenerator, 
 		var leg := _pick_legendary(rarity == &"mitico", level, source, &"", rng)
 		if leg:
 			return make_item(leg.item_base, level, rarity, rng, leg.id)
+		rarity = &"raro"
+	if rarity == &"conjunto":
+		var piece := make_set_piece(level, rng)
+		if piece:
+			return piece
 		rarity = &"raro"
 	var ids: Array = []
 	var weights: Array = []
@@ -163,6 +199,11 @@ static func drop(info: Dictionary, rng: RandomNumberGenerator, region: StringNam
 		var it := roll_item(table, level, rng, pity, magic_find, id)
 		if it:
 			items.append(it)
+	# Los que tienen nombre siempre dejan una pieza de conjunto; los de élite, una de cada tres.
+	if boss or info.get("named", false) or (elite and rng.randf() < ELITE_SET):
+		var piece := make_set_piece(level, rng)
+		if piece:
+			items.append(piece)
 	var res := {}
 	var gold := rng.randi_range(table.gold_min, table.gold_max) * Formulas.price_level_mult(level)
 	res[&"oro"] = roundi(gold * (10.0 if boss else (3.0 if elite else 1.0)) * (1.0 + gold_pct / 100.0))

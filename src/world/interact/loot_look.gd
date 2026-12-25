@@ -27,21 +27,22 @@ static func of_resource(id: StringName, amount: int) -> Node3D:
 
 static func of_item(it: ItemInstance) -> Node3D:
 	var id := String(it.base_id)
-	if ResourceLoader.exists(WEAPON % id):
-		return _far(_lying(WEAPON % id, id.begins_with("escudo")))
+	var d := it.definition()
+	for path: String in [WEAPON % id, d.model_path if d else ""]: # una pieza de conjunto usa el modelo de otra arma
+		if path != "" and ResourceLoader.exists(path):
+			return _far(_lying(path, d != null and d.category == &"escudo"))
 	if ITEMS.has(it.base_id):
 		return kit(ITEMS[it.base_id], "tela" if id.begins_with("velo") else ("hierro" if id.begins_with("placa") else "cuero"))
 	for key: String in POTIONS:
 		if id.contains(key) and (id.begins_with("pocion") or id.begins_with("elixir") or id in ["antidoto", "voz_embotellada", "muestra_abismo"]):
 			return _flask(Color(POTIONS[key]), 1.25 if id.ends_with("grande") or id.ends_with("suprema") else 1.0)
-	var d := it.definition()
 	var slot := String(d.slot) if d else ""
 	if slot.begins_with("arma"): # sin modelo propio: el más parecido
 		for near: String in ["espada_hierro", "arco_caza", "baston_aprendiz", "varita_cristal", "escudo_hierro"]:
 			if id.begins_with(near.get_slice("_", 0)):
 				return _far(_lying(WEAPON % near, near.begins_with("escudo")))
 	if slot != "" and ResourceLoader.exists(DIR % slot):
-		return kit(slot, CLOTH.get(id.get_slice("_", 0), "tela"))
+		return kit(slot, _cloth(id, d))
 	return kit("bolsa")
 
 ## Guardada: si no, cada bolsa de oro volvía a leer su modelo del disco.
@@ -49,6 +50,12 @@ static func _scene(path: String) -> PackedScene:
 	if not _made.has(path):
 		_made[path] = load(path)
 	return _made[path]
+
+static func _cloth(id: String, d: ItemDefinition) -> String:
+	for family: String in CLOTH:
+		if id.begins_with(family) or d.tags.has(StringName(family)):
+			return CLOTH[family]
+	return "tela"
 
 static func kit(name: String, cloth := "cuero") -> Node3D:
 	var n := _scene(DIR % name).instantiate() as Node3D

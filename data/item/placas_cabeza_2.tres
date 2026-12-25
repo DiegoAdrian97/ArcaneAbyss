@@ -7,7 +7,8 @@ script = ExtResource("1_scrlt")
 slot = &"cabeza"
 category = &"armadura"
 base_stats = Dictionary[StringName, float]({
-&"armadura": 1.1
+&"armadura": 1.1,
+&"dano_arma_pct": 2.6
 })
 level_req = 25
 icon_path = "res://assets/textures/iconos/placas_cabeza_2.png"

@@ -16,6 +16,10 @@ bonuses = {
 flag_bonuses = {
 3: "leg_explosion_mayor"
 }
+texts = {
+2: "+20 % de daño de gravedad.",
+3: "+25 % de radio de área. Tus explosiones son la mitad más grandes."
+}
 id = &"reliquias_pozo"
 display_name = "Restos del pozo"
 description = "Algo tiraron. Algo devolvió."

@@ -99,9 +99,15 @@ func rebuild_stats() -> void:
 		c.resources_changed.emit()
 
 ## Volver a aplicar el mismo id renueva la duración (no acumula).
-func add_buff(id: StringName, bonus: Dictionary, seconds: float) -> void:
-	buffs[id] = {&"stats": bonus, &"left": seconds}
-	rebuild_stats()
+## Con `label` se ve en el HUD; `stacks` son sus cargas.
+func add_buff(id: StringName, bonus: Dictionary, seconds: float, label: String = "", stacks: int = 0) -> void:
+	var same: bool = buffs.has(id) and buffs[id].stats == bonus
+	buffs[id] = {&"stats": bonus, &"left": seconds, &"label": label, &"stacks": stacks}
+	if not same: # renovar en cada golpe no rearma las estadísticas
+		rebuild_stats()
+
+func buff_stacks(id: StringName) -> int:
+	return int(buffs[id].stacks) if buffs.has(id) else 0
 
 func _tick_buffs(delta: float) -> void:
 	var expired := false

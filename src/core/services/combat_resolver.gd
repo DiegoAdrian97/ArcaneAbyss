@@ -15,6 +15,19 @@ const FLAGS: Array[StringName] = [
 	&"parada_explosiva",     # parada perfecta suelta una onda arcana
 	&"golpe_runico",         # golpes cuerpo a cuerpo marcan
 ]
+## Lo que el equipo le agrega a cada golpe: stat -> [elemento, estado, segundos que dura (0 = todo de una)].
+const ON_HIT := {
+	&"golpe_fuego": [&"fuego", &"", 0.0],
+	&"golpe_hielo": [&"hielo", &"helado", 3.0],
+	&"golpe_electricidad": [&"electricidad", &"", 0.0],
+	&"golpe_veneno": [&"veneno", &"envenenado", 5.0],
+	&"golpe_sangrado": [&"fisico_dot", &"sangrado", 5.0],
+}
+## Un hechizo toca a muchos y muchas veces: lleva menos de lo que agrega el equipo que un golpe de arma.
+const ON_HIT_SPELL := 0.35
+## Veneno y sangrado del jugador se suman golpe a golpe, hasta tantas veces lo que deja uno.
+const DOT_STACKS := 5.0
+const DOT_BONUS := {&"envenenado": &"dano_veneno_pct", &"sangrado": &"dano_sangrado_pct"}
 const PARRY_WINDOW := 0.2
 const BLOCK_STAMINA := 0.4
 const FROZEN_SECONDS := 2.0
@@ -166,7 +179,7 @@ func _source_bonus(s: Combatant, t: Combatant, hit: HitInfo) -> float:
 		m *= 1.0 + s.stats.get_stat(&"dano_arma_pct") / 100.0
 		if hit.element != &"fisico":
 			pct += s.stats.get_stat(StringName("dano_%s_pct" % hit.element))
-	m *= 1.0 + pct / 100.0
+	m *= (1.0 + pct / 100.0) * (1.0 + s.stats.get_stat(&"dano_total_pct") / 100.0)
 	for id: StringName in s.statuses:
 		var sd := Database.get_def(&"status", id) as StatusDefinition
 		if sd:
@@ -181,6 +194,8 @@ func _on_hit(s: Combatant, t: Combatant, hit: HitInfo, r: HitResult, life_before
 	var steal := s.stats.get_stat(&"robo_vida") / 100.0
 	if steal > 0.0:
 		s.heal(minf(r.final, life_before) * steal)
+	if not r.killed and r.final > 0.0:
+		_gear_hits(s, t, hit)
 	if hit.tags.has(&"melee"):
 		var thorns := t.stats.get_stat(&"espinas")
 		if thorns > 0.0 and not s.dead:
@@ -191,6 +206,20 @@ func _on_hit(s: Combatant, t: Combatant, hit: HitInfo, r: HitResult, life_before
 		var near := nearby(t, t.world_position(), 6.0)
 		if not near.is_empty():
 			near[0].receive(_secondary(s, r.final * 0.5, &"electricidad"))
+
+func _gear_hits(s: Combatant, t: Combatant, hit: HitInfo) -> void:
+	var share := 1.0 if hit.tags.has(&"arma") or (hit.spell and hit.spell.basic) else ON_HIT_SPELL
+	for stat: StringName in ON_HIT:
+		var n := s.stats.get_stat(stat) * share
+		if n <= 0.0 or t.dead:
+			continue
+		var how: Array = ON_HIT[stat]
+		if how[0] in [&"fuego", &"hielo", &"electricidad"]:
+			t.receive(_secondary(s, n * (1.0 + s.stats.get_stat(StringName("dano_%s_pct" % how[0])) / 100.0), how[0]))
+			if how[1] != &"" and not t.dead:
+				apply_status(t, how[1], how[2], 12.0 * share, s)
+		else:
+			apply_status(t, how[1], how[2], n / how[2], s)
 
 func _secondary(src: Combatant, amount: float, element: StringName) -> HitInfo:
 	var h := HitInfo.make(src, amount, element, [&"reflejo"])
@@ -258,7 +287,14 @@ func apply_status(c: Combatant, id: StringName, seconds: float = 0.0, potency: f
 		time *= 1.0 - clampf(c.stats.get_stat(&"res_control") / 100.0, 0.0, 0.8)
 	var entry: Dictionary = c.statuses.get(id, {"time": 0.0, "potency": 0.0, "acc": 0.0})
 	entry.time = maxf(entry.time, time)
-	entry.potency = entry.potency + potency if id == &"helado" else maxf(entry.potency, potency)
+	if DOT_BONUS.has(id) and _ok(source):
+		potency *= 1.0 + source.stats.get_stat(DOT_BONUS[id]) / 100.0
+	if id == &"helado":
+		entry.potency += potency
+	elif DOT_BONUS.has(id) and _ok(source) and source.faction == Combatant.Faction.PLAYER:
+		entry.potency = maxf(entry.potency, minf(entry.potency + potency, potency * DOT_STACKS))
+	else:
+		entry.potency = maxf(entry.potency, potency)
 	entry.source = source
 	entry.position = position
 	c.statuses[id] = entry

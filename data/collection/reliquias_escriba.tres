@@ -16,6 +16,10 @@ bonuses = {
 flag_bonuses = {
 3: "leg_proyectil_divide"
 }
+texts = {
+2: "+50 de maná.",
+3: "+30 % de daño arcano. Tus proyectiles se dividen al pegar."
+}
 id = &"reliquias_escriba"
 display_name = "Escritorio del escriba"
 description = "Tinta, pluma y un préstamo sin devolver."

@@ -1,7 +1,7 @@
 extends Node
 ## Autoload InventoryService: opera sobre GameSession.character. Errores como StringName ("" = ok).
 
-const RARITY_ORDER := {&"mitico": 0, &"legendario": 1, &"raro": 2, &"magico": 3, &"comun": 4}
+const RARITY_ORDER := {&"mitico": 0, &"legendario": 1, &"conjunto": 2, &"raro": 3, &"magico": 4, &"comun": 5}
 const PITY_KILLS := 10
 ## Restricción mítica -> ranura que debe quedar vacía.
 const RESTRICTIONS := {&"sin_arma_secundaria": &"arma_secundaria", &"sin_amuleto": &"amuleto"}
@@ -12,7 +12,7 @@ var _c: CharacterState:
 
 func _ready() -> void:
 	EventBus.item_looted.connect(func(it: ItemInstance) -> void:
-		if RARITY_ORDER.get(it.rarity, 4) <= 1:
+		if RARITY_ORDER.get(it.rarity, 5) <= 1:
 			_c.pity = 0
 			GameSession.world.expedition[&"standout"] = true)
 	# La piedad solo sube si la expedición valió: salió bien o hubo al menos PITY_KILLS bajas.
@@ -233,12 +233,12 @@ func dismantle_junk() -> Dictionary:
 func sort_inventory(mode: StringName = &"rareza") -> void:
 	var key := func(i: ItemInstance) -> Array:
 		var d := i.definition()
-		var main: Variant = RARITY_ORDER.get(i.rarity, 4)
+		var main: Variant = RARITY_ORDER.get(i.rarity, 5)
 		match mode:
 			&"tipo": main = String(d.slot) + String(d.category) if d else ""
 			&"nivel": main = -i.level
 			&"nombre": main = i.display_name()
-		return [0 if i.favorite else 1, main, RARITY_ORDER.get(i.rarity, 4), -i.level, i.uid]
+		return [0 if i.favorite else 1, main, RARITY_ORDER.get(i.rarity, 5), -i.level, i.uid]
 	_c.inventory.sort_custom(func(a: ItemInstance, b: ItemInstance) -> bool: return key.call(a) < key.call(b))
 	EventBus.inventory_changed.emit()
 

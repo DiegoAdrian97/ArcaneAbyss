@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_botica_negra_cabeza", &"cj_botica_negra_torso", &"cj_botica_negra_manos", &"cj_botica_negra_piernas", &"cj_botica_negra_botas", &"cj_botica_negra_amuleto"])
+bonuses = {
+2: {"dano_veneno_pct": 25.0}
+}
+flag_bonuses = {
+2: "cj_veneno_2",
+4: "cj_veneno_4",
+6: "cj_veneno_6"
+}
+texts = {
+2: "+25 % de daño de veneno. Tus golpes y hechizos envenenan por el 45 % de lo que pegan.",
+4: "Un envenenado que muere revienta en una nube que daña y envenena a los que están cerca.",
+6: "El quinto golpe a un envenenado le cobra de una vez todo el veneno que le quedaba, con 60 % de recargo."
+}
+gear = true
+min_level = 5
+id = &"botica_negra"
+display_name = "La Botica Negra"
+description = "Curaba a todo el pueblo. Hasta que le pidieron que dejara de hacerlo."

@@ -2,7 +2,7 @@ class_name VfxWorld
 extends RefCounted
 ## Effects tied to actors and places: statuses, deaths, summons, ultimates, loot, level up.
 
-const RARITIES := {&"comun": Color("b9b4a8"), &"magico": Color("5a8dff"), &"raro": Color("f2d04e"),
+const RARITIES := {&"comun": Color("b9b4a8"), &"magico": Color("5a8dff"), &"raro": Color("f2d04e"), &"conjunto": Color("3fd98a"),
 	&"legendario": Color("ff8a2a"), &"mitico": Color("e0335a")}
 
 static func element_of(color: Color) -> StringName:

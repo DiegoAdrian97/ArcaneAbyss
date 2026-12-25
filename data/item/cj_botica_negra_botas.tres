@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"botas"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 0.55,
+&"critico_prob": 1.0,
+&"resistencia_max": 2.9
+})
+level_req = 5
+droppable = false
+icon_path = "res://assets/textures/iconos/cuero_botas_0.png"
+collection = &"botica_negra"
+tags = Array[StringName]([&"cuero"])
+id = &"cj_botica_negra_botas"
+display_name = "Botas de la botica"
+description = "Curaba a todo el pueblo. Hasta que le pidieron que dejara de hacerlo."

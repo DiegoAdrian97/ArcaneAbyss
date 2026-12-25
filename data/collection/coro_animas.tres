@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1_conj"]
+
+[resource]
+script = ExtResource("1_conj")
+pieces = Array[StringName]([&"cj_coro_animas_cabeza", &"cj_coro_animas_torso", &"cj_coro_animas_manos", &"cj_coro_animas_piernas", &"cj_coro_animas_botas", &"cj_coro_animas_arma_secundaria"])
+bonuses = {
+2: {"dano_oscuridad_pct": 20.0},
+4: {"animas_max": 2.0, "poder_invocacion_pct": 80.0}
+}
+flag_bonuses = {
+2: "cj_anima_2",
+6: "cj_anima_6"
+}
+texts = {
+2: "+20 % de daño de oscuridad. Todo lo que pegues maldice, y los malditos que mueren se levantan a pelear para vos.",
+4: "Podés tener 2 ánimas más, y pegan 80 % más fuerte.",
+6: "+8 % de todo el daño por cada ánima viva. Al irse, estallan."
+}
+gear = true
+min_level = 11
+id = &"coro_animas"
+display_name = "Coro de Ánimas"
+description = "Cantan bajito. Mejor no aprenderse la letra."

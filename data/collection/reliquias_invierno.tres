@@ -16,6 +16,10 @@ bonuses = {
 flag_bonuses = {
 3: "onda_invierno"
 }
+texts = {
+2: "+20 % de daño de hielo.",
+3: "+30 % de daño a congelados. Al morir, los congelados sueltan una onda helada."
+}
 id = &"reliquias_invierno"
 display_name = "Reliquias del invierno largo"
 description = "Lo que quedó de una casa que no volvió a calentarse."

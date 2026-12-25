@@ -8,7 +8,8 @@ slot = &"torso"
 category = &"armadura"
 base_stats = Dictionary[StringName, float]({
 &"armadura": 1.3,
-&"resistencia_max": 7.2
+&"resistencia_max": 7.2,
+&"critico_dano": 6.5
 })
 level_req = 25
 icon_path = "res://assets/textures/iconos/cuero_torso_2.png"

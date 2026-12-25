@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_obj"]
+
+[resource]
+script = ExtResource("1_obj")
+slot = &"piernas"
+category = &"armadura"
+base_stats = Dictionary[StringName, float]({
+&"armadura": 0.95,
+&"critico_dano": 4.0,
+&"resistencia_max": 5.0
+})
+level_req = 14
+droppable = false
+icon_path = "res://assets/textures/iconos/cuero_piernas_0.png"
+collection = &"cielo_partido"
+tags = Array[StringName]([&"cuero"])
+id = &"cj_cielo_partido_piernas"
+display_name = "Calzas del cielo partido"
+description = "Cosido con la tela de un barrilete que no volvió."

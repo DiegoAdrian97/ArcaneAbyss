@@ -717,7 +717,7 @@ func _on_died(_hit: HitInfo) -> void:
 		Hazard.spawn(self, null, global_position, {"radius": 3.5, "delay": 1.0, "element": &"fuego",
 			"damage": Formulas.enemy_damage(def.base_damage, level) * 1.5})
 	EventBus.enemy_killed.emit({"id": def.id, "level": level, "elite": elite, "boss": def.boss, "pos": global_position,
-		"uid": uid, "archetype": def.archetype, "tags": def.tags})
+		"uid": uid, "named": def.tags.has(&"con_nombre"), "archetype": def.archetype, "tags": def.tags})
 
 func _tick_death(delta: float) -> void:
 	_dead_time += delta

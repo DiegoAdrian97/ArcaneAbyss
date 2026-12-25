@@ -52,8 +52,8 @@ const DIFFICULTIES: Array[StringName] = [&"historia", &"normal", &"dificil", &"p
 const DIFF_DAMAGE_TAKEN := {&"historia": 0.6, &"normal": 1.0, &"dificil": 1.25, &"pesadilla": 1.6}
 const DIFF_ENEMY_HP := {&"historia": 0.9, &"normal": 1.0, &"dificil": 1.05, &"pesadilla": 1.1}
 
-const RARITIES: Array[StringName] = [&"comun", &"magico", &"raro", &"legendario", &"mitico"]
-const BUY_PRICE := {&"comun": 20, &"magico": 60, &"raro": 200, &"legendario": 900, &"mitico": 3000}
+const RARITIES: Array[StringName] = [&"comun", &"magico", &"raro", &"conjunto", &"legendario", &"mitico"]
+const BUY_PRICE := {&"comun": 20, &"magico": 60, &"raro": 200, &"conjunto": 500, &"legendario": 900, &"mitico": 3000}
 const RESOURCE_PRICE := {&"madera": 4, &"mineral": 6, &"hierba": 5, &"esencia": 25, &"fragmento_runa": 80,
 	&"fragmento_fuego": 90, &"fragmento_hielo": 90, &"fragmento_electricidad": 90,
 	&"fragmento_oscuridad": 90, &"fragmento_arcano": 90, &"fragmento_gravedad": 90}
@@ -61,6 +61,7 @@ const DISMANTLE := {
 	&"comun": {&"mineral": 1},
 	&"magico": {&"mineral": 2, &"esencia": 1},
 	&"raro": {&"esencia": 3, &"fragmento_runa": 1},
+	&"conjunto": {&"esencia": 5, &"fragmento_runa": 1},
 	&"legendario": {&"esencia": 10, &"fragmento_runa": 3},
 	&"mitico": {&"esencia": 25, &"fragmento_runa": 8},
 }

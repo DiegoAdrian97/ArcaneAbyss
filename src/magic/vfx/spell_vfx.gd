@@ -200,6 +200,22 @@ static func explosion(spec: SpellSpec, pos: Vector3, radius: float, struck := tr
 		_mark(element, Vector3(pos.x, y, pos.z), radius * 0.85, 4.0 + tier)
 	VfxLib.shake(0.18 + 0.09 * tier, 0.2 + 0.03 * tier)
 
+## Estallido de un efecto de equipo. Los elementos tienen el suyo; veneno, sangre y zarzas, una nube de su color.
+static func gear_burst(element: StringName, pos: Vector3, radius: float) -> void:
+	if SpellFactory.ELEMENTS.has(element):
+		var s := SpellSpec.new()
+		s.element = element
+		s.form = &"area"
+		s.tier = 1
+		explosion(s, pos, radius)
+		return
+	var n := VfxNode.new(1.6)
+	n.fade_time = 0.8
+	_spawn(n, pos)
+	VfxElements.seed_rng(int(pos.x * 13.0 + pos.z * 7.0))
+	VfxElements.cloud(n, element, radius)
+	VfxLib.shake(0.12, 0.15)
+
 ## Destello instantáneo de rayo.
 static func ray(spec: SpellSpec, from: Vector3, to: Vector3) -> void:
 	var tier := _tier(spec)

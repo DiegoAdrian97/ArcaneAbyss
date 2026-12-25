@@ -355,6 +355,31 @@ static func burst(n: VfxNode, element: StringName, R: float, tier: int, big: boo
 			VfxParticles.add(n, &"inward", element, k, R * 1.3, 1.6, true)
 			VfxParticles.add(n, &"debris", element, k, R * 0.4, 1.0 + tier * 0.2, true)
 
+## Gear bursts without a rune behind: poison cloud, blood spray, thorns.
+static func cloud(n: VfxNode, element: StringName, R: float) -> void:
+	var k := sqrt(maxf(R, 0.3))
+	n.glow(Lib.pal(element)[1], 2.6, R * 2.0 + 1.5, Vector3(0, 0.4, 0), 0.8)
+	var ring := decal(n, 9, element, R, Vector3(0, -0.5, 0))
+	n.tracks.append(func(age: float, _d: float) -> void:
+		var r := R * (0.2 + 0.8 * (1.0 - pow(1.0 - clampf(age / 0.35, 0.0, 1.0), 3.0)))
+		ring.scale = Vector3(r, 0.45, r))
+	match element:
+		&"veneno":
+			VfxParticles.add(n, &"puff", element, R * 0.8, R * 0.35, 1.6, true, Vector3.ZERO, {"alpha": 0.7})
+			VfxParticles.add(n, &"mist", element, R * 0.8, R * 0.5, 1.4, true, Vector3(0, -0.3, 0), {"flat": 0.5, "vel": Vector2(0.6, 1.8), "alpha": 0.6})
+			VfxParticles.add(n, &"motes", element, k, R * 0.6, 2.0, true)
+		&"sangre":
+			VfxParticles.add(n, &"sparks", element, k * 1.4, R * 0.15, 1.6, true, Vector3.ZERO, {"grav": -12.0})
+			VfxParticles.add(n, &"puff", element, R * 0.4, R * 0.2, 0.7, true, Vector3.ZERO, {"alpha": 0.5})
+		_:
+			for i in 16:
+				var a := TAU * i / 16.0
+				var out := Vector3(cos(a), 0.0, sin(a))
+				var thorn := Lib.part(n, &"shard", Lib.mat("orb", {&"mode": 3}), element)
+				thorn.transform = Transform3D(aim(out + Vector3.UP * rf(0.4, 1.2)) * Basis.from_scale(Vector3(0.05, rf(0.5, 1.1), 0.05) * k), out * R * rf(0.35, 0.9) + Vector3(0, -0.6, 0))
+				extrude(n, thorn, i * 0.008, 0.16)
+			VfxParticles.add(n, &"debris", element, k, R * 0.5, 1.2, true)
+
 ## Mark left on the floor by a burst; lives on its own.
 static func ground_mark(n: VfxNode, element: StringName, R: float) -> void:
 	var mode: int = {&"fuego": 0, &"hielo": 1, &"electricidad": 2, &"oscuridad": 3, &"arcano": 4, &"gravedad": 2}.get(element, 0)

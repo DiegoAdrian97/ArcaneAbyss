@@ -124,6 +124,8 @@ static func watch(target: Combatant) -> void:
 		SpellVfx.death(_h.element, target.world_position())
 		for id: StringName in (target.get_meta(&"magic_vis") as Dictionary).keys():
 			_status_off(id, target))
+	for id: StringName in target.statuses: # lo que ya tenía encima
+		_status_on(id, target)
 
 static func _status_on(id: StringName, target: Combatant) -> void:
 	var nodes: Dictionary = target.get_meta(&"magic_vis")

@@ -46,8 +46,17 @@ static func build(c: CharacterState, out: StatBlock = null) -> StatBlock:
 				s.add_flag(src, f)
 	return s
 
+## Lo que cuenta para los conjuntos: cada objeto entero, por su base y por su legendario.
+static func worn_ids(c: CharacterState) -> Dictionary:
+	var worn := {}
+	for it: ItemInstance in c.equipment.values():
+		if not it.broken():
+			worn[it.base_id] = true
+			if it.legendary_id != &"":
+				worn[it.legendary_id] = true
+	return worn
+
 static func _equipment(c: CharacterState, s: StatBlock) -> void:
-	var worn: Dictionary = {}
 	for slot: StringName in c.equipment:
 		var it: ItemInstance = c.equipment[slot]
 		if it.broken():
@@ -66,8 +75,7 @@ static func _equipment(c: CharacterState, s: StatBlock) -> void:
 		if leg:
 			for f: StringName in leg.flags:
 				s.add_flag(src, f)
-			worn[leg.id] = true
-		worn[it.base_id] = true
+	var worn := worn_ids(c)
 	for def: Resource in Database.all(&"collection"):
 		var col := def as CollectionDefinition
 		var n := col.pieces.filter(func(p: StringName) -> bool: return worn.has(p)).size()
