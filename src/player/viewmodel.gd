@@ -304,10 +304,11 @@ func _load_arms_glb() -> void:
 	for mi: Node in scene.find_children("*", "MeshInstance3D", true, false):
 		(mi as MeshInstance3D).extra_cull_margin = 2.0
 	_read_finger_poses(scene)
-	var gloves := func(_s: StringName = &"") -> void: SetColors.tint_arms(scene, GameSession.character.equipment.get(&"manos"))
-	EventBus.equipment_changed.connect(gloves)
-	scene.tree_exiting.connect(func() -> void: EventBus.equipment_changed.disconnect(gloves))
-	gloves.call()
+	ViewmodelOutfit.prepare(scene)
+	var dress := func(_s: StringName = &"") -> void: ViewmodelOutfit.dress(scene, _skeleton, GameSession.character.equipment)
+	EventBus.equipment_changed.connect(dress)
+	scene.tree_exiting.connect(func() -> void: EventBus.equipment_changed.disconnect(dress))
+	dress.call()
 	for arm in arms:
 		for mi: Node in arm.hand.find_children("*", "MeshInstance3D", true, false) + arm.forearm.find_children("*", "MeshInstance3D", true, false):
 			(mi as MeshInstance3D).visible = false

@@ -2,30 +2,28 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccfnwkyposp0n"
-path="res://.godot/imported/brazos_fp_brazo_orm.png-ecde43b6467e8a4f86a4ca4f98a34763.ctex"
+uid="uid://cbpmv8buyw1w0"
+path.bptc="res://.godot/imported/fp_cuero_albedo.png-b52f1ed173aa15a7d03654c318775417.bptc.ctex"
 metadata={
-"vram_texture": false
-}
-generator_parameters={
-"md5": "b630194f1a05975418c4d3077ee01ca3"
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/models/fp/brazos_fp_brazo_orm.png"
-dest_files=["res://.godot/imported/brazos_fp_brazo_orm.png-ecde43b6467e8a4f86a4ca4f98a34763.ctex"]
+source_file="res://assets/models/fp/fp_cuero_albedo.png"
+dest_files=["res://.godot/imported/fp_cuero_albedo.png-b52f1ed173aa15a7d03654c318775417.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -43,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

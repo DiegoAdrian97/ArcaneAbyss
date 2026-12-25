@@ -2,30 +2,28 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnnmxksqeme73"
-path="res://.godot/imported/brazos_fp_brazo_normal.png-5b95fa3ced63405136329518b4648606.ctex"
+uid="uid://bhc4tlvqshjco"
+path.bptc="res://.godot/imported/fp_tunica_orm.png-0b242e03235b7c3a11e6c98d2cf32a71.bptc.ctex"
 metadata={
-"vram_texture": false
-}
-generator_parameters={
-"md5": "4124b4544eaaa48067911a9b5bbde776"
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/models/fp/brazos_fp_brazo_normal.png"
-dest_files=["res://.godot/imported/brazos_fp_brazo_normal.png-5b95fa3ced63405136329518b4648606.ctex"]
+source_file="res://assets/models/fp/fp_tunica_orm.png"
+dest_files=["res://.godot/imported/fp_tunica_orm.png-0b242e03235b7c3a11e6c98d2cf32a71.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -43,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

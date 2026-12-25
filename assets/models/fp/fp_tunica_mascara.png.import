@@ -2,29 +2,30 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jb86jwknr4ee"
-path="res://.godot/imported/brazos_gris.png-9df7f36e559bf121666301cc9410b6aa.ctex"
+uid="uid://dyj2e7ee23sae"
+path.bptc="res://.godot/imported/fp_tunica_mascara.png-5d9fd0a20d782eff384ac9e07e10e5fd.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/models/fp/brazos_gris.png"
-dest_files=["res://.godot/imported/brazos_gris.png-9df7f36e559bf121666301cc9410b6aa.ctex"]
+source_file="res://assets/models/fp/fp_tunica_mascara.png"
+dest_files=["res://.godot/imported/fp_tunica_mascara.png-5d9fd0a20d782eff384ac9e07e10e5fd.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

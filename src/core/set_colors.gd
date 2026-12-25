@@ -85,33 +85,3 @@ static func tint_weapon(node: Node, d: ItemDefinition) -> void:
 					m.emission = Color(KIND[kind][2]) * 0.06
 				_tinted[key] = m
 			mi.set_surface_override_material(i, _tinted[key])
-
-const ARMS_GREY := "res://assets/models/fp/brazos_gris.png" ## sale de tools/arte/brazos_gris.py
-
-## Guantes y mangas de primera persona según la pieza de manos; sin guantes queda el material original.
-static func tint_arms(root: Node, it: ItemInstance) -> void:
-	var d := it.definition() if it else null
-	for mi: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
-		for i in mi.mesh.get_surface_count():
-			var m := mi.get_surface_override_material(i) as BaseMaterial3D
-			if m == null or m.albedo_texture == null:
-				continue
-			if not m.has_meta(&"original"):
-				m.set_meta(&"original", [m.albedo_texture, m.albedo_color, m.metallic, m.roughness, m.emission])
-			var o: Array = m.get_meta(&"original")
-			m.albedo_texture = o[0]
-			m.albedo_color = o[1]
-			m.metallic = o[2]
-			m.roughness = o[3]
-			m.emission = o[4]
-			if d == null or not ResourceLoader.exists(ARMS_GREY):
-				continue
-			var c := of(d, it.rarity)
-			var fam := family(d)
-			var tint: Color = c.tela if kind_of(d) != "" else {"tunica": c.tela, "cuero": Color("6e4a32"), "placas": Color("8a909a")}[fam]
-			m.albedo_texture = load(ARMS_GREY)
-			m.albedo_color = tint.lightened(0.15)
-			m.metallic = 0.45 if fam == "placas" else 0.0
-			m.roughness = {"tunica": 1.0, "cuero": 0.8, "placas": 0.45}[fam]
-			if kind_of(d) != "":
-				m.emission = Color(c.brillo, 1.0)

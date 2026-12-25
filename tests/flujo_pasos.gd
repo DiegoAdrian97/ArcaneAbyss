@@ -1,5 +1,5 @@
 extends Node
-## Recorrido real con capturas: gd flujo <carpeta> <paso>…  Pasos: menu | juego | region=id[,entrada] | hora=H | ir=x,z,yaw[,pitch] | cripta[=sala] | ui=pantalla | foto=nombre | esperar=n | accion=nombre | mision=limpiar | mision=id,estado,paso,progreso | enemigo=id | nivel=n | estado=id | conjunto=id | rematar[=cuadros] | estallido=elemento
+## Recorrido real con capturas: gd flujo <carpeta> <paso>…  Pasos: menu | juego | region=id[,entrada] | hora=H | ir=x,z,yaw[,pitch] | cripta[=sala] | ui=pantalla | foto=nombre | esperar=n | accion=nombre | mision=limpiar | mision=id,estado,paso,progreso | enemigo=id | nivel=n | estado=id | conjunto=id | equipar=id[,rareza] | pose=clip,t | rematar[=cuadros] | estallido=elemento
 var dir := ""
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -44,6 +44,10 @@ func _ready() -> void:
 					pl.look_pitch = deg_to_rad(p[3])
 				pl.reset_physics_interpolation()
 				await _frames(6)
+			"clima": # id: cambia el clima de golpe
+				for a_: Node in get_tree().get_nodes_in_group(&"atmosfera"):
+					(a_ as Atmosphere).set_weather(StringName(v), 0.0)
+				await _frames(20)
 			"vecina":
 				await World.current.continent.bring_neighbours()
 				await _frames(4)
@@ -115,11 +119,15 @@ func _ready() -> void:
 				await _frames(1)
 			"dar":
 				InventoryService.add(LootService.make_item(StringName(v.get_slice(",", 0)), maxi(1, v.get_slice(",", 1).to_int() if "," in v else 1)))
-			"equipar":
-				var it := LootService.make_item(StringName(v), 1)
+			"equipar": # id[,rareza]
+				var it := LootService.make_item(StringName(v.get_slice(",", 0)), 1, StringName(v.get_slice(",", 1)) if "," in v else &"comun")
 				InventoryService.add(it)
 				GameSession.character.level = 30
 				InventoryService.equip(it.uid)
+				await _frames(3)
+			"pose": # clip,t: congela las manos en ese instante del gesto
+				var vm := World.current.player.get_children().filter(func(n: Node) -> bool: return n is Viewmodel)[0] as Viewmodel
+				vm.pose(StringName(v.get_slice(",", 0)), v.get_slice(",", 1).to_float())
 				await _frames(3)
 			"recurso":
 				GameSession.add_resource(StringName(v.get_slice(",", 0)), v.get_slice(",", 1).to_int())
@@ -235,6 +243,16 @@ func _ready() -> void:
 				Input.action_release(v)
 			"esperar":
 				await _frames(v.to_int())
+			"huesos": # TEMPORAL: dónde cae en pantalla cada falange derecha y cuánto mira su dorso a la cámara
+				var sk := World.current.player.find_children("*", "Skeleton3D", true, false).filter(func(n: Node) -> bool: return (n as Skeleton3D).find_bone("anular_1.r") >= 0)[0] as Skeleton3D
+				var cam := get_viewport().get_camera_3d()
+				for f: String in ["indice", "medio", "anular", "menique", "pulgar"]:
+					for sd: String in ["r", "l"]:
+						var g := sk.global_transform * sk.get_bone_global_pose(sk.find_bone("%s_1.%s" % [f, sd]))
+						var p := cam.global_transform.affine_inverse() * (g.origin + g.basis.y.normalized() * 0.022)
+						var k := 270.0 / tan(deg_to_rad(31.0)) / -p.z
+						var dors := -g.basis.z.normalized()
+						print("MEDIDA %s %s.%s pantalla=(%d,%d) z=%.2f dorso_a_camara=%.2f" % [v, f, sd, 480 + p.x * k, 270 - p.y * k, p.z, dors.dot((cam.global_position - g.origin).normalized())])
 			"foto":
 				await RenderingServer.frame_post_draw
 				get_tree().root.get_texture().get_image().save_png(dir.path_join(v + ".png"))

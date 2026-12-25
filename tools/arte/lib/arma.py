@@ -525,7 +525,7 @@ def material(nombre, imgs, emision=0.0):
     return m
 
 
-def exportar(objs, ruta, animaciones=False, modo="ACTIONS"):
+def exportar(objs, ruta, animaciones=False, modo="ACTIONS", imagenes="AUTO"):
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
     bpy.ops.object.select_all(action="DESELECT")
     for o in objs:
@@ -534,7 +534,7 @@ def exportar(objs, ruta, animaciones=False, modo="ACTIONS"):
             x.select_set(True)
     kw = dict(filepath=ruta, export_format="GLB", use_selection=True, export_yup=True,
               export_materials="EXPORT", export_extras=False, export_animations=animaciones,
-              export_apply=not animaciones, export_image_format="AUTO", export_vertex_color="NONE",
+              export_apply=not animaciones, export_image_format=imagenes, export_vertex_color="NONE",
               export_tangents=True)
     if animaciones:
         kw.update(export_animation_mode=modo, export_force_sampling=True,

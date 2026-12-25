@@ -15,10 +15,23 @@ instance uniform vec4 brillo : source_color = vec4(0.0);
 instance uniform vec4 virado : source_color = vec4(1.0, 1.0, 1.0, 0.0);
 instance uniform float irisado = 0.0;
 
+// Solo los brazos de primera persona los cambian: FOV propio (0 = el de la cámara) y recorte para no atravesar paredes.
+uniform float fov_propio = 0.0;
+uniform float recorte_z = 1.0;
+
 varying vec3 en_modelo;
 
 void vertex() {
 	en_modelo = VERTEX;
+	// Las mismas cuentas que genera Godot para fov_override y z_clip_scale de BaseMaterial3D.
+	Z_CLIP_SCALE = recorte_z;
+	if (fov_propio > 0.0 && !IN_SHADOW_PASS) {
+		float flip_y = sign(PROJECTION_MATRIX[1][1]);
+		float aspect = PROJECTION_MATRIX[1][1] / PROJECTION_MATRIX[0][0];
+		float f = flip_y / tan(fov_propio * PI / 360.0);
+		PROJECTION_MATRIX[0][0] = f / aspect;
+		PROJECTION_MATRIX[1][1] = f;
+	}
 }
 
 void fragment() {
