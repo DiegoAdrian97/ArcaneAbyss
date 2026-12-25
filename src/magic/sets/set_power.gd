@@ -111,3 +111,30 @@ func orbit(nodes: Array, radius: float, height: float, speed: float) -> void:
 		var a: float = me.clock * speed + TAU * i / nodes.size()
 		if is_instance_valid(nodes[i]):
 			(nodes[i] as Node3D).global_position = pos() + Vector3(cos(a) * radius, height + sin(a * 2.0) * 0.15, sin(a) * radius)
+
+func arc(element: StringName, from: Vector3, to: Vector3) -> void:
+	SpellVfx.chain_arc(fx.look(element), from, to)
+
+## Algo que sale disparado hasta `to` y se apaga (ave, carámbano).
+func fly(element: StringName, from: Vector3, to: Vector3, size: float, seconds := 0.45) -> void:
+	var m := mote(element, size)
+	m.global_position = from
+	var t := m.create_tween()
+	t.tween_property(m, ^"global_position", to, seconds)
+	t.tween_callback(drop.bind(m))
+
+func chance(p: float) -> bool:
+	return CombatResolver.rng.randf() < p
+
+## Un ánima al servicio (respeta el tope).
+func raise_anima(at: Vector3) -> SummonAlly:
+	return SummonAlly.summon(me, at)
+
+## Al irse todo el árbol no hay dónde dibujar la despedida: se borra y listo.
+func dismiss(a: Variant) -> void:
+	if not is_instance_valid(a):
+		return
+	if fx.leaving:
+		(a as SummonAlly).queue_free()
+	else:
+		(a as SummonAlly).expire()

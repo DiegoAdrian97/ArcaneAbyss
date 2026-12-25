@@ -16,7 +16,7 @@ const P := {
 	&"cj_rayo_4": {"a": 3, "radio": 7.0, "parte": 1.0},
 	&"cj_rayo_6": {"metros": 18.0, "radio": 3.5, "poder": 3.5, "aturde": 0.6},
 	&"cj_sangre_2": {"parte": 0.4, "seg": 5.0},
-	&"cj_sangre_4": {"extra": 0.4, "vida": 4.0, "cd": 0.5},
+	&"cj_sangre_4": {"extra": 0.5, "vida": 4.0, "cd": 0.5},
 	&"cj_sangre_6": {"por": 5.0, "vel": 3.0, "max": 8, "seg": 7.0},
 	&"cj_zarza_2": {"parte": 0.6},
 	&"cj_zarza_4": {"radio": 4.0, "poder": 1.2, "cd": 1.0},
@@ -31,7 +31,8 @@ const GAP := 0.2
 const SETS := "res://src/magic/sets/%s.gd"
 ## Los bonos que juntan cargas se van con las piezas que los dan.
 const STACKING := {&"cj_brasa": &"cj_fuego_6", &"cj_frenesi": &"cj_sangre_6", &"cj_prisma": &"cj_color_4"}
-const STEADY: Array[StringName] = [&"cj_coro", &"cj_carga", &"cj_rencor"] ## Duran mientras se cumpla la condición: el HUD no les cuenta segundos.
+const STEADY: Array[StringName] = [&"cj_coro", &"cj_carga", &"cj_rencor", &"cj_lodo_viejo_6", &"cj_la_sed_4", &"cj_penitente_2",
+	&"cj_rey_quieto_4", &"cj_muda_serpiente_6", &"cj_yunque_martillo_4", &"cj_corona_nadie_4", &"cj_espejo_roto_4"] ## Duran mientras se cumpla la condición: el HUD no les cuenta segundos.
 const BURN_STACKS := 5.0
 const RIPPLE := 0.12 ## Las explosiones en cadena salen una detrás de otra.
 
@@ -65,7 +66,10 @@ func _ready() -> void:
 		caster.get_parent().connect(&"dodged", on_dodge)
 	refresh()
 
+var leaving := false ## se está yendo del árbol
+
 func _exit_tree() -> void:
+	leaving = true
 	drop_all()
 
 ## Crea o apaga los poderes según las piezas puestas.
@@ -243,7 +247,7 @@ func _cash_poison(target: Combatant) -> void:
 
 func _fork(from: Combatant, amount: float) -> void:
 	var left := int(_p(&"cj_rayo_4", "a"))
-	var spec := _look(&"electricidad")
+	var spec := look(&"electricidad")
 	for f: Combatant in MagicUtil.hostiles(_c.faction, from.world_position(), _p(&"cj_rayo_4", "radio")):
 		if f != from and left > 0:
 			left -= 1
@@ -257,7 +261,7 @@ func _prism(element: StringName, target: Combatant) -> void:
 	GameSession.add_buff(&"cj_prisma", {&"dano_total_pct": _p(&"cj_color_4", "por") * n}, _p(&"cj_color_4", "seg"), "Prisma", n)
 	if has(&"cj_color_6") and n >= int(_p(&"cj_color_6", "con")) and cool(&"cj_color_6", _p(&"cj_color_6", "cd")):
 		var at := target.world_position()
-		var spec := _look(element)
+		var spec := look(element)
 		var rock := SpellVfx.meteor(spec)
 		SpellVfx.effects_root().add_child(rock)
 		var from := at + Vector3(2.5, 14.0, 2.5)
@@ -361,7 +365,7 @@ func strike(target: Combatant, amount: float, element: StringName, statuses: Arr
 	SpellEffects.watch(target)
 	target.receive(h)
 
-func _look(element: StringName) -> SpellSpec:
+func look(element: StringName) -> SpellSpec:
 	var s := SpellSpec.new()
 	s.element = element
 	s.form = &"area"
