@@ -17,7 +17,7 @@ script = ExtResource("2_paso")
 id = &"jefe"
 text = "Derrotá a lo que cuida las Galerías de Hueso"
 type = &"boss"
-target = &"custodio"
+target = &"jefe"
 marker = &"ascensor_portal"
 
 [sub_resource type="Resource" id="Resource_a13_2"]
