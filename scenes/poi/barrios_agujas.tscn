@@ -215,474 +215,474 @@ size = Vector3(5, 30, 5)
 [sub_resource type="BoxOccluder3D" id="BoxOccluder3D_c5wa6"]
 size = Vector3(5, 30, 5)
 
-[node name="BarriosAgujas" type="Node3D" unique_id=2095262071]
+[node name="BarriosAgujas" type="Node3D" unique_id=698748279]
 
 [node name="edificio_a" parent="." unique_id=272696062 instance=ExtResource("1_c08wb")]
 transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -11.9, 0.025849342, -43.15)
 
-[node name="Tapa" type="OccluderInstance3D" parent="." unique_id=133234175]
+[node name="Tapa" type="OccluderInstance3D" parent="." unique_id=943207941]
 transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -11.9, 5.5258484, -43.15)
 occluder = SubResource("BoxOccluder3D_nbruu")
 
 [node name="edificio_c" parent="." unique_id=1449240357 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -12.5, 0.108465195, -52.45)
 
-[node name="Tapa2" type="OccluderInstance3D" parent="." unique_id=1922437570]
+[node name="Tapa2" type="OccluderInstance3D" parent="." unique_id=1392681941]
 transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -12.5, 6.608465, -52.45)
 occluder = SubResource("BoxOccluder3D_sdycx")
 
 [node name="edificio_b" parent="." unique_id=1413719498 instance=ExtResource("3_n1fa6")]
 transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -11.95, 0.0649147, -62.2)
 
-[node name="Tapa3" type="OccluderInstance3D" parent="." unique_id=668051659]
+[node name="Tapa3" type="OccluderInstance3D" parent="." unique_id=1675011690]
 transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -11.95, 7.0649147, -62.2)
 occluder = SubResource("BoxOccluder3D_ygln2")
 
-[node name="edificio_a2" parent="." unique_id=818611582 instance=ExtResource("1_c08wb")]
+[node name="edificio_a2" parent="." unique_id=1227091031 instance=ExtResource("1_c08wb")]
 transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -11.9, -0.013619423, -70.95)
 
-[node name="Tapa4" type="OccluderInstance3D" parent="." unique_id=1315410453]
+[node name="Tapa4" type="OccluderInstance3D" parent="." unique_id=331292820]
 transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -11.9, 5.4863796, -70.95)
 occluder = SubResource("BoxOccluder3D_61g4w")
 
-[node name="edificio_b2" parent="." unique_id=1714484205 instance=ExtResource("3_n1fa6")]
+[node name="edificio_b2" parent="." unique_id=1489092816 instance=ExtResource("3_n1fa6")]
 transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -11.95, 0.028201103, -79.7)
 
-[node name="Tapa5" type="OccluderInstance3D" parent="." unique_id=924226538]
+[node name="Tapa5" type="OccluderInstance3D" parent="." unique_id=626154928]
 transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -11.95, 7.028202, -79.7)
 occluder = SubResource("BoxOccluder3D_v3hc1")
 
-[node name="edificio_c2" parent="." unique_id=627618482 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c2" parent="." unique_id=1735059991 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -12.5, 0.059387207, -89.45)
 
-[node name="Tapa6" type="OccluderInstance3D" parent="." unique_id=1676114455]
+[node name="Tapa6" type="OccluderInstance3D" parent="." unique_id=101375804]
 transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -12.5, 6.559387, -89.45)
 occluder = SubResource("BoxOccluder3D_gvqlk")
 
-[node name="edificio_c3" parent="." unique_id=648963773 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c3" parent="." unique_id=77170908 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 12.5, 0.09429741, -44.15)
 
-[node name="Tapa7" type="OccluderInstance3D" parent="." unique_id=994887679]
+[node name="Tapa7" type="OccluderInstance3D" parent="." unique_id=1003918728]
 transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 12.5, 6.5942974, -44.15)
 occluder = SubResource("BoxOccluder3D_sp5ei")
 
-[node name="edificio_b3" parent="." unique_id=1455843917 instance=ExtResource("3_n1fa6")]
+[node name="edificio_b3" parent="." unique_id=438515054 instance=ExtResource("3_n1fa6")]
 transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 11.95, -0.015138626, -53.9)
 
-[node name="Tapa8" type="OccluderInstance3D" parent="." unique_id=836283686]
+[node name="Tapa8" type="OccluderInstance3D" parent="." unique_id=1558359554]
 transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 11.95, 6.9848614, -53.9)
 occluder = SubResource("BoxOccluder3D_shwlp")
 
-[node name="edificio_a3" parent="." unique_id=1341867963 instance=ExtResource("1_c08wb")]
+[node name="edificio_a3" parent="." unique_id=1344624214 instance=ExtResource("1_c08wb")]
 transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 11.9, 0.0022335052, -62.65)
 
-[node name="Tapa9" type="OccluderInstance3D" parent="." unique_id=1523281139]
+[node name="Tapa9" type="OccluderInstance3D" parent="." unique_id=1863727159]
 transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 11.9, 5.5022335, -62.65)
 occluder = SubResource("BoxOccluder3D_v1kav")
 
-[node name="edificio_b4" parent="." unique_id=1725759581 instance=ExtResource("3_n1fa6")]
+[node name="edificio_b4" parent="." unique_id=1257975612 instance=ExtResource("3_n1fa6")]
 transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 11.95, 0.028121948, -71.4)
 
-[node name="Tapa10" type="OccluderInstance3D" parent="." unique_id=120010825]
+[node name="Tapa10" type="OccluderInstance3D" parent="." unique_id=1117232991]
 transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 11.95, 7.028122, -71.4)
 occluder = SubResource("BoxOccluder3D_yj6fh")
 
-[node name="edificio_c4" parent="." unique_id=2056488941 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c4" parent="." unique_id=310514508 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 12.5, 0.03667164, -81.15)
 
-[node name="Tapa11" type="OccluderInstance3D" parent="." unique_id=108546755]
+[node name="Tapa11" type="OccluderInstance3D" parent="." unique_id=106188566]
 transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 12.5, 6.5366726, -81.15)
 occluder = SubResource("BoxOccluder3D_561cu")
 
-[node name="edificio_a4" parent="." unique_id=990158892 instance=ExtResource("1_c08wb")]
+[node name="edificio_a4" parent="." unique_id=1245933440 instance=ExtResource("1_c08wb")]
 transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 11.9, 0.01705265, -90.45)
 
-[node name="Tapa12" type="OccluderInstance3D" parent="." unique_id=2073858145]
+[node name="Tapa12" type="OccluderInstance3D" parent="." unique_id=992032209]
 transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 11.9, 5.5170536, -90.45)
 occluder = SubResource("BoxOccluder3D_rby7k")
 
-[node name="edificio_b5" parent="." unique_id=1820636934 instance=ExtResource("3_n1fa6")]
+[node name="edificio_b5" parent="." unique_id=1829304852 instance=ExtResource("3_n1fa6")]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, -43.6, -0.002040863, -11.95)
 
-[node name="Tapa13" type="OccluderInstance3D" parent="." unique_id=1168259228]
+[node name="Tapa13" type="OccluderInstance3D" parent="." unique_id=447373410]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, -43.6, 6.997959, -11.95)
 occluder = SubResource("BoxOccluder3D_s7j5w")
 
-[node name="edificio_c5" parent="." unique_id=81882853 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c5" parent="." unique_id=1796734543 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, -53.35, -0.04175377, -12.5)
 
-[node name="Tapa14" type="OccluderInstance3D" parent="." unique_id=1290769472]
+[node name="Tapa14" type="OccluderInstance3D" parent="." unique_id=468386648]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, -53.35, 6.458246, -12.5)
 occluder = SubResource("BoxOccluder3D_c3sec")
 
-[node name="edificio_a5" parent="." unique_id=1373915390 instance=ExtResource("1_c08wb")]
+[node name="edificio_a5" parent="." unique_id=1896301481 instance=ExtResource("1_c08wb")]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, -62.65, 0.08089256, -11.9)
 
-[node name="Tapa15" type="OccluderInstance3D" parent="." unique_id=110882103]
+[node name="Tapa15" type="OccluderInstance3D" parent="." unique_id=723187594]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, -62.65, 5.5808926, -11.9)
 occluder = SubResource("BoxOccluder3D_itcu1")
 
-[node name="edificio_c6" parent="." unique_id=1449039281 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c6" parent="." unique_id=880657171 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, -71.95, 0.06640816, -12.5)
 
-[node name="Tapa16" type="OccluderInstance3D" parent="." unique_id=115537624]
+[node name="Tapa16" type="OccluderInstance3D" parent="." unique_id=276892061]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, -71.95, 6.566408, -12.5)
 occluder = SubResource("BoxOccluder3D_f4510")
 
-[node name="edificio_a6" parent="." unique_id=1556613764 instance=ExtResource("1_c08wb")]
+[node name="edificio_a6" parent="." unique_id=43145437 instance=ExtResource("1_c08wb")]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, -81.25, 0.15558434, -11.9)
 
-[node name="Tapa17" type="OccluderInstance3D" parent="." unique_id=1404394551]
+[node name="Tapa17" type="OccluderInstance3D" parent="." unique_id=454682265]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, -81.25, 5.6555843, -11.9)
 occluder = SubResource("BoxOccluder3D_vh5yw")
 
-[node name="edificio_b6" parent="." unique_id=57069255 instance=ExtResource("3_n1fa6")]
+[node name="edificio_b6" parent="." unique_id=1667147340 instance=ExtResource("3_n1fa6")]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, -90, 0.051605225, -11.95)
 
-[node name="Tapa18" type="OccluderInstance3D" parent="." unique_id=1134046892]
+[node name="Tapa18" type="OccluderInstance3D" parent="." unique_id=1145034214]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, -90, 7.051605, -11.95)
 occluder = SubResource("BoxOccluder3D_mnwwq")
 
-[node name="edificio_b7" parent="." unique_id=499788244 instance=ExtResource("3_n1fa6")]
+[node name="edificio_b7" parent="." unique_id=2065186684 instance=ExtResource("3_n1fa6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.6, -0.006576538, 11.95)
 
-[node name="Tapa19" type="OccluderInstance3D" parent="." unique_id=889990713]
+[node name="Tapa19" type="OccluderInstance3D" parent="." unique_id=2092131051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.6, 6.9934235, 11.95)
 occluder = SubResource("BoxOccluder3D_fkmhl")
 
-[node name="edificio_a7" parent="." unique_id=405844084 instance=ExtResource("1_c08wb")]
+[node name="edificio_a7" parent="." unique_id=277656516 instance=ExtResource("1_c08wb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.35, 0.12900162, 11.9)
 
-[node name="Tapa20" type="OccluderInstance3D" parent="." unique_id=1532345812]
+[node name="Tapa20" type="OccluderInstance3D" parent="." unique_id=1766873060]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.35, 5.6290016, 11.9)
 occluder = SubResource("BoxOccluder3D_q3lj7")
 
-[node name="edificio_c7" parent="." unique_id=116715343 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c7" parent="." unique_id=495176544 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.65, 0.18221283, 12.5)
 
-[node name="Tapa21" type="OccluderInstance3D" parent="." unique_id=1304798129]
+[node name="Tapa21" type="OccluderInstance3D" parent="." unique_id=1303982728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.65, 6.682213, 12.5)
 occluder = SubResource("BoxOccluder3D_cp4cf")
 
-[node name="edificio_a8" parent="." unique_id=257077763 instance=ExtResource("1_c08wb")]
+[node name="edificio_a8" parent="." unique_id=1874011677 instance=ExtResource("1_c08wb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.95, 0.1102829, 11.9)
 
-[node name="Tapa22" type="OccluderInstance3D" parent="." unique_id=1011137066]
+[node name="Tapa22" type="OccluderInstance3D" parent="." unique_id=456994954]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.95, 5.610283, 11.9)
 occluder = SubResource("BoxOccluder3D_hbmub")
 
-[node name="edificio_c8" parent="." unique_id=1493409958 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c8" parent="." unique_id=909900521 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.25, -0.016158104, 12.5)
 
-[node name="Tapa23" type="OccluderInstance3D" parent="." unique_id=1535802236]
+[node name="Tapa23" type="OccluderInstance3D" parent="." unique_id=1923546105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.25, 6.483841, 12.5)
 occluder = SubResource("BoxOccluder3D_fvnxk")
 
-[node name="edificio_b8" parent="." unique_id=1438878918 instance=ExtResource("3_n1fa6")]
+[node name="edificio_b8" parent="." unique_id=120864609 instance=ExtResource("3_n1fa6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 0.06495857, 11.95)
 
-[node name="Tapa24" type="OccluderInstance3D" parent="." unique_id=1439463491]
+[node name="Tapa24" type="OccluderInstance3D" parent="." unique_id=390083645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 7.0649586, 11.95)
 occluder = SubResource("BoxOccluder3D_fob16")
 
-[node name="edificio_c9" parent="." unique_id=967818216 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c9" parent="." unique_id=1787160368 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, 44.15, 0.09394455, -12.5)
 
-[node name="Tapa25" type="OccluderInstance3D" parent="." unique_id=1686810882]
+[node name="Tapa25" type="OccluderInstance3D" parent="." unique_id=2003763109]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, 44.15, 6.5939445, -12.5)
 occluder = SubResource("BoxOccluder3D_0nikh")
 
-[node name="edificio_a9" parent="." unique_id=1199595778 instance=ExtResource("1_c08wb")]
+[node name="edificio_a9" parent="." unique_id=318788371 instance=ExtResource("1_c08wb")]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, 53.45, 0.032640457, -11.9)
 
-[node name="Tapa26" type="OccluderInstance3D" parent="." unique_id=1946428463]
+[node name="Tapa26" type="OccluderInstance3D" parent="." unique_id=898785583]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, 53.45, 5.5326405, -11.9)
 occluder = SubResource("BoxOccluder3D_e32tu")
 
-[node name="edificio_b9" parent="." unique_id=2044646689 instance=ExtResource("3_n1fa6")]
+[node name="edificio_b9" parent="." unique_id=853110765 instance=ExtResource("3_n1fa6")]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, 62.2, 0.02332306, -11.95)
 
-[node name="Tapa27" type="OccluderInstance3D" parent="." unique_id=1547905582]
+[node name="Tapa27" type="OccluderInstance3D" parent="." unique_id=427979604]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, 62.2, 7.023323, -11.95)
 occluder = SubResource("BoxOccluder3D_5nkxy")
 
-[node name="edificio_c10" parent="." unique_id=395421780 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c10" parent="." unique_id=644867601 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, 71.95, 0.09196091, -12.5)
 
-[node name="Tapa28" type="OccluderInstance3D" parent="." unique_id=1587237698]
+[node name="Tapa28" type="OccluderInstance3D" parent="." unique_id=513423397]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, 71.95, 6.591961, -12.5)
 occluder = SubResource("BoxOccluder3D_2mrkf")
 
-[node name="edificio_b10" parent="." unique_id=901472696 instance=ExtResource("3_n1fa6")]
+[node name="edificio_b10" parent="." unique_id=327252604 instance=ExtResource("3_n1fa6")]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, 81.7, 0.086149216, -11.95)
 
-[node name="Tapa29" type="OccluderInstance3D" parent="." unique_id=1691700694]
+[node name="Tapa29" type="OccluderInstance3D" parent="." unique_id=1398505037]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, 81.7, 7.086149, -11.95)
 occluder = SubResource("BoxOccluder3D_2gt0h")
 
-[node name="edificio_a10" parent="." unique_id=760729513 instance=ExtResource("1_c08wb")]
+[node name="edificio_a10" parent="." unique_id=1712114012 instance=ExtResource("1_c08wb")]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, 90.45, 0.055784225, -11.9)
 
-[node name="Tapa30" type="OccluderInstance3D" parent="." unique_id=440387028]
+[node name="Tapa30" type="OccluderInstance3D" parent="." unique_id=850381600]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, 90.45, 5.555784, -11.9)
 occluder = SubResource("BoxOccluder3D_j8xwj")
 
-[node name="edificio_a11" parent="." unique_id=488520174 instance=ExtResource("1_c08wb")]
+[node name="edificio_a11" parent="." unique_id=1507818337 instance=ExtResource("1_c08wb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.15, -0.044219017, 11.9)
 
-[node name="Tapa31" type="OccluderInstance3D" parent="." unique_id=2014397816]
+[node name="Tapa31" type="OccluderInstance3D" parent="." unique_id=1660802363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.15, 5.45578, 11.9)
 occluder = SubResource("BoxOccluder3D_yuyh5")
 
-[node name="edificio_b11" parent="." unique_id=1374301359 instance=ExtResource("3_n1fa6")]
+[node name="edificio_b11" parent="." unique_id=1777443318 instance=ExtResource("3_n1fa6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.9, 0.030348778, 11.95)
 
-[node name="Tapa32" type="OccluderInstance3D" parent="." unique_id=2068105737]
+[node name="Tapa32" type="OccluderInstance3D" parent="." unique_id=1185115989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.9, 7.030348, 11.95)
 occluder = SubResource("BoxOccluder3D_ies1g")
 
-[node name="edificio_c11" parent="." unique_id=909722487 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c11" parent="." unique_id=976273050 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.65, 0.03338337, 12.5)
 
-[node name="Tapa33" type="OccluderInstance3D" parent="." unique_id=439016042]
+[node name="Tapa33" type="OccluderInstance3D" parent="." unique_id=147874298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.65, 6.5333824, 12.5)
 occluder = SubResource("BoxOccluder3D_boa3x")
 
-[node name="edificio_b12" parent="." unique_id=485137853 instance=ExtResource("3_n1fa6")]
+[node name="edificio_b12" parent="." unique_id=1553047844 instance=ExtResource("3_n1fa6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.4, 0.07501602, 11.95)
 
-[node name="Tapa34" type="OccluderInstance3D" parent="." unique_id=2049729550]
+[node name="Tapa34" type="OccluderInstance3D" parent="." unique_id=1957480782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.4, 7.075016, 11.95)
 occluder = SubResource("BoxOccluder3D_nlbpw")
 
-[node name="edificio_a12" parent="." unique_id=255689120 instance=ExtResource("1_c08wb")]
+[node name="edificio_a12" parent="." unique_id=1313827949 instance=ExtResource("1_c08wb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.15, 0.0868969, 11.9)
 
-[node name="Tapa35" type="OccluderInstance3D" parent="." unique_id=584889760]
+[node name="Tapa35" type="OccluderInstance3D" parent="." unique_id=951786870]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.15, 5.586897, 11.9)
 occluder = SubResource("BoxOccluder3D_vwfxr")
 
-[node name="edificio_c12" parent="." unique_id=1104467902 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c12" parent="." unique_id=22313938 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.45, 0.060634613, 12.5)
 
-[node name="Tapa36" type="OccluderInstance3D" parent="." unique_id=2042518073]
+[node name="Tapa36" type="OccluderInstance3D" parent="." unique_id=1349364369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.45, 6.5606346, 12.5)
 occluder = SubResource("BoxOccluder3D_ij6b8")
 
-[node name="edificio_a13" parent="." unique_id=1694402992 instance=ExtResource("1_c08wb")]
+[node name="edificio_a13" parent="." unique_id=1724968039 instance=ExtResource("1_c08wb")]
 transform = Transform3D(-0.9205178, 0, 0.39070064, 0, 1, 0, -0.39070064, 0, -0.9205178, 33.21, 0.071811676, -78.24)
 
-[node name="Tapa37" type="OccluderInstance3D" parent="." unique_id=1930085073]
+[node name="Tapa37" type="OccluderInstance3D" parent="." unique_id=595529071]
 transform = Transform3D(-0.9205178, 0, 0.39070064, 0, 1, 0, -0.39070064, 0, -0.9205178, 33.21, 5.5718117, -78.24)
 occluder = SubResource("BoxOccluder3D_r6oyc")
 
-[node name="edificio_b13" parent="." unique_id=1440118506 instance=ExtResource("3_n1fa6")]
+[node name="edificio_b13" parent="." unique_id=343736784 instance=ExtResource("3_n1fa6")]
 transform = Transform3D(-0.8480549, 0, 0.5299084, 0, 1, 0, -0.5299084, 0, -0.8480549, 45.04, 0.024105072, -72.08)
 
-[node name="Tapa38" type="OccluderInstance3D" parent="." unique_id=639478417]
+[node name="Tapa38" type="OccluderInstance3D" parent="." unique_id=953983468]
 transform = Transform3D(-0.8480549, 0, 0.5299084, 0, 1, 0, -0.5299084, 0, -0.8480549, 45.04, 7.024105, -72.08)
 occluder = SubResource("BoxOccluder3D_mxr7c")
 
-[node name="edificio_c13" parent="." unique_id=1605322697 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c13" parent="." unique_id=668162631 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(-0.75470465, 0, 0.65606475, 0, 1, 0, -0.65606475, 0, -0.75470465, 55.77, 0.0731678, -64.15)
 
-[node name="Tapa39" type="OccluderInstance3D" parent="." unique_id=910133253]
+[node name="Tapa39" type="OccluderInstance3D" parent="." unique_id=726204282]
 transform = Transform3D(-0.75470465, 0, 0.65606475, 0, 1, 0, -0.65606475, 0, -0.75470465, 55.77, 6.573168, -64.15)
 occluder = SubResource("BoxOccluder3D_7urhj")
 
 [node name="aguja_a" parent="." unique_id=237358619 instance=ExtResource("4_o4psl")]
 transform = Transform3D(-0.6560732, 0, 0.75469726, 0, 1, 0, -0.75469726, 0, -0.6560732, 67.17, 0.052944183, -58.39)
 
-[node name="Tapa40" type="OccluderInstance3D" parent="." unique_id=540277536]
+[node name="Tapa40" type="OccluderInstance3D" parent="." unique_id=832218110]
 transform = Transform3D(-0.6560732, 0, 0.75469726, 0, 1, 0, -0.75469726, 0, -0.6560732, 67.17, 15.052944, -58.39)
 occluder = SubResource("BoxOccluder3D_k8flw")
 
-[node name="edificio_c14" parent="." unique_id=1426682354 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c14" parent="." unique_id=1469719904 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(-0.52991796, 0, 0.8480489, 0, 1, 0, -0.8480489, 0, -0.52991796, 72.08, -0.053207397, -45.04)
 
-[node name="Tapa41" type="OccluderInstance3D" parent="." unique_id=449153938]
+[node name="Tapa41" type="OccluderInstance3D" parent="." unique_id=1758120033]
 transform = Transform3D(-0.52991796, 0, 0.8480489, 0, 1, 0, -0.8480489, 0, -0.52991796, 72.08, 6.4467926, -45.04)
 occluder = SubResource("BoxOccluder3D_dql81")
 
-[node name="edificio_a14" parent="." unique_id=381026034 instance=ExtResource("1_c08wb")]
+[node name="edificio_a14" parent="." unique_id=1495362267 instance=ExtResource("1_c08wb")]
 transform = Transform3D(-0.39071086, 0, 0.92051345, 0, 1, 0, -0.92051345, 0, -0.39071086, 78.24, 0.03254223, -33.21)
 
-[node name="Tapa42" type="OccluderInstance3D" parent="." unique_id=1719641004]
+[node name="Tapa42" type="OccluderInstance3D" parent="." unique_id=2017806699]
 transform = Transform3D(-0.39071086, 0, 0.92051345, 0, 1, 0, -0.92051345, 0, -0.39071086, 78.24, 5.5325413, -33.21)
 occluder = SubResource("BoxOccluder3D_mjq2f")
 
-[node name="edificio_c15" parent="." unique_id=1520958632 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c15" parent="." unique_id=1915909094 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(0.3907041, 0, 0.9205163, 0, 1, 0, -0.9205163, 0, 0.3907041, 78.24, 0.055791855, 33.21)
 
-[node name="Tapa43" type="OccluderInstance3D" parent="." unique_id=586603371]
+[node name="Tapa43" type="OccluderInstance3D" parent="." unique_id=1474689886]
 transform = Transform3D(0.3907041, 0, 0.9205163, 0, 1, 0, -0.9205163, 0, 0.3907041, 78.24, 6.555792, 33.21)
 occluder = SubResource("BoxOccluder3D_0f2og")
 
-[node name="edificio_c16" parent="." unique_id=30142460 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c16" parent="." unique_id=76526679 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(0.5299116, 0, 0.8480529, 0, 1, 0, -0.8480529, 0, 0.5299116, 72.08, -0.05033207, 45.04)
 
-[node name="Tapa44" type="OccluderInstance3D" parent="." unique_id=617585331]
+[node name="Tapa44" type="OccluderInstance3D" parent="." unique_id=838352839]
 transform = Transform3D(0.5299116, 0, 0.8480529, 0, 1, 0, -0.8480529, 0, 0.5299116, 72.08, 6.449667, 45.04)
 occluder = SubResource("BoxOccluder3D_c0fnx")
 
-[node name="edificio_b14" parent="." unique_id=1705802145 instance=ExtResource("3_n1fa6")]
+[node name="edificio_b14" parent="." unique_id=267363111 instance=ExtResource("3_n1fa6")]
 transform = Transform3D(0.6560676, 0, 0.75470215, 0, 1, 0, -0.75470215, 0, 0.6560676, 64.15, 0.055786133, 55.77)
 
-[node name="Tapa45" type="OccluderInstance3D" parent="." unique_id=204755454]
+[node name="Tapa45" type="OccluderInstance3D" parent="." unique_id=1335575545]
 transform = Transform3D(0.6560676, 0, 0.75470215, 0, 1, 0, -0.75470215, 0, 0.6560676, 64.15, 7.055786, 55.77)
 occluder = SubResource("BoxOccluder3D_y46lh")
 
 [node name="aguja_b" parent="." unique_id=1037106256 instance=ExtResource("5_aocq7")]
 transform = Transform3D(0.7546997, 0, 0.65607035, 0, 1, 0, -0.65607035, 0, 0.7546997, 58.39, 0.032262802, 67.17)
 
-[node name="Tapa46" type="OccluderInstance3D" parent="." unique_id=1128131552]
+[node name="Tapa46" type="OccluderInstance3D" parent="." unique_id=1887569024]
 transform = Transform3D(0.7546997, 0, 0.65607035, 0, 1, 0, -0.65607035, 0, 0.7546997, 58.39, 23.032265, 67.17)
 occluder = SubResource("BoxOccluder3D_phxnx")
 
-[node name="edificio_a15" parent="." unique_id=1217860934 instance=ExtResource("1_c08wb")]
+[node name="edificio_a15" parent="." unique_id=1292979411 instance=ExtResource("1_c08wb")]
 transform = Transform3D(0.84805095, 0, 0.52991474, 0, 1, 0, -0.52991474, 0, 0.84805095, 45.04, -0.0104599, 72.08)
 
-[node name="Tapa47" type="OccluderInstance3D" parent="." unique_id=1460791445]
+[node name="Tapa47" type="OccluderInstance3D" parent="." unique_id=9026144]
 transform = Transform3D(0.84805095, 0, 0.52991474, 0, 1, 0, -0.52991474, 0, 0.84805095, 45.04, 5.48954, 72.08)
 occluder = SubResource("BoxOccluder3D_64uwc")
 
-[node name="edificio_a16" parent="." unique_id=1625834215 instance=ExtResource("1_c08wb")]
+[node name="edificio_a16" parent="." unique_id=1214205533 instance=ExtResource("1_c08wb")]
 transform = Transform3D(0.84805095, 0, -0.52991474, 0, 1, 0, 0.52991474, 0, 0.84805095, -45.04, 0.05814743, 72.08)
 
-[node name="Tapa48" type="OccluderInstance3D" parent="." unique_id=127965982]
+[node name="Tapa48" type="OccluderInstance3D" parent="." unique_id=1678532234]
 transform = Transform3D(0.84805095, 0, -0.52991474, 0, 1, 0, 0.52991474, 0, 0.84805095, -45.04, 5.5581474, 72.08)
 occluder = SubResource("BoxOccluder3D_iux28")
 
-[node name="edificio_b15" parent="." unique_id=207396091 instance=ExtResource("3_n1fa6")]
+[node name="edificio_b15" parent="." unique_id=255150455 instance=ExtResource("3_n1fa6")]
 transform = Transform3D(0.7546997, 0, -0.65607035, 0, 1, 0, 0.65607035, 0, 0.7546997, -55.77, 0.13924408, 64.15)
 
-[node name="Tapa49" type="OccluderInstance3D" parent="." unique_id=1395760990]
+[node name="Tapa49" type="OccluderInstance3D" parent="." unique_id=1537022019]
 transform = Transform3D(0.7546997, 0, -0.65607035, 0, 1, 0, 0.65607035, 0, 0.7546997, -55.77, 7.139244, 64.15)
 occluder = SubResource("BoxOccluder3D_8jee5")
 
-[node name="edificio_c17" parent="." unique_id=1941410359 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c17" parent="." unique_id=260656861 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(0.6560676, 0, -0.75470215, 0, 1, 0, 0.75470215, 0, 0.6560676, -64.15, 0.14109993, 55.77)
 
-[node name="Tapa50" type="OccluderInstance3D" parent="." unique_id=2136102543]
+[node name="Tapa50" type="OccluderInstance3D" parent="." unique_id=1472108675]
 transform = Transform3D(0.6560676, 0, -0.75470215, 0, 1, 0, 0.75470215, 0, 0.6560676, -64.15, 6.6411, 55.77)
 occluder = SubResource("BoxOccluder3D_02va6")
 
-[node name="aguja_a2" parent="." unique_id=494218486 instance=ExtResource("4_o4psl")]
+[node name="aguja_a2" parent="." unique_id=755309001 instance=ExtResource("4_o4psl")]
 transform = Transform3D(0.5299116, 0, -0.8480529, 0, 1, 0, 0.8480529, 0, 0.5299116, -75.48, 0.08053398, 47.16)
 
-[node name="Tapa51" type="OccluderInstance3D" parent="." unique_id=453883965]
+[node name="Tapa51" type="OccluderInstance3D" parent="." unique_id=128420419]
 transform = Transform3D(0.5299116, 0, -0.8480529, 0, 1, 0, 0.8480529, 0, 0.5299116, -75.48, 15.080534, 47.16)
 occluder = SubResource("BoxOccluder3D_amst5")
 
-[node name="edificio_c18" parent="." unique_id=675250891 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c18" parent="." unique_id=1767988588 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(0.3907041, 0, -0.9205163, 0, 1, 0, 0.9205163, 0, 0.3907041, -78.24, 0.012761116, 33.21)
 
-[node name="Tapa52" type="OccluderInstance3D" parent="." unique_id=207242982]
+[node name="Tapa52" type="OccluderInstance3D" parent="." unique_id=815861811]
 transform = Transform3D(0.3907041, 0, -0.9205163, 0, 1, 0, 0.9205163, 0, 0.3907041, -78.24, 6.512762, 33.21)
 occluder = SubResource("BoxOccluder3D_ifise")
 
-[node name="edificio_a17" parent="." unique_id=1714325069 instance=ExtResource("1_c08wb")]
+[node name="edificio_a17" parent="." unique_id=48327679 instance=ExtResource("1_c08wb")]
 transform = Transform3D(-0.39071086, 0, -0.92051345, 0, 1, 0, 0.92051345, 0, -0.39071086, -78.24, -0.045908928, -33.21)
 
-[node name="Tapa53" type="OccluderInstance3D" parent="." unique_id=1849238203]
+[node name="Tapa53" type="OccluderInstance3D" parent="." unique_id=433724939]
 transform = Transform3D(-0.39071086, 0, -0.92051345, 0, 1, 0, 0.92051345, 0, -0.39071086, -78.24, 5.45409, -33.21)
 occluder = SubResource("BoxOccluder3D_hker1")
 
-[node name="edificio_c19" parent="." unique_id=897801934 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c19" parent="." unique_id=1939829509 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(-0.52991796, 0, -0.8480489, 0, 1, 0, 0.8480489, 0, -0.52991796, -72.08, -0.009268761, -45.04)
 
-[node name="Tapa54" type="OccluderInstance3D" parent="." unique_id=928462659]
+[node name="Tapa54" type="OccluderInstance3D" parent="." unique_id=91958214]
 transform = Transform3D(-0.52991796, 0, -0.8480489, 0, 1, 0, 0.8480489, 0, -0.52991796, -72.08, 6.4907303, -45.04)
 occluder = SubResource("BoxOccluder3D_y87jv")
 
-[node name="aguja_b2" parent="." unique_id=318967567 instance=ExtResource("5_aocq7")]
+[node name="aguja_b2" parent="." unique_id=1809757510 instance=ExtResource("5_aocq7")]
 transform = Transform3D(-0.6560732, 0, -0.75469726, 0, 1, 0, 0.75469726, 0, -0.6560732, -67.17, 0.09355354, -58.39)
 
-[node name="Tapa55" type="OccluderInstance3D" parent="." unique_id=1687341867]
+[node name="Tapa55" type="OccluderInstance3D" parent="." unique_id=1469140233]
 transform = Transform3D(-0.6560732, 0, -0.75469726, 0, 1, 0, 0.75469726, 0, -0.6560732, -67.17, 23.093552, -58.39)
 occluder = SubResource("BoxOccluder3D_o1jv6")
 
-[node name="edificio_c20" parent="." unique_id=966111398 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c20" parent="." unique_id=1744507288 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(-0.75470465, 0, -0.65606475, 0, 1, 0, 0.65606475, 0, -0.75470465, -55.77, 0.019001007, -64.15)
 
-[node name="Tapa56" type="OccluderInstance3D" parent="." unique_id=661806739]
+[node name="Tapa56" type="OccluderInstance3D" parent="." unique_id=1184734112]
 transform = Transform3D(-0.75470465, 0, -0.65606475, 0, 1, 0, 0.65606475, 0, -0.75470465, -55.77, 6.519001, -64.15)
 occluder = SubResource("BoxOccluder3D_ul5xo")
 
-[node name="edificio_b16" parent="." unique_id=5511762 instance=ExtResource("3_n1fa6")]
+[node name="edificio_b16" parent="." unique_id=360382729 instance=ExtResource("3_n1fa6")]
 transform = Transform3D(-0.8480549, 0, -0.5299084, 0, 1, 0, 0.5299084, 0, -0.8480549, -45.04, 0.05701828, -72.08)
 
-[node name="Tapa57" type="OccluderInstance3D" parent="." unique_id=1841454914]
+[node name="Tapa57" type="OccluderInstance3D" parent="." unique_id=138215570]
 transform = Transform3D(-0.8480549, 0, -0.5299084, 0, 1, 0, 0.5299084, 0, -0.8480549, -45.04, 7.0570183, -72.08)
 occluder = SubResource("BoxOccluder3D_touxt")
 
-[node name="edificio_a18" parent="." unique_id=1151772753 instance=ExtResource("1_c08wb")]
+[node name="edificio_a18" parent="." unique_id=1314895572 instance=ExtResource("1_c08wb")]
 transform = Transform3D(-0.9205178, 0, -0.39070064, 0, 1, 0, 0.39070064, 0, -0.9205178, -33.21, 0.11720848, -78.24)
 
-[node name="Tapa58" type="OccluderInstance3D" parent="." unique_id=1069567323]
+[node name="Tapa58" type="OccluderInstance3D" parent="." unique_id=1684902901]
 transform = Transform3D(-0.9205178, 0, -0.39070064, 0, 1, 0, 0.39070064, 0, -0.9205178, -33.21, 5.6172085, -78.24)
 occluder = SubResource("BoxOccluder3D_5tfny")
 
-[node name="edificio_c21" parent="." unique_id=537578624 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c21" parent="." unique_id=807994987 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(-0.26307073, 0, -0.9647765, 0, 1, 0, 0.9647765, 0, -0.26307073, -22, 0.059793472, 54)
 
-[node name="Tapa59" type="OccluderInstance3D" parent="." unique_id=169779198]
+[node name="Tapa59" type="OccluderInstance3D" parent="." unique_id=480071184]
 transform = Transform3D(-0.26307073, 0, -0.9647765, 0, 1, 0, 0.9647765, 0, -0.26307073, -22, 6.5597935, 54)
 occluder = SubResource("BoxOccluder3D_m7yeg")
 
-[node name="edificio_c22" parent="." unique_id=1624484463 instance=ExtResource("2_fm2wj")]
+[node name="edificio_c22" parent="." unique_id=1978149204 instance=ExtResource("2_fm2wj")]
 transform = Transform3D(-0.26307073, 0, 0.9647765, 0, 1, 0, -0.9647765, 0, -0.26307073, 22, -0.035531044, 54)
 
-[node name="Tapa60" type="OccluderInstance3D" parent="." unique_id=1623893666]
+[node name="Tapa60" type="OccluderInstance3D" parent="." unique_id=1247470943]
 transform = Transform3D(-0.26307073, 0, 0.9647765, 0, 1, 0, -0.9647765, 0, -0.26307073, 22, 6.46447, 54)
 occluder = SubResource("BoxOccluder3D_5fne4")
 
 [node name="sede_orden" parent="." unique_id=1466371614 instance=ExtResource("6_cp80d")]
 transform = Transform3D(-0.67184997, 0, -0.7406873, 0, 1, 0, 0.7406873, 0, -0.67184997, -43, -0.012349129, -39)
 
-[node name="Tapa61" type="OccluderInstance3D" parent="." unique_id=420100742]
+[node name="Tapa61" type="OccluderInstance3D" parent="." unique_id=895247358]
 transform = Transform3D(-0.67184997, 0, -0.7406873, 0, 1, 0, 0.7406873, 0, -0.67184997, -43, 4.487652, -39)
 occluder = SubResource("BoxOccluder3D_1gumv")
 
 [node name="sede_circulo" parent="." unique_id=2081755843 instance=ExtResource("7_0q0wj")]
 transform = Transform3D(-0.6985032, 0, 0.7156069, 0, 1, 0, -0.7156069, 0, -0.6985032, 42, 0.0073509216, -41)
 
-[node name="Tapa62" type="OccluderInstance3D" parent="." unique_id=1128069645]
+[node name="Tapa62" type="OccluderInstance3D" parent="." unique_id=360995612]
 transform = Transform3D(-0.6985032, 0, 0.7156069, 0, 1, 0, -0.7156069, 0, -0.6985032, 42, 4.007351, -41)
 occluder = SubResource("BoxOccluder3D_c2r5x")
 
 [node name="sede_liga" parent="." unique_id=1239012240 instance=ExtResource("8_u5cyh")]
 transform = Transform3D(0.65221006, 0, -0.7580383, 0, 1, 0, 0.7580383, 0, 0.65221006, -43, 0.062322617, 37)
 
-[node name="Tapa63" type="OccluderInstance3D" parent="." unique_id=178752165]
+[node name="Tapa63" type="OccluderInstance3D" parent="." unique_id=1700149768]
 transform = Transform3D(0.65221006, 0, -0.7580383, 0, 1, 0, 0.7580383, 0, 0.65221006, -43, 3.3623219, 37)
 occluder = SubResource("BoxOccluder3D_wag6c")
 
 [node name="aguja_c" parent="." unique_id=2119023019 instance=ExtResource("9_ijill")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.020442963, 72)
 
-[node name="Tapa64" type="OccluderInstance3D" parent="." unique_id=695755488]
+[node name="Tapa64" type="OccluderInstance3D" parent="." unique_id=461567399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29.979557, 72)
 occluder = SubResource("BoxOccluder3D_t5pp0")
 
-[node name="aguja_a3" parent="." unique_id=20064369 instance=ExtResource("4_o4psl")]
+[node name="aguja_a3" parent="." unique_id=1080773081 instance=ExtResource("4_o4psl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0.051317215, 84)
 
-[node name="Tapa65" type="OccluderInstance3D" parent="." unique_id=1771922566]
+[node name="Tapa65" type="OccluderInstance3D" parent="." unique_id=20060347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 15.051317, 84)
 occluder = SubResource("BoxOccluder3D_q4k1b")
 
-[node name="aguja_a4" parent="." unique_id=946160406 instance=ExtResource("4_o4psl")]
+[node name="aguja_a4" parent="." unique_id=2000609874 instance=ExtResource("4_o4psl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0.060365677, 84)
 
-[node name="Tapa66" type="OccluderInstance3D" parent="." unique_id=745366622]
+[node name="Tapa66" type="OccluderInstance3D" parent="." unique_id=1598641752]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 15.060366, 84)
 occluder = SubResource("BoxOccluder3D_c5wa6")
 
 [node name="farol_arcano" parent="." unique_id=27505270 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.088199615, -44)
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1947786680 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=320389127 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 4.2881985, -44)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -691,10 +691,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano2" parent="." unique_id=38314628 instance=ExtResource("10_ainka")]
+[node name="farol_arcano2" parent="." unique_id=495873829 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, -0.04537201, -55.5)
 
-[node name="Luz2" type="OmniLight3D" parent="." unique_id=1713534045 groups=["antorchas"]]
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=994581212 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 4.154627, -55.5)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -703,10 +703,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano3" parent="." unique_id=1248679366 instance=ExtResource("10_ainka")]
+[node name="farol_arcano3" parent="." unique_id=1260684787 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.049894333, -67)
 
-[node name="Luz3" type="OmniLight3D" parent="." unique_id=442952726 groups=["antorchas"]]
+[node name="Luz3" type="OmniLight3D" parent="." unique_id=1920259294 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 4.249893, -67)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -715,10 +715,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano4" parent="." unique_id=1498316899 instance=ExtResource("10_ainka")]
+[node name="farol_arcano4" parent="." unique_id=537826755 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.04851532, -78.5)
 
-[node name="Luz4" type="OmniLight3D" parent="." unique_id=677292407 groups=["antorchas"]]
+[node name="Luz4" type="OmniLight3D" parent="." unique_id=1920441907 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 4.248514, -78.5)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -727,10 +727,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano5" parent="." unique_id=1293361886 instance=ExtResource("10_ainka")]
+[node name="farol_arcano5" parent="." unique_id=1602448637 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.05826378, -90)
 
-[node name="Luz5" type="OmniLight3D" parent="." unique_id=660468982 groups=["antorchas"]]
+[node name="Luz5" type="OmniLight3D" parent="." unique_id=202804150 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 4.2582626, -90)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -739,10 +739,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano6" parent="." unique_id=865943435 instance=ExtResource("10_ainka")]
+[node name="farol_arcano6" parent="." unique_id=534589998 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 0.090753555, 5.4)
 
-[node name="Luz6" type="OmniLight3D" parent="." unique_id=810211131 groups=["antorchas"]]
+[node name="Luz6" type="OmniLight3D" parent="." unique_id=1087042455 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 4.2907543, 5.4)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -751,10 +751,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano7" parent="." unique_id=1311467113 instance=ExtResource("10_ainka")]
+[node name="farol_arcano7" parent="." unique_id=1884531146 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.5, 0.05022621, -5.4)
 
-[node name="Luz7" type="OmniLight3D" parent="." unique_id=1796766167 groups=["antorchas"]]
+[node name="Luz7" type="OmniLight3D" parent="." unique_id=1464230686 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.5, 4.250227, -5.4)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -763,10 +763,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano8" parent="." unique_id=1397957272 instance=ExtResource("10_ainka")]
+[node name="farol_arcano8" parent="." unique_id=139005698 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 0.14208984, 5.4)
 
-[node name="Luz8" type="OmniLight3D" parent="." unique_id=1429846595 groups=["antorchas"]]
+[node name="Luz8" type="OmniLight3D" parent="." unique_id=1553165648 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 4.3420906, 5.4)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -775,10 +775,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano9" parent="." unique_id=1048081677 instance=ExtResource("10_ainka")]
+[node name="farol_arcano9" parent="." unique_id=381123570 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.5, 0.13609505, -5.4)
 
-[node name="Luz9" type="OmniLight3D" parent="." unique_id=1473326601 groups=["antorchas"]]
+[node name="Luz9" type="OmniLight3D" parent="." unique_id=1922683160 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.5, 4.336096, -5.4)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -787,10 +787,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano10" parent="." unique_id=1383743403 instance=ExtResource("10_ainka")]
+[node name="farol_arcano10" parent="." unique_id=961033945 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 0.047834396, 5.4)
 
-[node name="Luz10" type="OmniLight3D" parent="." unique_id=219185954 groups=["antorchas"]]
+[node name="Luz10" type="OmniLight3D" parent="." unique_id=1654668578 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 4.2478333, 5.4)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -799,10 +799,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano11" parent="." unique_id=2073149911 instance=ExtResource("10_ainka")]
+[node name="farol_arcano11" parent="." unique_id=1436566032 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0.0296669, -5.4)
 
-[node name="Luz11" type="OmniLight3D" parent="." unique_id=126973326 groups=["antorchas"]]
+[node name="Luz11" type="OmniLight3D" parent="." unique_id=669578846 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 4.2296677, -5.4)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -811,10 +811,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano12" parent="." unique_id=348300638 instance=ExtResource("10_ainka")]
+[node name="farol_arcano12" parent="." unique_id=1162945696 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.5, 0.058813095, 5.4)
 
-[node name="Luz12" type="OmniLight3D" parent="." unique_id=388609713 groups=["antorchas"]]
+[node name="Luz12" type="OmniLight3D" parent="." unique_id=1939820402 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.5, 4.258814, 5.4)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -823,10 +823,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano13" parent="." unique_id=702155538 instance=ExtResource("10_ainka")]
+[node name="farol_arcano13" parent="." unique_id=636897794 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67, 0.07366943, -5.4)
 
-[node name="Luz13" type="OmniLight3D" parent="." unique_id=2057907480 groups=["antorchas"]]
+[node name="Luz13" type="OmniLight3D" parent="." unique_id=1578113412 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67, 4.27367, -5.4)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -835,10 +835,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano14" parent="." unique_id=1995566756 instance=ExtResource("10_ainka")]
+[node name="farol_arcano14" parent="." unique_id=1857877964 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.5, 0.0500679, 5.4)
 
-[node name="Luz14" type="OmniLight3D" parent="." unique_id=1109639202 groups=["antorchas"]]
+[node name="Luz14" type="OmniLight3D" parent="." unique_id=1087944317 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.5, 4.2500687, 5.4)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -847,10 +847,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano15" parent="." unique_id=80269928 instance=ExtResource("10_ainka")]
+[node name="farol_arcano15" parent="." unique_id=487243509 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 0.031189919, -5.4)
 
-[node name="Luz15" type="OmniLight3D" parent="." unique_id=1481161579 groups=["antorchas"]]
+[node name="Luz15" type="OmniLight3D" parent="." unique_id=834752490 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 4.2311897, -5.4)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -859,10 +859,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano16" parent="." unique_id=1675852992 instance=ExtResource("10_ainka")]
+[node name="farol_arcano16" parent="." unique_id=1056510676 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.71275, 0.056978226, -69.90266)
 
-[node name="Luz16" type="OmniLight3D" parent="." unique_id=1205461146 groups=["antorchas"]]
+[node name="Luz16" type="OmniLight3D" parent="." unique_id=335798538 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.71275, 4.256977, -69.90266)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -871,10 +871,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano17" parent="." unique_id=459553837 instance=ExtResource("10_ainka")]
+[node name="farol_arcano17" parent="." unique_id=2059274930 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.972347, 0.05835724, -51.972347)
 
-[node name="Luz17" type="OmniLight3D" parent="." unique_id=1177095670 groups=["antorchas"]]
+[node name="Luz17" type="OmniLight3D" parent="." unique_id=2122661963 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.972347, 4.258358, -51.972347)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -883,10 +883,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano18" parent="." unique_id=801973200 instance=ExtResource("10_ainka")]
+[node name="farol_arcano18" parent="." unique_id=1611607399 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.90266, 0.0531044, -22.71275)
 
-[node name="Luz18" type="OmniLight3D" parent="." unique_id=1357752611 groups=["antorchas"]]
+[node name="Luz18" type="OmniLight3D" parent="." unique_id=491072028 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.90266, 4.2531033, -22.71275)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -895,10 +895,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano19" parent="." unique_id=1543702465 instance=ExtResource("10_ainka")]
+[node name="farol_arcano19" parent="." unique_id=298227270 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.90266, 0.009726524, 22.71275)
 
-[node name="Luz19" type="OmniLight3D" parent="." unique_id=593273290 groups=["antorchas"]]
+[node name="Luz19" type="OmniLight3D" parent="." unique_id=2134555288 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.90266, 4.2097263, 22.71275)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -907,10 +907,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano20" parent="." unique_id=29907676 instance=ExtResource("10_ainka")]
+[node name="farol_arcano20" parent="." unique_id=192933060 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.46275, -0.04877758, 43.202217)
 
-[node name="Luz20" type="OmniLight3D" parent="." unique_id=1548433404 groups=["antorchas"]]
+[node name="Luz20" type="OmniLight3D" parent="." unique_id=1933887672 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.46275, 4.151222, 43.202217)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -919,10 +919,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano21" parent="." unique_id=1177530338 instance=ExtResource("10_ainka")]
+[node name="farol_arcano21" parent="." unique_id=1499770018 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.949066, -0.0807991, 62.331535)
 
-[node name="Luz21" type="OmniLight3D" parent="." unique_id=1358948059 groups=["antorchas"]]
+[node name="Luz21" type="OmniLight3D" parent="." unique_id=776298317 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.949066, 4.1192017, 62.331535)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -931,10 +931,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano22" parent="." unique_id=993386393 instance=ExtResource("10_ainka")]
+[node name="farol_arcano22" parent="." unique_id=957755378 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.949066, 0.12830925, 62.331535)
 
-[node name="Luz22" type="OmniLight3D" parent="." unique_id=799785437 groups=["antorchas"]]
+[node name="Luz22" type="OmniLight3D" parent="." unique_id=374084530 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.949066, 4.32831, 62.331535)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -943,10 +943,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano23" parent="." unique_id=2043889953 instance=ExtResource("10_ainka")]
+[node name="farol_arcano23" parent="." unique_id=331118003 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.46275, 0.061195374, 43.202217)
 
-[node name="Luz23" type="OmniLight3D" parent="." unique_id=1962142845 groups=["antorchas"]]
+[node name="Luz23" type="OmniLight3D" parent="." unique_id=969545847 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.46275, 4.261194, 43.202217)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -955,10 +955,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano24" parent="." unique_id=487012720 instance=ExtResource("10_ainka")]
+[node name="farol_arcano24" parent="." unique_id=911118819 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.90266, 0.04539299, 22.71275)
 
-[node name="Luz24" type="OmniLight3D" parent="." unique_id=1372464528 groups=["antorchas"]]
+[node name="Luz24" type="OmniLight3D" parent="." unique_id=1325246233 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.90266, 4.2453938, 22.71275)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -967,10 +967,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano25" parent="." unique_id=1532288835 instance=ExtResource("10_ainka")]
+[node name="farol_arcano25" parent="." unique_id=1436153492 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.90266, 0.093976974, -22.71275)
 
-[node name="Luz25" type="OmniLight3D" parent="." unique_id=1957356378 groups=["antorchas"]]
+[node name="Luz25" type="OmniLight3D" parent="." unique_id=1448488334 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.90266, 4.293976, -22.71275)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -979,10 +979,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano26" parent="." unique_id=826500340 instance=ExtResource("10_ainka")]
+[node name="farol_arcano26" parent="." unique_id=24342699 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.972347, -0.0140247345, -51.972347)
 
-[node name="Luz26" type="OmniLight3D" parent="." unique_id=1467626837 groups=["antorchas"]]
+[node name="Luz26" type="OmniLight3D" parent="." unique_id=594666515 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.972347, 4.185976, -51.972347)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -991,10 +991,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="farol_arcano27" parent="." unique_id=912912285 instance=ExtResource("10_ainka")]
+[node name="farol_arcano27" parent="." unique_id=1883294412 instance=ExtResource("10_ainka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.71275, 0.049690247, -69.90266)
 
-[node name="Luz27" type="OmniLight3D" parent="." unique_id=2018583105 groups=["antorchas"]]
+[node name="Luz27" type="OmniLight3D" parent="." unique_id=202271172 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.71275, 4.249691, -69.90266)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -1006,7 +1006,7 @@ omni_range = 14.0
 [node name="barril" parent="." unique_id=330768781 instance=ExtResource("11_gqfs5")]
 transform = Transform3D(0.9809683, 0, -0.19416788, 0, 1, 0, 0.19416788, 0, 0.9809683, -5.8, 0.0515213, -52)
 
-[node name="barril2" parent="." unique_id=1424153495 instance=ExtResource("11_gqfs5")]
+[node name="barril2" parent="." unique_id=752728328 instance=ExtResource("11_gqfs5")]
 transform = Transform3D(-0.99605995, 0, 0.08868226, 0, 1, 0, -0.08868226, 0, -0.99605995, -5.6, 0.06272507, -53.1)
 
 [node name="caja" parent="." unique_id=1810059075 instance=ExtResource("12_0cahc")]
@@ -1018,74 +1018,74 @@ transform = Transform3D(0.12972789, 0, -0.9915496, 0, 1, 0, 0.9915496, 0, 0.1297
 [node name="carro" parent="." unique_id=348949939 instance=ExtResource("14_ingbw")]
 transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, 4.6, 0.04589367, -75)
 
-[node name="caja2" parent="." unique_id=1747319697 instance=ExtResource("12_0cahc")]
+[node name="caja2" parent="." unique_id=1292956010 instance=ExtResource("12_0cahc")]
 transform = Transform3D(0.8001456, 0, -0.59980583, 0, 1, 0, 0.59980583, 0, 0.8001456, -5.8, 0.062244415, -83)
 
-[node name="barril3" parent="." unique_id=1840275822 instance=ExtResource("11_gqfs5")]
+[node name="barril3" parent="." unique_id=2062817984 instance=ExtResource("11_gqfs5")]
 transform = Transform3D(-0.8817109, 0, -0.47179013, 0, 1, 0, 0.47179013, 0, -0.8817109, 5.8, 0.029219627, -88)
 
-[node name="costal2" parent="." unique_id=326679511 instance=ExtResource("13_56nfg")]
+[node name="costal2" parent="." unique_id=1978813017 instance=ExtResource("13_56nfg")]
 transform = Transform3D(0.815189, 0, -0.5791951, 0, 1, 0, 0.5791951, 0, 0.815189, -5.7, 0.037184715, -70)
 
-[node name="barril4" parent="." unique_id=783992044 instance=ExtResource("11_gqfs5")]
+[node name="barril4" parent="." unique_id=1157478934 instance=ExtResource("11_gqfs5")]
 transform = Transform3D(0.9775557, 0, 0.21067719, 0, 1, 0, -0.21067719, 0, 0.9775557, -58, 0.13228416, 5.8)
 
-[node name="caja3" parent="." unique_id=1763352520 instance=ExtResource("12_0cahc")]
+[node name="caja3" parent="." unique_id=815458549 instance=ExtResource("12_0cahc")]
 transform = Transform3D(-0.02826456, 0, -0.99960047, 0, 1, 0, 0.99960047, 0, -0.02826456, -59.2, 0.13022995, 5.9)
 
-[node name="carro2" parent="." unique_id=449273253 instance=ExtResource("14_ingbw")]
+[node name="carro2" parent="." unique_id=22275103 instance=ExtResource("14_ingbw")]
 transform = Transform3D(-0.029199546, 0, 0.9995736, 0, 1, 0, -0.9995736, 0, -0.029199546, -71, 0.11620903, -4.7)
 
-[node name="costal3" parent="." unique_id=2020161134 instance=ExtResource("13_56nfg")]
+[node name="costal3" parent="." unique_id=434629818 instance=ExtResource("13_56nfg")]
 transform = Transform3D(0.79759175, 0, -0.60319763, 0, 1, 0, 0.60319763, 0, 0.79759175, -80, 0.060295105, 5.8)
 
-[node name="barril5" parent="." unique_id=1497933089 instance=ExtResource("11_gqfs5")]
+[node name="barril5" parent="." unique_id=607439875 instance=ExtResource("11_gqfs5")]
 transform = Transform3D(0.9496151, 0, 0.31341845, 0, 1, 0, -0.31341845, 0, 0.9496151, -87, 0.06334114, -5.8)
 
 [node name="lena" parent="." unique_id=1613594059 instance=ExtResource("15_7g4ju")]
 transform = Transform3D(-0.3879462, 0, -0.921682, 0, 1, 0, 0.921682, 0, -0.3879462, -48, 0.08657837, -5.9)
 
-[node name="caja4" parent="." unique_id=1631804017 instance=ExtResource("12_0cahc")]
+[node name="caja4" parent="." unique_id=710650092 instance=ExtResource("12_0cahc")]
 transform = Transform3D(-0.560725, 0, -0.82800215, 0, 1, 0, 0.82800215, 0, -0.560725, 52, 0.0637455, -5.8)
 
-[node name="barril6" parent="." unique_id=492165010 instance=ExtResource("11_gqfs5")]
+[node name="barril6" parent="." unique_id=1244115293 instance=ExtResource("11_gqfs5")]
 transform = Transform3D(0.3930265, 0, -0.9195271, 0, 1, 0, 0.9195271, 0, 0.3930265, 53.2, 0.057949066, -5.8)
 
-[node name="carro3" parent="." unique_id=524551767 instance=ExtResource("14_ingbw")]
+[node name="carro3" parent="." unique_id=1821233921 instance=ExtResource("14_ingbw")]
 transform = Transform3D(0.0707372, 0, 0.997495, 0, 1, 0, -0.997495, 0, 0.0707372, 66, 0.15044785, 4.7)
 
-[node name="costal4" parent="." unique_id=2111055365 instance=ExtResource("13_56nfg")]
+[node name="costal4" parent="." unique_id=1846398368 instance=ExtResource("13_56nfg")]
 transform = Transform3D(0.73297876, 0, 0.68025154, 0, 1, 0, -0.68025154, 0, 0.73297876, 79, 0.08712196, -5.8)
 
-[node name="barril7" parent="." unique_id=1621734276 instance=ExtResource("11_gqfs5")]
+[node name="barril7" parent="." unique_id=1708866375 instance=ExtResource("11_gqfs5")]
 transform = Transform3D(0.81324005, 0, -0.5819283, 0, 1, 0, 0.5819283, 0, 0.81324005, 88, 0.020494461, 5.8)
 
-[node name="caja5" parent="." unique_id=1888705310 instance=ExtResource("12_0cahc")]
+[node name="caja5" parent="." unique_id=146814450 instance=ExtResource("12_0cahc")]
 transform = Transform3D(-0.7239854, 0, -0.6898153, 0, 1, 0, 0.6898153, 0, -0.7239854, 86.8, 0.01864338, 5.9)
 
-[node name="barril8" parent="." unique_id=1043956897 instance=ExtResource("11_gqfs5")]
+[node name="barril8" parent="." unique_id=418913582 instance=ExtResource("11_gqfs5")]
 transform = Transform3D(0.98267204, 0, 0.18535285, 0, 1, 0, -0.18535285, 0, 0.98267204, -66, 0.0076971054, -34)
 
-[node name="caja6" parent="." unique_id=754920133 instance=ExtResource("12_0cahc")]
+[node name="caja6" parent="." unique_id=754505963 instance=ExtResource("12_0cahc")]
 transform = Transform3D(0.10552851, 0, 0.9944163, 0, 1, 0, -0.9944163, 0, 0.10552851, -64.8, 0.022953987, -33)
 
-[node name="lena2" parent="." unique_id=1885783602 instance=ExtResource("15_7g4ju")]
+[node name="lena2" parent="." unique_id=964325742 instance=ExtResource("15_7g4ju")]
 transform = Transform3D(-0.20714879, 0, -0.97830945, 0, 1, 0, 0.97830945, 0, -0.20714879, 64, 0.10124397, -33)
 
-[node name="barril9" parent="." unique_id=797881276 instance=ExtResource("11_gqfs5")]
+[node name="barril9" parent="." unique_id=2022366754 instance=ExtResource("11_gqfs5")]
 transform = Transform3D(-0.8489119, 0, 0.5285344, 0, 1, 0, -0.5285344, 0, -0.8489119, 74, -0.01017189, 30)
 
-[node name="barril10" parent="." unique_id=1480555483 instance=ExtResource("11_gqfs5")]
+[node name="barril10" parent="." unique_id=1957525367 instance=ExtResource("11_gqfs5")]
 transform = Transform3D(0.99965507, 0, -0.02626338, 0, 1, 0, 0.02626338, 0, 0.99965507, 73, -0.025159836, 31.2)
 
-[node name="caja7" parent="." unique_id=1327204565 instance=ExtResource("12_0cahc")]
+[node name="caja7" parent="." unique_id=1524330163 instance=ExtResource("12_0cahc")]
 transform = Transform3D(0.5433258, 0, 0.83952194, 0, 1, 0, -0.83952194, 0, 0.5433258, 71, -0.042895317, 33)
 
-[node name="carro4" parent="." unique_id=1363113605 instance=ExtResource("14_ingbw")]
+[node name="carro4" parent="." unique_id=1563232154 instance=ExtResource("14_ingbw")]
 transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, -74, 0.0040016174, 28)
 
 [node name="heno" parent="." unique_id=752602829 instance=ExtResource("16_m1itv")]
 transform = Transform3D(-0.55894375, 0, 0.8292056, 0, 1, 0, -0.8292056, 0, -0.55894375, -76, 0.0076704025, 31)
 
-[node name="costal5" parent="." unique_id=585538967 instance=ExtResource("13_56nfg")]
+[node name="costal5" parent="." unique_id=1654144597 instance=ExtResource("13_56nfg")]
 transform = Transform3D(0.8373034, 0, 0.54673856, 0, 1, 0, -0.54673856, 0, 0.8373034, -63, 0.06506348, 43)

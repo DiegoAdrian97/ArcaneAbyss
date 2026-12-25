@@ -169,145 +169,145 @@ _surfaces = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_1rsh0"]
 size = Vector3(2.72, 4.48, 2.72)
 
-[node name="GuaridaColmillo" type="Node3D" unique_id=1682779130]
+[node name="GuaridaColmillo" type="Node3D" unique_id=650154836]
 
-[node name="Roca" type="Node3D" parent="." unique_id=1432270123]
+[node name="Roca" type="Node3D" parent="." unique_id=601777498]
 transform = Transform3D(-0.0708653, 0, -0.9974859, 0, 1, 0, 0.9974859, 0, -0.0708653, 5.1125793, 0.8976021, 7.4068527)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca" unique_id=709892487]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca" unique_id=28878196]
 mesh = SubResource("ArrayMesh_a6iij")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca" unique_id=2100417329]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca" unique_id=1439929075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.24, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca/StaticBody3D" unique_id=1902982467]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca/StaticBody3D" unique_id=1424768900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.24, 0)
 shape = SubResource("BoxShape3D_fvgi0")
 
-[node name="Roca2" type="Node3D" parent="." unique_id=772189815]
+[node name="Roca2" type="Node3D" parent="." unique_id=377538686]
 transform = Transform3D(0.82209027, 0, -0.56935716, 0, 1, 0, 0.56935716, 0, 0.82209027, 1.0848236, 0.90001106, 8.93438)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca2" unique_id=2030071353]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca2" unique_id=372207724]
 mesh = SubResource("ArrayMesh_jwub0")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca2" unique_id=483177484]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca2" unique_id=348100218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca2/StaticBody3D" unique_id=1103092646]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca2/StaticBody3D" unique_id=1201789635]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 shape = SubResource("BoxShape3D_r07oi")
 
-[node name="Roca3" type="Node3D" parent="." unique_id=1268072931]
+[node name="Roca3" type="Node3D" parent="." unique_id=696398398]
 transform = Transform3D(-0.39077845, 0, 0.9204848, 0, 1, 0, -0.9204848, 0, -0.39077845, -3.1914368, 0.9021511, 8.415146)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca3" unique_id=320947590]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca3" unique_id=342340329]
 mesh = SubResource("ArrayMesh_h5joc")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca3" unique_id=2087457524]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca3" unique_id=784434146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.72, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca3/StaticBody3D" unique_id=1662303019]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca3/StaticBody3D" unique_id=299923645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7200001, 0)
 shape = SubResource("BoxShape3D_cyawp")
 
-[node name="Roca4" type="Node3D" parent="." unique_id=2010426093]
+[node name="Roca4" type="Node3D" parent="." unique_id=1424134533]
 transform = Transform3D(-0.010038251, 0, 0.99994963, 0, 1, 0, -0.99994963, 0, -0.010038251, -6.736603, 0.90587616, 5.9681015)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca4" unique_id=679283467]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca4" unique_id=1220939652]
 mesh = SubResource("ArrayMesh_7nymr")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca4" unique_id=1213912607]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca4" unique_id=864185731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.24, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca4/StaticBody3D" unique_id=1749402443]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca4/StaticBody3D" unique_id=1331384487]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.24, 0)
 shape = SubResource("BoxShape3D_ilrr7")
 
-[node name="Roca5" type="Node3D" parent="." unique_id=789939709]
+[node name="Roca5" type="Node3D" parent="." unique_id=1237263550]
 transform = Transform3D(-0.5120465, 0, 0.8589577, 0, 1, 0, -0.8589577, 0, -0.5120465, -8.73848, 0.9096317, 2.153839)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca5" unique_id=1755426421]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca5" unique_id=470680731]
 mesh = SubResource("ArrayMesh_vvo4t")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca5" unique_id=1114499576]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca5" unique_id=698448808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca5/StaticBody3D" unique_id=1700640144]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca5/StaticBody3D" unique_id=1500400248]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 shape = SubResource("BoxShape3D_t4wxp")
 
-[node name="Roca6" type="Node3D" parent="." unique_id=1135738804]
+[node name="Roca6" type="Node3D" parent="." unique_id=2085367624]
 transform = Transform3D(-0.47540075, 0, -0.8797694, 0, 1, 0, 0.8797694, 0, -0.47540075, -8.73848, 0.9081917, -2.153839)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca6" unique_id=521558863]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca6" unique_id=304400638]
 mesh = SubResource("ArrayMesh_mkw23")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca6" unique_id=1835183492]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca6" unique_id=258637993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.72, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca6/StaticBody3D" unique_id=373694091]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca6/StaticBody3D" unique_id=1054259096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7200001, 0)
 shape = SubResource("BoxShape3D_et1ki")
 
-[node name="Roca7" type="Node3D" parent="." unique_id=1159466801]
+[node name="Roca7" type="Node3D" parent="." unique_id=2089300889]
 transform = Transform3D(0.74683493, 0, -0.66500944, 0, 1, 0, 0.66500944, 0, 0.74683493, -6.736603, 0.904726, -5.9681015)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca7" unique_id=1769833642]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca7" unique_id=995136857]
 mesh = SubResource("ArrayMesh_oyv51")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca7" unique_id=1964371801]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca7" unique_id=576753755]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.24, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca7/StaticBody3D" unique_id=563675259]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca7/StaticBody3D" unique_id=386140299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.24, 0)
 shape = SubResource("BoxShape3D_putkm")
 
-[node name="Roca8" type="Node3D" parent="." unique_id=801228212]
+[node name="Roca8" type="Node3D" parent="." unique_id=1831670883]
 transform = Transform3D(0.8117275, 0, 0.5840363, 0, 1, 0, -0.5840363, 0, 0.8117275, -3.1914368, 0.9037876, -8.415146)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca8" unique_id=241182042]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca8" unique_id=505603631]
 mesh = SubResource("ArrayMesh_jpqi3")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca8" unique_id=1548440513]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca8" unique_id=1623120572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca8/StaticBody3D" unique_id=1702286833]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca8/StaticBody3D" unique_id=1897231677]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 shape = SubResource("BoxShape3D_auson")
 
-[node name="Roca9" type="Node3D" parent="." unique_id=811163497]
+[node name="Roca9" type="Node3D" parent="." unique_id=988779011]
 transform = Transform3D(-0.60405517, 0, 0.79694253, 0, 1, 0, -0.79694253, 0, -0.60405517, 1.0848236, 0.9038391, -8.93438)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca9" unique_id=1769499696]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca9" unique_id=1651065774]
 mesh = SubResource("ArrayMesh_rswif")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca9" unique_id=1653453748]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca9" unique_id=1584189245]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.72, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca9/StaticBody3D" unique_id=311802507]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca9/StaticBody3D" unique_id=841597975]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7200001, 0)
 shape = SubResource("BoxShape3D_1td78")
 
-[node name="Roca10" type="Node3D" parent="." unique_id=1422153159]
+[node name="Roca10" type="Node3D" parent="." unique_id=756126907]
 transform = Transform3D(0.6086537, 0, 0.79343593, 0, 1, 0, -0.79343593, 0, 0.6086537, 5.1125793, 0.9036751, -7.4068527)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca10" unique_id=2141540605]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca10" unique_id=1913508460]
 mesh = SubResource("ArrayMesh_4si62")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca10" unique_id=621065903]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca10" unique_id=521444371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.24, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca10/StaticBody3D" unique_id=332536637]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca10/StaticBody3D" unique_id=71263340]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.24, 0)
 shape = SubResource("BoxShape3D_1rsh0")
 
@@ -317,33 +317,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.0010623932, 0)
 [node name="calaveras" parent="." unique_id=13427235 instance=ExtResource("2_2o7i5")]
 transform = Transform3D(-0.12884454, 0, 0.9916648, 0, 1, 0, -0.9916648, 0, -0.12884454, -1.7669678, 0.001871109, 3.0212326)
 
-[node name="huesos2" parent="." unique_id=506470318 instance=ExtResource("1_loo6e")]
+[node name="huesos2" parent="." unique_id=238577948 instance=ExtResource("1_loo6e")]
 transform = Transform3D(-0.9667982, 0, -0.2555412, 0, 1, 0, 0.2555412, 0, -0.9667982, -2.2061768, 0.0013275146, -3.9220886)
 
-[node name="calaveras2" parent="." unique_id=30707076 instance=ExtResource("2_2o7i5")]
+[node name="calaveras2" parent="." unique_id=1190131774 instance=ExtResource("2_2o7i5")]
 transform = Transform3D(0.37797767, 0, -0.92581475, 0, 1, 0, 0.92581475, 0, 0.37797767, 2.499649, -0.0010585785, 0.042037964)
 
-[node name="huesos3" parent="." unique_id=1614406988 instance=ExtResource("1_loo6e")]
+[node name="huesos3" parent="." unique_id=1833393790 instance=ExtResource("1_loo6e")]
 transform = Transform3D(0.8693974, 0, 0.4941135, 0, 1, 0, -0.4941135, 0, 0.8693974, -1.8175049, 0.0018749237, 2.9910965)
 
-[node name="calaveras3" parent="." unique_id=998704234 instance=ExtResource("2_2o7i5")]
+[node name="calaveras3" parent="." unique_id=1939681175 instance=ExtResource("2_2o7i5")]
 transform = Transform3D(-0.6020119, 0, 0.7984871, 0, 1, 0, -0.7984871, 0, -0.6020119, -2.139923, 0.0013237, -3.9586334)
 
-[node name="guarida_botin" type="Area3D" parent="." unique_id=1630363646]
+[node name="guarida_botin" type="Area3D" parent="." unique_id=1998990783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.00061035156, 0.5)
 script = ExtResource("3_vhi62")
 look = "guarida"
 uid = &"valle/guarida_botin"
 quest_id = &"guarida_botin"
 
-[node name="Zona_guarida_colmillo" type="Area3D" parent="." unique_id=1240426018]
+[node name="Zona_guarida_colmillo" type="Area3D" parent="." unique_id=2075972722]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("4_8uxfd")
 reach_id = &"guarida_colmillo"
 size = Vector3(26, 10, 26)
 title = "Guarida de Colmillo"
 
-[node name="Spawner_colmillo" type="Node3D" parent="." unique_id=164904200]
+[node name="Spawner_colmillo" type="Node3D" parent="." unique_id=987404612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.00044059753, 0)
 script = ExtResource("5_ll4f7")
 spawner_id = &"valle/colmillo"
@@ -355,7 +355,7 @@ elite_chance = 0.0
 radius = 2.0
 only_quest = &"v3_colmillo"
 
-[node name="Spawner_colmillo_cria" type="Node3D" parent="." unique_id=1829170328]
+[node name="Spawner_colmillo_cria" type="Node3D" parent="." unique_id=1642901839]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0012950897, 2)
 script = ExtResource("5_ll4f7")
 spawner_id = &"valle/colmillo_cria"

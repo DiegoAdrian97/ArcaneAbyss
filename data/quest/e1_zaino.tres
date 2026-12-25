@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_e1_0"]
+script = ExtResource("2_paso")
+id = &"huellas"
+text = "Seguí las huellas del Zaino al norte de Rescoldo"
+type = &"interact"
+target = &"huella_zaino"
+count = 3
+hint = "Cruzó el puente y se metió en el monte, del otro lado del río."
+
+[sub_resource type="Resource" id="Resource_e1_1"]
+script = ExtResource("2_paso")
+id = &"acechadores"
+text = "Espantá a los acechadores que lo rodean"
+type = &"kill"
+target = &"acechador"
+count = 3
+marker = &"claro_zaino"
+
+[sub_resource type="Resource" id="Resource_e1_2"]
+script = ExtResource("2_paso")
+id = &"acercar"
+text = "Acercate al Zaino"
+type = &"interact"
+target = &"zaino_suelto"
+marker = &"claro_zaino"
+
+[sub_resource type="Resource" id="Resource_e1_3"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Jacinta. Si es montado, mejor"
+type = &"interact"
+target = &"charla_jacinta_zaino"
+marker = &"jacinta"
+
+[resource]
+script = ExtResource("1_mision")
+act = 0
+giver = &"jacinta"
+region = &"valle"
+level = 6
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_e1_0"), SubResource("Resource_e1_1"), SubResource("Resource_e1_2"), SubResource("Resource_e1_3")])
+rewards = {
+"flags": {
+"montura_caballo": true
+},
+"resources": {
+"oro": 80
+},
+"xp": 674
+}
+prerequisites = Array[StringName]([&"m2_fractura"])
+id = &"e1_zaino"
+display_name = "El Zaino"
+description = "El caballo de Jacinta saltó la cerca y no volvió. Ella dice que se fue a pensar."

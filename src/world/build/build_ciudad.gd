@@ -92,7 +92,7 @@ func build() -> void:
 	var pois: Array[Node3D] = [town.murallas(), town.barrios(), town.gremios(), town.plaza(), town.mercado(), town.explanada()]
 	pois.append_array(around.pasos())
 	pois.append_array([around.puente_oeste(), around.grietas(), around.control_norte(), around.cantera(), around.fortin(), around.parador(),
-		around.callados(), around.aguja_caida(), around.granja(), around.observatorio(), around.caminos_agujas(), around.encuentros_agujas()])
+		around.callados(), around.aguja_caida(), around.granja(), around.observatorio(), around.nido(), around.caminos_agujas(), around.encuentros_agujas()])
 	pois.append(town.gente()) # last: the walls and halls already say where people stand
 
 	entry("inicio", 0, -221, 0, -100)

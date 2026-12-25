@@ -3,7 +3,7 @@ extends "res://tests/test_case.gd"
 
 const COND := ["quest_state", "quest_step", "flag", "level_min", "rune", "reputation_min", "decision", "resource_min"]
 const EFF := ["quest_start", "quest_skip", "choice", "flag", "reputation", "resource", "item", "rune", "xp", "notify", "open"]
-const SCREENS := ["comercio", "banco_hechizos", "epilogo"]
+const SCREENS := ["comercio", "banco_hechizos", "epilogo", "monturas"]
 const TALK := ["charla_", "presentacion_orden", "entrega_mineral"]
 
 func reset() -> void:
@@ -80,7 +80,7 @@ func test_counts_and_references() -> void:
 	var contracts := _quests().filter(func(q: QuestDefinition) -> bool: return q.repeatable)
 	eq(mains.size(), 13, "principales")
 	eq(contracts.size(), 14, "contratos")
-	eq(_quests().size() - mains.size() - contracts.size(), 36, "secundarias")
+	eq(_quests().size() - mains.size() - contracts.size(), 40, "secundarias")
 	for q: QuestDefinition in _quests():
 		var ids := {}
 		for s: QuestStep in q.steps:

@@ -676,6 +676,32 @@ const FOREST := [
 ]
 
 
+## Where the horse and the panther wait for their quests.
+func animales() -> Node3D:
+	var p := Node3D.new()
+	p.name = "Animales"
+	for i in 3:
+		var a: Array = [[-24, 88], [-21, 54], [-34, 47]][i]
+		kit.quest(p, "huella_zaino_%d" % (i + 1), "huella", a[0], a[1], 0.0, "", "huella_zaino")
+		clear(a[0], a[1], 2.0)
+		var b: Array = [[52, -12], [60, -24], [68, -34]][i]
+		kit.quest(p, "huella_noche_%d" % (i + 1), "huella", b[0], b[1], 0.0, "", "huella_noche")
+		clear(b[0], b[1], 2.0)
+	clear(-45, 45, 8.0)
+	kit.trigger(p, "claro_zaino", -45, 45, Vector3(26, 10, 26), "Claro del Zaino")
+	kit.quest_spawner(p, "e1_zaino", "zaino_acechadores", -45, 41, ["acechador"], 3, 6, 7.0)
+	kit.quest(p, "zaino_suelto", "caballo", -45, 46)
+	clear(77, -42, 9.0)
+	kit.trigger(p, "claro_jaula", 77, -42, Vector3(26, 10, 26), "Claro de la Jaula")
+	kit.piece(p, ["tienda"], 84, -47, 2.2)
+	campfire(p, 81, -39)
+	for q: Array in [["caja", 83, -41, 0.4], ["barril", 84, -42.5, 0.0], ["carro", 71, -48, 0.9]]:
+		prop(p, q[0], q[1], q[2], q[3])
+	kit.quest_spawner(p, "e3_noche", "noche_cazadores", 79, -39, ["hechicero", "hechicero", "hechicero", "invocador"], 4, 14, 6.0)
+	kit.quest(p, "jaula_noche", "jaula", 77, -43)
+	return p
+
+
 func encuentros() -> Node3D:
 	var p := Node3D.new()
 	p.name = "Encuentros"

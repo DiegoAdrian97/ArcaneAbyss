@@ -37,216 +37,216 @@ _surfaces = [{
 "vertex_data": PackedByteArray("ZmYmv5qZmT4pXA+9ZmYmP5qZmT4pXA+9ZmYmPwAAAAApXA+9ZmYmv5qZmT4pXA+9ZmYmPwAAAAApXA+9ZmYmvwAAAAApXA+9ZmYmP5qZmT4pXA89ZmYmv5qZmT4pXA89ZmYmvwAAAAApXA89ZmYmP5qZmT4pXA89ZmYmvwAAAAApXA89ZmYmPwAAAAApXA89ZmYmv5qZmT4pXA89ZmYmv5qZmT4pXA+9ZmYmvwAAAAApXA+9ZmYmv5qZmT4pXA89ZmYmvwAAAAApXA+9ZmYmvwAAAAApXA89ZmYmP5qZmT4pXA+9ZmYmP5qZmT4pXA89ZmYmPwAAAAApXA89ZmYmP5qZmT4pXA+9ZmYmPwAAAAApXA89ZmYmPwAAAAApXA+9ZmYmv5qZmT4pXA89ZmYmP5qZmT4pXA89ZmYmP5qZmT4pXA+9ZmYmv5qZmT4pXA89ZmYmP5qZmT4pXA+9ZmYmv5qZmT4pXA+9ZmYmvwAAAAApXA+9ZmYmPwAAAAApXA+9ZmYmPwAAAAApXA89ZmYmvwAAAAApXA+9ZmYmPwAAAAApXA89ZmYmvwAAAAApXA89/3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
 }]
 
-[node name="Caminos" type="Node3D" unique_id=2041619728]
+[node name="Caminos" type="Node3D" unique_id=2056571725]
 
-[node name="Farol" type="Node3D" parent="." unique_id=1750605788]
+[node name="Farol" type="Node3D" parent="." unique_id=1071018608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.112774, 12.319031, 92.54223)
 script = ExtResource("1_lhhsq")
 
-[node name="Farol2" type="Node3D" parent="." unique_id=621974718]
+[node name="Farol2" type="Node3D" parent="." unique_id=1922179025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.827187, 14.898553, 56.230923)
 script = ExtResource("1_lhhsq")
 
-[node name="Farol3" type="Node3D" parent="." unique_id=128484548]
+[node name="Farol3" type="Node3D" parent="." unique_id=1517834326]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5376596, 16.867405, 37.310806)
 script = ExtResource("1_lhhsq")
 
-[node name="Farol4" type="Node3D" parent="." unique_id=618019003]
+[node name="Farol4" type="Node3D" parent="." unique_id=921506047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.341942, 11.77395, 29.433506)
 script = ExtResource("1_lhhsq")
 
-[node name="Farol5" type="Node3D" parent="." unique_id=1945818082]
+[node name="Farol5" type="Node3D" parent="." unique_id=1714921945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.664106, 11.748351, 6.9333744)
 script = ExtResource("1_lhhsq")
 
-[node name="Farol6" type="Node3D" parent="." unique_id=253594634]
+[node name="Farol6" type="Node3D" parent="." unique_id=1061087294]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.52953, 16.977535, -26.998775)
 script = ExtResource("1_lhhsq")
 
-[node name="Farol7" type="Node3D" parent="." unique_id=417669147]
+[node name="Farol7" type="Node3D" parent="." unique_id=1583939556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.17061, 16.99358, -58.75298)
 script = ExtResource("1_lhhsq")
 
-[node name="Farol8" type="Node3D" parent="." unique_id=881700570]
+[node name="Farol8" type="Node3D" parent="." unique_id=942091904]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.378447, 16.98858, -92.451836)
 script = ExtResource("1_lhhsq")
 
-[node name="Farol9" type="Node3D" parent="." unique_id=729236904]
+[node name="Farol9" type="Node3D" parent="." unique_id=941903080]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.289305, 16.983328, -123.334785)
 script = ExtResource("1_lhhsq")
 
-[node name="Farol10" type="Node3D" parent="." unique_id=916976318]
+[node name="Farol10" type="Node3D" parent="." unique_id=1132738174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.18064, 15.661696, -158.48987)
 script = ExtResource("1_lhhsq")
 
-[node name="Farol11" type="Node3D" parent="." unique_id=1927381290]
+[node name="Farol11" type="Node3D" parent="." unique_id=1766215048]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6270905, 16.95209, -184.54428)
 script = ExtResource("1_lhhsq")
 
-[node name="Farol12" type="Node3D" parent="." unique_id=320495894]
+[node name="Farol12" type="Node3D" parent="." unique_id=1715219792]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.486347, 13.060626, 30.233656)
 script = ExtResource("1_lhhsq")
 
-[node name="Farol13" type="Node3D" parent="." unique_id=742789626]
+[node name="Farol13" type="Node3D" parent="." unique_id=1390002696]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.900555, 16.977497, 60.65664)
 script = ExtResource("1_lhhsq")
 
-[node name="Farol14" type="Node3D" parent="." unique_id=354888798]
+[node name="Farol14" type="Node3D" parent="." unique_id=1052679246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.95314, 11.466791, 79.451195)
 script = ExtResource("1_lhhsq")
 
-[node name="Farol15" type="Node3D" parent="." unique_id=561771462]
+[node name="Farol15" type="Node3D" parent="." unique_id=862436184]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7490816, 11.692911, 203.65555)
 script = ExtResource("1_lhhsq")
 
-[node name="Farol16" type="Node3D" parent="." unique_id=534465129]
+[node name="Farol16" type="Node3D" parent="." unique_id=1653597226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.066687, 13.23971, 14.566626)
 script = ExtResource("1_lhhsq")
 
-[node name="Farol17" type="Node3D" parent="." unique_id=1989631421]
+[node name="Farol17" type="Node3D" parent="." unique_id=30979834]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.166584, 16.99553, -8.966485)
 script = ExtResource("1_lhhsq")
 
 [node name="cerca" parent="." unique_id=965807902 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.12403513, 0, 0.9922778, 0, 1, 0, -0.9922778, 0, 0.12403513, 17.696, 11.136608, 12.219067)
 
-[node name="cerca2" parent="." unique_id=931729778 instance=ExtResource("2_g3g37")]
+[node name="cerca2" parent="." unique_id=2089834722 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.12403525, 0, 0.9922778, 0, 1, 0, -0.9922778, 0, 0.12403525, 17.961895, 11.294459, 10.091923)
 
-[node name="cerca3" parent="." unique_id=925967598 instance=ExtResource("2_g3g37")]
+[node name="cerca3" parent="." unique_id=1890028647 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.12863912, 0, 0.99169147, 0, 1, 0, -0.99169147, 0, 0.12863912, 18.232342, 11.607724, 7.968352)
 
-[node name="cerca4" parent="." unique_id=1044772223 instance=ExtResource("2_g3g37")]
+[node name="cerca4" parent="." unique_id=460704107 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.128639, 0, 0.99169147, 0, 1, 0, -0.99169147, 0, 0.128639, 18.50734, 11.746859, 5.8483515)
 
-[node name="cerca5" parent="." unique_id=1227431496 instance=ExtResource("2_g3g37")]
+[node name="cerca5" parent="." unique_id=2134367809 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.12408138, 0, 0.992272, 0, 1, 0, -0.992272, 0, 0.12408138, 18.776049, 12.723387, 3.7390847)
 
-[node name="cerca6" parent="." unique_id=1622244796 instance=ExtResource("2_g3g37")]
+[node name="cerca6" parent="." unique_id=1047702023 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.12408221, 0, 0.99227196, 0, 1, 0, -0.99227196, 0, 0.12408221, 19.038467, 13.641756, 1.6405511)
 
-[node name="cerca7" parent="." unique_id=990441648 instance=ExtResource("2_g3g37")]
+[node name="cerca7" parent="." unique_id=1259188394 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.10587086, 0, 0.9943799, 0, 1, 0, -0.9943799, 0, 0.10587086, 19.28035, 14.548669, -0.44821644)
 
-[node name="cerca8" parent="." unique_id=2037809441 instance=ExtResource("2_g3g37")]
+[node name="cerca8" parent="." unique_id=1748283996 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.105871804, 0, 0.99437976, 0, 1, 0, -0.99437976, 0, 0.105871804, 19.501701, 14.869076, -2.527218)
 
-[node name="cerca9" parent="." unique_id=1861600493 instance=ExtResource("2_g3g37")]
+[node name="cerca9" parent="." unique_id=1890189903 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.08048731, 0, 0.99675566, 0, 1, 0, -0.99675566, 0, 0.08048731, 19.69516, 16.07707, -4.591902)
 
-[node name="cerca10" parent="." unique_id=1897461806 instance=ExtResource("2_g3g37")]
+[node name="cerca10" parent="." unique_id=1998206480 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.080488265, 0, 0.99675554, 0, 1, 0, -0.99675554, 0, 0.080488265, 19.860725, 16.398907, -6.642267)
 
-[node name="cerca11" parent="." unique_id=1384657997 instance=ExtResource("2_g3g37")]
+[node name="cerca11" parent="." unique_id=1976471542 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.94355655, 0, 0.33121145, 0, 1, 0, -0.33121145, 0, 0.94355655, 29.814217, 11.310755, 19.3201)
 
-[node name="cerca12" parent="." unique_id=1671446183 instance=ExtResource("2_g3g37")]
+[node name="cerca12" parent="." unique_id=1196889442 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.94355625, 0, 0.33121228, 0, 1, 0, -0.33121228, 0, 0.94355625, 31.805645, 11.711675, 18.62106)
 
-[node name="cerca13" parent="." unique_id=1349564712 instance=ExtResource("2_g3g37")]
+[node name="cerca13" parent="." unique_id=1877160126 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.9390183, 0, 0.34386718, 0, 1, 0, -0.34386718, 0, 0.9390183, 33.80329, 11.884514, 17.904633)
 
-[node name="cerca14" parent="." unique_id=632137123 instance=ExtResource("2_g3g37")]
+[node name="cerca14" parent="." unique_id=2092864616 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.9390183, 0, 0.34386718, 0, 1, 0, -0.34386718, 0, 0.9390183, 35.80715, 12.912424, 17.170822)
 
-[node name="cerca15" parent="." unique_id=1396230071 instance=ExtResource("2_g3g37")]
+[node name="cerca15" parent="." unique_id=1236192201 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.9318954, 0, 0.3627272, 0, 1, 0, -0.3627272, 0, 0.9318954, 37.83252, 13.86331, 16.40556)
 
-[node name="cerca16" parent="." unique_id=1144579779 instance=ExtResource("2_g3g37")]
+[node name="cerca16" parent="." unique_id=1864068160 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.9318956, 0, 0.3627266, 0, 1, 0, -0.3627266, 0, 0.9318956, 39.879383, 14.311488, 15.608846)
 
-[node name="cerca17" parent="." unique_id=2139656306 instance=ExtResource("2_g3g37")]
+[node name="cerca17" parent="." unique_id=194795346 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.9185667, 0, 0.39526597, 0, 1, 0, -0.39526597, 0, 0.9185667, 41.94603, 15.083168, 14.761587)
 
-[node name="cerca18" parent="." unique_id=207512233 instance=ExtResource("2_g3g37")]
+[node name="cerca18" parent="." unique_id=1184645537 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.9185667, 0, 0.39526597, 0, 1, 0, -0.39526597, 0, 0.9185667, 44.032455, 15.775407, 13.863783)
 
-[node name="cerca19" parent="." unique_id=151859309 instance=ExtResource("2_g3g37")]
+[node name="cerca19" parent="." unique_id=1873179329 instance=ExtResource("2_g3g37")]
 transform = Transform3D(-0.8900432, 0, 0.45587617, 0, 1, 0, -0.45587617, 0, -0.8900432, 10.405443, 11.365574, 18.140003)
 
-[node name="cerca20" parent="." unique_id=243817113 instance=ExtResource("2_g3g37")]
+[node name="cerca20" parent="." unique_id=275594383 instance=ExtResource("2_g3g37")]
 transform = Transform3D(-0.8900433, 0, 0.45587596, 0, 1, 0, -0.45587596, 0, -0.8900433, 8.56307, 11.676534, 17.19635)
 
-[node name="cerca21" parent="." unique_id=1860283393 instance=ExtResource("2_g3g37")]
+[node name="cerca21" parent="." unique_id=881995013 instance=ExtResource("2_g3g37")]
 transform = Transform3D(-0.89104974, 0, 0.4539056, 0, 1, 0, -0.4539056, 0, -0.89104974, 6.7145433, 12.085132, 16.252129)
 
-[node name="cerca22" parent="." unique_id=1153222201 instance=ExtResource("2_g3g37")]
+[node name="cerca22" parent="." unique_id=239100646 instance=ExtResource("2_g3g37")]
 transform = Transform3D(-0.89104974, 0, 0.4539056, 0, 1, 0, -0.4539056, 0, -0.89104974, 4.8598633, 12.832329, 15.307345)
 
-[node name="cerca23" parent="." unique_id=1652451439 instance=ExtResource("2_g3g37")]
+[node name="cerca23" parent="." unique_id=1360899689 instance=ExtResource("2_g3g37")]
 transform = Transform3D(-0.8962894, 0, 0.44346967, 0, 1, 0, -0.44346967, 0, -0.8962894, 2.984984, 13.71733, 14.366126)
 
-[node name="cerca24" parent="." unique_id=1893194984 instance=ExtResource("2_g3g37")]
+[node name="cerca24" parent="." unique_id=42389759 instance=ExtResource("2_g3g37")]
 transform = Transform3D(-0.8962896, 0, 0.44346926, 0, 1, 0, -0.44346926, 0, -0.8962896, 1.0899053, 14.844236, 13.4284725)
 
-[node name="cerca25" parent="." unique_id=584788502 instance=ExtResource("2_g3g37")]
+[node name="cerca25" parent="." unique_id=1216068305 instance=ExtResource("2_g3g37")]
 transform = Transform3D(-0.5738301, 0, 0.8189743, 0, 1, 0, -0.8189743, 0, -0.5738301, -42.311775, 10.61905, 130.50793)
 
-[node name="cerca26" parent="." unique_id=1393457602 instance=ExtResource("2_g3g37")]
+[node name="cerca26" parent="." unique_id=1262585917 instance=ExtResource("2_g3g37")]
 transform = Transform3D(-0.5738272, 0, 0.8189764, 0, 1, 0, -0.8189764, 0, -0.5738272, -43.525017, 10.668848, 128.77638)
 
-[node name="cerca27" parent="." unique_id=1787057639 instance=ExtResource("2_g3g37")]
+[node name="cerca27" parent="." unique_id=1298739579 instance=ExtResource("2_g3g37")]
 transform = Transform3D(-0.56025577, 0, 0.82831967, 0, 1, 0, -0.82831967, 0, -0.56025577, -44.755768, 10.710531, 126.987854)
 
-[node name="cerca28" parent="." unique_id=2088016209 instance=ExtResource("2_g3g37")]
+[node name="cerca28" parent="." unique_id=1330732030 instance=ExtResource("2_g3g37")]
 transform = Transform3D(-0.56025416, 0, 0.82832074, 0, 1, 0, -0.82832074, 0, -0.56025416, -46.00403, 10.729021, 125.142334)
 
-[node name="cerca29" parent="." unique_id=1970795877 instance=ExtResource("2_g3g37")]
+[node name="cerca29" parent="." unique_id=394741659 instance=ExtResource("2_g3g37")]
 transform = Transform3D(-0.6077297, 0, 0.794144, 0, 1, 0, -0.794144, 0, -0.6077297, -47.32948, 10.755567, 123.30313)
 
-[node name="cerca30" parent="." unique_id=837520599 instance=ExtResource("2_g3g37")]
+[node name="cerca30" parent="." unique_id=883997561 instance=ExtResource("2_g3g37")]
 transform = Transform3D(-0.6077312, 0, 0.7941428, 0, 1, 0, -0.7941428, 0, -0.6077312, -48.73212, 10.758971, 121.470245)
 
-[node name="cerca31" parent="." unique_id=1238858699 instance=ExtResource("2_g3g37")]
+[node name="cerca31" parent="." unique_id=481873146 instance=ExtResource("2_g3g37")]
 transform = Transform3D(-0.7124321, 0, 0.70174104, 0, 1, 0, -0.70174104, 0, -0.7124321, -50.27765, 10.784682, 119.722275)
 
-[node name="cerca32" parent="." unique_id=847179789 instance=ExtResource("2_g3g37")]
+[node name="cerca32" parent="." unique_id=1179533073 instance=ExtResource("2_g3g37")]
 transform = Transform3D(-0.71243125, 0, 0.7017419, 0, 1, 0, -0.7017419, 0, -0.71243125, -51.966064, 10.806445, 118.05919)
 
-[node name="cerca33" parent="." unique_id=542079068 instance=ExtResource("2_g3g37")]
+[node name="cerca33" parent="." unique_id=1226006781 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 24.839024, 11.250114, 28.51598)
 
-[node name="cerca34" parent="." unique_id=1490977281 instance=ExtResource("2_g3g37")]
+[node name="cerca34" parent="." unique_id=42124239 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 26.314022, 11.5274105, 29.990978)
 
-[node name="cerca35" parent="." unique_id=405504065 instance=ExtResource("2_g3g37")]
+[node name="cerca35" parent="." unique_id=105617409 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 27.794022, 12.036818, 31.470978)
 
-[node name="cerca36" parent="." unique_id=714146536 instance=ExtResource("2_g3g37")]
+[node name="cerca36" parent="." unique_id=93906784 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 29.279022, 12.709431, 32.95598)
 
-[node name="cerca37" parent="." unique_id=1646315175 instance=ExtResource("2_g3g37")]
+[node name="cerca37" parent="." unique_id=1682607618 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 30.771523, 13.4460945, 34.44848)
 
-[node name="cerca38" parent="." unique_id=2051469014 instance=ExtResource("2_g3g37")]
+[node name="cerca38" parent="." unique_id=22784813 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 32.271523, 14.381824, 35.94848)
 
-[node name="cerca39" parent="." unique_id=803085249 instance=ExtResource("2_g3g37")]
+[node name="cerca39" parent="." unique_id=826107972 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 33.786522, 15.210507, 37.463478)
 
-[node name="cerca40" parent="." unique_id=186977225 instance=ExtResource("2_g3g37")]
+[node name="cerca40" parent="." unique_id=1689127607 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 35.31652, 15.950229, 38.993477)
 
-[node name="cerca41" parent="." unique_id=1299304258 instance=ExtResource("2_g3g37")]
+[node name="cerca41" parent="." unique_id=1433586836 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.7059737, 0, -0.70823807, 0, 1, 0, 0.70823807, 0, 0.7059737, 36.832592, 16.383162, 40.511955)
 
-[node name="cerca42" parent="." unique_id=15436218 instance=ExtResource("2_g3g37")]
+[node name="cerca42" parent="." unique_id=965177338 instance=ExtResource("2_g3g37")]
 transform = Transform3D(0.7059746, 0, -0.7082372, 0, 1, 0, 0.7082372, 0, 0.7059746, 38.33474, 16.693518, 42.01892)
 
-[node name="Cartel" type="Node3D" parent="." unique_id=1048455747]
+[node name="Cartel" type="Node3D" parent="." unique_id=1664767355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 17.003595, -84)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel" unique_id=180030499]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel" unique_id=2005179343]
 mesh = SubResource("ArrayMesh_3pc88")
 
-[node name="Node3D" type="Node3D" parent="Cartel" unique_id=186583727]
+[node name="Node3D" type="Node3D" parent="Cartel" unique_id=943393469]
 transform = Transform3D(0.004310312, 0, 0.9999907, 0, 1, 0, -0.9999907, 0, 0.004310312, 0, 2.15, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D" unique_id=917123341]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D" unique_id=953434337]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
 mesh = SubResource("ArrayMesh_7x5w4")
 
-[node name="Label3D" type="Label3D" parent="Cartel/Node3D" unique_id=1650922670]
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D" unique_id=990705416]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -254,7 +254,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Cripta"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel/Node3D" unique_id=1198079588]
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D" unique_id=1663665473]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -262,14 +262,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Cripta"
 font_size = 44
 
-[node name="Node3D2" type="Node3D" parent="Cartel" unique_id=767729501]
+[node name="Node3D2" type="Node3D" parent="Cartel" unique_id=546267524]
 transform = Transform3D(0.924857, 0, 0.38031504, 0, 1, 0, -0.38031504, 0, 0.924857, 0, 1.79, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D2" unique_id=1065205179]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D2" unique_id=1082822175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
 mesh = SubResource("ArrayMesh_7x5w4")
 
-[node name="Label3D" type="Label3D" parent="Cartel/Node3D2" unique_id=2018531439]
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D2" unique_id=1909703177]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -277,7 +277,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Santuario"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel/Node3D2" unique_id=1462388469]
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D2" unique_id=1802383455]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -285,14 +285,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Santuario"
 font_size = 44
 
-[node name="Node3D3" type="Node3D" parent="Cartel" unique_id=315037783]
+[node name="Node3D3" type="Node3D" parent="Cartel" unique_id=1875384797]
 transform = Transform3D(0.10045088, 0, -0.994942, 0, 1, 0, 0.994942, 0, 0.10045088, 0, 1.43, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D3" unique_id=484009256]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D3" unique_id=2071625797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
 mesh = SubResource("ArrayMesh_7x5w4")
 
-[node name="Label3D" type="Label3D" parent="Cartel/Node3D3" unique_id=1774504708]
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D3" unique_id=1400429944]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -300,7 +300,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Cruce"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel/Node3D3" unique_id=1407286142]
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D3" unique_id=591160160]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -308,20 +308,20 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Cruce"
 font_size = 44
 
-[node name="Cartel2" type="Node3D" parent="." unique_id=1791025410]
+[node name="Cartel2" type="Node3D" parent="." unique_id=1876794466]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 12.013982, -22)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel2" unique_id=1547878908]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel2" unique_id=1500759325]
 mesh = SubResource("ArrayMesh_3pc88")
 
-[node name="Node3D" type="Node3D" parent="Cartel2" unique_id=1793152794]
+[node name="Node3D" type="Node3D" parent="Cartel2" unique_id=1635453730]
 transform = Transform3D(-0.485643, 0, 0.87415725, 0, 1, 0, -0.87415725, 0, -0.485643, 0, 2.15, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel2/Node3D" unique_id=306628716]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel2/Node3D" unique_id=1333898760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
 mesh = SubResource("ArrayMesh_7x5w4")
 
-[node name="Label3D" type="Label3D" parent="Cartel2/Node3D" unique_id=329925666]
+[node name="Label3D" type="Label3D" parent="Cartel2/Node3D" unique_id=535093970]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -329,7 +329,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Campamento"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel2/Node3D" unique_id=457836985]
+[node name="Label3D2" type="Label3D" parent="Cartel2/Node3D" unique_id=218132050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -337,14 +337,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Campamento"
 font_size = 44
 
-[node name="Node3D2" type="Node3D" parent="Cartel2" unique_id=17847751]
+[node name="Node3D2" type="Node3D" parent="Cartel2" unique_id=1679816339]
 transform = Transform3D(0.9342184, 0, -0.35670158, 0, 1, 0, 0.35670158, 0, 0.9342184, 0, 1.79, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel2/Node3D2" unique_id=1997143269]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel2/Node3D2" unique_id=511139871]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
 mesh = SubResource("ArrayMesh_7x5w4")
 
-[node name="Label3D" type="Label3D" parent="Cartel2/Node3D2" unique_id=205066967]
+[node name="Label3D" type="Label3D" parent="Cartel2/Node3D2" unique_id=665247236]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -352,7 +352,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Cruce"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel2/Node3D2" unique_id=320476435]
+[node name="Label3D2" type="Label3D" parent="Cartel2/Node3D2" unique_id=279764727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -360,13 +360,13 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Cruce"
 font_size = 44
 
-[node name="atajo_tronco" type="Area3D" parent="." unique_id=602688256]
+[node name="atajo_tronco" type="Area3D" parent="." unique_id=934688242]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -108, 9.834257, 45.5)
 script = ExtResource("3_37ndh")
 kind = "arbol"
 uid = &"valle/atajo_tronco"
 
-[node name="pista_tronco" type="Area3D" parent="." unique_id=139485103]
+[node name="pista_tronco" type="Area3D" parent="." unique_id=848465907]
 transform = Transform3D(-0.28110737, 0, 0.9596763, 0, 1, 0, -0.9596763, 0, -0.28110737, -110.5, 9.839745, 43)
 script = ExtResource("4_7ky7n")
 dialogue_id = &"pista_tronco"

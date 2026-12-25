@@ -75,33 +75,33 @@ _surfaces = [{
 "vertex_data": PackedByteArray("ZmYmv5qZmT4pXA+9ZmYmP5qZmT4pXA+9ZmYmPwAAAAApXA+9ZmYmv5qZmT4pXA+9ZmYmPwAAAAApXA+9ZmYmvwAAAAApXA+9ZmYmP5qZmT4pXA89ZmYmv5qZmT4pXA89ZmYmvwAAAAApXA89ZmYmP5qZmT4pXA89ZmYmvwAAAAApXA89ZmYmPwAAAAApXA89ZmYmv5qZmT4pXA89ZmYmv5qZmT4pXA+9ZmYmvwAAAAApXA+9ZmYmv5qZmT4pXA89ZmYmvwAAAAApXA+9ZmYmvwAAAAApXA89ZmYmP5qZmT4pXA+9ZmYmP5qZmT4pXA89ZmYmPwAAAAApXA89ZmYmP5qZmT4pXA+9ZmYmPwAAAAApXA89ZmYmPwAAAAApXA+9ZmYmv5qZmT4pXA89ZmYmP5qZmT4pXA89ZmYmP5qZmT4pXA+9ZmYmv5qZmT4pXA89ZmYmP5qZmT4pXA+9ZmYmv5qZmT4pXA+9ZmYmvwAAAAApXA+9ZmYmPwAAAAApXA+9ZmYmPwAAAAApXA89ZmYmvwAAAAApXA+9ZmYmPwAAAAApXA89ZmYmvwAAAAApXA89/3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
 }]
 
-[node name="PasoNorte" type="Node3D" unique_id=1006737282]
+[node name="PasoNorte" type="Node3D" unique_id=668503747]
 
 [node name="arco" parent="." unique_id=1772127431 instance=ExtResource("1_dfkt8")]
 transform = Transform3D(-1.5, 0, -1.3113416e-07, 0, 1.5, 0, 1.3113416e-07, 0, -1.5, 0, -0.7356968, -5)
 
-[node name="Roca" type="Node3D" parent="." unique_id=1688199996]
+[node name="Roca" type="Node3D" parent="." unique_id=1542421317]
 transform = Transform3D(-0.9489364, 0, 0.31546745, 0, 1, 0, -0.31546745, 0, -0.9489364, 7, 0.9057846, -5)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca" unique_id=294233319]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca" unique_id=565077075]
 mesh = SubResource("ArrayMesh_r76ms")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca" unique_id=1998768369]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca" unique_id=550983297]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.4, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca/StaticBody3D" unique_id=174264140]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca/StaticBody3D" unique_id=996294746]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
 shape = SubResource("BoxShape3D_ndkuk")
 
 [node name="brasero" parent="." unique_id=743859023 instance=ExtResource("2_wftwq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.044813156, 1)
 
-[node name="Llama" type="Node3D" parent="." unique_id=171132576]
+[node name="Llama" type="Node3D" parent="." unique_id=1484022615]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 1.3448143, 1)
 script = ExtResource("3_b8mgy")
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=623875048]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=384327201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 1.9448128, 1)
 light_color = Color(1, 0.55, 0.22, 1)
 light_energy = 2.4
@@ -110,28 +110,28 @@ script = ExtResource("4_ff7yh")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="Roca2" type="Node3D" parent="." unique_id=191901920]
+[node name="Roca2" type="Node3D" parent="." unique_id=1701522536]
 transform = Transform3D(-0.39417845, 0, -0.91903394, 0, 1, 0, 0.91903394, 0, -0.39417845, -7, 0.86535835, -5)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca2" unique_id=333731611]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca2" unique_id=344078536]
 mesh = SubResource("ArrayMesh_4p8hh")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca2" unique_id=432683502]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca2" unique_id=426307111]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.4, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca2/StaticBody3D" unique_id=1697767845]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca2/StaticBody3D" unique_id=331516448]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
 shape = SubResource("BoxShape3D_ekq1q")
 
-[node name="brasero2" parent="." unique_id=1088573531 instance=ExtResource("2_wftwq")]
+[node name="brasero2" parent="." unique_id=448299333 instance=ExtResource("2_wftwq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.00063705444, 1)
 
-[node name="Llama2" type="Node3D" parent="." unique_id=1126044873]
+[node name="Llama2" type="Node3D" parent="." unique_id=1346133508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 1.3006382, 1)
 script = ExtResource("3_b8mgy")
 
-[node name="Luz2" type="OmniLight3D" parent="." unique_id=1922456580]
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=317781749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 1.9006367, 1)
 light_color = Color(1, 0.55, 0.22, 1)
 light_energy = 2.4
@@ -140,27 +140,27 @@ script = ExtResource("4_ff7yh")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="Zona_paso_norte" type="Area3D" parent="." unique_id=1866763891]
+[node name="Zona_paso_norte" type="Area3D" parent="." unique_id=1231981654]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("5_m5e1v")
 reach_id = &"paso_norte"
 size = Vector3(24, 8, 24)
 title = "Paso del Valle"
 
-[node name="Cartel" type="Node3D" parent="." unique_id=1770740062]
+[node name="Cartel" type="Node3D" parent="." unique_id=253563572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, -0.91324615, 12)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel" unique_id=44194957]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel" unique_id=1458599532]
 mesh = SubResource("ArrayMesh_obtrf")
 
-[node name="Node3D" type="Node3D" parent="Cartel" unique_id=2034606215]
+[node name="Node3D" type="Node3D" parent="Cartel" unique_id=1821713156]
 transform = Transform3D(-0.02545462, 0, -0.999676, 0, 1, 0, 0.999676, 0, -0.02545462, 0, 2.15, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D" unique_id=1169865272]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D" unique_id=704898212]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
 mesh = SubResource("ArrayMesh_1ochc")
 
-[node name="Label3D" type="Label3D" parent="Cartel/Node3D" unique_id=356836022]
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D" unique_id=641225712]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -168,7 +168,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Las Agujas ↑"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel/Node3D" unique_id=596384108]
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D" unique_id=381911705]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -176,14 +176,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Las Agujas ↑"
 font_size = 44
 
-[node name="Node3D2" type="Node3D" parent="Cartel" unique_id=1195904069]
+[node name="Node3D2" type="Node3D" parent="Cartel" unique_id=552230188]
 transform = Transform3D(-0.12403474, 0, 0.99227786, 0, 1, 0, -0.99227786, 0, -0.12403474, 0, 1.79, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D2" unique_id=1276729226]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D2" unique_id=1341636483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
 mesh = SubResource("ArrayMesh_1ochc")
 
-[node name="Label3D" type="Label3D" parent="Cartel/Node3D2" unique_id=1895357766]
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D2" unique_id=863889524]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -191,7 +191,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Valle de Ceniza"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel/Node3D2" unique_id=1752904268]
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D2" unique_id=905827346]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004

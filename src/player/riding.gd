@@ -110,6 +110,16 @@ func whistle(which: StringName = &"") -> void:
 		actor.leave()
 	actor = MountActor.call_from_afar(which, player)
 
+## Un animal que se acaba de ganar: queda ahí parado, listo para subir.
+func adopt(which: StringName, with: MountLook, at: Vector3, yaw: float) -> void:
+	if is_instance_valid(actor):
+		actor.leave()
+	GameSession.set_flag(Mounts.flag(which), true)
+	GameSession.character.mount = which
+	actor = MountActor.stand(which, with, at, yaw)
+	AudioService.play(StringName("montura_%s" % which), at)
+	EventBus.toast.emit("%s es tu montura. %s lo llama; mantenida, elegís otra." % [Mounts.DEFS[which].name, UiKit.key_label(&"montura")], &"botin")
+
 # ---------------- Subir y bajar ----------------
 
 func mount(which: StringName) -> void:

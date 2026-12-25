@@ -39,28 +39,28 @@ _surfaces = [{
 "vertex_data": PackedByteArray("ZmYmv5qZmT4pXA+9ZmYmP5qZmT4pXA+9ZmYmPwAAAAApXA+9ZmYmv5qZmT4pXA+9ZmYmPwAAAAApXA+9ZmYmvwAAAAApXA+9ZmYmP5qZmT4pXA89ZmYmv5qZmT4pXA89ZmYmvwAAAAApXA89ZmYmP5qZmT4pXA89ZmYmvwAAAAApXA89ZmYmPwAAAAApXA89ZmYmv5qZmT4pXA89ZmYmv5qZmT4pXA+9ZmYmvwAAAAApXA+9ZmYmv5qZmT4pXA89ZmYmvwAAAAApXA+9ZmYmvwAAAAApXA89ZmYmP5qZmT4pXA+9ZmYmP5qZmT4pXA89ZmYmPwAAAAApXA89ZmYmP5qZmT4pXA+9ZmYmPwAAAAApXA89ZmYmPwAAAAApXA+9ZmYmv5qZmT4pXA89ZmYmP5qZmT4pXA89ZmYmP5qZmT4pXA+9ZmYmv5qZmT4pXA89ZmYmP5qZmT4pXA+9ZmYmv5qZmT4pXA+9ZmYmvwAAAAApXA+9ZmYmPwAAAAApXA+9ZmYmPwAAAAApXA89ZmYmvwAAAAApXA+9ZmYmPwAAAAApXA89ZmYmvwAAAAApXA89/3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
 }]
 
-[node name="Cruce" type="Node3D" unique_id=1526763592]
+[node name="Cruce" type="Node3D" unique_id=1356942019]
 
-[node name="santuario_cruce" type="Area3D" parent="." unique_id=1850259010]
+[node name="santuario_cruce" type="Area3D" parent="." unique_id=1397959998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.35246658, 5)
 script = ExtResource("1_lswaf")
 shrine_name = "Santuario del Cruce"
 uid = &"valle/santuario_cruce"
 
-[node name="Cartel" type="Node3D" parent="." unique_id=256148079]
+[node name="Cartel" type="Node3D" parent="." unique_id=57735863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.22155094, -4.5)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel" unique_id=854337039]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel" unique_id=1615835750]
 mesh = SubResource("ArrayMesh_3pc88")
 
-[node name="Node3D" type="Node3D" parent="Cartel" unique_id=851654601]
+[node name="Node3D" type="Node3D" parent="Cartel" unique_id=176077067]
 transform = Transform3D(-0.067133605, 0, 0.997744, 0, 1, 0, -0.997744, 0, -0.067133605, 0, 2.15, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D" unique_id=1679774151]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D" unique_id=210365693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
 mesh = SubResource("ArrayMesh_7x5w4")
 
-[node name="Label3D" type="Label3D" parent="Cartel/Node3D" unique_id=1194410350]
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D" unique_id=1320908103]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -68,7 +68,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Cripta ↑"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel/Node3D" unique_id=441335474]
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D" unique_id=289395099]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -76,14 +76,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Cripta ↑"
 font_size = 44
 
-[node name="Node3D2" type="Node3D" parent="Cartel" unique_id=1293603506]
+[node name="Node3D2" type="Node3D" parent="Cartel" unique_id=1968049239]
 transform = Transform3D(0.9389221, 0, 0.3441298, 0, 1, 0, -0.3441298, 0, 0.9389221, 0, 1.79, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D2" unique_id=76847795]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D2" unique_id=738489383]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
 mesh = SubResource("ArrayMesh_7x5w4")
 
-[node name="Label3D" type="Label3D" parent="Cartel/Node3D2" unique_id=1121136356]
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D2" unique_id=249845256]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -91,7 +91,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Atalaya"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel/Node3D2" unique_id=843659220]
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D2" unique_id=753693833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -99,14 +99,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Atalaya"
 font_size = 44
 
-[node name="Node3D3" type="Node3D" parent="Cartel" unique_id=1164753430]
+[node name="Node3D3" type="Node3D" parent="Cartel" unique_id=1614526680]
 transform = Transform3D(-0.9211267, 0, 0.38926286, 0, 1, 0, -0.38926286, 0, -0.9211267, 0, 1.43, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D3" unique_id=116715875]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D3" unique_id=1483312587]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
 mesh = SubResource("ArrayMesh_7x5w4")
 
-[node name="Label3D" type="Label3D" parent="Cartel/Node3D3" unique_id=1686367630]
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D3" unique_id=1634711813]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -114,7 +114,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Fractura"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel/Node3D3" unique_id=1141065473]
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D3" unique_id=304312926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -122,14 +122,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Fractura"
 font_size = 44
 
-[node name="Node3D4" type="Node3D" parent="Cartel" unique_id=770139451]
+[node name="Node3D4" type="Node3D" parent="Cartel" unique_id=469670545]
 transform = Transform3D(-0.31410953, 0, -0.9493868, 0, 1, 0, 0.9493868, 0, -0.31410953, 0, 1.07, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D4" unique_id=1812517931]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D4" unique_id=407506217]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
 mesh = SubResource("ArrayMesh_7x5w4")
 
-[node name="Label3D" type="Label3D" parent="Cartel/Node3D4" unique_id=19913711]
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D4" unique_id=760452076]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -137,7 +137,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Rescoldo"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel/Node3D4" unique_id=1897737265]
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D4" unique_id=1144852275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -145,14 +145,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Rescoldo"
 font_size = 44
 
-[node name="Node3D5" type="Node3D" parent="Cartel" unique_id=322818639]
+[node name="Node3D5" type="Node3D" parent="Cartel" unique_id=569261121]
 transform = Transform3D(0.71213937, 0, -0.7020381, 0, 1, 0, 0.7020381, 0, 0.71213937, 0, 0.71, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D5" unique_id=1345488966]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D5" unique_id=556852973]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
 mesh = SubResource("ArrayMesh_7x5w4")
 
-[node name="Label3D" type="Label3D" parent="Cartel/Node3D5" unique_id=2059440280]
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D5" unique_id=1827273449]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -160,7 +160,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Mina"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel/Node3D5" unique_id=1183494718]
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D5" unique_id=1438785250]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -168,11 +168,11 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Mina"
 font_size = 44
 
-[node name="Farol" type="Node3D" parent="." unique_id=371367029]
+[node name="Farol" type="Node3D" parent="." unique_id=1157021457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.18615627, 6)
 script = ExtResource("2_bqyrw")
 
-[node name="Farol2" type="Node3D" parent="." unique_id=1710739295]
+[node name="Farol2" type="Node3D" parent="." unique_id=484657787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.45280075, -10)
 script = ExtResource("2_bqyrw")
 
@@ -185,13 +185,13 @@ transform = Transform3D(0.16023332, 0, 0.98707914, 0, 1, 0, -0.98707914, 0, 0.16
 [node name="menhir" parent="." unique_id=1262136054 instance=ExtResource("5_s65q1")]
 transform = Transform3D(0.728416, 0, -0.6851351, 0, 1, 0, 0.6851351, 0, 0.728416, -8, 0.5569849, -6)
 
-[node name="menhir2" parent="." unique_id=1840718851 instance=ExtResource("5_s65q1")]
+[node name="menhir2" parent="." unique_id=2087132362 instance=ExtResource("5_s65q1")]
 transform = Transform3D(-0.94084233, 0, -0.3388447, 0, 1, 0, 0.3388447, 0, -0.94084233, -9.4, 0.4927044, -4)
 
-[node name="menhir3" parent="." unique_id=1482793335 instance=ExtResource("5_s65q1")]
+[node name="menhir3" parent="." unique_id=1542428587 instance=ExtResource("5_s65q1")]
 transform = Transform3D(0.49192002, 0, -0.8706404, 0, 1, 0, 0.8706404, 0, 0.49192002, -10.8, 0.50733376, -2)
 
-[node name="Zona_cruce" type="Area3D" parent="." unique_id=897384883]
+[node name="Zona_cruce" type="Area3D" parent="." unique_id=1941141685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("6_0mfqj")
 reach_id = &"cruce"

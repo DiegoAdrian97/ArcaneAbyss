@@ -19,7 +19,7 @@ func build() -> void:
 	places.roads = roads
 	var pois: Array[Node3D] = [village.rescoldo(), village.casa_jugador(), places.puente(), places.cruce(),
 		places.fractura(), places.atalaya(), places.cripta(), places.campamento(), places.mina(),
-		places.santuario_mudo(), places.cueva(), places.ermita(), places.salida_sur(), places.caminos(),
+		places.santuario_mudo(), places.cueva(), places.ermita(), places.salida_sur(), places.caminos(), places.animales(),
 		places.secretos(), places.encuentros(), places.guarida(), places.claro_rayo(), places.camposanto(),
 		places.caravana(), places.rastros()]
 

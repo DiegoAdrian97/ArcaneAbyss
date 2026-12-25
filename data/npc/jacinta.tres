@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"valle"
+dialogue = &"dlg_jacinta"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 6,
+"point": "establo_jacinta"
+}, {
+"anim": "idle",
+"hour": 21,
+"point": "taberna_mesa"
+}])
+greetings = {
+1: ["Si venís por el olor, es el buey. Si venís por el buey, también."],
+10: ["El Zaino te mira raro. Es un halago."],
+25: ["Vos caminás como quien ya no camina."],
+50: ["Los animales se callan cuando pasás. No es miedo. Bueno, el burro sí."]
+}
+id = &"jacinta"
+display_name = "Jacinta, del establo"

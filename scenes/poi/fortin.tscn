@@ -151,176 +151,176 @@ _surfaces = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_62ve0"]
 size = Vector3(1.9200001, 1.4399999, 1.7600001)
 
-[node name="Fortin" type="Node3D" unique_id=1623797618]
+[node name="Fortin" type="Node3D" unique_id=1890845156]
 
 [node name="muralla" parent="." unique_id=826479946 instance=ExtResource("1_ttjga")]
 transform = Transform3D(-3.278354e-08, 0, 0.75, 0, 0.75, 0, -0.75, 0, -3.278354e-08, -18.5, -0.2572651, -13.5)
 
-[node name="muralla2" parent="." unique_id=2074329897 instance=ExtResource("1_ttjga")]
+[node name="muralla2" parent="." unique_id=519914595 instance=ExtResource("1_ttjga")]
 transform = Transform3D(-3.278354e-08, 0, 0.75, 0, 0.75, 0, -0.75, 0, -3.278354e-08, -18.5, -0.34327698, 13.5)
 
 [node name="muralla_torre" parent="." unique_id=740927474 instance=ExtResource("2_6n1gj")]
 transform = Transform3D(-2.4041263e-08, 0, 0.55, 0, 0.55, 0, -0.55, 0, -2.4041263e-08, -18.5, -1.1152172, 18.5)
 
-[node name="muralla3" parent="." unique_id=1014662398 instance=ExtResource("1_ttjga")]
+[node name="muralla3" parent="." unique_id=540317886 instance=ExtResource("1_ttjga")]
 transform = Transform3D(-0.75, 0, -6.556708e-08, 0, 0.75, 0, 6.556708e-08, 0, -0.75, -13.5, -0.5710392, 18.5)
 
-[node name="muralla4" parent="." unique_id=1751060962 instance=ExtResource("1_ttjga")]
+[node name="muralla4" parent="." unique_id=1344253711 instance=ExtResource("1_ttjga")]
 transform = Transform3D(-0.75, 0, -6.556708e-08, 0, 0.75, 0, 6.556708e-08, 0, -0.75, -4.5, -0.18672752, 18.5)
 
-[node name="muralla5" parent="." unique_id=2109128561 instance=ExtResource("1_ttjga")]
+[node name="muralla5" parent="." unique_id=194216974 instance=ExtResource("1_ttjga")]
 transform = Transform3D(-0.75, 0, -6.556708e-08, 0, 0.75, 0, 6.556708e-08, 0, -0.75, 4.5, -0.1613388, 18.5)
 
-[node name="muralla6" parent="." unique_id=2121345511 instance=ExtResource("1_ttjga")]
+[node name="muralla6" parent="." unique_id=2218395 instance=ExtResource("1_ttjga")]
 transform = Transform3D(-0.75, 0, -6.556708e-08, 0, 0.75, 0, 6.556708e-08, 0, -0.75, 13.5, -0.07361221, 18.5)
 
-[node name="muralla_torre2" parent="." unique_id=124807207 instance=ExtResource("2_6n1gj")]
+[node name="muralla_torre2" parent="." unique_id=2135024895 instance=ExtResource("2_6n1gj")]
 transform = Transform3D(-0.55, 0, -4.8082526e-08, 0, 0.55, 0, 4.8082526e-08, 0, -0.55, 18.5, -0.1367836, 18.5)
 
-[node name="muralla7" parent="." unique_id=1957689815 instance=ExtResource("1_ttjga")]
+[node name="muralla7" parent="." unique_id=763669701 instance=ExtResource("1_ttjga")]
 transform = Transform3D(-3.278354e-08, 0, -0.75, 0, 0.75, 0, 0.75, 0, -3.278354e-08, 18.5, -0.1754837, 13.5)
 
-[node name="Roca" type="Node3D" parent="." unique_id=977578464]
+[node name="Roca" type="Node3D" parent="." unique_id=350844927]
 transform = Transform3D(0.43877977, 0, 0.8985946, 0, 1, 0, -0.8985946, 0, 0.43877977, 18.5, 0.46967697, 7.5)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca" unique_id=1550903289]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca" unique_id=381773955]
 mesh = SubResource("ArrayMesh_nlpxd")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca" unique_id=1471906672]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca" unique_id=282499666]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.71999997, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca/StaticBody3D" unique_id=725028109]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca/StaticBody3D" unique_id=1802269463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71999997, 0)
 shape = SubResource("BoxShape3D_do885")
 
-[node name="Roca2" type="Node3D" parent="." unique_id=457769673]
+[node name="Roca2" type="Node3D" parent="." unique_id=380225302]
 transform = Transform3D(-0.18578972, 0, 0.98258954, 0, 1, 0, -0.98258954, 0, -0.18578972, 19.5, 0.4792843, 5.5)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca2" unique_id=202765681]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca2" unique_id=775810444]
 mesh = SubResource("ArrayMesh_g387i")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca2" unique_id=762111227]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca2" unique_id=948889711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.71999997, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca2/StaticBody3D" unique_id=1395944408]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca2/StaticBody3D" unique_id=1291099753]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71999997, 0)
 shape = SubResource("BoxShape3D_fcl8r")
 
-[node name="Roca3" type="Node3D" parent="." unique_id=1536746374]
+[node name="Roca3" type="Node3D" parent="." unique_id=1419634105]
 transform = Transform3D(-0.8069381, 0, 0.590636, 0, 1, 0, -0.590636, 0, -0.8069381, 18.5, 0.50520706, 3.5)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca3" unique_id=839192015]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca3" unique_id=635128940]
 mesh = SubResource("ArrayMesh_bry58")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca3" unique_id=605947328]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca3" unique_id=1673857474]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.71999997, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca3/StaticBody3D" unique_id=1069330551]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca3/StaticBody3D" unique_id=1986647554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71999997, 0)
 shape = SubResource("BoxShape3D_yurhh")
 
-[node name="Roca4" type="Node3D" parent="." unique_id=1373697484]
+[node name="Roca4" type="Node3D" parent="." unique_id=733522618]
 transform = Transform3D(0.20114492, 0, -0.9795615, 0, 1, 0, 0.9795615, 0, 0.20114492, 19.5, 0.5002804, 1.5)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca4" unique_id=2028772795]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca4" unique_id=696489483]
 mesh = SubResource("ArrayMesh_hfoxn")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca4" unique_id=633569460]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca4" unique_id=1253334549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.71999997, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca4/StaticBody3D" unique_id=139038027]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca4/StaticBody3D" unique_id=1055442696]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71999997, 0)
 shape = SubResource("BoxShape3D_t00j4")
 
-[node name="muralla8" parent="." unique_id=1570223009 instance=ExtResource("1_ttjga")]
+[node name="muralla8" parent="." unique_id=1599958204 instance=ExtResource("1_ttjga")]
 transform = Transform3D(-3.278354e-08, 0, -0.75, 0, 0.75, 0, 0.75, 0, -3.278354e-08, 18.5, -0.07857132, -4.5)
 
-[node name="muralla9" parent="." unique_id=987186512 instance=ExtResource("1_ttjga")]
+[node name="muralla9" parent="." unique_id=1817543777 instance=ExtResource("1_ttjga")]
 transform = Transform3D(-3.278354e-08, 0, -0.75, 0, 0.75, 0, 0.75, 0, -3.278354e-08, 18.5, -0.057849884, -13.5)
 
-[node name="muralla_torre3" parent="." unique_id=1700377350 instance=ExtResource("2_6n1gj")]
+[node name="muralla_torre3" parent="." unique_id=1269636036 instance=ExtResource("2_6n1gj")]
 transform = Transform3D(-2.4041263e-08, 0, -0.55, 0, 0.55, 0, 0.55, 0, -2.4041263e-08, 18.5, -0.060728073, -18.5)
 
-[node name="muralla10" parent="." unique_id=1710666159 instance=ExtResource("1_ttjga")]
+[node name="muralla10" parent="." unique_id=281860040 instance=ExtResource("1_ttjga")]
 transform = Transform3D(0.75, 0, -1.3777277e-16, 0, 0.75, 0, 1.3777277e-16, 0, 0.75, 13.5, -0.041326523, -18.5)
 
-[node name="muralla11" parent="." unique_id=1379418936 instance=ExtResource("1_ttjga")]
+[node name="muralla11" parent="." unique_id=1529710480 instance=ExtResource("1_ttjga")]
 transform = Transform3D(0.75, 0, -1.3777277e-16, 0, 0.75, 0, 1.3777277e-16, 0, 0.75, 4.5, -0.09632683, -18.5)
 
-[node name="muralla12" parent="." unique_id=1083569542 instance=ExtResource("1_ttjga")]
+[node name="muralla12" parent="." unique_id=468820301 instance=ExtResource("1_ttjga")]
 transform = Transform3D(0.75, 0, -1.3777277e-16, 0, 0.75, 0, 1.3777277e-16, 0, 0.75, -4.5, -0.076818466, -18.5)
 
-[node name="Roca5" type="Node3D" parent="." unique_id=1537055424]
+[node name="Roca5" type="Node3D" parent="." unique_id=184941424]
 transform = Transform3D(0.9384472, 0, 0.34542271, 0, 1, 0, -0.34542271, 0, 0.9384472, -10.5, 0.49809647, -18.5)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca5" unique_id=447618948]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca5" unique_id=1401004228]
 mesh = SubResource("ArrayMesh_ba5hp")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca5" unique_id=1291914754]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca5" unique_id=479659211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.71999997, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca5/StaticBody3D" unique_id=1275264365]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca5/StaticBody3D" unique_id=1392330100]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71999997, 0)
 shape = SubResource("BoxShape3D_r8onw")
 
-[node name="Roca6" type="Node3D" parent="." unique_id=328561245]
+[node name="Roca6" type="Node3D" parent="." unique_id=38007112]
 transform = Transform3D(0.46820754, 0, 0.88361853, 0, 1, 0, -0.88361853, 0, 0.46820754, -12.5, 0.3346367, -19.5)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca6" unique_id=1170037240]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca6" unique_id=942691320]
 mesh = SubResource("ArrayMesh_m14ky")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca6" unique_id=969894275]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca6" unique_id=780158050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.71999997, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca6/StaticBody3D" unique_id=240884807]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca6/StaticBody3D" unique_id=1594631218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71999997, 0)
 shape = SubResource("BoxShape3D_1vpn2")
 
-[node name="Roca7" type="Node3D" parent="." unique_id=603435165]
+[node name="Roca7" type="Node3D" parent="." unique_id=617964631]
 transform = Transform3D(-0.9275598, 0, 0.37367475, 0, 1, 0, -0.37367475, 0, -0.9275598, -14.5, 0.18886757, -18.5)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca7" unique_id=1281448125]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca7" unique_id=1105406149]
 mesh = SubResource("ArrayMesh_exc56")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca7" unique_id=907632628]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca7" unique_id=1939077797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.71999997, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca7/StaticBody3D" unique_id=978472698]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca7/StaticBody3D" unique_id=2103222958]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71999997, 0)
 shape = SubResource("BoxShape3D_ar7fc")
 
-[node name="Roca8" type="Node3D" parent="." unique_id=1076086109]
+[node name="Roca8" type="Node3D" parent="." unique_id=1266925540]
 transform = Transform3D(-0.67933387, 0, 0.7338294, 0, 1, 0, -0.7338294, 0, -0.67933387, -16.5, -0.08145714, -19.5)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca8" unique_id=1770206079]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca8" unique_id=468100630]
 mesh = SubResource("ArrayMesh_26rw5")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca8" unique_id=1119049917]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca8" unique_id=1301132795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.71999997, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca8/StaticBody3D" unique_id=812953502]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca8/StaticBody3D" unique_id=491151500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71999997, 0)
 shape = SubResource("BoxShape3D_62ve0")
 
-[node name="muralla_torre4" parent="." unique_id=669059223 instance=ExtResource("2_6n1gj")]
+[node name="muralla_torre4" parent="." unique_id=1173015995 instance=ExtResource("2_6n1gj")]
 transform = Transform3D(0.55, 0, -1.0103336e-16, 0, 0.55, 0, 1.0103336e-16, 0, 0.55, -18.5, -0.50595474, -18.5)
 
 [node name="brasero" parent="." unique_id=743859023 instance=ExtResource("3_lyqvo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0.15681458, -8)
 
-[node name="Llama" type="Node3D" parent="." unique_id=96945116]
+[node name="Llama" type="Node3D" parent="." unique_id=793210478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 1.4568138, -8)
 script = ExtResource("4_pqopd")
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1567103255]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1538523161]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 2.0568142, -8)
 light_color = Color(1, 0.35, 0.2, 1)
 light_energy = 3.0
@@ -329,14 +329,14 @@ script = ExtResource("5_dt6lw")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="brasero2" parent="." unique_id=1040508751 instance=ExtResource("3_lyqvo")]
+[node name="brasero2" parent="." unique_id=1775986375 instance=ExtResource("3_lyqvo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.22122192, -11)
 
-[node name="Llama2" type="Node3D" parent="." unique_id=1641443455]
+[node name="Llama2" type="Node3D" parent="." unique_id=195667593]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.5212212, -11)
 script = ExtResource("4_pqopd")
 
-[node name="Luz2" type="OmniLight3D" parent="." unique_id=360439129]
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=1657605554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.1212215, -11)
 light_color = Color(1, 0.35, 0.2, 1)
 light_energy = 3.0
@@ -348,14 +348,14 @@ puede_sombra = false
 [node name="tienda" parent="." unique_id=1766240990 instance=ExtResource("6_lavc7")]
 transform = Transform3D(0.87758255, 0, 0.47942555, 0, 1, 0, -0.47942555, 0, 0.87758255, 11, 0.20188713, -6)
 
-[node name="brasero3" parent="." unique_id=1663451002 instance=ExtResource("3_lyqvo")]
+[node name="brasero3" parent="." unique_id=1150362053 instance=ExtResource("3_lyqvo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0.17576408, 8)
 
-[node name="Llama3" type="Node3D" parent="." unique_id=2077515214]
+[node name="Llama3" type="Node3D" parent="." unique_id=981610743]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 1.4757633, 8)
 script = ExtResource("4_pqopd")
 
-[node name="Luz3" type="OmniLight3D" parent="." unique_id=1308999857]
+[node name="Luz3" type="OmniLight3D" parent="." unique_id=1846577068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 2.0757637, 8)
 light_color = Color(1, 0.35, 0.2, 1)
 light_energy = 3.0
@@ -364,14 +364,14 @@ script = ExtResource("5_dt6lw")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="brasero4" parent="." unique_id=2024364000 instance=ExtResource("3_lyqvo")]
+[node name="brasero4" parent="." unique_id=698371837 instance=ExtResource("3_lyqvo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.22795296, 11)
 
-[node name="Llama4" type="Node3D" parent="." unique_id=1888575704]
+[node name="Llama4" type="Node3D" parent="." unique_id=548855020]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.5279522, 11)
 script = ExtResource("4_pqopd")
 
-[node name="Luz4" type="OmniLight3D" parent="." unique_id=262022305]
+[node name="Luz4" type="OmniLight3D" parent="." unique_id=248420747]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.1279526, 11)
 light_color = Color(1, 0.35, 0.2, 1)
 light_energy = 3.0
@@ -380,21 +380,21 @@ script = ExtResource("5_dt6lw")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="tienda2" parent="." unique_id=439101153 instance=ExtResource("6_lavc7")]
+[node name="tienda2" parent="." unique_id=1914329544 instance=ExtResource("6_lavc7")]
 transform = Transform3D(0.87758255, 0, -0.47942555, 0, 1, 0, 0.47942555, 0, 0.87758255, 11, 0.20265388, 6)
 
-[node name="Banderas" type="Node3D" parent="." unique_id=708089325]
+[node name="Banderas" type="Node3D" parent="." unique_id=1082270507]
 
 [node name="estandarte" parent="Banderas" unique_id=1613586213 instance=ExtResource("7_avbws")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 167, 21.97343, -83.5)
 
-[node name="estandarte2" parent="Banderas" unique_id=1550489284 instance=ExtResource("7_avbws")]
+[node name="estandarte2" parent="Banderas" unique_id=260658764 instance=ExtResource("7_avbws")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 167, 21.88063, -68.5)
 
-[node name="estandarte3" parent="Banderas" unique_id=314280131 instance=ExtResource("7_avbws")]
+[node name="estandarte3" parent="Banderas" unique_id=1991613984 instance=ExtResource("7_avbws")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 199, 22.0784, -76)
 
-[node name="Switch_fortin_libre" type="Node" parent="." unique_id=704082391]
+[node name="Switch_fortin_libre" type="Node" parent="." unique_id=926709548]
 script = ExtResource("8_lu6eq")
 flag = &"fortin_libre"
 hidden_when_true = Array[NodePath]([NodePath("../Banderas")])
@@ -402,7 +402,7 @@ hidden_when_true = Array[NodePath]([NodePath("../Banderas")])
 [node name="caja" parent="." unique_id=1810059075 instance=ExtResource("9_b60cx")]
 transform = Transform3D(-0.9452144, 0, 0.3264503, 0, 1, 0, -0.3264503, 0, -0.9452144, 13, 0.22698784, 2)
 
-[node name="caja2" parent="." unique_id=682922445 instance=ExtResource("9_b60cx")]
+[node name="caja2" parent="." unique_id=1192175420 instance=ExtResource("9_b60cx")]
 transform = Transform3D(0.36371145, 0, -0.93151164, 0, 1, 0, 0.93151164, 0, 0.36371145, 13.399994, 0.21860313, 3.199997)
 
 [node name="barril" parent="." unique_id=330768781 instance=ExtResource("10_qbcfi")]
@@ -420,41 +420,41 @@ transform = Transform3D(-0.9697494, 0, 0.24410275, 0, 1, 0, -0.24410275, 0, -0.9
 [node name="costal" parent="." unique_id=1766109991 instance=ExtResource("14_lkd0b")]
 transform = Transform3D(0.590156, 0, 0.8072892, 0, 1, 0, -0.8072892, 0, 0.590156, -12, 0.15703583, -14)
 
-[node name="lista_desertores" type="Area3D" parent="." unique_id=689463954]
+[node name="lista_desertores" type="Area3D" parent="." unique_id=1028341075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.21388435, -5)
 script = ExtResource("15_dkn0j")
 look = "lista"
 uid = &"ciudad/lista_desertores"
 quest_id = &"lista_desertores"
 
-[node name="estandarte_ferro" type="Area3D" parent="." unique_id=1306085763]
+[node name="estandarte_ferro" type="Area3D" parent="." unique_id=1795574097]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0.23573494, 1)
 script = ExtResource("15_dkn0j")
 look = "estandarte"
 uid = &"ciudad/estandarte_ferro"
 quest_id = &"estandarte_ferro"
 
-[node name="fortin_cofre" type="Area3D" parent="." unique_id=803809173]
+[node name="fortin_cofre" type="Area3D" parent="." unique_id=1944942280]
 transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 14.5, 0.1941948, 9.5)
 script = ExtResource("16_2qbm6")
 tier = "raro"
 level = 28
 uid = &"ciudad/fortin_cofre"
 
-[node name="santuario_fortin" type="Area3D" parent="." unique_id=1819559233]
+[node name="santuario_fortin" type="Area3D" parent="." unique_id=1851054239]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, -1.3737221, 24)
 script = ExtResource("17_k2rt8")
 shrine_name = "Santuario de la Muralla Rota"
 uid = &"ciudad/santuario_fortin"
 
-[node name="Zona_fortin_desertores" type="Area3D" parent="." unique_id=43650530]
+[node name="Zona_fortin_desertores" type="Area3D" parent="." unique_id=937696829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("18_e2le2")
 reach_id = &"fortin_desertores"
 size = Vector3(46, 14, 42)
 title = "Fortín de los Desertores"
 
-[node name="Spawner_fortin_puerta" type="Node3D" parent="." unique_id=909826472]
+[node name="Spawner_fortin_puerta" type="Node3D" parent="." unique_id=180178312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.0995903, 0)
 script = ExtResource("19_ve8ke")
 spawner_id = &"ciudad/fortin_puerta"
@@ -464,7 +464,7 @@ level_min = 26
 level_max = 28
 until_flag = &"fortin_libre"
 
-[node name="Spawner_fortin_patio" type="Node3D" parent="." unique_id=2094596270]
+[node name="Spawner_fortin_patio" type="Node3D" parent="." unique_id=688066074]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23890305, -8)
 script = ExtResource("19_ve8ke")
 spawner_id = &"ciudad/fortin_patio"
@@ -474,7 +474,7 @@ level_min = 26
 level_max = 28
 until_flag = &"fortin_libre"
 
-[node name="Spawner_fortin_tiendas" type="Node3D" parent="." unique_id=479454268]
+[node name="Spawner_fortin_tiendas" type="Node3D" parent="." unique_id=1440645771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.20087814, 8)
 script = ExtResource("19_ve8ke")
 spawner_id = &"ciudad/fortin_tiendas"
@@ -484,7 +484,7 @@ level_min = 26
 level_max = 28
 until_flag = &"fortin_libre"
 
-[node name="Spawner_ferro" type="Node3D" parent="." unique_id=1485348944]
+[node name="Spawner_ferro" type="Node3D" parent="." unique_id=240851469]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.14008904, 0)
 script = ExtResource("19_ve8ke")
 spawner_id = &"ciudad/ferro"

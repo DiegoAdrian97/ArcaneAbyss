@@ -4,7 +4,7 @@ extends Interactable
 
 @export_enum("fractura", "runa", "herramientas", "luz", "altar", "espada", "fisura", "mastil", "tumba", "lapida", "carga",
 	"inscripcion", "faro", "alarma", "badajo", "guarida", "corazon", "torno", "barril", "vela", "polvora", "detonador", "lente", "lista",
-	"frascos", "engranaje", "muestra", "estandarte", "papeles", "telescopio") var look: String = "runa"
+	"frascos", "engranaje", "muestra", "estandarte", "papeles", "telescopio", "huella", "pluma", "corral", "nido", "jaula", "caballo", "grifo") var look: String = "runa"
 @export var tutorial: StringName ## notifies this tutorial_action too
 
 const PROMPTS := {"fractura": "Tocar la fractura", "runa": "Tomar la runa", "herramientas": "Recoger las herramientas",
@@ -14,15 +14,21 @@ const PROMPTS := {"fractura": "Tocar la fractura", "runa": "Tomar la runa", "her
 	"guarida": "Revisar la guarida", "corazon": "Apagar el corazón", "torno": "Montar el engranaje",
 	"barril": "Recuperar el barril", "vela": "Encender la vela", "polvora": "Colocar la pólvora", "detonador": "Volar el derrumbe",
 	"lente": "Girar la lente", "lista": "Tomar la lista", "frascos": "Decomisar los frascos", "engranaje": "Tomar el engranaje",
-	"muestra": "Juntar una muestra", "estandarte": "Bajar el estandarte", "papeles": "Recoger los papeles", "telescopio": "Mirar por el telescopio"}
+	"muestra": "Juntar una muestra", "estandarte": "Bajar el estandarte", "papeles": "Recoger los papeles", "telescopio": "Mirar por el telescopio",
+	"huella": "Mirar la huella", "pluma": "Levantar la pluma", "corral": "Arreglar el corral", "nido": "Cuidar el nido",
+	"jaula": "Abrir la jaula", "caballo": "Acercar la mano", "grifo": "Ofrecer la mano"}
 ## Lo que se lleva puesto: suena a bolsillo.
-const PICKED := ["herramientas", "espada", "carga", "badajo", "barril", "lista", "frascos", "engranaje", "papeles", "muestra"]
+const PICKED := ["pluma", "herramientas", "espada", "carga", "badajo", "barril", "lista", "frascos", "engranaje", "papeles", "muestra"]
 ## Lo que desaparece al usarlo; el resto queda en el lugar.
-const GONE := ["espada", "herramientas", "luz", "runa", "fisura", "carga", "badajo", "corazon", "barril", "lista", "frascos", "engranaje", "papeles", "muestra", "estandarte"]
+const GONE := ["huella", "pluma", "caballo", "grifo", "espada", "herramientas", "luz", "runa", "fisura", "carga", "badajo", "corazon", "barril", "lista", "frascos", "engranaje", "papeles", "muestra", "estandarte"]
 ## Lo que recién aparece encendido o puesto al usarlo.
-const LIGHTS_UP := ["faro", "mastil", "vela", "polvora", "lente", "torno"]
+const LIGHTS_UP := ["corral", "faro", "mastil", "vela", "polvora", "lente", "torno"]
+
+## El animal que espera ahí: al usarlo queda suelto y ya es tuyo.
+const ANIMALS := {"caballo": &"caballo", "jaula": &"pantera", "grifo": &"grifo"}
 
 var _visual: Node3D
+var _animal: MountLook
 var _lit: Node3D ## Lo que se enciende (faro, mástil) o se apaga (tumba) al usarlo.
 
 
@@ -153,6 +159,48 @@ func _setup() -> void:
 			Props.part(_visual, Props.drum(0.3, 0.18, 2.6), "bronce", Vector3(0, 2.0, -0.3), Vector3(-0.95, 0, 0))
 			_visual.add_child(Props.solid(Vector3(1.0, 2.0, 1.0)))
 			_glow(Color(0.75, 0.5, 1.0), 2.6)
+		"huella":
+			for i in 4:
+				var mark := Props.drum(0.09, 0.11, 0.02)
+				Props.part(_visual, mark, "corteza_muerta", Vector3(-0.16 + (i % 2) * 0.32, 0.03, -0.5 + i * 0.34))
+			_visual.add_child(Props.light(Color(0.75, 0.85, 1.0), 0.9, 4.0, Vector3(0, 0.7, 0)))
+		"pluma":
+			for i in 3: # el cañón y las dos barbas
+				var vane := Props.drum(0.0, [0.012, 0.075, 0.075][i], 0.85)
+				Props.part(_visual, vane, "bronce" if i == 0 else "paja", Vector3([0.0, 0.035, -0.035][i], 0.55, 0), Vector3(0.25, 0, 0.35))
+			_visual.add_child(Props.light(Color(1.0, 0.8, 0.4), 1.4, 6.0, Vector3(0, 0.9, 0)))
+		"corral":
+			for i in 2:
+				_visual.add_child(_plank(Vector3(-0.9 + i * 1.8, 0.55, 0), Vector3(0.12, 1.1, 0.12), 0.0))
+			_visual.add_child(_plank(Vector3(-0.4, 0.2, 0.25), Vector3(1.7, 0.12, 0.05), 0.22))
+			_lit = Node3D.new()
+			for y: float in [0.45, 0.85]:
+				_lit.add_child(_plank(Vector3(0, y, 0), Vector3(2.0, 0.13, 0.05), 0.0))
+			_visual.add_child(_lit)
+			_visual.add_child(Props.solid(Vector3(1.9, 1.1, 0.2)))
+		"nido":
+			for i in 26:
+				var a := i * 2.4
+				var twig := _plank(Vector3(cos(a) * 1.7, 0.18 + (i % 4) * 0.14, sin(a) * 1.7), Vector3(1.5, 0.08, 0.08), sin(a * 3.0) * 0.3)
+				twig.rotation.y = -a + PI / 2.0 + 0.3 * ((i % 3) - 1)
+				_visual.add_child(twig)
+			for i in 2:
+				Props.part(_visual, Props.ball(0.24), "marmol", Vector3(-0.3 + i * 0.6, 0.28, 0.1))
+			_glow(Color(1.0, 0.8, 0.45), 1.0)
+		"jaula":
+			for i in 14:
+				var a := TAU * i / 14.0
+				Props.part(_visual, Props.drum(0.03, 0.03, 2.1), "hierro", Vector3(cos(a) * 1.9, 1.05, sin(a) * 1.9))
+			for y: float in [0.08, 2.1]:
+				var hoop := TorusMesh.new()
+				hoop.inner_radius = 1.84
+				hoop.outer_radius = 1.96
+				Props.part(_visual, hoop, "hierro", Vector3(0, y, 0))
+			_visual.add_child(Props.light(Color(0.6, 0.9, 0.5), 1.2, 6.0, Vector3(0, 1.4, 0)))
+			use_size = Vector3(4.2, 2.2, 4.2)
+		"caballo", "grifo":
+			use_size = Vector3(1.6, 2.0, 2.6)
+			_visual.add_child(Props.light(Color(1.0, 0.85, 0.6), 1.0, 7.0, Vector3(0, 2.4, 0)))
 		"guarida":
 			for q: Array in [["huesos", Vector3.ZERO, 1.0], ["calaveras", Vector3(0.7, 0, 0.4), 1.0]]:
 				var pile := _model(q[0])
@@ -207,6 +255,17 @@ func _crystals(color: Color) -> void:
 		_visual.add_child(c)
 
 
+func _plank(at: Vector3, size: Vector3, roll: float) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = size
+	box.material = MaterialLibrary.get_material(&"madera_tabla")
+	mi.mesh = box
+	mi.position = at
+	mi.rotation.z = roll
+	return mi
+
+
 func _refresh() -> void:
 	var target := quest_id if quest_id != &"" else uid
 	var wanted := false
@@ -217,6 +276,14 @@ func _refresh() -> void:
 	enabled = wanted and not is_done()
 	# Sword, tools and lights disappear once taken; rift and runes stay, dimmed.
 	_visual.visible = not (is_done() and look in GONE)
+	# El animal se carga recién cuando alguien lo busca.
+	if ANIMALS.has(look):
+		if enabled and _animal == null:
+			_animal = MountLook.make(ANIMALS[look])
+			_visual.add_child(_animal)
+			_animal.loop(&"idle")
+		if look != "jaula":
+			_visual.visible = enabled
 	if _lit:
 		_lit.visible = is_done() if look in LIGHTS_UP else not is_done()
 
@@ -228,5 +295,9 @@ func _use(_player: Node) -> bool:
 	if tutorial != &"":
 		QuestService.notify(&"tutorial_action", tutorial)
 	vfx(Color(0.7, 0.6, 1.0), 30, 1.1)
+	if ANIMALS.has(look) and is_instance_valid(_animal):
+		_visual.remove_child(_animal)
+		(_player as Player).riding.adopt(ANIMALS[look], _animal, global_position, global_rotation.y)
+		_animal = null
 	_refresh.call_deferred()
 	return true

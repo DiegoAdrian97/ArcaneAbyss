@@ -88,6 +88,12 @@
 | `ines` `dorotea` `modesta` `fermin` `brigida` | NPC | Ciudad | dan misiones; `modesta` vende los conjuntos del día |
 | `guardia_puerta_oeste` `guardia_puerta_este` `novicio` `aprendiza` `operaria` `pregonero` `vecina_agujas` `vecino_agujas` `panadera` `librero` `aguatera` `peregrino` `herrero_agujas` `cartera` `estudiante` `carretero` | NPC | Ciudad | solo saludan |
 | `puerta_norte_guardia` `puerta_oeste_guardia` `puerta_este_guardia` `mercado_telas` `taberna_agujas_barra` `cantera_capataz` `callados_casilla` `plaza_norte` `ronda_ne` `avenida_oeste` `avenida_este` `puesto_pan` `puesto_libros` `fuente_mercado` `calle_orden` `calle_liga` `ronda_este` `plaza_sur` `avenida_norte_b` | spot de rutina | Ciudad | |
+| `huella_zaino` / `claro_zaino` / `zaino_suelto` | interact ×3 / zona / interact | Valle (−45,45) | `e1_zaino`: 3 acechadores; flag `montura_caballo` |
+| `corral_jacinta` | interact | establo de Rescoldo | `e2_aniceto`; flag `montura_buey` |
+| `huella_noche` / `claro_jaula` / `jaula_noche` | interact ×3 / zona / interact | Valle (77,−42) | `e3_noche`: 3 hechiceros; flag `montura_pantera` |
+| `pluma_grifo` / `nido_alto` / `nido_grifo` / `heraldo_nido` | interact ×3 / zona / oleadas / interact | Ciudad (208,150) | `e4_heraldo`; flag `montura_grifo` |
+| `jacinta` | NPC | establo de Rescoldo (`establo_jacinta`) | da `e1`, `e2` y abre la pantalla de monturas |
+| `paso_norte` | zona | Ciudad (0,−228), salida del desfiladero | marca de `m6_agujas`: se llega a pie desde `salida_sur` |
 | `banco_rescoldo` | banco de hechizos | Rescoldo | marca de `v9_mano` |
 | `ysra` `bram` `lio` `tobias` `nara` `guardia` `aldeano` `aldeana` | NPC | Valle | |
 | `aurelio` `selene` `vera` `erudito` `voss` `olmo` `perpetua` `sabas` | NPC | Ciudad | |

@@ -312,6 +312,25 @@ func granja() -> Node3D:
 	return p
 
 
+## The griffin's nest, on the southeastern heights.
+func nido() -> Node3D:
+	var c := Vector2(208, 150)
+	var p := _poi("NidoGrifo", c.x, c.y)
+	clear(c.x, c.y, 13.0)
+	for i in 3:
+		var at: Array = [[163, 126], [192, 134], [178, 152]][i]
+		kit.quest(p, "pluma_grifo_%d" % (i + 1), "pluma", at[0], at[1], 0.0, "", "pluma_grifo")
+		clear(at[0], at[1], 2.0)
+	for q: Array in [[9, 4, 5.0], [10.5, -3, 4.0], [4, 10.5, 4.4], [-3, 11, 3.0]]: # a crescent of rock behind it
+		_rock(p, Vector3(q[2], q[2] * 1.3, q[2]), c.x + q[0], c.y + q[1], q[2] * 0.25)
+	kit.siege(p, "nido_grifo", "nido", c.x, c.y, [["adepto_circulo", "adepto_circulo"], ["adepto_circulo", "hechicero", "hechicero"],
+		["guardian", "adepto_circulo", "adepto_circulo"]], 27, Vector3.ZERO, 10.0)
+	kit.quest(p, "heraldo_nido", "grifo", c.x - 5.0, c.y - 4.0)
+	kit.light(p, Color(1.0, 0.82, 0.5), 1.6, 14.0, c.x, c.y, 4.0)
+	kit.trigger(p, "nido_alto", c.x, c.y, Vector3(30, 14, 30), "Nido Alto")
+	return p
+
+
 func observatorio() -> Node3D:
 	var c := Vector2(-196, -122)
 	var p := _poi("Observatorio", c.x, c.y)
