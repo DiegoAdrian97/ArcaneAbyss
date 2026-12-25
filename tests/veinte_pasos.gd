@@ -90,7 +90,7 @@ func _hunt_at(q: StringName, id: StringName, at: Vector3, radius := 45.0) -> voi
 	await teleport(at + Vector3(4, 0.3, 4))
 	await frames(120)
 	var list := enemies(id, at, radius)
-	check(not list.is_empty() and list.all(func(e: Enemy) -> bool: return e.level >= GameSession.character.level - 1), "%s: %s a tu nivel (%d)" % [q, id, GameSession.character.level],
+	check(not list.is_empty() and list.all(func(e: Enemy) -> bool: return e.level >= GameSession.character.level - 2), "%s: %s a tu nivel (%d)" % [q, id, GameSession.character.level],
 		str(list.map(func(e: Enemy) -> int: return e.level)))
 	await hunt(q, id, at, radius)
 

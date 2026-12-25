@@ -18,9 +18,10 @@ const LOOT := "res://assets/models/env/botin/"
 var regions: Dictionary[StringName, Region] = {}
 var _held: Dictionary[String, Resource] = {}
 var _tick := 0.0
-var _task := -1 ## hilo que arma la región que viene
+## Arma la región que viene. Hilo propio: en los del motor, esperando al dibujo, dejaba sin lugar al pasto y se trababa todo.
+var _worker: Thread
 var _coming: Array[Region] = []
-static var _orphans: Dictionary[int, Array] = {} ## tarea -> regiones que nadie espera
+static var _orphans: Dictionary[Thread, Array] = {} ## hilo -> regiones que nadie espera
 var _loose: Array[Array] = [] ## [nodo, padre] que todavía no entraron
 var _walls: Dictionary[String, StaticBody3D] = {}
 
@@ -55,8 +56,8 @@ func _ready() -> void:
 
 ## Si se entra a una mazmorra con la vecina a medio armar, lo que quedó suelto se borra acá.
 func _exit_tree() -> void:
-	if _task >= 0:
-		_discard(_task, _coming)
+	if _worker:
+		_discard(_worker, _coming)
 		_coming = []
 	for left in _loose:
 		(left[0] as Node).free()
@@ -66,26 +67,26 @@ func _exit_tree() -> void:
 	_coming.clear()
 
 ## Sin esperar: el hilo necesita al cuadro principal para crear mallas, y esperarlo acá los traba a los dos.
-static func _discard(task: int, box: Array[Region]) -> void:
-	_orphans[task] = box
-	while _orphans.has(task) and not WorkerThreadPool.is_task_completed(task):
+static func _discard(worker: Thread, box: Array[Region]) -> void:
+	_orphans[worker] = box
+	while _orphans.has(worker) and worker.is_alive():
 		await (Engine.get_main_loop() as SceneTree).process_frame
-	_bury(task)
+	_bury(worker)
 
-static func _bury(task: int) -> void:
-	if _orphans.has(task):
-		WorkerThreadPool.wait_for_task_completion(task)
-		for r: Region in _orphans[task]:
+static func _bury(worker: Thread) -> void:
+	if _orphans.has(worker):
+		worker.wait_to_finish()
+		for r: Region in _orphans[worker]:
 			r.free()
-		_orphans.erase(task)
+		_orphans.erase(worker)
 
 ## Al cerrar el juego ya no hay cuadros: se atiende al dibujo a mano para que el hilo pueda terminar.
 static func finish() -> void:
-	for task: int in _orphans.keys():
-		while not WorkerThreadPool.is_task_completed(task):
+	for worker: Thread in _orphans.keys():
+		while worker.is_alive():
 			RenderingServer.force_sync()
 			OS.delay_msec(1)
-		_bury(task)
+		_bury(worker)
 
 func height_at(x: float, z: float) -> float:
 	for r: Region in regions.values():
@@ -113,17 +114,18 @@ func _bring(def: RegionDefinition) -> void:
 		if not is_inside_tree():
 			return
 	var box := _coming
-	_task = WorkerThreadPool.add_task(func() -> void:
+	_worker = Thread.new()
+	_worker.start(func() -> void:
 		var r := scene.instantiate() as Region
 		r.position = def.origin
 		r.prepare()
 		box.append(r))
-	while not WorkerThreadPool.is_task_completed(_task):
+	while _worker.is_alive():
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return
-	WorkerThreadPool.wait_for_task_completion(_task)
-	_task = -1
+	_worker.wait_to_finish()
+	_worker = null
 	var region := _coming[0]
 	# La atmósfera es una sola y ya está puesta.
 	for a: Node in region.find_children("*", "Atmosphere", true, false):
