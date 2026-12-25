@@ -43,6 +43,11 @@ func _ready() -> void:
 			"cripta":
 				await SceneRouter.goto_dungeon({&"id": &"cripta_fractura", &"active": true, &"seed": 7, &"stratum": 0, &"depth": 1, &"modifiers": []})
 				await _frames(4)
+			"estrato": # el de abajo del ascensor, en la sala n
+				await SceneRouter.goto_dungeon(Expedition.start(&"estrato_1", 1, [], 7))
+				await _frames(60)
+				var d := World.current.level_root as DungeonBuilder
+				World.current.player.place(Transform3D(Basis.IDENTITY, d.rooms[v.to_int()].global_transform * d.rooms[v.to_int()].markers(&"centro")[0].position + Vector3.UP * 0.4))
 			"trampa": # frente | encima: junto a la primera placa de pinchos de la cripta
 				var trap := World.current.level_root.find_children("*", "TrapZone", true, false)[0] as TrapZone
 				var who: Player = World.current.player
