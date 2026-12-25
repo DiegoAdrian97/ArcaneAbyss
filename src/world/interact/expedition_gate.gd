@@ -16,9 +16,9 @@ func _setup() -> void:
 		add_child(Props.model("umbral", Vector3(1.4, 0.3, 1.4), Color(0.3, 0.2, 0.4)))
 	add_child(Props.light(Color(0.7, 0.3, 0.9), 2.0, 8.0, Vector3(0, 1.5, 0)))
 
-## Hasta que la historia abra el Abismo, el ascensor llega solo al primer estrato.
+## Hasta que la historia mande más abajo, el ascensor llega solo al primer estrato.
 static func open_strata() -> Array:
-	return Database.all(&"stratum").filter(func(s: StratumDefinition) -> bool: return s.index <= 1 or bool(GameSession.flag(&"portal_abismo", false)))
+	return Database.all(&"stratum").filter(func(s: StratumDefinition) -> bool: return s.index <= 1 or QuestService.state(&"m10_descenso") != &"")
 
 func _use(_player: Node) -> bool:
 	if unlock_flag != &"" and not GameSession.flag(unlock_flag, false):

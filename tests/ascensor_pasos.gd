@@ -22,6 +22,7 @@ func _run() -> void:
 		if it.base_id == &"espada_acero":
 			InventoryService.equip(it.uid)
 			break
+	check(ExpeditionGate.open_strata().size() == 1, "por ahora solo el primer estrato")
 	await _ask(&"vera", &"a13_bajada", "¿El ascensor aguanta?", "Bajo yo.")
 	await _down()
 	check(step_id(&"a13_bajada") == "jefe", "bajar cumple solo el primer paso", step_id(&"a13_bajada"))
@@ -38,6 +39,8 @@ func _run() -> void:
 	if dungeon == null or World.current.level_root is Region:
 		check(GameSession.world.region == &"ciudad", "y si es afuera, en la ciudad")
 		await _down()
+	await _leave()
+	await _down()
 	buff()
 	await teleport(room_center(dungeon.layout.boss))
 	await frames(60)
@@ -47,13 +50,14 @@ func _run() -> void:
 		await kill(b, 120.0)
 	await passed(&"a13_bajada", "jefe")
 	await frames(400)
+	await _calm()
 	await use(dungeon_node(func(n: Node) -> bool: return n is Portal) as Interactable, "portal de salida")
 	await frames(10)
 	await loaded()
 	check(World.current.level_root is Region and GameSession.world.region == &"ciudad", "el portal devuelve a la ciudad", String(GameSession.world.region))
 	check(flat_dist(player.global_position, pos_of("ascensor_portal")) < 30.0, "en la plaza del pozo", str(player.global_position.round()))
 	check(not Expedition.active(), "la expedición terminó")
-	await _tell(&"vera", &"a13_bajada", "Anda. Rechina un poco.", "Seguí nomás.")
+	await _tell(&"vera", &"a13_bajada", "Anda. Rechina un poco.", "La próxima bajás vos.")
 
 	await _cross("puerta_norte", &"valle", "salida_sur")
 	await _cross("salida_sur", &"ciudad", "")
@@ -71,6 +75,29 @@ func _down() -> void:
 	await loaded()
 	check(dungeon != null and Expedition.active(), "adentro del estrato")
 	buff()
+
+func _calm() -> void:
+	for i in 40:
+		if not GameSession.in_combat:
+			return
+		await clear_around(player.global_position, 30.0)
+		await frames(60)
+
+## Pausa, «Abandonar expedición», confirmar: de vuelta en la plaza sin haber vencido a nadie.
+func _leave() -> void:
+	await _calm()
+	UiManager.open(&"pausa")
+	await frames(10)
+	var screen := UiManager.get("_screen") as Node
+	for label: String in ["Abandonar expedición", "Abandonar"]:
+		var found := screen.find_children("*", "Button", true, false).filter(func(b: Node) -> bool: return (b as Button).text == label)
+		if not check(not found.is_empty(), "botón «%s»" % label):
+			return
+		(found[-1] as Button).pressed.emit()
+		await frames(5)
+	await loaded()
+	check(World.current.level_root is Region and GameSession.world.region == &"ciudad" and not Expedition.active(), "abandonar devuelve a la ciudad")
+	check(Shrine.travel_list().all(func(s: Dictionary) -> bool: return not String(s.id).begins_with("exp")), "los santuarios de abajo no quedan en el mapa")
 
 func _die() -> void:
 	player.combatant.health = 1.0

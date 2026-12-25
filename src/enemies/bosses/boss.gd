@@ -104,8 +104,16 @@ func tick_extra(delta: float) -> void:
 	_window -= delta
 	if not fighting:
 		return
+	if not is_instance_valid(target) or target.dead: # empezó con un ánima y ya no está: sigue con vos
+		target = GameSession.player_combatant()
+		if target == null or target.dead:
+			reset_fight()
+			return
+		_returning = false
+		if state in [&"retirada", &"patrulla"]:
+			_set_state(&"persecucion")
 	# A cielo abierto te podés ir caminando: lejos de la arena, la pelea se termina y vuelve a empezar de cero.
-	if is_instance_valid(target) and target.world_position().distance_to(home) > arena_radius * 2.0 + 10.0:
+	if target.world_position().distance_to(home) > arena_radius * 2.0 + 10.0:
 		reset_fight()
 		return
 	if phase - 1 < def.phases.size() and combatant.health <= combatant.max_health() * def.phases[phase - 1]:
@@ -198,6 +206,14 @@ func reset_fight() -> void:
 	combatant.refill()
 	_set_state(&"patrulla")
 	EventBus.boss_ended.emit(self, false)
+
+## Si se lo llevan en plena pelea (descansaste cerca, cambiaste de región), se van también su barra y los suyos.
+func _exit_tree() -> void:
+	super()
+	if fighting:
+		cleanup()
+		fighting = false
+		EventBus.boss_ended.emit(self, false)
 
 func _on_died(hit: HitInfo) -> void:
 	cleanup()

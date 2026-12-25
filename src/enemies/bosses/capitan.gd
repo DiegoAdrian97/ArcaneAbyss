@@ -11,6 +11,11 @@ func apply_alternate() -> void:
 	super()
 	display_name = "Ferro, el que miró"
 
+func reset_fight() -> void:
+	if fighting:
+		VfxBody.of(self).hold(&"quemado", false)
+	super()
+
 func on_phase(p: int) -> void:
 	super(p)
 	if p == 3:

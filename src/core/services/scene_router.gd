@@ -39,6 +39,8 @@ func goto_region(id: StringName, entry: StringName = &"inicio") -> void:
 	var w := await _world()
 	if w:
 		GameSession.world.region = id
+		if entry != &"guardado": # si cierran el juego en la pantalla de carga, la posición vieja es de otra región
+			GameSession.world.position = Vector3.ZERO
 		await w.call(&"load_region", id, entry)
 		UiManager.show_hud()
 		EventBus.region_entered.emit(id)

@@ -44,12 +44,13 @@ func _use(player: Node) -> bool:
 		UiManager.open(&"mapa", {"viaje": travel_list(), "santuario": uid})
 	return true
 
-## [{id, nombre, region, pos}] de santuarios activos.
+## [{id, nombre, region, pos}] de santuarios activos a los que se puede viajar.
 static func travel_list() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for id: StringName in GameSession.world.shrines:
 		var d: Dictionary = GameSession.flag(StringName(KEY + id), {})
-		if not d.is_empty():
+		var inside := id == &"cripta/santuario" or String(id).begins_with("exp") # los de una expedición se van con ella
+		if not d.is_empty() and not inside:
 			out.append({"id": id, "nombre": String(d.get("nombre", "Santuario")),
 				"region": StringName(d.get("region", "")), "pos": JsonUtil.vec3(d.get("pos"))})
 	return out

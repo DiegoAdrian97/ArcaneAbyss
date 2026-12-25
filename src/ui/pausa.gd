@@ -13,6 +13,8 @@ func _fill() -> void:
 	col.custom_minimum_size.x = 460
 	var list: Array = [["Continuar", close], ["Inventario", _sub.bind(&"inventario")], ["Personaje", _sub.bind(&"personaje")],
 		["Ayuda", _sub.bind(&"ayuda")], ["Opciones", _sub.bind(&"opciones")], ["Guardar partida", _save], ["Salir al menú", _quit]]
+	if Expedition.active():
+		list.insert(list.size() - 1, ["Abandonar expedición", _leave])
 	for it: Array in list:
 		var b := UiKit.button(it[0], it[1], true)
 		b.name = String(it[0]).validate_node_name()
@@ -56,6 +58,18 @@ func _save() -> void:
 		UiKit.sound(&"error")
 	elif GameSession.slot > 0 and SaveService.save(GameSession.slot) == OK:
 		EventBus.toast.emit("Partida guardada", &"bien")
+
+## Sin esto, de un estrato demasiado difícil solo se saldría venciendo al jefe.
+func _leave() -> void:
+	if GameSession.in_combat:
+		EventBus.toast.emit("No podés irte en pleno combate.", &"mal")
+		UiKit.sound(&"error")
+		return
+	UiKit.confirm(self, "¿Volver arriba? Perdés parte de lo que juntaste y no aseguraste.", "Abandonar", func() -> void:
+		var entry: StringName = &"pozo" if int(GameSession.world.expedition.get(&"stratum", 0)) > 0 else &"cripta"
+		Expedition.abandon()
+		UiManager.close()
+		Portal.router.call(&"region", GameSession.world.region, entry))
 
 func _quit() -> void:
 	UiKit.confirm(self, "¿Volver al menú? La partida se guarda si no estás en combate.", "Salir al menú", func() -> void:

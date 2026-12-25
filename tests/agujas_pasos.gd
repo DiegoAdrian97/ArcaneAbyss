@@ -131,9 +131,8 @@ func _all() -> void:
 	await _ask(&"ines", &"a12_ferro", "¿Quién manda en el fortín?", "Yo me ocupo.")
 	await teleport(zone("fortin_desertores") + Vector3(-6, 0.4, 0))
 	await frames(120)
-	await clear_around(zone("fortin_desertores"), 40.0)
 	var boss := enemies(&"capitan_ferro", zone("fortin_desertores"), 40.0)
-	check(boss.is_empty() == (step_id(&"a12_ferro") != "ferro"), "Ferro está en el fortín")
+	check(not boss.is_empty(), "Ferro está en el fortín", step_id(&"a12_ferro"))
 	if not boss.is_empty():
 		var ferro := boss[0] as Boss
 		ferro.start_fight(player.combatant)
@@ -141,12 +140,22 @@ func _all() -> void:
 		await frames(30)
 		check(not ferro.fighting and ferro.combatant.health == ferro.combatant.max_health(), "si te vas, Ferro vuelve a empezar")
 		await teleport(zone("fortin_desertores") + Vector3(-6, 0.4, 0))
+		var anima := SummonAlly.summon(player.combatant, ferro.home + Vector3(2, 0, 0))
+		ferro.start_fight(anima.combatant)
+		await frames(5)
+		anima.expire()
+		await frames(10)
+		check(ferro.fighting and ferro.target == player.combatant, "si peleaba con un ánima y se va, sigue con vos")
+	await clear_around(zone("fortin_desertores"), 40.0)
 	for i in 30:
 		if step_id(&"a12_ferro") != "ferro":
 			break
 		for e: Enemy in enemies(&"capitan_ferro", zone("fortin_desertores"), 60.0):
 			await kill(e)
 	await passed(&"a12_ferro", "ferro")
+	EventBus.shrine_activated.emit(&"prueba")
+	await frames(120)
+	check(enemies(&"capitan_ferro", zone("fortin_desertores"), 60.0).is_empty(), "descansar no revive a Ferro")
 	await _touch(&"a12_ferro", ["estandarte_ferro"])
 	await _tell(&"ines", &"a12_ferro", "Ferro cayó.", "La puerta me sirve.")
 

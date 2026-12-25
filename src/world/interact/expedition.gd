@@ -77,7 +77,8 @@ static func _end(success: bool) -> Dictionary:
 	out["segundos"] = time
 	out["recursos"] = GameSession.character.unsecured.duplicate()
 	if success:
-		GameSession.world.max_depth = maxi(GameSession.world.max_depth, int(out.get(&"depth", 1)))
+		if int(out.get(&"stratum", 0)) > 0: # la cripta no es el Abismo
+			GameSession.world.max_depth = maxi(GameSession.world.max_depth, int(out.get(&"depth", 1)))
 		var limit := 0.0
 		for m in modifier_defs(out.get(&"modifiers", [])):
 			limit = maxf(limit, m.time_limit)

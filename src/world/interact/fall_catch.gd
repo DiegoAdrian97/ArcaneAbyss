@@ -3,7 +3,7 @@ extends Area3D
 ## Fondo de un pozo: el que cae vuelve arriba, golpeado pero vivo.
 
 @export var back := Vector3.ZERO ## Dónde aparece, respecto del padre.
-@export var radius := 15.0
+@export var radius := 18.0 ## Más ancho que el pozo: también atrapa al que baja pegado a la pared.
 const COST := 0.2 ## Parte de la vida máxima.
 
 func _ready() -> void:

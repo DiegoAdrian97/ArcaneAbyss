@@ -37,6 +37,8 @@ func _ready() -> void:
 	EventBus.shrine_activated.connect(_on_rest)
 	EventBus.player_respawned.connect(func() -> void: _on_rest(&""))
 	add_to_group(&"spawners")
+	if only_quest != &"" and count == 1: # el que tiene nombre muere una sola vez, aunque descanses antes de cobrar
+		respawn = "never"
 	_wait = randf_range(0.05, 0.5) # no todos en el mismo cuadro
 	for s: Signal in [EventBus.quest_started, EventBus.quest_updated]:
 		s.connect(func(_id: StringName) -> void: _ensure_quest_targets())
@@ -47,19 +49,28 @@ func _ready() -> void:
 func _ensure_quest_targets() -> void:
 	for q: StringName in QuestService.active_quests():
 		var step := QuestService.current_step(q)
-		if step == null or step.type != &"kill" or not step.target in enemy_ids:
+		if step == null or not step.type in [&"kill", &"boss"] or not step.target in enemy_ids:
 			continue
 		var key := "%s/%s" % [q, step.id]
 		if key == _quest_step:
 			return
 		_quest_step = key
-		if range(count).filter(func(i: int) -> bool: return not is_dead_slot(i)).size() < step.count - QuestService.progress(q):
+		if range(count).filter(func(i: int) -> bool: return not is_dead_slot(i) and _pick(i, _slot_rng(i)) == step.target).size() < step.count - QuestService.progress(q):
 			for i in count:
 				GameSession.world.killed_unique.erase(enemy_uid(i))
 		return
 
 func enemy_uid(i: int) -> StringName:
 	return StringName("%s/%d" % [spawner_id, i])
+
+func _slot_rng(i: int) -> RandomNumberGenerator:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([spawner_id, GameSession.world.day, i])
+	return rng
+
+## El primero de la lista siempre está: un grupo mixto no puede salir todo de lo mismo.
+func _pick(i: int, rng: RandomNumberGenerator) -> StringName:
+	return enemy_ids[i] if i < enemy_ids.size() else enemy_ids[rng.randi() % enemy_ids.size()]
 
 func is_dead_slot(i: int) -> bool:
 	var killed: Dictionary = GameSession.world.killed_unique
@@ -105,10 +116,8 @@ func _spawn_one(i: int) -> bool:
 	var uid := enemy_uid(i)
 	if enemy_ids.is_empty() or is_dead_slot(i) or alive.any(func(e: Variant) -> bool: return is_instance_valid(e) and (e as Enemy).uid == uid and not (e as Enemy).is_queued_for_deletion()):
 		return false
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash([spawner_id, GameSession.world.day, i])
-	# El primero de la lista siempre está: un grupo mixto no puede salir todo de lo mismo.
-	var id := enemy_ids[i] if i < enemy_ids.size() else enemy_ids[rng.randi() % enemy_ids.size()]
+	var rng := _slot_rng(i)
+	var id := _pick(i, rng)
 	var level := EnemyFactory.level_for(rng.randi_range(level_min, maxi(level_min, level_max)), rng.randi_range(-1, 1))
 	var elite := rng.randf() < elite_chance
 	var variant := StringName("%s_%s" % [id, SUFFIX.get(region_tag, region_tag)])

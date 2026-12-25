@@ -112,7 +112,7 @@ func control_norte() -> Node3D:
 	kit.quest(p, "salvoconductos", "papeles", c.x + 2.2, c.y - 1.2)
 	fence(p, [c + Vector2(-7, 5), c + Vector2(-7, -5), c + Vector2(2, -7)])
 	kit.trigger(p, "control_norte", c.x, c.y, Vector3(24, 8, 24), "Control de los desertores")
-	kit.spawner(p, "control_norte", c.x + 1.0, c.y + 1.0, ["guardia_orden", "guardia_orden", "adepto_circulo"], 5, 20, 21, 6.0)
+	kit.spawner(p, "control_norte", c.x + 1.0, c.y + 1.0, ["guardia_orden", "guardia_orden", "guardia_orden", "adepto_circulo"], 5, 20, 21, 6.0)
 	kit.shrine(p, "camino_norte", "Santuario del Camino", 11, -166)
 	clear(11, -166, 3.0)
 	return p
