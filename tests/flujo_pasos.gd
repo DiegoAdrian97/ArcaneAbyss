@@ -1,5 +1,5 @@
 extends Node
-## Recorrido real con capturas: gd flujo <carpeta> <paso>…  Pasos: menu | juego | hora=H | ir=x,z,yaw[,pitch] | cripta[=sala] | ui=pantalla | foto=nombre | esperar=n | accion=nombre | mision=limpiar | mision=id,estado,paso,progreso | enemigo=id | nivel=n | estado=id | conjunto=id | rematar[=cuadros]
+## Recorrido real con capturas: gd flujo <carpeta> <paso>…  Pasos: menu | juego | hora=H | ir=x,z,yaw[,pitch] | cripta[=sala] | ui=pantalla | foto=nombre | esperar=n | accion=nombre | mision=limpiar | mision=id,estado,paso,progreso | enemigo=id | nivel=n | estado=id | conjunto=id | rematar[=cuadros] | estallido=elemento
 var dir := ""
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -109,6 +109,10 @@ func _ready() -> void:
 				blow.can_crit = false
 				prey.combatant.receive(blow)
 				await _frames(maxi(1, v.to_int()))
+			"estallido": # elemento: el estallido del conjunto, delante del jugador
+				var eye := World.current.player
+				SpellVfx.gear_burst(StringName(v), eye.global_position - eye.global_basis.z * 5.0 + Vector3.UP * 0.6, 3.5)
+				await _frames(2)
 			"oclusion":
 				get_viewport().use_occlusion_culling = v == "1"
 				await _frames(2)

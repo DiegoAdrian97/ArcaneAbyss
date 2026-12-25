@@ -37,11 +37,13 @@ void fragment() {
 		over(acc, vec3(0.03, 0.0, 0.06), sombra * 0.55);
 		over(acc, vec3(0.55, 0.15, 1.0) * (1.0 + rim * 1.5), sombra * (vein * 0.9 + rim * 0.5));
 	}
-	if (veneno > 0.001) { // chorrea hacia abajo
-		float d = nz(vec2(p.x * 1.3 + p.z * 1.1, p.y * 0.28 + TIME * 0.07)).r;
-		float drip = smoothstep(0.5, 0.62, d);
-		over(acc, vec3(0.16, 0.42, 0.04) * (0.5 + d), veneno * (0.22 + drip * 0.6));
-		over(acc, vec3(0.65, 1.3, 0.25), veneno * smoothstep(0.6, 0.72, d) * 0.7);
+	if (veneno > 0.001) { // la piel se enferma y las venas se marcan; unas gotas chorrean
+		float d = nz(vec2(p.x * 2.3 + p.z * 1.9, p.y * 0.5 + TIME * 0.07)).r;
+		float vein = 1.0 - smoothstep(0.0, 0.05, abs(nz3(p * 0.9) - 0.5));
+		float beat = 0.6 + 0.4 * sin(TIME * 3.0 + slow * 20.0);
+		over(acc, vec3(0.05, 0.11, 0.02), veneno * (0.3 + rim * 0.25));
+		over(acc, vec3(0.12, 0.3, 0.03), veneno * smoothstep(0.58, 0.7, d) * 0.6);
+		over(acc, vec3(0.4, 0.95, 0.12), veneno * vein * beat * 0.75);
 	}
 	if (sangre > 0.001) {
 		float d = nz(vec2(p.x * 1.7 - p.z * 1.4, p.y * 0.22 + TIME * 0.03)).g;

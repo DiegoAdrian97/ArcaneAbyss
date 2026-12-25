@@ -30,6 +30,7 @@ const P := {
 const GAP := 0.2
 ## Los bonos que juntan cargas se van con las piezas que los dan.
 const STACKING := {&"cj_brasa": &"cj_fuego_6", &"cj_frenesi": &"cj_sangre_6", &"cj_prisma": &"cj_color_4"}
+const STEADY: Array[StringName] = [&"cj_coro", &"cj_carga", &"cj_rencor"] ## Duran mientras se cumpla la condición: el HUD no les cuenta segundos.
 const BURN_STACKS := 5.0
 const RIPPLE := 0.12 ## Las explosiones en cadena salen una detrás de otra.
 
@@ -255,7 +256,7 @@ func _look(element: StringName) -> SpellSpec:
 	return s
 
 func _blast(element: StringName, at: Vector3, radius: float, amount: float, statuses: Array = []) -> void:
-	SpellVfx.gear_burst(element, at + Vector3.UP * 0.6, radius)
+	SpellVfx.gear_burst(&"zarza" if element == &"fisico" else element, at + Vector3.UP * 0.6, radius)
 	MagicUtil.sfx("impacto_%s" % (element if SpellFactory.ELEMENTS.has(element) else (&"oscuridad" if element == &"veneno" else &"arcano")), at)
 	var pct := _c.stats.get_stat(StringName("dano_%s_pct" % element)) / 100.0
 	for f: Combatant in MagicUtil.hostiles(_c.faction, at, radius):
@@ -318,4 +319,4 @@ func _labels() -> void:
 	if has(&"cj_rayo_6") and _charge >= _p(&"cj_rayo_6", "metros"):
 		GameSession.add_buff(&"cj_carga", {}, 1.2, "Cargado")
 	if has(&"cj_zarza_6") and _grudge > 0.0:
-		GameSession.add_buff(&"cj_rencor", {}, 1.2, "Rencor", roundi(_grudge))
+		GameSession.add_buff(&"cj_rencor", {}, 1.2, "Rencor: %d" % roundi(_grudge))

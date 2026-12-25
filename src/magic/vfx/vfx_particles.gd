@@ -38,6 +38,7 @@ static func _color(name: String, element: StringName) -> Color:
 		"core": return p[0]
 		"mid": return p[1]
 		"dark": return p[2]
+		"gas": return ((p[1] as Color).lerp(p[2], 0.55)).srgb_to_linear()
 		"smoke": return Color(0.035, 0.03, 0.033)
 		"smokehot": return Color(0.3, 0.09, 0.03) if element == &"fuego" else (p[2] as Color).lerp(Color(0.2, 0.2, 0.22), 0.5)
 		"black": return Color(0.004, 0.0, 0.008)

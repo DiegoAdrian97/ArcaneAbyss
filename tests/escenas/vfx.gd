@@ -240,6 +240,12 @@ func _run() -> void:
 			dot.pixel_size = 0.001
 			dot.no_depth_test = true
 			_put(dot, Vector3(0, 1.58, -1.0))
+		"equipo": # lo que estalla por los conjuntos
+			for i in 3:
+				var p := Vector3((i - 1) * 6.5, 0, -2.5)
+				_dummy(p)
+				SpellVfx.gear_burst([&"veneno", &"sangre", &"zarza"][i], p + Vector3(0, 0.6, 0), [3.5, 1.4, 3.5][i])
+			_look(Vector3(0, 3.4, 8.0), Vector3(0, 0.8, -2.5))
 		"impacto", "explosion":
 			for i in 6:
 				var p := _grid(i, 4.4, 4.6) + Vector3(0, 0, -0.5)

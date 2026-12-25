@@ -623,7 +623,7 @@ func _refresh_statuses(c: Combatant) -> void:
 	for id: StringName in GameSession.buffs:
 		var b: Dictionary = GameSession.buffs[id]
 		if String(b.get(&"label", "")) != "":
-			_status_chip("%s%s %d s" % [b.label, " ×%d" % b.stacks if b.stacks > 1 else "", ceili(b.left)], UiKit.RARITY[&"conjunto"], true)
+			_status_chip("%s%s%s" % [b.label, " ×%d" % b.stacks if b.stacks > 1 else "", "" if id in SetEffects.STEADY else ", %d s" % ceili(b.left)], UiKit.RARITY[&"conjunto"], true)
 	_ignore_mouse(_status_row)
 
 func _status_chip(text: String, color: Color, good: bool) -> void:
