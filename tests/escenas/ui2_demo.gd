@@ -3,6 +3,7 @@ extends "res://tests/escenas/ui_demo.gd"
 ## tools/gd shot res://tests/escenas/ui2_demo.tscn out.png 4 1280x720 pantalla=dialogo texto=1.0 variante=x
 
 ## lote="mapa,misiones:contratos,…" captures each screen (optionally with a tab) into `carpeta`, then quits.
+## Conjuntos: lote=conjuntos conjunto=enjambre carpeta=/tmp/x
 var lote := ""
 var conjunto := "" ## id de un conjunto: cuatro piezas puestas y dos en la bolsa
 var carpeta := "/home/claude/prev/ui2"

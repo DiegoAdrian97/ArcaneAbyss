@@ -158,6 +158,12 @@ static func set_block(box: Container, col: CollectionDefinition, list_pieces := 
 			missing.append(d.display_name if d else String(p))
 		if not missing.is_empty():
 			box.add_child(UiKit.wrap_label("Faltan: " + ", ".join(missing), UiKit.SMALL, UiKit.ASH))
+	set_steps(box, col)
+
+## Qué hace con cada cantidad. Encendido = ya lo tenés.
+static func set_steps(box: Container, col: CollectionDefinition) -> void:
+	var n := pieces_worn(col)
+	var tint: Color = UiKit.RARITY[&"conjunto" if col.gear else &"legendario"]
 	for need: int in col.steps():
 		var on := n >= need
 		var row := UiKit.hbox(10)

@@ -91,6 +91,9 @@ func _fill() -> void:
 	ok.disabled = total <= 0
 	left.add_child(UiKit.spacer(Vector2(1, 8)))
 	left.add_child(ok)
+	var sets := UiKit.button("Conjuntos", func() -> void: UiManager.open(&"conjuntos", {"back": &"personaje"}))
+	sets.name = "conjuntos"
+	left.add_child(sets)
 
 	var panel := UiFrame.new(30.0, 0.0, false)
 	panel.size_flags_horizontal = SIZE_EXPAND_FILL
