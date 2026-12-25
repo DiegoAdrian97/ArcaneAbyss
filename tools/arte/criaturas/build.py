@@ -5,6 +5,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(sys.path[0], "../personajes"))
 
 import bpy
 
@@ -13,19 +14,26 @@ import core
 MODULES = dict(acechador="acechador", guardian="guardian", esbirro_oseo="esbirro", hechicero="hechicero",
                espectro="espectro", invocador="invocador", custodio="custodio",
                madre_ecos="madre", coloso_prismatico="coloso", gran_inquisidor="inquisidor",
-               primer_arcanista="arcanista", dragon="dragon")
+               primer_arcanista="arcanista", dragon="dragon",
+               caballo="monturas", buey="monturas", pantera="monturas", grifo="grifo")
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     os.makedirs(core.TMP, exist_ok=True)
     for cid in args:
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        mod = importlib.import_module(MODULES[cid])
+        if cid == "archimaga_selene":
+            importlib.import_module("selene").run(cid, "--no-preview" not in sys.argv)
+            continue
+        if cid in MODULES:
+            mod = importlib.import_module(MODULES[cid])
+        else:
+            mod = importlib.import_module("variants")
         c = mod.build(cid)
         if "--rapido" in sys.argv:
             c.tex = 512
         ob, arm, maps, tris = core.build(c)
         clips = c.clips(core.Rig(arm))
         if "--no-preview" not in sys.argv:
-            core.preview(c, ob, arm, maps, clips, mod.POSES)
+            core.preview(c, ob, arm, maps, clips, getattr(mod, "POSES", None) or mod.module(cid)[2].POSES)
         core.export(c, ob, arm, maps, clips, tris)

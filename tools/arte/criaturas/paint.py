@@ -65,6 +65,8 @@ def height_of(m, p):
         h = (np.sin(p[:, 2] * 520) * np.sin((p[:, 0] + p[:, 1]) * 520)) * 0.0004 + vnoise(p, 30, 7) * 0.002
     elif kind == "hide":
         h = -smooth(0.12, 0.0, worley(p, 22, 3)) * 0.0035 + vnoise(p, 45, 8) * 0.0025
+    elif kind == "fur":  # pelo corto: hebras a lo largo del cuerpo
+        h = vnoise(p * (1, 0.22, 0.6), 150, 33) * 0.0011 + vnoise(p, 30, 34) * 0.0012
     elif kind == "metal":
         h = vnoise(p, 34, 9) * 0.0015 - smooth(0.04, 0.0, np.abs(vnoise(p * (1, 1, 7), 14, 10))) * 0.0007
     return h * b
@@ -99,8 +101,34 @@ def surface(m, p, n, ao, curv, edge, floor_h, height):
         c = mix(c, col(m.get("rust", "3f2a1e")), rust * m.get("rusty", 0.6))
         rough = rough + rust * 0.3
         metal = metal * (1 - rust * 0.6)
+    if kind == "fur":
+        c *= (1 + vnoise(p * (1, 0.2, 0.55), 120, 35) * 0.2 + vnoise(p * (1, 0.3, 1), 45, 36) * 0.09)[:, None]
+    if "low" in m:  # se funde a otro color hacia abajo (cabos negros)
+        hexc, z0, z1 = m["low"]
+        c = mix(c, col(hexc), smooth(z1, z0, p[:, 2] + vnoise(p, 22, 37) * 0.06))
+    if "patch" in m:  # mancha(s) elipsoidal(es): [(centro, radios, hex)]
+        for centre, radii, hexc in m["patch"]:
+            d = np.linalg.norm((p - centre) / radii, axis=1) + vnoise(p, 38, 38) * 0.28
+            c = mix(c, col(hexc), smooth(1.15, 0.8, d))
+    if "rosette" in m:  # rosetas: anillos cortados alrededor de puntos
+        hexc, scale = m["rosette"]
+        q = p * scale + np.stack([vnoise(p, 9, 39), vnoise(p, 9, 45), vnoise(p, 9, 46)], 1) * 0.18
+        cell = np.floor(q)
+        d = np.linalg.norm(q - cell - 0.5, axis=1)
+        ring = smooth(0.13, 0.04, np.abs(d - 0.33)) * smooth(-0.45, -0.05, vnoise(p, scale * 3.1, 47))
+        c = mix(c, col(hexc), ring * 0.9)
+    if "feather" in m:  # edge = 0 en el raquis, 1 en el borde de la pluma
+        c = c * (1 - smooth(0.55, 1.0, edge) * m["feather"])[:, None]
+        c = c * (1 + np.sin((p[:, 1] + p[:, 0] * 0.6 + p[:, 2] * 0.4) * 240 + edge * 9) * 0.07)[:, None]
+        c = mix(c, c * 0.45, smooth(0.14, 0.04, edge))
     if kind == "cloth":
         c *= (1 + np.sin(p[:, 2] * 520) * np.sin((p[:, 0] + p[:, 1]) * 520) * 0.07)[:, None]
+    if "script" in m:  # manuscrito: renglones de letra apretada, con blancos entre palabras
+        ink, rows = m["script"]
+        q = p + np.stack([vnoise(p, 5, 40), vnoise(p, 5, 41), vnoise(p, 5, 42)], 1) * 0.015
+        line = smooth(0.34, 0.20, np.abs((q[:, 2] * rows) % 1 - 0.45))
+        k = line * smooth(-0.05, 0.12, vnoise(q * (1.0, 1.0, 0.35), rows * 4.5, 43)) * smooth(-0.55, -0.35, vnoise(q, rows * 0.9, 44))
+        c = mix(c, col(ink), k * 0.85)
     # diseño de valor: cavidad oscura y fría, filo claro, gradiente hacia abajo, luz cenital cálida
     occ = np.clip((1 - ao) * 1.35, 0, 1)
     c = mix(c, c * col("5c5470") * 0.75, occ * m.get("cav", 0.85))

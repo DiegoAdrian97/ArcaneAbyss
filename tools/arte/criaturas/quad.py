@@ -29,6 +29,7 @@ class Pose:
         self.feet = {}              # pata -> (dy, dz, ángulo del último tramo)
         self.fk_legs = None         # plegado sin IK (muerte)
         self.scap = 0.0
+        self.scap_k = -0.35         # cuánto sigue la escápula a la pata
 
 
 def solve(rig, P):
@@ -42,6 +43,7 @@ def solve(rig, P):
         "neck": Rz(P.nyaw) @ Rx(P.neck - P.spine * 0.5), "head": Rz(P.hyaw) @ Ry(P.hroll) @ Rx(P.head),
         "jaw": Rx(P.jaw), "tail1": Rz(P.tail[1]) @ Rx(P.tail[0] + P.spine * 0.5),
         "tail2": Rz(P.tail[1] * 1.3) @ Rx(P.tail[0] * 0.7), "tail3": Rz(P.tail[1] * 1.6) @ Rx(P.tail[0] * 0.7),
+        "tail4": Rz(P.tail[1] * 1.8) @ Rx(P.tail[0] * 0.7), "tail5": Rz(P.tail[1] * 2.0) @ Rx(P.tail[0] * 0.7),
     }
     ik = {}
     for i, name in enumerate(rig.names):
@@ -58,20 +60,22 @@ def solve(rig, P):
         leg = name.split("_")
         if len(leg) == 2 and leg[1] in LEGS and leg[0] in ("upper", "scap"):
             L = leg[1]
-            dy, dz, last = P.feet.get(L, (0, 0, 0))
+            foot = P.feet.get(L, (0, 0, 0))  # (dy, dz, último tramo[, ángulo del pie])
+            dy, dz, last = foot[:3]
+            cannon = f"hock_{L}" in ix       # tres tramos (atrás, o mano con caña)
             if leg[0] == "scap":
-                D[i] = Dp @ Rx(P.scap - dy * 0.35) if P.fk_legs is None else Dp
+                D[i] = Dp @ Rx(P.scap + dy * P.scap_k) if P.fk_legs is None else Dp
                 continue
             if P.fk_legs is not None:
                 a, b, cc = P.fk_legs[L]
                 D[i] = Dp @ Rx(a)
                 ik[f"lower_{L}"] = D[i] @ Rx(b)
-                ik[f"paw_{L}" if L[0] == "f" else f"hock_{L}"] = ik[f"lower_{L}"] @ Rx(cc)
+                ik[f"hock_{L}" if cannon else f"paw_{L}"] = ik[f"lower_{L}"] @ Rx(cc)
                 continue
-            low, end = ix[f"lower_{L}"], ix[f"paw_{L}" if L[0] == "f" else f"hock_{L}"]
+            low, end = ix[f"lower_{L}"], ix[f"hock_{L}" if cannon else f"paw_{L}"]
             paw = ix[f"paw_{L}"]
             tgt = rig.head[paw] + (0, dy, dz)
-            if L[0] == "h":
+            if cannon:
                 tgt = tgt + Rx(last) @ (rig.head[end] - rig.head[paw])
             a1 = (rig.head[low] - rig.head[i])[1:]
             a2 = (rig.head[end] - rig.head[low])[1:]
@@ -89,11 +93,11 @@ def solve(rig, P):
             v2 = reach - knee
             D[i] = Rx(th1 - math.atan2(a1[1], a1[0]))
             ik[f"lower_{L}"] = Rx(math.atan2(v2[1], v2[0]) - math.atan2(a2[1], a2[0]))
-            if L[0] == "f":
-                ik[f"paw_{L}"] = Rx(last)
-            else:
+            if cannon:
                 ik[f"hock_{L}"] = Rx(last)
-                ik[f"paw_{L}"] = Rx(last * 0.4 if dz > 0.01 else 0.0)
+                ik[f"paw_{L}"] = Rx(foot[3] if len(foot) > 3 else (last * 0.4 if dz > 0.01 else 0.0))
+            else:
+                ik[f"paw_{L}"] = Rx(foot[3] if len(foot) > 3 else last)
     return D
 
 

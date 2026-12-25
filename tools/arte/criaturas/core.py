@@ -27,6 +27,7 @@ class Creature:
     def __init__(self, cid, tex=1024, emis=4.0):
         self.id, self.tex, self.emis_energy = cid, tex, emis
         self.bodies, self.sheets, self.mats = [], [], {}
+        self.outward = False                     # True: caras hacia afuera (marching_cubes las da al revés)
         self.J = self.extra = self.bones = None  # humanoide: J+extra; libre: bones {n:(padre, cabeza, cola)}
         self.clips = None                        # fn(rig) -> clips
         self.mouth, self.centre, self.core, self.core_bone = (0, -0.3, 1.5), (0, 0, 1.0), None, "chest"
@@ -142,6 +143,8 @@ def build(c):
         grids[bi] = g
         v, f = g.mesh()
         v, f = decimate(v, f, b.tris)
+        if c.outward:
+            f = f[:, ::-1]
         V.append(v)
         F += [list(x + off) for x in f]
         part += [bi] * len(f)
