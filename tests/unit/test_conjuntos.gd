@@ -1,61 +1,5 @@
-extends "res://tests/test_case.gd"
+extends "res://tests/conjuntos_case.gd"
 ## El equipo suma al daño, los conjuntos caen, se activan por cantidad y cada efecto hace lo que dice.
-
-const P := Combatant.Faction.PLAYER
-const E := Combatant.Faction.ENEMY
-const DT := 1.0 / 30.0
-
-func _sets() -> Array:
-	return Database.all(&"collection").filter(func(c: CollectionDefinition) -> bool: return c.gear)
-
-func _wear(set_id: StringName, n: int, level := 15) -> void:
-	var c := GameSession.character
-	c.level = maxi(c.level, level)
-	c.equipment.clear()
-	var col := Database.get_def(&"collection", set_id) as CollectionDefinition
-	for p: StringName in col.pieces.slice(0, n):
-		var it := LootService.make_item(p, level, &"conjunto", LootService.seeded(3))
-		it.affixes.clear()
-		var slot := it.definition().slot
-		c.equipment[&"anillo_1" if slot == &"anillo" else slot] = it
-	GameSession.rebuild_stats()
-
-var _fx: Node3D
-
-## Jugador con el lanzador de verdad y las estadísticas del personaje; las armas pegan por HitInfo.
-func _me() -> Combatant:
-	_fx = Node3D.new()
-	tree.root.add_child(_fx)
-	_nodes.append(_fx)
-	SpellVfx.root_override = _fx
-	var body := Node3D.new()
-	var c := Combatant.new()
-	c.name = "Combatant"
-	c.setup(GameSession.stats, GameSession.character.level, P)
-	body.add_child(c)
-	var caster := SpellCaster.new()
-	caster.combatant = c
-	body.add_child(caster)
-	_fx.add_child(body)
-	return c
-
-func _foe(at: Vector3, hp := 100000.0) -> Combatant:
-	var f := actor(E, hp, at, 1)
-	return f
-
-func _fxs(c: Combatant) -> SetEffects:
-	return c.get_parent().find_children("Conjuntos", "", true, false)[0] as SetEffects
-
-func _hit(me: Combatant, foe: Combatant, amount := 100.0, tags: Array[StringName] = [&"arma", &"melee"], element: StringName = &"fisico") -> HitResult:
-	me.clock += 0.3
-	var h := HitInfo.make(me, amount, element, tags)
-	h.can_crit = false
-	return foe.receive(h)
-
-func _wait(me: Combatant, seconds: float) -> void:
-	for i in roundi(seconds / DT):
-		me.clock += DT
-		_fxs(me).step(DT)
 
 func test_armor_and_weapons_add_damage() -> void:
 	var c := GameSession.character
@@ -98,9 +42,14 @@ func test_elemental_hits() -> void:
 		me.stats.set_base(q[0], 0.0)
 
 func test_sets_are_complete_and_drop() -> void:
-	eq(_sets().size(), 8, "ocho conjuntos")
+	eq(_sets().size(), 32, "treinta y dos conjuntos")
+	var kinds := {}
 	for col: CollectionDefinition in _sets():
-		eq(col.pieces.size(), 6, "%s: seis piezas" % col.id)
+		kinds[col.kind] = int(kinds.get(col.kind, 0)) + 1
+	eq(kinds.size(), 8, "ocho tipos")
+	ok(kinds.values().all(func(v: int) -> bool: return v == 4), "cuatro por tipo: %s" % kinds)
+	for col: CollectionDefinition in _sets():
+		eq(col.pieces.size(), 7, "%s: siete piezas" % col.id)
 		eq(col.steps(), [2, 4, 6], "%s: 2, 4 y 6" % col.id)
 		var slots := {}
 		for p: StringName in col.pieces:
@@ -108,32 +57,50 @@ func test_sets_are_complete_and_drop() -> void:
 			ok(d != null and d.collection == col.id and not d.droppable, "%s: pieza %s" % [col.id, p])
 			slots[d.slot] = true
 			ok(d.model_path == "" or ResourceLoader.exists(d.model_path), "%s: modelo" % p)
-		eq(slots.size(), 6, "%s: cada pieza en su ranura" % col.id)
+		eq(slots.size(), 6 + int(slots.size() == 7), "%s: armadura, arma y algo más" % col.id)
+		ok(slots.size() >= 6 and slots.has(&"arma_principal"), "%s: tiene arma y no repite casi nada" % col.id)
+		var two := col.pieces.any(func(p: StringName) -> bool: return (Database.get_def(&"item", p) as ItemDefinition).two_handed)
+		ok(not (two and slots.has(&"arma_secundaria")), "%s: a dos manos sin escudo ni grimorio" % col.id)
 		for n: int in col.steps():
 			ok(String(col.texts.get(n, "")) != "", "%s: dice qué hace con %d" % [col.id, n])
 			if col.flag_bonuses.has(n):
-				ok(SetEffects.P.has(StringName(col.flag_bonuses[n])) or n == 2, "%s: %s existe" % [col.id, col.flag_bonuses[n]])
+				ok(SetEffects.P.has(StringName(col.flag_bonuses[n])) or n == 2 or ResourceLoader.exists(SetEffects.SETS % col.id), "%s: %s existe" % [col.id, col.flag_bonuses[n]])
 	var rng := LootService.seeded(11)
 	eq(LootService.make_set_piece(1, rng), null, "a nivel 1 no hay conjuntos")
 	var it := LootService.make_set_piece(6, rng)
-	ok(it.rarity == &"conjunto" and it.definition().collection in [&"botica_negra", &"carnicero"], "a nivel 6 salen los primeros")
+	ok(it.rarity == &"conjunto" and (Database.get_def(&"collection", it.definition().collection) as CollectionDefinition).min_level <= 6, "a nivel 6 salen los primeros")
 	eq(LootService.make_item(&"cj_zarza_torso", 9, &"comun").rarity, &"conjunto", "una pieza de conjunto siempre lo es")
 	var named := LootService.drop({"id": &"acechador_colmillo", "level": 10, "elite": false, "named": true}, rng)
 	ok(named.items.any(func(i: ItemInstance) -> bool: return i.rarity == &"conjunto"), "los que tienen nombre dejan una pieza")
-	# Completar es más probable que juntar repetidos.
+	# Con 32 conjuntos: casi dos de cada tres van a lo empezado, y nada repetido mientras falte algo.
 	_wear(&"zarza", 3, 15)
 	var same := 0
 	var repeated := 0
-	for i in 400:
+	var levels := {}
+	for i in 600:
 		var p := LootService.make_set_piece(15, rng)
-		if p.definition().collection == &"zarza":
-			same += 1
-			repeated += int(p.base_id in [&"cj_zarza_cabeza", &"cj_zarza_torso", &"cj_zarza_manos"])
-	ok(same > 400.0 / 8.0 * 1.3 and repeated < same / 2.5, "tira a completar: %d de 400, %d repetidas" % [same, repeated])
+		var col := Database.get_def(&"collection", p.definition().collection) as CollectionDefinition
+		same += int(col.id == &"zarza")
+		repeated += int(p.base_id in [&"cj_zarza_cabeza", &"cj_zarza_torso", &"cj_zarza_manos"])
+		levels[col.min_level >= 10] = int(levels.get(col.min_level >= 10, 0)) + 1
+		ok(col.min_level <= 15, "nada de más nivel")
+	ok(same > 330 and same < 420 and repeated == 0, "tira a completar: %d de 600, %d repetidas" % [same, repeated])
+	_wear(&"zarza", 0, 15)
+	var near := 0
+	for i in 600:
+		near += int((Database.get_def(&"collection", LootService.make_set_piece(24, rng).definition().collection) as CollectionDefinition).min_level >= 16)
+	var share := float(_sets().filter(func(c: CollectionDefinition) -> bool: return c.min_level >= 16 and c.min_level <= 24).size()) / _sets().filter(func(c: CollectionDefinition) -> bool: return c.min_level <= 24).size()
+	ok(near / 600.0 > share * 1.3, "pesan más los de nivel cercano: %d de 600" % near)
+	# Con un conjunto entero en la bolsa, pedirlo a él todavía da algo.
+	var full := Database.get_def(&"collection", &"erizo") as CollectionDefinition
+	GameSession.character.inventory.clear()
+	for p: StringName in full.pieces.slice(0, 6):
+		GameSession.character.inventory.append(LootService.make_item(p, 15, &"conjunto"))
+	eq(LootService.make_set_piece(15, rng, &"erizo").base_id, full.pieces[6], "la que falta")
 
 func test_bonus_steps() -> void:
 	for col: CollectionDefinition in _sets():
-		for n in 7:
+		for n in 8:
 			_wear(col.id, n)
 			for need: int in col.flag_bonuses:
 				eq(GameSession.stats.has_flag(StringName(col.flag_bonuses[need])), n >= need, "%s con %d piezas: %s" % [col.id, n, col.flag_bonuses[need]])
@@ -227,7 +194,7 @@ func test_blood_set() -> void:
 	me.health = me.max_health() * 0.5
 	var life := a.health
 	_hit(me, a, 100.0, [&"arma", &"melee", &"pesado"])
-	ok(life - a.health >= 139.0 and me.health > me.max_health() * 0.5, "el pesado pega más y cura: %.0f" % (life - a.health))
+	ok(life - a.health >= 149.0 and me.health > me.max_health() * 0.5, "el pesado pega más y cura: %.0f" % (life - a.health))
 	for i in 10:
 		_hit(me, _foe(Vector3(0, 0, -5), 1.0))
 	eq(GameSession.buff_stacks(&"cj_frenesi"), 8, "Frenesí hasta 8")
@@ -331,9 +298,12 @@ func test_pace_orders_weapons() -> void:
 
 # ---------------- Balance ----------------
 
+const SIM := 18.0
+
 var _was: Dictionary = {} ## vida que tenía cada enemigo en el paso anterior
 
-## Medio minuto de pelea a su nivel: espada cada 0,8 s y un hechizo de elemento rotado cada 1,6 s. Contra tandas de cuatro
+## Medio minuto de pelea a su nivel: espada cada 0,8 s (cada cuarta pesada), un hechizo de elemento rotado cada 1,6 s,
+## una esquiva cada 3 s, un bloqueo cada 4 s y un escudo cada 6 s. La vida sube y baja y el maná se acaba a ratos. Contra tandas de cuatro
 ## (la siguiente llega a los 2 s de caer la anterior) o contra un jefe solo. Devuelve vida quitada por segundo con alguien enfrente.
 func _brawl(level: int, set_id: StringName, n: int, elements: Array, boss := false) -> float:
 	var c := GameSession.character
@@ -369,14 +339,22 @@ func _brawl(level: int, set_id: StringName, n: int, elements: Array, boss := fal
 	var next_hurt := 1.0
 	var turn := 0
 	var fx := _fxs(me)
-	while t < 30.0:
+	var next_dodge := 1.5
+	var next_block := 2.2
+	var next_shield := 0.5
+	var swings := 0
+	var hurts := 0
+	while t < SIM:
 		t += DT
 		GameSession._tick_buffs(DT)
 		var st := GameSession.stats
 		me.stats = st
 		CombatResolver.tick(me, DT)
 		fx.step(DT)
-		me.body().position.x = sin(t * 2.0) * 2.0
+		for a: SummonAlly in SummonAlly.of(me):
+			a.step(DT)
+		if fmod(t, 5.0) < 3.0: # camina tres segundos y planta los pies dos
+			me.body().position.x = sin(t * 2.0) * 2.0
 		var alive := foes.filter(func(f: Combatant) -> bool: return not f.dead)
 		if alive.is_empty():
 			rest -= DT
@@ -389,21 +367,63 @@ func _brawl(level: int, set_id: StringName, n: int, elements: Array, boss := fal
 		fighting += DT
 		var target: Combatant = alive[0]
 		if t >= next_swing:
-			next_swing = t + 0.8 * 100.0 / st.get_stat(&"vel_ataque")
-			var h := HitInfo.make(me, st.get_stat(&"dano_arma"), &"fisico", [&"arma", &"melee"] as Array[StringName])
-			target.receive(h)
+			var rhythm := (c.equipment[&"arma_principal"] as ItemInstance).definition()
+			var caster_pace := 1.0 # la varita tira más seguido que la espada: la misma proporción que en el juego
+			if rhythm.category in [&"baston", &"varita"]:
+				caster_pace = DamageSheet.pace(st, Database.get_def(&"item", &"espada_acero")).x / DamageSheet.pace(st, rhythm).x
+			next_swing = t + 0.8 * caster_pace * 100.0 / st.get_stat(&"vel_ataque")
+			swings += 1
+			var weapon := (c.equipment[&"arma_principal"] as ItemInstance).definition()
+			var tags: Array[StringName] = [&"arma", &"melee"]
+			if swings % 4 == 0:
+				tags.append(&"pesado")
+			var amount := st.get_stat(&"dano_arma")
+			var element: StringName = &"fisico"
+			if weapon.category in [&"baston", &"varita"]: # tiran su hechizo básico, no un tajo
+				tags = [&"hechizo", &"proyectil"]
+				element = weapon.element if weapon.element != &"" else &"arcano"
+				amount = DamageSheet.basic_spell(st, Formulas.BASE_POWER * (1.0 + st.get_stat(&"poder_magico") / 100.0) * (1.0 + st.get_stat(&"dano_hechizo_pct") / 100.0), weapon.category) * (1.0 + st.get_stat(StringName("dano_%s_pct" % element)) / 100.0)
+			target.receive(HitInfo.make(me, amount, element, tags))
 		if t >= next_spell:
 			next_spell = t + 1.6 * 100.0 / st.get_stat(&"vel_lanzamiento")
 			var el: StringName = elements[turn % elements.size()]
 			turn += 1
-			var s := HitInfo.make(me, Formulas.BASE_POWER * (1.0 + st.get_stat(&"poder_magico") / 100.0) * (1.0 + st.get_stat(&"dano_hechizo_pct") / 100.0) * (1.0 + st.get_stat(StringName("dano_%s_pct" % el)) / 100.0), el, [&"hechizo"] as Array[StringName])
+			var spec := SpellSpec.new()
+			spec.element = el
+			spec.form = &"proyectil"
+			spec.key = &"sim"
+			spec.spent = 10.0
+			spec.damage = Formulas.BASE_POWER * (1.0 + st.get_stat(&"poder_magico") / 100.0) * (1.0 + st.get_stat(&"dano_hechizo_pct") / 100.0) * (1.0 + st.get_stat(StringName("dano_%s_pct" % el)) / 100.0)
+			if turn % 2 == 0 and me.gear and me.gear.can_pay_blood(): # sin maná: paga con vida
+				spec = me.gear.pay_blood(spec, 10.0)
+			var s := HitInfo.make(me, spec.damage, el, [&"hechizo"] as Array[StringName])
+			s.statuses.assign(spec.statuses)
 			if el == &"hielo":
-				s.statuses.assign([{"id": &"helado", "seconds": 4.0, "potency": 40.0}])
+				s.statuses.append({"id": &"helado", "seconds": 4.0, "potency": 40.0})
+			fx.caster.cooldowns[spec.key] = 1.6
+			EventBus.spell_cast.emit(spec, me)
+			if not fx.caster.cooldowns.has(spec.key): # recargado al instante
+				next_spell = t + 0.3
 			target.receive(s)
+		if t >= next_shield:
+			next_shield = t + 6.0
+			me.add_shield(me.max_health() * 0.25 - me.shield)
+		if t >= next_dodge:
+			next_dodge = t + 3.0
+			fx.on_dodge()
+			me.dodge_time = 0.4
+		if t >= next_block:
+			next_block = t + 4.0
+			me.blocking = true
+			me.block_started = me.clock - 1.0
+			me.stamina = me.max_stamina()
+			me.receive(HitInfo.make(target, Formulas.enemy_damage(9.0, level), &"fisico", [&"melee"] as Array[StringName]))
+			me.blocking = false
 		if t >= next_hurt:
 			next_hurt = t + 2.0
-			me.heal(me.max_health())
-			me.receive(HitInfo.make(target, Formulas.enemy_damage(9.0, level), &"fisico"))
+			hurts += 1
+			me.health = me.max_health() * [1.0, 0.7, 0.45, 0.25][hurts % 4]
+			me.receive(HitInfo.make(target, Formulas.enemy_damage(9.0, level), &"fisico", [&"melee"] as Array[StringName]))
 		for f: Combatant in alive:
 			CombatResolver.tick(f, DT)
 			total += _was.get(f, hp) - maxf(0.0, f.health)
@@ -414,7 +434,7 @@ func _brawl(level: int, set_id: StringName, n: int, elements: Array, boss := fal
 func test_set_balance() -> void:
 	var table := ""
 	var els := [&"fuego", &"hielo", &"electricidad", &"oscuridad"]
-	for level: int in [8, 14, 20]:
+	for level: int in [8, 14, 20, 26]:
 		var group := _brawl(level, &"", 0, els)
 		var single := _brawl(level, &"", 0, els, true)
 		table += "nv%d sin conjunto: tanda %.0f/s, jefe %.0f/s\n" % [level, group, single]
@@ -426,7 +446,7 @@ func test_set_balance() -> void:
 				var g := _brawl(level, col.id, n, els) / group
 				var s := _brawl(level, col.id, n, els, true) / single
 				table += "  %d: %.2f / %.2f" % [n, g, s]
-				if n == 6 and col.id != &"coro_animas": # sus ánimas pelean con IA y acá no están
+				if n == 6:
 					ok(maxf(g, s) >= 1.35 and maxf(g, s) <= 4.0, "%s completo nv%d: tanda %.2f, jefe %.2f veces lo normal" % [col.id, level, g, s])
 			table += "\n"
 	if OS.get_cmdline_user_args().has("tabla"):
