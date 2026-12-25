@@ -8,7 +8,10 @@ signal dismounted()
 
 const EYE := 0.6 ## ojos por encima del asiento
 const AHEAD := 0.35 ## el animal se dibuja un poco adelante: así se le ven la cabeza y las orejas
+const HIPS := 1.0 ## altura de la cadera del jinete en su pose
 const HOLD := 0.35
+const FIGHT := PlayerCommand.ATTACK | PlayerCommand.SECONDARY | PlayerCommand.SKILL_Q | PlayerCommand.SKILL_E | PlayerCommand.ULTIMATE \
+	| PlayerCommand.SLOT_1 | PlayerCommand.SLOT_2 | PlayerCommand.SLOT_3 | PlayerCommand.SLOT_4
 const REACH := 4.0 ## a esta distancia un toque ya sube
 const LOST := 60.0
 const THROW := 0.14 ## parte de la vida máxima que tira al jinete de un golpe
@@ -32,6 +35,7 @@ var _bank := 0.0
 var _air := 0.0 ## 0 en tierra, 1 volando: el cuerpo gira alrededor de las patas o de los ojos del jinete
 var _slope := Vector3.UP
 var _was_floor := true
+var _left := Vector3.ZERO ## de dónde despegó
 var _warned := 0.0
 var _eye := Player.EYE_HEIGHT
 var _foot_shape: Shape3D
@@ -77,10 +81,15 @@ func key(pressed: bool, released: bool, held: bool, delta: float) -> void:
 func tap() -> void:
 	if active():
 		dismount()
-	elif is_instance_valid(actor) and actor.global_position.distance_to(player.global_position) < REACH + actor.reach():
+	elif is_instance_valid(actor) and actor.global_position.distance_to(player.global_position) < REACH + actor.reach() and _in_sight(actor):
 		mount(actor.id)
 	else:
 		whistle()
+
+## Del otro lado de una pared no se sube.
+func _in_sight(a: MountActor) -> bool:
+	var ray := PhysicsRayQueryParameters3D.create(player.eye_position(), a.global_position + Vector3.UP * 1.2, 1, [player.get_rid()])
+	return player.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
 func why_not() -> String:
 	if not Mounts.any_owned():
@@ -114,6 +123,7 @@ func whistle(which: StringName = &"") -> void:
 
 ## Un animal que se acaba de ganar: queda ahí parado, listo para subir.
 func adopt(which: StringName, with: MountLook, at: Vector3, yaw: float) -> void:
+	dismount()
 	if is_instance_valid(actor):
 		actor.leave()
 	GameSession.set_flag(Mounts.flag(which), true)
@@ -124,9 +134,13 @@ func adopt(which: StringName, with: MountLook, at: Vector3, yaw: float) -> void:
 
 # ---------------- Subir y bajar ----------------
 
-func mount(which: StringName) -> void:
+func mount(which: StringName, from: MountActor = null) -> void:
 	if active() or player.dead:
 		return
+	if from != null and from != actor:
+		if is_instance_valid(actor):
+			actor.leave()
+		actor = from
 	id = which
 	var def: Dictionary = Mounts.DEFS[id]
 	heading = player.look_yaw
@@ -141,6 +155,7 @@ func mount(which: StringName) -> void:
 		look = MountLook.make(which)
 	actor = null
 	look.top_level = true
+	look.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF # se ubica cuadro a cuadro, como la cámara
 	player.add_child(look)
 	pace = 0.0
 	breath = 1.0
@@ -296,6 +311,7 @@ func _step_sound() -> void:
 # ---------------- Volar ----------------
 
 func _take_off() -> void:
+	_left = player.global_position
 	flying = true
 	player.velocity.y = 7.5
 	pace = maxf(pace, 5.0)
@@ -435,6 +451,9 @@ func _process(delta: float) -> void:
 		tilt = Basis.looking_at(fwd, _slope.lerp(Vector3.UP, 0.4).normalized())
 		look.gait(pace, delta, _burst > 0.0 and id == &"buey")
 	look.global_transform = Transform3D(tilt, at - tilt.z * AHEAD + (Vector3.UP - tilt.y) * (Mounts.seat(id).y + EYE) * _air)
+	player.body.global_transform = Transform3D(tilt, look.global_transform * Vector3(0, Mounts.seat(id).y - HIPS, 0) + tilt.z * AHEAD)
+	player.body.play(&"montado")
+	player.body.looking_back = absf(angle_difference(heading, player.look_yaw)) > 0.8
 
 ## Alto se abre la niebla y se ve el continente.
 func _haze(delta: float) -> void:
@@ -456,9 +475,24 @@ func _chip() -> void:
 		text += " · %d s" % ceili(_cd)
 	GameSession.add_buff(&"montura", {}, 1.0, text)
 
-## Dónde guardar la partida: en el aire, el piso de abajo.
+## Dónde guardar la partida: en el aire, el piso de abajo si se puede estar parado ahí; si no, donde despegó.
 func save_position() -> Vector3:
 	var p := player.global_position
-	if flying:
-		p.y = maxf(World.ground_y(p), 0.0) + 0.1
-	return p
+	if not flying:
+		return p
+	var ground := World.ground_y(p)
+	var hit := player.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(p, p + Vector3.DOWN * 400.0, 1, [player.get_rid()]))
+	if hit.is_empty() or hit.normal.y < 0.8 or absf(hit.position.y - ground) > 0.5 or ground < 0.0:
+		return _left
+	return hit.position + Vector3.UP * 0.1
+
+## En el aire las manos van en las riendas: pelear desde arriba dejaría a todos sin respuesta.
+func hands(cmd: PlayerCommand) -> PlayerCommand:
+	if not flying:
+		return cmd
+	if cmd.buttons & FIGHT and _warned <= 0.0:
+		_warned = 6.0
+		EventBus.toast.emit("En el aire no se pelea: %s para la ráfaga, o bajá a tierra." % UiKit.key_label(&"esquivar"), &"info")
+	var c := PlayerCommand.from_dict(cmd.to_dict())
+	c.buttons &= ~FIGHT
+	return c

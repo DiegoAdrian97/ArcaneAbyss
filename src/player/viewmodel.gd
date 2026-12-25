@@ -156,9 +156,11 @@ func refresh_weapons() -> void:
 	if main:
 		var arm := arms[1] if _kind == &"arco" else arms[0]
 		arm.weapon = _weapon(main.definition(), _kind, combat.weapon_element())
+		SetColors.tint_weapon(arm.weapon, main.definition())
 		arm.hand.add_child(arm.weapon)
 	if _shield and _kind != &"arco":
 		arms[1].weapon = _weapon(combat.item_in(&"arma_secundaria").definition(), &"escudo", &"")
+		SetColors.tint_weapon(arms[1].weapon, combat.item_in(&"arma_secundaria").definition())
 		arms[1].hand.add_child(arms[1].weapon)
 	if _kind == &"arco":
 		# La flecha calzada apunta al frente desde la mano de la cuerda.
@@ -302,6 +304,10 @@ func _load_arms_glb() -> void:
 	for mi: Node in scene.find_children("*", "MeshInstance3D", true, false):
 		(mi as MeshInstance3D).extra_cull_margin = 2.0
 	_read_finger_poses(scene)
+	var gloves := func(_s: StringName = &"") -> void: SetColors.tint_arms(scene, GameSession.character.equipment.get(&"manos"))
+	EventBus.equipment_changed.connect(gloves)
+	scene.tree_exiting.connect(func() -> void: EventBus.equipment_changed.disconnect(gloves))
+	gloves.call()
 	for arm in arms:
 		for mi: Node in arm.hand.find_children("*", "MeshInstance3D", true, false) + arm.forearm.find_children("*", "MeshInstance3D", true, false):
 			(mi as MeshInstance3D).visible = false

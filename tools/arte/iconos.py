@@ -21,7 +21,7 @@ import arma  # noqa: E402
 
 SALIDA = os.path.join(arma.RAIZ, "assets/textures/iconos")
 ARMAS = os.path.join(arma.RAIZ, "assets/models/armas")
-PREV = "/home/claude/prev/armas"
+PREV = "/home/claude/prev/iconos"
 RAREZA = {"legendario": "ff8a2a", "mitico": "e0335a"}
 
 
@@ -43,7 +43,8 @@ def _luces():
         o.rotation_euler = Vector(d).normalized().to_track_quat("Z", "Y").to_euler()
 
 
-def render_escena(ruta, tam, muestras=32, inclinacion=35.0, giro=None, margen=.90, contorno=True, color_halo=None):
+def render_escena(ruta, tam, muestras=32, inclinacion=35.0, giro=None, margen=.90, contorno=True, color_halo=None,
+                  plano=False):
     """Encuadra todas las mallas de la escena en vista 3/4 ortográfica y guarda PNG transparente."""
     sc = bpy.context.scene
     mallas = [o for o in sc.collection.all_objects if o.type == "MESH"]
@@ -86,8 +87,14 @@ def render_escena(ruta, tam, muestras=32, inclinacion=35.0, giro=None, margen=.9
     sc.render.resolution_x, sc.render.resolution_y = w, h
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_mode = "RGBA"
-    sc.view_settings.view_transform = "AgX"
-    sc.view_settings.look = "AgX - Medium High Contrast"
+    if plano:  # sin curva: el teñido en 2D necesita los valores tal cual
+        sc.view_settings.view_transform = "Standard"
+        for o in sc.collection.all_objects:
+            if o.type == "LIGHT":
+                o.data.energy *= 0.6
+    else:
+        sc.view_settings.view_transform = "AgX"
+        sc.view_settings.look = "AgX - Medium High Contrast"
     sc.render.filepath = ruta
     bpy.ops.render.render(write_still=True)
     if contorno:
@@ -117,19 +124,19 @@ def render_glb(glb, ruta, tam=(256, 256), **kw):
 
 
 def items():
-    """id -> ruta del .tres de cada objeto."""
+    """id -> texto del .tres de cada objeto."""
     out = {}
     for f in sorted(glob.glob(os.path.join(arma.RAIZ, "data/item/*.tres"))):
         out[os.path.splitext(os.path.basename(f))[0]] = open(f, encoding="utf-8").read()
     return out
 
 
-def hoja(ids, ruta, col=12):
-    """Hoja de control: cada ícono a 128 y a 48 px."""
+def hoja(ids, ruta, col=16):
+    """Hoja de control: cada ícono a 96 y a 48 px."""
     from PIL import ImageDraw
     col = min(col, len(ids))
     filas = math.ceil(len(ids) / col)
-    c = 132
+    c = 104
     img = Image.new("RGB", (col * c, filas * (c + 62)), (34, 31, 38))
     d = ImageDraw.Draw(img)
     for i, k in enumerate(ids):
@@ -138,12 +145,20 @@ def hoja(ids, ruta, col=12):
             continue
         im = Image.open(p).convert("RGBA")
         x, y = (i % col) * c, (i // col) * (c + 62)
-        g, s = im.resize((128, 128), Image.LANCZOS), im.resize((48, 48), Image.LANCZOS)
-        img.paste(g, (x + 2, y), g)
-        d.rectangle((x + 41, y + 129, x + 91, y + 179), fill=(52, 46, 52))
-        img.paste(s, (x + 42, y + 130), s)
-        d.text((x + 3, y + 181), k[:21], fill=(215, 210, 220))
+        g, s = im.resize((96, 96), Image.LANCZOS), im.resize((48, 48), Image.LANCZOS)
+        img.paste(g, (x + 4, y), g)
+        d.rectangle((x + 27, y + 100, x + 77, y + 150), fill=(52, 46, 52))
+        img.paste(s, (x + 28, y + 101), s)
+        d.text((x + 3, y + 153), k.replace("cj_", "")[:17], fill=(215, 210, 220))
     img.save(ruta)
+
+
+def _importar(ruta):
+    """.import del icono: sin pérdida y con mipmaps (se ve a 48 px)."""
+    if not os.path.exists(ruta + ".import"):
+        open(ruta + ".import", "w").write(
+            '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[deps]\n\nsource_file="res://%s"\n\n'
+            '[params]\n\ncompress/mode=0\nmipmaps/generate=true\ndetect_3d/compress_to=0\n' % os.path.relpath(ruta, arma.RAIZ))
 
 
 def main():
@@ -153,30 +168,56 @@ def main():
     ap.add_argument("--solo-hoja", action="store_true")
     a = ap.parse_args(sys.argv[1:])
     os.makedirs(SALIDA, exist_ok=True)
+    import iconos_modelos as im
+    os.makedirs(im.TMP, exist_ok=True)
     todos = items()
-    ids = a.ids or list(todos)
-    if not a.solo_hoja:
-        import iconos_modelos
-        for k in ids:
-            txt = todos.get(k, "")
-            png = os.path.join(SALIDA, k + ".png")
-            modelo = re.search(r'model_path = "res://assets/models/armas/(\w+)\.glb"', txt)
-            nombre = modelo.group(1) if modelo else k
-            glb = os.path.join(ARMAS, nombre + ".glb")
-            color = next((c for r, c in (("abismo", RAREZA["mitico"]), ("custodio", RAREZA["legendario"]),
-                                         ("baston_vacio", RAREZA["legendario"]), ("espada_ceniza", RAREZA["legendario"]))
-                          if r in k), None)
-            if os.path.exists(glb):
+    ids = a.ids or list(todos) + im.MATERIALES
+    hechos = set()  # renders compartidos por muchos ids (una pieza o un GLB)
+    for k in [] if a.solo_hoja else ids:
+        txt = todos.get(k, "")
+        png = os.path.join(SALIDA, k + ".png")
+        slot, clase = im.campo(txt, "slot"), im.clase_de(txt)
+        halo = im.KIND[clase][2] if clase else None
+        modelo = re.search(r'model_path = "res://assets/models/armas/(\w+)\.glb"', txt)
+        if slot in ("cabeza", "torso", "manos", "piernas", "botas"):
+            fam = next((f for f in im.COMUN if '&"%s"' % f in txt), "tunica" if k.startswith("tunica") else "cuero")
+            n = k.rsplit("_", 1)[-1]
+            v = 1 if im.campo(txt, "collection") or (n.isdigit() and int(n) >= 3) else 0
+            pieza = f"{fam}_{slot}_{v}"
+            if pieza not in hechos:
+                im.render_pieza(pieza, render_escena)
+                hechos.add(pieza)
+            im.componer(pieza, txt, "", png)
+            _halo(png, halo)
+        elif modelo and os.path.exists(os.path.join(ARMAS, modelo.group(1) + ".glb")):
+            nombre = modelo.group(1)
+            base = f"{im.TMP}/glb_{nombre}.png"
+            if base not in hechos:
                 incl = 18 if nombre.startswith(("escudo", "grimorio", "orbe")) else 40
-                render_glb(glb, png, inclinacion=incl, color_halo=color)
-            else:
-                bpy.ops.wm.read_factory_settings(use_empty=True)
-                opciones = iconos_modelos.construir(k, txt)
-                if opciones is None:
-                    print("SIN_MODELO", k)
-                    continue
-                render_escena(png, (256, 256), **opciones)
-            print("ICONO", k, flush=True)
+                render_glb(os.path.join(ARMAS, nombre + ".glb"), base, inclinacion=incl, contorno=False)
+                hechos.add(base)
+            img = Image.open(base).convert("RGBA")
+            if clase:  # mismo velo de color que en la mano
+                tono = halo if clase == "animas" else im.KIND[clase][1]
+                alfa = img.getchannel("A")
+                velado = ImageChops.multiply(img.convert("RGB"), Image.new("RGB", img.size, "#" + tono))
+                img = Image.blend(img.convert("RGB"), velado, .5).point(lambda x: min(255, int(x * 1.18))).convert("RGBA")
+                img.putalpha(alfa)
+            img.save(png)
+            if not clase:
+                halo = next((c for r, c in (("abismo", RAREZA["mitico"]), ("custodio", RAREZA["legendario"]),
+                                            ("baston_vacio", RAREZA["legendario"]), ("espada_ceniza", RAREZA["legendario"]))
+                             if r in k), None)
+            _halo(png, halo)
+        else:
+            bpy.ops.wm.read_factory_settings(use_empty=True)
+            opciones = im.construir(k, txt)
+            if opciones is None:
+                print("SIN_MODELO", k)
+                continue
+            render_escena(png, (256, 256), **opciones)
+        _importar(png)
+        print("ICONO", k, flush=True)
     if a.hoja or a.solo_hoja:
         os.makedirs(PREV, exist_ok=True)
         hoja(ids, os.path.join(PREV, "iconos.png"))

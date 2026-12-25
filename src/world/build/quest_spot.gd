@@ -269,7 +269,11 @@ func _plank(at: Vector3, size: Vector3, roll: float) -> MeshInstance3D:
 func _refresh() -> void:
 	var target := quest_id if quest_id != &"" else uid
 	var wanted := false
+	var soon := false
 	for q: StringName in QuestService.active_quests():
+		if ANIMALS.has(look): # el animal ya está ahí mientras se despeja el lugar
+			var steps: Array = (Database.get_def(&"quest", q) as QuestDefinition).steps
+			soon = soon or steps.slice(int(GameSession.character.quests[q][&"step"])).any(func(s: QuestStep) -> bool: return s.target == target)
 		var step := QuestService.current_step(q)
 		if step != null and (step.target == target or (tutorial != &"" and step.target == tutorial)):
 			wanted = true
@@ -278,12 +282,13 @@ func _refresh() -> void:
 	_visual.visible = not (is_done() and look in GONE)
 	# El animal se carga recién cuando alguien lo busca.
 	if ANIMALS.has(look):
-		if enabled and _animal == null:
+		soon = soon and not is_done()
+		if soon and _animal == null:
 			_animal = MountLook.make(ANIMALS[look])
 			_visual.add_child(_animal)
 			_animal.loop(&"idle")
 		if look != "jaula":
-			_visual.visible = enabled
+			_visual.visible = soon
 	if _lit:
 		_lit.visible = is_done() if look in LIGHTS_UP else not is_done()
 

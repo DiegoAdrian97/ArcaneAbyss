@@ -1,12 +1,12 @@
 extends Node
 ## Autoload SaveService: JSON versionado con escritura segura (tmp → verificar → bak → reemplazo).
 
-const SCHEMA := 1
+const SCHEMA := 2
 const SLOTS := 3
 const AUTOSAVE_SECONDS := 180.0
 
 ## versión origen -> Callable(data: Dictionary) -> Dictionary que la sube en 1.
-var migrations: Dictionary[int, Callable] = {}
+var migrations: Dictionary[int, Callable] = {1: _to_continent}
 var dir := "user://saves"
 var autosave_enabled := true
 var _timer := 0.0
@@ -107,6 +107,23 @@ func _parse(file: String) -> Dictionary:
 	if not (d.get("character") is Dictionary and d.get("world") is Dictionary) or int(d.get("schema", -1)) > SCHEMA:
 		return {}
 	return d
+
+## La ciudad dejó de estar en el origen: lo guardado con sus metros viejos se corre a su lugar del mapa.
+func _to_continent(data: Dictionary) -> Dictionary:
+	var moved := func(pos: Variant) -> Variant:
+		if pos is Array and pos.size() == 3 and float(pos[2]) < 252.0:
+			pos[2] = float(pos[2]) + Continent.origin_of(&"ciudad").z
+		return pos
+	var world: Dictionary = data.get("world", {})
+	if world.get("region") == "ciudad":
+		moved.call(world.get("position"))
+	var flags: Dictionary = world.get("flags", {})
+	var spots: Array = (flags.get(String(LootDrop.PENDING), {}) as Dictionary).values()
+	spots.append_array(flags.keys().filter(func(k: String) -> bool: return k.begins_with(Shrine.KEY)).map(func(k: String) -> Variant: return flags[k]))
+	for d: Variant in spots:
+		if d is Dictionary and d.get("region") == "ciudad":
+			moved.call(d.get("pos"))
+	return data
 
 func migrate(data: Dictionary) -> Dictionary:
 	var v := int(data.get("schema", 0))

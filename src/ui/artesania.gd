@@ -111,6 +111,9 @@ func _show_recipe() -> void:
 		_detail.add_child(UiKit.wrap_label(r.description, UiKit.SMALL + 1, UiKit.ASH, 0.0, UiKit.italic()))
 	var item := Database.get_def(&"item", r.output_item) as ItemDefinition
 	if item:
+		var big := UiIcon.item(item, 112.0)
+		big.size_flags_horizontal = SIZE_SHRINK_CENTER
+		_detail.add_child(big)
 		_detail.add_child(U.line("Produce", "%s%s, %s" % [item.display_name, " ×%d" % r.output_count if r.output_count > 1 else "",
 			String(UiKit.RARITY_NAMES[r.output_rarity]).to_lower()], UiKit.RARITY[r.output_rarity]))
 		for s: StringName in item.base_stats:

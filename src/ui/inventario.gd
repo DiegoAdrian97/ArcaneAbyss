@@ -1,5 +1,5 @@
 extends UiScreen
-## Inventory: silhouette with 10 slots, 40-slot grid, detail panel with instant comparison.
+## Inventory: the dressed character between 10 slots, 40-slot grid, detail panel with instant comparison.
 
 const U := preload("res://src/ui/ui2.gd")
 const EQUIP_LEFT: Array[StringName] = [&"cabeza", &"torso", &"manos", &"piernas", &"botas"]
@@ -60,8 +60,11 @@ func _fill() -> void:
 
 	_equip = Control.new()
 	_equip.custom_minimum_size = Vector2(430, 660)
-	_equip.draw.connect(_draw_figure)
 	row.add_child(_equip)
+	var figure := UiFigure.new(Vector2(430, 640)) # debajo de los casilleros: las armas no se recortan
+	figure.name = "figura"
+	figure.dress(c.equipment)
+	_equip.add_child(figure)
 	for side in 2:
 		var list := EQUIP_LEFT if side == 0 else EQUIP_RIGHT
 		for i in list.size():
@@ -154,21 +157,6 @@ func _fill() -> void:
 	hint("F", "Favorito")
 	hint("X", "Basura")
 	hint("Supr", "Desmontar")
-
-func _draw_figure() -> void:
-	# Hooded figure in one unclosed brass stroke between the two slot columns.
-	var o := Vector2(215, 0)
-	var half := [Vector2(0, 40), Vector2(38, 56), Vector2(52, 108), Vector2(34, 150), Vector2(82, 176), Vector2(96, 290),
-		Vector2(78, 372), Vector2(66, 362), Vector2(68, 262), Vector2(54, 228), Vector2(48, 330), Vector2(66, 420), Vector2(60, 590), Vector2(22, 590), Vector2(0, 430)]
-	var pts := PackedVector2Array()
-	for p: Vector2 in half:
-		pts.append(o + p)
-	for i in range(half.size() - 2, 1, -1):
-		pts.append(o + Vector2(-half[i].x, half[i].y))
-	_equip.draw_colored_polygon(pts, Color(UiKit.SLATE, 0.7))
-	_equip.draw_polyline(pts, Color(UiKit.BRASS_DIM, 0.9), 1.5, true)
-	_equip.draw_arc(o + Vector2(0, 112), 27, -0.3, PI * 1.6, 24, Color(UiKit.BRASS_DIM, 0.9), 1.5, true)
-	_equip.draw_polyline([o + Vector2(3, 185), o + Vector2(-5, 214), o + Vector2(6, 228), o + Vector2(-2, 262)], Color(UiKit.FRACTURE, 0.8), 2.0, true)
 
 func _resources() -> Control:
 	var c := GameSession.character

@@ -10,6 +10,9 @@ const LOADING := "res://scenes/ui/carga.tscn"
 
 var busy := false
 
+func _exit_tree() -> void: # solo pasa al cerrar el juego
+	Continent.finish()
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 

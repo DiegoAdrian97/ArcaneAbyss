@@ -20,6 +20,7 @@ var _held: Dictionary[String, Resource] = {}
 var _tick := 0.0
 var _task := -1 ## hilo que arma la región que viene
 var _coming: Array[Region] = []
+static var _orphans: Dictionary[int, Array] = {} ## tarea -> regiones que nadie espera
 var _loose: Array[Array] = [] ## [nodo, padre] que todavía no entraron
 var _walls: Dictionary[String, StaticBody3D] = {}
 
@@ -66,11 +67,25 @@ func _exit_tree() -> void:
 
 ## Sin esperar: el hilo necesita al cuadro principal para crear mallas, y esperarlo acá los traba a los dos.
 static func _discard(task: int, box: Array[Region]) -> void:
-	while not WorkerThreadPool.is_task_completed(task):
+	_orphans[task] = box
+	while _orphans.has(task) and not WorkerThreadPool.is_task_completed(task):
 		await (Engine.get_main_loop() as SceneTree).process_frame
-	WorkerThreadPool.wait_for_task_completion(task)
-	for r in box:
-		r.free()
+	_bury(task)
+
+static func _bury(task: int) -> void:
+	if _orphans.has(task):
+		WorkerThreadPool.wait_for_task_completion(task)
+		for r: Region in _orphans[task]:
+			r.free()
+		_orphans.erase(task)
+
+## Al cerrar el juego ya no hay cuadros: se atiende al dibujo a mano para que el hilo pueda terminar.
+static func finish() -> void:
+	for task: int in _orphans.keys():
+		while not WorkerThreadPool.is_task_completed(task):
+			RenderingServer.force_sync()
+			OS.delay_msec(1)
+		_bury(task)
 
 func height_at(x: float, z: float) -> float:
 	for r: Region in regions.values():

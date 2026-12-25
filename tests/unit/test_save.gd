@@ -89,7 +89,7 @@ func test_migration_and_tolerance() -> void:
 	eq(GameSession.character.name, "Beto", "campo migrado")
 	eq(GameSession.character.level, 1, "faltantes con valor por defecto")
 	eq(GameSession.world.region, &"valle", "mundo por defecto")
-	SaveService.migrations.clear()
+	SaveService.migrations.erase(0)
 	_corrupt(SaveService.path(1), JSON.stringify({"schema": 99, "character": {}, "world": {}}))
 	eq(SaveService.load(1), ERR_FILE_CORRUPT, "versión futura")
 	_clean()
@@ -102,3 +102,14 @@ func test_followed_quest_survives_save() -> void:
 	eq(SaveService.save(1), OK, "guardar")
 	eq(SaveService.load(1), OK, "cargar")
 	eq(QuestService.active_quests()[0], &"s2_herramientas", "la misión seguida sigue primera")
+
+## Una partida de antes del continente, guardada en la ciudad, aparece en la ciudad.
+func test_old_city_save_moves_with_the_city() -> void:
+	var old := {"schema": 1, "world": {"region": "ciudad", "position": [10.0, 16.0, -40.0], "flags": {
+		"botin_pendiente": {"a": {"region": "ciudad", "pos": [1.0, 2.0, 3.0]}, "b": {"region": "valle", "pos": [1.0, 2.0, 3.0]}},
+		"santuario:ciudad/x": {"region": "ciudad", "pos": [5.0, 2.0, 100.0]}, "santuario:valle/x": {"region": "valle", "pos": [5.0, 2.0, 100.0]}}}}
+	var w: Dictionary = SaveService.migrate(old).world
+	eq(Continent.at(JsonUtil.vec3(w.position)), &"ciudad", "el jugador")
+	eq(w.position[2], 472.0, "metros del jugador")
+	eq([w.flags.botin_pendiente.a.pos[2], w.flags.botin_pendiente.b.pos[2]], [515.0, 3.0], "botín")
+	eq([w.flags["santuario:ciudad/x"].pos[2], w.flags["santuario:valle/x"].pos[2]], [612.0, 100.0], "santuarios")

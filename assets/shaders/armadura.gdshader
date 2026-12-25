@@ -1,0 +1,47 @@
+// Ropa y armaduras teñibles: una textura por familia y los colores por instancia (conjuntos).
+// Máscara: R tela, G ribete y gemas (brillan), B metal y cuero (solo se viran).
+// tools/arte/iconos_modelos.py repite esta mezcla en 2D: si cambia acá, cambiarla allá.
+shader_type spatial;
+render_mode cull_disabled;
+
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap;
+uniform sampler2D orm_tex : filter_linear_mipmap;
+uniform sampler2D mascara_tex : hint_default_black, filter_linear_mipmap;
+
+instance uniform vec4 tela : source_color = vec4(0.25, 0.25, 0.25, 1.0);
+instance uniform vec4 ribete : source_color = vec4(0.25, 0.25, 0.25, 1.0);
+instance uniform vec4 brillo : source_color = vec4(0.0);
+instance uniform vec4 virado : source_color = vec4(1.0, 1.0, 1.0, 0.0);
+instance uniform float irisado = 0.0;
+
+varying vec3 en_modelo;
+
+void vertex() {
+	en_modelo = VERTEX;
+}
+
+void fragment() {
+	vec3 a = texture(albedo_tex, UV).rgb;
+	vec3 m = texture(mascara_tex, UV).rgb;
+	float l = dot(a, vec3(0.2126, 0.7152, 0.0722)) / 0.25; // las zonas teñibles se hornean en gris medio
+	vec3 t = tela.rgb;
+	vec3 r = ribete.rgb;
+	if (irisado > 0.0) {
+		float h = en_modelo.y * 1.4 + en_modelo.x * 0.9 + dot(NORMAL, VIEW) * 0.6;
+		vec3 iris = 0.5 + 0.5 * cos(6.2832 * (h + vec3(0.0, 0.33, 0.67)));
+		r = mix(r, iris * 0.6, irisado);
+		t = mix(t, iris * 0.06, irisado * 0.7);
+	}
+	a = mix(a, t * l, m.r);
+	a = mix(a, r * l, m.g);
+	a = mix(a, a * virado.rgb / max(max(virado.r, virado.g), max(virado.b, 0.01)), m.b * virado.a);
+	vec3 orm = texture(orm_tex, UV).rgb;
+	ALBEDO = a;
+	AO = orm.r;
+	ROUGHNESS = orm.g;
+	METALLIC = orm.b * 0.75; // bajo techo no hay cielo que reflejar: metal puro se ve negro
+	NORMAL_MAP = texture(normal_tex, UV).rgb;
+	vec3 glow = irisado > 0.0 ? r : brillo.rgb;
+	EMISSION = glow * (m.g * l * l * brillo.a);
+}

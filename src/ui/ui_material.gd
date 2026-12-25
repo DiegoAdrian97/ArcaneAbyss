@@ -48,8 +48,9 @@ func _draw() -> void:
 	draw_polyline([Vector2(b.x - 12, a.y + 1), a + Vector2.ONE, Vector2(a.x + 1, b.y - 1), b - Vector2.ONE, Vector2(b.x - 1, a.y + 9)], Color(UiKit.BRASS_DIM, 1.0 if on else 0.55), 1.0)
 	if on:
 		draw_rect(box.grow(-4), Color(color, 0.1))
-	var key := id if UiGlyphs.MATERIALS.has(id) else &"fragmento"
-	UiGlyphs.stroke(self, UiGlyphs.MATERIALS[key], box.get_center() + Vector2(0, -5), px * 0.27, color if on else Color(UiKit.BRASS_DIM, 0.6), 2.0)
+	if not UiGlyphs.painted(self, UiGlyphs.icon(id), box.get_center() + Vector2(0, -5), px * 0.86, not on):
+		var key := id if UiGlyphs.MATERIALS.has(id) else &"fragmento"
+		UiGlyphs.stroke(self, UiGlyphs.MATERIALS[key], box.get_center() + Vector2(0, -5), px * 0.27, color if on else Color(UiKit.BRASS_DIM, 0.6), 2.0)
 	draw_string(UiKit.bold(), Vector2(a.x, b.y - 7), str(count), HORIZONTAL_ALIGNMENT_RIGHT, px - 8, UiKit.fs(20), UiKit.BONE if on else UiKit.ASH)
 	draw_string(UiKit.font(), Vector2(0, px + 4 + UiKit.fs(19)), String(UiKit.RESOURCE_NAMES.get(id, String(id).capitalize())).replace("Fragmento de ", "Frag. de ").replace("Fragmento ", "Frag. "),
 		HORIZONTAL_ALIGNMENT_CENTER, size.x, UiKit.fs(18), UiKit.BONE if on else UiKit.ASH)

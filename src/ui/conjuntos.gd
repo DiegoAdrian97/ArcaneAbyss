@@ -7,6 +7,7 @@ const KINDS := {&"veneno": "Veneno", &"sangrado": "Sangrado", &"fuego": "Fuego",
 
 var selected: StringName
 var _detail: VBoxContainer
+var _figure: UiFigure
 
 func _init() -> void:
 	title = "Conjuntos"
@@ -71,7 +72,13 @@ func _fill() -> void:
 	panel.size_flags_horizontal = SIZE_EXPAND_FILL
 	row.add_child(panel)
 	_detail = UiKit.vbox(8)
-	panel.add_child(UiKit.scroll(_detail))
+	var split := UiKit.hbox(8)
+	panel.add_child(split)
+	var scroll := UiKit.scroll(_detail)
+	scroll.size_flags_horizontal = SIZE_EXPAND_FILL
+	split.add_child(scroll)
+	_figure = UiFigure.new(Vector2(300, 620)) # el personaje con el conjunto completo
+	split.add_child(_figure)
 	_show_detail()
 	hint("Enter", "Ver")
 
@@ -93,12 +100,20 @@ func _show_detail() -> void:
 	_detail.add_child(UiKit.wrap_label(col.display_name, UiKit.H2, green, 0.0, UiKit.display()))
 	_detail.add_child(UiKit.wrap_label("%s, desde el nivel %d" % [KINDS.get(col.kind, ""), col.min_level], UiKit.SMALL, UiKit.ASH))
 	_detail.add_child(UiKit.wrap_label(col.description, UiKit.BODY, UiKit.BONE, 0.0, UiKit.italic()))
+	var outfit := {}
+	for p: StringName in col.pieces:
+		var piece := ItemInstance.new()
+		piece.base_id = p
+		piece.rarity = &"conjunto"
+		outfit[piece.definition().slot] = piece
+	_figure.dress(outfit)
 	_detail.add_child(UiKit.rule())
 	for p: StringName in col.pieces:
 		var d := Database.get_def(&"item", p) as ItemDefinition
 		var state := "Falta" if not mine.has(p) else ("Puesta" if mine[p] else "La tenés")
 		var tint: Color = UiKit.ASH if not mine.has(p) else (green if mine[p] else UiKit.BONE)
 		var line := UiKit.hbox(12)
+		line.add_child(UiIcon.item(d, 52.0, tint))
 		line.add_child(UiKit.wrap_label("%s (%s)" % [d.display_name, String(UiKit.SLOT_NAMES[d.slot]).to_lower()], UiKit.SMALL + 1, tint))
 		line.add_child(UiKit.label(state, UiKit.SMALL + 1, tint, UiKit.bold()))
 		_detail.add_child(line)

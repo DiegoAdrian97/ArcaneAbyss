@@ -29,7 +29,7 @@ const ACTIONS := {
 static var spare_key: String = "k:" + OS.get_keycode_string(KEY_ALT if OS.get_name() == "macOS" else KEY_CTRL)
 
 ## Versión del cfg: sube cuando hay que corregir algo guardado.
-const CFG_VERSION := 3
+const CFG_VERSION := 4
 
 var path := "user://settings.cfg"
 var _values: Dictionary = {}
@@ -63,6 +63,8 @@ func load_settings() -> void:
 		# v3: el diario pasó de J a L. Solo si seguía en J y la L no está tomada por otra cosa.
 		if int(cfg.get_value("meta", "version", 1)) < 3 and _binds[&"misiones"] == "k:J" and conflict(&"misiones", "k:L") == &"":
 			_binds[&"misiones"] = "k:L"
+		if int(cfg.get_value("meta", "version", 1)) < 4 and conflict(&"montura", _binds[&"montura"]) != &"":
+			_binds[&"montura"] = ""
 	for action: StringName in ACTIONS:
 		_apply_bind(action)
 	_apply_window()

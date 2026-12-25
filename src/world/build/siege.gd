@@ -10,11 +10,12 @@ const LEAVE := 95.0 ## Alejarse tanto lo abandona: hay que empezar de nuevo.
 ## De dónde salen, respecto de este lugar.
 @export var from: Vector3
 
-var _director := EncounterDirector.new()
+var _director: EncounterDirector
 
 
 func _setup() -> void:
 	super()
+	_director = EncounterDirector.new()
 	_director.name = "Oleadas"
 	_director.waves = waves
 	_director.level = level

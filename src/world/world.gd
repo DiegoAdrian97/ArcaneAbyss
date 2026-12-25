@@ -82,6 +82,10 @@ func region_def() -> RegionDefinition:
 func load_region(id: StringName, entry: StringName = &"inicio") -> void:
 	clear()
 	await _let_go()
+	if entry == &"guardado" and Continent.built().any(func(d: RegionDefinition) -> bool: return d.id == id):
+		var there := Continent.at(GameSession.world.position) # justo en la frontera, el piso puede ser de la otra
+		if there != &"":
+			id = there
 	GameSession.world.region = id
 	var def := region_def()
 	if def and ResourceLoader.exists(def.scene_path):

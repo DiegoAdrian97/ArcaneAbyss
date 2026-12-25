@@ -127,6 +127,10 @@ func _fly() -> void:
 	check(player.riding.flying, "el grifo levanta vuelo")
 	await press(PlayerCommand.MOUNT)
 	check(player.riding.active(), "no te podés bajar en el aire")
+	var magic := player.combatant.mana
+	await press(PlayerCommand.ATTACK, 8)
+	await press(PlayerCommand.SKILL_Q, 8)
+	check(player.combat.action in [&"", &"idle"] and player.combatant.mana >= magic, "en el aire no se pelea", "%s" % player.combat.action)
 	cmd.yaw = PI
 	cmd.pitch = 0.25
 	cmd.move = Vector2(0, 1)
@@ -170,6 +174,14 @@ func _fly() -> void:
 	check(not player.riding.flying and player.is_on_floor() and not player.dead, "aterriza", str(player.global_position.round()))
 	await _get_off(&"grifo")
 	check(player.combatant.health > player.combatant.max_health() * 0.9, "sin un rasguño")
+	# Ganarse un animal estando arriba de otro: queda uno solo.
+	var gift := MountLook.make(&"caballo")
+	World.current.actors.add_child(gift)
+	World.current.actors.remove_child(gift)
+	player.riding.adopt(&"caballo", gift, World.current.beside(player.global_position), 0.0)
+	await frames(200)
+	var loose := World.current.actors.get_children().filter(func(n: Node) -> bool: return n is MountActor and not n.is_queued_for_deletion())
+	check(not player.riding.active() and loose.size() == 1 and (loose[0] as MountActor).id == &"caballo", "el que se gana es el que queda", str(loose.size()))
 
 func _to_air(at: Vector3) -> void:
 	player.global_position = at

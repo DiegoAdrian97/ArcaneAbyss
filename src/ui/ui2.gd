@@ -127,6 +127,10 @@ static func item_header(col: Container, it: ItemInstance) -> void:
 	var d := it.definition()
 	var kind: String = UiKit.SLOT_NAMES.get(d.slot, String(d.category).capitalize()) if d else ""
 	var worn_kind := d != null and d.slot != &""
+	if d:
+		var big := UiIcon.item(d, 132.0, UiKit.RARITY.get(it.rarity, UiKit.BONE))
+		big.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		col.add_child(big)
 	col.add_child(UiKit.wrap_label("%s, %s" % [UiKit.RARITY_NAMES[it.rarity], kind.to_lower()] + (", potencia %d" % it.level if worn_kind else ""), UiKit.SMALL, UiKit.ASH))
 	if worn_kind:
 		var short := it.required_level() > GameSession.character.level

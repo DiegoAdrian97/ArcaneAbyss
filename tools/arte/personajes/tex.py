@@ -358,6 +358,7 @@ def bake(low, high_meshes, size, height, out_size):
     nor = np.zeros((size, size, 3), np.float32)
     orm = np.zeros((size, size, 3), np.float32)
     emi = np.zeros((size, size, 3), np.float32)
+    tin = np.zeros((size, size, 3), np.float32)  # máscara de teñido: R tela, G ribete/gema, B metal/cuero
     ys, xs = np.nonzero(mask)
     t = tid[ys, xs]
     b = bar[ys, xs].astype(float)
@@ -425,9 +426,17 @@ def bake(low, high_meshes, size, height, out_size):
         orm[yy, xx] = np.stack([0.25 + 0.75 * np.clip(A["ao"], 0, 1), rough, met], 1)
         if s.get("emis"):
             emi[yy, xx] = c * s["emis"]
+        if s.get("tinte"):
+            e = A.get("edge", np.full(n, 9.0))
+            tw = s.get("trim_w", 0.02)
+            m = smooth(tw + 0.0015, tw - 0.0015, e) if "trim" in s else np.zeros(n)
+            mk = np.zeros((n, 3))
+            mk[:, dict(tela=0, ribete=1, metal=2)[s["tinte"]]] = 1 - m
+            mk[:, 1] += m
+            tin[yy, xx] = mk
     out = {}
-    for name, img in (("albedo", alb), ("normal", nor), ("orm", orm), ("emis", emi)):
-        if name == "emis" and not emi.any():
+    for name, img in (("albedo", alb), ("normal", nor), ("orm", orm), ("emis", emi), ("tinte", tin)):
+        if name in ("emis", "tinte") and not img.any():
             continue
         d, _ = dilate(img, mask, 12)
         out[name] = cv2.resize(d[::-1], (out_size[name], out_size[name]), interpolation=cv2.INTER_AREA)

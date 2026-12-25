@@ -395,6 +395,7 @@ func _detail(col: VBoxContainer, actions: VBoxContainer, id: StringName) -> void
 	_choice_made(col, q)
 	col.add_child(UiKit.title("Recompensa", UiKit.BODY + 2))
 	col.add_child(UiKit.wrap_label(reward_text(QuestService.pay(q)), UiKit.SMALL + 1, UiKit.BONE))
+	_reward_icons(col, QuestService.pay(q))
 	if state == &"eleccion":
 		actions.add_child(UiKit.wrap_label("Elegí una:", UiKit.BODY, UiKit.BRASS))
 		for o: Dictionary in q.reward_choices:
@@ -453,6 +454,18 @@ static func _keys(text: String) -> String:
 	for a: StringName in SettingsService.ACTIONS:
 		text = text.replace("{%s}" % a, UiKit.key_label(a))
 	return text
+
+## Los objetos concretos del premio, dibujados.
+static func _reward_icons(col: Container, r: Dictionary) -> void:
+	var row := UiKit.hbox(8)
+	for i: Variant in r.get("items", []):
+		var d := Database.get_def(&"item", StringName(i)) as ItemDefinition
+		if d:
+			row.add_child(UiIcon.item(d, 64.0))
+	if row.get_child_count() > 0:
+		col.add_child(row)
+	else:
+		row.free()
 
 static func reward_text(r: Dictionary) -> String:
 	var parts := PackedStringArray()

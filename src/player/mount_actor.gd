@@ -22,8 +22,10 @@ var _use: Interactable
 static func call_from_afar(which: StringName, who: Player) -> MountActor:
 	var back := Basis(Vector3.UP, who.look_yaw)
 	var from := who.global_position + back.z * FAR + back.x * 5.0
-	if Continent.at(from) == &"":
+	if World.ground_y(from) == -INF: # fuera del mapa, o la vecina todavía no llegó
 		from = who.global_position - back.z * FAR
+	if World.ground_y(from) == -INF:
+		from = World.current.beside(who.global_position)
 	from.y = World.ground_y(from) + 0.2
 	if which == &"grifo":
 		from.y = who.global_position.y + 26.0
@@ -51,6 +53,7 @@ static func _make(which: StringName, with: MountLook, who: Player, at: Vector3, 
 	cs.position.y = 0.86
 	a.add_child(cs)
 	with.top_level = false
+	with.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_INHERIT
 	with.transform = Transform3D.IDENTITY
 	a.add_child(with)
 	a.position = at
@@ -66,7 +69,7 @@ func _handles() -> void:
 	_use.use_size = Vector3(1.6, 2.0, 1.9)
 	_use.position = Vector3(0, 0.2, -0.3)
 	add_child(_use)
-	_use.used.connect(func(_p: Node) -> void: player.riding.mount(id))
+	_use.used.connect(func(_p: Node) -> void: player.riding.mount(id, self))
 	if id == &"buey": # las alforjas: el baúl de siempre, a mano
 		var bags := Stash.new()
 		bags.bags = true

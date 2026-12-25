@@ -44,6 +44,7 @@ var stride := 0.0
 
 var caster: SpellCaster
 var riding: Riding
+var body: PlayerBody ## lo que uno ve de sí mismo al mirar abajo, y la sombra
 ## Para el HUD.
 var ultimate_charge: float:
 	get:
@@ -86,6 +87,14 @@ func _ready() -> void:
 	riding = Riding.new()
 	riding.name = "Riding"
 	add_child(riding)
+	body = PlayerBody.new()
+	body.name = "Body"
+	body.top_level = true
+	body.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	body.first_person = true
+	add_child(body)
+	_dress()
+	EventBus.equipment_changed.connect(_dress)
 	look_yaw = rotation.y
 	_tick_look = Vector2(look_yaw, look_pitch)
 	respawn_point = global_transform
@@ -99,6 +108,25 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if GameSession.player == self:
 		GameSession.player = null
+
+func _dress(_slot: StringName = &"") -> void:
+	body.dress(GameSession.character.equipment)
+
+func _process(_delta: float) -> void:
+	body.visible = not dead
+	if dead or riding.active(): # montado lo ubica Riding, en la silla
+		return
+	body.looking_back = false
+	body.global_transform = Transform3D(Basis(Vector3.UP, look_yaw), head.body_position())
+	var v := Vector2(velocity.x, velocity.z).length()
+	if not is_on_floor():
+		body.play(&"jump")
+	elif v < 0.4:
+		body.play(&"idle")
+	elif v < 3.2:
+		body.play(&"walk", v / 1.4)
+	else:
+		body.play(&"run", v / 4.5)
 
 # --- Exposición para HUD ---
 
@@ -153,7 +181,8 @@ func apply_command(cmd: PlayerCommand, delta: float) -> void:
 	look_pitch = clampf(cmd.pitch, -PlayerInput.PITCH_LIMIT, PlayerInput.PITCH_LIMIT)
 	rotation.y = look_yaw
 	riding.key(pressed & PlayerCommand.MOUNT != 0, released & PlayerCommand.MOUNT != 0, cmd.has(PlayerCommand.MOUNT), delta)
-	combat.update(cmd, pressed, released, delta)
+	var hands := riding.hands(cmd)
+	combat.update(hands, pressed & hands.buttons, released, delta)
 	if riding.active():
 		_ride(cmd, pressed, delta)
 	else:

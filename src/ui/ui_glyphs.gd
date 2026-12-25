@@ -73,8 +73,35 @@ static func spell(ci: CanvasItem, key: StringName, center: Vector2, r: float, di
 		ci.draw_arc(at, r * 0.36, 0.0, TAU, 20, Color(UiKit.BRASS, dim), 1.0, true)
 		rune(ci, StringName(parts[2]), at, r * 0.23, Color(UiKit.BONE, dim), maxf(1.0, r * 0.055))
 
+const ICONS := "res://assets/textures/iconos/%s.png"
+static var _icons: Dictionary = {}
+
+## Icono pintado de un objeto o material, con caché; null si todavía no hay PNG.
+static func icon(id: StringName, fallback := "") -> Texture2D:
+	if not _icons.has(id):
+		var tex: Texture2D = null
+		for path: String in [ICONS % id, fallback]:
+			if path != "" and ResourceLoader.exists(path):
+				tex = load(path)
+				break
+		_icons[id] = tex
+	return _icons[id]
+
+## Dibuja el icono centrado; false si no hay, para caer al glifo. `faded` lo apaga (no queda ninguno).
+static func painted(ci: CanvasItem, tex: Texture2D, center: Vector2, side: float, faded := false) -> bool:
+	if tex == null:
+		return false
+	# se ve mucho más chico que sus 256 px: sin mipmaps hace ruido
+	if ci.texture_filter != CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS:
+		ci.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	ci.draw_texture_rect(tex, Rect2(center - Vector2(side, side) / 2.0, Vector2(side, side)), false,
+		Color(0.45, 0.45, 0.45, 0.55) if faded else Color.WHITE)
+	return true
+
 static func item(ci: CanvasItem, def: ItemDefinition, center: Vector2, r: float, color: Color) -> void:
 	if def == null:
+		return
+	if painted(ci, icon(def.id, def.icon_path), center, r * 3.1, color.a < 0.9):
 		return
 	var key: StringName = def.category
 	if key == &"armadura" or key == &"joya" or not ITEMS.has(key):

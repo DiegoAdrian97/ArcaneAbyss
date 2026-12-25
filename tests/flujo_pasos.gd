@@ -157,6 +157,7 @@ func _ready() -> void:
 					var worn := LootService.make_item(piece, 15, &"conjunto")
 					c.equipment[worn.definition().slot] = worn
 				GameSession.rebuild_stats()
+				EventBus.equipment_changed.emit(&"torso")
 				await _frames(2)
 			"rematar": # mata al último enemigo con un golpe del jugador: salen los efectos de matar
 				var prey := World.current.actors.find_children("*", "CharacterBody3D", true, false).filter(func(n: Node) -> bool: return n is Enemy and not n.combatant.dead).back() as Enemy
