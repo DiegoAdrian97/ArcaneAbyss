@@ -760,7 +760,12 @@ func to_room(target: int) -> bool:
 		var mouth := dungeon.socket_transform(at, socket)
 		var inside := mouth.origin + mouth.basis.z * 1.3
 		var beyond := mouth.origin - mouth.basis.z * 1.5
-		if not await walk_path(route(player.global_position, inside), 0.6):
+		for again in 6: # recién llegado, la navegación de la sala puede no estar lista: el camino sale vacío o cortado
+			var way := route(player.global_position, inside)
+			if way.size() > 1 and flat_dist(way[-1], inside) < 1.5:
+				break
+			await frames(20)
+		if not await walk_path(route(player.global_position, inside), 0.6) or flat_dist(player.global_position, inside) > 2.5:
 			return check(false, "cripta: llegar a la puerta %d→%d" % [at, hop[1]], "%s" % inside.round())
 		for s: ShortcutDoor in dungeon.locks:
 			if s.get_meta(&"link") == l and not s.is_open():
