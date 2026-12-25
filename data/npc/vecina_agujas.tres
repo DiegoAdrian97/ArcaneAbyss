@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{
+"anim": "walk",
+"hour": 0,
+"point": "avenida_oeste"
+}])
+greetings = {
+1: ["De noche las agujas zumban. Una se acostumbra o se muda.", "¿Venís del valle? Se te nota la ceniza."],
+25: ["Mirá quién pasea. Haceme acordar de no deberte nada."],
+50: ["No… no quiero problemas."]
+}
+id = &"vecina_agujas"
+display_name = "Vecina"

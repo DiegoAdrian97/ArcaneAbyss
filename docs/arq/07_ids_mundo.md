@@ -76,6 +76,18 @@
 | `badajo_mudo` | interact | Santuario Mudo | `v10_campanero`: `espectro_campanero` |
 | `faro_rescoldo` / `asedio_rescoldo` | interact ×3 / oleadas | alrededores y puerta norte de Rescoldo | `v11_noche`: 4 oleadas |
 | `corazon_fractura` | interact | Primera Fractura | `v12_primero`: `guardian_primero` |
+| `control_norte` / `salvoconductos` | reach / interact | Ciudad (−16,−184) | `a1_papeles`: 5 desertores |
+| `barril_dorotea` | interact ×3 | Ciudad: granja, camino del este, sur | `a2_barriles` |
+| `los_callados` / `vela_callados` | reach / interact ×4 | Ciudad (104,158) | `a5_callados`: `invocador_viuda` |
+| `cantera_agujas` / `polvora_cantera` / `detonar_cantera` | reach / interact ×3 / interact | Ciudad (112,−172) | `a6_cantera`; flag `cantera_abierta` saca el derrumbe |
+| `observatorio` / `lente_observatorio` / `telescopio_mayor` | reach / interact ×3 / oleadas | Ciudad (−196,−122) | `a7_observatorio` |
+| `fortin_desertores` / `lista_desertores` / `estandarte_ferro` | reach / interact / interact | Ciudad (184,−76) | `a8_lista`, `a12_ferro`: jefe `capitan_ferro`; flag `fortin_libre` |
+| `parador_este` / `frasco_contrabando` | reach / interact ×3 | Ciudad (150,30) y callejones | `a9_frascos` |
+| `aguja_caida` / `corazon_aguja` | reach / oleadas | Ciudad (−6,172) | `a11_caida` |
+| `ascensor_portal` | portal de expedición | pozo de la plaza | se abre con `ascensor_reparado` (`s12`); `a13_bajada` |
+| `ines` `dorotea` `modesta` `fermin` `brigida` | NPC | Ciudad | dan misiones; `modesta` vende los conjuntos del día |
+| `guardia_puerta_oeste` `guardia_puerta_este` `novicio` `aprendiza` `operaria` `pregonero` `vecina_agujas` `vecino_agujas` | NPC | Ciudad | solo saludan |
+| `puerta_norte_guardia` `puerta_oeste_guardia` `puerta_este_guardia` `mercado_telas` `taberna_agujas_barra` `cantera_capataz` `callados_casilla` `plaza_norte` `ronda_ne` `avenida_oeste` `avenida_este` | spot de rutina | Ciudad | |
 | `banco_rescoldo` | banco de hechizos | Rescoldo | marca de `v9_mano` |
 | `ysra` `bram` `lio` `tobias` `nara` `guardia` `aldeano` `aldeana` | NPC | Valle | |
 | `aurelio` `selene` `vera` `erudito` `voss` `olmo` `perpetua` `sabas` | NPC | Ciudad | |
@@ -93,4 +105,4 @@
 Pistas: `pista_santuario` campana · `pista_ermita` Ermita Hundida · `pista_torre` Atalaya · `pista_tronco` orilla del Pardo (atajo del tronco) · `pista_reja` Atalaya · `pista_cuervos` cofre oculto (tres cuervos) · `pista_pared` cripta (pared ilusoria) · `pista_abismo` El Vacío.
 
 ## Enemigos usados por pasos
-`acechador` `guardian` `esbirro_oseo` `custodio` `madre_ecos` `coloso_prismatico` `archimaga_selene` `gran_inquisidor` `primer_arcanista` `espectro` `acechador_colmillo` `espectro_campanero` `guardian_primero` `espectro_pantano` `acechador_hielo` `guardian_hielo` `hechicero` `invocador` (y "élite" para `contrato_elite`).
+`acechador` `guardian` `esbirro_oseo` `custodio` `madre_ecos` `coloso_prismatico` `archimaga_selene` `gran_inquisidor` `primer_arcanista` `espectro` `acechador_colmillo` `espectro_campanero` `guardian_primero` `invocador_viuda` `capitan_ferro` `guardia_orden` `adepto_circulo` `espectro_vacio` `espectro_pantano` `acechador_hielo` `guardian_hielo` `hechicero` `invocador` (y "élite" para `contrato_elite`).

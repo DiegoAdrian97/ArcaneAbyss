@@ -66,6 +66,8 @@ func build(params: Dictionary) -> void:
 	current_room = -1
 	_enter_room(layout.start)
 	built.emit()
+	if _stratum:
+		QuestService.notify(&"reach", StringName("umbral_estrato_%d" % _stratum.index))
 
 func _exit_tree() -> void:
 	if _gravity_changed:
@@ -311,8 +313,8 @@ func _victory() -> void:
 	for m in room.markers(&"portal"):
 		var portal := Portal.new()
 		portal.kind = "salida"
-		portal.target = &"abismo" if _stratum else &"valle"
-		portal.target_entry = &"umbral" if _stratum else &"cripta"
+		portal.target = GameSession.world.region if _stratum else &"valle" # se sale por donde se bajó
+		portal.target_entry = &"pozo" if _stratum else &"cripta"
 		portal.uid = StringName(_uid + "/salida")
 		portal.transform = _marker_transform(room, m)
 		add_child(portal)

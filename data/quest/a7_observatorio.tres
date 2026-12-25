@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_a7_0"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Andá al observatorio, cruzando el puente del oeste"
+type = &"reach"
+target = &"observatorio"
+marker = &"observatorio"
+
+[sub_resource type="Resource" id="Resource_a7_1"]
+script = ExtResource("2_paso")
+id = &"lentes"
+text = "Girá las tres lentes"
+type = &"interact"
+target = &"lente_observatorio"
+count = 3
+marker = &"observatorio"
+
+[sub_resource type="Resource" id="Resource_a7_2"]
+script = ExtResource("2_paso")
+id = &"mirar"
+text = "Mirá por el telescopio y aguantá lo que te mire"
+type = &"interact"
+target = &"telescopio_mayor"
+hint = "Son tres oleadas. Si te alejás mucho, empieza de nuevo."
+marker = &"observatorio"
+
+[sub_resource type="Resource" id="Resource_a7_3"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Contale a Lázaro"
+type = &"interact"
+target = &"charla_erudito_observatorio"
+marker = &"erudito"
+
+[resource]
+script = ExtResource("1_mision")
+act = 0
+giver = &"erudito"
+region = &"ciudad"
+level = 25
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_a7_0"), SubResource("Resource_a7_1"), SubResource("Resource_a7_2"), SubResource("Resource_a7_3")])
+rewards = {
+"items": ["prisma_erudito"],
+"resources": {
+"esencia": 20,
+"fragmento_runa": 4,
+"oro": 500
+},
+"xp": 6556
+}
+prerequisites = Array[StringName]([&"m6_agujas"])
+id = &"a7_observatorio"
+display_name = "Cielo torcido"
+description = "El observatorio del oeste mira para abajo. Lázaro quiere saber qué encontró ahí que le interese más que el cielo."

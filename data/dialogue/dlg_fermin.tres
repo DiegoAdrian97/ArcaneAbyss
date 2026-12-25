@@ -1,0 +1,157 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_charla"]
+
+[resource]
+script = ExtResource("1_charla")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "a5_callados",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "a5_fin",
+"text": "La Viuda no vuelve."
+}, {
+"conditions": [{
+"id": "a5_callados",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "a5_pide",
+"text": "Estás pálido, Fermín."
+}, {
+"conditions": [],
+"effects": [],
+"next": "quienes",
+"text": "¿Quiénes son los Callados?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Buenas noches, Fermín."
+}],
+"speaker": "Fermín, sepulturero",
+"text": "Pasá por el costado. El medio es de ellos."
+}, {
+"id": "quienes",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "hablas",
+"text": "¿Y vos les hablás?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Descansen."
+}],
+"speaker": "Fermín, sepulturero",
+"text": "Los que cayeron al pozo y volvieron sin decir nada. Vivieron años así. La ciudad les puso piedra y nadie les puso nombre."
+}, {
+"id": "hablas",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "¿Contestaron alguna vez?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo malo, sí."
+}],
+"speaker": "Fermín, sepulturero",
+"text": "Todas las noches. Lo malo sería que contesten."
+}, {
+"id": "a5_pide",
+"options": [{
+"conditions": [{
+"id": "a5_callados",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a5_callados",
+"type": "quest_start"
+}],
+"next": "",
+"text": "La voy a buscar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "a5_mas",
+"text": "¿Quién es ella?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Fermín, sepulturero",
+"text": "Anoche contestaron. Alguien vino con velo negro y los fue llamando por el nombre. Yo no sé los nombres. Ella sí."
+}, {
+"id": "a5_mas",
+"options": [{
+"conditions": [{
+"id": "a5_callados",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a5_callados",
+"type": "quest_start"
+}],
+"next": "",
+"text": "La voy a buscar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Fermín, sepulturero",
+"text": "La Viuda. Enterró a cuarenta maridos y ninguno era suyo. Prendé las cuatro velas primero, así los buenos se quedan quietos."
+}, {
+"id": "a5_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_fermin_callados",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Que descansen."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_fermin_callados",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Vos también dormí."
+}],
+"speaker": "Fermín, sepulturero",
+"text": "Se siente. Están callados del lado bueno. Llevate esto, que lo dejó alguien sin nombre y a mí me queda grande."
+}])
+id = &"dlg_fermin"
+display_name = "Fermín, sepulturero"

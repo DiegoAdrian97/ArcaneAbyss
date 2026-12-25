@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_a1_0"]
+script = ExtResource("2_paso")
+id = &"desertores"
+text = "Echá a los desertores del control, al norte de la ciudad"
+type = &"kill"
+target = &"guardia_orden"
+count = 3
+hint = "Cierran filas con el escudo. Buscales el costado."
+marker = &"control_norte"
+
+[sub_resource type="Resource" id="Resource_a1_1"]
+script = ExtResource("2_paso")
+id = &"papeles"
+text = "Recuperá los salvoconductos"
+type = &"interact"
+target = &"salvoconductos"
+marker = &"control_norte"
+
+[sub_resource type="Resource" id="Resource_a1_2"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Llevale los papeles a Inés"
+type = &"interact"
+target = &"charla_ines_papeles"
+marker = &"ines"
+
+[resource]
+script = ExtResource("1_mision")
+act = 0
+giver = &"ines"
+region = &"ciudad"
+level = 20
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_a1_0"), SubResource("Resource_a1_1"), SubResource("Resource_a1_2")])
+rewards = {
+"flags": {
+"salvoconducto": true
+},
+"items": ["conjunto"],
+"resources": {
+"oro": 500
+},
+"xp": 4851
+}
+prerequisites = Array[StringName]([&"m5_custodio"])
+id = &"a1_papeles"
+display_name = "Papeles"
+description = "En las Agujas no entra nadie sin papeles. Los papeles los tienen los desertores, que tampoco entran."

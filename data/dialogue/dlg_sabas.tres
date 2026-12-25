@@ -8,6 +8,28 @@ start = &"inicio"
 nodes = Array[Dictionary]([{
 "id": "inicio",
 "options": [{
+"conditions": [{
+"id": "a10_dedos",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "a10_fin",
+"text": "Tres anillos. Y lo otro."
+}, {
+"conditions": [{
+"id": "a10_dedos",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "a2_barriles",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "a10_pide",
+"text": "Le faltan piezas en la vitrina."
+}, {
 "conditions": [],
 "effects": [{
 "id": "comercio",
@@ -50,6 +72,86 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Sabas, joyero",
 "text": "El precio."
+}, {
+"id": "a10_pide",
+"options": [{
+"conditions": [{
+"id": "a10_dedos",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "a2_barriles",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a10_dedos",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Los traigo con lo que venga."
+}, {
+"conditions": [],
+"effects": [],
+"next": "a10_mas",
+"text": "¿Cómo los reconozco?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Sabas, joyero",
+"text": "Tres anillos. Se los llevaron tres señores muy grandes que ahora los usan. No se los van a sacar, así que tráigame el conjunto."
+}, {
+"id": "a10_mas",
+"options": [{
+"conditions": [{
+"id": "a10_dedos",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "a2_barriles",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a10_dedos",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Los traigo con lo que venga."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Sabas, joyero",
+"text": "Brillan de lejos y no por los anillos. Uno al sur del río, uno al este y uno al oeste, cerca del observatorio."
+}, {
+"id": "a10_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_sabas_dedos",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Buen negocio."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_sabas_dedos",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Me voy a lavar las manos."
+}],
+"speaker": "Sabas, joyero",
+"text": "Póngalo ahí, sobre el paño. El otro paño. Este es para usted: era de un usurero que cobraba hasta el saludo."
 }])
 id = &"dlg_sabas"
 display_name = "Sabas, joyero"

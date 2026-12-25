@@ -25,9 +25,10 @@ script = ExtResource("1_l0qti")
 act = 0
 giver = &"aurelio"
 region = &"ciudad"
-level = 12
+level = 22
 steps = Array[ExtResource("2_7ruvl")]([SubResource("Resource_l0qti"), SubResource("Resource_7ruvl")])
 rewards = {
+"items": ["conjunto"],
 "flags": {
 "grietas_selladas": true
 },
@@ -36,9 +37,9 @@ rewards = {
 "orden_sello": 15
 },
 "resources": {
-"oro": 250
+"oro": 650
 },
-"xp": 2290
+"xp": 5517
 }
 prerequisites = Array[StringName]([&"m6_agujas"])
 id = &"s10_orden_grietas"

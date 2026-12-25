@@ -1,0 +1,152 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_charla"]
+
+[resource]
+script = ExtResource("1_charla")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "a2_barriles",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "a2_fin",
+"text": "Tres barriles, algo golpeados."
+}, {
+"conditions": [{
+"id": "a2_barriles",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "a1_papeles",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "a2_pide",
+"text": "Se te ve contar mesas."
+}, {
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "dorotea",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "¿Qué hay para llevar?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "rueda",
+"text": "¿Por qué se llama así?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Sigo de largo."
+}],
+"speaker": "Dorotea, tabernera",
+"text": "La Rueda Quieta. Acá lo único que gira es la cabeza, y después de la tercera."
+}, {
+"id": "rueda",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Perdón."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Buen trueque."
+}],
+"speaker": "Dorotea, tabernera",
+"text": "Mi marido vendió la noria para comprar el local. La rueda quedó colgada ahí. El marido, no."
+}, {
+"id": "a2_pide",
+"options": [{
+"conditions": [{
+"id": "a2_barriles",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "a1_papeles",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a2_barriles",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Te los traigo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "a2_mas",
+"text": "¿Qué tienen?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Dorotea, tabernera",
+"text": "Barriles, cuento. Salieron cinco y llegaron dos. Uno quedó en la granja quemada, otro en el camino del este y otro al sur, por los Callados."
+}, {
+"id": "a2_mas",
+"options": [{
+"conditions": [{
+"id": "a2_barriles",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "a1_papeles",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a2_barriles",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Te los traigo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Dorotea, tabernera",
+"text": "Estofado. No me mires así. La gente de esta ciudad mata por algo caliente."
+}, {
+"id": "a2_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_dorotea_barriles",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Salud."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_dorotea_barriles",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Queda estofado?"
+}],
+"speaker": "Dorotea, tabernera",
+"text": "Golpeados están los que los robaron, espero. Esto va por cuenta de la casa. Y esto otro es para cuando te peguen fuerte."
+}])
+id = &"dlg_dorotea"
+display_name = "Dorotea, tabernera"

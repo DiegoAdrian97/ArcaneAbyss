@@ -28,7 +28,7 @@ static func places(root: Node) -> Dictionary:
 		elif n is Interactable:
 			id = (n as Interactable).uid
 			# Los marcadores de misión usan el id corto ("valle/tablon" -> "tablon").
-			id = StringName(String(id).trim_prefix("valle/"))
+			id = StringName(String(id).trim_prefix("%s/" % GameSession.world.region))
 			label = NAMES.get(id, "")
 		if id != &"" and (n is TriggerZone or not out.has(id)):
 			var at: Vector3 = (n as Node3D).global_position

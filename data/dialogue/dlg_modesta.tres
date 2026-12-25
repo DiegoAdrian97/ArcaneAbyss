@@ -1,0 +1,171 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_charla"]
+
+[resource]
+script = ExtResource("1_charla")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "a3_medida",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "a3_fin",
+"text": "Cinco madejas. Una me habló."
+}, {
+"conditions": [{
+"id": "a3_medida",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "a1_papeles",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "a3_pide",
+"text": "¿Qué te falta para coser?"
+}, {
+"conditions": [{
+"id": "modista_abierta",
+"type": "flag",
+"value": true
+}],
+"effects": [{
+"id": "comercio",
+"npc": "modesta",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Mostrame los conjuntos de hoy."
+}, {
+"conditions": [],
+"effects": [],
+"next": "cose",
+"text": "¿Qué cosés?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Otro día."
+}],
+"speaker": "Modesta, modista",
+"text": "No respires, que estoy midiendo. Ya está. Respirá."
+}, {
+"id": "cose",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "falta",
+"text": "¿Y si me falta una pieza?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Entendido."
+}],
+"speaker": "Modesta, modista",
+"text": "Conjuntos. Con dos piezas te acompañan. Con cuatro te defienden. Con seis, pelean ellos y vos mirás. Cada día traigo dos distintos, enteros."
+}, {
+"id": "falta",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "¿Ropa cara?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo anoto."
+}],
+"speaker": "Modesta, modista",
+"text": "Volvé mañana. O matá a algo con nombre propio, que siempre lleva ropa cara. No sé por qué."
+}, {
+"id": "a3_pide",
+"options": [{
+"conditions": [{
+"id": "a3_medida",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "a1_papeles",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a3_medida",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy por el hilo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "a3_mas",
+"text": "¿Para qué sirve?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Modesta, modista",
+"text": "Hilo de espectro. Cinco madejas. Tiene que ser fresco, que si se enfría se acuerda de quién era."
+}, {
+"id": "a3_mas",
+"options": [{
+"conditions": [{
+"id": "a3_medida",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "a1_papeles",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a3_medida",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy por el hilo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Modesta, modista",
+"text": "Para que la ropa trabaje. El veneno, el fuego, la sangre: todo eso se cose. Con hilo común se deshilacha, y con vos adentro es feo."
+}, {
+"id": "a3_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_modesta_medida",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Voy a volver."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_modesta_medida",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Qué te dijo la gris?"
+}],
+"speaker": "Modesta, modista",
+"text": "La gris, seguro. Es la que mejor cose. Tomá estas dos piezas y pasá cuando quieras: cada mañana saco dos conjuntos enteros."
+}])
+id = &"dlg_modesta"
+display_name = "Modesta, modista"

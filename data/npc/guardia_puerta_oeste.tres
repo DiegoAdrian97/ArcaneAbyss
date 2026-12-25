@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+scene_path = "res://assets/models/chars/guardia.tscn"
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "puerta_oeste_guardia"
+}])
+greetings = {
+1: ["El camino del Marjal está cerrado. Orden de la Orden. No me hagas repetirlo."],
+25: ["Mirá quién pasea. Haceme acordar de no deberte nada."],
+50: ["No… no quiero problemas."]
+}
+id = &"guardia_puerta_oeste"
+display_name = "Guardia del Marjal"

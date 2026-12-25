@@ -1,0 +1,259 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_charla"]
+
+[resource]
+script = ExtResource("1_charla")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "a12_ferro",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "a12_fin",
+"text": "Ferro cayó."
+}, {
+"conditions": [{
+"id": "a12_ferro",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "a8_lista",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "a12_pide",
+"text": "¿Quién manda en el fortín?"
+}, {
+"conditions": [{
+"id": "a1_papeles",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "a1_fin",
+"text": "Acá están los papeles."
+}, {
+"conditions": [{
+"id": "a1_papeles",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m5_custodio",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "a1_pide",
+"text": "No tengo papeles."
+}, {
+"conditions": [],
+"effects": [],
+"next": "ciudad",
+"text": "¿Cómo está la ciudad?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Paso."
+}],
+"speaker": "Cabo Inés",
+"text": "Puerta Norte. ¿Entrás, salís o estorbás?"
+}, {
+"id": "ciudad",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "pozo",
+"text": "¿Y el pozo?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Suerte con el turno."
+}],
+"speaker": "Cabo Inés",
+"text": "Tres gremios, un pozo y un turno de catorce horas. La Orden reza, el Círculo pregunta y la Liga factura. Yo abro la puerta."
+}, {
+"id": "pozo",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "¿Alguien la saltó?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Buena baranda."
+}],
+"speaker": "Cabo Inés",
+"text": "No se tapa, no se llena y no se explica. Le pusimos baranda."
+}, {
+"id": "a1_pide",
+"options": [{
+"conditions": [{
+"id": "a1_papeles",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m5_custodio",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a1_papeles",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Los traigo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "a1_mas",
+"text": "¿Desertores de qué?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Cabo Inés",
+"text": "Nadie tiene. Los desertores pararon el carro del correo al noroeste del camino y se quedaron con los salvoconductos. Traémelos y el primero es tuyo."
+}, {
+"id": "a1_mas",
+"options": [{
+"conditions": [{
+"id": "a1_papeles",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m5_custodio",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a1_papeles",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Los traigo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Cabo Inés",
+"text": "De la Orden. Juraron cerrar grietas y se cansaron de jurar. Ahora cobran peaje con la misma espada."
+}, {
+"id": "a1_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_ines_papeles",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Me gustan las cebollas."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_ines_papeles",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Gracias, cabo."
+}],
+"speaker": "Cabo Inés",
+"text": "Firmados y todo. Tomá, este es el tuyo. Dice que sos comerciante de cebollas. Era eso o viuda."
+}, {
+"id": "a12_pide",
+"options": [{
+"conditions": [{
+"id": "a12_ferro",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "a8_lista",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a12_ferro",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Yo me ocupo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "a12_mas",
+"text": "¿Cómo pelea?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Cabo Inés",
+"text": "Ferro. Capitán Ferro. Comí seis años en su mesa. Un día se asomó a una grieta y volvió convencido de que del otro lado hay alguien esperando turno."
+}, {
+"id": "a12_mas",
+"options": [{
+"conditions": [{
+"id": "a12_ferro",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "a8_lista",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a12_ferro",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Yo me ocupo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Cabo Inés",
+"text": "De frente no lo tocás. Baja el escudo después de cada golpe grande, y ahí es humano. Al final se prende fuego. No es una forma de decir."
+}, {
+"id": "a12_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_ines_ferro",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Era tu amigo."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_ines_ferro",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "La puerta me sirve."
+}],
+"speaker": "Cabo Inés",
+"text": "Bueno. Bueno. Guardame un minuto. Listo. Te debo una puerta abierta de por vida, y esto, que era de él antes de que fuera él."
+}])
+id = &"dlg_ines"
+display_name = "Cabo Inés"

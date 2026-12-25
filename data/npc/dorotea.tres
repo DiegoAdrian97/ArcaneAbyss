@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+dialogue = &"dlg_dorotea"
+scene_path = "res://assets/models/chars/tabernera_lio.tscn"
+merchant = true
+stock = Array[StringName]([&"pocion_vida_grande", &"pocion_mana_grande", &"pocion_resistencia", &"elixir_regeneracion", &"elixir_furia", &"elixir_titan", &"antidoto"])
+stock_size = 7
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 6,
+"point": "taberna_agujas_barra"
+}, {
+"anim": "sit",
+"hour": 23,
+"point": "taberna_ciudad"
+}])
+greetings = {
+1: ["Sentate. Lo que hay es estofado. Lo que no hay es preguntas."],
+10: ["Tu mesa es la que no se mueve."],
+25: ["Te sirvo primero. Los demás ya entendieron."],
+50: ["Comé tranquilo. Cerré las persianas para que no te miren."]
+}
+id = &"dorotea"
+display_name = "Dorotea, tabernera"

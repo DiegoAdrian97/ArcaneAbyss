@@ -124,6 +124,20 @@ static func set_of(d: ItemDefinition) -> CollectionDefinition:
 	var c := Database.get_def(&"collection", d.collection) as CollectionDefinition if d and d.collection != &"" else null
 	return c if c and c.gear else null
 
+## En la mercadería de un vecino: trae enteros los conjuntos del día.
+const SETS_OF_DAY := &"conjuntos_del_dia"
+
+## Las piezas de los `n` conjuntos que tocan ese día, entre los que ya podés usar.
+static func sets_of_day(day: int, level: int, n: int = 2) -> Array[StringName]:
+	var rng := seeded(hash("conjuntos:%d" % day))
+	var pool := Database.all(&"collection").filter(func(c: CollectionDefinition) -> bool: return c.gear and c.min_level <= level)
+	pool.sort_custom(func(a: CollectionDefinition, b: CollectionDefinition) -> bool: return String(a.id) < String(b.id))
+	var out: Array[StringName] = []
+	while n > 0 and not pool.is_empty():
+		out.append_array((pool.pop_at(rng.randi() % pool.size()) as CollectionDefinition).pieces)
+		n -= 1
+	return out
+
 ## Una pieza de conjunto para ese nivel, o null. SET_FOCUS de las veces sale de un conjunto ya empezado; si no, de
 ## cualquiera que le toque, pesando más los de nivel cercano. Repetida solo si no queda ninguna que le falte.
 static func make_set_piece(level: int, rng: RandomNumberGenerator, which: StringName = &"") -> ItemInstance:

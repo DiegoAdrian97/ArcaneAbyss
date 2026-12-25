@@ -45,7 +45,7 @@ const RESOURCE_NAMES := {&"oro": "Oro", &"madera": "Madera", &"mineral": "Minera
 	&"fragmento_hielo": "Fragmento glacial", &"fragmento_electricidad": "Fragmento voltaico",
 	&"fragmento_oscuridad": "Fragmento sombrío", &"fragmento_arcano": "Fragmento arcano", &"fragmento_gravedad": "Fragmento gravítico"}
 const REGION_NAMES := {&"valle": "Valle de Ceniza", &"ciudad": "Ciudad de las Agujas", &"agujas": "Ciudad de las Agujas",
-	&"pantano": "Marjal de los Ecos", &"montana": "Cordillera de Cristal", &"cripta": "Cripta de la Fractura", &"abismo": "El Abismo"}
+	&"pantano": "Marjal de los Ecos", &"marjal": "Marjal de los Ecos", &"montana": "Cordillera de Cristal", &"cordillera": "Cordillera de Cristal", &"cripta": "Cripta de la Fractura", &"abismo": "El Abismo"}
 const ACTION_NAMES := {&"mover_adelante": "Avanzar", &"mover_atras": "Retroceder", &"mover_izquierda": "Izquierda",
 	&"mover_derecha": "Derecha", &"saltar": "Saltar", &"esquivar": "Esquivar", &"correr": "Correr", &"atacar": "Atacar",
 	&"secundario": "Bloquear / secundario", &"habilidad_q": "Habilidad 1", &"habilidad_e": "Habilidad 2",

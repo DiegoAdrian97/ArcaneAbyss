@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_a10_0"]
+script = ExtResource("2_paso")
+id = &"elite"
+text = "Encontrá a los tres ladrones de élite"
+type = &"kill"
+target = &"elite"
+count = 3
+hint = "Los de élite brillan y traen banda. Están lejos de los caminos."
+
+[sub_resource type="Resource" id="Resource_a10_1"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Sabas"
+type = &"interact"
+target = &"charla_sabas_dedos"
+marker = &"sabas"
+
+[resource]
+script = ExtResource("1_mision")
+act = 0
+giver = &"sabas"
+region = &"ciudad"
+level = 27
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_a10_0"), SubResource("Resource_a10_1")])
+rewards = {
+"items": ["sortija_usurero"],
+"resources": {
+"fragmento_runa": 3,
+"oro": 1400
+},
+"xp": 7274
+}
+prerequisites = Array[StringName]([&"a2_barriles"])
+id = &"a10_dedos"
+display_name = "Tres dedos"
+description = "A Sabas le robaron tres anillos. Los ladrones se los pusieron, así que hay que traer también el dedo."

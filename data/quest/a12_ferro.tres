@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_a12_0"]
+script = ExtResource("2_paso")
+id = &"ferro"
+text = "Derrotá al capitán Ferro en el fortín"
+type = &"boss"
+target = &"capitan_ferro"
+hint = "Para de frente. Cuando baja el escudo, pegale. Rodealo si podés."
+marker = &"fortin_desertores"
+
+[sub_resource type="Resource" id="Resource_a12_1"]
+script = ExtResource("2_paso")
+id = &"estandarte"
+text = "Bajá su estandarte"
+type = &"interact"
+target = &"estandarte_ferro"
+effects = Array[Dictionary]([{
+"id": "fortin_libre",
+"type": "flag",
+"value": true
+}])
+marker = &"fortin_desertores"
+
+[sub_resource type="Resource" id="Resource_a12_2"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Llevale la noticia a Inés"
+type = &"interact"
+target = &"charla_ines_ferro"
+marker = &"ines"
+
+[resource]
+script = ExtResource("1_mision")
+act = 0
+giver = &"ines"
+region = &"ciudad"
+level = 29
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_a12_0"), SubResource("Resource_a12_1"), SubResource("Resource_a12_2")])
+rewards = {
+"items": ["egida_vigia", "conjunto", "conjunto"],
+"resources": {
+"esencia": 20,
+"oro": 2500
+},
+"xp": 9424
+}
+prerequisites = Array[StringName]([&"a8_lista"])
+id = &"a12_ferro"
+display_name = "El capitán Ferro"
+description = "Ferro juró cerrar grietas. Un día miró adentro de una, y ahora cierra caminos."

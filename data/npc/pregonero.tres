@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{
+"anim": "walk",
+"hour": 0,
+"point": "plaza_pozo"
+}])
+greetings = {
+1: ["¡Noticias! Lo de siempre, pero más cerca.", "Se alquila cuarto con vista al Abismo. El anterior inquilino bajó a mirar mejor."],
+25: ["Mirá quién pasea. Haceme acordar de no deberte nada."],
+50: ["No… no quiero problemas."]
+}
+id = &"pregonero"
+display_name = "Pregonero"

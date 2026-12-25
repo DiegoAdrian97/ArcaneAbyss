@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_a11_0"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Andá a la Aguja Caída, al sur de la muralla"
+type = &"reach"
+target = &"aguja_caida"
+marker = &"aguja_caida"
+
+[sub_resource type="Resource" id="Resource_a11_1"]
+script = ExtResource("2_paso")
+id = &"corazon"
+text = "Apagá el corazón de la aguja"
+type = &"interact"
+target = &"corazon_aguja"
+effects = Array[Dictionary]([{
+"id": "aguja_apagada",
+"type": "flag",
+"value": true
+}])
+hint = "Son tres oleadas de vacío. Un muro o algo que congele te va a dar aire."
+marker = &"aguja_caida"
+
+[sub_resource type="Resource" id="Resource_a11_2"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Lázaro"
+type = &"interact"
+target = &"charla_erudito_caida"
+marker = &"erudito"
+
+[resource]
+script = ExtResource("1_mision")
+act = 0
+giver = &"erudito"
+region = &"ciudad"
+level = 28
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_a11_0"), SubResource("Resource_a11_1"), SubResource("Resource_a11_2")])
+rewards = {
+"items": ["conjunto", "conjunto"],
+"resources": {
+"esencia": 25,
+"fragmento_runa": 5,
+"oro": 800
+},
+"xp": 7640
+}
+prerequisites = Array[StringName]([&"a7_observatorio"])
+id = &"a11_caida"
+display_name = "La que se sentó"
+description = "Hace sesenta años una aguja se cayó entera, despacio. Desde entonces sigue zumbando. Hoy zumbó más fuerte."

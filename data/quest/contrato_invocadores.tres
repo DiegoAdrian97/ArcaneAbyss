@@ -20,9 +20,9 @@ steps = Array[ExtResource("2_x3au0")]([SubResource("Resource_poc32")])
 rewards = {
 "resources": {
 "fragmento_runa": 1,
-"oro": 240
+"oro": 380
 },
-"xp": 2283
+"xp": 1141
 }
 prerequisites = Array[StringName]([&"m6_agujas"])
 repeatable = true

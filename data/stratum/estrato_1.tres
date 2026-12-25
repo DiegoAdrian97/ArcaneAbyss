@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_d5nwd")
 biome = &"galerias_hueso"
+base_level = 26
 enemies = Array[Dictionary]([{
 "id": "esbirro_oseo",
 "weight": 4.0

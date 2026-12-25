@@ -44,7 +44,23 @@ static func objective(quest: StringName) -> Dictionary:
 	var step := QuestService.current_step(quest)
 	if step == null:
 		return turn_in(quest) if QuestService.state(quest) == &"eleccion" else {}
-	return of_step(step)
+	var here := of_step(step)
+	return here if not here.is_empty() else _way_to(quest)
+
+## Pasos que se cumplen hablando con varias personas: quién falta (persona -> flag que deja).
+const TALK_ROUNDS := {&"presentacion_orden": {&"aurelio": &"conoce_orden", &"selene": &"conoce_circulo", &"vera": &"conoce_liga"}}
+
+static func still_to_talk(step: QuestStep, npc: StringName) -> bool:
+	var who: Dictionary = TALK_ROUNDS.get(step.target, {})
+	return who.has(npc) and not GameSession.flag(who[npc], false)
+
+## La misión está en otra región: el paso que lleva para allá.
+static func _way_to(quest: StringName) -> Dictionary:
+	var q := Database.get_def(&"quest", quest) as QuestDefinition
+	if q == null or q.region == &"" or q.region == GameSession.world.region:
+		return {}
+	var name: String = UiKit.REGION_NAMES.get(q.region, String(q.region).capitalize())
+	return _nearest(&"interactable", func(n: Node) -> bool: return n is Portal and (n as Portal).kind == "region" and (n as Portal).target == q.region, "Camino a " + name)
 
 ## Primero lo exacto (el objeto, el enemigo, la persona) y recién si no está cargado o no existe, el lugar del paso.
 static func of_step(step: QuestStep) -> Dictionary:
@@ -53,6 +69,10 @@ static func of_step(step: QuestStep) -> Dictionary:
 	var at: Vector3 = (area.node as Node3D).global_position if not area.is_empty() else Vector3.INF
 	var place := {}
 	match step.type:
+		&"interact" when TALK_ROUNDS.has(step.target):
+			for who: StringName in TALK_ROUNDS[step.target]:
+				if still_to_talk(step, who) and place.is_empty():
+					place = find(who)
 		&"interact":
 			# Con varios iguales (luces, grietas), el más cercano que falte.
 			place = _nearest(&"interactable", func(n: Node) -> bool:

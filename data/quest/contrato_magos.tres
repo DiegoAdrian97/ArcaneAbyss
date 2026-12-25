@@ -15,14 +15,14 @@ count = 5
 script = ExtResource("1_jyytd")
 act = 0
 region = &"ciudad"
-level = 18
+level = 20
 steps = Array[ExtResource("2_d6opi")]([SubResource("Resource_jyytd")])
 rewards = {
 "resources": {
 "esencia": 3,
-"oro": 220
+"oro": 380
 },
-"xp": 1980
+"xp": 1141
 }
 prerequisites = Array[StringName]([&"m6_agujas"])
 repeatable = true

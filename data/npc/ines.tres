@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+dialogue = &"dlg_ines"
+scene_path = "res://assets/models/chars/guardia.tscn"
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "puerta_norte_guardia"
+}])
+greetings = {
+1: ["Papeles. Ah, no tenés. Nadie tiene."],
+10: ["Pasá. Limpiate los pies, que después barro yo."],
+25: ["Si entra algo raro, sos vos. Y te dejo pasar igual."],
+50: ["Abrí las dos hojas. Por las dudas."]
+}
+id = &"ines"
+display_name = "Cabo Inés"

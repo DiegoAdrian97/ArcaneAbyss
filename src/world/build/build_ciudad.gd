@@ -100,4 +100,5 @@ func build() -> void:
 	entry("marjal", -220, 8, -100, 0)
 	entry("cordillera", 220, -8, 100, 0)
 	entry("ciudad", 0, -28, 0, 0)
+	entry("pozo", 0, -24, 0, -60)
 	finish(pois)

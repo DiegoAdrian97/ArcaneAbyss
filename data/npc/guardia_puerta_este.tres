@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+scene_path = "res://assets/models/chars/guardia.tscn"
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "puerta_este_guardia"
+}])
+greetings = {
+1: ["Nieve hasta las rodillas y desertores hasta el cuello. No salgas de noche."],
+25: ["Mirá quién pasea. Haceme acordar de no deberte nada."],
+50: ["No… no quiero problemas."]
+}
+id = &"guardia_puerta_este"
+display_name = "Guardia de la Cordillera"

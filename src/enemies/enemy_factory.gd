@@ -9,7 +9,7 @@ const SIZES := {
 	"acechador": [0.55, 1.2], "guardian": [0.75, 2.4], "hechicero": [0.42, 1.9], "invocador": [0.45, 2.0],
 	"espectro": [0.45, 2.0], "esbirro": [0.33, 1.5], "guardia": [0.42, 1.85], "adepto": [0.4, 1.85],
 	"custodio": [1.1, 3.4], "madre": [1.3, 3.2], "coloso": [1.6, 4.6], "gran": [0.45, 2.1],
-	"archimaga": [0.42, 1.95], "primer": [0.8, 3.2],
+	"archimaga": [0.42, 1.95], "capitan": [0.45, 1.95], "primer": [0.8, 3.2],
 }
 const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
 
@@ -116,6 +116,7 @@ static func _instance(def: EnemyDefinition) -> Enemy:
 		&"madre_ecos": return BossMadreEcos.new()
 		&"coloso_prismatico": return BossColoso.new()
 		&"gran_inquisidor": return BossInquisidor.new()
+		&"capitan_ferro": return BossCapitan.new()
 		&"archimaga_selene": return BossSelene.new()
 		&"primer_arcanista": return BossArcanista.new()
 	match def.archetype:

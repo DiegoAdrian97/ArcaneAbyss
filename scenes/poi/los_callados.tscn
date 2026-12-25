@@ -15,12 +15,12 @@
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="13_8eece"]
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="14_6ptue"]
 
-[node name="LosCallados" type="Node3D" unique_id=1169927198]
+[node name="LosCallados" type="Node3D" unique_id=336548992]
 
 [node name="tumba_a" parent="." unique_id=795559468 instance=ExtResource("1_t2okh")]
 transform = Transform3D(-0.99947065, 0, 0.03253306, 0, 1, 0, -0.03253306, 0, -0.99947065, -13.5, 0.13981819, -12)
 
-[node name="vela_callados_0_1" type="Area3D" parent="." unique_id=1393565567]
+[node name="vela_callados_0_1" type="Area3D" parent="." unique_id=745828053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.115055084, -12)
 script = ExtResource("2_hfxbb")
 look = "vela"
@@ -33,84 +33,84 @@ transform = Transform3D(-0.9992033, 0, 0.039909165, 0, 1, 0, -0.039909165, 0, -0
 [node name="tumba_b" parent="." unique_id=721522028 instance=ExtResource("4_uksjy")]
 transform = Transform3D(-0.9978298, 0, 0.06584636, 0, 1, 0, -0.06584636, 0, -0.9978298, 4.5, 0.09580803, -12)
 
-[node name="losa_tumba2" parent="." unique_id=679668879 instance=ExtResource("3_05hpj")]
+[node name="losa_tumba2" parent="." unique_id=1785340520 instance=ExtResource("3_05hpj")]
 transform = Transform3D(-0.9995936, 0, 0.028506858, 0, 1, 0, -0.028506858, 0, -0.9995936, 9, 0.1110096, -12)
 
-[node name="tumba_a2" parent="." unique_id=845331729 instance=ExtResource("1_t2okh")]
+[node name="tumba_a2" parent="." unique_id=55313724 instance=ExtResource("1_t2okh")]
 transform = Transform3D(-0.9931796, 0, -0.11659444, 0, 1, 0, 0.11659444, 0, -0.9931796, 13.5, -0.08773613, -12)
 
-[node name="losa_tumba3" parent="." unique_id=1787674764 instance=ExtResource("3_05hpj")]
+[node name="losa_tumba3" parent="." unique_id=1914273398 instance=ExtResource("3_05hpj")]
 transform = Transform3D(-0.9997959, 0, -0.020201111, 0, 1, 0, 0.020201111, 0, -0.9997959, -13.5, 0.12571812, -6)
 
-[node name="tumba_a3" parent="." unique_id=2073396966 instance=ExtResource("1_t2okh")]
+[node name="tumba_a3" parent="." unique_id=961380680 instance=ExtResource("1_t2okh")]
 transform = Transform3D(-0.9944203, 0, 0.105490886, 0, 1, 0, -0.105490886, 0, -0.9944203, -9, 0.15567493, -6)
 
-[node name="tumba_b2" parent="." unique_id=2045194151 instance=ExtResource("4_uksjy")]
+[node name="tumba_b2" parent="." unique_id=411514778 instance=ExtResource("4_uksjy")]
 transform = Transform3D(-0.99990416, 0, 0.013844914, 0, 1, 0, -0.013844914, 0, -0.99990416, -4.5, 0.17273998, -6)
 
-[node name="tumba_a4" parent="." unique_id=1735646772 instance=ExtResource("1_t2okh")]
+[node name="tumba_a4" parent="." unique_id=569986190 instance=ExtResource("1_t2okh")]
 transform = Transform3D(-1, 0, 0.00021377404, 0, 1, 0, -0.00021377404, 0, -1, 4.5, 0.14995193, -6)
 
-[node name="vela_callados_1_5" type="Area3D" parent="." unique_id=1946424106]
+[node name="vela_callados_1_5" type="Area3D" parent="." unique_id=1637128370]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.012735367, -6)
 script = ExtResource("2_hfxbb")
 look = "vela"
 uid = &"ciudad/vela_callados_1_5"
 quest_id = &"vela_callados"
 
-[node name="losa_tumba4" parent="." unique_id=951669452 instance=ExtResource("3_05hpj")]
+[node name="losa_tumba4" parent="." unique_id=214284538 instance=ExtResource("3_05hpj")]
 transform = Transform3D(-0.99289495, 0, -0.11899423, 0, 1, 0, 0.11899423, 0, -0.99289495, 13.5, 0.1339674, -6)
 
-[node name="tumba_b3" parent="." unique_id=1479716147 instance=ExtResource("4_uksjy")]
+[node name="tumba_b3" parent="." unique_id=1264982653 instance=ExtResource("4_uksjy")]
 transform = Transform3D(-0.9971666, 0, -0.07522512, 0, 1, 0, 0.07522512, 0, -0.9971666, -13.5, -0.00716877, 0)
 
-[node name="losa_tumba5" parent="." unique_id=1812019053 instance=ExtResource("3_05hpj")]
+[node name="losa_tumba5" parent="." unique_id=783711160 instance=ExtResource("3_05hpj")]
 transform = Transform3D(-0.9999813, 0, 0.0061162645, 0, 1, 0, -0.0061162645, 0, -0.9999813, -9, 0.048077583, 0)
 
-[node name="tumba_a5" parent="." unique_id=1101269705 instance=ExtResource("1_t2okh")]
+[node name="tumba_a5" parent="." unique_id=1275032915 instance=ExtResource("1_t2okh")]
 transform = Transform3D(-0.9994297, 0, -0.03376828, 0, 1, 0, 0.03376828, 0, -0.9994297, 9, 0.16930771, 0)
 
-[node name="tumba_b4" parent="." unique_id=540253183 instance=ExtResource("4_uksjy")]
+[node name="tumba_b4" parent="." unique_id=1529221840 instance=ExtResource("4_uksjy")]
 transform = Transform3D(-0.9944902, 0, -0.104829565, 0, 1, 0, 0.104829565, 0, -0.9944902, 13.5, 0.16170406, 0)
 
-[node name="vela_callados_3_0" type="Area3D" parent="." unique_id=1622024527]
+[node name="vela_callados_3_0" type="Area3D" parent="." unique_id=808402276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0.1498375, 6)
 script = ExtResource("2_hfxbb")
 look = "vela"
 uid = &"ciudad/vela_callados_3_0"
 quest_id = &"vela_callados"
 
-[node name="tumba_b5" parent="." unique_id=1599559128 instance=ExtResource("4_uksjy")]
+[node name="tumba_b5" parent="." unique_id=423068219 instance=ExtResource("4_uksjy")]
 transform = Transform3D(-0.99860317, 0, 0.052837227, 0, 1, 0, -0.052837227, 0, -0.99860317, -9, 0.13035393, 6)
 
-[node name="losa_tumba6" parent="." unique_id=2040498137 instance=ExtResource("3_05hpj")]
+[node name="losa_tumba6" parent="." unique_id=430427414 instance=ExtResource("3_05hpj")]
 transform = Transform3D(-0.99676675, 0, -0.08034937, 0, 1, 0, 0.08034937, 0, -0.99676675, -4.5, 0.108688354, 6)
 
-[node name="tumba_b6" parent="." unique_id=1101718261 instance=ExtResource("4_uksjy")]
+[node name="tumba_b6" parent="." unique_id=2040482090 instance=ExtResource("4_uksjy")]
 transform = Transform3D(-0.9995062, 0, -0.031423014, 0, 1, 0, 0.031423014, 0, -0.9995062, 4.5, 0.12477589, 6)
 
-[node name="losa_tumba7" parent="." unique_id=1322954096 instance=ExtResource("3_05hpj")]
+[node name="losa_tumba7" parent="." unique_id=424608483 instance=ExtResource("3_05hpj")]
 transform = Transform3D(-0.9977068, 0, -0.06768421, 0, 1, 0, 0.06768421, 0, -0.9977068, 9, 0.16125679, 6)
 
-[node name="tumba_a6" parent="." unique_id=490949423 instance=ExtResource("1_t2okh")]
+[node name="tumba_a6" parent="." unique_id=1633832225 instance=ExtResource("1_t2okh")]
 transform = Transform3D(-0.99995637, 0, -0.009343814, 0, 1, 0, 0.009343814, 0, -0.99995637, 13.5, 0.1614418, 6)
 
-[node name="losa_tumba8" parent="." unique_id=668524991 instance=ExtResource("3_05hpj")]
+[node name="losa_tumba8" parent="." unique_id=1658827156 instance=ExtResource("3_05hpj")]
 transform = Transform3D(-0.99992865, 0, -0.011945051, 0, 1, 0, 0.011945051, 0, -0.99992865, -13.5, 0.15788269, 12)
 
-[node name="tumba_a7" parent="." unique_id=2079835538 instance=ExtResource("1_t2okh")]
+[node name="tumba_a7" parent="." unique_id=1060775133 instance=ExtResource("1_t2okh")]
 transform = Transform3D(-0.99691164, 0, 0.07853106, 0, 1, 0, -0.07853106, 0, -0.99691164, -9, 0.126935, 12)
 
-[node name="tumba_b7" parent="." unique_id=1537494985 instance=ExtResource("4_uksjy")]
+[node name="tumba_b7" parent="." unique_id=1864945683 instance=ExtResource("4_uksjy")]
 transform = Transform3D(-0.9975582, 0, 0.069840424, 0, 1, 0, -0.069840424, 0, -0.9975582, -4.5, 0.080441475, 12)
 
-[node name="tumba_a8" parent="." unique_id=801462044 instance=ExtResource("1_t2okh")]
+[node name="tumba_a8" parent="." unique_id=1036857026 instance=ExtResource("1_t2okh")]
 transform = Transform3D(-0.99801624, 0, -0.0629572, 0, 1, 0, 0.0629572, 0, -0.99801624, 4.5, 0.09937191, 12)
 
-[node name="tumba_b8" parent="." unique_id=1592979680 instance=ExtResource("4_uksjy")]
+[node name="tumba_b8" parent="." unique_id=559269648 instance=ExtResource("4_uksjy")]
 transform = Transform3D(-0.9995048, 0, 0.031467162, 0, 1, 0, -0.031467162, 0, -0.9995048, 9, 0.14386368, 12)
 
-[node name="vela_callados_4_6" type="Area3D" parent="." unique_id=1325783553]
+[node name="vela_callados_4_6" type="Area3D" parent="." unique_id=1159962332]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0.14682102, 12)
 script = ExtResource("2_hfxbb")
 look = "vela"
@@ -120,7 +120,7 @@ quest_id = &"vela_callados"
 [node name="estatua_llorona" parent="." unique_id=754639 instance=ExtResource("5_6oico")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8, 0.12542439, 0)
 
-[node name="estatua_llorona2" parent="." unique_id=444517836 instance=ExtResource("5_6oico")]
+[node name="estatua_llorona2" parent="." unique_id=2055602071 instance=ExtResource("5_6oico")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 0.16242409, 0)
 
 [node name="sarcofago" parent="." unique_id=2119897121 instance=ExtResource("6_8jqc3")]
@@ -129,79 +129,79 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12422943, -8)
 [node name="candelabro" parent="." unique_id=2092555906 instance=ExtResource("7_pcpbn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4000015, 0.14810467, -7)
 
-[node name="candelabro2" parent="." unique_id=814211036 instance=ExtResource("7_pcpbn")]
+[node name="candelabro2" parent="." unique_id=261546738 instance=ExtResource("7_pcpbn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4000015, 0.13712692, -7)
 
 [node name="muro_arco_ciego" parent="." unique_id=524412250 instance=ExtResource("8_gmwrr")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.095396996, -13.5)
 
-[node name="muro_arco_ciego2" parent="." unique_id=103788722 instance=ExtResource("8_gmwrr")]
+[node name="muro_arco_ciego2" parent="." unique_id=1699811499 instance=ExtResource("8_gmwrr")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 0.08625126, -13.5)
 
-[node name="muro_arco_ciego3" parent="." unique_id=588982511 instance=ExtResource("8_gmwrr")]
+[node name="muro_arco_ciego3" parent="." unique_id=1340248458 instance=ExtResource("8_gmwrr")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4, 0.091015816, -13.5)
 
 [node name="reja_ornamental" parent="." unique_id=1587969474 instance=ExtResource("9_g3hre")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18, 0.15855789, -13)
 
-[node name="reja_ornamental2" parent="." unique_id=845331512 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental2" parent="." unique_id=1109271629 instance=ExtResource("9_g3hre")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18, 0.16636372, -8)
 
-[node name="reja_ornamental3" parent="." unique_id=2020672971 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental3" parent="." unique_id=1453932808 instance=ExtResource("9_g3hre")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18, -0.04903221, -3)
 
-[node name="reja_ornamental4" parent="." unique_id=967244697 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental4" parent="." unique_id=163245890 instance=ExtResource("9_g3hre")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18, 0.03433132, 2)
 
-[node name="reja_ornamental5" parent="." unique_id=1055258214 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental5" parent="." unique_id=11647785 instance=ExtResource("9_g3hre")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18, 0.13977528, 7)
 
-[node name="reja_ornamental6" parent="." unique_id=1535967188 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental6" parent="." unique_id=1670108839 instance=ExtResource("9_g3hre")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18, 0.14559364, 12)
 
-[node name="reja_ornamental7" parent="." unique_id=1698805243 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental7" parent="." unique_id=606103802 instance=ExtResource("9_g3hre")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18, 0.04911709, -13)
 
-[node name="reja_ornamental8" parent="." unique_id=54781132 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental8" parent="." unique_id=1903835339 instance=ExtResource("9_g3hre")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18, 0.11553192, -8)
 
-[node name="reja_ornamental9" parent="." unique_id=1162359170 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental9" parent="." unique_id=161590538 instance=ExtResource("9_g3hre")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18, 0.118457794, -3)
 
-[node name="reja_ornamental10" parent="." unique_id=207133481 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental10" parent="." unique_id=1996141386 instance=ExtResource("9_g3hre")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18, 0.1222229, 2)
 
-[node name="reja_ornamental11" parent="." unique_id=761740767 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental11" parent="." unique_id=360688505 instance=ExtResource("9_g3hre")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18, 0.12746811, 7)
 
-[node name="reja_ornamental12" parent="." unique_id=860398359 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental12" parent="." unique_id=450303992 instance=ExtResource("9_g3hre")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18, 0.1347475, 12)
 
-[node name="reja_ornamental13" parent="." unique_id=194476764 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental13" parent="." unique_id=300265745 instance=ExtResource("9_g3hre")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.15232086, 17)
 
-[node name="reja_ornamental14" parent="." unique_id=1830171256 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental14" parent="." unique_id=91230195 instance=ExtResource("9_g3hre")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.12747574, 17)
 
-[node name="reja_ornamental15" parent="." unique_id=224038333 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental15" parent="." unique_id=1742856093 instance=ExtResource("9_g3hre")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.093551636, 17)
 
-[node name="reja_ornamental16" parent="." unique_id=300907655 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental16" parent="." unique_id=21396381 instance=ExtResource("9_g3hre")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.07617569, 17)
 
-[node name="reja_ornamental17" parent="." unique_id=1491702385 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental17" parent="." unique_id=58826977 instance=ExtResource("9_g3hre")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.08034611, 17)
 
-[node name="reja_ornamental18" parent="." unique_id=1690688081 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental18" parent="." unique_id=1516812567 instance=ExtResource("9_g3hre")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.08979988, 17)
 
-[node name="reja_ornamental19" parent="." unique_id=715332257 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental19" parent="." unique_id=829333863 instance=ExtResource("9_g3hre")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.116841316, 17)
 
-[node name="reja_ornamental20" parent="." unique_id=616199878 instance=ExtResource("9_g3hre")]
+[node name="reja_ornamental20" parent="." unique_id=807407264 instance=ExtResource("9_g3hre")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.13221455, 17)
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=860077531 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1666729103 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.999999, 0)
 light_color = Color(0.45, 0.45, 1, 1)
 light_energy = 1.6
@@ -210,32 +210,32 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 18.0
 
-[node name="Farol" type="Node3D" parent="." unique_id=645369005]
+[node name="Farol" type="Node3D" parent="." unique_id=720851353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.08151722, 18.5)
 script = ExtResource("10_aff3m")
 
-[node name="Farol2" type="Node3D" parent="." unique_id=249471950]
+[node name="Farol2" type="Node3D" parent="." unique_id=2051946233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.07680225, 18.5)
 script = ExtResource("10_aff3m")
 
-[node name="Npc_fermin" parent="." unique_id=2082555043 instance=ExtResource("11_qh4gk")]
+[node name="Npc_fermin" parent="." unique_id=2062999646 instance=ExtResource("11_qh4gk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.20533466, 21)
 npc_id = &"fermin"
 
-[node name="santuario_callados" type="Area3D" parent="." unique_id=2142310115]
+[node name="santuario_callados" type="Area3D" parent="." unique_id=99107363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, -3.6116505, -18)
 script = ExtResource("12_20t57")
 shrine_name = "Santuario de los Callados"
 uid = &"ciudad/santuario_callados"
 
-[node name="Zona_los_callados" type="Area3D" parent="." unique_id=2091669240]
+[node name="Zona_los_callados" type="Area3D" parent="." unique_id=597583447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("13_8eece")
 reach_id = &"los_callados"
 size = Vector3(40, 10, 40)
 title = "Los Callados"
 
-[node name="Spawner_viuda" type="Node3D" parent="." unique_id=904825987]
+[node name="Spawner_viuda" type="Node3D" parent="." unique_id=1576703735]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14270496, -4)
 script = ExtResource("14_6ptue")
 spawner_id = &"ciudad/viuda"
@@ -247,7 +247,7 @@ elite_chance = 0.0
 radius = 1.0
 only_quest = &"a5_callados"
 
-[node name="Spawner_viuda_corte" type="Node3D" parent="." unique_id=1305719474]
+[node name="Spawner_viuda_corte" type="Node3D" parent="." unique_id=72623805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1262083, 4)
 script = ExtResource("14_6ptue")
 spawner_id = &"ciudad/viuda_corte"

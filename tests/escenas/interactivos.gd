@@ -127,16 +127,16 @@ func _test_interactables() -> void:
 	ok(world.travel(&"santuario_a") and player.global_position.distance_to(Vector3(-5, 0, 0)) < 3.2, "viaje rápido")
 	GameSession.set_in_combat(false)
 
-	var portal := make(Portal.new(), "portal", Vector3(-7, 0, 0), {"unlock_flag": &"acto1", "target": &"ciudad"}) as Portal
+	var portal := make(Portal.new(), "portal", Vector3(-7, 0, 0), {"unlock_flag": &"acto1", "target": &"marjal"}) as Portal
 	portal.interact(player)
 	ok(routed.is_empty(), "portal bloqueado")
 	GameSession.set_flag(&"acto1", true)
 	portal.interact(player)
-	ok(routed.is_empty() or RegionDefinition.playable(&"ciudad"), "sin región hecha, el portal no manda a la nada")
+	ok(routed.is_empty() or RegionDefinition.playable(&"marjal"), "sin región hecha, el portal no manda a la nada")
 	RegionDefinition.story_test = true
 	portal.interact(player)
 	RegionDefinition.story_test = false
-	ok(routed.size() == 1 and routed[0][1] == &"ciudad", "portal viaja")
+	ok(routed.size() == 1 and routed[0][1] == &"marjal", "portal viaja")
 
 	var gate := make(ShortcutDoor.new(), "reja", Vector3(9, 0, 0), {"kind": "reja", "inside_only": true}) as ShortcutDoor
 	player.global_position = Vector3(9, 0.1, -2)

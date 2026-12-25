@@ -8,6 +8,15 @@ start = &"inicio"
 nodes = Array[Dictionary]([{
 "id": "inicio",
 "options": [{
+"conditions": [{
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "agujas",
+"text": "Afueras de las Agujas."
+}, {
 "conditions": [],
 "effects": [],
 "next": "mayor",
@@ -291,6 +300,101 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Tablón de contratos",
 "text": "Papel grueso, letra apurada. Estos los clavaron con cuchillo."
+}, {
+"id": "agujas",
+"options": [{
+"conditions": [{
+"id": "contrato_desertores",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_desertores",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Capas sin dueño: seis desertores."
+}, {
+"conditions": [{
+"id": "contrato_adeptos",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_adeptos",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Velas negras: seis adeptos."
+}, {
+"conditions": [{
+"id": "contrato_vacio",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_vacio",
+"type": "quest_start"
+}],
+"next": "",
+"text": "De las grietas: cinco espectros del vacío."
+}, {
+"conditions": [{
+"id": "contrato_magos",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_magos",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Sin licencia: cinco hechiceros."
+}, {
+"conditions": [{
+"id": "contrato_invocadores",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_invocadores",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Visitas: tres invocadores."
+}, {
+"conditions": [],
+"effects": [],
+"next": "inicio",
+"text": "Volver."
+}],
+"speaker": "Tablón de contratos",
+"text": "Papel timbrado, con multa por ensuciar. Lo ensuciaron igual."
 }])
 id = &"tablon_contratos"
 display_name = "Tablón de contratos"

@@ -26,16 +26,17 @@ act = 2
 main = true
 giver = &"ysra"
 region = &"ciudad"
-level = 10
+level = 20
 steps = Array[ExtResource("2_ggqgv")]([SubResource("Resource_ikquf"), SubResource("Resource_ggqgv")])
 rewards = {
+"items": ["conjunto"],
 "flags": {
 "puerta_oeste": true
 },
 "resources": {
-"oro": 250
+"oro": 600
 },
-"xp": 3359
+"xp": 4851
 }
 prerequisites = Array[StringName]([&"m5_custodio"])
 auto_start = true

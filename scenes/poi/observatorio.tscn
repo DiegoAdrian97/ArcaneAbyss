@@ -12,7 +12,7 @@
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="10_thmd5"]
 [ext_resource type="Script" path="res://src/world/interact/shrine.gd" id="11_u8042"]
 
-[node name="Observatorio" type="Node3D" unique_id=1069660451]
+[node name="Observatorio" type="Node3D" unique_id=1063456506]
 
 [node name="piso_circular" parent="." unique_id=480624883 instance=ExtResource("1_j1l4f")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, -0.049999237, 0)
@@ -29,40 +29,40 @@ transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 12.99038
 [node name="pilar_roto" parent="." unique_id=68390069 instance=ExtResource("5_ac802")]
 transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, -12.990387, 0.052848816, 7.5)
 
-[node name="columna_a2" parent="." unique_id=970112034 instance=ExtResource("3_lmi6o")]
+[node name="columna_a2" parent="." unique_id=1799804672 instance=ExtResource("3_lmi6o")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15, 0.05628586, 0)
 
-[node name="columna_a3" parent="." unique_id=1639179907 instance=ExtResource("3_lmi6o")]
+[node name="columna_a3" parent="." unique_id=958709508 instance=ExtResource("3_lmi6o")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 0, 0.083753586, -15)
 
-[node name="columna_b2" parent="." unique_id=149131014 instance=ExtResource("4_jsm0s")]
+[node name="columna_b2" parent="." unique_id=249163201 instance=ExtResource("4_jsm0s")]
 transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, 7.5, 0.11433029, -12.990387)
 
-[node name="pilar_roto2" parent="." unique_id=1546624258 instance=ExtResource("5_ac802")]
+[node name="pilar_roto2" parent="." unique_id=1704974809 instance=ExtResource("5_ac802")]
 transform = Transform3D(0.8660253, 0, -0.5000002, 0, 1, 0, 0.5000002, 0, 0.8660253, 12.990387, 0.119348526, -7.5)
 
-[node name="lente_observatorio_1" type="Area3D" parent="." unique_id=1367386536]
+[node name="lente_observatorio_1" type="Area3D" parent="." unique_id=2082687082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.666031, 0.13101006, 5.928749)
 script = ExtResource("6_xni4r")
 look = "lente"
 uid = &"ciudad/lente_observatorio_1"
 quest_id = &"lente_observatorio"
 
-[node name="lente_observatorio_2" type="Area3D" parent="." unique_id=1990686392]
+[node name="lente_observatorio_2" type="Area3D" parent="." unique_id=1382505689]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.467453, 0.050376892, 4.5406265)
 script = ExtResource("6_xni4r")
 look = "lente"
 uid = &"ciudad/lente_observatorio_2"
 quest_id = &"lente_observatorio"
 
-[node name="lente_observatorio_3" type="Area3D" parent="." unique_id=1825823648]
+[node name="lente_observatorio_3" type="Area3D" parent="." unique_id=756368758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8014374, 0.076696396, -10.469376)
 script = ExtResource("6_xni4r")
 look = "lente"
 uid = &"ciudad/lente_observatorio_3"
 quest_id = &"lente_observatorio"
 
-[node name="telescopio_mayor" type="Area3D" parent="." unique_id=1410980480]
+[node name="telescopio_mayor" type="Area3D" parent="." unique_id=293861898]
 script = ExtResource("7_r10x8")
 waves = [["adepto_circulo", "adepto_circulo", "espectro_vacio"], ["hechicero_vacio", "hechicero_vacio", "adepto_circulo", "espectro_vacio"], ["guardian_vacio", "adepto_circulo", "adepto_circulo", "espectro_vacio"]]
 level = 25
@@ -71,13 +71,13 @@ look = "telescopio"
 uid = &"ciudad/telescopio_mayor"
 quest_id = &"telescopio_mayor"
 
-[node name="nota_07" type="Area3D" parent="." unique_id=1468905743]
+[node name="nota_07" type="Area3D" parent="." unique_id=1775704640]
 transform = Transform3D(0.8773297, 0, -0.47988814, 0, 1, 0, 0.47988814, 0, 0.8773297, 6, 0.1348896, 7)
 script = ExtResource("8_ea5iy")
 dialogue_id = &"nota_07"
 uid = &"ciudad/nota_07"
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1117423184 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1625104619 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 light_color = Color(0.65, 0.45, 1, 1)
 light_energy = 2.0
@@ -86,21 +86,21 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 18.0
 
-[node name="secreto_observatorio" type="Area3D" parent="." unique_id=992610036]
+[node name="secreto_observatorio" type="Area3D" parent="." unique_id=2015949104]
 transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, -8.5, 0.13293839, -14)
 script = ExtResource("9_8y16l")
 tier = "oculto"
 level = 26
 uid = &"ciudad/secreto_observatorio"
 
-[node name="Zona_observatorio" type="Area3D" parent="." unique_id=274179596]
+[node name="Zona_observatorio" type="Area3D" parent="." unique_id=401752905]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("10_thmd5")
 reach_id = &"observatorio"
 size = Vector3(38, 12, 38)
 title = "Observatorio Torcido"
 
-[node name="santuario_puente_oeste" type="Area3D" parent="." unique_id=776440081]
+[node name="santuario_puente_oeste" type="Area3D" parent="." unique_id=1641543655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, -6.6698074, 122)
 script = ExtResource("11_u8042")
 shrine_name = "Santuario del Puente"

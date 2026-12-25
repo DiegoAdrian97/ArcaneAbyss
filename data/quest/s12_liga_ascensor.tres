@@ -36,9 +36,10 @@ script = ExtResource("1_01n1h")
 act = 0
 giver = &"vera"
 region = &"ciudad"
-level = 16
+level = 24
 steps = Array[ExtResource("2_m4e56")]([SubResource("Resource_01n1h"), SubResource("Resource_m4e56"), SubResource("Resource_auuir")])
 rewards = {
+"items": ["conjunto"],
 "flags": {
 "ascensor_reparado": true
 },
@@ -47,9 +48,9 @@ rewards = {
 },
 "resources": {
 "mineral": 20,
-"oro": 300
+"oro": 700
 },
-"xp": 3378
+"xp": 6204
 }
 prerequisites = Array[StringName]([&"m6_agujas"])
 id = &"s12_liga_ascensor"

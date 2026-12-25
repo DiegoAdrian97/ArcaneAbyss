@@ -9,6 +9,32 @@ nodes = Array[Dictionary]([{
 "id": "inicio",
 "options": [{
 "conditions": [{
+"id": "a13_bajada",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "a13_fin",
+"text": "Anda. Rechina un poco."
+}, {
+"conditions": [{
+"id": "a13_bajada",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "s12_liga_ascensor",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "a12_ferro",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "a13_pide",
+"text": "¿El ascensor aguanta?"
+}, {
+"conditions": [{
 "id": "conoce_liga",
 "not": true,
 "type": "flag",
@@ -347,6 +373,94 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Ingeniera Vera",
 "text": "Lo que pasa afueras. Traé el engranaje."
+}, {
+"id": "a13_pide",
+"options": [{
+"conditions": [{
+"id": "a13_bajada",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "s12_liga_ascensor",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "a12_ferro",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a13_bajada",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Bajo yo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "a13_mas",
+"text": "¿Y si no vuelvo?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Ingeniera Vera",
+"text": "En los papeles, sí. En la cadena, casi seguro. Falta probarlo con alguien arriba. Bajás a las Galerías de Hueso, sacás a lo que las cuida y volvés. Si volvés, anoto que anda."
+}, {
+"id": "a13_mas",
+"options": [{
+"conditions": [{
+"id": "a13_bajada",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "s12_liga_ascensor",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "a12_ferro",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a13_bajada",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Bajo yo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Ingeniera Vera",
+"text": "Anoto otra cosa. Podés bajar cuantas veces quieras: cada vez va a llegar un poco más hondo."
+}, {
+"id": "a13_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_vera_bajada",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Seguro que está bien."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_vera_bajada",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "La próxima bajás vos."
+}],
+"speaker": "Ingeniera Vera",
+"text": "Rechinar es hablar. Lo que no habla se rompe. Tomá, esto subió enganchado en la cadena la primera vez que lo probé vacío. No quise tocarlo."
 }])
 id = &"dlg_vera"
 display_name = "Ingeniera Vera"

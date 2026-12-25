@@ -8,6 +8,32 @@ start = &"inicio"
 nodes = Array[Dictionary]([{
 "id": "inicio",
 "options": [{
+"conditions": [{
+"id": "a8_lista",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [],
+"next": "a8_decide",
+"text": "Tengo la lista."
+}, {
+"conditions": [{
+"id": "a8_lista",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "s10_orden_grietas",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "a1_papeles",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "a8_pide",
+"text": "¿Qué necesita de mí?"
+}, {
 "conditions": [],
 "effects": [],
 "next": "quiere",
@@ -85,6 +111,107 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Gran Inquisidor Voss",
 "text": "Las luces siguieron después de ella. Por eso no dudo."
+}, {
+"id": "a8_pide",
+"options": [{
+"conditions": [{
+"id": "a8_lista",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "s10_orden_grietas",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "a1_papeles",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a8_lista",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Traigo la lista."
+}, {
+"conditions": [],
+"effects": [],
+"next": "a8_mas",
+"text": "¿Nombres de quién?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Gran Inquisidor Voss",
+"text": "Los desertores llevan una lista en su fortín. Nombres. La necesito. No le voy a decir por qué, y usted ya lo sabe."
+}, {
+"id": "a8_mas",
+"options": [{
+"conditions": [{
+"id": "a8_lista",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "s10_orden_grietas",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "a1_papeles",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a8_lista",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Traigo la lista."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Gran Inquisidor Voss",
+"text": "De gente que hizo luces con los dedos y no avisó. Tráigala cerrada."
+}, {
+"id": "a8_decide",
+"options": [{
+"conditions": [{
+"id": "a8_lista",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "a8_lista",
+"type": "choice",
+"value": "entregar"
+}],
+"next": "",
+"text": "Tome."
+}, {
+"conditions": [{
+"id": "a8_lista",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "a8_lista",
+"type": "choice",
+"value": "quemar"
+}],
+"next": "",
+"text": "Se me cayó en un brasero."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Todavía la estoy leyendo."
+}],
+"speaker": "Gran Inquisidor Voss",
+"text": "Cerrada, le pedí. Démela."
 }])
 id = &"dlg_voss"
 display_name = "Gran Inquisidor Voss"

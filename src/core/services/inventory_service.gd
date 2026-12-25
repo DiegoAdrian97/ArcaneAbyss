@@ -290,8 +290,13 @@ func merchant_stock(npc_id: StringName) -> Array[ItemInstance]:
 		return out
 	var day := GameSession.world.day
 	var rng := LootService.seeded(hash("%s:%d" % [npc_id, day]))
-	for i in npc.stock_size:
-		var base: StringName = npc.stock[rng.randi() % npc.stock.size()]
+	var goods: Array[StringName] = []
+	if npc.stock.has(LootService.SETS_OF_DAY):
+		goods = LootService.sets_of_day(day, _c.level)
+	else:
+		for i in npc.stock_size:
+			goods.append(npc.stock[rng.randi() % npc.stock.size()])
+	for base in goods:
 		var rarity := &"magico" if rng.randf() < 0.25 else &"comun"
 		var d := Database.get_def(&"item", base) as ItemDefinition
 		if d == null:

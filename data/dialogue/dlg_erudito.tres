@@ -9,6 +9,50 @@ nodes = Array[Dictionary]([{
 "id": "inicio",
 "options": [{
 "conditions": [{
+"id": "a11_caida",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "a11_fin",
+"text": "Dejó de zumbar."
+}, {
+"conditions": [{
+"id": "a11_caida",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "a7_observatorio",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "a11_pide",
+"text": "¿Qué es ese zumbido?"
+}, {
+"conditions": [{
+"id": "a7_observatorio",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "a7_fin",
+"text": "Miré. Me miraron."
+}, {
+"conditions": [{
+"id": "a7_observatorio",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "a7_pide",
+"text": "¿Algún libro que le falte?"
+}, {
+"conditions": [{
 "id": "m10_descenso",
 "type": "quest_step",
 "value": "informar"
@@ -116,6 +160,166 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Erudito Lázaro",
 "text": "El de arriba explica al de abajo. Abajo de todo está el verbo."
+}, {
+"id": "a7_pide",
+"options": [{
+"conditions": [{
+"id": "a7_observatorio",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a7_observatorio",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a mirar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "a7_mas",
+"text": "¿Es peligroso?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Erudito Lázaro",
+"text": "Uno que está escrito en vidrio. El observatorio del oeste giró sus lentes solo y ahora apunta al suelo. Enderécelas y dígame qué estaba mirando."
+}, {
+"id": "a7_mas",
+"options": [{
+"conditions": [{
+"id": "a7_observatorio",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a7_observatorio",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a mirar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Erudito Lázaro",
+"text": "Para mí, muchísimo. Para usted será una tarde. Cuando mire, algo va a mirar también. Es de buena educación aguantar."
+}, {
+"id": "a7_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_erudito_observatorio",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Más de dos."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_erudito_observatorio",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Miraba el pozo."
+}],
+"speaker": "Erudito Lázaro",
+"text": "¿Cuántos ojos? No, no me diga, déjeme equivocarme solo. Tome este prisma: lo usaba para leer entre líneas y encontré demasiado."
+}, {
+"id": "a11_pide",
+"options": [{
+"conditions": [{
+"id": "a11_caida",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "a7_observatorio",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a11_caida",
+"type": "quest_start"
+}],
+"next": "",
+"text": "La apago."
+}, {
+"conditions": [],
+"effects": [],
+"next": "a11_mas",
+"text": "¿Se levanta?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Erudito Lázaro",
+"text": "La Aguja Caída, al sur. Lleva sesenta años en el suelo y todavía no se enteró. Hoy subió medio tono. Si llega al tono entero, se levanta."
+}, {
+"id": "a11_mas",
+"options": [{
+"conditions": [{
+"id": "a11_caida",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "a7_observatorio",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a11_caida",
+"type": "quest_start"
+}],
+"next": "",
+"text": "La apago."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Erudito Lázaro",
+"text": "Metafóricamente. O no. La bibliografía es escasa: el único que escribió sobre el tema estaba adentro."
+}, {
+"id": "a11_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_erudito_caida",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Que descanse."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_erudito_caida",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Le devuelvo el libro. No, no era un libro."
+}],
+"speaker": "Erudito Lázaro",
+"text": "Me despertó el silencio. Hacía años que no dormía con los dos oídos. Quédese con esto. Estaba en el estante de lo que no se presta."
 }])
 id = &"dlg_erudito"
 display_name = "Erudito Lázaro"

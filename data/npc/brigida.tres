@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+dialogue = &"dlg_brigida"
+scene_path = "res://assets/models/chars/ingeniera_liga.tscn"
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 0,
+"point": "cantera_capataz"
+}])
+greetings = {
+1: ["Casco o testamento. Elegí."],
+10: ["Buen brazo. ¿No querés picar piedra por la mitad de la mitad?"],
+25: ["Con dos como vos termino la Aguja el martes."],
+50: ["No le pegues a la montaña, por favor. Todavía la necesito."]
+}
+id = &"brigida"
+display_name = "Brígida, capataz"

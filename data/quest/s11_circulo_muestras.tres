@@ -30,9 +30,10 @@ script = ExtResource("1_24trf")
 act = 0
 giver = &"selene"
 region = &"ciudad"
-level = 14
+level = 23
 steps = Array[ExtResource("2_yq8gp")]([SubResource("Resource_24trf"), SubResource("Resource_yq8gp")])
 rewards = {
+"items": ["conjunto"],
 "flags": {
 "muestras_archivadas": true
 },
@@ -42,9 +43,9 @@ rewards = {
 },
 "resources": {
 "esencia": 8,
-"oro": 250
+"oro": 600
 },
-"xp": 2821
+"xp": 5858
 }
 prerequisites = Array[StringName]([&"m6_agujas"])
 id = &"s11_circulo_muestras"

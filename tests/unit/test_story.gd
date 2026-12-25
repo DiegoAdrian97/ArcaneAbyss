@@ -19,12 +19,15 @@ func test_story_waits_for_missing_regions() -> void:
 	var c := GameSession.character
 	for q: StringName in [&"m1_despertar", &"m2_fractura", &"m3_runa", &"m4_cripta", &"m5_custodio"]:
 		c.quests[q] = {&"state": &"completada", &"step": 99, &"progress": 0}
-	c.quests[&"m6_agujas"] = {&"state": &"activa", &"step": 0, &"progress": 0}
 	QuestService.check_auto_start()
-	eq(QuestService.state(&"m6_agujas"), &"", "sin la ciudad hecha, la historia no manda ahí")
+	eq(QuestService.state(&"m6_agujas"), &"activa", "la ciudad existe: arranca sola")
+	c.quests[&"m6_agujas"] = {&"state": &"completada", &"step": 99, &"progress": 0}
+	c.quests[&"m7_ecos"] = {&"state": &"activa", &"step": 0, &"progress": 0}
+	QuestService.check_auto_start()
+	eq(QuestService.state(&"m7_ecos"), &"", "sin el marjal hecho, la historia no manda ahí")
 	RegionDefinition.story_test = true
 	QuestService.check_auto_start()
-	eq(QuestService.state(&"m6_agujas"), &"activa", "cuando la ciudad existe, arranca sola")
+	eq(QuestService.state(&"m7_ecos"), &"activa", "cuando la región existe, arranca sola")
 
 func _quests() -> Array:
 	return Database.all(&"quest").filter(func(q: QuestDefinition) -> bool: return not String(q.id).begins_with("t_"))
@@ -76,8 +79,8 @@ func test_counts_and_references() -> void:
 	var mains := _quests().filter(func(q: QuestDefinition) -> bool: return q.main)
 	var contracts := _quests().filter(func(q: QuestDefinition) -> bool: return q.repeatable)
 	eq(mains.size(), 13, "principales")
-	eq(contracts.size(), 11, "contratos")
-	eq(_quests().size() - mains.size() - contracts.size(), 24, "secundarias")
+	eq(contracts.size(), 14, "contratos")
+	eq(_quests().size() - mains.size() - contracts.size(), 36, "secundarias")
 	for q: QuestDefinition in _quests():
 		var ids := {}
 		for s: QuestStep in q.steps:

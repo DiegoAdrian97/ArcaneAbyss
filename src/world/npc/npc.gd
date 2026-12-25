@@ -273,6 +273,8 @@ func quest_marker() -> String:
 		if s and ((s.type == &"talk" and s.target == npc_id) or (s.marker == npc_id \
 				and (s.type in [&"talk", &"interact", &"choice"] or s.target == &"hablar"))):
 			return "?"
+		if s and QuestPlaces.still_to_talk(s, npc_id):
+			return "?"
 		var q := Database.get_def(&"quest", id) as QuestDefinition
 		if QuestService.state(id) == &"eleccion" and q and q.giver == npc_id:
 			return "?"

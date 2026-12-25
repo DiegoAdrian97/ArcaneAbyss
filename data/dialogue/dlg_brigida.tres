@@ -1,0 +1,142 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_charla"]
+
+[resource]
+script = ExtResource("1_charla")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "a6_cantera",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "a6_fin",
+"text": "Volé el derrumbe."
+}, {
+"conditions": [{
+"id": "a6_cantera",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "a6_pide",
+"text": "¿Mucho trabajo?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "sacan",
+"text": "¿Qué sacan de acá?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Nada, sigan."
+}],
+"speaker": "Brígida, capataz",
+"text": "Hablá fuerte, que me quedé sorda del lado que explota."
+}, {
+"id": "sacan",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "¿Alguna se cayó?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Buen material."
+}],
+"speaker": "Brígida, capataz",
+"text": "Mármol para las agujas. Cada bloque pesa como tres vacas y se queja menos."
+}, {
+"id": "a6_pide",
+"options": [{
+"conditions": [{
+"id": "a6_cantera",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a6_cantera",
+"type": "quest_start"
+}],
+"next": "",
+"text": "En ese orden."
+}, {
+"conditions": [],
+"effects": [],
+"next": "a6_mas",
+"text": "¿Qué hay atrás del derrumbe?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no."
+}],
+"speaker": "Brígida, capataz",
+"text": "Ninguno, ese es el problema. Tres guardianes ahí adentro y un derrumbe atrás. Sacame a los bichos, poné la pólvora donde marqué y volá la pared. En ese orden, por favor."
+}, {
+"id": "a6_mas",
+"options": [{
+"conditions": [{
+"id": "a6_cantera",
+"type": "quest_state",
+"value": ""
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "a6_cantera",
+"type": "quest_start"
+}],
+"next": "",
+"text": "En ese orden."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Brígida, capataz",
+"text": "Mi mejor veta y un cofre que juro que no es mío."
+}, {
+"id": "a6_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_brigida_cantera",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¡De nada!"
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_brigida_cantera",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Eh?"
+}],
+"speaker": "Brígida, capataz",
+"text": "¿Eh? ¡Ah, sí, lo vi! ¡Oírlo, no! Llevate esto, lo tenía de tope para la puerta. Pica más que cualquiera de mis hombres."
+}])
+id = &"dlg_brigida"
+display_name = "Brígida, capataz"

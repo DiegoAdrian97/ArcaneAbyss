@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_a9_0"]
+script = ExtResource("2_paso")
+id = &"adeptos"
+text = "Echá a los adeptos del parador, al este"
+type = &"kill"
+target = &"adepto_circulo"
+count = 4
+marker = &"parador_este"
+
+[sub_resource type="Resource" id="Resource_a9_1"]
+script = ExtResource("2_paso")
+id = &"frascos"
+text = "Decomisá los tres cajones de frascos"
+type = &"interact"
+target = &"frasco_contrabando"
+count = 3
+hint = "Uno en el parador y dos en los callejones de la ciudad."
+
+[sub_resource type="Resource" id="Resource_a9_2"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Llevale los frascos a Perpetua"
+type = &"interact"
+target = &"charla_perpetua_frascos"
+marker = &"perpetua"
+
+[resource]
+script = ExtResource("1_mision")
+act = 0
+giver = &"perpetua"
+region = &"ciudad"
+level = 26
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_a9_0"), SubResource("Resource_a9_1"), SubResource("Resource_a9_2")])
+rewards = {
+"items": ["pocion_vida_suprema", "pocion_mana_grande", "elixir_furia", "conjunto"],
+"resources": {
+"oro": 700
+},
+"xp": 6912
+}
+prerequisites = Array[StringName]([&"a2_barriles"])
+id = &"a9_frascos"
+display_name = "Frascos sin etiqueta"
+description = "Alguien vende las pociones de Perpetua sin Perpetua. Con otro contenido, además."

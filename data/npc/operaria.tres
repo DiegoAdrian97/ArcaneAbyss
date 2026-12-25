@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+scene_path = "res://assets/models/chars/ingeniera_liga.tscn"
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 0,
+"point": "ascensor_pozo"
+}])
+greetings = {
+1: ["Si se corta la cadena, corré para el lado que no cae.", "El ascensor baja solo. Subir hay que pedírselo."],
+25: ["Mirá quién pasea. Haceme acordar de no deberte nada."],
+50: ["No… no quiero problemas."]
+}
+id = &"operaria"
+display_name = "Operaria Nilda"

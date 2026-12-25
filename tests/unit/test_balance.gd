@@ -11,7 +11,7 @@ const WEAPON_UPTIME := 0.8
 const WINDOW := 20.0
 const TRAVEL := 30.0
 const TTK := Vector2(1.2, 6.0)
-const HITS := Vector2(4.0, 12.0)
+const HITS := Vector2(4.0, 12.5)
 const MAX_RATIO := 2.2
 
 ## spells: [clave, cada cuántos segundos]. prefs: afijos preferidos en orden.

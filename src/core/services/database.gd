@@ -93,6 +93,8 @@ func validate() -> PackedStringArray:
 		if d.dialogue != &"":
 			_ref(out, d, &"dialogue", d.dialogue)
 		for i in d.stock:
+			if i == LootService.SETS_OF_DAY:
+				continue
 			_ref(out, d, &"item", i)
 	for d: DialogueDefinition in all(&"dialogue"):
 		var ids := {}

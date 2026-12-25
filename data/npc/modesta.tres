@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+dialogue = &"dlg_modesta"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+merchant = true
+stock = Array[StringName]([&"conjuntos_del_dia"])
+stock_size = 14
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 7,
+"point": "mercado_telas"
+}, {
+"anim": "sit",
+"hour": 20,
+"point": "taberna_ciudad"
+}])
+greetings = {
+1: ["Date vuelta. No, para el otro lado. Talle difícil."],
+10: ["Eso que llevás puesto no combina. Te va a costar la vida."],
+25: ["Para vos corto primero y cobro después. Mentira, cobro primero."],
+50: ["Ya no te tomo medidas. Le pregunto a la gente cuánto tapás del sol."]
+}
+id = &"modesta"
+display_name = "Modesta, modista"
