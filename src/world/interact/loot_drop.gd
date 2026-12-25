@@ -147,7 +147,7 @@ func _use(_player: Node) -> bool:
 static func place_of(at: Vector3) -> String:
 	if Expedition.active():
 		return "mazmorra/%s" % GameSession.world.expedition.get(&"seed", 0)
-	var region := Continent.at(at)
+	var region := Continent.at(at) if is_instance_valid(World.current) and World.current.continent else &""
 	return String(region if region != &"" else GameSession.world.region)
 
 func _remember() -> void:

@@ -22,6 +22,9 @@ func ok(cond: bool, msg: String) -> void:
 
 func frames(n: int) -> void:
 	for i in n:
+		if not is_inside_tree(): # algo cambió de escena: sin esto la prueba queda colgada
+			print("INTERACTIVOS MAL: la escena se fue")
+			OS.kill(OS.get_process_id())
 		await get_tree().physics_frame
 
 func make(n: Node3D, id: String, pos: Vector3, props: Dictionary = {}) -> Node3D:

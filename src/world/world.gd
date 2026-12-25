@@ -196,7 +196,8 @@ func travel(shrine_uid: StringName) -> bool:
 		if s.id == shrine_uid:
 			SaveService.autosave()
 			UiManager.close()
-			if is_instance_valid(player) and continent and continent.regions.has(s.region):
+			var here: bool = continent.regions.has(s.region) if continent else level_root is StubRegion
+			if is_instance_valid(player) and here:
 				player.place(Transform3D(player.global_basis, beside(shrine_pos(s.id, s.pos))))
 			else:
 				SceneRouter.goto_region(s.region, StringName(Shrine.KEY + shrine_uid))
