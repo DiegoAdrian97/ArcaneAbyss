@@ -8,12 +8,14 @@ const FIRST := 5.0
 const LASTS := 8.0
 const MIGHT := 3.0
 const SPLASH := 3.0
+const TICK := 0.2
 
 var _grown := 0
 var _wait := FIRST
 var _giant: Variant = null
 var _left := 0.0
 var _mine: Array = []
+var _tick := 0.0
 
 func _merged() -> bool:
 	return is_instance_valid(_giant) and not (_giant as SummonAlly).combatant.dead
@@ -27,6 +29,11 @@ func kill(target: Combatant, _hit: HitInfo) -> void:
 	buff(&"cj_corona_nadie_4", {}, 3600.0, "Cortejo", _grown)
 
 func step(delta: float) -> void:
+	_tick += delta
+	if _tick < TICK:
+		return
+	delta = _tick
+	_tick = 0.0
 	if n >= 6:
 		if _merged():
 			_left -= delta

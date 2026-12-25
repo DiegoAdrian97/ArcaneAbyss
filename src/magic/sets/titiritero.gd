@@ -3,12 +3,14 @@ extends SetPower
 
 const SHARE := 0.25
 const BACK := 3.0
+const TICK := 0.2
 
 var _puppet: Variant = null
 var _wait := 0.0
 var _seen: Dictionary[int, Vector3] = {} ## ánima -> dónde estaba
 var _revived: Dictionary[int, bool] = {}
 var _coming: Array[Dictionary] = []
+var _tick := 0.0
 
 func _alive(a: Variant) -> bool:
 	return is_instance_valid(a) and not (a as SummonAlly).combatant.dead
@@ -22,6 +24,11 @@ func hit(target: Combatant, _hit: HitInfo, r: HitResult) -> void:
 			strike(target, r.final * SHARE, &"oscuridad")
 
 func step(delta: float) -> void:
+	_tick += delta
+	if _tick < TICK and _alive(_puppet):
+		return
+	delta = _tick
+	_tick = 0.0
 	if not _alive(_puppet):
 		_wait -= delta
 		if _wait <= 0.0:

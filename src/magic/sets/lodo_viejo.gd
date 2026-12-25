@@ -44,13 +44,18 @@ func step(delta: float) -> void:
 	_wait = TICK
 	var mine := false
 	for p: Dictionary in _puddles:
-		mine = mine or Vector2(p.at.x - at.x, p.at.z - at.z).length() <= RADIUS
-		for f: Combatant in foes(RADIUS, p.at):
+		mine = mine or _on(p, at)
+	for f: Combatant in (foes(FIGHT) if not _puddles.is_empty() else [] as Array[Combatant]): # una sola búsqueda
+		var where := f.world_position()
+		if _puddles.any(_on.bind(where)):
 			f.apply_status(&"envenenado", 2.0, power() * DOSE, me)
 			chill(f, SLOW)
 	if mine and n >= 6:
 		me.heal(me.max_health() * HEAL * TICK)
 		buff(&"cj_lodo_viejo_6", {&"dano_total_pct": BONUS}, TICK * 2.0, "En el lodo")
+
+func _on(puddle: Dictionary, at: Vector3) -> bool:
+	return Vector2(puddle.at.x - at.x, puddle.at.z - at.z).length() <= RADIUS
 
 func _drop_puddle(at: Vector3) -> void:
 	if _puddles.size() >= TOP:

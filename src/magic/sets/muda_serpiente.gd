@@ -34,11 +34,12 @@ func step(delta: float) -> void:
 			buff(&"cj_muda_serpiente_6", {&"dano_total_pct": PER * sick}, 0.8, "Muda", sick)
 
 func _spread() -> void:
-	for f: Combatant in foes(NEAR):
+	var list := foes(NEAR) # una sola búsqueda
+	for f: Combatant in list:
 		if not f.has_status(&"envenenado"):
 			continue
-		for o: Combatant in foes(SPREAD, f.world_position()):
-			if not o.has_status(&"envenenado"):
+		for o: Combatant in list:
+			if not o.has_status(&"envenenado") and o.world_position().distance_to(f.world_position()) <= SPREAD:
 				var e: Dictionary = f.statuses[&"envenenado"]
 				# El bono de veneno ya está en lo que se copia: se descuenta para que no crezca a cada salto.
 				o.apply_status(&"envenenado", e.time, e.potency / (1.0 + me.stats.get_stat(&"dano_veneno_pct") / 100.0), me)
