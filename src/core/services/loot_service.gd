@@ -7,6 +7,8 @@ const ODDS := {&"comun": 50.0, &"magico": 29.0, &"raro": 13.0, &"conjunto": 6.0,
 ## Puntos porcentuales de legendario por expedición sin destacado.
 const PITY_STEP := 0.5
 const ELITE_SET := 0.34
+const SET_FOCUS := 0.6
+const SET_NEAR := 4.0 ## niveles por debajo que bajan a la mitad el peso de un conjunto
 const AFFIX_COUNT := {&"comun": Vector2i(0, 0), &"magico": Vector2i(1, 2), &"raro": Vector2i(3, 4),
 	&"conjunto": Vector2i(2, 3), &"legendario": Vector2i(2, 3), &"mitico": Vector2i(3, 4)}
 
@@ -122,8 +124,8 @@ static func set_of(d: ItemDefinition) -> CollectionDefinition:
 	var c := Database.get_def(&"collection", d.collection) as CollectionDefinition if d and d.collection != &"" else null
 	return c if c and c.gear else null
 
-## Una pieza de conjunto para ese nivel, o null. Tira a completar lo empezado: pesan más los conjuntos que ya usás
-## y las piezas que todavía no tenés.
+## Una pieza de conjunto para ese nivel, o null. SET_FOCUS de las veces sale de un conjunto ya empezado; si no, de
+## cualquiera que le toque, pesando más los de nivel cercano. Repetida solo si no queda ninguna que le falte.
 static func make_set_piece(level: int, rng: RandomNumberGenerator, which: StringName = &"") -> ItemInstance:
 	var own := {}
 	var mine := {}
@@ -133,15 +135,25 @@ static func make_set_piece(level: int, rng: RandomNumberGenerator, which: String
 			var d := it.definition()
 			if d and d.collection != &"":
 				own[it.base_id] = true
-				mine[d.collection] = int(mine.get(d.collection, 0)) + 1
+				mine[d.collection] = true
 	var ids: Array = []
 	var weights: Array = []
+	var started: Array = [] ## lo que falta de los conjuntos empezados
 	for col: CollectionDefinition in Database.all(&"collection"):
 		if not col.gear or col.min_level > level or (which != &"" and col.id != which):
 			continue
 		for p: StringName in col.pieces:
 			ids.append(p)
-			weights.append((1.0 + mini(int(mine.get(col.id, 0)), 4)) * (0.15 if own.has(p) else 1.0))
+			weights.append(1.0 / (1.0 + (level - col.min_level) / SET_NEAR))
+			if mine.has(col.id) and not own.has(p):
+				started.append(p)
+	if not started.is_empty() and rng.randf() < SET_FOCUS:
+		return make_item(started[rng.randi() % started.size()], level, &"conjunto", rng)
+	if ids.any(func(p: StringName) -> bool: return not own.has(p)):
+		for i in range(ids.size() - 1, -1, -1):
+			if own.has(ids[i]):
+				ids.remove_at(i)
+				weights.remove_at(i)
 	return make_item(_weighted(ids, weights, rng), level, &"conjunto", rng) if not ids.is_empty() else null
 
 static func table_for(enemy_id: StringName, region: StringName, level: int) -> LootTable:
