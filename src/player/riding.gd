@@ -29,6 +29,7 @@ var _cd := 0.0
 var _burst := 0.0
 var _hit: Dictionary[int, bool] = {}
 var _bank := 0.0
+var _air := 0.0 ## 0 en tierra, 1 volando: el cuerpo gira alrededor de las patas o de los ojos del jinete
 var _slope := Vector3.UP
 var _was_floor := true
 var _warned := 0.0
@@ -298,7 +299,6 @@ func _take_off() -> void:
 	flying = true
 	player.velocity.y = 7.5
 	pace = maxf(pace, 5.0)
-	look.once(&"takeoff")
 	AudioService.play(&"aleteo", player.global_position)
 	QuestService.notify(&"tutorial_action", &"volar")
 
@@ -373,7 +373,6 @@ func _special(def: Dictionary) -> void:
 			AudioService.play(&"montura_pantera", player.global_position)
 		&"rafaga":
 			_burst = 0.7
-			look.once(&"takeoff", 1.3)
 			AudioService.play(&"aleteo", player.global_position)
 			SpellVfx.gear_burst(&"arcano", player.global_position + Vector3.UP, 5.0)
 			for f in MagicUtil.hostiles(player.combatant.faction, player.global_position, 6.0):
@@ -421,19 +420,21 @@ func _process(delta: float) -> void:
 	var at := player.head.body_position()
 	_haze(delta)
 	var tilt := Basis(Vector3.UP, heading)
+	_air = move_toward(_air, 1.0 if flying else 0.0, delta * 2.5)
 	if flying:
-		var pitch := clampf(atan2(player.velocity.y, maxf(pace, 6.0)), -0.7, 0.6)
+		# Nunca más empinado que la mirada: si no, el cuello tapa todo.
+		var pitch := clampf(atan2(player.velocity.y, maxf(pace, 6.0)), -0.7, maxf(player.look_pitch, 0.0) + 0.15)
 		tilt = tilt * Basis(Vector3.RIGHT, pitch * 0.75) * Basis(Vector3.BACK, _bank)
 		if player.velocity.y < -3.0 and pace > 9.0:
 			look.loop(&"glide")
 		else:
-			look.loop(&"fly", 1.25 if player.sprinting or player.velocity.y > 3.0 else 0.9)
+			look.loop(&"fly", 1.35 if player.sprinting or player.velocity.y > 3.0 or _burst > 0.0 else 0.9)
 	else:
 		_bank = lerpf(_bank, 0.0, 1.0 - exp(-6.0 * delta))
 		var fwd := (-tilt.z).slide(_slope).normalized()
 		tilt = Basis.looking_at(fwd, _slope.lerp(Vector3.UP, 0.4).normalized())
 		look.gait(pace, delta, _burst > 0.0 and id == &"buey")
-	look.global_transform = Transform3D(tilt, at - tilt.z * AHEAD)
+	look.global_transform = Transform3D(tilt, at - tilt.z * AHEAD + (Vector3.UP - tilt.y) * (Mounts.seat(id).y + EYE) * _air)
 
 ## Alto se abre la niebla y se ve el continente.
 func _haze(delta: float) -> void:

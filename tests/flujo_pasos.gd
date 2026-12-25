@@ -75,7 +75,12 @@ func _ready() -> void:
 				Input.action_press(&"mover_adelante")
 				Input.action_press(&"correr")
 				await _frames(v.to_int())
-			"soltar":
+			"despegar": # cuadros subiendo
+				Input.action_press(&"mover_adelante")
+				Input.action_press(&"saltar")
+				await _frames(v.to_int())
+				Input.action_release(&"saltar")
+			"frenar":
 				Input.action_release(&"mover_adelante")
 				Input.action_release(&"correr")
 				await _frames(30)
