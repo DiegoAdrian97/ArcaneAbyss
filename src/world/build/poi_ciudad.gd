@@ -26,7 +26,7 @@ func _poi(name: String, x: float = 0.0, z: float = 0.0) -> Node3D:
 func _lamp(p: Node3D, x: float, z: float, lit: bool = true) -> void:
 	kit.piece(p, ["farol_arcano"], x, z)
 	if lit:
-		kit.light(p, LAMP, 1.7, 12.0, x, z, 4.4)
+		kit.light(p, LAMP, 3.2, 14.0, x, z, 4.2)
 	clear(x, z, 0.6)
 
 
@@ -94,7 +94,7 @@ func _streets(p: Node3D) -> void:
 			_lamp(p, at.x, at.y)
 	for b: int in [18, 45, 72, 108, 126, 148, 212, 234, 252, 288, 315, 342]:
 		var a := deg_to_rad(b)
-		_lamp(p, sin(a) * 73.5, -cos(a) * 73.5, b % 2 == 0 or b == 45 or b == 315)
+		_lamp(p, sin(a) * 73.5, -cos(a) * 73.5)
 	# Clutter by the arcades: [model, x, z, yaw]
 	for q: Array in [["barril", -5.8, -52], ["barril", -5.6, -53.1], ["caja", 5.9, -61], ["costal", 5.8, -62.2], ["carro", 4.6, -75, 0.1],
 			["caja", -5.8, -83], ["barril", 5.8, -88], ["costal", -5.7, -70], ["barril", -58, 5.8], ["caja", -59.2, 5.9], ["carro", -71, -4.7, 1.6],
@@ -200,15 +200,49 @@ func plaza() -> Node3D:
 	kit.piece(p, ["plaza_monumento"], -27.5, 0.0, RegionKit.face(-27.5, 0, 0, 0))
 	for i in 8:
 		var a := TAU * i / 8 + TAU / 16
-		_lamp(p, cos(a) * 30.0, sin(a) * 30.0, i % 2 == 0)
+		_lamp(p, cos(a) * 30.0, sin(a) * 30.0)
 	for q: Array in [["banco", 27, -13], ["banco", 27, 13], ["banco", -24, 17], ["banco", -23, -18]]:
 		_bench(p, q[1], q[2])
+	_plaza_life(p)
 	sign_post(p, 7.5, -31.5, [["Valle ↑", 0, -200], ["Marjal", -200, 0], ["Cordillera", 200, 0], ["Orden", -43, -39], ["Círculo", 42, -41]])
 	sign_post(p, -8.0, 33.0, [["Mercado", 45, 43], ["Liga", -43, 37], ["Biblioteca", 0, 56], ["Los Callados", 104, 158]])
 	kit.trigger(p, "plaza_pozo", 0, 0, Vector3(78, 12, 78), "Plaza del Pozo")
 	(p.get_node("Zona_plaza_pozo") as Node3D).position = Vector3(0, -2, 0)
 	assert(absf(ground - kit.y(40, 0)) < 0.01)
 	return p
+
+
+## A square this wide needs things in it: trees in stone rings, saints, carts and stalls on the way to the market.
+func _plaza_life(p: Node3D) -> void:
+	for i in 12:
+		var a := TAU * i / 12.0 + 0.13
+		var at := Vector2(cos(a), sin(a)) * 35.5
+		if absf(at.x) < 8.0 or absf(at.y) < 8.0 or at.distance_to(Vector2(22, 54)) < 9.0 or at.distance_to(Vector2(-22, 54)) < 9.0:
+			continue
+		var ring := Node3D.new()
+		ring.add_child(kit.cylinder(1.7, 1.55, 0.55, "piedra_tallada", Vector3.ZERO, 12), true)
+		ring.add_child(kit.cylinder(1.35, 1.35, 0.1, "corteza", Vector3(0, 0.5, 0), 12), true)
+		ring.add_child(kit.solid(Vector3(2.8, 0.6, 2.8)), true)
+		kit.add(p, ring, at.x, at.y, a, 0.0, "Cantero")
+		kit.scatter(["arbol_bosque_b", "arbol_bosque_c"][i % 2], at.x, at.y, 0.62 + (i % 3) * 0.08, a, 0.45)
+		for k in 3:
+			kit.scatter(["flor_a", "flor_b", "helecho"][k], at.x + cos(k * 2.1) * 0.9, at.y + sin(k * 2.1) * 0.9, 0.6, -1.0, 0.55)
+	for i in 4:
+		var a := TAU * (i + 0.5) / 4.0
+		brazier(p, cos(a) * 21.0, sin(a) * 21.0, 0.0, Color(1.0, 0.6, 0.3), 3.6)
+	for q: Array in [[-23.0, -22.0], [23.5, -21.5]]:
+		kit.piece(p, ["estatua_guardian"], q[0], q[1], RegionKit.face(q[0], q[1], 0, 0), func() -> Node3D: return kit.block(Vector3(1.2, 3, 1.2), "piedra_tallada"), 1.25)
+		clear(q[0], q[1], 1.6)
+	for q: Array in [[26.0, 21.0, 0.2], [29.5, 17.0, 0.5], [21.0, 27.5, -0.4], [-25.5, 25.0, 2.3], [-29.0, 20.5, 2.0], [-30.0, -14.5, 1.0], [30.5, -17.0, -1.0]]:
+		var stall := kit.piece(p, ["toldo"], q[0], q[1], RegionKit.face(q[0], q[1], 0, 0))
+		stall.name = "Puesto"
+		clear(q[0], q[1], 2.0)
+		var side := Vector2(q[0], q[1]).normalized().orthogonal() * 2.3
+		kit.piece(p, [["barril", "caja", "costal"][int(absf(q[0])) % 3]], q[0] + side.x, q[1] + side.y, kit.rng.randf() * TAU)
+	for q: Array in [["carro", 12.0, 31.5, 1.2], ["carro", -31.5, 9.0, 0.2], ["heno", -32.5, 11.4, 0.0], ["caja", 10.0, 32.6, 0.3], ["barril", -9.8, 28.2, 0.0],
+			["costal", 19.6, -28.6, 0.0], ["carro", 17.0, -30.0, 2.0], ["caja", 30.0, 9.5, 0.6], ["barril", 31.0, 8.4, 0.0], ["lena", -15.5, -30.0, 0.4]]:
+		kit.piece(p, [q[0]], q[1], q[2], q[3])
+		clear(q[1], q[2], 1.0)
 
 
 func _bench(p: Node3D, x: float, z: float) -> void:
@@ -302,13 +336,15 @@ func gente() -> Node3D:
 	var p := _poi("GenteAgujas")
 	for q: Array in [["puerta_norte_guardia", 3.6, -112.5, 0, -140], ["puerta_oeste_guardia", -112.5, 3.8, -140, 6], ["puerta_este_guardia", 112.5, -3.8, 140, -4],
 			["avenida_norte", 2.5, -66, 0, -40], ["avenida_oeste", -66, -2.5, -40, 0], ["avenida_este", 66, 2.5, 40, 0], ["ronda_no", -52, -57, 0, 0],
-			["ronda_ne", 58, -52, 0, 0], ["explanada_sur", 4, 92, 0, 72], ["plaza_norte", -7, -28, 0, 0], ["plaza_este", 29, -8, 0, 0], ["mercado_fuente", 40.5, 46.5, 45, 43]]:
+			["ronda_ne", 58, -52, 0, 0], ["explanada_sur", 4, 92, 0, 72], ["puesto_pan", 24.5, 18.0, 0, 0], ["puesto_libros", -24.0, 23.0, 0, 0], ["fuente_mercado", 47.5, 39.0, 45, 43], ["calle_orden", -28, -58, 0, 0],
+			["calle_liga", -62, 30, 0, 0], ["ronda_este", 68, 27, 0, 0], ["plaza_sur", 6, 36, 0, 0], ["avenida_norte_b", -3, -48, 0, -90], ["plaza_norte", -7, -28, 0, 0], ["plaza_este", 29, -8, 0, 0], ["mercado_fuente", 40.5, 46.5, 45, 43]]:
 		spot(q[0], q[1], q[2], q[3], q[4])
 	for q: Array in [["aurelio", "sede_orden_altar"], ["voss", "sede_orden_patio"], ["selene", "sede_circulo_mesa"], ["vera", "sede_liga_banco"],
 			["olmo", "mercado_armas"], ["perpetua", "mercado_botica"], ["sabas", "mercado_joyas"], ["modesta", "mercado_telas"], ["dorotea", "taberna_agujas_barra"],
 			["erudito", "biblioteca_mesa"], ["ines", "puerta_norte_guardia"], ["guardia_puerta_oeste", "puerta_oeste_guardia"], ["guardia_puerta_este", "puerta_este_guardia"],
 			["novicio", "plaza_norte"], ["aprendiza", "ronda_ne"], ["operaria", "ascensor_pozo"], ["pregonero", "plaza_pozo"], ["vecina_agujas", "avenida_oeste"],
-			["vecino_agujas", "avenida_este"]]:
+			["vecino_agujas", "avenida_este"], ["panadera", "puesto_pan"], ["librero", "puesto_libros"], ["aguatera", "fuente_mercado"], ["peregrino", "calle_orden"],
+			["herrero_agujas", "calle_liga"], ["cartera", "ronda_este"], ["estudiante", "plaza_sur"], ["carretero", "avenida_norte_b"]]:
 		var at := spots.get_node(NodePath(q[1])) as Node3D
 		npc(p, q[0], at.position.x, at.position.z)
 	return p

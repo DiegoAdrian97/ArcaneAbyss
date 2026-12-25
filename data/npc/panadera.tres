@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+scene_path = "res://assets/models/chars/tabernera_lio.tscn"
+routine = Array[Dictionary]([{
+"anim": "work",
+"hour": 0,
+"point": "puesto_pan"
+}])
+greetings = {
+1: ["Pan de ayer a precio de mañana.", "El secreto es la sal. Y no preguntar de dónde sale."],
+25: ["Ahí va. No lo mires fijo."],
+50: ["Por favor, siga de largo. Con todo respeto."]
+}
+id = &"panadera"
+display_name = "Panadera"

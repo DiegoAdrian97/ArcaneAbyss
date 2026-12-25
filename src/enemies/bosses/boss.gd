@@ -104,6 +104,10 @@ func tick_extra(delta: float) -> void:
 	_window -= delta
 	if not fighting:
 		return
+	# A cielo abierto te podés ir caminando: lejos de la arena, la pelea se termina y vuelve a empezar de cero.
+	if is_instance_valid(target) and target.world_position().distance_to(home) > arena_radius * 2.0 + 10.0:
+		reset_fight()
+		return
 	if phase - 1 < def.phases.size() and combatant.health <= combatant.max_health() * def.phases[phase - 1]:
 		_enter_phase(phase + 1)
 	boss_tick(delta)

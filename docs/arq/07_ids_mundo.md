@@ -86,8 +86,8 @@
 | `aguja_caida` / `corazon_aguja` | reach / oleadas | Ciudad (−6,172) | `a11_caida` |
 | `ascensor_portal` | portal de expedición | pozo de la plaza | se abre con `ascensor_reparado` (`s12`); `a13_bajada` |
 | `ines` `dorotea` `modesta` `fermin` `brigida` | NPC | Ciudad | dan misiones; `modesta` vende los conjuntos del día |
-| `guardia_puerta_oeste` `guardia_puerta_este` `novicio` `aprendiza` `operaria` `pregonero` `vecina_agujas` `vecino_agujas` | NPC | Ciudad | solo saludan |
-| `puerta_norte_guardia` `puerta_oeste_guardia` `puerta_este_guardia` `mercado_telas` `taberna_agujas_barra` `cantera_capataz` `callados_casilla` `plaza_norte` `ronda_ne` `avenida_oeste` `avenida_este` | spot de rutina | Ciudad | |
+| `guardia_puerta_oeste` `guardia_puerta_este` `novicio` `aprendiza` `operaria` `pregonero` `vecina_agujas` `vecino_agujas` `panadera` `librero` `aguatera` `peregrino` `herrero_agujas` `cartera` `estudiante` `carretero` | NPC | Ciudad | solo saludan |
+| `puerta_norte_guardia` `puerta_oeste_guardia` `puerta_este_guardia` `mercado_telas` `taberna_agujas_barra` `cantera_capataz` `callados_casilla` `plaza_norte` `ronda_ne` `avenida_oeste` `avenida_este` `puesto_pan` `puesto_libros` `fuente_mercado` `calle_orden` `calle_liga` `ronda_este` `plaza_sur` `avenida_norte_b` | spot de rutina | Ciudad | |
 | `banco_rescoldo` | banco de hechizos | Rescoldo | marca de `v9_mano` |
 | `ysra` `bram` `lio` `tobias` `nara` `guardia` `aldeano` `aldeana` | NPC | Valle | |
 | `aurelio` `selene` `vera` `erudito` `voss` `olmo` `perpetua` `sabas` | NPC | Ciudad | |

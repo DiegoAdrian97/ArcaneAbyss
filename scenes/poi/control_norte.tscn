@@ -50,19 +50,19 @@ billboard_mode = 3
 [sub_resource type="QuadMesh" id="QuadMesh_v7wwa"]
 material = SubResource("StandardMaterial3D_4y807")
 
-[node name="ControlNorte" type="Node3D" unique_id=1581563203]
+[node name="ControlNorte" type="Node3D" unique_id=1871097810]
 
 [node name="tienda" parent="." unique_id=1766240990 instance=ExtResource("1_j1hcp")]
 transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, -3.5, 0.33441257, -2.5)
 
 [node name="fogata" parent="." unique_id=2061547776 instance=ExtResource("2_83215")]
 
-[node name="Llama" type="Node3D" parent="." unique_id=413195539]
+[node name="Llama" type="Node3D" parent="." unique_id=776130576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10000038, 0)
 script = ExtResource("3_u50mb")
 size = 1.2
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=219404841]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1036044579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1999998, 0)
 light_color = Color(1, 0.55, 0.22, 1)
 light_energy = 3.0
@@ -70,7 +70,7 @@ omni_range = 14.0
 script = ExtResource("4_7d7hs")
 parpadeo = 0.14
 
-[node name="Humo" type="GPUParticles3D" parent="." unique_id=1694564661]
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=1706397645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1999998, 0)
 cast_shadow = 0
 visibility_range_end = 320.0
@@ -82,18 +82,18 @@ process_material = SubResource("ParticleProcessMaterial_b17nj")
 draw_pass_1 = SubResource("QuadMesh_v7wwa")
 
 [node name="caja" parent="." unique_id=1810059075 instance=ExtResource("5_dcc3m")]
-transform = Transform3D(0.27500343, 0, 0.96144325, 0, 1, 0, -0.96144325, 0, 0.27500343, 3, 0.0033063889, -3)
+transform = Transform3D(0.59873635, 0, -0.8009462, 0, 1, 0, 0.8009462, 0, 0.59873635, 3, 0.0033063889, -3)
 
 [node name="barril" parent="." unique_id=330768781 instance=ExtResource("6_7c2lh")]
-transform = Transform3D(0.86686546, 0, -0.49854216, 0, 1, 0, 0.49854216, 0, 0.86686546, 4, -0.022831917, -2)
+transform = Transform3D(-0.25632772, 0, -0.9665899, 0, 1, 0, 0.9665899, 0, -0.25632772, 4, -0.022831917, -2)
 
 [node name="costal" parent="." unique_id=1766109991 instance=ExtResource("7_8f280")]
-transform = Transform3D(0.87543035, 0, 0.48334426, 0, 1, 0, -0.48334426, 0, 0.87543035, -4, -0.021269798, 2.5)
+transform = Transform3D(0.32819408, 0, -0.9446103, 0, 1, 0, 0.9446103, 0, 0.32819408, -4, -0.021269798, 2.5)
 
 [node name="lena" parent="." unique_id=1613594059 instance=ExtResource("8_uuap2")]
-transform = Transform3D(-0.5174106, 0, 0.85573727, 0, 1, 0, -0.85573727, 0, -0.5174106, 2.5, -0.074744225, 3.5)
+transform = Transform3D(-0.54870784, 0, 0.83601415, 0, 1, 0, -0.83601415, 0, -0.54870784, 2.5, -0.074744225, 3.5)
 
-[node name="salvoconductos" type="Area3D" parent="." unique_id=1437276723]
+[node name="salvoconductos" type="Area3D" parent="." unique_id=1044411552]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1999998, -0.015778542, -1.199997)
 script = ExtResource("9_882fh")
 look = "papeles"
@@ -103,41 +103,41 @@ quest_id = &"salvoconductos"
 [node name="cerca" parent="." unique_id=965807902 instance=ExtResource("10_ukm2v")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, -0.048221588, 4)
 
-[node name="cerca2" parent="." unique_id=1745314441 instance=ExtResource("10_ukm2v")]
+[node name="cerca2" parent="." unique_id=1836420632 instance=ExtResource("10_ukm2v")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0.00438118, 2)
 
-[node name="cerca3" parent="." unique_id=1484760974 instance=ExtResource("10_ukm2v")]
+[node name="cerca3" parent="." unique_id=1919589054 instance=ExtResource("10_ukm2v")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0.13092804, 0)
 
-[node name="cerca4" parent="." unique_id=1781280213 instance=ExtResource("10_ukm2v")]
+[node name="cerca4" parent="." unique_id=458554998 instance=ExtResource("10_ukm2v")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0.22897148, -2)
 
-[node name="cerca5" parent="." unique_id=1727500947 instance=ExtResource("10_ukm2v")]
+[node name="cerca5" parent="." unique_id=388769662 instance=ExtResource("10_ukm2v")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0.25362587, -4)
 
-[node name="cerca6" parent="." unique_id=312965784 instance=ExtResource("10_ukm2v")]
+[node name="cerca6" parent="." unique_id=922757351 instance=ExtResource("10_ukm2v")]
 transform = Transform3D(0.97618777, 0, 0.2169274, 0, 1, 0, -0.2169274, 0, 0.97618777, -6.1000004, 0.33475018, -5.199997)
 
-[node name="cerca7" parent="." unique_id=1409412816 instance=ExtResource("10_ukm2v")]
+[node name="cerca7" parent="." unique_id=1679636543 instance=ExtResource("10_ukm2v")]
 transform = Transform3D(0.97618604, 0, 0.21693507, 0, 1, 0, -0.21693507, 0, 0.97618604, -4.299999, 0.41911507, -5.600006)
 
-[node name="cerca8" parent="." unique_id=2083210481 instance=ExtResource("10_ukm2v")]
+[node name="cerca8" parent="." unique_id=916885688 instance=ExtResource("10_ukm2v")]
 transform = Transform3D(0.97618777, 0, 0.2169274, 0, 1, 0, -0.2169274, 0, 0.97618777, -2.5, 0.4148674, -6)
 
-[node name="cerca9" parent="." unique_id=361178549 instance=ExtResource("10_ukm2v")]
+[node name="cerca9" parent="." unique_id=383083926 instance=ExtResource("10_ukm2v")]
 transform = Transform3D(0.97618604, 0, 0.21693507, 0, 1, 0, -0.21693507, 0, 0.97618604, -0.70000076, 0.27104282, -6.399994)
 
-[node name="cerca10" parent="." unique_id=1471803915 instance=ExtResource("10_ukm2v")]
+[node name="cerca10" parent="." unique_id=894165469 instance=ExtResource("10_ukm2v")]
 transform = Transform3D(0.97618777, 0, 0.2169274, 0, 1, 0, -0.2169274, 0, 0.97618777, 1.1000004, 0.08896923, -6.800003)
 
-[node name="Zona_control_norte" type="Area3D" parent="." unique_id=725146041]
+[node name="Zona_control_norte" type="Area3D" parent="." unique_id=36828489]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("11_rwvmb")
 reach_id = &"control_norte"
 size = Vector3(24, 8, 24)
 title = "Control de los desertores"
 
-[node name="Spawner_control_norte" type="Node3D" parent="." unique_id=1891135704]
+[node name="Spawner_control_norte" type="Node3D" parent="." unique_id=554342241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.047533035, 1)
 script = ExtResource("12_3j1l7")
 spawner_id = &"ciudad/control_norte"
@@ -146,7 +146,7 @@ count = 5
 level_min = 20
 level_max = 21
 
-[node name="santuario_camino_norte" type="Area3D" parent="." unique_id=1022728002]
+[node name="santuario_camino_norte" type="Area3D" parent="." unique_id=149837298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0.075232506, 18)
 script = ExtResource("13_ugd8e")
 shrine_name = "Santuario del Camino"

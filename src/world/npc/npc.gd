@@ -12,6 +12,7 @@ const STUCK_AFTER := 1.2 ## Segundos sin avanzar para buscar otra vuelta.
 const BARK_RANGE := 4.0
 const BARK_COOLDOWN := 45.0
 const FEAR_RANGE := 18.0
+const ASLEEP := 95.0 ## Más lejos que esto nadie lo ve: ni camina ni se anima.
 const SEAT_REACH := 1.6 ## Desde acá se acomoda en su silla.
 const DEFAULT_GREETINGS := {
 	1: ["¿Otra vez vos? Comé algo, estás pálido.", "Cuidado por ahí, que no sos de fierro."],
@@ -322,6 +323,8 @@ func _physics_process(delta: float) -> void:
 	_talk_left = maxf(0.0, _talk_left - delta)
 	var p := GameSession.player
 	var dist := p.global_position.distance_to(global_position) if is_instance_valid(p) else INF
+	if _sleeping(dist):
+		return
 	var feeling := mood()
 	_talking(dist)
 	_bark(dist, feeling)
@@ -362,6 +365,16 @@ func _physics_process(delta: float) -> void:
 	else: # parado a propósito: al retomar cuenta desde acá
 		_mark = global_position
 		_mark_left = 1.0
+
+## Una ciudad entera de vecinos no puede costar siempre: el que está lejos aparece en su puesto y se queda quieto.
+func _sleeping(dist: float) -> bool:
+	var far := dist > ASLEEP and dist < INF
+	if anim and anim.active == far:
+		anim.active = not far
+	if far and walking:
+		global_position = goal
+		walking = false
+	return far
 
 func _bark(dist: float, feeling: StringName) -> void:
 	if dist < BARK_RANGE and _bark_cd <= 0.0 and feeling != &"miedo" and _talk_left <= 0.0 and not UiManager.is_open():

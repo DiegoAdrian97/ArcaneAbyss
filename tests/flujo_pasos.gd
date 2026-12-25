@@ -115,10 +115,24 @@ func _ready() -> void:
 				blow.can_crit = false
 				prey.combatant.receive(blow)
 				await _frames(maxi(1, v.to_int()))
+			"pegar": # n golpes de arma y hechizos alternados del jugador al último enemigo, con tiempo entre uno y otro
+				for i in v.to_int():
+					var prey := World.current.actors.find_children("*", "CharacterBody3D", true, false).filter(func(n: Node) -> bool: return n is Enemy and not n.combatant.dead)
+					if prey.is_empty():
+						break
+					var spell := i % 2 == 1
+					var hit := HitInfo.make(World.current.player.combatant, 40.0, &"fuego" if spell else &"fisico", [&"hechizo"] if spell else [&"arma", &"melee"])
+					(prey.back() as Enemy).combatant.receive(hit)
+					await _frames(3)
 			"estallido": # elemento: el estallido del conjunto, delante del jugador
 				var eye := World.current.player
 				SpellVfx.gear_burst(StringName(v), eye.global_position - eye.global_basis.z * 5.0 + Vector3.UP * 0.6, 3.5)
 				await _frames(2)
+			"flag":
+				GameSession.set_flag(StringName(v), true)
+			"tienda":
+				UiManager.open(&"comercio", {"npc": StringName(v)})
+				await _frames(3)
 			"medir":
 				var r := RenderingServer
 				print("MEDIDA %s: video %d MB, texturas %d MB, mallas %d MB, RAM %d MB, triángulos %d mil, dibujos %d, objetos %d" % [v,

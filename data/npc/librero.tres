@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+scene_path = "res://assets/models/chars/erudito.tscn"
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "puesto_libros"
+}])
+greetings = {
+1: ["Ese libro muerde. El de al lado, no: ese solo insulta.", "Lázaro me compra todo. Después me lo quiere vender."],
+25: ["Ahí va. No lo mires fijo."],
+50: ["Por favor, siga de largo. Con todo respeto."]
+}
+id = &"librero"
+display_name = "Librero"

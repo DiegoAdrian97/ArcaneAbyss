@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+scene_path = "res://assets/models/chars/exploradora_nara.tscn"
+routine = Array[Dictionary]([{
+"anim": "walk",
+"hour": 0,
+"point": "ronda_este"
+}])
+greetings = {
+1: ["Tengo una carta para el fortín. Hace tres semanas que la tengo.", "Las malas noticias pesan lo mismo. Las cobro más."],
+25: ["Ahí va. No lo mires fijo."],
+50: ["Por favor, siga de largo. Con todo respeto."]
+}
+id = &"cartera"
+display_name = "Cartera"

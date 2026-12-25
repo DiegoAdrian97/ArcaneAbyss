@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+scene_path = "res://assets/models/chars/sacerdote_orden.tscn"
+routine = Array[Dictionary]([{
+"anim": "walk",
+"hour": 0,
+"point": "calle_orden"
+}])
+greetings = {
+1: ["Caminé cuarenta días para ver el pozo. Lo vi. Ahora no sé cómo volver.", "¿Usted también vino a pedir algo?"],
+25: ["Ahí va. No lo mires fijo."],
+50: ["Por favor, siga de largo. Con todo respeto."]
+}
+id = &"peregrino"
+display_name = "Peregrino"

@@ -134,6 +134,13 @@ func _all() -> void:
 	await clear_around(zone("fortin_desertores"), 40.0)
 	var boss := enemies(&"capitan_ferro", zone("fortin_desertores"), 40.0)
 	check(boss.is_empty() == (step_id(&"a12_ferro") != "ferro"), "Ferro está en el fortín")
+	if not boss.is_empty():
+		var ferro := boss[0] as Boss
+		ferro.start_fight(player.combatant)
+		await teleport(ferro.home + Vector3(-70, 0.4, 0))
+		await frames(30)
+		check(not ferro.fighting and ferro.combatant.health == ferro.combatant.max_health(), "si te vas, Ferro vuelve a empezar")
+		await teleport(zone("fortin_desertores") + Vector3(-6, 0.4, 0))
 	for i in 30:
 		if step_id(&"a12_ferro") != "ferro":
 			break
