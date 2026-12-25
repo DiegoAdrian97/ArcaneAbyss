@@ -103,7 +103,7 @@ func can_cast(spec: SpellSpec) -> StringName:
 		return &"enfriamiento"
 	if recovery > 0.0:
 		return &"lanzando"
-	if c.mana < cost_of(spec):
+	if c.mana < cost_of(spec) and not (c.gear and c.gear.can_pay_blood()):
 		return &"sin_mana"
 	return &""
 
@@ -121,6 +121,8 @@ func cast(spec: SpellSpec, origin: Vector3, dir: Vector3, charge: float = 1.0) -
 	s.spent = cost
 	s.damage *= charge
 	s.shield *= charge
+	if cost > c.mana and c.gear:
+		s = c.gear.pay_blood(s, cost)
 	if cost > 0.0:
 		c.spend_mana(minf(cost, c.mana))
 	if not free_mode:

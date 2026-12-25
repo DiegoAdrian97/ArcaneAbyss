@@ -28,6 +28,7 @@ const P := {
 }
 ## Un mismo enemigo no dispara dos veces lo mismo antes de esto: un rayo sostenido pega cinco veces por segundo.
 const GAP := 0.2
+const SETS := "res://src/magic/sets/%s.gd"
 ## Los bonos que juntan cargas se van con las piezas que los dan.
 const STACKING := {&"cj_brasa": &"cj_fuego_6", &"cj_frenesi": &"cj_sangre_6", &"cj_prisma": &"cj_color_4"}
 const STEADY: Array[StringName] = [&"cj_coro", &"cj_carga", &"cj_rencor"] ## Duran mientras se cumpla la condición: el HUD no les cuenta segundos.
@@ -35,6 +36,7 @@ const BURN_STACKS := 5.0
 const RIPPLE := 0.12 ## Las explosiones en cadena salen una detrás de otra.
 
 var caster: SpellCaster
+var powers: Dictionary[StringName, SetPower] = {} ## conjuntos con archivo propio en sets/ y dos piezas o más
 var _last: Dictionary[int, float] = {}
 var _iced: Dictionary[int, float] = {} ## enemigo -> cuándo estalló en esquirlas
 var _on_poisoned: Dictionary[int, int] = {}
@@ -56,6 +58,90 @@ func _ready() -> void:
 	EventBus.actor_damaged.connect(_on_damaged)
 	EventBus.actor_died.connect(_on_died)
 	EventBus.combat_event.connect(_on_event)
+	EventBus.spell_cast.connect(_on_cast)
+	EventBus.equipment_changed.connect(func(_slot: StringName) -> void: refresh())
+	EventBus.region_entered.connect(func(_id: StringName) -> void: drop_all())
+	if caster.get_parent() and caster.get_parent().has_signal(&"dodged"):
+		caster.get_parent().connect(&"dodged", on_dodge)
+	refresh()
+
+func _exit_tree() -> void:
+	drop_all()
+
+## Crea o apaga los poderes según las piezas puestas.
+func refresh() -> void:
+	var c := _c
+	if c == null or c.faction != Combatant.Faction.PLAYER or GameSession.character == null:
+		return
+	var worn := CharacterStats.worn_ids(GameSession.character)
+	var want: Dictionary[StringName, int] = {}
+	if not c.dead and not worn.is_empty():
+		for col: CollectionDefinition in Database.all(&"collection"):
+			var n := 0
+			for piece: StringName in col.pieces:
+				n += int(worn.has(piece))
+			if col.gear and n >= 2 and ResourceLoader.exists(SETS % col.id):
+				want[col.id] = n
+	for id: StringName in powers.keys():
+		if want.get(id, 0) != powers[id].n:
+			powers[id].off()
+			powers.erase(id)
+	for id: StringName in want:
+		if not powers.has(id):
+			var p: SetPower = (load(SETS % id) as GDScript).new()
+			p.fx = self
+			p.me = c
+			p.n = want[id]
+			powers[id] = p
+	c.gear = self if not powers.is_empty() else null
+
+func drop_all() -> void:
+	for p: SetPower in powers.values():
+		p.off()
+	powers.clear()
+	_queue.clear()
+
+# ---------------- Lo que pregunta el combate ----------------
+
+func boost(target: Combatant, hit: HitInfo) -> float:
+	var m := 1.0
+	for p: SetPower in powers.values():
+		m *= p.boost(target, hit)
+	return m
+
+func taken(hit: HitInfo, amount: float) -> float:
+	for p: SetPower in powers.values():
+		amount = p.taken(hit, amount)
+	return amount
+
+func last_stand() -> bool:
+	for p: SetPower in powers.values():
+		if p.last_stand():
+			return true
+	return false
+
+func overheal(amount: float) -> void:
+	for p: SetPower in powers.values():
+		p.overheal(amount)
+
+func can_pay_blood() -> bool:
+	return powers.values().any(func(p: SetPower) -> bool: return p.can_pay_blood())
+
+func pay_blood(spec: SpellSpec, cost: float) -> SpellSpec:
+	for p: SetPower in powers.values():
+		spec = p.pay_blood(spec, cost)
+	return spec
+
+# ---------------- Reenvío ----------------
+
+func _on_cast(spec: SpellSpec, who: Combatant) -> void:
+	if who == _c:
+		for p: SetPower in powers.values():
+			p.cast(spec)
+
+func on_dodge() -> void:
+	for p: SetPower in powers.values():
+		p.dodge()
 
 var _c: Combatant:
 	get:
@@ -67,10 +153,10 @@ func has(flag: StringName) -> bool:
 func _p(flag: StringName, key: String) -> float:
 	return float(P[flag][key])
 
-func _cool(flag: StringName) -> bool:
-	if _c.clock < _c.procs.get(flag, 0.0):
+func cool(key: StringName, seconds: float) -> bool:
+	if _c.clock < _c.procs.get(key, 0.0):
 		return false
-	_c.procs[flag] = _c.clock + _p(flag, "cd")
+	_c.procs[key] = _c.clock + seconds
 	return true
 
 ## Lo que pega el personaje, sea de espada o de magia: los efectos sirven a los dos.
@@ -86,12 +172,17 @@ func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 		return
 	if target == c:
 		_hurt(hit, r)
+		if not c.dead and not hit.tags.has(&"reflejo"):
+			for p: SetPower in powers.values():
+				p.hurt(hit, r)
 		return
 	if target.faction != Combatant.Faction.ENEMY or not is_instance_valid(hit.source) or hit.source != c or r.final <= 0.0 or hit.tags.has(&"dot") or hit.tags.has(&"reflejo"):
 		return
 	SpellEffects.watch(target) # lo que deje el equipo también se ve, aunque el golpe sea de espada
 	if has(&"cj_color_4") and SpellFactory.ELEMENTS.has(hit.element) and hit.tags.has(&"hechizo"):
 		_prism(hit.element, target)
+	for p: SetPower in powers.values():
+		p.raw_hit(target, hit, r)
 	if c.clock - _last.get(target.uid, -10.0) < GAP:
 		return
 	_last[target.uid] = c.clock
@@ -115,9 +206,9 @@ func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 		if has(&"cj_anima_2"):
 			target.apply_status(&"maldito", _p(&"cj_anima_2", "seg"), 0.0, c)
 		if has(&"cj_sangre_4") and target.has_status(&"sangrado") and (r.crit or hit.tags.has(&"pesado")):
-			if _cool(&"cj_sangre_4"): # la cura no se multiplica por los que toque un mismo tajo
+			if cool(&"cj_sangre_4", _p(&"cj_sangre_4", "cd")): # la cura no se multiplica por los que toque un mismo tajo
 				c.heal(c.max_health() * _p(&"cj_sangre_4", "vida") / 100.0)
-			_strike(target, dmg * _p(&"cj_sangre_4", "extra"), &"fisico_dot")
+			strike(target, dmg * _p(&"cj_sangre_4", "extra"), &"fisico_dot")
 			SpellVfx.gear_burst(&"sangre", target.aim_point(), 1.2)
 		if has(&"cj_sangre_2"):
 			target.apply_status(&"sangrado", _p(&"cj_sangre_2", "seg"), dmg * _p(&"cj_sangre_2", "parte") / _p(&"cj_sangre_2", "seg"), c)
@@ -127,15 +218,17 @@ func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 	if has(&"cj_fuego_4"):
 		_count += 1
 		if _count % int(_p(&"cj_fuego_4", "cada")) == 0:
-			_blast(&"fuego", target.world_position(), _p(&"cj_fuego_4", "radio"), power() * _p(&"cj_fuego_4", "poder"))
+			blast(&"fuego", target.world_position(), _p(&"cj_fuego_4", "radio"), power() * _p(&"cj_fuego_4", "poder"))
 	if has(&"cj_rayo_4") and r.crit:
 		_fork(target, dmg * _p(&"cj_rayo_4", "parte"))
 	if has(&"cj_rayo_6") and _charge >= _p(&"cj_rayo_6", "metros"):
 		_charge = 0.0
 		var at := target.world_position()
 		SpellVfx.storm_strike(&"electricidad", at)
-		_blast(&"electricidad", at, _p(&"cj_rayo_6", "radio"), power() * _p(&"cj_rayo_6", "poder"),
+		blast(&"electricidad", at, _p(&"cj_rayo_6", "radio"), power() * _p(&"cj_rayo_6", "poder"),
 			[{"id": &"aturdido", "seconds": _p(&"cj_rayo_6", "aturde"), "potency": 0.0}])
+	for p: SetPower in powers.values():
+		p.hit(target, hit, r)
 
 ## Todo el veneno que le quedaba, de una y con recargo.
 func _cash_poison(target: Combatant) -> void:
@@ -144,7 +237,7 @@ func _cash_poison(target: Combatant) -> void:
 	SpellVfx.gear_burst(&"veneno", target.aim_point(), 1.6)
 	MagicUtil.sfx("impacto_oscuridad", target.world_position())
 	# Sigue siendo veneno: ni escudos ni frente lo frenan. Se quita después, así si lo mata también deja la nube.
-	_strike(target, owed, &"veneno", [], [&"reflejo", &"dot"])
+	strike(target, owed, &"veneno", [], [&"reflejo", &"dot"])
 	if not target.dead:
 		target.remove_status(&"envenenado")
 
@@ -155,14 +248,14 @@ func _fork(from: Combatant, amount: float) -> void:
 		if f != from and left > 0:
 			left -= 1
 			SpellVfx.chain_arc(spec, from.aim_point(), f.aim_point())
-			_strike(f, amount, &"electricidad")
+			strike(f, amount, &"electricidad")
 
 func _prism(element: StringName, target: Combatant) -> void:
 	var c := _c
 	_colors[element] = c.clock
 	var n := mini(_colors.values().filter(func(t: float) -> bool: return c.clock - t <= _p(&"cj_color_4", "seg")).size(), int(_p(&"cj_color_4", "max")))
 	GameSession.add_buff(&"cj_prisma", {&"dano_total_pct": _p(&"cj_color_4", "por") * n}, _p(&"cj_color_4", "seg"), "Prisma", n)
-	if has(&"cj_color_6") and n >= int(_p(&"cj_color_6", "con")) and _cool(&"cj_color_6"):
+	if has(&"cj_color_6") and n >= int(_p(&"cj_color_6", "con")) and cool(&"cj_color_6", _p(&"cj_color_6", "cd")):
 		var at := target.world_position()
 		var spec := _look(element)
 		var rock := SpellVfx.meteor(spec)
@@ -178,7 +271,13 @@ func _prism(element: StringName, target: Combatant) -> void:
 
 func _on_died(target: Combatant, hit: HitInfo) -> void:
 	var c := _c
-	if c == null or c.dead or c.faction != Combatant.Faction.PLAYER or not is_instance_valid(hit.source) or hit.source != c or target.faction != Combatant.Faction.ENEMY:
+	if c == null or c.dead or c.faction != Combatant.Faction.PLAYER or not is_instance_valid(hit.source) or target.faction != Combatant.Faction.ENEMY:
+		return
+	var anima := hit.source.body() as SummonAlly # lo que matan tus ánimas también es tuyo
+	if hit.source == c or (anima and anima.master == c):
+		for p: SetPower in powers.values():
+			p.kill(target, hit)
+	if hit.source != c:
 		return
 	_last.erase(target.uid)
 	_iced.erase(target.uid)
@@ -186,33 +285,48 @@ func _on_died(target: Combatant, hit: HitInfo) -> void:
 	var at := target.world_position()
 	if has(&"cj_veneno_4") and target.has_status(&"envenenado"):
 		var seconds := 5.0
-		_later(&"veneno", at, _p(&"cj_veneno_4", "radio"), power() * _p(&"cj_veneno_4", "poder"),
+		later(&"veneno", at, _p(&"cj_veneno_4", "radio"), power() * _p(&"cj_veneno_4", "poder"),
 			[{"id": &"envenenado", "seconds": seconds, "potency": power() * _p(&"cj_veneno_4", "veneno") / seconds}])
 	if has(&"cj_fuego_6") and target.has_status(&"quemado"):
-		_later(&"fuego", at, _p(&"cj_fuego_6", "radio"), power() * _p(&"cj_fuego_6", "poder"),
+		later(&"fuego", at, _p(&"cj_fuego_6", "radio"), power() * _p(&"cj_fuego_6", "poder"),
 			[{"id": &"quemado", "seconds": 4.0, "potency": power() * 0.08}])
-		_stack(&"cj_brasa", "Brasa", &"cj_fuego_6", {&"dano_total_pct": _p(&"cj_fuego_6", "por")})
+		stack(&"cj_brasa", "Brasa", int(_p(&"cj_fuego_6", "max")), _p(&"cj_fuego_6", "seg"), {&"dano_total_pct": _p(&"cj_fuego_6", "por")})
 	if has(&"cj_hielo_4") and target.has_status(&"congelado"):
 		_ice(at)
 	if has(&"cj_sangre_6"):
-		_stack(&"cj_frenesi", "Frenesí", &"cj_sangre_6", {&"dano_total_pct": _p(&"cj_sangre_6", "por"),
+		stack(&"cj_frenesi", "Frenesí", int(_p(&"cj_sangre_6", "max")), _p(&"cj_sangre_6", "seg"), {&"dano_total_pct": _p(&"cj_sangre_6", "por"),
 			&"vel_ataque": _p(&"cj_sangre_6", "vel"), &"vel_lanzamiento": _p(&"cj_sangre_6", "vel")})
 
-func _stack(id: StringName, label: String, flag: StringName, each: Dictionary) -> void:
-	var n := mini(GameSession.buff_stacks(id) + 1, int(_p(flag, "max")))
+func stack(id: StringName, label: String, top: int, seconds: float, each: Dictionary) -> void:
+	var n := mini(GameSession.buff_stacks(id) + 1, top)
 	var bonus := {}
 	for s: StringName in each:
 		bonus[s] = each[s] * n
-	GameSession.add_buff(id, bonus, _p(flag, "seg"), label, n)
+	GameSession.add_buff(id, bonus, seconds, label, n)
 
 func _ice(at: Vector3) -> void:
-	_later(&"hielo", at, _p(&"cj_hielo_4", "radio"), power() * _p(&"cj_hielo_4", "poder"),
+	later(&"hielo", at, _p(&"cj_hielo_4", "radio"), power() * _p(&"cj_hielo_4", "poder"),
 		[{"id": &"helado", "seconds": 4.0, "potency": _p(&"cj_hielo_4", "frio")}])
 
 ## Congelar a alguien, venga de donde venga.
 func _on_event(e: Dictionary) -> void:
 	var c := _c
-	if c == null or e.type != "status" or e.src != c.uid or not e.tags.has("congelado") or not has(&"cj_hielo_6"):
+	if c == null:
+		return
+	if e.dst == c.uid and e.type == "dodge":
+		for p: SetPower in powers.values():
+			p.evaded()
+	elif e.dst == c.uid and e.type == "shield_break":
+		for p: SetPower in powers.values():
+			p.shield_broke(e.amount)
+	if e.type != "status" or e.src != c.uid or not e.tags.has("congelado"):
+		return
+	if not powers.is_empty():
+		for f: Node in MagicUtil.combatants():
+			if (f as Combatant).uid == e.dst:
+				for p: SetPower in powers.values():
+					p.froze(f as Combatant)
+	if not has(&"cj_hielo_6"):
 		return
 	c.restore_mana(c.max_mana() * _p(&"cj_hielo_6", "mana") / 100.0)
 	var top := c.max_health() * _p(&"cj_hielo_6", "escudo") / 100.0
@@ -228,9 +342,9 @@ func _hurt(hit: HitInfo, r: HitResult) -> void:
 	if hit.tags.has(&"reflejo") or c.dead:
 		return
 	if has(&"cj_zarza_2") and foe and taken > 0.0 and not hit.tags.has(&"dot"):
-		_strike(foe, taken * _p(&"cj_zarza_2", "parte"), &"fisico")
-	if has(&"cj_zarza_4") and (r.blocked or r.parried) and _cool(&"cj_zarza_4"):
-		_blast(&"fisico", c.world_position(), _p(&"cj_zarza_4", "radio"), power() * _p(&"cj_zarza_4", "poder"))
+		strike(foe, taken * _p(&"cj_zarza_2", "parte"), &"fisico")
+	if has(&"cj_zarza_4") and (r.blocked or r.parried) and cool(&"cj_zarza_4", _p(&"cj_zarza_4", "cd")):
+		blast(&"fisico", c.world_position(), _p(&"cj_zarza_4", "radio"), power() * _p(&"cj_zarza_4", "poder"))
 	if has(&"cj_zarza_6") and r.final > 0.0:
 		if _grudge <= 0.0:
 			_grudge_left = _p(&"cj_zarza_6", "cada")
@@ -238,7 +352,7 @@ func _hurt(hit: HitInfo, r: HitResult) -> void:
 
 # ---------------- Golpes propios ----------------
 
-func _strike(target: Combatant, amount: float, element: StringName, statuses: Array = [], tags: Array[StringName] = [&"reflejo"]) -> void:
+func strike(target: Combatant, amount: float, element: StringName, statuses: Array = [], tags: Array[StringName] = [&"reflejo"]) -> void:
 	var h := HitInfo.make(_c, amount, element, tags)
 	h.can_crit = false
 	h.blockable = false
@@ -255,14 +369,14 @@ func _look(element: StringName) -> SpellSpec:
 	s.tier = clampi(SpellFactory.tier_for(_c.level), 1, 3)
 	return s
 
-func _blast(element: StringName, at: Vector3, radius: float, amount: float, statuses: Array = []) -> void:
+func blast(element: StringName, at: Vector3, radius: float, amount: float, statuses: Array = []) -> void:
 	SpellVfx.gear_burst(&"zarza" if element == &"fisico" else element, at + Vector3.UP * 0.6, radius)
 	MagicUtil.sfx("impacto_%s" % (element if SpellFactory.ELEMENTS.has(element) else (&"oscuridad" if element == &"veneno" else &"arcano")), at)
 	var pct := _c.stats.get_stat(StringName("dano_%s_pct" % element)) / 100.0
 	for f: Combatant in MagicUtil.hostiles(_c.faction, at, radius):
-		_strike(f, amount * (1.0 + pct), element, statuses)
+		strike(f, amount * (1.0 + pct), element, statuses)
 
-func _later(element: StringName, at: Vector3, radius: float, amount: float, statuses: Array = []) -> void:
+func later(element: StringName, at: Vector3, radius: float, amount: float, statuses: Array = []) -> void:
 	_queue.append({"at": at, "wait": RIPPLE, "element": element, "radius": radius, "amount": amount, "statuses": statuses})
 
 func _physics_process(delta: float) -> void:
@@ -276,10 +390,13 @@ func step(delta: float) -> void:
 		q.wait -= delta
 		if q.wait <= 0.0:
 			_queue.erase(q)
-			_blast(q.element, q.at, q.radius, q.amount, q.statuses)
+			blast(q.element, q.at, q.radius, q.amount, q.statuses)
 	if c.dead:
 		_grudge = 0.0
+		drop_all()
 		return
+	for p: SetPower in powers.values():
+		p.step(delta)
 	var pos := c.world_position()
 	if has(&"cj_rayo_6"):
 		var before := _charge
@@ -293,10 +410,11 @@ func step(delta: float) -> void:
 			var owed := _grudge * _p(&"cj_zarza_6", "veces")
 			_grudge = 0.0
 			if has(&"cj_zarza_6"):
-				_blast(&"fisico", pos, _p(&"cj_zarza_6", "radio"), owed)
+				blast(&"fisico", pos, _p(&"cj_zarza_6", "radio"), owed)
 	_tick -= delta
 	if _tick <= 0.0:
 		_tick = 0.5
+		refresh()
 		_labels()
 
 ## Cada medio segundo: ánimas vivas, y las cargas que se ven en el HUD.
@@ -312,7 +430,7 @@ func _labels() -> void:
 				now[a.get_instance_id()] = a.global_position
 		for id: int in _animas:
 			if not now.has(id): # se fue: estalla donde se la vio
-				_later(&"oscuridad", _animas[id], _p(&"cj_anima_6", "radio"), power() * _p(&"cj_anima_6", "poder"))
+				later(&"oscuridad", _animas[id], _p(&"cj_anima_6", "radio"), power() * _p(&"cj_anima_6", "poder"))
 		_animas = now
 		if not now.is_empty():
 			GameSession.add_buff(&"cj_coro", {&"dano_total_pct": _p(&"cj_anima_6", "por") * now.size()}, 1.2, "Coro", now.size())

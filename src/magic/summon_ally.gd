@@ -15,6 +15,9 @@ var master: Combatant
 var combatant: Combatant
 var left := LIFETIME
 var is_decoy := false
+var might := 1.0 ## lo que le suman los conjuntos
+var splash := 0.0 ## metros alrededor a los que también pega
+var look: Node3D
 var _cd := 0.5
 var _gone := false
 
@@ -75,7 +78,8 @@ static func _make(owner_c: Combatant, at: Vector3, life: float, color: Color) ->
 	c.setup(st, owner_c.level, owner_c.faction)
 	a.combatant = c
 	a.add_child(c)
-	a.add_child(SpellVfx.anima(color))
+	a.look = SpellVfx.anima(color)
+	a.add_child(a.look)
 	SpellVfx.effects_root().add_child(a)
 	a.global_position = at
 	c.died.connect(func(_h: HitInfo) -> void: a.expire())
@@ -103,20 +107,27 @@ func step(delta: float) -> void:
 		stop = REACH * 0.8
 		if _cd <= 0.0 and pos.distance_to(goal) <= REACH + MagicUtil.radius_of(foes[0]):
 			_cd = ATTACK_EVERY
-			_attack(foes[0])
+			attack(foes[0])
 	var d := goal - pos
 	d.y = 0.0
 	velocity = d.normalized() * SPEED * combatant.speed_mult() if d.length() > stop else Vector3.ZERO
 	move_and_collide(velocity * delta)
 
-func _attack(target: Combatant) -> void:
+func attack(target: Combatant) -> void:
 	var mult := 1.0 + master.stats.get_stat(&"poder_invocacion_pct") / 100.0
 	if master.stats.has_flag(&"leg_mit_legion"):
 		mult *= 1.0 + LegendaryHooks.param(master, &"leg_mit_legion", "bono") / 100.0
-	var h := HitInfo.make(combatant, MagicUtil.power(master) * ATTACK_MULT * mult, &"oscuridad", [&"invocacion"])
-	h.direction = (target.world_position() - global_position).normalized()
-	SpellVfx.chain_arc(null, combatant.aim_point(), target.aim_point())
-	target.receive(h)
+	var near: Array[Combatant] = []
+	if splash > 0.0:
+		near = MagicUtil.hostiles(combatant.faction, target.world_position(), splash)
+		SpellVfx.gear_burst(&"oscuridad", target.aim_point(), splash)
+	else:
+		near.append(target)
+	for foe: Combatant in near:
+		var h := HitInfo.make(combatant, MagicUtil.power(master) * ATTACK_MULT * mult * might, &"oscuridad", [&"invocacion"])
+		h.direction = (foe.world_position() - global_position).normalized()
+		SpellVfx.chain_arc(null, combatant.aim_point(), foe.aim_point())
+		foe.receive(h)
 
 func expire() -> void:
 	if _gone:

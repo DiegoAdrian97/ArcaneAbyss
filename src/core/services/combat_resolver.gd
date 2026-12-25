@@ -93,12 +93,17 @@ func resolve(hit: HitInfo) -> HitResult:
 			var cd := s.stats.get_stat(&"critico_dano")
 			amount *= (cd if cd > 0.0 else 150.0) / 100.0
 		amount *= _source_bonus(s, t, hit)
+	if s and s.gear and not dot:
+		amount *= s.gear.boost(t, hit)
 	for id: StringName in t.statuses:
 		var sd := Database.get_def(&"status", id) as StatusDefinition
 		if sd:
 			amount *= sd.damage_taken_mult
 	if t.faction == Combatant.Faction.PLAYER and s and s.faction == Combatant.Faction.ENEMY:
 		amount *= Formulas.DIFF_DAMAGE_TAKEN.get(GameSession.difficulty, 1.0)
+
+	if t.gear:
+		amount = t.gear.taken(hit, amount)
 
 	var before := amount
 	if hit.element == &"fisico":
@@ -126,6 +131,8 @@ func resolve(hit: HitInfo) -> HitResult:
 		t.procs[&"ultimo_aliento"] = t.clock + 60.0
 		r.final = maxf(0.0, t.health - 1.0)
 		t.add_shield(t.max_health() * 0.25)
+	if r.final >= t.health and t.gear and t.gear.last_stand():
+		r.final = maxf(0.0, t.health - 1.0)
 	if r.final + r.absorbed > 0.0:
 		t.last_hurt = t.clock
 	var life_before := t.health

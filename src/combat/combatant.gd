@@ -43,6 +43,8 @@ var control_log: Array[float] = []
 var control_immune_until: float = 0.0
 ## Cooldowns internos de efectos legendarios: flag -> clock.
 var procs: Dictionary[StringName, float] = {}
+## Conjuntos puestos que cambian lo que se pega y se recibe; null si no hay ninguno.
+var gear: SetEffects
 
 func _init() -> void:
 	uid = _next_uid
@@ -121,6 +123,8 @@ func heal(n: float) -> float:
 	if health > before:
 		health_changed.emit(health, max_health())
 		CombatResolver.emit_event(&"heal", self, self, health - before)
+	if gear and n > health - before:
+		gear.overheal(n - (health - before))
 	return health - before
 
 func add_shield(amount: float) -> void:
