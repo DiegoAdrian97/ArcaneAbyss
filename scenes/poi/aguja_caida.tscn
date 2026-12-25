@@ -342,272 +342,272 @@ _surfaces = [{
 "vertex_data": PackedByteArray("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PVv/R0XNXFk9W/9HRc1cWT1b/0dFzVxZ+mKwRvfUg1X6YrBG99SDVfpisEb31INVy2xsS2jf/7/LbGxLaN//v8tsbEto3/+/vVqyVVjI/7+9WrJVWMj/v71aslVYyP+/aVyVVcbK/79pXJVVxsr/v2lclVXGyv+/mJrHM+LecS+Ymscz4t5xL5iaxzPi3nEvAYR0TP//WsMBhHRM//9awwGEdEz//1rDAAAAAP///z8AAAAA////PwAAAAD///8/fapxT0LEISJ9qnFPQsQhIn2qcU9CxCEiAAAAAP///z8AAAAA////PwAAAAD///8/HpVJV///grAelUlX//+CsB6VSVf//4KwAAAAAP///z8AAAAA////PwAAAAD///8/eKF7P0XUIyp4oXs/RdQjKnihez9F1CMqAAAAAP///z8AAAAA////PwAAAAD///8/EixNDv//FzUSLE0O//8XNRIsTQ7//xc1AAAAAP///z8AAAAA////PwAAAAD///8/2DHmBv//WTrYMeYG//9ZOtgx5gb//1k6AAAAAP///z8AAAAA////PwAAAAD///8/uTCfCf//xEe5MJ8J///ER7kwnwn//8RHAAAAAP///z8AAAAA////PwAAAAD///8/49BVA7j6/z/j0FUDuPr/P+PQVQO4+v8/AAAAAP///z8AAAAA////PwAAAAD///8/Lku8KAPTfVYuS7woA9N9Vi5LvCgD031WAAAAAP///z8AAAAA////PwAAAAD///8/uGEfSAPTfVa4YR9IA9N9VrhhH0gD031WAAAAAP///z8AAAAA////PwAAAAD///8/b2CGRxvS8VZvYIZHG9LxVm9ghkcb0vFWAAAAAP///z8AAAAA////PwAAAAD///8/Yo7FUP//ZctijsVQ//9ly2KOxVD//2XLAAAAAP///z8AAAAA////PwAAAAD///8/")
 }]
 
-[node name="AgujaCaida" type="Node3D" unique_id=1301915258]
+[node name="AgujaCaida" type="Node3D" unique_id=711914449]
 
 [node name="aguja_b" parent="." unique_id=1037106256 instance=ExtResource("1_1y4os")]
 transform = Transform3D(-0.017869385, -0.89334905, 0.10774098, 0.89982, -0.017998822, 0, 0.0021546786, 0.10771944, 0.89352775, 27, 2.967191, 5)
 
-[node name="Roca" type="Node3D" parent="." unique_id=2110136880]
+[node name="Roca" type="Node3D" parent="." unique_id=2012264878]
 transform = Transform3D(0.8881205, 0, 0.45961076, 0, 1, 0, -0.45961076, 0, 0.8881205, 32.843014, -1.5150642, -6.2523346)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca" unique_id=866749236]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca" unique_id=1611095136]
 mesh = SubResource("ArrayMesh_xf3v4")
 
-[node name="Roca2" type="Node3D" parent="." unique_id=1389119847]
+[node name="Roca2" type="Node3D" parent="." unique_id=1495139094]
 transform = Transform3D(0.5350268, 0, -0.8448351, 0, 1, 0, 0.8448351, 0, 0.5350268, 30.724731, -0.6842041, 13.922852)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca2" unique_id=518086536]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca2" unique_id=651616592]
 mesh = SubResource("ArrayMesh_ebtw2")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca2" unique_id=178620355]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca2" unique_id=1521230502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9412341, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca2/StaticBody3D" unique_id=1825335873]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca2/StaticBody3D" unique_id=1057929226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9412341, 0)
 shape = SubResource("BoxShape3D_psaw4")
 
-[node name="Roca3" type="Node3D" parent="." unique_id=761756382]
+[node name="Roca3" type="Node3D" parent="." unique_id=1826707200]
 transform = Transform3D(0.0024660365, 0, 0.99999696, 0, 1, 0, -0.99999696, 0, 0.0024660365, 28.305157, -0.38637447, -7.1716614)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca3" unique_id=1351980457]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca3" unique_id=1283292540]
 mesh = SubResource("ArrayMesh_beu4t")
 
-[node name="Roca4" type="Node3D" parent="." unique_id=1956506395]
+[node name="Roca4" type="Node3D" parent="." unique_id=1927183648]
 transform = Transform3D(0.99909496, 0, 0.042535655, 0, 1, 0, -0.042535655, 0, 0.99909496, 23.009108, 0.1313076, 13.132248)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca4" unique_id=1244417939]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca4" unique_id=241926598]
 mesh = SubResource("ArrayMesh_8myuc")
 
-[node name="Roca5" type="Node3D" parent="." unique_id=224230713]
+[node name="Roca5" type="Node3D" parent="." unique_id=1683877214]
 transform = Transform3D(-0.9363121, 0, 0.35116908, 0, 1, 0, -0.35116908, 0, -0.9363121, 21.151081, 0.50184536, -5.9661407)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca5" unique_id=348560804]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca5" unique_id=1676514553]
 mesh = SubResource("ArrayMesh_lwis7")
 
-[node name="Roca6" type="Node3D" parent="." unique_id=1781641269]
+[node name="Roca6" type="Node3D" parent="." unique_id=1286327291]
 transform = Transform3D(-0.03072891, 0, 0.99952775, 0, 1, 0, -0.99952775, 0, -0.03072891, 16.3233, 0.46920395, 12.960907)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca6" unique_id=369978760]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca6" unique_id=810424122]
 mesh = SubResource("ArrayMesh_ctcxh")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca6" unique_id=80905737]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca6" unique_id=768522819]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6628945, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca6/StaticBody3D" unique_id=893134121]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca6/StaticBody3D" unique_id=1957951437]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6628945, 0)
 shape = SubResource("BoxShape3D_2raf4")
 
-[node name="Roca7" type="Node3D" parent="." unique_id=1727767566]
+[node name="Roca7" type="Node3D" parent="." unique_id=790333157]
 transform = Transform3D(-0.44665515, 0, 0.8947062, 0, 1, 0, -0.8947062, 0, -0.44665515, 15.577895, 0.62483025, -4.656723)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca7" unique_id=735002880]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca7" unique_id=649209372]
 mesh = SubResource("ArrayMesh_2bvru")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca7" unique_id=1084152173]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca7" unique_id=338208849]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.80071133, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca7/StaticBody3D" unique_id=555567082]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca7/StaticBody3D" unique_id=338489532]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.80071133, 0)
 shape = SubResource("BoxShape3D_xhnfb")
 
-[node name="Roca8" type="Node3D" parent="." unique_id=980005996]
+[node name="Roca8" type="Node3D" parent="." unique_id=270964957]
 transform = Transform3D(-0.931682, 0, 0.3632749, 0, 1, 0, -0.3632749, 0, -0.931682, 10.898252, 0.60260105, 13.920273)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca8" unique_id=56076518]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca8" unique_id=987290972]
 mesh = SubResource("ArrayMesh_ko8yh")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca8" unique_id=538793078]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca8" unique_id=1625735182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.76921356, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca8/StaticBody3D" unique_id=306576248]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca8/StaticBody3D" unique_id=1299080876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7692136, 0)
 shape = SubResource("BoxShape3D_87xkh")
 
-[node name="Roca9" type="Node3D" parent="." unique_id=1438059546]
+[node name="Roca9" type="Node3D" parent="." unique_id=797342137]
 transform = Transform3D(-0.5612475, 0, 0.827648, 0, 1, 0, -0.827648, 0, -0.5612475, 8.195411, 0.5257063, -7.8151245)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca9" unique_id=1227417765]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca9" unique_id=1957827210]
 mesh = SubResource("ArrayMesh_335ii")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca9" unique_id=19120200]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca9" unique_id=1966034897]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6971321, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca9/StaticBody3D" unique_id=717329990]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca9/StaticBody3D" unique_id=1878857877]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6971321, 0)
 shape = SubResource("BoxShape3D_5dodv")
 
-[node name="Roca10" type="Node3D" parent="." unique_id=1033607251]
+[node name="Roca10" type="Node3D" parent="." unique_id=865536594]
 transform = Transform3D(-0.3500362, 0, -0.93673617, 0, 1, 0, 0.93673617, 0, -0.3500362, 5.9768634, 0.6183901, 11.489105)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca10" unique_id=1955562971]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca10" unique_id=1078990035]
 mesh = SubResource("ArrayMesh_0qvbl")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca10" unique_id=1202088142]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca10" unique_id=84026355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74296105, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca10/StaticBody3D" unique_id=1073970270]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca10/StaticBody3D" unique_id=2071000854]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74296105, 0)
 shape = SubResource("BoxShape3D_3xuyg")
 
-[node name="Roca11" type="Node3D" parent="." unique_id=428040179]
+[node name="Roca11" type="Node3D" parent="." unique_id=125815068]
 transform = Transform3D(0.039250854, 0, 0.9992294, 0, 1, 0, -0.9992294, 0, 0.039250854, 2.7949603, 0.5327091, -10.047333)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca11" unique_id=1276862052]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca11" unique_id=1227854847]
 mesh = SubResource("ArrayMesh_ipksu")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca11" unique_id=356554214]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca11" unique_id=1704806739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0088575, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca11/StaticBody3D" unique_id=1423802311]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca11/StaticBody3D" unique_id=1197865820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0088575, 0)
 shape = SubResource("BoxShape3D_k77jw")
 
-[node name="Roca12" type="Node3D" parent="." unique_id=1692746858]
+[node name="Roca12" type="Node3D" parent="." unique_id=1345113206]
 transform = Transform3D(-0.91833264, 0, -0.39580947, 0, 1, 0, 0.39580947, 0, -0.91833264, 1.2481885, 0.6748476, 10.096573)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca12" unique_id=519712407]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca12" unique_id=701228873]
 mesh = SubResource("ArrayMesh_4uxx5")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca12" unique_id=302622351]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca12" unique_id=1055705924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9849356, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca12/StaticBody3D" unique_id=113334769]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca12/StaticBody3D" unique_id=1025311774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9849356, 0)
 shape = SubResource("BoxShape3D_1licx")
 
-[node name="Roca13" type="Node3D" parent="." unique_id=1866561476]
+[node name="Roca13" type="Node3D" parent="." unique_id=345098745]
 transform = Transform3D(-0.7597471, 0, -0.65021867, 0, 1, 0, 0.65021867, 0, -0.7597471, -1.1335983, 0.4400549, -6.642273)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca13" unique_id=979205009]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca13" unique_id=2048757716]
 mesh = SubResource("ArrayMesh_xlixw")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca13" unique_id=794447135]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca13" unique_id=726628037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.72792923, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca13/StaticBody3D" unique_id=569779766]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca13/StaticBody3D" unique_id=1222006069]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72792923, 0)
 shape = SubResource("BoxShape3D_tn0fa")
 
-[node name="Roca14" type="Node3D" parent="." unique_id=453293481]
+[node name="Roca14" type="Node3D" parent="." unique_id=1975465130]
 transform = Transform3D(-0.31738967, 0, 0.9482952, 0, 1, 0, -0.9482952, 0, -0.31738967, -7.2747087, 0.529109, 11.292923)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca14" unique_id=737521112]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca14" unique_id=975348495]
 mesh = SubResource("ArrayMesh_s4ne0")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca14" unique_id=1276383695]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca14" unique_id=580893886]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6875076, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca14/StaticBody3D" unique_id=421658262]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca14/StaticBody3D" unique_id=725129736]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6875076, 0)
 shape = SubResource("BoxShape3D_davmi")
 
-[node name="Roca15" type="Node3D" parent="." unique_id=1833563103]
+[node name="Roca15" type="Node3D" parent="." unique_id=1091281544]
 transform = Transform3D(0.47206265, 0, 0.881565, 0, 1, 0, -0.881565, 0, 0.47206265, -8.241282, 0.69525146, -7.3215637)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca15" unique_id=1407803366]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca15" unique_id=1527580431]
 mesh = SubResource("ArrayMesh_18mdt")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca15" unique_id=955473390]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca15" unique_id=1467432865]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.917719, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca15/StaticBody3D" unique_id=1371577645]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca15/StaticBody3D" unique_id=2058569886]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.917719, 0)
 shape = SubResource("BoxShape3D_1c21d")
 
-[node name="Roca16" type="Node3D" parent="." unique_id=1608186876]
+[node name="Roca16" type="Node3D" parent="." unique_id=700848007]
 transform = Transform3D(-0.037448697, 0, -0.9992986, 0, 1, 0, 0.9992986, 0, -0.037448697, -11.149929, 0.6004267, 9.701096)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca16" unique_id=457850836]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca16" unique_id=519738155]
 mesh = SubResource("ArrayMesh_7crst")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca16" unique_id=114692219]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca16" unique_id=776794364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8409713, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca16/StaticBody3D" unique_id=2092459651]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca16/StaticBody3D" unique_id=819875097]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8409713, 0)
 shape = SubResource("BoxShape3D_8mt0w")
 
-[node name="Roca17" type="Node3D" parent="." unique_id=533027048]
+[node name="Roca17" type="Node3D" parent="." unique_id=1888812927]
 transform = Transform3D(0.5930234, 0, 0.8051852, 0, 1, 0, -0.8051852, 0, 0.5930234, -14.367481, 0.6336508, -9.757385)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca17" unique_id=757223452]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca17" unique_id=1456789195]
 mesh = SubResource("ArrayMesh_im87s")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca17" unique_id=857445892]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca17" unique_id=1175962384]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.89784175, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca17/StaticBody3D" unique_id=793314287]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca17/StaticBody3D" unique_id=219306088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89784175, 0)
 shape = SubResource("BoxShape3D_yy21b")
 
-[node name="Roca18" type="Node3D" parent="." unique_id=1617636427]
+[node name="Roca18" type="Node3D" parent="." unique_id=104591899]
 transform = Transform3D(0.99999577, 0, 0.002906501, 0, 1, 0, -0.002906501, 0, 0.99999577, -17.175241, 0.5516367, 11.781937)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca18" unique_id=1479796094]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca18" unique_id=455363141]
 mesh = SubResource("ArrayMesh_l8rit")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca18" unique_id=1227286374]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca18" unique_id=387554547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.68707395, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca18/StaticBody3D" unique_id=1609822408]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca18/StaticBody3D" unique_id=954398530]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68707395, 0)
 shape = SubResource("BoxShape3D_yhjm0")
 
-[node name="Roca19" type="Node3D" parent="." unique_id=534088971]
+[node name="Roca19" type="Node3D" parent="." unique_id=1725156227]
 transform = Transform3D(0.96320915, 0, 0.26875302, 0, 1, 0, -0.26875302, 0, 0.96320915, -18.97524, 0.5059891, -10.268478)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca19" unique_id=155574180]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca19" unique_id=240987954]
 mesh = SubResource("ArrayMesh_5irra")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca19" unique_id=1929886688]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca19" unique_id=467922120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6923958, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca19/StaticBody3D" unique_id=599189769]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca19/StaticBody3D" unique_id=1361480462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6923958, 0)
 shape = SubResource("BoxShape3D_uq6vg")
 
-[node name="Roca20" type="Node3D" parent="." unique_id=2097866487]
+[node name="Roca20" type="Node3D" parent="." unique_id=81037516]
 transform = Transform3D(0.109494366, 0, 0.99398744, 0, 1, 0, -0.99398744, 0, 0.109494366, -22.213806, 0.5205984, 10.359573)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca20" unique_id=2140014975]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca20" unique_id=507445405]
 mesh = SubResource("ArrayMesh_ys5vl")
 
-[node name="Roca21" type="Node3D" parent="." unique_id=184461725]
+[node name="Roca21" type="Node3D" parent="." unique_id=157756473]
 transform = Transform3D(-0.9836851, 0, -0.1798992, 0, 1, 0, 0.1798992, 0, -0.9836851, -25.982916, 0.1944704, -10.402145)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca21" unique_id=1557820960]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca21" unique_id=1858691201]
 mesh = SubResource("ArrayMesh_18tnv")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca21" unique_id=201786906]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca21" unique_id=1485643714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.65170324, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca21/StaticBody3D" unique_id=1790619852]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca21/StaticBody3D" unique_id=529870769]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6517033, 0)
 shape = SubResource("BoxShape3D_bqu2q")
 
-[node name="Roca22" type="Node3D" parent="." unique_id=2135008971]
+[node name="Roca22" type="Node3D" parent="." unique_id=2130226901]
 transform = Transform3D(-0.36791807, 0, -0.9298582, 0, 1, 0, 0.9298582, 0, -0.36791807, -28.983696, 0.3716669, 5.5025635)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca22" unique_id=1151895014]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca22" unique_id=1645732042]
 mesh = SubResource("ArrayMesh_woxxp")
 
-[node name="corazon_aguja" type="Area3D" parent="." unique_id=554291013]
+[node name="corazon_aguja" type="Area3D" parent="." unique_id=1565720695]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.17765045, -8)
 script = ExtResource("2_desn1")
 waves = [["espectro_vacio", "espectro_vacio", "adepto_circulo"], ["guardian_vacio", "hechicero_vacio", "hechicero_vacio"], ["guardian_vacio", "espectro_vacio", "espectro_vacio", "hechicero_vacio"]]
@@ -618,7 +618,7 @@ look = "corazon"
 uid = &"ciudad/corazon_aguja"
 quest_id = &"corazon_aguja"
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=327263432 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1038556048 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.1546125, -6)
 light_color = Color(0.8, 0.35, 1, 1)
 light_energy = 2.4
@@ -627,14 +627,14 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 16.0
 
-[node name="secreto_aguja" type="Area3D" parent="." unique_id=538545372]
+[node name="secreto_aguja" type="Area3D" parent="." unique_id=1412181072]
 transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 12, 0.2003107, 13.5)
 script = ExtResource("3_for8a")
 tier = "raro"
 level = 28
 uid = &"ciudad/secreto_aguja"
 
-[node name="Zona_aguja_caida" type="Area3D" parent="." unique_id=1472869736]
+[node name="Zona_aguja_caida" type="Area3D" parent="." unique_id=596756796]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("4_u7eep")
 reach_id = &"aguja_caida"

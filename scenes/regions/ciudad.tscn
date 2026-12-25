@@ -47,212 +47,212 @@ _surfaces = [{
 "vertex_data": PackedByteArray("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QZMcQ5qZDUEm1H1D3OgoQ6RwDUECenVD3LUeQ6RwDUFk7H9Dff4qQ7geDUF2gHdDjdggQ7geDUHF/4BDEQ8tQ8P1DEEKfXlDSwAjQ8P1DEEpCYJDyBwvQ9ejDEGFantDBDAlQ9ejDEHbD4ND/CkxQ+F6DEEgS31DQmAnQ+F6DEEyEIRDZkIzQ/YoDEGRKX9DZoopQ/YoDEFfB4VD/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/78=")
 }]
 
-[node name="Ciudad" type="Node3D" unique_id=715508207]
+[node name="Ciudad" type="Node3D" unique_id=2071707010]
 script = ExtResource("1_1h5t2")
 region_id = &"ciudad"
 
-[node name="Spots" type="Node3D" parent="." unique_id=895174561]
+[node name="Spots" type="Node3D" parent="." unique_id=107737727]
 
-[node name="sede_orden_altar" type="Marker3D" parent="Spots" unique_id=443883051 groups=["spots"]]
+[node name="sede_orden_altar" type="Marker3D" parent="Spots" unique_id=1713291139 groups=["spots"]]
 transform = Transform3D(-0.6718498, 0, -0.74068743, 0, 1, 0, 0.74068743, 0, -0.6718498, -47.370056, 16.451412, -42.963913)
 
-[node name="sede_orden_estudio" type="Marker3D" parent="Spots" unique_id=961373701 groups=["spots"]]
+[node name="sede_orden_estudio" type="Marker3D" parent="Spots" unique_id=580665457 groups=["spots"]]
 transform = Transform3D(-0.5347767, 0, 0.8449934, 0, 1, 0, -0.8449934, 0, -0.5347767, -43.249466, 16.091412, -45.57174)
 
-[node name="sede_orden_patio" type="Marker3D" parent="Spots" unique_id=1845796886 groups=["spots"]]
+[node name="sede_orden_patio" type="Marker3D" parent="Spots" unique_id=2016152741 groups=["spots"]]
 transform = Transform3D(-0.6718049, 0, -0.74072814, 0, 1, 0, 0.74072814, 0, -0.6718049, -33.371063, 15.991413, -30.26595)
 
-[node name="sede_circulo_mesa" type="Marker3D" parent="Spots" unique_id=288452162 groups=["spots"]]
+[node name="sede_circulo_mesa" type="Marker3D" parent="Spots" unique_id=1714000995 groups=["spots"]]
 transform = Transform3D(0.30979666, 0, 0.95080286, 0, 1, 0, -0.95080286, 0, 0.30979666, 46.50805, 16.111113, -39.53116)
 
-[node name="sede_liga_banco" type="Marker3D" parent="Spots" unique_id=755563220 groups=["spots"]]
+[node name="sede_liga_banco" type="Marker3D" parent="Spots" unique_id=1854366544 groups=["spots"]]
 transform = Transform3D(-0.6445138, 0, -0.7645927, 0, 1, 0, 0.7645927, 0, -0.6445138, -45.40087, 16.146084, 34.976185)
 
-[node name="sede_liga_fragua" type="Marker3D" parent="Spots" unique_id=538127406 groups=["spots"]]
+[node name="sede_liga_fragua" type="Marker3D" parent="Spots" unique_id=132671024 groups=["spots"]]
 transform = Transform3D(0.6522099, 0, -0.7580384, 0, 1, 0, 0.7580384, 0, 0.6522099, -45.274117, 16.146084, 38.95663)
 
-[node name="ascensor_pozo" type="Marker3D" parent="Spots" unique_id=357638353 groups=["spots"]]
+[node name="ascensor_pozo" type="Marker3D" parent="Spots" unique_id=1008019429 groups=["spots"]]
 transform = Transform3D(-0.90930796, 0, 0.41612384, 0, 1, 0, -0.41612384, 0, -0.90930796, 5.4, 16.003336, -21.8)
 
-[node name="plaza_pozo_borde" type="Marker3D" parent="Spots" unique_id=1864924817 groups=["spots"]]
+[node name="plaza_pozo_borde" type="Marker3D" parent="Spots" unique_id=1801056175 groups=["spots"]]
 transform = Transform3D(0.12663184, 0, 0.9919498, 0, 1, 0, -0.9919498, 0, 0.12663184, 23.5, 16.056995, 3)
 
-[node name="plaza_pozo" type="Marker3D" parent="Spots" unique_id=565296414 groups=["spots"]]
+[node name="plaza_pozo" type="Marker3D" parent="Spots" unique_id=196414832 groups=["spots"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.113758, 27)
 
-[node name="mercado_armas" type="Marker3D" parent="Spots" unique_id=306218348 groups=["spots"]]
+[node name="mercado_armas" type="Marker3D" parent="Spots" unique_id=1713721071 groups=["spots"]]
 transform = Transform3D(0.6074501, 0, -0.79435784, 0, 1, 0, 0.79435784, 0, 0.6074501, 35.457993, 16.110458, 47.149635)
 
-[node name="mercado_botica" type="Marker3D" parent="Spots" unique_id=922898031 groups=["spots"]]
+[node name="mercado_botica" type="Marker3D" parent="Spots" unique_id=2018090778 groups=["spots"]]
 transform = Transform3D(0.9647638, 0, -0.2631174, 0, 1, 0, 0.2631174, 0, 0.9647638, 39.74596, 16.048159, 52.763348)
 
-[node name="mercado_joyas" type="Marker3D" parent="Spots" unique_id=1030675824 groups=["spots"]]
+[node name="mercado_joyas" type="Marker3D" parent="Spots" unique_id=1533622856 groups=["spots"]]
 transform = Transform3D(0.9028605, 0, 0.42993358, 0, 1, 0, -0.42993358, 0, 0.9028605, 47.484886, 16.087988, 54.033115)
 
-[node name="mercado_telas" type="Marker3D" parent="Spots" unique_id=492416396 groups=["spots"]]
+[node name="mercado_telas" type="Marker3D" parent="Spots" unique_id=1858046804 groups=["spots"]]
 transform = Transform3D(0.33035037, 0, 0.9438584, 0, 1, 0, -0.9438584, 0, 0.33035037, 53.60781, 16.054192, 48.661434)
 
-[node name="mercado_botica_fondo" type="Marker3D" parent="Spots" unique_id=920597970 groups=["spots"]]
+[node name="mercado_botica_fondo" type="Marker3D" parent="Spots" unique_id=1853063743 groups=["spots"]]
 transform = Transform3D(0.9980526, 0, -0.062378287, 0, 1, 0, 0.062378287, 0, 0.9980526, 44.5, 16.025131, 58)
 
-[node name="taberna_ciudad" type="Marker3D" parent="Spots" unique_id=311765693 groups=["spots"]]
+[node name="taberna_ciudad" type="Marker3D" parent="Spots" unique_id=1746818813 groups=["spots"]]
 transform = Transform3D(0.7592566, 0, -0.65079135, 0, 1, 0, 0.65079135, 0, 0.7592566, 60.2, 16.05979, 49.6)
 
-[node name="taberna_agujas_barra" type="Marker3D" parent="Spots" unique_id=328230845 groups=["spots"]]
+[node name="taberna_agujas_barra" type="Marker3D" parent="Spots" unique_id=1244935715 groups=["spots"]]
 transform = Transform3D(-0.061737634, 0, 0.9980924, 0, 1, 0, -0.9980924, 0, -0.061737634, 64.4, 15.9048605, 41.8)
 
-[node name="biblioteca_mesa" type="Marker3D" parent="Spots" unique_id=1091148162 groups=["spots"]]
+[node name="biblioteca_mesa" type="Marker3D" parent="Spots" unique_id=923805242 groups=["spots"]]
 transform = Transform3D(0.6585046, 0, 0.7525767, 0, 1, 0, -0.7525767, 0, 0.6585046, -2.2, 16.092785, 52.6)
 
-[node name="biblioteca_estante" type="Marker3D" parent="Spots" unique_id=1461498062 groups=["spots"]]
+[node name="biblioteca_estante" type="Marker3D" parent="Spots" unique_id=1158349757 groups=["spots"]]
 transform = Transform3D(-0.19611618, 0, -0.9805807, 0, 1, 0, 0.9805807, 0, -0.19611618, 7, 16.059097, 53.2)
 
-[node name="biblioteca_banco" type="Marker3D" parent="Spots" unique_id=671833401 groups=["spots"]]
+[node name="biblioteca_banco" type="Marker3D" parent="Spots" unique_id=1188330326 groups=["spots"]]
 transform = Transform3D(0.7507135, 0, -0.6606279, 0, 1, 0, 0.6606279, 0, 0.7507135, 2.6, 16.09046, 53)
 
-[node name="cantera_capataz" type="Marker3D" parent="Spots" unique_id=885844955 groups=["spots"]]
+[node name="cantera_capataz" type="Marker3D" parent="Spots" unique_id=1839625021 groups=["spots"]]
 transform = Transform3D(0.9647638, 0, -0.2631174, 0, 1, 0, 0.2631174, 0, 0.9647638, 109, 18.062874, -161)
 
-[node name="callados_casilla" type="Marker3D" parent="Spots" unique_id=498487295 groups=["spots"]]
+[node name="callados_casilla" type="Marker3D" parent="Spots" unique_id=1604310636 groups=["spots"]]
 transform = Transform3D(-0.8320503, 0, -0.5547002, 0, 1, 0, 0.5547002, 0, -0.8320503, 98, 13.54495, 179)
 
-[node name="puerta_norte_guardia" type="Marker3D" parent="Spots" unique_id=1551311969 groups=["spots"]]
+[node name="puerta_norte_guardia" type="Marker3D" parent="Spots" unique_id=1231416739 groups=["spots"]]
 transform = Transform3D(0.99154, 0, 0.1298016, 0, 1, 0, -0.1298016, 0, 0.99154, 3.6, 15.959665, -112.5)
 
-[node name="puerta_oeste_guardia" type="Marker3D" parent="Spots" unique_id=1481756602 groups=["spots"]]
+[node name="puerta_oeste_guardia" type="Marker3D" parent="Spots" unique_id=58933517 groups=["spots"]]
 transform = Transform3D(-0.07974521, 0, 0.99681526, 0, 1, 0, -0.99681526, 0, -0.07974521, -112.5, 15.693208, 3.8)
 
-[node name="puerta_este_guardia" type="Marker3D" parent="Spots" unique_id=1486830452 groups=["spots"]]
+[node name="puerta_este_guardia" type="Marker3D" parent="Spots" unique_id=1500157074 groups=["spots"]]
 transform = Transform3D(0.007272493, 0, -0.99997354, 0, 1, 0, 0.99997354, 0, 0.007272493, 112.5, 15.608769, -3.8)
 
-[node name="avenida_norte" type="Marker3D" parent="Spots" unique_id=1399565801 groups=["spots"]]
+[node name="avenida_norte" type="Marker3D" parent="Spots" unique_id=1093255413 groups=["spots"]]
 transform = Transform3D(-0.995409, 0, 0.09571246, 0, 1, 0, -0.09571246, 0, -0.995409, 2.5, 16.043455, -66)
 
-[node name="avenida_oeste" type="Marker3D" parent="Spots" unique_id=432267281 groups=["spots"]]
+[node name="avenida_oeste" type="Marker3D" parent="Spots" unique_id=1594048162 groups=["spots"]]
 transform = Transform3D(-0.095712356, 0, -0.995409, 0, 1, 0, 0.995409, 0, -0.095712356, -66, 16.095453, -2.5)
 
-[node name="avenida_este" type="Marker3D" parent="Spots" unique_id=310805754 groups=["spots"]]
+[node name="avenida_este" type="Marker3D" parent="Spots" unique_id=639956060 groups=["spots"]]
 transform = Transform3D(0.095712386, 0, 0.995409, 0, 1, 0, -0.995409, 0, 0.095712386, 66, 16.146725, 2.5)
 
-[node name="ronda_no" type="Marker3D" parent="Spots" unique_id=1869641844 groups=["spots"]]
+[node name="ronda_no" type="Marker3D" parent="Spots" unique_id=2124786130 groups=["spots"]]
 transform = Transform3D(-0.73876595, 0, -0.67396206, 0, 1, 0, 0.67396206, 0, -0.73876595, -52, 16.024162, -57)
 
-[node name="ronda_ne" type="Marker3D" parent="Spots" unique_id=192619377 groups=["spots"]]
+[node name="ronda_ne" type="Marker3D" parent="Spots" unique_id=771578033 groups=["spots"]]
 transform = Transform3D(-0.66754496, 0, 0.7445695, 0, 1, 0, -0.7445695, 0, -0.66754496, 58, 16.039238, -52)
 
-[node name="explanada_sur" type="Marker3D" parent="Spots" unique_id=2068035695 groups=["spots"]]
+[node name="explanada_sur" type="Marker3D" parent="Spots" unique_id=702625936 groups=["spots"]]
 transform = Transform3D(0.9805807, 0, 0.19611613, 0, 1, 0, -0.19611613, 0, 0.9805807, 4, 16.057123, 92)
 
-[node name="plaza_norte" type="Marker3D" parent="Spots" unique_id=677936170 groups=["spots"]]
+[node name="plaza_norte" type="Marker3D" parent="Spots" unique_id=1338782678 groups=["spots"]]
 transform = Transform3D(-0.97014254, 0, -0.24253555, 0, 1, 0, 0.24253555, 0, -0.97014254, -7, 16.173548, -28)
 
-[node name="plaza_este" type="Marker3D" parent="Spots" unique_id=916144245 groups=["spots"]]
+[node name="plaza_este" type="Marker3D" parent="Spots" unique_id=2146039674 groups=["spots"]]
 transform = Transform3D(-0.26592898, 0, 0.9639926, 0, 1, 0, -0.9639926, 0, -0.26592898, 29, 16.036493, -8)
 
-[node name="mercado_fuente" type="Marker3D" parent="Spots" unique_id=1479675403 groups=["spots"]]
+[node name="mercado_fuente" type="Marker3D" parent="Spots" unique_id=335500563 groups=["spots"]]
 transform = Transform3D(0.6139406, 0, -0.78935224, 0, 1, 0, 0.78935224, 0, 0.6139406, 40.5, 16.104034, 46.5)
 
-[node name="Entradas" type="Node3D" parent="." unique_id=1333644729]
+[node name="Entradas" type="Node3D" parent="." unique_id=900775299]
 
-[node name="inicio" type="Marker3D" parent="Entradas" unique_id=980689540]
+[node name="inicio" type="Marker3D" parent="Entradas" unique_id=1850093349]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 16.805138, -221)
 
-[node name="puerta_norte" type="Marker3D" parent="Entradas" unique_id=532643353]
+[node name="puerta_norte" type="Marker3D" parent="Entradas" unique_id=792587788]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 16.805138, -221)
 
-[node name="marjal" type="Marker3D" parent="Entradas" unique_id=945959361]
+[node name="marjal" type="Marker3D" parent="Entradas" unique_id=312315301]
 transform = Transform3D(0.06651906, 0, -0.99778515, 0, 1, 0, 0.99778515, 0, 0.06651906, -220, 13.861982, 8)
 
-[node name="cordillera" type="Marker3D" parent="Entradas" unique_id=930021226]
+[node name="cordillera" type="Marker3D" parent="Entradas" unique_id=691750207]
 transform = Transform3D(-0.06651903, 0, 0.99778515, 0, 1, 0, -0.99778515, 0, -0.06651903, 220, 18.281454, -8)
 
-[node name="ciudad" type="Marker3D" parent="Entradas" unique_id=1612441152]
+[node name="ciudad" type="Marker3D" parent="Entradas" unique_id=474919219]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 16.222307, -28)
 
-[node name="pozo" type="Marker3D" parent="Entradas" unique_id=1054010853]
+[node name="pozo" type="Marker3D" parent="Entradas" unique_id=2106888787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.15917, -24)
 
-[node name="Terrain" type="Node3D" parent="." unique_id=1938120975]
+[node name="Terrain" type="Node3D" parent="." unique_id=1351185671]
 script = ExtResource("2_5d42q")
 data = ExtResource("3_rbojs")
 
-[node name="Vegetation" type="Node3D" parent="." unique_id=570107901]
+[node name="Vegetation" type="Node3D" parent="." unique_id=327888393]
 script = ExtResource("4_o747j")
 data = ExtResource("5_tupt8")
 
-[node name="GrassField" type="Node3D" parent="." unique_id=664551072]
+[node name="GrassField" type="Node3D" parent="." unique_id=1591947956]
 script = ExtResource("6_knmai")
 
-[node name="Atmosphere" parent="." unique_id=493847467 instance=ExtResource("7_22ar1")]
+[node name="Atmosphere" parent="." unique_id=2037540305 instance=ExtResource("7_22ar1")]
 
-[node name="Agua" type="Node3D" parent="." unique_id=2068462734]
+[node name="Agua" type="Node3D" parent="." unique_id=2005052201]
 
-[node name="Rio" type="MeshInstance3D" parent="Agua" unique_id=981778492]
+[node name="Rio" type="MeshInstance3D" parent="Agua" unique_id=1202244161]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_mnfta")
 
-[node name="Navegacion" type="NavigationRegion3D" parent="." unique_id=1669109344]
+[node name="Navegacion" type="NavigationRegion3D" parent="." unique_id=489230759]
 navigation_mesh = ExtResource("8_fn8if")
 
-[node name="MurallasAgujas" parent="." unique_id=1598475441 instance=ExtResource("9_8lrso")]
+[node name="MurallasAgujas" parent="." unique_id=1497124244 instance=ExtResource("9_8lrso")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.953762, 0)
 
-[node name="BarriosAgujas" parent="." unique_id=626704305 instance=ExtResource("10_wixej")]
+[node name="BarriosAgujas" parent="." unique_id=706614859 instance=ExtResource("10_wixej")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.953762, 0)
 
-[node name="Gremios" parent="." unique_id=930800360 instance=ExtResource("11_jdyfr")]
+[node name="Gremios" parent="." unique_id=308696168 instance=ExtResource("11_jdyfr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.953762, 0)
 
-[node name="PlazaPozo" parent="." unique_id=916855157 instance=ExtResource("12_xgffi")]
+[node name="PlazaPozo" parent="." unique_id=1718213191 instance=ExtResource("12_xgffi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.953762, 0)
 
-[node name="MercadoAgujas" parent="." unique_id=867796742 instance=ExtResource("13_l6gou")]
+[node name="MercadoAgujas" parent="." unique_id=1085413397 instance=ExtResource("13_l6gou")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 16.045458, 43)
 
-[node name="Explanada" parent="." unique_id=1598309555 instance=ExtResource("14_oajwh")]
+[node name="Explanada" parent="." unique_id=921183618 instance=ExtResource("14_oajwh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.032764, 58)
 
-[node name="PasoNorte" parent="." unique_id=120541632 instance=ExtResource("15_13jm3")]
+[node name="PasoNorte" parent="." unique_id=1354102717 instance=ExtResource("15_13jm3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.891134, -228)
 
-[node name="PuertaOeste" parent="." unique_id=2126469463 instance=ExtResource("16_0lj5u")]
+[node name="PuertaOeste" parent="." unique_id=818808614 instance=ExtResource("16_0lj5u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -228, 13.9409275, 8)
 
-[node name="PuertaEste" parent="." unique_id=1710083323 instance=ExtResource("17_8h0sb")]
+[node name="PuertaEste" parent="." unique_id=428561095 instance=ExtResource("17_8h0sb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 228, 18.781427, -8)
 
-[node name="PuenteOeste" parent="." unique_id=226039847 instance=ExtResource("18_7h1mt")]
+[node name="PuenteOeste" parent="." unique_id=1133203178 instance=ExtResource("18_7h1mt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -146, 11.438905, 8)
 
-[node name="GrietasAgujas" parent="." unique_id=273868281 instance=ExtResource("19_okv3j")]
+[node name="GrietasAgujas" parent="." unique_id=433417749 instance=ExtResource("19_okv3j")]
 
-[node name="ControlNorte" parent="." unique_id=1736924206 instance=ExtResource("20_aebuw")]
+[node name="ControlNorte" parent="." unique_id=1581563203 instance=ExtResource("20_aebuw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 12.050601, -184)
 
-[node name="Cantera" parent="." unique_id=1632810803 instance=ExtResource("21_217rw")]
+[node name="Cantera" parent="." unique_id=1176100492 instance=ExtResource("21_217rw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 17.902962, -172)
 
-[node name="Fortin" parent="." unique_id=1222235592 instance=ExtResource("22_67cga")]
+[node name="Fortin" parent="." unique_id=413391174 instance=ExtResource("22_67cga")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184, 21.83763, -76)
 
-[node name="ParadorEste" parent="." unique_id=323984885 instance=ExtResource("23_m1rjg")]
+[node name="ParadorEste" parent="." unique_id=1977051290 instance=ExtResource("23_m1rjg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 16.805195, 30)
 
-[node name="LosCallados" parent="." unique_id=336548992 instance=ExtResource("24_1iks6")]
+[node name="LosCallados" parent="." unique_id=207140672 instance=ExtResource("24_1iks6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 13.389615, 158)
 
-[node name="AgujaCaida" parent="." unique_id=1301915258 instance=ExtResource("25_c4qlm")]
+[node name="AgujaCaida" parent="." unique_id=711914449 instance=ExtResource("25_c4qlm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 12.822134, 172)
 
-[node name="GranjaQuemada" parent="." unique_id=696272812 instance=ExtResource("26_6ey04")]
+[node name="GranjaQuemada" parent="." unique_id=2055664742 instance=ExtResource("26_6ey04")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -198, 12.87572, 76)
 
-[node name="Observatorio" parent="." unique_id=1063456506 instance=ExtResource("27_oqew3")]
+[node name="Observatorio" parent="." unique_id=974745980 instance=ExtResource("27_oqew3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -196, 18.87132, -122)
 
-[node name="CaminosAgujas" parent="." unique_id=102263505 instance=ExtResource("28_nhkej")]
+[node name="CaminosAgujas" parent="." unique_id=926060480 instance=ExtResource("28_nhkej")]
 
-[node name="EncuentrosAgujas" parent="." unique_id=1826211514 instance=ExtResource("29_ifrph")]
+[node name="EncuentrosAgujas" parent="." unique_id=759410876 instance=ExtResource("29_ifrph")]
 
-[node name="GenteAgujas" parent="." unique_id=1126407128 instance=ExtResource("30_lexml")]
+[node name="GenteAgujas" parent="." unique_id=1562745936 instance=ExtResource("30_lexml")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.953762, 0)

@@ -46,7 +46,7 @@ rewards = {
 "esencia": 20,
 "oro": 2500
 },
-"xp": 9424
+"xp": 6597
 }
 prerequisites = Array[StringName]([&"a8_lista"])
 id = &"a12_ferro"

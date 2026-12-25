@@ -64,7 +64,7 @@ level = 26
 steps = Array[ExtResource("2_paso")]([SubResource("Resource_a8_0"), SubResource("Resource_a8_1")])
 rewards = {
 "items": ["conjunto"],
-"xp": 6912
+"xp": 4473
 }
 prerequisites = Array[StringName]([&"s10_orden_grietas", &"a1_papeles"])
 id = &"a8_lista"

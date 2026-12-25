@@ -1,15 +1,19 @@
 extends Node
-## Cada paso de las misiones del valle tiene que poder señalarse en el mapa.
+## Cada paso de las misiones de una región tiene que poder señalarse en el mapa: lugares.gd [-- ciudad]
+var region: StringName = &"valle"
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	SaveService.dir = "user://test/lugares"
+	if OS.get_cmdline_user_args().has("ciudad"):
+		region = &"ciudad"
 	GameSession.new_game(0, "Prueba", &"normal")
+	GameSession.world.region = region
 	await SceneRouter.start_game(0)
 	for i in 5:
 		await get_tree().physics_frame
 	var bad := 0
 	for q: QuestDefinition in Database.all(&"quest"):
-		if q.region != &"valle":
+		if q.region != region:
 			continue
 		for k in q.steps.size():
 			var s: QuestStep = q.steps[k]
@@ -22,7 +26,7 @@ func _ready() -> void:
 				if not there.is_empty() and (p.is_empty() or not there.has(p.node)):
 					bad += 1
 					print("NO MARCA EL OBJETO ", q.id, " ", s.id)
-			if p.is_empty() and s.type != &"cast" and s.target != &"madera": # madera: cualquier árbol
+			if p.is_empty() and s.type != &"cast" and not s.target in [&"madera", region]: # madera: cualquier árbol
 				bad += 1
 			elif not p.is_empty() and p.name == "":
 				bad += 1
@@ -30,19 +34,33 @@ func _ready() -> void:
 			var area := QuestPlaces.find(s.marker)
 			print("%-22s %-14s -> %s" % [q.id, s.id, "%s %s%s" % [p.name, p.pos.round(), "" if area.is_empty() else "  a %d m del centro del lugar" % roundi((p.pos as Vector2).distance_to(area.pos))] if not p.is_empty() else "SIN LUGAR"])
 		print("%-22s entrega        -> %s" % [q.id, QuestPlaces.turn_in(q.id).get("name", "-")])
-	bad += _heads()
+	if region == &"valle":
+		bad += _heads()
 	GameSession.character.quests[&"m1_despertar"] = {&"state": &"completada", &"step": 11, &"progress": 0}
 	print("ofrecen: ", QuestPlaces.offers().map(func(o: Dictionary) -> String: return "%s:%s" % [o.place.name, o.quest]))
 	for i in 240:
 		await get_tree().physics_frame
 	var map := World.current.get_world_3d().navigation_map
-	for n: Node in get_tree().get_nodes_in_group(&"interactable"):
-		var r := n as ResourceNode
-		if r:
-			var path := NavigationServer3D.map_get_path(map, GameSession.player.global_position + Vector3(20, 0, -20), r.global_position, true)
-			if path.is_empty() or path[-1].distance_to(r.global_position) > 1.8:
-				bad += 1
-				print("INALCANZABLE ", r.kind, " ", r.global_position.round())
+	var from := NavigationServer3D.map_get_closest_point(map, GameSession.player.global_position + (Vector3(20, 0, -20) if region == &"valle" else Vector3.ZERO))
+	var goals := get_tree().get_nodes_in_group(&"interactable")
+	if region != &"valle":
+		goals.append_array(get_tree().get_nodes_in_group(&"spawners") + get_tree().get_nodes_in_group(&"npcs"))
+	for n: Node in goals:
+		if region == &"valle" and not n is ResourceNode:
+			continue
+		var ask := NavigationPathQueryParameters3D.new() # sin el tope de polígonos: cruza el mapa entero
+		ask.map = map
+		ask.start_position = from
+		ask.target_position = (n as Node3D).global_position
+		ask.path_search_max_polygons = 0
+		var answer := NavigationPathQueryResult3D.new()
+		NavigationServer3D.query_path(ask, answer)
+		var path := answer.path
+		var at := (n as Node3D).global_position
+		var short := INF if path.is_empty() else Vector2(path[-1].x - at.x, path[-1].z - at.z).length()
+		if short > (1.8 if region == &"valle" else 2.4):
+			bad += 1
+			print("INALCANZABLE ", n.name, " ", at.round(), " queda a %.1f" % short)
 	print("lugares: %d fallas" % bad)
 	get_tree().quit(1 if bad else 0)
 

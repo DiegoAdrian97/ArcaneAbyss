@@ -36,7 +36,7 @@ rewards = {
 "resources": {
 "oro": 600
 },
-"xp": 4851
+"xp": 3139
 }
 prerequisites = Array[StringName]([&"m5_custodio"])
 auto_start = true

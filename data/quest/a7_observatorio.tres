@@ -51,7 +51,7 @@ rewards = {
 "fragmento_runa": 4,
 "oro": 500
 },
-"xp": 6556
+"xp": 4242
 }
 prerequisites = Array[StringName]([&"m6_agujas"])
 id = &"a7_observatorio"

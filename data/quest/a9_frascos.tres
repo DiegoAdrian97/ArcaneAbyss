@@ -41,7 +41,7 @@ rewards = {
 "resources": {
 "oro": 700
 },
-"xp": 6912
+"xp": 4473
 }
 prerequisites = Array[StringName]([&"a2_barriles"])
 id = &"a9_frascos"

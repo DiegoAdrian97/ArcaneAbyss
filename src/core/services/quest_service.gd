@@ -166,7 +166,7 @@ func _enter_step(id: StringName) -> void:
 			_c.quests[id][&"progress"] = mini(have, s.count)
 			if have >= s.count:
 				_advance(id)
-	elif s.type == &"reach" and GameSession.world.pois.has(s.target):
+	elif s.type == &"reach" and (GameSession.world.pois.has(s.target) or GameSession.world.region == s.target):
 		_advance(id)
 	elif s.type == &"equip":
 		for it: ItemInstance in _c.equipment.values():

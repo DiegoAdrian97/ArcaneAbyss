@@ -188,6 +188,7 @@ func plaza() -> Node3D:
 	lift.position = Vector3(0, 0.0, -10.0)
 	lift.name = "ascensor_portal"
 	p.add_child(lift, true)
+	p.add_child(kit.solid(Vector3(3.0, 0.3, 2.2), Vector3(0, -0.3, -12.7)), true) # joins the walkway and the round platform
 	kit.quest(p, "montar_engranaje", "torno", 3.4, -20.6)
 	spot("ascensor_pozo", 5.4, -21.8, 0, -10)
 	spot("plaza_pozo_borde", 23.5, 3.0, 0, 0)

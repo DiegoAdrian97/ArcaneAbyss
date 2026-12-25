@@ -90,7 +90,7 @@ func grietas() -> Node3D:
 		kit.light(floating, Color(0.7, 0.25, 0.95), 2.6, 18.0, x, z, 4.0)
 		_flag(p, floating, "grietas_selladas")
 		p.get_node("Switch_grietas_selladas").name = "Switch%d" % i
-		kit.resource(p, "esencia", x - 7.0, z + 5.0)
+		kit.resource(p, "esencia", x + 7.0, z + 5.0)
 		kit.resource(p, "esencia", x + 6.5, z - 6.0)
 		kit.trigger(p, "grieta_%d" % i, x, z, Vector3(28, 10, 28), g[0])
 		kit.spawner(p, "grieta_%d" % i, x + 3.0, z + 4.0, VOID, 4, g[3], g[3] + 2, 9.0)

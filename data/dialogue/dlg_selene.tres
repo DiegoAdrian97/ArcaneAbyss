@@ -78,15 +78,7 @@ nodes = Array[Dictionary]([{
 "text": "¿Y yo qué soy?"
 }, {
 "conditions": [],
-"effects": [{
-"id": "conoce_circulo",
-"type": "flag",
-"value": true
-}, {
-"id": "presentacion_orden",
-"type": "notify",
-"value": "interact"
-}],
+"effects": [],
 "next": "chau",
 "text": "Interesante."
 }],

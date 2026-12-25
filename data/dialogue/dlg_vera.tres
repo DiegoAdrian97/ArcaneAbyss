@@ -104,15 +104,7 @@ nodes = Array[Dictionary]([{
 "text": "¿Y yo qué soy?"
 }, {
 "conditions": [],
-"effects": [{
-"id": "conoce_liga",
-"type": "flag",
-"value": true
-}, {
-"id": "presentacion_orden",
-"type": "notify",
-"value": "interact"
-}],
+"effects": [],
 "next": "bien",
 "text": "Me sirve."
 }],
@@ -342,7 +334,7 @@ nodes = Array[Dictionary]([{
 "text": "Volvé a lo tuyo."
 }],
 "speaker": "Ingeniera Vera",
-"text": "El banco está libre. El ascensor no, le falta un engranaje desde hace un mes."
+"text": "El banco está libre. El ascensor depende de un engranaje, como todo en esta vida."
 }, {
 "id": "eng",
 "options": [{

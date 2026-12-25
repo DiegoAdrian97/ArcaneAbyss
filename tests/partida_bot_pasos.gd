@@ -224,7 +224,7 @@ func door(entering: bool) -> void:
 func interactable(uid: String) -> Interactable:
 	for n: Node in get_tree().get_nodes_in_group(&"interactable"):
 		var a := n as Interactable
-		if a and (String(a.uid) == uid or String(a.uid) == "valle/" + uid):
+		if a and (String(a.uid) == uid or String(a.uid) == "%s/%s" % [GameSession.world.region, uid]):
 			return a
 	return null
 

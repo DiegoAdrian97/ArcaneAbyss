@@ -39,7 +39,7 @@ rewards = {
 "resources": {
 "oro": 650
 },
-"xp": 5517
+"xp": 3570
 }
 prerequisites = Array[StringName]([&"m6_agujas"])
 id = &"s10_orden_grietas"

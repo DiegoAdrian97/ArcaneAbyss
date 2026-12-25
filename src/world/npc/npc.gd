@@ -193,7 +193,10 @@ func _place_at(at: Vector3) -> Vector3:
 
 ## El punto caminable más cercano (sin navmesh, el mismo).
 func _on_mesh(p: Vector3) -> Vector3:
-	var near := NavigationServer3D.map_get_closest_point(get_world_3d().navigation_map, p)
+	var map := get_world_3d().navigation_map
+	if NavigationServer3D.map_get_iteration_id(map) == 0: # recién cargado: todavía no hay malla que consultar
+		return p
+	var near := NavigationServer3D.map_get_closest_point(map, p)
 	return Vector3(near.x, p.y, near.z) if near.distance_to(p) < 3.0 else p
 
 ## Se puede ir de `from` a `to` en línea recta y entra parado ahí.

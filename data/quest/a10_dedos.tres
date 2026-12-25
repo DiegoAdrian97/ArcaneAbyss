@@ -33,7 +33,7 @@ rewards = {
 "fragmento_runa": 3,
 "oro": 1400
 },
-"xp": 7274
+"xp": 4707
 }
 prerequisites = Array[StringName]([&"a2_barriles"])
 id = &"a10_dedos"

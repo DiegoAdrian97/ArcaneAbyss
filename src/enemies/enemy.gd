@@ -157,8 +157,13 @@ func play(logical: StringName, speed: float = 1.0) -> void:
 		return
 	anim.play(n, 0.15, speed)
 
+## Voces prestadas: principio del id -> de quién es la voz.
+const VOICES := {"guardia": "inquisidor", "capitan": "inquisidor", "gran": "inquisidor", "adepto": "hechicero", "archimaga": "hechicero",
+	"primer": "arcanista", "madre": "madre_ecos"}
+
 func sound_id(kind: String) -> String:
 	var base := String(def.id).get_slice("_", 0)
+	base = VOICES.get(base, base)
 	return "%s_%s" % [base, kind]
 
 # --- Ganchos ---
