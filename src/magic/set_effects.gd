@@ -61,7 +61,6 @@ func _ready() -> void:
 	EventBus.combat_event.connect(_on_event)
 	EventBus.spell_cast.connect(_on_cast)
 	EventBus.equipment_changed.connect(func(_slot: StringName) -> void: refresh())
-	EventBus.region_entered.connect(func(_id: StringName) -> void: drop_all())
 	if caster.get_parent() and caster.get_parent().has_signal(&"dodged"):
 		caster.get_parent().connect(&"dodged", on_dodge)
 	refresh()

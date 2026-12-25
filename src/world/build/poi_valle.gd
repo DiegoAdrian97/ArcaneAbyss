@@ -557,24 +557,18 @@ func salida_sur() -> Node3D:
 	var p := _poi("SalidaSur", 0, 232)
 	var rubble := kit.group(p, "Derrumbe")
 	for i in 34:
-		var x := -15.0 + (i % 9) * 3.7 + kit.rng.randf_range(-1.2, 1.2)
+		var x := -9.0 + (i % 9) * 2.25 + kit.rng.randf_range(-1.2, 1.2)
 		var z := 237.0 + (i / 9) * 2.0 + kit.rng.randf_range(-1.0, 1.0)
 		var s := kit.rng.randf_range(2.0, 4.8)
 		_rock(rubble, Vector3(s, s * 0.8, s), x, z, s * 0.2 + (i / 18) * 1.6)
+	kit.add(rubble, kit.solid(Vector3(26.0, 14.0, 4.0)), 0, 240, 0.0, -1.0, "Tapon") # entre piedra y piedra tampoco se pasa
 	for k in 3:
 		var beam := kit.box(Vector3(0.3, 6.0, 0.3), "madera_viga")
 		beam.rotation.z = 0.5 - k * 0.45
 		beam.name = "Puntal"
 		kit.add(rubble, beam, -6.0 + k * 6.0, 234.5)
-	# Sin ciudad del otro lado, el derrumbe se queda: abrir el paso llevaría a la nada.
-	if ResourceLoader.exists("res://scenes/regions/ciudad.tscn"):
-		_flag(p, rubble, "paso_agujas")
-	var gate := Portal.new()
-	gate.target = &"ciudad"
-	gate.target_entry = &"puerta_norte"
-	gate.unlock_flag = &"paso_agujas"
-	gate.locked_text = "El derrumbe tapa el paso. Los ingenieros siguen trabajando."
-	kit.interact(p, gate, "salida_sur", 0, 233, PI)
+	# Al despejarlo se sigue a pie por el desfiladero hasta la ciudad.
+	_flag(p, rubble, "paso_agujas")
 	# Engineers' camp
 	for side: float in [-9.0, 9.0]:
 		for h: float in [0.0, 2.2]:

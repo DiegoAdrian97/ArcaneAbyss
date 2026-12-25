@@ -144,12 +144,15 @@ func _use(_player: Node) -> bool:
 	return true
 
 ## En una mazmorra la región sigue siendo la de afuera: se anota aparte para no recrearlo en el valle.
-static func _place() -> String:
-	return "mazmorra/%s" % GameSession.world.expedition.get(&"seed", 0) if Expedition.active() else String(GameSession.world.region)
+static func place_of(at: Vector3) -> String:
+	if Expedition.active():
+		return "mazmorra/%s" % GameSession.world.expedition.get(&"seed", 0)
+	var region := Continent.at(at)
+	return String(region if region != &"" else GameSession.world.region)
 
 func _remember() -> void:
 	var all: Dictionary = GameSession.world.flags.get_or_add(PENDING, {})
-	all[uid] = {"region": _place(), "pos": [position.x, position.y, position.z],
+	all[uid] = {"region": place_of(position), "pos": [position.x, position.y, position.z],
 		"item": item.to_dict() if item else {}, "res": String(resource), "n": amount}
 
 func _forget() -> void:
@@ -158,14 +161,14 @@ func _forget() -> void:
 	enabled = false
 	queue_free()
 
-## Recrea lo pendiente de la región actual.
-static func restore(parent: Node) -> void:
+## Recrea lo pendiente de una región o de esta mazmorra.
+static func restore(parent: Node, here: String) -> void:
 	var all: Dictionary = GameSession.world.flags.get(PENDING, {})
 	for key: Variant in all.keys():
 		var e: Dictionary = all[key]
 		var place := String(e.get("region", ""))
-		if place != _place():
-			if place.begins_with("mazmorra/"):
+		if place != here:
+			if place.begins_with("mazmorra/") and not Expedition.active():
 				all.erase(key) # esa mazmorra ya no existe
 			continue
 		var d := LootDrop.new()

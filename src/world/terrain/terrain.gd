@@ -10,11 +10,21 @@ const SURFACES: Array[StringName] = [&"tierra", &"piedra", &"madera", &"nieve", 
 @export var data: TerrainData
 
 
+var _built := false
+
+
 func _ready() -> void:
-	if data == null:
+	build()
+
+
+## Sin tocar el árbol: Continent lo llama desde un hilo.
+func build() -> void:
+	if data == null or _built:
 		return
+	_built = true
+	var home := (get_parent() as Node3D).position if get_parent() is Region else Vector3.ZERO
 	var mat := MaterialLibrary.terrain_material(data.control_a, data.control_b, data.layers,
-		Vector2.ONE * -((data.size - 1) * 0.5 + 0.5), Vector2.ONE * data.size)
+		Vector2(home.x, home.z) - Vector2.ONE * ((data.size - 1) * 0.5 + 0.5), Vector2.ONE * data.size)
 	var n := (data.size - 1) / CHUNK
 	var half := (data.size - 1) * 0.5
 	for i in data.meshes.size():
@@ -39,14 +49,6 @@ func _ready() -> void:
 	var cs := CollisionShape3D.new()
 	cs.shape = shape
 	body.add_child(cs)
-	# Pared invisible en el borde, por si alguien trepa el acantilado que lo rodea.
-	for side in 4:
-		var wall := CollisionShape3D.new()
-		var box := BoxShape3D.new()
-		box.size = Vector3(data.size, 400.0, 4.0)
-		wall.shape = box
-		wall.transform = Transform3D(Basis(Vector3.UP, side * PI / 2.0), Vector3.ZERO).translated_local(Vector3(0, 100.0, half - 3.0))
-		body.add_child(wall)
 	add_child(body)
 	add_child(_occluder())
 

@@ -57,9 +57,9 @@ func test_crypt_loot_stays_in_crypt() -> void:
 	GameSession.world.expedition = {&"active": true, &"seed": 7}
 	LootDrop.spawn(parent, Vector3(5, -20, 5), LootDrop.of_resource(&"oro", 3), false)
 	var count := parent.get_child_count()
-	LootDrop.restore(parent)
+	LootDrop.restore(parent, LootDrop.place_of(Vector3.ZERO))
 	eq(parent.get_child_count(), count + 1, "vuelve en la misma cripta")
 	GameSession.world.expedition = {}
-	LootDrop.restore(parent)
+	LootDrop.restore(parent, LootDrop.place_of(Vector3.ZERO))
 	eq(parent.get_child_count(), count + 1, "no aparece en el valle")
 	ok((GameSession.world.flags.get(LootDrop.PENDING, {}) as Dictionary).is_empty(), "no queda en el guardado")

@@ -27,7 +27,7 @@ func _ready() -> void:
 ## region/nombre@x,z: estable mientras no se mueva el nodo.
 static func auto_uid(n: Node3D) -> StringName:
 	var at := n.global_position if n.is_inside_tree() else n.position
-	return StringName("%s/%s@%d,%d" % [GameSession.world.region, n.name, roundi(at.x), roundi(at.z)])
+	return StringName("%s/%s@%d,%d" % [Region.id_of(n), n.name, roundi(at.x), roundi(at.z)])
 
 ## Construye visuales y restaura el estado guardado.
 func _setup() -> void:

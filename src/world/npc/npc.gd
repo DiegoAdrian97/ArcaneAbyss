@@ -110,12 +110,18 @@ func _ready() -> void:
 	apply_routine(GameSession.world.hour, true)
 	update_marker()
 
-func _build_model() -> void:
-	for path: String in [def.scene_path, MODEL % npc_id]:
+static func model_path(id: StringName) -> String:
+	var d := Database.get_def(&"npc", id) as NpcDefinition
+	for path: String in [d.scene_path if d else "", MODEL % id]:
 		if path != "" and ResourceLoader.exists(path):
-			model = (load(path) as PackedScene).instantiate() as Node3D
-			break
-	if model == null:
+			return path
+	return ""
+
+func _build_model() -> void:
+	var path := model_path(npc_id)
+	if path != "":
+		model = (load(path) as PackedScene).instantiate() as Node3D
+	else:
 		model = Node3D.new()
 		var tint := Color.from_hsv(float(absi(hash(npc_id)) % 100) / 100.0, 0.45, 0.45)
 		model.add_child(Props.box(Vector3(0.5, 1.4, 0.32), tint, Vector3(0, 0.7, 0)))
@@ -144,7 +150,7 @@ static func routine_entry(routine: Array, hour: float) -> Dictionary:
 ## Los puntos son Marker3D (u otro Node3D) del grupo "spots" con ese nombre.
 func spot(point: StringName) -> Node3D:
 	for n: Node in get_tree().get_nodes_in_group(&"spots"):
-		if n.name == point:
+		if n.name == point and Region.of(n) == Region.of(self): # dos ciudades pueden tener una "plaza" cada una
 			return n as Node3D
 	return null
 

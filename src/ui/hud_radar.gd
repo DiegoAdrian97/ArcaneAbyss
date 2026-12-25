@@ -2,7 +2,7 @@ class_name HudRadar
 extends Control
 ## Radar redondo: mapa de la región (o salas visitadas), gente con misión, objetivos, santuarios y enemigos cerca.
 
-const SPAN := 512.0 ## metros que cubre mapa.png, centrado en el origen
+const SPAN := 512.0 ## metros que cubre el mapa.png de cada región
 const BASE := 250.0
 const ENEMY_RANGE := 40.0
 const CHASING: Array[StringName] = [&"persecucion", &"ataque", &"recuperacion"]
@@ -12,8 +12,7 @@ var goals: Array[Dictionary] = []
 ## {node, kind, clamp, filled}
 var marks: Array[Dictionary] = []
 var _rooms: Array[Rect2] = []
-var _tex: Texture2D
-var _tex_region: StringName
+var _sheets: Dictionary[StringName, Texture2D] = {} ## región -> mapa, las que están en este continente
 var _wait := 0.0
 
 func _init() -> void:
@@ -39,16 +38,15 @@ func collect() -> void:
 		return
 	var root := World.current.level_root
 	if root.has_method(&"layout_map"):
-		_tex = null
-		_tex_region = &""
+		_sheets.clear()
 		for r: Dictionary in (root.call(&"layout_map") as Dictionary).rooms:
 			if r.visited or r.current:
 				_rooms.append(Rect2(Vector2(r.rect.position) * RoomTemplate.CELL, Vector2(r.rect.size) * RoomTemplate.CELL))
-	elif _tex_region != GameSession.world.region:
-		# Una vez por región: si se suelta, se vuelve a leer y descomprimir del disco.
-		_tex_region = GameSession.world.region
-		var path := "res://assets/regions/%s/mapa.png" % _tex_region
-		_tex = load(path) if ResourceLoader.exists(path) else null
+	elif _sheets.is_empty():
+		# Una vez: si se suelta, se vuelve a leer y descomprimir del disco.
+		for def in Continent.built():
+			var path := "res://assets/regions/%s/mapa.png" % def.id
+			_sheets[def.id] = load(path) if ResourceLoader.exists(path) else null
 	for n: Node in get_tree().get_nodes_in_group(&"interactable"):
 		if n is Shrine:
 			marks.append({"node": n, "kind": &"santuario"})
@@ -85,11 +83,26 @@ func _draw() -> void:
 	for i in 48:
 		circle.append(mid + Vector2.from_angle(i * TAU / 48.0) * radius)
 	draw_colored_polygon(circle, Color(UiKit.OBSIDIAN, 0.86))
-	if _tex:
-		var uvs := PackedVector2Array()
-		for at: Vector2 in circle:
-			uvs.append(((at - mid).rotated(-turn) / scale_ + me) / SPAN + Vector2(0.5, 0.5))
-		draw_colored_polygon(circle, Color(0.68, 0.66, 0.64), uvs, _tex)
+	for id: StringName in _sheets:
+		if _sheets[id] == null:
+			continue
+		var o := Continent.origin_of(id)
+		var off := me - Vector2(o.x, o.z)
+		var far := SPAN / 2.0 + reach
+		if absf(off.x) > far or absf(off.y) > far:
+			continue
+		var pieces: Array = [circle]
+		if absf(off.x) > SPAN / 2.0 - reach or absf(off.y) > SPAN / 2.0 - reach: # cerca del borde: solo la parte que le toca
+			var land := PackedVector2Array()
+			for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+				land.append(mid + (corner * SPAN / 2.0 - off).rotated(turn) * scale_)
+			pieces = Geometry2D.intersect_polygons(land, circle)
+		for piece: PackedVector2Array in pieces:
+			var uvs := PackedVector2Array()
+			for at: Vector2 in piece:
+				uvs.append(((at - mid).rotated(-turn) / scale_ + off) / SPAN + Vector2(0.5, 0.5))
+			if not Geometry2D.triangulate_polygon(piece).is_empty():
+				draw_colored_polygon(piece, Color(0.68, 0.66, 0.64), uvs, _sheets[id])
 	for r: Rect2 in _rooms:
 		var quad := PackedVector2Array()
 		for corner: Vector2 in [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]:

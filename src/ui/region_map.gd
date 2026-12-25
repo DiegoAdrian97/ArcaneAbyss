@@ -6,8 +6,11 @@ extends Control
 signal quest_clicked(id: StringName)
 
 const UiMap := preload("res://src/ui/mapa.gd")
-## Metres covered by assets/regions/<id>/mapa.png, centred on the origin.
+## Metres covered by assets/regions/<id>/mapa.png, centred on the region's place in the continent.
 const SPAN := 512.0
+## The whole continent (tools/mundo/continente.py): x, z, width, height.
+const LAND := Rect2(-1792, -1536, 3584, 3584)
+const FAR := 0.27 ## zoom with all of it in view
 
 var focus: StringName
 ## Line written over the bottom of the map (why there is no mark, "Terminada").
@@ -28,7 +31,7 @@ var center := Vector2.ZERO:
 var marks: Array[Dictionary] = []
 
 var _places: Dictionary = {}
-var _tex: Texture2D
+var _sheets: Array[Array] = [] ## [Texture2D, Rect2 in metres], far to near
 var _dungeon: Dictionary = {}
 ## The player moved the view: stop refitting on resize.
 var _manual := false
@@ -51,9 +54,16 @@ func _ready() -> void:
 	var root: Node = world.level_root if is_instance_valid(world) else null
 	_dungeon = root.call(&"layout_map") if root and root.has_method(&"layout_map") else {}
 	_places = UiMap.places(root)
-	var path := "res://assets/regions/%s/mapa.png" % GameSession.world.region
-	_tex = load(path) if _dungeon.is_empty() and ResourceLoader.exists(path) else null
+	if _dungeon.is_empty():
+		_sheet("continente", LAND)
+		for def in Continent.built():
+			_sheet(def.id, Rect2(def.origin.x - SPAN / 2.0, def.origin.z - SPAN / 2.0, SPAN, SPAN))
 	refresh()
+
+func _sheet(id: String, area: Rect2) -> void:
+	var path := "res://assets/regions/%s/mapa.png" % id
+	if ResourceLoader.exists(path):
+		_sheets.append([load(path), area])
 
 ## Where quest `id` is done, delivered or offered. Empty if finished or not in this level.
 static func marks_of(id: StringName) -> Array[Dictionary]:
@@ -118,13 +128,13 @@ func recenter(animate := false) -> void:
 				found = true
 		var room := (size - Vector2(260, 220)).max(Vector2(100, 100))
 		var fit := minf(room.x / maxf(box.size.x, 1.0), room.y / maxf(box.size.y, 1.0))
-		z = clampf(fit / _base_scale(), 1.0, 3.5) if found else 1.6
+		z = clampf(fit / _base_scale(), FAR if _dungeon.is_empty() else 1.0, 3.5) if found else 1.6
 		at = box.get_center()
 		if _dungeon.is_empty():
 			# No mostrar la nada más allá del borde del mapa.
 			var half := size / 2.0 / (_base_scale() * z)
-			var lim := (Vector2(SPAN, SPAN) / 2.0 - half).max(Vector2.ZERO)
-			at = at.clamp(-lim, lim)
+			var lim := (LAND.size / 2.0 - half).max(Vector2.ZERO)
+			at = at.clamp(LAND.get_center() - lim, LAND.get_center() + lim)
 	elif not _dungeon.is_empty():
 		var rooms := Rect2()
 		for r: Dictionary in _dungeon.rooms:
@@ -146,7 +156,7 @@ func center_on(world_xz: Vector2) -> void:
 
 func set_zoom(z: float) -> void:
 	_take_over()
-	zoom = clampf(z, 1.0, 6.0)
+	zoom = clampf(z, FAR if _dungeon.is_empty() else 1.0, 6.0)
 
 func _take_over() -> void:
 	_manual = true
@@ -200,9 +210,10 @@ func _draw() -> void:
 	var s := _scale()
 	_used.clear()
 	draw_rect(Rect2(Vector2.ZERO, size), UiKit.OBSIDIAN)
-	if _tex:
-		draw_texture_rect(_tex, Rect2(_to_px(Vector2(-SPAN, -SPAN) / 2.0), Vector2(SPAN, SPAN) * s), false)
-	elif _dungeon.is_empty():
+	for sheet: Array in _sheets:
+		var area: Rect2 = sheet[1]
+		draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false)
+	if _sheets.is_empty() and _dungeon.is_empty():
 		_label(size / 2.0, 20.0, "Nadie dibujó este lugar.", UiKit.ASH, true)
 	for r: Dictionary in _dungeon.get("rooms", []):
 		var rect := Rect2(_to_px(Vector2(r.rect.position) * RoomTemplate.CELL), Vector2(r.rect.size) * RoomTemplate.CELL * s).grow(-2)
@@ -230,12 +241,12 @@ func _draw() -> void:
 
 	if _dungeon.is_empty():
 		for sh: Dictionary in Shrine.travel_list():
-			if sh.region == GameSession.world.region:
+			if s > 0.6:
 				UiGlyphs.mark(self, &"santuario", _to_px(Vector2(sh.pos.x, sh.pos.z)), 10.0)
 	var pois: Array[Dictionary] = []
 	for id: StringName in _places:
 		var m: Dictionary = _places[id]
-		if m.poi and GameSession.world.pois.has(id) and not marks.any(func(q: Dictionary) -> bool: return q.pos.distance_to(m.pos) < 3.0):
+		if s > 0.6 and m.poi and GameSession.world.pois.has(id) and not marks.any(func(q: Dictionary) -> bool: return q.pos.distance_to(m.pos) < 3.0):
 			UiGlyphs.mark(self, &"lugar", _to_px(m.pos), 8.0)
 			_occupy(_to_px(m.pos), 8.0)
 			pois.append(m)
@@ -262,6 +273,11 @@ func _draw() -> void:
 		var p := _player().global_position
 		UiGlyphs.mark(self, &"vos", _to_px(Vector2(p.x, p.z)), 11.0, _player().global_rotation.y)
 
+	if zoom < 0.9 and _dungeon.is_empty(): # de lejos se leen las tierras, no los lugares
+		for def: RegionDefinition in Database.all(&"region"):
+			if def.scene_path != "":
+				_label(_to_px(Vector2(def.origin.x, def.origin.z)), 0.0, UiKit.REGION_NAMES.get(def.id, def.display_name),
+					UiKit.BONE if ResourceLoader.exists(def.scene_path) else UiKit.ASH, true)
 	# Etiquetas, por importancia: la enfocada, las demás misiones, los lugares.
 	for m: Dictionary in marks:
 		if focus == &"" or m.quest == focus:

@@ -1,6 +1,6 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://src/world/interact/portal.gd" id="1_ine8y"]
+[ext_resource type="Script" path="res://src/world/interact/flag_switch.gd" id="1_ine8y"]
 [ext_resource type="PackedScene" path="res://assets/models/env/aldea/caja.glb" id="2_8vu3e"]
 [ext_resource type="PackedScene" path="res://assets/models/env/aldea/barril.glb" id="3_7n0k4"]
 [ext_resource type="PackedScene" path="res://assets/models/env/aldea/costal.glb" id="4_rlwnl"]
@@ -559,10 +559,13 @@ _surfaces = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_auy1c"]
 size = Vector3(3.400657, 2.7205255, 3.400657)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_31bnj"]
+size = Vector3(26, 14, 4)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6pdsr"]
 resource_name = "madera_viga"
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_31bnj"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_q4sar"]
 _surfaces = [{
 "aabb": AABB(-0.15, 0, -0.15, 0.3, 6, 0.3),
 "attribute_data": PackedByteArray("/wAAAJqZmb0AAEDA/wAAAJqZmT0AAEDAjAAAAJqZmT0AAACA/wAAAJqZmb0AAEDAjAAAAJqZmT0AAACAjAAAAJqZmb0AAACA/wAAAJqZmT0AAEDA/wAAAJqZmb0AAEDAjAAAAJqZmb0AAACA/wAAAJqZmT0AAEDAjAAAAJqZmb0AAACAjAAAAJqZmT0AAACA/wAAAJqZmT0AAEDA/wAAAJqZmb0AAEDAjAAAAJqZmb0AAACA/wAAAJqZmT0AAEDAjAAAAJqZmb0AAACAjAAAAJqZmT0AAACA/wAAAJqZmb0AAEDA/wAAAJqZmT0AAEDAjAAAAJqZmT0AAACA/wAAAJqZmb0AAEDAjAAAAJqZmT0AAACAjAAAAJqZmb0AAACA/wAAAJqZmb2amZk9/wAAAJqZmT2amZk9/wAAAJqZmT2amZm9/wAAAJqZmb2amZk9/wAAAJqZmT2amZm9/wAAAJqZmb2amZm9jAAAAJqZmb2amZm9jAAAAJqZmT2amZm9jAAAAJqZmT2amZk9jAAAAJqZmb2amZm9jAAAAJqZmT2amZk9jAAAAJqZmb2amZk9"),
@@ -578,7 +581,7 @@ _surfaces = [{
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xu0a1"]
 resource_name = "madera_tabla"
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_q4sar"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_vr64t"]
 _surfaces = [{
 "aabb": AABB(-2, 0, -0.7, 4, 0.15, 1.4),
 "attribute_data": PackedByteArray("lwAAAAAAgL+amZm9lwAAAAAAgD+amZm9jAAAAAAAgD8AAACAlwAAAAAAgL+amZm9jAAAAAAAgD8AAACAjAAAAAAAgL8AAACAlwAAAAAAgD+amZm9lwAAAAAAgL+amZm9jAAAAAAAgL8AAACAlwAAAAAAgD+amZm9jAAAAAAAgL8AAACAjAAAAAAAgD8AAACAlwAAADMzsz6amZm9lwAAADMzs76amZm9jAAAADMzs74AAACAlwAAADMzsz6amZm9jAAAADMzs74AAACAjAAAADMzsz4AAACAlwAAADMzs76amZm9lwAAADMzsz6amZm9jAAAADMzsz4AAACAlwAAADMzs76amZm9jAAAADMzsz4AAACAjAAAADMzs74AAACAlwAAAAAAgL8zM7M+lwAAAAAAgD8zM7M+lwAAAAAAgD8zM7O+lwAAAAAAgL8zM7M+lwAAAAAAgD8zM7O+lwAAAAAAgL8zM7O+jAAAAAAAgL8zM7O+jAAAAAAAgD8zM7O+jAAAAAAAgD8zM7M+jAAAAAAAgL8zM7O+jAAAAAAAgD8zM7M+jAAAAAAAgL8zM7M+"),
@@ -591,7 +594,7 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAwJqZGT4zMzO/AAAAQJqZGT4zMzO/AAAAQAAAAAAzMzO/AAAAwJqZGT4zMzO/AAAAQAAAAAAzMzO/AAAAwAAAAAAzMzO/AAAAQJqZGT4zMzM/AAAAwJqZGT4zMzM/AAAAwAAAAAAzMzM/AAAAQJqZGT4zMzM/AAAAwAAAAAAzMzM/AAAAQAAAAAAzMzM/AAAAwJqZGT4zMzM/AAAAwJqZGT4zMzO/AAAAwAAAAAAzMzO/AAAAwJqZGT4zMzM/AAAAwAAAAAAzMzO/AAAAwAAAAAAzMzM/AAAAQJqZGT4zMzO/AAAAQJqZGT4zMzM/AAAAQAAAAAAzMzM/AAAAQJqZGT4zMzO/AAAAQAAAAAAzMzM/AAAAQAAAAAAzMzO/AAAAwJqZGT4zMzM/AAAAQJqZGT4zMzM/AAAAQJqZGT4zMzO/AAAAwJqZGT4zMzM/AAAAQJqZGT4zMzO/AAAAwJqZGT4zMzO/AAAAwAAAAAAzMzO/AAAAQAAAAAAzMzO/AAAAQAAAAAAzMzM/AAAAwAAAAAAzMzO/AAAAQAAAAAAzMzM/AAAAwAAAAAAzMzM//3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
 }]
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_vr64t"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_mw8e6"]
 _surfaces = [{
 "aabb": AABB(-0.09, 0, -0.09, 0.18, 4.4, 0.18),
 "attribute_data": PackedByteArray("/wAAAOxROL3NzAzA/wAAAOxROD3NzAzAjAAAAOxROD0AAACA/wAAAOxROL3NzAzAjAAAAOxROD0AAACAjAAAAOxROL0AAACA/wAAAOxROD3NzAzA/wAAAOxROL3NzAzAjAAAAOxROL0AAACA/wAAAOxROD3NzAzAjAAAAOxROL0AAACAjAAAAOxROD0AAACA/wAAAOxROD3NzAzA/wAAAOxROL3NzAzAjAAAAOxROL0AAACA/wAAAOxROD3NzAzAjAAAAOxROL0AAACAjAAAAOxROD0AAACA/wAAAOxROL3NzAzA/wAAAOxROD3NzAzAjAAAAOxROD0AAACA/wAAAOxROL3NzAzAjAAAAOxROD0AAACAjAAAAOxROL0AAACA/wAAAOxROL3sUTg9/wAAAOxROD3sUTg9/wAAAOxROD3sUTi9/wAAAOxROL3sUTg9/wAAAOxROD3sUTi9/wAAAOxROL3sUTi9jAAAAOxROL3sUTi9jAAAAOxROD3sUTi9jAAAAOxROD3sUTg9jAAAAOxROL3sUTi9jAAAAOxROD3sUTg9jAAAAOxROL3sUTg9"),
@@ -604,9 +607,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("7FG4vc3MjEDsUbi97FG4Pc3MjEDsUbi97FG4PQAAAADsUbi97FG4vc3MjEDsUbi97FG4PQAAAADsUbi97FG4vQAAAADsUbi97FG4Pc3MjEDsUbg97FG4vc3MjEDsUbg97FG4vQAAAADsUbg97FG4Pc3MjEDsUbg97FG4vQAAAADsUbg97FG4PQAAAADsUbg97FG4vc3MjEDsUbg97FG4vc3MjEDsUbi97FG4vQAAAADsUbi97FG4vc3MjEDsUbg97FG4vQAAAADsUbi97FG4vQAAAADsUbg97FG4Pc3MjEDsUbi97FG4Pc3MjEDsUbg97FG4PQAAAADsUbg97FG4Pc3MjEDsUbi97FG4PQAAAADsUbg97FG4PQAAAADsUbi97FG4vc3MjEDsUbg97FG4Pc3MjEDsUbg97FG4Pc3MjEDsUbi97FG4vc3MjEDsUbg97FG4Pc3MjEDsUbi97FG4vc3MjEDsUbi97FG4vQAAAADsUbi97FG4PQAAAADsUbi97FG4PQAAAADsUbg97FG4vQAAAADsUbi97FG4PQAAAADsUbg97FG4vQAAAADsUbg9/3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
 }]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_mw8e6"]
-size = Vector3(0.18, 4.4, 0.18)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_3l6md"]
 size = Vector3(0.18, 4.4, 0.18)
 
@@ -616,15 +616,18 @@ size = Vector3(0.18, 4.4, 0.18)
 [sub_resource type="BoxShape3D" id="BoxShape3D_y4wrt"]
 size = Vector3(0.18, 4.4, 0.18)
 
-[sub_resource type="Curve" id="Curve_frap2"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_frap2"]
+size = Vector3(0.18, 4.4, 0.18)
+
+[sub_resource type="Curve" id="Curve_4wgok"]
 _limits = [0.0, 4.0, 0.0, 1.0]
 _data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 3.5), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_4wgok"]
-curve = SubResource("Curve_frap2")
+[sub_resource type="CurveTexture" id="CurveTexture_jaomn"]
+curve = SubResource("Curve_4wgok")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jaomn"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dw1r2"]
 direction = Vector3(0.25, 1, 0.1)
 spread = 8.0
 initial_velocity_min = 1.2
@@ -632,650 +635,654 @@ initial_velocity_max = 2.0
 gravity = Vector3(0.12, 0.05, 0.04)
 scale_min = 0.6
 scale_max = 1.2
-scale_curve = SubResource("CurveTexture_4wgok")
+scale_curve = SubResource("CurveTexture_jaomn")
 
-[sub_resource type="Gradient" id="Gradient_dw1r2"]
+[sub_resource type="Gradient" id="Gradient_swsf5"]
 colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_swsf5"]
-gradient = SubResource("Gradient_dw1r2")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6i1dc"]
+gradient = SubResource("Gradient_swsf5")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6i1dc"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3tdn6"]
 transparency = 1
 albedo_color = Color(0.36, 0.33, 0.32, 0.4)
-albedo_texture = SubResource("GradientTexture2D_swsf5")
+albedo_texture = SubResource("GradientTexture2D_6i1dc")
 billboard_mode = 3
 
-[sub_resource type="QuadMesh" id="QuadMesh_3tdn6"]
-material = SubResource("StandardMaterial3D_6i1dc")
+[sub_resource type="QuadMesh" id="QuadMesh_3nmbp"]
+material = SubResource("StandardMaterial3D_3tdn6")
 
-[node name="SalidaSur" type="Node3D" unique_id=1754937676]
+[node name="SalidaSur" type="Node3D" unique_id=1004106560]
 
-[node name="Derrumbe" type="Node3D" parent="." unique_id=1720101245]
+[node name="Derrumbe" type="Node3D" parent="." unique_id=60656853]
 
-[node name="Roca" type="Node3D" parent="Derrumbe" unique_id=2111593535]
-transform = Transform3D(0.058967534, 0, 0.9982599, 0, 1, 0, -0.9982599, 0, 0.058967534, -13.966393, 17.62923, 236.93468)
+[node name="Roca" type="Node3D" parent="Derrumbe" unique_id=1262562745]
+transform = Transform3D(0.058967534, 0, 0.9982599, 0, 1, 0, -0.9982599, 0, 0.058967534, -7.9663935, 14.262456, 236.93468)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca" unique_id=1071244485]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca" unique_id=1929089152]
 mesh = SubResource("ArrayMesh_au4is")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca" unique_id=550839967]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca" unique_id=1297706867]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8448119, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca/StaticBody3D" unique_id=1942706076]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca/StaticBody3D" unique_id=428771546]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8448119, 0)
 shape = SubResource("BoxShape3D_iv46a")
 
-[node name="Roca2" type="Node3D" parent="Derrumbe" unique_id=642872059]
-transform = Transform3D(-0.12347214, 0, 0.992348, 0, 1, 0, -0.992348, 0, -0.12347214, -11.964048, 16.73167, 237.23352)
+[node name="Roca2" type="Node3D" parent="Derrumbe" unique_id=66885677]
+transform = Transform3D(-0.12347214, 0, 0.992348, 0, 1, 0, -0.992348, 0, -0.12347214, -7.414048, 14.518928, 237.23352)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca2" unique_id=667038804]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca2" unique_id=501310268]
 mesh = SubResource("ArrayMesh_seotl")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca2" unique_id=754500838]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca2" unique_id=1761626310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2098663, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca2/StaticBody3D" unique_id=630835067]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca2/StaticBody3D" unique_id=1431229707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2098664, 0)
 shape = SubResource("BoxShape3D_ufvhx")
 
-[node name="Roca3" type="Node3D" parent="Derrumbe" unique_id=817414360]
-transform = Transform3D(0.28479946, 0, 0.9585871, 0, 1, 0, -0.9585871, 0, 0.28479946, -6.695373, 13.857559, 237.1141)
+[node name="Roca3" type="Node3D" parent="Derrumbe" unique_id=1022026202]
+transform = Transform3D(0.28479946, 0, 0.9585871, 0, 1, 0, -0.9585871, 0, 0.28479946, -3.5953732, 14.23415, 237.1141)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca3" unique_id=108880774]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca3" unique_id=671780660]
 mesh = SubResource("ArrayMesh_mfoh8")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca3" unique_id=412233229]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca3" unique_id=1596371605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.71041024, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca3/StaticBody3D" unique_id=1376602298]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca3/StaticBody3D" unique_id=1026506371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71041024, 0)
 shape = SubResource("BoxShape3D_7byis")
 
-[node name="Roca4" type="Node3D" parent="Derrumbe" unique_id=877026406]
-transform = Transform3D(-0.7387346, 0, 0.6739964, 0, 1, 0, -0.6739964, 0, -0.7387346, -2.7453833, 14.556407, 236.26482)
+[node name="Roca4" type="Node3D" parent="Derrumbe" unique_id=1849104787]
+transform = Transform3D(-0.7387346, 0, 0.6739964, 0, 1, 0, -0.6739964, 0, -0.7387346, -1.0953832, 14.568522, 236.26482)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca4" unique_id=1154626855]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca4" unique_id=594530272]
 mesh = SubResource("ArrayMesh_sb507")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca4" unique_id=1317886]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca4" unique_id=1273026073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3311656, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca4/StaticBody3D" unique_id=1743988220]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca4/StaticBody3D" unique_id=1551885348]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3311656, 0)
 shape = SubResource("BoxShape3D_ci36l")
 
-[node name="Roca5" type="Node3D" parent="Derrumbe" unique_id=150804449]
-transform = Transform3D(0.29410425, 0, -0.95577335, 0, 1, 0, 0.95577335, 0, 0.29410425, -1.3657197, 14.59301, 236.27498)
+[node name="Roca5" type="Node3D" parent="Derrumbe" unique_id=1532778842]
+transform = Transform3D(0.29410425, 0, -0.95577335, 0, 1, 0, 0.95577335, 0, 0.29410425, -1.1657196, 14.656496, 236.27498)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca5" unique_id=2046607457]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca5" unique_id=560893480]
 mesh = SubResource("ArrayMesh_jgw67")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca5" unique_id=663573678]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca5" unique_id=1436130343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4708611, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca5/StaticBody3D" unique_id=348517711]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca5/StaticBody3D" unique_id=141311175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4708611, 0)
 shape = SubResource("BoxShape3D_bedqj")
 
-[node name="Roca6" type="Node3D" parent="Derrumbe" unique_id=1883707406]
-transform = Transform3D(-0.48256963, 0, 0.8758576, 0, 1, 0, -0.8758576, 0, -0.48256963, 3.318007, 14.289436, 236.79796)
+[node name="Roca6" type="Node3D" parent="Derrumbe" unique_id=750254453]
+transform = Transform3D(-0.48256963, 0, 0.8758576, 0, 1, 0, -0.8758576, 0, -0.48256963, 2.068007, 14.230391, 236.79796)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca6" unique_id=1241742895]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca6" unique_id=471518014]
 mesh = SubResource("ArrayMesh_qq46q")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca6" unique_id=859937965]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca6" unique_id=972012955]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7550512, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca6/StaticBody3D" unique_id=2013704239]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca6/StaticBody3D" unique_id=1839115101]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7550512, 0)
 shape = SubResource("BoxShape3D_bpg1k")
 
-[node name="Roca7" type="Node3D" parent="Derrumbe" unique_id=1997500008]
-transform = Transform3D(-0.6116744, 0, 0.7911096, 0, 1, 0, -0.7911096, 0, -0.6116744, 8.35352, 15.84927, 237.83098)
+[node name="Roca7" type="Node3D" parent="Derrumbe" unique_id=258100332]
+transform = Transform3D(-0.6116744, 0, 0.7911096, 0, 1, 0, -0.7911096, 0, -0.6116744, 5.6535206, 14.38963, 237.83098)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca7" unique_id=961968570]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca7" unique_id=1622277290]
 mesh = SubResource("ArrayMesh_fa8he")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca7" unique_id=1047792250]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca7" unique_id=2043634414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9617052, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca7/StaticBody3D" unique_id=990936671]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca7/StaticBody3D" unique_id=886242310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9617052, 0)
 shape = SubResource("BoxShape3D_gs4bd")
 
-[node name="Roca8" type="Node3D" parent="Derrumbe" unique_id=2053039200]
-transform = Transform3D(0.4980625, 0, 0.8671411, 0, 1, 0, -0.8671411, 0, 0.4980625, 11.000002, 16.970942, 237.11478)
+[node name="Roca8" type="Node3D" parent="Derrumbe" unique_id=1895554281]
+transform = Transform3D(0.4980625, 0, 0.8671411, 0, 1, 0, -0.8671411, 0, 0.4980625, 6.8500013, 14.628738, 237.11478)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca8" unique_id=457870505]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca8" unique_id=393565684]
 mesh = SubResource("ArrayMesh_megkl")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca8" unique_id=645316720]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca8" unique_id=1713661406]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.437634, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca8/StaticBody3D" unique_id=245203369]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca8/StaticBody3D" unique_id=966907251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.437634, 0)
 shape = SubResource("BoxShape3D_rapyn")
 
-[node name="Roca9" type="Node3D" parent="Derrumbe" unique_id=458961819]
-transform = Transform3D(0.93186057, 0, -0.36281654, 0, 1, 0, 0.36281654, 0, 0.93186057, 15.06938, 18.176422, 236.44629)
+[node name="Roca9" type="Node3D" parent="Derrumbe" unique_id=1567075095]
+transform = Transform3D(0.93186057, 0, -0.36281654, 0, 1, 0, 0.36281654, 0, 0.93186057, 9.469379, 15.103956, 236.44629)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca9" unique_id=880079773]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca9" unique_id=774746795]
 mesh = SubResource("ArrayMesh_oojd7")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca9" unique_id=2144515492]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca9" unique_id=2068823833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3821589, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca9/StaticBody3D" unique_id=1901641879]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca9/StaticBody3D" unique_id=1504834252]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3821589, 0)
 shape = SubResource("BoxShape3D_28bi8")
 
-[node name="Roca10" type="Node3D" parent="Derrumbe" unique_id=735225652]
-transform = Transform3D(0.9770581, 0, -0.21297283, 0, 1, 0, 0.21297283, 0, 0.9770581, -14.485866, 18.652922, 238.27248)
+[node name="Roca10" type="Node3D" parent="Derrumbe" unique_id=1781273281]
+transform = Transform3D(0.9770581, 0, -0.21297283, 0, 1, 0, 0.21297283, 0, 0.9770581, -8.485866, 14.753403, 238.27248)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca10" unique_id=2035843448]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca10" unique_id=1878270577]
 mesh = SubResource("ArrayMesh_gb84t")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca10" unique_id=1153445714]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca10" unique_id=826295422]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1628866, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca10/StaticBody3D" unique_id=1854452504]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca10/StaticBody3D" unique_id=1478545065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1628866, 0)
 shape = SubResource("BoxShape3D_vwywt")
 
-[node name="Roca11" type="Node3D" parent="Derrumbe" unique_id=183497618]
-transform = Transform3D(0.96200037, 0, -0.2730481, 0, 1, 0, 0.2730481, 0, 0.96200037, -12.317064, 17.478804, 238.0221)
+[node name="Roca11" type="Node3D" parent="Derrumbe" unique_id=827059700]
+transform = Transform3D(0.96200037, 0, -0.2730481, 0, 1, 0, 0.2730481, 0, 0.96200037, -7.7670646, 14.673196, 238.0221)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca11" unique_id=718855855]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca11" unique_id=1043290458]
 mesh = SubResource("ArrayMesh_jmhk2")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca11" unique_id=1349490642]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca11" unique_id=1766031237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3148824, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca11/StaticBody3D" unique_id=120191396]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca11/StaticBody3D" unique_id=904857335]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3148824, 0)
 shape = SubResource("BoxShape3D_jq8yd")
 
-[node name="Roca12" type="Node3D" parent="Derrumbe" unique_id=566364334]
-transform = Transform3D(-0.40097773, 0, 0.9160878, 0, 1, 0, -0.9160878, 0, -0.40097773, -8.060033, 14.577145, 238.10306)
+[node name="Roca12" type="Node3D" parent="Derrumbe" unique_id=121122322]
+transform = Transform3D(-0.40097773, 0, 0.9160878, 0, 1, 0, -0.9160878, 0, -0.40097773, -4.960033, 14.300678, 238.10306)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca12" unique_id=489069309]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca12" unique_id=964100777]
 mesh = SubResource("ArrayMesh_q4840")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca12" unique_id=1884499127]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca12" unique_id=1006353449]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.72289, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca12/StaticBody3D" unique_id=81635689]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca12/StaticBody3D" unique_id=548560668]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72289, 0)
 shape = SubResource("BoxShape3D_4h8lc")
 
-[node name="Roca13" type="Node3D" parent="Derrumbe" unique_id=189639911]
-transform = Transform3D(0.99985635, 0, 0.016948873, 0, 1, 0, -0.016948873, 0, 0.99985635, -4.9038343, 14.221436, 238.44635)
+[node name="Roca13" type="Node3D" parent="Derrumbe" unique_id=842938881]
+transform = Transform3D(0.99985635, 0, 0.016948873, 0, 1, 0, -0.016948873, 0, 0.99985635, -3.2538342, 14.344414, 238.44635)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca13" unique_id=564674632]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca13" unique_id=595127071]
 mesh = SubResource("ArrayMesh_as0qt")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca13" unique_id=1089138566]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca13" unique_id=849336277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7365319, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca13/StaticBody3D" unique_id=1397298233]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca13/StaticBody3D" unique_id=485354942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7365319, 0)
 shape = SubResource("BoxShape3D_3miu5")
 
-[node name="Roca14" type="Node3D" parent="Derrumbe" unique_id=1547817883]
-transform = Transform3D(0.91335815, 0, 0.40715715, 0, 1, 0, -0.40715715, 0, 0.91335815, -0.7603801, 15.630231, 239.37979)
+[node name="Roca14" type="Node3D" parent="Derrumbe" unique_id=449876919]
+transform = Transform3D(0.91335815, 0, 0.40715715, 0, 1, 0, -0.40715715, 0, 0.91335815, -0.5603801, 14.880585, 239.37979)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca14" unique_id=1020886088]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca14" unique_id=794394475]
 mesh = SubResource("ArrayMesh_e6cir")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca14" unique_id=1412387459]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca14" unique_id=801379002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4899756, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca14/StaticBody3D" unique_id=1822794140]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca14/StaticBody3D" unique_id=1076498442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4899756, 0)
 shape = SubResource("BoxShape3D_0xod2")
 
-[node name="Roca15" type="Node3D" parent="Derrumbe" unique_id=1386534543]
-transform = Transform3D(0.7550635, 0, 0.6556517, 0, 1, 0, -0.6556517, 0, 0.7550635, 3.9394994, 14.761339, 238.60469)
+[node name="Roca15" type="Node3D" parent="Derrumbe" unique_id=633213105]
+transform = Transform3D(0.7550635, 0, 0.6556517, 0, 1, 0, -0.6556517, 0, 0.7550635, 2.6894994, 14.319205, 238.60469)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca15" unique_id=1693276674]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca15" unique_id=857481193]
 mesh = SubResource("ArrayMesh_g1y0m")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca15" unique_id=1687556604]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca15" unique_id=1474185247]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7102773, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca15/StaticBody3D" unique_id=851534651]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca15/StaticBody3D" unique_id=481717211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7102773, 0)
 shape = SubResource("BoxShape3D_oalbv")
 
-[node name="Roca16" type="Node3D" parent="Derrumbe" unique_id=1830593221]
-transform = Transform3D(-0.9999956, 0, -0.0029762622, 0, 1, 0, 0.0029762622, 0, -0.9999956, 7.097187, 15.825701, 238.53618)
+[node name="Roca16" type="Node3D" parent="Derrumbe" unique_id=1576255294]
+transform = Transform3D(-0.9999956, 0, -0.0029762622, 0, 1, 0, 0.0029762622, 0, -0.9999956, 4.3971868, 14.656243, 238.53618)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca16" unique_id=1293234693]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca16" unique_id=178754902]
 mesh = SubResource("ArrayMesh_ud7rl")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca16" unique_id=520899178]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca16" unique_id=1593333015]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2902689, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca16/StaticBody3D" unique_id=31838771]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca16/StaticBody3D" unique_id=935062994]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2902689, 0)
 shape = SubResource("BoxShape3D_gvaj6")
 
-[node name="Roca17" type="Node3D" parent="Derrumbe" unique_id=47930721]
-transform = Transform3D(0.27769414, 0, 0.9606695, 0, 1, 0, -0.9606695, 0, 0.27769414, 11.888723, 18.614536, 239.59158)
+[node name="Roca17" type="Node3D" parent="Derrumbe" unique_id=1326576569]
+transform = Transform3D(0.27769414, 0, 0.9606695, 0, 1, 0, -0.9606695, 0, 0.27769414, 7.7387238, 15.012766, 239.59158)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca17" unique_id=1578765388]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca17" unique_id=1160421470]
 mesh = SubResource("ArrayMesh_5imhk")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca17" unique_id=1185560071]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca17" unique_id=2112002687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4058558, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca17/StaticBody3D" unique_id=1903697806]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca17/StaticBody3D" unique_id=1625223846]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4058558, 0)
 shape = SubResource("BoxShape3D_35q10")
 
-[node name="Roca18" type="Node3D" parent="Derrumbe" unique_id=110253321]
-transform = Transform3D(-0.05317377, 0, 0.9985853, 0, 1, 0, -0.9985853, 0, -0.05317377, 15.066245, 18.51166, 238.09464)
+[node name="Roca18" type="Node3D" parent="Derrumbe" unique_id=197015004]
+transform = Transform3D(-0.05317377, 0, 0.9985853, 0, 1, 0, -0.9985853, 0, -0.05317377, 9.466246, 15.259124, 238.09464)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca18" unique_id=1681091901]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca18" unique_id=1889746362]
 mesh = SubResource("ArrayMesh_fnrxx")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca18" unique_id=872367577]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca18" unique_id=1070581436]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9730133, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca18/StaticBody3D" unique_id=732376333]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca18/StaticBody3D" unique_id=1037910928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97301334, 0)
 shape = SubResource("BoxShape3D_m5e7d")
 
-[node name="Roca19" type="Node3D" parent="Derrumbe" unique_id=980869406]
-transform = Transform3D(0.95686066, 0, 0.29054728, 0, 1, 0, -0.29054728, 0, 0.95686066, -15.232382, 24.488003, 241.9623)
+[node name="Roca19" type="Node3D" parent="Derrumbe" unique_id=77685135]
+transform = Transform3D(0.95686066, 0, 0.29054728, 0, 1, 0, -0.29054728, 0, 0.95686066, -9.232382, 19.220734, 241.9623)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca19" unique_id=1543850481]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca19" unique_id=1499470209]
 mesh = SubResource("ArrayMesh_q7qmm")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca19" unique_id=14413542]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca19" unique_id=1534839056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.93570125, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca19/StaticBody3D" unique_id=2075474293]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca19/StaticBody3D" unique_id=2032782543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9357013, 0)
 shape = SubResource("BoxShape3D_owct3")
 
-[node name="Roca20" type="Node3D" parent="Derrumbe" unique_id=1448653012]
-transform = Transform3D(-0.15233766, 0, -0.9883285, 0, 1, 0, 0.9883285, 0, -0.15233766, -10.56862, 22.262226, 241.6754)
+[node name="Roca20" type="Node3D" parent="Derrumbe" unique_id=552383348]
+transform = Transform3D(-0.15233766, 0, -0.9883285, 0, 1, 0, 0.9883285, 0, -0.15233766, -6.0186195, 16.19731, 241.6754)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca20" unique_id=323713733]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca20" unique_id=1388860364]
 mesh = SubResource("ArrayMesh_llgkw")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca20" unique_id=1655084396]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca20" unique_id=1609618590]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.851936, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca20/StaticBody3D" unique_id=1256724419]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca20/StaticBody3D" unique_id=996144263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.851936, 0)
 shape = SubResource("BoxShape3D_q82nc")
 
-[node name="Roca21" type="Node3D" parent="Derrumbe" unique_id=1428398089]
-transform = Transform3D(0.6081782, 0, 0.79380053, 0, 1, 0, -0.79380053, 0, 0.6081782, -6.8849974, 18.36843, 240.94191)
+[node name="Roca21" type="Node3D" parent="Derrumbe" unique_id=212558845]
+transform = Transform3D(0.6081782, 0, 0.79380053, 0, 1, 0, -0.79380053, 0, 0.6081782, -3.7849975, 16.468758, 240.94191)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca21" unique_id=1989363199]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca21" unique_id=1720527627]
 mesh = SubResource("ArrayMesh_k4soy")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca21" unique_id=1543665454]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca21" unique_id=325849138]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3410429, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca21/StaticBody3D" unique_id=430507508]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca21/StaticBody3D" unique_id=498830006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3410429, 0)
 shape = SubResource("BoxShape3D_a02kx")
 
-[node name="Roca22" type="Node3D" parent="Derrumbe" unique_id=1256661042]
-transform = Transform3D(-0.56113625, 0, 0.82772344, 0, 1, 0, -0.82772344, 0, -0.56113625, -4.206909, 17.798018, 240.64046)
+[node name="Roca22" type="Node3D" parent="Derrumbe" unique_id=1170548243]
+transform = Transform3D(-0.56113625, 0, 0.82772344, 0, 1, 0, -0.82772344, 0, -0.56113625, -2.556909, 16.432714, 240.64046)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca22" unique_id=1429617721]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca22" unique_id=121682818]
 mesh = SubResource("ArrayMesh_k2bch")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca22" unique_id=87628411]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca22" unique_id=829136828]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3016396, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca22/StaticBody3D" unique_id=485559509]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca22/StaticBody3D" unique_id=1875654373]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3016396, 0)
 shape = SubResource("BoxShape3D_c15ki")
 
-[node name="Roca23" type="Node3D" parent="Derrumbe" unique_id=882543486]
-transform = Transform3D(0.99936867, 0, -0.035528634, 0, 1, 0, 0.035528634, 0, 0.99936867, 0.09781389, 18.24303, 240.46822)
+[node name="Roca23" type="Node3D" parent="Derrumbe" unique_id=692030766]
+transform = Transform3D(0.99936867, 0, -0.035528634, 0, 1, 0, 0.035528634, 0, 0.99936867, 0.2978139, 16.461843, 240.46822)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca23" unique_id=677949949]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca23" unique_id=2061404292]
 mesh = SubResource("ArrayMesh_tyhbf")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca23" unique_id=631852169]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca23" unique_id=337965735]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3626969, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca23/StaticBody3D" unique_id=1905541107]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca23/StaticBody3D" unique_id=169768149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3626969, 0)
 shape = SubResource("BoxShape3D_jyu5t")
 
-[node name="Roca24" type="Node3D" parent="Derrumbe" unique_id=325731219]
-transform = Transform3D(-0.91749436, 0, 0.39774874, 0, 1, 0, -0.39774874, 0, -0.91749436, 3.9829946, 21.687998, 241.64838)
+[node name="Roca24" type="Node3D" parent="Derrumbe" unique_id=494185324]
+transform = Transform3D(-0.91749436, 0, 0.39774874, 0, 1, 0, -0.39774874, 0, -0.91749436, 2.7329946, 16.597897, 241.64838)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca24" unique_id=1909381623]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca24" unique_id=612070038]
 mesh = SubResource("ArrayMesh_qusok")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca24" unique_id=658243865]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca24" unique_id=1614491022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5001935, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca24/StaticBody3D" unique_id=146461584]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca24/StaticBody3D" unique_id=15058158]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5001935, 0)
 shape = SubResource("BoxShape3D_stoge")
 
-[node name="Roca25" type="Node3D" parent="Derrumbe" unique_id=2067955616]
-transform = Transform3D(0.94429964, 0, 0.32908696, 0, 1, 0, -0.32908696, 0, 0.94429964, 6.846441, 22.189253, 241.55025)
+[node name="Roca25" type="Node3D" parent="Derrumbe" unique_id=1971813636]
+transform = Transform3D(0.94429964, 0, 0.32908696, 0, 1, 0, -0.32908696, 0, 0.94429964, 4.146441, 16.316296, 241.55025)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca25" unique_id=990525040]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca25" unique_id=558508894]
 mesh = SubResource("ArrayMesh_k153t")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca25" unique_id=972317522]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca25" unique_id=207684982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0765741, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca25/StaticBody3D" unique_id=410039467]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca25/StaticBody3D" unique_id=1935917603]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0765741, 0)
 shape = SubResource("BoxShape3D_silgf")
 
-[node name="Roca26" type="Node3D" parent="Derrumbe" unique_id=1701021665]
-transform = Transform3D(-0.49919602, 0, 0.8664891, 0, 1, 0, -0.8664891, 0, -0.49919602, 10.175869, 19.967962, 240.0048)
+[node name="Roca26" type="Node3D" parent="Derrumbe" unique_id=1964500794]
+transform = Transform3D(-0.49919602, 0, 0.8664891, 0, 1, 0, -0.8664891, 0, -0.49919602, 6.0258694, 16.295164, 240.0048)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca26" unique_id=1428398971]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca26" unique_id=999680077]
 mesh = SubResource("ArrayMesh_2cdj3")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca26" unique_id=990348854]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca26" unique_id=1036352662]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.229096, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca26/StaticBody3D" unique_id=2015093215]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca26/StaticBody3D" unique_id=2015669863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.229096, 0)
 shape = SubResource("BoxShape3D_4ouhh")
 
-[node name="Roca27" type="Node3D" parent="Derrumbe" unique_id=261808822]
-transform = Transform3D(-0.5281843, 0, -0.84912974, 0, 1, 0, 0.84912974, 0, -0.5281843, 14.017124, 22.837236, 240.58748)
+[node name="Roca27" type="Node3D" parent="Derrumbe" unique_id=232394893]
+transform = Transform3D(-0.5281843, 0, -0.84912974, 0, 1, 0, 0.84912974, 0, -0.5281843, 8.417124, 17.336983, 240.58748)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca27" unique_id=1648887593]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca27" unique_id=1072702713]
 mesh = SubResource("ArrayMesh_mht28")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca27" unique_id=1667660546]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca27" unique_id=1832253949]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2956384, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca27/StaticBody3D" unique_id=1615988667]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca27/StaticBody3D" unique_id=1482635970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2956384, 0)
 shape = SubResource("BoxShape3D_bnclo")
 
-[node name="Roca28" type="Node3D" parent="Derrumbe" unique_id=500274923]
-transform = Transform3D(0.9918865, 0, 0.12712686, 0, 1, 0, -0.12712686, 0, 0.9918865, -14.785168, 27.077503, 242.67082)
+[node name="Roca28" type="Node3D" parent="Derrumbe" unique_id=680974638]
+transform = Transform3D(0.9918865, 0, 0.12712686, 0, 1, 0, -0.12712686, 0, 0.9918865, -8.785168, 19.829615, 242.67082)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca28" unique_id=2057159652]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca28" unique_id=1515919807]
 mesh = SubResource("ArrayMesh_5l4g1")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca28" unique_id=1915971027]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca28" unique_id=11052842]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2569897, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca28/StaticBody3D" unique_id=885279735]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca28/StaticBody3D" unique_id=286644692]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2569897, 0)
 shape = SubResource("BoxShape3D_4i60t")
 
-[node name="Roca29" type="Node3D" parent="Derrumbe" unique_id=1700693561]
-transform = Transform3D(0.26979956, 0, 0.9629165, 0, 1, 0, -0.9629165, 0, 0.26979956, -10.777294, 25.90791, 242.6496)
+[node name="Roca29" type="Node3D" parent="Derrumbe" unique_id=1918769260]
+transform = Transform3D(0.26979956, 0, 0.9629165, 0, 1, 0, -0.9629165, 0, 0.26979956, -6.2272944, 16.230965, 242.6496)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca29" unique_id=8177477]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca29" unique_id=1405165581]
 mesh = SubResource("ArrayMesh_n7lar")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca29" unique_id=1708473284]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca29" unique_id=1748318198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7684051, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca29/StaticBody3D" unique_id=1623499451]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca29/StaticBody3D" unique_id=1154908326]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7684051, 0)
 shape = SubResource("BoxShape3D_5lu4x")
 
-[node name="Roca30" type="Node3D" parent="Derrumbe" unique_id=1684140187]
-transform = Transform3D(-0.87029606, 0, -0.492529, 0, 1, 0, 0.492529, 0, -0.87029606, -7.4974704, 22.214365, 242.11482)
+[node name="Roca30" type="Node3D" parent="Derrumbe" unique_id=1142271738]
+transform = Transform3D(-0.87029606, 0, -0.492529, 0, 1, 0, 0.492529, 0, -0.87029606, -4.3974705, 16.449127, 242.11482)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca30" unique_id=1022598171]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca30" unique_id=1087829278]
 mesh = SubResource("ArrayMesh_oxln7")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca30" unique_id=2077822319]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca30" unique_id=1671621013]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2147279, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca30/StaticBody3D" unique_id=1034795891]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca30/StaticBody3D" unique_id=1182272708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2147279, 0)
 shape = SubResource("BoxShape3D_0u561")
 
-[node name="Roca31" type="Node3D" parent="Derrumbe" unique_id=1663241755]
-transform = Transform3D(0.75546193, 0, 0.6551925, 0, 1, 0, -0.6551925, 0, 0.75546193, -4.0700502, 26.354046, 243.46425)
+[node name="Roca31" type="Node3D" parent="Derrumbe" unique_id=95530084]
+transform = Transform3D(0.75546193, 0, 0.6551925, 0, 1, 0, -0.6551925, 0, 0.75546193, -2.4200501, 16.686918, 243.46425)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca31" unique_id=205761996]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca31" unique_id=301709011]
 mesh = SubResource("ArrayMesh_rd285")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca31" unique_id=1845852375]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca31" unique_id=1729922536]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4869624, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca31/StaticBody3D" unique_id=1188623182]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca31/StaticBody3D" unique_id=1408238923]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4869624, 0)
 shape = SubResource("BoxShape3D_hbppy")
 
-[node name="Roca32" type="Node3D" parent="Derrumbe" unique_id=1766066298]
-transform = Transform3D(-0.04993744, 0, -0.99875236, 0, 1, 0, 0.99875236, 0, -0.04993744, 0.85865456, 24.48382, 242.78688)
+[node name="Roca32" type="Node3D" parent="Derrumbe" unique_id=1263244634]
+transform = Transform3D(-0.04993744, 0, -0.99875236, 0, 1, 0, 0.99875236, 0, -0.04993744, 1.0586545, 16.187853, 242.78688)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca32" unique_id=271839366]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca32" unique_id=2082854534]
 mesh = SubResource("ArrayMesh_rnnbf")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca32" unique_id=1453492593]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca32" unique_id=456921168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.73680437, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca32/StaticBody3D" unique_id=689692388]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca32/StaticBody3D" unique_id=1016248656]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.73680437, 0)
 shape = SubResource("BoxShape3D_sbqlr")
 
-[node name="Roca33" type="Node3D" parent="Derrumbe" unique_id=2072678589]
-transform = Transform3D(0.9811719, 0, 0.19313657, 0, 1, 0, -0.19313657, 0, 0.9811719, 4.3101006, 28.972775, 243.9719)
+[node name="Roca33" type="Node3D" parent="Derrumbe" unique_id=1657584716]
+transform = Transform3D(0.9811719, 0, 0.19313657, 0, 1, 0, -0.19313657, 0, 0.9811719, 3.0601003, 16.208914, 243.9719)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca33" unique_id=119865725]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca33" unique_id=968602371]
 mesh = SubResource("ArrayMesh_ukl7p")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca33" unique_id=1921786184]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca33" unique_id=938060132]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6774045, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca33/StaticBody3D" unique_id=964016019]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca33/StaticBody3D" unique_id=2102539053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6774046, 0)
 shape = SubResource("BoxShape3D_n5htj")
 
-[node name="Roca34" type="Node3D" parent="Derrumbe" unique_id=1893757452]
-transform = Transform3D(0.12899879, 0, -0.99164474, 0, 1, 0, 0.99164474, 0, 0.12899879, 6.925189, 26.882957, 242.9696)
+[node name="Roca34" type="Node3D" parent="Derrumbe" unique_id=30070647]
+transform = Transform3D(0.12899879, 0, -0.99164474, 0, 1, 0, 0.99164474, 0, 0.12899879, 4.2251887, 16.577524, 242.9696)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca34" unique_id=884257360]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Derrumbe/Roca34" unique_id=471413826]
 mesh = SubResource("ArrayMesh_7okcs")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca34" unique_id=1300090718]
+[node name="StaticBody3D" type="StaticBody3D" parent="Derrumbe/Roca34" unique_id=215728790]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3602628, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca34/StaticBody3D" unique_id=411789068]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Roca34/StaticBody3D" unique_id=1823356441]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3602628, 0)
 shape = SubResource("BoxShape3D_auy1c")
 
-[node name="Puntal" type="MeshInstance3D" parent="Derrumbe" unique_id=1789539856]
-transform = Transform3D(0.87758255, -0.47942555, 0, 0.47942555, 0.87758255, 0, 0, 0, 1, -6, 13.1073475, 234.5)
-mesh = SubResource("ArrayMesh_31bnj")
+[node name="Tapon" type="StaticBody3D" parent="Derrumbe" unique_id=1251040615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.98593, 240)
+collision_mask = 0
 
-[node name="Puntal2" type="MeshInstance3D" parent="Derrumbe" unique_id=1701256553]
-transform = Transform3D(0.99875027, -0.04997917, 0, 0.04997917, 0.99875027, 0, 0, 0, 1, 0, 13.363781, 234.5)
-mesh = SubResource("ArrayMesh_31bnj")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Derrumbe/Tapon" unique_id=591316837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+shape = SubResource("BoxShape3D_31bnj")
 
-[node name="Puntal3" type="MeshInstance3D" parent="Derrumbe" unique_id=1621826069]
-transform = Transform3D(0.921061, 0.38941833, 0, -0.38941833, 0.921061, 0, 0, 0, 1, 6, 13.022266, 234.5)
-mesh = SubResource("ArrayMesh_31bnj")
+[node name="Puntal" type="MeshInstance3D" parent="Derrumbe" unique_id=1916693572]
+transform = Transform3D(0.87758255, -0.47942555, 0, 0.47942555, 0.87758255, 0, 0, 0, 1, -6, 13.574915, 234.5)
+mesh = SubResource("ArrayMesh_q4sar")
 
-[node name="salida_sur" type="Area3D" parent="." unique_id=2109167725]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.06447315, 1)
+[node name="Puntal2" type="MeshInstance3D" parent="Derrumbe" unique_id=1431160220]
+transform = Transform3D(0.99875027, -0.04997917, 0, 0.04997917, 0.99875027, 0, 0, 0, 1, 0, 13.603679, 234.5)
+mesh = SubResource("ArrayMesh_q4sar")
+
+[node name="Puntal3" type="MeshInstance3D" parent="Derrumbe" unique_id=1243249037]
+transform = Transform3D(0.921061, 0.38941833, 0, -0.38941833, 0.921061, 0, 0, 0, 1, 6, 13.554907, 234.5)
+mesh = SubResource("ArrayMesh_q4sar")
+
+[node name="Switch_paso_agujas" type="Node" parent="." unique_id=943454016]
 script = ExtResource("1_ine8y")
-target = &"ciudad"
-target_entry = &"puerta_norte"
-unlock_flag = &"paso_agujas"
-locked_text = "El derrumbe tapa el paso. Los ingenieros siguen trabajando."
-uid = &"valle/salida_sur"
+flag = &"paso_agujas"
+hidden_when_true = Array[NodePath]([NodePath("../Derrumbe")])
 
-[node name="Andamio" type="MeshInstance3D" parent="." unique_id=1006595721]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2.0434504, -1)
-mesh = SubResource("ArrayMesh_q4sar")
-
-[node name="Andamio2" type="MeshInstance3D" parent="." unique_id=782335444]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 4.243451, -1)
-mesh = SubResource("ArrayMesh_q4sar")
-
-[node name="Pata" type="Node3D" parent="." unique_id=771663546]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.9, 0.46566772, -1)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pata" unique_id=26891818]
+[node name="Andamio" type="MeshInstance3D" parent="." unique_id=1595196705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.7483568, -1)
 mesh = SubResource("ArrayMesh_vr64t")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pata" unique_id=581842598]
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pata/StaticBody3D" unique_id=836727604]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
-shape = SubResource("BoxShape3D_mw8e6")
-
-[node name="Pata2" type="Node3D" parent="." unique_id=1858754001]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, -0.15848827, -1)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pata2" unique_id=1756110265]
+[node name="Andamio2" type="MeshInstance3D" parent="." unique_id=911762227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3.9483566, -1)
 mesh = SubResource("ArrayMesh_vr64t")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pata2" unique_id=188213372]
+[node name="Pata" type="Node3D" parent="." unique_id=943793022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.9, -0.050299644, -1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pata" unique_id=1617396455]
+mesh = SubResource("ArrayMesh_mw8e6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Pata" unique_id=641653070]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pata2/StaticBody3D" unique_id=1943426400]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pata/StaticBody3D" unique_id=1710635503]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 shape = SubResource("BoxShape3D_3l6md")
 
-[node name="Andamio3" type="MeshInstance3D" parent="." unique_id=1805865219]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.8315802, -1)
-mesh = SubResource("ArrayMesh_q4sar")
+[node name="Pata2" type="Node3D" parent="." unique_id=744099280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, -0.23547459, -1)
 
-[node name="Andamio4" type="MeshInstance3D" parent="." unique_id=1667791580]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4.031581, -1)
-mesh = SubResource("ArrayMesh_q4sar")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pata2" unique_id=1951980716]
+mesh = SubResource("ArrayMesh_mw8e6")
 
-[node name="Pata3" type="Node3D" parent="." unique_id=326246804]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, -0.19360924, -1)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pata3" unique_id=774230998]
-mesh = SubResource("ArrayMesh_vr64t")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Pata3" unique_id=1516199438]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pata2" unique_id=416140059]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pata3/StaticBody3D" unique_id=772075115]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pata2/StaticBody3D" unique_id=1452371306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 shape = SubResource("BoxShape3D_hmw3g")
 
-[node name="Pata4" type="Node3D" parent="." unique_id=779402177]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, 0.2440052, -1)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pata4" unique_id=1425001299]
+[node name="Andamio3" type="MeshInstance3D" parent="." unique_id=1173916451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.6755219, -1)
 mesh = SubResource("ArrayMesh_vr64t")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pata4" unique_id=735202268]
+[node name="Andamio4" type="MeshInstance3D" parent="." unique_id=1397594307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.8755226, -1)
+mesh = SubResource("ArrayMesh_vr64t")
+
+[node name="Pata3" type="Node3D" parent="." unique_id=126474572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, -0.2510996, -1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pata3" unique_id=1641790204]
+mesh = SubResource("ArrayMesh_mw8e6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Pata3" unique_id=1451482553]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pata4/StaticBody3D" unique_id=987074338]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pata3/StaticBody3D" unique_id=508924765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 shape = SubResource("BoxShape3D_y4wrt")
 
-[node name="caja" parent="." unique_id=1810059075 instance=ExtResource("2_8vu3e")]
-transform = Transform3D(-0.52975965, 0, -0.8481478, 0, 1, 0, 0.8481478, 0, -0.52975965, -6, -0.09831715, -5)
+[node name="Pata4" type="Node3D" parent="." unique_id=379465673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, -0.12648392, -1)
 
-[node name="caja2" parent="." unique_id=1831441186 instance=ExtResource("2_8vu3e")]
-transform = Transform3D(-0.31965905, 0, 0.94753265, 0, 1, 0, -0.94753265, 0, -0.31965905, -5, -0.081074715, -4.399994)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pata4" unique_id=1327372995]
+mesh = SubResource("ArrayMesh_mw8e6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Pata4" unique_id=493289341]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pata4/StaticBody3D" unique_id=2134089242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+shape = SubResource("BoxShape3D_frap2")
+
+[node name="caja" parent="." unique_id=1810059075 instance=ExtResource("2_8vu3e")]
+transform = Transform3D(-0.52975965, 0, -0.8481478, 0, 1, 0, 0.8481478, 0, -0.52975965, -6, -0.4330063, -5)
+
+[node name="caja2" parent="." unique_id=1694063512 instance=ExtResource("2_8vu3e")]
+transform = Transform3D(-0.31965905, 0, 0.94753265, 0, 1, 0, -0.94753265, 0, -0.31965905, -5, -0.37911415, -4.399994)
 
 [node name="barril" parent="." unique_id=330768781 instance=ExtResource("3_7n0k4")]
-transform = Transform3D(-0.973517, 0, -0.22861457, 0, 1, 0, 0.22861457, 0, -0.973517, 7, -0.09453106, -4)
+transform = Transform3D(-0.973517, 0, -0.22861457, 0, 1, 0, 0.22861457, 0, -0.973517, 7, -0.3604145, -4)
 
 [node name="costal" parent="." unique_id=1766109991 instance=ExtResource("4_rlwnl")]
-transform = Transform3D(-0.72353345, 0, -0.6902893, 0, 1, 0, 0.6902893, 0, -0.72353345, -10, -0.07462597, -7)
+transform = Transform3D(-0.72353345, 0, -0.6902893, 0, 1, 0, 0.6902893, 0, -0.72353345, -10, -0.4712782, -7)
 
 [node name="carro" parent="." unique_id=348949939 instance=ExtResource("5_cqr2e")]
-transform = Transform3D(-0.384465, 0, 0.9231396, 0, 1, 0, -0.9231396, 0, -0.384465, 10, 0.04277897, -10)
+transform = Transform3D(-0.384465, 0, 0.9231396, 0, 1, 0, -0.9231396, 0, -0.384465, 10, -0.32265377, -10)
 
 [node name="lena" parent="." unique_id=1613594059 instance=ExtResource("6_pcnlr")]
-transform = Transform3D(-0.24206056, 0, 0.97026116, 0, 1, 0, -0.97026116, 0, -0.24206056, -8, -0.07579517, -12)
+transform = Transform3D(-0.24206056, 0, 0.97026116, 0, 1, 0, -0.97026116, 0, -0.24206056, -8, -0.45648766, -12)
 
 [node name="fogata" parent="." unique_id=2061547776 instance=ExtResource("7_wdlne")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.019782066, -14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.34207726, -14)
 
-[node name="Llama" type="Node3D" parent="." unique_id=1014444021]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.11978245, -14)
+[node name="Llama" type="Node3D" parent="." unique_id=1179758614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.24207687, -14)
 script = ExtResource("8_drxuh")
 size = 1.2
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1673435558]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.2197819, -14)
+[node name="Luz" type="OmniLight3D" parent="." unique_id=9231057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.85792255, -14)
 light_color = Color(1, 0.55, 0.22, 1)
 light_energy = 3.0
 omni_range = 14.0
 script = ExtResource("9_ujmds")
 parpadeo = 0.14
 
-[node name="Humo" type="GPUParticles3D" parent="." unique_id=306635963]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.2197819, -14)
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=1942912199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.85792255, -14)
 cast_shadow = 0
 visibility_range_end = 320.0
 amount = 16
 lifetime = 11.0
 preprocess = 11.0
 visibility_aabb = AABB(-12, -2, -12, 24, 34, 24)
-process_material = SubResource("ParticleProcessMaterial_jaomn")
-draw_pass_1 = SubResource("QuadMesh_3tdn6")
+process_material = SubResource("ParticleProcessMaterial_dw1r2")
+draw_pass_1 = SubResource("QuadMesh_3nmbp")
 
-[node name="Farol" type="Node3D" parent="." unique_id=984698429]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.062768936, -4)
+[node name="Farol" type="Node3D" parent="." unique_id=1397080701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.3352251, -4)
 script = ExtResource("10_6uijr")
 
-[node name="Farol2" type="Node3D" parent="." unique_id=218687162]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.06266308, -4)
+[node name="Farol2" type="Node3D" parent="." unique_id=988993752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.33250713, -4)
 script = ExtResource("10_6uijr")
 
-[node name="Zona_salida_sur" type="Area3D" parent="." unique_id=785147397]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1872149, -4)
+[node name="Zona_salida_sur" type="Area3D" parent="." unique_id=1957936127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.2899218, -4)
 script = ExtResource("11_bhfg1")
 reach_id = &"salida_sur"
 size = Vector3(24, 8, 14)

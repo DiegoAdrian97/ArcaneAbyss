@@ -6,6 +6,7 @@ func _ready() -> void:
 	var a := OS.get_cmdline_user_args()
 	dir = a[0]
 	World.warm = false
+	World.stream = false # dos regiones y el dibujo por software no entran en la memoria: se pide con "vecina"
 	DirAccess.make_dir_recursive_absolute(dir)
 	await get_tree().process_frame
 	for s: String in a.slice(1):
@@ -31,6 +32,9 @@ func _ready() -> void:
 			"ir":
 				var p := v.split_floats(",")
 				var pl: Player = World.current.player
+				var home := (World.current.level_root as Region).position if World.current.level_root is Region else Vector3.ZERO
+				p[0] += home.x # se piden en metros de la región
+				p[1] += home.z
 				var y: float = World.current.level_root.call(&"height_at", p[0], p[1]) if World.current.level_root.has_method(&"height_at") else p[4]
 				pl.global_position = Vector3(p[0], y + 0.05, p[1])
 				pl.velocity = Vector3.ZERO
@@ -40,6 +44,21 @@ func _ready() -> void:
 					pl.look_pitch = deg_to_rad(p[3])
 				pl.reset_physics_interpolation()
 				await _frames(6)
+			"vecina":
+				await World.current.continent.bring_neighbours()
+				await _frames(4)
+			"volar": # x,z,altura,yaw,pitch en metros del mundo: cámara suelta
+				var q := v.split_floats(",")
+				var fly: Player = World.current.player
+				fly.modo_vuelo = true
+				fly.global_position = Vector3(q[0], q[2], q[1])
+				fly.look_yaw = deg_to_rad(q[3])
+				fly.rotation.y = deg_to_rad(q[3])
+				fly.look_pitch = deg_to_rad(q[4])
+				fly.reset_physics_interpolation()
+				for a_: Node in get_tree().get_nodes_in_group(&"atmosfera"):
+					(a_ as Atmosphere).altitude = 100.0
+				await _frames(8)
 			"cripta":
 				await SceneRouter.goto_dungeon({&"id": &"cripta_fractura", &"active": true, &"seed": 7, &"stratum": 0, &"depth": 1, &"modifiers": []})
 				await _frames(4)

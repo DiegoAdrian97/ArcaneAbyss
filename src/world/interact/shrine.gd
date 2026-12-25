@@ -29,7 +29,7 @@ func _use(player: Node) -> bool:
 		return false
 	var first := not is_active()
 	var pos := global_position if is_inside_tree() else position
-	GameSession.set_flag(StringName(KEY + uid), {"nombre": shrine_name, "region": String(GameSession.world.region),
+	GameSession.set_flag(StringName(KEY + uid), {"nombre": shrine_name, "region": String(Region.id_of(self)),
 		"pos": [pos.x, pos.y, pos.z]})
 	var c := GameSession.player_combatant()
 	if c:

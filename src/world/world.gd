@@ -11,12 +11,14 @@ const CLOSE_RANGE := 6.0
 static var current: World
 ## Las capturas lo apagan: precalentar todos los efectos no entra en la memoria de una máquina sin placa.
 static var warm := true
+static var stream := true ## igual con traer la región vecina
 
 @onready var actors: Node3D = $actors
 @onready var effects: Node3D = $effects
 @onready var drops: Node3D = $drops
-## Región o mazmorra cargada.
+## Región que pisa el jugador, o mazmorra.
 var level_root: Node3D
+var continent: Continent ## null en una mazmorra
 var player: Player
 var build_mode: BuildMode
 var _aggro_timer := 0.0
@@ -61,10 +63,12 @@ func clear() -> void:
 		for c in container.get_children():
 			container.remove_child(c)
 			c.queue_free()
-	if level_root:
-		remove_child(level_root)
-		level_root.queue_free()
-		level_root = null
+	for root: Node in [continent, level_root]:
+		if root and root.get_parent() == self:
+			remove_child(root)
+			root.queue_free()
+	continent = null
+	level_root = null
 	player = null
 
 ## Lo anterior se libera al final del cuadro: cargar encima tendría dos regiones enteras en la memoria de la placa.
@@ -86,7 +90,14 @@ func load_region(id: StringName, entry: StringName = &"inicio") -> void:
 		var stub := StubRegion.new()
 		stub.region_id = id
 		level_root = stub
-	add_child(level_root)
+	if level_root is Region:
+		continent = Continent.new()
+		continent.name = "Continente"
+		add_child(continent)
+		level_root.position = Continent.origin_of(id)
+		continent.add_child(level_root)
+	else:
+		add_child(level_root)
 	_ensure_atmosphere()
 	# Recién cargado, el suelo existe para la física desde el paso siguiente: antes, todo se ubica a ciegas.
 	for i in 2:
@@ -99,10 +110,23 @@ func load_region(id: StringName, entry: StringName = &"inicio") -> void:
 		at = Transform3D(Basis.IDENTITY, beside(shrine_pos(StringName(String(entry).trim_prefix(Shrine.KEY)), JsonUtil.vec3(d.get("pos")))))
 	else:
 		at = level_root.call(&"entry", entry)
+	if continent:
+		continent.region_ready.connect(func(other: StringName) -> void: LootDrop.restore(drops, String(other)))
+		continent.add(level_root as Region)
+	else:
+		LootDrop.restore(drops, String(id))
 	spawn_player(at)
-	LootDrop.restore(drops)
 	_update_ambience()
 	await _warm_up()
+	if continent and stream:
+		continent.bring_neighbours()
+
+## Cruzar a otra región caminando o volando: sin pantalla de carga.
+func enter_region(id: StringName) -> void:
+	level_root = continent.regions[id]
+	GameSession.world.region = id
+	_update_ambience()
+	EventBus.region_entered.emit(id)
 
 func load_dungeon(params: Dictionary) -> void:
 	clear()
@@ -116,22 +140,26 @@ func load_dungeon(params: Dictionary) -> void:
 		add_child(level_root)
 	_ensure_atmosphere()
 	spawn_player(level_root.call(&"entry", &"inicio"))
+	LootDrop.restore(drops, LootDrop.place_of(Vector3.ZERO))
 	var stratum := Database.get_def(&"stratum", StringName(params.get(&"stratum_id", &""))) as StratumDefinition
 	AudioService.music(stratum.music if stratum else &"cripta")
 	AudioService.ambience(stratum.ambience if stratum else [&"cripta"])
 	AudioService.set_reverb(&"cripta")
-	LootDrop.restore(drops)
 	await _warm_up(stratum.boss if stratum else &"custodio")
 
 ## Altura del terreno en ese punto; -INF en una mazmorra o fuera del mapa.
 static func ground_y(at: Vector3) -> float:
-	var root := current.level_root if is_instance_valid(current) else null
+	if not is_instance_valid(current):
+		return -INF
+	if is_instance_valid(current.continent):
+		return current.continent.height_at(at.x, at.z)
+	var root := current.level_root
 	return float(root.call(&"height_at", at.x, at.z)) if is_instance_valid(root) and root.has_method(&"height_at") else -INF
 
 ## El santuario de verdad, si está en este nivel: la posición guardada puede ser de una versión anterior del mapa.
 func shrine_pos(uid: StringName, saved: Vector3) -> Vector3:
 	for n: Node in get_tree().get_nodes_in_group(&"interactable"):
-		if n is Shrine and (n as Shrine).uid == uid and level_root.is_ancestor_of(n):
+		if n is Shrine and (n as Shrine).uid == uid:
 			return (n as Shrine).global_position
 	return saved
 
@@ -168,7 +196,7 @@ func travel(shrine_uid: StringName) -> bool:
 		if s.id == shrine_uid:
 			SaveService.autosave()
 			UiManager.close()
-			if s.region == GameSession.world.region and is_instance_valid(player):
+			if is_instance_valid(player) and continent and continent.regions.has(s.region):
 				player.place(Transform3D(player.global_basis, beside(shrine_pos(s.id, s.pos))))
 			else:
 				SceneRouter.goto_region(s.region, StringName(Shrine.KEY + shrine_uid))

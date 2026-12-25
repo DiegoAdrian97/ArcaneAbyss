@@ -366,10 +366,20 @@ m = (sample(slope, x, z) > 47) & (sample(sd, x, z) < 30) & (rng.random(x.size) <
 put("acantilado", x[m], z[m], 0.8, 1.5, 2.2)
 
 # ---------------------------------------------------------------- rim
-# A cliff all the way round, over the river mouths and the south pass too: nothing walks off the map.
+# A cliff all the way round, over the river mouths too: nothing walks off the map except through PASOS.
 # Raised after the scatter so the rest of the valley keeps every tree and rock where it was.
 rim_d = HALF - np.maximum(np.abs(X), np.abs(Z)) + fbm(16, 57, 3) * 2.0
 rim = smooth(17, 9, rim_d)
+# Gorges to the next region: (x0, z0, y0, x1, z1, y1, half width). Both sides end at the same height on the shared edge.
+gorge = np.zeros((N, N), np.float32)
+for x0, z0, y0, x1, z1, y1, half in getattr(L, "PASOS", []):
+    dx, dz = x1 - x0, z1 - z0
+    t = np.clip(((X - x0) * dx + (Z - z0) * dz) / (dx * dx + dz * dz), 0, 1)
+    d = np.hypot(X - x0 - t * dx, Z - z0 - t * dz) + fbm(9, 58, 3) * 1.6
+    k = 1 - smooth(half, half + 6.5, d)
+    h += (y0 + (y1 - y0) * t + fbm(12, 59, 2) * 0.12 - h) * k
+    gorge = np.maximum(gorge, k)
+rim *= 1 - gorge
 h = (h + rim * (17 + fbm(20, 58, 3) * 5)).astype(np.float32)
 bare = smooth(0.02, 0.3, rim)
 w *= 1 - bare
@@ -389,12 +399,26 @@ for items in dispersion.values():
         i[1] = round(i[1] + float(ndimage.map_coordinates(moved, [[i[2] + HALF], [i[0] + HALF]], order=1)[0]), 2)
 gz, gx = np.gradient(h)
 slope = np.degrees(np.arccos(1 / np.sqrt(gx * gx + gz * gz + 1)))
+# The edge shared with a neighbour is the neighbour's: one land, no step.
+before = h.copy()
+for side, other in getattr(L, "COSTURAS", {}).items():
+    theirs = np.fromfile(os.path.join(AQUI, "out", other, "altura.bin"), "<f4").reshape(N, N)
+    edge = {"N": theirs[-1][None, :], "S": theirs[0][None, :], "O": theirs[:, -1][:, None], "E": theirs[:, 0][:, None]}[side]
+    k = smooth(30, 0, {"N": Z + HALF, "S": HALF - Z, "O": X + HALF, "E": HALF - X}[side])
+    h += (edge - h) * k
+    h[{"N": (0, slice(None)), "S": (-1, slice(None)), "O": (slice(None), 0), "E": (slice(None), -1)}[side]] = edge.ravel()
+moved = h - before
+for items in dispersion.values():
+    for i in items:
+        i[1] = round(i[1] + float(ndimage.map_coordinates(moved, [[i[2] + HALF], [i[0] + HALF]], order=1)[0]), 2)
+gz, gx = np.gradient(h)
+slope = np.degrees(np.arccos(1 / np.sqrt(gx * gx + gz * gz + 1)))
 for hx, hz, hr, floor in getattr(L, "HOLES", []):
     pit = np.hypot(X - hx, Z - hz) < hr
     h[pit] = floor
     grass[pit] = 0
 for species in dispersion:
-    dispersion[species] = [i for i in dispersion[species] if sample(rim, np.array([i[0]]), np.array([i[2]]))[0] < 0.02]
+    dispersion[species] = [i for i in dispersion[species] if max(sample(rim, np.array([i[0]]), np.array([i[2]]))[0], sample(gorge, np.array([i[0]]), np.array([i[2]]))[0]) < 0.02]
 
 # ---------------------------------------------------------------- output
 h.astype("<f4").tofile(os.path.join(OUT, "altura.bin"))

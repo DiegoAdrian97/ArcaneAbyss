@@ -68,7 +68,11 @@ func _process(_delta: float) -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
 		return
-	var at := Vector2(cam.global_position.x, cam.global_position.z)
+	var eye := to_local(cam.global_position)
+	var at := Vector2(eye.x, eye.z)
+	var half := (_data.size - 1) * 0.5 + _dist + CELL
+	if absf(at.x) > half or absf(at.y) > half: # el jugador anda por otra región
+		return
 	var here := Vector2i((at / CELL).floor())
 	var first := _center.x == 99999
 	if here != _center:

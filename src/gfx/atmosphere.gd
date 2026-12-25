@@ -45,6 +45,8 @@ var _low_health := 0.0
 var _curse := 0.0
 var _next_bolt := 6.0
 var _last_hour_emitted := -1
+var _crossing: Tween
+var altitude := 0.0 ## metros sobre el suelo: volando alto la niebla se abre y se ve el continente
 
 
 func _ready() -> void:
@@ -69,12 +71,33 @@ func _ready() -> void:
 			set_weather(id))
 	_connect_bus(&"region_entered", func(id: StringName) -> void:
 		if ResourceLoader.exists("res://data/region_ambiente/%s.tres" % id):
-			set_region(id))
+			_cross(id))
 	var quality := get_node_or_null(^"/root/GfxQuality")
 	if quality != null:
 		quality.connect(&"changed", _apply_quality)
 	_apply_quality()
 	_update(1000.0)
+
+
+## Pasar caminando o volando a otra región: el cielo y la niebla cambian de a poco.
+func _cross(id: StringName) -> void:
+	if id == region_id:
+		return
+	var from := region
+	var to := load("res://data/region_ambiente/%s.tres" % id) as RegionAmbience
+	set_region(id)
+	region = from.duplicate() as RegionAmbience
+	var blended: Array[Dictionary] = []
+	for p: Dictionary in to.get_property_list():
+		if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and p.type in [TYPE_FLOAT, TYPE_COLOR]:
+			blended.append(p)
+	if _crossing:
+		_crossing.kill()
+	_crossing = create_tween()
+	_crossing.tween_method(func(t: float) -> void:
+		for p in blended:
+			region.set(p.name, lerp(from.get(p.name), to.get(p.name), t)), 0.0, 1.0, 7.0)
+	_crossing.tween_callback(func() -> void: region = to)
 
 
 func set_region(id: StringName) -> void:
@@ -207,7 +230,7 @@ func _update(delta: float) -> void:
 		# The wound in the sky stains the haze, most at night.
 		fog = fog.lerp(Color(0.5, 0.12, 0.62) * lerpf(0.35, 0.9, day), clampf(region.fractura * lerpf(0.16, 0.035, day), 0.0, 0.3))
 	env.fog_light_color = fog
-	env.fog_density = region.niebla_densidad * _w[1]
+	env.fog_density = region.niebla_densidad * _w[1] * lerpf(1.0, 0.42, smoothstep(12.0, 55.0, altitude))
 	env.fog_height = region.niebla_altura
 	env.fog_height_density = region.niebla_altura_densidad * _w[1]
 	env.fog_sun_scatter = 0.0 if indoor else lerpf(0.12, 0.3, dusk) * (1.0 - overcast)

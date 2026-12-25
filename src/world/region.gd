@@ -2,10 +2,13 @@ class_name Region
 extends Node3D
 ## Root of scenes/regions/<id>.tscn: entries, height queries, shared materials and region-wide rules.
 
+const HALF := 256.0
+
 @export var region_id: StringName = &"valle"
 @export var hora := -1.0 ## captures: forces the hour (-1 = leave as is)
 @export var clima: StringName = &"" ## captures: forces the weather
 
+var piecemeal := false ## se arma de a pedazos (Continent): `settle` se llama al terminar
 var _wading := false
 var _tick := 0.0
 
@@ -17,14 +20,41 @@ func _enter_tree() -> void:
 	NavigationServer3D.map_set_cell_height(map, 0.2)
 
 
+## Lo pesado (mallas del terreno, árboles) se puede armar en un hilo, antes de entrar al árbol.
+func prepare() -> void:
+	(get_node(^"Terrain") as Terrain).build()
+	(get_node(^"Vegetation") as Vegetation).build()
+
+
+## La región a la que pertenece un nodo; null en una mazmorra.
+static func of(node: Node) -> Region:
+	while node != null and not node is Region:
+		node = node.get_parent()
+	return node as Region
+
+
+static func id_of(node: Node) -> StringName:
+	var r := of(node)
+	return r.region_id if r != null else GameSession.world.region
+
+
+func contains(x: float, z: float) -> bool:
+	return absf(x - position.x) <= HALF and absf(z - position.z) <= HALF
+
+
 func _ready() -> void:
+	if not piecemeal:
+		MaterialLibrary.apply(self)
+		settle()
+
+
+func settle() -> void:
 	get_viewport().use_occlusion_culling = true
 	if hora >= 0.0:
 		GameSession.world.hour = hora
 		EventBus.hour_changed.emit(hora)
 	if clima != &"":
 		GameSession.world.weather = clima
-	MaterialLibrary.apply(self)
 	var atmosphere := find_children("*", "Atmosphere", true, false)
 	if not atmosphere.is_empty():
 		var a := atmosphere[0] as Atmosphere
@@ -49,19 +79,20 @@ func entry(id: StringName) -> Transform3D:
 	var marker := get_node_or_null(NodePath("Entradas/" + id)) as Node3D
 	if marker == null:
 		marker = get_node(^"Entradas/inicio") as Node3D
-	return marker.transform
+	return marker.global_transform if marker.is_inside_tree() else marker.transform
 
 
+## En metros del mundo, no de la región.
 func height_at(x: float, z: float) -> float:
-	return (get_node(^"Terrain") as Terrain).height_at(x, z)
+	return (get_node(^"Terrain") as Terrain).height_at(x - position.x, z - position.z) + position.y
 
 
 func normal_at(x: float, z: float) -> Vector3:
-	return (get_node(^"Terrain") as Terrain).normal_at(x, z)
+	return (get_node(^"Terrain") as Terrain).normal_at(x - position.x, z - position.z)
 
 
 func surface_at(x: float, z: float) -> StringName:
-	return (get_node(^"Terrain") as Terrain).surface_at(x, z)
+	return (get_node(^"Terrain") as Terrain).surface_at(x - position.x, z - position.z)
 
 
 ## Shallow water slows the player down.
@@ -74,7 +105,7 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(p):
 		return
 	var at := p.global_position
-	var wet := surface_at(at.x, at.z) == &"agua" and at.y < height_at(at.x, at.z) + 0.3
+	var wet := contains(at.x, at.z) and surface_at(at.x, at.z) == &"agua" and at.y < height_at(at.x, at.z) + 0.3
 	if wet == _wading:
 		return
 	_wading = wet

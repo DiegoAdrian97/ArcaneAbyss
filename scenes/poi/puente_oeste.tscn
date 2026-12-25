@@ -38,45 +38,45 @@ _surfaces = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_gmysp"]
 size = Vector3(6.435766, 1.2, 5.6)
 
-[node name="PuenteOeste" type="Node3D" unique_id=783114855]
+[node name="PuenteOeste" type="Node3D" unique_id=1270851335]
 
 [node name="puente_piedra" parent="." unique_id=1487959795 instance=ExtResource("1_xmxny")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.13383195, 0)
 
-[node name="Rampa" type="Node3D" parent="." unique_id=1330652067]
+[node name="Rampa" type="Node3D" parent="." unique_id=69992532]
 transform = Transform3D(0.99881226, -0.048724845, 0, 0.048724845, 0.99881226, 0, 0, 0, 1, -15.600006, -0.26993656, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Rampa" unique_id=2116141466]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rampa" unique_id=1804447686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
 mesh = SubResource("ArrayMesh_u3nmp")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Rampa" unique_id=1347926704]
+[node name="StaticBody3D" type="StaticBody3D" parent="Rampa" unique_id=1578440177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Rampa/StaticBody3D" unique_id=2018806201]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rampa/StaticBody3D" unique_id=511048797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BoxShape3D_fjsjk")
 
-[node name="Rampa2" type="Node3D" parent="." unique_id=168575382]
+[node name="Rampa2" type="Node3D" parent="." unique_id=413983610]
 transform = Transform3D(0.99444264, -0.105279945, 0, 0.105279945, 0.99444264, 0, 0, 0, 1, 15.600006, 0.22494698, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Rampa2" unique_id=1139920762]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rampa2" unique_id=1757807016]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
 mesh = SubResource("ArrayMesh_dvvbn")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Rampa2" unique_id=1665371753]
+[node name="StaticBody3D" type="StaticBody3D" parent="Rampa2" unique_id=1989564548]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Rampa2/StaticBody3D" unique_id=942640945]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rampa2/StaticBody3D" unique_id=217305527]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BoxShape3D_gmysp")
 
-[node name="Farol" type="Node3D" parent="." unique_id=931208936]
+[node name="Farol" type="Node3D" parent="." unique_id=458469746]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, -0.13516808, -4.2)
 script = ExtResource("2_2ef5b")
 
-[node name="Farol2" type="Node3D" parent="." unique_id=759005472]
+[node name="Farol2" type="Node3D" parent="." unique_id=276828132]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, -0.383152, 4.2)
 script = ExtResource("2_2ef5b")

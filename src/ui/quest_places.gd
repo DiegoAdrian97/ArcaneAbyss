@@ -16,6 +16,11 @@ static var _scanned := -INF ## segundo del último recorrido del árbol
 static func _root() -> Node3D:
 	return World.current.level_root if is_instance_valid(World.current) and is_instance_valid(World.current.level_root) else null
 
+## Llegó la región vecina: hay lugares nuevos.
+static func forget() -> void:
+	_scanned = -INF
+	_level = 0
+
 ## Lugar por id de marcador, NPC o interactuable del nivel cargado.
 static func find(id: StringName) -> Dictionary:
 	var root := _root()

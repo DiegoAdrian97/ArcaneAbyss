@@ -2,7 +2,7 @@ extends "res://tests/test_case.gd"
 ## Valle de Ceniza: ids required by the quests, navmesh reachability, spawners and entries.
 
 const SCENE := "res://scenes/regions/valle.tscn"
-const INTERACTS: Array[String] = ["espada_mesa", "muneco_practica", "cofre_ysra", "banco_rescoldo", "tablon", "salida_sur",
+const INTERACTS: Array[String] = ["espada_mesa", "muneco_practica", "cofre_ysra", "banco_rescoldo", "tablon",
 	"fractura_primera_toque", "runa_hielo_atalaya", "herramientas_mina", "santuario_mudo_runa", "luz_cueva_1",
 	"luz_cueva_2", "luz_cueva_3", "fisura_valle_1", "fisura_valle_2", "fisura_valle_3", "guarida_botin", "mastil_rayo_1", "mastil_rayo_2",
 	"mastil_rayo_3", "tormenta_centro", "carga_caravana_1", "carga_caravana_2", "carga_caravana_3", "tumba_abierta_0_1", "tumba_abierta_0_4",

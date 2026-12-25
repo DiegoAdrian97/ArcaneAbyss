@@ -18,18 +18,20 @@ func _pass(name: String, title: String, x: float, z: float, tx: float, tz: float
 		var at := door + side * s * 7.0
 		_rock(p, Vector3(5.0, 6.0, 5.0), at.x, at.y, 1.4)
 		brazier(p, x + side.x * s * 4.4 - out.x, z + side.y * s * 4.4 - out.y, 0.0, Color(1.0, 0.55, 0.22), 2.4)
+	kit.trigger(p, name.to_snake_case(), x, z, Vector3(24, 8, 24), title)
+	if target == "": # de ese lado el mundo sigue
+		return p
 	var gate := Portal.new()
 	gate.target = StringName(target)
 	gate.target_entry = StringName(entry)
 	gate.unlock_flag = StringName(flag)
 	gate.locked_text = locked
 	kit.interact(p, gate, "paso_" + target, door.x, door.y, yaw)
-	kit.trigger(p, name.to_snake_case(), x, z, Vector3(24, 8, 24), title)
 	return p
 
 
 func pasos() -> Array[Node3D]:
-	var north := _pass("PasoNorte", "Paso del Valle", 0, -228, 0, -200, "valle", "ciudad", "", "")
+	var north := _pass("PasoNorte", "Paso del Valle", 0, -228, 0, -200, "", "", "", "")
 	sign_post(north, 5.5, -216, [["Las Agujas ↑", 0, 0], ["Valle de Ceniza", 0, -260]])
 	prop(north, "carro", -8, -219)
 	prop(north, "caja", -6, -217)

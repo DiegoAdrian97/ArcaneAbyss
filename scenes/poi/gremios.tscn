@@ -5,9 +5,9 @@
 [ext_resource type="Script" path="res://src/world/interact/craft_station.gd" id="3_l53ox"]
 [ext_resource type="Script" path="res://src/world/build/note.gd" id="4_ffksy"]
 
-[node name="Gremios" type="Node3D" unique_id=1895592128]
+[node name="Gremios" type="Node3D" unique_id=1598535362]
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1858106535 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=218193485 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.518192, 3.1876507, -43.098286)
 light_color = Color(1, 0.75, 0.45, 1)
 light_energy = 2.2
@@ -16,7 +16,7 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 9.0
 
-[node name="Luz2" type="OmniLight3D" parent="." unique_id=34289916 groups=["antorchas"]]
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=88087351 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.518627, 5.487652, -37.6563)
 light_color = Color(1, 0.8, 0.55, 1)
 light_energy = 2.0
@@ -25,7 +25,7 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 12.0
 
-[node name="Luz3" type="OmniLight3D" parent="." unique_id=800976756 groups=["antorchas"]]
+[node name="Luz3" type="OmniLight3D" parent="." unique_id=1740018317 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 3.9073505, -41)
 light_color = Color(1, 0.45, 0.85, 1)
 light_energy = 2.4
@@ -34,7 +34,7 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 10.0
 
-[node name="Luz4" type="OmniLight3D" parent="." unique_id=1242887335 groups=["antorchas"]]
+[node name="Luz4" type="OmniLight3D" parent="." unique_id=274297880 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.13844, 3.6073513, -35.278534)
 light_color = Color(1, 0.4, 0.8, 1)
 light_energy = 1.4
@@ -43,7 +43,7 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 7.0
 
-[node name="Luz5" type="OmniLight3D" parent="." unique_id=764476393 groups=["antorchas"]]
+[node name="Luz5" type="OmniLight3D" parent="." unique_id=1984659206 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.501526, 1.662323, 39.152294)
 light_color = Color(1, 0.5, 0.2, 1)
 light_energy = 2.6
@@ -52,7 +52,7 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 8.0
 
-[node name="Luz6" type="OmniLight3D" parent="." unique_id=1771064143 groups=["antorchas"]]
+[node name="Luz6" type="OmniLight3D" parent="." unique_id=1601188173 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.241962, 4.662323, 36.34779)
 light_color = Color(1, 0.72, 0.45, 1)
 light_energy = 2.0
@@ -64,51 +64,51 @@ omni_range = 11.0
 [node name="reja_ornamental" parent="." unique_id=1587969474 instance=ExtResource("1_p6oyy")]
 transform = Transform3D(-0.6718049, 0, -0.74072814, 0, 1, 0, 0.74072814, 0, -0.6718049, -33.567375, 0.067956924, -25.583912)
 
-[node name="reja_ornamental2" parent="." unique_id=237978857 instance=ExtResource("1_p6oyy")]
+[node name="reja_ornamental2" parent="." unique_id=412623852 instance=ExtResource("1_p6oyy")]
 transform = Transform3D(-0.6718049, 0, -0.74072814, 0, 1, 0, 0.74072814, 0, -0.6718049, -35.58279, 0.05901718, -23.361729)
 
-[node name="reja_ornamental3" parent="." unique_id=1958544917 instance=ExtResource("1_p6oyy")]
+[node name="reja_ornamental3" parent="." unique_id=1385982641 instance=ExtResource("1_p6oyy")]
 transform = Transform3D(-0.6718049, 0, -0.74072814, 0, 1, 0, 0.74072814, 0, -0.6718049, -37.598206, 0.054157257, -21.139544)
 
 [node name="estatua_guardian" parent="." unique_id=986002371 instance=ExtResource("2_4ve4m")]
 transform = Transform3D(-0.51669383, 0, -0.85617024, 0, 1, 0, 0.85617024, 0, -0.51669383, -38.259712, 0.07901955, -23.089521)
 
-[node name="reja_ornamental4" parent="." unique_id=895163173 instance=ExtResource("1_p6oyy")]
+[node name="reja_ornamental4" parent="." unique_id=1616115986 instance=ExtResource("1_p6oyy")]
 transform = Transform3D(-0.6718049, 0, -0.74072814, 0, 1, 0, 0.74072814, 0, -0.6718049, -28.730381, 0.08532715, -30.917156)
 
-[node name="reja_ornamental5" parent="." unique_id=282346495 instance=ExtResource("1_p6oyy")]
+[node name="reja_ornamental5" parent="." unique_id=1868616124 instance=ExtResource("1_p6oyy")]
 transform = Transform3D(-0.6718049, 0, -0.74072814, 0, 1, 0, 0.74072814, 0, -0.6718049, -26.714966, 0.09751701, -33.13934)
 
-[node name="reja_ornamental6" parent="." unique_id=1709190735 instance=ExtResource("1_p6oyy")]
+[node name="reja_ornamental6" parent="." unique_id=588992402 instance=ExtResource("1_p6oyy")]
 transform = Transform3D(-0.6718049, 0, -0.74072814, 0, 1, 0, 0.74072814, 0, -0.6718049, -24.69955, 0.10362244, -35.361526)
 
-[node name="estatua_guardian2" parent="." unique_id=986437162 instance=ExtResource("2_4ve4m")]
+[node name="estatua_guardian2" parent="." unique_id=639049440 instance=ExtResource("2_4ve4m")]
 transform = Transform3D(-0.8017995, 0, -0.5975931, 0, 1, 0, 0.5975931, 0, -0.8017995, -26.704666, 0.09409714, -35.830048)
 
-[node name="mesa_encantamiento" type="Area3D" parent="." unique_id=1451937857]
+[node name="mesa_encantamiento" type="Area3D" parent="." unique_id=1666632296]
 transform = Transform3D(-0.6150845, 0, 0.7884612, 0, 1, 0, -0.7884612, 0, -0.6150845, 40.23751, 0.03730297, -31.389582)
 script = ExtResource("3_l53ox")
 kind = "mesa_encantamiento"
 uid = &"ciudad/mesa_encantamiento"
 
-[node name="banco_agujas" type="Area3D" parent="." unique_id=399229048]
+[node name="banco_agujas" type="Area3D" parent="." unique_id=2116260452]
 transform = Transform3D(-0.77120566, 0, 0.63658607, 0, 1, 0, -0.63658607, 0, -0.77120566, 30.037512, 0.06578636, -36.38958)
 script = ExtResource("3_l53ox")
 kind = "banco_hechizos"
 uid = &"ciudad/banco_agujas"
 
-[node name="forja" type="Area3D" parent="." unique_id=436904810]
+[node name="forja" type="Area3D" parent="." unique_id=34161101]
 transform = Transform3D(0.69912386, 0, -0.71500057, 0, 1, 0, 0.71500057, 0, 0.69912386, -38.693733, 0.05556488, 37.83453)
 script = ExtResource("3_l53ox")
 uid = &"ciudad/forja"
 
-[node name="banco_carpintero" type="Area3D" parent="." unique_id=2026594061]
+[node name="banco_carpintero" type="Area3D" parent="." unique_id=1605324007]
 transform = Transform3D(0.5707848, 0, -0.8210997, 0, 1, 0, 0.8210997, 0, 0.5707848, -43.493732, 0.057519913, 30.234528)
 script = ExtResource("3_l53ox")
 kind = "banco_carpintero"
 uid = &"ciudad/banco_carpintero"
 
-[node name="nota_09" type="Area3D" parent="." unique_id=884002644]
+[node name="nota_09" type="Area3D" parent="." unique_id=914877549]
 transform = Transform3D(-0.6072847, 0, -0.7944843, 0, 1, 0, 0.7944843, 0, -0.6072847, -35.493732, 0.040683746, 28.234528)
 script = ExtResource("4_ffksy")
 dialogue_id = &"nota_09"

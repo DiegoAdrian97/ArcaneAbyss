@@ -11,11 +11,21 @@ func _init() -> void:
 const NAMES := {&"espada_mesa": "La espada", &"muneco_practica": "Muñeco de práctica",
 	&"cofre_ysra": "Cofre del galpón", &"tablon": "Tablón", &"ascensor_portal": "Ascensor del pozo", &"banco_rescoldo": "Banco de hechizos", &"primera_fractura": "La fractura del bosque"}
 
-## {id: {pos: Vector2, name: String, node: Node3D}} of every place, NPC and interactable in the loaded level.
+## {id: {pos: Vector2, name: String, node: Node3D}} of every place, NPC and interactable in the loaded level
+## and in the regions next to it: this one wins when two share an id.
 static func places(root: Node) -> Dictionary:
 	var out := {}
 	if root == null:
 		return out
+	if root is Region and is_instance_valid(World.current) and World.current.continent:
+		for other: Region in World.current.continent.regions.values():
+			if other != root:
+				out.merge(_places_in(other))
+	out.merge(_places_in(root), true)
+	return out
+
+static func _places_in(root: Node) -> Dictionary:
+	var out := {}
 	for n: Node in root.find_children("*", "Node3D", true, false):
 		var id: StringName
 		var label := ""
@@ -28,7 +38,7 @@ static func places(root: Node) -> Dictionary:
 		elif n is Interactable:
 			id = (n as Interactable).uid
 			# Los marcadores de misión usan el id corto ("valle/tablon" -> "tablon").
-			id = StringName(String(id).trim_prefix("%s/" % GameSession.world.region))
+			id = StringName(String(id).trim_prefix("%s/" % Region.id_of(root)))
 			label = NAMES.get(id, "")
 		if id != &"" and (n is TriggerZone or not out.has(id)):
 			var at: Vector3 = (n as Node3D).global_position

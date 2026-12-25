@@ -49,6 +49,7 @@ var _felled: Array[Dictionary] = []
 var _target: ChopTarget
 var _day := 0
 var _tick := 0.0
+var _home := Vector2.ZERO ## dónde está la región en el continente
 
 
 ## {lods: [Mesh|null x3], shapes: [[Shape3D, Transform3D]...], scale: float, class: String} or {}.
@@ -119,19 +120,32 @@ static func transform_of(list: PackedFloat32Array, i: int, factor: float) -> Tra
 	return Transform3D(Basis(Vector3.UP, list[i + 3]).scaled(Vector3.ONE * s), Vector3(list[i], list[i + 1], list[i + 2]))
 
 
+var _built := false
+
+
 func _ready() -> void:
+	build()
 	if data == null:
 		return
+	_restore_felled()
+	EventBus.hour_changed.connect(func(_h: float) -> void: _regrow())
+	if not missing.is_empty():
+		print("vegetación sin modelo: ", ", ".join(missing))
+
+
+## Sin tocar el árbol: Continent lo llama desde un hilo.
+func build() -> void:
+	if data == null or _built:
+		return
+	_built = true
+	var home := (get_parent() as Node3D).position if get_parent() is Region else Vector3.ZERO
+	_home = Vector2(home.x, home.z)
 	for species: String in data.instances:
 		var m := model(species)
 		if m.is_empty():
 			missing.append(species)
 			continue
 		_add_species(m, data.instances[species], species)
-	_restore_felled()
-	EventBus.hour_changed.connect(func(_h: float) -> void: _regrow())
-	if not missing.is_empty():
-		print("vegetación sin modelo: ", ", ".join(missing))
 
 
 func _add_species(m: Dictionary, list: PackedFloat32Array, species: String) -> void:
@@ -149,7 +163,7 @@ func _add_species(m: Dictionary, list: PackedFloat32Array, species: String) -> v
 		if gives_wood:
 			var near_cell := Vector2i((flat / float(cls[3])).floor())
 			var far_cell := Vector2i((flat / 64.0).floor())
-			tree = {"uid": StringName("%s%d,%d" % [FELLED, roundi(flat.x), roundi(flat.y)]), "xf": xf, "mesh": m["lods"][0], "falls": m["class"] == "arbol",
+			tree = {"uid": StringName("%s%d,%d" % [FELLED, roundi(flat.x + _home.x), roundi(flat.y + _home.y)]), "xf": xf, "mesh": m["lods"][0], "falls": m["class"] == "arbol",
 				"hits": 0, "slots": [], "near": [near_cell, near[near_cell].size() - 1], "far": [far_cell, far[far_cell].size() - 1]}
 			mine.append(tree)
 			(_trees.get_or_add(Vector2i((flat / BODY_CELL).floor()), []) as Array).append(tree)
@@ -211,10 +225,10 @@ func _physics_process(delta: float) -> void:
 	var cam := get_viewport().get_camera_3d()
 	var points: Array[Vector2] = []
 	if cam != null:
-		points.append(Vector2(cam.global_position.x, cam.global_position.z))
+		points.append(Vector2(cam.global_position.x, cam.global_position.z) - _home)
 	for n: Node in get_tree().get_nodes_in_group(&"enemies") + get_tree().get_nodes_in_group(&"npcs"):
 		var p := (n as Node3D).global_position
-		points.append(Vector2(p.x, p.z))
+		points.append(Vector2(p.x, p.z) - _home)
 	var wanted: Dictionary = {}
 	for k in points.size():
 		var reach := REACH if k == 0 else 8.0
@@ -282,10 +296,11 @@ func chop(tree: Dictionary, from: Vector3) -> void:
 	if tree.is_empty() or is_felled(tree):
 		return
 	var xf: Transform3D = tree["xf"]
-	var side := (from - xf.origin).slide(Vector3.UP).normalized()
+	var at := to_global(xf.origin)
+	var side := (from - at).slide(Vector3.UP).normalized()
 	tree["hits"] += 1
-	EnemyFx.burst(self, xf.origin + side * 0.5 + Vector3.UP * 1.1, Color(0.55, 0.4, 0.24), 14)
-	AudioService.play(&"talar", xf.origin + Vector3.UP)
+	EnemyFx.burst(self, at + side * 0.5 + Vector3.UP * 1.1, Color(0.55, 0.4, 0.24), 14)
+	AudioService.play(&"talar", at + Vector3.UP)
 	if tree["hits"] < CHOPS:
 		if is_instance_valid(_target) and _target.tree["uid"] == tree["uid"]:
 			_label()
@@ -334,8 +349,8 @@ func _fall(tree: Dictionary, away: Vector3) -> void:
 	var tw := mi.create_tween()
 	tw.tween_method(func(a: float) -> void: mi.basis = Basis(axis, a) * xf.basis, 0.0, 1.45, 1.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_callback(func() -> void:
-		AudioService.play(&"talar", xf.origin + away * 3.0, 0.02, 4.0)
-		EnemyFx.burst(self, xf.origin + away * 3.0 + Vector3.UP * 0.4, Color(0.4, 0.36, 0.26), 26))
+		AudioService.play(&"talar", to_global(xf.origin) + away * 3.0, 0.02, 4.0)
+		EnemyFx.burst(self, to_global(xf.origin) + away * 3.0 + Vector3.UP * 0.4, Color(0.4, 0.36, 0.26), 26))
 	tw.tween_interval(1.2)
 	tw.tween_property(mi, ^"position:y", xf.origin.y - 2.5, 1.4)
 	tw.tween_callback(mi.queue_free)

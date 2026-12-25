@@ -4,6 +4,8 @@ extends Def
 
 ## Escena de la región.
 @export_file("*.tscn") var scene_path: String
+## Lugar en el continente: metros desde el centro del Valle (x este, z sur). Cada región mide 512 m.
+@export var origin := Vector3.ZERO
 ## Nivel mínimo.
 @export var level_min: int = 1
 ## Nivel máximo.

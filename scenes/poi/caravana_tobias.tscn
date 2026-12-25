@@ -8,21 +8,21 @@
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="6_8r4hr"]
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="7_r8pxa"]
 
-[node name="CaravanaTobias" type="Node3D" unique_id=944530849]
+[node name="CaravanaTobias" type="Node3D" unique_id=1615063204]
 
 [node name="carro" parent="." unique_id=348949939 instance=ExtResource("1_k27h5")]
 transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, -4, 0, -2)
 
-[node name="carro2" parent="." unique_id=1184539214 instance=ExtResource("1_k27h5")]
+[node name="carro2" parent="." unique_id=1559344324 instance=ExtResource("1_k27h5")]
 transform = Transform3D(-0.50484604, 0, 0.8632094, 0, 1, 0, -0.8632094, 0, -0.50484604, 1.5, 0, 3)
 
-[node name="carro3" parent="." unique_id=1930548640 instance=ExtResource("1_k27h5")]
+[node name="carro3" parent="." unique_id=659268380 instance=ExtResource("1_k27h5")]
 transform = Transform3D(-0.72593224, 0, -0.68776625, 0, 1, 0, 0.68776625, 0, -0.72593224, 5.5, 0, -3.5)
 
 [node name="barril" parent="." unique_id=330768781 instance=ExtResource("2_mg1cg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -4)
 
-[node name="barril2" parent="." unique_id=636294262 instance=ExtResource("2_mg1cg")]
+[node name="barril2" parent="." unique_id=1723701466 instance=ExtResource("2_mg1cg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 1)
 
 [node name="costal" parent="." unique_id=1766109991 instance=ExtResource("3_pyhe1")]
@@ -31,38 +31,38 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 2)
 [node name="caja" parent="." unique_id=1810059075 instance=ExtResource("4_y5k0n")]
 transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, 7, 1.9073486e-06, 2)
 
-[node name="caja2" parent="." unique_id=810175968 instance=ExtResource("4_y5k0n")]
+[node name="caja2" parent="." unique_id=520538578 instance=ExtResource("4_y5k0n")]
 transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, -2, 0, 5)
 
-[node name="carga_caravana_1" type="Area3D" parent="." unique_id=1391406430]
+[node name="carga_caravana_1" type="Area3D" parent="." unique_id=1116737840]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -4.5)
 script = ExtResource("5_80vqb")
 look = "carga"
 uid = &"valle/carga_caravana_1"
 quest_id = &"carga_caravana"
 
-[node name="carga_caravana_2" type="Area3D" parent="." unique_id=648227606]
+[node name="carga_caravana_2" type="Area3D" parent="." unique_id=637191163]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 6)
 script = ExtResource("5_80vqb")
 look = "carga"
 uid = &"valle/carga_caravana_2"
 quest_id = &"carga_caravana"
 
-[node name="carga_caravana_3" type="Area3D" parent="." unique_id=310360201]
+[node name="carga_caravana_3" type="Area3D" parent="." unique_id=2109348729]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -1)
 script = ExtResource("5_80vqb")
 look = "carga"
 uid = &"valle/carga_caravana_3"
 quest_id = &"carga_caravana"
 
-[node name="Zona_caravana_tobias" type="Area3D" parent="." unique_id=771794344]
+[node name="Zona_caravana_tobias" type="Area3D" parent="." unique_id=183602327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("6_8r4hr")
 reach_id = &"caravana_tobias"
 size = Vector3(24, 10, 24)
 title = "Caravana de Tobías"
 
-[node name="Spawner_caravana" type="Node3D" parent="." unique_id=1670956807]
+[node name="Spawner_caravana" type="Node3D" parent="." unique_id=390038724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 script = ExtResource("7_r8pxa")
 spawner_id = &"valle/caravana"

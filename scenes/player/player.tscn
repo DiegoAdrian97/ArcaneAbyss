@@ -64,7 +64,7 @@ script = ExtResource("4")
 
 [node name="Camera3D" type="Camera3D" parent="Head"]
 near = 0.05
-far = 600.0
+far = 1500.0
 current = true
 physics_interpolation_mode = 2
 

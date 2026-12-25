@@ -9,7 +9,7 @@ id = &"llegar"
 text = "Viajá a la Ciudad de las Agujas"
 type = &"reach"
 target = &"ciudad"
-marker = &"puerta_norte"
+marker = &"paso_norte"
 
 [sub_resource type="Resource" id="Resource_ggqgv"]
 script = ExtResource("2_ggqgv")
