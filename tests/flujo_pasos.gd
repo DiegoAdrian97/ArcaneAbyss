@@ -1,5 +1,5 @@
 extends Node
-## Recorrido real con capturas: gd flujo <carpeta> <paso>…  Pasos: menu | juego | hora=H | ir=x,z,yaw[,pitch] | cripta[=sala] | ui=pantalla | foto=nombre | esperar=n | accion=nombre | mision=limpiar | mision=id,estado,paso,progreso | enemigo=id | nivel=n | estado=id
+## Recorrido real con capturas: gd flujo <carpeta> <paso>…  Pasos: menu | juego | hora=H | ir=x,z,yaw[,pitch] | cripta[=sala] | ui=pantalla | foto=nombre | esperar=n | accion=nombre | mision=limpiar | mision=id,estado,paso,progreso | enemigo=id | nivel=n | estado=id | conjunto=id | rematar[=cuadros]
 var dir := ""
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -96,6 +96,19 @@ func _ready() -> void:
 				held.global_position = World.current.player.global_position - World.current.player.global_basis.z * 4.0
 				held.combatant.apply_status(StringName(v), 60.0, 1.0, World.current.player.combatant)
 				await _frames(20)
+			"conjunto": # las seis piezas puestas
+				var c := GameSession.character
+				for piece: StringName in (Database.get_def(&"collection", StringName(v)) as CollectionDefinition).pieces:
+					var worn := LootService.make_item(piece, 15, &"conjunto")
+					c.equipment[worn.definition().slot] = worn
+				GameSession.rebuild_stats()
+				await _frames(2)
+			"rematar": # mata al último enemigo con un golpe del jugador: salen los efectos de matar
+				var prey := World.current.actors.find_children("*", "CharacterBody3D", true, false).filter(func(n: Node) -> bool: return n is Enemy and not n.combatant.dead).back() as Enemy
+				var blow := HitInfo.make(World.current.player.combatant, 99999.0, &"fisico")
+				blow.can_crit = false
+				prey.combatant.receive(blow)
+				await _frames(maxi(1, v.to_int()))
 			"oclusion":
 				get_viewport().use_occlusion_culling = v == "1"
 				await _frames(2)

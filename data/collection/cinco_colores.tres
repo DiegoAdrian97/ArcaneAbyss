@@ -15,7 +15,7 @@ flag_bonuses = {
 texts = {
 2: "+10 % de daño de los seis elementos.",
 4: "Prisma: cada elemento distinto que uses en 8 s suma +10 % de todo el daño, hasta 5.",
-6: "Con 4 elementos en el Prisma, tu golpe siguiente llama un meteoro del último que usaste. Cada 4 s."
+6: "Con 4 elementos en el Prisma, tu hechizo llama además un meteoro de su elemento. Cada 4 s."
 }
 gear = true
 min_level = 14

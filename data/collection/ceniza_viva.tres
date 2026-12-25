@@ -14,9 +14,9 @@ flag_bonuses = {
 6: "cj_fuego_6"
 }
 texts = {
-2: "+20 % de daño de fuego. Todo lo que pegues prende fuego.",
+2: "+20 % de daño de fuego. Todo lo que pegues prende fuego, y el fuego se acumula hasta 5 veces.",
 4: "Cada cuarto golpe hace una explosión de fuego donde pega.",
-6: "Los quemados estallan al morir y prenden a los demás. Cada uno suma Brasa por 8 s: +6 % de todo el daño, hasta 10 veces."
+6: "Los quemados estallan al morir y prenden a los demás. Cada uno suma Brasa por 8 s: +5 % de todo el daño, hasta 8 veces."
 }
 gear = true
 min_level = 8

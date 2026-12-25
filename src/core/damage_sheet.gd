@@ -11,6 +11,27 @@ const WAND := 0.55
 static func basic_spell(s: StatBlock, spell_damage: float, kind: StringName) -> float:
 	return (spell_damage + s.get_stat(&"dano_arma") * FOCUS) * (WAND if kind == &"varita" else 1.0)
 
+## Golpes por segundo y cuánto pega cada uno en promedio (x, y) atacando sin parar. Mismos tiempos que CombatController.
+static func pace(s: StatBlock, weapon: ItemDefinition) -> Vector2:
+	var speed := s.get_stat(&"vel_ataque") / 100.0
+	var kind: StringName = &""
+	if weapon:
+		kind = weapon.category
+		speed *= clampf(weapon.weapon_speed, 0.5, 2.0) if weapon.weapon_speed > 0.0 else 1.0
+	speed = maxf(0.3, speed)
+	match kind:
+		&"arco": # tensado entero y el respiro de después
+			return Vector2(1.0 / (CombatController.BOW_DRAW * 0.9 / speed + 0.3), 1.2)
+		&"baston", &"varita":
+			var wait := 0.35 if kind == &"varita" else (Database.get_def(&"rune", &"proyectil") as RuneDefinition).cooldown * (1.0 - clampf(s.get_stat(&"reduccion_enfriamiento") / 100.0, 0.0, 0.6))
+			return Vector2(speed / wait, 1.0)
+	var time := 0.0
+	var mult := 0.0
+	for hit: Array in CombatController.LIGHT:
+		time += hit[0] + hit[1] + hit[2]
+		mult += hit[3]
+	return Vector2(CombatController.LIGHT.size() * speed / time, mult / CombatController.LIGHT.size())
+
 ## {golpe, segundo, hechizo, extra: {stat: valor por golpe}}
 static func of(s: StatBlock, weapon: ItemDefinition) -> Dictionary:
 	var kind: StringName = weapon.category if weapon else &""
@@ -26,12 +47,18 @@ static func of(s: StatBlock, weapon: ItemDefinition) -> Dictionary:
 			extra[stat] = n
 			added += n
 	var spell := Formulas.BASE_POWER * (1.0 + s.get_stat(&"poder_magico") / 100.0) * (1.0 + s.get_stat(&"dano_hechizo_pct") / 100.0)
-	var element_pct := s.get_stat(StringName("dano_%s_pct" % weapon.element)) if weapon and weapon.element != &"" else 0.0
-	var hit := s.get_stat(&"dano_arma") * (1.0 + s.get_stat(&"dano_arma_pct") / 100.0)
-	if kind in [&"baston", &"varita"]:
-		hit = basic_spell(s, spell, kind)
-	hit = hit * (1.0 + element_pct / 100.0) * all * crit + added
-	return {"golpe": hit, "segundo": hit * (weapon.weapon_speed if weapon else 1.0) * s.get_stat(&"vel_ataque") / 100.0,
+	var element: StringName = weapon.element if weapon else &""
+	var hit := 0.0
+	if kind in [&"baston", &"varita"]: # el elemento multiplica al hechizo, no a lo que suma el arma
+		var pct := s.get_stat(StringName("dano_%s_pct" % (element if element != &"" else &"arcano"))) + s.get_stat(&"dano_proyectil_pct")
+		hit = basic_spell(s, spell * (1.0 + pct / 100.0), kind)
+	else:
+		hit = s.get_stat(&"dano_arma") * (1.0 + s.get_stat(&"dano_arma_pct") / 100.0)
+		if element != &"":
+			hit *= 1.0 + s.get_stat(StringName("dano_%s_pct" % element)) / 100.0
+	hit *= all * crit
+	var rhythm := pace(s, weapon)
+	return {"golpe": hit + added, "segundo": (hit * rhythm.y + added) * rhythm.x,
 		"hechizo": spell * all * crit + added * CombatResolver.ON_HIT_SPELL, "extra": extra}
 
 static func _build(c: CharacterState, equipment: Dictionary) -> Dictionary:

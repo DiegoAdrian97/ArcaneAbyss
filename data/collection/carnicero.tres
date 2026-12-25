@@ -17,7 +17,7 @@ flag_bonuses = {
 texts = {
 2: "+25 % de daño de sangrado. Tus golpes y hechizos dejan sangrando por el 40 % de lo que pegan.",
 4: "+40 de vida. Los críticos y los golpes pesados a quien sangra pegan 40 % más y te curan 4 % de la vida.",
-6: "Cada muerte suma Frenesí por 7 s: +5 % de todo el daño y +3 % de velocidad de ataque. Hasta 8 veces."
+6: "Cada muerte suma Frenesí por 7 s: +5 % de todo el daño y +3 % de velocidad de ataque y de lanzamiento. Hasta 8 veces."
 }
 gear = true
 min_level = 5

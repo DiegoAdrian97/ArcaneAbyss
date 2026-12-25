@@ -9,12 +9,12 @@ const P := {
 	&"cj_veneno_6": {"golpes": 5, "extra": 1.6},
 	&"cj_fuego_2": {"parte": 0.3, "seg": 4.0},
 	&"cj_fuego_4": {"cada": 4, "radio": 3.2, "poder": 0.9},
-	&"cj_fuego_6": {"radio": 4.0, "poder": 1.2, "por": 6.0, "max": 10, "seg": 8.0},
-	&"cj_hielo_2": {"frio": 16.0, "seg": 4.0},
-	&"cj_hielo_4": {"radio": 4.0, "poder": 1.1, "frio": 40.0, "cd": 0.4},
-	&"cj_hielo_6": {"mana": 12.0, "escudo": 8.0, "cd": 1.0},
-	&"cj_rayo_4": {"a": 3, "radio": 7.0, "parte": 0.5},
-	&"cj_rayo_6": {"metros": 25.0, "radio": 3.5, "poder": 3.0, "aturde": 0.6},
+	&"cj_fuego_6": {"radio": 4.0, "poder": 0.8, "por": 5.0, "max": 8, "seg": 8.0},
+	&"cj_hielo_2": {"frio": 28.0, "seg": 4.0},
+	&"cj_hielo_4": {"radio": 4.0, "poder": 0.6, "frio": 40.0, "cd": 0.4},
+	&"cj_hielo_6": {"mana": 12.0, "escudo": 8.0},
+	&"cj_rayo_4": {"a": 3, "radio": 7.0, "parte": 1.0},
+	&"cj_rayo_6": {"metros": 18.0, "radio": 3.5, "poder": 3.5, "aturde": 0.6},
 	&"cj_sangre_2": {"parte": 0.4, "seg": 5.0},
 	&"cj_sangre_4": {"extra": 0.4, "vida": 4.0, "cd": 0.5},
 	&"cj_sangre_6": {"por": 5.0, "vel": 3.0, "max": 8, "seg": 7.0},
@@ -28,10 +28,14 @@ const P := {
 }
 ## Un mismo enemigo no dispara dos veces lo mismo antes de esto: un rayo sostenido pega cinco veces por segundo.
 const GAP := 0.2
+## Los bonos que juntan cargas se van con las piezas que los dan.
+const STACKING := {&"cj_brasa": &"cj_fuego_6", &"cj_frenesi": &"cj_sangre_6", &"cj_prisma": &"cj_color_4"}
+const BURN_STACKS := 5.0
 const RIPPLE := 0.12 ## Las explosiones en cadena salen una detrás de otra.
 
 var caster: SpellCaster
 var _last: Dictionary[int, float] = {}
+var _iced: Dictionary[int, float] = {} ## enemigo -> cuándo estalló en esquirlas
 var _on_poisoned: Dictionary[int, int] = {}
 var _count := 0
 var _colors: Dictionary[StringName, float] = {}
@@ -82,9 +86,11 @@ func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 	if target == c:
 		_hurt(hit, r)
 		return
-	if not is_instance_valid(hit.source) or hit.source != c or r.final <= 0.0 or hit.tags.has(&"dot") or hit.tags.has(&"reflejo"):
+	if target.faction != Combatant.Faction.ENEMY or not is_instance_valid(hit.source) or hit.source != c or r.final <= 0.0 or hit.tags.has(&"dot") or hit.tags.has(&"reflejo"):
 		return
 	SpellEffects.watch(target) # lo que deje el equipo también se ve, aunque el golpe sea de espada
+	if has(&"cj_color_4") and SpellFactory.ELEMENTS.has(hit.element) and hit.tags.has(&"hechizo"):
+		_prism(hit.element, target)
 	if c.clock - _last.get(target.uid, -10.0) < GAP:
 		return
 	_last[target.uid] = c.clock
@@ -99,18 +105,23 @@ func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 		if has(&"cj_veneno_2"):
 			target.apply_status(&"envenenado", _p(&"cj_veneno_2", "seg"), dmg * _p(&"cj_veneno_2", "parte") / _p(&"cj_veneno_2", "seg"), c)
 		if has(&"cj_fuego_2"):
-			target.apply_status(&"quemado", _p(&"cj_fuego_2", "seg"), dmg * _p(&"cj_fuego_2", "parte") / _p(&"cj_fuego_2", "seg"), c)
+			# Se suma a la quemadura que ya tenga (la de la runa de fuego incluida), hasta cinco golpes.
+			var burn := dmg * _p(&"cj_fuego_2", "parte") / _p(&"cj_fuego_2", "seg")
+			var had: float = target.statuses[&"quemado"].potency if target.has_status(&"quemado") else 0.0
+			target.apply_status(&"quemado", _p(&"cj_fuego_2", "seg"), minf(had + burn, maxf(had, burn * BURN_STACKS)), c)
 		if has(&"cj_hielo_2") and not target.has_status(&"congelado"):
 			target.apply_status(&"helado", _p(&"cj_hielo_2", "seg"), _p(&"cj_hielo_2", "frio"), c)
 		if has(&"cj_anima_2"):
 			target.apply_status(&"maldito", _p(&"cj_anima_2", "seg"), 0.0, c)
-		if has(&"cj_sangre_4") and target.has_status(&"sangrado") and (r.crit or hit.tags.has(&"pesado")) and _cool(&"cj_sangre_4"):
-			c.heal(c.max_health() * _p(&"cj_sangre_4", "vida") / 100.0)
+		if has(&"cj_sangre_4") and target.has_status(&"sangrado") and (r.crit or hit.tags.has(&"pesado")):
+			if _cool(&"cj_sangre_4"): # la cura no se multiplica por los que toque un mismo tajo
+				c.heal(c.max_health() * _p(&"cj_sangre_4", "vida") / 100.0)
 			_strike(target, dmg * _p(&"cj_sangre_4", "extra"), &"fisico_dot")
 			SpellVfx.gear_burst(&"sangre", target.aim_point(), 1.2)
 		if has(&"cj_sangre_2"):
 			target.apply_status(&"sangrado", _p(&"cj_sangre_2", "seg"), dmg * _p(&"cj_sangre_2", "parte") / _p(&"cj_sangre_2", "seg"), c)
-	if has(&"cj_hielo_4") and target.has_status(&"congelado") and _cool(&"cj_hielo_4"):
+	if has(&"cj_hielo_4") and alive and target.has_status(&"congelado") and c.clock - _iced.get(target.uid, -10.0) >= _p(&"cj_hielo_4", "cd"):
+		_iced[target.uid] = c.clock
 		_ice(target.world_position())
 	if has(&"cj_fuego_4"):
 		_count += 1
@@ -124,17 +135,17 @@ func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 		SpellVfx.storm_strike(&"electricidad", at)
 		_blast(&"electricidad", at, _p(&"cj_rayo_6", "radio"), power() * _p(&"cj_rayo_6", "poder"),
 			[{"id": &"aturdido", "seconds": _p(&"cj_rayo_6", "aturde"), "potency": 0.0}])
-	if has(&"cj_color_4") and SpellFactory.ELEMENTS.has(hit.element):
-		_prism(hit.element, target)
 
 ## Todo el veneno que le quedaba, de una y con recargo.
 func _cash_poison(target: Combatant) -> void:
 	var e: Dictionary = target.statuses[&"envenenado"]
 	var owed: float = e.potency * maxf(e.time, 1.0) * _p(&"cj_veneno_6", "extra")
-	target.remove_status(&"envenenado")
 	SpellVfx.gear_burst(&"veneno", target.aim_point(), 1.6)
-	MagicUtil.sfx("explosion_oscuridad", target.world_position())
-	_strike(target, owed, &"veneno")
+	MagicUtil.sfx("impacto_oscuridad", target.world_position())
+	# Sigue siendo veneno: ni escudos ni frente lo frenan. Se quita después, así si lo mata también deja la nube.
+	_strike(target, owed, &"veneno", [], [&"reflejo", &"dot"])
+	if not target.dead:
+		target.remove_status(&"envenenado")
 
 func _fork(from: Combatant, amount: float) -> void:
 	var left := int(_p(&"cj_rayo_4", "a"))
@@ -166,9 +177,10 @@ func _prism(element: StringName, target: Combatant) -> void:
 
 func _on_died(target: Combatant, hit: HitInfo) -> void:
 	var c := _c
-	if c == null or c.dead or c.faction != Combatant.Faction.PLAYER or not is_instance_valid(hit.source) or hit.source != c or target == c:
+	if c == null or c.dead or c.faction != Combatant.Faction.PLAYER or not is_instance_valid(hit.source) or hit.source != c or target.faction != Combatant.Faction.ENEMY:
 		return
 	_last.erase(target.uid)
+	_iced.erase(target.uid)
 	_on_poisoned.erase(target.uid)
 	var at := target.world_position()
 	if has(&"cj_veneno_4") and target.has_status(&"envenenado"):
@@ -179,7 +191,7 @@ func _on_died(target: Combatant, hit: HitInfo) -> void:
 		_later(&"fuego", at, _p(&"cj_fuego_6", "radio"), power() * _p(&"cj_fuego_6", "poder"),
 			[{"id": &"quemado", "seconds": 4.0, "potency": power() * 0.08}])
 		_stack(&"cj_brasa", "Brasa", &"cj_fuego_6", {&"dano_total_pct": _p(&"cj_fuego_6", "por")})
-	if has(&"cj_hielo_4") and target.has_status(&"congelado") and _cool(&"cj_hielo_4"):
+	if has(&"cj_hielo_4") and target.has_status(&"congelado"):
 		_ice(at)
 	if has(&"cj_sangre_6"):
 		_stack(&"cj_frenesi", "Frenesí", &"cj_sangre_6", {&"dano_total_pct": _p(&"cj_sangre_6", "por"),
@@ -199,7 +211,7 @@ func _ice(at: Vector3) -> void:
 ## Congelar a alguien, venga de donde venga.
 func _on_event(e: Dictionary) -> void:
 	var c := _c
-	if c == null or e.type != "status" or e.src != c.uid or not e.tags.has("congelado") or not has(&"cj_hielo_6") or not _cool(&"cj_hielo_6"):
+	if c == null or e.type != "status" or e.src != c.uid or not e.tags.has("congelado") or not has(&"cj_hielo_6"):
 		return
 	c.restore_mana(c.max_mana() * _p(&"cj_hielo_6", "mana") / 100.0)
 	var top := c.max_health() * _p(&"cj_hielo_6", "escudo") / 100.0
@@ -225,8 +237,8 @@ func _hurt(hit: HitInfo, r: HitResult) -> void:
 
 # ---------------- Golpes propios ----------------
 
-func _strike(target: Combatant, amount: float, element: StringName, statuses: Array = []) -> void:
-	var h := HitInfo.make(_c, amount, element, [&"reflejo"])
+func _strike(target: Combatant, amount: float, element: StringName, statuses: Array = [], tags: Array[StringName] = [&"reflejo"]) -> void:
+	var h := HitInfo.make(_c, amount, element, tags)
 	h.can_crit = false
 	h.blockable = false
 	h.dodgeable = false
@@ -289,6 +301,9 @@ func step(delta: float) -> void:
 ## Cada medio segundo: ánimas vivas, y las cargas que se ven en el HUD.
 func _labels() -> void:
 	var c := _c
+	for id: StringName in STACKING:
+		if GameSession.buffs.has(id) and not has(STACKING[id]):
+			GameSession.buffs[id].left = 0.0
 	if has(&"cj_anima_6"):
 		var now: Dictionary[int, Vector3] = {}
 		for a: SummonAlly in SummonAlly.of(c):

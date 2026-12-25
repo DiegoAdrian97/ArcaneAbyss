@@ -16,7 +16,7 @@ flag_bonuses = {
 }
 texts = {
 2: "+25 de armadura. Quien te pega recibe el 60 % de ese daño.",
-4: "+8 % de bloqueo. Bloquear o parar hace brotar zarzas que dañan a todos alrededor.",
+4: "+8 % de bloqueo. Bloquear o parar hace brotar zarzas que dañan a todos alrededor, hasta una vez por segundo.",
 6: "Rencor: guardás el daño que recibís y a los 8 s, o al llenarte, estalla a tu alrededor por el doble."
 }
 gear = true

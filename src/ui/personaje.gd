@@ -96,7 +96,7 @@ func _fill() -> void:
 	panel.size_flags_horizontal = SIZE_EXPAND_FILL
 	row.add_child(panel)
 	var cols := UiKit.hbox(48)
-	var now := GameSession.stats
+	var now := CharacterStats.build(GameSession.character) # sin los bonos del momento, como el inventario
 	var next := _preview()
 	var columns := [UiKit.vbox(5), UiKit.vbox(5)]
 	for v: VBoxContainer in columns:

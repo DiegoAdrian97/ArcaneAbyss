@@ -176,7 +176,12 @@ func test_fire_set() -> void:
 	_hit(me, c, 100.0)
 	_wait(me, 0.3)
 	eq(GameSession.buff_stacks(&"cj_brasa"), 1, "matar a un quemado suma Brasa")
-	ok(GameSession.stats.get_stat(&"dano_total_pct") >= 6.0, "y sube todo el daño")
+	ok(GameSession.stats.get_stat(&"dano_total_pct") >= 5.0, "y sube todo el daño")
+	var one := 100.0 * 0.3 / 4.0
+	ok(a.statuses[&"quemado"].potency >= one * 3.0, "la quemadura se acumula")
+	_wear(&"ceniza_viva", 4)
+	_wait(me, 0.6)
+	ok(GameSession.buffs[&"cj_brasa"].left <= 0.0, "sin las seis piezas, la Brasa se apaga")
 
 func test_ice_set() -> void:
 	_wear(&"vela_invierno", 6)
@@ -279,3 +284,150 @@ func test_prism_set() -> void:
 	eq(GameSession.stats.get_stat(&"dano_total_pct"), 40.0, "+10 % por color")
 	_wait(me, 0.8)
 	ok(b.health < b.max_health(), "con cuatro cae un meteoro")
+
+func test_review_cases() -> void:
+	# El cobro del veneno que mata también deja la nube.
+	_wear(&"botica_negra", 6)
+	var me := _me()
+	var a := _foe(Vector3(0, 0, -3), 120.0)
+	var b := _foe(Vector3(1.5, 0, -3))
+	a.apply_status(&"envenenado", 5.0, 200.0, me)
+	for i in 5:
+		_hit(me, a, 1.0)
+	_wait(me, 0.3)
+	ok(a.dead and b.has_status(&"envenenado"), "cobrar el veneno mata y la nube sale igual")
+	# Con espada sola, el frío del conjunto alcanza para congelar aunque se vaya yendo.
+	_wear(&"vela_invierno", 2)
+	me.stats = GameSession.stats
+	var c := _foe(Vector3(0, 0, -3))
+	var n := 0
+	while not c.has_status(&"congelado") and n < 20:
+		n += 1
+		_hit(me, c, 10.0)
+		advance(c, 0.5)
+	ok(n <= 6, "congela a los %d golpes de espada" % n)
+	# Congelados que caen juntos estallan todos.
+	_wear(&"vela_invierno", 4)
+	me.stats = GameSession.stats
+	for x: float in [0.0, 1.0, 2.0]:
+		var f := _foe(Vector3(x, 0, -9), 10.0)
+		f.apply_status(&"congelado", 2.0, 0.0, me)
+		_hit(me, f, 500.0)
+	eq(_fxs(me)._queue.size(), 3, "tres congelados, tres estallidos")
+	# Romper urnas no es pelear.
+	_wear(&"carnicero", 6)
+	me.stats = GameSession.stats
+	_hit(me, actor(Combatant.Faction.NEUTRAL, 1.0, Vector3(0, 0, -2)))
+	eq(GameSession.buff_stacks(&"cj_frenesi"), 0, "una urna no da Frenesí")
+
+func test_pace_orders_weapons() -> void:
+	var s := StatBlock.new()
+	s.set_base(&"vel_ataque", 100.0)
+	s.set_base(&"dano_arma", 10.0)
+	var sword := DamageSheet.of(s, Database.get_def(&"item", &"espada_hierro"))
+	var bow := DamageSheet.of(s, Database.get_def(&"item", &"arco_caza"))
+	ok(sword.segundo > sword.golpe * 1.5, "la espada pega más de un golpe por segundo: %.1f" % (sword.segundo / sword.golpe))
+	ok(bow.segundo < sword.segundo, "a igual daño, el arco es más lento")
+
+# ---------------- Balance ----------------
+
+var _was: Dictionary = {} ## vida que tenía cada enemigo en el paso anterior
+
+## Medio minuto de pelea a su nivel: espada cada 0,8 s y un hechizo de elemento rotado cada 1,6 s. Contra tandas de cuatro
+## (la siguiente llega a los 2 s de caer la anterior) o contra un jefe solo. Devuelve vida quitada por segundo con alguien enfrente.
+func _brawl(level: int, set_id: StringName, n: int, elements: Array, boss := false) -> float:
+	var c := GameSession.character
+	c.level = level
+	c.equipment.clear()
+	GameSession.buffs.clear()
+	var slots: Array[StringName] = [&"cabeza", &"torso", &"manos", &"piernas", &"botas"]
+	c.equipment[&"arma_principal"] = LootService.make_item(&"espada_acero", level, &"raro", LootService.seeded(2))
+	for i in slots.size():
+		c.equipment[slots[i]] = LootService.make_item(StringName("cuero_%s_2" % slots[i]), level, &"raro", LootService.seeded(10 + i))
+	c.equipment[&"anillo_1"] = LootService.make_item(&"anillo_cobre", level, &"raro", LootService.seeded(20))
+	if n > 0:
+		for p: StringName in (Database.get_def(&"collection", set_id) as CollectionDefinition).pieces.slice(0, n):
+			var it := LootService.make_item(p, level, &"conjunto", LootService.seeded(30))
+			var slot := &"anillo_1" if it.definition().slot == &"anillo" else it.definition().slot
+			if c.equipment.has(slot):
+				it.affixes = c.equipment[slot].affixes # mismas propiedades: se compara solo lo que da el conjunto
+			c.equipment[slot] = it
+	GameSession.rebuild_stats()
+	cleanup() # los de la pelea anterior se quedarían recibiendo rayos
+	var me := _me()
+	me.stats = GameSession.stats
+	me.refill()
+	var hp := Formulas.enemy_hp(90.0, level) * (100.0 if boss else 1.0)
+	var foes: Array[Combatant] = []
+	var spots := [Vector3(0, 0, -2)] if boss else [Vector3(0, 0, -2), Vector3(1.8, 0, -3), Vector3(-1.8, 0, -3.5), Vector3(0.5, 0, -5.5)]
+	var total := 0.0
+	var fighting := 0.0
+	var rest := 0.0
+	var t := 0.0
+	var next_swing := 0.0
+	var next_spell := 0.4
+	var next_hurt := 1.0
+	var turn := 0
+	var fx := _fxs(me)
+	while t < 30.0:
+		t += DT
+		GameSession._tick_buffs(DT)
+		var st := GameSession.stats
+		me.stats = st
+		CombatResolver.tick(me, DT)
+		fx.step(DT)
+		me.body().position.x = sin(t * 2.0) * 2.0
+		var alive := foes.filter(func(f: Combatant) -> bool: return not f.dead)
+		if alive.is_empty():
+			rest -= DT
+			if rest <= 0.0:
+				rest = 2.0
+				foes.clear()
+				for s: Vector3 in spots:
+					foes.append(actor(E, hp, s, level))
+			continue
+		fighting += DT
+		var target: Combatant = alive[0]
+		if t >= next_swing:
+			next_swing = t + 0.8 * 100.0 / st.get_stat(&"vel_ataque")
+			var h := HitInfo.make(me, st.get_stat(&"dano_arma"), &"fisico", [&"arma", &"melee"] as Array[StringName])
+			target.receive(h)
+		if t >= next_spell:
+			next_spell = t + 1.6 * 100.0 / st.get_stat(&"vel_lanzamiento")
+			var el: StringName = elements[turn % elements.size()]
+			turn += 1
+			var s := HitInfo.make(me, Formulas.BASE_POWER * (1.0 + st.get_stat(&"poder_magico") / 100.0) * (1.0 + st.get_stat(&"dano_hechizo_pct") / 100.0) * (1.0 + st.get_stat(StringName("dano_%s_pct" % el)) / 100.0), el, [&"hechizo"] as Array[StringName])
+			if el == &"hielo":
+				s.statuses.assign([{"id": &"helado", "seconds": 4.0, "potency": 40.0}])
+			target.receive(s)
+		if t >= next_hurt:
+			next_hurt = t + 2.0
+			me.heal(me.max_health())
+			me.receive(HitInfo.make(target, Formulas.enemy_damage(9.0, level), &"fisico"))
+		for f: Combatant in alive:
+			CombatResolver.tick(f, DT)
+			total += _was.get(f, hp) - maxf(0.0, f.health)
+			_was[f] = maxf(0.0, f.health)
+	_was.clear()
+	return total / fighting
+
+func test_set_balance() -> void:
+	var table := ""
+	var els := [&"fuego", &"hielo", &"electricidad", &"oscuridad"]
+	for level: int in [8, 14, 20]:
+		var group := _brawl(level, &"", 0, els)
+		var single := _brawl(level, &"", 0, els, true)
+		table += "nv%d sin conjunto: tanda %.0f/s, jefe %.0f/s\n" % [level, group, single]
+		for col: CollectionDefinition in _sets():
+			if col.min_level > level:
+				continue
+			table += "  %-16s" % col.id
+			for n: int in [2, 4, 6]:
+				var g := _brawl(level, col.id, n, els) / group
+				var s := _brawl(level, col.id, n, els, true) / single
+				table += "  %d: %.2f / %.2f" % [n, g, s]
+				if n == 6 and col.id != &"coro_animas": # sus ánimas pelean con IA y acá no están
+					ok(maxf(g, s) >= 1.35 and maxf(g, s) <= 4.0, "%s completo nv%d: tanda %.2f, jefe %.2f veces lo normal" % [col.id, level, g, s])
+			table += "\n"
+	if OS.get_cmdline_user_args().has("tabla"):
+		print(table)

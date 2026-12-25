@@ -6,16 +6,16 @@
 script = ExtResource("1_conj")
 pieces = Array[StringName]([&"cj_cielo_partido_cabeza", &"cj_cielo_partido_torso", &"cj_cielo_partido_manos", &"cj_cielo_partido_piernas", &"cj_cielo_partido_botas", &"cj_cielo_partido_anillo"])
 bonuses = {
-2: {"dano_electricidad_pct": 20.0, "critico_prob": 6.0}
+2: {"dano_electricidad_pct": 20.0, "critico_prob": 12.0}
 }
 flag_bonuses = {
 4: "cj_rayo_4",
 6: "cj_rayo_6"
 }
 texts = {
-2: "+20 % de daño de electricidad y +6 % de crítico.",
-4: "Tus críticos saltan como un rayo a otros tres enemigos por la mitad del daño.",
-6: "Moverte te carga. Con 25 metros encima, el golpe siguiente hace caer un rayo que aturde."
+2: "+20 % de daño de electricidad y +12 % de crítico.",
+4: "Tus críticos saltan como un rayo a otros tres enemigos con todo su daño.",
+6: "Moverte te carga. Con 18 metros encima, el golpe siguiente hace caer un rayo que aturde."
 }
 gear = true
 min_level = 14
