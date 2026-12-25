@@ -823,10 +823,13 @@ func m4_m5() -> void:
 	for i in 900:
 		if not GameSession.in_combat:
 			break
+		if i % 60 == 59: # algún invocado que nos siguió desde otra sala
+			await clear_around(player.global_position, 8.0)
 		await frames(1)
 	await use(rest, "santuario de la cripta")
 	await frames(10)
-	check(GameSession.world.shrines.has(&"cripta/santuario"), "santuario de la cripta activado", "en combate %s, santuarios %s" % [GameSession.in_combat, GameSession.world.shrines.keys()])
+	check(GameSession.world.shrines.has(&"cripta/santuario"), "santuario de la cripta activado", "en combate %s, santuarios %s, cerca %s" % [GameSession.in_combat, GameSession.world.shrines.keys(),
+		enemies(&"", player.global_position, 40.0).map(func(e: Enemy) -> String: return "%s %s a %.1f m, %s vida %.0f%%, sala %d" % [e.def.id, e.state, e.global_position.distance_to(player.global_position), e.global_position.round(), 100.0 * e.combatant.health / e.combatant.max_health(), dungeon.room_at(e.global_position)])])
 	if UiManager.current != &"":
 		UiManager.close()
 	await to_room(ids[12])

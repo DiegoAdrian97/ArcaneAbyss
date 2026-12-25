@@ -1,5 +1,5 @@
 extends Node
-## Recorrido real con capturas: gd flujo <carpeta> <paso>…  Pasos: menu | juego | hora=H | ir=x,z,yaw[,pitch] | cripta[=sala] | ui=pantalla | foto=nombre | esperar=n | accion=nombre | mision=limpiar | mision=id,estado,paso,progreso | enemigo=id | nivel=n
+## Recorrido real con capturas: gd flujo <carpeta> <paso>…  Pasos: menu | juego | hora=H | ir=x,z,yaw[,pitch] | cripta[=sala] | ui=pantalla | foto=nombre | esperar=n | accion=nombre | mision=limpiar | mision=id,estado,paso,progreso | enemigo=id | nivel=n | estado=id
 var dir := ""
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -88,6 +88,14 @@ func _ready() -> void:
 				if made is Espectro and v.ends_with("!"): # su peor momento para verlo
 					made._set_ethereal(true)
 				await _frames(3)
+			"estado": # id: deja al último enemigo quieto delante y con ese estado encima
+				var held := World.current.actors.find_children("*", "CharacterBody3D", true, false).filter(func(n: Node) -> bool: return n is Enemy).back() as Enemy
+				SpellEffects.watch(held.combatant)
+				held.play(&"idle")
+				held.set_physics_process(false)
+				held.global_position = World.current.player.global_position - World.current.player.global_basis.z * 4.0
+				held.combatant.apply_status(StringName(v), 60.0, 1.0, World.current.player.combatant)
+				await _frames(20)
 			"oclusion":
 				get_viewport().use_occlusion_culling = v == "1"
 				await _frames(2)
