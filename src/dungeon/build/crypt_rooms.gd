@@ -377,7 +377,7 @@ func vista(c: C) -> void:
 	c.prop(&"jaula", 9.0, 4.0, 0, 4.0)
 	c.prop(&"cadena", 9.0, 4.0, 0, 8.0, Vector3(1, 1.7, 1))
 	c.brazier(2.0, 2.0)
-	c.brazier(14.0, 10.2)
+	c.brazier(14.9, 7.4)
 	c.torch(0, 1, 3, 0.0, 3.0)
 	c.torch(2, 2, 2, 0.0, 3.0)
 	c.shaft(8, 4, C.COLD, 3.0, 26.0)

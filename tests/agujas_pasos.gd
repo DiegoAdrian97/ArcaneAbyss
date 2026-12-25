@@ -113,6 +113,7 @@ func _all() -> void:
 	await _ask(&"sabas", &"a10_dedos", "Le faltan piezas en la vitrina.", "Los traigo con lo que venga.")
 	for i in 3:
 		var at: Vector3 = [Vector3(-64, 0, 200), Vector3(206, 0, 66), Vector3(-214, 0, -58)][i]
+		at += (Database.get_def(&"region", &"ciudad") as RegionDefinition).origin
 		at.y = World.ground_y(at)
 		await teleport(at + Vector3(3, 0.3, 3))
 		await frames(120)

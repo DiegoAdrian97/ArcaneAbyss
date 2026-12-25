@@ -21,6 +21,14 @@ func _run() -> void:
 					continue
 				var mouth := dungeon.socket_transform(end[0], end[1])
 				var to := mouth.origin + mouth.basis.z * 1.3
+				for off: float in [-0.6, 0.0, 0.5, 1.0]: # parado en el umbral también hay camino: ahí quedan los que persiguen
+					for side: float in [-0.5, 0.0, 0.5]:
+						var foot := mouth.origin + mouth.basis.z * off + mouth.basis.x * side
+						var in_ := route(foot, from)
+						var other: int = l.b if end[0] == l.a else l.a
+						var where := "%s boca %d umbral con %s" % [dungeon.layout.rooms[end[0]].template, end[1], dungeon.layout.rooms[other].template]
+						if (in_.is_empty() or in_[-1].distance_to(from) > 1.5) and not cut.has(where):
+							cut[where] = "semilla %d sala %d: parado a %.1f / %.1f de la boca %s corta en %s" % [s, end[0], off, side, mouth.origin.snappedf(0.1), in_[-1].snappedf(0.1) if in_.size() else Vector3.ZERO]
 				var path := route(from, to)
 				var last: Vector3 = path[-1] if path.size() else from
 				if last.distance_to(to) > 1.5:

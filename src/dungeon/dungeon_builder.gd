@@ -92,13 +92,13 @@ func _place_rooms() -> void:
 		var room := RoomCatalog.scene(r.template).instantiate() as RoomTemplate
 		room.transform = room_transform(r)
 		holder.add_child(room)
-		_scatter(room, rng)
 		var used: Array = []
 		for l: Dictionary in layout.links:
 			if l.a == r.id:
 				used.append(l.sa)
 			if l.b == r.id:
 				used.append(l.sb)
+		_scatter(room, rng, used.map(func(s: int) -> Vector3: return socket_transform(r.id, s).origin))
 		room.assemble(used)
 		rooms.append(room)
 		for x in (r.size as Vector2i).x:
@@ -111,7 +111,7 @@ func _place_rooms() -> void:
 					l.light_color = _stratum.accent_color
 
 ## Escombros y velas distintos en cada expedición.
-func _scatter(room: RoomTemplate, rng: RandomNumberGenerator) -> void:
+func _scatter(room: RoomTemplate, rng: RandomNumberGenerator, mouths: Array) -> void:
 	for m in room.markers(&"detritus"):
 		var piece: StringName = [&"escombros", &"huesos", &"calaveras", &"velas", &"urna", &"libros", &""][rng.randi() % 7]
 		if piece == &"":
@@ -121,6 +121,10 @@ func _scatter(room: RoomTemplate, rng: RandomNumberGenerator) -> void:
 		var s := rng.randf_range(0.7, 1.1)
 		p.transform = Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * s),
 			m.position + Vector3(rng.randf_range(-0.4, 0.4), 0, rng.randf_range(-0.4, 0.4)))
+		var at := room.transform * p.position
+		if mouths.any(func(mouth: Vector3) -> bool: return mouth.distance_to(at) < 3.0):
+			p.free() # delante de una puerta corta el paso
+			continue
 		room.add_child(p)
 
 func _setup_atmosphere() -> void:
@@ -163,6 +167,10 @@ func _bake_navmesh() -> void:
 	else:
 		NavigationServer3D.bake_from_source_geometry_data(nm, data)
 	navigation.navigation_mesh = nm
+	if is_inside_tree(): # la región deja en el mapa su grilla, más gruesa: con esa los umbrales quedan cortados
+		var map := get_world_3d().navigation_map
+		NavigationServer3D.map_set_cell_size(map, nm.cell_size)
+		NavigationServer3D.map_set_cell_height(map, nm.cell_height)
 	add_child(navigation)
 
 ## Punto y orientación de una boca, en mundo (-Z local mira hacia afuera de la sala).
