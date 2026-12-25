@@ -10,7 +10,10 @@ const RANURAS: Array[StringName] = [&"cabeza", &"torso", &"manos", &"piernas", &
 const TAPA := {"base_pelo": &"cabeza", "base_torso": &"torso", "base_torso_brazos": &"torso", "base_antebrazos": &"torso",
 	"base_manos": &"manos", "base_cadera": &"piernas", "base_canillas": &"piernas", "base_pies": &"botas"}
 ## En primera persona el cuerpo se corre atrás: la cámara está en el eje y si no, se mete en el pecho.
-const ATRAS := 0.2
+## Es la distancia del hueso de la cabeza por detrás del ojo: menos, y mirando abajo se ve el hueco del cuello.
+const ATRAS := 0.3
+## Alto del hueso de la cabeza en reposo.
+const CABEZA := 1.52
 
 static var _materiales: Dictionary = {}
 
@@ -65,6 +68,22 @@ func play(clip: StringName, speed := 1.0) -> void:
 		_anim.speed_scale = speed
 		if _anim.current_animation != String(clip):
 			_anim.play(clip, 0.2)
+
+## El dueño avanza la animación con `advance`, para leer los huesos del mismo cuadro.
+func manual_animation() -> void:
+	_anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+
+func advance(delta: float) -> void:
+	_anim.advance(delta)
+
+## Posición del hueso de la cabeza en el mundo.
+func head_position() -> Vector3:
+	return _skeleton.global_transform * _skeleton.get_bone_global_pose(_skeleton.find_bone("head")).origin
+
+## Corre todo el cuerpo para que la cabeza quede siempre igual respecto del ojo, haga lo que haga el clip.
+func follow_eye(eye: Vector3, yaw: float) -> void:
+	var at := eye + Basis(Vector3.UP, yaw).z * ATRAS + Vector3.DOWN * (Player.EYE_HEIGHT - CABEZA)
+	global_position += at - head_position()
 
 ## Viste lo que haya en `equipment` (ranura -> ItemInstance), como CharacterState.equipment.
 func dress(equipment: Dictionary) -> void:

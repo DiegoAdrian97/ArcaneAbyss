@@ -93,6 +93,7 @@ func _ready() -> void:
 	body.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	body.first_person = true
 	add_child(body)
+	body.manual_animation()
 	_dress()
 	EventBus.equipment_changed.connect(_dress)
 	look_yaw = rotation.y
@@ -127,6 +128,12 @@ func _process(_delta: float) -> void:
 		body.play(&"walk", v / 1.4)
 	else:
 		body.play(&"run", v / 4.5)
+
+## La llama la cámara al terminar su cuadro: primero la animación, después el cuerpo bajo el ojo.
+func place_body(delta: float) -> void:
+	body.advance(delta)
+	if not dead and not riding.active():
+		body.follow_eye(head.global_position, look_yaw)
 
 # --- Exposición para HUD ---
 

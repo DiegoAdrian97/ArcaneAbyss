@@ -110,6 +110,7 @@ func _process(delta: float) -> void:
 	var target_eye := lerpf(position.y - pos.y, eye, 1.0 - exp(-4.0 * delta)) if player.dead else eye
 	global_transform = Transform3D(basis_now, pos + Vector3.UP * target_eye + bob)
 	camera.fov = clampf(float(SettingsService.get_value(&"video", &"fov")) + _fov_extra + _fov_kick, 30.0, 120.0)
+	player.place_body(delta)
 
 func _on_shake(strength: float, seconds: float) -> void:
 	_trauma = clampf(maxf(_trauma, strength), 0.0, 1.0)

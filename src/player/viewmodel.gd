@@ -6,6 +6,7 @@ const ARMS_GLB := "res://assets/models/fp/brazos.glb"
 const WEAPONS_GLB := "res://assets/models/armas/%s.glb"
 const BLEND := 0.07
 const HOLD_AT := 0.5 ## Punto de un gesto de lanzar donde la mano está extendida.
+const WRIST_LIMIT := deg_to_rad(38.0) ## Ángulo máximo entre el antebrazo y la mano.
 ## Ajuste de ejes mano (tabla) -> hueso `mano` del GLB (Y a lo largo de los dedos).
 const BONE_BASIS := Basis(Vector3(0, 1, 0), Vector3(0, 0, -1), Vector3(-1, 0, 0))
 
@@ -270,8 +271,15 @@ func _process(delta: float) -> void:
 		var rot := arm.rot * Quaternion.from_euler(Vector3(deg_to_rad(-16.0), deg_to_rad(24.0 * arm.side), deg_to_rad(22.0 * arm.side)) * _sprint)
 		arm.hand.transform = Transform3D(Basis(rot), arm.pos + Vector3(-0.04 * arm.side, 0.0, 0.0) * _sprint)
 		ViewmodelMeshes.pose_fingers(arm.joints, arm.side, ViewmodelPoses.FINGERS[arm.fingers], 1.0 - exp(-25.0 * delta))
+		_roll_grip(arm)
 		var wrist := arm.hand.transform * Vector3(0.022 * arm.side, -0.006, 0.076)
-		var elbow := Vector3(0.40 * arm.side, -0.55, -0.12).lerp(wrist + Vector3(0.12 * arm.side, -0.22, 0.25), 0.35)
+		var elbow := _elbow(arm.side, wrist)
+		# La muñeca no se quiebra: el antebrazo no se aparta del eje de la mano más que el límite.
+		var back := arm.hand.basis.z
+		var reach := elbow - wrist
+		var bend := back.angle_to(reach)
+		if bend > WRIST_LIMIT:
+			elbow = wrist + back.slerp(reach.normalized(), WRIST_LIMIT / bend) * reach.length()
 		arm.forearm.transform = Transform3D(ViewmodelMeshes.along(wrist, elbow), wrist)
 		if _skeleton:
 			_drive_bones(arm, wrist, elbow)
@@ -279,6 +287,24 @@ func _process(delta: float) -> void:
 	_update_trail()
 	if _mouth.is_inside_tree():
 		_mouth.global_position = _to_world_fov(arms[1].hand.global_transform * Vector3(0.0, 0.02, -0.04))
+
+## Hacia dónde iría el codo sin el límite de la muñeca.
+func _elbow(side: float, wrist: Vector3) -> Vector3:
+	return Vector3(0.40 * side, -0.55, -0.12).lerp(wrist + Vector3(0.12 * side, -0.22, 0.25), 0.35)
+
+## Con el arma volcada hacia adelante el dorso queda arriba y el brazo entraría por el techo de la pantalla:
+## la mano gira alrededor del mango (el arma sigue apuntando igual) hasta que el codo vuelve abajo.
+func _roll_grip(arm: Arm) -> void:
+	var hand := arm.hand.basis
+	var w := smoothstep(0.7, 0.92, hand.z.y)
+	if w <= 0.0:
+		return
+	var wrist := arm.hand.transform * Vector3(0.022 * arm.side, -0.006, 0.076)
+	var to := (_elbow(arm.side, wrist) - wrist).slide(hand.y)
+	var angle := hand.z.signed_angle_to(to, hand.y)
+	if angle * arm.side < -PI / 2.0: # siempre por fuera: cerca de 180° no salta de lado
+		angle += TAU * arm.side
+	arm.hand.basis = hand.rotated(hand.y.normalized(), angle * w)
 
 ## Los brazos se dibujan con su propio FOV: el punto del mundo que coincide en pantalla.
 func _to_world_fov(at: Vector3) -> Vector3:
@@ -358,7 +384,8 @@ func _drive_bones(arm: Arm, wrist: Vector3, elbow: Vector3) -> void:
 		return
 	var to_skeleton := _skeleton.global_transform.affine_inverse() * _rig.global_transform
 	var y := (wrist - elbow).normalized()
-	var z := (arm.hand.basis.x * arm.side).slide(y).normalized()
+	# Sin multiplicar por side: la mano usa BONE_BASIS en los dos lados, y con el signo el brazo izquierdo quedaba girado 180°.
+	var z := arm.hand.basis.x.slide(y).normalized()
 	var length := _skeleton.get_bone_rest(hand).origin.length()
 	_skeleton.set_bone_global_pose(fore, to_skeleton * Transform3D(Basis(y.cross(z), y, z), wrist - y * length))
 	_skeleton.set_bone_global_pose(hand, to_skeleton * Transform3D(arm.hand.basis * BONE_BASIS, wrist))
