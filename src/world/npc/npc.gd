@@ -77,6 +77,7 @@ func _ready() -> void:
 	var cs := CollisionShape3D.new()
 	cs.shape = cap
 	cs.position.y = 0.875
+	cs.name = "Cuerpo"
 	add_child(cs)
 	_build_model()
 	_nav = NavigationAgent3D.new()
@@ -380,9 +381,16 @@ func _sit(delta: float) -> void:
 	global_position = global_position.move_toward(_seat.stand(), delta * 2.5)
 	model.rotation.y = lerp_angle(model.rotation.y, _seat.global_rotation.y - global_rotation.y, minf(1.0, delta * 8.0))
 	play(&"sit")
+	_lean(_seat.global_position - global_position)
+
+## Sentado, el cuerpo queda detrás de los pies: ahí tienen que estar el choque y la charla.
+func _lean(offset: Vector3) -> void:
+	talk_area.position = offset
+	(get_node(^"Cuerpo") as Node3D).position = offset + Vector3.UP * 0.875
 
 func _stand() -> void:
 	_seated = false
+	_lean(Vector3.ZERO)
 	if is_instance_valid(_seat):
 		global_position = _on_mesh(global_position) # si quedó metido en la mesa, al borde
 

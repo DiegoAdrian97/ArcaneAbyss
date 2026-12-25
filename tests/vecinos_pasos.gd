@@ -52,6 +52,7 @@ func _day() -> void:
 	var stuck := {}
 	var walked := {}
 	var sat := {}
+	var talked := {}
 	var last := {}
 	var still := {}
 	var steps := {}
@@ -84,6 +85,9 @@ func _day() -> void:
 				sat[n.npc_id] = true
 				check(is_instance_valid(seat) and n.global_position.distance_to(seat.stand()) < 0.1 and absf(seat.global_position.y - World.ground_y(seat.global_position)) < 0.12 \
 						and _chair_near(seat.global_position), "a las %d %s se sienta en una silla" % [h, n.npc_id], str(n.global_position))
+				if not talked.has(n.npc_id):
+					talked[n.npc_id] = true
+					await _can_talk(n)
 			elif n._seat:
 				print("  a las %d %s no llegó a su silla: le faltan %.1f m" % [h, n.npc_id, flat_dist(n.global_position, n._seat.stand())])
 			if n.walking:
@@ -99,3 +103,22 @@ func _day() -> void:
 
 func _chair_near(at: Vector3) -> bool:
 	return World.current.level_root.find_children("silla*", "Node3D", true, false).any(func(n: Node3D) -> bool: return n.global_position.distance_to(at) < 0.25)
+
+## Sentado también se le puede hablar: mirándolo a la cara desde donde se pueda parar uno.
+func _can_talk(n: Npc) -> void:
+	var back := player.global_position
+	var body := n._seat.global_position + Vector3.UP * 0.9
+	var good := 0
+	var tried := 0
+	for i in 8:
+		var at := body + Vector3(1.9, 0, 0).rotated(Vector3.UP, TAU * i / 8.0)
+		at.y = World.ground_y(at) + 0.1
+		if not n._free(at, at + Vector3(0.01, 0, 0)):
+			continue
+		tried += 1
+		await teleport(at)
+		face(body)
+		await frames(4)
+		good += int(player.interactor.target == n.talk_area)
+	check(tried > 0 and good >= tried - 2, "%s sentado: se le puede hablar" % n.npc_id, "%d de %d lados" % [good, tried])
+	await teleport(back)
