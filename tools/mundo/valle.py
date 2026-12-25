@@ -34,8 +34,13 @@ RIVER = [(-262, -55, 12.5), (-205, -12, 11.0), (-160, 18, 10.0), (-108, 52, 9.2)
 # Same places as kit.shrine() in poi_valle.gd and poi_rescoldo.gd.
 SHRINES = [(-11.5, 156.5), (27, 25), (-15, -165), (-141, -138), (76, 98), (-168, 70)]
 RIVER_HALF = 4.0
-POND = (122, 190, 24, 4.6)  # x, z, radius, water level
-ERMITA_WATER = (185, 110, 13, 6.25)
+# x, z, radius, water level, depth, bank: the lagoon and the sunken hermitage
+POOLS = [(122, 190, 24, 4.6, 2.1, 10), (185, 110, 13, 6.25, 0.55, 3)]
+CRYPT = (10, -190)
+ASH = [(-95, -35, 16, 14)]
+YARD = (-20, 150, 40, 10)
+PAVED = [(10, -190, 15, 7, 2.2)]
+BARE = [(10, -188, 14, 6)]
 BRIDGE = (-17.5, 70.5, 0.0, 19.0, 3.6)  # x, z, yaw, length, width
 
 # name: (half width, points)

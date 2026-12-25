@@ -7,6 +7,7 @@ const MODEL_DIRS: Array[String] = ["res://assets/models/env/aldea/", "res://asse
 	"res://assets/models/env/cripta/", "res://assets/models/env/ciudad/"]
 
 var data: TerrainData
+var region := "valle" ## prefix of every persistent id
 var veg: Dictionary = {}
 var missing: Dictionary = {}
 var rng := RandomNumberGenerator.new()
@@ -311,7 +312,7 @@ func smoke(parent: Node3D, x: float, z: float, dy: float, amount: int = 28, size
 # ------------------------------------------------------------------ gameplay nodes
 
 func interact(parent: Node3D, node: Interactable, uid: String, x: float, z: float, yaw: float = 0.0, dy: float = 0.0) -> Interactable:
-	node.uid = StringName("valle/" + uid)
+	node.uid = StringName(region + "/" + uid)
 	add(parent, node, x, z, yaw, dy, uid)
 	return node
 
@@ -366,7 +367,7 @@ func trigger(parent: Node3D, id: String, x: float, z: float, size: Vector3, titl
 func spawner(parent: Node3D, id: String, x: float, z: float, enemies: Array, count: int, lo: int, hi: int,
 		radius: float = 6.0, night: bool = false) -> EnemySpawner:
 	var s: EnemySpawner = NightSpawner.new() if night else EnemySpawner.new()
-	s.spawner_id = StringName("valle/" + id)
+	s.spawner_id = StringName(region + "/" + id)
 	var ids: Array[StringName] = []
 	for e: String in enemies:
 		ids.append(StringName(e))

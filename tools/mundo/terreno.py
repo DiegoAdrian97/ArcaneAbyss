@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline terrain: relief, erosion, control maps, scatter, map image.
-usage: terreno.py valle  ->  tools/mundo/out/valle/ (raw data for region_builder.gd) + assets/regions/valle/mapa.png"""
+usage: terreno.py <region>  ->  tools/mundo/out/<region>/ (raw data for region_builder.gd) + assets/regions/<region>/mapa.png
+The layout module (valle.py, ciudad.py) holds every hand-placed number; what a region does not have is optional."""
 import ctypes, importlib, json, math, os, subprocess, sys
 
 import numpy as np
@@ -13,6 +14,10 @@ N, HALF = 513, 256
 rid = sys.argv[1] if len(sys.argv) > 1 else "valle"
 L = importlib.import_module(rid)
 rng = np.random.default_rng(L.SEED)
+CRYPT = getattr(L, "CRYPT", None)  # (x, z) of the cliff mouth
+POOLS = getattr(L, "POOLS", [])  # (x, z, radius, level, depth, bank)
+ASH = getattr(L, "ASH", [])  # (x, z, radius, blend)
+YARD = getattr(L, "YARD", None)
 OUT = os.path.join(AQUI, "out", rid)
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(os.path.join(RAIZ, "assets/regions", rid), exist_ok=True)
@@ -78,7 +83,7 @@ inside = np.array(inside)
 sd = ndimage.distance_transform_edt(~inside) - ndimage.distance_transform_edt(inside)
 sd = ndimage.map_coordinates(sd.astype(np.float32), [wz + HALF, wx + HALF], order=1, mode="nearest")
 
-h = 10.5 + fbm(95, 31) * 4.0 + fbm(28, 32, 3) * 1.1 + smooth(40, -200, Z) * 6.0
+h = 10.5 + fbm(95, 31) * 4.0 + fbm(28, 32, 3) * 1.1 + smooth(40, -200, Z) * getattr(L, "NORTH_RISE", 6.0)
 for x, z, r, amp in L.HILLS:
     h += amp * np.clip(1 - (np.hypot(wx - x, wz - z) / r) ** 2, 0, 1) ** 1.6
 # Walls: two cliff bands separated by a ledge, then ragged crests.
@@ -86,8 +91,10 @@ crest = fbm(42, 41) * 9 + fbm(13, 42, 3) * 3
 h += smooth(-14, 2, sd) * 3.0 + smooth(1, 7, sd) * 13.0 + smooth(14, 22, sd) * (15.0 + crest * 0.6) + smooth(24, 60, sd) * (10 + crest)
 h += fbm(9, 43, 3) * 1.6 * smooth(0, 10, sd)
 # The crypt cliff: one tall flat face the entrance is carved into.
-face = smooth(-203.5, -208.5, Z + fbm(23, 44, 3) * 1.6) * (1 - smooth(34, 70, np.abs(X - 10)))
-h = np.maximum(h, 17.0 + face * (30 + fbm(16, 45) * 7))
+face = np.zeros((N, N), np.float32)
+if CRYPT:
+    face = smooth(-203.5, -208.5, Z + fbm(23, 44, 3) * 1.6) * (1 - smooth(34, 70, np.abs(X - CRYPT[0])))
+    h = np.maximum(h, 17.0 + face * (30 + fbm(16, 45) * 7))
 h = h.astype(np.float32)
 
 # ---------------------------------------------------------------- erosion
@@ -122,7 +129,7 @@ h = np.where(rd < L.RIVER_HALF + 1.5, h + (bed - h) * (1 - smooth(L.RIVER_HALF -
 valley = (1 - smooth(5, 16, rd))
 h = np.where(rd > L.RIVER_HALF + 1.5, np.maximum(h, (level + 0.25) * valley + h * (1 - valley)), h)
 
-for (px, pz, pr, lv), depth, bk in ((L.POND, 2.1, 10), (L.ERMITA_WATER, 0.55, 3)):
+for px, pz, pr, lv, depth, bk in POOLS:
     d = np.hypot(X - px, Z - pz) + fbm(10, 55, 3) * 3.0
     h = np.minimum(h, lv + 0.4 + np.maximum(d - pr, 0) * 0.3 + smooth(pr + bk, pr + bk + 25, d) * 40)
     under = lv - depth * smooth(pr, pr - 9, d) + fbm(6, 56, 2) * 0.35
@@ -155,7 +162,7 @@ ny = 1 / np.sqrt(gx * gx + gz * gz + 1)
 slope = np.degrees(np.arccos(ny))
 water = np.full((N, N), -1e3, np.float32)
 water = np.where(rd < L.RIVER_HALF + 6, level, water)
-for px, pz, pr, lv in (L.POND, L.ERMITA_WATER):
+for px, pz, pr, lv, _depth, _bank in POOLS:
     water = np.where(np.hypot(X - px, Z - pz) < pr + 4, lv, water)
 under = h < water - 0.04
 wd = ndimage.distance_transform_edt(~under).astype(np.float32)
@@ -173,7 +180,7 @@ for a, b, w0, w1 in L.VISTAS:
     d = np.hypot(X - a[0] - ab[0] * t, Z - a[1] - ab[1] * t) + fbm(8, 63, 2) * 2
     w = w0 + (w1 - w0) * t
     vista = np.maximum(vista, 1 - smooth(w * 0.5, w * 0.5 + 3, d))
-forest = smooth(-0.42, 0.18, fbm(55, 64) + fbm(17, 65, 3) * 0.35 + 0.08)
+forest = smooth(-0.42 + getattr(L, "SPARSE", 0.0), 0.18 + getattr(L, "SPARSE", 0.0), fbm(55, 64) + fbm(17, 65, 3) * 0.35 + 0.08)
 forest *= (1 - clear) * (1 - vista) * (1 - smooth(34, 44, slope)) * smooth(0.6, 3.5, road_d) * smooth(1.0, 3.0, wd)
 
 # ---------------------------------------------------------------- control maps
@@ -183,7 +190,8 @@ n1, n2 = fbm(23, 71), fbm(8, 72, 3)
 w[0] = smooth(0.1, 0.7, ndimage.gaussian_filter(forest, 3) + n2 * 0.3)
 w[1] = 0.55 + n2 * 0.25 - w[0] * 0.5
 ash = smooth(0.05, 0.5, fbm(31, 73) + smooth(30, -190, Z) * 0.45 - 0.2) * (1 - forest)
-ash = np.maximum(ash, disc(-95, -35, 16, 14, n2 * 8))
+for ax, az, ar, ab in ASH:
+    ash = np.maximum(ash, disc(ax, az, ar, ab, n2 * 8))
 w[4] = ash * 1.4
 w[7] = smooth(0.55, 0.9, humid + n2 * 0.25) * (0.35 + forest) * 0.9
 w[3] = (1 - smooth(0.8, 3.8, wd + n2 * 2.0)) * 2.2 + smooth(0.45, 0.8, n1 + humid * 0.5 - 0.3) * (1 - smooth(0.5, 4, road_d)) * 0.8
@@ -202,10 +210,12 @@ def lines(spec):
 
 
 n3 = fbm(4, 75, 3)
-yard = disc(-20, 150, 40, 10, n1 * 14)
+yard = disc(*YARD, n1 * 14) if YARD else np.zeros((N, N), np.float32)
 cx, cz, cr = getattr(L, "COBBLE_DISC", (0, 0, 0))
 street = 1 - smooth(-0.5, 0.6, lines(getattr(L, "COBBLE_STREETS", [])) + n3 * 0.9) if cr else np.zeros((N, N), np.float32)
 cobble = np.maximum(street, disc(cx, cz, cr, 2.5, n2 * 4 + n3 * 1.5)) if cr else street
+for gx0, gz0, gr0 in getattr(L, "GARDENS", []):
+    cobble = cobble * (1 - disc(gx0, gz0, gr0, 1.5, n3 * 1.5))
 path = 1 - smooth(-0.4, 0.9, lines(getattr(L, "PATHS", [])) + n2 * 0.7 + n3 * 0.5)
 w[0] *= 1 - yard * 0.9
 w[1] += yard * 0.45
@@ -213,7 +223,9 @@ w[2] *= 1 - yard * 0.55 * (1 - path)
 w[2] = np.maximum(w[2], path * 2.4)
 w[2] += yard * smooth(0.05, 0.5, fbm(9, 76, 3)) * 0.7  # trodden patches
 w *= 1 - cobble * 0.93
-w[6] = np.maximum(cobble * 3.0, disc(10, -190, 15, 7, n2 * 4) * 2.2)
+w[6] = cobble * 3.0
+for px, pz, pr, pb, k in getattr(L, "PAVED", []):
+    w[6] = np.maximum(w[6], disc(px, pz, pr, pb, n2 * 4) * k)
 w = np.clip(w, 0, None)
 w /= np.maximum(w.sum(0), 1e-4)
 
@@ -222,14 +234,17 @@ ao = np.clip(1.0 - ndimage.gaussian_filter(forest, 4) * 0.42 - smooth(0.0, 2.5, 
 grass = np.clip(w[1] * 1.5 + w[0] * 0.28 + w[7] * 0.45, 0, 1) * smooth(0.15, 1.6, road_d) * (1 - smooth(30, 38, slope)) * smooth(0.4, 1.5, wd)
 grass = np.maximum(grass, yard * 0.62)
 grass *= smooth(-0.55, 0.15, fbm(13, 74, 3)) * 0.75 + 0.25
-grass = np.clip(grass * 1.15, 0, 1) * (1 - cobble) * (1 - path * 0.95) * (1 - disc(10, -188, 14, 6))
+grass = np.clip(grass * 1.15, 0, 1) * (1 - cobble) * (1 - path * 0.95) 
+for px, pz, pr, pb in getattr(L, "BARE", []):
+    grass *= 1 - disc(px, pz, pr, pb)
 grass[under] = 0
 
 surface = np.zeros((N, N), np.uint8)  # 0 tierra 1 piedra 2 madera 3 nieve 4 agua
 surface[(w[5] > 0.4) | (w[6] > 0.55)] = 1
 surface[under & (water - h > 0.12)] = 4
 bx, bz, byaw, bl, bwid = L.BRIDGE
-surface[(np.abs(X - bx) <= bwid / 2) & (np.abs(Z - bz) <= bl / 2)] = 2
+deck = (bl, bwid) if getattr(L, "BRIDGE_ALONG_X", False) else (bwid, bl)
+surface[(np.abs(X - bx) <= deck[0] / 2) & (np.abs(Z - bz) <= deck[1] / 2)] = 1 if getattr(L, "BRIDGE_ALONG_X", False) else 2
 
 # grass tint per sample (terrain colour under the clump)
 tint = np.zeros((N, N, 3), np.float32)
@@ -289,7 +304,7 @@ p = sample(forest, x, z)
 keep = rng.random(x.size) < p * 0.78 * (1 - smooth(26, 60, sample(sd, x, z)))
 keep |= (sample(sd, x, z) > 18) & (sample(sd, x, z) < 62) & (sample(slope, x, z) < 38) & (rng.random(x.size) < 0.14)
 x, z = x[keep], z[keep]
-deadness = sample(ash, x, z) + smooth(-90, -190, z) * 0.5 + disc(-95, -35, 30, 20)[np.rint(z).astype(int) + HALF, np.rint(x).astype(int) + HALF] * 0.6
+deadness = sample(ash, x, z) + smooth(-90, -190, z) * 0.5 + sum(disc(ax, az, 30, 20)[np.rint(z).astype(int) + HALF, np.rint(x).astype(int) + HALF] for ax, az, _r, _b in ASH) * 0.6
 dead = rng.random(x.size) < np.clip(deadness * 0.6, 0.02, 0.75)
 kind = mixed(["arbol_bosque_a", "arbol_bosque_b", "arbol_bosque_c"], x, z, 40, 81)
 for k, name in enumerate(["arbol_bosque_a", "arbol_bosque_b", "arbol_bosque_c"]):
@@ -347,7 +362,7 @@ put("roca_b", x[m & (size >= 0.55)], z[m & (size >= 0.55)], 0.7, 1.7, 0.35, 1)
 
 # boulders breaking up cliff faces
 x, z = candidates(7.5)
-m = (sample(slope, x, z) > 47) & (sample(sd, x, z) < 30) & (rng.random(x.size) < 0.6) & ~((np.abs(x - 10) < 22) & (z < -195))
+m = (sample(slope, x, z) > 47) & (sample(sd, x, z) < 30) & (rng.random(x.size) < 0.6) & ~((np.abs(x - (CRYPT[0] if CRYPT else 1e6)) < 22) & (z < -195))
 put("acantilado", x[m], z[m], 0.8, 1.5, 2.2)
 
 # ---------------------------------------------------------------- rim
@@ -374,6 +389,10 @@ for items in dispersion.values():
         i[1] = round(i[1] + float(ndimage.map_coordinates(moved, [[i[2] + HALF], [i[0] + HALF]], order=1)[0]), 2)
 gz, gx = np.gradient(h)
 slope = np.degrees(np.arccos(1 / np.sqrt(gx * gx + gz * gz + 1)))
+for hx, hz, hr, floor in getattr(L, "HOLES", []):
+    pit = np.hypot(X - hx, Z - hz) < hr
+    h[pit] = floor
+    grass[pit] = 0
 for species in dispersion:
     dispersion[species] = [i for i in dispersion[species] if sample(rim, np.array([i[0]]), np.array([i[2]]))[0] < 0.02]
 
@@ -399,8 +418,9 @@ for k, (name, lo, hi) in enumerate((("flor_a", 0.6, 1.0), ("flor_b", 0.6, 1.0), 
 json.dump(dispersion, open(os.path.join(OUT, "dispersion.json"), "w"))
 json.dump(senderos, open(os.path.join(OUT, "senderos.json"), "w"))
 json.dump({"river": [[round(float(a), 2), round(float(b), 2), round(float(c), 2)] for a, b, c in river[::4]],
-           "river_half": L.RIVER_HALF, "pond": L.POND, "ermita": L.ERMITA_WATER, "bridge": L.BRIDGE,
-           "flats": {k: [v[0], v[1]] for k, v in L.FLATS.items()}}, open(os.path.join(OUT, "poi.json"), "w"))
+           "river_half": L.RIVER_HALF, "pools": [q[:4] for q in POOLS], "bridge": L.BRIDGE,
+           "flats": {k: [v[0], v[1]] for k, v in L.FLATS.items()},
+           "buildings": getattr(L, "BUILDINGS", []), "wall": getattr(L, "WALL", [])}, open(os.path.join(OUT, "poi.json"), "w"))
 
 # ---------------------------------------------------------------- previews: UI map (dark) + debug top-down
 def render(dark):
@@ -422,8 +442,22 @@ def render(dark):
 
 m = render(True)
 dr = ImageDraw.Draw(m)
-dr.rectangle([bx - bwid / 2 + HALF, bz - bl / 2 + HALF, bx + bwid / 2 + HALF, bz + bl / 2 + HALF], fill=(120, 90, 55))
-m.resize((1024, 1024), Image.LANCZOS).save(os.path.join(RAIZ, "assets/regions", rid, "mapa.png"))
+dr.rectangle([bx - deck[0] / 2 + HALF, bz - deck[1] / 2 + HALF, bx + deck[0] / 2 + HALF, bz + deck[1] / 2 + HALF], fill=(120, 90, 55))
+m = m.resize((1024, 1024), Image.LANCZOS)
+if hasattr(L, "BUILDINGS"):  # the town, as ink on parchment
+    big = m.resize((2048, 2048), Image.LANCZOS)
+    dr = ImageDraw.Draw(big)
+    for hx, hz, hr, _floor in getattr(L, "HOLES", []):
+        dr.ellipse([(hx - hr + HALF) * 4, (hz - hr + HALF) * 4, (hx + hr + HALF) * 4, (hz + hr + HALF) * 4], fill=(18, 10, 26), outline=(150, 130, 170), width=5)
+    for kind, x, z, yaw in L.WALL + L.BUILDINGS:
+        bw, bd = L.SIZES[kind]
+        c, sn = math.cos(yaw), math.sin(yaw)
+        pts = [((x + a * bw / 2 * c + b * bd / 2 * sn + HALF) * 4, (z - a * bw / 2 * sn + b * bd / 2 * c + HALF) * 4) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        fill = (34, 32, 38) if kind.startswith(("mur", "mach", "puer")) else ((92, 74, 104) if kind.startswith(("sede", "aguja")) else (64, 58, 66))
+        dr.polygon(pts, fill=fill, outline=(20, 17, 20))
+        dr.line(pts + pts[:1], fill=(150, 134, 116), width=2)
+    m = big.resize((1024, 1024), Image.LANCZOS)
+m.save(os.path.join(RAIZ, "assets/regions", rid, "mapa.png"))
 dbg = render(False).resize((1024, 1024))
 dr = ImageDraw.Draw(dbg)
 for name, pts in dispersion.items():
