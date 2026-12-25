@@ -56,6 +56,10 @@ func on_step(rise: float) -> void:
 	_step_offset -= rise
 	_curr.y += rise
 
+## Dónde está el cuerpo en este cuadro, entre un paso de física y el siguiente.
+func body_position() -> Vector3:
+	return _prev.lerp(_curr, Engine.get_physics_interpolation_fraction()) + Vector3.UP * _step_offset
+
 func add_recoil(pitch_deg: float, yaw_deg: float = 0.0) -> void:
 	_recoil_vel += Vector2(yaw_deg, pitch_deg) * 0.3
 
@@ -82,9 +86,11 @@ func _process(delta: float) -> void:
 	var local_vel := Basis(Vector3.UP, -player.look_yaw) * player.velocity
 	var moving := player.is_on_floor() and player.dodge_left <= 0.0
 	var amount := clampf(Vector2(local_vel.x, local_vel.z).length() / Player.WALK, 0.0, 1.4) if moving else 0.0
+	if player.riding.active():
+		amount *= 1.6 if player.riding.id != &"pantera" else 0.9
 	_bob = lerpf(_bob, amount, 1.0 - exp(-10.0 * delta))
 	var phase := player.stride * PI
-	_roll = lerpf(_roll, -local_vel.x / Player.SPRINT * deg_to_rad(1.6), 1.0 - exp(-8.0 * delta))
+	_roll = lerpf(_roll, -local_vel.x / Player.SPRINT * deg_to_rad(1.6) if not player.riding.active() else player.riding.bank() * 0.45, 1.0 - exp(-8.0 * delta))
 
 	var shake_scale: float = SettingsService.get_value(&"accessibility", &"shake")
 	_trauma = maxf(0.0, _trauma - _trauma_decay * delta)
@@ -92,7 +98,7 @@ func _process(delta: float) -> void:
 	var shake := Vector3(_noise.get_noise_2d(_time * 25.0, 0.0), _noise.get_noise_2d(_time * 25.0, 40.0),
 		_noise.get_noise_2d(_time * 25.0, 80.0)) * s * 0.11
 
-	var eye := Player.EYE_HEIGHT if not player.dead else 0.35
+	var eye := player.riding.eye_height() if not player.dead else 0.35
 	_fov_extra = lerpf(_fov_extra, (7.0 if player.sprinting else 0.0) - aim_zoom, 1.0 - exp(-9.0 * delta))
 	var pos := _prev.lerp(_curr, Engine.get_physics_interpolation_fraction())
 	var basis_now := Basis.from_euler(Vector3(

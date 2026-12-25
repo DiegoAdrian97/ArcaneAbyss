@@ -52,7 +52,7 @@ func has_save(slot: int) -> bool:
 func snapshot() -> Dictionary:
 	var p := GameSession.player
 	if is_instance_valid(p) and p.is_inside_tree() and not SceneRouter.busy:
-		GameSession.world.position = p.global_position
+		GameSession.world.position = p.riding.save_position() if p is Player else p.global_position
 		GameSession.world.yaw = p.global_rotation.y
 	return {"schema": SCHEMA, "saved_at": int(Time.get_unix_time_from_system()),
 		"character": GameSession.character.to_dict(), "world": GameSession.world.to_dict()}

@@ -43,6 +43,7 @@ var dodge_left := 0.0
 var stride := 0.0
 
 var caster: SpellCaster
+var riding: Riding
 ## Para el HUD.
 var ultimate_charge: float:
 	get:
@@ -82,6 +83,9 @@ func _ready() -> void:
 	caster = SpellCaster.new()
 	caster.name = "SpellCaster"
 	add_child(caster)
+	riding = Riding.new()
+	riding.name = "Riding"
+	add_child(riding)
 	look_yaw = rotation.y
 	_tick_look = Vector2(look_yaw, look_pitch)
 	respawn_point = global_transform
@@ -110,7 +114,7 @@ func stamina_ratio() -> float:
 # --- Puntería (no depende de la cámara: sirve a bots y red) ---
 
 func eye_position() -> Vector3:
-	return global_position + Vector3.UP * EYE_HEIGHT
+	return global_position + Vector3.UP * (riding.eye_height() if riding else EYE_HEIGHT)
 
 func aim_basis() -> Basis:
 	return Basis.from_euler(Vector3(look_pitch, look_yaw, 0.0))
@@ -148,10 +152,28 @@ func apply_command(cmd: PlayerCommand, delta: float) -> void:
 	look_yaw = cmd.yaw
 	look_pitch = clampf(cmd.pitch, -PlayerInput.PITCH_LIMIT, PlayerInput.PITCH_LIMIT)
 	rotation.y = look_yaw
+	riding.key(pressed & PlayerCommand.MOUNT != 0, released & PlayerCommand.MOUNT != 0, cmd.has(PlayerCommand.MOUNT), delta)
 	combat.update(cmd, pressed, released, delta)
-	_move(cmd, pressed, delta)
+	if riding.active():
+		_ride(cmd, pressed, delta)
+	else:
+		_move(cmd, pressed, delta)
 	if pressed & PlayerCommand.INTERACT:
 		interactor.interact()
+
+func _ride(cmd: PlayerCommand, pressed: int, delta: float) -> void:
+	riding.drive(cmd, pressed, delta)
+	if not is_on_floor():
+		_fall_speed = maxf(_fall_speed, -velocity.y) if not riding.flying else 0.0
+	move_and_slide()
+	if riding.id == &"buey":
+		_knock = Vector3.ZERO
+	_apply_forces(delta)
+	if riding.active():
+		riding.moved(delta)
+	_after_move(delta)
+	if not riding.flying:
+		_rescue()
 
 func _move(cmd: PlayerCommand, pressed: int, delta: float) -> void:
 	var control := combatant.speed_mult()
@@ -253,7 +275,7 @@ func _start_dodge(wish: Vector3) -> void:
 	AudioService.play(&"esquiva")
 
 ## Sube escalones de hasta STEP_HEIGHT: prueba arriba-adelante-abajo antes de mover.
-func _step_up(delta: float) -> void:
+func _step_up(delta: float, height := STEP_HEIGHT) -> void:
 	var motion := Vector3(velocity.x, 0.0, velocity.z) * delta
 	if motion.length_squared() < 0.000001:
 		return
@@ -261,15 +283,15 @@ func _step_up(delta: float) -> void:
 	var hit := KinematicCollision3D.new()
 	if not test_move(from, motion, hit) or hit.get_normal().y > cos(floor_max_angle):
 		return
-	var up := from.translated(Vector3.UP * STEP_HEIGHT)
+	var up := from.translated(Vector3.UP * height)
 	# Avanzar al menos el radio para apoyar sobre el escalón y no sobre su canto.
 	var forward := motion.normalized() * maxf(motion.length(), 0.12)
-	if test_move(from, Vector3.UP * STEP_HEIGHT) or test_move(up, forward):
+	if test_move(from, Vector3.UP * height) or test_move(up, forward):
 		return
 	var down := KinematicCollision3D.new()
-	if not test_move(up.translated(forward), Vector3.DOWN * STEP_HEIGHT, down) or down.get_normal().y < 0.7:
+	if not test_move(up.translated(forward), Vector3.DOWN * height, down) or down.get_normal().y < 0.7:
 		return
-	var rise := STEP_HEIGHT + down.get_travel().y
+	var rise := height + down.get_travel().y
 	if rise > 0.02:
 		global_position.y += rise
 		head.on_step(rise)
@@ -288,6 +310,8 @@ func _after_move(delta: float) -> void:
 		if _walked > 4.0:
 			_walked = 0.0
 			QuestService.notify(&"tutorial_action", &"mover")
+		if riding.active(): # los pasos son del animal
+			return
 		_step_distance += flat * delta
 		var length := 2.6 if sprinting else 2.0
 		if _step_distance >= length:
@@ -300,8 +324,9 @@ func _land(speed: float) -> void:
 	landed.emit(speed)
 	AudioService.play(&"aterrizaje", null, 0.06, linear_to_db(clampf(speed / 10.0, 0.3, 1.0)))
 	EventBus.noise_made.emit(global_position, clampf(speed, 4.0, 16.0), self)
-	if speed > FALL_SAFE_SPEED and _water == 0:
-		var hit := HitInfo.make(null, combatant.max_health() * (speed - FALL_SAFE_SPEED) * FALL_DAMAGE, &"fisico", [&"dot", &"caida"])
+	var safe := FALL_SAFE_SPEED + (0.0 if not riding.active() else (100.0 if riding.id in [&"pantera", &"grifo"] else 5.0))
+	if speed > safe and _water == 0:
+		var hit := HitInfo.make(null, combatant.max_health() * (speed - safe) * FALL_DAMAGE, &"fisico", [&"dot", &"caida"])
 		hit.can_crit = false
 		hit.blockable = false
 		hit.dodgeable = false

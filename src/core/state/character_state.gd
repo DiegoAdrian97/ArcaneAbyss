@@ -9,7 +9,7 @@ const LOADOUT_KEYS: Array[StringName] = [&"q", &"e", &"rapido_1", &"rapido_2", &
 ## Propiedades simples que se guardan tal cual.
 const PLAIN: Array[StringName] = [&"name", &"level", &"xp", &"attr", &"attr_points", &"talents", &"talent_points",
 	&"resources", &"unsecured", &"runes", &"grimoire", &"loadout", &"professions", &"specialization",
-	&"reputation", &"quests", &"decisions", &"collections", &"recipes", &"pity", &"last_shrine", &"house", &"stats_log", &"consumables"]
+	&"reputation", &"quests", &"decisions", &"collections", &"recipes", &"pity", &"last_shrine", &"house", &"stats_log", &"consumables", &"mount"]
 
 var name: String = "Sin nombre"
 var level: int = 1
@@ -43,6 +43,8 @@ var collections: Dictionary = {}
 var recipes: Array = []
 ## Accesos rápidos de consumibles (teclas consumible_1..3): id de objeto o "".
 var consumables: Array = [&"", &"", &""]
+## Montura elegida (Mounts.IDS).
+var mount: StringName
 var pity: int = 0
 var last_shrine: StringName
 ## {pieces: [{id, pos:[x,y,z], rot}], storage: {}}

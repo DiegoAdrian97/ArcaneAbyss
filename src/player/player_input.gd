@@ -11,7 +11,8 @@ const SKILLS := {&"habilidad_q": PlayerCommand.SKILL_Q, &"habilidad_e": PlayerCo
 	&"rapido_3": PlayerCommand.SLOT_3, &"rapido_4": PlayerCommand.SLOT_4}
 const PLAIN := {&"saltar": PlayerCommand.JUMP, &"atacar": PlayerCommand.ATTACK,
 	&"definitiva": PlayerCommand.ULTIMATE, &"interactuar": PlayerCommand.INTERACT, &"luz": PlayerCommand.LIGHT,
-	&"consumible_1": PlayerCommand.ITEM_1, &"consumible_2": PlayerCommand.ITEM_2, &"consumible_3": PlayerCommand.ITEM_3}
+	&"consumible_1": PlayerCommand.ITEM_1, &"consumible_2": PlayerCommand.ITEM_2, &"consumible_3": PlayerCommand.ITEM_3,
+	&"montura": PlayerCommand.MOUNT}
 
 @onready var player: Player = get_parent() as Player
 

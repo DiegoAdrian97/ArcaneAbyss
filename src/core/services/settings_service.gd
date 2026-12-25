@@ -22,7 +22,7 @@ const ACTIONS := {
 	&"rapido_1": "k:1", &"rapido_2": "k:2", &"rapido_3": "k:3", &"rapido_4": "k:4",
 	&"consumible_1": "k:Z", &"consumible_2": "k:X", &"consumible_3": "k:C",
 	&"interactuar": "k:F", &"luz": "k:V", &"inventario": "k:I", &"grimorio": "k:G", &"talentos": "k:T",
-	&"mapa": "k:M", &"misiones": "k:L", &"personaje": "k:P", &"construir": "k:B", &"pausa": "k:Escape",
+	&"mapa": "k:M", &"misiones": "k:L", &"personaje": "k:P", &"construir": "k:B", &"montura": "k:H", &"pausa": "k:Escape",
 }
 
 ## Tecla libre junto a Shift. En Mac, Ctrl + clic es clic derecho: correr con Ctrl y pegar bloquearía.

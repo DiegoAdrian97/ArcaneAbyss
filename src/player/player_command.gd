@@ -4,7 +4,7 @@ extends RefCounted
 
 enum { JUMP = 1, DODGE = 2, SPRINT = 4, ATTACK = 8, SECONDARY = 16, SKILL_Q = 32, SKILL_E = 64,
 	ULTIMATE = 128, SLOT_1 = 256, SLOT_2 = 512, SLOT_3 = 1024, SLOT_4 = 2048, INTERACT = 4096, LIGHT = 8192,
-	ITEM_1 = 16384, ITEM_2 = 32768, ITEM_3 = 65536 }
+	ITEM_1 = 16384, ITEM_2 = 32768, ITEM_3 = 65536, MOUNT = 131072 }
 
 var tick: int = 0
 ## x = derecha, y = adelante; longitud <= 1.
