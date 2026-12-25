@@ -10,6 +10,7 @@ const FAR_LAND := "res://assets/regions/continente/lejos.scn"
 const TICK := 0.2
 const BUDGET := 3.0 ## ms por cuadro para sumar pedazos de la vecina
 const SIDES := {&"N": Vector3(0, 0, -1), &"S": Vector3(0, 0, 1), &"O": Vector3(-1, 0, 0), &"E": Vector3(1, 0, 0)}
+const MARGIN := 4.0 ## metros adentro de la otra región para que cuente como haber cruzado
 const EDGE := 7.0 ## Hasta dónde se puede volar antes del borde de tierra.
 
 const LOOT := "res://assets/models/env/botin/"
@@ -177,7 +178,8 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(p):
 		return
 	var here := at(p.global_position)
-	if here != &"" and here != GameSession.world.region and regions.has(here):
+	var off := (p.global_position - origin_of(GameSession.world.region)).abs()
+	if here != &"" and here != GameSession.world.region and regions.has(here) and maxf(off.x, off.z) > Region.HALF + MARGIN:
 		World.current.enter_region(here)
 
 ## Pared invisible en cada costado que no da a otra región ya cargada.

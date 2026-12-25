@@ -54,6 +54,7 @@ var _mark := {"kind": "", "t": 0.0}
 var _from: Array[Dictionary] = []
 var _lost: Dictionary = {}
 var _hurt := 0.0
+var _land: Control ## cartel de región a la vista
 var _focus_target: Node
 ## Lugares marcados ahora: {place, kind: mision|entrega|ofrece, followed}. Los comparten brújula, marcas y radar.
 var _goals: Array[Dictionary] = []
@@ -407,7 +408,7 @@ func _on_hint(id: StringName) -> void:
 	if text != "":
 		_tips.step(text, quest)
 
-func _card(head: String, text: String, color: Color) -> void:
+func _card(head: String, text: String, color: Color) -> Control:
 	var box := UiKit.vbox(0)
 	var h := _text(head, 76, UiKit.BONE, UiKit.display(), HORIZONTAL_ALIGNMENT_CENTER)
 	box.add_child(h)
@@ -421,11 +422,14 @@ func _card(head: String, text: String, color: Color) -> void:
 	_expire(box, 4.5)
 	while _cards.get_child_count() > 2:
 		_drop(_cards.get_child(0) as Control)
+	return box
 
 func region_card(id: StringName) -> void:
+	if is_instance_valid(_land) and not _land.is_queued_for_deletion(): # ir y venir por la frontera no apila carteles
+		_drop(_land)
 	var def := Database.get_def(&"region", id) as RegionDefinition
 	var levels := "Niveles %d a %d" % [def.level_min, def.level_max] if def else ""
-	_card(def.display_name if def else UiKit.REGION_NAMES.get(id, String(id).capitalize()), levels, UiKit.BRASS)
+	_land = _card(def.display_name if def else UiKit.REGION_NAMES.get(id, String(id).capitalize()), levels, UiKit.BRASS)
 
 ## Con un diálogo abierto el HUD está tapado y el aviso espera: aparece al cerrarlo.
 func _quest_notice(head: String, id: StringName) -> void:
@@ -598,7 +602,7 @@ func _update_player(_delta: float) -> void:
 	for id: StringName in c.statuses:
 		sig += "%s:%d " % [id, ceili(c.statuses[id].time)]
 	for id: StringName in GameSession.buffs:
-		sig += "%s:%d:%d " % [id, ceili(GameSession.buffs[id].left), GameSession.buff_stacks(id)]
+		sig += "%s:%d:%d:%s " % [id, ceili(GameSession.buffs[id].left), GameSession.buff_stacks(id), GameSession.buffs[id].label]
 	if sig != _status_sig:
 		_status_sig = sig
 		_refresh_statuses(c)
