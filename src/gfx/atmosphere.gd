@@ -222,7 +222,7 @@ func _update(delta: float) -> void:
 	var fog := region.niebla_color
 	if not indoor:
 		fog = region.niebla_color * lerpf(0.3, 1.0, day)
-		fog = fog.lerp(opposite, lerpf(0.45, 0.25, dusk))
+		fog = fog.lerp(opposite, lerpf(0.75, 0.25, dusk)) # de día, el color del cielo al ras: el banco no es una pared
 		fog = fog.lerp(Color(0.34, 0.34, 0.5), dusk * 0.6)
 	if clima == &"ceniza":
 		fog = fog.lerp(Color(0.24, 0.19, 0.16) * lerpf(0.3, 1.0, day), 0.6)
@@ -230,10 +230,18 @@ func _update(delta: float) -> void:
 		# The wound in the sky stains the haze, most at night.
 		fog = fog.lerp(Color(0.5, 0.12, 0.62) * lerpf(0.35, 0.9, day), clampf(region.fractura * lerpf(0.16, 0.035, day), 0.0, 0.3))
 	env.fog_light_color = fog
-	env.fog_density = region.niebla_densidad * _w[1] * lerpf(1.0, 0.42, smoothstep(12.0, 55.0, altitude))
+	var alto := smoothstep(12.0, 55.0, altitude)
 	env.fog_height = region.niebla_altura
 	env.fog_height_density = region.niebla_altura_densidad * _w[1]
-	env.fog_sun_scatter = 0.0 if indoor else lerpf(0.12, 0.3, dusk) * (1.0 - overcast)
+	# De noche la luna no enciende el banco de niebla.
+	env.fog_sun_scatter = 0.0 if indoor else lerpf(0.12, 0.3, dusk) * (1.0 - overcast) * (1.0 - night * 0.8)
+	if indoor:
+		env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
+		env.fog_density = region.niebla_densidad * _w[1] * lerpf(1.0, 0.42, alto)
+		env.fog_aerial_perspective = 0.3
+		env.fog_sky_affect = 0.12
+	else:
+		_niebla_exterior(cam.far if cam != null else 1500.0, alto, fog)
 	# Thin air at noon, thicker shafts when the sun is low.
 	env.volumetric_fog_density = region.volumetrica * _w[2] * (1.0 if indoor else lerpf(1.0, 0.45, smoothstep(0.2, 0.6, elev)))
 	env.volumetric_fog_albedo = region.volumetrica_albedo
@@ -271,6 +279,41 @@ func _update(delta: float) -> void:
 
 	_update_lightning(delta, outdoor)
 	_update_post(delta, player)
+
+
+## Niebla por distancia que llega al 100 % antes del corte de la cámara, y el mismo color en el cielo
+## (cielo.gdshader) y en los jirones de la malla lejana (lejos.gdshader).
+func _niebla_exterior(corte: float, alto: float, color: Color) -> void:
+	var fin := minf(corte * 0.93, 1400.0)
+	var densidad := region.niebla_densidad * _w[1]
+	# Desde el suelo: la curva que se parece a la exponencial de siempre a 200 m, sin pasarse a 50 m.
+	var suelo := maxf(_curva(densidad, minf(200.0, fin * 0.4), fin), _curva(densidad, minf(50.0, fin * 0.1), fin))
+	# Volando: aire limpio y un banco que se cierra a lo lejos (más cerca cuanto más espeso el clima).
+	var cielo_abierto := clampf(1.45 * sqrt(0.0048 / maxf(densidad, 0.0001)), 0.5, 1.6)
+	env.fog_mode = Environment.FOG_MODE_DEPTH
+	env.fog_depth_begin = 0.0
+	env.fog_depth_end = fin
+	env.fog_depth_curve = lerpf(suelo, cielo_abierto, alto)
+	env.fog_density = 1.0
+	env.fog_aerial_perspective = 0.0 # el cielo borroso no se puede repetir en cielo.gdshader
+	env.fog_sky_affect = 0.0 # el cielo pone su propia neblina
+
+	_sky_mat.set_shader_parameter(&"niebla", color)
+	_sky_mat.set_shader_parameter(&"niebla_alto", 0.075 * clampf(sqrt(_w[1]), 1.0, 1.8))
+	# Lo que Godot le suma a la niebla hacia el sol y la luna (fog_sun_scatter).
+	var i := 0
+	for l: DirectionalLight3D in [sun, moon]:
+		var c := l.light_color.srgb_to_linear() * (l.light_energy * PI * env.fog_sun_scatter if l.visible else 0.0)
+		_sky_mat.set_shader_parameter([&"brillo_sol", &"brillo_luna"][i], Vector3(c.r, c.g, c.b))
+		_sky_mat.set_shader_parameter([&"brillo_sol_dir", &"brillo_luna_dir"][i], l.basis.z)
+		i += 1
+	RenderingServer.global_shader_parameter_set(&"g_niebla", color)
+
+
+## Exponente de la niebla por profundidad (pow(smoothstep(0, fin, d), curva)) que a `r` metros iguala a 1 - exp(-r * densidad).
+static func _curva(densidad: float, r: float, fin: float) -> float:
+	var f := clampf(1.0 - exp(-r * densidad), 0.0001, 0.999)
+	return log(f) / log(smoothstep(0.0, fin, r))
 
 
 func _update_lightning(delta: float, outdoor: float) -> void:

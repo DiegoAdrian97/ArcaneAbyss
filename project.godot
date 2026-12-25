@@ -93,6 +93,10 @@ g_pasto_dist={
 "type": "float",
 "value": 45.0
 }
+g_niebla={
+"type": "color",
+"value": Color(0.45, 0.5, 0.55, 1)
+}
 g_ruido={
 "type": "sampler2D",
 "value": ""

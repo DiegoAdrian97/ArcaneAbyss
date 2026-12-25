@@ -25,6 +25,13 @@ uniform float fractura_largo = 0.75;
 uniform vec3 fractura_color : source_color = vec3(1.0, 0.18, 0.70);
 uniform vec3 fractura_color2 : source_color = vec3(0.42, 0.12, 0.95);
 uniform float destello = 0.0;
+// Banco de niebla del horizonte: el mismo color al que llega la niebla de la geometría.
+uniform vec3 niebla : source_color = vec3(0.45, 0.50, 0.55);
+uniform float niebla_alto = 0.075; // alto medio del banco (seno del ángulo)
+uniform vec3 brillo_sol = vec3(0.0); // lineal: lo que fog_sun_scatter suma a la niebla
+uniform vec3 brillo_sol_dir = vec3(0.0, 1.0, 0.0);
+uniform vec3 brillo_luna = vec3(0.0);
+uniform vec3 brillo_luna_dir = vec3(0.0, 1.0, 0.0);
 
 float cloud_density(vec2 p) {
 	float v = ruido(p * 0.11).r * 0.55;
@@ -145,6 +152,15 @@ void sky() {
 		// Clouds drifting past the wound catch its light.
 		vec3 cloud_col = c.rgb + mix(fractura_color2, fractura_color, 0.45) * bleed * fractura * 0.55;
 		col = mix(col, cloud_col, c.a * (1.0 - smoothstep(0.02, 0.0, d.y)));
+		// Tapa también sol, luna, estrellas y Fractura. En los reflejos queda el suelo oscuro de siempre.
+		if (!AT_CUBEMAP_PASS && d.y < niebla_alto * 1.6) {
+			// d.xz y no el ángulo: da la vuelta sin costura.
+			float n = ruido(d.xz * 1.1 + vec2(d.y * 2.0) + TIME * vec2(0.0012, 0.0007)).r;
+			float borde = niebla_alto * clamp(1.0 + (n - 0.5) * 2.4, 0.4, 1.6);
+			vec3 banco = niebla + brillo_sol * pow(max(dot(d, brillo_sol_dir), 0.0), 8.0)
+				+ brillo_luna * pow(max(dot(d, brillo_luna_dir), 0.0), 8.0);
+			col = mix(col, banco, 1.0 - smoothstep(0.0, borde, d.y));
+		}
 		col += vec3(0.55, 0.6, 0.85) * destello * (0.4 + c.a * 1.4);
 		COLOR = col;
 	}
