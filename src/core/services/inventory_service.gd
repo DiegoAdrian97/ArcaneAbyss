@@ -286,7 +286,11 @@ func _move(uid: String, from: Array[ItemInstance], to: Array[ItemInstance], size
 func _sold_key(npc_id: StringName, it: ItemInstance) -> StringName:
 	return StringName("%s:%d:%s:%s" % [npc_id, GameSession.world.day, it.base_id, it.uid])
 
-## Inventario del mercader para el día actual (determinista), sin lo ya comprado.
+## Pociones de vida y maná: quien las vende las tiene siempre y no se agotan.
+func _always_sold(base_id: StringName) -> bool:
+	return base_id.begins_with("pocion_vida") or base_id.begins_with("pocion_mana")
+
+## Inventario del mercader para el día actual (determinista), sin repetidos ni lo ya comprado.
 func merchant_stock(npc_id: StringName) -> Array[ItemInstance]:
 	var out: Array[ItemInstance] = []
 	var npc := Database.get_def(&"npc", npc_id) as NpcDefinition
@@ -298,15 +302,20 @@ func merchant_stock(npc_id: StringName) -> Array[ItemInstance]:
 	if npc.stock.has(LootService.SETS_OF_DAY):
 		goods = LootService.sets_of_day(day, _c.level)
 	else:
-		for i in npc.stock_size:
-			goods.append(npc.stock[rng.randi() % npc.stock.size()])
+		var rest: Array[StringName] = []
+		for base: StringName in npc.stock:
+			var list := goods if _always_sold(base) else rest
+			if not list.has(base):
+				list.append(base)
+		while goods.size() < npc.stock_size and not rest.is_empty():
+			goods.append(rest.pop_at(rng.randi() % rest.size()))
 	for base in goods:
 		var rarity := &"magico" if rng.randf() < 0.25 else &"comun"
 		var d := Database.get_def(&"item", base) as ItemDefinition
 		if d == null:
 			continue
 		var it := LootService.make_item(base, _c.level, rarity if d.slot != &"" else &"comun", rng)
-		if not GameSession.world.merchant_day.get(_sold_key(npc_id, it), false):
+		if _always_sold(base) or not GameSession.world.merchant_day.get(_sold_key(npc_id, it), false):
 			out.append(it)
 	return out
 
@@ -318,10 +327,14 @@ func buy(npc_id: StringName, uid: String) -> StringName:
 		if GameSession.resource(&"oro") < price:
 			return &"sin_oro"
 		var sold_key := _sold_key(npc_id, it)
+		var endless := _always_sold(it.base_id)
+		if endless:
+			it.uid = LootService.new_uid() # el del stock es fijo por el día: cada compra es otro objeto
 		if not add(it):
 			return &"inventario_lleno"
 		GameSession.spend_resources({&"oro": price})
-		GameSession.world.merchant_day[sold_key] = true
+		if not endless:
+			GameSession.world.merchant_day[sold_key] = true
 		return &""
 	return &"no_existe"
 

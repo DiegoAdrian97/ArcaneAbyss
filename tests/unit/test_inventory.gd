@@ -149,3 +149,45 @@ func test_use_consumables() -> void:
 	GameSession._process(2.0)
 	eq(GameSession.stats.get_stat(&"resist_fuego"), 0.0, "vence")
 	GameSession.player = null
+
+func test_merchant_no_repeats_and_potions() -> void:
+	GameSession.character.level = 30
+	var bases := func(npc_id: StringName) -> Array:
+		return InventoryService.merchant_stock(npc_id).map(func(i: ItemInstance) -> StringName: return i.base_id)
+	var bad: Array[String] = []
+	for npc: NpcDefinition in Database.all(&"npc"):
+		for day in range(1, 31):
+			if npc.stock.is_empty():
+				break
+			GameSession.world.day = day
+			var sold: Array = bases.call(npc.id)
+			var repeated := sold.any(func(b: StringName) -> bool: return sold.count(b) > 1)
+			var missing := npc.stock.any(func(b: StringName) -> bool:
+				return (b.begins_with("pocion_vida") or b.begins_with("pocion_mana")) and not sold.has(b))
+			if sold.is_empty() or repeated or missing:
+				bad.append("%s día %d %s" % [npc.id, day, sold])
+	eq(bad, [] as Array[String], "sin repetidos y con todas las pociones")
+
+	GameSession.character.resources[&"oro"] = 100000
+	var offer := func(npc_id: StringName, base: StringName) -> ItemInstance:
+		for i: ItemInstance in InventoryService.merchant_stock(npc_id):
+			if i.base_id == base:
+				return i
+		return null
+	var potion: ItemInstance = offer.call(&"lio", &"pocion_vida")
+	var gold := GameSession.resource(&"oro")
+	for i in 3:
+		eq(InventoryService.buy(&"lio", potion.uid), &"", "compra %d" % i)
+	eq(gold - GameSession.resource(&"oro"), 3 * potion.buy_price(), "cobra 3 veces")
+	eq(InventoryService.count_of(&"pocion_vida"), 3, "3 unidades")
+	ok(offer.call(&"lio", &"pocion_vida") != null, "sigue en venta")
+	# Con la pila llena, la compra siguiente abre otra con uid propio.
+	for i in 9:
+		InventoryService.buy(&"lio", potion.uid)
+	var uids := GameSession.character.inventory.map(func(i: ItemInstance) -> String: return i.uid)
+	eq(uids.size(), 2, "dos pilas")
+	ok(uids[0] != uids[1] and not uids.has(potion.uid), "uids propios")
+
+	var weapon: ItemInstance = offer.call(&"olmo", &"espada_hierro")
+	eq(InventoryService.buy(&"olmo", weapon.uid), &"", "arma")
+	eq(offer.call(&"olmo", &"espada_hierro"), null, "el arma se agota")
