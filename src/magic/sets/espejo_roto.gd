@@ -11,7 +11,7 @@ var _shards: Array[Node3D] = []
 func raw_hit(target: Combatant, h: HitInfo, r: HitResult) -> void:
 	if h.tags.has(&"hechizo") and not target.dead and chance(TWICE):
 		SpellVfx.spark(target.aim_point(), h.element, 1.0)
-		fx.strike(target, r.final, h.element)
+		echo(target, r.final, h.element)
 	if n >= 6 and _shards.size() >= TOP:
 		_fire(target)
 

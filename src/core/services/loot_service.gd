@@ -140,12 +140,12 @@ static func sets_of_day(day: int, level: int, n: int = 2) -> Array[StringName]:
 
 ## Una pieza de conjunto para ese nivel, o null. SET_FOCUS de las veces sale de un conjunto ya empezado; si no, de
 ## cualquiera que le toque, pesando más los de nivel cercano. Repetida solo si no queda ninguna que le falte.
-static func make_set_piece(level: int, rng: RandomNumberGenerator, which: StringName = &"") -> ItemInstance:
+static func make_set_piece(level: int, rng: RandomNumberGenerator, which: StringName = &"", dropped: Array[ItemInstance] = []) -> ItemInstance:
 	var own := {}
 	var mine := {}
 	var c := GameSession.character
 	if c:
-		for it: ItemInstance in c.equipment.values() + c.inventory + c.stash:
+		for it: ItemInstance in c.equipment.values() + c.inventory + c.stash + dropped:
 			var d := it.definition()
 			if d and d.collection != &"":
 				own[it.base_id] = true
@@ -181,7 +181,7 @@ static func table_for(enemy_id: StringName, region: StringName, level: int) -> L
 
 ## Un objeto elegible según tabla, nivel y rareza.
 static func roll_item(table: LootTable, level: int, rng: RandomNumberGenerator, pity: int = 0,
-		magic_find: float = 0.0, source: StringName = &"") -> ItemInstance:
+		magic_find: float = 0.0, source: StringName = &"", dropped: Array[ItemInstance] = []) -> ItemInstance:
 	var rarity := roll_rarity(rng, pity, magic_find)
 	if rarity == &"legendario" or rarity == &"mitico":
 		var leg := _pick_legendary(rarity == &"mitico", level, source, &"", rng)
@@ -189,7 +189,7 @@ static func roll_item(table: LootTable, level: int, rng: RandomNumberGenerator, 
 			return make_item(leg.item_base, level, rarity, rng, leg.id)
 		rarity = &"raro"
 	if rarity == &"conjunto":
-		var piece := make_set_piece(level, rng)
+		var piece := make_set_piece(level, rng, &"", dropped)
 		if piece:
 			return piece
 		rarity = &"raro"
@@ -222,12 +222,12 @@ static func drop(info: Dictionary, rng: RandomNumberGenerator, region: StringNam
 	var n := 3 if boss else (1 if elite or rng.randf() < table.drop_chance else 0)
 	var items: Array[ItemInstance] = []
 	for i in n:
-		var it := roll_item(table, level, rng, pity, magic_find, id)
+		var it := roll_item(table, level, rng, pity, magic_find, id, items)
 		if it:
 			items.append(it)
 	# Los que tienen nombre siempre dejan una pieza de conjunto; los de élite, una de cada tres.
 	if boss or info.get("named", false) or (elite and rng.randf() < ELITE_SET):
-		var piece := make_set_piece(level, rng)
+		var piece := make_set_piece(level, rng, &"", items)
 		if piece:
 			items.append(piece)
 	var res := {}

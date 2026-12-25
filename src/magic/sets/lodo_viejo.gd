@@ -11,7 +11,7 @@ const DOSE := 0.2 ## veneno por toque, en partes del poder; se acumula hasta cin
 const SLOW := 40.0
 const FIGHT := 14.0
 const HEAL := 0.02
-const BONUS := 25.0
+const BONUS := 35.0
 
 var _puddles: Array[Dictionary] = []
 var _walked := 0.0

@@ -16,7 +16,7 @@ flag_bonuses = {
 texts = {
 2: "+15 % de daño de hielo y +20 % de daño a los helados y congelados.",
 4: "Cada tercer golpe suelta un carámbano que sigue de largo 10 m, hiela y pega a todos en la línea.",
-6: "Matar a un helado deja su estatua 4 s: los enemigos le pegan a ella y al final estalla en hielo."
+6: "Matar a un helado deja su estatua 4 s: los enemigos le pegan a ella y al final estalla en hielo. Hasta 3 a la vez."
 }
 gear = true
 min_level = 7

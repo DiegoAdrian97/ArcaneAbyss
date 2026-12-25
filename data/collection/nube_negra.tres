@@ -16,7 +16,7 @@ flag_bonuses = {
 texts = {
 2: "+25 % de daño de electricidad.",
 4: "Te sigue una nube que cada 2 s fulmina a alguien cercano por el 180 % de tu poder.",
-6: "Tus críticos la hacen descargar en el acto. Cada tercer rayo es en área y pega el doble."
+6: "Tus críticos la hacen descargar en el acto, hasta dos veces por segundo. Cada tercer rayo es en área y pega el doble."
 }
 gear = true
 min_level = 22

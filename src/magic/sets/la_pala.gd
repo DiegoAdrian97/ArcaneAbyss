@@ -30,7 +30,7 @@ func taken(h: HitInfo, amount: float) -> float:
 	return amount * (1.0 - SHARE)
 
 func hit(target: Combatant, h: HitInfo, _r: HitResult) -> void:
-	if n < 6 or not h.tags.has(&"pesado"):
+	if n < 6 or not h.tags.has(&"pesado") or not cool(&"cj_la_pala_6", 0.3): # una vez por golpe, no por enemigo tocado
 		return
 	if animas().is_empty():
 		_raise(pos() + Vector3(1.0, 0.0, 0.0))

@@ -831,6 +831,8 @@ func m4_m5() -> void:
 		if i % 60 == 59: # algún invocado que nos siguió desde otra sala
 			await clear_around(player.global_position, 8.0)
 		await frames(1)
+	if dungeon.room_at(player.global_position) != there: # persiguiendo a un enemigo el bot salta por la navmesh, que cruza las rejas cerradas
+		await teleport(room_center(there))
 	await use(rest, "santuario de la cripta")
 	await frames(10)
 	check(GameSession.world.shrines.has(&"cripta/santuario"), "santuario de la cripta activado", "en combate %s, santuarios %s, cerca %s" % [GameSession.in_combat, GameSession.world.shrines.keys(),

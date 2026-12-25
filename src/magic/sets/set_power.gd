@@ -26,7 +26,9 @@ func boost(_target: Combatant, _hit: HitInfo) -> float: return 1.0
 func taken(_hit: HitInfo, amount: float) -> float: return amount
 func last_stand() -> bool: return false
 func overheal(_amount: float) -> void: pass
+func prepare(_spec: SpellSpec) -> void: pass ## justo antes de que salga: es la copia de este lanzamiento
 func can_pay_blood() -> bool: return false
+func bleed(_cost: float) -> bool: return false ## paga con vida el maná que falta
 func pay_blood(spec: SpellSpec, _cost: float) -> SpellSpec: return spec
 
 func off() -> void:
@@ -55,6 +57,11 @@ func foes(radius: float, at := Vector3.INF) -> Array[Combatant]:
 func strike(target: Combatant, amount: float, element: StringName, statuses: Array = []) -> void:
 	if is_instance_valid(target) and not target.dead and target.faction == Combatant.Faction.ENEMY:
 		fx.strike(target, amount * (1.0 + me.stats.get_stat(StringName("dano_%s_pct" % element)) / 100.0), element, statuses)
+
+## Repite una parte de un golpe ya resuelto: no vuelve a sumar bonos.
+func echo(target: Combatant, amount: float, element: StringName) -> void:
+	if is_instance_valid(target) and not target.dead and target.faction == Combatant.Faction.ENEMY:
+		fx.strike(target, amount, element, [], [&"reflejo", &"eco"])
 
 func blast(element: StringName, at: Vector3, radius: float, amount: float, statuses: Array = []) -> void:
 	fx.later(element, at, radius * (1.0 + me.stats.get_stat(&"radio_area_pct") / 100.0), amount, statuses)

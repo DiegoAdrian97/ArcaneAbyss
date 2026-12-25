@@ -14,7 +14,7 @@ flag_bonuses = {
 texts = {
 2: "+50 % de daño a enemigos con menos del 35 % de vida.",
 4: "Cada muerte devuelve 25 % de la resistencia y 15 de maná.",
-6: "Al que sangra y baja del 12 % de vida lo ejecutás (a los jefes no) y su sangre hace sangrar a los de al lado."
+6: "Tu golpe ejecuta al que sangra y tiene menos del 12 % de vida (a los jefes no) y su sangre hace sangrar a los de al lado."
 }
 gear = true
 min_level = 15

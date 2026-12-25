@@ -14,7 +14,7 @@ flag_bonuses = {
 texts = {
 2: "Los envenenados te pegan 20 % menos.",
 4: "En combate, caminar deja un charco de veneno cada 3 m (4 s, hasta 5) que envenena y frena a quien lo pisa.",
-6: "Parado sobre tus charcos recuperás 2 % de vida por segundo y pegás 25 % más."
+6: "Parado sobre tus charcos recuperás 2 % de vida por segundo y pegás 35 % más."
 }
 gear = true
 min_level = 16

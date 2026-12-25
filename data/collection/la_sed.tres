@@ -15,7 +15,7 @@ flag_bonuses = {
 }
 texts = {
 2: "4 % de robo de vida. Tus golpes dejan sangrando por el 40 % de lo que pegan.",
-4: "Con menos de media vida: +35 % de todo el daño y el doble de robo de vida.",
+4: "Con menos de media vida: +35 % de todo el daño y otro 4 % de robo de vida.",
 6: "Lo que te curarías de más se vuelve escudo de sangre, hasta el 25 % de tu vida. Si se rompe, estalla por el triple."
 }
 gear = true

@@ -65,7 +65,7 @@ func step(delta: float) -> void:
 	_acc += delta
 	if _acc >= spec.tick - 0.0001:
 		_acc -= spec.tick
-		if upkeep > 0.0 and not caster.spend_mana(upkeep):
+		if upkeep > 0.0 and not caster.spend_mana(upkeep) and not (caster.gear and caster.gear.bleed(upkeep)):
 			_end()
 			return
 		_tick()

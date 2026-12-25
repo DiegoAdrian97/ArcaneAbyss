@@ -23,11 +23,16 @@ func step(_delta: float) -> void:
 func can_pay_blood() -> bool:
 	return n >= 4
 
-func pay_blood(spec: SpellSpec, cost: float) -> SpellSpec:
+func bleed(cost: float) -> bool:
 	if n < 4:
-		return spec
+		return false
 	me.health = maxf(1.0, me.health - cost * PRICE)
 	me.health_changed.emit(me.health, me.max_health())
+	return true
+
+func pay_blood(spec: SpellSpec, cost: float) -> SpellSpec:
+	if not bleed(cost):
+		return spec
 	var s := MagicUtil.copy_spec(spec)
 	s.damage *= BLOOD_DAMAGE
 	s.statuses.append(over_time(&"sangrado", s.damage * BLEED, SECONDS))

@@ -26,7 +26,7 @@ func hit(target: Combatant, _hit: HitInfo, r: HitResult) -> void:
 		if f != target and left > 0:
 			left -= 1
 			arc(&"electricidad", target.aim_point(), f.aim_point())
-			strike(f, r.final * JUMP, &"electricidad")
+			echo(f, r.final * JUMP, &"electricidad")
 
 func step(delta: float) -> void:
 	if _current > 0 and not GameSession.buffs.has(&"cj_dinamo_4"):

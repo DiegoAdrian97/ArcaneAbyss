@@ -282,6 +282,10 @@ func _move(uid: String, from: Array[ItemInstance], to: Array[ItemInstance], size
 
 # --- Comercio ---
 
+## Con la pieza, no solo el lugar en la lista: los conjuntos del día cambian si subís de nivel.
+func _sold_key(npc_id: StringName, it: ItemInstance) -> StringName:
+	return StringName("%s:%d:%s:%s" % [npc_id, GameSession.world.day, it.base_id, it.uid])
+
 ## Inventario del mercader para el día actual (determinista), sin lo ya comprado.
 func merchant_stock(npc_id: StringName) -> Array[ItemInstance]:
 	var out: Array[ItemInstance] = []
@@ -302,7 +306,7 @@ func merchant_stock(npc_id: StringName) -> Array[ItemInstance]:
 		if d == null:
 			continue
 		var it := LootService.make_item(base, _c.level, rarity if d.slot != &"" else &"comun", rng)
-		if not GameSession.world.merchant_day.get(StringName("%s:%d:%s" % [npc_id, day, it.uid]), false):
+		if not GameSession.world.merchant_day.get(_sold_key(npc_id, it), false):
 			out.append(it)
 	return out
 
@@ -313,7 +317,7 @@ func buy(npc_id: StringName, uid: String) -> StringName:
 		var price := it.buy_price()
 		if GameSession.resource(&"oro") < price:
 			return &"sin_oro"
-		var sold_key := StringName("%s:%d:%s" % [npc_id, GameSession.world.day, uid])
+		var sold_key := _sold_key(npc_id, it)
 		if not add(it):
 			return &"inventario_lleno"
 		GameSession.spend_resources({&"oro": price})

@@ -15,7 +15,7 @@ flag_bonuses = {
 }
 texts = {
 2: "+20 % de daño de fuego y +20 % de radio de área.",
-4: "Tus golpes pegan una mecha: a los 2 s explota por el 30 % de lo que ese enemigo perdió mientras tanto.",
+4: "Tus golpes pegan una mecha: a los 2 s explota por el 30 % de lo que ese enemigo perdió mientras tanto. Hasta 8 a la vez.",
 6: "Cada mecha que explota prende hasta dos más en los de al lado. Las de segunda mano ya no prenden otras."
 }
 gear = true

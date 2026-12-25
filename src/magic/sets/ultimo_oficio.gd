@@ -25,4 +25,4 @@ func raw_hit(target: Combatant, _hit: HitInfo, _r: HitResult) -> void:
 	for f: Combatant in foes(RADIUS, target.world_position()):
 		if f != target:
 			afflict(f, &"sangrado", power() * BLEED, SECONDS)
-	strike(target, (target.health + target.shield) * 20.0, &"fisico_dot")
+	fx.strike(target, target.health + target.shield + 1.0, &"fisico_dot", [], [&"reflejo", &"dot"]) # justo lo que le queda: de más cargaría la definitiva

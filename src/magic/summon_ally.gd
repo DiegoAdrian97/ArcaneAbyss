@@ -33,9 +33,10 @@ static func of(owner_c: Combatant) -> Array:
 		func(n: Node) -> bool: return (n as SummonAlly).master == owner_c and not (n as SummonAlly)._gone)
 
 static func summon(owner_c: Combatant, at: Vector3) -> SummonAlly:
-	var mine := of(owner_c)
-	for i in mine.size() - cap_of(owner_c) + 1:
-		(mine[i] as SummonAlly).expire()
+	var all := of(owner_c)
+	var plain := all.filter(func(o: SummonAlly) -> bool: return o.splash <= 0.0 and o.left < INF) # ni el gigante ni el títere ceden su lugar
+	for i in mini(plain.size(), all.size() - cap_of(owner_c) + 1):
+		(plain[i] as SummonAlly).expire()
 	var a := _make(owner_c, at, 40.0 + 12.0 * owner_c.level, SpellVfx.color_of(&"oscuridad"))
 	a.add_to_group(&"summons")
 	SpellVfx.summon(&"oscuridad", at)

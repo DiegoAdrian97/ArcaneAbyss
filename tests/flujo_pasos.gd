@@ -115,13 +115,21 @@ func _ready() -> void:
 				blow.can_crit = false
 				prey.combatant.receive(blow)
 				await _frames(maxi(1, v.to_int()))
+			"vida": # al último enemigo, para que aguante la toma
+				for n: Node in World.current.actors.find_children("*", "CharacterBody3D", true, false):
+					if n is Enemy:
+						(n as Enemy).combatant.stats.set_base(&"vida_max", v.to_float())
+						(n as Enemy).combatant.refill()
 			"pegar": # n golpes de arma y hechizos alternados del jugador al último enemigo, con tiempo entre uno y otro
 				for i in v.to_int():
 					var prey := World.current.actors.find_children("*", "CharacterBody3D", true, false).filter(func(n: Node) -> bool: return n is Enemy and not n.combatant.dead)
 					if prey.is_empty():
 						break
 					var spell := i % 2 == 1
-					var hit := HitInfo.make(World.current.player.combatant, 40.0, &"fuego" if spell else &"fisico", [&"hechizo"] if spell else [&"arma", &"melee"])
+					var tags: Array[StringName] = [&"hechizo"]
+					if not spell:
+						tags = [&"arma", &"melee"]
+					var hit := HitInfo.make(World.current.player.combatant, 40.0, &"fuego" if spell else &"fisico", tags)
 					(prey.back() as Enemy).combatant.receive(hit)
 					await _frames(3)
 			"estallido": # elemento: el estallido del conjunto, delante del jugador

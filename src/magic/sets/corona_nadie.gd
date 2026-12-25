@@ -23,8 +23,7 @@ func _merged() -> bool:
 func kill(target: Combatant, _hit: HitInfo) -> void:
 	if n < 4:
 		return
-	if not _merged(): # el tope echaría justo al grande
-		_mine.append(raise_anima(target.world_position()))
+	_mine.append(raise_anima(target.world_position()))
 	_grown = mini(_grown + 1, TOP)
 	buff(&"cj_corona_nadie_4", {}, 3600.0, "Cortejo", _grown)
 
@@ -35,14 +34,13 @@ func step(delta: float) -> void:
 	delta = _tick
 	_tick = 0.0
 	if n >= 6:
+		_wait -= delta
 		if _merged():
 			_left -= delta
 			if _left <= 0.0:
 				dismiss(_giant)
-		else:
-			_wait -= delta
-			if _wait <= 0.0 and not animas().is_empty():
-				_merge()
+		elif _wait <= 0.0 and not animas().is_empty():
+			_merge()
 	if n >= 4:
 		for a: SummonAlly in animas():
 			var big: bool = a == _giant

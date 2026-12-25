@@ -93,11 +93,12 @@ func resolve(hit: HitInfo) -> HitResult:
 			var cd := s.stats.get_stat(&"critico_dano")
 			amount *= (cd if cd > 0.0 else 150.0) / 100.0
 		amount *= _source_bonus(s, t, hit)
-	if s and s.gear and not dot:
+	var echo := hit.tags.has(&"eco") # parte de un golpe que ya trae estos bonos
+	if s and s.gear and not dot and not echo:
 		amount *= s.gear.boost(t, hit)
 	for id: StringName in t.statuses:
 		var sd := Database.get_def(&"status", id) as StatusDefinition
-		if sd:
+		if sd and not echo:
 			amount *= sd.damage_taken_mult
 	if t.faction == Combatant.Faction.PLAYER and s and s.faction == Combatant.Faction.ENEMY:
 		amount *= Formulas.DIFF_DAMAGE_TAKEN.get(GameSession.difficulty, 1.0)

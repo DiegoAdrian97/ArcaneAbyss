@@ -17,7 +17,7 @@ var _touched: Dictionary[int, Dictionary] = {} ## enemigo -> {elemento: cuándo}
 
 func raw_hit(target: Combatant, h: HitInfo, r: HitResult) -> void:
 	if h.tags.has(&"arma"):
-		strike(target, r.final * PART, ORDER[_turn])
+		echo(target, r.final * PART, ORDER[_turn])
 
 func boost(target: Combatant, h: HitInfo) -> float:
 	if n < 6:
@@ -30,7 +30,7 @@ func boost(target: Combatant, h: HitInfo) -> float:
 func step(delta: float) -> void:
 	_left -= delta
 	if _left <= 0.0:
-		if n >= 4:
+		if n >= 4 and not foes(RADIUS).is_empty():
 			blast(ORDER[_turn], pos(), RADIUS, power() * BLAST)
 		_turn = (_turn + 1) % ORDER.size()
 		_left = TURN

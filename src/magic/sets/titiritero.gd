@@ -4,6 +4,7 @@ extends SetPower
 const SHARE := 0.25
 const BACK := 3.0
 const TICK := 0.2
+const FAR := 12.0
 
 var _puppet: Variant = null
 var _wait := 0.0
@@ -21,7 +22,7 @@ func hit(target: Combatant, _hit: HitInfo, r: HitResult) -> void:
 	for a: SummonAlly in animas():
 		if not target.dead:
 			arc(&"oscuridad", a.combatant.aim_point(), target.aim_point())
-			strike(target, r.final * SHARE, &"oscuridad")
+			echo(target, r.final * SHARE, &"oscuridad")
 
 func step(delta: float) -> void:
 	_tick += delta
@@ -35,6 +36,8 @@ func step(delta: float) -> void:
 			_puppet = raise_anima(pos() + Vector3(1.2, 0.0, 0.5))
 			(_puppet as SummonAlly).left = INF
 			_wait = BACK
+	elif (_puppet as SummonAlly).global_position.distance_to(pos()) > FAR: # no sabe subir ni rodear: vuelve al lado
+		(_puppet as SummonAlly).global_position = pos() + Vector3(1.2, 0.0, 0.5)
 	if n < 6:
 		return
 	var now: Dictionary[int, Vector3] = {}

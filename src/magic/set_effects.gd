@@ -128,8 +128,15 @@ func overheal(amount: float) -> void:
 	for p: SetPower in powers.values():
 		p.overheal(amount)
 
+func prepare(spec: SpellSpec) -> void:
+	for p: SetPower in powers.values():
+		p.prepare(spec)
+
 func can_pay_blood() -> bool:
 	return powers.values().any(func(p: SetPower) -> bool: return p.can_pay_blood())
+
+func bleed(cost: float) -> bool:
+	return powers.values().any(func(p: SetPower) -> bool: return p.bleed(cost))
 
 func pay_blood(spec: SpellSpec, cost: float) -> SpellSpec:
 	for p: SetPower in powers.values():

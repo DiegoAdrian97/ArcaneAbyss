@@ -83,7 +83,7 @@ func test_lodo_viejo() -> void:
 	p._drop_puddle(me.body().position)
 	me.health = me.max_health() * 0.5
 	_wait(me, 0.5)
-	ok(me.health > me.max_health() * 0.5 and GameSession.stats.get_stat(&"dano_total_pct") >= 25.0, "en el lodo cura y pega más")
+	ok(me.health > me.max_health() * 0.5 and GameSession.stats.get_stat(&"dano_total_pct") >= 35.0, "en el lodo cura y pega más")
 	_clean(me, &"lodo_viejo")
 
 func test_muda_serpiente() -> void:
@@ -143,8 +143,11 @@ func test_ultimo_oficio() -> void:
 	var c := _foe(Vector3(1, 0, -5), 1000.0)
 	b.apply_status(&"sangrado", 5.0, 1.0, me)
 	b.health = 100.0
+	var worst: Array[float] = [0.0]
+	b.damaged.connect(func(_h: HitInfo, r: HitResult) -> void: worst[0] = maxf(worst[0], r.final))
 	_hit(me, b, 10.0)
 	ok(b.dead and c.has_status(&"sangrado"), "ejecuta y contagia la sangre")
+	ok(worst[0] <= 101.0, "sin pegar de más: cargaría la definitiva")
 	var boss := _foe(Vector3(0, 0, -9), 1000.0)
 	boss.boss = true
 	boss.apply_status(&"sangrado", 5.0, 1.0, me)
@@ -356,6 +359,13 @@ func test_reloj_parado() -> void:
 		_fxs(me).caster.cooldowns[&"prueba"] = 3.0
 		_fxs(me)._on_cast(_spell(), me)
 	ok(me.mana == 10.0 and not _fxs(me).caster.cooldowns.has(&"prueba"), "el quinto es gratis y sin recarga")
+	var pegan: Array[float] = []
+	for i in 6:
+		var s := _spell()
+		_fxs(me).prepare(s)
+		pegan.append(s.damage)
+		_fxs(me)._on_cast(s, me)
+	eq(pegan, [100.0, 100.0, 100.0, 100.0, 300.0, 100.0] as Array[float], "y solo él pega el triple")
 	p = _put(me, &"reloj_parado", 6)
 	var a := _foe(Vector3(0, 0, -8))
 	me.health = me.max_health() * 0.2
@@ -381,10 +391,14 @@ func test_la_pala() -> void:
 	eq(p.taken(HitInfo.make(null, 1.0, &"fisico", []), 100.0), 85.0, "las ánimas se llevan el 15 %")
 	ok(anima.combatant.health < life, "y lo pagan")
 	_put(me, &"la_pala", 6)
+	me.procs.clear()
 	_fxs(me).powers[&"la_pala"].raise_anima(Vector3(1, 0, -2))
 	var a := _foe(Vector3(0, 0, -12))
 	_hit(me, a, 10.0, [&"arma", &"melee", &"pesado"])
 	ok(_lost(a) > 10.0 and (SummonAlly.of(me)[0] as SummonAlly).global_position.distance_to(a.world_position()) <= 2.0, "el pesado las manda encima")
+	life = a.health
+	_hit(me, _foe(Vector3(1, 0, -12)), 10.0, [&"arma", &"melee", &"pesado"])
+	eq(a.health, life, "una vez por golpe, no por enemigo tocado")
 	_clean(me, &"la_pala")
 
 func test_titiritero() -> void:
@@ -564,3 +578,36 @@ func test_pantalla() -> void:
 	screen._select(&"la_veleta")
 	var texts: Array = screen._detail.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
 	ok(texts.has("La Veleta") and texts.count("Falta") == 7, "detalle con sus siete piezas")
+
+## El tope de ánimas echa a las comunes: ni al gigante ni al títere.
+func test_special_animas_keep_their_place() -> void:
+	var me := _start(&"titiritero", 2)
+	_wait(me, 0.5)
+	var puppet: Variant = _power(me, &"titiritero")._puppet
+	for i in 6:
+		SummonAlly.summon(me, Vector3(i, 0, -2))
+	eq(SummonAlly.of(me).size(), SummonAlly.cap_of(me), "respeta el tope")
+	ok(is_instance_valid(puppet) and not (puppet as SummonAlly)._gone, "el títere sigue")
+	(puppet as SummonAlly).global_position = Vector3(40, 0, 0)
+	_wait(me, 0.5)
+	ok((puppet as SummonAlly).global_position.distance_to(me.world_position()) < 3.0, "y si quedó lejos, vuelve")
+	_clean(me, &"titiritero")
+
+## Con un hechizo de escudo encima, el de sangre no pasa del tope ni queda huérfano.
+func test_blood_shield_next_to_a_spell_shield() -> void:
+	var me := _start(&"la_sed", 6)
+	var p := _power(me, &"la_sed") as SetPower
+	var a := _foe(Vector3(0, 0, -3))
+	me.heal(1000.0)
+	var blood := me.shield
+	var spec := _spell()
+	spec.shield = 100.0
+	spec.duration = 8.0
+	var sh := SpellShield.raise(me, spec)
+	_blow(me, a, 60.0, &"arcano")
+	_wait(me, DT)
+	ok(absf(p._blood - minf(blood, me.shield - sh.remaining)) < 0.01, "la sangre es lo que no es del hechizo: %.0f de %.0f" % [p._blood, me.shield])
+	sh._close()
+	_wait(me, DT)
+	ok(absf(me.shield - p._blood) < 0.01, "al irse el hechizo no queda escudo sin dueño")
+	_clean(me, &"la_sed")

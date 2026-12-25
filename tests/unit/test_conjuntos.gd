@@ -383,7 +383,20 @@ func _brawl(level: int, set_id: StringName, n: int, elements: Array, boss := fal
 				tags = [&"hechizo", &"proyectil"]
 				element = weapon.element if weapon.element != &"" else &"arcano"
 				amount = DamageSheet.basic_spell(st, Formulas.BASE_POWER * (1.0 + st.get_stat(&"poder_magico") / 100.0) * (1.0 + st.get_stat(&"dano_hechizo_pct") / 100.0), weapon.category) * (1.0 + st.get_stat(StringName("dano_%s_pct" % element)) / 100.0)
+			var shot: SpellSpec = null
+			if tags.has(&"hechizo"): # el básico también cuenta como hechizo lanzado
+				shot = SpellSpec.new()
+				shot.element = element
+				shot.form = &"proyectil"
+				shot.key = &"basico"
+				shot.basic = true
+				shot.damage = amount
+				if me.gear:
+					me.gear.prepare(shot)
+				amount = shot.damage
 			target.receive(HitInfo.make(me, amount, element, tags))
+			if shot:
+				EventBus.spell_cast.emit(shot, me)
 		if t >= next_spell:
 			next_spell = t + 1.6 * 100.0 / st.get_stat(&"vel_lanzamiento")
 			var el: StringName = elements[turn % elements.size()]
@@ -394,6 +407,8 @@ func _brawl(level: int, set_id: StringName, n: int, elements: Array, boss := fal
 			spec.key = &"sim"
 			spec.spent = 10.0
 			spec.damage = Formulas.BASE_POWER * (1.0 + st.get_stat(&"poder_magico") / 100.0) * (1.0 + st.get_stat(&"dano_hechizo_pct") / 100.0) * (1.0 + st.get_stat(StringName("dano_%s_pct" % el)) / 100.0)
+			if me.gear:
+				me.gear.prepare(spec)
 			if turn % 2 == 0 and me.gear and me.gear.can_pay_blood(): # sin maná: paga con vida
 				spec = me.gear.pay_blood(spec, 10.0)
 			var s := HitInfo.make(me, spec.damage, el, [&"hechizo"] as Array[StringName])
@@ -401,10 +416,10 @@ func _brawl(level: int, set_id: StringName, n: int, elements: Array, boss := fal
 			if el == &"hielo":
 				s.statuses.append({"id": &"helado", "seconds": 4.0, "potency": 40.0})
 			fx.caster.cooldowns[spec.key] = 1.6
+			target.receive(s) # primero sale y pega, después se avisa: como en SpellCaster.cast
 			EventBus.spell_cast.emit(spec, me)
 			if not fx.caster.cooldowns.has(spec.key): # recargado al instante
 				next_spell = t + 0.3
-			target.receive(s)
 		if t >= next_shield:
 			next_shield = t + 6.0
 			me.add_shield(me.max_health() * 0.25 - me.shield)
