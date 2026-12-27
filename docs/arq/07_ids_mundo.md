@@ -26,6 +26,7 @@
 | `muneco_practica` | marcador | patio de Ysra | muñeco (golpear, bloquear) y bolsa (esquivar) |
 | `cofre_ysra` | marcador | galpón de Ysra | notifica `abrir_cofre` |
 | `crear_hechizo` | tutorial_action | grimorio / banco | UI al forjar y asignar |
+| `elemento` / `frascos_ysra` | tutorial_action ×6 / interactuable | patio de Ysra | `m2_fractura`: `ElementTable` presta cada elemento contra el muñeco y la pantalla `elementos` lo explica; flags `probado_<elemento>` |
 | `banco_rescoldo` | POI/pieza | Rescoldo | banco de hechizos + banco de pruebas |
 | `salida_sur` `tablon` | POI | Valle / Ciudad | paso sur; tablón de contratos (`tablon_contratos`) |
 | `primera_fractura` | reach | Valle (−95,−35) | 3+ `acechador` mientras `cazar` |
@@ -87,19 +88,42 @@
 | `ascensor_portal` | portal de expedición | pozo de la plaza | se abre con `ascensor_reparado` (`s12`); `a13_bajada` |
 | `ines` `dorotea` `modesta` `fermin` `brigida` | NPC | Ciudad | dan misiones; `modesta` vende los conjuntos del día |
 | `guardia_puerta_oeste` `guardia_puerta_este` `novicio` `aprendiza` `operaria` `pregonero` `vecina_agujas` `vecino_agujas` `panadera` `librero` `aguatera` `peregrino` `herrero_agujas` `cartera` `estudiante` `carretero` | NPC | Ciudad | solo saludan |
+| `clemencia` `timoteo` `azucena` `zulma` `rogelia` `nemesio` `ambrosio` | NPC | Ciudad | tenderos de los barrios |
 | `puerta_norte_guardia` `puerta_oeste_guardia` `puerta_este_guardia` `mercado_telas` `taberna_agujas_barra` `cantera_capataz` `callados_casilla` `plaza_norte` `ronda_ne` `avenida_oeste` `avenida_este` `puesto_pan` `puesto_libros` `fuente_mercado` `calle_orden` `calle_liga` `ronda_este` `plaza_sur` `avenida_norte_b` | spot de rutina | Ciudad | |
 | `huella_zaino` / `claro_zaino` / `zaino_suelto` | interact ×3 / zona / interact | Valle (−45,45) | `e1_zaino`: 3 acechadores; flag `montura_caballo` |
-| `corral_jacinta` | interact | establo de Rescoldo | `e2_aniceto`; flag `montura_buey` |
-| `huella_noche` / `claro_jaula` / `jaula_noche` | interact ×3 / zona / interact | Valle (77,−42) | `e3_noche`: 3 hechiceros; flag `montura_pantera` |
-| `pluma_grifo` / `nido_alto` / `nido_grifo` / `heraldo_nido` | interact ×3 / zona / oleadas / interact | Ciudad (208,150) | `e4_heraldo`; flag `montura_grifo` |
-| `jacinta` | NPC | establo de Rescoldo (`establo_jacinta`) | da `e1`, `e2` y abre la pantalla de monturas |
-| `paso_norte` | zona | Ciudad (0,−228), salida del desfiladero | marca de `m6_agujas`: se llega a pie desde `salida_sur` |
-| `banco_rescoldo` | banco de hechizos | Rescoldo | marca de `v9_mano` |
+| `pluma_grifo` / `nido_alto` / `nido_grifo` / `heraldo_nido` | interact ×3 / zona / oleadas / interact | Valle (−334,−232), Altos del Pardo | `e4_heraldo`, última de El Abismo (la da `evaristo`, arranca sola con `v12_primero`); flags `montura_grifo` y `paso_agujas` |
+| `jacinta` | NPC | establo de Rescoldo (`establo_jacinta`) | da `e1` (desde nivel 6) y abre la pantalla de monturas |
+| `paso_norte` | zona | Ciudad (0,−516), salida del desfiladero | marca de `m6_agujas`: se llega a pie desde `salida_sur` |
+| `salto_pardo` / `hueco_salto` | reach / interact | Valle (−252,−150), detrás de la cascada | `v20_salto`: 3 `espectro` |
+| `trigal` / `girasol_torcido` / `espantapajaros_trigal` | reach / interact ×3 / interact | Valle (276,−62) | `v21_girasoles`: `esbirro_oseo`, `hechicero` |
+| `costillar` / `diente_coloso` | reach / interact ×3 | Valle (−262,246) | `v22_costillar`: 1 `guardian_musgo` de élite |
+| `campo_batalla` / `bandera_batalla` / `dos_banderas` | reach / interact ×2 / oleadas | Valle (262,142) | `v23_batalla` |
+| `hongal` / `hongo_cantor` / `caja_musica` | reach / interact ×3 / interact | Valle (−262,−262) | `v24_musica`: `espectro`, `invocador` |
+| `vista_valle` (marcador `altos_pardo`) | interact ×5 | Valle: `vista_altos`, `vista_cuervos`, `vista_templo`, `vista_sur`, `vista_delta` | `v25_miradores` |
+| `torre_cuervos` `templo_frio` `embarcadero_pardo` `carboneros` `mirador_sur` `cascada_alta` `arboleda` `acueducto` `claro_reinas` `hoguera_caminantes` | zona | Valle | lugares sin misión propia |
+| `cataratas` / `botella_rio` / `hueco_catarata` | reach / interact ×3 / interact | Ciudad (−136,−446) y río abajo | `a20_catarata`: `espectro`, `invocador` |
+| `villa_alba` | zona | Ciudad (−430,−230) | |
+| `guarida_canada` / `barril_alba` | reach / interact ×3 | Ciudad (206,−446) | `a21_cosecha`: `bandolero`, `bandolera`, `bruto_camino` |
+| `faro_sin_mar` / `espejo_faro` / `lampara_faro` | reach / interact ×3 / oleadas | Ciudad (446,−424) | `a22_faro` |
+| `invernadero` / `semilla_flora` / `bulbo_flora` | reach / interact ×4 / interact | Ciudad (420,152) | `a23_invernadero`: 2 `guardian_musgo` |
+| `arena_campeones` / `campana_arena` | reach / oleadas | Ciudad (−20,436) | `a24_arena`: 4 oleadas |
+| `circo` / `cartel_circo` / `funcion_circo` | reach / interact ×3 / oleadas | Ciudad (−334,404) | `a25_circo`: 3 oleadas |
+| `vista_faro` `vista_lago` `vista_este` | catalejo (`vista_agujas`) | Ciudad | `a26_catalejos` (la da `ulises`) |
+| `termas_este` `bosque_cristal` `cementerio_barcos` `agujas_hundidas` `paseo_reyes` `posta_oeste` `lago_espejo` `arcadas_viejas` `mirador_este` `arbol_lamparas` `banos_viejos` `picota` | zona | Ciudad | lugares sin misión propia |
+| `delfina` `hilario` `amparo` `evaristo` `sargento_montiel` | NPC | Valle | dan `v20`…`v25` |
+| `nelida` `remedios` `eliseo` `flora` `gualberto` | NPC | Ciudad, afueras | dan `a20`…`a25` |
+| `ramona` `aldo` `celeste` `gregorio` `benita` `ulises` `malva` `consuelo` | NPC | Ciudad, Calle de las Vidrieras | atienden cada uno su local |
+| `tienda_joyeria` `tienda_arqueria` `tienda_varitas` `tienda_antiguedades` `tienda_panaderia` `tienda_libreria` `tienda_herboristeria` `tienda_posada` | spot de rutina | Ciudad, detrás de cada mostrador | |
+| `salto_lavadero` `trigal_era` `trigal_mesa` `costillar_campo` `batalla_loma` `hoguera_mapas` `catarata_muelle` `villa_prensa` `villa_mesa` `faro_puerta` `invernadero_puerta` `arena_taquilla` | spot de rutina | Valle y afueras de la Ciudad | |
+| `nota_v1` … `nota_v8` `nota_a1` … `nota_a8` | diálogo (nota) | lugares nuevos | se siembran con `historia.gd -- confines` |
 | `ysra` `bram` `lio` `tobias` `nara` `guardia` `aldeano` `aldeana` | NPC | Valle | |
 | `aurelio` `selene` `vera` `erudito` `voss` `olmo` `perpetua` `sabas` | NPC | Ciudad | |
+| `casilda` `baltasar` `medina` `anselmo` `leandro` `prudencio` `eulalia` `isaura` `narciso` `herminia` | NPC | Ciudad, Calle de los Oficios | atienden cada uno su local |
+| `tienda_despensa` `tienda_armas` `tienda_corazas` `tienda_mejoras` `tienda_cueros` `tienda_banco` `tienda_tunicas` `tienda_encantos` `tienda_barberia` `tienda_establo` | spot de rutina | Ciudad, detrás de cada mostrador | |
+| `tienda_veleria` `tienda_juguetes` `tienda_flores` `tienda_alfareria` `tienda_bodega` `tienda_pescaderia` `tienda_carniceria` | spot de rutina | Ciudad, detrás de cada mostrador (barrios) | |
 | `ona` `ciro` `mara` `beno` `rufina` | NPC | Palafitos | |
 | `tadeo` | NPC | refugio_escarcha | |
-| `casa_ysra_cocina` `casa_ysra_cama` `rescoldo_plaza` `rescoldo_herreria` `rescoldo_herreria_catre` `rescoldo_puestos` `rescoldo_torre` `rescoldo_huerta` `rescoldo_pozo` `casa_ramon` `capilla_banco` `taberna_barra` `taberna_mesa` `salida_sur` | spot de rutina | Rescoldo | |
+| `casa_ysra_cocina` `casa_ysra_cama` `rescoldo_plaza` `rescoldo_herreria` `rescoldo_herreria_catre` `rescoldo_puestos` `rescoldo_torre` `rescoldo_tranquera` `rescoldo_huerta` `rescoldo_pozo` `casa_ramon` `capilla_banco` `taberna_barra` `taberna_mesa` `salida_sur` | spot de rutina | Rescoldo | |
 | `plaza_pozo_borde` `sede_orden_altar` `sede_orden_estudio` `sede_orden_patio` `sede_circulo_mesa` `sede_liga_banco` `biblioteca_mesa` `biblioteca_estante` `mercado_armas` `mercado_botica` `mercado_botica_fondo` `mercado_joyas` `taberna_ciudad` `ascensor_pozo` | spot de rutina | Ciudad | |
 | `palafitos_muelle` `palafitos_cocina` `palafitos_hamaca` `palafitos_barca` `palafitos_secadero` `alambique_marjal` | spot de rutina | Marjal | |
 | `refugio_escarcha_hogar` `refugio_escarcha_puerta` `refugio_escarcha_catre` | spot de rutina | Cordillera | |

@@ -1,5 +1,5 @@
 extends UiScreen
-## Las cuatro monturas: qué hace cada una, cuál viene al silbar y cómo se consiguen las que faltan.
+## Las monturas: qué hace cada una, cuál viene al silbar y cómo se consiguen las que faltan.
 
 var selected: StringName
 var _detail: VBoxContainer

@@ -1,0 +1,532 @@
+# @id|nombre|region|faccion|modelo ; % cara pelo barba color canas sombrero ; = hora punto anim ; $ cant|servicios|stock ; ~nivel frase ; + condiciones|horas|climas|frase
+
+@delfina|Delfina, lavandera|valle||aldeana
+% carmela rodete - castano 0.2 no
+= 0 salto_lavadero idle
+= 6 salto_lavadero work
+= 13 salto_lavadero idle_b
+= 15 salto_lavadero work
+~1 Gritá, que con el agua no se oye nada.
+~1 Si traés ropa, dejala ahí. Si traés problemas, también, pero más lejos.
+~10 Esa sangre no sale con agua fría. Ni con agua tibia. ¿De quién es?
+~25 El Salto está más alto que cuando llegué. O yo más baja.
+~50 Te oí venir. Con este ruido, eso no es buena señal.
++ q:v20_salto=completada|||Desde que lo callaste, el agua cae como agua.
++ ||lluvia,tormenta|Justo hoy, que tenía todo tendido.
+# inicio|Hablá fuerte.
+> ¿Qué pasó con el agua?|agua|q:m3_runa=completada;!q:v20_salto=activa;!q:v20_salto=completada|
+> Miré detrás.|detras|step:v20_salto=volver|
+> ¿Qué hay río arriba?|arriba||
+> Nada. Buen día.|||
+# agua|Hace tres noches paró. Un minuto entero, la pared seca. Y salió uno, todo mojado, muy educado, a pedirme jabón. No tenía cara. Se lo di, qué iba a hacer.
+> Voy a ver qué hay detrás.|||start:v20_salto
+> ¿Y el jabón?|jabon||
+# jabon|Me lo devolvió. Eso es lo que no me deja dormir.
+> Voy a ver.|||start:v20_salto
+> Suerte con eso.|||
+# detras|¿Y?
+> Una tumba abierta, sin nombre. La cerré.|cierre||
+> Jabones. Catorce.|catorce||
+# cierre|Bien. Que descanse limpio, por lo menos. Tomá, es lo que tengo, y no digas que está húmedo.
+> Gracias, Delfina.|||notify:charla_delfina_salto
+> Un poco húmedo está.|||notify:charla_delfina_salto
+# catorce|Catorce años llevo lavando acá. Uno por año. Pobre hombre. Tomá, y si vuelve, decile que ya está saldado.
+> Se lo digo.|||notify:charla_delfina_salto
+> Catorce jabones. Qué paciencia.|||notify:charla_delfina_salto
+# arriba|Los Altos. Piedras paradas en ronda y un catalejo que nadie quiso robar. Se ve todo el valle, y todo el valle te ve a vos.
+> Voy a subir.|||
+> Paso.|||
+
+@hilario|Hilario, chacarero|valle||aldeano
+% osvaldo corto larga gris 0.6 si
+= 0 trigal_mesa sit
+= 6 trigal_era work
+= 12 trigal_mesa sit
+= 14 trigal_era work
+= 20 trigal_mesa sit
+~1 Cuidado con el trigo. Pisado no vale, y no vale mucho sin pisar.
+~10 Tenés pinta de no haber plantado nada nunca. Se arregla.
+~25 El año pasado cosechamos ceniza. Este año, un poco menos.
+~50 Mis hijos se fueron a las Agujas. Mandan saludos y ninguna mano.
++ q:v21_girasoles=completada|||Miran al sol otra vez. Me da un poco de envidia.
++ |20,6||¿Los ves? Ahí están, mirándolo.
+# inicio|Decime.
+> ¿Qué les pasa a los girasoles?|flores|q:m3_runa=completada;!q:v21_girasoles=activa;!q:v21_girasoles=completada|
+> Sobre el espantapájaros.|decidir|step:v21_girasoles=decidir|
+> ¿Qué hay para el sur?|sur||
+> Seguí nomás.|||
+# flores|Miran para el otro lado. De día, al piso, como chicos en penitencia. De noche se dan vuelta los trescientos a la vez y miran al espantapájaros. Yo no lo puse. Nadie lo puso.
+> Lo reviso.|||start:v21_girasoles
+> ¿Probaste sacarlo?|sacar||
+# sacar|Una vez. A la mañana estaba en el mismo lugar, con mi sombrero.
+> Lo reviso.|||start:v21_girasoles
+> Tiene buen gusto.|||
+# decidir|Se quedó quieto, pero sigue ahí. Con mi sombrero. Vos dirás.
+> Quemalo.||step:v21_girasoles=decidir|choice:v21_girasoles=quemar
+> Dejale el sombrero. Cuidaba lo que había abajo.||step:v21_girasoles=decidir|choice:v21_girasoles=dejar
+> Dejame pensarlo.|||
+# sur|Un campo donde se mataron dos ejércitos y no se enteró ninguno. No araré ahí ni que me paguen. Bueno, depende cuánto.
+> Gracias.|||
+> ¿Y si te pagan mucho?|||
+
+@amparo|Amparo, dibujante|valle|liga_artesanos|exploradora_nara
+% amina corona - castano_oscuro 0.0 no
+= 0 costillar_campo idle
+= 7 costillar_campo work
+= 13 costillar_campo idle_b
+= 15 costillar_campo work
+~1 No pises la vértebra once. La once es mi favorita.
+~10 Mido doce pasos entre costilla y costilla. Los míos. Con los tuyos da otra cosa.
+~25 Se acostó. Fijate la posición. A éste no lo mató nadie: se cansó.
+~50 Vos y él tienen algo en común. No sé si es el tamaño del problema o el del sueño.
++ q:v22_costillar=completada|||Ya está dibujado entero. Ahora no sé qué hacer con las tardes.
+# inicio|¿Venís a mirar o a romper?
+> ¿Qué es esto?|coloso||
+> ¿Te falta algo?|dientes|q:m4_cripta=completada;!q:v22_costillar=activa;!q:v22_costillar=completada|
+> Tengo los dientes.|decidir|step:v22_costillar=decidir|
+> A mirar.|||
+# coloso|Un coloso. De los que caminaban antes de que hubiera caminos. Se acostó de costado, puso la cabeza en la loma y no se levantó más. El valle le creció encima, por respeto.
+> ¿Hay más?|mas||
+> Qué manera de irse.|||
+# mas|En las Agujas dicen que la ciudad está arriba de uno. Yo mediría el Pozo, pero me gusta volver a casa.
+> A mí también.|||
+> Buena costumbre.|||
+# dientes|Tres. Los usaron de lápidas, los muy bestias, y a uno le echó raíces encima un guardián que parece una huerta. Sin los dientes el dibujo queda como mi tío: serio y mentiroso.
+> Te los consigo.|||start:v22_costillar
+> ¿Por qué no vas vos?|yo||
+# yo|Porque yo tengo buen pulso y quiero conservarlo.
+> Dejámelo a mí.|||start:v22_costillar
+> Hoy no.|||
+# decidir|Ahí están. Mirá lo que es ese esmalte. La Liga los paga, y mucho. O los volvemos a enterrar con él, que era el dueño.
+> Que los vean todos.||step:v22_costillar=decidir|choice:v22_costillar=museo
+> Con él.||step:v22_costillar=decidir|choice:v22_costillar=tierra
+> Dame un momento.|||
+
+@sargento_montiel|Sargento Montiel|valle||guardia
+% ramiro costados bigote gris 0.5 si
+= 0 batalla_loma idle
+= 12 batalla_loma idle_b
+= 18 batalla_loma idle
+~1 Alto. ¿De qué lado? Pensalo bien, que yo tampoco me acuerdo.
+~10 Dormimos con las botas puestas desde hace noventa años.
+~25 Si ves a mi tropa, deciles que bajen las armas. A mí ya no me escuchan.
+~50 A vos te haría general. Y mirá cómo terminan los generales.
++ q:v23_batalla=completada|||Se siente raro el silencio. Lindo, pero raro.
+# inicio|Descansá, soldado.
+> ¿Qué pasó acá?|que||
+> ¿Puedo ayudar?|ayuda|q:m4_cripta=completada;!q:v23_batalla=activa;!q:v23_batalla=completada|
+> Terminó, sargento.|fin|step:v23_batalla=volver|
+> No soy soldado.|||
+# que|Dos señores se pelearon por un puente que se llevó el río a la semana. Nosotros ya estábamos formados. Empezó a las cuatro de la tarde. Todavía son las cuatro.
+> ¿Quién ganó?|gano||
+> Lo siento.|||
+# gano|Eso pregunto yo.
+> A ver si lo averiguo.|ayuda|q:m4_cripta=completada;!q:v23_batalla=activa;!q:v23_batalla=completada|
+> No importa.|||
+# ayuda|Hay una bandera en cada campamento. Traé las dos y plantalas en la misma piedra. Se van a enojar todos a la vez, que es la única manera de que se cansen a la vez.
+> Hecho.|||start:v23_batalla
+> Suena mal.|||
+# fin|¿Y? ¿Quién ganó?
+> Ustedes.|mentira||
+> Nadie, sargento. Se hizo de noche.|noche||
+# mentira|Mentís bien. Se agradece. Tomá, era para el vencedor.
+> Descanse.|||notify:charla_montiel_final
+> No mentía del todo.|||notify:charla_montiel_final
+# noche|Noche. Mirá vos. Hacía tanto que no era de noche. Tomá, no lo voy a necesitar.
+> Descanse, sargento.|||notify:charla_montiel_final
+> Buenas noches, sargento.|||notify:charla_montiel_final
+
+@evaristo|Evaristo, cartógrafo|valle|liga_artesanos|mercader_tobias
+% wen coleta candado ceniza 0.4 si
+= 0 hoguera_mapas idle
+= 8 hoguera_mapas work
+= 13 hoguera_mapas idle_b
+= 16 hoguera_mapas work
+~1 Vendo mapas. El de allá es del valle; el de acá, de cómo debería ser.
+~10 Estás parado en una mancha de vino. En el mapa, digo.
+~25 El valle creció. No el pueblo: el valle. Tengo que rehacer todo.
+~50 De vos no hago mapa. Cambiás de lugar los accidentes.
++ q:v25_miradores=completada|||Cinco alturas y ni un agujero. Lo voy a enmarcar.
+# inicio|¿Perdido? Yo también, pero con método.
+> ¿Qué le falta al mapa?|agujeros|q:m2_fractura=completada;!q:v25_miradores=activa;!q:v25_miradores=completada|
+> Miré desde los cinco.|dictar|step:v25_miradores=volver|
+> ¿Qué dice acá: "no acercarse, desafinan"?|hongos|q:m3_runa=completada;!q:v24_musica=activa;!q:v24_musica=completada|
+> ¿Adónde vale la pena ir?|lugares||
+> Sigo mi camino.|||
+# agujeros|Las alturas. Hay cinco catalejos viejos, de cuando el valle tenía guardia. Yo subo una escalera y me despido de la familia. Mirá por los cinco y contame qué ves; yo pongo la tinta.
+> Me gusta caminar.|||start:v25_miradores
+> Me gusta sentarme.|||
+# dictar|Dale. Despacio, que la tinta es cara. ¿Desde el Templo se ve el Salto?
+> Se ve el Salto, el Trigal y el humo de las Carboneras.|firma||
+> Se ve que el valle es más grande que tu mapa.|firma||
+# firma|Más grande. Sí. Eso pensaba. Tomá, y tu nombre va en la esquina, chiquito, donde van los que hicieron el trabajo.
+> Que quede bien escrito.|||notify:charla_evaristo_mapa
+> Chiquito está bien.|||notify:charla_evaristo_mapa
+# hongos|El Hongal, pasando el Salto. Hongos altos como casas. Tres cantan, y mal. El que se queda a escuchar se queda, punto. Si alguien los callara, yo podría dibujar esa esquina sin algodón en las orejas.
+> Voy a callarlos.|||start:v24_musica
+> ¿Qué cantan?|cantan||
+# cantan|Una de cuna. Debajo tiene que haber una caja de música. Alguien se la olvidó y el bosque se la aprendió.
+> Voy.|||start:v24_musica
+> Después.|||
+# lugares|Al oeste, el Salto del Pardo; llevá abrigo. Al norte, la Torre de los Cuervos; no lleves nada que brille. Al este, el Trigal y el Templo. Al sur, un esqueleto que ocupa tres hojas del cuaderno.
+> Buen plan.|||
+> Demasiado aire libre.|||
+
+@nelida|Nélida, botera|ciudad||exploradora_nara
+% mei coleta - negro 0.0 no
+= 0 catarata_muelle idle
+= 7 catarata_muelle work
+= 12 catarata_muelle idle_b
+= 15 catarata_muelle work
+~1 No te acerques al borde. Está mojado, y el río no pregunta.
+~10 Ayer bajó una puerta. Con marco. Todavía estaba cerrada.
+~25 Lo que cae por acá viene de arriba de la montaña. Arriba de la montaña no vive nadie.
+~50 El río baja más despacio cuando estás. ¿Lo notaste o ya te acostumbraste?
++ q:a20_catarata=completada|||Desde entonces bajan ramas. Extraño las puertas.
+# inicio|Levantá la voz.
+> ¿Qué encontraste?|botellas|q:a11_caida=completada;!q:a20_catarata=activa;!q:a20_catarata=completada|
+> Leí lo de atrás.|leido|step:a20_catarata=volver|
+> ¿Eso que se oye es música?|circo|q:a20_catarata=completada;!q:a25_circo=activa;!q:a25_circo=completada|
+> El circo cerró.|cerro|step:a25_circo=volver|
+> Linda vista.|||
+# botellas|Tres botellas con la misma letra. Vi pasar las tres y no agarré ninguna, porque desde acá se leía: "no suban". Quedaron río abajo, entre las piedras. Quiero saber quién pide que no lo ayuden.
+> Las busco.|||start:a20_catarata
+> Le haría caso.|caso||
+# caso|Yo también, hasta que me acordé de que mi hermano escribía así las eses.
+> Las busco.|||start:a20_catarata
+> Lo siento.|||
+# leido|¿Era él?
+> Decía: "Nélida, ya bajé. Los que suben son ellos."|bajo||
+> No tenía firma.|firma||
+# bajo|Entonces bajó. Bajó y no me vio, el muy tonto, con esta lluvia de catarata. Tomá. Voy a ir a buscarlo a cada taberna, que es donde bajan todos.
+> Suerte, Nélida.|||notify:charla_nelida_botellas
+> Empezá por El Último Escalón.|||notify:charla_nelida_botellas
+# firma|Él nunca firmaba. Decía que el río ya sabe. Tomá, te lo ganaste.
+> Cuidate.|||notify:charla_nelida_botellas
+> Perdón por no traer más.|||notify:charla_nelida_botellas
+# circo|El circo de los Pena, al sudoeste. A las nueve en punto, la banda. Hace veinte años que no hay banda. Yo tenía entrada para la última función y llovió. Quiero saber si se suspendió.
+> Voy en tu lugar.|||start:a25_circo
+> No me gustan los payasos.|payasos||
+# payasos|A nadie. Por eso cobran.
+> Está bien, voy.|||start:a25_circo
+> Otro día.|||
+# cerro|¿Hubo función?
+> Tres números. Aplaudí al final.|aplauso||
+> Mejor que haya llovido.|lluvia||
+# aplauso|Era lo que faltaba, entonces. Tomá. Guardé la entrada veinte años; dejame que pague la tuya.
+> Gracias.|||notify:charla_nelida_circo
+> Valía la entrada.|||notify:charla_nelida_circo
+# lluvia|Mirá vos. La única vez que me salvó el mal tiempo. Tomá.
+> De nada.|||notify:charla_nelida_circo
+> Guardá la entrada igual.|||notify:charla_nelida_circo
+
+@remedios|Remedios Alba|ciudad|liga_artesanos|tabernera_lio
+% isela corona - caoba 0.2 no
+= 0 villa_mesa sit
+= 7 villa_prensa work
+= 13 villa_mesa sit
+= 15 villa_prensa work
+= 20 villa_mesa sit
+~1 Villa Alba. Vino tinto, vino blanco y vino que todavía no sabe lo que es.
+~10 Probá éste. Si te arde, es el bueno.
+~25 La uva escucha. Por eso no hablo de plata acá.
+~50 Te sirvo en la copa grande. La chica es para los que piensan volver a pie.
++ q:a21_cosecha=completada|||Tres barriles, llenos. Y ni una pregunta mía, como prometí.
+# inicio|Sentate o comprá, pero no me tapes el sol.
+> ¿Problemas con la cosecha?|cosecha|q:a9_frascos=completada;!q:a21_cosecha=activa;!q:a21_cosecha=completada|
+> Tus barriles están libres.|libres|step:a21_cosecha=volver|
+> ¿Quién vive por acá?|zona||
+> Solo miraba.|||
+# cosecha|Yo planto, yo podo, yo piso. Y la gente de la Cañada brinda. Se llevaron tres barriles con el sello de mi abuela. Quiero los barriles. Lo demás no me lo cuentes.
+> Los traigo.|||start:a21_cosecha
+> ¿Cuántos son?|cuantos||
+# cuantos|Los suficientes para tomarse tres barriles. Hay uno grande que no toma: ése me preocupa.
+> Los traigo.|||start:a21_cosecha
+> Me preocupa a mí también.|||
+# libres|¿Llenos?
+> Dos llenos y uno optimista.|optimista||
+> No te voy a contar cómo.|como||
+# optimista|El optimista te lo quedás vos. Los otros dos pagan el año. Tomá.
+> A tu salud.|||notify:charla_remedios_barriles
+> Lo voy a cuidar.|||notify:charla_remedios_barriles
+# como|Así me gusta. Un trabajo limpio es el que no se cuenta. Tomá.
+> A tu salud.|||notify:charla_remedios_barriles
+> ¿Qué trabajo?|||notify:charla_remedios_barriles
+# zona|Al sur, el Lago Espejo, donde el agua te devuelve la cara un ratito después. Al este, la Atalaya, con gente armada y sin sueldo. Y en la ronda, bandoleros, que son los mismos pero más puntuales.
+> Gracias.|||
+> Muy pintoresco todo.|||
+
+@eliseo|Eliseo, farero|ciudad||erudito
+% ceferino costados larga blanco 0.9 no
+= 0 faro_puerta idle
+= 6 faro_puerta idle_b
+= 12 faro_puerta work
+= 19 faro_puerta idle
+~1 Hoy el mar está calmo. Tan calmo que no se ve.
+~10 Mi abuelo encendió esto. Mi padre lo cuidó. Yo barro.
+~25 Hay olor a sal desde el martes. No me discutas el olfato.
+~50 Vos viniste de más lejos que el mar. Se te nota en cómo mirás las distancias.
++ flag:faro_prendido|||Anoche contestaron. Tres destellos. No sé qué quiere decir, pero contesté lo mismo.
++ flag:faro_apagado|||Está bien. Era una luz para los otros, y los otros no eran quienes yo creía.
+# inicio|¿Bajaste de un barco?
+> ¿Qué barco?|barco||
+> ¿Le pasa algo al faro?|faro|q:a26_catalejos=completada;!q:a22_faro=activa;!q:a22_faro=completada|
+> La lámpara está encendida.|decidir|step:a22_faro=decidir|
+> Vine caminando.|||
+# barco|Los que están tirados al sur, en el bajo. Vinieron por la luz. Se ve que alguien no tuvo en cuenta la falta de agua.
+> Eso es terrible.|||
+> ¿Tu abuelo?|abuelo||
+# abuelo|Decía que la culpa fue de los mapas. Yo digo que un faro es una promesa, y que hay que tener con qué cumplirla.
+> Bien dicho.|||
+> Las promesas pesan.|||
+# faro|Se corrieron los espejos y se apagó la lámpara. Cien años prendida y se apaga justo ahora que vuelve el mar. Ayudame a que no nos encuentre a oscuras.
+> Vamos.|||start:a22_faro
+> El mar no vuelve, Eliseo.|vuelve||
+# vuelve|Eso dijeron de la magia, y mirate.
+> Vamos con esos espejos.|||start:a22_faro
+> Tenés razón. Pero no hoy.|||
+# decidir|Vinieron por la luz, ¿no? Los vi por la ventana. Entonces hay alguien del otro lado, mirando. ¿Qué hacemos?
+> Dejala prendida.||step:a22_faro=decidir|choice:a22_faro=prendida
+> Apagala.||step:a22_faro=decidir|choice:a22_faro=apagada
+> Mirémosla un rato más.|||
+
+@flora|Flora, jardinera|ciudad||aldeana
+% rita melena - pelirrojo 0.0 no
+= 0 invernadero_puerta idle
+= 6 invernadero_puerta work
+= 13 invernadero_puerta idle_b
+= 16 invernadero_puerta work
+~1 No toques el helecho. Está de mal humor.
+~10 Se riegan solas. Lo que no me cuentan es con qué.
+~25 El girasol del fondo aprendió a contar. Va por cuatro. Somos tres.
+~50 Se inclinan cuando pasás. No es el viento, acá adentro no hay viento.
++ q:a23_invernadero=completada|||Callado como un repollo. Un repollo de los de antes.
+# inicio|Hablá bajito, que copian.
+> ¿Qué pasa adentro?|adentro|q:a7_observatorio=completada;!q:a23_invernadero=activa;!q:a23_invernadero=completada|
+> Traigo semillas y un bulbo.|bulbo|step:a23_invernadero=volver|
+> ¿Vendés plantas?|venta||
+> Nada, nada.|||
+# adentro|Llegamos a un acuerdo: ellas crecen y yo no entro. El problema es que ahora quieren renegociar. Necesito cuatro semillas sanas para empezar de nuevo, y que alguien apague el bulbo del medio. Es el que habla.
+> ¿Qué dice?|dice||
+> Voy a podar.|||start:a23_invernadero
+# dice|Mi nombre. Con la voz de mi madre. La primera semana me pareció un detalle.
+> Voy a podar.|||start:a23_invernadero
+> Mudate.|||
+# bulbo|Dámelo. No, no me lo des. Ponelo en la olla. Ahora la tapa.
+> ¿Y las semillas?|semillas||
+> Listo.|semillas||
+# semillas|Cuatro. Perfectas. Esta vez les voy a leer las condiciones antes de plantarlas. Tomá, éste lo hice con las hojas que se portaron bien.
+> Que crezcan calladas.|||notify:charla_flora_bulbo
+> Leeles la letra chica también.|||notify:charla_flora_bulbo
+# venta|Ellas deciden con quién se van. A vos te miran raro, no lo tomes a mal.
+> Lo tomo a bien.|||
+> ¿Cuál me mira raro?|||
+
+@gualberto|Gualberto, empresario|ciudad||mercader_tobias
+% lisandro atras bigote negro 0.1 si
+= 0 arena_taquilla idle
+= 9 arena_taquilla work
+= 14 arena_taquilla idle_b
+= 17 arena_taquilla work
+~1 ¡Entrada general, dos monedas! ¡Palco, tres! ¡El palco es la misma piedra, con almohadón!
+~10 Tenés espalda de tercera pelea. Es un elogio, los de primera no llegan.
+~25 Vendí cuarenta entradas para hoy. Falta el espectáculo, un detalle.
+~50 Con vos lleno. Con vos cobro el aire.
++ q:a24_arena=completada|||¡El campeón! ¡Pasen y vean cómo camina el campeón!
+# inicio|¿Palco o arena?
+> ¿Quién pelea?|pelea|q:a12_ferro=completada;!q:a24_arena=activa;!q:a24_arena=completada|
+> Vengo a cobrar.|cobrar|step:a24_arena=cobrar|
+> ¿Y los campeones?|campeones||
+> Ninguna de las dos.|||
+# pelea|¡Vos! Bueno, si querés. Cuatro peleas seguidas: fieras, bandoleros, toros y una sorpresa. La sorpresa la contraté sin verla, así que también es sorpresa para mí. Tocás la campana y yo grito tu nombre.
+> Preparate a gritar.|||start:a24_arena
+> ¿Cuánto pagás?|paga||
+# paga|Lo suficiente para que valga la pena ganar. Si perdés, hay descuento en el entierro.
+> Trato.|||start:a24_arena
+> Lo pienso.|||
+# cobrar|¡Cuatro de cuatro! Hacía años que no veía una arena tan llena de arena. Tomá, y tomá, y esto porque me emocioné.
+> Un placer.|||notify:charla_gualberto_premio
+> La sorpresa era de la Orden.|orden||
+# orden|¿Sí? Cobraban barato. Ahora entiendo por qué traían su propio reglamento. Tomá, campeón.
+> Hasta la próxima.|||notify:charla_gualberto_premio
+> El reglamento lo quemé.|||notify:charla_gualberto_premio
+# campeones|Bajaron al Pozo a ver si allá pagaban mejor. No volvieron, así que supongo que sí.
+> Lógico.|||
+> Yo que vos no esperaría.|||
+
+@ramona|Ramona, joyera|ciudad|liga_artesanos|maga_circulo
+% isela rodete - ceniza 0.6 no
+= 0 tienda_joyeria idle
+= 8 tienda_joyeria work
+= 13 tienda_joyeria idle_b
+= 15 tienda_joyeria work
+= 20 tienda_joyeria idle
+$ 8||anillo_cobre anillo_plata anillo_hierro_frio anillo_obsidiana amuleto_hueso amuleto_plata amuleto_ambar amuleto_prisma
+~1 Mirá con los ojos. Las manos, en los bolsillos. En los tuyos.
+~10 Ese anillo te queda grande. Todavía.
+~25 Cada piedra tuvo un dueño. No preguntes cuál se quejó más.
+~50 Para vos no tengo nada a la altura. Pero cobro igual.
+# inicio|¿Regalo o disculpa?
+> Mostrame.|||open:comercio
+> ¿Esa lágrima es de verdad?|lagrima||
+> Paseaba.|||
+# lagrima|Cristal de la Cordillera. Pero la que la usó lloraba en serio, y algo se pega.
+> Me quedo mirándola.|||
+> No la compro ni loco.|||
+
+@aldo|Aldo, arquero|ciudad||herrero_bram
+% tupac coleta corta castano_oscuro 0.0 no
+= 0 tienda_arqueria idle
+= 7 tienda_arqueria work
+= 13 tienda_arqueria idle_b
+= 15 tienda_arqueria work
+= 20 tienda_arqueria idle
+$ 10|reparar|arco_caza arco_tejo arco_espectral cuero_manos_2 cuero_botas_2 cuero_cabeza_3 cuero_torso_3 cuero_manos_4 cuero_botas_4
+~1 El tejo no se apura. Yo tampoco. Elegí tranquilo.
+~10 Cerrás el ojo equivocado. Se corrige.
+~25 Un arco bueno no hace ruido. El que hace ruido es el otro, después.
+~50 Vos no apuntás. Le avisás a la flecha.
+# inicio|¿Zurdo o derecho?
+> Quiero ver los arcos.|||open:comercio
+> Arreglame esto.|||open:artesania=reparar
+> ¿Cuál me conviene?|cual||
+> Ambidiestro de mirar.|||
+# cual|El de caza, si comés de lo que matás. El de tejo, si te corre lo que matás. El otro no sé de qué es: vino solo, una noche, y afina.
+> Gracias, Aldo.|||
+> Me quedo con el que me corre.|||
+
+@celeste|Celeste, varitera|ciudad|circulo_vacio|maga_circulo
+% mei melena - rubio 0.0 no
+= 0 tienda_varitas idle
+= 8 tienda_varitas work
+= 13 tienda_varitas idle_b
+= 15 tienda_varitas work
+= 20 tienda_varitas idle
+$ 10||varita_roble varita_cristal varita_tormenta baston_aprendiz baston_ceniza baston_glacial baston_vacio tunica_cabeza_3 tunica_manos_4
+~1 No la agites. No la agites. Bueno, ya está, era una ventana.
+~10 La varita te devuelve algo cada vez que acierta. Es buena educación.
+~25 El bastón es una varita que se tomó en serio.
+~50 Ellas tiemblan cuando entrás. Los clientes también.
+# inicio|¿Primera varita o reemplazo?
+> Mostrame lo que hay.|||open:comercio
+> ¿Por qué el golpe simple no gasta maná?|mana||
+> Solo olía la madera.|||
+# mana|Porque no sale de vos, sale de la madera. Y si pega, la madera te convida: un poco de maná por acierto, más con bastón. Así que pegá seguido y guardate lo grande para lo grande.
+> Eso me sirve.|||
+> ¿Y si le erro?|||
+
+@benita|Benita, panadera|ciudad||tabernera_lio
+% carmela corto - castano 0.1 no
+= 0 tienda_panaderia idle
+= 5 tienda_panaderia work
+= 13 tienda_panaderia idle_b
+= 15 tienda_panaderia work
+= 20 tienda_panaderia idle
+$ 8||pan_casero empanada guiso_lentejas tarta_frutos pocion_resistencia
+~1 Está recién hecho. Eso que ves arriba es harina, no ceniza. Hoy.
+~10 Comé. Con la panza vacía se toman malas decisiones y peores armas.
+~25 El Pozo pidió una docena una vez. La tiramos. Pagó.
+~50 Para vos, el de la punta. Tiene más cáscara. Vos también.
+# inicio|¿Una o una docena?
+> ¿Qué hay hoy?|||open:comercio
+> ¿Qué lleva la empanada?|relleno||
+> Me llevo el olor.|||
+# relleno|Carne, cebolla y una pregunta: ¿seguro que querés saber?
+> No.|||
+> Dame dos.|||
+
+@ulises|Ulises, librero|ciudad||erudito
+% wen lado candado gris 0.4 no
+= 0 tienda_libreria idle
+= 9 tienda_libreria work
+= 13 tienda_libreria idle_b
+= 15 tienda_libreria work
+= 20 tienda_libreria idle
+$ 8||pergamino_saber pergamino_lucidez pergamino_fortuna orbe varita_roble tunica_cabeza_2 tunica_cabeza_3
+~1 Los de arriba muerden. Es metáfora. Los de arriba a la izquierda, no.
+~10 Un mapa es una opinión con regla.
+~25 Alguien subrayó este libro antes de que lo imprimieran.
+~50 De vos ya hay tres biografías. En las tres terminás distinto.
+# inicio|¿Busca algo o huye de algo?
+> Mostrame la mesa.|||open:comercio
+> ¿Tenés mapas de la región?|mapas||
+> Miré desde los tres.|dictado|step:a26_catalejos=volver|
+> Leo de parado, gracias.|||
+# mapas|Tengo uno viejo. Le sobran un mar y dos reyes. Lo nuevo es esto: al norte, las Cataratas; al noreste, el Faro; al este, las Termas y el Invernadero; al sur, la Arena; al sudoeste, el Circo. Y al oeste, el Lago, que en el mapa queda del revés.
+> Anotado.|||
+> Te falta ver esos lugares de arriba.|arriba|q:a7_observatorio=completada;!q:a26_catalejos=activa;!q:a26_catalejos=completada|
+# arriba|Me falta subir. Hay tres catalejos de la Liga en las afueras: el Faro, el Lago y el Mirador del Este. Yo leo que son magníficos. Mirá por los tres y contame qué dice la realidad, que siempre llega con erratas.
+> Voy por la fe de erratas.|||start:a26_catalejos
+> La realidad puede esperar.|||
+# dictado|A ver. Pluma, tinta, incredulidad. ¿Sigue estando todo donde dice el libro?
+> El mar no está.|erratas||
+> Hay un circo que el libro no menciona.|erratas||
+# erratas|Lo sabía. No el dato: que el libro mentía. Tomá, y elegí el estante que quieras. El de la izquierda no.
+> El de la izquierda, entonces.|||notify:charla_ulises_catalejos
+> Gracias, Ulises.|||notify:charla_ulises_catalejos
+> ¿Y el mar ese?|||
+
+@gregorio|Gregorio, anticuario|ciudad||mercader_tobias
+% osvaldo rapado larga blanco 0.8 si
+= 0 tienda_antiguedades idle
+= 9 tienda_antiguedades work
+= 14 tienda_antiguedades idle_b
+= 16 tienda_antiguedades work
+= 20 tienda_antiguedades idle
+$ 6||espada_runica espada_ceniza espada_abismo escudo_runico escudo_custodio baston_vacio arco_espectral anillo_obsidiana amuleto_prisma
+~1 Todo original. Hasta el polvo.
+~10 Esa espada mató a un rey. O la compró un rey. Una de dos.
+~25 Lo bueno llega solo a esta tienda. Y a veces de noche, y golpea.
+~50 Usted es de los que hacen antigüedades. Yo solo las espero.
+# inicio|¿Compra o confiesa?
+> Quiero ver lo bueno.|||open:comercio
+> ¿De dónde sale todo esto?|origen||
+> Confieso que miro.|||
+# origen|De gente que ya no lo necesita, traído por gente que lo necesitaba menos. Hoy hay seis cosas; mañana, otras seis. No me encariño.
+> Sabio.|||
+> Suena a cementerio.|||
+
+@malva|Malva, herborista|ciudad||aldeana
+% juana corto - caoba 0.1 no
+= 0 tienda_herboristeria idle
+= 7 tienda_herboristeria work
+= 13 tienda_herboristeria idle_b
+= 15 tienda_herboristeria work
+= 20 tienda_herboristeria idle
+$ 9|alquimia|antidoto pocion_resistencia pocion_resist_fuego pocion_resist_hielo pocion_resist_electricidad pocion_resist_oscuridad elixir_regeneracion pocion_vida pocion_mana
+~1 Lo verde cura. Lo muy verde, según.
+~10 Tenés cara de dormir poco y ganar mucho. Para lo primero tengo tilo.
+~25 Casilda vende frascos. Yo vendo lo que va adentro. No nos hablamos.
+~50 Ya no te hacen efecto las hierbas. Les hacés efecto vos.
+# inicio|Sacate la bota, que la veo cojear. ¿No? Bueno.
+> ¿Qué tenés?|||open:comercio
+> Quiero usar tu mesa.|||open:artesania=alquimia
+> ¿Dónde juntás todo esto?|donde||
+> Era la otra bota.|||
+# donde|En el Invernadero de Flora, mientras me dejan. En las Termas, a la madrugada. Y en el cementerio, pero eso no se lo digas a los clientes.
+> ¿Yo no soy cliente?|||
+> No oí nada.|||
+
+@consuelo|Consuelo, posadera|ciudad||tabernera_lio
+% eufemia melena - ceniza 0.6 no
+= 0 tienda_posada idle
+= 7 tienda_posada work
+= 13 tienda_posada idle_b
+= 15 tienda_posada work
+= 21 tienda_posada idle
+$ 6||guiso_lentejas pan_casero vino_alba elixir_regeneracion pocion_vida
+~1 Camas limpias, preguntas pocas.
+~10 La siete tiene vista al Pozo. Es la más barata. Es la única que devuelve la llave.
+~25 Te guardé la de siempre. Nunca viniste, pero se nota cuál te gusta.
+~50 Duermen todos mejor si vos estás abajo. Vos no, ya sé.
+# inicio|¿Una noche o un plato?
+> ¿Qué hay para comer?|||open:comercio
+> Dormir un rato (20 de oro).|dormir|res:oro=20|
+> ¿Qué se dice por ahí?|rumor||
+> Solo entré a calentarme.|||
+# dormir|La cuatro. No abras la ventana, que entra ciudad.
+> Hasta mañana.|||res:oro=-20; rest:
+> Mejor no.|||
+# rumor|Que hay un faro prendido al nordeste, donde no hay mar. Que en la Arena pagan. Que en el circo viejo tocan a las nueve. Y que en la Cañada se toma mejor vino que acá, que es lo que más me duele.
+> Gracias, Consuelo.|||
+> Qué ciudad.|||

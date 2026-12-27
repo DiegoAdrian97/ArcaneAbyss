@@ -57,5 +57,13 @@ greetings = {
 "lines": ["Excelencia. La Orden se adapta. Siempre se adapta."]
 }]
 }
+aspecto = {
+&"barba": &"barba_corta",
+&"canas": 0.0,
+&"cara": &"ceferino",
+&"color": &"blanco",
+&"pelo": &"pelo_costados",
+&"sombrero": true
+}
 id = &"aurelio"
 display_name = "Padre Aurelio"

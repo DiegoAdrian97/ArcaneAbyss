@@ -18,7 +18,7 @@ texts = {
 6: "Con 4 elementos en el Prisma, tu hechizo llama además un meteoro de su elemento. Cada 4 s."
 }
 gear = true
-min_level = 14
+min_level = 30
 kind = &"mezcla"
 id = &"cinco_colores"
 display_name = "Los Cinco Colores"

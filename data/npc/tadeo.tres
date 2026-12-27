@@ -49,5 +49,13 @@ greetings = {
 "lines": ["El cielo se quedó quieto. Como esperando que le hablen."]
 }]
 }
+aspecto = {
+&"barba": &"barba_corta",
+&"canas": 0.0,
+&"cara": &"ramiro",
+&"color": &"rubio",
+&"pelo": &"pelo_lado",
+&"sombrero": false
+}
 id = &"tadeo"
 display_name = "Tadeo"

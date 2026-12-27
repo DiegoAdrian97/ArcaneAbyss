@@ -17,7 +17,7 @@ texts = {
 6: "Con 6 esquirlas, tu golpe siguiente las dispara todas, cada una de un elemento distinto."
 }
 gear = true
-min_level = 18
+min_level = 45
 kind = &"mezcla"
 id = &"espejo_roto"
 display_name = "Espejo Roto"

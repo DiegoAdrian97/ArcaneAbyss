@@ -7,7 +7,7 @@ case $c in
  import) flock $L timeout ${T:-1500} godot --headless --path . --import "$@" 2>&1 | grep -vE '^\s*$|reimport|^Godot Engine|update_scripts|loading_editor' ;;
  run) flock -s $L timeout ${T:-300} godot --headless --path . --audio-driver Dummy "$@" 2>&1 ;;
  manos) # con ventana, mouse y teclado reales, sin dibujar
-   flock -s $L timeout ${T:-600} xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --display-driver x11 --rendering-driver dummy --audio-driver Dummy --fixed-fps 60 -s res://tests/manos.gd "$@" 2>&1 | grep -vE 'ALSA|snd_' ;;
+   flock -s $L timeout ${T:-600} xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --display-driver x11 --rendering-driver dummy --audio-driver Dummy --fixed-fps 60 -s res://tests/manos.gd "$@" 2>&1 | grep --line-buffered -vE 'ALSA|snd_' ;;
  check) flock -s $L timeout ${T:-300} godot --headless --path . --audio-driver Dummy -s res://tests/check.gd 2>&1 ;;
  shot) s=$1 o=$2 f=${3:-20} r=${4:-1280x720}; shift $(( $#<4 ? $# : 4 ))
    flock -s $L flock /tmp/shot_abyss.lock timeout ${T:-900} xvfb-run -a -s "-screen 0 ${r}x24" godot --path . --rendering-method forward_plus --audio-driver Dummy --resolution $r -s res://tests/shot.gd -- "$s" "$o" "$f" "$@" 2>&1 | grep -vE '^Godot Engine|^Vulkan|^\s*$' ;;

@@ -358,6 +358,12 @@ pieza("arbol_bosque_a", latifoliado)
 pieza("arbol_bosque_b", conifera)
 pieza("arbol_bosque_c", latifoliado, H=4.2, r=.36, n_limbos=5, largo_limbo=2.8, inclina=.34, tam=.95,
       hojas="hojas_oscuras", cartas=(440, 180), musgos=14)
+pieza("arbol_otono", latifoliado, H=5.4, r=.42, n_limbos=6, largo_limbo=3.1, inclina=.12, hojas="hojas_otono", musgos=6)
+pieza("arbol_dorado", latifoliado, H=7.6, r=.24, n_limbos=8, largo_limbo=1.9, inclina=.07, tam=.85, hojas="hojas_doradas", musgos=0)
+pieza("sauce", latifoliado, H=4.6, r=.5, n_limbos=7, largo_limbo=3.7, inclina=.2, tam=1.15, hojas="hojas_sauce", musgos=150)
+pieza("cerezo", latifoliado, H=3.6, r=.3, n_limbos=6, largo_limbo=2.7, inclina=.26, tam=.8, hojas="hojas_flor", musgos=0)
+pieza("pino_a", conifera, H=15.0, r=.42, z0=4.0, largo=2.9, musgos=8)
+pieza("pino_b", conifera, H=8.0, r=.26, z0=.9, largo=2.5, musgos=0)
 pieza("arbol_muerto_a", muerto)
 pieza("arbol_muerto_b", muerto, H=4.4, r=.5, inclina=.42)
 pieza("arbol_pantano_a", latifoliado, H=5.6, r=.44, n_limbos=6, largo_limbo=3.0, hojas="hojas_pantano",
@@ -685,6 +691,44 @@ def nenufar(nombre, rng):
 
 
 pieza("nenufar", nenufar)
+
+
+def campo(nombre, rng, cual, n, h, ancho, radio):
+    """Mata de campo: girasoles (tallo, hojas y cabeza que mira al sur), trigo o lavanda en cartas cruzadas."""
+    lods = []
+    for lod, f in enumerate((1, .6, .35)):
+        M = Malla(nombre)
+        rl = random.Random(nombre)
+        for i in range(max(2, int(n * f))):
+            a = i * 2.39996
+            r = radio * math.sqrt((i + .5) / n)
+            b = Vector((math.cos(a) * r, math.sin(a) * r, -.04))
+            alto = h * rl.uniform(.8, 1.15)
+            yaw = rl.random() * PI
+            if cual != "girasol":
+                q = (.5, .5, 1, 1) if cual == "trigo" else (.5, 0, 1, .5)
+                M.carta(b, (rl.uniform(-.12, .12), rl.uniform(-.12, .12), 1), (math.cos(yaw), math.sin(yaw), 0), ancho / f ** .5, alto, q, "campo",
+                        (0, 0, -.5), curva=.05, segs=2 if lod == 0 else 1, viento=(0, .9), ao_base=.45)
+                continue
+            top = b + Vector((rl.uniform(-.1, .1), rl.uniform(-.1, .1), alto))
+            for nn in ((1, 0, 0), (0, 1, 0))[: 2 if lod == 0 else 1]:
+                M.carta(b, top - b, nn, .05, alto, (.24, .06, .26, .3), "campo", curva=0, pliegue=0, viento=(.05, .5))
+            for k in range(4 if lod == 0 else 2):
+                an = k * 2.1 + i
+                z = alto * (.3 + .14 * k)
+                M.carta(b + (top - b) * (z / alto), (math.cos(an), math.sin(an), .35), UP, .3, .42, (0, 0, .5, .5), "campo", (0, 0, 0),
+                        curva=.2, viento=(.2, .7), ao_base=.7)
+            cara = Vector((rl.uniform(-.25, .25), -1, rl.uniform(.15, .45))).normalized()
+            e = cara.cross(Vector((1, 0, 0))).normalized()
+            s = .46 * rl.uniform(.85, 1.15)
+            M.carta(top - e * s / 2, e, cara, s, s, (0, .5, .5, 1), "campo", None, curva=0, pliegue=-.12, viento=(.5, .55), ao_base=1.0)
+        lods.append(M)
+    return montar(nombre, lods, [], impost=False)
+
+
+pieza("girasol", campo, "girasol", 5, 1.75, 0, .55)
+pieza("trigo", campo, "trigo", 9, 1.0, .5, .55)
+pieza("lavanda", campo, "lavanda", 9, .62, .42, .45)
 
 
 def enredadera(nombre, rng, ancho=2.0, alto=3.0):

@@ -16,7 +16,10 @@ const FEEL := {
 }
 const PLAYER_ASSIST := 0.5
 
-var caster: Combatant
+## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
+var caster: Combatant:
+	get:
+		return caster if is_instance_valid(caster) else null
 var faction: Combatant.Faction
 var spec: SpellSpec
 var velocity: Vector3

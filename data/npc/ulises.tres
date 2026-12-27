@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_m2b8u"]
+
+[resource]
+script = ExtResource("1_m2b8u")
+region = &"ciudad"
+dialogue = &"dlg_ulises"
+scene_path = "res://assets/models/chars/erudito.tscn"
+aspecto = {
+&"barba": &"barba_candado",
+&"canas": 0.4,
+&"cara": &"wen",
+&"color": &"gris",
+&"pelo": &"pelo_lado",
+&"sombrero": false
+}
+merchant = true
+stock = Array[StringName]([&"pergamino_saber", &"pergamino_lucidez", &"pergamino_fortuna", &"orbe", &"varita_roble", &"tunica_cabeza_2", &"tunica_cabeza_3"])
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_libreria"
+}, {
+"anim": "work",
+"hour": 9,
+"point": "tienda_libreria"
+}, {
+"anim": "idle_b",
+"hour": 13,
+"point": "tienda_libreria"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_libreria"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_libreria"
+}])
+greetings = {
+1: ["Los de arriba muerden. Es metáfora. Los de arriba a la izquierda, no."],
+10: ["Un mapa es una opinión con regla."],
+25: ["Alguien subrayó este libro antes de que lo imprimieran."],
+50: ["De vos ya hay tres biografías. En las tres terminás distinto."]
+}
+id = &"ulises"
+display_name = "Ulises, librero"

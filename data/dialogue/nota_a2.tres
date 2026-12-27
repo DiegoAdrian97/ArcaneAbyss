@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_gt0w8"]
+
+[resource]
+script = ExtResource("1_gt0w8")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_a2",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Reglamento de las Termas",
+"text": "Se entra sin botas, sin armas y sin rencores. Los rencores flotan y después hay que sacarlos con red. Está permitido dormirse. Está prohibido despertar a los que ya estaban dormidos cuando abrimos, que son tres y pagaron por adelantado en una moneda que no reconocemos."
+}])
+id = &"nota_a2"
+display_name = "Reglamento de las Termas"
+description = "nota/ciudad"

@@ -8,8 +8,8 @@ const SKIRT := 2.5
 
 static func bake(src: String, layers: PackedInt32Array) -> TerrainData:
 	var d := TerrainData.new()
-	d.size = 513
 	d.heights = FileAccess.get_file_as_bytes(src + "altura.bin").to_float32_array()
+	d.size = roundi(sqrt(d.heights.size()))
 	d.shade = FileAccess.get_file_as_bytes(src + "ao.bin")
 	d.grass = FileAccess.get_file_as_bytes(src + "pasto.bin")
 	d.surface = FileAccess.get_file_as_bytes(src + "superficie.bin")

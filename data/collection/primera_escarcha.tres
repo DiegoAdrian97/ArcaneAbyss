@@ -19,7 +19,7 @@ texts = {
 6: "Matar a un helado deja su estatua 4 s: los enemigos le pegan a ella y al final estalla en hielo. Hasta 3 a la vez."
 }
 gear = true
-min_level = 7
+min_level = 4
 kind = &"hielo"
 id = &"primera_escarcha"
 display_name = "Primera Escarcha"

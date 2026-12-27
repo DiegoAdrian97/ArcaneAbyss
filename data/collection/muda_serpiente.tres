@@ -19,7 +19,7 @@ texts = {
 6: "El primer golpe a alguien sano lo muerde: 1 s aturdido y 180 % de tu poder en veneno. +6 % de todo el daño por cada envenenado a 12 m, hasta 8."
 }
 gear = true
-min_level = 22
+min_level = 60
 kind = &"veneno"
 id = &"muda_serpiente"
 display_name = "Muda de Serpiente"

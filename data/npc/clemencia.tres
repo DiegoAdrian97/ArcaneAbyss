@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+merchant = true
+stock = Array[StringName]([&"velo_espectral", &"pergamino_lucidez", &"pergamino_fortuna", &"elixir_regeneracion", &"antidoto"])
+stock_size = 5
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_veleria"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_veleria"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_veleria"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_veleria"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_veleria"
+}])
+greetings = {
+1: ["Una vela dura lo que dura. No es filosofía, es sebo.", "Las de atrás son de abeja. Las de adelante, de optimismo."],
+10: ["Con vos acá entra viento. Cerrá."],
+25: ["Le puse tu nombre a una. No se apaga."],
+50: ["La encendí para que volvieras."]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.1,
+&"cara": &"juana",
+&"color": &"negro",
+&"pelo": &"pelo_corona",
+&"sombrero": false
+}
+id = &"clemencia"
+display_name = "Clemencia, velera"

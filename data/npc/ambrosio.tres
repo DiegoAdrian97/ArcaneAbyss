@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/herrero_bram.tscn"
+merchant = true
+stock = Array[StringName]([&"empanada", &"guiso_lentejas", &"elixir_titan", &"elixir_furia"])
+stock_size = 4
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_carniceria"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_carniceria"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_carniceria"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_carniceria"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_carniceria"
+}])
+greetings = {
+1: ["¿Cortado grueso o cortado finito? No hay otra pregunta.", "No preguntes de qué es. Es rico."],
+10: ["Mano firme la tuya. ¿No querés trabajo?"],
+25: ["Lo que traés vos del monte no entra por la puerta."],
+50: ["Para vos, el mejor corte. Y no miro la balanza."]
+}
+aspecto = {
+&"barba": &"barba_larga",
+&"canas": 0.0,
+&"cara": &"ramiro",
+&"color": &"castano_oscuro",
+&"pelo": &"pelo_rapado",
+&"sombrero": false
+}
+id = &"ambrosio"
+display_name = "Ambrosio, carnicero"

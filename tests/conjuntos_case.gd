@@ -19,6 +19,7 @@ func _wear(set_id: StringName, n: int, level := 15) -> void:
 		var slot := it.definition().slot
 		c.equipment[&"anillo_1" if slot == &"anillo" else slot] = it
 	GameSession.rebuild_stats()
+	GameSession.stats.remove_source(StringName("tramo:" + set_id)) # acá se mide el efecto, no lo que suma el tramo
 
 var _fx: Node3D
 

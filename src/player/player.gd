@@ -7,8 +7,10 @@ signal jumped()
 signal dodged()
 signal landed(speed: float)
 
-const WALK := 4.6
-const SPRINT := 7.2
+const WALK := 3.2
+const SPRINT := 5.0
+## Desde acá deja de caminar y trota.
+const JOG := 2.3
 const BLOCK_MOVE := 0.55
 const WATER_MOVE := 0.6
 const ACCEL := 55.0
@@ -39,7 +41,7 @@ var dead := false
 var respawn_point := Transform3D.IDENTITY
 var sprinting := false
 var dodge_left := 0.0
-## Ticks desde que se fijó, para el balanceo de cámara y manos.
+## Pasos dados (uno por pie; para atrás restan): cámara, manos, piernas, sombra y pisadas van al mismo compás.
 var stride := 0.0
 
 var caster: SpellCaster
@@ -59,7 +61,7 @@ var _air_jumps := 0
 var _dodge_dir := Vector3.ZERO
 var _fall_speed := 0.0
 var _was_on_floor := true
-var _step_distance := 0.0
+var _air := 0.0 ## segundos sin pisar
 var _water: int = 0
 var _death_left := 0.0
 var _knock := Vector3.ZERO
@@ -87,15 +89,20 @@ func _ready() -> void:
 	riding = Riding.new()
 	riding.name = "Riding"
 	add_child(riding)
+	# Lo que se puede usar cambia al subir y al bajar: el cartel se vuelve a escribir.
+	riding.mounted.connect(func(_id: StringName) -> void: interactor.refocus())
+	riding.dismounted.connect(interactor.refocus)
 	body = PlayerBody.new()
 	body.name = "Body"
 	body.top_level = true
 	body.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	body.first_person = true
+	body.show_weapons(true)
 	add_child(body)
 	body.manual_animation()
 	_dress()
 	EventBus.equipment_changed.connect(_dress)
+	EventBus.look_changed.connect(_dress)
 	look_yaw = rotation.y
 	_tick_look = Vector2(look_yaw, look_pitch)
 	respawn_point = global_transform
@@ -111,6 +118,7 @@ func _exit_tree() -> void:
 		GameSession.player = null
 
 func _dress(_slot: StringName = &"") -> void:
+	body.set_look(GameSession.character.look)
 	body.dress(GameSession.character.equipment)
 
 func _process(_delta: float) -> void:
@@ -119,21 +127,34 @@ func _process(_delta: float) -> void:
 		return
 	body.looking_back = false
 	body.global_transform = Transform3D(Basis(Vector3.UP, look_yaw), head.body_position())
-	var v := Vector2(velocity.x, velocity.z).length()
-	if not is_on_floor():
+	var go := Basis(Vector3.UP, -look_yaw) * velocity
+	var v := Vector2(go.x, go.z).length()
+	if not is_on_floor() and _air > 0.12:
 		body.play(&"jump")
+		body.stand()
 	elif v < 0.4:
 		body.play(&"idle")
-	elif v < 3.2:
-		body.play(&"walk", v / 1.4)
+		body.stand()
 	else:
-		body.play(&"run", v / 4.5)
+		var back := _backwards(go)
+		var aside := clampf(atan2(-go.x, -go.z) if not back else atan2(go.x, go.z), -PlayerBody.DE_COSTADO, PlayerBody.DE_COSTADO)
+		body.walk(&"walk" if v < JOG else &"run", -v if back else v, stride, aside)
+
+func _backwards(go: Vector3) -> bool:
+	return go.z > absf(go.x) * 0.5
+
+## Largo de un paso: el del clip que está puesto; montado, el del animal.
+func step_length() -> float:
+	if riding.active():
+		return riding.beat()
+	return float(PlayerBody.CICLO[&"walk" if Vector2(velocity.x, velocity.z).length() < JOG else &"run"]) * 0.5
 
 ## La llama la cámara al terminar su cuadro: primero la animación, después el cuerpo bajo el ojo.
 func place_body(delta: float) -> void:
 	body.advance(delta)
 	if not dead and not riding.active():
 		body.follow_eye(head.global_position, look_yaw)
+		body.follow_hands(viewmodel.arms, viewmodel.showing(), delta)
 
 # --- Exposición para HUD ---
 
@@ -185,7 +206,7 @@ func apply_command(cmd: PlayerCommand, delta: float) -> void:
 		_looked = 0.0
 		QuestService.notify(&"tutorial_action", &"mirar")
 	look_yaw = cmd.yaw
-	look_pitch = clampf(cmd.pitch, -PlayerInput.PITCH_LIMIT, PlayerInput.PITCH_LIMIT)
+	look_pitch = clampf(cmd.pitch, riding.lowest(), PlayerInput.PITCH_LIMIT)
 	rotation.y = look_yaw
 	riding.key(pressed & PlayerCommand.MOUNT != 0, released & PlayerCommand.MOUNT != 0, cmd.has(PlayerCommand.MOUNT), delta)
 	var hands := riding.hands(cmd)
@@ -338,20 +359,20 @@ func _after_move(delta: float) -> void:
 		_land(_fall_speed)
 	if on_floor:
 		_fall_speed = 0.0
+	_air = 0.0 if on_floor else _air + delta
 	_was_on_floor = on_floor
 	var flat := Vector2(velocity.x, velocity.z).length()
 	if on_floor and dodge_left <= 0.0 and flat > 0.6:
-		stride += flat * delta
+		var before := floorf(stride)
+		var go := Basis(Vector3.UP, -look_yaw) * velocity
+		stride += flat * delta / step_length() * (-1.0 if not riding.active() and _backwards(go) else 1.0)
 		_walked += flat * delta
 		if _walked > 4.0:
 			_walked = 0.0
 			QuestService.notify(&"tutorial_action", &"mover")
 		if riding.active(): # los pasos son del animal
 			return
-		_step_distance += flat * delta
-		var length := 2.6 if sprinting else 2.0
-		if _step_distance >= length:
-			_step_distance -= length
+		if floorf(stride) != before:
 			_footstep()
 
 func _land(speed: float) -> void:

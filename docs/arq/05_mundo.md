@@ -1,6 +1,6 @@
 # 05 · Mundo: planos y construcción
 
-Cada región = 512×512 m, centro en (0,0), norte = −Z, alturas 1 muestra/m (513²). Bordes: riscos o agua, nunca pared invisible a la vista. Regla de oro: desde cada cruce se ven ≥ 2 puntos de interés (silueta alta, luz o humo). Santuario cada ~120 m de recorrido. Coordenadas aproximadas: ajustar al relieve.
+Cada región es un cuadrado de `RegionDefinition.half` × 2 metros (Valle 768×768, Ciudad de las Agujas 1088×1088), centro en (0,0), norte = −Z, alturas 1 muestra/m . Bordes: riscos o agua, nunca pared invisible a la vista. Regla de oro: desde cada cruce se ven ≥ 2 puntos de interés (silueta alta, luz o humo). Santuario cada ~120 m de recorrido. Coordenadas aproximadas: ajustar al relieve.
 
 ## Canal de construcción
 1. `tools/mundo/terreno.py <region>` (offline, numpy/C): relieve a mano (valles, mesetas de POI, cauces, senderos por splines) + ruido + erosión hidráulica → `assets/regions/<id>/`: `altura.res`, `control_a.png control_b.png` (pesos de 8 capas), `senderos.json`, `dispersion.res` (especie, posición, rotación, escala), `mapa.png` (mapa ilustrado 1024² para la UI), `poi.json`.
@@ -19,7 +19,10 @@ Palafitos (120,150) caserío sobre pilotes con pasarelas y 5 NPC · Árbol Madre
 ## Cordillera de Cristal (20–32) — nieve, cristal cian/violeta, aurora
 Sube de z=230 (0 m) a z=−200 (110 m) en terrazas y pasos. Refugio de Escarcha (−40,170) · Lago Espejo (90,60) · 3 Cristales a afinar (−150,40) (30,−40) (160,−70) · Campo Ingrávido (−120,−110) rocas flotantes, gravedad 0.35 · Expedición perdida (170,120) · Corona Prismática (0,−200) arena del Coloso.
 ## Ciudad de las Agujas (centro social; afueras 10–35) — gótica, torres finísimas, adoquín mojado, ventanas cálidas
-Muralla r≈130 · Plaza del Pozo (0,0): enorme foso circular r=16 con luz del Abismo y **ascensor** (portal a estratos) · mercado (60,40) · taberna · Orden del Sello (−80,−40) blanco/oro · Círculo del Vacío (80,−60) púrpura · Liga de Artesanos (−60,70) bronce y engranajes · biblioteca · tablón de contratos · puertas N (Valle), O (Marjal), E (Cordillera). Afueras: 3 grietas, patrullas, granja quemada, cementerio.
+Muralla r≈130 · Plaza del Pozo (0,0): enorme foso circular r=16 con luz del Abismo y **ascensor** (portal a estratos) · mercado (60,40) · taberna · Orden del Sello (−80,−40) blanco/oro · Círculo del Vacío (80,−60) púrpura · Liga de Artesanos (−60,70) bronce y engranajes · biblioteca · tablón de contratos · puertas N (Valle), O (Marjal), E (Cordillera). Afueras: 3 grietas, patrullas, granja quemada, cementerio y un anillo exterior (Vadofrío, molino, aserradero, bastión, atalaya, túmulos, contrabandistas, laguna, ermitaño: `poi_anillo.gd`).
+
+**Refugio.** Las puertas de la ciudad están siempre abiertas y ningún enemigo entra a una población ni persigue adentro (`src/world/town.gd`); solo las oleadas de misión (`raider`). No hay campamentos a menos de 60 m de la muralla.
+**Calle de los Oficios** (avenida este): diez casas con la planta baja abierta, cada una un local con su gente y su mercadería (`poi_comercios.gd`, `Mannequin`, `Ware`). `CityLife` trae a los paseantes: caminan, entran a comprar, salen y charlan en corrillos.
 ## Abismo
 **Umbral** de cada estrato: sala fija con portal, santuario, tablero de modificadores y vista impactante. Luego mazmorra generada.
 
@@ -27,3 +30,19 @@ Muralla r≈130 · Plaza del Pozo (0,0): enorme foso circular r=16 con luz del A
 Plantillas de sala (`scenes/rooms/<bioma>/*.tscn`, celda 4 m, `DoorSocket` con dirección) hechas a mano por constructor: entrada, combate_s/m/l, bifurcación, cofre, santuario, élite, acertijo, trampa, recurso, vista, arena_jefe + corredores y escaleras. `DungeonGenerator` (semilla): grafo con camino principal garantizado + ramas; coloca en grilla sin solapes; valida alcanzabilidad, puertas enfrentadas y llaves ANTES de instanciar; reintenta con semilla derivada. `DungeonBuilder` instancia, cierra huecos, hornea navmesh y puebla según bioma, nivel, modificadores.
 **Cripta de la Fractura**: grafo fijo del GDD (entrada → combate → bifurcación con cofre → santuario → élite → arena), 12–20 min.
 Biomas de estrato reutilizan el kit cripta con otra paleta/acumulación + piezas propias: Galerías de Hueso, Bosque Hondo (hongos, raíces, agua), Forja Dormida (lava, engranajes, bronce), Ciudad Invertida (agujas colgando, hielo, gravedad), El Vacío (plataformas sobre la nada).
+
+## Agua, relieve y ambientación (0.4.0)
+- `tools/mundo/<region>.py` además de FLATS/HILLS/ROADS: `STREAMS` (arroyos; un punto con cuatro números es una cascada: nivel de arriba y de abajo), `PLATEAUS` (mesetas con borde de risco), `MEADOWS` (claros con flores), `WOODS` (especies por zona), `FIELDS` (cultivos en hileras), `PATCHES` (algo tupido en un lugar). `terreno.py <id> --cauces` imprime el suelo natural en cada punto del agua para elegir los niveles.
+- Los caminos no pasan de 24 % de pendiente y donde cruzan un arroyo sale un puente solo (`bridges` en poi.json → `PoiDetalles.puentes`).
+- Orden para rehornear: `terreno.py valle`, `terreno.py ciudad` (lee la costura del valle), `continente.py`, y después `region_builder.gd -- valle | ciudad | continente`.
+- `poi_detalles.gd`: ~27 escenas chicas (carro volcado, corro de hongos, espantapájaros…) que se reparten solas donde hay lugar. `poi_confines.gd` y `poi_confines_agujas.gd`: los lugares con nombre de la mitad nueva.
+- `region_assembler.gd`: `_free_roads` corre lo que quedó sobre un camino, `_calm_shrines` aleja las patrullas de santuarios y vecinos, `_weld` cose los mosaicos de la malla de caminar (sin eso el motor tarda medio minuto en unirlos).
+- `src/world/terrain/{waterfall,river_voice,fauna}.gd`: cascadas, rumor del agua, manadas, bandadas, mariposas y luciérnagas.
+- Prueba de caminos a galope: `tools/gd run --fixed-fps 60 -s res://tests/galope.gd -- valle|ciudad`.
+
+## La ciudad densa y el botín por zona (0.5.0)
+- `tools/mundo/ciudad.py`: `OUTLINE` es la muralla irregular, `STREETS` las calles (nombre → medio ancho y puntos) y las casas se acomodan solas contra los dos cordones; donde queda un hueco sale un patio (`PATIOS`). Agregar una calle = agregar una línea y rehornear. Los carteles de las calles los pone `poi_ciudad.gd` (`STREET_NAMES`).
+- Oclusores: ninguna caja puede abarcar un lugar caminable (adentro de una, el mundo de afuera desaparece). `ciudad_viva.gd` lo comprueba punto por punto.
+- Botín: `data/loot/<región|estrato>.tres` lleva `loot_min`, `loot_max`, `entries` (qué cae ahí, con peso) y `sets` (conjuntos más frecuentes). `LootService.level_range` = enemigo ±10, nunca más de 5 por debajo del personaje, dentro de la zona; cada nivel de más es 0,82 veces menos probable. `tier_of` cambia cada pieza por la versión de su nivel.
+- Los enemigos siguen el nivel del personaje hasta `RegionDefinition.level_max` + 5.
+- Nada de guardar un nodo que puede borrarse sin un `get` que devuelva null: en la versión instalada, un `as` sobre algo borrado cierra el juego. Prueba: `manos.gd -- expedicion` con `-d`.

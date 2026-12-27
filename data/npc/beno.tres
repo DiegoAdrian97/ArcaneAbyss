@@ -23,5 +23,13 @@ greetings = {
 50: ["¿Me hacés una lucecita? Chiquita."],
 75: ["Mi abuela dice que no te mire. Te miro de costado."]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"ramiro",
+&"color": &"castano",
+&"pelo": &"pelo_rulos",
+&"sombrero": false
+}
 id = &"beno"
 display_name = "Beno"

@@ -6,15 +6,16 @@ extends Node
 signal mounted(id: StringName)
 signal dismounted()
 
-const EYE := 0.6 ## ojos por encima del asiento
-const AHEAD := 0.35 ## el animal se dibuja un poco adelante: así se le ven la cabeza y las orejas
-const HIPS := 1.0 ## altura de la cadera del jinete en su pose
+const EYE := 0.74 ## ojos por encima del asiento
+const BEHIND := 0.2 ## la silla queda un poco detrás del ojo, como la cadera de quien se sienta derecho
+const CANTLE := 0.13 ## hacia el respaldo de la silla
+const HIPS := 0.90 ## altura de la cola del jinete en su pose: lo que apoya en la silla
+const NAPE := 0.31 ## cuánto queda la cabeza por detrás de los ojos
 const HOLD := 0.35
 const FIGHT := PlayerCommand.ATTACK | PlayerCommand.SECONDARY | PlayerCommand.SKILL_Q | PlayerCommand.SKILL_E | PlayerCommand.ULTIMATE \
 	| PlayerCommand.SLOT_1 | PlayerCommand.SLOT_2 | PlayerCommand.SLOT_3 | PlayerCommand.SLOT_4
 const REACH := 4.0 ## a esta distancia un toque ya sube
 const LOST := 60.0
-const THROW := 0.14 ## parte de la vida máxima que tira al jinete de un golpe
 const STEP := 0.75
 const WIND := 26.0 ## metros antes del borde en que el viento empieza a empujar
 const HOVER_SINK := 5.0
@@ -23,14 +24,20 @@ var id: StringName = &""
 var flying := false
 var heading := 0.0 ## hacia dónde va el animal; la mirada es libre
 var pace := 0.0 ## m/s para adelante
-var breath := 1.0
 var look: MountLook
-var actor: MountActor ## suelto en el mundo
+## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
+var actor: MountActor: ## suelto en el mundo
+	get:
+		return actor if is_instance_valid(actor) else null
 
 var _held := -1.0
 var _cd := 0.0
 var _burst := 0.0
-var _hit: Dictionary[int, bool] = {}
+var _veer := 0.0 ## cuánto se corre para esquivar
+var _snap := 0.0
+var _rise := 0.0 ## la silla sube o baja con la cuesta
+var _lean := 0.0
+var _dip := 0.0 ## cuánto subió o bajó el lomo en este cuadro
 var _bank := 0.0
 var _air := 0.0 ## 0 en tierra, 1 volando: el cuerpo gira alrededor de las patas o de los ojos del jinete
 var _slope := Vector3.UP
@@ -59,6 +66,12 @@ func active() -> bool:
 ## Altura de los ojos sobre el piso; sube y baja de a poco.
 func eye_height() -> float:
 	return _eye
+
+## Hasta dónde se puede mirar para abajo. Girado hacia la grupa el cuello no da para verse la propia espalda: se ven el anca y el camino.
+func lowest() -> float:
+	if not active():
+		return -PlayerInput.PITCH_LIMIT
+	return lerpf(-PlayerInput.PITCH_LIMIT, -0.5, smoothstep(0.6, 1.3, absf(angle_difference(heading, player.look_yaw))))
 
 func radius() -> float:
 	return float(Mounts.DEFS[id].radius) if active() else 0.35
@@ -137,6 +150,9 @@ func adopt(which: StringName, with: MountLook, at: Vector3, yaw: float) -> void:
 func mount(which: StringName, from: MountActor = null) -> void:
 	if active() or player.dead:
 		return
+	if GameSession.in_combat:
+		EventBus.toast.emit("En plena pelea no se monta.", &"mal")
+		return
 	if from != null and from != actor:
 		if is_instance_valid(actor):
 			actor.leave()
@@ -158,7 +174,6 @@ func mount(which: StringName, from: MountActor = null) -> void:
 	look.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF # se ubica cuadro a cuadro, como la cámara
 	player.add_child(look)
 	pace = 0.0
-	breath = 1.0
 	_cd = 0.0
 	_burst = 0.0
 	_slope = Vector3.UP
@@ -166,6 +181,9 @@ func mount(which: StringName, from: MountActor = null) -> void:
 	player.combat.cancel()
 	_foot_shape = (player.get_node(^"Shape") as CollisionShape3D).shape
 	_foot_angle = player.floor_max_angle
+	_snap = player.floor_snap_length
+	player.floor_snap_length = 0.9 # al galope una bajada no lo despega
+	_veer = 0.0
 	var body := CapsuleShape3D.new()
 	body.radius = def.radius
 	body.height = 2.3
@@ -186,14 +204,20 @@ func dismount(thrown := false) -> void:
 	var side := Basis(Vector3.UP, heading).x * (float(Mounts.DEFS[was].radius) + 0.75)
 	id = &""
 	flying = false
+	_dip = 0.0
+	_rise = 0.0
+	player.body.reins = false
+	player.body.looking_back = false
 	_set_body(_foot_shape)
 	player.floor_max_angle = _foot_angle
+	player.floor_snap_length = _snap
 	player.velocity = Vector3.ZERO if not thrown else -Basis(Vector3.UP, heading).z * -2.5 + Vector3.UP * 3.0
 	GameSession.buffs.erase(&"montura")
 	if is_instance_valid(look):
 		if player.dead or not is_instance_valid(World.current) or World.current.continent == null:
 			look.queue_free()
 		else:
+			look.drop_reins()
 			player.remove_child(look)
 			actor = MountActor.stand(was, look, player.global_position, heading)
 	look = null
@@ -211,11 +235,11 @@ func _set_body(shape: Shape3D) -> void:
 	cs.shape = shape
 	cs.position.y = (shape as CapsuleShape3D).height * 0.5
 
-## Un golpe fuerte te baja, salvo del buey.
+## Cualquier daño te baja, sea cual sea el animal. En el aire no: se aguanta hasta tocar tierra. La caída propia no cuenta.
 func _on_hurt(hit: HitInfo, r: HitResult) -> void:
-	if active() and id != &"buey" and not flying and not hit.tags.has(&"dot") and r.final > player.combatant.max_health() * THROW:
+	if active() and not flying and r.final > 0.0 and not hit.tags.has(&"caida"):
 		dismount(true)
-		EventBus.toast.emit("Te bajaron de un golpe.", &"mal")
+		EventBus.toast.emit("Te bajaron de la montura.", &"mal")
 
 # ---------------- Andar ----------------
 
@@ -231,31 +255,17 @@ func drive(cmd: PlayerCommand, pressed: int, delta: float) -> void:
 		_fly(cmd, def, delta, control)
 	else:
 		_run(cmd, pressed, def, delta, control)
-	if _burst > 0.0 and def.special != &"arranque":
-		_trample()
 
 func _run(cmd: PlayerCommand, pressed: int, def: Dictionary, delta: float, control: float) -> void:
 	var on_floor := player.is_on_floor()
-	var fast := cmd.has(PlayerCommand.SPRINT) and cmd.move.y > 0.1 and breath > 0.0
-	var free_run: bool = _burst > 0.0 and def.special == &"arranque"
-	if fast and not free_run:
-		breath = maxf(0.0, breath - delta / float(def.breath))
-	else:
-		breath = minf(1.0, breath + delta / 9.0)
-	if breath <= 0.0 and fast:
-		fast = false
-	player.sprinting = fast or free_run
-	var top: float = def.gallop if fast else def.trot
-	if free_run:
-		top = def.gallop * 1.3
-	elif _burst > 0.0:
-		top = def.gallop * 1.5
+	player.sprinting = false # una sola marcha: siempre al galope
+	var top: float = Mounts.DASH if _burst > 0.0 else float(def.speed)
 	top *= player.combatant.stats.get_stat(&"vel_mov") / 100.0 * control * player.combat.move_mult()
 	if player._water > 0:
 		top *= 0.7
 	var want := 0.0
 	var steer := cmd.move
-	if _burst > 0.0 and not free_run:
+	if _burst > 0.0:
 		want = top
 		steer = Vector2.ZERO
 	elif steer.y < -0.1 and absf(steer.x) < 0.5:
@@ -265,13 +275,16 @@ func _run(cmd: PlayerCommand, pressed: int, def: Dictionary, delta: float, contr
 		want = top * minf(1.0, steer.length())
 	if steer.length() > 0.1:
 		var goal := cmd.yaw + atan2(-steer.x, maxf(steer.y, 0.0) if absf(steer.x) < 0.5 else steer.y)
-		var rate := deg_to_rad(lerpf(def.turn, def.turn_fast, clampf(absf(pace) / float(def.gallop), 0.0, 1.0)))
+		var rate := deg_to_rad(float(def.turn) * lerpf(1.6, 1.0, clampf(absf(pace) / float(def.speed), 0.0, 1.0)))
 		heading = rotate_toward(heading, goal, rate * delta)
 	elif want < 0.0:
 		heading = rotate_toward(heading, cmd.yaw, deg_to_rad(60.0) * delta)
 	var grip: float = def.accel * (1.0 if want >= absf(pace) else 1.7)
+	if _burst > 0.0 or pace > float(def.speed) * 1.05: # la embestida arranca y se corta de golpe
+		grip = 60.0
 	pace = move_toward(pace, want, grip * delta * (1.0 if on_floor else 0.35))
-	var dir := -Basis(Vector3.UP, heading).z
+	_veer = move_toward(_veer, _way_round() if pace > 3.0 else 0.0, delta * 2.6)
+	var dir := -Basis(Vector3.UP, heading + _veer).z
 	player.velocity.x = dir.x * pace
 	player.velocity.z = dir.z * pace
 	player.velocity += player.get_gravity() * delta
@@ -284,13 +297,38 @@ func _run(cmd: PlayerCommand, pressed: int, def: Dictionary, delta: float, contr
 			AudioService.play(&"salto")
 	if on_floor and player.velocity.y <= 0.0:
 		player._step_up(delta, STEP)
+		_climb(dir)
 	_slope = _slope.lerp(player.get_floor_normal() if on_floor else Vector3.UP, 1.0 - exp(-7.0 * delta)).normalized()
+
+## En una cuesta la velocidad va pegada al piso: si no, cada lomada le come el paso y se siente a los tirones.
+func _climb(dir: Vector3) -> void:
+	var n := player.get_floor_normal()
+	if n.y < 0.6 or pace <= 0.0:
+		return
+	var rise := -(n.x * dir.x + n.z * dir.z) / n.y
+	var here := player.global_position
+	var ground := World.ground_y(here)
+	if absf(ground - here.y) < 0.5: # la cuesta que viene, no la que ya pasó
+		rise = maxf(rise, (World.ground_y(here + dir * 0.7) - ground) / 0.7)
+	player.velocity.y = clampf(rise, -1.2, 1.2) * pace - (2.0 if rise <= 0.0 else 0.0)
+
+## Mira adelante como un animal: si hay un tronco o una piedra en el camino, lo rodea por el lado más libre.
+func _way_round() -> float:
+	var from := player.global_transform.translated(Vector3.UP * STEP)
+	var ahead := clampf(pace * 0.42, 1.6, 6.0)
+	for turn: float in [0.0, signf(_veer) * 0.2, 0.2, -0.2, 0.42, -0.42, 0.68, -0.68]:
+		var dir := -Basis(Vector3.UP, heading + turn).z
+		var rise := clampf(-(_slope.x * dir.x + _slope.z * dir.z) / maxf(_slope.y, 0.5), -0.9, 0.9)
+		if not player.test_move(from, (dir + Vector3.UP * maxf(rise, 0.0)) * ahead):
+			return turn
+	return 0.0
 
 ## Después de mover: contra una pared no se sigue corriendo en el lugar.
 func moved(delta: float) -> void:
 	var flat := Vector2(player.velocity.x, player.velocity.z)
 	if not flying and absf(pace) > 1.0 and player.is_on_wall():
-		pace = signf(pace) * minf(absf(pace), flat.length() + 1.5)
+		var head_on := maxf(0.0, player.get_wall_normal().dot(Basis(Vector3.UP, heading).z)) # de refilón no frena
+		pace = lerpf(pace, signf(pace) * minf(absf(pace), flat.length() + 1.5), clampf(head_on * 1.4 - 0.3, 0.0, 1.0))
 	if flying and player.is_on_floor() and player.velocity.y <= 0.5:
 		_touch_down()
 	var on_floor := player.is_on_floor()
@@ -298,10 +336,15 @@ func moved(delta: float) -> void:
 		look.once(&"land")
 	_was_floor = on_floor
 	_hoof += absf(pace) * delta
-	if on_floor and _hoof > Mounts.stride(id, &"run" if absf(pace) > 9.0 else &"trot") * 0.5:
+	if on_floor and _hoof > beat():
 		_hoof = 0.0
 		_step_sound()
 	_chip()
+
+## Metros entre un golpe de lomo y el siguiente: el compás de la cámara y de los cascos.
+func beat() -> float:
+	var gait: StringName = look.clip() if is_instance_valid(look) else &"walk"
+	return Mounts.stride(id, gait if gait in [&"walk", &"trot", &"run"] else &"run") * (1.0 if gait == &"run" else 0.5)
 
 func _step_sound() -> void:
 	var def: Dictionary = Mounts.DEFS[id]
@@ -320,16 +363,13 @@ func _take_off() -> void:
 
 func _touch_down() -> void:
 	flying = false
-	pace = minf(pace, float(Mounts.DEFS[id].gallop))
+	pace = minf(pace, float(Mounts.DEFS[id].speed))
 	look.once(&"land")
 	AudioService.play(&"aterrizaje")
 
 func _fly(cmd: PlayerCommand, def: Dictionary, delta: float, control: float) -> void:
-	player.sprinting = cmd.has(PlayerCommand.SPRINT) and cmd.move.y > 0.1
-	breath = minf(1.0, breath + delta / 9.0)
-	var top := (Mounts.FLY_FAST if player.sprinting else Mounts.FLY) * control
-	if _burst > 0.0:
-		top = Mounts.FLY_FAST * 1.35
+	player.sprinting = false # en el aire tampoco se corre
+	var top := (Mounts.FLY + 9.0 if _burst > 0.0 else Mounts.FLY) * control
 	var aim := Basis.from_euler(Vector3(cmd.pitch, cmd.yaw, 0.0))
 	var want := 0.0
 	var climb := 0.0
@@ -340,10 +380,10 @@ func _fly(cmd: PlayerCommand, def: Dictionary, delta: float, control: float) -> 
 		climb = maxf(climb, 0.0) + Mounts.FLY_CLIMB
 	elif cmd.move.y < -0.1:
 		climb = -HOVER_SINK
-	pace = move_toward(pace, want * maxf(0.25, cos(cmd.pitch)), (9.0 if want > pace else 7.0) * delta)
+	pace = move_toward(pace, want * maxf(0.25, cos(cmd.pitch)), (45.0 if _burst > 0.0 else 9.0 if want > pace else 22.0 if pace > Mounts.FLY else 7.0) * delta)
 	var goal := cmd.yaw - cmd.move.x * 0.7
 	var turn := angle_difference(heading, goal)
-	heading = rotate_toward(heading, goal, deg_to_rad(lerpf(130.0, 80.0, clampf(pace / Mounts.FLY_FAST, 0.0, 1.0))) * delta)
+	heading = rotate_toward(heading, goal, deg_to_rad(lerpf(130.0, 80.0, clampf(pace / Mounts.FLY, 0.0, 1.0))) * delta)
 	_bank = lerpf(_bank, clampf(turn * 0.9, -0.6, 0.6) * clampf(pace / 10.0, 0.0, 1.0), 1.0 - exp(-3.0 * delta))
 	var dir := -Basis(Vector3.UP, heading).z
 	var v := Vector3(dir.x * pace, move_toward(player.velocity.y, climb, 16.0 * delta), dir.z * pace)
@@ -364,65 +404,15 @@ func _fly(cmd: PlayerCommand, def: Dictionary, delta: float, control: float) -> 
 
 # ---------------- Lo propio de cada una ----------------
 
+## Embestida: un envión corto y nada más. Sale al tocar la tecla; mantenerla no hace nada.
 func _special(def: Dictionary) -> void:
 	_cd = def.special_cd
-	_hit.clear()
-	match def.special:
-		&"arranque":
-			_burst = 3.0
-			look.once(&"call", 1.6)
-			AudioService.play(&"montura_caballo", player.global_position)
-		&"embestida":
-			_burst = 1.5
-			AudioService.play(&"montura_buey", player.global_position)
-		&"zarpazo":
-			_burst = 0.55
-			var foe := _prey()
-			if foe:
-				var to := foe.world_position() - player.global_position
-				heading = atan2(-to.x, -to.z)
-			else:
-				heading = player.look_yaw
-			pace = float(def.gallop) * 1.4
-			player.velocity.y = 4.5
-			look.once(&"pounce")
-			AudioService.play(&"montura_pantera", player.global_position)
-		&"rafaga":
-			_burst = 0.7
-			AudioService.play(&"aleteo", player.global_position)
-			SpellVfx.gear_burst(&"arcano", player.global_position + Vector3.UP, 5.0)
-			for f in MagicUtil.hostiles(player.combatant.faction, player.global_position, 6.0):
-				_strike(f, 0.8, 9.0)
-
-func _prey() -> Combatant:
-	var best: Combatant = null
-	var score := 0.8
-	for f in MagicUtil.hostiles(player.combatant.faction, player.global_position, 13.0):
-		var s := player.aim_dir().slide(Vector3.UP).normalized().dot((f.world_position() - player.global_position).slide(Vector3.UP).normalized())
-		if s > score:
-			score = s
-			best = f
-	return best
-
-## Lo que se lleva por delante embistiendo o saltando: a cada uno una sola vez.
-func _trample() -> void:
-	var front := player.global_position - Basis(Vector3.UP, heading).z * 1.4
-	for f in MagicUtil.hostiles(player.combatant.faction, front, 2.2):
-		if not _hit.has(f.uid):
-			_hit[f.uid] = true
-			_strike(f, 2.6 if id == &"pantera" else 2.0, 5.0 if id == &"pantera" else 11.0)
-			if id == &"pantera":
-				look.once(&"attack")
-
-func _strike(f: Combatant, times: float, push: float) -> void:
-	var c := player.combatant
-	var power := maxf(MagicUtil.power(c), c.stats.get_stat(&"dano_arma") * (1.0 + c.stats.get_stat(&"dano_arma_pct") / 100.0))
-	var h := HitInfo.make(player.combatant, power * times, &"fisico", [&"montura"])
-	h.direction = (f.world_position() - player.global_position).slide(Vector3.UP).normalized()
-	h.knockback = push
-	h.blockable = false
-	f.receive(h)
-	EventBus.screen_shake.emit(0.35, 0.25)
+	_burst = Mounts.DASH_TIME
+	if flying:
+		AudioService.play(&"aleteo", player.global_position)
+		SpellVfx.gear_burst(&"arcano", player.global_position + Vector3.UP, 5.0)
+	else:
+		AudioService.play(StringName("montura_%s" % id), player.global_position)
 
 # ---------------- Lo que se ve ----------------
 
@@ -435,25 +425,51 @@ func _process(delta: float) -> void:
 		return
 	var at := player.head.body_position()
 	_haze(delta)
-	var tilt := Basis(Vector3.UP, heading)
+	var tilt := Basis(Vector3.UP, heading + _veer * 0.8)
 	_air = move_toward(_air, 1.0 if flying else 0.0, delta * 2.5)
 	if flying:
 		# Nunca más empinado que la mirada: si no, el cuello tapa todo.
 		var pitch := clampf(atan2(player.velocity.y, maxf(pace, 6.0)), -0.7, maxf(player.look_pitch, 0.0) + 0.15)
 		tilt = tilt * Basis(Vector3.RIGHT, pitch * 0.75) * Basis(Vector3.BACK, _bank)
-		if player.velocity.y < -3.0 and pace > 9.0:
+		if player.velocity.y < -2.0 and pace > 7.0:
 			look.loop(&"glide")
 		else:
-			look.loop(&"fly", 1.35 if player.sprinting or player.velocity.y > 3.0 or _burst > 0.0 else 0.9)
+			look.loop(&"fly", 1.35 if player.velocity.y > 3.0 or _burst > 0.0 else 0.9)
 	else:
 		_bank = lerpf(_bank, 0.0, 1.0 - exp(-6.0 * delta))
 		var fwd := (-tilt.z).slide(_slope).normalized()
 		tilt = Basis.looking_at(fwd, _slope.lerp(Vector3.UP, 0.4).normalized())
-		look.gait(pace, delta, _burst > 0.0 and id == &"buey")
-	look.global_transform = Transform3D(tilt, at - tilt.z * AHEAD + (Vector3.UP - tilt.y) * (Mounts.seat(id).y + EYE) * _air)
-	player.body.global_transform = Transform3D(tilt, look.global_transform * Vector3(0, Mounts.seat(id).y - HIPS, 0) + tilt.z * AHEAD)
-	player.body.play(&"montado")
-	player.body.looking_back = absf(angle_difference(heading, player.look_yaw)) > 0.8
+		look.gait(pace, delta, _burst > 0.0)
+	var seat := Mounts.seat(id)
+	var origin := at + tilt.z * (BEHIND - seat.z) + (Vector3.UP - tilt.y) * (seat.y + EYE) * _air
+	# En una cuesta el lomo se va para atrás o para adelante: el animal se corre hasta que la silla quede bajo los ojos, sin despegar las patas.
+	var off := -tilt.y * seat.y * (1.0 - _air)
+	off.y = -(_slope.x * off.x + _slope.z * off.z) / maxf(_slope.y, 0.5)
+	look.global_transform = Transform3D(tilt, origin + off)
+	_rise = lerpf(_rise, clampf(off.y + (tilt.y.y - 1.0) * seat.y * (1.0 - _air), -0.6, 0.6), 1.0 - exp(-8.0 * delta))
+	_sit(delta)
+
+## El jinete va pegado a la silla: sube, baja y se inclina con el lomo, y galopa cuando el animal galopa.
+func _sit(delta: float) -> void:
+	var saddle := look.global_transform * look.saddle()
+	var lean := look.global_basis.orthonormalized().slerp(saddle.basis.orthonormalized(), 0.6)
+	var still := look.global_transform * Mounts.seat(id)
+	_dip = lerpf(_dip, clampf(saddle.origin.y - still.y, -0.25, 0.25), 1.0 - exp(-18.0 * delta))
+	var body := player.body
+	var run := look.clip() in [&"run", &"charge", &"jump", &"pounce", &"call"] and not flying and absf(pace) > 1.0
+	body.ride(id, run, look.cycle() if look.clip() == &"run" else -1.0)
+	body.reins = true
+	body.looking_back = absf(angle_difference(heading, player.look_yaw)) > 1.1
+	# La cabeza siempre detrás de los ojos: si el jinete se inclina de más, mirando abajo se ve por el cuello de la ropa.
+	var ahead := (body.head_position() - player.head.global_position).dot(-Basis(Vector3.UP, heading).z)
+	_lean = clampf(_lean + clampf(ahead + NAPE, -0.4, 0.4) * delta * 9.0, 0.0, 0.7)
+	lean = lean * Basis(Vector3.RIGHT, _lean)
+	body.global_transform = Transform3D(lean, saddle.origin - lean * Vector3(0, HIPS, PlayerBody.ATRAS - CANTLE))
+	look.reins(body.grip(1), body.grip(0))
+
+## Cuánto mueve el lomo a los ojos.
+func dip() -> float:
+	return _dip * 0.4 + _rise if active() else 0.0
 
 ## Alto se abre la niebla y se ve el continente.
 func _haze(delta: float) -> void:
@@ -469,8 +485,6 @@ func _chip() -> void:
 	if not active():
 		return
 	var text: String = Mounts.DEFS[id].name
-	if breath < 0.99:
-		text += " · aliento %d %%" % (roundi(breath * 20.0) * 5)
 	if _cd > 0.0:
 		text += " · %d s" % ceili(_cd)
 	GameSession.add_buff(&"montura", {}, 1.0, text)
@@ -486,13 +500,20 @@ func save_position() -> Vector3:
 		return _left
 	return hit.position + Vector3.UP * 0.1
 
-## En el aire las manos van en las riendas: pelear desde arriba dejaría a todos sin respuesta.
+## Montado las manos van en las riendas. Si se pide pelear, baja y pelea en el mismo movimiento; en el aire no, que es una caída.
 func hands(cmd: PlayerCommand) -> PlayerCommand:
-	if not flying:
+	if not active():
+		return cmd
+	if cmd.buttons & FIGHT and not flying:
+		dismount()
 		return cmd
 	if cmd.buttons & FIGHT and _warned <= 0.0:
-		_warned = 6.0
-		EventBus.toast.emit("En el aire no se pelea: %s para la ráfaga, o bajá a tierra." % UiKit.key_label(&"esquivar"), &"info")
+		_warned = 4.0
+		EventBus.toast.emit("Volando no se pelea: bajá a tierra.", &"info")
 	var c := PlayerCommand.from_dict(cmd.to_dict())
 	c.buttons &= ~FIGHT
 	return c
+
+## Desde la silla se habla con la gente; para lo demás, el que interactúa baja solo.
+static func from_saddle(target: Node) -> bool:
+	return target is Npc.TalkArea

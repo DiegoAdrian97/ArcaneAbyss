@@ -16,5 +16,13 @@ greetings = {
 25: ["Mirá quién pasea. Haceme acordar de no deberte nada."],
 50: ["No… no quiero problemas."]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"ramiro",
+&"color": &"castano_oscuro",
+&"pelo": &"pelo_rapado",
+&"sombrero": false
+}
 id = &"novicio"
 display_name = "Novicio Teo"

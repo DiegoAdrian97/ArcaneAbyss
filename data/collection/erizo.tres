@@ -19,7 +19,7 @@ texts = {
 6: "Las púas quedan clavadas: a la quinta, el enemigo revienta en púas para los que lo rodean."
 }
 gear = true
-min_level = 5
+min_level = 30
 kind = &"espinas"
 id = &"erizo"
 display_name = "Paño de Erizo"

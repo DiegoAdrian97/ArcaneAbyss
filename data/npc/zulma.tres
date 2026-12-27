@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+merchant = true
+stock = Array[StringName]([&"pocion_vida", &"pocion_mana", &"pocion_resistencia", &"guiso_lentejas"])
+stock_size = 4
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_alfareria"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_alfareria"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_alfareria"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_alfareria"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_alfareria"
+}])
+greetings = {
+1: ["Todo barro fue otra cosa antes. Tratalo bien.", "La que se raja en el horno ya venía rajada."],
+10: ["Esa la hice pensando en tu cabeza. Sin ofender."],
+25: ["Guardo las rotas. Un día las voy a juntar todas."],
+50: ["Si el Pozo sube, que me encuentre con las manos en el barro."]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.2,
+&"cara": &"rita",
+&"color": &"castano",
+&"pelo": &"pelo_rodete",
+&"sombrero": false
+}
+id = &"zulma"
+display_name = "Zulma, alfarera"

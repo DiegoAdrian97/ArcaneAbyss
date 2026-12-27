@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_5fnoy"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_jrc6h"]
+
+[sub_resource type="Resource" id="Resource_5fnoy"]
+script = ExtResource("2_jrc6h")
+id = &"cazar"
+text = "Sacá del camino a 6 bandoleros"
+type = &"kill"
+target = &"bandolero"
+count = 6
+
+[resource]
+script = ExtResource("1_5fnoy")
+act = 0
+region = &"ciudad"
+level = 27
+steps = Array[ExtResource("2_jrc6h")]([SubResource("Resource_5fnoy")])
+rewards = {
+"resources": {
+"esencia": 3,
+"oro": 420
+},
+"xp": 3423
+}
+prerequisites = Array[StringName]([&"m6_agujas"])
+repeatable = true
+id = &"contrato_bandoleros"
+display_name = "Contrato: peaje de vuelta"
+description = "La gente de los caminos cobra por pasar. La Liga paga porque dejen de cobrar."

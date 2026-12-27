@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_ea8po"]
+
+[resource]
+script = ExtResource("1_ea8po")
+region = &"valle"
+dialogue = &"dlg_delfina"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+aspecto = {
+&"barba": &"",
+&"canas": 0.2,
+&"cara": &"carmela",
+&"color": &"castano",
+&"pelo": &"pelo_rodete",
+&"sombrero": false
+}
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "salto_lavadero"
+}, {
+"anim": "work",
+"hour": 6,
+"point": "salto_lavadero"
+}, {
+"anim": "idle_b",
+"hour": 13,
+"point": "salto_lavadero"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "salto_lavadero"
+}])
+greetings = {
+1: ["Gritá, que con el agua no se oye nada.", "Si traés ropa, dejala ahí. Si traés problemas, también, pero más lejos."],
+10: ["Esa sangre no sale con agua fría. Ni con agua tibia. ¿De quién es?"],
+25: ["El Salto está más alto que cuando llegué. O yo más baja."],
+50: ["Te oí venir. Con este ruido, eso no es buena señal."],
+"extra": [{
+"conditions": [{
+"id": "v20_salto",
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Desde que lo callaste, el agua cae como agua."]
+}, {
+"conditions": [],
+"lines": ["Justo hoy, que tenía todo tendido."],
+"weather": ["lluvia", "tormenta"]
+}]
+}
+id = &"delfina"
+display_name = "Delfina, lavandera"

@@ -18,7 +18,7 @@ nodes = Array[Dictionary]([{
 "text": "Cerrar"
 }],
 "speaker": "Nota en una botella",
-"text": "La reja de la atalaya no tiene llave. Se abre desde adentro, como casi todo lo que vale la pena. Entrá por arriba la primera vez y dejala levantada. El que venga después te lo va a agradecer sin saber tu nombre."
+"text": "Sobre la atalaya: la escalera sube por adentro, pegada a la pared, y no perdona a los apurados. Arriba hay viento, brasas y una runa que enfría la mano antes de tocarla. Abajo quedó el que la cuidaba. Pegale por la espalda, que de frente es puro mármol."
 }])
 id = &"pista_reja"
 display_name = "Nota en una botella"

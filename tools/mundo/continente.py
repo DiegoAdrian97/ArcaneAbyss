@@ -15,11 +15,10 @@ for d in (OUT, MAPA):
     os.makedirs(d, exist_ok=True)
 
 SEA = 0.0
-HALF = 256
-REGIONS = {"valle": (0, 0), "ciudad": (0, 512)}  # same as `origin` in data/region/*.tres
-SWAMP, SNOW = (-512, 512), (512, 512)  # the two that are not built yet: Marjal and Cordillera
+REGIONS = {"valle": (0, 0, 384), "ciudad": (0, 928, 544)}  # `origin` and `half` in data/region/*.tres
+SWAMP, SNOW = (-800, 928), (800, 928)  # the two that are not built yet: Marjal and Cordillera
 STEP = 16
-X0, X1, Z0, Z1 = -1792, 1792, -1536, 2048
+X0, X1, Z0, Z1 = -2240, 2240, -1728, 2752
 
 xs, zs = np.arange(X0, X1 + 1, STEP), np.arange(Z0, Z1 + 1, STEP)
 X, Z = np.meshgrid(xs.astype(np.float32), zs.astype(np.float32))
@@ -45,32 +44,32 @@ def smooth(a, b, v):
     return t * t * (3 - 2 * t)
 
 
-def box(cx, cz, r=HALF):
+def box(cx, cz, r=256):
     """Signed distance to a region's square."""
     dx, dz = np.abs(X - cx) - r, np.abs(Z - cz) - r
     return np.hypot(np.maximum(dx, 0), np.maximum(dz, 0)) + np.minimum(np.maximum(dx, dz), 0)
 
 
 # ---------------------------------------------------------------- land
-coast = np.hypot((X - 0) / 1.22, (Z - 256) / 1.08) + fbm(620, 3) * 230
-land = 1 - smooth(880, 1120, coast)
+coast = np.hypot((X - 0) / 1.28, (Z - 544) / 1.16) + fbm(620, 3) * 230
+land = 1 - smooth(1130, 1390, coast)
 h = -14 + land * 40 + fbm(300, 11) * 10 * land
-north = smooth(-330, -760, Z + fbm(400, 21) * 120) * land
+north = smooth(-470, -960, Z + fbm(400, 21) * 120) * land
 h += north * (70 + np.clip(ridged(420, 23), 0, 2) * 190)
 snow = (1 - smooth(120, 620, box(*SNOW) + fbm(260, 31) * 70)) * land
 h += snow * (60 + np.clip(ridged(360, 33), 0, 2) * 230)
 swamp = (1 - smooth(40, 330, box(*SWAMP) + fbm(240, 41) * 60))
 h = h * (1 - swamp) + swamp * (1.0 + fbm(70, 43) * 4.5)  # pools where it dips under the sea level
-south = smooth(840, 1050, Z) * land * (1 - snow)
+south = smooth(1570, 1800, Z) * land * (1 - snow)
 h += south * np.clip(ridged(330, 53), 0, 2) * 46
 
 # ---------------------------------------------------------------- meet the regions' edges
 play = np.full(X.shape, 1e9, np.float32)
 rim = np.zeros(X.shape, np.float32)
-for rid, (cx, cz) in REGIONS.items():
-    a = np.fromfile(os.path.join(AQUI, "out", rid, "altura.bin"), "<f4").reshape(513, 513)
+for rid, (cx, cz, HALF) in REGIONS.items():
+    a = np.fromfile(os.path.join(AQUI, "out", rid, "altura.bin"), "<f4").reshape(HALF * 2 + 1, HALF * 2 + 1)
     low = ndimage.minimum_filter(a, 17)  # under every bump within half a cell: the region's own rim covers the joint
-    d = box(cx, cz)
+    d = box(cx, cz, HALF)
     px, pz = np.clip(X - cx, -HALF, HALF) + HALF, np.clip(Z - cz, -HALF, HALF) + HALF
     e = low[np.rint(pz).astype(int), np.rint(px).astype(int)]
     rim = np.where(d < play, e, rim)
@@ -127,8 +126,8 @@ with open(os.path.join(OUT, "malla.bin"), "wb") as f:
         tri.tofile(f)
 
 # ---------------------------------------------------------------- the forest goes on for a while past the rim
-g = np.arange(-560, 561, 9.0)
-tx, tz = np.meshgrid(g, np.arange(-560, 1329, 9.0))
+g = np.arange(-840, 841, 9.0)
+tx, tz = np.meshgrid(g, np.arange(-690, 1777, 9.0))
 tx, tz = (a.ravel() + _rng.uniform(-4, 4, a.size) for a in (tx, tz))
 at = lambda a: ndimage.map_coordinates(a, [(tz - Z0) / STEP, (tx - X0) / STEP], order=1)
 keep = (at(play) > 10) & (at(play) < 270) & (_rng.random(tx.size) < at(forest.astype(np.float32)) * 0.8 * smooth(270, 150, at(play)) + 0.03) & (at(slope.astype(np.float32)) < 40) & (at(h) > 3)

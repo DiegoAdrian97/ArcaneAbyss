@@ -23,10 +23,10 @@ func _run() -> void:
 	check(c.regions.has(&"ciudad"), "la ciudad llega sola", "%d ms" % (Time.get_ticks_msec() - t0))
 	print("      en %.1f s · peor cuadro %.1f ms · tirones de más de 25 ms: %s" % [(Time.get_ticks_msec() - t0) / 1000.0, worst, spikes])
 	check(get_tree().get_nodes_in_group(&"atmosfera").size() == 1, "un solo cielo")
-	await _walk_to(Vector3(0, 0, 228), Vector3(0, 0, 291), &"ciudad")
+	await _walk_to(Vector3(0, 0, 356), Vector3(0, 0, 419), &"ciudad")
 	check((get_tree().get_first_node_in_group(&"atmosfera") as Atmosphere).region_id == &"ciudad", "el cielo es el de la ciudad")
 	check(QuestPlaces.find(&"ines").size() > 0 and QuestPlaces.find(&"ysra").size() > 0, "se encuentra gente de las dos regiones")
-	await _walk_to(Vector3(0, 0, 291), Vector3(0, 0, 226), &"valle")
+	await _walk_to(Vector3(0, 0, 419), Vector3(0, 0, 354), &"valle")
 	check(c.regions.size() == 2, "las dos siguen cargadas")
 	# El santuario de la otra región, sin pantalla de carga.
 	GameSession.world.shrines[&"ciudad/plaza"] = 1
@@ -40,9 +40,9 @@ func _run() -> void:
 	World.current.travel(there[0].id)
 	await frames(30)
 	check(player == before and GameSession.world.region == &"ciudad", "viajar es al instante", String(GameSession.world.region))
-	var e := c.edge(Vector3(0, 60, 700))
-	check(absf(e.left - (768 - 7 - 700)) < 0.1 and e.back == Vector3(0, 0, -1), "borde sur", str(e))
-	check(c.edge(Vector3(0, 60, 256)).left > 200.0, "entre las dos no hay borde", str(c.edge(Vector3(0, 60, 256))))
+	var e := c.edge(Vector3(0, 60, 1000))
+	check(absf(e.left - (1472 - 7 - 1000)) < 0.1 and e.back == Vector3(0, 0, -1), "borde sur", str(e))
+	check(c.edge(Vector3(0, 60, 384)).left > 200.0, "entre las dos no hay borde", str(c.edge(Vector3(0, 60, 384))))
 	# Entrar a una mazmorra con la vecina a medio armar no deja nada colgado.
 	for wait: int in [1, 40, 160]:
 		await SceneRouter.goto_region(&"valle", &"inicio")

@@ -24,8 +24,17 @@ func _setup() -> void:
 		_label.text = str(roundi(r.final))
 		sound(&"impacto_piedra")
 		vfx(Color(0.8, 0.7, 0.4), 6, 1.2)
+		if h.element == &"gravedad" and is_instance_valid(h.source):
+			_tug(c.body(), h.source.world_position())
 		if not h.tags.has(&"dot"):
 			QuestService.notify(&"tutorial_action", &"golpear_muneco"))
+
+## La gravedad lo arrastra hacia quien la tiró; está atado, así que vuelve.
+func _tug(what: Node3D, to: Vector3) -> void:
+	var way := (to - global_position).slide(Vector3.UP).normalized() * 0.9
+	var t := create_tween()
+	t.tween_property(what, ^"global_position", global_position + way, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(what, ^"global_position", global_position, 0.8).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 
 ## Paso "bloquear" del tutorial: el muñeco del patio devuelve golpes para poder cubrirse.
 func _physics_process(delta: float) -> void:

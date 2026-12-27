@@ -286,9 +286,10 @@ func _move(uid: String, from: Array[ItemInstance], to: Array[ItemInstance], size
 func _sold_key(npc_id: StringName, it: ItemInstance) -> StringName:
 	return StringName("%s:%d:%s:%s" % [npc_id, GameSession.world.day, it.base_id, it.uid])
 
-## Pociones de vida y maná: quien las vende las tiene siempre y no se agotan.
+## Pociones, elixires y antídotos: quien los vende los tiene siempre y no se agotan.
 func _always_sold(base_id: StringName) -> bool:
-	return base_id.begins_with("pocion_vida") or base_id.begins_with("pocion_mana")
+	var d := Database.get_def(&"item", base_id) as ItemDefinition
+	return d != null and d.category == &"consumible"
 
 ## Inventario del mercader para el día actual (determinista), sin repetidos ni lo ya comprado.
 func merchant_stock(npc_id: StringName) -> Array[ItemInstance]:
@@ -303,7 +304,8 @@ func merchant_stock(npc_id: StringName) -> Array[ItemInstance]:
 		goods = LootService.sets_of_day(day, _c.level)
 	else:
 		var rest: Array[StringName] = []
-		for base: StringName in npc.stock:
+		for listed: StringName in npc.stock:
+			var base := LootService.tier_of(listed, _c.level) # la mercadería crece con vos
 			var list := goods if _always_sold(base) else rest
 			if not list.has(base):
 				list.append(base)

@@ -19,7 +19,7 @@ texts = {
 6: "Si bajás del 30 % de vida se para el tiempo 3 s para todos a 12 m. Cuando vuelve, se repite la mitad de lo que les pegaste. Cada 45 s."
 }
 gear = true
-min_level = 23
+min_level = 60
 kind = &"hielo"
 id = &"reloj_parado"
 display_name = "Reloj Parado"

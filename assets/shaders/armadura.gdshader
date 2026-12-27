@@ -14,6 +14,7 @@ instance uniform vec4 ribete : source_color = vec4(0.25, 0.25, 0.25, 1.0);
 instance uniform vec4 brillo : source_color = vec4(0.0);
 instance uniform vec4 virado : source_color = vec4(1.0, 1.0, 1.0, 0.0);
 instance uniform float irisado = 0.0;
+instance uniform vec3 tono_piel = vec3(1.0); // lineal; solo en las piezas que son todo piel: al tono de la cara elegida
 
 // Solo los brazos de primera persona los cambian: FOV propio (0 = el de la cámara) y recorte para no atravesar paredes.
 uniform float fov_propio = 0.0;
@@ -50,7 +51,7 @@ void fragment() {
 	a = mix(a, r * l, m.g);
 	a = mix(a, a * virado.rgb / max(max(virado.r, virado.g), max(virado.b, 0.01)), m.b * virado.a);
 	vec3 orm = texture(orm_tex, UV).rgb;
-	ALBEDO = a;
+	ALBEDO = a * tono_piel;
 	AO = orm.r;
 	ROUGHNESS = orm.g;
 	METALLIC = orm.b * 0.75; // bajo techo no hay cielo que reflejar: metal puro se ve negro

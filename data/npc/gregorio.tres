@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_j0n2u"]
+
+[resource]
+script = ExtResource("1_j0n2u")
+region = &"ciudad"
+dialogue = &"dlg_gregorio"
+scene_path = "res://assets/models/chars/mercader_tobias.tscn"
+aspecto = {
+&"barba": &"barba_larga",
+&"canas": 0.8,
+&"cara": &"osvaldo",
+&"color": &"blanco",
+&"pelo": &"pelo_rapado",
+&"sombrero": true
+}
+merchant = true
+stock = Array[StringName]([&"espada_runica", &"espada_ceniza", &"espada_abismo", &"escudo_runico", &"escudo_custodio", &"baston_vacio", &"arco_espectral", &"anillo_obsidiana", &"amuleto_prisma"])
+stock_size = 6
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_antiguedades"
+}, {
+"anim": "work",
+"hour": 9,
+"point": "tienda_antiguedades"
+}, {
+"anim": "idle_b",
+"hour": 14,
+"point": "tienda_antiguedades"
+}, {
+"anim": "work",
+"hour": 16,
+"point": "tienda_antiguedades"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_antiguedades"
+}])
+greetings = {
+1: ["Todo original. Hasta el polvo."],
+10: ["Esa espada mató a un rey. O la compró un rey. Una de dos."],
+25: ["Lo bueno llega solo a esta tienda. Y a veces de noche, y golpea."],
+50: ["Usted es de los que hacen antigüedades. Yo solo las espero."]
+}
+id = &"gregorio"
+display_name = "Gregorio, anticuario"

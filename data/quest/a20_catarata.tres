@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_17n22"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_2o231"]
+
+[sub_resource type="Resource" id="Resource_17n22"]
+script = ExtResource("2_2o231")
+id = &"botellas"
+text = "Buscá las tres botellas río abajo"
+type = &"interact"
+target = &"botella_rio"
+count = 3
+hint = "Quedaron en las orillas, entre las Cataratas y la Atalaya del Río."
+marker = &"cataratas"
+
+[sub_resource type="Resource" id="Resource_2o231"]
+script = ExtResource("2_2o231")
+id = &"hueco"
+text = "Leé lo que hay escrito detrás de la catarata"
+type = &"interact"
+target = &"hueco_catarata"
+hint = "Las lajas empiezan del lado del campamento."
+marker = &"cataratas"
+
+[sub_resource type="Resource" id="Resource_ndf74"]
+script = ExtResource("2_2o231")
+id = &"ahogados"
+text = "Echá a los que escribieron las botellas"
+type = &"kill"
+target = &"espectro"
+count = 2
+marker = &"cataratas"
+
+[sub_resource type="Resource" id="Resource_g0tgg"]
+script = ExtResource("2_2o231")
+id = &"volver"
+text = "Volvé con Nélida"
+type = &"interact"
+target = &"charla_nelida_botellas"
+marker = &"nelida"
+
+[resource]
+script = ExtResource("1_17n22")
+act = 0
+giver = &"nelida"
+region = &"ciudad"
+level = 30
+steps = Array[ExtResource("2_2o231")]([SubResource("Resource_17n22"), SubResource("Resource_2o231"), SubResource("Resource_ndf74"), SubResource("Resource_g0tgg")])
+rewards = {
+"flags": {
+"catarata_leida": true
+},
+"items": ["conjunto"],
+"resources": {
+"esencia": 8,
+"oro": 700
+},
+"xp": 7892
+}
+prerequisites = Array[StringName]([&"a11_caida"])
+id = &"a20_catarata"
+display_name = "Tres botellas"
+description = "Nélida recoge lo que baja por las Cataratas. Bajaron tres botellas con la misma letra, y en ninguna dice \"auxilio\": dice \"no suban\"."

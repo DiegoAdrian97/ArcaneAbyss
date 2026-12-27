@@ -1,0 +1,146 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_sgbaq"]
+
+[resource]
+script = ExtResource("1_sgbaq")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "a12_ferro",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "a24_arena",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "a24_arena",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "pelea",
+"text": "¿Quién pelea?"
+}, {
+"conditions": [{
+"id": "a24_arena",
+"type": "quest_step",
+"value": "cobrar"
+}],
+"effects": [],
+"next": "cobrar",
+"text": "Vengo a cobrar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "campeones",
+"text": "¿Y los campeones?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ninguna de las dos."
+}],
+"speaker": "Gualberto, empresario",
+"text": "¿Palco o arena?"
+}, {
+"id": "pelea",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "a24_arena",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Preparate a gritar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "paga",
+"text": "¿Cuánto pagás?"
+}],
+"speaker": "Gualberto, empresario",
+"text": "¡Vos! Bueno, si querés. Cuatro peleas seguidas: fieras, bandoleros, toros y una sorpresa. La sorpresa la contraté sin verla, así que también es sorpresa para mí. Tocás la campana y yo grito tu nombre."
+}, {
+"id": "paga",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "a24_arena",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Trato."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Gualberto, empresario",
+"text": "Lo suficiente para que valga la pena ganar. Si perdés, hay descuento en el entierro."
+}, {
+"id": "cobrar",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_gualberto_premio",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Un placer."
+}, {
+"conditions": [],
+"effects": [],
+"next": "orden",
+"text": "La sorpresa era de la Orden."
+}],
+"speaker": "Gualberto, empresario",
+"text": "¡Cuatro de cuatro! Hacía años que no veía una arena tan llena de arena. Tomá, y tomá, y esto porque me emocioné."
+}, {
+"id": "orden",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_gualberto_premio",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Hasta la próxima."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_gualberto_premio",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "El reglamento lo quemé."
+}],
+"speaker": "Gualberto, empresario",
+"text": "¿Sí? Cobraban barato. Ahora entiendo por qué traían su propio reglamento. Tomá, campeón."
+}, {
+"id": "campeones",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lógico."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Yo que vos no esperaría."
+}],
+"speaker": "Gualberto, empresario",
+"text": "Bajaron al Pozo a ver si allá pagaban mejor. No volvieron, así que supongo que sí."
+}])
+id = &"dlg_gualberto"
+display_name = "Gualberto, empresario"

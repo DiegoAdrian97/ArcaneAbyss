@@ -5,7 +5,7 @@ const U := preload("res://src/ui/ui2.gd")
 const STATIONS := {&"yunque": "Forja", &"mesa_encantamiento": "Encantamiento", &"mesa_alquimia": "Alquimia",
 	&"banco_carpintero": "Carpintería"}
 const SERVICE_STATION := {&"herreria": &"yunque", &"encantamiento": &"mesa_encantamiento", &"alquimia": &"mesa_alquimia",
-	&"reparar": &"reparar"}
+	&"reparar": &"reparar", &"mejoras": &"yunque"}
 const PROF_NAMES := {&"herreria": "Herrería", &"encantamiento": "Encantamiento", &"alquimia": "Alquimia", &"construccion": "Construcción"}
 const ERRORS := {&"bloqueada": "Todavía no sabés hacerlo.", &"estacion": "Se hace en otra estación.", &"nivel_oficio": "Te falta nivel de oficio.",
 	&"ya_conocida": "Ya tenés esa runa.", &"falta_objeto": "Te falta el objeto base.", &"recursos": "No te alcanzan los materiales.",
@@ -34,6 +34,8 @@ func setup(d: Dictionary) -> void:
 	if not here.is_empty() and STATIONS.has(here[0]):
 		tab = here[0]
 	elif not here.is_empty():
+		tab = &"equipo"
+	if d.get("servicios", []).any(func(s: Variant) -> bool: return StringName(s) == &"mejoras"): # el que mejora armaduras va derecho a tu equipo
 		tab = &"equipo"
 	tab = StringName(d.get("tab", tab))
 

@@ -1,0 +1,142 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_s0obp"]
+
+[resource]
+script = ExtResource("1_s0obp")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "a7_observatorio",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "a23_invernadero",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "a23_invernadero",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "adentro",
+"text": "¿Qué pasa adentro?"
+}, {
+"conditions": [{
+"id": "a23_invernadero",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "bulbo",
+"text": "Traigo semillas y un bulbo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "venta",
+"text": "¿Vendés plantas?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Nada, nada."
+}],
+"speaker": "Flora, jardinera",
+"text": "Hablá bajito, que copian."
+}, {
+"id": "adentro",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "dice",
+"text": "¿Qué dice?"
+}, {
+"conditions": [],
+"effects": [{
+"id": "a23_invernadero",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a podar."
+}],
+"speaker": "Flora, jardinera",
+"text": "Llegamos a un acuerdo: ellas crecen y yo no entro. El problema es que ahora quieren renegociar. Necesito cuatro semillas sanas para empezar de nuevo, y que alguien apague el bulbo del medio. Es el que habla."
+}, {
+"id": "dice",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "a23_invernadero",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a podar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Mudate."
+}],
+"speaker": "Flora, jardinera",
+"text": "Mi nombre. Con la voz de mi madre. La primera semana me pareció un detalle."
+}, {
+"id": "bulbo",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "semillas",
+"text": "¿Y las semillas?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "semillas",
+"text": "Listo."
+}],
+"speaker": "Flora, jardinera",
+"text": "Dámelo. No, no me lo des. Ponelo en la olla. Ahora la tapa."
+}, {
+"id": "semillas",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_flora_bulbo",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Que crezcan calladas."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_flora_bulbo",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Leeles la letra chica también."
+}],
+"speaker": "Flora, jardinera",
+"text": "Cuatro. Perfectas. Esta vez les voy a leer las condiciones antes de plantarlas. Tomá, éste lo hice con las hojas que se portaron bien."
+}, {
+"id": "venta",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo tomo a bien."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "¿Cuál me mira raro?"
+}],
+"speaker": "Flora, jardinera",
+"text": "Ellas deciden con quién se van. A vos te miran raro, no lo tomes a mal."
+}])
+id = &"dlg_flora"
+display_name = "Flora, jardinera"

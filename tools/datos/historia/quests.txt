@@ -44,7 +44,7 @@ S elite|interact|cripta_sala_elite|1|cripta_fractura|Vaciá la sala del guardia 
 
 @m5_custodio|El Custodio de Ceniza|1|main auto|ysra|valle|8|m4_cripta
 - Al fondo de la cripta hay algo que lleva novecientos años parado. Todavía no se cansó.
-R res:oro=200; res:fragmento_runa=2; flag:portal_abismo; flag:paso_agujas; flag:rescoldo_reconstruye
+R res:oro=200; res:fragmento_runa=2; flag:portal_abismo; flag:rescoldo_reconstruye
 S jefe|boss|custodio|1|cripta_fractura|Derrotá al Custodio de Ceniza|Guardá resistencia para cuando golpee el piso.|rune:explosion
 S informar|interact|charla_ysra_m5|1|ysra|Volvé a Rescoldo y contale a Ysra||
 
@@ -235,7 +235,7 @@ S cazar|kill|espectro_pantano|5||Disipá 5 espectros del pantano||
 R res:oro=340; res:mineral=12
 S cazar|kill|guardian_hielo|4||Derribá 4 guardianes de la escarcha||
 
-@contrato_elite|Contrato: cabezas con nombre|0|rep||ciudad|30|m7_ecos
+@contrato_elite|Contrato: cabezas con nombre|0|rep||ciudad|30|a10_dedos
 - Dos criaturas ya tienen apodo. Es mala señal.
 R res:oro=420; res:fragmento_runa=1
 S cazar|kill|elite|2||Matá 2 criaturas de élite||

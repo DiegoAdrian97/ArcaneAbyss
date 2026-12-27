@@ -1,0 +1,197 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/tienda.glb" id="1_bcnh3"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/fogata.glb" id="2_eudf8"]
+[ext_resource type="Script" path="res://src/gfx/flame_fx.gd" id="3_sa6ol"]
+[ext_resource type="Script" path="res://src/gfx/dynamic_light.gd" id="4_dawqs"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/carro.glb" id="5_oke18"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/caja.glb" id="6_auovg"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/barril.glb" id="7_j11rt"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/mesa.glb" id="8_snl2x"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/costal.glb" id="9_an5hn"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/lena.glb" id="10_m6lts"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/cerca.glb" id="11_bjngc"]
+[ext_resource type="Script" path="res://src/world/interact/chest.gd" id="12_yhglj"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="13_eh4sv"]
+[ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="14_poplq"]
+
+[sub_resource type="Curve" id="Curve_rgyfu"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 3.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_54p0a"]
+curve = SubResource("Curve_rgyfu")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_udsrq"]
+direction = Vector3(0.25, 1, 0.1)
+spread = 8.0
+initial_velocity_min = 1.2
+initial_velocity_max = 2.0
+gravity = Vector3(0.12, 0.05, 0.04)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_54p0a")
+
+[sub_resource type="Gradient" id="Gradient_je7np"]
+colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_p4868"]
+gradient = SubResource("Gradient_je7np")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wijae"]
+transparency = 1
+albedo_color = Color(0.36, 0.33, 0.32, 0.4)
+albedo_texture = SubResource("GradientTexture2D_p4868")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_8vfj0"]
+material = SubResource("StandardMaterial3D_wijae")
+
+[node name="Contrabandistas" type="Node3D" unique_id=831386921]
+
+[node name="tienda" parent="." unique_id=1888326279 instance=ExtResource("1_bcnh3")]
+transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, -8, 0.044244766, -5)
+
+[node name="tienda2" parent="." unique_id=2039977574 instance=ExtResource("1_bcnh3")]
+transform = Transform3D(0.921061, 0, -0.38941833, 0, 1, 0, 0.38941833, 0, 0.921061, 7, -0.010142326, -8)
+
+[node name="tienda3" parent="." unique_id=835887584 instance=ExtResource("1_bcnh3")]
+transform = Transform3D(0.16996716, 0, -0.98544973, 0, 1, 0, 0.98544973, 0, 0.16996716, 10, 0.011894226, 3)
+
+[node name="tienda4" parent="." unique_id=888707533 instance=ExtResource("1_bcnh3")]
+transform = Transform3D(-0.12884454, 0, 0.9916648, 0, 1, 0, -0.9916648, 0, -0.12884454, -10, 0.083660126, 5)
+
+[node name="fogata" parent="." unique_id=1865712461 instance=ExtResource("2_eudf8")]
+
+[node name="Llama" type="Node3D" parent="." unique_id=717510420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10000038, 0)
+script = ExtResource("3_sa6ol")
+size = 1.2
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=442983108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2000008, 0)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 3.0
+omni_range = 14.0
+script = ExtResource("4_dawqs")
+parpadeo = 0.14
+
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=1813048054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2000008, 0)
+cast_shadow = 0
+visibility_range_end = 320.0
+amount = 16
+lifetime = 11.0
+preprocess = 11.0
+visibility_aabb = AABB(-12, -2, -12, 24, 34, 24)
+process_material = SubResource("ParticleProcessMaterial_udsrq")
+draw_pass_1 = SubResource("QuadMesh_8vfj0")
+
+[node name="carro" parent="." unique_id=1628022572 instance=ExtResource("5_oke18")]
+transform = Transform3D(0.31183442, 0, 0.9501365, 0, 1, 0, -0.9501365, 0, 0.31183442, -3, 0.0587368, 9)
+
+[node name="carro2" parent="." unique_id=1133850732 instance=ExtResource("5_oke18")]
+transform = Transform3D(0.028565347, 0, -0.99959195, 0, 1, 0, 0.99959195, 0, 0.028565347, 4, -0.016866684, 10)
+
+[node name="caja" parent="." unique_id=700515150 instance=ExtResource("6_auovg")]
+transform = Transform3D(0.05493802, 0, 0.99848974, 0, 1, 0, -0.99848974, 0, 0.05493802, 3, -0.02176857, 7.600006)
+
+[node name="caja2" parent="." unique_id=908826734 instance=ExtResource("6_auovg")]
+transform = Transform3D(-0.27877843, 0, 0.96035546, 0, 1, 0, -0.96035546, 0, -0.27877843, 4.200012, -0.029780388, 7.200012)
+
+[node name="caja3" parent="." unique_id=1073418562 instance=ExtResource("6_auovg")]
+transform = Transform3D(-0.2579482, 0, 0.96615875, 0, 1, 0, -0.96615875, 0, -0.2579482, 3.600006, -0.023223877, 6.399994)
+
+[node name="barril" parent="." unique_id=1031215958 instance=ExtResource("7_j11rt")]
+transform = Transform3D(0.83004534, 0, 0.5576959, 0, 1, 0, -0.5576959, 0, 0.83004534, -5, 0.07407284, 6.399994)
+
+[node name="barril2" parent="." unique_id=1969877007 instance=ExtResource("7_j11rt")]
+transform = Transform3D(0.7885196, 0, -0.6150096, 0, 1, 0, 0.6150096, 0, 0.7885196, -6, 0.080739975, 7)
+
+[node name="mesa" parent="." unique_id=2059872920 instance=ExtResource("8_snl2x")]
+transform = Transform3D(-0.57927686, 0, -0.8151309, 0, 1, 0, 0.8151309, 0, -0.57927686, 3, -0.0049352646, -3)
+
+[node name="costal" parent="." unique_id=130048825 instance=ExtResource("9_an5hn")]
+transform = Transform3D(-0.8996885, 0, 0.43653247, 0, 1, 0, -0.43653247, 0, -0.8996885, 6, -0.01986599, -3)
+
+[node name="lena" parent="." unique_id=854237870 instance=ExtResource("10_m6lts")]
+transform = Transform3D(-0.28174663, 0, -0.95948887, 0, 1, 0, 0.95948887, 0, -0.28174663, -3.399994, 0.0026378632, -2.399994)
+
+[node name="cerca" parent="." unique_id=1423650337 instance=ExtResource("11_bjngc")]
+transform = Transform3D(0.76822126, 0, -0.6401844, 0, 1, 0, 0.6401844, 0, 0.76822126, -13.25, 0.025286674, 10.625)
+
+[node name="cerca2" parent="." unique_id=990177479 instance=ExtResource("11_bjngc")]
+transform = Transform3D(0.76822126, 0, -0.6401844, 0, 1, 0, 0.6401844, 0, 0.76822126, -11.75, 0.036489487, 11.875)
+
+[node name="cerca3" parent="." unique_id=1301826731 instance=ExtResource("11_bjngc")]
+transform = Transform3D(0.76822126, 0, -0.6401844, 0, 1, 0, 0.6401844, 0, 0.76822126, -10.25, 0.04419613, 13.125)
+
+[node name="cerca4" parent="." unique_id=1732548708 instance=ExtResource("11_bjngc")]
+transform = Transform3D(0.76822126, 0, -0.6401844, 0, 1, 0, 0.6401844, 0, 0.76822126, -8.75, 0.042733192, 14.375)
+
+[node name="cerca5" parent="." unique_id=409861686 instance=ExtResource("11_bjngc")]
+transform = Transform3D(0.99654615, 0, -0.083040446, 0, 1, 0, 0.083040446, 0, 0.99654615, -7, 0.034918785, 15.083313)
+
+[node name="cerca6" parent="." unique_id=2101946916 instance=ExtResource("11_bjngc")]
+transform = Transform3D(0.9965449, 0, -0.08305555, 0, 1, 0, 0.08305555, 0, 0.9965449, -5, 0.025764465, 15.25)
+
+[node name="cerca7" parent="." unique_id=1755586112 instance=ExtResource("11_bjngc")]
+transform = Transform3D(0.99654615, 0, -0.083040446, 0, 1, 0, 0.083040446, 0, 0.99654615, -3, 0.020413399, 15.416687)
+
+[node name="cerca8" parent="." unique_id=2044121925 instance=ExtResource("11_bjngc")]
+transform = Transform3D(0.99654615, 0, -0.083040446, 0, 1, 0, 0.083040446, 0, 0.99654615, -1, 0.024978638, 15.583313)
+
+[node name="cerca9" parent="." unique_id=2090487502 instance=ExtResource("11_bjngc")]
+transform = Transform3D(0.9965449, 0, -0.08305555, 0, 1, 0, 0.08305555, 0, 0.9965449, 1, 0.036165237, 15.75)
+
+[node name="cerca10" parent="." unique_id=511154535 instance=ExtResource("11_bjngc")]
+transform = Transform3D(0.99654615, 0, -0.083040446, 0, 1, 0, 0.083040446, 0, 0.99654615, 3, 0.047670364, 15.916687)
+
+[node name="cerca11" parent="." unique_id=1156589116 instance=ExtResource("11_bjngc")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 0.08438015, -5)
+
+[node name="cerca12" parent="." unique_id=2100476662 instance=ExtResource("11_bjngc")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 0.08073902, -3)
+
+[node name="cerca13" parent="." unique_id=891096961 instance=ExtResource("11_bjngc")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 0.07364464, -1)
+
+[node name="cerca14" parent="." unique_id=1209796318 instance=ExtResource("11_bjngc")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 0.06542778, 1)
+
+[node name="cerca15" parent="." unique_id=1611983910 instance=ExtResource("11_bjngc")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 0.057847977, 3)
+
+[node name="cerca16" parent="." unique_id=1599791706 instance=ExtResource("11_bjngc")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 0.0503788, 5)
+
+[node name="cerca17" parent="." unique_id=754693702 instance=ExtResource("11_bjngc")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 0.041920662, 7)
+
+[node name="contrabando_cofre" type="Area3D" parent="." unique_id=1656727292]
+transform = Transform3D(-0.41614684, 0, -0.9092974, 0, 1, 0, 0.9092974, 0, -0.41614684, 10.5, 0.0012807846, 6.399994)
+script = ExtResource("12_yhglj")
+tier = "raro"
+level = 31
+uid = &"ciudad/contrabando_cofre"
+
+[node name="Zona_contrabandistas" type="Area3D" parent="." unique_id=1494234294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+script = ExtResource("13_eh4sv")
+reach_id = &"contrabandistas"
+size = Vector3(38, 10, 38)
+title = "Campamento de Contrabandistas"
+
+[node name="Spawner_contrabando" type="Node3D" parent="." unique_id=1815785126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0069179535, 2)
+script = ExtResource("14_poplq")
+spawner_id = &"ciudad/contrabando"
+enemy_ids = Array[StringName]([&"guardia_orden", &"adepto_circulo", &"guardia_orden", &"hechicero"])
+count = 5
+level_min = 29
+level_max = 31
+radius = 8.0

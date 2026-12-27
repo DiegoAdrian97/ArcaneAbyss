@@ -19,7 +19,7 @@ texts = {
 6: "Un enemigo tocado por dos elementos distintos en 5 s recibe 25 % más de todo."
 }
 gear = true
-min_level = 25
+min_level = 60
 kind = &"mezcla"
 id = &"la_veleta"
 display_name = "La Veleta"

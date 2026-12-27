@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_wriun"]
+
+[resource]
+script = ExtResource("1_wriun")
+region = &"ciudad"
+dialogue = &"dlg_flora"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"rita",
+&"color": &"pelirrojo",
+&"pelo": &"pelo_melena",
+&"sombrero": false
+}
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "invernadero_puerta"
+}, {
+"anim": "work",
+"hour": 6,
+"point": "invernadero_puerta"
+}, {
+"anim": "idle_b",
+"hour": 13,
+"point": "invernadero_puerta"
+}, {
+"anim": "work",
+"hour": 16,
+"point": "invernadero_puerta"
+}])
+greetings = {
+1: ["No toques el helecho. Está de mal humor."],
+10: ["Se riegan solas. Lo que no me cuentan es con qué."],
+25: ["El girasol del fondo aprendió a contar. Va por cuatro. Somos tres."],
+50: ["Se inclinan cuando pasás. No es el viento, acá adentro no hay viento."],
+"extra": [{
+"conditions": [{
+"id": "a23_invernadero",
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Callado como un repollo. Un repollo de los de antes."]
+}]
+}
+id = &"flora"
+display_name = "Flora, jardinera"

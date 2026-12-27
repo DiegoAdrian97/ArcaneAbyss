@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_havec"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_c6u3s"]
+
+[sub_resource type="Resource" id="Resource_havec"]
+script = ExtResource("2_c6u3s")
+id = &"mirar"
+text = "Mirá el valle desde los cinco catalejos"
+type = &"interact"
+target = &"vista_valle"
+count = 5
+hint = "Los Altos del Pardo, la Torre de los Cuervos, el Templo, el Mirador del Sur y el Embarcadero."
+marker = &"altos_pardo"
+
+[sub_resource type="Resource" id="Resource_c6u3s"]
+script = ExtResource("2_c6u3s")
+id = &"volver"
+text = "Volvé a la hoguera y dictale lo que viste"
+type = &"interact"
+target = &"charla_evaristo_mapa"
+marker = &"evaristo"
+
+[resource]
+script = ExtResource("1_havec")
+act = 0
+giver = &"evaristo"
+region = &"valle"
+level = 7
+steps = Array[ExtResource("2_c6u3s")]([SubResource("Resource_havec"), SubResource("Resource_c6u3s")])
+rewards = {
+"flags": {
+"mapa_completo": true
+},
+"items": ["conjunto"],
+"resources": {
+"fragmento_runa": 1,
+"oro": 420
+},
+"xp": 1106
+}
+prerequisites = Array[StringName]([&"m2_fractura"])
+id = &"v25_miradores"
+display_name = "Un mapa con agujeros"
+description = "Evaristo hizo el mapa del valle de oído. Le faltan los lugares altos, que son los que tienen vista y viento."

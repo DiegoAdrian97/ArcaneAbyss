@@ -38,9 +38,10 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 		return r
 	if target.faction != Combatant.Faction.PLAYER:
 		SpellVfx.body_hit(spec.element, target.body())
-	if src and spec.basic and r.final > 0.0:
+	if src and spec.refund > 0.0 and r.final > 0.0:
+		src.restore_mana(src.max_mana() * spec.refund / 100.0)
+		spec.refund = 0.0
 		spec.basic = false
-		src.restore_mana(Formulas.basic_mana_back(spec.spent, src.max_mana()))
 	if spec.element == &"gravedad" and not r.killed:
 		MagicUtil.pull_to(target, pull, 0.8)
 	if shatter and not tags.has(&"dot"):

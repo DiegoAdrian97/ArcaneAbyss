@@ -174,14 +174,6 @@ func _all() -> void:
 	check(GameSession.character.runes.has(&"arcano"), "runa arcana")
 	await _tell(&"ysra", &"v8_letra", "Leí lo que tachó tu abuela.", "Decía tu nombre.")
 
-	await _ask(&"ysra", &"v9_mano", "¿Te sirvo de algo con tantas runas?", "Mirá y aprendé.")
-	await _cast(&"v9_mano", "electricidad.proyectil.ninguno", 3)
-	await _cast(&"v9_mano", "oscuridad.proyectil.ninguno", 3)
-	await _cast(&"v9_mano", "arcano.proyectil.ninguno", 3)
-	await _cast(&"v9_mano", "fuego.escudo.ninguno", 2)
-	await _cast(&"v9_mano", "hielo.proyectil.absorcion", 2)
-	await _tell(&"ysra", &"v9_mano", "¿Aprobé?", "Gracias, maestra.")
-
 	await _ask(&"aldeana", &"v10_campanero", "Estás blanca, Dina.", "Voy a callarla.")
 	await _hunt_at(&"v10_campanero", &"espectro_campanero", zone("santuario_mudo"))
 	await _touch(&"v10_campanero", ["badajo_mudo"])

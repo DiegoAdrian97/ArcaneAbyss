@@ -20,6 +20,7 @@ const MASK_TARGETS := (1 << 2) | (1 << 4)
 
 var action: StringName = &""
 var combo: int = 0
+var loan: StringName = &"" ## elemento prestado (ElementTable): mientras dura, cualquier ranura lo tira y no cuesta maná
 var charge: float = 0.0
 
 var _t := 0.0
@@ -377,7 +378,7 @@ func _melee_hit(target: Combatant, at: Vector3, heavy: bool) -> void:
 		return
 	if r.final > 0.0 and not _mana_paid:
 		_mana_paid = true
-		player.combatant.restore_mana(Formulas.basic_mana_back(0.0, player.combatant.max_mana()))
+		player.combatant.restore_mana(Formulas.basic_mana_back(player.combatant.max_mana()))
 	QuestService.notify(&"tutorial_action", &"golpear")
 	EventBus.hit_stop.emit(85 if heavy else 45)
 	EventBus.screen_shake.emit(0.42 if heavy else 0.22, 0.18)
@@ -438,8 +439,9 @@ func _fire_basic(power: float) -> void:
 		return
 	var wand := weapon_kind() == &"varita"
 	spec.damage = DamageSheet.basic_spell(player.combatant.stats, spec.damage, weapon_kind())
-	spec.cost *= 0.5 if wand else 1.0
+	spec.cost = 0.0
 	spec.basic = true
+	spec.refund = Formulas.basic_mana_back(100.0, weapon_kind())
 	spec.cooldown = 0.35 if wand else spec.cooldown
 	if power >= 2.4:
 		spec.tier += 1
@@ -453,7 +455,7 @@ func _fire_basic(power: float) -> void:
 	_basic_power = power
 	player.viewmodel.play(&"wand_flick" if wand else &"staff_cast", clampf(_attack_cd, 0.24, 0.45))
 
-## Lanza lo preparado: ataque básico del arma (con chispa gratis sin maná) o hechizo de ranura.
+## Lanza lo preparado: ataque básico del arma o hechizo de ranura.
 func _do_cast() -> void:
 	var spec := _cast_spec
 	var power := _basic_power
@@ -461,12 +463,7 @@ func _do_cast() -> void:
 	_basic_power = 0.0
 	var origin := _muzzle_origin(0.2 if power > 0.0 else -0.2)
 	var dir := _aim_from(origin)
-	var fired := false
-	if power > 0.0 and player.combatant.mana < player.caster.cost_of(spec):
-		fired = player.caster.cast_weak_spark(origin, dir, spec.element)
-	else:
-		fired = player.caster.cast(spec, origin, dir, maxf(1.0, power))
-	if fired:
+	if player.caster.cast(spec, origin, dir, maxf(1.0, power)):
 		player.head.add_recoil(clampf(spec.damage * maxf(1.0, power) / 30.0, 0.6, 2.5))
 		QuestService.notify(&"tutorial_action", &"lanzar")
 
@@ -507,6 +504,8 @@ func _use_slot(slot: StringName, bit: int) -> void:
 	if slot.begins_with("rapido") and not player.combatant.stats.has_flag(&"ranuras_rapidas"):
 		return
 	var id := StringName(GameSession.character.loadout.get(slot, &""))
+	if loan != &"":
+		id = SpellFactory.make_key(loan, &"proyectil")
 	if id == &"":
 		return
 	if not "." in id:
@@ -515,10 +514,13 @@ func _use_slot(slot: StringName, bit: int) -> void:
 	if player.caster == null:
 		return
 	var parts := id.split(".")
-	if parts.size() != 3 or SpellFactory.validate(parts[0], parts[1], parts[2], GameSession.character) != &"":
+	if parts.size() != 3 or (loan == &"" and SpellFactory.validate(parts[0], parts[1], parts[2], GameSession.character) != &""):
 		EventBus.toast.emit("No tenés las runas de ese hechizo", &"mal")
 		return
 	var spec := SpellFactory.build(parts[0], parts[1], parts[2], player.combatant)
+	if loan != &"":
+		spec.cost = 0.0
+		spec.cooldown = 0.4
 	var reason := player.caster.can_cast(spec)
 	if reason == &"sin_mana":
 		AudioService.play(&"sin_mana")

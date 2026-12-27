@@ -18,7 +18,7 @@ texts = {
 6: "Moverte te carga. Con 18 metros encima, el golpe siguiente hace caer un rayo que aturde."
 }
 gear = true
-min_level = 14
+min_level = 30
 kind = &"rayo"
 id = &"cielo_partido"
 display_name = "Cielo Partido"

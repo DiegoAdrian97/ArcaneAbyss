@@ -35,5 +35,13 @@ greetings = {
 "lines": ["Desde lo del árbol el agua no contesta. Contestaba lindo mi madre."]
 }]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.2,
+&"cara": &"eufemia",
+&"color": &"gris",
+&"pelo": &"pelo_melena",
+&"sombrero": false
+}
 id = &"rufina"
 display_name = "Rufina"

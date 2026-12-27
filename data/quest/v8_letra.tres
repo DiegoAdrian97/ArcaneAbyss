@@ -48,12 +48,13 @@ region = &"valle"
 level = 15
 steps = Array[ExtResource("2_paso")]([SubResource("Resource_v8_0"), SubResource("Resource_v8_1"), SubResource("Resource_v8_2"), SubResource("Resource_v8_3")])
 rewards = {
-"items": ["conjunto"],
+"items": ["abismo"],
 "resources": {
-"esencia": 8,
+"esencia": 23,
+"fragmento_runa": 4,
 "oro": 250
 },
-"xp": 3290
+"xp": 5079
 }
 prerequisites = Array[StringName]([&"v6_camposanto"])
 id = &"v8_letra"

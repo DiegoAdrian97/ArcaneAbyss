@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_5s7jm")
 scene_path = "res://scenes/regions/valle.tscn"
+half = 384.0
 music = &"valle"
 ambience_day = Array[StringName]([&"bosque_dia", &"aldea"])
 ambience_night = Array[StringName]([&"bosque_noche"])

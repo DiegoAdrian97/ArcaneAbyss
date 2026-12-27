@@ -1,0 +1,316 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="1_xlarw"]
+
+[node name="PatrullasCiudad" type="Node3D" unique_id=999683353]
+
+[node name="Spawner_lejos_0" type="Node3D" parent="." unique_id=492076045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 17.175238, -480)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_0"
+enemy_ids = Array[StringName]([&"fiera_monte", &"fiera_monte"])
+level_min = 27
+level_max = 29
+radius = 7.0
+
+[node name="Spawner_lejos_1" type="Node3D" parent="." unique_id=1051211134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 15.988824, -480)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_1"
+enemy_ids = Array[StringName]([&"bandolero", &"bandolera", &"bruto_camino"])
+count = 4
+level_min = 27
+level_max = 29
+radius = 7.0
+
+[node name="Spawner_lejos_2" type="Node3D" parent="." unique_id=774919302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 15.840226, -450)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_2"
+enemy_ids = Array[StringName]([&"guardian_musgo", &"acechador"])
+count = 4
+level_min = 28
+level_max = 30
+radius = 7.0
+
+[node name="Spawner_lejos_3" type="Node3D" parent="." unique_id=756980891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -360, 16.703543, -420)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_3"
+enemy_ids = Array[StringName]([&"toro_ceniza", &"toro_ceniza"])
+count = 2
+level_min = 28
+level_max = 30
+radius = 7.0
+
+[node name="Spawner_lejos_4" type="Node3D" parent="." unique_id=904769771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -470, 20.668354, -360)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_4"
+enemy_ids = Array[StringName]([&"espectro", &"hechicero"])
+count = 4
+level_min = 28
+level_max = 30
+radius = 7.0
+
+[node name="Spawner_lejos_5" type="Node3D" parent="." unique_id=1219682606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -490, 17.500137, -160)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_5"
+enemy_ids = Array[StringName]([&"fiera_monte"])
+level_min = 27
+level_max = 29
+radius = 7.0
+
+[node name="Spawner_lejos_6" type="Node3D" parent="." unique_id=315141728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -370, 17.932901, -120)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_6"
+enemy_ids = Array[StringName]([&"bandolero", &"bandolera", &"bandolero"])
+count = 4
+level_min = 26
+level_max = 28
+radius = 7.0
+
+[node name="Spawner_lejos_7" type="Node3D" parent="." unique_id=1176525917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -490, 13.752776, 100)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_7"
+enemy_ids = Array[StringName]([&"guardia_orden", &"adepto_circulo"])
+count = 4
+level_min = 27
+level_max = 29
+radius = 7.0
+
+[node name="Spawner_lejos_8" type="Node3D" parent="." unique_id=823391410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -340, 12.449368, 130)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_8"
+enemy_ids = Array[StringName]([&"guardian_musgo", &"acechador"])
+level_min = 26
+level_max = 28
+radius = 7.0
+
+[node name="Spawner_lejos_9" type="Node3D" parent="." unique_id=407297708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -480, 16.51124, 300)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_9"
+enemy_ids = Array[StringName]([&"toro_ceniza", &"fiera_monte"])
+level_min = 28
+level_max = 30
+radius = 7.0
+
+[node name="Spawner_lejos_10" type="Node3D" parent="." unique_id=1994753366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -420, 15.531004, 420)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_10"
+enemy_ids = Array[StringName]([&"invocador", &"esbirro_oseo", &"esbirro_oseo"])
+count = 5
+level_min = 29
+level_max = 31
+radius = 7.0
+
+[node name="Spawner_lejos_11" type="Node3D" parent="." unique_id=1358590807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -240, 20.17846, 380)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_11"
+enemy_ids = Array[StringName]([&"espectro", &"acechador"])
+count = 4
+level_min = 28
+level_max = 30
+radius = 7.0
+
+[node name="Spawner_lejos_12" type="Node3D" parent="." unique_id=950655373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -260, 14.909942, 480)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_12"
+enemy_ids = Array[StringName]([&"bandolero", &"bruto_camino", &"bandolera"])
+count = 4
+level_min = 29
+level_max = 31
+radius = 7.0
+
+[node name="Spawner_lejos_13" type="Node3D" parent="." unique_id=240343922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 12.74024, 390)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_13"
+enemy_ids = Array[StringName]([&"fiera_monte", &"fiera_monte"])
+level_min = 28
+level_max = 30
+radius = 7.0
+
+[node name="Spawner_lejos_14" type="Node3D" parent="." unique_id=1874984195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 22.18882, 480)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_14"
+enemy_ids = Array[StringName]([&"toro_ceniza"])
+count = 2
+level_min = 30
+level_max = 32
+radius = 7.0
+
+[node name="Spawner_lejos_15" type="Node3D" parent="." unique_id=1239846605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 14.812331, 380)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_15"
+enemy_ids = Array[StringName]([&"guardia_orden", &"guardia_orden", &"adepto_circulo"])
+count = 4
+level_min = 29
+level_max = 31
+radius = 7.0
+
+[node name="Spawner_lejos_16" type="Node3D" parent="." unique_id=769292717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 16.993359, 470)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_16"
+enemy_ids = Array[StringName]([&"guardian_musgo", &"guardian_musgo"])
+count = 2
+level_min = 30
+level_max = 32
+radius = 7.0
+
+[node name="Spawner_lejos_17" type="Node3D" parent="." unique_id=1019390608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 14.007592, 340)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_17"
+enemy_ids = Array[StringName]([&"bandolera", &"bandolero", &"bruto_camino"])
+count = 4
+level_min = 30
+level_max = 32
+radius = 7.0
+
+[node name="Spawner_lejos_18" type="Node3D" parent="." unique_id=1128991747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 480, 14.167821, 360)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_18"
+enemy_ids = Array[StringName]([&"acechador_vacio", &"espectro_vacio"])
+count = 4
+level_min = 31
+level_max = 33
+radius = 7.0
+
+[node name="Spawner_lejos_19" type="Node3D" parent="." unique_id=341744435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 370, 12.924615, 270)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_19"
+enemy_ids = Array[StringName]([&"fiera_monte"])
+level_min = 30
+level_max = 32
+radius = 7.0
+
+[node name="Spawner_lejos_20" type="Node3D" parent="." unique_id=480265593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 489.06467, 18.00993, 183.47636)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_20"
+enemy_ids = Array[StringName]([&"espectro_vacio", &"hechicero_vacio"])
+level_min = 31
+level_max = 33
+radius = 7.0
+
+[node name="Spawner_lejos_21" type="Node3D" parent="." unique_id=1351648638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 16.35089, 90)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_21"
+enemy_ids = Array[StringName]([&"toro_ceniza"])
+count = 2
+level_min = 29
+level_max = 31
+radius = 7.0
+
+[node name="Spawner_lejos_22" type="Node3D" parent="." unique_id=1942829797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 490, 15.157655, -80)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_22"
+enemy_ids = Array[StringName]([&"guardia_orden", &"adepto_circulo"])
+count = 4
+level_min = 29
+level_max = 31
+radius = 7.0
+
+[node name="Spawner_lejos_23" type="Node3D" parent="." unique_id=561708504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380, 21.283941, -90)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_23"
+enemy_ids = Array[StringName]([&"fiera_monte", &"fiera_monte"])
+level_min = 28
+level_max = 30
+radius = 7.0
+
+[node name="Spawner_lejos_24" type="Node3D" parent="." unique_id=1511845753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380, 15.870847, -280)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_24"
+enemy_ids = Array[StringName]([&"bandolero", &"bandolera"])
+count = 4
+level_min = 29
+level_max = 31
+radius = 7.0
+
+[node name="Spawner_lejos_25" type="Node3D" parent="." unique_id=136264656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 490, 18.628399, -340)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_25"
+enemy_ids = Array[StringName]([&"espectro", &"espectro", &"hechicero"])
+count = 4
+level_min = 30
+level_max = 32
+radius = 7.0
+
+[node name="Spawner_lejos_26" type="Node3D" parent="." unique_id=143447273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 360, 17.438648, -460)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_26"
+enemy_ids = Array[StringName]([&"guardian_musgo", &"acechador"])
+count = 4
+level_min = 29
+level_max = 31
+radius = 7.0
+
+[node name="Spawner_lejos_27" type="Node3D" parent="." unique_id=1876755483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 280, 19.646996, -390)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_27"
+enemy_ids = Array[StringName]([&"bruto_camino", &"bandolera", &"bandolera"])
+count = 4
+level_min = 29
+level_max = 31
+radius = 7.0
+
+[node name="Spawner_lejos_28" type="Node3D" parent="." unique_id=1267120964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 15.916839, -340)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_28"
+enemy_ids = Array[StringName]([&"toro_ceniza"])
+count = 1
+level_min = 26
+level_max = 28
+radius = 7.0
+
+[node name="Spawner_lejos_29" type="Node3D" parent="." unique_id=1358381443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190, 16.54041, -350)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_29"
+enemy_ids = Array[StringName]([&"acechador", &"acechador"])
+count = 4
+level_min = 26
+level_max = 28
+radius = 7.0
+
+[node name="Spawner_lejos_30" type="Node3D" parent="." unique_id=1035516192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -382.36325, 14.888693, 59.581615)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_30"
+enemy_ids = Array[StringName]([&"guardia_orden", &"guardia_orden"])
+level_min = 26
+level_max = 28
+radius = 7.0
+
+[node name="Spawner_lejos_31" type="Node3D" parent="." unique_id=1824983559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 260, 14.308239, 340)
+script = ExtResource("1_xlarw")
+spawner_id = &"ciudad/lejos_31"
+enemy_ids = Array[StringName]([&"acechador", &"hechicero"])
+count = 4
+level_min = 29
+level_max = 31
+radius = 7.0

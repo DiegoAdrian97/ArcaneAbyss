@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_ngtaf"]
+
+[resource]
+script = ExtResource("1_ngtaf")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_a1",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Libro de bodega",
+"text": "Cosecha del año del eclipse: noventa barriles. Del año siguiente: noventa. Del otro, con granizo, sequía y langosta: noventa. La uva sabe contar hasta noventa y nadie se lo enseñó. Mi abuela decía que era una promesa. No decía a quién, y servía otra copa."
+}])
+id = &"nota_a1"
+display_name = "Libro de bodega"
+description = "nota/ciudad"

@@ -87,10 +87,10 @@ func case_speed() -> void:
 	await place(Vector3(5, 0.05, 12))
 	cmd.move = Vector2(0, 1)
 	await step(0.5)
-	ok(absf(flat_speed() - 4.6) < 0.1, "caminar 4.6: %.2f" % flat_speed())
+	ok(absf(flat_speed() - Player.WALK) < 0.1, "caminar: %.2f" % flat_speed())
 	cmd.buttons = PlayerCommand.SPRINT
 	await step(0.5)
-	ok(absf(flat_speed() - 7.2) < 0.15, "correr 7.2: %.2f" % flat_speed())
+	ok(absf(flat_speed() - Player.SPRINT) < 0.15, "correr: %.2f" % flat_speed())
 	cmd.move = Vector2.ZERO
 	cmd.buttons = 0
 	await step(0.25)
@@ -125,7 +125,7 @@ func case_jump() -> void:
 func case_step_up() -> void:
 	await place(Vector3(-8, 0.05, 2.0))
 	cmd.move = Vector2(0, 1)
-	await step(0.9)
+	await step(1.4)
 	ok(player.global_position.y > 0.6, "sube escalones: y=%.2f" % player.global_position.y)
 	await place(Vector3(-13, 0.05, 3.0))
 	await step(1.0)
@@ -221,7 +221,7 @@ func case_staff() -> void:
 	await press(PlayerCommand.ATTACK)
 	ok(player.combatant.mana == mana, "el proyectil sale tras la anticipación")
 	await step(0.1)
-	ok(absf(mana - player.combatant.mana - 12.0) < 0.6, "proyectil básico cuesta 12: %.2f" % (mana - player.combatant.mana))
+	ok(is_equal_approx(player.combatant.mana, player.combatant.max_mana()), "el ataque básico no gasta maná")
 	await step(0.8)
 	ok(hits.size() >= 1 and hits[0] >= 25.0, "daño base 25 (+poder): %s" % [hits])
 	hits.clear()
@@ -229,8 +229,8 @@ func case_staff() -> void:
 	player.combatant.mana = 0.0
 	await press(PlayerCommand.ATTACK)
 	await step(1.0)
-	ok(absf(player.combatant.mana - player.combatant.max_mana() * 0.05) < 0.1, "la chispa débil es gratis y al pegar devuelve 5 %%: %.1f" % player.combatant.mana)
-	ok(hits.size() == 1 and hits[0] < 15.0, "chispa débil al 40 %%: %s" % [hits])
+	ok(absf(player.combatant.mana - 6.0) < 0.1, "sin maná el básico sale igual y al pegar devuelve 6: %.1f" % player.combatant.mana)
+	ok(hits.size() == 1 and hits[0] >= 25.0, "y pega entero: %s" % [hits])
 	hits.clear()
 	player.combatant.mana = player.combatant.max_mana()
 	mana = player.combatant.mana
@@ -239,10 +239,10 @@ func case_staff() -> void:
 	ok(hits.is_empty(), "mantener carga, no dispara")
 	cmd.buttons = 0
 	await step(0.1)
-	ok(absf(mana - player.combatant.mana - 12.0 * Formulas.charge_cost(2.5)) < 0.6, "cargado al máximo cuesta más: %.2f" % (mana - player.combatant.mana))
+	ok(absf(mana - player.combatant.mana) < 0.1, "cargado tampoco gasta: %.2f" % (mana - player.combatant.mana))
 	await step(0.8)
 	ok(hits.size() >= 1 and hits[0] >= 25.0 * 2.4, "y pega más: %s" % [hits])
-	ok(absf(mana - player.combatant.mana - 6.0 * Formulas.charge_cost(2.5)) < 0.6, "al acertar vuelve la mitad: %.2f" % (mana - player.combatant.mana))
+	ok(player.combatant.mana >= mana - 0.1, "ni al acertar: %.2f" % (mana - player.combatant.mana))
 
 func case_respawn() -> void:
 	GameSession.world.expedition[&"active"] = true

@@ -4,6 +4,84 @@
 
 [resource]
 script = ExtResource("1_xtq4m")
+entries = Array[Dictionary]([{
+"item": "cuero_cabeza_0",
+"weight": 1.0
+}, {
+"item": "cuero_torso_0",
+"weight": 1.0
+}, {
+"item": "cuero_manos_0",
+"weight": 1.0
+}, {
+"item": "cuero_piernas_0",
+"weight": 1.0
+}, {
+"item": "cuero_botas_0",
+"weight": 1.0
+}, {
+"item": "placas_cabeza_0",
+"weight": 3.0
+}, {
+"item": "placas_torso_0",
+"weight": 3.0
+}, {
+"item": "placas_manos_0",
+"weight": 3.0
+}, {
+"item": "placas_piernas_0",
+"weight": 3.0
+}, {
+"item": "placas_botas_0",
+"weight": 3.0
+}, {
+"item": "tunica_cabeza_0",
+"weight": 1.0
+}, {
+"item": "tunica_torso_0",
+"weight": 1.0
+}, {
+"item": "tunica_manos_0",
+"weight": 1.0
+}, {
+"item": "tunica_piernas_0",
+"weight": 1.0
+}, {
+"item": "tunica_botas_0",
+"weight": 1.0
+}, {
+"item": "espada_hierro",
+"weight": 4.8
+}, {
+"item": "arco_caza",
+"weight": 1.6
+}, {
+"item": "baston_aprendiz",
+"weight": 1.6
+}, {
+"item": "varita_roble",
+"weight": 1.6
+}, {
+"item": "escudo_madera",
+"weight": 4.8
+}, {
+"item": "grimorio",
+"weight": 1.6
+}, {
+"item": "anillo_cobre",
+"weight": 3.2
+}, {
+"item": "amuleto_hueso",
+"weight": 3.2
+}, {
+"item": "pocion_vida",
+"weight": 1.5
+}, {
+"item": "pocion_mana",
+"weight": 1.5
+}])
+loot_min = 16
+sets = Array[StringName]([&"coro_animas", &"erizo", &"carnicero", &"rosal_cementerio"])
 drop_chance = 0.14
 gold_min = 3
 gold_max = 7

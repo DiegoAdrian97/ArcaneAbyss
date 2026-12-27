@@ -2,7 +2,7 @@ extends UiScreen
 ## Loading screen: region art (the Fracture), a tip and progress from SceneRouter.
 
 const TIPS := [
-	"Si te quedás sin maná, el bastón igual lanza una chispa débil. Nunca estás indefenso.",
+	"Los ataques del arma no gastan maná: cada golpe que acierta te devuelve un poco.",
 	"Frío sobre frío termina en hielo. Un enemigo congelado no puede atacarte.",
 	"Los ataques fuertes avisan con un brillo y un sonido. Ahí es cuando conviene esquivar.",
 	"Bloquear justo antes del golpe es una parada: aturde y no te cuesta nada.",

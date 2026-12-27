@@ -61,3 +61,61 @@ func test_affix_counts_and_legendary() -> void:
 	var leg := LootService.make_item(&"anillo_cobre", 1, &"legendario", rng)
 	eq(leg.legendary_id, &"anillo_invierno", "legendario")
 	eq(LootService.make_item(&"espada_hierro", 1, &"legendario", rng).rarity, &"raro", "sin definición baja a raro")
+
+## Un enemigo suelta cosas de diez niveles para abajo a diez para arriba, lo más alto con menos frecuencia, nada que ya
+## le haya quedado chico al personaje y siempre dentro de lo que da la zona.
+func test_levels_follow_enemy_player_and_zone() -> void:
+	var c := GameSession.character
+	c.inventory.clear()
+	c.equipment.clear()
+	c.level = 1
+	eq(LootService.level_range(25), Vector2i(15, 35), "enemigo de 25")
+	eq(LootService.level_range(40), Vector2i(30, 50), "enemigo de 40")
+	c.level = 25
+	eq(LootService.level_range(25), Vector2i(20, 35), "a nivel 25, nada de menos de 20")
+	var land := Database.get_def(&"loot", &"valle") as LootTable
+	eq(LootService.level_range(25, land).y, 35, "techo de El Abismo")
+	c.level = 60
+	eq(LootService.level_range(25, land), Vector2i(35, 35), "con el personaje pasado, lo mejor de la zona")
+	c.level = 30
+	var rng := LootService.seeded(5)
+	var seen := {}
+	for i in 20000:
+		var l := LootService.roll_level(30, rng)
+		seen[l] = int(seen.get(l, 0)) + 1
+	ok(seen.keys().min() == 25 and seen.keys().max() == 40, "de 25 a 40: %s" % [seen.keys()])
+	ok(seen[25] > seen[30] and seen[30] > seen[35] and seen[35] > seen[40], "cuanto más alto, más raro")
+	for e: String in ["acechador", "guardian", "bandolero", "hechicero", "espectro", "esbirro_oseo"]:
+		for i in 60:
+			for it: ItemInstance in LootService.drop({"id": e, "level": 30, "elite": true}, rng, &"ciudad")["items"]:
+				var d := it.definition()
+				if d.slot == &"":
+					continue
+				ok(it.level >= 25 and it.level <= 45, "%s: nivel %d" % [it.base_id, it.level])
+				ok(it.required_level() >= 20 and it.required_level() <= 40, "%s pide %d" % [it.base_id, it.required_level()])
+				if it.rarity != &"conjunto" and it.legendary_id == &"":
+					eq(LootService.tier_of(d.id, it.level), d.id, "%s es la versión de su nivel" % d.id)
+	c.level = 1
+	eq(LootService.level_range(1), Vector2i(1, 3), "al empezar, sin saltos")
+
+## Cada conjunto que se puede juntar tiene al menos un lugar donde buscarlo, y cada zona dice qué da.
+func test_every_zone_has_its_loot() -> void:
+	for id: StringName in [&"valle", &"ciudad", &"marjal", &"cordillera", &"abismo", &"estrato_1", &"estrato_2", &"estrato_3", &"estrato_4", &"estrato_5"]:
+		var t := Database.get_def(&"loot", id) as LootTable
+		ok(t.entries.size() > 15 and not t.sets.is_empty(), "%s tiene su botín" % id)
+		for e: Dictionary in t.entries:
+			ok(Database.get_def(&"item", StringName(e.item)) != null, "%s: %s existe" % [id, e.item])
+		for s: StringName in t.sets:
+			ok(Database.get_def(&"collection", s) != null, "%s: %s existe" % [id, s])
+	for col: CollectionDefinition in Database.all(&"collection"):
+		if col.gear and col.min_level >= 15:
+			ok(not LootService.places_of(col.id).is_empty(), "%s: se sabe dónde buscarlo" % col.id)
+
+func test_monsters_stop_growing_at_the_zone_ceiling() -> void:
+	GameSession.character.level = 60
+	GameSession.world.region = &"valle"
+	eq(EnemyFactory.level_for(3), 25, "El Abismo llega hasta 25")
+	GameSession.world.region = &"ciudad"
+	eq(EnemyFactory.level_for(20), 50, "la ciudad, hasta 50")
+	GameSession.character.level = 1
+	GameSession.world.region = &"valle"

@@ -19,7 +19,7 @@ texts = {
 6: "Con electrizados cerca, el 20 % de lo que ibas a recibir se descarga en ellos."
 }
 gear = true
-min_level = 6
+min_level = 15
 kind = &"rayo"
 id = &"pararrayos"
 display_name = "El Pararrayos"

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_x4r1s"]
+
+[resource]
+script = ExtResource("1_x4r1s")
+region = &"valle"
+dialogue = &"dlg_sargento_montiel"
+scene_path = "res://assets/models/chars/guardia.tscn"
+aspecto = {
+&"barba": &"barba_bigote",
+&"canas": 0.5,
+&"cara": &"ramiro",
+&"color": &"gris",
+&"pelo": &"pelo_costados",
+&"sombrero": true
+}
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "batalla_loma"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "batalla_loma"
+}, {
+"anim": "idle",
+"hour": 18,
+"point": "batalla_loma"
+}])
+greetings = {
+1: ["Alto. ¿De qué lado? Pensalo bien, que yo tampoco me acuerdo."],
+10: ["Dormimos con las botas puestas desde hace noventa años."],
+25: ["Si ves a mi tropa, deciles que bajen las armas. A mí ya no me escuchan."],
+50: ["A vos te haría general. Y mirá cómo terminan los generales."],
+"extra": [{
+"conditions": [{
+"id": "v23_batalla",
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Se siente raro el silencio. Lindo, pero raro."]
+}]
+}
+id = &"sargento_montiel"
+display_name = "Sargento Montiel"

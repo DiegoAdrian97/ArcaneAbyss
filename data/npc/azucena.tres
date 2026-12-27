@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/tabernera_lio.tscn"
+merchant = true
+stock = Array[StringName]([&"antidoto", &"pocion_vida", &"pocion_mana", &"elixir_regeneracion", &"pocion_resist_hielo", &"pocion_resist_fuego"])
+stock_size = 6
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_flores"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_flores"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_flores"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_flores"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_flores"
+}])
+greetings = {
+1: ["Hoy hay de las que hablan bajito.", "No las huelas todas juntas, que se ponen celosas."],
+10: ["Las de la ventana preguntaron por vos."],
+25: ["Las violetas crecen para el lado del Pozo. Yo las doy vuelta."],
+50: ["Cortalas vos. A vos no te guardan rencor."]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"amina",
+&"color": &"negro",
+&"pelo": &"pelo_coleta",
+&"sombrero": false
+}
+id = &"azucena"
+display_name = "Azucena, florista"

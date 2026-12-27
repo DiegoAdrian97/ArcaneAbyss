@@ -188,6 +188,8 @@ func test_merchant_no_repeats_and_potions() -> void:
 	eq(uids.size(), 2, "dos pilas")
 	ok(uids[0] != uids[1] and not uids.has(potion.uid), "uids propios")
 
-	var weapon: ItemInstance = offer.call(&"olmo", &"espada_hierro")
+	var blade := LootService.tier_of(&"espada_hierro", 30) # a nivel 30 el herrero vende la de tu nivel
+	ok(blade != &"espada_hierro", "la mercadería crece")
+	var weapon: ItemInstance = offer.call(&"olmo", blade)
 	eq(InventoryService.buy(&"olmo", weapon.uid), &"", "arma")
-	eq(offer.call(&"olmo", &"espada_hierro"), null, "el arma se agota")
+	eq(offer.call(&"olmo", blade), null, "el arma se agota")

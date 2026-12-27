@@ -19,7 +19,7 @@ texts = {
 6: "+8 % de todo el daño por cada ánima viva. Al irse, estallan."
 }
 gear = true
-min_level = 11
+min_level = 15
 kind = &"animas"
 id = &"coro_animas"
 display_name = "Coro de Ánimas"

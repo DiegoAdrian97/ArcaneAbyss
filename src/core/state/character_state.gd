@@ -9,7 +9,7 @@ const LOADOUT_KEYS: Array[StringName] = [&"q", &"e", &"rapido_1", &"rapido_2", &
 ## Propiedades simples que se guardan tal cual.
 const PLAIN: Array[StringName] = [&"name", &"level", &"xp", &"attr", &"attr_points", &"talents", &"talent_points",
 	&"resources", &"unsecured", &"runes", &"grimoire", &"loadout", &"professions", &"specialization",
-	&"reputation", &"quests", &"decisions", &"collections", &"recipes", &"pity", &"last_shrine", &"house", &"stats_log", &"consumables", &"mount"]
+	&"reputation", &"quests", &"decisions", &"collections", &"recipes", &"pity", &"last_shrine", &"house", &"stats_log", &"consumables", &"mount", &"look"]
 
 var name: String = "Sin nombre"
 var level: int = 1
@@ -45,6 +45,8 @@ var recipes: Array = []
 var consumables: Array = [&"", &"", &""]
 ## Montura elegida (Mounts.IDS).
 var mount: StringName
+## Cara, pelo, barba y color (ver Rostro).
+var look: Dictionary = {&"cara": &"teo", &"pelo": &"pelo_corto", &"barba": &"", &"color": &"castano_oscuro"}
 var pity: int = 0
 var last_shrine: StringName
 ## {pieces: [{id, pos:[x,y,z], rot}], storage: {}}
@@ -86,6 +88,8 @@ static func from_dict(d: Dictionary) -> CharacterState:
 	c.consumables = range(3).map(func(i: int) -> StringName: return StringName(c.consumables[i]) if i < c.consumables.size() else &"")
 	for k: StringName in c.loadout:
 		c.loadout[k] = StringName(c.loadout[k])
+	for k: StringName in c.look:
+		c.look[k] = StringName(str(c.look[k]))
 	for k: StringName in c.decisions:
 		if c.decisions[k] is String:
 			c.decisions[k] = StringName(c.decisions[k])

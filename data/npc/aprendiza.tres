@@ -16,5 +16,13 @@ greetings = {
 25: ["Mirá quién pasea. Haceme acordar de no deberte nada."],
 50: ["No… no quiero problemas."]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"rita",
+&"color": &"rubio",
+&"pelo": &"pelo_corona",
+&"sombrero": false
+}
 id = &"aprendiza"
 display_name = "Aprendiza Lila"

@@ -19,7 +19,7 @@ texts = {
 6: "Cada 20 s tus ánimas se juntan en una sola, enorme, por 8 s: pega en área y el triple."
 }
 gear = true
-min_level = 24
+min_level = 60
 kind = &"animas"
 id = &"corona_nadie"
 display_name = "Corona de Nadie"

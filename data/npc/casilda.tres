@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+merchant = true
+stock = Array[StringName]([&"pocion_vida", &"pocion_vida_grande", &"pocion_vida_suprema", &"pocion_mana", &"pocion_mana_grande", &"antidoto", &"pocion_resistencia", &"pocion_resist_fuego", &"pocion_resist_hielo", &"pocion_resist_electricidad", &"pocion_resist_oscuridad", &"elixir_regeneracion", &"elixir_furia", &"elixir_titan"])
+stock_size = 14
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_despensa"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_despensa"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_despensa"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_despensa"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_despensa"
+}])
+greetings = {
+1: ["Tengo de todo. Lo que no tengo, no hace falta.", "Contá el vuelto. Yo lo conté dos veces."],
+10: ["¿Otra tanda? Te guardo la caja."],
+25: ["Llevate el antídoto. No pregunto adónde vas."],
+50: ["Hoy invita la casa. Mentira, pero me gustaría."]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.4,
+&"cara": &"eufemia",
+&"color": &"gris",
+&"pelo": &"pelo_rodete",
+&"sombrero": false
+}
+id = &"casilda"
+display_name = "Casilda, almacenera"

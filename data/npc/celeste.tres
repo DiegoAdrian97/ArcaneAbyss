@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_kfetd"]
+
+[resource]
+script = ExtResource("1_kfetd")
+region = &"ciudad"
+faction = &"circulo_vacio"
+dialogue = &"dlg_celeste"
+scene_path = "res://assets/models/chars/maga_circulo.tscn"
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"mei",
+&"color": &"rubio",
+&"pelo": &"pelo_melena",
+&"sombrero": false
+}
+merchant = true
+stock = Array[StringName]([&"varita_roble", &"varita_cristal", &"varita_tormenta", &"baston_aprendiz", &"baston_ceniza", &"baston_glacial", &"baston_vacio", &"tunica_cabeza_3", &"tunica_manos_4"])
+stock_size = 10
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_varitas"
+}, {
+"anim": "work",
+"hour": 8,
+"point": "tienda_varitas"
+}, {
+"anim": "idle_b",
+"hour": 13,
+"point": "tienda_varitas"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_varitas"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_varitas"
+}])
+greetings = {
+1: ["No la agites. No la agites. Bueno, ya está, era una ventana."],
+10: ["La varita te devuelve algo cada vez que acierta. Es buena educación."],
+25: ["El bastón es una varita que se tomó en serio."],
+50: ["Ellas tiemblan cuando entrás. Los clientes también."]
+}
+id = &"celeste"
+display_name = "Celeste, varitera"

@@ -20,7 +20,7 @@ texts = {
 6: "+60 % de daño a congelados. Cada enemigo que congelás te devuelve 12 % del maná y te cubre con un escudo."
 }
 gear = true
-min_level = 11
+min_level = 15
 kind = &"hielo"
 id = &"vela_invierno"
 display_name = "Vela de Invierno"

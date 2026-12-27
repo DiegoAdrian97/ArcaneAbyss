@@ -110,6 +110,6 @@ func test_old_city_save_moves_with_the_city() -> void:
 		"santuario:ciudad/x": {"region": "ciudad", "pos": [5.0, 2.0, 100.0]}, "santuario:valle/x": {"region": "valle", "pos": [5.0, 2.0, 100.0]}}}}
 	var w: Dictionary = SaveService.migrate(old).world
 	eq(Continent.at(JsonUtil.vec3(w.position)), &"ciudad", "el jugador")
-	eq(w.position[2], 472.0, "metros del jugador")
-	eq([w.flags.botin_pendiente.a.pos[2], w.flags.botin_pendiente.b.pos[2]], [515.0, 3.0], "botín")
-	eq([w.flags["santuario:ciudad/x"].pos[2], w.flags["santuario:valle/x"].pos[2]], [612.0, 100.0], "santuarios")
+	eq(w.position[2], 888.0, "metros del jugador")
+	eq([w.flags.botin_pendiente.a.pos[2], w.flags.botin_pendiente.b.pos[2]], [931.0, 3.0], "botín")
+	eq([w.flags["santuario:ciudad/x"].pos[2], w.flags["santuario:valle/x"].pos[2]], [1028.0, 100.0], "santuarios")

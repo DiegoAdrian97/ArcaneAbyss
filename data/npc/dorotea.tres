@@ -25,5 +25,13 @@ greetings = {
 25: ["Te sirvo primero. Los demás ya entendieron."],
 50: ["Comé tranquilo. Cerré las persianas para que no te miren."]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"carmela",
+&"color": &"miel",
+&"pelo": &"pelo_corona",
+&"sombrero": false
+}
 id = &"dorotea"
 display_name = "Dorotea, tabernera"

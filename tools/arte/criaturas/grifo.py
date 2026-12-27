@@ -207,6 +207,7 @@ def build(cid="grifo"):
                 jaw=(V(0, -1.20, 1.98), V(0, -1.44, 1.92)),
                 tail=[V(0, 0.90, 1.46), V(0, 1.16, 1.30), V(0, 1.38, 1.07), V(0, 1.60, 0.90), V(0, 1.86, 0.87), V(0, 2.10, 1.00)])
     B = M.bones(j, back)
+    M.rein_bones(B, (0.03, -0.27, 1.74))
     k = dict(walk=dict(duty=0.63, amp=0.38, lift=0.14, cf=1.2, ch=0.3, kf=0.45, kh=0.3, toe=0.45, drop=-0.08),
              run=dict(duty=0.29, amp=0.48, lift=0.28, cf=1.5, ch=0.4, kf=0.45, kh=0.3, toe=0.5, drop=-0.11),
              stretch=0.16, flex=0.22, rock=0.08, flag=0.35, call=screech, scap_k=0.3, tail_k=0.45,
@@ -375,12 +376,13 @@ def build(cid="grifo"):
     c.sheet(sdf.tube("collar_b", [p + axis * 0.035 for p in pts], 0.008, "neck", "bronze", seg=4, closed=True))
     fr = ray(collar, front, 0.07)
     c.sheet(M.ring("medal", fr + (0, -0.01, -0.02), 0.052, 0.014, front, "neck", "bronze", n=12))
-    stops = M.mix_w([(-0.84, "neck"), (-0.55, "chest"), (-0.28, "chest")])
     for x in (-1, 1):
+        hand = "rein_l" if x > 0 else "rein_r"
+        stops = M.mix_w([(-0.84, "neck"), (-0.55, "chest"), (-0.27, hand), (0.2, hand)])
         a = ray(collar, unit((x, 0, 0.4)), 0.06)
         c.sheet(M.ring(f"ring{x}", a, 0.035, 0.009, (1, 0, 0.3), "neck", "bronze"))
-        c.sheet(M.cord(f"rein{x}", [a, (x * 0.24, -0.66, 1.90), (x * 0.14, -0.45, 1.83), (x * 0.03, -0.27, 1.74)], 0.011, stops,
-                       "leather", n=14))
+        c.sheet(M.cord(f"rein{x}", [a, (x * 0.24, -0.66, 1.90), (x * 0.14, -0.45, 1.83), (x * 0.03, -0.27, 1.74), (x * 0.04, -0.22, 1.69)], 0.011, stops,
+                       "leather", n=18))
         top, low = V(x * 0.27, -0.06, 1.56), V(x * 0.37, -0.20, 1.06)
         c.sheet(M.cord(f"stl{x}", [top, V(x * 0.36, -0.10, 1.34), low], 0.016, lambda p: {"spine1": 1.0}, "leather", n=8))
         c.sheet(M.ring(f"stp{x}", low + (0, 0, -0.06), 0.065, 0.011, (0, 1, 0.1), "spine1", "bronze"))

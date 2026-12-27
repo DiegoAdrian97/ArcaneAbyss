@@ -21,7 +21,8 @@ def axis_rot(k, ang):
     return np.eye(3) + np.sin(ang) * K + (1 - np.cos(ang)) * K @ K
 
 
-def _curl_fingers(V, head, tail, W, curl):
+def _curl_fingers(V, head, tail, W, curl, puno=""):
+    """Dedos en reposo: colgando medio cerrados, o cerrados sobre un mango en los lados de `puno`."""
     for s, S in (("l", "L"), ("r", "R")):
         wr = head[f"wrist.{S}"]
         n = np.cross(head[f"finger2-1.{S}"] - wr, head[f"finger5-1.{S}"] - wr)
@@ -29,7 +30,10 @@ def _curl_fingers(V, head, tail, W, curl):
         if n @ np.array([-1 if s == "l" else 1, 0, -1]) < 0:
             n = -n
         for f in range(1, 6):
-            angs = (0.0, 0.12, 0.15) if f == 1 else tuple(curl * (0.7 + 0.12 * f) * k for k in (0.9, 1.2, 0.9))
+            if s in puno:
+                angs = (0.30, 0.55, 0.60) if f == 1 else (1.02, 1.42, 0.85)
+            else:
+                angs = (0.10, 0.22, 0.25) if f == 1 else tuple(curl * (0.62 + 0.14 * f) * k for k in (0.9, 1.25, 0.95))
             for j in (3, 2, 1):
                 w = sum(W.get(f"finger{f}-{i}.{S}", 0) for i in range(j, 4))
                 if np.isscalar(w):
@@ -43,13 +47,13 @@ def _curl_fingers(V, head, tail, W, curl):
                     V[i] = piv + axis_rot(axis, angs[j - 1] * w[i]) @ (V[i] - piv)
 
 
-def build(V, height, head_scale=1.07, hand_scale=1.08, curl=0.28):
+def build(V, height, head_scale=1.07, hand_scale=1.08, curl=0.62, puno=""):
     """V: todos los vértices MH (mh.morph). Devuelve (V en T, joints {hueso: pos}, pesos N×len(BONES), W MH)."""
     head, tail = mh.joints(V)
     W = mh.mh_weights()
     Wm = mh.merged_weights()
     V = V.copy()
-    _curl_fingers(V, head, tail, W, curl)
+    _curl_fingers(V, head, tail, W, curl, puno)
 
     J = {"hips": (head["upperleg01.L"] + head["upperleg01.R"]) / 2 + (0, 0, 0.05),
          "spine": head["spine04"], "chest": head["spine02"], "head": head["neck02"]}
@@ -58,7 +62,16 @@ def build(V, height, head_scale=1.07, hand_scale=1.08, curl=0.28):
         J[f"lowerarm.{s}"] = head[f"lowerarm01.{S}"]
         J[f"hand.{s}"] = head[f"wrist.{S}"]
         J[f"wrist.{s}"] = head[f"wrist.{S}"] + (head[f"lowerarm01.{S}"] - head[f"wrist.{S}"]) * 0.12
-        J[f"handslot.{s}"] = (head[f"finger3-1.{S}"] + head[f"wrist.{S}"] * 0.4) / 1.4
+        if s in puno:  # el eje del mango: en el hueco que dejan los dedos cerrados, no adentro de la palma
+            k1, k4 = head[f"finger2-1.{S}"], head[f"finger5-1.{S}"]
+            n = np.cross(k1 - head[f"wrist.{S}"], k4 - head[f"wrist.{S}"])
+            n /= np.linalg.norm(n)
+            n = -n if n @ np.array([-1 if s == "l" else 1, 0, -1]) < 0 else n
+            media = (head[f"finger3-1.{S}"] + head[f"finger4-1.{S}"]) / 2
+            atras = head[f"wrist.{S}"] - media
+            J[f"handslot.{s}"] = media + n * 0.031 + atras / np.linalg.norm(atras) * 0.004
+        else:
+            J[f"handslot.{s}"] = (head[f"finger3-1.{S}"] + head[f"wrist.{S}"] * 0.4) / 1.4
         J[f"upperleg.{s}"] = head[f"upperleg01.{S}"]
         J[f"lowerleg.{s}"] = head[f"lowerleg01.{S}"]
         J[f"foot.{s}"] = head[f"foot.{S}"]

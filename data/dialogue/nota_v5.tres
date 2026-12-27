@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_nvjaj"]
+
+[resource]
+script = ExtResource("1_nvjaj")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_v5",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Carta en un guante",
+"text": "Querida Inés: nos dijeron que a las cuatro. Son las cuatro. El de enfrente se parece a tu hermano, tiene la misma manera de pararse con todo el peso en una pierna. Le voy a preguntar después, si hay después. Guardame un plato, aunque se enfríe."
+}])
+id = &"nota_v5"
+display_name = "Carta en un guante"
+description = "nota/valle"

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"bandolera"
+display_name = "Tiradora del camino"
+archetype = &"humano"
+base_hp = 62.0
+base_damage = 9.0
+base_xp = 28.0
+armor = 2.0
+resists = Dictionary[StringName, float]({})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/exploradora_nara.tscn"
+anim_map = Dictionary[StringName, StringName]({})
+atuendo = {"clips": "adepto_circulo", "tinte": Color(0.7, 0.55, 0.5, 1), "caras": [&"sofia", &"juana", &"rita", &"isela", &"amina", &"mei"], "pelos": [&"pelo_coleta", &"pelo_trenza", &"pelo_corto", &"pelo_rodete"], "sombrero": false, "arma": "arco_caza", "mano": "handslot.l"}
+model_scale = 1.0
+move_speed = 1.9
+run_speed = 4.0
+sight_range = 24.0
+sight_angle = 130.0
+hearing_range = 12.0
+attack_range = 14.0
+retreat_hp = 0.25
+poise = 28.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"humano", &"bandolero"])
+attacks = Array[Dictionary]([{"id": &"flecha", "shape": &"projectile", "kind": &"distancia", "anim": &"cast", "damage_mult": 0.95, "windup": 0.85, "recover": 0.6, "cooldown": 2.2, "range": 22.0, "element": &"fisico", "speed": 24.0, "flecha": true}, {"id": &"flecha_untada", "shape": &"projectile", "kind": &"distancia", "anim": &"cast_big", "damage_mult": 0.7, "windup": 1.1, "recover": 0.9, "cooldown": 7.0, "range": 20.0, "element": &"fisico", "speed": 21.0, "flecha": true, "statuses": [{"id": &"envenenado", "seconds": 5.0, "potency": 0.0, "dps": 0.14}]}, {"id": &"salto_atras", "shape": &"teleport", "kind": &"distancia", "anim": &"dodge", "damage_mult": 0.0, "windup": 0.25, "recover": 0.3, "cooldown": 9.0, "range": 7.0, "element": &"fisico", "pressed": true, "weight": 3.0}])
+description = "Dispara desde lejos y se corre cuando la encontrás."
+loot_table = &"arq_humano"

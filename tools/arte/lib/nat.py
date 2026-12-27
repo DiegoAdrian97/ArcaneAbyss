@@ -264,6 +264,41 @@ def _atlas_flor():
     L.guardar("flor")
 
 
+def _atlas_campo():
+    """Plantas de campo. Arriba: cabeza de girasol, espiga; abajo: hoja ancha, vara de lavanda."""
+    rng = random.Random(9)
+    L = Lienzo(1024, 1024)
+    for capa, (l, v) in enumerate(((250, .8), (215, 1.05))):
+        for k in range(19):
+            a = TAU * (k + capa * .5) / 19 + rng.uniform(-.06, .06)
+            L.hoja((256, 256), a, l * rng.uniform(.9, 1.02), 62, _jit(rng, hexa("d99a1c"), .08) * v, 80 + capa * 50)
+    for k in range(420):
+        r = 118 * math.sqrt(k / 420)
+        a = k * 2.39996
+        p = np.array((256 + math.cos(a) * r, 256 + math.sin(a) * r))
+        L.poli([p + (math.cos(t) * 7, math.sin(t) * 7) for t in np.linspace(0, TAU, 7)],
+               hexa("4a2f1a") * (.6 + .9 * (r / 118) ** 2) * rng.uniform(.8, 1.2), 200 - r * .4)
+    for i in range(3):  # tres espigas con su caña
+        x0, x1 = 660 + i * 110, 640 + i * 128
+        L.linea([(x0, 511), ((x0 + x1) / 2 + 4, 330), (x1, 190)], hexa("a88b46"), 11, 60, .4)
+        for k in range(15):
+            t = k / 14
+            y = 215 - t * 175
+            for lado in (-1, 1):
+                L.hoja((x1 + lado * 3, y), -math.pi / 2 + lado * .5, 46, 19, _jit(rng, hexa("c9a552")) * (.8 + .3 * t), 110 + k * 4)
+                L.linea([(x1 + lado * 12, y - 30), (x1 + lado * 30, y - 92)], hexa("cdb46c"), 3.2, 90, .7)
+    for i in range(5):
+        L.hoja((256, 1015), -math.pi / 2 + (i - 2) * .5, 440 - abs(i - 2) * 60, 170, _jit(rng, hexa("5b6e2e")), 80 + i * 20)
+    for i in range(4):
+        x0, x1 = 700 + i * 48, 610 + i * 105
+        L.linea([(x0, 1023), ((x0 + x1) / 2, 860), (x1, 700)], hexa("6d7850"), 8, 60, .3)
+        for k in range(16):
+            for lado in (-1, 0, 1):
+                L.hoja((x1 + lado * 10 + (x0 - x1) * k * .012, 760 - k * 14), -math.pi / 2 + lado * .8 + rng.uniform(-.2, .2), 34, 21,
+                       _jit(rng, hexa("7a62b0"), .16) * (.75 + .03 * k), 120 + k * 5)
+    L.guardar("campo")
+
+
 def _atlas_nenufar():
     rng = random.Random(6)
     L = Lienzo(1024, 1024)
@@ -353,6 +388,11 @@ def atlas(solo=None):
         "arbusto": lambda: _atlas_hojas("arbusto", "48552f", .11, .66, bayas="6e2f35", seed=23),
         "agujas": lambda: _atlas_agujas("agujas", "3b5238"),
         "agujas_nevadas": lambda: _atlas_agujas("agujas_nevadas", "44594e", nieve=True),
+        "hojas_otono": lambda: _atlas_hojas("hojas_otono", "9a4a22", .15, .66, .25, seed=31),
+        "hojas_doradas": lambda: _atlas_hojas("hojas_doradas", "b98a2c", .105, .8, seed=32),
+        "hojas_sauce": lambda: _atlas_hojas("hojas_sauce", "7d8c44", .24, .2, seed=33),
+        "hojas_flor": lambda: _atlas_hojas("hojas_flor", "c98a9c", .085, .95, seed=34),
+        "campo": _atlas_campo,
         "helecho": _atlas_helecho, "junco": _atlas_junco, "flor": _atlas_flor, "nenufar": _atlas_nenufar,
         "enredadera": _atlas_enredadera, "pasto": _atlas_pasto, "corteza": _atlas_corteza,
     }
@@ -757,7 +797,7 @@ def _ruta_tex(nom, sufijo):
 
 
 HOJAS = {"hojas", "hojas_oscuras", "hojas_pantano", "agujas", "agujas_nevadas", "helecho", "arbusto", "flor",
-         "junco", "nenufar", "enredadera"}
+         "junco", "nenufar", "enredadera", "hojas_otono", "hojas_doradas", "hojas_sauce", "hojas_flor", "campo"}
 # color, rugosidad, emisión (color, fuerza)
 LISOS = {
     "pasto": ("5c6432", .9, None), "cuero": ("5a3830", .55, None), "hueso": ("b8ab8e", .7, None),

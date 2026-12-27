@@ -35,36 +35,6 @@ nodes = Array[Dictionary]([{
 "text": "¿Por qué no se festeja?"
 }, {
 "conditions": [{
-"id": "v9_mano",
-"type": "quest_step",
-"value": "volver"
-}],
-"effects": [],
-"next": "v9_fin",
-"text": "¿Aprobé?"
-}, {
-"conditions": [{
-"id": "v9_mano",
-"type": "quest_state",
-"value": ""
-}, {
-"id": "v8_letra",
-"type": "quest_state",
-"value": "completada"
-}, {
-"id": "v4_tormenta",
-"type": "quest_state",
-"value": "completada"
-}, {
-"id": "v3_colmillo",
-"type": "quest_state",
-"value": "completada"
-}],
-"effects": [],
-"next": "v9_pide",
-"text": "¿Te sirvo de algo con tantas runas?"
-}, {
-"conditions": [{
 "id": "v8_letra",
 "type": "quest_step",
 "value": "volver"
@@ -426,7 +396,7 @@ nodes = Array[Dictionary]([{
 "text": "Fue fácil."
 }],
 "speaker": "Ysra",
-"text": "Vi el fogonazo desde la huerta. Acá nadie tiene magia hace cuatro generaciones, y venís vos y prendés un claro."
+"text": "Los frascos eran de mi abuela. Acá nadie tiene magia hace cuatro generaciones, y venís vos y prendés un claro."
 }, {
 "id": "silaba",
 "options": [{
@@ -518,10 +488,10 @@ nodes = Array[Dictionary]([{
 "conditions": [],
 "effects": [],
 "next": "noviene",
-"text": "¿No venís?"
+"text": "¿Qué queda?"
 }],
 "speaker": "Ysra",
-"text": "Entonces se abrió el paso a las Agujas. Allá te van a explicar lo que sos con palabras largas. Comé antes de irte."
+"text": "Entonces se terminó lo grande. Ahora queda lo chico, que es lo que mata. Comé, y cuando se te enfríe la cabeza volvé a verme."
 }, {
 "id": "noviene",
 "options": [{
@@ -532,7 +502,7 @@ nodes = Array[Dictionary]([{
 "value": "interact"
 }],
 "next": "",
-"text": "Te escribo."
+"text": "Vuelvo a verte."
 }, {
 "conditions": [],
 "effects": [],
@@ -540,7 +510,7 @@ nodes = Array[Dictionary]([{
 "text": "Me quedo un poco."
 }],
 "speaker": "Ysra",
-"text": "¿A las Agujas? Tengo gallinas. Escribí, aunque no sepa leer tu letra."
+"text": "Costuras flojas. El valle estuvo novecientos años apoyado en ese bicho. Vas a tener trabajo."
 }, {
 "id": "recados",
 "options": [{
@@ -866,103 +836,7 @@ nodes = Array[Dictionary]([{
 "text": "Decía tu nombre."
 }],
 "speaker": "Ysra",
-"text": "No me lo digas. Con verte la cara alcanza. Esa luz no quema ni enfría, ¿no? Pega y listo. Era como ella."
-}, {
-"id": "v9_pide",
-"options": [{
-"conditions": [{
-"id": "v9_mano",
-"type": "quest_state",
-"value": ""
-}, {
-"id": "v8_letra",
-"type": "quest_state",
-"value": "completada"
-}, {
-"id": "v4_tormenta",
-"type": "quest_state",
-"value": "completada"
-}, {
-"id": "v3_colmillo",
-"type": "quest_state",
-"value": "completada"
-}],
-"effects": [{
-"id": "v9_mano",
-"type": "quest_start"
-}],
-"next": "",
-"text": "Mirá y aprendé."
-}, {
-"conditions": [],
-"effects": [],
-"next": "v9_mas",
-"text": "¿Es un examen?"
-}, {
-"conditions": [],
-"effects": [],
-"next": "",
-"text": "Ahora no."
-}],
-"speaker": "Ysra",
-"text": "Eso quiero ver. Andá al banco y armá: rayo, sombra, esa luz sin nombre, una barrera y algo que chupe. En ese orden. Lejos de la gallina."
-}, {
-"id": "v9_mas",
-"options": [{
-"conditions": [{
-"id": "v9_mano",
-"type": "quest_state",
-"value": ""
-}, {
-"id": "v8_letra",
-"type": "quest_state",
-"value": "completada"
-}, {
-"id": "v4_tormenta",
-"type": "quest_state",
-"value": "completada"
-}, {
-"id": "v3_colmillo",
-"type": "quest_state",
-"value": "completada"
-}],
-"effects": [{
-"id": "v9_mano",
-"type": "quest_start"
-}],
-"next": "",
-"text": "Mirá y aprendé."
-}, {
-"conditions": [],
-"effects": [],
-"next": "",
-"text": "Lo pienso."
-}],
-"speaker": "Ysra",
-"text": "Es una vieja mirando si te vas a matar. Tomalo como quieras."
-}, {
-"id": "v9_fin",
-"options": [{
-"conditions": [],
-"effects": [{
-"id": "charla_ysra_mano",
-"type": "notify",
-"value": "interact"
-}],
-"next": "",
-"text": "Gracias, maestra."
-}, {
-"conditions": [],
-"effects": [{
-"id": "charla_ysra_mano",
-"type": "notify",
-"value": "interact"
-}],
-"next": "",
-"text": "La gallina me tiene miedo."
-}],
-"speaker": "Ysra",
-"text": "Tenés los diez dedos y la gallina también está entera. Aprobaste. Guardá esto para el banco."
+"text": "No me lo digas. Con verte la cara alcanza. Esa luz no quema ni enfría, ¿no? Pega y listo. Teo te anda buscando: se le llenó la hoja."
 }, {
 "id": "v12_pide",
 "options": [{
@@ -1050,7 +924,7 @@ nodes = Array[Dictionary]([{
 "text": "¿Hay pan?"
 }],
 "speaker": "Ysra",
-"text": "Sentate. No, en la silla buena. Hoy hice sopa para cuatro y no me preguntes por qué. El valle es tuyo, si lo querés. Con las goteras y todo."
+"text": "Sentate. No, en la silla buena. Hoy hice sopa para cuatro y no me preguntes por qué. Y andá a ver al del mapa, que dice que algo con alas volvió a los Altos."
 }])
 id = &"dlg_ysra"
 display_name = "Ysra"

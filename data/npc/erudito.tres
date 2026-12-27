@@ -55,5 +55,13 @@ greetings = {
 "lines": ["Los libros de magia ahora son historia. Los cambié de estante y lloré un poco."]
 }]
 }
+aspecto = {
+&"barba": &"barba_candado",
+&"canas": 0.5,
+&"cara": &"ceferino",
+&"color": &"gris",
+&"pelo": &"pelo_atras",
+&"sombrero": true
+}
 id = &"erudito"
 display_name = "Erudito Lázaro"

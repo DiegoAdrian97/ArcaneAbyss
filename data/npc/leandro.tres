@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/mercader_tobias.tscn"
+merchant = true
+stock = Array[StringName]([&"cuero_cabeza_1", &"cuero_torso_1", &"cuero_cabeza_2", &"cuero_torso_2", &"cuero_manos_2", &"cuero_piernas_2", &"cuero_botas_2", &"cuero_cabeza_3", &"cuero_torso_3", &"cuero_cabeza_4", &"cuero_torso_4", &"cuero_manos_4", &"cuero_piernas_4", &"cuero_botas_4", &"arco_caza", &"arco_tejo", &"arco_espectral"])
+stock_size = 12
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_cueros"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_cueros"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_cueros"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_cueros"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_cueros"
+}])
+greetings = {
+1: ["Cuero de acá, cuerda de afuera. No al revés.", "Si cruje, es nuevo. Si no cruje, es bueno."],
+10: ["Caminás más callado que la última vez."],
+25: ["Te aparté un arco. No se lo muestres a nadie."],
+50: ["Ya no hacés ruido. Se te oye igual."]
+}
+aspecto = {
+&"barba": &"barba_candado",
+&"canas": 0.0,
+&"cara": &"tupac",
+&"color": &"negro",
+&"pelo": &"pelo_coleta",
+&"sombrero": false
+}
+id = &"leandro"
+display_name = "Leandro, talabartero"

@@ -1,0 +1,208 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/taberna.glb" id="1_6dpqc"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/heno.glb" id="2_x280c"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/carro.glb" id="3_4kbcd"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/barril.glb" id="4_gta5y"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/mesa.glb" id="5_tm3vw"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/silla.glb" id="6_ae7tv"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/costal.glb" id="7_vorsx"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/rueda.glb" id="8_jsqyl"]
+[ext_resource type="Script" path="res://src/world/interact/lantern.gd" id="9_oqcdd"]
+[ext_resource type="Script" path="res://src/world/interact/chest.gd" id="10_hq3u0"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="11_11gl1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ntfmf"]
+resource_name = "madera_viga"
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_fo1rs"]
+_surfaces = [{
+"aabb": AABB(-0.09, 0, -0.09, 0.18, 2.4, 0.18),
+"attribute_data": PackedByteArray("/wAAAOxROL2amZm//wAAAOxROD2amZm/jAAAAOxROD0AAACA/wAAAOxROL2amZm/jAAAAOxROD0AAACAjAAAAOxROL0AAACA/wAAAOxROD2amZm//wAAAOxROL2amZm/jAAAAOxROL0AAACA/wAAAOxROD2amZm/jAAAAOxROL0AAACAjAAAAOxROD0AAACA/wAAAOxROD2amZm//wAAAOxROL2amZm/jAAAAOxROL0AAACA/wAAAOxROD2amZm/jAAAAOxROL0AAACAjAAAAOxROD0AAACA/wAAAOxROL2amZm//wAAAOxROD2amZm/jAAAAOxROD0AAACA/wAAAOxROL2amZm/jAAAAOxROD0AAACAjAAAAOxROL0AAACA/wAAAOxROL3sUTg9/wAAAOxROD3sUTg9/wAAAOxROD3sUTi9/wAAAOxROL3sUTg9/wAAAOxROD3sUTi9/wAAAOxROL3sUTi9jAAAAOxROL3sUTi9jAAAAOxROD3sUTi9jAAAAOxROD3sUTg9jAAAAOxROL3sUTi9jAAAAOxROD3sUTg9jAAAAOxROL3sUTg9"),
+"format": 34359738399,
+"material": SubResource("StandardMaterial3D_ntfmf"),
+"name": "madera_viga",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("7FG4vZqZGUDsUbi97FG4PZqZGUDsUbi97FG4PQAAAADsUbi97FG4vZqZGUDsUbi97FG4PQAAAADsUbi97FG4vQAAAADsUbi97FG4PZqZGUDsUbg97FG4vZqZGUDsUbg97FG4vQAAAADsUbg97FG4PZqZGUDsUbg97FG4vQAAAADsUbg97FG4PQAAAADsUbg97FG4vZqZGUDsUbg97FG4vZqZGUDsUbi97FG4vQAAAADsUbi97FG4vZqZGUDsUbg97FG4vQAAAADsUbi97FG4vQAAAADsUbg97FG4PZqZGUDsUbi97FG4PZqZGUDsUbg97FG4PQAAAADsUbg97FG4PZqZGUDsUbi97FG4PQAAAADsUbg97FG4PQAAAADsUbi97FG4vZqZGUDsUbg97FG4PZqZGUDsUbg97FG4PZqZGUDsUbi97FG4vZqZGUDsUbg97FG4PZqZGUDsUbi97FG4vZqZGUDsUbi97FG4vQAAAADsUbi97FG4PQAAAADsUbi97FG4PQAAAADsUbg97FG4vQAAAADsUbi97FG4PQAAAADsUbg97FG4vQAAAADsUbg9/3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iw7gf"]
+resource_name = "madera_tabla"
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_jdon2"]
+_surfaces = [{
+"aabb": AABB(-0.65, 0, -0.035, 1.3, 0.3, 0.07),
+"attribute_data": PackedByteArray("owAAAGZmpr6amRm+owAAAGZmpj6amRm+jAAAAGZmpj4AAACAowAAAGZmpr6amRm+jAAAAGZmpj4AAACAjAAAAGZmpr4AAACAowAAAGZmpj6amRm+owAAAGZmpr6amRm+jAAAAGZmpr4AAACAowAAAGZmpj6amRm+jAAAAGZmpr4AAACAjAAAAGZmpj4AAACAowAAAClcjzyamRm+owAAAClcj7yamRm+jAAAAClcj7wAAACAowAAAClcjzyamRm+jAAAAClcj7wAAACAjAAAAClcjzwAAACAowAAAClcj7yamRm+owAAAClcjzyamRm+jAAAAClcjzwAAACAowAAAClcj7yamRm+jAAAAClcjzwAAACAjAAAAClcj7wAAACAowAAAGZmpr4pXI88owAAAGZmpj4pXI88owAAAGZmpj4pXI+8owAAAGZmpr4pXI88owAAAGZmpj4pXI+8owAAAGZmpr4pXI+8jAAAAGZmpr4pXI+8jAAAAGZmpj4pXI+8jAAAAGZmpj4pXI88jAAAAGZmpr4pXI+8jAAAAGZmpj4pXI88jAAAAGZmpr4pXI88"),
+"format": 34359738399,
+"material": SubResource("StandardMaterial3D_iw7gf"),
+"name": "madera_tabla",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("ZmYmv5qZmT4pXA+9ZmYmP5qZmT4pXA+9ZmYmPwAAAAApXA+9ZmYmv5qZmT4pXA+9ZmYmPwAAAAApXA+9ZmYmvwAAAAApXA+9ZmYmP5qZmT4pXA89ZmYmv5qZmT4pXA89ZmYmvwAAAAApXA89ZmYmP5qZmT4pXA89ZmYmvwAAAAApXA89ZmYmPwAAAAApXA89ZmYmv5qZmT4pXA89ZmYmv5qZmT4pXA+9ZmYmvwAAAAApXA+9ZmYmv5qZmT4pXA89ZmYmvwAAAAApXA+9ZmYmvwAAAAApXA89ZmYmP5qZmT4pXA+9ZmYmP5qZmT4pXA89ZmYmPwAAAAApXA89ZmYmP5qZmT4pXA+9ZmYmPwAAAAApXA89ZmYmPwAAAAApXA+9ZmYmv5qZmT4pXA89ZmYmP5qZmT4pXA89ZmYmP5qZmT4pXA+9ZmYmv5qZmT4pXA89ZmYmP5qZmT4pXA+9ZmYmv5qZmT4pXA+9ZmYmvwAAAAApXA+9ZmYmPwAAAAApXA+9ZmYmPwAAAAApXA89ZmYmvwAAAAApXA+9ZmYmPwAAAAApXA89ZmYmvwAAAAApXA89/3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
+}]
+
+[node name="PostaOeste" type="Node3D" unique_id=1243381223]
+
+[node name="taberna" parent="." unique_id=995647616 instance=ExtResource("1_6dpqc")]
+transform = Transform3D(-0.8895345, 0, -0.13685144, 0, 0.9, 0, 0.13685144, 0, -0.8895345, -2, 0.23824978, -7)
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=406380918 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3689575, 2.0398817, -2.8982582)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 1.6
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 8.0
+
+[node name="heno" parent="." unique_id=1084463808 instance=ExtResource("2_x280c")]
+transform = Transform3D(-0.48572436, 0, -0.874112, 0, 1, 0, 0.874112, 0, -0.48572436, 8, 1.3341837, -4)
+
+[node name="heno2" parent="." unique_id=1946420709 instance=ExtResource("2_x280c")]
+transform = Transform3D(-0.5940585, 0, 0.80442184, 0, 1, 0, -0.80442184, 0, -0.5940585, 9, 1.3315592, -3)
+
+[node name="carro" parent="." unique_id=1628022572 instance=ExtResource("3_4kbcd")]
+transform = Transform3D(-0.4889779, 0, -0.87229615, 0, 1, 0, 0.87229615, 0, -0.4889779, 9, 1.3563604, 2)
+
+[node name="barril" parent="." unique_id=1031215958 instance=ExtResource("4_gta5y")]
+transform = Transform3D(-0.7027927, 0, 0.71139467, 0, 1, 0, -0.71139467, 0, -0.7027927, -8, 1.2907343, 1)
+
+[node name="barril2" parent="." unique_id=1343189683 instance=ExtResource("4_gta5y")]
+transform = Transform3D(-0.53626335, 0, -0.8440507, 0, 1, 0, 0.8440507, 0, -0.53626335, -9, 1.2901411, 1.8000002)
+
+[node name="mesa" parent="." unique_id=2059872920 instance=ExtResource("5_tm3vw")]
+transform = Transform3D(-0.7330739, 0, -0.680149, 0, 1, 0, 0.680149, 0, -0.7330739, -4, 1.3112574, 3)
+
+[node name="silla" parent="." unique_id=1059343623 instance=ExtResource("6_ae7tv")]
+transform = Transform3D(-0.91603327, 0, -0.40110224, 0, 1, 0, 0.40110224, 0, -0.91603327, -3, 1.3111963, 3.8000002)
+
+[node name="silla2" parent="." unique_id=1527631747 instance=ExtResource("6_ae7tv")]
+transform = Transform3D(0.0024660365, 0, 0.99999696, 0, 1, 0, -0.99999696, 0, 0.0024660365, -5.200012, 1.3116388, 3.6000004)
+
+[node name="costal" parent="." unique_id=130048825 instance=ExtResource("7_vorsx")]
+transform = Transform3D(0.9998479, 0, 0.01744092, 0, 1, 0, -0.01744092, 0, 0.9998479, 6, 1.2993078, -7)
+
+[node name="rueda" parent="." unique_id=793771961 instance=ExtResource("8_jsqyl")]
+transform = Transform3D(0.20855024, 0, 0.97801167, 0, 1, 0, -0.97801167, 0, 0.20855024, 10.600006, 1.3254995, -1)
+
+[node name="Farol" type="Node3D" parent="." unique_id=163892903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.600006, 0.020573616, 4)
+script = ExtResource("9_oqcdd")
+
+[node name="Farol2" type="Node3D" parent="." unique_id=1767486603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.313407, 4.6000004)
+script = ExtResource("9_oqcdd")
+
+[node name="posta_cofre" type="Area3D" parent="." unique_id=2006379380]
+transform = Transform3D(-0.8568887, 0, 0.51550144, 0, 1, 0, -0.51550144, 0, -0.8568887, 5, 1.2472086, -9.6)
+script = ExtResource("10_hq3u0")
+level = 26
+uid = &"ciudad/posta_cofre"
+
+[node name="Cartel" type="Node3D" parent="." unique_id=271418556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.48833466, 7)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel" unique_id=260164931]
+mesh = SubResource("ArrayMesh_fo1rs")
+
+[node name="Node3D" type="Node3D" parent="Cartel" unique_id=1236132050]
+transform = Transform3D(0.9998438, 0, -0.017674007, 0, 1, 0, 0.017674007, 0, 0.9998438, 0, 2.15, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D" unique_id=1520186108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
+mesh = SubResource("ArrayMesh_jdon2")
+
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D" unique_id=1435588882]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
+visibility_range_end = 30.0
+pixel_size = 0.004
+modulate = Color(0.92, 0.84, 0.66, 1)
+text = "Las Agujas"
+font_size = 44
+
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D" unique_id=1916252073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
+visibility_range_end = 30.0
+pixel_size = 0.004
+modulate = Color(0.92, 0.84, 0.66, 1)
+text = "Las Agujas"
+font_size = 44
+
+[node name="Node3D2" type="Node3D" parent="Cartel" unique_id=1461134531]
+transform = Transform3D(-0.15072459, 0, 0.9885758, 0, 1, 0, -0.9885758, 0, -0.15072459, 0, 1.79, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D2" unique_id=519531653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
+mesh = SubResource("ArrayMesh_jdon2")
+
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D2" unique_id=200898362]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
+visibility_range_end = 30.0
+pixel_size = 0.004
+modulate = Color(0.92, 0.84, 0.66, 1)
+text = "Villa Alba"
+font_size = 44
+
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D2" unique_id=553043007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
+visibility_range_end = 30.0
+pixel_size = 0.004
+modulate = Color(0.92, 0.84, 0.66, 1)
+text = "Villa Alba"
+font_size = 44
+
+[node name="Node3D3" type="Node3D" parent="Cartel" unique_id=979011478]
+transform = Transform3D(-0.037532084, 0, -0.9992954, 0, 1, 0, 0.9992954, 0, -0.037532084, 0, 1.43, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D3" unique_id=1100072882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
+mesh = SubResource("ArrayMesh_jdon2")
+
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D3" unique_id=1260422087]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
+visibility_range_end = 30.0
+pixel_size = 0.004
+modulate = Color(0.92, 0.84, 0.66, 1)
+text = "Lago Espejo"
+font_size = 44
+
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D3" unique_id=754105332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
+visibility_range_end = 30.0
+pixel_size = 0.004
+modulate = Color(0.92, 0.84, 0.66, 1)
+text = "Lago Espejo"
+font_size = 44
+
+[node name="Node3D4" type="Node3D" parent="Cartel" unique_id=953783240]
+transform = Transform3D(-0.9947433, 0, -0.10240011, 0, 1, 0, 0.10240011, 0, -0.9947433, 0, 1.07, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D4" unique_id=473541932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
+mesh = SubResource("ArrayMesh_jdon2")
+
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D4" unique_id=1362695390]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
+visibility_range_end = 30.0
+pixel_size = 0.004
+modulate = Color(0.92, 0.84, 0.66, 1)
+text = "Marjal"
+font_size = 44
+
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D4" unique_id=256434998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
+visibility_range_end = 30.0
+pixel_size = 0.004
+modulate = Color(0.92, 0.84, 0.66, 1)
+text = "Marjal"
+font_size = 44
+
+[node name="Zona_posta_oeste" type="Area3D" parent="." unique_id=70285071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+script = ExtResource("11_11gl1")
+reach_id = &"posta_oeste"
+size = Vector3(30, 10, 30)
+title = "Posta del Oeste"

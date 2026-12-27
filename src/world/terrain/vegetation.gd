@@ -12,6 +12,10 @@ const SPECIES: Dictionary = {
 	"acantilado": ["roca", ["acantilado_a", 1.0], ["acantilado_b", 1.0], ["roca_a", 3.0]],
 	"helecho": ["chico"], "arbusto_a": ["medio", ["helecho", 1.7]], "arbusto_b": ["medio", ["helecho", 1.4]],
 	"flor_a": ["chico"], "flor_b": ["chico"], "hongo_a": ["chico"], "hongo_b": ["chico"],
+	"arbol_otono": ["arbol"], "arbol_dorado": ["arbol"], "sauce": ["arbol"], "cerezo": ["arbol"], "pino_a": ["arbol"], "pino_b": ["arbol"],
+	"girasol": ["chico"], "trigo": ["chico"], "lavanda": ["chico"], "juncos": ["chico"], "nenufar": ["chico"], "hierba_medicinal": ["chico"], "hongo_c": ["chico"],
+	"roca_c": ["medio"], "roca_d": ["medio"], "roca_e": ["chico"], "roca_f": ["roca"], "hongo_gigante": ["medio"],
+	"cristal_a": ["medio"], "cristal_b": ["medio"], "cristal_c": ["chico"],
 	"tronco_caido": ["medio"], "tocon": ["medio"], "raiz_a": ["medio"],
 }
 ## class -> [lod0 end, lod1 end, lod2 end, near cell size, shadows]

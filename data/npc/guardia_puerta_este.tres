@@ -16,5 +16,13 @@ greetings = {
 25: ["Mirá quién pasea. Haceme acordar de no deberte nada."],
 50: ["No… no quiero problemas."]
 }
+aspecto = {
+&"barba": &"barba_corta",
+&"canas": 0.2,
+&"cara": &"tupac",
+&"color": &"negro",
+&"pelo": &"pelo_rapado",
+&"sombrero": true
+}
 id = &"guardia_puerta_este"
 display_name = "Guardia de la Cordillera"

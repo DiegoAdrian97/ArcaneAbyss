@@ -36,7 +36,7 @@ func test_bare_first_person_and_icons() -> void:
 	body.first_person = true
 	for n: String in body.visible_pieces():
 		ok(not n.ends_with("_brazos") and not "cabeza" in n and not "manos" in n, "en primera persona sobra " + n)
-	for clip: StringName in [&"idle", &"walk", &"run", &"sit", &"montado", &"jump"]:
+	for clip: StringName in [&"idle", &"walk", &"run", &"sit", &"montado_caballo", &"galope_grifo", &"jump"]:
 		ok(body.get_node(^"jugador/AnimationPlayer").has_animation(clip), "falta la animación %s" % clip)
 	body.free()
 	for d: ItemDefinition in Database.all(&"item"):

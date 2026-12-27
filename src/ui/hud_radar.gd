@@ -2,7 +2,6 @@ class_name HudRadar
 extends Control
 ## Radar redondo: mapa de la región (o salas visitadas), gente con misión, objetivos, santuarios y enemigos cerca.
 
-const SPAN := 512.0 ## metros que cubre el mapa.png de cada región
 const BASE := 250.0
 const ENEMY_RANGE := 40.0
 const CHASING: Array[StringName] = [&"persecucion", &"ataque", &"recuperacion"]
@@ -88,19 +87,20 @@ func _draw() -> void:
 			continue
 		var o := Continent.origin_of(id)
 		var off := me - Vector2(o.x, o.z)
-		var far := SPAN / 2.0 + reach
+		var half := Region.half_of(id) # el mapa.png cubre toda la región
+		var far := half + reach
 		if absf(off.x) > far or absf(off.y) > far:
 			continue
 		var pieces: Array = [circle]
-		if absf(off.x) > SPAN / 2.0 - reach or absf(off.y) > SPAN / 2.0 - reach: # cerca del borde: solo la parte que le toca
+		if absf(off.x) > half - reach or absf(off.y) > half - reach: # cerca del borde: solo la parte que le toca
 			var land := PackedVector2Array()
 			for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
-				land.append(mid + (corner * SPAN / 2.0 - off).rotated(turn) * scale_)
+				land.append(mid + (corner * half - off).rotated(turn) * scale_)
 			pieces = Geometry2D.intersect_polygons(land, circle)
 		for piece: PackedVector2Array in pieces:
 			var uvs := PackedVector2Array()
 			for at: Vector2 in piece:
-				uvs.append(((at - mid).rotated(-turn) / scale_ + off) / SPAN + Vector2(0.5, 0.5))
+				uvs.append(((at - mid).rotated(-turn) / scale_ + off) / (half * 2.0) + Vector2(0.5, 0.5))
 			if not Geometry2D.triangulate_polygon(piece).is_empty():
 				draw_colored_polygon(piece, Color(0.68, 0.66, 0.64), uvs, _sheets[id])
 	for r: Rect2 in _rooms:

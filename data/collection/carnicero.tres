@@ -20,7 +20,7 @@ texts = {
 6: "Cada muerte suma Frenesí por 7 s: +5 % de todo el daño y +3 % de velocidad de ataque y de lanzamiento. Hasta 8 veces."
 }
 gear = true
-min_level = 5
+min_level = 30
 kind = &"sangrado"
 id = &"carnicero"
 display_name = "El Carnicero Cortés"

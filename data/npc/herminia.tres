@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+services = Array[StringName]([&"monturas"])
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_establo"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_establo"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_establo"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_establo"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_establo"
+}])
+greetings = {
+1: ["Animal cansado no lleva a nadie. Elegí cuál descansa.", "Montado no se pelea. Bajate y después discutí."],
+10: ["El tuyo comió. Vos deberías."],
+25: ["Los animales te conocen el silbido."],
+50: ["El grifo preguntó por vos. Bueno, gritó."]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"juana",
+&"color": &"castano_oscuro",
+&"pelo": &"pelo_coleta",
+&"sombrero": false
+}
+id = &"herminia"
+display_name = "Herminia, caballeriza"

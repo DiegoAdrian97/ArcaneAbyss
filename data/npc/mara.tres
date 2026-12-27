@@ -39,5 +39,13 @@ greetings = {
 "lines": ["El alambique humea de nuevo. Huele horrible. Qué alegría."]
 }]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"amina",
+&"color": &"negro",
+&"pelo": &"pelo_trenza",
+&"sombrero": true
+}
 id = &"mara"
 display_name = "Mara"

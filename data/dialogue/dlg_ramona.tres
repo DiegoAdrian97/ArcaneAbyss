@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_48ltl"]
+
+[resource]
+script = ExtResource("1_48ltl")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "ramona",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Mostrame."
+}, {
+"conditions": [],
+"effects": [],
+"next": "lagrima",
+"text": "¿Esa lágrima es de verdad?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Paseaba."
+}],
+"speaker": "Ramona, joyera",
+"text": "¿Regalo o disculpa?"
+}, {
+"id": "lagrima",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Me quedo mirándola."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No la compro ni loco."
+}],
+"speaker": "Ramona, joyera",
+"text": "Cristal de la Cordillera. Pero la que la usó lloraba en serio, y algo se pega."
+}])
+id = &"dlg_ramona"
+display_name = "Ramona, joyera"

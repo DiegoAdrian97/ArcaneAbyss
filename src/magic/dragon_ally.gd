@@ -11,7 +11,10 @@ const BREATH_COS := 0.9
 const BREATH_TICK := 0.25
 const BREATH_MULT := 0.9
 
-var master: Combatant
+## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
+var master: Combatant:
+	get:
+		return master if is_instance_valid(master) else null
 var element: StringName
 var spec: SpellSpec
 var left := 15.0

@@ -30,13 +30,19 @@ func _pass(name: String, title: String, x: float, z: float, tx: float, tz: float
 	return p
 
 
+## Any model of the kits, turned at random.
+func _put(p: Node3D, name: String, x: float, z: float) -> void:
+	kit.piece(p, [name], x, z, kit.rng.randf() * TAU)
+	clear(x, z, 1.0)
+
+
 func pasos() -> Array[Node3D]:
-	var north := _pass("PasoNorte", "Paso del Valle", 0, -228, 0, -200, "", "", "", "")
-	sign_post(north, 5.5, -216, [["Las Agujas ↑", 0, 0], ["Valle de Ceniza", 0, -260]])
-	prop(north, "carro", -8, -219)
-	prop(north, "caja", -6, -217)
-	var west := _pass("PuertaOeste", "Camino del Marjal", -228, 8, -200, 8, "marjal", "ciudad", "puerta_oeste", "La Orden cerró el camino del Marjal. Sin permiso no pasa nadie.")
-	var east := _pass("PuertaEste", "Camino de la Cordillera", 228, -8, 200, -8, "cordillera", "ciudad", "puerta_este", "La nieve cerró el paso de la Cordillera.")
+	var north := _pass("PasoNorte", "Paso del Valle", 0, -516, 0, -480, "", "", "", "")
+	sign_post(north, 5.5, -504, [["Las Agujas ↑", 0, 0], ["Valle de Ceniza", 0, -550]])
+	prop(north, "carro", -8, -507)
+	prop(north, "caja", -6, -505)
+	var west := _pass("PuertaOeste", "Camino del Marjal", -512, 14, -480, 16, "marjal", "ciudad", "puerta_oeste", "La Orden cerró el camino del Marjal. Sin permiso no pasa nadie.")
+	var east := _pass("PuertaEste", "Camino de la Cordillera", 512, -14, 480, -8, "cordillera", "ciudad", "puerta_este", "La nieve cerró el paso de la Cordillera.")
 	return [north, west, east]
 
 
@@ -313,21 +319,18 @@ func granja() -> Node3D:
 
 
 ## The griffin's nest, on the southeastern heights.
+## An old nest nobody came back to. What it kept is still under it.
 func nido() -> Node3D:
 	var c := Vector2(208, 150)
-	var p := _poi("NidoGrifo", c.x, c.y)
+	var p := _poi("NidoViejo", c.x, c.y)
 	clear(c.x, c.y, 13.0)
-	for i in 3:
-		var at: Array = [[163, 126], [192, 134], [178, 152]][i]
-		kit.quest(p, "pluma_grifo_%d" % (i + 1), "pluma", at[0], at[1], 0.0, "", "pluma_grifo")
-		clear(at[0], at[1], 2.0)
 	for q: Array in [[9, 4, 5.0], [10.5, -3, 4.0], [4, 10.5, 4.4], [-3, 11, 3.0]]: # a crescent of rock behind it
 		_rock(p, Vector3(q[2], q[2] * 1.3, q[2]), c.x + q[0], c.y + q[1], q[2] * 0.25)
-	kit.siege(p, "nido_grifo", "nido", c.x, c.y, [["adepto_circulo", "adepto_circulo"], ["adepto_circulo", "hechicero", "hechicero"],
-		["guardian", "adepto_circulo", "adepto_circulo"]], 27, Vector3.ZERO, 10.0)
-	kit.quest(p, "heraldo_nido", "grifo", c.x - 5.0, c.y - 4.0)
+	kit.add(p, Props.model("nido", Vector3(2.6, 0.6, 2.6), Color(0.4, 0.3, 0.2)), c.x, c.y, 0.0, 0.0, "Nido")
+	kit.chest(p, "nido_viejo_cofre", c.x + 2.6, c.y + 2.0, -2.4, "raro", 26)
+	kit.spawner(p, "nido_viejo", c.x - 3.0, c.y - 3.0, ["adepto_circulo", "adepto_circulo", "hechicero"], 3, 24, 27, 8.0)
 	kit.light(p, Color(1.0, 0.82, 0.5), 1.6, 14.0, c.x, c.y, 4.0)
-	kit.trigger(p, "nido_alto", c.x, c.y, Vector3(30, 14, 30), "Nido Alto")
+	kit.trigger(p, "nido_viejo", c.x, c.y, Vector3(30, 14, 30), "Nido Viejo")
 	return p
 
 
@@ -364,7 +367,9 @@ func observatorio() -> Node3D:
 func caminos_agujas() -> Node3D:
 	var p := Node3D.new()
 	p.name = "CaminosAgujas"
-	for r: Array in [["norte", 9], ["oeste", 10], ["este", 10], ["sur", 9], ["ronda_ne", 24], ["ronda_se", 24], ["ronda_no", 26], ["ronda_so", 26]]:
+	for r: Array in [["norte", 9], ["oeste", 10], ["este", 10], ["sur", 9], ["ronda_ne", 24], ["ronda_se", 24], ["ronda_no", 26], ["ronda_so", 26],
+			["gran_ronda_ne", 30], ["gran_ronda_se", 30], ["gran_ronda_so", 30], ["gran_ronda_no", 30], ["sur_lejos", 14],
+			["mayor_no", 44], ["mayor_so", 44], ["mayor_se", 44], ["mayor_ne", 44]]:
 		var pts := _road_points(r[0])
 		var half: float = roads[r[0]]["half"]
 		var side := 1.0
@@ -372,12 +377,23 @@ func caminos_agujas() -> Node3D:
 			var at: Vector2 = pts[i]
 			var q := at + ((pts[i + 1] as Vector2) - at).normalized().orthogonal() * side * (half + 1.0)
 			side = -side
-			if q.length() > 122.0 and q.distance_to(Vector2(-146, 8)) > 17.0 and maxf(absf(q.x), absf(q.y)) < 232.0:
+			if q.length() > 122.0 and q.distance_to(Vector2(-146, 8)) > 17.0 and maxf(absf(q.x), absf(q.y)) < 512.0:
 				lantern(p, q.x, q.y)
 	sign_post(p, 3.5, -158, [["Cantera", 112, -172], ["Grieta del Norte", -92, -186], ["Las Agujas ↑", 0, 0]])
 	sign_post(p, 168, -16, [["Fortín", 184, -76], ["Parador", 150, 30], ["Las Agujas", 0, 0]])
 	sign_post(p, -178, 10, [["Granja", -198, 76], ["Observatorio", -196, -122], ["Las Agujas", 0, 0]])
 	sign_post(p, 5, 143, [["La Aguja Caída", -6, 172], ["Los Callados", 104, 158], ["Las Agujas ↑", 0, 0]])
+	sign_post(p, 6, -294, [["Aserradero", 74, -300], ["Atalaya del Río", -276, -268], ["Las Agujas", 0, 0], ["Valle", 0, -550]])
+	sign_post(p, 304, 14, [["Molino", 292, 44], ["Bastión Perdido", 268, -262], ["Las Agujas", 0, 0]])
+	sign_post(p, -300, 32, [["Vadofrío", -292, 52], ["Los Túmulos", -280, 268], ["Las Agujas", 0, 0]])
+	sign_post(p, 26, 252, [["La Laguna", 36, 296], ["Choza del Ermitaño", -90, 318], ["Las Agujas ↑", 0, 0]])
+	sign_post(p, 6, -430, [["Cataratas", -136, -446], ["Cañada", 206, -446], ["Las Agujas ↑", 0, 0], ["Valle", 0, -550]])
+	sign_post(p, -300, -184, [["Villa Alba", -430, -230], ["Vadofrío", -292, 52]])
+	sign_post(p, 436, -350, [["Faro", 446, -424], ["Bastión Perdido", 268, -262], ["Termas", 424, 52]])
+	sign_post(p, 310, 136, [["Invernadero", 420, 152], ["Molino", 292, 44]])
+	sign_post(p, 268, 262, [["Barcos", 404, 412], ["Las Agujas", 0, 0]])
+	sign_post(p, -274, 274, [["El Circo", -334, 404], ["Vadofrío", -292, 52]])
+	sign_post(p, -84, 324, [["La Arena", -20, 436], ["La Laguna", 36, 296]])
 	# Dorotea's other two barrels rolled off the east and south roads
 	for q: Array in [[2, 134.0, 8.5], [3, 40.0, 158.0]]:
 		clear(q[1], q[2], 2.0)

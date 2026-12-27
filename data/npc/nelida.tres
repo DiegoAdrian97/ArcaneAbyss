@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_pdcg3"]
+
+[resource]
+script = ExtResource("1_pdcg3")
+region = &"ciudad"
+dialogue = &"dlg_nelida"
+scene_path = "res://assets/models/chars/exploradora_nara.tscn"
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"mei",
+&"color": &"negro",
+&"pelo": &"pelo_coleta",
+&"sombrero": false
+}
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "catarata_muelle"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "catarata_muelle"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "catarata_muelle"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "catarata_muelle"
+}])
+greetings = {
+1: ["No te acerques al borde. Está mojado, y el río no pregunta."],
+10: ["Ayer bajó una puerta. Con marco. Todavía estaba cerrada."],
+25: ["Lo que cae por acá viene de arriba de la montaña. Arriba de la montaña no vive nadie."],
+50: ["El río baja más despacio cuando estás. ¿Lo notaste o ya te acostumbraste?"],
+"extra": [{
+"conditions": [{
+"id": "a20_catarata",
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Desde entonces bajan ramas. Extraño las puertas."]
+}]
+}
+id = &"nelida"
+display_name = "Nélida, botera"

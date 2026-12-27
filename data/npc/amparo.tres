@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_o08dr"]
+
+[resource]
+script = ExtResource("1_o08dr")
+region = &"valle"
+faction = &"liga_artesanos"
+dialogue = &"dlg_amparo"
+scene_path = "res://assets/models/chars/exploradora_nara.tscn"
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"amina",
+&"color": &"castano_oscuro",
+&"pelo": &"pelo_corona",
+&"sombrero": false
+}
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "costillar_campo"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "costillar_campo"
+}, {
+"anim": "idle_b",
+"hour": 13,
+"point": "costillar_campo"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "costillar_campo"
+}])
+greetings = {
+1: ["No pises la vértebra once. La once es mi favorita."],
+10: ["Mido doce pasos entre costilla y costilla. Los míos. Con los tuyos da otra cosa."],
+25: ["Se acostó. Fijate la posición. A éste no lo mató nadie: se cansó."],
+50: ["Vos y él tienen algo en común. No sé si es el tamaño del problema o el del sueño."],
+"extra": [{
+"conditions": [{
+"id": "v22_costillar",
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Ya está dibujado entero. Ahora no sé qué hacer con las tardes."]
+}]
+}
+id = &"amparo"
+display_name = "Amparo, dibujante"

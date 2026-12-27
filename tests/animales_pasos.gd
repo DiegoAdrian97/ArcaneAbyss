@@ -1,13 +1,12 @@
 extends "res://tests/agujas_pasos.gd"
-## Las cuatro misiones de monturas, de punta a punta: tools/gd manos -- animales
+## Las dos misiones de monturas, de punta a punta: tools/gd manos -- animales
 
 func _run() -> void:
 	GameSession.new_game(SLOT, "Animales", &"normal")
 	GameSession.character.quests.clear()
-	for q in DONE + ([&"v1_costuras", &"v3_colmillo", &"m6_agujas", &"a7_observatorio"] as Array[StringName]):
+	for q in DONE:
 		GameSession.character.quests[q] = {&"state": &"completada", &"step": 9, &"progress": 0}
-	GameSession.world.flags[&"paso_agujas"] = true
-	GameSession.character.level = 14
+	GameSession.character.level = 20
 	await SceneRouter.start_game(SLOT)
 	await loaded()
 	for i in 6000:
@@ -18,7 +17,7 @@ func _run() -> void:
 	GameSession.character.attr[&"destreza"] = 1500
 	GameSession.rebuild_stats()
 	player.combatant.refill()
-	InventoryService.add(LootService.make_item(&"espada_acero", 14))
+	InventoryService.add(LootService.make_item(&"espada_acero", 20))
 	for it: ItemInstance in GameSession.character.inventory:
 		if it.base_id == &"espada_acero":
 			InventoryService.equip(it.uid)
@@ -30,28 +29,20 @@ func _run() -> void:
 	await _animal(&"e1_zaino", "zaino_suelto", &"caballo")
 	await _tell(&"jacinta", &"e1_zaino", "El Zaino está bien.", "Lo voy a cuidar.")
 
-	await _ask(&"jacinta", &"e2_aniceto", "¿Ese buey está bien?", "Lo arreglo.")
-	GameSession.add_resource(&"madera", 25, true)
-	await passed(&"e2_aniceto", "madera")
-	var wood := GameSession.resource(&"madera")
-	await _touch(&"e2_aniceto", ["corral_jacinta"])
-	check(GameSession.resource(&"madera") == wood - 20, "el corral se lleva la madera", str(GameSession.resource(&"madera")))
-	await _tell(&"jacinta", &"e2_aniceto", "El corral ya se para solo.", "Vamos, Aniceto.")
-	check(Mounts.owned(&"buey"), "Aniceto es tuyo")
-
-	await _ask(&"nara", &"e3_noche", "¿De qué son esas huellas?", "La voy a buscar.")
-	await _touch(&"e3_noche", ["huella_noche_1", "huella_noche_2", "huella_noche_3"])
-	await _hunt_at(&"e3_noche", &"hechicero", zone("claro_jaula"))
-	await clear_around(zone("claro_jaula"), 40.0)
-	await _animal(&"e3_noche", "jaula_noche", &"pantera")
-	await _tell(&"nara", &"e3_noche", "La solté. Me siguió.", "Se llama Noche.")
-
-	await _ask(&"erudito", &"e4_heraldo", "¿Qué dibujás?", "Llego antes.")
+	check(QuestService.state(&"m6_agujas") == &"", "sin el grifo nadie manda a las Agujas")
+	GameSession.character.quests[&"v12_primero"] = {&"state": &"completada", &"step": 3, &"progress": 0}
+	QuestService.check_auto_start()
+	check(QuestService.state(&"e4_heraldo") == &"activa", "la última de El Abismo arranca sola")
+	await _visit(&"evaristo")
+	await talk(&"evaristo", ["¿Qué volvió a los Altos?", "Llego antes que ellos."], "e4 hablar con Evaristo")
+	await passed(&"e4_heraldo", "hablar")
 	await _touch(&"e4_heraldo", ["pluma_grifo_1", "pluma_grifo_2", "pluma_grifo_3"])
 	await _siege(&"e4_heraldo", "nido_grifo")
 	await clear_around(pos_of("nido_grifo"), 40.0)
 	await _animal(&"e4_heraldo", "heraldo_nido", &"grifo")
-	await _tell(&"erudito", &"e4_heraldo", "Las patas de adelante son de águila.", "Te mando saludos desde arriba.")
+	await _tell(&"evaristo", &"e4_heraldo", "Me dejó subir.", "Nos vemos desde arriba.")
+	check(QuestService.state(&"m6_agujas") == &"activa", "con el grifo, la invitación a las Agujas")
+	check(bool(GameSession.flag(&"paso_agujas", false)), "y el paso abierto")
 	print("niveles al cerrar cada misión: ", _levels)
 	print("animales: %d bien, %d fallas" % [passes, fails.size()])
 	SaveService.delete(SLOT)
@@ -59,10 +50,18 @@ func _run() -> void:
 
 ## Usa al animal, queda suelto y se lo puede montar ahí mismo.
 func _animal(q: StringName, uid: String, id: StringName) -> void:
+	for i in 60 * 15: # el grifo primero tiene que llegar volando
+		if interactable(uid) and interactable(uid).enabled:
+			break
+		await frames(1)
 	await _touch(q, [uid])
 	check(Mounts.owned(id) and is_instance_valid(player.riding.actor) and player.riding.actor.id == id, "%s: ya es tuyo" % id)
 	if is_instance_valid(player.riding.actor):
 		await teleport(player.riding.actor.global_position + Vector3(1.8, 0.3, 0))
+		for i in 60 * 20: # recién terminó la pelea: hasta que no pasa, no se monta
+			if not GameSession.in_combat:
+				break
+			await frames(1)
 		await press(PlayerCommand.MOUNT)
 		await frames(30)
 		check(player.riding.active() and player.riding.id == id, "%s: se monta" % id)

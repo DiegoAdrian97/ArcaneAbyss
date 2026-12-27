@@ -705,6 +705,8 @@ def exportar(obj, carpeta, nombre=None):
         export_materials="EXPORT", export_vertex_color="ACTIVE",
         export_active_vertex_color_when_no_material=True, export_extras=False,
         export_animations=False)
+    import caras_afuera
+    caras_afuera.arreglar(ruta)
     return ruta
 
 

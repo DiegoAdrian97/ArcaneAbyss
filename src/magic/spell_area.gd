@@ -12,7 +12,10 @@ const BLOCKING: Array[StringName] = [&"hielo", &"gravedad", &"arcano"]
 ## Capa que frena a los enemigos. El hielo es materia: además frena al jugador (1 << 9).
 const BARRIER := 1 << 10
 
-var caster: Combatant
+## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
+var caster: Combatant:
+	get:
+		return caster if is_instance_valid(caster) else null
 var faction: Combatant.Faction
 var spec: SpellSpec
 ## zone | nova | pulses | wall | heal | puddle | singularity

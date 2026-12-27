@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_nink2"]
+
+[resource]
+script = ExtResource("1_nink2")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "gregorio",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Quiero ver lo bueno."
+}, {
+"conditions": [],
+"effects": [],
+"next": "origen",
+"text": "¿De dónde sale todo esto?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Confieso que miro."
+}],
+"speaker": "Gregorio, anticuario",
+"text": "¿Compra o confiesa?"
+}, {
+"id": "origen",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Sabio."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Suena a cementerio."
+}],
+"speaker": "Gregorio, anticuario",
+"text": "De gente que ya no lo necesita, traído por gente que lo necesitaba menos. Hoy hay seis cosas; mañana, otras seis. No me encariño."
+}])
+id = &"dlg_gregorio"
+display_name = "Gregorio, anticuario"

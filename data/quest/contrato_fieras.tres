@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_5f3ko"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_t58pd"]
+
+[sub_resource type="Resource" id="Resource_5f3ko"]
+script = ExtResource("2_t58pd")
+id = &"cazar"
+text = "Cazá 4 fieras del monte"
+type = &"kill"
+target = &"fiera_monte"
+count = 4
+
+[resource]
+script = ExtResource("1_5f3ko")
+act = 0
+region = &"valle"
+level = 9
+steps = Array[ExtResource("2_t58pd")]([SubResource("Resource_5f3ko")])
+rewards = {
+"resources": {
+"hierba": 4,
+"oro": 200
+},
+"xp": 777
+}
+prerequisites = Array[StringName]([&"m3_runa"])
+repeatable = true
+id = &"contrato_fieras"
+display_name = "Contrato: monte bravo"
+description = "Algo grande y con hambre baja de los montes del valle. No es magia. Es hambre."

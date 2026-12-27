@@ -31,5 +31,13 @@ greetings = {
 "weather": ["lluvia"]
 }]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"eufemia",
+&"color": &"blanco",
+&"pelo": &"pelo_trenza",
+&"sombrero": false
+}
 id = &"perpetua"
 display_name = "Perpetua, boticaria"

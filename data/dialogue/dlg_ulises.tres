@@ -1,0 +1,134 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_1n7os"]
+
+[resource]
+script = ExtResource("1_1n7os")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "ulises",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Mostrame la mesa."
+}, {
+"conditions": [],
+"effects": [],
+"next": "mapas",
+"text": "¿Tenés mapas de la región?"
+}, {
+"conditions": [{
+"id": "a26_catalejos",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "dictado",
+"text": "Miré desde los tres."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Leo de parado, gracias."
+}],
+"speaker": "Ulises, librero",
+"text": "¿Busca algo o huye de algo?"
+}, {
+"id": "mapas",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Anotado."
+}, {
+"conditions": [{
+"id": "a7_observatorio",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "a26_catalejos",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "a26_catalejos",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "arriba",
+"text": "Te falta ver esos lugares de arriba."
+}],
+"speaker": "Ulises, librero",
+"text": "Tengo uno viejo. Le sobran un mar y dos reyes. Lo nuevo es esto: al norte, las Cataratas; al noreste, el Faro; al este, las Termas y el Invernadero; al sur, la Arena; al sudoeste, el Circo. Y al oeste, el Lago, que en el mapa queda del revés."
+}, {
+"id": "arriba",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "a26_catalejos",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy por la fe de erratas."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "La realidad puede esperar."
+}],
+"speaker": "Ulises, librero",
+"text": "Me falta subir. Hay tres catalejos de la Liga en las afueras: el Faro, el Lago y el Mirador del Este. Yo leo que son magníficos. Mirá por los tres y contame qué dice la realidad, que siempre llega con erratas."
+}, {
+"id": "dictado",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "erratas",
+"text": "El mar no está."
+}, {
+"conditions": [],
+"effects": [],
+"next": "erratas",
+"text": "Hay un circo que el libro no menciona."
+}],
+"speaker": "Ulises, librero",
+"text": "A ver. Pluma, tinta, incredulidad. ¿Sigue estando todo donde dice el libro?"
+}, {
+"id": "erratas",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_ulises_catalejos",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "El de la izquierda, entonces."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_ulises_catalejos",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Gracias, Ulises."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "¿Y el mar ese?"
+}],
+"speaker": "Ulises, librero",
+"text": "Lo sabía. No el dato: que el libro mentía. Tomá, y elegí el estante que quieras. El de la izquierda no."
+}])
+id = &"dlg_ulises"
+display_name = "Ulises, librero"

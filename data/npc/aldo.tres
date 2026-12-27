@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_5p2m6"]
+
+[resource]
+script = ExtResource("1_5p2m6")
+region = &"ciudad"
+dialogue = &"dlg_aldo"
+scene_path = "res://assets/models/chars/herrero_bram.tscn"
+aspecto = {
+&"barba": &"barba_corta",
+&"canas": 0.0,
+&"cara": &"tupac",
+&"color": &"castano_oscuro",
+&"pelo": &"pelo_coleta",
+&"sombrero": false
+}
+merchant = true
+stock = Array[StringName]([&"arco_caza", &"arco_tejo", &"arco_espectral", &"cuero_manos_2", &"cuero_botas_2", &"cuero_cabeza_3", &"cuero_torso_3", &"cuero_manos_4", &"cuero_botas_4"])
+stock_size = 10
+services = Array[StringName]([&"reparar"])
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_arqueria"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_arqueria"
+}, {
+"anim": "idle_b",
+"hour": 13,
+"point": "tienda_arqueria"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_arqueria"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_arqueria"
+}])
+greetings = {
+1: ["El tejo no se apura. Yo tampoco. Elegí tranquilo."],
+10: ["Cerrás el ojo equivocado. Se corrige."],
+25: ["Un arco bueno no hace ruido. El que hace ruido es el otro, después."],
+50: ["Vos no apuntás. Le avisás a la flecha."]
+}
+id = &"aldo"
+display_name = "Aldo, arquero"

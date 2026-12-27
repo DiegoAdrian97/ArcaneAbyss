@@ -8,7 +8,7 @@
 Ejes Blender: frente = +Y (Godot -Z), Z arriba, pivote centro de la base.
 Excepciones: puente_piedra (z=0 en el tablero), pozo_abismo (z=0 en el piso de la plaza),
 balcon y toldo (origen en el plano del muro).
-Nodos propios: puerta_ciudad/reja (se abre subiéndola), pozo_abismo/plataforma (ascensor).
+Nodos propios: puerta_ciudad/reja (siempre levantada), pozo_abismo/plataforma (ascensor).
 """
 import math
 import os
@@ -442,7 +442,53 @@ def aguja_c():
 
 
 # ------------------------------------------------------------------ casas góticas
-def casa_gotica(nombre, seed, w, pisos, variante):
+def local_(p, w, d, yb, zg, xp):
+    """Planta baja de una tienda: paredes, vano real en xp, puerta abierta, zócalo, vigas y piso de tablas."""
+    e, y0 = .35, -d / 2
+    fondo = y0 + e
+    frente = yb - .4
+    muro_vano(p, T(0, yb, 0), w, 0, zg, 1.9, 1.95, 1.05, .4, mat=SIL, x=xp)
+    p.caja((0, y0 + e / 2, zg / 2), (w, e, zg), bisel=0, mat=SIL)
+    p.col_caja((0, y0 + e / 2, zg / 2), (w, e, zg))
+    for s in (-1, 1):
+        p.caja((s * (w / 2 - e / 2), (fondo + frente) / 2, zg / 2), (e, frente - fondo, zg), bisel=0, mat=SIL)
+        p.col_caja((s * (w / 2 - e / 2), (fondo + frente) / 2, zg / 2), (e, frente - fondo, zg))
+    li, lf = w - 2 * e, frente - fondo
+    n = round(li / .3)
+    for i in range(n):  # piso de tablas a lo largo
+        p.caja((-li / 2 + li / n * (i + .5), (fondo + frente) / 2, .0), (li / n - .012, lf, .12), bisel=.006, mat="madera_tabla",
+               ao=p.rng.uniform(.78, 1))
+    p.caja((xp, yb - .2, .0), (1.9, .44, .12), bisel=.01, mat="losa")
+    p.col_caja((0, (fondo + yb) / 2, -.09), (w, yb - fondo, .3))
+    # revoque arriba, zócalo de madera abajo
+    paredes = [(T(0, fondo, 0), li, None), (T(-li / 2, (fondo + frente) / 2, 0) @ R(-PI / 2), lf, None),
+               (T(li / 2, (fondo + frente) / 2, 0) @ R(PI / 2), lf, None), (T(0, frente, 0) @ R(PI), li, -xp)]
+    for M, L, hueco in paredes:
+        tramos = [(-L / 2, L / 2)] if hueco is None else [(-L / 2, hueco - 1.2), (hueco + 1.2, L / 2)]
+        for u, v in tramos:
+            if v - u < .1:
+                continue
+            p.caja(((u + v) / 2, .02, 2.45), (v - u, .04, zg - 1.1), bisel=0, mat="revoque", M=M)
+            m = max(1, round((v - u) / .42))
+            for i in range(m):
+                p.caja((u + (v - u) / m * (i + .5), .035, .56), ((v - u) / m - .015, .07, 1.0), bisel=.012, mat="madera_viga", M=M)
+            p.caja(((u + v) / 2, .06, 1.1), (v - u, .12, .1), bisel=.02, mat="madera_tabla", M=M)
+    for i in range(4):  # vigas del techo
+        p.caja((0, fondo + lf / 4 * (i + .5), zg - .14), (li, .24, .26), bisel=.03, mat="madera_viga")
+    p.caja((0, (fondo + frente) / 2, zg - .02), (li, lf, .05), bisel=0, mat="madera_tabla")
+    # hoja de la puerta, abierta contra la pared
+    H = T(xp + .98, frente - .04, 0) @ R(math.radians(-100))
+    p.caja((-.9, 0, 1.3), (1.78, .09, 2.5), bisel=.02, mat="madera_viga", M=H)
+    for z in (.5, 2.1):
+        p.caja((-.9, -.06, z), (1.6, .03, .1), bisel=0, mat="hierro", M=H)
+    p.marca("spot_mostrador", (0, fondo + 1.35, .06))
+    p.marca("spot_puerta_adentro", (xp, frente - .9, .06))
+    p.marca("luz_local", (0, (fondo + frente) / 2 - .3, 2.9))
+
+
+def casa_gotica(nombre, seed, w, pisos, variante, tienda=False, muro=None, entramado=False):
+    """muro: de qué son las plantas altas. entramado: vigas a la vista en vez de pilastras y pináculos de piedra."""
+    muro = muro or MAR
     p = Pieza(nombre, seed)
     rng = p.rng
     d, zg, hp = 9.0, 4.0, 3.1
@@ -451,11 +497,14 @@ def casa_gotica(nombre, seed, w, pisos, variante):
     yb = yf - 1.9  # fondo de la recova
     front = T(0, yf, 0)
     # planta baja retirada + recova
-    p.caja((0, (-d / 2 + yb) / 2, zg / 2), (w, yb + d / 2, zg), bisel=0, mat=SIL)
-    p.col_caja((0, (-d / 2 + yb) / 2, zg / 2), (w, yb + d / 2, zg))
-    piso(p, w, 1.9, .06, cy=(yb + yf) / 2)
     nb = 3 if w > 8.5 else 2
     ab = w / nb
+    if tienda:
+        local_(p, w, d, yb, zg, -w / 2 + ab * ((1 if variante != 2 else 0) + .5))
+    else:
+        p.caja((0, (-d / 2 + yb) / 2, zg / 2), (w, yb + d / 2, zg), bisel=0, mat=SIL)
+        p.col_caja((0, (-d / 2 + yb) / 2, zg / 2), (w, yb + d / 2, zg))
+    piso(p, w, 1.9, .06, cy=(yb + yf) / 2)
     for i in range(nb + 1):
         x = -w / 2 + ab * i
         an = .55 if 0 < i < nb else .32
@@ -481,10 +530,12 @@ def casa_gotica(nombre, seed, w, pisos, variante):
               -.6, .08, MAR, front @ T(x, 0, 0))
         M = T(0, yb, 0)
         if i == (1 if variante != 2 else 0):
-            portal(p, M @ T(x, 0, 0), 1.5, 3.1, ordenes=1)
+            portal(p, M @ T(x, 0, 0), 1.9 if tienda else 1.5, 3.2 if tienda else 3.1, puerta=not tienda, ordenes=1)
             p.marca("spot_puerta", (x, yb + .9, 0))
         else:
             vano(p, M, x, .9, min(2.0, ab - 1.4), 2.4, sale=.14)
+            if tienda:  # la misma ventana, por dentro
+                vano(p, T(0, yb - .4, 0) @ R(PI), -x, .9, min(2.0, ab - 1.4), 2.4, sale=.08, marco="madera_viga")
         p.cadena((x, yf - 1.0, 4.0), (x, yf - 1.0, 3.35), eslabon=.14, grosor=.018)
         cristal(p, (x, yf - 1.0, 3.15), .14, .4, mat=LUZ)
     p.marca("luz_recova", (0, yf - 1.0, 3.0))
@@ -492,7 +543,7 @@ def casa_gotica(nombre, seed, w, pisos, variante):
     # plantas altas
     for k in range(pisos):
         z = zg + hp * k
-        p.caja((0, 0, z + hp / 2), (w, d, hp), bisel=0, mat=MAR if k < pisos - 1 or variante != 1 else SIL)
+        p.caja((0, 0, z + hp / 2), (w, d, hp), bisel=0, mat=muro if k < pisos - 1 or variante != 1 else SIL)
         p.caja((0, yf + .08, z + .08), (w, .28, .24), bisel=.05, mat=MAR)
         p.caja((0, yf + .03, z + .28), (w, .16, .14), bisel=.03, mat=MAR)
         n = 3 if w < 9.5 else 4
@@ -513,9 +564,26 @@ def casa_gotica(nombre, seed, w, pisos, variante):
         for x in (-w / 4, w / 4):  # fondo
             vano(p, R(PI) @ T(0, yf, 0), x, z + .7, .8, 1.7, luz=LUZ if rng.random() < .3 else OSC,
                  parteluz=False, n=5)
+    if entramado:  # postes, travesaños y cruces de roble sobre el revoque
+        for k in range(pisos):
+            z = zg + hp * k
+            for zz in (z + .5, z + hp - .12):
+                p.caja((0, yf + .07, zz), (w, .16, .2), bisel=.02, mat="madera_viga")
+            for i in range(n + 1):
+                x = max(-w / 2 + .11, min(w / 2 - .11, -w / 2 + w / n * i))
+                p.caja((x, yf + .08, z + hp / 2), (.22, .18, hp), bisel=.02, mat="madera_viga")
+            for i in range(n):  # tornapuntas a los lados de cada ventana
+                x = -w / 2 + w / n * (i + .5)
+                for s in (-1, 1):
+                    C.tabla(p, (x + s * (w / n / 2 - .12), yf + .06, z + hp - .3), (x + s * .62, yf + .06, z + .6), .13, .12, mat="madera_viga", bisel=.01, jit=0)
+            for s in (-1, 1):  # y en los costados
+                for zz in (z + .1, z + hp - .1):
+                    p.caja((s * (w / 2 + .02), 0, zz), (.12, d, .2), bisel=.02, mat="madera_viga")
+                for y in (-d / 2 + .15, -d / 4, 0, d / 4, d / 2 - .15):
+                    p.caja((s * (w / 2 + .02), y, z + hp / 2), (.12, .2, hp), bisel=.02, mat="madera_viga")
     # pilastras finas entre tramos (líneas verticales)
     n = 3 if w < 9.5 else 4
-    for i in range(n + 1):
+    for i in range(0 if entramado else n + 1):
         x = -w / 2 + w / n * i
         an = .34
         x = max(-w / 2 + an / 2, min(w / 2 - an / 2, x))
@@ -532,7 +600,7 @@ def casa_gotica(nombre, seed, w, pisos, variante):
         pizarra(p, -w / 2 + .2, w / 2 - .2, d / 2 + .35, H + .1, alto, lado_=s, cursos=13)
     for s in (-1, 1):
         x = s * (w / 2 - .175)
-        p.prisma([(-d / 2, H), (d / 2, H), (0, H + alto + .15)], x - .17, x + .17, bisel=0, mat=MAR, eje="x")
+        p.prisma([(-d / 2, H), (d / 2, H), (0, H + alto + .15)], x - .17, x + .17, bisel=0, mat=muro, eje="x")
         for lado_ in (-1, 1):
             C.tabla(p, (x, lado_ * (d / 2), H + .3), (x, 0, H + alto + .4), .35, .24, mat=MAR, bisel=.03, jit=0)
         pinaculo(p, (x, 0, H + alto + .2), .18, 1.7)
@@ -543,7 +611,7 @@ def casa_gotica(nombre, seed, w, pisos, variante):
         p.caja((x, y, zc + 1.75), (.7, .85, .16), bisel=.03, mat=MAR)
         for s in (-.18, .18):
             p.torno([(.1, zc + 1.8), (.08, zc + 2.3)], seg=6, mat="hierro", M=T(x, y + s, 0), jit=0)
-    buhardillas = [-w / 4, w / 4] if variante == 0 else ([-w / 2 + 1.6, w / 2 - 1.6] if variante == 1 else [w / 5])
+    buhardillas = [-w / 4, w / 4] if variante in (0, 3) else ([-w / 2 + 1.6, w / 2 - 1.6] if variante == 1 else [w / 5])
     for x in buhardillas:
         y = yf - 1.0
         z = H + .7
@@ -579,6 +647,17 @@ def casa_gotica(nombre, seed, w, pisos, variante):
     return p, dict(musgo=.3)
 
 
+# Casas de barrio: más angostas y menos nobles, para que las calles no sean todas iguales.
+@pieza
+def edificio_d():
+    return casa_gotica("edificio_d", 24, 6.5, 3, 0, muro="revoque")
+
+
+@pieza
+def edificio_e():
+    return casa_gotica("edificio_e", 25, 8.5, 2, 3, muro="revoque", entramado=True)
+
+
 @pieza
 def edificio_a():
     return casa_gotica("edificio_a", 21, 8.0, 2, 0)
@@ -592,6 +671,22 @@ def edificio_b():
 @pieza
 def edificio_c():
     return casa_gotica("edificio_c", 23, 10.0, 2, 2)
+
+
+# Las mismas tres casas con la planta baja abierta: los locales de la Calle de los Oficios (src/world/build/poi_comercios.gd).
+@pieza
+def tienda_a():
+    return casa_gotica("tienda_a", 21, 8.0, 2, 0, tienda=True)
+
+
+@pieza
+def tienda_b():
+    return casa_gotica("tienda_b", 22, 9.0, 3, 1, tienda=True)
+
+
+@pieza
+def tienda_c():
+    return casa_gotica("tienda_c", 23, 10.0, 2, 2, tienda=True)
 
 
 # ------------------------------------------------------------------ sedes
@@ -1031,8 +1126,8 @@ def puerta_ciudad():
     for z in (.8, 1.9, 3.0, 4.1, 5.2, 6.2):
         a = 2.45 if z <= zs else 2.45 * max(.25, 1 - ((z - zs) / fl) ** 1.6)
         q.caja((0, .07, z), (a * 2, .08, .13), bisel=.012, mat="hierro")
-    q.col_caja((0, 0, 3.4), (A, .2, 6.8))
-    return p, dict(musgo=.5), [(q, T(0, e / 2 - .9, 0))]
+    # La ciudad no se cierra nunca: el rastrillo vive arriba, sin choque. (Subirlo desde Godot no se guardaba en la escena.)
+    return p, dict(musgo=.5), [(q, T(0, e / 2 - .9, 5.4))]
 
 
 @pieza

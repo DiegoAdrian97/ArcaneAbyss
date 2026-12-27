@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+category = &"consumible"
+max_durability = 0
+value = 110
+max_stack = 10
+droppable = false
+icon_path = "res://assets/textures/iconos/pergamino_lucidez.png"
+use_effects = {
+"seconds": 600.0,
+"stats": {
+"mana_regen": 2.5
+}
+}
+id = &"pergamino_lucidez"
+display_name = "Pergamino de lucidez"
+description = "Una sola frase, muy bien pensada."

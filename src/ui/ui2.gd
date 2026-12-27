@@ -174,7 +174,7 @@ static func set_steps(box: Container, col: CollectionDefinition) -> void:
 		var tag := UiKit.label(str(need), UiKit.SMALL + 1, tint if on else UiKit.ASH, UiKit.bold())
 		tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		row.add_child(tag)
-		row.add_child(UiKit.wrap_label(String(col.texts.get(need, "")), UiKit.SMALL, UiKit.BONE if on else UiKit.ASH))
+		row.add_child(UiKit.wrap_label(col.text(need), UiKit.SMALL, UiKit.BONE if on else UiKit.ASH))
 		box.add_child(row)
 
 ## Cuánto pega el personaje ahora y cuánto pegaría con `it` puesto.

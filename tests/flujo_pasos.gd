@@ -18,14 +18,18 @@ func _ready() -> void:
 				get_tree().change_scene_to_file("res://scenes/ui/menu.tscn")
 				await _frames(6)
 			"juego":
+				SaveService.delete(1) # si quedó una de otra corrida, se cargaría esa
 				GameSession.new_game(1, "Prueba", &"normal")
 				if v != "": # juego=ciudad: arranca directo en esa región
 					GameSession.world.region = StringName(v)
+					GameSession.world.position = Continent.origin_of(StringName(v))
 				await SceneRouter.start_game(1)
 				await _frames(4)
 			"region": # id[,entrada]
 				await SceneRouter.goto_region(StringName(v.get_slice(",", 0)), StringName(v.get_slice(",", 1)) if "," in v else &"inicio")
 				await _frames(4)
+			"calidad": # bajo | medio | alto: antes de "juego"; con dibujo por software la ciudad solo entra en "bajo"
+				GfxQuality.apply(v)
 			"hora":
 				GameSession.world.hour = v.to_float()
 				await _frames(2)
@@ -237,6 +241,18 @@ func _ready() -> void:
 				else:
 					Input.action_release(v)
 				await _frames(6)
+			"mirar": # giro,cabeceo en grados, sin moverse
+				var see: Player = World.current.player
+				see.look_yaw += deg_to_rad(v.get_slice(",", 0).to_float())
+				see.look_pitch = deg_to_rad(v.get_slice(",", 1).to_float())
+				see.rotation.y = see.look_yaw
+				await _frames(12)
+			"montura_dbg":
+				var rr: Riding = World.current.player.riding
+				print("DBG jugador ", World.current.player.global_position, " animal ", rr.look.global_transform, " silla ", (rr.look.global_transform * rr.look.saddle()).origin, " ojo ", World.current.player.head.global_position, " cuerpo ", World.current.player.body.global_transform, " clip ", rr.look.clip(), " ", rr.look.anim.current_animation_position, " escala ", rr.look.anim.speed_scale)
+			"apretar": # nombre de un botón de la pantalla actual
+				(get_tree().root.find_child(v, true, false) as Button).pressed.emit()
+				await _frames(4)
 			"accion":
 				Input.action_press(v)
 				await _frames(2)
@@ -257,6 +273,7 @@ func _ready() -> void:
 				await RenderingServer.frame_post_draw
 				get_tree().root.get_texture().get_image().save_png(dir.path_join(v + ".png"))
 				var pl2: Player = World.current.player if World.current else null
+				print("foto %s  memoria: texturas %.0f, mallas %.0f, total video %.0f, resto %.0f MB" % [v, Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1e6, Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED) / 1e6, Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1e6, Performance.get_monitor(Performance.MEMORY_STATIC) / 1e6])
 				print("foto %s  dibujos=%d tris=%.2fM  jugador=%s" % [v, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6, pl2.global_position if pl2 else "-"])
 		print("paso %s  %.1fs" % [s, (Time.get_ticks_msec() - t) / 1000.0])
 	get_tree().quit()

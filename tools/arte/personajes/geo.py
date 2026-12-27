@@ -11,9 +11,38 @@ import mh
 from mh import BI, BONES
 
 
+def _ruido_c():
+    """ruido.c compilado en /tmp: pintar una cara baja de minutos a segundos. Sin gcc devuelve None."""
+    import ctypes
+    import os
+    import subprocess
+    fuente = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ruido.c")
+    lib = f"/tmp/personajes/ruido_{int(os.path.getmtime(fuente))}.so"
+    try:
+        if not os.path.exists(lib):
+            os.makedirs("/tmp/personajes", exist_ok=True)
+            subprocess.run(["gcc", "-O3", "-march=native", "-shared", "-fPIC", fuente, "-o", f"{lib}.{os.getpid()}", "-lm"], check=True)
+            os.replace(f"{lib}.{os.getpid()}", lib)
+        c = ctypes.CDLL(lib)
+        d = np.ctypeslib.ndpointer(np.float64, flags="C_CONTIGUOUS")
+        for f in (c.vnoise, c.cells):
+            f.argtypes, f.restype = [d, ctypes.c_long, d], None
+        return c
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+_C = _ruido_c()
+
+
 def vnoise(p, scale=1.0, seed=0):
     """Ruido de valor 3D en [-1,1] para arrays (...,3)."""
     q = np.asarray(p) * scale + seed * 17.13
+    if _C is not None:
+        q = np.ascontiguousarray(q, np.float64)
+        out = np.empty(q.shape[:-1])
+        _C.vnoise(q.reshape(-1, 3), out.size, out.reshape(-1))
+        return out
     i = np.floor(q).astype(np.int64)
     f = q - i
     f = f * f * (3 - 2 * f)

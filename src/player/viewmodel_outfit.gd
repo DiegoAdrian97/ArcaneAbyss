@@ -7,6 +7,7 @@ const ANILLOS_GLB := "res://assets/models/fp/anillos.glb"
 const SHADER := preload("res://assets/shaders/armadura.gdshader")
 ## Dedo que lleva el anillo en cada mano. Empuñando un arma el anular derecho queda tapado: ahí va en el índice.
 const DEDO := {"l": "anular", "r": "indice"}
+const PIEL := Color("9e7863") ## la mediana de fp_piel_albedo.png
 const RADIO_ARO := 0.01 ## Radio interior de las mallas de anillos.glb.
 const EN_DEDO := 0.022 ## Metros desde el nudillo: donde brazos.py midió el dedo.
 ## [radio, corrimiento hacia la palma] del dedo del anillo según lo que haya en las manos ("" = piel). Medidos sobre la malla:
@@ -48,7 +49,10 @@ static func dress(scene: Node, skeleton: Skeleton3D, equipment: Dictionary) -> v
 		elif piece.begins_with("guantes_"):
 			mi.visible = piece == glove
 			it = manos
-		elif piece == "piel_antebrazo":
+		elif piece.begins_with("piel_"):
+			var tone := Rostro.ratio(GameSession.character.look.get(&"cara", &"teo"), PIEL)
+			mi.set_instance_shader_parameter(&"tono_piel", Vector3(tone.r, tone.g, tone.b))
+		if piece == "piel_antebrazo":
 			mi.visible = torso == null
 		elif piece == "piel_mano":
 			mi.visible = manos == null

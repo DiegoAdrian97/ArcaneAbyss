@@ -19,5 +19,13 @@ greetings = {
 "lines": ["Ya no hablo. Esto es lo que rebota."]
 }]
 }
+aspecto = {
+&"barba": &"barba_larga",
+&"canas": 0.0,
+&"cara": &"ceferino",
+&"color": &"blanco",
+&"pelo": &"pelo_largo",
+&"sombrero": false
+}
 id = &"eco_arcanista"
 display_name = "Eco del Primer Arcanista"

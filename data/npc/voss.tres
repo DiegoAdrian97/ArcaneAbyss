@@ -39,5 +39,13 @@ greetings = {
 "lines": ["Hizo lo correcto una vez. Lo estoy vigilando para la segunda."]
 }]
 }
+aspecto = {
+&"barba": &"barba_candado",
+&"canas": 0.4,
+&"cara": &"lisandro",
+&"color": &"gris",
+&"pelo": &"pelo_atras",
+&"sombrero": true
+}
 id = &"voss"
 display_name = "Gran Inquisidor Voss"

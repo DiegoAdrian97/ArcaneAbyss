@@ -11,5 +11,13 @@ greetings = {
 1: ["Perdón. ¿Ya terminó la lección?"],
 50: ["Maestro. No, usted no es. Camina parecido."]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"mei",
+&"color": &"negro",
+&"pelo": &"pelo_largo",
+&"sombrero": false
+}
 id = &"eco_aprendiz"
 display_name = "Eco de una aprendiz"

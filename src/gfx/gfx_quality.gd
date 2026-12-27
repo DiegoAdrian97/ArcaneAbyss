@@ -15,12 +15,12 @@ const GPU_TABLE: Array = [
 ## escala_modo: 0 bilinear, 1 FSR1, 2 FSR2 (temporal AA), 3 MetalFX espacial, 4 MetalFX temporal (solo Mac; Godot cae solo a FSR2). aa: 0 none, 1 FXAA, 2 SMAA.
 const PRESETS: Dictionary = {
 	"bajo": {"escala": 0.67, "escala_modo": 1, "aa": 1, "sombra_tam": 2048, "sombra_dist": 45.0, "cascadas": 2,
-		"filtro_sombra": 1, "atlas_pos": 2048, "luces_sombra": 1, "ssao": false, "ssao_cal": 0, "ssil": false,
+		"filtro_sombra": 0, "atlas_pos": 2048, "luces_sombra": 1, "ssao": false, "ssao_cal": 0, "ssil": false,
 		"ssr": false, "sdfgi": false, "volumetrica": false, "vol_tam": 48, "vol_prof": 48, "glow": true,
 		"contacto": false, "pasto_densidad": 0.3, "pasto_dist": 25.0, "lod": 4.0, "particulas": 0.4, "decals": 32, "aniso": 2},
 	# MacBook Air M1: mitad de GPU que la GTX 1650 Super, sin ventilador y con la memoria compartida.
 	"mac": {"escala": 0.7, "escala_modo": 4, "aa": 0, "sombra_tam": 2048, "sombra_dist": 50.0, "cascadas": 2,
-		"filtro_sombra": 1, "atlas_pos": 2048, "luces_sombra": 1, "ssao": false, "ssao_cal": 0, "ssil": false,
+		"filtro_sombra": 0, "atlas_pos": 2048, "luces_sombra": 1, "ssao": false, "ssao_cal": 0, "ssil": false,
 		"ssr": false, "sdfgi": false, "volumetrica": false, "vol_tam": 48, "vol_prof": 48, "glow": true,
 		"contacto": false, "pasto_densidad": 0.4, "pasto_dist": 28.0, "lod": 3.0, "particulas": 0.6, "decals": 48, "aniso": 2},
 	"medio": {"escala": 0.77, "escala_modo": 2, "aa": 0, "sombra_tam": 2048, "sombra_dist": 65.0, "cascadas": 4,
@@ -38,7 +38,7 @@ const PRESETS: Dictionary = {
 }
 ## Effects dropped, in order, when minimum scale is still not enough.
 const STEP_DOWN: Array = [["sdfgi", false], ["ssil", false], ["ssr", false], ["sombra_tam", 2048], ["contacto", false],
-	["ssao_cal", 1], ["filtro_sombra", 1], ["vol_tam", 64], ["luces_sombra", 2], ["volumetrica", false], ["ssao", false], ["escala_modo", 3]]
+	["ssao_cal", 1], ["filtro_sombra", 0], ["vol_tam", 64], ["luces_sombra", 2], ["volumetrica", false], ["ssao", false], ["escala_modo", 3]]
 const BUDGET_MS := 15.5
 const MIN_SCALE := 0.6
 
@@ -142,7 +142,8 @@ func _apply_values() -> void:
 	vp.mesh_lod_threshold = float(_values["lod"])
 	RenderingServer.viewport_set_anisotropic_filtering_level(rid, int(_values["aniso"]) as RenderingServer.ViewportAnisotropicFiltering)
 	RenderingServer.directional_shadow_atlas_set_size(int(_values["sombra_tam"]), true)
-	var filter := int(_values["filtro_sombra"]) as RenderingServer.ShadowQuality
+	# El filtro suave sortea sus muestras por píxel: solo queda liso si el escalado junta cuadros (FSR2, MetalFX temporal). Si no, es un tramado sobre la piel.
+	var filter := (int(_values["filtro_sombra"]) if mode in [2, 4] else 0) as RenderingServer.ShadowQuality
 	RenderingServer.directional_soft_shadow_filter_set_quality(filter)
 	RenderingServer.positional_soft_shadow_filter_set_quality(filter)
 	var ssao := int(_values["ssao_cal"]) as RenderingServer.EnvironmentSSAOQuality

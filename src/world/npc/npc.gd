@@ -21,6 +21,8 @@ const DEFAULT_GREETINGS := {
 	50: ["No… no quiero problemas.", "Perdón, ya me corro."],
 	75: ["Por favor, pasá. No te detengo.", "Que las runas nos cuiden… sos vos."],
 }
+## Servicios que no son un taller: qué pantalla abre cada uno.
+const DESKS := {&"banco": &"baul", &"monturas": &"monturas", &"barberia": &"aspecto"}
 const WEATHER_LINES := {&"lluvia": "Con esta lluvia no se seca nada.", &"tormenta": "¡Metete adentro, que caen rayos!",
 	&"ceniza": "Otra vez ceniza. Cubrite la boca.", &"niebla": "No se ve ni la torre con esta niebla.", &"nieve": "Frío como para quedarse junto al fuego."}
 
@@ -29,6 +31,7 @@ const WEATHER_LINES := {&"lluvia": "Con esta lluvia no se seca nada.", &"torment
 var def: NpcDefinition
 var model: Node3D
 var anim: AnimationPlayer
+var face: Rostro ## null: el modelo trae su cabeza
 var talk_area: TalkArea
 var routine_anim: StringName = &"idle"
 var goal := Vector3.ZERO
@@ -50,6 +53,8 @@ var _detour_left := 0.0
 var _seats: Dictionary = {} ## punto -> NpcSeat
 var _seat: NpcSeat ## La silla que le toca a esta hora.
 var _seated := false
+var _tool: NpcTool ## la herramienta de su oficio: solo mientras trabaja
+var _facing := NAN ## hacia dónde mira en su puesto (la marca lo dice)
 var _late := false ## Cambió la hora en medio de una charla: la rutina nueva espera.
 
 class TalkArea:
@@ -121,6 +126,7 @@ func _build_model() -> void:
 	var path := model_path(npc_id)
 	if path != "":
 		model = (load(path) as PackedScene).instantiate() as Node3D
+		face = Rostro.dress_npc(model, StringName(path.get_file().get_basename()), def.aspecto)
 	else:
 		model = Node3D.new()
 		var tint := Color.from_hsv(float(absi(hash(npc_id)) % 100) / 100.0, 0.45, 0.45)
@@ -134,6 +140,10 @@ func _build_model() -> void:
 func play(name_: StringName) -> void:
 	if anim and anim.has_animation(name_) and anim.current_animation != name_:
 		anim.play(name_, 0.3)
+		if name_ == &"work" and _tool == null:
+			_tool = NpcTool.give(model, StringName(model_path(npc_id).get_file().get_basename()))
+		if _tool:
+			_tool.visible = name_ == &"work"
 
 ## Última entrada con hora <= hour (o la última del día anterior).
 static func routine_entry(routine: Array, hour: float) -> Dictionary:
@@ -168,6 +178,7 @@ func apply_routine(hour: float, teleport: bool = false) -> void:
 	_seat = seat
 	if routine_anim == &"sit" and _seat == null:
 		routine_anim = &"idle"
+	_facing = at.global_rotation.y if at else NAN
 	var new_goal := _seat.stand() if _seat else (at.global_position if at else _home.origin)
 	# shortcut: la navmesh no entra a lo de Ysra (puerta angosta); entra y sale sin caminar.
 	if _indoors(goal) or _indoors(new_goal):
@@ -180,6 +191,8 @@ func apply_routine(hour: float, teleport: bool = false) -> void:
 	if teleport:
 		global_position = goal
 		walking = false
+		if not is_nan(_facing) and model:
+			model.rotation.y = _facing - global_rotation.y
 	else:
 		walking = global_position.distance_to(goal) > ARRIVE
 		if walking:
@@ -312,7 +325,12 @@ func talk(player: Node) -> bool:
 	else:
 		EventBus.subtitle.emit(def.display_name, greeting(), 4.0)
 		QuestService.notify(&"talk", npc_id)
-		if def.merchant:
+		if def.services.any(func(s: StringName) -> bool: return DESKS.has(s)):
+			for s: StringName in def.services:
+				if DESKS.has(s):
+					UiManager.open(DESKS[s], {"npc": npc_id})
+					break
+		elif def.merchant:
 			UiManager.open(&"comercio", {"npc": npc_id})
 		elif not def.services.is_empty():
 			UiManager.open(&"artesania", {"npc": npc_id, "servicios": def.services})
@@ -364,6 +382,8 @@ func _physics_process(delta: float) -> void:
 			_idle_at_post(delta)
 		if dist < LOOK_RANGE:
 			_face(p.global_position, delta * 4.0)
+		elif not is_nan(_facing) and _flat(goal - global_position) < 1.0:
+			model.rotation.y = lerp_angle(model.rotation.y, _facing - global_rotation.y, delta * 3.0)
 	var before := global_position
 	move_and_slide()
 	if walking and _talk_left <= 0.0 and feeling != &"miedo":
@@ -389,6 +409,8 @@ func _bark(dist: float, feeling: StringName) -> void:
 
 ## El mundo sigue mientras charlan o comercian: no se va hasta que se cierra la pantalla.
 func _talking(dist: float) -> void:
+	if face:
+		face.talking = _talk_left > 0.0 and dist < LOOK_RANGE
 	if _talk_left > 0.0 and dist < LOOK_RANGE and _in_talk():
 		_talk_left = maxf(_talk_left, 1.0)
 	elif _late and _talk_left <= 0.0:

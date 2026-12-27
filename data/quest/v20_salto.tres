@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_rrpxn"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_tqtpo"]
+
+[sub_resource type="Resource" id="Resource_rrpxn"]
+script = ExtResource("2_tqtpo")
+id = &"ahogados"
+text = "Disipá a los ahogados que rondan la orilla"
+type = &"kill"
+target = &"espectro"
+count = 3
+marker = &"salto_pardo"
+
+[sub_resource type="Resource" id="Resource_tqtpo"]
+script = ExtResource("2_tqtpo")
+id = &"hueco"
+text = "Pasá por las lajas y mirá detrás del agua"
+type = &"interact"
+target = &"hueco_salto"
+hint = "Hay una hilera de piedras pegada a la pared, del lado de la casa."
+marker = &"salto_pardo"
+
+[sub_resource type="Resource" id="Resource_w3atd"]
+script = ExtResource("2_tqtpo")
+id = &"volver"
+text = "Contale a Delfina lo que había"
+type = &"interact"
+target = &"charla_delfina_salto"
+marker = &"delfina"
+
+[resource]
+script = ExtResource("1_rrpxn")
+act = 0
+giver = &"delfina"
+region = &"valle"
+level = 9
+steps = Array[ExtResource("2_tqtpo")]([SubResource("Resource_rrpxn"), SubResource("Resource_tqtpo"), SubResource("Resource_w3atd")])
+rewards = {
+"flags": {
+"salto_en_paz": true
+},
+"items": ["conjunto"],
+"resources": {
+"esencia": 4,
+"oro": 260
+},
+"xp": 1554
+}
+prerequisites = Array[StringName]([&"m3_runa"])
+id = &"v20_salto"
+display_name = "Detrás del agua"
+description = "Delfina lava la ropa de medio valle al pie del Salto. Hace tres noches el agua paró de caer durante un minuto, y alguien salió de atrás a pedirle un jabón."

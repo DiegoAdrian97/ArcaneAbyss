@@ -21,7 +21,7 @@ func _ready() -> void:
 			GameSession.character.quests = {q.id: {&"state": &"activa", &"step": k, &"progress": 0}} as Dictionary[StringName, Dictionary]
 			EventBus.quest_updated.emit(q.id)
 			var p := QuestPlaces.of_step(s)
-			if s.type == &"interact":
+			if s.type == &"interact" and s.target != &"heraldo_nido": # el grifo recién está cuando termina de llegar volando
 				var there := get_tree().get_nodes_in_group(&"interactable").filter(func(n: Node) -> bool: return (n as Interactable).quest_id == s.target or (n as Interactable).uid == s.target)
 				if not there.is_empty() and (p.is_empty() or not there.has(p.node)):
 					bad += 1
@@ -41,12 +41,19 @@ func _ready() -> void:
 	for i in 240:
 		await get_tree().physics_frame
 	var map := World.current.get_world_3d().navigation_map
+	var since := Time.get_ticks_msec()
+	for i in 2000: # la malla de caminar se publica en otro hilo
+		OS.delay_msec(10)
+		if NavigationServer3D.map_get_closest_point(map, GameSession.player.global_position).distance_to(GameSession.player.global_position) < 4.0:
+			break
+		await get_tree().process_frame
 	var from := NavigationServer3D.map_get_closest_point(map, GameSession.player.global_position + (Vector3(20, 0, -20) if region == &"valle" else Vector3.ZERO))
+	print("la malla tardó %d ms más" % (Time.get_ticks_msec() - since))
 	var goals := get_tree().get_nodes_in_group(&"interactable")
 	if region != &"valle":
 		goals.append_array(get_tree().get_nodes_in_group(&"spawners") + get_tree().get_nodes_in_group(&"npcs"))
 	for n: Node in goals:
-		if region == &"valle" and not n is ResourceNode:
+		if (region == &"valle" and not n is ResourceNode) or Region.id_of(n) != region: # la vecina puede estar cargada
 			continue
 		var ask := NavigationPathQueryParameters3D.new() # sin el tope de polígonos: cruza el mapa entero
 		ask.map = map
@@ -60,7 +67,7 @@ func _ready() -> void:
 		var short := INF if path.is_empty() else Vector2(path[-1].x - at.x, path[-1].z - at.z).length()
 		if short > (1.8 if region == &"valle" else 2.4):
 			bad += 1
-			print("INALCANZABLE ", n.name, " ", at.round(), " queda a %.1f" % short)
+			print("INALCANZABLE ", n.name, " ", at.round(), " queda a %.1f, en %s" % [short, "-" if path.is_empty() else str(path[-1])])
 	print("lugares: %d fallas" % bad)
 	get_tree().quit(1 if bad else 0)
 

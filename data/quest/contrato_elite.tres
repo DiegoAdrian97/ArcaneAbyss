@@ -24,7 +24,7 @@ rewards = {
 },
 "xp": 3946
 }
-prerequisites = Array[StringName]([&"m7_ecos"])
+prerequisites = Array[StringName]([&"a10_dedos"])
 repeatable = true
 id = &"contrato_elite"
 display_name = "Contrato: cabezas con nombre"

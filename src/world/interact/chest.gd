@@ -73,7 +73,7 @@ func contents() -> Dictionary:
 	var items: Array[ItemInstance] = []
 	for i in int(TIERS[StringName(tier)]):
 		var it := LootService.roll_item(table, level, rng, GameSession.character.pity,
-			GameSession.stats.get_stat(&"hallazgo_magico"))
+			GameSession.stats.get_stat(&"hallazgo_magico"), &"", items, LootService.zone_table())
 		if it:
 			items.append(it)
 	var res := {&"oro": roundi(rng.randi_range(table.gold_min, table.gold_max) * Formulas.price_level_mult(level))}

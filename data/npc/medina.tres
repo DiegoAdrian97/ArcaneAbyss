@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/ingeniera_liga.tscn"
+merchant = true
+stock = Array[StringName]([&"placas_cabeza_1", &"placas_torso_1", &"placas_cabeza_2", &"placas_torso_2", &"placas_manos_2", &"placas_piernas_2", &"placas_botas_2", &"placas_cabeza_3", &"placas_torso_3", &"placas_cabeza_4", &"placas_torso_4", &"placas_manos_4", &"placas_piernas_4", &"placas_botas_4", &"escudo_hierro", &"escudo_runico", &"escudo_custodio"])
+stock_size = 12
+services = Array[StringName]([&"reparar"])
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_corazas"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_corazas"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_corazas"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_corazas"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_corazas"
+}])
+greetings = {
+1: ["Pesa. Para eso es.", "Probátela sentado y parado. Los que mueren nunca se la probaron sentados."],
+10: ["Buen abollón. ¿El otro cómo quedó?"],
+25: ["Te conozco el talle de memoria."],
+50: ["A vos te hago precio de estatua."]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"juana",
+&"color": &"negro",
+&"pelo": &"pelo_corto",
+&"sombrero": false
+}
+id = &"medina"
+display_name = "Medina, coracera"

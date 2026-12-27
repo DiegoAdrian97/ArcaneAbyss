@@ -98,9 +98,8 @@ func play(id: StringName, pos: Variant = null, pitch_var: float = 0.06, db: floa
 
 ## Bucle 3D (o 2D si parent no es Node3D) hijo de parent; liberarlo para cortarlo. null si falta.
 func loop(id: StringName, parent: Node) -> Node:
-	var streams := _streams(SFX, id, ".wav")
-	if streams.is_empty():
-		streams = _streams(AMB, id, ".ogg")
+	var ambient := ResourceLoader.exists(AMB + id + ".ogg")
+	var streams := _streams(AMB if ambient else SFX, id, ".ogg" if ambient else ".wav")
 	if streams.is_empty():
 		return null
 	var p: Node

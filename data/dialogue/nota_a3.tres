@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_qadax"]
+
+[resource]
+script = ExtResource("1_qadax")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_a3",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Cristal con una voz adentro",
+"text": "Si acercás el oído, se escucha bajito y muy educado: \"No talen, por favor. No somos árboles. Somos lo que los árboles oyeron cuando se abrió el cielo, y todavía lo estamos repitiendo para no olvidarlo. Si escuchás tu nombre, es que ya habías pasado por acá.\""
+}])
+id = &"nota_a3"
+display_name = "Cristal con una voz adentro"
+description = "nota/ciudad"

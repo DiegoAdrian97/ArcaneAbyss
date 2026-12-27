@@ -2,112 +2,112 @@
 
 [ext_resource type="PackedScene" path="res://scenes/interact/npc.tscn" id="1_mkud8"]
 
-[node name="GenteAgujas" type="Node3D" unique_id=1350782451]
+[node name="GenteAgujas" type="Node3D" unique_id=212596813]
 
-[node name="Npc_aurelio" parent="." unique_id=1408380234 instance=ExtResource("1_mkud8")]
+[node name="Npc_aurelio" parent="." unique_id=1143266478 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.370056, 0.10038757, -42.963913)
 npc_id = &"aurelio"
 
-[node name="Npc_voss" parent="." unique_id=2134132573 instance=ExtResource("1_mkud8")]
+[node name="Npc_voss" parent="." unique_id=579045848 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.371063, 0.19784546, -30.26595)
 npc_id = &"voss"
 
-[node name="Npc_selene" parent="." unique_id=123902465 instance=ExtResource("1_mkud8")]
+[node name="Npc_selene" parent="." unique_id=855460270 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.50805, 0.08858681, -39.53116)
 npc_id = &"selene"
 
-[node name="Npc_vera" parent="." unique_id=1229716256 instance=ExtResource("1_mkud8")]
+[node name="Npc_vera" parent="." unique_id=1838668710 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.40087, 0.16610146, 34.976185)
 npc_id = &"vera"
 
-[node name="Npc_olmo" parent="." unique_id=865339966 instance=ExtResource("1_mkud8")]
+[node name="Npc_olmo" parent="." unique_id=1422651468 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.457993, 0.20669556, 47.149635)
 npc_id = &"olmo"
 
-[node name="Npc_perpetua" parent="." unique_id=616427338 instance=ExtResource("1_mkud8")]
+[node name="Npc_perpetua" parent="." unique_id=1309671076 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.74596, 0.14439583, 52.763348)
 npc_id = &"perpetua"
 
-[node name="Npc_sabas" parent="." unique_id=941792234 instance=ExtResource("1_mkud8")]
+[node name="Npc_sabas" parent="." unique_id=1849525356 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.484886, 0.18422508, 54.033115)
 npc_id = &"sabas"
 
-[node name="Npc_modesta" parent="." unique_id=1769149537 instance=ExtResource("1_mkud8")]
+[node name="Npc_modesta" parent="." unique_id=1884350050 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.60781, 0.15042877, 48.661434)
 npc_id = &"modesta"
 
-[node name="Npc_dorotea" parent="." unique_id=1636713449 instance=ExtResource("1_mkud8")]
+[node name="Npc_dorotea" parent="." unique_id=1448607428 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.4, 0.0010986328, 41.8)
 npc_id = &"dorotea"
 
-[node name="Npc_erudito" parent="." unique_id=2044558318 instance=ExtResource("1_mkud8")]
+[node name="Npc_erudito" parent="." unique_id=1185285692 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.18902397, 52.6)
 npc_id = &"erudito"
 
-[node name="Npc_ines" parent="." unique_id=1441167251 instance=ExtResource("1_mkud8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.05590248, -112.5)
+[node name="Npc_ines" parent="." unique_id=250242065 instance=ExtResource("1_mkud8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.21463776, -112.5)
 npc_id = &"ines"
 
-[node name="Npc_guardia_puerta_oeste" parent="." unique_id=651863591 instance=ExtResource("1_mkud8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.5, -0.21055508, 3.8)
+[node name="Npc_guardia_puerta_oeste" parent="." unique_id=1541590308 instance=ExtResource("1_mkud8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.5, -0.104577065, 3.8)
 npc_id = &"guardia_puerta_oeste"
 
-[node name="Npc_guardia_puerta_este" parent="." unique_id=1186150613 instance=ExtResource("1_mkud8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.5, -0.29499245, -3.8)
+[node name="Npc_guardia_puerta_este" parent="." unique_id=1493890840 instance=ExtResource("1_mkud8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.5, -0.16871452, -3.8)
 npc_id = &"guardia_puerta_este"
 
-[node name="Npc_novicio" parent="." unique_id=845482426 instance=ExtResource("1_mkud8")]
+[node name="Npc_novicio" parent="." unique_id=1590289938 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.26978683, -28)
 npc_id = &"novicio"
 
-[node name="Npc_aprendiza" parent="." unique_id=2020773200 instance=ExtResource("1_mkud8")]
+[node name="Npc_aprendiza" parent="." unique_id=706767721 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, 0.13547516, -52)
 npc_id = &"aprendiza"
 
-[node name="Npc_operaria" parent="." unique_id=557827548 instance=ExtResource("1_mkud8")]
+[node name="Npc_operaria" parent="." unique_id=1668298983 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.099573135, -21.8)
 npc_id = &"operaria"
 
-[node name="Npc_pregonero" parent="." unique_id=1839981651 instance=ExtResource("1_mkud8")]
+[node name="Npc_pregonero" parent="." unique_id=547289225 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20999718, 27)
 npc_id = &"pregonero"
 
-[node name="Npc_vecina_agujas" parent="." unique_id=2105137943 instance=ExtResource("1_mkud8")]
+[node name="Npc_vecina_agujas" parent="." unique_id=462545545 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66, 0.19169235, -2.5)
 npc_id = &"vecina_agujas"
 
-[node name="Npc_vecino_agujas" parent="." unique_id=1883027833 instance=ExtResource("1_mkud8")]
+[node name="Npc_vecino_agujas" parent="." unique_id=1229023318 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 0.24296188, 2.5)
 npc_id = &"vecino_agujas"
 
-[node name="Npc_panadera" parent="." unique_id=1218993018 instance=ExtResource("1_mkud8")]
+[node name="Npc_panadera" parent="." unique_id=1555455175 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 0.086992264, 18)
 npc_id = &"panadera"
 
-[node name="Npc_librero" parent="." unique_id=1695206681 instance=ExtResource("1_mkud8")]
+[node name="Npc_librero" parent="." unique_id=126686127 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.0956192, 23)
 npc_id = &"librero"
 
-[node name="Npc_aguatera" parent="." unique_id=2041302047 instance=ExtResource("1_mkud8")]
+[node name="Npc_aguatera" parent="." unique_id=1542725257 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.5, 0.17807579, 39)
 npc_id = &"aguatera"
 
-[node name="Npc_peregrino" parent="." unique_id=2043661337 instance=ExtResource("1_mkud8")]
+[node name="Npc_peregrino" parent="." unique_id=651970251 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.11616135, -58)
 npc_id = &"peregrino"
 
-[node name="Npc_herrero_agujas" parent="." unique_id=141320908 instance=ExtResource("1_mkud8")]
+[node name="Npc_herrero_agujas" parent="." unique_id=2078589293 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62, 0.10243797, 30)
 npc_id = &"herrero_agujas"
 
-[node name="Npc_cartera" parent="." unique_id=1720797040 instance=ExtResource("1_mkud8")]
+[node name="Npc_cartera" parent="." unique_id=978425274 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0.042304993, 27)
 npc_id = &"cartera"
 
-[node name="Npc_estudiante" parent="." unique_id=801395268 instance=ExtResource("1_mkud8")]
+[node name="Npc_estudiante" parent="." unique_id=1687636189 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.19812775, 36)
 npc_id = &"estudiante"
 
-[node name="Npc_carretero" parent="." unique_id=839656457 instance=ExtResource("1_mkud8")]
+[node name="Npc_carretero" parent="." unique_id=9856768 instance=ExtResource("1_mkud8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.16217995, -48)
 npc_id = &"carretero"

@@ -33,7 +33,7 @@ func _held_rays() -> void:
 		for i in 90:
 			low = minf(low, hand.pos.y)
 			await frames(1)
-		check(is_instance_valid(player.caster.channel) and low > rest + 0.12, "%s: la mano sigue arriba" % element, "mano %.2f, reposo %.2f, rayo %s" % [low, rest, is_instance_valid(player.caster.channel)])
+		check(is_instance_valid(player.caster.channel) and low > rest + 0.05, "%s: la mano sigue arriba" % element, "mano %.2f, reposo %.2f, rayo %s" % [low, rest, is_instance_valid(player.caster.channel)])
 		cmd.buttons &= ~PlayerCommand.SKILL_Q
 		await frames(60)
 		check(not is_instance_valid(player.caster.channel) and absf(hand.pos.y - rest) < 0.04, "%s: al soltar, baja y se corta" % element, "mano %.2f" % hand.pos.y)

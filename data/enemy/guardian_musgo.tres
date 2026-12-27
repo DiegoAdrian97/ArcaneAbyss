@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"guardian_musgo"
+display_name = "Guardián de musgo"
+archetype = &"guardian"
+base_hp = 150.0
+base_damage = 12.5
+base_xp = 48.0
+armor = 20.0
+resists = Dictionary[StringName, float]({&"fuego": -30.0, &"electricidad": 20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/guardian.tscn"
+anim_map = Dictionary[StringName, StringName]({})
+atuendo = {"tinte": Color(0.5, 0.78, 0.38, 1)}
+model_scale = 1.08
+move_speed = 1.3
+run_speed = 2.1
+sight_range = 14.0
+sight_angle = 130.0
+hearing_range = 12.0
+attack_range = 2.4
+retreat_hp = 0.0
+poise = 100.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"nucleo"])
+attacks = Array[Dictionary]([{"id": &"golpe", "shape": &"arc", "kind": &"melee", "anim": &"attack_a", "damage_mult": 1.0, "windup": 0.9, "recover": 1.1, "cooldown": 2.5, "range": 3.1, "element": &"fisico", "arc": 110, "knockback": 4.0, "stagger": 20.0}, {"id": &"esporas", "shape": &"nova", "kind": &"area", "anim": &"attack_b", "damage_mult": 0.8, "windup": 1.2, "recover": 1.4, "cooldown": 8.0, "range": 6.0, "radius": 5.5, "element": &"fisico", "statuses": [{"id": &"envenenado", "seconds": 6.0, "potency": 0.0, "dps": 0.12}]}, {"id": &"savia", "shape": &"heal", "kind": &"distancia", "anim": &"cast", "damage_mult": 0.0, "windup": 1.4, "recover": 1.0, "cooldown": 16.0, "range": 14.0, "element": &"fisico", "amount": 0.18, "weight": 0.5}])
+description = "El bosque se le subió encima y lo sigue usando. El fuego lo apura."
+loot_table = &"arq_guardian"

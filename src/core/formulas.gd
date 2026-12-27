@@ -19,14 +19,14 @@ const REGEN_DELAY := 1.0
 const REST_HEAL_DELAY := 30.0
 const REST_HEAL_SECONDS := 300.0
 const MANA_REGEN_PCT := 6.0
-## Ataque básico que acierta: devuelve esta parte del maná que gastó, o este % del total si no gasta.
-const BASIC_REFUND := 0.5
-const BASIC_FREE_PCT := 5.0
+## Ningún ataque básico gasta maná, y cada uno que acierta devuelve este % del total: pegar paga las habilidades.
+## La varita pega mucho más seguido y el bastón más lento, así que por segundo todas devuelven parecido.
+const BASIC_MANA := {&"varita": 3.5, &"baston": 6.0}
+const BASIC_MANA_PCT := 5.0
 ## Cargar sube el costo casi tanto como el daño: +10 % de daño cuesta +7 % de maná.
 const CHARGE_COST := 0.7
 const STAMINA_REGEN := 22.0
 const DODGE_COST := 20.0
-const WEAK_SPARK_MULT := 0.4
 const RES_MIN := -0.5
 const RES_MAX := 0.6
 const CONTROL_WINDOW := 10.0
@@ -53,6 +53,9 @@ const DIFF_DAMAGE_TAKEN := {&"historia": 0.6, &"normal": 1.0, &"dificil": 1.25, 
 const DIFF_ENEMY_HP := {&"historia": 0.9, &"normal": 1.0, &"dificil": 1.05, &"pesadilla": 1.1}
 
 const RARITIES: Array[StringName] = [&"comun", &"magico", &"raro", &"conjunto", &"legendario", &"mitico"]
+## Cuánto más rinde lo mismo según la rareza (daño, armadura, vida: lo que no es porcentaje).
+const RARITY_POWER := {&"comun": 1.0, &"magico": 1.08, &"raro": 1.17, &"conjunto": 1.27, &"legendario": 1.42, &"mitico": 1.65}
+const TIER_POWER := 1.12 ## por tramo de nivel, para conjuntos y legendarios: los que se abren más tarde son mejores
 const BUY_PRICE := {&"comun": 20, &"magico": 60, &"raro": 200, &"conjunto": 500, &"legendario": 900, &"mitico": 3000}
 const RESOURCE_PRICE := {&"madera": 4, &"mineral": 6, &"hierba": 5, &"esencia": 25, &"fragmento_runa": 80,
 	&"fragmento_fuego": 90, &"fragmento_hielo": 90, &"fragmento_electricidad": 90,
@@ -143,5 +146,5 @@ static func profession_xp_to_next(level: int) -> int:
 static func charge_cost(damage_mult: float) -> float:
 	return 1.0 + maxf(0.0, damage_mult - 1.0) * CHARGE_COST
 
-static func basic_mana_back(spent: float, max_mana: float) -> float:
-	return spent * BASIC_REFUND if spent > 0.0 else max_mana * BASIC_FREE_PCT / 100.0
+static func basic_mana_back(max_mana: float, weapon: StringName = &"") -> float:
+	return max_mana * float(BASIC_MANA.get(weapon, BASIC_MANA_PCT)) / 100.0

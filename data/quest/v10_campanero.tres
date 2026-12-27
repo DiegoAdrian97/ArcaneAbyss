@@ -38,7 +38,7 @@ rewards = {
 "flags": {
 "campana_callada": true
 },
-"items": ["conjunto", "campana_doble"],
+"items": ["abismo", "campana_doble"],
 "resources": {
 "oro": 420
 },

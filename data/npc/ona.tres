@@ -46,5 +46,13 @@ greetings = {
 "lines": ["Dormí de un tirón. Soñé con pescado, qué vergüenza."]
 }]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"mei",
+&"color": &"negro",
+&"pelo": &"pelo_rodete",
+&"sombrero": false
+}
 id = &"ona"
 display_name = "Ona"

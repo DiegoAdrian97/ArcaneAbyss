@@ -12,8 +12,13 @@ const REGEN_PCT := 0.08
 const ALLY_SHARE := 0.5
 const ALLY_RADIUS := 8.0
 
-var owner_c: Combatant
-var caster: Combatant
+## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
+var owner_c: Combatant:
+	get:
+		return owner_c if is_instance_valid(owner_c) else null
+var caster: Combatant:
+	get:
+		return caster if is_instance_valid(caster) else null
 var spec: SpellSpec
 var capacity := 0.0
 var remaining := 0.0

@@ -17,7 +17,7 @@ texts = {
 6: "Tu golpe ejecuta al que sangra y tiene menos del 12 % de vida (a los jefes no) y su sangre hace sangrar a los de al lado."
 }
 gear = true
-min_level = 15
+min_level = 45
 kind = &"sangrado"
 id = &"ultimo_oficio"
 display_name = "El Último Oficio"

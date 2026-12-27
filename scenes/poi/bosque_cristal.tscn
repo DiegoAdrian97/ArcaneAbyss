@@ -1,0 +1,140 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/interact/resource_node.gd" id="1_nedxw"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ruinas/fractura_marco.glb" id="2_lelx4"]
+[ext_resource type="Script" path="res://src/world/interact/shrine.gd" id="3_52b1t"]
+[ext_resource type="Script" path="res://src/world/interact/chest.gd" id="4_k7xw4"]
+[ext_resource type="Script" path="res://src/world/build/note.gd" id="5_kqkyh"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="6_oqa5w"]
+[ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="7_jww7i"]
+
+[node name="BosqueCristal" type="Node3D" unique_id=850522311]
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1022519904 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+light_color = Color(0.7, 0.4, 1, 1)
+light_energy = 3.0
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 20.0
+
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=1489112881 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 3.2069511, 12)
+light_color = Color(0.4, 0.7, 1, 1)
+light_energy = 2.2
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 14.0
+
+[node name="Luz3" type="OmniLight3D" parent="." unique_id=1546574033 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 3.1619263, -16)
+light_color = Color(0.7, 0.4, 1, 1)
+light_energy = 2.2
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 14.0
+
+[node name="Luz4" type="OmniLight3D" parent="." unique_id=1038029797 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 3.1466293, -18)
+light_color = Color(0.4, 0.7, 1, 1)
+light_energy = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 14.0
+
+[node name="Luz5" type="OmniLight3D" parent="." unique_id=422458169 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 3.1496449, 14)
+light_color = Color(0.7, 0.4, 1, 1)
+light_energy = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 14.0
+
+[node name="recurso_esencia_434_282" type="Area3D" parent="." unique_id=472251100]
+transform = Transform3D(0.63228035, 0, -0.7747397, 0, 1, 0, 0.7747397, 0, 0.63228035, -10, 0.16525841, 4)
+script = ExtResource("1_nedxw")
+kind = "esencia"
+uid = &"ciudad/recurso_esencia_434_282"
+
+[node name="recurso_esencia_453_286" type="Area3D" parent="." unique_id=347575946]
+transform = Transform3D(0.8332553, 0, 0.5528884, 0, 1, 0, -0.5528884, 0, 0.8332553, 9, 0.10276222, 8)
+script = ExtResource("1_nedxw")
+kind = "esencia"
+uid = &"ciudad/recurso_esencia_453_286"
+
+[node name="recurso_esencia_456_269" type="Area3D" parent="." unique_id=79034467]
+transform = Transform3D(0.6284401, 0, 0.777858, 0, 1, 0, -0.777858, 0, 0.6284401, 12, 0.12601852, -9)
+script = ExtResource("1_nedxw")
+kind = "esencia"
+uid = &"ciudad/recurso_esencia_456_269"
+
+[node name="recurso_esencia_428_270" type="Area3D" parent="." unique_id=993930188]
+transform = Transform3D(-0.5132189, 0, 0.8582578, 0, 1, 0, -0.8582578, 0, -0.5132189, -16, 0.12835121, -8)
+script = ExtResource("1_nedxw")
+kind = "esencia"
+uid = &"ciudad/recurso_esencia_428_270"
+
+[node name="recurso_esencia_442_296" type="Area3D" parent="." unique_id=423655572]
+transform = Transform3D(0.81314665, 0, 0.58205885, 0, 1, 0, -0.58205885, 0, 0.81314665, -2.62854, 0.15673222, 17.801758)
+script = ExtResource("1_nedxw")
+kind = "esencia"
+uid = &"ciudad/recurso_esencia_442_296"
+
+[node name="recurso_esencia_464_280" type="Area3D" parent="." unique_id=1970492017]
+transform = Transform3D(0.9468664, 0, 0.32162714, 0, 1, 0, -0.32162714, 0, 0.9468664, 20, 0.1393547, 2)
+script = ExtResource("1_nedxw")
+kind = "esencia"
+uid = &"ciudad/recurso_esencia_464_280"
+
+[node name="fractura_marco" parent="." unique_id=442344487 instance=ExtResource("2_lelx4")]
+transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, 4.897705, 0.16206852, -5.324768)
+
+[node name="santuario_cristal" type="Area3D" parent="." unique_id=863531821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.059617996, -26)
+script = ExtResource("3_52b1t")
+shrine_name = "Santuario del Bosque de Cristal"
+uid = &"ciudad/santuario_cristal"
+
+[node name="cristal_cofre" type="Area3D" parent="." unique_id=1975220106]
+transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, -6, 0.19743156, -10)
+script = ExtResource("4_k7xw4")
+tier = "raro"
+level = 33
+uid = &"ciudad/cristal_cofre"
+
+[node name="nota_a3" type="Area3D" parent="." unique_id=805674420]
+transform = Transform3D(0.59226096, 0, 0.8057462, 0, 1, 0, -0.8057462, 0, 0.59226096, 5, 0.12088013, 3)
+script = ExtResource("5_kqkyh")
+dialogue_id = &"nota_a3"
+uid = &"ciudad/nota_a3"
+
+[node name="Zona_bosque_cristal" type="Area3D" parent="." unique_id=1744228197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+script = ExtResource("6_oqa5w")
+reach_id = &"bosque_cristal"
+size = Vector3(64, 16, 64)
+title = "Bosque de Cristal"
+
+[node name="Spawner_cristal_a" type="Node3D" parent="." unique_id=1466838525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.09438324, 10)
+script = ExtResource("7_jww7i")
+spawner_id = &"ciudad/cristal_a"
+enemy_ids = Array[StringName]([&"acechador_vacio", &"acechador_vacio", &"espectro_vacio"])
+count = 4
+level_min = 31
+level_max = 33
+radius = 8.0
+
+[node name="Spawner_cristal_b" type="Node3D" parent="." unique_id=236847993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.1777649, -6)
+script = ExtResource("7_jww7i")
+spawner_id = &"ciudad/cristal_b"
+enemy_ids = Array[StringName]([&"guardian_vacio", &"hechicero_vacio"])
+level_min = 31
+level_max = 33
+radius = 7.0

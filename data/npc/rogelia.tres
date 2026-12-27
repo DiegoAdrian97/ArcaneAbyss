@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/tabernera_lio.tscn"
+merchant = true
+stock = Array[StringName]([&"vino_alba", &"guiso_lentejas", &"empanada", &"elixir_furia", &"tarta_frutos", &"pan_casero"])
+stock_size = 6
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_bodega"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_bodega"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_bodega"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_bodega"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_bodega"
+}])
+greetings = {
+1: ["Abajo hay cuerda, arriba hay vino. Elegí bien.", "El que baja al Pozo paga antes."],
+10: ["Lo tuyo va a cuenta. La cuenta es larga."],
+25: ["Brindaron por vos. Yo cobré igual."],
+50: ["Esta la invita la casa. De verdad, esta vez."]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"sofia",
+&"color": &"caoba",
+&"pelo": &"pelo_trenza",
+&"sombrero": false
+}
+id = &"rogelia"
+display_name = "Rogelia, bodeguera"

@@ -254,7 +254,7 @@ $ 10||pocion_vida pocion_mana antidoto pocion_resist_fuego pocion_resist_hielo a
 
 @guardia|Guardia Teo|valle||guardia
 = 6 rescoldo_torre idle
-= 14 salida_sur walk
+= 14 rescoldo_tranquera walk
 = 22 taberna_mesa sit
 ~1 Circulá. Y no prendas nada.
 ~1 Si ves algo en el bosque, avisame. De lejos.
@@ -847,11 +847,13 @@ $ 8|encantamiento|anillo_cobre anillo_plata anillo_hierro_frio anillo_obsidiana 
 > Cementerio: diez esbirros.||!q:contrato_huesos=activa;q:m5_custodio=completada|start:contrato_huesos
 > Sin licencia: cinco hechiceros.||!q:contrato_magos=activa;q:m6_agujas=completada|start:contrato_magos
 > Visitas: tres invocadores.||!q:contrato_invocadores=activa;q:m6_agujas=completada|start:contrato_invocadores
+> Monte bravo: cuatro fieras.||!q:contrato_fieras=activa;q:m3_runa=completada|start:contrato_fieras
+> Peaje de vuelta: seis bandoleros.||!q:contrato_bandoleros=activa;q:m6_agujas=completada|start:contrato_bandoleros
 > Volver.|inicio||
 # lejos|Letra más chica, paga más grande.
 > Marjal: cinco espectros.||!q:contrato_marjal=activa;q:m7_ecos=completada|start:contrato_marjal
 > Cordillera: cuatro guardianes.||!q:contrato_nieve=activa;q:m8_cristal=completada|start:contrato_nieve
-> Con nombre: dos de élite.||!q:contrato_elite=activa;q:m7_ecos=completada|start:contrato_elite
+> Con nombre: dos de élite.||!q:contrato_elite=activa;q:a10_dedos=completada|start:contrato_elite
 > Hierro: treinta de mineral.||!q:contrato_mineral=activa;q:m2_fractura=completada|start:contrato_mineral
 > Volver.|inicio||
 # mineral|Dejás los sacos. Alguien de la Liga los cuenta dos veces.

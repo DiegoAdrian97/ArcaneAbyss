@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_o51qd"]
+
+[resource]
+script = ExtResource("1_o51qd")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_v8",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Tabla de las colmenas",
+"text": "Son nueve reinas y no se pelean. Se turnan. A la que le toca descansar camina despacio hasta el banco y mira la tarde como una señora. Rogamos no sentarse en su lugar. El que se sentó el verano pasado todavía zumba un poco cuando se enoja."
+}])
+id = &"nota_v8"
+display_name = "Tabla de las colmenas"
+description = "nota/valle"

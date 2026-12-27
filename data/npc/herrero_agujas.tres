@@ -16,5 +16,13 @@ greetings = {
 25: ["Ahí va. No lo mires fijo."],
 50: ["Por favor, siga de largo. Con todo respeto."]
 }
+aspecto = {
+&"barba": &"barba_corta",
+&"canas": 0.3,
+&"cara": &"kofi",
+&"color": &"negro",
+&"pelo": &"pelo_rapado",
+&"sombrero": false
+}
 id = &"herrero_agujas"
 display_name = "Fundidor"

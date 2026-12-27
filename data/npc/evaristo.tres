@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_fynf4"]
+
+[resource]
+script = ExtResource("1_fynf4")
+region = &"valle"
+faction = &"liga_artesanos"
+dialogue = &"dlg_evaristo"
+scene_path = "res://assets/models/chars/mercader_tobias.tscn"
+aspecto = {
+&"barba": &"barba_candado",
+&"canas": 0.4,
+&"cara": &"wen",
+&"color": &"ceniza",
+&"pelo": &"pelo_coleta",
+&"sombrero": true
+}
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "hoguera_mapas"
+}, {
+"anim": "work",
+"hour": 8,
+"point": "hoguera_mapas"
+}, {
+"anim": "idle_b",
+"hour": 13,
+"point": "hoguera_mapas"
+}, {
+"anim": "work",
+"hour": 16,
+"point": "hoguera_mapas"
+}])
+greetings = {
+1: ["Vendo mapas. El de allá es del valle; el de acá, de cómo debería ser."],
+10: ["Estás parado en una mancha de vino. En el mapa, digo."],
+25: ["El valle creció. No el pueblo: el valle. Tengo que rehacer todo."],
+50: ["De vos no hago mapa. Cambiás de lugar los accidentes."],
+"extra": [{
+"conditions": [{
+"id": "v25_miradores",
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Cinco alturas y ni un agujero. Lo voy a enmarcar."]
+}]
+}
+id = &"evaristo"
+display_name = "Evaristo, cartógrafo"

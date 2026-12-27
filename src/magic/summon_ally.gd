@@ -11,7 +11,10 @@ const ATTACK_EVERY := 1.2
 const ATTACK_MULT := 0.35
 const LIFETIME := 20.0
 
-var master: Combatant
+## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
+var master: Combatant:
+	get:
+		return master if is_instance_valid(master) else null
 var combatant: Combatant
 var left := LIFETIME
 var is_decoy := false

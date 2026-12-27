@@ -2,7 +2,10 @@ class_name EnemyProjectile
 extends Node3D
 ## Adaptador de proyectiles enemigos: visual de SpellVfx, daño por datos del enemigo, sin maná ni runas.
 
-var source: Combatant
+## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
+var source: Combatant:
+	get:
+		return source if is_instance_valid(source) else null
 var velocity: Vector3
 var damage: float = 8.0
 var element: StringName = &"arcano"
@@ -12,6 +15,7 @@ var splash: float = 0.0
 var homing: float = 0.0
 var life: float = 4.0
 var friendly_to_source: bool = false
+var arrow: bool = false ## flecha de verdad, no un orbe
 
 static func fire(ctx: Node, src: Combatant, origin: Vector3, dir: Vector3, speed: float, dmg: float, elem: StringName, extra: Dictionary = {}) -> EnemyProjectile:
 	var p := EnemyProjectile.new()
@@ -31,9 +35,17 @@ static func fire(ctx: Node, src: Combatant, origin: Vector3, dir: Vector3, speed
 	spec.form = &"proyectil"
 	spec.modifier = &"ninguno"
 	spec.color = EnemyFx.color(elem)
-	p.add_child(SpellVfx.projectile(spec))
+	if p.arrow:
+		var hold := Node3D.new()
+		hold.basis = Basis.looking_at(p.velocity.normalized())
+		var shaft := ViewmodelMeshes.arrow()
+		shaft.rotation.x = -PI / 2.0
+		hold.add_child(shaft)
+		p.add_child(hold)
+	else:
+		p.add_child(SpellVfx.projectile(spec))
 	EnemyFx.root_of(ctx).add_child(p)
-	EnemyFx.sound(p, "lanzar_" + String(elem), origin)
+	EnemyFx.sound(p, "arco_disparo" if p.arrow else "lanzar_" + String(elem), origin)
 	return p
 
 func _physics_process(delta: float) -> void:

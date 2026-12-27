@@ -57,5 +57,13 @@ greetings = {
 "lines": ["Se está callando. Nunca pensé que el silencio me iba a dar tantas preguntas."]
 }]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"isela",
+&"color": &"ceniza",
+&"pelo": &"pelo_melena",
+&"sombrero": false
+}
 id = &"selene"
 display_name = "Maga Selene"

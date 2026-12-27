@@ -6,11 +6,11 @@ extends Control
 signal quest_clicked(id: StringName)
 
 const UiMap := preload("res://src/ui/mapa.gd")
-## Metres covered by assets/regions/<id>/mapa.png, centred on the region's place in the continent.
+## Metres seen at zoom 1. Each region's own map covers its whole square.
 const SPAN := 512.0
 ## The whole continent (tools/mundo/continente.py): x, z, width, height.
-const LAND := Rect2(-1792, -1536, 3584, 3584)
-const FAR := 0.27 ## zoom with all of it in view
+const LAND := Rect2(-2240, -1728, 4480, 4480)
+const FAR := 0.215 ## zoom with all of it in view
 
 var focus: StringName
 ## Line written over the bottom of the map (why there is no mark, "Terminada").
@@ -57,7 +57,7 @@ func _ready() -> void:
 	if _dungeon.is_empty():
 		_sheet("continente", LAND)
 		for def in Continent.built():
-			_sheet(def.id, Rect2(def.origin.x - SPAN / 2.0, def.origin.z - SPAN / 2.0, SPAN, SPAN))
+			_sheet(def.id, Rect2(def.origin.x - def.half, def.origin.z - def.half, def.half * 2.0, def.half * 2.0))
 	refresh()
 
 func _sheet(id: String, area: Rect2) -> void:
@@ -212,7 +212,7 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), UiKit.OBSIDIAN)
 	for sheet: Array in _sheets:
 		var area: Rect2 = sheet[1]
-		draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false, Color.WHITE if area.size.x <= SPAN else Color(0.62, 0.62, 0.6))
+		draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false, Color.WHITE if area.size.x < LAND.size.x else Color(0.62, 0.62, 0.6))
 	if _sheets.is_empty() and _dungeon.is_empty():
 		_label(size / 2.0, 20.0, "Nadie dibujó este lugar.", UiKit.ASH, true)
 	for r: Dictionary in _dungeon.get("rooms", []):

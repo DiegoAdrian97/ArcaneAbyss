@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_2d4k2"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_wfr5e"]
+
+[sub_resource type="Resource" id="Resource_2d4k2"]
+script = ExtResource("2_wfr5e")
+id = &"dientes"
+text = "Encontrá los tres dientes del coloso"
+type = &"interact"
+target = &"diente_coloso"
+count = 3
+marker = &"costillar"
+
+[sub_resource type="Resource" id="Resource_wfr5e"]
+script = ExtResource("2_wfr5e")
+id = &"guardian"
+text = "Tirá abajo al guardián que echó raíces entre las costillas"
+type = &"kill"
+target = &"guardian_musgo"
+hint = "El fuego lo apura."
+marker = &"costillar"
+
+[sub_resource type="Resource" id="Resource_rc4ct"]
+script = ExtResource("2_wfr5e")
+id = &"decidir"
+text = "Decidí adónde van los dientes"
+type = &"choice"
+options = Array[Dictionary]([{
+"effects": [{
+"id": "dientes_museo",
+"type": "flag",
+"value": true
+}],
+"id": "museo",
+"rewards": {
+"reputation": {
+"liga_artesanos": 10
+},
+"resources": {
+"oro": 350
+}
+},
+"text": "A las Agujas, con cartel y todo"
+}, {
+"effects": [{
+"id": "dientes_tierra",
+"type": "flag",
+"value": true
+}],
+"id": "tierra",
+"rewards": {
+"items": ["amuleto_hueso"],
+"resources": {
+"fragmento_runa": 1
+}
+},
+"text": "De vuelta a la tierra, con él"
+}])
+marker = &"amparo"
+
+[resource]
+script = ExtResource("1_2d4k2")
+act = 0
+giver = &"amparo"
+region = &"valle"
+level = 11
+steps = Array[ExtResource("2_wfr5e")]([SubResource("Resource_2d4k2"), SubResource("Resource_wfr5e"), SubResource("Resource_rc4ct")])
+rewards = {
+"flags": {
+"costillar_medido": true
+},
+"items": ["conjunto"],
+"resources": {
+"mineral": 12,
+"oro": 320
+},
+"xp": 2037
+}
+prerequisites = Array[StringName]([&"m4_cripta"])
+id = &"v22_costillar"
+display_name = "El que se acostó acá"
+description = "Amparo dibuja el esqueleto más grande del valle y le faltan tres dientes. No se cayeron: alguien los usó de lápidas."

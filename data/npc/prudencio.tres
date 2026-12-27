@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/erudito.tscn"
+services = Array[StringName]([&"banco"])
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_banco"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_banco"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_banco"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_banco"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_banco"
+}])
+greetings = {
+1: ["Lo que se guarda acá sale de cualquier baúl suyo. No pregunte cómo.", "Firme. Ahí no. Ahí."],
+10: ["Su baúl está en orden. Yo también."],
+25: ["Le asignamos una llave más grande."],
+50: ["El directorio pregunta si quiere comprar el banco."]
+}
+aspecto = {
+&"barba": &"barba_bigote",
+&"canas": 0.0,
+&"cara": &"wen",
+&"color": &"negro",
+&"pelo": &"pelo_lado",
+&"sombrero": true
+}
+id = &"prudencio"
+display_name = "Prudencio, cajero de la Liga"

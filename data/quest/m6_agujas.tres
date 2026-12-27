@@ -29,16 +29,16 @@ region = &"ciudad"
 level = 20
 steps = Array[ExtResource("2_ggqgv")]([SubResource("Resource_ikquf"), SubResource("Resource_ggqgv")])
 rewards = {
-"items": ["conjunto"],
 "flags": {
 "puerta_oeste": true
 },
+"items": ["conjunto"],
 "resources": {
 "oro": 600
 },
 "xp": 3139
 }
-prerequisites = Array[StringName]([&"m5_custodio"])
+prerequisites = Array[StringName]([&"e4_heraldo"])
 auto_start = true
 id = &"m6_agujas"
 display_name = "La ciudad sobre el pozo"

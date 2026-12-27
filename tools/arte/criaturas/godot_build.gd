@@ -3,6 +3,7 @@ extends SceneTree
 ## Uso: tools/gd run -s res://tools/arte/criaturas/godot_build.gd -- <id>...
 
 const DIR := "res://assets/models/chars/"
+const Clips := preload("res://tools/arte/personajes/clips.gd")
 
 func _init() -> void:
 	for id: String in OS.get_cmdline_user_args():
@@ -62,6 +63,7 @@ func _build(id: String) -> void:
 		var lib := AnimationLibrary.new()
 		for clip_name: String in meta.clips:
 			lib.add_animation(clip_name, _animation(meta.clips[clip_name], skel, path))
+		Clips.terminar(id, lib, skel)
 		ResourceSaver.save(lib, lib_path, ResourceSaver.FLAG_COMPRESS)
 	ap.add_animation_library(&"", load(lib_path))
 
@@ -118,6 +120,8 @@ func _animation(clip: Dictionary, skel: Skeleton3D, path: String) -> Animation:
 	a.length = clip.len
 	a.loop_mode = Animation.LOOP_LINEAR if clip.loop else Animation.LOOP_NONE
 	for bone_name: String in clip.tracks:
+		if bone_name.begins_with("rein_"): # las lleva el juego a los puños
+			continue
 		var i := _bone(skel, bone_name)
 		assert(i >= 0, "hueso " + bone_name)
 		var rest := skel.get_bone_rest(i)

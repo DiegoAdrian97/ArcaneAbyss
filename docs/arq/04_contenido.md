@@ -8,9 +8,10 @@ Veyra. Hace 900 años el Primer Arcanista empezó un hechizo que nunca terminó.
 - `m2_fractura` Investigar la fractura del bosque: 3 acechadores, tocar fractura → runas **fuego** + **proyectil** (= Chispa).
 - `m3_runa` Recuperar la runa de **hielo** en las ruinas (guardián). Volver, usar banco de hechizos, forjar Proyectil de hielo y probarlo en el banco de pruebas.
 - `m4_cripta` Entrar a la Cripta de la Fractura (cofre bifurcación: **encadenamiento**; sala élite: **área**).
-- `m5_custodio` Derrotar al Custodio de Ceniza → **explosión** garantizada. Se abren el portal del Abismo y el camino a las Agujas.
+- `m5_custodio` Derrotar al Custodio de Ceniza → **explosión** garantizada. Se abre el portal del Abismo. Siguen los encargos de Rescoldo (`v1`…`v12`).
+- `e4_heraldo` Última de El Abismo: arranca sola con `v12_primero`. El grifo anida en los Altos del Pardo; al ganarlo se abre el paso a las Agujas (`paso_agujas`).
 ### Acto II — Las órdenes (10–35)
-- `m6_agujas` Ciudad de las Agujas: conocer Orden del Sello (padre Aurelio), Círculo del Vacío (maga Selene), Liga de Artesanos (ingeniera Vera).
+- `m6_agujas` Arranca con el grifo ganado; de acá en más nada manda de vuelta a El Abismo (`QuestPlaces.here`). Ciudad de las Agujas: conocer Orden del Sello (padre Aurelio), Círculo del Vacío (maga Selene), Liga de Artesanos (ingeniera Vera).
 - `m7_ecos` Marjal de los Ecos: 3 ecos, jefa **Madre de los Ecos** → runa **oscuridad** + fragmento del Sello I.
 - `m8_cristal` Cordillera de Cristal: afinar 3 cristales, jefe **Coloso Prismático** → fragmento II.
 - `m9_ruptura` Decisión con aviso previo: a quién entregar los fragmentos. La orden contraria te enfrenta: jefe **Gran Inquisidor Voss** (o **Archimaga Selene** si elegiste al Sello).

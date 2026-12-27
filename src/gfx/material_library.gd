@@ -14,6 +14,8 @@ const SETS: Dictionary = {
 	"hueso": "b8ab8e", "cera": "c9b98f", "obsidiana": "1c1a22", "marmol_aguja": "8b8a90", "hielo": "8fb4c8",
 	"cristal": "6a3a78", "ladrillo_oscuro": "3f322f",
 }
+## Coloured slates: each quarter of the city has its own roofs.
+const SLATES := {"pizarra_azul": Color(0.42, 0.62, 1.05), "pizarra_vino": Color(0.92, 0.42, 0.38), "pizarra_verde": Color(0.42, 0.62, 0.5), "pizarra_violeta": Color(0.72, 0.5, 1.0)}
 const TERRAIN_LAYERS: Array[String] = ["suelo_bosque", "pasto_tierra", "sendero", "barro", "ceniza", "roca",
 	"grava", "adoquin", "nieve", "hielo_suelo", "roca_helada", "musgo", "roca_volcanica", "suelo_fungico",
 	"arena_cristal", "losa_rota"]
@@ -28,6 +30,8 @@ const FOLIAGE: Dictionary = {
 	"hojas_pantano": ["43492f", "6f7a3a", 1.0], "agujas": ["2c3c30", "49603a", 0.6],
 	"agujas_nevadas": ["55675f", "6d8a80", 0.5], "helecho": ["3c5229", "79993a", 0.9],
 	"arbusto": ["3f4a2a", "6d8230", 0.8], "flor": ["8a6f8c", "b07ab0", 0.9], "junco": ["5b5a32", "8c8a40", 1.2],
+	"hojas_otono": ["8a4522", "c8642a", 1.0], "hojas_doradas": ["a87c2a", "d8a83a", 1.1], "hojas_sauce": ["6d7a3e", "9aa850", 1.2],
+	"hojas_flor": ["b87a8c", "e0a0b0", 1.0], "campo": ["8a7a3a", "b89a48", 1.1],
 	"nenufar": ["35452b", "5c7a34", 0.1], "enredadera": ["38482a", "66803a", 0.3],
 }
 const ELEMENT_COLORS: Dictionary = {
@@ -60,14 +64,25 @@ static func get_material(name: StringName) -> Material:
 
 
 ## Replaces every surface whose material (or surface) name is known. Unknown names are left alone.
-static func apply(root: Node) -> void:
+## `techo`: a slate of another colour for the roofs of one building (meta "techo" on its node).
+static func apply(root: Node, techo: StringName = &"") -> void:
+	if techo == &"":
+		var up := root
+		for i in 3:
+			if up == null:
+				break
+			if up.has_meta(&"techo"):
+				techo = up.get_meta(&"techo")
+				break
+			up = up.get_parent()
 	# Clutter stops being drawn (and casting) past a few dozen metres; fences and laundry too.
 	if root is Node3D and String(root.name).rstrip("0123456789_") in SMALL_PROPS:
 		_cull_far(root, 55.0)
 	var mi := root as MeshInstance3D
 	if mi != null and mi.mesh != null:
 		for i in mi.mesh.get_surface_count():
-			var shared := get_material(_surface_name(mi.mesh, i))
+			var set_name := _surface_name(mi.mesh, i)
+			var shared := get_material(techo if techo != &"" and set_name == &"hierro" else set_name)
 			if shared != null:
 				mi.set_surface_override_material(i, shared)
 	var mmi := root as MultiMeshInstance3D
@@ -78,7 +93,7 @@ static func apply(root: Node) -> void:
 			if shared != null:
 				mesh.surface_set_material(i, shared)
 	for child in root.get_children():
-		apply(child)
+		apply(child, techo)
 
 
 static func _cull_far(node: Node, distance: float) -> void:
@@ -102,9 +117,16 @@ static func _build(n: String) -> Material:
 		return _surface(n)
 	if FOLIAGE.has(n):
 		return _foliage(n)
+	if SLATES.has(n):
+		var slate := _surface("piedra_sillar")
+		slate.set_shader_parameter(&"tinte", SLATES[n])
+		slate.set_shader_parameter(&"rugosidad", 0.8)
+		return slate
 	if n.begins_with("cristal"):
 		var el := n.trim_prefix("cristal_")
 		return _crystal(Color(String(ELEMENT_COLORS.get(el, "ff2fb3"))), 3.2)
+	if n in TERRAIN_LAYERS: # un túmulo es del mismo pasto que el suelo
+		return _surface(n)
 	match n:
 		"vidrio_luz":
 			var g := _crystal(Color("ffae52"), 3.0)

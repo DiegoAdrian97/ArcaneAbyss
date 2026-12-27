@@ -46,7 +46,7 @@ func test_wrists() -> void:
 						vm.pose(clip, i / 20.0)
 					vm._process(0.1)
 					for arm in vm.arms:
-						var a := rad_to_deg(arm.forearm.basis.y.angle_to(arm.hand.basis.z))
+						var a := rad_to_deg(arm.forearm.basis.y.angle_to(arm.grip.z))
 						if a > worst:
 							worst = a
 							where = "%s %s %.2f %s" % [kind, clip, i / 20.0, arm.key]

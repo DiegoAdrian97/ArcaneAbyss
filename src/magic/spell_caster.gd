@@ -28,7 +28,10 @@ var free_mode := false
 var cooldowns: Dictionary[StringName, float] = {}
 var recovery := 0.0
 var ult_charge := 0.0
-var ultimate: Ultimate
+## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
+var ultimate: Ultimate:
+	get:
+		return ultimate if is_instance_valid(ultimate) else null
 var channel: SpellRay
 var holding: SpellSpec
 var hold_time := 0.0
@@ -145,22 +148,6 @@ func cast(spec: SpellSpec, origin: Vector3, dir: Vector3, charge: float = 1.0) -
 	EventBus.noise_made.emit(origin, 12.0, c.body())
 	EventBus.spell_cast.emit(s, c)
 	cast_done.emit(s)
-	return true
-
-## Sin maná: chispa gratis del arma. No pasa por el grimorio.
-func cast_weak_spark(origin: Vector3, dir: Vector3, element: StringName = &"arcano") -> bool:
-	var c := combatant
-	if c == null or c.dead or cooldown_left(&"chispa_debil") > 0.0:
-		return false
-	var s := SpellFactory.build(element, &"proyectil", &"ninguno", c)
-	s.key = &""
-	s.damage *= Formulas.WEAK_SPARK_MULT
-	s.basic = true
-	s.statuses.clear()
-	s.count = 1
-	cooldowns[&"chispa_debil"] = 0.5
-	SpellProjectile.spawn(c, s, origin, dir)
-	MagicUtil.sfx("lanzar_%s" % element, origin, -6.0)
 	return true
 
 ## Destello en la boca de conjuro del actor, o en el origen del disparo.
@@ -372,8 +359,10 @@ func _on_died(target: Combatant, hit: HitInfo) -> void:
 
 ## Ataque principal durante la forma elemental. false = no está activa.
 func form_attack(origin: Vector3, dir: Vector3) -> bool:
+	if not is_instance_valid(ultimate) or ultimate.is_queued_for_deletion(): # la definitiva se borra al terminar: tocarla después cuelga el juego
+		return false
 	var form := ultimate as UltimateForm
-	if form == null or form.is_queued_for_deletion():
+	if form == null:
 		return false
 	form.attack(origin, dir)
 	return true

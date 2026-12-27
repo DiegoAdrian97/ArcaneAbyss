@@ -26,7 +26,11 @@ nodes = Array[Dictionary]([{
 "type": "quest_state",
 "value": "completada"
 }, {
-"id": "v9_mano",
+"id": "v8_letra",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v4_tormenta",
 "type": "quest_state",
 "value": "completada"
 }],
@@ -312,7 +316,11 @@ nodes = Array[Dictionary]([{
 "type": "quest_state",
 "value": "completada"
 }, {
-"id": "v9_mano",
+"id": "v8_letra",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v4_tormenta",
 "type": "quest_state",
 "value": "completada"
 }],
@@ -347,7 +355,11 @@ nodes = Array[Dictionary]([{
 "type": "quest_state",
 "value": "completada"
 }, {
-"id": "v9_mano",
+"id": "v8_letra",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v4_tormenta",
 "type": "quest_state",
 "value": "completada"
 }],

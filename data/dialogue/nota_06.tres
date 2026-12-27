@@ -18,7 +18,7 @@ nodes = Array[Dictionary]([{
 "text": "Cerrar"
 }],
 "speaker": "Inscripción de la atalaya",
-"text": "Guardia de la Atalaya: si el frío sube por la escalera, no lo persigas. La runa que cuidamos no muerde, pero el que la cuida ya no distingue a los nuestros. Décimo invierno sin relevo. Dejamos la reja cerrada desde adentro. Que alguien se acuerde."
+"text": "Guardia de la Atalaya: si el frío sube por la escalera, no lo persigas. La runa que cuidamos no muerde, pero el que la cuida ya no distingue a los nuestros. Décimo invierno sin relevo. Dejamos las brasas prendidas arriba. Que alguien se acuerde."
 }])
 id = &"nota_06"
 display_name = "Inscripción de la atalaya"

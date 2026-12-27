@@ -68,5 +68,13 @@ greetings = {
 "lines": ["Excelencia. Todo gratis. Bueno, gratis no. Fiado eterno."]
 }]
 }
+aspecto = {
+&"barba": &"barba_corta",
+&"canas": 0.2,
+&"cara": &"osvaldo",
+&"color": &"castano",
+&"pelo": &"pelo_costados",
+&"sombrero": true
+}
 id = &"tobias"
 display_name = "Tobías"

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_epomq"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_5xpvl"]
+
+[sub_resource type="Resource" id="Resource_epomq"]
+script = ExtResource("2_5xpvl")
+id = &"campana"
+text = "Tocá la campana y ganá las cuatro peleas"
+type = &"interact"
+target = &"campana_arena"
+hint = "Fieras, bandoleros, toros y lo que Gualberto llama \"sorpresa\"."
+marker = &"arena_campeones"
+
+[sub_resource type="Resource" id="Resource_5xpvl"]
+script = ExtResource("2_5xpvl")
+id = &"cobrar"
+text = "Cobrale a Gualberto"
+type = &"interact"
+target = &"charla_gualberto_premio"
+marker = &"gualberto"
+
+[resource]
+script = ExtResource("1_epomq")
+act = 0
+giver = &"gualberto"
+region = &"ciudad"
+level = 33
+steps = Array[ExtResource("2_5xpvl")]([SubResource("Resource_epomq"), SubResource("Resource_5xpvl")])
+rewards = {
+"flags": {
+"campeon_arena": true
+},
+"items": ["conjunto"],
+"resources": {
+"fragmento_runa": 2,
+"oro": 1200
+},
+"xp": 8976
+}
+prerequisites = Array[StringName]([&"a12_ferro"])
+id = &"a24_arena"
+display_name = "Entrada general"
+description = "La Arena de los Campeones no tiene campeones desde que se fueron por el Pozo. Gualberto vende entradas igual. Falta que alguien baje a la arena."

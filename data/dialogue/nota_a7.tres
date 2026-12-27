@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_o7te3"]
+
+[resource]
+script = ExtResource("1_o7te3")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_a7",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Papel atado a una lámpara",
+"text": "Colgamos una lámpara por cada uno que bajó al Pozo. Cuando alguno sube, la suya se apaga sola, y entonces la guardamos para el próximo. En treinta años apagamos dos. Ya casi no compramos aceite, que duran solas: lo que compramos, todos los meses, son lámparas."
+}])
+id = &"nota_a7"
+display_name = "Papel atado a una lámpara"
+description = "nota/ciudad"

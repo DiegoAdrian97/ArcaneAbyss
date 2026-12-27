@@ -22,6 +22,8 @@ extends Def
 @export_file("*.tscn") var scene_path: String
 ## Animación lógica -> nombre en el AnimationPlayer.
 @export var anim_map: Dictionary[StringName, StringName] = {}
+## Para vestir un cuerpo prestado: {clips: de quién son las animaciones, tinte: Color, caras: [ids de Rostro], barbas, pelos, sombrero, arma: modelo de assets/models/armas}.
+@export var atuendo: Dictionary = {}
 ## Escala del modelo.
 @export var model_scale: float = 1.0
 ## Velocidad de patrulla (m/s).

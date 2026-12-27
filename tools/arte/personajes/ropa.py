@@ -435,3 +435,37 @@ def brows(ctx, style, thick=0.0045, lift=0.0, angle=0.0):
             pts.append(ctx.front(x, z, 0.001))
         ctx.tube(f"brow_{s}", style, pts, thick * np.array([0.3, 0.8, 1.0, 0.95, 0.75, 0.5, 0.15]), n=5, w="head",
                  squash=0.45, up=(0, -1, 0), budget=None, imp=0.6)
+
+
+def shawl(ctx, style, bottom=None, off=0.035, folds=0.012, jag=0.04, budget=700):
+    """Chal cerrado que nace pegado al cuello y descansa en los hombros."""
+    bottom = bottom if bottom is not None else ctx.chest_z - 0.05
+    top = ctx.sh_z + 0.075
+    nz, nu = 18, 72
+    th = np.arange(nu) * 2 * math.pi / nu
+    P = np.zeros((nz, nu, 3))
+    prev = None
+    for k, z in enumerate(np.linspace(top, bottom, nz)):
+        t = (top - z) / (top - bottom)
+        c, r = ctx.profile(min(z, ctx.sh_z - 0.02), xmax=ctx.shoulder + 0.06)
+        rr = np.interp(th, np.arange(65) * 2 * math.pi / 64, np.append(r, r[0]), period=2 * math.pi)
+        neck = 0.074 + 0.012 * np.cos(th) ** 2
+        blend = smooth(0.0, 0.42, t)
+        rr = neck + (rr + off - neck) * blend ** 0.65
+        if prev is not None:
+            rr = np.maximum(rr, prev - 0.0005)
+        prev = rr.copy()
+        rad = rr + folds * (np.sin(th * 9 + 1.3 * np.sin(th * 3)) + 0.35 * np.sin(th * 17)) * smooth(0.25, 0.95, t)
+        zz = z + jag * t ** 6 * vnoise(np.stack([th * 4, th * 0, th * 0], 1), 1.6)
+        cy = c[1] * blend + ctx.skull[0][1] * 0.35 * (1 - blend)
+        P[k] = np.stack([np.sin(th) * rad, cy - np.cos(th) * rad, zz], 1)
+    V, F, UV = geo.grid(P, closed_u=True, flip=True)
+    W = np.zeros((len(V), ctx.body.W.shape[1]))
+    arm = smooth(0.13, 0.23, np.abs(V[:, 0])) * 0.45
+    W[:, BI["chest"]] = 1 - arm
+    for s, m in (("l", V[:, 0] > 0), ("r", V[:, 0] <= 0)):
+        W[m, BI[f"upperarm.{s}"]] = arm[m]
+    m = geo.Mesh("shawl", V, F, UV, W, {}, style, budget=budget)
+    m.edge_distance()
+    m.hem(0.02, 0.0)
+    return ctx.add(m)

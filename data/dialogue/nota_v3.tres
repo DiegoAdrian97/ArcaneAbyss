@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_ybp2b"]
+
+[resource]
+script = ExtResource("1_ybp2b")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_v3",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Lista de los cuervos",
+"text": "Llevamos la cuenta de lo que traen. Ayer: un botón, dos llaves, el ojo de vidrio del capitán. Hoy: el capitán. Hay que dejar de darles de comer en la mesa y, sobre todo, hay que dejar de ponerles nombres propios. Remigio se lo tomó en serio."
+}])
+id = &"nota_v3"
+display_name = "Lista de los cuervos"
+description = "nota/valle"

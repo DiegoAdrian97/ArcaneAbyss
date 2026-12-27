@@ -146,6 +146,10 @@ static func is_turn_in(quest: StringName) -> bool:
 	var q := Database.get_def(&"quest", quest) as QuestDefinition
 	return step != null and q != null and q.steps.size() > 1 and step == q.steps.back() and find(step.marker).get("node") is Npc
 
+## Cada zona ofrece lo suyo: en las Agujas nadie te manda de vuelta a El Abismo.
+static func here(q: QuestDefinition) -> bool:
+	return q.region == &"" or q.region == GameSession.world.region
+
 ## Misiones que alguien de este nivel ofrece ahora: [{quest, place}].
 static func offers() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
@@ -153,7 +157,7 @@ static func offers() -> Array[Dictionary]:
 	if root == null or root.has_method(&"layout_map"):
 		return out # en una mazmorra no hay quien ofrezca nada
 	for q: QuestDefinition in Database.all(&"quest"):
-		if q.auto_start or q.giver == &"" or not QuestService.can_start(q.id):
+		if q.auto_start or q.giver == &"" or not here(q) or not QuestService.can_start(q.id):
 			continue
 		var place := find(q.giver)
 		if not place.is_empty():

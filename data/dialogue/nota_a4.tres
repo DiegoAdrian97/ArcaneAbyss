@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_0j6v6"]
+
+[resource]
+script = ExtResource("1_0j6v6")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_a4",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Bitácora sin sal",
+"text": "Día cuarenta. Vemos el faro. Día cuarenta y uno. Vemos el faro. Día cuarenta y dos. Se terminó el agua, y no hablo de la de beber. El capitán ordenó remar igual, porque la luz sigue ahí y la luz no miente. Remamos. La madera chilla sobre el pasto."
+}])
+id = &"nota_a4"
+display_name = "Bitácora sin sal"
+description = "nota/ciudad"

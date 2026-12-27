@@ -14,7 +14,7 @@ routine = Array[Dictionary]([{
 }, {
 "anim": "walk",
 "hour": 14,
-"point": "salida_sur"
+"point": "rescoldo_tranquera"
 }, {
 "anim": "sit",
 "hour": 22,
@@ -51,6 +51,14 @@ greetings = {
 }],
 "lines": ["Despejaron el derrumbe. Las Agujas te quedan derecho."]
 }]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"kofi",
+&"color": &"negro",
+&"pelo": &"pelo_rapado",
+&"sombrero": true
 }
 id = &"guardia"
 display_name = "Guardia Teo"

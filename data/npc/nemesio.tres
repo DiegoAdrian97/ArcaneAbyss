@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/mercader_tobias.tscn"
+merchant = true
+stock = Array[StringName]([&"guiso_lentejas", &"empanada", &"pocion_resist_hielo"])
+stock_size = 3
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_pescaderia"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_pescaderia"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_pescaderia"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_pescaderia"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_pescaderia"
+}])
+greetings = {
+1: ["Del río de arriba. El de abajo no lo toco.", "Fresco de hoy. Bueno, de anoche. Miralo a los ojos."],
+10: ["Uno me guiñó. Ese no lo vendo."],
+25: ["Desde que limpiaste el río pican los de siempre."],
+50: ["Te guardé el más grande. Dice que te conoce."]
+}
+aspecto = {
+&"barba": &"barba_candado",
+&"canas": 0.6,
+&"cara": &"osvaldo",
+&"color": &"gris",
+&"pelo": &"pelo_corto",
+&"sombrero": false
+}
+id = &"nemesio"
+display_name = "Nemesio, pescadero"

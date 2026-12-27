@@ -23,7 +23,7 @@ var _worker: Thread
 var _coming: Array[Region] = []
 static var _orphans: Dictionary[Thread, Array] = {} ## hilo -> regiones que nadie espera
 var _loose: Array[Array] = [] ## [nodo, padre] que todavía no entraron
-var _walls: Dictionary[String, StaticBody3D] = {}
+var _walls: Array[StaticBody3D] = []
 
 static func origin_of(id: StringName) -> Vector3:
 	var def := Database.get_def(&"region", id) as RegionDefinition
@@ -40,7 +40,7 @@ static func built() -> Array[RegionDefinition]:
 ## Región que contiene ese punto ("" = tierra de nadie).
 static func at(pos: Vector3) -> StringName:
 	for def in built():
-		if absf(pos.x - def.origin.x) <= Region.HALF and absf(pos.z - def.origin.z) <= Region.HALF:
+		if absf(pos.x - def.origin.x) <= def.half and absf(pos.z - def.origin.z) <= def.half:
 			return def.id
 	return &""
 
@@ -196,49 +196,64 @@ func _physics_process(delta: float) -> void:
 		return
 	var here := at(p.global_position)
 	var off := (p.global_position - origin_of(GameSession.world.region)).abs()
-	if here != &"" and here != GameSession.world.region and regions.has(here) and maxf(off.x, off.z) > Region.HALF + MARGIN:
+	if here != &"" and here != GameSession.world.region and regions.has(here) and maxf(off.x, off.z) > Region.half_of(GameSession.world.region) + MARGIN:
 		World.current.enter_region(here)
 
-## Pared invisible en cada costado que no da a otra región ya cargada.
+## Pared invisible en cada costado que no da a otra región ya cargada. Si la vecina es más angosta, a los lados del cruce.
 func _fence() -> void:
+	for old: StaticBody3D in _walls:
+		old.queue_free()
+	_walls.clear()
 	for id: StringName in regions:
+		var half := Region.half_of(id)
 		for side: StringName in SIDES:
-			var key := "%s/%s" % [id, side]
-			var beyond := at(origin_of(id) + SIDES[side] * (Region.HALF + 10.0))
-			var open := regions.has(beyond)
-			if open and _walls.has(key):
-				_walls[key].queue_free()
-				_walls.erase(key)
-			elif not open and not _walls.has(key):
-				var body := StaticBody3D.new()
-				body.collision_layer = 1
-				body.collision_mask = 0
-				var cs := CollisionShape3D.new()
-				var shape := BoxShape3D.new()
-				var along: bool = SIDES[side].x == 0.0
-				shape.size = Vector3(Region.HALF * 2.0 if along else 4.0, 700.0, 4.0 if along else Region.HALF * 2.0)
-				cs.shape = shape
-				body.add_child(cs)
-				body.position = origin_of(id) + SIDES[side] * (Region.HALF - 3.0) + Vector3.UP * 100.0
-				add_child(body)
-				_walls[key] = body
+			var along: Vector3 = (SIDES[side] as Vector3).cross(Vector3.UP).abs()
+			var from := -half
+			while from < half:
+				var open := _open(id, side, from + 1.0)
+				var to := from + 8.0
+				while to < half and _open(id, side, to + 1.0) == open:
+					to += 8.0
+				if not open:
+					_wall(origin_of(id) + SIDES[side] * (half - 3.0) + along * (from + to) * 0.5 + Vector3.UP * 100.0,
+						along * (to - from) + (SIDES[side] as Vector3).abs() * 4.0 + Vector3.UP * 700.0)
+				from = to
+
+## ¿Del otro lado de ese costado, a esa altura, sigue el mapa?
+func _open(id: StringName, side: StringName, at_: float) -> bool:
+	var along: Vector3 = (SIDES[side] as Vector3).cross(Vector3.UP).abs()
+	return regions.has(at(origin_of(id) + SIDES[side] * (Region.half_of(id) + 10.0) + along * at_))
+
+func _wall(center: Vector3, size: Vector3) -> void:
+	var body := StaticBody3D.new()
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var cs := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = size
+	cs.shape = shape
+	body.add_child(cs)
+	body.position = center
+	add_child(body)
+	_walls.append(body)
 
 ## Cuánto falta para el borde del mapa en la dirección más cercana, y hacia dónde queda el centro.
 func edge(pos: Vector3) -> Dictionary:
 	var best := {"left": -INF, "back": Vector3.ZERO}
 	for id: StringName in regions:
 		var o := origin_of(id)
+		var half := Region.half_of(id)
 		var left := INF
 		var back := Vector3.ZERO
 		for side: StringName in SIDES:
-			if regions.has(at(o + SIDES[side] * (Region.HALF + 10.0))):
+			var along: Vector3 = (SIDES[side] as Vector3).cross(Vector3.UP).abs()
+			if _open(id, side, clampf((pos - o).dot(along), -half, half)):
 				continue
-			var d := Region.HALF - EDGE - (pos - o).dot(SIDES[side])
+			var d := half - EDGE - (pos - o).dot(SIDES[side])
 			if d < left:
 				left = d
 				back = -SIDES[side]
-		var inside := absf(pos.x - o.x) <= Region.HALF and absf(pos.z - o.z) <= Region.HALF
-		if inside:
+		if absf(pos.x - o.x) <= half and absf(pos.z - o.z) <= half:
 			return {"left": left, "back": back}
 		if left > best.left:
 			best = {"left": left, "back": back}

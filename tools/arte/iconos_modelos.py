@@ -418,7 +418,53 @@ def rollo_piel():
 
 
 def misc(k):
-    if k == "clavos":
+    costra, miga = mat("b06a24", 0.7), mat("e8c890", 0.85)
+    if k == "pan_casero":
+        bola((0, 0, 0), (.95, .55, .48), costra, 4, True, .04, 3)
+        for x in (-.45, 0, .45):
+            tubo([(x - .16, -.34, .28), (x, -.40, .33), (x + .16, -.34, .30)], [.03, .07, .03], miga, 8)
+            tubo([(x - .1, -.1, .44), (x + .06, .1, .45)], [.05, .05], miga, 8)
+    elif k == "empanada":
+        cont = [(math.cos(a) * .9, math.sin(a) * .62 - .1) for a in np.linspace(0, math.pi, 22)]
+        placa(cont, .34, costra, bisel=.12)
+        for a in np.linspace(.12, math.pi - .12, 12):
+            bola((math.cos(a) * .9, -.05, math.sin(a) * .64 - .1), (.12, .13, .1), mat("c88438", 0.65), 2)
+        bola((0, -.17, .16), (.5, .1, .28), mat("c07830", 0.6), 3)
+    elif k == "guiso_lentejas":
+        barro = mat("6a3a24", 0.6)
+        torno([(.3, -.5), (.62, -.42), (.86, -.05), (.88, .18), (.8, .18), (.76, .05)], barro)
+        torno([(.02, .06), (.78, .06), (.78, .02)], mat("7a3414", 0.35), 32)
+        for i in range(26):
+            a, r = i * 2.4, .72 * math.sqrt((i + .5) / 26)
+            bola((math.cos(a) * r, math.sin(a) * r, .08), (.09, .09, .045), mat(("8a5a2a", "c8621c", "5a7a2a")[i % 3], 0.5), 2)
+        tubo([(.3, .1, .1), (.75, .15, .62), (.95, .17, .82)], [.05, .05, .06], mat("8a6a44", 0.7), 10)
+    elif k == "tarta_frutos":
+        torno([(.55, -.32), (.86, -.2), (.95, .06), (.86, .1), (.8, .04)], costra, 28)
+        torno([(.02, .06), (.8, .06), (.8, .02)], mat("4a1428", 0.25), 32)
+        for i in range(24):
+            a, r = i * 2.4, .7 * math.sqrt((i + .5) / 24)
+            bola((math.cos(a) * r, math.sin(a) * r, .12), .13, mat(("a01838", "30206a", "c83050")[i % 3], 0.18), 2)
+    elif k == "vino_alba":
+        vid = mat("1c3420", 0.14, 0.2)
+        torno([(.34, -.9), (.4, -.84), (.4, .1), (.32, .34), (.14, .52), (.13, .92), (.17, .94), (.17, 1.0), (.11, 1.0)], vid)
+        torno([(.408, -.55), (.408, -.05)], mat("e0d0a8", 0.8), 32)
+        torno([(.413, -.36), (.413, -.24)], mat("8a1c38", 0.6), 32)
+        torno([(.1, .98), (.12, 1.12), (.08, 1.14)], mat(CORCHO, 0.9))
+        torno([(.18, .66), (.18, .94)], mat("8a1c38", 0.45), 24)
+    elif k in ("pergamino_saber", "pergamino_lucidez", "pergamino_fortuna"):
+        tono = {"pergamino_saber": "c03a2a", "pergamino_lucidez": "2f62d0", "pergamino_fortuna": "d8a020"}[k]
+        papel, palo = mat("e6d4a4", 0.85), mat("6a4428", 0.5)
+        caja((0, .02, 0), (.62, .02, .62), papel)
+        for z in (-.68, .68):
+            tubo([(-.7, -.04, z), (.7, -.04, z)], [.14, .14], papel, 18)
+            tubo([(-.9, -.04, z), (.9, -.04, z)], [.06, .06], palo, 12)
+            for x in (-.92, .92):
+                bola((x, -.04, z), .1, mat(ORO, 0.3, 0.9), 2)
+        for i in range(5):
+            tubo([(-.44, -.01, .42 - i * .13), (.44 - (i % 2) * .2, -.01, .42 - i * .13)], [.018, .018], mat("5a4028", 0.8), 6)
+        bola((0, -.05, -.36), (.18, .06, .18), mat(tono, 0.35, 0.1, .3), 3)
+        cristal((0, -.12, -.46), (0, -.12, -.26), .06, mat("fff0d0", 0.2, 0, 1.4))
+    elif k == "clavos":
         m = mat("8a8e98", 0.4, 0.95)
         for x, a, z in ((-.45, .28, 0), (-.05, -.05, .08), (.38, -.35, -.04)):
             d = Vector((math.sin(a), 0, math.cos(a)))

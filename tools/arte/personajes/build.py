@@ -26,6 +26,37 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 OUT = f"{ROOT}/assets/models/chars"
 META = "/tmp/criaturas/meta"  # formato que lee criaturas/godot_build.gd (se reusa tal cual)
 MAX_TRIS = 13700
+# Vecinos sin cara propia: la cabeza, el pelo y la barba los pone el juego (caras.py + src/actors/aspecto.gd).
+# El cuerpo toma el cuello y el cráneo de una cara neutra, así cualquiera de las 24 le calza.
+CARA_NEUTRA = dict(herrero_bram="teo", anciana_ysra="abril", tabernera_lio="abril", mercader_tobias="teo", exploradora_nara="abril",
+                   guardia="teo", aldeano="teo", aldeana="abril", sacerdote_orden="teo", maga_circulo="abril", ingeniera_liga="abril",
+                   erudito="teo")
+PIEL_NEUTRA = "b98d76"  # las manos y el escote se hornean así y el juego los vira al tono de la cara puesta
+
+
+def cuello_comun(cid, V, J):
+    """Lleva cuello y cabeza del cuerpo a los de la cara neutra (misma malla de MakeHuman). Devuelve (V, cara)."""
+    import caras
+    cara = caras.Cabeza(CARA_NEUTRA[cid])
+    cara.corrida = J["head"] - cara.ref["head"]
+    t = geo.smooth(-0.085, -0.015, V[:, 2] - J["head"][2]) * geo.smooth(0.15, 0.10, np.abs(V[:, 0]))
+    return V + (cara.morph + cara.corrida - V) * t[:, None], cara
+
+
+def sin_cabeza(ctx):
+    """Saca cara y pelo; lo que se lleva puesto en la cabeza queda como pieza aparte."""
+    fuera = [m for m in ctx.parts if m.style["kind"] in ("hair", "eye") or m.name == "tie"]
+    ctx.parts = [m for m in ctx.parts if not any(m is f for f in fuera)]
+    for m in ctx.parts:
+        if m.style["kind"] == "skin":
+            m.style["color"], m.grupo = PIEL_NEUTRA, "piel"
+            if m.name == "head":  # queda el escote, un poco hundido: por encima va el cuello de la cara
+                z = m.V[:, 2] - ctx.neck_z
+                m.offset(-0.0025 - 0.0075 * geo.smooth(-0.05, -0.02, z))
+                m.clip(np.maximum(m.V[:, 2] - ctx.neck_z + 0.014, np.abs(m.V[:, 0]) - 0.10))
+                m.budget = 420
+        elif m.W[:, BONES.index("head")].mean() > 0.8:
+            m.grupo = "sombrero"
 
 
 def mesh_data(name, V, F, UV):
@@ -219,10 +250,15 @@ def make(cid, spec, tex_size=1024, paint_size=2048):
                        ex + "mouth-compression": 0.25, **morph.get("detail", {})}
     V = mh.morph(**morph)
     V, J, Wm, Wmh = rig.build(V, spec["height"], **spec.get("rig", {}))
+    cara = None
+    if cid in CARA_NEUTRA:
+        V, cara = cuello_comun(cid, V, J)
     ctx = geo.Ctx(V, J, Wm, Wmh, detail_seed=spec.get("seed", 1))
     ctx.extra_bones = {}
     ctx.clips = clips()
     spec["fn"](ctx)
+    if cara:
+        sin_cabeza(ctx)
     for m in ctx.parts:
         if m.style.get("kind") == "skin":
             m.style["face"] = dict(mouth=ctx.mouth.tolist(), eyes={s: ctx.eye[s][0].tolist() for s in "lr"},
@@ -247,6 +283,12 @@ def make(cid, spec, tex_size=1024, paint_size=2048):
         print(sorted(agg.items(), key=lambda x: -x[1]))
     uvs, luvs, rots = pack(lows)
     ob, arm = assemble(cid, lows, uvs, J, ctx.extra_bones)
+    if cara:
+        grupos = ["", "piel", "sombrero"]
+        for g in grupos[1:]:
+            ob.data.materials.append(bpy.data.materials.new(f"char_{cid}_{g}"))
+        ob.data.polygons.foreach_set("material_index", np.concatenate(
+            [np.full(len(m.F), grupos.index(getattr(alta, "grupo", "")), np.int32) for m, alta in zip(lows, ctx.parts)]))
     low = loop_data(ob, uvs, luvs, rots)
     height = float(max(m.V[:, 2].max() for m in ctx.parts))
     maps = tex.bake(low, ctx.parts, paint_size, height,
@@ -259,8 +301,42 @@ def make(cid, spec, tex_size=1024, paint_size=2048):
                 bones=list(arm.data.bones.keys()), mouth=ctx.mouth.tolist(), chest_z=float(J["chest"][2]) + 0.1,
                 anims=spec.get("anims", {}), springs=[b for b in ctx.extra_bones], tex=tex_size,
                 clips=anim.char_clips(J, clips(), spec.get("anims"), spec.get("enemy", False), opening))
+    ob["cara"] = CARA_NEUTRA.get(cid, "")
+    ob["corrida"] = cara.corrida.tolist() if cara else (0.0, 0.0, 0.0)
     print(f"{cid}: {tris} tris, {len(ctx.parts)} piezas, {time.time() - t0:.0f}s")
     return ob, arm, maps, meta
+
+
+def sombrero_a_medida(ob):
+    """Separa el sombrero y le da una forma por cada cara, como al pelo: calza en todas."""
+    import caras
+    bpy.ops.object.select_all(action="DESELECT")
+    ob.select_set(True)
+    bpy.context.view_layer.objects.active = ob
+    antes = set(bpy.data.objects)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.separate(type="MATERIAL")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    salen = [ob] + [o for o in bpy.data.objects if o not in antes]
+    for o in salen:
+        mat = o.material_slots[o.data.polygons[0].material_index].material.name
+        o.name = mat.removeprefix("char_")
+        o.data.name = o.name
+        if not mat.endswith("_sombrero"):
+            continue
+        base = caras.Cabeza(ob["cara"])
+        V = np.array([v.co for v in o.data.vertices]) - np.array(ob["corrida"])
+        o.shape_key_add(name="Basis", from_mix=False)
+        for otra in caras.CARAS:
+            if otra == base.id:
+                continue
+            c = caras.Cabeza(otra)
+            caras.indices(base, c)
+            k = o.shape_key_add(name=f"cara_{otra}", from_mix=False)
+            k.data.foreach_set("co", (caras.atar(V, base, c) + np.array(ob["corrida"])).astype(np.float32).reshape(-1))
+            k.value = 0.0
+    return salen
 
 
 def write_import(path, normal):
@@ -279,16 +355,20 @@ def export(cid, ob, arm, maps, meta):
         p = f"{OUT}/{cid}_{k}.png"
         tex.save(p, img)
         write_import(p, k == "normal")
+    salen = sombrero_a_medida(ob) if ob["cara"] else [ob]
     # frente -Y -> +Y (Godot -Z)
     R = Matrix.Rotation(math.pi, 4, "Z")
-    ob.data.transform(R)
+    for o in salen:
+        o.data.transform(R, shape_keys=True)
     arm.data.transform(R)
     bpy.ops.object.select_all(action="DESELECT")
-    ob.select_set(True)
+    for o in salen:
+        o.select_set(True)
     arm.select_set(True)
     bpy.ops.export_scene.gltf(filepath=f"{OUT}/{cid}.glb", use_selection=True, export_format="GLB",
                               export_tangents=True, export_animations=False, export_materials="EXPORT",
-                              export_image_format="NONE", export_def_bones=False, export_skins=True)
+                              export_image_format="NONE", export_def_bones=False, export_skins=True,
+                              export_morph=True, export_morph_normal=False)
     # ejes de Godot: frente -Z, Y arriba
     g = lambda x, y, z: [round(float(-x), 4), round(float(z), 4), round(float(y), 4)]
     mx, my, mz = meta["mouth"]

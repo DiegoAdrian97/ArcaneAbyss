@@ -54,6 +54,7 @@ rewards = {
 "xp": 674
 }
 prerequisites = Array[StringName]([&"m2_fractura"])
+min_level = 6
 id = &"e1_zaino"
 display_name = "El Zaino"
 description = "El caballo de Jacinta saltó la cerca y no volvió. Ella dice que se fue a pensar."

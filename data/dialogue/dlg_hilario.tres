@@ -1,0 +1,140 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_fl3gc"]
+
+[resource]
+script = ExtResource("1_fl3gc")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "m3_runa",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v21_girasoles",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "v21_girasoles",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "flores",
+"text": "¿Qué les pasa a los girasoles?"
+}, {
+"conditions": [{
+"id": "v21_girasoles",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [],
+"next": "decidir",
+"text": "Sobre el espantapájaros."
+}, {
+"conditions": [],
+"effects": [],
+"next": "sur",
+"text": "¿Qué hay para el sur?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Seguí nomás."
+}],
+"speaker": "Hilario, chacarero",
+"text": "Decime."
+}, {
+"id": "flores",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "v21_girasoles",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Lo reviso."
+}, {
+"conditions": [],
+"effects": [],
+"next": "sacar",
+"text": "¿Probaste sacarlo?"
+}],
+"speaker": "Hilario, chacarero",
+"text": "Miran para el otro lado. De día, al piso, como chicos en penitencia. De noche se dan vuelta los trescientos a la vez y miran al espantapájaros. Yo no lo puse. Nadie lo puso."
+}, {
+"id": "sacar",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "v21_girasoles",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Lo reviso."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Tiene buen gusto."
+}],
+"speaker": "Hilario, chacarero",
+"text": "Una vez. A la mañana estaba en el mismo lugar, con mi sombrero."
+}, {
+"id": "decidir",
+"options": [{
+"conditions": [{
+"id": "v21_girasoles",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "v21_girasoles",
+"type": "choice",
+"value": "quemar"
+}],
+"next": "",
+"text": "Quemalo."
+}, {
+"conditions": [{
+"id": "v21_girasoles",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "v21_girasoles",
+"type": "choice",
+"value": "dejar"
+}],
+"next": "",
+"text": "Dejale el sombrero. Cuidaba lo que había abajo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Dejame pensarlo."
+}],
+"speaker": "Hilario, chacarero",
+"text": "Se quedó quieto, pero sigue ahí. Con mi sombrero. Vos dirás."
+}, {
+"id": "sur",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Gracias."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "¿Y si te pagan mucho?"
+}],
+"speaker": "Hilario, chacarero",
+"text": "Un campo donde se mataron dos ejércitos y no se enteró ninguno. No araré ahí ni que me paguen. Bueno, depende cuánto."
+}])
+id = &"dlg_hilario"
+display_name = "Hilario, chacarero"

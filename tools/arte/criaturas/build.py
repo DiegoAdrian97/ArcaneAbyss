@@ -15,7 +15,8 @@ MODULES = dict(acechador="acechador", guardian="guardian", esbirro_oseo="esbirro
                espectro="espectro", invocador="invocador", custodio="custodio",
                madre_ecos="madre", coloso_prismatico="coloso", gran_inquisidor="inquisidor",
                primer_arcanista="arcanista", dragon="dragon",
-               caballo="monturas", buey="monturas", pantera="monturas", grifo="grifo")
+               caballo="monturas", buey="monturas", pantera="monturas", grifo="grifo",
+               potro="salvajes", toro="salvajes", fiera="salvajes", ciervo="salvajes", cierva="salvajes")
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]

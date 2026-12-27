@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/maga_circulo.tscn"
+merchant = true
+stock = Array[StringName]([&"tunica_cabeza_1", &"tunica_torso_1", &"tunica_cabeza_2", &"tunica_torso_2", &"tunica_manos_2", &"tunica_piernas_2", &"tunica_botas_2", &"tunica_cabeza_3", &"tunica_torso_3", &"tunica_cabeza_4", &"tunica_torso_4", &"tunica_manos_4", &"tunica_piernas_4", &"tunica_botas_4", &"baston_glacial", &"baston_ceniza", &"varita_cristal", &"grimorio", &"orbe"])
+stock_size = 12
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_tunicas"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_tunicas"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_tunicas"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_tunicas"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_tunicas"
+}])
+greetings = {
+1: ["El hilo está rezado. El ruedo, no.", "No es un vestido. Bueno, sí. Pero con runas."],
+10: ["Se te quemó la manga. Otra vez."],
+25: ["Con esto puesto el maná se queda quieto."],
+50: ["Cosí esta pensando en alguien como vos. No hay nadie como vos, así que sobró tela."]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"amina",
+&"color": &"negro",
+&"pelo": &"pelo_rodete",
+&"sombrero": false
+}
+id = &"eulalia"
+display_name = "Eulalia, tejedora de túnicas"

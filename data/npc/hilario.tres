@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_7femr"]
+
+[resource]
+script = ExtResource("1_7femr")
+region = &"valle"
+dialogue = &"dlg_hilario"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+aspecto = {
+&"barba": &"barba_larga",
+&"canas": 0.6,
+&"cara": &"osvaldo",
+&"color": &"gris",
+&"pelo": &"pelo_corto",
+&"sombrero": true
+}
+routine = Array[Dictionary]([{
+"anim": "sit",
+"hour": 0,
+"point": "trigal_mesa"
+}, {
+"anim": "work",
+"hour": 6,
+"point": "trigal_era"
+}, {
+"anim": "sit",
+"hour": 12,
+"point": "trigal_mesa"
+}, {
+"anim": "work",
+"hour": 14,
+"point": "trigal_era"
+}, {
+"anim": "sit",
+"hour": 20,
+"point": "trigal_mesa"
+}])
+greetings = {
+1: ["Cuidado con el trigo. Pisado no vale, y no vale mucho sin pisar."],
+10: ["Tenés pinta de no haber plantado nada nunca. Se arregla."],
+25: ["El año pasado cosechamos ceniza. Este año, un poco menos."],
+50: ["Mis hijos se fueron a las Agujas. Mandan saludos y ninguna mano."],
+"extra": [{
+"conditions": [{
+"id": "v21_girasoles",
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Miran al sol otra vez. Me da un poco de envidia."]
+}, {
+"conditions": [],
+"hours": [20, 6],
+"lines": ["¿Los ves? Ahí están, mirándolo."]
+}]
+}
+id = &"hilario"
+display_name = "Hilario, chacarero"

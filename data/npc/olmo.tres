@@ -36,5 +36,13 @@ greetings = {
 "lines": ["Después de lo de la plaza vendí todos los escudos. Quedan estos, con abolladura."]
 }]
 }
+aspecto = {
+&"barba": &"barba_larga",
+&"canas": 0.0,
+&"cara": &"bruno",
+&"color": &"castano",
+&"pelo": &"pelo_atras",
+&"sombrero": false
+}
 id = &"olmo"
 display_name = "Olmo, armero"

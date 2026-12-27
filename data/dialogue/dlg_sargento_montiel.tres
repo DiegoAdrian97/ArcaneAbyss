@@ -1,0 +1,176 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_1x1c0"]
+
+[resource]
+script = ExtResource("1_1x1c0")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "que",
+"text": "¿Qué pasó acá?"
+}, {
+"conditions": [{
+"id": "m4_cripta",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v23_batalla",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "v23_batalla",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "ayuda",
+"text": "¿Puedo ayudar?"
+}, {
+"conditions": [{
+"id": "v23_batalla",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "fin",
+"text": "Terminó, sargento."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No soy soldado."
+}],
+"speaker": "Sargento Montiel",
+"text": "Descansá, soldado."
+}, {
+"id": "que",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "gano",
+"text": "¿Quién ganó?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo siento."
+}],
+"speaker": "Sargento Montiel",
+"text": "Dos señores se pelearon por un puente que se llevó el río a la semana. Nosotros ya estábamos formados. Empezó a las cuatro de la tarde. Todavía son las cuatro."
+}, {
+"id": "gano",
+"options": [{
+"conditions": [{
+"id": "m4_cripta",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v23_batalla",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "v23_batalla",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "ayuda",
+"text": "A ver si lo averiguo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No importa."
+}],
+"speaker": "Sargento Montiel",
+"text": "Eso pregunto yo."
+}, {
+"id": "ayuda",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "v23_batalla",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Hecho."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Suena mal."
+}],
+"speaker": "Sargento Montiel",
+"text": "Hay una bandera en cada campamento. Traé las dos y plantalas en la misma piedra. Se van a enojar todos a la vez, que es la única manera de que se cansen a la vez."
+}, {
+"id": "fin",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "mentira",
+"text": "Ustedes."
+}, {
+"conditions": [],
+"effects": [],
+"next": "noche",
+"text": "Nadie, sargento. Se hizo de noche."
+}],
+"speaker": "Sargento Montiel",
+"text": "¿Y? ¿Quién ganó?"
+}, {
+"id": "mentira",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_montiel_final",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Descanse."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_montiel_final",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "No mentía del todo."
+}],
+"speaker": "Sargento Montiel",
+"text": "Mentís bien. Se agradece. Tomá, era para el vencedor."
+}, {
+"id": "noche",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_montiel_final",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Descanse, sargento."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_montiel_final",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Buenas noches, sargento."
+}],
+"speaker": "Sargento Montiel",
+"text": "Noche. Mirá vos. Hacía tanto que no era de noche. Tomá, no lo voy a necesitar."
+}])
+id = &"dlg_sargento_montiel"
+display_name = "Sargento Montiel"

@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_wsrqm"]
+
+[resource]
+script = ExtResource("1_wsrqm")
+region = &"ciudad"
+faction = &"liga_artesanos"
+dialogue = &"dlg_remedios"
+scene_path = "res://assets/models/chars/tabernera_lio.tscn"
+aspecto = {
+&"barba": &"",
+&"canas": 0.2,
+&"cara": &"isela",
+&"color": &"caoba",
+&"pelo": &"pelo_corona",
+&"sombrero": false
+}
+routine = Array[Dictionary]([{
+"anim": "sit",
+"hour": 0,
+"point": "villa_mesa"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "villa_prensa"
+}, {
+"anim": "sit",
+"hour": 13,
+"point": "villa_mesa"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "villa_prensa"
+}, {
+"anim": "sit",
+"hour": 20,
+"point": "villa_mesa"
+}])
+greetings = {
+1: ["Villa Alba. Vino tinto, vino blanco y vino que todavía no sabe lo que es."],
+10: ["Probá éste. Si te arde, es el bueno."],
+25: ["La uva escucha. Por eso no hablo de plata acá."],
+50: ["Te sirvo en la copa grande. La chica es para los que piensan volver a pie."],
+"extra": [{
+"conditions": [{
+"id": "a21_cosecha",
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["Tres barriles, llenos. Y ni una pregunta mía, como prometí."]
+}]
+}
+id = &"remedios"
+display_name = "Remedios Alba"

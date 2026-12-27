@@ -1,0 +1,258 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_jlg7g"]
+
+[resource]
+script = ExtResource("1_jlg7g")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "e4_heraldo",
+"type": "quest_step",
+"value": "hablar"
+}],
+"effects": [],
+"next": "alas",
+"text": "¿Qué volvió a los Altos?"
+}, {
+"conditions": [{
+"id": "e4_heraldo",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "alas_fin",
+"text": "Me dejó subir."
+}, {
+"conditions": [{
+"id": "m2_fractura",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v25_miradores",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "v25_miradores",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "agujeros",
+"text": "¿Qué le falta al mapa?"
+}, {
+"conditions": [{
+"id": "v25_miradores",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "dictar",
+"text": "Miré desde los cinco."
+}, {
+"conditions": [{
+"id": "m3_runa",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v24_musica",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "v24_musica",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "hongos",
+"text": "¿Qué dice acá: \"no acercarse, desafinan\"?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "lugares",
+"text": "¿Adónde vale la pena ir?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Sigo mi camino."
+}],
+"speaker": "Evaristo, cartógrafo",
+"text": "¿Perdido? Yo también, pero con método."
+}, {
+"id": "agujeros",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "v25_miradores",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Me gusta caminar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Me gusta sentarme."
+}],
+"speaker": "Evaristo, cartógrafo",
+"text": "Las alturas. Hay cinco catalejos viejos, de cuando el valle tenía guardia. Yo subo una escalera y me despido de la familia. Mirá por los cinco y contame qué ves; yo pongo la tinta."
+}, {
+"id": "dictar",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "firma",
+"text": "Se ve el Salto, el Trigal y el humo de las Carboneras."
+}, {
+"conditions": [],
+"effects": [],
+"next": "firma",
+"text": "Se ve que el valle es más grande que tu mapa."
+}],
+"speaker": "Evaristo, cartógrafo",
+"text": "Dale. Despacio, que la tinta es cara. ¿Desde el Templo se ve el Salto?"
+}, {
+"id": "firma",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_evaristo_mapa",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Que quede bien escrito."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_evaristo_mapa",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Chiquito está bien."
+}],
+"speaker": "Evaristo, cartógrafo",
+"text": "Más grande. Sí. Eso pensaba. Tomá, y tu nombre va en la esquina, chiquito, donde van los que hicieron el trabajo."
+}, {
+"id": "hongos",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "v24_musica",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a callarlos."
+}, {
+"conditions": [],
+"effects": [],
+"next": "cantan",
+"text": "¿Qué cantan?"
+}],
+"speaker": "Evaristo, cartógrafo",
+"text": "El Hongal, pasando el Salto. Hongos altos como casas. Tres cantan, y mal. El que se queda a escuchar se queda, punto. Si alguien los callara, yo podría dibujar esa esquina sin algodón en las orejas."
+}, {
+"id": "cantan",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "v24_musica",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Después."
+}],
+"speaker": "Evaristo, cartógrafo",
+"text": "Una de cuna. Debajo tiene que haber una caja de música. Alguien se la olvidó y el bosque se la aprendió."
+}, {
+"id": "lugares",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Buen plan."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Demasiado aire libre."
+}],
+"speaker": "Evaristo, cartógrafo",
+"text": "Al oeste, el Salto del Pardo; llevá abrigo. Al norte, la Torre de los Cuervos; no lleves nada que brille. Al este, el Trigal y el Templo. Al sur, un esqueleto que ocupa tres hojas del cuaderno."
+}, {
+"id": "alas",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_evaristo_grifo",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Llego antes que ellos."
+}, {
+"conditions": [],
+"effects": [],
+"next": "alas_mas",
+"text": "¿Muerde?"
+}],
+"speaker": "Evaristo, cartógrafo",
+"text": "Un grifo. Cincuenta años sin uno. Ahora que el valle está en paz, volvió a anidar en los Altos del Pardo, donde nace el río. Lo malo es que los bandoleros también lo vieron, y pagan bien los huevos."
+}, {
+"id": "alas_mas",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_evaristo_grifo",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Llego antes que ellos."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo pienso."
+}],
+"speaker": "Evaristo, cartógrafo",
+"text": "A mí me mordió el cuaderno. Seguí las plumas, cuidale el nido y ofrecele la mano abierta. La que menos uses."
+}, {
+"id": "alas_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_evaristo_alas",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Nos vemos desde arriba."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_evaristo_alas",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Cuidame a la vieja."
+}],
+"speaker": "Evaristo, cartógrafo",
+"text": "Rompo todos los mapas y empiezo de nuevo. Con eso pasás por arriba del desfiladero. Del otro lado está la Ciudad de las Agujas: ahí te van a explicar lo que sos, con palabras largas. Andá. En el valle ya no queda nada que te necesite."
+}])
+id = &"dlg_evaristo"
+display_name = "Evaristo, cartógrafo"

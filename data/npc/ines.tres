@@ -18,5 +18,13 @@ greetings = {
 25: ["Si entra algo raro, sos vos. Y te dejo pasar igual."],
 50: ["Abrí las dos hojas. Por las dudas."]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"sofia",
+&"color": &"castano",
+&"pelo": &"pelo_corto",
+&"sombrero": true
+}
 id = &"ines"
 display_name = "Cabo Inés"

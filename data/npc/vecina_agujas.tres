@@ -16,5 +16,13 @@ greetings = {
 25: ["Mirá quién pasea. Haceme acordar de no deberte nada."],
 50: ["No… no quiero problemas."]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"juana",
+&"color": &"caoba",
+&"pelo": &"pelo_largo",
+&"sombrero": false
+}
 id = &"vecina_agujas"
 display_name = "Vecina"

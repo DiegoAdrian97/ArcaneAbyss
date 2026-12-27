@@ -3,13 +3,17 @@ extends Node
 ## Rayo de 3 m con pequeña asistencia; además atrae el botín automático.
 
 const RANGE := 3.0
+const SADDLE_RANGE := 4.2 ## desde la silla se mira de más alto
 ## Coseno del cono de asistencia (~18°).
 const ASSIST := 0.95
 const PICKUP_RADIUS := 2.5
 const LAYER_WORLD := 1
 const LAYER_INTERACT := 1 << 5
 
-var target: Node
+## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
+var target: Node:
+	get:
+		return target if is_instance_valid(target) else null
 ## Se compara por id: un objeto liberado == null y el foco quedaba pegado.
 var _target_id := 0
 @onready var player: Player = get_parent() as Player
@@ -23,17 +27,27 @@ func _physics_process(delta: float) -> void:
 		EventBus.interaction_focus.emit(target)
 	_pickup(delta)
 
+func refocus() -> void:
+	_target_id = 0
+
 func interact() -> void:
-	if is_instance_valid(target):
-		target.call(&"interact", player)
+	if not is_instance_valid(target):
+		return
+	if player.riding.active() and not Riding.from_saddle(target): # baja y lo hace
+		if player.riding.flying:
+			EventBus.toast.emit("Bajá a tierra primero.", &"mal")
+			return
+		player.riding.dismount()
+	target.call(&"interact", player)
 
 func _usable(n: Object) -> bool:
 	return n is Node and (n as Node).has_method(&"interact") and (n as Node).get(&"enabled") != false
 
 func _find() -> Node:
 	var space := player.get_world_3d().direct_space_state
+	var reach := SADDLE_RANGE if player.riding.active() else RANGE
 	var eye := player.eye_position()
-	var q := PhysicsRayQueryParameters3D.create(eye, eye + player.aim_dir() * RANGE, LAYER_WORLD | LAYER_INTERACT, [player.get_rid()])
+	var q := PhysicsRayQueryParameters3D.create(eye, eye + player.aim_dir() * reach, LAYER_WORLD | LAYER_INTERACT, [player.get_rid()])
 	q.collide_with_areas = true
 	var hit := space.intersect_ray(q)
 	# Un usable apagado (marca de misión, cofre ya abierto) no tapa lo que hay detrás.
@@ -52,7 +66,7 @@ func _find() -> Node:
 		var at := a.global_position + Vector3.UP * ((a as Interactable).use_size.y * 0.5 if a is Interactable else 0.0)
 		var to := at - eye
 		var d := player.aim_dir().dot(to.normalized())
-		if to.length() <= RANGE and d > best_dot:
+		if to.length() <= reach and d > best_dot:
 			var los := PhysicsRayQueryParameters3D.create(eye, at, LAYER_WORLD, [player.get_rid()])
 			var wall := space.intersect_ray(los)
 			if wall.is_empty() or (wall.position as Vector3).distance_to(at) < 0.5:

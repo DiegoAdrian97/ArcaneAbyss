@@ -17,7 +17,7 @@ texts = {
 6: "Tu golpe pesado desentierra un ánima si no tenés ninguna y manda a todas a pegarle al mismo, en el acto y con cuatro veces su fuerza."
 }
 gear = true
-min_level = 7
+min_level = 30
 kind = &"animas"
 id = &"la_pala"
 display_name = "La Pala"

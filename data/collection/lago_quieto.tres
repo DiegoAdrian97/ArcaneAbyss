@@ -19,7 +19,7 @@ texts = {
 6: "Cada 10 s cae la helada: congela a todos a 7 m y les pegás 30 % más durante 4 s."
 }
 gear = true
-min_level = 17
+min_level = 45
 kind = &"hielo"
 id = &"lago_quieto"
 display_name = "Lago Quieto"

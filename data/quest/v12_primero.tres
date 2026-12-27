@@ -38,7 +38,7 @@ rewards = {
 "flags": {
 "valle_a_salvo": true
 },
-"items": ["conjunto", "conjunto", "rodela_custodio"],
+"items": ["abismo", "conjunto", "rodela_custodio"],
 "resources": {
 "esencia": 20,
 "fragmento_runa": 6,

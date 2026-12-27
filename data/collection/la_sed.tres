@@ -19,7 +19,7 @@ texts = {
 6: "Lo que te curarías de más se vuelve escudo de sangre, hasta el 25 % de tu vida. Si se rompe, estalla por el triple."
 }
 gear = true
-min_level = 9
+min_level = 15
 kind = &"sangrado"
 id = &"la_sed"
 display_name = "La Sed"

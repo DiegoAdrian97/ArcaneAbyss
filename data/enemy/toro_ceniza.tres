@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"toro_ceniza"
+display_name = "Toro cimarrón"
+archetype = &"humano"
+base_hp = 165.0
+base_damage = 14.0
+base_xp = 46.0
+armor = 14.0
+resists = Dictionary[StringName, float]({&"hielo": -15.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/toro.tscn"
+anim_map = Dictionary[StringName, StringName]({&"attack_a": &"call", &"attack_b": &"charge", &"attack_c": &"charge", &"taunt": &"call"})
+atuendo = {"tinte": Color(0.5, 0.45, 0.45, 1)}
+model_scale = 0.95
+move_speed = 1.3
+run_speed = 4.2
+sight_range = 17.0
+sight_angle = 130.0
+hearing_range = 12.0
+attack_range = 2.6
+retreat_hp = 0.0
+poise = 110.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"animal"])
+attacks = Array[Dictionary]([{"id": &"cornada", "shape": &"arc", "kind": &"melee", "anim": &"attack_a", "damage_mult": 0.95, "windup": 0.7, "recover": 0.9, "cooldown": 2.4, "range": 2.9, "element": &"fisico", "arc": 90, "knockback": 6.0, "stagger": 20.0}, {"id": &"embestida", "shape": &"charge", "kind": &"melee", "anim": &"attack_b", "damage_mult": 1.5, "windup": 1.0, "recover": 1.7, "cooldown": 6.0, "range": 16.0, "element": &"fisico", "min_range": 5.0, "speed": 13.0, "active": 1.2, "knockback": 10.0, "stagger": 40.0}])
+description = "Baja la cabeza y viene derecho. Corré para el costado, nunca para atrás."
+loot_table = &"arq_bestia"

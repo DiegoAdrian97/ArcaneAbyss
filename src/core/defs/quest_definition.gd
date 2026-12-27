@@ -20,6 +20,8 @@ extends Def
 @export var reward_choices: Array[Dictionary] = []
 ## Misiones que deben estar completas.
 @export var prerequisites: Array[StringName] = []
+## Nivel del personaje desde el que se ofrece (0 = cualquiera).
+@export var min_level: int = 0
 ## Empieza sola al cumplir prerequisitos.
 @export var auto_start: bool = false
 ## Repetible (contratos).

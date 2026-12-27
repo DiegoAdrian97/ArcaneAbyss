@@ -14,7 +14,10 @@ var character: CharacterState
 var world: WorldState
 var slot: int = 0
 ## Player (CharacterBody3D de src/player) o null.
-var player: CharacterBody3D
+## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
+var player: CharacterBody3D:
+	get:
+		return player if is_instance_valid(player) else null
 var in_combat: bool = false
 var stats := StatBlock.new()
 ## Mejoras temporales: id -> {stats: {stat: valor}, left: segundos}. No se guardan.
@@ -262,12 +265,12 @@ func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 
 func _on_died(_target: Combatant, hit: HitInfo) -> void:
 	var key := hit.spell.key if hit.spell else hit.origin_spell
-	if key != &"" and is_instance_valid(hit.source) and hit.source.faction == Combatant.Faction.PLAYER:
+	if key != &"" and character.runes.has(StringName(String(key).get_slice(".", 0))) and is_instance_valid(hit.source) and hit.source.faction == Combatant.Faction.PLAYER:
 		discover_spell(key)
 		character.grimoire[key][&"kills"] += 1
 
 func _on_spell_cast(spec: SpellSpec, caster: Combatant) -> void:
-	if caster and caster.faction == Combatant.Faction.PLAYER:
+	if caster and caster.faction == Combatant.Faction.PLAYER and character.runes.has(spec.element): # lo prestado no se aprende
 		discover_spell(spec.key)
 		character.grimoire[spec.key][&"casts"] += 1
 

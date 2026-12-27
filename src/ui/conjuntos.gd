@@ -99,6 +99,9 @@ func _show_detail() -> void:
 	var green: Color = UiKit.RARITY[&"conjunto"]
 	_detail.add_child(UiKit.wrap_label(col.display_name, UiKit.H2, green, 0.0, UiKit.display()))
 	_detail.add_child(UiKit.wrap_label("%s, desde el nivel %d" % [KINDS.get(col.kind, ""), col.min_level], UiKit.SMALL, UiKit.ASH))
+	var places := LootService.places_of(col.id) if col.gear else PackedStringArray()
+	if not places.is_empty():
+		_detail.add_child(UiKit.wrap_label("Cae más seguido en: " + ", ".join(places), UiKit.SMALL, UiKit.ASH))
 	_detail.add_child(UiKit.wrap_label(col.description, UiKit.BODY, UiKit.BONE, 0.0, UiKit.italic()))
 	var outfit := {}
 	for p: StringName in col.pieces:

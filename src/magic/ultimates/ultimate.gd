@@ -5,7 +5,10 @@ extends Node3D
 signal finished()
 
 var caster: SpellCaster
-var owner_c: Combatant
+## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
+var owner_c: Combatant:
+	get:
+		return owner_c if is_instance_valid(owner_c) else null
 var element: StringName
 ## Color, estado y sonido del elemento; damage = potencia base del portador.
 var spec: SpellSpec

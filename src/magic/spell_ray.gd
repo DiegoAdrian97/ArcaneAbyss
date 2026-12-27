@@ -6,7 +6,10 @@ const CHANNEL_TICK_MULT := 0.3
 ## Objetivos atravesados en línea.
 const PIERCE := {&"arcano": 3}
 
-var caster: Combatant
+## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
+var caster: Combatant:
+	get:
+		return caster if is_instance_valid(caster) else null
 var faction: Combatant.Faction
 var spec: SpellSpec
 var origin: Vector3

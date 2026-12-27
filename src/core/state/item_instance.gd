@@ -19,11 +19,14 @@ var rerolls: int = 0
 func definition() -> ItemDefinition:
 	return Database.get_def(&"item", base_id) as ItemDefinition
 
-## Nivel que hace falta para ponérselo. Nunca más que la potencia del objeto: lo que cae, se compra o se
-## fabrica a tu altura siempre te lo podés poner.
+## Cuántos niveles por encima del personaje puede estar lo que se pone.
+const AHEAD := 5
+
+## Nivel que hace falta para ponérselo. Nunca más que la potencia del objeto: lo que se compra o se fabrica a tu altura siempre
+## te lo podés poner, y lo que cae muy por encima espera en la bolsa.
 func required_level() -> int:
 	var d := definition()
-	return clampi(d.level_req, 1, maxi(1, level)) if d else 1
+	return clampi(maxi(d.level_req, level - AHEAD), 1, maxi(1, level)) if d else 1
 
 func legendary() -> LegendaryDefinition:
 	if legendary_id == &"":
@@ -55,7 +58,7 @@ func stat_totals() -> Dictionary[StringName, float]:
 	if d == null or broken():
 		return out
 	var up := Formulas.upgrade_mult(upgrade)
-	var by_level := Formulas.item_level_mult(level)
+	var by_level := Formulas.item_level_mult(level) * power()
 	for s: StringName in d.base_stats:
 		out[s] = out.get(s, 0.0) + d.base_stats[s] * up * (1.0 if Formulas.is_percent_stat(s) else by_level)
 	for a: Dictionary in affixes:
@@ -66,6 +69,15 @@ func stat_totals() -> Dictionary[StringName, float]:
 	if leg:
 		for s: StringName in leg.stats:
 			out[s] = out.get(s, 0.0) + leg.stats[s]
+	return out
+
+## Cuánto rinde por ser lo que es: la rareza, y en conjuntos y legendarios también de qué tramo de nivel son.
+func power() -> float:
+	var out: float = Formulas.RARITY_POWER.get(rarity, 1.0)
+	var col := LootService.set_of(definition())
+	var leg := legendary()
+	if col or leg:
+		out *= pow(Formulas.TIER_POWER, LootService.band_of(col.min_level if col else leg.min_level))
 	return out
 
 func to_dict() -> Dictionary:

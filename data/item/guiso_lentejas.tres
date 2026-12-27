@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+category = &"consumible"
+max_durability = 0
+value = 45
+max_stack = 10
+droppable = false
+icon_path = "res://assets/textures/iconos/guiso_lentejas.png"
+use_effects = {
+"seconds": 600.0,
+"stats": {
+"vida_max": 60.0
+}
+}
+id = &"guiso_lentejas"
+display_name = "Guiso de lentejas"
+description = "Diez minutos con la panza llena. El mundo pesa menos."

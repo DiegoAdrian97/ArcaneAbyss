@@ -10,6 +10,11 @@ extends Def
 @export var max_level: int = 100
 ## [{item, weight}]; vacío = todos los objetos droppable.
 @export var entries: Array[Dictionary] = []
+## En las tablas de zona: entre qué niveles está lo que cae ahí (0 = sin techo).
+@export var loot_min: int = 1
+@export var loot_max: int = 0
+## En las tablas de zona: los conjuntos que se encuentran más seguido ahí.
+@export var sets: Array[StringName] = []
 ## Probabilidad de que un enemigo común suelte objeto.
 @export var drop_chance: float = 0.12
 ## Oro mínimo (nivel 1).

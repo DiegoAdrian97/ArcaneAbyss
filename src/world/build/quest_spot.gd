@@ -29,6 +29,8 @@ const ANIMALS := {"caballo": &"caballo", "jaula": &"pantera", "grifo": &"grifo"}
 
 var _visual: Node3D
 var _animal: MountLook
+var _flight: FlightIn ## el grifo llega volando cuando el nido quedó a salvo
+var _waiting := false ## ya se miró una vez: lo que cambie de acá en más pasa delante tuyo
 var _lit: Node3D ## Lo que se enciende (faro, mástil) o se apaga (tumba) al usarlo.
 
 
@@ -282,15 +284,50 @@ func _refresh() -> void:
 	_visual.visible = not (is_done() and look in GONE)
 	# El animal se carga recién cuando alguien lo busca.
 	if ANIMALS.has(look):
-		soon = soon and not is_done()
+		soon = (wanted if look == "grifo" else soon) and not is_done() # el grifo no está hasta que toca
 		if soon and _animal == null:
 			_animal = MountLook.make(ANIMALS[look])
 			_visual.add_child(_animal)
 			_animal.loop(&"idle")
+			if look == "grifo" and _waiting:
+				_arrive()
 		if look != "jaula":
 			_visual.visible = soon
+	_waiting = true
+	if _flight != null:
+		enabled = false
 	if _lit:
 		_lit.visible = is_done() if look in LIGHTS_UP else not is_done()
+
+
+func _arrive() -> void:
+	var p := GameSession.player as Player
+	if not is_instance_valid(p):
+		return
+	_animal.top_level = true
+	_flight = FlightIn.new(FlightIn.start_for(global_position, p.look_yaw, 70.0), global_position, global_rotation.y)
+	_animal.global_transform = Transform3D(Basis.IDENTITY, _flight.from)
+	AudioService.play(&"montura_grifo", p.global_position)
+
+
+func _process(delta: float) -> void:
+	if _flight == null:
+		return
+	if not is_instance_valid(_animal):
+		_flight = null
+		return
+	var beat := int(_flight.t * 7.0)
+	_animal.global_transform = _flight.step(delta)
+	_animal.loop(_flight.clip(), _flight.clip_speed())
+	if int(_flight.t * 7.0) != beat and _flight.clip() == &"fly":
+		AudioService.play(&"aleteo", _animal.global_position)
+	if _flight.done():
+		_flight = null
+		_animal.top_level = false
+		_animal.transform = Transform3D.IDENTITY
+		_animal.once(&"land")
+		AudioService.play(&"aterrizaje", global_position)
+		_refresh()
 
 
 func _use(_player: Node) -> bool:

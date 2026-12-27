@@ -185,6 +185,7 @@ func test_19_wear_once() -> void:
 	GameSession.player = null
 
 func test_22_burn_kill_counts() -> void:
+	GameSession.unlock_rune(&"fuego") # lo prestado no se anota
 	var me := actor(P)
 	var spec := SpellFactory.build(&"fuego", &"proyectil")
 	var foe := actor(E, spec.damage + 1.0)

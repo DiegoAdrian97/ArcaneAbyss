@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_e3wl1"]
+
+[resource]
+script = ExtResource("1_e3wl1")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_v6",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Cuaderno del pescador",
+"text": "Los que pican de noche no son peces. Se comen la carnada y dejan el anzuelo atado con un moño, muy prolijo. Agradecen, creo. Ayer probé dejarles pan con manteca y a la mañana tenía el bote limpio, los nudos rehechos y un zapato que perdí de chico."
+}])
+id = &"nota_v6"
+display_name = "Cuaderno del pescador"
+description = "nota/valle"

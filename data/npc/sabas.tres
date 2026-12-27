@@ -34,5 +34,13 @@ greetings = {
 "lines": ["Los de la Liga hablan bien de usted. Raro en ellos hablar bien."]
 }]
 }
+aspecto = {
+&"barba": &"barba_candado",
+&"canas": 0.5,
+&"cara": &"kofi",
+&"color": &"negro",
+&"pelo": &"pelo_corto",
+&"sombrero": false
+}
 id = &"sabas"
 display_name = "Sabas, joyero"

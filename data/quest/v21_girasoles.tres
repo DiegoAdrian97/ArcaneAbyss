@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_0earf"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_ymwbv"]
+
+[sub_resource type="Resource" id="Resource_0earf"]
+script = ExtResource("2_ymwbv")
+id = &"mirar"
+text = "Revisá las tres hileras torcidas"
+type = &"interact"
+target = &"girasol_torcido"
+count = 3
+marker = &"trigal"
+
+[sub_resource type="Resource" id="Resource_ymwbv"]
+script = ExtResource("2_ymwbv")
+id = &"prender"
+text = "Prendé la vela del espantapájaros"
+type = &"interact"
+target = &"espantapajaros_trigal"
+hint = "Está solo, en medio del campo grande del norte."
+marker = &"trigal"
+
+[sub_resource type="Resource" id="Resource_edhvq"]
+script = ExtResource("2_ymwbv")
+id = &"huesos"
+text = "Devolvé a la tierra lo que salió de ella"
+type = &"kill"
+target = &"esbirro_oseo"
+count = 3
+marker = &"trigal"
+
+[sub_resource type="Resource" id="Resource_y61q3"]
+script = ExtResource("2_ymwbv")
+id = &"decidir"
+text = "Decidí qué hacer con el espantapájaros"
+type = &"choice"
+options = Array[Dictionary]([{
+"effects": [{
+"id": "espantapajaros_quemado",
+"type": "flag",
+"value": true
+}],
+"id": "quemar",
+"rewards": {
+"resources": {
+"oro": 200
+}
+},
+"text": "Quemarlo"
+}, {
+"effects": [{
+"id": "espantapajaros_amigo",
+"type": "flag",
+"value": true
+}],
+"id": "dejar",
+"rewards": {
+"reputation": {
+"liga_artesanos": 5
+},
+"resources": {
+"esencia": 6
+}
+},
+"text": "Dejarle un sombrero nuevo"
+}])
+marker = &"hilario"
+
+[resource]
+script = ExtResource("1_0earf")
+act = 0
+giver = &"hilario"
+region = &"valle"
+level = 8
+steps = Array[ExtResource("2_ymwbv")]([SubResource("Resource_0earf"), SubResource("Resource_ymwbv"), SubResource("Resource_edhvq"), SubResource("Resource_y61q3")])
+rewards = {
+"flags": {
+"trigal_despierto": true
+},
+"resources": {
+"esencia": 3,
+"hierba": 8,
+"oro": 230
+},
+"xp": 1325
+}
+prerequisites = Array[StringName]([&"m3_runa"])
+id = &"v21_girasoles"
+display_name = "Miran para el otro lado"
+description = "En el Trigal los girasoles dejaron de seguir al sol. De día miran al suelo y de noche miran al espantapájaros. Hilario tampoco duerme."

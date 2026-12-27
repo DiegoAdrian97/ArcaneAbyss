@@ -1,0 +1,270 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_rhol0"]
+
+[resource]
+script = ExtResource("1_rhol0")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "a11_caida",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "a20_catarata",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "a20_catarata",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "botellas",
+"text": "¿Qué encontraste?"
+}, {
+"conditions": [{
+"id": "a20_catarata",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "leido",
+"text": "Leí lo de atrás."
+}, {
+"conditions": [{
+"id": "a20_catarata",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "a25_circo",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "a25_circo",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "circo",
+"text": "¿Eso que se oye es música?"
+}, {
+"conditions": [{
+"id": "a25_circo",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "cerro",
+"text": "El circo cerró."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Linda vista."
+}],
+"speaker": "Nélida, botera",
+"text": "Levantá la voz."
+}, {
+"id": "botellas",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "a20_catarata",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Las busco."
+}, {
+"conditions": [],
+"effects": [],
+"next": "caso",
+"text": "Le haría caso."
+}],
+"speaker": "Nélida, botera",
+"text": "Tres botellas con la misma letra. Vi pasar las tres y no agarré ninguna, porque desde acá se leía: \"no suban\". Quedaron río abajo, entre las piedras. Quiero saber quién pide que no lo ayuden."
+}, {
+"id": "caso",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "a20_catarata",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Las busco."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Lo siento."
+}],
+"speaker": "Nélida, botera",
+"text": "Yo también, hasta que me acordé de que mi hermano escribía así las eses."
+}, {
+"id": "leido",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "bajo",
+"text": "Decía: \"Nélida, ya bajé. Los que suben son ellos.\""
+}, {
+"conditions": [],
+"effects": [],
+"next": "firma",
+"text": "No tenía firma."
+}],
+"speaker": "Nélida, botera",
+"text": "¿Era él?"
+}, {
+"id": "bajo",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_nelida_botellas",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Suerte, Nélida."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_nelida_botellas",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Empezá por El Último Escalón."
+}],
+"speaker": "Nélida, botera",
+"text": "Entonces bajó. Bajó y no me vio, el muy tonto, con esta lluvia de catarata. Tomá. Voy a ir a buscarlo a cada taberna, que es donde bajan todos."
+}, {
+"id": "firma",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_nelida_botellas",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Cuidate."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_nelida_botellas",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Perdón por no traer más."
+}],
+"speaker": "Nélida, botera",
+"text": "Él nunca firmaba. Decía que el río ya sabe. Tomá, te lo ganaste."
+}, {
+"id": "circo",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "a25_circo",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy en tu lugar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "payasos",
+"text": "No me gustan los payasos."
+}],
+"speaker": "Nélida, botera",
+"text": "El circo de los Pena, al sudoeste. A las nueve en punto, la banda. Hace veinte años que no hay banda. Yo tenía entrada para la última función y llovió. Quiero saber si se suspendió."
+}, {
+"id": "payasos",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "a25_circo",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Está bien, voy."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Otro día."
+}],
+"speaker": "Nélida, botera",
+"text": "A nadie. Por eso cobran."
+}, {
+"id": "cerro",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "aplauso",
+"text": "Tres números. Aplaudí al final."
+}, {
+"conditions": [],
+"effects": [],
+"next": "lluvia",
+"text": "Mejor que haya llovido."
+}],
+"speaker": "Nélida, botera",
+"text": "¿Hubo función?"
+}, {
+"id": "aplauso",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_nelida_circo",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Gracias."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_nelida_circo",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Valía la entrada."
+}],
+"speaker": "Nélida, botera",
+"text": "Era lo que faltaba, entonces. Tomá. Guardé la entrada veinte años; dejame que pague la tuya."
+}, {
+"id": "lluvia",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_nelida_circo",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "De nada."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_nelida_circo",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Guardá la entrada igual."
+}],
+"speaker": "Nélida, botera",
+"text": "Mirá vos. La única vez que me salvó el mal tiempo. Tomá."
+}])
+id = &"dlg_nelida"
+display_name = "Nélida, botera"

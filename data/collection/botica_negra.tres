@@ -19,7 +19,7 @@ texts = {
 6: "El quinto golpe a un envenenado le cobra de una vez todo el veneno que le quedaba, con 60 % de recargo."
 }
 gear = true
-min_level = 5
+min_level = 15
 kind = &"veneno"
 id = &"botica_negra"
 display_name = "La Botica Negra"

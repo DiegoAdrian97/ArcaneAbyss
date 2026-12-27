@@ -14,7 +14,7 @@ func _setup() -> void:
 func available() -> Array[StringName]:
 	var out: Array[StringName] = []
 	for q: QuestDefinition in Database.all(&"quest"):
-		if q.repeatable and (contracts.is_empty() or contracts.has(q.id)) and QuestService.can_start(q.id):
+		if q.repeatable and QuestPlaces.here(q) and (contracts.is_empty() or contracts.has(q.id)) and QuestService.can_start(q.id):
 			out.append(q.id)
 	return out
 

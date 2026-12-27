@@ -9,6 +9,7 @@ const STALLS := [[36.5, 49.5, "mercado_armas"], [42.0, 54.0, "mercado_botica"], 
 	[54.5, 38.0, ""], [47.5, 33.0, ""]]
 ## Solid part of each building: width, height, depth of the box that hides what is behind.
 const BODY := {"edificio_a": Vector3(7.6, 11.0, 7.6), "edificio_b": Vector3(8.4, 14.0, 7.6), "edificio_c": Vector3(9.4, 13.0, 8.6),
+	"edificio_d": Vector3(6.1, 13.0, 7.6), "edificio_e": Vector3(8.0, 10.0, 7.6),
 	"sede_orden": Vector3(12.4, 9.0, 17.0), "sede_circulo": Vector3(13.0, 8.0, 13.0), "sede_liga": Vector3(12.0, 6.6, 10.0),
 	"aguja_a": Vector3(5.0, 30.0, 5.0), "aguja_b": Vector3(6.0, 46.0, 6.0), "aguja_c": Vector3(10.0, 60.0, 10.0)}
 
@@ -44,12 +45,7 @@ func murallas() -> Node3D:
 				kit.add(p, kit.block(Vector3(3.4, 11.4, 3.6), "piedra_sillar"), x, z, yaw, -0.3, "Machon")
 				kit.add(p, kit.box(Vector3(3.8, 0.5, 4.0), "marmol_aguja"), x, z, yaw, 11.0, "Cornisa")
 			"puerta_ciudad":
-				var gate := kit.piece(p, [kind], x, z, yaw)
-				var bars := gate.find_child("reja", true, false) as Node3D
-				if bars != null:
-					bars.position.y += 4.6 # raised
-					for shape: Node in bars.find_children("*", "CollisionShape3D", true, false):
-						(shape as CollisionShape3D).disabled = true
+				kit.piece(p, [kind], x, z, yaw)
 				var out := Vector2(x, z).normalized()
 				for side: float in [-1.0, 1.0]:
 					var at := Vector2(x, z) - out * 6.0 + out.orthogonal() * side * 6.4
@@ -68,13 +64,30 @@ func murallas() -> Node3D:
 
 # ------------------------------------------------------------------ houses, halls and spires
 
+## Houses somebody else raises (PoiComercios).
+func _taken(_i: int) -> bool:
+	return false
+
+
 func barrios() -> Node3D:
 	var p := _poi("BarriosAgujas")
-	for b: Array in info["buildings"]:
+	for i in (info["buildings"] as Array).size():
+		if _taken(i):
+			continue
+		var b: Array = info["buildings"][i]
 		var kind: String = b[0]
 		var node := kit.piece(p, [kind], b[1], b[2], b[3])
 		var size: Vector3 = BODY[kind]
-		kit.occluder(p, size, b[1], b[2], b[3])
+		if kind.begins_with("edificio"):
+			node.set_meta(&"techo", quarter(b[1], b[2]))
+		if kind.begins_with("sede") or kind == "aguja_c": # you can go in: from inside, a whole box would hide the city past the door
+			if size.y > 10.0:
+				kit.occluder(p, Vector3(size.x, size.y - 7.0, size.z), b[1], b[2], b[3], 7.0)
+		elif kind.begins_with("edificio"): # the ground floor stands back behind the arcade: whoever is under it must keep seeing the street
+			var back := Basis(Vector3.UP, float(b[3])) * Vector3(0, 0, (size.z * 0.5 - 2.0) * 0.5)
+			kit.occluder(p, Vector3(size.x, size.y, size.z * 0.5 + 2.0), float(b[1]) + back.x, float(b[2]) + back.z, b[3])
+		else:
+			kit.occluder(p, size, b[1], b[2], b[3])
 		clear(b[1], b[2], maxf(size.x, size.z) * 0.72)
 		if kind.begins_with("sede") or kind == "aguja_c":
 			halls[kind] = p.position + node.position
@@ -84,9 +97,24 @@ func barrios() -> Node3D:
 	return p
 
 
+## Blue roofs by the Order, violet by the Circle, green by the League, red round the market.
+static func quarter(x: float, z: float) -> StringName:
+	return [[&"pizarra_azul", &"pizarra_violeta"], [&"pizarra_verde", &"pizarra_vino"]][int(z > 0.0)][int(x > 0.0)]
+
+
+## Is there nothing built within `room` metres of that point?
+func _open(x: float, z: float, room: float) -> bool:
+	for b: Array in info["buildings"]:
+		var size: Vector3 = BODY[b[0]] + Vector3(1.4, 0.0, 1.8) # BODY is what hides, a bit smaller than the walls
+		var at := Vector2(x - float(b[1]), z - float(b[2])).rotated(float(b[3]))
+		if Vector2(maxf(absf(at.x) - size.x * 0.5, 0.0), maxf(absf(at.y) - size.z * 0.5, 0.0)).length() < room:
+			return false
+	return true
+
+
 ## Lamps, planters and clutter along the avenues and the ring street.
 func _streets(p: Node3D) -> void:
-	for way: Vector2 in [Vector2(0, -1), Vector2(-1, 0), Vector2(1, 0)]:
+	for way: Vector2 in [Vector2(0, -1)]: # the east and west avenues belong to PoiComercios
 		var side := way.orthogonal()
 		for i in 5:
 			var s := 1.0 if i % 2 == 0 else -1.0
@@ -94,22 +122,123 @@ func _streets(p: Node3D) -> void:
 			_lamp(p, at.x, at.y)
 	for b: int in [18, 45, 72, 108, 126, 148, 212, 234, 252, 288, 315, 342]:
 		var a := deg_to_rad(b)
-		_lamp(p, sin(a) * 73.5, -cos(a) * 73.5)
+		if _open(sin(a) * 73.5, -cos(a) * 73.5, 0.8):
+			_lamp(p, sin(a) * 73.5, -cos(a) * 73.5)
+	# In the lanes: a lamp by one door in four, barrels and boxes by others, always against the wall.
+	var lanes: Array = info["buildings"]
+	var lit := 0
+	for i in lanes.size():
+		var b: Array = lanes[i]
+		if not String(b[0]).begins_with("edificio") or absf(b[2]) < 18.0 and absf(b[1]) > 38.0:
+			continue
+		var turn := Basis(Vector3.UP, float(b[3]))
+		var half: Vector3 = BODY[b[0]] * 0.5
+		var by := turn * Vector3((half.x - 0.1) * (1.0 if i % 2 == 0 else -1.0), 0, -half.z - 1.7)
+		var at := Vector2(float(b[1]) + by.x, float(b[2]) + by.z)
+		if not _open(at.x, at.y, 0.7) or at.length() < 40.0:
+			continue
+		if i % 4 == 0:
+			_lamp(p, at.x, at.y, lit % 3 != 2)
+			lit += 1
+		elif i % 4 == 2:
+			for k in 2:
+				var q := at + Vector2(turn.x.x, turn.x.z) * (k * 1.0 * (-1.0 if i % 2 == 0 else 1.0)) + Vector2(turn.z.x, turn.z.z) * 0.6
+				if _open(q.x, q.y, 0.5):
+					kit.piece(p, [["barril", "caja", "costal", "lena"][(i / 4 + k) % 4]], q.x, q.y, float(b[3]) + kit.rng.randf_range(-0.4, 0.4))
+					clear(q.x, q.y, 0.8)
 	# Clutter by the arcades: [model, x, z, yaw]
 	for q: Array in [["barril", -5.8, -52], ["barril", -5.6, -53.1], ["caja", 5.9, -61], ["costal", 5.8, -62.2], ["carro", 4.6, -75, 0.1],
-			["caja", -5.8, -83], ["barril", 5.8, -88], ["costal", -5.7, -70], ["barril", -58, 5.8], ["caja", -59.2, 5.9], ["carro", -71, -4.7, 1.6],
-			["costal", -80, 5.8], ["barril", -87, -5.8], ["lena", -48, -5.9], ["caja", 52, -5.8], ["barril", 53.2, -5.8], ["carro", 66, 4.7, 1.5],
-			["costal", 79, -5.8], ["barril", 88, 5.8], ["caja", 86.8, 5.9], ["barril", -66, -34], ["caja", -64.8, -33], ["lena", 64, -33],
+			["caja", -5.8, -83], ["barril", 5.8, -88], ["costal", -5.7, -70],
+			 ["barril", -66, -34], ["caja", -64.8, -33], ["lena", 64, -33],
 			["barril", 74, 30], ["barril", 73, 31.2], ["caja", 71, 33], ["carro", -74, 28, 0.6], ["heno", -76, 31], ["costal", -63, 43]]:
+		if not _open(q[1], q[2], 0.6):
+			continue
 		kit.piece(p, [q[0]], q[1], q[2], q[3] if q.size() > 3 else kit.rng.randf() * TAU)
 		clear(q[1], q[2], 0.8)
-	# Trees and beds in the gardens (tools/mundo/ciudad.py leaves earth there).
-	for g: Array in [[-60, -72, 1.0], [-74, -46, 0.9], [70, -34, 0.8], [38, -66, 0.8], [-68, 34, 0.8], [-31, 91, 0.9], [31, 91, 0.9], [-90, 24, 0.7],
-			[90, 24, 0.7], [-90, -24, 0.7], [90, -24, 0.7]]:
-		kit.scatter("arbol_bosque_b", g[0], g[1], g[2], -1.0, -0.1)
-		for i in 9:
-			kit.scatter(["arbusto_b", "flor_a", "helecho", "flor_b"][i % 4], g[0] + kit.rng.randf_range(-3.0, 3.0), g[1] + kit.rng.randf_range(-3.0, 3.0),
-				kit.rng.randf_range(0.5, 0.9))
+	for i in (info["patios"] as Array).size():
+		var g: Array = info["patios"][i]
+		_patio(p, i, Vector2(g[0], g[1]), g[2])
+	_street_names(p)
+
+
+## The small squares between the houses: a tree in its stone ring, a well, a fountain, a saint, somebody's washing.
+func _patio(p: Node3D, i: int, at: Vector2, room: float) -> void:
+	clear(at.x, at.y, room)
+	match i % 5:
+		0, 3:
+			var ring := Node3D.new()
+			ring.add_child(kit.cylinder(1.5, 1.35, 0.5, "piedra_tallada", Vector3.ZERO, 12), true)
+			ring.add_child(kit.cylinder(1.18, 1.18, 0.1, "corteza", Vector3(0, 0.45, 0), 12), true)
+			ring.add_child(kit.solid(Vector3(2.4, 0.55, 2.4)), true)
+			kit.add(p, ring, at.x, at.y, 0.0, 0.0, "Cantero")
+			kit.scatter(["arbol_bosque_b", "arbol_dorado", "cerezo", "arbol_bosque_c"][i % 4], at.x, at.y, 0.55 + (i % 3) * 0.06, i, 0.4)
+			for k in 3:
+				kit.scatter(["flor_a", "flor_b", "helecho"][k], at.x + cos(k * 2.1) * 0.8, at.y + sin(k * 2.1) * 0.8, 0.55, -1.0, 0.5)
+		1:
+			kit.piece(p, ["pozo"], at.x, at.y, i * 0.9, Callable(), 0.85)
+		2:
+			kit.piece(p, ["fuente" if room > 3.4 else "olla"], at.x, at.y, 0.0, Callable(), 0.62 if room > 3.4 else 1.0)
+		4:
+			kit.piece(p, ["estatua_llorona"], at.x, at.y, RegionKit.face(at.x, at.y, 0, 0))
+			clear(at.x, at.y, 1.4)
+	if room > 2.8:
+		var away := Vector2.from_angle(i * 2.4) * (room - 0.7)
+		if _open(at.x + away.x, at.y + away.y, 0.9):
+			_bench(p, at.x + away.x, at.y + away.y)
+		for k in 2:
+			var q := at + Vector2.from_angle(i * 2.4 + 2.2 + k * 0.45) * (room - 0.6)
+			if _open(q.x, q.y, 0.5):
+				kit.piece(p, [["barril", "caja", "costal", "heno", "carro"][(i + k) % 5]], q.x, q.y, i + k)
+				clear(q.x, q.y, 0.9)
+
+
+const STREET_NAMES := {"cuesta_del_sello": "Cuesta del Sello", "calle_del_clavo": "Calle del Clavo", "pasaje_mudo": "Pasaje Mudo", "calle_de_la_cera": "Calle de la Cera",
+	"cortada_del_vidriero": "Cortada del Vidriero", "pasaje_de_los_ciegos": "Pasaje de los Ciegos", "calle_violeta": "Calle Violeta", "calle_del_eclipse": "Calle del Eclipse",
+	"pasaje_del_compas": "Pasaje del Compás", "calle_de_las_lentes": "Calle de las Lentes", "cortada_de_la_tinta": "Cortada de la Tinta", "pasaje_del_reflejo": "Pasaje del Reflejo",
+	"calle_del_fuelle": "Calle del Fuelle", "pasaje_del_yunque": "Pasaje del Yunque", "calle_de_los_engranajes": "Calle de los Engranajes", "calle_larga": "Calle Larga",
+	"cortada_del_carbon": "Cortada del Carbón", "pasaje_de_la_rueda": "Pasaje de la Rueda", "calle_del_pan": "Calle del Pan", "pasaje_de_la_escama": "Pasaje de la Escama",
+	"calle_de_los_toneles": "Calle de los Toneles", "calle_ancha": "Calle Ancha", "cortada_del_molinillo": "Cortada del Molinillo", "pasaje_de_los_gatos": "Pasaje de los Gatos",
+	"ronda_norte": "Ronda del Norte", "ronda_este": "Ronda del Este", "ronda_sur": "Ronda del Sur", "ronda_oeste": "Ronda del Oeste"}
+
+
+## Every street says its name on the wall, at three houses along it.
+func _street_names(p: Node3D) -> void:
+	var used := {}
+	for id: String in STREET_NAMES:
+		var pts: Array = info["streets"][id]
+		for k: int in [0, pts.size() / 2, pts.size() - 1]:
+			var to := Vector2(pts[k][0], pts[k][1])
+			var best := -1
+			var least := 15.0
+			for i in (info["buildings"] as Array).size():
+				var b: Array = info["buildings"][i]
+				if not String(b[0]).begins_with("edificio") or used.has(i):
+					continue
+				var out := Basis(Vector3.UP, float(b[3])) * Vector3(0, 0, -6.8) # what its door looks at
+				var d := to.distance_to(Vector2(float(b[1]) + out.x, float(b[2]) + out.z))
+				if d < least:
+					best = i
+					least = d
+			if best < 0:
+				continue
+			used[best] = true
+			var b: Array = info["buildings"][best]
+			var plate := Node3D.new()
+			plate.add_child(kit.box(Vector3(1.9, 0.42, 0.06), "bronce", Vector3(0, 0, 0)), true)
+			plate.add_child(kit.box(Vector3(1.8, 0.33, 0.07), "madera_viga", Vector3(0, 0.045, 0)), true)
+			var l := Label3D.new()
+			l.text = STREET_NAMES[id]
+			l.font_size = 60
+			l.pixel_size = 0.0028
+			l.modulate = Color(0.96, 0.86, 0.62)
+			l.outline_size = 8
+			l.position = Vector3(0, 0.21, -0.045)
+			l.rotation.y = PI
+			l.double_sided = false
+			l.visibility_range_end = 30.0
+			plate.add_child(l, true)
+			kit.add(p, plate, float(b[1]), float(b[2]), float(b[3]), 0.0, "Chapa")
+			plate.position += Basis(Vector3.UP, float(b[3])) * Vector3((BODY[b[0]] as Vector3).x * 0.5 - 1.0, 4.35, -4.68)
 
 
 func _hall_spot(name: String, key: String, toward: String = "") -> Vector3:
@@ -204,7 +333,7 @@ func plaza() -> Node3D:
 	for q: Array in [["banco", 27, -13], ["banco", 27, 13], ["banco", -24, 17], ["banco", -23, -18]]:
 		_bench(p, q[1], q[2])
 	_plaza_life(p)
-	sign_post(p, 7.5, -31.5, [["Valle ↑", 0, -200], ["Marjal", -200, 0], ["Cordillera", 200, 0], ["Orden", -43, -39], ["Círculo", 42, -41]])
+	sign_post(p, 7.5, -31.5, [["Valle ↑", 0, -200], ["Marjal", -200, 0], ["Cordillera", 200, 0], ["Oficios →", 66, 0], ["Vidrieras", -66, 0], ["Orden", -43, -39], ["Círculo", 42, -41]])
 	sign_post(p, -8.0, 33.0, [["Mercado", 45, 43], ["Liga", -43, 37], ["Biblioteca", 0, 56], ["Los Callados", 104, 158]])
 	kit.trigger(p, "plaza_pozo", 0, 0, Vector3(78, 12, 78), "Plaza del Pozo")
 	(p.get_node("Zona_plaza_pozo") as Node3D).position = Vector3(0, -2, 0)
@@ -216,7 +345,7 @@ func plaza() -> Node3D:
 func _plaza_life(p: Node3D) -> void:
 	for i in 12:
 		var a := TAU * i / 12.0 + 0.13
-		var at := Vector2(cos(a), sin(a)) * 35.5
+		var at := Vector2(cos(a), sin(a)) * 32.6
 		if absf(at.x) < 8.0 or absf(at.y) < 8.0 or at.distance_to(Vector2(22, 54)) < 9.0 or at.distance_to(Vector2(-22, 54)) < 9.0:
 			continue
 		var ring := Node3D.new()

@@ -97,5 +97,13 @@ greetings = {
 "lines": ["Queda fuego para la fragua y para vos. Me arreglo."]
 }]
 }
+aspecto = {
+&"barba": &"barba_corta",
+&"canas": 0.14,
+&"cara": &"bruno",
+&"color": &"castano_oscuro",
+&"pelo": &"pelo_corto",
+&"sombrero": false
+}
 id = &"bram"
 display_name = "Bram"

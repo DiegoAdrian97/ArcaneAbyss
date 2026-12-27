@@ -56,6 +56,7 @@ func _next_wave() -> void:
 		if e == null:
 			continue
 		alive.append(e)
+		e.raider = true
 		e.combatant.died.connect(func(_h: HitInfo) -> void:
 			alive.erase(e)
 			if alive.is_empty():

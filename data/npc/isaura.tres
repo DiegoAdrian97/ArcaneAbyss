@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/maga_circulo.tscn"
+merchant = true
+stock = Array[StringName]([&"anillo_cobre", &"anillo_plata", &"anillo_hierro_frio", &"anillo_obsidiana", &"amuleto_hueso", &"amuleto_plata", &"amuleto_ambar", &"amuleto_prisma"])
+stock_size = 8
+services = Array[StringName]([&"encantamiento"])
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_encantos"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_encantos"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_encantos"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_encantos"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_encantos"
+}])
+greetings = {
+1: ["La runa se paga dos veces: ahora y cuando funcione.", "No toques esa. No, tampoco esa."],
+10: ["Tu anillo está aburrido. Lo puedo despertar."],
+25: ["Lo que llevás ya me habla solo."],
+50: ["Encantarte algo a vos es redundante."]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"isela",
+&"color": &"negro",
+&"pelo": &"pelo_largo",
+&"sombrero": false
+}
+id = &"isaura"
+display_name = "Isaura, encantadora"

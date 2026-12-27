@@ -179,4 +179,8 @@ static func restore(parent: Node, here: String) -> void:
 		else:
 			d.item = ItemInstance.from_dict(data)
 		d.uid = StringName(key)
-		spawn(parent, JsonUtil.vec3(e.get("pos")), d, false)
+		var at := JsonUtil.vec3(e.get("pos"))
+		if at.y < -500.0: # guardado antes de que cambiara el relieve
+			at.y = World.ground_y(at) + 0.4
+			e["pos"] = [at.x, at.y, at.z]
+		spawn(parent, at, d, false)

@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_e6kdp"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_6uwd7"]
+
+[sub_resource type="Resource" id="Resource_e6kdp"]
+script = ExtResource("2_6uwd7")
+id = &"espejos"
+text = "Orientá los tres espejos"
+type = &"interact"
+target = &"espejo_faro"
+count = 3
+marker = &"faro_sin_mar"
+
+[sub_resource type="Resource" id="Resource_6uwd7"]
+script = ExtResource("2_6uwd7")
+id = &"lampara"
+text = "Encendé la lámpara y aguantá lo que venga"
+type = &"interact"
+target = &"lampara_faro"
+hint = "Vienen por la luz. Son tres tandas."
+marker = &"faro_sin_mar"
+
+[sub_resource type="Resource" id="Resource_efneb"]
+script = ExtResource("2_6uwd7")
+id = &"decidir"
+text = "Decidí qué hacer con la luz"
+type = &"choice"
+options = Array[Dictionary]([{
+"effects": [{
+"id": "faro_prendido",
+"type": "flag",
+"value": true
+}],
+"id": "prendida",
+"rewards": {
+"items": ["anillo_obsidiana"],
+"resources": {
+"esencia": 10
+}
+},
+"text": "Dejarla prendida. Algo va a llegar"
+}, {
+"effects": [{
+"id": "faro_apagado",
+"type": "flag",
+"value": true
+}],
+"id": "apagada",
+"rewards": {
+"reputation": {
+"orden_sello": 10
+},
+"resources": {
+"oro": 600
+}
+},
+"text": "Apagarla antes de que llegue"
+}])
+marker = &"eliseo"
+
+[resource]
+script = ExtResource("1_e6kdp")
+act = 0
+giver = &"eliseo"
+region = &"ciudad"
+level = 32
+steps = Array[ExtResource("2_6uwd7")]([SubResource("Resource_e6kdp"), SubResource("Resource_6uwd7"), SubResource("Resource_efneb")])
+rewards = {
+"flags": {
+"faro_encendido": true
+},
+"items": ["conjunto"],
+"resources": {
+"fragmento_runa": 2,
+"oro": 900
+},
+"xp": 8610
+}
+prerequisites = Array[StringName]([&"a26_catalejos"])
+id = &"a22_faro"
+display_name = "El faro sin mar"
+description = "El faro alumbra una llanura seca hace cien años. Eliseo asegura que el mar está volviendo y que sería una vergüenza que lo encontrara a oscuras."

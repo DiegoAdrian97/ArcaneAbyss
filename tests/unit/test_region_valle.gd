@@ -61,10 +61,14 @@ func test_valle() -> void:
 	NavigationServer3D.map_set_cell_size(map, 0.4)
 	NavigationServer3D.map_set_cell_height(map, 0.2)
 	NavigationServer3D.map_set_active(map, true)
-	var nav := NavigationServer3D.region_create()
-	NavigationServer3D.region_set_use_async_iterations(nav, false)
-	NavigationServer3D.region_set_map(nav, map)
-	NavigationServer3D.region_set_navigation_mesh(nav, (region.get_node(^"Navegacion") as NavigationRegion3D).navigation_mesh)
+	var navs: Array[RID] = [] # la navegación viene en pedazos
+	for piece: NavigationRegion3D in region.find_children("Navegacion*", "NavigationRegion3D", false, false):
+		var nav := NavigationServer3D.region_create()
+		NavigationServer3D.region_set_use_async_iterations(nav, false)
+		NavigationServer3D.region_set_map(nav, map)
+		NavigationServer3D.region_set_navigation_mesh(nav, piece.navigation_mesh)
+		navs.append(nav)
+	ok(not navs.is_empty(), "sin navegación")
 	NavigationServer3D.map_force_update(map)
 
 	for entry: StringName in [&"inicio", &"cripta", &"sur", &"cruce"]:
@@ -95,6 +99,7 @@ func test_valle() -> void:
 			var local: Vector3 = (box[0] as Transform3D).affine_inverse() * (at + Vector3.UP)
 			var half: Vector3 = (box[1] as Vector3) * 0.5
 			ok(absf(local.x) > half.x or absf(local.y) > half.y or absf(local.z) > half.z, "spawner dentro de geometría: " + id)
-	NavigationServer3D.free_rid(nav)
+	for nav in navs:
+		NavigationServer3D.free_rid(nav)
 	NavigationServer3D.free_rid(map)
 	region.free()

@@ -49,6 +49,17 @@ def hand_at(c, side):
     return anim.idle_to_rest(c.J, c.clips, f"handslot.{side}")[0]
 
 
+def clava(c, side, *meshes):
+    """Bastón o lanza: se modela parado sobre el piso, con el eje en x=y=0. En `side` queda agarrado en el puño a la altura
+    ALTO_APOYO; andar.gd (`_apoya`) pone el puño ahí y deja el palo a plomo."""
+    p, alto = c.J[f"handslot.{side}"], ALTO_APOYO * c.J[f"upperarm.{side}"][2]
+    for m in meshes:
+        m.V = m.V + (p[0], p[1], p[2] - alto)
+
+
+ALTO_APOYO = 0.76
+
+
 def ring(c, name, style, z, r_in, r_out, drop=0.0, thick=0.012, lift=0.0, w="head", budget=420):
     """Ala de sombrero / yelmo: anillo elíptico alrededor del cráneo."""
     cy = c.skull[0][1]
@@ -126,20 +137,20 @@ def anciana_ysra(c):
     ropa.belt(c, st("leather", "2a201c"), height=0.045, off=0.028)
     # chal en capas
     ropa.cloak(c, under, bottom=c.hip_z - 0.08, off=0.04, open_a=0.5, flare=0.05, folds=0.012, budget=800)
-    c.loft("shawl", violet, c.sh_z + 0.085, c.chest_z - 0.06, off=0.075, nz=14, nu=64, flare=0.04, folds=0.012,
-           nfold=9, w=c.weights, grow=True, thick=0.008, budget=650, jag=0.05)
-    c.ellipsoid("brooch", st("metal", "b9b4a8"), c.front(0.0, c.sh_z - 0.02, 0.095), (0.026, 0.012, 0.026), "chest")
+    ropa.shawl(c, violet, bottom=c.chest_z - 0.05, off=0.035, jag=0.045, budget=750)
+    c.ellipsoid("brooch", st("metal", "b9b4a8"), c.front(0.0, c.sh_z - 0.055, 0.052), (0.024, 0.011, 0.024), "chest")
     pelo.cap(c, hairc, off=0.01, front=0.075, temple=0.03, budget=1200)
     pelo.bun(c, hairc, up=0.35, size=0.062)
     pts = [c.front(-0.085, c.eyes[2] - 0.05, 0.0) + (-0.01, 0.07, 0), c.front(-0.085, c.neck_z - 0.04, 0.03),
            c.front(-0.11, c.sh_z - 0.06, 0.11), c.front(-0.1, c.chest_z - 0.1, 0.1)]
     pelo.braid(c, hairc, pts, radius=0.024, tie=violet, turns=6)
-    # bastón: de la mano al piso
-    h = hand_at(c, "r")
+    # bastón nudoso, más alto que la mano
     wood = st("wood", "4a3626")
-    grab(c, "r", c.tube("cane", wood, [(h[0] - 0.02, h[1] - 0.05, 0.0), h + (0, -0.02, 0.0), h + (0, -0.02, 0.14)],
-                        [0.014, 0.018, 0.022], n=8, w="handslot.r"),
-         c.ellipsoid("cane_knob", st("metal", "b9b4a8"), h + (0, -0.02, 0.165), (0.03, 0.03, 0.034), "handslot.r"))
+    H = 1.34
+    clava(c, "r", c.tube("cane", wood, [(0.012, 0, 0.0), (-0.006, 0.004, 0.45), (0.0, 0.0, 0.9), (0.0, 0.0, 1.14), (0.010, -0.006, H)],
+                         [0.013, 0.016, 0.0165, 0.017, 0.024], n=10, w="handslot.r"),
+          c.ellipsoid("cane_knob", st("metal", "b9b4a8"), (0.012, -0.007, H + 0.03), (0.032, 0.032, 0.036), "handslot.r"),
+          c.tube("cane_ring", st("metal", "8a8478"), [(0.006, -0.003, H - 0.05), (0.008, -0.004, H - 0.02)], 0.026, n=10, w="handslot.r"))
 
 
 def tabernera_lio(c):
@@ -249,12 +260,10 @@ def guardia(c):
     dome(c, steel, z, off=0.022, extra=0.04)
     ring(c, "kettle", steel, z + 0.008, 0.014, 0.11, drop=0.045)
     pelo.cap(c, hairc, off=0.007, front=0.02, temple=0.0, budget=500)
-    h = hand_at(c, "r")
-    x, y = h[0] - 0.012, h[1] - 0.012
-    grab(c, "r", c.tube("shaft", st("wood", "5a4230"), [(x, y, 0.02), (x, y, 2.18)], 0.019, n=8, w="handslot.r"),
-         c.tube("socket", IRON, [(x, y, 2.12), (x, y, 2.22)], 0.028, n=8, w="handslot.r"),
-         c.tube("spearhead", st("metal", "8a8e96"), [(x, y, 2.2), (x, y, 2.29), (x, y, 2.46)], [0.02, 0.052, 0.002], n=4,
-                squash=0.25, up=(0, -1, 0), w="handslot.r"))
+    clava(c, "r", c.tube("shaft", st("wood", "5a4230"), [(0, 0, 0.0), (0, 0, 2.18)], 0.0165, n=10, w="handslot.r"),
+          c.tube("socket", IRON, [(0, 0, 2.12), (0, 0, 2.22)], 0.026, n=8, w="handslot.r"),
+          c.tube("spearhead", st("metal", "8a8e96"), [(0, 0, 2.2), (0, 0, 2.29), (0, 0, 2.46)], [0.02, 0.052, 0.002], n=4,
+                 squash=0.25, up=(0, -1, 0), w="handslot.r"))
 
 
 def aldeano(c):
@@ -476,15 +485,15 @@ def adepto_circulo(c):
     grab(c, "r", c.ellipsoid("orb", glow, h + (-0.02, -0.05, 0.02), (0.045, 0.045, 0.045), "handslot.r", nu=16, nv=10))
 
 
-def _f(height, female=False, old=0.0, muscle=0.0, weight=0.0, seed=1, wrinkles=None, enemy=False, anims=None, **detail):
+def _f(height, female=False, old=0.0, muscle=0.0, weight=0.0, seed=1, wrinkles=None, enemy=False, anims=None, puno="", **detail):
     d = {k.replace("__", "/").replace("_", "-"): v for k, v in detail.items()}
     return dict(height=height, seed=seed, wrinkles=old * 0.8 if wrinkles is None else wrinkles, enemy=enemy,
-                anims=anims or {}, morph=dict(female=female, old=old, muscle=muscle, weight=weight, ideal=0.5, detail=d))
+                anims=anims or {}, rig=dict(puno=puno), morph=dict(female=female, old=old, muscle=muscle, weight=weight, ideal=0.5, detail=d))
 
 
 CHARS = {
     "herrero_bram": dict(
-        fn=herrero_bram, height=1.90, seed=4, wrinkles=0.35,
+        fn=herrero_bram, height=1.90, seed=4, wrinkles=0.35, rig=dict(puno="r"),
         morph=dict(female=False, old=0.35, muscle=1.0, weight=0.5, height=0.0, ideal=0.5,
                    detail={"nose/nose-scale-horiz-incr": 0.6, "nose/nose-volume-incr": 0.5, "nose/nose-hump-incr": 0.5,
                            "forehead/forehead-trans-forward": 0.35, "eyebrows/eyebrows-trans-down": 0.5,
@@ -493,7 +502,7 @@ CHARS = {
                            "measure/measure-shoulder-dist-incr": 0.6, "measure/measure-upperarm-circ-incr": 0.6,
                            "measure/measure-lowerarm-length-incr": 0.0}),
         anims={"work": "work_martillo"}),
-    "anciana_ysra": dict(fn=anciana_ysra, **_f(1.80, True, old=1.0, muscle=-0.6, weight=-0.8, seed=2, wrinkles=1.0,
+    "anciana_ysra": dict(fn=anciana_ysra, **_f(1.80, True, puno="r", old=1.0, muscle=-0.6, weight=-0.8, seed=2, wrinkles=1.0,
         nose__nose_hump_incr=0.7, nose__nose_scale_vert_incr=0.5, cheek__cheek_bones_incr=0.8, cheek__cheek_volume_decr=0.8,
         head__head_oval=0.6, chin__chin_height_incr=0.4, neck__neck_scale_vert_incr=0.4)),
     "tabernera_lio": dict(fn=tabernera_lio, **_f(1.66, True, old=0.3, weight=1.0, seed=3, head__head_round=0.9,
@@ -504,7 +513,7 @@ CHARS = {
     "exploradora_nara": dict(fn=exploradora_nara, **_f(1.74, True, muscle=0.4, weight=-0.2, seed=6,
         head__head_invertedtriangular=0.5, cheek__cheek_bones_incr=0.6, nose__nose_point_up=0.5,
         eyes__eye_corner2_up=0.5, chin__chin_width_decr=0.3)),
-    "guardia": dict(fn=guardia, **_f(1.86, old=0.2, muscle=0.7, weight=0.25, seed=7, head__head_square=0.6,
+    "guardia": dict(fn=guardia, **_f(1.86, puno="r", old=0.2, muscle=0.7, weight=0.25, seed=7, head__head_square=0.6,
         chin__chin_prominent_incr=0.5, nose__nose_width2_incr=0.4)),
     "aldeano": dict(fn=aldeano, **_f(1.76, old=0.35, muscle=0.2, weight=-0.3, seed=8, head__head_triangular=0.4,
         nose__nose_point_width_incr=0.6, mouth__mouth_scale_horiz_incr=0.4, cheek__cheek_bones_incr=0.4)),
@@ -519,7 +528,7 @@ CHARS = {
     "erudito": dict(fn=erudito, **_f(1.70, old=0.85, muscle=-0.7, weight=-0.6, seed=13, wrinkles=0.85,
         nose__nose_scale_vert_incr=0.7, nose__nose_hump_incr=0.4, forehead__forehead_scale_vert_incr=0.6,
         cheek__cheek_volume_decr=0.6)),
-    "guardia_orden": dict(fn=guardia_orden, **_f(1.92, muscle=0.9, weight=0.5, seed=14, enemy=True, head__head_square=0.7)),
+    "guardia_orden": dict(fn=guardia_orden, **_f(1.92, puno="lr", muscle=0.9, weight=0.5, seed=14, enemy=True, head__head_square=0.7)),
     "adepto_circulo": dict(fn=adepto_circulo, **_f(1.80, muscle=-0.3, weight=-0.7, seed=15, enemy=True,
         cheek__cheek_volume_decr=1.0, cheek__cheek_bones_incr=0.6, eyebrows__eyebrows_angle_up=0.8)),
 }

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_ypguf"]
+
+[resource]
+script = ExtResource("1_ypguf")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "benita",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "¿Qué hay hoy?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "relleno",
+"text": "¿Qué lleva la empanada?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Me llevo el olor."
+}],
+"speaker": "Benita, panadera",
+"text": "¿Una o una docena?"
+}, {
+"id": "relleno",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Dame dos."
+}],
+"speaker": "Benita, panadera",
+"text": "Carne, cebolla y una pregunta: ¿seguro que querés saber?"
+}])
+id = &"dlg_benita"
+display_name = "Benita, panadera"

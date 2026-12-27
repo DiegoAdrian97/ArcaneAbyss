@@ -13,6 +13,11 @@ El juego YA corre: menú → `SceneRouter.start_game` → `scenes/regions/valle.
 - VFX: `src/magic/vfx/` (API `SpellVfx`), shaders `assets/shaders/vfx/`; demo `tests/escenas/vfx.tscn`.
 - Jugador: `src/player/` (`viewmodel.gd`, `viewmodel_poses.gd`). Brazos `assets/models/fp/brazos.glb`, armas `assets/models/armas/*.glb` (22, completas).
 - Interactivos/NPC: `src/world/interact/`, `src/world/npc/`. IDs que piden las misiones: `docs/arq/07_ids_mundo.md`.
+- Caras: 24 (8 del jugador, 16 de vecinos), 12 peinados y 4 barbas en `assets/models/caras/`, generadas por `tools/arte/personajes/caras.py [ids]`; el juego las pone con `src/gfx/rostro.gd`. El aspecto de cada vecino va en `aspecto` de su `data/npc/*.tres`, el del jugador en `CharacterState.look`. Hoja de prueba: `caras_prueba.sh`.
+- Animaciones: todo clip humano pasa por `tools/arte/personajes/clips.gd` (`munecas.gd`: muñeca ≤ 17°, brazo desde el hombro con el codo abajo; `andar.gd`: caminar, correr, saltar y montar por cinemática inversa). Para rehacerlos: `reanimar.gd`.
+- Monturas: `src/player/riding.gd`. No se pelea ni se tocan objetos montado (sí se habla), cualquier daño baja salvo en el aire. Pruebas: `tests/{monturas,refugio,ciudad_viva,alcance}.gd`.
+- Animales sueltos y fieras: `tools/arte/criaturas/salvajes.py` (los cuerpos de `monturas.py` sin aperos, más el ciervo). Enemigos con cuerpo de vecino: campo `atuendo` de `EnemyDefinition` (clips, tinte, cara, arma).
+- Historia de los confines: `tools/datos/historia/confines/*.txt` → `tools/gd run -s res://tools/datos/historia.gd -- confines` (solo pisa lo suyo). Bot: `tools/gd manos -- confines [ciudad]`.
 - UI: kit en `src/ui/ui_kit.gd` + `ui2.gd`; hechas: menu carga hud inventario personaje grimorio banco_hechizos dialogo opciones pausa muerte ayuda. Texto largo: `wrap_label` (no `wrap`, choca con la función global).
 - Arte Blender: `tools/arte/{cripta,aldea,ruinas,naturaleza,armas,brazos}.py` + `lib/{kit,casa,nat,arma}.py`; criaturas `tools/arte/criaturas/`; personas `tools/arte/personajes/`.
 

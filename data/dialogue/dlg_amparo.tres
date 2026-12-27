@@ -1,0 +1,155 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_e7c7i"]
+
+[resource]
+script = ExtResource("1_e7c7i")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "coloso",
+"text": "¿Qué es esto?"
+}, {
+"conditions": [{
+"id": "m4_cripta",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "v22_costillar",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "v22_costillar",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "dientes",
+"text": "¿Te falta algo?"
+}, {
+"conditions": [{
+"id": "v22_costillar",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [],
+"next": "decidir",
+"text": "Tengo los dientes."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "A mirar."
+}],
+"speaker": "Amparo, dibujante",
+"text": "¿Venís a mirar o a romper?"
+}, {
+"id": "coloso",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "mas",
+"text": "¿Hay más?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Qué manera de irse."
+}],
+"speaker": "Amparo, dibujante",
+"text": "Un coloso. De los que caminaban antes de que hubiera caminos. Se acostó de costado, puso la cabeza en la loma y no se levantó más. El valle le creció encima, por respeto."
+}, {
+"id": "mas",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "A mí también."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Buena costumbre."
+}],
+"speaker": "Amparo, dibujante",
+"text": "En las Agujas dicen que la ciudad está arriba de uno. Yo mediría el Pozo, pero me gusta volver a casa."
+}, {
+"id": "dientes",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "v22_costillar",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Te los consigo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "yo",
+"text": "¿Por qué no vas vos?"
+}],
+"speaker": "Amparo, dibujante",
+"text": "Tres. Los usaron de lápidas, los muy bestias, y a uno le echó raíces encima un guardián que parece una huerta. Sin los dientes el dibujo queda como mi tío: serio y mentiroso."
+}, {
+"id": "yo",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "v22_costillar",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Dejámelo a mí."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Hoy no."
+}],
+"speaker": "Amparo, dibujante",
+"text": "Porque yo tengo buen pulso y quiero conservarlo."
+}, {
+"id": "decidir",
+"options": [{
+"conditions": [{
+"id": "v22_costillar",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "v22_costillar",
+"type": "choice",
+"value": "museo"
+}],
+"next": "",
+"text": "Que los vean todos."
+}, {
+"conditions": [{
+"id": "v22_costillar",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "v22_costillar",
+"type": "choice",
+"value": "tierra"
+}],
+"next": "",
+"text": "Con él."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Dame un momento."
+}],
+"speaker": "Amparo, dibujante",
+"text": "Ahí están. Mirá lo que es ese esmalte. La Liga los paga, y mucho. O los volvemos a enterrar con él, que era el dueño."
+}])
+id = &"dlg_amparo"
+display_name = "Amparo, dibujante"

@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_wrdio"]
+
+[resource]
+script = ExtResource("1_wrdio")
+region = &"ciudad"
+dialogue = &"dlg_eliseo"
+scene_path = "res://assets/models/chars/erudito.tscn"
+aspecto = {
+&"barba": &"barba_larga",
+&"canas": 0.9,
+&"cara": &"ceferino",
+&"color": &"blanco",
+&"pelo": &"pelo_costados",
+&"sombrero": false
+}
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "faro_puerta"
+}, {
+"anim": "idle_b",
+"hour": 6,
+"point": "faro_puerta"
+}, {
+"anim": "work",
+"hour": 12,
+"point": "faro_puerta"
+}, {
+"anim": "idle",
+"hour": 19,
+"point": "faro_puerta"
+}])
+greetings = {
+1: ["Hoy el mar está calmo. Tan calmo que no se ve."],
+10: ["Mi abuelo encendió esto. Mi padre lo cuidó. Yo barro."],
+25: ["Hay olor a sal desde el martes. No me discutas el olfato."],
+50: ["Vos viniste de más lejos que el mar. Se te nota en cómo mirás las distancias."],
+"extra": [{
+"conditions": [{
+"id": "faro_prendido",
+"type": "flag",
+"value": true
+}],
+"lines": ["Anoche contestaron. Tres destellos. No sé qué quiere decir, pero contesté lo mismo."]
+}, {
+"conditions": [{
+"id": "faro_apagado",
+"type": "flag",
+"value": true
+}],
+"lines": ["Está bien. Era una luz para los otros, y los otros no eran quienes yo creía."]
+}]
+}
+id = &"eliseo"
+display_name = "Eliseo, farero"

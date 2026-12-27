@@ -1,5 +1,5 @@
 extends "res://tests/partida_bot_pasos.gd"
-## Llamar, montar y andar en las cuatro; volar del valle a la ciudad, chocar con el borde del mapa, aterrizar, guardar en el aire.
+## Llamar, montar y andar en las dos; volar del valle a la ciudad, chocar con el borde del mapa, aterrizar, guardar en el aire.
 ##   T=500 tools/gd run --fixed-fps 60 -s res://tests/monturas.gd
 
 func _run() -> void:
@@ -13,20 +13,22 @@ func _run() -> void:
 			break
 		await get_tree().process_frame
 	buff()
-	await teleport(Vector3(0, World.ground_y(Vector3(0, 0, 212)), 212))
+	await teleport(Vector3(0, World.ground_y(Vector3(0, 0, 252)), 252))
 	player.riding.tap()
 	await frames(5)
 	check(not player.riding.active() and not is_instance_valid(player.riding.actor), "sin montura no viene nadie")
 	for id in Mounts.IDS:
 		GameSession.set_flag(Mounts.flag(id), true)
 	var speeds := {}
-	for id: StringName in [&"caballo", &"buey", &"pantera"]:
+	check(Mounts.IDS == ([&"caballo", &"grifo"] as Array[StringName]), "por ahora, el caballo y el grifo")
+	for id: StringName in Mounts.IDS:
 		await _get_on(id)
 		speeds[id] = await _gallop(id)
 		await _get_off(id)
-	check(speeds[&"caballo"] > speeds[&"pantera"] and speeds[&"pantera"] > speeds[&"buey"] and speeds[&"buey"] > Player.SPRINT, "cada una a su paso", str(speeds))
-	await _ox_bags()
-	await _pounce()
+	for id: StringName in speeds:
+		check(speeds[id] > Player.SPRINT and speeds[id] <= Player.SPRINT * 1.4, "%s: apenas más que vos corriendo, aunque mantengas correr" % id, "%.1f m/s" % speeds[id])
+	await _charge()
+	await _no_fighting()
 	await _thrown()
 	await _fly()
 	print("monturas: %d bien, %d fallas" % [passes, fails.size()])
@@ -34,7 +36,7 @@ func _run() -> void:
 	get_tree().quit(1 if fails else 0)
 
 func _get_on(id: StringName) -> void:
-	await teleport(Vector3(0, World.ground_y(Vector3(0, 0, 226)), 226))
+	await teleport(Vector3(0, World.ground_y(Vector3(0, 0, 314)), 314))
 	GameSession.set_in_combat(false)
 	player.riding.whistle(id)
 	for i in 600:
@@ -61,7 +63,7 @@ func _get_off(id: StringName) -> void:
 	check(((player.get_node(^"Shape") as CollisionShape3D).shape as CapsuleShape3D).radius < 0.4, "%s: vuelve el cuerpo de a pie" % id)
 
 func _gallop(id: StringName) -> float:
-	await teleport(Vector3(0, World.ground_y(Vector3(0, 0, 212)), 212))
+	await teleport(Vector3(0, World.ground_y(Vector3(0, 0, 252)), 252))
 	var top := 0.0
 	cmd.yaw = PI # por el camino al sur
 	cmd.move = Vector2(0, 1)
@@ -70,7 +72,7 @@ func _gallop(id: StringName) -> float:
 	for i in 240:
 		await frames(1)
 		top = maxf(top, Vector2(player.velocity.x, player.velocity.z).length())
-		if i == 90:
+		if i == 90 and id != &"grifo": # con el grifo, saltar es levantar vuelo
 			cmd.buttons |= PlayerCommand.JUMP
 		elif i == 94:
 			cmd.buttons &= ~PlayerCommand.JUMP
@@ -81,47 +83,82 @@ func _gallop(id: StringName) -> float:
 	check(absf(player.riding.pace) < 0.3, "%s: frena" % id, str(player.riding.pace))
 	return top
 
-func _ox_bags() -> void:
-	await teleport(Vector3(0, World.ground_y(Vector3(0, 0, 212)), 212))
-	await _get_on(&"buey")
-	await _get_off(&"buey")
-	var bags := get_tree().get_nodes_in_group(&"interactable").filter(func(n: Node) -> bool: return n is Stash and (n as Stash).bags)
-	check(bags.size() == 1, "el buey lleva las alforjas")
-	if not bags.is_empty():
-		(bags[0] as Interactable).interact(player)
-		await frames(2)
-		check(UiManager.current == &"baul", "y son el baúl")
-		UiManager.close()
+## La embestida: un envión corto. Mantener la tecla no la estira ni la repite, y después vuelve a su paso.
+func _charge() -> void:
+	await teleport(Vector3(0, World.ground_y(Vector3(0, 0, 252)), 252))
+	await _get_on(&"caballo")
+	await teleport(Vector3(0, World.ground_y(Vector3(0, 0, 252)), 252))
+	cmd.yaw = PI
+	cmd.move = Vector2(0, 1)
+	await frames(90)
+	var fast := 0
+	cmd.buttons |= PlayerCommand.DODGE
+	for i in 200:
+		await frames(1)
+		fast += int(Vector2(player.velocity.x, player.velocity.z).length() > float(Mounts.DEFS[&"caballo"].speed) * 1.2)
+	cmd.buttons = 0
+	cmd.move = Vector2.ZERO
+	check(fast > 12 and fast < 45, "embiste corto aunque la tecla siga apretada", "%d cuadros de 200" % fast)
+	await frames(90)
+	await _get_off(&"caballo")
 
-func _pounce() -> void:
-	await teleport(Vector3(0, World.ground_y(Vector3(0, 0, 212)), 212))
-	await _get_on(&"pantera")
+## Atacar o usar algo desde la silla: baja solo y lo hace. Peleando no se monta.
+func _no_fighting() -> void:
+	await teleport(Vector3(0, World.ground_y(Vector3(0, 0, 252)), 252))
+	await _get_on(&"caballo")
 	var e := EnemyFactory.spawn(&"guardian", 20, player.global_position + Vector3(0, 0, 9))
 	e.combatant.stats.set_base(&"vida_max", 100000.0)
 	e.combatant.refill()
+	e.process_mode = Node.PROCESS_MODE_DISABLED
 	await frames(10)
 	face(e.global_position + Vector3.UP)
-	await press(PlayerCommand.DODGE)
-	await frames(50)
-	check(e.combatant.health < e.combatant.max_health(), "el salto de caza pega", "quedó a %.1f m" % flat_dist(e.global_position, player.global_position))
+	await press(PlayerCommand.ATTACK, 2)
+	check(not player.riding.active() and player.combat.action != &"", "atacar montado te baja y ataca", String(player.combat.action))
+	await frames(60)
+	e.global_position = player.global_position + Vector3(0, 0, 60)
+	GameSession.set_in_combat(false)
+	await _get_on(&"caballo")
+	var box := Chest.new()
+	box.uid = &"prueba/cofre_montado"
+	World.current.actors.add_child(box)
+	box.global_position = player.global_position + Vector3(0, 0, 2.6)
+	await frames(5)
+	face(box.global_position + Vector3.UP * 0.4)
+	await frames(6)
+	await press(PlayerCommand.INTERACT)
+	await frames(10)
+	check(not player.riding.active() and box.is_done(), "abrir un cofre montado te baja y lo abre", str(player.interactor.target))
+	box.queue_free()
+	await frames(30)
+	GameSession.set_in_combat(true)
+	player.riding.whistle(&"caballo")
+	await frames(20)
+	check(not player.riding.active() and (not is_instance_valid(player.riding.actor) or player.riding.actor._coming == false), "peleando no viene nadie")
+	if is_instance_valid(player.riding.actor):
+		face(player.riding.actor.global_position + Vector3.UP)
+		await press(PlayerCommand.INTERACT)
+		await frames(20)
+		check(not player.riding.active(), "ni te podés subir a la que está al lado")
 	e.queue_free()
 	GameSession.set_in_combat(false)
 	await frames(5)
 
+## Cualquier daño te baja, por chico que sea.
 func _thrown() -> void:
-	var h := HitInfo.make(null, player.combatant.max_health() * 0.3, &"arcano", [])
+	await _get_on(&"caballo")
+	var h := HitInfo.make(null, 1.0, &"arcano", [])
 	h.dodgeable = false
 	h.can_crit = false
 	player.combatant.dodge_time = 0.0
 	player.combatant.receive(h)
 	await frames(40)
-	check(not player.riding.active(), "un golpe fuerte te baja")
+	check(not player.riding.active(), "un rasguño te baja")
 	player.combatant.refill()
 	GameSession.set_in_combat(false)
 	await frames(90)
 
 func _fly() -> void:
-	await teleport(Vector3(0, World.ground_y(Vector3(0, 0, 200)), 200))
+	await teleport(Vector3(0, World.ground_y(Vector3(0, 0, 288)), 288))
 	await _get_on(&"grifo")
 	await press(PlayerCommand.JUMP, 60)
 	check(player.riding.flying, "el grifo levanta vuelo")
@@ -131,12 +168,20 @@ func _fly() -> void:
 	await press(PlayerCommand.ATTACK, 8)
 	await press(PlayerCommand.SKILL_Q, 8)
 	check(player.combat.action in [&"", &"idle"] and player.combatant.mana >= magic, "en el aire no se pelea", "%s" % player.combat.action)
+	var h := HitInfo.make(null, 5.0, &"arcano", [])
+	h.dodgeable = false
+	player.combatant.dodge_time = 0.0
+	player.combatant.receive(h)
+	await frames(10)
+	check(player.riding.active() and player.riding.flying, "en el aire un golpe no te tira")
+	GameSession.set_in_combat(false)
+	player.combatant.refill()
 	cmd.yaw = PI
 	cmd.pitch = 0.25
 	cmd.move = Vector2(0, 1)
 	cmd.buttons |= PlayerCommand.SPRINT
 	var t := 0
-	while t < 60 * 30 and player.global_position.z < 512.0:
+	while t < 60 * 75 and player.global_position.z < 928.0:
 		await frames(1)
 		if player.global_position.y > 100.0:
 			cmd.pitch = 0.0
@@ -148,20 +193,20 @@ func _fly() -> void:
 	check(y < 40.0 and player.global_position.y > 60.0, "guardar volando guarda el piso", "%.0f y %.0f" % [y, player.global_position.y])
 	# Contra los cuatro bordes y el techo, a fondo y diez segundos.
 	for side: Array in [[PI, "sur"], [PI / 2.0, "oeste"], [-PI / 2.0, "este"], [0.0, "norte"]]:
-		await _to_air(Vector3(0, 90, 512 if side[1] != "norte" else 0))
+		await _to_air(Vector3(0, 90, 928 if side[1] != "norte" else 0))
 		cmd.yaw = side[0]
 		cmd.pitch = 0.0
 		cmd.move = Vector2(0, 1)
 		cmd.buttons = PlayerCommand.SPRINT
-		await frames(60 * 16)
+		await frames(60 * 50)
 		var p := player.global_position
-		check(absf(p.x) < 256.0 and p.z > -256.0 and p.z < 768.0, "no se sale por el %s" % side[1], str(p.round()))
+		check(absf(p.x) < 544.0 and p.z > -384.0 and p.z < 1472.0, "no se sale por el %s" % side[1], str(p.round()))
 	cmd.pitch = 1.2
 	cmd.buttons = PlayerCommand.JUMP | PlayerCommand.SPRINT
 	await frames(60 * 12)
 	check(player.global_position.y < Mounts.CEILING + 8.0, "ni por arriba", "%.0f m" % player.global_position.y)
 	# Aterriza en la plaza y se baja.
-	await _to_air(Vector3(0, 60, 512 - 50))
+	await _to_air(Vector3(0, 60, 928 - 50))
 	cmd.buttons = 0
 	cmd.pitch = 0.0
 	cmd.move = Vector2(0, -1)
@@ -179,7 +224,7 @@ func _fly() -> void:
 	World.current.actors.add_child(gift)
 	World.current.actors.remove_child(gift)
 	player.riding.adopt(&"caballo", gift, World.current.beside(player.global_position), 0.0)
-	await frames(200)
+	await frames(600) # el grifo que se va, se va volando
 	var loose := World.current.actors.get_children().filter(func(n: Node) -> bool: return n is MountActor and not n.is_queued_for_deletion())
 	check(not player.riding.active() and loose.size() == 1 and (loose[0] as MountActor).id == &"caballo", "el que se gana es el que queda", str(loose.size()))
 

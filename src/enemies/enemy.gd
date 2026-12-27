@@ -32,7 +32,10 @@ var rng := RandomNumberGenerator.new()
 
 var state: StringName = &"patrulla"
 var state_time: float = 0.0
-var target: Combatant
+## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
+var target: Combatant:
+	get:
+		return target if is_instance_valid(target) else null
 var last_seen: Vector3
 var attack: Dictionary = {}
 ## Contador de ciclos de ataque completos (tests y telemetría).
@@ -48,6 +51,8 @@ var buff_speed: float = 1.0
 var turn_speed: float = 8.0
 var stagger_time: float = STAGGER_TIME
 var quadruped: bool = false
+## De una oleada que ataca la aldea: las ciudades no lo frenan.
+var raider: bool = false
 var flying: bool = false
 
 var model: Node3D
@@ -128,7 +133,7 @@ func is_dead() -> bool:
 
 ## Fuerza el combate contra c (emboscadas, arenas).
 func engage(c: Combatant) -> void:
-	if is_dead() or c == null:
+	if is_dead() or c == null or _out_of_reach(c):
 		return
 	target = c
 	last_seen = c.world_position()
@@ -136,8 +141,12 @@ func engage(c: Combatant) -> void:
 	if state in [&"patrulla", &"alerta", &"retirada"]:
 		_set_state(&"persecucion")
 
+## A salvo: está adentro de una ciudad.
+func _out_of_reach(c: Combatant) -> bool:
+	return not raider and Town.holds(c.world_position())
+
 func alert(at: Vector3, source: Combatant = null) -> void:
-	if is_dead() or state not in [&"patrulla", &"alerta"]:
+	if is_dead() or not raider and Town.holds(at) or state not in [&"patrulla", &"alerta"]:
 		return
 	last_seen = at
 	if source:
@@ -159,7 +168,8 @@ func play(logical: StringName, speed: float = 1.0) -> void:
 
 ## Voces prestadas: principio del id -> de quién es la voz.
 const VOICES := {"guardia": "inquisidor", "capitan": "inquisidor", "gran": "inquisidor", "adepto": "hechicero", "archimaga": "hechicero",
-	"primer": "arcanista", "madre": "madre_ecos"}
+	"primer": "arcanista", "madre": "madre_ecos",
+	"bandolero": "inquisidor", "bandolera": "inquisidor", "bruto": "inquisidor", "fiera": "acechador", "toro": "guardian"}
 
 func sound_id(kind: String) -> String:
 	var base := String(def.id).get_slice("_", 0)
@@ -170,6 +180,9 @@ func sound_id(kind: String) -> String:
 
 ## Devuelve false para anular el golpe. Puede modificar hit.amount.
 func filter_hit(hit: HitInfo) -> bool:
+	# Desde adentro de la ciudad no se caza a los de afuera, que no pueden responder.
+	if is_instance_valid(hit.source) and _out_of_reach(hit.source) and not Town.holds(global_position):
+		return false
 	if def.tags.has(&"escudo") and not hit.tags.has(&"dot") and state != &"aturdido" and is_frontal(hit):
 		hit.amount *= 0.55
 	if affixes.has(&"blindado") and not hit.tags.has(&"dot"):
@@ -256,6 +269,11 @@ func _think(delta: float) -> void:
 		_cancel_attack()
 		_set_state(&"retirada")
 		_returning = true
+	if target and _out_of_reach(target): # cruzó la entrada de una ciudad: lo pierde y vuelve a su puesto
+		target = null
+		_cancel_attack()
+		_set_state(&"retirada")
+		_returning = true
 	EliteAffixes.tick(self, delta)
 	tick_extra(delta)
 	state_time += delta
@@ -315,7 +333,7 @@ func _sense() -> void:
 		return
 	_sense_cd = 0.2
 	for c: Combatant in EnemyAttacks.hostiles(get_tree()):
-		if can_see(c):
+		if not _out_of_reach(c) and can_see(c):
 			_alert_group(c)
 			return
 
@@ -599,6 +617,12 @@ func _move(delta: float) -> void:
 	velocity.x = want.x + _knock.x
 	velocity.z = want.z + _knock.z
 	velocity.y = 0.0 if flying or is_on_floor() else velocity.y - GRAVITY * delta
+	if not raider:
+		var inside := Town.depth(global_position)
+		if inside > -1.5: # el borde de la ciudad es una pared para él, y si algo lo metió adentro, sale
+			var out := Town.outward(global_position)
+			var in_speed := -Vector3(velocity.x, 0, velocity.z).dot(out)
+			velocity += out * (maxf(in_speed, 0.0) + (4.0 if inside > 0.0 else 0.0))
 	move_and_slide()
 	_check_stuck(delta, want.length())
 	if quadruped and model and is_on_floor():
@@ -634,7 +658,7 @@ func blink(dist: float) -> void:
 	for i in 8:
 		var p := center + Vector3.FORWARD.rotated(Vector3.UP, rng.randf() * TAU) * dist
 		p = EnemyFx.ground_point(get_world_3d(), p)
-		if absf(p.y - center.y) < 3.0 and p.distance_to(home) < leash and EnemyFx.clear_line(get_world_3d(), center + Vector3.UP, p + Vector3.UP):
+		if absf(p.y - center.y) < 3.0 and p.distance_to(home) < leash and (raider or not Town.holds(p)) and EnemyFx.clear_line(get_world_3d(), center + Vector3.UP, p + Vector3.UP):
 			EnemyFx.burst(self, global_position + Vector3.UP, Color(0.5, 0.2, 0.9), 24, 3.0)
 			global_position = p
 			reset_physics_interpolation()
@@ -650,8 +674,10 @@ func summon(a: Dictionary) -> void:
 		var e := EnemyFactory.spawn(def.summons[i % def.summons.size()], level, EnemyFx.free_spot(get_world_3d(), global_position, p),
 			{"parent": get_parent(), "state": &"aparicion", "group": group_id, "summoned": true})
 		if e:
+			e.raider = raider
 			_summons.append(e)
-			e.engage(target)
+			if target:
+				e.engage(target)
 			e.state = &"aparicion"
 
 func _alive_summons() -> int:

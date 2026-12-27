@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_b0hdi"]
+
+[resource]
+script = ExtResource("1_b0hdi")
+region = &"ciudad"
+dialogue = &"dlg_consuelo"
+scene_path = "res://assets/models/chars/tabernera_lio.tscn"
+aspecto = {
+&"barba": &"",
+&"canas": 0.6,
+&"cara": &"eufemia",
+&"color": &"ceniza",
+&"pelo": &"pelo_melena",
+&"sombrero": false
+}
+merchant = true
+stock = Array[StringName]([&"guiso_lentejas", &"pan_casero", &"vino_alba", &"elixir_regeneracion", &"pocion_vida"])
+stock_size = 6
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_posada"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_posada"
+}, {
+"anim": "idle_b",
+"hour": 13,
+"point": "tienda_posada"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_posada"
+}, {
+"anim": "idle",
+"hour": 21,
+"point": "tienda_posada"
+}])
+greetings = {
+1: ["Camas limpias, preguntas pocas."],
+10: ["La siete tiene vista al Pozo. Es la más barata. Es la única que devuelve la llave."],
+25: ["Te guardé la de siempre. Nunca viniste, pero se nota cuál te gusta."],
+50: ["Duermen todos mejor si vos estás abajo. Vos no, ya sé."]
+}
+id = &"consuelo"
+display_name = "Consuelo, posadera"

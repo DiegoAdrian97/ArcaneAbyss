@@ -7,7 +7,10 @@ const MASK := 1 | (1 << 2) | (1 << 4)
 const LIFE := 8.0
 
 var velocity := Vector3.ZERO
-var source: Combatant
+## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
+var source: Combatant:
+	get:
+		return source if is_instance_valid(source) else null
 var damage: float = 10.0
 var element: StringName = &"fisico"
 var pierce: int = 0
@@ -68,7 +71,7 @@ func _damage(c: Combatant, at: Vector3) -> void:
 	var r := c.receive(h)
 	if r.final > 0.0 and h.source and not _paid:
 		_paid = true
-		source.restore_mana(Formulas.basic_mana_back(0.0, source.max_mana()))
+		source.restore_mana(Formulas.basic_mana_back(source.max_mana()))
 
 func _orient() -> void:
 	if velocity.length_squared() > 0.01 and absf(velocity.normalized().y) < 0.999:

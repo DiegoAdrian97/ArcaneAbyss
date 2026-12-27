@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_ufq7k"]
+
+[resource]
+script = ExtResource("1_ufq7k")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_a6",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Placa torcida",
+"text": "Estas tres agujas se clavaron para sostener el cielo, según proyecto aprobado por el consejo. Como el cielo se quedó en su lugar, la obra se consideró un éxito. Como las agujas se hundieron de cabeza, eso se consideró un tema aparte, y se derivó a otra oficina."
+}])
+id = &"nota_a6"
+display_name = "Placa torcida"
+description = "nota/ciudad"

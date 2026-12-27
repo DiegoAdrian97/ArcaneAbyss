@@ -458,7 +458,7 @@ func _process(delta: float) -> void:
 func _check_arena() -> void:
 	var enc := encounters.get(layout.boss) as DungeonEncounter
 	var who := GameSession.player as Node3D
-	if enc == null or not _seals.is_empty() or enc.alive.is_empty() or not is_instance_valid(who) \
+	if enc == null or not _seals.is_empty() or enc.alive.is_empty() or not is_instance_valid(enc.alive[0]) or not is_instance_valid(who) \
 			or room_at(who.global_position) != layout.boss:
 		return
 	var boss := enc.alive[0] as Boss

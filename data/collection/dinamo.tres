@@ -19,7 +19,7 @@ texts = {
 6: "Con 10 de Corriente cae un rayo por segundo cerca y tus golpes saltan a dos enemigos más."
 }
 gear = true
-min_level = 12
+min_level = 30
 kind = &"rayo"
 id = &"dinamo"
 display_name = "Dínamo"

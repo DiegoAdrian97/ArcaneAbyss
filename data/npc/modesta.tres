@@ -25,5 +25,13 @@ greetings = {
 25: ["Para vos corto primero y cobro después. Mentira, cobro primero."],
 50: ["Ya no te tomo medidas. Le pregunto a la gente cuánto tapás del sol."]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"sofia",
+&"color": &"ceniza",
+&"pelo": &"pelo_corona",
+&"sombrero": false
+}
 id = &"modesta"
 display_name = "Modesta, modista"

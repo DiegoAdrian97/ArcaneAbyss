@@ -75,5 +75,13 @@ greetings = {
 "lines": ["Un hechizo con medidas. Por fin algo que se puede mantener."]
 }]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"rita",
+&"color": &"pelirrojo",
+&"pelo": &"pelo_rodete",
+&"sombrero": true
+}
 id = &"vera"
 display_name = "Ingeniera Vera"

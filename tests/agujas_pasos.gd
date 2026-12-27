@@ -2,7 +2,7 @@ extends "res://tests/veinte_pasos.gd"
 ## Las misiones de la Ciudad de las Agujas, del nivel 20 en adelante, con mouse y teclado: tools/gd manos -- agujas
 
 const VALLEY: Array[StringName] = [&"v1_costuras", &"v2_acero", &"v3_colmillo", &"v4_tormenta", &"v5_caravana", &"v6_camposanto", &"v7_cabezas",
-	&"v8_letra", &"v9_mano", &"v10_campanero", &"v11_noche", &"v12_primero"]
+	&"v8_letra", &"v10_campanero", &"v11_noche", &"v12_primero", &"e4_heraldo"]
 
 func _run() -> void:
 	GameSession.new_game(SLOT, "Agujas", &"normal")
@@ -65,7 +65,7 @@ func _all() -> void:
 			await kill(e)
 	await passed(&"a3_medida", "hilo")
 	await _tell(&"modesta", &"a3_medida", "Cinco madejas. Una me habló.", "Voy a volver.")
-	check(InventoryService.merchant_stock(&"modesta").size() == 14 and InventoryService.merchant_stock(&"modesta").all(func(i: ItemInstance) -> bool: return i.rarity == &"conjunto"),
+	check(InventoryService.merchant_stock(&"modesta").size() == 6 and InventoryService.merchant_stock(&"modesta").all(func(i: ItemInstance) -> bool: return i.rarity == &"conjunto"),
 		"modesta vende dos conjuntos enteros")
 
 	await _ask_node(&"aurelio", &"s10_orden_grietas", ["Sobre las grietas.", "Las sello."])

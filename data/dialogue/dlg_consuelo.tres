@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_1lenw"]
+
+[resource]
+script = ExtResource("1_1lenw")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "consuelo",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "¿Qué hay para comer?"
+}, {
+"conditions": [{
+"id": "oro",
+"type": "resource_min",
+"value": 20
+}],
+"effects": [],
+"next": "dormir",
+"text": "Dormir un rato (20 de oro)."
+}, {
+"conditions": [],
+"effects": [],
+"next": "rumor",
+"text": "¿Qué se dice por ahí?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Solo entré a calentarme."
+}],
+"speaker": "Consuelo, posadera",
+"text": "¿Una noche o un plato?"
+}, {
+"id": "dormir",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "oro",
+"type": "resource",
+"value": -20
+}, {
+"id": "posada",
+"type": "rest"
+}],
+"next": "",
+"text": "Hasta mañana."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Mejor no."
+}],
+"speaker": "Consuelo, posadera",
+"text": "La cuatro. No abras la ventana, que entra ciudad."
+}, {
+"id": "rumor",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Gracias, Consuelo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Qué ciudad."
+}],
+"speaker": "Consuelo, posadera",
+"text": "Que hay un faro prendido al nordeste, donde no hay mar. Que en la Arena pagan. Que en el circo viejo tocan a las nueve. Y que en la Cañada se toma mejor vino que acá, que es lo que más me duele."
+}])
+id = &"dlg_consuelo"
+display_name = "Consuelo, posadera"

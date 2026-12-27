@@ -19,7 +19,7 @@ texts = {
 6: "El ánima que cae vuelve a los 3 s, una sola vez."
 }
 gear = true
-min_level = 16
+min_level = 45
 kind = &"animas"
 id = &"titiritero"
 display_name = "El Titiritero"

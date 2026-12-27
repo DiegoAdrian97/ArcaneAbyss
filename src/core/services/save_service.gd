@@ -1,12 +1,12 @@
 extends Node
 ## Autoload SaveService: JSON versionado con escritura segura (tmp → verificar → bak → reemplazo).
 
-const SCHEMA := 2
+const SCHEMA := 5
 const SLOTS := 3
 const AUTOSAVE_SECONDS := 180.0
 
 ## versión origen -> Callable(data: Dictionary) -> Dictionary que la sube en 1.
-var migrations: Dictionary[int, Callable] = {1: _to_continent}
+var migrations: Dictionary[int, Callable] = {1: _to_continent, 2: _wider_city, 3: _twice_the_land, 4: _one_act_at_a_time}
 var dir := "user://saves"
 var autosave_enabled := true
 var _timer := 0.0
@@ -112,8 +112,57 @@ func _parse(file: String) -> Dictionary:
 func _to_continent(data: Dictionary) -> Dictionary:
 	var moved := func(pos: Variant) -> Variant:
 		if pos is Array and pos.size() == 3 and float(pos[2]) < 252.0:
-			pos[2] = float(pos[2]) + Continent.origin_of(&"ciudad").z
+			pos[2] = float(pos[2]) + 512.0
 		return pos
+	return _each_city_spot(data, moved)
+
+## Las afueras crecieron: el centro de la ciudad quedó 128 m más al sur en el mapa.
+func _wider_city(data: Dictionary) -> Dictionary:
+	return _each_city_spot(data, func(pos: Variant) -> Variant:
+		if pos is Array and pos.size() == 3:
+			pos[2] = float(pos[2]) + 128.0
+		return pos)
+
+## Las dos regiones pasaron al doble de superficie: el centro de la ciudad quedó 288 m más al sur, y el valle recuperó
+## su relieve. La altura guardada ya no vale: al entrar se apoya en el suelo que haya.
+func _twice_the_land(data: Dictionary) -> Dictionary:
+	var world: Dictionary = data.get("world", {})
+	if world.get("region") in ["valle", "ciudad"] and world.get("position") is Array:
+		world.position[1] = 0.0
+	for d: Variant in ((world.get("flags", {}) as Dictionary).get(String(LootDrop.PENDING), {}) as Dictionary).values():
+		if d is Dictionary and d.get("region") in ["valle", "ciudad"] and d.get("pos") is Array:
+			d.pos[1] = -1000.0
+	return _each_city_spot(data, func(pos: Variant) -> Variant:
+		if pos is Array and pos.size() == 3:
+			pos[2] = float(pos[2]) + 288.0
+		return pos)
+
+## El Abismo pasó a ser un acto entero: lo cierra el grifo, y recién ahí la historia manda a las Agujas.
+## Salieron el buey, la pantera y el examen de Ysra. A quien ya andaba por la ciudad no se lo hace volver: el grifo es suyo.
+func _one_act_at_a_time(data: Dictionary) -> Dictionary:
+	var c: Dictionary = data.get("character", {})
+	var world: Dictionary = data.get("world", {})
+	if not (c.get("quests") is Dictionary):
+		return data
+	var quests: Dictionary = c.quests
+	for gone: String in ["e2_aniceto", "e3_noche", "v9_mano"]:
+		quests.erase(gone)
+	if c.get("mount") in ["buey", "pantera"]:
+		c["mount"] = ""
+	var trip: Dictionary = quests.get("m6_agujas", {})
+	var been: bool = world.get("region") == "ciudad" or trip.get("state") == "completada" or int(trip.get("step", 0)) > 0
+	var flags: Dictionary = world.get("flags", {})
+	if been:
+		quests["e4_heraldo"] = {"state": "completada", "step": 5, "progress": 0}
+		flags["montura_grifo"] = true
+	else:
+		quests.erase("m6_agujas")
+		quests.erase("e4_heraldo")
+		flags.erase("paso_agujas")
+	world["flags"] = flags
+	return data
+
+func _each_city_spot(data: Dictionary, moved: Callable) -> Dictionary:
 	var world: Dictionary = data.get("world", {})
 	if world.get("region") == "ciudad":
 		moved.call(world.get("position"))

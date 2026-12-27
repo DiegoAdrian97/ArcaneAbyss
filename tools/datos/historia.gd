@@ -2,10 +2,13 @@ extends SceneTree
 ## Siembra data/{quest,dialogue,npc} desde tools/datos/historia/*.txt.
 ## tools/gd run -s res://tools/datos/historia.gd — los .tres son la fuente de verdad; volver a correr pisa ediciones a mano.
 
-const SRC := "res://tools/datos/historia/"
+## Con `-- confines` siembra solo lo de esa subcarpeta, sin tocar lo demás.
+var SRC := "res://tools/datos/historia/"
 var n := {}
 
 func _initialize() -> void:
+	if not OS.get_cmdline_user_args().is_empty():
+		SRC += OS.get_cmdline_user_args()[0] + "/"
 	_quests()
 	_people()
 	_notes()
@@ -76,10 +79,13 @@ func _effects(s: String, npc: String = "") -> Array:
 			"rep": out.append({"type": "reputation", "id": id, "value": int(v)})
 			"res": out.append({"type": "resource", "id": id, "value": int(v)})
 			"item", "rune": out.append({"type": head, "id": id})
+			"rest": out.append({"type": "rest", "id": "posada"})
 			"open":
 				var e := {"type": "open", "id": id, "value": v}
 				if npc != "":
 					e["npc"] = npc
+				if id == "artesania":
+					e["servicios"] = [v]
 				if id == "epilogo":
 					e["final"] = v
 				out.append(e)
@@ -178,6 +184,10 @@ func _people() -> void:
 				npcs.append(npc)
 				dlg = _dialogue("dlg_" + f[0], f[1])
 				dialogues.append(dlg)
+			"%": # cara pelo barba color canas sombrero
+				var f := body.split(" ")
+				npc.aspecto = {&"cara": StringName(f[0]), &"pelo": StringName("pelo_" + f[1] if f[1] != "-" else ""), &"barba": StringName("barba_" + f[2] if f[2] != "-" else ""),
+					&"color": StringName(f[3]), &"canas": float(f[4]), &"sombrero": f[5] == "si"}
 			"=":
 				var f := body.split(" ")
 				npc.routine.append({"hour": int(f[0]), "point": f[1], "anim": f[2]})

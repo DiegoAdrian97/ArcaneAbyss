@@ -16,5 +16,13 @@ greetings = {
 25: ["Mirá quién pasea. Haceme acordar de no deberte nada."],
 50: ["No… no quiero problemas."]
 }
+aspecto = {
+&"barba": &"barba_bigote",
+&"canas": 0.0,
+&"cara": &"lisandro",
+&"color": &"rubio",
+&"pelo": &"pelo_corto",
+&"sombrero": true
+}
 id = &"pregonero"
 display_name = "Pregonero"

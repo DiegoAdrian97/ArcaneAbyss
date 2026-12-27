@@ -27,12 +27,14 @@ func _ready() -> void:
 	EventBus.inventory_changed.connect(_refresh)
 	EventBus.equipment_changed.connect(_on_equipment)
 	EventBus.resource_changed.connect(_on_resource)
+	EventBus.look_changed.connect(_refresh)
 
 func _exit_tree() -> void:
 	super()
 	EventBus.inventory_changed.disconnect(_refresh)
 	EventBus.equipment_changed.disconnect(_on_equipment)
 	EventBus.resource_changed.disconnect(_on_resource)
+	EventBus.look_changed.disconnect(_refresh)
 
 func _on_equipment(_s: StringName) -> void:
 	_refresh()
@@ -63,8 +65,15 @@ func _fill() -> void:
 	row.add_child(_equip)
 	var figure := UiFigure.new(Vector2(430, 640)) # debajo de los casilleros: las armas no se recortan
 	figure.name = "figura"
+	figure.body.set_look(c.look)
 	figure.dress(c.equipment)
 	_equip.add_child(figure)
+	var look := UiKit.button("Aspecto", UiManager.open.bind(&"aspecto"))
+	look.name = "aspecto"
+	look.tooltip_text = "Cara, peinado, barba y color de pelo"
+	look.position = Vector2(130, 604)
+	look.custom_minimum_size = Vector2(170, 0)
+	_equip.add_child(look)
 	for side in 2:
 		var list := EQUIP_LEFT if side == 0 else EQUIP_RIGHT
 		for i in list.size():

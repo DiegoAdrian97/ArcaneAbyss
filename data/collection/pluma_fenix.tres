@@ -19,7 +19,7 @@ texts = {
 6: "Un golpe mortal te hace renacer con 35 % de la vida y una explosión de 8 m. Cada 120 s."
 }
 gear = true
-min_level = 22
+min_level = 60
 kind = &"fuego"
 id = &"pluma_fenix"
 display_name = "Pluma de Fénix"

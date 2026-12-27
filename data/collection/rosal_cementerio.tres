@@ -17,7 +17,7 @@ texts = {
 6: "Al romperse o terminarse, el escudo estalla por el 250 % de lo que absorbió."
 }
 gear = true
-min_level = 13
+min_level = 45
 kind = &"espinas"
 id = &"rosal_cementerio"
 display_name = "Rosal de Cementerio"

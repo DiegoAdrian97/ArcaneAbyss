@@ -1,6 +1,6 @@
 class_name MountActor
 extends CharacterBody3D
-## La montura suelta: viene corriendo (o bajando del cielo) cuando la llaman, espera al lado y se va si la dejan sola.
+## La montura suelta: viene corriendo (el grifo, volando) cuando la llaman, espera al lado y se va si la dejan sola.
 
 const FAR := 22.0
 const NEAR := 2.6
@@ -17,6 +17,7 @@ var _stuck := 0.0
 var _life := 0.0
 var _turn := 0.0
 var _use: Interactable
+var _flight: FlightIn ## el grifo, viniendo por el aire
 
 ## Aparece donde no se la ve y corre hasta el jugador.
 static func call_from_afar(which: StringName, who: Player) -> MountActor:
@@ -28,9 +29,11 @@ static func call_from_afar(which: StringName, who: Player) -> MountActor:
 		from = World.current.beside(who.global_position)
 	from.y = World.ground_y(from) + 0.2
 	if which == &"grifo":
-		from.y = who.global_position.y + 26.0
+		from = FlightIn.start_for(who.global_position, who.look_yaw)
 	var a := _make(which, MountLook.make(which), who, from, who.look_yaw)
 	a._coming = true
+	if which == &"grifo":
+		a._fly_in()
 	return a
 
 static func stand(which: StringName, with: MountLook, at: Vector3, yaw: float) -> MountActor:
@@ -87,6 +90,18 @@ func give_look() -> MountLook:
 func come() -> void:
 	_coming = true
 	_stuck = 0.0
+	if id == &"grifo" and _flight == null and player.global_position.distance_to(global_position) > 9.0:
+		look.once(&"takeoff", 1.4)
+		_fly_in()
+
+## Se posa al lado, de costado, para que subas.
+func _fly_in() -> void:
+	var spot := World.current.beside(player.global_position)
+	spot.y = World.ground_y(spot) if World.ground_y(spot) > -INF and absf(World.ground_y(spot) - player.global_position.y) < 2.5 else player.global_position.y
+	var away := (player.global_position - spot).slide(Vector3.UP)
+	_flight = FlightIn.new(global_position, spot, atan2(-away.x, -away.z) + PI * 0.5)
+	_use.enabled = false
+	AudioService.play(&"aleteo", global_position)
 
 func leave() -> void:
 	_leaving = true
@@ -97,11 +112,21 @@ func leave() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
+	if _flight != null:
+		_fly(delta)
+		return
 	var to := player.global_position - global_position
 	var flat := to.slide(Vector3.UP)
 	if _leaving:
 		_life += delta
-		_go(-flat.normalized(), 9.0, delta)
+		if id == &"grifo": # se va como vino
+			look.loop(&"fly", 1.3)
+			rotation.y = rotate_toward(rotation.y, atan2(flat.x, flat.z), 2.0 * delta)
+			global_position += (-global_basis.z * minf(12.0, 3.0 + _life * 5.0) + Vector3.UP * minf(8.0, 2.0 + _life * 4.0)) * delta
+			if _life > 5.0:
+				queue_free()
+			return
+		_go(-flat.normalized(), float(Mounts.DEFS[id].speed) * 0.5, delta)
 		if _life > 2.5:
 			queue_free()
 		return
@@ -116,34 +141,45 @@ func _physics_process(delta: float) -> void:
 			rotation.y = rotate_toward(rotation.y, side if absf(angle_difference(rotation.y, side)) < PI * 0.5 else side + PI, 3.5 * delta)
 		return
 	var close := NEAR + 0.4
-	if flat.length() < close and absf(to.y) < 1.8 and (id != &"grifo" or is_on_floor()):
+	if flat.length() < close and absf(to.y) < 1.8:
 		_coming = false
 		_turn = 1.2
 		look.once(&"call")
 		AudioService.play(StringName("montura_%s" % id), global_position)
 		return
 	var before := global_position
-	_go(flat.normalized() if flat.length() > close else Vector3.ZERO, minf(14.0, 2.5 + (flat.length() - close) * 1.5), delta)
+	_go(flat.normalized() if flat.length() > close else Vector3.ZERO, minf(float(Mounts.DEFS[id].speed), 2.0 + (flat.length() - close) * 1.5), delta)
 	_stuck = _stuck + delta if before.distance_to(global_position) < 1.2 * delta else 0.0
 	if _stuck > STUCK: # quedó detrás de algo: aparece al lado
 		_stuck = 0.0
 		global_position = World.current.beside(player.global_position)
 		reset_physics_interpolation()
 
+func _fly(delta: float) -> void:
+	if _flight.t < 0.55 and _flight.to.distance_to(player.global_position) > 7.0: # te moviste: se posa donde estés
+		var spot := World.current.beside(player.global_position)
+		_flight.to = _flight.to.lerp(spot, 1.0 - exp(-3.0 * delta))
+	var beat := int(_flight.t * 7.0)
+	global_transform = _flight.step(delta)
+	look.loop(_flight.clip(), _flight.clip_speed())
+	if int(_flight.t * 7.0) != beat and _flight.clip() == &"fly":
+		AudioService.play(&"aleteo", global_position)
+	if _flight.done():
+		_flight = null
+		rotation = Vector3(0, rotation.y, 0)
+		velocity = Vector3.ZERO
+		_coming = false
+		_turn = 0.0
+		_use.enabled = true
+		look.once(&"land")
+		AudioService.play(&"aterrizaje", global_position)
+
 func _go(dir: Vector3, speed: float, delta: float) -> void:
-	var flies := id == &"grifo" and _coming and not is_on_floor()
 	_pace = move_toward(_pace, speed if dir != Vector3.ZERO else 0.0, 14.0 * delta)
 	if dir != Vector3.ZERO:
 		rotation.y = rotate_toward(rotation.y, atan2(-dir.x, -dir.z), 5.0 * delta)
 	var v := -global_basis.z * _pace
-	if flies:
-		var ground := maxf(World.ground_y(global_position), -100.0)
-		var left := (player.global_position - global_position).slide(Vector3.UP).length()
-		v.y = clampf((ground + maxf(0.0, left - 4.0) * 0.9 - global_position.y) * 2.0, -9.0, 3.0)
-		look.loop(&"glide" if v.y < -4.0 else &"fly")
-	else:
-		v.y = velocity.y + get_gravity().y * delta
+	v.y = velocity.y + get_gravity().y * delta
 	velocity = v
 	move_and_slide()
-	if not flies:
-		look.gait(_pace, delta)
+	look.gait(_pace, delta)

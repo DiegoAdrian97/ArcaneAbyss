@@ -174,20 +174,15 @@ func test_gdd_example_in_play() -> void:
 	_sim(s.duration)
 	eq(_alive(SpellArea), 0, "dura 4 s")
 
-func test_cost_cooldown_and_weak_spark() -> void:
+func test_cost_and_cooldown() -> void:
 	var c := _scene()
-	var foe := _dummy(Vector3(0, 0, -6))
+	_dummy(Vector3(0, 0, -6))
 	var s := _spec("fuego.proyectil.ninguno", c)
 	ok(_cast(c, s), "primero")
 	eq(c.can_cast(s), &"enfriamiento", "en recarga")
 	_sim(1.0)
 	c.combatant.mana = 0.0
 	eq(c.can_cast(s), &"sin_mana", "sin maná")
-	var before := _dealt()
-	ok(c.cast_weak_spark(EYE, AHEAD), "chispa débil")
-	_sim(0.8)
-	eq(_dealt() - before > 0.0, true, "nunca indefenso")
-	eq(foe.has_status(&"marcado"), false, "chispa sin estado")
 
 func test_double_cast_overcharge_and_milestone_wall() -> void:
 	var c := _scene()
@@ -433,6 +428,7 @@ func test_ultimates_run_to_completion() -> void:
 		ok(_states.has(&"helado"), "estado del elemento " + id)
 		eq(_alive(Ultimate) + _alive(DragonAlly) + _alive(SpellProjectile), 0, "termina y libera " + id)
 		ok(not me.stats.has_flag(&"vuelo"), "quita el vuelo " + id)
+		ok(not c.form_attack(EYE, AHEAD), "atacar después no toca la que se borró " + id)
 		cleanup()
 
 func test_dominant_element() -> void:
@@ -479,19 +475,14 @@ func test_holding_charges_damage_and_mana() -> void:
 	ok(me.mana >= 0.0 and me.mana < 0.01, "gasta justo lo que tenía")
 
 func test_basic_attack_gives_mana_back() -> void:
-	var c := _scene()
-	_dummy(Vector3(0, 0, -6))
-	var me := c.combatant
-	var s := _spec("arcano.proyectil.ninguno", c)
-	s.basic = true
-	s.cost = 10.0
-	me.mana = 50.0
-	ok(c.cast(s, EYE, AHEAD, 2.0), "básico cargado")
-	eq(me.mana, 50.0 - 10.0 * Formulas.charge_cost(2.0), "cargado gasta más")
-	var left := me.mana
-	_sim(0.5)
-	ok(absf(me.mana - left - 10.0 * Formulas.charge_cost(2.0) * 0.5) < 0.01, "al acertar vuelve la mitad de lo gastado")
-	me.mana = 0.0
-	ok(c.cast_weak_spark(EYE, AHEAD), "chispa gratis")
-	_sim(0.5)
-	eq(me.mana, me.max_mana() * 0.05, "si no gastó, vuelve el 5 % del total")
+	for kind: StringName in [&"varita", &"baston"]:
+		var c := _scene()
+		_dummy(Vector3(0, 0, -6))
+		var me := c.combatant
+		var s := _spec("arcano.proyectil.ninguno", c)
+		s.cost = 0.0
+		s.refund = Formulas.basic_mana_back(100.0, kind)
+		me.mana = 0.0
+		ok(c.cast(s, EYE, AHEAD, 2.0), "%s: sin maná se dispara igual" % kind)
+		_sim(0.5)
+		eq(me.mana, me.max_mana() * float(Formulas.BASIC_MANA[kind]) / 100.0, "%s: al acertar vuelve maná" % kind)

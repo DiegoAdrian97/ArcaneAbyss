@@ -17,7 +17,7 @@ texts = {
 6: "Un golpe mortal te deja en 1 de vida, 4 s sin recibir daño y con +80 % de todo el daño. Cada 90 s."
 }
 gear = true
-min_level = 21
+min_level = 45
 kind = &"sangrado"
 id = &"penitente"
 display_name = "El Penitente"

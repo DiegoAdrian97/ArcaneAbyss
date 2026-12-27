@@ -1,0 +1,155 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_0hdwf"]
+
+[resource]
+script = ExtResource("1_0hdwf")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "barco",
+"text": "¿Qué barco?"
+}, {
+"conditions": [{
+"id": "a26_catalejos",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "a22_faro",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "a22_faro",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "faro",
+"text": "¿Le pasa algo al faro?"
+}, {
+"conditions": [{
+"id": "a22_faro",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [],
+"next": "decidir",
+"text": "La lámpara está encendida."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Vine caminando."
+}],
+"speaker": "Eliseo, farero",
+"text": "¿Bajaste de un barco?"
+}, {
+"id": "barco",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Eso es terrible."
+}, {
+"conditions": [],
+"effects": [],
+"next": "abuelo",
+"text": "¿Tu abuelo?"
+}],
+"speaker": "Eliseo, farero",
+"text": "Los que están tirados al sur, en el bajo. Vinieron por la luz. Se ve que alguien no tuvo en cuenta la falta de agua."
+}, {
+"id": "abuelo",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Bien dicho."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Las promesas pesan."
+}],
+"speaker": "Eliseo, farero",
+"text": "Decía que la culpa fue de los mapas. Yo digo que un faro es una promesa, y que hay que tener con qué cumplirla."
+}, {
+"id": "faro",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "a22_faro",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Vamos."
+}, {
+"conditions": [],
+"effects": [],
+"next": "vuelve",
+"text": "El mar no vuelve, Eliseo."
+}],
+"speaker": "Eliseo, farero",
+"text": "Se corrieron los espejos y se apagó la lámpara. Cien años prendida y se apaga justo ahora que vuelve el mar. Ayudame a que no nos encuentre a oscuras."
+}, {
+"id": "vuelve",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "a22_faro",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Vamos con esos espejos."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Tenés razón. Pero no hoy."
+}],
+"speaker": "Eliseo, farero",
+"text": "Eso dijeron de la magia, y mirate."
+}, {
+"id": "decidir",
+"options": [{
+"conditions": [{
+"id": "a22_faro",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "a22_faro",
+"type": "choice",
+"value": "prendida"
+}],
+"next": "",
+"text": "Dejala prendida."
+}, {
+"conditions": [{
+"id": "a22_faro",
+"type": "quest_step",
+"value": "decidir"
+}],
+"effects": [{
+"id": "a22_faro",
+"type": "choice",
+"value": "apagada"
+}],
+"next": "",
+"text": "Apagala."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Mirémosla un rato más."
+}],
+"speaker": "Eliseo, farero",
+"text": "Vinieron por la luz, ¿no? Los vi por la ventana. Entonces hay alguien del otro lado, mirando. ¿Qué hacemos?"
+}])
+id = &"dlg_eliseo"
+display_name = "Eliseo, farero"

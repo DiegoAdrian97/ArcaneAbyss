@@ -67,7 +67,7 @@ func listed() -> Array[StringName]:
 	out.append_array(done)
 	# El tablón muestra también lo que todavía no se puede tomar, para que no parezca roto.
 	for q: QuestDefinition in Database.all(&"quest"):
-		if q.repeatable and not out.has(q.id) and QuestService.state(q.id) == &"":
+		if q.repeatable and QuestPlaces.here(q) and not out.has(q.id) and QuestService.state(q.id) == &"":
 			out.append(q.id)
 	return out
 
@@ -478,6 +478,12 @@ static func reward_text(r: Dictionary) -> String:
 		parts.append("una pieza de conjunto" if pieces == 1 else "%d piezas de conjunto" % pieces)
 	for i: Variant in r.get("items", []):
 		if String(i) == "conjunto":
+			continue
+		if String(i) == "abismo":
+			parts.append("una pieza de tu conjunto de El Abismo")
+			continue
+		if String(i) == "abismo_entero":
+			parts.append("todo lo que le falte a tu conjunto de El Abismo")
 			continue
 		var d := Database.get_def(&"item", StringName(i)) as ItemDefinition
 		if d == null:

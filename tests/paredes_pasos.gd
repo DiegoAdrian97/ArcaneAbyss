@@ -23,6 +23,7 @@ func _foe(id: StringName, far: float) -> Enemy:
 	var at := player.global_position + Vector3(0, 0, -far)
 	at.y = World.ground_y(at) + 0.1
 	var e := EnemyFactory.spawn(id, 5, at, {"parent": World.current.level_root})
+	e.raider = true # la prueba es en la plaza, adonde los demás no entran
 	e.combatant.stats.set_base(&"vida_max", 100000.0)
 	e.combatant.refill()
 	e.engage(player.combatant)

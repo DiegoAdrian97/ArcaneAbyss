@@ -11,5 +11,13 @@ greetings = {
 1: ["No me interrumpa, estoy copiando."],
 50: ["Su letra ya figura en mis márgenes. No la escribí yo."]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.2,
+&"cara": &"wen",
+&"color": &"negro",
+&"pelo": &"pelo_melena",
+&"sombrero": false
+}
 id = &"eco_escriba"
 display_name = "Eco de un escriba"

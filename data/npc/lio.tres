@@ -109,5 +109,13 @@ greetings = {
 "lines": ["Sin ceniza se ven las manchas de los vasos. Gracias, eh."]
 }]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"isela",
+&"color": &"caoba",
+&"pelo": &"pelo_rodete",
+&"sombrero": false
+}
 id = &"lio"
 display_name = "Lio"

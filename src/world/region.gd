@@ -2,18 +2,18 @@ class_name Region
 extends Node3D
 ## Root of scenes/regions/<id>.tscn: entries, height queries, shared materials and region-wide rules.
 
-const HALF := 256.0
-
 @export var region_id: StringName = &"valle"
 @export var hora := -1.0 ## captures: forces the hour (-1 = leave as is)
 @export var clima: StringName = &"" ## captures: forces the weather
 
+var half := 256.0 ## medio lado, de su definición
 var piecemeal := false ## se arma de a pedazos (Continent): `settle` se llama al terminar
 var _wading := false
 var _tick := 0.0
 
 
 func _enter_tree() -> void:
+	half = half_of(region_id)
 	# The baked navmesh uses bigger voxels than the engine default.
 	var map := get_world_3d().navigation_map
 	NavigationServer3D.map_set_cell_size(map, 0.4)
@@ -24,6 +24,11 @@ func _enter_tree() -> void:
 func prepare() -> void:
 	(get_node(^"Terrain") as Terrain).build()
 	(get_node(^"Vegetation") as Vegetation).build()
+
+
+static func half_of(id: StringName) -> float:
+	var def := Database.get_def(&"region", id) as RegionDefinition
+	return def.half if def else 256.0
 
 
 ## La región a la que pertenece un nodo; null en una mazmorra.
@@ -39,7 +44,7 @@ static func id_of(node: Node) -> StringName:
 
 
 func contains(x: float, z: float) -> bool:
-	return absf(x - position.x) <= HALF and absf(z - position.z) <= HALF
+	return absf(x - position.x) <= half and absf(z - position.z) <= half
 
 
 func _ready() -> void:

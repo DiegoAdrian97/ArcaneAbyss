@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+category = &"consumible"
+max_durability = 0
+value = 130
+max_stack = 10
+droppable = false
+icon_path = "res://assets/textures/iconos/pergamino_fortuna.png"
+use_effects = {
+"seconds": 900.0,
+"stats": {
+"hallazgo_magico": 20.0,
+"oro_pct": 20.0
+}
+}
+id = &"pergamino_fortuna"
+display_name = "Pergamino de fortuna"
+description = "Dice \"hoy no\" en siete idiomas. Funciona al revés."

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_lgeq0"]
+
+[resource]
+script = ExtResource("1_lgeq0")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_a5",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Programa del circo",
+"text": "Primer número: los esqueletos acróbatas, sin red y sin necesidad. Segundo número: las fieras de Oriente y la señorita que no se ve. Gran final: el maestro Pena hace desaparecer al público completo. Única función. No se devuelve el dinero, por razones que resultarán evidentes."
+}])
+id = &"nota_a5"
+display_name = "Programa del circo"
+description = "nota/ciudad"

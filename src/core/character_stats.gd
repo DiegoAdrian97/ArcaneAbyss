@@ -80,6 +80,8 @@ static func _equipment(c: CharacterState, s: StatBlock) -> void:
 		var col := def as CollectionDefinition
 		var n := col.pieces.filter(func(p: StringName) -> bool: return worn.has(p)).size()
 		var src := StringName("coleccion:" + col.id)
+		if col.power(n) > 0.0:
+			s.add_mod(StringName("tramo:" + col.id), &"dano_total_pct", col.power(n))
 		for need: int in col.bonuses:
 			if n >= need:
 				for st: StringName in col.bonuses[need]:

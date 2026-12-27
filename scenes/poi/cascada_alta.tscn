@@ -1,0 +1,122 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://src/world/interact/lantern.gd" id="1_0wpen"]
+[ext_resource type="Script" path="res://src/world/interact/resource_node.gd" id="2_2l52y"]
+[ext_resource type="PackedScene" path="res://assets/models/env/cripta/estatua_llorona.glb" id="3_04srs"]
+[ext_resource type="Script" path="res://src/world/interact/chest.gd" id="4_52c11"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="5_urlan"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yog5c"]
+resource_name = "madera_tabla"
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_vettt"]
+_surfaces = [{
+"aabb": AABB(-0.95, 0, -0.225, 1.9, 0.1, 0.45),
+"attribute_data": PackedByteArray("kwAAADMz877NzEy9kwAAADMz8z7NzEy9jAAAADMz8z4AAACAkwAAADMz877NzEy9jAAAADMz8z4AAACAjAAAADMz874AAACAkwAAADMz8z7NzEy9kwAAADMz877NzEy9jAAAADMz874AAACAkwAAADMz8z7NzEy9jAAAADMz874AAACAjAAAADMz8z4AAACAkwAAAGZm5j3NzEy9kwAAAGZm5r3NzEy9jAAAAGZm5r0AAACAkwAAAGZm5j3NzEy9jAAAAGZm5r0AAACAjAAAAGZm5j0AAACAkwAAAGZm5r3NzEy9kwAAAGZm5j3NzEy9jAAAAGZm5j0AAACAkwAAAGZm5r3NzEy9jAAAAGZm5j0AAACAjAAAAGZm5r0AAACAkwAAADMz875mZuY9kwAAADMz8z5mZuY9kwAAADMz8z5mZua9kwAAADMz875mZuY9kwAAADMz8z5mZua9kwAAADMz875mZua9jAAAADMz875mZua9jAAAADMz8z5mZua9jAAAADMz8z5mZuY9jAAAADMz875mZua9jAAAADMz8z5mZuY9jAAAADMz875mZuY9"),
+"format": 34359738399,
+"material": SubResource("StandardMaterial3D_yog5c"),
+"name": "madera_tabla",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("MzNzv83MzD1mZma+MzNzP83MzD1mZma+MzNzPwAAAABmZma+MzNzv83MzD1mZma+MzNzPwAAAABmZma+MzNzvwAAAABmZma+MzNzP83MzD1mZmY+MzNzv83MzD1mZmY+MzNzvwAAAABmZmY+MzNzP83MzD1mZmY+MzNzvwAAAABmZmY+MzNzPwAAAABmZmY+MzNzv83MzD1mZmY+MzNzv83MzD1mZma+MzNzvwAAAABmZma+MzNzv83MzD1mZmY+MzNzvwAAAABmZma+MzNzvwAAAABmZmY+MzNzP83MzD1mZma+MzNzP83MzD1mZmY+MzNzPwAAAABmZmY+MzNzP83MzD1mZma+MzNzPwAAAABmZmY+MzNzPwAAAABmZma+MzNzv83MzD1mZmY+MzNzP83MzD1mZmY+MzNzP83MzD1mZma+MzNzv83MzD1mZmY+MzNzP83MzD1mZma+MzNzv83MzD1mZma+MzNzvwAAAABmZma+MzNzPwAAAABmZma+MzNzPwAAAABmZmY+MzNzvwAAAABmZma+MzNzPwAAAABmZmY+MzNzvwAAAABmZmY+/3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_rsp7g"]
+_surfaces = [{
+"aabb": AABB(-0.95, 0, -0.04, 1.9, 0.4, 0.08),
+"attribute_data": PackedByteArray("qgAAADMz877NzEy+qgAAADMz8z7NzEy+jAAAADMz8z4AAACAqgAAADMz877NzEy+jAAAADMz8z4AAACAjAAAADMz874AAACAqgAAADMz8z7NzEy+qgAAADMz877NzEy+jAAAADMz874AAACAqgAAADMz8z7NzEy+jAAAADMz874AAACAjAAAADMz8z4AAACAqgAAAArXozzNzEy+qgAAAArXo7zNzEy+jAAAAArXo7wAAACAqgAAAArXozzNzEy+jAAAAArXo7wAAACAjAAAAArXozwAAACAqgAAAArXo7zNzEy+qgAAAArXozzNzEy+jAAAAArXozwAAACAqgAAAArXo7zNzEy+jAAAAArXozwAAACAjAAAAArXo7wAAACAqgAAADMz874K16M8qgAAADMz8z4K16M8qgAAADMz8z4K16O8qgAAADMz874K16M8qgAAADMz8z4K16O8qgAAADMz874K16O8jAAAADMz874K16O8jAAAADMz8z4K16O8jAAAADMz8z4K16M8jAAAADMz874K16O8jAAAADMz8z4K16M8jAAAADMz874K16M8"),
+"format": 34359738399,
+"material": SubResource("StandardMaterial3D_yog5c"),
+"name": "madera_tabla",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("MzNzv83MzD4K1yO9MzNzP83MzD4K1yO9MzNzPwAAAAAK1yO9MzNzv83MzD4K1yO9MzNzPwAAAAAK1yO9MzNzvwAAAAAK1yO9MzNzP83MzD4K1yM9MzNzv83MzD4K1yM9MzNzvwAAAAAK1yM9MzNzP83MzD4K1yM9MzNzvwAAAAAK1yM9MzNzPwAAAAAK1yM9MzNzv83MzD4K1yM9MzNzv83MzD4K1yO9MzNzvwAAAAAK1yO9MzNzv83MzD4K1yM9MzNzvwAAAAAK1yO9MzNzvwAAAAAK1yM9MzNzP83MzD4K1yO9MzNzP83MzD4K1yM9MzNzPwAAAAAK1yM9MzNzP83MzD4K1yO9MzNzPwAAAAAK1yM9MzNzPwAAAAAK1yO9MzNzv83MzD4K1yM9MzNzP83MzD4K1yM9MzNzP83MzD4K1yO9MzNzv83MzD4K1yM9MzNzP83MzD4K1yO9MzNzv83MzD4K1yO9MzNzvwAAAAAK1yO9MzNzPwAAAAAK1yO9MzNzPwAAAAAK1yM9MzNzvwAAAAAK1yO9MzNzPwAAAAAK1yM9MzNzvwAAAAAK1yM9/3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2p40t"]
+resource_name = "piedra_rustica"
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_l2mwh"]
+_surfaces = [{
+"aabb": AABB(-0.07, 0, -0.2, 0.14, 0.46, 0.4),
+"attribute_data": PackedByteArray("rwAAAClcD70fhWu+rwAAAClcDz0fhWu+jAAAAClcDz0AAACArwAAAClcD70fhWu+jAAAAClcDz0AAACAjAAAAClcD70AAACArwAAAClcDz0fhWu+rwAAAClcD70fhWu+jAAAAClcD70AAACArwAAAClcDz0fhWu+jAAAAClcD70AAACAjAAAAClcDz0AAACArwAAAM3MzD0fhWu+rwAAAM3MzL0fhWu+jAAAAM3MzL0AAACArwAAAM3MzD0fhWu+jAAAAM3MzL0AAACAjAAAAM3MzD0AAACArwAAAM3MzL0fhWu+rwAAAM3MzD0fhWu+jAAAAM3MzD0AAACArwAAAM3MzL0fhWu+jAAAAM3MzD0AAACAjAAAAM3MzL0AAACArwAAAClcD73NzMw9rwAAAClcDz3NzMw9rwAAAClcDz3NzMy9rwAAAClcD73NzMw9rwAAAClcDz3NzMy9rwAAAClcD73NzMy9jAAAAClcD73NzMy9jAAAAClcDz3NzMy9jAAAAClcDz3NzMw9jAAAAClcD73NzMy9jAAAAClcDz3NzMw9jAAAAClcD73NzMw9"),
+"format": 34359738399,
+"material": SubResource("StandardMaterial3D_2p40t"),
+"name": "piedra_rustica",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("KVyPvR+F6z7NzEy+KVyPPR+F6z7NzEy+KVyPPQAAAADNzEy+KVyPvR+F6z7NzEy+KVyPPQAAAADNzEy+KVyPvQAAAADNzEy+KVyPPR+F6z7NzEw+KVyPvR+F6z7NzEw+KVyPvQAAAADNzEw+KVyPPR+F6z7NzEw+KVyPvQAAAADNzEw+KVyPPQAAAADNzEw+KVyPvR+F6z7NzEw+KVyPvR+F6z7NzEy+KVyPvQAAAADNzEy+KVyPvR+F6z7NzEw+KVyPvQAAAADNzEy+KVyPvQAAAADNzEw+KVyPPR+F6z7NzEy+KVyPPR+F6z7NzEw+KVyPPQAAAADNzEw+KVyPPR+F6z7NzEy+KVyPPQAAAADNzEw+KVyPPQAAAADNzEy+KVyPvR+F6z7NzEw+KVyPPR+F6z7NzEw+KVyPPR+F6z7NzEy+KVyPvR+F6z7NzEw+KVyPPR+F6z7NzEy+KVyPvR+F6z7NzEy+KVyPvQAAAADNzEy+KVyPPQAAAADNzEy+KVyPPQAAAADNzEw+KVyPvQAAAADNzEy+KVyPPQAAAADNzEw+KVyPvQAAAADNzEw+/3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5jeno"]
+size = Vector3(1.9, 0.95, 0.5)
+
+[node name="CascadaAlta" type="Node3D" unique_id=671415635]
+
+[node name="Banco" type="Node3D" parent="." unique_id=821130440]
+transform = Transform3D(0.81153435, 0, 0.58430475, 0, 1, 0, -0.58430475, 0, 0.81153435, 8, 0.7644892, 5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Banco" unique_id=1459097221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("ArrayMesh_vettt")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Banco" unique_id=1638087927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0.24)
+mesh = SubResource("ArrayMesh_rsp7g")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Banco" unique_id=1181104763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 0)
+mesh = SubResource("ArrayMesh_l2mwh")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Banco" unique_id=1862023798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0)
+mesh = SubResource("ArrayMesh_l2mwh")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Banco" unique_id=903984105]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Banco/StaticBody3D" unique_id=1250806016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("BoxShape3D_5jeno")
+
+[node name="Farol" type="Node3D" parent="." unique_id=1861150965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.636055, 0.55687237, 4.1917114)
+script = ExtResource("1_0wpen")
+
+[node name="recurso_hierba_81_-181" type="Area3D" parent="." unique_id=1367929543]
+transform = Transform3D(-0.49318486, 0, -0.86992455, 0, 1, 0, 0.86992455, 0, -0.49318486, 5.7212143, 0.73663616, 4.9155884)
+script = ExtResource("2_2l52y")
+kind = "hierba"
+uid = &"valle/recurso_hierba_81_-181"
+
+[node name="estatua_llorona" parent="." unique_id=728512303 instance=ExtResource("3_04srs")]
+transform = Transform3D(0.6074501, 0, 0.79435784, 0, 1, 0, -0.79435784, 0, 0.6074501, 9, 0.7955713, -5)
+
+[node name="cascada_alta_cofre" type="Area3D" parent="." unique_id=1760186864]
+transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, 7, 0.11164665, -13)
+script = ExtResource("4_52c11")
+tier = "oculto"
+level = 9
+uid = &"valle/cascada_alta_cofre"
+
+[node name="recurso_hierba_88_-184" type="Area3D" parent="." unique_id=1765595235]
+transform = Transform3D(0.61458546, 0, 0.78885025, 0, 1, 0, -0.78885025, 0, 0.61458546, 12, 0.36453438, 2)
+script = ExtResource("2_2l52y")
+kind = "hierba"
+uid = &"valle/recurso_hierba_88_-184"
+
+[node name="recurso_mineral_87_-195" type="Area3D" parent="." unique_id=2063836368]
+transform = Transform3D(-0.3587335, 0, 0.93344, 0, 1, 0, -0.93344, 0, -0.3587335, 11, -0.40736485, -9)
+script = ExtResource("2_2l52y")
+kind = "mineral"
+uid = &"valle/recurso_mineral_87_-195"
+
+[node name="Zona_cascada_alta" type="Area3D" parent="." unique_id=1313144057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8574743, -4)
+script = ExtResource("5_urlan")
+reach_id = &"cascada_alta"
+size = Vector3(34, 20, 34)
+title = "Cascada de la Cripta"

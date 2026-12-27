@@ -80,6 +80,7 @@ func rescoldo() -> Node3D:
 	for d: Array in [["muneco_practica", -28.5, 165], ["bolsa_practica", -31, 170]]:
 		var dummy := TrainingDummy.new()
 		kit.interact(p, dummy, d[0], d[1], d[2])
+	kit.interact(p, ElementTable.new(), "frascos_ysra", -26.4, 168.6, -PI / 2.0)
 	for d: Array in [[-1.5, 122], [0.5, 125]]:
 		var dummy := TrainingDummy.new()
 		kit.interact(p, dummy, "muneco_torre_%d" % int(d[1]), d[0], d[1])
@@ -131,7 +132,7 @@ func rescoldo() -> Node3D:
 	spot("taberna_barra", -5, 162)
 	spot("taberna_mesa", -6, 167)
 	spot("establo_jacinta", -30.5, 184.5)
-	kit.quest(p, "corral_jacinta", "corral", -33.0, 182.0, 0.0)
+	fence(p, [Vector2(-34.0, 182.0), Vector2(-32.0, 182.0)])
 	npc(p, "jacinta", -30.5, 184.5)
 	npc(p, "ysra", hearth.x, hearth.y)
 	npc(p, "bram", -5.5, 135.5)

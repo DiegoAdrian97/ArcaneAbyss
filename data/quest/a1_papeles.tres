@@ -46,7 +46,7 @@ rewards = {
 },
 "xp": 3139
 }
-prerequisites = Array[StringName]([&"m5_custodio"])
+prerequisites = Array[StringName]([&"m6_agujas"])
 id = &"a1_papeles"
 display_name = "Papeles"
 description = "En las Agujas no entra nadie sin papeles. Los papeles los tienen los desertores, que tampoco entran."

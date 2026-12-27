@@ -6,11 +6,12 @@ const DIFF := [["historia", "Historia", "Para recorrer Veyra sin apuro. Recibís
 	["dificil", "Difícil", "Enemigos más agresivos y en mejores grupos."],
 	["pesadilla", "Pesadilla", "Cada error se paga. Recibís mucho más daño."]]
 
-## "", "nueva", "cargar" or "creditos".
+## "", "nueva", "aspecto", "cargar" or "creditos".
 var panel := ""
 var _diff := "normal"
 var _slot := 1
 var _name := ""
+var _look := Rostro.complete({})
 
 func _init() -> void:
 	closable = false
@@ -72,7 +73,7 @@ func _fill() -> void:
 	if panel != "":
 		row.add_child(UiKit.spacer())
 		var frame := UiFrame.new(36.0, 0.0)
-		frame.custom_minimum_size.x = 860
+		frame.custom_minimum_size.x = 1160 if panel == "aspecto" else 860
 		frame.size_flags_vertical = SIZE_SHRINK_CENTER
 		var col := UiKit.vbox(16)
 		var sc := UiKit.scroll(col)
@@ -110,6 +111,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		var veil := get_node_or_null(^"Confirmar")
 		if veil:
 			veil.queue_free()
+		elif panel == "aspecto":
+			panel = "nueva"
 		else:
 			panel = ""
 			UiKit.sound(&"cerrar")
@@ -149,11 +152,8 @@ func _panel_nueva(col: VBoxContainer) -> void:
 	col.add_child(diffs)
 	col.add_child(UiKit.wrap_label(help + " Se puede cambiar después, fuera de combate.", UiKit.SMALL, UiKit.ASH))
 	col.add_child(UiKit.label("Dónde guardar", UiKit.BODY, UiKit.ASH))
-	var used := false
 	for s: Dictionary in SaveService.list_slots():
 		var n: int = s.slot
-		if n == _slot:
-			used = s.exists
 		var b := UiKit.button(_slot_text(s), func() -> void:
 			_slot = n
 			rebuild())
@@ -162,19 +162,31 @@ func _panel_nueva(col: VBoxContainer) -> void:
 		b.button_pressed = n == _slot
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		col.add_child(b)
+	var next := UiKit.button("Elegir aspecto", _choose.bind("aspecto"))
+	next.name = "elegir_aspecto"
+	col.add_child(UiKit.spacer(Vector2(1, 6)))
+	col.add_child(next)
+
+func _panel_aspecto(col: VBoxContainer) -> void:
+	col.add_child(UiKit.title("Tu aspecto", UiKit.H2))
+	var pick := UiLook.new(_look, {}, 540.0)
+	pick.changed.connect(func(l: Dictionary) -> void: _look = l.duplicate())
+	col.add_child(pick)
+	col.add_child(UiKit.wrap_label("Se puede cambiar después, desde el inventario.", UiKit.SMALL, UiKit.ASH))
+	var used: bool = SaveService.list_slots().any(func(s: Dictionary) -> bool: return s.slot == _slot and s.exists)
 	var go := UiKit.button("Comenzar", func() -> void:
 		if used:
 			UiKit.confirm(self, "La ranura %d ya tiene una partida. Si seguís, se borra." % _slot, "Borrar y comenzar", _start)
 		else:
 			_start())
 	go.name = "comenzar"
-	col.add_child(UiKit.spacer(Vector2(1, 6)))
 	col.add_child(go)
 
 func _start() -> void:
 	SettingsService.set_value(&"gameplay", &"difficulty", _diff)
 	SaveService.delete(_slot)
 	GameSession.new_game(_slot, _name.strip_edges() if _name.strip_edges() != "" else "Sin nombre", StringName(_diff))
+	GameSession.character.look = _look
 	SceneRouter.start_game(_slot)
 
 func _panel_cargar(col: VBoxContainer) -> void:

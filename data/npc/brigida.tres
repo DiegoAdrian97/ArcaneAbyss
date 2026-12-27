@@ -19,5 +19,13 @@ greetings = {
 25: ["Con dos como vos termino la Aguja el martes."],
 50: ["No le pegues a la montaña, por favor. Todavía la necesito."]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"carmela",
+&"color": &"caoba",
+&"pelo": &"pelo_coleta",
+&"sombrero": true
+}
 id = &"brigida"
 display_name = "Brígida, capataz"

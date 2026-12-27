@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_ii4sr"]
+
+[resource]
+script = ExtResource("1_ii4sr")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "celeste",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Mostrame lo que hay."
+}, {
+"conditions": [],
+"effects": [],
+"next": "mana",
+"text": "¿Por qué el golpe simple no gasta maná?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Solo olía la madera."
+}],
+"speaker": "Celeste, varitera",
+"text": "¿Primera varita o reemplazo?"
+}, {
+"id": "mana",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Eso me sirve."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "¿Y si le erro?"
+}],
+"speaker": "Celeste, varitera",
+"text": "Porque no sale de vos, sale de la madera. Y si pega, la madera te convida: un poco de maná por acierto, más con bastón. Así que pegá seguido y guardate lo grande para lo grande."
+}])
+id = &"dlg_celeste"
+display_name = "Celeste, varitera"

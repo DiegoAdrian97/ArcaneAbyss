@@ -22,5 +22,13 @@ greetings = {
 25: ["Vos caminás como quien ya no camina."],
 50: ["Los animales se callan cuando pasás. No es miedo. Bueno, el burro sí."]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"isela",
+&"color": &"pelirrojo",
+&"pelo": &"pelo_trenza",
+&"sombrero": false
+}
 id = &"jacinta"
 display_name = "Jacinta, del establo"

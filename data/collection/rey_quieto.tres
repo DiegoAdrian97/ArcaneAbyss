@@ -19,7 +19,7 @@ texts = {
 6: "Cada quinto golpe que recibís devuelve a 5 m el triple de lo que te sacaron esos cinco, y te cura el 10 % de lo que pegue."
 }
 gear = true
-min_level = 20
+min_level = 45
 kind = &"espinas"
 id = &"rey_quieto"
 display_name = "El Rey Quieto"

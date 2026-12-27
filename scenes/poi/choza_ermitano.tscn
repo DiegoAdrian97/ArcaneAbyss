@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/casa_a.glb" id="1_au43s"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/fogata.glb" id="2_hqin6"]
+[ext_resource type="Script" path="res://src/gfx/flame_fx.gd" id="3_jh7p5"]
+[ext_resource type="Script" path="res://src/gfx/dynamic_light.gd" id="4_1d4ht"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/lena.glb" id="5_wyhsb"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/olla.glb" id="6_fywml"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/banco_hechizos.glb" id="7_f2k0f"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/estanteria.glb" id="8_htxdc"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/costal.glb" id="9_pn4hr"]
+[ext_resource type="Script" path="res://src/world/interact/resource_node.gd" id="10_l13ie"]
+[ext_resource type="Script" path="res://src/world/interact/chest.gd" id="11_unqkk"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="12_xlwds"]
+
+[sub_resource type="Curve" id="Curve_4iiok"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 3.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_26n2i"]
+curve = SubResource("Curve_4iiok")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8vjv0"]
+direction = Vector3(0.25, 1, 0.1)
+spread = 8.0
+initial_velocity_min = 1.2
+initial_velocity_max = 2.0
+gravity = Vector3(0.12, 0.05, 0.04)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_26n2i")
+
+[sub_resource type="Gradient" id="Gradient_f0kyh"]
+colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_w83sv"]
+gradient = SubResource("Gradient_f0kyh")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1m0et"]
+transparency = 1
+albedo_color = Color(0.36, 0.33, 0.32, 0.4)
+albedo_texture = SubResource("GradientTexture2D_w83sv")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_j40pp"]
+material = SubResource("StandardMaterial3D_1m0et")
+
+[node name="ChozaErmitano" type="Node3D" unique_id=210780819]
+
+[node name="casa_a" parent="." unique_id=798106607 instance=ExtResource("1_au43s")]
+transform = Transform3D(0.73979545, 0, -0.12329924, 0, 0.75, 0, 0.12329924, 0, 0.73979545, -2, -0.026014328, 4)
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1410228953 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4657059, 2.0033264, 0.79422)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 1.6
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 8.0
+
+[node name="fogata" parent="." unique_id=1865712461 instance=ExtResource("2_hqin6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.03397751, -3)
+
+[node name="Llama" type="Node3D" parent="." unique_id=1281507151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.13397789, -3)
+script = ExtResource("3_jh7p5")
+size = 1.2
+
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=151027515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.2339783, -3)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 3.0
+omni_range = 14.0
+script = ExtResource("4_1d4ht")
+parpadeo = 0.14
+
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=1533950655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.2339783, -3)
+cast_shadow = 0
+visibility_range_end = 320.0
+amount = 16
+lifetime = 11.0
+preprocess = 11.0
+visibility_aabb = AABB(-12, -2, -12, 24, 34, 24)
+process_material = SubResource("ParticleProcessMaterial_8vjv0")
+draw_pass_1 = SubResource("QuadMesh_j40pp")
+
+[node name="lena" parent="." unique_id=854237870 instance=ExtResource("5_wyhsb")]
+transform = Transform3D(0.9652716, 0, -0.26124853, 0, 1, 0, 0.26124853, 0, 0.9652716, 5.5, -0.028305054, 2)
+
+[node name="olla" parent="." unique_id=2077175951 instance=ExtResource("6_fywml")]
+transform = Transform3D(-0.4338978, 0, 0.9009621, 0, 1, 0, -0.9009621, 0, -0.4338978, 4.5999985, 0.028409958, -1.7999878)
+
+[node name="banco_hechizos" parent="." unique_id=470640888 instance=ExtResource("7_f2k0f")]
+transform = Transform3D(0.77919424, 0, -0.62678254, 0, 1, 0, 0.62678254, 0, 0.77919424, -6.5, -0.0037288666, -2)
+
+[node name="estanteria" parent="." unique_id=1287952626 instance=ExtResource("8_htxdc")]
+transform = Transform3D(0.9953789, 0, -0.09602492, 0, 1, 0, 0.09602492, 0, 0.9953789, -6.800003, 0.02491951, 1)
+
+[node name="costal" parent="." unique_id=130048825 instance=ExtResource("9_pn4hr")]
+transform = Transform3D(0.8953214, 0, -0.44542062, 0, 1, 0, 0.44542062, 0, 0.8953214, 3, -0.009914398, 1.3999939)
+
+[node name="recurso_hierba_-81_318" type="Area3D" parent="." unique_id=1619307299]
+transform = Transform3D(0.86015856, 0, 0.5100267, 0, 1, 0, -0.5100267, 0, 0.86015856, 9, -0.0077056885, 0)
+script = ExtResource("10_l13ie")
+kind = "hierba"
+uid = &"ciudad/recurso_hierba_-81_318"
+
+[node name="recurso_esencia_-87_326" type="Area3D" parent="." unique_id=1949746265]
+transform = Transform3D(0.3779322, 0, -0.9258333, 0, 1, 0, 0.9258333, 0, 0.3779322, 2.407486, -0.025295258, 8.672028)
+script = ExtResource("10_l13ie")
+kind = "esencia"
+uid = &"ciudad/recurso_esencia_-87_326"
+
+[node name="recurso_hierba_-97_322" type="Area3D" parent="." unique_id=998020027]
+transform = Transform3D(-0.15070997, 0, 0.988578, 0, 1, 0, -0.988578, 0, -0.15070997, -7.711998, 0.0693264, 4.6395264)
+script = ExtResource("10_l13ie")
+kind = "hierba"
+uid = &"ciudad/recurso_hierba_-97_322"
+
+[node name="recurso_esencia_-96_311" type="Area3D" parent="." unique_id=1424513208]
+transform = Transform3D(-0.7967772, 0, -0.6042732, 0, 1, 0, 0.6042732, 0, -0.7967772, -6.533394, -0.0016746521, -6.1898804)
+script = ExtResource("10_l13ie")
+kind = "esencia"
+uid = &"ciudad/recurso_esencia_-96_311"
+
+[node name="recurso_hierba_-85_310" type="Area3D" parent="." unique_id=722804573]
+transform = Transform3D(-0.7038285, 0, -0.71036994, 0, 1, 0, 0.71036994, 0, -0.7038285, 4.216652, 0.027946472, -7.9510803)
+script = ExtResource("10_l13ie")
+kind = "hierba"
+uid = &"ciudad/recurso_hierba_-85_310"
+
+[node name="ermitano_cofre" type="Area3D" parent="." unique_id=1289810143]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.800003, -0.021093369, 7.600006)
+script = ExtResource("11_unqkk")
+tier = "oculto"
+level = 28
+uid = &"ciudad/ermitano_cofre"
+
+[node name="Zona_choza_ermitano" type="Area3D" parent="." unique_id=829154786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+script = ExtResource("12_xlwds")
+reach_id = &"choza_ermitano"
+size = Vector3(26, 10, 26)
+title = "Choza del Ermitaño"

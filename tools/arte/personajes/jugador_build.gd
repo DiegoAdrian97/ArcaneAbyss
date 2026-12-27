@@ -18,6 +18,7 @@ func _init() -> void:
 	var lib := AnimationLibrary.new()
 	for clip_name: String in meta.clips:
 		lib.add_animation(clip_name, _animation(meta.clips[clip_name], skel, _path(root, skel)))
+	Clips.terminar("jugador", lib, skel)
 	ResourceSaver.save(lib, DIR + "jugador_anims.res", ResourceSaver.FLAG_COMPRESS)
 	ap.add_animation_library(&"", load(DIR + "jugador_anims.res"))
 	root.set_meta(&"cadera", float(meta.hips))

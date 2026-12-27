@@ -2,7 +2,10 @@ class_name Hazard
 extends Node3D
 ## Área en el suelo de enemigos: avisa (telegraph), explota y opcionalmente queda dañando.
 
-var source: Combatant
+## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
+var source: Combatant:
+	get:
+		return source if is_instance_valid(source) else null
 var radius: float = 2.0
 var damage: float = 8.0
 var element: StringName = &"fuego"

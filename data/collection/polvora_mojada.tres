@@ -19,7 +19,7 @@ texts = {
 6: "Cada mecha que explota prende hasta dos más en los de al lado. Las de segunda mano ya no prenden otras."
 }
 gear = true
-min_level = 14
+min_level = 45
 kind = &"fuego"
 id = &"polvora_mojada"
 display_name = "Pólvora Mojada"

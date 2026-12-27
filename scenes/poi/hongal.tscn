@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/build/quest_spot.gd" id="1_dfcxp"]
+[ext_resource type="Script" path="res://src/world/build/note.gd" id="2_a8h4p"]
+[ext_resource type="Script" path="res://src/world/interact/resource_node.gd" id="3_kghpj"]
+[ext_resource type="Script" path="res://src/world/interact/chest.gd" id="4_7sev0"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="5_pmfvd"]
+[ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="6_wgxi6"]
+
+[node name="Hongal" type="Node3D" unique_id=110284720]
+
+[node name="hongo_cantor_1" type="Area3D" parent="." unique_id=1410021007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.7615433, -4)
+script = ExtResource("1_dfcxp")
+look = "luz"
+uid = &"valle/hongo_cantor_1"
+quest_id = &"hongo_cantor"
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1599348851 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2.5615425, -4)
+light_color = Color(0.3, 0.95, 0.8, 1)
+light_energy = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 11.0
+
+[node name="hongo_cantor_2" type="Area3D" parent="." unique_id=1573748252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.69226646, -9)
+script = ExtResource("1_dfcxp")
+look = "luz"
+uid = &"valle/hongo_cantor_2"
+quest_id = &"hongo_cantor"
+
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=214335585 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.4922657, -9)
+light_color = Color(0.55, 0.5, 1, 1)
+light_energy = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 11.0
+
+[node name="hongo_cantor_3" type="Area3D" parent="." unique_id=535351733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.7336712, 10)
+script = ExtResource("1_dfcxp")
+look = "luz"
+uid = &"valle/hongo_cantor_3"
+quest_id = &"hongo_cantor"
+
+[node name="Luz3" type="OmniLight3D" parent="." unique_id=562000664 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.5336704, 10)
+light_color = Color(0.95, 0.5, 0.8, 1)
+light_energy = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 11.0
+
+[node name="Luz4" type="OmniLight3D" parent="." unique_id=1742876234 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+light_color = Color(0.4, 0.95, 0.75, 1)
+light_energy = 2.4
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 16.0
+
+[node name="caja_musica" type="Area3D" parent="." unique_id=1977277018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51535034, 0.112754345, -2.1901855)
+script = ExtResource("1_dfcxp")
+look = "altar"
+uid = &"valle/caja_musica"
+quest_id = &"caja_musica"
+
+[node name="nota_v2" type="Area3D" parent="." unique_id=1961268945]
+transform = Transform3D(0.8817173, 0, 0.4717781, 0, 1, 0, -0.4717781, 0, 0.8817173, 3.399994, 0.12211609, 3)
+script = ExtResource("2_a8h4p")
+dialogue_id = &"nota_v2"
+uid = &"valle/nota_v2"
+
+[node name="recurso_hierba_-275_-256" type="Area3D" parent="." unique_id=2130934127]
+transform = Transform3D(-0.9851491, 0, 0.17170103, 0, 1, 0, -0.17170103, 0, -0.9851491, -13, 0.098882675, 6)
+script = ExtResource("3_kghpj")
+kind = "hierba"
+uid = &"valle/recurso_hierba_-275_-256"
+
+[node name="recurso_hierba_-250_-260" type="Area3D" parent="." unique_id=166660925]
+transform = Transform3D(0.9043044, 0, -0.42688826, 0, 1, 0, 0.42688826, 0, 0.9043044, 12, 0.16415977, 2)
+script = ExtResource("3_kghpj")
+kind = "hierba"
+uid = &"valle/recurso_hierba_-250_-260"
+
+[node name="recurso_hierba_-260_-248" type="Area3D" parent="." unique_id=1854742377]
+transform = Transform3D(0.3885217, 0, 0.9214396, 0, 1, 0, -0.9214396, 0, 0.3885217, 1.3166199, 0.08717203, 14.1528015)
+script = ExtResource("3_kghpj")
+kind = "hierba"
+uid = &"valle/recurso_hierba_-260_-248"
+
+[node name="recurso_hierba_-266_-275" type="Area3D" parent="." unique_id=338151201]
+transform = Transform3D(-0.6802014, 0, -0.7330253, 0, 1, 0, 0.7330253, 0, -0.6802014, -4, 0.09890175, -13)
+script = ExtResource("3_kghpj")
+kind = "hierba"
+uid = &"valle/recurso_hierba_-266_-275"
+
+[node name="recurso_esencia_-273_-271" type="Area3D" parent="." unique_id=759762413]
+transform = Transform3D(0.8863757, 0, 0.46296665, 0, 1, 0, -0.46296665, 0, 0.8863757, -11, 0.15288544, -9)
+script = ExtResource("3_kghpj")
+kind = "esencia"
+uid = &"valle/recurso_esencia_-273_-271"
+
+[node name="hongal_cofre" type="Area3D" parent="." unique_id=339732834]
+transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, -2, 0.12407112, -8.5)
+script = ExtResource("4_7sev0")
+tier = "oculto"
+level = 10
+uid = &"valle/hongal_cofre"
+
+[node name="Zona_hongal" type="Area3D" parent="." unique_id=1940147853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+script = ExtResource("5_pmfvd")
+reach_id = &"hongal"
+size = Vector3(52, 14, 52)
+title = "El Hongal"
+
+[node name="Spawner_hongal" type="Node3D" parent="." unique_id=180759155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.12988281, 4)
+script = ExtResource("6_wgxi6")
+spawner_id = &"valle/hongal"
+enemy_ids = Array[StringName]([&"guardian_musgo", &"acechador", &"acechador"])
+level_min = 9
+level_max = 11
+radius = 9.0
+
+[node name="Spawner_hongal_musica" type="Node3D" parent="." unique_id=58437818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0021343231, 4)
+script = ExtResource("6_wgxi6")
+spawner_id = &"valle/hongal_musica"
+enemy_ids = Array[StringName]([&"invocador", &"espectro", &"espectro"])
+level_min = 11
+level_max = 11
+elite_chance = 0.5
+only_quest = &"v24_musica"

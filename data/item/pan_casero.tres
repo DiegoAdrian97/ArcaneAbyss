@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+category = &"consumible"
+max_durability = 0
+value = 10
+max_stack = 10
+droppable = false
+icon_path = "res://assets/textures/iconos/pan_casero.png"
+use_effects = {
+"potency": 3.0,
+"seconds": 25.0,
+"status": "regeneracion",
+"vida": 20.0
+}
+id = &"pan_casero"
+display_name = "Pan casero"
+description = "Cruje. Hace veinte años que nada crujía bien."

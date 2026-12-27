@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_tafjo"]
+
+[resource]
+script = ExtResource("1_tafjo")
+region = &"ciudad"
+dialogue = &"dlg_gualberto"
+scene_path = "res://assets/models/chars/mercader_tobias.tscn"
+aspecto = {
+&"barba": &"barba_bigote",
+&"canas": 0.1,
+&"cara": &"lisandro",
+&"color": &"negro",
+&"pelo": &"pelo_atras",
+&"sombrero": true
+}
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "arena_taquilla"
+}, {
+"anim": "work",
+"hour": 9,
+"point": "arena_taquilla"
+}, {
+"anim": "idle_b",
+"hour": 14,
+"point": "arena_taquilla"
+}, {
+"anim": "work",
+"hour": 17,
+"point": "arena_taquilla"
+}])
+greetings = {
+1: ["¡Entrada general, dos monedas! ¡Palco, tres! ¡El palco es la misma piedra, con almohadón!"],
+10: ["Tenés espalda de tercera pelea. Es un elogio, los de primera no llegan."],
+25: ["Vendí cuarenta entradas para hoy. Falta el espectáculo, un detalle."],
+50: ["Con vos lleno. Con vos cobro el aire."],
+"extra": [{
+"conditions": [{
+"id": "a24_arena",
+"type": "quest_state",
+"value": "completada"
+}],
+"lines": ["¡El campeón! ¡Pasen y vean cómo camina el campeón!"]
+}]
+}
+id = &"gualberto"
+display_name = "Gualberto, empresario"

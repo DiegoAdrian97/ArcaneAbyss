@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_ceqm1"]
+
+[resource]
+script = ExtResource("1_ceqm1")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_v2",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Partitura con barro",
+"text": "\"Para que Lucía duerma en el viaje.\" Tres compases y una mancha de barro. Al dorso, con otra letra: se nos cayó del carro entre los hongos y ya era de noche. Volvemos mañana a buscarla. Más abajo, la misma letra, más chica: mañana. Mañana. Mañana sin falta."
+}])
+id = &"nota_v2"
+display_name = "Partitura con barro"
+description = "nota/valle"

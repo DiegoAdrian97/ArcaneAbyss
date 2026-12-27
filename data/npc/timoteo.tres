@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+merchant = true
+stock = Array[StringName]([&"orbe", &"pergamino_fortuna", &"anillo_cobre", &"tarta_frutos"])
+stock_size = 4
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_juguetes"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_juguetes"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_juguetes"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_juguetes"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_juguetes"
+}])
+greetings = {
+1: ["Todo gira, si lo sabés soltar.", "No es un juguete. Bueno, sí. Pero es serio."],
+10: ["¿Probaste el trompo? Sigue girando desde ayer."],
+25: ["Hice uno que se parece a vos. No para quieto."],
+50: ["Los chicos juegan a que son vos. Nadie quiere hacer de monstruo."]
+}
+aspecto = {
+&"barba": &"barba_bigote",
+&"canas": 0.9,
+&"cara": &"ceferino",
+&"color": &"blanco",
+&"pelo": &"pelo_costados",
+&"sombrero": false
+}
+id = &"timoteo"
+display_name = "Timoteo, juguetero"

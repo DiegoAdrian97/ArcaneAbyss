@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_so7ol"]
+
+[resource]
+script = ExtResource("1_so7ol")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "aldo",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "Quiero ver los arcos."
+}, {
+"conditions": [],
+"effects": [{
+"id": "artesania",
+"npc": "aldo",
+"servicios": ["reparar"],
+"type": "open",
+"value": "reparar"
+}],
+"next": "",
+"text": "Arreglame esto."
+}, {
+"conditions": [],
+"effects": [],
+"next": "cual",
+"text": "¿Cuál me conviene?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ambidiestro de mirar."
+}],
+"speaker": "Aldo, arquero",
+"text": "¿Zurdo o derecho?"
+}, {
+"id": "cual",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Gracias, Aldo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Me quedo con el que me corre."
+}],
+"speaker": "Aldo, arquero",
+"text": "El de caza, si comés de lo que matás. El de tejo, si te corre lo que matás. El otro no sé de qué es: vino solo, una noche, y afina."
+}])
+id = &"dlg_aldo"
+display_name = "Aldo, arquero"

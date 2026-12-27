@@ -1,0 +1,111 @@
+# @id|nombre|acto|marcas(main auto rep skip)|quien_da|region|nivel|previas
+
+@v20_salto|Detrás del agua|0||delfina|valle|9|m3_runa
+- Delfina lava la ropa de medio valle al pie del Salto. Hace tres noches el agua paró de caer durante un minuto, y alguien salió de atrás a pedirle un jabón.
+R res:oro=260; res:esencia=4; item:conjunto; flag:salto_en_paz
+S ahogados|kill|espectro|3|salto_pardo|Disipá a los ahogados que rondan la orilla||
+S hueco|interact|hueco_salto|1|salto_pardo|Pasá por las lajas y mirá detrás del agua|Hay una hilera de piedras pegada a la pared, del lado de la casa.|
+S volver|interact|charla_delfina_salto|1|delfina|Contale a Delfina lo que había||
+
+@v21_girasoles|Miran para el otro lado|0||hilario|valle|8|m3_runa
+- En el Trigal los girasoles dejaron de seguir al sol. De día miran al suelo y de noche miran al espantapájaros. Hilario tampoco duerme.
+R res:oro=230; res:hierba=8; res:esencia=3; flag:trigal_despierto
+S mirar|interact|girasol_torcido|3|trigal|Revisá las tres hileras torcidas||
+S prender|interact|espantapajaros_trigal|1|trigal|Prendé la vela del espantapájaros|Está solo, en medio del campo grande del norte.|
+S huesos|kill|esbirro_oseo|3|trigal|Devolvé a la tierra lo que salió de ella||
+S decidir|choice||1|hilario|Decidí qué hacer con el espantapájaros||
+O quemar|Quemarlo|res:oro=200|flag:espantapajaros_quemado
+O dejar|Dejarle un sombrero nuevo|res:esencia=6; rep:liga_artesanos=5|flag:espantapajaros_amigo
+
+@v22_costillar|El que se acostó acá|0||amparo|valle|11|m4_cripta
+- Amparo dibuja el esqueleto más grande del valle y le faltan tres dientes. No se cayeron: alguien los usó de lápidas.
+R res:oro=320; res:mineral=12; item:conjunto; flag:costillar_medido
+S dientes|interact|diente_coloso|3|costillar|Encontrá los tres dientes del coloso||
+S guardian|kill|guardian_musgo|1|costillar|Tirá abajo al guardián que echó raíces entre las costillas|El fuego lo apura.|
+S decidir|choice||1|amparo|Decidí adónde van los dientes||
+O museo|A las Agujas, con cartel y todo|res:oro=350; rep:liga_artesanos=10|flag:dientes_museo
+O tierra|De vuelta a la tierra, con él|item:amuleto_hueso; res:fragmento_runa=1|flag:dientes_tierra
+
+@v23_batalla|Los dos bandos|0||sargento_montiel|valle|12|m4_cripta
+- El sargento Montiel murió hace noventa años sin saber quién ganó. Pide dos banderas y un final, en ese orden.
+R res:oro=360; res:fragmento_runa=1; item:conjunto; flag:batalla_terminada
+S banderas|interact|bandera_batalla|2|campo_batalla|Bajá la bandera de cada campamento||
+S juntar|interact|dos_banderas|1|campo_batalla|Plantá las dos banderas en la misma piedra|Se van a levantar todos. Guardá pociones.|
+S volver|interact|charla_montiel_final|1|sargento_montiel|Decile al sargento quién ganó||
+
+@v24_musica|La que afina el bosque|0||evaristo|valle|10|m3_runa
+- En el Hongal hay tres hongos que cantan. Evaristo los tiene marcados en el mapa como "no acercarse, desafinan".
+R res:oro=280; res:hierba=6; res:esencia=5; flag:bosque_afinado
+S llegar|reach|hongal|1|hongal|Encontrá el Hongal, al noroeste, pasando el Salto||
+S callar|interact|hongo_cantor|3|hongal|Hacé callar a los tres hongos cantores||
+S caja|interact|caja_musica|1|hongal|Abrí la caja que sonaba debajo||
+S coro|kill|espectro|2|hongal|Despedí al coro||
+
+@v25_miradores|Un mapa con agujeros|0||evaristo|valle|7|m2_fractura
+- Evaristo hizo el mapa del valle de oído. Le faltan los lugares altos, que son los que tienen vista y viento.
+R res:oro=420; res:fragmento_runa=1; item:conjunto; flag:mapa_completo
+S mirar|interact|vista_valle|5|altos_pardo|Mirá el valle desde los cinco catalejos|Los Altos del Pardo, la Torre de los Cuervos, el Templo, el Mirador del Sur y el Embarcadero.|
+S volver|interact|charla_evaristo_mapa|1|evaristo|Volvé a la hoguera y dictale lo que viste||
+
+@a20_catarata|Tres botellas|0||nelida|ciudad|30|a11_caida
+- Nélida recoge lo que baja por las Cataratas. Bajaron tres botellas con la misma letra, y en ninguna dice "auxilio": dice "no suban".
+R res:oro=700; res:esencia=8; item:conjunto; flag:catarata_leida
+S botellas|interact|botella_rio|3|cataratas|Buscá las tres botellas río abajo|Quedaron en las orillas, entre las Cataratas y la Atalaya del Río.|
+S hueco|interact|hueco_catarata|1|cataratas|Leé lo que hay escrito detrás de la catarata|Las lajas empiezan del lado del campamento.|
+S ahogados|kill|espectro|2|cataratas|Echá a los que escribieron las botellas||
+S volver|interact|charla_nelida_botellas|1|nelida|Volvé con Nélida||
+
+@a21_cosecha|La cosecha de otro|0||remedios|ciudad|29|a9_frascos
+- Villa Alba pisa la uva y la gente de la Cañada se toma el vino. Remedios quiere sus tres barriles y no quiere saber cómo.
+R res:oro=750; rep:liga_artesanos=10; item:conjunto; flag:cosecha_a_salvo
+S llegar|reach|guarida_canada|1|guarida_canada|Encontrá la guarida de la Cañada, al nordeste del camino del Valle||
+S gente|kill|bandolero|4|guarida_canada|Convencé a los bandoleros||
+S jefe|kill|bruto_camino|1|guarida_canada|Convencé al que manda||
+S barriles|interact|barril_alba|3|guarida_canada|Recuperá los tres barriles||
+S volver|interact|charla_remedios_barriles|1|remedios|Avisale a Remedios||
+
+@a22_faro|El faro sin mar|0||eliseo|ciudad|32|a26_catalejos
+- El faro alumbra una llanura seca hace cien años. Eliseo asegura que el mar está volviendo y que sería una vergüenza que lo encontrara a oscuras.
+R res:oro=900; res:fragmento_runa=2; item:conjunto; flag:faro_encendido
+S espejos|interact|espejo_faro|3|faro_sin_mar|Orientá los tres espejos||
+S lampara|interact|lampara_faro|1|faro_sin_mar|Encendé la lámpara y aguantá lo que venga|Vienen por la luz. Son tres tandas.|
+S decidir|choice||1|eliseo|Decidí qué hacer con la luz||
+O prendida|Dejarla prendida. Algo va a llegar|res:esencia=10; item:anillo_obsidiana|flag:faro_prendido
+O apagada|Apagarla antes de que llegue|res:oro=600; rep:orden_sello=10|flag:faro_apagado
+
+@a23_invernadero|Flora tiene un acuerdo|0||flora|ciudad|28|a7_observatorio
+- Las plantas del invernadero crecieron hasta el techo y ahora negocian. Flora quiere cuatro semillas y el bulbo del medio, que es el que habla.
+R res:oro=650; res:hierba=14; item:elixir_titan; item:conjunto; flag:invernadero_podado
+S semillas|interact|semilla_flora|4|invernadero|Juntá las cuatro semillas||
+S musgo|kill|guardian_musgo|2|invernadero|Podá a los que se ofendieron|El fuego los apura.|
+S bulbo|interact|bulbo_flora|1|invernadero|Apagá el bulbo del medio||
+S volver|interact|charla_flora_bulbo|1|flora|Llevale todo a Flora||
+
+@a24_arena|Entrada general|0||gualberto|ciudad|33|a12_ferro
+- La Arena de los Campeones no tiene campeones desde que se fueron por el Pozo. Gualberto vende entradas igual. Falta que alguien baje a la arena.
+R res:oro=1200; res:fragmento_runa=2; item:conjunto; flag:campeon_arena
+S campana|interact|campana_arena|1|arena_campeones|Tocá la campana y ganá las cuatro peleas|Fieras, bandoleros, toros y lo que Gualberto llama "sorpresa".|
+S cobrar|interact|charla_gualberto_premio|1|gualberto|Cobrale a Gualberto||
+
+@a25_circo|La función no terminó|0||nelida|ciudad|31|a20_catarata
+- El circo de los Hermanos Pena quedó armado hace veinte años. A las nueve en punto se escucha la banda. Nadie aplaude, y de eso se quejan.
+R res:oro=850; res:esencia=10; item:conjunto; flag:circo_descansa
+S carteles|interact|cartel_circo|3|circo|Juntá los tres carteles del programa||
+S funcion|interact|funcion_circo|1|circo|Dale comienzo a la última función|Son tres números. Aplaudir es opcional.|
+S volver|interact|charla_nelida_circo|1|nelida|Contale a Nélida cómo estuvo||
+
+@a26_catalejos|Fe de erratas|0||ulises|ciudad|28|a7_observatorio
+- Ulises vende mapas de lugares a los que no piensa ir. Quiere saber si coinciden, sobre todo para discutir con el autor.
+R res:oro=640; res:fragmento_runa=1; item:pergamino_saber; item:conjunto; flag:erratas_corregidas
+S mirar|interact|vista_agujas|3|faro_sin_mar|Mirá la región desde los tres catalejos|El Faro sin Mar, el Lago Espejo y el Mirador del Este.|
+S volver|interact|charla_ulises_catalejos|1|ulises|Contale a Ulises qué dice la realidad||
+
+@contrato_bandoleros|Contrato: peaje de vuelta|0|rep||ciudad|27|m6_agujas
+- La gente de los caminos cobra por pasar. La Liga paga porque dejen de cobrar.
+R res:oro=420; res:esencia=3
+S cazar|kill|bandolero|6||Sacá del camino a 6 bandoleros||
+
+@contrato_fieras|Contrato: monte bravo|0|rep||valle|9|m3_runa
+- Algo grande y con hambre baja de los montes del valle. No es magia. Es hambre.
+R res:oro=200; res:hierba=4
+S cazar|kill|fiera_monte|4||Cazá 4 fieras del monte||

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_vfdkl"]
+
+[resource]
+script = ExtResource("1_vfdkl")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_v7",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Cinta en la arboleda",
+"text": "Dejo acá la risa de mi hijo, que ya no la usa. La até bien alta para que no la gaste el viento. Si alguien la oye al pasar, que siga caminando y que no la conteste: se acostumbra, y después de noche llama, y no es él."
+}])
+id = &"nota_v7"
+display_name = "Cinta en la arboleda"
+description = "nota/valle"

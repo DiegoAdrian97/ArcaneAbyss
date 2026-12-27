@@ -12,6 +12,7 @@ import sdf
 from anims import kf
 from quad import Rx
 
+BARE = False  # salvajes.py: el mismo animal sin silla ni correas
 POSES = [("walk", 0.2, 90), ("run", 0.35, 90), ("call", 0.45, 60), ("jump", 1.0, 70)]
 DATA = f"{core.ROOT}/data/monturas_arte.json"
 TAU = math.tau
@@ -153,6 +154,13 @@ def ear(c, name, base, tip, width, mat, inner, bone="head", n=7, round_=False):
 
 def cord(name, pts, r, weights, mat, n=14, seg=4):
     return garb.strand(name, pts, r, r, weights, mat, seg=seg, n=n)
+
+
+def rein_bones(B, at):
+    """Un hueso por rienda, donde la agarra el jinete: el juego lo lleva al puño (MountLook.reins). Sueltas, descansan en la perilla."""
+    for x, s in ((1, "l"), (-1, "r")):
+        p = V(at[0] * x, at[1], at[2])
+        B[f"rein_{s}"] = ("chest", p, p + V(0, 0, 0.05))
 
 
 def ring(name, c, r, thick, axis, bone, mat, n=10):
@@ -389,6 +397,7 @@ def horse():
     back = dict(hips=V(0, 0.60, 1.36), mid=V(0, 0.05, 1.36), neck=V(0, -0.66, 1.42), head=V(0, -1.20, 1.90), nose=V(0, -1.66, 1.56),
                 jaw=(V(0, -1.30, 1.78), V(0, -1.63, 1.50)), tail=[V(0, 1.04, 1.48), V(0, 1.24, 1.38), V(0, 1.34, 1.08), V(0, 1.38, 0.55)])
     B = bones(j, back)
+    rein_bones(B, (0.035, -0.24, 1.63))
     k = dict(walk=dict(duty=0.64, amp=0.40, lift=0.12, cf=1.25, ch=0.55, drop=-0.05),
              trot=dict(duty=0.44, amp=0.42, lift=0.20, cf=1.7, ch=0.7, drop=-0.09),
              run=dict(duty=0.28, amp=0.52, lift=0.28, cf=1.8, ch=0.8, drop=-0.13),
@@ -468,6 +477,8 @@ def horse():
         a = H("tail1") + V(dx * 0.05, rng.uniform(-0.03, 0.18), rng.uniform(-0.1, 0.02))
         c.sheet(ribbon(f"tl{i}", [a, a + (dx * 0.10, 0.20, -0.08), V(dx * 0.17, 1.40 + dy * 0.10, 0.90),
                                   V(dx * 0.13, 1.40 + dy * 0.13, rng.uniform(0.34, 0.62))], 0.085, (-dy, dx, 0), tail_w, "hair", n=7))
+    if BARE:
+        return c
     # mantilla, montura, cincha, pecho
     c.sheet(surf.pad("mantle", -0.33, 0.36, -1.65, 1.65, "blanket", off=0.014))
     sad = c.body("saddle", 0.008, 900, "leather", bone="spine1", k=0.035)
@@ -518,9 +529,10 @@ def bridle(c, surf, muzzle, pommel, head_bone_y):
                  surf.pt(-1.245, x * 0.55, 0.012, z=1.91)]
         c.sheet(cord(f"cheek{x}", cheek, 0.010, head, "leather", n=10))
         c.sheet(ring(f"bit{x}", bit + (x * 0.008, 0, 0), 0.030, 0.007, (1, 0, 0), "head", "brass"))
-        stops = mix_w([(-1.66, "head"), (-1.35, "head"), (-0.95, "neck"), (-0.62, "chest")])
-        rein = [bit, V(x * 0.20, -1.38, 1.70), V(x * 0.215, -0.95, 1.69), V(x * 0.16, -0.55, 1.69), pommel + (x * 0.035, 0, 0)]
-        c.sheet(cord(f"rein{x}", rein, 0.0095, stops, "leather", n=20))
+        hand = "rein_l" if x > 0 else "rein_r"
+        stops = mix_w([(-1.66, "head"), (-1.35, "head"), (-0.95, "neck"), (-0.62, "chest"), (pommel[1], hand), (0.2, hand)])
+        rein = [bit, V(x * 0.20, -1.38, 1.70), V(x * 0.215, -0.95, 1.69), V(x * 0.16, -0.55, 1.69), pommel + (x * 0.035, 0, 0), pommel + (x * 0.045, 0.05, -0.05)]
+        c.sheet(cord(f"rein{x}", rein, 0.0095, stops, "leather", n=26))
 
 
 # ---------------------------------------------------------------- buey
@@ -615,6 +627,8 @@ def ox():
         a = V(rng.uniform(-0.025, 0.025), 1.15 + rng.uniform(-0.02, 0.02), 0.60)
         c.sheet(ribbon(f"tt{i}", [a, a + (a[0] * 2, 0.02, -0.15), a + (a[0] * 2.5, rng.uniform(-0.04, 0.05), -0.30)], 0.05,
                        (rng.uniform(-1, 1), 1, 0), lambda p: {"tail3": 1.0}, "hair", n=4))
+    if BARE:
+        return c
     # montura de carga
     c.sheet(surf.pad("mantle", -0.30, 0.66, -1.75, 1.75, "blanket", off=0.018, nu=22, nv=14))
     c.sheet(surf.ring("cinch", -0.20, "leather", 0.09, off=0.032))
@@ -759,6 +773,8 @@ def panther():
                          lambda p: {"head": 1.0}, "whisk", n=5, seg=3))
     surf = Surf(b)
     surf.rmax, surf.only = 0.36, ("chest", "neck", "spine1")
+    if BARE:
+        return c
     # arnés liviano y silla fina
     c.sheet(surf.pad("mantle", -0.20, 0.22, -1.25, 1.25, "blanket", off=0.012, z=0.95, nu=14, nv=8))
     sad = c.body("saddle", 0.0065, 650, "leather", bone="spine1", k=0.028)

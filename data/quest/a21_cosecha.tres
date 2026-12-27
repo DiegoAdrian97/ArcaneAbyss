@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_ogeok"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_ot8rc"]
+
+[sub_resource type="Resource" id="Resource_ogeok"]
+script = ExtResource("2_ot8rc")
+id = &"llegar"
+text = "Encontrá la guarida de la Cañada, al nordeste del camino del Valle"
+type = &"reach"
+target = &"guarida_canada"
+marker = &"guarida_canada"
+
+[sub_resource type="Resource" id="Resource_ot8rc"]
+script = ExtResource("2_ot8rc")
+id = &"gente"
+text = "Convencé a los bandoleros"
+type = &"kill"
+target = &"bandolero"
+count = 4
+marker = &"guarida_canada"
+
+[sub_resource type="Resource" id="Resource_1vrmh"]
+script = ExtResource("2_ot8rc")
+id = &"jefe"
+text = "Convencé al que manda"
+type = &"kill"
+target = &"bruto_camino"
+marker = &"guarida_canada"
+
+[sub_resource type="Resource" id="Resource_tw4fr"]
+script = ExtResource("2_ot8rc")
+id = &"barriles"
+text = "Recuperá los tres barriles"
+type = &"interact"
+target = &"barril_alba"
+count = 3
+marker = &"guarida_canada"
+
+[sub_resource type="Resource" id="Resource_obl1i"]
+script = ExtResource("2_ot8rc")
+id = &"volver"
+text = "Avisale a Remedios"
+type = &"interact"
+target = &"charla_remedios_barriles"
+marker = &"remedios"
+
+[resource]
+script = ExtResource("1_ogeok")
+act = 0
+giver = &"remedios"
+region = &"ciudad"
+level = 29
+steps = Array[ExtResource("2_ot8rc")]([SubResource("Resource_ogeok"), SubResource("Resource_ot8rc"), SubResource("Resource_1vrmh"), SubResource("Resource_tw4fr"), SubResource("Resource_obl1i")])
+rewards = {
+"flags": {
+"cosecha_a_salvo": true
+},
+"items": ["conjunto"],
+"reputation": {
+"liga_artesanos": 10
+},
+"resources": {
+"oro": 750
+},
+"xp": 7539
+}
+prerequisites = Array[StringName]([&"a9_frascos"])
+id = &"a21_cosecha"
+display_name = "La cosecha de otro"
+description = "Villa Alba pisa la uva y la gente de la Cañada se toma el vino. Remedios quiere sus tres barriles y no quiere saber cómo."

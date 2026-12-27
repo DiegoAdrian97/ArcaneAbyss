@@ -52,7 +52,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var inv := -1.0 if SettingsService.get_value(&"controls", &"invert_y") else 1.0
 		var rel: Vector2 = (event as InputEventMouseMotion).screen_relative
 		player.look_yaw = wrapf(player.look_yaw - rel.x * k, -PI, PI)
-		player.look_pitch = clampf(player.look_pitch - rel.y * k * inv, -PITCH_LIMIT, PITCH_LIMIT)
+		player.look_pitch = clampf(player.look_pitch - rel.y * k * inv, player.riding.lowest(), PITCH_LIMIT)
 
 func _physics_process(delta: float) -> void:
 	_tick += 1

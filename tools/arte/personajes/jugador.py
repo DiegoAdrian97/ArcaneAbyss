@@ -477,7 +477,7 @@ def main():
     V = mh.morph(female=False, muscle=0.45, weight=0.0, height=0.0, ideal=0.8,
                  detail={"eyes/eye-scale-incr": 0.15, ex + "eye-left-closure": 0.22, ex + "eye-right-closure": 0.22,
                          ex + "mouth-compression": 0.25, "head/head-square": 0.4, "chin/chin-width-incr": 0.3})
-    V, J, Wm, Wmh = rig.build(V, ALTO, head_scale=1.02, hand_scale=1.04)
+    V, J, Wm, Wmh = rig.build(V, ALTO, head_scale=1.02, hand_scale=1.04, puno="lr")
 
     def ctx():
         c = geo.Ctx(V, J, Wm, Wmh, detail_seed=3)

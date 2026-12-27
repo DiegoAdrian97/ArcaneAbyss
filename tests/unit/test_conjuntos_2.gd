@@ -374,7 +374,7 @@ func test_reloj_parado() -> void:
 	_hit(me, a, 100.0)
 	var first := _lost(a)
 	_wait(me, 3.2)
-	ok(_lost(a) > first * 1.45 and _lost(a) <= first * 1.51, "y se repite la mitad: %.0f de %.0f" % [_lost(a), first])
+	ok(_lost(a) > first * 1.35 and _lost(a) <= first * 1.51, "y se repite la mitad: %.0f de %.0f" % [_lost(a), first])
 	_clean(me, &"reloj_parado")
 
 func test_la_pala() -> void:

@@ -47,6 +47,11 @@ static func model(name: String, size: Vector3, color: Color) -> Node3D:
 ## Lo que no tiene modelo propio se arma con formas simples y los materiales del mundo.
 static func _made(name: String, root: Node3D) -> bool:
 	match name:
+		"nido":
+			for i in 26:
+				var a := i * 2.4
+				part(root, drum(0.035, 0.05, 1.5), "corteza_muerta", Vector3(cos(a) * 1.5, 0.14 + (i % 4) * 0.13, sin(a) * 1.5),
+					Vector3(0, -a + 0.3 * ((i % 3) - 1), PI / 2.0 + sin(a * 3.0) * 0.3))
 		"muneco":
 			part(root, drum(0.07, 0.08, 1.75), "madera_viga", Vector3(0, 0.87, 0))
 			part(root, drum(0.05, 0.05, 1.15), "madera_viga", Vector3(0, 1.32, 0), Vector3(0, 0, PI / 2.0))
@@ -68,6 +73,29 @@ static func _made(name: String, root: Node3D) -> bool:
 			part(root, _slab(Vector3(0.8, 1.05, 0.16)), "piedra_tallada", Vector3(0, 0.7, 0), Vector3(-0.06, 0, 0))
 			for i in 5:
 				part(root, _slab(Vector3([0.52, 0.44, 0.56, 0.38, 0.48][i], 0.035, 0.02)), "obsidiana", Vector3(0, 1.02 - i * 0.14, 0.085 + (0.32 - i * 0.14) * -0.06), Vector3(-0.06, 0, 0))
+		"atajo_arbol": # un tronco seco, parado hasta que lo derriban: después es puente
+			part(root, drum(0.3, 0.42, 6.0), "corteza_muerta", Vector3(0, 3.0, 0))
+			part(root, drum(0.42, 0.62, 0.5), "corteza_muerta", Vector3(0, 0.25, 0))
+			for i in 7:
+				var a := i * 2.3
+				var y := 2.6 + i * 0.5
+				part(root, drum(0.03, 0.09, 1.1 - i * 0.08), "corteza_muerta", Vector3(sin(a) * 0.55, y, cos(a) * 0.55), Vector3(cos(a) * 1.0, 0, -sin(a) * 1.0))
+		"atajo_reja", "atajo_puerta":
+			for i in 7:
+				part(root, _slab(Vector3(0.32, 2.7, 0.1)), "madera_tabla", Vector3(-1.02 + i * 0.34, 1.35, 0))
+			for y: float in [0.5, 1.4, 2.3]:
+				part(root, _slab(Vector3(2.4, 0.14, 0.16)), "hierro", Vector3(0, y, 0))
+		"umbral":
+			part(root, drum(1.0, 1.1, 0.16), "piedra_tallada", Vector3(0, 0.08, 0))
+			part(root, drum(0.78, 0.78, 0.18), "obsidiana", Vector3(0, 0.1, 0))
+		"banco_carpintero":
+			for x: float in [-0.6, 0.6]:
+				for z: float in [-0.25, 0.25]:
+					part(root, _slab(Vector3(0.11, 0.82, 0.11)), "madera_viga", Vector3(x, 0.41, z))
+			for i in 3:
+				part(root, _slab(Vector3(1.5, 0.08, 0.23)), "madera_tabla", Vector3(0, 0.86, -0.24 + i * 0.24))
+			part(root, _slab(Vector3(1.2, 0.06, 0.4)), "madera_tabla", Vector3(0, 0.25, 0))
+			part(root, _slab(Vector3(0.5, 0.03, 0.12)), "hierro", Vector3(0.2, 0.92, 0.05), Vector3(0, 0.5, 0))
 		_:
 			return false
 	return true

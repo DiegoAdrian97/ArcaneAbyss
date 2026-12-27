@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_qv2pk"]
+
+[resource]
+script = ExtResource("1_qv2pk")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_v1",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Tallado en una piedra parada",
+"text": "Doce piedras, doce guardias. Cada una mira a la siguiente para que ninguna se duerma. La siete se durmió una noche de invierno y desde entonces el río se cae. No la despertamos porque da lástima, y porque nadie sabe qué hace el río cuando no se cae."
+}])
+id = &"nota_v1"
+display_name = "Tallado en una piedra parada"
+description = "nota/valle"

@@ -51,5 +51,13 @@ greetings = {
 "lines": ["Primer puerro sin ceniza. Tiene gusto a puerro. Una desilusión."]
 }]
 }
+aspecto = {
+&"barba": &"barba_bigote",
+&"canas": 0.0,
+&"cara": &"tupac",
+&"color": &"negro",
+&"pelo": &"pelo_corto",
+&"sombrero": true
+}
 id = &"aldeano"
 display_name = "Ramón"

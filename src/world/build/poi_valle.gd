@@ -152,7 +152,7 @@ func atalaya() -> Node3D:
 	brazier(p, top.x + 1.2, top.z - 1.4, up, Color(1.0, 0.6, 0.25), 4.0)
 	kit.beam(p, Color(1.0, 0.55, 0.2), top.x + 1.2, top.z - 1.4, up + 2.3, 9.0, 1.2)
 
-	# Broken courtyard wall, open to the road, with the one-way gate to the east.
+	# Broken courtyard wall, open to the road.
 	for i in 16:
 		var a := TAU * i / 16.0
 		var x := cx + cos(a) * 12.5
@@ -160,10 +160,7 @@ func atalaya() -> Node3D:
 		if i in [0, 5, 6, 7]:
 			continue
 		_wall(p, ["muro_danado", "muro_a"] if i % 3 else ["muro_arco_ciego", "muro_b"], x, z, atan2(-cos(a), -sin(a)), 1.5 + (i * 3 % 4) * 0.7, 0.9)
-	shortcut(p, "reja", "atalaya_reja", cx + 12.5, cz, -PI * 0.5, {"inside_only": true})
-	for dz: float in [-2.0, 2.0]:
-		kit.piece(p, ["pilar_roto", "columna_a"], cx + 12.5, cz + dz, 0.0,
-			func() -> Node3D: return kit.block(Vector3(1.0, 3.2, 1.0), "piedra_tallada"), 0.8)
+	_wall(p, ["muro_a"], cx + 12.5, cz, -PI * 0.5, 3.0, 0.95) # the ring closes on the east side
 	for k in 14:
 		var a := k * 2.1
 		_rock(p, Vector3(1.4, 0.9, 1.2) * (0.5 + (k % 3) * 0.4), cx + cos(a) * (9.0 + k % 4), cz + sin(a) * (9.0 + k % 4), 0.2, false, "piedra_rustica")
@@ -291,55 +288,122 @@ func campamento() -> Node3D:
 
 func mina() -> Node3D:
 	var p := _poi("MinaVieja", 100, 85)
-	var floor_y := kit.y(104, 85)
-	# Timbered adit driven into the hill.
-	# The hill rises inwards: the adit stays short so its floor is walkable.
-	for i in 4:
-		var x := 104.0 + i * 1.8
+	var floor_y := kit.y(108, 85)
+	# A timbered gallery inside the trench terreno.py cuts (CUTS): sets every 1.8 m, planks between them, rock above.
+	for i in 6:
 		var frame := Node3D.new()
-		frame.position = Vector3(x, floor_y, 85) - p.position
+		frame.position = Vector3(103.6 + i * 1.8, floor_y, 85) - p.position
 		for side: float in [-1.0, 1.0]:
-			frame.add_child(kit.block(Vector3(0.35, 3.0, 0.35), "madera_viga", Vector3(0, -0.2, side * 1.9)), true)
-			frame.add_child(kit.block(Vector3(1.85, 3.4, 0.5), "roca", Vector3(0.9, -0.3, side * 2.35)), true)
-		frame.add_child(kit.box(Vector3(0.45, 0.4, 4.5), "madera_viga", Vector3(0, 2.75, 0)), true)
-		frame.add_child(kit.box(Vector3(1.85, 0.6, 5.2), "roca", Vector3(0.9, 3.15, 0)), true)
+			var post := kit.block(Vector3(0.34, 3.0, 0.34), "madera_viga", Vector3(0, -0.2, side * 1.75))
+			post.rotation.x = -side * 0.05
+			frame.add_child(post, true)
+			if i < 5:
+				for k in 5:
+					frame.add_child(kit.box(Vector3(1.86, 0.44, 0.09), "madera_tabla", Vector3(0.9, -0.05 + k * 0.56, side * (1.98 + 0.03 * (k % 2)))), true)
+				frame.add_child(kit.solid(Vector3(1.85, 3.2, 0.4), Vector3(0.9, -0.3, side * 2.15)), true)
+		frame.add_child(kit.box(Vector3(0.42, 0.38, 4.3), "madera_viga", Vector3(0, 2.72, 0)), true)
+		for k in 6 if i < 5 else 0:
+			frame.add_child(kit.box(Vector3(1.86, 0.07, 0.6), "madera_tabla", Vector3(0.9, 3.08 + 0.02 * (k % 2), -1.75 + k * 0.7)), true)
 		frame.name = "Marco"
 		p.add_child(frame, true)
-	p.add_child(kit.block(Vector3(0.6, 3.6, 5.2), "obsidiana", Vector3(111.6, floor_y - 0.3, 85) - p.position), true)
-	for k in 8:
-		_rock(p, Vector3(3.0, 2.6, 3.0), 105.0 + (k % 4) * 2.0, 85.0 + (3.9 if k < 4 else -3.9), 1.6 + (k % 3) * 0.6, false)
-	for side: float in [-0.5, 0.5]:
-		p.add_child(kit.box(Vector3(14, 0.08, 0.1), "hierro", Vector3(102, floor_y + 0.04, 85 + side) - p.position), true)
-	kit.quest(p, "herramientas_mina", "herramientas", 109.6, 85.8)
-	kit.light(p, Color(1.0, 0.65, 0.3), 1.6, 9.0, 108, 85, floor_y + 2.4 - kit.y(108, 85))
-	prop(p, "carro", 100, 86.5, PI * 0.5)
-	prop(p, "barril", 101, 80)
-	prop(p, "caja", 102.5, 89.5)
-	lantern(p, 102.5, 82)
-	kit.note(p, "nota_03", 101, 91)
-	for v: Array in [[99, 74], [92, 98], [106, 96]]:
+	# The working face: a round chamber with posts, ore and what the miners left.
+	for i in 9:
+		var a := -2.35 + i * 0.5875
+		var at := Vector2(116.0 + cos(a) * 3.9, 85.0 + sin(a) * 3.9)
+		_rock(p, Vector3(2.5, 4.4, 2.3), at.x, at.y, floor_y + 1.2 - kit.y(at.x, at.y), false)
+		p.add_child(kit.solid(Vector3(1.9, 4.5, 1.9), Vector3(at.x, floor_y - 0.4, at.y) - p.position), true)
+	for side: float in [-1.0, 1.0]:
+		p.add_child(kit.block(Vector3(0.34, 3.2, 0.34), "madera_viga", Vector3(115.6, floor_y - 0.1, 85 + side * 2.3) - p.position), true)
+	p.add_child(kit.box(Vector3(0.4, 0.38, 5.2), "madera_viga", Vector3(115.6, floor_y + 3.0, 85) - p.position), true)
+	# The hill closes over the gallery.
+	p.add_child(kit.block(Vector3(18.0, 0.9, 9.0), "roca", Vector3(112.6, floor_y + 3.2, 85) - p.position), true)
+	for i in 12:
+		var at := Vector2(104.4 + (i / 2) * 2.9, 85.0 + (1.7 if i % 2 else -1.7))
+		var edge := maxf(kit.y(at.x, 85.0 - 5.2), kit.y(at.x, 85.0 + 5.2))
+		var top := maxf(edge + 0.5, floor_y + 4.9)
+		var tall := top - floor_y - 3.4
+		_rock(p, Vector3(4.6, maxf(tall * 1.25, 2.2), 5.4), at.x, at.y, top - maxf(tall, 1.8) * 0.62 - kit.y(at.x, at.y), false)
+	# The mouth: boulders holding the portal on both sides.
+	for q: Array in [[103.4, 81.2, 3.6, 5.2], [103.2, 88.8, 3.6, 5.0], [105.0, 79.6, 4.4, 6.4], [105.0, 90.4, 4.4, 6.2]]:
+		_rock(p, Vector3(q[2], q[3], q[2]), q[0], q[1], floor_y + q[3] * 0.28 - kit.y(q[0], q[1]))
+	for side: float in [-0.42, 0.42]:
+		p.add_child(kit.box(Vector3(26.0, 0.09, 0.08), "hierro", Vector3(101.5, floor_y + 0.06, 85 + side) - p.position), true)
+	for k in 26:
+		p.add_child(kit.box(Vector3(0.2, 0.08, 1.35), "madera_viga", Vector3(89.0 + k, floor_y - 0.02, 85) - p.position), true)
+	kit.piece(p, ["mesa"], 116.6, 86.6, 0.2)
+	kit.quest(p, "herramientas_mina", "herramientas", 115.4, 85.4)
+	for q: Array in [["barril", 117.6, 83.4], ["caja", 114.6, 83.2]]:
+		kit.piece(p, [q[0]], q[1], q[2], 0.4)
+	kit.light(p, Color(1.0, 0.65, 0.3), 1.8, 8.0, 109, 85, floor_y + 2.4 - kit.y(109, 85))
+	kit.light(p, Color(1.0, 0.6, 0.28), 2.0, 8.0, 115.4, 85, floor_y + 2.5 - kit.y(115.4, 85))
+	prop(p, "carro", 95, 90.5, PI * 0.5)
+	prop(p, "barril", 99.5, 80.6)
+	prop(p, "caja", 98.4, 89.6)
+	lantern(p, 100.6, 81.6)
+	lantern(p, 100.6, 88.4)
+	kit.note(p, "nota_03", 98.5, 94.0)
+	for v: Array in [[93, 76], [92, 98], [103, 95]]:
 		kit.resource(p, "mineral", v[0], v[1])
-	_elevator(p, 100.0, 72.0)
+	kit.resource(p, "mineral", 117.4, 85.0)
+	_elevator(p, 97.0, 70.0)
 	# Lejos de los bichos: se llega viajando y tiene que ser un lugar tranquilo.
 	kit.shrine(p, "mina", "Santuario de la Mina", 76, 98)
 	clear(76, 98, 3.5)
-	clear(107, 85, 7.0)
-	kit.trigger(p, "mina_vieja", 100, 85, Vector3(28, 10, 28), "Mina Vieja")
-	kit.spawner(p, "mina", 96, 84, ["esbirro_oseo"], 3, 3, 4, 7.0)
+	clear(108, 85, 9.0)
+	clear(116, 85, 6.0)
+	kit.trigger(p, "mina_vieja", 103, 85, Vector3(34, 10, 28), "Mina Vieja")
+	kit.spawner(p, "mina", 94, 83, ["esbirro_oseo"], 3, 3, 4, 6.0)
 	return p
 
 
-## Lift and lookout deck: a shortcut with a chest on top.
+## Mine hoist: a braced headframe with its wheel, the platform and a lookout deck with a chest on top.
 func _elevator(p: Node3D, x: float, z: float) -> void:
 	shortcut(p, "elevador", "mina_elevador", x, z, 0.0, {"travel": 7.0})
-	var top := kit.y(x, z) + 7.0
-	var deck := kit.block(Vector3(4.0, 0.25, 3.0), "madera_tabla", Vector3(x + 3.2, top - 0.25, z) - p.position)
+	var ground := kit.y(x, z)
+	var top := ground + 7.0
+	clear(x + 1.6, z, 5.0)
+	var tower := Node3D.new()
+	tower.name = "Castillete"
+	tower.position = Vector3(x, ground, z) - p.position
+	p.add_child(tower, true)
+	for sx: float in [-1.45, 1.45]:
+		for sz: float in [-1.45, 1.45]:
+			tower.add_child(kit.block(Vector3(0.26, 10.6, 0.26), "madera_viga", Vector3(sx, -0.6, sz)), true)
+	for y: float in [2.6, 5.4, 9.7]:
+		for s: float in [-1.45, 1.45]:
+			tower.add_child(kit.box(Vector3(3.1, 0.2, 0.18), "madera_viga", Vector3(0, y, s)), true)
+			if s < 0.0 or y > 9.0: # the deck side stays open
+				tower.add_child(kit.box(Vector3(0.18, 0.2, 3.1), "madera_viga", Vector3(s, y, 0)), true)
+	for k in 2: # braces on the closed side
+		var brace := kit.box(Vector3(0.14, 0.14, 4.0), "madera_viga")
+		brace.position = Vector3(-1.45, 4.0, 0)
+		brace.rotation.x = 0.78 * (1.0 if k == 0 else -1.0)
+		tower.add_child(brace, true)
+	for s: float in [-0.14, 0.14]: # the wheel, on its beam
+		var wheel := kit.cylinder(0.62, 0.62, 0.08, "hierro")
+		wheel.rotation.x = PI * 0.5
+		wheel.position = Vector3(0, 9.9, s)
+		tower.add_child(wheel, true)
+	tower.add_child(kit.box(Vector3(0.2, 0.24, 3.1), "madera_viga", Vector3(0, 9.75, 0)), true)
+	var deck := Node3D.new()
+	deck.position = Vector3(x + 3.5, top, z) - p.position
+	deck.name = "Mirador"
 	p.add_child(deck, true)
-	for dx: float in [1.4, 5.0]:
-		for dz: float in [-1.4, 1.4]:
-			var h := top - kit.y(x + dx, z + dz)
-			p.add_child(kit.box(Vector3(0.25, maxf(h, 0.5), 0.25), "madera_viga", Vector3(x + dx, top - maxf(h, 0.5), z + dz) - p.position), true)
-	kit.chest(p, "secreto_elevador", x + 4.4, z, -PI * 0.5, "raro", 4, top - kit.y(x + 4.4, z))
+	for k in 8:
+		deck.add_child(kit.box(Vector3(0.48, 0.1, 3.1), "madera_tabla", Vector3(-1.72 + k * 0.5, -0.1 + 0.012 * (k % 2), 0)), true)
+	deck.add_child(kit.solid(Vector3(4.1, 0.25, 3.1), Vector3(0, -0.25, 0)), true)
+	for sz: float in [-1.4, 1.4]:
+		deck.add_child(kit.box(Vector3(4.1, 0.2, 0.2), "madera_viga", Vector3(0, -0.3, sz)), true)
+		deck.add_child(kit.box(Vector3(4.0, 0.1, 0.1), "madera_viga", Vector3(0, 0.9, sz)), true)
+		deck.add_child(kit.solid(Vector3(4.0, 1.0, 0.1), Vector3(0, 0, sz)), true)
+		for sx: float in [-1.8, 0.0, 1.9]:
+			deck.add_child(kit.box(Vector3(0.1, 1.0, 0.1), "madera_viga", Vector3(sx, 0, sz)), true)
+		for sx: float in [0.0, 1.9]:
+			var foot := kit.y(x + 3.5 + sx, z + sz)
+			deck.add_child(kit.block(Vector3(0.24, top - foot + 0.3, 0.24), "madera_viga", Vector3(sx, foot - top - 0.5, sz)), true)
+	deck.add_child(kit.box(Vector3(0.1, 0.1, 2.8), "madera_viga", Vector3(1.95, 0.9, 0)), true)
+	deck.add_child(kit.solid(Vector3(0.1, 1.0, 2.8), Vector3(1.95, 0, 0)), true)
+	kit.chest(p, "secreto_elevador", x + 4.6, z, -PI * 0.5, "raro", 4, top - kit.y(x + 4.6, z))
 
 
 func santuario_mudo() -> Node3D:
@@ -540,7 +604,7 @@ func rastros() -> Node3D:
 	kit.quest_spawner(p, "v10_campanero", "campanero", 170, -143, ["espectro_campanero"], 1, 17, 2.0)
 	# The long night: three beacons and the alarm at the north gate
 	i = 1
-	for at: Array in [[-80, 133], [50, 140], [-8, 206]]:
+	for at: Array in [[-72, 147], [50, 140], [-8, 206]]:
 		clear(at[0], at[1], 2.5)
 		kit.quest(p, "faro_rescoldo_%d" % i, "faro", at[0], at[1], 0.0, "", "faro_rescoldo")
 		i += 1
@@ -554,34 +618,35 @@ func rastros() -> Node3D:
 
 
 func salida_sur() -> Node3D:
-	var p := _poi("SalidaSur", 0, 232)
+	var p := _poi("SalidaSur", 0, 360)
 	var rubble := kit.group(p, "Derrumbe")
 	for i in 34:
 		var x := -9.0 + (i % 9) * 2.25 + kit.rng.randf_range(-1.2, 1.2)
-		var z := 237.0 + (i / 9) * 2.0 + kit.rng.randf_range(-1.0, 1.0)
+		var z := 365.0 + (i / 9) * 2.0 + kit.rng.randf_range(-1.0, 1.0)
 		var s := kit.rng.randf_range(2.0, 4.8)
 		_rock(rubble, Vector3(s, s * 0.8, s), x, z, s * 0.2 + (i / 18) * 1.6)
-	kit.add(rubble, kit.solid(Vector3(26.0, 14.0, 4.0)), 0, 240, 0.0, -1.0, "Tapon") # entre piedra y piedra tampoco se pasa
+	kit.add(rubble, kit.solid(Vector3(26.0, 14.0, 4.0)), 0, 368, 0.0, -1.0, "Tapon") # entre piedra y piedra tampoco se pasa
 	for k in 3:
 		var beam := kit.box(Vector3(0.3, 6.0, 0.3), "madera_viga")
 		beam.rotation.z = 0.5 - k * 0.45
 		beam.name = "Puntal"
-		kit.add(rubble, beam, -6.0 + k * 6.0, 234.5)
+		kit.add(rubble, beam, -6.0 + k * 6.0, 362.5)
 	# Al despejarlo se sigue a pie por el desfiladero hasta la ciudad.
 	_flag(p, rubble, "paso_agujas")
 	# Engineers' camp
 	for side: float in [-9.0, 9.0]:
 		for h: float in [0.0, 2.2]:
-			kit.add(p, kit.box(Vector3(4.0, 0.15, 1.4), "madera_tabla"), side, 231, 0.0, 1.9 + h, "Andamio")
+			kit.add(p, kit.box(Vector3(4.0, 0.15, 1.4), "madera_tabla"), side, 359, 0.0, 1.9 + h, "Andamio")
 		for dx: float in [-1.9, 1.9]:
-			kit.add(p, kit.block(Vector3(0.18, 4.4, 0.18), "madera_viga"), side + dx, 231, 0.0, -0.1, "Pata")
-	for q: Array in [["caja", -6, 227], ["caja", -5, 227.6], ["barril", 7, 228], ["costal", -10, 225], ["carro", 10, 222], ["lena", -8, 220]]:
+			kit.add(p, kit.block(Vector3(0.18, 4.4, 0.18), "madera_viga"), side + dx, 359, 0.0, -0.1, "Pata")
+	for q: Array in [["caja", -6, 355], ["caja", -5, 355.6], ["barril", 7, 356], ["costal", -10, 353], ["carro", 10, 350], ["lena", -8, 348]]:
 		prop(p, q[0], q[1], q[2])
-	campfire(p, 8, 218)
-	lantern(p, -4, 228)
-	lantern(p, 4, 228)
-	spot("salida_sur", 3, 228, 0, 240)
-	kit.trigger(p, "salida_sur", 0, 228, Vector3(24, 8, 14), "Paso del Sur")
+	campfire(p, 8, 346)
+	lantern(p, -4, 356)
+	lantern(p, 4, 356)
+	spot("salida_sur", 3, 356, 0, 368)
+	kit.trigger(p, "salida_sur", 0, 356, Vector3(24, 8, 14), "Paso del Sur")
+	kit.shrine(p, "paso_sur", "Santuario del Paso Sur", 5, 330)
 	return p
 
 
@@ -609,6 +674,11 @@ func caminos() -> Node3D:
 			side = -side
 			if q.distance_to(Vector2(-17.5, 70)) > 13.0 and q.distance_to(Vector2(-20, 150)) > 42.0:
 				lantern(p, q.x, q.y)
+	spot("rescoldo_tranquera", -7.0, 194.0, 0, 240)
+	sign_post(p, -4.0, 292, [["Rescoldo", -20, 150], ["Embarcadero", 232, 296], ["Costillar", -262, 246], ["Las Agujas", 0, 400]])
+	sign_post(p, 131, -36, [["Trigal", 276, -62], ["Cruce", 20, 20]])
+	sign_post(p, -112, -72, [["Salto del Pardo", -252, -150], ["Primera Fractura", -95, -35]])
+	sign_post(p, 174, -160, [["Templo", 262, -306], ["Santuario Mudo", 170, -150]])
 	for r: Array in [["cripta", 3, 14, 1.0], ["atalaya", 4, 13, -1.0], ["fractura", 4, 12, 1.0], ["cueva", 14, 24, -1.0], ["mina", 4, 16, -1.0]]:
 		var pts := _road_points(r[0])
 		var half: float = roads[r[0]]["half"]
@@ -676,7 +746,7 @@ const FOREST := [
 ]
 
 
-## Where the horse and the panther wait for their quests.
+## Where the horse waits for its quest, and a hunters' camp.
 func animales() -> Node3D:
 	var p := Node3D.new()
 	p.name = "Animales"
@@ -684,21 +754,17 @@ func animales() -> Node3D:
 		var a: Array = [[-24, 88], [-21, 54], [-34, 47]][i]
 		kit.quest(p, "huella_zaino_%d" % (i + 1), "huella", a[0], a[1], 0.0, "", "huella_zaino")
 		clear(a[0], a[1], 2.0)
-		var b: Array = [[52, -12], [60, -24], [68, -34]][i]
-		kit.quest(p, "huella_noche_%d" % (i + 1), "huella", b[0], b[1], 0.0, "", "huella_noche")
-		clear(b[0], b[1], 2.0)
 	clear(-45, 45, 8.0)
 	kit.trigger(p, "claro_zaino", -45, 45, Vector3(26, 10, 26), "Claro del Zaino")
 	kit.quest_spawner(p, "e1_zaino", "zaino_acechadores", -45, 41, ["acechador"], 3, 6, 7.0)
 	kit.quest(p, "zaino_suelto", "caballo", -45, 46)
 	clear(77, -42, 9.0)
-	kit.trigger(p, "claro_jaula", 77, -42, Vector3(26, 10, 26), "Claro de la Jaula")
 	kit.piece(p, ["tienda"], 84, -47, 2.2)
 	campfire(p, 81, -39)
 	for q: Array in [["caja", 83, -41, 0.4], ["barril", 84, -42.5, 0.0], ["carro", 71, -48, 0.9]]:
 		prop(p, q[0], q[1], q[2], q[3])
-	kit.quest_spawner(p, "e3_noche", "noche_cazadores", 79, -39, ["hechicero", "hechicero", "hechicero", "invocador"], 4, 14, 6.0)
-	kit.quest(p, "jaula_noche", "jaula", 77, -43)
+	kit.spawner(p, "cazadores", 79, -40, ["hechicero", "hechicero", "invocador"], 3, 12, 14, 7.0)
+	kit.chest(p, "cazadores_cofre", 86, -44, 2.2, "raro", 13)
 	return p
 
 
@@ -721,7 +787,7 @@ func encuentros() -> Node3D:
 		kit.spawner(p, n[0], n[1], n[2], ["espectro"], 2, n[3], n[3] + 2, 8.0, true)
 	# La madera sale de cualquier árbol (Vegetation).
 	for at: Array in [[-62, 178], [18, 186], [-70, 118], [44, 114], [-4, 100], [-48, 78], [78, 20], [-20, -30],
-			[-55, 165], [30, 150], [44, 176], [-30, 40], [36, 36], [-84, -12], [126, 70], [-160, 90], [2, -55], [155, -130]]:
+			[-55, 165], [30, 150], [44, 176], [-30, 40], [36, 36], [-84, -12], [125, 65], [-160, 90], [2, -55], [155, -130]]:
 		clear(at[0], at[1], 3.0) # que ningún árbol la tape
 		kit.resource(p, "hierba", at[0], at[1])
 	for at: Array in [[-79, 85], [79, 183], [-150, 160]]:

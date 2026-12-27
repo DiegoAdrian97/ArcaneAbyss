@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_yx8dv"]
+
+[resource]
+script = ExtResource("1_yx8dv")
+region = &"ciudad"
+faction = &"liga_artesanos"
+dialogue = &"dlg_ramona"
+scene_path = "res://assets/models/chars/maga_circulo.tscn"
+aspecto = {
+&"barba": &"",
+&"canas": 0.6,
+&"cara": &"isela",
+&"color": &"ceniza",
+&"pelo": &"pelo_rodete",
+&"sombrero": false
+}
+merchant = true
+stock = Array[StringName]([&"anillo_cobre", &"anillo_plata", &"anillo_hierro_frio", &"anillo_obsidiana", &"amuleto_hueso", &"amuleto_plata", &"amuleto_ambar", &"amuleto_prisma"])
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_joyeria"
+}, {
+"anim": "work",
+"hour": 8,
+"point": "tienda_joyeria"
+}, {
+"anim": "idle_b",
+"hour": 13,
+"point": "tienda_joyeria"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_joyeria"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_joyeria"
+}])
+greetings = {
+1: ["Mirá con los ojos. Las manos, en los bolsillos. En los tuyos."],
+10: ["Ese anillo te queda grande. Todavía."],
+25: ["Cada piedra tuvo un dueño. No preguntes cuál se quejó más."],
+50: ["Para vos no tengo nada a la altura. Pero cobro igual."]
+}
+id = &"ramona"
+display_name = "Ramona, joyera"

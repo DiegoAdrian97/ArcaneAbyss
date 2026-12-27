@@ -44,5 +44,13 @@ greetings = {
 "lines": ["La Madre se calló. Mi suegra también. Todo no se puede perder en un día."]
 }]
 }
+aspecto = {
+&"barba": &"barba_corta",
+&"canas": 0.1,
+&"cara": &"tupac",
+&"color": &"castano_oscuro",
+&"pelo": &"pelo_lado",
+&"sombrero": true
+}
 id = &"ciro"
 display_name = "Ciro el barquero"

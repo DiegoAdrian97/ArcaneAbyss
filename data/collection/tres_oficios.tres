@@ -17,7 +17,7 @@ texts = {
 6: "Además, Maestría: +30 % de todo el daño y +15 % de velocidad de ataque y lanzamiento por 6 s."
 }
 gear = true
-min_level = 6
+min_level = 30
 kind = &"mezcla"
 id = &"tres_oficios"
 display_name = "Los Tres Oficios"

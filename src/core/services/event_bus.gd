@@ -23,6 +23,8 @@ signal spell_discovered(key: StringName)
 signal loadout_changed()
 signal inventory_changed()
 signal equipment_changed(slot: StringName)
+## Cambió la cara, el pelo, la barba o el color del personaje.
+signal look_changed()
 signal resource_changed(id: StringName, total: int, delta: int)
 signal item_looted(item: ItemInstance)
 signal region_entered(id: StringName)

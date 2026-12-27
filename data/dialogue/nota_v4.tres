@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_cstk6"]
+
+[resource]
+script = ExtResource("1_cstk6")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "leida_nota_v4",
+"type": "flag",
+"value": true
+}],
+"next": "",
+"text": "Cerrar"
+}],
+"speaker": "Escalón gastado del templo",
+"text": "Se entra con sed y se sale con frío. El agua no se bendice: ya viene así de arriba, y nosotros solamente la contamos. Hay una estatua que llora a cada lado. Es normal. Si la de la izquierda deja de llorar, no recojas nada y corré."
+}])
+id = &"nota_v4"
+display_name = "Escalón gastado del templo"
+description = "nota/valle"

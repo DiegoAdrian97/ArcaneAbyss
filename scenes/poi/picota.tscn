@@ -1,0 +1,70 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://assets/models/env/cripta/jaula.glb" id="1_2tbsq"]
+[ext_resource type="PackedScene" path="res://assets/models/env/cripta/cadena.glb" id="2_xiyot"]
+[ext_resource type="PackedScene" path="res://assets/models/env/cripta/huesos.glb" id="3_cyj2p"]
+[ext_resource type="Script" path="res://src/world/build/note.gd" id="4_rydio"]
+[ext_resource type="Script" path="res://src/world/interact/chest.gd" id="5_7pk3b"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="6_voqtu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iw7gf"]
+resource_name = "madera_tabla"
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_thqmu"]
+_surfaces = [{
+"aabb": AABB(-2.5, 0, -2, 5, 0.9, 4),
+"attribute_data": PackedByteArray("0QAAAAAAoL9mZua+0QAAAAAAoD9mZua+jAAAAAAAoD8AAACA0QAAAAAAoL9mZua+jAAAAAAAoD8AAACAjAAAAAAAoL8AAACA0QAAAAAAoD9mZua+0QAAAAAAoL9mZua+jAAAAAAAoL8AAACA0QAAAAAAoD9mZua+jAAAAAAAoL8AAACAjAAAAAAAoD8AAACA0QAAAAAAgD9mZua+0QAAAAAAgL9mZua+jAAAAAAAgL8AAACA0QAAAAAAgD9mZua+jAAAAAAAgL8AAACAjAAAAAAAgD8AAACA0QAAAAAAgL9mZua+0QAAAAAAgD9mZua+jAAAAAAAgD8AAACA0QAAAAAAgL9mZua+jAAAAAAAgD8AAACAjAAAAAAAgL8AAACA0QAAAAAAoL8AAIA/0QAAAAAAoD8AAIA/0QAAAAAAoD8AAIC/0QAAAAAAoL8AAIA/0QAAAAAAoD8AAIC/0QAAAAAAoL8AAIC/jAAAAAAAoL8AAIC/jAAAAAAAoD8AAIC/jAAAAAAAoD8AAIA/jAAAAAAAoL8AAIC/jAAAAAAAoD8AAIA/jAAAAAAAoL8AAIA/"),
+"format": 34359738399,
+"material": SubResource("StandardMaterial3D_iw7gf"),
+"name": "madera_tabla",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("AAAgwGZmZj8AAADAAAAgQGZmZj8AAADAAAAgQAAAAAAAAADAAAAgwGZmZj8AAADAAAAgQAAAAAAAAADAAAAgwAAAAAAAAADAAAAgQGZmZj8AAABAAAAgwGZmZj8AAABAAAAgwAAAAAAAAABAAAAgQGZmZj8AAABAAAAgwAAAAAAAAABAAAAgQAAAAAAAAABAAAAgwGZmZj8AAABAAAAgwGZmZj8AAADAAAAgwAAAAAAAAADAAAAgwGZmZj8AAABAAAAgwAAAAAAAAADAAAAgwAAAAAAAAABAAAAgQGZmZj8AAADAAAAgQGZmZj8AAABAAAAgQAAAAAAAAABAAAAgQGZmZj8AAADAAAAgQAAAAAAAAABAAAAgQAAAAAAAAADAAAAgwGZmZj8AAABAAAAgQGZmZj8AAABAAAAgQGZmZj8AAADAAAAgwGZmZj8AAABAAAAgQGZmZj8AAADAAAAgwGZmZj8AAADAAAAgwAAAAAAAAADAAAAgQAAAAAAAAADAAAAgQAAAAAAAAABAAAAgwAAAAAAAAADAAAAgQAAAAAAAAABAAAAgwAAAAAAAAABA/3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i0a57"]
+size = Vector3(5, 0.9, 4)
+
+[node name="Picota" type="Node3D" unique_id=469377560]
+
+[node name="Tarima" type="Node3D" parent="." unique_id=1552122020]
+transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, 0, -0.10000038, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Tarima" unique_id=1438175290]
+mesh = SubResource("ArrayMesh_thqmu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Tarima" unique_id=1662706115]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tarima/StaticBody3D" unique_id=77154969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_i0a57")
+
+[node name="jaula" parent="." unique_id=557983284 instance=ExtResource("1_2tbsq")]
+transform = Transform3D(0.70206606, 0, 0.38354045, 0, 0.8, 0, -0.38354045, 0, 0.70206606, 1, 0.78339577, -0.40000153)
+
+[node name="cadena" parent="." unique_id=1447476171 instance=ExtResource("2_xiyot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4000015, 0.821167, 0)
+
+[node name="huesos" parent="." unique_id=604256209 instance=ExtResource("3_cyj2p")]
+transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, 3.5999985, -0.029863358, 2.4000015)
+
+[node name="nota_a8" type="Area3D" parent="." unique_id=150829644]
+transform = Transform3D(-0.6596542, 0, -0.7515692, 0, 1, 0, 0.7515692, 0, -0.6596542, 1, -0.0038852692, 3.5999985)
+script = ExtResource("4_rydio")
+dialogue_id = &"nota_a8"
+uid = &"ciudad/nota_a8"
+
+[node name="picota_cofre" type="Area3D" parent="." unique_id=634986977]
+transform = Transform3D(-0.7373938, 0, 0.67546314, 0, 1, 0, -0.67546314, 0, -0.7373938, -3.5999985, 0.045598984, 3)
+script = ExtResource("5_7pk3b")
+level = 23
+uid = &"ciudad/picota_cofre"
+
+[node name="Zona_picota" type="Area3D" parent="." unique_id=664912867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+script = ExtResource("6_voqtu")
+reach_id = &"picota"
+size = Vector3(18, 8, 18)
+title = "La Picota"

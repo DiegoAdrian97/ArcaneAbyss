@@ -9,28 +9,6 @@ nodes = Array[Dictionary]([{
 "id": "inicio",
 "options": [{
 "conditions": [{
-"id": "e4_heraldo",
-"type": "quest_step",
-"value": "volver"
-}],
-"effects": [],
-"next": "e4_fin",
-"text": "Las patas de adelante son de águila."
-}, {
-"conditions": [{
-"id": "e4_heraldo",
-"type": "quest_state",
-"value": ""
-}, {
-"id": "a7_observatorio",
-"type": "quest_state",
-"value": "completada"
-}],
-"effects": [],
-"next": "e4_pide",
-"text": "¿Qué dibujás?"
-}, {
-"conditions": [{
 "id": "a11_caida",
 "type": "quest_step",
 "value": "volver"
@@ -342,86 +320,6 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Erudito Lázaro",
 "text": "Me despertó el silencio. Hacía años que no dormía con los dos oídos. Quédese con esto. Estaba en el estante de lo que no se presta."
-}, {
-"id": "e4_pide",
-"options": [{
-"conditions": [{
-"id": "e4_heraldo",
-"type": "quest_state",
-"value": ""
-}, {
-"id": "a7_observatorio",
-"type": "quest_state",
-"value": "completada"
-}],
-"effects": [{
-"id": "e4_heraldo",
-"type": "quest_start"
-}],
-"next": "",
-"text": "Llego antes."
-}, {
-"conditions": [],
-"effects": [],
-"next": "e4_mas",
-"text": "¿Existen?"
-}, {
-"conditions": [],
-"effects": [],
-"next": "",
-"text": "Ahora no."
-}],
-"speaker": "Erudito Lázaro",
-"text": "Un grifo. Anidó arriba de todo, al sudeste, y hay adeptos preguntando por los huevos. Me gustaría que lleguen tarde."
-}, {
-"id": "e4_mas",
-"options": [{
-"conditions": [{
-"id": "e4_heraldo",
-"type": "quest_state",
-"value": ""
-}, {
-"id": "a7_observatorio",
-"type": "quest_state",
-"value": "completada"
-}],
-"effects": [{
-"id": "e4_heraldo",
-"type": "quest_start"
-}],
-"next": "",
-"text": "Llego antes."
-}, {
-"conditions": [],
-"effects": [],
-"next": "",
-"text": "Lo pienso."
-}],
-"speaker": "Erudito Lázaro",
-"text": "Tengo cuarenta dibujos y una cicatriz. Los dibujos pueden estar mal."
-}, {
-"id": "e4_fin",
-"options": [{
-"conditions": [],
-"effects": [{
-"id": "charla_erudito_grifo",
-"type": "notify",
-"value": "interact"
-}],
-"next": "",
-"text": "Te mando saludos desde arriba."
-}, {
-"conditions": [],
-"effects": [{
-"id": "charla_erudito_grifo",
-"type": "notify",
-"value": "interact"
-}],
-"next": "",
-"text": "¿Querés que te lleve?"
-}],
-"speaker": "Erudito Lázaro",
-"text": "Cuarenta dibujos mal. Me alegro muchísimo. Si te dejó subir, el continente te queda chico: el valle, las Agujas, todo lo que se vea."
 }])
 id = &"dlg_erudito"
 display_name = "Erudito Lázaro"

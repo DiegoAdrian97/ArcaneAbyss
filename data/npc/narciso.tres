@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/mercader_tobias.tscn"
+services = Array[StringName]([&"barberia"])
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_barberia"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_barberia"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_barberia"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_barberia"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_barberia"
+}])
+greetings = {
+1: ["Sentate. Peor no vas a salir.", "Corto, tiño, afeito y no cuento lo que oigo. Casi nunca."],
+10: ["Te creció parejo. Raro en alguien de tu oficio."],
+25: ["¿Lo mismo o algo que dé miedo?"],
+50: ["Con esa cara hago lo que puedo. Con esa fama, no hace falta."]
+}
+aspecto = {
+&"barba": &"barba_bigote",
+&"canas": 0.0,
+&"cara": &"lisandro",
+&"color": &"castano_oscuro",
+&"pelo": &"pelo_atras",
+&"sombrero": false
+}
+id = &"narciso"
+display_name = "Narciso, barbero"

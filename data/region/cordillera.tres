@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_efsli")
 scene_path = "res://scenes/regions/cordillera.tscn"
-origin = Vector3(512, 0, 512)
+origin = Vector3(800, 0, 928)
 level_min = 20
 level_max = 32
 music = &"cordillera"

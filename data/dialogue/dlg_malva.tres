@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_7qyjb"]
+
+[resource]
+script = ExtResource("1_7qyjb")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "comercio",
+"npc": "malva",
+"type": "open",
+"value": ""
+}],
+"next": "",
+"text": "¿Qué tenés?"
+}, {
+"conditions": [],
+"effects": [{
+"id": "artesania",
+"npc": "malva",
+"servicios": ["alquimia"],
+"type": "open",
+"value": "alquimia"
+}],
+"next": "",
+"text": "Quiero usar tu mesa."
+}, {
+"conditions": [],
+"effects": [],
+"next": "donde",
+"text": "¿Dónde juntás todo esto?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Era la otra bota."
+}],
+"speaker": "Malva, herborista",
+"text": "Sacate la bota, que la veo cojear. ¿No? Bueno."
+}, {
+"id": "donde",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "¿Yo no soy cliente?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No oí nada."
+}],
+"speaker": "Malva, herborista",
+"text": "En el Invernadero de Flora, mientras me dejan. En las Termas, a la madrugada. Y en el cementerio, pero eso no se lo digas a los clientes."
+}])
+id = &"dlg_malva"
+display_name = "Malva, herborista"

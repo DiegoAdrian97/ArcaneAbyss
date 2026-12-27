@@ -35,17 +35,17 @@ region = &"valle"
 level = 18
 steps = Array[ExtResource("2_paso")]([SubResource("Resource_v11_0"), SubResource("Resource_v11_1"), SubResource("Resource_v11_2")])
 rewards = {
-"items": ["conjunto", "conjunto"],
 "flags": {
 "rescoldo_aguanto": true
 },
+"items": ["abismo", "conjunto"],
 "resources": {
 "esencia": 10,
 "oro": 700
 },
-"xp": 4208
+"xp": 6008
 }
-prerequisites = Array[StringName]([&"v7_cabezas", &"v9_mano"])
+prerequisites = Array[StringName]([&"v7_cabezas", &"v8_letra", &"v4_tormenta"])
 id = &"v11_noche"
 display_name = "La noche larga"
 description = "Todo lo que echaste del valle se juntó del otro lado del río. Vienen esta noche."

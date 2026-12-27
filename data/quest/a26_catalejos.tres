@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_8m3n0"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_b7rst"]
+
+[sub_resource type="Resource" id="Resource_8m3n0"]
+script = ExtResource("2_b7rst")
+id = &"mirar"
+text = "Mirá la región desde los tres catalejos"
+type = &"interact"
+target = &"vista_agujas"
+count = 3
+hint = "El Faro sin Mar, el Lago Espejo y el Mirador del Este."
+marker = &"faro_sin_mar"
+
+[sub_resource type="Resource" id="Resource_b7rst"]
+script = ExtResource("2_b7rst")
+id = &"volver"
+text = "Contale a Ulises qué dice la realidad"
+type = &"interact"
+target = &"charla_ulises_catalejos"
+marker = &"ulises"
+
+[resource]
+script = ExtResource("1_8m3n0")
+act = 0
+giver = &"ulises"
+region = &"ciudad"
+level = 28
+steps = Array[ExtResource("2_b7rst")]([SubResource("Resource_8m3n0"), SubResource("Resource_b7rst")])
+rewards = {
+"flags": {
+"erratas_corregidas": true
+},
+"items": ["pergamino_saber", "conjunto"],
+"resources": {
+"fragmento_runa": 1,
+"oro": 640
+},
+"xp": 7190
+}
+prerequisites = Array[StringName]([&"a7_observatorio"])
+id = &"a26_catalejos"
+display_name = "Fe de erratas"
+description = "Ulises vende mapas de lugares a los que no piensa ir. Quiere saber si coinciden, sobre todo para discutir con el autor."

@@ -9,28 +9,6 @@ nodes = Array[Dictionary]([{
 "id": "inicio",
 "options": [{
 "conditions": [{
-"id": "e3_noche",
-"type": "quest_step",
-"value": "volver"
-}],
-"effects": [],
-"next": "e3_fin",
-"text": "La solté. Me siguió."
-}, {
-"conditions": [{
-"id": "e3_noche",
-"type": "quest_state",
-"value": ""
-}, {
-"id": "v3_colmillo",
-"type": "quest_state",
-"value": "completada"
-}],
-"effects": [],
-"next": "e3_pide",
-"text": "¿De qué son esas huellas?"
-}, {
-"conditions": [{
 "id": "v4_tormenta",
 "type": "quest_step",
 "value": "volver"
@@ -274,86 +252,6 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Nara",
 "text": "Y ahora salen de vos. Hacete para allá, que tengo hebillas de metal."
-}, {
-"id": "e3_pide",
-"options": [{
-"conditions": [{
-"id": "e3_noche",
-"type": "quest_state",
-"value": ""
-}, {
-"id": "v3_colmillo",
-"type": "quest_state",
-"value": "completada"
-}],
-"effects": [{
-"id": "e3_noche",
-"type": "quest_start"
-}],
-"next": "",
-"text": "La voy a buscar."
-}, {
-"conditions": [],
-"effects": [],
-"next": "e3_mas",
-"text": "¿Es peligrosa?"
-}, {
-"conditions": [],
-"effects": [],
-"next": "",
-"text": "Ahora no."
-}],
-"speaker": "Nara",
-"text": "De una pantera negra. Salen del cruce para la atalaya. Al lado van huellas de gente, y arrastraban algo pesado."
-}, {
-"id": "e3_mas",
-"options": [{
-"conditions": [{
-"id": "e3_noche",
-"type": "quest_state",
-"value": ""
-}, {
-"id": "v3_colmillo",
-"type": "quest_state",
-"value": "completada"
-}],
-"effects": [{
-"id": "e3_noche",
-"type": "quest_start"
-}],
-"next": "",
-"text": "La voy a buscar."
-}, {
-"conditions": [],
-"effects": [],
-"next": "",
-"text": "Lo pienso."
-}],
-"speaker": "Nara",
-"text": "Mucho. Los que la persiguen, también. A ella la entiendo."
-}, {
-"id": "e3_fin",
-"options": [{
-"conditions": [],
-"effects": [{
-"id": "charla_nara_noche",
-"type": "notify",
-"value": "interact"
-}],
-"next": "",
-"text": "Se llama Noche."
-}, {
-"conditions": [],
-"effects": [{
-"id": "charla_nara_noche",
-"type": "notify",
-"value": "interact"
-}],
-"next": "",
-"text": "Me lo puso ella."
-}],
-"speaker": "Nara",
-"text": "No te siguió. Te eligió. De noche ni la vas a oír, y ellos tampoco. No le pongas nombre… ya le pusiste, ¿no?"
 }])
 id = &"dlg_nara"
 display_name = "Nara"

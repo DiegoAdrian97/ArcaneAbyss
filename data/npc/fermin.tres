@@ -18,5 +18,13 @@ greetings = {
 25: ["Te guardé un lugar con sombra. No hay apuro."],
 50: ["No tengo pala para vos. Ni la quiero tener."]
 }
+aspecto = {
+&"barba": &"barba_larga",
+&"canas": 0.3,
+&"cara": &"bruno",
+&"color": &"gris",
+&"pelo": &"pelo_costados",
+&"sombrero": false
+}
 id = &"fermin"
 display_name = "Fermín, sepulturero"

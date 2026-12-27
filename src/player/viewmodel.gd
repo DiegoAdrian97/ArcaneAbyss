@@ -6,7 +6,17 @@ const ARMS_GLB := "res://assets/models/fp/brazos.glb"
 const WEAPONS_GLB := "res://assets/models/armas/%s.glb"
 const BLEND := 0.07
 const HOLD_AT := 0.5 ## Punto de un gesto de lanzar donde la mano está extendida.
-const WRIST_LIMIT := deg_to_rad(38.0) ## Ángulo máximo entre el antebrazo y la mano.
+const WRIST_LIMIT := deg_to_rad(18.0) ## Ángulo máximo entre el antebrazo y la mano.
+const WRIST_SOFT := deg_to_rad(40.0) ## Cuánto tarda en llegar a ese máximo.
+## Cuánto se acomoda la mano sobre el mango antes de mover el antebrazo: con un arma, y vacía (el gesto manda).
+const GRIP_TILT := deg_to_rad(55.0)
+const OPEN_TILT := deg_to_rad(26.0)
+const GRIP_ROLL := deg_to_rad(35.0)
+## El brazo se arma desde el hombro: posición (derecho), largo del brazo y del antebrazo, en espacio de cámara.
+const SHOULDER := Vector3(0.21, -0.30, 0.06)
+const UPPER_ARM := 0.31
+const FOREARM := 0.29
+const WRIST_AT := Vector3(0.022, -0.006, 0.076) ## muñeca respecto de la palma (derecha)
 ## Ajuste de ejes mano (tabla) -> hueso `mano` del GLB (Y a lo largo de los dedos).
 const BONE_BASIS := Basis(Vector3(0, 1, 0), Vector3(0, 0, -1), Vector3(-1, 0, 0))
 
@@ -28,6 +38,8 @@ class Arm:
 	var pos := Vector3.ZERO
 	var rot := Quaternion.IDENTITY
 	var fingers: StringName = &"relajada"
+	var grip := Basis.IDENTITY ## orientación de la mano; la del arma es `hand`
+	var wrist := Transform3D.IDENTITY ## la muñeca en el mundo, con esa orientación
 
 var arms: Array[Arm] = []
 var _kind: StringName = &""
@@ -90,11 +102,13 @@ func play(clip: StringName, duration: float) -> void:
 		clip = &"wand_flick_b" if _wand_alt else &"wand_flick_a"
 	elif _shield and clip in [&"guard", &"parry"]:
 		clip = StringName(clip + "_shield")
+	elif _kind == &"":
+		clip = ViewmodelPoses.A_MANO.get(clip, clip)
 	if clip.begins_with("cast_"):
 		_variante[clip] = not _variante.get(clip, true)
 	var data: Dictionary = ViewmodelPoses.CLIPS.get(clip, {})
 	for arm in arms:
-		if data.has(arm.key):
+		if data.has(arm.key) and not (arm.hold > 0.0 and clip.begins_with("punch_")): # pegando, la otra no suelta su rayo
 			_start(arm, clip, duration)
 		elif arm.clip != &"" and arm.hold <= 0.0: # la espada no baja la mano que sostiene un rayo
 			_start(arm, &"", 1.0)
@@ -239,7 +253,7 @@ func _animate(arm: Arm, delta: float) -> void:
 func _process(delta: float) -> void:
 	var camera := player.head.camera
 	global_transform = camera.global_transform
-	visible = not player.dead
+	visible = not player.dead and not player.riding.active() # montado se ven las manos del cuerpo, en las riendas
 	_time += delta
 	var k := 1.0 - exp(-12.0 * delta)
 
@@ -268,18 +282,14 @@ func _process(delta: float) -> void:
 
 	for arm in arms:
 		_animate(arm, delta)
-		var rot := arm.rot * Quaternion.from_euler(Vector3(deg_to_rad(-16.0), deg_to_rad(24.0 * arm.side), deg_to_rad(22.0 * arm.side)) * _sprint)
-		arm.hand.transform = Transform3D(Basis(rot), arm.pos + Vector3(-0.04 * arm.side, 0.0, 0.0) * _sprint)
+		# Corriendo el brazo bombea con el paso contrario y el arma queda para el mismo lado que siempre.
+		var pump := cos(phase + 0.25 + (0.0 if arm.side > 0.0 else PI)) * _sprint
+		var rot := arm.rot * Quaternion.from_euler(Vector3(deg_to_rad(10.0 * _sprint + 7.0 * pump), 0.0, 0.0))
+		arm.hand.transform = Transform3D(Basis(rot), arm.pos + Vector3(-0.015 * pump * arm.side, 0.035 * pump - 0.02 * _sprint, -0.06 * pump + 0.03 * _sprint))
 		ViewmodelMeshes.pose_fingers(arm.joints, arm.side, ViewmodelPoses.FINGERS[arm.fingers], 1.0 - exp(-25.0 * delta))
-		_roll_grip(arm)
-		var wrist := arm.hand.transform * Vector3(0.022 * arm.side, -0.006, 0.076)
-		var elbow := _elbow(arm.side, wrist)
-		# La muñeca no se quiebra: el antebrazo no se aparta del eje de la mano más que el límite.
-		var back := arm.hand.basis.z
-		var reach := elbow - wrist
-		var bend := back.angle_to(reach)
-		if bend > WRIST_LIMIT:
-			elbow = wrist + back.slerp(reach.normalized(), WRIST_LIMIT / bend) * reach.length()
+		var elbow := _build_arm(arm)
+		var wrist := arm.wrist.origin
+		arm.wrist = _rig.global_transform * arm.wrist
 		arm.forearm.transform = Transform3D(ViewmodelMeshes.along(wrist, elbow), wrist)
 		if _skeleton:
 			_drive_bones(arm, wrist, elbow)
@@ -288,23 +298,60 @@ func _process(delta: float) -> void:
 	if _mouth.is_inside_tree():
 		_mouth.global_position = _to_world_fov(arms[1].hand.global_transform * Vector3(0.0, 0.02, -0.04))
 
-## Hacia dónde iría el codo sin el límite de la muñeca.
-func _elbow(side: float, wrist: Vector3) -> Vector3:
-	return Vector3(0.40 * side, -0.55, -0.12).lerp(wrist + Vector3(0.12 * side, -0.22, 0.25), 0.35)
+## Del hombro al codo (abajo, un poco afuera) y del codo a la muñeca. La mano se acomoda sobre el mango para seguir al
+## antebrazo; si no alcanza, cede el codo. La muñeca nunca se dobla más que WRIST_LIMIT. Devuelve el codo.
+func _build_arm(arm: Arm) -> Vector3:
+	var held := arm.weapon != null and arm.weapon.visible
+	var offset := WRIST_AT * Vector3(arm.side, 1.0, 1.0)
+	var hand := arm.hand.basis.orthonormalized()
+	var shoulder := SHOULDER * Vector3(arm.side, 1.0, 1.0)
+	var elbow := Vector3.ZERO
+	var wrist := arm.hand.position + hand * offset
+	for i in 2: # al girar la mano la muñeca se corre: dos vueltas alcanzan
+		elbow = _elbow(arm.side, shoulder, wrist)
+		var fore := (elbow - wrist).normalized()
+		hand = arm.hand.basis.orthonormalized()
+		if held:
+			var flat := fore.slide(hand.y)
+			var roll := hand.z.signed_angle_to(flat, hand.y) * smoothstep(0.25, 0.7, flat.length())
+			if absf(roll) > PI * 0.5: # del otro lado del mango: no se da vuelta la mano
+				roll = signf(roll) * (PI - absf(roll))
+			hand = Basis(hand.y, clampf(roll, -GRIP_ROLL, GRIP_ROLL)) * hand
+		var bend := hand.z.angle_to(fore)
+		if bend > 0.001:
+			var give := minf(bend - WRIST_LIMIT * tanh(bend / WRIST_SOFT), GRIP_TILT if held else OPEN_TILT)
+			hand = Basis(hand.z.cross(fore).normalized(), give) * hand
+		wrist = arm.hand.position + hand * offset
+	var back := hand.z
+	var reach := elbow - wrist
+	var left := back.angle_to(reach)
+	if left > WRIST_LIMIT:
+		elbow = wrist + back.slerp(reach.normalized(), WRIST_LIMIT / left) * reach.length()
+	arm.grip = hand
+	arm.wrist = Transform3D(hand, wrist)
+	return elbow
 
-## Con el arma volcada hacia adelante el dorso queda arriba y el brazo entraría por el techo de la pantalla:
-## la mano gira alrededor del mango (el arma sigue apuntando igual) hasta que el codo vuelve abajo.
-func _roll_grip(arm: Arm) -> void:
-	var hand := arm.hand.basis
-	var w := smoothstep(0.7, 0.92, hand.z.y)
-	if w <= 0.0:
-		return
-	var wrist := arm.hand.transform * Vector3(0.022 * arm.side, -0.006, 0.076)
-	var to := (_elbow(arm.side, wrist) - wrist).slide(hand.y)
-	var angle := hand.z.signed_angle_to(to, hand.y)
-	if angle * arm.side < -PI / 2.0: # siempre por fuera: cerca de 180° no salta de lado
-		angle += TAU * arm.side
-	arm.hand.basis = hand.rotated(hand.y.normalized(), angle * w)
+static func _elbow(side: float, shoulder: Vector3, wrist: Vector3) -> Vector3:
+	var to := wrist - shoulder
+	var length := to.length()
+	var k := maxf(1.0, length / (UPPER_ARM + FOREARM) * 1.02) # la mano llega adonde dice la tabla: si falta brazo, se estira
+	var a := UPPER_ARM * k
+	var b := FOREARM * k
+	var dir := to / maxf(length, 0.001)
+	var bend := acos(clampf((a * a + length * length - b * b) / (2.0 * a * maxf(length, 0.02)), -1.0, 1.0))
+	var pole := Vector3(0.35 * side, -1.0, 0.1).slide(dir).normalized()
+	return shoulder + dir.rotated(dir.cross(pole).normalized(), bend) * a
+
+## Cuánto tiene que copiar la sombra a cada mano (derecha, izquierda): lo que pelea o lanza, sí; la que cuelga, no.
+func showing() -> Array[float]:
+	var out: Array[float] = [0.0, 0.0]
+	for i in 2:
+		var arm := arms[i]
+		if arm.clip != &"":
+			out[i] = 1.0
+		elif arm.weapon != null and arm.weapon.visible:
+			out[i] = 1.0 - _sprint
+	return out
 
 ## Los brazos se dibujan con su propio FOV: el punto del mundo que coincide en pantalla.
 func _to_world_fov(at: Vector3) -> Vector3:
@@ -333,7 +380,10 @@ func _load_arms_glb() -> void:
 	ViewmodelOutfit.prepare(scene)
 	var dress := func(_s: StringName = &"") -> void: ViewmodelOutfit.dress(scene, _skeleton, GameSession.character.equipment)
 	EventBus.equipment_changed.connect(dress)
-	scene.tree_exiting.connect(func() -> void: EventBus.equipment_changed.disconnect(dress))
+	EventBus.look_changed.connect(dress)
+	scene.tree_exiting.connect(func() -> void:
+		EventBus.equipment_changed.disconnect(dress)
+		EventBus.look_changed.disconnect(dress))
 	dress.call()
 	for arm in arms:
 		for mi: Node in arm.hand.find_children("*", "MeshInstance3D", true, false) + arm.forearm.find_children("*", "MeshInstance3D", true, false):
@@ -384,11 +434,12 @@ func _drive_bones(arm: Arm, wrist: Vector3, elbow: Vector3) -> void:
 		return
 	var to_skeleton := _skeleton.global_transform.affine_inverse() * _rig.global_transform
 	var y := (wrist - elbow).normalized()
-	# Sin multiplicar por side: la mano usa BONE_BASIS en los dos lados, y con el signo el brazo izquierdo quedaba girado 180°.
-	var z := arm.hand.basis.x.slide(y).normalized()
+	# La izquierda es el espejo de la derecha: su dorso mira a -X. Antebrazo y mano giran juntos.
+	var z := (arm.grip.x * arm.side).slide(y).normalized()
+	var bone := BONE_BASIS if arm.side > 0.0 else BONE_BASIS * Basis(Vector3.UP, PI)
 	var length := _skeleton.get_bone_rest(hand).origin.length()
 	_skeleton.set_bone_global_pose(fore, to_skeleton * Transform3D(Basis(y.cross(z), y, z), wrist - y * length))
-	_skeleton.set_bone_global_pose(hand, to_skeleton * Transform3D(arm.hand.basis * BONE_BASIS, wrist))
+	_skeleton.set_bone_global_pose(hand, to_skeleton * Transform3D(arm.grip * bone, wrist))
 
 # --- Estela ---
 

@@ -105,5 +105,13 @@ greetings = {
 "lines": ["Amaneció tarde, pero amaneció. Como vos."]
 }]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"eufemia",
+&"color": &"blanco",
+&"pelo": &"pelo_corona",
+&"sombrero": false
+}
 id = &"ysra"
 display_name = "Ysra"

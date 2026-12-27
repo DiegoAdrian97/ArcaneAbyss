@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_ucqsp"]
+
+[resource]
+script = ExtResource("1_ucqsp")
+region = &"ciudad"
+dialogue = &"dlg_malva"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+aspecto = {
+&"barba": &"",
+&"canas": 0.1,
+&"cara": &"juana",
+&"color": &"caoba",
+&"pelo": &"pelo_corto",
+&"sombrero": false
+}
+merchant = true
+stock = Array[StringName]([&"antidoto", &"pocion_resistencia", &"pocion_resist_fuego", &"pocion_resist_hielo", &"pocion_resist_electricidad", &"pocion_resist_oscuridad", &"elixir_regeneracion", &"pocion_vida", &"pocion_mana"])
+stock_size = 9
+services = Array[StringName]([&"alquimia"])
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_herboristeria"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_herboristeria"
+}, {
+"anim": "idle_b",
+"hour": 13,
+"point": "tienda_herboristeria"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_herboristeria"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_herboristeria"
+}])
+greetings = {
+1: ["Lo verde cura. Lo muy verde, según."],
+10: ["Tenés cara de dormir poco y ganar mucho. Para lo primero tengo tilo."],
+25: ["Casilda vende frascos. Yo vendo lo que va adentro. No nos hablamos."],
+50: ["Ya no te hacen efecto las hierbas. Les hacés efecto vos."]
+}
+id = &"malva"
+display_name = "Malva, herborista"

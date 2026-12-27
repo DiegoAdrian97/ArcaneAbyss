@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_6glbg"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_mx73m"]
+
+[sub_resource type="Resource" id="Resource_6glbg"]
+script = ExtResource("2_mx73m")
+id = &"banderas"
+text = "Bajá la bandera de cada campamento"
+type = &"interact"
+target = &"bandera_batalla"
+count = 2
+marker = &"campo_batalla"
+
+[sub_resource type="Resource" id="Resource_mx73m"]
+script = ExtResource("2_mx73m")
+id = &"juntar"
+text = "Plantá las dos banderas en la misma piedra"
+type = &"interact"
+target = &"dos_banderas"
+hint = "Se van a levantar todos. Guardá pociones."
+marker = &"campo_batalla"
+
+[sub_resource type="Resource" id="Resource_88mxl"]
+script = ExtResource("2_mx73m")
+id = &"volver"
+text = "Decile al sargento quién ganó"
+type = &"interact"
+target = &"charla_montiel_final"
+marker = &"sargento_montiel"
+
+[resource]
+script = ExtResource("1_6glbg")
+act = 0
+giver = &"sargento_montiel"
+region = &"valle"
+level = 12
+steps = Array[ExtResource("2_mx73m")]([SubResource("Resource_6glbg"), SubResource("Resource_mx73m"), SubResource("Resource_88mxl")])
+rewards = {
+"flags": {
+"batalla_terminada": true
+},
+"items": ["conjunto"],
+"resources": {
+"fragmento_runa": 1,
+"oro": 360
+},
+"xp": 2290
+}
+prerequisites = Array[StringName]([&"m4_cripta"])
+id = &"v23_batalla"
+display_name = "Los dos bandos"
+description = "El sargento Montiel murió hace noventa años sin saber quién ganó. Pide dos banderas y un final, en ese orden."

@@ -247,6 +247,9 @@ func use(node: Interactable, what: String) -> bool:
 				await walk_line(node.global_position, 1.2, 3.0)
 			else:
 				await walk_path(route(player.global_position, node.global_position), 0.9)
+		if flat_dist(player.global_position, node.global_position) > 2.6: # un vecino que va caminando
+			await walk_line(node.global_position, 1.6, 4.0)
+		center = node.global_position + Vector3.UP * minf(node.use_size.y * 0.5, 0.8)
 		face(center)
 		await frames(3)
 		if player.interactor.target == node:
@@ -508,8 +511,48 @@ func m2() -> void:
 	await passed(Q, "crear_hechizo")
 	await cast_q()
 	await passed(Q, "lanzar")
+	await flasks()
+	await passed(Q, "elementos")
 	await talk(&"ysra", ["Sobre lo del bosque.", "La fractura me dio algo.", "No sé cómo lo hice.", "La traigo."], "m2 informar")
 	await passed(Q, "informar")
+
+
+## La mesa de frascos: se pide cada elemento, se tira de verdad contra el muñeco y el cartel vuelve solo.
+func flasks() -> void:
+	var table := interactable("frascos_ysra") as ElementTable
+	check(table != null and table.enabled, "los frascos están en la mesa")
+	await use(table, "abrir los frascos")
+	var had := GameSession.character.runes.duplicate()
+	var loadout := GameSession.character.loadout.duplicate()
+	for n in SpellFactory.ELEMENTS.size():
+		var screen := UiManager._screen.find_child("probar", true, false) as Button
+		if n > 0:
+			(UiManager._screen.find_child("seguir", true, false) as Button).pressed.emit()
+			await frames(5)
+			screen = UiManager._screen.find_child("probar", true, false) as Button
+		check(screen != null and UiManager.current == &"elementos", "cartel %d abierto" % n)
+		screen.pressed.emit()
+		await frames(5)
+		var element := table.lent
+		check(element == SpellFactory.ELEMENTS[n] and not UiManager.is_open(), "prestado: %s" % element)
+		var dummy := interactable("muneco_practica")
+		await teleport(dummy.global_position + Vector3(-1.5, 0.2, -4.0))
+		for shot in 8:
+			if ElementTable.tried(element):
+				break
+			player.look_yaw = atan2(player.global_position.x - dummy.global_position.x, player.global_position.z - dummy.global_position.z)
+			cmd.yaw = player.look_yaw
+			player.combatant.mana = 0.0
+			cmd.pitch = -0.06
+			await press(PlayerCommand.SKILL_Q, 3)
+			await frames(45)
+		check(ElementTable.tried(element), "%s llegó al muñeco sin gastar maná" % element)
+		await frames(170)
+	check(GameSession.character.runes == had and GameSession.character.loadout == loadout, "nada de lo prestado queda")
+	check(UiManager.current == &"elementos", "el último cartel")
+	(UiManager._screen.find_child("seguir", true, false) as Button).pressed.emit()
+	await frames(5)
+	check(not UiManager.is_open() and player.combat.loan == &"", "se cierra y se devuelve")
 
 
 func m3() -> void:

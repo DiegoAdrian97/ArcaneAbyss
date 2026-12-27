@@ -47,5 +47,13 @@ greetings = {
 "lines": ["Bajaste a la cripta. Los muertos de acá son gente tranquila; los de abajo, no sé."]
 }]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"rita",
+&"color": &"castano",
+&"pelo": &"pelo_coleta",
+&"sombrero": true
+}
 id = &"aldeana"
 display_name = "Dina"

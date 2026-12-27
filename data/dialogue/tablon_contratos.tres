@@ -123,6 +123,40 @@ nodes = Array[Dictionary]([{
 "next": "",
 "text": "Visitas: tres invocadores."
 }, {
+"conditions": [{
+"id": "contrato_fieras",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m3_runa",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_fieras",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Monte bravo: cuatro fieras."
+}, {
+"conditions": [{
+"id": "contrato_bandoleros",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m6_agujas",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_bandoleros",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Peaje de vuelta: seis bandoleros."
+}, {
 "conditions": [],
 "effects": [],
 "next": "inicio",
@@ -173,7 +207,7 @@ nodes = Array[Dictionary]([{
 "type": "quest_state",
 "value": "activa"
 }, {
-"id": "m7_ecos",
+"id": "a10_dedos",
 "type": "quest_state",
 "value": "completada"
 }],

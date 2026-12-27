@@ -50,12 +50,19 @@ func can_start(id: StringName) -> bool:
 	var s := state(id)
 	if s != &"" and not (q.repeatable and s == &"completada"):
 		return false
+	if _c.level < q.min_level:
+		return false
 	return q.prerequisites.all(func(p: StringName) -> bool: return state(p) == &"completada")
 
 func start(id: StringName) -> bool:
 	if not can_start(id):
 		return false
 	_c.quests[id] = {&"state": &"activa", &"step": 0, &"progress": 0}
+	if (Database.get_def(&"quest", id) as QuestDefinition).main: # la historia va primera en el seguimiento
+		var rest := _c.quests.duplicate()
+		_c.quests.clear()
+		_c.quests[id] = rest[id]
+		_c.quests.merge(rest)
 	EventBus.quest_started.emit(id)
 	_enter_step(id)
 	return true
@@ -219,18 +226,28 @@ func _give(rewards: Dictionary) -> void:
 			_c.recipes.append(StringName(r))
 
 ## id de objeto o de legendario. Si no entra en el inventario, va al baúl.
-## "conjunto" = una pieza de conjunto de tu nivel, tirando a completar lo que ya usás.
+## "conjunto", "abismo" y "abismo_entero": ver LootService.GIFTS.
 func _give_item(id: StringName) -> void:
+	if id in [&"abismo", &"abismo_entero"]:
+		var set_name := LootService.abyss_set().display_name
+		for piece: ItemInstance in LootService.abyss_gift(maxi(_c.level, 4), id == &"abismo_entero", LootService.seeded(randi())):
+			_hand_over(piece)
+		if id == &"abismo_entero":
+			EventBus.toast.emit("%s, entero y a tu nivel." % set_name, &"botin")
+		GameSession.rebuild_stats()
+		return
 	var leg := Database.get_def(&"legendary", id) as LegendaryDefinition
 	var it: ItemInstance
 	if leg:
 		it = LootService.make_item(leg.item_base, _c.level, &"mitico" if leg.mythic else &"legendario", null, id)
 	elif id == &"conjunto":
-		it = LootService.make_set_piece(maxi(_c.level, 5), LootService.seeded(randi()))
+		it = LootService.make_set_piece(maxi(_c.level, 4), LootService.seeded(randi()))
 	else:
 		it = LootService.make_item(id, _c.level)
-	if it == null:
-		return
+	if it:
+		_hand_over(it)
+
+func _hand_over(it: ItemInstance) -> void:
 	var uid := it.uid
 	if not InventoryService.loot(it):
 		_c.stash.append(it)
@@ -257,7 +274,21 @@ func apply_effects(effects: Array) -> void:
 			"rune": GameSession.unlock_rune(id)
 			"xp": GameSession.grant_xp(int(value))
 			"notify": notify(StringName(value), id)
+			"rest": _sleep()
 			"open": UiManager.open(id, e)
+
+## Una noche en la posada: entero, repuesto y a la mañana siguiente.
+func _sleep() -> void:
+	var c := GameSession.player_combatant()
+	if c:
+		c.refill()
+	var w := GameSession.world
+	if w.hour >= 6.0:
+		w.day += 1
+	w.hour = 7.0
+	EventBus.hour_changed.emit(w.hour)
+	EventBus.toast.emit("Dormiste hasta la mañana.", &"bien")
+	SaveService.autosave()
 
 ## Quita count unidades de un objeto del inventario.
 func _take_item(base_id: StringName, count: int) -> void:

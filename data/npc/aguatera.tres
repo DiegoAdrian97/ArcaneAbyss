@@ -16,5 +16,13 @@ greetings = {
 25: ["Ahí va. No lo mires fijo."],
 50: ["Por favor, siga de largo. Con todo respeto."]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"juana",
+&"color": &"negro",
+&"pelo": &"pelo_trenza",
+&"sombrero": false
+}
 id = &"aguatera"
 display_name = "Aguatera"

@@ -1,0 +1,1034 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/casa_b.glb" id="1_atixc"]
+[ext_resource type="Script" path="res://src/world/build/quest_spot.gd" id="2_ng1pl"]
+[ext_resource type="PackedScene" path="res://scenes/interact/npc.tscn" id="3_4josa"]
+[ext_resource type="Script" path="res://src/world/interact/chest.gd" id="4_i6lix"]
+[ext_resource type="Script" path="res://src/world/interact/resource_node.gd" id="5_0qak8"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="6_res2h"]
+[ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="7_s158f"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oc6sc"]
+resource_name = "hierro"
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_02myb"]
+_surfaces = [{
+"aabb": AABB(-0.09, 0, -0.09, 0.18, 3, 0.18),
+"attribute_data": PackedByteArray("/wAAAOxROL0AAMC//wAAAOxROD0AAMC/jAAAAOxROD0AAACA/wAAAOxROL0AAMC/jAAAAOxROD0AAACAjAAAAOxROL0AAACA/wAAAOxROD0AAMC//wAAAOxROL0AAMC/jAAAAOxROL0AAACA/wAAAOxROD0AAMC/jAAAAOxROL0AAACAjAAAAOxROD0AAACA/wAAAOxROD0AAMC//wAAAOxROL0AAMC/jAAAAOxROL0AAACA/wAAAOxROD0AAMC/jAAAAOxROL0AAACAjAAAAOxROD0AAACA/wAAAOxROL0AAMC//wAAAOxROD0AAMC/jAAAAOxROD0AAACA/wAAAOxROL0AAMC/jAAAAOxROD0AAACAjAAAAOxROL0AAACA/wAAAOxROL3sUTg9/wAAAOxROD3sUTg9/wAAAOxROD3sUTi9/wAAAOxROL3sUTg9/wAAAOxROD3sUTi9/wAAAOxROL3sUTi9jAAAAOxROL3sUTi9jAAAAOxROD3sUTi9jAAAAOxROD3sUTg9jAAAAOxROL3sUTi9jAAAAOxROD3sUTg9jAAAAOxROL3sUTg9"),
+"format": 34359738399,
+"material": SubResource("StandardMaterial3D_oc6sc"),
+"name": "hierro",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("7FG4vQAAQEDsUbi97FG4PQAAQEDsUbi97FG4PQAAAADsUbi97FG4vQAAQEDsUbi97FG4PQAAAADsUbi97FG4vQAAAADsUbi97FG4PQAAQEDsUbg97FG4vQAAQEDsUbg97FG4vQAAAADsUbg97FG4PQAAQEDsUbg97FG4vQAAAADsUbg97FG4PQAAAADsUbg97FG4vQAAQEDsUbg97FG4vQAAQEDsUbi97FG4vQAAAADsUbi97FG4vQAAQEDsUbg97FG4vQAAAADsUbi97FG4vQAAAADsUbg97FG4PQAAQEDsUbi97FG4PQAAQEDsUbg97FG4PQAAAADsUbg97FG4PQAAQEDsUbi97FG4PQAAAADsUbg97FG4PQAAAADsUbi97FG4vQAAQEDsUbg97FG4PQAAQEDsUbg97FG4PQAAQEDsUbi97FG4vQAAQEDsUbg97FG4PQAAQEDsUbi97FG4vQAAQEDsUbi97FG4vQAAAADsUbi97FG4PQAAAADsUbi97FG4PQAAAADsUbg97FG4vQAAAADsUbi97FG4PQAAAADsUbg97FG4vQAAAADsUbg9/3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pg1ni"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ye10m"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_njig8"]
+_surfaces = [{
+"aabb": AABB(-1.1, 0, -0.07, 2.2, 0.12, 0.14),
+"attribute_data": PackedByteArray("lQAAAM3MDL+PwnW9lQAAAM3MDD+PwnW9jAAAAM3MDD8AAACAlQAAAM3MDL+PwnW9jAAAAM3MDD8AAACAjAAAAM3MDL8AAACAlQAAAM3MDD+PwnW9lQAAAM3MDL+PwnW9jAAAAM3MDL8AAACAlQAAAM3MDD+PwnW9jAAAAM3MDL8AAACAjAAAAM3MDD8AAACAlQAAAClcDz2PwnW9lQAAAClcD72PwnW9jAAAAClcD70AAACAlQAAAClcDz2PwnW9jAAAAClcD70AAACAjAAAAClcDz0AAACAlQAAAClcD72PwnW9lQAAAClcDz2PwnW9jAAAAClcDz0AAACAlQAAAClcD72PwnW9jAAAAClcDz0AAACAjAAAAClcD70AAACAlQAAAM3MDL8pXA89lQAAAM3MDD8pXA89lQAAAM3MDD8pXA+9lQAAAM3MDL8pXA89lQAAAM3MDD8pXA+9lQAAAM3MDL8pXA+9jAAAAM3MDL8pXA+9jAAAAM3MDD8pXA+9jAAAAM3MDD8pXA89jAAAAM3MDL8pXA+9jAAAAM3MDD8pXA89jAAAAM3MDL8pXA89"),
+"format": 34359738399,
+"material": SubResource("StandardMaterial3D_oc6sc"),
+"name": "hierro",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("zcyMv4/C9T0pXI+9zcyMP4/C9T0pXI+9zcyMPwAAAAApXI+9zcyMv4/C9T0pXI+9zcyMPwAAAAApXI+9zcyMvwAAAAApXI+9zcyMP4/C9T0pXI89zcyMv4/C9T0pXI89zcyMvwAAAAApXI89zcyMP4/C9T0pXI89zcyMvwAAAAApXI89zcyMPwAAAAApXI89zcyMv4/C9T0pXI89zcyMv4/C9T0pXI+9zcyMvwAAAAApXI+9zcyMv4/C9T0pXI89zcyMvwAAAAApXI+9zcyMvwAAAAApXI89zcyMP4/C9T0pXI+9zcyMP4/C9T0pXI89zcyMPwAAAAApXI89zcyMP4/C9T0pXI+9zcyMPwAAAAApXI89zcyMPwAAAAApXI+9zcyMv4/C9T0pXI89zcyMP4/C9T0pXI89zcyMP4/C9T0pXI+9zcyMv4/C9T0pXI89zcyMP4/C9T0pXI+9zcyMv4/C9T0pXI+9zcyMvwAAAAApXI+9zcyMPwAAAAApXI+9zcyMPwAAAAApXI89zcyMvwAAAAApXI+9zcyMPwAAAAApXI89zcyMvwAAAAApXI89/3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v3o5b"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qqj0g"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d12q8"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6t5fl"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yjx74"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bxkvp"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6ojft"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sst5d"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pt343"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ce4h"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uqbij"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_luj1d"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vt7y2"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xcba1"]
+size = Vector3(0.3, 3, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pm7cu"]
+resource_name = "piedra_sillar"
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_gxj6t"]
+_surfaces = [{
+"aabb": AABB(-0.25, 0, -1.5714285, 0.5, 0.9, 3.142857),
+"attribute_data": PackedByteArray("0QAAAAAAAL5mZua+0QAAAAAAAD5mZua+jAAAAAAAAD4AAACA0QAAAAAAAL5mZua+jAAAAAAAAD4AAACAjAAAAAAAAL4AAACA0QAAAAAAAD5mZua+0QAAAAAAAL5mZua+jAAAAAAAAL4AAACA0QAAAAAAAD5mZua+jAAAAAAAAL4AAACAjAAAAAAAAD4AAACA0QAAAJIkST9mZua+0QAAAJIkSb9mZua+jAAAAJIkSb8AAACA0QAAAJIkST9mZua+jAAAAJIkSb8AAACAjAAAAJIkST8AAACA0QAAAJIkSb9mZua+0QAAAJIkST9mZua+jAAAAJIkST8AAACA0QAAAJIkSb9mZua+jAAAAJIkST8AAACAjAAAAJIkSb8AAACA0QAAAAAAAL6SJEk/0QAAAAAAAD6SJEk/0QAAAAAAAD6SJEm/0QAAAAAAAL6SJEk/0QAAAAAAAD6SJEm/0QAAAAAAAL6SJEm/jAAAAAAAAL6SJEm/jAAAAAAAAD6SJEm/jAAAAAAAAD6SJEk/jAAAAAAAAL6SJEm/jAAAAAAAAD6SJEk/jAAAAAAAAL6SJEk/"),
+"format": 34359738399,
+"material": SubResource("StandardMaterial3D_pm7cu"),
+"name": "piedra_sillar",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("AACAvmZmZj+SJMm/AACAPmZmZj+SJMm/AACAPgAAAACSJMm/AACAvmZmZj+SJMm/AACAPgAAAACSJMm/AACAvgAAAACSJMm/AACAPmZmZj+SJMk/AACAvmZmZj+SJMk/AACAvgAAAACSJMk/AACAPmZmZj+SJMk/AACAvgAAAACSJMk/AACAPgAAAACSJMk/AACAvmZmZj+SJMk/AACAvmZmZj+SJMm/AACAvgAAAACSJMm/AACAvmZmZj+SJMk/AACAvgAAAACSJMm/AACAvgAAAACSJMk/AACAPmZmZj+SJMm/AACAPmZmZj+SJMk/AACAPgAAAACSJMk/AACAPmZmZj+SJMm/AACAPgAAAACSJMk/AACAPgAAAACSJMm/AACAvmZmZj+SJMk/AACAPmZmZj+SJMk/AACAPmZmZj+SJMm/AACAvmZmZj+SJMk/AACAPmZmZj+SJMm/AACAvmZmZj+SJMm/AACAvgAAAACSJMm/AACAPgAAAACSJMm/AACAPgAAAACSJMk/AACAvgAAAACSJMm/AACAPgAAAACSJMk/AACAvgAAAACSJMk//3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yoib5"]
+size = Vector3(0.5, 0.9, 3.142857)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yc4c0"]
+resource_name = "hielo"
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_30pt7"]
+_surfaces = [{
+"aabb": AABB(-0.02, 0, -1.4214286, 0.04, 2, 2.8428571),
+"attribute_data": PackedByteArray("/wAAAArXI7wAAIC//wAAAArXIzwAAIC/jAAAAArXIzwAAACA/wAAAArXI7wAAIC/jAAAAArXIzwAAACAjAAAAArXI7wAAACA/wAAAArXIzwAAIC//wAAAArXI7wAAIC/jAAAAArXI7wAAACA/wAAAArXIzwAAIC/jAAAAArXI7wAAACAjAAAAArXIzwAAACA/wAAAF/xNT8AAIC//wAAAF/xNb8AAIC/jAAAAF/xNb8AAACA/wAAAF/xNT8AAIC/jAAAAF/xNb8AAACAjAAAAF/xNT8AAACA/wAAAF/xNb8AAIC//wAAAF/xNT8AAIC/jAAAAF/xNT8AAACA/wAAAF/xNb8AAIC/jAAAAF/xNT8AAACAjAAAAF/xNb8AAACA/wAAAArXI7xf8TU//wAAAArXIzxf8TU//wAAAArXIzxf8TW//wAAAArXI7xf8TU//wAAAArXIzxf8TW//wAAAArXI7xf8TW/jAAAAArXI7xf8TW/jAAAAArXIzxf8TW/jAAAAArXIzxf8TU/jAAAAArXI7xf8TW/jAAAAArXIzxf8TU/jAAAAArXI7xf8TU/"),
+"format": 34359738399,
+"material": SubResource("StandardMaterial3D_yc4c0"),
+"name": "hielo",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("CtejvAAAAEBf8bW/CtejPAAAAEBf8bW/CtejPAAAAABf8bW/CtejvAAAAEBf8bW/CtejPAAAAABf8bW/CtejvAAAAABf8bW/CtejPAAAAEBf8bU/CtejvAAAAEBf8bU/CtejvAAAAABf8bU/CtejPAAAAEBf8bU/CtejvAAAAABf8bU/CtejPAAAAABf8bU/CtejvAAAAEBf8bU/CtejvAAAAEBf8bW/CtejvAAAAABf8bW/CtejvAAAAEBf8bU/CtejvAAAAABf8bW/CtejvAAAAABf8bU/CtejPAAAAEBf8bW/CtejPAAAAEBf8bU/CtejPAAAAABf8bU/CtejPAAAAEBf8bW/CtejPAAAAABf8bU/CtejPAAAAABf8bW/CtejvAAAAEBf8bU/CtejPAAAAEBf8bU/CtejPAAAAEBf8bW/CtejvAAAAEBf8bU/CtejPAAAAEBf8bW/CtejvAAAAEBf8bW/CtejvAAAAABf8bW/CtejPAAAAABf8bW/CtejPAAAAABf8bU/CtejvAAAAABf8bW/CtejPAAAAABf8bU/CtejvAAAAABf8bU//3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5x5rl"]
+size = Vector3(0.5, 0.9, 3.142857)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r4yxf"]
+size = Vector3(0.5, 0.9, 3.142857)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ldpv0"]
+size = Vector3(0.5, 0.9, 3.142857)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s3ief"]
+size = Vector3(0.5, 0.9, 3.142857)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sm823"]
+size = Vector3(0.5, 0.9, 3.142857)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_smdfq"]
+size = Vector3(0.5, 0.9, 3.142857)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_alh66"]
+size = Vector3(0.5, 0.9, 3.142857)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_viy22"]
+size = Vector3(0.5, 0.9, 3.142857)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_htmm4"]
+size = Vector3(0.5, 0.9, 3.142857)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hqlns"]
+size = Vector3(0.5, 0.9, 3.142857)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ks2nf"]
+size = Vector3(0.5, 0.9, 3.142857)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oirer"]
+size = Vector3(0.5, 0.9, 3.142857)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ntfmf"]
+resource_name = "madera_viga"
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_34hik"]
+_surfaces = [{
+"aabb": AABB(-1.2, 0, -1.5, 2.4, 0.5, 3),
+"attribute_data": PackedByteArray("sgAAAJqZGb8AAIC+sgAAAJqZGT8AAIC+jAAAAJqZGT8AAACAsgAAAJqZGb8AAIC+jAAAAJqZGT8AAACAjAAAAJqZGb8AAACAsgAAAJqZGT8AAIC+sgAAAJqZGb8AAIC+jAAAAJqZGb8AAACAsgAAAJqZGT8AAIC+jAAAAJqZGb8AAACAjAAAAJqZGT8AAACAsgAAAAAAQD8AAIC+sgAAAAAAQL8AAIC+jAAAAAAAQL8AAACAsgAAAAAAQD8AAIC+jAAAAAAAQL8AAACAjAAAAAAAQD8AAACAsgAAAAAAQL8AAIC+sgAAAAAAQD8AAIC+jAAAAAAAQD8AAACAsgAAAAAAQL8AAIC+jAAAAAAAQD8AAACAjAAAAAAAQL8AAACAsgAAAJqZGb8AAEA/sgAAAJqZGT8AAEA/sgAAAJqZGT8AAEC/sgAAAJqZGb8AAEA/sgAAAJqZGT8AAEC/sgAAAJqZGb8AAEC/jAAAAJqZGb8AAEC/jAAAAJqZGT8AAEC/jAAAAJqZGT8AAEA/jAAAAJqZGb8AAEC/jAAAAJqZGT8AAEA/jAAAAJqZGb8AAEA/"),
+"format": 34359738399,
+"material": SubResource("StandardMaterial3D_ntfmf"),
+"name": "madera_viga",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("mpmZvwAAAD8AAMC/mpmZPwAAAD8AAMC/mpmZPwAAAAAAAMC/mpmZvwAAAD8AAMC/mpmZPwAAAAAAAMC/mpmZvwAAAAAAAMC/mpmZPwAAAD8AAMA/mpmZvwAAAD8AAMA/mpmZvwAAAAAAAMA/mpmZPwAAAD8AAMA/mpmZvwAAAAAAAMA/mpmZPwAAAAAAAMA/mpmZvwAAAD8AAMA/mpmZvwAAAD8AAMC/mpmZvwAAAAAAAMC/mpmZvwAAAD8AAMA/mpmZvwAAAAAAAMC/mpmZvwAAAAAAAMA/mpmZPwAAAD8AAMC/mpmZPwAAAD8AAMA/mpmZPwAAAAAAAMA/mpmZPwAAAD8AAMC/mpmZPwAAAAAAAMA/mpmZPwAAAAAAAMC/mpmZvwAAAD8AAMA/mpmZPwAAAD8AAMA/mpmZPwAAAD8AAMC/mpmZvwAAAD8AAMA/mpmZPwAAAD8AAMC/mpmZvwAAAD8AAMC/mpmZvwAAAAAAAMC/mpmZPwAAAAAAAMC/mpmZPwAAAAAAAMA/mpmZvwAAAAAAAMC/mpmZPwAAAAAAAMA/mpmZvwAAAAAAAMA//3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//////////P/////////8/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
+}]
+
+[node name="InvernaderoFlora" type="Node3D" unique_id=2047186977]
+
+[node name="Costilla" type="Node3D" parent="." unique_id=94962968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5444336, 0.21411535, -20.599075)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Costilla" unique_id=1834344510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+mesh = SubResource("ArrayMesh_02myb")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Costilla" unique_id=659888044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Costilla/StaticBody3D" unique_id=1026382575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_pg1ni")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Costilla" unique_id=1447675442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+mesh = SubResource("ArrayMesh_02myb")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Costilla" unique_id=1468250747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Costilla/StaticBody3D2" unique_id=1002603586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_ye10m")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Costilla" unique_id=1371947712]
+transform = Transform3D(-0.29711372, -0.9548421, 0, 0.9548421, -0.29711372, 0, 0, 0, 1, 5.9088464, 3.5904038, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Costilla" unique_id=1436994263]
+transform = Transform3D(-0.7136791, -0.70047283, 0, 0.70047283, -0.7136791, 0, 0, 0, 1, 5.196152, 4.7, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Costilla" unique_id=1076853633]
+transform = Transform3D(-0.90310603, -0.4294176, 0, 0.4294176, -0.90310603, 0, 0, 0, 1, 3.8567257, 5.6045513, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Costilla" unique_id=137942850]
+transform = Transform3D(-0.9793859, -0.20199811, 0, 0.20199811, -0.9793859, 0, 0, 0, 1, 2.052121, 6.194955, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Costilla" unique_id=992562950]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 3.6739403e-16, 6.4, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Costilla" unique_id=1216327968]
+transform = Transform3D(-0.9793859, 0.20199811, 0, -0.20199811, -0.9793859, 0, 0, 0, 1, -2.052121, 6.194955, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Costilla" unique_id=2084453900]
+transform = Transform3D(-0.90310603, 0.4294176, 0, -0.4294176, -0.90310603, 0, 0, 0, 1, -3.8567257, 5.6045513, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Costilla" unique_id=206689696]
+transform = Transform3D(-0.7136791, 0.70047283, 0, -0.70047283, -0.7136791, 0, 0, 0, 1, -5.196152, 4.7, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Costilla" unique_id=1692384422]
+transform = Transform3D(-0.29711372, 0.9548421, 0, -0.9548421, -0.29711372, 0, 0, 0, 1, -5.9088464, 3.5904038, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="Costilla2" type="Node3D" parent="." unique_id=1754395859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.568573, 0.21328382, -20.516968)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Costilla2" unique_id=260639195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+mesh = SubResource("ArrayMesh_02myb")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Costilla2" unique_id=2091587922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Costilla2/StaticBody3D" unique_id=2128739572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_v3o5b")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Costilla2" unique_id=1873148464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+mesh = SubResource("ArrayMesh_02myb")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Costilla2" unique_id=2098281131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Costilla2/StaticBody3D2" unique_id=1832224354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_qqj0g")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Costilla2" unique_id=1655916539]
+transform = Transform3D(-0.29711372, -0.9548421, 0, 0.9548421, -0.29711372, 0, 0, 0, 1, 5.9088464, 3.5904038, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Costilla2" unique_id=600145566]
+transform = Transform3D(-0.7136791, -0.70047283, 0, 0.70047283, -0.7136791, 0, 0, 0, 1, 5.196152, 4.7, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Costilla2" unique_id=209541292]
+transform = Transform3D(-0.90310603, -0.4294176, 0, 0.4294176, -0.90310603, 0, 0, 0, 1, 3.8567257, 5.6045513, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Costilla2" unique_id=1704812612]
+transform = Transform3D(-0.9793859, -0.20199811, 0, 0.20199811, -0.9793859, 0, 0, 0, 1, 2.052121, 6.194955, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Costilla2" unique_id=671335442]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 3.6739403e-16, 6.4, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Costilla2" unique_id=1700678429]
+transform = Transform3D(-0.9793859, 0.20199811, 0, -0.20199811, -0.9793859, 0, 0, 0, 1, -2.052121, 6.194955, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Costilla2" unique_id=202676990]
+transform = Transform3D(-0.90310603, 0.4294176, 0, -0.4294176, -0.90310603, 0, 0, 0, 1, -3.8567257, 5.6045513, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Costilla2" unique_id=1790698606]
+transform = Transform3D(-0.7136791, 0.70047283, 0, -0.70047283, -0.7136791, 0, 0, 0, 1, -5.196152, 4.7, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Costilla2" unique_id=1460793159]
+transform = Transform3D(-0.29711372, 0.9548421, 0, -0.9548421, -0.29711372, 0, 0, 0, 1, -5.9088464, 3.5904038, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="Costilla3" type="Node3D" parent="." unique_id=1323957259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4803467, 0.2161891, -20.802841)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Costilla3" unique_id=359998116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+mesh = SubResource("ArrayMesh_02myb")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Costilla3" unique_id=105671464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Costilla3/StaticBody3D" unique_id=2092734112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_d12q8")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Costilla3" unique_id=1735456608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+mesh = SubResource("ArrayMesh_02myb")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Costilla3" unique_id=1253653731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Costilla3/StaticBody3D2" unique_id=763314983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_6t5fl")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Costilla3" unique_id=2146631043]
+transform = Transform3D(-0.29711372, -0.9548421, 0, 0.9548421, -0.29711372, 0, 0, 0, 1, 5.9088464, 3.5904038, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Costilla3" unique_id=1359303732]
+transform = Transform3D(-0.7136791, -0.70047283, 0, 0.70047283, -0.7136791, 0, 0, 0, 1, 5.196152, 4.7, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Costilla3" unique_id=1865101891]
+transform = Transform3D(-0.90310603, -0.4294176, 0, 0.4294176, -0.90310603, 0, 0, 0, 1, 3.8567257, 5.6045513, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Costilla3" unique_id=1443372974]
+transform = Transform3D(-0.9793859, -0.20199811, 0, 0.20199811, -0.9793859, 0, 0, 0, 1, 2.052121, 6.194955, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Costilla3" unique_id=1284342579]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 3.6739403e-16, 6.4, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Costilla3" unique_id=1457851944]
+transform = Transform3D(-0.9793859, 0.20199811, 0, -0.20199811, -0.9793859, 0, 0, 0, 1, -2.052121, 6.194955, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Costilla3" unique_id=871616916]
+transform = Transform3D(-0.90310603, 0.4294176, 0, -0.4294176, -0.90310603, 0, 0, 0, 1, -3.8567257, 5.6045513, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Costilla3" unique_id=10041693]
+transform = Transform3D(-0.7136791, 0.70047283, 0, -0.70047283, -0.7136791, 0, 0, 0, 1, -5.196152, 4.7, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Costilla3" unique_id=516223118]
+transform = Transform3D(-0.29711372, 0.9548421, 0, -0.9548421, -0.29711372, 0, 0, 0, 1, -5.9088464, 3.5904038, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="Costilla4" type="Node3D" parent="." unique_id=1821551198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5335693, 0.21447943, -20.634995)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Costilla4" unique_id=636904157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+mesh = SubResource("ArrayMesh_02myb")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Costilla4" unique_id=1602527081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Costilla4/StaticBody3D" unique_id=254615279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_yjx74")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Costilla4" unique_id=1318836742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+mesh = SubResource("ArrayMesh_02myb")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Costilla4" unique_id=1972536631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Costilla4/StaticBody3D2" unique_id=2057651565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_bxkvp")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Costilla4" unique_id=662158532]
+transform = Transform3D(-0.29711372, -0.9548421, 0, 0.9548421, -0.29711372, 0, 0, 0, 1, 5.9088464, 3.5904038, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Costilla4" unique_id=287699962]
+transform = Transform3D(-0.7136791, -0.70047283, 0, 0.70047283, -0.7136791, 0, 0, 0, 1, 5.196152, 4.7, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Costilla4" unique_id=1404815648]
+transform = Transform3D(-0.90310603, -0.4294176, 0, 0.4294176, -0.90310603, 0, 0, 0, 1, 3.8567257, 5.6045513, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Costilla4" unique_id=1975316887]
+transform = Transform3D(-0.9793859, -0.20199811, 0, 0.20199811, -0.9793859, 0, 0, 0, 1, 2.052121, 6.194955, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Costilla4" unique_id=237110624]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 3.6739403e-16, 6.4, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Costilla4" unique_id=976149482]
+transform = Transform3D(-0.9793859, 0.20199811, 0, -0.20199811, -0.9793859, 0, 0, 0, 1, -2.052121, 6.194955, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Costilla4" unique_id=390396088]
+transform = Transform3D(-0.90310603, 0.4294176, 0, -0.4294176, -0.90310603, 0, 0, 0, 1, -3.8567257, 5.6045513, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Costilla4" unique_id=353369381]
+transform = Transform3D(-0.7136791, 0.70047283, 0, -0.70047283, -0.7136791, 0, 0, 0, 1, -5.196152, 4.7, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Costilla4" unique_id=1610490081]
+transform = Transform3D(-0.29711372, 0.9548421, 0, -0.9548421, -0.29711372, 0, 0, 0, 1, -5.9088464, 3.5904038, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="Costilla5" type="Node3D" parent="." unique_id=1968294346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3882446, 0.18102948, -18.348495)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Costilla5" unique_id=807326684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+mesh = SubResource("ArrayMesh_02myb")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Costilla5" unique_id=1827995774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Costilla5/StaticBody3D" unique_id=478600333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_6ojft")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Costilla5" unique_id=1404996610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+mesh = SubResource("ArrayMesh_02myb")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Costilla5" unique_id=1382234154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Costilla5/StaticBody3D2" unique_id=422456517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_sst5d")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Costilla5" unique_id=750006389]
+transform = Transform3D(-0.29711372, -0.9548421, 0, 0.9548421, -0.29711372, 0, 0, 0, 1, 5.9088464, 3.5904038, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Costilla5" unique_id=31111475]
+transform = Transform3D(-0.7136791, -0.70047283, 0, 0.70047283, -0.7136791, 0, 0, 0, 1, 5.196152, 4.7, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Costilla5" unique_id=963561141]
+transform = Transform3D(-0.90310603, -0.4294176, 0, 0.4294176, -0.90310603, 0, 0, 0, 1, 3.8567257, 5.6045513, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Costilla5" unique_id=146270928]
+transform = Transform3D(-0.9793859, -0.20199811, 0, 0.20199811, -0.9793859, 0, 0, 0, 1, 2.052121, 6.194955, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Costilla5" unique_id=1583266699]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 3.6739403e-16, 6.4, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Costilla5" unique_id=150111867]
+transform = Transform3D(-0.9793859, 0.20199811, 0, -0.20199811, -0.9793859, 0, 0, 0, 1, -2.052121, 6.194955, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Costilla5" unique_id=640774105]
+transform = Transform3D(-0.90310603, 0.4294176, 0, -0.4294176, -0.90310603, 0, 0, 0, 1, -3.8567257, 5.6045513, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Costilla5" unique_id=1682329245]
+transform = Transform3D(-0.7136791, 0.70047283, 0, -0.70047283, -0.7136791, 0, 0, 0, 1, -5.196152, 4.7, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Costilla5" unique_id=615810331]
+transform = Transform3D(-0.29711372, 0.9548421, 0, -0.9548421, -0.29711372, 0, 0, 0, 1, -5.9088464, 3.5904038, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="Costilla6" type="Node3D" parent="." unique_id=1517587172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2014465, 0.108573705, -12.789001)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Costilla6" unique_id=144727924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+mesh = SubResource("ArrayMesh_02myb")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Costilla6" unique_id=690071614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Costilla6/StaticBody3D" unique_id=1079252126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_pt343")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Costilla6" unique_id=1655170759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+mesh = SubResource("ArrayMesh_02myb")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Costilla6" unique_id=2019430226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Costilla6/StaticBody3D2" unique_id=1211584463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_0ce4h")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Costilla6" unique_id=739330143]
+transform = Transform3D(-0.29711372, -0.9548421, 0, 0.9548421, -0.29711372, 0, 0, 0, 1, 5.9088464, 3.5904038, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Costilla6" unique_id=1588751655]
+transform = Transform3D(-0.7136791, -0.70047283, 0, 0.70047283, -0.7136791, 0, 0, 0, 1, 5.196152, 4.7, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Costilla6" unique_id=452082231]
+transform = Transform3D(-0.90310603, -0.4294176, 0, 0.4294176, -0.90310603, 0, 0, 0, 1, 3.8567257, 5.6045513, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Costilla6" unique_id=494902001]
+transform = Transform3D(-0.9793859, -0.20199811, 0, 0.20199811, -0.9793859, 0, 0, 0, 1, 2.052121, 6.194955, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Costilla6" unique_id=2112130037]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 3.6739403e-16, 6.4, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Costilla6" unique_id=2140501409]
+transform = Transform3D(-0.9793859, 0.20199811, 0, -0.20199811, -0.9793859, 0, 0, 0, 1, -2.052121, 6.194955, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Costilla6" unique_id=830200952]
+transform = Transform3D(-0.90310603, 0.4294176, 0, -0.4294176, -0.90310603, 0, 0, 0, 1, -3.8567257, 5.6045513, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Costilla6" unique_id=1049768755]
+transform = Transform3D(-0.7136791, 0.70047283, 0, -0.70047283, -0.7136791, 0, 0, 0, 1, -5.196152, 4.7, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Costilla6" unique_id=2005397064]
+transform = Transform3D(-0.29711372, 0.9548421, 0, -0.9548421, -0.29711372, 0, 0, 0, 1, -5.9088464, 3.5904038, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="Costilla7" type="Node3D" parent="." unique_id=200123336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7982788, 0.12428567, -10.033432)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Costilla7" unique_id=256227689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+mesh = SubResource("ArrayMesh_02myb")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Costilla7" unique_id=68667732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Costilla7/StaticBody3D" unique_id=2004667501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_uqbij")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Costilla7" unique_id=374768173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+mesh = SubResource("ArrayMesh_02myb")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Costilla7" unique_id=878582780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Costilla7/StaticBody3D2" unique_id=1297536054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_luj1d")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Costilla7" unique_id=2143476047]
+transform = Transform3D(-0.29711372, -0.9548421, 0, 0.9548421, -0.29711372, 0, 0, 0, 1, 5.9088464, 3.5904038, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Costilla7" unique_id=1626914193]
+transform = Transform3D(-0.7136791, -0.70047283, 0, 0.70047283, -0.7136791, 0, 0, 0, 1, 5.196152, 4.7, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Costilla7" unique_id=691166652]
+transform = Transform3D(-0.90310603, -0.4294176, 0, 0.4294176, -0.90310603, 0, 0, 0, 1, 3.8567257, 5.6045513, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Costilla7" unique_id=1891483936]
+transform = Transform3D(-0.9793859, -0.20199811, 0, 0.20199811, -0.9793859, 0, 0, 0, 1, 2.052121, 6.194955, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Costilla7" unique_id=703816952]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 3.6739403e-16, 6.4, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Costilla7" unique_id=1332434609]
+transform = Transform3D(-0.9793859, 0.20199811, 0, -0.20199811, -0.9793859, 0, 0, 0, 1, -2.052121, 6.194955, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Costilla7" unique_id=312281827]
+transform = Transform3D(-0.90310603, 0.4294176, 0, -0.4294176, -0.90310603, 0, 0, 0, 1, -3.8567257, 5.6045513, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Costilla7" unique_id=756709526]
+transform = Transform3D(-0.7136791, 0.70047283, 0, -0.70047283, -0.7136791, 0, 0, 0, 1, -5.196152, 4.7, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Costilla7" unique_id=329378605]
+transform = Transform3D(-0.29711372, 0.9548421, 0, -0.9548421, -0.29711372, 0, 0, 0, 1, -5.9088464, 3.5904038, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="Costilla8" type="Node3D" parent="." unique_id=1310213374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5843506, 0.16536677, 4.807083)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Costilla8" unique_id=794586808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+mesh = SubResource("ArrayMesh_02myb")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Costilla8" unique_id=1628745263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Costilla8/StaticBody3D" unique_id=1515942252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_vt7y2")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Costilla8" unique_id=1918986034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+mesh = SubResource("ArrayMesh_02myb")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Costilla8" unique_id=1503620615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Costilla8/StaticBody3D2" unique_id=2002802951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_xcba1")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Costilla8" unique_id=1765182903]
+transform = Transform3D(-0.29711372, -0.9548421, 0, 0.9548421, -0.29711372, 0, 0, 0, 1, 5.9088464, 3.5904038, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Costilla8" unique_id=1600850955]
+transform = Transform3D(-0.7136791, -0.70047283, 0, 0.70047283, -0.7136791, 0, 0, 0, 1, 5.196152, 4.7, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Costilla8" unique_id=279288164]
+transform = Transform3D(-0.90310603, -0.4294176, 0, 0.4294176, -0.90310603, 0, 0, 0, 1, 3.8567257, 5.6045513, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Costilla8" unique_id=813879731]
+transform = Transform3D(-0.9793859, -0.20199811, 0, 0.20199811, -0.9793859, 0, 0, 0, 1, 2.052121, 6.194955, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Costilla8" unique_id=1278514855]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 3.6739403e-16, 6.4, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Costilla8" unique_id=779729680]
+transform = Transform3D(-0.9793859, 0.20199811, 0, -0.20199811, -0.9793859, 0, 0, 0, 1, -2.052121, 6.194955, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Costilla8" unique_id=1879293335]
+transform = Transform3D(-0.90310603, 0.4294176, 0, -0.4294176, -0.90310603, 0, 0, 0, 1, -3.8567257, 5.6045513, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Costilla8" unique_id=713177835]
+transform = Transform3D(-0.7136791, 0.70047283, 0, -0.70047283, -0.7136791, 0, 0, 0, 1, -5.196152, 4.7, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Costilla8" unique_id=1165512016]
+transform = Transform3D(-0.29711372, 0.9548421, 0, -0.9548421, -0.29711372, 0, 0, 0, 1, -5.9088464, 3.5904038, 0)
+mesh = SubResource("ArrayMesh_njig8")
+
+[node name="Zocalo" type="Node3D" parent="." unique_id=902910366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.1047554, -9.428574)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zocalo" unique_id=521737067]
+mesh = SubResource("ArrayMesh_gxj6t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Zocalo" unique_id=1708537325]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zocalo/StaticBody3D" unique_id=520331041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_yoib5")
+
+[node name="Vidrio" type="MeshInstance3D" parent="." unique_id=1022256927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.1047554, -9.428574)
+mesh = SubResource("ArrayMesh_30pt7")
+
+[node name="Zocalo2" type="Node3D" parent="." unique_id=1192791734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.13308811, -9.428574)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zocalo2" unique_id=1820770774]
+mesh = SubResource("ArrayMesh_gxj6t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Zocalo2" unique_id=1432370930]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zocalo2/StaticBody3D" unique_id=588086488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_5x5rl")
+
+[node name="Vidrio2" type="MeshInstance3D" parent="." unique_id=1537528875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.13308811, -9.428574)
+mesh = SubResource("ArrayMesh_30pt7")
+
+[node name="Zocalo3" type="Node3D" parent="." unique_id=561640606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.11139679, -6.285721)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zocalo3" unique_id=1188972109]
+mesh = SubResource("ArrayMesh_gxj6t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Zocalo3" unique_id=1114305410]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zocalo3/StaticBody3D" unique_id=444513249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_r4yxf")
+
+[node name="Vidrio3" type="MeshInstance3D" parent="." unique_id=1650336731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.11139679, -6.285721)
+mesh = SubResource("ArrayMesh_30pt7")
+
+[node name="Zocalo4" type="Node3D" parent="." unique_id=75718794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1390009, -6.285721)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zocalo4" unique_id=615075622]
+mesh = SubResource("ArrayMesh_gxj6t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Zocalo4" unique_id=1473656085]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zocalo4/StaticBody3D" unique_id=2019884660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_ldpv0")
+
+[node name="Zocalo5" type="Node3D" parent="." unique_id=989180071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4978943, 0.058959674, -5.338974)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zocalo5" unique_id=2123532935]
+mesh = SubResource("ArrayMesh_gxj6t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Zocalo5" unique_id=489149733]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zocalo5/StaticBody3D" unique_id=489210945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_s3ief")
+
+[node name="Vidrio4" type="MeshInstance3D" parent="." unique_id=560501493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -0.029790878, -3.1428528)
+mesh = SubResource("ArrayMesh_30pt7")
+
+[node name="Zocalo6" type="Node3D" parent="." unique_id=902723798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.14477825, -3.1428528)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zocalo6" unique_id=886981785]
+mesh = SubResource("ArrayMesh_gxj6t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Zocalo6" unique_id=1216031860]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zocalo6/StaticBody3D" unique_id=1748318822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_sm823")
+
+[node name="Vidrio5" type="MeshInstance3D" parent="." unique_id=1676259720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.14477825, -3.1428528)
+mesh = SubResource("ArrayMesh_30pt7")
+
+[node name="Zocalo7" type="Node3D" parent="." unique_id=460552423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0591125, 0.12089538, 0.26690674)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zocalo7" unique_id=230270484]
+mesh = SubResource("ArrayMesh_gxj6t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Zocalo7" unique_id=952577057]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zocalo7/StaticBody3D" unique_id=722332812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_smdfq")
+
+[node name="Zocalo8" type="Node3D" parent="." unique_id=975033922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.15680218, 3.1428528)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zocalo8" unique_id=1084311542]
+mesh = SubResource("ArrayMesh_gxj6t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Zocalo8" unique_id=702869028]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zocalo8/StaticBody3D" unique_id=519016216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_alh66")
+
+[node name="Vidrio6" type="MeshInstance3D" parent="." unique_id=200306436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.15680218, 3.1428528)
+mesh = SubResource("ArrayMesh_30pt7")
+
+[node name="Zocalo9" type="Node3D" parent="." unique_id=404941571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.14064503, 3.1428528)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zocalo9" unique_id=463403251]
+mesh = SubResource("ArrayMesh_gxj6t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Zocalo9" unique_id=1376945638]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zocalo9/StaticBody3D" unique_id=1372267240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_viy22")
+
+[node name="Vidrio7" type="MeshInstance3D" parent="." unique_id=794268838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.14064503, 3.1428528)
+mesh = SubResource("ArrayMesh_30pt7")
+
+[node name="Zocalo10" type="Node3D" parent="." unique_id=1124970721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.1609621, 6.285721)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zocalo10" unique_id=1801342159]
+mesh = SubResource("ArrayMesh_gxj6t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Zocalo10" unique_id=807660850]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zocalo10/StaticBody3D" unique_id=1022725140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_htmm4")
+
+[node name="Vidrio8" type="MeshInstance3D" parent="." unique_id=2031932452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.1609621, 6.285721)
+mesh = SubResource("ArrayMesh_30pt7")
+
+[node name="Zocalo11" type="Node3D" parent="." unique_id=1289876417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.12767506, 6.285721)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zocalo11" unique_id=930367894]
+mesh = SubResource("ArrayMesh_gxj6t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Zocalo11" unique_id=1138435641]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zocalo11/StaticBody3D" unique_id=228141360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_hqlns")
+
+[node name="Zocalo12" type="Node3D" parent="." unique_id=1873330615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.14894009, 9.428574)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zocalo12" unique_id=2060131946]
+mesh = SubResource("ArrayMesh_gxj6t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Zocalo12" unique_id=938032281]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zocalo12/StaticBody3D" unique_id=242992059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_ks2nf")
+
+[node name="Vidrio9" type="MeshInstance3D" parent="." unique_id=830948657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.14894009, 9.428574)
+mesh = SubResource("ArrayMesh_30pt7")
+
+[node name="Zocalo13" type="Node3D" parent="." unique_id=1595810770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.11568546, 9.428574)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zocalo13" unique_id=276404142]
+mesh = SubResource("ArrayMesh_gxj6t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Zocalo13" unique_id=1239308507]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zocalo13/StaticBody3D" unique_id=1829115470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_oirer")
+
+[node name="Vidrio10" type="MeshInstance3D" parent="." unique_id=2117225735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.11568546, 9.428574)
+mesh = SubResource("ArrayMesh_30pt7")
+
+[node name="Cantero" type="MeshInstance3D" parent="." unique_id=1948793596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.399994, 0.06585407, -9)
+mesh = SubResource("ArrayMesh_34hik")
+
+[node name="Cantero2" type="MeshInstance3D" parent="." unique_id=1936211336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.399994, 0.072455406, -9)
+mesh = SubResource("ArrayMesh_34hik")
+
+[node name="Cantero3" type="MeshInstance3D" parent="." unique_id=1905349697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.399994, 0.025632858, -4.600006)
+mesh = SubResource("ArrayMesh_34hik")
+
+[node name="Cantero4" type="MeshInstance3D" parent="." unique_id=816471262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.399994, 0.071455, -4.600006)
+mesh = SubResource("ArrayMesh_34hik")
+
+[node name="Cantero5" type="MeshInstance3D" parent="." unique_id=731015408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.399994, 0.03422165, -0.19999695)
+mesh = SubResource("ArrayMesh_34hik")
+
+[node name="Cantero6" type="MeshInstance3D" parent="." unique_id=943527655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.399994, 0.06526756, -0.19999695)
+mesh = SubResource("ArrayMesh_34hik")
+
+[node name="Cantero7" type="MeshInstance3D" parent="." unique_id=922466949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.399994, 0.08628178, 4.199997)
+mesh = SubResource("ArrayMesh_34hik")
+
+[node name="Cantero8" type="MeshInstance3D" parent="." unique_id=1854376588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.399994, 0.08160877, 4.199997)
+mesh = SubResource("ArrayMesh_34hik")
+
+[node name="Cantero9" type="MeshInstance3D" parent="." unique_id=405594706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.399994, 0.07315159, 8.600006)
+mesh = SubResource("ArrayMesh_34hik")
+
+[node name="Cantero10" type="MeshInstance3D" parent="." unique_id=633819161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.399994, 0.062008858, 8.600006)
+mesh = SubResource("ArrayMesh_34hik")
+
+[node name="casa_b" parent="." unique_id=447726420 instance=ExtResource("1_atixc")]
+transform = Transform3D(-0.25298223, 0, -0.75894666, 0, 0.8, 0, 0.75894666, 0, -0.25298223, -15, 0.17825413, 9)
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1711091170 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.774475, 2.2117949, 10.07518)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 1.6
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 8.0
+
+[node name="semilla_flora_1" type="Area3D" parent="." unique_id=181907394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2202454, 0.1183828, -9.597656)
+script = ExtResource("2_ng1pl")
+look = "muestra"
+uid = &"ciudad/semilla_flora_1"
+quest_id = &"semilla_flora"
+
+[node name="semilla_flora_2" type="Area3D" parent="." unique_id=1629676182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.188324, 0.1180232, 4.5605316)
+script = ExtResource("2_ng1pl")
+look = "muestra"
+uid = &"ciudad/semilla_flora_2"
+quest_id = &"semilla_flora"
+
+[node name="semilla_flora_3" type="Area3D" parent="." unique_id=33613807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0.16979694, 2)
+script = ExtResource("2_ng1pl")
+look = "muestra"
+uid = &"ciudad/semilla_flora_3"
+quest_id = &"semilla_flora"
+
+[node name="semilla_flora_4" type="Area3D" parent="." unique_id=1354068557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0.12409687, -6)
+script = ExtResource("2_ng1pl")
+look = "muestra"
+uid = &"ciudad/semilla_flora_4"
+quest_id = &"semilla_flora"
+
+[node name="bulbo_flora" type="Area3D" parent="." unique_id=435155863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8624573, 0.11588186, -6.762085)
+script = ExtResource("2_ng1pl")
+look = "corazon"
+uid = &"ciudad/bulbo_flora"
+quest_id = &"bulbo_flora"
+
+[node name="Npc_flora" parent="." unique_id=706032885 instance=ExtResource("3_4josa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.069927216, 14.5)
+npc_id = &"flora"
+
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=2058984677 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6003675, -3)
+light_color = Color(0.55, 1, 0.6, 1)
+light_energy = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 14.0
+
+[node name="Luz3" type="OmniLight3D" parent="." unique_id=66182245 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1863966, 6)
+light_color = Color(0.95, 0.6, 0.85, 1)
+light_energy = 1.6
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 12.0
+
+[node name="invernadero_cofre" type="Area3D" parent="." unique_id=872637526]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.22247314, 0.10065316, -14.636887)
+script = ExtResource("4_i6lix")
+tier = "raro"
+level = 29
+uid = &"ciudad/invernadero_cofre"
+
+[node name="recurso_hierba_430_161" type="Area3D" parent="." unique_id=251089364]
+transform = Transform3D(0.35599086, 0, 0.9344894, 0, 1, 0, -0.9344894, 0, 0.35599086, 10, 0.15709591, 9)
+script = ExtResource("5_0qak8")
+kind = "hierba"
+uid = &"ciudad/recurso_hierba_430_161"
+
+[node name="recurso_hierba_410_153" type="Area3D" parent="." unique_id=1168741197]
+transform = Transform3D(-0.7423022, 0, 0.6700653, 0, 1, 0, -0.6700653, 0, -0.7423022, -10, 0.14128399, 1)
+script = ExtResource("5_0qak8")
+kind = "hierba"
+uid = &"ciudad/recurso_hierba_410_153"
+
+[node name="Zona_invernadero" type="Area3D" parent="." unique_id=159248446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+script = ExtResource("6_res2h")
+reach_id = &"invernadero"
+size = Vector3(46, 14, 48)
+title = "Invernadero de Flora"
+
+[node name="Spawner_invernadero_musgo" type="Node3D" parent="." unique_id=109720888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.13062572, 2)
+script = ExtResource("7_s158f")
+spawner_id = &"ciudad/invernadero_musgo"
+enemy_ids = Array[StringName]([&"guardian_musgo", &"guardian_musgo", &"acechador"])
+level_min = 29
+level_max = 29
+elite_chance = 0.4
+radius = 5.0
+only_quest = &"a23_invernadero"

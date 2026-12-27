@@ -31,8 +31,8 @@ static func effects_root() -> Node:
 		return n
 	return tree.current_scene if tree.current_scene else tree.root
 
-## Libera un nodo persistente, desvaneciendo si puede.
-static func release(node: Node) -> void:
+## Libera un nodo persistente, desvaneciendo si puede. Sin tipo a propósito: puede llegar uno que ya se borró.
+static func release(node: Variant) -> void:
 	if not is_instance_valid(node) or node.is_queued_for_deletion():
 		return
 	if node is VfxNode and node.is_inside_tree():
@@ -238,7 +238,7 @@ static func beam(spec: SpellSpec) -> Node3D:
 	var tier := _tier(spec)
 	return VfxBeam.new(_element(spec), 0.06 + 0.022 * tier, tier, 0.0, spec.modifier if spec else &"ninguno")
 
-static func beam_update(node: Node3D, from: Vector3, to: Vector3) -> void:
+static func beam_update(node: Variant, from: Vector3, to: Vector3) -> void:
 	if is_instance_valid(node) and node is VfxBeam:
 		(node as VfxBeam).set_ends(from, to)
 
@@ -436,7 +436,7 @@ static func spark(pos: Vector3, element: StringName = &"fisico", size := 1.0) ->
 	n.glow(VfxLib.pal(element)[1], 1.5 * size, 3.0, Vector3.ZERO, 0.2)
 
 ## ratio = capacidad restante 0..1.
-static func shield_strength(node: Node3D, ratio: float) -> void:
+static func shield_strength(node: Variant, ratio: float) -> void:
 	if is_instance_valid(node) and node is VfxShield:
 		(node as VfxShield).strength(ratio)
 

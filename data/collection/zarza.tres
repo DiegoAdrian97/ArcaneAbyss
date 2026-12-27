@@ -20,7 +20,7 @@ texts = {
 6: "Rencor: guardás el daño que recibís y a los 8 s, o al llenarte, estalla a tu alrededor por el doble."
 }
 gear = true
-min_level = 8
+min_level = 45
 kind = &"espinas"
 id = &"zarza"
 display_name = "Muralla de Zarzas"

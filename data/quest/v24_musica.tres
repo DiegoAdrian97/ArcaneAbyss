@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_3bscv"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_t17cx"]
+
+[sub_resource type="Resource" id="Resource_3bscv"]
+script = ExtResource("2_t17cx")
+id = &"llegar"
+text = "Encontrá el Hongal, al noroeste, pasando el Salto"
+type = &"reach"
+target = &"hongal"
+marker = &"hongal"
+
+[sub_resource type="Resource" id="Resource_t17cx"]
+script = ExtResource("2_t17cx")
+id = &"callar"
+text = "Hacé callar a los tres hongos cantores"
+type = &"interact"
+target = &"hongo_cantor"
+count = 3
+marker = &"hongal"
+
+[sub_resource type="Resource" id="Resource_hyew5"]
+script = ExtResource("2_t17cx")
+id = &"caja"
+text = "Abrí la caja que sonaba debajo"
+type = &"interact"
+target = &"caja_musica"
+marker = &"hongal"
+
+[sub_resource type="Resource" id="Resource_6gs1h"]
+script = ExtResource("2_t17cx")
+id = &"coro"
+text = "Despedí al coro"
+type = &"kill"
+target = &"espectro"
+count = 2
+marker = &"hongal"
+
+[resource]
+script = ExtResource("1_3bscv")
+act = 0
+giver = &"evaristo"
+region = &"valle"
+level = 10
+steps = Array[ExtResource("2_t17cx")]([SubResource("Resource_3bscv"), SubResource("Resource_t17cx"), SubResource("Resource_hyew5"), SubResource("Resource_6gs1h")])
+rewards = {
+"flags": {
+"bosque_afinado": true
+},
+"resources": {
+"esencia": 5,
+"hierba": 6,
+"oro": 280
+},
+"xp": 1791
+}
+prerequisites = Array[StringName]([&"m3_runa"])
+id = &"v24_musica"
+display_name = "La que afina el bosque"
+description = "En el Hongal hay tres hongos que cantan. Evaristo los tiene marcados en el mapa como \"no acercarse, desafinan\"."

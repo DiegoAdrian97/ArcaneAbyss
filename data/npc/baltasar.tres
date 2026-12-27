@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/herrero_bram.tscn"
+merchant = true
+stock = Array[StringName]([&"espada_hierro", &"espada_acero", &"espada_runica", &"arco_tejo", &"varita_roble", &"varita_cristal", &"varita_tormenta", &"baston_aprendiz", &"baston_glacial", &"escudo_hierro", &"escudo_runico"])
+stock_size = 9
+services = Array[StringName]([&"reparar"])
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_armas"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_armas"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_armas"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_armas"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_armas"
+}])
+greetings = {
+1: ["Agarrala. Si te pesa el brazo, no es la tuya.", "El filo lo pongo yo. La puntería, vos."],
+10: ["Esa mella la conozco. Bicho grande."],
+25: ["Para vos saco las que no cuelgo."],
+50: ["No te vendo una espada. Te presento una."]
+}
+aspecto = {
+&"barba": &"barba_candado",
+&"canas": 0.0,
+&"cara": &"lisandro",
+&"color": &"negro",
+&"pelo": &"pelo_rapado",
+&"sombrero": false
+}
+id = &"baltasar"
+display_name = "Baltasar, espadero"

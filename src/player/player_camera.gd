@@ -14,6 +14,7 @@ var aim_zoom := 0.0
 var _prev := Vector3.ZERO
 var _curr := Vector3.ZERO
 var _step_offset := 0.0
+var _level := 0.0
 var _dip := 0.0
 var _dip_vel := 0.0
 var _recoil := Vector2.ZERO
@@ -63,9 +64,16 @@ func body_position() -> Vector3:
 func add_recoil(pitch_deg: float, yaw_deg: float = 0.0) -> void:
 	_recoil_vel += Vector2(yaw_deg, pitch_deg) * 0.3
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	_prev = _curr
 	_curr = player.global_position
+	# Al galope cada piedra del terreno sería un golpe: el alto se sigue con un resorte corto, y animal y ojos van juntos.
+	if player.riding.active() and not player.riding.flying and player.is_on_floor():
+		_level = clampf(lerpf(_level, _curr.y, 1.0 - exp(-14.0 * delta)), _curr.y - 0.3, _curr.y + 0.12)
+	else:
+		_level = lerpf(_level, _curr.y, 1.0 - exp(-30.0 * delta)) if absf(_level - _curr.y) < 0.3 else _curr.y
+	if player.riding.active() and not player.riding.flying:
+		_curr.y = _level
 	if _prev.distance_squared_to(_curr) > 4.0:
 		_prev = _curr
 
@@ -87,7 +95,7 @@ func _process(delta: float) -> void:
 	var moving := player.is_on_floor() and player.dodge_left <= 0.0
 	var amount := clampf(Vector2(local_vel.x, local_vel.z).length() / Player.WALK, 0.0, 1.4) if moving else 0.0
 	if player.riding.active():
-		amount *= 1.6 if player.riding.id != &"pantera" else 0.9
+		amount = 0.0 # montado mueve el lomo, no los pasos
 	_bob = lerpf(_bob, amount, 1.0 - exp(-10.0 * delta))
 	var phase := player.stride * PI
 	_roll = lerpf(_roll, -local_vel.x / Player.SPRINT * deg_to_rad(1.6) if not player.riding.active() else player.riding.bank() * 0.45, 1.0 - exp(-8.0 * delta))
@@ -99,14 +107,14 @@ func _process(delta: float) -> void:
 		_noise.get_noise_2d(_time * 25.0, 80.0)) * s * 0.11
 
 	var eye := player.riding.eye_height() if not player.dead else 0.35
-	_fov_extra = lerpf(_fov_extra, (7.0 if player.sprinting else 0.0) - aim_zoom, 1.0 - exp(-9.0 * delta))
+	_fov_extra = lerpf(_fov_extra, (0.0 if not player.sprinting else (3.0 if player.riding.active() and not player.riding.flying else 6.0)) - aim_zoom, 1.0 - exp(-9.0 * delta))
 	var pos := _prev.lerp(_curr, Engine.get_physics_interpolation_fraction())
 	var basis_now := Basis.from_euler(Vector3(
 		player.look_pitch + deg_to_rad(_recoil.y) + shake.x,
 		player.look_yaw + deg_to_rad(_recoil.x) + shake.y,
 		_roll + shake.z + (0.5 if player.dead else 0.0)))
 	var bob := basis_now.x * sin(phase) * BOB_X * _bob + Vector3.UP * (absf(cos(phase)) - 0.6) * BOB_Y * _bob
-	pos.y += _step_offset + _dip * 0.35
+	pos.y += _step_offset + _dip * 0.35 + player.riding.dip()
 	var target_eye := lerpf(position.y - pos.y, eye, 1.0 - exp(-4.0 * delta)) if player.dead else eye
 	global_transform = Transform3D(basis_now, pos + Vector3.UP * target_eye + bob)
 	camera.fov = clampf(float(SettingsService.get_value(&"video", &"fov")) + _fov_extra + _fov_kick, 30.0, 120.0)

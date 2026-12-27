@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_11wb7"]
+
+[resource]
+script = ExtResource("1_11wb7")
+region = &"ciudad"
+dialogue = &"dlg_benita"
+scene_path = "res://assets/models/chars/tabernera_lio.tscn"
+aspecto = {
+&"barba": &"",
+&"canas": 0.1,
+&"cara": &"carmela",
+&"color": &"castano",
+&"pelo": &"pelo_corto",
+&"sombrero": false
+}
+merchant = true
+stock = Array[StringName]([&"pan_casero", &"empanada", &"guiso_lentejas", &"tarta_frutos", &"pocion_resistencia"])
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_panaderia"
+}, {
+"anim": "work",
+"hour": 5,
+"point": "tienda_panaderia"
+}, {
+"anim": "idle_b",
+"hour": 13,
+"point": "tienda_panaderia"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_panaderia"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_panaderia"
+}])
+greetings = {
+1: ["Está recién hecho. Eso que ves arriba es harina, no ceniza. Hoy."],
+10: ["Comé. Con la panza vacía se toman malas decisiones y peores armas."],
+25: ["El Pozo pidió una docena una vez. La tiramos. Pagó."],
+50: ["Para vos, el de la punta. Tiene más cáscara. Vos también."]
+}
+id = &"benita"
+display_name = "Benita, panadera"

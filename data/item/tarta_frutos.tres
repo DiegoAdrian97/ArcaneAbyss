@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+category = &"consumible"
+max_durability = 0
+value = 55
+max_stack = 10
+droppable = false
+icon_path = "res://assets/textures/iconos/tarta_frutos.png"
+use_effects = {
+"seconds": 600.0,
+"stats": {
+"mana_regen": 1.5
+}
+}
+id = &"tarta_frutos"
+display_name = "Tarta de frutos"
+description = "Dulce arriba, ácida abajo. Despeja la cabeza."

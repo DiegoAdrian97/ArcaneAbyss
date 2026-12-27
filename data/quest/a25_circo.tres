@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_tq512"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_1d2ku"]
+
+[sub_resource type="Resource" id="Resource_tq512"]
+script = ExtResource("2_1d2ku")
+id = &"carteles"
+text = "Juntá los tres carteles del programa"
+type = &"interact"
+target = &"cartel_circo"
+count = 3
+marker = &"circo"
+
+[sub_resource type="Resource" id="Resource_1d2ku"]
+script = ExtResource("2_1d2ku")
+id = &"funcion"
+text = "Dale comienzo a la última función"
+type = &"interact"
+target = &"funcion_circo"
+hint = "Son tres números. Aplaudir es opcional."
+marker = &"circo"
+
+[sub_resource type="Resource" id="Resource_bp0pe"]
+script = ExtResource("2_1d2ku")
+id = &"volver"
+text = "Contale a Nélida cómo estuvo"
+type = &"interact"
+target = &"charla_nelida_circo"
+marker = &"nelida"
+
+[resource]
+script = ExtResource("1_tq512")
+act = 0
+giver = &"nelida"
+region = &"ciudad"
+level = 31
+steps = Array[ExtResource("2_1d2ku")]([SubResource("Resource_tq512"), SubResource("Resource_1d2ku"), SubResource("Resource_bp0pe")])
+rewards = {
+"flags": {
+"circo_descansa": true
+},
+"items": ["conjunto"],
+"resources": {
+"esencia": 10,
+"oro": 850
+},
+"xp": 8250
+}
+prerequisites = Array[StringName]([&"a20_catarata"])
+id = &"a25_circo"
+display_name = "La función no terminó"
+description = "El circo de los Hermanos Pena quedó armado hace veinte años. A las nueve en punto se escucha la banda. Nadie aplaude, y de eso se quejan."

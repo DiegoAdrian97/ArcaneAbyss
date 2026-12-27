@@ -68,35 +68,103 @@ func test_sets_are_complete_and_drop() -> void:
 	var rng := LootService.seeded(11)
 	eq(LootService.make_set_piece(1, rng), null, "a nivel 1 no hay conjuntos")
 	var it := LootService.make_set_piece(6, rng)
-	ok(it.rarity == &"conjunto" and (Database.get_def(&"collection", it.definition().collection) as CollectionDefinition).min_level <= 6, "a nivel 6 salen los primeros")
+	ok(it.rarity == &"conjunto", "a nivel 6 salen los primeros")
 	eq(LootService.make_item(&"cj_zarza_torso", 9, &"comun").rarity, &"conjunto", "una pieza de conjunto siempre lo es")
 	var named := LootService.drop({"id": &"acechador_colmillo", "level": 10, "elite": false, "named": true}, rng)
 	ok(named.items.any(func(i: ItemInstance) -> bool: return i.rarity == &"conjunto"), "los que tienen nombre dejan una pieza")
-	# Con 32 conjuntos: casi dos de cada tres van a lo empezado, y nada repetido mientras falte algo.
-	_wear(&"zarza", 3, 15)
+	# Tramos: pocos al principio, cada vez más.
+	eq(range(5).map(func(i: int) -> int: return LootService.sets_in(i).size()), [3, 5, 8, 10, 6], "conjuntos por tramo")
+	for q: Array in [[8, 0], [20, 1], [35, 2], [50, 3], [70, 4]]:
+		GameSession.character.inventory.clear()
+		GameSession.character.equipment.clear()
+		var own_band := 0
+		for i in 400:
+			own_band += int(LootService.band_of((Database.get_def(&"collection", LootService.make_set_piece(q[0], rng).definition().collection) as CollectionDefinition).min_level) == q[1])
+		ok(own_band >= 320 and own_band < 400, "nivel %d: casi todo de su tramo, y alguna sorpresa (%d de 400)" % [q[0], own_band])
+	# Lo empezado tira, y no se repite nada mientras falte algo.
+	_wear(&"yunque_martillo", 3, 10)
 	var same := 0
 	var repeated := 0
-	var levels := {}
 	for i in 600:
-		var p := LootService.make_set_piece(15, rng)
-		var col := Database.get_def(&"collection", p.definition().collection) as CollectionDefinition
-		same += int(col.id == &"zarza")
-		repeated += int(p.base_id in [&"cj_zarza_cabeza", &"cj_zarza_torso", &"cj_zarza_manos"])
-		levels[col.min_level >= 10] = int(levels.get(col.min_level >= 10, 0)) + 1
-		ok(col.min_level <= 15, "nada de más nivel")
-	ok(same > 330 and same < 420 and repeated == 0, "tira a completar: %d de 600, %d repetidas" % [same, repeated])
-	_wear(&"zarza", 0, 15)
-	var near := 0
-	for i in 600:
-		near += int((Database.get_def(&"collection", LootService.make_set_piece(24, rng).definition().collection) as CollectionDefinition).min_level >= 16)
-	var share := float(_sets().filter(func(c: CollectionDefinition) -> bool: return c.min_level >= 16 and c.min_level <= 24).size()) / _sets().filter(func(c: CollectionDefinition) -> bool: return c.min_level <= 24).size()
-	ok(near / 600.0 > share * 1.3, "pesan más los de nivel cercano: %d de 600" % near)
+		var p := LootService.make_set_piece(10, rng)
+		same += int(p.definition().collection == &"yunque_martillo")
+		repeated += int(GameSession.character.equipment.values().any(func(w: ItemInstance) -> bool: return w.base_id == p.base_id))
+	ok(same > 390 and repeated == 0, "tira a completar: %d de 600, %d repetidas" % [same, repeated])
 	# Con un conjunto entero en la bolsa, pedirlo a él todavía da algo.
 	var full := Database.get_def(&"collection", &"erizo") as CollectionDefinition
 	GameSession.character.inventory.clear()
 	for p: StringName in full.pieces.slice(0, 6):
 		GameSession.character.inventory.append(LootService.make_item(p, 15, &"conjunto"))
 	eq(LootService.make_set_piece(15, rng, &"erizo").base_id, full.pieces[6], "la que falta")
+
+## Cuántas piezas hacen falta en promedio para juntar uno entero: se puede siempre, y cada tramo cuesta más.
+func test_each_band_takes_longer() -> void:
+	var rng := LootService.seeded(3)
+	var needed: Array[float] = []
+	for level: int in [10, 20, 35, 50]:
+		var total := 0
+		for run in 12:
+			GameSession.character.equipment.clear()
+			GameSession.character.inventory.clear()
+			for n in 400:
+				GameSession.character.inventory.append(LootService.make_set_piece(level, rng))
+				total += 1
+				var own := LootService.owned_pieces()
+				if own.values().any(func(d: Dictionary) -> bool: return d.size() == 7):
+					break
+		needed.append(total / 12.0)
+	for i in 3:
+		ok(needed[i + 1] > needed[i], "cada tramo cuesta más: %s" % [needed])
+	ok(needed[0] < 12.0 and needed[3] < 40.0, "y ninguno es imposible: %s" % [needed])
+
+func test_abyss_gives_one_whole_set() -> void:
+	var c := GameSession.character
+	for bow: bool in [false, true]:
+		c.equipment.clear()
+		c.inventory.clear()
+		c.stash.clear()
+		c.level = 8
+		c.equipment[&"arma_principal"] = LootService.make_item(&"arco_caza" if bow else &"espada_acero", 8)
+		for q: StringName in [&"m5_custodio", &"v1_costuras", &"v3_colmillo", &"v6_camposanto", &"v7_cabezas", &"v8_letra", &"v10_campanero", &"v11_noche", &"v12_primero", &"e4_heraldo"]:
+			var items: Array = (Database.get_def(&"quest", q) as QuestDefinition).rewards.items
+			ok(items.any(func(i: String) -> bool: return i.begins_with("abismo")), "%s da su parte" % q)
+			for i: String in items:
+				if i.begins_with("abismo"):
+					QuestService._give_item(StringName(i))
+			c.level += 1
+		var col := LootService.abyss_set()
+		eq(col.id, &"primera_escarcha" if bow else &"yunque_martillo", "va con el arma que usás")
+		eq((LootService.owned_pieces()[col.id] as Dictionary).size(), 7, "%s: entero al salir de El Abismo" % col.id)
+		for it: ItemInstance in c.equipment.values() + c.inventory + c.stash:
+			if it.definition().collection == col.id:
+				ok(it.level >= 17, "%s creció con vos (%d)" % [it.base_id, it.level])
+
+func test_later_sets_add_more() -> void:
+	var last := -1.0
+	for band in 5:
+		var col := LootService.sets_in(band)[0] as CollectionDefinition
+		_wear(col.id, 6, 65)
+		GameSession.rebuild_stats()
+		var plus := GameSession.stats.get_stat(&"dano_total_pct")
+		ok(plus > last, "%s: +%.0f %% de todo el daño" % [col.id, plus])
+		ok(band == 0 or col.text(6).contains("+%d %%" % roundi(CollectionDefinition.POWER[band])), "%s: lo dice" % col.id)
+		last = plus
+
+func test_rarer_is_stronger() -> void:
+	var last := 0.0
+	for r: StringName in Formulas.RARITIES:
+		if r in [&"conjunto", &"legendario", &"mitico"]:
+			continue
+		var it := LootService.make_item(&"espada_acero", 20, r, LootService.seeded(4))
+		it.affixes.clear()
+		var d: float = it.stat_totals()[&"dano_arma"]
+		ok(d > last, "%s: %.1f" % [r, d])
+		last = d
+	eq(Formulas.RARITY_POWER.keys(), Formulas.RARITIES as Array, "todas las rarezas, en orden")
+	var steps: Array = Formulas.RARITY_POWER.values()
+	for i in steps.size() - 1:
+		ok(steps[i + 1] > steps[i], "cada rareza rinde más")
+	ok(LootService.make_item(&"cj_la_veleta_torso", 60).power() > LootService.make_item(&"cj_yunque_martillo_torso", 60).power() * 1.4, "un conjunto de los últimos rinde más")
 
 func test_bonus_steps() -> void:
 	for col: CollectionDefinition in _sets():
@@ -231,7 +299,7 @@ func test_choir_set() -> void:
 	_hit(me, a)
 	eq(SummonAlly.of(me).size(), 1, "el maldito se levanta")
 	_wait(me, 0.6)
-	eq(GameSession.stats.get_stat(&"dano_total_pct"), 8.0, "cada ánima suma daño")
+	eq(GameSession.stats.get_stat(&"dano_total_pct") - CollectionDefinition.POWER[1], 8.0, "cada ánima suma daño")
 	var b := _foe((SummonAlly.of(me)[0] as SummonAlly).global_position)
 	(SummonAlly.of(me)[0] as SummonAlly).expire()
 	_wait(me, 0.8)
@@ -248,7 +316,7 @@ func test_prism_set() -> void:
 		eq(GameSession.buff_stacks(&"cj_prisma"), n, "Prisma %d" % n)
 	var b := _foe(Vector3(1, 0, -3))
 	_hit(me, a, 10.0, [&"hechizo"], &"arcano")
-	eq(GameSession.stats.get_stat(&"dano_total_pct"), 40.0, "+10 % por color")
+	eq(GameSession.stats.get_stat(&"dano_total_pct") - CollectionDefinition.POWER[2], 40.0, "+10 % por color")
 	_wait(me, 0.8)
 	ok(b.health < b.max_health(), "con cuatro cae un meteoro")
 
@@ -449,7 +517,7 @@ func _brawl(level: int, set_id: StringName, n: int, elements: Array, boss := fal
 func test_set_balance() -> void:
 	var table := ""
 	var els := [&"fuego", &"hielo", &"electricidad", &"oscuridad"]
-	for level: int in [8, 14, 20, 26]:
+	for level: int in [8, 20, 32, 48, 64]:
 		var group := _brawl(level, &"", 0, els)
 		var single := _brawl(level, &"", 0, els, true)
 		table += "nv%d sin conjunto: tanda %.0f/s, jefe %.0f/s\n" % [level, group, single]
@@ -462,7 +530,8 @@ func test_set_balance() -> void:
 				var s := _brawl(level, col.id, n, els, true) / single
 				table += "  %d: %.2f / %.2f" % [n, g, s]
 				if n == 6:
-					ok(maxf(g, s) >= 1.35 and maxf(g, s) <= 4.0, "%s completo nv%d: tanda %.2f, jefe %.2f veces lo normal" % [col.id, level, g, s])
+					var top := 4.3 * (1.0 + CollectionDefinition.POWER[LootService.band_of(col.min_level)] / 100.0) # los que se abren más tarde pueden más
+					ok(maxf(g, s) >= 1.35 and maxf(g, s) <= top, "%s completo nv%d: tanda %.2f, jefe %.2f veces lo normal" % [col.id, level, g, s])
 			table += "\n"
 	if OS.get_cmdline_user_args().has("tabla"):
 		print(table)

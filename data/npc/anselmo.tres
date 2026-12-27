@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_vecino"]
+
+[resource]
+script = ExtResource("1_vecino")
+region = &"ciudad"
+faction = &"liga_artesanos"
+scene_path = "res://assets/models/chars/herrero_bram.tscn"
+services = Array[StringName]([&"mejoras", &"reparar"])
+routine = Array[Dictionary]([{
+"anim": "idle",
+"hour": 0,
+"point": "tienda_mejoras"
+}, {
+"anim": "work",
+"hour": 7,
+"point": "tienda_mejoras"
+}, {
+"anim": "idle_b",
+"hour": 12,
+"point": "tienda_mejoras"
+}, {
+"anim": "work",
+"hour": 15,
+"point": "tienda_mejoras"
+}, {
+"anim": "idle",
+"hour": 20,
+"point": "tienda_mejoras"
+}])
+greetings = {
+1: ["Traé lo tuyo. Nuevo no vendo, mejor sí.", "Un golpe bien dado vale tres. Yo cobro por el bueno."],
+10: ["Esa pechera aguanta un punto más. Dejámela ver."],
+25: ["Lo tuyo ya casi no es hierro. Es costumbre."],
+50: ["Trabajar en tus cosas me da miedo de romperlas. Todavía no pasó."]
+}
+aspecto = {
+&"barba": &"barba_larga",
+&"canas": 0.3,
+&"cara": &"osvaldo",
+&"color": &"gris",
+&"pelo": &"pelo_atras",
+&"sombrero": false
+}
+id = &"anselmo"
+display_name = "Anselmo, maestro del yunque"

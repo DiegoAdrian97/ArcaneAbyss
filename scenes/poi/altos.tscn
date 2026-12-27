@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/env/ruinas/menhir.glb" id="1_s2w00"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ruinas/piso_circular.glb" id="2_2gk4c"]
+[ext_resource type="Script" path="res://src/world/build/quest_spot.gd" id="3_krjm8"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ruinas/altar_antiguo.glb" id="4_tjsrk"]
+[ext_resource type="Script" path="res://src/world/interact/chest.gd" id="5_3e56k"]
+[ext_resource type="Script" path="res://src/world/build/note.gd" id="6_tagmf"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="7_6ksdc"]
+[ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="8_bor5j"]
+
+[node name="Altos" type="Node3D" unique_id=706481992]
+
+[node name="menhir" parent="." unique_id=1497108875 instance=ExtResource("1_s2w00")]
+transform = Transform3D(-0.930734, 0, 0.3656969, 0, 1, 0, -0.3656969, 0, -0.930734, 11, 0.21999359, 0)
+
+[node name="menhir2" parent="." unique_id=151333983 instance=ExtResource("1_s2w00")]
+transform = Transform3D(-0.8116252, 0, -0.58417857, 0, 1, 0, 0.58417857, 0, -0.8116252, 9.526276, 0.3384323, 5.5)
+
+[node name="menhir3" parent="." unique_id=629297663 instance=ExtResource("1_s2w00")]
+transform = Transform3D(0.751822, 0, 0.6593661, 0, 1, 0, -0.6593661, 0, 0.751822, 5.5, 0.37073135, 9.526276)
+
+[node name="menhir4" parent="." unique_id=270547925 instance=ExtResource("1_s2w00")]
+transform = Transform3D(-0.80987525, 0, -0.58660215, 0, 1, 0, 0.58660215, 0, -0.80987525, 0, 0.3665676, 11)
+
+[node name="menhir5" parent="." unique_id=282634654 instance=ExtResource("1_s2w00")]
+transform = Transform3D(-0.8379215, 0, -0.5457908, 0, 1, 0, 0.5457908, 0, -0.8379215, -5.5, 0.37255287, 9.526276)
+
+[node name="menhir6" parent="." unique_id=1420772849 instance=ExtResource("1_s2w00")]
+transform = Transform3D(-0.32940492, 0, 0.9441888, 0, 1, 0, -0.9441888, 0, -0.32940492, -9.526276, 0.37101364, 5.5)
+
+[node name="menhir7" parent="." unique_id=1182283097 instance=ExtResource("1_s2w00")]
+transform = Transform3D(-0.7246074, 0, 0.6891619, 0, 1, 0, -0.6891619, 0, -0.7246074, -11, 0.35403633, 0)
+
+[node name="menhir8" parent="." unique_id=1253312692 instance=ExtResource("1_s2w00")]
+transform = Transform3D(0.46203977, 0, 0.8868592, 0, 1, 0, -0.8868592, 0, 0.46203977, -9.526276, 0.31357002, -5.5)
+
+[node name="menhir9" parent="." unique_id=1079275165 instance=ExtResource("1_s2w00")]
+transform = Transform3D(0.9805748, 0, -0.19614565, 0, 1, 0, 0.19614565, 0, 0.9805748, -4.9835205, 0.31049517, -9.507492)
+
+[node name="menhir10" parent="." unique_id=1390708494 instance=ExtResource("1_s2w00")]
+transform = Transform3D(-0.99998444, 0, -0.005577623, 0, 1, 0, 0.005577623, 0, -0.99998444, 0, 0.33511353, -11)
+
+[node name="menhir11" parent="." unique_id=1499036435 instance=ExtResource("1_s2w00")]
+transform = Transform3D(-0.5719205, 0, 0.82030904, 0, 1, 0, -0.82030904, 0, -0.5719205, 5.5, -0.7917805, -9.526276)
+
+[node name="menhir12" parent="." unique_id=1229170214 instance=ExtResource("1_s2w00")]
+transform = Transform3D(0.55583525, 0, -0.83129245, 0, 1, 0, 0.83129245, 0, 0.55583525, 9.526276, -0.60686874, -5.5)
+
+[node name="piso_circular" parent="." unique_id=254371144 instance=ExtResource("2_2gk4c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.049999237, 0)
+
+[node name="vista_altos" type="Area3D" parent="." unique_id=1858669380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.043190002, 1)
+script = ExtResource("3_krjm8")
+look = "telescopio"
+uid = &"valle/vista_altos"
+quest_id = &"vista_valle"
+
+[node name="altar_antiguo" parent="." unique_id=125915448 instance=ExtResource("4_tjsrk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6088257, 0.18291545, -6.20961)
+
+[node name="altos_cofre" type="Area3D" parent="." unique_id=1537147489]
+transform = Transform3D(0.6967067, 0, 0.7173561, 0, 1, 0, -0.7173561, 0, 0.6967067, -6, 0.3713379, -6)
+script = ExtResource("5_3e56k")
+tier = "raro"
+level = 11
+uid = &"valle/altos_cofre"
+
+[node name="nota_v1" type="Area3D" parent="." unique_id=2118461070]
+transform = Transform3D(-0.74255407, 0, 0.66978616, 0, 1, 0, -0.66978616, 0, -0.74255407, 5.2191772, -0.23471636, -2.5722198)
+script = ExtResource("6_tagmf")
+dialogue_id = &"nota_v1"
+uid = &"valle/nota_v1"
+
+[node name="Zona_altos_pardo" type="Area3D" parent="." unique_id=1596701113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+script = ExtResource("7_6ksdc")
+reach_id = &"altos_pardo"
+size = Vector3(34, 14, 34)
+title = "Los Altos del Pardo"
+
+[node name="Spawner_altos" type="Node3D" parent="." unique_id=84437709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1640091, 3)
+script = ExtResource("8_bor5j")
+spawner_id = &"valle/altos"
+enemy_ids = Array[StringName]([&"guardian_musgo", &"espectro", &"espectro"])
+level_min = 10
+level_max = 12
+radius = 7.0

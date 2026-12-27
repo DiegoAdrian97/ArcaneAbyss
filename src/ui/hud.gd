@@ -25,7 +25,10 @@ var _status_row: HBoxContainer
 var _status_sig := ""
 var _skills: Array[UiSkill] = []
 var _ultimate: Control
-var _boss: Node
+## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
+var _boss: Node:
+	get:
+		return _boss if is_instance_valid(_boss) else null
 var _boss_box: VBoxContainer
 var _boss_bar: UiBar
 var _tracker: HudMision
@@ -310,8 +313,10 @@ func _on_focus(target: Node) -> void:
 	var on: bool = _focus_target != null and _focus_target.get("enabled") != false
 	_prompt.visible = on
 	if on:
-		_prompt_key.text = UiKit.key_label(&"interactuar")
-		_prompt_text.text = str(_focus_target.get("prompt"))
+		var p := GameSession.player as Player
+		var grounded := p != null and p.riding.active() and not Riding.from_saddle(_focus_target)
+		_prompt_key.text = UiKit.key_label(&"montura" if grounded else &"interactuar")
+		_prompt_text.text = ("Bajar para: %s" if grounded else "%s") % str(_focus_target.get("prompt"))
 		_prompt.reset_size()
 
 func toast(text: String, kind: StringName = &"info") -> void:
@@ -429,6 +434,9 @@ func region_card(id: StringName) -> void:
 		_drop(_land)
 	var def := Database.get_def(&"region", id) as RegionDefinition
 	var levels := "Niveles %d a %d" % [def.level_min, def.level_max] if def else ""
+	var loot := LootService.zone_table(id)
+	if loot and loot.loot_max > 0:
+		levels += ", botín hasta el %d" % loot.loot_max
 	_land = _card(def.display_name if def else UiKit.REGION_NAMES.get(id, String(id).capitalize()), levels, UiKit.BRASS)
 
 ## Con un diálogo abierto el HUD está tapado y el aviso espera: aparece al cerrarlo.
@@ -444,9 +452,12 @@ func _refresh_quests() -> void:
 
 func _refresh_skills() -> void:
 	var c := GameSession.character
+	var p := GameSession.player as Player
 	for i in _skills.size():
 		var s := _skills[i]
 		s.spell = c.loadout.get(SLOTS[i], &"")
+		if i == 0 and is_instance_valid(p) and p.combat.loan != &"":
+			s.spell = SpellFactory.make_key(p.combat.loan, &"proyectil")
 		s.locked = (i == 1 and not GameSession.stats.has_flag(&"ranura_e")) or (i >= 2 and not GameSession.stats.has_flag(&"ranuras_rapidas"))
 
 func _spec(key: StringName) -> SpellSpec:

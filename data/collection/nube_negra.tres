@@ -19,7 +19,7 @@ texts = {
 6: "Tus críticos la hacen descargar en el acto, hasta dos veces por segundo. Cada tercer rayo es en área y pega el doble."
 }
 gear = true
-min_level = 22
+min_level = 60
 kind = &"rayo"
 id = &"nube_negra"
 display_name = "Nube Negra"

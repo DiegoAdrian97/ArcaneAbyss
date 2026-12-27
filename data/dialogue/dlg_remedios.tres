@@ -1,0 +1,165 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_pxggc"]
+
+[resource]
+script = ExtResource("1_pxggc")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "a9_frascos",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "a21_cosecha",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "a21_cosecha",
+"not": true,
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [],
+"next": "cosecha",
+"text": "¿Problemas con la cosecha?"
+}, {
+"conditions": [{
+"id": "a21_cosecha",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "libres",
+"text": "Tus barriles están libres."
+}, {
+"conditions": [],
+"effects": [],
+"next": "zona",
+"text": "¿Quién vive por acá?"
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Solo miraba."
+}],
+"speaker": "Remedios Alba",
+"text": "Sentate o comprá, pero no me tapes el sol."
+}, {
+"id": "cosecha",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "a21_cosecha",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Los traigo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "cuantos",
+"text": "¿Cuántos son?"
+}],
+"speaker": "Remedios Alba",
+"text": "Yo planto, yo podo, yo piso. Y la gente de la Cañada brinda. Se llevaron tres barriles con el sello de mi abuela. Quiero los barriles. Lo demás no me lo cuentes."
+}, {
+"id": "cuantos",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "a21_cosecha",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Los traigo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Me preocupa a mí también."
+}],
+"speaker": "Remedios Alba",
+"text": "Los suficientes para tomarse tres barriles. Hay uno grande que no toma: ése me preocupa."
+}, {
+"id": "libres",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "optimista",
+"text": "Dos llenos y uno optimista."
+}, {
+"conditions": [],
+"effects": [],
+"next": "como",
+"text": "No te voy a contar cómo."
+}],
+"speaker": "Remedios Alba",
+"text": "¿Llenos?"
+}, {
+"id": "optimista",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_remedios_barriles",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "A tu salud."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_remedios_barriles",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Lo voy a cuidar."
+}],
+"speaker": "Remedios Alba",
+"text": "El optimista te lo quedás vos. Los otros dos pagan el año. Tomá."
+}, {
+"id": "como",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_remedios_barriles",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "A tu salud."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_remedios_barriles",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Qué trabajo?"
+}],
+"speaker": "Remedios Alba",
+"text": "Así me gusta. Un trabajo limpio es el que no se cuenta. Tomá."
+}, {
+"id": "zona",
+"options": [{
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Gracias."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Muy pintoresco todo."
+}],
+"speaker": "Remedios Alba",
+"text": "Al sur, el Lago Espejo, donde el agua te devuelve la cara un ratito después. Al este, la Atalaya, con gente armada y sin sueldo. Y en la ronda, bandoleros, que son los mismos pero más puntuales."
+}])
+id = &"dlg_remedios"
+display_name = "Remedios Alba"

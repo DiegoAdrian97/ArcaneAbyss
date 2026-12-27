@@ -83,7 +83,7 @@ static func release(e: Enemy, a: Dictionary, locked: Vector3) -> void:
 				var off := deg_to_rad(float(a.get("spread", 9.0))) * (i - (n - 1) * 0.5)
 				EnemyProjectile.fire(e, e.combatant, origin, (aim - origin).rotated(Vector3.UP, off),
 					float(a.get("speed", 14.0)), e.attack_damage(a), elem,
-					{"statuses": e.attack_statuses(a), "splash": float(a.get("splash", 0.0)), "homing": float(a.get("homing", 0.0))})
+					{"statuses": e.attack_statuses(a), "splash": float(a.get("splash", 0.0)), "homing": float(a.get("homing", 0.0)), "arrow": a.get("flecha", false)})
 		&"beam":
 			beam(e, a, origin, locked + Vector3.UP)
 		&"area", &"nova":

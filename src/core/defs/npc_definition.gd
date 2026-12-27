@@ -10,6 +10,8 @@ extends Def
 @export var dialogue: StringName
 ## Escena del modelo.
 @export_file("*.tscn") var scene_path: String
+## Cara, pelo, barba y color propios (ver Rostro): {cara, pelo, barba, color, canas, sombrero}.
+@export var aspecto: Dictionary = {}
 ## Comercia.
 @export var merchant: bool = false
 ## IDs de objetos que puede vender (rotan por día).

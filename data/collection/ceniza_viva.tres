@@ -19,7 +19,7 @@ texts = {
 6: "Los quemados estallan al morir y prenden a los demás. Cada uno suma Brasa por 8 s: +5 % de todo el daño, hasta 8 veces."
 }
 gear = true
-min_level = 8
+min_level = 4
 kind = &"fuego"
 id = &"ceniza_viva"
 display_name = "Ceniza Viva"

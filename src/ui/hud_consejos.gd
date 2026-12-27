@@ -73,11 +73,11 @@ func text_of(id: StringName) -> String:
 		&"mapa": return "{mapa} abre el mapa."
 		&"luz": return "{luz} enciende una luz que te acompaña."
 		&"definitiva": return "{definitiva} desata tu definitiva: ya está cargada."
-		&"montar_caballo": return "{correr} galopa, {esquivar} arranca de golpe, {montura} baja. Mantené {montura} para elegir otra montura."
+		&"montar_caballo": return "Va a un solo paso: {esquivar} embiste, un envión corto. {montura} baja, y si atacás o usás algo, bajás solo."
 		&"montar_buey": return "{esquivar} embiste. En las alforjas, atrás, está tu baúl. {montura} baja."
 		&"montar_pantera": return "{esquivar} salta sobre el enemigo que mirás. {saltar} trepa lo que otros no. {montura} baja."
 		&"montar_grifo": return "{saltar} levanta vuelo. {montura} baja, en tierra."
-		&"volar": return "Va hacia donde mirás. {saltar} sube, {mover_atras} frena y baja, {correr} apura."
+		&"volar": return "Va hacia donde mirás. {saltar} sube, {mover_atras} frena y baja, {esquivar} embiste."
 	return ""
 
 func _potion() -> String:

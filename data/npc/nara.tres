@@ -46,5 +46,13 @@ greetings = {
 "lines": ["Bajaste hasta el final y no me llevaste. Anotado."]
 }]
 }
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"sofia",
+&"color": &"caoba",
+&"pelo": &"pelo_melena",
+&"sombrero": false
+}
 id = &"nara"
 display_name = "Nara"

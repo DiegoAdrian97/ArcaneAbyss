@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_fmh8o")
 scene_path = "res://scenes/regions/marjal.tscn"
-origin = Vector3(-512, 0, 512)
+origin = Vector3(-800, 0, 928)
 level_min = 12
 level_max = 22
 music = &"marjal"

@@ -10,17 +10,26 @@ const SIZES := {
 	"espectro": [0.45, 2.0], "esbirro": [0.33, 1.5], "guardia": [0.42, 1.85], "adepto": [0.4, 1.85],
 	"custodio": [1.1, 3.4], "madre": [1.3, 3.2], "coloso": [1.6, 4.6], "gran": [0.45, 2.1],
 	"archimaga": [0.42, 1.95], "capitan": [0.45, 1.95], "primer": [0.8, 3.2],
+	"bandolero": [0.4, 1.8], "bandolera": [0.36, 1.7], "bruto": [0.5, 1.95], "fiera": [0.5, 1.1], "toro": [0.75, 1.65],
 }
 const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
 
 ## ruta -> PackedScene. Sin guardarla, cada aparición releía el modelo del disco (130 a 500 ms).
 static var _scenes: Dictionary = {}
 
-## El mundo crece con el jugador: nunca menos que lo propio del lugar, y desde ahí a su nivel (uno más, uno menos).
+## Cuánto pasa un lugar de su techo por seguirle el paso al jugador.
+const OVER := 5
+
+## El mundo crece con el jugador: nunca menos que lo propio del lugar, y desde ahí a su nivel (uno más, uno menos), hasta el
+## techo de la región (RegionDefinition.level_max) y un poco más: cada zona tiene su rango.
 ## Vida, daño y experiencia salen del nivel (Formulas.enemy_*). `sway` de -1 a 1.
 static func level_for(base: int, sway: int = 0) -> int:
 	var c := GameSession.character
-	return clampi(maxi(base, (c.level if c else 1) + sway), 1, Formulas.MAX_LEVEL)
+	var mine := (c.level if c else 1) + sway
+	var land := Database.get_def(&"region", GameSession.world.region) as RegionDefinition
+	if land and int(GameSession.world.expedition.get(&"stratum", 0)) == 0:
+		mine = mini(mine, land.level_max + OVER)
+	return clampi(maxi(base, mine), 1, Formulas.MAX_LEVEL)
 
 ## opts: parent, state, group, uid, affixes (Array), elite (bool), summoned, alternate, arena_radius.
 static func spawn(id: StringName, level: int, pos: Vector3, opts: Dictionary = {}) -> Enemy:
@@ -151,8 +160,42 @@ static func _model(def: EnemyDefinition, height: float) -> Node3D:
 		if path != "" and (_scenes.has(path) or ResourceLoader.exists(path)):
 			if not _scenes.has(path):
 				_scenes[path] = load(path)
-			return (_scenes[path] as PackedScene).instantiate() as Node3D
+			var node := (_scenes[path] as PackedScene).instantiate() as Node3D
+			if not def.atuendo.is_empty():
+				_dress(node, def)
+			return node
 	return EnemyPlaceholder.build(def, height)
+
+## Un vecino con mañas de enemigo, o un animal con otro pelaje.
+static func _dress(node: Node3D, def: EnemyDefinition) -> void:
+	var a := def.atuendo
+	if a.has("clips"):
+		var player := node.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+		player.remove_animation_library(&"")
+		player.add_animation_library(&"", load("res://assets/models/chars/%s_anims.res" % a.clips))
+	if a.has("tinte"):
+		for mi: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false):
+			if mi.name.ends_with("_piel"):
+				continue
+			for i in mi.mesh.get_surface_count():
+				var key := "%s/%s/%d" % [def.id, mi.name, i]
+				if not _scenes.has(key):
+					var m := mi.get_active_material(i).duplicate() as BaseMaterial3D
+					m.albedo_color = a.tinte
+					m.emission_enabled = m.emission_enabled and a.get("ojos", true)
+					_scenes[key] = m
+				mi.set_surface_override_material(i, _scenes[key])
+	if a.has("caras"):
+		Rostro.dress_npc(node, StringName(def.scene_path.get_file().get_basename()), {&"cara": (a.caras as Array).pick_random(),
+			&"pelo": (a.pelos as Array).pick_random(), &"barba": (a.get("barbas", [&""]) as Array).pick_random(),
+			&"color": [&"negro", &"castano_oscuro", &"castano", &"caoba", &"ceniza"].pick_random(), &"sombrero": a.get("sombrero", false)})
+	if a.has("arma"):
+		var hand := BoneAttachment3D.new()
+		hand.bone_name = a.get("mano", "handslot.r")
+		(node.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D).add_child(hand)
+		var arm := (load("res://assets/models/armas/%s.glb" % a.arma) as PackedScene).instantiate() as Node3D
+		arm.rotation = a.get("giro", Vector3.ZERO)
+		hand.add_child(arm)
 
 static func _add_shapes(e: Enemy, def: EnemyDefinition, radius: float, height: float) -> void:
 	var cap := CapsuleShape3D.new()

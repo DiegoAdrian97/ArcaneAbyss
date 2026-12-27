@@ -17,7 +17,7 @@ texts = {
 6: "Parado sobre tus charcos recuperás 2 % de vida por segundo y pegás 35 % más."
 }
 gear = true
-min_level = 16
+min_level = 45
 kind = &"veneno"
 id = &"lodo_viejo"
 display_name = "Lodo Viejo"
