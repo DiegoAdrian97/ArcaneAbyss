@@ -100,10 +100,10 @@ static func of_step(step: QuestStep) -> Dictionary:
 				label = "Enemigos"
 			var foe := func(n: Node) -> bool:
 				var e := n as Enemy
-				return e != null and not e.is_dead() and (e.def.id == step.target or e.def.tags.has(step.target) or (step.target == &"elite" and e.elite))
+				return e != null and not e.is_dead() and (e.def.id == step.target or e.def.archetype == step.target or e.def.tags.has(step.target) or (step.target == &"elite" and e.elite))
 			var fits := func(id: StringName) -> bool:
 				var d := Database.get_def(&"enemy", id) as EnemyDefinition
-				return id == step.target or (d != null and d.tags.has(step.target))
+				return id == step.target or (d != null and (d.archetype == step.target or d.tags.has(step.target)))
 			var nest := func(n: Node) -> bool: # los grupos lejanos no están cargados: sirve donde aparecen
 				var sp := n as EnemySpawner
 				return sp.wanted() and (step.target == &"elite" or sp.enemy_ids.any(fits))

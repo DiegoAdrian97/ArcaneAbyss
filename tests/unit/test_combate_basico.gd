@@ -70,8 +70,8 @@ func test_level_you_see_is_the_level_you_need() -> void:
 	InventoryService.add(shield)
 	eq(InventoryService.equip(shield.uid), &"", "con nivel 7 te lo ponés")
 	var far := LootService.make_item(&"espada_ceniza", 30)
-	eq(InventoryService.can_equip(far, &"arma_principal"), &"nivel", "lo de nivel 25 no")
-	eq(U.level_text(far), "Pide nivel 25 (tenés 7)", "y dice cuánto falta")
+	eq(InventoryService.can_equip(far, &"arma_principal"), &"nivel", "lo de nivel 30 no")
+	eq(U.level_text(far), "Pide nivel 30 (tenés 7)", "y dice cuánto falta")
 	for d: ItemDefinition in Database.all(&"item"):
 		if d.slot != &"":
 			ok(LootService.make_item(d.id, 7).required_level() <= 7, "%s hecho a tu nivel" % d.id)

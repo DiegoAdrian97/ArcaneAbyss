@@ -9,7 +9,7 @@ S mover|tutorial_action|mover|1|ysra|Levantate y caminá|Caminá con {mover_adel
 S saltar|tutorial_action|saltar|1|ysra|Saltá el baúl volcado|Saltá con {saltar}.|
 S hablar|tutorial_action|hablar|1|ysra|Hablá con Ysra|Mirala de cerca y apretá {interactuar}.|
 S agarrar|tutorial_action|agarrar|1|espada_mesa|Agarrá la espada de la mesa|Con la mira encima, {interactuar}.|item:espada_oxidada; flag:m1_espada
-S golpear|tutorial_action|golpear|3|muneco_practica|Golpeá el muñeco del patio|Atacá con {atacar}.|
+S golpear|tutorial_action|golpear_muneco|3|muneco_practica|Golpeá el muñeco del patio|Atacá con {atacar}.|
 S esquivar|tutorial_action|esquivar|1|muneco_practica|Esquivá la bolsa que cuelga|Apretá {esquivar} mientras te movés. Gasta resistencia.|
 S abrir_cofre|tutorial_action|abrir_cofre|1|cofre_ysra|Abrí el cofre del galpón|{interactuar} sobre el cofre.|item:escudo_madera; flag:m1_escudo
 S equipar|equip|escudo_madera|1|muneco_practica|Equipá el escudo|Abrí el inventario con {inventario} y equipalo.|

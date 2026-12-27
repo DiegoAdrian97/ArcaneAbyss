@@ -54,7 +54,7 @@ func _ok(c: Variant) -> bool:
 func resolve(hit: HitInfo) -> HitResult:
 	var r := HitResult.new()
 	var t := hit.target
-	if not _ok(t) or t.dead:
+	if not _ok(t) or t.dead or t.benchmark_protected:
 		return r
 	var s: Combatant = hit.source if _ok(hit.source) else null
 	var dot := hit.tags.has(&"dot")
@@ -201,7 +201,9 @@ func _source_bonus(s: Combatant, t: Combatant, hit: HitInfo) -> float:
 func _on_hit(s: Combatant, t: Combatant, hit: HitInfo, r: HitResult, life_before: float) -> void:
 	var steal := s.stats.get_stat(&"robo_vida") / 100.0
 	if steal > 0.0:
-		s.heal(minf(r.final, life_before) * steal)
+		var gained := s.heal(minf(r.final, life_before) * steal)
+		if gained > 0.0 and s.faction == Combatant.Faction.PLAYER and hit.tags.has(&"arma") and is_instance_valid(World.current):
+			SpellVfx.drain(null, t.aim_point(), s.aim_point())
 	if not r.killed and r.final > 0.0:
 		_gear_hits(s, t, hit)
 	if hit.tags.has(&"melee"):

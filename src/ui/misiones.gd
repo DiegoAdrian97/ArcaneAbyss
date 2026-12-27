@@ -94,7 +94,8 @@ func accept(id: StringName) -> void:
 		rebuild()
 
 func deliver_ore() -> void:
-	if GameSession.resource(&"mineral") < 30:
+	var step := QuestService.current_step(&"contrato_mineral")
+	if not _board() or step == null or step.target != &"entrega_mineral" or GameSession.resource(&"mineral") < 30:
 		return
 	GameSession.add_resource(&"mineral", -30, true)
 	QuestService.notify(&"interact", &"entrega_mineral")
@@ -473,17 +474,9 @@ static func reward_text(r: Dictionary) -> String:
 		parts.append("%d de experiencia" % int(r.xp))
 	for id: Variant in r.get("resources", {}):
 		parts.append("%d %s" % [int(r.resources[id]), U.res_name(StringName(id)).to_lower()])
-	var pieces: int = r.get("items", []).count("conjunto")
-	if pieces > 0:
-		parts.append("una pieza de conjunto" if pieces == 1 else "%d piezas de conjunto" % pieces)
 	for i: Variant in r.get("items", []):
-		if String(i) == "conjunto":
-			continue
-		if String(i) == "abismo":
-			parts.append("una pieza de tu conjunto de El Abismo")
-			continue
-		if String(i) == "abismo_entero":
-			parts.append("todo lo que le falte a tu conjunto de El Abismo")
+		if StringName(i) in LootService.GIFTS:
+			parts.append("equipo raro o pieza de conjunto (25 % desde nivel 4)")
 			continue
 		var d := Database.get_def(&"item", StringName(i)) as ItemDefinition
 		if d == null:

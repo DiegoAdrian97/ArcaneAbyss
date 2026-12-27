@@ -37,7 +37,7 @@ func interact() -> void:
 		if player.riding.flying:
 			EventBus.toast.emit("Bajá a tierra primero.", &"mal")
 			return
-		player.riding.dismount()
+		player.riding.dismount(false, true)
 	target.call(&"interact", player)
 
 func _usable(n: Object) -> bool:

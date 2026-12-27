@@ -7,7 +7,7 @@ signal changed
 const GPU_TABLE: Array = [
 	["RTX 2060", "ultra"], ["RTX 2070", "ultra"], ["RTX 2080", "ultra"], ["RTX 30", "ultra"], ["RTX 40", "ultra"],
 	["RTX 50", "ultra"], ["RX 66", "ultra"], ["RX 67", "ultra"], ["RX 68", "ultra"], ["RX 69", "ultra"], ["RX 7", "ultra"], ["RX 9", "ultra"],
-	["RTX 3050", "alto"], ["GTX 1650 SUPER", "alto"], ["GTX 1660", "alto"], ["GTX 1070", "alto"], ["GTX 1080", "alto"],
+	["RTX 3050", "alto"], ["GTX 1650 SUPER", "medio"], ["GTX 1660", "alto"], ["GTX 1070", "alto"], ["GTX 1080", "alto"],
 	["RX 580", "alto"], ["RX 590", "alto"], ["RX 5600", "alto"], ["RX 5700", "alto"],
 	["GTX 1650", "medio"], ["GTX 1060", "medio"], ["GTX 1050", "bajo"], ["APPLE M1", "mac"], ["APPLE M", "medio"],
 	["UHD", "bajo"], ["IRIS", "bajo"], ["VEGA", "bajo"],

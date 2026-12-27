@@ -60,7 +60,7 @@ static func spawn(id: StringName, level: int, pos: Vector3, opts: Dictionary = {
 	c.owner_actor = e
 	c.boss = def.boss
 	var st := StatBlock.new()
-	st.set_base(&"vida_max", Formulas.enemy_hp(def.base_hp, e.level) * Formulas.DIFF_ENEMY_HP.get(GameSession.difficulty, 1.0))
+	st.set_base(&"vida_max", Formulas.encounter_hp(def.base_hp, e.level, GameSession.difficulty, def.boss))
 	st.set_base(&"armadura", def.armor)
 	for elem: StringName in def.resists:
 		st.set_base(StringName("resist_" + elem), def.resists[elem])

@@ -50,18 +50,21 @@ void fragment() {
 	vec3 under = textureLod(pantalla, ruv, hielo * 3.0).rgb;
 	vec3 body = region_tint(mix(color_somero, color_profundo, absorb), 0.25);
 	float foam_n = ruido(w_pos.xz * 0.7 + flujo * t * 6.0).a;
-	float foam = smoothstep(espuma_ancho, 0.0, wd) * smoothstep(0.35, 0.65, foam_n + smoothstep(espuma_ancho * 0.35, 0.0, wd) * 0.5);
+	float shore = wd / max(espuma_ancho, 0.001);
+	float wash = 0.86 + 0.14 * sin(t * 1.8 + foam_n * 5.0);
+	float foam = (1.0 - smoothstep(0.0, wash, shore))
+		* smoothstep(0.35, 0.65, foam_n + (1.0 - smoothstep(0.0, 0.35, shore)) * 0.5);
 	if (hielo > 0.0) {
 		float cracks = 1.0 - smoothstep(0.0, 0.035, abs(ruido(w_pos.xz * 0.17).r - ruido(w_pos.xz * 0.11 + 0.5).g));
 		foam = max(foam, cracks * 0.6);
 		body = mix(body, color_somero * 1.6, smoothstep(0.4, 0.7, ruido(w_pos.xz * 0.06).b) * 0.6);
 	}
+	NORMAL = normalize((VIEW_MATRIX * vec4(n.x, 1.0, n.y, 0.0)).xyz) * (FRONT_FACING ? 1.0 : -1.0);
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
 	float see = (1.0 - absorb) * (1.0 - fres) * (1.0 - foam);
 	ALBEDO = mix(body * (1.0 - see), color_espuma, foam);
 	EMISSION = under * mix(vec3(1.0), color_somero * 2.5, clamp(absorb * 1.5, 0.0, 1.0)) * see;
 	ROUGHNESS = mix(mix(rugosidad, 0.18, hielo), 0.7, foam);
 	SPECULAR = 0.55;
-	NORMAL = normalize((VIEW_MATRIX * vec4(n.x, 1.0, n.y, 0.0)).xyz) * (FRONT_FACING ? 1.0 : -1.0);
 	ALPHA = smoothstep(0.0, 0.06, wd);
 }

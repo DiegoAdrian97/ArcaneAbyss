@@ -43,11 +43,12 @@ void fragment() {
 			id.z = i;
 		}
 	}
-	if (wt.x <= 0.0) wt.x = 1.0;
+	if (wt.x <= 0.01) wt.x = 1.0;
 
 	vec2 uv = w_pos.xz / metros_por_textura;
 	// Gentle warp so straight tile rows never line up.
-	uv += (ruido(w_pos.xz * 0.031).rg - 0.5) * 0.6;
+	vec4 ground = ruido(w_pos.xz * 0.031);
+	uv += (ground.rg - 0.5) * 0.6;
 	vec2 dx = dFdx(uv);
 	vec2 dy = dFdy(uv);
 	float cam_dist = length(VERTEX);
@@ -89,23 +90,30 @@ void fragment() {
 	nrm /= sum;
 
 	// Far away, modulate with a much larger rescale of the dominant layer to kill repetition.
-	float far = smoothstep(12.0, 55.0, cam_dist);
-	vec3 big = textureGrad(terreno_albedo, vec3(uv.yx * 0.17, float(capas[id.x])), dx.yx * 0.17, dy.yx * 0.17).rgb;
-	alb = mix(alb, big, far * 0.6);
-	nrm *= 1.0 - far * 0.5;
+	float far_mix = smoothstep(12.0, 55.0, cam_dist);
+	float dominance = smoothstep(0.0, 0.32, wt.x - wt.y);
+	vec3 big = alb;
+	if (far_mix * dominance > 0.0) {
+		big = textureGrad(terreno_albedo, vec3(uv.yx * 0.17, float(capas[id.x])), dx.yx * 0.17, dy.yx * 0.17).rgb;
+	}
+	// Solo modular valor: un cambio de capa dominante no debe cambiar el color a distancia.
+	float lightness = dot(big, vec3(0.2126, 0.7152, 0.0722));
+	float local_value = dot(alb, vec3(0.2126, 0.7152, 0.0722));
+	alb *= mix(1.0, clamp((lightness + 0.025) / (local_value + 0.025), 0.6, 1.5), far_mix * dominance * 0.55);
+	nrm *= mix(1.15, 0.48, far_mix);
 
 	vec3 n = normalize(w_nor);
 	vec3 n_top = normalize(vec3(n.x + nrm.x, n.y, n.z - nrm.y));
-	float cliff = smoothstep(0.80, 0.62, n.y + (ruido(w_pos.xz * 0.19).g - 0.5) * 0.18);
+	float cliff = 1.0 - smoothstep(0.62, 0.80, n.y + (ruido(w_pos.xz * 0.19).g - 0.5) * 0.18);
+	float m = metros_por_textura * 1.6;
+	vec2 ux = vec2(w_pos.z, -w_pos.y) / m;
+	vec2 uz = vec2(w_pos.x, -w_pos.y) / m;
+	vec2 ddx_x = dFdx(ux), ddy_x = dFdy(ux), ddx_z = dFdx(uz), ddy_z = dFdy(uz);
 	if (cliff > 0.001) {
-		float m = metros_por_textura * 1.6;
-		vec2 ux = vec2(w_pos.z, -w_pos.y) / m;
-		vec2 uz = vec2(w_pos.x, -w_pos.y) / m;
 		vec2 bw = pow(abs(n.xz), vec2(4.0));
 		bw /= max(bw.x + bw.y, 0.001);
 		vec3 px = vec3(ux, float(capa_acantilado));
 		vec3 pz = vec3(uz, float(capa_acantilado));
-		vec2 ddx_x = dFdx(ux), ddy_x = dFdy(ux), ddx_z = dFdx(uz), ddy_z = dFdy(uz);
 		vec3 ca = textureGrad(terreno_albedo, px, ddx_x, ddy_x).rgb * bw.x + textureGrad(terreno_albedo, pz, ddx_z, ddy_z).rgb * bw.y;
 		vec2 tx = textureGrad(terreno_normal, px, ddx_x, ddy_x).rg * 2.0 - 1.0;
 		vec2 tz = textureGrad(terreno_normal, pz, ddx_z, ddy_z).rg * 2.0 - 1.0;
@@ -113,7 +121,7 @@ void fragment() {
 		vec3 n_side = normalize(n + vec3(0.0, tx.y, tx.x) * bw.x + vec3(tz.x, tz.y, 0.0) * bw.y);
 		// Horizontal strata give cliffs a readable, painted structure.
 		float strata = ruido(vec2(w_pos.y * 0.09, (w_pos.x + w_pos.z) * 0.006)).r;
-		ca *= 0.7 + strata * 0.65;
+		ca *= mix(vec3(0.70, 0.74, 0.80), vec3(1.35, 1.26, 1.15), strata);
 		alb = mix(alb, ca, cliff);
 		orm = mix(orm, co, cliff);
 		n_top = normalize(mix(n_top, n_side, cliff));
@@ -123,10 +131,16 @@ void fragment() {
 	float rough = clamp(orm.g, 0.05, 1.0);
 	float shade = COLOR.r;
 	float ao = orm.r * shade;
-	alb *= mix(0.45, 1.0, ao);
+	float crevice = (1.0 - smoothstep(0.15, 0.56, orm.b)) * (1.0 - far_mix) * (1.0 - cliff);
+	alb *= mix(0.45, 1.0, ao) * mix(vec3(1.0), vec3(0.81, 0.84, 0.90), crevice);
+	rough = mix(rough, 0.94, crevice * 0.42);
+	// Sedimento ocre expuesto y tierra oscura entre las piedras al llover.
+	float sediment = smoothstep(0.39, 0.77, ground.b + 0.16 * (ground.a - 0.5));
+	float silt = sediment * (1.0 - cliff) * (0.26 + 0.74 * crevice);
+	alb *= mix(vec3(1.0), mix(vec3(1.24, 1.06, 0.82), vec3(0.72, 0.70, 0.66), g_humedad), silt);
 	float cover;
 	accumulate(w_pos, n_top.y, 0.6, 0.85, alb, rough, cover);
-	float puddle = wetness(w_pos, n.y, 1.0, alb, rough);
+	float puddle = wetness(w_pos, n.y, 1.0, crevice, alb, rough);
 	n_top = normalize(mix(n_top, n, puddle * 0.95));
 
 	ALBEDO = alb;

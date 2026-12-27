@@ -53,7 +53,43 @@ func _ready() -> void:
 		settle()
 
 
+# Dos fachadas angostas dentro del lote existente. Se conserva el perímetro físico
+# para no invadir veredas, accesos a comercios ni rutas de los peatones.
+static func split_lots(blocks: Node) -> void:
+	if blocks == null or blocks.has_meta(&"pareadas"):
+		return
+	blocks.set_meta(&"pareadas", true)
+	var prototype := (load("res://assets/models/env/ciudad/edificio_d.glb") as PackedScene).instantiate()
+	var source := prototype.find_child("edificio_d", true, false) as MeshInstance3D
+	if source == null:
+		source = prototype as MeshInstance3D
+	if source == null:
+		source = prototype.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	for lot: Node3D in blocks.get_children():
+		var wide := String(lot.name).begins_with("edificio_c")
+		if not wide and not String(lot.name).begins_with("edificio_b"):
+			continue
+		var seed_lot := hash(lot.name)
+		if seed_lot % 3 == 0 or (not wide and seed_lot % 2 == 0):
+			continue
+		var old := lot.find_children("*", "MeshInstance3D", true, false)
+		if lot is MeshInstance3D:
+			old.append(lot)
+		for mesh: MeshInstance3D in old:
+			mesh.mesh = null
+		for side: int in [-1, 1]:
+			var house := MeshInstance3D.new()
+			house.name = "PareadaA" if side < 0 else "PareadaB"
+			house.mesh = source.mesh
+			house.position.x = side * (2.55 if wide else 2.28)
+			house.scale = Vector3(0.765 if wide else 0.684, 0.94 if (side == 1) == (seed_lot % 2 == 0) else 1.01, 1.11 if wide else 1.0)
+			lot.add_child(house)
+			MaterialLibrary.apply(house, &"pizarra_verde" if side == 1 and seed_lot % 3 == 1 else lot.get_meta(&"techo", &"pizarra_azul"))
+	prototype.free()
+
 func settle() -> void:
+	if region_id == &"ciudad":
+		split_lots(find_child("BarriosAgujas", true, false))
 	get_viewport().use_occlusion_culling = true
 	if hora >= 0.0:
 		GameSession.world.hour = hora

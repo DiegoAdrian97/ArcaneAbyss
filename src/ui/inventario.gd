@@ -13,6 +13,8 @@ const TYPES := [["", "Todo"], ["arma_principal", "Armas"], ["arma_secundaria", "
 var _rarity: StringName
 var _type: StringName
 var _search := ""
+var _status: StringName
+var _results: Label
 var _sort := &"rareza"
 var _selected := ""
 var _detail: VBoxContainer
@@ -130,20 +132,38 @@ func _fill() -> void:
 	mid.add_child(filters)
 	var search := LineEdit.new()
 	search.name = "buscar"
-	search.placeholder_text = "Buscar por nombre o atributo"
+	search.placeholder_text = "Nombre, rareza o atributo"
 	search.text = _search
 	search.clear_button_enabled = true
 	search.text_changed.connect(func(t: String) -> void:
 		_search = t
 		_fill_grid())
-	mid.add_child(search)
+	var tools := UiKit.hbox(12)
+	search.size_flags_horizontal = SIZE_EXPAND_FILL
+	tools.add_child(search)
+	var status := UiKit.choice([[&"", "Todos"], [&"fav", "Favoritos"], [&"usable", "Equipables"], [&"junk", "Basura"]], _status,
+		func(v: StringName) -> void:
+			_status = v
+			_fill_grid())
+	status.name = "filtro_estado"
+	tools.add_child(status)
+	var reset := UiKit.button("Limpiar", func() -> void:
+		_search = ""
+		_rarity = &""
+		_type = &""
+		_status = &""
+		_refresh())
+	reset.tooltip_text = "Quitar todos los filtros"
+	tools.add_child(reset)
+	mid.add_child(tools)
 	_grid = GridContainer.new()
 	_grid.columns = 8
 	_grid.add_theme_constant_override(&"h_separation", 8)
 	_grid.add_theme_constant_override(&"v_separation", 8)
 	mid.add_child(_grid)
 	var under := UiKit.hbox(16)
-	under.add_child(UiKit.label("%d / %d espacios" % [c.inventory.size(), CharacterState.INVENTORY_SIZE], UiKit.SMALL, UiKit.ASH))
+	_results = UiKit.label("", UiKit.SMALL, UiKit.ASH)
+	under.add_child(_results)
 	under.add_child(UiKit.spacer())
 	var junk := c.inventory.filter(func(i: ItemInstance) -> bool: return i.junk and not i.favorite).size()
 	var jb := UiKit.button("Desmontar basura (%d)" % junk, func() -> void:
@@ -209,22 +229,34 @@ func _show_material(id: StringName) -> void:
 
 func _matches(it: ItemInstance) -> bool:
 	var d := it.definition()
+	if (_status == &"fav" and not it.favorite) or (_status == &"junk" and not it.junk):
+		return false
+	if _status == &"usable" and (d == null or InventoryService.can_equip(it, InventoryService.target_slot(it)) != &""):
+		return false
 	if _rarity != &"" and it.rarity != _rarity:
 		return false
 	if _type != &"" and (d == null or d.slot != _type):
 		return false
 	if _search == "":
 		return true
-	var text := it.display_name()
+	var text := it.display_name() + " " + String(UiKit.RARITY_NAMES.get(it.rarity, ""))
 	for s: StringName in it.stat_totals():
 		text += " " + UiKit.stat_name(s)
-	return text.containsn(_search)
+	var haystack := _plain(text)
+	for word in _plain(_search).split(" ", false):
+		if not haystack.contains(word):
+			return false
+	return true
+
+static func _plain(value: String) -> String:
+	return value.to_lower().replace("á", "a").replace("é", "e").replace("í", "i").replace("ó", "o").replace("ú", "u")
 
 func _fill_grid() -> void:
 	for ch in _grid.get_children():
 		_grid.remove_child(ch)
 		ch.queue_free()
 	var list := GameSession.character.inventory.filter(_matches)
+	_results.text = "%d visibles · %d libres" % [list.size(), CharacterState.INVENTORY_SIZE - GameSession.character.inventory.size()]
 	for i in CharacterState.INVENTORY_SIZE:
 		var s := UiSlot.new(90.0)
 		s.name = "inv_%d" % i
@@ -237,7 +269,7 @@ func _fill_grid() -> void:
 		s.dropped = func(d: Dictionary) -> void: _report(InventoryService.unequip(d.from))
 		_wire(s)
 		_grid.add_child(s)
-	if _selected == "" or InventoryService.find(_selected) == null:
+	if not list.any(func(it: ItemInstance) -> bool: return it.uid == _selected):
 		_selected = list[0].uid if not list.is_empty() else ""
 	_show(_selected)
 
@@ -264,6 +296,9 @@ func _show(uid: String) -> void:
 		ch.queue_free()
 	var it := InventoryService.find(uid) if uid != "" else null
 	if it == null:
+		if not GameSession.character.inventory.is_empty() and not GameSession.character.inventory.any(_matches):
+			_detail.add_child(UiKit.wrap_label("Sin coincidencias. Probá otra búsqueda o usá Limpiar.", UiKit.BODY, UiKit.ASH))
+			return
 		_detail.add_child(UiKit.wrap_label("Elegí un objeto para ver sus atributos y compararlo con lo que llevás puesto.", UiKit.BODY, UiKit.ASH))
 		return
 	var d := it.definition()

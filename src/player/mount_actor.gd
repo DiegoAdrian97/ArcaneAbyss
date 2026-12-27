@@ -14,6 +14,7 @@ var _coming := false
 var _leaving := false
 var _pace := 0.0
 var _stuck := 0.0
+var _approach_time := 0.0
 var _life := 0.0
 var _turn := 0.0
 var _use: Interactable
@@ -88,8 +89,10 @@ func give_look() -> MountLook:
 	return look
 
 func come() -> void:
+	if not _coming:
+		_stuck = 0.0
+		_approach_time = 0.0
 	_coming = true
-	_stuck = 0.0
 	if id == &"grifo" and _flight == null and player.global_position.distance_to(global_position) > 9.0:
 		look.once(&"takeoff", 1.4)
 		_fly_in()
@@ -112,6 +115,13 @@ func leave() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
+	if _coming and not _leaving:
+		_approach_time += delta
+		if _approach_time > 7.0:
+			_flight = null
+			_use.enabled = true
+			rotation = Vector3(0, rotation.y, 0)
+			_recover()
 	if _flight != null:
 		_fly(delta)
 		return
@@ -141,7 +151,7 @@ func _physics_process(delta: float) -> void:
 			rotation.y = rotate_toward(rotation.y, side if absf(angle_difference(rotation.y, side)) < PI * 0.5 else side + PI, 3.5 * delta)
 		return
 	var close := NEAR + 0.4
-	if flat.length() < close and absf(to.y) < 1.8:
+	if flat.length() < close and absf(to.y) < 1.8 and player.riding._in_sight(self):
 		_coming = false
 		_turn = 1.2
 		look.once(&"call")
@@ -149,11 +159,17 @@ func _physics_process(delta: float) -> void:
 		return
 	var before := global_position
 	_go(flat.normalized() if flat.length() > close else Vector3.ZERO, minf(float(Mounts.DEFS[id].speed), 2.0 + (flat.length() - close) * 1.5), delta)
-	_stuck = _stuck + delta if before.distance_to(global_position) < 1.2 * delta else 0.0
+	_stuck = _stuck + delta if before.distance_to(player.global_position) - global_position.distance_to(player.global_position) < 0.45 * delta else 0.0
 	if _stuck > STUCK: # quedó detrás de algo: aparece al lado
-		_stuck = 0.0
-		global_position = World.current.beside(player.global_position)
-		reset_physics_interpolation()
+		_recover()
+
+func _recover() -> void:
+	_stuck = 0.0
+	_approach_time = 0.0
+	_pace = 0.0
+	velocity = Vector3.ZERO
+	global_position = World.current.beside(player.global_position)
+	reset_physics_interpolation()
 
 func _fly(delta: float) -> void:
 	if _flight.t < 0.55 and _flight.to.distance_to(player.global_position) > 7.0: # te moviste: se posa donde estés
@@ -168,7 +184,7 @@ func _fly(delta: float) -> void:
 		_flight = null
 		rotation = Vector3(0, rotation.y, 0)
 		velocity = Vector3.ZERO
-		_coming = false
+		_coming = global_position.distance_to(player.global_position) > 3.0 or not player.riding._in_sight(self)
 		_turn = 0.0
 		_use.enabled = true
 		look.once(&"land")

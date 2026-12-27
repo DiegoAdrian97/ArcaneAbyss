@@ -53,7 +53,11 @@ void fragment() {
 	vec3 orm = texture(orm_tex, UV).rgb;
 	ALBEDO = a * tono_piel;
 	AO = orm.r;
-	ROUGHNESS = orm.g;
+	float cloth = m.r * (1.0 - orm.b);
+	float trim = m.g * orm.b;
+	ROUGHNESS = clamp(mix(orm.g, max(orm.g, 0.78), cloth) - 0.09 * trim, 0.12, 1.0);
+	float rim = 1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);
+	ALBEDO *= 1.0 + 0.16 * cloth * rim * rim;
 	METALLIC = orm.b * 0.75; // bajo techo no hay cielo que reflejar: metal puro se ve negro
 	NORMAL_MAP = texture(normal_tex, UV).rgb;
 	vec3 glow = irisado > 0.0 ? r : brillo.rgb;

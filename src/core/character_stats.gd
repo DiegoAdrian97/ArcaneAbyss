@@ -82,6 +82,11 @@ static func _equipment(c: CharacterState, s: StatBlock) -> void:
 		var src := StringName("coleccion:" + col.id)
 		if col.power(n) > 0.0:
 			s.add_mod(StringName("tramo:" + col.id), &"dano_total_pct", col.power(n))
+		if col.gear and n >= 4 and CollectionDefinition.SPECIALTY.has(col.kind):
+			var bonus: Array = CollectionDefinition.SPECIALTY[col.kind]
+			s.add_mod(StringName("tramo:" + col.id), bonus[0], bonus[1])
+		if col.gear and n == 7:
+			s.add_mod(src, &"hallazgo_magico", CollectionDefinition.COMPLETE_FIND)
 		for need: int in col.bonuses:
 			if n >= need:
 				for st: StringName in col.bonuses[need]:

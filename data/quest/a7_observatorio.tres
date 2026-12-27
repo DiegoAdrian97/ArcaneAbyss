@@ -13,10 +13,11 @@ marker = &"observatorio"
 
 [sub_resource type="Resource" id="Resource_a7_1"]
 script = ExtResource("2_paso")
-id = &"lentes"
-text = "Girá las tres lentes"
-type = &"interact"
-target = &"lente_observatorio"
+id = &"calibrar"
+text = "Canalizá tres hechizos junto al telescopio"
+type = &"cast"
+target = &"carga_observatorio"
+hint = "Lanzá cualquier hechizo a menos de 16 m del telescopio. Cada lanzamiento carga una bobina."
 count = 3
 marker = &"observatorio"
 

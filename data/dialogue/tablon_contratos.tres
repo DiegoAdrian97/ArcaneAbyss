@@ -311,6 +311,40 @@ nodes = Array[Dictionary]([{
 "text": "Silencio: cinco espectros."
 }, {
 "conditions": [{
+"id": "contrato_vigilia",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m5_custodio",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_vigilia",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Vigilia sin fin · 20 espectros en cualquier región."
+}, {
+"conditions": [{
+"id": "contrato_hierro",
+"not": true,
+"type": "quest_state",
+"value": "activa"
+}, {
+"id": "m5_custodio",
+"type": "quest_state",
+"value": "completada"
+}],
+"effects": [{
+"id": "contrato_hierro",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Hierro viejo · 12 guardianes en cualquier región."
+}, {
+"conditions": [{
 "id": "contrato_hechiceros",
 "not": true,
 "type": "quest_state",

@@ -144,6 +144,12 @@ func test_board_unchanged() -> void:
 	ok(not locked.is_empty(), "hay bloqueados con motivo")
 	s.call(&"accept", &"contrato_mineral")
 	eq(QuestService.state(&"contrato_mineral"), &"activa", "tomado")
+	GameSession.add_resource(&"mineral", 60)
+	var before := GameSession.resource(&"mineral")
+	s.call(&"deliver_ore")
+	s.call(&"deliver_ore")
+	eq(QuestService.state(&"contrato_mineral"), &"completada", "entregado")
+	eq(GameSession.resource(&"mineral"), before - 30, "no cobra dos veces")
 	_close(s)
 
 func test_nothing_to_do() -> void:

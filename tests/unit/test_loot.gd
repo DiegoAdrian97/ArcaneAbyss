@@ -62,41 +62,58 @@ func test_affix_counts_and_legendary() -> void:
 	eq(leg.legendary_id, &"anillo_invierno", "legendario")
 	eq(LootService.make_item(&"espada_hierro", 1, &"legendario", rng).rarity, &"raro", "sin definición baja a raro")
 
-## Un enemigo suelta cosas de diez niveles para abajo a diez para arriba, lo más alto con menos frecuencia, nada que ya
-## le haya quedado chico al personaje y siempre dentro de lo que da la zona.
-func test_levels_follow_enemy_player_and_zone() -> void:
-	var c := GameSession.character
-	c.inventory.clear()
-	c.equipment.clear()
-	c.level = 1
-	eq(LootService.level_range(25), Vector2i(15, 35), "enemigo de 25")
-	eq(LootService.level_range(40), Vector2i(30, 50), "enemigo de 40")
-	c.level = 25
-	eq(LootService.level_range(25), Vector2i(20, 35), "a nivel 25, nada de menos de 20")
-	var land := Database.get_def(&"loot", &"valle") as LootTable
-	eq(LootService.level_range(25, land).y, 35, "techo de El Abismo")
-	c.level = 60
-	eq(LootService.level_range(25, land), Vector2i(35, 35), "con el personaje pasado, lo mejor de la zona")
-	c.level = 30
+func test_exclusive_drops() -> void:
+	var rng := LootService.seeded(37)
+	var valley := LootService.zone_table(&"valle")
+	var other := LootService.zone_table(&"ciudad")
+	for id: StringName in LootService.ORIGINS:
+		var leg := Database.get_def(&"legendary", id) as LegendaryDefinition
+		var home := Database.get_def(&"loot", LootService.ORIGINS[id]) as LootTable
+		var outside := other if home == valley else valley
+		var seen := false
+		for i in 75:
+			var local := LootService._pick_legendary(leg.mythic, 100, &"cofre", leg.item_base, rng, home)
+			var remote := LootService._pick_legendary(leg.mythic, 100, &"cofre", leg.item_base, rng, outside)
+			seen = seen or (local != null and local.id == id)
+			ok(remote == null or remote.id != id, "exclusividad de " + id)
+		ok(seen, "obtenible en " + home.id)
+	eq(LootService._pick_legendary(false, 35, &"cofre", &"escudo_custodio", rng, valley), null, "sin premio de jefe en cofres")
+	ok(LootService._pick_legendary(false, 35, &"custodio", &"escudo_custodio", rng, valley) != null, "premio del Custodio")
+
+func test_levels_follow_encounter() -> void:
 	var rng := LootService.seeded(5)
-	var seen := {}
-	for i in 20000:
-		var l := LootService.roll_level(30, rng)
-		seen[l] = int(seen.get(l, 0)) + 1
-	ok(seen.keys().min() == 25 and seen.keys().max() == 40, "de 25 a 40: %s" % [seen.keys()])
-	ok(seen[25] > seen[30] and seen[30] > seen[35] and seen[35] > seen[40], "cuanto más alto, más raro")
-	for e: String in ["acechador", "guardian", "bandolero", "hechicero", "espectro", "esbirro_oseo"]:
-		for i in 60:
-			for it: ItemInstance in LootService.drop({"id": e, "level": 30, "elite": true}, rng, &"ciudad")["items"]:
+	var zone := LootService.zone_table(&"ciudad")
+	var chest := Database.get_def(&"loot", &"cofre_jefe") as LootTable
+	for pair: Array in [[1, 1], [10, 12], [10, 35], [35, 1], [35, 35], [60, 60], [1, 100]]:
+		GameSession.character.level = pair[0]
+		var enemy: int = pair[1]
+		var bounds := Vector2i(maxi(1, enemy - 2), mini(Formulas.MAX_LEVEL, enemy + 2))
+		eq(LootService.level_range(enemy, zone), bounds, "rango de %d" % enemy)
+		var gear := 0
+		for i in 50:
+			var loot := LootService.drop({"id": "guardian", "level": enemy, "boss": true}, rng, &"ciudad")
+			var extra := LootService.roll_item(chest, enemy, rng, 0, 0.0, &"", [], zone)
+			ok(extra != null, "cofre con recompensa")
+			if extra:
+				loot.items.append(extra)
+			for it: ItemInstance in loot.items:
 				var d := it.definition()
 				if d.slot == &"":
 					continue
-				ok(it.level >= 25 and it.level <= 45, "%s: nivel %d" % [it.base_id, it.level])
-				ok(it.required_level() >= 20 and it.required_level() <= 40, "%s pide %d" % [it.base_id, it.required_level()])
+				gear += 1
+				ok(it.level >= bounds.x and it.level <= bounds.y, "%s: nivel %d" % [it.base_id, it.level])
+				eq(it.required_level(), it.level, "potencia y requisito")
+				if it.level > GameSession.character.level:
+					eq(InventoryService.can_equip(it, InventoryService.target_slot(it)), &"nivel", "espera en la bolsa")
 				if it.rarity != &"conjunto" and it.legendary_id == &"":
-					eq(LootService.tier_of(d.id, it.level), d.id, "%s es la versión de su nivel" % d.id)
-	c.level = 1
-	eq(LootService.level_range(1), Vector2i(1, 3), "al empezar, sin saltos")
+					eq(LootService.tier_of(d.id, it.level), d.id, "versión de su nivel")
+		ok(gear > 0, "equipo disponible")
+	var seen := {}
+	for i in 9000:
+		var l := LootService.roll_level(35, rng)
+		seen[l] = int(seen.get(l, 0)) + 1
+	eq(seen.size(), 5, "cinco niveles posibles")
+	ok(seen[35] > seen[34] and seen[34] > seen[33] and seen[35] > seen[36] and seen[36] > seen[37], "predomina el nivel del enemigo")
 
 ## Cada conjunto que se puede juntar tiene al menos un lugar donde buscarlo, y cada zona dice qué da.
 func test_every_zone_has_its_loot() -> void:

@@ -41,31 +41,10 @@ transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.499
 [node name="pilar_roto2" parent="." unique_id=723644289 instance=ExtResource("5_ac802")]
 transform = Transform3D(0.8660253, 0, -0.5000002, 0, 1, 0, 0.5000002, 0, 0.8660253, 12.990387, 0.120399475, -7.5)
 
-[node name="lente_observatorio_1" type="Area3D" parent="." unique_id=1725518665]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.666031, 0.13204575, 5.928749)
-script = ExtResource("6_xni4r")
-look = "lente"
-uid = &"ciudad/lente_observatorio_1"
-quest_id = &"lente_observatorio"
-
-[node name="lente_observatorio_2" type="Area3D" parent="." unique_id=1068709354]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.467453, 0.05142784, 4.5406265)
-script = ExtResource("6_xni4r")
-look = "lente"
-uid = &"ciudad/lente_observatorio_2"
-quest_id = &"lente_observatorio"
-
-[node name="lente_observatorio_3" type="Area3D" parent="." unique_id=601471204]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8014374, 0.077747345, -10.469376)
-script = ExtResource("6_xni4r")
-look = "lente"
-uid = &"ciudad/lente_observatorio_3"
-quest_id = &"lente_observatorio"
-
 [node name="telescopio_mayor" type="Area3D" parent="." unique_id=760947689]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27523804, 0.08230509, -1.5032043)
 script = ExtResource("7_r10x8")
-waves = [["adepto_circulo", "adepto_circulo", "espectro_vacio"], ["hechicero_vacio", "hechicero_vacio", "adepto_circulo", "espectro_vacio"], ["guardian_vacio", "adepto_circulo", "adepto_circulo", "espectro_vacio"]]
+waves = [["alabardero_laton", "bobinador"], ["bobinador", "bobinador", "adepto_circulo"], ["alabardero_laton", "alabardero_laton", "bobinador"]]
 level = 25
 ring = 11.0
 look = "telescopio"

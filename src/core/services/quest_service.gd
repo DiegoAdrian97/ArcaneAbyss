@@ -92,11 +92,13 @@ func skip(id: StringName) -> bool:
 
 const CONTRACT_XP := 0.2 ## Parte del nivel actual que paga un contrato, como mínimo.
 
-## Hechos del tutorial que cuentan aunque el paso todavía no haya llegado: objetivo del paso -> aviso.
-const EARLY := {&"hablar": &"hablar", &"golpear": &"golpear_muneco"}
+## Acciones que cuentan aunque el tutorial las pida más adelante.
+const EARLY := [&"hablar", &"golpear_muneco"]
 
 func notify(type: StringName, target: StringName, count: int = 1, tags: Array = []) -> void:
-	if type == &"tutorial_action" and target in EARLY.values() and state(&"m1_despertar") == &"activa":
+	if count <= 0:
+		return
+	if type == &"tutorial_action" and target in EARLY and state(&"m1_despertar") == &"activa":
 		var key := StringName("tut_" + target)
 		GameSession.world.flags[key] = int(GameSession.flag(key, 0)) + count
 	for id: StringName in active_quests():
@@ -162,7 +164,9 @@ func _enter_step(id: StringName) -> void:
 	# Lo que se hizo antes de que el paso lo pidiera (cofre, sala, jefe) cuenta igual.
 	var done_before: bool = (s.type in [&"interact", &"boss"] and GameSession.world.opened.has(s.target)) \
 		or (s.id == &"abrir_cofre" and GameSession.world.opened.has(&"valle/cofre_ysra"))
-	var early := int(GameSession.flag(StringName("tut_" + String(EARLY.get(s.target, &""))), 0)) if s.type == &"tutorial_action" else 0
+	var early := 0
+	if id == &"m1_despertar" and s.type == &"tutorial_action" and s.target in EARLY:
+		early = int(GameSession.flag(StringName("tut_" + s.target), 0))
 	if done_before or early >= s.count:
 		_advance(id)
 	elif early > 0:
@@ -173,11 +177,12 @@ func _enter_step(id: StringName) -> void:
 			_c.quests[id][&"progress"] = mini(have, s.count)
 			if have >= s.count:
 				_advance(id)
-	elif s.type == &"reach" and (GameSession.world.pois.has(s.target) or GameSession.world.region == s.target):
+	elif s.type == &"reach" and (GameSession.world.pois.has(s.target) or GameSession.world.shrines.has(s.target) or GameSession.world.region == s.target):
 		_advance(id)
 	elif s.type == &"equip":
-		for it: ItemInstance in _c.equipment.values():
-			if it.base_id == s.target:
+		for slot: StringName in _c.equipment:
+			var it: ItemInstance = _c.equipment[slot]
+			if it and (s.target in [&"", &"any", slot, it.base_id] or (it.definition() and it.definition().category == s.target)):
 				_advance(id)
 				return
 
@@ -228,20 +233,15 @@ func _give(rewards: Dictionary) -> void:
 ## id de objeto o de legendario. Si no entra en el inventario, va al baúl.
 ## "conjunto", "abismo" y "abismo_entero": ver LootService.GIFTS.
 func _give_item(id: StringName) -> void:
-	if id in [&"abismo", &"abismo_entero"]:
-		var set_name := LootService.abyss_set().display_name
-		for piece: ItemInstance in LootService.abyss_gift(maxi(_c.level, 4), id == &"abismo_entero", LootService.seeded(randi())):
-			_hand_over(piece)
-		if id == &"abismo_entero":
-			EventBus.toast.emit("%s, entero y a tu nivel." % set_name, &"botin")
-		GameSession.rebuild_stats()
+	if id in LootService.GIFTS:
+		var reward := LootService.quest_roll(id, _c.level, LootService.seeded(randi()))
+		if reward:
+			_hand_over(reward)
 		return
 	var leg := Database.get_def(&"legendary", id) as LegendaryDefinition
 	var it: ItemInstance
 	if leg:
 		it = LootService.make_item(leg.item_base, _c.level, &"mitico" if leg.mythic else &"legendario", null, id)
-	elif id == &"conjunto":
-		it = LootService.make_set_piece(maxi(_c.level, 4), LootService.seeded(randi()))
 	else:
 		it = LootService.make_item(id, _c.level)
 	if it:

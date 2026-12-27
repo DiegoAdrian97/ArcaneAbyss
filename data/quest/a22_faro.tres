@@ -5,10 +5,10 @@
 
 [sub_resource type="Resource" id="Resource_e6kdp"]
 script = ExtResource("2_6uwd7")
-id = &"espejos"
-text = "Orientá los tres espejos"
-type = &"interact"
-target = &"espejo_faro"
+id = &"sabotaje"
+text = "Eliminá a los saboteadores del faro"
+type = &"kill"
+target = &"saboteador_faro"
 count = 3
 marker = &"faro_sin_mar"
 

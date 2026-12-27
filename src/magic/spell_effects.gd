@@ -33,6 +33,7 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 	h.position = pull if spec.element == &"gravedad" else target.aim_point()
 	if src and src.stats.has_flag(&"leg_mit_invierno") and spec.element != &"hielo":
 		h.statuses.append({"id": &"helado", "seconds": 4.0, "potency": LegendaryHooks.param(src, &"leg_mit_invierno", "frio")})
+	var available := target.health
 	var r := target.receive(h)
 	if r.dodged or r.parried:
 		return r
@@ -49,11 +50,13 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 		SpellVfx.shatter(target.aim_point())
 		MagicUtil.sfx("romper_hielo", target.world_position())
 	if src and spec.absorb > 0.0 and r.final > 0.0:
-		var gain := r.final * spec.absorb * 0.5
-		src.heal(gain)
-		src.mana = minf(src.max_mana(), src.mana + gain)
-		src.resources_changed.emit()
-		SpellVfx.drain(spec, target.aim_point(), src.aim_point())
+		var gain := minf(available, r.final) * spec.absorb
+		var hp := spec.drain_gain("hp", gain * 0.6)
+		var mana := spec.drain_gain("mana", gain * 0.4)
+		if hp > 0.0 or mana > 0.0:
+			src.heal(hp)
+			src.restore_mana(mana)
+			SpellVfx.drain(spec, target.aim_point(), src.aim_point())
 	if src and r.crit:
 		var hooks := LegendaryHooks.of(src)
 		if hooks:

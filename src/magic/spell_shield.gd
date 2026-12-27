@@ -104,8 +104,7 @@ func _on_damaged(hit: HitInfo, result: HitResult) -> void:
 	MagicUtil.sfx("escudo_golpe", owner_c.world_position())
 	SpellVfx.shield_strength(_visual, remaining / capacity)
 	if spec.modifier == &"absorcion":
-		owner_c.mana = minf(owner_c.max_mana(), owner_c.mana + result.absorbed * spec.absorb * 2.0)
-		owner_c.resources_changed.emit()
+		owner_c.restore_mana(spec.drain_gain("mana", result.absorbed * spec.absorb))
 	var attacker: Combatant = hit.source if is_instance_valid(hit.source) else null
 	# "castigo" evita que dos escudos se respondan sin fin.
 	if attacker and not hit.tags.has(&"castigo") and not hit.tags.has(&"dot") and MagicUtil.hostile(owner_c.faction, attacker.faction):

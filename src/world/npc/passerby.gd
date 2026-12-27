@@ -26,6 +26,11 @@ var inside := false
 var _model: Node3D
 var _anim: AnimationPlayer
 var _shape: CollisionShape3D
+var _speed := 0.0
+var _neighbors := Vector3.ZERO
+var _steer := Vector3.ZERO
+var _scan_left := 0.0
+var _phase := 0.0
 var _step := 0
 var _blocked := 0.0
 var _aside := 0.0
@@ -35,6 +40,7 @@ var _look_down := 0.0
 func _init(kind: StringName, look: Dictionary, dye: int) -> void:
 	body = kind
 	aspect = look
+	_phase = fposmod(float(get_instance_id() % 997) * 0.618034, 1.0)
 	sync_to_physics = false
 	collision_layer = 1
 	collision_mask = 0
@@ -60,8 +66,13 @@ func _init(kind: StringName, look: Dictionary, dye: int) -> void:
 		mi.set_surface_override_material(0, _dyed[key])
 
 func go(route: PackedVector3Array) -> void:
+	_neighbors = Vector3.ZERO
+	_steer = Vector3.ZERO
+	_scan_left = _phase * 0.09
 	path = route
 	_step = 0
+	_blocked = 0.0
+	_look_down = 0.0
 	look_at_point = Vector3.INF
 
 func arrived() -> bool:
@@ -73,12 +84,15 @@ func rest(seconds: float, clip: StringName, facing: Vector3) -> void:
 	look_at_point = facing
 
 func _physics_process(delta: float) -> void:
-	busy = maxf(0.0, busy - delta)
 	var p := GameSession.player as Node3D
 	var gap := p.global_position - global_position if is_instance_valid(p) else Vector3.INF
 	_give_way(gap, delta)
 	_stand(delta)
+	while not arrived() and (path[_step] - global_position).slide(Vector3.UP).length() < 0.22:
+		_step += 1
 	if arrived():
+		busy = maxf(0.0, busy - delta)
+		_speed = 0.0
 		_play(resting)
 		face.talking = resting == &"talk"
 		if look_at_point.is_finite():
@@ -87,12 +101,10 @@ func _physics_process(delta: float) -> void:
 	face.talking = false
 	var to := path[_step] - global_position
 	var flat := Vector3(to.x, 0, to.z)
-	if flat.length() < 0.3:
-		_step += 1
-		return
 	var dir := flat.normalized()
 	if gap.length() < NEAR + 0.4 and dir.dot(Vector3(gap.x, 0, gap.z).normalized()) > 0.4 and _blocked < 2.0: # estás adelante: espera; si no te corrés, da la vuelta
 		_blocked = 6.0 if _blocked + delta >= 2.0 else _blocked + delta
+		_speed = 0.0
 		_play(&"idle")
 		_turn(gap, delta * 5.0)
 		return
@@ -100,17 +112,42 @@ func _physics_process(delta: float) -> void:
 	var push := Vector3.ZERO
 	if gap.length() < NEAR + 0.3:
 		push = (-Vector3(gap.x, 0, gap.z).normalized() * 0.6 + dir.cross(Vector3.UP) * 1.2)
+	# El jugador se evalúa cada cuadro. Escalonamos la búsqueda de vecinos.
+	_scan_left -= delta
+	if _scan_left <= 0.0:
+		_scan_left += 0.10 if gap.length_squared() < 225.0 else 0.18
+		_neighbors = _separation(dir)
+	_steer = _steer.lerp(_neighbors, 1.0 - exp(-14.0 * delta))
+	push += _steer
+	var go_to := (dir + push.limit_length(0.9)).normalized()
+	# Girar los hombros antes de doblar sin recortar la ruta de navegación.
+	var heading := go_to
+	var target := pace * lerpf(0.22, 1.0, smoothstep(-0.5, 0.8, (-_model.global_basis.z).dot(go_to)))
+	if _step == path.size() - 1:
+		target *= lerpf(0.32, 1.0, smoothstep(0.22, 1.05, flat.length()))
+	elif flat.length_squared() < 0.81:
+		var ahead := (path[_step + 1] - path[_step]).slide(Vector3.UP).normalized()
+		var anticipation := 1.0 - smoothstep(0.22, 0.9, flat.length())
+		target *= 1.0 - 0.38 * anticipation * clampf(1.0 - dir.dot(ahead), 0.0, 1.0)
+		heading = go_to.lerp(ahead, 0.42 * anticipation)
+	_speed = move_toward(_speed, target, 4.0 * delta)
+	var step := minf(_speed * delta, flat.length())
+	global_position += go_to * step + Vector3.UP * clampf(to.y / maxf(flat.length(), 0.01), -1.2, 1.2) * step
+	_turn(heading, 1.0 - exp(-8.0 * delta))
+	_play(&"walk", step / delta / STRIDE * _anim.get_animation(&"walk").length)
+
+func _separation(dir: Vector3) -> Vector3:
+	var push := Vector3.ZERO
 	for n: Node in get_tree().get_nodes_in_group(&"paseantes") + get_tree().get_nodes_in_group(&"npcs"):
 		var away := global_position - (n as Node3D).global_position
+		if n == self or absf(away.y) > 1.6:
+			continue
 		away.y = 0.0
-		var d := away.length()
-		if n != self and d < NEAR and d > 0.01:
+		var d2 := away.length_squared()
+		if d2 < NEAR * NEAR and d2 > 0.0001 and (n as Node3D).is_visible_in_tree():
+			var d := sqrt(d2)
 			push += (away / d + dir.cross(Vector3.UP)) * (1.0 - d / NEAR)
-	var go_to := (dir + push).normalized()
-	var step := minf(pace * delta, flat.length())
-	global_position += go_to * step + Vector3.UP * clampf(to.y / maxf(flat.length(), 0.01), -1.2, 1.2) * step
-	_turn(go_to, delta * 7.0)
-	_play(&"walk", pace / STRIDE * _anim.get_animation(&"walk").length)
+	return push.limit_length(0.9)
 
 ## Los pies en el piso de verdad, sea adoquín, escalón o vereda.
 func _stand(delta: float) -> void:
@@ -133,18 +170,29 @@ func _give_way(gap: Vector3, delta: float) -> void:
 		_aside += delta
 	elif gap.length() > NEAR + 0.6:
 		_aside = 0.0
-	_shape.disabled = _aside > 1.2
+	if _shape.disabled != (_aside > 1.2):
+		_shape.disabled = _aside > 1.2
 
 func _turn(dir: Vector3, weight: float) -> void:
 	if Vector2(dir.x, dir.z).length_squared() > 0.001:
-		_model.rotation.y = lerp_angle(_model.rotation.y, atan2(-dir.x, -dir.z) - rotation.y, minf(1.0, weight))
+		_model.rotation.y = rotate_toward(_model.rotation.y, atan2(-dir.x, -dir.z) - global_rotation.y, weight * 0.74)
 
 func _play(clip: StringName, speed := 1.0) -> void:
+	if clip in [&"talk", &"idle"]:
+		Npc.prepare_speech(_anim)
+		var social := &"conversar" if clip == &"talk" else &"escuchar"
+		if _anim.has_animation(social):
+			clip = social
 	if _anim.current_animation != clip:
-		_anim.play(clip, 0.25)
+		_anim.play(clip, 0.42 if clip in [&"talk", &"escuchar", &"conversar", &"idle"] else 0.24)
+		if clip in [&"idle", &"escuchar", &"talk", &"conversar"]:
+			_anim.seek(_phase * _anim.current_animation_length)
+	if clip != &"walk":
+		speed *= lerpf(0.93, 1.07, _phase)
 	_anim.speed_scale = speed
 
 func freeze(on: bool) -> void:
 	if _anim.active == on:
 		_anim.active = not on
 		set_physics_process(not on)
+		_shape.disabled = on or _aside > 1.2

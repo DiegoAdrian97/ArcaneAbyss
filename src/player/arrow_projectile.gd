@@ -48,6 +48,7 @@ func _physics_process(delta: float) -> void:
 			global_position = res.position
 			_stuck = true
 			_age = LIFE - 4.0
+			CombatController._sparks(res.position, res.normal)
 			EventBus.noise_made.emit(res.position, 8.0, self)
 			return
 		exclude.append(res.rid)
@@ -55,6 +56,7 @@ func _physics_process(delta: float) -> void:
 			continue
 		_hit.append(c)
 		_damage(c, res.position)
+		CombatController._sparks(res.position, res.normal)
 		if pierce <= 0:
 			queue_free()
 			return

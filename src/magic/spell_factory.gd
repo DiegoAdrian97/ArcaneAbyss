@@ -7,6 +7,26 @@ const FORMS: Array[StringName] = [&"proyectil", &"rayo", &"area", &"escudo"]
 const MODIFIERS: Array[StringName] = [&"ninguno", &"explosion", &"encadenamiento", &"persistencia", &"absorcion"]
 const TIER_LEVELS: Array[int] = [1, 10, 20, 35, 50, 75, 100]
 
+# Segundos base por lanzamiento completo, antes de alcance y duración.
+# El equipo mejora el hechizo sin cambiar su categoría de potencia.
+const CADENCE := {
+	&"proyectil": {&"ninguno": 2.0, &"explosion": 5.0, &"encadenamiento": 4.0, &"persistencia": 4.0, &"absorcion": 3.0},
+	&"rayo": {&"ninguno": 5.0, &"explosion": 15.0, &"encadenamiento": 6.0, &"persistencia": 12.0, &"absorcion": 6.0},
+	&"area": {&"ninguno": 10.0, &"explosion": 15.0, &"encadenamiento": 11.0, &"persistencia": 14.0, &"absorcion": 12.0},
+}
+
+static func offensive_cooldown(form: StringName, modifier: StringName) -> float:
+	var base: float = CADENCE[form][modifier]
+	var wide := form == &"area" or modifier in [&"explosion", &"encadenamiento"] or (form == &"proyectil" and modifier == &"persistencia")
+	var lasting := modifier == &"persistencia" or (form == &"area" and modifier != &"explosion")
+	# Los recargos se suman sobre la base. Un campo persistente paga 30%.
+	return base * (1.0 + (0.2 if wide else 0.0) + (0.1 if lasting else 0.0) + (0.2 if modifier == &"absorcion" else 0.0))
+
+static func shared_cooldown(s: SpellSpec) -> float:
+	if s.form == &"area" or (s.form == &"rayo" and s.modifier == &"explosion"):
+		return s.cooldown * 0.3
+	return 0.0
+
 static func make_key(element: StringName, form: StringName, modifier: StringName = &"ninguno") -> StringName:
 	return StringName("%s.%s.%s" % [element, form, modifier])
 
@@ -71,11 +91,25 @@ static func build(element: StringName, form: StringName, modifier: StringName = 
 	var growth := (1.0 + power / 100.0) * bonus
 	# Lo que suma la ropa no encarece el hechizo.
 	s.damage = base_damage * growth * (1.0 + st.get_stat(&"dano_hechizo_pct") / 100.0)
+	if modifier == &"explosion":
+		# La nova ya duplica el golpe al detonar. El rayo impacta una sola vez.
+		s.damage *= float({&"area": 2.1, &"rayo": 2.6, &"proyectil": 1.35}.get(form, 1.0))
+	elif form == &"rayo" and modifier == &"ninguno":
+		s.damage *= 1.35
 
 	var base_cost: float = o.cost if o.cost >= 0.0 else Formulas.BASE_COST * e.cost_mult * f.cost_mult * m.cost_mult
+	# El escudo ya cuesta 1,75 veces un proyectil. Graduar el recargo inicial.
+	if modifier == &"absorcion" and form == &"escudo" and o.cost < 0.0:
+		var level := caster.level if caster else 1
+		base_cost *= lerpf(1.22, m.cost_mult, clampf((level - 5.0) / 25.0, 0.0, 1.0)) / m.cost_mult
 	# Pegar más fuerte cuesta más: el doble de daño, casi un cuarto más de maná.
 	s.cost = base_cost * pow(maxf(1.0, growth), 0.3) * (1.0 - clampf(st.get_stat(&"reduccion_costo") / 100.0, 0.0, 0.75))
-	var base_cd: float = o.cooldown if o.cooldown >= 0.0 else f.cooldown * m.cooldown_mult * e.cooldown_mult
+	var base_cd := f.cooldown * m.cooldown_mult * 1.10
+	if form != &"escudo":
+		base_cd = offensive_cooldown(form, modifier)
+	elif modifier == &"absorcion":
+		base_cd *= 1.20
+	base_cd = o.cooldown if o.cooldown >= 0.0 else base_cd * e.cooldown_mult
 	s.cooldown = base_cd * (1.0 - clampf(st.get_stat(&"reduccion_enfriamiento") / 100.0, 0.0, 0.6))
 
 	var dur_mult := 1.0 + st.get_stat(&"duracion_pct") / 100.0

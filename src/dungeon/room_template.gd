@@ -33,6 +33,13 @@ func assemble(used: Array) -> void:
 	body.name = "colision"
 	body.collision_layer = 1
 	body.collision_mask = 0
+	# Cierre continuo incluso entre bóvedas y en las uniones con los pasillos.
+	var lid := CollisionShape3D.new()
+	var slab := BoxShape3D.new()
+	slab.size = Vector3(size.x * CELL, 0.4, size.y * CELL)
+	lid.shape = slab
+	lid.position = slab.size * 0.5 + Vector3.UP * height
+	body.add_child(lid)
 	var pieces: Array[KitPiece] = []
 	for c in get_children():
 		if c is KitPiece:
@@ -91,6 +98,7 @@ static func _shape(piece: StringName, i: int, data: Array, sc: Vector3) -> Shape
 		var pts: PackedVector3Array = Transform3D(Basis.from_scale(sc), Vector3.ZERO) * (data[0] as PackedVector3Array)
 		if data[1]:
 			var concave := ConcavePolygonShape3D.new()
+			concave.backface_collision = true
 			concave.set_faces(pts)
 			_shape_cache[key] = concave
 		else:

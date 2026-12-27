@@ -356,7 +356,11 @@ func _test_merchant_and_npc() -> void:
 	ok(npc.global_position.distance_to(Vector3(-20, 0, -20)) < 0.5 and npc.routine_anim == &"work", "en su puesto de día")
 	GameSession.world.hour = 21.0
 	EventBus.hour_changed.emit(21.0)
-	await frames(240)
+	await frames(30)
+	ok(npc.walking and npc.talk(player), "interrumpir la marcha")
+	UiManager.close_all()
+	get_tree().paused = false
+	await frames(240 + 240)
 	ok(npc.global_position.distance_to(Vector3(-16, 0, -20)) < 1.0, "camina a casa de noche (%s)" % npc.global_position)
 	GameSession.character.level = 1
 	var low := npc.greeting()

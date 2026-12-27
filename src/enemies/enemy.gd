@@ -13,6 +13,7 @@ const FAR_DIST := 30.0
 const FAR_STEP := 0.2
 const LEASH := 34.0
 const GROUP_RADIUS := 14.0
+var solitary := false
 const STAGGER_TIME := 0.9
 ## Tras tambalear o ser interrumpido no se lo puede volver a cortar por este tiempo.
 const STAGGER_GUARD := 4.0
@@ -74,10 +75,17 @@ var _knock: Vector3
 var _desired: Vector3
 var _safe: Vector3
 var _lod_acc: float = 0.0
+var _pose_elapsed := 0.0
+var _last_glow := -1.0
+var _last_tint := Color.TRANSPARENT
 var _brain_step: float = 0.0
 var _lost: float = 0.0
 var _strafe: float = 1.0
 var _patrol_goal: Vector3
+var _patrol_pause := 0.0
+var _steering_goal := Vector3.INF
+var _steering_direct := false
+var _steering_until := 0.0
 var _stuck_time: float = 0.0
 var _stuck_from: Vector3
 var _sidestep: float = 0.0
@@ -94,6 +102,8 @@ func _ready() -> void:
 	collision_mask = 1 | 2 | 4 | SpellArea.BARRIER
 	home = global_position
 	_patrol_goal = home
+	# Repartir las primeras decisiones en el tiempo sin alterar el RNG de botín.
+	_patrol_pause = 0.2 + float(hash(uid) % 180) / 60.0
 	_stuck_from = home
 	rng.seed = hash([def.id, home, uid])
 	_strafe = 1.0 if rng.randf() < 0.5 else -1.0
@@ -222,18 +232,40 @@ func is_frontal(hit: HitInfo) -> bool:
 func _physics_process(delta: float) -> void:
 	var cam_dist := _player_distance()
 	if is_dead():
+		if anim and anim.callback_mode_process == AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
+			anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
 		_tick_death(delta)
 		return
+	if nav and not combatant.boss:
+		var avoid := cam_dist <= SLEEP_DIST and (state != &"patrulla" or cam_dist < 28.0)
+		if nav.avoidance_enabled != avoid:
+			nav.avoidance_enabled = avoid
+			_safe = Vector3.ZERO
 	if cam_dist > SLEEP_DIST:
 		if target:
 			_forget()
 		if anim:
 			anim.active = false # con velocidad 0 igual se evalúa el esqueleto en cada cuadro
 		return
-	if anim and not anim.active:
-		anim.active = true
+	if anim:
+		var distant := cam_dist > 32.0 and state == &"patrulla" and not combatant.boss
+		if distant:
+			_pose_elapsed += delta
+			if anim.callback_mode_process != AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
+				anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+			if _pose_elapsed >= (0.10 if cam_dist > 50.0 else 0.066):
+				anim.advance(_pose_elapsed)
+				_pose_elapsed = 0.0
+		elif anim.callback_mode_process == AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
+			anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
+			_pose_elapsed = 0.0
+		if not anim.active:
+			anim.active = true
 	_lod_acc += delta
 	if cam_dist > FAR_DIST and _lod_acc < FAR_STEP:
+		# Una patrulla inmóvil y apoyada no necesita resolver colisiones a 60 Hz.
+		if state == &"patrulla" and is_on_floor() and _desired.is_zero_approx() and _knock.is_zero_approx() and not raider:
+			return
 		_move(delta)
 		return
 	_brain_step = _lod_acc
@@ -347,7 +379,7 @@ func _alert_group(c: Combatant) -> void:
 		var e := n as Enemy
 		if e and e != self and not e.is_dead() and e.state in [&"patrulla", &"alerta"]:
 			var same := group_id != &"" and e.group_id == group_id
-			if same or e.global_position.distance_to(global_position) <= GROUP_RADIUS:
+			if same or e.global_position.distance_to(global_position) <= (6.0 if solitary or e.solitary else GROUP_RADIUS):
 				e.engage(c)
 
 func _on_noise(pos: Vector3, radius: float, source: Node) -> void:
@@ -358,14 +390,19 @@ func _on_noise(pos: Vector3, radius: float, source: Node) -> void:
 
 # --- Estados ---
 
-func _patrol(_delta: float) -> void:
+func _patrol(delta: float) -> void:
 	_sense()
 	if state != &"patrulla":
 		return
-	if global_position.distance_to(_patrol_goal) < 1.0 or state_time > 8.0:
+	_patrol_pause = maxf(0.0, _patrol_pause - delta)
+	if _patrol_pause <= 0.0 and (_flat_gap(_patrol_goal) < 1.0 or state_time > 8.0):
 		state_time = 0.0
-		_patrol_goal = home + Vector3(rng.randf_range(-5, 5), 0, rng.randf_range(-5, 5)) if rng.randf() < 0.6 else global_position
-	var goal := global_position.distance_to(_patrol_goal) >= 1.0
+		if rng.randf() < 0.6:
+			_patrol_goal = home + Vector3(rng.randf_range(-5, 5), 0, rng.randf_range(-5, 5))
+		else:
+			_patrol_goal = global_position
+			_patrol_pause = rng.randf_range(1.5, 4.0)
+	var goal := _patrol_pause <= 0.0 and _flat_gap(_patrol_goal) >= 1.0
 	_go(_patrol_goal, def.move_speed if goal else 0.0)
 	play(&"walk" if goal else &"idle")
 
@@ -571,12 +608,36 @@ func _retreat(_delta: float) -> void:
 
 # --- Movimiento ---
 
+func _flat_gap(goal: Vector3) -> float:
+	return Vector2(goal.x - global_position.x, goal.z - global_position.z).length()
+
+# Una maniobra lateral corta en terreno abierto no requiere buscar una ruta
+# por toda la región. Ante obstáculos, desniveles o atascos vuelve al agente.
+func _clear_step(goal: Vector3) -> bool:
+	if not is_instance_valid(World.current) or World.current.continent == null or _sidestep > 0.0 or is_on_wall():
+		return false
+	if combatant.clock < _steering_until and goal.distance_squared_to(_steering_goal) < 0.36:
+		return _steering_direct
+	_steering_until = combatant.clock + 0.18
+	_steering_goal = goal
+	_steering_direct = false
+	var gap := _flat_gap(goal)
+	if gap > 8.0:
+		return false
+	var floor_y := World.ground_y(goal)
+	var mid_y := World.ground_y(global_position.lerp(goal, 0.5))
+	if absf(floor_y - global_position.y) > 0.7 or absf(mid_y - global_position.y) > 0.55:
+		return false
+	var end := Vector3(goal.x, floor_y, goal.z)
+	_steering_direct = EnemyFx.clear_line(get_world_3d(), global_position + Vector3.UP * 0.45, end + Vector3.UP * 0.45)
+	return _steering_direct
+
 func _go(goal: Vector3, speed: float) -> void:
 	if speed <= 0.0:
 		_desired = Vector3.ZERO
 		return
 	var next := goal
-	if nav and NavigationServer3D.map_get_iteration_id(nav.get_navigation_map()) > 0 and not flying:
+	if nav and not flying and not _clear_step(goal) and NavigationServer3D.map_get_iteration_id(nav.get_navigation_map()) > 0:
 		if nav.target_position.distance_squared_to(goal) > 0.25:
 			nav.target_position = goal
 		var p := nav.get_next_path_position()
@@ -791,10 +852,14 @@ func _update_overlay() -> void:
 	var glow := 0.0
 	if state == &"ataque" and not _released:
 		glow = pow(clampf(state_time / EnemyAttacks.windup(attack), 0.0, 1.0), 2.0) * (1.0 if EnemyAttacks.is_strong(attack) else 0.4)
-	overlay.set_shader_parameter(&"glow", glow)
+	if glow != _last_glow:
+		_last_glow = glow
+		overlay.set_shader_parameter(&"glow", glow)
 	var t := tint
 	if combatant.has_status(&"congelado"):
 		t = Color(0.4, 0.8, 1.0)
 	elif combatant.has_status(&"quemado"):
 		t = tint.lerp(Color(1.0, 0.35, 0.05), 0.6)
-	overlay.set_shader_parameter(&"tint", t)
+	if t != _last_tint:
+		_last_tint = t
+		overlay.set_shader_parameter(&"tint", t)

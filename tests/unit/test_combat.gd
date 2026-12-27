@@ -159,3 +159,14 @@ func test_life_never_above_max() -> void:
 	advance(c, 0.1)
 	eq(c.health, 200.0, "si baja el máximo, baja la vida")
 	eq(c.mana, 50.0, "y el maná")
+
+func test_benchmark_protection() -> void:
+	var player := actor(P, 50)
+	var enemy := actor(E)
+	player.benchmark_protected = true
+	var hit := _hit(enemy, 1000)
+	hit.dodgeable = false
+	eq(player.receive(hit).final, 0.0, "inmune en medición")
+	ok(not player.dead and player.health == 50.0, "sin muerte")
+	player.benchmark_protected = false
+	ok(player.receive(hit).killed, "daño normal fuera de la medición")

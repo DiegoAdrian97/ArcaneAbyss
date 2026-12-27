@@ -37,6 +37,18 @@ var spent: float = 0.0
 var valid: bool = false
 var invalid_reason: StringName
 
+# Las copias de MagicUtil comparten este diccionario durante un mismo lanzamiento.
+var drain_left: Dictionary = {}
+
+func start_absorption(c: Combatant) -> void:
+	drain_left = {"hp": c.max_health() * (0.065 if form == &"area" else 0.045),
+		"mana": spent * (0.35 if form == &"escudo" else 0.25)}
+
+func drain_gain(pool: String, amount: float) -> float:
+	var gain := clampf(amount, 0.0, float(drain_left.get(pool, 0.0)))
+	drain_left[pool] = float(drain_left.get(pool, 0.0)) - gain
+	return gain
+
 ## Golpe listo para resolver.
 func make_hit(caster: Combatant, mult: float = 1.0) -> HitInfo:
 	var h := HitInfo.make(caster, damage * mult, element, [&"hechizo", form])

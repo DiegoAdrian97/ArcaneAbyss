@@ -109,3 +109,14 @@ S cazar|kill|bandolero|6||Sacá del camino a 6 bandoleros||
 - Algo grande y con hambre baja de los montes del valle. No es magia. Es hambre.
 R res:oro=200; res:hierba=4
 S cazar|kill|fiera_monte|4||Cazá 4 fieras del monte||
+
+@contrato_cimarrones|Caza: Huellas en la ceniza|0|rep||valle|10|m3_runa
+- El corral amaneció abierto y el bebedero, partido en dos. Buscá las pezuñas negras al norte del valle.
+R res:oro=240; res:hierba=5
+S huellas|kill|toro_ceniza|2||Cazá dos toros cimarrones en el valle||
+
+@contrato_costillar|Caza: El último arriero|0|rep||valle|11|m3_runa
+- Las fieras siguen el olor de la sangre hasta el Costillar. Despejá el sendero antes de enfrentarte al toro.
+R res:oro=320; res:hierba=5
+S jauria|kill|fiera_monte|3||Cazá tres fieras del monte||
+S embestida|kill|toro_ceniza|1||Abatí al toro cimarrón||

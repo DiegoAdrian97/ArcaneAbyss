@@ -52,8 +52,11 @@ func _entries() -> Array[Dictionary]:
 		if def == null or out.size() >= 3:
 			continue
 		var step := QuestService.current_step(q)
+		var label := step.text if step else "Elegí tu recompensa en el diario."
+		if step and q in [&"contrato_vigilia", &"contrato_hierro"]:
+			label = "Asesinados %d/%d %s" % [QuestService.progress(q), step.count, "espectros" if q == &"contrato_vigilia" else "guardianes"]
 		out.append({"quest": q, "name": def.display_name, "step": step.id if step else &"eleccion",
-			"text": step.text if step else "Elegí tu recompensa en el diario.", "hint": step.hint if step else "",
+			"text": label, "hint": step.hint if step else "",
 			"count": step.count if step else 1, "progress": QuestService.progress(q), "turn": QuestPlaces.is_turn_in(q)})
 	return out
 
@@ -105,7 +108,7 @@ func _rebuild(entries: Array[Dictionary], offer: Dictionary) -> void:
 		var e := entries[i]
 		var turn: bool = e.turn
 		var tone := UiGlyphs.QUEST_GOLD if turn else UiKit.BONE
-		var progress := "%d/%d" % [e.progress, e.count] if e.count > 1 else ""
+		var progress := "%d/%d" % [e.progress, e.count] if e.count > 1 and e.quest not in [&"contrato_vigilia", &"contrato_hierro"] else ""
 		if i == 0:
 			_line(e.name, 32, GOLD, UiKit.display())
 			_objective = _line(("?  " if turn else "") + e.text, 25, tone, UiKit.bold() if turn else null)

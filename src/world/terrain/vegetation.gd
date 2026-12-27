@@ -20,7 +20,7 @@ const SPECIES: Dictionary = {
 }
 ## class -> [lod0 end, lod1 end, lod2 end, near cell size, shadows]
 const CLASSES: Dictionary = {
-	"arbol": [32.0, 90.0, 420.0, 32.0, true], "roca": [70.0, 160.0, 420.0, 64.0, true],
+	"arbol": [32.0, 90.0, 650.0, 32.0, true], "roca": [70.0, 160.0, 520.0, 64.0, true],
 	"medio": [45.0, 100.0, 0.0, 32.0, true], "chico": [30.0, 55.0, 0.0, 16.0, false],
 }
 const BODY_CELL := 32.0
@@ -155,7 +155,17 @@ func build() -> void:
 func _add_species(m: Dictionary, list: PackedFloat32Array, species: String) -> void:
 	var gives_wood: bool = m["class"] == "arbol" or species == "tronco_caido"
 	var mine: Array[Dictionary] = []
-	var cls: Array = CLASSES[m["class"]]
+	var cls: Array = CLASSES[m["class"]].duplicate()
+	# Mantener la silueta lejana, acortar el tramo de geometría densa.
+	if m["class"] == "arbol":
+		cls[0] = 24.0
+		cls[1] = 68.0
+	elif m["class"] == "medio":
+		cls[0] = 30.0
+		cls[1] = 78.0
+	elif m["class"] == "chico":
+		cls[0] = 21.0
+		cls[1] = 42.0
 	var near: Dictionary = {}
 	var far: Dictionary = {}
 	for i in range(0, list.size(), 5):
@@ -185,12 +195,15 @@ func _add_species(m: Dictionary, list: PackedFloat32Array, species: String) -> v
 		near_mm[cell] = [_batch(lods[0], near[cell], 0.0, cls[0], cls[4] and proxy == null),
 			_batch(lods[1] if lods[1] != null else lods[0], near[cell], cls[0], cls[1], cls[4] and m["class"] != "medio" and proxy == null)]
 		if proxy != null:
-			var shade := _batch(proxy, near[cell], 0.0, cls[1], true)
+			var shade := _batch(proxy, near[cell], 0.0, 48.0, true)
 			shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 			near_mm[cell].append(shade)
 	if float(cls[2]) > 0.0 and lods[2] != null:
 		for cell: Vector2i in far:
-			far_mm[cell] = [_batch(proxy if proxy != null else lods[2], far[cell], cls[1], cls[2], false)] # con la copa acostada: volando, dos planos cruzados no tapan nada
+			# La LOD lejana original conserva la silueta vertical durante el vuelo.
+			# El proxy horizontal queda reservado para sombras y producía árboles
+			# deformados al mirarlos desde arriba.
+			far_mm[cell] = [_batch(lods[2], far[cell], cls[1], cls[2], false)]
 	for t in mine:
 		for part: Array in [[near_mm, t["near"]], [far_mm, t["far"]]]:
 			for mmi: MultiMeshInstance3D in (part[0] as Dictionary).get(part[1][0], []):
@@ -215,6 +228,11 @@ func _batch(mesh: Mesh, list: Array, begin: float, end: float, shadows: bool) ->
 	mmi.position = center
 	mmi.visibility_range_begin = begin
 	mmi.visibility_range_end = end
+	# Solapar los límites y fundir el cambio evita parpadeos cuando la cámara
+	# se mueve rápido o cambia de altura sobre el bosque.
+	mmi.visibility_range_begin_margin = 10.0 if begin > 0.0 else 0.0
+	mmi.visibility_range_end_margin = 42.0 if end > 0.0 else 0.0
+	mmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	if not shadows:
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mmi)
@@ -232,6 +250,8 @@ func _physics_process(delta: float) -> void:
 		points.append(Vector2(cam.global_position.x, cam.global_position.z) - _home)
 	for n: Node in get_tree().get_nodes_in_group(&"enemies") + get_tree().get_nodes_in_group(&"npcs"):
 		var p := (n as Node3D).global_position
+		if cam and p.distance_squared_to(cam.global_position) > 115.0 * 115.0:
+			continue
 		points.append(Vector2(p.x, p.z) - _home)
 	var wanted: Dictionary = {}
 	for k in points.size():

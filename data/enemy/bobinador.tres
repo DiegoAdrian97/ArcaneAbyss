@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"bobinador"
+scene_path = "res://assets/models/chars/adepto_circulo.tscn"
+atuendo = {"tinte": Color(0.18, 0.82, 0.94, 1)}
+display_name = "Bobinador de las Agujas"
+archetype = &"humano"
+base_hp = 75.0
+base_damage = 10.0
+base_xp = 35.0
+armor = 0.0
+resists = Dictionary[StringName, float]({&"electricidad": 35.0, &"hielo": -25.0})
+boss = false
+elite_allowed = true
+move_speed = 2.0
+run_speed = 4.35
+sight_range = 20.0
+sight_angle = 120.0
+hearing_range = 10.0
+attack_range = 10.0
+retreat_hp = 0.25
+poise = 30.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"humano"])
+attacks = Array[Dictionary]([{"id": "arco_de_bobina", "shape": "projectile", "kind": "distancia", "anim": "cast", "damage_mult": 0.9, "windup": 0.62, "recover": 0.8, "cooldown": 2.0, "range": 18.0, "element": "electricidad", "speed": 19.0}, {"id": "sobrecarga", "shape": "area", "kind": "area", "anim": "cast_big", "damage_mult": 0.9, "windup": 1.55, "recover": 0.8, "cooldown": 8.0, "range": 15.0, "element": "electricidad", "radius": 3.4, "linger": 1.6, "knockback": 4.0}, {"id": "paso", "shape": "teleport", "kind": "distancia", "anim": "dodge", "damage_mult": 0.0, "windup": 0.25, "recover": 0.8, "cooldown": 8.0, "range": 9.0, "element": "fisico", "pressed": true, "weight": 4.0}])
+description = "Acumula carga y descarga el suelo. El frío vence el aislamiento de su traje."
+loot_table = &"arq_humano"

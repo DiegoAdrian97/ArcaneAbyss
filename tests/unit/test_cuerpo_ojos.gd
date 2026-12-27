@@ -7,6 +7,34 @@ func _player() -> Player:
 	_nodes.append(p)
 	return p
 
+func test_camera_switch() -> void:
+	var p := _player()
+	p.process_mode = Node.PROCESS_MODE_DISABLED
+	p.head.snap()
+	p.head.third_person = true
+	p.head._update_view(1.0)
+	ok(not p.body.first_person and not p.viewmodel.visible, "cuerpo completo")
+	ok(p.head.camera.position.z > 3.9, "cámara detrás")
+	var wall := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	wall.add_child(shape)
+	tree.root.add_child(wall)
+	_nodes.append(wall)
+	wall.global_position = p.head.global_position + Vector3.BACK * 1.1
+	await tree.physics_frame
+	await tree.physics_frame
+	p.head._update_view(0.1)
+	ok(p.body.first_person and p.head.camera.position == Vector3.ZERO, "pared detrás")
+	wall.global_position += Vector3.RIGHT * 20.0
+	await tree.physics_frame
+	await tree.physics_frame
+	p.head._update_view(1.0)
+	ok(not p.body.first_person, "recupera distancia")
+	p.head.third_person = false
+	p.head._update_view(0.1)
+	ok(p.body.first_person and p.viewmodel.visible and p.head.camera.position == Vector3.ZERO, "vuelta al ojo")
+
 func test_head_stays_under_eye() -> void:
 	var p := _player()
 	var flat := 0.0
@@ -26,6 +54,25 @@ func test_head_stays_under_eye() -> void:
 	print("cabeza-ojo: desvío máx. horizontal %.4f m, vertical %.4f m" % [flat, high])
 	ok(flat <= 0.02, "horizontal %.3f" % flat)
 	ok(high <= 0.03, "vertical %.3f" % high)
+
+func test_charge_orientation() -> void:
+	var vm := _player().viewmodel
+	var arm := vm.arms[1]
+	for element: StringName in ViewmodelPoses.TEMBLOR:
+		vm.stop()
+		vm._process(0.12)
+		vm.play(StringName("spell_charge_%s" % element), 0.8)
+		var previous := arm.grip.get_rotation_quaternion()
+		var peak := 0.0
+		for frame in 72:
+			vm._process(1.0 / 60.0)
+			var current := arm.grip.get_rotation_quaternion()
+			peak = maxf(peak, previous.angle_to(current))
+			previous = current
+		ok(peak < deg_to_rad(12.0), "carga sin saltos de %s: %.2f grados" % [element, rad_to_deg(peak)])
+		ok(arm.grip.x.y > 0.0 and arm.grip.y.y > 0.0, "palma y pulgar de %s" % element)
+		vm.play(StringName("cast_%s_proyectil" % element), 0.3)
+		ok(arm.keys[0][2] == arm.pos, "lanza desde la carga de %s" % element)
 
 func test_wrists() -> void:
 	var vm := _player().viewmodel
@@ -59,3 +106,31 @@ func test_wrists() -> void:
 	print("muñeca: máx. %.2f° (%s); huesos, máx. %.2f° del reposo" % [worst, where, bone_worst])
 	ok(bone_worst <= rad_to_deg(Viewmodel.WRIST_LIMIT) + 1.0, "hueso de la mano a %.1f° del reposo" % bone_worst)
 	ok(worst <= rad_to_deg(Viewmodel.WRIST_LIMIT) + 0.1, "muñeca a %.1f° en %s" % [worst, where])
+
+func test_automatic_storage() -> void:
+	var p := _player()
+	p.process_mode = Node.PROCESS_MODE_DISABLED
+	p.riding.mount(&"caballo")
+	ok(p.riding.active(), "montado al aire libre")
+	var roof := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(6, 0.3, 6)
+	shape.shape = box
+	roof.add_child(shape)
+	roof.position.y = 3.4
+	tree.root.add_child(roof)
+	_nodes.append(roof)
+	await tree.physics_frame
+	await tree.physics_frame
+	p.riding.check_shelter(0.2)
+	ok(not p.riding.active() and not is_instance_valid(p.riding.actor), "desmonta y guarda bajo techo")
+	roof.position.x = 20
+	await tree.physics_frame
+	await tree.physics_frame
+	p.riding.mount(&"caballo")
+	ok(p.riding.active(), "monta otra vez afuera")
+	GameSession.set_in_combat(true)
+	p.riding.check_shelter(0.2)
+	ok(not p.riding.active() and not is_instance_valid(p.riding.actor), "se guarda en combate")
+	GameSession.set_in_combat(false)

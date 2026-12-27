@@ -15,6 +15,8 @@ var _director: EncounterDirector
 
 func _setup() -> void:
 	super()
+	if quest_id == &"telescopio_mayor":
+		EventBus.spell_cast.connect(_charge_telescope)
 	_director = EncounterDirector.new()
 	_director.name = "Oleadas"
 	_director.waves = waves
@@ -30,6 +32,15 @@ func _setup() -> void:
 		QuestService.notify(&"interact", quest_id if quest_id != &"" else uid)
 		_refresh())
 
+
+func _charge_telescope(_spell: SpellSpec, caster: Combatant) -> void:
+	var step := QuestService.current_step(&"a7_observatorio")
+	if step == null or step.target != &"carga_observatorio" or not is_instance_valid(caster) or caster.faction != Combatant.Faction.PLAYER:
+		return
+	if caster.world_position().distance_squared_to(global_position) > 256.0:
+		return
+	QuestService.notify(&"cast", &"carga_observatorio")
+	sound(&"runa_nueva")
 
 func _use(_player: Node) -> bool:
 	if is_done() or _director.running:

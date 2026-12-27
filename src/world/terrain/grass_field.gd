@@ -145,6 +145,7 @@ func _apply(cell: Vector2i, buffer: PackedFloat32Array) -> void:
 	var mmi: MultiMeshInstance3D
 	if _pool.is_empty():
 		mmi = MultiMeshInstance3D.new()
+		mmi.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D

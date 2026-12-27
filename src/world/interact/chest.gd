@@ -61,7 +61,8 @@ func _use(_player: Node) -> bool:
 		create_tween().tween_property(_lid, ^"rotation:x", -1.9, 0.5).set_trans(Tween.TRANS_BACK)
 	vfx(Color(1.0, 0.8, 0.35))
 	_spill()
-	QuestService.notify(&"tutorial_action", &"abrir_cofre")
+	if uid == &"valle/cofre_ysra":
+		QuestService.notify(&"tutorial_action", &"abrir_cofre")
 	return true
 
 ## Determinista por cofre y personaje.

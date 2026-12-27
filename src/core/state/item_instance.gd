@@ -19,14 +19,10 @@ var rerolls: int = 0
 func definition() -> ItemDefinition:
 	return Database.get_def(&"item", base_id) as ItemDefinition
 
-## Cuántos niveles por encima del personaje puede estar lo que se pone.
-const AHEAD := 5
-
-## Nivel que hace falta para ponérselo. Nunca más que la potencia del objeto: lo que se compra o se fabrica a tu altura siempre
-## te lo podés poner, y lo que cae muy por encima espera en la bolsa.
+## El nivel mostrado en el equipo es el requisito para usarlo.
 func required_level() -> int:
 	var d := definition()
-	return clampi(maxi(d.level_req, level - AHEAD), 1, maxi(1, level)) if d else 1
+	return level if d and d.slot != &"" else 1
 
 func legendary() -> LegendaryDefinition:
 	if legendary_id == &"":

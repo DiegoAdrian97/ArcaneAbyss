@@ -145,7 +145,9 @@ func _simulate(b: Dictionary, level: int, attr: Dictionary) -> Dictionary:
 		if spec.form == &"escudo":
 			continue
 		var hits := float(spec.count)
-		if spec.form == &"area" and spec.duration > 0.0 and spec.tick > 0.0:
+		if spec.form == &"area" and spec.modifier == &"explosion":
+			hits = SpellArea.NOVA_MULT
+		elif spec.form == &"area" and spec.duration > 0.0 and spec.tick > 0.0:
 			hits = minf(spec.duration / spec.tick, 4.0)
 		var bonus := 1.0
 		if spec.element == &"electricidad":
@@ -170,6 +172,17 @@ func _simulate(b: Dictionary, level: int, attr: Dictionary) -> Dictionary:
 	var taken := Formulas.enemy_damage(e.dmg, level) * Formulas.armor_mitigation(st.get_stat(&"armadura"), level)
 	return {"dps": dps, "ttk": Formulas.enemy_hp(e.hp, level) / dps, "hits": st.get_stat(&"vida_max") / taken,
 		"mana": mana, "spend": spend}
+
+func test_story_progression() -> void:
+	for level in LEVELS:
+		var e := _enemy(level)
+		var hp := Formulas.encounter_hp(e.hp, level, &"historia", false)
+		ok(hp < Formulas.encounter_hp(e.hp, level, &"normal", false), "orden de dificultades")
+		for name: String in BUILDS:
+			var r := _simulate(BUILDS[name], level, BUILDS[name].attr)
+			var seconds: float = hp / r.dps
+			var hits: float = r.hits / Formulas.DIFF_DAMAGE_TAKEN[&"historia"]
+			ok(seconds >= TTK.x and seconds <= 7.5 and hits >= 5.0, "%s nv%d historia %.2fs %.1f golpes" % [name, level, seconds, hits])
 
 func test_ttk_survival_mana_and_spread() -> void:
 	var table := ""

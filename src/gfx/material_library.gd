@@ -82,7 +82,17 @@ static func apply(root: Node, techo: StringName = &"") -> void:
 	if mi != null and mi.mesh != null:
 		for i in mi.mesh.get_surface_count():
 			var set_name := _surface_name(mi.mesh, i)
-			var shared := get_material(techo if techo != &"" and set_name == &"hierro" else set_name)
+			var roof := techo != &"" and set_name == &"hierro"
+			var shared := get_material(techo if roof else set_name)
+			# Solo dos alturas de alero. Compartirlas evita reservar datos de instancia
+			# para cada roca, pared y tablón que usa el shader del entorno.
+			if roof and shared is ShaderMaterial and (String(mi.name).begins_with("edificio_b") or String(mi.name).begins_with("edificio_d") or String(mi.name).begins_with("Pareada")):
+				var key := "alto/" + String(techo)
+				if not _cache.has(key):
+					var high := shared.duplicate() as ShaderMaterial
+					high.set_shader_parameter(&"alero", 13.3)
+					_cache[key] = high
+				shared = _cache[key]
 			if shared != null:
 				mi.set_surface_override_material(i, shared)
 	var mmi := root as MultiMeshInstance3D
@@ -118,9 +128,10 @@ static func _build(n: String) -> Material:
 	if FOLIAGE.has(n):
 		return _foliage(n)
 	if SLATES.has(n):
-		var slate := _surface("piedra_sillar")
-		slate.set_shader_parameter(&"tinte", SLATES[n])
-		slate.set_shader_parameter(&"rugosidad", 0.8)
+		var slate := _surface("hierro")
+		slate.set_shader_parameter(&"pizarra", SLATES[n])
+		for channel: String in ["albedo", "normal", "orm"]:
+			slate.set_shader_parameter("teja_" + channel, _pbr("teja", channel))
 		return slate
 	if n.begins_with("cristal"):
 		var el := n.trim_prefix("cristal_")
@@ -130,6 +141,7 @@ static func _build(n: String) -> Material:
 	match n:
 		"vidrio_luz":
 			var g := _crystal(Color("ffae52"), 3.0)
+			g.set_shader_parameter(&"ventana", true)
 			g.set_shader_parameter(&"facetas", 0.15)
 			g.set_shader_parameter(&"pulso", 0.05)
 			return g
@@ -173,7 +185,30 @@ static func _surface(set_name: String) -> ShaderMaterial:
 	m.set_shader_parameter(&"albedo_tex", _pbr(set_name, "albedo"))
 	m.set_shader_parameter(&"normal_tex", _pbr(set_name, "normal"))
 	m.set_shader_parameter(&"orm_tex", _pbr(set_name, "orm"))
+	if set_name in ["piedra_tallada", "piedra_sillar", "piedra_rustica", "ladrillo_oscuro", "losa", "adoquin", "roca"]:
+		m.set_shader_parameter(&"acabado", 1)
+	elif set_name in ["madera_tabla", "madera_viga"]:
+		m.set_shader_parameter(&"acabado", 2)
+	elif set_name == "tela":
+		m.set_shader_parameter(&"acabado", 3)
+	if set_name in ["madera_tabla", "madera_viga", "corteza", "corteza_muerta"]:
+		m.set_shader_parameter(&"fibra", 1.0)
+		m.set_shader_parameter(&"detalle", 0.38)
+		m.set_shader_parameter(&"desgaste", 0.65)
+	elif set_name in ["tela", "paja", "cuero"]:
+		m.set_shader_parameter(&"desgaste", 0.15)
+		m.set_shader_parameter(&"rugosidad", 1.12)
+		m.set_shader_parameter(&"mojable", 0.5)
+	elif set_name in ["marmol_aguja", "obsidiana", "cera"]:
+		m.set_shader_parameter(&"detalle", 0.16)
+		m.set_shader_parameter(&"variacion", 0.35)
+		m.set_shader_parameter(&"rugosidad", 0.85)
 	if set_name in METALS:
+		m.set_shader_parameter(&"detalle", 0.28)
+		if set_name == "bronce":
+			m.set_shader_parameter(&"patina", Color("42766b"))
+		elif set_name == "hierro":
+			m.set_shader_parameter(&"patina", Color("7d432b"))
 		m.set_shader_parameter(&"metal", 0.45) # Bajo techo no hay cielo que reflejar: con 1.0 el hierro queda negro.
 		m.set_shader_parameter(&"acumula", 0.3)
 		m.set_shader_parameter(&"variacion", 0.4)

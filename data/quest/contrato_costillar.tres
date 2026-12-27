@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="jauria"]
+script = ExtResource("2_step")
+id = &"jauria"
+text = "Cazá tres fieras del monte"
+type = &"kill"
+target = &"fiera_monte"
+count = 3
+
+[sub_resource type="Resource" id="embestida"]
+script = ExtResource("2_step")
+id = &"embestida"
+text = "Abatí al toro cimarrón"
+type = &"kill"
+target = &"toro_ceniza"
+count = 1
+
+[resource]
+script = ExtResource("1_def")
+act = 0
+region = &"valle"
+level = 11
+steps = Array[ExtResource("2_step")]([SubResource("jauria"), SubResource("embestida")])
+rewards = {"resources": {"oro": 320, "hierba": 5}, "xp": 1050}
+prerequisites = Array[StringName]([&"m3_runa"])
+repeatable = true
+id = &"contrato_costillar"
+display_name = "Caza: El último arriero"
+description = "Las fieras siguen el olor de la sangre hasta el Costillar. Despejá el sendero antes de enfrentarte al toro."

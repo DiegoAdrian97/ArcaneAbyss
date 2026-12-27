@@ -69,12 +69,17 @@ static func fail(text: String) -> void:
 static func spell_numbers(s: SpellSpec) -> Array:
 	var out: Array = []
 	if s.damage > 0.0 and s.form != &"escudo":
-		out.append(["Daño por impacto", str(roundi(s.damage))])
+		if s.form == &"area" and s.modifier == &"explosion":
+			out.append(["Daño de la nova", str(roundi(s.damage * SpellArea.NOVA_MULT))])
+		else:
+			out.append(["Daño por impacto", str(roundi(s.damage))])
 	if s.shield > 0.0:
 		out.append(["Escudo", str(roundi(s.shield))])
 		out.append(["Daño de la runa", str(roundi(s.damage))])
 	out.append(["Maná", str(roundi(s.cost))])
 	out.append(["Recarga", _num(s.cooldown) + " s"])
+	if SpellFactory.shared_cooldown(s) > 0.0:
+		out.append(["Otras variantes elementales", _num(SpellFactory.shared_cooldown(s)) + " s"])
 	if s.range > 0.0:
 		out.append(["Alcance", _num(s.range) + " m"])
 	if s.radius > 0.0:

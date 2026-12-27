@@ -22,7 +22,7 @@
 |---|---|---|---|
 | `mirar` `mover` `saltar` `hablar` | tutorial_action | casa de Ysra | jugador / diálogo (`hablar` ya lo manda el diálogo) |
 | `espada_mesa` | marcador | mesa de Ysra | interactuable; notifica `agarrar` |
-| `agarrar` `golpear` `esquivar` `abrir_cofre` `bloquear` | tutorial_action | patio de Ysra | |
+| `agarrar` `golpear_muneco` `esquivar` `abrir_cofre` `bloquear` | tutorial_action | patio de Ysra | El paso `golpear` cuenta solo los impactos directos en el muñeco de práctica. |
 | `muneco_practica` | marcador | patio de Ysra | muñeco (golpear, bloquear) y bolsa (esquivar) |
 | `cofre_ysra` | marcador | galpón de Ysra | notifica `abrir_cofre` |
 | `crear_hechizo` | tutorial_action | grimorio / banco | UI al forjar y asignar |

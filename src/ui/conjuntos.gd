@@ -102,6 +102,9 @@ func _show_detail() -> void:
 	var places := LootService.places_of(col.id) if col.gear else PackedStringArray()
 	if not places.is_empty():
 		_detail.add_child(UiKit.wrap_label("Cae más seguido en: " + ", ".join(places), UiKit.SMALL, UiKit.ASH))
+	var hunters := LootService.hunters_of(col.id)
+	if not hunters.is_empty():
+		_detail.add_child(UiKit.wrap_label("Mayor probabilidad: " + ", ".join(hunters) + ". El arma principal solo cae al derrotar enemigos.", UiKit.SMALL, UiKit.BRASS))
 	_detail.add_child(UiKit.wrap_label(col.description, UiKit.BODY, UiKit.BONE, 0.0, UiKit.italic()))
 	var outfit := {}
 	for p: StringName in col.pieces:

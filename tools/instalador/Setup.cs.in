@@ -1,0 +1,164 @@
+using System;
+using System.Diagnostics;
+using System.Drawing;
+using System.IO;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Microsoft.Win32;
+[assembly:AssemblyTitle("Arcane Abyss @VERSION@ - Instalador")]
+[assembly:AssemblyProduct("Arcane Abyss")]
+[assembly:AssemblyCompany("Diego Adrian")]
+[assembly:AssemblyVersion("@VERSION@.0")]
+[assembly:AssemblyFileVersion("@VERSION@.0")]
+
+sealed class Setup : Form {
+    [System.Runtime.InteropServices.DllImport("msi.dll", CharSet=System.Runtime.InteropServices.CharSet.Unicode)]
+    static extern int MsiQueryProductState(string productCode);
+    static bool Installed { get { return MsiQueryProductState("@PRODUCT_CODE@") == 5; } }
+    const string Expected = "@SHA@";
+    const long PayloadSize = @SIZE@L;
+    const string Product = "Arcane Abyss @VERSION@";
+    readonly Button next = new Button();
+    readonly Label status = new Label();
+    readonly ProgressBar progress = new ProgressBar();
+    bool busy,done;
+    bool canPlay;
+    static readonly string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+    static readonly string folder = Path.Combine(String.IsNullOrEmpty(local)?Environment.GetEnvironmentVariable("LOCALAPPDATA")??"":local,"Programs",Product);
+    static readonly string game = Path.Combine(folder,"ArcaneAbyss.exe");
+    static readonly string legacy = Path.Combine(Path.GetDirectoryName(folder),"Arcane Abyss");
+    static bool Matches(string path, string expected) {
+        using(var sha=SHA256.Create())
+        using(var input=File.OpenRead(path))
+            return BitConverter.ToString(sha.ComputeHash(input)).Replace("-","")==expected;
+    }
+    static bool Same(string a,string b) {
+        return String.Equals(a,b,StringComparison.OrdinalIgnoreCase);
+    }
+    // La distribución NSIS 0.1.2 no está registrada con Windows Installer.
+    // Solo retirar sus archivos conocidos, sin buscar en otras carpetas o borrar partidas.
+    static void RetireLegacy() {
+        if(!Directory.Exists(legacy) || (File.GetAttributes(legacy)&FileAttributes.ReparsePoint)!=0)return;
+        string[] names={"ArcaneAbyss.exe","ArcaneAbyss.pck","CREDITOS.md","LEEME.txt","Desinstalar.exe"};
+        string[] hashes={
+            "0C9282AB10045BF89CE116A4DBDF35F555643F372505473A4484F3719A893429",
+            "D796C93837CEC838D1B4E7F666B1892478CF1717143E317EA8103D3CD4CAD2D2",
+            "7809929A0594BDF2D46B5DB9EC35F6735168DF5BBE394F4E4D54E5AA5A07053F",
+            "DC9F5639589818BD7D315FC308A0E696B518F569555C77501ACA9732AB4C5E24",
+            "CD094FDE39E1C26728660DDE1EF06A39F41D095E39186F47DD9E1EDB0B7D9FC4"};
+        for(int i=0;i<names.Length;i++){
+            string path=Path.Combine(legacy,names[i]);
+            if(!File.Exists(path) || !Matches(path,hashes[i]))return;
+        }
+        string menu=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs),"Arcane Abyss");
+        string desktop=Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+        dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
+        foreach(string link in new[]{Path.Combine(desktop,"Arcane Abyss.lnk"),Path.Combine(menu,"Arcane Abyss.lnk"),
+                                     Path.Combine(menu,"Medir rendimiento.lnk"),Path.Combine(menu,"Desinstalar.lnk")}){
+            if(!File.Exists(link))continue;
+            string target=shell.CreateShortcut(link).TargetPath;
+            if(Same(target,Path.Combine(legacy,names[0])) || Same(target,Path.Combine(legacy,names[4])))File.Delete(link);
+        }
+        foreach(string name in names) File.Delete(Path.Combine(legacy,name));
+        const string key=@"Software\Microsoft\Windows\CurrentVersion\Uninstall\ArcaneAbyss";
+        using(var reg=Registry.CurrentUser.OpenSubKey(key)){
+            if(reg!=null && Same(reg.GetValue("InstallLocation") as string,legacy) &&
+               Same(reg.GetValue("DisplayVersion") as string,"0.1.2"))Registry.CurrentUser.DeleteSubKey(key,false);
+        }
+        using(var reg=Registry.CurrentUser.OpenSubKey(@"Software\ArcaneAbyss",true)){
+            if(reg!=null && Same(reg.GetValue("InstallDir") as string,legacy))reg.DeleteValue("InstallDir",false);
+        }
+        foreach(string dir in new[]{legacy,menu})
+            if(Directory.Exists(dir) && Directory.GetFileSystemEntries(dir).Length==0)Directory.Delete(dir);
+    }
+    Label Caption(string msg,int y,int height,float size,Color color,bool bold) {
+        var l=new Label {Text=msg,AutoSize=false,Location=new Point(216,y),Size=new Size(405,height),ForeColor=color,Font=new Font("Segoe UI",size,bold?FontStyle.Bold:FontStyle.Regular)};
+        Controls.Add(l); return l;
+    }
+    Setup() {
+        Text=Product+"  ·  Instalación"; Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+        AutoScaleMode=AutoScaleMode.Dpi; AutoScaleDimensions=new SizeF(96,96);
+        ClientSize=new Size(660,360); StartPosition=FormStartPosition.CenterScreen;
+        FormBorderStyle=FormBorderStyle.FixedDialog; MaximizeBox=false;
+        BackColor=Color.FromArgb(22,21,30); ForeColor=Color.White;
+        var gold=Color.FromArgb(231,194,130);
+        var poster=new PictureBox {Size=new Size(184,360),SizeMode=PictureBoxSizeMode.StretchImage,
+            Image=Image.FromStream(Assembly.GetExecutingAssembly().GetManifestResourceStream("cover.bmp"))};
+        Controls.Add(poster);
+        Caption("VERSIÓN  @VERSION@     /     WINDOWS  x64",26,23,9,gold,true);
+        Caption("Arcane: Abyss",49,53,25,Color.White,true);
+        Caption("El instalador reemplaza las versiones anteriores del juego y conserva tus partidas y opciones. Al terminar, elegí Jugar para abrir esta versión.",110,76,10,Color.Gainsboro,false);
+        Caption("Destino de instalación\n%LOCALAPPDATA%\\Programs\\" + Product,186,50,9,Color.Silver,false);
+        status.SetBounds(218,244,405,40);status.Font=new Font("Segoe UI",9); status.ForeColor=gold;Controls.Add(status);
+        progress.SetBounds(219,280,403,6);progress.Visible=false;Controls.Add(progress);
+        next.SetBounds(475,301,148,38);next.Text=Installed ? "Actualizar" : "Instalar";next.BackColor=gold;next.ForeColor=BackColor;
+        next.FlatStyle=FlatStyle.Flat;next.FlatAppearance.BorderSize=0;next.Font=new Font("Segoe UI",10,FontStyle.Bold);
+        next.Click+=Install;Controls.Add(next);AcceptButton=next;
+        var close=new Button {Text="Cerrar",FlatStyle=FlatStyle.Flat,Font=new Font("Segoe UI",10)};
+        close.SetBounds(355,301,105,38);close.FlatAppearance.BorderSize=0;close.Click+=delegate { Close(); };Controls.Add(close);CancelButton=close;
+        FormClosing+=delegate(object sender,FormClosingEventArgs e){e.Cancel=busy;};
+    }
+    static void ReadPackage(string target) {
+        using (var input=File.OpenRead(Assembly.GetExecutingAssembly().Location))
+        using (var output=target==null?Stream.Null:new FileStream(target,FileMode.CreateNew,FileAccess.Write,FileShare.None))
+        using (var hash=SHA256.Create()) {
+            if (input.Length<=PayloadSize) throw new InvalidDataException("Instalador incompleto.");
+            input.Seek(-PayloadSize,SeekOrigin.End);
+            byte[] buffer=new byte[1048576]; int n;
+            while ((n=input.Read(buffer,0,buffer.Length))>0) {
+                hash.TransformBlock(buffer,0,n,buffer,0); output.Write(buffer,0,n);
+            }
+            hash.TransformFinalBlock(buffer,0,0);
+            if(BitConverter.ToString(hash.Hash).Replace("-","")!=Expected)throw new InvalidDataException("El instalador está dañado. Volvé a descargarlo.");
+        }
+    }
+    async void Install(object sender,EventArgs args) {
+        if(busy)return;
+        if(done){
+            try {
+                if(canPlay)Process.Start(new ProcessStartInfo(game){WorkingDirectory=folder,UseShellExecute=false});
+                Close();
+            } catch(Exception e){MessageBox.Show(this,e.Message,Text);}
+            return;
+        }
+        if(Process.GetProcessesByName("ArcaneAbyss").Length>0){status.Text="Cerrá el juego antes de instalar.";return;}
+        busy=true;next.Enabled=false;progress.Visible=true;progress.Style=ProgressBarStyle.Marquee;
+        var temp=Path.Combine(Path.GetTempPath(),"ArcaneAbyss-"+Guid.NewGuid().ToString("N"));
+        var file=Path.Combine(temp,"ArcaneAbyss_@VERSION@.msi");
+        try {
+            status.Text="Verificando el paquete del juego…";
+            Directory.CreateDirectory(temp);
+            await Task.Run(()=>ReadPackage(file));
+            status.Text="Instalando el juego…";
+            int result=await Task.Run(()=> {
+                // Misma versión, paquete nuevo. Volver a guardar el MSI y sustituir también el PCK sin versión.
+                string update=Installed ? " REINSTALL=ALL REINSTALLMODE=vamus" : "";
+                var psi=new ProcessStartInfo(Path.Combine(Environment.SystemDirectory,"msiexec.exe"),"/i \""+file+"\" /passive /norestart"+update){UseShellExecute=false};
+                using(var p=Process.Start(psi)){p.WaitForExit();return p.ExitCode;}
+            });
+            if(result==1601)throw new Exception("No se pudo iniciar el servicio Windows Installer. Revisá que esté disponible y volvé a intentar.");
+            if(result==1602){status.Text="Instalación cancelada.";return;}
+            if(result!=0 && result!=3010)throw new Exception("Windows Installer devolvió el código "+result+".");
+            if(!File.Exists(game)||!File.Exists(Path.ChangeExtension(game,"pck")))throw new Exception("No se encontraron los archivos instalados.");
+            if(result==3010){
+                status.Text="Reiniciá Windows para terminar la actualización.";
+                done=true;next.Text="Finalizar";return;
+            }
+            status.Text="Comprobando los archivos instalados…";
+            bool ok=await Task.Run(()=>Matches(game,"@EXE_HASH@") && Matches(Path.ChangeExtension(game,"pck"),"@PCK_HASH@"));
+            if(!ok)throw new InvalidDataException("Los archivos instalados no coinciden con la nueva compilación. Cerrá el juego y volvé a actualizar.");
+            status.Text=Product+" listo.";
+            try { await Task.Run(()=>RetireLegacy()); }
+            catch(Exception e){MessageBox.Show(this,"La nueva versión está lista. No se pudo retirar por completo la anterior.\n"+e.Message,Text);}
+            done=true;canPlay=true;next.Text="Jugar";
+        } catch(Exception e){status.Text="No se pudo instalar.";MessageBox.Show(this,e.Message,Text,MessageBoxButtons.OK,MessageBoxIcon.Warning);}
+        finally {try{File.Delete(file);Directory.Delete(temp);}catch(IOException){}catch(UnauthorizedAccessException){} busy=false;next.Enabled=true;progress.Visible=false;}
+    }
+    [STAThread] static int Main(string[] args) {
+        if(args.Length==1 && args[0]=="--verify") {try{ReadPackage(null);return 0;}catch{return 1;}}
+        Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
+        Application.Run(new Setup());return 0;
+    }
+}

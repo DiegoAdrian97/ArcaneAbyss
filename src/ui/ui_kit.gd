@@ -50,7 +50,7 @@ const ACTION_NAMES := {&"mover_adelante": "Avanzar", &"mover_atras": "Retroceder
 	&"mover_derecha": "Derecha", &"saltar": "Saltar", &"esquivar": "Esquivar", &"correr": "Correr", &"atacar": "Atacar",
 	&"secundario": "Bloquear / secundario", &"habilidad_q": "Habilidad 1", &"habilidad_e": "Habilidad 2",
 	&"definitiva": "Definitiva", &"rapido_1": "Acceso rápido 1", &"rapido_2": "Acceso rápido 2",
-	&"rapido_3": "Acceso rápido 3", &"rapido_4": "Acceso rápido 4", &"interactuar": "Interactuar", &"luz": "Luz", &"montura": "Montura",
+	&"rapido_3": "Acceso rápido 3", &"rapido_4": "Acceso rápido 4", &"interactuar": "Interactuar", &"luz": "Luz", &"montura": "Montura", &"cambiar_camara": "Cambiar cámara",
 	&"consumible_1": "Consumible 1", &"consumible_2": "Consumible 2", &"consumible_3": "Consumible 3",
 	&"inventario": "Inventario", &"grimorio": "Grimorio", &"talentos": "Talentos", &"mapa": "Mapa",
 	&"misiones": "Misiones", &"personaje": "Personaje", &"construir": "Construir", &"pausa": "Pausa"}

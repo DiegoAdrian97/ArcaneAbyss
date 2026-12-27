@@ -59,6 +59,20 @@ func test_spawn_points_are_clear() -> void:
 		await tree.physics_frame
 		await tree.physics_frame
 		var space := room.get_world_3d().direct_space_state
+		for x in room.size.x:
+			for z in room.size.y:
+				var top := Vector3((x + 0.5) * RoomTemplate.CELL, room.height, (z + 0.5) * RoomTemplate.CELL)
+				var ray := PhysicsRayQueryParameters3D.create(top - Vector3.UP, top + Vector3.UP, 1)
+				ok(not space.intersect_ray(ray).is_empty(), "%s: techo abierto en %s" % [id, top])
+				for side in DungeonGenerator.DIRS:
+					var neighbor := Vector2i(x, z) + (side as Vector2i)
+					if Rect2i(Vector2i.ZERO, room.size).has_point(neighbor):
+						continue
+					var edge := Vector3(side.x, 0, side.y) * RoomTemplate.CELL * 0.5
+					for y: float in [1.1, room.height - 0.5]:
+						var start := Vector3(top.x, y, top.z)
+						var wall := PhysicsRayQueryParameters3D.create(start, start + edge * 1.2, 1)
+						ok(not space.intersect_ray(wall).is_empty(), "%s: pared abierta %s %s" % [id, start, side])
 		for role: StringName in [&"melee", &"ranged", &"heavy", &"elite", &"boss"]:
 			for m in room.markers(role):
 				var q := PhysicsShapeQueryParameters3D.new()
@@ -72,3 +86,6 @@ func test_spawn_points_are_clear() -> void:
 				var floor_hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(m.global_position + Vector3.UP, m.global_position + Vector3.DOWN * 0.5, 1))
 				ok(not floor_hit.is_empty(), "%s: puesto %s sin piso en %s" % [id, role, m.position])
 		room.free()
+
+func test_gravedad_normal() -> void:
+	ok(Expedition.modifier_defs([&"gravedad_baja"]).is_empty(), "ignora modificador retirado")

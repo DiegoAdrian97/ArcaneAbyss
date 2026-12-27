@@ -17,6 +17,16 @@ func test_tutorial_out_of_order() -> void:
 	QuestService.notify(&"interact", &"charla_ysra_m1")
 	eq(QuestService.state(&"m1_despertar"), &"completada", "termina")
 
+func test_practice_hits() -> void:
+	QuestService.check_auto_start()
+	QuestService.notify(&"tutorial_action", &"golpear_muneco")
+	for action: StringName in [&"mirar", &"mover", &"saltar", &"hablar", &"agarrar"]:
+		QuestService.notify(&"tutorial_action", action)
+	QuestService.notify(&"tutorial_action", &"golpear", 3)
+	eq(QuestService.progress(&"m1_despertar"), 1, "solo vale el golpe al muneco")
+	QuestService.notify(&"tutorial_action", &"golpear_muneco", 2)
+	eq(QuestService.current_step(&"m1_despertar").id, &"esquivar", "tres golpes en total")
+
 func test_npc_marker_on_delivery() -> void:
 	var bram := Npc.new()
 	bram.npc_id = &"bram"

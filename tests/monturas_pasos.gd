@@ -152,7 +152,7 @@ func _thrown() -> void:
 	player.combatant.dodge_time = 0.0
 	player.combatant.receive(h)
 	await frames(40)
-	check(not player.riding.active(), "un rasguño te baja")
+	check(not player.riding.active() and not is_instance_valid(player.riding.actor), "un rasguño te baja y guarda la montura")
 	player.combatant.refill()
 	GameSession.set_in_combat(false)
 	await frames(90)
@@ -160,8 +160,25 @@ func _thrown() -> void:
 func _fly() -> void:
 	await teleport(Vector3(0, World.ground_y(Vector3(0, 0, 288)), 288))
 	await _get_on(&"grifo")
+	player.riding.look.once(&"land") # despegar de nuevo sin esperar el fin del aterrizaje
 	await press(PlayerCommand.JUMP, 60)
 	check(player.riding.flying, "el grifo levanta vuelo")
+	player.head.third_person = true
+	player.head._update_view(1.0)
+	check(player.head.camera.position.z > 5.0 and not player.body.first_person, "tercera persona en vuelo")
+	player.head.third_person = false
+	player.head._update_view(1.0)
+	var mount := player.riding.look
+	check(mount.clip() == &"fly" and mount.anim.is_playing(), "del despegue al aleteo")
+	var skeleton := mount._bones()
+	for wing_side: String in ["l", "r"]:
+		var wing := skeleton.find_bone("wing1_" + wing_side)
+		var start := skeleton.get_bone_pose_rotation(wing)
+		var sweep := 0.0
+		for i in 9:
+			await frames(4)
+			sweep = maxf(sweep, start.angle_to(skeleton.get_bone_pose_rotation(wing)))
+		check(sweep > deg_to_rad(10.0), "bate el ala " + wing_side, str(rad_to_deg(sweep)))
 	await press(PlayerCommand.MOUNT)
 	check(player.riding.active(), "no te podés bajar en el aire")
 	var magic := player.combatant.mana

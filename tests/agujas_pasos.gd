@@ -90,7 +90,8 @@ func _all() -> void:
 
 	await _ask(&"erudito", &"a7_observatorio", "¿Algún libro que le falte?", "Voy a mirar.")
 	await _to("observatorio", &"a7_observatorio")
-	await _touch(&"a7_observatorio", ["lente_observatorio_1", "lente_observatorio_2", "lente_observatorio_3"])
+	await teleport(pos_of("telescopio_mayor") + Vector3(4, 0.25, 0))
+	await _cast(&"a7_observatorio", SpellFactory.make_key(&"fuego", &"proyectil", &"ninguno"), 3)
 	await _siege(&"a7_observatorio", "telescopio_mayor")
 	await _tell(&"erudito", &"a7_observatorio", "Miré. Me miraron.", "Miraba el pozo.")
 

@@ -95,7 +95,7 @@ nodes = Array[Dictionary]([{
 "text": "El mar no vuelve, Eliseo."
 }],
 "speaker": "Eliseo, farero",
-"text": "Se corrieron los espejos y se apagó la lámpara. Cien años prendida y se apaga justo ahora que vuelve el mar. Ayudame a que no nos encuentre a oscuras."
+"text": "Tres saboteadores cortaron la corriente. Despejá la base antes de encender la lámpara. Cien años prendida y se apaga justo ahora que vuelve el mar. Ayudame a que no nos encuentre a oscuras."
 }, {
 "id": "vuelve",
 "options": [{
@@ -105,7 +105,7 @@ nodes = Array[Dictionary]([{
 "type": "quest_start"
 }],
 "next": "",
-"text": "Vamos con esos espejos."
+"text": "Vamos. Yo me ocupo de los saboteadores."
 }, {
 "conditions": [],
 "effects": [],

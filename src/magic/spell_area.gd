@@ -260,8 +260,10 @@ func _pulse() -> void:
 				SpellEffects.hit(src, spec, c, mult, opts)
 			if mode == &"heal" and src:
 				for a: Combatant in MagicUtil.allies(faction, global_position, radius):
-					a.heal(spec.damage * spec.absorb)
-					SpellVfx.heal_burst(a.aim_point())
+					var gain := spec.drain_gain("hp", minf(a.max_health() - a.health, spec.damage * spec.absorb))
+					if gain > 0.0:
+						a.heal(gain)
+						SpellVfx.heal_burst(a.aim_point())
 
 func _wall_contact() -> void:
 	var src: Combatant = caster if is_instance_valid(caster) else null

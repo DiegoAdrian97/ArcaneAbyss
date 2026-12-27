@@ -33,7 +33,26 @@ var alive: Array[Enemy] = []
 var _quest_step := ""
 var _wait := 0.0
 
+func _wild() -> bool:
+	if only_quest != &"" or until_flag != &"" or respawn == "never":
+		return false
+	for prefix: String in ["valle/bosque_", "valle/confin_", "ciudad/afueras_", "ciudad/lejos_"]:
+		if String(spawner_id).begins_with(prefix):
+			return true
+	return false
+
 func _ready() -> void:
+	# Las patrullas urbanas conservan algunos focos de criaturas de la Fractura.
+	if _wild() and String(spawner_id).begins_with("ciudad/") and hash(spawner_id) % 4 != 0:
+		enemy_ids = enemy_ids.duplicate()
+		for i in enemy_ids.size():
+			match enemy_ids[i]:
+				&"guardian", &"esbirro_oseo", &"acechador", &"acechador_vacio":
+					enemy_ids[i] = &"alabardero_laton"
+				&"invocador", &"hechicero", &"hechicero_vacio", &"espectro_vacio":
+					enemy_ids[i] = &"bobinador"
+	if _wild() and count < 5 and hash(spawner_id) % 4 == 0:
+		count += 1
 	if spawner_id == &"":
 		spawner_id = StringName("%s@%d,%d" % [name, roundi(position.x), roundi(position.z)])
 	EventBus.shrine_activated.connect(_on_rest)
@@ -50,8 +69,10 @@ func _ready() -> void:
 ## Un paso "matar" nunca queda sin blancos: si no alcanzan los vivos, el grupo vuelve.
 func _ensure_quest_targets() -> void:
 	for q: StringName in QuestService.active_quests():
+		if q in [&"contrato_vigilia", &"contrato_hierro"]:
+			continue # la caza libre respeta las reapariciones normales
 		var step := QuestService.current_step(q)
-		if step == null or not step.type in [&"kill", &"boss"] or not step.target in enemy_ids:
+		if step == null or (q == &"v22_costillar" and only_quest != q) or not step.type in [&"kill", &"boss"] or not step.target in enemy_ids:
 			continue
 		var key := "%s/%s" % [q, step.id]
 		if key == _quest_step:
@@ -104,6 +125,10 @@ func _physics_process(delta: float) -> void:
 
 ## Hoy, a esta hora y con estas misiones, ¿tiene que haber grupo?
 func wanted() -> bool:
+	if (only_quest == &"v22_costillar" and &"guardian_musgo" in enemy_ids) or only_quest == &"a22_faro":
+		var step := QuestService.current_step(only_quest)
+		if step == null or step.type != &"kill" or step.target not in enemy_ids:
+			return false
 	if until_flag != &"" and GameSession.flag(until_flag, false):
 		return false
 	return only_quest == &"" or QuestService.state(only_quest) == &"activa"
@@ -125,25 +150,45 @@ func _spawn_one(i: int) -> bool:
 	var variant := StringName("%s_%s" % [id, SUFFIX.get(region_tag, region_tag)])
 	if region_tag != &"" and Database.get_def(&"enemy", variant):
 		id = variant
-	var pos := _free_place(TAU * i / count + rng.randf(), rng.randf_range(radius * 0.3, radius))
-	var e := EnemyFactory.spawn(id, level, pos, {"parent": get_parent(), "group": spawner_id, "uid": uid, "elite": elite})
+	var wild := _wild()
+	var solo := wild and (i >= 2 or hash(spawner_id) % 5 != 0)
+	var angle := TAU * i / count + rng.randf()
+	var distance := rng.randf_range(radius * 0.3, radius)
+	if solo and i > 0:
+		distance = rng.randf_range(18.0, 25.0)
+	var pos := _free_place(angle, distance, solo)
+	var e := EnemyFactory.spawn(id, level, pos, {"parent": get_parent(), "group": uid if solo else spawner_id, "uid": uid, "elite": elite})
 	if e == null:
 		return false
+	e.solitary = solo
 	alive.append(e)
 	e.combatant.died.connect(_on_enemy_died.bind(uid, e))
 	return true
 
 ## Con piso y sin nada encima (roca, tronco, casa). Si todo está tapado, el centro del grupo.
-func _free_place(angle: float, dist: float) -> Vector3:
+func _free_place(angle: float, dist: float, solo := false) -> Vector3:
+	var region := Region.of(self) if solo else null
+	var others: Array[Node] = []
+	if solo:
+		others = get_tree().get_nodes_in_group(&"enemies")
 	var space := get_world_3d().direct_space_state
 	var ball := SphereShape3D.new()
 	ball.radius = 0.45
 	var q := PhysicsShapeQueryParameters3D.new()
 	q.shape = ball
 	q.collision_mask = 1
-	for i in 8:
+	for i in (16 if solo else 8):
+		if i == 8:
+			dist *= 0.65
 		var a := angle + i * TAU / 8.0
 		var pos := EnemyFx.ground_point(get_world_3d(), global_position + Vector3(cos(a) * dist, 0, sin(a) * dist))
+		if region != null:
+			if not region.contains(pos.x, pos.z) or region.surface_at(pos.x, pos.z) == &"agua":
+				continue
+			if region.normal_at(pos.x, pos.z).y < 0.8 or absf(region.height_at(pos.x, pos.z) - pos.y) > 1.2:
+				continue
+		if solo and others.any(func(other: Node3D) -> bool: return other.global_position.distance_squared_to(pos) < (144.0 if i < 8 else 64.0)):
+			continue
 		q.transform.origin = pos + Vector3.UP * 1.1
 		if space.intersect_shape(q, 1).is_empty():
 			return pos

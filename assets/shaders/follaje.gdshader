@@ -25,11 +25,11 @@ void vertex() {
 	NORMAL = normalize(mix(NORMAL, normalize(from_center + vec3(0.0, 0.6, 0.0)), esfericidad));
 	float w = COLOR.a * viento * g_viento.z;
 	float phase = dot(root.xz, vec2(0.37, 0.21));
-	float gust = sin(TIME * 0.7 + phase * 0.4) * 0.5 + 0.5;
+	float gust = frente_viento(root.xz, TIME - 0.26);
 	float sway = sin(TIME * 1.4 + phase + VERTEX.y * 0.35) * 0.5 + 0.5;
 	vec3 dir = vec3(g_viento.x, 0.0, g_viento.y);
 	VERTEX += dir * (sway * 0.6 + gust * g_viento.w) * w * 0.22;
-	VERTEX += vec3(1.0, 0.6, 1.0) * sin(TIME * 5.5 + dot(VERTEX, vec3(3.1, 2.3, 4.7))) * 0.025 * w;
+	VERTEX += vec3(1.0, 0.6, 1.0) * sin(TIME * 5.5 + dot(VERTEX, vec3(3.1, 2.3, 4.7))) * (0.012 + 0.023 * gust) * w;
 	w_pos = VERTEX;
 	w_nor = NORMAL;
 }
@@ -43,11 +43,14 @@ void fragment() {
 	alb *= mix(vec3(1.0), vec3(1.25, 1.02, 0.62), (semilla - 0.5) * variacion);
 	alb *= 0.8 + fract(semilla * 7.31) * 0.4 * variacion;
 	// Painterly clumps: warm/cool drift across one canopy.
-	float patch_n = ruido(w_pos.xz * 0.11 + w_pos.y * 0.07).r;
+	vec4 canopy = ruido(w_pos.xz * 0.11 + w_pos.y * 0.07);
+	float patch_n = canopy.r;
 	alb *= mix(vec3(0.82, 0.98, 1.08), vec3(1.28, 1.12, 0.7), smoothstep(0.3, 0.7, patch_n));
 	alb = region_tint(alb, 0.35);
 	alb *= mix(0.8, 1.35, interior);
-	float rough = 0.85;
+	float tips = smoothstep(0.4, 1.0, interior) * smoothstep(0.45, 0.8, canopy.a);
+	alb *= mix(vec3(1.0), vec3(1.22, 1.12, 0.79), tips);
+	float rough = 0.9 - tips * 0.13;
 	float cover;
 	accumulate(w_pos, w_nor.y * 0.9, 1.0, 0.85, alb, rough, cover);
 	alb *= 1.0 - g_humedad * 0.25;
@@ -57,7 +60,7 @@ void fragment() {
 	}
 	ALBEDO = alb;
 	ROUGHNESS = mix(rough, 0.5, g_humedad);
-	BACKLIGHT = translucidez * (1.0 - cover);
+	BACKLIGHT = translucidez * (1.0 - cover) * (0.64 + 0.36 * interior + 0.22 * tips);
 	// Fake sky fill so the shaded side of a canopy keeps its leaf shapes.
 	AO = 1.0;
 }

@@ -6,7 +6,39 @@ extends RefCounted
 const ODDS := {&"comun": 50.0, &"magico": 29.0, &"raro": 13.0, &"conjunto": 6.0, &"legendario": 1.9, &"mitico": 0.1}
 ## Puntos porcentuales de legendario por expedición sin destacado.
 const PITY_STEP := 0.5
-const ELITE_SET := 0.34
+const ELITE_SET := 0.18
+const NAMED_SET := 0.28
+const BOSS_SET := 0.48
+const QUEST_SET := 0.25
+const AFFINITY := 0.70
+const MISSING_CHANCE := 0.64
+## Familias de botín. Se filtran por la potencia sorteada, incluso en expediciones.
+const HUNTS := {
+	&"custodio": [&"yunque_martillo", &"pararrayos", &"erizo", &"rey_quieto"],
+	&"madre_ecos": [&"coro_animas", &"enjambre", &"titiritero", &"lodo_viejo"],
+	&"coloso_prismatico": [&"cinco_colores", &"dinamo", &"espejo_roto", &"la_veleta", &"nube_negra"],
+	&"gran_inquisidor": [&"carnicero", &"penitente", &"polvora_mojada", &"pluma_fenix"],
+	&"primer_arcanista": [&"cielo_partido", &"lago_quieto", &"reloj_parado", &"corona_nadie", &"muda_serpiente"],
+	&"capitan_ferro": [&"la_sed", &"tres_oficios"],
+	&"archimaga_selene": [&"vela_invierno", &"cielo_partido"],
+	&"acechador": [&"primera_escarcha"],
+	&"acechador_colmillo": [&"primera_escarcha", &"la_sed"],
+	&"fiera_monte": [&"la_sed", &"carnicero"],
+	&"guardian": [&"yunque_martillo", &"pararrayos", &"erizo"],
+	&"hechicero": [&"ceniza_viva", &"dinamo", &"polvora_mojada"],
+	&"hechicero_hielo": [&"vela_invierno", &"lago_quieto"],
+	&"acechador_pantano": [&"botica_negra", &"enjambre"],
+	&"espectro_pantano": [&"coro_animas", &"la_pala"],
+	&"esbirro_oseo": [&"coro_animas", &"la_pala", &"rosal_cementerio"],
+	&"guardian_musgo": [&"botica_negra", &"zarza"],
+	&"guardian_vacio": [&"zarza", &"rey_quieto", &"nube_negra"],
+	&"acechador_vacio": [&"ultimo_oficio", &"muda_serpiente"],
+	&"invocador_vacio": [&"titiritero", &"corona_nadie"],
+	&"espectro_vacio": [&"rosal_cementerio", &"reloj_parado"],
+	&"hechicero_vacio": [&"espejo_roto", &"pluma_fenix"],
+	&"bandolero": [&"yunque_martillo", &"la_sed", &"tres_oficios"],
+	&"invocador": [&"ceniza_viva", &"coro_animas", &"cinco_colores"]
+}
 const AFFIX_COUNT := {&"comun": Vector2i(0, 0), &"magico": Vector2i(1, 2), &"raro": Vector2i(3, 4),
 	&"conjunto": Vector2i(2, 3), &"legendario": Vector2i(2, 3), &"mitico": Vector2i(3, 4)}
 
@@ -108,10 +140,20 @@ static func _weighted(pool: Array, weights: Array, rng: RandomNumberGenerator) -
 			return pool[i]
 	return pool.back()
 
+## Exclusividad del botín aleatorio. No cambia premios fijos ni objetos ya creados.
+const ORIGINS := {
+	&"arco_largo_luto": &"valle", &"cosecha_sombria": &"marjal",
+	&"huellas_escarcha": &"cordillera", &"filo_escriba": &"ciudad",
+	&"ojo_pozo": &"abismo", &"calavera_confesora": &"estrato_1",
+	&"corona_inconclusa": &"estrato_5"
+}
+
 ## base_id != "" limita a legendarios de ese objeto.
 static func _pick_legendary(mythic: bool, level: int, source: StringName, base_id: StringName,
-		rng: RandomNumberGenerator) -> LegendaryDefinition:
+		rng: RandomNumberGenerator, zone: LootTable = null) -> LegendaryDefinition:
 	var pool: Array = Database.all(&"legendary").filter(func(l: LegendaryDefinition) -> bool:
+		if source != &"" and ORIGINS.has(l.id) and (zone == null or zone.id != ORIGINS[l.id]):
+			return false
 		return l.mythic == mythic and l.min_level <= level and (base_id == &"" or l.item_base == base_id) \
 			and (source == &"" or l.sources.is_empty() or l.sources.has(source)))
 	if pool.is_empty():
@@ -134,7 +176,8 @@ static func sets_of_day(day: int, level: int, n: int = 2) -> Array[StringName]:
 	var out: Array[StringName] = []
 	while n > 0 and not pool.is_empty():
 		var pieces := (pool.pop_at(rng.randi() % pool.size()) as CollectionDefinition).pieces.duplicate()
-		for i in 3:
+		pieces = pieces.filter(_not_weapon)
+		for i in mini(3, pieces.size()):
 			out.append(pieces.pop_at(rng.randi() % pieces.size()))
 		n -= 1
 	return out
@@ -142,8 +185,8 @@ static func sets_of_day(day: int, level: int, n: int = 2) -> Array[StringName]:
 ## Los conjuntos se abren por tramos de nivel: tres para empezar, y cada tramo suma más y más fuertes que el anterior.
 ## Cuantos más hay dando vueltas, más cuesta juntar uno entero; por eso baja también la ayuda para completar lo empezado.
 const BANDS: Array[int] = [1, 15, 30, 45, 60]
-const FOCUS: Array[float] = [0.65, 0.5, 0.4, 0.32, 0.32]
-const STRAY := 0.15 ## de otro tramo: la sorpresa
+const FOCUS: Array[float] = [0.75, 0.67, 0.58, 0.50, 0.45]
+const LOCAL_CHANCE := 0.70
 
 static func band_of(level: int) -> int:
 	var b := 0
@@ -183,48 +226,62 @@ static func closest_set(own: Dictionary, among: Array = Database.all(&"collectio
 static func _missing(col: CollectionDefinition, own: Dictionary) -> Array:
 	return col.pieces.filter(func(p: StringName) -> bool: return not (own.get(col.id, {}) as Dictionary).has(p))
 
-## Una pieza de conjunto para ese nivel, o null. Parte de las veces (FOCUS) sigue el conjunto más avanzado; si no, sale uno del
-## tramo de ese nivel (la mitad de las veces de los de `zone`), y cada tanto uno de otro. Repetida solo si no queda ninguna que le falte.
+static func _not_weapon(id: StringName) -> bool:
+	return (Database.get_def(&"item", id) as ItemDefinition).slot != &"arma_principal"
+
+static func hunters_of(id: StringName) -> PackedStringArray:
+	var out := PackedStringArray()
+	for enemy: StringName in HUNTS:
+		if HUNTS[enemy].has(id):
+			out.append((Database.get_def(&"enemy", enemy) as EnemyDefinition).display_name)
+	return out
+
+static func _eligible(ids: Array, level: int) -> Array:
+	var out: Array = []
+	for id: StringName in ids:
+		var col := Database.get_def(&"collection", id) as CollectionDefinition
+		if col and col.gear and col.min_level <= level:
+			out.append(col)
+	return out
+
+## Una tirada elige la procedencia, otra el conjunto y otra la pieza.
+## Siempre queda una posibilidad de repetir, incluso cuando falta una sola.
 static func make_set_piece(level: int, rng: RandomNumberGenerator, which: StringName = &"", dropped: Array[ItemInstance] = [],
-		zone: LootTable = null) -> ItemInstance:
+		zone: LootTable = null, source: StringName = &"") -> ItemInstance:
 	var own := owned_pieces(dropped)
-	var band := band_of(level)
 	var pool: Array = []
 	if which != &"":
-		pool = [Database.get_def(&"collection", which)]
+		pool = _eligible([which], level)
 	else:
-		var near := closest_set(own)
-		if near and rng.randf() < FOCUS[band]:
-			pool = [near]
+		var preferred := _eligible(HUNTS.get(source, []), level)
+		if not preferred.is_empty() and rng.randf() < AFFINITY:
+			pool = preferred
 		else:
-			pool = sets_in(band).filter(func(c: CollectionDefinition) -> bool: return c.min_level <= level)
-			if rng.randf() < STRAY:
-				var other: Array = sets_in(band - 1 if band > 0 and rng.randf() < 0.5 else mini(band + 1, BANDS.size() - 1)) \
-					.filter(func(c: CollectionDefinition) -> bool: return c.min_level <= level + REACH)
-				if not pool.is_empty() and not other.is_empty():
-					pool = other
-			var local: Array = pool.filter(func(c: CollectionDefinition) -> bool: return zone != null and zone.sets.has(c.id))
-			if not local.is_empty() and rng.randf() < 0.5:
-				pool = local
+			var started := closest_set(own, _eligible(own.keys(), level))
+			if started and rng.randf() < FOCUS[band_of(started.min_level)]:
+				pool = [started]
+			elif zone and rng.randf() < LOCAL_CHANCE:
+				pool = _eligible(zone.sets, level)
+			if pool.is_empty():
+				pool = sets_in(band_of(level)).filter(func(c: CollectionDefinition) -> bool: return c.min_level <= level)
 	if pool.is_empty():
 		return null
-	var ids: Array = []
-	for col: CollectionDefinition in pool:
-		ids.append_array(_missing(col, own))
-	if ids.is_empty() and which == &"": # los del tramo ya están enteros: de los que se pueda
-		for col: CollectionDefinition in Database.all(&"collection"):
-			if col.gear and col.min_level <= level:
-				ids.append_array(_missing(col, own))
-	if ids.is_empty():
-		for col: CollectionDefinition in pool:
-			ids.append_array(col.pieces)
-	var piece: StringName = ids[rng.randi() % ids.size()]
-	return make_item(piece, maxi(level, set_of(Database.get_def(&"item", piece) as ItemDefinition).min_level), &"conjunto", rng)
+	var near := closest_set(own, pool)
+	var col := near if near and rng.randf() < FOCUS[band_of(near.min_level)] else pool[rng.randi() % pool.size()] as CollectionDefinition
+	var candidates: Array = col.pieces
+	if source in [&"cofre", &"mision"]:
+		candidates = candidates.filter(_not_weapon)
+	if candidates.is_empty():
+		return null
+	var held: Dictionary = own.get(col.id, {})
+	var missing := candidates.filter(func(id: StringName) -> bool: return not held.has(id))
+	if not missing.is_empty() and rng.randf() < MISSING_CHANCE:
+		candidates = missing
+	return make_item(candidates[rng.randi() % candidates.size()], level, &"conjunto", rng)
 
 # ---------------- El conjunto de El Abismo ----------------
 
-## Premios de misión que no son un objeto fijo: "conjunto", una pieza que tire a completar; "abismo", la que sigue de tu conjunto
-## de El Abismo; "abismo_entero", todo lo que le falte. Se sale del valle con uno completo, con sus armas.
+## Identificadores históricos de las tiradas de misión.
 const GIFTS: Array[StringName] = [&"conjunto", &"abismo", &"abismo_entero"]
 
 ## El que lleves más avanzado de los tres primeros; si no empezaste ninguno, el que va con el arma que usás.
@@ -246,22 +303,13 @@ static func abyss_set() -> CollectionDefinition:
 				return col
 	return Database.get_def(&"collection", &"yunque_martillo") as CollectionDefinition
 
-## Las piezas que toca dar. Lo que ya tenías de ese conjunto sube a tu nivel: crece con vos hasta que te vas.
-static func abyss_gift(level: int, whole: bool, rng: RandomNumberGenerator) -> Array[ItemInstance]:
-	var col := abyss_set()
-	var own := owned_pieces()
-	var c := GameSession.character
-	for it: ItemInstance in c.equipment.values() + c.inventory + c.stash:
-		if it.definition() and it.definition().collection == col.id:
-			it.level = maxi(it.level, level)
-	var out: Array[ItemInstance] = []
-	for p: StringName in _missing(col, own):
-		out.append(make_item(p, level, &"conjunto", rng))
-		if not whole:
-			break
-	if out.is_empty():
-		out.append(make_set_piece(level, rng))
-	return out
+## Una misión nunca regala un conjunto completo ni su arma.
+static func quest_roll(id: StringName, level: int, rng: RandomNumberGenerator) -> ItemInstance:
+	if level >= 4 and rng.randf() < QUEST_SET:
+		var which := &"" if id == &"conjunto" else abyss_set().id
+		return make_set_piece(level, rng, which, [], zone_table(), &"mision")
+	var base: StringName = [&"espada_hierro", &"arco_caza", &"cuero_torso_0", &"anillo_cobre"][rng.randi() % 4]
+	return make_item(tier_of(base, level, rng), level, &"raro", rng)
 
 static func table_for(enemy_id: StringName, region: StringName, level: int) -> LootTable:
 	var e := Database.get_def(&"enemy", enemy_id) as EnemyDefinition
@@ -274,11 +322,8 @@ static func table_for(enemy_id: StringName, region: StringName, level: int) -> L
 
 # ---------------- Nivel de lo que cae ----------------
 
-## Un enemigo suelta cosas de hasta REACH niveles por debajo y por encima del suyo; nada más de BEHIND niveles por detrás del
-## personaje, y siempre dentro de lo que da la zona. Cada nivel de más es FADE veces menos probable que el anterior.
-const REACH := 10
-const BEHIND := 5
-const FADE := 0.82
+## El nivel real del enemigo o cofre fija la potencia. La región define el catálogo.
+const REACH := 2
 
 ## La tabla de la zona donde está el personaje: el estrato si está de expedición, y si no la región.
 static func zone_table(region: StringName = &"") -> LootTable:
@@ -299,23 +344,16 @@ static func places_of(set_id: StringName) -> PackedStringArray:
 			out.append(where.display_name)
 	return out
 
-## Entre qué niveles está lo que suelta un enemigo (o un cofre) de `level` en esa zona.
-static func level_range(level: int, zone: LootTable = null) -> Vector2i:
-	var mine := GameSession.character.level if GameSession.character else 1
-	var lo := maxi(level - REACH, mine - BEHIND)
-	var hi := level + mini(REACH, 2 + level / 2) # al principio, sin saltos
-	if zone:
-		lo = maxi(lo, zone.loot_min)
-		if zone.loot_max > 0:
-			hi = mini(hi, zone.loot_max)
-	hi = clampi(hi, 1, Formulas.MAX_LEVEL)
-	return Vector2i(clampi(lo, 1, hi), hi)
+## Ni el nivel del personaje ni los límites de otra región alteran una victoria.
+static func level_range(level: int, _zone: LootTable = null) -> Vector2i:
+	var center := clampi(level, 1, Formulas.MAX_LEVEL)
+	return Vector2i(maxi(1, center - REACH), mini(Formulas.MAX_LEVEL, center + REACH))
 
 static func roll_level(level: int, rng: RandomNumberGenerator, zone: LootTable = null) -> int:
-	var r := level_range(level, zone)
-	var span := r.y - r.x + 1
-	# Geométrica recortada: u uniforme -> cuántos niveles por encima del piso.
-	return r.x + mini(span - 1, int(log(1.0 - rng.randf() * (1.0 - pow(FADE, span))) / log(FADE)))
+	var bounds := level_range(level, zone)
+	# Distribución triangular centrada en el encuentro, sin sesgo por división entera.
+	var offset := rng.randi_range(0, REACH) - rng.randi_range(0, REACH)
+	return clampi(level + offset, bounds.x, bounds.y)
 
 ## Las versiones de cada cosa: casco de cuero, de cuero curtido, de cuero negro... Lo que cae es siempre la de su nivel.
 static var _families: Dictionary = {}
@@ -356,23 +394,23 @@ static func roll_item(table: LootTable, level: int, rng: RandomNumberGenerator, 
 	level = roll_level(level, rng, zone)
 	var rarity := roll_rarity(rng, pity, magic_find)
 	if rarity == &"legendario" or rarity == &"mitico":
-		var leg := _pick_legendary(rarity == &"mitico", level, source, &"", rng)
+		var leg := _pick_legendary(rarity == &"mitico", level, source if source else &"cofre", &"", rng, zone)
 		if leg:
 			return make_item(leg.item_base, level, rarity, rng, leg.id)
 		rarity = &"raro"
 	if rarity == &"conjunto":
-		var piece := make_set_piece(level, rng, &"", dropped, zone)
+		var piece := make_set_piece(level, rng, &"", dropped, zone, source if source else &"cofre")
 		if piece:
 			return piece
 		rarity = &"raro"
 	var ids: Array = []
 	var weights: Array = []
-	# Lo de la zona, y la mitad de las veces lo propio del que lo suelta.
-	if zone and not zone.entries.is_empty() and (table.entries.is_empty() or rng.randf() < 0.5):
+	# La región aporta identidad y el enemigo conserva su propia tabla.
+	if zone and not zone.entries.is_empty() and (table.entries.is_empty() or rng.randf() < LOCAL_CHANCE):
 		table = zone
 	if table.entries.is_empty():
 		for d: ItemDefinition in Database.all(&"item"):
-			if d.droppable and d.level_req <= level + 2:
+			if d.droppable and d.level_req <= level:
 				ids.append(d.id)
 				weights.append(1.0)
 	else:
@@ -381,9 +419,16 @@ static func roll_item(table: LootTable, level: int, rng: RandomNumberGenerator, 
 			if d:
 				ids.append(d.id)
 				weights.append(float(entry.get("weight", 1.0)))
-	if ids.is_empty():
-		return null
-	return make_item(tier_of(_weighted(ids, weights, rng), level, rng), level, rarity, rng)
+	while not ids.is_empty():
+		var picked: StringName = _weighted(ids, weights, rng)
+		var base := tier_of(picked, level, rng)
+		var def := Database.get_def(&"item", base) as ItemDefinition
+		if def.level_req <= level:
+			return make_item(base, level, rarity, rng)
+		var index := ids.find(picked)
+		ids.remove_at(index)
+		weights.remove_at(index)
+	return null
 
 ## info = datos de EventBus.enemy_killed. Devuelve {items: Array[ItemInstance], resources: {id: n}}.
 ## Común 12 % suelta objeto, élite 1 seguro, jefe 3.
@@ -396,14 +441,17 @@ static func drop(info: Dictionary, rng: RandomNumberGenerator, region: StringNam
 	var table := table_for(id, region, level)
 	var zone := zone_table(region)
 	var n := 3 if boss else (1 if elite or rng.randf() < table.drop_chance else 0)
+	# Bonificación relativa sobre las rarezas superior o igual a raro.
+	var bonus := 100.0 if boss else (50.0 if elite else (25.0 if info.get("named", false) else 0.0))
 	var items: Array[ItemInstance] = []
 	for i in n:
-		var it := roll_item(table, level, rng, pity, magic_find, id, items, zone)
+		var it := roll_item(table, level, rng, pity, magic_find + bonus, id, items, zone)
 		if it:
 			items.append(it)
-	# Los que tienen nombre siempre dejan una pieza de conjunto; los de élite, una de cada tres.
-	if boss or info.get("named", false) or (elite and rng.randf() < ELITE_SET):
-		var piece := make_set_piece(roll_level(level, rng, zone), rng, &"", items, zone)
+	# Tirada adicional independiente, sin contador ni premio obligatorio.
+	var chance := BOSS_SET if boss else (NAMED_SET if info.get("named", false) else (ELITE_SET if elite else 0.0))
+	if level >= 4 and chance > 0.0 and rng.randf() < chance:
+		var piece := make_set_piece(maxi(4, roll_level(level, rng, zone)), rng, &"", items, zone, id)
 		if piece:
 			items.append(piece)
 	var res := {}

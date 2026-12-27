@@ -152,5 +152,5 @@ const MODS: Array[String] = ["ninguno", "explosion", "encadenamiento", "persiste
 
 ## Solo donde el doc da números o el balance lo pide.
 const OVERRIDES := {
-	"hielo.area.encadenamiento": {"cost": 30.0, "duration": 4.0, "cooldown": 8.0, "jumps": 3, "jump_falloff": 0.25},
+	"hielo.area.encadenamiento": {"cost": 30.0, "duration": 4.0, "jumps": 3, "jump_falloff": 0.25},
 }

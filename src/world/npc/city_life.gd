@@ -78,14 +78,10 @@ func _process(delta: float) -> void:
 	for i in _walkers.size():
 		var w := _walkers[i]
 		var far := w.global_position.distance_to(p.global_position)
-		w.freeze(far > AWAKE * 1.6)
-		if far > AWAKE * 1.6:
+		w.visible = not (night and i >= NIGHT and far > 30.0)
+		w.freeze(not w.visible or far > AWAKE * 1.6)
+		if not w.is_physics_processing():
 			continue
-		if night and i >= NIGHT and far > 30.0:
-			w.visible = false
-			w.freeze(true)
-			continue
-		w.visible = true
 		if w.arrived() and w.busy <= 0.0:
 			_next(w)
 	_chat(0.25, p)
@@ -145,13 +141,13 @@ func _next(w: Passerby) -> void:
 		if _send(w, s.cliente):
 			_taken[s.id] = w
 			w.set_meta(&"local", s.id)
-			w.rest(_way(w) / w.pace + _rng.randf_range(9.0, 22.0), &"talk" if _rng.randf() < 0.6 else &"idle", s.mira)
+			w.rest(_rng.randf_range(9.0, 22.0), &"talk" if _rng.randf() < 0.6 else &"idle", s.mira)
 			return
 	var around := _strolls.filter(func(at: Vector3) -> bool: return at.distance_to(here) > 8.0 and at.distance_to(here) < NEARBY)
 	for k in mini(6, around.size()):
 		var to: Vector3 = around.pop_at(_rng.randi() % around.size())
 		if _send(w, to + Vector3(_rng.randf_range(-1.5, 1.5), 0, _rng.randf_range(-1.5, 1.5))):
-			w.rest(_way(w) / w.pace + _rng.randf_range(1.0, 7.0), &"idle", Vector3.INF)
+			w.rest(_rng.randf_range(1.0, 7.0), &"idle", Vector3.INF)
 			return
 	w.busy = 2.0
 
@@ -163,12 +159,6 @@ func _send(w: Passerby, to: Vector3) -> bool:
 	w.go(way)
 	return true
 
-func _way(w: Passerby) -> float:
-	var out := 0.0
-	for i in range(1, w.path.size()):
-		out += w.path[i].distance_to(w.path[i - 1])
-	return out
-
 ## Un corrillo: dos a cuatro personas en ronda; habla uno por vez y los demás escuchan.
 func _gather(center: Vector3, count: int) -> void:
 	var at := _ground(center)
@@ -177,7 +167,7 @@ func _gather(center: Vector3, count: int) -> void:
 	for i in count:
 		var w := _person()
 		add_child(w)
-		var r := 0.62 if count == 2 else 0.85
+		var r := 0.87 if count == 2 else 1.08
 		w.global_position = _ground(at + Vector3(sin(start + TAU * i / count), 0, cos(start + TAU * i / count)) * r)
 		w.rest(INF, &"idle", at)
 		people.append(w)

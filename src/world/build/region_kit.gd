@@ -130,12 +130,12 @@ func box(size: Vector3, mat: String, at := Vector3.ZERO) -> MeshInstance3D:
 		for i in 8:
 			p.append(Vector3(h.x if i & 1 else -h.x, h.y if i & 2 else 0.0, h.z if i & 4 else -h.z))
 		var v := PackedVector3Array()
-		_quad(v, p[2], p[3], p[1], p[0]) # -z
-		_quad(v, p[7], p[6], p[4], p[5]) # +z
-		_quad(v, p[6], p[2], p[0], p[4]) # -x
-		_quad(v, p[3], p[7], p[5], p[1]) # +x
-		_quad(v, p[6], p[7], p[3], p[2]) # top
-		_quad(v, p[0], p[1], p[5], p[4]) # bottom
+		_quad(v, p[2], p[0], p[1], p[3]) # -z
+		_quad(v, p[7], p[5], p[4], p[6]) # +z
+		_quad(v, p[6], p[4], p[0], p[2]) # -x
+		_quad(v, p[3], p[1], p[5], p[7]) # +x
+		_quad(v, p[6], p[2], p[3], p[7]) # top
+		_quad(v, p[0], p[4], p[5], p[1]) # bottom
 		_meshes[key] = _commit(v, mat)
 	return _mesh_node(_meshes[key], at)
 

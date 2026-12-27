@@ -100,7 +100,6 @@ const MODIFIERS := [
 	["recompensas_hielo","Veta de escarcha","Los enemigos resisten 30 % del hielo. Caen más fragmentos de hielo y +15 % de recompensas.",{"resist_hielo":30.0},1.15,0,1.0,1.0,0.0,"hielo",[]],
 	["suelo_inestable","Suelo inestable","Partes del piso se derrumban tras avisar. Recompensas +25 %.",{},1.25,0,1.0,1.0,0.0,"",["suelo_inestable"]],
 	["enjambre","Enjambre","Un 50 % más de enemigos. Recompensas +30 %.",{},1.3,0,1.5,1.0,0.0,"",[]],
-	["gravedad_baja","Gravedad leve","La gravedad es mucho menor, para vos y para ellos. Recompensas +15 %.",{},1.15,0,1.0,0.45,0.0,"gravedad",[]],
 	["contrarreloj","Contrarreloj","Tenés 12 minutos para llegar al jefe. Recompensas +50 %.",{},1.5,0,1.0,1.0,720.0,"",["contrarreloj"]],
 ]
 

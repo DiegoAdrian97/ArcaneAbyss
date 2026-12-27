@@ -42,8 +42,14 @@ var _nav: NavigationAgent3D
 var _home := Transform3D.IDENTITY
 var _bark_cd := 0.0
 var _talk_left := 0.0
+var _greeting_left := 0.0
+var _attentive := false
+var _danger_until := 0
+var _danger := false
 var _post := Vector3.ZERO ## Centro del paseo cuando la rutina es caminar.
 var _pause := 0.0
+var _retry_left := 0.0
+var _pace := 0.0
 var _still := 0.0 ## Segundos caminando sin avanzar.
 var _mark := Vector3.ZERO ## Dónde estaba hace un segundo: temblar en el lugar tampoco es avanzar.
 var _mark_left := 1.0
@@ -137,9 +143,62 @@ func _build_model() -> void:
 	var players := model.find_children("*", "AnimationPlayer", true, false)
 	anim = players[0] as AnimationPlayer if not players.is_empty() else null
 
+# Conservar el apoyo de pies y la respiración del reposo. Del clip de charla
+# sólo tomamos el gesto superior y lo soltamos entre frases.
+static func prepare_speech(player_anim: AnimationPlayer) -> void:
+	if not player_anim or not player_anim.has_animation(&"talk") or not player_anim.has_animation(&"idle") or player_anim.has_animation(&"conversar"):
+		return
+	var speech := player_anim.get_animation(&"talk")
+	var library := player_anim.get_animation_library(&"")
+	var kind := library.resource_path.get_file().trim_suffix("_anims.res")
+	var relaxed := player_anim.get_animation(&"idle")
+	if kind in ["aldeana", "tabernera_lio", "erudito"] and player_anim.has_animation(&"idle_b"):
+		relaxed = player_anim.get_animation(&"idle_b")
+		library.add_animation(&"escuchar", relaxed)
+	elif kind == "maga_circulo":
+		# Los dos reposos de la maga incluyen una reverencia. Tomar solamente
+		# las rotaciones del torso erguido del mismo esqueleto, sin cambiar la altura.
+		relaxed = relaxed.duplicate() as Animation
+		var upright := (load("res://assets/models/chars/tabernera_lio_anims.res") as AnimationLibrary).get_animation(&"idle_b")
+		for i in relaxed.get_track_count():
+			var path := relaxed.track_get_path(i)
+			if relaxed.track_get_type(i) != Animation.TYPE_ROTATION_3D or String(path.get_concatenated_subnames()) not in ["hips", "spine", "chest", "head"]:
+				continue
+			var track := upright.find_track(path, Animation.TYPE_ROTATION_3D)
+			if track >= 0:
+				for key in relaxed.track_get_key_count(i):
+					var fraction := relaxed.track_get_key_time(i, key) / relaxed.length
+					relaxed.track_set_key_value(i, key, upright.rotation_track_interpolate(track, fraction * upright.length))
+		library.add_animation(&"escuchar", relaxed)
+	var clip := relaxed.duplicate() as Animation
+	for i in clip.get_track_count():
+		if clip.track_get_type(i) != Animation.TYPE_ROTATION_3D:
+			continue
+		var path := clip.track_get_path(i)
+		var bone := String(path.get_concatenated_subnames()).replace("_", ".")
+		var source := speech.find_track(path, Animation.TYPE_ROTATION_3D)
+		if source < 0 or not (bone == "head" or "arm." in bone or "hand." in bone or "wrist." in bone):
+			continue
+		for k in range(clip.track_get_key_count(i) - 1, -1, -1):
+			clip.track_remove_key(i, k)
+		for frame in 49:
+			var t := frame / 48.0
+			var neutral := relaxed.rotation_track_interpolate(i, t * relaxed.length)
+			var pose := speech.rotation_track_interpolate(source, t * speech.length)
+			var beat := sin(PI * t) * sin(PI * t)
+			var weight := 0.56 if bone == "head" else (0.38 if bone.ends_with(".l") else 0.78)
+			clip.rotation_track_insert_key(i, t * clip.length, neutral.slerp(pose, beat * weight))
+	player_anim.get_animation_library(&"").add_animation(&"conversar", clip)
+
 func play(name_: StringName) -> void:
+	if name_ in [&"talk", &"idle"] and anim:
+		prepare_speech(anim)
+		var social := &"conversar" if name_ == &"talk" else &"escuchar"
+		if anim.has_animation(social):
+			name_ = social
 	if anim and anim.has_animation(name_) and anim.current_animation != name_:
-		anim.play(name_, 0.3)
+		anim.speed_scale = 1.0
+		anim.play(name_, 0.38 if name_ in [&"talk", &"escuchar", &"conversar", &"idle", &"work"] else 0.22)
 		if name_ == &"work" and _tool == null:
 			_tool = NpcTool.give(model, StringName(model_path(npc_id).get_file().get_basename()))
 		if _tool:
@@ -188,6 +247,7 @@ func apply_routine(hour: float, teleport: bool = false) -> void:
 	_still = 0.0
 	_tries = 0
 	_detour_left = 0.0
+	_retry_left = 0.0
 	if teleport:
 		global_position = goal
 		walking = false
@@ -253,10 +313,15 @@ func mood() -> StringName:
 
 ## Solo asusta lo que pelea cerca: que vengas de una pelea lejos no corta la charla.
 func _enemy_near() -> bool:
-	return get_tree().get_nodes_in_group(&"enemies").any(func(n: Node) -> bool:
+	var now := Time.get_ticks_msec()
+	if now < _danger_until:
+		return _danger
+	_danger_until = now + 180 + get_instance_id() % 80
+	_danger = get_tree().get_nodes_in_group(&"enemies").any(func(n: Node) -> bool:
 		var e := n as Enemy
 		return e != null and not e.is_dead() and e.state in [&"persecucion", &"ataque", &"recuperacion"] \
 			and e.global_position.distance_to(global_position) < FEAR_RANGE)
+	return _danger
 
 static func band(level: int) -> int:
 	for b: int in [75, 50, 25, 10]:
@@ -313,11 +378,11 @@ func talk(player: Node) -> bool:
 	if mood() == &"miedo":
 		EventBus.subtitle.emit(def.display_name, "¡Ahora no!", 2.0)
 		return false
+	_late = _late or walking
 	walking = false
+	_retry_left = 0.0
 	_talk_left = 4.0
 	if not _seated:
-		if player is Node3D:
-			_face((player as Node3D).global_position, 1.0)
 		play(&"talk")
 	AudioService.play(&"ui_abrir")
 	if def.dialogue != &"":
@@ -340,17 +405,21 @@ func talk(player: Node) -> bool:
 func _face(point: Vector3, weight: float) -> void:
 	var to := point - global_position
 	if Vector2(to.x, to.z).length_squared() > 0.01:
-		model.rotation.y = lerp_angle(model.rotation.y, atan2(-to.x, -to.z) - rotation.y, weight)
+		model.rotation.y = rotate_toward(model.rotation.y, atan2(-to.x, -to.z) - global_rotation.y, weight * 0.8)
 
 func _physics_process(delta: float) -> void:
 	_bark_cd = maxf(0.0, _bark_cd - delta)
 	_talk_left = maxf(0.0, _talk_left - delta)
+	_greeting_left = maxf(0.0, _greeting_left - delta)
+	_retry_left = maxf(0.0, _retry_left - delta)
 	var p := GameSession.player
 	var dist := p.global_position.distance_to(global_position) if is_instance_valid(p) else INF
 	if _sleeping(dist):
 		return
 	var feeling := mood()
 	_talking(dist)
+	if not walking or feeling == &"miedo" or _talk_left > 0.0 or _retry_left > 0.0:
+		_pace = 0.0
 	_bark(dist, feeling)
 	if _seat and feeling != &"miedo" and _flat(_seat.stand() - global_position) < SEAT_REACH and (_seated or _talk_left <= 0.0):
 		_sit(delta)
@@ -360,7 +429,10 @@ func _physics_process(delta: float) -> void:
 	velocity = Vector3(0, velocity.y - 16.0 * delta if not is_on_floor() else 0.0, 0)
 	if feeling == &"miedo":
 		play(&"afraid")
-		_face(global_position * 2.0 - p.global_position, delta * 6.0)
+		if is_instance_valid(p):
+			_face(global_position * 2.0 - p.global_position, delta * 6.0)
+	elif _retry_left > 0.0:
+		play(&"idle")
 	elif walking and _talk_left <= 0.0:
 		var next := _nav.get_next_path_position()
 		# shortcut: sin navmesh camina en línea recta; alcanza para pruebas y claros.
@@ -368,25 +440,38 @@ func _physics_process(delta: float) -> void:
 		if Vector2(to.x, to.z).length() < 0.05:
 			to = goal - global_position
 		to.y = 0.0
-		if _flat(goal - global_position) < STOP:
+		var remaining := _flat(goal - global_position) - STOP
+		if remaining <= 0.0:
 			walking = false
+			_pace = 0.0
+			play(&"idle")
 		else:
 			if _detour_left > 0.0:
 				_detour_left -= delta
 				to = _detour
 			to = (to.normalized() + _elbow(to)).normalized()
-			velocity += to * WALK
+			var target_speed := WALK * lerpf(0.4, 1.0, smoothstep(0.0, 0.65, remaining))
+			# Apoyar el pie al cambiar de dirección en vez de resbalar de espalda.
+			var alignment := (-model.global_basis.z).normalized().dot(to)
+			target_speed *= lerpf(0.32, 1.0, smoothstep(-0.65, 0.72, alignment))
+			_pace = move_toward(_pace, target_speed, 5.0 * delta)
+			velocity += to * _pace
 			_face(global_position + to, delta * 8.0)
 	else:
-		if _talk_left <= 0.0:
+		_attentive = dist < (3.5 if _attentive else 2.6)
+		if _talk_left > 0.0 or _greeting_left > 0.0:
+			play(&"talk")
+		elif _attentive and routine_anim == &"work":
+			play(&"idle")
+		else:
 			_idle_at_post(delta)
-		if dist < LOOK_RANGE:
+		if dist < LOOK_RANGE and (_attentive or _talk_left > 0.0 or _greeting_left > 0.0 or routine_anim != &"work"):
 			_face(p.global_position, delta * 4.0)
 		elif not is_nan(_facing) and _flat(goal - global_position) < 1.0:
 			model.rotation.y = lerp_angle(model.rotation.y, _facing - global_rotation.y, delta * 3.0)
 	var before := global_position
 	move_and_slide()
-	if walking and _talk_left <= 0.0 and feeling != &"miedo":
+	if walking and _retry_left <= 0.0 and _talk_left <= 0.0 and feeling != &"miedo":
 		_watch_progress(_flat(global_position - before) / delta, delta)
 	else: # parado a propósito: al retomar cuenta desde acá
 		_mark = global_position
@@ -405,19 +490,20 @@ func _sleeping(dist: float) -> bool:
 func _bark(dist: float, feeling: StringName) -> void:
 	if dist < BARK_RANGE and _bark_cd <= 0.0 and feeling != &"miedo" and _talk_left <= 0.0 and not UiManager.is_open():
 		_bark_cd = BARK_COOLDOWN
+		_greeting_left = 3.5
 		EventBus.subtitle.emit(def.display_name, greeting(), 3.5)
 
 ## El mundo sigue mientras charlan o comercian: no se va hasta que se cierra la pantalla.
 func _talking(dist: float) -> void:
 	if face:
-		face.talking = _talk_left > 0.0 and dist < LOOK_RANGE
+		face.talking = (_talk_left > 0.0 or _greeting_left > 0.0) and dist < LOOK_RANGE
 	if _talk_left > 0.0 and dist < LOOK_RANGE and _in_talk():
 		_talk_left = maxf(_talk_left, 1.0)
 	elif _late and _talk_left <= 0.0:
 		apply_routine(GameSession.world.hour)
 
 func _in_talk() -> bool:
-	return UiManager.current in [&"dialogo", &"comercio", &"artesania"]
+	return UiManager.current in [&"dialogo", &"comercio", &"artesania"] or UiManager.current in DESKS.values()
 
 ## Se acomoda en la silla, mirando para donde mira la silla.
 func _sit(delta: float) -> void:
@@ -448,6 +534,8 @@ func _elbow(heading: Vector3) -> Vector3:
 	var push := Vector3.ZERO
 	for n: Node in get_tree().get_nodes_in_group(&"npcs"):
 		var away := global_position - (n as Node3D).global_position
+		if absf(away.y) > 1.6:
+			continue
 		away.y = 0.0
 		var d := away.length()
 		if n == self or d > ELBOW or d < 0.01:
@@ -469,6 +557,9 @@ func _watch_progress(speed: float, delta: float) -> void:
 	if speed > WALK * 0.35:
 		_still = maxf(0.0, _still - delta)
 		play(&"walk")
+		if anim and anim.current_animation == &"walk":
+			var cadence := minf(speed, WALK) * anim.current_animation_length / Passerby.STRIDE
+			anim.speed_scale = move_toward(anim.speed_scale, cadence, 5.0 * delta)
 		return
 	_still += delta
 	if _still > 0.25:
@@ -493,7 +584,7 @@ func _unstick() -> void:
 			global_position = goal
 			walking = false
 		else:
-			_talk_left = 6.0 # descansa y vuelve a probar
+			_retry_left = 6.0 # descansa y vuelve a probar
 			play(&"idle")
 		return
 	var side := (goal - global_position).cross(Vector3.UP).normalized()

@@ -49,8 +49,14 @@ const ATTR_FLAT := {
 const ATTR_PCT := {&"voluntad": {&"mana_regen": 1.2}}
 
 const DIFFICULTIES: Array[StringName] = [&"historia", &"normal", &"dificil", &"pesadilla"]
-const DIFF_DAMAGE_TAKEN := {&"historia": 0.6, &"normal": 1.0, &"dificil": 1.25, &"pesadilla": 1.6}
-const DIFF_ENEMY_HP := {&"historia": 0.9, &"normal": 1.0, &"dificil": 1.05, &"pesadilla": 1.1}
+const DIFF_DAMAGE_TAKEN := {&"historia": 0.74, &"normal": 1.0, &"dificil": 1.25, &"pesadilla": 1.6}
+const DIFF_ENEMY_HP := {&"historia": 1.06, &"normal": 1.16, &"dificil": 1.23, &"pesadilla": 1.30}
+
+static func encounter_hp(base: float, level: int, difficulty: StringName, boss: bool) -> float:
+	# El equipo gana sinergias a medida que se desbloquean runas y talentos.
+	var progress := clampf((level - 1.0) / 34.0, 0.0, 1.0)
+	var factor := float(DIFF_ENEMY_HP.get(difficulty, 1.0)) * (1.0 + 0.14 * progress)
+	return enemy_hp(base, level) * (lerpf(1.0, factor, 0.5) if boss else factor)
 
 const RARITIES: Array[StringName] = [&"comun", &"magico", &"raro", &"conjunto", &"legendario", &"mitico"]
 ## Cuánto más rinde lo mismo según la rareza (daño, armadura, vida: lo que no es porcentaje).

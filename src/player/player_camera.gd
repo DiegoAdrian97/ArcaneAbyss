@@ -10,6 +10,9 @@ const HITSTOP_SCALE := 0.08
 
 ## Reducción de FOV al apuntar (grados), la fija CombatController.
 var aim_zoom := 0.0
+var third_person := false
+var _reach := 0.0
+var _probe := SphereShape3D.new()
 
 var _prev := Vector3.ZERO
 var _curr := Vector3.ZERO
@@ -118,7 +121,43 @@ func _process(delta: float) -> void:
 	var target_eye := lerpf(position.y - pos.y, eye, 1.0 - exp(-4.0 * delta)) if player.dead else eye
 	global_transform = Transform3D(basis_now, pos + Vector3.UP * target_eye + bob)
 	camera.fov = clampf(float(SettingsService.get_value(&"video", &"fov")) + _fov_extra + _fov_kick, 30.0, 120.0)
+	_update_view(delta)
 	player.place_body(delta)
+
+# El origen de los ataques sigue en los ojos, incluso cuando la cámara retrocede.
+func _update_view(delta: float) -> void:
+	var offset := Vector3.ZERO
+	if third_person and not player.dead:
+		var mounted := player.riding.active()
+		var length := 6.6 if mounted else (2.6 if aim_zoom > 0.0 else 4.0)
+		var arm := Vector3(0.0, 1.1 if mounted else 0.48, length)
+		var query := PhysicsShapeQueryParameters3D.new()
+		_probe.radius = 0.22
+		query.shape = _probe
+		query.collision_mask = 1
+		query.exclude = [player.get_rid()]
+		query.transform = Transform3D(Basis.IDENTITY, global_position)
+		query.motion = global_basis * arm
+		var space := get_world_3d().direct_space_state
+		var limit := space.cast_motion(query)[0] * arm.length()
+		_reach = minf(limit, lerpf(_reach, arm.length(), 1.0 - exp(-10.0 * delta)))
+		if _reach > (0.85 if player.body.first_person else 0.68):
+			offset = arm.normalized() * _reach
+	else:
+		_reach = 0.0
+	camera.transform = Transform3D(Basis.IDENTITY, offset)
+	if offset != Vector3.ZERO:
+		var eye := player.eye_position()
+		var end := eye + player.aim_dir() * 100.0
+		var ray := PhysicsRayQueryParameters3D.create(eye, end, 1 | CombatController.MASK_TARGETS, [player.get_rid()])
+		ray.collide_with_areas = true
+		var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+		var target: Vector3 = hit.get("position", end)
+		camera.basis = Basis.looking_at(to_local(target) - offset, Vector3.UP)
+	var close := offset == Vector3.ZERO
+	if player.body.first_person != close:
+		player.body.first_person = close
+		player.viewmodel.visible = close and not player.dead and not player.riding.active()
 
 func _on_shake(strength: float, seconds: float) -> void:
 	_trauma = clampf(maxf(_trauma, strength), 0.0, 1.0)

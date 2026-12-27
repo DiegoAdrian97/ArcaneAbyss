@@ -104,6 +104,34 @@ func _in_sight(a: MountActor) -> bool:
 	var ray := PhysicsRayQueryParameters3D.create(player.eye_position(), a.global_position + Vector3.UP * 1.2, 1, [player.get_rid()])
 	return player.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
+var _roof_timer := 0.0
+
+# Muestrear desde la altura de un peatón para detectar también puertas bajas.
+func _under_roof() -> bool:
+	var space := player.get_world_3d().direct_space_state
+	var at := player.global_position + Vector3.UP * 1.35
+	for offset: Vector3 in [Vector3.ZERO, Vector3.RIGHT * 0.52, Vector3.LEFT * 0.52]:
+		var q := PhysicsRayQueryParameters3D.create(at + offset, at + offset + Vector3.UP * 6.5, 1, [player.get_rid()])
+		if space.intersect_ray(q).is_empty():
+			return false
+	return true
+
+func check_shelter(delta: float) -> void:
+	if flying or (not active() and not is_instance_valid(actor)):
+		return
+	_roof_timer -= delta
+	if not GameSession.in_combat:
+		if _roof_timer > 0.0:
+			return
+		_roof_timer = 0.16
+		if not _under_roof():
+			return
+	if active():
+		dismount(false, true)
+	if is_instance_valid(actor):
+		actor.queue_free()
+		actor = null
+
 func why_not() -> String:
 	if not Mounts.any_owned():
 		return "Todavía no tenés montura."
@@ -114,7 +142,7 @@ func why_not() -> String:
 	if player.combatant.stats.has_flag(&"vuelo"):
 		return "Volando no."
 	var up := PhysicsRayQueryParameters3D.create(player.eye_position(), player.global_position + Vector3.UP * 5.0, 1, [player.get_rid()])
-	if not player.get_world_3d().direct_space_state.intersect_ray(up).is_empty():
+	if _under_roof() or not player.get_world_3d().direct_space_state.intersect_ray(up).is_empty():
 		return "Hace falta estar a cielo abierto."
 	return ""
 
@@ -128,7 +156,7 @@ func whistle(which: StringName = &"") -> void:
 	GameSession.character.mount = which
 	AudioService.play(&"silbido")
 	if is_instance_valid(actor):
-		if actor.id == which:
+		if actor.id == which and not actor.is_queued_for_deletion():
 			actor.come()
 			return
 		actor.leave()
@@ -148,7 +176,7 @@ func adopt(which: StringName, with: MountLook, at: Vector3, yaw: float) -> void:
 # ---------------- Subir y bajar ----------------
 
 func mount(which: StringName, from: MountActor = null) -> void:
-	if active() or player.dead:
+	if active() or player.dead or _under_roof():
 		return
 	if GameSession.in_combat:
 		EventBus.toast.emit("En plena pelea no se monta.", &"mal")
@@ -166,7 +194,9 @@ func mount(which: StringName, from: MountActor = null) -> void:
 		look = actor.give_look()
 		actor.queue_free()
 		if player.global_position.distance_to(at) < REACH * 2.5:
-			player.global_position = Vector3(at.x, maxf(at.y, player.global_position.y) + 0.1, at.z)
+			var destination := Vector3(at.x, maxf(at.y, player.global_position.y) + 0.1, at.z)
+			if not player.test_move(player.global_transform, destination - player.global_position):
+				player.global_position = destination
 	else:
 		look = MountLook.make(which)
 	actor = null
@@ -194,7 +224,7 @@ func mount(which: StringName, from: MountActor = null) -> void:
 	_chip()
 	mounted.emit(id)
 
-func dismount(thrown := false) -> void:
+func dismount(thrown := false, store_mount := false) -> void:
 	if not active():
 		return
 	if flying and not thrown:
@@ -214,7 +244,7 @@ func dismount(thrown := false) -> void:
 	player.velocity = Vector3.ZERO if not thrown else -Basis(Vector3.UP, heading).z * -2.5 + Vector3.UP * 3.0
 	GameSession.buffs.erase(&"montura")
 	if is_instance_valid(look):
-		if player.dead or not is_instance_valid(World.current) or World.current.continent == null:
+		if store_mount or thrown or player.dead or not is_instance_valid(World.current) or World.current.continent == null:
 			look.queue_free()
 		else:
 			look.drop_reins()
@@ -223,7 +253,7 @@ func dismount(thrown := false) -> void:
 	look = null
 	for sky: Node in get_tree().get_nodes_in_group(&"atmosfera"):
 		(sky as Atmosphere).altitude = 0.0
-	if not thrown: # al costado que esté libre
+	if not thrown and not store_mount: # al costado que esté libre
 		for s: float in [-1.0, 1.0]:
 			if not player.test_move(player.global_transform, side * s):
 				player.global_position += side * s
@@ -329,10 +359,10 @@ func moved(delta: float) -> void:
 	if not flying and absf(pace) > 1.0 and player.is_on_wall():
 		var head_on := maxf(0.0, player.get_wall_normal().dot(Basis(Vector3.UP, heading).z)) # de refilón no frena
 		pace = lerpf(pace, signf(pace) * minf(absf(pace), flat.length() + 1.5), clampf(head_on * 1.4 - 0.3, 0.0, 1.0))
-	if flying and player.is_on_floor() and player.velocity.y <= 0.5:
-		_touch_down()
 	var on_floor := player.is_on_floor()
-	if on_floor and not _was_floor and not flying:
+	if flying and on_floor and player.velocity.y <= 0.5:
+		_touch_down()
+	elif on_floor and not _was_floor and not flying:
 		look.once(&"land")
 	_was_floor = on_floor
 	_hoof += absf(pace) * delta
@@ -356,6 +386,7 @@ func _step_sound() -> void:
 func _take_off() -> void:
 	_left = player.global_position
 	flying = true
+	look.once(&"takeoff", 1.4)
 	player.velocity.y = 7.5
 	pace = maxf(pace, 5.0)
 	AudioService.play(&"aleteo", player.global_position)
@@ -431,7 +462,9 @@ func _process(delta: float) -> void:
 		# Nunca más empinado que la mirada: si no, el cuello tapa todo.
 		var pitch := clampf(atan2(player.velocity.y, maxf(pace, 6.0)), -0.7, maxf(player.look_pitch, 0.0) + 0.15)
 		tilt = tilt * Basis(Vector3.RIGHT, pitch * 0.75) * Basis(Vector3.BACK, _bank)
-		if player.velocity.y < -2.0 and pace > 7.0:
+		var gliding := look.clip() == &"glide"
+		var descent := player.velocity.y < (-1.5 if gliding else -3.0)
+		if descent and pace > (6.0 if gliding else 8.0) and _burst <= 0.0:
 			look.loop(&"glide")
 		else:
 			look.loop(&"fly", 1.35 if player.velocity.y > 3.0 or _burst > 0.0 else 0.9)
@@ -505,7 +538,7 @@ func hands(cmd: PlayerCommand) -> PlayerCommand:
 	if not active():
 		return cmd
 	if cmd.buttons & FIGHT and not flying:
-		dismount()
+		dismount(false, true)
 		return cmd
 	if cmd.buttons & FIGHT and _warned <= 0.0:
 		_warned = 4.0

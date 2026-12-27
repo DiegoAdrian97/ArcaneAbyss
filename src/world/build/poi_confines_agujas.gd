@@ -122,10 +122,8 @@ func faro() -> Node3D:
 	_boat(p, c.x + 7.0, c.y + 4.0, -1.0, 0.5)
 	for q: Array in [["barril", 4.6, 2], ["caja", 5, 6], ["lena", -5, 8], ["mesa", -4.6, 1.8], ["silla", -3.6, 2.6]]:
 		_put(p, q[0], c.x + q[1], c.y + q[2])
-	for i in 3:
-		var a := TAU * i / 3.0 + 1.2
-		kit.quest(p, "espejo_faro_%d" % (i + 1), "lente", c.x + cos(a) * 8.6, c.y - 1.0 + sin(a) * 8.6, 0.0, "", "espejo_faro")
-	kit.siege(p, "lampara_faro", "faro", c.x + 1.0, c.y + 2.6, [["espectro", "espectro", "espectro"], ["espectro_vacio", "espectro_vacio", "hechicero_vacio"], ["guardian_vacio", "espectro_vacio", "espectro_vacio"]], 32, Vector3.ZERO, 9.0)
+	kit.quest_spawner(p, "a22_faro", "faro_sabotaje", c.x + 3.1, c.y + 7.0, ["saboteador_faro"], 3, 32, 3.5)
+	kit.siege(p, "lampara_faro", "faro", c.x + 1.0, c.y + 2.6, [["alabardero_laton", "alabardero_laton"], ["bobinador", "alabardero_laton"], ["bobinador", "bobinador", "alabardero_laton"]], 32, Vector3.ZERO, 9.0)
 	spot("faro_puerta", c.x - 1.6, c.y + 2.0, c.x, c.y + 12.0)
 	npc(p, "eliseo", c.x - 1.6, c.y + 2.0)
 	kit.quest(p, "vista_faro", "telescopio", c.x + 4.6, c.y + 8.0, 0.0, "", "vista_agujas")

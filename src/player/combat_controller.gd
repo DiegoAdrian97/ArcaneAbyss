@@ -379,12 +379,11 @@ func _melee_hit(target: Combatant, at: Vector3, heavy: bool) -> void:
 	if r.final > 0.0 and not _mana_paid:
 		_mana_paid = true
 		player.combatant.restore_mana(Formulas.basic_mana_back(player.combatant.max_mana()))
-	QuestService.notify(&"tutorial_action", &"golpear")
 	EventBus.hit_stop.emit(85 if heavy else 45)
 	EventBus.screen_shake.emit(0.42 if heavy else 0.22, 0.18)
 	AudioService.play(&"espada_impacto", at)
 
-func _sparks(at: Vector3, normal: Vector3) -> void:
+static func _sparks(at: Vector3, normal: Vector3) -> void:
 	var p := CPUParticles3D.new()
 	p.one_shot = true
 	p.explosiveness = 0.95

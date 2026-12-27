@@ -23,7 +23,7 @@ func test_exact_examples() -> void:
 	var chain := SpellFactory.build(&"hielo", &"area", &"encadenamiento")
 	eq(chain.cost, 30.0, "maná")
 	eq(chain.duration, 4.0, "duración")
-	eq(chain.cooldown, 8.0, "recarga")
+	eq(chain.cooldown, 14.3, "recarga")
 	eq(chain.jumps, 3, "saltos")
 	eq(chain.jump_falloff, 0.25, "caída")
 
@@ -166,7 +166,7 @@ func test_gdd_example_in_play() -> void:
 	var s := _spec("hielo.area.encadenamiento", c)
 	ok(_cast(c, s), "lanza")
 	eq(c.combatant.mana, 970.0, "30 de maná")
-	eq(c.cooldown_left(s.key), 8.0, "8 s de recarga")
+	eq(c.cooldown_left(s.key), 14.3, "recarga de área")
 	_sim(DT)
 	eq(_hits.size(), 4, "objetivo + 3 saltos")
 	for i in 3:
@@ -174,13 +174,50 @@ func test_gdd_example_in_play() -> void:
 	_sim(s.duration)
 	eq(_alive(SpellArea), 0, "dura 4 s")
 
+func test_absorption_limits() -> void:
+	var c := _scene()
+	var me := c.combatant
+	var s := _spec("arcano.proyectil.absorcion", c)
+	s.spent = s.cost
+	s.start_absorption(me)
+	var echo := MagicUtil.copy_spec(s)
+	eq(s.drain_gain("mana", 999.0), s.cost * 0.25, "tope de maná")
+	eq(echo.drain_gain("mana", 999.0), 0.0, "eco comparte el límite")
+	eq(echo.drain_gain("hp", 999.0), me.max_health() * 0.045, "tope de vida")
+	eq(s.drain_gain("hp", 999.0), 0.0, "sin curación repetida")
+	var shield := _spec("arcano.escudo.absorcion", c)
+	me.mana = 500.0
+	_cast(c, shield)
+	var before := me.mana
+	_enemy_hit(_dummy(Vector3(0, 0, -2)), me, 20.0)
+	eq(me.mana - before, 2.4, "retorno del escudo pago")
+
+func test_rotations() -> void:
+	var c := _scene()
+	var bolt := _spec("hielo.proyectil.ninguno", c)
+	var ray := _spec("hielo.rayo.ninguno", c)
+	var nova := _spec("fuego.area.explosion", c)
+	var ice := _spec("hielo.area.explosion", c)
+	eq(bolt.cooldown, 2.0, "rápido")
+	eq(ray.cooldown, 5.0, "medio")
+	eq(nova.cooldown, 18.0, "explosivo")
+	eq(_spec("hielo.area.absorcion", c).cooldown, 18.0, "sostén")
+	eq(_spec("hielo.proyectil.persistencia", c).cooldown, 5.2, "charco")
+	ok(_cast(c, nova), "nova disponible")
+	eq(c.cooldown_left(ice.key), 5.4, "variante elemental")
+	c.step(5.5)
+	eq(c.can_cast(ice), &"", "segunda variante disponible")
+	ok(_cast(c, ice), "rotación")
+	eq(c.cooldown_left(nova.key), 12.5, "respeta recarga original")
+	eq(c.cooldown_left(bolt.key), 0.0, "proyectil independiente")
+
 func test_cost_and_cooldown() -> void:
 	var c := _scene()
 	_dummy(Vector3(0, 0, -6))
 	var s := _spec("fuego.proyectil.ninguno", c)
 	ok(_cast(c, s), "primero")
 	eq(c.can_cast(s), &"enfriamiento", "en recarga")
-	_sim(1.0)
+	_sim(s.cooldown + DT)
 	c.combatant.mana = 0.0
 	eq(c.can_cast(s), &"sin_mana", "sin maná")
 
@@ -196,7 +233,7 @@ func test_double_cast_overcharge_and_milestone_wall() -> void:
 	c.combatant.stats.add_flag(&"t", &"sobrecarga")
 	foe.remove_status(&"helado")
 	_hits.clear()
-	_sim(2.0)
+	_sim(s.cooldown)
 	foe.statuses.clear()
 	eq(c.begin_hold(s), &"", "prepara")
 	c.update_hold(EYE, AHEAD, 1.2)
@@ -307,7 +344,7 @@ func test_shields() -> void:
 	me.mana = 100.0
 	_cast(c, _spec("arcano.escudo.absorcion", c))
 	_enemy_hit(foe, me, 20.0)
-	eq(me.mana, 110.0, "daño a maná")
+	eq(me.mana, 100.0, "escudo gratuito sin devolución")
 	var regen := _spec("arcano.escudo.persistencia", c)
 	_cast(c, regen)
 	_enemy_hit(foe, me, 30.0)
@@ -464,7 +501,7 @@ func test_holding_charges_damage_and_mana() -> void:
 	eq(_dealt(), s.damage * 1.5, "cargado al máximo pega x1.5")
 	ok(absf(before - me.mana - 20.0 * Formulas.charge_cost(1.5)) < 0.01, "y cuesta más: %.1f" % (before - me.mana))
 	# Sin maná de sobra carga solo hasta lo que puede pagar.
-	_sim(3.0)
+	_sim(s.cooldown + DT)
 	_hits.clear()
 	me.statuses.clear()
 	me.mana = 20.0

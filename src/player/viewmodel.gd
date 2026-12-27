@@ -206,6 +206,7 @@ func _show_prop(on: bool) -> void:
 		arms[1].weapon.visible = not on
 
 func _start(arm: Arm, clip: StringName, duration: float) -> void:
+	var release := arm.clip.begins_with("spell_charge_") and clip.begins_with("cast_")
 	arm.from_pos = arm.pos
 	arm.from_rot = arm.rot
 	arm.blend = 0.0
@@ -214,6 +215,13 @@ func _start(arm: Arm, clip: StringName, duration: float) -> void:
 		arm.keys = ViewmodelPoses.CLIPS[clip][arm.key]
 		if _variante.get(clip, false):
 			arm.keys = ViewmodelPoses.variante(arm.keys)
+		if release:
+			# El lanzamiento empieza donde se solto la carga, incluso a medio gesto.
+			arm.keys = arm.keys.duplicate()
+			arm.keys[0] = [0.0, "inout", arm.from_pos, arm.from_rot.get_euler() * (180.0 / PI), arm.fingers]
+			arm.keys[1] = (arm.keys[1] as Array).duplicate()
+			arm.keys[1][1] = "inout"
+			arm.blend = 1.0
 	arm.t = 0.0
 	arm.hold = 0.0
 	arm.duration = maxf(0.05, duration)
@@ -251,9 +259,8 @@ func _animate(arm: Arm, delta: float) -> void:
 	arm.rot = arm.from_rot.slerp(rot, w)
 
 func _process(delta: float) -> void:
-	var camera := player.head.camera
-	global_transform = camera.global_transform
-	visible = not player.dead and not player.riding.active() # montado se ven las manos del cuerpo, en las riendas
+	global_transform = player.head.global_transform
+	visible = player.body.first_person and not player.dead and not player.riding.active() # montado se ven las manos del cuerpo, en las riendas
 	_time += delta
 	var k := 1.0 - exp(-12.0 * delta)
 
@@ -268,12 +275,15 @@ func _process(delta: float) -> void:
 	_air = lerpf(_air, 0.0 if player.is_on_floor() else clampf(player.velocity.y / 8.0, -1.0, 1.0), k * 0.6)
 	_dip = lerpf(_dip, 0.0, 1.0 - exp(-7.0 * delta))
 	_flinch = lerpf(_flinch, 0.0, 1.0 - exp(-10.0 * delta))
-	var moving := player.is_on_floor() and Vector2(player.velocity.x, player.velocity.z).length() > 0.6
-	_bob = lerpf(_bob, 1.0 if moving else 0.0, k * 0.7)
+	var pace := Vector2(local_vel.x, local_vel.z).length()
+	var weight := smoothstep(0.2, 3.6, pace) if player.is_on_floor() else 0.0
+	_bob = lerpf(_bob, weight * (0.36 if busy else 1.0), 1.0 - exp(-8.0 * delta))
 	var phase := player.stride * PI
 
-	var bob := Vector3(sin(phase) * 0.012, -absf(cos(phase)) * 0.014, 0.0) * _bob * (1.0 + _sprint)
-	var breathe := Vector3(0, sin(_time * 1.6) * 0.0035, 0)
+	# La muñeca sigue al apoyo con un retraso corto y sin picos al cambiar de pie.
+	var pulse := phase * 2.0 - 0.38
+	var bob := Vector3(sin(phase) * 0.012, -0.007 * (1.0 + cos(pulse)), sin(pulse) * 0.005) * _bob * (1.0 + _sprint)
+	var breathe := Vector3(0, sin(_time * 1.6) * 0.0035, cos(_time * 1.6) * 0.002) * (1.0 - _bob)
 	_rig.position = bob + breathe + Vector3(
 		_sway.x * 0.006 - _inertia.x * 0.0022,
 		-_sway.y * 0.006 - _air * 0.028 - _dip * 0.085 - _sprint * 0.05 - _flinch * 0.04,
@@ -282,6 +292,9 @@ func _process(delta: float) -> void:
 
 	for arm in arms:
 		_animate(arm, delta)
+		if arm.side < 0.0 and arm.weapon:
+			# El arco o escudo no debe torcer la mano que canaliza.
+			arm.weapon.visible = _prop == null and not (arm.clip.begins_with("spell_charge_") or arm.clip.begins_with("cast_") or arm.clip == &"ultimate")
 		# Corriendo el brazo bombea con el paso contrario y el arma queda para el mismo lado que siempre.
 		var pump := cos(phase + 0.25 + (0.0 if arm.side > 0.0 else PI)) * _sprint
 		var rot := arm.rot * Quaternion.from_euler(Vector3(deg_to_rad(10.0 * _sprint + 7.0 * pump), 0.0, 0.0))
@@ -356,9 +369,9 @@ func showing() -> Array[float]:
 ## Los brazos se dibujan con su propio FOV: el punto del mundo que coincide en pantalla.
 func _to_world_fov(at: Vector3) -> Vector3:
 	var cam := player.head.camera
-	var local := cam.global_transform.affine_inverse() * at
+	var local := player.head.global_transform.affine_inverse() * at
 	var k := tan(deg_to_rad(cam.fov) * 0.5) / tan(deg_to_rad(ViewmodelMeshes.FOV) * 0.5)
-	return cam.global_transform * Vector3(local.x * k, local.y * k, local.z)
+	return player.head.global_transform * Vector3(local.x * k, local.y * k, local.z)
 
 # --- GLB de brazos (opcional) ---
 
@@ -464,10 +477,10 @@ func _update_trail() -> void:
 	if arms[0].weapon == null or _kind != &"espada":
 		return
 	var cam := player.head.camera
-	var mid := cam.global_transform.affine_inverse() * _to_world_fov(arms[0].hand.global_transform * Vector3(0, 0.55, 0))
+	var mid := player.head.global_transform.affine_inverse() * _to_world_fov(arms[0].hand.global_transform * Vector3(0, 0.55, 0))
 	var k := tan(deg_to_rad(cam.fov) * 0.5) / tan(deg_to_rad(ViewmodelMeshes.FOV) * 0.5)
-	var blade := (cam.global_transform.affine_inverse().basis * arms[0].hand.global_basis.y).normalized()
+	var blade := (player.head.global_transform.affine_inverse().basis * arms[0].hand.global_basis.y).normalized()
 	blade = Vector3(blade.x * k, blade.y * k, blade.z).normalized()
 	var x := blade
 	var z := x.cross(Vector3.UP if absf(x.y) < 0.95 else Vector3.RIGHT).normalized()
-	_trail.global_transform = cam.global_transform * Transform3D(Basis(x, z.cross(x), z), mid)
+	_trail.global_transform = player.head.global_transform * Transform3D(Basis(x, z.cross(x), z), mid)

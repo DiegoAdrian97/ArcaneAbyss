@@ -1,5 +1,22 @@
 extends "res://tests/test_case.gd"
 
+func test_hunting_contracts() -> void:
+	GameSession.character.quests[&"m3_runa"] = {&"state": &"completada"}
+	var hunt := &"contrato_costillar"
+	var bulls := &"contrato_cimarrones"
+	ok(QuestService.start(hunt), "contrato de dos etapas")
+	ok(QuestService.start(bulls), "contrato de toros")
+	EventBus.enemy_killed.emit({"id": "toro_ceniza", "level": 10})
+	eq(QuestService.progress(hunt), 0, "no adelanta la segunda etapa")
+	eq(QuestService.progress(bulls), 1, "solo suma al objetivo actual")
+	for i in 3:
+		EventBus.enemy_killed.emit({"id": "fiera_monte", "level": 10})
+	eq(QuestService.current_step(hunt).target, &"toro_ceniza", "última presa")
+	EventBus.enemy_killed.emit({"id": "toro_ceniza", "level": 10})
+	eq(QuestService.state(hunt), &"completada", "caza completada")
+	eq(QuestService.state(bulls), &"completada", "toros completados")
+	ok(QuestService.start(bulls), "el tablón vuelve a ofrecerlo")
+
 func _step(id: String, type: StringName, target: StringName, count: int = 1) -> QuestStep:
 	var s := QuestStep.new()
 	s.id = StringName(id)
@@ -110,3 +127,57 @@ func test_settings() -> void:
 	eq(SettingsService.binding(&"habilidad_q"), "k:E", "persiste")
 	SettingsService.reset_section(&"controls")
 	eq(SettingsService.binding(&"habilidad_q"), "k:Q", "restaurado")
+
+func test_field_orders() -> void:
+	GameSession.character.quests[&"m5_custodio"] = {&"state": &"completada"}
+	for order: Array in [[&"contrato_vigilia", &"espectro", 20], [&"contrato_hierro", &"guardian", 12]]:
+		ok(QuestService.start(order[0]), "iniciar caza")
+		for i in int(order[2]):
+			GameSession.world.region = &"ciudad" if i % 2 else &"valle"
+			eq(QuestService.progress(order[0]), i, "progreso mundial")
+			EventBus.enemy_killed.emit({"id": "variante", "archetype": order[1], "level": 12})
+		eq(QuestService.state(order[0]), &"completada", "caza completa")
+
+func test_amparo_guardian() -> void:
+	GameSession.character.quests[&"m4_cripta"] = {&"state": &"completada"}
+	var sp := EnemySpawner.new()
+	sp.only_quest = &"v22_costillar"
+	sp.enemy_ids = [&"guardian_musgo"]
+	ok(QuestService.start(sp.only_quest), "aceptar Amparo")
+	for i in 3:
+		ok(not sp.wanted(), "el guardián espera")
+		QuestService.notify(&"interact", &"diente_coloso")
+	ok(sp.wanted(), "tercer diente")
+	QuestService.notify(&"kill", &"guardian_musgo")
+	ok(not sp.wanted(), "no reaparece en la decisión")
+	sp.free()
+
+func test_faro_sabotage() -> void:
+	GameSession.character.quests[&"a26_catalejos"] = {&"state": &"completada"}
+	var faro := (load("res://scenes/poi/faro_sin_mar.tscn") as PackedScene).instantiate()
+	var sp := faro.get_node("Spawner_faro_sabotaje") as EnemySpawner
+	ok(QuestService.start(&"a22_faro") and sp.wanted(), "saboteadores")
+	for i in 3:
+		QuestService.notify(&"kill", sp.enemy_ids[0])
+	eq(QuestService.current_step(&"a22_faro").target, &"lampara_faro", "defensa")
+	ok(not sp.wanted(), "sin refuerzos anteriores")
+	faro.free()
+
+func test_telescope_charge() -> void:
+	GameSession.character.quests[&"m6_agujas"] = {&"state": &"completada"}
+	ok(QuestService.start(&"a7_observatorio"), "aceptar observatorio")
+	QuestService.notify(&"reach", &"observatorio")
+	var siege := Siege.new()
+	siege.quest_id = &"telescopio_mayor"
+	siege.look = "telescopio"
+	tree.root.add_child(siege)
+	_nodes.append(siege)
+	var p := actor(Combatant.Faction.PLAYER)
+	var spec := SpellFactory.build(&"fuego", &"proyectil", &"ninguno", p)
+	siege.position.x = 50.0
+	EventBus.spell_cast.emit(spec, p)
+	eq(QuestService.progress(&"a7_observatorio"), 0, "lejos no carga")
+	siege.position.x = 3.0
+	for i in 3:
+		EventBus.spell_cast.emit(spec, p)
+	eq(QuestService.current_step(&"a7_observatorio").target, &"telescopio_mayor", "tres pulsos activan el telescopio")

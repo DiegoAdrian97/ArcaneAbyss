@@ -28,6 +28,7 @@ var stamina: float = 0.0
 var shield: float = 0.0
 var dead: bool = false
 ## Segundos de invulnerabilidad de esquiva restantes (lo fija quien esquiva).
+var benchmark_protected := false
 var dodge_time: float = 0.0
 var blocking: bool = false
 var block_started: float = -100.0

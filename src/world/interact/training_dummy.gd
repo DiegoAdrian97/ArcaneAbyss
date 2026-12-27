@@ -26,7 +26,7 @@ func _setup() -> void:
 		vfx(Color(0.8, 0.7, 0.4), 6, 1.2)
 		if h.element == &"gravedad" and is_instance_valid(h.source):
 			_tug(c.body(), h.source.world_position())
-		if not h.tags.has(&"dot"):
+		if String(uid).ends_with("muneco_practica") and not h.tags.has(&"dot"):
 			QuestService.notify(&"tutorial_action", &"golpear_muneco"))
 
 ## La gravedad lo arrastra hacia quien la tiró; está atado, así que vuelve.

@@ -21,6 +21,16 @@ static func parts(id: StringName) -> Dictionary:
 			_materials(m[0])
 	else:
 		out = KitFallback.make(id)
+	# Los huecos de mampostería rota son decorativos. Cerrar el núcleo de
+	# cada módulo hasta su borde superior, sin tapar puertas ni pasos secretos.
+	if id in [&"muro", &"muro_danado", &"muro_arco_ciego"]:
+		out.shapes.append([KitFallback.box_points(Vector3(0, 2.5, 0), Vector3(4, 5, 0.24)), false])
+	# Mantener los huecos de las puertas y la curvatura de las bóvedas.
+	if out.shapes.is_empty() or id in [&"techo_boveda", &"techo_plano"]:
+		for part: Array in out.meshes:
+			var faces := (part[0] as Mesh).get_faces()
+			if not faces.is_empty():
+				out.shapes.append([(part[1] as Transform3D) * faces, true])
 	_cache[id] = out
 	return out
 

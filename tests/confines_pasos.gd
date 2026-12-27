@@ -86,7 +86,7 @@ func _town() -> void:
 	await _touch(&"a26_catalejos", ["vista_faro", "vista_lago", "vista_este"])
 	await _tell_node(&"ulises", &"a26_catalejos", ["Miré desde los tres.", "El mar no está.", "Gracias, Ulises."])
 	await _ask_node(&"eliseo", &"a22_faro", ["¿Le pasa algo al faro?", "Vamos."])
-	await _touch(&"a22_faro", ["espejo_faro_1", "espejo_faro_2", "espejo_faro_3"])
+	await _hunt_at(&"a22_faro", &"saboteador_faro", pos_of("lampara_faro"), 35.0)
 	await _siege(&"a22_faro", "lampara_faro")
 	await _tell_node(&"eliseo", &"a22_faro", ["La lámpara está encendida.", "Dejala prendida."])
 

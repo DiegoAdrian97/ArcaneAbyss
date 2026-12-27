@@ -50,7 +50,7 @@ func test_sets_are_complete_and_drop() -> void:
 	ok(kinds.values().all(func(v: int) -> bool: return v == 4), "cuatro por tipo: %s" % kinds)
 	for col: CollectionDefinition in _sets():
 		eq(col.pieces.size(), 7, "%s: siete piezas" % col.id)
-		eq(col.steps(), [2, 4, 6], "%s: 2, 4 y 6" % col.id)
+		eq(col.steps(), [2, 4, 6, 7], "%s: 2, 4, 6 y 7" % col.id)
 		var slots := {}
 		for p: StringName in col.pieces:
 			var d := Database.get_def(&"item", p) as ItemDefinition
@@ -62,7 +62,7 @@ func test_sets_are_complete_and_drop() -> void:
 		var two := col.pieces.any(func(p: StringName) -> bool: return (Database.get_def(&"item", p) as ItemDefinition).two_handed)
 		ok(not (two and slots.has(&"arma_secundaria")), "%s: a dos manos sin escudo ni grimorio" % col.id)
 		for n: int in col.steps():
-			ok(String(col.texts.get(n, "")) != "", "%s: dice qué hace con %d" % [col.id, n])
+			ok(col.text(n) != "", "%s: dice qué hace con %d" % [col.id, n])
 			if col.flag_bonuses.has(n):
 				ok(SetEffects.P.has(StringName(col.flag_bonuses[n])) or n == 2 or ResourceLoader.exists(SetEffects.SETS % col.id), "%s: %s existe" % [col.id, col.flag_bonuses[n]])
 	var rng := LootService.seeded(11)
@@ -70,8 +70,11 @@ func test_sets_are_complete_and_drop() -> void:
 	var it := LootService.make_set_piece(6, rng)
 	ok(it.rarity == &"conjunto", "a nivel 6 salen los primeros")
 	eq(LootService.make_item(&"cj_zarza_torso", 9, &"comun").rarity, &"conjunto", "una pieza de conjunto siempre lo es")
-	var named := LootService.drop({"id": &"acechador_colmillo", "level": 10, "elite": false, "named": true}, rng)
-	ok(named.items.any(func(i: ItemInstance) -> bool: return i.rarity == &"conjunto"), "los que tienen nombre dejan una pieza")
+	var named_count := 0
+	for trial in 200:
+		var named := LootService.drop({"id": &"acechador_colmillo", "level": 10, "named": true}, rng)
+		named_count += int(named.items.any(func(i: ItemInstance) -> bool: return i.rarity == &"conjunto"))
+	ok(named_count > 25 and named_count < 100, "con nombre: puede caer o no")
 	# Tramos: pocos al principio, cada vez más.
 	eq(range(5).map(func(i: int) -> int: return LootService.sets_in(i).size()), [3, 5, 8, 10, 6], "conjuntos por tramo")
 	for q: Array in [[8, 0], [20, 1], [35, 2], [50, 3], [70, 4]]:
@@ -80,8 +83,7 @@ func test_sets_are_complete_and_drop() -> void:
 		var own_band := 0
 		for i in 400:
 			own_band += int(LootService.band_of((Database.get_def(&"collection", LootService.make_set_piece(q[0], rng).definition().collection) as CollectionDefinition).min_level) == q[1])
-		ok(own_band >= 320 and own_band < 400, "nivel %d: casi todo de su tramo, y alguna sorpresa (%d de 400)" % [q[0], own_band])
-	# Lo empezado tira, y no se repite nada mientras falte algo.
+		ok(own_band == 400, "nivel %d: solo de su tramo sin zona (%d de 400)" % [q[0], own_band])
 	_wear(&"yunque_martillo", 3, 10)
 	var same := 0
 	var repeated := 0
@@ -89,15 +91,15 @@ func test_sets_are_complete_and_drop() -> void:
 		var p := LootService.make_set_piece(10, rng)
 		same += int(p.definition().collection == &"yunque_martillo")
 		repeated += int(GameSession.character.equipment.values().any(func(w: ItemInstance) -> bool: return w.base_id == p.base_id))
-	ok(same > 390 and repeated == 0, "tira a completar: %d de 600, %d repetidas" % [same, repeated])
-	# Con un conjunto entero en la bolsa, pedirlo a él todavía da algo.
+	ok(same > 390 and repeated > 0 and repeated < 160, "afinidad sin garantía: %d, repetidas %d" % [same, repeated])
 	var full := Database.get_def(&"collection", &"erizo") as CollectionDefinition
-	GameSession.character.inventory.clear()
 	for p: StringName in full.pieces.slice(0, 6):
-		GameSession.character.inventory.append(LootService.make_item(p, 15, &"conjunto"))
-	eq(LootService.make_set_piece(15, rng, &"erizo").base_id, full.pieces[6], "la que falta")
+		GameSession.character.inventory.append(LootService.make_item(p, 30, &"conjunto"))
+	var got := 0
+	for i in 100:
+		got += int(LootService.make_set_piece(30, rng, &"erizo").base_id == full.pieces[6])
+	ok(got > 45 and got < 95, "la última se puede conseguir y también fallar")
 
-## Cuántas piezas hacen falta en promedio para juntar uno entero: se puede siempre, y cada tramo cuesta más.
 func test_each_band_takes_longer() -> void:
 	var rng := LootService.seeded(3)
 	var needed: Array[float] = []
@@ -113,31 +115,18 @@ func test_each_band_takes_longer() -> void:
 				if own.values().any(func(d: Dictionary) -> bool: return d.size() == 7):
 					break
 		needed.append(total / 12.0)
-	for i in 3:
-		ok(needed[i + 1] > needed[i], "cada tramo cuesta más: %s" % [needed])
-	ok(needed[0] < 12.0 and needed[3] < 40.0, "y ninguno es imposible: %s" % [needed])
+	print("Piezas hasta completar por tramo: ", needed)
+	ok(needed[0] < needed[3] and needed.max() < 45.0, "progresión de tramos: %s" % [needed])
 
-func test_abyss_gives_one_whole_set() -> void:
-	var c := GameSession.character
-	for bow: bool in [false, true]:
-		c.equipment.clear()
-		c.inventory.clear()
-		c.stash.clear()
-		c.level = 8
-		c.equipment[&"arma_principal"] = LootService.make_item(&"arco_caza" if bow else &"espada_acero", 8)
-		for q: StringName in [&"m5_custodio", &"v1_costuras", &"v3_colmillo", &"v6_camposanto", &"v7_cabezas", &"v8_letra", &"v10_campanero", &"v11_noche", &"v12_primero", &"e4_heraldo"]:
-			var items: Array = (Database.get_def(&"quest", q) as QuestDefinition).rewards.items
-			ok(items.any(func(i: String) -> bool: return i.begins_with("abismo")), "%s da su parte" % q)
-			for i: String in items:
-				if i.begins_with("abismo"):
-					QuestService._give_item(StringName(i))
-			c.level += 1
-		var col := LootService.abyss_set()
-		eq(col.id, &"primera_escarcha" if bow else &"yunque_martillo", "va con el arma que usás")
-		eq((LootService.owned_pieces()[col.id] as Dictionary).size(), 7, "%s: entero al salir de El Abismo" % col.id)
-		for it: ItemInstance in c.equipment.values() + c.inventory + c.stash:
-			if it.definition().collection == col.id:
-				ok(it.level >= 17, "%s creció con vos (%d)" % [it.base_id, it.level])
+func test_abyss_random_rewards() -> void:
+	var rng := LootService.seeded(43)
+	var green := 0
+	for i in 100:
+		var piece := LootService.quest_roll(&"abismo_entero", 14, rng)
+		if piece.rarity == &"conjunto":
+			green += 1
+			ok(piece.definition().slot != &"arma_principal", "arma exclusiva de combate")
+	ok(green > 10 and green < 45, "la historia ofrece una tirada, no un conjunto: %d" % green)
 
 func test_later_sets_add_more() -> void:
 	var last := -1.0

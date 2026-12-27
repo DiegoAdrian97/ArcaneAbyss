@@ -348,11 +348,7 @@ func observatorio() -> Node3D:
 		var at := c + Vector2(cos(a), sin(a)) * 15.0
 		if at.distance_to(c + Vector2(-13, -12)) > 7.0:
 			kit.piece(p, [["columna_a", "columna_b", "pilar_roto"][i % 3]], at.x, at.y, a, func() -> Node3D: return kit.block(Vector3(0.9, 3.0, 0.9), "piedra_tallada"))
-	for i in 3:
-		var a := TAU * i / 3.0 + 0.6
-		kit.quest(p, "lente_observatorio_%d" % (i + 1), "lente", c.x + cos(a) * 10.5, c.y + sin(a) * 10.5, 0.0, "", "lente_observatorio")
-	kit.siege(p, "telescopio_mayor", "telescopio", c.x, c.y, [["adepto_circulo", "adepto_circulo", "espectro_vacio"], ["hechicero_vacio", "hechicero_vacio", "adepto_circulo", "espectro_vacio"],
-		["guardian_vacio", "adepto_circulo", "adepto_circulo", "espectro_vacio"]], 25, Vector3.ZERO, 11.0)
+	kit.siege(p, "telescopio_mayor", "telescopio", c.x, c.y, [["alabardero_laton", "bobinador"], ["bobinador", "bobinador", "adepto_circulo"], ["alabardero_laton", "alabardero_laton", "bobinador"]], 25, Vector3.ZERO, 11.0)
 	kit.note(p, "nota_07", c.x + 6.0, c.y + 7.0)
 	kit.light(p, Color(0.65, 0.45, 1.0), 2.0, 18.0, c.x, c.y, 5.0)
 	kit.chest(p, "secreto_observatorio", c.x - 8.5, c.y - 14.0, 0.6, "oculto", 26)

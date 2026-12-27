@@ -434,9 +434,7 @@ func region_card(id: StringName) -> void:
 		_drop(_land)
 	var def := Database.get_def(&"region", id) as RegionDefinition
 	var levels := "Niveles %d a %d" % [def.level_min, def.level_max] if def else ""
-	var loot := LootService.zone_table(id)
-	if loot and loot.loot_max > 0:
-		levels += ", botín hasta el %d" % loot.loot_max
+	levels += " · Botín según el nivel del enemigo"
 	_land = _card(def.display_name if def else UiKit.REGION_NAMES.get(id, String(id).capitalize()), levels, UiKit.BRASS)
 
 ## Con un diálogo abierto el HUD está tapado y el aviso espera: aparece al cerrarlo.

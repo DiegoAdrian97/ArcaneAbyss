@@ -121,18 +121,28 @@ func cast(spec: SpellSpec, origin: Vector3, dir: Vector3, charge: float = 1.0) -
 	charge = minf(charge, affordable_charge(spec))
 	var cost := cost_of(spec) * Formulas.charge_cost(charge)
 	var s := hooks.modify(spec)
-	s.spent = cost
 	s.damage *= charge
 	s.shield *= charge
 	if c.gear:
 		c.gear.prepare(s)
 		if cost > c.mana:
 			s = c.gear.pay_blood(s, cost - c.mana)
-	if cost > 0.0:
-		c.spend_mana(minf(cost, c.mana))
+	s.spent = minf(cost, c.mana)
+	if s.spent > 0.0:
+		c.spend_mana(s.spent)
+	if s.absorb > 0.0:
+		s.start_absorption(c)
 	if not free_mode:
 		cooldowns[s.key] = s.cooldown
 		_full_cooldown[s.key] = s.cooldown
+		# Cambiar de elemento permite rotar, pero no encadenar seis novas de golpe.
+		var shared := SpellFactory.shared_cooldown(s)
+		if shared > 0.0:
+			for element in SpellFactory.ELEMENTS:
+				var variant_key := SpellFactory.make_key(element, s.form, s.modifier)
+				if cooldown_left(variant_key) < shared:
+					cooldowns[variant_key] = shared
+					_full_cooldown[variant_key] = 0.0
 		var speed := c.stats.get_stat(&"vel_lanzamiento")
 		recovery = BASE_RECOVERY * 100.0 / (speed if speed > 0.0 else 100.0)
 	_launch(s, origin, dir)

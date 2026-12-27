@@ -17,19 +17,21 @@ void vertex() {
 	h = clamp((VERTEX.y - root.y) / altura, 0.0, 1.0);
 	float bend = h * h;
 	vec2 dir = g_viento.xy;
-	float wave = ruido(root.xz * 0.045 - dir * TIME * 0.16).r;
-	float sway = sin(TIME * 2.3 + root.x * 0.9 + root.z * 0.7) * 0.25 + wave * 1.6 - 0.45;
+	float wave = frente_viento(root.xz, TIME);
+	float sway = sin(TIME * 2.3 + root.x * 0.9 + root.z * 0.7) * 0.21 + wave * (0.58 + 0.32 * g_viento.w) - 0.09;
 	VERTEX.xz += dir * sway * g_viento.z * viento * bend * altura * 0.55;
 	vec2 away = root.xz - g_jugador_pos.xz;
 	float d = length(away);
-	float push = smoothstep(1.3, 0.25, d) * step(abs(root.y - g_jugador_pos.y), 2.0);
+	float push = (1.0 - smoothstep(0.25, 1.3, d)) * step(abs(root.y - g_jugador_pos.y), 2.0);
 	VERTEX.xz += away / max(d, 0.001) * push * bend * 0.55;
 	VERTEX.y -= push * bend * altura * 0.5;
 	// Shrink into the ground instead of popping at the draw distance.
-	float fade = 1.0 - smoothstep(g_pasto_dist * 0.65, g_pasto_dist, distance(root.xz, CAMERA_POSITION_WORLD.xz));
+	float fade = 1.0 - smoothstep(g_pasto_dist * 0.65, max(0.01, g_pasto_dist), distance(root.xz, CAMERA_POSITION_WORLD.xz));
 	VERTEX = mix(root, VERTEX, fade);
-	NORMAL = normalize(vec3(dir.x * sway * 0.15, 1.0, dir.y * sway * 0.15));
+	NORMAL = normalize(vec3(dir.x * sway * 0.15 * g_viento.z, 1.0, dir.y * sway * 0.15 * g_viento.z));
 	tint = mix(vec3(1.0), INSTANCE_CUSTOM.rgb * 2.0, step(0.001, INSTANCE_CUSTOM.a));
+	float meadow = ruido(root.xz * 0.064).g;
+	tint *= mix(vec3(0.72, 0.85, 0.98), vec3(1.34, 1.12, 0.70), smoothstep(0.2, 0.8, meadow));
 }
 
 void fragment() {
@@ -48,5 +50,5 @@ void fragment() {
 	ROUGHNESS = 0.9;
 	AO = mix(0.35, 1.0, h);
 	AO_LIGHT_AFFECT = 0.7;
-	BACKLIGHT = alb * 0.7;
+	BACKLIGHT = alb * (0.26 + 0.54 * h) * (1.0 - cover * 0.7);
 }

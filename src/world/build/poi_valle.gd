@@ -620,6 +620,8 @@ func rastros() -> Node3D:
 func salida_sur() -> Node3D:
 	var p := _poi("SalidaSur", 0, 360)
 	var rubble := kit.group(p, "Derrumbe")
+	# Los hijos de este grupo se colocan en coordenadas de la region.
+	rubble.position = -p.position
 	for i in 34:
 		var x := -9.0 + (i % 9) * 2.25 + kit.rng.randf_range(-1.2, 1.2)
 		var z := 365.0 + (i / 9) * 2.0 + kit.rng.randf_range(-1.0, 1.0)

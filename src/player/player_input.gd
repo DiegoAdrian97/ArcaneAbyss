@@ -43,7 +43,11 @@ func _ui_open() -> bool:
 	return ui != null and ui.call(&"is_open")
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _ui_open():
+	if _ui_open() or player.combatant.benchmark_protected:
+		return
+	if event.is_action_pressed(&"cambiar_camara") and not player.dead:
+		player.head.third_person = not player.head.third_person
+		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -63,7 +67,7 @@ func build_command(delta: float) -> PlayerCommand:
 	cmd.tick = _tick
 	cmd.yaw = player.look_yaw
 	cmd.pitch = player.look_pitch
-	if _ui_open():
+	if _ui_open() or player.combatant.benchmark_protected:
 		_secondary_toggle = false
 		_skill_toggles = 0
 		_shift_held = 0.0

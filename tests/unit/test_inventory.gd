@@ -2,6 +2,24 @@ extends "res://tests/test_case.gd"
 
 var _rng := LootService.seeded(5)
 
+func test_bag_filters() -> void:
+	var sword := _give(&"espada_hierro")
+	var potion := _give(&"pocion_vida")
+	var screen := (load("res://src/ui/inventario.gd") as GDScript).new() as UiScreen
+	tree.root.add_child(screen)
+	_nodes.append(screen)
+	screen.set(&"_selected", sword.uid)
+	screen.set(&"_search", "pocion")
+	screen.call(&"_fill_grid")
+	eq(screen.get(&"_selected"), potion.uid, "selección visible sin tilde")
+	screen.set(&"_search", "")
+	screen.set(&"_status", &"fav")
+	screen.call(&"_fill_grid")
+	eq(screen.get(&"_selected"), "", "sin resultados, sin selección oculta")
+	InventoryService.set_favorite(sword.uid, true)
+	screen.call(&"_fill_grid")
+	eq(screen.get(&"_selected"), sword.uid, "favorito")
+
 func _give(id: StringName, rarity: StringName = &"comun", legendary: StringName = &"") -> ItemInstance:
 	var it := LootService.make_item(id, 1, rarity, _rng, legendary)
 	InventoryService.add(it)

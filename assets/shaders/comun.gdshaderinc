@@ -13,6 +13,12 @@ vec4 ruido(vec2 uv) {
 	return texture(g_ruido, uv);
 }
 
+// La misma ráfaga recorre el prado y las copas. Solo se evalúa por vértice.
+float frente_viento(vec2 root, float seconds) {
+	float phase = dot(root, g_viento.xy) * 0.22 - seconds * 0.98;
+	return smoothstep(-0.65, 0.96, sin(phase));
+}
+
 vec3 region_tint(vec3 albedo, float amount) {
 	return albedo * mix(vec3(1.0), g_color_region.rgb * 2.0, amount);
 }
@@ -41,20 +47,24 @@ void accumulate(vec3 w, float up, float mask, float amount, inout vec3 albedo, i
 	vec3 moss = mix(vec3(0.030, 0.052, 0.018), vec3(0.105, 0.135, 0.040), fine);
 	vec3 snow = mix(vec3(0.55, 0.62, 0.72), vec3(0.80, 0.84, 0.90), fine);
 	vec3 ash = mix(vec3(0.10, 0.092, 0.088), vec3(0.22, 0.205, 0.19), fine);
+	moss *= mix(vec3(0.72, 0.83, 0.93), vec3(1.32, 1.15, 0.76), n.g);
+	snow *= mix(vec3(0.83, 0.91, 1.0), vec3(1.07, 1.02, 0.96), n.b);
 	vec3 col = (moss * g_musgo + snow * g_nieve + ash * g_ceniza) / sum;
 	albedo = mix(albedo, col, cover);
 	rough = mix(rough, (0.95 * g_musgo + 0.5 * g_nieve + 1.0 * g_ceniza) / sum, cover);
 }
 
 // Rain: darker, glossier, puddles on flat ground. Returns puddle factor.
-float wetness(vec3 w, float up, float amount, inout vec3 albedo, inout float rough) {
+float wetness(vec3 w, float up, float amount, float pocket, inout vec3 albedo, inout float rough) {
 	float h = g_humedad * amount;
 	if (h <= 0.001) return 0.0;
 	float expo = clamp(up * 0.5 + 0.7, 0.0, 1.0);
 	albedo *= mix(1.0, 0.6, h * expo);
 	rough = mix(rough, min(rough, 0.3), h * expo);
-	float p = smoothstep(0.52, 0.62, ruido(w.xz * 0.11).b) * smoothstep(0.93, 0.99, up) * smoothstep(0.3, 0.8, h);
+	vec4 pool = ruido(w.xz * 0.11);
+	float level = pool.b + (pool.a - 0.5) * 0.14 + pocket * 0.12;
+	float p = smoothstep(0.59, 0.68, level) * smoothstep(0.93, 0.99, up) * smoothstep(0.3, 0.8, h);
 	albedo *= mix(1.0, 0.55, p);
-	rough = mix(rough, 0.03, p);
+	rough = mix(rough, 0.06 + pool.a * 0.045, p);
 	return p;
 }

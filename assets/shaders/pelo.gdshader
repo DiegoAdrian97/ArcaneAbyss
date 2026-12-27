@@ -51,6 +51,9 @@ void light() {
 	DIFFUSE_LIGHT += dif * luz;
 	vec3 h = normalize(LIGHT + VIEW);
 	float th = dot(normalize(hebra + NORMAL * veta * 0.7), h);
-	float s = pow(max(1.0 - th * th, 0.0), 40.0);
+	float s = pow(max(1.0 - th * th, 0.0), 48.0);
+	// Reflejo ancho desplazado hacia las puntas, sobre el brillo fino.
+	float broad = pow(max(1.0 - (th + 0.21) * (th + 0.21), 0.0), 14.0);
+	s = 0.78 * s + 0.28 * broad;
 	SPECULAR_LIGHT += s * clamp(nl + 0.3, 0.0, 1.0) * luz * (ALBEDO * 1.2 + 0.004) * 0.55;
 }

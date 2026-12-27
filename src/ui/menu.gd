@@ -69,7 +69,8 @@ func _fill() -> void:
 		b.custom_minimum_size.x = 420
 		b.size_flags_horizontal = SIZE_SHRINK_BEGIN
 		left.add_child(b)
-	left.add_child(UiKit.spacer(Vector2(1, 30)))
+	var version := String(ProjectSettings.get_setting("application/config/version", ""))
+	left.add_child(UiKit.label("v" + version, 16, UiKit.BRASS))
 	if panel != "":
 		row.add_child(UiKit.spacer())
 		var frame := UiFrame.new(36.0, 0.0)

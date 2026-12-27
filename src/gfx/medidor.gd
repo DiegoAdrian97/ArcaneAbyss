@@ -44,13 +44,15 @@ func _correr() -> void:
 	_anotar("Calidad elegida sola: %s" % GfxQuality.detect())
 	var t := Time.get_ticks_msec()
 	await SceneRouter.start_game(0)
+	World.current.player.combatant.benchmark_protected = true
 	_anotar("Carga del valle: %.1f s" % ((Time.get_ticks_msec() - t) / 1000.0))
 	EventBus.combat_state_changed.emit(false)
+	await _settle_world()
 	if OS.get_cmdline_user_args().has("--solo-desglose"):
 		await _desglose(1.0)
 		get_tree().quit()
 		return
-	for q: String in (["mac", "bajo", "medio"] if OS.get_name() == "macOS" else ["alto", "ultra", "medio"]):
+	for q: String in (["mac", "bajo", "medio"] if OS.get_name() == "macOS" else ["alto", "ultra", "medio", "bajo"]):
 		await _pasada(q, false)
 	await _pasada("auto", true)
 	await _cripta()
@@ -76,10 +78,23 @@ func _ubicar(v: String) -> void:
 	p.look_yaw = deg_to_rad(d[2])
 	p.look_pitch = 0.0
 
-## Apaga de a una cosa para saber qué cuesta cada una en esta placa.
+## Separar la carga inicial y el armado de la región vecina de los FPS sostenidos.
+func _settle_world() -> void:
+	var continent := World.current.continent
+	if not is_instance_valid(continent):
+		return
+	var expected := Continent.built().size()
+	var start := Time.get_ticks_msec()
+	cartel.text = "Estabilizando el mundo abierto"
+	while continent.regions.size() < expected and Time.get_ticks_msec() - start < 90000:
+		await get_tree().process_frame
+	_anotar("Regiones listas %d/%d en %.1f s adicionales" % [continent.regions.size(), expected, (Time.get_ticks_msec() - start) / 1000.0])
+
 func _desglose(segundos: float) -> void:
 	if World.current.level_root == null or not World.current.level_root.has_method(&"height_at"):
 		await SceneRouter.goto_region(&"valle")
+	World.current.player.combatant.benchmark_protected = true
+	await _settle_world()
 	_libre("alto", false)
 	var raiz := World.current.level_root
 	var aire := raiz.find_children("*", "Atmosphere", true, false)[0] as Atmosphere
@@ -91,8 +106,25 @@ func _desglose(segundos: float) -> void:
 	var sombra := func(on: bool) -> void:
 		aire.sun.shadow_enabled = on
 		aire.moon.shadow_enabled = on
+	# Aislar el costo de simular enemigos manteniendo visibles sus modelos.
+	var saved: Dictionary = {}
+	var simulation := func(on: bool) -> void:
+		if on:
+			for unit: Variant in saved:
+				if is_instance_valid(unit):
+					unit.process_mode = saved[unit][0]
+					if unit.nav:
+						unit.nav.avoidance_enabled = saved[unit][1]
+			saved.clear()
+			return
+		for unit: Enemy in get_tree().get_nodes_in_group(&"enemies"):
+			saved[unit] = [unit.process_mode, unit.nav != null and unit.nav.avoidance_enabled]
+			unit.process_mode = Node.PROCESS_MODE_DISABLED
+			if unit.nav:
+				unit.nav.avoidance_enabled = false
 	var pruebas := {
 		"todo": [func() -> void: pass, func() -> void: pass],
+		"sin simulación enemiga": [simulation.bind(false), simulation.bind(true)],
 		"sin sombras": [sombra.bind(false), sombra.bind(true)],
 		"sin arboles": [ver.bind(arboles, false), ver.bind(arboles, true)],
 		"sin pasto": [ver.bind(pasto, false), ver.bind(pasto, true)],
@@ -103,12 +135,12 @@ func _desglose(segundos: float) -> void:
 	for v: String in ["bosque", "fractura"]:
 		_anotar("\n== desglose %s (alto)" % v)
 		_ubicar(v)
-		await get_tree().create_timer(2.0).timeout
+		await get_tree().create_timer(4.0).timeout
 		aire.set_process(false) # si no, vuelve a prender la sombra de la luna en cada cuadro
 		for k: String in pruebas:
 			cartel.text = "Desglose %s · %s" % [v, k]
 			(pruebas[k][0] as Callable).call()
-			await get_tree().create_timer(0.7).timeout
+			await get_tree().create_timer(1.6).timeout
 			_fila(k, await GfxQuality.benchmark(segundos))
 			(pruebas[k][1] as Callable).call()
 		aire.set_process(true)
@@ -120,13 +152,14 @@ func _pasada(q: String, dinamica: bool) -> void:
 		cartel.text = "Midiendo %s · %s" % [q, v]
 		_ubicar(v)
 		var p := World.current.player
-		await get_tree().create_timer(2.5).timeout
+		await get_tree().create_timer(4.0).timeout
 		create_tween().tween_method(func(a: float) -> void: p.look_yaw = a, p.look_yaw, p.look_yaw + PI * 0.6, 4.0)
 		_fila(v, await GfxQuality.benchmark(4.0))
 
 func _cripta() -> void:
 	cartel.text = "Midiendo cripta y combate"
 	await SceneRouter.goto_dungeon({&"id": &"cripta_fractura", &"active": true, &"seed": 7, &"stratum": 0, &"depth": 1, &"modifiers": []})
+	World.current.player.combatant.benchmark_protected = true
 	_anotar("\n== cripta y combate")
 	for q: String in ["alto", "auto"]:
 		_libre(q, q == "auto")
@@ -134,7 +167,6 @@ func _cripta() -> void:
 		_fila("cripta " + q, await GfxQuality.benchmark(4.0))
 		var p := World.current.player
 		var frente: Vector3 = -Basis(Vector3.UP, p.look_yaw).z
-		p.combatant.stats.add_mod(&"medicion", &"vida_max", 1e6, StatBlock.FLAT)
 		p.combatant.refill()
 		for i in 5:
 			EnemyFactory.spawn([&"acechador", &"esbirro_oseo", &"hechicero", &"guardian", &"espectro"][i], 1,
@@ -154,6 +186,11 @@ func _lanzar(p: Player, fin: int) -> void:
 		await get_tree().create_timer(0.45).timeout
 
 func _fila(nombre: String, r: Dictionary) -> void:
+	if World.current.player.dead:
+		_anotar("MEDICIÓN INVÁLIDA por muerte en " + nombre)
+		get_tree().quit(1)
+		return
+	_anotar("Enemigos cargados %d · límite de shader %d" % [get_tree().get_node_count_in_group(&"enemies"), ProjectSettings.get_setting("rendering/limits/global_shader_variables/buffer_size")])
 	_anotar("%-16s %6.1f fps · peor 1%% %6.1f · GPU %5.1f ms · CPU %4.1f ms · escala %.2f · dibujos %d · %.2f M tris · VRAM %d MB" % [nombre,
 		r.avg_fps, r.low_1_fps, r.gpu_ms, r.cpu_ms, r.escala, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
 		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6,

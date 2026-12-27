@@ -7,7 +7,7 @@ const FASTEST := 2.7 ## zancadas por segundo: más, y las patas son un borrón
 var id: StringName
 var anim: AnimationPlayer
 var _clip: StringName
-var _once := 0.0
+var _once := false
 var _skeleton: Skeleton3D
 var _back := -1
 
@@ -31,15 +31,12 @@ func once(clip: StringName, speed := 1.0) -> void:
 	if not has(clip):
 		return
 	_clip = clip
-	_once = anim.get_animation(clip).length / speed
+	_once = true
 	anim.speed_scale = 1.0
 	anim.play(clip, 0.12, speed)
 
 ## El andar que corresponde a esa velocidad, con las patas a ritmo.
-func gait(speed: float, delta: float, charging := false) -> void:
-	_once -= delta
-	if _once > 0.0:
-		return
+func gait(speed: float, _delta: float, charging := false) -> void:
 	var v := absf(speed)
 	var clip: StringName = &"idle"
 	if v > 0.4:
@@ -56,9 +53,13 @@ func gait(speed: float, delta: float, charging := false) -> void:
 	loop(clip, pace)
 
 func loop(clip: StringName, pace := 1.0) -> void:
-	if _once > 0.0 or not has(clip):
+	if not has(clip):
 		return
-	if _clip != clip:
+	# En vuelo no se llama a gait. El propio reproductor sabe si termino el gesto.
+	if _once and anim.is_playing() and anim.current_animation == _clip:
+		return
+	_once = false
+	if _clip != clip or not anim.is_playing():
 		_clip = clip
 		anim.play(clip, 0.25)
 	anim.speed_scale = pace

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="huellas"]
+script = ExtResource("2_step")
+id = &"huellas"
+text = "Cazá dos toros cimarrones en el valle"
+type = &"kill"
+target = &"toro_ceniza"
+count = 2
+
+[resource]
+script = ExtResource("1_def")
+act = 0
+region = &"valle"
+level = 10
+steps = Array[ExtResource("2_step")]([SubResource("huellas")])
+rewards = {"resources": {"oro": 240, "hierba": 5}, "xp": 880}
+prerequisites = Array[StringName]([&"m3_runa"])
+repeatable = true
+id = &"contrato_cimarrones"
+display_name = "Caza: Huellas en la ceniza"
+description = "El corral amaneció abierto y el bebedero, partido en dos. Buscá las pezuñas negras al norte del valle."

@@ -24,3 +24,10 @@ func test_ethereal_spectre_stays_visible() -> void:
 	e._set_ethereal(false)
 	eq(e.tint, solid, "vuelve a su color")
 	e.free()
+
+func test_agujas_units() -> void:
+	for id: StringName in [&"alabardero_laton", &"bobinador", &"saboteador_faro"]:
+		var e := EnemyFactory.spawn(id, 26, Vector3.ZERO)
+		ok(e != null and e.model != null and e.def.attacks.size() >= 2, "enemigo de Las Agujas " + id)
+		if e:
+			e.free()

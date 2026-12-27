@@ -20,6 +20,12 @@ var _dance: Array[Vector4] = []
 var _garden := Vector3.ZERO
 var _tick := 0.0
 var _rng := RandomNumberGenerator.new()
+var _raptors: MultiMeshInstance3D
+var _orbit := 0.0
+var _sky: MultiMeshInstance3D
+var _flight_time := 0.0
+var _crossing := 0.0
+var _heading := Vector3.FORWARD
 
 static var _bird: ArrayMesh
 
@@ -31,6 +37,21 @@ func _ready() -> void:
 		set_process(false)
 		return
 	_data = terrain.data
+	# Aprovechar claros verificados, sin poblar pueblos ni duplicar manadas cercanas.
+	herds = herds.duplicate()
+	for meadow in meadows:
+		var spot := Vector2(meadow.x, meadow.y)
+		if meadow.z < 7.5 or _data.normal_at(spot.x, spot.y).y < 0.94:
+			continue
+		if not _data.surface.is_empty() and _data.surface[_data.index_at(spot.x, spot.y)] != 0:
+			continue
+		var free_range := true
+		for herd in herds:
+			if spot.distance_squared_to(herd.at) < 52.0 * 52.0:
+				free_range = false
+				break
+		if free_range:
+			herds.append({"at": spot, "kind": &"potro" if herds.size() % 3 == 1 else &"ciervo", "n": 3, "r": 6.0})
 
 
 func _process(delta: float) -> void:
@@ -39,6 +60,16 @@ func _process(delta: float) -> void:
 		return
 	var here := to_local(p.global_position)
 	var at := Vector2(here.x, here.z)
+	if maxf(absf(at.x), absf(at.y)) > (_data.size - 1) * 0.5 + FAR:
+		for key: String in _live:
+			(_live[key].node as Node).queue_free()
+		_live.clear()
+		if _motes:
+			_motes.emitting = false
+		for swarm: Node3D in [_sky, _raptors, _butterflies]:
+			if swarm:
+				swarm.visible = false
+		return
 	_tick -= delta
 	if _tick <= 0.0:
 		_tick = 0.5
@@ -50,6 +81,86 @@ func _process(delta: float) -> void:
 		else:
 			_flock(g, at, delta)
 	_flutter(at, delta)
+	if maxf(absf(at.x), absf(at.y)) <= (_data.size - 1) * 0.5:
+		_overflight(at, delta)
+		_soar(at, delta)
+	else:
+		if _raptors != null:
+			_raptors.visible = false
+		if _sky != null:
+			_sky.visible = false
+
+# Una pareja planea sobre un claro fijo mientras el jugador atraviesa la zona.
+func _soar(at: Vector2, delta: float) -> void:
+	_orbit += delta
+	if _night() or GameSession.world.weather == &"tormenta":
+		if _raptors != null:
+			_raptors.visible = false
+		return
+	if _raptors == null or not _raptors.visible:
+		if _tick < 0.49:
+			return
+		for meadow in meadows:
+			var center := Vector2(meadow.x, meadow.y)
+			if center.distance_to(at) > 105.0:
+				continue
+			if _raptors == null:
+				_raptors = _swarm(2, 0.0)
+				add_child(_raptors)
+			_raptors.position = _floor(center) + Vector3.UP * 35.0
+			_raptors.visible = true
+			break
+	if _raptors == null or not _raptors.visible:
+		return
+	var origin := _raptors.position
+	var distance := Vector2(origin.x, origin.z).distance_to(at)
+	if distance > 145.0:
+		_raptors.visible = false
+		return
+	for i in 2:
+		var phase := _orbit * (0.29 + i * 0.04) + i * PI
+		var radial := Vector3(cos(phase), 0.0, sin(phase))
+		var pos := radial * (24.0 + i * 7.0)
+		pos.y = maxf(_data.height_at(origin.x + pos.x, origin.z + pos.z) + 12.0 - origin.y, 5.0 * i + 2.5 * sin(phase * 0.7))
+		var bank := Basis.looking_at(radial.cross(Vector3.UP)) * Basis(Vector3.FORWARD, 0.29)
+		var size := 2.1 * (1.0 - smoothstep(110.0, 145.0, distance))
+		_raptors.multimesh.set_instance_transform(i, Transform3D(bank.scaled(Vector3.ONE * size), pos))
+		_raptors.multimesh.set_instance_color(i, Color("483a32"))
+		_raptors.multimesh.set_instance_custom_data(i, Color(0.4 * i, smoothstep(0.65, 0.95, sin(phase * 2.4)), 0.0, 0.14))
+
+
+func _overflight(at: Vector2, delta: float) -> void:
+	_crossing -= delta
+	if _crossing <= 0.0 and not _night() and GameSession.world.weather != &"tormenta":
+		if _sky == null:
+			_sky = _swarm(7, 0.0)
+			add_child(_sky)
+		_crossing = _rng.randf_range(38.0, 73.0)
+		_flight_time = 0.0
+		_heading = Vector3.FORWARD.rotated(Vector3.UP, _rng.randf_range(-PI, PI))
+		_sky.position = _floor(at) - _heading * 84.0 + Vector3.UP * 29.0
+		_sky.rotation.y = atan2(-_heading.x, -_heading.z)
+		_sky.visible = true
+		for i in 7:
+			_sky.multimesh.set_instance_color(i, Color("393b43").lightened(0.025 * i))
+	if _sky == null or not _sky.visible:
+		return
+	_flight_time += delta
+	if _flight_time >= 24.0:
+		_sky.visible = false
+		return
+	_sky.position += _heading * delta * 7.0
+	var floor_y := _data.height_at(_sky.position.x, _sky.position.z)
+	_sky.position.y = maxf(floor_y + 15.0, move_toward(_sky.position.y, floor_y + 29.0, delta * 2.5))
+	var fade := smoothstep(0.0, 2.0, minf(_flight_time, 24.0 - _flight_time))
+	for i in 7:
+		var rank := float((i + 1) / 2)
+		var phase := _flight_time * 1.15 - rank * 0.62 + i * 0.14
+		var offset := Vector3(rank * (2.2 if i % 2 else -2.2), 0.48 * sin(phase), rank * 1.65 + 0.28 * cos(phase))
+		var wings := smoothstep(-0.42, 0.18, sin(phase))
+		var bank := Basis(Vector3.FORWARD, 0.13 * cos(phase)).scaled(Vector3.ONE * (1.35 * fade))
+		_sky.multimesh.set_instance_transform(i, Transform3D(bank, offset))
+		_sky.multimesh.set_instance_custom_data(i, Color(i * 0.13, wings, 0.0, 0.19))
 
 
 func _night() -> bool:
@@ -61,10 +172,18 @@ func _census(at: Vector2) -> void:
 		if (_live[key].home as Vector2).distance_to(at) > FAR:
 			(_live[key].node as Node).queue_free()
 			_live.erase(key)
+	var active := 0
+	for key: String in _live:
+		if key.begins_with("m"):
+			active += (_live[key].animals as Array).size()
 	for i in herds.size():
+		if active >= 12:
+			break
 		var key := "m%d" % i
 		if not _live.has(key) and _inside(herds[i].at, at):
-			_live[key] = _make_herd(herds[i])
+			var group := herds[i].duplicate()
+			group.n = mini(int(group.n) + 1, 12 - active)
+			_live[key] = _make_herd(group)
 			return # de a una por vez
 	for i in flocks.size():
 		var key := "b%d" % i
@@ -129,7 +248,7 @@ func _herd(g: Dictionary, player: Vector2, delta: float) -> void:
 	for a: Dictionary in g.animals:
 		if (a.at as Vector2).distance_to(player) < SCARE and g.scared <= 0.0:
 			g.scared = 7.0
-			g.away = ((g.home as Vector2) - player).normalized()
+			g.away = ((a.at as Vector2) - player).normalized()
 			for b: Dictionary in g.animals:
 				b.rest = _rng.randf_range(0.0, 0.5)
 				b.goal = (b.at as Vector2) + (g.away as Vector2).rotated(_rng.randf_range(-0.6, 0.6)) * _rng.randf_range(34.0, 50.0)
@@ -153,7 +272,8 @@ func _herd(g: Dictionary, player: Vector2, delta: float) -> void:
 			var step := Vector2(-sin(look.rotation.y), -cos(look.rotation.y)) * float(a.speed) * delta
 			var next: Vector2 = a.at + step
 			var climb := _data.height_at(next.x, next.y) - _data.height_at(a.at.x, a.at.y)
-			if absf(climb) > step.length() * 1.3 + 0.02: # pared o barranco: por otro lado
+			var water := not _data.surface.is_empty() and _data.surface[_data.index_at(next.x, next.y)] == 4
+			if water or absf(climb) > step.length() * 1.3 + 0.02: # pared o barranco: por otro lado
 				a.goal = (a.at as Vector2) + to.rotated(1.2 if look.get_instance_id() % 2 else -1.2)
 			else:
 				a.at = next
@@ -206,6 +326,7 @@ func _swarm(count: int, glow: float) -> MultiMeshInstance3D:
 	mm.instance_count = count
 	mm.custom_aabb = AABB(Vector3(-60, -20, -60), Vector3(120, 80, 120))
 	var mmi := MultiMeshInstance3D.new()
+	mmi.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	mmi.multimesh = mm
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mat := MaterialLibrary.shader_material("ave")
@@ -230,6 +351,8 @@ func _make_flock(home: Vector2) -> Dictionary:
 
 func _flock(g: Dictionary, player: Vector2, delta: float) -> void:
 	var node: MultiMeshInstance3D = g.node
+	if g.up >= 14.0:
+		return
 	if g.up <= 0.0 and (g.home as Vector2).distance_to(player) < 11.0:
 		g.up = 0.01
 		var away := ((g.home as Vector2) - player).normalized()
@@ -256,8 +379,11 @@ func _flock(g: Dictionary, player: Vector2, delta: float) -> void:
 				var q: Vector3 = node.position + b.at + Vector3(-sin(b.yaw), 0, -cos(b.yaw)) * 0.25
 				b.at = Vector3(q.x, _data.height_at(q.x, q.z) + 0.06, q.z) - node.position
 		var pitch := clampf(b.v.y * 0.12, -0.3, 0.6) if flying else 0.0
-		node.multimesh.set_instance_transform(i, Transform3D(Basis.from_euler(Vector3(pitch, b.yaw, 0)).scaled(Vector3.ONE * 0.66), b.at))
-		node.multimesh.set_instance_custom_data(i, Color(i * 0.137, 1.0 if flying else 0.0, 0.0 if flying else 1.0, 0.36))
+		var bank := -0.16 if flying else 0.0
+		var size := 0.66 * (1.0 - smoothstep(10.0, 14.0, float(g.up)))
+		node.multimesh.set_instance_transform(i, Transform3D(Basis.from_euler(Vector3(pitch, b.yaw, bank)).scaled(Vector3.ONE * size), b.at))
+		var flap := 1.0 - 0.84 * smoothstep(2.0, 4.0, float(g.up)) * smoothstep(-0.5, 0.4, sin(float(g.up) * 2.2 + i))
+		node.multimesh.set_instance_custom_data(i, Color(i * 0.137, flap if flying else 0.0, 0.0 if flying else 1.0, 0.36))
 	node.visible = g.up < 14.0 # ya son un punto
 
 

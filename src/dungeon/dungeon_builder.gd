@@ -6,7 +6,6 @@ extends Node3D
 signal built()
 
 const ATMOSPHERE := "res://scenes/gfx/atmosphere.tscn"
-const GRAVITY := 16.0
 const NOTES := {
 	&"osario": ["Registro del osario", "«Los de la fila norte no se cuentan. El tabique suena hueco; que siga sonando así.»"],
 	&"biblioteca": ["Diario del último custodio", "«Juramos que nadie cruzaría. El juramento sigue en pie. Nosotros, no tanto.»"],
@@ -33,7 +32,6 @@ var _tick := 0.0
 var _elapsed := 0.0
 var _burst_in := 6.0
 var _warned := 0
-var _gravity_changed := false
 var _seals: Array[Node3D] = []
 
 func build(params: Dictionary) -> void:
@@ -60,18 +58,11 @@ func build(params: Dictionary) -> void:
 	rng.seed = hash([seed_value, "botin"])
 	_place_locks()
 	_populate(rng, depth)
-	if mods.gravity_mult != 1.0 and is_inside_tree():
-		_gravity_changed = true
-		PhysicsServer3D.area_set_param(get_world_3d().space, PhysicsServer3D.AREA_PARAM_GRAVITY, GRAVITY * mods.gravity_mult)
 	current_room = -1
 	_enter_room(layout.start)
 	built.emit()
 	if _stratum:
 		QuestService.notify(&"reach", StringName("umbral_estrato_%d" % _stratum.index))
-
-func _exit_tree() -> void:
-	if _gravity_changed:
-		PhysicsServer3D.area_set_param(get_world_3d().space, PhysicsServer3D.AREA_PARAM_GRAVITY, GRAVITY)
 
 ## Transformación de una sala: su huella local (0..w, 0..d) girada y apoyada en la grilla.
 static func room_transform(r: Dictionary) -> Transform3D:

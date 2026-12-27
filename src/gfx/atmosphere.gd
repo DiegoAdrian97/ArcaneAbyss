@@ -36,6 +36,7 @@ var _rain: GPUParticles3D
 var _snow: GPUParticles3D
 var _ash: GPUParticles3D
 var _motes: GPUParticles3D
+var _leaves: GPUParticles3D
 var _wet := 0.0
 var _flash := 0.0
 var _damage := 0.0
@@ -253,21 +254,36 @@ func _update(delta: float) -> void:
 	_wet = move_toward(_wet, target_wet, delta * (0.12 if target_wet > _wet else 0.02))
 	var outdoor := 0.0 if indoor else 1.0
 	var wind := maxf(region.viento + _w[8], 0.05)
-	var gust := sin(Time.get_ticks_msec() * 0.00043) * 0.5 + 0.5
+	var seconds := Time.get_ticks_msec() * 0.001
+	var gust := smoothstep(-0.85, 0.85, sin(seconds * 0.43) + sin(seconds * 0.91) * 0.36)
+	var breeze := Vector2.from_angle(0.53 + 0.23 * sin(seconds * 0.094))
 	RenderingServer.global_shader_parameter_set(&"g_humedad", _wet)
 	RenderingServer.global_shader_parameter_set(&"g_nieve", clampf(region.nieve + _w[5] * outdoor * 0.4, 0.0, 1.0))
 	RenderingServer.global_shader_parameter_set(&"g_ceniza", clampf(region.ceniza + _w[6] * outdoor * 0.45, 0.0, 1.0))
 	RenderingServer.global_shader_parameter_set(&"g_musgo", region.musgo)
-	RenderingServer.global_shader_parameter_set(&"g_viento", Vector4(0.86, 0.5, wind, gust * wind))
+	RenderingServer.global_shader_parameter_set(&"g_viento", Vector4(breeze.x, breeze.y, wind, gust * wind))
 	RenderingServer.global_shader_parameter_set(&"g_tiempo_dia", hora)
 	RenderingServer.global_shader_parameter_set(&"g_color_region", region.color_region)
 	var center := cam.global_position if cam != null else global_position
 	var forward := -cam.global_basis.z if cam != null else Vector3.FORWARD
 	forward.y = 0.0
 	center += forward.normalized() * 6.0
+	if _w[4] * outdoor > 0.0:
+		var drift_rain := breeze * minf(0.42, wind * (0.12 + gust * 0.28))
+		(_rain.process_material as ParticleProcessMaterial).direction = Vector3(drift_rain.x, -1, drift_rain.y).normalized()
 	_drive(_rain, _w[4] * outdoor, center + Vector3(0, 9, 0))
 	_drive(_snow, _w[5] * outdoor, center + Vector3(0, 6, 0))
 	_drive(_ash, _w[6] * outdoor, center + Vector3(0, 4, 0))
+	_leaves.visible = not indoor and altitude < 16.0 and region_id in [&"valle", &"ciudad", &"marjal"] and _w[5] < 0.3
+	if _leaves.visible:
+		var drift := Vector3(breeze.x, 0, breeze.y)
+		var pm := _leaves.process_material as ParticleProcessMaterial
+		pm.gravity = drift * minf(2.3, wind * (0.36 + gust * 1.5)) + Vector3.DOWN * 0.36
+		pm.direction = (drift + Vector3.DOWN * 0.52).normalized()
+		var amount := clampf(wind * (0.32 + gust), 0.08, 1.0) * (1.0 - smoothstep(6.0, 16.0, altitude))
+		_drive(_leaves, amount, center - drift * 6.0 + Vector3.UP * 4.5)
+	else:
+		_leaves.emitting = false
 	_drive(_motes, region.motas * (1.0 - _w[4] * outdoor), center + Vector3(0, 0.5, 0))
 	var player := _player()
 	var player_pos := Vector3(0, -1000, 0)
@@ -285,7 +301,8 @@ func _update(delta: float) -> void:
 ## (cielo.gdshader) y en los jirones de la malla lejana (lejos.gdshader).
 func _niebla_exterior(corte: float, alto: float, color: Color) -> void:
 	var fin := minf(corte * 0.93, 1400.0)
-	var densidad := region.niebla_densidad * _w[1]
+	var dawn := smoothstep(4.0, 6.0, hora) * (1.0 - smoothstep(6.5, 9.5, hora))
+	var densidad := region.niebla_densidad * _w[1] * (1.0 + dawn * (0.22 + 0.3 * _wet) * (1.0 - alto))
 	# Desde el suelo: la curva que se parece a la exponencial de siempre a 200 m, sin pasarse a 50 m.
 	var suelo := maxf(_curva(densidad, minf(200.0, fin * 0.4), fin), _curva(densidad, minf(50.0, fin * 0.1), fin))
 	# Volando: aire limpio y un banco que se cierra a lo lejos (más cerca cuanto más espeso el clima).
@@ -430,6 +447,7 @@ func _build_nodes() -> void:
 	_fall(_ash, 0.5, 0.9)
 	_motes = _particles(260, 9.0, Vector3(11, 3, 11), Vector2(0.035, 0.035), Color(1, 0.8, 0.5, 0.7), true)
 	_fall(_motes, 0.05, 1.2)
+	_leaves = _leaf_cloud()
 
 	var layer := CanvasLayer.new()
 	layer.layer = -1
@@ -440,6 +458,38 @@ func _build_nodes() -> void:
 	_post_mat = MaterialLibrary.shader_material("post")
 	rect.material = _post_mat
 	layer.add_child(rect)
+
+
+func _leaf_cloud() -> GPUParticles3D:
+	var p := _particles(54, 4.3, Vector3(9, 2, 9), Vector2.ONE, Color.WHITE, false)
+	_fall(p, 2.0, 0.95)
+	p.fixed_fps = 24
+	var pm := p.process_material as ParticleProcessMaterial
+	pm.particle_flag_rotate_y = true
+	pm.angular_velocity_min = -230.0
+	pm.angular_velocity_max = 230.0
+	pm.angle_max = 360.0
+	pm.scale_min = 0.55
+	var colors := Gradient.new()
+	colors.colors = PackedColorArray([Color("79864a"), Color("d6a150"), Color("9d482b")])
+	colors.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	var palette := GradientTexture1D.new()
+	palette.gradient = colors
+	pm.color_initial_ramp = palette
+	# Dos caras plegadas sobre el nervio central. Sin transparencias ni sombras.
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var points := [Vector3(-0.11, -0.04, 0), Vector3(-0.025, 0.018, -0.056), Vector3(0.12, 0.055, 0), Vector3(-0.02, 0.03, 0.056), Vector3.ZERO]
+	for i: int in [0,1,4, 1,2,4, 2,3,4, 3,0,4]:
+		st.set_color(Color.WHITE if i != 4 else Color("b8ae81"))
+		st.add_vertex(points[i])
+	st.generate_normals()
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	st.set_material(mat)
+	p.draw_pass_1 = st.commit()
+	return p
 
 
 func _directional() -> DirectionalLight3D:

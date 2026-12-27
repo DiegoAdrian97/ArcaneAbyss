@@ -209,6 +209,7 @@ func apply_command(cmd: PlayerCommand, delta: float) -> void:
 	look_pitch = clampf(cmd.pitch, riding.lowest(), PlayerInput.PITCH_LIMIT)
 	rotation.y = look_yaw
 	riding.key(pressed & PlayerCommand.MOUNT != 0, released & PlayerCommand.MOUNT != 0, cmd.has(PlayerCommand.MOUNT), delta)
+	riding.check_shelter(delta)
 	var hands := riding.hands(cmd)
 	combat.update(hands, pressed & hands.buttons, released, delta)
 	if riding.active():

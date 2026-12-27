@@ -22,14 +22,14 @@ const ACTIONS := {
 	&"rapido_1": "k:1", &"rapido_2": "k:2", &"rapido_3": "k:3", &"rapido_4": "k:4",
 	&"consumible_1": "k:Z", &"consumible_2": "k:X", &"consumible_3": "k:C",
 	&"interactuar": "k:F", &"luz": "k:V", &"inventario": "k:I", &"grimorio": "k:G", &"talentos": "k:T",
-	&"mapa": "k:M", &"misiones": "k:L", &"personaje": "k:P", &"construir": "k:B", &"montura": "k:H", &"pausa": "k:Escape",
+	&"mapa": "k:M", &"misiones": "k:L", &"personaje": "k:P", &"construir": "k:B", &"montura": "k:H", &"cambiar_camara": "k:Y", &"pausa": "k:Escape",
 }
 
 ## Tecla libre junto a Shift. En Mac, Ctrl + clic es clic derecho: correr con Ctrl y pegar bloquearía.
 static var spare_key: String = "k:" + OS.get_keycode_string(KEY_ALT if OS.get_name() == "macOS" else KEY_CTRL)
 
 ## Versión del cfg: sube cuando hay que corregir algo guardado.
-const CFG_VERSION := 4
+const CFG_VERSION := 5
 
 var path := "user://settings.cfg"
 var _values: Dictionary = {}
@@ -65,6 +65,8 @@ func load_settings() -> void:
 			_binds[&"misiones"] = "k:L"
 		if int(cfg.get_value("meta", "version", 1)) < 4 and conflict(&"montura", _binds[&"montura"]) != &"":
 			_binds[&"montura"] = ""
+		if int(cfg.get_value("meta", "version", 1)) < 5 and conflict(&"cambiar_camara", _binds[&"cambiar_camara"]) != &"":
+			_binds[&"cambiar_camara"] = ""
 	for action: StringName in ACTIONS:
 		_apply_bind(action)
 	_apply_window()

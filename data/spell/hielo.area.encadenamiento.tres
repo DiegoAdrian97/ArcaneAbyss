@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_7tppr")
 cost = 30.0
-cooldown = 8.0
 duration = 4.0
 jumps = 3
 jump_falloff = 0.25
