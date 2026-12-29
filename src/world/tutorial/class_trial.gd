@@ -601,8 +601,9 @@ func _with_level(idx: int, what: Callable) -> void:
 func _spec(idx: int) -> SpellSpec:
 	var parts := String(SpellFactory.Kit.key(role(), idx)).split(".")
 	var p := _player()
-	var spec: SpellSpec
-	_with_level(idx, func() -> void: spec = SpellFactory.build(parts[0], parts[1], parts[2], p.combatant))
+	var made: Array[SpellSpec] = [] # la función anónima no puede asignar una variable local: la agrega a la lista
+	_with_level(idx, func() -> void: made.append(SpellFactory.build(parts[0], parts[1], parts[2], p.combatant)))
+	var spec := made[0]
 	spec.cooldown = minf(spec.cooldown, 1.0)
 	spec.cost = minf(spec.cost, p.combatant.max_mana() * 0.2)
 	return spec
