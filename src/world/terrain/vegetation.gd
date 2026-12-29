@@ -203,14 +203,14 @@ func _detail() -> void:
 		if tree:
 			mid.visibility_range_end = crown if group[3] else 650.0
 			if group[3]:
-				var k := ranges.y * 0.0275
+				var k := clampf(crown * 0.03, 1.5, 4.5)
 				mid.visibility_range_end = crown + k
 				group[3].visibility_range_begin = crown - k
 				mid.visibility_range_end_margin = k
 				group[3].visibility_range_begin_margin = k
 				group[3].visibility_range_end = view * 0.93 + 36.0
 			if last != mid:
-				last.visibility_range_end = Vector2(shadow,206.0).length() + 32.0
+				last.visibility_range_end = Atmosphere.max_shadow_reach(shadow) + 32.0
 		else:
 			mid.visibility_range_end = (ranges.z if group[1] == "medio" else ranges.w) * stagger
 			# La celda se corta por su centro: la planta tiene que irse media celda antes.
@@ -347,7 +347,7 @@ func _add_species(m: Dictionary, list: PackedFloat32Array, species: String) -> v
 				t["slots"].append([mmi.multimesh, part[1][1], Transform3D(t["xf"].basis, t["xf"].origin - mmi.position)])
 
 
-## Cambia la silueta lejana por el cartel de 8 vistas. La sombra sigue usando la silueta.
+## Sustituye juntos el árbol lejano y el recorte que proyecta su sombra.
 func apply_impostor(species: String) -> void:
 	var card := TreeImpostor.mesh_of(species)
 	if card == null:
@@ -369,21 +369,30 @@ func apply_impostor(species: String) -> void:
 				mm.set_instance_transform(tree["near"][1], Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), xf.origin))
 		d.set_meta(&"silueta", d.multimesh)
 		d.set_meta(&"impostor", mm)
+		if card.has_meta(&"sombra_copa"):
+			d.set_meta(&"sombra_original", d.multimesh.mesh)
+			d.set_meta(&"sombra_copa", card.get_meta(&"sombra_copa"))
 		# El cartel es más ancho que la silueta: agrandar parejo, sin mover el centro que mide Godot.
 		d.custom_aabb = d.custom_aabb.grow(card.custom_aabb.size.x * 0.5)
-		if _impostors_on:
-			d.multimesh = mm
+		_set_card(d, _impostors_on)
 		changed = true
 	if changed:
 		_redetail()
 
+
+## Se conserva el MultiMesh que ya recibe las transformaciones de tala y rebrote.
+func _set_card(d: MultiMeshInstance3D, on: bool) -> void:
+	var silhouette := d.get_meta(&"silueta") as MultiMesh
+	if d.has_meta(&"sombra_copa"):
+		silhouette.mesh = d.get_meta(&"sombra_copa" if on else &"sombra_original")
+	d.multimesh = d.get_meta(&"impostor") if on else silhouette
 
 ## Para medir: vuelve a la silueta y a las distancias de antes.
 func use_impostors(on: bool) -> void:
 	_impostors_on = on
 	for d in _distant:
 		if d.has_meta(&"impostor"):
-			d.multimesh = d.get_meta(&"impostor" if on else &"silueta")
+			_set_card(d, on)
 	_redetail()
 
 

@@ -22,7 +22,9 @@ varying float interior;
 void vertex() {
 	vec3 root = MODEL_MATRIX[3].xyz;
 	float semilla = fract(sin(dot(root.xz, vec2(12.9898, 78.233))) * 43758.5453);
-	vec3 from_center = VERTEX - (root + vec3(0.0, centro_y, 0.0));
+	// Centro y radio en metros del modelo, iguales a los del atlas lejano.
+	float model_scale = max(length(MODEL_MATRIX[1].xyz), 0.0001);
+	vec3 from_center = (VERTEX - root) / model_scale - vec3(0.0, centro_y, 0.0);
 	interior = smoothstep(0.0, 2.2, length(from_center));
 	NORMAL = normalize(mix(NORMAL, normalize(from_center + vec3(0.0, 0.6, 0.0)), esfericidad));
 	float wind_detail = 1.0 - smoothstep(38.0, 95.0, distance(root, CAMERA_POSITION_WORLD));
@@ -49,7 +51,7 @@ void vertex() {
 void fragment() {
 	vec4 t = texture(albedo_tex, UV);
 	// Keep alpha coverage in the distance so canopies do not thin out.
-	ALPHA = t.a * (1.0 + textureQueryLod(albedo_tex, UV).y * 0.22);
+	ALPHA = t.a * (1.0 + clamp(textureQueryLod(albedo_tex, UV).y, 0.0, 4.0) * 0.22);
 	ALPHA_SCISSOR_THRESHOLD = corte;
 	vec3 alb = t.rgb * instance_tint;
 	// Painterly clumps: warm/cool drift across one canopy.

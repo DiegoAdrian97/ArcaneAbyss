@@ -44,6 +44,39 @@ var _leaves: GPUParticles3D
 var _wet := 0.0
 var _whispers := 0.0
 var _shadow_base := 70.0
+const SHADOW_FADE := 0.72
+const SHADOW_BAND := 8.0
+var _shadow_height := 0.0
+var flight_height := 0.0 ## Distancia real de cámara al suelo, separada de la bruma.
+
+## Mantener sobre el suelo el mismo radio de sombra plena que al caminar.
+static func shadow_reach(base: float, height: float) -> float:
+	return Vector2(base, height / SHADOW_FADE).length()
+
+static func max_shadow_reach(base: float) -> float:
+	return shadow_reach(base, Mounts.CEILING + 3.0 * SHADOW_BAND)
+
+func _flight_shadows(delta: float) -> void:
+	# Holgura para la silla y los giros. La histéresis evita reajustar las cascadas
+	# con cada aleteo. Recuperar resolución más despacio al descender.
+	var h := clampf(maxf(flight_height, altitude), 0.0, Mounts.CEILING + SHADOW_BAND)
+	if h < 1.0:
+		_shadow_height = 0.0
+	elif h > _shadow_height or h < _shadow_height - 2.5 * SHADOW_BAND:
+		_shadow_height = (ceilf(h / SHADOW_BAND) + 1.0) * SHADOW_BAND
+	var target := shadow_reach(_shadow_base, _shadow_height)
+	var current := sun.directional_shadow_max_distance
+	if is_equal_approx(current, target) and is_equal_approx(moon.directional_shadow_max_distance, target):
+		return
+	var speed := 7.0 if target > current else 2.8
+	var reach := lerpf(current, target, 1.0 - exp(-speed * delta))
+	# El terreno puede caer de golpe bajo el grifo al cruzar un acantilado.
+	reach = maxf(reach, h / SHADOW_FADE)
+	if absf(target - reach) < 0.25:
+		reach = target
+	sun.directional_shadow_max_distance = reach
+	moon.directional_shadow_max_distance = reach
+
 var _roof := 0.0 ## 0 cielo abierto, 1 bajo techo
 var _roof_target := 0.0
 var _roof_clock := 0.0
@@ -272,8 +305,8 @@ func _update(delta: float) -> void:
 	var tone: Color = [Color("f3fff1"), Color("fff2dd"), Color("ffca92"), Color("c2dcff")][season]
 	sun_color = sun_color.lerp(tone, 0.16 * day)
 	sun_energy *= 1.0 - 0.91 * eclipse
-	sun.directional_shadow_fade_start = 0.72
-	moon.directional_shadow_fade_start = 0.72
+	sun.directional_shadow_fade_start = SHADOW_FADE
+	moon.directional_shadow_fade_start = SHADOW_FADE
 	_sky_mat.set_shader_parameter(&"eclipse", eclipse)
 	_sky_mat.set_shader_parameter(&"meteoros", night * clampf(_w[3], 0.0, 1.0) if date % 3 == 0 and not indoor else 0.0)
 	_aim(sun, Vector3(sun_dir.x, maxf(sun_dir.y, 0.22), sun_dir.z), sun_color, sun_energy)
@@ -338,12 +371,7 @@ func _update(delta: float) -> void:
 	fog = fog.lerp(Color(0.38,0.49,0.58)*lerpf(0.26,1.0,day),_whispers*0.65)
 	env.fog_light_color = fog
 	if not indoor:
-		# La zona de sombra plena debe llegar al suelo incluso en el borde de la cascada.
-		var reach := Vector2(_shadow_base,clampf(altitude,0,145.0)*1.42).length()
-		if absf(sun.directional_shadow_max_distance - reach) > 0.15:
-			reach = lerpf(sun.directional_shadow_max_distance,reach,1.0-exp(-delta*6.0))
-			sun.directional_shadow_max_distance = reach
-			moon.directional_shadow_max_distance = reach
+		_flight_shadows(delta)
 	env.fog_height = region.niebla_altura
 	env.fog_height_density = region.niebla_altura_densidad * _w[1]
 	# De noche la luna no enciende el banco de niebla.
@@ -760,7 +788,7 @@ func _apply_quality() -> void:
 	var contacts := bool(quality.call(&"get_value", "contacto"))
 	for l: DirectionalLight3D in [sun, moon]:
 		_shadow_base = float(quality.call(&"get_value", "sombra_dist"))
-		l.directional_shadow_max_distance = _shadow_base
+		l.directional_shadow_max_distance = shadow_reach(_shadow_base, _shadow_height)
 		var splits := int(quality.call(&"get_value", "cascadas"))
 		l.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if splits == 4 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 		l.shadow_contact_shadows_allow = contacts

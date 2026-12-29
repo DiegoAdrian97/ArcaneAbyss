@@ -262,6 +262,7 @@ func dismount(thrown := false, store_mount := false) -> void:
 	look = null
 	for sky: Node in get_tree().get_nodes_in_group(&"atmosfera"):
 		(sky as Atmosphere).altitude = 0.0
+		(sky as Atmosphere).flight_height = 0.0
 	if not thrown and not store_mount: # al costado que esté libre
 		for s: float in [-1.0, 1.0]:
 			if not player.test_move(player.global_transform, side * s):
@@ -564,7 +565,14 @@ func dip() -> float:
 func _haze(delta: float) -> void:
 	var sky := get_tree().get_first_node_in_group(&"atmosfera") as Atmosphere
 	if sky:
-		var high := player.global_position.y - maxf(World.ground_y(player.global_position), 0.0) if flying else 0.0
+		var high := 0.0
+		sky.flight_height = 0.0
+		if flying:
+			var ground := World.ground_y(player.global_position)
+			ground = maxf(ground, 0.0) if is_finite(ground) else 0.0
+			high = maxf(player.global_position.y - ground, 0.0)
+			var cam := get_viewport().get_camera_3d()
+			sky.flight_height = maxf(high, cam.global_position.y - ground) if cam else high
 		sky.altitude = lerpf(sky.altitude, high, 1.0 - exp(-0.8 * delta))
 
 func bank() -> float:
