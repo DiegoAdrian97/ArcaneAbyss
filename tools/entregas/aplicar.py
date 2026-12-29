@@ -26,6 +26,19 @@ def huella(ruta, datos):
     return sha256(datos).hexdigest()
 
 
+def sin_sello(ruta, datos):
+    """El puente agrega a los PNG un sello de origen (bloque caBX): no es un cambio tuyo."""
+    if not ruta.endswith(".png") or datos[:8] != b"\x89PNG\r\n\x1a\n":
+        return datos
+    limpio, i = bytearray(datos[:8]), 8
+    while i + 8 <= len(datos):
+        fin = i + 12 + int.from_bytes(datos[i:i + 4], "big")
+        if datos[i + 4:i + 8] != b"caBX":
+            limpio += datos[i:fin]
+        i = fin
+    return bytes(limpio)
+
+
 def version(root, nueva):
     proyecto, exportar = root / "project.godot", root / "export_presets.cfg"
     texto = proyecto.read_bytes()
@@ -54,9 +67,10 @@ def aplicar(zip_path, root=ROOT):
                 if antes is None and ruta.endswith((".uid", ".import")):
                     continue  # los genera Godot: vale el de esta PC
                 ahora = huella(ruta, actual)
-                if ahora == huella(ruta, datos):
+                limpio = huella(ruta, sin_sello(ruta, actual))
+                if limpio == huella(ruta, sin_sello(ruta, datos)):
                     continue
-                if ahora != antes and not ruta.endswith((".uid", ".import")):  # esos los reescribe Godot
+                if antes not in (ahora, limpio) and not ruta.endswith((".uid", ".import")):  # esos los reescribe Godot
                     choques.append(ruta)
                     continue
                 viejos[ruta] = actual
