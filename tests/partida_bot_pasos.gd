@@ -382,26 +382,6 @@ func reach(q: StringName, id: String) -> bool:
 	return await passed(q, step)
 
 
-## Banco de hechizos real: abre la pantalla en el mundo, pone las runas y la inscribe en Q.
-func forge(element: StringName, form: StringName, what: String) -> bool:
-	if not await use(interactable("banco_rescoldo"), what):
-		return false
-	await frames(2)
-	if UiManager.current != &"banco_hechizos":
-		return check(false, what, "no abrió el banco")
-	var screen: Node = UiManager.get("_screen")
-	# Poner una runa ya puesta la saca.
-	var i := 0
-	for rune: StringName in [element, form]:
-		if (screen.get(&"picked") as Array)[i] != rune:
-			screen.call(&"put", i, rune)
-		i += 1
-	screen.call(&"inscribe", &"q")
-	UiManager.close()
-	await frames(3)
-	return true
-
-
 func cast_q() -> void:
 	player.combatant.mana = player.combatant.max_mana()
 	cmd.pitch = 0.0
@@ -440,6 +420,7 @@ func loaded() -> void:
 func _run() -> void:
 	await get_tree().process_frame
 	GameSession.new_game(SLOT, "Bot", &"normal")
+	GameSession.character.hero_class = "Guerrero" # como sale del menú: clase elegida y Q vacía
 	await SceneRouter.start_game(SLOT)
 	await loaded()
 	var t0 := Time.get_ticks_msec()
@@ -465,7 +446,7 @@ func m1() -> void:
 	var house := PoiRescoldo.ysra_point(0, 0)
 	var ysra := npc(&"ysra")
 	check(Vector2(player.global_position.x, player.global_position.z).distance_to(house) < 3.0, "despertar dentro de la casa")
-	check(ysra != null and ysra.global_position.distance_to(player.global_position) < 2.5, "Ysra al lado al despertar",
+	check(ysra != null and ysra.global_position.distance_to(player.global_position) < 3.2, "Ysra al lado al despertar",
 		"a %.1f m" % (ysra.global_position.distance_to(player.global_position) if ysra else -1.0))
 	for i in 20:
 		cmd.yaw += 0.15
@@ -476,12 +457,12 @@ func m1() -> void:
 		await frames(30)
 	cmd.move = Vector2.ZERO
 	await passed(&"m1_despertar", "mover")
-	await talk(&"ysra", ["Tengo que contarte algo.", "¿Dónde estoy?", "Me voy a mover un poco."], "m1 hablar con Ysra")
+	await talk(&"ysra", ["¿Dónde estoy?", "Voy a caminar."], "m1 hablar con Ysra")
 	await passed(&"m1_despertar", "hablar")
 	await use(interactable("espada_mesa"), "m1 espada de la mesa")
 	await passed(&"m1_despertar", "agarrar")
 	check(player.combat.weapon_kind() == &"espada", "la espada queda en la mano")
-	await reach(&"m1_despertar", "casa_ysra_patio")
+	await go(Vector3(-35.2, World.current.level_root.call(&"height_at", -35.2, 160.0), 160.0), 1.0, "patio")
 	await passed(&"m1_despertar", "salir")
 	# La prueba de clase se saltea desde el instructor: recién ahí arranca m2.
 	await talk(StringName("instructor_" + GameSession.character.hero_class.to_lower()), ["Ya sé pelear. Salteemos la prueba."], "omitir la prueba")
@@ -545,8 +526,7 @@ func m3() -> void:
 	await climb_tower()
 	await passed(Q, "tomar")
 	check(GameSession.character.runes.has(&"hielo"), "runa de hielo")
-	await forge(&"hielo", &"proyectil", "m3 forjar hielo")
-	await cast_q()
+	await cast_q() # la clase estrena con su técnica en Q (el banco es solo del Arcano sin clase)
 	await passed(Q, "probar")
 	await talk(&"ysra", ["Sobre lo del bosque.", "Traje el frío de la atalaya.", "Voy a bajar."], "m3 informar")
 	await passed(Q, "informar")

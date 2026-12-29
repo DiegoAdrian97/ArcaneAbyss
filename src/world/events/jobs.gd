@@ -83,7 +83,7 @@ static func complete(extra_gold: int = 0, bloc: String = "") -> void:
 	EventBus.toast.emit("Encargo cumplido · %d de oro" % gold, &"bien")
 	AudioService.play(&"mision_completa")
 	if j.get("extreme", false) and LootService.PREFERRED.has(GameSession.character.hero_class):
-		var prize := LootService.make_item(LootService.tier_of(LootService.PREFERRED[GameSession.character.hero_class], GameSession.character.level), GameSession.character.level, &"epico")
+		var prize := LootService.make_item(LootService.tier_of(LootService.PREFERRED[GameSession.character.hero_class], GameSession.character.level), GameSession.character.level, &"raro")
 		if InventoryService.loot(prize):
 			EventBus.toast.emit("Premio extremo: " + prize.definition().display_name, &"bien")
 	Factions.help(bloc if bloc != "" else String(j.bloc))

@@ -120,3 +120,14 @@ func test_every_mission_builds_and_ticks() -> void:
 		Jobs.abandon()
 	player.free()
 	land.free()
+
+func test_extreme_jobs_give_a_prize() -> void:
+	GameSession.character.hero_class = "Guerrero"
+	for i in Jobs.LIST.size():
+		if not Jobs.LIST[i].get("extreme", false):
+			continue
+		GameSession.world.flags.clear()
+		GameSession.set_flag(&"encargo", i)
+		var had := GameSession.character.inventory.size()
+		Jobs.complete()
+		eq(GameSession.character.inventory.size(), had + 1, "premio del encargo %d" % i)
