@@ -43,10 +43,11 @@ def version(root, nueva):
     proyecto, exportar = root / "project.godot", root / "export_presets.cfg"
     texto = proyecto.read_bytes()
     vieja = re.search(rb'^config/version="([\d.]+)"', texto, re.M)
-    if [int(n) for n in vieja[1].split(b".")] >= [int(n) for n in nueva.split(".")]:
-        return
-    proyecto.write_bytes(texto.replace(vieja[0], f'config/version="{nueva}"'.encode(), 1))
-    exportar.write_bytes(exportar.read_bytes().replace(b'"' + vieja[1] + b'.0"', f'"{nueva}.0"'.encode()))
+    final = max(vieja[1].decode(), nueva, key=lambda v: [int(n) for n in v.split(".")])
+    proyecto.write_bytes(texto.replace(vieja[0], f'config/version="{final}"'.encode(), 1))
+    # el proyecto puede venir ya subido por la entrega: export_presets se iguala siempre
+    exportar.write_bytes(re.sub(rb'(application/(?:file|product)_version=)"[\d.]+"',
+                                rb'\g<1>"' + final.encode() + b'.0"', exportar.read_bytes()))
 
 
 def aplicar(zip_path, root=ROOT):
