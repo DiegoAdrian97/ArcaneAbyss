@@ -129,12 +129,21 @@ func _mist() -> void:
 		p.position = Vector3(0, 0.15, fall.z)
 		add_child(p)
 
-func _rock(size: Vector3,base: Vector3,stone := "roca") -> void:
+## Molde de tools/arte/abismo.py estirado a la medida, con UV en metros.
+func _stone(template: String, scale_by: Vector3, stone: String, at: Vector3, turn := Vector3.ZERO) -> MeshInstance3D:
+	var v := Props.mesh(template).get_faces().duplicate()
+	for i in v.size():
+		v[i] *= scale_by
+	var mi := MeshInstance3D.new()
+	mi.mesh = RegionKit.new()._commit(v, stone)
+	mi.position = at
+	mi.rotation = turn
+	return mi
+
+func _rock(size: Vector3, base: Vector3, stone := "roca") -> void:
 	var block := Props.solid(size)
 	block.position = base
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	Props.part(block,mesh,stone,Vector3.UP*size.y*0.5)
+	block.add_child(_stone("plantilla_roca", size, stone, Vector3.ZERO))
 	add_child(block)
 
 func _grotto() -> void:
@@ -145,14 +154,10 @@ func _grotto() -> void:
 	for side in [-1,1]:
 		_rock(Vector3(1.2,3.8,5.0),Vector3(side*2.14,0,-2.72))
 		for i in 5:
-			var stone := Props.ball(1.0)
-			stone.radial_segments = 8
-			stone.rings = 4
-			Props.part(self,stone,"roca",Vector3(side*2.4,1.45,-0.6-i*0.99),Vector3(0.1,i*0.7,0.1))
-			(get_child(-1) as Node3D).scale = Vector3(1.1,2.3,1.1)
+			add_child(_stone("plantilla_penasco_%d" % (i % 3), Vector3(1.1, 2.3, 1.1), "roca", Vector3(side*2.4,1.45,-0.6-i*0.99), Vector3(0.1,i*0.7,0.1)))
 	_rock(Vector3(5.6,1.15,5.0),Vector3(0,3.1,-2.5))
 	for i in 9:
-		Props.part(self,Props.drum(0.3,0.015,0.35+0.12*(i%4)),"roca",Vector3(i*0.54-2.16,3.0,-4.7))
+		add_child(_stone("plantilla_estalactita", Vector3(0.3, 0.35+0.12*(i%4), 0.3), "roca", Vector3(i*0.54-2.16,3.0,-4.7), Vector3(0, i*1.3, 0)))
 	var treasure := Chest.new()
 	treasure.uid = StringName("valle/gruta_%d_%d"%[roundi(position.x),roundi(position.z)])
 	treasure.tier = "oculto"

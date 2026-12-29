@@ -4,42 +4,42 @@
 [ext_resource type="Script" path="res://src/world/interact/resource_node.gd" id="2_fyliw"]
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="3_hkwnx"]
 
-[node name="CordilleraCampanas" type="Node3D" unique_id=672404205]
+[node name="CordilleraCampanas" type="Node3D" unique_id=1514871803]
 
 [node name="cristal_cantor" parent="." unique_id=563160960 instance=ExtResource("1_m80ia")]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -8, 1.1274452, 0)
 
-[node name="cristal_cantor2" parent="." unique_id=8805589 instance=ExtResource("1_m80ia")]
+[node name="cristal_cantor2" parent="." unique_id=926538407 instance=ExtResource("1_m80ia")]
 transform = Transform3D(0.40823647, 0, 0.80208665, 0, 0.9, 0, -0.80208665, 0, 0.40823647, -6.300003, 0.6598778, 1.9709015)
 
-[node name="cristal_cantor3" parent="." unique_id=882828233 instance=ExtResource("1_m80ia")]
+[node name="cristal_cantor3" parent="." unique_id=605985378 instance=ExtResource("1_m80ia")]
 transform = Transform3D(-0.64735126, 0, 0.889346, 0, 1.1, 0, -0.889346, 0, -0.64735126, -4.5999985, 0.48519516, 0.6699753)
 
-[node name="cristal_cantor4" parent="." unique_id=1338063027 instance=ExtResource("1_m80ia")]
+[node name="cristal_cantor4" parent="." unique_id=1341127259 instance=ExtResource("1_m80ia")]
 transform = Transform3D(-1.2837237, 0, -0.20506933, 0, 1.3, 0, 0.20506933, 0, -1.2837237, -2.6813354, 0.69517297, -3.6107788)
 
-[node name="cristal_cantor5" parent="." unique_id=306187949 instance=ExtResource("1_m80ia")]
+[node name="cristal_cantor5" parent="." unique_id=1675246583 instance=ExtResource("1_m80ia")]
 transform = Transform3D(-0.4609992, 0, -1.4274032, 0, 1.5, 0, 1.4274032, 0, -0.4609992, -0.83647156, 0.34678525, -2.162796)
 
-[node name="recurso_esencia_-68_94" type="Area3D" parent="." unique_id=116695714]
+[node name="recurso_esencia_-68_94" type="Area3D" parent="." unique_id=243603567]
 transform = Transform3D(0.69255686, 0, -0.7213633, 0, 1, 0, 0.7213633, 0, 0.69255686, 2.4557343, -0.3753534, 1.46138)
 script = ExtResource("2_fyliw")
 kind = "esencia"
 uid = &"cordillera/recurso_esencia_-68_94"
 
-[node name="recurso_esencia_-80_92" type="Area3D" parent="." unique_id=398028869]
+[node name="recurso_esencia_-80_92" type="Area3D" parent="." unique_id=1684387753]
 transform = Transform3D(0.031184398, 0, -0.9995136, 0, 1, 0, 0.9995136, 0, 0.031184398, -10.582314, 0.6088295, 2.3818436)
 script = ExtResource("2_fyliw")
 kind = "esencia"
 uid = &"cordillera/recurso_esencia_-80_92"
 
-[node name="recurso_esencia_-72_83" type="Area3D" parent="." unique_id=1093032292]
+[node name="recurso_esencia_-72_83" type="Area3D" parent="." unique_id=738961080]
 transform = Transform3D(0.91157216, 0, -0.41114014, 0, 1, 0, 0.41114014, 0, 0.91157216, -2.7715836, 0.7880173, -6.8913727)
 script = ExtResource("2_fyliw")
 kind = "esencia"
 uid = &"cordillera/recurso_esencia_-72_83"
 
-[node name="Zona_campanas_viento" type="Area3D" parent="." unique_id=443636882]
+[node name="Zona_campanas_viento" type="Area3D" parent="." unique_id=1220003666]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -1.7715912, 0)
 script = ExtResource("3_hkwnx")
 reach_id = &"campanas_viento"

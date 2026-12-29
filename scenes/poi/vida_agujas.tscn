@@ -2,305 +2,305 @@
 
 [ext_resource type="Script" path="res://src/world/npc/city_life.gd" id="1_chov0"]
 
-[node name="VidaAgujas" type="Node3D" unique_id=1631637662]
+[node name="VidaAgujas" type="Node3D" unique_id=483964527]
 script = ExtResource("1_chov0")
 
-[node name="paseo_0" type="Marker3D" parent="." unique_id=1385518043]
+[node name="paseo_0" type="Marker3D" parent="." unique_id=723202840]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0.078531265, 0)
 
-[node name="paseo_1" type="Marker3D" parent="." unique_id=1263653693]
+[node name="paseo_1" type="Marker3D" parent="." unique_id=1178647772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0.1054306, 19)
 
-[node name="paseo_2" type="Marker3D" parent="." unique_id=1576917114]
+[node name="paseo_2" type="Marker3D" parent="." unique_id=1595139628]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15999603, 27)
 
-[node name="paseo_3" type="Marker3D" parent="." unique_id=1045777388]
+[node name="paseo_3" type="Marker3D" parent="." unique_id=859668167]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0.07268524, 19)
 
-[node name="paseo_4" type="Marker3D" parent="." unique_id=195250738]
+[node name="paseo_4" type="Marker3D" parent="." unique_id=1278130482]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 0.11793518, 0)
 
-[node name="paseo_5" type="Marker3D" parent="." unique_id=1122840884]
+[node name="paseo_5" type="Marker3D" parent="." unique_id=1862440432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0.11843872, -19)
 
-[node name="paseo_6" type="Marker3D" parent="." unique_id=1892863112]
+[node name="paseo_6" type="Marker3D" parent="." unique_id=1693264995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15886116, -27)
 
-[node name="paseo_7" type="Marker3D" parent="." unique_id=551887416]
+[node name="paseo_7" type="Marker3D" parent="." unique_id=1919120670]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0.045122147, -19)
 
-[node name="paseo_8" type="Marker3D" parent="." unique_id=374889355]
+[node name="paseo_8" type="Marker3D" parent="." unique_id=132298530]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0.025910378, 2.5)
 
-[node name="paseo_9" type="Marker3D" parent="." unique_id=1626967479]
+[node name="paseo_9" type="Marker3D" parent="." unique_id=665900052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 0.13941956, -2.5)
 
-[node name="paseo_10" type="Marker3D" parent="." unique_id=1256427200]
+[node name="paseo_10" type="Marker3D" parent="." unique_id=1383215928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 0.07208061, 2.5)
 
-[node name="paseo_11" type="Marker3D" parent="." unique_id=551197087]
+[node name="paseo_11" type="Marker3D" parent="." unique_id=162509994]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 0.17823792, -2.5)
 
-[node name="paseo_12" type="Marker3D" parent="." unique_id=1250876971]
+[node name="paseo_12" type="Marker3D" parent="." unique_id=1336343070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 0.16292, 2.5)
 
-[node name="paseo_13" type="Marker3D" parent="." unique_id=1615431330]
+[node name="paseo_13" type="Marker3D" parent="." unique_id=2121511114]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84, 0.14742279, -2.5)
 
-[node name="paseo_14" type="Marker3D" parent="." unique_id=1191021634]
+[node name="paseo_14" type="Marker3D" parent="." unique_id=1460807190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.16652107, -44)
 
-[node name="paseo_15" type="Marker3D" parent="." unique_id=870667766]
+[node name="paseo_15" type="Marker3D" parent="." unique_id=802006361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.09824562, -66)
 
-[node name="paseo_16" type="Marker3D" parent="." unique_id=1840205202]
+[node name="paseo_16" type="Marker3D" parent="." unique_id=489306643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.08997917, -84)
 
-[node name="paseo_17" type="Marker3D" parent="." unique_id=24832918]
+[node name="paseo_17" type="Marker3D" parent="." unique_id=1801577655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.17233467, 44)
 
-[node name="paseo_18" type="Marker3D" parent="." unique_id=683820844]
+[node name="paseo_18" type="Marker3D" parent="." unique_id=1050172425]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0.15873718, 46)
 
-[node name="paseo_19" type="Marker3D" parent="." unique_id=752548496]
+[node name="paseo_19" type="Marker3D" parent="." unique_id=1976024848]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0.122652054, 53)
 
-[node name="paseo_20" type="Marker3D" parent="." unique_id=84724006]
+[node name="paseo_20" type="Marker3D" parent="." unique_id=2092148439]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0.077825546, 44)
 
-[node name="paseo_21" type="Marker3D" parent="." unique_id=1669606268]
+[node name="paseo_21" type="Marker3D" parent="." unique_id=154519281]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.14726067, -43.149975)
 
-[node name="paseo_22" type="Marker3D" parent="." unique_id=947361234]
+[node name="paseo_22" type="Marker3D" parent="." unique_id=1895590197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.864328, 0.073946, -30.012379)
 
-[node name="paseo_23" type="Marker3D" parent="." unique_id=1623312611]
+[node name="paseo_23" type="Marker3D" parent="." unique_id=755708024]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.61918, 0.09324837, -88.333626)
 
-[node name="paseo_24" type="Marker3D" parent="." unique_id=1579467200]
+[node name="paseo_24" type="Marker3D" parent="." unique_id=359121594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.180103, 0.11679268, 91.51831)
 
-[node name="paseo_25" type="Marker3D" parent="." unique_id=630192947]
+[node name="paseo_25" type="Marker3D" parent="." unique_id=782899020]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.875477, 0.074417114, -20.491722)
 
-[node name="paseo_26" type="Marker3D" parent="." unique_id=236133751]
+[node name="paseo_26" type="Marker3D" parent="." unique_id=387159917]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.56199, 0.15225983, -31.830292)
 
-[node name="paseo_27" type="Marker3D" parent="." unique_id=708261880]
+[node name="paseo_27" type="Marker3D" parent="." unique_id=1042047937]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.720856, 0.039478302, -91.15363)
 
-[node name="paseo_28" type="Marker3D" parent="." unique_id=2062667587]
+[node name="paseo_28" type="Marker3D" parent="." unique_id=862927067]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.93165, 0.069358826, 89.45799)
 
-[node name="paseo_29" type="Marker3D" parent="." unique_id=1684766737]
+[node name="paseo_29" type="Marker3D" parent="." unique_id=369011376]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.90981, 0.0712204, -45.548347)
 
-[node name="paseo_30" type="Marker3D" parent="." unique_id=1270566218]
+[node name="paseo_30" type="Marker3D" parent="." unique_id=276773353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.5274, 0.047756195, -96.5923)
 
-[node name="paseo_31" type="Marker3D" parent="." unique_id=658197577]
+[node name="paseo_31" type="Marker3D" parent="." unique_id=1003861497]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87.87, 0.1556263, 20.490025)
 
-[node name="paseo_32" type="Marker3D" parent="." unique_id=614283740]
+[node name="paseo_32" type="Marker3D" parent="." unique_id=424909106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.78996, 0.09855461, 38.875874)
 
-[node name="paseo_33" type="Marker3D" parent="." unique_id=1085374753]
+[node name="paseo_33" type="Marker3D" parent="." unique_id=2061914940]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.118614, 0.046430588, 19.532911)
 
-[node name="paseo_34" type="Marker3D" parent="." unique_id=442304634]
+[node name="paseo_34" type="Marker3D" parent="." unique_id=63729728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.48285, -0.043359756, 41.542583)
 
-[node name="paseo_35" type="Marker3D" parent="." unique_id=530428913]
+[node name="paseo_35" type="Marker3D" parent="." unique_id=628042299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.610048, 0.103918076, -89.97)
 
-[node name="paseo_36" type="Marker3D" parent="." unique_id=776903049]
+[node name="paseo_36" type="Marker3D" parent="." unique_id=390487402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.58597, 0.072473526, -60.662304)
 
-[node name="paseo_37" type="Marker3D" parent="." unique_id=517512049]
+[node name="paseo_37" type="Marker3D" parent="." unique_id=1328370763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.509808, 0.1661663, 57.6517)
 
-[node name="paseo_38" type="Marker3D" parent="." unique_id=111070932]
+[node name="paseo_38" type="Marker3D" parent="." unique_id=878274002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98.53387, 0.09920502, 62.6895)
 
-[node name="paseo_39" type="Marker3D" parent="." unique_id=956938700]
+[node name="paseo_39" type="Marker3D" parent="." unique_id=654075787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.618618, 0.08237648, 20.317137)
 
-[node name="paseo_40" type="Marker3D" parent="." unique_id=1322122070]
+[node name="paseo_40" type="Marker3D" parent="." unique_id=1251501677]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.56829, 0.1639576, -86.322266)
 
-[node name="paseo_41" type="Marker3D" parent="." unique_id=1846781069]
+[node name="paseo_41" type="Marker3D" parent="." unique_id=1546554222]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.19172, 0.0823822, -55.157856)
 
-[node name="paseo_42" type="Marker3D" parent="." unique_id=1692045567]
+[node name="paseo_42" type="Marker3D" parent="." unique_id=321001851]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.555527, 0.0128183365, 48.373875)
 
-[node name="corrillo_0" type="Marker3D" parent="." unique_id=813730405]
+[node name="corrillo_0" type="Marker3D" parent="." unique_id=643216391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.08265686, 13)
 
-[node name="corrillo_1" type="Marker3D" parent="." unique_id=601300310]
+[node name="corrillo_1" type="Marker3D" parent="." unique_id=873866356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.054246902, 11)
 
-[node name="corrillo_2" type="Marker3D" parent="." unique_id=1422816139]
+[node name="corrillo_2" type="Marker3D" parent="." unique_id=148462627]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.17475319, -25)
 
-[node name="corrillo_3" type="Marker3D" parent="." unique_id=2025101714]
+[node name="corrillo_3" type="Marker3D" parent="." unique_id=2038413927]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 0.112651825, 50)
 
-[node name="corrillo_4" type="Marker3D" parent="." unique_id=378900145]
+[node name="corrillo_4" type="Marker3D" parent="." unique_id=2084671073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63, 0.18755913, 3.6)
 
-[node name="corrillo_5" type="Marker3D" parent="." unique_id=933594915]
+[node name="corrillo_5" type="Marker3D" parent="." unique_id=1287940598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 0.16455078, -3.2)
 
-[node name="corrillo_6" type="Marker3D" parent="." unique_id=779282984]
+[node name="corrillo_6" type="Marker3D" parent="." unique_id=362788180]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.12982559, 60)
 
-[node name="cliente_despensa" type="Marker3D" parent="." unique_id=948185220]
+[node name="cliente_despensa" type="Marker3D" parent="." unique_id=1061948767]
 transform = Transform3D(1, 0, 7.3274027e-06, 0, 1, 0, -7.3274027e-06, 0, 1, 45.449993, 0.17281723, -13.50001)
 
-[node name="puerta_despensa" type="Marker3D" parent="." unique_id=288782243]
+[node name="puerta_despensa" type="Marker3D" parent="." unique_id=902087648]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.480045, 0.14530945, -6.3000245)
 
-[node name="cliente_armas" type="Marker3D" parent="." unique_id=294616611]
+[node name="cliente_armas" type="Marker3D" parent="." unique_id=542339665]
 transform = Transform3D(1, 0, 7.3274027e-06, 0, 1, 0, -7.3274027e-06, 0, 1, 60.749992, 0.0942955, -12.899991)
 
-[node name="puerta_armas" type="Marker3D" parent="." unique_id=871673295]
+[node name="puerta_armas" type="Marker3D" parent="." unique_id=243137782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.950047, 0.12565422, -5.699986)
 
-[node name="cliente_corazas" type="Marker3D" parent="." unique_id=856295204]
+[node name="cliente_corazas" type="Marker3D" parent="." unique_id=988685752]
 transform = Transform3D(1, 0, 7.3274027e-06, 0, 1, 0, -7.3274027e-06, 0, 1, 69.59999, 0.15254593, -12.949992)
 
-[node name="puerta_corazas" type="Marker3D" parent="." unique_id=757735440]
+[node name="puerta_corazas" type="Marker3D" parent="." unique_id=707714019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.70004, 0.1648922, -5.75)
 
-[node name="cliente_mejoras" type="Marker3D" parent="." unique_id=2099305715]
+[node name="cliente_mejoras" type="Marker3D" parent="." unique_id=591709419]
 transform = Transform3D(1, 0, 7.3274027e-06, 0, 1, 0, -7.3274027e-06, 0, 1, 81.74999, 0.16456223, -13.50001)
 
-[node name="puerta_mejoras" type="Marker3D" parent="." unique_id=1011420390]
+[node name="puerta_mejoras" type="Marker3D" parent="." unique_id=1433158364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.780045, 0.15176773, -6.3000245)
 
-[node name="cliente_banco" type="Marker3D" parent="." unique_id=348270892]
+[node name="cliente_banco" type="Marker3D" parent="." unique_id=658344311]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 42.85, 0.04199791, 13.5)
 
-[node name="puerta_banco" type="Marker3D" parent="." unique_id=1452147085]
+[node name="puerta_banco" type="Marker3D" parent="." unique_id=977621771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.82, 0.023942947, 6.3)
 
-[node name="cliente_tunicas" type="Marker3D" parent="." unique_id=1841738276]
+[node name="cliente_tunicas" type="Marker3D" parent="." unique_id=2004109763]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 63.5, 0.11305618, 12.95)
 
-[node name="puerta_tunicas" type="Marker3D" parent="." unique_id=1380584017]
+[node name="puerta_tunicas" type="Marker3D" parent="." unique_id=1290037185]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.4, 0.20010567, 5.75)
 
-[node name="cliente_encantos" type="Marker3D" parent="." unique_id=1031898994]
+[node name="cliente_encantos" type="Marker3D" parent="." unique_id=253518133]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 72.35, 0.14508057, 12.9)
 
-[node name="puerta_encantos" type="Marker3D" parent="." unique_id=29443036]
+[node name="puerta_encantos" type="Marker3D" parent="." unique_id=1543923190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.15, 0.20108986, 5.7000003)
 
-[node name="cliente_barberia" type="Marker3D" parent="." unique_id=1565038540]
+[node name="cliente_barberia" type="Marker3D" parent="." unique_id=1360205032]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 79.15, 0.17282677, 13.5)
 
-[node name="puerta_barberia" type="Marker3D" parent="." unique_id=89639235]
+[node name="puerta_barberia" type="Marker3D" parent="." unique_id=1510631866]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.12, 0.1481533, 6.3)
 
-[node name="cliente_joyeria" type="Marker3D" parent="." unique_id=1964825384]
+[node name="cliente_joyeria" type="Marker3D" parent="." unique_id=826093747]
 transform = Transform3D(1, 0, 7.3274027e-06, 0, 1, 0, -7.3274027e-06, 0, 1, -42.850006, 0.08263779, -13.50001)
 
-[node name="puerta_joyeria" type="Marker3D" parent="." unique_id=616455554]
+[node name="puerta_joyeria" type="Marker3D" parent="." unique_id=200238825]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.819954, 0.13889313, -6.3000245)
 
-[node name="cliente_arqueria" type="Marker3D" parent="." unique_id=509600847]
+[node name="cliente_arqueria" type="Marker3D" parent="." unique_id=2100443961]
 transform = Transform3D(1, 0, 7.3274027e-06, 0, 1, 0, -7.3274027e-06, 0, 1, -63.500008, 0.16316032, -12.949992)
 
-[node name="puerta_arqueria" type="Marker3D" parent="." unique_id=961314838]
+[node name="puerta_arqueria" type="Marker3D" parent="." unique_id=685826254]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.399956, 0.1622715, -5.75)
 
-[node name="cliente_varitas" type="Marker3D" parent="." unique_id=509641858]
+[node name="cliente_varitas" type="Marker3D" parent="." unique_id=1737032562]
 transform = Transform3D(1, 0, 7.3274027e-06, 0, 1, 0, -7.3274027e-06, 0, 1, -72.350006, 0.1453991, -12.899991)
 
-[node name="puerta_varitas" type="Marker3D" parent="." unique_id=779351144]
+[node name="puerta_varitas" type="Marker3D" parent="." unique_id=517884199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.149956, 0.20392418, -5.699986)
 
-[node name="cliente_antiguedades" type="Marker3D" parent="." unique_id=1586929488]
+[node name="cliente_antiguedades" type="Marker3D" parent="." unique_id=811599277]
 transform = Transform3D(1, 0, 7.3274027e-06, 0, 1, 0, -7.3274027e-06, 0, 1, -81.00001, 0.23010826, -12.949992)
 
-[node name="puerta_antiguedades" type="Marker3D" parent="." unique_id=982456762]
+[node name="puerta_antiguedades" type="Marker3D" parent="." unique_id=2030122702]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.899956, 0.22162628, -5.75)
 
-[node name="cliente_panaderia" type="Marker3D" parent="." unique_id=687839099]
+[node name="cliente_panaderia" type="Marker3D" parent="." unique_id=1939032501]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -42.5, 0.052518845, 12.95)
 
-[node name="puerta_panaderia" type="Marker3D" parent="." unique_id=112228523]
+[node name="puerta_panaderia" type="Marker3D" parent="." unique_id=1541323702]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.6, 0.16509819, 5.75)
 
-[node name="cliente_libreria" type="Marker3D" parent="." unique_id=262253508]
+[node name="cliente_libreria" type="Marker3D" parent="." unique_id=825587633]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -60.75, 0.26138687, 12.9)
 
-[node name="puerta_libreria" type="Marker3D" parent="." unique_id=631721599]
+[node name="puerta_libreria" type="Marker3D" parent="." unique_id=1444173082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.95, 0.20884323, 5.7000003)
 
-[node name="cliente_herboristeria" type="Marker3D" parent="." unique_id=943958498]
+[node name="cliente_herboristeria" type="Marker3D" parent="." unique_id=933432369]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -69.6, 0.19648933, 12.95)
 
-[node name="puerta_herboristeria" type="Marker3D" parent="." unique_id=1868923205]
+[node name="puerta_herboristeria" type="Marker3D" parent="." unique_id=237255931]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.7, 0.2257595, 5.75)
 
-[node name="cliente_posada" type="Marker3D" parent="." unique_id=1412439535]
+[node name="cliente_posada" type="Marker3D" parent="." unique_id=784398600]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -81.75, 0.048200607, 13.5)
 
-[node name="puerta_posada" type="Marker3D" parent="." unique_id=1147324811]
+[node name="puerta_posada" type="Marker3D" parent="." unique_id=370650094]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.78, 0.13161659, 6.3)
 
-[node name="cliente_cueros" type="Marker3D" parent="." unique_id=1304456608]
+[node name="cliente_cueros" type="Marker3D" parent="." unique_id=1042283715]
 transform = Transform3D(0.9999559, 0, 0.009392516, 0, 1, 0, -0.009392516, 0, 0.9999559, 68.390656, 0.08319664, -39.419624)
 
-[node name="puerta_cueros" type="Marker3D" parent="." unique_id=347051046]
+[node name="puerta_cueros" type="Marker3D" parent="." unique_id=419063331]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.558235, 0.17938423, -32.230274)
 
-[node name="cliente_establo" type="Marker3D" parent="." unique_id=1638021374]
+[node name="cliente_establo" type="Marker3D" parent="." unique_id=1815955927]
 transform = Transform3D(-0.390704, 0, -0.9205164, 0, 1, 0, 0.9205164, 0, -0.390704, 79.629364, 0.15941238, 32.496086)
 
-[node name="puerta_establo" type="Marker3D" parent="." unique_id=667235810]
+[node name="puerta_establo" type="Marker3D" parent="." unique_id=130808065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.31421, 0.058444977, 28.946602)
 
-[node name="cliente_veleria" type="Marker3D" parent="." unique_id=1965700891]
+[node name="cliente_veleria" type="Marker3D" parent="." unique_id=1212029757]
 transform = Transform3D(-0.23692188, 0, -0.9715287, 0, 1, 0, 0.9715287, 0, -0.23692188, 37.925835, 0.14261246, -65.028915)
 
-[node name="puerta_veleria" type="Marker3D" parent="." unique_id=2135292756]
+[node name="puerta_veleria" type="Marker3D" parent="." unique_id=2143301697]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.120365, 0.17342758, -67.51197)
 
-[node name="cliente_juguetes" type="Marker3D" parent="." unique_id=119835681]
+[node name="cliente_juguetes" type="Marker3D" parent="." unique_id=234310588]
 transform = Transform3D(-0.99995583, 0, -0.00939984, 0, 1, 0, 0.00939984, 0, -0.99995583, 70.33935, 0.1343422, -22.741323)
 
-[node name="puerta_juguetes" type="Marker3D" parent="." unique_id=268235715]
+[node name="puerta_juguetes" type="Marker3D" parent="." unique_id=1661709393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.07163, 0.18159103, -29.948526)
 
-[node name="cliente_flores" type="Marker3D" parent="." unique_id=1998585558]
+[node name="cliente_flores" type="Marker3D" parent="." unique_id=1536984986]
 transform = Transform3D(-0.9914579, 0, 0.13042727, 0, 1, 0, -0.13042727, 0, -0.9914579, -45.149323, 0.09160042, -81.8581)
 
-[node name="puerta_flores" type="Marker3D" parent="." unique_id=1266804325]
+[node name="puerta_flores" type="Marker3D" parent="." unique_id=410534837]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.222904, 0.07162666, -89.26136)
 
-[node name="cliente_alfareria" type="Marker3D" parent="." unique_id=1985637022]
+[node name="cliente_alfareria" type="Marker3D" parent="." unique_id=708963726]
 transform = Transform3D(0.99977756, 0, -0.021091152, 0, 1, 0, 0.021091152, 0, 0.99977756, -73.80864, 0.036358833, -41.155087)
 
-[node name="puerta_alfareria" type="Marker3D" parent="." unique_id=1246101047]
+[node name="puerta_alfareria" type="Marker3D" parent="." unique_id=200484330]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.76032, 0.048324585, -33.97356)
 
-[node name="cliente_bodega" type="Marker3D" parent="." unique_id=302870589]
+[node name="cliente_bodega" type="Marker3D" parent="." unique_id=305174916]
 transform = Transform3D(0.13181889, 0, 0.9912738, 0, 1, 0, -0.9912738, 0, 0.13181889, -63.459908, 0.116342545, 36.339527)
 
-[node name="puerta_bodega" type="Marker3D" parent="." unique_id=1046542970]
+[node name="puerta_bodega" type="Marker3D" parent="." unique_id=466083218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.055145, 0.10542488, 35.276337)
 
-[node name="cliente_pescaderia" type="Marker3D" parent="." unique_id=1449378299]
+[node name="cliente_pescaderia" type="Marker3D" parent="." unique_id=1251627961]
 transform = Transform3D(-0.5299117, 0, -0.8480528, 0, 1, 0, 0.8480528, 0, -0.5299117, 73.510956, 0.048080444, 44.637054)
 
-[node name="puerta_pescaderia" type="Marker3D" parent="." unique_id=1610244017]
+[node name="puerta_pescaderia" type="Marker3D" parent="." unique_id=684485017]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.822075, -0.011630058, 41.754547)
 
-[node name="cliente_carniceria" type="Marker3D" parent="." unique_id=2097319082]
+[node name="cliente_carniceria" type="Marker3D" parent="." unique_id=1629311758]
 transform = Transform3D(0.14390232, 0, 0.9895919, 0, 1, 0, -0.9895919, 0, 0.14390232, 43.322117, 0.060178757, 68.48465)
 
-[node name="puerta_carniceria" type="Marker3D" parent="." unique_id=1225132618]
+[node name="puerta_carniceria" type="Marker3D" parent="." unique_id=503235207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.60547, 0.10964012, 68.4322)

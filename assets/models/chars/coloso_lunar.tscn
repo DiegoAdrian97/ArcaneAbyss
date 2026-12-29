@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/coloso_lunar.glb" id="1_ffxji"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/coloso_lunar_albedo.png" id="2_emcdm"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/coloso_lunar_orm.png" id="3_ckt8p"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/coloso_lunar_emis.png" id="4_1d4im"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/coloso_lunar_normal.png" id="5_45kij"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/coloso_lunar_anims.res" id="6_b2loy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lerd3"]
+cull_mode = 2
+albedo_texture = ExtResource("2_emcdm")
+metallic = 1.0
+metallic_texture = ExtResource("3_ckt8p")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_ckt8p")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 4.0
+emission_texture = ExtResource("4_1d4im")
+normal_enabled = true
+normal_texture = ExtResource("5_45kij")
+ao_enabled = true
+ao_texture = ExtResource("3_ckt8p")
+
+[node name="coloso_lunar" type="Node3D" unique_id=312593840]
+metadata/cuerpo_nuevo = true
+
+[node name="modelo" parent="." unique_id=1500915122 instance=ExtResource("1_ffxji")]
+
+[node name="coloso_lunar" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1500915122, 399460937) index="0" unique_id=1234339563]
+surface_material_override/0 = SubResource("StandardMaterial3D_lerd3")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1500915122, 399460937) index="1" unique_id=762358121]
+bone_name = "handslot.r"
+bone_idx = 16
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1500915122, 399460937) index="2" unique_id=2124917580]
+bone_name = "handslot.l"
+bone_idx = 11
+
+[node name="nucleo_hueso" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1500915122, 399460937) index="3" unique_id=1007081187]
+bone_name = "chest"
+bone_idx = 3
+
+[node name="nucleo" type="OmniLight3D" parent="modelo/Armature/Skeleton3D/nucleo_hueso" unique_id=2077677692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6530086e-08, 0.21000004, 0.32)
+light_color = Color(0.62352943, 0.83137256, 1, 1)
+light_energy = 1.4
+omni_range = 2.2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1161194427]
+libraries/ = ExtResource("6_b2loy")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=1329179598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, -1.05)
+
+[node name="centro" type="Marker3D" parent="." unique_id=1286227108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+
+[editable path="modelo"]

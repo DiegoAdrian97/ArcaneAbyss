@@ -14,7 +14,7 @@ var _enemy_tick := 0.0
 var _clock := 0.0
 var _draw_tick := 0.0
 
-static var _manta: ArrayMesh
+static var _manta: Mesh
 
 
 func _ready() -> void:
@@ -94,30 +94,13 @@ func _swim() -> void:
 		_flock.multimesh.set_instance_transform(i, Transform3D(basis.scaled(Vector3.ONE * (1.0 + (i % 4) * 0.5)), at))
 
 
-## Raya de diez triángulos: alas anchas y cola larga. Una sola para todas.
-static func _mesh() -> ArrayMesh:
+## Cuerpo de Blender (tools/arte/abismo.py) con el aleteo en el shader. Una sola para todas.
+static func _mesh() -> Mesh:
 	if _manta:
 		return _manta
-	var nose := Vector3(0, 0, -2.2)
-	var back := Vector3(0, 0, 1.2)
-	var hump := Vector3(0, 0.45, -0.3)
-	var v := PackedVector3Array()
-	for s: float in [-1.0, 1.0]:
-		var tip := Vector3(s * 3.6, 0.1, 0.5)
-		var mid := Vector3(s * 1.5, 0.05, -0.9)
-		v.append_array(PackedVector3Array([nose, mid, hump, mid, tip, hump, tip, back, hump]))
-	v.append_array(PackedVector3Array([back, Vector3(0.14, 0, 1.2), Vector3(0, 0, 5.0), back, Vector3(0, 0, 5.0), Vector3(-0.14, 0, 1.2)]))
-	var arrays: Array = []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = v
-	_manta = ArrayMesh.new()
-	_manta.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.06, 0.02, 0.09)
-	m.emission_enabled = true
-	m.emission = Color(0.5, 0.18, 0.75)
-	m.emission_energy_multiplier = 0.6
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	MaterialLibrary.relieve(m, "piel_bicho", true)
+	_manta = Props.mesh("manta")
+	var m := MaterialLibrary.shader_material("manta")
+	m.set_shader_parameter(&"normal_tex", load(MaterialLibrary.PBR % ["piel_bicho", "normal"]))
+	m.set_shader_parameter(&"orm_tex", load(MaterialLibrary.PBR % ["piel_bicho", "orm"]))
 	_manta.surface_set_material(0, m)
 	return _manta

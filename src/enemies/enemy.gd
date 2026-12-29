@@ -646,7 +646,7 @@ func _tactics(tp: Vector3, dist: float) -> void:
 	_next_tactics = combatant.clock + rng.randf_range(1.4, 2.4)
 	var away := (global_position - tp).slide(Vector3.UP).normalized()
 	var side := away.cross(Vector3.UP) * _strafe
-	var archer := String(def.atuendo.get("arma","")).begins_with("arco")
+	var archer := def.id == &"bandolera" or String(def.atuendo.get("arma","")).begins_with("arco")
 	var mage := def.archetype == &"hechicero" or def.id == &"adepto_circulo"
 	var tank := def.archetype == &"guardian" or def.tags.has(&"escudo")
 	var medic := def.id == &"adepto_circulo"

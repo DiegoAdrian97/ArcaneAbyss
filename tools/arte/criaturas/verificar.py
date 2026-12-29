@@ -19,7 +19,7 @@ def parts_of(names, on=(), off=()):
     out = []
     for i, n in enumerate(names):
         node = n.split(":")[0] if ":" in n else ""
-        if node in on or (node not in off and (node == "" or node.startswith("quita"))):
+        if node in on or (node not in off and (node == "" or node.startswith("quita") or (node.endswith("_a") and node[:-2] in ("cara", "toca", "barba")))):
             out.append(i)
     return set(out)
 
@@ -186,7 +186,7 @@ def check(cid):
 
 
 if __name__ == "__main__":
-    OLD = dict(espectro_velado="espectro", guardian_coloso="guardian", acechador_depredador="acechador", esbirro_rearmado="esbirro_oseo", hechicero_lampara="hechicero", invocador_altar="invocador", viuda_tejedora="invocador", adepto_anillo="adepto_circulo")
+    OLD = dict(fiera_montaraz="fiera", toro_cimarron="toro", salteador_camino="aldeano", arquera_camino="exploradora_nara", bruto_peaje="herrero_bram", guardia_muralla="guardia_orden", vanguardia_laton="guardia_orden", bobinador_carrete="adepto_circulo", saboteador_mecha="adepto_circulo", espectro_velado="espectro", guardian_coloso="guardian", acechador_depredador="acechador", esbirro_rearmado="esbirro_oseo", hechicero_lampara="hechicero", invocador_altar="invocador", viuda_tejedora="invocador", adepto_anillo="adepto_circulo")
     done = {}
     for cid in sys.argv[1:]:
         V = check(cid)

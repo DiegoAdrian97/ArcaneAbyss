@@ -3,11 +3,11 @@ extends Mission
 
 ## tech: índices de class_kit, uno por fase. forma: círculo sobre vos, cono o línea desde él.
 const MASTERS := {
-	"Guerrero": {"name": "Maestro Aldric, el Yunque", "body": &"guardia_orden", "look": "guardia_orden", "element": &"fisico", "tech": [0, 2, 4], "shape": [&"cone", &"circle", &"cone"],
+	"Guerrero": {"name": "Maestro Aldric, el Yunque", "body": &"guardia_orden", "look": "guardia_muralla", "element": &"fisico", "tech": [0, 2, 4], "shape": [&"cone", &"circle", &"cone"],
 		"hello": "Vi mil guardias como la tuya. Mostrame la que no vi.", "bye": "Buen brazo. El secreto es no soltarlo."},
-	"Asesino": {"name": "Maestra Vesna, la Última Hoja", "body": &"bandolera", "look": "exploradora_nara", "element": &"veneno", "tech": [3, 0, 7], "shape": [&"line", &"cone", &"line"],
+	"Asesino": {"name": "Maestra Vesna, la Última Hoja", "body": &"bandolera", "look": "arquera_camino", "element": &"veneno", "tech": [3, 0, 7], "shape": [&"line", &"cone", &"line"],
 		"hello": "Si me ves venir, ya fallé. No vas a verme venir.", "bye": "Me viste. Entonces ya sabés más que yo."},
-	"Ninja": {"name": "Maestro Jiro, Sombra Quieta", "body": &"bandolero", "look": "aldeano", "element": &"oscuridad", "tech": [1, 4, 6], "shape": [&"line", &"circle", &"cone"],
+	"Ninja": {"name": "Maestro Jiro, Sombra Quieta", "body": &"bandolero", "look": "salteador_camino", "element": &"oscuridad", "tech": [1, 4, 6], "shape": [&"line", &"circle", &"cone"],
 		"hello": "Tu sombra hace ruido. Vamos a arreglarlo.", "bye": "Silencio. Así me gusta terminar."},
 	"Arcano": {"name": "Archimaestro Belisario", "body": &"hechicero", "look": "hechicero", "element": &"fuego", "tech": [0, 3, 4], "shape": [&"circle", &"cone", &"circle"],
 		"hello": "Demostración práctica. Los apuntes, después.", "bye": "Aprobado. Con quemaduras, pero aprobado."},

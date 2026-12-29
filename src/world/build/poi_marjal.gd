@@ -542,21 +542,12 @@ func paso() -> Node3D:
 	for side: float in [-1.0, 1.0]:
 		brazier(p, 230, 14 + side * 4.6, 0.0, Color(0.4, 1.0, 0.75), 2.4)
 	_mdl(p, "portico", 236, kit.y(236, 14), 14, PI * 0.5)
-	# Mientras la Ciudad no tenga su desfiladero: empalizada y portal de vuelta.
-	var closed := kit.group(p, "Barricada_vuelta")
-	for i in 6:
-		var z := 4.0 + i * 4.0
-		_mdl(closed, "empalizada", 238, kit.y(238, z), z, PI * 0.5)
-	var gate := Portal.new()
-	gate.target = &"ciudad"
-	gate.target_entry = &"marjal"
-	kit.interact(closed, gate, "paso_ciudad", 236.2, 14, PI * 0.5)
 	# Sin permiso de la Orden no se cruza, tampoco a pie.
 	var bars := kit.group(p, "Barricada_orden")
 	for i in 4:
 		var z := 8.0 + i * 4.0
 		_mdl(bars, "reja_paso", 250, kit.y(250, z), z, PI * 0.5)
-	_shift(closed, p)
+	bars.set_meta(&"sin_navmesh", true) # se abre con la historia: la navegación pasa
 	_shift(bars, p)
 	var sw := FlagSwitch.new()
 	sw.flag = &"puerta_oeste"

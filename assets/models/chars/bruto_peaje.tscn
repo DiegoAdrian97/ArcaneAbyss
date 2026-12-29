@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/bruto_peaje.glb" id="1_q4ytq"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/bruto_peaje_albedo.png" id="2_f0vlt"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/bruto_peaje_orm.png" id="3_cl22f"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/bruto_peaje_normal.png" id="4_5opqy"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/bruto_peaje_anims.res" id="5_x76m6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7qei"]
+cull_mode = 2
+albedo_texture = ExtResource("2_f0vlt")
+metallic = 1.0
+metallic_texture = ExtResource("3_cl22f")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_cl22f")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("4_5opqy")
+ao_enabled = true
+ao_texture = ExtResource("3_cl22f")
+
+[node name="bruto_peaje" type="Node3D" unique_id=810013267]
+metadata/cuerpo_nuevo = true
+
+[node name="modelo" parent="." unique_id=2079784618 instance=ExtResource("1_q4ytq")]
+
+[node name="barba_a" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2079784618, 1528518989) index="0" unique_id=2126059915]
+surface_material_override/0 = SubResource("StandardMaterial3D_l7qei")
+
+[node name="barba_b" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2079784618, 1528518989) index="1" unique_id=2106589542]
+surface_material_override/0 = SubResource("StandardMaterial3D_l7qei")
+
+[node name="bruto_peaje" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2079784618, 1528518989) index="2" unique_id=1713329756]
+surface_material_override/0 = SubResource("StandardMaterial3D_l7qei")
+
+[node name="cara_a" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2079784618, 1528518989) index="3" unique_id=1514214911]
+surface_material_override/0 = SubResource("StandardMaterial3D_l7qei")
+
+[node name="cara_b" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2079784618, 1528518989) index="4" unique_id=868666459]
+surface_material_override/0 = SubResource("StandardMaterial3D_l7qei")
+
+[node name="cara_c" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2079784618, 1528518989) index="5" unique_id=1467425994]
+surface_material_override/0 = SubResource("StandardMaterial3D_l7qei")
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2079784618, 1528518989) index="6" unique_id=1591736036]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_l7qei")
+
+[node name="quita_ropa" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2079784618, 1528518989) index="7" unique_id=1564575074]
+surface_material_override/0 = SubResource("StandardMaterial3D_l7qei")
+
+[node name="toca_a" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2079784618, 1528518989) index="8" unique_id=1069747731]
+surface_material_override/0 = SubResource("StandardMaterial3D_l7qei")
+
+[node name="toca_b" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2079784618, 1528518989) index="9" unique_id=437862730]
+surface_material_override/0 = SubResource("StandardMaterial3D_l7qei")
+
+[node name="toca_c" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2079784618, 1528518989) index="10" unique_id=154697772]
+surface_material_override/0 = SubResource("StandardMaterial3D_l7qei")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2079784618, 1528518989) index="11" unique_id=31017410]
+bone_name = "handslot.r"
+bone_idx = 14
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2079784618, 1528518989) index="12" unique_id=1080588641]
+bone_name = "handslot.l"
+bone_idx = 9
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1340250362]
+libraries/ = ExtResource("5_x76m6")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=2004249230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -0.45)
+
+[node name="centro" type="Marker3D" parent="." unique_id=2074811597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+
+[editable path="modelo"]

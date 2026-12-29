@@ -5,30 +5,30 @@
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="3_8co7h"]
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="4_nq8yv"]
 
-[node name="CordilleraCairns" type="Node3D" unique_id=1767888107]
+[node name="CordilleraCairns" type="Node3D" unique_id=1180758421]
 
 [node name="menhir" parent="." unique_id=1899546477 instance=ExtResource("1_ophsu")]
 transform = Transform3D(0.6567995, 0, -0.7540652, 0, 1, 0, 0.7540652, 0, 0.6567995, 6, 0.4219284, 0)
 
-[node name="menhir2" parent="." unique_id=883427200 instance=ExtResource("1_ophsu")]
+[node name="menhir2" parent="." unique_id=2005507697 instance=ExtResource("1_ophsu")]
 transform = Transform3D(0.7547449, 0, -0.65601844, 0, 1, 0, 0.65601844, 0, 0.7547449, 3.7409363, 0.36084747, 4.6909885)
 
-[node name="menhir3" parent="." unique_id=2111984558 instance=ExtResource("1_ophsu")]
+[node name="menhir3" parent="." unique_id=1844044265 instance=ExtResource("1_ophsu")]
 transform = Transform3D(0.7741602, 0, 0.6329897, 0, 1, 0, -0.6329897, 0, 0.7741602, -1.3004608, -0.048202787, 5.8686333)
 
-[node name="menhir4" parent="." unique_id=135904841 instance=ExtResource("1_ophsu")]
+[node name="menhir4" parent="." unique_id=1193862318 instance=ExtResource("1_ophsu")]
 transform = Transform3D(0.018585283, 0, 0.99982727, 0, 1, 0, -0.99982727, 0, 0.018585283, -5.4058075, 0.078689575, 2.603302)
 
-[node name="menhir5" parent="." unique_id=140261208 instance=ExtResource("1_ophsu")]
+[node name="menhir5" parent="." unique_id=1460225430 instance=ExtResource("1_ophsu")]
 transform = Transform3D(0.18215686, 0, 0.9832695, 0, 1, 0, -0.9832695, 0, 0.18215686, -5.4058075, 0.42214584, -2.603302)
 
-[node name="menhir6" parent="." unique_id=631129273 instance=ExtResource("1_ophsu")]
+[node name="menhir6" parent="." unique_id=1636551111 instance=ExtResource("1_ophsu")]
 transform = Transform3D(0.49108034, 0, -0.87111425, 0, 1, 0, 0.87111425, 0, 0.49108034, -1.3351288, 0.40912247, -5.8495674)
 
-[node name="menhir7" parent="." unique_id=1369169200 instance=ExtResource("1_ophsu")]
+[node name="menhir7" parent="." unique_id=374914575 instance=ExtResource("1_ophsu")]
 transform = Transform3D(0.74187493, 0, -0.6705383, 0, 1, 0, 0.6705383, 0, 0.74187493, 3.7409363, 0.4130745, -4.6909885)
 
-[node name="secreto_cairns" type="Area3D" parent="." unique_id=1278467349]
+[node name="secreto_cairns" type="Area3D" parent="." unique_id=1219651741]
 transform = Transform3D(0.3344419, 0, -0.94241637, 0, 1, 0, 0.94241637, 0, 0.3344419, 6, 0.41062546, -6)
 script = ExtResource("2_v4xch")
 tier = "oculto"
@@ -36,14 +36,14 @@ level = 24
 hidden = true
 uid = &"cordillera/secreto_cairns"
 
-[node name="Zona_cairns" type="Area3D" parent="." unique_id=1027222550]
+[node name="Zona_cairns" type="Area3D" parent="." unique_id=988288941]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("3_8co7h")
 reach_id = &"cairns"
 size = Vector3(20, 10, 20)
 title = "Los Mojones"
 
-[node name="Spawner_cairns" type="Node3D" parent="." unique_id=1265002650]
+[node name="Spawner_cairns" type="Node3D" parent="." unique_id=1963906306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.089710236, 6)
 script = ExtResource("4_nq8yv")
 spawner_id = &"cordillera/cairns"

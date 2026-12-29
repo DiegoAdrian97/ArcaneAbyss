@@ -632,7 +632,7 @@ json.dump({"river": [[round(float(a), 2), round(float(b), 2), round(float(c), 2)
            "bridges": [[round(v, 2) for v in q] for q in bridges],
            "meadows": getattr(L, "MEADOWS", []),
            "flats": {k: [v[0], v[1]] for k, v in L.FLATS.items()},
-           "buildings": getattr(L, "BUILDINGS", []), "wall": getattr(L, "WALL", []), "streets": {k: v[1] for k, v in getattr(L, "STREETS", {}).items()}, "patios": getattr(L, "PATIOS", []), "outline": getattr(L, "OUTLINE", [])}, open(os.path.join(OUT, "poi.json"), "w"))
+           "buildings": getattr(L, "BUILDINGS", []), "wall": getattr(L, "WALL", []), "streets": {k: v[1] for k, v in getattr(L, "STREETS", {}).items()}, "patios": getattr(L, "PATIOS", []), "outline": getattr(L, "OUTLINE", []), "pasos": getattr(L, "PASOS", [])}, open(os.path.join(OUT, "poi.json"), "w"))
 
 # ---------------------------------------------------------------- previews: UI map (dark) + debug top-down
 def render(dark):

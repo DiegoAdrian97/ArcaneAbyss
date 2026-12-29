@@ -37,7 +37,7 @@ func _setup() -> void:
 		var rune := Database.get_def(&"rune", SpellFactory.ELEMENTS[i]) as RuneDefinition
 		var x := -0.5 + i * 0.2
 		var flask := MeshInstance3D.new()
-		flask.mesh = Props.drum(0.028, 0.055, 0.15)
+		flask.mesh = Props.mesh("frasco") # superficie 0 = vidrio, teñido por elemento; corcho y atadura aparte
 		var glass := StandardMaterial3D.new()
 		glass.albedo_color = rune.color.darkened(0.35)
 		glass.roughness = 0.12
@@ -45,10 +45,9 @@ func _setup() -> void:
 		glass.emission = rune.color
 		glass.emission_energy_multiplier = 0.7
 		MaterialLibrary.relieve(glass, "cristal", true)
-		flask.material_override = glass
+		flask.set_surface_override_material(0, glass)
 		flask.position = Vector3(x, 0.93, 0.06 * (1 if i % 2 else -1))
 		add_child(flask)
-		Props.part(self, Props.drum(0.017, 0.02, 0.04), "madera_viga", flask.position + Vector3.UP * 0.09)
 	EventBus.world_flag_changed.connect(func(k: StringName, _v: Variant) -> void:
 		if k == &"tutorial_pendiente":
 			_refresh())

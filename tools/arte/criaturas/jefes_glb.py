@@ -30,11 +30,26 @@ class Arms:
         self.rest = {k: H(f"hand.{k}") - H(f"upperarm.{k}") for k in "lr"}
         self.L = {k: float(np.linalg.norm(H(f"lowerarm.{k}") - H(f"upperarm.{k}")) +
                            np.linalg.norm(H(f"hand.{k}") - H(f"lowerarm.{k}"))) for k in "lr"}
+        self.rig = rig
         self.leg = float(H("upperleg.l")[2] - H("foot.l")[2])
 
     def __call__(self, P, side, out, fwd, up):
         x = 1 if side == "l" else -1
         P.hand[side] = v(x * out, -fwd, up) * self.L[side] - self.rest[side]
+
+
+def aim(rig, P, side, d):
+    """Apunta lo que lleva la mano (en reposo mira al frente, -Y) hacia d = (afuera, adelante, arriba), en el marco del pecho:
+    así la hoja va donde se le dice y no donde caiga el giro del antebrazo."""
+    D = bp.solve(rig, P)[0]
+    x = 1 if side == "l" else -1
+    to = D[rig.ix["chest"]] @ v(x * d[0], -d[1], d[2])
+    to /= np.linalg.norm(to)
+    a = D[rig.ix["chest"]] @ v(0, -1, 0)
+    n, c = np.cross(a, to), float(a @ to)
+    K = np.array(((0, -n[2], n[1]), (n[2], 0, -n[0]), (-n[1], n[0], 0)))
+    turn = np.eye(3) + K + K @ K / (1 + c) if c > -0.999 else np.diag((-1.0, -1.0, 1.0))
+    P.wrist[side] = D[rig.ix[f"lowerarm.{side}"]].T @ turn @ D[rig.ix["chest"]]
 
 
 def mix(a, b, k):
@@ -189,10 +204,170 @@ def coloso(A):
     return pose
 
 
+def inquisidor(A):
+    """Voss, duelista: derecho como una vara, en guardia de esgrima, la mano izquierda a la espalda; pega seco y vuelve."""
+    leg, rig = A.leg, A.rig
+
+    j = rig.ix["hand.r"]
+    blade_pts = A.points["r"] - rig.head[j]        # lo que cuelga de la mano derecha, en reposo
+
+    def tip(P):
+        D, pos, _ = bp.solve(rig, P)
+        return float((pos[j] + blade_pts @ D[j].T)[:, 2].min())
+
+    def pose(name, t, x):
+        P = bp.Pose()
+        hr, hl = (0.30, 0.34, -0.72), (0.14, -0.40, -0.66)     # espada baja adelante, izquierda atrás
+        blade, palm = (-0.05, 0.86, -0.50), (0.0, 1.0, -0.2)
+        rh, rb = hr, blade
+        P.spine, P.chest, P.head = E(0.02), E(-0.03, 0.14), E(0.02, -0.12)
+        P.foot["l"], P.foot["r"] = v(0.03, 0.12, 0), v(-0.04, -0.20, 0)
+        P.off = v(0, 0, -0.05 * leg)
+        if name == "idle":
+            b = s(TAU * t)
+            P.off = v(0.012 * s(TAU * t + 1), 0.012 * b, (-0.05 + 0.008 * s(2 * TAU * t)) * leg)
+            P.chest = E(-0.03 + 0.018 * b, 0.14 + 0.03 * s(TAU * t + 2))
+            P.head = E(0.02, -0.12 + 0.20 * s(TAU * t) * abs(s(TAU * t)))
+            hr = (0.30, 0.34, -0.72 + 0.03 * b)
+            blade = (-0.05 + 0.10 * s(TAU * t + 0.8), 0.86, -0.50)
+        elif name in ("walk", "run"):
+            fast = name == "run"
+            for k, ph in (("l", 0.0), ("r", 0.5)):
+                y, z = bp.step(t + ph, 0.42 if fast else 0.64, (0.62 if fast else 0.34) * leg, (0.22 if fast else 0.08) * leg)
+                P.foot[k] = v(0.02 if k == "l" else -0.02, y, z)
+            w = s(TAU * t)
+            P.off = v(0.02 * w, 0, (-0.03 if fast else -0.04) * leg + 0.04 * leg * abs(w))
+            P.hips = E(0, 0.10 * w)
+            P.spine = E(0.24 if fast else 0.03)
+            P.chest = E(0.10 if fast else -0.02, -0.12 * w)
+            P.head = E(-0.18 if fast else 0.02, 0.06 * w)
+            hr, blade = ((0.34, -0.10, -0.66), (0.25, -0.60, -0.40)) if fast else ((0.32, 0.26 + 0.08 * w, -0.72), blade)
+            hl = (0.30, -0.45, -0.50) if fast else (0.14, -0.40 - 0.06 * w, -0.66)
+        elif name == "attack_a":   # tajo en diagonal: carga sobre el hombro y cruza hasta la cadera contraria
+            g = arc(x, (0, 0), (0.55, 1), (0.88, 1.04), (1.0, 0), (1.45, 0))
+            go = arc(x, (0, 0), (0.9, 0), (1.0, 1), (1.14, 1), (1.45, 0))
+            hr = keys(1, rh, (g, (0.42, -0.10, 0.36)), (go, (-0.34, 0.62, -0.48)))
+            blade = keys(1, rb, (g, (0.30, -0.55, 0.75)), (go, (-0.80, 0.45, -0.40)))
+            P.chest = E(-0.03 - 0.08 * g + 0.20 * go, 0.14 - 0.55 * g + 0.45 * go)
+            P.spine = E(0.02 + 0.14 * go, -0.18 * g + 0.16 * go)
+            P.head = E(0.02, -0.12 + 0.35 * g - 0.25 * go)
+            P.off = v(0, -0.16 * leg * go, (-0.05 - 0.10 * go) * leg)
+            P.foot["r"] = P.foot["r"] + v(0, -0.30 * leg * go, 0.10 * leg * s(math.pi * min(1, go)))
+        elif name == "attack_b":   # sentencia: gira el torso entero y barre de lado a lado, a fondo
+            g = arc(x, (0, 0), (0.70, 1), (0.88, 1.05), (1.02, 0), (1.45, 0))
+            go = arc(x, (0, 0), (0.9, 0), (1.02, 1), (1.2, 1), (1.45, 0))
+            hr = keys(1, rh, (g, (0.85, -0.45, -0.02)), (go, (-0.20, 0.92, -0.12)))
+            blade = keys(1, rb, (g, (0.75, -0.65, 0.05)), (go, (-0.55, 0.83, -0.05)))
+            hl = keys(1, hl, (g, (0.30, 0.55, -0.20)), (go, (0.65, -0.55, -0.35)))
+            P.chest = E(-0.03 + 0.14 * go, 0.14 - 0.80 * g + 0.55 * go)
+            P.spine = E(0.02 + 0.14 * go, -0.25 * g + 0.20 * go)
+            P.head = E(0.02, -0.12 + 0.60 * g - 0.30 * go)
+            P.off = v(0, (0.08 * g - 0.26 * go) * leg, (-0.05 - 0.14 * go) * leg)
+            P.foot["r"] = P.foot["r"] + v(0, -0.46 * leg * go, 0)
+        elif name == "attack_c":   # carga del juramento: la hoja por delante como un ariete
+            g = arc(x, (0, 0), (0.60, 1), (0.85, 1), (1.0, 0), (1.45, 0))
+            go = arc(x, (0, 0), (0.85, 0), (1.0, 1), (1.30, 1), (1.45, 0))
+            hr = keys(1, rh, (g, (0.20, -0.35, -0.30)), (go, (0.02, 0.96, -0.14)))
+            blade = keys(1, rb, (g, (0.0, 1.0, 0.0)), (go, (0.0, 1.0, -0.02)))
+            hl = keys(1, hl, (go, (0.45, -0.75, -0.20)))
+            P.spine = E(0.02 - 0.06 * g + 0.30 * go)
+            P.chest = E(-0.03 - 0.06 * g + 0.14 * go, 0.14 - 0.45 * g + 0.20 * go)
+            P.head = E(0.02 - 0.26 * go, -0.12)
+            P.off = v(0, (0.10 * g - 0.20 * go) * leg, (-0.05 - 0.10 * g - 0.16 * go) * leg)
+            P.foot["r"] = P.foot["r"] + v(0, -0.45 * leg * go, 0)
+            P.foot["l"] = P.foot["l"] + v(0, 0.20 * leg * go, 0)
+        elif name == "cast":       # el sello: extiende la izquierda abierta y la cierra como una llave
+            k = arc(x, (0, 0), (0.75, 1), (1.15, 1), (1.45, 0))
+            lock = arc(x, (0, 0), (0.92, 0), (1.02, 1), (1.3, 0))
+            hl = keys(1, hl, (k, (0.06, 0.94, 0.04)))
+            palm = keys(1, palm, (k, (0.0, 0.5, 0.9)), (lock, (-0.9, 0.4, 0.0)))
+            P.chest = E(-0.03, 0.14 - 0.50 * k)
+            P.head = E(0.02 + 0.08 * k, -0.12 + 0.2 * k)
+        elif name in ("cast_big", "summon"):   # juicio: la espada al cielo, y la baja señalando
+            k = arc(x, (0, 0), (0.75, 1), (0.90, 1), (1.45, 0))
+            go = arc(x, (0, 0), (0.90, 0), (1.02, 1), (1.22, 1), (1.45, 0))
+            hr = keys(1, rh, (k, (0.22, 0.20, 0.94)), (go, (0.10, 0.90, -0.20)))
+            blade = keys(1, rb, (k, (0.0, 0.05, 1.0)), (go, (0.0, 0.90, -0.45)))
+            hl = keys(1, hl, (k, (0.62, 0.20, 0.10)))
+            P.spine = E(0.02 - 0.08 * k + 0.16 * go)
+            P.chest = E(-0.03 - 0.14 * k + 0.20 * go, 0.14 * (1 - k))
+            P.head = E(0.02 - 0.30 * k + 0.30 * go)
+            P.off = v(0, -0.08 * leg * go, (-0.05 + 0.03 * k - 0.08 * go) * leg)
+        elif name == "block":      # la parada: hoja en vertical cruzada delante de la cara
+            k = min(1.0, t * 3.0)
+            hr = keys(1, rh, (k, (-0.20, 0.52, -0.02)))
+            blade = keys(1, rb, (k, (-0.45, 0.12, 0.88)))
+            P.chest = E(-0.03, 0.14 + 0.28 * k)
+            P.head = E(0.02 + 0.12 * k, -0.12 - 0.2 * k)
+            P.off = v(0, 0.02 * k, (-0.05 - 0.06 * k) * leg)
+        elif name == "taunt":      # saludo de duelo: el pomo a la boca y un corte al aire
+            up = arc(t, (0, 0), (0.22, 1), (0.55, 1), (0.70, 0), (1, 0))
+            cut = arc(t, (0, 0), (0.55, 0), (0.70, 1), (0.86, 1), (1, 0))
+            hr = keys(1, rh, (up, (-0.16, 0.44, 0.06)), (cut, (0.62, 0.42, -0.55)))
+            blade = keys(1, rb, (up, (0.0, 0.08, 1.0)), (cut, (0.60, 0.50, -0.62)))
+            P.head = E(0.02 + 0.22 * up - 0.10 * cut, -0.12)
+            P.chest = E(-0.03 + 0.08 * up - 0.06 * cut)
+        elif name == "hit":
+            k = arc(t, (0, 0), (0.3, 1), (1, 0))
+            P.spine, P.chest = E(0.02 - 0.12 * k), E(-0.03 - 0.10 * k, 0.14 + 0.25 * k)
+            P.head = E(0.02 - 0.22 * k, -0.12 + 0.3 * k)
+            P.off = v(0, 0.09 * leg * k, -0.08 * leg)
+            hr = keys(1, rh, (k, (0.52, 0.16, -0.62)))
+            hl = keys(1, hl, (k, (0.55, -0.30, -0.45)))
+        elif name == "stagger":    # clava una rodilla, apoya la punta y levanta la cara
+            k = arc(t, (0, 0), (0.2, 1), (0.75, 0.9), (1, 0))
+            P.spine = E(0.02 + 0.22 * k)
+            P.chest = E(-0.03 + 0.16 * k, 0.14)
+            P.head = E(0.02 + 0.30 * k, -0.12 + 0.2 * k * s(t * 9))
+            P.off = v(0, 0.02 * k, (-0.05 - 0.30 * k) * leg)
+            P.foot["l"] = P.foot["l"] + v(0, 0.40 * leg * k, 0)
+            hr = keys(1, rh, (k, (0.24, 0.55, -0.60)))
+            blade = keys(1, rb, (k, (0.0, 0.42, -0.90)))
+        elif name == "dodge":      # paso atrás de esgrima, sin perder la línea
+            k = arc(t, (0, 0), (0.45, 1), (1, 0))
+            P.off = v(0, 0.18 * leg * k, (-0.05 - 0.10 * k) * leg)
+            P.foot["l"] = P.foot["l"] + v(0, 0.55 * leg * k, 0.08 * leg * k)
+            P.chest = E(-0.03 + 0.10 * k, 0.14)
+            hr = keys(1, rh, (k, (0.20, 0.62, -0.45)))
+        elif name == "death":      # se sostiene en la espada, cae de rodillas y se va de costado
+            k = arc(x, (0, 0), (0.7, 1), (2.2, 1))
+            f = arc(x, (0, 0), (0.9, 0), (1.6, 1), (1.72, 0.94), (1.85, 1), (2.2, 1))
+            P.off = v(0, 0, (-0.05 - 0.50 * k) * leg)
+            P.foot["l"], P.foot["r"] = v(0.03, 0.12 + 0.35 * leg * k, 0), v(-0.04, -0.20 + 0.30 * leg * k, 0)
+            P.root = E(0, 0, 1.35 * f)
+            P.spine = E(0.02 + 0.24 * k)
+            P.chest = E(-0.03 + 0.16 * k, 0.14)
+            P.head = E(0.02 + 0.40 * k, 0, 0.3 * f)
+            hr = keys(1, rh, (k, (0.22, 0.55, -0.66)), (f, (0.55, 0.45, -0.20)))
+            blade = keys(1, rb, (k, (0.0, 0.35, -0.94)), (f, (0.5, 0.86, 0.0)))
+            hl = keys(1, hl, (f, (0.40, 0.30, -0.50)))
+        elif name == "spawn":      # entra ya saludando: se levanta de una genuflexión
+            g = arc(x, (0, 0), (0.6, 0), (1.5, 1), (1.9, 1))
+            P.off = v(0, 0, (-0.05 - 0.45 * (1 - g)) * leg)
+            P.foot["l"] = P.foot["l"] + v(0, 0.45 * leg * (1 - g), 0)
+            P.spine = E(0.02 + 0.22 * (1 - g))
+            P.head = E(0.02 + 0.45 * (1 - g), -0.12)
+            hr = keys(1, rh, (1 - g, (0.18, 0.52, -0.52)))
+            blade = keys(1, rb, (1 - g, (0.0, 0.20, -0.98)))
+        A(P, "r", *hr)
+        A(P, "l", *hl)
+        up = blade[2]
+        for _ in range(12):     # la punta de la espada raspa el piso, no lo atraviesa
+            aim(rig, P, "r", (blade[0], blade[1], up))
+            if name == "death" or tip(P) >= 0.02:
+                break
+            up += 0.14
+        aim(rig, P, "l", palm)
+        return P
+    return pose
+
+
 # id -> poses, escala del modelo, duración de los clips que no usan la de siempre, boca de conjuro y centro (metros, frente -Y)
 JEFES = dict(
     coloso_prismatico=dict(pose=coloso, escala=0.86, dur=dict(walk=2.0, run=1.3, idle=4.0, death=2.4, spawn=2.4, taunt=2.2),
                            mouth=(0, -1.45, 3.1), centre=(0, 0, 2.6), emis=4.0),
+    gran_inquisidor=dict(pose=inquisidor, escala=0.9, dur=dict(walk=1.35, run=0.8, death=2.2, spawn=1.9, taunt=2.0),
+                         mouth=(0, -0.75, 1.65), centre=(0, 0, 1.45), emis=3.0),
 )
 
 
@@ -230,7 +405,9 @@ def clips_of(cid):
 
     def ground(D, pos):
         return float(core.skinned(rig, V[pick], sample, D, pos)[:, 2].min())
-    clips = bp.clips(rig, cfg["pose"](Arms(rig)), ground=ground, dur=cfg["dur"])
+    A = Arms(rig)
+    A.points = {k: V[[i for i, w in enumerate(W) if max(w, key=w.get) == f"hand.{k}"]][::4] for k in "lr"}
+    clips = bp.clips(rig, cfg["pose"](A), ground=ground, dur=cfg["dur"])
     return rig, V, W, F, by_bone, clips
 
 

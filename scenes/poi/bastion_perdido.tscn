@@ -17,61 +17,61 @@
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="15_goijs"]
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="16_ilirx"]
 
-[node name="BastionPerdido" type="Node3D" unique_id=1516051103]
+[node name="BastionPerdido" type="Node3D" unique_id=576563108]
 
-[node name="torre" parent="." unique_id=1221437629 instance=ExtResource("1_57hk0")]
+[node name="torre" parent="." unique_id=1473569049 instance=ExtResource("1_57hk0")]
 transform = Transform3D(0.87758255, 0, 0.47942555, 0, 1, 0, -0.47942555, 0, 0.87758255, 11, 0.012464523, -9)
 
-[node name="muro_a" parent="." unique_id=1935349936 instance=ExtResource("2_xrtv8")]
+[node name="muro_a" parent="." unique_id=516358239 instance=ExtResource("2_xrtv8")]
 transform = Transform3D(-5.0268095e-08, 0, 1.15, 0, 1.15, 0, -1.15, 0, -5.0268095e-08, 18, -0.12577629, 0)
 
-[node name="muro_b" parent="." unique_id=315983931 instance=ExtResource("3_08tro")]
+[node name="muro_b" parent="." unique_id=928168664 instance=ExtResource("3_08tro")]
 transform = Transform3D(0.4989663, 0, 1.0361141, 0, 1.15, 0, -1.0361141, 0, 0.4989663, 16.217438, -0.116537094, 7.809906)
 
-[node name="muro_a2" parent="." unique_id=1596644164 instance=ExtResource("2_xrtv8")]
+[node name="muro_a2" parent="." unique_id=2038076275 instance=ExtResource("2_xrtv8")]
 transform = Transform3D(0.8991062, 0, 0.71701324, 0, 1.15, 0, -0.71701324, 0, 0.8991062, 11.222809, -0.1110363, 14.072968)
 
-[node name="muro_b2" parent="." unique_id=1887673312 instance=ExtResource("3_08tro")]
+[node name="muro_b2" parent="." unique_id=2093458025 instance=ExtResource("3_08tro")]
 transform = Transform3D(1.1211671, 0, 0.25589907, 0, 1.15, 0, -0.25589907, 0, 1.1211671, 4.005371, -0.13426971, 17.548706)
 
-[node name="muro_b3" parent="." unique_id=534531901 instance=ExtResource("3_08tro")]
+[node name="muro_b3" parent="." unique_id=1000606692 instance=ExtResource("3_08tro")]
 transform = Transform3D(-5.0268095e-08, 0, -1.15, 0, 1.15, 0, 1.15, 0, -5.0268095e-08, -18, -0.122722626, 0)
 
-[node name="muro_a3" parent="." unique_id=176150033 instance=ExtResource("2_xrtv8")]
+[node name="muro_a3" parent="." unique_id=972218942 instance=ExtResource("2_xrtv8")]
 transform = Transform3D(-0.49896643, 0, -1.0361141, 0, 1.15, 0, 1.0361141, 0, -0.49896643, -16.217438, -0.14800644, -7.809906)
 
-[node name="muro_a4" parent="." unique_id=223196600 instance=ExtResource("2_xrtv8")]
+[node name="muro_a4" parent="." unique_id=723110996 instance=ExtResource("2_xrtv8")]
 transform = Transform3D(-1.1211671, 0, -0.25589907, 0, 1.15, 0, 0.25589907, 0, -1.1211671, -4.005371, -0.20140266, -17.548706)
 
-[node name="muro_b4" parent="." unique_id=794418688 instance=ExtResource("3_08tro")]
+[node name="muro_b4" parent="." unique_id=100720724 instance=ExtResource("3_08tro")]
 transform = Transform3D(-1.1211671, 0, 0.255899, 0, 1.15, 0, -0.255899, 0, -1.1211671, 4.005371, -0.1999855, -17.548706)
 
-[node name="columna_caida" parent="." unique_id=1711717766 instance=ExtResource("4_kyqok")]
+[node name="columna_caida" parent="." unique_id=76731894 instance=ExtResource("4_kyqok")]
 transform = Transform3D(0.7648422, 0, 0.64421767, 0, 1, 0, -0.64421767, 0, 0.7648422, -5, 0.047519684, 6)
 
-[node name="columna_a" parent="." unique_id=383693958 instance=ExtResource("5_0qlxg")]
+[node name="columna_a" parent="." unique_id=1307759211 instance=ExtResource("5_0qlxg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.060749054, -4)
 
-[node name="columna_b" parent="." unique_id=1767552381 instance=ExtResource("6_1jcrw")]
+[node name="columna_b" parent="." unique_id=1917015430 instance=ExtResource("6_1jcrw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.071092606, 9)
 
-[node name="altar_antiguo" parent="." unique_id=125915448 instance=ExtResource("7_5pgd6")]
+[node name="altar_antiguo" parent="." unique_id=1708074288 instance=ExtResource("7_5pgd6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012537003, -2)
 
-[node name="estatua_guardian" parent="." unique_id=374614572 instance=ExtResource("8_gam1k")]
+[node name="estatua_guardian" parent="." unique_id=479541515 instance=ExtResource("8_gam1k")]
 transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, -4, 0.023723602, -10)
 
-[node name="escombros" parent="." unique_id=934877111 instance=ExtResource("9_s1rgu")]
+[node name="escombros" parent="." unique_id=676903878 instance=ExtResource("9_s1rgu")]
 transform = Transform3D(0.5403023, 0, 0.84147096, 0, 1, 0, -0.84147096, 0, 0.5403023, 8, 0.040067673, 4)
 
-[node name="brasero" parent="." unique_id=209695285 instance=ExtResource("10_b6fxh")]
+[node name="brasero" parent="." unique_id=1367805254 instance=ExtResource("10_b6fxh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.0053195953, -4)
 
-[node name="Llama" type="Node3D" parent="." unique_id=1970871723]
+[node name="Llama" type="Node3D" parent="." unique_id=242221751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.3053188, -4)
 script = ExtResource("11_v68d0")
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=19937332]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=956479296]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.9053192, -4)
 light_color = Color(0.6, 0.35, 1, 1)
 light_energy = 2.6
@@ -80,14 +80,14 @@ script = ExtResource("12_aem4m")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="brasero2" parent="." unique_id=1368612470 instance=ExtResource("10_b6fxh")]
+[node name="brasero2" parent="." unique_id=619285316 instance=ExtResource("10_b6fxh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.0015335083, -4)
 
-[node name="Llama2" type="Node3D" parent="." unique_id=472874151]
+[node name="Llama2" type="Node3D" parent="." unique_id=149654321]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.2984657, -4)
 script = ExtResource("11_v68d0")
 
-[node name="Luz2" type="OmniLight3D" parent="." unique_id=574902952]
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=1618327409]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.8984661, -4)
 light_color = Color(0.6, 0.35, 1, 1)
 light_energy = 2.6
@@ -96,33 +96,33 @@ script = ExtResource("12_aem4m")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="bastion_cofre" type="Area3D" parent="." unique_id=176105249]
+[node name="bastion_cofre" type="Area3D" parent="." unique_id=1575417546]
 transform = Transform3D(0.87758255, 0, 0.47942555, 0, 1, 0, -0.47942555, 0, 0.87758255, 7, 0.021007538, -12.5)
 script = ExtResource("13_m7ybn")
 tier = "raro"
 level = 31
 uid = &"ciudad/bastion_cofre"
 
-[node name="recurso_mineral_256_-258" type="Area3D" parent="." unique_id=633514981]
+[node name="recurso_mineral_256_-258" type="Area3D" parent="." unique_id=1909218633]
 transform = Transform3D(-0.83971876, 0, -0.5430215, 0, 1, 0, 0.5430215, 0, -0.83971876, -12, 0.047197342, 4)
 script = ExtResource("14_yec4o")
 kind = "mineral"
 uid = &"ciudad/recurso_mineral_256_-258"
 
-[node name="recurso_mineral_255_-263" type="Area3D" parent="." unique_id=856174652]
+[node name="recurso_mineral_255_-263" type="Area3D" parent="." unique_id=1492504762]
 transform = Transform3D(0.47330147, 0, -0.8809005, 0, 1, 0, 0.8809005, 0, 0.47330147, -13, 0.06396294, -1)
 script = ExtResource("14_yec4o")
 kind = "mineral"
 uid = &"ciudad/recurso_mineral_255_-263"
 
-[node name="Zona_bastion_perdido" type="Area3D" parent="." unique_id=1278020958]
+[node name="Zona_bastion_perdido" type="Area3D" parent="." unique_id=633787238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("15_goijs")
 reach_id = &"bastion_perdido"
 size = Vector3(46, 14, 46)
 title = "Bastión Perdido"
 
-[node name="Spawner_bastion" type="Node3D" parent="." unique_id=448336914]
+[node name="Spawner_bastion" type="Node3D" parent="." unique_id=1875098292]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.029855728, 3)
 script = ExtResource("16_ilirx")
 spawner_id = &"ciudad/bastion"

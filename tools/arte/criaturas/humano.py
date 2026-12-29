@@ -48,11 +48,11 @@ class Gente:
     """Ayuda para armar partes rígidas. `menos` escala el presupuesto de triángulos."""
 
     def __init__(self, c, J, menos=0.72):
-        self.c, self.J, self.menos = c, J, menos
+        self.c, self.J, self.menos, self.pre = c, J, menos, ""
         self.H = {k: np.array(x, float) for k, x in J.items()}
 
     def part(self, name, bone, tris, mat, voxel=0.0065, k=0.012, noise=((0.0015, 45, 1),), **kw):
-        return self.c.body(name, voxel, int(tris * self.menos), mat, bone=bone, rigid=bone, k=k, noise=noise, **kw)
+        return self.c.body(self.pre + name, voxel, int(tris * self.menos), mat, bone=bone, rigid=bone, k=k, noise=noise, **kw)
 
     def tube(self, name, path, radii, bone, mat, seg=5, closed=False):
         radii = list(radii) if isinstance(radii, (list, tuple)) else radii
@@ -76,39 +76,87 @@ class Gente:
         pv = self.part("cadera", "hips", 250, pants, 0.009, 0.04)
         pv.ell(hp + (0, 0.01, 0.0), (0.135 * w, 0.105 * d, 0.10))
 
-    def head(self, beard=0, hair=True, mat="skin", jaw=1.0):
-        """Cabeza de persona. beard: 0 sin barba, 1 corta, 2 larga. Devuelve el centro de la cabeza."""
-        n = self.H["head"]
-        k = self.H["chest"][2] / 1.30
-        o = n + (0, -0.005, 0.105 * k)
+    def o(self):
+        """Centro de la cabeza."""
+        return self.H["head"] + (0, -0.005, 0.105 * self.H["chest"][2] / 1.30)
+
+    def opcion(self, nombre, hacer):
+        """Lo que arme `hacer` queda en el nodo `nombre` (cara_b, toca_a…): src/enemies/variedad.gd prende uno por grupo."""
+        self.pre = nombre + ":"
+        hacer()
+        self.pre = ""
+
+    def tube_o(self, name, *a, **kw):
+        self.tube(self.pre + name, *a, **kw)
+
+    def caras(self, jaws=(1.0, 1.0, 1.0)):
+        """Tres caras: la llana, la de nariz larga y ceja hundida, y la ancha de pómulos marcados."""
+        rasgos = (dict(nose=1.0, brow=1.0, cheek=0.0, ancho=1.0, largo=1.0),
+                  dict(nose=1.35, brow=1.4, cheek=0.0, ancho=0.92, largo=1.10),
+                  dict(nose=0.75, brow=0.85, cheek=1.0, ancho=1.10, largo=0.93))
+        for letra, jaw, r in zip("abc", jaws, rasgos):
+            self.opcion("cara_" + letra, lambda: self.cara(jaw, **r))
+
+    def cara(self, jaw, nose, brow, cheek, ancho, largo):
+        o = self.o()
 
         def p(x, y, z):
-            return o + (x, y, z)
-        nk = self.part("cuello", "head", 100, mat, 0.0055, 0.008)
+            return o + (x * ancho, y, z * largo)
+        nk = self.part("cuello", "head", 90, "skin", 0.0055, 0.008)
         nk.cap(p(0, 0.015, -0.19), p(0, 0.003, -0.07), 0.052 * jaw, 0.046)
-        hd = self.part("cara", "head", 900, mat, 0.0042, 0.016, ())
-        hd.ell(p(0, 0, 0), (0.082, 0.096, 0.110))
+        hd = self.part("rostro", "head", 800, "skin", 0.0044, 0.016, ())
+        hd.ell(p(0, 0, 0), (0.082 * ancho, 0.096, 0.110 * largo))
         hd.ell(p(0, -0.040, -0.060), (0.060 * jaw, 0.052, 0.040))
-        hd.cap(p(-0.045, -0.077, 0.030), p(0.045, -0.077, 0.030), 0.014)
-        hd.cap(p(0, -0.093, 0.020), p(0, -0.113, -0.023), 0.009, 0.016, k=0.008)
+        hd.cap(p(-0.045, -0.077, 0.030), p(0.045, -0.077, 0.030), 0.014 * brow)
+        hd.cap(p(0, -0.093, 0.020), p(0, -0.100 - 0.013 * nose, -0.023 * nose), 0.009, 0.016 * (0.6 + 0.4 * nose), k=0.008)
         for x in (-1, 1):
             hd.ell(p(x * 0.032, -0.093, 0.010), (0.019, 0.018, 0.012), sub=True, k=0.008)
             hd.ell(p(x * 0.084, 0.010, 0.0), (0.012, 0.022, 0.030))
+            if cheek:
+                hd.ell(p(x * 0.050, -0.066, -0.018), (0.026, 0.026, 0.020))
         hd.cap(p(-0.022, -0.091, -0.051), p(0.022, -0.091, -0.051), 0.004, sub=True, k=0.003, mat="dark")
         for x in (-1, 1):
-            self.part(f"ojo{x}", "head", 40, "dark", 0.003, 0.001, ()).ell(p(x * 0.032, -0.081, 0.009), (0.010, 0.006, 0.0058))
-        if beard:
-            bd = self.part("barba", "head", 260, "hair", 0.0045, 0.01, ((0.004, 70, 6),))
-            low = -0.130 if beard == 1 else -0.230
-            for x in (-1, 1):
-                bd.cap(p(x * 0.056, -0.038, -0.050), p(0, -0.083, -0.087), 0.017, 0.026)
-            bd.cap(p(0, -0.080, -0.087), p(0, -0.085, low), 0.028 if beard == 2 else 0.020, 0.005)
-            bd.cap(p(-0.030, -0.093, -0.040), p(0.030, -0.093, -0.040), 0.009)
-        if hair:
-            hr = self.part("pelo", "head", 300, "hair", 0.0055, 0.015, ((0.006, 40, 8),))
-            hr.ell(p(0, 0.018, 0.030), (0.092, 0.098, 0.098))
-            hr.ell(p(0, -0.085, -0.020), (0.090, 0.075, 0.100), sub=True, k=0.008)
-        return o
+            self.part(f"ojo{x}", "head", 36, "dark", 0.003, 0.001, ()).ell(p(x * 0.032, -0.081, 0.009), (0.010, 0.006, 0.0058))
+
+    def barbas(self):
+        """a: corta con bigote; b: larga en punta."""
+        o = self.o()
+        for letra, low, r in (("a", -0.130, 0.020), ("b", -0.235, 0.030)):
+            def hacer():
+                bd = self.part("vello", "head", 240, "hair", 0.0048, 0.01, ((0.004, 70, 6),))
+                for x in (-1, 1):
+                    bd.cap(o + (x * 0.058, -0.038, -0.050), o + (0, -0.086, -0.087), 0.017, 0.027)
+                bd.cap(o + (0, -0.082, -0.087), o + (0, -0.088, low), r, 0.005)
+                bd.cap(o + (-0.030, -0.095, -0.040), o + (0.030, -0.095, -0.040), 0.009)
+            self.opcion("barba_" + letra, hacer)
+
+    def pelo(self, estilo="corto"):
+        o = self.o()
+        hr = self.part("pelo", "head", 300, "hair", 0.0055, 0.015, ((0.006, 40, 8),))
+        if estilo == "cresta":
+            hr.limb([o + (0, -0.07, 0.10), o + (0, 0.0, 0.15), o + (0, 0.08, 0.10), o + (0, 0.11, 0.0)], [0.014, 0.028, 0.026, 0.010])
+            return
+        if estilo == "rapado":
+            hr.ell(o + (0, 0.008, 0.018), (0.087, 0.099, 0.099))
+            hr.ell(o + (0, -0.070, -0.015), (0.100, 0.085, 0.100), sub=True, k=0.006)
+            return
+        hr.ell(o + (0, 0.018, 0.030), (0.094, 0.102, 0.100))
+        hr.ell(o + (0, -0.085, -0.020), (0.092, 0.076, 0.100), sub=True, k=0.008)
+        if estilo == "melena":
+            for x in (-1, 0, 1):
+                hr.limb([o + (x * 0.065, 0.05, 0.03), o + (x * 0.095, 0.075, -0.09), o + (x * 0.085, 0.085, -0.20)], [0.045, 0.036, 0.008])
+        if estilo == "rodete":
+            hr.ell(o + (0, 0.115, 0.035), (0.050, 0.048, 0.050))
+
+    def cofia(self, mat="wrap", nudo=True):
+        """Pañuelo o cofia ceñida."""
+        o = self.o()
+        cf = self.part("cofia", "head", 320, mat, 0.0055, 0.012, ((0.003, 40, 4),))
+        cf.ell(o + (0, 0.010, 0.030), (0.101, 0.111, 0.100))
+        cf.ell(o + (0, -0.095, -0.030), (0.105, 0.085, 0.095), sub=True, k=0.006)
+        if nudo:
+            cf.ell(o + (0.035, 0.115, -0.010), (0.030, 0.028, 0.026))
+            cf.limb([o + (0.035, 0.12, -0.02), o + (0.07, 0.14, -0.12)], [0.020, 0.004])
 
     def arms(self, sleeve_mat="linen", r=(0.058, 0.046, 0.033), bracer="leather", glove="skin", size=1.05, tris=200):
         for s, x in (("l", 1), ("r", -1)):
@@ -157,7 +205,7 @@ def animar(c, st, own=None):
         if own:
             own(name, t, x, P)
         return P
-    c.clips = lambda rig: bp.clips(rig, pose, ground=lambda D, pos: c.ground(D, pos) - 0.012)
+    c.clips = lambda rig: bp.clips(rig, pose, ground=lambda D, pos: c.ground(D, pos) - 0.012, apoyar=("death", "spawn"))
 
 
 def make(st, name, t, x):
@@ -264,8 +312,8 @@ def make(st, name, t, x):
         hd += (0.15 * k, 0.5 * k * s(x * 4), 0)
         feet["l"] += (0.03 * k, -0.18 * k, 0)
         feet["r"] += (-0.03 * k, 0.24 * k, 0)
-        hands["l"] += (0.06 * k, -0.10 * k, 0.10 * k)
-        hands["r"] += (-0.10 * k, -0.04 * k, 0.16 * k)
+        hands["l"] += (0.10 * k, -0.10 * k, 0.26 * k)
+        hands["r"] += (-0.14 * k, -0.04 * k, 0.30 * k)
         for kk in aim:
             aim[kk] = aim[kk] + v(*st.get("rise", dict(l=(0, 0, 0), r=(-0.5, 0, 0))).get(kk, (0, 0, 0))) * k
     P.hand["l"], P.hand["r"] = hands["l"], hands["r"]

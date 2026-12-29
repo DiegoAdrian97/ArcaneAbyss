@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/saboteador_mecha.glb" id="1_5to3q"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/saboteador_mecha_albedo.png" id="2_c07aj"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/saboteador_mecha_orm.png" id="3_f7el1"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/saboteador_mecha_emis.png" id="4_usctx"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/saboteador_mecha_normal.png" id="5_5mn4c"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/saboteador_mecha_anims.res" id="6_201c5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dnft2"]
+cull_mode = 2
+albedo_texture = ExtResource("2_c07aj")
+metallic = 1.0
+metallic_texture = ExtResource("3_f7el1")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_f7el1")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 4.5
+emission_texture = ExtResource("4_usctx")
+normal_enabled = true
+normal_texture = ExtResource("5_5mn4c")
+ao_enabled = true
+ao_texture = ExtResource("3_f7el1")
+
+[node name="saboteador_mecha" type="Node3D" unique_id=1049119302]
+metadata/cuerpo_nuevo = true
+
+[node name="modelo" parent="." unique_id=1496751758 instance=ExtResource("1_5to3q")]
+
+[node name="cara_a" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1496751758, 1206711368) index="0" unique_id=2057135923]
+surface_material_override/0 = SubResource("StandardMaterial3D_dnft2")
+
+[node name="cara_b" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1496751758, 1206711368) index="1" unique_id=1616673503]
+surface_material_override/0 = SubResource("StandardMaterial3D_dnft2")
+
+[node name="cara_c" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1496751758, 1206711368) index="2" unique_id=472529053]
+surface_material_override/0 = SubResource("StandardMaterial3D_dnft2")
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1496751758, 1206711368) index="3" unique_id=592354155]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_dnft2")
+
+[node name="quita_ropa" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1496751758, 1206711368) index="4" unique_id=425873658]
+surface_material_override/0 = SubResource("StandardMaterial3D_dnft2")
+
+[node name="saboteador_mecha" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1496751758, 1206711368) index="5" unique_id=1611154910]
+surface_material_override/0 = SubResource("StandardMaterial3D_dnft2")
+
+[node name="toca_a" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1496751758, 1206711368) index="6" unique_id=1351472506]
+surface_material_override/0 = SubResource("StandardMaterial3D_dnft2")
+
+[node name="toca_b" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1496751758, 1206711368) index="7" unique_id=1406212906]
+surface_material_override/0 = SubResource("StandardMaterial3D_dnft2")
+
+[node name="toca_c" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1496751758, 1206711368) index="8" unique_id=665157476]
+surface_material_override/0 = SubResource("StandardMaterial3D_dnft2")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1496751758, 1206711368) index="9" unique_id=487459907]
+bone_name = "handslot.r"
+bone_idx = 14
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1496751758, 1206711368) index="10" unique_id=192328693]
+bone_name = "handslot.l"
+bone_idx = 9
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=687216454]
+libraries/ = ExtResource("6_201c5")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=2101038601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1148, 0.81, -0.5)
+
+[node name="centro" type="Marker3D" parent="." unique_id=663245043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6398, 0.0373)
+
+[editable path="modelo"]

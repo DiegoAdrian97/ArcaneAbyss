@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="1_hb0rl"]
 
-[node name="AbismoPatrullas" type="Node3D" unique_id=684721081]
+[node name="AbismoPatrullas" type="Node3D" unique_id=828992352]
 
-[node name="Spawner_campo_archivo" type="Node3D" parent="." unique_id=356541995]
+[node name="Spawner_campo_archivo" type="Node3D" parent="." unique_id=1435105155]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62, 44, -8)
 script = ExtResource("1_hb0rl")
 spawner_id = &"abismo/campo_archivo"
@@ -14,7 +14,7 @@ level_min = 36
 level_max = 40
 radius = 8.1
 
-[node name="Spawner_campo_jardin" type="Node3D" parent="." unique_id=443739380]
+[node name="Spawner_campo_jardin" type="Node3D" parent="." unique_id=1357460327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 38, -12)
 script = ExtResource("1_hb0rl")
 spawner_id = &"abismo/campo_jardin"
@@ -23,7 +23,7 @@ level_min = 36
 level_max = 40
 radius = 8.1
 
-[node name="Spawner_campo_bajadores" type="Node3D" parent="." unique_id=700245328]
+[node name="Spawner_campo_bajadores" type="Node3D" parent="." unique_id=2009048225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 48, -72)
 script = ExtResource("1_hb0rl")
 spawner_id = &"abismo/campo_bajadores"
@@ -33,7 +33,7 @@ level_min = 38
 level_max = 42
 radius = 7.2
 
-[node name="Spawner_campo_nombres" type="Node3D" parent="." unique_id=1605442247]
+[node name="Spawner_campo_nombres" type="Node3D" parent="." unique_id=133033995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126, 40, -36)
 script = ExtResource("1_hb0rl")
 spawner_id = &"abismo/campo_nombres"
@@ -42,7 +42,7 @@ level_min = 38
 level_max = 42
 radius = 9.0
 
-[node name="Spawner_campo_reloj" type="Node3D" parent="." unique_id=1866721560]
+[node name="Spawner_campo_reloj" type="Node3D" parent="." unique_id=1108803590]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 54, -130)
 script = ExtResource("1_hb0rl")
 spawner_id = &"abismo/campo_reloj"
@@ -51,7 +51,7 @@ level_min = 40
 level_max = 44
 radius = 6.3
 
-[node name="Spawner_campo_biblioteca" type="Node3D" parent="." unique_id=1157898952]
+[node name="Spawner_campo_biblioteca" type="Node3D" parent="." unique_id=1030306704]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 48, -132)
 script = ExtResource("1_hb0rl")
 spawner_id = &"abismo/campo_biblioteca"
@@ -61,7 +61,7 @@ level_max = 44
 elite_chance = 0.35
 radius = 6.3
 
-[node name="Spawner_campo_pozo" type="Node3D" parent="." unique_id=241324379]
+[node name="Spawner_campo_pozo" type="Node3D" parent="." unique_id=1740608003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 36, 62)
 script = ExtResource("1_hb0rl")
 spawner_id = &"abismo/campo_pozo"
@@ -70,7 +70,7 @@ level_min = 36
 level_max = 38
 radius = 6.3
 
-[node name="Spawner_campo_faro" type="Node3D" parent="." unique_id=532220312]
+[node name="Spawner_campo_faro" type="Node3D" parent="." unique_id=1881322560]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 44, 58)
 script = ExtResource("1_hb0rl")
 spawner_id = &"abismo/campo_faro"

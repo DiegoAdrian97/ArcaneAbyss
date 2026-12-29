@@ -11,7 +11,11 @@ import bpy
 
 import core
 
-MODULES = dict(arquera_camino="cuerpo_arquera", bruto_peaje="cuerpo_bruto",
+MODULES = dict(toro_cimarron="cuerpo_cimarron",
+               fiera_montaraz="cuerpo_montaraz",
+               guardia_muralla="cuerpo_muralla", vanguardia_laton="cuerpo_vanguardia", bobinador_carrete="cuerpo_carrete",
+               saboteador_mecha="cuerpo_mecha",
+               arquera_camino="cuerpo_arquera", bruto_peaje="cuerpo_bruto",
                salteador_camino="cuerpo_salteador",
                espectro_velado="cuerpo_espectro", guardian_coloso="cuerpo_guardian", acechador_depredador="cuerpo_acechador",
                esbirro_rearmado="cuerpo_esbirro",
@@ -21,8 +25,8 @@ MODULES = dict(arquera_camino="cuerpo_arquera", bruto_peaje="cuerpo_bruto",
                hechicero_lampara="cuerpo_hechicero",
                acechador="acechador", guardian="guardian", esbirro_oseo="esbirro", hechicero="hechicero",
                espectro="espectro", invocador="invocador", custodio="custodio",
-               madre_ecos="madre", coloso_prismatico="coloso", gran_inquisidor="inquisidor",
-               primer_arcanista="arcanista", dragon="dragon",
+               madre_ecos="madre", dragon="dragon",
+               coloso_lunar="cuerpo_vigia", archimaga_selene="cuerpo_selene", primer_arcanista="cuerpo_arcanista",
                caballo="monturas", buey="monturas", pantera="monturas", grifo="grifo",
                potro="salvajes", toro="salvajes", fiera="salvajes", ciervo="salvajes", cierva="salvajes")
 
@@ -31,9 +35,6 @@ if __name__ == "__main__":
     os.makedirs(core.TMP, exist_ok=True)
     for cid in args:
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        if cid == "archimaga_selene":
-            importlib.import_module("selene").run(cid, "--no-preview" not in sys.argv)
-            continue
         if cid in MODULES:
             mod = importlib.import_module(MODULES[cid])
         else:

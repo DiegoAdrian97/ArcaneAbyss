@@ -4,7 +4,7 @@ extends SceneTree
 
 func _initialize() -> void:
 	var bad := 0
-	for region: String in ["valle", "ciudad"]:
+	for region: String in ["valle", "ciudad", "marjal", "cordillera"]:
 		var uses := {}
 		var tile := 0
 		while ResourceLoader.exists("res://assets/regions/%s/navmesh_%d.res" % [region, tile]):

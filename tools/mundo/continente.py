@@ -15,8 +15,8 @@ for d in (OUT, MAPA):
     os.makedirs(d, exist_ok=True)
 
 SEA = 0.0
-REGIONS = {"valle": (0, 0, 384), "ciudad": (0, 928, 544)}  # `origin` and `half` in data/region/*.tres
-SWAMP, SNOW = (-800, 928), (800, 928)  # the two that are not built yet: Marjal and Cordillera
+REGIONS = {"valle": (0, 0, 384), "ciudad": (0, 928, 544), "marjal": (-800, 928, 256), "cordillera": (800, 928, 256)}  # `origin` and `half` in data/region/*.tres
+SWAMP, SNOW = (-800, 928), (800, 928)  # the climate that goes on around the Marjal and the Cordillera
 STEP = 16
 X0, X1, Z0, Z1 = -2240, 2240, -1728, 2752
 

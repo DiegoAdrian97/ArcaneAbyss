@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/primer_arcanista.glb" id="1_yqcro"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/primer_arcanista_albedo.png" id="2_5l2a4"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/primer_arcanista_orm.png" id="3_8pjkw"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/primer_arcanista_emis.png" id="4_8xy23"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/primer_arcanista_normal.png" id="5_nuje2"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/primer_arcanista_anims.res" id="6_5nwbr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4coyv"]
+cull_mode = 2
+albedo_texture = ExtResource("2_5l2a4")
+metallic = 1.0
+metallic_texture = ExtResource("3_8pjkw")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_8pjkw")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 5.0
+emission_texture = ExtResource("4_8xy23")
+normal_enabled = true
+normal_texture = ExtResource("5_nuje2")
+ao_enabled = true
+ao_texture = ExtResource("3_8pjkw")
+
+[node name="primer_arcanista" type="Node3D" unique_id=1393574217]
+metadata/cuerpo_nuevo = true
+
+[node name="modelo" parent="." unique_id=2007638269 instance=ExtResource("1_yqcro")]
+
+[node name="primer_arcanista" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2007638269, 1736283574) index="0" unique_id=170060445]
+surface_material_override/0 = SubResource("StandardMaterial3D_4coyv")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2007638269, 1736283574) index="1" unique_id=2022657373]
+bone_name = "handslot.r"
+bone_idx = 21
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2007638269, 1736283574) index="2" unique_id=1841352649]
+bone_name = "handslot.l"
+bone_idx = 16
+
+[node name="nucleo_hueso" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2007638269, 1736283574) index="3" unique_id=191055260]
+bone_name = "chest"
+bone_idx = 3
+
+[node name="nucleo" type="OmniLight3D" parent="modelo/Armature/Skeleton3D/nucleo_hueso" unique_id=1601401545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8550903e-08, 0.16000009, 0.39999995)
+light_color = Color(1, 0.24705882, 0.7058824, 1)
+light_energy = 1.4
+omni_range = 2.2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1913884474]
+libraries/ = ExtResource("6_5nwbr")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=1453231832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, -0.9)
+
+[node name="centro" type="Marker3D" parent="." unique_id=1675720042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[editable path="modelo"]

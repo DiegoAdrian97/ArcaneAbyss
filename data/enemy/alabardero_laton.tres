@@ -5,8 +5,7 @@
 [resource]
 script = ExtResource("1_def")
 id = &"alabardero_laton"
-scene_path = "res://assets/models/chars/guardia_orden.tscn"
-atuendo = {"tinte": Color(0.91, 0.52, 0.18, 1)}
+scene_path = "res://assets/models/chars/vanguardia_laton.tscn"
 display_name = "Vanguardia de Latón"
 archetype = &"humano"
 base_hp = 124.0

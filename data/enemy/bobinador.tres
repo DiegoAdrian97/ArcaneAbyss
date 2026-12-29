@@ -5,8 +5,7 @@
 [resource]
 script = ExtResource("1_def")
 id = &"bobinador"
-scene_path = "res://assets/models/chars/adepto_circulo.tscn"
-atuendo = {"tinte": Color(0.18, 0.82, 0.94, 1)}
+scene_path = "res://assets/models/chars/bobinador_carrete.tscn"
 display_name = "Bobinador de las Agujas"
 archetype = &"humano"
 base_hp = 75.0

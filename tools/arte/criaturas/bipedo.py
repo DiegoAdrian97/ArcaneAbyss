@@ -156,7 +156,7 @@ def v(*a):
     return np.array(a, float)
 
 
-def clips(rig, pose, ground=None, dur=None):
+def clips(rig, pose, ground=None, dur=None, apoyar=("death",)):
     """pose(nombre, t, x=segundos) -> Pose. ground(D, pos) -> z mínima de la malla (apoya la caída en el piso)."""
     out = {}
     for name in LOGICAL:
@@ -167,7 +167,7 @@ def clips(rig, pose, ground=None, dur=None):
             t = i / (n - 1)
             P = pose(name, t, t * T)
             D, pos, loc = solve(rig, P)
-            if ground and name == "death":
+            if ground and name in apoyar:
                 z = ground(D, pos)
                 P.root_off = P.root_off - (0, 0, z)
                 D, pos, loc = solve(rig, P)

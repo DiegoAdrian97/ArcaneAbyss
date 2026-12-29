@@ -5,7 +5,6 @@ const SCENE := "res://scenes/regions/marjal.tscn"
 const Negra := preload("res://src/world/build/poi_marjal_negra.gd")
 const Fatuo := preload("res://src/world/build/poi_marjal_fatuo.gd")
 const Jefe := preload("res://src/world/build/poi_marjal_jefe.gd")
-const Paso := preload("res://src/world/build/poi_marjal_paso.gd")
 const INTERACTS: Array[String] = ["piedra_eco_1", "piedra_eco_2", "piedra_eco_3", "voz_ahogada_1", "voz_ahogada_2", "voz_ahogada_3",
 	"serpentin_osario", "reparar_alambique", "nota_11", "nota_12", "nota_13", "capilla_glifos", "lloronas_glifos"]
 const REACH: Array[String] = ["palafitos", "arbol_madre", "osario_flotante", "alambique_marjal", "capilla_hundida", "raiz_hueca"]
@@ -110,13 +109,11 @@ func test_region() -> void:
 	# Calzada de entrada sin pendientes de más.
 	for x in range(150, 250, 4):
 		ok(absf(data.height_at(x + 4, 14) - data.height_at(x, 14)) / 4.0 < 0.3 or x < 176, "desfiladero empinado en x=%d" % x)
-	# La costura con la Ciudad, cuando la Ciudad ya tiene su desfiladero.
+	# La costura con la Ciudad y su desfiladero abierto.
 	var city := load("res://assets/regions/ciudad/altura.res") as TerrainData
-	if Paso.open_gorge(city.height_at(-543, 14)):
-		for z in range(-240, 241, 8):
-			ok(absf(city.height_at(-544, z) - data.height_at(256, z)) < 0.05, "costura abierta en z=%d" % z)
-	else:
-		print("  (costura sin comprobar: la Ciudad todavía no tiene el desfiladero oeste)")
+	ok(city.height_at(-543, 14) < 17.0, "la Ciudad no abrió el desfiladero oeste")
+	for z in range(-240, 241):
+		ok(absf(city.height_at(-544, z) - data.height_at(256, z)) <= 0.02, "costura abierta en z=%d" % z)
 	region.free()
 
 

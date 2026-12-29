@@ -49,16 +49,16 @@ billboard_mode = 3
 [sub_resource type="QuadMesh" id="QuadMesh_2m631"]
 material = SubResource("StandardMaterial3D_heax7")
 
-[node name="HogueraCaminantes" type="Node3D" unique_id=902424327]
+[node name="HogueraCaminantes" type="Node3D" unique_id=1836182459]
 
-[node name="fogata" parent="." unique_id=1865712461 instance=ExtResource("1_k1swl")]
+[node name="fogata" parent="." unique_id=1651407241 instance=ExtResource("1_k1swl")]
 
-[node name="Llama" type="Node3D" parent="." unique_id=281697527]
+[node name="Llama" type="Node3D" parent="." unique_id=415967727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10000038, 0)
 script = ExtResource("2_m47pt")
 size = 1.2
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1883355843]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1754069523]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1999998, 0)
 light_color = Color(1, 0.55, 0.22, 1)
 light_energy = 3.0
@@ -66,7 +66,7 @@ omni_range = 14.0
 script = ExtResource("3_jehy7")
 parpadeo = 0.14
 
-[node name="Humo" type="GPUParticles3D" parent="." unique_id=7986831]
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=1174021486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1999998, 0)
 cast_shadow = 0
 visibility_range_end = 320.0
@@ -77,33 +77,33 @@ visibility_aabb = AABB(-12, -2, -12, 24, 34, 24)
 process_material = SubResource("ParticleProcessMaterial_o2yc1")
 draw_pass_1 = SubResource("QuadMesh_2m631")
 
-[node name="carro" parent="." unique_id=1628022572 instance=ExtResource("4_bxta2")]
+[node name="carro" parent="." unique_id=424173018 instance=ExtResource("4_bxta2")]
 transform = Transform3D(0.6967067, 0, 0.7173561, 0, 1, 0, -0.7173561, 0, 0.6967067, 6, 0.03173542, -3)
 
-[node name="tienda" parent="." unique_id=1888326279 instance=ExtResource("5_5br35")]
+[node name="tienda" parent="." unique_id=393681831 instance=ExtResource("5_5br35")]
 transform = Transform3D(0.7648422, 0, 0.64421767, 0, 1, 0, -0.64421767, 0, 0.7648422, -5.5, 0.058426857, -4)
 
-[node name="olla" parent="." unique_id=2077175951 instance=ExtResource("6_yprer")]
+[node name="olla" parent="." unique_id=1470066639 instance=ExtResource("6_yprer")]
 transform = Transform3D(0.3353563, 0, 0.94209135, 0, 1, 0, -0.94209135, 0, 0.3353563, 1.5999985, 0.0016298294, 1)
 
-[node name="costal" parent="." unique_id=130048825 instance=ExtResource("7_f3hv4")]
+[node name="costal" parent="." unique_id=1031526047 instance=ExtResource("7_f3hv4")]
 transform = Transform3D(0.84807384, 0, -0.529878, 0, 1, 0, 0.529878, 0, 0.84807384, 4.5999985, 0.023183823, -1.2000008)
 
-[node name="barril" parent="." unique_id=1031215958 instance=ExtResource("8_yivwh")]
+[node name="barril" parent="." unique_id=1447486172 instance=ExtResource("8_yivwh")]
 transform = Transform3D(0.0020268704, 0, 0.999998, 0, 1, 0, -0.999998, 0, 0.0020268704, 7, 0.039905548, 0.40000153)
 
-[node name="caja" parent="." unique_id=700515150 instance=ExtResource("9_eb13i")]
+[node name="caja" parent="." unique_id=1195951864 instance=ExtResource("9_eb13i")]
 transform = Transform3D(-0.1757515, 0, -0.98443455, 0, 1, 0, 0.98443455, 0, -0.1757515, 5.4000015, 0.027341843, 1.2000008)
 
-[node name="Farol" type="Node3D" parent="." unique_id=852943921]
+[node name="Farol" type="Node3D" parent="." unique_id=436110059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5999985, 0.023096085, -4.6000004)
 script = ExtResource("10_iknun")
 
-[node name="Npc_evaristo" parent="." unique_id=562934428 instance=ExtResource("11_8h4y4")]
+[node name="Npc_evaristo" parent="." unique_id=1641591973 instance=ExtResource("11_8h4y4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.10116005, 1.7999992)
 npc_id = &"evaristo"
 
-[node name="Zona_hoguera_caminantes" type="Area3D" parent="." unique_id=426239457]
+[node name="Zona_hoguera_caminantes" type="Area3D" parent="." unique_id=923552969]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("12_hedab")
 reach_id = &"hoguera_caminantes"

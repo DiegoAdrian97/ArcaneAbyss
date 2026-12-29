@@ -4,122 +4,122 @@
 [ext_resource type="Script" path="res://src/world/interact/shortcut.gd" id="2_lhhsq"]
 [ext_resource type="Script" path="res://src/world/build/note.gd" id="3_g3g37"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_br4sp"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kfo13"]
 resource_name = "madera_viga"
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_pbnkd"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_twj3t"]
 _surfaces = [{
 "aabb": AABB(-0.09, 0, -0.09, 0.18, 2.4, 0.18),
-"attribute_data": PackedByteArray("/wAAAOxROL2amZm/jAAAAOxROL0AAACAjAAAAOxROD0AAACA/wAAAOxROL2amZm/jAAAAOxROD0AAACA/wAAAOxROD2amZm//wAAAOxROD2amZm/jAAAAOxROD0AAACAjAAAAOxROL0AAACA/wAAAOxROD2amZm/jAAAAOxROL0AAACA/wAAAOxROL2amZm//wAAAOxROD2amZm/jAAAAOxROD0AAACAjAAAAOxROL0AAACA/wAAAOxROD2amZm/jAAAAOxROL0AAACA/wAAAOxROL2amZm//wAAAOxROL2amZm/jAAAAOxROL0AAACAjAAAAOxROD0AAACA/wAAAOxROL2amZm/jAAAAOxROD0AAACA/wAAAOxROD2amZm//wAAAOxROL3sUTg9/wAAAOxROL3sUTi9/wAAAOxROD3sUTi9/wAAAOxROL3sUTg9/wAAAOxROD3sUTi9/wAAAOxROD3sUTg9jAAAAOxROL3sUTi9jAAAAOxROL3sUTg9jAAAAOxROD3sUTg9jAAAAOxROL3sUTi9jAAAAOxROD3sUTg9jAAAAOxROD3sUTi9"),
+"attribute_data": PackedByteArray("jAAAAJDC9byQwvU8jgAAAOxROL2QwvU8jgAAAJDC9bzsUTg9jAAAAJDC9byQwvW8jgAAAOxROL2QwvU8jAAAAJDC9byQwvU8jgAAAJDC9byAwnW8jgAAAOxROL2AwnW8/wAAAOxROL0Vrpe/jgAAAJDC9byAwnW8/wAAAOxROL0Vrpe//wAAAJDC9bwVrpe//wAAAJDC9bzsUTg9/wAAAOxROL2QwvU8/wAAAJDC9byQwvU8/wAAAJDC9byQwvU8/wAAAOxROL2QwvU8/wAAAOxROL2QwvW8jgAAAJDC9TyAwnW8/wAAAJDC9bwVrpe//wAAAJDC9TwVrpe//wAAAJDC9byQwvU8/wAAAOxROL2QwvW8/wAAAJDC9byQwvW8/wAAAJDC9byQwvW8/wAAAOxROL2QwvW8/wAAAJDC9bzsUTi9jgAAAJDC9TyAwnW8jgAAAJDC9byAwnW8/wAAAJDC9bwVrpe/jAAAAJDC9byQwvW8jgAAAOxROL2QwvW8jgAAAOxROL2QwvU8/wAAAJDC9bwVrpe//wAAAOxROL0Vrpe/jgAAAOxROL2AwnW8jAAAAJDC9byQwvW8jgAAAJDC9bzsUTi9jgAAAOxROL2QwvW8/wAAAJDC9bwVrpe/jgAAAOxROL2AwnW8jgAAAJDC9byAwnW8jAAAAJDC9TyQwvU8jgAAAJDC9TzsUTg9jgAAAOxROD2QwvU8/wAAAJDC9TwVrpe/jgAAAOxROD2AwnW8jgAAAJDC9TyAwnW8jAAAAJDC9TyQwvU8jgAAAOxROD2QwvU8jgAAAOxROD2QwvW8jAAAAJDC9TyQwvU8jgAAAOxROD2QwvW8jAAAAJDC9TyQwvW8jAAAAJDC9TyQwvW8jgAAAOxROD2QwvW8jgAAAJDC9TzsUTi9/wAAAJDC9TwVrpe//wAAAOxROD0Vrpe/jgAAAOxROD2AwnW8jgAAAJDC9byAwnW8jgAAAJDC9TyAwnW8/wAAAJDC9TwVrpe//wAAAJDC9TyQwvU8/wAAAOxROD2QwvU8/wAAAJDC9TzsUTg9/wAAAJDC9TyQwvW8/wAAAOxROD2QwvU8/wAAAJDC9TyQwvU8jgAAAJDC9byAwnW8/wAAAJDC9TwVrpe//wAAAJDC9bwVrpe//wAAAJDC9TyQwvW8/wAAAOxROD2QwvW8/wAAAOxROD2QwvU8/wAAAOxROD0Vrpe/jgAAAJDC9TyAwnW8jgAAAOxROD2AwnW8/wAAAJDC9TyQwvW8/wAAAJDC9TzsUTi9/wAAAOxROD2QwvW8/wAAAOxROD0Vrpe//wAAAJDC9TwVrpe/jgAAAJDC9TyAwnW8jAAAAJDC9TyQwvW8jgAAAJDC9bzsUTi9jAAAAJDC9byQwvW8jAAAAJDC9TyQwvW8jgAAAJDC9TzsUTi9jgAAAJDC9bzsUTi9jgAAAJDC9byAwnW8jgAAAJDC9TyAwnW8/wAAAJDC9TwVrpe/jgAAAJDC9byAwnW8/wAAAJDC9TwVrpe//wAAAJDC9bwVrpe//wAAAJDC9byQwvW8/wAAAJDC9bzsUTi9/wAAAJDC9TzsUTi9/wAAAJDC9byQwvW8/wAAAJDC9TzsUTi9/wAAAJDC9TyQwvW8jAAAAJDC9byQwvU8jgAAAJDC9TzsUTg9jAAAAJDC9TyQwvU8jAAAAJDC9byQwvU8jgAAAJDC9bzsUTg9jgAAAJDC9TzsUTg9jgAAAJDC9TyAwnW8jgAAAJDC9byAwnW8/wAAAJDC9bwVrpe/jgAAAJDC9TyAwnW8/wAAAJDC9bwVrpe//wAAAJDC9TwVrpe//wAAAJDC9TyQwvU8/wAAAJDC9TzsUTg9/wAAAJDC9bzsUTg9/wAAAJDC9TyQwvU8/wAAAJDC9bzsUTg9/wAAAJDC9byQwvU8jAAAAJDC9byQwvW8jAAAAJDC9TyQwvU8jAAAAJDC9TyQwvW8jAAAAJDC9byQwvW8jAAAAJDC9byQwvU8jAAAAJDC9TyQwvU8/wAAAJDC9TyQwvW8/wAAAJDC9byQwvU8/wAAAJDC9byQwvW8/wAAAJDC9TyQwvW8/wAAAJDC9TyQwvU8/wAAAJDC9byQwvU8"),
 "format": 34359738399,
-"material": SubResource("StandardMaterial3D_br4sp"),
+"material": SubResource("StandardMaterial3D_kfo13"),
 "name": "madera_viga",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 36,
-"vertex_data": PackedByteArray("7FG4vZqZGUDsUbi97FG4vQAAAADsUbi97FG4PQAAAADsUbi97FG4vZqZGUDsUbi97FG4PQAAAADsUbi97FG4PZqZGUDsUbi97FG4PZqZGUDsUbg97FG4PQAAAADsUbg97FG4vQAAAADsUbg97FG4PZqZGUDsUbg97FG4vQAAAADsUbg97FG4vZqZGUDsUbg97FG4vZqZGUDsUbg97FG4vQAAAADsUbg97FG4vQAAAADsUbi97FG4vZqZGUDsUbg97FG4vQAAAADsUbi97FG4vZqZGUDsUbi97FG4PZqZGUDsUbi97FG4PQAAAADsUbi97FG4PQAAAADsUbg97FG4PZqZGUDsUbi97FG4PQAAAADsUbg97FG4PZqZGUDsUbg97FG4vZqZGUDsUbg97FG4vZqZGUDsUbi97FG4PZqZGUDsUbi97FG4vZqZGUDsUbg97FG4PZqZGUDsUbi97FG4PZqZGUDsUbg97FG4vQAAAADsUbi97FG4vQAAAADsUbg97FG4PQAAAADsUbg97FG4vQAAAADsUbi97FG4PQAAAADsUbg97FG4PQAAAADsUbi9/////////z//////////P/////////8//////////z//////////P/////////8//3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8/")
+"vertex_count": 132,
+"vertex_data": PackedByteArray("kMJ1vQAAAACQwnU97FG4vYDC9TyQwnU9kMJ1vYDC9TzsUbg9kMJ1vQAAAACQwnW97FG4vYDC9TyQwnU9kMJ1vQAAAACQwnU9kMJ1vYDC9TzsUbg97FG4vYDC9TyQwnU97FG4vRWuF0CQwnU9kMJ1vYDC9TzsUbg97FG4vRWuF0CQwnU9kMJ1vRWuF0DsUbg9kMJ1vRWuF0DsUbg97FG4vRWuF0CQwnU9kMJ1vZqZGUCQwnU9kMJ1vZqZGUCQwnU97FG4vRWuF0CQwnU97FG4vRWuF0CQwnW97FG4vYDC9TyQwnU97FG4vRWuF0CQwnW97FG4vRWuF0CQwnU9kMJ1vZqZGUCQwnU97FG4vRWuF0CQwnW9kMJ1vZqZGUCQwnW9kMJ1vZqZGUCQwnW97FG4vRWuF0CQwnW9kMJ1vRWuF0DsUbi97FG4vYDC9TyQwnU97FG4vYDC9TyQwnW97FG4vRWuF0CQwnW9kMJ1vQAAAACQwnW97FG4vYDC9TyQwnW97FG4vYDC9TyQwnU9kMJ1vRWuF0DsUbi97FG4vRWuF0CQwnW97FG4vYDC9TyQwnW9kMJ1vQAAAACQwnW9kMJ1vYDC9TzsUbi97FG4vYDC9TyQwnW9kMJ1vRWuF0DsUbi97FG4vYDC9TyQwnW9kMJ1vYDC9TzsUbi9kMJ1PQAAAACQwnU9kMJ1PYDC9TzsUbg97FG4PYDC9TyQwnU9kMJ1PRWuF0DsUbg97FG4PYDC9TyQwnU9kMJ1PYDC9TzsUbg9kMJ1PQAAAACQwnU97FG4PYDC9TyQwnU97FG4PYDC9TyQwnW9kMJ1PQAAAACQwnU97FG4PYDC9TyQwnW9kMJ1PQAAAACQwnW9kMJ1PQAAAACQwnW97FG4PYDC9TyQwnW9kMJ1PYDC9TzsUbi9kMJ1PRWuF0DsUbg97FG4PRWuF0CQwnU97FG4PYDC9TyQwnU97FG4PYDC9TyQwnW97FG4PYDC9TyQwnU97FG4PRWuF0CQwnU9kMJ1PZqZGUCQwnU97FG4PRWuF0CQwnU9kMJ1PRWuF0DsUbg9kMJ1PZqZGUCQwnW97FG4PRWuF0CQwnU9kMJ1PZqZGUCQwnU97FG4PYDC9TyQwnW97FG4PRWuF0CQwnU97FG4PRWuF0CQwnW9kMJ1PZqZGUCQwnW97FG4PRWuF0CQwnW97FG4PRWuF0CQwnU97FG4PRWuF0CQwnW9kMJ1PYDC9TzsUbi97FG4PYDC9TyQwnW9kMJ1PZqZGUCQwnW9kMJ1PRWuF0DsUbi97FG4PRWuF0CQwnW97FG4PRWuF0CQwnW9kMJ1PRWuF0DsUbi9kMJ1PYDC9TzsUbi9kMJ1PQAAAACQwnW9kMJ1vYDC9TzsUbi9kMJ1vQAAAACQwnW9kMJ1PQAAAACQwnW9kMJ1PYDC9TzsUbi9kMJ1vYDC9TzsUbi9kMJ1vYDC9TzsUbi9kMJ1PYDC9TzsUbi9kMJ1PRWuF0DsUbi9kMJ1vYDC9TzsUbi9kMJ1PRWuF0DsUbi9kMJ1vRWuF0DsUbi9kMJ1vZqZGUCQwnW9kMJ1vRWuF0DsUbi9kMJ1PRWuF0DsUbi9kMJ1vZqZGUCQwnW9kMJ1PRWuF0DsUbi9kMJ1PZqZGUCQwnW9kMJ1vQAAAACQwnU9kMJ1PYDC9TzsUbg9kMJ1PQAAAACQwnU9kMJ1vQAAAACQwnU9kMJ1vYDC9TzsUbg9kMJ1PYDC9TzsUbg9kMJ1PYDC9TzsUbg9kMJ1vYDC9TzsUbg9kMJ1vRWuF0DsUbg9kMJ1PYDC9TzsUbg9kMJ1vRWuF0DsUbg9kMJ1PRWuF0DsUbg9kMJ1PZqZGUCQwnU9kMJ1PRWuF0DsUbg9kMJ1vRWuF0DsUbg9kMJ1PZqZGUCQwnU9kMJ1vRWuF0DsUbg9kMJ1vZqZGUCQwnU9kMJ1vQAAAACQwnW9kMJ1PQAAAACQwnU9kMJ1PQAAAACQwnW9kMJ1vQAAAACQwnW9kMJ1vQAAAACQwnU9kMJ1PQAAAACQwnU9kMJ1PZqZGUCQwnW9kMJ1vZqZGUCQwnU9kMJ1vZqZGUCQwnW9kMJ1PZqZGUCQwnW9kMJ1PZqZGUCQwnU9kMJ1vZqZGUCQwnU9VVVUVf+//19VVVRV/7//X1VVVFX/v/9f/z//P/+//1//P/8//7//X/8//z//v/9f/z//f/+//7//P/9//7//v/8//3//v/+//z//f/+//7//P/9//7//v/8//3//v/+/VVWqqv+//99VVaqq/7//31VVqqr/v//f/z//v/+//9//P/+//7//3/8//7//v//fAAD/f/9//78AAP9//3//vwAA/3//f/+//z//v/+//9//P/+//7//3/8//7//v//fqipU1f+//9+qKlTV/7//36oqVNX/v//fAAD/f/9//78AAP9//3//vwAA/3//f/+//z//P/+//1//P/8//7//X/8//z//v/9fAAD/v////x8AAP+/////HwAA/7////8fqiqqKv+//1+qKqoq/7//X6oqqir/v/9fAAD/v////x8AAP+/////HwAA/7////8fqapUVf+//x+pqlRV/7//H6mqVFX/v/8f/7//f////9//v/9/////3/+//3/////f/7//P/+//x//v/8//7//H/+//z//v/8f/7//P/+//x//v/8//7//H/+//z//v/8fVNWqKv+//x9U1aoq/7//H1TVqir/v/8f/7//f////9//v/9/////3/+//3/////f////f/9//z////9//3//P////3//f/8/qaqqqv+//5+pqqqq/7//n6mqqqr/v/+f/7//v/+//5//v/+//7//n/+//7//v/+f////f/9//z////9//3//P////3//f/8//7//v/+//5//v/+//7//n/+//7//v/+f////v/+//z////+//7//P////7//v/8/VNVU1f+//59U1VTV/7//n1TVVNX/v/+f////v/+//z////+//7//P////7//v/8//78AAP///z//vwAA////P/+/AAD///8//78AAP///z//vwAA////P/+/AAD///8//////////z//////////P/////////8//////////z//////////P/////////8//7///////7//v///////v/+///////+//7///////7//v///////v/+///////+//3//P////z//f/8/////P/9//z////8//3//P////z//f/8/////P/9//z////8//3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//3//v////7//f/+/////v/9//7////+//3//v////7//f/+/////v/9//7////+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
 }]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yog5c"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hue3q"]
 resource_name = "madera_tabla"
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_yakle"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_3bit4"]
 _surfaces = [{
 "aabb": AABB(-0.65, 0, -0.035, 1.3, 0.3, 0.07),
-"attribute_data": PackedByteArray("owAAAGZmpr6amRm+jAAAAGZmpr4AAACAjAAAAGZmpj4AAACAowAAAGZmpr6amRm+jAAAAGZmpj4AAACAowAAAGZmpj6amRm+owAAAGZmpj6amRm+jAAAAGZmpj4AAACAjAAAAGZmpr4AAACAowAAAGZmpj6amRm+jAAAAGZmpr4AAACAowAAAGZmpr6amRm+owAAAClcjzyamRm+jAAAAClcjzwAAACAjAAAAClcj7wAAACAowAAAClcjzyamRm+jAAAAClcj7wAAACAowAAAClcj7yamRm+owAAAClcj7yamRm+jAAAAClcj7wAAACAjAAAAClcjzwAAACAowAAAClcj7yamRm+jAAAAClcjzwAAACAowAAAClcjzyamRm+owAAAGZmpr4pXI88owAAAGZmpr4pXI+8owAAAGZmpj4pXI+8owAAAGZmpr4pXI88owAAAGZmpj4pXI+8owAAAGZmpj4pXI88jAAAAGZmpr4pXI+8jAAAAGZmpr4pXI88jAAAAGZmpj4pXI88jAAAAGZmpr4pXI+8jAAAAGZmpj4pXI88jAAAAGZmpj4pXI+8"),
+"attribute_data": PackedByteArray("jAAAAC6QIDwAAACAjQAAAC6QIDxQUPy7jQAAAClcjzxQUPy7jAAAAC6QILwAAACAjQAAAC6QIDxQUPy7jAAAAC6QIDwAAACAjQAAAClcjzxQUPy7jQAAAC6QIDxQUPy7ogAAAC6QIDwYtxG+jQAAAClcjzxQUPy7ogAAAC6QIDwYtxG+ogAAAClcjzwYtxG+ogAAAClcjzwYtxG+ogAAAC6QIDwYtxG+owAAAC6QIDyamRm+owAAAC6QIDyamRm+ogAAAC6QIDwYtxG+ogAAAC6QILwYtxG+jQAAAC6QIDxQUPy7ogAAAC6QILwYtxG+ogAAAC6QIDwYtxG+owAAAC6QIDyamRm+ogAAAC6QILwYtxG+owAAAC6QILyamRm+owAAAC6QILyamRm+ogAAAC6QILwYtxG+ogAAAClcj7wYtxG+jQAAAC6QIDxQUPy7jQAAAC6QILxQUPy7ogAAAC6QILwYtxG+jAAAAC6QILwAAACAjQAAAC6QILxQUPy7jQAAAC6QIDxQUPy7ogAAAClcj7wYtxG+ogAAAC6QILwYtxG+jQAAAC6QILxQUPy7jAAAAC6QILwAAACAjQAAAClcj7xQUPy7jQAAAC6QILxQUPy7ogAAAClcj7wYtxG+jQAAAC6QILxQUPy7jQAAAClcj7xQUPy7jAAAAC6QIDwAAACAjQAAAClcjzxQUPy7jQAAAC6QIDxQUPy7ogAAAClcjzwYtxG+jQAAAC6QIDxQUPy7jQAAAClcjzxQUPy7jAAAAC6QIDwAAACAjQAAAC6QIDxQUPy7jQAAAC6QILxQUPy7jAAAAC6QIDwAAACAjQAAAC6QILxQUPy7jAAAAC6QILwAAACAjAAAAC6QILwAAACAjQAAAC6QILxQUPy7jQAAAClcj7xQUPy7ogAAAClcjzwYtxG+ogAAAC6QIDwYtxG+jQAAAC6QIDxQUPy7jQAAAC6QILxQUPy7jQAAAC6QIDxQUPy7ogAAAC6QIDwYtxG+owAAAC6QIDyamRm+ogAAAC6QIDwYtxG+ogAAAClcjzwYtxG+owAAAC6QILyamRm+ogAAAC6QIDwYtxG+owAAAC6QIDyamRm+jQAAAC6QILxQUPy7ogAAAC6QIDwYtxG+ogAAAC6QILwYtxG+owAAAC6QILyamRm+ogAAAC6QILwYtxG+ogAAAC6QIDwYtxG+ogAAAC6QILwYtxG+jQAAAClcj7xQUPy7jQAAAC6QILxQUPy7owAAAC6QILyamRm+ogAAAClcj7wYtxG+ogAAAC6QILwYtxG+ogAAAC6QILwYtxG+ogAAAClcj7wYtxG+jQAAAClcj7xQUPy7jAAAACV1oj4AAACAjQAAACV1or5QUPy7jAAAACV1or4AAACAjAAAACV1oj4AAACAjQAAACV1oj5QUPy7jQAAACV1or5QUPy7jQAAACV1or5QUPy7jQAAACV1oj5QUPy7ogAAACV1oj4YtxG+jQAAACV1or5QUPy7ogAAACV1oj4YtxG+ogAAACV1or4YtxG+owAAACV1or4ukCC8ogAAACV1or4pXI+8ogAAACV1oj4pXI+8owAAACV1or4ukCC8ogAAACV1oj4pXI+8owAAACV1oj4ukCC8jAAAACV1or4AAACAjQAAACV1oj5QUPy7jAAAACV1oj4AAACAjAAAACV1or4AAACAjQAAACV1or5QUPy7jQAAACV1oj5QUPy7jQAAACV1oj5QUPy7jQAAACV1or5QUPy7ogAAACV1or4YtxG+jQAAACV1oj5QUPy7ogAAACV1or4YtxG+ogAAACV1oj4YtxG+owAAACV1oj4ukCA8ogAAACV1oj4pXI88ogAAACV1or4pXI88owAAACV1oj4ukCA8ogAAACV1or4pXI88owAAACV1or4ukCA8jAAAACV1or4ukCC8jAAAACV1oj4ukCA8jAAAACV1oj4ukCC8jAAAACV1or4ukCC8jAAAACV1or4ukCA8jAAAACV1oj4ukCA8owAAACV1oj4ukCC8owAAACV1or4ukCA8owAAACV1or4ukCC8owAAACV1oj4ukCC8owAAACV1oj4ukCA8owAAACV1or4ukCA8"),
 "format": 34359738399,
-"material": SubResource("StandardMaterial3D_yog5c"),
+"material": SubResource("StandardMaterial3D_hue3q"),
 "name": "madera_tabla",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 36,
-"vertex_data": PackedByteArray("ZmYmv5qZmT4pXA+9ZmYmvwAAAAApXA+9ZmYmPwAAAAApXA+9ZmYmv5qZmT4pXA+9ZmYmPwAAAAApXA+9ZmYmP5qZmT4pXA+9ZmYmP5qZmT4pXA89ZmYmPwAAAAApXA89ZmYmvwAAAAApXA89ZmYmP5qZmT4pXA89ZmYmvwAAAAApXA89ZmYmv5qZmT4pXA89ZmYmv5qZmT4pXA89ZmYmvwAAAAApXA89ZmYmvwAAAAApXA+9ZmYmv5qZmT4pXA89ZmYmvwAAAAApXA+9ZmYmv5qZmT4pXA+9ZmYmP5qZmT4pXA+9ZmYmPwAAAAApXA+9ZmYmPwAAAAApXA89ZmYmP5qZmT4pXA+9ZmYmPwAAAAApXA89ZmYmP5qZmT4pXA89ZmYmv5qZmT4pXA89ZmYmv5qZmT4pXA+9ZmYmP5qZmT4pXA+9ZmYmv5qZmT4pXA89ZmYmP5qZmT4pXA+9ZmYmP5qZmT4pXA89ZmYmvwAAAAApXA+9ZmYmvwAAAAApXA89ZmYmPwAAAAApXA89ZmYmvwAAAAApXA+9ZmYmPwAAAAApXA89ZmYmPwAAAAApXA+9/////////z//////////P/////////8//////////z//////////P/////////8//3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//z////9//3//P////3//f/8/////f/9//z////9//3//P////3//f/8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8/")
+"vertex_count": 132,
+"vertex_data": PackedByteArray("JXUivwAAAAAukKA8ZmYmv1BQfDwukKA8JXUiv1BQfDwpXA89JXUivwAAAAAukKC8ZmYmv1BQfDwukKA8JXUivwAAAAAukKA8JXUiv1BQfDwpXA89ZmYmv1BQfDwukKA8ZmYmvxi3kT4ukKA8JXUiv1BQfDwpXA89ZmYmvxi3kT4ukKA8JXUivxi3kT4pXA89JXUivxi3kT4pXA89ZmYmvxi3kT4ukKA8JXUiv5qZmT4ukKA8JXUiv5qZmT4ukKA8ZmYmvxi3kT4ukKA8ZmYmvxi3kT4ukKC8ZmYmv1BQfDwukKA8ZmYmvxi3kT4ukKC8ZmYmvxi3kT4ukKA8JXUiv5qZmT4ukKA8ZmYmvxi3kT4ukKC8JXUiv5qZmT4ukKC8JXUiv5qZmT4ukKC8ZmYmvxi3kT4ukKC8JXUivxi3kT4pXA+9ZmYmv1BQfDwukKA8ZmYmv1BQfDwukKC8ZmYmvxi3kT4ukKC8JXUivwAAAAAukKC8ZmYmv1BQfDwukKC8ZmYmv1BQfDwukKA8JXUivxi3kT4pXA+9ZmYmvxi3kT4ukKC8ZmYmv1BQfDwukKC8JXUivwAAAAAukKC8JXUiv1BQfDwpXA+9ZmYmv1BQfDwukKC8JXUivxi3kT4pXA+9ZmYmv1BQfDwukKC8JXUiv1BQfDwpXA+9JXUiPwAAAAAukKA8JXUiP1BQfDwpXA89ZmYmP1BQfDwukKA8JXUiPxi3kT4pXA89ZmYmP1BQfDwukKA8JXUiP1BQfDwpXA89JXUiPwAAAAAukKA8ZmYmP1BQfDwukKA8ZmYmP1BQfDwukKC8JXUiPwAAAAAukKA8ZmYmP1BQfDwukKC8JXUiPwAAAAAukKC8JXUiPwAAAAAukKC8ZmYmP1BQfDwukKC8JXUiP1BQfDwpXA+9JXUiPxi3kT4pXA89ZmYmPxi3kT4ukKA8ZmYmP1BQfDwukKA8ZmYmP1BQfDwukKC8ZmYmP1BQfDwukKA8ZmYmPxi3kT4ukKA8JXUiP5qZmT4ukKA8ZmYmPxi3kT4ukKA8JXUiPxi3kT4pXA89JXUiP5qZmT4ukKC8ZmYmPxi3kT4ukKA8JXUiP5qZmT4ukKA8ZmYmP1BQfDwukKC8ZmYmPxi3kT4ukKA8ZmYmPxi3kT4ukKC8JXUiP5qZmT4ukKC8ZmYmPxi3kT4ukKC8ZmYmPxi3kT4ukKA8ZmYmPxi3kT4ukKC8JXUiP1BQfDwpXA+9ZmYmP1BQfDwukKC8JXUiP5qZmT4ukKC8JXUiPxi3kT4pXA+9ZmYmPxi3kT4ukKC8ZmYmPxi3kT4ukKC8JXUiPxi3kT4pXA+9JXUiP1BQfDwpXA+9JXUiPwAAAAAukKC8JXUiv1BQfDwpXA+9JXUivwAAAAAukKC8JXUiPwAAAAAukKC8JXUiP1BQfDwpXA+9JXUiv1BQfDwpXA+9JXUiv1BQfDwpXA+9JXUiP1BQfDwpXA+9JXUiPxi3kT4pXA+9JXUiv1BQfDwpXA+9JXUiPxi3kT4pXA+9JXUivxi3kT4pXA+9JXUiv5qZmT4ukKC8JXUivxi3kT4pXA+9JXUiPxi3kT4pXA+9JXUiv5qZmT4ukKC8JXUiPxi3kT4pXA+9JXUiP5qZmT4ukKC8JXUivwAAAAAukKA8JXUiP1BQfDwpXA89JXUiPwAAAAAukKA8JXUivwAAAAAukKA8JXUiv1BQfDwpXA89JXUiP1BQfDwpXA89JXUiP1BQfDwpXA89JXUiv1BQfDwpXA89JXUivxi3kT4pXA89JXUiP1BQfDwpXA89JXUivxi3kT4pXA89JXUiPxi3kT4pXA89JXUiP5qZmT4ukKA8JXUiPxi3kT4pXA89JXUivxi3kT4pXA89JXUiP5qZmT4ukKA8JXUivxi3kT4pXA89JXUiv5qZmT4ukKA8JXUivwAAAAAukKC8JXUiPwAAAAAukKA8JXUiPwAAAAAukKC8JXUivwAAAAAukKC8JXUivwAAAAAukKA8JXUiPwAAAAAukKA8JXUiP5qZmT4ukKC8JXUiv5qZmT4ukKA8JXUiv5qZmT4ukKC8JXUiP5qZmT4ukKC8JXUiP5qZmT4ukKA8JXUiv5qZmT4ukKA8VFVVVf+//79UVVVV/7//v1RVVVX/v/+//z//P/9//7//P/8//3//v/8//z//f/+//z//f/+//7//P/9//7//v/8//3//v/+//z//f/+//7//P/9//7//v/8//3//v/+/VFWqqv+//79UVaqq/7//v1RVqqr/v/+//z//v/9//7//P/+//3//v/8//7//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//z//v/9//7//P/+//3//v/8//7//f/+/qipU1f8//7+qKlTV/z//v6oqVNX/P/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//z//P/9//7//P/8//3//v/8//z//f/+/AAD/v/8//78AAP+//z//vwAA/7//P/+/qiqqKv8//7+qKqoq/z//v6oqqir/P/+/AAD/v/8//78AAP+//z//vwAA/7//P/+/qqpVVf8//z+qqlVV/z//P6qqVVX/P/8//7//f/8//z//v/9//z//P/+//3//P/8//7//P/9//z//v/8//3//P/+//z//f/8//7//P/9//z//v/8//3//P/+//z//f/8/VNWqKv+//z9U1aoq/7//P1TVqir/v/8//7//f/8//z//v/9//z//P/+//3//P/8/////f/9//z////9//3//P////3//f/8/qqqqqv8//z+qqqqq/z//P6qqqqr/P/8//7//v/9//z//v/+//3//P/+//7//f/8/////f/9//z////9//3//P////3//f/8//7//v/9//z//v/+//3//P/+//7//f/8/////v/+//z////+//7//P////7//v/8/VNVU1f+//z9U1VTV/7//P1TVVNX/v/8/////v/+//z////+//7//P////7//v/8//78AAP///z//vwAA////P/+/AAD///8//78AAP///z//vwAA////P/+/AAD///8//////////z//////////P/////////8//////////z//////////P/////////8//7///////7//v///////v/+///////+//7///////7//v///////v/+///////+//3//P////7//f/8/////v/9//z////+//3//P////7//f/8/////v/9//z////+//3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//3//v////7//f/+/////v/9//7////+//3//v////7//f/+/////v/9//7////+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
 }]
 
-[node name="Caminos" type="Node3D" unique_id=1860030649]
+[node name="Caminos" type="Node3D" unique_id=1566263033]
 
-[node name="Farol" type="Node3D" parent="." unique_id=1087085664]
+[node name="Farol" type="Node3D" parent="." unique_id=750664032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.112774, 10.702412, 92.54223)
 script = ExtResource("1_vgqod")
 
-[node name="Farol2" type="Node3D" parent="." unique_id=1908186376]
+[node name="Farol2" type="Node3D" parent="." unique_id=1346116666]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.827187, 10.450259, 56.230923)
 script = ExtResource("1_vgqod")
 
-[node name="Farol3" type="Node3D" parent="." unique_id=1828450598]
+[node name="Farol3" type="Node3D" parent="." unique_id=1503860944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5376596, 10.362163, 37.310806)
 script = ExtResource("1_vgqod")
 
-[node name="Farol4" type="Node3D" parent="." unique_id=1324405932]
+[node name="Farol4" type="Node3D" parent="." unique_id=57194603]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.341942, 10.901884, 29.433506)
 script = ExtResource("1_vgqod")
 
-[node name="Farol5" type="Node3D" parent="." unique_id=875498681]
+[node name="Farol5" type="Node3D" parent="." unique_id=828153197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.664106, 11.0952425, 6.9333744)
 script = ExtResource("1_vgqod")
 
-[node name="Farol6" type="Node3D" parent="." unique_id=1451925935]
+[node name="Farol6" type="Node3D" parent="." unique_id=1654655669]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.52953, 12.355459, -26.998775)
 script = ExtResource("1_vgqod")
 
-[node name="Farol7" type="Node3D" parent="." unique_id=21186364]
+[node name="Farol7" type="Node3D" parent="." unique_id=1879408600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.17061, 14.574691, -58.75298)
 script = ExtResource("1_vgqod")
 
-[node name="Farol8" type="Node3D" parent="." unique_id=1136881591]
+[node name="Farol8" type="Node3D" parent="." unique_id=3452108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.378447, 16.350588, -92.451836)
 script = ExtResource("1_vgqod")
 
-[node name="Farol9" type="Node3D" parent="." unique_id=1861050729]
+[node name="Farol9" type="Node3D" parent="." unique_id=2072424830]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.289305, 15.698411, -123.334785)
 script = ExtResource("1_vgqod")
 
-[node name="Farol10" type="Node3D" parent="." unique_id=74847858]
+[node name="Farol10" type="Node3D" parent="." unique_id=1834749781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.18064, 15.445768, -158.48987)
 script = ExtResource("1_vgqod")
 
-[node name="Farol11" type="Node3D" parent="." unique_id=2125848441]
+[node name="Farol11" type="Node3D" parent="." unique_id=796144666]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6270905, 16.948267, -184.54428)
 script = ExtResource("1_vgqod")
 
-[node name="Farol12" type="Node3D" parent="." unique_id=1029019206]
+[node name="Farol12" type="Node3D" parent="." unique_id=223182940]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.486347, 10.606803, 30.233656)
 script = ExtResource("1_vgqod")
 
-[node name="Farol13" type="Node3D" parent="." unique_id=581565532]
+[node name="Farol13" type="Node3D" parent="." unique_id=528357432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.900555, 9.445682, 60.65664)
 script = ExtResource("1_vgqod")
 
-[node name="Farol14" type="Node3D" parent="." unique_id=1735651628]
+[node name="Farol14" type="Node3D" parent="." unique_id=1734142749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.95314, 11.4164, 79.451195)
 script = ExtResource("1_vgqod")
 
-[node name="Farol15" type="Node3D" parent="." unique_id=1414698786]
+[node name="Farol15" type="Node3D" parent="." unique_id=605701290]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.985208, 10.769713, 203.1283)
 script = ExtResource("1_vgqod")
 
-[node name="Farol16" type="Node3D" parent="." unique_id=974396025]
+[node name="Farol16" type="Node3D" parent="." unique_id=472239022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.066687, 10.890196, 14.566626)
 script = ExtResource("1_vgqod")
 
-[node name="Farol17" type="Node3D" parent="." unique_id=1983829275]
+[node name="Farol17" type="Node3D" parent="." unique_id=1117311581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.166584, 11.233112, -8.966485)
 script = ExtResource("1_vgqod")
 
-[node name="Cartel" type="Node3D" parent="." unique_id=1076426331]
+[node name="Cartel" type="Node3D" parent="." unique_id=443078966]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 10.946887, 292)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel" unique_id=2085585710]
-mesh = SubResource("ArrayMesh_pbnkd")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel" unique_id=1439581090]
+mesh = SubResource("ArrayMesh_twj3t")
 
-[node name="Node3D" type="Node3D" parent="Cartel" unique_id=454272495]
+[node name="Node3D" type="Node3D" parent="Cartel" unique_id=1261919859]
 transform = Transform3D(-0.11196753, 0, 0.9937119, 0, 1, 0, -0.9937119, 0, -0.11196753, 0, 2.15, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D" unique_id=1275614178]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D" unique_id=8088176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
-mesh = SubResource("ArrayMesh_yakle")
+mesh = SubResource("ArrayMesh_3bit4")
 
-[node name="Label3D" type="Label3D" parent="Cartel/Node3D" unique_id=1785447170]
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D" unique_id=857880280]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -127,7 +127,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Rescoldo"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel/Node3D" unique_id=1202198104]
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D" unique_id=1257762156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -135,14 +135,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Rescoldo"
 font_size = 44
 
-[node name="Node3D2" type="Node3D" parent="Cartel" unique_id=1836725728]
+[node name="Node3D2" type="Node3D" parent="Cartel" unique_id=640247909]
 transform = Transform3D(0.9998564, 0, -0.016946718, 0, 1, 0, 0.016946718, 0, 0.9998564, 0, 1.79, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D2" unique_id=117922057]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D2" unique_id=1287772505]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
-mesh = SubResource("ArrayMesh_yakle")
+mesh = SubResource("ArrayMesh_3bit4")
 
-[node name="Label3D" type="Label3D" parent="Cartel/Node3D2" unique_id=32013635]
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D2" unique_id=1661755137]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -150,7 +150,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Embarcadero"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel/Node3D2" unique_id=358259468]
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D2" unique_id=490660061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -158,14 +158,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Embarcadero"
 font_size = 44
 
-[node name="Node3D3" type="Node3D" parent="Cartel" unique_id=775205874]
+[node name="Node3D3" type="Node3D" parent="Cartel" unique_id=903082823]
 transform = Transform3D(-0.9844747, 0, 0.17552659, 0, 1, 0, -0.17552659, 0, -0.9844747, 0, 1.43, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D3" unique_id=1435160285]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D3" unique_id=2109762433]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
-mesh = SubResource("ArrayMesh_yakle")
+mesh = SubResource("ArrayMesh_3bit4")
 
-[node name="Label3D" type="Label3D" parent="Cartel/Node3D3" unique_id=1742905755]
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D3" unique_id=1709578727]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -173,7 +173,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Costillar"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel/Node3D3" unique_id=806902307]
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D3" unique_id=535196264]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -181,14 +181,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Costillar"
 font_size = 44
 
-[node name="Node3D4" type="Node3D" parent="Cartel" unique_id=701229714]
+[node name="Node3D4" type="Node3D" parent="Cartel" unique_id=1103546423]
 transform = Transform3D(0.03701171, 0, -0.99931484, 0, 1, 0, 0.99931484, 0, 0.03701171, 0, 1.07, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D4" unique_id=1991127189]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel/Node3D4" unique_id=1564058304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
-mesh = SubResource("ArrayMesh_yakle")
+mesh = SubResource("ArrayMesh_3bit4")
 
-[node name="Label3D" type="Label3D" parent="Cartel/Node3D4" unique_id=1613863398]
+[node name="Label3D" type="Label3D" parent="Cartel/Node3D4" unique_id=343546753]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -196,7 +196,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Las Agujas"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel/Node3D4" unique_id=476530935]
+[node name="Label3D2" type="Label3D" parent="Cartel/Node3D4" unique_id=1786281732]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -204,20 +204,20 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Las Agujas"
 font_size = 44
 
-[node name="Cartel2" type="Node3D" parent="." unique_id=1019603423]
+[node name="Cartel2" type="Node3D" parent="." unique_id=2092992763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131, 24.94535, -36)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel2" unique_id=518960781]
-mesh = SubResource("ArrayMesh_pbnkd")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel2" unique_id=714376413]
+mesh = SubResource("ArrayMesh_twj3t")
 
-[node name="Node3D" type="Node3D" parent="Cartel2" unique_id=288090756]
+[node name="Node3D" type="Node3D" parent="Cartel2" unique_id=199448097]
 transform = Transform3D(0.98430145, 0, 0.17649543, 0, 1, 0, -0.17649543, 0, 0.98430145, 0, 2.15, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel2/Node3D" unique_id=926637382]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel2/Node3D" unique_id=355414349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
-mesh = SubResource("ArrayMesh_yakle")
+mesh = SubResource("ArrayMesh_3bit4")
 
-[node name="Label3D" type="Label3D" parent="Cartel2/Node3D" unique_id=1084350407]
+[node name="Label3D" type="Label3D" parent="Cartel2/Node3D" unique_id=153041714]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -225,7 +225,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Trigal"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel2/Node3D" unique_id=906135397]
+[node name="Label3D2" type="Label3D" parent="Cartel2/Node3D" unique_id=599047620]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -233,14 +233,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Trigal"
 font_size = 44
 
-[node name="Node3D2" type="Node3D" parent="Cartel2" unique_id=746954601]
+[node name="Node3D2" type="Node3D" parent="Cartel2" unique_id=648482759]
 transform = Transform3D(-0.8928127, 0, -0.45042804, 0, 1, 0, 0.45042804, 0, -0.8928127, 0, 1.79, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel2/Node3D2" unique_id=1559830225]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel2/Node3D2" unique_id=485429139]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
-mesh = SubResource("ArrayMesh_yakle")
+mesh = SubResource("ArrayMesh_3bit4")
 
-[node name="Label3D" type="Label3D" parent="Cartel2/Node3D2" unique_id=1649190880]
+[node name="Label3D" type="Label3D" parent="Cartel2/Node3D2" unique_id=1249741477]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -248,7 +248,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Cruce"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel2/Node3D2" unique_id=1483341036]
+[node name="Label3D2" type="Label3D" parent="Cartel2/Node3D2" unique_id=873046874]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -256,20 +256,20 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Cruce"
 font_size = 44
 
-[node name="Cartel3" type="Node3D" parent="." unique_id=1628545606]
+[node name="Cartel3" type="Node3D" parent="." unique_id=964004177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112, 12.666829, -72)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel3" unique_id=974234813]
-mesh = SubResource("ArrayMesh_pbnkd")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel3" unique_id=1264477452]
+mesh = SubResource("ArrayMesh_twj3t")
 
-[node name="Node3D" type="Node3D" parent="Cartel3" unique_id=2079928718]
+[node name="Node3D" type="Node3D" parent="Cartel3" unique_id=295576396]
 transform = Transform3D(-0.87356794, 0, 0.48670223, 0, 1, 0, -0.48670223, 0, -0.87356794, 0, 2.15, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel3/Node3D" unique_id=511503517]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel3/Node3D" unique_id=1334174907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
-mesh = SubResource("ArrayMesh_yakle")
+mesh = SubResource("ArrayMesh_3bit4")
 
-[node name="Label3D" type="Label3D" parent="Cartel3/Node3D" unique_id=41408937]
+[node name="Label3D" type="Label3D" parent="Cartel3/Node3D" unique_id=614284250]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -277,7 +277,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Salto del Pardo"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel3/Node3D" unique_id=416361535]
+[node name="Label3D2" type="Label3D" parent="Cartel3/Node3D" unique_id=2056040414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -285,14 +285,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Salto del Pardo"
 font_size = 44
 
-[node name="Node3D2" type="Node3D" parent="Cartel3" unique_id=526356414]
+[node name="Node3D2" type="Node3D" parent="Cartel3" unique_id=510432514]
 transform = Transform3D(0.41750017, 0, -0.90867686, 0, 1, 0, 0.90867686, 0, 0.41750017, 0, 1.79, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel3/Node3D2" unique_id=525553696]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel3/Node3D2" unique_id=284779904]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
-mesh = SubResource("ArrayMesh_yakle")
+mesh = SubResource("ArrayMesh_3bit4")
 
-[node name="Label3D" type="Label3D" parent="Cartel3/Node3D2" unique_id=1677615456]
+[node name="Label3D" type="Label3D" parent="Cartel3/Node3D2" unique_id=361569140]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -300,7 +300,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Primera Fractura"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel3/Node3D2" unique_id=822061874]
+[node name="Label3D2" type="Label3D" parent="Cartel3/Node3D2" unique_id=1621738633]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -308,20 +308,20 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Primera Fractura"
 font_size = 44
 
-[node name="Cartel4" type="Node3D" parent="." unique_id=740381819]
+[node name="Cartel4" type="Node3D" parent="." unique_id=385392316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174, 20.957024, -160)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel4" unique_id=1969641267]
-mesh = SubResource("ArrayMesh_pbnkd")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel4" unique_id=1334418604]
+mesh = SubResource("ArrayMesh_twj3t")
 
-[node name="Node3D" type="Node3D" parent="Cartel4" unique_id=394497586]
+[node name="Node3D" type="Node3D" parent="Cartel4" unique_id=1682701461]
 transform = Transform3D(0.51622003, 0, 0.856456, 0, 1, 0, -0.856456, 0, 0.51622003, 0, 2.15, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel4/Node3D" unique_id=395933826]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel4/Node3D" unique_id=1248554169]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
-mesh = SubResource("ArrayMesh_yakle")
+mesh = SubResource("ArrayMesh_3bit4")
 
-[node name="Label3D" type="Label3D" parent="Cartel4/Node3D" unique_id=716583387]
+[node name="Label3D" type="Label3D" parent="Cartel4/Node3D" unique_id=1319768091]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -329,7 +329,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Templo"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel4/Node3D" unique_id=1153384358]
+[node name="Label3D2" type="Label3D" parent="Cartel4/Node3D" unique_id=1520970703]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -337,14 +337,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Templo"
 font_size = 44
 
-[node name="Node3D2" type="Node3D" parent="Cartel4" unique_id=532429640]
+[node name="Node3D2" type="Node3D" parent="Cartel4" unique_id=277776158]
 transform = Transform3D(-0.3713908, 0, -0.92847663, 0, 1, 0, 0.92847663, 0, -0.3713908, 0, 1.79, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel4/Node3D2" unique_id=921815122]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel4/Node3D2" unique_id=1419133879]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
-mesh = SubResource("ArrayMesh_yakle")
+mesh = SubResource("ArrayMesh_3bit4")
 
-[node name="Label3D" type="Label3D" parent="Cartel4/Node3D2" unique_id=1980653660]
+[node name="Label3D" type="Label3D" parent="Cartel4/Node3D2" unique_id=1208455526]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -352,7 +352,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Santuario Mudo"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel4/Node3D2" unique_id=1438377383]
+[node name="Label3D2" type="Label3D" parent="Cartel4/Node3D2" unique_id=1155114686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -360,20 +360,20 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Santuario Mudo"
 font_size = 44
 
-[node name="Cartel5" type="Node3D" parent="." unique_id=1351041505]
+[node name="Cartel5" type="Node3D" parent="." unique_id=558086113]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 15.758171, -84)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel5" unique_id=1422644085]
-mesh = SubResource("ArrayMesh_pbnkd")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel5" unique_id=42663284]
+mesh = SubResource("ArrayMesh_twj3t")
 
-[node name="Node3D" type="Node3D" parent="Cartel5" unique_id=760058965]
+[node name="Node3D" type="Node3D" parent="Cartel5" unique_id=1067820761]
 transform = Transform3D(0.004310312, 0, 0.9999907, 0, 1, 0, -0.9999907, 0, 0.004310312, 0, 2.15, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel5/Node3D" unique_id=1245203499]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel5/Node3D" unique_id=748236624]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
-mesh = SubResource("ArrayMesh_yakle")
+mesh = SubResource("ArrayMesh_3bit4")
 
-[node name="Label3D" type="Label3D" parent="Cartel5/Node3D" unique_id=1041185281]
+[node name="Label3D" type="Label3D" parent="Cartel5/Node3D" unique_id=1362643930]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -381,7 +381,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Cripta"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel5/Node3D" unique_id=1545958981]
+[node name="Label3D2" type="Label3D" parent="Cartel5/Node3D" unique_id=1496848646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -389,14 +389,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Cripta"
 font_size = 44
 
-[node name="Node3D2" type="Node3D" parent="Cartel5" unique_id=1589603317]
+[node name="Node3D2" type="Node3D" parent="Cartel5" unique_id=23342117]
 transform = Transform3D(0.924857, 0, 0.38031504, 0, 1, 0, -0.38031504, 0, 0.924857, 0, 1.79, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel5/Node3D2" unique_id=1577322649]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel5/Node3D2" unique_id=903950587]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
-mesh = SubResource("ArrayMesh_yakle")
+mesh = SubResource("ArrayMesh_3bit4")
 
-[node name="Label3D" type="Label3D" parent="Cartel5/Node3D2" unique_id=1896216898]
+[node name="Label3D" type="Label3D" parent="Cartel5/Node3D2" unique_id=2118324672]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -404,7 +404,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Santuario"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel5/Node3D2" unique_id=1998358323]
+[node name="Label3D2" type="Label3D" parent="Cartel5/Node3D2" unique_id=1258231299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -412,14 +412,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Santuario"
 font_size = 44
 
-[node name="Node3D3" type="Node3D" parent="Cartel5" unique_id=1793199331]
+[node name="Node3D3" type="Node3D" parent="Cartel5" unique_id=1018829222]
 transform = Transform3D(0.10045088, 0, -0.994942, 0, 1, 0, 0.994942, 0, 0.10045088, 0, 1.43, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel5/Node3D3" unique_id=768312967]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel5/Node3D3" unique_id=1937903322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
-mesh = SubResource("ArrayMesh_yakle")
+mesh = SubResource("ArrayMesh_3bit4")
 
-[node name="Label3D" type="Label3D" parent="Cartel5/Node3D3" unique_id=879219695]
+[node name="Label3D" type="Label3D" parent="Cartel5/Node3D3" unique_id=69860766]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -427,7 +427,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Cruce"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel5/Node3D3" unique_id=531510301]
+[node name="Label3D2" type="Label3D" parent="Cartel5/Node3D3" unique_id=1930750986]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -435,20 +435,20 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Cruce"
 font_size = 44
 
-[node name="Cartel6" type="Node3D" parent="." unique_id=1452986037]
+[node name="Cartel6" type="Node3D" parent="." unique_id=1405416198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 12.013982, -22)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel6" unique_id=961917007]
-mesh = SubResource("ArrayMesh_pbnkd")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel6" unique_id=799748626]
+mesh = SubResource("ArrayMesh_twj3t")
 
-[node name="Node3D" type="Node3D" parent="Cartel6" unique_id=933249760]
+[node name="Node3D" type="Node3D" parent="Cartel6" unique_id=1796830447]
 transform = Transform3D(-0.485643, 0, 0.87415725, 0, 1, 0, -0.87415725, 0, -0.485643, 0, 2.15, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel6/Node3D" unique_id=1208647215]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel6/Node3D" unique_id=254859359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
-mesh = SubResource("ArrayMesh_yakle")
+mesh = SubResource("ArrayMesh_3bit4")
 
-[node name="Label3D" type="Label3D" parent="Cartel6/Node3D" unique_id=1196128678]
+[node name="Label3D" type="Label3D" parent="Cartel6/Node3D" unique_id=585919489]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -456,7 +456,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Campamento"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel6/Node3D" unique_id=13950868]
+[node name="Label3D2" type="Label3D" parent="Cartel6/Node3D" unique_id=1354035092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -464,14 +464,14 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Campamento"
 font_size = 44
 
-[node name="Node3D2" type="Node3D" parent="Cartel6" unique_id=1340727714]
+[node name="Node3D2" type="Node3D" parent="Cartel6" unique_id=1123865646]
 transform = Transform3D(0.9342184, 0, -0.35670158, 0, 1, 0, 0.35670158, 0, 0.9342184, 0, 1.79, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel6/Node3D2" unique_id=184539233]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cartel6/Node3D2" unique_id=1828192720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.15, 0)
-mesh = SubResource("ArrayMesh_yakle")
+mesh = SubResource("ArrayMesh_3bit4")
 
-[node name="Label3D" type="Label3D" parent="Cartel6/Node3D2" unique_id=1825729758]
+[node name="Label3D" type="Label3D" parent="Cartel6/Node3D2" unique_id=1750401731]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.68, 0, -0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -479,7 +479,7 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Cruce"
 font_size = 44
 
-[node name="Label3D2" type="Label3D" parent="Cartel6/Node3D2" unique_id=544273118]
+[node name="Label3D2" type="Label3D" parent="Cartel6/Node3D2" unique_id=1231717456]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, 0.045)
 visibility_range_end = 30.0
 pixel_size = 0.004
@@ -487,13 +487,13 @@ modulate = Color(0.92, 0.84, 0.66, 1)
 text = "Cruce"
 font_size = 44
 
-[node name="atajo_tronco" type="Area3D" parent="." unique_id=865414037]
+[node name="atajo_tronco" type="Area3D" parent="." unique_id=1130127677]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -108, 9.839617, 45.5)
 script = ExtResource("2_lhhsq")
 kind = "arbol"
 uid = &"valle/atajo_tronco"
 
-[node name="pista_tronco" type="Area3D" parent="." unique_id=96928054]
+[node name="pista_tronco" type="Area3D" parent="." unique_id=132685812]
 transform = Transform3D(-0.98771286, 0, 0.15627973, 0, 1, 0, -0.15627973, 0, -0.98771286, -110.5, 9.850681, 43)
 script = ExtResource("3_g3g37")
 dialogue_id = &"pista_tronco"

@@ -1,18 +1,15 @@
 extends Node3D
-## El paso a la Ciudad. Si la muralla de riscos de la Ciudad ya tiene su desfiladero, se pasa caminando y la
-## empalizada con portal sobra; si no, se vuelve por el portal.
+## El paso a la Ciudad, caminando. Mientras la Orden no dé permiso, la reja avisa por qué no se pasa.
 
-const NEIGHBOUR := "res://assets/regions/ciudad/altura.res"
-const GORGE := Vector2(-543, 14) ## en metros de la Ciudad
-
-
-static func open_gorge(height: float) -> bool:
-	return height < 19.0
+const AVISO := "La Orden cerró el camino del Marjal. Sin permiso no pasa nadie."
 
 
 func _ready() -> void:
-	var data := load(NEIGHBOUR) as TerrainData
-	if data != null and open_gorge(data.height_at(GORGE.x, GORGE.y)):
-		var closed := get_node_or_null(^"Barricada_vuelta")
-		if closed != null:
-			closed.queue_free()
+	var cerca := Area3D.new()
+	cerca.collision_layer = 0
+	cerca.collision_mask = 1 << 1
+	cerca.add_child(Props.shape(Vector3(9, 4, 16), Vector3(18, 2, 0))) # a los dos lados de la reja (x = 250)
+	cerca.body_entered.connect(func(b: Node3D) -> void:
+		if b is Player and not bool(GameSession.flag(&"puerta_oeste", false)):
+			EventBus.toast.emit(AVISO, &"info"))
+	add_child(cerca)

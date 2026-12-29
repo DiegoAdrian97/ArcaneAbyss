@@ -4,12 +4,12 @@
 [ext_resource type="Script" path="res://src/world/interact/chest.gd" id="2_yt1xc"]
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="3_p1vd4"]
 
-[node name="CordilleraArcoHelado" type="Node3D" unique_id=686408949]
+[node name="CordilleraArcoHelado" type="Node3D" unique_id=212598463]
 
 [node name="arco_hielo" parent="." unique_id=177344488 instance=ExtResource("1_oi1i8")]
 transform = Transform3D(1.2848831, 0, 0.19767433, 0, 1.3, 0, -0.19767433, 0, 1.2848831, 0, -0.40000153, 0)
 
-[node name="secreto_arco" type="Area3D" parent="." unique_id=295717847]
+[node name="secreto_arco" type="Area3D" parent="." unique_id=1905728779]
 transform = Transform3D(0.85149634, 0, 0.52436054, 0, 1, 0, -0.52436054, 0, 0.85149634, 8, -2.8534775, 6)
 script = ExtResource("2_yt1xc")
 tier = "oculto"
@@ -17,7 +17,7 @@ level = 26
 hidden = true
 uid = &"cordillera/secreto_arco"
 
-[node name="Zona_arco_helado" type="Area3D" parent="." unique_id=1947023603]
+[node name="Zona_arco_helado" type="Area3D" parent="." unique_id=23458510]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("3_p1vd4")
 reach_id = &"arco_helado"

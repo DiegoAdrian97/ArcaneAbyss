@@ -55,41 +55,54 @@ func _mesh(parent: Node3D, faces: PackedVector3Array, mat: String, at: Vector3, 
 	parent.add_child(mi, true)
 
 
+## Modelo de tools/arte/abismo.py como instancia (la región le pone los materiales al cargar).
+func _modelo(p: Node3D, id: String, name: String, at: Vector3, yaw: float = 0.0) -> Node3D:
+	var n := (load(Props.OBJ % id) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE) as Node3D
+	n.name = name
+	n.position = at
+	n.rotation.y = yaw
+	p.add_child(n, true)
+	return n
+
+
 ## Una losa redonda con borde que brilla (se ve dónde termina) y una montaña invertida colgando.
 func _isla(p: Node3D, id: String, x: float, z: float, r: float, h: float) -> void:
 	const N := 28
-	const LIFT := 1.5 # el origen de la malla queda bajo el piso: la sombra pintada aclara lo de arriba
+	const LIFT := 1.5 # el origen queda bajo el piso: la sombra pintada aclara lo de arriba
 	var top := PackedVector3Array()
-	var rim := PackedVector3Array()
-	var glow := PackedVector3Array()
-	var rock := PackedVector3Array()
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash(id)
-	var dir: Array[Vector3] = []
-	var belly: Array[Vector3] = []
-	for i in N:
-		var a := TAU * i / N
-		dir.append(Vector3(cos(a), 0, sin(a)))
-		belly.append(dir[i] * r * rng.randf_range(0.5, 0.72) + Vector3(0, LIFT - r * rng.randf_range(0.3, 0.55), 0))
-	var tip := Vector3(rng.randf_range(-2, 2), LIFT - r * 1.25 - 3.0, rng.randf_range(-2, 2))
 	var deck := Vector3(0, LIFT + 0.03, 0)
 	for i in N:
-		var j := (i + 1) % N
-		var a := dir[i] * (r + 0.15) + deck
-		var b := dir[j] * (r + 0.15) + deck
-		var out := (dir[i] + dir[j]).normalized()
+		var a := Vector3(cos(TAU * i / N), 0, sin(TAU * i / N)) * (r + 0.15) + deck
+		var b := Vector3(cos(TAU * (i + 1) / N), 0, sin(TAU * (i + 1) / N)) * (r + 0.15) + deck
 		tri(top, deck, a, b, Vector3.UP)
-		var drop := Vector3(0, -0.14, 0)
-		quad(glow, a, b, b + drop, a + drop, out)
-		var low := Vector3(0, -1.3, 0)
-		quad(rim, a + drop, b + drop, b + low, a + low, out)
-		quad(rock, a + low, b + low, belly[j], belly[i], out - Vector3(0, 0.4, 0))
-		tri(rock, belly[i], belly[j], tip, out - Vector3(0, 0.8, 0))
 	var at := Vector3(x, h - LIFT, z)
 	_mesh(p, top, "losa", at, "Piso_" + id)
-	_mesh(p, rim, "piedra_tallada", at, "Borde_" + id)
-	_mesh(p, glow, "cristal_oscuridad", at, "Filo_" + id)
-	_mesh(p, rock, "obsidiana", at, "Roca_" + id)
+	_modelo(p, "isla_borde_%d" % roundi(r), "Borde_" + id, at)
+	_modelo(p, "isla_roca_%d" % roundi(r), "Roca_" + id, at, absi(hash(id)) % 628 / 100.0)
+
+
+## Canto, panza y filo de la pasarela: tramos de 2 m juntados en una malla con una superficie por material.
+func _cantos(p: Node3D, pts: Array[Vector3], name: String) -> void:
+	var tools := {}
+	for i in pts.size() - 1:
+		var d := pts[i + 1] - pts[i]
+		var source := Props.mesh("pasarela_%s" % "abc"[(i + hash(name) % 3) % 3])
+		var xf := Transform3D(Basis.looking_at(d.normalized(), Vector3.UP) * Basis.from_scale(Vector3(1, 1, d.length() / 2.0)),
+			(pts[i] + pts[i + 1]) * 0.5 - Vector3(0, 0.01, 0))
+		for s in source.get_surface_count():
+			var mat := String(MaterialLibrary._surface_name(source, s))
+			if not tools.has(mat):
+				tools[mat] = SurfaceTool.new()
+			(tools[mat] as SurfaceTool).append_from(source, s, xf)
+	var mesh := ArrayMesh.new()
+	for mat: String in tools:
+		(tools[mat] as SurfaceTool).commit(mesh)
+		mesh.surface_set_material(mesh.get_surface_count() - 1, kit.material(mat))
+		mesh.surface_set_name(mesh.get_surface_count() - 1, mat)
+	var mi := MeshInstance3D.new()
+	mi.name = "Canto_" + name
+	mi.mesh = mesh
+	p.add_child(mi, true)
 
 
 func _pasarela(p: Node3D, a: Vector3, b: Vector3, name: String) -> void:
@@ -104,21 +117,10 @@ func _pasarela(p: Node3D, a: Vector3, b: Vector3, name: String) -> void:
 		var q := a + flat * (length * i / steps)
 		pts.append(Vector3(q.x, maxf(kit.y(q.x, q.z), minf(a.y, b.y)) + 0.015, q.z))
 	var top := PackedVector3Array()
-	var body := PackedVector3Array()
-	var glow := PackedVector3Array()
-	var low := Vector3(0, -0.7, 0)
 	for i in steps:
-		var c := pts[i]
-		var d := pts[i + 1]
-		quad(top, c - side, d - side, d + side, c + side, Vector3.UP)
-		for s: float in [-1.0, 1.0]:
-			var e := side * s
-			quad(body, c + e, d + e, d + e + low, c + e + low, e)
-			quad(glow, c + e * 1.01, d + e * 1.01, d + e * 1.01 + Vector3(0, -0.1, 0), c + e * 1.01 + Vector3(0, -0.1, 0), e)
-		quad(body, c - side + low, d - side + low, d + side + low, c + side + low, Vector3.DOWN)
+		quad(top, pts[i] - side, pts[i + 1] - side, pts[i + 1] + side, pts[i] + side, Vector3.UP)
 	_mesh(p, top, "piedra_tallada", Vector3.ZERO, "Paso_" + name)
-	_mesh(p, body, "obsidiana", Vector3.ZERO, "Canto_" + name)
-	_mesh(p, glow, "cristal_oscuridad", Vector3.ZERO, "Luz_" + name)
+	_cantos(p, pts, name)
 
 
 func plataformas() -> Node3D:
@@ -313,15 +315,12 @@ func plazas() -> Node3D:
 	var h := kit.y(c.x, c.y)
 	for i in 24:
 		var a := TAU * i / 24.0
-		var tick := kit.box(Vector3(0.5, 1.6 if i % 6 == 0 else 0.9, 0.5), "bronce", Vector3(c.x + cos(a) * 7.0, h + 9.0 + sin(a) * 7.0, c.y - 9.0))
+		var tick := _modelo(p, "reloj_marca_larga" if i % 6 == 0 else "reloj_marca", "Marca%d" % i,
+			Vector3(c.x + cos(a) * 7.0, h + 9.0 + sin(a) * 7.0, c.y - 9.0))
 		tick.rotation.z = a - PI * 0.5
-		p.add_child(tick, true)
-	for q: Array in [[0.0, 5.6], [0.52, 3.8]]:
-		var pivot := Node3D.new()
-		pivot.position = Vector3(c.x, h + 9.0, c.y - 9.0)
-		pivot.rotation.z = q[0]
-		pivot.add_child(kit.box(Vector3(0.3, q[1], 0.2), "hierro"), true)
-		p.add_child(pivot, true)
+	for q: Array in [[0.0, "reloj_aguja_larga"], [0.52, "reloj_aguja_corta"]]:
+		var hand := _modelo(p, q[1], String(q[1]), Vector3(c.x, h + 9.0, c.y - 9.0))
+		hand.rotation.z = q[0]
 	for i in 6:
 		var q := c + Vector2.from_angle(i * 1.05) * 10.0
 		if not _boca(q):

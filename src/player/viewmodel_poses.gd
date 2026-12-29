@@ -90,7 +90,12 @@ static func _firma(s: SpellSpec, own: Dictionary, prefix: String, charging: bool
 				data.l = other
 				data.sin_escudo = keys
 			_: data.r = keys
+		data.lib = StringName(Firma.clip(s) + ("__carga" if charging else ""))
 		gestures[clip] = data
+	# La maestría y la especialización agrandan el gesto y apuran la recuperación; el contacto no se mueve.
+	var rama := 1.0 if s.path != "" else 0.0
+	gestures[clip].amp = 1.0 + 0.035 * s.mastery + 0.04 * rama
+	gestures[clip].vel = 1.0 + 0.08 * s.mastery + 0.06 * rama
 	return clip
 
 ## Tablas de animación en espacio de cámara (x derecha, y arriba, -z adelante).

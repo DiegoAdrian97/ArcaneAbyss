@@ -117,16 +117,14 @@ func test_lugares_y_caminata() -> void:
 		ok(worst <= 0.24, "camino al %.0f %%" % (worst * 100.0))
 		print("    pendiente máxima de los caminos: %.0f %%" % (worst * 100.0))
 
-	# Costura: la columna oeste es la columna este de la Ciudad. La boca del paso, solo si la Ciudad ya la abrió.
+	# Costura: la columna oeste es la columna este de la Ciudad, con el desfiladero abierto.
 	var city := load("res://assets/regions/ciudad/altura.res") as TerrainData
+	ok(city.height_at(543.0, -14.0) < 21.0, "la Ciudad no abrió el desfiladero este")
 	var worst_seam := 0.0
-	var open := city.height_at(544.0, -14.0) < 22.0
 	for z in range(-256, 257):
-		if not open and absi(z + 14) < 18:
-			continue
 		worst_seam = maxf(worst_seam, absf(city.height_at(544.0, z) - data.height_at(-256.0, z)))
-	ok(worst_seam < 0.05, "costura de %.2f m" % worst_seam)
-	print("    costura %.3f m; paso de la Ciudad %s" % [worst_seam, "abierto" if open else "TODAVÍA CERRADO (falta rehornear ciudad.py)"])
+	ok(worst_seam <= 0.02, "costura de %.3f m" % worst_seam)
+	print("    costura %.3f m" % worst_seam)
 
 	# Carga de dibujo por celda de 64 m (lugares y vegetación; el terreno suma 4 trozos de 2k triángulos).
 	var cells := {}

@@ -1,7 +1,7 @@
 extends "res://tests/test_case.gd"
 ## Cuerpos nuevos (tools/arte/criaturas): el juego los carga, no los vuelve a vestir y la élite suma sus piezas.
 
-const PILOTO: Array[StringName] = [&"guardian", &"guardian_hielo", &"acechador", &"acechador_pantano", &"esbirro_oseo", &"esbirro_oseo_vacio", &"hechicero", &"hechicero_hielo", &"hechicero_pantano", &"hechicero_vacio", &"invocador", &"invocador_hielo", &"invocador_pantano", &"invocador_vacio", &"acechador_hielo", &"acechador_vacio", &"acechador_colmillo", &"esbirro_oseo_hielo", &"esbirro_oseo_pantano", &"guardian_pantano", &"guardian_vacio", &"guardian_musgo", &"guardian_primero", &"espectro", &"espectro_hielo", &"espectro_pantano", &"espectro_vacio", &"espectro_nocturno", &"espectro_campanero", &"adepto_circulo"]
+const PILOTO: Array[StringName] = [&"fiera_monte", &"toro_ceniza", &"bandolero", &"bandolera", &"bruto_camino", &"guardia_orden", &"alabardero_laton", &"bobinador", &"saboteador_faro", &"guardian", &"guardian_hielo", &"acechador", &"acechador_pantano", &"esbirro_oseo", &"esbirro_oseo_vacio", &"hechicero", &"hechicero_hielo", &"hechicero_pantano", &"hechicero_vacio", &"invocador", &"invocador_hielo", &"invocador_pantano", &"invocador_vacio", &"acechador_hielo", &"acechador_vacio", &"acechador_colmillo", &"esbirro_oseo_hielo", &"esbirro_oseo_pantano", &"guardian_pantano", &"guardian_vacio", &"guardian_musgo", &"guardian_primero", &"espectro", &"espectro_hielo", &"espectro_pantano", &"espectro_vacio", &"espectro_nocturno", &"espectro_campanero", &"adepto_circulo"]
 const Regalia := preload("res://src/enemies/regalia.gd")
 
 func _shown(model: Node3D) -> Array[String]:
@@ -52,3 +52,22 @@ func test_la_viuda_tiene_cuerpo_propio() -> void:
 	var sk := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	ok(sk.find_bone("pata4r") >= 0 or sk.find_bone("pata4r".replace(".", "_")) >= 0, "tiene las patas de araña")
 	model.free()
+
+func test_personas_variadas_y_fijas() -> void:
+	var variedad := preload("res://src/enemies/variedad.gd")
+	for id: StringName in [&"bandolero", &"bandolera", &"bruto_camino", &"guardia_orden", &"saboteador_faro"]:
+		var d := Database.get_def(&"enemy", id) as EnemyDefinition
+		var vistos := {}
+		for n in 12:
+			var model := EnemyFactory._model(d, 1.85)
+			variedad.vestir(model, StringName("p%d" % n))
+			var shown := _shown(model)
+			for g in ["cara_", "toca_"]:
+				eq(shown.filter(func(s: String) -> bool: return s.begins_with(g)).size(), 1, "%s un solo %s" % [id, g])
+			vistos[",".join(shown)] = true
+			var otro := EnemyFactory._model(d, 1.85)
+			variedad.vestir(otro, StringName("p%d" % n))
+			eq(_shown(otro), shown, "%s fijo por uid" % id)
+			model.free()
+			otro.free()
+		ok(vistos.size() >= 5, "%s varía" % id)

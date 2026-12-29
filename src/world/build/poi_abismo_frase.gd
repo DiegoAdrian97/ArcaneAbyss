@@ -11,26 +11,11 @@ var _light: OmniLight3D
 var _clock := 0.0
 var _spoke := 0
 
-static var _mat: StandardMaterial3D
-
 
 func _ready() -> void:
-	if _mat == null:
-		_mat = StandardMaterial3D.new()
-		_mat.albedo_color = Color(0.3, 0.05, 0.25)
-		_mat.emission_enabled = true
-		_mat.emission = Color(1.0, 0.3, 0.85)
-		_mat.emission_energy_multiplier = 2.2
-	for i in 3:
-		var torus := TorusMesh.new()
-		var r := 9.0 + i * 4.0
-		torus.inner_radius = r - 0.18
-		torus.outer_radius = r + 0.18
-		torus.rings = 64
-		torus.ring_segments = 6
+	for i in 3: # aros de piedra tallada, radios 9, 13 y 17 (tools/arte/abismo.py)
 		var ring := MeshInstance3D.new()
-		ring.mesh = torus
-		ring.material_override = _mat
+		ring.mesh = Props.mesh("aro_frase_%d" % i)
 		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var pivot := Node3D.new()
 		pivot.position.y = 24.0
@@ -38,12 +23,9 @@ func _ready() -> void:
 		pivot.add_child(ring)
 		add_child(pivot)
 		_rings.append(pivot)
-	var sliver := PrismMesh.new()
-	sliver.size = Vector3(0.5, 1.7, 0.18)
-	sliver.material = _mat
 	_shards = MultiMesh.new()
 	_shards.transform_format = MultiMesh.TRANSFORM_3D
-	_shards.mesh = sliver
+	_shards.mesh = Props.mesh("esquirla")
 	_shards.instance_count = SHARDS
 	var letters := MultiMeshInstance3D.new()
 	letters.multimesh = _shards

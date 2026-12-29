@@ -36,6 +36,37 @@ func test_cuatro_fases_sin_saltos() -> void:
 		eq(seen, [1, 2, 3, 4] as Array[int], "%s: fases en orden" % id)
 		cleanup()
 
+## Ni pariente ni maniquí. Quedan dos préstamos de siempre: el Capitán usa la armadura de la guardia y el Devorador
+## se arma por código sobre el esqueleto del Custodio.
+const PRESTADOS: Array[StringName] = [&"capitan_ferro", &"devorador_estrellas"]
+const CUERPOS_NUEVOS: Array[StringName] = [&"coloso_prismatico", &"coloso_lunar", &"gran_inquisidor", &"archimaga_selene",
+	&"primer_arcanista"]
+
+func test_cada_jefe_con_su_cuerpo() -> void:
+	var clips := "idle walk run attack_a attack_b attack_c cast cast_big summon hit stagger block death spawn taunt dodge".split(" ")
+	for id in BOSSES:
+		var def := Database.get_def(&"enemy", id) as EnemyDefinition
+		var path := EnemyFactory._model_path(def)
+		ok(path != "", "%s: sin maniquí" % id)
+		if id not in PRESTADOS:
+			eq(path, EnemyFactory.MODEL % id, "%s: modelo propio" % id)
+	for id in CUERPOS_NUEVOS:
+		var model := EnemyFactory._model(Database.get_def(&"enemy", id) as EnemyDefinition, 2.0)
+		var player := model.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+		for clip: String in clips:
+			ok(player.has_animation(clip), "%s anima %s" % [id, clip])
+		var sk := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+		for bone in ["head", "chest", "upperarm.l", "upperarm.r"]: # donde se enganchan las piezas de fase
+			ok(sk.find_bone(bone) >= 0 or sk.find_bone(bone.replace(".", "_")) >= 0, "%s: hueso %s" % [id, bone])
+		for marker in ["centro", "boca_conjuro", "mano_der", "mano_izq"]:
+			ok(model.find_child(marker, true, false) != null, "%s: %s" % [id, marker])
+		var tris := 0
+		for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+			for s in mi.mesh.get_surface_count():
+				tris += (mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
+		ok(tris >= 25000 and tris <= 46000, "%s: %d triángulos" % [id, tris])
+		model.free()
+
 func test_escenario_puntos_debiles_y_transformacion() -> void:
 	for id in BOSSES:
 		var pair := _spawn(id)

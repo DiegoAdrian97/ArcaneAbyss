@@ -50,23 +50,23 @@ billboard_mode = 3
 [sub_resource type="QuadMesh" id="QuadMesh_4k0bi"]
 material = SubResource("StandardMaterial3D_fsd8i")
 
-[node name="MarjalPescadores" type="Node3D" unique_id=534566630]
+[node name="MarjalPescadores" type="Node3D" unique_id=1197099635]
 
 [node name="tienda" parent="." unique_id=393681831 instance=ExtResource("1_5fs6i")]
 transform = Transform3D(0.7648422, 0, 0.64421767, 0, 1, 0, -0.64421767, 0, 0.7648422, -4, 0.17630386, -4)
 
-[node name="tienda2" parent="." unique_id=2065626846 instance=ExtResource("1_5fs6i")]
+[node name="tienda2" parent="." unique_id=1867802162 instance=ExtResource("1_5fs6i")]
 transform = Transform3D(0.8253356, 0, -0.5646425, 0, 1, 0, 0.5646425, 0, 0.8253356, 6.621773, 0.038116768, -2.571724)
 
 [node name="fogata" parent="." unique_id=1651407241 instance=ExtResource("2_taniw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.353653, 0.1433807, 1.1956787)
 
-[node name="Llama" type="Node3D" parent="." unique_id=623081422]
+[node name="Llama" type="Node3D" parent="." unique_id=260609556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12490749, 2)
 script = ExtResource("3_4esqq")
 size = 1.2
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1559849770]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1244069751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2249069, 2)
 light_color = Color(1, 0.55, 0.22, 1)
 light_energy = 3.0
@@ -74,7 +74,7 @@ omni_range = 14.0
 script = ExtResource("4_q78r5")
 parpadeo = 0.14
 
-[node name="Humo" type="GPUParticles3D" parent="." unique_id=1098904932]
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=1287283820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2249069, 2)
 cast_shadow = 0
 visibility_range_end = 320.0
@@ -100,13 +100,13 @@ transform = Transform3D(-0.9986904, 0, -0.05116049, 0, 1, 0, 0.05116049, 0, -0.9
 [node name="puente_bote" parent="." unique_id=1456178627 instance=ExtResource("9_bqxds")]
 transform = Transform3D(-0.3219811, 0.029056797, 0.9463001, 0.08987855, 0.9959527, 0, -0.94247013, 0.08505208, -0.32328954, -12, -0.79623795, -8)
 
-[node name="pescadores_cofre" type="Area3D" parent="." unique_id=1813513373]
+[node name="pescadores_cofre" type="Area3D" parent="." unique_id=1876545030]
 transform = Transform3D(0.7648422, 0, 0.64421767, 0, 1, 0, -0.64421767, 0, 0.7648422, -4, 0.1945343, -6)
 script = ExtResource("10_vysor")
 level = 15
 uid = &"marjal/pescadores_cofre"
 
-[node name="cuaderno_pescador" type="Area3D" parent="." unique_id=727547647]
+[node name="cuaderno_pescador" type="Area3D" parent="." unique_id=1907164225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0607529, 0.12336238, -0.7012253)
 script = ExtResource("11_4n4wn")
 title = "Cuaderno mojado"
@@ -114,7 +114,7 @@ text = "Día nueve. Ramiro siguió la luz amarilla. Lo llamamos y contestó desd
 book = true
 uid = &"marjal/cuaderno_pescador"
 
-[node name="Spawner_pescadores" type="Node3D" parent="." unique_id=50569276]
+[node name="Spawner_pescadores" type="Node3D" parent="." unique_id=772902744]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0041656494, -2)
 script = ExtResource("12_ckxfe")
 spawner_id = &"marjal/pescadores"
@@ -124,7 +124,7 @@ level_min = 15
 level_max = 17
 radius = 7.0
 
-[node name="Zona_pescadores" type="Area3D" parent="." unique_id=1606098366]
+[node name="Zona_pescadores" type="Area3D" parent="." unique_id=383108927]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("13_iojhi")
 reach_id = &"pescadores"

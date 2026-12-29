@@ -11,8 +11,8 @@ const SIZES := {
 	"devorador": [1.1, 3.4],
 	"acechador": [0.55, 1.2], "guardian": [0.75, 2.4], "hechicero": [0.42, 1.9], "invocador": [0.45, 2.0],
 	"espectro": [0.45, 2.0], "esbirro": [0.33, 1.5], "guardia": [0.42, 1.85], "adepto": [0.4, 1.85],
-	"custodio": [1.1, 3.4], "madre": [1.3, 3.2], "coloso": [1.6, 4.6], "gran": [0.45, 2.1],
-	"archimaga": [0.42, 1.95], "capitan": [0.45, 1.95], "primer": [0.8, 3.2],
+	"custodio": [1.1, 3.4], "madre": [1.3, 3.2], "coloso": [1.6, 4.6], "gran": [0.45, 2.3],
+	"archimaga": [0.45, 2.3], "capitan": [0.45, 1.95], "primer": [0.8, 3.6],
 	"bandolero": [0.4, 1.8], "bandolera": [0.36, 1.7], "bruto": [0.5, 1.95], "fiera": [0.5, 1.1], "toro": [0.75, 1.65],
 }
 const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
@@ -80,6 +80,7 @@ static func spawn(id: StringName, level: int, pos: Vector3, opts: Dictionary = {
 	e.model = _model(def, dims[1])
 	if not def.boss:
 		preload("res://src/enemies/regalia.gd").weather(e.model, e.uid)
+		preload("res://src/enemies/variedad.gd").vestir(e.model, e.uid)
 	e.model.scale = Vector3.ONE * stature
 	e.add_child(e.model)
 	var players := e.model.find_children("*", "AnimationPlayer", true, false)
@@ -178,17 +179,12 @@ static func ready_for(id: StringName) -> bool:
 		paths.append(WEAPON % def.atuendo.arma)
 	return Streaming.ready(paths)
 
-## Jefes sin modelo propio: usan el de un pariente, nunca el maniquí de primitivas.
-const STAND_IN := {&"coloso_prismatico": "guardian_coloso", &"coloso_lunar": "guardian_coloso", &"gran_inquisidor": "sacerdote_orden",
-	&"archimaga_selene": "adepto_circulo", &"primer_arcanista": "hechicero"}
-
 static func _model_path(def: EnemyDefinition) -> String:
 	if def.id == &"invocador_viuda" and not def.boss and def.scene_path.is_empty():
 		return MODEL % "invocador"
 	var base := String(def.id)
 	for suffix: String in ["_pantano", "_hielo", "_vacio"]:
 		base = base.trim_suffix(suffix)
-	base = STAND_IN.get(def.id, base)
 	for path: String in [def.scene_path, MODEL % def.id, MODEL % base]:
 		if path != "" and (_scenes.has(path) or ResourceLoader.exists(path)):
 			return path

@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="1_xlarw"]
 
-[node name="PatrullasCiudad" type="Node3D" unique_id=999683353]
+[node name="PatrullasCiudad" type="Node3D" unique_id=97270078]
 
-[node name="Spawner_lejos_0" type="Node3D" parent="." unique_id=492076045]
+[node name="Spawner_lejos_0" type="Node3D" parent="." unique_id=375023359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 17.175238, -480)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_0"
@@ -13,7 +13,7 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_lejos_1" type="Node3D" parent="." unique_id=1051211134]
+[node name="Spawner_lejos_1" type="Node3D" parent="." unique_id=2101161322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 15.988824, -480)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_1"
@@ -23,7 +23,7 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_lejos_2" type="Node3D" parent="." unique_id=774919302]
+[node name="Spawner_lejos_2" type="Node3D" parent="." unique_id=1630276109]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 15.840226, -450)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_2"
@@ -33,7 +33,7 @@ level_min = 28
 level_max = 30
 radius = 7.0
 
-[node name="Spawner_lejos_3" type="Node3D" parent="." unique_id=756980891]
+[node name="Spawner_lejos_3" type="Node3D" parent="." unique_id=1359535407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -360, 16.703543, -420)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_3"
@@ -43,7 +43,7 @@ level_min = 28
 level_max = 30
 radius = 7.0
 
-[node name="Spawner_lejos_4" type="Node3D" parent="." unique_id=904769771]
+[node name="Spawner_lejos_4" type="Node3D" parent="." unique_id=2113743386]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -470, 20.668354, -360)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_4"
@@ -53,7 +53,7 @@ level_min = 28
 level_max = 30
 radius = 7.0
 
-[node name="Spawner_lejos_5" type="Node3D" parent="." unique_id=1219682606]
+[node name="Spawner_lejos_5" type="Node3D" parent="." unique_id=1074596434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -490, 17.500137, -160)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_5"
@@ -62,7 +62,7 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_lejos_6" type="Node3D" parent="." unique_id=315141728]
+[node name="Spawner_lejos_6" type="Node3D" parent="." unique_id=1868223681]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -370, 17.932901, -120)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_6"
@@ -72,7 +72,7 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_lejos_7" type="Node3D" parent="." unique_id=1176525917]
+[node name="Spawner_lejos_7" type="Node3D" parent="." unique_id=1582277818]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -490, 13.752776, 100)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_7"
@@ -82,7 +82,7 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_lejos_8" type="Node3D" parent="." unique_id=823391410]
+[node name="Spawner_lejos_8" type="Node3D" parent="." unique_id=100933586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -340, 12.449368, 130)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_8"
@@ -91,7 +91,7 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_lejos_9" type="Node3D" parent="." unique_id=407297708]
+[node name="Spawner_lejos_9" type="Node3D" parent="." unique_id=1509700256]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -480, 16.51124, 300)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_9"
@@ -100,7 +100,7 @@ level_min = 28
 level_max = 30
 radius = 7.0
 
-[node name="Spawner_lejos_10" type="Node3D" parent="." unique_id=1994753366]
+[node name="Spawner_lejos_10" type="Node3D" parent="." unique_id=1439177362]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -420, 15.531004, 420)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_10"
@@ -110,7 +110,7 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_lejos_11" type="Node3D" parent="." unique_id=1358590807]
+[node name="Spawner_lejos_11" type="Node3D" parent="." unique_id=1117477253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -240, 20.17846, 380)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_11"
@@ -120,7 +120,7 @@ level_min = 28
 level_max = 30
 radius = 7.0
 
-[node name="Spawner_lejos_12" type="Node3D" parent="." unique_id=950655373]
+[node name="Spawner_lejos_12" type="Node3D" parent="." unique_id=1772706195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -260, 14.909942, 480)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_12"
@@ -130,7 +130,7 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_lejos_13" type="Node3D" parent="." unique_id=240343922]
+[node name="Spawner_lejos_13" type="Node3D" parent="." unique_id=1744040608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 12.74024, 390)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_13"
@@ -139,7 +139,7 @@ level_min = 28
 level_max = 30
 radius = 7.0
 
-[node name="Spawner_lejos_14" type="Node3D" parent="." unique_id=1874984195]
+[node name="Spawner_lejos_14" type="Node3D" parent="." unique_id=2011721676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 22.18882, 480)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_14"
@@ -149,7 +149,7 @@ level_min = 30
 level_max = 32
 radius = 7.0
 
-[node name="Spawner_lejos_15" type="Node3D" parent="." unique_id=1239846605]
+[node name="Spawner_lejos_15" type="Node3D" parent="." unique_id=1623287994]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 14.812331, 380)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_15"
@@ -159,7 +159,7 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_lejos_16" type="Node3D" parent="." unique_id=769292717]
+[node name="Spawner_lejos_16" type="Node3D" parent="." unique_id=91323480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 16.993359, 470)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_16"
@@ -169,7 +169,7 @@ level_min = 30
 level_max = 32
 radius = 7.0
 
-[node name="Spawner_lejos_17" type="Node3D" parent="." unique_id=1019390608]
+[node name="Spawner_lejos_17" type="Node3D" parent="." unique_id=1731392390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 14.007592, 340)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_17"
@@ -179,7 +179,7 @@ level_min = 30
 level_max = 32
 radius = 7.0
 
-[node name="Spawner_lejos_18" type="Node3D" parent="." unique_id=1128991747]
+[node name="Spawner_lejos_18" type="Node3D" parent="." unique_id=740297828]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 480, 14.167821, 360)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_18"
@@ -189,7 +189,7 @@ level_min = 31
 level_max = 33
 radius = 7.0
 
-[node name="Spawner_lejos_19" type="Node3D" parent="." unique_id=341744435]
+[node name="Spawner_lejos_19" type="Node3D" parent="." unique_id=1797814141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 370, 12.924615, 270)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_19"
@@ -198,7 +198,7 @@ level_min = 30
 level_max = 32
 radius = 7.0
 
-[node name="Spawner_lejos_20" type="Node3D" parent="." unique_id=480265593]
+[node name="Spawner_lejos_20" type="Node3D" parent="." unique_id=390410699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 489.06467, 18.00993, 183.47636)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_20"
@@ -207,7 +207,7 @@ level_min = 31
 level_max = 33
 radius = 7.0
 
-[node name="Spawner_lejos_21" type="Node3D" parent="." unique_id=1351648638]
+[node name="Spawner_lejos_21" type="Node3D" parent="." unique_id=310572264]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 16.35089, 90)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_21"
@@ -217,7 +217,7 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_lejos_22" type="Node3D" parent="." unique_id=1942829797]
+[node name="Spawner_lejos_22" type="Node3D" parent="." unique_id=1282250335]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 490, 15.157655, -80)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_22"
@@ -227,7 +227,7 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_lejos_23" type="Node3D" parent="." unique_id=561708504]
+[node name="Spawner_lejos_23" type="Node3D" parent="." unique_id=1192702646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380, 21.283941, -90)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_23"
@@ -236,7 +236,7 @@ level_min = 28
 level_max = 30
 radius = 7.0
 
-[node name="Spawner_lejos_24" type="Node3D" parent="." unique_id=1511845753]
+[node name="Spawner_lejos_24" type="Node3D" parent="." unique_id=1735045267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380, 15.870847, -280)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_24"
@@ -246,7 +246,7 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_lejos_25" type="Node3D" parent="." unique_id=136264656]
+[node name="Spawner_lejos_25" type="Node3D" parent="." unique_id=1548088227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 490, 18.628399, -340)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_25"
@@ -256,7 +256,7 @@ level_min = 30
 level_max = 32
 radius = 7.0
 
-[node name="Spawner_lejos_26" type="Node3D" parent="." unique_id=143447273]
+[node name="Spawner_lejos_26" type="Node3D" parent="." unique_id=1682226652]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 360, 17.438648, -460)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_26"
@@ -266,7 +266,7 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_lejos_27" type="Node3D" parent="." unique_id=1876755483]
+[node name="Spawner_lejos_27" type="Node3D" parent="." unique_id=292089772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 280, 19.646996, -390)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_27"
@@ -276,7 +276,7 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_lejos_28" type="Node3D" parent="." unique_id=1267120964]
+[node name="Spawner_lejos_28" type="Node3D" parent="." unique_id=1097270182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 15.916839, -340)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_28"
@@ -286,7 +286,7 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_lejos_29" type="Node3D" parent="." unique_id=1358381443]
+[node name="Spawner_lejos_29" type="Node3D" parent="." unique_id=1403055333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190, 16.54041, -350)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_29"
@@ -296,7 +296,7 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_lejos_30" type="Node3D" parent="." unique_id=1035516192]
+[node name="Spawner_lejos_30" type="Node3D" parent="." unique_id=1528629163]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -382.36325, 14.888693, 59.581615)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_30"
@@ -305,7 +305,7 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_lejos_31" type="Node3D" parent="." unique_id=1824983559]
+[node name="Spawner_lejos_31" type="Node3D" parent="." unique_id=671312301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 260, 14.308239, 340)
 script = ExtResource("1_xlarw")
 spawner_id = &"ciudad/lejos_31"

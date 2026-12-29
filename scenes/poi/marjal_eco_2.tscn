@@ -16,24 +16,24 @@ shader_parameter/color = Color(0.3, 0.8, 1, 1)
 material = SubResource("ShaderMaterial_lpm2q")
 size = Vector2(2.16, 34)
 
-[node name="MarjalEco2" type="Node3D" unique_id=823656921]
+[node name="MarjalEco2" type="Node3D" unique_id=1809777085]
 
 [node name="menhir" parent="." unique_id=1899546477 instance=ExtResource("1_1veum")]
 transform = Transform3D(0.2364162, 0, 0.7642692, 0, 0.8, 0, -0.7642692, 0, 0.2364162, 6.3820343, -0.12925676, 0.57985115)
 
-[node name="menhir2" parent="." unique_id=631900647 instance=ExtResource("1_1veum")]
+[node name="menhir2" parent="." unique_id=2112610658 instance=ExtResource("1_1veum")]
 transform = Transform3D(0.7999198, 0, 0.0113271875, 0, 0.8, 0, -0.0113271875, 0, 0.7999198, 0.092033386, -0.02210331, 6.4993477)
 
-[node name="menhir3" parent="." unique_id=948530028 instance=ExtResource("1_1veum")]
+[node name="menhir3" parent="." unique_id=1651513723 instance=ExtResource("1_1veum")]
 transform = Transform3D(0.2579613, 0, -0.7572688, 0, 0.8, 0, 0.7572688, 0, 0.2579613, -6.9020424, -0.12446739, 1.301672)
 
-[node name="menhir4" parent="." unique_id=891019270 instance=ExtResource("1_1veum")]
+[node name="menhir4" parent="." unique_id=1460651528 instance=ExtResource("1_1veum")]
 transform = Transform3D(-0.64049083, 0, -0.4793449, 0, 0.8, 0, 0.4793449, 0, -0.64049083, -3.0956879, -0.17696542, -6.2989826)
 
-[node name="menhir5" parent="." unique_id=1450887872 instance=ExtResource("1_1veum")]
+[node name="menhir5" parent="." unique_id=1214671283 instance=ExtResource("1_1veum")]
 transform = Transform3D(-0.6538066, 0, 0.46101728, 0, 0.8, 0, -0.46101728, 0, -0.6538066, 2.7813797, -0.11775792, -5.873371)
 
-[node name="piedra_eco_2" type="Area3D" parent="." unique_id=516057652]
+[node name="piedra_eco_2" type="Area3D" parent="." unique_id=1176830697]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.001644, 0.035571165, -0.8859501)
 script = ExtResource("2_7cyjq")
 label = "Escuchar la piedra de eco"
@@ -42,7 +42,7 @@ look = "inscripcion"
 uid = &"marjal/piedra_eco_2"
 quest_id = &"piedra_eco"
 
-[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=180889189]
+[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=1252594894]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_2xeru")
@@ -50,13 +50,13 @@ mesh = SubResource("QuadMesh_2xeru")
 [node name="Hongos" parent="." unique_id=1153118174 instance=ExtResource("4_rxbxd")]
 transform = Transform3D(1.3461053, 0, 0, 0, 1.3461053, 0, 0, 0, 1.3461053, 5.428871, -0.08314133, -4)
 
-[node name="Hongos2" parent="." unique_id=1093379059 instance=ExtResource("4_rxbxd")]
+[node name="Hongos2" parent="." unique_id=549287253 instance=ExtResource("4_rxbxd")]
 transform = Transform3D(-0.14789905, 0, 1.1383197, 0, 1.1478876, 0, -1.1383197, 0, -0.14789905, 2.175045, 0.050863266, -2.3283138)
 
-[node name="Hongos3" parent="." unique_id=497933849 instance=ExtResource("4_rxbxd")]
+[node name="Hongos3" parent="." unique_id=116234948 instance=ExtResource("4_rxbxd")]
 transform = Transform3D(-1.27789, 0, -0.33776805, 0, 1.3217753, 0, 0.33776805, 0, -1.27789, 4.279564, -0.0061445236, -7.1827946)
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1505222671 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=651661438 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.2956839, -4)
 light_color = Color(0.25, 0.95, 0.9, 1)
 light_energy = 1.3
@@ -65,7 +65,7 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 8.5
 
-[node name="Spawner_eco_2" type="Node3D" parent="." unique_id=863400650]
+[node name="Spawner_eco_2" type="Node3D" parent="." unique_id=1032711299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16819668, -12)
 script = ExtResource("5_027lj")
 spawner_id = &"marjal/eco_2"
@@ -74,7 +74,7 @@ level_min = 15
 level_max = 17
 radius = 5.0
 
-[node name="Zona_piedra_eco_zona_2" type="Area3D" parent="." unique_id=54272498]
+[node name="Zona_piedra_eco_zona_2" type="Area3D" parent="." unique_id=725520520]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("6_btvnq")
 reach_id = &"piedra_eco_zona_2"

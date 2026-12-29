@@ -16,15 +16,15 @@
 [ext_resource type="Script" path="res://src/world/interact/shrine.gd" id="14_j21yo"]
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="15_mu5gh"]
 
-[node name="CordilleraExpedicion" type="Node3D" unique_id=877019140]
+[node name="CordilleraExpedicion" type="Node3D" unique_id=1671772282]
 
 [node name="tienda" parent="." unique_id=393681831 instance=ExtResource("1_520n1")]
 transform = Transform3D(0.7648422, 0, 0.64421767, 0, 1, 0, -0.64421767, 0, 0.7648422, -7, 0.32767487, -5)
 
-[node name="tienda2" parent="." unique_id=468179510 instance=ExtResource("1_520n1")]
+[node name="tienda2" parent="." unique_id=1960426855 instance=ExtResource("1_520n1")]
 transform = Transform3D(0.921061, 0, -0.38941833, 0, 1, 0, 0.38941833, 0, 0.921061, 6, 0.39274597, -7)
 
-[node name="tienda3" parent="." unique_id=172783254 instance=ExtResource("1_520n1")]
+[node name="tienda3" parent="." unique_id=26803017 instance=ExtResource("1_520n1")]
 transform = Transform3D(-0.12884454, 0, -0.9916648, 0, 1, 0, 0.9916648, 0, -0.12884454, 9, 0.3545456, 5)
 
 [node name="fogata" parent="." unique_id=1651407241 instance=ExtResource("2_ylas5")]
@@ -36,7 +36,7 @@ transform = Transform3D(0.5972917, 0, -0.80202407, 0, 1, 0, 0.80202407, 0, 0.597
 [node name="caja" parent="." unique_id=1195951864 instance=ExtResource("4_4ex12")]
 transform = Transform3D(0.89210004, 0, 0.4518379, 0, 1, 0, -0.4518379, 0, 0.89210004, 3, 0.36120987, 6)
 
-[node name="caja2" parent="." unique_id=665875655 instance=ExtResource("4_4ex12")]
+[node name="caja2" parent="." unique_id=2059558999 instance=ExtResource("4_4ex12")]
 transform = Transform3D(0.8651893, 0, 0.5014453, 0, 1, 0, -0.5014453, 0, 0.8651893, 4, 0.3744545, 7)
 
 [node name="barril" parent="." unique_id=1447486172 instance=ExtResource("5_kjxaa")]
@@ -51,42 +51,42 @@ transform = Transform3D(0.9278015, 0, -0.37307417, 0, 1, 0, 0.37307417, 0, 0.927
 [node name="nieve" parent="." unique_id=928908124 instance=ExtResource("8_8ncms")]
 transform = Transform3D(-0.7406511, 0, 0.3023838, 0, 0.8, 0, -0.3023838, 0, -0.7406511, -7, 0.32767487, -5)
 
-[node name="nieve2" parent="." unique_id=54532063 instance=ExtResource("8_8ncms")]
+[node name="nieve2" parent="." unique_id=824236454 instance=ExtResource("8_8ncms")]
 transform = Transform3D(-0.7184649, 0, -0.35186383, 0, 0.8, 0, 0.35186383, 0, -0.7184649, 6, 0.39274597, -7)
 
-[node name="nieve3" parent="." unique_id=1892995896 instance=ExtResource("8_8ncms")]
+[node name="nieve3" parent="." unique_id=480541154 instance=ExtResource("8_8ncms")]
 transform = Transform3D(-0.37643793, 0, -0.7058998, 0, 0.8, 0, 0.7058998, 0, -0.37643793, 0, -0.009407043, 1)
 
-[node name="nieve4" parent="." unique_id=315305967 instance=ExtResource("8_8ncms")]
+[node name="nieve4" parent="." unique_id=996846130 instance=ExtResource("8_8ncms")]
 transform = Transform3D(-0.5909664, 0, 0.5392205, 0, 0.8, 0, -0.5392205, 0, -0.5909664, -5, -0.19161797, 9)
 
-[node name="nieve5" parent="." unique_id=999899659 instance=ExtResource("8_8ncms")]
+[node name="nieve5" parent="." unique_id=1660964603 instance=ExtResource("8_8ncms")]
 transform = Transform3D(-0.79696214, 0, -0.06965188, 0, 0.8, 0, 0.06965188, 0, -0.79696214, 10, 0.34797287, 0)
 
-[node name="diario_nieve" type="Area3D" parent="." unique_id=269448839]
+[node name="diario_nieve" type="Area3D" parent="." unique_id=918650014]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.33696747, -3.5)
 script = ExtResource("9_0g7p3")
 look = "papeles"
 uid = &"cordillera/diario_nieve"
 quest_id = &"diario_nieve"
 
-[node name="nota_15" type="Area3D" parent="." unique_id=24898879]
+[node name="nota_15" type="Area3D" parent="." unique_id=1756388639]
 transform = Transform3D(-0.99942786, 0, 0.033822913, 0, 1, 0, -0.033822913, 0, -0.99942786, 0.49136353, -0.01521977, 2.6536026)
 script = ExtResource("10_6a5s1")
 dialogue_id = &"nota_15"
 uid = &"cordillera/nota_15"
 
-[node name="Farol" type="Node3D" parent="." unique_id=635677668]
+[node name="Farol" type="Node3D" parent="." unique_id=866193378]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.3343811, -8)
 script = ExtResource("11_nphum")
 
-[node name="expedicion_cofre" type="Area3D" parent="." unique_id=1570260484]
+[node name="expedicion_cofre" type="Area3D" parent="." unique_id=1918741027]
 transform = Transform3D(-0.58850116, 0, -0.80849636, 0, 1, 0, 0.80849636, 0, -0.58850116, 10, 0.3515587, 6)
 script = ExtResource("12_j3yj8")
 level = 26
 uid = &"cordillera/expedicion_cofre"
 
-[node name="Spawner_acechadores" type="Node3D" parent="." unique_id=2115898525]
+[node name="Spawner_acechadores" type="Node3D" parent="." unique_id=371156673]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.33505058, -8)
 script = ExtResource("13_v4552")
 spawner_id = &"cordillera/acechadores"
@@ -97,13 +97,13 @@ elite_chance = 0.0
 radius = 5.0
 only_quest = &"s9_expedicion"
 
-[node name="santuario_expedicion" type="Area3D" parent="." unique_id=771347576]
+[node name="santuario_expedicion" type="Area3D" parent="." unique_id=312770026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 1.3226433, -12)
 script = ExtResource("14_j21yo")
 shrine_name = "Santuario de la Expedición"
 uid = &"cordillera/santuario_expedicion"
 
-[node name="Zona_expedicion_perdida" type="Area3D" parent="." unique_id=278752479]
+[node name="Zona_expedicion_perdida" type="Area3D" parent="." unique_id=1059989508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("15_mu5gh")
 reach_id = &"expedicion_perdida"

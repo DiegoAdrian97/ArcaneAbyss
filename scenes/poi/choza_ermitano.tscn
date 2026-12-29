@@ -49,12 +49,12 @@ billboard_mode = 3
 [sub_resource type="QuadMesh" id="QuadMesh_j40pp"]
 material = SubResource("StandardMaterial3D_1m0et")
 
-[node name="ChozaErmitano" type="Node3D" unique_id=210780819]
+[node name="ChozaErmitano" type="Node3D" unique_id=1922510505]
 
-[node name="casa_a" parent="." unique_id=798106607 instance=ExtResource("1_au43s")]
+[node name="casa_a" parent="." unique_id=1880163253 instance=ExtResource("1_au43s")]
 transform = Transform3D(0.73979545, 0, -0.12329924, 0, 0.75, 0, 0.12329924, 0, 0.73979545, -2, -0.026014328, 4)
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1410228953 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=711050356 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4657059, 2.0033264, 0.79422)
 light_color = Color(1, 0.62, 0.3, 1)
 light_energy = 1.6
@@ -63,15 +63,15 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 8.0
 
-[node name="fogata" parent="." unique_id=1865712461 instance=ExtResource("2_hqin6")]
+[node name="fogata" parent="." unique_id=1651407241 instance=ExtResource("2_hqin6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.03397751, -3)
 
-[node name="Llama" type="Node3D" parent="." unique_id=1281507151]
+[node name="Llama" type="Node3D" parent="." unique_id=110954169]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.13397789, -3)
 script = ExtResource("3_jh7p5")
 size = 1.2
 
-[node name="Luz2" type="OmniLight3D" parent="." unique_id=151027515]
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=1265801889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.2339783, -3)
 light_color = Color(1, 0.55, 0.22, 1)
 light_energy = 3.0
@@ -79,7 +79,7 @@ omni_range = 14.0
 script = ExtResource("4_1d4ht")
 parpadeo = 0.14
 
-[node name="Humo" type="GPUParticles3D" parent="." unique_id=1533950655]
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=1638492582]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.2339783, -3)
 cast_shadow = 0
 visibility_range_end = 320.0
@@ -90,59 +90,59 @@ visibility_aabb = AABB(-12, -2, -12, 24, 34, 24)
 process_material = SubResource("ParticleProcessMaterial_8vjv0")
 draw_pass_1 = SubResource("QuadMesh_j40pp")
 
-[node name="lena" parent="." unique_id=854237870 instance=ExtResource("5_wyhsb")]
+[node name="lena" parent="." unique_id=324538190 instance=ExtResource("5_wyhsb")]
 transform = Transform3D(0.9652716, 0, -0.26124853, 0, 1, 0, 0.26124853, 0, 0.9652716, 5.5, -0.028305054, 2)
 
-[node name="olla" parent="." unique_id=2077175951 instance=ExtResource("6_fywml")]
+[node name="olla" parent="." unique_id=1470066639 instance=ExtResource("6_fywml")]
 transform = Transform3D(-0.4338978, 0, 0.9009621, 0, 1, 0, -0.9009621, 0, -0.4338978, 4.5999985, 0.028409958, -1.7999878)
 
-[node name="banco_hechizos" parent="." unique_id=470640888 instance=ExtResource("7_f2k0f")]
+[node name="banco_hechizos" parent="." unique_id=1296708882 instance=ExtResource("7_f2k0f")]
 transform = Transform3D(0.77919424, 0, -0.62678254, 0, 1, 0, 0.62678254, 0, 0.77919424, -6.5, -0.0037288666, -2)
 
-[node name="estanteria" parent="." unique_id=1287952626 instance=ExtResource("8_htxdc")]
+[node name="estanteria" parent="." unique_id=552061244 instance=ExtResource("8_htxdc")]
 transform = Transform3D(0.9953789, 0, -0.09602492, 0, 1, 0, 0.09602492, 0, 0.9953789, -6.800003, 0.02491951, 1)
 
-[node name="costal" parent="." unique_id=130048825 instance=ExtResource("9_pn4hr")]
+[node name="costal" parent="." unique_id=1031526047 instance=ExtResource("9_pn4hr")]
 transform = Transform3D(0.8953214, 0, -0.44542062, 0, 1, 0, 0.44542062, 0, 0.8953214, 3, -0.009914398, 1.3999939)
 
-[node name="recurso_hierba_-81_318" type="Area3D" parent="." unique_id=1619307299]
+[node name="recurso_hierba_-81_318" type="Area3D" parent="." unique_id=1784564372]
 transform = Transform3D(0.86015856, 0, 0.5100267, 0, 1, 0, -0.5100267, 0, 0.86015856, 9, -0.0077056885, 0)
 script = ExtResource("10_l13ie")
 kind = "hierba"
 uid = &"ciudad/recurso_hierba_-81_318"
 
-[node name="recurso_esencia_-87_326" type="Area3D" parent="." unique_id=1949746265]
+[node name="recurso_esencia_-87_326" type="Area3D" parent="." unique_id=1853107112]
 transform = Transform3D(0.3779322, 0, -0.9258333, 0, 1, 0, 0.9258333, 0, 0.3779322, 2.407486, -0.025295258, 8.672028)
 script = ExtResource("10_l13ie")
 kind = "esencia"
 uid = &"ciudad/recurso_esencia_-87_326"
 
-[node name="recurso_hierba_-97_322" type="Area3D" parent="." unique_id=998020027]
+[node name="recurso_hierba_-97_322" type="Area3D" parent="." unique_id=401144023]
 transform = Transform3D(-0.15070997, 0, 0.988578, 0, 1, 0, -0.988578, 0, -0.15070997, -7.711998, 0.0693264, 4.6395264)
 script = ExtResource("10_l13ie")
 kind = "hierba"
 uid = &"ciudad/recurso_hierba_-97_322"
 
-[node name="recurso_esencia_-96_311" type="Area3D" parent="." unique_id=1424513208]
+[node name="recurso_esencia_-96_311" type="Area3D" parent="." unique_id=4848574]
 transform = Transform3D(-0.7967772, 0, -0.6042732, 0, 1, 0, 0.6042732, 0, -0.7967772, -6.533394, -0.0016746521, -6.1898804)
 script = ExtResource("10_l13ie")
 kind = "esencia"
 uid = &"ciudad/recurso_esencia_-96_311"
 
-[node name="recurso_hierba_-85_310" type="Area3D" parent="." unique_id=722804573]
+[node name="recurso_hierba_-85_310" type="Area3D" parent="." unique_id=1278966415]
 transform = Transform3D(-0.7038285, 0, -0.71036994, 0, 1, 0, 0.71036994, 0, -0.7038285, 4.216652, 0.027946472, -7.9510803)
 script = ExtResource("10_l13ie")
 kind = "hierba"
 uid = &"ciudad/recurso_hierba_-85_310"
 
-[node name="ermitano_cofre" type="Area3D" parent="." unique_id=1289810143]
+[node name="ermitano_cofre" type="Area3D" parent="." unique_id=1946547994]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.800003, -0.021093369, 7.600006)
 script = ExtResource("11_unqkk")
 tier = "oculto"
 level = 28
 uid = &"ciudad/ermitano_cofre"
 
-[node name="Zona_choza_ermitano" type="Area3D" parent="." unique_id=829154786]
+[node name="Zona_choza_ermitano" type="Area3D" parent="." unique_id=945038607]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("12_xlwds")
 reach_id = &"choza_ermitano"

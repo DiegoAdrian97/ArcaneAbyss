@@ -237,6 +237,18 @@ ARCANE: ABYSS / GDD v0.1                                                        
  potencian sus ataques. Fase 3 al 30%: áreas de fuego y ventanas de vulnerabilidad. Destruir
  braseros es opcional, pero reduce presión.
 
+ Cuerpos de jefe
+ Coloso Prismático: una montaña de cristal que la Orden quiso usar de faro; guarda un fragmento en la
+ cumbre. Puños como derrumbes, placas en pecho y brazos.
+ Vigía de la Luna: centinela de piedra pálida que la Orden dejó mirando el cielo. Medialuna a la
+ espalda, una luna en el pecho y otra en la mano, hoz de piedra, rocas en órbita.
+ Gran Inquisidor Voss: juez y espada de la Orden. Alto, derecho, de guardia de esgrima; la hoja va
+ siempre por delante.
+ Archimaga Selene: la maga del Círculo del Vacío cuando deja de tomar notas. El mismo pelo ceniza,
+ flota, abre un aro roto a la espalda y lleva un agujero en el bastón.
+ El Primer Arcanista: el hechizo que nunca terminó de decirse. Túnica de páginas, máscara sin boca,
+ un anillo al que le falta un tramo, el libro en el pecho y un cálamo por lanza.
+
  Recompensa
  Runa de explosión garantizada la primera vez, materiales y posibilidad de un objeto legendario.
  Repeticiones con recompensas variables, sin bloquear el avance por azar.

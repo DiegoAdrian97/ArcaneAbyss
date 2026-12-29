@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/archimaga_selene.glb" id="1_2a35e"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/archimaga_selene_albedo.png" id="2_r64sq"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/archimaga_selene_orm.png" id="3_djts2"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/archimaga_selene_emis.png" id="4_sna55"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/archimaga_selene_normal.png" id="5_iujgb"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/archimaga_selene_anims.res" id="6_1r8vp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4jlkp"]
+cull_mode = 2
+albedo_texture = ExtResource("2_r64sq")
+metallic = 1.0
+metallic_texture = ExtResource("3_djts2")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_djts2")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 5.0
+emission_texture = ExtResource("4_sna55")
+normal_enabled = true
+normal_texture = ExtResource("5_iujgb")
+ao_enabled = true
+ao_texture = ExtResource("3_djts2")
+
+[node name="archimaga_selene" type="Node3D" unique_id=275225059]
+metadata/cuerpo_nuevo = true
+
+[node name="modelo" parent="." unique_id=181554154 instance=ExtResource("1_2a35e")]
+
+[node name="archimaga_selene" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(181554154, 2091225615) index="0" unique_id=532879016]
+surface_material_override/0 = SubResource("StandardMaterial3D_4jlkp")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(181554154, 2091225615) index="1" unique_id=1830980286]
+bone_name = "handslot.r"
+bone_idx = 17
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(181554154, 2091225615) index="2" unique_id=572898891]
+bone_name = "handslot.l"
+bone_idx = 12
+
+[node name="nucleo_hueso" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(181554154, 2091225615) index="3" unique_id=1572350737]
+bone_name = "chest"
+bone_idx = 3
+
+[node name="nucleo" type="OmniLight3D" parent="modelo/Armature/Skeleton3D/nucleo_hueso" unique_id=1714434764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2697792e-08, 0.18000007, 0.09)
+light_color = Color(0.6901961, 0.42352942, 1, 1)
+light_energy = 1.4
+omni_range = 2.2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=46370262]
+libraries/ = ExtResource("6_1r8vp")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=2027155250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -0.62)
+
+[node name="centro" type="Marker3D" parent="." unique_id=1902737094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+
+[editable path="modelo"]

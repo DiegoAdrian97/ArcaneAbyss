@@ -18,6 +18,13 @@ const STYLE := {
 const FALLBACK := {&"head": Vector3(0, 0.86, 0), &"chest": Vector3(0, 0.66, 0),
 	&"upperarm.l": Vector3(-0.22, 0.76, 0), &"upperarm.r": Vector3(0.22, 0.76, 0)}
 const HUNCH := -0.2
+## Corrimiento por jefe de cada juego de piezas (fracción de la altura; x hacia afuera, y arriba, z atrás) para que asomen
+## de su cuerpo. Lo mide tools/arte/criaturas/piezas_fase.py.
+const AJUSTE := {
+	&"archimaga_selene": {&"alas": Vector3(0, 0.02, 0.05)},
+	&"gran_inquisidor": {&"alas": Vector3(0, 0, 0.07)},
+	&"coloso_prismatico": {&"cristales": Vector3(0, 0.05, 0.035)},
+}
 
 var model: Node3D
 var height: float
@@ -26,6 +33,7 @@ var armor: Array[Node3D] = []
 var growths: Array[Node3D] = []
 var _style: Array
 var _metal: StandardMaterial3D
+var _fit: Dictionary
 
 const WING := "res://assets/models/bosses/ala.glb"
 const ARM := "res://assets/models/bosses/brazo.glb"
@@ -34,6 +42,7 @@ static var _metals: Dictionary = {}
 
 func _init(boss_id: StringName, boss_model: Node3D, model_height: float) -> void:
 	_style = STYLE.get(boss_id, STYLE[&"custodio"])
+	_fit = AJUSTE.get(boss_id, {})
 	model = boss_model
 	height = model_height
 	color = _style[1]
@@ -54,7 +63,9 @@ func _init(boss_id: StringName, boss_model: Node3D, model_height: float) -> void
 	_wear()
 
 ## Un punto enganchado al hueso (sigue la animación); `at` en unidades del modelo desde el hueso.
-func anchor(bone: StringName, at: Vector3) -> Node3D:
+func anchor(bone: StringName, at: Vector3, piece: StringName = &"") -> Node3D:
+	var fit: Vector3 = _fit.get(piece, Vector3.ZERO) * height
+	at += Vector3(fit.x * signf(at.x), fit.y, fit.z)
 	var holder := Node3D.new()
 	var skeletons := model.find_children("*", "Skeleton3D", true, false)
 	if not skeletons.is_empty():
@@ -82,13 +93,13 @@ func _wear() -> void:
 	var h := height
 	var steel := {&"armadura": _metal}
 	for side: float in [-1.0, 1.0]:
-		var pad := anchor(&"upperarm.l" if side < 0.0 else &"upperarm.r", Vector3(side * h * 0.05, h * 0.035, 0))
+		var pad := anchor(&"upperarm.l" if side < 0.0 else &"upperarm.r", Vector3(side * h * 0.05, h * 0.035, 0), &"hombrera")
 		var plate := Piezas.nodo(&"hombrera", steel)
 		plate.scale = Vector3(side * h, h, h)
 		pad.add_child(plate)
 		armor.append(pad)
 	for piece: Array in [[&"chest", Vector3(0, 0, -h * 0.13), &"peto"], [&"head", Vector3(0, h * 0.1, 0), &"yelmo"]]:
-		var holder := anchor(piece[0], piece[1])
+		var holder := anchor(piece[0], piece[1], piece[2])
 		var mi := Piezas.nodo(piece[2], steel)
 		mi.scale = Vector3.ONE * h
 		holder.add_child(mi)
@@ -137,7 +148,7 @@ func _grow(kind: StringName, size: float) -> void:
 	match kind:
 		&"cuernos":
 			for side: float in [-1.0, 1.0]:
-				var horn := anchor(&"head", Vector3(side * h * 0.07, h * 0.08, 0))
+				var horn := anchor(&"head", Vector3(side * h * 0.07, h * 0.08, 0), kind)
 				var mi := Piezas.nodo(&"cuerno", {&"armadura": _metal, &"brillo": lit})
 				mi.scale = Vector3(side * h, h, h)
 				horn.add_child(mi)
@@ -145,7 +156,7 @@ func _grow(kind: StringName, size: float) -> void:
 		&"alas":
 			var skin := Rotos.mate(color.darkened(0.55), 0.7, 0.9, "membrana")
 			for side: float in [-1.0, 1.0]:
-				var wing := anchor(&"chest", Vector3(side * h * 0.06, h * 0.05, h * 0.13))
+				var wing := anchor(&"chest", Vector3(side * h * 0.06, h * 0.05, h * 0.13), kind)
 				var rig := _rigged(WING, {&"armadura": _metal, &"membrana": skin}, &"abrir", &"aleteo")
 				rig.scale = Vector3(side, 1, 1) * h * 0.55
 				rig.rotation.y = -side * 0.35
@@ -153,7 +164,7 @@ func _grow(kind: StringName, size: float) -> void:
 				born.append(wing)
 		&"cristales":
 			for i in 7:
-				var spot := anchor(&"chest", Vector3((i - 3) * h * 0.06, h * (0.1 - 0.012 * absi(i - 3)), h * 0.1))
+				var spot := anchor(&"chest", Vector3((i - 3) * h * 0.06, h * (0.1 - 0.012 * absi(i - 3)), h * 0.1), kind)
 				var gem := BossKit.gem(h * 0.04, h * (0.3 - 0.035 * absi(i - 3)), lit)
 				gem.position.y = h * 0.08
 				gem.rotation = Vector3(0.5, i * 0.9, -(i - 3) * 0.2)
@@ -161,7 +172,7 @@ func _grow(kind: StringName, size: float) -> void:
 				born.append(spot)
 		&"brazos":
 			for side: float in [-1.0, 1.0]:
-				var arm := anchor(&"chest", Vector3(side * h * 0.12, -h * 0.05, h * 0.05))
+				var arm := anchor(&"chest", Vector3(side * h * 0.12, -h * 0.05, h * 0.05), kind)
 				var rig := _rigged(ARM, {&"armadura": _metal, &"brillo": lit}, &"abrir", &"reposo")
 				rig.scale = Vector3(side * h, h, h)
 				arm.add_child(rig)

@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_def")
 id = &"guardia_orden"
+scene_path = "res://assets/models/chars/guardia_muralla.tscn"
 display_name = "Guardia de la Orden"
 archetype = &"humano"
 base_hp = 105.0

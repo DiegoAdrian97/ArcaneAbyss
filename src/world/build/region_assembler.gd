@@ -66,7 +66,7 @@ func finish(pois: Array[Node3D]) -> void:
 		var region_nav := NavigationRegion3D.new()
 		region_nav.name = "Navegacion%d" % i
 		region_nav.navigation_mesh = load(_out + "navmesh_%d.res" % i)
-		region_nav.use_edge_connections = false
+		region_nav.use_edge_connections = i >= _mouths # las bocas se unen con las de la región vecina
 		root.add_child(region_nav)
 
 	for poi in pois:
@@ -334,6 +334,8 @@ func _surface(name: String, verts: PackedVector3Array, normals: PackedVector3Arr
 const TILE := 272.0 ## one Recast mesh holds 65k vertices: a big region is baked in tiles that meet edge to edge
 const SEAM := 4.0
 
+var _mouths := 0 ## desde este índice, las baldosas de las bocas de los desfiladeros
+
 
 func _bake_nav(pois: Array[Node3D], vdata: VegData) -> Array[NavigationMesh]:
 	var source := NavigationMeshSourceGeometryData3D.new()
@@ -366,11 +368,53 @@ func _bake_nav(pois: Array[Node3D], vdata: VegData) -> Array[NavigationMesh]:
 		var to := (from + Vector2.ONE * TILE).clamp(Vector2(-half + 20, -half + 24), Vector2(half - 20, half - 6))
 		from = from.clamp(Vector2(-half + 20, -half + 24), Vector2(half - 20, half - 6))
 		out.append(_bake_tile(source, AABB(Vector3(from.x, -5, from.y), Vector3(to.x - from.x, 95, to.y - from.y)).grow(SEAM)))
+	_mouths = out.size()
+	_bake_mouths(source, out, half)
 	for i in range(1, int(side)):
 		_weld(out, 0, -half + i * TILE)
 		_weld(out, 2, -half + i * TILE)
 	_prune(out)
 	return out
+
+
+## The tiles stop short of the rim; in each gorge that leaves the region one more tile reaches the shared edge,
+## so the path goes on into the neighbour. `source` is left as it was for the other tiles.
+func _bake_mouths(source: NavigationMeshSourceGeometryData3D, out: Array[NavigationMesh], half: int) -> void:
+	var d := kit.data
+	for p: Array in info.get("pasos", []):
+		for end: Array in [[p[0], p[1], p[2]], [p[3], p[4], p[5]]]:
+			var axis := 0 if absf(end[0]) >= half else 2
+			var at := Vector2(end[0], end[1])
+			if absf(at[axis / 2]) < half:
+				continue
+			var side := signf(at[axis / 2])
+			# Where the main tiles end on that side.
+			var line := -half + 20.0 if side < 0 else half - 20.0
+			if axis == 2:
+				line = -half + 24.0 if side < 0 else half - 6.0
+			var wide: float = p[6] + 1.5
+			var across: float = at[1 - axis / 2]
+			var from := Vector2(minf(line, side * half), across - wide)
+			var size := Vector2(absf(side * half - line), wide * 2.0)
+			if axis == 2:
+				from = Vector2(across - wide, minf(line, side * half))
+				size = Vector2(wide * 2.0, absf(side * half - line))
+			var faces := PackedVector3Array()
+			var grown := Rect2(from, size).grow(SEAM + 2.0)
+			for z in range(int(grown.position.y), int(grown.end.y), 2):
+				for x in range(int(grown.position.x), int(grown.end.x), 2):
+					var a := Vector3(x, d.height_at(x, z), z)
+					var b := Vector3(x + 2, d.height_at(x + 2, z), z)
+					var c := Vector3(x, d.height_at(x, z + 2), z + 2)
+					var e := Vector3(x + 2, d.height_at(x + 2, z + 2), z + 2)
+					faces.append_array(PackedVector3Array([a, b, c, b, e, c]))
+			var local := NavigationMeshSourceGeometryData3D.new()
+			local.merge(source)
+			local.add_faces(faces, Transform3D.IDENTITY)
+			# Up to a bit over the gorge floor: the tops of the cliffs are not places.
+			var box := AABB(Vector3(from.x, -5, from.y), Vector3(size.x, maxf(p[2], p[5]) + 9.0, size.y))
+			out.append(_bake_tile(local, box.grow(SEAM)))
+			_weld(out, axis, line)
 
 
 ## The engine joins an edge to two polygons at most and leaves any other loose: where three meet, the smallest one goes.
@@ -509,7 +553,7 @@ func _bake_tile(source: NavigationMeshSourceGeometryData3D, box: AABB) -> Naviga
 
 
 func _collect(node: Node, xf: Transform3D, faces: PackedVector3Array) -> void:
-	if node is Area3D:
+	if node is Area3D or node.has_meta(&"sin_navmesh"):
 		return
 	if node is Node3D:
 		xf = xf * (node as Node3D).transform

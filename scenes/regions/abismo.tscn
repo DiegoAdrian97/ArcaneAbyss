@@ -17,56 +17,55 @@
 [ext_resource type="PackedScene" path="res://scenes/poi/abismo_cruces.tscn" id="15_agffy"]
 [ext_resource type="PackedScene" path="res://scenes/poi/abismo_patrullas.tscn" id="16_l1txx"]
 
-[node name="Abismo" type="Node3D" unique_id=1247177942]
+[node name="Abismo" type="Node3D" unique_id=1742646892]
 script = ExtResource("1_e43jv")
 region_id = &"abismo"
 
-[node name="Spots" type="Node3D" parent="." unique_id=1674303179]
+[node name="Spots" type="Node3D" parent="." unique_id=188847171]
 
-[node name="umbral_portal" type="Marker3D" parent="Spots" unique_id=1044446910 groups=["spots"]]
+[node name="umbral_portal" type="Marker3D" parent="Spots" unique_id=1711257088 groups=["spots"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40.05, -6)
 
-[node name="Entradas" type="Node3D" parent="." unique_id=1850661278]
+[node name="Entradas" type="Node3D" parent="." unique_id=1937831982]
 
-[node name="inicio" type="Marker3D" parent="Entradas" unique_id=1544060422]
+[node name="inicio" type="Marker3D" parent="Entradas" unique_id=1665286452]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40.15, 9)
 
-[node name="ciudad" type="Marker3D" parent="Entradas" unique_id=519867799]
+[node name="ciudad" type="Marker3D" parent="Entradas" unique_id=1435657201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40.15, 9)
 
-[node name="pozo" type="Marker3D" parent="Entradas" unique_id=430876414]
+[node name="pozo" type="Marker3D" parent="Entradas" unique_id=1006851550]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 40.15, -3)
 
-[node name="Terrain" type="Node3D" parent="." unique_id=671247946]
+[node name="Terrain" type="Node3D" parent="." unique_id=96015483]
 script = ExtResource("2_dnwn2")
 data = ExtResource("3_60j1s")
 
-[node name="Vegetation" type="Node3D" parent="." unique_id=783339796]
+[node name="Vegetation" type="Node3D" parent="." unique_id=386351894]
 script = ExtResource("4_hvsr2")
 data = ExtResource("5_dsqmu")
 
-[node name="GrassField" type="Node3D" parent="." unique_id=1007530398]
+[node name="GrassField" type="Node3D" parent="." unique_id=549462545]
 script = ExtResource("6_wg7ti")
 
-[node name="Atmosphere" parent="." unique_id=2086729405 instance=ExtResource("7_shoam")]
+[node name="Atmosphere" parent="." unique_id=1947317283 instance=ExtResource("7_shoam")]
 
-[node name="Reglas" type="Node3D" parent="." unique_id=1093551555]
+[node name="Reglas" type="Node3D" parent="." unique_id=167422177]
 script = ExtResource("8_lotid")
 
-[node name="Navegacion0" type="NavigationRegion3D" parent="." unique_id=1324593864]
+[node name="Navegacion0" type="NavigationRegion3D" parent="." unique_id=211800450]
 navigation_mesh = ExtResource("9_54gh8")
-use_edge_connections = false
 
-[node name="AbismoPlataformas" parent="." unique_id=2129025772 instance=ExtResource("10_4r8ot")]
+[node name="AbismoPlataformas" parent="." unique_id=1721546470 instance=ExtResource("10_4r8ot")]
 
-[node name="AbismoCielo" parent="." unique_id=629252538 instance=ExtResource("11_eeqeb")]
+[node name="AbismoCielo" parent="." unique_id=668098205 instance=ExtResource("11_eeqeb")]
 
-[node name="AbismoUmbral" parent="." unique_id=1525285160 instance=ExtResource("12_y76e0")]
+[node name="AbismoUmbral" parent="." unique_id=1873898100 instance=ExtResource("12_y76e0")]
 
-[node name="AbismoLugares" parent="." unique_id=1584332881 instance=ExtResource("13_6ciln")]
+[node name="AbismoLugares" parent="." unique_id=975696610 instance=ExtResource("13_6ciln")]
 
-[node name="AbismoSecretos" parent="." unique_id=1032189437 instance=ExtResource("14_7beu8")]
+[node name="AbismoSecretos" parent="." unique_id=285334586 instance=ExtResource("14_7beu8")]
 
-[node name="AbismoCruces" parent="." unique_id=1072731476 instance=ExtResource("15_agffy")]
+[node name="AbismoCruces" parent="." unique_id=1200457604 instance=ExtResource("15_agffy")]
 
-[node name="AbismoPatrullas" parent="." unique_id=684721081 instance=ExtResource("16_l1txx")]
+[node name="AbismoPatrullas" parent="." unique_id=828992352 instance=ExtResource("16_l1txx")]

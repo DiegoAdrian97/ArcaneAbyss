@@ -34,30 +34,46 @@ def build(cid="arquera_camino"):
     g = hu.Gente(c, J)
     H, P = g.H, g.part
     g.torso("tunic", w=0.86, d=0.95)
-    o = g.head(beard=0, hair=False, jaw=0.85)
+    o = g.o()
+    g.caras((0.82, 0.74, 0.94))
     g.arms("shirt", r=(0.050, 0.040, 0.028), bracer="leather", size=0.95)
     g.legs("pants", "dleather", r=(0.070, 0.048, 0.034), toe=0.9)
     k = 0.93
     # ---- corsé de cuero, faldón corto en picos, cinturón
-    cs = P("corse", "spine", 380, "leather", 0.007, 0.015, ((0.0025, 30, 3),))
+    cs = P("quita_ropa:corse", "spine", 380, "leather", 0.007, 0.015, ((0.0025, 30, 3),))
     cs.cap((0, 0.006, 1.05 * k), (0, 0.006, 1.20 * k), 0.113 * 0.90, 0.110 * 0.90, squash=(1.1, 0.82, 1.0))
-    g.skirt("faldon", [(1.08 * k, 0.118, 0.100, 0.0), (0.92 * k, 0.165, 0.135, 0.01), (0.70 * k, 0.185, 0.165, 0.02)], "tunic",
+    g.skirt("quita_ropa:faldon", [(1.08 * k, 0.118, 0.100, 0.0), (0.92 * k, 0.165, 0.135, 0.01), (0.70 * k, 0.185, 0.165, 0.02)], "tunic",
             folds=0.014, nfold=7, nu=40, nv=9, open_front=0.30, ragged=0.38, seed=8)
     g.belt("cinto", (0, 0.006, 1.04 * k), 0.128, 0.108, 0.015, "hips", "dleather")
     pc = P("morral", "hips", 160, "leather", 0.005, 0.01)
     pc.box((0.13, 0.085, 0.88), (0.035, 0.040, 0.050), (0, 0, 30), round_=0.018)
-    g.tube("trenza", [o + (-0.07, 0.02, -0.04), o + (-0.11, -0.04, -0.17), o + (-0.10, -0.11, -0.30), o + (-0.09, -0.13, -0.40)],
-           [0.026, 0.022, 0.017, 0.006], "head", "hair", seg=6)
-    fr = P("flequillo", "head", 180, "hair", 0.0045, 0.01, ((0.004, 60, 8),))
-    fr.cap(o + (-0.05, -0.07, 0.085), o + (0.055, -0.075, 0.065), 0.022, 0.018)
-    hood = P("capucha", "head", 800, "hood", 0.0062, 0.02, ((0.003, 16, 3),))
-    hood.ell(o + (0, 0.016, 0.022), (0.118, 0.128, 0.130))
-    hood.limb([o + (0, 0.0, 0.11), o + (0, -0.02, 0.19), o + (0, 0.08, 0.23)], [0.085, 0.040, 0.006])
-    hood.ell(o + (0, -0.095, -0.012), (0.090, 0.150, 0.122), sub=True, k=0.010, mat="dark")
-    hood.ell(o + (0, -0.01, -0.135), (0.072, 0.082, 0.075), sub=True, k=0.008, mat="dark")
-    g.skirt("manteo", [(1.55 * k, 0.085, 0.085, 0.0), (1.45 * k, 0.215, 0.145, 0.01), (1.30 * k, 0.225, 0.17, 0.03)], "hood",
+    def encapuchada():
+        g.tube_o("trenza", [o + (-0.07, 0.02, -0.04), o + (-0.11, -0.04, -0.17), o + (-0.10, -0.11, -0.30), o + (-0.09, -0.13, -0.40)],
+                 [0.026, 0.022, 0.017, 0.006], "head", "hair", seg=6)
+        fr = P("flequillo", "head", 180, "hair", 0.0045, 0.01, ((0.004, 60, 8),))
+        fr.cap(o + (-0.05, -0.07, 0.085), o + (0.055, -0.075, 0.065), 0.022, 0.018)
+        hood = P("capucha", "head", 700, "hood", 0.0062, 0.02, ((0.003, 16, 3),))
+        hood.ell(o + (0, 0.016, 0.022), (0.118, 0.128, 0.130))
+        hood.limb([o + (0, 0.0, 0.11), o + (0, -0.02, 0.19), o + (0, 0.08, 0.23)], [0.085, 0.040, 0.006])
+        hood.ell(o + (0, -0.095, -0.012), (0.090, 0.150, 0.122), sub=True, k=0.010, mat="dark")
+        hood.ell(o + (0, -0.01, -0.135), (0.072, 0.082, 0.075), sub=True, k=0.008, mat="dark")
+    g.opcion("toca_a", encapuchada)
+
+    def rodete():
+        g.pelo("rodete")
+        g.tube_o("vincha", hu.ring(o + (0, 0, 0.045), 0.096, 0.108, 22), 0.012, "head", "hood", closed=True)
+    g.opcion("toca_b", rodete)
+
+    def gorro():
+        g.pelo("melena")
+        gr = P("gorro", "head", 320, "leather", 0.0055, 0.012)
+        gr.ell(o + (0, 0.008, 0.085), (0.112, 0.125, 0.062))
+        gr.ell(o + (0, -0.11, 0.075), (0.070, 0.070, 0.016))
+        g.tube_o("pluma_gorro", [o + (0.08, 0.0, 0.11), o + (0.13, 0.08, 0.19), o + (0.12, 0.17, 0.20)], [0.004, 0.020, 0.003], "head", "fletch", seg=4)
+    g.opcion("toca_c", gorro)
+    g.skirt("quita_ropa:manteo", [(1.55 * k, 0.085, 0.085, 0.0), (1.45 * k, 0.215, 0.145, 0.01), (1.30 * k, 0.225, 0.17, 0.03)], "hood",
             folds=0.010, nfold=9, nu=40, nv=7, open_front=0.45, ragged=0.30, seed=2)
-    g.skirt("media_capa", [(1.42 * k, 0.20, 0.15, 0.02), (1.10 * k, 0.21, 0.18, 0.08), (0.62 * k, 0.24, 0.23, 0.15)], "hood",
+    g.skirt("quita_ropa:media_capa", [(1.42 * k, 0.20, 0.15, 0.02), (1.10 * k, 0.21, 0.18, 0.08), (0.62 * k, 0.24, 0.23, 0.15)], "hood",
             folds=0.018, nfold=8, arc=(2.35, 3.95), nu=14, nv=14, ragged=0.40, seed=12, follow=0.35)
     # ---- aljaba cruzada a la espalda con flechas
     a, b = np.array((0.09, 0.17, 0.99)), np.array((-0.14, 0.20, 1.37))

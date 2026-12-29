@@ -41,8 +41,9 @@ func pasos() -> Array[Node3D]:
 	sign_post(north, 5.5, -504, [["Las Agujas ↑", 0, 0], ["Valle de Ceniza", 0, -550]])
 	prop(north, "carro", -8, -507)
 	prop(north, "caja", -6, -505)
-	var west := _pass("PuertaOeste", "Camino del Marjal", -512, 14, -480, 16, "marjal", "ciudad", "puerta_oeste", "La Orden cerró el camino del Marjal. Sin permiso no pasa nadie.")
-	var east := _pass("PuertaEste", "Camino de la Cordillera", 512, -14, 480, -8, "cordillera", "ciudad", "puerta_este", "La nieve cerró el paso de la Cordillera.")
+	# Se cruza caminando: el cierre de la historia está del otro lado (reja del Marjal, muro de hielo de la Cordillera).
+	var west := _pass("PuertaOeste", "Camino del Marjal", -512, 14, -480, 16, "", "", "", "")
+	var east := _pass("PuertaEste", "Camino de la Cordillera", 512, -14, 480, -8, "", "", "", "")
 	return [north, west, east]
 
 

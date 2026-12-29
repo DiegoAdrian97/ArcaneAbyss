@@ -9,65 +9,65 @@
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="7_artn1"]
 [ext_resource type="Script" path="res://src/world/interact/lantern.gd" id="8_r0pgc"]
 
-[node name="MarjalBarcas" type="Node3D" unique_id=1008752920]
+[node name="MarjalBarcas" type="Node3D" unique_id=1109466460]
 
 [node name="puente_bote" parent="." unique_id=1456178627 instance=ExtResource("1_giax3")]
 transform = Transform3D(0.9173332, -0.082783625, 0.38941833, 0.08987855, 0.9959527, 0, -0.38784224, 0.035000354, 0.921061, -8, -0.6300001, -6)
 
-[node name="puente_bote2" parent="." unique_id=559482259 instance=ExtResource("1_giax3")]
+[node name="puente_bote2" parent="." unique_id=1453677599 instance=ExtResource("1_giax3")]
 transform = Transform3D(-0.41614684, 0, 0.9092974, 0, 1, 0, -0.9092974, 0, -0.41614684, 7, -0.32999992, -8)
 
-[node name="puente_bote3" parent="." unique_id=696110722 instance=ExtResource("1_giax3")]
+[node name="puente_bote3" parent="." unique_id=159121816 instance=ExtResource("1_giax3")]
 transform = Transform3D(0.4485027, -0.067784555, 0.8912074, 0.14943814, 0.9887711, 0, -0.8812001, 0.13318038, 0.4535961, -6, -0.8299999, 8)
 
-[node name="puente_bote4" parent="." unique_id=184009389 instance=ExtResource("1_giax3")]
+[node name="puente_bote4" parent="." unique_id=1983607646 instance=ExtResource("1_giax3")]
 transform = Transform3D(-0.90315694, 0.040669523, 0.42737985, 0.044984818, 0.9989877, 0, -0.4269472, 0.019225605, -0.90407217, 10, -0.48000002, 7)
 
-[node name="puente_bote5" parent="." unique_id=1990582017 instance=ExtResource("1_giax3")]
+[node name="puente_bote5" parent="." unique_id=1414413706 instance=ExtResource("1_giax3")]
 transform = Transform3D(0.9780309, -0.2084599, 0, 0.2084599, 0.9780309, 0, 0, 0, 1, -12, -1.0300002, 1)
 
 [node name="cartel" parent="." unique_id=1767849457 instance=ExtResource("2_rnv6l")]
 transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, 3.6343193, 0.071137875, -3.539381)
 
-[node name="barcas_tabla" type="Area3D" parent="." unique_id=1722047183]
+[node name="barcas_tabla" type="Area3D" parent="." unique_id=911784601]
 transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, 1.4651451, 0.12744208, -3.1758938)
 script = ExtResource("3_y7t2a")
 title = "Tabla de los barqueros"
 text = "Los fuegos que van despacio y esperan, llevan a algo. El amarillo que corre no espera a nadie: se ríe."
 uid = &"marjal/barcas_tabla"
 
-[node name="santuario_cruce_marjal" type="Area3D" parent="." unique_id=934609952]
+[node name="santuario_cruce_marjal" type="Area3D" parent="." unique_id=733398355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, -0.10610676, -26)
 script = ExtResource("4_sdgda")
 shrine_name = "Santuario de las Tres Calzadas"
 uid = &"marjal/santuario_cruce_marjal"
 
-[node name="barca_hundida" type="Area3D" parent="." unique_id=631071374]
+[node name="barca_hundida" type="Area3D" parent="." unique_id=1114909774]
 transform = Transform3D(0.5403023, 0, 0.84147096, 0, 1, 0, -0.84147096, 0, 0.5403023, -12.5, 0.09165764, -1)
 script = ExtResource("5_i74vy")
 tier = "oculto"
 level = 15
 uid = &"marjal/barca_hundida"
 
-[node name="recurso_hierba_-28_44" type="Area3D" parent="." unique_id=1097353855]
+[node name="recurso_hierba_-28_44" type="Area3D" parent="." unique_id=1074000364]
 transform = Transform3D(0.7679502, 0, -0.6405096, 0, 1, 0, 0.6405096, 0, 0.7679502, 12, -0.030817986, 14)
 script = ExtResource("6_ymn3x")
 kind = "hierba"
 uid = &"marjal/recurso_hierba_-28_44"
 
-[node name="recurso_mineral_-56_20" type="Area3D" parent="." unique_id=1792976893]
+[node name="recurso_mineral_-56_20" type="Area3D" parent="." unique_id=1764259474]
 transform = Transform3D(-0.97918564, 0, -0.20296676, 0, 1, 0, 0.20296676, 0, -0.97918564, -16, 0.006430626, -10)
 script = ExtResource("6_ymn3x")
 kind = "mineral"
 uid = &"marjal/recurso_mineral_-56_20"
 
-[node name="Zona_barcas_varadas" type="Area3D" parent="." unique_id=1198186829]
+[node name="Zona_barcas_varadas" type="Area3D" parent="." unique_id=1818159796]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("7_artn1")
 reach_id = &"barcas_varadas"
 size = Vector3(30, 8, 30)
 title = "Barcas Varadas"
 
-[node name="Farol" type="Node3D" parent="." unique_id=1266118806]
+[node name="Farol" type="Node3D" parent="." unique_id=1321874590]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.13485336, 3)
 script = ExtResource("8_r0pgc")

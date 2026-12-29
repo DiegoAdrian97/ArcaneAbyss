@@ -17,15 +17,15 @@ shader_parameter/color = Color(0.3, 0.85, 1, 1)
 material = SubResource("ShaderMaterial_gaucy")
 size = Vector2(2.52, 45)
 
-[node name="CordilleraCristalGrave" type="Node3D" unique_id=1111277079]
+[node name="CordilleraCristalGrave" type="Node3D" unique_id=2136126443]
 
-[node name="cristal_1" type="Area3D" parent="." unique_id=1515839315]
+[node name="cristal_1" type="Area3D" parent="." unique_id=1710837846]
 script = ExtResource("1_y1jdy")
 target_tone = 1
 uid = &"cordillera/cristal_1"
 quest_id = &"cristal_afinar"
 
-[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=1950654323]
+[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=1389599063]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 26.5, 0)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_q1soy")
@@ -33,32 +33,32 @@ mesh = SubResource("QuadMesh_q1soy")
 [node name="cristal_gigante" parent="." unique_id=1400023908 instance=ExtResource("3_w7s8g")]
 transform = Transform3D(0.27972448, 0, 0.3524971, 0, 0.45, 0, -0.3524971, 0, 0.27972448, 4.0510864, -1.1623483, 7.109436)
 
-[node name="cristal_gigante2" parent="." unique_id=1234379975 instance=ExtResource("3_w7s8g")]
+[node name="cristal_gigante2" parent="." unique_id=601986100 instance=ExtResource("3_w7s8g")]
 transform = Transform3D(-0.52426857, 0, 0.077733316, 0, 0.53, 0, -0.077733316, 0, -0.52426857, -7.9134827, -0.3822937, 1.1733322)
 
-[node name="cristal_gigante3" parent="." unique_id=223009391 instance=ExtResource("3_w7s8g")]
+[node name="cristal_gigante3" parent="." unique_id=1899808523 instance=ExtResource("3_w7s8g")]
 transform = Transform3D(0.2242215, 0, -0.56729597, 0, 0.61, 0, 0.56729597, 0, 0.2242215, 2.9406128, -0.059123993, -7.439949)
 
-[node name="nota_16" type="Area3D" parent="." unique_id=1189835896]
+[node name="nota_16" type="Area3D" parent="." unique_id=1290677310]
 transform = Transform3D(-0.99708325, 0, -0.07632179, 0, 1, 0, 0.07632179, 0, -0.99708325, 4.905548, -0.09467711, 1.5795822)
 script = ExtResource("4_fahlk")
 dialogue_id = &"nota_16"
 uid = &"cordillera/nota_16"
 
-[node name="santuario_grave" type="Area3D" parent="." unique_id=1796263331]
+[node name="santuario_grave" type="Area3D" parent="." unique_id=328958571]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -2.1505852, 12)
 script = ExtResource("5_6ynox")
 shrine_name = "Santuario del Cristal Grave"
 uid = &"cordillera/santuario_grave"
 
-[node name="Zona_cristal_grave" type="Area3D" parent="." unique_id=324807369]
+[node name="Zona_cristal_grave" type="Area3D" parent="." unique_id=3749901]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("6_b1gpg")
 reach_id = &"cristal_grave"
 size = Vector3(24, 14, 24)
 title = "El Cristal Grave"
 
-[node name="Spawner_grave" type="Node3D" parent="." unique_id=1571760389]
+[node name="Spawner_grave" type="Node3D" parent="." unique_id=342937516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -0.004425049, -6)
 script = ExtResource("7_ln4to")
 spawner_id = &"cordillera/grave"

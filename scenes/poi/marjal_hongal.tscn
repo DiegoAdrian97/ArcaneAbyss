@@ -11,27 +11,27 @@
 [ext_resource type="Script" path="res://src/world/interact/resource_node.gd" id="9_3er41"]
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="10_fokk8"]
 
-[node name="MarjalHongal" type="Node3D" unique_id=536679460]
+[node name="MarjalHongal" type="Node3D" unique_id=1253201314]
 
 [node name="Hongos" parent="." unique_id=1153118174 instance=ExtResource("1_yn67r")]
 transform = Transform3D(0.88726526, 0, 0, 0, 0.88726526, 0, 0, 0, 0.88726526, 8.464035, -0.007932663, 3.8354034)
 
-[node name="Hongos2" parent="." unique_id=1784284553 instance=ExtResource("1_yn67r")]
+[node name="Hongos2" parent="." unique_id=312554303 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-0.16805789, 0, 1.2934742, 0, 1.3043462, 0, -1.2934742, 0, -0.16805789, 5.17717, -0.086945534, 5.524063)
 
-[node name="Hongos3" parent="." unique_id=1665430032 instance=ExtResource("1_yn67r")]
+[node name="Hongos3" parent="." unique_id=802530871 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-1.1293987, 0, -0.29851928, 0, 1.1681845, 0, 0.29851928, 0, -1.1293987, 7.30307, 0.015002251, 0.6202965)
 
-[node name="Hongos4" parent="." unique_id=1116543390 instance=ExtResource("1_yn67r")]
+[node name="Hongos4" parent="." unique_id=245595934 instance=ExtResource("1_yn67r")]
 transform = Transform3D(0.3014877, 0, -0.738461, 0, 0.79763365, 0, 0.738461, 0, 0.3014877, 9.343842, -0.04518032, 6.866272)
 
-[node name="Hongos5" parent="." unique_id=465207641 instance=ExtResource("1_yn67r")]
+[node name="Hongos5" parent="." unique_id=1183852662 instance=ExtResource("1_yn67r")]
 transform = Transform3D(0.82260275, 0, 0.4675182, 0, 0.94617575, 0, -0.4675182, 0, 0.82260275, 2.756836, -0.12427902, 3.0805435)
 
-[node name="Hongos6" parent="." unique_id=813626010 instance=ExtResource("1_yn67r")]
+[node name="Hongos6" parent="." unique_id=1108257797 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-0.639567, 0, 0.8482989, 0, 1.0623827, 0, -0.8482989, 0, -0.639567, 11.060303, 0.001627922, 1.2667542)
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=285468630 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=337110426 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0206604, 1.3195305, 3.8354034)
 light_color = Color(0.25, 0.95, 0.9, 1)
 light_energy = 1.3
@@ -43,46 +43,46 @@ omni_range = 10.0
 [node name="puente_hongo_coloso" parent="." unique_id=1883828007 instance=ExtResource("2_5ttt0")]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 8.52066, 0.004055023, 2.8354034)
 
-[node name="Hongos7" parent="." unique_id=1651735605 instance=ExtResource("1_yn67r")]
+[node name="Hongos7" parent="." unique_id=660726344 instance=ExtResource("1_yn67r")]
 transform = Transform3D(1.1301315, 0, 0, 0, 1.1301315, 0, 0, 0, 1.1301315, 3.8229218, -0.04628849, 13.796295)
 
-[node name="Hongos8" parent="." unique_id=1164656761 instance=ExtResource("1_yn67r")]
+[node name="Hongos8" parent="." unique_id=1679463396 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-0.15235102, 0, 1.1725848, 0, 1.1824406, 0, -1.1725848, 0, -0.15235102, 0.5360565, -0.067313194, 15.484955)
 
-[node name="Hongos9" parent="." unique_id=343989142 instance=ExtResource("1_yn67r")]
+[node name="Hongos9" parent="." unique_id=169302756 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-1.4662253, 0, -0.38754827, 0, 1.5165784, 0, 0.38754827, 0, -1.4662253, 2.6619568, -0.025491714, 10.581188)
 
-[node name="Hongos10" parent="." unique_id=1591546841 instance=ExtResource("1_yn67r")]
+[node name="Hongos10" parent="." unique_id=54133580 instance=ExtResource("1_yn67r")]
 transform = Transform3D(0.41641864, 0, -1.0199717, 0, 1.1017017, 0, 1.0199717, 0, 0.41641864, 4.7027283, -0.04493141, 16.827164)
 
-[node name="Hongos11" parent="." unique_id=171113461 instance=ExtResource("1_yn67r")]
+[node name="Hongos11" parent="." unique_id=1330310744 instance=ExtResource("1_yn67r")]
 transform = Transform3D(0.64291364, 0, 0.36539367, 0, 0.73949337, 0, -0.36539367, 0, 0.64291364, -1.8842773, -0.053757668, 13.041435)
 
-[node name="Hongos12" parent="." unique_id=537581818 instance=ExtResource("1_yn67r")]
+[node name="Hongos12" parent="." unique_id=639544343 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-0.91127235, 0, 1.2086791, 0, 1.5137115, 0, -1.2086791, 0, -0.91127235, 6.4191895, 0.009104729, 11.227646)
 
-[node name="puente_hongo_coloso2" parent="." unique_id=269558996 instance=ExtResource("2_5ttt0")]
+[node name="puente_hongo_coloso2" parent="." unique_id=1301317263 instance=ExtResource("2_5ttt0")]
 transform = Transform3D(0.24074899, 0, 0.86720234, 0, 0.9, 0, -0.86720234, 0, 0.24074899, 3.879547, -0.039121628, 12.796295)
 
-[node name="Hongos13" parent="." unique_id=1180736588 instance=ExtResource("1_yn67r")]
+[node name="Hongos13" parent="." unique_id=388677938 instance=ExtResource("1_yn67r")]
 transform = Transform3D(1.2290357, 0, 0, 0, 1.2290357, 0, 0, 0, 1.2290357, -11.882141, -0.07794094, 14.914104)
 
-[node name="Hongos14" parent="." unique_id=1987122568 instance=ExtResource("1_yn67r")]
+[node name="Hongos14" parent="." unique_id=1895815780 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-0.17392084, 0, 1.3385991, 0, 1.3498503, 0, -1.3385991, 0, -0.17392084, -15.169006, -0.058618546, 16.602764)
 
-[node name="Hongos15" parent="." unique_id=1989662646 instance=ExtResource("1_yn67r")]
+[node name="Hongos15" parent="." unique_id=151267955 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-1.4173292, 0, -0.37462422, 0, 1.4660032, 0, 0.37462422, 0, -1.4173292, -13.043106, -0.090102196, 11.6989975)
 
-[node name="Hongos16" parent="." unique_id=2042704292 instance=ExtResource("1_yn67r")]
+[node name="Hongos16" parent="." unique_id=1507814612 instance=ExtResource("1_yn67r")]
 transform = Transform3D(0.48445165, 0, -1.186611, 0, 1.2816938, 0, 1.186611, 0, 0.48445165, -11.002335, -0.040708542, 17.944973)
 
-[node name="Hongos17" parent="." unique_id=1983644781 instance=ExtResource("1_yn67r")]
+[node name="Hongos17" parent="." unique_id=1858132128 instance=ExtResource("1_yn67r")]
 transform = Transform3D(0.9269716, 0, 0.52683526, 0, 1.0662231, 0, -0.52683526, 0, 0.9269716, -17.58934, -0.08101368, 14.159245)
 
-[node name="Hongos18" parent="." unique_id=232949545 instance=ExtResource("1_yn67r")]
+[node name="Hongos18" parent="." unique_id=2036237929 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-0.45857787, 0, 0.6082413, 0, 0.7617422, 0, -0.6082413, 0, -0.45857787, -9.285873, -0.07058048, 12.345459)
 
-[node name="Luz2" type="OmniLight3D" parent="." unique_id=1825437973 groups=["antorchas"]]
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=1172870779 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.325516, 1.320796, 14.914104)
 light_color = Color(0.25, 0.95, 0.9, 1)
 light_energy = 1.3
@@ -91,49 +91,49 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 10.0
 
-[node name="puente_hongo_coloso3" parent="." unique_id=781573450 instance=ExtResource("2_5ttt0")]
+[node name="puente_hongo_coloso3" parent="." unique_id=884392940 instance=ExtResource("2_5ttt0")]
 transform = Transform3D(-0.9425776, 0, 0.5670516, 0, 1.1, 0, -0.5670516, 0, -0.9425776, -11.825516, -0.08612919, 13.914104)
 
-[node name="Hongos19" parent="." unique_id=2058955195 instance=ExtResource("1_yn67r")]
+[node name="Hongos19" parent="." unique_id=842142180 instance=ExtResource("1_yn67r")]
 transform = Transform3D(0.7553882, 0, 0, 0, 0.7553882, 0, 0, 0, 0.7553882, -6.542984, -0.064813614, -0.46699524)
 
-[node name="Hongos20" parent="." unique_id=1172343321 instance=ExtResource("1_yn67r")]
+[node name="Hongos20" parent="." unique_id=546484206 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-0.09964104, 0, 0.76689714, 0, 0.7733431, 0, -0.76689714, 0, -0.09964104, -9.829849, -0.081923485, 1.2216644)
 
-[node name="Hongos21" parent="." unique_id=1312015996 instance=ExtResource("1_yn67r")]
+[node name="Hongos21" parent="." unique_id=693205598 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-0.8324148, 0, -0.2200214, 0, 0.8610016, 0, 0.2200214, 0, -0.8324148, -7.703949, -0.080574036, -3.682106)
 
-[node name="Hongos22" parent="." unique_id=825208779 instance=ExtResource("1_yn67r")]
+[node name="Hongos22" parent="." unique_id=1874516698 instance=ExtResource("1_yn67r")]
 transform = Transform3D(0.38006517, 0, -0.9309279, 0, 1.0055228, 0, 0.9309279, 0, 0.38006517, -5.6631775, -0.049613, 2.5638733)
 
-[node name="Hongos23" parent="." unique_id=1423056931 instance=ExtResource("1_yn67r")]
+[node name="Hongos23" parent="." unique_id=1059334036 instance=ExtResource("1_yn67r")]
 transform = Transform3D(0.6837509, 0, 0.38860315, 0, 0.78646535, 0, -0.38860315, 0, 0.6837509, -12.250183, -0.11040115, -1.2218552)
 
-[node name="Hongos24" parent="." unique_id=1108135349 instance=ExtResource("1_yn67r")]
+[node name="Hongos24" parent="." unique_id=310932920 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-0.8371354, 0, 1.1103464, 0, 1.3905628, 0, -1.1103464, 0, -0.8371354, -3.9467163, -0.05616951, -3.0356445)
 
-[node name="puente_hongo_coloso4" parent="." unique_id=961386028 instance=ExtResource("2_5ttt0")]
+[node name="puente_hongo_coloso4" parent="." unique_id=1895022883 instance=ExtResource("2_5ttt0")]
 transform = Transform3D(-0.9437119, 0, -0.8940961, 0, 1.3, 0, 0.8940961, 0, -0.9437119, -6.4863586, -0.06686783, -1.4669952)
 
-[node name="Hongos25" parent="." unique_id=1383629616 instance=ExtResource("1_yn67r")]
+[node name="Hongos25" parent="." unique_id=1516526067 instance=ExtResource("1_yn67r")]
 transform = Transform3D(1.0511743, 0, 0, 0, 1.0511743, 0, 0, 0, 1.0511743, -6.6041565, -0.062024117, -11.455879)
 
-[node name="Hongos26" parent="." unique_id=1171292524 instance=ExtResource("1_yn67r")]
+[node name="Hongos26" parent="." unique_id=1563221984 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-0.108247146, 0, 0.8331349, 0, 0.8401376, 0, -0.8331349, 0, -0.108247146, -9.891022, -0.049114227, -9.76722)
 
-[node name="Hongos27" parent="." unique_id=217280677 instance=ExtResource("1_yn67r")]
+[node name="Hongos27" parent="." unique_id=382206841 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-1.2340841, 0, -0.32618943, 0, 1.276465, 0, 0.32618943, 0, -1.2340841, -7.7651215, -0.034158707, -14.67099)
 
-[node name="Hongos28" parent="." unique_id=1829637172 instance=ExtResource("1_yn67r")]
+[node name="Hongos28" parent="." unique_id=960604202 instance=ExtResource("1_yn67r")]
 transform = Transform3D(0.26855478, 0, -0.6577954, 0, 0.71050435, 0, 0.6577954, 0, 0.26855478, -5.72435, -0.06927395, -8.425011)
 
-[node name="Hongos29" parent="." unique_id=2084105477 instance=ExtResource("1_yn67r")]
+[node name="Hongos29" parent="." unique_id=1985492783 instance=ExtResource("1_yn67r")]
 transform = Transform3D(0.6841582, 0, 0.3888346, 0, 0.7869338, 0, -0.3888346, 0, 0.6841582, -12.311356, -0.009365082, -12.210739)
 
-[node name="Hongos30" parent="." unique_id=69907721 instance=ExtResource("1_yn67r")]
+[node name="Hongos30" parent="." unique_id=1894412581 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-0.8747941, 0, 1.1602957, 0, 1.4531176, 0, -1.1602957, 0, -0.8747941, -4.007889, -0.074178696, -14.0245285)
 
-[node name="Luz3" type="OmniLight3D" parent="." unique_id=844671714 groups=["antorchas"]]
+[node name="Luz3" type="OmniLight3D" parent="." unique_id=1027348444 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.047531, 1.3511848, -11.455879)
 light_color = Color(0.25, 0.95, 0.9, 1)
 light_energy = 1.3
@@ -142,49 +142,49 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 10.0
 
-[node name="puente_hongo_coloso5" parent="." unique_id=513446060 instance=ExtResource("2_5ttt0")]
+[node name="puente_hongo_coloso5" parent="." unique_id=1459492802 instance=ExtResource("2_5ttt0")]
 transform = Transform3D(0.32796153, 0, -0.61841834, 0, 0.7, 0, 0.61841834, 0, 0.32796153, -6.547531, -0.05915165, -12.455879)
 
-[node name="Hongos31" parent="." unique_id=1270578607 instance=ExtResource("1_yn67r")]
+[node name="Hongos31" parent="." unique_id=429035449 instance=ExtResource("1_yn67r")]
 transform = Transform3D(1.0706346, 0, 0, 0, 1.0706346, 0, 0, 0, 1.0706346, 7.116623, -0.07768822, -19.178482)
 
-[node name="Hongos32" parent="." unique_id=1388945800 instance=ExtResource("1_yn67r")]
+[node name="Hongos32" parent="." unique_id=323506178 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-0.09755722, 0, 0.75085884, 0, 0.75716996, 0, -0.75085884, 0, -0.09755722, 3.8297577, -0.07663536, -17.489822)
 
-[node name="Hongos33" parent="." unique_id=157276418 instance=ExtResource("1_yn67r")]
+[node name="Hongos33" parent="." unique_id=673743200 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-1.1851285, 0, -0.31324962, 0, 1.2258282, 0, 0.31324962, 0, -1.1851285, 5.955658, -0.17879486, -22.393593)
 
-[node name="Hongos34" parent="." unique_id=923158954 instance=ExtResource("1_yn67r")]
+[node name="Hongos34" parent="." unique_id=1834053180 instance=ExtResource("1_yn67r")]
 transform = Transform3D(0.35196358, 0, -0.8620961, 0, 0.9311756, 0, 0.8620961, 0, 0.35196358, 7.9964294, -0.050390244, -16.147614)
 
-[node name="Hongos35" parent="." unique_id=1754254505 instance=ExtResource("1_yn67r")]
+[node name="Hongos35" parent="." unique_id=1726237827 instance=ExtResource("1_yn67r")]
 transform = Transform3D(1.3853165, 0, 0.78733104, 0, 1.5934215, 0, -0.78733104, 0, 1.3853165, 1.4094238, -0.09635925, -19.933342)
 
-[node name="Hongos36" parent="." unique_id=911348584 instance=ExtResource("1_yn67r")]
+[node name="Hongos36" parent="." unique_id=665958752 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-0.59130013, 0, 0.78427935, 0, 0.98220664, 0, -0.78427935, 0, -0.59130013, 9.712891, -0.25490856, -21.747131)
 
-[node name="puente_hongo_coloso6" parent="." unique_id=2076858177 instance=ExtResource("2_5ttt0")]
+[node name="puente_hongo_coloso6" parent="." unique_id=565170152 instance=ExtResource("2_5ttt0")]
 transform = Transform3D(0.87892884, 0, 0.19360799, 0, 0.9, 0, -0.19360799, 0, 0.87892884, 7.1732483, -0.09955406, -20.178482)
 
-[node name="Hongos37" parent="." unique_id=1807184953 instance=ExtResource("1_yn67r")]
+[node name="Hongos37" parent="." unique_id=1497291322 instance=ExtResource("1_yn67r")]
 transform = Transform3D(0.8670089, 0, 0, 0, 0.8670089, 0, 0, 0, 0.8670089, 8.863205, -0.0016679764, -2.9910126)
 
-[node name="Hongos38" parent="." unique_id=550563614 instance=ExtResource("1_yn67r")]
+[node name="Hongos38" parent="." unique_id=819281825 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-0.112067774, 0, 0.8625408, 0, 0.8697906, 0, -0.8625408, 0, -0.112067774, 5.5763397, -0.001584053, -1.3023529)
 
-[node name="Hongos39" parent="." unique_id=2075577990 instance=ExtResource("1_yn67r")]
+[node name="Hongos39" parent="." unique_id=1326343166 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-0.86503947, 0, -0.22864464, 0, 0.89474666, 0, 0.22864464, 0, -0.86503947, 7.70224, -0.047777176, -6.2061234)
 
-[node name="Hongos40" parent="." unique_id=1590055056 instance=ExtResource("1_yn67r")]
+[node name="Hongos40" parent="." unique_id=904635599 instance=ExtResource("1_yn67r")]
 transform = Transform3D(0.34606233, 0, -0.8476416, 0, 0.91556287, 0, 0.8476416, 0, 0.34606233, 9.743011, 0.014962196, 0.039855957)
 
-[node name="Hongos41" parent="." unique_id=2083809847 instance=ExtResource("1_yn67r")]
+[node name="Hongos41" parent="." unique_id=1796333797 instance=ExtResource("1_yn67r")]
 transform = Transform3D(0.6728636, 0, 0.38241544, 0, 0.77394253, 0, -0.38241544, 0, 0.6728636, 3.1560059, -0.04781246, -3.7458725)
 
-[node name="Hongos42" parent="." unique_id=1019328271 instance=ExtResource("1_yn67r")]
+[node name="Hongos42" parent="." unique_id=1507541199 instance=ExtResource("1_yn67r")]
 transform = Transform3D(-0.66732377, 0, 0.88511443, 0, 1.1084893, 0, -0.88511443, 0, -0.66732377, 11.459473, -0.014641762, -5.559662)
 
-[node name="Luz4" type="OmniLight3D" parent="." unique_id=2131124359 groups=["antorchas"]]
+[node name="Luz4" type="OmniLight3D" parent="." unique_id=2128659692 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4198303, 1.3894129, -2.9910126)
 light_color = Color(0.25, 0.95, 0.9, 1)
 light_energy = 1.3
@@ -193,10 +193,10 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 10.0
 
-[node name="puente_hongo_coloso7" parent="." unique_id=1867790244 instance=ExtResource("2_5ttt0")]
+[node name="puente_hongo_coloso7" parent="." unique_id=1369158178 instance=ExtResource("2_5ttt0")]
 transform = Transform3D(0.059350755, 0, 1.0983977, 0, 1.1, 0, -1.0983977, 0, 0.059350755, 8.91983, -0.014117241, -3.9910126)
 
-[node name="hongal_hueco" type="Area3D" parent="." unique_id=529590841]
+[node name="hongal_hueco" type="Area3D" parent="." unique_id=1948894598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, -0.0887413, -6)
 script = ExtResource("3_4rdts")
 reveals = Array[NodePath]([NodePath("../hongal_cofre")])
@@ -206,7 +206,7 @@ uid = &"marjal/hongal_hueco"
 [node name="puente_tronco_hueco" parent="." unique_id=175914641 instance=ExtResource("4_gbp6d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, -0.071733475, -7.4000015)
 
-[node name="hongal_cofre" type="Area3D" parent="." unique_id=1811021668]
+[node name="hongal_cofre" type="Area3D" parent="." unique_id=724453021]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12, -0.06911087, -7.5999985)
 script = ExtResource("5_84qyj")
 tier = "oculto"
@@ -214,23 +214,23 @@ level = 19
 hidden = true
 uid = &"marjal/hongal_cofre"
 
-[node name="santuario_hongal" type="Area3D" parent="." unique_id=754579304]
+[node name="santuario_hongal" type="Area3D" parent="." unique_id=1189963001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.00040245056, 4)
 script = ExtResource("6_2u0xk")
 shrine_name = "Santuario del Hongal"
 uid = &"marjal/santuario_hongal"
 
-[node name="Gas" type="Area3D" parent="." unique_id=1916442768]
+[node name="Gas" type="Area3D" parent="." unique_id=810335775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -0.062247276, 14)
 script = ExtResource("7_yijng")
 size = Vector3(9, 1.6, 9)
 
-[node name="Gas2" type="Area3D" parent="." unique_id=377468814]
+[node name="Gas2" type="Area3D" parent="." unique_id=465058472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.041686058, -14)
 script = ExtResource("7_yijng")
 size = Vector3(8, 1.6, 8)
 
-[node name="Spawner_hongal" type="Node3D" parent="." unique_id=345861234]
+[node name="Spawner_hongal" type="Node3D" parent="." unique_id=2045112649]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -0.042121887, 6)
 script = ExtResource("8_cu587")
 spawner_id = &"marjal/hongal"
@@ -240,25 +240,25 @@ level_min = 17
 level_max = 19
 radius = 8.0
 
-[node name="recurso_esencia_-188_-56" type="Area3D" parent="." unique_id=1331640937]
+[node name="recurso_esencia_-188_-56" type="Area3D" parent="." unique_id=542123039]
 transform = Transform3D(0.6099102, 0, 0.7924705, 0, 1, 0, -0.7924705, 0, 0.6099102, -18, -0.057127, 6)
 script = ExtResource("9_3er41")
 kind = "esencia"
 uid = &"marjal/recurso_esencia_-188_-56"
 
-[node name="recurso_hierba_-160_-46" type="Area3D" parent="." unique_id=1517775659]
+[node name="recurso_hierba_-160_-46" type="Area3D" parent="." unique_id=1636527756]
 transform = Transform3D(-0.6290527, 0, 0.77736264, 0, 1, 0, -0.77736264, 0, -0.6290527, 10, -0.004548073, 16)
 script = ExtResource("9_3er41")
 kind = "hierba"
 uid = &"marjal/recurso_hierba_-160_-46"
 
-[node name="recurso_hierba_-170_-82" type="Area3D" parent="." unique_id=947638439]
+[node name="recurso_hierba_-170_-82" type="Area3D" parent="." unique_id=1882988159]
 transform = Transform3D(-0.43089196, 0, 0.90240353, 0, 1, 0, -0.90240353, 0, -0.43089196, 0, -0.08600044, -20)
 script = ExtResource("9_3er41")
 kind = "hierba"
 uid = &"marjal/recurso_hierba_-170_-82"
 
-[node name="Zona_gran_hongal" type="Area3D" parent="." unique_id=634660980]
+[node name="Zona_gran_hongal" type="Area3D" parent="." unique_id=866452001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("10_fokk8")
 reach_id = &"gran_hongal"

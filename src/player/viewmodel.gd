@@ -24,6 +24,8 @@ const CARRERA := {
 }
 const SIN_CARRERA := [Vector3.ZERO, Vector3(10, 0, 0), 1.0, 1.0]
 const HOLD_AT := 0.5 ## Punto de un gesto de lanzar donde la mano está extendida.
+const LISTO := 0.16 ## Instante de un gesto de técnica horneado en el que la mano ya está preparada.
+const BUCLE_LENTO := 3.0 ## Las cargas se hornean con pocos cuadros: el bucle se estira.
 const WRIST_LIMIT := deg_to_rad(18.0) ## Ángulo máximo entre el antebrazo y la mano.
 const WRIST_SOFT := deg_to_rad(40.0) ## Cuánto tarda en llegar a ese máximo.
 ## Cuánto se acomoda la mano sobre el mango antes de mover el antebrazo: con un arma, y vacía (el gesto manda).
@@ -60,6 +62,10 @@ class Arm:
 	var lib: StringName = &"" ## clip horneado que se está reproduciendo
 	var held := 0.0 ## segundos sosteniendo la última pose (bucle)
 	var bones := {} ## dedos del clip horneado: {hueso: Quaternion}
+	var contact := 0.0 ## gesto de técnica: cuándo tiene que pegar (0 = clip sin reubicar)
+	var from_t := 0.0 ## gesto de técnica: desde dónde arranca si venía cargando
+	var amp := 1.0 ## maestría y especialización
+	var vel := 1.0
 	var shoulder := Vector3.ZERO
 	var pole := Vector3.DOWN ## hacia dónde sale el codo
 	var from_shoulder := Vector3.ZERO
@@ -176,10 +182,10 @@ func play(clip: StringName, duration: float) -> void:
 		clip = ViewmodelPoses.A_MANO.get(clip, clip)
 	if clip.begins_with("cast_") and not ViewmodelPoses.gestures.has(clip):
 		_variante[clip] = not _variante.get(clip, true)
-	var lib := ViewmodelClips.resolve(family(), _lib_name(clip, charged))
 	var data := _data(clip)
+	var lib := _resolve(_lib_name(clip, charged), data)
 	for arm in arms:
-		var takes := ViewmodelClips.takes(lib, arm.key) if lib != &"" else data.has(arm.key)
+		var takes := data.has(arm.key) if lib == &"" else ViewmodelClips.takes(lib, arm.key) and (not data.has("lib") or data.has(arm.key))
 		# Sosteniendo un rayo, ese brazo solo se mueve si el clip lo pide de verdad; pegando, no lo suelta.
 		if takes and not (arm.hold > 0.0 and (clip.begins_with("punch_") or not data.has(arm.key))):
 			_start(arm, clip, duration, lib)
@@ -203,10 +209,23 @@ func busy() -> bool:
 func family() -> StringName:
 	return &"manos" if sheathed else _family
 
+## El clip horneado: el de la técnica si lo tiene, si no el de la familia o el común.
+func _resolve(clip: StringName, data: Dictionary) -> StringName:
+	var own: StringName = data.get("lib", &"")
+	return own if own != &"" and ViewmodelClips.has(own) else ViewmodelClips.resolve(family(), clip)
+
 ## Qué clip de la biblioteca toca: los ataques a distancia se encadenan, y a carga plena sale el pesado.
 func _lib_name(clip: StringName, charged: bool) -> StringName:
 	var chain: Array = []
 	var heavy: StringName = &""
+	if clip == &"ultimate" and player.caster: # cada clase desata cada definitiva a su modo
+		var own := StringName("ult_%s_%s" % [_class.left(3).to_lower(), player.caster.current_ultimate()])
+		return own if ViewmodelClips.has(own) else clip
+	# Soltar una carga de elemento: cada familia de arma la lanza con la suya.
+	if clip.begins_with("cast_") and not ViewmodelPoses.gestures.has(clip) \
+			and arms.any(func(a: Arm) -> bool: return a.clip.begins_with("spell_charge_")) \
+			and ViewmodelClips.has(StringName("%s__spell_release" % family())):
+		return &"spell_release"
 	if clip == &"staff_cast" and _family == &"baston":
 		chain = [&"staff_cast", &"staff_cast_2", &"staff_cast_3"]
 		heavy = &"staff_cast_pesado"
@@ -342,7 +361,7 @@ func hold_cast(clip: StringName) -> void:
 			arm.hold = 0.0
 		elif data.has(arm.key):
 			if arm.clip == &"":
-				_start(arm, clip, 0.4, ViewmodelClips.resolve(family(), clip))
+				_start(arm, clip, 0.4, _resolve(clip, data))
 			if arm.clip == clip:
 				arm.hold = float(data.get("contacto", HOLD_AT))
 
@@ -444,6 +463,12 @@ func _show_prop(on: bool) -> void:
 
 func _start(arm: Arm, clip: StringName, duration: float, lib: StringName = &"") -> void:
 	var release := arm.clip.begins_with("spell_charge_") and clip.begins_with("cast_")
+	var data := ViewmodelPoses.lookup(clip)
+	var own: bool = lib != &"" and lib == data.get("lib", &"")
+	arm.contact = float(data.contacto) if own and not data.hold else 0.0
+	arm.from_t = LISTO * arm.t if release else 0.0
+	arm.amp = float(data.get("amp", 1.0)) if own else 1.0
+	arm.vel = float(data.get("vel", 1.0)) if own else 1.0
 	arm.from_pos = arm.pos
 	arm.from_rot = arm.rot
 	arm.from_shoulder = arm.shoulder
@@ -473,10 +498,16 @@ func _start(arm: Arm, clip: StringName, duration: float, lib: StringName = &"") 
 func _data(clip: StringName) -> Dictionary:
 	var data := ViewmodelPoses.lookup(clip)
 	if data.has("sin_escudo") and not _shield:
-		return {"hold": data.hold, "r": data.sin_escudo, "contacto": data.get("contacto", HOLD_AT)}
+		return _solo_derecha(data, data.sin_escudo)
 	if data.has("dos") and _greatsword:
-		return {"hold": data.hold, "r": data.r, "contacto": data.get("contacto", HOLD_AT)}
+		return _solo_derecha(data, data.r)
 	return data
+
+static func _solo_derecha(data: Dictionary, keys: Array) -> Dictionary:
+	var out := data.duplicate()
+	out.erase("l")
+	out.r = keys
+	return out
 
 ## Marcador en el mundo sobre lo que de verdad pega: "r", "l", "ambas", "pie" o "escudo".
 ## +Y sigue el eje del arma; la meta "largo" es el largo de la hoja en metros.
@@ -581,8 +612,13 @@ func _baked(arm: Arm, limit: float, delta: float) -> Dictionary:
 	var loop := StringName(arm.lib + "_bucle")
 	if arm.t >= limit and arm.duration != INF and ViewmodelClips.has(loop):
 		arm.held += delta
-		return ViewmodelClips.sample(loop, arm.key, fposmod(arm.held / ViewmodelClips.length(loop), 1.0))
-	return ViewmodelClips.sample(arm.lib, arm.key, arm.t)
+		var slow := BUCLE_LENTO if loop.begins_with("tec__") or "__spell_charge_" in loop else 1.0
+		return ViewmodelClips.sample(loop, arm.key, fposmod(arm.held / (ViewmodelClips.length(loop) * slow), 1.0))
+	var t := arm.t
+	if arm.contact > 0.0: # el contacto del clip cae en el de la técnica; después, a su velocidad
+		var at: float = ViewmodelClips.sample(arm.lib, arm.key, 0.0, false).contact
+		t = lerpf(arm.from_t, at, t / arm.contact) if t <= arm.contact else lerpf(at, 1.0, minf(1.0, (t - arm.contact) / (1.0 - arm.contact) * arm.vel))
+	return ViewmodelClips.sample(arm.lib, arm.key, t)
 
 func _animate(arm: Arm, delta: float) -> void:
 	var base := _base(arm)
@@ -600,9 +636,11 @@ func _animate(arm: Arm, delta: float) -> void:
 		if arm.lib != &"":
 			var s := _baked(arm, arm.hold if arm.hold > 0.0 else 1.0, delta)
 			var w: float = s.weight
-			pos = (s.pos as Vector3) + (pos - (s.base_pos as Vector3)) * w
+			pos = (base[0] as Vector3).lerp((s.pos as Vector3) + (pos - (s.base_pos as Vector3)) * w, arm.amp)
 			rot = Quaternion.IDENTITY.slerp(rot * (s.base_rot as Quaternion).inverse(), w) * (s.rot as Quaternion)
 			arm.bones = s.fingers
+			if arm.weapon and arm.lib.begins_with("tec__"): # el gesto no abre la mano que sostiene el arma
+				arm.bones = {}
 			shoulder = s.shoulder
 			pole = pole.lerp(((s.elbow as Vector3) - shoulder).normalized(), 0.6).normalized()
 		else:

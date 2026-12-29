@@ -8,6 +8,27 @@ const CLASES := {
 	"Ninja": "res://src/magic/vfx/tecnicas/ninja.gd", "Arcano": "res://src/magic/vfx/tecnicas/arcano.gd",
 	"Mentalista": "res://src/magic/vfx/tecnicas/mentalista.gd", "Druida": "res://src/magic/vfx/tecnicas/druida.gd"}
 
+## Gesto de Blender (tools/arte/brazos_anim.py) que usa cada técnica, por índice: las que se mueven igual lo comparten.
+const GESTOS_CLIP := {
+	"Guerrero": ["gue", "tajo pisoton alzar hender torbellino reves embate muralla pomo torbellino arrastre martillo muralla hender picas hender rugido alzar mazazo clavar barrido rugido alzar quebranta reves tajo embate ultima juicio avalancha"],
+	"Asesino": ["ase", "corte gemelas robar estocada deguello rasante abanico mordida salpicar canto estocada curva pacto pua misericordia retirada dardo robar nube mordida cruz arrojar robar bajo ascendente tajo_viuda gemelas estocada bajo contrato"],
+	"Ninja": ["nin", "shuriken humo voleo oculta sembrar shuriken sellos soplo seda hilo voleo sellos palma estoque red aguja niebla torsion torsion circulo disco ceniza minar danza sembrar voleo luna soplo ejecucion cadenas"],
+	"Arcano": ["arc", "orbe arco egida torrente cataclismo orbe enlace barrera haz estallido orbe arco egida torrente cataclismo orbe_zurdo enlace barrera haz estallido orbe_zurdo arco barrera torrente estallido orbe_zurdo enlace firmamento haz supernova"],
+	"Mentalista": ["men", "pulso suspender eco blindaje pozo pulso mirada onda espejo aplastar pulso mirada eco blindaje pozo pulso_zurdo suspender onda espejo aplastar pulso_zurdo suspender eco blindaje pozo pulso_zurdo mirada onda espejo cielo"],
+	"Druida": ["dru", "semilla brote corteza raiz bramido aguijon brote piel zarzal bramido semilla purificar manto claro llamada aguijon brote piel zarzal garra semilla renacer corteza prado llamada semilla renacer guardian prision furia"],
+}
+
+static var _nombres := {}
+
+## Clip de la biblioteca para esa técnica ("" si no tiene firma). La carga es el mismo nombre + "__carga".
+static func clip(spec: SpellSpec) -> StringName:
+	var i := indice(spec) if spec and GESTOS_CLIP.has(spec.role) and not spec.basic else -1
+	if i < 0:
+		return &""
+	if not _nombres.has(spec.role):
+		_nombres[spec.role] = (GESTOS_CLIP[spec.role][1] as String).split(" ")
+	return StringName("tec__%s_%s" % [GESTOS_CLIP[spec.role][0], _nombres[spec.role][i]])
+
 static var _mallas := {}
 static var _scripts := {}
 static var _gestos := {}

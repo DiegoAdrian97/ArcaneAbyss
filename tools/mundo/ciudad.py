@@ -100,7 +100,8 @@ POOLS = [(36, 296, 21, 9.9, 1.1, 10), (-404, 206, 42, 13.0, 2.0, 12), (424, 34, 
 RIVER_HALF = 4.5
 BRIDGE = (-146, 8, 0.0, 24.0, 6.0)  # x, z, yaw, length (along x), width
 BRIDGE_ALONG_X = True
-PASOS = [(0, -516, 17.0, 0, -545, 15.0, 6.5)]  # the north gorge, into the valley
+# north into the valley, east up to the Cordillera, west down to the Marjal
+PASOS = [(0, -516, 17.0, 0, -545, 15.0, 6.5), (506, -14, 20.0, 546, -14, 20.0, 6.5), (-512, 14, 16.0, -545, 14, 16.0, 6.5)]
 COSTURAS = {"N": "valle"}
 
 SHRINES = [(13.5, 27.5), (11, -166), (-176, 0), (150, 41), (76, 140), (-184, 60), (166, -56),

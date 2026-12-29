@@ -1,114 +1,86 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/world/build/poi_marjal_paso.gd" id="1_3a83p"]
-[ext_resource type="PackedScene" path="res://assets/models/env/cripta/brasero.glb" id="2_mbjwu"]
-[ext_resource type="Script" path="res://src/gfx/flame_fx.gd" id="3_85uh5"]
-[ext_resource type="Script" path="res://src/gfx/dynamic_light.gd" id="4_mx57t"]
-[ext_resource type="PackedScene" path="res://assets/regions/marjal/models/portico.glb" id="5_mtc12"]
-[ext_resource type="PackedScene" path="res://assets/regions/marjal/models/empalizada.glb" id="6_hf2ul"]
-[ext_resource type="Script" path="res://src/world/interact/portal.gd" id="7_urjci"]
-[ext_resource type="PackedScene" path="res://assets/regions/marjal/models/reja_paso.glb" id="8_8gq0q"]
-[ext_resource type="Script" path="res://src/world/interact/flag_switch.gd" id="9_eu06y"]
-[ext_resource type="Script" path="res://src/world/interact/shrine.gd" id="10_kvk54"]
-[ext_resource type="PackedScene" path="res://assets/models/env/aldea/cartel.glb" id="11_45sn6"]
-[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="12_2yjaw"]
+[ext_resource type="Script" path="res://src/world/build/poi_marjal_paso.gd" id="1_toroj"]
+[ext_resource type="PackedScene" path="res://assets/models/env/cripta/brasero.glb" id="2_bs1rc"]
+[ext_resource type="Script" path="res://src/gfx/flame_fx.gd" id="3_3a83p"]
+[ext_resource type="Script" path="res://src/gfx/dynamic_light.gd" id="4_mbjwu"]
+[ext_resource type="PackedScene" path="res://assets/regions/marjal/models/portico.glb" id="5_85uh5"]
+[ext_resource type="PackedScene" path="res://assets/regions/marjal/models/reja_paso.glb" id="6_mx57t"]
+[ext_resource type="Script" path="res://src/world/interact/flag_switch.gd" id="7_mtc12"]
+[ext_resource type="Script" path="res://src/world/interact/shrine.gd" id="8_hf2ul"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/cartel.glb" id="9_urjci"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="10_8gq0q"]
 
-[node name="MarjalPaso" type="Node3D" unique_id=1082487160]
-script = ExtResource("1_3a83p")
+[node name="MarjalPaso" type="Node3D" unique_id=438129791]
+script = ExtResource("1_toroj")
 
-[node name="brasero" parent="." unique_id=1367805254 instance=ExtResource("2_mbjwu")]
+[node name="brasero" parent="." unique_id=1367805254 instance=ExtResource("2_bs1rc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.0049562454, -4.6000004)
 
-[node name="Llama" type="Node3D" parent="." unique_id=1067312473]
+[node name="Llama" type="Node3D" parent="." unique_id=1597023197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.3049574, -4.6000004)
-script = ExtResource("3_85uh5")
+script = ExtResource("3_3a83p")
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1977990618]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1153879276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.9049559, -4.6000004)
 light_color = Color(0.4, 1, 0.75, 1)
 light_energy = 2.4
 omni_range = 12.0
-script = ExtResource("4_mx57t")
+script = ExtResource("4_mbjwu")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="brasero2" parent="." unique_id=187655540 instance=ExtResource("2_mbjwu")]
+[node name="brasero2" parent="." unique_id=672796595 instance=ExtResource("2_bs1rc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.019266129, 4.6000004)
 
-[node name="Llama2" type="Node3D" parent="." unique_id=481958280]
+[node name="Llama2" type="Node3D" parent="." unique_id=1695415843]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.3192663, 4.6000004)
-script = ExtResource("3_85uh5")
+script = ExtResource("3_3a83p")
 
-[node name="Luz2" type="OmniLight3D" parent="." unique_id=929180544]
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=884095731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.9192667, 4.6000004)
 light_color = Color(0.4, 1, 0.75, 1)
 light_energy = 2.4
 omni_range = 12.0
-script = ExtResource("4_mx57t")
+script = ExtResource("4_mbjwu")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="puente_portico" parent="." unique_id=6662406 instance=ExtResource("5_mtc12")]
+[node name="puente_portico" parent="." unique_id=6662406 instance=ExtResource("5_85uh5")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0.0053195953, 0)
 
-[node name="Barricada_vuelta" type="Node3D" parent="." unique_id=1197708379]
+[node name="Barricada_orden" type="Node3D" parent="." unique_id=623975793]
+metadata/sin_navmesh = true
 
-[node name="puente_empalizada" parent="Barricada_vuelta" unique_id=912002752 instance=ExtResource("6_hf2ul")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 7.8522615, -10)
-
-[node name="puente_empalizada2" parent="Barricada_vuelta" unique_id=610816406 instance=ExtResource("6_hf2ul")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0.041855812, -6)
-
-[node name="puente_empalizada3" parent="Barricada_vuelta" unique_id=629608723 instance=ExtResource("6_hf2ul")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0.0021448135, -2)
-
-[node name="puente_empalizada4" parent="Barricada_vuelta" unique_id=335729326 instance=ExtResource("6_hf2ul")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0.011070251, 2)
-
-[node name="puente_empalizada5" parent="Barricada_vuelta" unique_id=1068354453 instance=ExtResource("6_hf2ul")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0.020420074, 6)
-
-[node name="puente_empalizada6" parent="Barricada_vuelta" unique_id=261580552 instance=ExtResource("6_hf2ul")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 5.622878, 10)
-
-[node name="paso_ciudad" type="Area3D" parent="Barricada_vuelta" unique_id=91210125]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.199997, 0.005569458, 0)
-script = ExtResource("7_urjci")
-target = &"ciudad"
-target_entry = &"marjal"
-uid = &"marjal/paso_ciudad"
-
-[node name="Barricada_orden" type="Node3D" parent="." unique_id=1325390365]
-
-[node name="puente_reja_paso" parent="Barricada_orden" unique_id=942671163 instance=ExtResource("8_8gq0q")]
+[node name="puente_reja_paso" parent="Barricada_orden" unique_id=942671163 instance=ExtResource("6_mx57t")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18, 0.19906902, -6)
 
-[node name="puente_reja_paso2" parent="Barricada_orden" unique_id=1391776737 instance=ExtResource("8_8gq0q")]
+[node name="puente_reja_paso2" parent="Barricada_orden" unique_id=1735952264 instance=ExtResource("6_mx57t")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18, 0.046772957, -2)
 
-[node name="puente_reja_paso3" parent="Barricada_orden" unique_id=72348746 instance=ExtResource("8_8gq0q")]
+[node name="puente_reja_paso3" parent="Barricada_orden" unique_id=1936736398 instance=ExtResource("6_mx57t")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18, 0.043758392, 2)
 
-[node name="puente_reja_paso4" parent="Barricada_orden" unique_id=1331507435 instance=ExtResource("8_8gq0q")]
+[node name="puente_reja_paso4" parent="Barricada_orden" unique_id=646024123 instance=ExtResource("6_mx57t")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18, 0.018004417, 6)
 
-[node name="Switch_orden" type="Node" parent="." unique_id=1839155342]
-script = ExtResource("9_eu06y")
+[node name="Switch_orden" type="Node" parent="." unique_id=1418786106]
+script = ExtResource("7_mtc12")
 flag = &"puerta_oeste"
 hidden_when_true = Array[NodePath]([NodePath("../Barricada_orden")])
 
-[node name="santuario_entrada_marjal" type="Area3D" parent="." unique_id=492322829]
+[node name="santuario_entrada_marjal" type="Area3D" parent="." unique_id=1570542254]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, -6.778926, -10)
-script = ExtResource("10_kvk54")
+script = ExtResource("8_hf2ul")
 shrine_name = "Santuario del Desfiladero"
 uid = &"marjal/santuario_entrada_marjal"
 
-[node name="cartel" parent="." unique_id=1767849457 instance=ExtResource("11_45sn6")]
+[node name="cartel" parent="." unique_id=1767849457 instance=ExtResource("9_urjci")]
 transform = Transform3D(0.5734623, 0, -0.8192319, 0, 1, 0, 0.8192319, 0, 0.5734623, -52, -6.7891912, 7)
 
-[node name="Zona_paso_marjal" type="Area3D" parent="." unique_id=994374638]
+[node name="Zona_paso_marjal" type="Area3D" parent="." unique_id=830105435]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, -3.6949959, 0)
-script = ExtResource("12_2yjaw")
+script = ExtResource("10_8gq0q")
 reach_id = &"paso_marjal"
 size = Vector3(30, 10, 24)
 title = "Paso del Marjal"

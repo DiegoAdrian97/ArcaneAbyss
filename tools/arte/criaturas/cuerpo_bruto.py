@@ -28,16 +28,21 @@ def build(cid="bruto_peaje"):
     g = hu.Gente(c, J)
     H, P = g.H, g.part
     g.torso("shirt", w=1.42, d=1.30, belly=1.25)
-    o = g.head(beard=2, hair=False, jaw=1.45)
+    o = g.o()
+    g.caras((1.45, 1.25, 1.6))
+    g.barbas()
+    g.opcion("toca_a", lambda: g.pelo("rapado"))
+    g.opcion("toca_b", lambda: g.pelo("cresta"))
+    g.opcion("toca_c", lambda: g.cofia("apron"))
     g.arms("skin", r=(0.098, 0.080, 0.055), bracer="dleather", size=1.38, tris=260)
     g.legs("pants", "leather", r=(0.128, 0.084, 0.064), toe=1.15)
     # ---- trapecios, mandil de cuero, cinturón ancho con hebilla y caja del peaje
     tr = P("trapecios", "chest", 420, "skin", 0.008, 0.04, ((0.003, 22, 4),))
     for x in (-1, 1):
         tr.cap((x * 0.05, 0.06, 1.55), (x * 0.27, 0.04, 1.47), 0.085, 0.072)
-    g.skirt("mandil", [(1.10, 0.215, 0.20, 0.03), (0.86, 0.245, 0.215, 0.02), (0.55, 0.27, 0.235, 0.02)], "apron", folds=0.010,
+    g.skirt("quita_ropa:mandil", [(1.10, 0.215, 0.20, 0.03), (0.86, 0.245, 0.215, 0.02), (0.55, 0.27, 0.235, 0.02)], "apron", folds=0.010,
             nfold=5, arc=(-1.05, 1.05), nu=18, nv=12, ragged=0.22, seed=4, follow=0.55)
-    g.skirt("faldon", [(1.08, 0.20, 0.18, 0.02), (0.84, 0.235, 0.205, 0.02), (0.68, 0.245, 0.215, 0.03)], "shirt", folds=0.010,
+    g.skirt("quita_ropa:faldon", [(1.08, 0.20, 0.18, 0.02), (0.84, 0.235, 0.205, 0.02), (0.68, 0.245, 0.215, 0.03)], "shirt", folds=0.010,
             arc=(1.0, 5.28), nu=34, nv=8, ragged=0.40, seed=9)
     g.belt("cinto", (0, 0.015, 1.06), 0.225, 0.20, 0.032, "hips", "dleather")
     hb = P("hebilla", "hips", 160, "iron", 0.0045, 0.003)

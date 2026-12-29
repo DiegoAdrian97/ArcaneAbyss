@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/fiera_montaraz.glb" id="1_c1vju"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/fiera_montaraz_albedo.png" id="2_ikmll"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/fiera_montaraz_orm.png" id="3_fi0xi"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/fiera_montaraz_emis.png" id="4_jg5p1"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/fiera_montaraz_normal.png" id="5_triia"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/fiera_montaraz_anims.res" id="6_4oasn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0jvjl"]
+cull_mode = 2
+albedo_texture = ExtResource("2_ikmll")
+metallic = 1.0
+metallic_texture = ExtResource("3_fi0xi")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_fi0xi")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 3.0
+emission_texture = ExtResource("4_jg5p1")
+normal_enabled = true
+normal_texture = ExtResource("5_triia")
+ao_enabled = true
+ao_texture = ExtResource("3_fi0xi")
+
+[node name="fiera_montaraz" type="Node3D" unique_id=1359468332]
+metadata/cuerpo_nuevo = true
+
+[node name="modelo" parent="." unique_id=70006110 instance=ExtResource("1_c1vju")]
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(70006110, 19078040) index="0" unique_id=1586539639]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_0jvjl")
+
+[node name="fiera_montaraz" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(70006110, 19078040) index="1" unique_id=682002381]
+surface_material_override/0 = SubResource("StandardMaterial3D_0jvjl")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(70006110, 19078040) index="2" unique_id=611353505]
+bone_name = "paw_fr"
+bone_idx = 14
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(70006110, 19078040) index="3" unique_id=1104460755]
+bone_name = "paw_fl"
+bone_idx = 10
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=421410170]
+libraries/ = ExtResource("6_4oasn")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=1081337566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.11, -0.9)
+
+[node name="centro" type="Marker3D" parent="." unique_id=1286204828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, -0.05)
+
+[editable path="modelo"]
