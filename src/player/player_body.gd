@@ -341,6 +341,7 @@ var _fatigue := 0.0
 var _gesture := Vector3.ZERO
 
 func finisher() -> void:
+	cancel_technique()
 	_pose_from = _pose_now
 	_pose_duration = 0.58
 	_pose_left = _pose_duration
@@ -349,18 +350,62 @@ func finisher() -> void:
 
 ## Extremidad que acompaña una técnica con firma.
 var _limb := ""
+var _preparing: StringName
+var _contact := 0.26
+var _stroke := Vector3.ZERO
+var _wind := Vector3.ZERO
+var _follow_through := Vector3.ZERO
+var _channeling := false
+
+func cancel_technique() -> void:
+	if _preparing != &"":
+		# Soltar la preparación sin dejar el brazo inmóvil ni completar el golpe.
+		_pose_from = _pose_now
+		_pose_duration = 0.12
+		_pose_left = _pose_duration
+		_pose_angle = Vector3.ZERO
+		_gesture = Vector3.ZERO
+	_limb = ""
+	_channeling = false
+	_preparing = &""
+	_contact = 0.26
+
+func prepare_technique(s: SpellSpec, duration: float, shield: bool) -> void:
+	var own := Firma.gesto(s)
+	if own.is_empty():
+		return
+	_preparing = s.key
+	_limb = "r" if own.lado == "escudo" and not shield else own.lado
+	_contact = own.contacto
+	_pose_duration = maxf(duration, 0.05)
+	_pose_from = _pose_now
+	_pose_left = _pose_duration
+	_pose_angle = own.cuerpo
+	_gesture = own.cuerpo * 0.4
+	_channeling = s.form == &"rayo" and s.modifier == &"persistencia"
+	# La trayectoria de la mano y la torsión de muñeca vienen del mismo
+	# gesto que se ve en primera persona. El espejo se aplica una sola vez.
+	_wind = _arm_angles(own.golpe[1])
+	_stroke = _arm_angles(own.golpe[2])
+	_follow_through = _arm_angles(own.golpe[3])
+
+static func _arm_angles(key: Array) -> Vector3:
+	var pos: Vector3 = key[2]
+	var rot: Vector3 = key[3]
+	return Vector3(clampf(-1.36 - pos.y*1.65, -1.95, -0.52),
+		clampf((pos.x - 0.21)*1.4, -0.8, 0.58), clampf(deg_to_rad(rot.z)*0.24, -0.44, 0.44))
 
 func technique(s: SpellSpec) -> void:
-	_limb = ""
-	var own := Firma.gesto(s)
-	if not own.is_empty():
-		_limb = own.lado
-		_pose_duration = 0.42
-		_pose_from = _pose_now
-		_pose_left = _pose_duration
-		_pose_angle = own.cuerpo
-		_gesture = own.cuerpo * 0.4
+	if not Firma.gesto(s).is_empty():
+		# En el lanzamiento el controlador ya recorrió el envión. No reiniciarlo.
+		if _preparing != s.key:
+			var owner_player := get_parent() as Player
+			var timing := Firma.ritmo(s)
+			prepare_technique(s, timing.x + timing.y, owner_player != null and owner_player.combat != null and owner_player.combat.has_shield())
+		_preparing = &""
+		_pose_left = _pose_duration * (1.0 - _contact)
 		return
+	cancel_technique()
 	var idx := maxi(0, SpellFactory.Kit.index(s.role, s.key))
 	var side := -1.0 if idx % 2 else 1.0
 	_pose_duration = 0.34 if s.physical else 0.56
@@ -413,24 +458,45 @@ func advance(delta: float) -> void:
 		_pose_left = maxf(0.0, _pose_left - delta)
 		var spine := _bone("spine")
 		var t := 1.0 - _pose_left / _pose_duration
-		var attack := smoothstep(0.0, 0.26, t)
-		var recover := smoothstep(0.26, 1.0, t)
+		if _channeling and t > _contact and owner_player and owner_player.caster and is_instance_valid(owner_player.caster.channel):
+			t = _contact
+			_pose_left = _pose_duration * (1.0 - t)
+		var attack := smoothstep(0.0, _contact, t)
+		var recover := smoothstep(_contact, 1.0, t)
 		var chest := _bone("chest")
 		if chest >= 0:
-			_turn(chest,Basis.from_euler(_gesture*sin(PI*t))*_skeleton.get_bone_global_pose(chest).basis.orthonormalized())
+			_turn(chest,Basis.from_euler(_gesture*attack*(1.0-recover))*_skeleton.get_bone_global_pose(chest).basis.orthonormalized())
 		_pose_now = _pose_from.lerp(_pose_angle, attack) * (1.0 - recover)
 		var pose := Basis.from_euler(_pose_now)
 		_turn(spine, pose * _skeleton.get_bone_global_pose(spine).basis.orthonormalized())
-		_move_limb(sin(PI * t))
+		if _limb != "":
+			_move_limb(t)
 
-## Levanta la pierna del pisotón o adelanta el brazo que pega.
-func _move_limb(k: float) -> void:
-	var moves: Array = {"r": [["upperarm.r", -1.5]], "l": [["upperarm.l", -1.5]], "escudo": [["upperarm.l", -1.2]],
-		"ambas": [["upperarm.r", -1.7], ["upperarm.l", -1.7]], "pie": [["upperleg.r", -1.1], ["lowerleg.r", 1.0]]}.get(_limb, [])
-	for move: Array in moves:
-		var bone := _bone(move[0])
-		if bone >= 0:
-			_turn(bone, Basis(Vector3.RIGHT, float(move[1]) * k) * _skeleton.get_bone_global_pose(bone).basis.orthonormalized())
+func _move_limb(t: float) -> void:
+	var prep := _contact * 0.4
+	var end := lerpf(_contact, 1.0, 0.42)
+	var rise := smoothstep(0.0, prep, t)
+	var strike := smoothstep(prep, _contact, t)
+	var settle := smoothstep(_contact, end, t)
+	var fade := 1.0 - smoothstep(end, 1.0, t)
+	if _limb == "pie":
+		var lift := rise * (1.0 - strike)
+		_offset_bone("upperleg.r", Vector3(-0.88 * lift, 0, 0))
+		_offset_bone("lowerleg.r", Vector3(0.93 * lift, 0, 0))
+		return
+	var angle := _wind.lerp(_stroke, strike).lerp(_follow_through, settle) * rise * fade
+	var bend := (0.56 - 0.41*strike + 0.17*settle) * rise * fade
+	if _limb in ["r", "ambas"]:
+		_offset_bone("upperarm.r", angle)
+		_offset_bone("lowerarm.r", Vector3(-bend, 0, angle.z * 0.38))
+	if _limb in ["l", "escudo", "ambas"]:
+		_offset_bone("upperarm.l", angle * Vector3(1, -1, -1))
+		_offset_bone("lowerarm.l", Vector3(-bend, 0, -angle.z * 0.38))
+
+func _offset_bone(joint: String, angles: Vector3) -> void:
+	var bone := _bone(joint)
+	if bone >= 0:
+		_turn(bone, Basis.from_euler(angles) * _skeleton.get_bone_global_pose(bone).basis.orthonormalized())
 
 func _class_arms(delta: float) -> void:
 	var owner_player := get_parent() as Player
@@ -448,7 +514,13 @@ func _class_arms(delta: float) -> void:
 
 ## El hueco del puño en el mundo: 0 el derecho, 1 el izquierdo.
 func grip(i: int) -> Vector3:
-	return _skeleton.global_transform * _skeleton.get_bone_global_pose(_bone(["handslot.r", "handslot.l"][i])).origin
+	var suffix := ".r" if i == 0 else ".l"
+	var bone := _bone("handslot" + suffix)
+	if bone < 0:
+		bone = _bone("hand" + suffix)
+	if bone < 0:
+		return global_position + Vector3.UP * 1.25
+	return _skeleton.global_transform * _skeleton.get_bone_global_pose(bone).origin
 
 ## Posición del hueso de la cabeza en el mundo.
 func head_position() -> Vector3:
