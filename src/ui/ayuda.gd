@@ -10,10 +10,31 @@ var tab := "controles"
 ## Tabs of data/ayuda.json plus the bestiary.
 static func tabs() -> Array:
 	var json: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FILE))
-	return json.tabs + [{"id":"duo","titulo":"Dúo local","entradas":[]},{"id": "bestiario", "titulo": "Bestiario", "entradas": []}]
+	return _for_class(json.tabs) + [{"id":"duo","titulo":"Dúo local","entradas":[]},{"id": "bestiario", "titulo": "Bestiario", "entradas": []}]
 
 func _init() -> void:
 	title = "Grimorio de ayuda"
+
+## Quien tiene clase no forja runas: sin formas ni modificadores, y solo sus elementos.
+static func _for_class(all: Array) -> Array:
+	var role: String = GameSession.character.hero_class if GameSession.character else ""
+	if not SpellFactory.Kit.SKILLS.has(role):
+		return all
+	var names: Array = TalentService.elements_of(role).map(func(e: StringName) -> String:
+		return (Database.get_def(&"rune", e) as RuneDefinition).display_name)
+	var out: Array = []
+	for t: Dictionary in all:
+		if t.id in ["formas", "modificadores"]:
+			continue
+		var tab_ := t.duplicate(true)
+		if t.id == "elementos":
+			tab_.entradas = (t.entradas as Array).filter(func(e: Dictionary) -> bool: return e.titulo in names)
+			if tab_.entradas.is_empty():
+				continue
+		for e: Dictionary in tab_.entradas:
+			e.texto = String(e.texto).replace("lanzan hechizos", "lanzan técnicas")
+		out.append(tab_)
+	return out
 
 func setup(d: Dictionary) -> void:
 	super(d)

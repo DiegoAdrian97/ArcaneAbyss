@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"corteza"
+tier = 2
+max_rank = 3
+exclusive_group = &"corteza_estilo"
+stats_per_rank = Dictionary[StringName, float]({&"vida_max": 8.0})
+flags = Array[StringName]([&"t_corteza_brote"])
+motif = &"hoja"
+id = &"corteza_brote"
+display_name = "Corteza con brotes"
+description = "Al ponerte Corteza viva te curás 8 %. +8 de vida por rango."

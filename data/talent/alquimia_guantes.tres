@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"alquimia"
+tier = 1
+max_rank = 5
+requires = Array[StringName]([&"alquimia_toxinas"])
+stats_per_rank = Dictionary[StringName, float]({&"armadura": 6.0, &"res_control": 5.0})
+motif = &"puno"
+id = &"alquimia_guantes"
+display_name = "Guantes de cuero"
+description = "+6 de armadura y +5 % contra el control por rango."

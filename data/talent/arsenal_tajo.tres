@@ -1,14 +1,15 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_q2uj8"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_q2uj8")
+script = ExtResource("1_u56e4")
 school = &"arsenal"
 tier = 3
+max_rank = 1
 exclusive_group = &"arma_filo"
-flags = Array[StringName]([&"leg_tajo_ignio"])
-icon_path = "res://assets/textures/iconos/talento_arsenal_tajo.png"
+flags = Array[StringName]([&"t_acero_postura"])
+motif = &"martillo"
 id = &"arsenal_tajo"
-display_name = "Tajo ígneo"
-description = "Cada tercer golpe lanza una ola de fuego. Excluye Flecha espectral."
+display_name = "Romper la postura"
+description = "+30 % de daño contra rivales con la postura rota."

@@ -22,8 +22,6 @@ R res:oro=40; res:esencia=2; flag:fractura_cerrada; flag:ceniza_menos
 S llegar|reach|primera_fractura|1|primera_fractura|Encontrá la fractura del bosque, al oeste del Cruce||
 S cazar|kill|acechador|3|primera_fractura|Matá a los acechadores del claro|Cuando brillen, van a saltar.|
 S tocar|interact|fractura_primera_toque|1|primera_fractura|Tocá la fractura|Ysra dijo que no. La fractura opina distinto.|rune:fuego; rune:proyectil
-S crear_hechizo|tutorial_action|crear_hechizo|1|banco_rescoldo|Abrí el Grimorio y asigná una técnica a la barra|Abrí el Grimorio con {grimorio} y asigná una técnica a {habilidad_q}.|
-S lanzar|cast||1||Lanzá tu primer hechizo|Apretá {habilidad_q}. Cuesta maná.|
 S informar|interact|charla_ysra_m2|1|ysra|Contale a Ysra lo que pasó||
 
 @m3_runa|La runa fría|1|main auto|ysra|valle|3|m2_fractura

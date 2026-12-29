@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_b6ymp"]
+
+[resource]
+script = ExtResource("1_b6ymp")
+item_base = &"anillo_obsidiana"
+flags = Array[StringName]([&"leg_rayo_extra"])
+stats = Dictionary[StringName, float]({
+&"dano_arcano_pct": 12.0
+})
+sources = Array[StringName]([&"coloso_prismatico"])
+id = &"prisma_coloso"
+display_name = "Astilla del Coloso"
+description = "Cada tercer rayo salta una vez más. Solo lo suelta el Coloso Prismático: 20 % por victoria, seguro a la quinta."

@@ -37,6 +37,9 @@ func _ready() -> void:
 		set_process(false)
 		return
 	_data = terrain.data
+	var chica := FaunaChica.new()
+	chica.data = _data
+	add_child(chica)
 	# Aprovechar claros verificados, sin poblar pueblos ni duplicar manadas cercanas.
 	herds = herds.duplicate()
 	for meadow in meadows:

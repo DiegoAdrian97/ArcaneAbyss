@@ -58,8 +58,10 @@ func _ready() -> void:
 	sets.name = "Conjuntos"
 	sets.setup(self)
 	add_child(sets)
+	add_child(TalentHooks.make(self))
 	EventBus.actor_damaged.connect(_on_damaged)
 	EventBus.actor_died.connect(_on_died)
+	EventBus.level_up.connect(_on_level_up)
 
 func _physics_process(delta: float) -> void:
 	step(delta)
@@ -291,11 +293,13 @@ func cast(spec: SpellSpec, origin: Vector3, dir: Vector3, charge: float = 1.0) -
 	charge = minf(charge, affordable_charge(spec))
 	var cost := cost_of(spec) * Formulas.charge_cost(charge)
 	var s := hooks.modify(spec)
+	s.mine = _is_player()
 	if s.role != "":
 		_prepare_combo(s)
 		if c.body() is Player and (c.body() as Player).body and not s.basic:
 			(c.body() as Player).body.technique(s)
 			(c.body() as Player).viewmodel.gesture(s)
+		TalentHooks.prepare(s, self)
 	if s.role == "Guerrero" and c.health < c.max_health() * 0.4:
 		s.damage *= 1.2
 		s.shield *= 1.3
@@ -349,7 +353,8 @@ func cast(spec: SpellSpec, origin: Vector3, dir: Vector3, charge: float = 1.0) -
 		if c.stats.has_flag(&"leg_mit_eco"):
 			_pending.append({"t": DOUBLE_DELAY * 2.0, "spec": s, "origin": origin, "dir": dir})
 	hooks.on_cast(s)
-	_muzzle(s, origin)
+	if not SpellVfx.salida(s, origin, dir):
+		_muzzle(s, origin)
 	MagicUtil.sfx("lanzar_%s" % s.element, origin)
 	if s.stealth <= 0.0 and c.clock >= c.procs.get(&"velo_ninja", 0.0):
 		EventBus.noise_made.emit(origin, 12.0, c.body())
@@ -395,7 +400,8 @@ func _bloom(s: SpellSpec) -> void:
 				if ally.has_status(id):
 					ally.remove_status(id)
 					break
-		SpellVfx.heal_burst(ally.aim_point())
+		if not Firma.impacto(s, ally.aim_point(), Vector3.UP):
+			SpellVfx.heal_burst(ally.aim_point())
 
 func _launch(s: SpellSpec, origin: Vector3, dir: Vector3) -> void:
 	var c := combatant
@@ -490,7 +496,14 @@ func update_hold(origin: Vector3, dir: Vector3, delta: float) -> void:
 	if holding == null:
 		return
 	hold_time += delta
-	if holding.role != "" and not holding.basic:
+	var own := Firma.tiene(holding)
+	if own:
+		var player := combatant.body() as Player
+		if not is_instance_valid(_preparation) and player and player.viewmodel:
+			_preparation = Firma.carga(holding, player.viewmodel.ancla(Firma.gesto(holding).get("lado", "r")))
+		if is_instance_valid(_preparation):
+			_preparation.set_meta(&"carga", charge_ratio())
+	elif holding.role != "" and not holding.basic:
 		if not is_instance_valid(_preparation):
 			_preparation = VfxNode.new()
 			SpellVfx.effects_root().add_child(_preparation)
@@ -508,7 +521,7 @@ func update_hold(origin: Vector3, dir: Vector3, delta: float) -> void:
 		var flat := Vector3(dir.x, 0.0, dir.z).normalized()
 		if flat != Vector3.ZERO:
 			_preview.global_basis = Basis.looking_at(flat)
-	if holding.form != &"escudo" and hold_time > TAP:
+	if not own and holding.form != &"escudo" and hold_time > TAP:
 		if not is_instance_valid(_glow) and combatant.body():
 			_glow = SpellVfx.overcharge_glow(holding, combatant.body())
 			if _glow:
@@ -663,8 +676,24 @@ func _resource_hit(c: Combatant, target: Combatant, hit: HitInfo, r: HitResult) 
 		c.procs[&"resource_hit"] = c.clock + 0.5
 		c.restore_mana(c.max_mana() * gain)
 
+## Sangre y veneno puestos por un arma también se ven; si sangra, cada golpe deja su tajo.
+func _wound_marks(target: Combatant, hit: HitInfo) -> void:
+	if not (target.has_status(&"sangrado") or target.has_status(&"envenenado")) or target.body() == null:
+		return
+	SpellEffects.watch(target)
+	if hit.tags.has(&"dot") or not target.has_status(&"sangrado"):
+		return
+	var tilt := 0.6
+	var player := combatant.body() as Player
+	if player and hit.tags.has(&"melee"):
+		var swing := player.combat._swing_dir * player.aim_basis()
+		tilt = atan2(swing.y, swing.x)
+	VfxBody.of(target.body()).cut(hit.direction, tilt)
+
 func _on_damaged(target: Combatant, hit: HitInfo, result: HitResult) -> void:
 	var c := combatant
+	if c and hit.source == c and target != c and result.final > 0.0 and not result.killed and target.is_inside_tree():
+		_wound_marks(target, hit)
 	if c and c.hero_class != "":
 		_resource_hit(c, target, hit, result)
 	if c and target == c and c.clock < c.procs.get(&"guardia", 0.0) and not hit.tags.has(&"dot") and is_instance_valid(hit.source) and MagicUtil.hostile(c.faction, hit.source.faction) and result.final + result.absorbed > 0:
@@ -683,6 +712,27 @@ func _on_damaged(target: Combatant, hit: HitInfo, result: HitResult) -> void:
 	if ult_charge < 1.0 and not unlocked_ultimates().is_empty():
 		ult_charge = minf(1.0, ult_charge + result.final / (ULT_DAMAGE * MagicUtil.power(c)))
 		ultimate_charge_changed.emit(ult_charge)
+
+## Aviso de las técnicas que cambian de forma en este nivel.
+static func mastery_news(role: String, level: int) -> PackedStringArray:
+	var out := PackedStringArray()
+	if not SpellFactory.Kit.SKILLS.has(role):
+		return out
+	for i in SpellFactory.Kit.LEVELS.size():
+		var rank := SpellFactory.Kit.rank_at(level, i)
+		if level >= SpellFactory.Kit.LEVELS[i] and rank > SpellFactory.Kit.rank_at(level - 1, i):
+			out.append("Maestría %s · %s cambia de forma" % ["I".repeat(rank), SpellFactory.Kit.title(role, i)])
+	return out
+
+func _on_level_up(level: int) -> void:
+	if not _is_player():
+		return
+	var news := mastery_news(combatant.hero_class, level)
+	for line in news.slice(0, 3):
+		EventBus.toast.emit(line, &"bien")
+	if not news.is_empty() and combatant.body():
+		SpellVfx.level_up(combatant.world_position())
+		MagicUtil.sfx("enfriamiento_listo")
 
 ## Los malditos por este lanzador dejan un ánima a su servicio.
 func _on_died(target: Combatant, hit: HitInfo) -> void:

@@ -10,6 +10,7 @@ uniform float centro_y = 3.5;
 uniform float hoja = 1.0;
 uniform vec3 translucidez : source_color = vec3(0.45, 0.55, 0.2);
 uniform float corte = 0.45;
+uniform float caduca = 0.0;
 
 varying flat vec3 v_right;
 varying flat vec3 v_view;
@@ -67,6 +68,11 @@ void fragment() {
 	vec4 canopy = ruido(w_pos.xz * 0.11 + w_pos.y * 0.07);
 	alb *= mix(vec3(1.0), mix(vec3(0.82, 0.98, 1.08), vec3(1.28, 1.12, 0.7), smoothstep(0.3, 0.7, canopy.r)), hoja);
 	float rough = 0.88;
+	float suelta = fract(ruido(UV * 1.7 + w_pos.y * 0.03).b * 9.0 + canopy.g * 3.0);
+	// El tronco (abajo y al centro) no se cae.
+	float copa = 1.0 - step(0.55, UV.y) * step(abs(UV.x - 0.5), 0.12);
+	ALPHA *= step(hojas_caidas(caduca) * copa, suelta);
+	alb = hoja_estacion(alb, caduca * hoja * copa, canopy.a);
 	float cover;
 	accumulate(w_pos, n.y * 0.9, 1.0, 0.85, alb, rough, cover);
 	alb *= 1.0 - g_humedad * 0.25;

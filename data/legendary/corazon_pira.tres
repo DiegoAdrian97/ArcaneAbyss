@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_b6ymp"]
+
+[resource]
+script = ExtResource("1_b6ymp")
+item_base = &"amuleto_ambar"
+flags = Array[StringName]([&"leg_parada_llama"])
+stats = Dictionary[StringName, float]({
+&"dano_fuego_pct": 12.0
+})
+sources = Array[StringName]([&"custodio"])
+id = &"corazon_pira"
+display_name = "Corazón de la Pira"
+description = "La parada perfecta suelta una llamarada. Solo lo suelta el Custodio de Ceniza: 20 % por victoria, seguro a la quinta."

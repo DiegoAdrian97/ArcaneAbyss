@@ -128,6 +128,7 @@ func _enter(at: Vector3, dir: Vector3) -> void:
 	elif mode == &"singularity":
 		add_to_group(&"gravity_wells")
 		add_child(SpellVfx.pull_lens(spec, radius))
+		GravityWellFx.dress(self)
 	elif mode != &"nova":
 		var look := spec
 		if not is_equal_approx(radius, maxf(spec.radius, 0.5)):
@@ -258,6 +259,9 @@ func step(delta: float) -> void:
 	if left <= 0.0001 and _echoes.is_empty():
 		if spec.technique == "collapse":
 			_nova(1.0)
+		for child in get_children():
+			if child is GravityWellFx:
+				(child as GravityWellFx).drop()
 		finish()
 
 func _nova(m: float) -> void:
@@ -275,6 +279,8 @@ func _nova(m: float) -> void:
 			if c.has_status(&"atraido"):
 				c.statuses[&"atraido"].position = global_position
 			MagicUtil.pull_to(c, global_position, 2.5)
+			if spec.technique == "collapse" and not c.dead and c.body() is Enemy:
+				MindEffect.apply(c.body() as Enemy, MindEffect.LEVITATE, caster)
 		MagicUtil.pull_bodies(self, global_position, radius * 1.6, 8.0)
 	MagicUtil.shake(0.25, 0.2)
 

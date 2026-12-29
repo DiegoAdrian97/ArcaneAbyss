@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"sombra"
+tier = 3
+max_rank = 1
+exclusive_group = &"sombra_filo"
+flags = Array[StringName]([&"t_sombra_aliento"])
+motif = &"escudo"
+id = &"sombra_aliento"
+display_name = "Humo que abriga"
+description = "Tu Cortina de humo te da una barrera del 10 %."

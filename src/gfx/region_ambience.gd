@@ -8,6 +8,7 @@ extends Resource
 @export var sol_color := Color(1.0, 0.89, 0.72)
 @export var sol_ocaso := Color(1.0, 0.47, 0.2)
 @export var sol_energia := 1.7
+@export_range(0.2, 1.0) var sol_alto := 0.82 ## cuánto sube el sol: bajo = sombras largas
 @export var luna_color := Color(0.5, 0.64, 1.0)
 @export var luna_energia := 0.42
 @export_group("Cielo")
@@ -46,5 +47,6 @@ extends Resource
 @export_group("Partículas y clima")
 @export var motas_color := Color(1.0, 0.85, 0.6, 0.6)
 @export var motas := 0.3
+@export_range(0.0, 1.0) var ceniza_aire := 0.0 ## ceniza que cae siempre, haga el clima que haga
 @export var motas_suben := false
 @export var clima: StringName = &"despejado"

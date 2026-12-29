@@ -510,6 +510,11 @@ func _show(uid: String) -> void:
 	if it.favorite or it.junk:
 		_detail.add_child(UiKit.label("Favorito" if it.favorite else "Marcado como basura", UiKit.SMALL, UiKit.BRASS if it.favorite else UiKit.BAD))
 	_detail.add_child(UiKit.rule())
+	for text in UiMaterial.origin_of(it.base_id, it.legendary_id):
+		var from := UiKit.wrap_label(text, UiKit.SMALL, UiKit.BRASS)
+		from.add_to_group(&"origen")
+		_detail.add_child(from)
+	_detail.add_child(UiKit.rule())
 	var totals := it.stat_totals()
 	for s: StringName in totals:
 		_detail.add_child(_line(UiKit.class_stat_name(s), UiKit.stat_value(s, totals[s], true), UiKit.BONE))
@@ -545,11 +550,6 @@ func _show(uid: String) -> void:
 	for owner_set: CollectionDefinition in U.sets_of(it):
 		_detail.add_child(UiKit.spacer(Vector2(1, 4)))
 		U.set_block(_detail, owner_set)
-		if owner_set.gear:
-			var places := LootService.places_of(owner_set.id)
-			places.append_array(LootService.hunters_of(owner_set.id))
-			if not places.is_empty():
-				_detail.add_child(UiKit.wrap_label("Se consigue en: " + ", ".join(places), UiKit.SMALL, UiKit.BRASS))
 		_detail.add_child(UiKit.spacer(Vector2(1, 4)))
 	if not GameSession.character.inventory.has(it) and not worn:
 		return

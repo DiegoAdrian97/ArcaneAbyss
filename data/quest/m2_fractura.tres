@@ -37,32 +37,6 @@ effects = Array[Dictionary]([{
 hint = "Ysra dijo que no. La fractura opina distinto."
 marker = &"primera_fractura"
 
-[sub_resource type="Resource" id="Resource_1jyao"]
-script = ExtResource("2_hwt2y")
-id = &"crear_hechizo"
-text = "Abrí el Grimorio y asigná una técnica a la barra para poder defenderte"
-type = &"tutorial_action"
-target = &"crear_hechizo"
-hint = "Abrí el Grimorio con {grimorio} y asigná una técnica a {habilidad_q}."
-marker = &"banco_rescoldo"
-
-[sub_resource type="Resource" id="Resource_emltp"]
-script = ExtResource("2_hwt2y")
-id = &"lanzar"
-text = "Lanzá tu primer hechizo para probar la técnica que elegiste"
-type = &"cast"
-hint = "Apretá {habilidad_q}. Cuesta maná."
-
-[sub_resource type="Resource" id="Resource_elem1"]
-script = ExtResource("2_hwt2y")
-id = &"elementos"
-text = "Probá los seis elementos en el muñeco del patio de Ysra para conocer qué hace cada uno"
-type = &"tutorial_action"
-target = &"elemento"
-count = 6
-hint = "Los frascos eran de la abuela de Ysra. Elegí uno con {interactuar}, tiralo con {habilidad_q} y mirá qué hace."
-marker = &"frascos_ysra"
-
 [sub_resource type="Resource" id="Resource_s2vif"]
 script = ExtResource("2_hwt2y")
 id = &"informar"
@@ -77,7 +51,7 @@ main = true
 giver = &"ysra"
 region = &"valle"
 level = 2
-steps = Array[ExtResource("2_hwt2y")]([SubResource("Resource_shcsa"), SubResource("Resource_hwt2y"), SubResource("Resource_pmwwi"), SubResource("Resource_1jyao"), SubResource("Resource_emltp"), SubResource("Resource_elem1"), SubResource("Resource_s2vif")])
+steps = Array[ExtResource("2_hwt2y")]([SubResource("Resource_shcsa"), SubResource("Resource_hwt2y"), SubResource("Resource_pmwwi"), SubResource("Resource_s2vif")])
 rewards = {
 "flags": {
 "ceniza_menos": true,

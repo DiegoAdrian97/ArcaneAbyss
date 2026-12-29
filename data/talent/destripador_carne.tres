@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"destripador"
+tier = 4
+max_rank = 1
+requires = Array[StringName]([&"destripador_olor"])
+stats_per_rank = Dictionary[StringName, float]({&"dano_sangrado_pct": 20.0})
+flags = Array[StringName]([&"t_destripador_carne"])
+motif = &"calavera"
+id = &"destripador_carne"
+display_name = "Carne abierta"
+description = "+20 % contra sangrantes. +20 % de daño de sangrado."

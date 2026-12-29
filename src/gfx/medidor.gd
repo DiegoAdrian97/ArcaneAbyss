@@ -5,6 +5,13 @@ extends Node
 
 const VISTAS := {"plaza": [-9.0, 172.0, 22.0, 17.5], "aldea_noche": [-30.0, 133.0, 200.0, 21.5], "cruce": [22.0, 32.0, 5.0, 16.5],
 	"bosque": [-42.0, -8.0, 55.0, 11.0], "fractura": [-74.0, -22.0, 58.0, 19.0], "cripta_ext": [7.0, -165.0, -5.0, 18.5]}
+## Zonas jugables por región: [nombre, x, z (de la región), giro en grados]. Las que no figuran se miden en su entrada.
+const ZONAS := {
+	"valle": [["aldea", -24.0, 154.0, 90.0], ["bosque", -42.0, -8.0, 55.0], ["fractura", -74.0, -22.0, 58.0]],
+	"ciudad": [["plaza", 0.0, -28.0, 180.0], ["comercios", 45.0, 0.0, -90.0], ["vidrieras", -45.0, 0.0, 90.0],
+		["puerta_norte", 0.0, -98.0, 0.0], ["puerta_oeste", -98.0, 0.0, 90.0], ["puerta_este", 98.0, 0.0, -90.0]],
+}
+const UMBRAL := 0.05 ## menos que esto es ruido de la medición
 const HECHIZOS := [[&"fuego", &"proyectil", &"explosion"], [&"hielo", &"area", &"encadenamiento"],
 	[&"electricidad", &"rayo", &"encadenamiento"], [&"gravedad", &"area", &"explosion"], [&"fuego", &"area", &"persistencia"]]
 var salida := "user://rendimiento.txt"
@@ -67,19 +74,29 @@ func _correr() -> void:
 		World.current.enter_region(region.id)
 		var land := World.current.level_root as Region
 		var hero := World.current.player
-		hero.global_position = land.entry(&"inicio").origin + Vector3.UP * 0.1
-		hero.velocity = Vector3.ZERO
-		hero.reset_physics_interpolation()
-		hero.look_yaw = 0
-		GameSession.world.hour = 13
-		cartel.text = "Midiendo " + region.display_name
-		await get_tree().create_timer(3.0).timeout
-		create_tween().tween_property(hero, "look_yaw", TAU, 6.0)
-		_fila(String(region.id), await GfxQuality.benchmark(6.0))
+		var zonas: Array = ZONAS.get(String(region.id), [])
+		for zona: Array in zonas if not zonas.is_empty() else [["inicio"]]:
+			if zona.size() > 1:
+				var at := land.global_position + Vector3(zona[1], 0, zona[2])
+				at.y = land.height_at(at.x, at.z) + 0.1
+				hero.global_position = at
+				hero.look_yaw = deg_to_rad(zona[3])
+			else:
+				hero.global_position = land.entry(&"inicio").origin + Vector3.UP * 0.1
+				hero.look_yaw = 0
+			hero.velocity = Vector3.ZERO
+			hero.reset_physics_interpolation()
+			GameSession.world.hour = 13
+			cartel.text = "Midiendo %s · %s" % [region.display_name, zona[0]]
+			await get_tree().create_timer(3.0).timeout
+			create_tween().tween_property(hero, "look_yaw", hero.look_yaw + TAU, 6.0)
+			_fila("%s %s" % [region.id, zona[0]], await GfxQuality.benchmark(6.0))
 	World.current.enter_region(&"valle")
 	_ubicar("bosque")
 	await _cripta()
+	await _estratos()
 	await _desglose(3.0)
+	_comparar()
 	_anotar("FIN")
 	cartel.text = "Listo. Informe: " + ProjectSettings.globalize_path(salida)
 	await get_tree().create_timer(4.0).timeout
@@ -143,7 +160,10 @@ func _desglose(segundos: float) -> void:
 						unit.nav.avoidance_enabled = saved[unit][1]
 			saved.clear()
 			return
-		for unit: Enemy in get_tree().get_nodes_in_group(&"enemies"):
+		for n: Node in get_tree().get_nodes_in_group(&"enemies"):
+			var unit := n as Enemy
+			if unit == null:
+				continue
 			saved[unit] = [unit.process_mode, unit.nav != null and unit.nav.avoidance_enabled]
 			unit.process_mode = Node.PROCESS_MODE_DISABLED
 			if unit.nav:
@@ -206,6 +226,103 @@ func _cripta() -> void:
 		_lanzar(p, fin)
 		_fila("combate " + q, await GfxQuality.benchmark(8.0))
 
+## Una sala (la de entrada) por estrato del Abismo.
+func _estratos() -> void:
+	_anotar("\n== mazmorras por estrato")
+	for def: StratumDefinition in Database.all(&"stratum"):
+		cartel.text = "Midiendo estrato %d" % def.index
+		await SceneRouter.goto_dungeon({&"id": &"abismo", &"active": true, &"seed": 7, &"stratum": def.index,
+			&"stratum_id": def.id, &"depth": 1, &"modifiers": []})
+		World.current.player.combatant.benchmark_protected = true
+		_libre("alto", false)
+		await get_tree().create_timer(3.0).timeout
+		var hero := World.current.player
+		create_tween().tween_property(hero, "look_yaw", hero.look_yaw + TAU, 4.0)
+		_fila("estrato %d" % def.index, await GfxQuality.benchmark(4.0))
+
+func _comparar() -> void:
+	var version: String = ProjectSettings.get_setting("application/config/version")
+	var old := anterior(salida.get_base_dir(), version)
+	_anotar("\n== comparación con la versión anterior")
+	if old == "":
+		_anotar("Sin informe de una versión anterior en " + ProjectSettings.globalize_path(salida.get_base_dir()))
+		return
+	var antes := FileAccess.get_file_as_string(old)
+	_anotar("Contra %s (versión %s). SUBIÓ o BAJÓ: cambio de más del %d %%." % [old.get_file(), version_de(antes), roundi(UMBRAL * 100)])
+	for line in comparar(antes, "\n".join(texto)):
+		_anotar(line)
+
+static func version_de(informe: String) -> String:
+	var found := RegEx.create_from_string("Arcane: Abyss ([0-9.]+)").search(informe)
+	return found.get_string(1) if found else ""
+
+static func _numero(version: String) -> int:
+	var n := 0
+	for i in 3:
+		n = n * 1000 + (int(version.get_slice(".", i)) if i < version.get_slice_count(".") else 0)
+	return n
+
+## El informe completo más nuevo de la mayor versión menor que `version`. "" si no hay.
+static func anterior(dir: String, version: String) -> String:
+	var best := ""
+	var best_key := Vector2i(-1, -1)
+	for file in DirAccess.get_files_at(dir):
+		if file.get_extension() != "txt":
+			continue
+		var path := dir.path_join(file)
+		var data := FileAccess.get_file_as_string(path)
+		var v := version_de(data)
+		if v == "" or _numero(v) >= _numero(version) or not data.strip_edges().ends_with("FIN"):
+			continue
+		var key := Vector2i(_numero(v), FileAccess.get_modified_time(path))
+		if key > best_key:
+			best = path
+			best_key = key
+	return best
+
+## {"sección / escena": {fps, bajo, vram, ram}}. Los informes viejos no traen RAM por fila (-1).
+static func leer(informe: String) -> Dictionary:
+	var row := RegEx.create_from_string("^(.+?)\\s+([0-9.]+) fps.*?peor 1%\\s+([0-9.]+)")
+	var vram := RegEx.create_from_string("VRAM (\\d+) MB")
+	var ram := RegEx.create_from_string("RAM usada (\\d+) MB")
+	var out := {}
+	var section := ""
+	for line in informe.split("\n"):
+		if line.begins_with("== "):
+			section = line.substr(3).get_slice(" (", 0).strip_edges()
+			continue
+		var m := row.search(line)
+		if m == null or section == "":
+			continue
+		var v := vram.search(line)
+		var r := ram.search(line)
+		out["%s / %s" % [section, m.get_string(1).strip_edges()]] = {"fps": float(m.get_string(2)), "bajo": float(m.get_string(3)),
+			"vram": float(v.get_string(1)) if v else -1.0, "ram": float(r.get_string(1)) if r else -1.0}
+	return out
+
+static func marca(antes: float, ahora: float) -> String:
+	if antes <= 0.0 or ahora < 0.0:
+		return "s/d"
+	var change := (ahora - antes) / antes
+	return "SUBIÓ" if change > UMBRAL else ("BAJÓ" if change < -UMBRAL else "igual")
+
+static func comparar(antes: String, ahora: String) -> PackedStringArray:
+	var old := leer(antes)
+	var new := leer(ahora)
+	var out := PackedStringArray(["%-34s | %-22s | %-22s | %-24s | %-24s" % ["escena", "fps", "1 % bajo", "RAM MB", "VRAM MB"]])
+	for key: String in new:
+		if not old.has(key):
+			continue
+		var cells: Array = [key]
+		for what: String in ["fps", "bajo", "ram", "vram"]:
+			var a: float = old[key][what]
+			var b: float = new[key][what]
+			cells.append("%s → %s %s" % [str(roundi(a)) if a >= 0.0 else "-", str(roundi(b)) if b >= 0.0 else "-", marca(a, b)])
+		out.append("%-34s | %-22s | %-22s | %-24s | %-24s" % cells)
+	if out.size() == 1:
+		out.append("Ninguna escena en común.")
+	return out
+
 func _lanzar(p: Player, fin: int) -> void:
 	var i := 0
 	while Time.get_ticks_msec() < fin:
@@ -221,15 +338,16 @@ func _fila(nombre: String, r: Dictionary) -> void:
 		get_tree().quit(1)
 		return
 	var asleep := 0
-	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
-		if enemy.sleep_since >= 0.0:
+	for n: Node in get_tree().get_nodes_in_group(&"enemies"):
+		var enemy := n as Enemy
+		if enemy and enemy.sleep_since >= 0.0:
 			asleep += 1
 	_anotar("Patrullas suspendidas %d · proyectiles activos %d" % [asleep,get_tree().get_node_count_in_group(&"spell_projectiles")])
 	_anotar("Enemigos cargados %d · límite de shader %d" % [get_tree().get_node_count_in_group(&"enemies"), ProjectSettings.get_setting("rendering/limits/global_shader_variables/buffer_size")])
-	_anotar("%-16s %6.1f fps · peor 1%% %6.1f · GPU %5.1f ms · CPU %4.1f ms · escala %.2f · dibujos %d · %.2f M tris · VRAM %d MB · mínimo %.1f fps · %s" % [nombre,
+	_anotar("%-16s %6.1f fps · peor 1%% %6.1f · GPU %5.1f ms · CPU %4.1f ms · escala %.2f · dibujos %d · %.2f M tris · VRAM %d MB · RAM usada %d MB · mínimo %.1f fps · %s" % [nombre,
 		r.avg_fps, r.low_1_fps, r.gpu_ms, r.cpu_ms, r.escala, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
 		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6,
-		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576, r.min_fps, memoria()])
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576, (OS.get_memory_info().physical - OS.get_memory_info().available) / 1048576, r.min_fps, memoria()])
 
 ## El contador del motor solo existe en builds de depuración; en el juego instalado, lo que sí informa.
 static func memoria() -> String:

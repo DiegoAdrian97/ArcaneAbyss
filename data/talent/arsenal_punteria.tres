@@ -1,17 +1,15 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_qbid0"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_qbid0")
+script = ExtResource("1_u56e4")
 school = &"arsenal"
 tier = 1
 max_rank = 5
 requires = Array[StringName]([&"arsenal_filo_entrenado"])
-stats_per_rank = Dictionary[StringName, float]({
-&"critico_prob": 3.0
-})
-icon_path = "res://assets/textures/iconos/talento_arsenal_punteria.png"
+stats_per_rank = Dictionary[StringName, float]({&"critico_prob": 2.0, &"critico_dano": 4.0})
+motif = &"ojo"
 id = &"arsenal_punteria"
 display_name = "Puntería"
-description = "+3 % de crítico por rango."
+description = "+2 % de crítico y +4 % de daño crítico por rango."

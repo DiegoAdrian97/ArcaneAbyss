@@ -16,6 +16,7 @@ const PALETTE := {
 	&"veneno": [Color("b9e85a"), Color("6fbf1f"), Color("173a05")],
 	&"sangre": [Color("e8483a"), Color("a81410"), Color("3a0303")],
 	&"zarza": [Color("8f8a4a"), Color("3f5a22"), Color("4a3620")],
+	&"flor": [Color("fff4d0"), Color("ff8fc8"), Color("7a2a5a")],
 	&"fisico": [Color("ffffff"), Color("d8d4c8"), Color("3a3832")]}
 const MAX_LIGHTS := 14
 const MAX_TRANSIENT := 48

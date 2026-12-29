@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"mente"
+tier = 0
+max_rank = 5
+stats_per_rank = Dictionary[StringName, float]({&"reduccion_enfriamiento": 2.0})
+motif = &"onda"
+id = &"mente_calma"
+display_name = "Calma"
+description = "2 % menos de recarga por rango."

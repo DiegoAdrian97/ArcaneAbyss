@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"ilusion"
+tier = 3
+max_rank = 1
+requires = Array[StringName]([&"ilusion_engano"])
+flags = Array[StringName]([&"t_ilusion_distrae"])
+motif = &"mascara"
+id = &"ilusion_distrae"
+display_name = "Distraídos"
+description = "+30 % contra aturdidos."

@@ -115,7 +115,7 @@ func resolve(hit: HitInfo) -> HitResult:
 			r.crit = true
 			var cd := s.stats.get_stat(&"critico_dano")
 			amount *= (cd if cd > 0.0 else 150.0) / 100.0
-		amount *= _source_bonus(s, t, hit)
+		amount *= _source_bonus(s, t, hit) * TalentHooks.boost(s, t, hit)
 	var echo := hit.tags.has(&"eco") # parte de un golpe que ya trae estos bonos
 	if s and s.gear and not dot and not echo:
 		amount *= s.gear.boost(t, hit)
@@ -132,6 +132,8 @@ func resolve(hit: HitInfo) -> HitResult:
 
 	if t.gear:
 		amount = t.gear.taken(hit, amount)
+	if not dot:
+		amount = TalentHooks.taken(s, t, hit, amount)
 
 	var before := amount
 	if hit.element == &"fisico":
@@ -264,6 +266,7 @@ func _react(src: Combatant, t: Combatant, h: HitInfo, damage: float) -> void:
 			SpellArea.singularity(src, fx, at, 4.0, 4.0, 2.0, 0.12)
 		&"incendio":
 			SpellVfx.gear_burst(&"fuego", at, 5.0)
+			Wildfire.ignite(at, at - src.world_position(), damage * 0.12)
 			for foe: Combatant in nearby(t, at, 5.0).slice(0, 5):
 				foe.apply_status(&"quemado", 4.0, damage * 0.12, src)
 		&"pesadilla":
@@ -272,7 +275,7 @@ func _react(src: Combatant, t: Combatant, h: HitInfo, damage: float) -> void:
 				if not foe.boss:
 					foe.apply_status(&"aturdido", 1.5, 1.0, src)
 					if foe.body() is Enemy:
-						(foe.body() as Enemy).mind_control(false)
+						MindEffect.apply(foe.body() as Enemy, MindEffect.FEAR, src)
 		&"deterioro":
 			for id in [&"sangrado", &"envenenado"]:
 				if t.has_status(id):

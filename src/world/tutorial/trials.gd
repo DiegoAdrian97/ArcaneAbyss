@@ -12,11 +12,22 @@ const DAGGERS := {&"arma_principal": &"daga_hierro", &"arma_secundaria": &"daga_
 const KATANA := {&"arma_principal": &"katana"}
 const GREAT := {&"arma_principal": &"mandoble", &"arma_secundaria": &""}
 
+## Primeros pasos, iguales para todas: golpear, juntar el recurso, elegir la técnica, ponerla en Q y usarla.
+## `id` marca qué resaltan el HUD y el Grimorio; `mana` es con cuánto recurso arranca el paso.
+const HIT := {"id": &"golpear", "text": "Golpeá con tu arma", "hint": "Apuntale y apretá {atacar}.", "say": "Primero lo primero: pegale.",
+	"cond": "hit", "n": 3, "foes": [["esbirro_oseo", 1]], "hp": 4.0, "demo": ["attack_a", "fisico"]}
+const PICK := {"id": &"grimorio", "text": "Elegí tu primera técnica", "hint": "Abrí el Grimorio con {grimorio}.",
+	"say": "Ya pegás. Ahora elegí qué más sabés hacer.", "cond": "grimorio", "n": 1}
+const EQUIP := {"id": &"equipar", "text": "Ponela en la casilla Q", "hint": "En el Grimorio, tocá la casilla resaltada o apretá {habilidad_q}.",
+	"say": "Lo que no tenés a mano no existe.", "cond": "equip_q", "n": 1}
+const USE := {"id": &"usar", "text": "Usá tu técnica contra el enemigo", "hint": "Cerrá el Grimorio, apuntale y apretá {habilidad_q}.",
+	"say": "Ahora mostrame.", "cond": "cast", "n": 2, "foes": [["esbirro_oseo", 1]], "hp": 6.0}
+
 const TRIALS := {
 	"Guerrero": {"title": "La prueba del acero", "npc": &"instructor_guerrero", "prize": &"prueba_guerrero",
 		"end": "Aguantaste. Esto era mío; ahora es tuyo.", "steps": [
-		{"text": "Juntá furia a golpes", "hint": "Golpeá con {atacar}. Cada golpe te enciende.", "say": "La furia no se pide. Se gana pegando. Mirá.",
-			"cond": "hit", "n": 5, "foes": [["esbirro_oseo", 2]], "demo": ["attack_a", "fisico"]},
+		HIT, {"id": &"recurso", "text": "Juntá furia", "hint": "Seguí golpeando con {atacar}: la barra de furia sube.",
+			"say": "La furia no se pide. Se gana pegando. Mirá.", "cond": "hit", "n": 5, "mana": 0.0, "foes": [["esbirro_oseo", 2]], "hp": 3.0, "demo": ["attack_a", "fisico"]}, PICK, EQUIP, USE,
 		{"text": "Bloqueá y contraatacá", "hint": "Mantené {secundario} y, apenas pare el golpe, respondé con {atacar}.",
 			"say": "Primero el hierro, después la respuesta. En ese orden.", "cond": "counter", "n": 2, "foes": [["bandolero", 1]], "hp": 2.0, "demo": ["block", "fisico"]},
 		{"text": "Interrumpí un ataque", "hint": "Cuando levante el arma, pegale antes de que baje: {atacar}.",
@@ -32,8 +43,8 @@ const TRIALS := {
 	]},
 	"Asesino": {"title": "El contrato silencioso", "npc": &"instructor_asesino", "prize": &"prueba_asesino",
 		"end": "Contrato cumplido. Sin ruido, como me gusta.", "arms": DAGGERS, "steps": [
-		{"text": "Usá las dos dagas", "hint": "Golpeá rápido con {atacar}. Alternan solas.", "say": "Dos hojas. Una distrae, la otra cobra.",
-			"cond": "arma", "n": 6, "foes": [["esbirro_oseo", 2]], "demo": ["attack_a", "fisico"]},
+		HIT, {"id": &"recurso", "text": "Cuidá la energía", "hint": "Seguí golpeando con {atacar}: las técnicas gastan energía y vuelve sola.",
+			"say": "Dos hojas. Una distrae, la otra cobra.", "cond": "arma", "n": 6, "mana": 0.0, "foes": [["esbirro_oseo", 2]], "hp": 3.0, "demo": ["attack_a", "fisico"]}, PICK, EQUIP, USE,
 		{"text": "Desplazate rápido", "hint": "Apretá {esquivar} mientras te movés. Nunca te quedes plantado.",
 			"say": "El que se queda quieto, paga.", "cond": "dash", "n": 3, "foes": [["bandolero", 1]], "demo": ["dodge", "fisico"]},
 		{"text": "Veneno y sangrado", "hint": "{habilidad_q} tira la aguja con veneno. {habilidad_e} corta y deja sangrando.",
@@ -50,6 +61,8 @@ const TRIALS := {
 	]},
 	"Ninja": {"title": "El camino de las sombras", "npc": &"instructor_ninja", "prize": &"prueba_ninja",
 		"end": "Entraste y saliste. Nadie va a saber que estuviste.", "arms": KATANA, "steps": [
+		HIT, {"id": &"recurso", "text": "Juntá ki", "hint": "Seguí golpeando con {atacar}: cada corte junta ki.",
+			"say": "El ki se gana cortando.", "cond": "arma", "n": 4, "mana": 0.0, "foes": [["esbirro_oseo", 2]], "hp": 3.0, "demo": ["attack_a", "fisico"]}, PICK, EQUIP, USE,
 		{"text": "Entrá en sigilo", "hint": "{habilidad_q} tira la cortina de humo y dejan de verte.", "say": "Primero desaparecé. Después decidí.",
 			"cond": "move:1", "n": 1, "tech": [1], "foes": [["bandolero", 1]], "frozen": true, "demo": ["cast", "arcano"]},
 		{"text": "Leé su campo de visión", "hint": "El cono del suelo es lo que ve. Llegá a su espalda sin pisarlo.",
@@ -68,8 +81,8 @@ const TRIALS := {
 	]},
 	"Arcano": {"title": "El despertar elemental", "npc": &"instructor_arcano", "prize": &"prueba_arcano",
 		"end": "Fascinante. No explotó nada que me importara.", "steps": [
-		{"text": "Cuidá el maná", "hint": "Acertá con {atacar}: el disparo del arma te devuelve maná.", "say": "Todo hechizo se paga. El arma es cómo cobrás.",
-			"cond": "basic", "n": 6, "foes": [["esbirro_oseo", 2]], "hp": 2.0, "demo": ["cast", "arcano"]},
+		HIT, {"id": &"recurso", "text": "Juntá maná", "hint": "Acertá con {atacar}: el disparo del arma te devuelve maná.",
+			"say": "Todo hechizo se paga. El arma es cómo cobrás.", "cond": "basic", "n": 6, "mana": 0.0, "foes": [["esbirro_oseo", 2]], "hp": 3.0, "demo": ["cast", "arcano"]}, PICK, EQUIP, USE,
 		{"text": "Canalizá un torrente", "hint": "Mantené {habilidad_q} apuntando al enemigo.", "say": "No lo tires. Sostenelo.",
 			"cond": "tech:stream", "n": 5, "tech": [3], "foes": [["guardia_orden", 1]], "hp": 4.0, "demo": ["cast_big", "hielo"]},
 		{"text": "Fuego y hielo", "hint": "{habilidad_q} tira fuego y {habilidad_e} tira hielo. Acertá con los dos.",
@@ -87,8 +100,8 @@ const TRIALS := {
 	]},
 	"Mentalista": {"title": "Más allá de la percepción", "npc": &"instructor_mentalista", "prize": &"prueba_mentalista",
 		"end": "Ya no mirás como antes. Se te nota.", "steps": [
-		{"text": "Juntá concentración", "hint": "Acertá con {atacar}: cada impacto te concentra.", "say": "Antes de mover algo, quedate quieto por dentro.",
-			"cond": "basic", "n": 5, "foes": [["esbirro_oseo", 2]], "hp": 2.0, "demo": ["cast", "arcano"]},
+		HIT, {"id": &"recurso", "text": "Juntá concentración", "hint": "Acertá con {atacar}: cada impacto te concentra.",
+			"say": "Antes de mover algo, quedate quieto por dentro.", "cond": "basic", "n": 5, "mana": 0.0, "foes": [["esbirro_oseo", 2]], "hp": 3.0, "demo": ["cast", "arcano"]}, PICK, EQUIP, USE,
 		{"text": "Levitá a un enemigo", "hint": "Apuntale y soltá {habilidad_q}.", "say": "Sin pies en el suelo, nadie es valiente.",
 			"cond": "effect:lift", "n": 2, "tech": [1], "foes": [["bandolero", 1]], "hp": 4.0, "demo": ["cast", "gravedad"]},
 		{"text": "Juntalos con gravedad", "hint": "Poné el pozo en el medio con {habilidad_q}.", "say": "Todo cae hacia donde vos digas.",
@@ -105,8 +118,8 @@ const TRIALS := {
 	]},
 	"Druida": {"title": "El pacto de las raíces", "npc": &"instructor_druida", "prize": &"prueba_druida",
 		"end": "El bosque te anotó. Para bien.", "steps": [
-		{"text": "Juntá maná peleando", "hint": "Acertá con {atacar}: cada golpe te devuelve savia.", "say": "El monte da cuando le das algo, gurí.",
-			"cond": "basic", "n": 6, "foes": [["esbirro_oseo", 2]], "hp": 2.0, "demo": ["cast", "arcano"]},
+		HIT, {"id": &"recurso", "text": "Juntá maná peleando", "hint": "Acertá con {atacar}: cada golpe te devuelve savia.",
+			"say": "El monte da cuando le das algo, gurí.", "cond": "basic", "n": 6, "mana": 0.0, "foes": [["esbirro_oseo", 2]], "hp": 3.0, "demo": ["cast", "arcano"]}, PICK, EQUIP, USE,
 		{"text": "Curá a un aliado", "hint": "El aldeano está herido. Curalo con {habilidad_q}.", "say": "Primero el que está al lado. Siempre.",
 			"cond": "heal", "n": 2, "tech": [1], "villagers": 1, "wounded": true, "demo": ["cast", "arcano"]},
 		{"text": "Atrapalos con raíces", "hint": "Apuntá al suelo y soltá {habilidad_q}.", "say": "Las raíces no corren, pero llegan.",

@@ -6,6 +6,10 @@ extends Node
 ## Efectos (diálogos y pasos): [{type: quest_start|quest_skip|choice|flag|reputation|resource|item|item_remove|rune|xp|notify|open, id, value}] (flag sin value = true).
 ## Condiciones: [{type: quest_state|quest_step|flag|level_min|rune|reputation_min|decision|resource_min, id, value, not}].
 
+const Trials := preload("res://src/world/tutorial/trials.gd")
+## Pasos de m2 antes de sacar la forja, el primer lanzamiento y los frascos (para partidas viejas).
+const M2_OLD: Array[StringName] = [&"llegar", &"cazar", &"tocar", &"crear_hechizo", &"lanzar", &"elementos", &"informar"]
+
 ## Orden de un diálogo para la prueba de clase: empezar, rama u omitir.
 signal trial_requested(what: StringName)
 
@@ -60,9 +64,23 @@ func current_step(id: StringName) -> QuestStep:
 func progress(id: StringName) -> int:
 	return int(_c.quests.get(id, {}).get(&"progress", 0))
 
+## Falso hasta terminar u omitir la prueba de clase: mientras tanto nadie ofrece otra cosa.
+func tutorial_done() -> bool:
+	return not GameSession.flag(&"tutorial_pendiente", false)
+
+func finish_tutorial() -> void:
+	if tutorial_done():
+		return
+	# Quien omite no queda desarmado: la primera técnica va sola a la Q.
+	if Trials.TRIALS.has(_c.hero_class) and StringName(_c.loadout.get(&"q", &"")) == &"":
+		_c.loadout[&"q"] = SpellFactory.Kit.key(_c.hero_class, 0)
+		EventBus.loadout_changed.emit()
+	GameSession.set_flag(&"tutorial_pendiente", false)
+	check_auto_start()
+
 func can_start(id: StringName) -> bool:
 	var q := Database.get_def(&"quest", id) as QuestDefinition
-	if q == null:
+	if q == null or (id != &"m1_despertar" and not tutorial_done()):
 		return false
 	var s := state(id)
 	if s != &"" and not (q.repeatable and s == &"completada"):
@@ -77,6 +95,8 @@ func start(id: StringName) -> bool:
 	_c.quests[id] = {&"state": &"activa", &"step": 0, &"progress": 0}
 	if id == &"m1_despertar":
 		GameSession.set_flag(&"m1_v2", true)
+	elif id == &"m2_fractura":
+		GameSession.set_flag(&"m2_v2", true)
 	if (Database.get_def(&"quest", id) as QuestDefinition).main: # la historia va primera en el seguimiento
 		var rest := _c.quests.duplicate()
 		_c.quests.clear()
@@ -88,6 +108,8 @@ func start(id: StringName) -> bool:
 
 func check_auto_start() -> void:
 	ClassTrial.restore_loan()
+	_migrate_inicio() # antes que el Despertar: terminarlo ya no puede arrancar m2 solo
+	_migrate_m2()
 	_migrate_despertar()
 	for q: QuestDefinition in Database.all(&"quest"):
 		if not q.auto_start:
@@ -98,6 +120,35 @@ func check_auto_start() -> void:
 			start(q.id)
 		elif not ready and _c.quests.get(q.id) == {&"state": &"activa", &"step": 0, &"progress": 0}:
 			_c.quests.erase(q.id)
+
+## Una vez por partida: ¿le falta el tutorial? Quien ya andaba por m2 o por el nivel 3, no.
+func _migrate_inicio() -> void:
+	if GameSession.flag(&"inicio_v2", false) or not Trials.TRIALS.has(_c.hero_class):
+		return
+	GameSession.set_flag(&"inicio_v2", true)
+	# Los primeros pasos corren el índice guardado de una prueba a medias.
+	var at := int(GameSession.flag(&"prueba_paso", 0))
+	if at > 0:
+		GameSession.set_flag(&"prueba_paso", at + (5 if _c.hero_class == "Ninja" else 4))
+	if not (GameSession.flag(&"prueba_hecha", false) or GameSession.flag(&"prueba_omitida", false) \
+			or state(&"m2_fractura") != &"" or _c.level >= 3):
+		GameSession.set_flag(&"tutorial_pendiente", true)
+
+## Quien estaba en un paso borrado de m2 pasa al siguiente que existe.
+func _migrate_m2() -> void:
+	if state(&"m2_fractura") != &"activa" or GameSession.flag(&"m2_v2", false):
+		return
+	GameSession.set_flag(&"m2_v2", true)
+	var old: int = _c.quests[&"m2_fractura"][&"step"]
+	var steps := (Database.get_def(&"quest", &"m2_fractura") as QuestDefinition).steps
+	for i in range(old, M2_OLD.size()):
+		for n in steps.size():
+			if (steps[n] as QuestStep).id == M2_OLD[i]:
+				if n != old:
+					_c.quests[&"m2_fractura"][&"step"] = n
+					_c.quests[&"m2_fractura"][&"progress"] = 0
+					_enter_step(&"m2_fractura")
+				return
 
 ## Partidas a medias del Despertar largo (11 pasos): los primeros se corresponden y, con el arma en la mano, ya terminó.
 func _migrate_despertar() -> void:

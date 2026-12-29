@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"sombra"
+tier = 1
+max_rank = 5
+requires = Array[StringName]([&"sombra_noche"])
+stats_per_rank = Dictionary[StringName, float]({&"vel_mov": 3.0, &"dano_arma_pct": 4.0})
+motif = &"flecha"
+id = &"sombra_sinsombra"
+display_name = "Sin sombra"
+description = "+3 % de movimiento y +4 % de daño de arma por rango."

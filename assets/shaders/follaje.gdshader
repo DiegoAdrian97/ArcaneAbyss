@@ -11,6 +11,8 @@ uniform float esfericidad : hint_range(0.0, 1.0) = 0.85;
 uniform float viento = 1.0;
 uniform float corte = 0.45;
 uniform float variacion = 1.0;
+uniform float caduca = 1.0; // 0 en lo que no cambia con la estación
+uniform float fin = 0.0; // matas: distancia a la que ya no quedan (0 = nunca)
 
 varying vec3 w_pos;
 varying float up_leaf;
@@ -32,6 +34,9 @@ void vertex() {
 	vec3 dir = vec3(g_viento.x, 0.0, g_viento.y);
 	VERTEX += dir * (sway * 0.6 + gust * g_viento.w) * w * 0.22;
 	VERTEX += vec3(1.0, 0.6, 1.0) * sin(TIME * 5.5 + dot(VERTEX, vec3(3.1, 2.3, 4.7))) * (0.012 + 0.023 * gust) * w;
+	}
+	if (fin > 0.0) {
+		VERTEX = mix(root, VERTEX, 1.0 - smoothstep(fin * 0.78, fin, distance(root, CAMERA_POSITION_WORLD)));
 	}
 	w_pos = VERTEX;
 	up_leaf = NORMAL.y * 0.9;
@@ -55,6 +60,10 @@ void fragment() {
 	float tips = smoothstep(0.4, 1.0, interior) * smoothstep(0.45, 0.8, canopy.a);
 	alb *= mix(vec3(1.0), vec3(1.22, 1.12, 0.79), tips);
 	float rough = 0.9 - tips * 0.13;
+	// Las hojas se caen en manchones fijos de la copa.
+	float suelta = fract(ruido(UV * 1.7 + w_pos.y * 0.03).b * 9.0 + canopy.g * 3.0);
+	ALPHA *= step(hojas_caidas(caduca), suelta);
+	alb = hoja_estacion(alb, caduca, canopy.a);
 	float cover;
 	accumulate(w_pos, up_leaf, 1.0, 0.85, alb, rough, cover);
 	alb *= 1.0 - g_humedad * 0.25;

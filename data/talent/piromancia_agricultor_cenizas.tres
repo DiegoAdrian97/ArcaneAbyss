@@ -1,18 +1,16 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_ib5uu"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_ib5uu")
+script = ExtResource("1_u56e4")
 school = &"piromancia"
 tier = 2
 max_rank = 3
 exclusive_group = &"fuego_estilo"
-stats_per_rank = Dictionary[StringName, float]({
-&"dano_area_pct": 8.0,
-&"duracion_pct": 8.0
-})
-icon_path = "res://assets/textures/iconos/talento_piromancia_agricultor_cenizas.png"
+stats_per_rank = Dictionary[StringName, float]({&"dano_area_pct": 8.0, &"duracion_pct": 8.0})
+flags = Array[StringName]([&"t_piro_agr"])
+motif = &"nube"
 id = &"piromancia_agricultor_cenizas"
 display_name = "Agricultor de cenizas"
-description = "Áreas +8 % de daño y duración por rango. Excluye Artillero ígneo."
+description = "Áreas +8 % de daño y duración. Tus novas de fuego queman 4 s."

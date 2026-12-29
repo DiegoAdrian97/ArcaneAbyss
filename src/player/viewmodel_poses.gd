@@ -20,12 +20,23 @@ const STROKES := {
 	"collapse": Vector3(0.24, -0.24, 0.47)
 }
 static var gestures := {}
+## Cuatro preparaciones bien distintas [mano, muñeca]: por arriba, al costado, desde abajo y cruzada al pecho.
+## Dos técnicas vecinas de una clase nunca caen en la misma.
+const VARIANTS := [
+	[Vector3(-0.04, 0.16, 0.02), Vector3(48, 0, 0)], [Vector3(0.14, 0.02, 0.0), Vector3(0, 46, 24)],
+	[Vector3(-0.02, -0.12, -0.06), Vector3(-42, -12, 0)], [Vector3(-0.3, 0.06, 0.06), Vector3(14, -30, -58)]]
+
+static func variant_of(idx: int) -> int:
+	return posmod(idx, VARIANTS.size())
 
 static func lookup(clip: StringName) -> Dictionary:
 	return gestures.get(clip, CLIPS.get(clip, {}))
 
 static func gesture(s: SpellSpec, charging := false) -> StringName:
 	var prefix := "spell_charge_" if charging else "cast_"
+	var own := Firma.gesto(s)
+	if not own.is_empty():
+		return _firma(s, own, prefix, charging)
 	if not STROKES.has(s.technique):
 		return StringName(prefix + String(s.element) if charging else CombatController.CAST_CLIPS % [s.element, s.form])
 	var clip := StringName(prefix + String(s.element) + "_" + String(s.key))
@@ -51,9 +62,37 @@ static func gesture(s: SpellSpec, charging := false) -> StringName:
 		keys.append([0.36 if heavy else 0.28, "out", end, strike, grip])
 		keys.append([0.63, "inout", end + Vector3(-side * 0.035, -0.035, 0.055), strike * 0.8, grip])
 		keys.append([1.0, "inout", null, null])
+	var v: Array = VARIANTS[variant_of(idx)]
+	start += Vector3(side * (v[0] as Vector3).x, (v[0] as Vector3).y, (v[0] as Vector3).z)
+	wind += Vector3((v[1] as Vector3).x, side * (v[1] as Vector3).y, side * (v[1] as Vector3).z)
+	keys[keys.size() - 1][2] = start if charging else null
+	keys[keys.size() - 1][3] = wind if charging else null
+	if not charging:
+		keys[1][2] = start
+		keys[1][3] = wind
 	gestures[clip] = {"hold": charging}
 	gestures[clip]["r" if side > 0 else "l"] = keys
 	return clip
+## Gesto propio de una técnica con firma (Firma.armar_gesto).
+static func _firma(s: SpellSpec, own: Dictionary, prefix: String, charging: bool) -> StringName:
+	var clip := StringName("%sfirma_%s" % [prefix, s.key])
+	if not gestures.has(clip):
+		var keys: Array = own["carga" if charging else "golpe"]
+		var other := Firma.espejar(keys)
+		var data := {"hold": charging, "firma": true}
+		match own.lado:
+			"l": data.l = other
+			"ambas", "pie":
+				data.r = keys
+				data.l = other
+				data.dos = true
+			"escudo":
+				data.l = other
+				data.sin_escudo = keys
+			_: data.r = keys
+		gestures[clip] = data
+	return clip
+
 ## Tablas de animación en espacio de cámara (x derecha, y arriba, -z adelante).
 ## Mano: +Y es el eje del arma, -Z el filo/nudillos. Rotaciones en grados.
 ## Clave de clip: [t 0..1, curva, posición, rotación, dedos?]. Posición null = pose base del arma.

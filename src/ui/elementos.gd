@@ -35,19 +35,49 @@ func _init() -> void:
 func setup(d: Dictionary) -> void:
 	super(d)
 	_table = d.get("mesa") as ElementTable
+	title = "Los seis elementos" if _mine().size() == 6 else "Tus elementos"
 	_done = StringName(d.get("probado", &""))
-	selected = _done if _done != &"" else ElementTable.next()
-	if selected == &"":
-		selected = SpellFactory.ELEMENTS[0]
+	selected = _done if _done != &"" else _next()
+	if selected == &"" and not _mine().is_empty():
+		selected = _mine()[0]
+
+## Los elementos que tu clase usa: los otros no se te muestran ni te los piden.
+func _mine() -> Array:
+	return TalentService.elements_of(GameSession.character.hero_class)
+
+func _next() -> StringName:
+	for e: StringName in _mine():
+		if not ElementTable.tried(e):
+			return e
+	return &""
+
+## Con los tuyos probados, lo que falte de la mesa se da por visto.
+func _finish() -> void:
+	if is_instance_valid(_table) and ElementTable.next() != &"":
+		_table.skip()
+
+## Un Guerrero no conjura: se lo decimos y la mesa queda hecha.
+func _nothing() -> void:
+	body.add_child(UiKit.wrap_label("Lo tuyo no lleva elementos: peleás con el acero. No hace falta que pruebes los frascos.", UiKit.H3))
+	var end := UiKit.button("Entendido", func() -> void:
+		_finish()
+		close())
+	end.name = "seguir"
+	body.add_child(end)
 
 func _fill() -> void:
+	if _mine().is_empty():
+		_nothing()
+		return
+	if _next() == &"" and _done != &"":
+		_finish()
 	var row := UiKit.hbox(40)
 	row.size_flags_vertical = SIZE_EXPAND_FILL
 	body.add_child(row)
 	var list := UiKit.vbox(6)
 	list.custom_minimum_size.x = 380
 	row.add_child(list)
-	for e in SpellFactory.ELEMENTS:
+	for e: StringName in _mine():
 		var rune := Database.get_def(&"rune", e) as RuneDefinition
 		var line := UiKit.hbox(12)
 		line.add_child(UiIcon.rune(e, 46.0, rune.color))
@@ -93,7 +123,7 @@ func _card() -> Control:
 	if not is_instance_valid(_table):
 		return col
 	var acts := UiKit.hbox(16)
-	var next := ElementTable.next()
+	var next := _next()
 	if _done != &"" and next != &"" and next != selected:
 		var go := UiKit.button("Seguir con %s" % (Database.get_def(&"rune", next) as RuneDefinition).display_name.to_lower(), func() -> void:
 			_done = &""
@@ -101,7 +131,7 @@ func _card() -> Control:
 		go.name = "seguir"
 		acts.add_child(go)
 	elif _done != &"" and next == &"":
-		var end := UiKit.button("Listo: contale a Ysra", close)
+		var end := UiKit.button("Listo", close)
 		end.name = "seguir"
 		acts.add_child(end)
 	var again := ElementTable.tried(selected)

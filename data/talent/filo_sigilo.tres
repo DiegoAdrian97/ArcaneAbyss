@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"filo"
+tier = 2
+max_rank = 3
+exclusive_group = &"filo_estilo"
+stats_per_rank = Dictionary[StringName, float]({&"critico_dano": 5.0})
+flags = Array[StringName]([&"t_filo_sigilo"])
+motif = &"luna"
+id = &"filo_sigilo"
+display_name = "Sin testigos"
+description = "Atacando desde el sigilo: +25 % de daño. +5 % de daño crítico por rango."

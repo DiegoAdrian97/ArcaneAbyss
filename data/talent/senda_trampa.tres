@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"senda"
+tier = 3
+max_rank = 1
+requires = Array[StringName]([&"senda_oculto"])
+flags = Array[StringName]([&"t_senda_trampa"])
+motif = &"red"
+id = &"senda_trampa"
+display_name = "Trampero"
+description = "Trampas (Abrojos): +30 % de daño y +25 % de radio."

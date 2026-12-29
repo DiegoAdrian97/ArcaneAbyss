@@ -6,9 +6,10 @@
 script = ExtResource("1_u56e4")
 school = &"arsenal"
 tier = 3
+max_rank = 1
 requires = Array[StringName]([&"arsenal_punteria"])
 flags = Array[StringName]([&"golpe_runico"])
-icon_path = "res://assets/textures/iconos/talento_arsenal_runas_filo.png"
+motif = &"espiral"
 id = &"arsenal_runas_filo"
 display_name = "Golpe rúnico"
-description = "Tus golpes marcan al enemigo."
+description = "Tus golpes de arma marcan al enemigo."

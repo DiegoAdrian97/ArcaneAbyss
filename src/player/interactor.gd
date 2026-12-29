@@ -53,7 +53,11 @@ static func gesture_for(thing: Node) -> StringName:
 	for word: String in ["Juntar", "Recoger", "Tomar", "Agarrar", "Cortar", "Picar"]:
 		if prompt.begins_with(word):
 			return &"pickup"
-	for word: String in ["Abrir", "Entrar", "Empujar", "Salir", "Bajar", "Tirar", "Activar"]:
+	# Tapas y rejas se levantan con las dos manos.
+	for word: String in ["Abrir el baúl", "Abrir las alforjas", "Levantar"]:
+		if prompt.begins_with(word):
+			return &"chest_open"
+	for word: String in ["Acariciar", "Darle", "Abrir", "Entrar", "Empujar", "Salir", "Bajar", "Tirar", "Activar"]:
 		if prompt.begins_with(word):
 			return &"door"
 	return &""

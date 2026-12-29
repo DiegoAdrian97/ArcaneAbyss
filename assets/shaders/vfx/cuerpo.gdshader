@@ -44,6 +44,13 @@ void fragment() {
 		over(acc, vec3(0.05, 0.11, 0.02), veneno * (0.3 + rim * 0.25));
 		over(acc, vec3(0.12, 0.3, 0.03), veneno * smoothstep(0.58, 0.7, d) * 0.6);
 		over(acc, vec3(0.4, 0.95, 0.12), veneno * vein * beat * 0.75);
+		// corrosión: manchas que se agrandan y se comen la armadura, con el borde ácido
+		float eat = nz3(p * 1.35 + vec3(7.3));
+		float grown = 0.66 - 0.08 * veneno - 0.03 * sin(TIME * 0.8);
+		float hole = smoothstep(grown, grown + 0.02, eat);
+		float lip = smoothstep(grown - 0.035, grown, eat) - hole;
+		over(acc, vec3(0.015, 0.02, 0.0), veneno * hole * 0.92);
+		over(acc, vec3(0.75, 1.3, 0.1), veneno * lip);
 	}
 	if (sangre > 0.001) {
 		float d = nz(vec2(p.x * 1.7 - p.z * 1.4, p.y * 0.22 + TIME * 0.03)).g;

@@ -19,6 +19,9 @@ func available() -> Array[StringName]:
 	return out
 
 func _use(_player: Node) -> bool:
+	if not QuestService.tutorial_done():
+		say("Primero terminá tu prueba de clase.")
+		return true
 	UiManager.open(&"misiones", {"tablon": true, "contratos": available()})
 	vfx(Color(0.8, 0.7, 0.5), 6, 1.4)
 	return true

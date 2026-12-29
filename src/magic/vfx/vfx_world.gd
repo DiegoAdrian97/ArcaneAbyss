@@ -49,6 +49,12 @@ static func status(n: VfxNode, id: StringName, body: VfxBody) -> void:
 				var a := TAU * i / 3.0 + t * 5.0 + age * 1.6
 				return Vector3(cos(a) * 0.3 * k, t * h * 0.95, sin(a) * 0.3 * k))
 			VfxParticles.add(n, &"dark_smoke", &"oscuridad", 0.6 * k, 0.25 * k, 0.6, false, Vector3(0, h * 0.5, 0))
+			VfxElements.darken(n, 2.5 + h, Vector3(0, h * 0.6, 0))
+		&"envenenado": # gotas que chorrean y vapor de lo que corroe
+			VfxParticles.add(n, &"gotas", &"veneno", k, 0.28 * k, 1.0, false, Vector3(0, h * 0.65, 0), {"local": false})
+			VfxParticles.add(n, &"smoke", &"veneno", 0.3 * k, 0.2 * k, 0.3, false, Vector3(0, h * 0.6, 0), {"alpha": 0.35})
+		&"sangrado":
+			VfxParticles.add(n, &"gotas", &"sangre", 0.8 * k, 0.22 * k, 0.8, false, Vector3(0, h * 0.55, 0), {"local": false})
 		&"marcado":
 			var s := VfxElements.sigil(n, &"arcano", 0.28 * k, Vector3(0, h + 0.5, 0))
 			VfxElements.spin(n, s, Vector3.UP, 2.0)
@@ -66,6 +72,9 @@ static func status(n: VfxNode, id: StringName, body: VfxBody) -> void:
 				var t := VfxLib.part(n, &"torus", VfxLib.mat("orb", {&"mode": 2}), &"gravedad", Vector3.ONE * 0.45 * k, Vector3(0, h * (0.35 + 0.38 * i), 0))
 				t.rotation.x = 0.25 - 0.5 * i
 				VfxElements.spin(n, t, Vector3.UP, 4.0 - i * 7.0)
+			VfxParticles.add(n, &"orbit_rocks", &"gravedad", 0.7 * k, 0.6 * k, 0.6, false, Vector3(0, h * 0.4, 0))
+			var warp := VfxLib.part(n, &"sphere", VfxLib.mat("distort", {&"mode": 2}), &"gravedad", Vector3(0.6, 0.55, 0.6) * h, Vector3(0, h * 0.5, 0))
+			warp.set_instance_shader_parameter(&"power", 0.5)
 
 static func freeze(n: VfxNode, height: float) -> void:
 	VfxElements.seed_rng(12)

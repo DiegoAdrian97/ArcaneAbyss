@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"raiz"
+tier = 3
+max_rank = 1
+requires = Array[StringName]([&"raiz_espinas"])
+flags = Array[StringName]([&"t_raiz_forma"])
+motif = &"garra"
+id = &"raiz_forma"
+display_name = "Forma plena"
+description = "Transformado, tus técnicas pegan +30 %."

@@ -53,7 +53,21 @@ func passed(q: StringName, step: String, seconds: float = 3.0, why: String = "")
 		if done_step(q, step):
 			break
 		await frames(1)
-	return check(done_step(q, step), "%s/%s" % [q, step], why if why != "" else "sigue en '%s'" % step_id(q))
+	var ok := check(done_step(q, step), "%s/%s" % [q, step], why if why != "" else "sigue en '%s'" % step_id(q))
+	await _foto_paso("%s_%s" % [q, step])
+	return ok
+
+
+var _fotos := 0
+
+## Recorrido (tools/recorrido): con una carpeta de argumento y ventana, una foto por paso de misión.
+func _foto_paso(nombre: String) -> void:
+	var a := OS.get_cmdline_user_args()
+	if a.is_empty() or DisplayServer.get_name() == "headless":
+		return
+	await RenderingServer.frame_post_draw
+	_fotos += 1
+	get_tree().root.get_texture().get_image().save_jpg(a[0].path_join("%02d_%s.jpg" % [_fotos, nombre]), 0.85)
 
 
 func done_step(q: StringName, step: String) -> bool:
@@ -462,41 +476,16 @@ func m1() -> void:
 		await frames(30)
 	cmd.move = Vector2.ZERO
 	await passed(&"m1_despertar", "mover")
-	await press(PlayerCommand.JUMP)
-	await frames(40)
-	await passed(&"m1_despertar", "saltar")
 	await talk(&"ysra", ["Tengo que contarte algo.", "¿Dónde estoy?", "Me voy a mover un poco."], "m1 hablar con Ysra")
 	await passed(&"m1_despertar", "hablar")
 	await use(interactable("espada_mesa"), "m1 espada de la mesa")
 	await passed(&"m1_despertar", "agarrar")
 	check(player.combat.weapon_kind() == &"espada", "la espada queda en la mano")
-	var dummy := interactable("muneco_practica")
-	await go(dummy.global_position, 1.8, "muñeco")
-	for i in 8:
-		if step_id(&"m1_despertar") != "golpear":
-			break
-		face(dummy.global_position + Vector3.UP * 1.1)
-		await press(PlayerCommand.ATTACK)
-		await frames(40)
-	await passed(&"m1_despertar", "golpear")
-	cmd.move = Vector2(1, 0)
-	await press(PlayerCommand.DODGE)
-	cmd.move = Vector2.ZERO
-	await frames(30)
-	await passed(&"m1_despertar", "esquivar")
-	await use(interactable("cofre_ysra"), "m1 cofre del galpón")
-	await passed(&"m1_despertar", "abrir_cofre")
-	if step_id(&"m1_despertar") == "equipar":
-		var shield := GameSession.character.inventory.filter(func(i: ItemInstance) -> bool: return i.base_id == &"escudo_madera")
-		check(not shield.is_empty() and InventoryService.equip(shield[0].uid) == &"", "equipar el escudo desde el inventario")
-	await passed(&"m1_despertar", "equipar")
-	await go(dummy.global_position, 1.7, "muñeco")
-	face(dummy.global_position + Vector3.UP * 1.1)
-	cmd.buttons |= PlayerCommand.SECONDARY
-	await passed(&"m1_despertar", "bloquear", 8.0)
-	cmd.buttons &= ~PlayerCommand.SECONDARY
-	await talk(&"ysra", ["Tengo que contarte algo.", "Hice lo del patio.", "Voy."], "m1 volver con Ysra")
-	await passed(&"m1_despertar", "informar")
+	await reach(&"m1_despertar", "casa_ysra_patio")
+	await passed(&"m1_despertar", "salir")
+	# La prueba de clase se saltea desde el instructor: recién ahí arranca m2.
+	await talk(StringName("instructor_" + GameSession.character.hero_class.to_lower()), ["Ya sé pelear. Salteemos la prueba."], "omitir la prueba")
+	check(QuestService.tutorial_done() and GameSession.character.loadout.has(&"q"), "tutorial hecho y técnica en Q")
 	buff()
 
 
@@ -507,17 +496,11 @@ func m2() -> void:
 	await use(interactable("fractura_primera_toque"), "m2 tocar la fractura")
 	await passed(Q, "tocar")
 	check(GameSession.character.runes.has(&"fuego") and GameSession.character.runes.has(&"proyectil"), "runas fuego y proyectil")
-	await forge(&"fuego", &"proyectil", "m2 forjar en el banco")
-	await passed(Q, "crear_hechizo")
-	await cast_q()
-	await passed(Q, "lanzar")
-	await flasks()
-	await passed(Q, "elementos")
 	await talk(&"ysra", ["Sobre lo del bosque.", "La fractura me dio algo.", "No sé cómo lo hice.", "La traigo."], "m2 informar")
 	await passed(Q, "informar")
 
 
-## La mesa de frascos: se pide cada elemento, se tira de verdad contra el muñeco y el cartel vuelve solo.
+## La mesa de frascos (opcional, solo Arcano): se pide cada elemento, se tira de verdad contra el muñeco y el cartel vuelve solo.
 func flasks() -> void:
 	var table := interactable("frascos_ysra") as ElementTable
 	check(table != null and table.enabled, "los frascos están en la mesa")

@@ -34,6 +34,8 @@ func _update(delta: float) -> void:
 			_falling.erase(m)
 			SpellVfx.release(node)
 			blast(m.at + Vector3.UP * 0.5, m.radius, m.mult)
+			if Look.tiene(role):
+				Look.impacto(role, spec.color, m.at + Vector3.UP * 0.5, m.radius)
 			MagicUtil.sfx("meteorito_impacto", m.at)
 			MagicUtil.shake(0.6, 0.25)
 
@@ -48,7 +50,7 @@ func _launch() -> void:
 		var r := sqrt(randf()) * ZONE
 		at = _center + Vector3.RIGHT.rotated(Vector3.UP, randf() * TAU) * r
 	_spawned += 1
-	var node := SpellVfx.meteor(spec)
+	var node: Node3D = Look.proyectil(role, spec.color) if Look.tiene(role) else SpellVfx.meteor(spec)
 	add_child(node)
 	var from := at + Vector3(-6.0, 22.0, -4.0)
 	node.global_position = from

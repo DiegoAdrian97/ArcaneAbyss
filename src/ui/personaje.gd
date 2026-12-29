@@ -1,7 +1,7 @@
 extends UiScreen
 ## Attributes with live preview and every derived stat.
 
-const ATTR := {&"vitalidad": ["Vitalidad", "Más vida."], &"intelecto": ["Intelecto", "Más poder mágico."],
+const ATTR := {&"vitalidad": ["Vitalidad", "Más vida."], &"intelecto": ["Intelecto", "Técnicas y magia más fuertes."],
 	&"destreza": ["Destreza", "Más daño con armas y crítico."], &"voluntad": ["Voluntad", "Más reserva y recuperación."],
 	&"fortaleza": ["Fortaleza", "Más resistencia y armadura."]}
 const U := preload("res://src/ui/ui2.gd")
@@ -132,12 +132,14 @@ func _fill() -> void:
 		col.add_child(UiKit.title(group))
 		col.add_child(UiKit.rule())
 		for s: StringName in GROUPS[group]:
+			if _foreign(s):
+				continue
 			var a := now.get_stat(s)
 			var b := next.get_stat(s)
 			if a == 0.0 and b == 0.0:
 				continue
 			var line := UiKit.hbox(10)
-			line.add_child(UiKit.wrap_label(UiKit.class_stat_name(s), UiKit.SMALL + 1))
+			line.add_child(UiKit.wrap_label(_stat_label(s), UiKit.SMALL + 1))
 			line.add_child(UiKit.label(UiKit.stat_value(s, a), UiKit.SMALL + 1, UiKit.ASH if absf(b - a) > 0.001 else UiKit.BONE, UiKit.bold()))
 			if absf(b - a) > 0.001:
 				line.add_child(UiKit.label("pasa a " + UiKit.stat_value(s, b), UiKit.SMALL + 1, UiKit.GOOD, UiKit.bold()))
@@ -145,6 +147,20 @@ func _fill() -> void:
 		col.add_child(UiKit.spacer(Vector2(1, 12)))
 	_sets(columns[1])
 	panel.add_child(UiKit.scroll(cols))
+
+## El daño de un elemento que tus técnicas no usan no se lista.
+static func _foreign(s: StringName) -> bool:
+	for e: StringName in SpellFactory.ELEMENTS:
+		if s == StringName("dano_%s_pct" % e):
+			return e not in TalentService.elements_of(GameSession.character.hero_class)
+	return false
+
+static func _stat_label(s: StringName) -> String:
+	if GameSession.character.hero_class not in ["", "Arcano"]:
+		var mine := {&"poder_magico": "Poder de técnicas", &"dano_hechizo_pct": "Daño de técnicas", &"vel_lanzamiento": "Velocidad de técnicas"}
+		if mine.has(s):
+			return mine[s]
+	return UiKit.class_stat_name(s)
 
 ## Cuánto pegás en total y cuánto de eso viene de cada cosa que llevás puesta.
 func _damage(col: VBoxContainer, now: StatBlock, next: StatBlock) -> void:
@@ -155,7 +171,10 @@ func _damage(col: VBoxContainer, now: StatBlock, next: StatBlock) -> void:
 	var b := DamageSheet.of(next, weapon)
 	col.add_child(UiKit.title("Daño"))
 	col.add_child(UiKit.rule())
-	for q: Array in [["golpe", "Golpe de tu arma"], ["segundo", "Por segundo"], ["hechizo", "Hechizo básico"]]:
+	var rows: Array = [["golpe", "Golpe de tu arma"], ["segundo", "Por segundo"]]
+	if weapon == null or c.hero_class not in ["Guerrero", "Asesino", "Ninja"] or weapon.category in [&"baston", &"varita", &"grimorio"]:
+		rows.append(["hechizo", "Hechizo básico"])
+	for q: Array in rows:
 		var line := UiKit.hbox(10)
 		line.add_child(UiKit.wrap_label(q[1], UiKit.SMALL + 1))
 		var same := roundi(a[q[0]]) == roundi(b[q[0]])
@@ -166,7 +185,7 @@ func _damage(col: VBoxContainer, now: StatBlock, next: StatBlock) -> void:
 	var parts := DamageSheet.by_piece(c).filter(func(p: Dictionary) -> bool: return p.golpe >= 0.5 or p.hechizo >= 0.5)
 	if not parts.is_empty():
 		col.add_child(UiKit.spacer(Vector2(1, 4)))
-		col.add_child(UiKit.label("Qué suma cada cosa (golpe / hechizo)", UiKit.SMALL, UiKit.ASH))
+		col.add_child(UiKit.label("Qué suma cada cosa (golpe / magia)" if c.hero_class in ["", "Arcano"] else "Qué suma cada cosa (golpe / técnica)", UiKit.SMALL, UiKit.ASH))
 		for p: Dictionary in parts:
 			var it: ItemInstance = p.item
 			var line := UiKit.hbox(10)

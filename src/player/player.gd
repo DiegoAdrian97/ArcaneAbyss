@@ -60,7 +60,12 @@ var ultimate_charge: float:
 var ultimate_element: StringName:
 	get:
 		return caster.dominant_element() if caster else &""
+## Lo que pesa cada clase al pisar: [volumen de las pisadas (dB), cuánto se hunde al caer].
+const PESO := {"Guerrero": [3.0, 1.35], "Asesino": [-8.0, 0.55], "Ninja": [-9.0, 0.45], "Arcano": [-1.0, 1.0],
+	"Mentalista": [-3.0, 0.8], "Druida": [1.0, 1.15]}
+const Breath := preload("res://src/player/breath.gd")
 var _buttons: int = 0
+var _turning := false
 var winded := 0.0 ## 0..1, sube corriendo
 var _recover := 0.0
 var _skid := 0.0
@@ -103,6 +108,7 @@ func _ready() -> void:
 	riding.name = "Riding"
 	add_child(riding)
 	add_child(preload("res://src/player/local_duo.gd").new())
+	add_child(Breath.new())
 	# Lo que se puede usar cambia al subir y al bajar: el cartel se vuelve a escribir.
 	riding.mounted.connect(func(_id: StringName) -> void: interactor.refocus())
 	riding.dismounted.connect(interactor.refocus)
@@ -162,8 +168,15 @@ func _process(_delta: float) -> void:
 	var difference := wrapf(look_yaw-_body_yaw,-PI,PI)
 	var stationary := velocity.length_squared()<0.16
 	var amount := minf(absf(difference),_delta*(8.0 if stationary else 14.0))
-	if body.first_person or not is_on_floor():
+	if not is_on_floor() or not (stationary or not body.first_person):
 		amount = absf(difference)
+		_turning = false
+	elif body.first_person:
+		# Quieto, las piernas esperan y después dan los pasos: mirando abajo se las ve girar.
+		_turning = turning(difference, _turning)
+		amount = minf(absf(difference), _delta * 5.0) if _turning else 0.0
+	else:
+		_turning = false
 	_body_yaw += signf(difference)*amount
 	_pivot = lerpf(_pivot,clampf(difference,-0.6,0.6),1-exp(-15*_delta))
 	_pivot_phase += amount*3.1
@@ -175,7 +188,7 @@ func _process(_delta: float) -> void:
 	if not is_on_floor() and _air > 0.12:
 		body.play(&"jump")
 		body.stand()
-	elif v < 0.4 and absf(_pivot)>0.13 and not body.first_person:
+	elif v < 0.4 and (_turning or (absf(_pivot)>0.13 and not body.first_person)):
 		body.walk(&"walk",1.4,_pivot_phase,signf(_pivot)*0.46)
 	elif v < 0.4 and _stride_speed < 0.45:
 		body.play(&"idle")
@@ -189,6 +202,13 @@ func _process(_delta: float) -> void:
 		_pivot_phase = stride
 		var aside := clampf(atan2(-go.x, -go.z) if not back else atan2(go.x, go.z), -PlayerBody.DE_COSTADO, PlayerBody.DE_COSTADO)
 		body.walk(&"walk" if _stride_speed < JOG else &"run", -_stride_speed if back else _stride_speed, stride, aside)
+
+## Arranca a girar los pies pasado el límite y no para hasta quedar de frente.
+static func turning(difference: float, already: bool) -> bool:
+	return absf(difference) > (0.05 if already else 0.75)
+
+func weight() -> Array:
+	return PESO.get(combatant.hero_class if combatant else "", [0.0, 1.0])
 
 func transformed() -> bool:
 	return discipline != null and discipline.form != ""
@@ -268,6 +288,8 @@ func apply_command(cmd: PlayerCommand, delta: float) -> void:
 	riding.key(pressed & PlayerCommand.MOUNT != 0, released & PlayerCommand.MOUNT != 0, cmd.has(PlayerCommand.MOUNT), delta)
 	riding.check_shelter(delta)
 	var hands := riding.hands(cmd)
+	if hands.buttons & Riding.FIGHT:
+		viewmodel.draw()
 	_side_input = cmd.move.x
 	combat.update(hands, pressed & hands.buttons, released, delta)
 	if riding.active():
@@ -517,7 +539,7 @@ func _land(speed: float) -> void:
 func _footstep() -> void:
 	var surface := surface_type()
 	footstep.emit(surface)
-	AudioService.play(StringName("paso_%s" % surface), null, 0.08, -4.0 if sprinting else -9.0)
+	AudioService.play(StringName("paso_%s" % surface), null, 0.08, (-4.0 if sprinting else -9.0) + float(weight()[0]))
 	if combatant.clock >= combatant.procs.get(&"velo_ninja", 0.0):
 		EventBus.noise_made.emit(global_position, 10.0 if sprinting else 5.0, self)
 

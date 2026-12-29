@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_b6ymp"]
+
+[resource]
+script = ExtResource("1_b6ymp")
+item_base = &"baston_vacio"
+flags = Array[StringName]([&"leg_rotacion"])
+stats = Dictionary[StringName, float]({
+&"dano_arcano_pct": 12.0
+})
+sources = Array[StringName]([&"primer_arcanista"])
+id = &"ultima_silaba"
+display_name = "La última sílaba"
+description = "Rotar escuelas suma daño. Solo lo suelta el Primer Arcanista: 20 % por victoria, seguro a la quinta."

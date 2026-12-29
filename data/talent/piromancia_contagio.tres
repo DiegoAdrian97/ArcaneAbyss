@@ -1,14 +1,15 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_3kuix"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_3kuix")
+script = ExtResource("1_u56e4")
 school = &"piromancia"
 tier = 3
+max_rank = 1
 requires = Array[StringName]([&"piromancia_leña_seca"])
 flags = Array[StringName]([&"pira_contagiosa"])
-icon_path = "res://assets/textures/iconos/talento_piromancia_contagio.png"
+motif = &"calavera"
 id = &"piromancia_contagio"
 display_name = "Contagio"
 description = "Los enemigos quemados estallan al morir."

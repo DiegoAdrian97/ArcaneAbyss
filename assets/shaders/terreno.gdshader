@@ -125,6 +125,11 @@ void fragment() {
 	}
 
 	alb = macro_var(alb, w_pos, 0.8);
+	// El suelo con pasto acompaña a la estación.
+	float verde = smoothstep(0.0, 0.04, alb.g - alb.b) * (1.0 - cliff);
+	vec4 e = estacion();
+	alb *= mix(vec3(1.0), vec3(1.35, 0.95, 0.6), e.z * verde);
+	alb *= mix(vec3(1.0), vec3(0.95, 1.12, 0.9), e.x * verde);
 	float rough = clamp(orm.g, 0.05, 1.0);
 	float shade = COLOR.r;
 	float ao = orm.r * shade;
@@ -139,6 +144,8 @@ void fragment() {
 	accumulate(w_pos, n_top.y, 0.6, 0.85, alb, rough, cover);
 	float puddle = wetness(w_pos, n.y, 1.0, crevice, alb, rough);
 	n_top = normalize(mix(n_top, n, puddle * 0.95));
+	vec2 gotas = ondas(w_pos, puddle);
+	n_top = normalize(n_top + vec3(gotas.x, 0.0, gotas.y) * 0.45);
 
 	ALBEDO = alb;
 	ROUGHNESS = rough;

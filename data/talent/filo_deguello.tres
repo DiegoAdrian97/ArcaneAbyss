@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"filo"
+tier = 3
+max_rank = 1
+exclusive_group = &"filo_filo"
+flags = Array[StringName]([&"t_filo_deguello"])
+motif = &"calavera"
+id = &"filo_deguello"
+display_name = "Degüello limpio"
+description = "Degüello y demás remates recargan 35 % antes."

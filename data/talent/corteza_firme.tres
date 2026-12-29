@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"corteza"
+tier = 3
+max_rank = 1
+requires = Array[StringName]([&"corteza_puas"])
+flags = Array[StringName]([&"t_corteza_firme"])
+motif = &"muralla"
+id = &"corteza_firme"
+display_name = "Firme como roble"
+description = "Con una barrera puesta recibís 12 % menos."

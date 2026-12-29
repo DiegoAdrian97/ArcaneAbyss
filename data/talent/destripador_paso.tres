@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"destripador"
+tier = 1
+max_rank = 5
+requires = Array[StringName]([&"destripador_sierra"])
+stats_per_rank = Dictionary[StringName, float]({&"vel_mov": 3.0, &"critico_prob": 1.0})
+motif = &"flecha"
+id = &"destripador_paso"
+display_name = "Paso de caza"
+description = "+3 % de movimiento y +1 % de crítico por rango."

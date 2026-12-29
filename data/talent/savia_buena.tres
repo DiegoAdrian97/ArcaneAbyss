@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"savia"
+tier = 3
+max_rank = 1
+exclusive_group = &"savia_filo"
+flags = Array[StringName]([&"t_savia_buena"])
+motif = &"hoja"
+id = &"savia_buena"
+display_name = "Semilla buena"
+description = "Acertar una semilla te cura 1,5 %."

@@ -1,6 +1,7 @@
 class_name CombatController
 extends Node
 const CAST_CLIPS := "cast_%s_%s"
+const WINDUP := 0.14 ## Preparación visible de una técnica antes de salir.
 ## Armas, escudo, hechizos y consumibles del jugador. El daño pasa siempre por Combatant.receive.
 
 const HEAVY_THRESHOLD := 0.2
@@ -219,6 +220,12 @@ func _advance(cmd: PlayerCommand, released: int, delta: float) -> void:
 			player.caster.update_hold(from, _aim_from(from), delta)
 			if released & _charge_bit or not cmd.has(_charge_bit):
 				_release_spell()
+		&"windup":
+			if _t >= WINDUP:
+				action = &"cast"
+				_t = 0.0
+				_cast_at = 0.0
+				_launch_held()
 		&"cast":
 			if _cast_spec and _t >= _cast_at:
 				_do_cast()
@@ -239,7 +246,7 @@ func _advance(cmd: PlayerCommand, released: int, delta: float) -> void:
 
 ## Abrir un menú suelta lo que se estaba cargando sin dispararlo ni gastarlo, y corta el rayo mantenido.
 func drop_charge() -> void:
-	if _channel_bit != 0 or action in [&"spell_charge", &"staff_charge", &"bow", &"heavy_charge"]:
+	if _channel_bit != 0 or action in [&"spell_charge", &"windup", &"staff_charge", &"bow", &"heavy_charge"]:
 		cancel()
 
 func cancel() -> void:
@@ -392,8 +399,12 @@ func _melee_hit(target: Combatant, at: Vector3, heavy: bool) -> void:
 	var enemy := target.body() as Enemy
 	var blocked := r.blocked or (enemy != null and enemy.def.tags.has(&"escudo") and enemy.state != &"aturdido" and enemy.is_frontal(h))
 	var contact := point - h.direction * 0.3
-	if blocked:
+	# Acero contra acero: escudo, guardia o el arma que el otro está blandiendo.
+	var armed := enemy != null and enemy.state == &"ataque" and EnemyFx.surface_of(target) == &"metal"
+	if blocked or armed:
 		EnemyFx.impact(player, contact, -player.aim_dir(), &"metal", heavy)
+		_sparks(contact, -player.aim_dir())
+		AudioService.play(&"escudo_golpe" if blocked else &"impacto_metal", contact)
 		player.viewmodel.clash()
 	elif r.final > 0.0:
 		EnemyFx.impact(player, contact, _swing_dir, EnemyFx.surface_of(target), heavy)
@@ -520,7 +531,7 @@ func _release_arrow() -> void:
 # --- Hechizos y accesos rápidos ---
 
 func _use_slot(slot: StringName, bit: int) -> void:
-	if action in [&"spell_charge", &"drink", &"equip", &"cast"]:
+	if action in [&"spell_charge", &"windup", &"drink", &"equip", &"cast"]:
 		return
 	if slot == &"e" and not player.combatant.stats.has_flag(&"ranura_e"):
 		return
@@ -585,13 +596,24 @@ func _release_spell() -> void:
 	if mult >= 1.45:
 		spec.tier += 1 if mult < 2.0 else 2
 		EventBus.screen_shake.emit(0.3 if mult < 2.0 else 0.55, 0.25)
-	var from := _muzzle_origin(-0.2)
-	var dir := _aim_from(from)
+	# Las técnicas de clase toman envión antes de salir: se ve el gesto y recién después el hechizo.
+	if spec.role != "" and not spec.basic:
+		action = &"windup"
+		_t = 0.0
+		_speed = 1.0
+		player.viewmodel.play(ViewmodelPoses.gesture(spec), WINDUP + 0.3)
+		SpellVfx.Art.stamp(spec, player.eye_position() + player.aim_dir() * 0.9 + Vector3.DOWN * 0.15, 0.18)
+		return
 	action = &"cast"
 	_t = 0.0
 	_cast_at = 0.0
 	player.viewmodel.play(ViewmodelPoses.gesture(spec), 0.3 / _speed)
-	if player.caster.release(from, dir):
+	_launch_held()
+
+func _launch_held() -> void:
+	var mult := player.caster.overcharge_mult()
+	var from := _muzzle_origin(-0.2)
+	if player.caster.release(from, _aim_from(from)):
 		player.head.add_recoil(1.5 * mult)
 		QuestService.notify(&"tutorial_action", &"lanzar")
 
@@ -659,6 +681,9 @@ func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 	if target != me or r.dodged:
 		return
 	if r.parried:
+		var meet := player.eye_position() + player.aim_dir() * 0.8 + Vector3.DOWN * 0.15
+		_sparks(meet, -player.aim_dir())
+		AudioService.play(&"impacto_metal", meet)
 		QuestService.notify(&"tutorial_action", &"bloquear")
 		player.viewmodel.play(&"parry", 0.35)
 		AudioService.play(&"parada_perfecta")

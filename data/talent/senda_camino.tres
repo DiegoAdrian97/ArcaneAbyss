@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"senda"
+tier = 4
+max_rank = 1
+requires = Array[StringName]([&"senda_trampa"])
+stats_per_rank = Dictionary[StringName, float]({&"dano_total_pct": 5.0})
+flags = Array[StringName]([&"t_senda_camino"])
+motif = &"corona"
+id = &"senda_camino"
+display_name = "Camino sin huella"
+description = "Con 60 % de Ki o más, tus técnicas pegan +25 %. +5 % a todo el daño."

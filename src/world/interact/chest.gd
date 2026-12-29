@@ -103,8 +103,8 @@ func contents() -> Dictionary:
 	if table == null:
 		table = LootTable.new()
 	var items: Array[ItemInstance] = []
-	if tier == "oculto" and level >= 4 and rng.randf() < 0.45:
-		var regional := LootService.special_piece(GameSession.world.region, level, rng)
+	if tier == "oculto": # un secreto siempre paga con algo del lugar
+		var regional := LootService.regional_piece(level, rng)
 		if regional:
 			items.append(regional)
 	for i in int(TIERS[StringName(tier)]):

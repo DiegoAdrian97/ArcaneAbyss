@@ -1,14 +1,15 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_766ry"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_766ry")
+script = ExtResource("1_u56e4")
 school = &"arcana"
 tier = 3
+max_rank = 1
 exclusive_group = &"arcano_filo"
 flags = Array[StringName]([&"sifon_escudo"])
-icon_path = "res://assets/textures/iconos/talento_arcana_sifon.png"
+motif = &"escudo"
 id = &"arcana_sifon"
 display_name = "Sifón del sello"
 description = "Tu escudo devuelve maná. Excluye Rotación."

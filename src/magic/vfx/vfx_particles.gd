@@ -3,6 +3,10 @@ extends RefCounted
 ## GPU particle presets. Process materials and quads are cached per (preset, element, size bucket).
 
 static var _cache: Dictionary = {}
+## Presupuesto de partículas vivas: [emisor, prioridad]. El tope sale del nivel de calidad.
+static var _live: Array[Array] = []
+const MAX_EMITTERS := 40
+const MAX_PARTICLES := 700
 
 ## Preset fields: n life shape add boost size(Vector2) vel(Vector2) spread dir grav damp scale(curve start,mid,end)
 ## sphere turb spin colors("core"/"mid"/"dark"/"smoke" names) alpha align explosive
@@ -22,6 +26,10 @@ const PRESETS := {
 	&"shards": {"n": 14, "life": 1.0, "shape": 3, "add": true, "boost": 1.6, "size": Vector2(0.06, 0.14), "vel": Vector2(0.5, 2.5), "spread": 180.0, "damp": 1.5, "spin": 3.0, "swirl": 2.0, "cols": ["core", "mid", "dark"]},
 	&"debris": {"n": 18, "life": 1.3, "shape": 7, "size": Vector2(0.05, 0.16), "vel": Vector2(2.0, 7.0), "spread": 65.0, "grav": -13.0, "spin": 5.0, "explosive": 0.95, "cols": ["stone", "stone", "stone"], "floor": true},
 	&"inward": {"n": 30, "life": 0.9, "shape": 1, "add": true, "boost": 1.8, "size": Vector2(0.02, 0.05), "aspect": 6.0, "vel": Vector2(0.0, 0.1), "spread": 180.0, "radial": -7.0, "align": true, "shell": true, "grow": [0.1, 1.0, 0.4], "cols": ["mid", "mid", "core"]},
+	&"gotas": {"n": 14, "life": 0.7, "shape": 1, "size": Vector2(0.018, 0.035), "aspect": 2.5, "vel": Vector2(0.0, 0.3), "spread": 180.0, "grav": -7.0, "cols": ["core", "mid", "dark"]},
+	&"hojas": {"n": 16, "life": 1.8, "shape": 3, "size": Vector2(0.05, 0.11), "aspect": 1.7, "vel": Vector2(0.6, 2.2), "spread": 80.0, "grav": -1.6, "spin": 4.0, "turb": 1.2, "cols": ["core", "mid", "mid"]},
+	&"flores": {"n": 12, "life": 1.6, "shape": 4, "add": true, "boost": 1.5, "size": Vector2(0.04, 0.09), "vel": Vector2(0.4, 1.4), "spread": 70.0, "grav": -0.8, "grow": [0.0, 1.0, 0.8], "cols": ["core", "mid", "mid"]},
+	&"esporas": {"n": 26, "life": 2.4, "shape": 0, "add": true, "boost": 1.6, "size": Vector2(0.012, 0.03), "vel": Vector2(0.1, 0.5), "spread": 180.0, "grav": 0.25, "turb": 1.4, "cols": ["core", "mid", "mid"]},
 	&"orbit_rocks": {"n": 16, "life": 2.0, "shape": 7, "size": Vector2(0.04, 0.12), "vel": Vector2(0.0, 0.2), "spread": 180.0, "orbit": 0.55, "radial": -0.6, "flat": 0.5, "shell": true, "grow": [0.3, 1.0, 0.3], "cols": ["stone", "stone", "stone"]},
 }
 
@@ -72,7 +80,47 @@ static func add(parent: Node3D, preset: StringName, element: StringName, size :=
 	g.visibility_aabb = AABB(Vector3.ONE * -reach, Vector3.ONE * reach * 2.0)
 	g.position = pos
 	parent.add_child(g)
+	_budget(g, _priority(parent))
 	return g
+
+## [emisores, partículas] vivos como máximo con ese factor de calidad.
+static func caps(factor: float) -> Vector2i:
+	return Vector2i(roundi(MAX_EMITTERS * clampf(factor, 0.35, 1.25)), roundi(MAX_PARTICLES * clampf(factor, 0.35, 1.25)))
+
+## 2 lo del jugador, 1 lo que se ve cerca, 0 lo lejano.
+static func _priority(parent: Node3D) -> int:
+	var node: Node = parent
+	while node:
+		if node is VfxNode and (node as VfxNode).mine:
+			return 2
+		node = node.get_parent()
+	if not parent.is_inside_tree():
+		return 1
+	var cam := parent.get_viewport().get_camera_3d()
+	return 1 if cam == null or cam.global_position.distance_to(parent.global_position) < 22.0 else 0
+
+## Pasado el tope se apaga el emisor menos importante y más viejo; si el nuevo es el peor, no prende.
+static func _budget(g: GPUParticles3D, priority: int) -> void:
+	var total := 0
+	for i in range(_live.size() - 1, -1, -1):
+		var e: Variant = _live[i][0]
+		if not is_instance_valid(e) or not (e as GPUParticles3D).emitting:
+			_live.remove_at(i)
+		else:
+			total += (e as GPUParticles3D).amount
+	_live.append([g, priority])
+	total += g.amount
+	var cap := caps(VfxLib.particle_factor())
+	while _live.size() > 1 and (_live.size() > cap.x or total > cap.y):
+		var worst := 0
+		for i in range(1, _live.size()):
+			if int(_live[i][1]) < int(_live[worst][1]):
+				worst = i
+		var out := _live[worst][0] as GPUParticles3D
+		total -= out.amount
+		out.emitting = false
+		out.visible = false
+		_live.remove_at(worst)
 
 static func _build(d: Dictionary, element: StringName, size: float, radius: float) -> Array:
 	var m := ParticleProcessMaterial.new()

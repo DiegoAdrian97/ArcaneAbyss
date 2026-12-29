@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"savia"
+tier = 4
+max_rank = 1
+requires = Array[StringName]([&"savia_vuelve"])
+stats_per_rank = Dictionary[StringName, float]({&"vida_max": 20.0})
+flags = Array[StringName]([&"t_savia_primavera"])
+motif = &"corona"
+id = &"savia_primavera"
+display_name = "Primavera"
+description = "Savia vital recarga 30 % antes y da +20 % de daño 6 s. +20 de vida."

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"sombra"
+tier = 4
+max_rank = 1
+requires = Array[StringName]([&"sombra_atras"])
+stats_per_rank = Dictionary[StringName, float]({&"critico_dano": 8.0})
+flags = Array[StringName]([&"t_sombra_ultima"])
+motif = &"calavera"
+id = &"sombra_ultima"
+display_name = "Última sombra"
+description = "+35 % contra enemigos bajo 30 % de vida. +8 % de daño crítico."

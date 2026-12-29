@@ -1,17 +1,16 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_qjdvq"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_qjdvq")
+script = ExtResource("1_u56e4")
 school = &"nigromancia"
 tier = 4
+max_rank = 1
 requires = Array[StringName]([&"nigromancia_cosecha"])
-stats_per_rank = Dictionary[StringName, float]({
-&"poder_invocacion_pct": 20.0
-})
+stats_per_rank = Dictionary[StringName, float]({&"poder_invocacion_pct": 20.0})
 flags = Array[StringName]([&"leg_salvar_muerte"])
-icon_path = "res://assets/textures/iconos/talento_nigromancia_no_morir.png"
+motif = &"corona"
 id = &"nigromancia_no_morir"
 display_name = "Lo que no muere"
 description = "Capstone: un golpe letal te salva y repele a todos."

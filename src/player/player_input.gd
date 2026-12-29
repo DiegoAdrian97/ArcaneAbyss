@@ -25,6 +25,12 @@ var _shift_held: float = 0.0
 var _stale: Dictionary = {}
 
 func _ready() -> void:
+	# Si los ajustes todavía no traen la acción, queda en la N.
+	if not InputMap.has_action(&"guardar_arma"):
+		InputMap.add_action(&"guardar_arma")
+		var key := InputEventKey.new()
+		key.physical_keycode = KEY_N
+		InputMap.action_add_event(&"guardar_arma", key)
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	var ui := get_node_or_null(^"/root/UiManager")
@@ -60,6 +66,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"hombro") and player.head.third_person:
 		var side := player.head.shoulder
 		player.head.shoulder = 0.62 if side == 0 else (-0.62 if side > 0 else 0.0)
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed(&"guardar_arma") and not player.dead:
+		player.viewmodel.toggle_sheath()
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed(&"cambiar_camara") and not player.dead:

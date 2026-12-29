@@ -1,15 +1,14 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_45mlo"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_45mlo")
+script = ExtResource("1_u56e4")
 school = &"gravitomancia"
+tier = 0
 max_rank = 5
-stats_per_rank = Dictionary[StringName, float]({
-&"radio_area_pct": 8.0
-})
-icon_path = "res://assets/textures/iconos/talento_gravitomancia_horizonte.png"
+stats_per_rank = Dictionary[StringName, float]({&"radio_area_pct": 8.0})
+motif = &"onda"
 id = &"gravitomancia_horizonte"
 display_name = "Horizonte amplio"
 description = "+8 % de radio por rango."

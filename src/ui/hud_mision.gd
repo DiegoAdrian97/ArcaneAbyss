@@ -46,6 +46,9 @@ func refresh() -> void:
 
 ## La seguida (la primera activa), o {}.
 func _entry() -> Dictionary:
+	var job := Jobs.current() # el encargo que elegiste va primero
+	if job >= 0 and not Jobs.blocked():
+		return _job_entry(job)
 	for q: StringName in QuestService.active_quests():
 		var def := Database.get_def(&"quest", q) as QuestDefinition
 		if def == null:
@@ -55,6 +58,14 @@ func _entry() -> Dictionary:
 		return {"quest": q, "name": def.display_name, "step": step.id if step else &"eleccion", "text": Diary._keys(label),
 			"count": step.count if step else 1, "progress": QuestService.progress(q), "turn": QuestPlaces.is_turn_in(q)}
 	return {}
+
+func _job_entry(job: int) -> Dictionary:
+	var m := Jobs.live if is_instance_valid(Jobs.live) else null
+	var text := m.objective if m and m.objective != "" else String(Jobs.LIST[job].text)
+	var bar := m.bar if m else -1.0
+	# El paso es estable: el texto cambia seguido y no tiene que tacharse cada vez.
+	return {"quest": &"encargo_mundo", "name": String(Jobs.LIST[job].title), "step": &"encargo", "text": text,
+		"count": 100 if bar >= 0.0 else 1, "progress": roundi(bar * 100.0) if bar >= 0.0 else 0, "turn": false, "job": job}
 
 ## La oferta más cercana: {quest, place}.
 func _offer() -> Dictionary:
@@ -74,6 +85,18 @@ func _where(entry: Dictionary, offer: Dictionary) -> String:
 		return "%s tiene algo para vos%s" % [offer.place.name, ", %d m" % roundi(m) if m < INF else ""]
 	if entry.is_empty():
 		return ""
+	if entry.has("job"):
+		var p := GameSession.player
+		if not is_instance_valid(p):
+			return ""
+		if GameSession.world.region != &"valle" and entry.job != 6 and entry.job != 1:
+			return "En el Valle de Ceniza"
+		var at := Jobs.live.target if is_instance_valid(Jobs.live) else Jobs.beacon
+		if not at.is_finite() or (entry.job in [1, 6]):
+			return ""
+		var to := at - p.global_position
+		var side := ("este" if to.x > 0 else "oeste") if absf(to.x) > absf(to.z) else ("sur" if to.z > 0 else "norte")
+		return "%d m al %s" % [roundi(to.length()), side]
 	var q := Database.get_def(&"quest", entry.quest) as QuestDefinition
 	if not RegionDefinition.playable(q.region):
 		return "Esa región llega en una próxima versión."
@@ -109,7 +132,7 @@ func _rebuild(entry: Dictionary, offer: Dictionary) -> void:
 		_ghost_text = _last.text
 		_ghost_left = GHOST
 		AudioService.play(&"mision_paso")
-	elif same and _last.progress != entry.progress:
+	elif same and _last.progress != entry.progress and not entry.has("job"):
 		_new_count = 0.6
 		AudioService.play(&"ui_mover")
 	elif not same:
@@ -117,6 +140,8 @@ func _rebuild(entry: Dictionary, offer: Dictionary) -> void:
 	_last = entry
 	var turn: bool = entry.turn
 	var progress := "%d/%d" % [entry.progress, entry.count] if entry.count > 1 else ""
+	if entry.has("job") and entry.count > 1:
+		progress = "%d %%" % entry.progress
 	_line(entry.name, 30, GOLD, UiKit.display())
 	if _ghost_left > 0.0:
 		_ghost = _line(_ghost_text, 21, UiKit.ASH)

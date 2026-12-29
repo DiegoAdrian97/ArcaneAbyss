@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"savia"
+tier = 1
+max_rank = 5
+requires = Array[StringName]([&"savia_tibias"])
+stats_per_rank = Dictionary[StringName, float]({&"vel_lanzamiento": 5.0, &"dano_hechizo_pct": 4.0})
+motif = &"hoja"
+id = &"savia_aliento"
+display_name = "Aliento del claro"
+description = "+5 % de velocidad y +4 % de técnicas por rango."

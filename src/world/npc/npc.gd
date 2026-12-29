@@ -195,36 +195,26 @@ static func prepare_speech(player_anim: AnimationPlayer) -> void:
 	player_anim.get_animation_library(&"").add_animation(&"conversar", clip)
 
 func _work_cycle() -> StringName:
-	var kind := StringName(model_path(npc_id).get_file().get_basename())
-	var tool: StringName = NpcTool.DE.get(kind, &"cuchillo")
-	if tool == &"" or not anim.has_animation(&"work"):
-		return &"work"
-	var key := StringName("oficio_" + tool)
-	if anim.has_animation(key):
-		return key
-	var clip := anim.get_animation(&"work").duplicate() as Animation
-	for i in clip.get_track_count():
-		if clip.track_get_type(i) != Animation.TYPE_ROTATION_3D:
-			continue
-		var bone := String(clip.track_get_path(i).get_concatenated_subnames()).replace("_",".")
-		if not bone.ends_with(".r") or not ("arm" in bone or "hand" in bone):
-			continue
-		var rest := clip.rotation_track_interpolate(i,0)
-		for k in clip.track_get_key_count(i):
-			var q: Quaternion = clip.track_get_key_value(i,k)
-			var phase := TAU * clip.track_get_key_time(i,k) / clip.length
-			if tool == &"pluma":
-				q = rest.slerp(q,0.22) * Quaternion(Vector3.UP,0.09*sin(phase*4))
-			elif tool == &"martillo":
-				q *= Quaternion(Vector3.RIGHT,0.15*sin(phase))
-			else:
-				q = rest.slerp(q,0.7) * Quaternion(Vector3.BACK,0.08*sin(phase*2))
-			clip.track_set_key_value(i,k,q)
-	anim.get_animation_library(&"").add_animation(key,clip)
-	return key
+	var job := Oficio.of(npc_id)
+	return Oficio.clip(anim, model, job) if job != &"" else &"work"
+
+var _hit_at := 0.0 ## posición anterior del ciclo, para sonar justo en el golpe
+
+## El golpe del oficio se oye (y solo de cerca).
+func _work_sound(dist: float) -> void:
+	var job := Oficio.of(npc_id)
+	if job == &"" or dist > 18.0 or anim == null or anim.current_animation != StringName("oficio_" + job):
+		return
+	var move: Dictionary = Oficio.MOVES[job]
+	var now := anim.current_animation_position
+	var hit := float(move.hit) * float(move.len)
+	if hit >= 0.0 and _hit_at < hit and now >= hit:
+		AudioService.play(move.sound, global_position + Vector3.UP, 0.12, -6.0)
+	_hit_at = now
 
 func play(name_: StringName) -> void:
-	var working := name_ == &"work"
+	# el guardia hace su ronda de ojos aun sin rutina de trabajo
+	var working := name_ == &"work" or (name_ == &"idle" and routine_anim != &"sit" and Oficio.of(npc_id) == &"guardia")
 	if working and anim:
 		name_ = _work_cycle()
 	if name_ in [&"talk", &"idle"] and anim:
@@ -236,7 +226,7 @@ func play(name_: StringName) -> void:
 		anim.speed_scale = 1.0
 		anim.play(name_, 0.38 if name_ in [&"talk", &"escuchar", &"conversar", &"idle", &"work"] else 0.22)
 		if working and _tool == null:
-			_tool = NpcTool.give(model, StringName(model_path(npc_id).get_file().get_basename()))
+			_tool = NpcTool.give(model, StringName(model_path(npc_id).get_file().get_basename()), Oficio.of(npc_id))
 		if _tool:
 			_tool.visible = working
 
@@ -375,6 +365,9 @@ func greeting() -> String:
 	var c := GameSession.character
 	var pick := absi(hash([npc_id, GameSession.world.day]))
 	var chosen := String(c.decisions.get(&"m9_ruptura", ""))
+	var relation := Factions.greeting(npc_id)
+	if relation != "" and pick % 3 != 0:
+		return relation
 	if def.faction != &"" and chosen != "" and def.faction != &"liga_artesanos":
 		return "Sé a quién le entregaste los fragmentos. " + ("Bienvenido." if chosen == String(def.faction) else "No me olvido.")
 	if WEATHER_LINES.has(GameSession.world.weather) and pick % 2 == 0 and not String(npc_id).begins_with("instructor_"):
@@ -482,6 +475,7 @@ func _physics_process(delta: float) -> void:
 		if face:
 			face.shelter = 0.24 if storm else (0.1 if feeling == &"miedo" else 0.0)
 	_talking(dist)
+	_work_sound(dist)
 	if not walking or feeling == &"miedo" or _talk_left > 0.0 or _retry_left > 0.0:
 		_pace = 0.0
 	_bark(dist, feeling)

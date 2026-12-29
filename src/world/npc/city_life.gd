@@ -229,6 +229,10 @@ func _chat(delta: float, p: Node3D) -> void:
 		if g.chat <= 0.0 and p.global_position.distance_to(g.center) < 5.0 and not UiManager.is_open() and not GameSession.in_combat:
 			g.chat = 40.0
 			var line := GOSSIP[_rng.randi() % GOSSIP.size()]
+			if Market.percent(&"consumible") != 0 and _rng.randf() < 0.5:
+				line = "-¿Viste los precios? -%s" % Market.says()
+			elif _rng.randf() < 0.25:
+				line = "-Dicen que la Orden y el Círculo están %s. -Yo, adentro y callado." % Factions.word(Factions.relation("Orden", "Círculo"))
 			if _rng.randf() < 0.4:
 				if GameSession.world.weather in [&"tormenta",&"lluvia"]:
 					line = "-Se viene otro chaparrón. -Bajo el toldo de Casilda entramos los dos."

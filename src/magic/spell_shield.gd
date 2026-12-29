@@ -80,7 +80,7 @@ func step(delta: float) -> void:
 		owner_c.heal(owner_c.max_health() * 0.02 * delta)
 	_calm += delta
 	_acc += delta
-	if _visual:
+	if _visual is VfxShield: # las firmas de clase se mueven solas
 		_visual.rotate_y(delta * 2.5)
 	if _acc >= CONTACT_TICK and spec.technique not in ["guard", "mindguard", "veil"]:
 		_acc -= CONTACT_TICK

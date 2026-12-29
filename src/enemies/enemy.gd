@@ -10,7 +10,15 @@ const STATES: Array[StringName] = [&"aparicion", &"patrulla", &"alerta", &"perse
 const GRAVITY := 16.0
 const SLEEP_DIST := 70.0
 const FAR_DIST := 30.0
-const FAR_STEP := 0.2
+## Simulación por bandas de distancia: 0-20, 20-45, 45-90, 90-150 y 150+ m. A partir de SLEEP_DIST ya duerme.
+const BAND_EDGES: Array[float] = [20.0, 45.0, 90.0, 150.0]
+const BAND_SLACK := 3.0 ## para no saltar de banda yendo y viniendo sobre el borde
+const BAND_THINK: Array[float] = [0.0, 0.075, 0.25, 0.5, 0.5] ## cada cuánto decide
+const BAND_POSE: Array[float] = [0.0, 0.05, 0.12, 0.3, 0.3] ## cada cuánto se mueve el esqueleto (0 = siempre)
+const BAND_MOVE: Array[int] = [1, 1, 3, 6, 6] ## cada cuántos cuadros resuelve la física
+const BAND_REPATH: Array[float] = [0.2, 0.45, 1.0, 2.0, 2.0]
+## Rutas nuevas por cuadro entre todos: pedirlas juntas era lo que trababa las oleadas.
+const REPATHS_PER_FRAME := 3
 const LEASH := 34.0
 const GROUP_RADIUS := 14.0
 var solitary := false
@@ -75,6 +83,13 @@ var _knock: Vector3
 var _desired: Vector3
 var _safe: Vector3
 var _lod_acc: float = 0.0
+var _band := 0
+var _stride := 1
+var _shadows: Array[GeometryInstance3D] = []
+var _repath_at := 0.0
+var _routed := false
+static var _repath_frame := -1
+static var _repaths := 0
 var _pose_elapsed := 0.0
 var _last_glow := -1.0
 var _last_tint := Color.TRANSPARENT
@@ -371,13 +386,17 @@ func _physics_process(delta: float) -> void:
 		if anim:
 			anim.active = false # con velocidad 0 igual se evalúa el esqueleto en cada cuadro
 		return
+	# El jefe y el que te está pegando, siempre a pleno.
+	var hot := combatant.boss or state == &"ataque" or state == &"recuperacion"
+	_set_band(band_for(cam_dist, _band))
+	var band := 0 if hot else _band
 	if anim:
-		var distant := cam_dist > 32.0 and state == &"patrulla" and not combatant.boss
-		if distant:
+		var every := BAND_POSE[band]
+		if every > 0.0:
 			_pose_elapsed += delta
 			if anim.callback_mode_process != AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
 				anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-			if _pose_elapsed >= (0.15 if cam_dist > 50.0 else 0.083):
+			if _pose_elapsed >= every:
 				anim.advance(_pose_elapsed)
 				_pose_elapsed = 0.0
 		elif anim.callback_mode_process == AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
@@ -387,25 +406,71 @@ func _physics_process(delta: float) -> void:
 			anim.active = true
 	_lod_acc += delta
 	var resting := state == &"patrulla" and not target and not combatant.boss and not raider
-	var interval := FAR_STEP if cam_dist > FAR_DIST else (0.075 if resting and cam_dist > 18 else 0.0)
-	# Mantener la física de movimiento. Escalonar únicamente las decisiones de patrullas.
+	var interval := BAND_THINK[band]
+	if band == 0 and resting and cam_dist > 18.0:
+		interval = 0.075
+	# Escalonado: cada uno decide en su cuadro.
 	var waiting := _lod_acc < interval
-	if resting and interval > 0.0:
-		var stride := maxi(1,roundi(interval * Engine.physics_ticks_per_second))
-		waiting = (Engine.get_physics_frames()+_phase) % stride != 0 and _lod_acc < interval*1.5
+	if interval > 0.0:
+		var stride := maxi(1, roundi(interval * Engine.physics_ticks_per_second))
+		waiting = (Engine.get_physics_frames() + _phase) % stride != 0 and _lod_acc < interval * 1.5
+	_stride = BAND_MOVE[band]
+	var moves := _stride == 1 or (Engine.get_physics_frames() + _phase) % _stride == 0
 	if waiting:
 		# Una patrulla inmóvil y apoyada no necesita resolver colisiones a 60 Hz.
-		if state == &"patrulla" and is_on_floor() and _desired.is_zero_approx() and _knock.is_zero_approx() and not raider:
+		if not moves or state == &"patrulla" and is_on_floor() and _desired.is_zero_approx() and _knock.is_zero_approx() and not raider:
 			return
-		_move(delta)
+		_move(delta * _stride)
 		return
 	_brain_step = _lod_acc
 	_lod_acc = 0.0
 	if anim:
 		anim.speed_scale = combatant.speed_mult()
 	_think(_brain_step)
-	_move(delta)
+	if moves:
+		_move(delta * _stride)
 	_update_overlay()
+
+## Banda de una distancia; se vuelve a una más cercana recién `BAND_SLACK` metros adentro.
+static func band_for(dist: float, was: int = 0) -> int:
+	var band := 0
+	while band < BAND_EDGES.size() and dist >= BAND_EDGES[band]:
+		band += 1
+	if band < was and dist > BAND_EDGES[was - 1] - BAND_SLACK:
+		return was
+	return band
+
+## De lejos (45 m en adelante) no proyecta sombra.
+func _set_band(band: int) -> void:
+	if band == _band:
+		return
+	var far := band >= 2
+	if far != (_band >= 2) and model:
+		if _shadows.is_empty():
+			for n: Node in model.find_children("*", "GeometryInstance3D", true, false):
+				if (n as GeometryInstance3D).cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON:
+					_shadows.append(n)
+		for g in _shadows:
+			if is_instance_valid(g):
+				g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if far else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	_band = band
+
+## Turno para pedir una ruta nueva: con tope por cuadro y una pausa según la banda.
+func _may_repath() -> bool:
+	if not _routed: # la primera no espera
+		_routed = true
+		return true
+	if combatant.clock < _repath_at:
+		return false
+	var frame := Engine.get_physics_frames()
+	if frame != _repath_frame:
+		_repath_frame = frame
+		_repaths = 0
+	if _repaths >= REPATHS_PER_FRAME:
+		return false
+	_repaths += 1
+	_repath_at = combatant.clock + BAND_REPATH[_band]
+	return true
 
 ## El jugador quedó demasiado lejos para verlo: vuelve a su puesto sin simular el camino.
 func _forget() -> void:
@@ -884,7 +949,8 @@ func _go(goal: Vector3, speed: float) -> void:
 		return
 	var next := goal
 	if nav and not flying and not _clear_step(goal) and NavigationServer3D.map_get_iteration_id(nav.get_navigation_map()) > 0:
-		if nav.target_position.distance_squared_to(goal) > 0.25:
+		# Cuanto más lejos está el destino, más se tiene que correr para valer una ruta nueva.
+		if nav.target_position.distance_squared_to(goal) > maxf(0.25, _flat_gap(goal) * _flat_gap(goal) * 0.004) and _may_repath():
 			nav.navigation_layers = NavTiles.layers(global_position, goal)
 			nav.target_position = goal
 		var p := nav.get_next_path_position()
@@ -931,7 +997,9 @@ func _move(delta: float) -> void:
 			var out := Town.outward(global_position)
 			var in_speed := -Vector3(velocity.x, 0, velocity.z).dot(out)
 			velocity += out * (maxf(in_speed, 0.0) + (4.0 if inside > 0.0 else 0.0))
+	velocity *= _stride # banda lejana: un paso vale por varios cuadros
 	move_and_slide()
+	velocity /= _stride
 	_check_stuck(delta, want.length())
 	if quadruped and model and is_on_floor():
 		var n := global_basis.inverse() * get_floor_normal()

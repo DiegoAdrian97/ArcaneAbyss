@@ -275,7 +275,7 @@ nodes = Array[Dictionary]([{
 "text": "Fue fácil."
 }],
 "speaker": "Ysra",
-"text": "Los frascos eran de mi abuela. Acá nadie tiene magia hace cuatro generaciones, y venís vos y prendés un claro."
+"text": "Mi abuela hablaba de eso. Acá nadie le saca nada a ese claro hace cuatro generaciones, y venís vos y lo prendés."
 }, {
 "id": "silaba",
 "options": [{
@@ -313,7 +313,7 @@ nodes = Array[Dictionary]([{
 "text": "Vuelvo más tarde."
 }],
 "speaker": "Ysra",
-"text": "Fácil fue caerse a la zanja. Traé la runa de la Atalaya y probala en el banco antes de probarla en mi gallina."
+"text": "Fácil fue caerse a la zanja. Traé la runa de la Atalaya y ni se te ocurra probarla en mi gallina."
 }, {
 "id": "post_m3",
 "options": [{

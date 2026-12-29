@@ -166,9 +166,8 @@ func test_jobs() -> void:
 	s.call(&"rebuild")
 	var labels := func() -> Array:
 		return s.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return not b.is_queued_for_deletion()).map(func(b: Button) -> String: return b.text)
-	eq(labels.call().filter(func(t: String) -> bool: return t.begins_with("Inspeccionar")).size(), 3, "tres pistas")
 	ok("Abandonar encargo" in labels.call(), "se puede abandonar")
-	var job: String = s.get_script().JOBS[4]
+	var job: String = Jobs.LIST[4].title
 	GameSession.set_flag(&"encargo_dia_4", GameSession.world.day)
 	s.call(&"_choose_job", -1)
 	ok(job not in labels.call(), "cobrado hoy no se ofrece")

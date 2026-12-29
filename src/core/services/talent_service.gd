@@ -6,6 +6,44 @@ extends RefCounted
 const TIER_POINTS: Array[int] = [0, 5, 10, 18, 25]
 const VILLAGE_REGIONS: Array[StringName] = [&"valle", &"ciudad", &"agujas"]
 
+## Cada clase ve solo lo suyo: el árbol del oficio y uno por especialización (Arcano: uno por saber).
+const CLASS_TREES := {
+	"Guerrero": [&"arsenal", &"berserker", &"centinela"], "Asesino": [&"filo", &"destripador", &"alquimia"],
+	"Ninja": [&"senda", &"sombra", &"ilusion"], "Arcano": [&"arcana", &"piromancia", &"criomancia", &"electromancia"],
+	"Mentalista": [&"mente", &"dominio", &"gravitomancia"], "Druida": [&"raiz", &"savia", &"corteza"],
+}
+## Sin clase (partidas anteriores a las clases, banco de pruebas): las siete escuelas de siempre.
+const SCHOOLS: Array[StringName] = [&"piromancia", &"criomancia", &"electromancia", &"nigromancia", &"arcana", &"gravitomancia", &"arsenal"]
+
+## Elementos que las técnicas de la clase usan de verdad. Sin clase, los seis.
+static func elements_of(role: String) -> Array:
+	if not SpellFactory.Kit.SKILLS.has(role):
+		return SpellFactory.ELEMENTS
+	var used := {}
+	for skill: Array in SpellFactory.Kit.SKILLS[role]:
+		used[StringName(skill[2])] = true
+	return SpellFactory.ELEMENTS.filter(func(e: StringName) -> bool: return used.has(e))
+
+static func trees_for(role: String) -> Array:
+	return CLASS_TREES.get(role, SCHOOLS)
+
+## Devuelve los puntos puestos en árboles que ya no son de la clase. Retorna cuántos.
+static func refund_foreign() -> int:
+	var c := GameSession.character
+	if c == null or not CLASS_TREES.has(c.hero_class):
+		return 0
+	var back := 0
+	for id: StringName in c.talents.keys():
+		var t := Database.get_def(&"talent", id) as TalentDefinition
+		if t == null or t.school not in CLASS_TREES[c.hero_class]:
+			back += rank(id)
+			c.talents.erase(id)
+	if back > 0:
+		c.talent_points += back
+		EventBus.talents_changed.emit()
+		EventBus.toast.emit("Los talentos ahora son de tu clase. Recuperaste %d %s." % [back, "punto" if back == 1 else "puntos"], &"bien")
+	return back
+
 static func rank(id: StringName) -> int:
 	return int(GameSession.character.talents.get(id, 0))
 
@@ -24,6 +62,8 @@ static func can_learn(id: StringName) -> StringName:
 	var t := Database.get_def(&"talent", id) as TalentDefinition
 	if t == null:
 		return &"no_existe"
+	if t.school not in trees_for(GameSession.character.hero_class):
+		return &"otra_clase"
 	if rank(id) >= t.max_rank:
 		return &"maximo"
 	if GameSession.character.talent_points <= 0:

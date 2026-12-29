@@ -1,14 +1,15 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_hgd8w"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_hgd8w")
+script = ExtResource("1_u56e4")
 school = &"arsenal"
 tier = 3
+max_rank = 1
 exclusive_group = &"arma_filo"
-flags = Array[StringName]([&"leg_flechas_vuelven"])
-icon_path = "res://assets/textures/iconos/talento_arsenal_flecha.png"
+flags = Array[StringName]([&"t_acero_onda"])
+motif = &"onda"
 id = &"arsenal_flecha"
-display_name = "Flecha espectral"
-description = "Tus flechas vuelven y pegan otra vez. Excluye Tajo ígneo."
+display_name = "Onda de acero"
+description = "Al matar, una onda lastima a los que estén a 4 m."

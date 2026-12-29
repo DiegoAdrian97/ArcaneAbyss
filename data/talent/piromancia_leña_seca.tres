@@ -1,17 +1,15 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_61wle"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_61wle")
+script = ExtResource("1_u56e4")
 school = &"piromancia"
 tier = 1
 max_rank = 5
 requires = Array[StringName]([&"piromancia_yesca"])
-stats_per_rank = Dictionary[StringName, float]({
-&"dano_quemados_pct": 6.0
-})
-icon_path = "res://assets/textures/iconos/talento_piromancia_leña_seca.png"
+stats_per_rank = Dictionary[StringName, float]({&"dano_quemados_pct": 6.0})
+motif = &"llama"
 id = &"piromancia_leña_seca"
 display_name = "Leña seca"
 description = "+6 % de daño contra quemados por rango."

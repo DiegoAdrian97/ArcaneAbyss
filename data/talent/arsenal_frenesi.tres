@@ -1,17 +1,16 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_frxb3"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_frxb3")
+script = ExtResource("1_u56e4")
 school = &"arsenal"
 tier = 2
 max_rank = 3
 exclusive_group = &"arma_estilo"
-stats_per_rank = Dictionary[StringName, float]({
-&"vel_ataque": 8.0
-})
-icon_path = "res://assets/textures/iconos/talento_arsenal_frenesi.png"
+stats_per_rank = Dictionary[StringName, float]({&"vel_ataque": 8.0})
+flags = Array[StringName]([&"t_acero_frenesi"])
+motif = &"rugido"
 id = &"arsenal_frenesi"
 display_name = "Frenesí"
-description = "+8 % de velocidad de ataque por rango. Excluye Baluarte."
+description = "+8 % de velocidad de ataque. Un crítico de tus Tajos da 5 % de Furia."

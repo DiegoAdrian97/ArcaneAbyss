@@ -39,6 +39,11 @@ func _fill() -> void:
 		bar.add_child(U.action("tab_taller", "Taller", func() -> void:
 			UiManager.open(&"artesania", {"npc": npc, "servicios": def.services})))
 	body.add_child(bar)
+	var bloc := InventoryService.merchant_bloc(npc)
+	var mood := Market.says()
+	if Factions.standing(bloc) != 0:
+		mood += " La %s %s." % [bloc, "te hace precio" if Factions.standing(bloc) > 0 else "te cobra de más"]
+	body.add_child(UiKit.wrap_label("«%s»" % mood, UiKit.SMALL, UiKit.ASH))
 	var row := UiKit.hbox(28)
 	row.size_flags_vertical = SIZE_EXPAND_FILL
 	body.add_child(row)
@@ -112,6 +117,11 @@ func _show() -> void:
 		q.add_child(U.action("mas", "+", _step.bind(1)))
 		_detail.add_child(q)
 	_detail.add_child(U.line("Te pagan" if tab == &"vender" else "Precio", "%d oro" % price(), UiKit.BRASS, UiKit.BODY))
+	var note := Market.note(_picked.definition().category)
+	if note != "":
+		var up := Market.percent(_picked.definition().category) > 0
+		# subir es malo para comprar y bueno para vender
+		_detail.add_child(UiKit.wrap_label(note, UiKit.SMALL, UiKit.BAD if up != (tab == &"vender") else UiKit.BRASS))
 	var b := U.action("trato", {&"comprar": "Comprar", &"vender": "Vender", &"recomprar": "Recomprar"}[tab], trade, _why_not())
 	_detail.add_child(b)
 	if b.disabled:
@@ -159,6 +169,7 @@ func _sell(uid: String, count: int) -> void:
 	var out := InventoryService.remove(uid, count)
 	if out:
 		GameSession.add_resource(&"oro", unit * out.count, true)
+		Market.note_sale(out, out.count)
 		sold.push_front(out)
 		sold.resize(mini(sold.size(), 16))
 

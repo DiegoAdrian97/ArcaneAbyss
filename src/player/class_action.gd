@@ -25,6 +25,7 @@ var order := 0
 var chain := 0 ## player.gd lo reinicia al morir
 var marked: Combatant
 var was_third := false
+var finish_at := 0.0
 
 func _ready() -> void:
 	p = get_parent() as Player
@@ -64,6 +65,121 @@ func _target(reach: float, skip: Enemy = null) -> Enemy:
 func _notice(msg: String) -> void:
 	EventBus.toast.emit(msg,&"bien")
 
+const FINISH_COOLDOWN := 7.0
+## Remate de cada clase: [nombre, gesto de las manos, elemento del estallido].
+const FINISHERS := {
+	"Guerrero": ["Partecráneos", &"slash_3", &"fisico"], "Asesino": ["Tajo de gracia", &"dual_cut", &"sangre"],
+	"Ninja": ["Mil filos", &"slash_2", &"oscuridad"], "Arcano": ["Implosión arcana", &"staff_cast", &"arcano"],
+	"Mentalista": ["Aplastamiento mental", &"staff_cast", &"gravedad"], "Druida": ["Abrazo del bosque", &"heavy_release", &"zarza"]}
+
+## Vulnerable: con la postura rota, casi sin vida, o aturdido y golpeado. A un jefe solo se lo remata quebrado.
+static func vulnerable(foe: Combatant) -> bool:
+	if foe == null or foe.dead:
+		return false
+	var broken: bool = foe.clock < foe.procs.get(&"abierto", 0.0)
+	if foe.boss:
+		return broken
+	var ratio := foe.health / maxf(1.0, foe.max_health())
+	return broken or ratio <= 0.22 or (ratio <= 0.5 and foe.has_status(&"aturdido"))
+
+static func finish_damage(me: Combatant, foe: Combatant) -> float:
+	if foe.boss:
+		return minf(foe.max_health() * 0.035, me.max_health() * 0.45)
+	if foe.health <= foe.max_health() * 0.22:
+		return foe.health * 4.0
+	return minf(foe.max_health() * 0.28, me.max_health() * 0.65)
+
+func execute(victim: Enemy) -> void:
+	var foe := victim.combatant
+	var role := c.hero_class
+	var how: Array = FINISHERS.get(role, FINISHERS["Guerrero"])
+	var amount := finish_damage(c, foe)
+	foe.procs.erase(&"abierto")
+	finish_at = c.clock + FINISH_COOLDOWN
+	p.body.finisher()
+	p.viewmodel.play(how[1], 0.6)
+	_finish_fx(role, foe.aim_point(), victim.global_position)
+	_notice("Remate · " + String(how[0]))
+	var strike := func() -> void:
+		if not is_instance_valid(foe) or foe.dead or not is_instance_valid(c):
+			return
+		var hit := HitInfo.make(c, amount, &"fisico", [&"melee", &"remate"])
+		hit.direction = p.aim_dir()
+		hit.position = foe.aim_point()
+		hit.knockback = 1.0 if role == "Mentalista" else 5.0
+		hit.can_crit = false
+		hit.blockable = false
+		hit.dodgeable = false
+		foe.receive(hit)
+		MagicUtil.shake(0.3, 0.2)
+	match role:
+		"Asesino":
+			c.restore_mana(c.max_mana() * 0.2)
+		"Ninja":
+			c.procs[&"velo_ninja"] = c.clock + 1.5
+		"Arcano":
+			c.restore_mana(c.max_mana() * 0.15)
+		"Druida":
+			c.heal(c.max_health() * 0.1)
+	if role == "Mentalista": # primero lo levanta, después lo estruja
+		MindEffect.apply(victim, MindEffect.LEVITATE, c)
+		get_tree().create_timer(0.45, false).timeout.connect(strike)
+	else:
+		strike.call()
+
+## Cada remate se ve distinto: onda y chispas, tajos en cruz, filos en abanico, implosión, rocas o raíces.
+func _finish_fx(role: String, at: Vector3, feet: Vector3) -> void:
+	var how: Array = FINISHERS.get(role, FINISHERS["Guerrero"])
+	var n := VfxNode.new(1.2)
+	n.name = "Remate"
+	n.mine = true
+	SpellVfx.effects_root().add_child(n)
+	n.global_position = at
+	VfxLib.track(n)
+	MagicUtil.sfx("impacto_metal" if role in ["Guerrero", "Asesino", "Ninja"] else "lanzar_arcano", at)
+	match role:
+		"Asesino", "Ninja":
+			var count := 2 if role == "Asesino" else 9
+			var eye := p.eye_position()
+			if Vector2(eye.x - at.x, eye.z - at.z).length_squared() > 0.01:
+				n.look_at(eye)
+			var blades: Array[MeshInstance3D] = []
+			for i in count:
+				var blade := VfxLib.part(n, &"ico", VfxLib.mat("orb", {&"mode": 3}), how[2], Vector3(0.9, 0.025, 0.02))
+				blade.rotation.z = (PI * 0.5 if role == "Asesino" else TAU / count) * i + PI * 0.25
+				blades.append(blade)
+			n.tracks.append(func(age: float, _d: float) -> void:
+				for i in blades.size():
+					blades[i].scale.x = 0.9 * clampf((age - 0.03 * i) * 8.0, 0.05, 1.0))
+			VfxParticles.add(n, &"streaks", how[2], 1.2, 0.2, 1.2, true)
+			if role == "Ninja":
+				VfxParticles.add(n, &"puff", &"oscuridad", 0.8, 0.4, 0.7, true)
+		"Arcano":
+			VfxParticles.add(n, &"inward", &"arcano", 1.2, 1.2, 1.2)
+			var ring := VfxElements.sigil(n, &"arcano", 1.1, Vector3(0, 0.1, 0))
+			VfxElements.spin(n, ring, Vector3.UP, 6.0)
+			SpellVfx.gear_burst(&"arcano", at, 2.0)
+		"Mentalista":
+			VfxParticles.add(n, &"orbit_rocks", &"gravedad", 1.2, 1.0, 1.2)
+			var warp := VfxLib.part(n, &"sphere", VfxLib.mat("distort", {&"mode": 2}), &"gravedad", Vector3.ONE * 1.4)
+			n.tracks.append(func(age: float, _d: float) -> void:
+				warp.scale = Vector3.ONE * maxf(0.05, 1.4 - 2.6 * age))
+		"Druida":
+			var roots: Array[MeshInstance3D] = []
+			for i in 7:
+				var a := TAU * i / 7.0
+				var root := VfxLib.part(n, &"shard", VfxLib.mat("orb", {&"mode": 3}), &"zarza", Vector3(0.09, 0.1, 0.09))
+				root.global_position = feet + Vector3(cos(a), 0.0, sin(a)) * 0.6
+				root.rotation = Vector3(-sin(a) * 0.45, 0.0, cos(a) * 0.45)
+				roots.append(root)
+			n.tracks.append(func(age: float, _d: float) -> void:
+				for root in roots:
+					root.scale.y = 0.1 + 1.5 * clampf(age * 5.0, 0.0, 1.0))
+			VfxParticles.add(n, &"hojas", &"zarza", 1.3, 0.5, 1.2, true)
+		_:
+			SpellVfx.gear_burst(&"fisico", feet + Vector3.UP * 0.2, 2.5)
+			VfxParticles.add(n, &"sparks", &"fuego", 1.2, 0.1, 1.4, true)
+
 func cycle() -> void:
 	if c.hero_class == "Druida" and form == "":
 		chosen = (chosen+1)%FORMS.size()
@@ -78,33 +194,16 @@ func use() -> void:
 	if is_instance_valid(puppet) and puppet.controlled() and c.clock < active_until:
 		command()
 		return
+	var prey := _target(3.2)
+	if prey and vulnerable(prey.combatant) and c.clock >= finish_at:
+		execute(prey)
+		return
 	if c.clock < ready_at:
 		_notice("Faltan %d s" % ceili(ready_at-c.clock))
 		return
 	match c.hero_class:
 		"Guerrero":
-			var victim := _target(3.0)
-			if not victim or victim.combatant.procs.get(&"abierto",0.0) <= victim.combatant.clock:
-				_notice("Rompé la postura y acercate")
-				return
-			var foe := victim.combatant
-			foe.procs.erase(&"abierto")
-			var amount := minf(foe.max_health()*0.28,c.max_health()*0.65)
-			if foe.boss:
-				amount = minf(foe.max_health()*0.035,c.max_health()*0.45)
-			elif foe.health <= foe.max_health()*0.22:
-				amount = foe.health*4.0
-			ready_at = c.clock+7.0
-			p.body.finisher()
-			p.viewmodel.play(&"slash_3",0.5)
-			var hit := HitInfo.make(c,amount,&"fisico",[&"melee",&"remate"])
-			hit.direction = p.aim_dir()
-			hit.position = foe.aim_point()
-			hit.knockback = 5.0
-			hit.can_crit = false
-			hit.blockable = false
-			foe.receive(hit)
-			MagicUtil.shake(0.22,0.16)
+			_notice("Rompé la postura y acercate")
 		"Asesino":
 			var victim := _target(18)
 			if not victim:
@@ -302,6 +401,9 @@ func _hint() -> void:
 	if p.dead or p.riding.active() or UiManager.is_open() or c.benchmark_protected or not LESSONS.has(c.hero_class):
 		return
 	var lines := PackedStringArray()
+	var prey := _target(3.2)
+	if prey and c.clock >= finish_at and vulnerable(prey.combatant):
+		lines.append("Rematar")
 	if form != "":
 		lines.append("%s · %d s" % [form, ceili(maxf(0.0, active_until-c.clock))])
 	elif c.clock < active_until:

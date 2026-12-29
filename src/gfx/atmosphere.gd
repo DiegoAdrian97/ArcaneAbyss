@@ -59,6 +59,13 @@ var _curse := 0.0
 var _next_bolt := 6.0
 var _last_hour_emitted := -1
 var _crossing: Tween
+var _overcast := 0.0
+var _wind := Vector2.ZERO
+var _season_told := -1
+var _leaf_season := -1
+var _leaf_colors: Gradient
+var _studio: Sky ## reflejos parejos bajo tierra
+var _sky: Sky
 var altitude := 0.0 ## metros sobre el suelo: volando alto la niebla se abre y se ve el continente
 
 
@@ -91,7 +98,40 @@ func _ready() -> void:
 	if quality != null:
 		quality.connect(&"changed", _apply_quality)
 	_apply_quality()
+	for extra: Node3D in [Paisaje.new(), AmbienteFx.new(), Huellas.new()]:
+		extra.set(&"atmosfera", self)
+		add_child(extra)
+	add_child(SombraContacto.new())
 	_update(1000.0)
+
+
+func roof() -> float:
+	return _roof
+
+
+func overcast() -> float:
+	return _overcast
+
+
+func wetness() -> float:
+	return _wet
+
+
+## Dirección y fuerza del viento que mueve pasto, copas, lluvia y humo.
+func wind_vector() -> Vector2:
+	return _wind
+
+
+func _announce_season() -> void:
+	var world := _world()
+	if world == null or region.interior or _player() == null:
+		return
+	var day := int(world.get("day"))
+	if Estacion.de(day) != _season_told:
+		_season_told = Estacion.de(day)
+		var bus := get_node_or_null(^"/root/EventBus")
+		if bus != null:
+			bus.emit_signal(&"toast", Estacion.aviso(day), &"info")
 
 
 ## Pasar caminando o volando a otra región: el cielo y la niebla cambian de a poco.
@@ -123,7 +163,19 @@ func set_region(id: StringName) -> void:
 	var indoor := region.interior
 	env.background_mode = Environment.BG_COLOR if indoor else Environment.BG_SKY
 	env.background_color = region.niebla_color * 0.35
-	env.reflected_light_source = Environment.REFLECTION_SOURCE_BG if indoor else Environment.REFLECTION_SOURCE_SKY
+	# Sin cielo a la vista, los metales reflejaban el fondo casi negro: un cielo de estudio tenue para todos.
+	if indoor and _studio == null:
+		var studio := ProceduralSkyMaterial.new()
+		studio.sky_top_color = Color(0.55, 0.52, 0.5)
+		studio.sky_horizon_color = Color(0.4, 0.34, 0.3)
+		studio.ground_horizon_color = Color(0.4, 0.34, 0.3)
+		studio.ground_bottom_color = Color(0.1, 0.08, 0.07)
+		studio.energy_multiplier = 0.55
+		_studio = Sky.new()
+		_studio.sky_material = studio
+		_studio.radiance_size = Sky.RADIANCE_SIZE_64
+	env.sky = _studio if indoor else _sky
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	_tint_particles(_motes, region.motas_color)
 	var motes_mat := _motes.process_material as ParticleProcessMaterial
 	motes_mat.gravity = Vector3(0, 0.12 if region.motas_suben else -0.02, 0)
@@ -195,7 +247,7 @@ func _update(delta: float) -> void:
 	var cam := get_viewport().get_camera_3d()
 	var indoor := region.interior
 	var sun_angle := (hora - 6.0) / 12.0 * PI
-	var sun_dir := Vector3(cos(sun_angle), sin(sun_angle) * 0.82, 0.42).normalized()
+	var sun_dir := Vector3(cos(sun_angle), sin(sun_angle) * region.sol_alto, 0.42).normalized()
 	var elev := sun_dir.y
 	var day := smoothstep(-0.05, 0.3, elev)
 	var dusk := 1.0 - smoothstep(0.02, 0.45, absf(elev))
@@ -215,7 +267,7 @@ func _update(delta: float) -> void:
 	var sun_color := region.sol_ocaso.lerp(region.sol_color, smoothstep(0.04, 0.55, elev))
 	var calendar := _world()
 	var date := int(calendar.get("day")) if calendar else 1
-	var season := floori((date - 1) / 7.0) % 4
+	var season := Estacion.de(date)
 	var eclipse := (1.0 - smoothstep(0.15, 0.95, absf(hora - 12.0))) if date % 7 == 0 and not indoor else 0.0
 	var tone: Color = [Color("f3fff1"), Color("fff2dd"), Color("ffca92"), Color("c2dcff")][season]
 	sun_color = sun_color.lerp(tone, 0.16 * day)
@@ -235,6 +287,7 @@ func _update(delta: float) -> void:
 	var middle := base_horizon.lerp(zenith, 0.45).lerp(region.medio_ocaso, dusk * 0.85)
 	var opposite := base_horizon.lerp(Color(0.33, 0.34, 0.52), dusk * 0.8)
 	var overcast := clampf(1.0 - _w[3], 0.0, 1.0)
+	_overcast = overcast
 	var grey := Color(0.3, 0.32, 0.36) * lerpf(0.22, 1.0, day)
 	zenith = zenith.lerp(grey * 0.8, overcast * 0.75)
 	horizon = horizon.lerp(grey * 1.25, overcast * 0.75)
@@ -323,12 +376,17 @@ func _update(delta: float) -> void:
 	var gust := smoothstep(-0.85, 0.85, sin(seconds * 0.43) + sin(seconds * 0.91) * 0.36)
 	var breeze := Vector2.from_angle(0.53 + 0.23 * sin(seconds * 0.094))
 	RenderingServer.global_shader_parameter_set(&"g_humedad", _wet)
-	RenderingServer.global_shader_parameter_set(&"g_nieve", clampf(region.nieve + _w[5] * outdoor * 0.4, 0.0, 1.0))
+	var phase := Estacion.fase(date, hora)
+	# En invierno la nieve se junta en pasto, copas y techos; bajo techo no.
+	var winter := Estacion.peso(phase, 3) * 0.55 * outdoor * (1.0 - _roof) * (1.0 - region.ceniza)
+	RenderingServer.global_shader_parameter_set(&"g_nieve", clampf(maxf(region.nieve, winter) + _w[5] * outdoor * 0.4, 0.0, 1.0))
 	RenderingServer.global_shader_parameter_set(&"g_ceniza", clampf(region.ceniza + _w[6] * outdoor * 0.45, 0.0, 1.0))
 	RenderingServer.global_shader_parameter_set(&"g_musgo", region.musgo)
 	RenderingServer.global_shader_parameter_set(&"g_viento", Vector4(breeze.x, breeze.y, wind, gust * wind))
 	RenderingServer.global_shader_parameter_set(&"g_tiempo_dia", hora)
-	RenderingServer.global_shader_parameter_set(&"g_color_region", region.color_region)
+	_wind = breeze * wind * (0.6 + gust * 0.8)
+	RenderingServer.global_shader_parameter_set(&"g_color_region", Color(region.color_region, 1.0 if indoor else phase))
+	_announce_season()
 	var center := cam.global_position if cam != null else global_position
 	var forward := -cam.global_basis.z if cam != null else Vector3.FORWARD
 	forward.y = 0.0
@@ -338,14 +396,17 @@ func _update(delta: float) -> void:
 		(_rain.process_material as ParticleProcessMaterial).direction = Vector3(drift_rain.x, -1, drift_rain.y).normalized()
 	_drive(_rain, _w[4] * outdoor, center + Vector3(0, 9, 0))
 	_drive(_snow, _w[5] * outdoor, center + Vector3(0, 6, 0))
-	_drive(_ash, _w[6] * outdoor, center + Vector3(0, 4, 0))
-	_leaves.visible = not indoor and altitude < 16.0 and region_id in [&"valle", &"ciudad", &"marjal"] and _w[5] < 0.3
+	_drive(_ash, maxf(_w[6], region.ceniza_aire * (1.0 - _roof)) * outdoor, center + Vector3(0, 4, 0))
+	_season_leaves(season)
+	_leaves.visible = not indoor and altitude < 16.0 and region_id in [&"valle", &"ciudad", &"marjal"] and _w[5] < 0.3 and season != 3
 	if _leaves.visible:
 		var drift := Vector3(breeze.x, 0, breeze.y)
 		var pm := _leaves.process_material as ParticleProcessMaterial
 		pm.gravity = drift * minf(2.3, wind * (0.36 + gust * 1.5)) + Vector3.DOWN * 0.36
 		pm.direction = (drift + Vector3.DOWN * 0.52).normalized()
-		var amount := clampf(wind * (0.32 + gust), 0.08, 1.0) * (1.0 - smoothstep(6.0, 16.0, altitude))
+		# En otoño llueven hojas; el resto del año, alguna.
+		var fall: float = [0.3, 0.15, 1.0, 0.0][season]
+		var amount := maxf(clampf(wind * (0.32 + gust), 0.08, 1.0), 0.6 if season == 2 else 0.0) * fall * (1.0 - smoothstep(6.0, 16.0, altitude))
 		_drive(_leaves, amount, center - drift * 6.0 + Vector3.UP * 4.5)
 	else:
 		_leaves.emitting = false
@@ -358,6 +419,7 @@ func _update(delta: float) -> void:
 		player_pos = cam.global_position - Vector3(0, 1.7, 0)
 	RenderingServer.global_shader_parameter_set(&"g_jugador_pos", player_pos)
 
+	RenderingServer.global_shader_parameter_set(&"g_niebla", Color(env.fog_light_color, _w[4] * outdoor))
 	_update_lightning(delta, outdoor)
 	_update_post(delta, player)
 
@@ -389,7 +451,6 @@ func _niebla_exterior(corte: float, alto: float, color: Color) -> void:
 		_sky_mat.set_shader_parameter([&"brillo_sol", &"brillo_luna"][i], Vector3(c.r, c.g, c.b))
 		_sky_mat.set_shader_parameter([&"brillo_sol_dir", &"brillo_luna_dir"][i], l.basis.z)
 		i += 1
-	RenderingServer.global_shader_parameter_set(&"g_niebla", color)
 
 
 ## Exponente de la niebla por profundidad (pow(smoothstep(0, fin, d), curva)) que a `r` metros iguala a 1 - exp(-r * densidad).
@@ -486,6 +547,7 @@ func _build_nodes() -> void:
 	env = Environment.new()
 	_sky_mat = MaterialLibrary.shader_material("cielo")
 	var sky := Sky.new()
+	_sky = sky
 	sky.sky_material = _sky_mat
 	sky.radiance_size = Sky.RADIANCE_SIZE_128
 	sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL
@@ -553,6 +615,16 @@ func _build_nodes() -> void:
 	layer.add_child(rect)
 
 
+## Pétalos en primavera, hojas verdes en verano, ocres en otoño.
+func _season_leaves(season: int) -> void:
+	if season == _leaf_season:
+		return
+	_leaf_season = season
+	_leaf_colors.colors = PackedColorArray([
+		[Color("f2c4d4"), Color("fff0f2"), Color("d98ba8")], [Color("79864a"), Color("94a04e"), Color("6a7a3a")],
+		[Color("e0a832"), Color("d0641e"), Color("9d3a20")], [Color("8a7a60"), Color("a09078"), Color("6a5a48")]][season])
+
+
 func _leaf_cloud() -> GPUParticles3D:
 	var p := _particles(54, 4.3, Vector3(9, 2, 9), Vector2.ONE, Color.WHITE, false)
 	_fall(p, 2.0, 0.95)
@@ -566,6 +638,7 @@ func _leaf_cloud() -> GPUParticles3D:
 	var colors := Gradient.new()
 	colors.colors = PackedColorArray([Color("79864a"), Color("d6a150"), Color("9d482b")])
 	colors.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	_leaf_colors = colors
 	var palette := GradientTexture1D.new()
 	palette.gradient = colors
 	pm.color_initial_ramp = palette

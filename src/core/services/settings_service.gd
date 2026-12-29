@@ -21,7 +21,7 @@ const ACTIONS := {
 	&"habilidad_q": "k:Q", &"habilidad_e": "k:E", &"definitiva": "k:R",
 	&"rapido_1": "k:1", &"rapido_2": "k:2", &"rapido_3": "k:3", &"rapido_4": "k:4",
 	&"consumible_1": "k:Z", &"consumible_2": "k:X", &"consumible_3": "k:C",
-	&"interactuar": "k:F", &"luz": "k:V", &"inventario": "k:I", &"grimorio": "k:G", &"talentos": "k:T",
+	&"interactuar": "k:F", &"luz": "k:V", &"guardar_arma": "k:N", &"inventario": "k:I", &"grimorio": "k:G", &"talentos": "k:T",
 	&"mapa": "k:M", &"misiones": "k:L", &"personaje": "k:P", &"construir": "k:B", &"montura": "k:H", &"cambiar_camara": "k:Y", &"accion_clase": "k:J", &"elegir_forma": "k:K", &"hombro": "k:F7", &"pausa": "k:Escape",
 }
 

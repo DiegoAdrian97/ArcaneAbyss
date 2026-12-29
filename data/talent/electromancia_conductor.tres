@@ -1,17 +1,15 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u2sea"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_u2sea")
+script = ExtResource("1_u56e4")
 school = &"electromancia"
 tier = 1
 max_rank = 5
 requires = Array[StringName]([&"electromancia_carga"])
-stats_per_rank = Dictionary[StringName, float]({
-&"dano_electrizados_pct": 6.0
-})
-icon_path = "res://assets/textures/iconos/talento_electromancia_conductor.png"
+stats_per_rank = Dictionary[StringName, float]({&"dano_electrizados_pct": 6.0})
+motif = &"gota"
 id = &"electromancia_conductor"
 display_name = "Conductor"
 description = "+6 % de daño contra electrizados por rango."

@@ -2,7 +2,7 @@ class_name TalentDefinition
 extends Def
 ## Talento. 1 punto por rango.
 
-## piromancia criomancia electromancia nigromancia arcana gravitomancia arsenal.
+## Árbol; qué clase ve cada uno está en TalentService.CLASS_TREES.
 @export var school: StringName
 ## Escalón 0..4; puntos requeridos en TalentService.TIER_POINTS.
 @export var tier: int = 0
@@ -20,6 +20,8 @@ extends Def
 @export var flags: Array[StringName] = []
 ## Icono.
 @export_file var icon_path: String
+## Dibujo de UiGlyphs.MOTIFS que cuenta qué hace.
+@export var motif: StringName
 
 func def_kind() -> StringName:
 	return &"talent"

@@ -1,18 +1,15 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_nnbka"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_nnbka")
+script = ExtResource("1_u56e4")
 school = &"nigromancia"
 tier = 2
 max_rank = 3
 exclusive_group = &"sombra_estilo"
-stats_per_rank = Dictionary[StringName, float]({
-&"dano_proyectil_pct": 8.0,
-&"reduccion_costo": 3.0
-})
-icon_path = "res://assets/textures/iconos/talento_nigromancia_verbo_negro.png"
+stats_per_rank = Dictionary[StringName, float]({&"dano_proyectil_pct": 8.0, &"reduccion_costo": 3.0})
+motif = &"calavera"
 id = &"nigromancia_verbo_negro"
 display_name = "Verbo negro"
 description = "Proyectiles +8 % y −3 % de costo. Excluye Carne prestada."

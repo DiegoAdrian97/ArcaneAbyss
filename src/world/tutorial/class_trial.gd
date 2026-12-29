@@ -51,6 +51,49 @@ class Gate:
 	func filter_hit(hit: HitInfo) -> bool:
 		return rule.call(foe, hit) and foe.filter_hit(hit)
 
+## Marco que late sobre la técnica y la casilla Q dentro del Grimorio, con la orden arriba.
+class Highlight:
+	extends Control
+	var trial: ClassTrial
+	var targets: Array[Control] = []
+	var _wait := 0.0
+
+	func _init() -> void:
+		top_level = true
+		mouse_filter = MOUSE_FILTER_IGNORE
+		process_mode = Node.PROCESS_MODE_ALWAYS
+
+	## La Q vacía: la técnica y sus casillas. Ya puesta, nada.
+	static func names(id: StringName, key: StringName, has_q: bool) -> PackedStringArray:
+		if has_q or not id in [&"grimorio", &"equipar"]:
+			return PackedStringArray()
+		return PackedStringArray(["h_" + String(key).replace(".", "_"), "barra_q", "slot_q"])
+
+	func _process(delta: float) -> void:
+		_wait -= delta
+		if _wait <= 0.0: # el Grimorio se rearma al tocarlo
+			_wait = 0.15
+			targets.clear()
+			var has_q: bool = GameSession.character.loadout.get(&"q", &"") != &""
+			for n: String in names(trial.step_id(), SpellFactory.Kit.key(ClassTrial.role(), 0), has_q):
+				var c := get_parent().find_child(n, true, false) as Control
+				if c:
+					targets.append(c)
+		queue_redraw()
+
+	func _draw() -> void:
+		var beat := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.008)
+		for c in targets:
+			if is_instance_valid(c) and c.is_visible_in_tree():
+				draw_rect(c.get_global_rect().grow(4.0 + beat * 5.0), Color(UiGlyphs.QUEST_GOLD, 0.6 + 0.4 * beat), false, 4.0)
+		var done: bool = GameSession.character.loadout.get(&"q", &"") != &""
+		var line := "Listo. Cerrá el Grimorio y usala." if done else "Elegí «%s» y ponela en la casilla %s" % [
+			SpellFactory.Kit.title(ClassTrial.role(), 0), UiKit.key_label(&"habilidad_q")]
+		var at := Vector2(0, 44)
+		var w := get_viewport_rect().size.x
+		draw_string_outline(UiKit.bold(), at, line, HORIZONTAL_ALIGNMENT_CENTER, w, UiKit.fs(28), 8, UiKit.OBSIDIAN)
+		draw_string(UiKit.bold(), at, line, HORIZONTAL_ALIGNMENT_CENTER, w, UiKit.fs(28), UiGlyphs.QUEST_GOLD)
+
 class Scroll:
 	extends Interactable
 	var trial: ClassTrial
@@ -106,6 +149,7 @@ func _ready() -> void:
 	EventBus.quest_completed.connect(_on_quest_completed)
 	UiManager.screen_opened.connect(_on_screen)
 	UiManager.screen_closed.connect(_on_screen_closed)
+	EventBus.loadout_changed.connect(_check_q)
 	QuestService.trial_requested.connect(command)
 	_spawn_instructor.call_deferred()
 
@@ -138,6 +182,10 @@ func command(what: StringName) -> void:
 		&"rama": start(SpellFactory.Kit.path_for(GameSession.character)) # se puede repetir
 		&"omitir": skip()
 
+## Lo que están pidiendo los primeros pasos (&"" fuera de la prueba o en los pasos propios).
+func step_id() -> StringName:
+	return step().get("id", &"")
+
 func start(id: String) -> void:
 	var trial: Dictionary = Trials.TRIALS.get(role(), {})
 	if trial.is_empty() or id == "":
@@ -164,14 +212,18 @@ func repetir(i: int) -> void:
 	GameSession.set_flag(&"prueba_activa", true)
 	_enter(i)
 
+## Vale también sin haber empezado: quien omite queda con el tutorial hecho.
 func skip() -> void:
-	if lesson == "":
+	if lesson == "" and QuestService.tutorial_done():
 		return
-	if lesson == role() and not _only:
+	var main := not _only and (lesson == "" or lesson == role())
+	if main:
 		GameSession.set_flag(&"prueba_omitida", true)
 		GameSession.set_flag(&"prueba_paso", 0)
 	_say("Cuando quieras, volvés. Acá no se anota nada en contra.")
 	_end()
+	if main:
+		QuestService.finish_tutorial()
 
 func _finish() -> void:
 	if lesson == role():
@@ -187,6 +239,7 @@ func _finish() -> void:
 				if not InventoryService.loot(item):
 					GameSession.character.stash.append(item)
 				EventBus.toast.emit("Recompensa · " + item.display_name(), &"bien")
+		QuestService.finish_tutorial()
 	else:
 		var flag := StringName("diploma_" + lesson)
 		var path := lesson
@@ -229,7 +282,7 @@ func _enter(i: int) -> void:
 	if p:
 		var c := p.combatant
 		c.health = c.max_health() * float(s.get("hurt", 1.0))
-		c.mana = c.max_mana()
+		c.mana = c.max_mana() * float(s.get("mana", 1.0))
 		c.stamina = c.max_stamina()
 		c.health_changed.emit(c.health, c.max_health())
 		c.resources_changed.emit()
@@ -478,7 +531,7 @@ func _clear() -> void:
 func _lend() -> void:
 	var p := _player()
 	var s := step()
-	if s.is_empty():
+	if s.is_empty() or UiManager.is_open(): # se presta al cerrar la pantalla
 		return
 	if p:
 		p.combat.loan = SILENCE if s.has("tech") else &""
@@ -509,7 +562,7 @@ func _lend() -> void:
 		EventBus.equipment_changed.emit(slot)
 
 ## Con una pantalla abierta (pausa, inventario) se devuelve: así nunca se guarda algo prestado.
-func _on_screen(_id: StringName) -> void:
+func _on_screen(id: StringName) -> void:
 	if lesson == "":
 		return
 	_held = -1
@@ -518,6 +571,18 @@ func _on_screen(_id: StringName) -> void:
 		p.caster.cancel_hold()
 		p.caster.stop_channel()
 	restore_loan()
+	if id == &"grimorio":
+		_event(["grimorio"])
+		var screen: Node = UiManager.get(&"_screen")
+		if screen and step_id() in [&"grimorio", &"equipar", &"usar"]:
+			var mark := Highlight.new()
+			mark.trial = self
+			screen.add_child(mark)
+
+## El paso de la Q (y el de abrir el Grimorio) ya están hechos si la casilla tiene algo.
+func _check_q() -> void:
+	if lesson != "" and GameSession.character.loadout.get(&"q", &"") != &"" and step_id() == &"equipar":
+		_event(["equip_q"])
 
 func _on_screen_closed(_id: StringName) -> void:
 	if lesson != "" and not UiManager.is_open():
@@ -754,11 +819,16 @@ func _process(delta: float) -> void:
 		tick(_tick)
 		_tick = 0.0
 
+## `cond` es un texto o una lista: comparar directo revienta con las listas.
+static func _is(s: Dictionary, kind: String) -> bool:
+	return s.cond is String and s.cond == kind
+
 ## Lo que no avisa ninguna señal: salir de la casa, la forma puesta, los conos y el reloj.
 func tick(delta: float) -> void:
 	var p := _player()
 	if not p:
 		return
+	_check_q() # casilla ya cargada (repaso o partida vieja)
 	var m1 := QuestService.current_step(&"m1_despertar")
 	if m1 and m1.id == &"salir" and p.global_position.distance_to(global_position) < 60.0:
 		var out := p.global_position - (global_position + HOUSE_AT)
@@ -783,7 +853,7 @@ func tick(delta: float) -> void:
 			_retry("Llegó la guardia. Otra vez, más rápido.")
 			return
 		_show()
-	if s.cond == "form" and p.discipline and p.discipline.form == "Oso":
+	if _is(s, "form") and p.discipline and p.discipline.form == "Oso":
 		_event(["form"])
 		return
 	if s.get("frozen", false):
@@ -800,7 +870,7 @@ func tick(delta: float) -> void:
 			if s.get("goal", "") != "" and _sees(foe, p):
 				_retry("¡Te vio! Volvé a empezar, por las sombras.")
 				return
-		if s.cond == "sneak" and p.global_position.distance_to(_goal) < 1.2:
+		if _is(s, "sneak") and p.global_position.distance_to(_goal) < 1.2:
 			_event(["sneak"])
 			return
 	for v in villagers:
@@ -831,7 +901,7 @@ func tick(delta: float) -> void:
 				var burn := HitInfo.make(p.combatant, e.combatant.max_health() * 0.06, &"fuego", [&"entorno", &"reflejo"])
 				burn.can_crit = false
 				e.combatant.receive(burn)
-	if s.cond == "selfheal" and p.combatant.health > p.combatant.max_health() * 0.9:
+	if _is(s, "selfheal") and p.combatant.health > p.combatant.max_health() * 0.9:
 		p.combatant.health = p.combatant.max_health() * float(s.hurt)
 		p.combatant.health_changed.emit(p.combatant.health, p.combatant.max_health())
 	if live or s.has("goal") or (not s.has("foes") and not s.has("waves")):

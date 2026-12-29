@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"alquimia"
+tier = 3
+max_rank = 1
+exclusive_group = &"alquimia_filo"
+flags = Array[StringName]([&"t_alquimia_destila"])
+motif = &"espiral"
+id = &"alquimia_destila"
+display_name = "Destilado"
+description = "Acertar tu Aguja tóxica acorta 0,5 s las recargas."

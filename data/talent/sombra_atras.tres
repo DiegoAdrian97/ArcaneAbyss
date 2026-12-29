@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"sombra"
+tier = 3
+max_rank = 1
+requires = Array[StringName]([&"sombra_sinsombra"])
+flags = Array[StringName]([&"t_sombra_atras"])
+motif = &"daga"
+id = &"sombra_atras"
+display_name = "Desde atrás"
+description = "Hoja oculta desde el sigilo: +30 % de daño."

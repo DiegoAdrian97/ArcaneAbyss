@@ -10,6 +10,94 @@ var _clip: StringName
 var _once := false
 var _skeleton: Skeleton3D
 var _back := -1
+## Gestos hechos por código encima del andar: nombre -> [hueso, grados de cabeceo, de giro, de alabeo, vaivén (0 = fijo)].
+const POSES := {
+	&"brake": [["upper_fl", 28, 0, 0, 0], ["upper_fr", 34, 0, 0, 0], ["upper_hl", 26, 0, 0, 0], ["upper_hr", 22, 0, 0, 0], ["neck", 16, 0, 0, 0]],
+	&"land": [["upper_fl", 22, 0, 0, 0], ["lower_fl", -48, 0, 0, 0], ["upper_fr", 22, 0, 0, 0], ["lower_fr", -48, 0, 0, 0],
+		["upper_hl", 28, 0, 0, 0], ["lower_hl", -40, 0, 0, 0], ["upper_hr", 28, 0, 0, 0], ["lower_hr", -40, 0, 0, 0], ["neck", -18, 0, 0, 0]],
+	&"lie": [["upper_fl", 20, 0, 0, 0], ["lower_fl", -110, 0, 0, 0], ["upper_fr", 20, 0, 0, 0], ["lower_fr", -110, 0, 0, 0],
+		["upper_hl", 25, 0, 0, 0], ["lower_hl", -60, 0, 0, 0], ["upper_hr", 25, 0, 0, 0], ["lower_hr", -60, 0, 0, 0], ["neck", -12, 0, 0, 0]],
+	## La pantera se echa como esfinge: las manos para adelante.
+	&"sphinx": [["upper_fl", 68, 0, 0, 0], ["upper_fr", 68, 0, 0, 0],
+		["upper_hl", 25, 0, 0, 0], ["lower_hl", -60, 0, 0, 0], ["upper_hr", 25, 0, 0, 0], ["lower_hr", -60, 0, 0, 0]],
+	&"shake": [["neck", 0, 14, 22, 26], ["head", 0, 10, 26, 26], ["chest", 0, 0, 7, 26], ["spine1", 0, 0, -7, 26], ["tail1", 0, 26, 0, 20]],
+	&"scratch": [["upper_hr", 62, 0, 0, 0], ["lower_hr", -55, 0, 0, 0], ["hock_hr", 26, 0, 0, 22], ["neck", -26, -24, 14, 0], ["head", -12, -18, 18, 0]],
+	&"nuzzle": [["neck", -12, 0, 0, 0], ["head", -16, 0, 8, 7]],
+	&"eat": [["neck", -34, 0, 0, 0], ["head", -14, 0, 0, 0], ["jaw", -13, 0, 0, 15]],
+	&"rear": [["upper_fl", 55, 0, 0, 0], ["lower_fl", -80, 0, 0, 0], ["upper_fr", 40, 0, 0, 0], ["lower_fr", -95, 0, 0, 0], ["neck", 20, 0, 0, 0]],
+}
+const PAWS := ["paw_fl", "paw_fr", "paw_hl", "paw_hr"]
+var pose: StringName = &""
+var pose_weight := 0.0
+var gaze := 0.0 ## giro de la cabeza hacia alguien, en radianes
+var _wanted: StringName = &""
+var _left := 0.0
+var _clock := 0.0
+var _written: Dictionary = {} ## hueso -> [lo que dejó la animación, lo que se escribió]
+
+func _init() -> void:
+	process_priority = 1 # después de la animación, para sumar encima
+
+## Sostiene un gesto `seconds` segundos; &"" lo suelta.
+func act(which: StringName, seconds := 1.0) -> void:
+	_wanted = which
+	_left = seconds
+
+func acting() -> StringName:
+	return _wanted if _left > 0.0 else &""
+
+func _process(delta: float) -> void:
+	_clock += delta
+	_left = maxf(0.0, _left - delta)
+	var want := acting()
+	if want != &"" and (pose == want or pose_weight <= 0.0):
+		pose = want
+		pose_weight = move_toward(pose_weight, 1.0, delta * (12.0 if pose in [&"land", &"brake"] else 3.0))
+	else:
+		pose_weight = move_toward(pose_weight, 0.0, delta * (5.0 if pose in [&"land", &"brake"] else 2.5))
+	overlay()
+
+## Los giros van en los ejes del animal: cabeceo sobre X (+ levanta lo que apunta adelante), giro sobre Y, alabeo sobre Z.
+func overlay() -> void:
+	var s := _bones()
+	if s == null:
+		return
+	# Si nadie reescribió el hueso desde la vez pasada (animación quieta), se parte de lo que había.
+	for b: int in _written:
+		if s.get_bone_pose_rotation(b).is_equal_approx(_written[b][1]):
+			s.set_bone_pose_rotation(b, _written[b][0])
+	_written.clear()
+	if pose_weight > 0.0:
+		for row: Array in POSES.get(&"sphinx" if pose == &"lie" and id == &"pantera" else pose, []):
+			var wave := sin(_clock * float(row[4])) if float(row[4]) > 0.0 else 1.0
+			_add(s, str(row[0]), Vector3(row[1], row[2], row[3]) * (PI / 180.0) * pose_weight * wave)
+	if absf(gaze) > 0.01:
+		_add(s, "neck", Vector3(0, gaze * 0.6, 0))
+		_add(s, "head", Vector3(0, gaze * 0.4, 0))
+	# El cuerpo baja lo que se hayan recogido las patas (la que menos): siguen apoyadas.
+	var model := get_child(0) as Node3D if get_child_count() > 0 else null
+	if model == null:
+		return
+	var lift := INF
+	for n: String in PAWS:
+		var i := s.find_bone(n)
+		if i >= 0:
+			lift = minf(lift, s.get_bone_global_pose(i).origin.y - s.get_bone_global_rest(i).origin.y)
+	model.position.y = -clampf(lift, 0.0, 0.9) * pose_weight if lift < INF and pose_weight > 0.0 else 0.0
+
+func _add(s: Skeleton3D, bone: String, angles: Vector3) -> void:
+	var b := s.find_bone(bone)
+	if b < 0 or angles == Vector3.ZERO:
+		return
+	var parent := s.get_bone_parent(b)
+	var up := s.get_bone_global_pose(parent).basis.orthonormalized() if parent >= 0 else Basis.IDENTITY
+	var now := s.get_bone_pose_rotation(b)
+	var turned := (up.inverse() * Basis.from_euler(angles) * s.get_bone_global_pose(b).basis.orthonormalized()).get_rotation_quaternion()
+	s.set_bone_pose_rotation(b, turned)
+	if _written.has(b):
+		_written[b][1] = turned
+	else:
+		_written[b] = [now, turned]
 
 static func make(which: StringName) -> MountLook:
 	var look := MountLook.new()

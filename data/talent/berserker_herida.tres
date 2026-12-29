@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"berserker"
+tier = 2
+max_rank = 3
+exclusive_group = &"berserker_estilo"
+stats_per_rank = Dictionary[StringName, float]({&"dano_sangrado_pct": 10.0})
+flags = Array[StringName]([&"t_berserker_herida"])
+motif = &"garra"
+id = &"berserker_herida"
+display_name = "Carnicería"
+description = "Tus Tajos abren sangrado 4 s. +10 % de sangrado por rango."

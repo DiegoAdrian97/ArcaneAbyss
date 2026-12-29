@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_b6ymp"]
+
+[resource]
+script = ExtResource("1_b6ymp")
+item_base = &"espada_acero"
+flags = Array[StringName]([&"leg_tajo_ignio"])
+stats = Dictionary[StringName, float]({
+&"dano_fuego_pct": 12.0
+})
+sources = Array[StringName]([&"capitan_ferro"])
+id = &"filo_desertor"
+display_name = "Filo del desertor"
+description = "Cada tercer tajo lanza una ola de fuego. Solo lo suelta el Capitán Ferro: 20 % por victoria, seguro a la quinta."

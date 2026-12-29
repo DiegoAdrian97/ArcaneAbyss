@@ -46,7 +46,7 @@ func _seasonal_weather(land: Region) -> void:
 func _ready() -> void:
 	rng.randomize()
 	EventBus.actor_damaged.connect(_ignite)
-	EventBus.enemy_killed.connect(_credit)
+	EventBus.player_died.connect(_on_player_died)
 
 func _ignite(target: Combatant, hit: HitInfo, result: HitResult) -> void:
 	if fire_cd > 0 or fires.size() >= 5 or result.final <= 0 or hit.element != &"fuego" or not hit.spell or hit.tags.has(&"dot"):
@@ -93,13 +93,20 @@ func _ignite(target: Combatant, hit: HitInfo, result: HitResult) -> void:
 		fires.erase(patch)
 		patch.queue_free())
 
+var _since := 0.0
+
+func _exit_tree() -> void:
+	Jobs.live = null
+
 func _physics_process(delta: float) -> void:
+	_since += delta
 	timer -= delta
 	fire_cd -= delta
 	event_wait -= delta
 	if timer > 0.0 or not is_instance_valid(World.current):
 		return
 	timer = 0.12
+	_since = minf(_since, 0.3)
 	var p := World.current.player
 	var land := World.current.level_root as Region
 	if not land or not is_instance_valid(p) or p.dead:
@@ -110,10 +117,12 @@ func _physics_process(delta: float) -> void:
 	if not land.contains(at.x, at.z):
 		return
 	var w := GameSession.world
-	_contract(land, p)
+	_contract(land, p, _since)
+	_since = 0.0
 	_seasonal_weather(land)
-	_woods(land,p)
-	_hunt(land,p)
+	if QuestService.tutorial_done():
+		_woods(land,p)
+		_hunt(land,p)
 	if current_region != land.region_id or dark != Lantern.is_night(w.hour):
 		dark = Lantern.is_night(w.hour)
 		current_region = land.region_id
@@ -130,7 +139,7 @@ func _physics_process(delta: float) -> void:
 	if at.distance_squared_to(last) > 0.64:
 		last = at
 		_track(land, p)
-	if whispering or stage or event_wait > 0 or Town.holds(at) or GameSession.in_combat or w.day < 1 or GameSession.character.level < 4:
+	if whispering or is_instance_valid(Jobs.live) or event_wait > 0 or Town.holds(at) or GameSession.in_combat or w.day < 1 or GameSession.character.level < 4:
 		return
 	event_wait = 35
 	var eclipse := w.day % 7 == 0 and absf(w.hour - 12.0) < 0.85
@@ -160,6 +169,7 @@ func _physics_process(delta: float) -> void:
 			titan = EnemyFactory.spawn(&"devorador_estrellas" if eclipse else &"coloso_lunar", GameSession.character.level, center, {"parent":self, "arena_radius":13.0}) as Boss
 			if not titan:
 				return
+			Market.invasion()
 			EventBus.subtitle.emit("Jefe mundial", "%s · a 34 m hacia el %s" % [titan.display_name, _bearing(direction)], 7.0)
 		elif cycle % 2:
 			_ruin(center, cycle)
@@ -175,164 +185,92 @@ func _physics_process(delta: float) -> void:
 		w.flags[key] = cycle
 		return
 
-var stage: Node3D
+var stage: Mission
 var job := -1
-var wave := 0
-var alive := {}
-var guide: Node3D
-var route := Vector3.ZERO
-var elapsed_job := 0.0
-var hint_cd := 0.0
-var progress := 0.0
-var integrity := 100.0
 
-func _credit(info: Dictionary) -> void:
-	alive.erase(info.get("uid", &""))
+const SCENES := {
+	"case": preload("res://src/world/events/case_file.gd"), "waves": preload("res://src/world/events/waves.gd"),
+	"escort": preload("res://src/world/events/escort.gd"), "chase": preload("res://src/world/events/chase.gd"),
+	"hunt": preload("res://src/world/events/hunt.gd"), "city": preload("res://src/world/events/lost_city.gd"),
+	"master": preload("res://src/world/events/master.gd"),
+}
+const NEAR_SITE := 130.0 ## la escena se arma al acercarte
+const FAR_SITE := 190.0
+var city: Mission ## la ciudad sepultada queda en el mapa una vez descubierta
 
 func _stop_job() -> void:
-	if is_instance_valid(stage):
+	if is_instance_valid(stage) and stage != city:
 		stage.queue_free()
 	stage = null
-	guide = null
-	alive.clear()
-	wave = 0
-	elapsed_job = 0
-	progress = 0
-	integrity = 100
-	hint_cd = 0
+	Jobs.live = null
 
-func _complete_job() -> void:
-	GameSession.set_flag(StringName("hecho_%d" % job), true)
-	GameSession.set_flag(StringName("encargo_dia_%d" % job), GameSession.world.day)
-	GameSession.set_flag(&"encargo", -1)
-	GameSession.add_resource(&"oro", 500 if job == 9 else 100)
-	GameSession.grant_xp(5000 if job == 9 else 250)
-	EventBus.toast.emit("Encargo cumplido · %d de oro" % (500 if job == 9 else 100), &"bien")
-	_stop_job()
+func _make(kind: String, land: Region) -> Mission:
+	var m := (SCENES[kind] as GDScript).new() as Mission
+	m.land = land
+	add_child(m)
+	return m
 
-func _wave(count: int, kind: StringName, center: Vector3) -> void:
-	wave += 1
-	for i in count:
-		var uid := StringName("cronica_%d_%d_%d" % [stage.get_instance_id(), wave, i])
-		var spot := EnemyFx.ground_point(get_world_3d(), center + Vector3.RIGHT.rotated(Vector3.UP, TAU * i / count) * 4)
-		var enemy := EnemyFactory.spawn(kind, GameSession.character.level, spot, {"parent":stage, "elite":job in [5,8,9] or i == 0, "uid":uid})
-		if enemy:
-			alive[uid] = enemy
-			enemy.engage(GameSession.player_combatant())
-	if alive.is_empty():
-		_stop_job()
-
-func _contract(land: Region, p: Player) -> void:
-	var selected := int(GameSession.flag(&"encargo", -1))
-	var at := p.global_position
-	if selected != job or (stage and (stage.global_position.distance_to(at) > 65 or current_region != land.region_id)):
+func _contract(land: Region, p: Player, delta: float) -> void:
+	var selected := -1 if Jobs.blocked() else Jobs.current()
+	if selected != job:
 		_stop_job()
 		job = selected
-	if job not in [2,3,4,5,7,8,9]:
+	Jobs.beacon = Vector3.INF
+	_lost_city(land, p)
+	if job < 0 or Jobs.LIST[job].kind == "":
 		return
-	hint_cd -= 0.12
-	if not stage:
-		if Town.holds(at) or p.riding.active() or hint_cd > 0:
+	var kind: String = Jobs.LIST[job].kind
+	if land.region_id != &"valle":
+		_stop_job()
+		return
+	if not is_instance_valid(stage):
+		var probe := (SCENES[kind] as GDScript).new() as Mission
+		probe.land = land
+		var at := probe.ground(probe.site())
+		probe.free()
+		if kind == "escort": # la caravana puede estar lejos del inicio
+			var here: Array = (SCENES.escort as GDScript).call(&"along", float(Jobs.state().get(&"dist", 0)))
+			at = Vector3(land.position.x + here[0].x, at.y, land.position.z + here[0].y)
+		var gap := Vector2(p.global_position.x - at.x, p.global_position.z - at.z).length()
+		if gap > NEAR_SITE:
+			Jobs.live = null
+			Jobs.beacon = at
 			return
-		hint_cd = 2
-		route = Vector3.RIGHT.rotated(Vector3.UP, rng.randf_range(0,TAU))
-		var center := at + route * 15
-		if not _clear(land, center, 7):
-			return
-		center.y = land.height_at(center.x,center.z)
-		stage = Node3D.new()
-		add_child(stage)
-		stage.global_position = center
-		hint_cd = 0
-		if job == 3:
-			guide = MountLook.make(&"caballo")
-		elif job == 4:
-			guide = Passerby.new(&"aldeano", {&"cara":&"kofi"}, 2)
+		if kind == "city" and is_instance_valid(city):
+			stage = city
 		else:
-			guide = Node3D.new()
-		stage.add_child(guide)
-		guide.position = -route * 5 if job in [3,4,5] else Vector3.ZERO
-		if job == 4:
-			var thief := guide as Passerby
-			thief.pace = 2.1
-			var escape := center + route * 6
-			escape.y = land.height_at(escape.x, escape.z)
-			thief.go(PackedVector3Array([escape]))
-		if job == 7:
-			_ruin(center, 2)
-		if job == 5:
-			for i in 3:
-				var pos := center + route * (i * 5 - 5)
-				pos.y = land.height_at(pos.x,pos.z) + 0.04
-				for side in [-1,1]:
-					stage.add_child(Props.box(Vector3(0.24,0.07,0.35),Color("bb863d"), pos - center + route.cross(Vector3.UP) * side * 0.2))
-		var marker := Label3D.new()
-		marker.text = "◆"
-		marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		marker.modulate = Color("ffd274")
-		marker.position.y = 2.6
-		guide.add_child(marker)
-	var point := guide.global_position
-	var distance := at.distance_to(point)
-	var objective := ""
-	elapsed_job += 0.12
-	if job == 4:
-		if distance < 2:
-			_complete_job()
-			return
-		progress += 0.12 * 2.1
-		objective = "Atrapá al ladrón · %d s" % ceili((11-progress)/2.1)
-		if progress >= 11:
-			GameSession.set_flag(&"encargo",-1)
-			EventBus.toast.emit("El ladrón escapó", &"mal")
-			_stop_job()
-			return
-	elif job == 7:
-		objective = "Explorá las ruinas de la ciudad"
-		if distance < 3:
-			_complete_job()
-			return
-	elif job == 5 and progress < 3:
-		objective = "Seguí las huellas · %d/3" % int(progress)
-		if distance < 2:
-			progress += 1
-			guide.position += route * 5 if progress < 3 else Vector3.ZERO
-	else:
-		var waves := 5 if job == 9 else (3 if job == 2 else (2 if job == 3 else 1))
-		if job == 3:
-			var moving := distance < 6 and alive.is_empty()
-			(guide as MountLook).gait(1.2 if moving else 0.0, 0.12)
-			if moving:
-				progress += 0.144
-		if alive.is_empty() and distance < 8:
-			if wave == waves and (job != 3 or progress >= 10):
-				_complete_job()
-				return
-			if wave < waves and (job != 3 or progress > wave * 5):
-				_wave(4 if job == 9 else (3 if job in [2,3] else 1), &"fiera_monte" if job == 5 else (&"guardia_orden" if job == 8 else &"bandolero"), point)
-				if not stage:
-					return
-		objective = "Oleada %d/%d · Quedan %d" % [wave,waves,alive.size()]
-		if job == 3:
-			for enemy: Enemy in alive.values():
-				if is_instance_valid(enemy) and enemy.global_position.distance_to(point) < 3:
-					integrity -= 0.48
-			objective = "Escoltá al caballo · Carga %d %% · %s" % [int(integrity),objective]
-		if job == 9:
-			objective += " · %d s" % ceili(120-elapsed_job)
-		if integrity <= 0 or (job == 9 and elapsed_job >= 120):
-			GameSession.set_flag(&"encargo",-1)
-			EventBus.toast.emit("Encargo fallido", &"mal")
-			_stop_job()
-			return
-	if job == 3:
-		var to := stage.global_position + route * (progress - 5)
-		to.y = land.height_at(to.x,to.z)
-		guide.global_position = to
-		guide.rotation.y = atan2(route.x,route.z)
-	if hint_cd <= 0:
-		hint_cd = 3
-		EventBus.subtitle.emit("Crónicas", "%s · %d m al %s" % [objective,roundi(distance),_bearing(point-at)], 2.8)
+			stage = _make(kind, land)
+			stage.build()
+			if kind == "city":
+				city = stage
+	Jobs.live = stage
+	# Lejos de todo, la escena se guarda: el avance queda anotado y se rearma al volver.
+	if p.global_position.distance_to(stage.target) > FAR_SITE and kind != "chase" and stage.target != Vector3.ZERO:
+		_stop_job()
+		return
+	stage.tick(delta, p)
+
+func _lost_city(land: Region, p: Player) -> void:
+	if is_instance_valid(city) or land.region_id != &"valle" or job == 7 or not GameSession.flag(&"hecho_7", false):
+		return
+	var at := Vector2(p.global_position.x - land.position.x, p.global_position.z - land.position.z)
+	if at.distance_to(Vector2(-306, 20)) < NEAR_SITE:
+		city = _make("city", land)
+		city.build()
+
+## Morir corta el intento: lo que se persigue o se escolta vuelve a empezar, el resto retoma donde quedó.
+func _on_player_died() -> void:
+	if not is_instance_valid(stage):
+		return
+	if job in [3, 4]:
+		GameSession.world.flags.erase(&"encargo_est")
+	elif job in [2, 9, 10, 11]:
+		var d := Jobs.state()
+		d[&"wave"] = 0
+		d[&"cleared"] = 0
+		d[&"hp"] = 100
+		d[&"time"] = 0
+	_stop_job()
 
 func _bearing(dir: Vector3) -> String:
 	if absf(dir.x) > absf(dir.z):
@@ -526,7 +464,7 @@ func _hunt(land: Region,p: Player) -> void:
 		if quarry.state == &"patrulla" and quarry.global_position.distance_squared_to(p.global_position)>14400.0:
 			quarry.queue_free()
 		return
-	if GameSession.character.level < 100 or stage or GameSession.in_combat or not p.is_on_floor():
+	if GameSession.character.level < 100 or is_instance_valid(Jobs.live) or GameSession.in_combat or not p.is_on_floor():
 		return
 	hunt_wait -= 0.12
 	if hunt_wait > 0.0:

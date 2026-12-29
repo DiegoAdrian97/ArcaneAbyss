@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"mente"
+tier = 3
+max_rank = 1
+exclusive_group = &"mente_filo"
+flags = Array[StringName]([&"t_mente_colapso"])
+motif = &"espiral"
+id = &"mente_colapso"
+display_name = "Pozo profundo"
+description = "Tu Pozo de presión: +20 % de daño y +25 % de radio."

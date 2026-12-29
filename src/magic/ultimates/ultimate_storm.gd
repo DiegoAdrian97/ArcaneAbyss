@@ -16,7 +16,7 @@ var _n := 0
 
 func _begin(_origin: Vector3, _dir: Vector3) -> void:
 	left = SECONDS
-	add_child(SpellVfx.storm(element, RADIUS))
+	add_child(Look.techo(role, spec.color, RADIUS) if Look.tiene(role) else SpellVfx.storm(element, RADIUS))
 	MagicUtil.loop_sfx("tormenta_bucle", self)
 
 func _update(delta: float) -> void:
@@ -29,7 +29,10 @@ func _update(delta: float) -> void:
 		var at := global_position + Vector3.RIGHT.rotated(Vector3.UP, randf() * TAU) * sqrt(randf()) * RADIUS
 		if not found.is_empty() and _n % 2 == 0:
 			at = found[_n / 2 % found.size()].world_position()
-		SpellVfx.storm_strike(element, at)
+		if Look.tiene(role):
+			Look.descarga(role, spec.color, at)
+		else:
+			SpellVfx.storm_strike(element, at)
 		for c: Combatant in foes(at, STRIKE_RADIUS):
 			strike(c, STRIKE_MULT, at)
 		if _n % 4 == 0:
@@ -37,7 +40,7 @@ func _update(delta: float) -> void:
 	_wave -= delta
 	if _wave <= 0.0:
 		_wave += WAVE_EVERY
-		SpellVfx.pulse(spec, global_position, RADIUS)
+		wave(global_position, RADIUS)
 		for c: Combatant in foes(global_position, RADIUS):
 			strike(c, WAVE_MULT, global_position)
 		MagicUtil.shake(1.0, 0.4)

@@ -1,18 +1,16 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_awv2k"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_awv2k")
+script = ExtResource("1_u56e4")
 school = &"piromancia"
 tier = 2
 max_rank = 3
 exclusive_group = &"fuego_estilo"
-stats_per_rank = Dictionary[StringName, float]({
-&"dano_proyectil_pct": 8.0,
-&"vel_proyectil_pct": 8.0
-})
-icon_path = "res://assets/textures/iconos/talento_piromancia_artillero_ignio.png"
+stats_per_rank = Dictionary[StringName, float]({&"dano_proyectil_pct": 8.0, &"vel_proyectil_pct": 8.0})
+flags = Array[StringName]([&"t_piro_art"])
+motif = &"flecha"
 id = &"piromancia_artillero_ignio"
 display_name = "Artillero ígneo"
-description = "Proyectiles +8 % de daño y velocidad por rango. Excluye Agricultor de cenizas."
+description = "Proyectiles +8 % de daño y velocidad. Tus orbes de fuego pegan 15 % más."

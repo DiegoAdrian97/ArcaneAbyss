@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"dominio"
+tier = 2
+max_rank = 3
+exclusive_group = &"dominio_estilo"
+stats_per_rank = Dictionary[StringName, float]({&"duracion_pct": 4.0})
+flags = Array[StringName]([&"t_dominio_blanco"])
+motif = &"vacio"
+id = &"dominio_blanco"
+display_name = "Mente en blanco"
+description = "Tus ilusiones además aturden 0,8 s. +4 % de duración por rango."

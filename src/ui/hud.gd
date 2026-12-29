@@ -11,7 +11,7 @@ const CUES := {"aviso_fuerte": "Ataque fuerte", "aviso_area": "Ataque en área",
 const HINTS := {&"moverse": "Movete con {mover_adelante} {mover_izquierda} {mover_atras} {mover_derecha}.", &"mirar": "Mové el mouse para mirar.",
 	&"hablar": "Acercate y apretá {interactuar} para hablar.", &"atacar": "Golpeá con {atacar}.", &"esquivar": "Esquivá con {esquivar}. Gasta resistencia.",
 	&"bloquear": "Mantené {secundario} para bloquear.", &"inventario": "Abrí el inventario con {inventario} y equipá lo que encontraste.",
-	&"hechizo": "Lanzá tu hechizo con {habilidad_q}.", &"cofre": "Abrí el cofre con {interactuar}."}
+	&"hechizo": "Lanzá tu técnica con {habilidad_q}.", &"cofre": "Abrí el cofre con {interactuar}."}
 
 var _root: Control
 var _world: Control
@@ -98,6 +98,9 @@ func _ready() -> void:
 		if m:
 			_card(m.display_name, m.description, UiKit.FRACTURE))
 	b.region_entered.connect(region_card)
+	b.world_flag_changed.connect(func(k: StringName, v: Variant) -> void:
+		if k == &"tutorial_pendiente" and v == false:
+			_card("Tutorial completo", "Ahora sigue la historia.", UiKit.BRASS))
 	b.talents_changed.connect(_refresh_skills)
 	b.loadout_changed.connect(func() -> void:
 		_calm.poke()
@@ -177,6 +180,12 @@ func _scan_goals() -> void:
 			used[place.id] = true
 			_goals.append({"place": place, "kind": &"entrega" if QuestPlaces.is_turn_in(q) else &"mision", "followed": followed})
 		followed = false
+	# Antes de la prueba de clase la única marca es el instructor.
+	var trial := get_tree().get_first_node_in_group(&"class_trial") as ClassTrial
+	if _goals.is_empty() and HudConsejos.waiting_text() != "" and trial and is_instance_valid(trial.instructor):
+		var who := trial.instructor
+		_goals.append({"place": {"id": who.name, "name": who.def.display_name, "node": who,
+			"pos": Vector2(who.global_position.x, who.global_position.z), "poi": false}, "kind": &"mision", "followed": true})
 	for o: Dictionary in QuestPlaces.offers():
 		if not used.has(o.place.id):
 			used[o.place.id] = true
@@ -463,7 +472,17 @@ func _refresh_skills() -> void:
 		if i == 0 and is_instance_valid(p) and p.combat.loan != &"":
 			s.spell = SpellFactory.make_key(p.combat.loan, &"proyectil")
 		s.locked = (i == 1 and not GameSession.stats.has_flag(&"ranura_e")) or (i >= 2 and not GameSession.stats.has_flag(&"ranuras_rapidas"))
-		s.visible = not s.locked and s.spell != &"" # la barra crece a medida que se desbloquea
+		# La Q vacía se ve: con candado hasta que la prueba pide elegir la técnica.
+		var empty_q := i == 0 and s.spell == &"" and c.hero_class != ""
+		if empty_q:
+			s.locked = not QuestService.tutorial_done() and _trial_step() == &""
+		s.visible = empty_q or (not s.locked and s.spell != &"") # la barra crece a medida que se desbloquea
+
+## Paso de los primeros de la prueba de clase (&"" si no hay).
+func _trial_step() -> StringName:
+	var trial := get_tree().get_first_node_in_group(&"class_trial") as ClassTrial
+	var id := trial.step_id() if trial else &""
+	return id if id in [&"grimorio", &"equipar", &"usar"] else &""
 
 func _spec(key: StringName) -> SpellSpec:
 	var p := String(key).split(".")
@@ -588,6 +607,7 @@ func _process(delta: float) -> void:
 	if _scan <= 0.0:
 		_scan = 0.25
 		_refresh_quests()
+		_refresh_skills()
 	_fit_tracker()
 	_cards.tick(delta)
 	# Mientras el cartel presenta la misión, el rastreador espera.
@@ -691,6 +711,12 @@ func _draw_skill_extra(s: UiSkill) -> void:
 	var flashes := float(SettingsService.get_value(&"accessibility", &"flashes"))
 	if s.ready_flash > 0.0:
 		s.draw_circle(c, px / 2.0 - 3.0, Color(1, 1, 1, s.ready_flash * s.ready_flash * 0.6 * flashes))
+	if s == _skills[0] and not s.locked and _trial_step() != &"":
+		var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.008)
+		s.draw_arc(c, px / 2.0 + 4.0 + pulse * 6.0, 0, TAU, 48, Color(UiGlyphs.QUEST_GOLD, 0.5 + 0.5 * pulse), 4.0, true)
+		var note := "Usala" if s.spell != &"" else "Elegí una técnica"
+		s.draw_string_outline(UiKit.bold(), Vector2(c.x - 120.0, -18.0), note, HORIZONTAL_ALIGNMENT_CENTER, 240.0, UiKit.fs(20), 7, UiKit.OBSIDIAN)
+		s.draw_string(UiKit.bold(), Vector2(c.x - 120.0, -18.0), note, HORIZONTAL_ALIGNMENT_CENTER, 240.0, UiKit.fs(20), UiGlyphs.QUEST_GOLD)
 	var left := float(s.get_meta(&"combo", 0.0))
 	if left <= 0.0:
 		return

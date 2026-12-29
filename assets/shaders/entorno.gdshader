@@ -8,6 +8,7 @@ uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, re
 uniform sampler2D orm_tex : hint_default_white, filter_linear_mipmap, repeat_enable;
 // Los techos y los herrajes comparten una superficie en las casas de las Agujas.
 uniform float alero = 10.2;
+uniform float teja_brillo = 0.0;
 uniform vec3 pizarra : source_color = vec3(0.0);
 uniform sampler2D teja_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D teja_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -99,13 +100,15 @@ void fragment() {
 	accumulate(w_pos, up, v_mask, acumula, albedo, rough, cover);
 	float puddle = wetness(w_pos, w_nor.y, mojable, recess, albedo, rough);
 
+	nm = clamp(nm + ondas(w_pos, puddle) * 0.5, vec2(0.0), vec2(1.0));
+
 	ALBEDO = albedo;
 	ROUGHNESS = rough;
-	METALLIC = orm.b * metal * (1.0 - cover) * (1.0 - oxide) * (1.0 - roof);
+	METALLIC = mix(orm.b * metal * (1.0 - cover) * (1.0 - oxide) * (1.0 - roof), teja_brillo, roof * (1.0 - cover));
 	SPECULAR = 0.45;
 	AO = ao;
 	AO_LIGHT_AFFECT = 0.45;
 	NORMAL_MAP = vec3(nm, 1.0);
-	NORMAL_MAP_DEPTH = normal_fuerza * (1.0 - puddle * 0.95) * (1.0 - cover * 0.6);
+	NORMAL_MAP_DEPTH = normal_fuerza * (1.0 - puddle * 0.7) * (1.0 - cover * 0.6);
 	EMISSION = emision * emision_energia * texture(emision_mascara, uv).r;
 }

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"sombra"
+tier = 2
+max_rank = 3
+exclusive_group = &"sombra_estilo"
+stats_per_rank = Dictionary[StringName, float]({&"critico_prob": 1.5})
+flags = Array[StringName]([&"t_sombra_limpio"])
+motif = &"estrella"
+id = &"sombra_limpio"
+display_name = "Golpe limpio"
+description = "+20 % contra enemigos sobre 85 % de vida. +1,5 % de crítico por rango."

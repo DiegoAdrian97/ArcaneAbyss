@@ -120,8 +120,11 @@ static func make_item(base_id: StringName, level: int = 1, rarity: StringName = 
 
 static func roll_affixes(d: ItemDefinition, level: int, n: int, rng: RandomNumberGenerator, exclude: Array = []) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	var role: String = GameSession.character.hero_class if GameSession.character else ""
+	var foreign: Array = SpellFactory.ELEMENTS.filter(func(e: StringName) -> bool: return not e in TalentService.elements_of(role)) \
+		.map(func(e: StringName) -> StringName: return StringName("dano_%s_pct" % e)) # daño de un elemento que tu clase no usa
 	var pool: Array = Database.all(&"affix").filter(func(a: AffixDefinition) -> bool:
-		return a.min_level <= level and (a.slots.is_empty() or a.slots.has(d.slot)) and not exclude.has(a.stat))
+		return not a.stat in foreign and a.min_level <= level and (a.slots.is_empty() or a.slots.has(d.slot)) and not exclude.has(a.stat))
 	while out.size() < n and not pool.is_empty():
 		var a: AffixDefinition = _weighted(pool, pool.map(func(x: AffixDefinition) -> float: return x.weight), rng)
 		var value := rng.randf_range(a.min_value, a.max_value) * (1.0 + a.per_level * (level - 1))
@@ -142,11 +145,66 @@ static func _weighted(pool: Array, weights: Array, rng: RandomNumberGenerator) -
 
 ## Exclusividad del botín aleatorio. No cambia premios fijos ni objetos ya creados.
 const ORIGINS := {
-	&"arco_largo_luto": &"valle", &"cosecha_sombria": &"marjal",
-	&"huellas_escarcha": &"cordillera", &"filo_escriba": &"ciudad",
-	&"ojo_pozo": &"abismo", &"calavera_confesora": &"estrato_1",
-	&"corona_inconclusa": &"estrato_5"
+	&"arco_largo_luto": &"valle",
+	&"filo_escriba": &"ciudad",
+	&"calavera_confesora": &"estrato_1", &"corona_inconclusa": &"estrato_5",
+	&"cosecha_sombria": &"estrato_2", &"huellas_escarcha": &"estrato_4", &"ojo_pozo": &"estrato_5"
 }
+## Su región de siempre, además del estrato de ORIGINS (hasta que sea jugable solo se consiguen en la expedición).
+const HOME_REGION := {&"cosecha_sombria": &"marjal", &"huellas_escarcha": &"cordillera", &"ojo_pozo": &"abismo"}
+## Regiones sin escena todavía: su ropa de orden cae en el estrato de tema parecido (pantano, hielo, vacío).
+const STRATUM_ORDERS := {&"estrato_2": &"marjal", &"estrato_4": &"cordillera", &"estrato_5": &"abismo"}
+
+## Objeto propio de cada jefe: solo lo suelta él, 20 % por victoria y seguro a la quinta sin verlo.
+const UNIQUES := {
+	&"custodio": &"corazon_pira", &"capitan_ferro": &"filo_desertor", &"coloso_prismatico": &"prisma_coloso",
+	&"coloso_lunar": &"lagrima_lunar", &"gran_inquisidor": &"juramento_voss", &"archimaga_selene": &"noche_selene",
+	&"madre_ecos": &"cuaderno_ecos", &"primer_arcanista": &"ultima_silaba", &"devorador_estrellas": &"estrella_masticada"
+}
+const UNIQUE_CHANCE := 0.2
+const UNIQUE_PITY := 5
+
+static func stratum_of(region: StringName) -> StringName:
+	var found: Variant = STRATUM_ORDERS.find_key(region)
+	return found if found else &""
+
+## El propio del jefe, o null. La racha queda en la partida.
+static func boss_unique(boss: StringName, level: int, rng: RandomNumberGenerator) -> ItemInstance:
+	if not UNIQUES.has(boss):
+		return null
+	var key := "racha_unico_%s" % boss
+	var misses := int(GameSession.world.flags.get(key, 0))
+	if misses + 1 < UNIQUE_PITY and rng.randf() >= UNIQUE_CHANCE:
+		GameSession.world.flags[key] = misses + 1
+		return null
+	GameSession.world.flags[key] = 0
+	var id: StringName = UNIQUES[boss]
+	var leg := Database.get_def(&"legendary", id) as LegendaryDefinition
+	var it := make_item(leg.item_base, level, &"legendario", rng, id)
+	it.ancestral = it.level >= ANCESTRAL_LEVEL and rng.randf() < ANCESTRAL_CHANCE
+	return it
+
+const ANCESTRAL_LEVEL := 30
+const ANCESTRAL_CHANCE := 0.1
+
+## Siempre algo de la región: su ropa de orden si ya te da el nivel; si no, una pieza de su tabla.
+static func regional_piece(level: int, rng: RandomNumberGenerator) -> ItemInstance:
+	var zone := zone_table()
+	if zone:
+		var own := special_piece(String(STRATUM_ORDERS.get(zone.id, zone.id)), level, rng)
+		if own:
+			return own
+	if zone == null or zone.entries.is_empty():
+		zone = Database.get_def(&"loot", &"cofre_oculto") as LootTable
+	var ids: Array[StringName] = []
+	for entry: Dictionary in zone.entries:
+		var id := tier_of(StringName(entry.item), level, rng)
+		var d := Database.get_def(&"item", id) as ItemDefinition
+		if d and d.slot != &"" and d.level_req <= level:
+			ids.append(id)
+	if ids.is_empty():
+		ids.append(&"anillo_cobre")
+	return make_item(ids[rng.randi() % ids.size()], level, &"magico", rng)
 
 ## base_id != "" limita a legendarios de ese objeto.
 const PREFERRED := {
@@ -175,7 +233,9 @@ static func affinity(id: StringName, role: String) -> float:
 static func _pick_legendary(mythic: bool, level: int, source: StringName, base_id: StringName,
 		rng: RandomNumberGenerator, zone: LootTable = null, role := "") -> LegendaryDefinition:
 	var pool: Array = Database.all(&"legendary").filter(func(l: LegendaryDefinition) -> bool:
-		if source != &"" and ORIGINS.has(l.id) and (zone == null or zone.id != ORIGINS[l.id]):
+		if l.id in UNIQUES.values():
+			return false
+		if source != &"" and ORIGINS.has(l.id) and (zone == null or zone.id != ORIGINS[l.id] and zone.id != HOME_REGION.get(l.id, &"")):
 			return false
 		return l.mythic == mythic and l.min_level <= level and (base_id == &"" or l.item_base == base_id) \
 			and (source == &"" or l.sources.is_empty() or l.sources.has(source)))
@@ -210,6 +270,7 @@ static func sets_of_day(day: int, level: int, n: int = 2) -> Array[StringName]:
 const BANDS: Array[int] = [1, 15, 30, 45, 60]
 const FOCUS: Array[float] = [0.75, 0.67, 0.58, 0.50, 0.45]
 const LOCAL_CHANCE := 0.70
+const REGION_ORDER := 0.06 ## pieza de la orden de la región: más alto y no se llega a completar el conjunto propio
 
 static func band_of(level: int) -> int:
 	var b := 0
@@ -282,8 +343,8 @@ static func make_set_piece(level: int, rng: RandomNumberGenerator, which: String
 		var roll := rng.randf()
 		if roll < 0.24 and PREFERRED.has(role):
 			return special_piece(role, level, rng)
-		if roll >= 0.24 and roll < 0.44 and zone and zone.id in [&"valle", &"marjal", &"cordillera", &"abismo", &"ciudad"]:
-			return special_piece(zone.id, level, rng)
+		if roll >= 0.24 and roll < 0.24 + REGION_ORDER and zone and (STRATUM_ORDERS.has(zone.id) or zone.id in [&"valle", &"marjal", &"cordillera", &"abismo", &"ciudad"]):
+			return special_piece(String(STRATUM_ORDERS.get(zone.id, zone.id)), level, rng)
 	var pool: Array = []
 	if which != &"":
 		pool = _eligible([which], level)
@@ -435,7 +496,7 @@ static func roll_item(table: LootTable, level: int, rng: RandomNumberGenerator, 
 		var leg := _pick_legendary(rarity == &"mitico", level, source if source else &"cofre", &"", rng, zone, role)
 		if leg:
 			var unique := make_item(leg.item_base, level, rarity, rng, leg.id)
-			unique.ancestral = rarity == &"legendario" and level >= 30 and rng.randf() < 0.1
+			unique.ancestral = rarity == &"legendario" and level >= ANCESTRAL_LEVEL and rng.randf() < ANCESTRAL_CHANCE
 			return unique
 		rarity = &"raro"
 	if rarity == &"conjunto":
@@ -509,6 +570,10 @@ static func drop(info: Dictionary, rng: RandomNumberGenerator, region: StringNam
 			items.append(it)
 	if boss and id in [&"custodio", &"madre_ecos", &"coloso_prismatico", &"gran_inquisidor", &"primer_arcanista"] and rng.randf() < 0.12:
 		items.append(make_item(StringName("sello_" + id), level, &"raro", rng))
+	if boss:
+		var own := boss_unique(id, roll_level(level, rng, zone), rng)
+		if own:
+			items.append(own)
 	# Tirada adicional independiente, sin contador ni premio obligatorio.
 	var chance := BOSS_SET if boss else (NAMED_SET if info.get("named", false) else (ELITE_SET if elite else 0.0))
 	if level >= 4 and chance > 0.0 and rng.randf() < chance:

@@ -9,6 +9,7 @@ const AMOUNT := {&"helado": 0.6, &"congelado": 1.0}
 const HIT_SKIN := {&"fuego": &"fuego", &"hielo": &"hielo", &"electricidad": &"rayo", &"oscuridad": &"sombra"}
 const SKIP: Array[String] = ["root", "slot", "capa", "toes", "ik", "finger", "dedo", "jaw", "eye"]
 const FLAMES := 11
+const CUTS := 6
 
 var height := 1.8
 var _skel: Skeleton3D
@@ -21,6 +22,8 @@ var _now: Dictionary[StringName, float] = {}
 var _flames: Array[MeshInstance3D] = []
 var _ice: Array[MeshInstance3D] = []
 var _rim := 0.0
+var _cuts: Array[MeshInstance3D] = []
+static var _cut_mat: StandardMaterial3D
 var _last := Vector3.ZERO
 var _lean := Vector3.ZERO
 
@@ -38,6 +41,10 @@ func hold(id: StringName, on: bool) -> void:
 	if not SKIN.has(id):
 		return
 	_goal[id] = AMOUNT.get(id, 1.0) if on else 0.0
+	if not on and id == &"sangrado":
+		for c in _cuts:
+			c.queue_free()
+		_cuts.clear()
 	if on and id == &"quemado" and _flames.is_empty():
 		_ignite()
 	if on and id in [&"helado", &"congelado"]:
@@ -51,6 +58,27 @@ func strike(element: StringName) -> void:
 		_goal[id] = 0.0
 	_rim = 1.0
 	_skin.set_shader_parameter(&"borde_color", VfxLib.pal(element)[1])
+
+## Tajo abierto del lado de donde vino el golpe. `dir` en el mundo; `tilt` inclina la marca como la hoja.
+func cut(dir: Vector3, tilt: float) -> MeshInstance3D:
+	if not _cut_mat:
+		_cut_mat = StandardMaterial3D.new()
+		_cut_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_cut_mat.albedo_color = Color(0.85, 0.02, 0.03)
+		_cut_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	while _cuts.size() >= CUTS:
+		(_cuts.pop_front() as MeshInstance3D).queue_free()
+	var local := (global_basis.inverse() * dir).slide(Vector3.UP).normalized()
+	var out := -local if local != Vector3.ZERO else Vector3.FORWARD
+	var side := out.cross(Vector3.UP).normalized()
+	var x := side.rotated(out, tilt)
+	var mi := VfxLib.part(self, &"ico", _cut_mat, &"", Vector3.ONE)
+	var n := _cuts.size()
+	var size := height / 1.8
+	mi.transform = Transform3D(Basis(x * 0.17 * size, out.cross(x) * 0.014 * size, out * 0.012 * size),
+		out * 0.24 * size + side * (float(n % 3) - 1.0) * 0.08 * size + Vector3.UP * height * (0.48 + 0.07 * float(n % 4)))
+	_cuts.append(mi)
+	return mi
 
 ## Puntos repartidos por el cuerpo, en el espacio de este nodo.
 func points() -> PackedVector3Array:
@@ -143,8 +171,13 @@ func _freeze(size: float) -> void:
 
 func _process(delta: float) -> void:
 	for id: StringName in _goal:
-		var fast := 5.0 if id.begins_with("golpe_") else 3.0
-		_now[id] = move_toward(_now.get(id, 0.0), _goal[id], delta * (1.6 if id.begins_with("golpe_") else fast))
+		# La escarcha crece a la vista; lo demás prende enseguida.
+		var fast := 3.0
+		if id.begins_with("golpe_"):
+			fast = 1.6
+		elif id in [&"helado", &"congelado"] and _goal[id] > _now.get(id, 0.0):
+			fast = 0.55
+		_now[id] = move_toward(_now.get(id, 0.0), _goal[id], delta * fast)
 	_rim = maxf(0.0, _rim - delta * 4.0)
 	_skin.set_shader_parameter(&"borde", _rim)
 	var skin := {&"fuego": 0.0, &"hielo": 0.0, &"rayo": 0.0, &"sombra": 0.0, &"veneno": 0.0, &"sangre": 0.0}
@@ -162,7 +195,19 @@ func _process(delta: float) -> void:
 	if not _flames.is_empty():
 		_burn(delta)
 	if not _ice.is_empty():
-		_crust()
+		if _goal.get(&"helado", 0.0) <= 0.0 and _goal.get(&"congelado", 0.0) <= 0.0:
+			_crack()
+		else:
+			_crust()
+
+## Se fue el frío: los cristales se parten.
+func _crack() -> void:
+	for c in _ice:
+		c.queue_free()
+	_ice.clear()
+	if is_inside_tree():
+		SpellVfx.shatter(global_position + Vector3.UP * height * 0.55)
+		MagicUtil.sfx("romper_hielo", global_position, -6.0)
 
 func _crust() -> void:
 	var power := maxf(_now.get(&"helado", 0.0) / 0.6, _now.get(&"congelado", 0.0))
@@ -170,8 +215,10 @@ func _crust() -> void:
 	var mid := Vector3.ZERO
 	for p in pts:
 		mid += p / pts.size()
+	var index := 0
 	for c in _ice:
-		c.visible = power > 0.02
+		index += 1
+		c.visible = power > 0.02 + 0.7 * float(index - 1) / _ice.size() # brotan de a uno
 		if not c.visible or pts.is_empty():
 			continue
 		var a: float = c.get_meta(&"giro")

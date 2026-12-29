@@ -15,6 +15,18 @@ const POTIONS := {"vida": "d3202a", "mana": "2f6df0", "resistencia": "4fbf3a", "
 
 static var _made: Dictionary = {}
 
+## Corona de astillas que flota alrededor de un ancestral.
+static func halo(color: Color) -> Node3D:
+	var n := Node3D.new()
+	n.position.y = 0.45
+	var ring := BossKit.ring(0.48, BossKit.glow(color))
+	n.add_child(ring)
+	for i in 3:
+		var shard := BossKit.gem(0.05, 0.24, BossKit.glow(color))
+		shard.position = Vector3.RIGHT.rotated(Vector3.UP, TAU * i / 3.0) * 0.48 + Vector3.UP * (0.1 + 0.08 * i)
+		n.add_child(shard)
+	return n
+
 static func of_resource(id: StringName, amount: int) -> Node3D:
 	if id == &"oro":
 		return kit("bolsa_oro" if amount >= 25 else "monedas")

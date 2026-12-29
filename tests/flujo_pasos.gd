@@ -1,7 +1,7 @@
 extends Node
 ## Recorrido real con capturas: gd flujo <carpeta> <paso>…  Pasos: menu | juego | region=id[,entrada] | hora=H | ir=x,z,yaw[,pitch] | cripta[=sala] | ui=pantalla | foto=nombre | esperar=n | accion=nombre | mision=limpiar | mision=id,estado,paso,progreso | enemigo=id | nivel=n | estado=id | conjunto=id | equipar=id[,rareza] | pose=clip,t | rematar[=cuadros] | estallido=elemento
 ## Recorrido (tools/recorrido/recorrer.py): real | clase=Rol | subir=nivel | secuencia=nombre,n,cada | tutorial=Rol | movimientos |
-## basico=nombre | armas | tecnicas | tecnica=i[,nombre] | definitiva | lugares=n,nombre | casas=n | salas=n | enemigos | escala=f | morir | revivir
+## jefes | encargos | monturas | estacion=n | basico=nombre | armas | tecnicas | tecnica=i[,nombre] | definitiva | lugares=n,nombre | casas=n | salas=n | enemigos | escala=f | morir | revivir
 ## Nunca toca las partidas reales: guarda en user://test/saves_recorrido.
 const SAVES := "user://test/saves_recorrido"
 const CFG := "user://test/settings.cfg"
@@ -31,7 +31,6 @@ func _ready() -> void:
 				GameSession.new_game(1, "Prueba", &"normal")
 				if rol != "":
 					GameSession.character.hero_class = rol
-					GameSession.character.loadout[&"q"] = Kit.key(rol, 0)
 				if v != "": # juego=ciudad: arranca directo en esa región
 					GameSession.world.region = StringName(v)
 					GameSession.world.position = Continent.origin_of(StringName(v))
@@ -156,6 +155,8 @@ func _ready() -> void:
 			"mision": # id,estado,paso,progreso   (primero "limpiar" para sacar el tutorial)
 				if v == "limpiar":
 					GameSession.character.quests.clear()
+					GameSession.character.quests[&"m1_despertar"] = {&"state": &"completada", &"step": 99, &"progress": 0}
+					QuestService.finish_tutorial() # con el tutorial pendiente no hay encargos ni misiones nuevas
 				else:
 					var q := v.split(",")
 					GameSession.character.quests[StringName(q[0])] = {&"state": StringName(q[1]), &"step": q[2].to_int(), &"progress": q[3].to_int()}
@@ -306,6 +307,15 @@ func _ready() -> void:
 				await _tecnica(v.get_slice(",", 0).to_int(), v.get_slice(",", 1) if "," in v else "tecnica_" + v)
 			"definitiva":
 				await _definitiva()
+			"jefes":
+				await _jefes()
+			"encargos":
+				await _encargos()
+			"monturas":
+				await _monturas()
+			"estacion": # 0 primavera … 3 invierno, ya entrada
+				GameSession.world.day = 28 + 7 * v.to_int() + 3
+				await _frames(20)
 			"lugares":
 				await _lugares(v.get_slice(",", 0).to_int(), v.get_slice(",", 1))
 			"casas":
@@ -429,7 +439,16 @@ func _tutorial() -> void:
 		t._enter(i)
 		await _frames(75) # la demostración del instructor
 		World.current.player.combatant.refill()
+		var paso := t.step_id()
 		await _foto("prueba_%02d" % (i + 1))
+		if paso in [&"grimorio", &"equipar"]: # la técnica se elige en el Grimorio; Q arranca vacía
+			UiManager.open(&"grimorio")
+			await _frames(20)
+			await _foto("prueba_%02d_grimorio" % (i + 1))
+			UiManager.close()
+			if paso == &"equipar":
+				GameSession.character.loadout[&"q"] = Kit.key(rol, 0)
+				EventBus.loadout_changed.emit()
 	t.skip()
 	await _frames(10)
 
@@ -465,6 +484,7 @@ func _blanco(metros: float) -> Enemy:
 	var e := EnemyFactory.spawn(&"guardian", 3, at, {"parent": World.current.actors})
 	e.combatant.stats.set_base(&"vida_max", 1e7)
 	e.combatant.refill()
+	e.raider = true
 	e.rotation.y = p.rotation.y + PI
 	e.play(&"idle")
 	e.set_physics_process(false)
@@ -588,6 +608,18 @@ func _lugares(n: int, nombre: String) -> void:
 		await _foto("%s_%02d" % [nombre, i])
 
 func _casas(n: int) -> void:
+	# Casas en las que se entra (interiores.gd las marca): una por oficio, mirando del lado de la puerta hacia adentro.
+	var vistas := {}
+	for node: Node in World.current.level_root.find_children("*", "Node3D", true, false):
+		if vistas.size() >= n + 4 or not node.has_meta(&"interior") or vistas.has(node.get_meta(&"interior")):
+			continue
+		var casa := node as Node3D
+		vistas[casa.get_meta(&"interior")] = true
+		var at := casa.global_transform * Vector3(0, 0.25, -1.3)
+		_ubicar(at, casa.global_rotation.y + PI, deg_to_rad(-8.0))
+		await _frames(30)
+		await _foto("casa_%s" % casa.get_meta(&"interior"))
+	print("casas con interior: %s" % [vistas.keys()])
 	var luces := World.current.level_root.find_children("luz_*", "", true, false).filter(func(x: Node) -> bool: return x is Node3D)
 	var hechas: Array[Vector3] = []
 	for node: Node in luces:
@@ -633,3 +665,194 @@ func _enemigos() -> void:
 		await _frames(12)
 		await _foto("enemigo_" + d.id)
 		await _quitar(e)
+
+## El jugador no se muere mientras se mira.
+func _vivo() -> void:
+	if not World.current.player.dead:
+		World.current.player.combatant.refill()
+
+func _jefes() -> void:
+	var defs := Database.all(&"enemy").filter(func(d: EnemyDefinition) -> bool: return d.boss)
+	defs.sort_custom(func(a: EnemyDefinition, b: EnemyDefinition) -> bool: return String(a.id) < String(b.id))
+	for d: EnemyDefinition in defs:
+		await _jefe(String(d.id))
+
+## Entrada, las cuatro fases con su mecánica de escenario, un punto débil roto y la muerte.
+func _jefe(id: String) -> void:
+	await _al_claro()
+	var p: Player = World.current.player
+	var at := p.global_position - p.global_basis.z * 11.0
+	at.y = World.ground_y(at) + 0.1
+	var b := EnemyFactory.spawn(StringName(id), 30, at, {"parent": World.current.actors, "arena_radius": 14.0}) as Boss
+	if b == null:
+		print("FALLA jefe %s: no aparece" % id)
+		return
+	b.raider = true # el claro toca el pueblo: sin esto los golpes desde adentro no cuentan
+	await _frames(5)
+	_apuntar(b)
+	b.start_fight(p.combatant)
+	await _secuencia(id + "_1_entrada", 8, 18, _vivo)
+	await _foto_jefe(b, id + "_1_fase")
+	var mecanicas: Array[Callable] = [b.start_ritual, b.start_cover, b.start_pattern]
+	for i in b.def.phases.size():
+		b.combatant.health = b.combatant.max_health() * b.def.phases[i] - 1.0
+		b.combatant.health_changed.emit(b.combatant.health, b.combatant.max_health())
+		b._phase_lock = 0.0
+		_apuntar(b)
+		await _secuencia("%s_%d_cambio" % [id, i + 2], 8, 12, _vivo) # la transformación
+		await _foto_jefe(b, "%s_%d_fase" % [id, i + 2])
+		if i < mecanicas.size():
+			mecanicas[i].call()
+			_apuntar(b)
+			await _secuencia("%s_%d_mecanica" % [id, i + 2], 8, 24, _vivo) # aparatos, coberturas y golpes avisados
+			b.cast.clear()
+			b.strikes.clear()
+		print("jefe %s: fase %d" % [id, b.phase])
+	var debiles := b.parts.filter(func(x: Variant) -> bool: return is_instance_valid(x))
+	if not debiles.is_empty():
+		var parte := debiles[0] as Destructible
+		parte.combatant.receive(_golpe(1e9))
+		await _frames(20)
+		await _foto_jefe(b, id + "_6_punto_debil_roto")
+	b._invulnerable = 0.0
+	b.combatant.health = 1.0
+	_apuntar(b)
+	b.combatant.receive(_golpe(1e9))
+	await _secuencia(id + "_7_muerte", 8, 18, _vivo)
+	if not b.is_dead():
+		print("aviso: %s no murió con el golpe final" % id)
+		b.reset_fight()
+	b.queue_free()
+	p.look_pitch = 0.0
+	await _frames(30)
+
+func _golpe(cuanto: float) -> HitInfo:
+	var hit := HitInfo.make(World.current.player.combatant, cuanto, &"fisico")
+	hit.can_crit = false
+	hit.blockable = false # los jefes se cubren de frente
+	hit.dodgeable = false
+	return hit
+
+func _apuntar(e: Node3D) -> void:
+	var p: Player = World.current.player
+	var to := e.global_position + Vector3.UP * 1.8 - p.eye_position()
+	p.look_yaw = atan2(-to.x, -to.z)
+	p.rotation.y = p.look_yaw
+	p.look_pitch = atan2(to.y, Vector2(to.x, to.z).length())
+
+func _foto_jefe(b: Boss, nombre: String) -> void:
+	_vivo()
+	_apuntar(b)
+	await _frames(4)
+	await _foto(nombre)
+
+## Cada encargo con escena: al llegar, andando y al cumplirlo.
+func _encargos() -> void:
+	var p: Player = World.current.player
+	for i in Jobs.LIST.size():
+		if Jobs.LIST[i].kind == "":
+			continue
+		Jobs.abandon()
+		GameSession.world.flags.erase(StringName("hecho_%d" % i))
+		GameSession.world.flags.erase(StringName("encargo_dia_%d" % i))
+		if not Jobs.start(i):
+			print("aviso: no se pudo tomar el encargo %d" % i)
+			continue
+		for intento in 3:
+			await _frames(30)
+			if is_instance_valid(Jobs.live):
+				break
+			if Jobs.beacon != Vector3.INF:
+				_ubicar(Vector3(Jobs.beacon.x, World.ground_y(Jobs.beacon) + 0.2, Jobs.beacon.z + 8.0), 0.0)
+		if not is_instance_valid(Jobs.live):
+			print("FALLA encargo %d: no se arma la escena" % i)
+			continue
+		var escena := Jobs.live
+		await _ante(escena)
+		await _foto("encargo_%02d_1" % i)
+		for n: Node in escena.get_children():
+			if n is Mission.Spot:
+				(n as Mission.Spot).action.call()
+				break
+		if UiManager.is_open():
+			await _foto("encargo_%02d_dialogo" % i)
+			UiManager.close()
+		for k in 6:
+			await _frames(60)
+			_vivo()
+		if is_instance_valid(escena):
+			await _ante(escena)
+		await _foto("encargo_%02d_2" % i)
+		if is_instance_valid(escena):
+			for e: Variant in escena.enemies:
+				if is_instance_valid(e):
+					(e as Enemy).combatant.receive(_golpe(1e9))
+		Jobs.complete()
+		await _frames(60)
+		await _foto("encargo_%02d_3" % i)
+		print("encargo %d: %s" % [i, Jobs.LIST[i].title])
+
+## Unos metros antes de lo que marca el rastreador, mirándolo.
+func _ante(escena: Mission) -> void:
+	_vivo()
+	var to := escena.target
+	if to == Vector3.ZERO:
+		return
+	var at := to + Vector3(0, 0, 8)
+	at.y = World.ground_y(at) + 0.2
+	_ubicar(at, _hacia(at, to), deg_to_rad(-6.0))
+	await _frames(30)
+
+## Cada montura: suelta, galope, frenada, salto y aterrizaje, y descansando.
+func _monturas() -> void:
+	var p: Player = World.current.player
+	var camino := Vector3(0, 0, 252)
+	for id: StringName in Mounts.IDS:
+		GameSession.set_flag(Mounts.flag(id), true)
+		p.riding.dismount(true)
+		for e: Node in get_tree().get_nodes_in_group(&"enemies"): # con pelea encima no se monta
+			e.queue_free()
+		await _frames(5)
+		GameSession.set_in_combat(false)
+		camino.y = World.ground_y(camino) + 0.2
+		_ubicar(camino, PI)
+		await _frames(30)
+		p.riding.mount(id)
+		await _frames(60)
+		if not p.riding.active():
+			print("FALLA montura %s: no se pudo montar" % id)
+			continue
+		await _foto(String(id) + "_montado")
+		Input.action_press(&"mover_adelante")
+		Input.action_press(&"correr")
+		await _secuencia(String(id) + "_galope", 8, 8)
+		Input.action_release(&"mover_adelante")
+		Input.action_release(&"correr")
+		await _secuencia(String(id) + "_frenada", 8, 6)
+		_ubicar(camino, PI)
+		await _frames(30)
+		Input.action_press(&"mover_adelante")
+		Input.action_press(&"saltar")
+		if id == &"grifo": # acá saltar es levantar vuelo
+			await _secuencia("grifo_despegue", 8, 12)
+			Input.action_release(&"saltar")
+			p.look_pitch = deg_to_rad(-35.0)
+			await _secuencia("grifo_aterrizaje", 12, 15)
+		else:
+			await _frames(4)
+			Input.action_release(&"saltar")
+			await _secuencia(String(id) + "_aterrizaje", 8, 8)
+		Input.action_release(&"mover_adelante")
+		p.look_pitch = 0.0
+		await _frames(60)
+		p.riding.dismount()
+		await _frames(30)
+		var a := p.riding.actor
+		if not is_instance_valid(a):
+			print("aviso: %s no quedó suelta al bajar" % id)
+			continue
+		_ubicar(a.global_position + Vector3(3.5, 0.2, 3.5), _hacia(a.global_position + Vector3(3.5, 0, 3.5), a.global_position), deg_to_rad(-10.0))
+		for n in 2:
+			var cual := MountActor.rest_after(n)
+			a.look.act(cual, 6.0)
+			await _secuencia("%s_descanso_%s" % [id, cual], 8, 20)

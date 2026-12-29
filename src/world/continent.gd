@@ -14,6 +14,8 @@ const MARGIN := 4.0 ## metros adentro de la otra región para que cuente como ha
 const EDGE := 7.0 ## Hasta dónde se puede volar antes del borde de tierra.
 
 const LOOT := "res://assets/models/env/botin/"
+const Interiores := preload("res://src/world/build/interiores.gd")
+const Batcher := preload("res://src/world/build/batcher.gd")
 
 var regions: Dictionary[StringName, Region] = {}
 var _held: Dictionary[String, Resource] = {}
@@ -46,6 +48,11 @@ static func at(pos: Vector3) -> StringName:
 	return &""
 
 func add(region: Region) -> void:
+	if not region.has_meta(&"vestida"):
+		Interiores.furnish(region)
+		for poi: Node3D in _places(region):
+			Batcher.batch(poi)
+		region.set_meta(&"vestida", true)
 	regions[region.region_id] = region
 	_fence()
 	QuestPlaces.forget()
@@ -191,7 +198,23 @@ func _bring(def: RegionDefinition) -> void:
 		if not is_inside_tree():
 			return
 	region.settle()
+	# Interiores y lotes, un lugar por cuadro para no trabar.
+	Interiores.furnish(region)
+	for poi: Node3D in _places(region):
+		Batcher.batch(poi)
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	region.set_meta(&"vestida", true)
 	add(region)
+
+## Los lugares horneados (scenes/poi), que es lo que se amuebla y se junta en lotes.
+static func _places(region: Node) -> Array[Node3D]:
+	var out: Array[Node3D] = []
+	for c: Node in region.get_children():
+		if c is Node3D and c.scene_file_path.begins_with("res://scenes/poi/"):
+			out.append(c)
+	return out
 
 ## Del disco a la memoria sin frenar el cuadro; queda guardado mientras viva el continente.
 func _load(path: String, requested := false) -> void:

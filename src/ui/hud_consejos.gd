@@ -57,20 +57,21 @@ func _on_poi(id: StringName) -> void:
 
 ## Frase del consejo, o "" si todavía no se puede usar.
 func text_of(id: StringName) -> String:
+	var res := String(SpellFactory.Kit.RESOURCES.get(GameSession.character.hero_class, "Maná")).to_lower()
 	match id:
 		&"misiones": return "{misiones} abre el diario: todas tus misiones y dónde se hacen."
 		&"inventario": return "{inventario} abre la mochila: lo que juntaste está ahí."
 		&"combate":
 			var p := GameSession.player as Player
 			var weapon: StringName = p.combat.weapon_kind() if is_instance_valid(p) and p.combat else &""
-			return "{atacar} dispara. Mantenelo para cargar: pega más. Acertar te devuelve maná." if weapon in [&"arco", &"baston", &"varita"] \
-				else "{atacar} golpea, {secundario} bloquea. Mantené {atacar} para un golpe fuerte. Acertar te devuelve maná."
+			return "{atacar} dispara. Mantenelo para cargar: pega más. Acertar te devuelve %s." % res if weapon in [&"arco", &"baston", &"varita"] \
+				else "{atacar} golpea, {secundario} bloquea. Mantené {atacar} para un golpe fuerte. Acertar te devuelve %s." % res
 		&"esquivar": return "{esquivar} esquiva el golpe. Gasta resistencia."
 		&"trampa": return "Pisaste una placa con pinchos. Tiembla antes de saltar: salí o rodeala por el borde."
 		&"pocion": return _potion()
 		&"progreso": return "{personaje} reparte tus puntos, {talentos} elige un talento."
-		&"grimorio": return "{grimorio} abre el grimorio, con tus runas y hechizos."
-		&"hechizo": return "{habilidad_q} lanza tu hechizo. Mantenela para cargarlo: pega más y gasta más maná."
+		&"grimorio": return "{grimorio} abre el grimorio, con tus técnicas."
+		&"hechizo": return "{habilidad_q} lanza tu técnica. Mantenela para cargarla: pega más y gasta más %s." % res
 		&"mapa": return "{mapa} abre el mapa."
 		&"luz": return "{luz} enciende una luz que te acompaña."
 		&"definitiva": return "{definitiva} desata tu definitiva: ya está cargada."
@@ -97,7 +98,7 @@ func _heals(id: StringName) -> bool:
 
 func offer(id: StringName) -> void:
 	# Mientras dura el tutorial enseñan los pasos.
-	if not SettingsService.get_value(&"gameplay", &"tutorials") or QuestService.state(&"m1_despertar") == &"activa" \
+	if not SettingsService.get_value(&"gameplay", &"tutorials") or QuestService.state(&"m1_despertar") == &"activa" or not QuestService.tutorial_done() \
 			or _queue.has(id) or GameSession.flag(StringName("tecla_" + id), false):
 		return
 	if text_of(id) != "":
@@ -144,6 +145,15 @@ func clear() -> void:
 	_text = ""
 	redraw()
 
+## Entre el Despertar y la prueba de clase, una sola orden: ir con el instructor.
+static func waiting_text() -> String:
+	var trial: Dictionary = ClassTrial.Trials.TRIALS.get(GameSession.character.hero_class, {})
+	if trial.is_empty() or QuestService.tutorial_done() or QuestService.state(&"m1_despertar") == &"activa" \
+			or GameSession.flag(&"prueba_activa", false):
+		return ""
+	var who := Database.get_def(&"npc", trial.npc) as NpcDefinition
+	return "Tu prueba de clase\nHablá con %s en el claro, al oeste de la casa de Ysra." % who.display_name
+
 ## La indicación fija pisa a los consejos: nunca hay dos cosas explicando a la vez.
 func _fixed_tick() -> bool:
 	var want := QuestService.guide
@@ -153,6 +163,8 @@ func _fixed_tick() -> bool:
 			want = s.hint
 			_quest = &"m1_despertar"
 			_step = s.id
+		else:
+			want = waiting_text()
 	if want == "":
 		if _fixed:
 			_fixed = false

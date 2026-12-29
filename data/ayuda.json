@@ -4,7 +4,7 @@
   {"id": "controles", "titulo": "Controles", "entradas": [
    {"titulo": "Moverse", "texto": "{mover_adelante} {mover_izquierda} {mover_atras} {mover_derecha} para caminar, {correr} para correr, {saltar} para saltar, {esquivar} para esquivar."},
    {"titulo": "Pelear", "texto": "{atacar} golpea o dispara, {secundario} bloquea o apunta. {habilidad_q} y {habilidad_e} lanzan hechizos, {rapido_1} a {rapido_4} usan las ranuras rápidas, {definitiva} la definitiva."},
-   {"titulo": "Mundo", "texto": "{interactuar} habla, abre y recoge. {luz} enciende la luz. {mapa}, {misiones}, {inventario}, {grimorio}, {talentos}, {personaje}, {construir}, {pausa}."}
+   {"titulo": "Mundo", "texto": "{interactuar} habla, abre y recoge. {luz} enciende la luz. {guardar_arma} guarda o saca el arma. {mapa}, {misiones}, {inventario}, {grimorio}, {talentos}, {personaje}, {construir}, {pausa}."}
   ]},
   {"id": "elementos", "titulo": "Elementos", "entradas": [
    {"titulo": "Fuego", "texto": "Quema con el tiempo y se contagia a lo que está cerca."},

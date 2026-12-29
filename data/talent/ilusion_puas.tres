@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"ilusion"
+tier = 2
+max_rank = 3
+exclusive_group = &"ilusion_estilo"
+stats_per_rank = Dictionary[StringName, float]({&"dano_hechizo_pct": 3.0})
+flags = Array[StringName]([&"t_ilusion_puas"])
+motif = &"picas"
+id = &"ilusion_puas"
+display_name = "Doble con púas"
+description = "Al irte en humo, lastimás a los que estén a 5 m. +3 % de daño de técnicas por rango."

@@ -6,8 +6,10 @@ const DE := {&"herrero_bram": &"martillo", &"erudito": &"pluma", &"maga_circulo"
 	&"anciana_ysra": &"", &"guardia": &""} ## los demás cortan: cuchillo; Ysra y la guardia ya llevan algo
 
 ## Se la pone en la mano derecha; null si el modelo no tiene puños o ya lleva algo.
-static func give(model: Node3D, who: StringName) -> NpcTool:
+static func give(model: Node3D, who: StringName, job: StringName = &"") -> NpcTool:
 	var what: StringName = DE.get(who, &"cuchillo")
+	if job != &"":
+		what = StringName(Oficio.MOVES[job].tool)
 	if what == &"":
 		return null
 	var found := model.find_children("*", "Skeleton3D", true, false)
@@ -43,3 +45,31 @@ func _pluma() -> void:
 	var barba := PrismMesh.new()
 	barba.size = Vector3(0.030, 0.13, 0.003)
 	Props.part(self, barba, "hueso", Vector3(0, 0.11, 0))
+
+func _cucharon() -> void:
+	Props.part(self, Props.drum(0.008, 0.008, 0.34), "madera_viga", Vector3(0, 0.09, 0))
+	Props.part(self, Props.drum(0.040, 0.026, 0.035), "madera_viga", Vector3(0, 0.27, 0))
+
+func _azada() -> void:
+	Props.part(self, Props.drum(0.016, 0.018, 1.05), "madera_viga", Vector3(0, 0.34, 0))
+	Props.part(self, Props._slab(Vector3(0.12, 0.02, 0.17)), "hierro", Vector3(0, 0.86, -0.08))
+
+func _hacha() -> void:
+	Props.part(self, Props.drum(0.016, 0.019, 0.7), "madera_viga", Vector3(0, 0.24, 0))
+	Props.part(self, Props._slab(Vector3(0.025, 0.13, 0.19)), "hierro", Vector3(0, 0.53, -0.09))
+
+func _pico() -> void:
+	Props.part(self, Props.drum(0.016, 0.019, 0.8), "madera_viga", Vector3(0, 0.27, 0))
+	Props.part(self, Props._slab(Vector3(0.04, 0.05, 0.52)), "hierro", Vector3(0, 0.66, 0))
+
+func _monedas() -> void:
+	for i in 3:
+		Props.part(self, Props.drum(0.028, 0.028, 0.008), "bronce", Vector3(0, 0.05 + i * 0.01, 0))
+
+func _lanza() -> void:
+	Props.part(self, Props.drum(0.016, 0.016, 1.9), "madera_viga", Vector3(0, 0.25, 0))
+	Props.part(self, Props.drum(0.001, 0.035, 0.2), "hierro", Vector3(0, 1.3, 0))
+
+func _cana() -> void:
+	Props.part(self, Props.drum(0.005, 0.014, 1.7), "madera_viga", Vector3(0, 0.75, 0))
+	Props.part(self, Props.drum(0.002, 0.002, 0.9), "hueso", Vector3(0, 1.6, -0.45), Vector3(PI / 2.0, 0, 0))

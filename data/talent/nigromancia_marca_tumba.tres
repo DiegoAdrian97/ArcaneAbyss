@@ -1,17 +1,15 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_flp7h"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_flp7h")
+script = ExtResource("1_u56e4")
 school = &"nigromancia"
 tier = 1
 max_rank = 5
 requires = Array[StringName]([&"nigromancia_tumba_abierta"])
-stats_per_rank = Dictionary[StringName, float]({
-&"dano_malditos_pct": 6.0
-})
-icon_path = "res://assets/textures/iconos/talento_nigromancia_marca_tumba.png"
+stats_per_rank = Dictionary[StringName, float]({&"dano_malditos_pct": 6.0})
+motif = &"ojo"
 id = &"nigromancia_marca_tumba"
 display_name = "Marca de la tumba"
 description = "+6 % de daño contra malditos por rango."

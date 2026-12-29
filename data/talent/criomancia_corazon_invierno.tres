@@ -1,17 +1,16 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_vqao0"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_vqao0")
+script = ExtResource("1_u56e4")
 school = &"criomancia"
 tier = 4
+max_rank = 1
 requires = Array[StringName]([&"criomancia_onda_fria"])
-stats_per_rank = Dictionary[StringName, float]({
-&"dano_hielo_pct": 15.0
-})
+stats_per_rank = Dictionary[StringName, float]({&"dano_hielo_pct": 15.0})
 flags = Array[StringName]([&"leg_nova_gemela"])
-icon_path = "res://assets/textures/iconos/talento_criomancia_corazon_invierno.png"
+motif = &"corona"
 id = &"criomancia_corazon_invierno"
 display_name = "Corazón del invierno"
-description = "Capstone: tus novas estallan dos veces."
+description = "+15 % de hielo. Tus novas estallan dos veces."

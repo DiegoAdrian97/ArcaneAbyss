@@ -87,7 +87,7 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 			var spread := 0
 			for other in MagicUtil.hostiles(src.faction, target.world_position(), 5.0):
 				if other != target and not other.boss and other.body() is Enemy:
-					(other.body() as Enemy).mind_control(false)
+					MindEffect.apply(other.body() as Enemy, MindEffect.kind_of(spec.name), src)
 					spread += 1
 					if spread >= 3:
 						break
@@ -116,13 +116,13 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 				if not nearby.boss:
 					nearby.apply_status(&"aturdido", 1.5, 1.0, src)
 		elif spec.combo == "lift" and spec.effect not in ["lift", "illusion"]:
-			enemy.mind_control(true)
+			MindEffect.apply(enemy, MindEffect.LEVITATE, src)
 	if spec.role == "Mentalista" and spec.effect in ["lift", "illusion"] and r.final > 0 and not r.killed:
 		target.procs[&"fractura_mental"] = target.clock + 5.0
 	if spec.effect == "slow" and spec.physical and not target.boss:
 		target.procs[&"lesion"] = target.clock + 3.0
 	if spec.effect in ["lift","illusion"] and not r.killed and target.body() is Enemy:
-		(target.body() as Enemy).mind_control(spec.effect == "lift")
+		MindEffect.apply(target.body() as Enemy, MindEffect.LEVITATE if spec.effect == "lift" else MindEffect.kind_of(spec.name), src)
 	if target.faction != Combatant.Faction.PLAYER:
 		SpellVfx.body_hit(spec.element, target.body())
 	if src and spec.refund > 0.0 and r.final > 0.0:
@@ -155,7 +155,10 @@ static func explosion(caster: Combatant, faction: Combatant.Faction, spec: Spell
 		mult: float = 1.0, exclude: Array = [], opts: Dictionary = {}) -> int:
 	if is_instance_valid(caster) and caster.stats.has_flag(&"leg_explosion_mayor"):
 		radius *= 1.0 + LegendaryHooks.param(caster, &"leg_explosion_mayor", "radio_pct") / 100.0
-	SpellVfx.explosion(spec, at, radius, opts.get("struck", true))
+	if opts.get("sin_vfx", false): # la definitiva dibuja lo suyo
+		Wildfire.touch(spec, at)
+	else:
+		SpellVfx.explosion(spec, at, radius, opts.get("struck", true))
 	MagicUtil.sfx("impacto_%s" % spec.element, at)
 	var n := 0
 	for c: Combatant in MagicUtil.hostiles(faction, at, radius):

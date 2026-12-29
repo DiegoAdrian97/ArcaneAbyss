@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"ilusion"
+tier = 2
+max_rank = 3
+exclusive_group = &"ilusion_estilo"
+stats_per_rank = Dictionary[StringName, float]({&"armadura": 5.0})
+flags = Array[StringName]([&"t_ilusion_abrigo"])
+motif = &"escudo"
+id = &"ilusion_abrigo"
+display_name = "Doble que abriga"
+description = "Al irte en humo ganás una barrera del 12 %. +5 de armadura por rango."

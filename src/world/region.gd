@@ -95,7 +95,19 @@ static func split_lots(blocks: Node) -> void:
 			MaterialLibrary.apply(house, &"pizarra_verde" if side == 1 and seed_lot % 3 == 1 else lot.get_meta(&"techo", &"pizarra_azul"))
 	prototype.free()
 
+## Humo al viento y objetos apoyados en el piso (con su sombra de contacto). Sin esperas: Continent junta
+## las piezas en lotes apenas termina `settle`, y después ya no hay objetos sueltos que mover.
+func _ground_props() -> void:
+	for n: Node in find_children("Humo*", "GPUParticles3D", true, false):
+		n.add_to_group(AmbienteFx.HUMO)
+	var found := Apoyo.review(self, true)
+	set_meta(&"apoyados", found.apoyos)
+	set_meta(&"corregidos", found.mal)
+	add_to_group(SombraContacto.GROUP)
+
+
 func settle() -> void:
+	_ground_props()
 	if region_id == &"ciudad":
 		split_lots(find_child("BarriosAgujas", true, false))
 	get_viewport().use_occlusion_culling = true

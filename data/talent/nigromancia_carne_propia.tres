@@ -1,18 +1,15 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_1xupm"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_1xupm")
+script = ExtResource("1_u56e4")
 school = &"nigromancia"
 tier = 2
 max_rank = 3
 exclusive_group = &"sombra_estilo"
-stats_per_rank = Dictionary[StringName, float]({
-&"robo_vida": 1.0,
-&"vida_max": 12.0
-})
-icon_path = "res://assets/textures/iconos/talento_nigromancia_carne_propia.png"
+stats_per_rank = Dictionary[StringName, float]({&"vida_max": 12.0, &"robo_vida": 1.0})
+motif = &"corazon"
 id = &"nigromancia_carne_propia"
 display_name = "Carne prestada"
 description = "+12 de vida y 1 % de robo por rango. Excluye Verbo negro."

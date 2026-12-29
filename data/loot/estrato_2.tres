@@ -5,6 +5,9 @@
 [resource]
 script = ExtResource("1_prpdi")
 entries = Array[Dictionary]([{
+"item": "cristal_eco",
+"weight": 2.0
+}, {
 "item": "cuero_cabeza_0",
 "weight": 3.0
 }, {

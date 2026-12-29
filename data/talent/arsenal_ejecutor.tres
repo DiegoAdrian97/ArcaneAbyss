@@ -1,17 +1,16 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_x4nfx"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_x4nfx")
+script = ExtResource("1_u56e4")
 school = &"arsenal"
 tier = 4
+max_rank = 1
 requires = Array[StringName]([&"arsenal_runas_filo"])
-stats_per_rank = Dictionary[StringName, float]({
-&"dano_arma_pct": 15.0
-})
+stats_per_rank = Dictionary[StringName, float]({&"dano_arma_pct": 15.0})
 flags = Array[StringName]([&"verdugo"])
-icon_path = "res://assets/textures/iconos/talento_arsenal_ejecutor.png"
+motif = &"calavera"
 id = &"arsenal_ejecutor"
 display_name = "Ejecutor"
-description = "Capstone: +50 % contra enemigos casi muertos."
+description = "+15 % de arma y +50 % contra enemigos casi muertos."

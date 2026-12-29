@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"senda"
+tier = 1
+max_rank = 5
+requires = Array[StringName]([&"senda_mano"])
+stats_per_rank = Dictionary[StringName, float]({&"critico_dano": 5.0})
+motif = &"daga"
+id = &"senda_oculto"
+display_name = "Filo oculto"
+description = "+5 % de daño crítico por rango."

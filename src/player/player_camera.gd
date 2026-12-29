@@ -48,7 +48,7 @@ func _ready() -> void:
 	snap.call_deferred()
 	EventBus.screen_shake.connect(_on_shake)
 	EventBus.hit_stop.connect(_on_hit_stop)
-	player.landed.connect(func(speed: float) -> void: _dip_vel -= clampf(speed * 0.09, 0.2, 1.6))
+	player.landed.connect(func(speed: float) -> void: _dip_vel -= clampf(speed * 0.09, 0.2, 1.6) * float(player.weight()[1]))
 	player.dodged.connect(func() -> void: _fov_kick = 9.0)
 	player.skidded.connect(func(side: float) -> void:
 		_hit_roll += side * 0.035
@@ -126,13 +126,17 @@ func _process(delta: float) -> void:
 	var tired := player.tiredness() * shake_scale
 	var hurt := (1.0 - smoothstep(0.1, 0.37, player.health_ratio())) * shake_scale
 	_pant += delta * lerpf(3.0, 7.0, tired)
+	var vm := player.viewmodel
 	_hit_roll *= exp(-7.0 * delta)
 	var basis_now := Basis.from_euler(Vector3(
-		player.look_pitch + deg_to_rad(_recoil.y) + shake.x + sin(_pant) * 0.006 * tired,
+		player.look_pitch + deg_to_rad(_recoil.y) + shake.x + sin(_pant) * 0.01 * tired + (vm.swallow() * 0.14 + vm.braced() * 0.05 - vm.spent() * 0.05) * shake_scale,
 		player.look_yaw + deg_to_rad(_recoil.x) + shake.y,
 		_roll + shake.z + _hit_roll + sin(_time * 1.7) * 0.012 * hurt + (0.5 if player.dead else 0.0)))
-	var bob := basis_now.x * sin(phase) * BOB_X * _bob + Vector3.UP * (absf(cos(phase)) - 0.6) * BOB_Y * _bob
-	pos.y += _step_offset + _dip * 0.35 + player.riding.dip() + sin(_pant) * 0.012 * tired
+	var style := lerpf(1.0, float(vm.run_style()[3]), vm.running())
+	# Herido se renguea: una pisada se hunde más que la otra.
+	var limp := maxf(0.0, sin(phase)) * 0.05 * hurt * _bob
+	var bob := basis_now.x * sin(phase) * BOB_X * _bob * style + Vector3.UP * ((absf(cos(phase)) - 0.6) * BOB_Y * _bob * style - limp)
+	pos.y += _step_offset + _dip * 0.35 + player.riding.dip() + sin(_pant) * 0.022 * tired - vm.spent() * 0.07 * shake_scale - vm.braced() * 0.04 * shake_scale
 	var target_eye := lerpf(position.y - pos.y, eye, 1.0 - exp(-4.0 * delta)) if player.dead else eye
 	global_transform = Transform3D(basis_now, pos + Vector3.UP * target_eye + bob)
 	camera.fov = clampf(float(SettingsService.get_value(&"video", &"fov")) + _fov_extra + _fov_kick, 30.0, 120.0)

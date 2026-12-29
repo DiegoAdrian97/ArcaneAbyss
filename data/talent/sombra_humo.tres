@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"sombra"
+tier = 2
+max_rank = 3
+exclusive_group = &"sombra_estilo"
+stats_per_rank = Dictionary[StringName, float]({&"vel_mov": 2.0})
+flags = Array[StringName]([&"t_sombra_humo"])
+motif = &"nube"
+id = &"sombra_humo"
+display_name = "Humo espeso"
+description = "Tu Cortina de humo dura 1,5 s más. +2 % de movimiento por rango."

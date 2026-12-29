@@ -1,17 +1,16 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_3rlm7"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_3rlm7")
+script = ExtResource("1_u56e4")
 school = &"criomancia"
 tier = 3
+max_rank = 1
 exclusive_group = &"hielo_filo"
-stats_per_rank = Dictionary[StringName, float]({
-&"armadura": 20.0
-})
+stats_per_rank = Dictionary[StringName, float]({&"armadura": 20.0})
 flags = Array[StringName]([&"leg_escudo_nova"])
-icon_path = "res://assets/textures/iconos/talento_criomancia_armadura_hielo.png"
+motif = &"escudo"
 id = &"criomancia_armadura_hielo"
 display_name = "Armadura de hielo"
 description = "+20 de armadura y tus escudos sueltan una nova. Excluye Estela."

@@ -1,18 +1,16 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_xd4qe"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_xd4qe")
+script = ExtResource("1_u56e4")
 school = &"criomancia"
 tier = 2
 max_rank = 3
 exclusive_group = &"hielo_estilo"
-stats_per_rank = Dictionary[StringName, float]({
-&"duracion_pct": 8.0,
-&"radio_area_pct": 8.0
-})
-icon_path = "res://assets/textures/iconos/talento_criomancia_ventisquero.png"
+stats_per_rank = Dictionary[StringName, float]({&"radio_area_pct": 8.0, &"duracion_pct": 8.0})
+flags = Array[StringName]([&"t_crio_vent"])
+motif = &"nube"
 id = &"criomancia_ventisquero"
 display_name = "Ventisquero"
-description = "Zonas más grandes y largas. Excluye Lanza de hielo."
+description = "Zonas +8 % más grandes y largas. Tus novas de hielo, +20 % de radio."

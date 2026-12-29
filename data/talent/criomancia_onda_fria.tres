@@ -1,14 +1,15 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_dw1xp"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_dw1xp")
+script = ExtResource("1_u56e4")
 school = &"criomancia"
 tier = 3
+max_rank = 1
 requires = Array[StringName]([&"criomancia_quebradizo"])
 flags = Array[StringName]([&"onda_invierno"])
-icon_path = "res://assets/textures/iconos/talento_criomancia_onda_fria.png"
+motif = &"onda"
 id = &"criomancia_onda_fria"
 display_name = "Onda fría"
 description = "Los congelados liberan una onda helada al morir."

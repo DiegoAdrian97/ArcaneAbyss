@@ -7,7 +7,9 @@ if (-not (Test-Path $exe)) { Write-Host 'Primero instala el juego.'; exit 1 }
 if (Get-Process ArcaneAbyss -ErrorAction SilentlyContinue) { Write-Host 'Cerra el juego y volve a probar.'; exit 1 }
 $informe = Join-Path $PSScriptRoot 'rendimiento.txt'
 $detalle = Join-Path $PSScriptRoot 'detalle.log'
-Remove-Item $informe, $detalle -ErrorAction SilentlyContinue
+# El informe anterior se guarda con su fecha: el juego compara contra el de la version anterior.
+if (Test-Path $informe) { Move-Item $informe (Join-Path $PSScriptRoot ('rendimiento_{0:yyyyMMdd-HHmmss}.txt' -f (Get-Item $informe).LastWriteTime)) -Force }
+Remove-Item $detalle -ErrorAction SilentlyContinue
 Add-Type -AssemblyName Microsoft.VisualBasic
 $pc = New-Object Microsoft.VisualBasic.Devices.ComputerInfo
 $MB = 1MB
@@ -21,7 +23,7 @@ function Leer-Gpu {
 $gpu0 = Leer-Gpu
 $libre0 = $pc.AvailablePhysicalMemory
 $ram = [long]0; $priv = [long]0; $libre = $libre0; $vram = $gpu0[0]; $temp = $gpu0[2]
-Write-Host 'Midiendo. Tarda unos 7 minutos y el juego se cierra solo. No toques la PC.'
+Write-Host 'Midiendo. Tarda unos 10 minutos y el juego se cierra solo. No toques la PC.'
 $p = Start-Process $exe -ArgumentList "--gpu-profile --log-file `"$detalle`" -- `"--medir=$informe`"" -PassThru
 while (-not $p.HasExited) {
   Start-Sleep -Seconds 4

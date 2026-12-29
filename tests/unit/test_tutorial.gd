@@ -51,6 +51,10 @@ func _do(kind: String, i: int) -> void:
 	var me := _p.combatant
 	var parts := kind.split(":")
 	match parts[0]:
+		"grimorio": _trial._on_screen(&"grimorio")
+		"equip_q":
+			GameSession.character.loadout[&"q"] = KIT.key(GameSession.character.hero_class, 0)
+			EventBus.loadout_changed.emit()
 		"block", "dodge", "shielded", "endure":
 			var flag: String = {"block": "blocked", "dodge": "dodged", "shielded": "absorbed", "endure": "final"}[parts[0]]
 			_damage(me, _foe().combatant, [], null, &"fisico", {flag: 5.0 if flag in ["absorbed", "final"] else true})
@@ -140,7 +144,7 @@ func test_skip_returns_loans_and_cleans() -> void:
 func test_loan_never_survives_a_screen_death_or_reload() -> void:
 	_setup("Guerrero")
 	_trial.command(&"empezar")
-	_trial._enter(5) # mandoble prestado
+	_trial._enter(9) # mandoble prestado
 	eq((GameSession.character.equipment[&"arma_principal"] as ItemInstance).base_id, &"mandoble", "prestado")
 	UiManager.screen_opened.emit(&"pausa")
 	ok(not GameSession.world.flags.has(ClassTrial.LOAN), "con una pantalla abierta no queda prestado")
@@ -149,7 +153,7 @@ func test_loan_never_survives_a_screen_death_or_reload() -> void:
 	ClassTrial.restore_loan() # lo que hace la carga de una partida
 	ok(not GameSession.character.equipment.has(&"arma_principal"), "carga devuelve")
 	_trial._retry("x")
-	eq(_trial.index, 5, "morir repite el mismo paso")
+	eq(_trial.index, 9, "morir repite el mismo paso")
 
 func test_branch_lesson_gives_diploma_once() -> void:
 	for role: String in Trials.TRIALS:
@@ -194,10 +198,22 @@ func test_repeat_one_step_returns_loan_and_keeps_progress() -> void:
 	_setup("Guerrero")
 	var before := _gear()
 	GameSession.set_flag(&"prueba_paso", 2)
-	_trial.repetir(5) # mandoble prestado
+	_trial.repetir(9) # mandoble prestado
 	eq((GameSession.character.equipment[&"arma_principal"] as ItemInstance).base_id, &"mandoble", "presta")
 	_play()
 	eq(_trial.lesson, "", "termina con ese paso")
 	eq(_gear(), before, "devuelve")
 	ok(not GameSession.world.flags.has(ClassTrial.LOAN) and not GameSession.flag(&"prueba_hecha", false), "sin premio")
 	eq(GameSession.flag(&"prueba_paso"), 2, "no toca el progreso")
+
+## tick() tiene que correr en cualquier paso: hay condiciones de texto y de lista.
+func test_tick_runs_on_every_step_of_every_class() -> void:
+	for role: String in Trials.TRIALS:
+		_setup(role)
+		_trial.command(&"empezar")
+		for i in _trial.steps.size():
+			_trial._enter(i)
+			_trial._time = 1.0
+			_trial.tick(0.2)
+			ok(_trial.lesson == role, "%s paso %d" % [role, i])
+			ok(ClassTrial._is(_trial.step(), "form") == (str(_trial.step().cond) == "form"), "%s paso %d cond" % [role, i])

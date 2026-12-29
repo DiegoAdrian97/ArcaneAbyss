@@ -7,6 +7,8 @@ const ATMOSPHERE := "res://scenes/gfx/atmosphere.tscn"
 const DUNGEON := "res://src/dungeon/dungeon_builder.gd"
 const AGGRO_RANGE := 35.0
 const CLOSE_RANGE := 6.0
+const WAKE_DIST := 74.0 ## más cerca que esto se despiertan los dormidos a la vista
+const BEHIND_DIST := 45.0 ## a tu espalda y más lejos que esto tampoco se simulan (ya no dan sombra)
 
 static var current: World
 ## Las capturas lo apagan: precalentar todos los efectos no entra en la memoria de una máquina sin placa.
@@ -52,10 +54,29 @@ func _poll_sleepers(delta: float) -> void:
 			e.sleep_queued = false
 			batch.remove_at(i)
 			continue
-		if hero == Vector3.INF or e.global_position.distance_squared_to(hero) <= 74.0*74.0 or not e.can_sleep():
+		if hero == Vector3.INF or not e.can_sleep() or (e.global_position.distance_squared_to(hero) <= WAKE_DIST * WAKE_DIST and not _behind(e.global_position)):
 			e.sleep_queued = false
 			e.wake_simulation()
 			batch.remove_at(i)
+
+## ¿Lejos y fuera de la pantalla, a tu espalda? El margen cubre el campo de visión más abierto.
+func _behind(at: Vector3) -> bool:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return false
+	var to := at - cam.global_position
+	return to.length_squared() > BEHIND_DIST * BEHIND_DIST and to.normalized().dot(-cam.global_basis.z) < -0.2
+
+## Las patrullas tranquilas que quedaron atrás dejan de simularse hasta que las mires o te acerques.
+func _park_unseen() -> void:
+	for n: Node in get_tree().get_nodes_in_group(&"enemies"):
+		var e := n as Enemy
+		if e and e.sleep_since < 0.0 and _behind(e.global_position) and e.can_sleep() and (e.flying or e.is_on_floor()):
+			if e.anim:
+				e.anim.active = false
+			if e.nav:
+				e.nav.avoidance_enabled = false
+			park_enemy(e)
 
 var _aggro_timer := 0.0
 var rng := RandomNumberGenerator.new()
@@ -80,6 +101,7 @@ func _physics_process(delta: float) -> void:
 	_aggro_timer -= delta
 	if _aggro_timer <= 0.0:
 		_aggro_timer = 0.5
+		_park_unseen()
 		if is_instance_valid(player) and enemy_engaged():
 			GameSession.set_in_combat(true)
 
@@ -265,7 +287,8 @@ func _warm_up(boss: StringName = &"") -> void:
 	SpellVfx.warmup(holder)
 	var seen := {}
 	for n: Node in get_tree().get_nodes_in_group(&"enemies"):
-		seen[(n as Enemy).def.id] = true
+		if n is Enemy: # el grupo también tiene braseros y placas de jefe
+			seen[(n as Enemy).def.id] = true
 	for id: StringName in [&"acechador", &"esbirro_oseo", &"guardian", &"hechicero", &"invocador", &"espectro", boss]:
 		seen[id] = true
 	for id: StringName in seen:

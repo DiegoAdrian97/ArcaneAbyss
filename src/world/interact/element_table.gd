@@ -6,7 +6,6 @@ extends Interactable
 const REACH := 16.0 ## más lejos que esto, lo prestado se devuelve
 const PAUSE := 2.2 ## se ve el efecto en el muñeco antes de que vuelva el cartel
 const HITS := {&"hielo": 3} ## el frío se junta: al tercero, congela
-const QUEST := &"m2_fractura"
 
 var lent: StringName = &""
 var _hits := 0
@@ -30,7 +29,7 @@ static func hits(element: StringName) -> int:
 	return int(HITS.get(element, 1))
 
 func _setup() -> void:
-	prompt = "Probar los elementos"
+	prompt = "Probar los elementos (opcional)"
 	use_size = Vector3(1.5, 1.4, 0.9)
 	add_child(Props.model("mesa", Vector3(1.4, 0.8, 0.7), Color(0.42, 0.3, 0.2)))
 	add_child(Props.solid(Vector3(1.4, 0.85, 0.7)))
@@ -49,15 +48,15 @@ func _setup() -> void:
 		flask.position = Vector3(x, 0.93, 0.06 * (1 if i % 2 else -1))
 		add_child(flask)
 		Props.part(self, Props.drum(0.017, 0.02, 0.04), "madera_viga", flask.position + Vector3.UP * 0.09)
-	EventBus.quest_updated.connect(func(_i: StringName) -> void: _refresh())
-	EventBus.quest_completed.connect(func(_i: StringName) -> void: _refresh())
+	EventBus.world_flag_changed.connect(func(k: StringName, _v: Variant) -> void:
+		if k == &"tutorial_pendiente":
+			_refresh())
 	EventBus.actor_damaged.connect(_on_damaged)
 	_refresh()
 
-## Antes de tener el primer hechizo son frascos y nada más.
+## Solo el Arcano usa elementos, y después de su prueba: para el resto son frascos y nada más.
 func _refresh() -> void:
-	var step := QuestService.current_step(QUEST)
-	enabled = QuestService.state(QUEST) == &"completada" or (step != null and step.id in [&"elementos", &"informar"])
+	enabled = GameSession.character.hero_class == "Arcano" and QuestService.tutorial_done()
 
 func _use(_player: Node) -> bool:
 	give_back()
@@ -96,10 +95,7 @@ func _on_damaged(target: Combatant, hit: HitInfo, _r: HitResult) -> void:
 		return
 	_shown = lent
 	_left = PAUSE
-	var fresh := not tried(lent)
 	GameSession.set_flag(flag(lent), true)
-	if fresh:
-		QuestService.notify(&"tutorial_action", &"elemento")
 
 ## Ya los conoce todos, o no tiene ganas.
 func skip() -> void:
@@ -107,7 +103,6 @@ func skip() -> void:
 	for e in SpellFactory.ELEMENTS:
 		if not tried(e):
 			GameSession.set_flag(flag(e), true)
-			QuestService.notify(&"tutorial_action", &"elemento")
 
 func _process(delta: float) -> void:
 	if lent == &"":

@@ -1,17 +1,16 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_etugl"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_etugl")
+script = ExtResource("1_u56e4")
 school = &"gravitomancia"
 tier = 4
+max_rank = 1
 requires = Array[StringName]([&"gravitomancia_traccion"])
-stats_per_rank = Dictionary[StringName, float]({
-&"dano_gravedad_pct": 15.0
-})
+stats_per_rank = Dictionary[StringName, float]({&"dano_gravedad_pct": 15.0})
 flags = Array[StringName]([&"leg_explosion_mayor"])
-icon_path = "res://assets/textures/iconos/talento_gravitomancia_peso_mundo.png"
+motif = &"corona"
 id = &"gravitomancia_peso_mundo"
 display_name = "El peso del mundo"
-description = "Capstone: explosiones 50 % más grandes."
+description = "+15 % de gravedad. Explosiones 50 % más grandes."

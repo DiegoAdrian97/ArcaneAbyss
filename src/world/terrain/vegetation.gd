@@ -124,6 +124,38 @@ static func _shadow_mesh(silhouette: Mesh, species: String) -> Mesh:
 	return mesh
 
 
+## Pies de los árboles en pie a `ring` celdas de `here`, en el mundo (sonido y rayos de sol).
+static func trees_near(scene: SceneTree, here: Vector3, ring: int) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for n: Node in scene.get_nodes_in_group(TreeImpostor.GROUP):
+		var veg := n as Vegetation
+		var cell := Vector2i(((Vector2(here.x, here.z) - veg._home) / BODY_CELL).floor())
+		for dz in range(-ring, ring + 1):
+			for dx in range(-ring, ring + 1):
+				for t: Dictionary in veg._trees.get(cell + Vector2i(dx, dz), []):
+					if t.falls and not veg.is_felled(t):
+						out.append(veg.to_global((t.xf as Transform3D).origin))
+	return out
+
+
+static var _shrunk: Dictionary = {} ## Mesh -> materiales propios de matas y arbustos
+
+
+## Las matas y arbustos se achican contra el suelo antes del corte, en vez de desaparecer de golpe.
+static func _fade_out(mesh: Mesh, end: float) -> void:
+	if not _shrunk.has(mesh):
+		var own: Array[ShaderMaterial] = []
+		for i in mesh.get_surface_count():
+			var m := mesh.surface_get_material(i) as ShaderMaterial
+			if m and m.shader.resource_path.ends_with("follaje.gdshader"):
+				m = m.duplicate() as ShaderMaterial
+				mesh.surface_set_material(i, m)
+				own.append(m)
+		_shrunk[mesh] = own
+	for m: ShaderMaterial in _shrunk[mesh]:
+		m.set_shader_parameter(&"fin", end)
+
+
 static func transform_of(list: PackedFloat32Array, i: int, factor: float) -> Transform3D:
 	var s := list[i + 4] * factor
 	return Transform3D(Basis(Vector3.UP, list[i + 3]).scaled(Vector3.ONE * s), Vector3(list[i], list[i + 1], list[i + 2]))
@@ -181,6 +213,10 @@ func _detail() -> void:
 				last.visibility_range_end = Vector2(shadow,206.0).length() + 32.0
 		else:
 			mid.visibility_range_end = (ranges.z if group[1] == "medio" else ranges.w) * stagger
+			# La celda se corta por su centro: la planta tiene que irse media celda antes.
+			var end: float = (ranges.z if group[1] == "medio" else ranges.w) - (16.0 if group[1] == "medio" else 11.0)
+			for mmi: MultiMeshInstance3D in [items[0], mid]:
+				_fade_out(mmi.multimesh.mesh, end)
 
 
 func _ready() -> void:

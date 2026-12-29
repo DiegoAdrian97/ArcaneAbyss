@@ -59,7 +59,7 @@ static func info(source: Mesh) -> Dictionary:
 			leaf = m
 	var side := maxf(radius * 2.0, box.size.y) * 1.06
 	return {"side": side, "base": box.position.y - side * 0.02, "centro": _param(leaf, &"centro_y", 3.5),
-		"hoja": 1.0 if leaf else 0.0, "translucidez": _param(leaf, &"translucidez", Color.BLACK)}
+		"hoja": 1.0 if leaf else 0.0, "translucidez": _param(leaf, &"translucidez", Color.BLACK), "caduca": _param(leaf, &"caduca", 0.0) if leaf else 0.0}
 
 static func _is_leaf(m: ShaderMaterial) -> bool:
 	return m != null and m.shader.resource_path.ends_with("follaje.gdshader")
@@ -119,7 +119,7 @@ static func register(species: String, atlas: Texture2D, data: Dictionary) -> Arr
 	var m := ShaderMaterial.new()
 	m.shader = SHADER
 	for p: Array in [[&"atlas", atlas], [&"lado", side], [&"base_y", base], [&"centro_y", data.centro],
-			[&"hoja", data.hoja], [&"translucidez", data.translucidez]]:
+			[&"hoja", data.hoja], [&"translucidez", data.translucidez], [&"caduca", data.get("caduca", 0.0)]]:
 		m.set_shader_parameter(p[0], p[1])
 	mesh.surface_set_material(0, m)
 	_done[species] = mesh

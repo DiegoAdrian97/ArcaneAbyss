@@ -54,6 +54,27 @@ nodes = Array[Dictionary]([{
 "next": "",
 "text": "Omitir la prueba."
 }, {
+"conditions": [{
+"id": "tutorial_pendiente",
+"type": "flag",
+"value": true
+}, {
+"id": "m1_despertar",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "prueba_activa",
+"not": true,
+"type": "flag",
+"value": true
+}],
+"effects": [{
+"id": "omitir",
+"type": "trial"
+}],
+"next": "",
+"text": "Ya sé pelear. Salteemos la prueba."
+}, {
 "conditions": [],
 "effects": [],
 "next": "",

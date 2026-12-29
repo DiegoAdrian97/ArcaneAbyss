@@ -5,9 +5,16 @@ global uniform float g_musgo;
 global uniform vec4 g_viento; // xz = direction, z = strength, w = gust
 global uniform vec3 g_jugador_pos;
 global uniform float g_tiempo_dia;
-global uniform vec4 g_color_region : source_color; // 0.5 grey = neutral
+global uniform vec4 g_color_region : source_color; // 0.5 grey = neutral; a = fase de la estación (0..4)
+global uniform vec4 g_niebla; // a = cuánto llueve (Atmosphere)
 global uniform float g_pasto_dist;
 global uniform sampler2D g_ruido : filter_linear_mipmap, repeat_enable; // 4 seamless noises
+
+// Pesos de primavera, verano, otoño e invierno (Estacion.peso).
+vec4 estacion() {
+	vec4 d = abs(vec4(0.0, 1.0, 2.0, 3.0) - g_color_region.a);
+	return clamp(vec4(1.0) - min(d, vec4(4.0) - d), 0.0, 1.0);
+}
 
 vec4 ruido(vec2 uv) {
 	return texture(g_ruido, uv);
@@ -67,4 +74,38 @@ float wetness(vec3 w, float up, float amount, float pocket, inout vec3 albedo, i
 	albedo *= mix(1.0, 0.55, p);
 	rough = mix(rough, 0.06 + pool.a * 0.045, p);
 	return p;
+}
+
+// Color de una copa según la estación: flores en primavera, ocre en otoño, pardo en invierno.
+vec3 hoja_estacion(vec3 alb, float caduca, float mancha) {
+	vec4 e = estacion();
+	float luz = dot(alb, vec3(0.2126, 0.7152, 0.0722));
+	alb = mix(alb, alb * vec3(1.05, 1.22, 0.82), e.x * caduca * 0.6);
+	alb = mix(alb, vec3(0.75, 0.55, 0.6), e.x * caduca * step(0.7, mancha));
+	vec3 ocre = mix(vec3(3.2, 1.25, 0.22), vec3(2.6, 0.55, 0.18), smoothstep(0.3, 0.7, mancha)) * luz;
+	alb = mix(alb, ocre, e.z * caduca);
+	return mix(alb, vec3(1.3, 1.0, 0.7) * luz, e.w * caduca);
+}
+
+// Parte de la copa que se cae (0..1): algo en otoño, casi toda en invierno.
+float hojas_caidas(float caduca) {
+	vec4 e = estacion();
+	return caduca * (e.z * 0.25 + e.w * 0.82);
+}
+
+// Anillos de gotas en los charcos mientras llueve. Desvío de la normal (xz), centrado en 0.
+vec2 ondas(vec3 w, float puddle) {
+	if (puddle <= 0.01 || g_niebla.a <= 0.01) return vec2(0.0);
+	vec2 sum = vec2(0.0);
+	for (int i = 0; i < 2; i++) {
+		vec2 p = w.xz * 2.3 + float(i) * 17.3;
+		vec2 cell = floor(p);
+		vec4 r = ruido(cell * 0.137);
+		vec2 d = fract(p) - 0.5 - (r.rg - 0.5) * 0.5;
+		float t = fract(TIME * 1.3 + r.b * 7.0);
+		float len = max(length(d), 0.001);
+		float ring = sin((len - t * 0.5) * 42.0) * (1.0 - smoothstep(0.0, 0.09, abs(len - t * 0.5))) * (1.0 - t);
+		sum += d / len * ring;
+	}
+	return sum * puddle * g_niebla.a;
 }

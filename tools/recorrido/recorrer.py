@@ -14,13 +14,15 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "build" / "recorrido"
+sys.path.insert(0, str(ROOT / "tools" / "entregas"))
+import aplicar  # noqa: E402
 TOTAL = 15 * 60
 
 
 def clase(rol):
     return (f"real clase={rol} juego foto=inicio tutorial mision=limpiar subir=99 armas movimientos "
             "basico=basico tecnicas definitiva ui=grimorio foto=grimorio cerrar ui=inventario foto=inventario cerrar "
-            "ui=personaje foto=personaje cerrar")
+            "ui=personaje foto=personaje cerrar ui=talentos foto=talentos cerrar")
 
 
 def region(juego, x, z):
@@ -28,6 +30,8 @@ def region(juego, x, z):
     for nombre, hora in (("dia", 10), ("tarde", 18.5), ("noche", 23)):
         pasos += f"hora={hora} lugares=10,{nombre} "
     pasos += "hora=12 clima=lluvia lugares=10,lluvia clima=despejado hora=11 casas=4 "
+    if juego == "juego":  # las cuatro estaciones, en el Valle
+        pasos += "".join(f"estacion={n} lugares=2,estacion_{n} " for n in range(4))
     for yaw in (0, 90, 180, 270):
         pasos += f"volar={x},{z},90,{yaw},-12 foto=vuelo_{yaw} "
     return pasos
@@ -44,6 +48,7 @@ def pantallas():
     return pasos
 
 
+BOT = "bot"  # no son pasos: corre tests/partida_bot.gd, una foto por paso de misión
 # (nombre, título, segundos como mucho, pasos). Para agregar un escenario: una línea más.
 ESCENARIOS = [
     ("01_menu", "Menú, clases y opciones", 90,
@@ -59,7 +64,11 @@ ESCENARIOS = [
     ("09_agujas", "Ciudad de las Agujas", 240, region("juego=ciudad", 0, 928)),
     ("10_mazmorras", "Cripta y estrato", 180, "real clase=Guerrero juego mision=limpiar subir=99 cripta salas=6 estrato=0 salas=6"),
     ("11_enemigos", "Enemigos", 180, "real clase=Guerrero juego mision=limpiar subir=99 hora=11 enemigos"),
+    ("12_jefes", "Jefes", 300, "real clase=Guerrero juego mision=limpiar subir=99 hora=11 jefes"),
+    ("13_encargos", "Encargos", 210, "real clase=Guerrero juego mision=limpiar subir=100 hora=11 encargos"),
+    ("14_monturas", "Monturas", 180, "real clase=Guerrero juego mision=limpiar subir=40 hora=11 monturas"),
     ("15_pantallas", "Pantallas a 1.0 y 1.3", 150, pantallas()),
+    ("16_historia", "Bot de historia", 300, BOT),
 ]
 
 MALAS = re.compile(r"SCRIPT ERROR|SHADER ERROR|\bERROR:|^\s*FALLA ")
@@ -108,6 +117,7 @@ def main(argv):
     elegidos = [e for e in ESCENARIOS if not pedidos or any(p in e[0] or p in e[1].lower() for p in pedidos)]
     if not elegidos:
         raise ValueError("Ningún escenario coincide. Hay: " + ", ".join(e[0] for e in ESCENARIOS))
+    aplicar.todas()
     godot = motor()
     informe = BASE / datetime.now().strftime("%Y%m%d-%H%M%S")
     datos = BASE / "datos"  # persistente: la caché de impostores sirve entre corridas
@@ -145,7 +155,10 @@ def main(argv):
         carpeta.mkdir()
         comando = [godot, "--path", str(ROOT), "--windowed", "--resolution", "1280x720", "--fixed-fps", "60",
                    "--disable-vsync", "--audio-driver", "Dummy"] + (["--headless"] if sin_ventana else [])
-        comando += ["-s", "res://tests/flujo.gd", "--", carpeta.as_posix()] + pasos.split()
+        if pasos == BOT:
+            comando += ["-s", "res://tests/partida_bot.gd", "--", carpeta.as_posix()]
+        else:
+            comando += ["-s", "res://tests/flujo.gd", "--", carpeta.as_posix()] + pasos.split()
         log = informe / (nombre + ".log")
         antes = time.monotonic()
         codigo = correr(comando, log, env, limite)
@@ -154,7 +167,8 @@ def main(argv):
         errores.update({(nombre, k): n for k, n in propios.items()})
         if placa == "sin dato":
             placa = next((l.strip() for l in lineas if "Using Device" in l), placa)
-        completo = any(l.startswith(f"paso {pasos.split()[-1]} ") for l in lineas)
+        cierre = "BOT " if pasos == BOT else f"paso {pasos.split()[-1]} "
+        completo = any(l.startswith(cierre) for l in lineas)
         if codigo is None:
             estado = "CORTADO"
         elif codigo or not completo or any(GRAVES.search(k) for k in propios):

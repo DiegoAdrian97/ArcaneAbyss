@@ -1,18 +1,16 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_uavwi"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_uavwi")
+script = ExtResource("1_u56e4")
 school = &"gravitomancia"
 tier = 2
 max_rank = 3
 exclusive_group = &"grav_estilo"
-stats_per_rank = Dictionary[StringName, float]({
-&"duracion_pct": 10.0,
-&"reduccion_enfriamiento": 3.0
-})
-icon_path = "res://assets/textures/iconos/talento_gravitomancia_orbital.png"
+stats_per_rank = Dictionary[StringName, float]({&"duracion_pct": 10.0, &"reduccion_enfriamiento": 3.0})
+flags = Array[StringName]([&"t_grav_orbita"])
+motif = &"espiral"
 id = &"gravitomancia_orbital"
 display_name = "Órbita"
-description = "Más duración y menos recarga. Excluye Impacto."
+description = "Más duración y menos recarga. Levitar recarga 20 % antes."

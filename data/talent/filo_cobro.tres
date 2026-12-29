@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"filo"
+tier = 3
+max_rank = 1
+requires = Array[StringName]([&"filo_hondo"])
+flags = Array[StringName]([&"t_filo_cobro"])
+motif = &"corazon"
+id = &"filo_cobro"
+display_name = "Cobro rápido"
+description = "Al matar: 20 % de Energía y 1 s menos de recarga."

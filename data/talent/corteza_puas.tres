@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"corteza"
+tier = 1
+max_rank = 5
+requires = Array[StringName]([&"corteza_roble"])
+stats_per_rank = Dictionary[StringName, float]({&"espinas": 5.0, &"dano_hechizo_pct": 3.0})
+motif = &"picas"
+id = &"corteza_puas"
+display_name = "Púas"
+description = "+5 de espinas y +3 % de técnicas por rango."

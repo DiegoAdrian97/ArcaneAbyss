@@ -48,6 +48,19 @@ var looking_back := false:
 			looking_back = v
 			_refresh()
 
+## Armas guardadas: van a la espalda; las dagas, a la cintura.
+var sheathed := false:
+	set(v):
+		if sheathed != v:
+			sheathed = v
+			_arm()
+
+## Corriendo: [apertura de los brazos, brazos atrás (+ adelante)], en radianes. Solo se ve de afuera.
+const BRAZOS_AL_CORRER := {"Guerrero": [0.32, 0.0], "Asesino": [0.12, -0.55], "Ninja": [0.18, -1.15],
+	"Arcano": [-0.05, -0.2], "Mentalista": [0.3, -0.3], "Druida": [0.42, 0.35]}
+var _stow: Array[BoneAttachment3D] = []
+var _run := 0.0
+
 var face: Rostro
 var _model: Node3D
 var _skeleton: Skeleton3D
@@ -334,7 +347,20 @@ func finisher() -> void:
 	_pose_angle = Vector3(-0.42,0.64,0.17)
 	_gesture = Vector3(-0.3,0.2,0.12)
 
+## Extremidad que acompaña una técnica con firma.
+var _limb := ""
+
 func technique(s: SpellSpec) -> void:
+	_limb = ""
+	var own := Firma.gesto(s)
+	if not own.is_empty():
+		_limb = own.lado
+		_pose_duration = 0.42
+		_pose_from = _pose_now
+		_pose_left = _pose_duration
+		_pose_angle = own.cuerpo
+		_gesture = own.cuerpo * 0.4
+		return
 	var idx := maxi(0, SpellFactory.Kit.index(s.role, s.key))
 	var side := -1.0 if idx % 2 else 1.0
 	_pose_duration = 0.34 if s.physical else 0.56
@@ -365,6 +391,7 @@ func advance(delta: float) -> void:
 	_anim.advance(delta)
 	_aside = lerpf(_aside, _aside_goal, 1.0 - exp(-13.0 * delta))
 	_twist()
+	_class_arms(delta)
 	_recoil *= exp(-9.0*delta)
 	var owner_player := get_parent() as Player
 	var extra := Vector3.ZERO
@@ -376,7 +403,8 @@ func advance(delta: float) -> void:
 		var lean := float(style()["run"])
 		var hill := owner_player.slope()
 		var lateral := global_basis.x.dot(owner_player.velocity)
-		extra = Vector3(-pace*lean-hill*0.4-_wound*0.15+_fatigue*(sin(_breath)*0.04-0.10),turn_bias*0.48,-clampf(lateral*0.028,-0.12,0.12)+_wound*0.069)
+		var spent := owner_player.viewmodel.spent() if owner_player.viewmodel else 0.0
+		extra = Vector3(-pace*lean-hill*0.4-_wound*0.15+_fatigue*(sin(_breath)*0.04-0.10)-spent*0.28,turn_bias*0.48,-clampf(lateral*0.028,-0.12,0.12)+_wound*0.069)
 	_posture = _posture.lerp(_lean_target+_recoil+extra,1.0-exp(-13.0*delta))
 	if _posture.length_squared() > 0.000001:
 		var torso := _bone("spine")
@@ -393,6 +421,30 @@ func advance(delta: float) -> void:
 		_pose_now = _pose_from.lerp(_pose_angle, attack) * (1.0 - recover)
 		var pose := Basis.from_euler(_pose_now)
 		_turn(spine, pose * _skeleton.get_bone_global_pose(spine).basis.orthonormalized())
+		_move_limb(sin(PI * t))
+
+## Levanta la pierna del pisotón o adelanta el brazo que pega.
+func _move_limb(k: float) -> void:
+	var moves: Array = {"r": [["upperarm.r", -1.5]], "l": [["upperarm.l", -1.5]], "escudo": [["upperarm.l", -1.2]],
+		"ambas": [["upperarm.r", -1.7], ["upperarm.l", -1.7]], "pie": [["upperleg.r", -1.1], ["lowerleg.r", 1.0]]}.get(_limb, [])
+	for move: Array in moves:
+		var bone := _bone(move[0])
+		if bone >= 0:
+			_turn(bone, Basis(Vector3.RIGHT, float(move[1]) * k) * _skeleton.get_bone_global_pose(bone).basis.orthonormalized())
+
+func _class_arms(delta: float) -> void:
+	var owner_player := get_parent() as Player
+	if owner_player == null:
+		return
+	_run = move_toward(_run, 1.0 if owner_player.sprinting and owner_player.is_on_floor() else 0.0, delta * 5.0)
+	var pose: Array = BRAZOS_AL_CORRER.get(owner_player.combatant.hero_class if owner_player.combatant else "", [])
+	if _run <= 0.0 or pose.is_empty():
+		return
+	for i in 2:
+		var bone := _bone(["upperarm.r", "upperarm.l"][i])
+		var out := 1.0 if i == 0 else -1.0
+		var turn := Basis(Vector3.RIGHT, float(pose[1]) * _run) * Basis(Vector3.BACK, float(pose[0]) * out * _run)
+		_turn(bone, turn * _skeleton.get_bone_global_pose(bone).basis.orthonormalized())
 
 ## El hueco del puño en el mundo: 0 el derecho, 1 el izquierdo.
 func grip(i: int) -> Vector3:
@@ -474,10 +526,29 @@ func _arm() -> void:
 			continue
 		var node := (load(d.model_path) as PackedScene).instantiate() as Node3D
 		SetColors.tint_weapon(node, d)
-		# el arco se sostiene con la izquierda
-		_hands[1 if i == 1 or d.category == &"arco" else 0].add_child(node)
+		if sheathed:
+			_stow_weapon(node, d.category, i)
+		else:
+			# el arco se sostiene con la izquierda
+			_hands[1 if i == 1 or d.category == &"arco" else 0].add_child(node)
 		_shade(node)
 		_weapons.append(node)
+
+func _stow_weapon(node: Node3D, category: StringName, i: int) -> void:
+	if _stow.is_empty():
+		for bone: String in ["chest", "hips"]:
+			var at := BoneAttachment3D.new()
+			_skeleton.add_child(at)
+			at.bone_name = bone
+			_stow.append(at)
+	var side := -1.0 if i == 1 else 1.0
+	if category == &"daga":
+		node.transform = Transform3D(Basis(Vector3.RIGHT, PI * 0.85), Vector3(0.2 * side, 0.05, 0.02))
+		_stow[1].add_child(node)
+	else:
+		# Cruzada en la espalda, con el mango asomando sobre el hombro.
+		node.transform = Transform3D(Basis(Vector3.BACK, PI * 0.8 * side), Vector3(0.14 * side, 0.22, 0.2 + 0.03 * i))
+		_stow[0].add_child(node)
 
 ## En primera persona el arma del cuerpo es solo sombra (la que se ve es la del viewmodel). Montado va guardada.
 func _shade(weapon: Node3D) -> void:

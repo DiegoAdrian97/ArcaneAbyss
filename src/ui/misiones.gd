@@ -36,37 +36,7 @@ func _cases() -> void:
 		for i in titles.size():
 			if fame >= (i+1)*10000:
 				col.add_child(UiKit.button(titles[i], _title.bind(titles[i])))
-	var job := int(f.get("encargo", -1))
-	if job < 0:
-		col.add_child(UiKit.wrap_label("Elegí un encargo. Salí a terreno abierto a pie para iniciarlo. Alejarte o cambiar de mapa reinicia el encuentro.", UiKit.SMALL))
-		for i in JOBS.size():
-			if i == 9 and GameSession.character.level < 100:
-				continue
-			if i in [0,1,7,8] and f.get("hecho_%d" % i, false):
-				continue
-			if int(f.get("encargo_dia_%d" % i, -1)) == GameSession.world.day: # uno por día
-				continue
-			col.add_child(UiKit.button(JOBS[i], _choose_job.bind(i)))
-		return
-	col.add_child(UiKit.label(JOBS[job], UiKit.H2))
-	if job == 0:
-		var clues := ["El cadáver del escribano tiene tinta azul en la palma.", "La escribana usa tinta negra. El tintorero perdió su guante azul.", "En el puño del guante hay sangre y el sello del tintorero."]
-		for i in clues.size():
-			var evidence := UiKit.wrap_label(clues[i], UiKit.SMALL)
-			evidence.visible = false
-			col.add_child(UiKit.button("Inspeccionar " + ["la víctima","el taller","el guante"][i], evidence.show))
-			col.add_child(evidence)
-		for suspect in ["la escribana", "el tintorero"]:
-			col.add_child(UiKit.button("Acusar a " + suspect, _resolve.bind(suspect)))
-	elif job == 1:
-		col.add_child(UiKit.wrap_label("Cedé el sello de aduanas. Los mercaderes aliados rebajan 8 %, sus rivales suben 4 %. La decisión es permanente.", UiKit.SMALL))
-		for faction in ["Liga","Orden","Círculo"]:
-			col.add_child(UiKit.button(faction, _resolve.bind(faction)))
-	elif job == 6:
-		col.add_child(UiKit.label("Espectros eliminados %d/20 · Cualquier región" % f.get("bajas_eco",0), UiKit.H3))
-	else:
-		col.add_child(UiKit.wrap_label("Buscá un claro fuera de la ciudad. Seguí las indicaciones en pantalla. " + ("Derrotá al maestro para potenciar la tercera técnica de tu combo." if job == 8 else ""), UiKit.SMALL))
-	col.add_child(UiKit.button("Abandonar encargo", _choose_job.bind(-1)))
+	Jobs.fill(col, rebuild)
 
 func _resolve(answer: String) -> void:
 	if answer == "la escribana":

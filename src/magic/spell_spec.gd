@@ -41,6 +41,8 @@ var count: int = 1
 var statuses: Array[Dictionary] = []
 var color: Color = Color.WHITE
 var tier: int = 0
+var mastery: int = 0 ## 0..3: cambia la forma y la estela de la técnica
+var mine := false ## lo lanzó el jugador: sus partículas tienen prioridad
 ## Ataque básico del arma: % del maná total que devuelve al acertar (una vez por disparo).
 var refund: float = 0.0
 var basic: bool = false

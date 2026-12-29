@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"corteza"
+tier = 3
+max_rank = 1
+exclusive_group = &"corteza_filo"
+flags = Array[StringName]([&"t_corteza_oso"])
+motif = &"garra"
+id = &"corteza_oso"
+display_name = "Cuero de oso"
+description = "Transformado recibís 15 % menos."

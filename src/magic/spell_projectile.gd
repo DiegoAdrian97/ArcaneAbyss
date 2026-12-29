@@ -73,7 +73,7 @@ static func spawn(source: Combatant, s: SpellSpec, origin: Vector3, dir: Vector3
 		pool = FlightPool.new()
 		pool.name = "FlightPool"
 		root.add_child(pool)
-	var p := pool.acquire([s.key,s.role,s.path,s.tier,s.modifier,SpellVfx.Art.palette(s),s.basic,VfxLib.particle_factor()])
+	var p := pool.acquire([s.key,s.role,s.path,s.tier,s.modifier,SpellVfx.Art.palette(s),s.basic,s.mastery,VfxLib.particle_factor()])
 	p._done = false
 	p.hit_uids.clear()
 	p.jumps_left = 0

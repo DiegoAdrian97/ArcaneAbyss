@@ -50,6 +50,10 @@ def run_engine(command, log, env):
         raise RuntimeError("\n".join(errors[:4]) or f"Godot terminó con código {code}.")
 
 
+sys.path.insert(0, str(ROOT / "tools" / "entregas"))
+import aplicar  # noqa: E402
+
+
 def bump():
     """Sube el último número si el juego cambió desde el instalador de esta versión."""
     path, presets = ROOT / "project.godot", ROOT / "export_presets.cfg"
@@ -146,6 +150,7 @@ def main():
             sys.exit("Ya hay otra compilación en curso.")
         with LOG.open("w", encoding="utf-8") as log:
             try:
+                aplicar.todas()
                 build(args.jugar, log)
             except Exception as error:
                 traceback.print_exc(file=log)

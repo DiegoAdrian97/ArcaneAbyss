@@ -52,6 +52,11 @@ var _eye := Player.EYE_HEIGHT
 var _foot_shape: Shape3D
 var _foot_angle := 0.0
 var _hoof := 0.0
+var _skid := 0.0 ## frenada en seco: patas adelante y polvo
+var _recover := 0.0 ## juntando las patas tras caer
+var _hang := 0.0 ## segundos en el aire
+var _drop := 0.0 ## velocidad de caída del salto en curso
+var _thud := 0.0 ## cuánto se hunde la silla por el golpe
 
 @onready var player: Player = get_parent() as Player
 
@@ -313,7 +318,18 @@ func _run(cmd: PlayerCommand, pressed: int, def: Dictionary, delta: float, contr
 		heading = rotate_toward(heading, goal, rate * delta)
 	elif want < 0.0:
 		heading = rotate_toward(heading, cmd.yaw, deg_to_rad(60.0) * delta)
-	var grip: float = def.accel * (1.0 if want >= absf(pace) else 1.7)
+	_skid = maxf(0.0, _skid - delta)
+	_recover = maxf(0.0, _recover - delta)
+	# El peso: arranca de a poco y, soltando a la carrera, clava las patas y patina.
+	var speeding := want >= absf(pace)
+	if on_floor and _skid <= 0.0 and _burst <= 0.0 and brakes_hard(pace, want, float(def.speed)):
+		_skid = 0.6
+		look.act(&"brake", 0.55)
+		EnemyFx.impact(player, player.global_position - Basis(Vector3.UP, heading).z * 0.7 + Vector3.UP * 0.1, Vector3.UP, &"tierra", true)
+		AudioService.play(&"aterrizaje", player.global_position, 0.1, -9.0)
+	if _recover > 0.0:
+		want *= 0.5
+	var grip: float = def.accel * (lerpf(0.6, 1.0, clampf(absf(pace) / float(def.speed), 0.0, 1.0)) if speeding else 1.25)
 	if _burst > 0.0 or pace > float(def.speed) * 1.05: # la embestida arranca y se corta de golpe
 		grip = 60.0
 	pace = move_toward(pace, want, grip * delta * (1.0 if on_floor else 0.35))
@@ -333,6 +349,9 @@ func _run(cmd: PlayerCommand, pressed: int, def: Dictionary, delta: float, contr
 		player._step_up(delta, STEP)
 		_climb(dir)
 	_slope = _slope.lerp(player.get_floor_normal() if on_floor else Vector3.UP, 1.0 - exp(-7.0 * delta)).normalized()
+
+static func brakes_hard(speed: float, want: float, top: float) -> bool:
+	return speed > top * 0.75 and want < top * 0.25
 
 ## En una cuesta la velocidad va pegada al piso: si no, cada lomada le come el paso y se siente a los tirones.
 func _climb(dir: Vector3) -> void:
@@ -368,12 +387,28 @@ func moved(delta: float) -> void:
 		_touch_down()
 	elif on_floor and not _was_floor and not flying:
 		look.once(&"land")
+		if _hang > 0.25:
+			_land(_drop)
 	_was_floor = on_floor
+	_hang = 0.0 if on_floor or flying else _hang + delta
+	_drop = 0.0 if on_floor or flying else maxf(_drop, -player.velocity.y)
+	_thud = move_toward(_thud, 0.0, delta * 0.55)
 	_hoof += absf(pace) * delta
 	if on_floor and _hoof > beat():
 		_hoof = 0.0
 		_step_sound()
 	_chip()
+
+## Cae con todo el peso: dobla las patas, levanta polvo y tarda un instante en retomar.
+func _land(speed: float) -> void:
+	var hard := clampf(speed / 9.0, 0.35, 1.0)
+	_recover = 0.45 * hard
+	_thud = 0.16 * hard
+	pace *= 1.0 - 0.4 * hard
+	look.act(&"land", 0.2 + 0.15 * hard)
+	EnemyFx.impact(player, player.global_position + Vector3.UP * 0.1, Vector3.UP, &"tierra", true)
+	AudioService.play(&"aterrizaje", player.global_position, 0.08, linear_to_db(hard))
+	EventBus.screen_shake.emit(0.2 * hard, 0.2)
 
 ## Metros entre un golpe de lomo y el siguiente: el compás de la cámara y de los cascos.
 func beat() -> float:
@@ -523,7 +558,7 @@ func _sit(delta: float) -> void:
 
 ## Cuánto mueve el lomo a los ojos.
 func dip() -> float:
-	return _dip * 0.4 + _rise if active() else 0.0
+	return _dip * 0.4 + _rise - _thud if active() else 0.0
 
 ## Alto se abre la niebla y se ve el continente.
 func _haze(delta: float) -> void:

@@ -120,6 +120,13 @@ static func strands(node: VfxNode, element: StringName, count: int, width: float
 	build.call(0.0, 0.0)
 	return r
 
+## Luz negativa: apaga lo que hay alrededor (oscuridad).
+static func darken(n: VfxNode, reach: float, pos := Vector3.ZERO) -> void:
+	var l := n.glow(Color.WHITE, 2.2, reach, pos)
+	if l:
+		l.light_negative = true
+		l.light_volumetric_fog_energy = 0.0
+
 static func spin(node: VfxNode, target: Node3D, axis: Vector3, speed: float) -> void:
 	var a := axis.normalized()
 	node.tracks.append(func(_age: float, delta: float) -> void:

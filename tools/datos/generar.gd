@@ -197,6 +197,7 @@ func _talents() -> void:
 				d.requires = sn(["%s_%s" % [school, r[5]]])
 			d.stats_per_rank = flt(r[6])
 			d.flags = sn(r[7])
+			d.motif = StringName(r[9])
 			d.icon_path = "res://assets/textures/iconos/talento_%s.png" % d.id
 			save("talent", d)
 

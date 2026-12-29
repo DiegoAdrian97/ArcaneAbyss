@@ -391,6 +391,10 @@ static func allowed(c: CharacterState, k: StringName) -> bool:
 	var i := index(c.hero_class, k)
 	return i >= 0 and c.level >= LEVELS[i]
 
+## Maestría de la técnica `i`: sube a los 10, 20 y 30 niveles de haberla aprendido.
+static func rank_at(level: int, i: int) -> int:
+	return mini(3, floori(maxi(0, level - int(LEVELS[i])) / 10.0))
+
 static func mastery(level: int) -> float:
 	return 1.0 + 0.005 * clampi(level - 1, 0, 99)
 
@@ -486,7 +490,8 @@ static func tune(s: SpellSpec, role: String, level: int, st: StatBlock) -> void:
 		s.description += " +40 % de daño si el objetivo está envenenado."
 	if s.technique == "guard":
 		s.shield *= 1.4
-	var rank := mini(3, floori(maxi(0, level - int(LEVELS[i])) / 10.0))
+	var rank := rank_at(level, i)
+	s.mastery = rank
 	if rank > 0:
 		s.damage *= 1.0 + 0.06 * rank
 		s.shield *= 1.0 + 0.06 * rank
@@ -497,7 +502,7 @@ static func tune(s: SpellSpec, role: String, level: int, st: StatBlock) -> void:
 	if s.effect == "lift":
 		s.description += " Eleva al enemigo durante 1,5 s."
 	if s.effect == "illusion":
-		s.description += " El enemigo persigue una aparición durante 3 s."
+		s.description += " " + String(MindEffect.TEXT[MindEffect.kind_of(s.name)])
 	if s.effect == "push":
 		s.description += " Empuja al objetivo."
 	if s.effect == "pull":

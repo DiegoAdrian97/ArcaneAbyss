@@ -40,7 +40,7 @@ static func profile(s: SpellSpec) -> Dictionary:
 		color = Color("70eb8e")
 	if palette(s) == &"sangre":
 		color = Color("e62b39")
-	return {"id":s.key,"kind":family,"count":int(code.right(1)), "rank":rank, "path":path,
+	return {"id":s.key,"kind":family,"count":int(code.right(1)), "rank":rank, "path":path, "mastery":s.mastery,
 		"color":color,"spin":(-1.0 if i%2 else 1.0)*(1.1+0.12*i),"phase":i*0.37+SCORE.keys().find(s.role)*0.52,
 		"time":clampf(0.28+s.cooldown*0.014,0.29,0.68)}
 
@@ -82,7 +82,7 @@ static func _point(kind: String, t: float, a: float, j: int) -> Vector3:
 	return Vector3(cos(a)*r,sin(a)*r,z)
 
 static func mesh(p: Dictionary) -> ArrayMesh:
-	var key := "%s/%d/%d" % [p.id,p.rank,p.path]
+	var key := "%s/%d/%d/%d" % [p.id,p.rank,p.path,int(p.get("mastery",0))]
 	if cache.has(key):
 		return cache[key]
 	if not material:
@@ -123,6 +123,36 @@ static func mesh(p: Dictionary) -> ArrayMesh:
 				for offset in [-2,-1,0,0,-1,1]:
 					st.add_index(index+offset)
 			index += 2
+	# Maestría: I suma un aro, II una segunda estela en hélice, III una corona de puntas. No es solo tamaño.
+	for m in int(p.get("mastery",0)):
+		var lanes := 1 if m == 0 else (3 if m == 1 else 8)
+		for j in lanes:
+			for k in 33:
+				var t := k/32.0
+				var pos: Vector3
+				var normal: Vector3
+				var width := 0.02
+				match m:
+					0:
+						pos = Vector3(cos(TAU*t),sin(TAU*t),0.0)*1.18
+						normal = pos.normalized()
+					1:
+						var a := TAU*(t*1.5+j/3.0)
+						pos = Vector3(cos(a)*(1.0-t*0.6),sin(a)*(1.0-t*0.6),t*1.8)
+						normal = Vector3(cos(a),sin(a),0.0)
+						width = 0.035*(1.0-t)
+					_:
+						var a := TAU*j/8.0
+						normal = Vector3(-sin(a),cos(a),0.0)
+						pos = Vector3(cos(a),sin(a),0.0)*(1.25+t*0.45)
+						width = 0.07*(1.0-t)
+				for side in [-1,1]:
+					st.set_color(Color((p.color as Color).lightened(0.25*m),0.8))
+					st.add_vertex(pos+normal*width*float(side))
+				if k:
+					for offset in [-2,-1,0,0,-1,1]:
+						st.add_index(index+offset)
+				index += 2
 	var result := st.commit()
 	result.surface_set_material(0,material)
 	if cache.size() >= 240:
@@ -204,6 +234,8 @@ static func surface_hit(n: VfxNode, s: SpellSpec, hit: Dictionary) -> void:
 		VfxParticles.add(n,&"motes",&"veneno",0.8,0.45,0.55,true)
 
 static func play(s: SpellSpec, pos: Vector3, direction: Vector3, mode: String, radius: float) -> void:
+	if Firma.tiene(s):
+		return
 	if not s or s.role == "" or s.basic:
 		return
 	var n := VfxNode.new(0.72)
@@ -214,8 +246,38 @@ static func play(s: SpellSpec, pos: Vector3, direction: Vector3, mode: String, r
 		n.global_basis = Basis.looking_at(d,Vector3.RIGHT if absf(d.y)>0.98 else Vector3.UP)
 	VfxLib.track(n)
 	attach(n,s,mode,radius)
+	if mode == "cast":
+		stamp(s,pos,0.3)
+		var feet := SpellVfx.floor_y(pos, 3.0)
+		if not is_nan(feet):
+			stamp(s,Vector3(pos.x,feet+0.06,pos.z) - direction.slide(Vector3.UP).normalized()*0.6,1.1,true)
+	if mode == "hit" and s.mastery >= 2: # impacto extra: un segundo anillo un instante después
+		var echo := VfxNode.new(0.9)
+		echo.mine = s.mine
+		SpellVfx.effects_root().add_child(echo)
+		echo.global_position = pos
+		var ring := MeshInstance3D.new()
+		ring.mesh = mesh(profile(s))
+		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		ring.visible = false
+		echo.add_child(ring)
+		VfxLib.track(echo)
+		echo.tracks.append(func(age: float,_dt: float) -> void:
+			ring.visible = age > 0.22
+			ring.scale = Vector3.ONE*radius*(0.6+1.8*maxf(0.0,age-0.22))
+			ring.rotation = Vector3(PI*0.5,age*5.0,0.0))
 	if mode == "zone" and s.role == "Druida":
 		VfxParticles.add(n,&"debris",&"zarza",0.5,radius*0.7,0.7,true)
+	if palette(s) == &"zarza" and mode in ["zone","hit","cast"]:
+		var zone := mode == "zone"
+		if zone:
+			n.life = 2.4
+		var spread := radius * 0.8 if zone else 0.2
+		var amount := 1.0 if mode != "cast" else 0.4
+		VfxParticles.add(n,&"hojas",&"zarza",1.0,spread,amount,true,Vector3.ZERO)
+		VfxParticles.add(n,&"esporas",&"zarza",1.0,spread,amount,true)
+		if mode != "cast":
+			VfxParticles.add(n,&"flores",&"flor",1.0,spread,amount,true,Vector3.ZERO)
 	if mode == "hit" and palette(s) == &"fuego" and VfxLib.particle_factor() >= 0.65:
 		var heat := VfxLib.part(n,&"sphere",VfxLib.mat("distort",{&"mode":2}),&"fuego",Vector3.ONE*radius)
 		heat.set_instance_shader_parameter(&"power",0.45)
@@ -227,6 +289,68 @@ static func play(s: SpellSpec, pos: Vector3, direction: Vector3, mode: String, r
 				phantom.position.x = sign_x*(0.21+0.75*age)
 				phantom.position.y = 0.09*sin(age*7.0)
 				phantom.rotation.z = sign_x*age*0.3)
+
+static var seals := {}
+
+## Sello de la especialización: polígono propio (lados) y estrella interior (salto), en el color de la rama.
+static func seal_shape(path: int) -> Vector2i:
+	return Vector2i(3+path%6, 1 if path < 6 else 2)
+
+static func seal(path: int) -> ArrayMesh:
+	if seals.has(path):
+		return seals[path]
+	var shape := seal_shape(path)
+	var color := Color.from_hsv(path/12.0,0.7,1.0)
+	var lines: Array[PackedVector2Array] = []
+	var ring := PackedVector2Array()
+	for i in 33:
+		ring.append(Vector2.from_angle(TAU*i/32.0))
+	lines.append(ring)
+	for i in shape.x:
+		var a := TAU*i/shape.x
+		lines.append(PackedVector2Array([Vector2.from_angle(a)*0.82,Vector2.from_angle(a+TAU*shape.y/shape.x)*0.82]))
+		if path >= 6:
+			lines.append(PackedVector2Array([Vector2.from_angle(a),Vector2.from_angle(a)*1.25]))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for line in lines:
+		for i in line.size()-1:
+			var n := (line[i+1]-line[i]).orthogonal().normalized()*0.035
+			for p: Vector2 in [line[i]+n,line[i+1]+n,line[i]-n,line[i]-n,line[i+1]+n,line[i+1]-n]:
+				st.set_color(Color(color,0.8))
+				st.add_vertex(Vector3(p.x,p.y,0.0))
+	var result := st.commit()
+	if not material:
+		mesh({"id":"","rank":0,"path":-1,"count":0,"kind":"star","color":color})
+	result.surface_set_material(0,material)
+	seals[path] = result
+	return result
+
+static func stamp(s: SpellSpec, at: Vector3, size: float, flat := false) -> VfxNode:
+	if Firma.tiene(s):
+		return null
+	var path := PATHS.find(s.path)
+	if path < 0:
+		return null
+	var n := VfxNode.new(0.75)
+	n.name = "Sello"
+	n.mine = s.mine
+	SpellVfx.effects_root().add_child(n)
+	n.global_position = at
+	var mi := MeshInstance3D.new()
+	mi.mesh = seal(path)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	n.add_child(mi)
+	var cam := n.get_viewport().get_camera_3d()
+	if flat:
+		mi.rotation.x = -PI*0.5
+	elif cam:
+		n.global_basis = cam.global_basis
+	VfxLib.track(n)
+	n.tracks.append(func(age: float,_dt: float) -> void:
+		mi.scale = Vector3.ONE*size*minf(1.0,0.35+age*5.0)*(1.0-smoothstep(0.55,0.75,age))
+		mi.rotation.z = age*2.2*(1.0 if path%2 == 0 else -1.0))
+	return n
 
 const RESIDUE := preload("res://assets/shaders/vfx/residue.gdshader")
 const FAMILIES := [&"fuego",&"hielo",&"electricidad",&"veneno",&"gravedad",&"oscuridad",&"zarza",&"sangre"]

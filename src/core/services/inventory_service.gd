@@ -11,6 +11,7 @@ var _c: CharacterState:
 		return GameSession.character
 
 func _ready() -> void:
+	EventBus.quest_completed.connect(Factions.on_quest)
 	EventBus.item_looted.connect(func(it: ItemInstance) -> void:
 		if RARITY_ORDER.get(it.rarity, 5) <= 1:
 			_c.pity = 0
@@ -329,7 +330,7 @@ func merchant_stock(npc_id: StringName) -> Array[ItemInstance]:
 			var list := goods if _always_sold(base) else rest
 			if not list.has(base):
 				list.append(base)
-		while goods.size() < npc.stock_size and not rest.is_empty():
+		while goods.size() < maxi(1, npc.stock_size + Market.stock_delta()) and not rest.is_empty():
 			goods.append(rest.pop_at(rng.randi() % rest.size()))
 	for base in goods:
 		var rarity := &"magico" if rng.randf() < 0.25 else &"comun"
@@ -352,14 +353,8 @@ func merchant_bloc(npc_id: StringName) -> String:
 
 func market_price(npc_id: StringName, it: ItemInstance) -> int:
 	var w := GameSession.world
-	if w.day <= 1 and not w.flags.has("pacto"):
-		return it.buy_price()
 	var variation := 0 if w.day <= 1 else posmod(hash("%s/%s/%d" % [npc_id, it.base_id, w.day]), 21) - 10
-	var bloc := merchant_bloc(npc_id)
-	var pact := String(w.flags.get("pacto", ""))
-	if pact != "":
-		var relation := int(w.flags.get("trato_" + bloc, 0))
-		variation -= relation
+	variation += Market.percent(it.definition().category) - Factions.standing(merchant_bloc(npc_id))
 	return maxi(1, roundi(it.buy_price() * (1.0 + variation * 0.01)))
 
 func buy(npc_id: StringName, uid: String) -> StringName:
@@ -383,7 +378,10 @@ func buy(npc_id: StringName, uid: String) -> StringName:
 
 ## Precio de venta (25 % de compra) por unidad.
 func sell_value(it: ItemInstance) -> int:
-	return Formulas.sell_price(it.buy_price())
+	var base := Formulas.sell_price(it.buy_price())
+	if Market.sold_today(it.definition().category) >= Market.GLUT:
+		return maxi(1, roundi(base * 0.85))
+	return base
 
 ## Devuelve el oro obtenido (0 = no se pudo).
 func sell(uid: String) -> int:
@@ -391,6 +389,7 @@ func sell(uid: String) -> int:
 	if it == null or it.favorite or not _c.inventory.has(it):
 		return 0
 	var gold := sell_value(it) * it.count
+	Market.note_sale(it, it.count)
 	remove(uid)
 	GameSession.add_resource(&"oro", gold, true)
 	return gold
@@ -430,6 +429,8 @@ func use(uid: String) -> StringName:
 	var stamina := float(e.get("resistencia", 0.0))
 	var cure := StringName(e.get("cura_estado", ""))
 	var bonus: Dictionary = e.get("stats", {})
+	if life > 0.0 and Jobs.current() == Jobs.NO_HEAL and is_instance_valid(Jobs.live):
+		return &"sin_efecto" # reto sin curas: la poción no se gasta
 	var seconds := float(e.get("seconds", 0.0))
 	if not ((life > 0.0 and c.health < c.max_health()) or (mana > 0.0 and c.mana < c.max_mana())
 			or (stamina > 0.0 and c.stamina < c.max_stamina()) or (cure != &"" and c.has_status(cure))

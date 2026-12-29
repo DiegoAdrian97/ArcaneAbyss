@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LegendaryDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/legendary_definition.gd" id="1_b6ymp"]
+
+[resource]
+script = ExtResource("1_b6ymp")
+item_base = &"anillo_plata"
+flags = Array[StringName]([&"leg_nova_muerte"])
+stats = Dictionary[StringName, float]({
+&"dano_oscuridad_pct": 12.0
+})
+sources = Array[StringName]([&"devorador_estrellas"])
+id = &"estrella_masticada"
+display_name = "Estrella masticada"
+description = "Al matar, estalla una nova. Solo lo suelta el Devorador de Estrellas: 20 % por victoria, seguro a la quinta."

@@ -26,10 +26,40 @@ func required_level() -> int:
 	var d := definition()
 	return level if d and d.slot != &"" else 1
 
+## Poder que suma un ancestral según dónde se pone: [flag, texto]. El segundo de cada par es el de repuesto.
+const ANCESTRAL_POWER := {
+	&"arma_principal": [&"leg_rayo_extra", "cada tercer rayo salta una vez más"],
+	&"arma_secundaria": [&"leg_reflejo_escudo", "devolvés proyectiles con la guardia"],
+	&"cabeza": [&"leg_mana_critico", "tus críticos devuelven maná"],
+	&"torso": [&"leg_espinas_quieto", "quieto, te rodean espinas arcanas"],
+	&"manos": [&"leg_anima_critico", "tus críticos pueden levantar un ánima"],
+	&"piernas": [&"leg_parpadeo", "al esquivar parpadeás hacia adelante"],
+	&"botas": [&"leg_estela_escarcha", "al moverte dejás escarcha"],
+	&"": [&"leg_nova_muerte", "al matar, estalla una nova"],
+	&"repuesto": [&"leg_perforante", "tus proyectiles atraviesan"],
+}
+static var _ancestral: Dictionary = {}
+
 func legendary() -> LegendaryDefinition:
 	if legendary_id == &"":
 		return null
-	return Database.get_def(&"legendary", legendary_id) as LegendaryDefinition
+	var leg := Database.get_def(&"legendary", legendary_id) as LegendaryDefinition
+	return _ancient(leg) if ancestral and leg else leg
+
+## La misma definición con un poder más (no toca la original). Sale de `ancestral`, así que vale para partidas viejas.
+static func _ancient(leg: LegendaryDefinition) -> LegendaryDefinition:
+	if not _ancestral.has(leg.id):
+		var base := Database.get_def(&"item", leg.item_base) as ItemDefinition
+		var power: Array = ANCESTRAL_POWER.get(base.slot if base else &"", ANCESTRAL_POWER[&""])
+		if leg.flags.has(power[0]):
+			power = ANCESTRAL_POWER[&"repuesto"]
+		var copy := leg.duplicate() as LegendaryDefinition
+		var flags: Array[StringName] = leg.flags.duplicate()
+		flags.append(power[0])
+		copy.flags = flags
+		copy.description = "%s\nAncestral: %s." % [leg.description, power[1]]
+		_ancestral[leg.id] = copy
+	return _ancestral[leg.id]
 
 func display_name() -> String:
 	var leg := legendary()

@@ -1,17 +1,15 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_j4rqc"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_j4rqc")
+script = ExtResource("1_u56e4")
 school = &"gravitomancia"
 tier = 1
 max_rank = 5
 requires = Array[StringName]([&"gravitomancia_masa"])
-stats_per_rank = Dictionary[StringName, float]({
-&"dano_area_pct": 6.0
-})
-icon_path = "res://assets/textures/iconos/talento_gravitomancia_compresion.png"
+stats_per_rank = Dictionary[StringName, float]({&"dano_area_pct": 6.0})
+motif = &"puno"
 id = &"gravitomancia_compresion"
 display_name = "Compresión"
 description = "+6 % de daño de área por rango."

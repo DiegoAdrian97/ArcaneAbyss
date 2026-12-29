@@ -135,6 +135,9 @@ static func _build(n: String) -> Material:
 	if SLATES.has(n):
 		var slate := _surface("hierro")
 		slate.set_shader_parameter(&"pizarra", SLATES[n])
+		# Techos de las Agujas: pizarra lisa que refleja el cielo frío, como metal.
+		slate.set_shader_parameter(&"rugosidad", 0.55)
+		slate.set_shader_parameter(&"teja_brillo", 0.45)
 		for channel: String in ["albedo", "normal", "orm"]:
 			slate.set_shader_parameter("teja_" + channel, _pbr("teja", channel))
 		return slate
@@ -202,6 +205,8 @@ static func _surface(set_name: String) -> ShaderMaterial:
 		m.set_shader_parameter(&"detalle", 0.16)
 		m.set_shader_parameter(&"variacion", 0.35)
 		m.set_shader_parameter(&"rugosidad", 0.85)
+	if set_name == "marmol_aguja": # la piedra de las Agujas, pulida
+		m.set_shader_parameter(&"rugosidad", 0.5)
 	if set_name in METALS:
 		m.set_shader_parameter(&"detalle", 0.28)
 		if set_name == "bronce":
@@ -274,6 +279,8 @@ static func _foliage(n: String) -> ShaderMaterial:
 	m.set_shader_parameter(&"albedo_tex", tex)
 	m.set_shader_parameter(&"translucidez", Color(String(d[1])))
 	m.set_shader_parameter(&"viento", float(d[2]))
+	# Pinos, juncos y nenúfares no pierden las hojas.
+	m.set_shader_parameter(&"caduca", 0.0 if n.begins_with("agujas") or n in ["junco", "nenufar"] else 1.0)
 	return m
 
 

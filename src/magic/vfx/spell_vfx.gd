@@ -144,18 +144,31 @@ static func muzzle(spec: SpellSpec, parent: Node3D) -> void:
 	n.glow(VfxLib.pal(element)[1], 1.2 + 0.3 * tier, 2.5 + 0.4 * tier, Vector3.ZERO, 0.25)
 
 ## Cuerpo del proyectil; -Z es el frente. Una forma por elemento: VfxFlight.
+## Destello de salida propio de la técnica; false = sin firma, va el de siempre.
+static func salida(spec: SpellSpec, from: Vector3, dir: Vector3) -> bool:
+	return Firma.salida(spec, from, dir) != null
+
 static func projectile(spec: SpellSpec) -> Node3D:
+	var own := Firma.proyectil(spec)
+	if own:
+		return own
 	var n := Flight.body(spec)
 	Art.attach(n,spec,"flight",0.16+0.014*_tier(spec))
 	return n
 
 static func impact(spec: SpellSpec, pos: Vector3, normal: Vector3 = Vector3.UP) -> void:
+	Wildfire.touch(spec, pos)
+	if Firma.impacto(spec, pos, normal):
+		return
 	var tier := _tier(spec)
 	var element := _element(spec)
 	var R := 0.4 + 0.2 * tier
 	var n := VfxNode.new(1.6)
 	n.fade_time = 0.5
+	n.mine = spec != null and spec.mine
 	_spawn(n, pos)
+	if element == &"oscuridad":
+		VfxElements.darken(n, maxf(3.0, 2.0 + 0.5 * tier), Vector3(0, 0.6, 0))
 	# Solo lo sólido se queda clavado; en el aire o sobre un enemigo no hay dónde.
 	var q := PhysicsRayQueryParameters3D.create(pos + normal * 0.2, pos - normal * 0.3, 1)
 	var surface := n.get_world_3d().direct_space_state.intersect_ray(q)
@@ -191,11 +204,17 @@ static func impact(spec: SpellSpec, pos: Vector3, normal: Vector3 = Vector3.UP) 
 
 ## struck: chocó con algo. Si estalló en el aire, solo toca el piso cuando lo tiene pegado.
 static func explosion(spec: SpellSpec, pos: Vector3, radius: float, struck := true) -> void:
+	Wildfire.touch(spec, pos)
+	if Firma.estallido(spec, pos, radius):
+		return
 	var tier := _tier(spec)
 	var element := _element(spec)
 	var n := VfxNode.new(1.9)
 	n.fade_time = 0.7
+	n.mine = spec != null and spec.mine
 	_spawn(n, pos)
+	if element == &"oscuridad":
+		VfxElements.darken(n, maxf(3.0, 2.0 + 0.5 * tier), Vector3(0, 0.6, 0))
 	var y := floor_y(pos, MagicUtil.FALL_HIT if struck else MagicUtil.FALL_AIR)
 	# Compresión: el aire se traga hacia el centro antes del destello.
 	var pre := VfxElements.flare(n, element, radius * 0.6, 2.5, 0.0)
@@ -245,6 +264,8 @@ static func gear_burst(element: StringName, pos: Vector3, radius: float) -> void
 
 ## Destello instantáneo de rayo.
 static func ray(spec: SpellSpec, from: Vector3, to: Vector3) -> void:
+	if Firma.rayo(spec, from, to):
+		return
 	var tier := _tier(spec)
 	var element := _element(spec)
 	var modifier: StringName = spec.modifier if spec else &"ninguno"
@@ -262,15 +283,25 @@ static func ray(spec: SpellSpec, from: Vector3, to: Vector3) -> void:
 
 ## Rayo sostenido (canalizado, aliento). Mover con beam_update.
 static func beam(spec: SpellSpec) -> Node3D:
+	var own := Firma.haz(spec)
+	if own:
+		return own
 	var tier := _tier(spec)
 	return VfxBeam.new(_element(spec), 0.06 + 0.022 * tier, tier, 0.0, spec.modifier if spec else &"ninguno")
 
 static func beam_update(node: Variant, from: Vector3, to: Vector3) -> void:
 	if is_instance_valid(node) and node is VfxBeam:
 		(node as VfxBeam).set_ends(from, to)
+	elif is_instance_valid(node) and (node as Node).has_meta(&"extremos"):
+		((node as Node).get_meta(&"extremos") as Callable).call(from, to)
 
 ## Eslabón que salta de un objetivo a otro.
 static func chain_arc(spec: SpellSpec, from: Vector3, to: Vector3) -> void:
+	if spec and spec.role == "Arcano" and Firma.rayo(spec, from, to):
+		return
+	if spec and spec.role == "Asesino" and Firma.tiene(spec):
+		Firma.impacto(spec, to, (from - to).normalized())
+		return
 	var tier := _tier(spec)
 	var element: StringName = spec.element if spec else &"oscuridad"
 	var n := VfxNode.new(0.45)
@@ -285,6 +316,8 @@ static func chain_arc(spec: SpellSpec, from: Vector3, to: Vector3) -> void:
 
 ## Motas que vuelven del objetivo al lanzador (absorción). Cada elemento devuelve su propia materia.
 static func drain(spec: SpellSpec, from: Vector3, to: Vector3) -> void:
+	if spec and spec.role == "Asesino" and Firma.tiene(spec): # su firma ya dibuja el hilo de sangre
+		return
 	var tier := _tier(spec)
 	var element := _element(spec)
 	var n := VfxNode.new(0.75)
@@ -331,6 +364,9 @@ static func preview(spec: SpellSpec, wall_length: float = 0.0) -> Node3D:
 
 ## Zona persistente en el suelo, radio spec.radius.
 static func area(spec: SpellSpec) -> Node3D:
+	var own := Firma.zona(spec)
+	if own:
+		return own
 	var n := VfxNode.new()
 	n.fade_time = 0.35
 	VfxElements.seed_rng(41)
@@ -338,11 +374,17 @@ static func area(spec: SpellSpec) -> Node3D:
 	return n
 
 static func pulse(spec: SpellSpec, pos: Vector3, radius: float) -> void:
+	Wildfire.touch(spec, pos)
+	if Firma.pulso(spec, pos, radius):
+		return
 	var tier := _tier(spec)
 	var element := _element(spec)
 	var n := VfxNode.new(0.9)
 	n.fade_time = 0.45
+	n.mine = spec != null and spec.mine
 	_spawn(n, pos)
+	if element == &"oscuridad":
+		VfxElements.darken(n, maxf(3.0, 2.0 + 0.5 * tier), Vector3(0, 0.6, 0))
 	var ring := VfxElements.decal(n, 9, element, radius, Vector3(0, 0.03, 0))
 	var wave := VfxRibbon.new(element, {&"core": 0.2, &"flow": 0.6})
 	wave.position.y = 0.12
@@ -421,6 +463,9 @@ static func _telegraph(mode: int, pos: Vector3, size: Vector3, seconds: float, c
 
 ## Lente gravitatoria / singularidad.
 static func pull_lens(spec: SpellSpec, radius: float) -> Node3D:
+	var own := Firma.zona(spec)
+	if own:
+		return own
 	var n := VfxNode.new()
 	n.fade_time = 0.35
 	VfxElements.seed_rng(23)
@@ -433,10 +478,15 @@ static func pull_lens(spec: SpellSpec, radius: float) -> Node3D:
 
 ## Escudo centrado en el pecho (el padre es el actor, spec.radius el radio).
 static func shield(spec: SpellSpec) -> Node3D:
+	var own := Firma.escudo(spec)
+	if own:
+		return own
 	VfxElements.seed_rng(3)
 	return VfxShield.new(_element(spec), spec.radius, _tier(spec), spec.modifier)
 
 static func shield_hit(spec: SpellSpec, pos: Vector3) -> void:
+	if Firma.golpe_escudo(spec, pos):
+		return
 	var tree := Engine.get_main_loop() as SceneTree
 	var best: VfxShield = null
 	var best_d := 3.0
@@ -466,8 +516,12 @@ static func spark(pos: Vector3, element: StringName = &"fisico", size := 1.0) ->
 static func shield_strength(node: Variant, ratio: float) -> void:
 	if is_instance_valid(node) and node is VfxShield:
 		(node as VfxShield).strength(ratio)
+	elif is_instance_valid(node) and (node as Node).has_meta(&"fuerza"):
+		((node as Node).get_meta(&"fuerza") as Callable).call(ratio)
 
 static func shield_break(spec: SpellSpec, pos: Vector3) -> void:
+	if Firma.rotura(spec, pos):
+		return
 	VfxField.shield_break(_spawn(VfxNode.new(1.3), pos), _element(spec), maxf(spec.radius * 0.75, 1.0))
 
 # ---------------- Estados ----------------
@@ -688,7 +742,10 @@ static func warmup(parent: Node3D) -> void:
 				continue
 			seen[key] = true
 			var spell := SpellFactory.build(parts[0],parts[1],parts[2],GameSession.player_combatant())
-			Art.attach(n,spell,"charge",0.3)
+			if Firma.tiene(spell):
+				Firma.precalentar(spell, n)
+			else:
+				Art.attach(n,spell,"charge",0.3)
 	var i := 0
 	for element: StringName in VfxLib.PALETTE:
 		if element == &"fisico":

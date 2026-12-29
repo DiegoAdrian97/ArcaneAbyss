@@ -1,18 +1,16 @@
 [gd_resource type="Resource" script_class="TalentDefinition" format=3]
 
-[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_aficf"]
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
 
 [resource]
-script = ExtResource("1_aficf")
+script = ExtResource("1_u56e4")
 school = &"electromancia"
 tier = 4
+max_rank = 1
 requires = Array[StringName]([&"electromancia_sobrecarga_t"])
-stats_per_rank = Dictionary[StringName, float]({
-&"critico_prob": 5.0,
-&"dano_electricidad_pct": 15.0
-})
+stats_per_rank = Dictionary[StringName, float]({&"dano_electricidad_pct": 15.0, &"critico_prob": 5.0})
 flags = Array[StringName]([&"leg_parpadeo"])
-icon_path = "res://assets/textures/iconos/talento_electromancia_ojo_tormenta.png"
+motif = &"ojo"
 id = &"electromancia_ojo_tormenta"
 display_name = "Ojo de la tormenta"
-description = "Capstone: la esquiva es un parpadeo largo."
+description = "+15 % eléctrico y +5 % de crítico. La esquiva es un parpadeo."

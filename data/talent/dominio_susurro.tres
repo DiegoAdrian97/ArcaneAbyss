@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"dominio"
+tier = 0
+max_rank = 5
+stats_per_rank = Dictionary[StringName, float]({&"dano_hechizo_pct": 5.0})
+motif = &"mascara"
+id = &"dominio_susurro"
+display_name = "Susurro"
+description = "+5 % de daño de técnicas por rango."

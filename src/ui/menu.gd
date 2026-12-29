@@ -410,7 +410,6 @@ func _start() -> void:
 	GameSession.new_game(_slot, _name.strip_edges() if _name.strip_edges() != "" else "Sin nombre", StringName(_diff))
 	GameSession.character.look = _look
 	GameSession.character.hero_class = _role
-	GameSession.character.loadout[&"q"] = SpellFactory.Kit.key(_role, 0)
 	SceneRouter.start_game(_slot)
 
 func _panel_cargar(col: VBoxContainer) -> void:

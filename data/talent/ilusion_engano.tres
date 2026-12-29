@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"ilusion"
+tier = 1
+max_rank = 5
+requires = Array[StringName]([&"ilusion_manos"])
+stats_per_rank = Dictionary[StringName, float]({&"res_control": 6.0, &"vel_mov": 2.0})
+motif = &"ojo"
+id = &"ilusion_engano"
+display_name = "Engaño"
+description = "+6 % contra el control y +2 % de movimiento."

@@ -4,6 +4,7 @@ extends Node3D
 
 ## 0 = persistent (until release()).
 var life := 0.0
+var mine := false ## del jugador: sus partículas no se recortan primero
 var age := 0.0
 var flight_id := 0
 var wake_id := -1

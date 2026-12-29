@@ -18,7 +18,11 @@ var _visual: Node3D
 func _begin(_origin: Vector3, _dir: Vector3) -> void:
 	left = SECONDS
 	_apply_buffs()
-	_visual = SpellVfx.elemental_form(element, owner_c.body())
+	if Look.tiene(role):
+		_visual = Look.forma(role, spec.color)
+		owner_c.body().add_child(_visual)
+	else:
+		_visual = SpellVfx.elemental_form(element, owner_c.body())
 	MagicUtil.sfx("transformacion", owner_c.world_position())
 	blast(owner_c.aim_point(), 6.0, BLAST_MULT)
 
@@ -44,7 +48,7 @@ func _update(delta: float) -> void:
 	_aura -= delta
 	if _aura <= 0.0:
 		_aura += AURA_EVERY
-		SpellVfx.pulse(spec, global_position, AURA_RADIUS)
+		wave(global_position, AURA_RADIUS)
 		for c: Combatant in foes(global_position, AURA_RADIUS):
 			strike(c, AURA_MULT, global_position)
 

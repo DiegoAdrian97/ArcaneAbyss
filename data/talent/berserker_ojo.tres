@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/talent_definition.gd" id="1_u56e4"]
+
+[resource]
+script = ExtResource("1_u56e4")
+school = &"berserker"
+tier = 1
+max_rank = 5
+requires = Array[StringName]([&"berserker_sangre"])
+stats_per_rank = Dictionary[StringName, float]({&"critico_dano": 8.0})
+motif = &"ojo"
+id = &"berserker_ojo"
+display_name = "Ojo inyectado"
+description = "+8 % de daño crítico por rango."

@@ -17,6 +17,9 @@ var amount: int = 0
 var _velocity := Vector3.ZERO
 var _floor_y := 0.0
 var _delay := 0.0
+var _halo: Node3D
+
+const ANCESTRAL_COLOR := Color(0.72, 0.35, 1.0)
 
 static func resource_name(id: StringName) -> String:
 	return NAMES.get(id, String(id).replace("_", " ").capitalize())
@@ -55,6 +58,11 @@ func _setup() -> void:
 		text = item.display_name() + (" x%d" % item.count if item.count > 1 else "")
 		prompt = "Recoger " + item.display_name()
 		add_child(_shape(LootLook.of_item(item)))
+		if item.ancestral: # se reconoce de lejos: otro color, haz doble y astillas girando
+			color = ANCESTRAL_COLOR
+			_halo = LootLook.halo(color)
+			add_child(_halo)
+			add_child(beam(color, 10.0, 0.25))
 	else:
 		color = Color(1.0, 0.8, 0.25) if resource == &"oro" else Color(0.55, 0.85, 0.6)
 		text = "%s x%d" % [resource_name(resource), amount]
@@ -93,6 +101,8 @@ func _shape(look: Node3D) -> Node3D:
 	return look
 
 func _physics_process(delta: float) -> void:
+	if _halo:
+		_halo.rotate_y(delta * 1.8)
 	if _velocity != Vector3.ZERO:
 		var next := position + _velocity * delta
 		# Sin esto el salto lo mete adentro de un árbol o una roca y no se puede agarrar.
