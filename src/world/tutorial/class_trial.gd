@@ -644,6 +644,8 @@ func _physics_process(delta: float) -> void:
 func _press(i: int, idx: int, from: Vector3, dir: Vector3) -> void:
 	var p := _player()
 	var spec := _spec(idx)
+	# La prueba no espera el enfriamiento de lo que el alumno ya usó: si no, Q no responde sin aviso.
+	p.caster.cooldowns[spec.key] = 0.0
 	var held := spec.form != &"escudo" and spec.dash == Vector2.ZERO
 	var channel := spec.form == &"rayo" and spec.modifier == &"persistencia"
 	_with_level(idx, func() -> void:
