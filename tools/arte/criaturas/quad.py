@@ -45,6 +45,7 @@ def solve(rig, P):
         "tail2": Rz(P.tail[1] * 1.3) @ Rx(P.tail[0] * 0.7), "tail3": Rz(P.tail[1] * 1.6) @ Rx(P.tail[0] * 0.7),
         "tail4": Rz(P.tail[1] * 1.8) @ Rx(P.tail[0] * 0.7), "tail5": Rz(P.tail[1] * 2.0) @ Rx(P.tail[0] * 0.7),
     }
+    local.update(getattr(P, "local", {}))
     ik = {}
     for i, name in enumerate(rig.names):
         p = rig.parent[i]

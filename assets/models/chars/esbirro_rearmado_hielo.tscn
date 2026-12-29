@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/esbirro_rearmado.glb" id="1_njvw6"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/esbirro_rearmado_hielo_albedo.png" id="2_johms"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/esbirro_rearmado_orm.png" id="3_obm5a"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/esbirro_rearmado_hielo_emis.png" id="4_2csa2"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/esbirro_rearmado_normal.png" id="5_lel6p"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/esbirro_rearmado_anims.res" id="6_xccxw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iuibi"]
+cull_mode = 2
+albedo_texture = ExtResource("2_johms")
+metallic = 1.0
+metallic_texture = ExtResource("3_obm5a")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_obm5a")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 5.0
+emission_texture = ExtResource("4_2csa2")
+normal_enabled = true
+normal_texture = ExtResource("5_lel6p")
+ao_enabled = true
+ao_texture = ExtResource("3_obm5a")
+
+[node name="esbirro_rearmado_hielo" type="Node3D" unique_id=625950119]
+metadata/cuerpo_nuevo = true
+
+[node name="modelo" parent="." unique_id=1368506037 instance=ExtResource("1_njvw6")]
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1368506037, 819691984) index="0" unique_id=712152981]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_iuibi")
+
+[node name="esbirro_rearmado" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1368506037, 819691984) index="1" unique_id=2131410017]
+surface_material_override/0 = SubResource("StandardMaterial3D_iuibi")
+
+[node name="hielo" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1368506037, 819691984) index="2" unique_id=816864127]
+surface_material_override/0 = SubResource("StandardMaterial3D_iuibi")
+
+[node name="pantano" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1368506037, 819691984) index="3" unique_id=2085689298]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_iuibi")
+
+[node name="quita" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1368506037, 819691984) index="4" unique_id=1484423669]
+surface_material_override/0 = SubResource("StandardMaterial3D_iuibi")
+
+[node name="vacio" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1368506037, 819691984) index="5" unique_id=1006482966]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_iuibi")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1368506037, 819691984) index="6" unique_id=1553344500]
+bone_name = "handslot.r"
+bone_idx = 17
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1368506037, 819691984) index="7" unique_id=597847527]
+bone_name = "handslot.l"
+bone_idx = 12
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1032744871]
+libraries/ = ExtResource("6_xccxw")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=805630275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, -0.36)
+
+[node name="centro" type="Marker3D" parent="." unique_id=1710605216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[editable path="modelo"]

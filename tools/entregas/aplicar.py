@@ -20,7 +20,10 @@ def parejo(ruta, datos):
 
 
 def huella(ruta, datos):
-    return sha256(parejo(ruta, datos)).hexdigest()
+    datos = parejo(ruta, datos)
+    if ruta in ("project.godot", "export_presets.cfg"):  # el número de versión sube solo: no cuenta como cambio
+        datos = re.sub(rb'"\d+\.\d+\.\d+(\.\d+)?"', b'""', datos)
+    return sha256(datos).hexdigest()
 
 
 def version(root, nueva):
@@ -53,7 +56,7 @@ def aplicar(zip_path, root=ROOT):
                 ahora = huella(ruta, actual)
                 if ahora == huella(ruta, datos):
                     continue
-                if ahora != antes:
+                if ahora != antes and not ruta.endswith((".uid", ".import")):  # esos los reescribe Godot
                     choques.append(ruta)
                     continue
                 viejos[ruta] = actual

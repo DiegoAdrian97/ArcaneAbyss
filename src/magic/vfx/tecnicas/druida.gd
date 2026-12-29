@@ -93,7 +93,14 @@ static func _sav() -> ShaderMaterial:
 
 # ---------------- mallas (una vez y en caché) ----------------
 
+## Lo leñoso y lo macizo sale de Blender; las láminas y siluetas, planas a propósito, se arman acá.
+const DE_BLENDER: Array[String] = ["raiz", "arco", "espina", "cono", "erizo", "bola", "placa", "asta", "hongo", "trenza"]
+
 static func _malla(k: String) -> Mesh:
+	if DE_BLENDER.has(k):
+		return Piezas.efecto(k)
+	if k == "losa":
+		return Piezas.efecto(&"losa_d")
 	return Firma.malla("druida_" + k, _armar.bind(k))
 
 static func _armar(k: String) -> Mesh:
@@ -101,77 +108,6 @@ static func _armar(k: String) -> Mesh:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	st.set_smooth_group(-1)
 	match k:
-		"raiz": # torcida, de la base (0) a la punta (1)
-			_tubo(st, func(t: float) -> Vector3: return Vector3(sin(t * 5.0) * 0.09 * t, t, cos(t * 4.0) * 0.07 * t), 0.09, 0.008)
-		"arco": # caña en arco, de pie a pie, con púas
-			var f := func(t: float) -> Vector3: return Vector3(cos(PI * t) * 0.5, sin(PI * t), sin(t * 9.0) * 0.05)
-			_tubo(st, f, 0.045, 0.025)
-			for j in 7:
-				var t := 0.1 + j * 0.13
-				var p: Vector3 = f.call(t)
-				_espina(st, p, p + Vector3(cos(j * 2.4), sin(j * 2.4) * 0.6 + 0.4, sin(j * 1.7)).normalized() * 0.17, 0.022, t)
-		"espina": # dardo dentado, punta en -Z
-			_espina(st, Vector3(0, 0, 0.55), Vector3(0, 0, -0.65), 0.07, 0.0)
-			for j in 5:
-				var a := j * 2.5
-				var p := Vector3(cos(a) * 0.04, sin(a) * 0.04, 0.35 - j * 0.18)
-				_espina(st, p, p + Vector3(cos(a) * 0.13, sin(a) * 0.13, 0.14), 0.022, 0.2)
-		"cono": # púa simple a lo largo de +Y
-			_espina(st, Vector3.ZERO, Vector3.UP, 0.12, 0.0)
-		"erizo": # semilla rodeada de púas
-			_bola(st, Vector3.ZERO, Vector3(0.6, 0.6, 0.8), 0.18)
-			for j in 16:
-				var y := 1.0 - (j + 0.5) / 8.0
-				var d := Vector3(cos(j * 2.4) * sqrt(1.0 - y * y), y, sin(j * 2.4) * sqrt(1.0 - y * y))
-				_espina(st, d * 0.5, d * 1.25, 0.11, 0.0)
-		"bola":
-			_bola(st, Vector3.ZERO, Vector3.ONE, 0.22)
-		"placa": # corteza curva, frente hacia -Z
-			for x in 6:
-				for y in 4:
-					var v: Array[Vector3] = []
-					var uv: Array[Vector2] = []
-					for c: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)]:
-						var u := (x + c.x) / 6.0
-						var w := (y + c.y) / 4.0
-						var a := (u - 0.5) * 1.3
-						var borde := 0.08 * sin(u * 17.0 + w * 3.0)
-						v.append(Vector3(sin(a), w - 0.5 + borde * absf(w - 0.5) * 2.0, 1.0 - cos(a) + 0.04 * sin(u * 25.0)))
-						uv.append(Vector2(u, w))
-					_cara(st, v, uv)
-		"losa": # bloque irregular con la base en y=0
-			var bajo: Array[Vector3] = []
-			var alto: Array[Vector3] = []
-			for j in 5:
-				var a := TAU * j / 5.0
-				var r := 1.0 + 0.3 * sin(j * 4.7)
-				bajo.append(Vector3(cos(a) * r, 0, sin(a) * r))
-				alto.append(Vector3(cos(a) * r * 0.7, 0.55 + 0.25 * sin(j * 2.9), sin(a) * r * 0.7))
-			for j in 5:
-				var n := (j + 1) % 5
-				_cara(st, [bajo[j], bajo[n], alto[n], alto[j]], [Vector2.ZERO, Vector2(1, 0), Vector2(1, 0.9), Vector2(0, 0.9)])
-				_cara(st, [alto[j], alto[n], Vector3(0, 0.75, 0), Vector3(0, 0.75, 0)], [Vector2(0, 0.9), Vector2(1, 0.9), Vector2(1, 1), Vector2(0, 1)])
-		"asta": # cornamenta con tres puntas
-			var tronco := func(t: float) -> Vector3: return Vector3(sin(t * 2.2) * 0.45, t, -sin(t * 3.0) * 0.12)
-			_tubo(st, tronco, 0.09, 0.012)
-			for j in 3:
-				var t := 0.28 + j * 0.24
-				var p: Vector3 = tronco.call(t)
-				_espina(st, p, p + Vector3(-0.2 + 0.05 * j, 0.34 - 0.05 * j, -0.12), 0.045, t)
-		"hongo": # pie y sombrero, base en y=0
-			_tubo(st, func(t: float) -> Vector3: return Vector3(sin(t * 3.0) * 0.06, t * 0.75, 0), 0.13, 0.09)
-			_bola(st, Vector3(0.0, 0.75, 0), Vector3(0.55, 0.28, 0.55), 0.06)
-		"trenza": # aro de dos zarzas trenzadas en el plano XZ
-			for h in 2:
-				var f := func(t: float) -> Vector3:
-					var a := TAU * t
-					var r := 1.0 + 0.07 * cos(a * 7.0 + h * PI)
-					return Vector3(cos(a) * r, 0.07 * sin(a * 7.0 + h * PI), sin(a) * r)
-				_tubo(st, f, 0.03, 0.03, 48)
-				for j in 14:
-					var t := (j + h * 0.5) / 14.0
-					var p: Vector3 = f.call(t)
-					_espina(st, p, p * 1.14 + Vector3(0, 0.12 * sin(j * 2.2), 0), 0.02, t)
 		"hoja": # de la base (0) a la punta (+Y)
 			_lamina(st, 0.32, 1.0, 0.18)
 		"petalo": # ancho y acucharado
@@ -211,48 +147,6 @@ static func _cara(st: SurfaceTool, v: Array, uv: Array) -> void:
 	for j: int in [0, 1, 2, 0, 2, 3]:
 		st.set_uv(uv[j])
 		st.add_vertex(v[j])
-
-static func _tubo(st: SurfaceTool, f: Callable, r0: float, r1: float, tramos := 16) -> void:
-	var anillos: Array[PackedVector3Array] = []
-	for k in tramos + 1:
-		var t := float(k) / tramos
-		var p: Vector3 = f.call(t)
-		var d: Vector3 = ((f.call(minf(1.0, t + 0.01)) as Vector3) - (f.call(maxf(0.0, t - 0.01)) as Vector3)).normalized()
-		var x := d.cross(Vector3.FORWARD if absf(d.z) < 0.9 else Vector3.UP).normalized()
-		var y := x.cross(d)
-		var ring := PackedVector3Array()
-		for s in 6:
-			var a := TAU * s / 6.0
-			ring.append(p + (x * cos(a) + y * sin(a)) * lerpf(r0, r1, t))
-		anillos.append(ring)
-	for k in tramos:
-		for s in 6:
-			var n := (s + 1) % 6
-			_cara(st, [anillos[k][s], anillos[k][n], anillos[k + 1][n], anillos[k + 1][s]],
-				[Vector2(s / 6.0, float(k) / tramos), Vector2((s + 1) / 6.0, float(k) / tramos),
-				Vector2((s + 1) / 6.0, float(k + 1) / tramos), Vector2(s / 6.0, float(k + 1) / tramos)])
-
-static func _espina(st: SurfaceTool, a: Vector3, b: Vector3, r: float, v: float) -> void:
-	var d := (b - a).normalized()
-	var x := d.cross(Vector3.UP if absf(d.y) < 0.9 else Vector3.RIGHT).normalized()
-	var y := x.cross(d)
-	for s in 5:
-		var p := a + (x * cos(TAU * s / 5.0) + y * sin(TAU * s / 5.0)) * r
-		var q := a + (x * cos(TAU * (s + 1) / 5.0) + y * sin(TAU * (s + 1) / 5.0)) * r
-		for par: Array in [[p, Vector2(s / 5.0, v)], [q, Vector2((s + 1) / 5.0, v)], [b, Vector2(0.5, minf(1.0, v + 0.2))]]:
-			st.set_uv(par[1])
-			st.add_vertex(par[0])
-
-static func _bola(st: SurfaceTool, centro: Vector3, radio: Vector3, bulto: float) -> void:
-	var p := func(i: int, j: int) -> Vector3:
-		var a := TAU * (i % 10) / 10.0
-		var b := PI * j / 7.0
-		var k := 1.0 + bulto * sin(a * 3.0 + j * 2.0) * sin(b)
-		return centro + Vector3(cos(a) * sin(b), cos(b), sin(a) * sin(b)) * radio * k
-	for i in 10:
-		for j in 7:
-			_cara(st, [p.call(i, j), p.call(i + 1, j), p.call(i + 1, j + 1), p.call(i, j + 1)],
-				[Vector2(i / 10.0, j / 7.0), Vector2((i + 1) / 10.0, j / 7.0), Vector2((i + 1) / 10.0, (j + 1) / 7.0), Vector2(i / 10.0, (j + 1) / 7.0)])
 
 static func _lamina(st: SurfaceTool, ancho: float, largo: float, curva: float) -> void:
 	for x in 4:

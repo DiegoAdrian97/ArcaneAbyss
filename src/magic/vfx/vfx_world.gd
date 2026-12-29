@@ -209,8 +209,7 @@ static func anima(n: VfxNode, element: StringName) -> void:
 	head.position.y = 1.2
 	n.add_child(head)
 	var spectral := VfxLib.mat("spectral")
-	VfxLib.part(head, &"sphere", spectral, element, Vector3(0.19, 0.21, 0.2))
-	VfxLib.part(head, &"sphere", spectral, element, Vector3(0.11, 0.09, 0.12), Vector3(0, -0.18, -0.06))
+	VfxLib.part(head, &"craneo", spectral, element)
 	for x: float in [-0.075, 0.075]:
 		VfxLib.part(head, &"sphere", VfxLib.mat("orb", {&"mode": 4}), &"fisico", Vector3(0.05, 0.06, 0.05), Vector3(x, 0.0, -0.17),
 			{&"col_mid": Color(0.02, 0, 0.03), &"col_core": Color(0, 0, 0)})
@@ -225,7 +224,7 @@ static func anima(n: VfxNode, element: StringName) -> void:
 	n.glow(VfxLib.pal(element)[1], 0.9, 3.0, Vector3(0, 1.0, 0))
 
 static func _tube(parent: Node3D, material: Material, element: StringName, a: Vector3, b: Vector3, r: float) -> MeshInstance3D:
-	var mi := VfxLib.part(parent, &"capsule", material, element)
+	var mi := VfxLib.part(parent, &"hueso", material, element)
 	var d := b - a
 	mi.transform = Transform3D(VfxElements.aim(d) * Basis.from_scale(Vector3(r, d.length() / 3.0 + r * 0.45, r)), (a + b) * 0.5)
 	return mi
@@ -243,14 +242,9 @@ static func dragon(n: VfxNode, element: StringName) -> void:
 			VfxElements.shard(n, (spine[i] + spine[i + 1]) * 0.5 + Vector3(0, radii[i] * 0.8, 0), Vector3(0, 1, 0.8), radii[i] * 0.2, radii[i] * 1.5) \
 				.material_override = VfxLib.mat("spectral")
 			(n.get_child(n.get_child_count() - 1) as MeshInstance3D).set_instance_shader_parameter(&"body", 0.9)
-	# Head: skull, snout, open jaw, horns, eyes.
-	_tube(n, m, element, Vector3(0, 1.05, -2.4), Vector3(0, 1.12, -3.0), 0.34)
-	_tube(n, m, element, Vector3(0, 1.1, -2.9), Vector3(0, 1.0, -3.75), 0.17)
-	_tube(n, m, element, Vector3(0, 0.82, -2.7), Vector3(0, 0.5, -3.5), 0.11)
+	# Cabeza entera (cráneo, hocico, quijada, cuernos y barbas) y colmillos.
+	VfxLib.part(n, &"cabeza_dragon", m, element).set_instance_shader_parameter(&"body", 0.95)
 	for x: float in [-1.0, 1.0]:
-		var horn := VfxElements.shard(n, Vector3(0.22 * x, 1.3, -2.55), Vector3(0.45 * x, 0.55, 1.0), 0.11, 1.15)
-		horn.material_override = m
-		VfxElements.paint_body(horn, element, 0.95)
 		for k in 3:
 			var fang := VfxElements.shard(n, Vector3(0.12 * x, 0.96, -3.1 - 0.22 * k), Vector3(0, -1, -0.15), 0.035, 0.2)
 			fang.material_override = VfxLib.mat("orb", {&"mode": 3})

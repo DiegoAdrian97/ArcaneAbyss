@@ -13,6 +13,7 @@ base_xp = 35.0
 armor = 0.0
 resists = Dictionary[StringName, float]({})
 boss = false
+scene_path = "res://assets/models/chars/adepto_anillo.tscn"
 elite_allowed = true
 move_speed = 2.0
 run_speed = 3.51

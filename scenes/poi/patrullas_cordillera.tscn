@@ -1,0 +1,185 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="1_6fkvo"]
+
+[node name="PatrullasCordillera" type="Node3D" unique_id=683926062]
+
+[node name="Spawner_ruta_0" type="Node3D" parent="." unique_id=914300022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -178, 20.581703, 46)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_0"
+enemy_ids = Array[StringName]([&"acechador_hielo", &"acechador_hielo"])
+level_min = 21
+level_max = 22
+radius = 8.0
+
+[node name="Spawner_ruta_1" type="Node3D" parent="." unique_id=1462611702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 21.358799, 138)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_1"
+enemy_ids = Array[StringName]([&"guardian_hielo", &"acechador_hielo"])
+level_min = 21
+level_max = 22
+radius = 8.0
+
+[node name="Spawner_ruta_2" type="Node3D" parent="." unique_id=1261968994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 29.243124, 158)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_2"
+enemy_ids = Array[StringName]([&"espectro_hielo", &"hechicero_hielo"])
+level_min = 21
+level_max = 22
+radius = 8.0
+
+[node name="Spawner_ruta_3" type="Node3D" parent="." unique_id=108453812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 38.83131, 122)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_3"
+enemy_ids = Array[StringName]([&"acechador_hielo", &"acechador_hielo"])
+level_min = 22
+level_max = 23
+radius = 8.0
+
+[node name="Spawner_ruta_4" type="Node3D" parent="." unique_id=1656718318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 27.555662, 168)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_4"
+enemy_ids = Array[StringName]([&"guardian_hielo", &"acechador_hielo"])
+level_min = 21
+level_max = 22
+radius = 8.0
+
+[node name="Spawner_ruta_5" type="Node3D" parent="." unique_id=1666325086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 57.453587, 30)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_5"
+enemy_ids = Array[StringName]([&"espectro_hielo", &"hechicero_hielo"])
+level_min = 24
+level_max = 25
+radius = 8.0
+
+[node name="Spawner_ruta_6" type="Node3D" parent="." unique_id=1532713389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 69.39491, -6)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_6"
+enemy_ids = Array[StringName]([&"acechador_hielo", &"acechador_hielo"])
+level_min = 25
+level_max = 26
+radius = 8.0
+
+[node name="Spawner_ruta_7" type="Node3D" parent="." unique_id=2083056952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 78.21729, -54)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_7"
+enemy_ids = Array[StringName]([&"guardian_hielo", &"acechador_hielo"])
+level_min = 26
+level_max = 27
+radius = 8.0
+
+[node name="Spawner_ruta_8" type="Node3D" parent="." unique_id=1651153378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 68.40326, -30)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_8"
+enemy_ids = Array[StringName]([&"espectro_hielo", &"hechicero_hielo"])
+level_min = 25
+level_max = 26
+radius = 8.0
+
+[node name="Spawner_ruta_9" type="Node3D" parent="." unique_id=1636193901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -138, 64.32528, -20)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_9"
+enemy_ids = Array[StringName]([&"acechador_hielo", &"acechador_hielo"])
+level_min = 25
+level_max = 26
+radius = 8.0
+
+[node name="Spawner_ruta_10" type="Node3D" parent="." unique_id=119033050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84, 85.37804, -78)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_10"
+enemy_ids = Array[StringName]([&"guardian_hielo", &"acechador_hielo"])
+level_min = 27
+level_max = 28
+radius = 8.0
+
+[node name="Spawner_ruta_11" type="Node3D" parent="." unique_id=1641062832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 84.941444, -76)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_11"
+enemy_ids = Array[StringName]([&"espectro_hielo", &"hechicero_hielo"])
+level_min = 27
+level_max = 28
+radius = 8.0
+
+[node name="Spawner_ruta_12" type="Node3D" parent="." unique_id=1661715727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 98.986145, -124)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_12"
+enemy_ids = Array[StringName]([&"acechador_hielo", &"acechador_hielo"])
+level_min = 28
+level_max = 29
+radius = 8.0
+
+[node name="Spawner_ruta_13" type="Node3D" parent="." unique_id=1646404056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 110.01617, -146)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_13"
+enemy_ids = Array[StringName]([&"guardian_hielo", &"acechador_hielo"])
+level_min = 30
+level_max = 31
+radius = 8.0
+
+[node name="Spawner_ruta_14" type="Node3D" parent="." unique_id=2039853107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 41.4037, 82)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_14"
+enemy_ids = Array[StringName]([&"espectro_hielo", &"hechicero_hielo"])
+level_min = 23
+level_max = 24
+radius = 8.0
+
+[node name="Spawner_ruta_15" type="Node3D" parent="." unique_id=1114861514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 31.678694, 120)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_15"
+enemy_ids = Array[StringName]([&"acechador_hielo", &"acechador_hielo"])
+level_min = 22
+level_max = 23
+radius = 8.0
+
+[node name="Spawner_ruta_16" type="Node3D" parent="." unique_id=823926425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 51.773495, 30)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_16"
+enemy_ids = Array[StringName]([&"guardian_hielo", &"acechador_hielo"])
+level_min = 24
+level_max = 25
+radius = 8.0
+
+[node name="Spawner_ruta_17" type="Node3D" parent="." unique_id=1678650118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 64.16269, 20)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_17"
+enemy_ids = Array[StringName]([&"espectro_hielo", &"hechicero_hielo"])
+level_min = 25
+level_max = 26
+radius = 8.0
+
+[node name="Spawner_ruta_18" type="Node3D" parent="." unique_id=824642866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 93.64548, -110)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_18"
+enemy_ids = Array[StringName]([&"acechador_hielo", &"acechador_hielo"])
+level_min = 28
+level_max = 29
+radius = 8.0
+
+[node name="Spawner_ruta_19" type="Node3D" parent="." unique_id=1635424444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190, 30.352665, 120)
+script = ExtResource("1_6fkvo")
+spawner_id = &"cordillera/ruta_19"
+enemy_ids = Array[StringName]([&"guardian_hielo", &"acechador_hielo"])
+level_min = 22
+level_max = 23
+radius = 8.0

@@ -1,0 +1,159 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="1_lygij"]
+
+[node name="PatrullasMarjal" type="Node3D" unique_id=973850127]
+
+[node name="Spawner_patrulla_0" type="Node3D" parent="." unique_id=954187738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 7.543275, -20)
+script = ExtResource("1_lygij")
+spawner_id = &"marjal/patrulla_0"
+enemy_ids = Array[StringName]([&"acechador_pantano"])
+count = 4
+level_min = 12
+level_max = 14
+radius = 7.0
+
+[node name="Spawner_patrulla_1" type="Node3D" parent="." unique_id=1257699136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 7.882824, 46)
+script = ExtResource("1_lygij")
+spawner_id = &"marjal/patrulla_1"
+enemy_ids = Array[StringName]([&"espectro_pantano", &"acechador_pantano"])
+level_min = 13
+level_max = 15
+radius = 7.0
+
+[node name="Spawner_patrulla_2" type="Node3D" parent="." unique_id=939918794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 7.651728, 62)
+script = ExtResource("1_lygij")
+spawner_id = &"marjal/patrulla_2"
+enemy_ids = Array[StringName]([&"espectro_pantano", &"espectro_pantano", &"invocador_pantano"])
+count = 4
+level_min = 14
+level_max = 16
+radius = 7.0
+
+[node name="Spawner_patrulla_3" type="Node3D" parent="." unique_id=482391457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 7.333513, 96)
+script = ExtResource("1_lygij")
+spawner_id = &"marjal/patrulla_3"
+enemy_ids = Array[StringName]([&"acechador_pantano"])
+count = 4
+level_min = 14
+level_max = 16
+radius = 7.0
+
+[node name="Spawner_patrulla_4" type="Node3D" parent="." unique_id=98402740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 7.914398, 70)
+script = ExtResource("1_lygij")
+spawner_id = &"marjal/patrulla_4"
+enemy_ids = Array[StringName]([&"esbirro_oseo_pantano", &"espectro_pantano"])
+count = 4
+level_min = 15
+level_max = 17
+radius = 7.0
+
+[node name="Spawner_patrulla_5" type="Node3D" parent="." unique_id=1335736936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 8.088896, 100)
+script = ExtResource("1_lygij")
+spawner_id = &"marjal/patrulla_5"
+enemy_ids = Array[StringName]([&"guardian_pantano", &"acechador_pantano"])
+level_min = 16
+level_max = 18
+radius = 7.0
+
+[node name="Spawner_patrulla_6" type="Node3D" parent="." unique_id=168592986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -176, 7.9235106, 4)
+script = ExtResource("1_lygij")
+spawner_id = &"marjal/patrulla_6"
+enemy_ids = Array[StringName]([&"espectro_pantano", &"hechicero_pantano"])
+level_min = 17
+level_max = 19
+radius = 7.0
+
+[node name="Spawner_patrulla_7" type="Node3D" parent="." unique_id=520393296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 7.378726, -96)
+script = ExtResource("1_lygij")
+spawner_id = &"marjal/patrulla_7"
+enemy_ids = Array[StringName]([&"invocador_pantano", &"esbirro_oseo_pantano"])
+count = 4
+level_min = 17
+level_max = 19
+radius = 7.0
+
+[node name="Spawner_patrulla_8" type="Node3D" parent="." unique_id=1186210033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 7.945107, -186)
+script = ExtResource("1_lygij")
+spawner_id = &"marjal/patrulla_8"
+enemy_ids = Array[StringName]([&"espectro_pantano"])
+count = 4
+level_min = 19
+level_max = 21
+radius = 7.0
+
+[node name="Spawner_patrulla_9" type="Node3D" parent="." unique_id=859977579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 7.902994, -188)
+script = ExtResource("1_lygij")
+spawner_id = &"marjal/patrulla_9"
+enemy_ids = Array[StringName]([&"acechador_pantano", &"hechicero_pantano"])
+count = 4
+level_min = 19
+level_max = 21
+radius = 7.0
+
+[node name="Spawner_patrulla_10" type="Node3D" parent="." unique_id=1879359311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180, 8.014252, -150)
+script = ExtResource("1_lygij")
+spawner_id = &"marjal/patrulla_10"
+enemy_ids = Array[StringName]([&"guardian_pantano", &"espectro_pantano"])
+level_min = 19
+level_max = 21
+radius = 7.0
+
+[node name="Spawner_patrulla_11" type="Node3D" parent="." unique_id=12399385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186, 7.646607, -60)
+script = ExtResource("1_lygij")
+spawner_id = &"marjal/patrulla_11"
+enemy_ids = Array[StringName]([&"espectro_pantano", &"acechador_pantano"])
+count = 4
+level_min = 16
+level_max = 18
+radius = 7.0
+
+[node name="Spawner_patrulla_12" type="Node3D" parent="." unique_id=168620552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 7.356563, 110)
+script = ExtResource("1_lygij")
+spawner_id = &"marjal/patrulla_12"
+enemy_ids = Array[StringName]([&"acechador_pantano"])
+count = 4
+level_min = 13
+level_max = 15
+radius = 7.0
+
+[node name="Spawner_patrulla_13" type="Node3D" parent="." unique_id=1174899311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 7.6035786, 186)
+script = ExtResource("1_lygij")
+spawner_id = &"marjal/patrulla_13"
+enemy_ids = Array[StringName]([&"espectro_pantano", &"invocador_pantano"])
+level_min = 15
+level_max = 17
+radius = 7.0
+
+[node name="Spawner_patrulla_14" type="Node3D" parent="." unique_id=188920410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 8.005765, 190)
+script = ExtResource("1_lygij")
+spawner_id = &"marjal/patrulla_14"
+enemy_ids = Array[StringName]([&"esbirro_oseo_pantano"])
+count = 4
+level_min = 16
+level_max = 18
+radius = 7.0
+
+[node name="Spawner_patrulla_15" type="Node3D" parent="." unique_id=46135021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 7.6074934, -44)
+script = ExtResource("1_lygij")
+spawner_id = &"marjal/patrulla_15"
+enemy_ids = Array[StringName]([&"espectro_pantano"])
+level_min = 14
+level_max = 16
+radius = 7.0

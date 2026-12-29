@@ -104,7 +104,7 @@ static func _ring(skeleton: Skeleton3D, side: String, it: ItemInstance, on_hands
 		var m := ring.mesh.surface_get_material(i)
 		var is_gem := m != null and m.resource_name.begins_with("gema")
 		ring.set_surface_override_material(i, ViewmodelMeshes.mat(gem if gem.a > 0.0 else metal, 0.15, 0.1, glow) if is_gem
-			else ViewmodelMeshes.mat(metal, row[1], ViewmodelMeshes.METAL))
+			else ViewmodelMeshes.mat(metal, row[1], ViewmodelMeshes.hand_metal()))
 	source.free()
 	var fit: Array = AJUSTE[on_hands]
 	# Media vuelta: el adorno (+Z de la malla) va al dorso, que en los huesos de los dedos es -Z en las dos manos.

@@ -128,15 +128,8 @@ func _physics_process(delta: float) -> void:
 		sound(&"puerta_piedra")
 
 ## Tablas, bastidor y las cadenas de donde cuelga.
-func _dress_platform(size: Vector3) -> void:
-	for i in 6:
-		Props.part(_body, Props._slab(Vector3(size.x, 0.09, size.z / 6.0 - 0.02)), "madera_tabla", Vector3(0, size.y - 0.045, (i - 2.5) * size.z / 6.0))
-	for s: float in [-1.0, 1.0]:
-		Props.part(_body, Props._slab(Vector3(size.x, 0.12, 0.16)), "madera_viga", Vector3(0, 0.06, s * (size.z * 0.5 - 0.1)))
-		Props.part(_body, Props._slab(Vector3(0.05, 0.05, size.z)), "hierro", Vector3(s * (size.x * 0.5 - 0.02), size.y - 0.02, 0))
-		for t: float in [-1.0, 1.0]:
-			Props.part(_body, Props.drum(0.022, 0.022, 3.1), "hierro", Vector3(s * 0.56, 1.7, t * 0.56), Vector3(t * 0.36, 0, -s * 0.36))
-	Props.part(_body, Props.drum(0.03, 0.03, 0.5), "hierro", Vector3(0, 3.2, 0))
+func _dress_platform(_size: Vector3) -> void:
+	Props.add_mesh(_body, "plataforma_elevador")
 
 func open() -> bool:
 	if is_open():
@@ -144,7 +137,7 @@ func open() -> bool:
 	GameSession.world.shortcuts[uid] = true
 	enabled = false
 	if is_inside_tree():
-		create_tween().tween_method(_apply, 0.0, 1.0, 1.2).set_trans(Tween.TRANS_SINE)
+		Props.play_clip(self, {"puerta": &"puerta", "reja": &"reja", "arbol": &"arbol"}.get(kind, &"puerta"), _apply)
 		sound(use_sound)
 	else:
 		_apply(1.0)

@@ -6,9 +6,11 @@ extends Node3D
 ## Piel: casi negra, con vetas de estrellas que corren y el borde encendido. `sway` la hace ondular.
 const HIDE := "shader_type spatial;
 render_mode cull_disabled;
+#include \"res://assets/shaders/comun.gdshaderinc\"
 uniform vec3 edge : source_color = vec3(0.55, 0.25, 1.0);
 uniform float fury = 0.0;
 uniform float sway = 0.0;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 varying vec3 p;
 float h(vec3 v) { return fract(sin(dot(v, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
 void vertex() {
@@ -16,6 +18,9 @@ void vertex() {
 	VERTEX += vec3(sin(TIME * 1.7 + UV.y * 5.0), 0.0, cos(TIME * 1.3 + UV.y * 4.0)) * sway * UV.y * UV.y;
 }
 void fragment() {
+	vec2 uv = (p.zy + p.x * vec2(0.3, 0.8)) * 1.6;
+	vec2 d1 = dFdx(uv), d2 = dFdy(uv);
+	NORMAL = relieve_normal(NORMAL, ejes_uv(dFdx(VERTEX), dFdy(VERTEX), d1, d2, NORMAL), textureGrad(normal_tex, uv, d1, d2).rg, 0.8);
 	vec3 cell = floor(vec3(p.x * 14.0, p.y * 3.0 - TIME * 2.0, p.z * 14.0));
 	float star = step(0.975, h(cell));
 	float vein = smoothstep(0.93, 1.0, sin(p.y * 7.0 + sin(p.x * 9.0 + p.z * 7.0) * 2.0 - TIME * 1.4));
@@ -38,8 +43,8 @@ void fragment() {
 	ALBEDO = mix(edge, vec3(1.0, 0.45, 0.2), fury) * (rim * 5.0 * beat + swirl * rim * 3.0);
 }"
 const CENTRE := Vector3(0, 2.7, 0)
-
-static var _cache: Dictionary = {}
+const RIB := "res://assets/models/bosses/costilla.glb"
+const MAW := "res://assets/models/bosses/fauces.glb"
 
 var hide_mat: ShaderMaterial
 var tail_mat: ShaderMaterial
@@ -50,6 +55,8 @@ var ribs: Array[Node3D] = []
 var jaws: Array[Node3D] = []
 var limbs: Array[Node3D] = []
 var halo: Node3D
+var maw: AnimationPlayer
+var _bite := 3.0
 var phase := 1
 var _t := 0.0
 var _dead := -1.0
@@ -58,49 +65,55 @@ func _init() -> void:
 	name = "cuerpo_devorador"
 	hide_mat = EnemyFx.material(HIDE)
 	tail_mat = EnemyFx.material(HIDE)
+	for skin: ShaderMaterial in [hide_mat, tail_mat]:
+		skin.set_shader_parameter(&"normal_tex", load(MaterialLibrary.PBR % ["piel_bicho", "normal"]))
 	tail_mat.set_shader_parameter(&"sway", 0.45)
 	heart_mat = EnemyFx.material(HEART)
-	heart = _mesh(self, _blob(), heart_mat, CENTRE)
+	heart = _mesh(self, _piece(&"corazon"), heart_mat, CENTRE)
 	# Columna y cola: flota sobre su propia estela.
-	_mesh(self, _tube(&"cola", [Vector3(0, 2.6, 0.5), Vector3(0, 1.9, 1.0), Vector3(0, 1.0, 0.7), Vector3(0.3, 0.25, 1.3)], 0.5, 0.02), tail_mat)
-	_mesh(self, _tube(&"lomo", [Vector3(0, 1.9, 0.9), Vector3(0, 3.2, 0.9), Vector3(0, 3.9, 0.45), Vector3(0, 4.2, -0.2)], 0.42, 0.2), hide_mat)
+	_mesh(self, _piece(&"cola"), tail_mat)
+	_mesh(self, _piece(&"lomo"), hide_mat)
 	for side: float in [-1.0, 1.0]:
 		for i in 4:
 			var rib := _pivot(self, Vector3(side * 0.12, 3.55 - i * 0.45, 0.65))
 			var reach := 1.3 - absf(i - 1.2) * 0.16
-			_mesh(rib, _tube(StringName("costilla%d" % i), [Vector3.ZERO, Vector3(reach, 0.15, -0.15), Vector3(reach * 1.05, -0.1, -1.0), Vector3(reach * 0.35, -0.25, -1.45)], 0.13, 0.01), hide_mat)
+			var bone := _rig(rib, RIB, {&"piel": hide_mat})
+			bone.scale = Vector3.ONE * (reach / 1.3)
+			var beat := bone.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+			beat.get_animation(&"latir").loop_mode = Animation.LOOP_LINEAR
+			beat.autoplay = &"latir"
+			beat.speed_scale = 1.0 + 0.04 * i # cada una late a su tiempo
 			rib.scale.x = side
 			ribs.append(rib)
 		# Brazos largos con tres garras.
 		var arm := _pivot(self, Vector3(side * 0.95, 3.6, 0.3))
-		_mesh(arm, _tube(&"brazo", [Vector3.ZERO, Vector3(1.2, 0.35, 0.1), Vector3(1.75, -0.9, -0.4), Vector3(1.45, -2.0, -1.2)], 0.36, 0.14), hide_mat)
+		_mesh(arm, _piece(&"brazo_dev"), hide_mat)
 		for c in 3:
 			var claw := _pivot(arm, Vector3(1.45, -2.0, -1.2))
 			claw.rotation.y = (c - 1) * 0.5
-			_mesh(claw, _tube(&"garra", [Vector3.ZERO, Vector3(0.05, -0.35, -0.3), Vector3(-0.1, -0.7, -0.35), Vector3(-0.35, -0.9, -0.2)], 0.12, 0.005), hide_mat)
+			_mesh(claw, _piece(&"garra"), hide_mat)
 		arm.scale.x = side
 		limbs.append(arm)
 		var tendril := _pivot(self, Vector3(side * 0.5, 2.1, 0.55))
-		_mesh(tendril, _tube(&"zarcillo", [Vector3.ZERO, Vector3(0.9, -0.4, 0.5), Vector3(1.3, -1.3, 0.3), Vector3(1.0, -2.0, -0.3)], 0.24, 0.01), tail_mat)
+		_mesh(tendril, _piece(&"zarcillo"), tail_mat)
 		tendril.scale.x = side
 		limbs.append(tendril)
 		# Cuernos de la corona.
 		var horn := _pivot(self, Vector3(side * 0.28, 4.15, -0.15))
-		_mesh(horn, _tube(&"cuerno", [Vector3.ZERO, Vector3(0.65, 0.3, 0.1), Vector3(0.95, 1.0, -0.15), Vector3(0.6, 1.55, -0.55)], 0.2, 0.005), hide_mat)
+		_mesh(horn, _piece(&"cuerno_dev"), hide_mat)
 		horn.scale.x = side
-	# Cabeza y fauces: dos mandíbulas con colmillos.
-	var skull := _mesh(self, _blob(), hide_mat, Vector3(0, 4.15, -0.25))
+	# Cabeza y fauces: cráneo con cuencas y dos mandíbulas con colmillos que muerden.
+	var skull := _mesh(self, _piece(&"craneo_dev"), hide_mat, Vector3(0, 4.15, -0.25))
 	skull.scale = Vector3(0.48, 0.34, 0.55)
-	for up: float in [1.0, -1.0]:
-		var jaw := _pivot(self, Vector3(0, 4.1 - (0.0 if up > 0.0 else 0.15), -0.45))
-		_mesh(jaw, _tube(StringName("mandibula%d" % int(up)), [Vector3(-0.42, 0, 0), Vector3(-0.35, -up * 0.05, -0.75), Vector3(0.35, -up * 0.05, -0.75), Vector3(0.42, 0, 0)], 0.11, 0.11), hide_mat)
-		for i in 7:
-			var k := (i - 3) / 3.0
-			var fang := _mesh(jaw, _fang(), BossKit.glow(Color(0.8, 0.7, 1.0)), Vector3(k * 0.34, -up * 0.2, -0.55 + k * k * 0.25))
-			fang.rotation.x = PI if up > 0.0 else 0.0
-		jaws.append(jaw)
+	var jaws_rig := _rig(self, MAW, {&"piel": hide_mat, &"colmillo": _fang()})
+	jaws_rig.position = Vector3(0, 4.1, -0.45)
+	jaws.append(jaws_rig)
+	maw = jaws_rig.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	maw.get_animation(&"reposo").loop_mode = Animation.LOOP_LINEAR
+	maw.playback_default_blend_time = 0.2
+	maw.autoplay = &"reposo"
 	for side: float in [-1.0, 1.0]:
-		var eye := _mesh(self, _blob(), BossKit.glow(Color(1.0, 0.75, 0.35)), Vector3(side * 0.22, 4.32, -0.72))
+		var eye := _mesh(self, _piece(&"ojo"), BossKit.glow(Color(1.0, 0.75, 0.35)), Vector3(side * 0.22, 4.32, -0.72))
 		eye.scale = Vector3(0.09, 0.045, 0.06)
 	# Anillos de fragmentos alrededor del corazón, y el gran halo de la espalda.
 	rings.append(_ring(1.25, 16, 0.34))
@@ -124,6 +137,13 @@ func set_phase(p: int) -> void:
 		visible = true
 	phase = p
 	_pose_phase()
+	if p > 1:
+		bite()
+
+func bite() -> void:
+	if maw and maw.is_inside_tree():
+		maw.play(&"morder")
+		maw.queue(&"reposo")
 
 ## Cada fase lo abre más: segundo anillo, halo y costillas desplegadas, y al final el corazón en furia.
 func _pose_phase() -> void:
@@ -178,9 +198,10 @@ func _process(delta: float) -> void:
 	for i in limbs.size():
 		limbs[i].rotation.z = sin(_t * 1.4 + i * 1.7) * 0.16
 		limbs[i].rotation.x = sin(_t * 0.9 + i) * 0.13
-	var gape := 0.12 + 0.1 * sin(_t * 2.1) + (0.35 if phase >= 4 else 0.0)
-	jaws[0].rotation.x = gape * 0.5
-	jaws[1].rotation.x = -gape
+	_bite -= delta
+	if _bite <= 0.0:
+		_bite = 2.2 if phase >= 4 else 4.5
+		bite()
 
 # --- Mallas ---
 
@@ -198,83 +219,27 @@ static func _mesh(parent: Node3D, mesh: Mesh, material: Material, at := Vector3.
 	parent.add_child(mi)
 	return mi
 
-## Esfera deforme.
-static func _blob() -> ArrayMesh:
-	if not _cache.has(&"bulto"):
-		var st := SurfaceTool.new()
-		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		var v := func(i: int, j: int) -> Vector3:
-			var a := TAU * (i % 24) / 24.0
-			var b := PI * j / 14.0
-			var dir := Vector3(sin(b) * cos(a), cos(b), sin(b) * sin(a))
-			return dir * (1.0 + 0.16 * sin(dir.x * 7.0) * sin(dir.y * 5.0 + 1.0) * sin(dir.z * 6.0 + 2.0))
-		for i in 24:
-			for j in 14:
-				for q: Array in [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]]:
-					st.add_vertex(v.call(q[0], q[1]))
-		st.generate_normals()
-		_cache[&"bulto"] = st.commit()
-	return _cache[&"bulto"]
+## Mallas hechas en Blender (tools/arte/jefes_piezas.py), con los mismos puntos de partida que el cuerpo.
+static func _piece(key: StringName) -> Mesh:
+	return Piezas.malla(Piezas.JEFES, key)
 
-## Tubo anillado que se afina por una curva de cuatro puntos (Bézier). UV.y corre de la base a la punta.
-static func _tube(key: StringName, pts: Array, r0: float, r1: float) -> ArrayMesh:
-	if not _cache.has(key):
-		var st := SurfaceTool.new()
-		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		var segs := 16
-		var sides := 8
-		var loops: Array = []
-		for s in segs + 1:
-			var t := float(s) / segs
-			var at: Vector3 = (pts[0] as Vector3).bezier_interpolate(pts[1], pts[2], pts[3], t)
-			var fwd: Vector3 = (pts[0] as Vector3).bezier_derivative(pts[1], pts[2], pts[3], clampf(t, 0.01, 0.99)).normalized()
-			var side := fwd.cross(Vector3.UP if absf(fwd.y) < 0.95 else Vector3.RIGHT).normalized()
-			var other := side.cross(fwd)
-			var r := lerpf(r0, r1, t) * (1.0 + 0.18 * sin(t * 34.0))
-			var loop: Array = []
-			for k in sides:
-				var a := TAU * k / sides
-				loop.append(at + (side * cos(a) + other * sin(a)) * r)
-			loops.append(loop)
-		for s in segs:
-			for k in sides:
-				for q: Array in [[s, k], [s + 1, k], [s + 1, k + 1], [s, k], [s + 1, k + 1], [s, k + 1]]:
-					st.set_uv(Vector2(float(q[1]) / sides, float(q[0]) / segs))
-					st.add_vertex(loops[q[0]][int(q[1]) % sides])
-		st.generate_normals()
-		_cache[key] = st.commit()
-	return _cache[key]
+static func _fang() -> Material:
+	var m := BossKit.glow(Color(0.8, 0.7, 1.0)).duplicate() as StandardMaterial3D
+	MaterialLibrary.relieve(m, "colmillo", true)
+	return m
 
-static func _fang() -> Mesh:
-	if not _cache.has(&"colmillo"):
-		var m := CylinderMesh.new()
-		m.bottom_radius = 0.07
-		m.top_radius = 0.0
-		m.height = 0.42
-		m.radial_segments = 5
-		m.rings = 1
-		_cache[&"colmillo"] = m
-	return _cache[&"colmillo"]
-
-## Fragmento afilado e irregular.
-static func _shard() -> ArrayMesh:
-	if not _cache.has(&"astilla"):
-		var st := SurfaceTool.new()
-		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		var top := Vector3(0.1, 1.0, 0.0)
-		var bottom := Vector3(-0.15, -0.7, 0.05)
-		var belt: Array[Vector3] = [Vector3(0.38, 0.1, 0), Vector3(0, -0.1, 0.25), Vector3(-0.3, 0.2, 0), Vector3(0.05, 0, -0.22)]
-		for i in 4:
-			for v: Vector3 in [top, belt[(i + 1) % 4], belt[i], bottom, belt[i], belt[(i + 1) % 4]]:
-				st.add_vertex(v)
-		st.generate_normals()
-		_cache[&"astilla"] = st.commit()
-	return _cache[&"astilla"]
+static func _rig(parent: Node3D, path: String, materials: Dictionary) -> Node3D:
+	var n := (load(path) as PackedScene).instantiate() as Node3D
+	for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+		for i in mi.mesh.get_surface_count():
+			Piezas._poner(mi, i, materials.get(MaterialLibrary._surface_name(mi.mesh, i)))
+	parent.add_child(n)
+	return n
 
 func _ring(radius: float, count: int, size: float) -> MultiMeshInstance3D:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = _shard()
+	mm.mesh = _piece(&"astilla")
 	mm.instance_count = count
 	for i in count:
 		var a := TAU * i / count

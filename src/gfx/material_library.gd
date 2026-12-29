@@ -13,7 +13,16 @@ const SETS: Dictionary = {
 	"hierro": "3d4046", "bronce": "7a5c34", "oro": "b08a3a", "cuero": "4a3526", "tela": "55343a",
 	"hueso": "b8ab8e", "cera": "c9b98f", "obsidiana": "1c1a22", "marmol_aguja": "8b8a90", "hielo": "8fb4c8",
 	"cristal": "6a3a78", "ladrillo_oscuro": "3f322f",
+	"membrana": "4a2436", "colmillo": "c9bda0", "pelaje": "5a4636", "plumas": "55514c",
+	"piel_bicho": "4c4a3a", "piedra_partida": "5e5a55",
 }
+## Color real de cada metal (F0 lineal) y promedio lineal de su textura (para conservar las manchas).
+const METAL_F0 := {"hierro": Vector3(0.50, 0.49, 0.47), "bronce": Vector3(0.80, 0.55, 0.30), "oro": Vector3(1.0, 0.77, 0.34)}
+const METAL_MEDIO := {"hierro": Vector3(0.070, 0.075, 0.089), "bronce": Vector3(0.219, 0.123, 0.040), "oro": Vector3(0.295, 0.167, 0.033)}
+## Juegos con parallax en alto y ultra (metros de hondo).
+const RELIEVE := {"adoquin": 0.035, "losa": 0.02, "piedra_rustica": 0.04, "piedra_sillar": 0.025, "teja": 0.03}
+## Nombres de superficie de los GLB que son otro material con otro nombre.
+const ALIAS := {"marmol": "marmol_aguja", "emisivo_arcano": "runa"}
 ## Coloured slates: each quarter of the city has its own roofs.
 const SLATES := {"pizarra_azul": Color(0.42, 0.62, 1.05), "pizarra_vino": Color(0.92, 0.42, 0.38), "pizarra_verde": Color(0.42, 0.62, 0.5), "pizarra_violeta": Color(0.72, 0.5, 1.0)}
 const TERRAIN_LAYERS: Array[String] = ["suelo_bosque", "pasto_tierra", "sendero", "barro", "ceniza", "roca",
@@ -40,6 +49,7 @@ const ELEMENT_COLORS: Dictionary = {
 }
 
 static var _cache: Dictionary = {}
+static var _rough: Dictionary = {}
 static var _noise: ImageTexture
 static var _waves: ImageTexture
 static var _terrain: Array[TextureLayered] = []
@@ -57,7 +67,7 @@ static func get_material(name: StringName) -> Material:
 	if _cache.has(name):
 		return _cache[name]
 	var m := _build(String(name))
-	if m != null:
+	if m != null and not ALIAS.has(String(name)):
 		m.resource_name = name
 	_cache[name] = m
 	return m
@@ -127,7 +137,42 @@ static func _surface_name(mesh: Mesh, i: int) -> StringName:
 	return StringName(am.surface_get_name(i)) if am != null else &""
 
 
+## Da relieve y rugosidad variable a un material armado en código, sin tocar su color.
+## `triplanar`: para primitivas estiradas, donde la UV no sirve.
+static func relieve(m: BaseMaterial3D, set_name: String, triplanar := false) -> BaseMaterial3D:
+	m.normal_enabled = true
+	m.normal_texture = _pbr(set_name, "normal")
+	var orm := _pbr(set_name, "orm")
+	m.roughness_texture = orm
+	m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+	m.roughness = clampf(m.roughness / _mean_rough(set_name, orm), 0.04, 1.0)
+	if triplanar:
+		m.uv1_triplanar = true
+		m.uv1_scale = Vector3.ONE * 2.0
+	return m
+
+
+static func _mean_rough(set_name: String, orm: Texture2D) -> float:
+	if not _rough.has(set_name):
+		var img := orm.get_image()
+		if img == null or img.is_empty(): # sin servidor de dibujo (headless)
+			return 0.7
+		if img.is_compressed():
+			img.decompress()
+		img.clear_mipmaps()
+		img.resize(1, 1, Image.INTERPOLATE_BILINEAR)
+		_rough[set_name] = maxf(img.get_pixel(0, 0).g, 0.05)
+	return _rough[set_name]
+
+
 static func _build(n: String) -> Material:
+	if ALIAS.has(n):
+		return get_material(StringName(String(ALIAS[n])))
+	if n == "telarana":
+		var web := StandardMaterial3D.new()
+		web.cull_mode = BaseMaterial3D.CULL_DISABLED
+		web.roughness = 0.9
+		return relieve(web, "tela")
 	if SETS.has(n) and n != "cristal" and n != "hielo":
 		return _surface(n)
 	if FOLIAGE.has(n):
@@ -183,6 +228,10 @@ static func shader_material(shader: String) -> ShaderMaterial:
 	init_globals()
 	var m := ShaderMaterial.new()
 	m.shader = load(SHADERS % shader)
+	if shader == "bicho" or shader == "ave":
+		var coat := "pelaje" if shader == "bicho" else "plumas"
+		m.set_shader_parameter(&"normal_tex", _pbr(coat, "normal"))
+		m.set_shader_parameter(&"orm_tex", _pbr(coat, "orm"))
 	return m
 
 
@@ -207,13 +256,16 @@ static func _surface(set_name: String) -> ShaderMaterial:
 		m.set_shader_parameter(&"rugosidad", 0.85)
 	if set_name == "marmol_aguja": # la piedra de las Agujas, pulida
 		m.set_shader_parameter(&"rugosidad", 0.5)
+	m.set_shader_parameter(&"relieve", float(RELIEVE.get(set_name, 0.0)))
 	if set_name in METALS:
 		m.set_shader_parameter(&"detalle", 0.28)
 		if set_name == "bronce":
 			m.set_shader_parameter(&"patina", Color("42766b"))
 		elif set_name == "hierro":
 			m.set_shader_parameter(&"patina", Color("7d432b"))
-		m.set_shader_parameter(&"metal", 0.45) # Bajo techo no hay cielo que reflejar: con 1.0 el hierro queda negro.
+		m.set_shader_parameter(&"metal", 0.45) # Sin sondas (bajo, mac): con 1.0 el hierro queda negro.
+		m.set_shader_parameter(&"f0", METAL_F0[set_name])
+		m.set_shader_parameter(&"albedo_medio", METAL_MEDIO[set_name])
 		m.set_shader_parameter(&"acumula", 0.3)
 		m.set_shader_parameter(&"variacion", 0.4)
 	if set_name in ["cuero", "tela", "hueso", "cera", "oro"]:
@@ -277,6 +329,10 @@ static func _foliage(n: String) -> ShaderMaterial:
 	else:
 		tex = _leaf_card(Color(String(d[0])), n.begins_with("agujas"))
 	m.set_shader_parameter(&"albedo_tex", tex)
+	var relief := "res://assets/textures/nat/%s_relieve.png" % n
+	if ResourceLoader.exists(relief):
+		m.set_shader_parameter(&"relieve_tex", load(relief))
+		m.set_shader_parameter(&"con_relieve", true)
 	m.set_shader_parameter(&"translucidez", Color(String(d[1])))
 	m.set_shader_parameter(&"viento", float(d[2]))
 	# Pinos, juncos y nenúfares no pierden las hojas.

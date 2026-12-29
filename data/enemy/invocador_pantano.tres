@@ -13,6 +13,7 @@ base_xp = 66.0
 armor = 0.0
 resists = Dictionary[StringName, float]({&"fuego": -25.0})
 boss = false
+scene_path = "res://assets/models/chars/invocador_altar_pantano.tscn"
 elite_allowed = true
 move_speed = 1.6
 run_speed = 2.96

@@ -11,7 +11,15 @@ import bpy
 
 import core
 
-MODULES = dict(acechador="acechador", guardian="guardian", esbirro_oseo="esbirro", hechicero="hechicero",
+MODULES = dict(arquera_camino="cuerpo_arquera", bruto_peaje="cuerpo_bruto",
+               salteador_camino="cuerpo_salteador",
+               espectro_velado="cuerpo_espectro", guardian_coloso="cuerpo_guardian", acechador_depredador="cuerpo_acechador",
+               esbirro_rearmado="cuerpo_esbirro",
+               adepto_anillo="cuerpo_adepto",
+               viuda_tejedora="cuerpo_viuda",
+               invocador_altar="cuerpo_invocador",
+               hechicero_lampara="cuerpo_hechicero",
+               acechador="acechador", guardian="guardian", esbirro_oseo="esbirro", hechicero="hechicero",
                espectro="espectro", invocador="invocador", custodio="custodio",
                madre_ecos="madre", coloso_prismatico="coloso", gran_inquisidor="inquisidor",
                primer_arcanista="arcanista", dragon="dragon",
@@ -34,7 +42,10 @@ if __name__ == "__main__":
         if "--rapido" in sys.argv:
             c.tex = 512
         ob, arm, maps, tris = core.build(c)
-        clips = c.clips(core.Rig(arm))
+        rig = core.Rig(arm)
+        if c.propio:
+            c.rig_of["rig"] = rig
+        clips = c.clips(rig)
         if "--no-preview" not in sys.argv:
             core.preview(c, ob, arm, maps, clips, getattr(mod, "POSES", None) or mod.module(cid)[2].POSES)
         core.export(c, ob, arm, maps, clips, tris)

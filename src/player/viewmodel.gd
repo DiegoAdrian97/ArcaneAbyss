@@ -1,10 +1,14 @@
 class_name Viewmodel
 extends Node3D
-## Manos y armas animadas por código sobre las tablas de ViewmodelPoses. Solo presentación.
+## Manos y armas: clips horneados en Blender (ViewmodelClips) y, donde no hay, las tablas de ViewmodelPoses;
+## arriba se suman por código balanceo, inercia, carrera, pared y golpes. Solo presentación.
 
 const ARMS_GLB := "res://assets/models/fp/brazos.glb"
 const WEAPONS_GLB := "res://assets/models/armas/%s.glb"
 const BLEND := 0.07
+const BLEND_MAX := 0.12
+const INSPECT_AFTER := 3.0 ## segundos en calma para mirar el arma
+const IMPACT_TIME := 0.28
 const SHEATHE_AFTER := 10.0 ## segundos en calma (más los 5 de alerta) para guardar solo
 const WALL_FAR := 1.0 ## desde acá el arma empieza a replegarse
 const BRACE := 0.45
@@ -53,6 +57,13 @@ class Arm:
 	var pos := Vector3.ZERO
 	var rot := Quaternion.IDENTITY
 	var fingers: StringName = &"relajada"
+	var lib: StringName = &"" ## clip horneado que se está reproduciendo
+	var held := 0.0 ## segundos sosteniendo la última pose (bucle)
+	var bones := {} ## dedos del clip horneado: {hueso: Quaternion}
+	var shoulder := Vector3.ZERO
+	var pole := Vector3.DOWN ## hacia dónde sale el codo
+	var from_shoulder := Vector3.ZERO
+	var from_pole := Vector3.DOWN
 	var grip := Basis.IDENTITY ## orientación de la mano; la del arma es `hand`
 	var wrist := Transform3D.IDENTITY ## la muñeca en el mundo, con esa orientación
 
@@ -61,6 +72,10 @@ var _kind: StringName = &""
 var _shield := false
 var _greatsword := false
 var _wand_alt := false
+var _chain := 0 ## alterna las variantes de un ataque a distancia
+var _family: StringName = &"manos"
+var _impact := 1.0 ## 0..1: sacudida de la guardia al recibir
+var _inspected := false
 var _variante: Dictionary[StringName, bool] = {}
 var _rig := Node3D.new()
 var _prop: Node3D
@@ -116,6 +131,8 @@ func _ready() -> void:
 		var built := ViewmodelMeshes.hand(side)
 		arm.hand = built[0]
 		arm.joints = built[1]
+		arm.shoulder = SHOULDER * Vector3(side, 1.0, 1.0)
+		arm.pole = _default_pole(side)
 		arm.forearm = ViewmodelMeshes.forearm()
 		_rig.add_child(arm.hand)
 		_rig.add_child(arm.forearm)
@@ -145,6 +162,7 @@ func _exit_tree() -> void:
 
 func play(clip: StringName, duration: float) -> void:
 	_calm = 0.0
+	var charged := arms.any(func(a: Arm) -> bool: return (a.clip == &"staff_charge" or a.clip == &"bow_draw") and a.t >= 0.99)
 	if clip == &"ultimate":
 		exert(duration)
 	if clip == &"slash_2" and arms[1].weapon and not _shield and _kind == &"espada":
@@ -158,10 +176,13 @@ func play(clip: StringName, duration: float) -> void:
 		clip = ViewmodelPoses.A_MANO.get(clip, clip)
 	if clip.begins_with("cast_") and not ViewmodelPoses.gestures.has(clip):
 		_variante[clip] = not _variante.get(clip, true)
+	var lib := ViewmodelClips.resolve(family(), _lib_name(clip, charged))
 	var data := _data(clip)
 	for arm in arms:
-		if data.has(arm.key) and not (arm.hold > 0.0 and clip.begins_with("punch_")): # pegando, la otra no suelta su rayo
-			_start(arm, clip, duration)
+		var takes := ViewmodelClips.takes(lib, arm.key) if lib != &"" else data.has(arm.key)
+		# Sosteniendo un rayo, ese brazo solo se mueve si el clip lo pide de verdad; pegando, no lo suelta.
+		if takes and not (arm.hold > 0.0 and (clip.begins_with("punch_") or not data.has(arm.key))):
+			_start(arm, clip, duration, lib)
 		elif arm.clip != &"" and arm.hold <= 0.0: # la espada no baja la mano que sostiene un rayo
 			_start(arm, &"", 1.0)
 	_show_prop(clip == &"drink")
@@ -174,8 +195,35 @@ func gesture_clip(clip: StringName, duration: float) -> void:
 		return
 	play(clip, duration)
 
+## Mirar el arma no cuenta: cualquier gesto o golpe lo corta.
 func busy() -> bool:
-	return arms[0].clip != &"" or arms[1].clip != &""
+	return arms.any(func(a: Arm) -> bool: return a.clip != &"" and a.clip != &"inspect")
+
+## Familia de animaciones según lo que hay en las manos.
+func family() -> StringName:
+	return &"manos" if sheathed else _family
+
+## Qué clip de la biblioteca toca: los ataques a distancia se encadenan, y a carga plena sale el pesado.
+func _lib_name(clip: StringName, charged: bool) -> StringName:
+	var chain: Array = []
+	var heavy: StringName = &""
+	if clip == &"staff_cast" and _family == &"baston":
+		chain = [&"staff_cast", &"staff_cast_2", &"staff_cast_3"]
+		heavy = &"staff_cast_pesado"
+	elif clip.begins_with("wand_flick") and _family == &"varita":
+		chain = [&"wand_flick_a", &"wand_flick_b", &"wand_flick_c"]
+		heavy = &"staff_cast"
+	elif clip == &"bow_release":
+		chain = [&"bow_release", &"bow_release_2", &"bow_release_3"]
+		heavy = &"bow_release_pesado"
+	elif _variante.get(clip, false) and ViewmodelClips.has(StringName(clip + "__b")):
+		return StringName(clip + "__b")
+	if chain.is_empty():
+		return clip
+	if charged:
+		return heavy
+	_chain += 1
+	return chain[_chain % chain.size()]
 
 ## Frena la animación `ms` al conectar; el juego sigue igual.
 func hit_stop(ms: int) -> void:
@@ -185,6 +233,7 @@ func hit_stop(ms: int) -> void:
 ## Arma contra arma o escudo: rebote seco.
 func clash(strength := 1.0) -> void:
 	_kick_vel += Vector3(1.1, -0.35, 1.5) * strength
+	_shake_guard()
 	if strength >= 1.2: # golpe fuerte contra la guardia: los brazos ceden y hay que rearmarse
 		_brace = BRACE
 	_freeze = maxf(_freeze, 0.06)
@@ -193,7 +242,15 @@ func clash(strength := 1.0) -> void:
 func hit_from(local: Vector3, strength: float) -> void:
 	_alert = 5.0
 	draw()
+	_shake_guard()
+	for arm in arms:
+		if arm.clip == &"inspect":
+			_start(arm, &"", 1.0)
 	_kick_vel += Vector3(local.x * 2.0, -0.6, local.z * 1.4) * strength
+
+func _shake_guard() -> void:
+	if arms.any(func(a: Arm) -> bool: return a.clip.begins_with("guard")):
+		_impact = 0.0
 
 ## Tecla de guardar: baja el arma, la cuelga en el cuerpo y deja las manos libres; otra vez, la saca.
 func toggle_sheath() -> void:
@@ -285,7 +342,7 @@ func hold_cast(clip: StringName) -> void:
 			arm.hold = 0.0
 		elif data.has(arm.key):
 			if arm.clip == &"":
-				_start(arm, clip, 0.4)
+				_start(arm, clip, 0.4, ViewmodelClips.resolve(family(), clip))
 			if arm.clip == clip:
 				arm.hold = float(data.get("contacto", HOLD_AT))
 
@@ -327,7 +384,13 @@ func refresh_weapons() -> void:
 	_shield = combat.has_shield()
 	_class = GameSession.character.hero_class
 	var main := combat.item_in(&"arma_principal")
-	_greatsword = main != null and main.definition().category == &"mandoble"
+	var category: StringName = main.definition().category if main else &""
+	_greatsword = category == &"mandoble"
+	if _shield and category not in [&"arco", &"baston", &"varita"]:
+		_family = &"escudo"
+	else:
+		_family = {&"": &"manos", &"mandoble": &"mandoble", &"daga": &"daga", &"varita": &"varita",
+			&"baston": &"baston", &"arco": &"arco", &"grimorio": &"orbe"}.get(category, &"espada")
 	_trail.width = 0.26 if main and main.definition().category == &"daga" else 0.5
 	if main:
 		var arm := arms[1] if _kind == &"arco" else arms[0]
@@ -379,15 +442,19 @@ func _show_prop(on: bool) -> void:
 	if arms[1].weapon:
 		arms[1].weapon.visible = not on
 
-func _start(arm: Arm, clip: StringName, duration: float) -> void:
+func _start(arm: Arm, clip: StringName, duration: float, lib: StringName = &"") -> void:
 	var release := arm.clip.begins_with("spell_charge_") and clip.begins_with("cast_")
 	arm.from_pos = arm.pos
 	arm.from_rot = arm.rot
+	arm.from_shoulder = arm.shoulder
+	arm.from_pole = arm.pole
 	var chaining := arm.clip != &"" and clip != &""
-	arm.transition = clampf(duration * 0.23, 0.045, 0.115) if chaining else BLEND
+	arm.transition = clampf(duration * 0.23, BLEND, BLEND_MAX) if chaining else BLEND
 	arm.blend = 0.0
 	arm.clip = clip
-	if clip != &"":
+	arm.lib = lib
+	arm.held = 0.0
+	if clip != &"" and lib == &"":
 		arm.keys = _data(clip)[arm.key]
 		if _variante.get(clip, false):
 			arm.keys = ViewmodelPoses.variante(arm.keys)
@@ -481,6 +548,13 @@ var _cast_timer := 0.0
 var _cast_length := 0.0
 var _cast_own := false
 
+## En calma, las manos miran lo que llevan (no pasa por play: no corta la calma).
+func _inspect() -> void:
+	var lib := ViewmodelClips.resolve(family(), &"inspect")
+	for arm in arms:
+		if lib != &"" and ViewmodelClips.takes(lib, arm.key) and arm.hold <= 0.0:
+			_start(arm, &"inspect", ViewmodelClips.length(lib), lib)
+
 func gesture(s: SpellSpec) -> void:
 	if s.tier >= 3 and not s.basic:
 		exert(0.3)
@@ -495,21 +569,54 @@ func gesture(s: SpellSpec) -> void:
 	if s.form == &"escudo":
 		_cast_sweep.z = 0.022
 
+static func _default_pole(side: float) -> Vector3:
+	return Vector3(0.35 * side, -1.0, 0.1).normalized()
+
+## Cuánto corre una muestra horneada la mano respecto de su base: para sumarlo arriba de otra pose.
+static func _offset(s: Dictionary) -> Array:
+	return [(s.pos as Vector3) - (s.base_pos as Vector3), (s.rot as Quaternion) * (s.base_rot as Quaternion).inverse()]
+
+## La muestra del clip horneado; sostenido y con bucle propio, sigue respirando en la última pose.
+func _baked(arm: Arm, limit: float, delta: float) -> Dictionary:
+	var loop := StringName(arm.lib + "_bucle")
+	if arm.t >= limit and arm.duration != INF and ViewmodelClips.has(loop):
+		arm.held += delta
+		return ViewmodelClips.sample(loop, arm.key, fposmod(arm.held / ViewmodelClips.length(loop), 1.0))
+	return ViewmodelClips.sample(arm.lib, arm.key, arm.t)
+
 func _animate(arm: Arm, delta: float) -> void:
 	var base := _base(arm)
 	var pos: Vector3 = base[0]
 	var rot := Quaternion.from_euler(base[1] * (PI / 180.0))
 	arm.fingers = base[2]
+	arm.bones = {}
+	var shoulder := SHOULDER * Vector3(arm.side, 1.0, 1.0)
+	var pole := _default_pole(arm.side)
 	if arm.clip != &"":
 		var data := ViewmodelPoses.lookup(arm.clip)
 		arm.t = minf(1.0, arm.t + delta / arm.duration) if arm.duration != INF else arm.t
 		if arm.hold > 0.0:
 			arm.t = minf(arm.t, arm.hold)
-		var s := ViewmodelPoses.sample(arm.keys, arm.t, base, data.get("add", false))
-		pos = s[0]
-		rot = s[1]
-		arm.fingers = s[2]
-		if arm.clip.begins_with("slash_"):
+		if arm.lib != &"":
+			var s := _baked(arm, arm.hold if arm.hold > 0.0 else 1.0, delta)
+			var w: float = s.weight
+			pos = (s.pos as Vector3) + (pos - (s.base_pos as Vector3)) * w
+			rot = Quaternion.IDENTITY.slerp(rot * (s.base_rot as Quaternion).inverse(), w) * (s.rot as Quaternion)
+			arm.bones = s.fingers
+			shoulder = s.shoulder
+			pole = pole.lerp(((s.elbow as Vector3) - shoulder).normalized(), 0.6).normalized()
+		else:
+			var s := ViewmodelPoses.sample(arm.keys, arm.t, base, data.get("add", false))
+			pos = s[0]
+			rot = s[1]
+			arm.fingers = s[2]
+		if arm.clip.begins_with("guard") and _impact < 1.0:
+			var hit := ViewmodelClips.resolve(family(), &"impact")
+			if hit != &"":
+				var off := _offset(ViewmodelClips.sample(hit, arm.key, _impact, false))
+				pos += off[0] as Vector3
+				rot = (off[1] as Quaternion) * rot
+		if arm.lib == &"" and arm.clip.begins_with("slash_"):
 			var def := player.combat.weapon_def()
 			var arc := sin(PI*arm.t)
 			var weight := sin(TAU*arm.t)
@@ -532,6 +639,12 @@ func _animate(arm: Arm, delta: float) -> void:
 			pos += Vector3(sin(_time * push.y), sin(_time * push.y * 1.37 + 1.7), sin(_time * push.y * 0.7) * 1.5) * push.x * 0.6
 		if arm.t >= 1.0 and not data.get("hold", false) and arm.duration != INF:
 			_start(arm, &"", 1.0)
+	else:
+		var idle := ViewmodelClips.resolve(family(), &"reposo")
+		if idle != &"":
+			var off := _offset(ViewmodelClips.sample(idle, arm.key, fposmod(_time / ViewmodelClips.length(idle), 1.0), false))
+			pos += off[0] as Vector3
+			rot = (off[1] as Quaternion) * rot
 	if arm.clip == &"drink":
 		# Sale de la cintura y vuelve a ella.
 		var away := 1.0 - smoothstep(0.0, 0.28, arm.t) + smoothstep(0.82, 1.0, arm.t)
@@ -545,6 +658,8 @@ func _animate(arm: Arm, delta: float) -> void:
 	var w := smoothstep(0.0, 1.0, arm.blend)
 	arm.pos = arm.from_pos.lerp(pos, w)
 	arm.rot = arm.from_rot.slerp(rot, w)
+	arm.shoulder = arm.from_shoulder.lerp(shoulder, w)
+	arm.pole = arm.from_pole.lerp(pole, w).normalized()
 
 ## Un solo rayo por tick: cuánto lugar hay delante de las manos.
 func _physics_process(_delta: float) -> void:
@@ -608,6 +723,11 @@ func _process(delta: float) -> void:
 	_calm = 0.0 if _alert > 0.0 or player.riding.active() or player.dead else _calm + delta
 	if _calm >= SHEATHE_AFTER:
 		sheathe()
+	_inspected = _inspected and _calm > 0.0
+	if _calm >= INSPECT_AFTER and not _inspected and visible and not busy() and player.velocity.length() < 0.2:
+		_inspected = true
+		_inspect()
+	_impact = minf(1.0, _impact + delta / IMPACT_TIME)
 	# Pegando o lanzando se repliega la mitad: el golpe tiene que seguir viéndose.
 	_wall = lerpf(_wall, _wall_goal * (0.5 if acting else 1.0), 1.0 - exp(-12.0 * delta))
 	_brace = maxf(0.0, _brace - delta)
@@ -700,11 +820,11 @@ func _build_arm(arm: Arm) -> Vector3:
 	var held := arm.weapon != null and arm.weapon.visible
 	var offset := WRIST_AT * Vector3(arm.side, 1.0, 1.0)
 	var hand := arm.hand.basis.orthonormalized()
-	var shoulder := SHOULDER * Vector3(arm.side, 1.0, 1.0)
+	var shoulder := arm.shoulder
 	var elbow := Vector3.ZERO
 	var wrist := arm.hand.position + hand * offset
 	for i in 2: # al girar la mano la muñeca se corre: dos vueltas alcanzan
-		elbow = _elbow(arm.side, shoulder, wrist)
+		elbow = _elbow(shoulder, wrist, arm.pole)
 		var fore := (elbow - wrist).normalized()
 		hand = arm.hand.basis.orthonormalized()
 		if held:
@@ -727,7 +847,7 @@ func _build_arm(arm: Arm) -> Vector3:
 	arm.wrist = Transform3D(hand, wrist)
 	return elbow
 
-static func _elbow(side: float, shoulder: Vector3, wrist: Vector3) -> Vector3:
+static func _elbow(shoulder: Vector3, wrist: Vector3, toward: Vector3) -> Vector3:
 	var to := wrist - shoulder
 	var length := to.length()
 	var k := maxf(1.0, length / (UPPER_ARM + FOREARM) * 1.02) # la mano llega adonde dice la tabla: si falta brazo, se estira
@@ -735,7 +855,7 @@ static func _elbow(side: float, shoulder: Vector3, wrist: Vector3) -> Vector3:
 	var b := FOREARM * k
 	var dir := to / maxf(length, 0.001)
 	var bend := acos(clampf((a * a + length * length - b * b) / (2.0 * a * maxf(length, 0.02)), -1.0, 1.0))
-	var pole := Vector3(0.35 * side, -1.0, 0.1).slide(dir).normalized()
+	var pole := toward.slide(dir).normalized()
 	return shoulder + dir.rotated(dir.cross(pole).normalized(), bend) * a
 
 ## Cuánto tiene que copiar la sombra a cada mano (derecha, izquierda): lo que pelea o lanza, sí; la que cuelga, no.
@@ -818,6 +938,12 @@ func _mix_finger_poses() -> void:
 		_finger_poses[pose_name] = pose_data
 
 func _pose_bones(arm: Arm, blend: float) -> void:
+	for name: String in arm.bones:
+		var i := _skeleton.find_bone(name)
+		if i >= 0:
+			_skeleton.set_bone_pose_rotation(i, _skeleton.get_bone_pose_rotation(i).slerp(arm.bones[name], blend))
+	if not arm.bones.is_empty():
+		return
 	var pose_data: Dictionary = _finger_poses.get(arm.fingers, {})
 	for bone: int in pose_data:
 		if _skeleton.get_bone_name(bone).ends_with("." + arm.key):

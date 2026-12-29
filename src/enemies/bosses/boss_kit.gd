@@ -99,6 +99,7 @@ static func stone() -> StandardMaterial3D:
 		var m := StandardMaterial3D.new()
 		m.albedo_color = Color(0.27, 0.25, 0.24)
 		m.roughness = 0.95
+		MaterialLibrary.relieve(m, "piedra_rustica", true)
 		_meshes[&"piedra"] = m
 	return _meshes[&"piedra"]
 
@@ -111,24 +112,9 @@ static func glow(color: Color) -> StandardMaterial3D:
 		m.emission = color
 		m.emission_energy_multiplier = 2.2
 		m.roughness = 0.3
+		MaterialLibrary.relieve(m, "cristal", true)
 		_meshes[key] = m
 	return _meshes[key]
-
-## Cilindro facetado (con top 0 es un cuerno o una punta).
-static func taper(bottom: float, top: float, height: float, material: Material, sides: int = 7) -> MeshInstance3D:
-	var key := "t%.3f/%.3f/%.3f/%d/%d" % [bottom, top, height, sides, material.get_instance_id()]
-	if not _meshes.has(key):
-		var m := CylinderMesh.new()
-		m.bottom_radius = bottom
-		m.top_radius = top
-		m.height = height
-		m.radial_segments = sides
-		m.rings = 1
-		m.material = material
-		_meshes[key] = m
-	var mi := MeshInstance3D.new()
-	mi.mesh = _meshes[key]
-	return mi
 
 static func ring(radius: float, material: Material) -> MeshInstance3D:
 	var key := "r%.2f/%d" % [radius, material.get_instance_id()]
@@ -144,44 +130,34 @@ static func ring(radius: float, material: Material) -> MeshInstance3D:
 	mi.mesh = _meshes[key]
 	return mi
 
-## Cristal: dos puntas unidas por la base.
+## Cristal tallado, centrado: `radius` de ancho y `height` de alto.
 static func gem(radius: float, height: float, material: Material) -> Node3D:
 	var n := Node3D.new()
-	for side: float in [1.0, -1.0]:
-		var half := taper(radius, 0.0, height * 0.5, material, 6)
-		half.position.y = side * height * 0.25
-		half.rotation.z = 0.0 if side > 0.0 else PI
-		n.add_child(half)
+	var mi := Piezas.nodo(&"cristal", {&"brillo": material})
+	mi.scale = Vector3(radius, height * 0.5, radius)
+	n.add_child(mi)
 	return n
 
-static func _at(parent: Node3D, child: Node3D, pos: Vector3, turn := Vector3.ZERO) -> void:
-	child.position = pos
-	child.rotation = turn
-	parent.add_child(child)
-
+## Pilar de piedra labrada que se parte en trozos cuando cae.
 static func cover() -> Node3D:
 	var n := Node3D.new()
-	_at(n, taper(0.95, 0.6, 2.4, stone()), Vector3(0, 1.2, 0))
-	_at(n, taper(0.5, 0.0, 0.8, stone(), 5), Vector3(0.18, 2.7, 0.1), Vector3(0, 0, -0.2))
-	_at(n, taper(0.4, 0.25, 0.9, stone(), 5), Vector3(-0.7, 0.45, 0.2), Vector3(0, 0, 0.35))
+	n.add_child(Piezas.nodo(&"pilar_cobertura"))
+	Rotos.marcar(n, &"pilar", MaterialLibrary.get_material(&"piedra_rustica"), stone())
 	return n
 
 static func device(kind: StringName, color: Color) -> Node3D:
 	var n := Node3D.new()
+	var lit := glow(color)
+	var piece: StringName = {&"palanca": &"palanca", &"brasero": &"brasero", &"pilar": &"pilar_flojo"}.get(kind, &"peana")
+	n.add_child(Piezas.nodo(piece, {&"brillo": lit}))
+	var rock := MaterialLibrary.get_material(&"piedra_rustica")
 	match kind:
-		&"palanca":
-			_at(n, taper(0.55, 0.45, 0.35, stone()), Vector3(0, 0.18, 0))
-			_at(n, taper(0.07, 0.07, 1.4, stone()), Vector3(0.25, 0.85, 0), Vector3(0, 0, -0.45))
-			_at(n, gem(0.2, 0.4, glow(color)), Vector3(0.55, 1.5, 0))
-		&"brasero":
-			_at(n, taper(0.18, 0.35, 0.9, stone()), Vector3(0, 0.45, 0))
-			_at(n, taper(0.35, 0.65, 0.45, stone()), Vector3(0, 1.1, 0))
-			_at(n, taper(0.42, 0.0, 1.0, glow(color), 6), Vector3(0, 1.8, 0))
 		&"pilar":
-			_at(n, taper(0.55, 0.45, 3.6, stone()), Vector3(0, 1.8, 0), Vector3(0, 0, 0.08))
-			_at(n, taper(0.7, 0.6, 0.4, stone()), Vector3(-0.15, 3.7, 0))
-			_at(n, gem(0.16, 0.7, glow(color)), Vector3(0, 1.2, -0.55))
+			Rotos.marcar(n, &"pilar", rock, stone(), Vector3.ZERO, 1.25)
+		&"palanca":
+			Rotos.marcar(n, &"piedra", rock, stone(), Vector3(0, 0.3, 0), 0.5)
+		&"brasero":
+			Rotos.marcar(n, &"placa", MaterialLibrary.get_material(&"hierro"), lit)
 		_:
-			_at(n, taper(0.6, 0.35, 0.5, stone()), Vector3(0, 0.25, 0))
-			_at(n, gem(0.45, 1.7, glow(color)), Vector3(0, 1.35, 0))
+			Rotos.marcar(n, &"cristal", lit, glow(color.lightened(0.3)), Vector3(0, 0.5, 0))
 	return n

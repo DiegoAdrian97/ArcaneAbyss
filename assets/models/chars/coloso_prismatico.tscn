@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/coloso_prismatico.glb" id="1_dcj0x"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/coloso_prismatico_albedo.png" id="2_5w6ea"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/coloso_prismatico_orm.png" id="3_urmd2"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/coloso_prismatico_emis.png" id="4_lydm3"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/coloso_prismatico_normal.png" id="5_iy5y1"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/coloso_prismatico_anims.res" id="6_c5o8n"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_01fip"]
+cull_mode = 2
+albedo_texture = ExtResource("2_5w6ea")
+metallic = 1.0
+metallic_texture = ExtResource("3_urmd2")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_urmd2")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 4.0
+emission_texture = ExtResource("4_lydm3")
+normal_enabled = true
+normal_texture = ExtResource("5_iy5y1")
+ao_enabled = true
+ao_texture = ExtResource("3_urmd2")
+
+[node name="coloso_prismatico" type="Node3D" unique_id=2014150035]
+metadata/cuerpo_nuevo = true
+
+[node name="modelo" parent="." unique_id=3303318 instance=ExtResource("1_dcj0x")]
+transform = Transform3D(0.86, 0, 0, 0, 0.86, 0, 0, 0, 0.86, 0, 0, 0)
+
+[node name="coloso_prismatico" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(3303318, 1409048707) index="0" unique_id=391533042]
+surface_material_override/0 = SubResource("StandardMaterial3D_01fip")
+
+[node name="placa_1" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(3303318, 1409048707) index="1" unique_id=450866073]
+surface_material_override/0 = SubResource("StandardMaterial3D_01fip")
+
+[node name="placa_2" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(3303318, 1409048707) index="2" unique_id=1339849386]
+surface_material_override/0 = SubResource("StandardMaterial3D_01fip")
+
+[node name="placa_3" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(3303318, 1409048707) index="3" unique_id=1007085500]
+surface_material_override/0 = SubResource("StandardMaterial3D_01fip")
+
+[node name="placa_4" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(3303318, 1409048707) index="4" unique_id=489421189]
+surface_material_override/0 = SubResource("StandardMaterial3D_01fip")
+
+[node name="placa_5" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(3303318, 1409048707) index="5" unique_id=1587491869]
+surface_material_override/0 = SubResource("StandardMaterial3D_01fip")
+
+[node name="placa_6" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(3303318, 1409048707) index="6" unique_id=691030657]
+surface_material_override/0 = SubResource("StandardMaterial3D_01fip")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(3303318, 1409048707) index="7" unique_id=744042119]
+bone_name = "handslot.r"
+bone_idx = 14
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(3303318, 1409048707) index="8" unique_id=2122225258]
+bone_name = "handslot.l"
+bone_idx = 9
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=841297018]
+libraries/ = ExtResource("6_c5o8n")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=189105735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, -1.45)
+
+[node name="centro" type="Marker3D" parent="." unique_id=1840535347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+
+[editable path="modelo"]

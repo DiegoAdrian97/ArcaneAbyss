@@ -14,6 +14,7 @@ armor = 25.0
 resists = Dictionary[StringName, float]({&"oscuridad": 40.0, &"gravedad": 35.0, &"arcano": -20.0})
 boss = false
 elite_allowed = true
+scene_path = "res://assets/models/chars/guardian_coloso_vacio.tscn"
 move_speed = 1.4
 run_speed = 2.18
 sight_range = 15.0

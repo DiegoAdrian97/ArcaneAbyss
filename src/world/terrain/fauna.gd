@@ -27,7 +27,6 @@ var _flight_time := 0.0
 var _crossing := 0.0
 var _heading := Vector3.FORWARD
 
-static var _bird: ArrayMesh
 
 
 func _ready() -> void:
@@ -296,41 +295,16 @@ func _herd(g: Dictionary, player: Vector2, delta: float) -> void:
 
 # ------------------------------------------------------------------ aves y mariposas
 
-static func _wings() -> ArrayMesh:
-	if _bird != null:
-		return _bird
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var tri := func(a: Array, b: Array, c: Array) -> void:
-		for q: Array in [a, b, c]:
-			st.set_uv(Vector2(q[1], 0))
-			st.set_color(Color.WHITE)
-			st.add_vertex(q[0])
-	# Cuerpo: dos rombos cruzados, cola y pico.
-	for up: Vector3 in [Vector3(0, 0.075, 0), Vector3(0.06, 0, 0)]:
-		tri.call([Vector3(0, 0, -0.2), 0.0], [up, 0.0], [-up, 0.0])
-		tri.call([Vector3(0, 0, 0.2), 0.0], [-up, 0.0], [up, 0.0])
-	tri.call([Vector3(0, 0.01, 0.12), 0.0], [Vector3(-0.06, 0, 0.32), 0.0], [Vector3(0.06, 0, 0.32), 0.0])
-	for s: float in [-1.0, 1.0]:
-		var root := [Vector3(s * 0.02, 0.02, -0.09), 0.02]
-		var back := [Vector3(s * 0.02, 0.02, 0.1), 0.02]
-		var mid := [Vector3(s * 0.24, 0.02, -0.12), 0.5]
-		var mid_b := [Vector3(s * 0.22, 0.02, 0.08), 0.5]
-		var tip := [Vector3(s * 0.5, 0.02, 0.03), 1.0]
-		tri.call(root, mid, back)
-		tri.call(back, mid, mid_b)
-		tri.call(mid, tip, mid_b)
-	st.generate_normals()
-	_bird = st.commit()
-	return _bird
+static func _wings(model := "ave") -> ArrayMesh:
+	return Props.mesh(model, FaunaChica.MODELS) as ArrayMesh
 
 
-func _swarm(count: int, glow: float) -> MultiMeshInstance3D:
+func _swarm(count: int, glow: float, model := "ave") -> MultiMeshInstance3D:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true
 	mm.use_custom_data = true
-	mm.mesh = _wings()
+	mm.mesh = _wings(model)
 	mm.instance_count = count
 	mm.custom_aabb = AABB(Vector3(-60, -20, -60), Vector3(120, 80, 120))
 	var mmi := MultiMeshInstance3D.new()
@@ -406,7 +380,7 @@ func _flutter(player: Vector2, delta: float) -> void:
 			_butterflies.visible = false
 		return
 	if _butterflies == null:
-		_butterflies = _swarm(14, 0.06)
+		_butterflies = _swarm(14, 0.06, "mariposa")
 		add_child(_butterflies)
 		for i in 14:
 			_butterflies.multimesh.set_instance_color(i, [Color(0.95, 0.72, 0.2), Color(0.85, 0.88, 0.95), Color(0.35, 0.5, 0.9), Color(0.9, 0.42, 0.2)][i % 4])

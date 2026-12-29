@@ -11,6 +11,8 @@ const SEEN := 3
 
 static var _print: Mesh
 static var _blood: Mesh
+static var _print_skin: Material
+static var _blood_skin: Material
 var _marks: Array[Node3D] = []
 var _lies: Array = []
 var _beast: Enemy
@@ -33,12 +35,10 @@ func path() -> Array[Vector2]:
 
 func build() -> void:
 	if _print == null:
-		_print = BoxMesh.new()
-		(_print as BoxMesh).size = Vector3(0.2, 0.02, 0.3)
-		(_print as BoxMesh).material = Props.material(Color("2a1a10"), 0.0)
-		_blood = BoxMesh.new()
-		(_blood as BoxMesh).size = Vector3(0.45, 0.025, 0.35)
-		(_blood as BoxMesh).material = Props.material(Color("8e0c0c"), 0.6)
+		_print = Props.mesh("huella_bestia")
+		_blood = Props.mesh("sangre")
+		_print_skin = Props.material(Color("2a1a10"), 0.0)
+		_blood_skin = Props.material(Color("8e0c0c"), 0.6)
 	for mark in _marks:
 		mark.queue_free()
 	_marks.clear()
@@ -66,11 +66,13 @@ func _track(at: Vector2, heading: Vector2, bleeding: bool) -> Node3D:
 	for side: float in [-0.18, 0.18]:
 		var print_mesh := MeshInstance3D.new()
 		print_mesh.mesh = _print
+		print_mesh.material_override = _print_skin
 		print_mesh.position = Vector3(side, 0.03, side * 1.2)
 		mark.add_child(print_mesh)
 	if bleeding:
 		var drop := MeshInstance3D.new()
 		drop.mesh = _blood
+		drop.material_override = _blood_skin
 		drop.position = Vector3(0.45, 0.03, 0.2)
 		mark.add_child(drop)
 	put(mark, ground(at))

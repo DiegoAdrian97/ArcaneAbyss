@@ -1,5 +1,6 @@
 extends RefCounted
 ## Armaduras ligadas a los huesos en pose de reposo. Una superficie por atuendo.
+const ELITE_SCALE := 1.12
 const FINISH := "res://src/enemies/regalia.gdshader"
 const HUES := {
 	"guardian":["293445","d2a159","ff812c"], "espectro":["242038","adc6dc","7cfaff"],
@@ -34,7 +35,8 @@ static func release() -> void:
 	grain = null
 
 static func dress(root: Node3D, d: EnemyDefinition) -> void:
-	if d.boss:
+	# los cuerpos nuevos (tools/arte/criaturas) ya vienen vestidos: esto es solo para los viejos
+	if d.boss or root.has_meta(&"cuerpo_nuevo"):
 		return
 	var sk := root.find_child("Skeleton3D",true,false) as Skeleton3D
 	if not sk or sk.find_bone("head") < 0 or sk.find_bone("chest") < 0:
@@ -105,6 +107,12 @@ static func weather(root: Node3D, uid: StringName) -> void:
 
 static func promote(root: Node3D, d: EnemyDefinition) -> void:
 	if d.boss:
+		return
+	if root.has_meta(&"cuerpo_nuevo"): # la élite es más grande y trae piezas propias
+		var crown := root.find_child("elite", true, false) as MeshInstance3D
+		if crown and not crown.visible:
+			crown.visible = true
+			root.scale *= ELITE_SCALE
 		return
 	var detail := root.find_child("Insignias",true,false) as MeshInstance3D
 	if not detail:

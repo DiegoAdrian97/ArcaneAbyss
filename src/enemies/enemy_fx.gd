@@ -256,33 +256,23 @@ static func shatter(ctx: Node3D, kind: StringName, direction: Vector3, height :=
 		return 0
 	var key := "chunk_" + kind
 	if not _bits.has(key):
-		var mesh := VfxLib.mesh(&"rock" if kind == &"piedra" else (&"shard" if kind == &"cristal" else &"ico")).duplicate() as Mesh
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = DEBRIS[kind][0]
-		mat.roughness = 0.25 if kind == &"cristal" else 0.9
-		if kind == &"cristal":
-			mat.emission_enabled = true
-			mat.emission = DEBRIS[kind][0]
-		for i in mesh.get_surface_count():
-			if mesh is ArrayMesh:
-				(mesh as ArrayMesh).surface_set_material(i, fade_near(mat))
-		if mesh is PrimitiveMesh:
-			(mesh as PrimitiveMesh).material = fade_near(mat)
-		_bits[key] = mesh
+		var col: Color = DEBRIS[kind][0]
+		var glow := 0.6 if kind == &"cristal" else 0.0
+		var rough := 0.25 if kind == &"cristal" else 0.9
+		_bits[key] = [Rotos.mate(col, rough, glow), Rotos.mate(col.darkened(0.35), rough, glow * 0.5)]
+	var mats: Array = _bits[key]
+	var pieces := Rotos.trozos(kind)
 	var holder := root_of(ctx)
 	var room := CHUNKS_MAX - ctx.get_tree().get_node_count_in_group(&"escombros")
 	var count := clampi(room, 0, 8)
 	for i in count:
-		var c := Chunk.new()
-		c.mesh = _bits[key]
-		c.add_to_group(&"escombros")
+		var mesh: Mesh = pieces[randi() % pieces.size()][0]
 		var size := randf_range(0.06, 0.15) * clampf(height / 1.7, 0.6, 2.0)
-		c.scale = Vector3.ONE * size
-		c.floor_y = ctx.global_position.y + size * 0.5
-		c.velocity = direction.normalized() * randf_range(0.5, 2.5) + Vector3(randf_range(-1.8, 1.8), randf_range(1.0, 4.0), randf_range(-1.8, 1.8))
-		c.spin = Vector3(randf_range(-9, 9), randf_range(-9, 9), randf_range(-9, 9))
-		holder.add_child(c)
-		c.global_position = ctx.global_position + Vector3(randf_range(-0.25, 0.25), randf_range(0.3, 0.9) * height, randf_range(-0.25, 0.25))
+		var half := mesh.get_aabb().get_longest_axis_size() * 0.5
+		var at := ctx.global_position + Vector3(randf_range(-0.25, 0.25), randf_range(0.3, 0.9) * height, randf_range(-0.25, 0.25))
+		var vel := direction.normalized() * randf_range(0.5, 2.5) + Vector3(randf_range(-1.8, 1.8), randf_range(1.0, 4.0), randf_range(-1.8, 1.8))
+		Rotos.pedazo(holder, mesh, mats[0], mats[1], at, Basis.from_euler(Vector3(randf() * TAU, randf() * TAU, 0)),
+			size / maxf(half, 0.01), ctx.global_position.y + size * 0.5, vel)
 	return count
 
 static func ground_point(world: World3D, pos: Vector3, depth: float = 30.0) -> Vector3:

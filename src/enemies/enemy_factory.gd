@@ -178,12 +178,17 @@ static func ready_for(id: StringName) -> bool:
 		paths.append(WEAPON % def.atuendo.arma)
 	return Streaming.ready(paths)
 
+## Jefes sin modelo propio: usan el de un pariente, nunca el maniquí de primitivas.
+const STAND_IN := {&"coloso_prismatico": "guardian_coloso", &"coloso_lunar": "guardian_coloso", &"gran_inquisidor": "sacerdote_orden",
+	&"archimaga_selene": "adepto_circulo", &"primer_arcanista": "hechicero"}
+
 static func _model_path(def: EnemyDefinition) -> String:
 	if def.id == &"invocador_viuda" and not def.boss and def.scene_path.is_empty():
 		return MODEL % "invocador"
 	var base := String(def.id)
 	for suffix: String in ["_pantano", "_hielo", "_vacio"]:
 		base = base.trim_suffix(suffix)
+	base = STAND_IN.get(def.id, base)
 	for path: String in [def.scene_path, MODEL % def.id, MODEL % base]:
 		if path != "" and (_scenes.has(path) or ResourceLoader.exists(path)):
 			return path

@@ -23,29 +23,16 @@ func on_phase(p: int) -> void:
 	var hp := BRAZIER_HP
 	for side: float in [-1.0, 1.0]:
 		var v := Node3D.new()
-		var bowl := MeshInstance3D.new()
-		var cm := CylinderMesh.new()
-		cm.top_radius = 0.7
-		cm.bottom_radius = 0.35
-		cm.height = 1.3
-		var m := StandardMaterial3D.new()
-		m.albedo_color = Color(0.2, 0.15, 0.12)
-		cm.material = m
-		bowl.mesh = cm
-		bowl.position.y = 0.65
-		v.add_child(bowl)
+		v.add_child(Piezas.nodo(&"brasero_custodio"))
+		var iron := Rotos.mate(Color(0.2, 0.15, 0.12), 0.6, 0.0, "hierro")
+		Rotos.marcar(v, &"placa", iron, Rotos.mate(Color(0.5, 0.2, 0.08), 0.9, 0.8))
 		var fire := OmniLight3D.new()
 		fire.light_color = Color(1.0, 0.45, 0.1)
 		fire.omni_range = 7.0
 		fire.light_energy = 2.5
 		fire.position.y = 1.8
 		v.add_child(fire)
-		var flame := MeshInstance3D.new()
-		var sm := SphereMesh.new()
-		sm.radius = 0.4
-		sm.height = 1.1
-		sm.material = EnemyFx.glow_material(Color(1.0, 0.4, 0.05), 4.0, 0.85)
-		flame.mesh = sm
+		var flame := Piezas.nodo(&"llama", {&"brillo": EnemyFx.glow_material(Color(1.0, 0.4, 0.05), 4.0, 0.85)})
 		flame.position.y = 1.65
 		v.add_child(flame)
 		var pos := EnemyFx.ground_point(get_world_3d(), home + Vector3(side * arena_radius * 0.45, 0, 0))

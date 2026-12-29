@@ -39,6 +39,8 @@ class Creature:
         self.light = None                        # color de la luz del núcleo (hex)
         self.tint = None                         # emisivo en grises teñido desde el material (hex)
         self.anims_of = None                     # variantes: comparten la AnimationLibrary del base
+        # cuerpo nuevo: variantes {nombre: {mats, muestra, oculta}} y nodos apagados en la base
+        self.variantes, self.apagados, self.propio = {}, [], False
 
     def body(self, *a, **kw):
         b = sdf.Body(*a, **kw)
@@ -133,8 +135,36 @@ class Rig:
 
 
 # ------------------------------------------------------------------ construcción
-def build(c):
-    t0 = time.time()
+def skinned(rig, V, W, D, pos):
+    """Malla deformada por una pose (LBS), en espacio de construcción."""
+    out = np.zeros_like(V)
+    total = np.zeros(len(V))
+    for n in rig.names:
+        w = np.array([x.get(n, 0.0) for x in W]) if not isinstance(W, dict) else W.get(n)
+        if w is None or not w.any():
+            continue
+        i = rig.ix[n]
+        out += w[:, None] * (pos[i] + (V - rig.head[i]) @ D[i].T)
+        total += w
+    return out / total[:, None]
+
+
+def pose_of(rig, clip, k):
+    """Cuadro k de un clip -> (D en ejes de mundo, posiciones) por hueso."""
+    D, pos = [None] * len(rig.names), [None] * len(rig.names)
+    for i, n in enumerate(rig.names):
+        p = rig.parent[i]
+        tr = clip["tracks"][n]
+        Rb = np.array(Quaternion(tr["q"][k]).to_matrix())
+        Dp = D[p] if p >= 0 else np.eye(3)
+        D[i] = Dp @ rig.R[i] @ Rb @ rig.R[i].T
+        loc = np.array(tr["p"][k]) if tr.get("p") is not None else np.zeros(3)
+        pos[i] = (pos[p] + Dp @ (rig.head[i] - rig.head[p]) if p >= 0 else rig.head[i]) + Dp @ rig.R[i] @ loc
+    return D, pos
+
+
+def geometry(c):
+    """SDF -> malla baja + pesos (sin UV ni texturas). -> (ob, grids, part, F, W, V)."""
     V, F, part, W, smooth_f, mslot = [], [], [], [], [], []
     grids = {}
     off = 0
@@ -162,6 +192,11 @@ def build(c):
         mslot += [1 if s.veil else 0] * len(s.F)
         off += len(s.V)
     V = np.vstack(V)
+    times = {}                      # el decimado deja aletas dobles (dos caras iguales): se van las dos
+    for f in F:
+        times[frozenset(f)] = times.get(frozenset(f), 0) + 1
+    keep = [i for i, f in enumerate(F) if len(set(f)) == len(f) and times[frozenset(f)] == 1]
+    F, part, smooth_f, mslot = ([x[i] for i in keep] for x in (F, part, smooth_f, mslot))
 
     ob = new_obj(c.id, V, F)
     me = ob.data
@@ -172,6 +207,30 @@ def build(c):
     me.polygons.foreach_set("use_smooth", smooth_f)
     me.attributes.new("part", "INT", "FACE").data.foreach_set("value", np.array(part, np.int32))
     me.set_sharp_from_angle(angle=math.radians(58))
+    # para apoyar la caída en el piso: la z mínima de lo que se ve en la base, con pesos agrupados por hueso
+    shown = np.ones(len(V), bool)
+    names = [b.name for b in c.bodies] + [s.name for s in c.sheets]
+    for f, p in zip(F, part):
+        if ":" in names[p] and not names[p].startswith("quita"):
+            shown[f] = False
+    idx = np.nonzero(shown)[0][::3]
+    sample, sw = V[idx], [W[i] for i in idx]
+    by_bone = {}
+    for k, w in enumerate(sw):
+        for n, x in w.items():
+            by_bone.setdefault(n, np.zeros(len(idx)))[k] = x
+    rig_of = {}
+
+    def ground(D, pos):
+        return float(skinned(rig_of["rig"], sample, by_bone, D, pos)[:, 2].min())
+    c.ground, c.rig_of = ground, rig_of
+    return ob, grids, np.array(part), F, W, V
+
+
+def build(c):
+    t0 = time.time()
+    ob, grids, part, F, W, V = geometry(c)
+    me = ob.data
     bpy.context.view_layer.objects.active = ob
     ob.select_set(True)
     bpy.ops.object.mode_set(mode="EDIT")
@@ -179,7 +238,15 @@ def build(c):
     bpy.ops.uv.smart_project(angle_limit=math.radians(62), island_margin=0.0025)
     bpy.ops.object.mode_set(mode="OBJECT")
 
-    maps = bake(c, ob, grids, np.array(part))
+    maps = bake(c, ob, grids, part)
+    base = dict(c.mats)
+    size = c.tex
+    for name, var in c.variantes.items():  # misma malla y UV: solo cambian color y luces
+        c.mats = dict(base, **var["mats"])
+        c.tex = var.get("tex", size)  # las variantes pueden pintar más chico (memoria)
+        other = bake(c, ob, grids, part)
+        maps.update({f"{name}_{k}": other[k] for k in ("albedo", "emis") if k in other})
+    c.mats, c.tex = base, size
     print(f"  pintado {time.time() - t0:.0f}s", flush=True)
 
     arm = armature(c)
@@ -251,7 +318,8 @@ def bake(c, ob, grids, part):
 
     # AO desde la unión de todos los cuerpos
     ao_b = sdf.Body("ao", 0.022, 0, "x")
-    ao_b.prims = [p for b in c.bodies for p in b.prims if not (p.sub and p.k == 0)]
+    ao_b.prims = [p for b in c.bodies if ":" not in b.name or b.name.startswith("quita") for p in b.prims
+                  if not (p.sub and p.k == 0)]
     ao_g = ao_b.grid(voxel=max(0.018, c.centre[2] / 70), pad=0.25) if ao_b.prims else None
 
     size = c.tex
@@ -327,7 +395,7 @@ def bake(c, ob, grids, part):
                 nor[idx] = ts * 0.5 + 0.5
 
     out = {}
-    for name, data, sz in (("albedo", alb, size), ("normal", nor, size), ("orm", orm, size // 2), ("emis", emi, size // 2)):
+    for name, data, sz in (("albedo", alb, size), ("normal", nor, getattr(c, "normal_tex", size)), ("orm", orm, size // 2), ("emis", emi, size // 2)):
         if name == "emis" and emi.max() < 0.02:
             continue
         img = np.zeros((size, size, 3), np.float32)
@@ -343,13 +411,13 @@ def save_png(path, img):
     cv2.imwrite(path, (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)[..., ::-1], [cv2.IMWRITE_PNG_COMPRESSION, 7])
 
 
-def write_import(path, normal):
+def write_import(path, normal, alta=True):
     if os.path.exists(path + ".import"):
         return
     open(path + ".import", "w").write(
         '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[deps]\n\nsource_file="res://%s"\n\n[params]\n\n'
-        'compress/mode=2\ncompress/high_quality=true\nmipmaps/generate=true\ncompress/normal_map=%d\n'
-        'detect_3d/compress_to=0\n' % (os.path.relpath(path, ROOT), 1 if normal else 2))
+        'compress/mode=2\ncompress/high_quality=%s\nmipmaps/generate=true\ncompress/normal_map=%d\n'
+        'detect_3d/compress_to=0\n' % (os.path.relpath(path, ROOT), "true" if alta else "false", 1 if normal else 2))
 
 
 # ------------------------------------------------------------------ preview
@@ -500,8 +568,12 @@ def export(c, ob, arm, maps, clips, tris):
     os.makedirs(OUT, exist_ok=True)
     for k, img in maps.items():
         p = f"{OUT}/{c.id}_{k}.png"
+        # c.ligero: normal a la mitad; las variantes van en BC1 y con el brillo a la mitad (memoria de video)
+        var = k.split("_")[0] in c.variantes
+        if getattr(c, "ligero", False) and (k == "normal" or (var and k.endswith("emis"))):
+            img = cv2.resize(img, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
         save_png(p, img)
-        write_import(p, k == "normal")
+        write_import(p, k.endswith("normal"), not (getattr(c, "ligero", False) and var))
     R = Matrix.Rotation(math.pi, 4, "Z")  # frente -Y -> +Y (Godot -Z)
     off = Vector(c.offset)
     T = R @ Matrix.Translation(-off)
@@ -523,7 +595,9 @@ def export(c, ob, arm, maps, clips, tris):
                               export_image_format="NONE", export_def_bones=False, export_skins=True)
     gd = lambda p: [round(float(-p[0]), 4), round(float(p[2]), 4), round(float(p[1]), 4)]  # construcción -> Godot
     attach = {n: [b, gd(Vector(p) - off)] for n, (b, p) in c.attach.items()}
-    meta = dict(attach=attach, light=c.light, tint=c.tint, anims_of=c.anims_of, id=c.id, tris=tris, emis=c.emis_energy, veil=c.veil, maps=sorted(maps), hands=list(c.hands),
+    meta = dict(luces={n: v["luz"] for n, v in c.variantes.items() if "luz" in v}, propio=c.propio, apagados=c.apagados,
+                variantes={n: dict(muestra=v.get("muestra", []), oculta=v.get("oculta", [])) for n, v in c.variantes.items()},
+                attach=attach, light=c.light, tint=c.tint, anims_of=c.anims_of, id=c.id, tris=tris, emis=c.emis_energy, veil=c.veil, maps=sorted(maps), hands=list(c.hands),
                 mouth=gd(Vector(c.mouth) - off), centre=gd(Vector(c.centre) - off),
                 core=gd(Vector(c.core) - off) if c.core else None,
                 core_bone=c.core_bone if c.core else None,

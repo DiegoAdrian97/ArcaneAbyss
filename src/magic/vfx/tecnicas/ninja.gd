@@ -122,10 +122,8 @@ static func _arco(clave: String, de: float, a: float, radio: float, ancho: float
 	return _cinta(clave, func(t: float) -> Vector2: return Vector2.from_angle(lerpf(de, a, t)) * radio, ancho, 36)
 
 static func _estrella(puntas: int, hondo: float) -> Mesh:
-	var pts := []
-	for k in puntas * 2:
-		pts.append(Vector2.from_angle(TAU * k / (puntas * 2.0)) * (0.5 if k % 2 == 0 else 0.5 * hondo))
-	return _poli("estrella%d_%d" % [puntas, int(hondo * 100)], pts)
+	return Piezas.efecto("ni_estrella%d_%d" % [puntas, roundi(hondo * 100)])
+
 
 static func _sierra() -> Mesh:
 	var pts := []
@@ -135,18 +133,20 @@ static func _sierra() -> Mesh:
 	return _poli("sierra", pts)
 
 static func _kunai() -> Mesh:
-	return _poli("kunai", [Vector2(0.5, 0), Vector2(0.14, 0.14), Vector2(0.0, 0.03), Vector2(-0.3, 0.03), Vector2(-0.36, 0.09),
-		Vector2(-0.5, 0), Vector2(-0.36, -0.09), Vector2(-0.3, -0.03), Vector2(0.0, -0.03), Vector2(0.14, -0.14)])
+	return Piezas.efecto(&"ni_kunai")
+
 
 static func _aguja() -> Mesh:
-	return _poli("aguja", [Vector2(0.5, 0), Vector2(0.2, 0.03), Vector2(-0.5, 0.012), Vector2(-0.5, -0.012), Vector2(0.2, -0.03)])
+	return Piezas.efecto(&"ni_aguja")
+
 
 static func _hoja() -> Mesh:
-	return _poli("hoja", [Vector2(0.5, 0), Vector2(0.18, 0.2), Vector2(-0.2, 0.22), Vector2(-0.5, 0), Vector2(-0.2, -0.22), Vector2(0.18, -0.2)])
+	return Piezas.efecto(&"ni_hoja")
+
 
 static func _pluma() -> Mesh:
-	return _poli("pluma", [Vector2(0.5, 0), Vector2(0.2, 0.11), Vector2(-0.06, 0.08), Vector2(-0.12, 0.15), Vector2(-0.3, 0.07),
-		Vector2(-0.5, 0.01), Vector2(-0.3, -0.04), Vector2(0.1, -0.09)])
+	return Piezas.efecto(&"ni_pluma")
+
 
 static func _tarjeta() -> Mesh:
 	return _poli("tarjeta", [Vector2(-0.5, 0.2), Vector2(0.5, 0.2), Vector2(0.5, -0.2), Vector2(-0.5, -0.2)])
@@ -155,7 +155,8 @@ static func _cuadro() -> Mesh:
 	return _poli("cuadro", [Vector2(-0.5, -0.5), Vector2(0.5, -0.5), Vector2(0.5, 0.5), Vector2(-0.5, 0.5)])
 
 static func _esquirla() -> Mesh:
-	return _poli("esquirla", [Vector2(0.5, 0), Vector2(-0.5, 0.18), Vector2(-0.34, -0.16)])
+	return Piezas.efecto(&"ni_esquirla")
+
 
 static func _eslabon() -> Mesh:
 	return _cinta("eslabon", func(t: float) -> Vector2: return Vector2(cos(t * TAU) * 0.5, sin(t * TAU) * 0.3), 0.22, 16)

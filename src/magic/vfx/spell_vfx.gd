@@ -573,6 +573,12 @@ static func shatter(pos: Vector3) -> void:
 	var n := _spawn(VfxNode.new(1.2), pos)
 	VfxElements.burst(n, &"hielo", 1.1, 2, false)
 	VfxParticles.add(n, &"ice_bits", &"hielo", 1.8, 0.4, 1.5, true)
+	# El caparazón se parte en lajas de verdad.
+	var ice := EnemyFx.fade_near(EnemyFx.glow_material(Color(0.6, 0.85, 1.0), 1.0, 0.6))
+	var core := EnemyFx.fade_near(EnemyFx.glow_material(Color(0.8, 0.95, 1.0), 1.6, 0.8))
+	var base := floor_y(pos, 3.0)
+	Rotos.soltar(n.get_parent(), &"hielo", Transform3D(Basis.from_scale(Vector3.ONE * 0.6), pos), ice, core,
+		pos.y - 1.2 if is_nan(base) else base)
 
 static func death(element: StringName, pos: Vector3) -> void:
 	VfxWorld.death(_spawn(VfxNode.new(1.8), pos), element)

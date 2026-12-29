@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/espectro_velado.glb" id="1_eu6v1"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/espectro_velado_vacio_albedo.png" id="2_vvilb"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/espectro_velado_orm.png" id="3_cyrvl"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/espectro_velado_vacio_emis.png" id="4_6y2ea"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/espectro_velado_normal.png" id="5_lstng"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/espectro_velado_anims.res" id="6_w5fwj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2dnnq"]
+cull_mode = 2
+albedo_texture = ExtResource("2_vvilb")
+metallic = 1.0
+metallic_texture = ExtResource("3_cyrvl")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_cyrvl")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 3.2
+emission_texture = ExtResource("4_6y2ea")
+normal_enabled = true
+normal_texture = ExtResource("5_lstng")
+ao_enabled = true
+ao_texture = ExtResource("3_cyrvl")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bbphp"]
+transparency = 4
+cull_mode = 2
+albedo_color = Color(1, 1, 1, 0.76)
+albedo_texture = ExtResource("2_vvilb")
+metallic = 1.0
+metallic_texture = ExtResource("3_cyrvl")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_cyrvl")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 3.2
+emission_texture = ExtResource("4_6y2ea")
+normal_enabled = true
+normal_texture = ExtResource("5_lstng")
+ao_enabled = true
+ao_texture = ExtResource("3_cyrvl")
+
+[node name="espectro_velado_vacio" type="Node3D" unique_id=1888289690]
+metadata/cuerpo_nuevo = true
+
+[node name="modelo" parent="." unique_id=1374873973 instance=ExtResource("1_eu6v1")]
+
+[node name="campanero" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1374873973, 1414889664) index="0" unique_id=782095770]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_2dnnq")
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1374873973, 1414889664) index="1" unique_id=270075431]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_2dnnq")
+
+[node name="espectro_velado" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1374873973, 1414889664) index="2" unique_id=762840588]
+surface_material_override/0 = SubResource("StandardMaterial3D_2dnnq")
+surface_material_override/1 = SubResource("StandardMaterial3D_bbphp")
+
+[node name="hielo" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1374873973, 1414889664) index="3" unique_id=1529202980]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_2dnnq")
+
+[node name="nocturno" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1374873973, 1414889664) index="4" unique_id=1118662903]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_2dnnq")
+
+[node name="pantano" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1374873973, 1414889664) index="5" unique_id=138894401]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_2dnnq")
+
+[node name="quita_brazo" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1374873973, 1414889664) index="6" unique_id=2067588317]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_2dnnq")
+
+[node name="quita_corona" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1374873973, 1414889664) index="7" unique_id=622250347]
+surface_material_override/0 = SubResource("StandardMaterial3D_2dnnq")
+
+[node name="vacio" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1374873973, 1414889664) index="8" unique_id=159182769]
+surface_material_override/0 = SubResource("StandardMaterial3D_2dnnq")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1374873973, 1414889664) index="9" unique_id=1136789951]
+bone_name = "handslot.r"
+bone_idx = 27
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1374873973, 1414889664) index="10" unique_id=1520952450]
+bone_name = "handslot.l"
+bone_idx = 22
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1514707428]
+libraries/ = ExtResource("6_w5fwj")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=682692391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, -0.34)
+
+[node name="centro" type="Marker3D" parent="." unique_id=1916106538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+
+[editable path="modelo"]

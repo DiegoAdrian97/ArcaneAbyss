@@ -83,6 +83,7 @@ func _place_rooms() -> void:
 		var room := RoomCatalog.scene(r.template).instantiate() as RoomTemplate
 		room.transform = room_transform(r)
 		holder.add_child(room)
+		Sondas.mark(room, AABB(Vector3.ZERO, Vector3(room.size.x * RoomTemplate.CELL, room.height, room.size.y * RoomTemplate.CELL)))
 		var used: Array = []
 		for l: Dictionary in layout.links:
 			if l.a == r.id:

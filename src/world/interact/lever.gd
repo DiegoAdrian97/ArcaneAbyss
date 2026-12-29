@@ -10,10 +10,10 @@ func _setup() -> void:
 	use_sound = &"palanca"
 	prompt = "Accionar palanca"
 	use_size = Vector3(0.8, 1.4, 0.8)
-	add_child(Props.box(Vector3(0.4, 0.3, 0.3), Color(0.3, 0.3, 0.32), Vector3(0, 0.6, 0)))
+	Props.add_mesh(self, "palanca_base")
 	_handle = Node3D.new()
 	_handle.position = Vector3(0, 0.7, 0)
-	_handle.add_child(Props.box(Vector3(0.08, 0.6, 0.08), Color(0.5, 0.35, 0.2), Vector3(0, 0.3, 0)))
+	Props.add_mesh(_handle, "palanca_mango")
 	_handle.rotation.x = 0.7 if is_done() else -0.7
 	add_child(_handle)
 	enabled = not is_done()
@@ -23,7 +23,10 @@ func _use(_player: Node) -> bool:
 		return false
 	mark_done()
 	enabled = false
-	_handle.rotation.x = 0.7
+	if is_inside_tree():
+		Props.play_clip(self, &"palanca", func(k: float) -> void: _handle.rotation.x = lerpf(-0.7, 0.7, k))
+	else:
+		_handle.rotation.x = 0.7
 	var door := get_node_or_null(target) as ShortcutDoor
 	if door:
 		door.open()

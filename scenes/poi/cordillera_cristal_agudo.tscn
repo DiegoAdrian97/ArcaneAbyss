@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/build/poi_cordillera_cristal.gd" id="1_ay6rp"]
+[ext_resource type="Shader" path="res://assets/shaders/haz.gdshader" id="2_7frm5"]
+[ext_resource type="PackedScene" path="res://assets/models/nat/cristal_gigante.glb" id="3_edjdo"]
+[ext_resource type="Script" path="res://src/world/interact/shrine.gd" id="4_6fuo1"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="5_rllkd"]
+[ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="6_ag2ns"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kttkf"]
+render_priority = 0
+shader = ExtResource("2_7frm5")
+shader_parameter/color = Color(0.3, 0.85, 1, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_va7ey"]
+material = SubResource("ShaderMaterial_kttkf")
+size = Vector2(2.52, 45)
+
+[node name="CordilleraCristalAgudo" type="Node3D" unique_id=1852329912]
+
+[node name="cristal_3" type="Area3D" parent="." unique_id=1972769928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.20559692, -2)
+script = ExtResource("1_ay6rp")
+target_tone = 4
+uid = &"cordillera/cristal_3"
+quest_id = &"cristal_afinar"
+
+[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=1184407581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 26.705597, -2)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_va7ey")
+
+[node name="cristal_gigante" parent="." unique_id=1400023908 instance=ExtResource("3_edjdo")]
+transform = Transform3D(0.27972448, 0, 0.3524971, 0, 0.45, 0, -0.3524971, 0, 0.27972448, 6.972885, -0.14631653, 4.266617)
+
+[node name="cristal_gigante2" parent="." unique_id=1916993272 instance=ExtResource("3_edjdo")]
+transform = Transform3D(-0.52426857, 0, 0.077733316, 0, 0.53, 0, -0.077733316, 0, -0.52426857, -5.9134827, -0.23696136, -0.8266678)
+
+[node name="cristal_gigante3" parent="." unique_id=363458148 instance=ExtResource("3_edjdo")]
+transform = Transform3D(0.2242215, 0, -0.56729597, 0, 0.61, 0, 0.56729597, 0, 0.2242215, 4.940613, -0.1767044, -9.439949)
+
+[node name="santuario_agudo" type="Area3D" parent="." unique_id=854630864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.57889557, 4)
+script = ExtResource("4_6fuo1")
+shrine_name = "Santuario del Cristal Agudo"
+uid = &"cordillera/santuario_agudo"
+
+[node name="Zona_cristal_agudo" type="Area3D" parent="." unique_id=14739646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+script = ExtResource("5_rllkd")
+reach_id = &"cristal_agudo"
+size = Vector3(24, 14, 24)
+title = "El Cristal Agudo"
+
+[node name="Spawner_agudo" type="Node3D" parent="." unique_id=233851853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.25618744, 6)
+script = ExtResource("6_ag2ns")
+spawner_id = &"cordillera/agudo"
+enemy_ids = Array[StringName]([&"espectro_hielo", &"hechicero_hielo", &"guardian_hielo"])
+count = 4
+level_min = 27
+level_max = 28

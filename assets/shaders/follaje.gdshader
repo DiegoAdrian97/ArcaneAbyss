@@ -1,6 +1,9 @@
 shader_type spatial;
-render_mode cull_disabled, specular_disabled, world_vertex_coords;
+render_mode cull_disabled, world_vertex_coords; // sin reflejo de ambiente: SPECULAR = 0; el brillo sale de light()
 #include "res://assets/shaders/comun.gdshaderinc"
+// RG normal de las nervaduras, B rugosidad, A grosor (tools/arte/texturas/relieve.py).
+uniform sampler2D relieve_tex : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform bool con_relieve = false;
 // Leaf cards: alpha scissor, translucency, wind by COLOR.a, rounded normals, per-instance hue.
 
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -18,6 +21,7 @@ varying vec3 w_pos;
 varying float up_leaf;
 varying flat vec3 instance_tint;
 varying float interior;
+varying float brillo_cera;
 
 void vertex() {
 	vec3 root = MODEL_MATRIX[3].xyz;
@@ -73,9 +77,22 @@ void fragment() {
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}
+	// De cerca: nervaduras, brillo ceroso y luz según el grosor. Desde 25 m, como siempre.
+	brillo_cera = 0.0;
+	float grosor_luz = 1.0;
+	vec2 d1 = dFdx(UV), d2 = dFdy(UV);
+	float cerca = con_relieve ? 1.0 - smoothstep(16.0, 25.0, length(VERTEX)) : 0.0;
+	if (cerca > 0.0) {
+		vec4 r = textureGrad(relieve_tex, UV, d1, d2);
+		NORMAL = relieve_normal(NORMAL, ejes_uv(dFdx(VERTEX), dFdy(VERTEX), d1, d2, NORMAL), r.rg, 0.8 * cerca);
+		rough = mix(rough, r.b, cerca);
+		grosor_luz = mix(1.0, mix(1.4, 0.55, r.a), cerca);
+		brillo_cera = cerca * (1.0 - cover);
+	}
 	ALBEDO = alb;
 	ROUGHNESS = mix(rough, 0.5, g_humedad);
-	BACKLIGHT = translucidez * (1.0 - cover) * (0.64 + 0.36 * interior + 0.22 * tips);
+	SPECULAR = 0.0;
+	BACKLIGHT = translucidez * grosor_luz * (1.0 - cover) * (0.64 + 0.36 * interior + 0.22 * tips);
 	// Fake sky fill so the shaded side of a canopy keeps its leaf shapes.
 	AO = 1.0;
 }
@@ -87,4 +104,11 @@ void light() {
 	back = back * back * back;
 	float shade = LIGHT_IS_DIRECTIONAL ? mix(0.22, 1.0, ATTENUATION) : ATTENUATION;
 	DIFFUSE_LIGHT += LIGHT_COLOR / PI * (wrap * shade + BACKLIGHT * (0.25 + back * 2.5) * (LIGHT_IS_DIRECTIONAL ? mix(0.4, 1.0, ATTENUATION) : ATTENUATION));
+	if (brillo_cera > 0.0) {
+		vec3 h = normalize(LIGHT + VIEW);
+		float e = mix(4.0, 60.0, 1.0 - ROUGHNESS);
+		float fres = 0.04 + 0.96 * pow(1.0 - clamp(dot(VIEW, h), 0.0, 1.0), 5.0);
+		SPECULAR_LIGHT += LIGHT_COLOR / PI * pow(clamp(dot(NORMAL, h), 0.0, 1.0), e) * (e + 8.0) / 8.0 * fres
+			* clamp(dot(NORMAL, LIGHT), 0.0, 1.0) * ATTENUATION * brillo_cera;
+	}
 }

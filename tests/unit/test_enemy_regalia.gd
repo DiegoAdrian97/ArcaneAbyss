@@ -6,6 +6,10 @@ func test_wardrobe() -> void:
 		if d.boss:
 			continue
 		var model := EnemyFactory._model(d,1.85)
+		if model.has_meta(&"cuerpo_nuevo"):
+			count += 1
+			model.free()
+			continue
 		var kit := model.find_child("Insignias",true,false) as MeshInstance3D
 		var label := String(d.id)
 		ok(kit != null,label + " equipado")

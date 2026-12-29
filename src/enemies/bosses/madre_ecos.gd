@@ -29,7 +29,11 @@ func _on_spell(spec: SpellSpec, caster: Combatant) -> void:
 func spawn_echoes(_a: Dictionary) -> void:
 	var count := 1 + phase + (1 if alternate else 0)
 	for i in mini(count, 3):
-		var v := EnemyPlaceholder.build(def, 1.6)
+		var v := EnemyFactory._model(def, 1.6) # un eco es ella en chico
+		v.scale = Vector3.ONE * (1.6 * def.model_scale / float(get_meta(&"height", 4.0)))
+		for ap: AnimationPlayer in v.find_children("*", "AnimationPlayer", true, false):
+			if ap.has_animation(&"idle"):
+				ap.autoplay = "idle"
 		for m in EnemyFx.meshes(v):
 			m.transparency = 0.55
 		var pos := arena_point(TAU * i / 3.0 + rng.randf(), arena_radius * 0.5)

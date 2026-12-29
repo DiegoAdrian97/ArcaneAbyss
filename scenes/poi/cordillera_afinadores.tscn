@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/env/ruinas/columna_a.glb" id="1_blaaa"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ruinas/columna_b.glb" id="2_psjm7"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ruinas/columna_caida.glb" id="3_tpit8"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ruinas/altar_antiguo.glb" id="4_m6gan"]
+[ext_resource type="PackedScene" path="res://assets/models/env/ruinas/arco.glb" id="5_ciilu"]
+[ext_resource type="Script" path="res://src/world/interact/inscription.gd" id="6_8tldx"]
+[ext_resource type="Script" path="res://src/world/interact/chest.gd" id="7_xsxn1"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="8_oshqc"]
+[ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="9_btst7"]
+
+[node name="CordilleraAfinadores" type="Node3D" unique_id=158305466]
+
+[node name="columna_a" parent="." unique_id=1307759211 instance=ExtResource("1_blaaa")]
+transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, -4, 1.8837662, -4)
+
+[node name="columna_b" parent="." unique_id=1917015430 instance=ExtResource("2_psjm7")]
+transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 5.80027, 1.2790079, -4.3372955)
+
+[node name="columna_caida" parent="." unique_id=76731894 instance=ExtResource("3_tpit8")]
+transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 5.0377502, -0.030004764, 7.822624)
+
+[node name="altar_antiguo" parent="." unique_id=1708074288 instance=ExtResource("4_m6gan")]
+transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, -2.21595, 0.98073584, -1.5972824)
+
+[node name="arco" parent="." unique_id=886316927 instance=ExtResource("5_ciilu")]
+transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 0, 1.9743195, -8)
+
+[node name="regla_afinadores" type="Area3D" parent="." unique_id=279715574]
+transform = Transform3D(0.7648422, 0, 0.64421767, 0, 1, 0, -0.64421767, 0, 0.7648422, -2.561203, -0.56394535, 0.45729065)
+script = ExtResource("6_8tldx")
+title = "Regla de los afinadores"
+text = "Un cristal por cada cosa que no queremos que caiga. El grave sostiene la nieve, el medio la roca, el agudo el cielo."
+uid = &"cordillera/regla_afinadores"
+
+[node name="secreto_afinadores" type="Area3D" parent="." unique_id=1367752345]
+transform = Transform3D(-0.6092985, 0, -0.7929409, 0, 1, 0, 0.7929409, 0, -0.6092985, 7, 0.7787552, -7)
+script = ExtResource("7_xsxn1")
+tier = "oculto"
+level = 28
+hidden = true
+uid = &"cordillera/secreto_afinadores"
+
+[node name="Zona_casa_afinadores" type="Area3D" parent="." unique_id=1585367856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+script = ExtResource("8_oshqc")
+reach_id = &"casa_afinadores"
+size = Vector3(24, 12, 24)
+title = "Casa de los Afinadores"
+
+[node name="Spawner_afinadores" type="Node3D" parent="." unique_id=606836673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -1.4359589, 8)
+script = ExtResource("9_btst7")
+spawner_id = &"cordillera/afinadores"
+enemy_ids = Array[StringName]([&"hechicero_hielo", &"guardian_hielo", &"espectro_hielo"])
+level_min = 28
+level_max = 29

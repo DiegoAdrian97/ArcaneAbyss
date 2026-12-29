@@ -9,6 +9,7 @@ uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap;
 uniform sampler2D orm_tex : filter_linear_mipmap;
 uniform sampler2D mascara_tex : hint_default_black, filter_linear_mipmap;
 
+global uniform float g_metal;
 instance uniform vec4 tela : source_color = vec4(0.25, 0.25, 0.25, 1.0);
 instance uniform vec4 ribete : source_color = vec4(0.25, 0.25, 0.25, 1.0);
 instance uniform vec4 brillo : source_color = vec4(0.0);
@@ -64,7 +65,11 @@ void fragment() {
 	ROUGHNESS = clamp(mix(orm.g, max(orm.g, 0.78), cloth) - 0.09 * trim, 0.12, 1.0);
 	float rim = 1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);
 	ALBEDO *= 1.0 + 0.16 * cloth * rim * rim;
-	METALLIC = orm.b * 0.75; // bajo techo no hay cielo que reflejar: metal puro se ve negro
+	METALLIC = orm.b * mix(0.75, 0.95, g_metal); // sin sondas, el metal puro se ve negro
+	// El metal horneado oscuro sube al rango real (lineal) cuando hay qué reflejar.
+	float claro = dot(ALBEDO, vec3(0.2126, 0.7152, 0.0722));
+	ALBEDO = mix(ALBEDO, min(ALBEDO * mix(2.8, 1.0, smoothstep(0.08, 0.45, claro)), vec3(0.95)), orm.b * g_metal);
+	ALBEDO = clamp(ALBEDO, vec3(0.02), vec3(0.95));
 	NORMAL_MAP = texture(normal_tex, UV).rgb;
 	vec3 glow = irisado > 0.0 ? r : brillo.rgb;
 	EMISSION = glow * (m.g * l * l * brillo.a);

@@ -1,7 +1,7 @@
 class_name FaunaChica
 extends Node3D
 ## Bichos chicos cerca del jugador: liebres, ardillas y sapos que huyen; cuervos en bandada, patos en el
-## agua y murciélagos de noche. Mallas simples, un MultiMesh por especie y tope fijo.
+## agua y murciélagos de noche. Cuerpos de Blender, un MultiMesh por especie y tope fijo.
 
 enum Kind { LIEBRE, ARDILLA, SAPO, CUERVO, PATO, MURCIELAGO }
 
@@ -9,6 +9,8 @@ const COUNT: Array[int] = [4, 4, 6, 9, 5, 10]
 const SCARE: Array[float] = [10.0, 8.0, 3.5, 13.0, 8.0, 0.0]
 const SPEED: Array[float] = [8.0, 4.5, 2.2, 7.0, 3.0, 6.0]
 const FAR := 70.0
+const MODELS := "res://assets/models/fauna/%s.glb"
+const NAMES: Array[String] = ["liebre", "ardilla", "sapo", "cuervo", "pato", "murcielago"]
 
 var data: TerrainData
 var _groups: Dictionary[int, Dictionary] = {} ## Kind -> {node, animals}
@@ -18,7 +20,7 @@ var _tick := 0.0
 var _time := 0.0
 
 static var _meshes: Dictionary[int, ArrayMesh] = {}
-static var _mat: StandardMaterial3D
+static var _mat: ShaderMaterial
 
 
 ## Hacia dónde escapa: lejos del jugador, con un quiebre. ZERO = tranquilo.
@@ -106,10 +108,9 @@ func _spawn(kind: int, home: Vector2) -> Dictionary:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	var flyer := kind == Kind.CUERVO or kind == Kind.MURCIELAGO
-	if flyer:
-		mm.use_colors = true
-		mm.use_custom_data = true
-	mm.mesh = Fauna._wings() if flyer else _mesh(kind)
+	mm.use_colors = flyer
+	mm.use_custom_data = true
+	mm.mesh = _mesh(kind)
 	mm.instance_count = COUNT[kind]
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = mm
@@ -192,61 +193,21 @@ func _move(kind: int, player: Vector2, delta: float) -> void:
 		a.at = at
 		var frame := Transform3D(Basis.from_euler(Vector3(pitch, a.yaw, 0)).scaled(Vector3.ONE * size), Vector3(at.x, y, at.y))
 		mm.set_instance_transform(i, frame)
-		if mm.use_custom_data:
+		if not mm.use_colors:
+			mm.set_instance_custom_data(i, Color(float(a.phase) / TAU, 1.0 if running else 0.0, 0.0, 0.0))
+		else:
 			var flying: bool = kind == Kind.MURCIELAGO or float(a.up) > 0.1
 			mm.set_instance_custom_data(i, Color(i * 0.17, 1.2 if flying else 0.0, 0.0 if flying else 1.0, 0.6 if kind == Kind.MURCIELAGO else 0.22))
 		i += 1
 
 
-## Cuerpo, cabeza y detalles con bolas achatadas y color por vértice.
+## Cuerpo modelado en Blender (tools/arte/objetos.py). Los de tierra se mueven en bicho.gdshader; las alas, en ave.
 static func _mesh(kind: int) -> ArrayMesh:
-	if _meshes.has(kind):
-		return _meshes[kind]
-	if _mat == null:
-		_mat = StandardMaterial3D.new()
-		_mat.vertex_color_use_as_albedo = true
-		_mat.roughness = 0.95
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var blob := func(at: Vector3, r: Vector3, color: Color) -> void:
-		var ball := SphereMesh.new()
-		ball.radius = 1.0
-		ball.height = 2.0
-		ball.radial_segments = 8
-		ball.rings = 4
-		var arrays := ball.get_mesh_arrays()
-		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
-		for i: int in arrays[Mesh.ARRAY_INDEX]:
-			st.set_color(color)
-			st.set_normal((normals[i] / r).normalized())
-			st.add_vertex(at + verts[i] * r)
-	var fur := Color("8a6a48")
-	match kind:
-		Kind.LIEBRE:
-			blob.call(Vector3(0, 0.17, 0.02), Vector3(0.11, 0.13, 0.19), fur)
-			blob.call(Vector3(0, 0.3, -0.17), Vector3(0.08, 0.08, 0.09), fur)
-			blob.call(Vector3(-0.035, 0.45, -0.15), Vector3(0.022, 0.12, 0.035), fur.darkened(0.2))
-			blob.call(Vector3(0.035, 0.45, -0.15), Vector3(0.022, 0.12, 0.035), fur.darkened(0.2))
-			blob.call(Vector3(0, 0.2, 0.22), Vector3(0.06, 0.06, 0.05), Color("e8e0d0"))
-		Kind.ARDILLA:
-			var red := Color("9a4a22")
-			blob.call(Vector3(0, 0.09, 0.0), Vector3(0.06, 0.07, 0.11), red)
-			blob.call(Vector3(0, 0.17, -0.1), Vector3(0.048, 0.048, 0.055), red)
-			blob.call(Vector3(0, 0.2, 0.14), Vector3(0.045, 0.14, 0.07), red.lightened(0.15))
-		Kind.SAPO:
-			var green := Color("46622c")
-			blob.call(Vector3(0, 0.05, 0.0), Vector3(0.09, 0.055, 0.11), green)
-			blob.call(Vector3(-0.045, 0.1, -0.07), Vector3.ONE * 0.026, Color("c8b040"))
-			blob.call(Vector3(0.045, 0.1, -0.07), Vector3.ONE * 0.026, Color("c8b040"))
-			blob.call(Vector3(-0.09, 0.025, 0.06), Vector3(0.04, 0.025, 0.07), green.darkened(0.2))
-			blob.call(Vector3(0.09, 0.025, 0.06), Vector3(0.04, 0.025, 0.07), green.darkened(0.2))
-		_:
-			blob.call(Vector3(0, 0.08, 0.02), Vector3(0.13, 0.11, 0.21), Color("6a5440"))
-			blob.call(Vector3(0, 0.25, -0.15), Vector3(0.07, 0.075, 0.08), Color("1f5a3a"))
-			blob.call(Vector3(0, 0.17, -0.12), Vector3(0.04, 0.09, 0.045), Color("6a5440"))
-			blob.call(Vector3(0, 0.23, -0.25), Vector3(0.035, 0.018, 0.06), Color("d89a20"))
-			blob.call(Vector3(0, 0.14, 0.22), Vector3(0.05, 0.035, 0.07), Color("e0d8c8"))
-	st.set_material(_mat)
-	_meshes[kind] = st.commit()
+	if not _meshes.has(kind):
+		var found := Props.mesh(NAMES[kind], MODELS) as ArrayMesh
+		if kind != Kind.CUERVO and kind != Kind.MURCIELAGO:
+			if _mat == null:
+				_mat = MaterialLibrary.shader_material("bicho")
+			found.surface_set_material(0, _mat)
+		_meshes[kind] = found
 	return _meshes[kind]

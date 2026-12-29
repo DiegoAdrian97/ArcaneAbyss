@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/adepto_anillo.glb" id="1_uasig"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/adepto_anillo_albedo.png" id="2_0ufan"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/adepto_anillo_orm.png" id="3_sgxtv"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/adepto_anillo_emis.png" id="4_4t4ku"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/adepto_anillo_normal.png" id="5_3s1rp"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/adepto_anillo_anims.res" id="6_oldqm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gdc5e"]
+cull_mode = 2
+albedo_texture = ExtResource("2_0ufan")
+metallic = 1.0
+metallic_texture = ExtResource("3_sgxtv")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_sgxtv")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 4.5
+emission_texture = ExtResource("4_4t4ku")
+normal_enabled = true
+normal_texture = ExtResource("5_3s1rp")
+ao_enabled = true
+ao_texture = ExtResource("3_sgxtv")
+
+[node name="adepto_anillo" type="Node3D" unique_id=490178846]
+metadata/cuerpo_nuevo = true
+
+[node name="modelo" parent="." unique_id=682926560 instance=ExtResource("1_uasig")]
+
+[node name="adepto_anillo" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(682926560, 63260165) index="0" unique_id=573285339]
+surface_material_override/0 = SubResource("StandardMaterial3D_gdc5e")
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(682926560, 63260165) index="1" unique_id=1651670763]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_gdc5e")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(682926560, 63260165) index="2" unique_id=1299387278]
+bone_name = "handslot.r"
+bone_idx = 15
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(682926560, 63260165) index="3" unique_id=1140609276]
+bone_name = "handslot.l"
+bone_idx = 10
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1251844655]
+libraries/ = ExtResource("6_oldqm")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=1839123192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.42, -0.4)
+
+[node name="centro" type="Marker3D" parent="." unique_id=622938465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)
+
+[editable path="modelo"]

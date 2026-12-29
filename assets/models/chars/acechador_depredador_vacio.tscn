@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/acechador_depredador.glb" id="1_n1lo6"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/acechador_depredador_vacio_albedo.png" id="2_u2e0w"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/acechador_depredador_orm.png" id="3_eomrl"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/acechador_depredador_vacio_emis.png" id="4_t3nnl"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/acechador_depredador_normal.png" id="5_p8fgv"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/acechador_depredador_anims.res" id="6_0nj03"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sfvbd"]
+cull_mode = 2
+albedo_texture = ExtResource("2_u2e0w")
+metallic = 1.0
+metallic_texture = ExtResource("3_eomrl")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_eomrl")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 5.0
+emission_texture = ExtResource("4_t3nnl")
+normal_enabled = true
+normal_texture = ExtResource("5_p8fgv")
+ao_enabled = true
+ao_texture = ExtResource("3_eomrl")
+
+[node name="acechador_depredador_vacio" type="Node3D" unique_id=698018803]
+metadata/cuerpo_nuevo = true
+
+[node name="modelo" parent="." unique_id=1802770116 instance=ExtResource("1_n1lo6")]
+
+[node name="acechador_depredador" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1802770116, 1569057113) index="0" unique_id=152485187]
+surface_material_override/0 = SubResource("StandardMaterial3D_sfvbd")
+
+[node name="colmillo" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1802770116, 1569057113) index="1" unique_id=2035565636]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_sfvbd")
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1802770116, 1569057113) index="2" unique_id=1426130181]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_sfvbd")
+
+[node name="hielo" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1802770116, 1569057113) index="3" unique_id=849984160]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_sfvbd")
+
+[node name="pantano" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1802770116, 1569057113) index="4" unique_id=1053939896]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_sfvbd")
+
+[node name="quita_espinas" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1802770116, 1569057113) index="5" unique_id=289838866]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_sfvbd")
+
+[node name="quita_hoja" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1802770116, 1569057113) index="6" unique_id=60813131]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_sfvbd")
+
+[node name="vacio" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1802770116, 1569057113) index="7" unique_id=1453216198]
+surface_material_override/0 = SubResource("StandardMaterial3D_sfvbd")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1802770116, 1569057113) index="8" unique_id=803977232]
+bone_name = "paw_fr"
+bone_idx = 17
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1802770116, 1569057113) index="9" unique_id=474785076]
+bone_name = "paw_fl"
+bone_idx = 13
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1679875616]
+libraries/ = ExtResource("6_0nj03")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=363184805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79, -1.16)
+
+[node name="centro" type="Marker3D" parent="." unique_id=407282335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.1)
+
+[editable path="modelo"]

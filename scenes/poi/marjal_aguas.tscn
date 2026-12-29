@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/build/poi_marjal_negra.gd" id="1_vduea"]
+
+[node name="MarjalAguas" type="Node3D" unique_id=469440008]
+
+[node name="AguaNegra" type="Area3D" parent="." unique_id=1268748820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182, 7, 46)
+script = ExtResource("1_vduea")
+radius = 17.0
+
+[node name="AguaNegra2" type="Area3D" parent="." unique_id=1173421713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86, 7, -40)
+script = ExtResource("1_vduea")
+radius = 16.0
+
+[node name="AguaNegra3" type="Area3D" parent="." unique_id=1750612420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 7, 40)
+script = ExtResource("1_vduea")

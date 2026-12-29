@@ -27,7 +27,9 @@ var growths: Array[Node3D] = []
 var _style: Array
 var _metal: StandardMaterial3D
 
-static var _wing: ArrayMesh
+const WING := "res://assets/models/bosses/ala.glb"
+const ARM := "res://assets/models/bosses/brazo.glb"
+
 static var _metals: Dictionary = {}
 
 func _init(boss_id: StringName, boss_model: Node3D, model_height: float) -> void:
@@ -40,6 +42,13 @@ func _init(boss_id: StringName, boss_model: Node3D, model_height: float) -> void
 		m.albedo_color = _style[0]
 		m.metallic = 0.55
 		m.roughness = 0.45
+		if GfxQuality.metal_real():
+			# Metal pleno: el tono oscuro sube hasta reflejar, sin perder el color del jefe.
+			m.metallic = 0.95
+			var flat := m.albedo_color.srgb_to_linear()
+			var lift := maxf(1.0, 0.3 / maxf(flat.get_luminance(), 0.01))
+			m.albedo_color = Color(minf(flat.r * lift, 0.9), minf(flat.g * lift, 0.9), minf(flat.b * lift, 0.9)).linear_to_srgb()
+		MaterialLibrary.relieve(m, "hierro", true)
 		_metals[boss_id] = m
 	_metal = _metals[boss_id]
 	_wear()
@@ -71,24 +80,19 @@ func anchor(bone: StringName, at: Vector3) -> Node3D:
 
 func _wear() -> void:
 	var h := height
+	var steel := {&"armadura": _metal}
 	for side: float in [-1.0, 1.0]:
 		var pad := anchor(&"upperarm.l" if side < 0.0 else &"upperarm.r", Vector3(side * h * 0.05, h * 0.035, 0))
-		var dome := BossKit.taper(h * 0.13, h * 0.04, h * 0.09, _metal)
-		dome.rotation.z = -side * 0.45
-		pad.add_child(dome)
-		var spike := BossKit.taper(h * 0.03, 0.0, h * 0.1, _metal, 5)
-		spike.position = Vector3(side * h * 0.05, h * 0.08, 0)
-		spike.rotation.z = -side * 0.6
-		pad.add_child(spike)
+		var plate := Piezas.nodo(&"hombrera", steel)
+		plate.scale = Vector3(side * h, h, h)
+		pad.add_child(plate)
 		armor.append(pad)
-	var chest := anchor(&"chest", Vector3(0, 0, -h * 0.13))
-	var plate := BossKit.taper(h * 0.09, h * 0.15, h * 0.17, _metal, 6)
-	plate.scale.z = 0.35
-	chest.add_child(plate)
-	armor.append(chest)
-	var helm := anchor(&"head", Vector3(0, h * 0.1, 0))
-	helm.add_child(BossKit.taper(h * 0.08, h * 0.02, h * 0.09, _metal, 6))
-	armor.append(helm)
+	for piece: Array in [[&"chest", Vector3(0, 0, -h * 0.13), &"peto"], [&"head", Vector3(0, h * 0.1, 0), &"yelmo"]]:
+		var holder := anchor(piece[0], piece[1])
+		var mi := Piezas.nodo(piece[2], steel)
+		mi.scale = Vector3.ONE * h
+		holder.add_child(mi)
+		armor.append(holder)
 
 ## La armadura se desprende y cae al piso.
 func shed() -> void:
@@ -109,10 +113,13 @@ func shed() -> void:
 		var t := piece.create_tween()
 		t.tween_property(piece, ^"global_position", Vector3(at.origin.x + away.x, floor_y + 0.15, at.origin.z + away.z), 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		t.parallel().tween_property(piece, ^"rotation", Vector3(randf_range(-3, 3), randf_range(-3, 3), randf_range(-3, 3)), 0.55)
-		t.tween_interval(3.0)
-		t.tween_property(piece, ^"scale", Vector3.ONE * 0.01, 0.6)
-		t.tween_callback(piece.queue_free)
+		t.tween_callback(_split.bind(piece, floor_y, clampf(height * model.scale.y * 0.11, 0.08, 0.5))) # al tocar el piso se parte
 	armor.clear()
+
+func _split(piece: Node3D, floor_y: float, size: float) -> void:
+	var dark := Rotos.mate(_metal.albedo_color.darkened(0.5), 0.6)
+	Rotos.soltar(piece.get_parent(), &"placa", Transform3D(Basis.from_scale(Vector3.ONE * size), piece.global_position), _metal, dark, floor_y)
+	piece.queue_free()
 
 func set_phase(p: int) -> void:
 	if p >= 2:
@@ -131,49 +138,33 @@ func _grow(kind: StringName, size: float) -> void:
 		&"cuernos":
 			for side: float in [-1.0, 1.0]:
 				var horn := anchor(&"head", Vector3(side * h * 0.07, h * 0.08, 0))
-				var base := BossKit.taper(h * 0.04, h * 0.026, h * 0.14, _metal, 6)
-				base.position = Vector3(side * h * 0.055, h * 0.03, 0)
-				base.rotation.z = -side * 1.1
-				var tip := BossKit.taper(h * 0.026, 0.0, h * 0.18, lit, 6)
-				tip.position = Vector3(side * h * 0.13, h * 0.12, 0)
-				tip.rotation.z = -side * 0.25
-				horn.add_child(base)
-				horn.add_child(tip)
+				var mi := Piezas.nodo(&"cuerno", {&"armadura": _metal, &"brillo": lit})
+				mi.scale = Vector3(side * h, h, h)
+				horn.add_child(mi)
 				born.append(horn)
 		&"alas":
+			var skin := Rotos.mate(color.darkened(0.55), 0.7, 0.9, "membrana")
 			for side: float in [-1.0, 1.0]:
 				var wing := anchor(&"chest", Vector3(side * h * 0.06, h * 0.05, h * 0.13))
-				var mesh := MeshInstance3D.new()
-				mesh.mesh = _wing_mesh()
-				mesh.material_override = lit
-				mesh.scale = Vector3(side, 1, 1) * h * 0.55
-				mesh.rotation.y = -side * 0.35
-				wing.add_child(mesh)
+				var rig := _rigged(WING, {&"armadura": _metal, &"membrana": skin}, &"abrir", &"aleteo")
+				rig.scale = Vector3(side, 1, 1) * h * 0.55
+				rig.rotation.y = -side * 0.35
+				wing.add_child(rig)
 				born.append(wing)
 		&"cristales":
 			for i in 7:
 				var spot := anchor(&"chest", Vector3((i - 3) * h * 0.06, h * (0.1 - 0.012 * absi(i - 3)), h * 0.1))
 				var gem := BossKit.gem(h * 0.04, h * (0.3 - 0.035 * absi(i - 3)), lit)
 				gem.position.y = h * 0.08
-				gem.rotation = Vector3(0.5, 0, -(i - 3) * 0.2)
+				gem.rotation = Vector3(0.5, i * 0.9, -(i - 3) * 0.2)
 				spot.add_child(gem)
 				born.append(spot)
 		&"brazos":
 			for side: float in [-1.0, 1.0]:
 				var arm := anchor(&"chest", Vector3(side * h * 0.12, -h * 0.05, h * 0.05))
-				var upper := BossKit.taper(h * 0.045, h * 0.03, h * 0.24, _metal, 6)
-				upper.position = Vector3(side * h * 0.1, h * 0.03, 0)
-				upper.rotation.z = -side * 1.2
-				var fore := BossKit.taper(h * 0.032, h * 0.022, h * 0.24, _metal, 6)
-				fore.position = Vector3(side * h * 0.23, -h * 0.02, -h * 0.07)
-				fore.rotation = Vector3(1.0, 0, side * 0.35)
-				arm.add_child(upper)
-				arm.add_child(fore)
-				for c in 3:
-					var claw := BossKit.taper(h * 0.015, 0.0, h * 0.09, lit, 4)
-					claw.position = Vector3(side * h * 0.2 + (c - 1) * h * 0.03, -h * 0.08, -h * 0.19)
-					claw.rotation.x = -2.0
-					arm.add_child(claw)
+				var rig := _rigged(ARM, {&"armadura": _metal, &"brillo": lit}, &"abrir", &"reposo")
+				rig.scale = Vector3(side * h, h, h)
+				arm.add_child(rig)
 				born.append(arm)
 	for n in born:
 		var full := Vector3.ONE * size
@@ -186,20 +177,19 @@ func _grow(kind: StringName, size: float) -> void:
 			n.scale = full * 0.05
 			n.create_tween().tween_property(n, ^"scale", full, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
-## Ala de murciélago: abanico de membrana entre cuatro dedos, hacia +X.
-static func _wing_mesh() -> ArrayMesh:
-	if _wing:
-		return _wing
-	var tips: Array[Vector3] = [Vector3(0.55, 0.75, 0.05), Vector3(1.0, 0.45, 0.12), Vector3(0.9, -0.05, 0.12), Vector3(0.6, -0.45, 0.08), Vector3(0.1, -0.3, 0)]
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in tips.size() - 1:
-		var mid := (tips[i] + tips[i + 1]) * 0.38 # el borde entre dedos se mete hacia adentro
-		for v: Vector3 in [Vector3.ZERO, tips[i], mid, Vector3.ZERO, mid, tips[i + 1], Vector3.ZERO, mid, tips[i], Vector3.ZERO, tips[i + 1], mid]:
-			st.add_vertex(v)
-	st.generate_normals()
-	_wing = st.commit()
-	return _wing
+## Pieza con huesos: se abre una vez y queda viva en bucle, con mezcla entre los dos clips.
+static func _rigged(path: String, materials: Dictionary, first: StringName, idle: StringName) -> Node3D:
+	var rig := (load(path) as PackedScene).instantiate() as Node3D
+	for mi: MeshInstance3D in rig.find_children("*", "MeshInstance3D", true, false):
+		Piezas.vestir(mi, materials)
+	var player := rig.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	player.get_animation(idle).loop_mode = Animation.LOOP_LINEAR
+	player.playback_default_blend_time = 0.3
+	player.autoplay = idle
+	player.ready.connect(func() -> void:
+		player.play(first)
+		player.queue(idle), CONNECT_ONE_SHOT)
+	return rig
 
 func clear() -> void:
 	for n in armor + growths:

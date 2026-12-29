@@ -98,6 +98,7 @@ static func _swap(old: Node3D) -> Node3D:
 
 static func _fill(house: Node3D, trade: String, list: Array, energy: float) -> void:
 	house.set_meta(&"interior", trade)
+	Sondas.mark(house, _inside(house))
 	var root := Node3D.new()
 	root.name = "Interior"
 	house.add_child(root)
@@ -120,6 +121,20 @@ static func _fill(house: Node3D, trade: String, list: Array, energy: float) -> v
 		lamp.distance_fade_begin = 25.0
 		lamp.distance_fade_length = 10.0
 		root.add_child(lamp, true)
+
+
+## Caja de la casa en sus metros locales, un poco metida para que la sonda no vea el exterior.
+static func _inside(house: Node3D) -> AABB:
+	var out := AABB()
+	for n: Node in house.find_children("*", "MeshInstance3D", true, false):
+		var at := Transform3D.IDENTITY
+		var up := n as Node3D
+		while up != house:
+			at = up.transform * at
+			up = up.get_parent() as Node3D
+		var box := at * (n as MeshInstance3D).get_aabb()
+		out = box if out.size == Vector3.ZERO else out.merge(box)
+	return out.grow(-0.25)
 
 
 static func _door(house: Node3D, uid: StringName) -> void:

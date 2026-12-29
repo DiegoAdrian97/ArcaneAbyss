@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/build/poi_cordillera_muro.gd" id="1_86gdy"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/cartel.glb" id="2_gwdxp"]
+[ext_resource type="Script" path="res://src/world/interact/lantern.gd" id="3_jh83c"]
+[ext_resource type="PackedScene" path="res://assets/regions/cordillera/arco_hielo.glb" id="4_1a11j"]
+[ext_resource type="Script" path="res://src/world/interact/shrine.gd" id="5_4alvk"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="6_xgegt"]
+
+[node name="CordilleraPaso" type="Node3D" unique_id=1512541313]
+
+[node name="Muro" type="Node3D" parent="." unique_id=1583623656]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -23, -0.3148079, 0)
+script = ExtResource("1_86gdy")
+flag = &"puerta_este"
+aviso = "La nieve cerró el paso de la Cordillera."
+
+[node name="cartel" parent="." unique_id=1767849457 instance=ExtResource("2_gwdxp")]
+transform = Transform3D(0.3417431, 0, 0.9397934, 0, 1, 0, -0.9397934, 0, 0.3417431, -4, 0.09958267, 8)
+
+[node name="Farol" type="Node3D" parent="." unique_id=534970581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.11327934, -8)
+script = ExtResource("3_jh83c")
+
+[node name="Farol2" type="Node3D" parent="." unique_id=387633333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.15232086, 8)
+script = ExtResource("3_jh83c")
+
+[node name="arco_hielo" parent="." unique_id=177344488 instance=ExtResource("4_1a11j")]
+transform = Transform3D(-0.39433244, 0, 1.0802786, 0, 1.15, 0, -1.0802786, 0, -0.39433244, 10, -0.27539635, 4)
+
+[node name="santuario_paso" type="Area3D" parent="." unique_id=1688578777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.11992264, 10)
+script = ExtResource("5_4alvk")
+shrine_name = "Santuario del Paso"
+uid = &"cordillera/santuario_paso"
+
+[node name="Zona_paso_cordillera" type="Area3D" parent="." unique_id=1690284199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+script = ExtResource("6_xgegt")
+reach_id = &"paso_cordillera"
+size = Vector3(34, 14, 26)
+title = "Paso de la Escarcha"

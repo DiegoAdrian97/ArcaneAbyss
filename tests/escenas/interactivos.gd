@@ -136,6 +136,7 @@ func _test_interactables() -> void:
 	GameSession.set_flag(&"acto1", true)
 	portal.interact(player)
 	ok(routed.is_empty() or RegionDefinition.playable(&"marjal"), "sin región hecha, el portal no manda a la nada")
+	routed.clear() # el Marjal ya existe: el intento anterior también viajó
 	RegionDefinition.story_test = true
 	portal.interact(player)
 	RegionDefinition.story_test = false

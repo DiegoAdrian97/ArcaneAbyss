@@ -14,6 +14,7 @@ armor = 0.0
 resists = Dictionary[StringName, float]({})
 boss = false
 elite_allowed = true
+scene_path = "res://assets/models/chars/acechador_depredador.tscn"
 move_speed = 2.5
 run_speed = 4.68
 sight_range = 18.0

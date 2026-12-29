@@ -1,4 +1,5 @@
 global uniform float g_humedad;
+global uniform float g_metal; // 1 = hay sondas o cielo para reflejar
 global uniform float g_nieve;
 global uniform float g_ceniza;
 global uniform float g_musgo;
@@ -108,4 +109,22 @@ vec2 ondas(vec3 w, float puddle) {
 		sum += d / len * ring;
 	}
 	return sum * puddle * g_niebla.a;
+}
+
+// Ejes de la textura en espacio de vista a partir de las derivadas: no hace falta TANGENT.
+// Devuelve (gradiente de u, gradiente de v), perpendiculares a la normal.
+mat3 ejes_uv(vec3 dp1, vec3 dp2, vec2 d1, vec2 d2, vec3 n) {
+	vec3 a = cross(dp2, n);
+	vec3 b = cross(n, dp1);
+	float det = dot(dp1, a);
+	det = abs(det) < 1e-12 ? 1e-12 : det;
+	return mat3((a * d1.x + b * d2.x) / det, (a * d1.y + b * d2.y) / det, n);
+}
+
+// Relieve de un mapa normal (convención OpenGL) sin tangentes.
+vec3 relieve_normal(vec3 n, mat3 e, vec2 nm, float fuerza) {
+	vec2 t = (nm * 2.0 - 1.0) * fuerza;
+	vec3 u = e[0] * inversesqrt(max(dot(e[0], e[0]), 1e-12));
+	vec3 v = e[1] * inversesqrt(max(dot(e[1], e[1]), 1e-12));
+	return normalize(n + u * t.x - v * t.y);
 }

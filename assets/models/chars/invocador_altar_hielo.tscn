@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/invocador_altar.glb" id="1_6ffg5"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/invocador_altar_hielo_albedo.png" id="2_tssxx"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/invocador_altar_orm.png" id="3_6g7t1"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/invocador_altar_hielo_emis.png" id="4_8e77t"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/invocador_altar_normal.png" id="5_04c68"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/invocador_altar_anims.res" id="6_dkcd1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lt3ix"]
+cull_mode = 2
+albedo_texture = ExtResource("2_tssxx")
+metallic = 1.0
+metallic_texture = ExtResource("3_6g7t1")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_6g7t1")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 4.5
+emission_texture = ExtResource("4_8e77t")
+normal_enabled = true
+normal_texture = ExtResource("5_04c68")
+ao_enabled = true
+ao_texture = ExtResource("3_6g7t1")
+
+[node name="invocador_altar_hielo" type="Node3D" unique_id=1619500202]
+metadata/cuerpo_nuevo = true
+
+[node name="modelo" parent="." unique_id=1622600217 instance=ExtResource("1_6ffg5")]
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1622600217, 1704568887) index="0" unique_id=781839770]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_lt3ix")
+
+[node name="hielo" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1622600217, 1704568887) index="1" unique_id=1219996299]
+surface_material_override/0 = SubResource("StandardMaterial3D_lt3ix")
+
+[node name="invocador_altar" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1622600217, 1704568887) index="2" unique_id=837592867]
+surface_material_override/0 = SubResource("StandardMaterial3D_lt3ix")
+
+[node name="pantano" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1622600217, 1704568887) index="3" unique_id=1548033521]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_lt3ix")
+
+[node name="quita" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1622600217, 1704568887) index="4" unique_id=507460546]
+surface_material_override/0 = SubResource("StandardMaterial3D_lt3ix")
+
+[node name="vacio" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1622600217, 1704568887) index="5" unique_id=1095745082]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_lt3ix")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1622600217, 1704568887) index="6" unique_id=1481522413]
+bone_name = "handslot.r"
+bone_idx = 19
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1622600217, 1704568887) index="7" unique_id=2003410896]
+bone_name = "handslot.l"
+bone_idx = 14
+
+[node name="nucleo_hueso" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1622600217, 1704568887) index="8" unique_id=1286503817]
+bone_name = "altar"
+bone_idx = 4
+
+[node name="nucleo" type="OmniLight3D" parent="modelo/Armature/Skeleton3D/nucleo_hueso" unique_id=477091674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0125342e-08, 0.3370179, 0.04603164)
+light_color = Color(0.43529412, 0.8784314, 1, 1)
+light_energy = 1.4
+omni_range = 2.2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=164036569]
+libraries/ = ExtResource("6_dkcd1")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=451908123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.62)
+
+[node name="centro" type="Marker3D" parent="." unique_id=2442961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.05)
+
+[editable path="modelo"]

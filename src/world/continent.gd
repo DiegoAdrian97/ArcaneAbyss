@@ -2,7 +2,8 @@ class_name Continent
 extends Node3D
 ## La superficie es un solo mapa: cada región va en su lugar (`RegionDefinition.origin`). La que pisás llega con la
 ## pantalla de carga; las demás se arman detrás, de a pedazos, sin frenar el juego. Lo que falta del continente se ve a lo lejos.
-## shortcut: las dos regiones quedan cargadas siempre; cuando haya más de tres, soltar las que quedaron lejos.
+## Las que quedan lejos se sueltan de a pedazos y se vuelven a armar al acercarse: lo que importa (cofres, muertes,
+## puertas, botín) vive en la partida, no en los nodos.
 
 signal region_ready(id: StringName)
 
@@ -12,10 +13,21 @@ const BUDGET := 0.09 ## parte del cuadro para sumar pedazos de la vecina: a poco
 const SIDES := {&"N": Vector3(0, 0, -1), &"S": Vector3(0, 0, 1), &"O": Vector3(-1, 0, 0), &"E": Vector3(1, 0, 0)}
 const MARGIN := 4.0 ## metros adentro de la otra región para que cuente como haber cruzado
 const EDGE := 7.0 ## Hasta dónde se puede volar antes del borde de tierra.
+## Metros más allá de la distancia de vista: se arma antes de LOAD y se suelta recién pasado DROP.
+const LOAD_MARGIN := 60.0
+const DROP_MARGIN := 180.0
 
 const LOOT := "res://assets/models/env/botin/"
 const Interiores := preload("res://src/world/build/interiores.gd")
 const Batcher := preload("res://src/world/build/batcher.gd")
+const Hlod := preload("res://src/world/lod/hlod.gd")
+const TextureStream := preload("res://src/world/lod/texture_stream.gd")
+
+## El medidor recorre todas: ahí no se suelta ninguna.
+var release_far := Medidor.pedido() == ""
+var textures := TextureStream.new()
+var _streaming := false ## ya se llamó a bring_neighbours
+var _busy := false
 
 var regions: Dictionary[StringName, Region] = {}
 var _held: Dictionary[String, Resource] = {}
@@ -52,13 +64,16 @@ func add(region: Region) -> void:
 		Interiores.furnish(region)
 		for poi: Node3D in _places(region):
 			Batcher.batch(poi)
+			Hlod.build(poi)
 		region.set_meta(&"vestida", true)
+	textures.note(region, region.region_id)
 	regions[region.region_id] = region
 	_fence()
 	QuestPlaces.forget()
 	region_ready.emit(region.region_id)
 
 func _ready() -> void:
+	add_child(textures)
 	if ResourceLoader.exists(FAR_LAND):
 		add_child((load(FAR_LAND) as PackedScene).instantiate())
 
@@ -102,13 +117,88 @@ func height_at(x: float, z: float) -> float:
 			return r.height_at(x, z)
 	return -INF
 
-## Trae las regiones que faltan, una por vez.
+## Metros desde `pos` hasta el cuadrado de una región (0 o menos = adentro).
+static func gap(def: RegionDefinition, pos: Vector3) -> float:
+	return maxf(absf(pos.x - def.origin.x), absf(pos.z - def.origin.z)) - def.half
+
+## Qué conviene hacer: [región a armar, región a soltar] ("" = nada). Histéresis entre los dos márgenes.
+static func plan(defs: Array[RegionDefinition], loaded: Array, keep: StringName, pos: Vector3, view: float) -> Array[StringName]:
+	var out: Array[StringName] = [&"", &""]
+	var nearest := view + LOAD_MARGIN
+	for def in defs:
+		var d := gap(def, pos)
+		if def.id in loaded:
+			if def.id != keep and d > view + DROP_MARGIN:
+				out[1] = def.id
+		elif d < nearest:
+			nearest = d
+			out[0] = def.id
+	return out
+
+static func _view() -> float:
+	return clampf(float(SettingsService.get_value(&"video", &"view_distance")), 240, 600)
+
+## Trae las regiones cercanas que faltan, una por vez.
 func bring_neighbours() -> void:
+	_streaming = true
+	while _busy:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	_busy = true
 	for def in built():
-		if not regions.has(def.id):
+		var p := GameSession.player
+		if not regions.has(def.id) and (not release_far or not is_instance_valid(p) or gap(def, p.global_position) < _view() + LOAD_MARGIN):
 			await _bring(def)
 			if not is_inside_tree():
 				return
+	_busy = false
+
+## Suelta una región de a pedazos, dentro del presupuesto por cuadro.
+func release(id: StringName) -> void:
+	var region: Region = regions.get(id)
+	if region == null:
+		return
+	_busy = true
+	regions.erase(id)
+	textures.forget(id)
+	NavTiles.forget(region)
+	_fence()
+	QuestPlaces.forget()
+	# El cielo es uno solo y puede vivir en la región que se va.
+	for a: Node in region.find_children("*", "Atmosphere", true, false):
+		a.reparent(self)
+	# El botín sigue anotado en la partida: se recrea al volver.
+	if is_instance_valid(World.current) and World.current.continent == self:
+		for drop: Node in World.current.drops.get_children():
+			if drop is LootDrop and LootDrop.place_of((drop as LootDrop).position) == String(id):
+				drop.queue_free()
+	region.set_physics_process(false)
+	region.hide()
+	# Primero las piezas de adentro; el terreno al final, que otros le preguntan la altura.
+	var parts: Array[Node] = []
+	var ground: Node = region.get_node_or_null(^"Terrain")
+	if ground:
+		parts.append(ground)
+	for child in region.get_children():
+		if child != ground:
+			parts.append(child)
+			# Las copias lejanas se van con su lugar, después de los originales que cuelgan de ellas.
+			parts.append_array(child.get_children().filter(func(n: Node) -> bool: return not String(n.name).begins_with("Lejano")))
+	while not parts.is_empty():
+		var start := Time.get_ticks_usec()
+		var budget_us := clampf(get_process_delta_time() * 1e6 * BUDGET, 1500.0, 5000.0)
+		while not parts.is_empty() and Time.get_ticks_usec() - start < budget_us:
+			var piece: Variant = parts.pop_back()
+			if is_instance_valid(piece):
+				(piece as Node).free()
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	var def := Database.get_def(&"region", id) as RegionDefinition
+	region.free()
+	_held.erase(def.scene_path) # con la escena se van el relieve y la vegetación
+	_busy = false
 
 func _bring(def: RegionDefinition) -> void:
 	await _load(def.scene_path)
@@ -205,6 +295,10 @@ func _bring(def: RegionDefinition) -> void:
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return
+		Hlod.build(poi)
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 	region.set_meta(&"vestida", true)
 	add(region)
 
@@ -237,8 +331,14 @@ func _physics_process(delta: float) -> void:
 	var p := GameSession.player
 	if not is_instance_valid(p):
 		return
+	if release_far and _streaming and not _busy:
+		var next := plan(built(), regions.keys(), GameSession.world.region, p.global_position, _view())
+		if next[1] != &"":
+			release(next[1])
+		elif next[0] != &"" and World.stream:
+			_stream_in(next[0])
 	# La vegetación de regiones fuera del plano lejano conserva sus lotes y deja de actualizarse.
-	var view := clampf(float(SettingsService.get_value(&"video", &"view_distance")), 240, 600)
+	var view := _view()
 	for region: Region in regions.values():
 		var offset := (p.global_position - region.global_position).abs()
 		var gap := maxf(offset.x, offset.z) - region.half
@@ -257,6 +357,12 @@ func _physics_process(delta: float) -> void:
 	var off := (p.global_position - origin_of(GameSession.world.region)).abs()
 	if here != &"" and here != GameSession.world.region and regions.has(here) and maxf(off.x, off.z) > Region.half_of(GameSession.world.region) + MARGIN:
 		World.current.enter_region(here)
+
+func _stream_in(id: StringName) -> void:
+	_busy = true
+	await _bring(Database.get_def(&"region", id) as RegionDefinition)
+	if is_inside_tree():
+		_busy = false
 
 ## Pared invisible en cada costado que no da a otra región ya cargada. Si la vecina es más angosta, a los lados del cruce.
 func _fence() -> void:

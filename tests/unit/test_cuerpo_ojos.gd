@@ -72,7 +72,8 @@ func test_charge_orientation() -> void:
 		ok(peak < deg_to_rad(12.0), "carga sin saltos de %s: %.2f grados" % [element, rad_to_deg(peak)])
 		ok(arm.grip.x.y > 0.0 and arm.grip.y.y > 0.0, "palma y pulgar de %s" % element)
 		vm.play(StringName("cast_%s_proyectil" % element), 0.3)
-		ok(arm.keys[0][2] == arm.pos, "lanza desde la carga de %s" % element)
+		# Con clip horneado se mezcla desde la pose soltada; con tabla, la primera clave es esa pose.
+		ok((arm.from_pos if arm.lib != &"" else arm.keys[0][2] as Vector3) == arm.pos, "lanza desde la carga de %s" % element)
 
 func test_wrists() -> void:
 	var vm := _player().viewmodel

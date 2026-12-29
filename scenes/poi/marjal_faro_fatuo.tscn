@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/env/ruinas/columna_a.glb" id="1_uxnrg"]
+[ext_resource type="PackedScene" path="res://assets/models/env/cripta/brasero.glb" id="2_puono"]
+[ext_resource type="Script" path="res://src/gfx/flame_fx.gd" id="3_ywawf"]
+[ext_resource type="Script" path="res://src/gfx/dynamic_light.gd" id="4_wl4ug"]
+[ext_resource type="Shader" path="res://assets/shaders/haz.gdshader" id="5_0w5wm"]
+[ext_resource type="Script" path="res://src/world/interact/chest.gd" id="6_se4og"]
+[ext_resource type="Script" path="res://src/world/build/poi_marjal_fatuo.gd" id="7_l7jyo"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="8_t88yv"]
+[ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="9_7v2p1"]
+[ext_resource type="Script" path="res://src/world/interact/resource_node.gd" id="10_fbw0q"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jwk3v"]
+render_priority = 0
+shader = ExtResource("5_0w5wm")
+shader_parameter/color = Color(0.3, 1, 0.75, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_00drx"]
+material = SubResource("ShaderMaterial_jwk3v")
+size = Vector2(2.88, 40)
+
+[node name="MarjalFaroFatuo" type="Node3D" unique_id=1605681049]
+
+[node name="columna_a" parent="." unique_id=1307759211 instance=ExtResource("1_uxnrg")]
+transform = Transform3D(0.29551965, 0, 0.95533663, 0, 1, 0, -0.95533663, 0, 0.29551965, 5.7320175, -0.14180374, 1.7731171)
+
+[node name="columna_a2" parent="." unique_id=1799004364 instance=ExtResource("1_uxnrg")]
+transform = Transform3D(0.9553364, 0, -0.29552045, 0, 1, 0, 0.29552045, 0, 0.9553364, -1.7731247, -0.13855648, 5.732025)
+
+[node name="columna_a3" parent="." unique_id=1142324157 instance=ExtResource("1_uxnrg")]
+transform = Transform3D(-0.29551962, 0, -0.9553367, 0, 1, 0, 0.9553367, 0, -0.29551962, -5.7320175, -0.11723995, -1.7731171)
+
+[node name="columna_a4" parent="." unique_id=359633579 instance=ExtResource("1_uxnrg")]
+transform = Transform3D(-0.9553364, 0, 0.29552054, 0, 1, 0, -0.29552054, 0, -0.9553364, 1.7731247, -0.20874977, -5.732025)
+
+[node name="brasero" parent="." unique_id=1367805254 instance=ExtResource("2_puono")]
+
+[node name="Llama" type="Node3D" parent="." unique_id=484689646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3000002, 0)
+script = ExtResource("3_ywawf")
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1820231357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8999996, 0)
+light_color = Color(0.3, 1, 0.75, 1)
+light_energy = 3.5
+omni_range = 12.0
+script = ExtResource("4_wl4ug")
+parpadeo = 0.14
+puede_sombra = false
+
+[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=801804356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_00drx")
+
+[node name="fatuo_cofre" type="Area3D" parent="." unique_id=489317470]
+transform = Transform3D(0.6967067, 0, -0.7173561, 0, 1, 0, 0.7173561, 0, 0.6967067, 4, 0.0054340363, -2)
+script = ExtResource("6_se4og")
+tier = "oculto"
+level = 20
+hidden = true
+uid = &"marjal/fatuo_cofre"
+
+[node name="FuegoVerdadero" type="Node3D" parent="." unique_id=935316305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1.0520821, 74)
+script = ExtResource("7_l7jyo")
+path = PackedVector3Array(22, 1.0520821, 74, 16, 0.66675186, 50, 8, 0.66675186, 26, 2, 1.1287632, 4)
+reveals = NodePath("../fatuo_cofre")
+
+[node name="Zona_faro_fatuo" type="Area3D" parent="." unique_id=1666576830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+script = ExtResource("8_t88yv")
+reach_id = &"faro_fatuo"
+size = Vector3(20, 8, 20)
+title = "Faro de los Fatuos"
+
+[node name="Spawner_faro" type="Node3D" parent="." unique_id=706116441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.50665, 10)
+script = ExtResource("9_7v2p1")
+spawner_id = &"marjal/faro"
+enemy_ids = Array[StringName]([&"espectro_pantano", &"invocador_pantano"])
+level_min = 18
+level_max = 20
+radius = 5.0
+
+[node name="recurso_esencia_110_-190" type="Area3D" parent="." unique_id=750506529]
+transform = Transform3D(-0.9905993, 0, 0.13679574, 0, 1, 0, -0.13679574, 0, -0.9905993, -10, 0.023736954, -4)
+script = ExtResource("10_fbw0q")
+kind = "esencia"
+uid = &"marjal/recurso_esencia_110_-190"

@@ -208,9 +208,8 @@ static func _pit(n: VfxNode, body: Node3D, element: StringName, R: float, tier: 
 			VfxWorld._tube(turn, skin, element, Vector3.ZERO, elbow, 0.11 * k),
 			VfxWorld._tube(turn, skin, element, elbow, wrist, 0.075 * k),
 			VfxWorld._tube(turn, skin, element, wrist, palm, 0.1 * k)]
-		for f in 3:
-			var x := (f - 1) * 0.19
-			meshes.append(VfxWorld._tube(turn, skin, element, palm, palm + Vector3(x, 0.3 - absf(x) * 0.3, 0.13) * L, 0.038 * k))
+		var hand := VfxLib.part(turn, &"mano", skin, element, Vector3.ONE * L * 0.85, palm)
+		meshes.append(hand)
 		for mi: MeshInstance3D in meshes:
 			mi.set_instance_shader_parameter(&"body", 0.92)
 		arms.append(arm)

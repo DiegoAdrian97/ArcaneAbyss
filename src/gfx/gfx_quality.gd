@@ -17,24 +17,24 @@ const PRESETS: Dictionary = {
 	"bajo": {"escala": 0.67, "escala_modo": 1, "aa": 1, "sombra_tam": 2048, "sombra_dist": 45.0, "cascadas": 2,
 		"filtro_sombra": 0, "atlas_pos": 2048, "luces_sombra": 1, "ssao": false, "ssao_cal": 0, "ssil": false,
 		"ssr": false, "sdfgi": false, "volumetrica": false, "vol_tam": 48, "vol_prof": 48, "glow": true,
-		"contacto": false, "pasto_densidad": 0.3, "pasto_dist": 25.0, "lod": 4.0, "particulas": 0.4, "decals": 32, "aniso": 2},
+		"contacto": false, "pasto_densidad": 0.3, "pasto_dist": 25.0, "lod": 4.0, "particulas": 0.4, "decals": 32, "aniso": 2, "tex_mb": 96, "sondas": 0, "relieve": false},
 	# MacBook Air M1: mitad de GPU que la GTX 1650 Super, sin ventilador y con la memoria compartida.
 	"mac": {"escala": 0.7, "escala_modo": 4, "aa": 0, "sombra_tam": 2048, "sombra_dist": 50.0, "cascadas": 2,
 		"filtro_sombra": 0, "atlas_pos": 2048, "luces_sombra": 1, "ssao": false, "ssao_cal": 0, "ssil": false,
 		"ssr": false, "sdfgi": false, "volumetrica": false, "vol_tam": 48, "vol_prof": 48, "glow": true,
-		"contacto": false, "pasto_densidad": 0.4, "pasto_dist": 28.0, "lod": 3.0, "particulas": 0.6, "decals": 48, "aniso": 2},
+		"contacto": false, "pasto_densidad": 0.4, "pasto_dist": 28.0, "lod": 3.0, "particulas": 0.6, "decals": 48, "aniso": 2, "tex_mb": 128, "sondas": 0, "relieve": false},
 	"medio": {"escala": 0.77, "escala_modo": 2, "aa": 0, "sombra_tam": 2048, "sombra_dist": 65.0, "cascadas": 2,
 		"filtro_sombra": 2, "atlas_pos": 2048, "luces_sombra": 2, "ssao": true, "ssao_cal": 1, "ssil": false,
 		"ssr": false, "sdfgi": false, "volumetrica": true, "vol_tam": 64, "vol_prof": 48, "glow": true,
-		"contacto": false, "pasto_densidad": 0.6, "pasto_dist": 35.0, "lod": 2.0, "particulas": 0.7, "decals": 64, "aniso": 3},
+		"contacto": false, "pasto_densidad": 0.6, "pasto_dist": 35.0, "lod": 2.0, "particulas": 0.7, "decals": 64, "aniso": 3, "tex_mb": 192, "sondas": 4, "relieve": false},
 	"alto": {"escala": 0.85, "escala_modo": 2, "aa": 0, "sombra_tam": 4096, "sombra_dist": 70.0, "cascadas": 2,
 		"filtro_sombra": 2, "atlas_pos": 4096, "luces_sombra": 4, "ssao": true, "ssao_cal": 2, "ssil": false,
 		"ssr": false, "sdfgi": false, "volumetrica": true, "vol_tam": 80, "vol_prof": 64, "glow": true,
-		"contacto": true, "pasto_densidad": 0.85, "pasto_dist": 45.0, "lod": 1.0, "particulas": 1.0, "decals": 128, "aniso": 4},
+		"contacto": true, "pasto_densidad": 0.85, "pasto_dist": 45.0, "lod": 1.0, "particulas": 1.0, "decals": 128, "aniso": 4, "tex_mb": 384, "sondas": 6, "relieve": true},
 	"ultra": {"escala": 1.0, "escala_modo": 2, "aa": 0, "sombra_tam": 4096, "sombra_dist": 140.0, "cascadas": 4,
 		"filtro_sombra": 3, "atlas_pos": 4096, "luces_sombra": 4, "ssao": true, "ssao_cal": 3, "ssil": true,
 		"ssr": true, "sdfgi": true, "volumetrica": true, "vol_tam": 96, "vol_prof": 96, "glow": true,
-		"contacto": true, "pasto_densidad": 1.0, "pasto_dist": 70.0, "lod": 1.0, "particulas": 1.0, "decals": 256, "aniso": 4},
+		"contacto": true, "pasto_densidad": 1.0, "pasto_dist": 70.0, "lod": 1.0, "particulas": 1.0, "decals": 256, "aniso": 4, "tex_mb": 768, "sondas": 8, "relieve": true},
 }
 ## Orden pedido por el dueño: partículas, sombras lejanas, volumétrica y detalle chico; la resolución recién después
 ## (entre FIRST y el resto); y si con todo al mínimo no alcanza, lo demás.
@@ -86,6 +86,10 @@ func setting(key: String, default: Variant) -> Variant:
 
 func get_value(key: String) -> Variant:
 	return _values.get(key)
+
+
+func metal_real() -> bool:
+	return int(_values["sondas"]) > 0
 
 
 ## `name`: bajo, medio, alto, ultra or auto.
@@ -165,6 +169,9 @@ func _apply_values() -> void:
 	RenderingServer.environment_set_ssil_quality(RenderingServer.ENV_SSIL_QUALITY_LOW, true, 0.5, 2, 50.0, 300.0)
 	RenderingServer.environment_set_volumetric_fog_volume_size(int(_values["vol_tam"]), int(_values["vol_prof"]))
 	RenderingServer.global_shader_parameter_set(&"g_pasto_dist", float(_values["pasto_dist"]))
+	# Metal de verdad solo donde hay sondas de reflejo; sin ellas los shaders usan el valor viejo.
+	RenderingServer.global_shader_parameter_set(&"g_metal", 1.0 if metal_real() else 0.0)
+	RenderingServer.global_shader_parameter_set(&"g_relieve", 1.0 if bool(_values["relieve"]) else 0.0)
 	_cooldown = 1.0
 	changed.emit()
 

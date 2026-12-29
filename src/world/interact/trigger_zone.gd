@@ -16,6 +16,8 @@ func _ready() -> void:
 	collision_layer = 1 << 7
 	collision_mask = 1 << 1
 	add_child(Props.shape(size, Vector3(0, size.y * 0.5, 0)))
+	if reverb == &"cueva":
+		Sondas.mark(self, AABB(Vector3(-size.x * 0.5, 0, -size.z * 0.5), size))
 	body_entered.connect(func(b: Node3D) -> void:
 		if b is Player:
 			enter())

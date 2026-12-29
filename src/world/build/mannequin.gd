@@ -34,33 +34,16 @@ func _ready() -> void:
 	anim.play(clip)
 	anim.advance(0.0)
 	anim.active = false
-	var wood := StandardMaterial3D.new()
-	wood.albedo_color = Color("6b4a30")
-	wood.roughness = 0.75
 	var head := skeleton.get_bone_global_pose(skeleton.find_bone("head")).origin
-	var post := CylinderMesh.new()
-	post.top_radius = 0.035
-	post.bottom_radius = 0.045
-	post.height = head.y
-	_part(post, wood, Vector3(head.x * 0.5, head.y * 0.5, 0.02))
-	var foot := CylinderMesh.new()
-	foot.top_radius = 0.26
-	foot.bottom_radius = 0.3
-	foot.height = 0.05
-	_part(foot, wood, Vector3(0, 0.025, 0))
+	_part("maniqui_poste", Vector3(head.x * 0.5, 0, 0.02)).scale.y = head.y
+	_part("maniqui_base", Vector3.ZERO)
 	if hood or suit.is_empty():
-		var ball := SphereMesh.new()
-		ball.radius = 0.088
-		ball.height = 0.235
-		_part(ball, wood, head + Vector3(0, 0.105, -0.015))
+		_part("maniqui_cabeza", head + Vector3(0, 0.105, -0.015))
 
-func _part(mesh: PrimitiveMesh, mat: Material, at: Vector3) -> void:
-	var mi := MeshInstance3D.new()
-	mi.mesh = mesh
-	mi.material_override = mat
-	mi.position = at
+func _part(model: String, at: Vector3) -> MeshInstance3D:
+	var mi := Props.add_mesh(self, model, at)
 	mi.visibility_range_end = 34.0
-	add_child(mi)
+	return mi
 
 ## Un juego completo de una familia: `tier` 0 sencillo, 4 el más adornado.
 static func common(family: String, tier: int) -> Array[StringName]:

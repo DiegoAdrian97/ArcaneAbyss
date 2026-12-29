@@ -427,36 +427,21 @@ func _tent(p: Node3D, at: Vector2, r: float, h: float, colors: Array) -> void:
 		var p0 := Vector3(cos(a0) * r, 0, sin(a0) * r)
 		var p1 := Vector3(cos(a1) * r, 0, sin(a1) * r)
 		var wall := h * 0.42
-		var st := SurfaceTool.new()
-		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		var up := Vector3(0, wall, 0)
-		var top := Vector3(0, h, 0)
-		var eave := 1.08
-		var tris: Array = [[p0 * eave + up * 0.96, p1 * eave + up * 0.96, (p0 + p1) * 0.22 + Vector3(0, lerpf(wall, h, 0.42), 0)],
-			[p0 * eave + up * 0.96, (p0 + p1) * 0.22 + Vector3(0, lerpf(wall, h, 0.42), 0), p0 * 0.44 + Vector3(0, lerpf(wall, h, 0.42), 0)],
-			[p1 * eave + up * 0.96, p1 * 0.44 + Vector3(0, lerpf(wall, h, 0.42), 0), (p0 + p1) * 0.22 + Vector3(0, lerpf(wall, h, 0.42), 0)],
-			[p0 * 0.44 + Vector3(0, lerpf(wall, h, 0.42), 0), p1 * 0.44 + Vector3(0, lerpf(wall, h, 0.42), 0), top]]
-		var door := i in [int(parts * 0.25) - 1, int(parts * 0.25)]
-		if not door:
-			tris.append_array([[p0 - Vector3(0, 0.4, 0), p1 - Vector3(0, 0.4, 0), p1 + up], [p0 - Vector3(0, 0.4, 0), p1 + up, p0 + up]])
+		var m := kit.material("tela").duplicate() as StandardMaterial3D
+		m.albedo_color = Color(colors[i % 2]).darkened(0.18)
+		m.roughness = 0.95
+		m.resource_name = "lona_" + String(colors[i % 2])
+		var panels: Array[String] = ["carpa_techo"]
+		if not i in [int(parts * 0.25) - 1, int(parts * 0.25)]: # la puerta queda abierta
+			panels.append("carpa_pared")
 			var box := kit.solid(Vector3(p0.distance_to(p1), wall, 0.25))
 			box.position = (p0 + p1) * 0.5
 			box.rotation.y = -(a0 + a1) * 0.5 + PI * 0.5
 			n.add_child(box, true)
-		for t: Array in tris:
-			for v: Vector3 in t:
-				st.add_vertex(v)
-		st.generate_normals()
-		var mi := MeshInstance3D.new()
-		mi.mesh = st.commit()
-		var m := kit.material("tela").duplicate() as StandardMaterial3D
-		m.albedo_color = Color(colors[i % 2]).darkened(0.18)
-		m.roughness = 0.95
-		m.cull_mode = BaseMaterial3D.CULL_DISABLED
-		m.resource_name = "lona_" + String(colors[i % 2])
-		mi.material_override = m
-		mi.name = "Lona"
-		n.add_child(mi, true)
+		for panel in panels:
+			var mi := Props.add_mesh(n, panel, Vector3.ZERO, Vector3(0, -a0, 0), Vector3(r, h, r))
+			mi.material_override = m
+			mi.name = "Lona"
 	n.add_child(kit.cylinder(0.14, 0.12, h + 1.2, "madera_viga"), true)
 	n.add_child(kit.box(Vector3(1.2, 0.5, 0.03), "tela", Vector3(0.65, h + 0.6, 0)), true)
 	n.add_child(kit.solid(Vector3(0.4, h, 0.4)), true)

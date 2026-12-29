@@ -25,6 +25,10 @@ func _use(_player: Node) -> bool:
 	if unlock_flag != &"" and not GameSession.flag(unlock_flag, false) and QuestService.state(&"m10_descenso") == &"":
 		say(locked_text, &"mal")
 		return false
+	if bare and Region.id_of(self) == &"ciudad":
+		SaveService.autosave()
+		Portal.router.call(&"region", &"abismo", &"ciudad")
+		return true
 	UiManager.open(&"expedicion", {"portal": self, "estratos": open_strata(),
 		"modificadores": Database.all(&"modifier"), "profundidad_max": GameSession.world.max_depth + 1})
 	return true

@@ -28,11 +28,7 @@ func start_fight(c: Combatant) -> void:
 	for i in 3:
 		var pos := arena_point(TAU * i / 3.0 + 0.5, arena_radius * 0.75)
 		crystals.append(pos + Vector3.UP * 2.0)
-		var mi := MeshInstance3D.new()
-		var m := PrismMesh.new()
-		m.size = Vector3(1.0, 3.0, 1.0)
-		m.material = EnemyFx.glow_material(Color(0.55, 0.35, 1.0), 1.6, 0.85)
-		mi.mesh = m
+		var mi := Piezas.nodo(&"prisma_coloso", {&"brillo": EnemyFx.glow_material(Color(0.55, 0.35, 1.0), 1.6, 0.85)})
 		mi.position = pos + Vector3.UP * 1.5
 		get_parent().add_child(mi)
 		keep(mi)
@@ -42,11 +38,9 @@ func grow_plates() -> void:
 	if not fighting or is_dead():
 		return
 	for i in PLATE_COUNT - intact_plates():
-		var mi := MeshInstance3D.new()
-		var m := PrismMesh.new()
-		m.size = Vector3(1.1, 1.3, 0.4)
-		m.material = EnemyFx.glow_material(Color(0.45, 0.8, 1.0), 1.4, 0.8)
-		mi.mesh = m
+		var glass := EnemyFx.glow_material(Color(0.45, 0.8, 1.0), 1.4, 0.8)
+		var mi := Piezas.nodo(&"placa_prisma", {&"brillo": glass})
+		Rotos.marcar(mi, &"placa", glass, EnemyFx.glow_material(Color(0.75, 0.95, 1.0), 2.0, 0.9), Vector3(0, -0.65, 0))
 		mi.position.y = 0.65
 		var a := TAU * i / PLATE_COUNT + PI / 4.0
 		var h: float = get_meta(&"height", 4.6)

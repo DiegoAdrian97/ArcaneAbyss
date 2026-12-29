@@ -161,6 +161,7 @@ static func _add(parent: Node3D, mesh: PrimitiveMesh, pos: Vector3, col: Color, 
 	var m := StandardMaterial3D.new()
 	m.albedo_color = col
 	m.roughness = 0.85
+	MaterialLibrary.relieve(m, "cuero", true)
 	if glow > 0.0:
 		m.emission_enabled = true
 		m.emission = col

@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/build/poi_abismo_puente.gd" id="1_bn3bp"]
+[ext_resource type="PackedScene" path="res://assets/models/nat/roca_flotante_a.glb" id="2_flbg3"]
+[ext_resource type="Script" path="res://src/world/build/poi_abismo_salto.gd" id="3_ju2lc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ttln6"]
+size = Vector3(8, 18, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_so5xe"]
+size = Vector3(8, 18, 15.425343)
+
+[node name="AbismoCruces" type="Node3D" unique_id=1072731476]
+
+[node name="Fantasma0" type="Node3D" parent="." unique_id=928161726]
+script = ExtResource("1_bn3bp")
+desde = Vector3(-137.18234, 50, -43.92267)
+hasta = Vector3(-156.37822, 54, -65.860825)
+
+[node name="Fantasma1" type="Node3D" parent="." unique_id=1302428188]
+script = ExtResource("1_bn3bp")
+desde = Vector3(137.4017, 40, -21.431158)
+hasta = Vector3(158.6103, 44, 5.6687226)
+
+[node name="Fantasma2" type="Node3D" parent="." unique_id=795431327]
+script = ExtResource("1_bn3bp")
+desde = Vector3(-92.329926, 54, -127.945015)
+hasta = Vector3(-110.57484, 58, -124.9042)
+
+[node name="Fantasma3" type="Node3D" parent="." unique_id=557589636]
+script = ExtResource("1_bn3bp")
+desde = Vector3(12.291025, 52, -136.84624)
+hasta = Vector3(26.995527, 56, -159.39314)
+
+[node name="SaltoSinPeso0" type="Area3D" parent="." unique_id=1995496283]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 36, 78)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+gravity_space_override = 3
+gravity = 4.8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SaltoSinPeso0" unique_id=1467083755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+shape = SubResource("BoxShape3D_ttln6")
+
+[node name="roca_flotante_a" parent="." unique_id=826930362 instance=ExtResource("2_flbg3")]
+transform = Transform3D(0.1467138, 0.135976, 0.45824185, 0, 0.47934183, -0.1422371, -0.47799066, 0.04173629, 0.14065212, -4.5, 39, 76)
+
+[node name="roca_flotante_a2" parent="." unique_id=538502403 instance=ExtResource("2_flbg3")]
+transform = Transform3D(0.34892288, 0.0073314584, 0.358049, 0, 0.49989522, -0.010235921, -0.35812405, 0.0071430937, 0.34884974, 4.5, 39, 78)
+
+[node name="roca_flotante_a3" parent="." unique_id=1824672738 instance=ExtResource("2_flbg3")]
+transform = Transform3D(-0.4982995, -0.0106750475, -0.0397949, 0, 0.48292637, -0.1295458, 0.04120183, -0.12910521, -0.48128393, -4.5, 39, 80)
+
+[node name="SaltoSinPeso1" type="Area3D" parent="." unique_id=1909755869]
+transform = Transform3D(0.6332383, 0, -0.7739569, 0, 1, 0, 0.7739569, 0, 0.6332383, 95.70885, 44, -143.21634)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+gravity_space_override = 3
+gravity = 4.8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SaltoSinPeso1" unique_id=1987961507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+shape = SubResource("BoxShape3D_so5xe")
+
+[node name="roca_flotante_a4" parent="." unique_id=1576683781 instance=ExtResource("2_flbg3")]
+transform = Transform3D(0.42300946, -0.07353009, -0.25623488, 0, 0.48060304, -0.13791558, 0.26657644, 0.11667919, 0.40659925, 89.772125, 47.5, -142.04083)
+
+[node name="roca_flotante_a5" parent="." unique_id=1407982917 instance=ExtResource("2_flbg3")]
+transform = Transform3D(-0.48674586, 0.0102634225, -0.113899656, 0, 0.49798235, 0.044872858, 0.11436114, 0.043683358, -0.4847817, 100.20885, 48, -143.21634)
+
+[node name="roca_flotante_a6" parent="." unique_id=187453798 instance=ExtResource("2_flbg3")]
+transform = Transform3D(0.3778897, 0.011883455, -0.32719746, 0, 0.49967057, 0.01814749, 0.32741317, -0.013715499, 0.37764072, 92.64558, 48.5, -144.39183)
+
+[node name="silaba_pozo" type="Area3D" parent="." unique_id=1762451728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 36, 71.520004)
+script = ExtResource("3_ju2lc")
+destino = Vector3(-60, 62.2, 90)
+uid = &"abismo/silaba_pozo"
+
+[node name="silaba_pozo_baja" type="Area3D" parent="." unique_id=1071317836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 62, 86)
+script = ExtResource("3_ju2lc")
+destino = Vector3(-60, 36.2, 67.6)
+titulo = "Sílaba que baja"
+uid = &"abismo/silaba_pozo_baja"
+
+[node name="silaba_faro" type="Area3D" parent="." unique_id=1276269542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 44, 68.2)
+script = ExtResource("3_ju2lc")
+destino = Vector3(66, 72.2, 88)
+uid = &"abismo/silaba_faro"
+
+[node name="silaba_faro_baja" type="Area3D" parent="." unique_id=1848201120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 72, 84)
+script = ExtResource("3_ju2lc")
+destino = Vector3(66, 44.2, 64)
+titulo = "Sílaba que baja"
+uid = &"abismo/silaba_faro_baja"

@@ -19,7 +19,11 @@ uniform int acabado = 0; // 1 mampostería
 uniform vec3 tinte : source_color = vec3(1.0);
 uniform float uv_escala = 1.0;
 uniform float rugosidad = 1.0;
-uniform float metal = 0.0;
+uniform float metal = 0.0; // respaldo sin sondas
+uniform vec3 f0 = vec3(0.0); // lineal; > 0 en los metales
+uniform vec3 albedo_medio = vec3(1.0); // promedio lineal de la textura del metal
+uniform float relieve = 0.0; // metros de hundimiento (parallax, solo alto y ultra)
+global uniform float g_relieve;
 uniform float normal_fuerza = 1.0;
 uniform float detalle : hint_range(0.0, 2.0) = 0.7;
 uniform float variacion : hint_range(0.0, 1.0) = 1.0;
@@ -48,15 +52,35 @@ void fragment() {
 	float v_mask = mix(1.0, COLOR.g, vc);
 	float v_wear = COLOR.b * vc * desgaste;
 
-	vec3 albedo = texture(albedo_tex, uv).rgb * tinte;
-	vec3 orm = texture(orm_tex, uv).rgb;
-	vec2 nm = texture(normal_tex, uv).rg;
+	// Las derivadas se toman antes de correr la UV, para que el corrimiento no rompa los mipmaps.
+	vec2 gx = dFdx(uv), gy = dFdy(uv);
+	float lejos = length(VERTEX);
+	if (relieve > 0.0 && g_relieve > 0.5 && lejos < 12.0) {
+		// La oclusión hace de altura: junta = hondo. Ocho pasos como mucho.
+		mat3 ejes = ejes_uv(dFdx(VERTEX), dFdy(VERTEX), gx, gy, NORMAL);
+		vec3 paso_v = -VIEW * (relieve * (1.0 - smoothstep(9.0, 12.0, lejos)) / max(dot(VIEW, NORMAL), 0.25));
+		vec2 paso = vec2(dot(ejes[0], paso_v), dot(ejes[1], paso_v)) / 8.0;
+		float capa = 0.0;
+		for (int i = 0; i < 8; i++) {
+			if (capa >= (1.0 - textureGrad(orm_tex, uv, gx, gy).r) * 1.6) break;
+			uv += paso;
+			capa += 0.125;
+		}
+	}
+	vec3 albedo = textureGrad(albedo_tex, uv, gx, gy).rgb;
+	vec3 orm = textureGrad(orm_tex, uv, gx, gy).rgb;
+	if (f0.r > 0.0 && g_metal > 0.5) {
+		// Color de metal real, con las manchas de la textura como variación.
+		albedo = mix(albedo, min(f0 * clamp(albedo / albedo_medio, vec3(0.35), vec3(1.25)), vec3(1.0)), orm.b);
+	}
+	albedo *= tinte;
+	vec2 nm = textureGrad(normal_tex, uv, gx, gy).rg;
 	float roof = 0.0;
 	if (pizarra.r > 0.0) {
 		roof = smoothstep(alero - 0.24, alero, altura_local);
 		vec3 tiles = texture(teja_albedo, uv).rgb;
 		float value = dot(tiles, vec3(0.2126, 0.7152, 0.0722));
-		albedo = mix(albedo, mix(vec3(value), tiles, 0.2) * pizarra * 1.55, roof);
+		albedo = mix(albedo, mix(vec3(value), tiles, 0.2) * pizarra * (1.55 + 0.9 * g_metal), roof);
 		nm = mix(nm, texture(teja_normal, uv).rg, roof);
 		orm = mix(orm, texture(teja_orm, uv).rgb, roof);
 	}
@@ -93,7 +117,7 @@ void fragment() {
 	rough = mix(rough, 0.86, oxide);
 	rough = mix(rough, rough * 0.68, wear);
 	rough = clamp(rough + (mottling.a - 0.5) * 0.09 + recess * 0.07, 0.05, 1.0);
-	albedo *= mix(0.68, 1.0, ao);
+	albedo *= mix(0.72, 1.0, ao); // cavidad pintada, suave: la AO ya va en la luz ambiente
 
 	float cover;
 	float up = w_nor.y + (nm.g - 0.5) * 0.5;
@@ -104,11 +128,14 @@ void fragment() {
 
 	ALBEDO = albedo;
 	ROUGHNESS = rough;
-	METALLIC = mix(orm.b * metal * (1.0 - cover) * (1.0 - oxide) * (1.0 - roof), teja_brillo, roof * (1.0 - cover));
-	SPECULAR = 0.45;
+	float es_metal = mix(metal, f0.r > 0.0 ? 0.95 : metal, g_metal);
+	METALLIC = mix(orm.b * es_metal * (1.0 - cover) * (1.0 - oxide) * (1.0 - roof),
+		mix(teja_brillo, teja_brillo > 0.0 ? 0.95 : 0.0, g_metal), roof * (1.0 - cover));
+	ALBEDO = clamp(albedo, vec3(0.02), vec3(mix(0.9, 1.0, METALLIC)));
+	SPECULAR = 0.5;
 	AO = ao;
-	AO_LIGHT_AFFECT = 0.45;
+	AO_LIGHT_AFFECT = 0.2;
 	NORMAL_MAP = vec3(nm, 1.0);
 	NORMAL_MAP_DEPTH = normal_fuerza * (1.0 - puddle * 0.7) * (1.0 - cover * 0.6);
-	EMISSION = emision * emision_energia * texture(emision_mascara, uv).r;
+	EMISSION = emision * emision_energia * textureGrad(emision_mascara, uv, gx, gy).r;
 }

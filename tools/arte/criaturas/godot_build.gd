@@ -14,11 +14,17 @@ func _build(id: String) -> void:
 	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("/tmp/criaturas/meta/%s.json" % id))
 	var root := Node3D.new()
 	root.name = id
-	var model := (load(DIR + id + ".glb") as PackedScene).instantiate() as Node3D
+	var propio: bool = meta.get("propio", false)
+	if propio:
+		root.set_meta(&"cuerpo_nuevo", true)
+	# con estado de edición, los cuerpos nuevos no copian la malla adentro de cada .tscn (ni por cada variante)
+	var model := (load(DIR + id + ".glb") as PackedScene).instantiate(
+		PackedScene.GEN_EDIT_STATE_INSTANCE if propio else PackedScene.GEN_EDIT_STATE_DISABLED) as Node3D
 	root.add_child(model)
 	model.owner = root
 	model.name = "modelo"
 	root.set_editable_instance(model, true)
+	model.scale = Vector3.ONE * float(meta.get("escala", 1.0))
 	var skel := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	var mat := _material(id, meta)
 	var attach: Dictionary = meta.get("attach", {})
@@ -27,12 +33,10 @@ func _build(id: String) -> void:
 			var m := mat
 			# la 2.ª ranura (o el único slot "velo" de una parte suelta) es translúcida / a dos caras
 			if mesh.mesh.surface_get_material(i).resource_name.ends_with("_velo"):
-				m = mat.duplicate() as StandardMaterial3D
-				m.cull_mode = BaseMaterial3D.CULL_DISABLED
-				if meta.veil != null:
-					m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
-					m.albedo_color.a = float(meta.veil)
+				m = _veil(mat, meta)
 			mesh.set_surface_override_material(i, m)
+	for node_name: String in meta.get("apagados", []):
+		(model.find_child(node_name, true, false) as MeshInstance3D).visible = false
 	for node_name: String in attach:
 		var src := model.find_child(node_name + "_src", true, false) as MeshInstance3D
 		var at := _attach(root, skel, node_name + "_hueso", attach[node_name][0])
@@ -63,7 +67,8 @@ func _build(id: String) -> void:
 		var lib := AnimationLibrary.new()
 		for clip_name: String in meta.clips:
 			lib.add_animation(clip_name, _animation(meta.clips[clip_name], skel, path))
-		Clips.terminar(id, lib, skel)
+		if not propio: # las muñecas de Clips suponen el reposo de KayKit
+			Clips.terminar(id, lib, skel)
 		ResourceSaver.save(lib, lib_path, ResourceSaver.FLAG_COMPRESS)
 	ap.add_animation_library(&"", load(lib_path))
 
@@ -91,7 +96,36 @@ func _build(id: String) -> void:
 	packed.pack(root)
 	var err := ResourceSaver.save(packed, DIR + id + ".tscn")
 	print("%s.tscn: %s, %d clips, %d huesos" % [id, error_string(err), meta.clips.size(), skel.get_bone_count()])
+	# variantes: la misma malla y animaciones con otro color y otras piezas prendidas
+	var variants: Dictionary = meta.get("variantes", {})
+	for v: String in variants:
+		var other := mat.duplicate() as StandardMaterial3D
+		other.albedo_texture = load("%s%s_%s_albedo.png" % [DIR, id, v])
+		if ResourceLoader.exists("%s%s_%s_emis.png" % [DIR, id, v]):
+			other.emission_texture = load("%s%s_%s_emis.png" % [DIR, id, v])
+		for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+			for i in mesh.mesh.get_surface_count():
+				var velo := mesh.mesh.surface_get_material(i).resource_name.ends_with("_velo")
+				mesh.set_surface_override_material(i, _veil(other, meta) if velo else other)
+			var node_name := String(mesh.name)
+			mesh.visible = node_name in variants[v].muestra or not (node_name in meta.apagados or node_name in variants[v].oculta)
+		var light := root.find_child("nucleo", true, false) as OmniLight3D
+		if light and meta.get("luces", {}).has(v):
+			light.light_color = Color(str(meta.luces[v]))
+		root.name = "%s_%s" % [id, v]
+		var scene := PackedScene.new()
+		scene.pack(root)
+		print("%s_%s.tscn: %s" % [id, v, error_string(ResourceSaver.save(scene, "%s%s_%s.tscn" % [DIR, id, v]))])
 	root.free()
+
+## La ranura "velo": a dos caras y, si la criatura lo pide, translúcida.
+func _veil(base: StandardMaterial3D, meta: Dictionary) -> StandardMaterial3D:
+	var m := base.duplicate() as StandardMaterial3D
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	if meta.veil != null:
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+		m.albedo_color.a = float(meta.veil)
+	return m
 
 func _path(root: Node, n: Node) -> String:
 	var parts: PackedStringArray = []

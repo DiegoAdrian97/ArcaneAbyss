@@ -5,6 +5,8 @@
 [resource]
 script = ExtResource("1_8gq76")
 scene_path = "res://scenes/regions/abismo.tscn"
+origin = Vector3(0, 900, 2400)
+half = 192.0
 level_min = 35
 level_max = 100
 music = &"abismo"

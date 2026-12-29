@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/tienda.glb" id="1_5fs6i"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/fogata.glb" id="2_taniw"]
+[ext_resource type="Script" path="res://src/gfx/flame_fx.gd" id="3_4esqq"]
+[ext_resource type="Script" path="res://src/gfx/dynamic_light.gd" id="4_q78r5"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/barril.glb" id="5_qaplg"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/caja.glb" id="6_52yqh"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/costal.glb" id="7_18tra"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/carro.glb" id="8_8yuf5"]
+[ext_resource type="PackedScene" path="res://assets/regions/marjal/models/bote.glb" id="9_bqxds"]
+[ext_resource type="Script" path="res://src/world/interact/chest.gd" id="10_vysor"]
+[ext_resource type="Script" path="res://src/world/interact/inscription.gd" id="11_4n4wn"]
+[ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="12_ckxfe"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="13_iojhi"]
+
+[sub_resource type="Curve" id="Curve_geg50"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 3.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ikgip"]
+curve = SubResource("Curve_geg50")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mqlxb"]
+direction = Vector3(0.25, 1, 0.1)
+spread = 8.0
+initial_velocity_min = 1.2
+initial_velocity_max = 2.0
+gravity = Vector3(0.12, 0.05, 0.04)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_ikgip")
+
+[sub_resource type="Gradient" id="Gradient_sw8xu"]
+colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gdrkq"]
+gradient = SubResource("Gradient_sw8xu")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fsd8i"]
+transparency = 1
+albedo_color = Color(0.36, 0.33, 0.32, 0.4)
+albedo_texture = SubResource("GradientTexture2D_gdrkq")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_4k0bi"]
+material = SubResource("StandardMaterial3D_fsd8i")
+
+[node name="MarjalPescadores" type="Node3D" unique_id=534566630]
+
+[node name="tienda" parent="." unique_id=393681831 instance=ExtResource("1_5fs6i")]
+transform = Transform3D(0.7648422, 0, 0.64421767, 0, 1, 0, -0.64421767, 0, 0.7648422, -4, 0.17630386, -4)
+
+[node name="tienda2" parent="." unique_id=2065626846 instance=ExtResource("1_5fs6i")]
+transform = Transform3D(0.8253356, 0, -0.5646425, 0, 1, 0, 0.5646425, 0, 0.8253356, 6.621773, 0.038116768, -2.571724)
+
+[node name="fogata" parent="." unique_id=1651407241 instance=ExtResource("2_taniw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.353653, 0.1433807, 1.1956787)
+
+[node name="Llama" type="Node3D" parent="." unique_id=623081422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12490749, 2)
+script = ExtResource("3_4esqq")
+size = 1.2
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1559849770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2249069, 2)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 3.0
+omni_range = 14.0
+script = ExtResource("4_q78r5")
+parpadeo = 0.14
+
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=1098904932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2249069, 2)
+cast_shadow = 0
+visibility_range_end = 320.0
+amount = 16
+lifetime = 11.0
+preprocess = 11.0
+visibility_aabb = AABB(-12, -2, -12, 24, 34, 24)
+process_material = SubResource("ParticleProcessMaterial_mqlxb")
+draw_pass_1 = SubResource("QuadMesh_4k0bi")
+
+[node name="barril" parent="." unique_id=1447486172 instance=ExtResource("5_qaplg")]
+transform = Transform3D(0.6078195, 0, -0.7940752, 0, 1, 0, 0.7940752, 0, 0.6078195, 3, 0.15027332, 5)
+
+[node name="caja" parent="." unique_id=1195951864 instance=ExtResource("6_52yqh")]
+transform = Transform3D(-0.20794737, 0, -0.97814, 0, 1, 0, 0.97814, 0, -0.20794737, -5, 0.17252159, 4)
+
+[node name="costal" parent="." unique_id=1031526047 instance=ExtResource("7_18tra")]
+transform = Transform3D(-0.8997452, 0, -0.4364155, 0, 1, 0, 0.4364155, 0, -0.8997452, -6, 0.19065571, 1)
+
+[node name="carro" parent="." unique_id=424173018 instance=ExtResource("8_8yuf5")]
+transform = Transform3D(-0.9986904, 0, -0.05116049, 0, 1, 0, 0.05116049, 0, -0.9986904, 8, 0.19391918, 4)
+
+[node name="puente_bote" parent="." unique_id=1456178627 instance=ExtResource("9_bqxds")]
+transform = Transform3D(-0.3219811, 0.029056797, 0.9463001, 0.08987855, 0.9959527, 0, -0.94247013, 0.08505208, -0.32328954, -12, -0.79623795, -8)
+
+[node name="pescadores_cofre" type="Area3D" parent="." unique_id=1813513373]
+transform = Transform3D(0.7648422, 0, 0.64421767, 0, 1, 0, -0.64421767, 0, 0.7648422, -4, 0.1945343, -6)
+script = ExtResource("10_vysor")
+level = 15
+uid = &"marjal/pescadores_cofre"
+
+[node name="cuaderno_pescador" type="Area3D" parent="." unique_id=727547647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0607529, 0.12336238, -0.7012253)
+script = ExtResource("11_4n4wn")
+title = "Cuaderno mojado"
+text = "Día nueve. Ramiro siguió la luz amarilla. Lo llamamos y contestó desde dos lados a la vez."
+book = true
+uid = &"marjal/cuaderno_pescador"
+
+[node name="Spawner_pescadores" type="Node3D" parent="." unique_id=50569276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0041656494, -2)
+script = ExtResource("12_ckxfe")
+spawner_id = &"marjal/pescadores"
+enemy_ids = Array[StringName]([&"hechicero_pantano", &"acechador_pantano", &"espectro_pantano"])
+count = 4
+level_min = 15
+level_max = 17
+radius = 7.0
+
+[node name="Zona_pescadores" type="Area3D" parent="." unique_id=1606098366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+script = ExtResource("13_iojhi")
+reach_id = &"pescadores"
+size = Vector3(26, 8, 26)
+title = "Campamento de los Pescadores"

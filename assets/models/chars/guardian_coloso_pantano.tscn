@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/guardian_coloso.glb" id="1_libbj"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/guardian_coloso_pantano_albedo.png" id="2_y28bj"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/guardian_coloso_orm.png" id="3_yg6vs"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/guardian_coloso_pantano_emis.png" id="4_tgtvj"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/guardian_coloso_normal.png" id="5_tgpsu"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/guardian_coloso_anims.res" id="6_p1a3m"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hg36y"]
+cull_mode = 2
+albedo_texture = ExtResource("2_y28bj")
+metallic = 1.0
+metallic_texture = ExtResource("3_yg6vs")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_yg6vs")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 4.5
+emission_texture = ExtResource("4_tgtvj")
+normal_enabled = true
+normal_texture = ExtResource("5_tgpsu")
+ao_enabled = true
+ao_texture = ExtResource("3_yg6vs")
+
+[node name="guardian_coloso_pantano" type="Node3D" unique_id=1747942093]
+metadata/cuerpo_nuevo = true
+
+[node name="modelo" parent="." unique_id=898859943 instance=ExtResource("1_libbj")]
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(898859943, 406419786) index="0" unique_id=2086007009]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_hg36y")
+
+[node name="guardian_coloso" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(898859943, 406419786) index="1" unique_id=2042805795]
+surface_material_override/0 = SubResource("StandardMaterial3D_hg36y")
+
+[node name="hielo" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(898859943, 406419786) index="2" unique_id=491012522]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_hg36y")
+
+[node name="musgo" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(898859943, 406419786) index="3" unique_id=1753518826]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_hg36y")
+
+[node name="pantano" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(898859943, 406419786) index="4" unique_id=406511228]
+surface_material_override/0 = SubResource("StandardMaterial3D_hg36y")
+
+[node name="primero" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(898859943, 406419786) index="5" unique_id=1487265750]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_hg36y")
+
+[node name="quita_hueco" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(898859943, 406419786) index="6" unique_id=1138153655]
+surface_material_override/0 = SubResource("StandardMaterial3D_hg36y")
+
+[node name="vacio" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(898859943, 406419786) index="7" unique_id=370804673]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_hg36y")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(898859943, 406419786) index="8" unique_id=1891073373]
+bone_name = "handslot.r"
+bone_idx = 14
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(898859943, 406419786) index="9" unique_id=1315628179]
+bone_name = "handslot.l"
+bone_idx = 9
+
+[node name="nucleo_hueso" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(898859943, 406419786) index="10" unique_id=1749485570]
+bone_name = "chest"
+bone_idx = 3
+
+[node name="nucleo" type="OmniLight3D" parent="modelo/Armature/Skeleton3D/nucleo_hueso" unique_id=2066714789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8517814e-08, 0.15999997, -0.52)
+light_color = Color(0.65882355, 0.9411765, 0.2509804, 1)
+light_energy = 1.4
+omni_range = 2.2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=822295510]
+libraries/ = ExtResource("6_p1a3m")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=444676790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, -0.55)
+
+[node name="centro" type="Marker3D" parent="." unique_id=2096158481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+
+[editable path="modelo"]

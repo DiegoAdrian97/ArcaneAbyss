@@ -110,10 +110,6 @@ func _commit(verts: PackedVector3Array, mat: String) -> ArrayMesh:
 	return mesh
 
 
-static func _quad(v: PackedVector3Array, a: Vector3, b: Vector3, c: Vector3, d: Vector3) -> void:
-	v.append_array(PackedVector3Array([a, b, c, a, c, d])) # clockwise seen from outside
-
-
 func _mesh_node(mesh: Mesh, at: Vector3) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
@@ -121,78 +117,64 @@ func _mesh_node(mesh: Mesh, at: Vector3) -> MeshInstance3D:
 	return mi
 
 
-## Box with its base at `at`.
+## Box with its base at `at`: the worn block from Blender, cut in nine so the edge never stretches.
 func box(size: Vector3, mat: String, at := Vector3.ZERO) -> MeshInstance3D:
 	var key := "box%s%s" % [size, mat]
 	if not _meshes.has(key):
-		var h := size * Vector3(0.5, 1.0, 0.5)
-		var p: Array[Vector3] = []
-		for i in 8:
-			p.append(Vector3(h.x if i & 1 else -h.x, h.y if i & 2 else 0.0, h.z if i & 4 else -h.z))
-		var v := PackedVector3Array()
-		_quad(v, p[2], p[0], p[1], p[3]) # -z
-		_quad(v, p[7], p[5], p[4], p[6]) # +z
-		_quad(v, p[6], p[4], p[0], p[2]) # -x
-		_quad(v, p[3], p[1], p[5], p[7]) # +x
-		_quad(v, p[6], p[2], p[3], p[7]) # top
-		_quad(v, p[0], p[4], p[5], p[1]) # bottom
+		var h := size * 0.5
+		var edge := minf(0.03, 0.22 * minf(size.x, minf(size.y, size.z)))
+		var v := _template("plantilla_bloque").duplicate()
+		for i in v.size():
+			var p := v[i]
+			for k in 3:
+				var a := absf(p[k])
+				p[k] = signf(p[k]) * (a / 0.35 * (h[k] - edge) if a < 0.351 else h[k] - edge + (a - 0.35) / 0.15 * edge)
+			v[i] = p + Vector3(0, h.y, 0)
 		_meshes[key] = _commit(v, mat)
 	return _mesh_node(_meshes[key], at)
+
+
+## Triangles of a unit template made by tools/arte/objetos.py.
+static func _template(name: String) -> PackedVector3Array:
+	return Props.mesh(name).get_faces()
 
 
 ## Gable roof, ridge along X, base at `at`.
 func gable(width: float, depth: float, height: float, mat: String, at := Vector3.ZERO) -> MeshInstance3D:
 	var key := "gable%s,%s,%s%s" % [width, depth, height, mat]
 	if not _meshes.has(key):
-		var w := width * 0.5
-		var d := depth * 0.5
-		var a := Vector3(-w, 0, -d)
-		var b := Vector3(w, 0, -d)
-		var c := Vector3(w, 0, d)
-		var e := Vector3(-w, 0, d)
-		var r := Vector3(-w, height, 0)
-		var s := Vector3(w, height, 0)
-		var v := PackedVector3Array()
-		_quad(v, r, s, b, a)
-		_quad(v, s, r, e, c)
-		v.append_array(PackedVector3Array([a, e, r, b, s, c]))
-		_quad(v, a, b, c, e)
+		var v := _template("plantilla_gablete").duplicate()
+		for i in v.size():
+			v[i] *= Vector3(width, height, depth)
 		_meshes[key] = _commit(v, mat)
 	return _mesh_node(_meshes[key], at)
 
 
-## Tapered cylinder, base at `at`.
+## Tapered cylinder with chamfered ends, base at `at`.
 func cylinder(r0: float, r1: float, height: float, mat: String, at := Vector3.ZERO, seg: int = 10) -> MeshInstance3D:
 	var key := "cyl%s,%s,%s%s%s" % [r0, r1, height, mat, seg]
 	if not _meshes.has(key):
-		var v := PackedVector3Array()
-		for i in seg:
-			var a := Vector3(cos(TAU * i / seg), 0, sin(TAU * i / seg))
-			var b := Vector3(cos(TAU * (i + 1) / seg), 0, sin(TAU * (i + 1) / seg))
-			var up := Vector3.UP * height
-			_quad(v, a * r0, b * r0, b * r1 + up, a * r1 + up)
-			v.append_array(PackedVector3Array([up, a * r1 + up, b * r1 + up]))
+		var edge := minf(0.025, minf(height * 0.2, maxf(r0, r1) * 0.3))
+		var v := _template("plantilla_fuste_8" if seg <= 8 else "plantilla_fuste_14").duplicate()
+		for i in v.size():
+			var p := v[i]
+			var flat := Vector2(p.x, p.z)
+			var end := p.y < 0.07 or p.y > 0.93
+			var y := 0.0 if p.y < 0.07 else (edge if p.y < 0.5 else (height - edge if p.y < 0.93 else height))
+			var radius := lerpf(r0, r1, y / height) - (edge * 0.6 if end else 0.0)
+			if flat.length() > 0.01: # not the centre of a cap
+				flat = flat.normalized() * maxf(radius, 0.0015)
+			v[i] = Vector3(flat.x, y, flat.y)
 		_meshes[key] = _commit(v, mat)
 	return _mesh_node(_meshes[key], at)
 
 
-## Craggy boulder centred on `at`.
+## Craggy boulder centred on `at`: one of three Blender rocks, turned by the seed.
 func boulder(size: Vector3, mat: String, seed_value: int, at := Vector3.ZERO) -> MeshInstance3D:
-	var sphere := SphereMesh.new()
-	sphere.radius = 1.0
-	sphere.height = 2.0
-	sphere.radial_segments = 12
-	sphere.rings = 7
-	var arrays := sphere.get_mesh_arrays()
-	var src: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
-	var noise := FastNoiseLite.new()
-	noise.seed = seed_value
-	noise.frequency = 0.9
-	var v := PackedVector3Array()
-	for i in index:
-		var p := src[i]
-		v.append(p * (1.0 + noise.get_noise_3dv(p.snappedf(0.001) * 1.7) * 0.7) * size * 0.5)
+	var turn := Basis(Vector3.UP, seed_value * 2.4)
+	var v := _template("plantilla_penasco_%d" % posmod(seed_value, 3)).duplicate()
+	for i in v.size():
+		v[i] = turn * v[i] * size * 0.5
 	return _mesh_node(_commit(v, mat), at)
 
 

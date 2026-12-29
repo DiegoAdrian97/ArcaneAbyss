@@ -95,7 +95,7 @@ static func _flask(color: Color, size: float) -> Node3D:
 			else:
 				m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 				m.albedo_color = Color(0.8, 0.95, 1.0, 0.22)
-				m.metallic_specular = 0.9
+			MaterialLibrary.relieve(m, "cristal", true)
 			_made[key] = m
 		return _made[key])
 	return _far(n)
@@ -126,7 +126,7 @@ static func _lying(path: String, face_up := false) -> Node3D:
 			if m:
 				if not _made.has(m): # un metal puro queda negro bajo techo
 					var soft := m.duplicate() as BaseMaterial3D
-					soft.metallic *= ViewmodelMeshes.METAL
+					soft.metallic *= ViewmodelMeshes.hand_metal()
 					_made[m] = soft
 				mi.set_surface_override_material(i, _made[m])
 	var order := [0, 1, 2]

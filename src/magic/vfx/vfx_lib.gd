@@ -157,12 +157,14 @@ static func mesh(kind: StringName) -> Mesh:
 		return _cache[kind]
 	var m: Mesh
 	match kind:
-		&"sphere", &"ico":
+		&"ico":
+			m = Piezas.efecto(&"ico")
+		&"sphere": # lentes y ondas de distorsión: redondas a propósito
 			var s := SphereMesh.new()
 			s.radius = 1.0
 			s.height = 2.0
-			s.radial_segments = 40 if kind == &"sphere" else 7
-			s.rings = 20 if kind == &"sphere" else 4
+			s.radial_segments = 40
+			s.rings = 20
 			m = s
 		&"box":
 			var b := BoxMesh.new()
@@ -177,14 +179,8 @@ static func mesh(kind: StringName) -> Mesh:
 			q.size = Vector2(2, 2)
 			q.orientation = PlaneMesh.FACE_Y
 			m = q
-		&"tongue":
-			m = _lathe(PackedVector2Array([Vector2(0.55, 0.0), Vector2(1.0, 0.16), Vector2(0.9, 0.34), Vector2(0.6, 0.55), Vector2(0.34, 0.74), Vector2(0.13, 0.9), Vector2(0.0, 1.0)]), 14, true)
-		&"shard":
-			m = _shard(1)
-		&"shard_b":
-			m = _shard(2)
-		&"rock":
-			m = _rock()
+		&"tongue", &"shard", &"shard_b", &"rock", &"craneo", &"hueso", &"cabeza_dragon", &"mano":
+			m = Piezas.efecto(kind)
 		&"torus":
 			var t := TorusMesh.new()
 			t.inner_radius = 0.965
@@ -201,69 +197,6 @@ static func mesh(kind: StringName) -> Mesh:
 			m = c
 	_cache[kind] = m
 	return m
-
-## Revolves a (radius, height) profile. smooth = shared normals.
-static func _lathe(profile: PackedVector2Array, sides: int, smooth: bool) -> ArrayMesh:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	st.set_smooth_group(0 if smooth else -1)
-	for i in sides:
-		for j in profile.size() - 1:
-			var quad: Array[Vector3] = []
-			var uvs: Array[Vector2] = []
-			for c: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)]:
-				var a := TAU * (i + c.x) / sides
-				var p := profile[j + c.y]
-				quad.append(Vector3(cos(a) * p.x, p.y, sin(a) * p.x))
-				uvs.append(Vector2(float(i + c.x) / sides, p.y))
-			for k: int in [0, 1, 2, 0, 2, 3]:
-				st.set_uv(uvs[k])
-				st.add_vertex(quad[k])
-	st.generate_normals()
-	return st.commit()
-
-## Irregular hexagonal crystal, base at y=0, tip at y=1.
-static func _shard(seed_: int) -> ArrayMesh:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = seed_
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	st.set_smooth_group(-1)
-	var low: Array[Vector3] = []
-	var high: Array[Vector3] = []
-	for i in 6:
-		var a := TAU * i / 6.0 + rng.randf_range(-0.25, 0.25)
-		var r := rng.randf_range(0.7, 1.15)
-		low.append(Vector3(cos(a) * r * 0.85, -0.06, sin(a) * r * 0.85))
-		high.append(Vector3(cos(a) * r, rng.randf_range(0.5, 0.78), sin(a) * r))
-	var tip := Vector3(rng.randf_range(-0.3, 0.3), 1.0, rng.randf_range(-0.3, 0.3))
-	for i in 6:
-		var j := (i + 1) % 6
-		for v: Vector3 in [low[i], high[i], high[j], low[i], high[j], low[j], high[i], tip, high[j]]:
-			st.set_uv(Vector2(float(i) / 6.0, v.y))
-			st.add_vertex(v)
-	st.generate_normals()
-	return st.commit()
-
-static func _rock() -> ArrayMesh:
-	var s := SphereMesh.new()
-	s.radius = 1.0
-	s.height = 2.0
-	s.radial_segments = 9
-	s.rings = 6
-	var arr := s.get_mesh_arrays()
-	var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
-	var n := FastNoiseLite.new()
-	n.frequency = 0.9
-	for i in verts.size():
-		verts[i] *= 1.0 + n.get_noise_3dv(verts[i] * 1.4) * 0.55
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	st.set_smooth_group(-1)
-	for i: int in arr[Mesh.ARRAY_INDEX]:
-		st.add_vertex(verts[i])
-	st.generate_normals()
-	return st.commit()
 
 ## Mesh instance with a shared material and element colours.
 static func part(parent: Node3D, kind: StringName, material: Material, element: StringName = &"",

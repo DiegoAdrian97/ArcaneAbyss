@@ -1,0 +1,193 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/regions/marjal/models/alambique.glb" id="1_poeal"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/galpon.glb" id="2_0auq2"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/barril.glb" id="3_aq07l"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/mesa_alquimia.glb" id="4_laotc"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/lena.glb" id="5_03ot0"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/fogata.glb" id="6_4guee"]
+[ext_resource type="Script" path="res://src/gfx/flame_fx.gd" id="7_x0ycn"]
+[ext_resource type="Script" path="res://src/gfx/dynamic_light.gd" id="8_i0led"]
+[ext_resource type="Script" path="res://src/world/build/poi_marjal_spot.gd" id="9_hop88"]
+[ext_resource type="Script" path="res://src/world/interact/flag_switch.gd" id="10_tflje"]
+[ext_resource type="Script" path="res://src/world/build/note.gd" id="11_axvtj"]
+[ext_resource type="Script" path="res://src/world/interact/shrine.gd" id="12_1yflt"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="13_6crqd"]
+[ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="14_21886"]
+
+[sub_resource type="Curve" id="Curve_57pct"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 3.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_utawc"]
+curve = SubResource("Curve_57pct")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_v2o2q"]
+direction = Vector3(0.25, 1, 0.1)
+spread = 8.0
+initial_velocity_min = 1.2
+initial_velocity_max = 2.0
+gravity = Vector3(0.12, 0.05, 0.04)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_utawc")
+
+[sub_resource type="Gradient" id="Gradient_ly0v8"]
+colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_l0wtl"]
+gradient = SubResource("Gradient_ly0v8")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1u0b3"]
+transparency = 1
+albedo_color = Color(0.36, 0.33, 0.32, 0.4)
+albedo_texture = SubResource("GradientTexture2D_l0wtl")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_bao1c"]
+material = SubResource("StandardMaterial3D_1u0b3")
+
+[sub_resource type="Curve" id="Curve_lo0sj"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 3.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_aqfiv"]
+curve = SubResource("Curve_lo0sj")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rlavu"]
+direction = Vector3(0.25, 1, 0.1)
+spread = 8.0
+initial_velocity_min = 1.2
+initial_velocity_max = 2.0
+gravity = Vector3(0.12, 0.05, 0.04)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_aqfiv")
+
+[sub_resource type="Gradient" id="Gradient_fftjs"]
+colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ak2q0"]
+gradient = SubResource("Gradient_fftjs")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_opxwc"]
+transparency = 1
+albedo_color = Color(0.36, 0.33, 0.32, 0.4)
+albedo_texture = SubResource("GradientTexture2D_ak2q0")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_p0tb2"]
+material = SubResource("StandardMaterial3D_opxwc")
+size = Vector2(1.2, 1.2)
+
+[node name="MarjalAlambique" type="Node3D" unique_id=198111229]
+
+[node name="puente_alambique" parent="." unique_id=1705468313 instance=ExtResource("1_poeal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.028752327, -2)
+
+[node name="galpon" parent="." unique_id=1935871957 instance=ExtResource("2_0auq2")]
+transform = Transform3D(0.11313708, 0, 0.79195964, 0, 0.8, 0, -0.79195964, 0, 0.11313708, 7, 0.048635483, 1)
+
+[node name="barril" parent="." unique_id=1447486172 instance=ExtResource("3_aq07l")]
+transform = Transform3D(0.44721356, 0, -0.89442724, 0, 1, 0, 0.89442724, 0, 0.44721356, -4.982132, -0.08256132, 3.5751038)
+
+[node name="barril2" parent="." unique_id=433021363 instance=ExtResource("3_aq07l")]
+transform = Transform3D(0.6139406, 0, -0.78935224, 0, 1, 0, 0.78935224, 0, 0.6139406, -5.268265, -0.06524947, 4.288452)
+
+[node name="mesa_alquimia" parent="." unique_id=1977426339 instance=ExtResource("4_laotc")]
+transform = Transform3D(0.9284767, 0, 0.37139067, 0, 1, 0, -0.37139067, 0, 0.9284767, 2, 0.09845734, 5)
+
+[node name="lena" parent="." unique_id=324538190 instance=ExtResource("5_03ot0")]
+transform = Transform3D(-0.6401844, 0, -0.76822126, 0, 1, 0, 0.76822126, 0, -0.6401844, -6, -0.0018291473, -5)
+
+[node name="fogata" parent="." unique_id=1651407241 instance=ExtResource("6_4guee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.805172, -0.031589113, 2.3129044)
+
+[node name="Llama" type="Node3D" parent="." unique_id=1705879090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.025773048, 1.199997)
+script = ExtResource("7_x0ycn")
+size = 1.2
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1175181658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.0742264, 1.199997)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 3.0
+omni_range = 14.0
+script = ExtResource("8_i0led")
+parpadeo = 0.14
+
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=1980278962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.0742264, 1.199997)
+cast_shadow = 0
+visibility_range_end = 320.0
+amount = 16
+lifetime = 11.0
+preprocess = 11.0
+visibility_aabb = AABB(-12, -2, -12, 24, 34, 24)
+process_material = SubResource("ParticleProcessMaterial_v2o2q")
+draw_pass_1 = SubResource("QuadMesh_bao1c")
+
+[node name="reparar_alambique" type="Area3D" parent="." unique_id=359985623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2227402, -0.016742706, -0.48098755)
+script = ExtResource("9_hop88")
+label = "Colocar el serpentín"
+look = "torno"
+uid = &"marjal/reparar_alambique"
+quest_id = &"reparar_alambique"
+
+[node name="Humo2" type="Node3D" parent="." unique_id=1756578254]
+
+[node name="Humo" type="GPUParticles3D" parent="Humo2" unique_id=256190699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 3.9712477, -2)
+cast_shadow = 0
+visibility_range_end = 320.0
+amount = 20
+lifetime = 11.0
+preprocess = 11.0
+visibility_aabb = AABB(-12, -2, -12, 24, 34, 24)
+process_material = SubResource("ParticleProcessMaterial_rlavu")
+draw_pass_1 = SubResource("QuadMesh_p0tb2")
+
+[node name="Switch_alambique" type="Node" parent="." unique_id=1303039479]
+script = ExtResource("10_tflje")
+flag = &"alambique_humea"
+shown_when_true = Array[NodePath]([NodePath("../Humo")])
+
+[node name="nota_13" type="Area3D" parent="." unique_id=1750376537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5999985, 0.11119938, 3)
+script = ExtResource("11_axvtj")
+dialogue_id = &"nota_13"
+uid = &"marjal/nota_13"
+
+[node name="santuario_alambique" type="Area3D" parent="." unique_id=1729037286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.3094902, -14)
+script = ExtResource("12_1yflt")
+shrine_name = "Santuario del Alambique"
+uid = &"marjal/santuario_alambique"
+
+[node name="Zona_alambique_marjal" type="Area3D" parent="." unique_id=1214672789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+script = ExtResource("13_6crqd")
+reach_id = &"alambique_marjal"
+size = Vector3(26, 10, 26)
+title = "Alambique de Mara"
+
+[node name="Spawner_alambique" type="Node3D" parent="." unique_id=1493669143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.019631386, -8)
+script = ExtResource("14_21886")
+spawner_id = &"marjal/alambique"
+enemy_ids = Array[StringName]([&"espectro_pantano"])
+count = 2
+level_min = 15
+level_max = 15
+elite_chance = 0.0
+radius = 4.0
+only_quest = &"s7_alambique"

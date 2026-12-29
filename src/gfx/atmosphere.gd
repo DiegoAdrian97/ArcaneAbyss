@@ -189,6 +189,10 @@ func _cross(id: StringName) -> void:
 
 
 func set_region(id: StringName) -> void:
+	if not has_node(^"Sondas"):
+		var probes := Sondas.new()
+		probes.name = "Sondas"
+		add_child(probes)
 	region_id = id
 	region = load("res://data/region_ambiente/%s.tres" % id) as RegionAmbience
 	if region == null:

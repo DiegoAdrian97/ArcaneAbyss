@@ -44,6 +44,7 @@ func _setup() -> void:
 		glass.emission_enabled = true
 		glass.emission = rune.color
 		glass.emission_energy_multiplier = 0.7
+		MaterialLibrary.relieve(glass, "cristal", true)
 		flask.material_override = glass
 		flask.position = Vector3(x, 0.93, 0.06 * (1 if i % 2 else -1))
 		add_child(flask)

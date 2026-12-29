@@ -13,6 +13,7 @@ base_xp = 66.0
 armor = 0.0
 resists = Dictionary[StringName, float]({&"hielo": 50.0, &"fuego": -30.0})
 boss = false
+scene_path = "res://assets/models/chars/invocador_altar_hielo.tscn"
 elite_allowed = true
 move_speed = 1.6
 run_speed = 2.67

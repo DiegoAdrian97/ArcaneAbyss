@@ -30,29 +30,7 @@ static func _malla(k: String) -> Mesh:
 static func _armar(k: String) -> Mesh:
 	match k:
 		"caja": return BoxMesh.new()
-		"punta":
-			var c := CylinderMesh.new()
-			c.top_radius = 0.0
-			c.bottom_radius = 0.5
-			c.height = 1.0
-			c.radial_segments = 4
-			c.rings = 1
-			return c
-		"poste":
-			var c := CylinderMesh.new()
-			c.top_radius = 0.35
-			c.bottom_radius = 0.5
-			c.height = 1.0
-			c.radial_segments = 7
-			c.rings = 1
-			return c
-		"roca":
-			var s := SphereMesh.new()
-			s.radius = 0.5
-			s.height = 1.0
-			s.radial_segments = 7
-			s.rings = 3
-			return s
+		"punta", "poste", "roca": return Piezas.efecto("ult_" + k)
 		"aro":
 			var t := TorusMesh.new()
 			t.inner_radius = 0.9
@@ -60,10 +38,7 @@ static func _armar(k: String) -> Mesh:
 			t.rings = 40
 			t.ring_segments = 4
 			return t
-		_:
-			var p := PrismMesh.new()
-			p.size = Vector3.ONE
-			return p
+		_: return Piezas.efecto(&"ult_prisma")
 
 static func _p(padre: Node3D, k: String, color: Color, pos: Vector3, escala: Vector3, giro := Basis.IDENTITY, luz := false) -> MeshInstance3D:
 	return Firma.pieza(padre, _malla(k), _luz() if luz else _solido(), Transform3D(giro * Basis.from_scale(escala), pos), {&"tinte": color})

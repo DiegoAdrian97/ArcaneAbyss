@@ -163,7 +163,8 @@ func _material(slot: String) -> Material:
 			e.albedo_texture = load("%s%s_ojos.png" % [DIR, face])
 			e.vertex_color_use_as_albedo = true
 			e.roughness = 0.1
-			e.metallic_specular = 0.6
+			MaterialLibrary.relieve(e, "cristal")
+			e.normal_scale = 0.08
 			m = e
 		_:
 			var h := ShaderMaterial.new()

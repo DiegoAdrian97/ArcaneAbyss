@@ -14,6 +14,7 @@ armor = 25.0
 resists = Dictionary[StringName, float]({})
 boss = false
 elite_allowed = true
+scene_path = "res://assets/models/chars/guardian_coloso.tscn"
 move_speed = 1.4
 run_speed = 2.18
 sight_range = 15.0

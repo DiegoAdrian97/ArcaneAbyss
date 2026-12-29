@@ -449,6 +449,7 @@ func _trade(root: Node3D, kind: String, w: float) -> void:
 			ink.uv1_scale = Vector3(0.9, 0.336, 1.0)
 			ink.uv1_offset = Vector3(0.05, 0.33, 0.0)
 			ink.roughness = 0.95
+			MaterialLibrary.relieve(ink, "tela")
 			sheet.material = ink
 			chart.mesh = sheet
 			chart.position = Vector3(0, 3.36, BACK - 0.23)
@@ -573,29 +574,14 @@ func _trade(root: Node3D, kind: String, w: float) -> void:
 				_ware(root, ["rueda", "costal", "barril"][i], Vector3(wall + 0.1, 0, -0.6 + i * 0.8), Vector3(0, PI * 0.5, 0), 0.85)
 
 
-## A loaf: round, long or a ring, scored on top.
+## A loaf: round, long or small, scored on top.
 func _loaf(i: int, at: Vector3) -> Node3D:
 	var n := Node3D.new()
 	n.name = "Pan"
 	n.position = at
 	n.rotation.y = i * 0.9
-	var size: Vector3 = [Vector3(0.3, 0.16, 0.24), Vector3(0.15, 0.12, 0.42), Vector3(0.22, 0.14, 0.22)][i % 3]
-	var ball := SphereMesh.new()
-	ball.radius = 0.5
-	ball.height = 1.0
-	ball.radial_segments = 14
-	ball.rings = 7
-	var crust := MeshInstance3D.new()
-	crust.mesh = ball
-	crust.scale = size
-	crust.position.y = size.y * 0.42
+	var crust := Props.add_mesh(n, "pan_%d" % (i % 3))
 	crust.material_override = _cloth(["5e3208", "6e3c0c", "4c2806"][i % 3])
-	n.add_child(crust, true)
-	for k in 3:
-		var cut := kit.box(Vector3(size.x * 0.5, 0.012, 0.018), "tela", Vector3(0, size.y * 0.84, (k - 1) * size.z * 0.22))
-		cut.material_override = _cloth("9a7440")
-		cut.rotation.y = 0.5
-		n.add_child(cut, true)
 	return n
 
 
@@ -610,36 +596,16 @@ func _target(root: Node3D, at: Vector3, yaw: float) -> void:
 	t.position = at
 	t.rotation.y = yaw
 	t.name = "Diana"
-	for s: float in [-0.35, 0.35]:
-		var leg := kit.box(Vector3(0.07, 1.7, 0.07), "madera_viga", Vector3(s, 0, 0.12))
-		leg.rotation.x = 0.12
-		t.add_child(leg, true)
-	for k in 4:
-		var ring := kit.cylinder(0.52 - k * 0.13, 0.52 - k * 0.13, 0.12 + k * 0.012, "paja", Vector3(0, 0, 0), 22)
-		ring.material_override = _cloth(["b89a5a", "a03028", "d8ccb0", "a03028"][k])
-		var hold := Node3D.new()
-		hold.position = Vector3(0, 1.15, 0.05)
-		hold.rotation.x = -PI * 0.5
-		hold.add_child(ring, true)
-		t.add_child(hold, true)
-	for q: Array in [[0.03, 1.17], [0.24, 1.3], [-0.3, 0.95]]:
-		t.add_child(kit.box(Vector3(0.014, 0.014, 0.6), "madera_tabla", Vector3(q[0], q[1], -0.35)), true)
+	Props.add_mesh(t, "diana")
 	t.add_child(kit.solid(Vector3(0.9, 1.6, 0.4)), true)
 	root.add_child(t, true)
 
 
 func _globe(root: Node3D, at: Vector3) -> void:
-	root.add_child(kit.cylinder(0.26, 0.06, 0.55, "madera_viga", at, 10), true)
-	var ball := kit.boulder(Vector3.ONE * 0.62, "tela", 2, at + Vector3(0, 0.95, 0))
-	ball.material_override = _cloth("3a5a6a")
-	root.add_child(ball, true)
-	for i in 5:
-		var a := i * 1.3
-		var land := kit.boulder(Vector3(0.24, 0.2, 0.12), "tela", i, at + Vector3(cos(a) * 0.27, 0.95 + sin(i * 2.0) * 0.14, sin(a) * 0.27))
-		land.material_override = _cloth("7a6a3a")
-		root.add_child(land, true)
-	root.add_child(kit.solid(Vector3(0.55, 1.2, 0.55), at), true)
-
+	var globe := Props.add_mesh(root, "globo", at)
+	for i in globe.mesh.get_surface_count(): # the sphere is the only leather
+		if globe.mesh.surface_get_material(i) == MaterialLibrary.get_material(&"cuero"):
+			globe.set_surface_override_material(i, _cloth("3a5a6a"))
 
 ## Trough with something growing in it.
 func _plant_box(root: Node3D, at: Vector3, i: int) -> void:
@@ -756,6 +722,7 @@ func _paper() -> StandardMaterial3D:
 		_book_material.vertex_color_use_as_albedo = true
 		_book_material.vertex_color_is_srgb = true
 		_book_material.roughness = 0.82
+		MaterialLibrary.relieve(_book_material, "cuero", true)
 		_book_material.resource_name = "libros"
 	return _book_material
 

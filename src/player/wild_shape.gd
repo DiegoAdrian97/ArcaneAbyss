@@ -29,6 +29,8 @@ func build(index: int) -> void:
 	light.emission_enabled = true
 	light.emission = light.albedo_color
 	light.emission_energy_multiplier = 0.55
+	MaterialLibrary.relieve(fur, "pelaje", true)
+	MaterialLibrary.relieve(light, "pelaje", true)
 	add_child(torso)
 	if kind in [1,2]:
 		animal = MountLook.make(&"ciervo" if kind == 2 else &"acechador")

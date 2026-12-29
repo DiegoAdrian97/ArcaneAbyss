@@ -118,6 +118,8 @@ sd = ndimage.distance_transform_edt(~inside) - ndimage.distance_transform_edt(in
 sd = ndimage.map_coordinates(sd.astype(np.float32), [wz + HALF, wx + HALF], order=1, mode="nearest")
 
 h = getattr(L, "BASE", 10.5) + fbm(95, 31) * 4.0 + fbm(28, 32, 3) * 1.1 + smooth(40, -200, Z) * getattr(L, "NORTH_RISE", 6.0)
+if hasattr(L, "relieve"):  # a region with a shape of its own (terraces…): replaces the base, walls still go on top
+    h = L.relieve(h, X, Z, wx, wz, fbm)
 for x, z, r, amp in L.HILLS:
     h += amp * np.clip(1 - (np.hypot(wx - x, wz - z) / r) ** 2, 0, 1) ** 1.6
 # Walls: two cliff bands separated by a ledge, then ragged crests.
@@ -238,6 +240,7 @@ for name, (half, pts) in L.ROADS.items():
     now = ndimage.map_coordinates(h, [s[:, 1] + HALF, s[:, 0] + HALF], order=1, mode="nearest")
     prof = np.where(laid < 0.5, now, prof)
     prof = graded(crossings(s, half, ndimage.gaussian_filter1d(prof, 7, mode="nearest")), 0.7)
+    prof = np.maximum(prof, getattr(L, "ROAD_FLOOR", -1e3))  # causeways over a marsh
     d, i = along(s)
     w = 1 - smooth(half + 0.4, half + 5.0, d)
     w *= smooth(L.RIVER_HALF + 1.0, L.RIVER_HALF + 5.0, rd)  # never fill the river (the bridge spans it)
@@ -254,6 +257,8 @@ for x0, z0, x1, z1, half, floor in getattr(L, "CUTS", []):
     d = np.hypot(X - x0 - (x1 - x0) * t, Z - z0 - (z1 - z0) * t) - half
     h += (floor - h) * (1 - smooth(0.0, 0.9, d))
     road_d = np.minimum(road_d, d)
+if hasattr(L, "rematar"):  # steep country: the layout puts its own gradient back on the paths
+    h = L.rematar(h, X, Z)
 h = h.astype(np.float32)
 
 # ---------------------------------------------------------------- derived fields
@@ -264,6 +269,8 @@ water = np.full((N, N), -1e3, np.float32)
 water = np.where(rd < L.RIVER_HALF + 6, level, water)
 for px, pz, pr, lv, _depth, _bank in POOLS:
     water = np.where(np.hypot(X - px, Z - pz) < pr + 4, lv, water)
+if hasattr(L, "WATER_LEVEL"):  # a marsh: whatever lies below it is under water
+    water = np.where(water < -999, L.WATER_LEVEL, water).astype(np.float32)
 under = h < water - 0.04
 wd = ndimage.distance_transform_edt(~under).astype(np.float32)
 curv = ndimage.gaussian_filter(h, 6) - h  # >0 hollows
@@ -367,7 +374,7 @@ surface[(np.abs(X - bx) <= deck[0] / 2) & (np.abs(Z - bz) <= deck[1] / 2)] = 1 i
 
 # grass tint per sample (terrain colour under the clump)
 tint = np.zeros((N, N, 3), np.float32)
-for k, col in enumerate(("35331f", "4b4a2a", "5a4732", "33291f", "5d5955", "4d4c4b", "605a52", "3d4826")):
+for k, col in enumerate(getattr(L, "TINTE", ("35331f", "4b4a2a", "5a4732", "33291f", "5d5955", "4d4c4b", "605a52", "3d4826"))):
     c = np.array([int(col[i:i + 2], 16) for i in (0, 2, 4)]) / 255
     tint += w[k][..., None] * c
 tint = np.clip(tint / np.array([0.29, 0.29, 0.165]) * (0.9 + n1[..., None] * 0.35), 0, 2) * 0.5
@@ -612,6 +619,10 @@ for species in dispersion:  # and nothing solid stands on a road
         dispersion[species] = [i for i in dispersion[species] if sample(road_d, np.array([i[0]]), np.array([i[2]]))[0] > 0.3 + r * i[4]]
 for species in dispersion:  # nothing grows through the cobbles
     dispersion[species] = [i for i in dispersion[species] if sample(cobble, np.array([i[0]]), np.array([i[2]]))[0] < 0.45]
+for old, (new, every) in getattr(L, "REMAP", {}).items():  # another climate, another flora: swap or drop species
+    items = dispersion.pop(old, [])
+    if new:
+        dispersion.setdefault(new, []).extend(items[::every])
 json.dump(dispersion, open(os.path.join(OUT, "dispersion.json"), "w"))
 json.dump(senderos, open(os.path.join(OUT, "senderos.json"), "w"))
 json.dump({"river": [[round(float(a), 2), round(float(b), 2), round(float(c), 2)] for a, b, c in river[::4]],

@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="1_hb0rl"]
+
+[node name="AbismoPatrullas" type="Node3D" unique_id=684721081]
+
+[node name="Spawner_campo_archivo" type="Node3D" parent="." unique_id=356541995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62, 44, -8)
+script = ExtResource("1_hb0rl")
+spawner_id = &"abismo/campo_archivo"
+enemy_ids = Array[StringName]([&"espectro_vacio", &"espectro_vacio", &"hechicero_vacio"])
+count = 4
+level_min = 36
+level_max = 40
+radius = 8.1
+
+[node name="Spawner_campo_jardin" type="Node3D" parent="." unique_id=443739380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 38, -12)
+script = ExtResource("1_hb0rl")
+spawner_id = &"abismo/campo_jardin"
+enemy_ids = Array[StringName]([&"guardian_vacio", &"espectro_vacio"])
+level_min = 36
+level_max = 40
+radius = 8.1
+
+[node name="Spawner_campo_bajadores" type="Node3D" parent="." unique_id=700245328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 48, -72)
+script = ExtResource("1_hb0rl")
+spawner_id = &"abismo/campo_bajadores"
+enemy_ids = Array[StringName]([&"acechador_vacio"])
+count = 4
+level_min = 38
+level_max = 42
+radius = 7.2
+
+[node name="Spawner_campo_nombres" type="Node3D" parent="." unique_id=1605442247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126, 40, -36)
+script = ExtResource("1_hb0rl")
+spawner_id = &"abismo/campo_nombres"
+enemy_ids = Array[StringName]([&"guardian_vacio", &"guardian_vacio", &"hechicero_vacio"])
+level_min = 38
+level_max = 42
+radius = 9.0
+
+[node name="Spawner_campo_reloj" type="Node3D" parent="." unique_id=1866721560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 54, -130)
+script = ExtResource("1_hb0rl")
+spawner_id = &"abismo/campo_reloj"
+enemy_ids = Array[StringName]([&"espectro_vacio", &"acechador_vacio"])
+level_min = 40
+level_max = 44
+radius = 6.3
+
+[node name="Spawner_campo_biblioteca" type="Node3D" parent="." unique_id=1157898952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 48, -132)
+script = ExtResource("1_hb0rl")
+spawner_id = &"abismo/campo_biblioteca"
+enemy_ids = Array[StringName]([&"hechicero_vacio", &"espectro_vacio"])
+level_min = 40
+level_max = 44
+elite_chance = 0.35
+radius = 6.3
+
+[node name="Spawner_campo_pozo" type="Node3D" parent="." unique_id=241324379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 36, 62)
+script = ExtResource("1_hb0rl")
+spawner_id = &"abismo/campo_pozo"
+enemy_ids = Array[StringName]([&"espectro_vacio"])
+level_min = 36
+level_max = 38
+radius = 6.3
+
+[node name="Spawner_campo_faro" type="Node3D" parent="." unique_id=532220312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 44, 58)
+script = ExtResource("1_hb0rl")
+spawner_id = &"abismo/campo_faro"
+enemy_ids = Array[StringName]([&"acechador_vacio", &"guardian_vacio"])
+level_min = 36
+level_max = 40
+radius = 6.3

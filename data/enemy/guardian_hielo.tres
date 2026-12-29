@@ -14,6 +14,7 @@ armor = 25.0
 resists = Dictionary[StringName, float]({&"hielo": 50.0, &"fuego": -30.0})
 boss = false
 elite_allowed = true
+scene_path = "res://assets/models/chars/guardian_coloso_hielo.tscn"
 move_speed = 1.4
 run_speed = 1.97
 sight_range = 15.0

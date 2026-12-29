@@ -58,11 +58,8 @@ func _use(_player: Node) -> bool:
 	if trapped:
 		TrapZone.burst(self, &"fuego", 2.2, 0.9)
 	if is_inside_tree():
-		# Espera a las manos; la tapa golpea y rebota.
-		var open := create_tween()
-		open.tween_interval(0.3)
-		open.tween_property(_lid, ^"rotation:x", -2.15, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		open.tween_property(_lid, ^"rotation:x", -1.9, 0.45).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+		# El clip espera a las manos; la tapa pesa, golpea y rebota.
+		Props.play_clip(self, &"cofre_tapa", func(k: float) -> void: _lid.rotation.x = -1.9 * k)
 		_shine()
 	vfx(Color(1.0, 0.8, 0.35))
 	_spill()

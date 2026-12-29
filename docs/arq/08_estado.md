@@ -19,6 +19,7 @@ El juego YA corre: menú → `SceneRouter.start_game` → `scenes/regions/valle.
 - Animales sueltos y fieras: `tools/arte/criaturas/salvajes.py` (los cuerpos de `monturas.py` sin aperos, más el ciervo). Enemigos con cuerpo de vecino: campo `atuendo` de `EnemyDefinition` (clips, tinte, cara, arma).
 - Historia de los confines: `tools/datos/historia/confines/*.txt` → `tools/gd run -s res://tools/datos/historia.gd -- confines` (solo pisa lo suyo). Bot: `tools/gd manos -- confines [ciudad]`.
 - UI: kit en `src/ui/ui_kit.gd` + `ui2.gd`; hechas: menu carga hud inventario personaje grimorio banco_hechizos dialogo opciones pausa muerte ayuda. Texto largo: `wrap_label` (no `wrap`, choca con la función global).
+- Primera persona: clips en `assets/models/fp/brazos_anim.glb` (`tools/arte/brazos_anim.py`, lee las poses clave de `viewmodel_poses.gd`: si las cambiás, regeneralo); los lee `src/player/viewmodel_clips.gd`, nombres `<familia>__<clip>`.
 - Arte Blender: `tools/arte/{cripta,aldea,ruinas,naturaleza,armas,brazos}.py` + `lib/{kit,casa,nat,arma}.py`; criaturas `tools/arte/criaturas/`; personas `tools/arte/personajes/`.
 
 ## Ahorro (obligatorio: hay cupo de uso)

@@ -29,7 +29,7 @@ func test_story_waits_for_missing_regions() -> void:
 	c.quests[&"m6_agujas"] = {&"state": &"completada", &"step": 99, &"progress": 0}
 	c.quests[&"m7_ecos"] = {&"state": &"activa", &"step": 0, &"progress": 0}
 	QuestService.check_auto_start()
-	eq(QuestService.state(&"m7_ecos"), &"", "sin el marjal hecho, la historia no manda ahí")
+	eq(QuestService.state(&"m7_ecos"), &"activa" if RegionDefinition.playable(&"marjal") else &"", "la historia manda al Marjal sólo si existe")
 	RegionDefinition.story_test = true
 	QuestService.check_auto_start()
 	eq(QuestService.state(&"m7_ecos"), &"activa", "cuando la región existe, arranca sola")

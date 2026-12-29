@@ -421,6 +421,7 @@ func _tick_cast(delta: float) -> void:
 	for p in used: # el pilar que te salvó se deshace
 		if is_instance_valid(p) and not p.is_queued_for_deletion():
 			EnemyFx.burst(self, p.global_position + Vector3.UP * 1.4, Color(0.6, 0.55, 0.5), 30, 6.0)
+			Rotos.romper(p.visual_node)
 			p.queue_free()
 			covers.erase(p)
 	_clear(devices)

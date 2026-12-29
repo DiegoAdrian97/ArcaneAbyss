@@ -434,7 +434,7 @@ func _woods(land: Region,p: Player) -> void:
 					night_guest.display_name = "La Voz sin Rostro"
 					EventBus.subtitle.emit("Cacería legendaria","Derrotá a la Voz sin Rostro antes de abandonar el bosque.",6.0)
 				return
-		var ghost := (load("res://assets/models/chars/espectro.tscn") as PackedScene).instantiate() as Node3D
+		var ghost := (load("res://assets/models/chars/espectro_velado.tscn") as PackedScene).instantiate() as Node3D
 		add_child(ghost)
 		ghost.global_position = pos
 		ghost.look_at(Vector3(at.x,pos.y,at.z))

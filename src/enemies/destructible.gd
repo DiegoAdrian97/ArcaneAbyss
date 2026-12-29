@@ -6,6 +6,7 @@ signal destroyed(who: Destructible)
 
 var combatant: EnemyCombatant
 var boss_owner: Node
+var visual_node: Node3D
 
 static func create(parent: Node, pos: Vector3, hp: float, level: int, radius: float, height: float, visual: Node3D, solid: bool = true) -> Destructible:
 	var d := Destructible.new()
@@ -40,9 +41,11 @@ static func create(parent: Node, pos: Vector3, hp: float, level: int, radius: fl
 	centre.position.y = height * 0.6
 	d.add_child(centre)
 	d.add_child(visual)
+	d.visual_node = visual
 	c.died.connect(func(_h: HitInfo) -> void:
 		EnemyFx.burst(d, d.combatant.aim_point(), Color(1.0, 0.6, 0.2), 40, 6.0)
 		EnemyFx.sound(d, "impacto_piedra", d.global_position)
+		Rotos.romper(d.visual_node)
 		d.destroyed.emit(d)
 		d.queue_free())
 	parent.add_child(d)

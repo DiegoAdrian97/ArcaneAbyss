@@ -4,6 +4,7 @@ extends RefCounted
 
 const CELL := 32.0
 const MIN := 3 ## con menos copias no vale la pena
+const Atlas := preload("res://src/world/lod/atlas.gd")
 const PLAIN_SCRIPTS := ["res://src/world/build/detail_group.gd"] ## scripts que no tocan sus mallas después de cargar
 
 static var _baked: Dictionary = {} ## malla + materiales -> copia con esos materiales puestos
@@ -17,11 +18,13 @@ static func batch(poi: Node3D) -> int:
 	for key: Array in groups:
 		var found: Array = groups[key]
 		if found.size() < MIN:
+			for e: Array in found:
+				_atlas(e[0])
 			continue
 		var first: MeshInstance3D = found[0][0]
 		var many := MultiMesh.new()
 		many.transform_format = MultiMesh.TRANSFORM_3D
-		many.mesh = _mesh_of(first)
+		many.mesh = _mesh_of(first) if first.material_override else Atlas.merged(_mesh_of(first))
 		many.instance_count = found.size()
 		var centre := Vector3.ZERO
 		for e: Array in found:
@@ -76,6 +79,19 @@ static func _collect(node: Node, xf: Transform3D, groups: Dictionary, root: bool
 		(groups.get_or_add(key, []) as Array).append([mi, xf])
 	for c in node.get_children():
 		_collect(c, xf, groups, false)
+
+
+## Las piezas sueltas también se unen: el dibujo de menos es por pieza.
+static func _atlas(mi: MeshInstance3D) -> void:
+	if mi.material_override != null:
+		return
+	var from := _mesh_of(mi)
+	var one := Atlas.merged(from)
+	if one == from:
+		return
+	for i in mi.mesh.get_surface_count():
+		mi.set_surface_override_material(i, null)
+	mi.mesh = one
 
 
 ## MultiMesh no admite materiales por superficie: si la pieza tiene, van en una copia compartida de la malla.

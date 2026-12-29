@@ -113,18 +113,20 @@ static func _recta() -> Mesh:
 	return _cinta("recta", func(t: float) -> Vector2: return Vector2(t - 0.5, 0.0), 1.0, 8)
 
 static func _aguja() -> Mesh:
-	return _poli("aguja", [Vector2(0.5, 0), Vector2(0.1, 0.035), Vector2(-0.5, 0), Vector2(0.1, -0.035)])
+	return Piezas.efecto(&"as_aguja")
+
 
 static func _daga() -> Mesh:
-	return _poli("daga", [Vector2(0.5, 0), Vector2(0.12, 0.11), Vector2(-0.12, 0.05), Vector2(-0.14, 0.14), Vector2(-0.2, 0.04),
-		Vector2(-0.48, 0.035), Vector2(-0.48, -0.035), Vector2(-0.2, -0.04), Vector2(-0.14, -0.14), Vector2(-0.12, -0.05), Vector2(0.12, -0.11)])
+	return Piezas.efecto(&"as_daga")
+
 
 static func _gota() -> Mesh:
-	return _poli("gota", [Vector2(0.5, 0), Vector2(0.05, 0.1), Vector2(-0.22, 0.2), Vector2(-0.42, 0.13), Vector2(-0.5, 0),
-		Vector2(-0.42, -0.13), Vector2(-0.22, -0.2), Vector2(0.05, -0.1)])
+	return Piezas.efecto(&"as_gota")
+
 
 static func _diente() -> Mesh:
-	return _poli("diente", [Vector2(-0.14, 0), Vector2(0.14, 0), Vector2(0.11, -0.3), Vector2(0.0, -0.62), Vector2(-0.02, -0.3)])
+	return Piezas.efecto(&"as_diente")
+
 
 static func _p(n: Node3D, m: Mesh, col: Array, pos := Vector3.ZERO, rot := Vector3.ZERO, esc := Vector3.ONE, brillo := 1.0) -> MeshInstance3D:
 	var mi := Firma.pieza(n, m, _filo(), Transform3D.IDENTITY, {&"col_a": col[0], &"col_b": col[1], &"brillo": brillo})

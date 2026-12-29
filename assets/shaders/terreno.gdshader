@@ -134,7 +134,7 @@ void fragment() {
 	float shade = COLOR.r;
 	float ao = orm.r * shade;
 	float crevice = (1.0 - smoothstep(0.15, 0.56, orm.b)) * (1.0 - far_mix) * (1.0 - cliff);
-	alb *= mix(0.6, 1.0, ao) * mix(vec3(1.0), vec3(0.81, 0.84, 0.90), crevice);
+	alb *= mix(0.64, 1.0, ao) * mix(vec3(1.0), vec3(0.81, 0.84, 0.90), crevice);
 	rough = mix(rough, 0.94, crevice * 0.42);
 	// Sedimento ocre expuesto y tierra oscura entre las piedras al llover.
 	float sediment = smoothstep(0.39, 0.77, ground.b + 0.16 * (ground.a - 0.5));
@@ -147,10 +147,10 @@ void fragment() {
 	vec2 gotas = ondas(w_pos, puddle);
 	n_top = normalize(n_top + vec3(gotas.x, 0.0, gotas.y) * 0.45);
 
-	ALBEDO = alb;
+	ALBEDO = clamp(alb, vec3(0.02), vec3(0.9));
 	ROUGHNESS = rough;
-	SPECULAR = mix(0.25, 0.5, g_humedad);
+	SPECULAR = 0.5;
 	AO = ao;
-	AO_LIGHT_AFFECT = 0.4;
+	AO_LIGHT_AFFECT = 0.15;
 	NORMAL = normalize((VIEW_MATRIX * vec4(n_top, 0.0)).xyz);
 }

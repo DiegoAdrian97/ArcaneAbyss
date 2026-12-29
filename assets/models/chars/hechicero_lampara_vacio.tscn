@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/hechicero_lampara.glb" id="1_3lh4r"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/hechicero_lampara_vacio_albedo.png" id="2_tpjqr"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/hechicero_lampara_orm.png" id="3_u106l"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/hechicero_lampara_vacio_emis.png" id="4_jvmko"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/hechicero_lampara_normal.png" id="5_jp32j"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/hechicero_lampara_anims.res" id="6_3bgqn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ytu78"]
+cull_mode = 2
+albedo_texture = ExtResource("2_tpjqr")
+metallic = 1.0
+metallic_texture = ExtResource("3_u106l")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_u106l")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 5.0
+emission_texture = ExtResource("4_jvmko")
+normal_enabled = true
+normal_texture = ExtResource("5_jp32j")
+ao_enabled = true
+ao_texture = ExtResource("3_u106l")
+
+[node name="hechicero_lampara_vacio" type="Node3D" unique_id=1943431433]
+metadata/cuerpo_nuevo = true
+
+[node name="modelo" parent="." unique_id=2065261451 instance=ExtResource("1_3lh4r")]
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2065261451, 738013556) index="0" unique_id=381719857]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_ytu78")
+
+[node name="hechicero_lampara" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2065261451, 738013556) index="1" unique_id=1664578626]
+surface_material_override/0 = SubResource("StandardMaterial3D_ytu78")
+
+[node name="hielo" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2065261451, 738013556) index="2" unique_id=755194721]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_ytu78")
+
+[node name="pantano" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2065261451, 738013556) index="3" unique_id=857224014]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_ytu78")
+
+[node name="quita" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2065261451, 738013556) index="4" unique_id=1411690205]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_ytu78")
+
+[node name="vacio" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2065261451, 738013556) index="5" unique_id=1034066814]
+surface_material_override/0 = SubResource("StandardMaterial3D_ytu78")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2065261451, 738013556) index="6" unique_id=1852356257]
+bone_name = "handslot.r"
+bone_idx = 19
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2065261451, 738013556) index="7" unique_id=635323211]
+bone_name = "handslot.l"
+bone_idx = 14
+
+[node name="nucleo_hueso" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2065261451, 738013556) index="8" unique_id=1228561849]
+bone_name = "head"
+bone_idx = 8
+
+[node name="nucleo" type="OmniLight3D" parent="modelo/Armature/Skeleton3D/nucleo_hueso" unique_id=2039778896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7224195e-08, 0.2299999, -0.12)
+light_color = Color(0.6901961, 0.3764706, 1, 1)
+light_energy = 1.4
+omni_range = 2.2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=349768387]
+libraries/ = ExtResource("6_3bgqn")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=559806259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -0.42)
+
+[node name="centro" type="Marker3D" parent="." unique_id=180003097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+
+[editable path="modelo"]

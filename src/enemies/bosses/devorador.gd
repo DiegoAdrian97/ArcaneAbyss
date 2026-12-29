@@ -27,7 +27,7 @@ func _platform(pos: Vector3) -> StaticBody3D:
 	var collider := CollisionShape3D.new()
 	collider.shape = shape
 	block.add_child(collider)
-	block.add_child(BossKit.taper(1.85, 1.6, 0.55, BossKit.stone()))
+	block.add_child(Piezas.nodo(&"plataforma"))
 	get_parent().add_child(block)
 	block.global_position = pos + Vector3.UP * 0.275
 	keep(block)

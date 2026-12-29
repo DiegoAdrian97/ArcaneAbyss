@@ -43,10 +43,11 @@ func _setup() -> void:
 	add_child(_visual)
 	match look:
 		"fractura":
+			var shard := Props.material(Color(0.95, 0.2, 0.8), 5.0)
 			for i in 5:
-				var s := Props.box(Vector3(0.09, 1.0 - i * 0.12, 0.09), Color(0.95, 0.2, 0.8), Vector3((i % 2) * 0.22 - 0.1, 0.7 + i * 0.38, 0), 5.0)
-				s.rotation.z = 0.5 if i % 2 == 0 else -0.6
-				_visual.add_child(s)
+				var s := Props.add_mesh(_visual, "cristal_fractura", Vector3((i % 2) * 0.22 - 0.1, 0.7 + i * 0.38, 0),
+					Vector3(0, i * 1.7, 0.5 if i % 2 == 0 else -0.6), Vector3(1.0, 1.0 - i * 0.12, 1.0))
+				s.material_override = shard
 			_visual.add_child(Props.light(Color(0.9, 0.2, 0.8), 2.5, 10.0, Vector3(0, 1.6, 0)))
 		"herramientas":
 			_visual.add_child(LootLook.kit("caja_herramientas"))
@@ -61,9 +62,7 @@ func _setup() -> void:
 			_crystals(Color(1.0, 0.25, 0.2))
 			_visual.add_child(Props.light(Color(1.0, 0.3, 0.15), 3.0, 12.0, Vector3(0, 1.4, 0)))
 		"mastil":
-			Props.part(_visual, Props.drum(0.05, 0.09, 4.2), "hierro", Vector3(0, 2.1, 0))
-			Props.part(_visual, Props.drum(0.3, 0.38, 0.35), "piedra_tallada", Vector3(0, 0.17, 0))
-			Props.part(_visual, Props.ball(0.16), "bronce", Vector3(0, 4.2, 0))
+			Props.add_mesh(_visual, "mastil")
 			_visual.add_child(Props.solid(Vector3(0.3, 4.0, 0.3)))
 			_glow(Color(0.6, 0.55, 1.0), 4.2)
 		"faro":
@@ -86,15 +85,10 @@ func _setup() -> void:
 			_visual.add_child(Props.solid(Vector3(0.8, 2.0, 0.8)))
 			_glow(Color(0.35, 0.75, 1.0), 1.5)
 		"alarma", "badajo":
-			for x: float in [-0.75, 0.75]:
-				Props.part(_visual, Props.drum(0.08, 0.1, 2.5), "madera_viga", Vector3(x, 1.25, 0))
-			Props.part(_visual, Props.drum(0.08, 0.08, 1.9), "madera_viga", Vector3(0, 2.45, 0), Vector3(0, 0, PI / 2.0))
-			Props.part(_visual, Props.drum(0.14, 0.34, 0.55), "bronce", Vector3(0, 2.05, 0))
+			Props.add_mesh(_visual, "campana")
 			_visual.add_child(Props.solid(Vector3(1.7, 2.4, 0.3)))
 		"torno": # el malacate del ascensor, al que le falta la rueda grande
-			for x: float in [-0.7, 0.7]:
-				Props.part(_visual, Props.drum(0.1, 0.12, 1.7), "madera_viga", Vector3(x, 0.85, 0))
-			Props.part(_visual, Props.drum(0.28, 0.28, 1.3), "hierro", Vector3(0, 1.35, 0), Vector3(0, 0, PI / 2.0))
+			Props.add_mesh(_visual, "malacate")
 			_visual.add_child(Props.solid(Vector3(1.7, 1.7, 0.6)))
 			_glow(Color(1.0, 0.7, 0.35), 1.35)
 			var wheel := LootLook.kit("engranaje")
@@ -112,17 +106,14 @@ func _setup() -> void:
 			candles.position = Vector3(0, 0, -0.6)
 			_lit.add_child(candles)
 		"polvora":
-			Props.part(_visual, Props.drum(0.5, 0.55, 0.06), "piedra_tallada", Vector3(0, 0.03, 0))
+			Props.add_mesh(_visual, "losa_redonda")
 			_glow(Color(1.0, 0.45, 0.2), 0.0)
 			_lit.add_child(_model("barril"))
 		"detonador":
 			_visual.add_child(_model("caja"))
-			Props.part(_visual, Props.drum(0.03, 0.03, 0.7), "hierro", Vector3(0, 1.05, 0))
-			Props.part(_visual, Props.drum(0.03, 0.03, 0.6), "madera_viga", Vector3(0, 1.4, 0), Vector3(0, 0, PI / 2.0))
+			Props.add_mesh(_visual, "detonador")
 		"lente":
-			Props.part(_visual, Props.drum(0.35, 0.45, 0.4), "piedra_tallada", Vector3(0, 0.2, 0))
-			Props.part(_visual, Props.drum(0.05, 0.08, 1.3), "bronce", Vector3(0, 1.0, 0))
-			Props.part(_visual, Props.drum(0.5, 0.5, 0.1), "vidrio_luz", Vector3(0, 1.95, 0), Vector3(PI / 2.0, 0, 0))
+			Props.add_mesh(_visual, "lente")
 			_visual.add_child(Props.solid(Vector3(0.8, 2.2, 0.8)))
 			_glow(Color(0.7, 0.55, 1.0), 1.95)
 			_lit.add_child(LootDrop.beam(Color(0.6, 0.4, 1.0), 16.0, 1.0))
@@ -155,48 +146,31 @@ func _setup() -> void:
 			_visual.add_child(_model("estandarte"))
 			_visual.add_child(Props.light(Color(1.0, 0.3, 0.2), 1.2, 7.0, Vector3(0, 2.0, 0)))
 		"telescopio":
-			Props.part(_visual, Props.drum(0.5, 0.7, 0.7), "piedra_tallada", Vector3(0, 0.35, 0))
-			Props.part(_visual, Props.drum(0.1, 0.14, 1.0), "bronce", Vector3(0, 1.2, 0))
-			Props.part(_visual, Props.drum(0.3, 0.18, 2.6), "bronce", Vector3(0, 2.0, -0.3), Vector3(-0.95, 0, 0))
+			Props.add_mesh(_visual, "telescopio")
 			_visual.add_child(Props.solid(Vector3(1.0, 2.0, 1.0)))
 			_glow(Color(0.75, 0.5, 1.0), 2.6)
 		"huella":
-			for i in 4:
-				var mark := Props.drum(0.09, 0.11, 0.02)
-				Props.part(_visual, mark, "corteza_muerta", Vector3(-0.16 + (i % 2) * 0.32, 0.03, -0.5 + i * 0.34))
+			Props.add_mesh(_visual, "rastro_fiera")
 			_visual.add_child(Props.light(Color(0.75, 0.85, 1.0), 0.9, 4.0, Vector3(0, 0.7, 0)))
 		"pluma":
-			for i in 3: # el cañón y las dos barbas
-				var vane := Props.drum(0.0, [0.012, 0.075, 0.075][i], 0.85)
-				Props.part(_visual, vane, "bronce" if i == 0 else "paja", Vector3([0.0, 0.035, -0.035][i], 0.55, 0), Vector3(0.25, 0, 0.35))
+			Props.add_mesh(_visual, "pluma_grande")
 			_visual.add_child(Props.light(Color(1.0, 0.8, 0.4), 1.4, 6.0, Vector3(0, 0.9, 0)))
 		"corral":
 			for i in 2:
-				_visual.add_child(_plank(Vector3(-0.9 + i * 1.8, 0.55, 0), Vector3(0.12, 1.1, 0.12), 0.0))
-			_visual.add_child(_plank(Vector3(-0.4, 0.2, 0.25), Vector3(1.7, 0.12, 0.05), 0.22))
+				Props.add_mesh(_visual, "corral_poste", Vector3(-0.9 + i * 1.8, 0, 0), Vector3(0, i * 2.0, 0))
+			Props.add_mesh(_visual, "corral_caida", Vector3(-0.4, 0.2, 0.25), Vector3(0, 0, 0.22))
 			_lit = Node3D.new()
 			for y: float in [0.45, 0.85]:
-				_lit.add_child(_plank(Vector3(0, y, 0), Vector3(2.0, 0.13, 0.05), 0.0))
+				Props.add_mesh(_lit, "corral_tabla", Vector3(0, y, 0))
 			_visual.add_child(_lit)
 			_visual.add_child(Props.solid(Vector3(1.9, 1.1, 0.2)))
 		"nido":
-			for i in 26:
-				var a := i * 2.4
-				var twig := _plank(Vector3(cos(a) * 1.7, 0.18 + (i % 4) * 0.14, sin(a) * 1.7), Vector3(1.5, 0.08, 0.08), sin(a * 3.0) * 0.3)
-				twig.rotation.y = -a + PI / 2.0 + 0.3 * ((i % 3) - 1)
-				_visual.add_child(twig)
+			Props.add_mesh(_visual, "nido", Vector3.ZERO, Vector3.ZERO, Vector3(1.13, 1.0, 1.13))
 			for i in 2:
-				Props.part(_visual, Props.ball(0.24), "marmol", Vector3(-0.3 + i * 0.6, 0.28, 0.1))
+				Props.add_mesh(_visual, "huevo", Vector3(-0.3 + i * 0.6, 0.28, 0.1), Vector3(0.12 - i * 0.3, i, 0.18 - i * 0.3))
 			_glow(Color(1.0, 0.8, 0.45), 1.0)
 		"jaula":
-			for i in 14:
-				var a := TAU * i / 14.0
-				Props.part(_visual, Props.drum(0.03, 0.03, 2.1), "hierro", Vector3(cos(a) * 1.9, 1.05, sin(a) * 1.9))
-			for y: float in [0.08, 2.1]:
-				var hoop := TorusMesh.new()
-				hoop.inner_radius = 1.84
-				hoop.outer_radius = 1.96
-				Props.part(_visual, hoop, "hierro", Vector3(0, y, 0))
+			Props.add_mesh(_visual, "jaula_circular")
 			_visual.add_child(Props.light(Color(0.6, 0.9, 0.5), 1.2, 6.0, Vector3(0, 1.4, 0)))
 			use_size = Vector3(4.2, 2.2, 4.2)
 		"caballo", "grifo":
@@ -264,6 +238,7 @@ func _crystals(color: Color) -> void:
 	skin.emission_enabled = true
 	skin.emission = color
 	skin.emission_energy_multiplier = 0.35
+	MaterialLibrary.relieve(skin, "cristal", true)
 	for q: Array in [["cristal_a", Vector3.ZERO, 1.0, 0.0], ["cristal_b", Vector3(0.6, 0, 0.35), 0.7, 1.3], ["cristal_c", Vector3(-0.55, 0, 0.3), 0.75, 2.6]]:
 		var c := Props.model(q[0], Vector3(0.4, 1.4, 0.4), color)
 		c.position = q[1]
@@ -272,17 +247,6 @@ func _crystals(color: Color) -> void:
 		for m: Node in c.find_children("*", "MeshInstance3D", true, false):
 			(m as MeshInstance3D).material_override = skin
 		_visual.add_child(c)
-
-
-func _plank(at: Vector3, size: Vector3, roll: float) -> MeshInstance3D:
-	var mi := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = size
-	box.material = MaterialLibrary.get_material(&"madera_tabla")
-	mi.mesh = box
-	mi.position = at
-	mi.rotation.z = roll
-	return mi
 
 
 func _refresh() -> void:

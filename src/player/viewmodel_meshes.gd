@@ -4,7 +4,9 @@ extends RefCounted
 
 const FOV := 62.0
 const Z_CLIP := 0.3
-const METAL := 0.4 ## Cuánto metal conservan las armas en la mano.
+## Cuánto metal conservan las armas en la mano: todo si hay sondas, poco si no (se verían negras).
+static func hand_metal() -> float:
+	return 0.95 if GfxQuality.metal_real() else 0.4
 
 ## Sin atravesar paredes ni deformarse con el FOV del mundo.
 static func first_person(m: BaseMaterial3D) -> BaseMaterial3D:
@@ -23,6 +25,7 @@ static func mat(color: Color, rough: float = 0.8, metal: float = 0.0, glow: floa
 		m.emission_enabled = true
 		m.emission = color
 		m.emission_energy_multiplier = glow
+	MaterialLibrary.relieve(m, "hierro" if metal > 0.0 else "cuero")
 	if fp:
 		first_person(m)
 	return m
@@ -215,9 +218,10 @@ static func _shared(source: Material) -> Material:
 	if own and own.albedo_texture:
 		m = first_person(own.duplicate() as BaseMaterial3D)
 		# Bajo techo no hay cielo que reflejar: un metal puro se ve negro. Con menos metal responde a las antorchas.
-		m.metallic *= METAL
+		m.metallic *= hand_metal()
 	elif MaterialLibrary.SETS.has(name):
-		m = mat(Color.WHITE, 1.0, METAL if name in MaterialLibrary.METALS else 0.0)
+		m = mat(Color.WHITE, 1.0, hand_metal() if name in MaterialLibrary.METALS else 0.0)
+		m.roughness = 1.0
 		var albedo := MaterialLibrary.PBR % [name, "albedo"]
 		if ResourceLoader.exists(albedo):
 			m.albedo_texture = load(albedo)
@@ -225,6 +229,10 @@ static func _shared(source: Material) -> Material:
 			m.normal_texture = load(MaterialLibrary.PBR % [name, "normal"])
 			m.roughness_texture = load(MaterialLibrary.PBR % [name, "orm"])
 			m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+			if name in MaterialLibrary.METALS and GfxQuality.metal_real():
+				var f0: Vector3 = MaterialLibrary.METAL_F0[name]
+				var mean: Vector3 = MaterialLibrary.METAL_MEDIO[name]
+				m.albedo_color = Color(f0.x / mean.x, f0.y / mean.y, f0.z / mean.z).linear_to_srgb()
 		else:
 			m.albedo_color = Color(String(MaterialLibrary.SETS[name]))
 	elif name.begins_with("runa") or name.begins_with("cristal"):

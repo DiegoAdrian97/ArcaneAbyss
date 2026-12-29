@@ -1,0 +1,191 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/casa_a.glb" id="1_uu3ft"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/casa_b.glb" id="2_1ilnp"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/fogata.glb" id="3_t043q"]
+[ext_resource type="Script" path="res://src/gfx/flame_fx.gd" id="4_00xmy"]
+[ext_resource type="Script" path="res://src/gfx/dynamic_light.gd" id="5_e0y6d"]
+[ext_resource type="PackedScene" path="res://scenes/interact/npc.tscn" id="6_6r6vk"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/lena.glb" id="7_dr5n3"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/barril.glb" id="8_vyg7q"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/caja.glb" id="9_rfgta"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/mesa.glb" id="10_kxw4n"]
+[ext_resource type="PackedScene" path="res://assets/models/env/aldea/silla.glb" id="11_kyeby"]
+[ext_resource type="Script" path="res://src/world/build/poi_cordillera_coro.gd" id="12_gpi1g"]
+[ext_resource type="Script" path="res://src/world/build/note.gd" id="13_svqwn"]
+[ext_resource type="Script" path="res://src/world/interact/lantern.gd" id="14_5xkwi"]
+[ext_resource type="Script" path="res://src/world/interact/shrine.gd" id="15_62k8e"]
+[ext_resource type="Shader" path="res://assets/shaders/haz.gdshader" id="16_cou3g"]
+[ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="17_1v2t8"]
+
+[sub_resource type="Curve" id="Curve_degkq"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 3.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_h284q"]
+curve = SubResource("Curve_degkq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dfspc"]
+direction = Vector3(0.25, 1, 0.1)
+spread = 8.0
+initial_velocity_min = 1.2
+initial_velocity_max = 2.0
+gravity = Vector3(0.12, 0.05, 0.04)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_h284q")
+
+[sub_resource type="Gradient" id="Gradient_ct2aa"]
+colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ols13"]
+gradient = SubResource("Gradient_ct2aa")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2sacx"]
+transparency = 1
+albedo_color = Color(0.36, 0.33, 0.32, 0.4)
+albedo_texture = SubResource("GradientTexture2D_ols13")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_3ixg2"]
+material = SubResource("StandardMaterial3D_2sacx")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qsts8"]
+render_priority = 0
+shader = ExtResource("16_cou3g")
+shader_parameter/color = Color(1, 0.6, 0.25, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_kh4on"]
+material = SubResource("ShaderMaterial_qsts8")
+size = Vector2(1.44, 30)
+
+[node name="CordilleraRefugio" type="Node3D" unique_id=1322843248]
+
+[node name="casa_a" parent="." unique_id=1880163253 instance=ExtResource("1_uu3ft")]
+transform = Transform3D(0.7488452, 0, -0.49923018, 0, 0.9, 0, 0.49923018, 0, 0.7488452, -8, -0.55744743, 12)
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1336274128 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.947609, 1.5783901, 8.921417)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 1.6
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 8.0
+
+[node name="casa_b" parent="." unique_id=975853476 instance=ExtResource("2_1ilnp")]
+transform = Transform3D(0.6509868, 0, 0.4649906, 0, 0.8, 0, -0.4649906, 0, 0.6509868, 12, -0.6464462, 12)
+
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=393836110 groups=["antorchas"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.02379, 1.6035366, 9.233307)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 1.6
+distance_fade_enabled = true
+distance_fade_begin = 55.0
+distance_fade_length = 20.0
+omni_range = 8.0
+
+[node name="fogata" parent="." unique_id=1651407241 instance=ExtResource("3_t043q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3410492, -0.054031935, 3.3055573)
+
+[node name="Llama" type="Node3D" parent="." unique_id=2138757262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.081495285, 2)
+script = ExtResource("4_00xmy")
+size = 1.2
+
+[node name="Luz3" type="OmniLight3D" parent="." unique_id=84524400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.1814957, 2)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 3.0
+omni_range = 14.0
+script = ExtResource("5_e0y6d")
+parpadeo = 0.14
+
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=820607665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.1814957, 2)
+cast_shadow = 0
+visibility_range_end = 320.0
+amount = 16
+lifetime = 11.0
+preprocess = 11.0
+visibility_aabb = AABB(-12, -2, -12, 24, 34, 24)
+process_material = SubResource("ParticleProcessMaterial_dfspc")
+draw_pass_1 = SubResource("QuadMesh_3ixg2")
+
+[node name="Npc_tadeo" parent="." unique_id=84835484 instance=ExtResource("6_6r6vk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.03552246, 1)
+npc_id = &"tadeo"
+
+[node name="lena" parent="." unique_id=324538190 instance=ExtResource("7_dr5n3")]
+transform = Transform3D(0.23282458, 0, -0.97251874, 0, 1, 0, 0.97251874, 0, 0.23282458, -7.4118423, -0.33527434, 4.1902924)
+
+[node name="lena2" parent="." unique_id=2131141695 instance=ExtResource("7_dr5n3")]
+transform = Transform3D(-0.35567972, 0, -0.9346079, 0, 1, 0, 0.9346079, 0, -0.35567972, -10.824081, -0.4280842, 4.6064606)
+
+[node name="barril" parent="." unique_id=1447486172 instance=ExtResource("8_vyg7q")]
+transform = Transform3D(-0.9153472, 0, 0.40266547, 0, 1, 0, -0.40266547, 0, -0.9153472, 8, 0.05529785, 6)
+
+[node name="caja" parent="." unique_id=1195951864 instance=ExtResource("9_rfgta")]
+transform = Transform3D(0.9764429, 0, 0.21577597, 0, 1, 0, -0.21577597, 0, 0.9764429, 9.967415, 0.16481726, 5.4587097)
+
+[node name="mesa" parent="." unique_id=1187595096 instance=ExtResource("10_kxw4n")]
+transform = Transform3D(-0.99791294, 0, -0.06457395, 0, 1, 0, 0.06457395, 0, -0.99791294, 8.861029, 0.376736, -0.18380737)
+
+[node name="silla" parent="." unique_id=1413711576 instance=ExtResource("11_kyeby")]
+transform = Transform3D(-0.57636845, 0, 0.81718993, 0, 1, 0, -0.81718993, 0, -0.57636845, 7.683552, 0.27914476, 0.3757782)
+
+[node name="cristal_cantor_1" type="Area3D" parent="." unique_id=1099848516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, -0.010904312, -8)
+script = ExtResource("12_gpi1g")
+orden = 1
+uid = &"cordillera/cristal_cantor_1"
+quest_id = &"cristal_cantor"
+
+[node name="cristal_cantor_2" type="Area3D" parent="." unique_id=738118166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.90461, 0.91263986, -11.326157)
+script = ExtResource("12_gpi1g")
+uid = &"cordillera/cristal_cantor_2"
+quest_id = &"cristal_cantor"
+
+[node name="cristal_cantor_3" type="Area3D" parent="." unique_id=492662349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.7600136, -14)
+script = ExtResource("12_gpi1g")
+orden = 2
+uid = &"cordillera/cristal_cantor_3"
+quest_id = &"cristal_cantor"
+
+[node name="nota_14" type="Area3D" parent="." unique_id=1265095142]
+transform = Transform3D(0.70598286, 0, 0.7082289, 0, 1, 0, -0.7082289, 0, 0.70598286, -4, -0.3680687, 8.5)
+script = ExtResource("13_svqwn")
+dialogue_id = &"nota_14"
+uid = &"cordillera/nota_14"
+
+[node name="Farol" type="Node3D" parent="." unique_id=535998532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.36571693, -8)
+script = ExtResource("14_5xkwi")
+
+[node name="Farol2" type="Node3D" parent="." unique_id=1167962204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -0.12825966, -2)
+script = ExtResource("14_5xkwi")
+
+[node name="santuario_refugio" type="Area3D" parent="." unique_id=122475960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, -0.67770386, 12)
+script = ExtResource("15_62k8e")
+shrine_name = "Santuario del Refugio"
+uid = &"cordillera/santuario_refugio"
+
+[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=596166588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 17.981495, 2)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_kh4on")
+
+[node name="Zona_refugio_escarcha" type="Area3D" parent="." unique_id=2004298641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+script = ExtResource("17_1v2t8")
+reach_id = &"refugio_escarcha"
+size = Vector3(40, 14, 36)
+title = "Refugio de Escarcha"

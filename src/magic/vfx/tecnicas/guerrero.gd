@@ -186,10 +186,12 @@ static func _estrella(puntas: int) -> Mesh:
 
 ## Hoja de espada: empuñadura en el origen, punta en +Y = 1.
 static func _hoja(ancho: float) -> Mesh:
-	return _placa("hoja%d" % int(ancho * 100), PackedVector2Array([Vector2(-ancho, 0.12), Vector2(ancho, 0.12), Vector2(ancho * 0.8, 0.82), Vector2(0.0, 1.0), Vector2(-ancho * 0.8, 0.82)]), ancho * 0.35)
+	return Piezas.efecto("hoja%d" % roundi(ancho * 100))
+
 
 static func _losa() -> Mesh:
-	return _placa("losa", PackedVector2Array([Vector2(-0.5, -0.3), Vector2(0.1, -0.5), Vector2(0.55, -0.15), Vector2(0.35, 0.45), Vector2(-0.4, 0.35)]), 0.28)
+	return Piezas.efecto(&"losa_g")
+
 
 static func _cubo() -> Mesh:
 	return VfxLib.mesh(&"box")
@@ -199,16 +201,8 @@ static func _roca() -> Mesh:
 
 ## Asta con punta, base en el origen, alto 1.
 static func _pica() -> Mesh:
-	return _malla("pica", func(st: SurfaceTool) -> void:
-		var perfil := [Vector2(0.022, 0.0), Vector2(0.022, 0.72), Vector2(0.06, 0.78), Vector2(0.0, 1.0)]
-		for k in 6:
-			var a := Vector2.from_angle(TAU * k / 6.0)
-			var b := Vector2.from_angle(TAU * (k + 1) / 6.0)
-			for j in perfil.size() - 1:
-				var p: Vector2 = perfil[j]
-				var q: Vector2 = perfil[j + 1]
-				_cuad(st, Vector3(a.x * p.x, p.y, a.y * p.x), Vector3(b.x * p.x, p.y, b.y * p.x),
-					Vector3(b.x * q.x, q.y, b.y * q.x), Vector3(a.x * q.x, q.y, a.y * q.x)))
+	return Piezas.efecto(&"pica")
+
 
 # =============================== piezas ===============================
 

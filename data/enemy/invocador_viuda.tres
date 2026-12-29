@@ -13,6 +13,7 @@ base_xp = 420.0
 armor = 0.0
 resists = Dictionary[StringName, float]({})
 boss = false
+scene_path = "res://assets/models/chars/viuda_tejedora.tscn"
 model_scale = 1.25
 elite_allowed = false
 move_speed = 1.6
