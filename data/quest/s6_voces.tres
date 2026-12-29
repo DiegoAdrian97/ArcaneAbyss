@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_6ocmw"]
 script = ExtResource("2_wf4uk")
 id = &"juntar"
-text = "Encerrá tres voces en frascos"
+text = "Encerrá en frascos las voces de Palafitos para que Ona pueda dormir"
 type = &"interact"
 target = &"voz_ahogada"
 count = 3
@@ -15,7 +15,7 @@ marker = &"palafitos"
 [sub_resource type="Resource" id="Resource_wf4uk"]
 script = ExtResource("2_wf4uk")
 id = &"frasco"
-text = "Llevale las voces a Ona"
+text = "Llevale las voces a Ona en Palafitos"
 type = &"interact"
 target = &"charla_ona_voces"
 effects = Array[Dictionary]([{
@@ -27,7 +27,7 @@ marker = &"ona"
 [sub_resource type="Resource" id="Resource_up5gr"]
 script = ExtResource("2_wf4uk")
 id = &"decidir"
-text = "Decidí qué hacer con la voz que queda"
+text = "Decidí con Ona qué hacer con la voz que queda"
 type = &"choice"
 options = Array[Dictionary]([{
 "effects": [{

@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="huellas"]
 script = ExtResource("2_step")
 id = &"huellas"
-text = "Cazá dos toros cimarrones en el valle"
+text = "Cazá toros cimarrones al norte del Valle antes de que rompan otro corral"
 type = &"kill"
 target = &"toro_ceniza"
 count = 2

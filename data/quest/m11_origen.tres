@@ -6,28 +6,28 @@
 [sub_resource type="Resource" id="Resource_fkeca"]
 script = ExtResource("2_8ntjk")
 id = &"forja"
-text = "Llegá a la Forja Dormida"
+text = "Bajá en el Abismo hasta la Forja Dormida para buscar quién empezó el hechizo"
 type = &"reach"
 target = &"umbral_estrato_3"
 
 [sub_resource type="Resource" id="Resource_8ntjk"]
 script = ExtResource("2_8ntjk")
 id = &"inscripcion"
-text = "Leé la inscripción de la forja apagada"
+text = "Leé la inscripción de la forja apagada, que guarda la primera pista"
 type = &"interact"
 target = &"inscripcion_forja"
 
 [sub_resource type="Resource" id="Resource_2ufhb"]
 script = ExtResource("2_8ntjk")
 id = &"invertida"
-text = "Llegá a la Ciudad Invertida"
+text = "Seguí bajando hasta la Ciudad Invertida, donde todavía hay voces"
 type = &"reach"
 target = &"umbral_estrato_4"
 
 [sub_resource type="Resource" id="Resource_lkkvp"]
 script = ExtResource("2_8ntjk")
 id = &"revelacion"
-text = "Escuchá al eco que te espera"
+text = "Escuchá al eco que te espera en la Ciudad Invertida para saber la verdad"
 type = &"interact"
 target = &"charla_eco_arcanista"
 marker = &"eco_arcanista"

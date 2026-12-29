@@ -250,9 +250,12 @@ func _total(e: Enemy) -> int:
 
 func _hits_to_kill(id: StringName, dir: Vector3 = Vector3.BACK) -> int:
 	var e := spawn(id, Vector3.ZERO)
+	# Comprobar la vida de la arena y aislar las resistencias del multiplicador de dificultad.
+	var factor := float(Formulas.DIFF_ENEMY_HP[GameSession.difficulty])
+	ok(e.combatant.max_health() == roundf(Formulas.enemy_hp(e.def.base_hp, 1) * factor), "vida por dificultad " + id)
 	var n := 0
 	while not e.is_dead() and n < 50:
-		e.combatant.receive(bolt(25.0, dir))
+		e.combatant.receive(bolt(25.0 * factor, dir))
 		n += 1
 	e.queue_free()
 	return n
@@ -261,7 +264,7 @@ func _rules() -> void:
 	await clear()
 	_spawn_dummy(Vector3(0, 0, 30))
 	# El enemigo mira a -Z: un tiro que viaja hacia +Z le pega de frente.
-	for pair: Array in [[&"acechador", 3], [&"esbirro_oseo", 2], [&"hechicero", 3], [&"invocador", 4], [&"espectro", 4], [&"guardian", 9]]:
+	for pair: Array in [[&"acechador", 3], [&"esbirro_oseo", 2], [&"hechicero", 3], [&"invocador", 4], [&"espectro", 4], [&"guardian", 11]]:
 		var n := _hits_to_kill(pair[0])
 		ok(n == pair[1], "%s muere en %d golpes, esperaba %d" % [pair[0], n, pair[1]])
 	ok(_hits_to_kill(&"guardian", Vector3.FORWARD) <= 3, "el núcleo trasero del guardián rinde más")

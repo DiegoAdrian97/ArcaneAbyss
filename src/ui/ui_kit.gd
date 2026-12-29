@@ -46,7 +46,7 @@ const RESOURCE_NAMES := {&"oro": "Oro", &"madera": "Madera", &"mineral": "Minera
 	&"fragmento_oscuridad": "Fragmento sombrío", &"fragmento_arcano": "Fragmento arcano", &"fragmento_gravedad": "Fragmento gravítico"}
 const REGION_NAMES := {&"valle": "Valle de Ceniza", &"ciudad": "Ciudad de las Agujas", &"agujas": "Ciudad de las Agujas",
 	&"pantano": "Marjal de los Ecos", &"marjal": "Marjal de los Ecos", &"montana": "Cordillera de Cristal", &"cordillera": "Cordillera de Cristal", &"cripta": "Cripta de la Fractura", &"abismo": "El Abismo"}
-const ACTION_NAMES := {&"mover_adelante": "Avanzar", &"mover_atras": "Retroceder", &"mover_izquierda": "Izquierda",
+const ACTION_NAMES := {&"accion_clase":"Acción de clase", &"elegir_forma":"Elegir forma", &"hombro":"Cambiar hombro", &"mover_adelante": "Avanzar", &"mover_atras": "Retroceder", &"mover_izquierda": "Izquierda",
 	&"mover_derecha": "Derecha", &"saltar": "Saltar", &"esquivar": "Esquivar", &"correr": "Correr", &"atacar": "Atacar",
 	&"secundario": "Bloquear / secundario", &"habilidad_q": "Habilidad 1", &"habilidad_e": "Habilidad 2",
 	&"definitiva": "Definitiva", &"rapido_1": "Acceso rápido 1", &"rapido_2": "Acceso rápido 2",
@@ -211,6 +211,13 @@ static func stat_name(id: StringName) -> String:
 	if s.begins_with("dano_"):
 		return "Daño de " + s.substr(5).trim_suffix("_pct")
 	return s.capitalize()
+
+## Como stat_name, pero con el recurso de la clase: el Guerrero junta Furia, no Maná.
+static func class_stat_name(id: StringName) -> String:
+	var text := stat_name(id)
+	var character: CharacterState = GameSession.character
+	var res: String = SpellFactory.Kit.RESOURCES.get(character.hero_class if character else "", "Maná")
+	return text.replace("Maná", res).replace("maná", res.to_lower())
 
 static func stat_value(id: StringName, v: float, signed := false) -> String:
 	var n := "%.1f" % v if absf(v - roundf(v)) > 0.05 else str(roundi(v))

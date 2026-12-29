@@ -15,6 +15,11 @@ var _detail: VBoxContainer
 var _sky: Control
 var _nodes: Dictionary = {}
 
+## Antes que la interfaz: con un cartel de ayuda a la vista, Godot se queda con el primer Esc.
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"ui_cancel"):
+		_unhandled_input(event)
+
 func _init() -> void:
 	title = "Talentos"
 
@@ -38,6 +43,7 @@ func _fill() -> void:
 	var tabs: Array = SCHOOLS.map(func(s: Array) -> Array:
 		var n := TalentService.points_in(s[0])
 		return [s[0], "%s %d" % [s[1], n] if n > 0 else s[1]])
+	var small := U.compact(self)
 	body.add_child(U.tabs(tabs, school, func(s: StringName) -> void:
 		school = s
 		selected = &""
@@ -48,7 +54,7 @@ func _fill() -> void:
 	_nodes.clear()
 	_sky = Control.new()
 	_sky.size_flags_horizontal = SIZE_EXPAND_FILL
-	_sky.custom_minimum_size = Vector2(1180, 5.0 * _row_h())
+	_sky.custom_minimum_size = Vector2(760 if small else 1180, 5.0 * _row_h())
 	_sky.draw.connect(_draw_sky)
 	var sc := UiKit.scroll(_sky)
 	sc.size_flags_stretch_ratio = 2.2

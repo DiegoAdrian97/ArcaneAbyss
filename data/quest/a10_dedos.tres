@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_a10_0"]
 script = ExtResource("2_paso")
 id = &"elite"
-text = "Encontrá a los tres ladrones de élite"
+text = "Cazá a tres élites lejos de los caminos para recuperar los anillos de Sabas"
 type = &"kill"
 target = &"elite"
 count = 3
@@ -15,7 +15,7 @@ hint = "Los de élite brillan y traen banda. Están lejos de los caminos."
 [sub_resource type="Resource" id="Resource_a10_1"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Sabas"
+text = "Volvé con Sabas en las Agujas y entregale sus anillos"
 type = &"interact"
 target = &"charla_sabas_dedos"
 marker = &"sabas"

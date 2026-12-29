@@ -1,5 +1,6 @@
 class_name CombatController
 extends Node
+const CAST_CLIPS := "cast_%s_%s"
 ## Armas, escudo, hechizos y consumibles del jugador. El daño pasa siempre por Combatant.receive.
 
 const HEAVY_THRESHOLD := 0.2
@@ -15,7 +16,6 @@ const STAFF_CHARGE := 1.0
 const STAFF_TAP := 0.15 ## Por debajo de esta carga es un toque: disparo normal.
 const SLOT_BITS := {PlayerCommand.SKILL_Q: &"q", PlayerCommand.SKILL_E: &"e", PlayerCommand.SLOT_1: &"rapido_1",
 	PlayerCommand.SLOT_2: &"rapido_2", PlayerCommand.SLOT_3: &"rapido_3", PlayerCommand.SLOT_4: &"rapido_4"}
-const CAST_CLIPS := "cast_%s_%s" ## Elemento y forma: cada par tiene su gesto.
 const MASK_TARGETS := (1 << 2) | (1 << 4)
 
 var action: StringName = &""
@@ -31,6 +31,7 @@ var _attack_cd := 0.0
 var _hit_ids: Array[int] = []
 var _sparked := false
 var _sweep_p := 0.0
+var _swing_dir := Vector3.RIGHT ## hacia dónde va la hoja: ahí salpica
 var _damage_mult := 1.0
 var _cast_spec: SpellSpec
 var _cast_at := 0.0
@@ -58,6 +59,8 @@ func item_in(slot: StringName) -> ItemInstance:
 ## espada baston varita arco, o "" sin arma.
 func weapon_kind() -> StringName:
 	var it := item_in(&"arma_principal")
+	if it and it.definition().category in [&"daga", &"katana", &"mandoble"]:
+		return &"espada" # Misma postura, alcance y cadencia propios del objeto.
 	return it.definition().category if it else &""
 
 func has_shield() -> bool:
@@ -109,9 +112,9 @@ func update(cmd: PlayerCommand, pressed: int, released: int, delta: float) -> vo
 	_attack_cd = maxf(0.0, _attack_cd - delta)
 	_combo_left = maxf(0.0, _combo_left - delta)
 	# Un arma que se rompe deja de contar: refrescar manos.
-	if _equipped != [weapon_kind(), has_shield()]:
+	if _equipped != [weapon_kind(), has_shield(), item_in(&"arma_principal"), item_in(&"arma_secundaria")]:
 		var first := _equipped.is_empty()
-		_equipped = [weapon_kind(), has_shield()]
+		_equipped = [weapon_kind(), has_shield(), item_in(&"arma_principal"), item_in(&"arma_secundaria")]
 		if not first:
 			_on_equipment(&"arma_principal")
 	if player.combatant.speed_mult() <= 0.0:
@@ -231,7 +234,7 @@ func _advance(cmd: PlayerCommand, released: int, delta: float) -> void:
 			if _t >= 0.7:
 				action = &""
 		&"equip":
-			if _t >= 0.3:
+			if _t >= 0.42:
 				action = &""
 
 ## Abrir un menú suelta lo que se estaba cargando sin dispararlo ni gastarlo, y corta el rayo mantenido.
@@ -325,6 +328,7 @@ func _sweep(arc: Array, from_p: float, to_p: float, heavy: bool) -> void:
 	query.shape = shape
 	query.collision_mask = MASK_TARGETS
 	query.collide_with_areas = true
+	_swing_dir = player.aim_basis() * Vector3(-signf(float(arc[1]) - float(arc[0])), signf(float(arc[3]) - float(arc[2])) * 0.5, 0.0).normalized()
 	var span := maf_span(arc) * (to_p - from_p)
 	var steps := maxi(1, ceili(span / 7.0))
 	for i in steps:
@@ -345,10 +349,15 @@ func _sweep(arc: Array, from_p: float, to_p: float, heavy: bool) -> void:
 				_sparked = true
 				var tree := Vegetation.tree_of(wall)
 				if not tree.is_empty():
+					EnemyFx.impact(player, wall.position, wall.normal, &"madera", heavy)
 					((wall.collider as Node).get_parent() as Vegetation).chop(tree, player.global_position)
 					player.head.add_recoil(1.2)
 					continue
-				_sparks(wall.position, wall.normal)
+				var kind := EnemyFx.wall_kind(wall.collider as Node)
+				EnemyFx.impact(player, wall.position, wall.normal, kind, heavy)
+				if kind != &"madera":
+					_sparks(wall.position, wall.normal)
+					player.viewmodel.clash(0.6)
 				AudioService.play(&"impacto_piedra", wall.position)
 				player.head.add_recoil(1.2)
 
@@ -378,10 +387,25 @@ func _melee_hit(target: Combatant, at: Vector3, heavy: bool) -> void:
 		return
 	if r.final > 0.0 and not _mana_paid:
 		_mana_paid = true
-		player.combatant.restore_mana(Formulas.basic_mana_back(player.combatant.max_mana()))
-	EventBus.hit_stop.emit(85 if heavy else 45)
+		if player.combatant.hero_class not in ["Guerrero", "Druida"]:
+			player.combatant.restore_mana(Formulas.basic_mana_back(player.combatant.max_mana()))
+	var enemy := target.body() as Enemy
+	var blocked := r.blocked or (enemy != null and enemy.def.tags.has(&"escudo") and enemy.state != &"aturdido" and enemy.is_frontal(h))
+	var contact := point - h.direction * 0.3
+	if blocked:
+		EnemyFx.impact(player, contact, -player.aim_dir(), &"metal", heavy)
+		player.viewmodel.clash()
+	elif r.final > 0.0:
+		EnemyFx.impact(player, contact, _swing_dir, EnemyFx.surface_of(target), heavy)
+	EventBus.hit_stop.emit(impact_ms(heavy))
 	EventBus.screen_shake.emit(0.42 if heavy else 0.22, 0.18)
 	AudioService.play(&"espada_impacto", at)
+
+## Pausa de impacto (solo la animación): 40 a 90 ms según el peso del arma.
+func impact_ms(heavy: bool) -> int:
+	var d := weapon_def()
+	var weight: float = ViewmodelPoses.WEIGHT.get(d.category, 1.0) if d else 0.6
+	return clampi(roundi(35.0 + 16.0 * weight) + (30 if heavy else 0), 40, 90)
 
 static func _sparks(at: Vector3, normal: Vector3) -> void:
 	var p := CPUParticles3D.new()
@@ -441,7 +465,7 @@ func _fire_basic(power: float) -> void:
 	spec.cost = 0.0
 	spec.basic = true
 	spec.refund = Formulas.basic_mana_back(100.0, weapon_kind())
-	spec.cooldown = 0.35 if wand else spec.cooldown
+	spec.cooldown = 0.35 if wand else (Database.get_def(&"rune", &"proyectil") as RuneDefinition).cooldown * (1.0 - clampf(player.combatant.stats.get_stat(&"reduccion_enfriamiento") / 100.0, 0.0, 0.6))
 	if power >= 2.4:
 		spec.tier += 1
 	spec.cooldown /= _attack_speed()
@@ -523,7 +547,7 @@ func _use_slot(slot: StringName, bit: int) -> void:
 	var reason := player.caster.can_cast(spec)
 	if reason == &"sin_mana":
 		AudioService.play(&"sin_mana")
-		EventBus.toast.emit("Sin maná", &"mal")
+		EventBus.toast.emit("Sin " + String(SpellFactory.Kit.RESOURCES.get(player.combatant.hero_class, "Maná")).to_lower(), &"mal")
 	if reason != &"":
 		return
 	cancel()
@@ -532,22 +556,22 @@ func _use_slot(slot: StringName, bit: int) -> void:
 	_basic_power = 0.0
 	_charge_bit = bit
 	# Todo hechizo se puede mantener para cargarlo, salvo el escudo (tiene que salir ya) y el rayo sostenido.
-	if spec.form != &"escudo" and not (spec.form == &"rayo" and spec.modifier == &"persistencia"):
+	if spec.dash == Vector2.ZERO and spec.form != &"escudo" and not (spec.form == &"rayo" and spec.modifier == &"persistencia"):
 		player.caster.begin_hold(spec)
 		action = &"spell_charge"
-		player.viewmodel.play(StringName("spell_charge_%s" % spec.element), 0.8 / _speed)
+		player.viewmodel.play(ViewmodelPoses.gesture(spec, true), 0.8 / _speed)
 		return
 	_cast_spec = spec
 	if spec.form == &"rayo" and spec.modifier == &"persistencia":
 		_channel_bit = bit
-		_channel_clip = StringName(CAST_CLIPS % [spec.element, spec.form])
+		_channel_clip = ViewmodelPoses.gesture(spec)
 	_begin_cast(0.12)
 
 func _begin_cast(at: float) -> void:
 	action = &"cast"
 	_t = 0.0
 	_cast_at = at
-	player.viewmodel.play(StringName(CAST_CLIPS % [_cast_spec.element, _cast_spec.form]), (at + 0.3) / _speed)
+	player.viewmodel.play(ViewmodelPoses.gesture(_cast_spec), (at + 0.3) / _speed)
 
 ## La sobrecarga (daño) la aplica SpellCaster; acá se la hace ver más grande.
 func _release_spell() -> void:
@@ -566,7 +590,7 @@ func _release_spell() -> void:
 	action = &"cast"
 	_t = 0.0
 	_cast_at = 0.0
-	player.viewmodel.play(StringName(CAST_CLIPS % [spec.element, spec.form]), 0.3 / _speed)
+	player.viewmodel.play(ViewmodelPoses.gesture(spec), 0.3 / _speed)
 	if player.caster.release(from, dir):
 		player.head.add_recoil(1.5 * mult)
 		QuestService.notify(&"tutorial_action", &"lanzar")
@@ -652,6 +676,8 @@ func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 	if r.blocked:
 		QuestService.notify(&"tutorial_action", &"bloquear")
 		player.viewmodel.flinch(0.6)
+		player.viewmodel.clash(1.4 if hit.knockback >= 5.0 or hit.stagger >= 20.0 else 0.8)
+		EnemyFx.impact(player, player.eye_position() + player.aim_dir() * 0.85 + Vector3.DOWN * 0.15, player.aim_dir(), &"metal")
 		AudioService.play(&"bloqueo")
 		EventBus.screen_shake.emit(0.25, 0.15)
 	elif r.final > 0.0:
@@ -665,5 +691,4 @@ func _on_equipment(slot: StringName) -> void:
 	action = &"equip"
 	_t = 0.0
 	_speed = 1.0
-	player.viewmodel.refresh_weapons()
-	player.viewmodel.play(&"equip", 0.3)
+	player.viewmodel.swap_weapons()

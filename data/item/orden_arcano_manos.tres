@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"orden_arcano_manos"
+display_name = "Manos · Sol partido"
+slot = &"manos"
+category = &"armadura"
+icon_path = "res://assets/textures/iconos/tunica_manos_2.png"
+base_stats = Dictionary[StringName, float]({&"armadura":3.0, &"vida_max":4.0})
+collection = &"orden_arcano"
+droppable = false
+tags = Array[StringName]([&"tunica"])
+description = "Clase · Arcano"

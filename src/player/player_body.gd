@@ -58,6 +58,7 @@ var _equipment: Dictionary = {}
 var _weapons: Array[Node3D] = []
 var _show_weapons := false
 var _hands: Array[BoneAttachment3D] = []
+var _aside_goal := 0.0
 var _aside := 0.0 ## giro de la cadera al andar de costado
 var _follow: Array[float] = [0.0, 0.0] ## cuánto copia cada brazo (derecho, izquierdo) a la mano que se ve
 
@@ -157,10 +158,10 @@ func walk(clip: StringName, pace: float, phase: float, aside := 0.0) -> void:
 	var off := wrapf(at - _anim.current_animation_position / length, -0.5, 0.5)
 	if absf(off) > 0.03:
 		_anim.seek(at * length)
-	_aside = lerpf(_aside, aside, 0.2)
+	_aside_goal = aside
 
 func stand() -> void:
-	_aside = lerpf(_aside, 0.0, 0.2)
+	_aside_goal = 0.0
 
 ## La sombra hace lo mismo que las manos que se ven: cada brazo del cuerpo va, con cinemática inversa, a la mano del viewmodel.
 func follow_hands(arms: Array[Viewmodel.Arm], want: Array[float], delta: float) -> void:
@@ -229,9 +230,169 @@ func _turn(bone: int, to: Basis) -> void:
 func manual_animation() -> void:
 	_anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 
+var _foot_offsets := [0.0,0.0]
+var _previous_speed := 0.0
+var _recoil := Vector3.ZERO
+func recoil(direction: Vector3, amount: float) -> void:
+	var d := global_basis.inverse()*direction.normalized()
+	_recoil = Vector3(d.z,0,-d.x)*amount
+
+## Cómo corre y cómo descansa cada clase: inclinación al correr, torso en reposo, ritmo y amplitud del vaivén.
+const ESTILO := {
+	"Guerrero": {"run": 0.085, "stand": -0.05, "freq": 0.6, "sway": 0.02},
+	"Asesino": {"run": 0.15, "stand": -0.17, "freq": 1.1, "sway": 0.012},
+	"Ninja": {"run": 0.19, "stand": -0.11, "freq": 0.5, "sway": 0.004},
+	"Arcano": {"run": 0.035, "stand": 0.05, "freq": 0.7, "sway": 0.018},
+	"Mentalista": {"run": 0.015, "stand": 0.075, "freq": 0.9, "sway": 0.028},
+	"Druida": {"run": 0.115, "stand": -0.08, "freq": 0.8, "sway": 0.045},
+}
+const SIN_ESTILO := {"run": 0.064, "stand": 0.0, "freq": 0.73, "sway": 0.02}
+
+func style() -> Dictionary:
+	var p := get_parent() as Player
+	return ESTILO.get(p.combatant.hero_class if p and p.combatant else "", SIN_ESTILO)
+
+var _drive := 0.0
+var _idle_time := 0.0
+var _lean_target := Vector3.ZERO
+var _posture := Vector3.ZERO
+
+func motion(delta: float, velocity: Vector3, grounded: bool) -> void:
+	var forward := -global_basis.z.dot(velocity)
+	var accel := clampf((forward - _previous_speed) / maxf(0.001,delta), -26,26)
+	_previous_speed = forward
+	if not grounded:
+		_foot_offsets = [0.0,0.0]
+		_idle_time = 0
+		_lean_target = Vector3.ZERO
+		_drive = 0
+		return
+	_drive = lerpf(_drive, accel, 1.0 - exp(-11.0 * delta))
+	_idle_time = _idle_time + delta if velocity.length_squared() < 0.16 and _pose_left <= 0 else 0.0
+	var rest := smoothstep(3.0,5.0,_idle_time)
+	var weather := GameSession.world.weather
+	var cold := weather in [&"nieve",&"ventisca"]
+	var shelter := 0.085 if weather in [&"tormenta",&"lluvia",&"ventisca"] else 0.0
+	var shiver := sin(_idle_time * 31) * 0.013 if cold else 0.0
+	var mine := style()
+	var stand := float(mine["stand"]) * (1.0 - clampf(velocity.length() / 2.0, 0.0, 1.0))
+	_lean_target = Vector3(-_drive*0.006 - shelter + stand + rest*sin(_idle_time*1.6)*0.018, rest*sin(_idle_time*float(mine["freq"]))*0.064, rest*(sin(_idle_time*float(mine["freq"])*1.25)*float(mine["sway"])+shiver))
+
+# Ajuste de dos segmentos sobre la pose animada. La pierna que avanza conserva su elevación.
+func plant_feet(delta: float, exclude: RID) -> void:
+	var space := get_world_3d().direct_space_state
+	var xf := _skeleton.global_transform
+	var inv := xf.affine_inverse()
+	for i in 2:
+		var side := ".l" if i == 0 else ".r"
+		var hip := _bone("upperleg" + side)
+		var knee := _bone("lowerleg" + side)
+		var foot := _bone("foot" + side)
+		if mini(hip,mini(knee,foot)) < 0:
+			continue
+		var a := _skeleton.get_bone_global_pose(hip)
+		var b := _skeleton.get_bone_global_pose(knee)
+		var end := _skeleton.get_bone_global_pose(foot)
+		var ankle := xf * end.origin
+		var sole := _skeleton.get_bone_global_rest(foot).origin.y
+		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(ankle + Vector3.UP*0.25, ankle - Vector3.UP*0.46, 1, [exclude]))
+		var lift := 0.0
+		if not hit.is_empty() and hit.normal.y > 0.6:
+			var contact := 1.0 - smoothstep(0.04,0.22,end.origin.y - sole)
+			lift = clampf(hit.position.y + sole - ankle.y,-0.16,0.21)*contact
+		_foot_offsets[i] = lerpf(_foot_offsets[i],lift,1.0-exp(-23.0*delta))
+		if absf(_foot_offsets[i]) < 0.002:
+			continue
+		var target := inv * (ankle + Vector3.UP * float(_foot_offsets[i]))
+		var axis := (target-a.origin).normalized()
+		var upper := b.origin-a.origin
+		var lower := end.origin-b.origin
+		var dist := clampf(target.distance_to(a.origin),0.05,upper.length()+lower.length()-0.001)
+		var along := (upper.length_squared()-lower.length_squared()+dist*dist)/(2.0*dist)
+		var pole := (inv.basis * -global_basis.z).slide(axis).normalized()
+		var bend := axis*along + pole*sqrt(maxf(0,upper.length_squared()-along*along))
+		_turn(hip,Basis(Quaternion(upper.normalized(),bend.normalized()))*a.basis.orthonormalized())
+		_turn(knee,Basis(Quaternion(lower.normalized(),(axis*dist-bend).normalized()))*b.basis.orthonormalized())
+		_turn(foot,end.basis.orthonormalized())
+
+var _pose_left := 0.0
+var _pose_duration := 0.46
+var _pose_from := Vector3.ZERO
+var _pose_now := Vector3.ZERO
+var _pose_angle := Vector3.ZERO
+
+var turn_bias := 0.0
+var _breath := 0.0
+var _wound := 0.0
+var _fatigue := 0.0
+var _gesture := Vector3.ZERO
+
+func finisher() -> void:
+	_pose_from = _pose_now
+	_pose_duration = 0.58
+	_pose_left = _pose_duration
+	_pose_angle = Vector3(-0.42,0.64,0.17)
+	_gesture = Vector3(-0.3,0.2,0.12)
+
+func technique(s: SpellSpec) -> void:
+	var idx := maxi(0, SpellFactory.Kit.index(s.role, s.key))
+	var side := -1.0 if idx % 2 else 1.0
+	_pose_duration = 0.34 if s.physical else 0.56
+	_pose_from = _pose_now
+	_pose_left = _pose_duration
+	_pose_angle = Vector3(-0.19 if s.physical else 0.09, side * (0.14 + 0.04 * (idx % 5)), 0.055 * side)
+	var profile := SpellVfx.Art.profile(s)
+	if not profile.is_empty():
+		var family := str(profile.kind)
+		var rhythm := float(profile.phase)
+		_pose_duration *= 0.92+0.06*float(idx%4)
+		_gesture = Vector3(0.11*cos(rhythm),0.16*sin(rhythm),0.08*side)
+		_pose_angle += _gesture
+		if family in ["hammer","claw","slash","sweep"]:
+			_pose_angle.x -= 0.13
+			_pose_angle.y *= 1.25
+		elif family in ["well","drain","eye","ghost"]:
+			_pose_angle.x += 0.09
+	else:
+		_gesture = Vector3.ZERO
+	if s.form == &"escudo":
+		_pose_angle.x = -0.12
+	# En primera persona la mano del cuerpo queda contra la cámara: ahí manda el viewmodel.
+	if is_inside_tree() and is_instance_valid(_skeleton) and not first_person:
+		EnemyFx.burst(self, grip(1), s.color, 5 + idx % 6, 0.6 + 0.15 * (idx % 4))
+
 func advance(delta: float) -> void:
 	_anim.advance(delta)
+	_aside = lerpf(_aside, _aside_goal, 1.0 - exp(-13.0 * delta))
 	_twist()
+	_recoil *= exp(-9.0*delta)
+	var owner_player := get_parent() as Player
+	var extra := Vector3.ZERO
+	if owner_player and not owner_player.riding.active():
+		_breath += delta*(2.4+_fatigue*4.7)
+		_wound = lerpf(_wound,1.0-smoothstep(0.10,0.37,owner_player.health_ratio()),1-exp(-6*delta))
+		_fatigue = lerpf(_fatigue,owner_player.tiredness(),1-exp(-5*delta))
+		var pace := clampf(_previous_speed/5.0,-0.35,1.0)
+		var lean := float(style()["run"])
+		var hill := owner_player.slope()
+		var lateral := global_basis.x.dot(owner_player.velocity)
+		extra = Vector3(-pace*lean-hill*0.4-_wound*0.15+_fatigue*(sin(_breath)*0.04-0.10),turn_bias*0.48,-clampf(lateral*0.028,-0.12,0.12)+_wound*0.069)
+	_posture = _posture.lerp(_lean_target+_recoil+extra,1.0-exp(-13.0*delta))
+	if _posture.length_squared() > 0.000001:
+		var torso := _bone("spine")
+		_turn(torso,Basis.from_euler(_posture)*_skeleton.get_bone_global_pose(torso).basis.orthonormalized())
+	if _pose_left > 0.0:
+		_pose_left = maxf(0.0, _pose_left - delta)
+		var spine := _bone("spine")
+		var t := 1.0 - _pose_left / _pose_duration
+		var attack := smoothstep(0.0, 0.26, t)
+		var recover := smoothstep(0.26, 1.0, t)
+		var chest := _bone("chest")
+		if chest >= 0:
+			_turn(chest,Basis.from_euler(_gesture*sin(PI*t))*_skeleton.get_bone_global_pose(chest).basis.orthonormalized())
+		_pose_now = _pose_from.lerp(_pose_angle, attack) * (1.0 - recover)
+		var pose := Basis.from_euler(_pose_now)
+		_turn(spine, pose * _skeleton.get_bone_global_pose(spine).basis.orthonormalized())
 
 ## El hueco del puño en el mundo: 0 el derecho, 1 el izquierdo.
 func grip(i: int) -> Vector3:
@@ -328,6 +489,7 @@ static func family_material(family: String) -> ShaderMaterial:
 	if not _materiales.has(family):
 		var m := ShaderMaterial.new()
 		m.shader = SHADER
+		m.set_shader_parameter("pano_vivo", family == "tunica")
 		for k: Array in [["albedo_tex", "albedo"], ["normal_tex", "normal"], ["orm_tex", "orm"], ["mascara_tex", "tinte"]]:
 			if ResourceLoader.exists(TEX % [family, k[1]]):
 				m.set_shader_parameter(k[0], load(TEX % [family, k[1]]))

@@ -3,7 +3,7 @@ extends RefCounted
 ## Las monturas: qué hace distinta a cada una. Se consiguen por misión y dejan el flag `montura_<id>`.
 
 ## Las que se consiguen hoy. El buey y la pantera están hechos y esperan su lugar más adelante en la historia.
-const IDS: Array[StringName] = [&"caballo", &"grifo"]
+const IDS: Array[StringName] = [&"caballo", &"grifo", &"buey", &"pantera"]
 const ART := "res://data/monturas_arte.json" ## asiento y metros por ciclo de cada animación (tools/arte/criaturas)
 const SCENE := "res://assets/models/chars/%s.tscn"
 
@@ -19,17 +19,17 @@ const DEFS := {
 		"jump": 4.6, "slope": 52.0, "noise": 12.0, "radius": 0.75, "special": &"embestida", "special_cd": 7.0,
 		"text": "El más tranquilo, y no hay cuesta que lo pare. Lleva tu baúl en las alforjas.",
 		"trick": "Empujón: baja la cabeza y apura el paso un momento.",
-		"how": "Jacinta lo da a quien le arregle el corral."},
+		"how": "Se obtiene de élites de la Cordillera o del Vigía de la Luna."},
 	&"pantera": {"name": "Noche", "kind": "Pantera negra", "speed": 6.4, "turn": 190.0, "accel": 12.0,
 		"jump": 10.5, "slope": 62.0, "noise": 1.5, "radius": 0.5, "special": &"zarpazo", "special_cd": 4.0,
 		"text": "Casi no hace ruido, trepa donde nadie trepa y cae siempre parada.",
 		"trick": "Salto largo: cruza zanjas y sube a las rocas.",
-		"how": "Nara le sigue el rastro en el bosque."},
+		"how": "Puede aparecer al derrotar élites del Marjal."},
 	&"grifo": {"name": "Heraldo", "kind": "Grifo", "speed": 6.2, "turn": 110.0, "accel": 8.0,
 		"jump": 7.0, "slope": 50.0, "noise": 8.0, "radius": 0.65, "special": &"embestida", "special_cd": 4.0,
 		"text": "El único que vuela: de El Abismo a las Agujas sin pisar el camino.",
-		"trick": "Embestida: en tierra o en el aire, un envión corto.",
-		"how": "Anida en los Altos del Pardo. Vuelve cuando el valle esté a salvo."},
+		"trick": "En vuelo, avanzá y mantené Correr para planear. Apuntá hacia abajo para lanzarte en picada.",
+		"how": "También puede caer del Devorador de Estrellas. Anida en los Altos del Pardo. Vuelve cuando el valle esté a salvo."},
 }
 const FLY := 12.0 ## una sola velocidad también en el aire
 const FLY_CLIMB := 6.0

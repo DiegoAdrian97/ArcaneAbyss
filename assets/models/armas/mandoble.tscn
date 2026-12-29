@@ -1,0 +1,5 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://assets/models/armas/espada_hierro.glb" id="1"]
+[node name="mandoble" type="Node3D"]
+[node name="Hoja" parent="." instance=ExtResource("1")]
+scale = Vector3(1.4, 1.45, 1.4)

@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_5fnoy"]
 script = ExtResource("2_jrc6h")
 id = &"cazar"
-text = "Sacá del camino a 6 bandoleros"
+text = "Vencé bandoleros en los caminos de las Agujas para que dejen de cobrar peaje"
 type = &"kill"
 target = &"bandolero"
 count = 6

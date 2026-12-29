@@ -32,5 +32,5 @@ void fragment() {
 	float along = 1.0 - tail * smoothstep(0.0, 1.0, UV2.y);
 	float eroded = tail > 0.0 ? smoothstep(0.0, 0.25, along + nn * 0.8 - 0.1) : 1.0;
 	ALBEDO = mix(mix(col_dark, col_mid, g) * boost * 0.8, col_core * boost, c);
-	ALPHA = clamp(c + g * (0.75 + nn * flow), 0.0, 1.0) * along * eroded * fade;
+	ALPHA = clamp(c + g * (0.75 + nn * flow), 0.0, 1.0) * along * eroded * fade * near_fade(-VERTEX.z);
 }

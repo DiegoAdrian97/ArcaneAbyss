@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_havec"]
 script = ExtResource("2_c6u3s")
 id = &"mirar"
-text = "Mirá el valle desde los cinco catalejos"
+text = "Mirá por los cinco catalejos de los lugares altos del Valle para completar el mapa"
 type = &"interact"
 target = &"vista_valle"
 count = 5
@@ -16,7 +16,7 @@ marker = &"altos_pardo"
 [sub_resource type="Resource" id="Resource_c6u3s"]
 script = ExtResource("2_c6u3s")
 id = &"volver"
-text = "Volvé a la hoguera y dictale lo que viste"
+text = "Volvé con Evaristo a la hoguera y dictale lo que viste"
 type = &"interact"
 target = &"charla_evaristo_mapa"
 marker = &"evaristo"

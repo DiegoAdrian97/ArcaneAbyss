@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_jyytd"]
 script = ExtResource("2_d6opi")
 id = &"cazar"
-text = "Matá 5 hechiceros"
+text = "Matá hechiceros sin licencia en la zona de las Agujas, que la ciudad paga"
 type = &"kill"
 target = &"hechicero"
 count = 5

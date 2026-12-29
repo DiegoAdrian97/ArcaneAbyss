@@ -3,6 +3,17 @@ extends RefCounted
 ## Hechizo ya calculado para un lanzador.
 
 var key: StringName
+var technique := ""
+var role := ""
+var path := ""
+var catalyst: StringName
+var dash := Vector2.ZERO # distancia lateral y hacia delante
+var stealth := 0.0
+var combo := ""
+var victims := {}
+var resonance: Dictionary = {}
+var effect := ""
+var physical := false
 var name: String
 var description: String
 var element: StringName
@@ -51,7 +62,7 @@ func drain_gain(pool: String, amount: float) -> float:
 
 ## Golpe listo para resolver.
 func make_hit(caster: Combatant, mult: float = 1.0) -> HitInfo:
-	var h := HitInfo.make(caster, damage * mult, element, [&"hechizo", form])
+	var h := HitInfo.make(caster, damage * mult, &"fisico" if physical else element, [&"hechizo", form])
 	h.spell = self
 	h.statuses = statuses.duplicate(true)
 	return h

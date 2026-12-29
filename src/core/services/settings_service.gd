@@ -5,14 +5,14 @@ extends Node
 signal changed(section: StringName, key: StringName)
 
 const DEFAULTS := {
-	&"video": {&"calidad": "auto", &"resolucion_dinamica": true, &"window_mode": "exclusivo", &"vsync": true, &"max_fps": 60, &"fov": 80.0, &"brightness": 1.0},
+	&"video": {&"calidad": "auto", &"dynamic_weather": true, &"view_distance": 420, &"skill_particles": 100, &"resolucion_dinamica": true, &"window_mode": "exclusivo", &"vsync": true, &"max_fps": 60, &"fov": 80.0, &"brightness": 1.0},
 	&"audio": {&"master": 1.0, &"music": 0.8, &"ambience": 0.8, &"sfx": 1.0, &"ui": 0.9, &"voices": 1.0},
 	&"controls": {&"sensitivity": 0.25, &"invert_y": false, &"shift_mode": "esquivar", &"hold_sprint": true,
 		&"hold_block": true, &"hold_cast": true},
-	&"accessibility": {&"subtitles": true, &"text_size": 1.0, &"shake": 1.0, &"flashes": 1.0},
+	&"accessibility": {&"subtitles": true, &"text_size": 1.0, &"shake": 1.0, &"flashes": 1.0, &"ui_scale": 1.0},
 	&"gameplay": {&"death_penalty": true, &"difficulty": "normal", &"tutorials": true, &"damage_numbers": true,
 		&"quest_markers": true, &"tracker": true, &"radar": true, &"radar_size": 1.0, &"radar_range": 70, &"radar_rotates": true,
-		&"radar_enemies": true, &"radar_opacity": 0.9},
+		&"radar_enemies": true, &"radar_opacity": 0.9, &"hud_hide": "explorar", &"hud_layout": {}},
 }
 ## Acción -> evento por defecto: "k:<tecla física>" o "m:<botón>".
 const ACTIONS := {
@@ -22,7 +22,7 @@ const ACTIONS := {
 	&"rapido_1": "k:1", &"rapido_2": "k:2", &"rapido_3": "k:3", &"rapido_4": "k:4",
 	&"consumible_1": "k:Z", &"consumible_2": "k:X", &"consumible_3": "k:C",
 	&"interactuar": "k:F", &"luz": "k:V", &"inventario": "k:I", &"grimorio": "k:G", &"talentos": "k:T",
-	&"mapa": "k:M", &"misiones": "k:L", &"personaje": "k:P", &"construir": "k:B", &"montura": "k:H", &"cambiar_camara": "k:Y", &"pausa": "k:Escape",
+	&"mapa": "k:M", &"misiones": "k:L", &"personaje": "k:P", &"construir": "k:B", &"montura": "k:H", &"cambiar_camara": "k:Y", &"accion_clase": "k:J", &"elegir_forma": "k:K", &"hombro": "k:F7", &"pausa": "k:Escape",
 }
 
 ## Tecla libre junto a Shift. En Mac, Ctrl + clic es clic derecho: correr con Ctrl y pegar bloquearía.
@@ -102,7 +102,7 @@ func set_value(section: StringName, key: StringName, value: Variant) -> void:
 		_binds[&"esquivar"] = spare_key if sprint else "k:Shift"
 		_apply_bind(&"correr")
 		_apply_bind(&"esquivar")
-	if key in [&"window_mode", &"vsync", &"max_fps"]:
+	if key in [&"window_mode", &"vsync", &"max_fps", &"ui_scale"]:
 		_apply_window()
 	if key == &"difficulty":
 		GameSession.set_difficulty(StringName(value))
@@ -184,6 +184,9 @@ func _apply_bind(action: StringName) -> void:
 
 func _apply_window() -> void:
 	Engine.max_fps = int(get_value(&"video", &"max_fps"))
+	# Escala toda la interfaz (no el 3D). Un valor raro en el cfg no la deja inusable.
+	var ui := float(get_value(&"accessibility", &"ui_scale"))
+	get_tree().root.content_scale_factor = clampf(ui, 0.8, 1.3) if is_finite(ui) else 1.0
 	if DisplayServer.get_name() == "headless" or OS.get_cmdline_args().has("-s"):
 		return
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if get_value(&"video", &"vsync") else DisplayServer.VSYNC_DISABLED)

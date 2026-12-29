@@ -4,6 +4,30 @@ extends Node3D
 
 @export var points := PackedVector3Array() ## (x, nivel, z) de todos los cauces, locales a la región
 
+@export var flow := PackedVector2Array()
+
+func current_at(pos: Vector3) -> Vector3:
+	if flow.is_empty():
+		# Regiones guardadas antes de añadir los vectores de corriente.
+		for i in points.size():
+			var a := points[maxi(0, i - 1)]
+			var b := points[mini(points.size() - 1, i + 1)]
+			if a.distance_to(points[i]) > 24.0:
+				a = points[i]
+			if b.distance_to(points[i]) > 24.0:
+				b = points[i]
+			var dir := Vector2(b.x - a.x, b.z - a.z).normalized()
+			flow.append(dir if a.y >= b.y else -dir)
+	var here := to_local(pos)
+	var best := 900.0
+	var current := Vector3.ZERO
+	for i in mini(points.size(), flow.size()):
+		var distance := points[i].distance_squared_to(here)
+		if distance < best:
+			best = distance
+			current = Vector3(flow[i].x, 0, flow[i].y)
+	return current
+
 var _voice: AudioStreamPlayer3D
 var _wait := 0.0
 

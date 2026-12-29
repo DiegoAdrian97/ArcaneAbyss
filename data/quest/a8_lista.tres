@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_a8_0"]
 script = ExtResource("2_paso")
 id = &"lista"
-text = "Sacá la lista del fortín de los desertores"
+text = "Sacá la lista del fortín de los desertores, al este, antes de que la muevan"
 type = &"interact"
 target = &"lista_desertores"
 hint = "El fortín está al este. Entrá por la puerta que mira al camino."
@@ -15,7 +15,7 @@ marker = &"fortin_desertores"
 [sub_resource type="Resource" id="Resource_a8_1"]
 script = ExtResource("2_paso")
 id = &"decidir"
-text = "Decidí qué hacer con la lista"
+text = "Decidí con Voss si la lista se entrega o se quema"
 type = &"choice"
 options = Array[Dictionary]([{
 "effects": [{

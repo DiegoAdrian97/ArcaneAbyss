@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_01n1h"]
 script = ExtResource("2_m4e56")
 id = &"buscar"
-text = "Buscá el engranaje en la granja quemada"
+text = "Buscá el engranaje en la granja quemada para arreglar el ascensor"
 type = &"interact"
 target = &"engranaje_almacen"
 effects = Array[Dictionary]([{
@@ -18,7 +18,7 @@ marker = &"almacen_quemado"
 [sub_resource type="Resource" id="Resource_m4e56"]
 script = ExtResource("2_m4e56")
 id = &"guardianes"
-text = "Sacate de encima al que lo cuida"
+text = "Sacate de encima al guardián de la granja quemada que cuida el engranaje"
 type = &"kill"
 target = &"guardian"
 marker = &"almacen_quemado"
@@ -26,7 +26,7 @@ marker = &"almacen_quemado"
 [sub_resource type="Resource" id="Resource_auuir"]
 script = ExtResource("2_m4e56")
 id = &"montar"
-text = "Montá el engranaje en el ascensor"
+text = "Montá el engranaje en el ascensor del pozo para que vuelva a andar"
 type = &"interact"
 target = &"montar_engranaje"
 marker = &"ascensor_pozo"

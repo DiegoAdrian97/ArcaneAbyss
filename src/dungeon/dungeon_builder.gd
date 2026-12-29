@@ -121,7 +121,7 @@ func _scatter(room: RoomTemplate, rng: RandomNumberGenerator, mouths: Array) -> 
 func _setup_atmosphere() -> void:
 	if not ResourceLoader.exists(ATMOSPHERE):
 		return
-	var weather := GameSession.world.weather
+	var weather := GameSession.world.forecast
 	var atm := (load(ATMOSPHERE) as PackedScene).instantiate() as Atmosphere
 	atm.avanzar_hora = false
 	atm.clima_inicial = &"despejado"
@@ -266,6 +266,8 @@ func _populate(rng: RandomNumberGenerator, depth: int) -> void:
 			_encounter(room, r, plan[r.id].ids, plan[r.id].elites)
 		if r.id == layout.boss:
 			var boss: StringName = _stratum.boss if _stratum else &"custodio"
+			if _stratum and GameSession.world.expedition.get(&"secret", false):
+				boss = StringName(GameSession.world.expedition.get(&"ritual", &"devorador_estrellas"))
 			_encounter(room, r, [boss] as Array[StringName], 0, true)
 	for s in locks:
 		var l: Dictionary = s.get_meta(&"link")
@@ -306,6 +308,8 @@ func _quest_interact(id: StringName) -> void:
 	QuestService.notify(&"interact", id)
 
 func _victory() -> void:
+	if Expedition.active():
+		GameSession.world.expedition[&"victory"] = true
 	var room := rooms[layout.boss]
 	if not _stratum:
 		GameSession.world.opened[&"custodio"] = true

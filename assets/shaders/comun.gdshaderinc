@@ -28,7 +28,7 @@ vec3 macro_var(vec3 albedo, vec3 w, float strength) {
 	vec2 p = w.xz + w.y * vec2(0.71, 0.43);
 	float a = ruido(p * 0.047).r;
 	float b = ruido(p * 0.011 + 0.37).g;
-	albedo *= mix(1.0, 0.68 + a * 0.66, strength);
+	albedo *= mix(1.0, 0.88 + a * 0.24, strength);
 	albedo = region_tint(albedo, smoothstep(0.35, 0.75, b) * 0.6 * strength);
 	return albedo * mix(vec3(1.0), vec3(1.08, 0.99, 0.9), (b - 0.5) * strength);
 }

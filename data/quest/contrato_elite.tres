@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_vu5mi"]
 script = ExtResource("2_4t8rk")
 id = &"cazar"
-text = "Matá 2 criaturas de élite"
+text = "Matá criaturas de élite cerca de las Agujas, lejos de los caminos, para cobrar"
 type = &"kill"
 target = &"elite"
 count = 2

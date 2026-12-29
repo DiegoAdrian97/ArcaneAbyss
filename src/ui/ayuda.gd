@@ -10,7 +10,7 @@ var tab := "controles"
 ## Tabs of data/ayuda.json plus the bestiary.
 static func tabs() -> Array:
 	var json: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FILE))
-	return json.tabs + [{"id": "bestiario", "titulo": "Bestiario", "entradas": []}]
+	return json.tabs + [{"id":"duo","titulo":"Dúo local","entradas":[]},{"id": "bestiario", "titulo": "Bestiario", "entradas": []}]
 
 func _init() -> void:
 	title = "Grimorio de ayuda"
@@ -41,6 +41,15 @@ func _fill() -> void:
 	var col := UiKit.vbox(12)
 	var sc := UiKit.scroll(col)
 	body.add_child(sc)
+	if tab == "duo":
+		_entry(col,"Un espíritu aliado","A pie y fuera de combate, J2 pulsa Start para entrar y RB para cambiar de clase. Stick izquierdo para moverse, A para atacar al enemigo visible más cercano y Back para salir. Comparten pantalla, partida y botín.")
+		_entry(col,"Combinar técnicas","J1 lanza una habilidad y J2 pulsa X durante los siguientes 4 segundos. La combinación se recarga en 18 segundos. Al montar o morir se disuelve el vínculo.")
+		_entry(col,"Teclado alternativo","F8 para entrar o cambiar de clase, Mayús + F8 para salir. Teclado numérico 8, 4, 5 y 6 para moverse, 1 para atacar y 2 para combinar.")
+		var notes := ["Imbuye el arma y propaga ondas de fuego.","Dos dobles provocan alucinaciones.","Devuelve el 35 % del daño recibido.","Detona veneno inflamable entre enemigos próximos.","Un pozo atrae enemigos y concentra los proyectiles del anfitrión.","La vegetación espiritual oculta a ambos durante seis segundos."]
+		var pairs := preload("res://src/player/local_duo.gd").PAIRS
+		for i in pairs.size():
+			_entry(col,pairs[i][0]+" + "+pairs[i][1],pairs[i][2]+" · "+notes[i])
+		return
 	if tab == "bestiario":
 		_tab_bestiario(col)
 		return
@@ -83,8 +92,10 @@ func _tab_bestiario(col: VBoxContainer) -> void:
 	for d: EnemyDefinition in all:
 		var weak := PackedStringArray()
 		var strong := PackedStringArray()
-		for e: StringName in d.resists:
-			(weak if d.resists[e] < 0.0 else strong).append(String(e))
+		var affinities := d.affinities()
+		for e: StringName in affinities:
+			if affinities[e] != 0:
+				(weak if affinities[e] < 0.0 else strong).append("%s (%+d%%)" % [e,affinities[e]])
 		var text: String = ARCHETYPES.get(d.archetype, String(d.archetype).capitalize()) + "."
 		if d.description != "":
 			text += " " + d.description
@@ -92,8 +103,35 @@ func _tab_bestiario(col: VBoxContainer) -> void:
 			text += " Débil a " + ", ".join(weak) + "."
 		if not strong.is_empty():
 			text += " Resiste " + ", ".join(strong) + "."
+		text += dossier(d)
 		var mark := UiIcon.new(func(ci: CanvasItem, c: Vector2, r: float) -> void:
 			ci.draw_arc(c, r - 4, -0.3, PI * 1.6, 24, UiKit.BRASS_DIM, 1.5, true)
 			UiGlyphs.diamond(ci, c, r * 0.3, UiKit.FRACTURE if d.boss else UiKit.BRASS, d.boss), 68.0)
 		mark.size_flags_vertical = SIZE_SHRINK_BEGIN
 		_entry(col, d.display_name, text, mark)
+
+static func dossier(d: EnemyDefinition) -> String:
+	var moves := PackedStringArray()
+	for action: Dictionary in d.attacks:
+		var label := String(action.get("id",EnemyAttacks.shape(action))).capitalize()
+		if label not in moves:
+			moves.append(label)
+	var lines := PackedStringArray()
+	if not moves.is_empty():
+		lines.append("Ataques: "+", ".join(moves))
+	if d.archetype == &"guardian":
+		lines.append("Coraza frontal. El n\u00facleo de la espalda es vulnerable. Protege aliados heridos.")
+	if d.tags.has(&"escudo"):
+		lines.append("Escudo frontal. Flanquealo para evitar la protecci\u00f3n.")
+	if d.id == &"adepto_circulo":
+		lines.append("Cura primero al aliado con menor porcentaje de vida.")
+	var drops := PackedStringArray()
+	var table := Database.get_def(&"loot",d.loot_table) as LootTable if d.loot_table != &"" else null
+	if table:
+		for entry: Dictionary in table.entries + table.materials:
+			var id := StringName(entry.get("item",entry.get("id","")))
+			var item := Database.get_def(&"item",id) as ItemDefinition
+			if item and item.display_name not in drops:
+				drops.append(item.display_name)
+	lines.append("Bot\u00edn posible: "+(", ".join(drops) if not drops.is_empty() else "seg\u00fan la zona y el nivel"))
+	return "\n"+"\n".join(lines)+"\n"

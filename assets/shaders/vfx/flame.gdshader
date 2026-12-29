@@ -29,5 +29,5 @@ void fragment() {
 	float a = smoothstep(0.08, 0.2, body);
 	float heat = clamp((body - 0.1) * 1.25 + (1.0 - h) * 0.22, 0.0, 1.0);
 	ALBEDO = ramp3(col_dark, col_mid, col_core, heat) * boost * (0.55 + heat * 0.6);
-	ALPHA = a * smoothstep(0.0, 0.08, h) * clamp(fade * 1.5, 0.0, 1.0);
+	ALPHA = a * smoothstep(0.0, 0.08, h) * clamp(fade * 1.5, 0.0, 1.0) * near_fade(-VERTEX.z);
 }

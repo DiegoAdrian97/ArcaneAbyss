@@ -15,6 +15,8 @@ var count: int = 1
 var favorite: bool = false
 var junk: bool = false
 var rerolls: int = 0
+var ancestral := false
+var enchant: StringName
 
 func definition() -> ItemDefinition:
 	return Database.get_def(&"item", base_id) as ItemDefinition
@@ -37,7 +39,7 @@ func display_name() -> String:
 		var a := Database.get_def(&"affix", affixes[0].id) as AffixDefinition
 		if a:
 			n += " " + a.display_name
-	return n + (" +%d" % upgrade if upgrade > 0 else "")
+	return ("Ancestral · " if ancestral else "") + n + (" +%d" % upgrade if upgrade > 0 else "")
 
 func buy_price() -> int:
 	var d := definition()
@@ -65,9 +67,14 @@ func stat_totals() -> Dictionary[StringName, float]:
 	if leg:
 		for s: StringName in leg.stats:
 			out[s] = out.get(s, 0.0) + leg.stats[s]
+	if ancestral and leg:
+		for stat in out:
+			out[stat] *= 1.2
+	if enchant != &"":
+		out[enchant] = out.get(enchant, 0.0) + 5.0
 	return out
 
-## Cuánto rinde por ser lo que es: la rareza, y en conjuntos y legendarios también de qué tramo de nivel son.
+## Potencia por rareza y tramo.
 func power() -> float:
 	var out: float = Formulas.RARITY_POWER.get(rarity, 1.0)
 	var col := LootService.set_of(definition())
@@ -81,11 +88,14 @@ func to_dict() -> Dictionary:
 	for a: Dictionary in affixes:
 		aff.append({"id": String(a.id), "value": a.value})
 	return {"uid": uid, "base_id": String(base_id), "rarity": String(rarity), "level": level,
+		"ancestral": ancestral, "enchant": String(enchant),
 		"affixes": aff, "legendary_id": String(legendary_id), "upgrade": upgrade,
 		"durability": durability, "count": count, "favorite": favorite, "junk": junk, "rerolls": rerolls}
 
 static func from_dict(d: Dictionary) -> ItemInstance:
 	var it := ItemInstance.new()
+	it.ancestral = bool(d.get("ancestral", false))
+	it.enchant = StringName(d.get("enchant", ""))
 	it.uid = String(d.get("uid", ""))
 	it.base_id = StringName(d.get("base_id", ""))
 	it.rarity = StringName(d.get("rarity", "comun"))

@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_s7um2"]
 script = ExtResource("2_qchx2")
 id = &"campamento"
-text = "Encontrá el campamento de la expedición"
+text = "Encontrá el campamento de la expedición perdida en la Cordillera"
 type = &"reach"
 target = &"expedicion_perdida"
 marker = &"expedicion_perdida"
@@ -14,7 +14,7 @@ marker = &"expedicion_perdida"
 [sub_resource type="Resource" id="Resource_qchx2"]
 script = ExtResource("2_qchx2")
 id = &"lobos"
-text = "Alejá a las bestias"
+text = "Alejá a los acechadores de hielo del campamento para poder buscar"
 type = &"kill"
 target = &"acechador_hielo"
 count = 3
@@ -23,7 +23,7 @@ marker = &"expedicion_perdida"
 [sub_resource type="Resource" id="Resource_t26ak"]
 script = ExtResource("2_qchx2")
 id = &"diario"
-text = "Buscá el diario bajo la nieve"
+text = "Buscá el diario bajo la nieve del campamento para saber qué pasó"
 type = &"interact"
 target = &"diario_nieve"
 effects = Array[Dictionary]([{
@@ -35,7 +35,7 @@ marker = &"expedicion_perdida"
 [sub_resource type="Resource" id="Resource_h0lqr"]
 script = ExtResource("2_qchx2")
 id = &"decidir"
-text = "Decidí a quién darle el diario"
+text = "Decidí en el Refugio a quién darle el diario"
 type = &"choice"
 options = Array[Dictionary]([{
 "effects": [{

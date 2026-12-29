@@ -38,7 +38,25 @@ func interact() -> void:
 			EventBus.toast.emit("Bajá a tierra primero.", &"mal")
 			return
 		player.riding.dismount(false, true)
+	var gesture := gesture_for(target)
 	target.call(&"interact", player)
+	if gesture != &"":
+		player.viewmodel.gesture_clip(gesture, 0.9 if gesture == &"chest_open" else 0.5)
+
+## Qué hacen las manos según lo que se usa. "" = nada (charlar, leer).
+static func gesture_for(thing: Node) -> StringName:
+	if thing is Chest:
+		return &"chest_open" if not (thing as Chest).is_done() else &""
+	if thing is LootDrop:
+		return &"pickup"
+	var prompt := String(thing.get(&"prompt")) if thing.get(&"prompt") != null else ""
+	for word: String in ["Juntar", "Recoger", "Tomar", "Agarrar", "Cortar", "Picar"]:
+		if prompt.begins_with(word):
+			return &"pickup"
+	for word: String in ["Abrir", "Entrar", "Empujar", "Salir", "Bajar", "Tirar", "Activar"]:
+		if prompt.begins_with(word):
+			return &"door"
+	return &""
 
 func _usable(n: Object) -> bool:
 	return n is Node and (n as Node).has_method(&"interact") and (n as Node).get(&"enabled") != false
@@ -93,6 +111,7 @@ func _pickup(delta: float) -> void:
 		if d < 0.7:
 			p.remove_from_group(&"pickup_auto")
 			p.call(&"collect", player)
+			player.viewmodel.gesture_clip(&"pickup", 0.4)
 			AudioService.play(&"recoger", null, 0.06, -4.0)
 		elif flat < PICKUP_RADIUS and absf(p.global_position.y - at.y) < PICKUP_RADIUS:
 			p.global_position = p.global_position.move_toward(at, delta * (4.0 + (PICKUP_RADIUS - flat) * 6.0))

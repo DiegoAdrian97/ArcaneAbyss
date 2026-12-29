@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_tc550"]
 script = ExtResource("2_susy2")
 id = &"llegar"
-text = "Subí a la Cordillera de Cristal"
+text = "Subí a la Cordillera de Cristal por la puerta este para buscar el segundo fragmento"
 type = &"reach"
 target = &"cordillera"
 marker = &"puerta_este"
@@ -14,7 +14,7 @@ marker = &"puerta_este"
 [sub_resource type="Resource" id="Resource_susy2"]
 script = ExtResource("2_susy2")
 id = &"cristales"
-text = "Afiná los tres cristales"
+text = "Afiná los tres cristales de la Cordillera para abrir el camino a la cumbre"
 type = &"interact"
 target = &"cristal_afinar"
 count = 3
@@ -23,7 +23,7 @@ marker = &"cristal_1"
 [sub_resource type="Resource" id="Resource_ff6hq"]
 script = ExtResource("2_susy2")
 id = &"jefe"
-text = "Derrotá al Coloso Prismático"
+text = "Derrotá al Coloso Prismático en la cumbre para sacarle el fragmento"
 type = &"boss"
 target = &"coloso_prismatico"
 effects = Array[Dictionary]([{
@@ -36,7 +36,7 @@ marker = &"corona_prismatica"
 [sub_resource type="Resource" id="Resource_12jby"]
 script = ExtResource("2_susy2")
 id = &"informar"
-text = "Volvé con Vera"
+text = "Volvé con Vera con el segundo fragmento"
 type = &"interact"
 target = &"charla_vera_m8"
 marker = &"vera"

@@ -13,6 +13,7 @@ signal resources_changed()
 signal interrupted()
 
 enum Faction { PLAYER, ENEMY, NEUTRAL }
+var hero_class := ""
 
 static var _next_uid: int = 1
 
@@ -173,7 +174,9 @@ func has_status(id: StringName) -> bool:
 
 ## Factor de movimiento/animación por estados (0 = inmovilizado).
 func speed_mult() -> float:
-	var m := 1.0
+	if clock < procs.get(&"prision", 0.0):
+		return 0.0
+	var m := 0.65 if clock < procs.get(&"lesion", 0.0) else 1.0
 	for id: StringName in statuses:
 		var d := Database.get_def(&"status", id) as StatusDefinition
 		if d == null:

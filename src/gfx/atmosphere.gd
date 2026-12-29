@@ -5,6 +5,10 @@ extends Node3D
 
 signal trueno(distancia: float) ## metres; AudioService delays the thunder by distancia / 340.
 
+## Bajo techo (fuera de las regiones `interior`): relleno cálido para que se lean las caras.
+const ROOF_AMBIENT := Color(0.62, 0.56, 0.5)
+const ROOF_REACH := 12.0 ## rayo hacia arriba
+const WALL_REACH := 8.0
 const HOURS_PER_SECOND := 24.0 / (24.0 * 60.0)
 ## nubes, fog mult, volumetric mult, sun mult, rain, snow, ash, wetness, wind add, lightning
 const WEATHER: Dictionary = {
@@ -38,6 +42,14 @@ var _ash: GPUParticles3D
 var _motes: GPUParticles3D
 var _leaves: GPUParticles3D
 var _wet := 0.0
+var _whispers := 0.0
+var _shadow_base := 70.0
+var _roof := 0.0 ## 0 cielo abierto, 1 bajo techo
+var _roof_target := 0.0
+var _roof_clock := 0.0
+var _adapt := 0.0 ## la pupila: se abre rápido adentro y tarda en cerrarse al salir
+var _valley_origin := Vector3.ZERO
+var _weather_blend: Tween
 var _flash := 0.0
 var _damage := 0.0
 var _hurt := 0.0 ## borde rojo al recibir un golpe
@@ -51,6 +63,7 @@ var altitude := 0.0 ## metros sobre el suelo: volando alto la niebla se abre y s
 
 
 func _ready() -> void:
+	_valley_origin = Continent.origin_of(&"valle")
 	add_to_group(&"atmosfera")
 	MaterialLibrary.init_globals()
 	_build_nodes()
@@ -58,8 +71,8 @@ func _ready() -> void:
 	if world != null:
 		hora = float(world.get("hour"))
 		region_id = world.get("region") if String(world.get("region")) != "" else region_id
-		if clima_inicial == &"" and String(world.get("weather")) != "":
-			clima_inicial = StringName(world.get("weather"))
+		if clima_inicial == &"" and String(world.get("forecast")) != "":
+			clima_inicial = StringName(world.get("forecast"))
 	set_region(region_id)
 	set_weather(clima_inicial if clima_inicial != &"" else region.clima, 0.0)
 	_wet = maxf(region.humedad, _w[7])
@@ -67,6 +80,7 @@ func _ready() -> void:
 	_connect_bus(&"actor_damaged", func(target: Combatant, _hit: HitInfo, r: HitResult) -> void:
 		if target.faction == Combatant.Faction.PLAYER and target.body() == _player():
 			hurt((r.final + r.absorbed) / target.max_health()))
+	SettingsService.changed.connect(_weather_setting)
 	_connect_bus(&"weather_changed", func(id: StringName) -> void:
 		if id != clima:
 			set_weather(id))
@@ -115,10 +129,23 @@ func set_region(id: StringName) -> void:
 	motes_mat.gravity = Vector3(0, 0.12 if region.motas_suben else -0.02, 0)
 
 
+func _weather_setting(section: StringName, key: StringName) -> void:
+	if section == &"video" and key == &"dynamic_weather":
+		var world := _world()
+		if world != null:
+			set_weather(StringName(world.get("forecast")), 0.0)
+
 func set_weather(id: StringName, seconds: float = 8.0) -> void:
 	if not WEATHER.has(id):
 		push_warning("clima desconocido: %s" % id)
 		return
+	if _weather_blend and _weather_blend.is_valid():
+		_weather_blend.kill()
+	var requested := id
+	if not SettingsService.get_value(&"video", &"dynamic_weather"):
+		id = &"despejado"
+		seconds = 0.0
+		_flash = 0.0
 	clima = id
 	var target := PackedFloat32Array(WEATHER[id])
 	if seconds <= 0.0 or _w.is_empty():
@@ -126,13 +153,13 @@ func set_weather(id: StringName, seconds: float = 8.0) -> void:
 		_wet = target[7]
 	else:
 		var from := _w.duplicate()
-		var tw := create_tween()
-		tw.tween_method(func(t: float) -> void:
+		_weather_blend = create_tween()
+		_weather_blend.tween_method(func(t: float) -> void:
 			for i in target.size():
 				_w[i] = lerpf(from[i], target[i], t), 0.0, 1.0, seconds)
 	var world := _world()
 	if world != null:
-		world.set("weather", id)
+		world.set("weather", requested)
 		var bus := get_node_or_null(^"/root/EventBus")
 		if bus != null and bus.has_signal(&"weather_changed"):
 			bus.emit_signal(&"weather_changed", id)
@@ -175,11 +202,28 @@ func _update(delta: float) -> void:
 	var night := 1.0 - smoothstep(-0.16, 0.05, elev)
 	var moon_dir := Vector3(-cos(sun_angle) * 0.6, maxf(0.45, -sin(sun_angle) * 0.8), -0.5).normalized()
 	var cloud := clampf(region.nubes + _w[0], 0.0, 1.0)
+	_roof_clock -= delta
+	if _roof_clock <= 0.0:
+		_roof_clock = 0.25
+		_roof_target = 1.0 if not indoor and cam != null and _covered(cam.global_position) else 0.0
+	_roof = move_toward(_roof, _roof_target, delta / 1.2)
+	_adapt = adapt_step(_adapt, _roof, delta)
 
 	# Lights
 	var sun_energy := 0.0 if indoor else region.sol_energia * smoothstep(-0.05, 0.09, elev) * _w[3]
 	var moon_energy := 0.0 if indoor else region.luna_energia * night * lerpf(1.0, _w[3], 0.5)
 	var sun_color := region.sol_ocaso.lerp(region.sol_color, smoothstep(0.04, 0.55, elev))
+	var calendar := _world()
+	var date := int(calendar.get("day")) if calendar else 1
+	var season := floori((date - 1) / 7.0) % 4
+	var eclipse := (1.0 - smoothstep(0.15, 0.95, absf(hora - 12.0))) if date % 7 == 0 and not indoor else 0.0
+	var tone: Color = [Color("f3fff1"), Color("fff2dd"), Color("ffca92"), Color("c2dcff")][season]
+	sun_color = sun_color.lerp(tone, 0.16 * day)
+	sun_energy *= 1.0 - 0.91 * eclipse
+	sun.directional_shadow_fade_start = 0.72
+	moon.directional_shadow_fade_start = 0.72
+	_sky_mat.set_shader_parameter(&"eclipse", eclipse)
+	_sky_mat.set_shader_parameter(&"meteoros", night * clampf(_w[3], 0.0, 1.0) if date % 3 == 0 and not indoor else 0.0)
 	_aim(sun, Vector3(sun_dir.x, maxf(sun_dir.y, 0.22), sun_dir.z), sun_color, sun_energy)
 	_aim(moon, moon_dir, region.luna_color, moon_energy)
 	moon.shadow_enabled = not sun.visible
@@ -207,7 +251,7 @@ func _update(delta: float) -> void:
 	_sky_mat.set_shader_parameter(&"luna_dir", moon_dir)
 	_sky_mat.set_shader_parameter(&"luna_visible", night * (1.0 - overcast))
 	_sky_mat.set_shader_parameter(&"estrellas", night * (1.0 - overcast))
-	_sky_mat.set_shader_parameter(&"aurora", region.aurora * night * (1.0 - overcast))
+	_sky_mat.set_shader_parameter(&"aurora", maxf(region.aurora, 0.65 if season == 3 and not indoor else 0.0) * night * (1.0 - overcast))
 	_sky_mat.set_shader_parameter(&"nubes", cloud)
 	var lit := Color(0.14, 0.17, 0.28).lerp(Color(0.9, 0.86, 0.82), day).lerp(region.horizonte_ocaso.lightened(0.3), dusk * 0.75)
 	_sky_mat.set_shader_parameter(&"nube_luz", lit.lerp(grey * 1.5, overcast))
@@ -216,10 +260,11 @@ func _update(delta: float) -> void:
 
 	# Ambient and fog
 	var ambient := region.ambiente_dia if indoor else region.ambiente_noche.lerp(region.ambiente_dia, day).lerp(Color(0.32, 0.42, 0.78), dusk * 0.75)
-	env.ambient_light_color = ambient
 	# Low sun and night get a stronger fill so gameplay never crushes to black.
 	var fill := 1.0 if indoor else lerpf(1.7, 1.0, smoothstep(0.1, 0.45, elev))
-	env.ambient_light_energy = region.ambiente_energia * fill * lerpf(1.0, 1.2, overcast) + _flash * 1.2
+	var energy := region.ambiente_energia * fill * lerpf(1.0, 1.2, overcast)
+	env.ambient_light_color = ambient.lerp(ROOF_AMBIENT, _roof)
+	env.ambient_light_energy = lerpf(energy, maxf(energy, 1.0), _roof) + _flash * 1.2
 	var fog := region.niebla_color
 	if not indoor:
 		fog = region.niebla_color * lerpf(0.3, 1.0, day)
@@ -232,6 +277,20 @@ func _update(delta: float) -> void:
 		fog = fog.lerp(Color(0.5, 0.12, 0.62) * lerpf(0.35, 0.9, day), clampf(region.fractura * lerpf(0.16, 0.035, day), 0.0, 0.3))
 	env.fog_light_color = fog
 	var alto := smoothstep(12.0, 55.0, altitude)
+	var mist := 0.0
+	if not indoor and cam and region_id == &"valle":
+		var local := cam.global_position - _valley_origin
+		mist = (1.0-smoothstep(58.0,108.0,Vector2(local.x+136.0,local.z+196.0).length()))*(1.0-alto)
+	_whispers = move_toward(_whispers,mist,delta*0.55)
+	fog = fog.lerp(Color(0.38,0.49,0.58)*lerpf(0.26,1.0,day),_whispers*0.65)
+	env.fog_light_color = fog
+	if not indoor:
+		# La zona de sombra plena debe llegar al suelo incluso en el borde de la cascada.
+		var reach := Vector2(_shadow_base,clampf(altitude,0,145.0)*1.42).length()
+		if absf(sun.directional_shadow_max_distance - reach) > 0.15:
+			reach = lerpf(sun.directional_shadow_max_distance,reach,1.0-exp(-delta*6.0))
+			sun.directional_shadow_max_distance = reach
+			moon.directional_shadow_max_distance = reach
 	env.fog_height = region.niebla_altura
 	env.fog_height_density = region.niebla_altura_densidad * _w[1]
 	# De noche la luna no enciende el banco de niebla.
@@ -242,16 +301,22 @@ func _update(delta: float) -> void:
 		env.fog_aerial_perspective = 0.3
 		env.fog_sky_affect = 0.12
 	else:
-		_niebla_exterior(cam.far if cam != null else 1500.0, alto, fog)
+		var distance := clampf(float(SettingsService.get_value(&"video", &"view_distance")), 240.0, 600.0)
+		if cam and cam.far != distance:
+			cam.far = distance
+		_niebla_exterior(distance, alto, fog)
 	# Thin air at noon, thicker shafts when the sun is low.
 	env.volumetric_fog_density = region.volumetrica * _w[2] * (1.0 if indoor else lerpf(1.0, 0.45, smoothstep(0.2, 0.6, elev)))
 	env.volumetric_fog_albedo = region.volumetrica_albedo
 	env.volumetric_fog_emission = region.volumetrica_emision if indoor else fog * 0.012
-	env.tonemap_exposure = region.exposicion * lerpf(1.2, 1.0, 1.0 if indoor else smoothstep(0.1, 0.45, elev))
+	env.tonemap_exposure = region.exposicion * lerpf(1.2, 1.0, 1.0 if indoor else smoothstep(0.1, 0.45, elev)) * (1.0 + 0.22 * _adapt)
+	env.volumetric_fog_density *= lerpf(1.0, 0.15, _roof)
+	if not indoor:
+		env.fog_density *= lerpf(1.0, 0.08, _roof) # _niebla_exterior la repone en 1 cada cuadro
 
 	# Weather, surfaces, particles
 	var target_wet := maxf(region.humedad, _w[7])
-	_wet = move_toward(_wet, target_wet, delta * (0.12 if target_wet > _wet else 0.02))
+	_wet = move_toward(_wet, target_wet, delta * (0.12 if target_wet > _wet else 0.009))
 	var outdoor := 0.0 if indoor else 1.0
 	var wind := maxf(region.viento + _w[8], 0.05)
 	var seconds := Time.get_ticks_msec() * 0.001
@@ -300,7 +365,7 @@ func _update(delta: float) -> void:
 ## Niebla por distancia que llega al 100 % antes del corte de la cámara, y el mismo color en el cielo
 ## (cielo.gdshader) y en los jirones de la malla lejana (lejos.gdshader).
 func _niebla_exterior(corte: float, alto: float, color: Color) -> void:
-	var fin := minf(corte * 0.93, 1400.0)
+	var fin := lerpf(corte*0.93,98.0,_whispers)
 	var dawn := smoothstep(4.0, 6.0, hora) * (1.0 - smoothstep(6.5, 9.5, hora))
 	var densidad := region.niebla_densidad * _w[1] * (1.0 + dawn * (0.22 + 0.3 * _wet) * (1.0 - alto))
 	# Desde el suelo: la curva que se parece a la exponencial de siempre a 200 m, sin pasarse a 50 m.
@@ -331,6 +396,34 @@ func _niebla_exterior(corte: float, alto: float, color: Color) -> void:
 static func _curva(densidad: float, r: float, fin: float) -> float:
 	var f := clampf(1.0 - exp(-r * densidad), 0.0001, 0.999)
 	return log(f) / log(smoothstep(0.0, fin, r))
+
+
+static func adapt_step(adapt: float, roof: float, delta: float) -> float:
+	return move_toward(adapt, roof, delta * (1.2 if roof > adapt else 0.35))
+
+
+## Bajo techo: hay algo arriba, o (las casas no tienen colisión en el tejado) paredes casi todo
+## alrededor y un piso que no es el terreno.
+func _covered(from: Vector3) -> bool:
+	var space := get_world_3d().direct_space_state
+	var player := _player() as CollisionObject3D
+	var skip: Array[RID] = []
+	if player != null:
+		skip.append(player.get_rid())
+	if not _ray(space, from, Vector3.UP * ROOF_REACH, skip).is_empty():
+		return true
+	var ground := _ray(space, from, Vector3.DOWN * 3.0, skip)
+	if ground.is_empty() or (ground.collider as Node).get_parent() is Terrain:
+		return false
+	var walls := 0
+	for i in 8:
+		var dir := Vector3.FORWARD.rotated(Vector3.UP, TAU * i / 8.0)
+		walls += int(not _ray(space, from, dir * WALL_REACH, skip).is_empty())
+	return walls >= 6
+
+
+static func _ray(space: PhysicsDirectSpaceState3D, from: Vector3, offset: Vector3, skip: Array[RID]) -> Dictionary:
+	return space.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + offset, 1, skip))
 
 
 func _update_lightning(delta: float, outdoor: float) -> void:
@@ -399,7 +492,7 @@ func _build_nodes() -> void:
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
-	env.tonemap_agx_contrast = 1.35
+	env.tonemap_agx_contrast = 1.15
 	env.glow_enabled = true
 	env.glow_intensity = 0.55
 	env.glow_bloom = 0.02
@@ -413,7 +506,7 @@ func _build_nodes() -> void:
 	env.volumetric_fog_sky_affect = 0.0
 	env.volumetric_fog_ambient_inject = 0.3
 	env.ssao_radius = 1.2
-	env.ssao_intensity = 2.6
+	env.ssao_intensity = 2.0
 	env.ssao_power = 1.5
 	env.ssil_radius = 4.0
 	env.ssil_intensity = 0.9
@@ -593,7 +686,8 @@ func _apply_quality() -> void:
 	env.glow_enabled = bool(quality.call(&"get_value", "glow"))
 	var contacts := bool(quality.call(&"get_value", "contacto"))
 	for l: DirectionalLight3D in [sun, moon]:
-		l.directional_shadow_max_distance = float(quality.call(&"get_value", "sombra_dist"))
+		_shadow_base = float(quality.call(&"get_value", "sombra_dist"))
+		l.directional_shadow_max_distance = _shadow_base
 		var splits := int(quality.call(&"get_value", "cascadas"))
 		l.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if splits == 4 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 		l.shadow_contact_shadows_allow = contacts

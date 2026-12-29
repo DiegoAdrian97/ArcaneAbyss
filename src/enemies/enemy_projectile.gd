@@ -18,7 +18,19 @@ var friendly_to_source: bool = false
 var arrow: bool = false ## flecha de verdad, no un orbe
 
 static func fire(ctx: Node, src: Combatant, origin: Vector3, dir: Vector3, speed: float, dmg: float, elem: StringName, extra: Dictionary = {}) -> EnemyProjectile:
-	var p := EnemyProjectile.new()
+	var holder := EnemyFx.root_of(ctx)
+	var key := StringName("shot_" + String(elem) + ("_arrow" if extra.get("arrow", false) else "_orb"))
+	var p := EnemyFx.take_cached(holder, key) as EnemyProjectile
+	if not p:
+		p = EnemyProjectile.new()
+		p.set_meta(&"pool_key", key)
+	p.statuses.clear()
+	p.radius = 0.25
+	p.life = 4.0
+	p.splash = 0.0
+	p.homing = 0.0
+	p.arrow = false
+	p.friendly_to_source = false
 	p.source = src
 	p.velocity = dir.normalized() * speed
 	p.damage = dmg
@@ -30,6 +42,15 @@ static func fire(ctx: Node, src: Combatant, origin: Vector3, dir: Vector3, speed
 			p.set(k, extra[k])
 	p.position = origin
 	p.add_to_group(&"enemy_projectiles")
+	if p.is_inside_tree():
+		p.global_position = origin
+		p.reset_physics_interpolation()
+		if p.arrow:
+			(p.get_child(0) as Node3D).basis = Basis.looking_at(p.velocity.normalized())
+		elif p.get_child(0) is VfxNode:
+			(p.get_child(0) as VfxNode).resume_flight()
+		EnemyFx.sound(p, "arco_disparo" if p.arrow else "lanzar_" + String(elem), origin)
+		return p
 	var spec := SpellSpec.new()
 	spec.element = elem if elem in SpellFactory.ELEMENTS else &"oscuridad"
 	spec.form = &"proyectil"
@@ -83,4 +104,8 @@ func _end(at: Vector3) -> void:
 		Hazard.spawn(self, source if is_instance_valid(source) else null, EnemyFx.ground_point(get_world_3d(), at),
 			{"radius": splash, "damage": damage * 0.5, "element": element, "delay": 0.0})
 	EnemyFx.burst(self, at, EnemyFx.color(element), 12, 3.0)
-	queue_free()
+	remove_from_group(&"enemy_projectiles")
+	source = null
+	if not arrow and get_child(0) is VfxNode:
+		(get_child(0) as VfxNode).park_flight()
+	EnemyFx.cache(self, get_meta(&"pool_key", &"shot_misc"), 12)

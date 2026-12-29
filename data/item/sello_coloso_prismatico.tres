@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"sello_coloso_prismatico"
+display_name = "Ojo del Coloso"
+slot = &"anillo"
+category = &"joya"
+icon_path = "res://assets/textures/iconos/anillo_cobre.png"
+base_stats = Dictionary[StringName, float]({&"critico_prob":8.0})
+droppable = false
+description = "Exclusivo de coloso prismatico."

@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_v5_0"]
 script = ExtResource("2_paso")
 id = &"caravana"
-text = "Buscá los carros, camino a la Atalaya"
+text = "Buscá los carros de Tobías en el camino a la Atalaya"
 type = &"reach"
 target = &"caravana_tobias"
 marker = &"caravana_tobias"
@@ -14,7 +14,7 @@ marker = &"caravana_tobias"
 [sub_resource type="Resource" id="Resource_v5_1"]
 script = ExtResource("2_paso")
 id = &"magos"
-text = "Echá a los hechiceros"
+text = "Echá a los hechiceros que se quedaron con los carros"
 type = &"kill"
 target = &"hechicero"
 count = 3
@@ -23,7 +23,7 @@ marker = &"caravana_tobias"
 [sub_resource type="Resource" id="Resource_v5_2"]
 script = ExtResource("2_paso")
 id = &"carga"
-text = "Recuperá las tres cargas"
+text = "Recuperá las tres cargas de la caravana"
 type = &"interact"
 target = &"carga_caravana"
 count = 3
@@ -32,7 +32,7 @@ marker = &"caravana_tobias"
 [sub_resource type="Resource" id="Resource_v5_3"]
 script = ExtResource("2_paso")
 id = &"decidir"
-text = "Decidí qué hacer con la carga"
+text = "Decidí con Tobías qué hacer con la carga"
 type = &"choice"
 options = Array[Dictionary]([{
 "effects": [{

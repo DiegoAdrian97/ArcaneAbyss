@@ -14,7 +14,6 @@ uniform int capa_acantilado = 5;
 uniform vec2 terreno_origen = vec2(-128.0);
 uniform vec2 terreno_tam = vec2(256.0);
 uniform float metros_por_textura = 3.0;
-uniform float contraste_suelo : hint_range(0.0, 1.0) = 0.62;
 
 varying vec3 w_pos;
 varying vec3 w_nor;
@@ -65,10 +64,8 @@ void fragment() {
 		hs[k] = -10.0;
 		if (wt[k] > 0.01) {
 			vec3 t = vec3(uv, float(capas[id[k]]));
-			// Pull each layer towards its own mean: painted masses instead of speckle.
-			vec3 mean = textureLod(terreno_albedo, t, 7.0).rgb;
-			// Slot 6 is cobble: keeps its joints but sits darker than the pale source set.
-			als[k] = mix(mean, textureGrad(terreno_albedo, t, dx, dy).rgb, id[k] == 6 ? 0.8 : contraste_suelo) * (id[k] == 6 ? 0.72 : 1.0);
+			// Slot 6 is cobble: sits a bit darker than the pale source set.
+			als[k] = textureGrad(terreno_albedo, t, dx, dy).rgb * (id[k] == 6 ? 0.8 : 1.0);
 			orms[k] = textureGrad(terreno_orm, t, dx, dy).rgb;
 			nrms[k] = textureGrad(terreno_normal, t, dx, dy).rg * 2.0 - 1.0;
 			hs[k] = wt[k] * 1.6 + orms[k].b * 0.7;
@@ -100,7 +97,7 @@ void fragment() {
 	float lightness = dot(big, vec3(0.2126, 0.7152, 0.0722));
 	float local_value = dot(alb, vec3(0.2126, 0.7152, 0.0722));
 	alb *= mix(1.0, clamp((lightness + 0.025) / (local_value + 0.025), 0.6, 1.5), far_mix * dominance * 0.55);
-	nrm *= mix(1.15, 0.48, far_mix);
+	nrm *= mix(0.85, 0.4, far_mix);
 
 	vec3 n = normalize(w_nor);
 	vec3 n_top = normalize(vec3(n.x + nrm.x, n.y, n.z - nrm.y));
@@ -132,7 +129,7 @@ void fragment() {
 	float shade = COLOR.r;
 	float ao = orm.r * shade;
 	float crevice = (1.0 - smoothstep(0.15, 0.56, orm.b)) * (1.0 - far_mix) * (1.0 - cliff);
-	alb *= mix(0.45, 1.0, ao) * mix(vec3(1.0), vec3(0.81, 0.84, 0.90), crevice);
+	alb *= mix(0.6, 1.0, ao) * mix(vec3(1.0), vec3(0.81, 0.84, 0.90), crevice);
 	rough = mix(rough, 0.94, crevice * 0.42);
 	// Sedimento ocre expuesto y tierra oscura entre las piedras al llover.
 	float sediment = smoothstep(0.39, 0.77, ground.b + 0.16 * (ground.a - 0.5));

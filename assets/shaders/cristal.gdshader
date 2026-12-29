@@ -33,10 +33,11 @@ void fragment() {
 	vec3 glass_tint = vec3(1.0);
 	if (ventana) {
 		// Cada casa prende a una hora ligeramente distinta.
-		float offset = sin(fase) * 0.65;
-		float night = 1.0 - smoothstep(5.5, 7.5, g_tiempo_dia + offset)
-			+ smoothstep(17.5, 19.5, g_tiempo_dia + offset);
-		light_scale = mix(0.16, 0.92 + 0.18 * cos(fase), night);
+		float offset = sin(fase) * 0.5;
+		// Apagado de 7 a 18.
+		float night = 1.0 - smoothstep(6.0, 6.5, g_tiempo_dia + offset)
+			+ smoothstep(18.5, 19.5, g_tiempo_dia + offset);
+		light_scale = mix(0.015, 0.92 + 0.18 * cos(fase), night);
 		// Vidrio emplomado en rombos y una cortina detrás del plano del vidrio.
 		float across = o_pos.x + o_pos.z;
 		vec2 diamond = (across + vec2(o_pos.y, -o_pos.y) * 0.68) * 3.4;
@@ -65,5 +66,7 @@ void fragment() {
 	ALBEDO = cuerpo + color * 0.08;
 	ROUGHNESS = rugosidad;
 	SPECULAR = 0.8;
-	EMISSION = glass_tint * light_scale * (color * (0.06 + face * 0.22 + inner * 0.6 + fres * 0.9) * energia * beat + vec3(fres * inner * 0.6) * energia * 0.2);
+	// Núcleo saturado y borde Fresnel; el blanco queda para el brillo especular.
+	float core = ventana ? 0.0 : pow(clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
+	EMISSION = glass_tint * light_scale * color * (0.05 + face * 0.18 + inner * 0.45 + core * 0.35 + fres * 0.6) * energia * beat;
 }

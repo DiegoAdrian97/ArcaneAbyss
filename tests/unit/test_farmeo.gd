@@ -5,7 +5,7 @@ func test_real_gear_bonuses() -> void:
 	c.level = 70
 	var rng := LootService.seeded(571)
 	for col: CollectionDefinition in Database.all(&"collection"):
-		if not col.gear:
+		if not col.gear or String(col.id).begins_with("orden_"):
 			continue
 		c.equipment.clear()
 		for id in col.pieces:
@@ -93,3 +93,12 @@ func test_hunts() -> void:
 	print("Custodio 26, Pararrayos: ", runs, " sin conjunto ", empty, "/", attempts)
 	eq(runs.size(), 40, "las 40 semillas permiten completar Pararrayos")
 	ok(empty > 0 and empty < attempts, "el jefe puede soltar piezas o ninguna")
+
+func test_orders() -> void:
+	var orders := Database.all(&"collection").filter(func(c: CollectionDefinition) -> bool: return String(c.id).begins_with("orden_"))
+	eq(orders.size(), 11, "órdenes")
+	for col: CollectionDefinition in orders:
+		eq(col.pieces.size(), 4, "piezas " + col.id)
+		eq(col.steps(), [2, 4], "tramos " + col.id)
+		for text: String in col.texts.values():
+			ok(not "_" in text and not " pct" in text, "texto legible " + text)

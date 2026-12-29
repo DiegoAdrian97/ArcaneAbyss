@@ -95,6 +95,43 @@ var _sense_cd: float = 0.0
 var _bark_cd: float = 3.0
 var _summons: Array[Enemy] = []
 var _dead_time: float = 0.0
+var _impact := Vector3.ZERO
+var _visual_offset := Vector3.ZERO
+var _tilt := Vector3.ZERO ## inclinación pedida por el último golpe (en espacio del enemigo)
+var _tilt_now := Vector3.ZERO
+var _wobble := 0.0 ## segundos de equilibrio perdido
+var _death_element := &""
+var _dissolving: Array[MeshInstance3D] = []
+
+## Se ladea hacia donde lo empujan; tambaleando, además, busca el equilibrio.
+func _lean(direction: Vector3, amount: float) -> void:
+	var d := global_basis.inverse() * direction.slide(Vector3.UP).normalized()
+	_tilt = Vector3(d.z, 0.0, -d.x) * amount
+
+func _tilt_pose(delta: float) -> void:
+	if not model or (_tilt.is_zero_approx() and _tilt_now.is_zero_approx() and _wobble <= 0.0):
+		return
+	model.basis = Basis.from_euler(_tilt_now).inverse() * model.basis
+	_wobble = maxf(0.0, _wobble - delta)
+	var sway := Vector3(sin(_wobble * 11.0), 0.0, cos(_wobble * 7.0)) * 0.13 * minf(_wobble, 1.0)
+	_tilt_now = _tilt_now.lerp(_tilt + sway, 1.0 - exp(-16.0 * delta))
+	_tilt *= exp(-(2.5 if _wobble > 0.0 else 8.0) * delta)
+	if _wobble <= 0.0 and _tilt.length_squared() < 0.00001 and _tilt_now.length_squared() < 0.00001:
+		_tilt = Vector3.ZERO
+		_tilt_now = Vector3.ZERO
+	model.basis = Basis.from_euler(_tilt_now) * model.basis
+
+func _impact_pose(delta: float) -> void:
+	_tilt_pose(delta)
+	if not model or (_impact.is_zero_approx() and _visual_offset.is_zero_approx()):
+		return
+	model.position -= _visual_offset
+	_visual_offset = _visual_offset.lerp(_impact,1.0-exp(-32.0*delta))
+	_impact *= exp(-12.0*delta)
+	if _visual_offset.length_squared() < 0.000001 and _impact.length_squared() < 0.000001:
+		_visual_offset = Vector3.ZERO
+		_impact = Vector3.ZERO
+	model.position += _visual_offset
 
 func _ready() -> void:
 	add_to_group(&"enemies")
@@ -105,6 +142,7 @@ func _ready() -> void:
 	# Repartir las primeras decisiones en el tiempo sin alterar el RNG de botín.
 	_patrol_pause = 0.2 + float(hash(uid) % 180) / 60.0
 	_stuck_from = home
+	_phase = posmod(hash([uid,home]), 60)
 	rng.seed = hash([def.id, home, uid])
 	_strafe = 1.0 if rng.randf() < 0.5 else -1.0
 	EventBus.noise_made.connect(_on_noise)
@@ -125,7 +163,7 @@ func cast_point() -> Vector3:
 	return m.global_position if m else global_position + Vector3.UP * 1.5 + facing() * 0.6
 
 func attack_damage(a: Dictionary) -> float:
-	return Formulas.enemy_damage(def.base_damage, level) * float(a.get("damage_mult", 1.0)) * damage_mult * buff_damage
+	return Formulas.enemy_damage(def.base_damage, level) * float(a.get("damage_mult", 1.0)) * damage_mult * buff_damage * (1.4 if affixes.has(&"berserker") and combatant.health < combatant.max_health() * 0.4 else 1.0)
 
 func attack_statuses(a: Dictionary) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
@@ -143,6 +181,7 @@ func is_dead() -> bool:
 
 ## Fuerza el combate contra c (emboscadas, arenas).
 func engage(c: Combatant) -> void:
+	wake_simulation()
 	if is_dead() or c == null or _out_of_reach(c):
 		return
 	target = c
@@ -153,9 +192,12 @@ func engage(c: Combatant) -> void:
 
 ## A salvo: está adentro de una ciudad.
 func _out_of_reach(c: Combatant) -> bool:
+	if not combatant.boss and c.clock < c.procs.get(&"velo_ninja", 0.0):
+		return true
 	return not raider and Town.holds(c.world_position())
 
 func alert(at: Vector3, source: Combatant = null) -> void:
+	wake_simulation()
 	if is_dead() or not raider and Town.holds(at) or state not in [&"patrulla", &"alerta"]:
 		return
 	last_seen = at
@@ -177,7 +219,7 @@ func play(logical: StringName, speed: float = 1.0) -> void:
 	anim.play(n, 0.15, speed)
 
 ## Voces prestadas: principio del id -> de quién es la voz.
-const VOICES := {"guardia": "inquisidor", "capitan": "inquisidor", "gran": "inquisidor", "adepto": "hechicero", "archimaga": "hechicero",
+const VOICES := {"devorador": "arcanista", "guardia": "inquisidor", "capitan": "inquisidor", "gran": "inquisidor", "adepto": "hechicero", "archimaga": "hechicero",
 	"primer": "arcanista", "madre": "madre_ecos",
 	"bandolero": "inquisidor", "bandolera": "inquisidor", "bruto": "inquisidor", "fiera": "acechador", "toro": "guardian"}
 
@@ -191,10 +233,27 @@ func sound_id(kind: String) -> String:
 ## Devuelve false para anular el golpe. Puede modificar hit.amount.
 func filter_hit(hit: HitInfo) -> bool:
 	# Desde adentro de la ciudad no se caza a los de afuera, que no pueden responder.
-	if is_instance_valid(hit.source) and _out_of_reach(hit.source) and not Town.holds(global_position):
+	if is_instance_valid(hit.source) and not raider and Town.holds(hit.source.world_position()) and not Town.holds(global_position):
 		return false
+	if hit.tags.has(&"proyectil") and state == &"persecucion" and not def.boss and (quadruped or def.archetype == &"humano") and combatant.clock >= float(get_meta(&"dodge_cd", 0.0)) and rng.randf() < 0.12:
+		var escape := global_position + facing().cross(Vector3.UP) * _strafe * 1.7
+		if _clear_step(escape):
+			set_meta(&"dodge_cd", combatant.clock + 7.0)
+			_tactical_goal = escape
+			_tactical_until = combatant.clock + 0.35
+			return false
+	if not hit.tags.has(&"dot") and _can_guard():
+		hit.amount *= 0.7
+		EnemyFx.burst(self,combatant.aim_point(),Color.LIGHT_SKY_BLUE,5,1.0)
 	if def.tags.has(&"escudo") and not hit.tags.has(&"dot") and state != &"aturdido" and is_frontal(hit):
 		hit.amount *= 0.55
+	if affixes.has(&"acorazado") and not hit.tags.has(&"dot") and not has_meta(&"rota"):
+		hit.amount *= 0.5
+		var strikes := int(get_meta(&"placas", 0)) + 1
+		set_meta(&"placas", strikes)
+		if strikes >= 4:
+			set_meta(&"rota", true)
+			EnemyFx.burst(self, global_position + Vector3.UP, Color.SILVER, 16, 2.5)
 	if affixes.has(&"blindado") and not hit.tags.has(&"dot"):
 		hit.amount *= 0.65
 	if affixes.has(&"espejado") and hit.tags.has(&"proyectil") and is_instance_valid(hit.source) and rng.randf() < 0.35:
@@ -208,6 +267,11 @@ func tick_extra(_delta: float) -> void:
 	pass
 
 func on_dealt(r: HitResult, c: Combatant, _a: Dictionary) -> void:
+	if r.final > 0.0 and not r.killed and combatant.clock >= _interrupt_ready and EnemyAttacks.shape(_a) in [&"charge",&"lunge",&"arc"] and EnemyAttacks.is_strong(_a) and is_instance_valid(c) and c.body() is Player:
+		var player := c.body() as Player
+		if player.caster and is_instance_valid(player.caster.channel):
+			player.caster.stop_channel()
+			_interrupt_ready = combatant.clock + 10.0
 	if affixes.has(&"vampirico") and r.final > 0.0:
 		combatant.heal(r.final * 1.5)
 	if r.parried and not combatant.boss and is_instance_valid(c):
@@ -229,12 +293,67 @@ func is_frontal(hit: HitInfo) -> bool:
 
 # --- Bucle ---
 
+var _mind_until := 0.0
+var _mind_ready := 0.0
+var _phantom := Vector3.ZERO
+var _lifted := false
+
+func controlled() -> bool:
+	return combatant.clock < _mind_until and not is_dead()
+
+func break_control() -> String:
+	if combatant.clock >= _mind_until or is_dead():
+		return ""
+	_mind_until = combatant.clock
+	if _lifted:
+		velocity.y = -12.0
+		return "slam"
+	return "panic"
+
+func mind_control(lift: bool, decoy := Vector3.INF) -> void:
+	wake_simulation()
+	if combatant.boss or is_dead() or combatant.clock < _mind_ready:
+		return
+	_cancel_attack()
+	_set_state(&"alerta")
+	_lifted = lift
+	_mind_until = combatant.clock + (1.5 if lift else 3.0)
+	_mind_ready = _mind_until + 4.0
+	_phantom = global_position + global_basis.x * 3.0 if decoy == Vector3.INF else decoy
+	if not lift:
+		EnemyFx.burst(self, _phantom + Vector3.UP, Color(0.68, 0.28, 1.0), 24)
+
+var sleep_since := -1.0
+var sleep_queued := false
+var _phase := 0
+
+func can_sleep() -> bool:
+	return state == &"patrulla" and not target and not raider and not combatant.boss and not combatant.dead and combatant.statuses.is_empty() and combatant.clock >= _mind_until and combatant.health >= combatant.max_health() and _knock.is_zero_approx()
+
+func wake_simulation() -> void:
+	if sleep_since < 0.0:
+		return
+	if is_instance_valid(World.current):
+		combatant.clock += maxf(0.0, World.current._sim_clock - sleep_since)
+	sleep_since = -1.0
+	set_physics_process(true)
+	combatant.set_physics_process(true)
+
 func _physics_process(delta: float) -> void:
 	var cam_dist := _player_distance()
+	_impact_pose(delta)
 	if is_dead():
 		if anim and anim.callback_mode_process == AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
 			anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
 		_tick_death(delta)
+		return
+	if combatant.clock < _mind_until:
+		if _lifted:
+			velocity = Vector3.UP * (4.0 if _mind_until - combatant.clock > 1.0 else 0.0)
+			move_and_slide()
+		else:
+			_desired = (_phantom - global_position).slide(Vector3.UP).limit_length(1.0) * 2.0
+			_move(delta)
 		return
 	if nav and not combatant.boss:
 		var avoid := cam_dist <= SLEEP_DIST and (state != &"patrulla" or cam_dist < 28.0)
@@ -242,7 +361,12 @@ func _physics_process(delta: float) -> void:
 			nav.avoidance_enabled = avoid
 			_safe = Vector3.ZERO
 	if cam_dist > SLEEP_DIST:
-		if target:
+		if cam_dist > 80.0 and is_instance_valid(World.current) and is_instance_valid(World.current.player) and can_sleep():
+			if anim:
+				anim.active = false
+			World.current.park_enemy(self)
+			return
+		if target or state in [&"alerta", &"retirada"]:
 			_forget()
 		if anim:
 			anim.active = false # con velocidad 0 igual se evalúa el esqueleto en cada cuadro
@@ -253,7 +377,7 @@ func _physics_process(delta: float) -> void:
 			_pose_elapsed += delta
 			if anim.callback_mode_process != AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
 				anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-			if _pose_elapsed >= (0.10 if cam_dist > 50.0 else 0.066):
+			if _pose_elapsed >= (0.15 if cam_dist > 50.0 else 0.083):
 				anim.advance(_pose_elapsed)
 				_pose_elapsed = 0.0
 		elif anim.callback_mode_process == AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
@@ -262,7 +386,14 @@ func _physics_process(delta: float) -> void:
 		if not anim.active:
 			anim.active = true
 	_lod_acc += delta
-	if cam_dist > FAR_DIST and _lod_acc < FAR_STEP:
+	var resting := state == &"patrulla" and not target and not combatant.boss and not raider
+	var interval := FAR_STEP if cam_dist > FAR_DIST else (0.075 if resting and cam_dist > 18 else 0.0)
+	# Mantener la física de movimiento. Escalonar únicamente las decisiones de patrullas.
+	var waiting := _lod_acc < interval
+	if resting and interval > 0.0:
+		var stride := maxi(1,roundi(interval * Engine.physics_ticks_per_second))
+		waiting = (Engine.get_physics_frames()+_phase) % stride != 0 and _lod_acc < interval*1.5
+	if waiting:
 		# Una patrulla inmóvil y apoyada no necesita resolver colisiones a 60 Hz.
 		if state == &"patrulla" and is_on_floor() and _desired.is_zero_approx() and _knock.is_zero_approx() and not raider:
 			return
@@ -354,7 +485,10 @@ func _set_state(s: StringName) -> void:
 func can_see(c: Combatant) -> bool:
 	var d := c.world_position() - global_position
 	var dist := d.length()
-	if dist > def.sight_range:
+	var night := Lantern.is_night(GameSession.world.hour)
+	var nocturnal := quadruped or def.archetype == &"espectro"
+	var visibility := 1.12 if night and nocturnal else (0.8 if night and not def.boss else 1.0)
+	if dist > def.sight_range * visibility:
 		return false
 	if dist > 2.5 and facing().angle_to(Vector3(d.x, 0, d.z).normalized()) > deg_to_rad(def.sight_angle * 0.5):
 		return false
@@ -391,14 +525,26 @@ func _on_noise(pos: Vector3, radius: float, source: Node) -> void:
 # --- Estados ---
 
 func _patrol(delta: float) -> void:
+	if quadruped and not def.boss and GameSession.world.hour >= 11.0 and GameSession.world.hour < 15.0 and _player_distance() > 4.0:
+		_desired = Vector3.ZERO
+		play(&"idle")
+		return
 	_sense()
 	if state != &"patrulla":
 		return
 	_patrol_pause = maxf(0.0, _patrol_pause - delta)
 	if _patrol_pause <= 0.0 and (_flat_gap(_patrol_goal) < 1.0 or state_time > 8.0):
 		state_time = 0.0
-		if rng.randf() < 0.6:
-			_patrol_goal = home + Vector3(rng.randf_range(-5, 5), 0, rng.randf_range(-5, 5))
+		if has_meta(&"camp"):
+			var camp: Vector3 = get_meta(&"camp")
+			var sentry := int(GameSession.world.hour / 4.0) % 2 == int(get_meta(&"watch"))
+			var radius := 6.0 if sentry else 1.8
+			var spot := camp + Vector3.FORWARD.rotated(Vector3.UP, rng.randf() * TAU) * radius
+			_patrol_goal = spot if spot.distance_to(home) < leash and not Town.holds(spot) else home
+			_patrol_pause = 0.0 if sentry else rng.randf_range(2.0, 5.0)
+		elif rng.randf() < 0.6:
+			var radius := minf(leash * 0.5, 9.0 if quadruped and Lantern.is_night(GameSession.world.hour) else 5.0)
+			_patrol_goal = home + Vector3.FORWARD.rotated(Vector3.UP, rng.randf() * TAU) * rng.randf_range(1.0, radius)
 		else:
 			_patrol_goal = global_position
 			_patrol_pause = rng.randf_range(1.5, 4.0)
@@ -417,6 +563,91 @@ func _investigate(_delta: float) -> void:
 	if state_time > 6.0:
 		_set_state(&"patrulla")
 
+var _protector: Enemy
+var _guard_until := 0.0
+var _interrupt_ready := 0.0
+
+func _can_guard() -> bool:
+	return combatant.clock < _guard_until and is_instance_valid(_protector) and _protector.state in [&"persecucion",&"ataque",&"recuperacion"] and not _protector.controlled() and _protector.target == target and global_position.distance_squared_to(_protector.global_position) < 9.0 and EnemyFx.clear_line(get_world_3d(),combatant.aim_point(),_protector.combatant.aim_point())
+
+var _cover_until := 0.0
+var _tactical_until := 0.0
+var _tactical_goal := Vector3.ZERO
+var _next_tactics := 0.0
+
+func _tactics(tp: Vector3, dist: float) -> void:
+	if combatant.clock < _next_tactics or def.boss or controlled():
+		return
+	_next_tactics = combatant.clock + rng.randf_range(1.4, 2.4)
+	var away := (global_position - tp).slide(Vector3.UP).normalized()
+	var side := away.cross(Vector3.UP) * _strafe
+	var archer := String(def.atuendo.get("arma","")).begins_with("arco")
+	var mage := def.archetype == &"hechicero" or def.id == &"adepto_circulo"
+	var tank := def.archetype == &"guardian" or def.tags.has(&"escudo")
+	var medic := def.id == &"adepto_circulo"
+	var ward: Enemy
+	var lowest := 0.8
+	var flank := 0
+	if tank or medic or (not solitary and def.attack_range < 4.0 and dist > 4.0 and dist < 9.0):
+		for node in get_tree().get_nodes_in_group(&"enemies"):
+			var other := node as Enemy
+			if not other or other == self or other.is_dead() or other.def.boss or other.controlled() or other.global_position.distance_squared_to(global_position) > 100.0:
+				continue
+			if other.target != target:
+				continue
+			if not other.solitary and other.def.attack_range < 4.0 and other.get_instance_id() < get_instance_id():
+				flank += 1
+			if not (medic or tank):
+				continue
+			var ally := other.combatant
+			var ratio := ally.health / maxf(1.0,ally.max_health())
+			if ratio < lowest and EnemyFx.clear_line(get_world_3d(),combatant.aim_point(),ally.aim_point()):
+				lowest = ratio
+				ward = other
+	if medic and ward and combatant.clock >= float(get_meta(&"heal_cd",0.0)):
+		ward.combatant.heal(ward.combatant.max_health()*0.15)
+		EnemyFx.burst(ward,ward.combatant.aim_point(),Color.SPRING_GREEN,16,1.8)
+		set_meta(&"heal_cd",combatant.clock+9.0)
+	if tank and ward and dist > 2.5 and ward.global_position.distance_to(tp) > 1.5:
+		_tactical_goal = ward.global_position.move_toward(tp,1.25)
+		ward._protector = self
+		ward._guard_until = ward.combatant.clock + 2.6
+	elif (mage or archer) and dist < minf(6.0,def.attack_range*0.65):
+		_tactical_goal = EnemyFx.ground_point(get_world_3d(),global_position + away*3.5 + side)
+		if absf(_tactical_goal.y-global_position.y)>1.35 or not EnemyFx.clear_line(get_world_3d(),global_position+Vector3.UP,_tactical_goal+Vector3.UP):
+			return
+	elif (archer or mage) and dist > 5.0:
+		var retreating := (mage and (not _has_ready_attack() or combatant.health < combatant.max_health()*0.45)) or (combatant.health < combatant.max_health()*0.45 and _global_cd > 0.0)
+		if mage and not retreating:
+			return
+		var best := -1.0
+		for offset: Vector3 in [side, -side, away]:
+			var ground := EnemyFx.ground_point(get_world_3d(), global_position + offset * 3.0)
+			if absf(ground.y - global_position.y) > 1.4 or not EnemyFx.clear_line(get_world_3d(), global_position + Vector3.UP, ground + Vector3.UP):
+				continue
+			var covered := not EnemyFx.clear_line(get_world_3d(), ground + Vector3.UP, target.aim_point())
+			if covered != retreating:
+				continue
+			var score := ground.y - global_position.y
+			if score > best:
+				best = score
+				_tactical_goal = ground
+		if best < 0.12 and not (retreating and best > -1.0):
+			return
+		if retreating and _tactical_goal.distance_to(home) < leash and (raider or not Town.holds(_tactical_goal)):
+			_tactical_until = combatant.clock + clampf(_flat_gap(_tactical_goal)/maxf(def.run_speed,0.5),0.65,1.6)
+			_cover_until = _tactical_until + 0.65
+			return
+	elif def.attack_range < 4.0 and dist > 4.0 and dist < 9.0 and not solitary:
+		if flank == 0:
+			return
+		var wing := away.cross(Vector3.UP) * (1.0 if flank % 2 else -1.0)
+		_tactical_goal = tp + wing * 2.5 + away * 0.8
+	else:
+		return
+	if _tactical_goal.distance_to(home) < leash and (raider or not Town.holds(_tactical_goal)):
+		_tactical_until = combatant.clock + 0.65
+
 func _chase(delta: float) -> void:
 	if target == null:
 		_set_state(&"patrulla")
@@ -434,9 +665,24 @@ func _chase(delta: float) -> void:
 		return
 	if def.retreat_hp > 0.0 and not _retreated and combatant.health < combatant.max_health() * def.retreat_hp:
 		_retreated = true
+		for node in get_tree().get_nodes_in_group(&"enemies"):
+			var helper := node as Enemy
+			if helper and helper != self and helper.state == &"patrulla" and helper.global_position.distance_squared_to(global_position) < 144.0 and not helper.controlled():
+				helper.engage(target)
+				break
 		_set_state(&"retirada")
 		return
 	_turn_to(tp, delta)
+	if sees and combatant.clock >= _tactical_until:
+		_tactics(tp, dist)
+	if combatant.clock < _tactical_until and _flat_gap(_tactical_goal) > 0.45:
+		_go(_tactical_goal, def.run_speed)
+		play(&"run")
+		return
+	if not sees and combatant.clock < _cover_until and _flat_gap(_tactical_goal) < 0.8:
+		_desired = Vector3.ZERO
+		play(&"idle")
+		return
 	if sees and _global_cd <= 0.0 and _try_attack(dist):
 		return
 	_reposition(tp, dist, sees)
@@ -639,6 +885,7 @@ func _go(goal: Vector3, speed: float) -> void:
 	var next := goal
 	if nav and not flying and not _clear_step(goal) and NavigationServer3D.map_get_iteration_id(nav.get_navigation_map()) > 0:
 		if nav.target_position.distance_squared_to(goal) > 0.25:
+			nav.navigation_layers = NavTiles.layers(global_position, goal)
 			nav.target_position = goal
 		var p := nav.get_next_path_position()
 		if not nav.is_navigation_finished() and Vector2(p.x - global_position.x, p.z - global_position.z).length() > 0.2:
@@ -727,15 +974,21 @@ func blink(dist: float) -> void:
 			return
 
 func summon(a: Dictionary) -> void:
-	if def.summons.is_empty():
+	if def.summons.is_empty() and not a.has("unit"):
 		return
 	var count := mini(int(a.get("count", 2)), int(a.get("max", 3)) - _alive_summons())
 	for i in count:
 		var p := global_position + Vector3.FORWARD.rotated(Vector3.UP, rotation.y + (i - (count - 1) * 0.5) * 1.3) * 2.2
-		var e := EnemyFactory.spawn(def.summons[i % def.summons.size()], level, EnemyFx.free_spot(get_world_3d(), global_position, p),
+		var unit: StringName = a.unit if a.has("unit") else def.summons[i % def.summons.size()]
+		var e := EnemyFactory.spawn(unit, level, EnemyFx.free_spot(get_world_3d(), global_position, p),
 			{"parent": get_parent(), "state": &"aparicion", "group": group_id, "summoned": true})
 		if e:
 			e.raider = raider
+			if a.has("unit"):
+				e.set_meta(&"elite_spawn", true)
+			if a.get("weak", false):
+				e.damage_mult *= 0.5
+				e.combatant.health *= 0.4
 			_summons.append(e)
 			if target:
 				e.engage(target)
@@ -753,6 +1006,7 @@ func magic_push(offset: Vector3) -> void:
 # --- Reacciones ---
 
 func _on_damaged(hit: HitInfo, r: HitResult) -> void:
+	wake_simulation()
 	if r.killed:
 		return
 	var src: Combatant = hit.source if is_instance_valid(hit.source) else null
@@ -761,6 +1015,9 @@ func _on_damaged(hit: HitInfo, r: HitResult) -> void:
 		_alert_group(src)
 	if hit.tags.has(&"dot"):
 		return
+	if r.final > 0 and model:
+		_impact = global_basis.inverse()*hit.direction.normalized()*clampf(r.final / maxf(1,combatant.max_health()),0.04,0.18)
+		_lean(hit.direction, clampf(r.final / maxf(1, combatant.max_health()) * 1.5 + hit.stagger * 0.004, 0.07, 0.32) * (0.35 if combatant.boss else 1.0))
 	var kb := hit.knockback * (0.25 if combatant.boss or def.poise >= 60.0 else 1.0)
 	if kb > 0.0:
 		var dir := hit.direction
@@ -769,6 +1026,7 @@ func _on_damaged(hit: HitInfo, r: HitResult) -> void:
 	_poise += r.final + hit.stagger
 	if _poise >= def.poise * (1.0 + 0.2 * (level - 1)) * (2.0 if affixes.has(&"blindado") else 1.0):
 		if _stagger_guard <= 0.0:
+			_lean(hit.direction, 0.14 if combatant.boss else 0.42)
 			_stagger()
 	elif state != &"ataque" and r.final > 0.0:
 		play(&"hit")
@@ -781,6 +1039,7 @@ func _stagger() -> void:
 	_poise = 0.0
 	stagger_time = STAGGER_TIME
 	_stagger_guard = STAGGER_GUARD
+	_wobble = stagger_time * (0.5 if combatant.boss else 1.0)
 	_cancel_attack()
 	_set_state(&"aturdido")
 
@@ -794,31 +1053,78 @@ func _on_interrupted() -> void:
 
 # --- Muerte ---
 
-func _on_died(_hit: HitInfo) -> void:
+var _fallen := false
+
+func _fall_physics(direction: Vector3) -> void:
+	if is_inside_tree() and is_dead() and not is_queued_for_deletion():
+		_fallen = preload("res://src/enemies/fall_rig.gd").begin(self,direction)
+
+func _on_died(hit: HitInfo) -> void:
+	wake_simulation()
 	_cancel_attack()
 	_set_state(&"muerte")
 	_dead_time = 0.0
+	_wobble = 0.0
+	_tilt = Vector3.ZERO
+	EnemyFx.shatter(self, EnemyFx.surface_of_def(def), hit.direction if hit else Vector3.ZERO, 1.7 * def.model_scale)
 	collision_layer = 0
 	collision_mask = 1
 	remove_from_group(&"enemies")
 	for n: Node in find_children("*", "Area3D", true, false):
 		(n as Area3D).set_deferred(&"collision_layer", 0)
-	play(&"death")
+	_death_element = hit.element if hit else &""
+	var speed := 1.0
+	if hit and model:
+		_impact = global_basis.inverse()*hit.direction.normalized()*0.24
+		match _death_element:
+			&"hielo":
+				speed = 0.54
+				_impact = Vector3.ZERO
+			&"fuego":
+				speed = 1.35
+				EnemyFx.burst(self,global_position+Vector3.UP,Color("fc752c"),15,2.5)
+			&"electricidad":
+				speed = 1.18
+				EnemyFx.burst(self,global_position+Vector3.UP,Color("84caff"),12,3.0)
+	play(&"death", speed)
+	if hit and _death_element != &"hielo" and _player_distance() < 24.0 and not def.boss and not flying:
+		_fall_physics.call_deferred(hit.direction)
 	EnemyFx.sound(self, sound_id("muerte"), global_position)
 	if affixes.has(&"explosivo"):
 		Hazard.spawn(self, null, global_position, {"radius": 3.5, "delay": 1.0, "element": &"fuego",
 			"damage": Formulas.enemy_damage(def.base_damage, level) * 1.5})
+	if has_meta(&"elite_spawn"):
+		return
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		var ally := node as Enemy
+		if ally and ally.affixes.has(&"devorador") and not ally.controlled() and ally.global_position.distance_squared_to(global_position) < 100.0 and int(ally.get_meta(&"feast", 0)) < 4:
+			ally.set_meta(&"feast", int(ally.get_meta(&"feast", 0)) + 1)
+			ally.damage_mult *= 1.12
+			EnemyFx.burst(ally, ally.global_position + Vector3.UP, Color.CRIMSON, 12, 2.0)
+	var killer := hit.source if hit and is_instance_valid(hit.source) else null
+	var role := GameSession.character.hero_class if killer and killer.faction == Combatant.Faction.PLAYER else ""
 	EventBus.enemy_killed.emit({"id": def.id, "level": level, "elite": elite, "boss": def.boss, "pos": global_position,
+		"killer_class": role,
 		"uid": uid, "named": def.tags.has(&"con_nombre"), "archetype": def.archetype, "tags": def.tags})
 
 func _tick_death(delta: float) -> void:
 	_dead_time += delta
-	if not flying:
+	if not flying and not _fallen:
 		velocity = Vector3(0, velocity.y - GRAVITY * delta, 0)
 		move_and_slide()
+	if model and _death_element == &"electricidad" and _dead_time < 0.44:
+		_impact.x = 0.08*sin(_dead_time*67.0)
+	if model and _death_element == &"hielo" and _dead_time >= 0.8 and _dead_time-delta < 0.8:
+		EnemyFx.burst(self,global_position+Vector3.UP*0.7,Color("9aeaff"),26,4.5)
+		if anim:
+			anim.speed_scale = 1.9
 	if _dead_time > 1.2 and model:
 		var k := clampf((_dead_time - 1.2) / 1.4, 0.0, 1.0)
-		for m in EnemyFx.meshes(model):
+		if _dissolving.is_empty():
+			_dissolving.assign(EnemyFx.meshes(model))
+		for m in _dissolving:
+			if not is_instance_valid(m):
+				continue
 			if not m.material_override is ShaderMaterial or not m.has_meta(&"dissolve"):
 				m.material_override = EnemyFx.material(EnemyFx.DISSOLVE)
 				m.material_overlay = null
@@ -828,12 +1134,15 @@ func _tick_death(delta: float) -> void:
 		queue_free()
 
 func _exit_tree() -> void:
+	wake_simulation()
 	AttackTokens.release(self)
 
 # --- Varios ---
 
 func _player_distance() -> float:
-	var p := get_tree().get_first_node_in_group(&"player") as Node3D
+	var p := GameSession.player as Node3D
+	if not is_instance_valid(p) or not p.is_inside_tree():
+		p = get_tree().get_first_node_in_group(&"player") as Node3D
 	return global_position.distance_to(p.global_position) if p else 0.0
 
 func _apply_auras() -> void:

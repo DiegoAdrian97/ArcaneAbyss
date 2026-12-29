@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{
+"id": "inicio",
+"options": [{
+"conditions": [{
+"id": "m1_despertar",
+"type": "quest_state",
+"value": "completada"
+}, {
+"id": "prueba_activa",
+"not": true,
+"type": "flag",
+"value": true
+}],
+"effects": [{
+"id": "empezar",
+"type": "trial"
+}],
+"next": "",
+"text": "Enseñame."
+}, {
+"conditions": [{
+"id": "rama_lista",
+"type": "flag",
+"value": true
+}, {
+"id": "prueba_activa",
+"not": true,
+"type": "flag",
+"value": true
+}],
+"effects": [{
+"id": "rama",
+"type": "trial"
+}],
+"next": "",
+"text": "La lección de mi rama."
+}, {
+"conditions": [{
+"id": "prueba_activa",
+"type": "flag",
+"value": true
+}],
+"effects": [{
+"id": "omitir",
+"type": "trial"
+}],
+"next": "",
+"text": "Omitir la prueba."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Nada. Me voy."
+}],
+"speaker": "Kaede la Callada",
+"text": "¿Practicamos?"
+}])
+id = &"dlg_instructor_ninja"
+display_name = "Kaede la Callada"

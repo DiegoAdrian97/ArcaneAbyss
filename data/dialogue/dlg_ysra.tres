@@ -4,10 +4,43 @@
 
 [resource]
 script = ExtResource("1_5w8kl")
-start = &"inicio"
+start = &"menu"
 nodes = Array[Dictionary]([{
 "id": "inicio",
 "options": [{
+"conditions": [],
+"effects": [],
+"next": "menu",
+"text": "Quería preguntarte algo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Nada. Me voy."
+}],
+"speaker": "Ysra",
+"text": "¿Y bien?"
+}, {
+"id": "menu",
+"options": [{
+"conditions": [{
+"id": "m1_despertar",
+"type": "quest_state",
+"value": "activa"
+}],
+"effects": [],
+"next": "donde",
+"text": "¿Dónde estoy?"
+}, {
+"conditions": [{
+"id": "m1_despertar",
+"type": "quest_state",
+"value": "activa"
+}],
+"effects": [],
+"next": "saltear",
+"text": "Ya sé pelear. Dame lo mío."
+}, {
 "conditions": [{
 "id": "v12_primero",
 "type": "quest_step",
@@ -80,15 +113,6 @@ nodes = Array[Dictionary]([{
 }, {
 "conditions": [{
 "id": "m1_despertar",
-"type": "quest_state",
-"value": "activa"
-}],
-"effects": [],
-"next": "informes",
-"text": "Tengo que contarte algo."
-}, {
-"conditions": [{
-"id": "m1_despertar",
 "not": true,
 "type": "quest_state",
 "value": "activa"
@@ -116,60 +140,6 @@ nodes = Array[Dictionary]([{
 }, {
 "id": "informes",
 "options": [{
-"conditions": [{
-"id": "m1_despertar",
-"type": "quest_state",
-"value": "activa"
-}],
-"effects": [{
-"id": "hablar",
-"type": "notify",
-"value": "tutorial_action"
-}],
-"next": "donde",
-"text": "¿Dónde estoy?"
-}, {
-"conditions": [{
-"id": "m1_despertar",
-"type": "quest_state",
-"value": "activa"
-}, {
-"id": "m1_espada",
-"not": true,
-"type": "flag",
-"value": true
-}],
-"effects": [],
-"next": "saltear",
-"text": "Ya sé pelear. Ahorrame el patio."
-}, {
-"conditions": [{
-"id": "m1_despertar",
-"type": "quest_state",
-"value": "activa"
-}, {
-"id": "m1_espada",
-"type": "flag",
-"value": true
-}, {
-"id": "m1_escudo",
-"not": true,
-"type": "flag",
-"value": true
-}],
-"effects": [],
-"next": "saltear2",
-"text": "Ya sé pelear. Dame el escudo y listo."
-}, {
-"conditions": [{
-"id": "m1_despertar",
-"type": "quest_step",
-"value": "informar"
-}],
-"effects": [],
-"next": "post_m1",
-"text": "Hice lo del patio."
-}, {
 "conditions": [{
 "id": "m2_fractura",
 "type": "quest_step",
@@ -199,7 +169,7 @@ nodes = Array[Dictionary]([{
 }, {
 "conditions": [],
 "effects": [],
-"next": "inicio",
+"next": "menu",
 "text": "Después te cuento."
 }],
 "speaker": "Ysra",
@@ -220,25 +190,25 @@ nodes = Array[Dictionary]([{
 "conditions": [],
 "effects": [],
 "next": "",
-"text": "Me voy a mover un poco."
+"text": "Voy a caminar."
 }],
 "speaker": "Ysra",
-"text": "En Rescoldo. Te encontré en la zanja, sin nombre en la boca y con ceniza en los pulmones. Levantate, que la cama es mía."
+"text": "En Rescoldo. Te encontré en la zanja, sin nombre en la boca y con ceniza en los pulmones. Caminá un poco, a ver si todavía te acordás."
 }, {
 "id": "gracias",
 "options": [{
 "conditions": [],
 "effects": [],
 "next": "",
-"text": "La voy a agarrar."
+"text": "Voy a buscarlo."
 }, {
 "conditions": [],
 "effects": [],
 "next": "quien",
-"text": "¿Y para qué la quiero?"
+"text": "¿Y para qué lo quiero?"
 }],
 "speaker": "Ysra",
-"text": "No me agradezcas hasta ver la cuenta. En la mesa hay una espada que nadie usa."
+"text": "No me agradezcas hasta ver la cuenta. En la mesa dejé lo tuyo. Agarralo y salí al patio."
 }, {
 "id": "quien",
 "options": [{
@@ -268,7 +238,7 @@ nodes = Array[Dictionary]([{
 "text": "Ya voy, ya voy."
 }],
 "speaker": "Ysra",
-"text": "El consuelo está en la olla. Primero la espada, el muñeco y el galpón."
+"text": "El consuelo está en la olla. Primero lo de la mesa y el patio."
 }, {
 "id": "saltear",
 "options": [{
@@ -276,27 +246,8 @@ nodes = Array[Dictionary]([{
 "id": "m1_despertar",
 "type": "quest_state",
 "value": "activa"
-}, {
-"id": "m1_espada",
-"not": true,
-"type": "flag",
-"value": true
 }],
 "effects": [{
-"id": "espada_oxidada",
-"type": "item"
-}, {
-"id": "escudo_madera",
-"type": "item"
-}, {
-"id": "m1_espada",
-"type": "flag",
-"value": true
-}, {
-"id": "m1_escudo",
-"type": "flag",
-"value": true
-}, {
 "id": "m1_despertar",
 "type": "quest_skip"
 }],
@@ -306,82 +257,10 @@ nodes = Array[Dictionary]([{
 "conditions": [],
 "effects": [],
 "next": "",
-"text": "Mejor hago el patio."
+"text": "Mejor voy con calma."
 }],
 "speaker": "Ysra",
-"text": "Bueno. Llevate la espada y el escudo de mi difunto. Si te pegan, no vengas a decirme que sabías."
-}, {
-"id": "saltear2",
-"options": [{
-"conditions": [{
-"id": "m1_despertar",
-"type": "quest_state",
-"value": "activa"
-}, {
-"id": "m1_escudo",
-"not": true,
-"type": "flag",
-"value": true
-}],
-"effects": [{
-"id": "escudo_madera",
-"type": "item"
-}, {
-"id": "m1_escudo",
-"type": "flag",
-"value": true
-}, {
-"id": "m1_despertar",
-"type": "quest_skip"
-}],
-"next": "",
-"text": "Trato."
-}, {
-"conditions": [],
-"effects": [],
-"next": "",
-"text": "Mejor sigo practicando."
-}],
-"speaker": "Ysra",
-"text": "El escudo de mi difunto. Cuidalo más que él a la tranquera."
-}, {
-"id": "post_m1",
-"options": [{
-"conditions": [],
-"effects": [{
-"id": "charla_ysra_m1",
-"type": "notify",
-"value": "interact"
-}],
-"next": "",
-"text": "Voy."
-}, {
-"conditions": [],
-"effects": [],
-"next": "fractura",
-"text": "¿Qué es una fractura?"
-}],
-"speaker": "Ysra",
-"text": "Servís. En el claro del oeste se abrió algo y los bichos volvieron con los ojos cambiados. Andá a mirar. A mirar."
-}, {
-"id": "fractura",
-"options": [{
-"conditions": [],
-"effects": [{
-"id": "charla_ysra_m1",
-"type": "notify",
-"value": "interact"
-}],
-"next": "",
-"text": "Voy a ver."
-}, {
-"conditions": [],
-"effects": [],
-"next": "",
-"text": "Dame un rato."
-}],
-"speaker": "Ysra",
-"text": "Un lugar donde el mundo está mal cosido. Mi abuela les tiraba sal. No servía."
+"text": "Llevate lo de la mesa y andá. Si te pegan, no vengas a decirme que sabías."
 }, {
 "id": "post_m2",
 "options": [{

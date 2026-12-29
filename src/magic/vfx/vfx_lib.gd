@@ -32,12 +32,13 @@ static func pal(element: StringName) -> Array:
 
 static func particle_factor() -> float:
 	var tree := Engine.get_main_loop() as SceneTree
+	var intensity := clampf(float(SettingsService.get_value(&"video",&"skill_particles"))/100.0,0.35,1.25)
 	var q := tree.root.get_node_or_null(^"GfxQuality")
 	if q:
 		var v: Variant = q.call(&"get_value", "particulas")
 		if v != null:
-			return float(v)
-	return 1.0
+			return float(v)*intensity
+	return intensity
 
 static func setting(key: StringName) -> float:
 	var tree := Engine.get_main_loop() as SceneTree
@@ -306,3 +307,79 @@ static func track(n: Node) -> void:
 	while _transient.size() >= MAX_TRANSIENT:
 		(_transient.pop_front() as Node).queue_free()
 	_transient.append(n)
+
+# ---------------- precarga de combate ----------------
+
+const SFX := "res://assets/audio/sfx/"
+const LOOT := "res://assets/models/env/botin/"
+
+## Todo lo que se cargaba o compilaba recién al primer golpe o hechizo. Se llama durante la pantalla de
+## carga con `parent` a la vista: lo que dibuja cuelga de él y se libera con él.
+static func warmup_combat(parent: Node3D) -> void:
+	# Sonidos y botín: cargados y retenidos, el load() del primer uso ya no va al disco.
+	for dir: String in [SFX, LOOT]:
+		if _cache.has(dir):
+			continue
+		var held: Array[Resource] = []
+		for file in ResourceLoader.list_directory(dir):
+			if file.ends_with(".wav") or file.ends_with(".glb"):
+				held.append(load(dir + file))
+		_cache[dir] = held
+	# Sombreadores de magia que el precalentado por elemento puede no tocar.
+	for kind: String in ["decal", "flame", "flare", "sigil"]:
+		part(parent, &"quad", mat(kind), &"arcano")
+	for preset: StringName in VfxParticles.PRESETS:
+		VfxParticles.add(parent, preset, &"fuego", 1.0, 0.1, 0.2, true)
+	var layer := CanvasLayer.new()
+	var rect := ColorRect.new()
+	rect.size = Vector2(2, 2)
+	rect.material = mat("screen")
+	layer.add_child(rect)
+	parent.add_child(layer)
+	# Proyectiles de cada elemento (los tuyos y los enemigos) y la flecha.
+	for element: StringName in SpellFactory.ELEMENTS:
+		var spec := SpellSpec.new()
+		spec.element = element
+		spec.form = &"proyectil"
+		spec.modifier = &"ninguno"
+		spec.color = SpellVfx.color_of(element)
+		parent.add_child(SpellVfx.projectile(spec))
+	parent.add_child(ViewmodelMeshes.arrow())
+	# Golpes: esquirlas, estallidos, chispas y escombros.
+	var burst_ball := SphereMesh.new()
+	burst_ball.radius = 0.05
+	burst_ball.height = 0.1
+	burst_ball.material = EnemyFx.fade_near(EnemyFx.glow_material(Color.WHITE, 4.0))
+	var debris: Array[Mesh] = [burst_ball]
+	for kind: StringName in EnemyFx.DEBRIS:
+		debris.append(EnemyFx.debris_mesh(kind))
+	var spark := BoxMesh.new()
+	spark.size = Vector3(0.012, 0.012, 0.04)
+	spark.material = EnemyFx.glow_material(Color.WHITE, 4.0)
+	debris.append(spark)
+	for m in debris:
+		var p := CPUParticles3D.new()
+		p.mesh = m
+		p.amount = 4
+		p.particle_flag_align_y = true
+		parent.add_child(p)
+	for kind: StringName in EnemyFx.BREAKS:
+		EnemyFx.shatter(parent, kind, Vector3.UP)
+	for chunk: Node in parent.get_tree().get_nodes_in_group(&"escombros"):
+		chunk.reparent(parent)
+	# Avisos en el piso, rayos y charcos enemigos, trazos de técnica y cartel de élite.
+	var flat: Array[Material] = [EnemyFx.material(Telegraph.CODE), EnemyFx.glow_material(Color.WHITE, 5.0, 0.75)]
+	var trace := EnemyFx.fade_near(EnemyFx.glow_material(Color.WHITE, 1.0, 0.99))
+	trace.vertex_color_use_as_albedo = true
+	trace.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	trace.cull_mode = BaseMaterial3D.CULL_DISABLED
+	flat.append(trace)
+	for m in flat:
+		part(parent, &"quad", m)
+	var label := Label3D.new()
+	label.text = "◆ 0123456789"
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	parent.add_child(label)
+	# Lo que cae al primer enemigo muerto.
+	for n: Node3D in [LootLook.kit("bolsa"), LootLook.kit("monedas"), LootLook.of_resource(&"oro", 99), SpellVfx.rarity_beam(&"legendario")]:
+		parent.add_child(n)

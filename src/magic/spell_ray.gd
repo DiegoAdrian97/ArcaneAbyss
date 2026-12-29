@@ -72,6 +72,8 @@ func step(delta: float) -> void:
 			_end()
 			return
 		_tick()
+		if caster and caster.hero_class == "Arcano" and upkeep > 0.0:
+			caster.restore_mana(upkeep * 0.3)
 	else:
 		_draw(_trace()[1])
 	if left <= 0.0001:
@@ -106,6 +108,8 @@ func _shoot() -> void:
 	var targets: Array[Combatant] = trace[0]
 	var end: Vector3 = trace[1]
 	SpellVfx.ray(spec, origin, end)
+	if trace[2] and spec.role != "":
+		SpellVfx.impact(spec,end,-dir)
 	var hit_ids: Array = []
 	for c in targets:
 		hit_ids.append(c.uid)

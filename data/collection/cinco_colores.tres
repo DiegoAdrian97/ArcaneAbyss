@@ -14,7 +14,7 @@ flag_bonuses = {
 }
 texts = {
 2: "+10 % de daño de los seis elementos.",
-4: "Prisma: cada elemento distinto que uses en 8 s suma +10 % de todo el daño, hasta 5.",
+4: "Prisma: cada elemento distinto en 8 s suma +10 % de daño, hasta 5. Arcano: cada 4 técnicas acertadas (máx. 8 s entre impactos), Resonancia explota en 5 m por el 50 % de la suma de sus daños base, o 75 % si permanecés a 2 m del punto inicial.",
 6: "Con 4 elementos en el Prisma, tu hechizo llama además un meteoro de su elemento. Cada 4 s."
 }
 gear = true

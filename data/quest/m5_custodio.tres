@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_ifaq1"]
 script = ExtResource("2_o1hy2")
 id = &"jefe"
-text = "Derrotá al Custodio de Ceniza"
+text = "Derrotá al Custodio de Ceniza al fondo de la cripta para cerrar la amenaza"
 type = &"boss"
 target = &"custodio"
 effects = Array[Dictionary]([{
@@ -19,7 +19,7 @@ marker = &"cripta_fractura"
 [sub_resource type="Resource" id="Resource_o1hy2"]
 script = ExtResource("2_o1hy2")
 id = &"informar"
-text = "Volvé a Rescoldo y contale a Ysra"
+text = "Volvé a Rescoldo y contale a Ysra que el Custodio cayó"
 type = &"interact"
 target = &"charla_ysra_m5"
 marker = &"ysra"

@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_warwi"]
 script = ExtResource("2_etbv5")
 id = &"cazar"
-text = "Derribá 4 guardianes de la escarcha"
+text = "Derribá guardianes de la escarcha en la Cordillera para que suba la caravana"
 type = &"kill"
 target = &"guardian_hielo"
 count = 4

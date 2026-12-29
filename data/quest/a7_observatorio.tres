@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_a7_0"]
 script = ExtResource("2_paso")
 id = &"llegar"
-text = "Andá al observatorio, cruzando el puente del oeste"
+text = "Andá al observatorio, cruzando el puente del oeste, para ver qué mira"
 type = &"reach"
 target = &"observatorio"
 marker = &"observatorio"
@@ -14,7 +14,7 @@ marker = &"observatorio"
 [sub_resource type="Resource" id="Resource_a7_1"]
 script = ExtResource("2_paso")
 id = &"calibrar"
-text = "Canalizá tres hechizos junto al telescopio"
+text = "Lanzá tres hechizos junto al telescopio para cargar sus bobinas"
 type = &"cast"
 target = &"carga_observatorio"
 hint = "Lanzá cualquier hechizo a menos de 16 m del telescopio. Cada lanzamiento carga una bobina."
@@ -24,7 +24,7 @@ marker = &"observatorio"
 [sub_resource type="Resource" id="Resource_a7_2"]
 script = ExtResource("2_paso")
 id = &"mirar"
-text = "Mirá por el telescopio y aguantá lo que te mire"
+text = "Mirá por el telescopio del observatorio y resistí lo que te devuelva la mirada"
 type = &"interact"
 target = &"telescopio_mayor"
 hint = "Son tres oleadas. Si te alejás mucho, empieza de nuevo."
@@ -33,7 +33,7 @@ marker = &"observatorio"
 [sub_resource type="Resource" id="Resource_a7_3"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Contale a Lázaro"
+text = "Contale a Lázaro lo que viste en el telescopio"
 type = &"interact"
 target = &"charla_erudito_observatorio"
 marker = &"erudito"

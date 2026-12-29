@@ -169,6 +169,10 @@ func _simulate(b: Dictionary, level: int, attr: Dictionary) -> Dictionary:
 	dps += st.get_stat(&"dano_arma") * (1.0 + st.get_stat(&"dano_arma_pct") / 100.0) * swing * crit * mit * free * WEAPON_UPTIME
 	var regen_share := clampf(1.0 - Formulas.REGEN_DELAY * rate, 0.0, 1.0)
 	var mana := st.get_stat(&"mana_max") * (1.0 + st.get_stat(&"mana_regen") / 100.0 * regen_share * WINDOW)
+	# La misma rotación ya incluye ataques de arma en el DPS. Solo contar
+	# la mitad como aciertos con devolución aprovechable (sin sobrellenado).
+	var basics := floorf(swing * free * WEAPON_UPTIME * WINDOW * 0.5)
+	mana += basics * Formulas.basic_mana_back(st.get_stat(&"mana_max"), StringName(b.arma))
 	var taken := Formulas.enemy_damage(e.dmg, level) * Formulas.armor_mitigation(st.get_stat(&"armadura"), level)
 	return {"dps": dps, "ttk": Formulas.enemy_hp(e.hp, level) / dps, "hits": st.get_stat(&"vida_max") / taken,
 		"mana": mana, "spend": spend}

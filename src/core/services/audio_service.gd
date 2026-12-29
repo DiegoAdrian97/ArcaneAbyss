@@ -79,6 +79,9 @@ func play(id: StringName, pos: Variant = null, pitch_var: float = 0.06, db: floa
 		return
 	var p: Node
 	if pos is Vector3:
+		var cam := get_viewport().get_camera_3d()
+		if cam and cam.global_position.distance_to(pos) > 60.0: # fuera de max_distance: no se oye
+			return
 		var p3 := AudioStreamPlayer3D.new()
 		p3.bus = &"Mundo"
 		p3.unit_size = 6.0

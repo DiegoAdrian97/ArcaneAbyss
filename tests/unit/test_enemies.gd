@@ -31,3 +31,52 @@ func test_agujas_units() -> void:
 		ok(e != null and e.model != null and e.def.attacks.size() >= 2, "enemigo de Las Agujas " + id)
 		if e:
 			e.free()
+
+func test_sleep_cycle() -> void:
+	var world := World.new()
+	var previous := World.current
+	World.current = world
+	var e := EnemyFactory.spawn(&"acechador",2,Vector3.RIGHT*100,{"parent":tree.root})
+	e.state = &"patrulla"
+	var hp := e.combatant.health
+	var clock := e.combatant.clock
+	ok(e.can_sleep(),"patrulla inactiva")
+	world.park_enemy(e)
+	ok(not e.is_physics_processing() and not e.combatant.is_physics_processing(),"suspender ambos")
+	world._sim_clock += 3.0
+	e.wake_simulation()
+	eq(e.combatant.clock,clock+3.0,"reloj")
+	eq(e.combatant.health,hp,"vida intacta")
+	ok(e.is_physics_processing() and e.combatant.is_physics_processing(),"despertar")
+	world.park_enemy(e)
+	world._poll_sleepers(0.01)
+	ok(e.is_physics_processing(),"sin jugador vuelve al control normal")
+	world.park_enemy(e)
+	e.free()
+	for i in 6:
+		world._poll_sleepers(0.01)
+	ok(world._sleepers.all(func(batch: Array) -> bool: return batch.is_empty()),"sin referencias obsoletas")
+	world.free()
+	World.current = previous
+
+func test_far_retreat_resets() -> void:
+	var player := CharacterBody3D.new()
+	tree.root.add_child(player)
+	_nodes.append(player)
+	var previous := GameSession.player
+	GameSession.player = player
+	var e := EnemyFactory.spawn(&"acechador", 2, Vector3.RIGHT * 75, {"parent": tree.root})
+	_nodes.append(e)
+	e.state = &"retirada"
+	e.target = null
+	e._physics_process(0.016)
+	eq(e.state, &"patrulla", "sin blanco y lejos se reinicia")
+	GameSession.player = previous
+
+func test_dead_is_not_controlled() -> void:
+	var e := EnemyFactory.spawn(&"acechador", 2, Vector3.ZERO, {"parent": tree.root})
+	_nodes.append(e)
+	e._mind_until = e.combatant.clock + 5.0
+	ok(e.controlled(), "dominado")
+	e.state = &"muerte"
+	ok(not e.controlled(), "muerto ya no")

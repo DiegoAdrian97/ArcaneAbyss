@@ -50,10 +50,35 @@ def run_engine(command, log, env):
         raise RuntimeError("\n".join(errors[:4]) or f"Godot terminó con código {code}.")
 
 
+def bump():
+    """Sube el último número si el juego cambió desde el instalador de esta versión."""
+    path, presets = ROOT / "project.godot", ROOT / "export_presets.cfg"
+    project = path.read_bytes()
+    match = re.search(rb'^config/version="(\d+)\.(\d+)\.(\d+)"', project, re.M)
+    if not match:
+        return
+    old = b".".join(match.groups()).decode()
+    setup = BUILD / f"ArcaneAbyss_{old}_Setup.exe"
+    if not setup.is_file():
+        return
+    built = setup.stat().st_mtime
+    changed = any(f.stat().st_mtime > built for folder in ("src", "data", "assets", "scenes")
+                  for f in (ROOT / folder).rglob("*")
+                  if f.is_file() and f.suffix not in (".import", ".uid"))
+    if not changed:
+        return
+    new = f"{int(match[1])}.{int(match[2])}.{int(match[3]) + 1}"
+    path.write_bytes(project.replace(match[0], f'config/version="{new}"'.encode(), 1))
+    presets.write_bytes(presets.read_bytes().replace(f'"{old}.0"'.encode(), f'"{new}.0"'.encode()))
+    print(f"Hay cambios desde la {old}: esta es la {new}.", flush=True)
+
+
 def build(play, log):
     engine = Path(os.environ.get("ARCANE_GODOT", ENGINE)).resolve()
     if not engine.is_file():
         raise FileNotFoundError(f"Falta Godot 4.8 en {engine}. Conservá la carpeta build\\AA060\\engine.")
+    if not play:
+        bump()
     project = (ROOT / "project.godot").read_text(encoding="utf-8")
     match = re.search(r'^config/version="(\d+\.\d+\.\d+)"', project, re.M)
     if not match:

@@ -5,9 +5,9 @@ signal changed
 
 ## shortcut: GPU table covers the cards we know; unknown ones benchmark. Extend when testers report more.
 const GPU_TABLE: Array = [
-	["RTX 2060", "ultra"], ["RTX 2070", "ultra"], ["RTX 2080", "ultra"], ["RTX 30", "ultra"], ["RTX 40", "ultra"],
+	["RTX 3050", "alto"], ["RTX 2060", "ultra"], ["RTX 2070", "ultra"], ["RTX 2080", "ultra"], ["RTX 30", "ultra"], ["RTX 40", "ultra"],
 	["RTX 50", "ultra"], ["RX 66", "ultra"], ["RX 67", "ultra"], ["RX 68", "ultra"], ["RX 69", "ultra"], ["RX 7", "ultra"], ["RX 9", "ultra"],
-	["RTX 3050", "alto"], ["GTX 1650 SUPER", "medio"], ["GTX 1660", "alto"], ["GTX 1070", "alto"], ["GTX 1080", "alto"],
+	["GTX 1650 SUPER", "medio"], ["GTX 1660", "alto"], ["GTX 1070", "alto"], ["GTX 1080", "alto"],
 	["RX 580", "alto"], ["RX 590", "alto"], ["RX 5600", "alto"], ["RX 5700", "alto"],
 	["GTX 1650", "medio"], ["GTX 1060", "medio"], ["GTX 1050", "bajo"], ["APPLE M1", "mac"], ["APPLE M", "medio"],
 	["UHD", "bajo"], ["IRIS", "bajo"], ["VEGA", "bajo"],
@@ -23,7 +23,7 @@ const PRESETS: Dictionary = {
 		"filtro_sombra": 0, "atlas_pos": 2048, "luces_sombra": 1, "ssao": false, "ssao_cal": 0, "ssil": false,
 		"ssr": false, "sdfgi": false, "volumetrica": false, "vol_tam": 48, "vol_prof": 48, "glow": true,
 		"contacto": false, "pasto_densidad": 0.4, "pasto_dist": 28.0, "lod": 3.0, "particulas": 0.6, "decals": 48, "aniso": 2},
-	"medio": {"escala": 0.77, "escala_modo": 2, "aa": 0, "sombra_tam": 2048, "sombra_dist": 65.0, "cascadas": 4,
+	"medio": {"escala": 0.77, "escala_modo": 2, "aa": 0, "sombra_tam": 2048, "sombra_dist": 65.0, "cascadas": 2,
 		"filtro_sombra": 2, "atlas_pos": 2048, "luces_sombra": 2, "ssao": true, "ssao_cal": 1, "ssil": false,
 		"ssr": false, "sdfgi": false, "volumetrica": true, "vol_tam": 64, "vol_prof": 48, "glow": true,
 		"contacto": false, "pasto_densidad": 0.6, "pasto_dist": 35.0, "lod": 2.0, "particulas": 0.7, "decals": 64, "aniso": 3},
@@ -36,10 +36,13 @@ const PRESETS: Dictionary = {
 		"ssr": true, "sdfgi": true, "volumetrica": true, "vol_tam": 96, "vol_prof": 96, "glow": true,
 		"contacto": true, "pasto_densidad": 1.0, "pasto_dist": 70.0, "lod": 1.0, "particulas": 1.0, "decals": 256, "aniso": 4},
 }
-## Effects dropped, in order, when minimum scale is still not enough.
-const STEP_DOWN: Array = [["sdfgi", false], ["ssil", false], ["ssr", false], ["sombra_tam", 2048], ["contacto", false],
-	["ssao_cal", 1], ["filtro_sombra", 0], ["vol_tam", 64], ["luces_sombra", 2], ["volumetrica", false], ["ssao", false], ["escala_modo", 3]]
-const BUDGET_MS := 15.5
+## Orden pedido por el dueño: partículas, sombras lejanas, volumétrica y detalle chico; la resolución recién después
+## (entre FIRST y el resto); y si con todo al mínimo no alcanza, lo demás.
+const STEP_DOWN: Array = [["particulas", 0.55], ["sombra_tam", 2048], ["sombra_dist", 45.0], ["vol_tam", 48], ["volumetrica", false],
+	["lod", 4.0], # <- FIRST
+	["sdfgi", false], ["ssil", false], ["ssr", false], ["contacto", false], ["ssao_cal", 1], ["filtro_sombra", 0],
+	["luces_sombra", 2], ["ssao", false], ["escala_modo", 3]]
+const FIRST := 6
 const MIN_SCALE := 0.6
 
 var preset: String = "alto"
@@ -51,6 +54,8 @@ var _count := 0
 var _fast_windows := 0
 var _slow_windows := 0
 var _step := 0
+var _reduced: Array[Array] = []
+var _spare := 0
 var _cooldown := 2.0
 var _last_usec := 0
 var _blind := false ## La placa no informa sus tiempos.
@@ -60,16 +65,10 @@ var _since_up := 1000 ## Ventanas desde la última subida.
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	Engine.max_fps = 60
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 	var settings := get_node_or_null(^"/root/SettingsService")
 	if settings != null and settings.has_signal(&"changed"):
-		# shortcut: any settings change re-reads the graphics keys; they are cheap to compare.
-		var argc := 0
-		for s: Dictionary in settings.get_signal_list():
-			if s["name"] == "changed":
-				argc = (s["args"] as Array).size()
-		settings.connect(&"changed", _from_settings.unbind(argc) if argc > 0 else _from_settings)
+		settings.connect(&"changed", _on_setting)
 	_from_settings()
 
 
@@ -97,6 +96,12 @@ func apply(name: String) -> void:
 	_values = (PRESETS[name] as Dictionary).duplicate()
 	scale = float(_values["escala"])
 	_step = 0
+	_reduced.clear()
+	_spare = 0
+	_fast_windows = 0
+	_slow_windows = 0
+	_count = 0
+	_sum = 0.0
 	_apply_values()
 
 
@@ -120,6 +125,15 @@ func _autotune() -> void:
 		apply("alto")
 	elif gpu_ms > 22.0:
 		apply("bajo")
+
+
+func _on_setting(section: StringName, key: StringName) -> void:
+	if section != &"video":
+		return
+	if key in [&"calidad", &"resolucion_dinamica", &"vsync"]:
+		_from_settings()
+	elif key == &"view_distance":
+		changed.emit()
 
 
 func _from_settings() -> void:
@@ -175,38 +189,62 @@ func _process(delta: float) -> void:
 	var avg := _sum / _count
 	_sum = 0.0
 	_count = 0
-	_judge(avg, cap * 1.06 if _blind else BUDGET_MS)
+	_judge(avg, cap * 1.06 if _blind else cap * 0.93)
 
 
 ## Una ventana de 30 cuadros: `avg` ms contra `limit` ms.
 func _judge(avg: float, limit: float) -> void:
 	if avg > limit:
+		_spare = 0
 		if _blind and _since_up < 6: # el último intento de subir no aguantó: el próximo, más tarde
 			_patience = mini(_patience * 2, 256)
 		_since_up = 1000
 		_fast_windows = 0
-		if scale > MIN_SCALE + 0.001:
-			_set_scale(scale - (0.1 if avg > limit * 1.35 else 0.05))
-		else:
-			_slow_windows += 1
-			# shortcut: effects only step down (never back up) until the preset is re-applied, to avoid oscillation.
-			# Los pasos que en esta calidad ya están así o más baratos no gastan tiempo.
-			while _step < STEP_DOWN.size() and float(_values[STEP_DOWN[_step][0]]) <= float(STEP_DOWN[_step][1]):
-				_step += 1
-			if _slow_windows >= 2 and _step < STEP_DOWN.size():
-				_slow_windows = 0
-				_values[STEP_DOWN[_step][0]] = STEP_DOWN[_step][1]
-				_step += 1
-				_apply_values()
+		var urgent := avg > limit * 1.35
+		# Los pasos que en esta calidad ya están así o más baratos no gastan tiempo.
+		while _step < STEP_DOWN.size() and _as_cheap(STEP_DOWN[_step][0], STEP_DOWN[_step][1]):
+			_step += 1
+		if _step >= FIRST and scale > MIN_SCALE + 0.001:
+			_set_scale(scale - 0.05)
+			return
+		_slow_windows += 1
+		# Se recuerda el valor real para restaurar en orden inverso.
+		if (urgent or _slow_windows >= 2) and _step < STEP_DOWN.size():
+			_slow_windows = 0
+			var feature: String = STEP_DOWN[_step][0]
+			_reduced.append([_step, feature, _values[feature]])
+			_values[feature] = STEP_DOWN[_step][1]
+			_step += 1
+			_apply_values()
 	else:
 		_slow_windows = 0
 		_since_up += 1
+		_spare = _spare + 1 if not _blind and avg < limit * 0.78 else 0
+		# Orden inverso: lo de después de la resolución, la resolución, y al final lo primero que se sacó.
+		var late: bool = not _reduced.is_empty() and int(_reduced.back()[0]) >= FIRST
+		var res_due := not late and scale < float(_values["escala"])
+		if _spare >= 10 and not _reduced.is_empty() and not res_due:
+			var restore: Array = _reduced.pop_back()
+			_step = restore[0]
+			_values[restore[1]] = restore[2]
+			_spare = 0
+			_apply_values()
+			return
+		if late and not _blind:
+			return
 		# A ciegas no se sabe cuánto sobra: se prueba subir de a poco, y cada vez con más espera.
 		_fast_windows = _fast_windows + 1 if _blind or avg < limit * 0.8 else 0
 		if _fast_windows >= (_patience if _blind else 4) and scale < 1.0:
 			_fast_windows = 0
 			_since_up = 0
 			_set_scale(scale + 0.05)
+
+
+## ¿El valor actual ya es igual o más barato que `target`? En "lod" más alto es menos detalle.
+func _as_cheap(key: String, target: Variant) -> bool:
+	if key == "lod":
+		return float(_values[key]) >= float(target)
+	return float(_values[key]) <= float(target)
 
 
 func _set_scale(value: float) -> void:
@@ -241,5 +279,5 @@ func benchmark(seconds: float) -> Dictionary:
 	var low := 0.0
 	for i in worst:
 		low += frames[n - 1 - i]
-	return {"frames": n, "avg_fps": 1000.0 * n / total, "low_1_fps": 1000.0 * worst / low, "gpu_ms": gpu / n,
+	return {"frames": n, "min_fps": 1000.0 / maxf(frames[n - 1], 0.001), "avg_fps": 1000.0 * n / total, "low_1_fps": 1000.0 * worst / low, "gpu_ms": gpu / n,
 		"cpu_ms": cpu / n, "escala": scale, "preset": preset, "gpu": RenderingServer.get_video_adapter_name()}

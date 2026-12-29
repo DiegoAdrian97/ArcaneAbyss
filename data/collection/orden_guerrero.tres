@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"orden_guerrero"
+display_name = "Bastión del alba"
+description = "Clase · Guerrero"
+gear = true
+kind = &"mezcla"
+min_level = 4
+pieces = Array[StringName]([&"orden_guerrero_torso", &"orden_guerrero_manos", &"orden_guerrero_piernas", &"orden_guerrero_botas"])
+bonuses = {2: {&"armadura": 6.0}, 4: {&"bloqueo_pct": 12.0}}
+texts = {2: "+6 de armadura", 4: "+12 % de daño bloqueado"}

@@ -14,7 +14,7 @@ func _setup() -> void:
 
 
 func _refresh() -> void:
-	enabled = GameSession.world.weather == &"tormenta" and not is_done()
+	enabled = GameSession.world.forecast == &"tormenta" and not is_done()
 
 
 func _use(_player: Node) -> bool:

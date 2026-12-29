@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_a5_0"]
 script = ExtResource("2_paso")
 id = &"velas"
-text = "Encendé las cuatro velas"
+text = "Encendé las cuatro velas de Los Callados para calmar a los muertos sin nombre"
 type = &"interact"
 target = &"vela_callados"
 count = 4
@@ -15,7 +15,7 @@ marker = &"los_callados"
 [sub_resource type="Resource" id="Resource_a5_1"]
 script = ExtResource("2_paso")
 id = &"viuda"
-text = "Enfrentá a la Viuda"
+text = "Vencé a la Viuda en Los Callados, que es quien los está llamando"
 type = &"kill"
 target = &"invocador_viuda"
 hint = "Levanta espectros mientras puede. No le des tiempo."
@@ -24,7 +24,7 @@ marker = &"los_callados"
 [sub_resource type="Resource" id="Resource_a5_2"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Contale a Fermín"
+text = "Contale a Fermín que sus muertos vuelven a dormir"
 type = &"interact"
 target = &"charla_fermin_callados"
 marker = &"fermin"

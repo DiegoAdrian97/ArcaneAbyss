@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_3jc1i"]
 script = ExtResource("2_xfeoo")
 id = &"decidir"
-text = "Decidí qué hacer con el hechizo"
+text = "Tocá el núcleo en el Vacío y decidí qué hacer con el hechizo sin voz"
 type = &"choice"
 options = Array[Dictionary]([{
 "effects": [{

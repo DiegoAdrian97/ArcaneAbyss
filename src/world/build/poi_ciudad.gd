@@ -76,6 +76,13 @@ func barrios() -> Node3D:
 			continue
 		var b: Array = info["buildings"][i]
 		var kind: String = b[0]
+		var rooms := {Vector2i(-12,-81):"Hospedaje",Vector2i(12,-44):"Alquimia",Vector2i(-20,36):"Archivo",Vector2i(21,48):"Taller"}
+		var key := Vector2i(roundi(b[1]),roundi(b[2]))
+		if kind == "edificio_b" and rooms.has(key):
+			var interior := kit.piece(p,["tienda_b"],b[1],b[2],b[3])
+			interior.name = "Interior"+String(rooms[key])
+			interior.set_meta(&"techo",quarter(b[1],b[2]))
+			continue
 		var node := kit.piece(p, [kind], b[1], b[2], b[3])
 		var size: Vector3 = BODY[kind]
 		if kind.begins_with("edificio"):

@@ -33,6 +33,7 @@ class Arm:
 	var duration := 1.0
 	var hold := 0.0 ## Con valor, el clip se queda en ese instante hasta que lo suelten.
 	var blend := 1.0
+	var transition := BLEND
 	var from_pos := Vector3.ZERO
 	var from_rot := Quaternion.IDENTITY
 	var pos := Vector3.ZERO
@@ -44,12 +45,23 @@ class Arm:
 var arms: Array[Arm] = []
 var _kind: StringName = &""
 var _shield := false
+var _greatsword := false
 var _wand_alt := false
 var _variante: Dictionary[StringName, bool] = {}
 var _rig := Node3D.new()
 var _prop: Node3D
 var _nocked: Node3D
 var _sway := Vector2.ZERO
+var _sway_vel := Vector2.ZERO
+var _class := ""
+var _heft := 1.0 ## peso del arma equipada
+var _ready_up := 0.0 ## 0 = manos vacías fuera de cuadro
+var _alert := 0.0
+var _freeze := 0.0 ## pausa de impacto: solo se frena la animación
+var _kick := Vector3.ZERO
+var _kick_vel := Vector3.ZERO
+var _swap := 0.0
+var _spark: MeshInstance3D
 var _last_look := Vector2.ZERO
 var _sprint := 0.0
 var _air := 0.0
@@ -57,6 +69,8 @@ var _dip := 0.0
 var _flinch := 0.0
 var _inertia := Vector3.ZERO
 var _bob := 0.0
+var _impact_velocity := 0.0
+var _weight_shift := Vector2.ZERO
 var _time := 0.0
 var _trail: Trail3D
 var _skeleton: Skeleton3D
@@ -86,8 +100,10 @@ func _ready() -> void:
 	_load_arms_glb()
 	_build_trail()
 	_mouth.name = "boca_conjuro"
-	player.add_child.call_deferred(_mouth)
-	player.landed.connect(func(speed: float) -> void: _dip = clampf(speed / 14.0, 0.15, 1.0))
+	_attach_mouth.call_deferred()
+	player.landed.connect(_on_landed)
+	player.vaulted.connect(func() -> void: gesture_clip(&"vault", 0.45))
+	player.skidded.connect(func(side: float) -> void: _kick_vel += Vector3(side * 0.9, -0.35, 0.3))
 	refresh_weapons()
 	for arm in arms:
 		var base := _base(arm)
@@ -96,7 +112,17 @@ func _ready() -> void:
 
 # --- API ---
 
+func _attach_mouth() -> void:
+	if is_inside_tree() and is_instance_valid(_mouth) and not _mouth.get_parent():
+		player.add_child(_mouth)
+
+func _exit_tree() -> void:
+	if is_instance_valid(_mouth) and not _mouth.get_parent():
+		_mouth.free()
+
 func play(clip: StringName, duration: float) -> void:
+	if clip == &"slash_2" and arms[1].weapon and not _shield and _kind == &"espada":
+		clip = &"dual_cut"
 	if clip == &"wand_flick":
 		_wand_alt = not _wand_alt
 		clip = &"wand_flick_b" if _wand_alt else &"wand_flick_a"
@@ -104,9 +130,9 @@ func play(clip: StringName, duration: float) -> void:
 		clip = StringName(clip + "_shield")
 	elif _kind == &"":
 		clip = ViewmodelPoses.A_MANO.get(clip, clip)
-	if clip.begins_with("cast_"):
+	if clip.begins_with("cast_") and not ViewmodelPoses.gestures.has(clip):
 		_variante[clip] = not _variante.get(clip, true)
-	var data: Dictionary = ViewmodelPoses.CLIPS.get(clip, {})
+	var data := ViewmodelPoses.lookup(clip)
 	for arm in arms:
 		if data.has(arm.key) and not (arm.hold > 0.0 and clip.begins_with("punch_")): # pegando, la otra no suelta su rayo
 			_start(arm, clip, duration)
@@ -116,7 +142,51 @@ func play(clip: StringName, duration: float) -> void:
 	if _nocked:
 		_nocked.visible = clip == &"bow_draw"
 
+## Gesto de acción (recoger, abrir, apoyarse): no pisa un golpe ni un conjuro en curso.
+func gesture_clip(clip: StringName, duration: float) -> void:
+	if busy():
+		return
+	play(clip, duration)
+
+func busy() -> bool:
+	return arms[0].clip != &"" or arms[1].clip != &""
+
+## Frena la animación `ms` al conectar; el juego sigue igual.
+func hit_stop(ms: int) -> void:
+	_freeze = maxf(_freeze, clampi(ms, 40, 90) / 1000.0)
+	_kick_vel.z += 0.7 * _heft
+
+## Arma contra arma o escudo: rebote seco.
+func clash(strength := 1.0) -> void:
+	_kick_vel += Vector3(1.1, -0.35, 1.5) * strength
+	_freeze = maxf(_freeze, 0.06)
+
+## `local` es la dirección del golpe en espacio del jugador (+z = venía de frente).
+func hit_from(local: Vector3, strength: float) -> void:
+	_alert = 5.0
+	_kick_vel += Vector3(local.x * 2.0, -0.6, local.z * 1.4) * strength
+
+## Guarda lo que hay en las manos y saca lo nuevo.
+func swap_weapons() -> void:
+	if (arms[0].weapon or arms[1].weapon) and visible:
+		play(&"unequip", 0.16)
+		_swap = 0.16
+	else:
+		refresh_weapons()
+		play(&"equip", 0.3)
+
+## Dirección de la hoja: invertida, apunta hacia abajo del puño.
+func blade_axis() -> Vector3:
+	var arm := arms[0]
+	return arm.hand.global_basis.y * (-1.0 if arm.weapon and arm.weapon.rotation.x > 1.0 else 1.0)
+
+func _on_landed(speed: float) -> void:
+	_impact_velocity = clampf(speed / 14.0, 0.15, 1.0) * 26.0
+	if speed >= Player.HARD_LANDING:
+		gesture_clip(&"land", 0.55)
+
 func stop() -> void:
+	_freeze = 0.0
 	for arm in arms:
 		if arm.clip != &"":
 			_start(arm, &"", 1.0)
@@ -126,7 +196,7 @@ func stop() -> void:
 
 ## Rayo mantenido: el brazo que lanza se queda extendido en ese gesto, y vuelve a él si algo lo interrumpió. &"" lo baja.
 func hold_cast(clip: StringName) -> void:
-	var data: Dictionary = ViewmodelPoses.CLIPS.get(clip, {})
+	var data := ViewmodelPoses.lookup(clip)
 	for arm in arms:
 		if clip == &"":
 			arm.hold = 0.0
@@ -167,16 +237,32 @@ func refresh_weapons() -> void:
 	var combat := (get_parent() as Player).get_node(^"Combat") as CombatController
 	_kind = combat.weapon_kind()
 	_shield = combat.has_shield()
+	_class = GameSession.character.hero_class
 	var main := combat.item_in(&"arma_principal")
+	_greatsword = main != null and main.definition().category == &"mandoble"
+	_trail.width = 0.26 if main and main.definition().category == &"daga" else 0.5
 	if main:
 		var arm := arms[1] if _kind == &"arco" else arms[0]
 		arm.weapon = _weapon(main.definition(), _kind, combat.weapon_element())
 		SetColors.tint_weapon(arm.weapon, main.definition())
 		arm.hand.add_child(arm.weapon)
-	if _shield and _kind != &"arco":
-		arms[1].weapon = _weapon(combat.item_in(&"arma_secundaria").definition(), &"escudo", &"")
+	var off := combat.item_in(&"arma_secundaria")
+	if off and (_shield or off.definition().category == &"daga") and _kind != &"arco":
+		arms[1].weapon = _weapon(off.definition(), &"escudo" if _shield else &"espada", &"")
 		SetColors.tint_weapon(arms[1].weapon, combat.item_in(&"arma_secundaria").definition())
 		arms[1].hand.add_child(arms[1].weapon)
+	var def := main.definition() if main else null
+	_heft = ViewmodelPoses.WEIGHT.get(def.category, 1.0) if def else 0.6
+	if _class == "Asesino" and def and def.category == &"daga" and not _shield:
+		# Dos dagas, hoja para abajo. La segunda es la misma: solo presentación.
+		if arms[1].weapon == null:
+			arms[1].weapon = _weapon(def, &"espada", &"")
+			SetColors.tint_weapon(arms[1].weapon, def)
+			arms[1].hand.add_child(arms[1].weapon)
+		for arm in arms:
+			arm.weapon.rotation.x = PI
+	if _class == "Arcano" and _spark == null:
+		_spark = ViewmodelMeshes.part(arms[1].hand, ViewmodelMeshes.sphere(0.012), ViewmodelMeshes.mat(Color("ff5ad0"), 0.5, 0.0, 4.0), Vector3(0.0, 0.01, -0.085))
 	if _kind == &"arco":
 		# La flecha calzada apunta al frente desde la mano de la cuerda.
 		_nocked = ViewmodelMeshes.arrow(true)
@@ -209,10 +295,12 @@ func _start(arm: Arm, clip: StringName, duration: float) -> void:
 	var release := arm.clip.begins_with("spell_charge_") and clip.begins_with("cast_")
 	arm.from_pos = arm.pos
 	arm.from_rot = arm.rot
+	var chaining := arm.clip != &"" and clip != &""
+	arm.transition = clampf(duration * 0.23, 0.045, 0.115) if chaining else BLEND
 	arm.blend = 0.0
 	arm.clip = clip
 	if clip != &"":
-		arm.keys = ViewmodelPoses.CLIPS[clip][arm.key]
+		arm.keys = ViewmodelPoses.lookup(clip)[arm.key]
 		if _variante.get(clip, false):
 			arm.keys = ViewmodelPoses.variante(arm.keys)
 		if release:
@@ -226,10 +314,45 @@ func _start(arm: Arm, clip: StringName, duration: float) -> void:
 	arm.hold = 0.0
 	arm.duration = maxf(0.05, duration)
 
+func stance() -> Dictionary:
+	return ViewmodelPoses.STANCE.get(_class, ViewmodelPoses.NO_STANCE)
+
+## Base del arma + guardia de la clase; con las manos vacías y en calma, casi fuera de cuadro.
 func _base(arm: Arm) -> Array:
+	var out := _weapon_base(arm).duplicate()
+	var free := arm.weapon == null and not (arm.side < 0.0 and _shield)
+	if arm.side > 0.0 or free or (not _shield and _kind == &"espada"):
+		var extra: Array = stance()[arm.key]
+		out[0] += extra[0]
+		out[1] += extra[1]
+		if extra.size() > 2 and free:
+			out[2] = extra[2]
+	if _kind == &"":
+		out[0] += Vector3(arm.side * 0.04, -0.24, 0.03) * (1.0 - _ready_up)
+	return out
+
+func _weapon_base(arm: Arm) -> Array:
+	if arm.side < 0.0 and arm.weapon and not _shield and _kind == &"espada":
+		return [Vector3(-0.27, -0.20, -0.55), Vector3(-28, -8, -20), &"agarre"]
 	if arm.side < 0.0 and _shield and _kind != &"arco":
 		return ViewmodelPoses.SHIELD
 	return (ViewmodelPoses.BASE.get(_kind, ViewmodelPoses.BASE[&""]) as Dictionary)[arm.key]
+
+var _cast_sweep := Vector3.ZERO
+var _cast_phase := 0.0
+var _cast_timer := 0.0
+var _cast_length := 0.0
+
+func gesture(s: SpellSpec) -> void:
+	var profile := SpellVfx.Art.profile(s)
+	if profile.is_empty():
+		return
+	_cast_phase = float(profile.phase)
+	_cast_length = clampf(float(profile.time),0.30,0.62)
+	_cast_timer = _cast_length
+	_cast_sweep = Vector3(0.039*sin(_cast_phase),0.026*cos(_cast_phase),-0.025 if s.physical else -0.048)
+	if s.form == &"escudo":
+		_cast_sweep.z = 0.022
 
 func _animate(arm: Arm, delta: float) -> void:
 	var base := _base(arm)
@@ -237,7 +360,7 @@ func _animate(arm: Arm, delta: float) -> void:
 	var rot := Quaternion.from_euler(base[1] * (PI / 180.0))
 	arm.fingers = base[2]
 	if arm.clip != &"":
-		var data: Dictionary = ViewmodelPoses.CLIPS[arm.clip]
+		var data := ViewmodelPoses.lookup(arm.clip)
 		arm.t = minf(1.0, arm.t + delta / arm.duration) if arm.duration != INF else arm.t
 		if arm.hold > 0.0:
 			arm.t = minf(arm.t, arm.hold)
@@ -245,53 +368,122 @@ func _animate(arm: Arm, delta: float) -> void:
 		pos = s[0]
 		rot = s[1]
 		arm.fingers = s[2]
+		if arm.clip.begins_with("slash_"):
+			var def := player.combat.weapon_def()
+			var arc := sin(PI*arm.t)
+			var weight := sin(TAU*arm.t)
+			if def:
+				match def.category:
+					&"daga":
+						pos += Vector3(-arm.side*arc*0.045,0.035*weight,-arc*0.115)
+						rot = Quaternion(Vector3.UP,0.22*arm.side*weight)*rot
+					&"katana":
+						pos += Vector3(weight*0.095,-weight*0.056,-arc*0.04)
+						rot = Quaternion(Vector3.BACK,weight*0.43)*rot
+					&"mandoble":
+						pos += Vector3(0,weight*0.105,-arc*0.055)
+						rot = Quaternion(Vector3.RIGHT,weight*0.42)*rot
 		if arm.clip.begins_with("spell_charge_"):
-			var shake: Vector2 = ViewmodelPoses.TEMBLOR[StringName(arm.clip.trim_prefix("spell_charge_"))]
+			var shake: Vector2 = ViewmodelPoses.TEMBLOR.get(StringName(arm.clip.get_slice("_", 2)), Vector2.ZERO)
 			pos += Vector3(sin(_time * shake.y), sin(_time * shake.y * 1.37 + 1.7), 0.0) * shake.x * arm.t
 		elif arm.hold > 0.0:
-			var push: Vector2 = ViewmodelPoses.TEMBLOR[StringName(arm.clip.get_slice("_", 1))]
+			var push: Vector2 = ViewmodelPoses.TEMBLOR.get(StringName(arm.clip.get_slice("_", 1)), Vector2.ZERO)
 			pos += Vector3(sin(_time * push.y), sin(_time * push.y * 1.37 + 1.7), sin(_time * push.y * 0.7) * 1.5) * push.x * 0.6
 		if arm.t >= 1.0 and not data.get("hold", false) and arm.duration != INF:
 			_start(arm, &"", 1.0)
-	arm.blend = minf(1.0, arm.blend + delta / BLEND)
+	if _cast_timer > 0 and arm.side < 0.0:
+		var phase := 1.0-_cast_timer/_cast_length
+		var envelope := sin(PI*phase)
+		pos += _cast_sweep*envelope
+		rot = Quaternion(Vector3.BACK,sin(_cast_phase+phase*TAU)*envelope*0.18)*rot
+	arm.blend = minf(1.0, arm.blend + delta / arm.transition)
 	var w := smoothstep(0.0, 1.0, arm.blend)
 	arm.pos = arm.from_pos.lerp(pos, w)
 	arm.rot = arm.from_rot.slerp(rot, w)
 
 func _process(delta: float) -> void:
 	global_transform = player.head.global_transform
-	visible = player.body.first_person and not player.dead and not player.riding.active() # montado se ven las manos del cuerpo, en las riendas
+	visible = player.body.first_person and not player.transformed() and not player.dead and not player.riding.active() # montado se ven las manos del cuerpo, en las riendas
 	_time += delta
+	_cast_timer = maxf(0.0,_cast_timer-delta)
 	var k := 1.0 - exp(-12.0 * delta)
 
 	var look := Vector2(player.look_yaw, player.look_pitch)
 	var turn := Vector2(wrapf(look.x - _last_look.x, -PI, PI), look.y - _last_look.y) / maxf(delta, 0.001)
 	_last_look = look
-	_sway = _sway.lerp(turn.limit_length(6.0), 1.0 - exp(-9.0 * delta))
+	var style := stance()
+	# El arma se atrasa al girar y se pasa un poco al frenar: resorte amortiguado según el peso.
+	var weight_total := _heft * float(style.weight)
+	var stiff := 170.0 / weight_total
+	var damp := 2.0 * sqrt(stiff) * 0.55
+	var goal := turn.limit_length(6.0) * float(style.sway) * clampf(weight_total, 0.6, 1.6)
+	var left_dt := minf(delta, 0.1)
+	while left_dt > 0.0:
+		var d := minf(left_dt, 0.008)
+		left_dt -= d
+		_sway_vel += ((goal - _sway) * stiff - _sway_vel * damp) * d
+		_sway += _sway_vel * d
+		_kick_vel += (-_kick * 220.0 - _kick_vel * 18.0) * d
+		_kick += _kick_vel * d
 	var local_vel := Basis(Vector3.UP, -player.look_yaw) * player.velocity
 	_inertia = _inertia.lerp(local_vel, 1.0 - exp(-7.0 * delta))
-	var busy := arms[0].clip != &"" or arms[1].clip != &""
-	_sprint = lerpf(_sprint, 1.0 if player.sprinting and player.is_on_floor() and not busy else 0.0, k * 0.8)
+	var acting := busy()
+	_alert = 5.0 if acting or player.combatant.blocking or GameSession.in_combat else maxf(0.0, _alert - delta)
+	var looking := player.interactor != null and player.interactor.target != null
+	_ready_up = lerpf(_ready_up, 1.0 if _alert > 0.0 else (0.55 if looking else 0.0), 1.0 - exp(-7.0 * delta))
+	if _swap > 0.0:
+		_swap -= delta
+		if _swap <= 0.0:
+			refresh_weapons()
+			play(&"equip", 0.3)
+	var frozen := _freeze > 0.0
+	_freeze = maxf(0.0, _freeze - delta)
+	_sprint = lerpf(_sprint, 1.0 if player.sprinting and player.is_on_floor() and not acting else 0.0, k * 0.8)
 	_air = lerpf(_air, 0.0 if player.is_on_floor() else clampf(player.velocity.y / 8.0, -1.0, 1.0), k * 0.6)
-	_dip = lerpf(_dip, 0.0, 1.0 - exp(-7.0 * delta))
+	# Resorte amortiguado analítico para absorber el impacto sin saltos de cámara.
+	var decay := exp(-10.0 * delta)
+	var wave := sin(15.0 * delta) / 15.0
+	var cosine := cos(15.0 * delta)
+	var old_dip := _dip
+	_dip = decay * (old_dip * cosine + (_impact_velocity + 10.0 * old_dip) * wave)
+	_impact_velocity = decay * (_impact_velocity * cosine - (325.0 * old_dip + 10.0 * _impact_velocity) * wave)
+	var lag := Vector2(local_vel.x - _inertia.x, local_vel.z - _inertia.z).limit_length(5.0)
+	_weight_shift = _weight_shift.lerp(lag * (0.25 if acting else 1.0), k)
 	_flinch = lerpf(_flinch, 0.0, 1.0 - exp(-10.0 * delta))
 	var pace := Vector2(local_vel.x, local_vel.z).length()
 	var weight := smoothstep(0.2, 3.6, pace) if player.is_on_floor() else 0.0
-	_bob = lerpf(_bob, weight * (0.36 if busy else 1.0), 1.0 - exp(-8.0 * delta))
+	_bob = lerpf(_bob, weight * (0.36 if acting else 1.0), 1.0 - exp(-8.0 * delta))
 	var phase := player.stride * PI
 
 	# La muñeca sigue al apoyo con un retraso corto y sin picos al cambiar de pie.
 	var pulse := phase * 2.0 - 0.38
 	var bob := Vector3(sin(phase) * 0.012, -0.007 * (1.0 + cos(pulse)), sin(pulse) * 0.005) * _bob * (1.0 + _sprint)
-	var breathe := Vector3(0, sin(_time * 1.6) * 0.0035, cos(_time * 1.6) * 0.002) * (1.0 - _bob)
-	_rig.position = bob + breathe + Vector3(
+	bob *= float(style.bob)
+	var breath: Vector2 = style.breath
+	var breathe := Vector3(0, sin(_time * breath.x) * breath.y, cos(_time * breath.x) * breath.y * 0.6) * (1.0 - _bob)
+	var fatigue := player.tiredness()
+	var injury := 1.0-smoothstep(0.1,0.37,player.health_ratio())
+	breathe.y += fatigue*(0.017*sin(_time*7.0)-0.028)-injury*0.028
+	breathe.x += injury*sin(_time*8.0)*0.004
+	_rig.position = bob + breathe + Vector3(-_weight_shift.x * 0.003, 0, -_weight_shift.y * 0.004) + Vector3(
 		_sway.x * 0.006 - _inertia.x * 0.0022,
 		-_sway.y * 0.006 - _air * 0.028 - _dip * 0.085 - _sprint * 0.05 - _flinch * 0.04,
-		_inertia.z * 0.0016 + _flinch * 0.06)
-	_rig.rotation = Vector3(-_sway.y * 0.012 - _dip * 0.12 + _flinch * 0.14, _sway.x * 0.012, -_inertia.x * 0.006 + sin(phase) * 0.008 * _bob)
+		_inertia.z * 0.0016 + _flinch * 0.06) + _kick * 0.11 + Vector3(0, -player.slope() * 0.04, 0)
+	_rig.rotation = Vector3(-_sway.y * 0.012 - _dip * 0.12 + _flinch * 0.14 + _kick.z * 0.25, _sway.x * 0.012 + _kick.x * 0.2,
+		-_inertia.x * 0.012 + sin(phase) * 0.008 * _bob - _kick.x * 0.3)
+	if _spark:
+		_spark.visible = arms[1].weapon == null and not acting
+		_spark.scale = Vector3.ONE * (1.0 + 0.45 * sin(_time * 23.0) * sin(_time * 9.0))
 
 	for arm in arms:
-		_animate(arm, delta)
+		_animate(arm, 0.0 if frozen else delta)
+		if float(style["float"]) > 0.0 and arm.weapon == null and arm.clip == &"":
+			arm.pos.y += sin(_time * 1.9 + arm.side * 1.4) * float(style["float"])
+		if _greatsword and arm.side < 0.0 and arm.clip == &"" and _prop == null and arms[0].weapon:
+			var support := arms[0].hand.transform * Vector3(0.0, -0.105, 0.0)
+			arm.pos = arm.pos.lerp(support, 1.0 - exp(-40.0 * delta))
+			arm.rot = arms[0].rot * Quaternion(Vector3.UP, PI)
+			arm.fingers = &"agarre"
 		if arm.side < 0.0 and arm.weapon:
 			# El arco o escudo no debe torcer la mano que canaliza.
 			arm.weapon.visible = _prop == null and not (arm.clip.begins_with("spell_charge_") or arm.clip.begins_with("cast_") or arm.clip == &"ultimate")
@@ -477,9 +669,11 @@ func _update_trail() -> void:
 	if arms[0].weapon == null or _kind != &"espada":
 		return
 	var cam := player.head.camera
-	var mid := player.head.global_transform.affine_inverse() * _to_world_fov(arms[0].hand.global_transform * Vector3(0, 0.55, 0))
+	var center := 0.28 if _trail.width < 0.3 else 0.55
+	var flip := -1.0 if arms[0].weapon.rotation.x > 1.0 else 1.0
+	var mid := player.head.global_transform.affine_inverse() * _to_world_fov(arms[0].hand.global_transform * Vector3(0, center * flip, 0))
 	var k := tan(deg_to_rad(cam.fov) * 0.5) / tan(deg_to_rad(ViewmodelMeshes.FOV) * 0.5)
-	var blade := (player.head.global_transform.affine_inverse().basis * arms[0].hand.global_basis.y).normalized()
+	var blade := (player.head.global_transform.affine_inverse().basis * blade_axis()).normalized()
 	blade = Vector3(blade.x * k, blade.y * k, blade.z).normalized()
 	var x := blade
 	var z := x.cross(Vector3.UP if absf(x.y) < 0.95 else Vector3.RIGHT).normalized()

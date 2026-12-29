@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_contrato_0"]
 script = ExtResource("2_paso")
 id = &"cazar"
-text = "Derribá guardianes"
+text = "Derribá guardianes en el bosque del Valle para llevarle las placas a Bram"
 type = &"kill"
 target = &"guardian"
 count = 4

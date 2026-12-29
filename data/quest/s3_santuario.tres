@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_eujpq"]
 script = ExtResource("2_k3fht")
 id = &"llegar"
-text = "Visitá el Santuario Mudo"
+text = "Visitá el Santuario Mudo, al nordeste del Cruce, para ver por qué calló la campana"
 type = &"reach"
 target = &"santuario_mudo"
 marker = &"santuario_mudo"
@@ -14,7 +14,7 @@ marker = &"santuario_mudo"
 [sub_resource type="Resource" id="Resource_k3fht"]
 script = ExtResource("2_k3fht")
 id = &"badajo"
-text = "Mirá dentro de la campana"
+text = "Mirá dentro de la campana del santuario, donde suena hacia adentro"
 type = &"interact"
 target = &"santuario_mudo_runa"
 effects = Array[Dictionary]([{
@@ -30,7 +30,7 @@ marker = &"santuario_mudo"
 [sub_resource type="Resource" id="Resource_b14g7"]
 script = ExtResource("2_k3fht")
 id = &"contar"
-text = "Contale a Dina"
+text = "Contale a Dina en Rescoldo lo que había en la campana"
 type = &"interact"
 target = &"charla_dina_santuario"
 marker = &"aldeana"

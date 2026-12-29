@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_xsyn5"]
 script = ExtResource("2_4ujgj")
 id = &"cazar"
-text = "Derribá 10 esbirros óseos"
+text = "Derribá esbirros óseos en los bosques del Valle para que se queden quietos"
 type = &"kill"
 target = &"esbirro_oseo"
 count = 10
@@ -28,4 +28,4 @@ prerequisites = Array[StringName]([&"m5_custodio"])
 repeatable = true
 id = &"contrato_huesos"
 display_name = "Contrato: que se queden quietos"
-description = "El cementerio de las afueras tiene movimiento."
+description = "Los bosques del Valle tienen movimiento."

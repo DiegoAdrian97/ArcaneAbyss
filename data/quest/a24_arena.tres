@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_epomq"]
 script = ExtResource("2_5xpvl")
 id = &"campana"
-text = "Tocá la campana y ganá las cuatro peleas"
+text = "Tocá la campana de la Arena de los Campeones y ganá las cuatro peleas para dar función"
 type = &"interact"
 target = &"campana_arena"
 hint = "Fieras, bandoleros, toros y lo que Gualberto llama \"sorpresa\"."
@@ -15,7 +15,7 @@ marker = &"arena_campeones"
 [sub_resource type="Resource" id="Resource_5xpvl"]
 script = ExtResource("2_5xpvl")
 id = &"cobrar"
-text = "Cobrale a Gualberto"
+text = "Cobrale a Gualberto en la Arena lo que te ganaste"
 type = &"interact"
 target = &"charla_gualberto_premio"
 marker = &"gualberto"

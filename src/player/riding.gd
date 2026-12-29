@@ -39,6 +39,10 @@ var _rise := 0.0 ## la silla sube o baja con la cuesta
 var _lean := 0.0
 var _dip := 0.0 ## cuánto subió o bajó el lomo en este cuadro
 var _bank := 0.0
+var _old_speed := 0.0
+var _old_heading := 0.0
+var _ground_pitch := 0.0
+var _glide := false
 var _air := 0.0 ## 0 en tierra, 1 volando: el cuerpo gira alrededor de las patas o de los ojos del jinete
 var _slope := Vector3.UP
 var _was_floor := true
@@ -120,12 +124,12 @@ func check_shelter(delta: float) -> void:
 	if flying or (not active() and not is_instance_valid(actor)):
 		return
 	_roof_timer -= delta
-	if not GameSession.in_combat:
-		if _roof_timer > 0.0:
-			return
-		_roof_timer = 0.16
-		if not _under_roof():
-			return
+	# La alerta de un enemigo no es un impacto. El daño se procesa en _on_hurt.
+	if _roof_timer > 0.0:
+		return
+	_roof_timer = 0.16
+	if not _under_roof():
+		return
 	if active():
 		dismount(false, true)
 	if is_instance_valid(actor):
@@ -401,6 +405,13 @@ func _touch_down() -> void:
 func _fly(cmd: PlayerCommand, def: Dictionary, delta: float, control: float) -> void:
 	player.sprinting = false # en el aire tampoco se corre
 	var top := (Mounts.FLY + 9.0 if _burst > 0.0 else Mounts.FLY) * control
+	var dive := cmd.move.y > 0.1 and cmd.pitch < -0.48 and not cmd.has(PlayerCommand.JUMP)
+	_glide = cmd.move.y > 0.1 and not dive and not cmd.has(PlayerCommand.JUMP) and (cmd.has(PlayerCommand.SPRINT) or player.stamina_ratio() < 0.04)
+	if dive:
+		top *= 1.85
+	elif not _glide and (cmd.move.y > 0.1 or cmd.has(PlayerCommand.JUMP)):
+		if not player.combatant.spend_stamina(delta * (8.0 if cmd.has(PlayerCommand.JUMP) else 3.0)):
+			_glide = true
 	var aim := Basis.from_euler(Vector3(cmd.pitch, cmd.yaw, 0.0))
 	var want := 0.0
 	var climb := 0.0
@@ -411,6 +422,9 @@ func _fly(cmd: PlayerCommand, def: Dictionary, delta: float, control: float) -> 
 		climb = maxf(climb, 0.0) + Mounts.FLY_CLIMB
 	elif cmd.move.y < -0.1:
 		climb = -HOVER_SINK
+	if _glide:
+		climb = -1.6
+		want *= 0.95
 	pace = move_toward(pace, want * maxf(0.25, cos(cmd.pitch)), (45.0 if _burst > 0.0 else 9.0 if want > pace else 22.0 if pace > Mounts.FLY else 7.0) * delta)
 	var goal := cmd.yaw - cmd.move.x * 0.7
 	var turn := angle_difference(heading, goal)
@@ -464,7 +478,7 @@ func _process(delta: float) -> void:
 		tilt = tilt * Basis(Vector3.RIGHT, pitch * 0.75) * Basis(Vector3.BACK, _bank)
 		var gliding := look.clip() == &"glide"
 		var descent := player.velocity.y < (-1.5 if gliding else -3.0)
-		if descent and pace > (6.0 if gliding else 8.0) and _burst <= 0.0:
+		if _glide or (descent and pace > (6.0 if gliding else 8.0) and _burst <= 0.0):
 			look.loop(&"glide")
 		else:
 			look.loop(&"fly", 1.35 if player.velocity.y > 3.0 or _burst > 0.0 else 0.9)
@@ -472,7 +486,14 @@ func _process(delta: float) -> void:
 		_bank = lerpf(_bank, 0.0, 1.0 - exp(-6.0 * delta))
 		var fwd := (-tilt.z).slide(_slope).normalized()
 		tilt = Basis.looking_at(fwd, _slope.lerp(Vector3.UP, 0.4).normalized())
+		var turn_rate := angle_difference(_old_heading, heading) / maxf(delta, 0.001)
+		_bank = lerpf(_bank, clampf(turn_rate * 0.12, -0.22, 0.22) * clampf(absf(pace) / 6.0, 0, 1), 1.0 - exp(-10 * delta))
+		var accel := (absf(pace) - _old_speed) / maxf(delta, 0.001)
+		_ground_pitch = lerpf(_ground_pitch, clampf(accel * 0.008, -0.11, 0.11), 1.0 - exp(-8 * delta))
+		tilt = tilt * Basis(Vector3.RIGHT, _ground_pitch) * Basis(Vector3.BACK, _bank)
 		look.gait(pace, delta, _burst > 0.0)
+	_old_speed = absf(pace)
+	_old_heading = heading
 	var seat := Mounts.seat(id)
 	var origin := at + tilt.z * (BEHIND - seat.z) + (Vector3.UP - tilt.y) * (seat.y + EYE) * _air
 	# En una cuesta el lomo se va para atrás o para adelante: el animal se corre hasta que la silla quede bajo los ojos, sin despegar las patas.

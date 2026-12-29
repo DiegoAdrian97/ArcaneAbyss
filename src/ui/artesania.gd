@@ -198,6 +198,15 @@ func _show_gear() -> void:
 		if why == "" and not GameSession.can_afford(cost):
 			why = ERRORS[&"recursos"]
 	_detail.add_child(U.action("mejorar", "Mejorar", func() -> void: _report(CraftingService.upgrade(uid), "Mejorado"), why))
+	if not CraftingService.runes(it).is_empty():
+		_detail.add_child(UiKit.title("Encantar · una runa por pieza", UiKit.BODY))
+		_detail.add_child(U.cost_row({&"oro": 50 + it.level * 5}))
+		for stat: StringName in CraftingService.runes(it):
+			var reason := "" if _can_use(&"mesa_encantamiento") else "Requiere mesa de encantamiento"
+			if stat == it.enchant:
+				reason = "Ya aplicada"
+			var caption := ("Reemplazar por " if it.enchant != &"" else "Aplicar ") + UiKit.stat_name(stat) + " +5"
+			_detail.add_child(U.action("runa_" + stat, caption, func() -> void: _report(CraftingService.enchant(uid, stat), "Encantado"), reason))
 	if not it.affixes.is_empty():
 		_detail.add_child(UiKit.title("Reforjar un afijo", UiKit.BODY))
 		var cost := CraftingService.effective_cost(Formulas.reroll_cost(it.level, it.rerolls), &"encantamiento")

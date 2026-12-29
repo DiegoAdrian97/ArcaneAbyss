@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_7j0bi"]
 script = ExtResource("2_afqao")
 id = &"llegar"
-text = "Cruzá al Marjal de los Ecos"
+text = "Cruzá al Marjal de los Ecos por la puerta oeste para buscar el primer fragmento"
 type = &"reach"
 target = &"marjal"
 marker = &"puerta_oeste"
@@ -14,7 +14,7 @@ marker = &"puerta_oeste"
 [sub_resource type="Resource" id="Resource_afqao"]
 script = ExtResource("2_afqao")
 id = &"ecos"
-text = "Escuchá las tres piedras de eco"
+text = "Escuchá las tres piedras de eco del Marjal para ubicar el fragmento"
 type = &"interact"
 target = &"piedra_eco"
 count = 3
@@ -23,7 +23,7 @@ marker = &"piedra_eco_1"
 [sub_resource type="Resource" id="Resource_xekvw"]
 script = ExtResource("2_afqao")
 id = &"jefe"
-text = "Enfrentá a la Madre de los Ecos"
+text = "Enfrentá a la Madre de los Ecos en el árbol madre, que guarda el fragmento"
 type = &"boss"
 target = &"madre_ecos"
 effects = Array[Dictionary]([{
@@ -39,7 +39,7 @@ marker = &"arbol_madre"
 [sub_resource type="Resource" id="Resource_5l6c2"]
 script = ExtResource("2_afqao")
 id = &"informar"
-text = "Llevale el fragmento a Vera"
+text = "Llevale el fragmento a Vera en las Agujas"
 type = &"interact"
 target = &"charla_vera_m7"
 marker = &"vera"

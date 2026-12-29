@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_gsfur"]
 script = ExtResource("2_ow44p")
 id = &"cazar"
-text = "Matá 6 acechadores"
+text = "Cazá acechadores en el camino del Valle para que se pueda pasar"
 type = &"kill"
 target = &"acechador"
 count = 6

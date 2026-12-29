@@ -5,6 +5,26 @@ extends Node3D
 ## 0 = persistent (until release()).
 var life := 0.0
 var age := 0.0
+var flight_id := 0
+var wake_id := -1
+var last_position := Vector3.INF
+var emitters: Array[GPUParticles3D] = []
+
+func park_flight() -> void:
+	flight_id += 1
+	if emitters.is_empty():
+		emitters.assign(find_children("*","GPUParticles3D",true,false))
+	for emitter in emitters:
+		if is_instance_valid(emitter):
+			emitter.emitting = false
+
+func resume_flight() -> void:
+	age = 0.0
+	last_position = Vector3.INF
+	for emitter in emitters:
+		if is_instance_valid(emitter):
+			emitter.restart()
+			emitter.emitting = true
 var fade_time := 0.25
 ## Called as f(age, delta) each step.
 var tracks: Array[Callable] = []

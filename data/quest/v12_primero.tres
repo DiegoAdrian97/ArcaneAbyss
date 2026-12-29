@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_v12_0"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derribá al Primer Guardia en la Primera Fractura"
+text = "Derribá al Primer Guardia en la Primera Fractura para relevarlo"
 type = &"kill"
 target = &"guardian_primero"
 marker = &"primera_fractura"
@@ -14,7 +14,7 @@ marker = &"primera_fractura"
 [sub_resource type="Resource" id="Resource_v12_1"]
 script = ExtResource("2_paso")
 id = &"corazon"
-text = "Apagá el corazón de la grieta"
+text = "Apagá el corazón de la grieta en la Primera Fractura para cerrarla del todo"
 type = &"interact"
 target = &"corazon_fractura"
 marker = &"primera_fractura"
@@ -22,7 +22,7 @@ marker = &"primera_fractura"
 [sub_resource type="Resource" id="Resource_v12_2"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé a casa"
+text = "Volvé a casa y contale a Ysra que terminó la guardia"
 type = &"interact"
 target = &"charla_ysra_primero"
 marker = &"ysra"

@@ -26,7 +26,7 @@ void vertex() {
 	VERTEX.xz += away / max(d, 0.001) * push * bend * 0.55;
 	VERTEX.y -= push * bend * altura * 0.5;
 	// Shrink into the ground instead of popping at the draw distance.
-	float fade = 1.0 - smoothstep(g_pasto_dist * 0.65, max(0.01, g_pasto_dist), distance(root.xz, CAMERA_POSITION_WORLD.xz));
+	float fade = 1.0 - smoothstep(g_pasto_dist * 0.65, max(0.01, g_pasto_dist), distance(root, CAMERA_POSITION_WORLD));
 	VERTEX = mix(root, VERTEX, fade);
 	NORMAL = normalize(vec3(dir.x * sway * 0.15 * g_viento.z, 1.0, dir.y * sway * 0.15 * g_viento.z));
 	tint = mix(vec3(1.0), INSTANCE_CUSTOM.rgb * 2.0, step(0.001, INSTANCE_CUSTOM.a));

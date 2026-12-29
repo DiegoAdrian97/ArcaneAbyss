@@ -17,6 +17,7 @@ const COLORS := {
 ## Nodo donde cuelgan los efectos sueltos. Vacío = grupo "effects_root", escena actual o raíz.
 static var root_override: Node
 
+const Art := preload("res://src/magic/vfx/technique_art.gd")
 const Flight := preload("res://src/magic/vfx/vfx_flight.gd")
 
 static func color_of(element: StringName) -> Color:
@@ -44,7 +45,7 @@ static func _tier(spec: SpellSpec) -> int:
 	return clampi(spec.tier if spec else 0, 0, 6)
 
 static func _element(spec: SpellSpec) -> StringName:
-	return spec.element if spec else &"fisico"
+	return Art.palette(spec)
 
 ## Cuelga un efecto de un disparo en `at`.
 static func _spawn(n: VfxNode, at: Vector3) -> VfxNode:
@@ -144,7 +145,9 @@ static func muzzle(spec: SpellSpec, parent: Node3D) -> void:
 
 ## Cuerpo del proyectil; -Z es el frente. Una forma por elemento: VfxFlight.
 static func projectile(spec: SpellSpec) -> Node3D:
-	return Flight.body(spec)
+	var n := Flight.body(spec)
+	Art.attach(n,spec,"flight",0.16+0.014*_tier(spec))
+	return n
 
 static func impact(spec: SpellSpec, pos: Vector3, normal: Vector3 = Vector3.UP) -> void:
 	var tier := _tier(spec)
@@ -155,13 +158,32 @@ static func impact(spec: SpellSpec, pos: Vector3, normal: Vector3 = Vector3.UP) 
 	_spawn(n, pos)
 	# Solo lo sólido se queda clavado; en el aire o sobre un enemigo no hay dónde.
 	var q := PhysicsRayQueryParameters3D.create(pos + normal * 0.2, pos - normal * 0.3, 1)
-	var on_wall := not (n.get_world_3d().direct_space_state.intersect_ray(q)).is_empty()
-	if not Flight.impact(n, element, R, tier, normal, on_wall):
+	var surface := n.get_world_3d().direct_space_state.intersect_ray(q)
+	var on_wall := not surface.is_empty()
+	if spec and spec.role != "" and not spec.basic:
+		Art.residue(n,element,R,normal)
+		Art.play(spec,pos+normal*0.045,-normal,"hit",R*0.72)
+		if on_wall:
+			Art.surface_hit(n,spec,surface)
+		elif element in [&"sangre",&"veneno",&"zarza"]:
+			VfxParticles.add(n,&"motes",element,0.65,0.17,0.45,true)
+	if spec and spec.role != "" and not spec.basic and not on_wall:
+		var ground := floor_y(pos, 2.2)
+		if not is_nan(ground):
+			Art.remains(element, Vector3(pos.x, ground, pos.z), R * 0.8)
+	if element in [&"veneno",&"sangre"]:
+		VfxElements.cloud(n,element,R*0.65)
+	elif element == &"fisico":
+		# Acero contra acero: chispas, sin el fogonazo blanco del estallido mágico.
+		VfxParticles.add(n,&"sparks",&"fuego",0.9,0.06,0.9,true,Vector3.ZERO,{"dir":normal,"spread":55.0})
+	elif not Flight.impact(n, element, R, tier, normal, on_wall):
 		var b := VfxNode.new()
 		b.position = normal * R * 0.18
 		n.add_child(b)
 		VfxElements.burst(b, element, R, tier, false)
 	if normal.y > 0.7 and on_wall:
+		if spec and spec.role != "" and not spec.basic:
+			Art.remains(element, pos, R)
 		VfxParticles.floor_collider(n, 0.0, R * 2.0)
 		_mark(element, pos, R * 1.1, 3.0 + tier * 0.5)
 	if tier >= 4:
@@ -191,11 +213,16 @@ static func explosion(spec: SpellSpec, pos: Vector3, radius: float, struck := tr
 		var b := VfxNode.new(1.7)
 		b.fade_time = 0.7
 		n.add_child(b)
+		if spec and spec.role != "" and not spec.basic:
+			Art.residue(b,element,radius,Vector3.UP)
+			Art.attach(b,spec,"hit",minf(radius,3.0))
 		if is_nan(y):
 			VfxElements.burst(b, element, radius * 0.8, tier, true)
 		else:
 			VfxField.boom(b, element, radius, tier, y - pos.y))
 	if not is_nan(y):
+		if spec and spec.role != "" and not spec.basic:
+			Art.remains(element, Vector3(pos.x, y, pos.z), radius)
 		VfxParticles.floor_collider(n, y - pos.y, radius * 2.0)
 		_mark(element, Vector3(pos.x, y, pos.z), radius * 0.85, 4.0 + tier)
 	VfxLib.shake(0.18 + 0.09 * tier, 0.2 + 0.03 * tier)
@@ -506,7 +533,8 @@ static func aura(color: Color, radius: float) -> Node3D:
 
 ## Brillo de carga en la mano; hijo de `parent`. overcharge_update(node, 0..1).
 static func overcharge_glow(spec: SpellSpec, parent: Node3D) -> Node3D:
-	if not is_instance_valid(parent):
+	# Un golpe de arma no junta un orbe en la palma (el físico lo dibujaba blanco, pegado a la cámara).
+	if not is_instance_valid(parent) or (spec.role != "" and spec.physical):
 		return null
 	var n := VfxNode.new()
 	var tier := _tier(spec)
@@ -648,6 +676,19 @@ static func warmup(parent: Node3D) -> void:
 	var n := VfxNode.new(0.5)
 	parent.add_child(n)
 	n.scale = Vector3.ONE * 0.02
+	VfxLib.warmup_combat(parent)
+	Art.residue(n,&"fuego",0.45,Vector3.UP)
+	# Dibujar durante la carga los materiales reales de la barra equipada.
+	var character := GameSession.character
+	if character and character.hero_class != "":
+		var seen := {}
+		for key: StringName in character.loadout.values():
+			var parts := String(key).split(".")
+			if parts.size() != 3 or seen.has(key) or not parts[2].begins_with("cl_"):
+				continue
+			seen[key] = true
+			var spell := SpellFactory.build(parts[0],parts[1],parts[2],GameSession.player_combatant())
+			Art.attach(n,spell,"charge",0.3)
 	var i := 0
 	for element: StringName in VfxLib.PALETTE:
 		if element == &"fisico":

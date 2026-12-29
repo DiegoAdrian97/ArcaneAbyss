@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"orden_cordillera_torso"
+display_name = "Torso · Cumbre helada"
+slot = &"torso"
+category = &"armadura"
+icon_path = "res://assets/textures/iconos/placas_torso_2.png"
+base_stats = Dictionary[StringName, float]({&"armadura":5.0, &"vida_max":4.0})
+collection = &"orden_cordillera"
+droppable = false
+tags = Array[StringName]([&"placas"])
+description = "Región · cordillera"

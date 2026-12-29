@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_5f3ko"]
 script = ExtResource("2_t58pd")
 id = &"cazar"
-text = "Cazá 4 fieras del monte"
+text = "Cazá fieras en los montes del Valle antes de que bajen con hambre"
 type = &"kill"
 target = &"fiera_monte"
 count = 4

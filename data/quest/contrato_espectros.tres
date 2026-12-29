@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_contrato_0"]
 script = ExtResource("2_paso")
 id = &"cazar"
-text = "Callá espectros"
+text = "Callá espectros de noche en el Valle para que las familias puedan dormir"
 type = &"kill"
 target = &"espectro"
 count = 5

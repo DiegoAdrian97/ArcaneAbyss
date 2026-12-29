@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_0earf"]
 script = ExtResource("2_ymwbv")
 id = &"mirar"
-text = "Revisá las tres hileras torcidas"
+text = "Revisá las tres hileras torcidas del Trigal para ver qué miran los girasoles"
 type = &"interact"
 target = &"girasol_torcido"
 count = 3
@@ -15,7 +15,7 @@ marker = &"trigal"
 [sub_resource type="Resource" id="Resource_ymwbv"]
 script = ExtResource("2_ymwbv")
 id = &"prender"
-text = "Prendé la vela del espantapájaros"
+text = "Prendé la vela del espantapájaros en medio del Trigal para ver qué despierta"
 type = &"interact"
 target = &"espantapajaros_trigal"
 hint = "Está solo, en medio del campo grande del norte."
@@ -24,7 +24,7 @@ marker = &"trigal"
 [sub_resource type="Resource" id="Resource_edhvq"]
 script = ExtResource("2_ymwbv")
 id = &"huesos"
-text = "Devolvé a la tierra lo que salió de ella"
+text = "Devolvé a la tierra a los esbirros que salieron en el Trigal"
 type = &"kill"
 target = &"esbirro_oseo"
 count = 3
@@ -33,7 +33,7 @@ marker = &"trigal"
 [sub_resource type="Resource" id="Resource_y61q3"]
 script = ExtResource("2_ymwbv")
 id = &"decidir"
-text = "Decidí qué hacer con el espantapájaros"
+text = "Decidí con Hilario qué hacer con el espantapájaros"
 type = &"choice"
 options = Array[Dictionary]([{
 "effects": [{

@@ -1,5 +1,6 @@
 class_name SpellFactory
 extends RefCounted
+const Kit := preload("res://src/magic/class_kit.gd")
 ## Compone y valida hechizos elemento.forma.modificador desde los datos de runas.
 
 const ELEMENTS: Array[StringName] = [&"fuego", &"hielo", &"electricidad", &"oscuridad", &"arcano", &"gravedad"]
@@ -23,6 +24,8 @@ static func offensive_cooldown(form: StringName, modifier: StringName) -> float:
 	return base * (1.0 + (0.2 if wide else 0.0) + (0.1 if lasting else 0.0) + (0.2 if modifier == &"absorcion" else 0.0))
 
 static func shared_cooldown(s: SpellSpec) -> float:
+	if s.technique != "":
+		return 0.0
 	if s.form == &"area" or (s.form == &"rayo" and s.modifier == &"explosion"):
 		return s.cooldown * 0.3
 	return 0.0
@@ -47,6 +50,8 @@ static func tier_for(level: int) -> int:
 
 ## "" = se puede forjar. character null = solo validez de las piezas.
 static func validate(element: StringName, form: StringName, modifier: StringName, character: CharacterState = null) -> StringName:
+	if character and character.hero_class != "":
+		return &"" if Kit.allowed(character, make_key(element, form, modifier)) else &"tecnica_bloqueada"
 	if not ELEMENTS.has(element) or not FORMS.has(form) or not MODIFIERS.has(modifier):
 		return &"combinacion_invalida"
 	var needed: Array[StringName] = [element, form]
@@ -59,8 +64,21 @@ static func validate(element: StringName, form: StringName, modifier: StringName
 			return StringName("falta_runa_" + id)
 	return &""
 
-static func build(element: StringName, form: StringName, modifier: StringName = &"ninguno", caster: Combatant = null) -> SpellSpec:
+static func build(element: StringName, form: StringName, modifier: StringName = &"ninguno", caster: Combatant = null, preview: CharacterState = null) -> SpellSpec:
 	var s := SpellSpec.new()
+	if modifier.begins_with("cl_"):
+		var role := String(modifier).get_slice("_", 1)
+		var k := make_key(element, form, modifier)
+		var i := Kit.index(role, k)
+		if i < 0:
+			return s
+		var r := Kit.row(role, i)
+		s = build(&"arcano" if element == &"fisico" else element, form, r[1], caster)
+		s.key = k
+		Kit.tune(s, role, caster.level if caster else GameSession.character.level, caster.stats if caster else GameSession.stats)
+		Kit.specialize(s, preview if preview else GameSession.character)
+		s.tier = tier_for(caster.level if caster else (preview.level if preview else GameSession.character.level))
+		return s
 	s.element = element
 	s.form = form
 	s.modifier = modifier

@@ -59,12 +59,35 @@ func resolve(hit: HitInfo) -> HitResult:
 	var s: Combatant = hit.source if _ok(hit.source) else null
 	var dot := hit.tags.has(&"dot")
 	var secondary := dot or hit.tags.has(&"reflejo")
-	if hit.dodgeable and t.dodge_time > 0.0:
+	var substitute: bool = not dot and s and s.faction == Combatant.Faction.ENEMY and t.clock < t.procs.get(&"sustitucion", 0.0)
+	if hit.dodgeable and not dot and s and s.faction == Combatant.Faction.ENEMY and t.clock < t.procs.get(&"cambio",0.0):
+		t.procs.erase(&"cambio")
+		t.procs[&"doble_listo"] = t.clock
+		substitute = true
+	if hit.dodgeable and (t.dodge_time > 0.0 or substitute):
+		if substitute and t.dodge_time <= 0.0:
+			t.procs.erase(&"sustitucion")
 		r.dodged = true
 		hit.event_id = emit_event(&"dodge", s, t, 0.0, hit.element)
 		EventBus.actor_damaged.emit(t, hit, r)
 		return r
 	var amount := maxf(hit.amount, 0.0)
+	if s and s.faction == Combatant.Faction.PLAYER and not secondary and SpellFactory.Kit.path_for(GameSession.character) == "Berserker":
+		amount *= 1.3
+	if s and not secondary and s.faction == Combatant.Faction.PLAYER:
+		if s.hero_class == "Arcano" and hit.spell and not hit.spell.basic and s.clock < s.procs.get(&"exceso",0.0):
+			amount *= 1.45
+		if s.hero_class == "Asesino" and t.clock < t.procs.get(&"vital",0.0):
+			amount *= 1.25
+	if s and s.faction == Combatant.Faction.ENEMY:
+		if t.clock < t.procs.get(&"exceso",0.0):
+			amount *= 1.3
+		if t.clock < t.procs.get(&"oso",0.0):
+			amount *= 0.68
+	if s and s.has_status(&"envenenado") and s.clock < s.procs.get(&"toxina_debil", 0.0):
+		amount *= 0.8
+	if s and s.clock < s.procs.get(&"rugido", 0.0):
+		amount *= 0.8
 
 	if t.blocking and hit.blockable and _facing(t, hit):
 		if t.clock - t.block_started <= PARRY_WINDOW:
@@ -102,6 +125,10 @@ func resolve(hit: HitInfo) -> HitResult:
 			amount *= sd.damage_taken_mult
 	if t.faction == Combatant.Faction.PLAYER and s and s.faction == Combatant.Faction.ENEMY:
 		amount *= Formulas.DIFF_DAMAGE_TAKEN.get(GameSession.difficulty, 1.0)
+		match SpellFactory.Kit.path_for(GameSession.character):
+			"Berserker": amount *= 1.2
+			"Centinela": amount *= 0.85
+			"Tanque": amount *= 0.82
 
 	if t.gear:
 		amount = t.gear.taken(hit, amount)
@@ -135,6 +162,8 @@ func resolve(hit: HitInfo) -> HitResult:
 	if r.final >= t.health and t.gear and t.gear.last_stand():
 		r.final = maxf(0.0, t.health - 1.0)
 	if r.final + r.absorbed > 0.0:
+		if s and s != t and not hit.tags.has(&"dot"):
+			s.procs.erase(&"velo_ninja")
 		t.last_hurt = t.clock
 	var life_before := t.health
 	t.health = maxf(0.0, t.health - r.final)
@@ -163,7 +192,118 @@ func resolve(hit: HitInfo) -> HitResult:
 		_on_hit(s, t, hit, r, life_before)
 	if r.killed:
 		_on_death(s, t, hit)
+	elif not secondary and not r.blocked and r.final > 0 and s and s.faction == Combatant.Faction.PLAYER and t.faction == Combatant.Faction.ENEMY:
+		_react(s, t, hit, r.final)
 	return r
+
+const PAIRS := [
+	[&"agua", &"hielo", &"congelacion"], [&"agua", &"electricidad", &"descarga"],
+	[&"hielo", &"pesado", &"fragmentacion"], [&"fuego", &"hielo", &"vapor"],
+	[&"fuego", &"veneno", &"toxico"], [&"gravedad", &"fuego", &"torbellino"],
+	[&"sangrado", &"veneno", &"deterioro"], [&"oscuridad", &"ilusion", &"pesadilla"],
+	[&"viento", &"fuego", &"incendio"], [&"gravedad", &"electricidad", &"campo"]
+]
+
+func _react(src: Combatant, t: Combatant, h: HitInfo, damage: float) -> void:
+	var incoming: Array[StringName] = []
+	if h.element in [&"fuego", &"hielo", &"electricidad", &"gravedad", &"oscuridad"]:
+		incoming.append(h.element)
+	if h.spell:
+		if h.spell.catalyst != &"":
+			incoming.append(h.spell.catalyst)
+		if h.spell.effect == "illusion":
+			incoming.append(&"ilusion")
+	if h.tags.has(&"pesado"):
+		incoming.append(&"pesado")
+	for st in h.statuses:
+		if st.id == &"envenenado":
+			incoming.append(&"veneno")
+		elif st.id == &"sangrado":
+			incoming.append(&"sangrado")
+	if incoming.is_empty():
+		return
+	var reaction := &""
+	if t.clock >= t.procs.get(&"reaction_cd", 0.0):
+		for pair in PAIRS:
+			var other: StringName = pair[1] if incoming.has(pair[0]) else pair[0]
+			if (incoming.has(pair[0]) or incoming.has(pair[1])) and t.clock < t.procs.get(StringName("rx_" + String(other)), 0.0):
+				reaction = pair[2]
+				t.procs.erase(StringName("rx_" + String(other)))
+				break
+	if reaction == &"":
+		for tag in incoming:
+			if tag != &"pesado":
+				t.procs[StringName("rx_" + String(tag))] = t.clock + 5.0
+		return
+	t.procs[&"reaction_cd"] = t.clock + 1.5
+	var at := t.world_position()
+	var fx := SpellSpec.new()
+	fx.element = &"electricidad" if reaction in [&"descarga", &"campo"] else &"fuego"
+	fx.color = SpellVfx.color_of(fx.element)
+	fx.damage = damage
+	fx.radius = 4.0
+	fx.form = &"area"
+	match reaction:
+		&"congelacion":
+			t.apply_status(&"congelado", 2.0, 1.0, src)
+			SpellVfx.gear_burst(&"hielo", at, 2.0)
+		&"fragmentacion":
+			t.remove_status(&"congelado")
+			t.remove_status(&"helado")
+			SpellVfx.shatter(t.aim_point())
+			t.receive(_secondary(src, damage * 0.6, &"fisico"))
+		&"descarga":
+			for foe: Combatant in nearby(t, at, 6.0).slice(0, 4):
+				SpellVfx.chain_arc(fx, t.aim_point(), foe.aim_point())
+				foe.receive(_secondary(src, damage * 0.55, &"electricidad"))
+		&"toxico":
+			fx.statuses.append({"id": &"envenenado", "seconds": 3.0, "potency": damage * 0.08})
+			SpellEffects.explosion(src, src.faction, fx, at, 4.0, 0.5, [], {"tags":[&"reflejo"]})
+		&"campo", &"torbellino":
+			fx.statuses.append({"id": &"quemado" if reaction == &"torbellino" else &"electrizado", "seconds": 2.0, "potency": damage * 0.04})
+			SpellArea.singularity(src, fx, at, 4.0, 4.0, 2.0, 0.12)
+		&"incendio":
+			SpellVfx.gear_burst(&"fuego", at, 5.0)
+			for foe: Combatant in nearby(t, at, 5.0).slice(0, 5):
+				foe.apply_status(&"quemado", 4.0, damage * 0.12, src)
+		&"pesadilla":
+			SpellVfx.gear_burst(&"oscuridad", at, 5.0)
+			for foe: Combatant in MagicUtil.hostiles(src.faction, at, 5.0).slice(0, 6):
+				if not foe.boss:
+					foe.apply_status(&"aturdido", 1.5, 1.0, src)
+					if foe.body() is Enemy:
+						(foe.body() as Enemy).mind_control(false)
+		&"deterioro":
+			for id in [&"sangrado", &"envenenado"]:
+				if t.has_status(id):
+					t.statuses[id].acc += 0.75
+			t.receive(_secondary(src, damage * 0.35, &"fisico"))
+		&"vapor":
+			_steam(at)
+			t.receive(_secondary(src, damage * 0.45, &"arcano"))
+
+func _steam(at: Vector3) -> void:
+	var cloud := CPUParticles3D.new()
+	cloud.one_shot = true
+	cloud.amount = 22
+	cloud.lifetime = 1.2
+	cloud.explosiveness = 0.85
+	cloud.direction = Vector3.UP
+	cloud.gravity = Vector3.UP
+	cloud.initial_velocity_min = 0.8
+	cloud.initial_velocity_max = 2.4
+	cloud.spread = 60
+	var mist := SphereMesh.new()
+	mist.radial_segments = 8
+	mist.rings = 4
+	var mat := StandardMaterial3D.new()
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color = Color(0.85, 0.93, 1, 0.13)
+	mist.material = mat
+	cloud.mesh = mist
+	SpellVfx.effects_root().add_child(cloud)
+	cloud.global_position = at + Vector3.UP * 0.5
+	cloud.finished.connect(cloud.queue_free)
 
 ## Fuente delante del objetivo (cono frontal).
 func _facing(t: Combatant, hit: HitInfo) -> bool:
@@ -363,13 +503,22 @@ func tick(c: Combatant, delta: float) -> void:
 		c.health = minf(c.max_health(), c.health + vr * delta)
 		c.health_changed.emit(c.health, c.max_health())
 	var mana_ready := c.clock - c.last_mana_spend >= Formulas.REGEN_DELAY
+	var rate := c.stats.get_stat(&"mana_regen")
+	match c.hero_class:
+		"Guerrero", "Druida", "Ninja": mana_ready = false
+		"Asesino":
+			mana_ready = c.clock - c.last_mana_spend >= 0.35
+			rate = minf(14.0, 8.0 + rate * 0.5)
+		"Mentalista":
+			mana_ready = c.clock < c.procs.get(&"mental_hold", 0.0)
+			rate = 5.0
 	var stamina_ready := c.clock - c.last_stamina_spend >= Formulas.REGEN_DELAY and not c.blocking
 	if mana_ready or stamina_ready:
 		var mm := c.max_mana()
 		var sm := c.max_stamina()
 		if (mana_ready and c.mana < mm) or (stamina_ready and c.stamina < sm):
 			if mana_ready:
-				c.mana = minf(mm, c.mana + mm * c.stats.get_stat(&"mana_regen") / 100.0 * delta)
+				c.mana = clampf(c.mana + mm * rate / 100.0 * delta, 0.0, mm)
 			if stamina_ready:
 				c.stamina = minf(sm, c.stamina + c.stats.get_stat(&"resistencia_regen") * delta)
 			c.resources_changed.emit()

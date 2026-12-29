@@ -6,7 +6,7 @@ const E := Combatant.Faction.ENEMY
 const DT := 1.0 / 30.0
 
 func _sets() -> Array:
-	return Database.all(&"collection").filter(func(c: CollectionDefinition) -> bool: return c.gear)
+	return Database.all(&"collection").filter(func(c: CollectionDefinition) -> bool: return c.gear and not String(c.id).begins_with("orden_"))
 
 func _wear(set_id: StringName, n: int, level := 15) -> void:
 	var c := GameSession.character

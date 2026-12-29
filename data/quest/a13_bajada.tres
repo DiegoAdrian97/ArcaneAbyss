@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_a13_0"]
 script = ExtResource("2_paso")
 id = &"bajar"
-text = "Bajá al Abismo por el ascensor del pozo"
+text = "Bajá al Abismo por el ascensor de la plaza para probarlo con peso"
 type = &"reach"
 target = &"umbral_estrato_1"
 hint = "El ascensor está en la plaza. Podés volver a bajar todas las veces que quieras, cada vez más hondo."
@@ -15,7 +15,7 @@ marker = &"ascensor_portal"
 [sub_resource type="Resource" id="Resource_a13_1"]
 script = ExtResource("2_paso")
 id = &"jefe"
-text = "Derrotá a lo que cuida las Galerías de Hueso"
+text = "Derrotá al guardián de las Galerías de Hueso para abrir el paso de vuelta"
 type = &"boss"
 target = &"jefe"
 marker = &"ascensor_portal"
@@ -23,7 +23,7 @@ marker = &"ascensor_portal"
 [sub_resource type="Resource" id="Resource_a13_2"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Contale a Vera cómo anduvo"
+text = "Contale a Vera en las Agujas cómo anduvo su ascensor"
 type = &"interact"
 target = &"charla_vera_bajada"
 marker = &"vera"

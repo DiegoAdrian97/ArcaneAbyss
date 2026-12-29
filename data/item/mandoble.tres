@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"mandoble"
+display_name = "Mandoble de la guardia"
+slot = &"arma_principal"
+category = &"mandoble"
+icon_path = "res://assets/textures/iconos/espada_hierro.png"
+base_stats = Dictionary[StringName, float]({&"dano_arma":22.0})
+model_path = "res://assets/models/armas/mandoble.tscn"
+weapon_speed = 0.72
+reach = 3
+poise = 40.0
+two_handed = true

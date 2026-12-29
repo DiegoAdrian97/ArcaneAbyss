@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_a9_0"]
 script = ExtResource("2_paso")
 id = &"adeptos"
-text = "Echá a los adeptos del parador, al este"
+text = "Echá a los adeptos del parador del este, que venden las pociones truchas"
 type = &"kill"
 target = &"adepto_circulo"
 count = 4
@@ -15,7 +15,7 @@ marker = &"parador_este"
 [sub_resource type="Resource" id="Resource_a9_1"]
 script = ExtResource("2_paso")
 id = &"frascos"
-text = "Decomisá los tres cajones de frascos"
+text = "Decomisá los tres cajones de frascos del parador y los callejones antes de que alguien tome"
 type = &"interact"
 target = &"frasco_contrabando"
 count = 3
@@ -24,7 +24,7 @@ hint = "Uno en el parador y dos en los callejones de la ciudad."
 [sub_resource type="Resource" id="Resource_a9_2"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Llevale los frascos a Perpetua"
+text = "Llevale los frascos a Perpetua para que vea qué les pusieron"
 type = &"interact"
 target = &"charla_perpetua_frascos"
 marker = &"perpetua"

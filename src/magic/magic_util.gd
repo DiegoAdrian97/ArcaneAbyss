@@ -50,6 +50,10 @@ static func _around(faction: Combatant.Faction, at: Vector3, radius: float, foes
 static func segment_hit(c: Combatant, from: Vector3, to: Vector3, radius: float) -> float:
 	var base := c.world_position()
 	var r := radius_of(c)
+	# Descartar cápsulas fuera del barrido antes de reservar el par de puntos.
+	var margin := r + radius + 0.0001
+	if base.x < minf(from.x,to.x)-margin or base.x > maxf(from.x,to.x)+margin or base.z < minf(from.z,to.z)-margin or base.z > maxf(from.z,to.z)+margin:
+		return -1.0
 	var pts := Geometry3D.get_closest_points_between_segments(from, to,
 		base + Vector3.UP * r, base + Vector3.UP * maxf(r, BODY_HEIGHT - r))
 	if pts[0].distance_to(pts[1]) > r + radius:

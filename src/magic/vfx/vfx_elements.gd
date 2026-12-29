@@ -232,10 +232,12 @@ static func travel(n: VfxNode, element: StringName, r: float, k: float) -> void:
 ## Instant release of radius `R`. ground = the floor is at the burst origin - `lift`.
 static func burst(n: VfxNode, element: StringName, R: float, tier: int, big: bool) -> void:
 	var k := sqrt(maxf(R, 0.3))
-	var fl := flare(n, element, R * 1.5, 1.8, 1.0)
+	# El núcleo de la paleta física es blanco puro: a tamaño completo es una mancha.
+	var flash := 0.3 if element == &"fisico" else 1.0
+	var fl := flare(n, element, R * 1.5 * flash, 1.8, 1.0)
 	n.tracks.append(func(age: float, _d: float) -> void:
 		var t := clampf(age / 0.22, 0.0, 1.0)
-		fl.scale = Vector3.ONE * R * (0.5 + 1.4 * t)
+		fl.scale = Vector3.ONE * R * flash * (0.5 + 1.4 * t)
 		fl.set_instance_shader_parameter(&"fade", pow(1.0 - t, 1.5)))
 	fl.set_meta(&"own_fade", true)
 	n.glow(Lib.pal(element)[1], 2.5 + 0.9 * tier + (3.0 if big else 0.0), R * 3.0 + 2.0, Vector3(0, 0.3, 0), 0.9)
@@ -384,7 +386,7 @@ static func cloud(n: VfxNode, element: StringName, R: float) -> void:
 
 ## Mark left on the floor by a burst; lives on its own.
 static func ground_mark(n: VfxNode, element: StringName, R: float) -> void:
-	var mode: int = {&"fuego": 0, &"hielo": 1, &"electricidad": 2, &"oscuridad": 3, &"arcano": 4, &"gravedad": 2}.get(element, 0)
+	var mode: int = {&"fuego": 0, &"hielo": 1, &"electricidad": 2, &"oscuridad": 3, &"arcano": 4, &"gravedad": 2, &"sangre":9, &"zarza":9, &"veneno":9}.get(element, 2)
 	var d := decal(n, mode, element, R)
 	n.tracks.append(func(age: float, _d: float) -> void:
 		d.set_instance_shader_parameter(&"grow", clampf(age / (0.5 if mode == 1 else 0.18), 0.0, 1.0))

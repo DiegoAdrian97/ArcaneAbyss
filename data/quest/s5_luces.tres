@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_bli38"]
 script = ExtResource("2_2vna1")
 id = &"cueva"
-text = "Encontrá la Cueva de las Luces"
+text = "Buscá la Cueva de las Luces, al oeste del Cruce, que atrae a los pastores"
 type = &"reach"
 target = &"cueva_luces"
 marker = &"cueva_luces"
@@ -14,7 +14,7 @@ marker = &"cueva_luces"
 [sub_resource type="Resource" id="Resource_2vna1"]
 script = ExtResource("2_2vna1")
 id = &"luces"
-text = "Apagá las tres luces"
+text = "Apagá las tres luces de la cueva para que dejen de atraer gente"
 type = &"interact"
 target = &"luz_cueva"
 count = 3
@@ -23,7 +23,7 @@ marker = &"cueva_luces"
 [sub_resource type="Resource" id="Resource_lnh43"]
 script = ExtResource("2_2vna1")
 id = &"runa"
-text = "Tomá lo que las hacía girar"
+text = "Tomá en la cueva la runa que hacía girar las luces"
 type = &"interact"
 target = &"runa_gravedad_cueva"
 effects = Array[Dictionary]([{
@@ -51,4 +51,4 @@ rewards = {
 prerequisites = Array[StringName]([&"m2_fractura"])
 id = &"s5_luces"
 display_name = "Luces en el bosque"
-description = "De noche hay luces en el sudoeste. Tres pastores las siguieron. Dos volvieron muy contentos, que es peor."
+description = "De noche hay luces en el oeste. Tres pastores las siguieron. Dos volvieron muy contentos, que es peor."

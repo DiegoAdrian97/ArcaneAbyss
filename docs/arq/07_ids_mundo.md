@@ -117,6 +117,8 @@
 | `salto_lavadero` `trigal_era` `trigal_mesa` `costillar_campo` `batalla_loma` `hoguera_mapas` `catarata_muelle` `villa_prensa` `villa_mesa` `faro_puerta` `invernadero_puerta` `arena_taquilla` | spot de rutina | Valle y afueras de la Ciudad | |
 | `nota_v1` … `nota_v8` `nota_a1` … `nota_a8` | diálogo (nota) | lugares nuevos | se siembran con `historia.gd -- confines` |
 | `ysra` `bram` `lio` `tobias` `nara` `guardia` `aldeano` `aldeana` | NPC | Valle | |
+| `instructor_guerrero` `instructor_asesino` `instructor_ninja` `instructor_arcano` `instructor_mentalista` `instructor_druida` | NPC | claro al oeste de la casa de Ysra | prueba de clase (`ClassTrial` los crea según la clase) |
+| `casa_ysra_patio` | punto | patio de la casa de Ysra | destino del paso "Salí al patio" de m1 |
 | `aurelio` `selene` `vera` `erudito` `voss` `olmo` `perpetua` `sabas` | NPC | Ciudad | |
 | `casilda` `baltasar` `medina` `anselmo` `leandro` `prudencio` `eulalia` `isaura` `narciso` `herminia` | NPC | Ciudad, Calle de los Oficios | atienden cada uno su local |
 | `tienda_despensa` `tienda_armas` `tienda_corazas` `tienda_mejoras` `tienda_cueros` `tienda_banco` `tienda_tunicas` `tienda_encantos` `tienda_barberia` `tienda_establo` | spot de rutina | Ciudad, detrás de cada mostrador | |

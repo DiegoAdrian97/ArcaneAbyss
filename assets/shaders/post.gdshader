@@ -2,7 +2,7 @@ shader_type canvas_item;
 render_mode unshaded;
 // Full-screen overlay. No screen read: low-health desaturation is done by the Environment.
 
-uniform float vineta : hint_range(0.0, 1.0) = 0.32;
+uniform float vineta : hint_range(0.0, 1.0) = 0.18;
 uniform float grano : hint_range(0.0, 0.2) = 0.0;
 uniform float vida_baja : hint_range(0.0, 1.0) = 0.0;
 uniform float destello : hint_range(0.0, 1.0) = 0.0;

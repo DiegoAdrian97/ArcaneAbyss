@@ -16,6 +16,37 @@ func _close(s: Control) -> void:
 	tree.root.remove_child(s)
 	s.free()
 
+func test_grimoire_tree() -> void:
+	var c := GameSession.character
+	for role: String in SpellFactory.Kit.DISCIPLINES:
+		c.hero_class = role
+		c.level = 1
+		var screen := _open("grimorio", {})
+		var canvas := screen.find_child("Arbol",true,false)
+		ok(canvas != null,role)
+		if canvas:
+			eq(canvas.get_child_count(),30,"técnicas de " + role)
+			var last := canvas.get_child(29) as Button
+			last.pressed.emit()
+			eq(screen.get("selected"),SpellFactory.Kit.key(role,29),"vista previa")
+			ok(not screen.find_child("slot_q",true,false),"bloqueada")
+			(canvas.get_child(0) as Button).pressed.emit()
+			ok(screen.find_child("slot_q",true,false) != null,"disponible")
+		_close(screen)
+
+func test_chronicles() -> void:
+	GameSession.character.level = 100
+	var s := _open("misiones", {})
+	s.set("chronicles", true)
+	for i in range(-1,10):
+		s.call("_choose_job", i)
+		eq(GameSession.flag(&"encargo"), i, "encargo")
+	s.call("_choose_job", 1)
+	s.call("_resolve", "Liga")
+	eq(GameSession.flag(&"trato_Liga"), 8, "pacto")
+	eq(GameSession.flag(&"encargo"), -1, "cerrado")
+	_close(s)
+
 func _stock() -> void:
 	var c := GameSession.character
 	var rng := LootService.seeded(7)

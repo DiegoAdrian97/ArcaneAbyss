@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_e1_0"]
 script = ExtResource("2_paso")
 id = &"huellas"
-text = "Seguí las huellas del Zaino al norte de Rescoldo"
+text = "Seguí las huellas del Zaino al norte de Rescoldo, cruzando el puente, para encontrarlo"
 type = &"interact"
 target = &"huella_zaino"
 count = 3
@@ -15,7 +15,7 @@ hint = "Cruzó el puente y se metió en el monte, del otro lado del río."
 [sub_resource type="Resource" id="Resource_e1_1"]
 script = ExtResource("2_paso")
 id = &"acechadores"
-text = "Espantá a los acechadores que lo rodean"
+text = "Espantá a los acechadores del claro antes de que ataquen al Zaino"
 type = &"kill"
 target = &"acechador"
 count = 3
@@ -24,7 +24,7 @@ marker = &"claro_zaino"
 [sub_resource type="Resource" id="Resource_e1_2"]
 script = ExtResource("2_paso")
 id = &"acercar"
-text = "Acercate al Zaino"
+text = "Acercate al Zaino en el claro para que te reconozca"
 type = &"interact"
 target = &"zaino_suelto"
 marker = &"claro_zaino"
@@ -32,7 +32,7 @@ marker = &"claro_zaino"
 [sub_resource type="Resource" id="Resource_e1_3"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Jacinta. Si es montado, mejor"
+text = "Volvé con Jacinta a devolverle su caballo, montado si te animás"
 type = &"interact"
 target = &"charla_jacinta_zaino"
 marker = &"jacinta"

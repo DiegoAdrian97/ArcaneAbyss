@@ -39,12 +39,49 @@ var split_mult := 0.35
 var hit_uids: Array = []
 var _attract_t := 0.0
 var _done := false
+var _pool_key: Array
+var _pool: FlightPool
+
+# El dueño de la escena libera también los nodos fuera del árbol.
+class FlightPool extends Node:
+	const LIMIT := 20
+	var idle: Array[SpellProjectile] = []
+
+	func acquire(signature: Array) -> SpellProjectile:
+		for i in range(idle.size()-1,-1,-1):
+			var shot := idle[i]
+			if shot._pool_key == signature:
+				idle.remove_at(i)
+				return shot
+		var shot := SpellProjectile.new()
+		shot._pool_key = signature
+		shot._pool = self
+		return shot
+
+	func _exit_tree() -> void:
+		for shot in idle:
+			shot.free()
+		idle.clear()
 
 static func spawn(source: Combatant, s: SpellSpec, origin: Vector3, dir: Vector3, opts: Dictionary = {}) -> SpellProjectile:
 	var live := MagicUtil.tree().get_nodes_in_group(&"spell_projectiles")
 	if live.size() >= CAP:
 		(live[0] as SpellProjectile)._finish()
-	var p := SpellProjectile.new()
+	var root := SpellVfx.effects_root()
+	var pool := root.get_node_or_null(^"FlightPool") as FlightPool
+	if not pool:
+		pool = FlightPool.new()
+		pool.name = "FlightPool"
+		root.add_child(pool)
+	var p := pool.acquire([s.key,s.role,s.path,s.tier,s.modifier,SpellVfx.Art.palette(s),s.basic,VfxLib.particle_factor()])
+	p._done = false
+	p.hit_uids.clear()
+	p.jumps_left = 0
+	p.split = 0
+	p.split_mult = 0.35
+	p.attract_force = 4.0
+	p._attract_t = 0.0
+	p.transform = Transform3D.IDENTITY
 	p.caster = source
 	p.faction = source.faction
 	p.spec = s
@@ -68,12 +105,18 @@ static func spawn(source: Combatant, s: SpellSpec, origin: Vector3, dir: Vector3
 	if hooks and not p.plain:
 		hooks.setup_projectile(p)
 	p.add_to_group(&"spell_projectiles")
-	SpellVfx.effects_root().add_child(p)
+	root.add_child(p)
 	p.global_position = origin
-	var vis := SpellVfx.projectile(s)
+	var vis: Node3D
+	if p.get_child_count() == 0:
+		vis = SpellVfx.projectile(s)
+		p.add_child(vis)
+	else:
+		vis = p.get_child(0) as VfxNode
+		(vis as VfxNode).resume_flight()
 	vis.set_meta(&"lanzador", weakref(source)) # el hilo de absorción vuelve a quien lanzó
-	p.add_child(vis)
 	p._face()
+	p.reset_physics_interpolation()
 	return p
 
 func _physics_process(delta: float) -> void:
@@ -90,6 +133,8 @@ func step(delta: float) -> void:
 		_expire(false)
 		return
 	_steer(delta)
+	if _done:
+		return
 	_drag(delta)
 	var from := global_position
 	var to := from + velocity * delta
@@ -263,6 +308,18 @@ func _split(source: Combatant) -> void:
 		p.hit_uids.append(source.uid)
 
 func _finish() -> void:
+	if _done:
+		return
 	_done = true
 	remove_from_group(&"spell_projectiles")
-	queue_free()
+	if not is_instance_valid(_pool) or not _pool.is_inside_tree() or not is_inside_tree():
+		queue_free()
+		return
+	if _pool.idle.size() >= FlightPool.LIMIT:
+		var oldest: SpellProjectile = _pool.idle.pop_front()
+		oldest.queue_free()
+	(get_child(0) as VfxNode).park_flight()
+	get_parent().remove_child(self)
+	caster = null
+	spec = null
+	_pool.idle.append(self)

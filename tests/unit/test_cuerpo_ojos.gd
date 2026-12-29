@@ -32,7 +32,7 @@ func test_camera_switch() -> void:
 	p.head._update_view(1.0)
 	ok(not p.body.first_person, "recupera distancia")
 	p.head.third_person = false
-	p.head._update_view(0.1)
+	p.head._update_view(1.0)
 	ok(p.body.first_person and p.viewmodel.visible and p.head.camera.position == Vector3.ZERO, "vuelta al ojo")
 
 func test_head_stays_under_eye() -> void:
@@ -132,5 +132,31 @@ func test_automatic_storage() -> void:
 	ok(p.riding.active(), "monta otra vez afuera")
 	GameSession.set_in_combat(true)
 	p.riding.check_shelter(0.2)
-	ok(not p.riding.active() and not is_instance_valid(p.riding.actor), "se guarda en combate")
+	ok(p.riding.active(), "ser detectado no desmonta")
+	var h := HitInfo.make(null, 1.0, &"arcano", [])
+	h.dodgeable = false
+	h.can_crit = false
+	p.combatant.add_shield(1.0)
+	p.combatant.receive(h)
+	ok(p.riding.active(), "un golpe absorbido no desmonta")
+	p.combatant.receive(h)
+	ok(not p.riding.active() and not is_instance_valid(p.riding.actor), "daño real desmonta y guarda")
 	GameSession.set_in_combat(false)
+
+func test_river_does_not_accelerate() -> void:
+	var ground := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(20, 1, 20)
+	shape.shape = box
+	ground.add_child(shape)
+	ground.position.y = -0.5
+	tree.root.add_child(ground)
+	_nodes.append(ground)
+	var p := _player()
+	p.current_drift = Vector3.RIGHT * 1.2
+	for i in 60:
+		await tree.physics_frame
+	ok(p.is_on_floor(), "apoyado")
+	ok(p.position.x > 0.5, "la corriente lo lleva")
+	ok(Vector2(p.velocity.x, p.velocity.z).length() <= 0.1, "sin acelerar: %s" % p.velocity)

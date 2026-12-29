@@ -5,6 +5,7 @@ const U := preload("res://src/ui/ui2.gd")
 const EQUIP_LEFT: Array[StringName] = [&"cabeza", &"torso", &"manos", &"piernas", &"botas"]
 const EQUIP_RIGHT: Array[StringName] = [&"amuleto", &"anillo_1", &"anillo_2", &"arma_principal", &"arma_secundaria"]
 const ERRORS := {&"nivel": "Todavía no tenés el nivel para usarlo.", &"inventario_lleno": "No hay lugar en el inventario.",
+	&"clase": "Tu clase no puede equipar este tipo de arma.",
 	&"mitico_unico": "Solo podés llevar un objeto mítico.", &"restriccion": "Un objeto mítico bloquea esa ranura.",
 	&"ranura_invalida": "No va en esa ranura.", &"no_usable": "No se puede usar ahora."}
 const TYPES := [["", "Todo"], ["arma_principal", "Armas"], ["arma_secundaria", "Escudos"], ["cabeza", "Cabeza"], ["torso", "Torso"],
@@ -20,11 +21,26 @@ var _selected := ""
 var _detail: VBoxContainer
 var _grid: GridContainer
 var _equip: Control
+var _figure: UiFigure
+var _sheet: VBoxContainer
+var _level: StringName
+var _mine := false
+var _sets := false
+const LEVELS := [[&"", "Todo nivel"], [&"ya", "Ya los uso"], [&"pronto", "En 5 niveles"], [&"lejos", "Más adelante"]]
+const CASTERS := ["Arcano", "Mentalista", "Druida"]
+
+## Antes que la interfaz: con un cartel de ayuda a la vista, Godot se queda con el primer Esc.
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"ui_cancel"):
+		_unhandled_input(event)
 
 func _init() -> void:
 	title = "Inventario"
 
 func _ready() -> void:
+	# Se ordena solo al abrir, según la última preferencia.
+	_sort = StringName(GameSession.flag(&"orden_inventario", "rareza"))
+	InventoryService.sort_inventory(_sort)
 	super()
 	EventBus.inventory_changed.connect(_refresh)
 	EventBus.equipment_changed.connect(_on_equipment)
@@ -58,29 +74,36 @@ func _refresh() -> void:
 
 func _fill() -> void:
 	var c := GameSession.character
-	var row := UiKit.hbox(32)
+	var small := U.compact(self)
+	var cell := 72.0 if small else 90.0
+	var gear := 72.0 if small else 100.0
+	var wide := 340.0 if small else 430.0
+	var row := UiKit.hbox(16 if small else 32)
 	row.size_flags_vertical = SIZE_EXPAND_FILL
 	body.add_child(row)
 
 	_equip = Control.new()
-	_equip.custom_minimum_size = Vector2(430, 660)
+	_equip.custom_minimum_size = Vector2(wide, 470 if small else 660)
 	row.add_child(_equip)
-	var figure := UiFigure.new(Vector2(430, 640)) # debajo de los casilleros: las armas no se recortan
+	var figure := UiFigure.new(Vector2(wide, 450 if small else 640)) # debajo de los casilleros: las armas no se recortan
 	figure.name = "figura"
 	figure.body.set_look(c.look)
 	figure.dress(c.equipment)
+	if c.hero_class != "":
+		figure.set_stance(c.hero_class)
+	_figure = figure
 	_equip.add_child(figure)
 	var look := UiKit.button("Aspecto", UiManager.open.bind(&"aspecto"))
 	look.name = "aspecto"
 	look.tooltip_text = "Cara, peinado, barba y color de pelo"
-	look.position = Vector2(130, 604)
+	look.position = Vector2((wide - 170.0) / 2.0, 420 if small else 604)
 	look.custom_minimum_size = Vector2(170, 0)
 	_equip.add_child(look)
 	for side in 2:
 		var list := EQUIP_LEFT if side == 0 else EQUIP_RIGHT
 		for i in list.size():
 			var slot_id := list[i]
-			var s := UiSlot.new(100.0)
+			var s := UiSlot.new(gear)
 			s.name = "eq_" + slot_id
 			s.item = c.equipment.get(slot_id)
 			s.empty_glyph = StringName(String(slot_id).trim_suffix("_1").trim_suffix("_2"))
@@ -89,7 +112,7 @@ func _fill() -> void:
 			elif slot_id == &"arma_secundaria":
 				s.empty_glyph = &"escudo"
 			s.tooltip_text = UiKit.SLOT_NAMES[slot_id] if s.item == null else ""
-			s.position = Vector2(side * 318 + 6, 12 + i * 122 + (0 if side == 0 else 0))
+			s.position = Vector2(side * (wide - gear - 12) + 6, 6 + i * (gear + (12 if small else 22)))
 			s.size = s.custom_minimum_size
 			if s.item:
 				s.drag_id = {"uid": s.item.uid, "from": slot_id}
@@ -105,66 +128,86 @@ func _fill() -> void:
 
 	var mid := UiKit.vbox(14)
 	row.add_child(mid)
-	var filters := UiKit.hbox(12)
-	var rarities := [[&"", "Toda rareza"]]
+	var filters: Container = U.flow(6) if small else UiKit.hbox(6)
+	var rarities := [[&"", "Rareza"]]
 	for r in Formulas.RARITIES:
 		rarities.append([r, UiKit.RARITY_NAMES[r]])
-	var fr := UiKit.choice(rarities, _rarity, func(v: StringName) -> void:
-		_rarity = v
-		_fill_grid())
-	fr.name = "filtro_rareza"
-	fr.size_flags_horizontal = SIZE_EXPAND_FILL
-	var types: Array = TYPES.map(func(t: Array) -> Array: return [StringName(t[0]), t[1]])
-	var ft := UiKit.choice(types, _type, func(v: StringName) -> void:
-		_type = v
-		_fill_grid())
-	ft.name = "filtro_tipo"
-	ft.size_flags_horizontal = SIZE_EXPAND_FILL
-	var so := UiKit.choice([[&"rareza", "Por rareza"], [&"tipo", "Por tipo"], [&"nivel", "Por nivel"], [&"nombre", "Por nombre"]], _sort,
-		func(v: StringName) -> void:
-			_sort = v
-			InventoryService.sort_inventory(v))
-	so.name = "orden"
-	so.size_flags_horizontal = SIZE_EXPAND_FILL
-	for o: OptionButton in [fr, ft, so]:
+	var types: Array = TYPES.map(func(t: Array) -> Array: return [StringName(t[0]), "Tipo" if t[0] == "" else t[1]])
+	var drops: Array = [
+		["filtro_rareza", rarities, _rarity, func(v: StringName) -> void: _rarity = v],
+		["filtro_tipo", types, _type, func(v: StringName) -> void: _type = v],
+		["filtro_nivel", LEVELS, _level, func(v: StringName) -> void: _level = v],
+		["filtro_estado", [[&"", "Estado"], [&"fav", "Favoritos"], [&"usable", "Equipables"], [&"junk", "Basura"]], _status, func(v: StringName) -> void: _status = v]]
+	for d: Array in drops:
+		var store: Callable = d[3]
+		var o := UiKit.choice(d[1], d[2], func(v: StringName) -> void:
+			store.call(v)
+			_fill_grid())
+		o.name = d[0]
 		o.clip_text = true
+		o.custom_minimum_size.x = 108 if small else 122
+		o.add_theme_font_size_override(&"font_size", UiKit.fs(UiKit.SMALL - 3))
 		filters.add_child(o)
-	mid.add_child(filters)
+	for t: Array in [["filtro_clase", &"mano", _mine, "Solo lo que mi clase puede usar", func(on: bool) -> void: _mine = on],
+			["filtro_conjunto", &"anillo", _sets, "Solo piezas de conjunto", func(on: bool) -> void: _sets = on]]:
+		var b := UiKit.button("")
+		b.name = t[0]
+		b.toggle_mode = true
+		b.button_pressed = t[2]
+		b.tooltip_text = t[3]
+		b.custom_minimum_size = Vector2(52, 48)
+		var shape: StringName = &"manos" if t[1] == &"mano" else &"amuleto"
+		b.draw.connect(func() -> void:
+			UiGlyphs.stroke(b, UiGlyphs.ITEMS[shape], b.size / 2.0, 13.0, UiKit.BONE if b.button_pressed else UiKit.ASH, 2.0))
+		var store: Callable = t[4]
+		b.toggled.connect(func(on: bool) -> void:
+			store.call(on)
+			_fill_grid())
+		filters.add_child(b)
 	var search := LineEdit.new()
 	search.name = "buscar"
-	search.placeholder_text = "Nombre, rareza o atributo"
+	search.placeholder_text = "Buscar"
+	search.tooltip_text = "Nombre, rareza o atributo"
 	search.text = _search
 	search.clear_button_enabled = true
+	search.size_flags_horizontal = SIZE_EXPAND_FILL
+	search.custom_minimum_size.x = 120 if small else 0
 	search.text_changed.connect(func(t: String) -> void:
 		_search = t
 		_fill_grid())
-	var tools := UiKit.hbox(12)
-	search.size_flags_horizontal = SIZE_EXPAND_FILL
-	tools.add_child(search)
-	var status := UiKit.choice([[&"", "Todos"], [&"fav", "Favoritos"], [&"usable", "Equipables"], [&"junk", "Basura"]], _status,
+	filters.add_child(search)
+	mid.add_child(filters)
+	_grid = GridContainer.new()
+	_grid.columns = 6 if small else 8
+	_grid.add_theme_constant_override(&"h_separation", 8)
+	_grid.add_theme_constant_override(&"v_separation", 8)
+	if small:
+		mid.custom_minimum_size.x = 6 * cell + 5 * 8 + 30
+		mid.add_child(UiKit.scroll(_grid))
+	else:
+		mid.add_child(_grid)
+	var under: Container = U.flow(8) if small else UiKit.hbox(16)
+	_results = UiKit.label("", UiKit.SMALL, UiKit.ASH)
+	under.add_child(_results)
+	under.add_child(UiKit.spacer())
+	var so := UiKit.choice([[&"rareza", "Por rareza"], [&"tipo", "Por tipo"], [&"nivel", "Por nivel"], [&"nombre", "Por nombre"]], _sort,
 		func(v: StringName) -> void:
-			_status = v
-			_fill_grid())
-	status.name = "filtro_estado"
-	tools.add_child(status)
+			_sort = v
+			GameSession.set_flag(&"orden_inventario", String(v))
+			InventoryService.sort_inventory(v))
+	so.name = "orden"
+	under.add_child(so)
 	var reset := UiKit.button("Limpiar", func() -> void:
 		_search = ""
 		_rarity = &""
 		_type = &""
 		_status = &""
+		_level = &""
+		_mine = false
+		_sets = false
 		_refresh())
 	reset.tooltip_text = "Quitar todos los filtros"
-	tools.add_child(reset)
-	mid.add_child(tools)
-	_grid = GridContainer.new()
-	_grid.columns = 8
-	_grid.add_theme_constant_override(&"h_separation", 8)
-	_grid.add_theme_constant_override(&"v_separation", 8)
-	mid.add_child(_grid)
-	var under := UiKit.hbox(16)
-	_results = UiKit.label("", UiKit.SMALL, UiKit.ASH)
-	under.add_child(_results)
-	under.add_child(UiKit.spacer())
+	under.add_child(reset)
 	var junk := c.inventory.filter(func(i: ItemInstance) -> bool: return i.junk and not i.favorite).size()
 	var jb := UiKit.button("Desmontar basura (%d)" % junk, func() -> void:
 		UiKit.confirm(self, "¿Desmontar los %d objetos marcados como basura? No se puede deshacer." % junk, "Desmontar", func() -> void:
@@ -177,7 +220,13 @@ func _fill() -> void:
 	var panel := UiFrame.new(26.0, 0.0, false)
 	panel.size_flags_horizontal = SIZE_EXPAND_FILL
 	_detail = UiKit.vbox(8)
-	panel.add_child(UiKit.scroll(_detail))
+	var side_col := UiKit.vbox(8)
+	_sheet = UiKit.vbox(2)
+	_sheet.name = "hoja"
+	side_col.add_child(_sheet)
+	side_col.add_child(UiKit.rule(UiKit.BRASS))
+	side_col.add_child(UiKit.scroll(_detail))
+	panel.add_child(side_col)
 	row.add_child(panel)
 
 	body.add_child(_resources())
@@ -231,6 +280,14 @@ func _matches(it: ItemInstance) -> bool:
 	var d := it.definition()
 	if (_status == &"fav" and not it.favorite) or (_status == &"junk" and not it.junk):
 		return false
+	var mine := GameSession.character.level
+	var need := it.required_level()
+	if (_level == &"ya" and need > mine) or (_level == &"pronto" and (need <= mine or need > mine + 5)) or (_level == &"lejos" and need <= mine + 5):
+		return false
+	if _mine and (d == null or d.slot == &"" or InventoryService.can_equip(it, InventoryService.target_slot(it)) == &"clase"):
+		return false
+	if _sets and U.sets_of(it).is_empty():
+		return false
 	if _status == &"usable" and (d == null or InventoryService.can_equip(it, InventoryService.target_slot(it)) != &""):
 		return false
 	if _rarity != &"" and it.rarity != _rarity:
@@ -258,12 +315,13 @@ func _fill_grid() -> void:
 	var list := GameSession.character.inventory.filter(_matches)
 	_results.text = "%d visibles · %d libres" % [list.size(), CharacterState.INVENTORY_SIZE - GameSession.character.inventory.size()]
 	for i in CharacterState.INVENTORY_SIZE:
-		var s := UiSlot.new(90.0)
+		var s := UiSlot.new(72.0 if _grid.columns == 6 else 90.0)
 		s.name = "inv_%d" % i
 		s.item = list[i] if i < list.size() else null
 		if s.item:
 			var uid: String = s.item.uid
 			s.drag_id = {"uid": uid, "from": &"inv"}
+			s.recommended = recommended(s.item)
 			s.activated.connect(_use_or_equip.bind(uid))
 		s.accepts = func(d: Dictionary) -> bool: return d.from != &"inv"
 		s.dropped = func(d: Dictionary) -> void: _report(InventoryService.unequip(d.from))
@@ -273,20 +331,160 @@ func _fill_grid() -> void:
 		_selected = list[0].uid if not list.is_empty() else ""
 	_show(_selected)
 
+## Mejora real: la clase lo puede usar y sube su daño (o lo que recibe baja) sin perder por el otro lado.
+static func recommended(it: ItemInstance) -> bool:
+	var c := GameSession.character
+	var d := it.definition()
+	if d == null or d.slot == &"" or c.equipment.values().has(it):
+		return false
+	if d.slot in [&"arma_principal", &"arma_secundaria"] and not SpellFactory.Kit.accepts(c.hero_class, d.category):
+		return false
+	var slot_id := InventoryService.target_slot(it)
+	if InventoryService.can_equip(it, slot_id) != &"":
+		return false
+	var now := DamageSheet.now(c)
+	var next := DamageSheet.wearing(c, it, slot_id)
+	var key := "hechizo" if c.hero_class in CASTERS else "segundo"
+	var gain: float = (next[key] - now[key]) / maxf(1.0, now[key])
+	var guard: float = (now.recibido - next.recibido) / maxf(1.0, now.recibido)
+	return gain + guard > 0.01
+
+## La figura se prueba el objeto mientras lo mirás.
+func _try_on(it: ItemInstance) -> void:
+	if not is_instance_valid(_figure):
+		return
+	var worn := GameSession.character.equipment.duplicate()
+	var d := it.definition() if it else null
+	if d and d.slot != &"":
+		var slot_id := InventoryService.target_slot(it)
+		worn[slot_id] = it
+		if d.two_handed:
+			worn.erase(&"arma_secundaria")
+	_figure.dress(worn)
+
 func _wire(s: UiSlot) -> void:
 	s.focus_entered.connect(func() -> void:
 		_selected = s.item.uid if s.item else ""
-		_show(_selected))
+		_show(_selected)
+		_try_on(s.item))
 	s.mouse_entered.connect(func() -> void:
 		if s.item:
-			_show(s.item.uid))
-	s.mouse_exited.connect(func() -> void: _show(_selected))
+			_show(s.item.uid)
+			_try_on(s.item))
+	s.mouse_exited.connect(func() -> void:
+		_show(_selected)
+		_try_on(null))
 
 func _first_focus() -> Control:
 	for n: Node in _grid.get_children():
 		if (n as UiSlot).item and (n as UiSlot).item.uid == _selected:
 			return n as Control
 	return _grid.get_child(0) as Control
+
+## Daño y defensa reales, siempre arriba; con un objeto a la vista, cómo quedarían.
+func _show_sheet(it: ItemInstance) -> void:
+	if not is_instance_valid(_sheet):
+		return
+	U.clear(_sheet)
+	var c := GameSession.character
+	var now := DamageSheet.now(c)
+	var next := now
+	var armor := CharacterStats.build(c).get_stat(&"armadura")
+	var armor_next := armor
+	var d := it.definition() if it else null
+	if d and d.slot != &"" and not c.equipment.values().has(it):
+		next = DamageSheet.wearing(c, it, InventoryService.target_slot(it))
+		armor_next += float(InventoryService.compare(it).get(&"armadura", 0.0))
+	for q: Array in [["Daño por golpe", now.golpe, next.golpe, false], ["Daño por segundo", now.segundo, next.segundo, false],
+			["Daño de hechizo", now.hechizo, next.hechizo, false], ["Armadura", armor, armor_next, false],
+			["Recibís por cada 100", now.recibido, next.recibido, true]]:
+		_sheet.add_child(DiffBar.new(q[0], q[1], q[2], str(roundi(q[1])), str(roundi(q[2])), q[3]))
+
+## Destello la primera vez que mirás un legendario, mítico o ancestral.
+func _reveal(it: ItemInstance) -> void:
+	if not (it.ancestral or it.rarity in [&"legendario", &"mitico"]) or not is_inside_tree():
+		return
+	var flag := StringName("visto_" + it.uid)
+	if GameSession.flag(flag, false):
+		return
+	GameSession.set_flag(flag, true)
+	var show := Reveal.new(it)
+	show.name = "revelacion"
+	add_child(show)
+	UiKit.sound(&"equipar")
+
+class Reveal:
+	extends Control
+	var item: ItemInstance
+	var t := 0.0
+
+	func _init(it: ItemInstance) -> void:
+		item = it
+		mouse_filter = MOUSE_FILTER_IGNORE
+		process_mode = Node.PROCESS_MODE_ALWAYS
+		set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+
+	func _process(delta: float) -> void:
+		t += delta
+		queue_redraw()
+		if t > 2.4:
+			queue_free()
+
+	func _draw() -> void:
+		var color: Color = UiKit.FRACTURE if item.ancestral else UiKit.RARITY.get(item.rarity, UiKit.BONE)
+		var at := size / 2.0
+		var fade := smoothstep(0.0, 0.25, t) * (1.0 - smoothstep(1.7, 2.4, t))
+		var grow := 1.0 - pow(1.0 - minf(t / 0.7, 1.0), 3.0)
+		draw_rect(Rect2(Vector2.ZERO, size), Color(UiKit.OBSIDIAN, 0.78 * fade))
+		for k in 24:
+			var a := TAU * k / 24.0 + t * 0.35
+			var length := (520.0 if k % 2 == 0 else 330.0) * grow
+			draw_colored_polygon(PackedVector2Array([at, at + Vector2.from_angle(a - 0.045) * length, at + Vector2.from_angle(a + 0.045) * length]), Color(color, 0.17 * fade))
+		for k in 3:
+			draw_arc(at, (110.0 + k * 38.0) * grow, 0, TAU, 72, Color(color, (0.8 - k * 0.25) * fade), 3.0, true)
+		UiGlyphs.item(self, item.definition(), at, 64.0 * grow, Color(color.lerp(UiKit.BONE, 0.5), fade))
+		var f := UiKit.display()
+		var kind := "Ancestral" if item.ancestral else String(UiKit.RARITY_NAMES[item.rarity])
+		draw_string_outline(f, Vector2(0, at.y + 230), item.display_name(), HORIZONTAL_ALIGNMENT_CENTER, size.x, UiKit.fs(UiKit.H2), 10, Color(UiKit.OBSIDIAN, fade))
+		draw_string(f, Vector2(0, at.y + 230), item.display_name(), HORIZONTAL_ALIGNMENT_CENTER, size.x, UiKit.fs(UiKit.H2), Color(color, fade))
+		draw_string(f, Vector2(0, at.y - 190), kind, HORIZONTAL_ALIGNMENT_CENTER, size.x, UiKit.fs(UiKit.H3), Color(UiKit.BONE, fade))
+
+## Barra de un atributo: lo que tenés, más el tramo verde que ganás o rojo que perdés.
+class DiffBar:
+	extends Control
+	var title: String
+	var before: float
+	var after: float
+	var texts: Array
+	var lower_is_better: bool
+
+	func _init(what: String, a: float, b: float, a_text: String, b_text: String, inverted := false) -> void:
+		title = what
+		before = a
+		after = b
+		texts = [a_text, b_text]
+		lower_is_better = inverted
+		custom_minimum_size = Vector2(200, UiKit.fs(UiKit.SMALL) + 12)
+		mouse_filter = MOUSE_FILTER_IGNORE
+
+	func better() -> bool:
+		return after < before if lower_is_better else after > before
+
+	func _draw() -> void:
+		var px := UiKit.fs(UiKit.SMALL - 2)
+		var changed: bool = texts[0] != texts[1]
+		var color := UiKit.GOOD if better() else UiKit.BAD
+		var value: String = "%s → %s" % texts if changed else texts[0]
+		draw_string(UiKit.font(), Vector2(0, px), title, HORIZONTAL_ALIGNMENT_LEFT, size.x * 0.62, px, UiKit.BONE)
+		draw_string(UiKit.bold(), Vector2(0, px), value, HORIZONTAL_ALIGNMENT_RIGHT, size.x, px, color if changed else UiKit.ASH)
+		var y := size.y - 5.0
+		var top := maxf(maxf(absf(before), absf(after)), 0.001)
+		var a := size.x * absf(before) / top
+		var b := size.x * absf(after) / top
+		draw_rect(Rect2(0, y, size.x, 3), Color(UiKit.BRASS_DIM, 0.3))
+		draw_rect(Rect2(0, y, minf(a, b), 3), UiKit.BRASS)
+		if changed:
+			draw_rect(Rect2(minf(a, b), y - 1, absf(b - a), 5), color)
 
 func _show(uid: String) -> void:
 	if not is_instance_valid(_detail):
@@ -295,6 +493,9 @@ func _show(uid: String) -> void:
 		_detail.remove_child(ch)
 		ch.queue_free()
 	var it := InventoryService.find(uid) if uid != "" else null
+	_show_sheet(it)
+	if it:
+		_reveal(it)
 	if it == null:
 		if not GameSession.character.inventory.is_empty() and not GameSession.character.inventory.any(_matches):
 			_detail.add_child(UiKit.wrap_label("Sin coincidencias. Probá otra búsqueda o usá Limpiar.", UiKit.BODY, UiKit.ASH))
@@ -311,7 +512,7 @@ func _show(uid: String) -> void:
 	_detail.add_child(UiKit.rule())
 	var totals := it.stat_totals()
 	for s: StringName in totals:
-		_detail.add_child(_line(UiKit.stat_name(s), UiKit.stat_value(s, totals[s], true), UiKit.BONE))
+		_detail.add_child(_line(UiKit.class_stat_name(s), UiKit.stat_value(s, totals[s], true), UiKit.BONE))
 	if leg:
 		_detail.add_child(UiKit.wrap_label(leg.description if leg.description != "" else "Efecto legendario.", UiKit.BODY, color, 0.0, UiKit.italic()))
 	elif d and d.description != "":
@@ -326,13 +527,14 @@ func _show(uid: String) -> void:
 		var current: ItemInstance = GameSession.character.equipment.get(slot_id)
 		_detail.add_child(UiKit.title("Si lo equipás", UiKit.BODY + 2))
 		_detail.add_child(UiKit.wrap_label("En lugar de %s" % current.display_name() if current else "La ranura está vacía", UiKit.SMALL, UiKit.ASH))
-		U.damage_lines(_detail, it, slot_id)
 		var diff := InventoryService.compare(it)
+		var stats := CharacterStats.build(GameSession.character)
 		var changed := false
 		for s: StringName in diff:
 			if absf(diff[s]) > 0.001:
 				changed = true
-				_detail.add_child(_line(UiKit.stat_name(s), UiKit.stat_value(s, diff[s], true), UiKit.GOOD if diff[s] > 0 else UiKit.BAD))
+				var have := stats.get_stat(s)
+				_detail.add_child(DiffBar.new(UiKit.class_stat_name(s), have, have + diff[s], UiKit.stat_value(s, have), UiKit.stat_value(s, have + diff[s])))
 		if not changed:
 			_detail.add_child(UiKit.label("Sin cambios en tus atributos.", UiKit.SMALL, UiKit.ASH))
 		var err := InventoryService.can_equip(it, slot_id)
@@ -343,6 +545,11 @@ func _show(uid: String) -> void:
 	for owner_set: CollectionDefinition in U.sets_of(it):
 		_detail.add_child(UiKit.spacer(Vector2(1, 4)))
 		U.set_block(_detail, owner_set)
+		if owner_set.gear:
+			var places := LootService.places_of(owner_set.id)
+			places.append_array(LootService.hunters_of(owner_set.id))
+			if not places.is_empty():
+				_detail.add_child(UiKit.wrap_label("Se consigue en: " + ", ".join(places), UiKit.SMALL, UiKit.BRASS))
 		_detail.add_child(UiKit.spacer(Vector2(1, 4)))
 	if not GameSession.character.inventory.has(it) and not worn:
 		return

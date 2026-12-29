@@ -18,6 +18,8 @@ func _process(delta: float) -> void:
 		if _sig.begins_with(id + " ") and _sig != "":
 			_used = 1.0
 		_sig = sig
+		# Lugar vacío: no se dibuja.
+		visible = id != &"" and InventoryService.count_of(id) > 0
 		queue_redraw()
 	if _used > 0.0:
 		_used = maxf(0.0, _used - delta * 2.5)

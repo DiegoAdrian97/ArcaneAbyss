@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://assets/models/env/ciudad/tienda_b.glb" id="abierto102"]
+
 [ext_resource type="PackedScene" path="res://assets/models/env/ciudad/edificio_a.glb" id="1_cp80d"]
 [ext_resource type="PackedScene" path="res://assets/models/env/ciudad/edificio_c.glb" id="2_0q0wj"]
 [ext_resource type="PackedScene" path="res://assets/models/env/ciudad/edificio_b.glb" id="3_u5cyh"]
@@ -726,21 +728,13 @@ metadata/techo = &"pizarra_azul"
 transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -12.8, 5.478611, -72.25)
 occluder = SubResource("BoxOccluder3D_s7j5w")
 
-[node name="edificio_b" parent="." unique_id=1799510893 instance=ExtResource("3_u5cyh")]
+[node name="InteriorHospedaje" parent="." unique_id=1799510893 instance=ExtResource("abierto102")]
 transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -11.95, 0.045526505, -81)
 metadata/techo = &"pizarra_azul"
 
-[node name="Tapa4" type="OccluderInstance3D" parent="." unique_id=1459528716]
-transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -12.85, 7.04587, -81)
-occluder = SubResource("BoxOccluder3D_c3sec")
-
-[node name="edificio_b2" parent="." unique_id=1076846610 instance=ExtResource("3_u5cyh")]
+[node name="InteriorAlquimia" parent="." unique_id=1076846610 instance=ExtResource("abierto102")]
 transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 11.95, 0.09262657, -43.6)
 metadata/techo = &"pizarra_violeta"
-
-[node name="Tapa5" type="OccluderInstance3D" parent="." unique_id=1140298168]
-transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 12.85, 7.096895, -43.600002)
-occluder = SubResource("BoxOccluder3D_itcu1")
 
 [node name="edificio_a3" parent="." unique_id=1255409497 instance=ExtResource("1_cp80d")]
 transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 11.9, -0.0032129288, -61.95)
@@ -872,13 +866,9 @@ metadata/techo = &"pizarra_vino"
 transform = Transform3D(0.6087597, 0, 0.79335463, 0, 1, 0, -0.79335463, 0, 0.6087597, 27.38402, 5.0089703, 33.257885)
 occluder = SubResource("BoxOccluder3D_yuyh5")
 
-[node name="edificio_b4" parent="." unique_id=480706531 instance=ExtResource("3_u5cyh")]
+[node name="InteriorArchivo" parent="." unique_id=480706531 instance=ExtResource("abierto102")]
 transform = Transform3D(0.9238792, 0, -0.38268426, 0, 1, 0, 0.38268426, 0, 0.9238792, -20.39, -0.016886711, 36.11)
 metadata/techo = &"pizarra_verde"
-
-[node name="Tapa22" type="OccluderInstance3D" parent="." unique_id=1834289576]
-transform = Transform3D(0.9238792, 0, -0.38268426, 0, 1, 0, 0.38268426, 0, 0.9238792, -20.734415, 6.9881268, 36.94149)
-occluder = SubResource("BoxOccluder3D_ies1g")
 
 [node name="edificio_a6" parent="." unique_id=990089274 instance=ExtResource("1_cp80d")]
 transform = Transform3D(0.7933524, 0, -0.6087626, 0, 1, 0, 0.6087626, 0, 0.7933524, -28.01, -0.010450363, 30.4)
@@ -936,13 +926,9 @@ metadata/techo = &"pizarra_vino"
 transform = Transform3D(-0.10361736, 0, 0.9946172, 0, 1, 0, -0.9946172, 0, -0.10361736, 21.105156, 6.5311947, 39.846745)
 occluder = SubResource("BoxOccluder3D_7urhj")
 
-[node name="edificio_b6" parent="." unique_id=1646704972 instance=ExtResource("3_u5cyh")]
+[node name="InteriorTaller" parent="." unique_id=1646704972 instance=ExtResource("abierto102")]
 transform = Transform3D(-0.10361736, 0, 0.9946172, 0, 1, 0, -0.9946172, 0, -0.10361736, 21.12, 0.024664879, 47.69)
 metadata/techo = &"pizarra_vino"
-
-[node name="Tapa30" type="OccluderInstance3D" parent="." unique_id=1720364131]
-transform = Transform3D(-0.10361736, 0, 0.9946172, 0, 1, 0, -0.9946172, 0, -0.10361736, 22.015156, 7.0297527, 47.596745)
-occluder = SubResource("BoxOccluder3D_k8flw")
 
 [node name="edificio_a8" parent="." unique_id=621375233 instance=ExtResource("1_cp80d")]
 transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 22.35, -0.03668785, 68.42)

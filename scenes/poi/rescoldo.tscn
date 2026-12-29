@@ -41,6 +41,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/env/aldea/fogata.glb" id="39_clx8w"]
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="40_xu0a1"]
 [ext_resource type="PackedScene" path="res://scenes/interact/npc.tscn" id="41_0n1d7"]
+[ext_resource type="Script" path="res://src/world/tutorial/class_trial.gd" id="44_trial"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yog5c"]
 resource_name = "madera_tabla"
@@ -922,7 +923,7 @@ uid = &"valle/banco_rescoldo"
 transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, 14.5, 0.13961315, -11)
 
 [node name="espada_mesa" type="Area3D" parent="." unique_id=1989730501]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0.11845875, 11)
+transform = Transform3D(0.647648, 0, -0.761939, 0, 1, 0, 0.761939, 0, 0.647648, -20.246, 0.885, 15.946)
 script = ExtResource("19_bi818")
 look = "espada"
 tutorial = &"agarrar"
@@ -1698,3 +1699,7 @@ npc_id = &"aldeano"
 [node name="Npc_aldeana" parent="." unique_id=229362818 instance=ExtResource("41_0n1d7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.08410263, -4)
 npc_id = &"aldeana"
+
+[node name="PruebaDeClase" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0.064, 27)
+script = ExtResource("44_trial")

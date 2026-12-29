@@ -58,7 +58,7 @@ func test_attributes_and_level() -> void:
 	eq(s.get_stat(&"poder_magico"), 6.0, "poder")
 	eq(s.get_stat(&"dano_arma_pct"), 6.0, "arma")
 	eq(s.get_stat(&"critico_prob"), 5.8, "crítico")
-	eq(s.get_stat(&"mana_regen"), 6.0 * 1.06, "regen")
+	eq(s.get_stat(&"mana_regen"), Formulas.MANA_REGEN_PCT * 1.06, "regen")
 	eq(s.get_stat(&"resistencia_max"), 118.0, "resistencia")
 	eq(s.get_stat(&"armadura"), 12.0, "armadura")
 

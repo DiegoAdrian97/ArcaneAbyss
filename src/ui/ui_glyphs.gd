@@ -46,6 +46,126 @@ const MATERIALS := {
 	&"fragmento": [[-3,-10, 6,-4, 4,7, -2,10, -7,1, -3,-10], [-3,-10, 0,0, 4,7], [-7,1, 0,0]],
 }
 
+## Un dibujo por técnica de clase: se elige por una palabra del nombre; las que repiten dibujo cambian de adorno.
+const MOTIFS := {
+	&"espada": [[0,-10, 2,-7, 2,4, -2,4, -2,-7, 0,-10], [-6,4, 6,4], [0,4, 0,10]],
+	&"daga": [[6,-9, 2,0, -2,4, -4,2, 0,-3, 6,-9], [-6,1, 0,7], [-3,4, -8,9]],
+	&"aguja": [[-9,9, 7,-7], [7,-7, 9,-9, 8,-4, 7,-7, 4,-8, 9,-9], [-6,3, -3,6], [-4,1, -1,4]],
+	&"estrella": [[0,-10, 2,-2, 10,0, 2,2, 0,10, -2,2, -10,0, -2,-2, 0,-10], [0,-1, 1,0, 0,1, -1,0, 0,-1]],
+	&"escudo": [[-8,-8, 0,-10, 8,-8, 7,3, 0,10, -7,3, -8,-8], [0,-6, 0,5], [-4,-2, 4,-2]],
+	&"muralla": [[-10,8, -10,-6, -6,-6, -6,-2, -2,-2, -2,-6, 2,-6, 2,-2, 6,-2, 6,-6, 10,-6, 10,8, -10,8], [-10,3, 10,3], [-3,3, -3,8], [3,-2, 3,3]],
+	&"rugido": [[-9,-3, -4,-3, 1,-8, 1,8, -4,3, -9,3, -9,-3], [4,-4, 6,0, 4,4], [6,-7, 10,0, 6,7]],
+	&"lluvia": [[-6,-9, -9,2], [-10,-1, -9,2, -6,0], [1,-10, -2,7], [-3,4, -2,7, 1,5], [8,-9, 5,2], [4,-1, 5,2, 8,0]],
+	&"bomba": [[-1,-4, 4,-2, 6,3, 4,8, -1,10, -6,8, -8,3, -6,-2, -1,-4], [2,-4, 4,-7, 7,-7], [7,-10, 7,-8], [9,-9, 8,-8], [10,-6, 8,-7]],
+	&"red": [[-9,-9, 9,9], [9,-9, -9,9], [0,-10, 0,10], [-10,0, 10,0], [0,-6, 6,0, 0,6, -6,0, 0,-6], [0,-3, 3,0, 0,3, -3,0, 0,-3]],
+	&"nube": [[-8,4, -10,1, -7,-2, -5,-2, -4,-7, 2,-8, 5,-4, 9,-3, 10,2, 7,4, -8,4], [-6,7, 2,7], [0,9, 8,9]],
+	&"hoja": [[0,10, 0,2], [0,2, -7,-1, -8,-8, -1,-7, 0,2, 2,-8, 9,-9, 8,-2, 0,2]],
+	&"raiz": [[0,-10, 0,0, -4,4, -5,10], [0,0, 4,4, 4,7, 8,10], [0,2, 0,10], [-4,4, -9,6], [0,-6, -6,-9], [0,-3, 6,-7]],
+	&"garra": [[-8,-9, -4,0, -5,9], [-2,-10, 2,0, 1,10], [4,-9, 8,0, 7,8]],
+	&"gota": [[0,-10, 5,-2, 7,3, 4,8, 0,10, -4,8, -7,3, -5,-2, 0,-10], [-4,3, -2,6, 0,7]],
+	&"calavera": [[-4,4, -8,1, -8,-5, -4,-9, 4,-9, 8,-5, 8,1, 4,4, 4,9, -4,9, -4,4], [-5,-3, -2,-3, -3,0, -5,-3], [5,-3, 2,-3, 3,0, 5,-3], [-1,5, -1,9], [1,5, 1,9]],
+	&"martillo": [[-8,-9, 4,-9, 7,-6, 4,-3, -8,-3, -8,-9], [-2,-3, -2,10], [1,-3, 1,10], [-2,10, 1,10]],
+	&"espiral": [[0,0, 2,1, 1,3, -2,3, -4,0, -2,-4, 3,-5, 6,-1, 5,5, -1,8, -7,5, -9,-1, -6,-7, 1,-10, 8,-7]],
+	&"ojo": [[-10,0, -5,-5, 0,-7, 5,-5, 10,0, 5,5, 0,7, -5,5, -10,0], [0,-3, 3,0, 0,3, -3,0, 0,-3], [0,0, 0,0.5]],
+	&"mascara": [[-7,-9, 7,-9, 7,1, 3,8, 0,10, -3,8, -7,1, -7,-9], [-5,-4, -1,-2], [5,-4, 1,-2], [-3,5, 0,3, 3,5]],
+	&"rayo": [[3,-10, -5,1, 0,1, -3,10, 6,-2, 1,-2, 3,-10]],
+	&"llama": [[0,-10, 4,-4, 3,0, 7,-3, 6,5, 2,9, -3,9, -7,4, -5,-2, -3,1, -2,-4, 0,-10], [0,8, -2,4, 1,0, 3,5, 0,8]],
+	&"copo": [[0,-10, 0,10], [-9,-5, 9,5], [-9,5, 9,-5], [-3,-8, 0,-5, 3,-8], [-3,8, 0,5, 3,8], [-9,-1, -5,-3, -6,-7], [9,1, 5,3, 6,7]],
+	&"luna": [[3,-10, -3,-8, -7,-3, -7,4, -3,8, 3,10, -1,5, -2,0, -1,-5, 3,-10], [6,-4, 7,-2, 9,-1, 7,0, 6,2, 5,0, 3,-1, 5,-2, 6,-4]],
+	&"onda": [[-10,-5, -6,-8, -2,-5, 2,-2, 6,-5, 10,-8], [-10,1, -6,-2, -2,1, 2,4, 6,1, 10,-2], [-10,7, -6,4, -2,7, 2,10, 6,7, 10,4]],
+	&"flecha": [[0,-10, 7,-2, 3,-2, 3,4, -3,4, -3,-2, -7,-2, 0,-10], [-3,7, 3,7], [-3,10, 3,10]],
+	&"monte": [[-10,8, -3,-6, 1,1, 4,-3, 10,8, -10,8], [-5,-2, -3,0, -1,-2], [0,-10, 0,-8], [6,-9, 5,-7]],
+	&"puno": [[-7,-3, -4,-7, -1,-5, 1,-8, 4,-5, 6,-7, 8,-3, 8,3, 4,8, -4,8, -7,3, -7,-3], [-7,0, 2,0, 3,3], [-3,8, -3,10], [4,8, 4,10]],
+	&"picas": [[-7,10, -7,-5, -9,-4, -7,-10, -5,-4, -7,-5], [0,10, 0,-6, -2,-4, 0,-10, 2,-4, 0,-6], [7,10, 7,-5, 5,-4, 7,-10, 9,-4, 7,-5], [-10,6, 10,6]],
+	&"vacio": [[0,-10, 7,-7, 10,0, 7,7, 0,10, -7,7, -10,0, -7,-7, 0,-10], [-7,7, 7,-7], [-2,-6, -6,-2], [6,2, 2,6]],
+	&"corazon": [[0,9, -8,1, -9,-4, -6,-8, -2,-7, 0,-4, 2,-7, 6,-8, 9,-4, 8,1, 0,9], [-5,0, -1,0, 0,-2, 2,3, 3,0, 5,0]],
+	&"corona": [[-8,6, -10,-6, -4,-1, 0,-9, 4,-1, 10,-6, 8,6, -8,6], [-8,9, 8,9]],
+}
+## El orden manda: la primera palabra que aparezca en el nombre elige el dibujo.
+const MOTIF_WORDS := [
+	[&"lluvia", ["lluvia", "abanico", "fragmentaci", "gemela", "triple", "misiles", "semillas g"]],
+	[&"red", ["red de", "trampa", "prisión", "hilo", "cadena", "enlace"]],
+	[&"nube", ["nube", "niebla", "humo", "cortina", "miasma", "velo", "ceniza", "manto"]],
+	[&"calavera", ["verdugo", "degüello", "misericordia", "contrato", "ejecución", "último aliento"]],
+	[&"ojo", ["mirada", "punto ciego", "falso", "reflejo", "espejo", "sensorial", "juicio interior"]],
+	[&"mascara", ["miedo", "pánico", "pesadilla", "duda", "delirio", "memoria", "laguna"]],
+	[&"rugido", ["rugido", "grito", "bramido", "aullido", "mandato", "llamada"]],
+	[&"muralla", ["muralla", "bastión", "muro"]],
+	[&"escudo", ["escudo", "guardia", "égida", "coraza", "barrera", "defensa", "blindada", "corteza", "piel", "armadura"]],
+	[&"bomba", ["bomba", "petardo", "mina", "estallido", "supernova"]],
+	[&"martillo", ["martill", "mazazo", "pomo", "pisotón", "quebranta", "rompe"]],
+	[&"garra", ["garra", "mordedura", "desgarro", "colmillo"]],
+	[&"gota", ["sangre", "ácido", "tóxic", "veneno", "cicuta", "víbora", "picadura", "arterial"]],
+	[&"corazon", ["renacer", "purificación", "pacto", "tributo", "cosecha", "savia"]],
+	[&"raiz", ["raíz", "raíces", "zarzal", "bosque", "guardián", "roble", "manada"]],
+	[&"hoja", ["semilla", "brote", "flor", "musgo", "claro", "prado", "cardo"]],
+	[&"rayo", ["relámpago", "voltaic", "tempestad"]],
+	[&"copo", ["hielo", "escarcha", "invierno", "glacial", "cometa"]],
+	[&"llama", ["fuego", "chispa", "solar", "sol naciente", "fénix"]],
+	[&"luna", ["luna", "sombra", "umbrí", "nocturno", "oscura"]],
+	[&"picas", ["picas", "lanzas", "foso", "clavos", "abrojos", "espinas", "púas", "esquirlas"]],
+	[&"monte", ["titán", "tierra", "sísmic", "avalancha"]],
+	[&"espiral", ["torbellino", "espiral", "órbita", "círculo", "resonancia", "pozo", "horizonte", "colapso", "río"]],
+	[&"vacio", ["vacío", "desintegración", "silencio", "invertido"]],
+	[&"onda", ["pulso", "repulsión", "onda", "vector", "fase"]],
+	[&"estrella", ["shuriken", "estrella", "firmamento", "astral", "disco"]],
+	[&"aguja", ["aguja", "púa", "dardo", "espina", "aguijón"]],
+	[&"flecha", ["paso", "arremetida", "retirada", "carga", "ascenso", "suspensión"]],
+	[&"puno", ["golpe", "revés", "choque", "barrido"]],
+	[&"corona", ["campeón", "corona"]],
+	[&"daga", ["daga", "cuchill", "kunai", "filo", "puñal", "hoja oculta", "corte"]],
+	[&"espada", ["tajo", "hender", "acero", "ataque"]],
+]
+static var _signs: Dictionary = {}
+
+## [dibujo, adorno] de la técnica `i` de la clase. No hay dos iguales dentro de una clase.
+static func technique_sign(role: String, i: int) -> Array:
+	if not _signs.has(role):
+		var used := {}
+		var out: Array = []
+		for n in SpellFactory.Kit.SKILLS[role].size():
+			var title := String(SpellFactory.Kit.SKILLS[role][n][0]).to_lower()
+			var motif := &"estrella"
+			for entry: Array in MOTIF_WORDS:
+				if (entry[1] as Array).any(func(w: String) -> bool: return title.contains(w)):
+					motif = entry[0]
+					break
+			out.append([motif, int(used.get(motif, 0))])
+			used[motif] = int(used.get(motif, 0)) + 1
+		_signs[role] = out
+	return _signs[role][i]
+
+static func motif(ci: CanvasItem, id: StringName, center: Vector2, r: float, color: Color, width := 0.0) -> void:
+	stroke(ci, MOTIFS.get(id, []), center, r, color, width if width > 0.0 else maxf(1.5, r * 0.12))
+
+static func technique(ci: CanvasItem, role: String, i: int, center: Vector2, r: float, color: Color) -> void:
+	var sign: Array = technique_sign(role, i)
+	var variant: int = sign[1]
+	var w := maxf(1.5, r * 0.11)
+	var soft := Color(color, color.a * 0.65)
+	motif(ci, sign[0], center, r * (0.66 if variant else 0.76), color, w)
+	match variant % 8:
+		1:
+			for n in 3:
+				ci.draw_circle(center + Vector2.from_angle(-PI / 2 + TAU * n / 3.0) * r * 0.9, r * 0.09, soft)
+		2:
+			motif(ci, sign[0], center + Vector2(r, r) * 0.55, r * 0.3, soft, w * 0.7)
+		3:
+			for n in [-1, 0, 1]:
+				var a: float = -PI / 2 + n * 0.45
+				ci.draw_line(center + Vector2.from_angle(a) * r * 0.76, center + Vector2.from_angle(a) * r, soft, w, true)
+		4:
+			ci.draw_arc(center, r * 0.9, PI * 0.72, PI * 1.28, 12, soft, w, true)
+			ci.draw_arc(center, r * 0.9, -PI * 0.28, PI * 0.28, 12, soft, w, true)
+		5:
+			ci.draw_line(center + Vector2(-r * 0.6, r * 0.78), center + Vector2(r * 0.6, r * 0.78), soft, w, true)
+			ci.draw_line(center + Vector2(-r * 0.35, r * 0.96), center + Vector2(r * 0.35, r * 0.96), soft, w, true)
+		6:
+			ci.draw_arc(center, r * 0.94, 0, TAU, 32, soft, w * 0.7, true)
+		7:
+			for n in 4:
+				diamond(ci, center + Vector2.from_angle(PI / 4 + TAU * n / 4.0) * r * 0.92, r * 0.12, soft)
+
 static func stroke(ci: CanvasItem, strokes: Array, center: Vector2, r: float, color: Color, width: float) -> void:
 	for s: Array in strokes:
 		var pts := PackedVector2Array()
@@ -63,6 +183,12 @@ static func spell(ci: CanvasItem, key: StringName, center: Vector2, r: float, di
 	if parts.size() < 2:
 		return
 	var color: Color = UiKit.ELEMENT.get(StringName(parts[0]), UiKit.BONE)
+	if parts.size() > 2 and parts[2].begins_with("cl_"):
+		var role := parts[2].get_slice("_", 1)
+		ci.draw_circle(center, r, Color(color.darkened(0.8), 0.92 * dim))
+		ci.draw_arc(center, r, 0.0, TAU, 32, Color(color, 0.55 * dim), maxf(1.0, r * 0.06), true)
+		technique(ci, role, int(parts[2].get_slice("_", 2)), center, r * 0.86, Color(color.lightened(0.3), dim))
+		return
 	ci.draw_circle(center, r, Color(color.darkened(0.78), 0.92 * dim))
 	ci.draw_arc(center, r, -PI * 0.3, PI * 1.45, 32, Color(color, 0.8 * dim), maxf(1.0, r * 0.06), true)
 	rune(ci, StringName(parts[0]), center, r * 0.82, Color(color, 0.32 * dim), maxf(1.0, r * 0.07))

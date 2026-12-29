@@ -18,12 +18,18 @@ instance uniform vec3 tono_piel = vec3(1.0); // lineal; solo en las piezas que s
 
 // Solo los brazos de primera persona los cambian: FOV propio (0 = el de la cámara) y recorte para no atravesar paredes.
 uniform float fov_propio = 0.0;
+uniform bool pano_vivo = false;
 uniform float recorte_z = 1.0;
 
 varying vec3 en_modelo;
 
 void vertex() {
 	en_modelo = VERTEX;
+	if (pano_vivo && fov_propio == 0.0) {
+		float hem = 1.0 - smoothstep(0.18, 0.75, VERTEX.y);
+		float wave = TIME * 2.6 + MODEL_MATRIX[3].x * 0.54 + VERTEX.x * 7.0;
+		VERTEX.z += hem * (0.009 * sin(wave) + 0.004 * sin(wave * 2.4));
+	}
 	// Las mismas cuentas que genera Godot para fov_override y z_clip_scale de BaseMaterial3D.
 	Z_CLIP_SCALE = recorte_z;
 	if (fov_propio > 0.0 && !IN_SHADOW_PASS) {

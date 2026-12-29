@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="jauria"]
 script = ExtResource("2_step")
 id = &"jauria"
-text = "Cazá tres fieras del monte"
+text = "Cazá las fieras del sendero del Costillar, en el Valle, para llegar al toro"
 type = &"kill"
 target = &"fiera_monte"
 count = 3
@@ -14,7 +14,7 @@ count = 3
 [sub_resource type="Resource" id="embestida"]
 script = ExtResource("2_step")
 id = &"embestida"
-text = "Abatí al toro cimarrón"
+text = "Abatí al toro cimarrón del Costillar para cerrar la cacería"
 type = &"kill"
 target = &"toro_ceniza"
 count = 1

@@ -48,6 +48,10 @@ func _correr() -> void:
 	_anotar("Carga del valle: %.1f s" % ((Time.get_ticks_msec() - t) / 1000.0))
 	EventBus.combat_state_changed.emit(false)
 	await _settle_world()
+	if OS.get_cmdline_user_args().has("--vuelo"):
+		await _flight()
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--solo-desglose"):
 		await _desglose(1.0)
 		get_tree().quit()
@@ -55,6 +59,25 @@ func _correr() -> void:
 	for q: String in (["mac", "bajo", "medio"] if OS.get_name() == "macOS" else ["alto", "ultra", "medio", "bajo"]):
 		await _pasada(q, false)
 	await _pasada("auto", true)
+	_anotar("\n== regiones (automática)")
+	for region: RegionDefinition in Continent.built():
+		if not World.current.continent.regions.has(region.id):
+			_anotar("Sin cargar " + region.id)
+			continue
+		World.current.enter_region(region.id)
+		var land := World.current.level_root as Region
+		var hero := World.current.player
+		hero.global_position = land.entry(&"inicio").origin + Vector3.UP * 0.1
+		hero.velocity = Vector3.ZERO
+		hero.reset_physics_interpolation()
+		hero.look_yaw = 0
+		GameSession.world.hour = 13
+		cartel.text = "Midiendo " + region.display_name
+		await get_tree().create_timer(3.0).timeout
+		create_tween().tween_property(hero, "look_yaw", TAU, 6.0)
+		_fila(String(region.id), await GfxQuality.benchmark(6.0))
+	World.current.enter_region(&"valle")
+	_ubicar("bosque")
 	await _cripta()
 	await _desglose(3.0)
 	_anotar("FIN")
@@ -86,9 +109,12 @@ func _settle_world() -> void:
 	var expected := Continent.built().size()
 	var start := Time.get_ticks_msec()
 	cartel.text = "Estabilizando el mundo abierto"
-	while continent.regions.size() < expected and Time.get_ticks_msec() - start < 90000:
+	while continent.regions.size() < expected and Time.get_ticks_msec() - start < 180000:
 		await get_tree().process_frame
 	_anotar("Regiones listas %d/%d en %.1f s adicionales" % [continent.regions.size(), expected, (Time.get_ticks_msec() - start) / 1000.0])
+
+	if continent.regions.size() < expected:
+		_anotar("AVISO: carga incompleta. No comparar estos FPS con una prueba estabilizada.")
 
 func _desglose(segundos: float) -> void:
 	if World.current.level_root == null or not World.current.level_root.has_method(&"height_at"):
@@ -127,6 +153,8 @@ func _desglose(segundos: float) -> void:
 		"sin simulación enemiga": [simulation.bind(false), simulation.bind(true)],
 		"sin sombras": [sombra.bind(false), sombra.bind(true)],
 		"sin arboles": [ver.bind(arboles, false), ver.bind(arboles, true)],
+		"sin impostores": [func() -> void: get_tree().call_group(TreeImpostor.GROUP, &"use_impostors", false),
+			func() -> void: get_tree().call_group(TreeImpostor.GROUP, &"use_impostors", true)],
 		"sin pasto": [ver.bind(pasto, false), ver.bind(pasto, true)],
 		"sin ssao": [func() -> void: aire.env.ssao_enabled = false, func() -> void: aire.env.ssao_enabled = true],
 		"sin volumetrica": [func() -> void: aire.env.volumetric_fog_enabled = false, func() -> void: aire.env.volumetric_fog_enabled = true],
@@ -134,6 +162,8 @@ func _desglose(segundos: float) -> void:
 	}
 	for v: String in ["bosque", "fractura"]:
 		_anotar("\n== desglose %s (alto)" % v)
+		var listas := Vegetation.SPECIES.keys().filter(func(s: String) -> bool: return TreeImpostor.mesh_of(s) != null)
+		_anotar("Impostores listos: %d especies" % listas.size())
 		_ubicar(v)
 		await get_tree().create_timer(4.0).timeout
 		aire.set_process(false) # si no, vuelve a prender la sombra de la luna en cada cuadro
@@ -190,8 +220,50 @@ func _fila(nombre: String, r: Dictionary) -> void:
 		_anotar("MEDICIÓN INVÁLIDA por muerte en " + nombre)
 		get_tree().quit(1)
 		return
+	var asleep := 0
+	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
+		if enemy.sleep_since >= 0.0:
+			asleep += 1
+	_anotar("Patrullas suspendidas %d · proyectiles activos %d" % [asleep,get_tree().get_node_count_in_group(&"spell_projectiles")])
 	_anotar("Enemigos cargados %d · límite de shader %d" % [get_tree().get_node_count_in_group(&"enemies"), ProjectSettings.get_setting("rendering/limits/global_shader_variables/buffer_size")])
-	_anotar("%-16s %6.1f fps · peor 1%% %6.1f · GPU %5.1f ms · CPU %4.1f ms · escala %.2f · dibujos %d · %.2f M tris · VRAM %d MB" % [nombre,
+	_anotar("%-16s %6.1f fps · peor 1%% %6.1f · GPU %5.1f ms · CPU %4.1f ms · escala %.2f · dibujos %d · %.2f M tris · VRAM %d MB · mínimo %.1f fps · %s" % [nombre,
 		r.avg_fps, r.low_1_fps, r.gpu_ms, r.cpu_ms, r.escala, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
 		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6,
-		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576])
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576, r.min_fps, memoria()])
+
+## El contador del motor solo existe en builds de depuración; en el juego instalado, lo que sí informa.
+static func memoria() -> String:
+	var motor := OS.get_static_memory_usage()
+	if motor > 0:
+		return "memoria motor %.1f MB" % (motor / 1048576.0)
+	var ram := OS.get_memory_info()
+	return "texturas %d MB · buffers %d MB · RAM libre %d MB" % [
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / 1048576,
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_BUFFER_MEM_USED) / 1048576,
+		int(ram.available) / 1048576]
+
+func _flight() -> void:
+	var p := World.current.player
+	_libre("medio",false)
+	_ubicar("bosque")
+	p.global_position.y += 65.0
+	GameSession.set_in_combat(false)
+	p.riding.mount(&"grifo")
+	p.riding.flying = true
+	p.look_pitch = -0.62
+	p.reset_physics_interpolation()
+	cartel.text = "Validando vuelo"
+	for hour in [12,23]:
+		GameSession.world.hour = hour
+		for sky: Atmosphere in get_tree().get_nodes_in_group(&"atmosfera"):
+			sky.hora = hour
+			sky.avanzar_hora = false
+		await get_tree().create_timer(5.0).timeout
+		if not p.riding.active() or not p.riding.flying:
+			_anotar("ERROR: grifo sin vuelo")
+			return
+		_anotar("Grifo a %.1f m sobre terreno · %s"%[p.global_position.y-World.ground_y(p.global_position),get_viewport().get_visible_rect().size])
+		get_viewport().get_texture().get_image().save_png(salida+"-%d.png"%hour)
+		create_tween().tween_property(p,"look_yaw",p.look_yaw+TAU,6.0)
+		_fila("grifo %d h"%hour,await GfxQuality.benchmark(6.0))
+	_anotar("FIN")

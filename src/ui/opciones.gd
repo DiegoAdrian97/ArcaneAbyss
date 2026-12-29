@@ -12,6 +12,7 @@ var _fps: Label
 var _capturing: StringName
 ## {action, other, event}
 var _conflict: Dictionary = {}
+var moving_hud := false
 
 func _init() -> void:
 	title = "Opciones"
@@ -21,6 +22,9 @@ func setup(d: Dictionary) -> void:
 	tab = String(d.get("tab", tab))
 
 func _fill() -> void:
+	if moving_hud:
+		_fill_move()
+		return
 	var bar := UiKit.hbox(8)
 	for t: Array in TABS:
 		var id: String = t[0]
@@ -48,7 +52,54 @@ func _fill() -> void:
 	_list.add_child(reset)
 	hint("Re Pág / Av Pág", "Cambiar pestaña")
 
+## Los bloques son del tamaño de la pantalla real: el editor va encima de todo, sin márgenes.
+func _fill_move() -> void:
+	var editor := HudEditor.new()
+	editor.name = "editor_hud"
+	add_child(editor)
+	move_child(editor, 1) # sobre el velo, debajo del título y los botones
+	_let_through.call_deferred(body.get_parent().get_parent()) # diferido: el pie se completa después
+	body.alignment = BoxContainer.ALIGNMENT_CENTER
+	var help := UiKit.label("Arrastrá cada bloque. Rueda o + y − cambian el tamaño.", UiKit.H3)
+	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.add_child(help)
+	var row := UiKit.hbox(20)
+	row.size_flags_horizontal = SIZE_SHRINK_CENTER
+	row.mouse_filter = MOUSE_FILTER_IGNORE
+	var back_ := UiKit.button("Restablecer", func() -> void:
+		HudLayout.reset()
+		editor.queue_redraw())
+	back_.name = "hud_restablecer"
+	var done := UiKit.button("Listo", close)
+	done.name = "hud_listo"
+	row.add_child(back_)
+	row.add_child(done)
+	body.add_child(row)
+
+## Nada salvo los botones puede tapar el arrastre.
+func _let_through(n: Control) -> void:
+	if not is_instance_valid(n) or n is BaseButton:
+		return
+	n.mouse_filter = MOUSE_FILTER_IGNORE
+	for c in n.get_children():
+		if c is Control:
+			_let_through(c)
+
+func move_hud(on: bool) -> void:
+	moving_hud = on
+	title = "Mover HUD" if on else "Opciones"
+	dim = 0.6 if on else 0.93
+	rebuild()
+
+func close() -> void:
+	if moving_hud:
+		move_hud(false)
+		return
+	super()
+
 func _first_focus() -> Control:
+	if moving_hud:
+		return find_child("hud_listo", true, false) as Control
 	return body.find_child("tab_" + tab, true, false) as Control
 
 func _go(id: String) -> void:
@@ -106,6 +157,9 @@ func _tab_video() -> void:
 	_set_row("Calidad gráfica", &"video", &"calidad", [["auto", "Automática (%s)" % GfxQuality.preset], ["bajo", "Baja"]] + ([["mac", "MacBook"]] if OS.get_name() == "macOS" else []) + [["medio", "Media"], ["alto", "Alta"], ["ultra", "Ultra"]])
 	_bool_row("Resolución dinámica", &"video", &"resolucion_dinamica", "Baja la resolución 3D para sostener los cuadros.")
 	_set_row("Modo de ventana", &"video", &"window_mode", [["exclusivo", "Pantalla completa exclusiva"], ["completa", "Pantalla completa"], ["ventana", "Ventana"]])
+	_set_row("Partículas de habilidades", &"video", &"skill_particles", [[35,"35 %"],[65,"65 %"],[100,"100 %"],[125,"125 %"]])
+	_bool_row("Cambios climáticos", &"video", &"dynamic_weather", "Desactivado mantiene el cielo despejado tanto de día como de noche.")
+	_set_row("Distancia de visión", &"video", &"view_distance", [[240, "240 m"], [420, "420 m"], [600, "600 m"]])
 	_bool_row("Sincronización vertical", &"video", &"vsync")
 	_set_row("Límite de cuadros", &"video", &"max_fps", [[30, "30"], [60, "60"], [120, "120"], [144, "144"], [0, "Sin límite"]])
 	_slider_row("Campo de visión", &"video", &"fov", 65.0, 110.0, 1.0, func(v: float) -> String: return "%d°" % roundi(v))
@@ -121,6 +175,7 @@ func _tab_audio() -> void:
 
 func _tab_accesibilidad() -> void:
 	_bool_row("Subtítulos y avisos sonoros", &"accessibility", &"subtitles", "Muestra lo que dicen y de dónde vienen los ataques que no ves.")
+	_scale_row()
 	_slider_row("Tamaño del texto", &"accessibility", &"text_size", 0.8, 1.5, 0.1, _pct)
 	_slider_row("Sacudidas de cámara", &"accessibility", &"shake", 0.0, 1.0, 0.1, _pct)
 	_slider_row("Destellos", &"accessibility", &"flashes", 0.0, 1.0, 0.1, _pct)
@@ -138,6 +193,13 @@ func _tab_juego() -> void:
 	_bool_row("Penalidad al morir", &"gameplay", &"death_penalty", "Perdés la mitad de los recursos sin asegurar.")
 	_bool_row("Consejos de tutorial", &"gameplay", &"tutorials")
 	_bool_row("Números de daño", &"gameplay", &"damage_numbers")
+	_list.add_child(UiKit.title("Interfaz"))
+	_list.add_child(UiKit.rule())
+	_set_row("Ocultar la interfaz", &"gameplay", &"hud_hide", [["siempre", "Siempre visible"], ["explorar", "Al explorar"], ["minimo", "Mínimo"]],
+		"Fuera de combate se apagan la vida, las técnicas y el radar. Vuelven solos.")
+	_scale_row()
+	var mover := UiKit.button("Mover HUD", move_hud.bind(true))
+	_row("Ubicación de la interfaz", mover, "Arrastrá y cambiá el tamaño de cada bloque.")
 	_list.add_child(UiKit.title("Marcadores"))
 	_list.add_child(UiKit.rule())
 	_bool_row("Marcas sobre gente y objetivos", &"gameplay", &"quest_markers")
@@ -150,6 +212,10 @@ func _tab_juego() -> void:
 	_bool_row("El radar gira con vos", &"gameplay", &"radar_rotates", "En «No», el norte queda arriba.")
 	_bool_row("Enemigos en el radar", &"gameplay", &"radar_enemies")
 	_slider_row("Opacidad del radar", &"gameplay", &"radar_opacity", 0.4, 1.0, 0.1, _pct)
+
+## Una lista y no una barra: cambiar la escala mientras arrastrás te mueve la barra de abajo del mouse.
+func _scale_row() -> void:
+	_set_row("Escala de la interfaz", &"accessibility", &"ui_scale", [[0.8, "80 %"], [0.9, "90 %"], [1.0, "100 %"], [1.1, "110 %"], [1.2, "120 %"], [1.3, "130 %"]])
 
 func _tab_controles() -> void:
 	_set_row("Tecla Shift", &"controls", &"shift_mode", [["esquivar", "Esquivar (%s corre)" % SettingsService.spare_key.substr(2)], ["correr", "Correr (%s esquiva)" % SettingsService.spare_key.substr(2)]])

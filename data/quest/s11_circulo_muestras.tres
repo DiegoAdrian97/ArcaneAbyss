@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_24trf"]
 script = ExtResource("2_yq8gp")
 id = &"juntar"
-text = "Juntá tres muestras"
+text = "Juntá muestras de las grietas de las afueras antes de que las tapen"
 type = &"interact"
 target = &"muestra_grieta"
 count = 3
@@ -16,7 +16,7 @@ marker = &"grieta_1"
 [sub_resource type="Resource" id="Resource_yq8gp"]
 script = ExtResource("2_yq8gp")
 id = &"informar"
-text = "Llevale los frascos a Selene"
+text = "Llevale las muestras a Selene para que las estudie"
 type = &"interact"
 target = &"charla_selene_muestras"
 effects = Array[Dictionary]([{

@@ -12,6 +12,8 @@ var empty_glyph: StringName
 var accepts: Callable
 var dropped: Callable
 var drag_id: Dictionary = {}
+## Mejora real para la clase: se marca con una flecha.
+var recommended := false
 
 func _init(px := 92.0) -> void:
 	custom_minimum_size = Vector2(px, px)
@@ -20,13 +22,16 @@ func _init(px := 92.0) -> void:
 
 func _draw() -> void:
 	var r := Rect2(Vector2.ZERO, size)
-	draw_rect(r.grow(-1), Color(UiKit.OBSIDIAN, 0.9))
 	var c := size / 2.0
 	if item == null:
-		draw_polyline([Vector2(size.x - 14, 1), Vector2(1, 1), Vector2(1, size.y - 1), size - Vector2.ONE, Vector2(size.x - 1, 9)], Color(UiKit.BRASS_DIM, 0.55), 1.0)
-		if empty_glyph != &"":
+		# Vacío: apenas un hueco, para que lo que hay se lea primero.
+		var slotted := empty_glyph != &""
+		draw_rect(r.grow(-1), Color(UiKit.OBSIDIAN, 0.8 if slotted else 0.35))
+		draw_polyline([Vector2(size.x - 14, 1), Vector2(1, 1), Vector2(1, size.y - 1), size - Vector2.ONE, Vector2(size.x - 1, 9)], Color(UiKit.BRASS_DIM, 0.5 if slotted else 0.18), 1.0)
+		if slotted:
 			UiGlyphs.stroke(self, UiGlyphs.ITEMS.get(empty_glyph, []), c, size.x * 0.27, Color(UiKit.BRASS_DIM, 0.6), 2.0)
 	else:
+		draw_rect(r.grow(-1), Color(UiKit.OBSIDIAN, 0.9))
 		var color: Color = UiKit.RARITY.get(item.rarity, UiKit.BONE)
 		draw_rect(r.grow(-5), Color(color, 0.11))
 		UiGlyphs.item(self, item.definition(), c, size.x * 0.3, color.lerp(UiKit.BONE, 0.55))
@@ -46,6 +51,11 @@ func _draw() -> void:
 		if item.definition() and item.definition().slot != &"" and item.required_level() > GameSession.character.level:
 			draw_rect(r.grow(-5), Color(UiKit.BAD, 0.16))
 			draw_string(f, Vector2(9, UiKit.fs(17) + 4), "nv %d" % item.required_level(), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(17), UiKit.BAD)
+		if recommended:
+			var tip := Vector2(14, 15)
+			draw_circle(tip + Vector2(0, 2), 11, UiKit.OBSIDIAN)
+			draw_polyline([tip + Vector2(-6, 3), tip + Vector2(0, -4), tip + Vector2(6, 3)], UiKit.GOOD, 3.0, true)
+			draw_polyline([tip + Vector2(-6, 9), tip + Vector2(0, 2), tip + Vector2(6, 9)], UiKit.GOOD, 3.0, true)
 		if item.broken():
 			draw_polyline([Vector2(10, size.y - 10), Vector2(size.x * 0.4, size.y * 0.55), Vector2(size.x * 0.55, size.y * 0.62), Vector2(size.x - 12, 14)], UiKit.BAD, 2.0, true)
 	if has_focus():

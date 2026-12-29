@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.66, 0.76, 0.89, 1)
+metallic = 0.72
+roughness = 0.28
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(0.76, 0.45, 0.16, 1)
+metallic = 0.58
+
+[sub_resource type="StandardMaterial3D" id="grip"]
+albedo_color = Color(0.14, 0.055, 0.09, 1)
+
+[sub_resource type="CylinderMesh" id="blade"]
+material = SubResource("steel")
+top_radius = 0.001
+bottom_radius = 0.042
+height = 0.34
+radial_segments = 4
+rings = 0
+
+[sub_resource type="CylinderMesh" id="handle"]
+material = SubResource("grip")
+top_radius = 0.016
+bottom_radius = 0.018
+height = 0.16
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="guard"]
+material = SubResource("gold")
+size = Vector3(0.032, 0.024, 0.136)
+
+[sub_resource type="SphereMesh" id="cap"]
+material = SubResource("gold")
+radius = 0.024
+height = 0.048
+
+[node name="Daga" type="Node3D"]
+
+[node name="Hoja" type="MeshInstance3D" parent="."]
+mesh = SubResource("blade")
+position = Vector3(0, 0.254, 0)
+scale = Vector3(0.22, 1, 1)
+
+[node name="Empunadura" type="MeshInstance3D" parent="."]
+mesh = SubResource("handle")
+
+[node name="Guarda" type="MeshInstance3D" parent="."]
+mesh = SubResource("guard")
+position = Vector3(0, 0.08, 0)
+
+[node name="Pomo" type="MeshInstance3D" parent="."]
+mesh = SubResource("cap")
+position = Vector3(0, -0.08, 0)

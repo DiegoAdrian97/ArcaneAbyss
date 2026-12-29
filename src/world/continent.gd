@@ -8,7 +8,7 @@ signal region_ready(id: StringName)
 
 const FAR_LAND := "res://assets/regions/continente/lejos.scn"
 const TICK := 0.2
-const BUDGET := 1.5 ## ms por cuadro para sumar pedazos de la vecina
+const BUDGET := 0.09 ## parte del cuadro para sumar pedazos de la vecina: a pocos fps no se eterniza
 const SIDES := {&"N": Vector3(0, 0, -1), &"S": Vector3(0, 0, 1), &"O": Vector3(-1, 0, 0), &"E": Vector3(1, 0, 0)}
 const MARGIN := 4.0 ## metros adentro de la otra región para que cuente como haber cruzado
 const EDGE := 7.0 ## Hasta dónde se puede volar antes del borde de tierra.
@@ -21,6 +21,7 @@ var _tick := 0.0
 ## Arma la región que viene. Hilo propio: en los del motor, esperando al dibujo, dejaba sin lugar al pasto y se trababa todo.
 var _worker: Thread
 var _coming: Array[Region] = []
+static var _built: Array[RegionDefinition] = []
 static var _orphans: Dictionary[Thread, Array] = {} ## hilo -> regiones que nadie espera
 var _loose: Array[Array] = [] ## [nodo, padre] que todavía no entraron
 var _walls: Array[StaticBody3D] = []
@@ -31,11 +32,11 @@ static func origin_of(id: StringName) -> Vector3:
 
 ## Las que existen en esta versión, con su lugar en el mapa.
 static func built() -> Array[RegionDefinition]:
-	var out: Array[RegionDefinition] = []
-	for def: RegionDefinition in Database.all(&"region"):
-		if def.scene_path != "" and ResourceLoader.exists(def.scene_path):
-			out.append(def)
-	return out
+	if _built.is_empty():
+		for def: RegionDefinition in Database.all(&"region"):
+			if def.scene_path != "" and ResourceLoader.exists(def.scene_path):
+				_built.append(def)
+	return _built
 
 ## Región que contiene ese punto ("" = tierra de nadie).
 static func at(pos: Vector3) -> StringName:
@@ -109,6 +110,10 @@ func _bring(def: RegionDefinition) -> void:
 		return
 	# Lo que comparten las regiones se carga acá: los hilos no pueden pelearse por esas cachés.
 	for species: String in Vegetation.SPECIES:
+		if not Vegetation._models.has(species):
+			await _load(Vegetation.DIR + species + ".glb")
+			if not is_inside_tree():
+				return
 		Vegetation.model(species)
 		await get_tree().process_frame
 		if not is_inside_tree():
@@ -141,8 +146,19 @@ func _bring(def: RegionDefinition) -> void:
 	for file in ResourceLoader.list_directory(LOOT):
 		if file.ends_with(".glb"):
 			paths.append(LOOT + file)
+	# Solapar E/S de modelos únicos, con un máximo de tres solicitudes simultáneas.
+	var unique := {}
 	for path in paths:
-		await _load(path)
+		if path != "" and not _held.has(path) and ResourceLoader.exists(path):
+			unique[path] = true
+	paths.assign(unique.keys())
+	for i in paths.size():
+		if i == 0:
+			for j in mini(3,paths.size()):
+				ResourceLoader.load_threaded_request(paths[j])
+		elif i+2 < paths.size():
+			ResourceLoader.load_threaded_request(paths[i+2])
+		await _load(paths[i],true)
 		if not is_inside_tree():
 			return
 	for n in people:
@@ -151,7 +167,7 @@ func _bring(def: RegionDefinition) -> void:
 	for p in region.get_children():
 		region.remove_child(p)
 		parts.append([p, region])
-		if p.get_script() == null:
+		if p.get_script() == null or p is Terrain or p is Vegetation:
 			for piece in p.get_children():
 				p.remove_child(piece)
 				parts.append([piece, p])
@@ -163,12 +179,14 @@ func _bring(def: RegionDefinition) -> void:
 	parts.reverse()
 	while not parts.is_empty():
 		var start := Time.get_ticks_usec()
-		while not parts.is_empty() and Time.get_ticks_usec() - start < BUDGET * 1000.0:
+		var budget_us := clampf(get_process_delta_time() * 1e6 * BUDGET, 1500.0, 5000.0)
+		while not parts.is_empty() and Time.get_ticks_usec() - start < budget_us:
 			var next: Array = parts.pop_back()
 			var node: Node = next[0]
 			node.owner = null
 			(next[1] as Node).add_child(node)
-			MaterialLibrary.apply(node)
+			if not next[1] is Vegetation:
+				MaterialLibrary.apply(node)
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return
@@ -176,15 +194,17 @@ func _bring(def: RegionDefinition) -> void:
 	add(region)
 
 ## Del disco a la memoria sin frenar el cuadro; queda guardado mientras viva el continente.
-func _load(path: String) -> void:
+func _load(path: String, requested := false) -> void:
 	if path == "" or _held.has(path) or not ResourceLoader.exists(path):
 		return
-	ResourceLoader.load_threaded_request(path)
+	if not requested and ResourceLoader.load_threaded_request(path) != OK:
+		return
 	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return
-	_held[path] = ResourceLoader.load_threaded_get(path)
+	if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_LOADED:
+		_held[path] = ResourceLoader.load_threaded_get(path)
 
 func _physics_process(delta: float) -> void:
 	_tick -= delta
@@ -194,6 +214,22 @@ func _physics_process(delta: float) -> void:
 	var p := GameSession.player
 	if not is_instance_valid(p):
 		return
+	# La vegetación de regiones fuera del plano lejano conserva sus lotes y deja de actualizarse.
+	var view := clampf(float(SettingsService.get_value(&"video", &"view_distance")), 240, 600)
+	for region: Region in regions.values():
+		var offset := (p.global_position - region.global_position).abs()
+		var gap := maxf(offset.x, offset.z) - region.half
+		var foliage := region.get_node_or_null(^"Vegetation") as Node3D
+		if not foliage:
+			continue
+		if gap > view + 105 and foliage.visible and not foliage.has_meta(&"suspendida"):
+			foliage.set_meta(&"suspendida", foliage.process_mode)
+			foliage.hide()
+			foliage.process_mode = Node.PROCESS_MODE_DISABLED
+		elif gap < view + 75 and foliage.has_meta(&"suspendida"):
+			foliage.process_mode = int(foliage.get_meta(&"suspendida")) as Node.ProcessMode
+			foliage.remove_meta(&"suspendida")
+			foliage.show()
 	var here := at(p.global_position)
 	var off := (p.global_position - origin_of(GameSession.world.region)).abs()
 	if here != &"" and here != GameSession.world.region and regions.has(here) and maxf(off.x, off.z) > Region.half_of(GameSession.world.region) + MARGIN:

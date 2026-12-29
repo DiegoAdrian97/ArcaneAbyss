@@ -262,6 +262,8 @@ func water(pools: Array = []) -> void:
 			var next := Vector2(line[mini(k + 1, line.size() - 1)][0], line[mini(k + 1, line.size() - 1)][1])
 			var prev := Vector2(line[maxi(k - 1, 0)][0], line[maxi(k - 1, 0)][1])
 			var ahead := (next - prev).normalized()
+			if k % 4 == 0:
+				voice.flow.append(ahead)
 			var level := float(line[k][2]) - 0.05
 			# At a waterfall the ribbon ends at the lip and starts again below: the falling sheet joins them.
 			var broken := k > 0 and float(line[k - 1][2]) - float(line[k][2]) > 1.2

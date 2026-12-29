@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_446j4"]
 script = ExtResource("2_n8vln")
 id = &"campamento"
-text = "Buscá el campamento de Nara, al noroeste"
+text = "Buscá el campamento de Nara, al noroeste, porque hace tres días que no vuelve"
 type = &"reach"
 target = &"campamento_nara"
 marker = &"campamento_nara"
@@ -14,7 +14,7 @@ marker = &"campamento_nara"
 [sub_resource type="Resource" id="Resource_n8vln"]
 script = ExtResource("2_n8vln")
 id = &"encontrar"
-text = "Hablá con Nara"
+text = "Hablá con Nara en su campamento para ver cómo está"
 type = &"interact"
 target = &"charla_nara_herida"
 marker = &"nara"
@@ -22,7 +22,7 @@ marker = &"nara"
 [sub_resource type="Resource" id="Resource_4hmbd"]
 script = ExtResource("2_n8vln")
 id = &"defender"
-text = "Espantá lo que la tenía rodeada"
+text = "Espantá a los acechadores que rodean el campamento de Nara"
 type = &"kill"
 target = &"acechador"
 count = 2
@@ -31,7 +31,7 @@ marker = &"campamento_nara"
 [sub_resource type="Resource" id="Resource_qvca5"]
 script = ExtResource("2_n8vln")
 id = &"decidir"
-text = "Elegí lo que te ofrece Nara"
+text = "Elegí en el campamento lo que te ofrece Nara como agradecimiento"
 type = &"choice"
 options = Array[Dictionary]([{
 "effects": [],

@@ -13,6 +13,9 @@ const COLS := 10
 
 
 func _ready() -> void:
+	if not Engine.is_editor_hint() and height >= 10 and half >= 2.3 and Region.id_of(self) == &"valle":
+		reach = 6.4
+		_grotto()
 	_sheet(0.0, 1.0, 1.0, 0.0)
 	_sheet(-0.35, 0.86, 0.8, 0.37)
 	_mist()
@@ -125,3 +128,36 @@ func _mist() -> void:
 		p.draw_pass_1 = q
 		p.position = Vector3(0, 0.15, fall.z)
 		add_child(p)
+
+func _rock(size: Vector3,base: Vector3,stone := "roca") -> void:
+	var block := Props.solid(size)
+	block.position = base
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	Props.part(block,mesh,stone,Vector3.UP*size.y*0.5)
+	add_child(block)
+
+func _grotto() -> void:
+	# La boca queda delante del talud, cubierta por el salto.
+	_rock(Vector3(5.0,1.65,5.25),Vector3(0,-1.5,-2.85),"piedra_rustica")
+	for i in 7:
+		_rock(Vector3(2.45,1.48-i*0.18,0.55),Vector3(0,-1.5,-5.74-i*0.54),"piedra_rustica")
+	for side in [-1,1]:
+		_rock(Vector3(1.2,3.8,5.0),Vector3(side*2.14,0,-2.72))
+		for i in 5:
+			var stone := Props.ball(1.0)
+			stone.radial_segments = 8
+			stone.rings = 4
+			Props.part(self,stone,"roca",Vector3(side*2.4,1.45,-0.6-i*0.99),Vector3(0.1,i*0.7,0.1))
+			(get_child(-1) as Node3D).scale = Vector3(1.1,2.3,1.1)
+	_rock(Vector3(5.6,1.15,5.0),Vector3(0,3.1,-2.5))
+	for i in 9:
+		Props.part(self,Props.drum(0.3,0.015,0.35+0.12*(i%4)),"roca",Vector3(i*0.54-2.16,3.0,-4.7))
+	var treasure := Chest.new()
+	treasure.uid = StringName("valle/gruta_%d_%d"%[roundi(position.x),roundi(position.z)])
+	treasure.tier = "oculto"
+	treasure.level = maxi(9,GameSession.character.level) if GameSession.character else 9
+	treasure.position = Vector3(0,0.15,-1.55)
+	treasure.rotation.y = PI
+	add_child(treasure)
+	add_child(Props.light(Color("63c6cb"),1.6,4.8,Vector3(0,2.4,-2.4)))

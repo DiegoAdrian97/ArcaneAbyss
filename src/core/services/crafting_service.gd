@@ -118,6 +118,24 @@ static func craft(recipe_id: StringName, station: StringName = &"", rng: RandomN
 	QuestService.notify(&"craft", r.output_item if r.output_item != &"" else r.id, 1, [r.id])
 	return &""
 
+static func runes(it: ItemInstance) -> Array:
+	match it.definition().slot:
+		&"arma_principal": return [&"dano_arma_pct", &"poder_magico"]
+		&"arma_secundaria": return [&"dano_arma_pct", &"critico_dano"] if it.definition().category == &"daga" else [&"armadura", &"vida_max"]
+		&"torso", &"botas", &"manos", &"piernas", &"cabeza", &"hombros", &"cintura": return [&"armadura", &"vida_max"]
+	return []
+
+static func enchant(uid: String, stat: StringName) -> StringName:
+	var it := InventoryService.find(uid)
+	if not it or stat not in runes(it) or stat == it.enchant:
+		return &"no_existe"
+	if not GameSession.spend_resources({&"oro": 50 + it.level * 5}):
+		return &"recursos"
+	it.enchant = stat
+	add_profession_xp(&"encantamiento", 12)
+	_notify_item(uid)
+	return &""
+
 static func upgrade(uid: String) -> StringName:
 	var it := InventoryService.find(uid)
 	if it == null or it.definition().slot == &"":

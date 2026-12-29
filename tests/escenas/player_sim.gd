@@ -83,6 +83,37 @@ func flat_speed() -> float:
 
 # --- Movimiento ---
 
+func case_class_dash() -> void:
+	GameSession.character.level = 40
+	player.caster.free_mode = true
+	for entry in [["Asesino", 5, 5.0, 1.5], ["Asesino", 15, -4.0, 0.8], ["Ninja", 6, 3.5, 4.0], ["Ninja", 16, 0.0, 4.0]]:
+		GameSession.character.hero_class = entry[0]
+		player.combatant.hero_class = entry[0]
+		await place(Vector3(5, 0.05, 12))
+		var key := SpellFactory.Kit.key(entry[0], entry[1]).split(".")
+		var s := SpellFactory.build(key[0], key[1], key[2], player.combatant)
+		var at := player.global_position
+		ok(player.caster.cast(s, player.eye_position(), Vector3.FORWARD), "activar " + s.name)
+		ok(is_equal_approx(player.combatant.procs.get(&"velo_ninja", 0.0) - player.combatant.clock, entry[3]), "sigilo " + s.name)
+		await step(0.4)
+		var travel := player.global_position - at
+		ok(absf(travel.z + entry[2]) < 0.15 and absf(travel.x - s.dash.x) < 0.15, "%s recorrido %s" % [s.name, travel])
+
+func case_dash_collision() -> void:
+	var wall := StaticBody3D.new()
+	var collider := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(4, 4, 0.1)
+	collider.shape = box
+	wall.add_child(collider)
+	arena.add_child(wall)
+	wall.global_position = Vector3(5, 1, 10)
+	await place(Vector3(5, 0.05, 12))
+	player.combatant.hero_class = "Asesino"
+	player.start_dash(Vector2(0, 5))
+	await step(0.35)
+	ok(player.global_position.z > 10 and player.global_position.z < 11, "la pared detiene el avance")
+
 func case_speed() -> void:
 	await place(Vector3(5, 0.05, 12))
 	cmd.move = Vector2(0, 1)
@@ -160,7 +191,7 @@ func case_combo() -> void:
 	await equip(&"arma_principal", &"espada_hierro")
 	await place(Vector3(0, 0.05, -0.6))
 	var base: float = player.combatant.stats.get_stat(&"dano_arma")
-	player.combatant.stats.add_mod(&"sim_combo", &"mana_regen", -6.0)
+	player.combatant.stats.add_mod(&"sim_combo", &"mana_regen", -player.combatant.stats.get_stat(&"mana_regen"))
 	player.combatant.mana = 0.0
 	await press(PlayerCommand.ATTACK)
 	await step(0.2)
@@ -225,7 +256,7 @@ func case_staff() -> void:
 	await step(0.8)
 	ok(hits.size() >= 1 and hits[0] >= 25.0, "daño base 25 (+poder): %s" % [hits])
 	hits.clear()
-	player.combatant.stats.add_mod(&"sim", &"mana_regen", -6.0)
+	player.combatant.stats.add_mod(&"sim", &"mana_regen", -player.combatant.stats.get_stat(&"mana_regen"))
 	player.combatant.mana = 0.0
 	await press(PlayerCommand.ATTACK)
 	await step(1.0)

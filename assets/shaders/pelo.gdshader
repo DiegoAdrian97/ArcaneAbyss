@@ -16,6 +16,15 @@ instance uniform vec2 tapa : instance_index(5) = vec2(9.0, 0.0);
 varying vec3 hebra;
 varying float veta;
 
+uniform bool mechones = false;
+void vertex() {
+	if (mechones) {
+		float phase = TIME * 2.9 + MODEL_MATRIX[3].z * 0.64 + UV2.x * 8.0;
+		float weight = COLOR.r * COLOR.r * (1.0 - smoothstep(10.0, 24.0, length(MODELVIEW_MATRIX[3].xyz)));
+		VERTEX.xz += vec2(sin(phase), 0.54 * cos(phase * 1.35)) * (0.006 * weight);
+	}
+}
+
 void fragment() {
 	if (UV2.y > tapa.x - tapa.y * UV2.x || (IN_SHADOW_PASS && COLOR.b > 0.999)) {
 		discard; // lo que va adentro del sombrero; y los mechones de la cara no rayan la piel con su sombra

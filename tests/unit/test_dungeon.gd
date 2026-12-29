@@ -1,5 +1,93 @@
 extends "res://tests/test_case.gd"
 
+func cleanup() -> void:
+	# Las arenas se destruyen antes de que terminen los avisos sonoros.
+	for sound in AudioService.get_children():
+		if sound is AudioStreamPlayer3D and sound.stream is AudioStreamWAV:
+			sound.stop()
+			sound.queue_free()
+	super()
+
+func test_tower() -> void:
+	GameSession.character.level = 100
+	Expedition.start(&"estrato_1", 1, [], 321, &"", 3, false, true)
+	var first := Expedition.current_scale()
+	Expedition.extract()
+	eq(Expedition.next_floor(), 1, "Salir sin jefe")
+	Expedition.start(&"estrato_1", 1, [], 321, &"", 3, false, true)
+	GameSession.world.expedition[&"victory"] = true
+	Expedition.extract()
+	eq(Expedition.next_floor(), 2, "Piso conquistado")
+	ok(Expedition.scaling(2, 1, 3) > first, "Escala")
+	eq(Expedition.current_scale(), 1.0, "Exterior")
+
+func test_weekly_run() -> void:
+	var weekly := Expedition.weekly()
+	Expedition.start(&"estrato_1", 1, [weekly], 321, &"", 2, true)
+	eq(Expedition.tier(), 2, "Pesadilla")
+	ok(Expedition.reward_mult() >= 1.75, "multiplicador")
+	GameSession.world.expedition[&"victory"] = true
+	Expedition.extract()
+	eq(InventoryService.count_of(&"sello_cenit"), 1, "sello")
+	Expedition.start(&"estrato_1", 1, [weekly], 442, &"", 1)
+	EventBus.player_died.emit()
+	GameSession.world.expedition[&"victory"] = true
+	Expedition.extract()
+	eq(GameSession.character.stats_log[&"runs"][0][3], 1, "muerte registrada")
+	eq(InventoryService.count_of(&"sello_cenit"), 1, "sin duplicar premio")
+	eq(Expedition.tier(), 0, "restaurar dificultad")
+
+func test_star_eater() -> void:
+	var room := Node3D.new()
+	tree.root.add_child(room)
+	_nodes.append(room)
+	var boss := EnemyFactory.spawn(&"devorador_estrellas", 10, Vector3.ZERO, {"parent":room}) as Boss
+	var hero := actor(Combatant.Faction.PLAYER, 500, Vector3(2,0,1))
+	boss.start_fight(hero)
+	eq(boss.get("plates").size(), 4, "plataformas")
+	for i in 3:
+		boss.combatant.health = boss.combatant.max_health() * (0.75 - 0.25 * i)
+		boss.tick_extra(1.5)
+		eq(boss.phase, i + 2, "fase")
+		if i == 0:
+			ok(is_instance_valid(boss.get("core")), "núcleo")
+	eq(boss.get("plates").size(), 0, "derrumbe")
+	boss.reset_fight()
+	eq(boss.phase, 1, "reinicio")
+
+func test_outdoor_sites_and_river() -> void:
+	var events := (load("res://src/world/outdoor_events.gd") as GDScript).new() as Node3D
+	tree.root.add_child(events)
+	_nodes.append(events)
+	events.call("_ruin", Vector3.ZERO, 3)
+	events.call("_ruin", Vector3(20,0,0), 5)
+	var cave := events.get_child(0)
+	var wall := cave.find_children("*", "SecretWall", false, false)
+	ok(not wall.is_empty(), "entrada oculta")
+	var river := RiverVoice.new()
+	river.points = PackedVector3Array([Vector3(0,3,0), Vector3(0,2,4)])
+	events.add_child(river)
+	ok(river.current_at(Vector3.ZERO).z > 0.9, "corriente en escena existente")
+	var land := Region.new()
+	GameSession.world.day = 22
+	GameSession.world.hour = 12
+	events.call("_seasonal_weather", land)
+	eq(GameSession.world.weather, &"nieve", "invierno")
+	land.free()
+
+func test_lunar_boss() -> void:
+	var room := Node3D.new()
+	tree.root.add_child(room)
+	_nodes.append(room)
+	var boss := EnemyFactory.spawn(&"coloso_lunar", 10, Vector3.ZERO, {"parent":room}) as BossColoso
+	var hero := actor(Combatant.Faction.PLAYER, 500, Vector3(2,0,1))
+	boss.start_fight(hero)
+	ok(boss.intact_plates() > 0, "placas del vigía")
+	boss.combatant.health = boss.combatant.max_health() * 0.74
+	boss.tick_extra(1.5)
+	eq(boss.phase, 2, "marea lunar")
+	boss.reset_fight()
+
 func test_crypt_500_seeds() -> void:
 	_many(&"cripta", 500)
 

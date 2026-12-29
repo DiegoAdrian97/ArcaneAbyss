@@ -15,6 +15,42 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 	watch(target)
 	var shatter := target.has_status(&"congelado")
 	var m := mult * (SHATTER_BONUS if shatter else 1.0)
+	match spec.path:
+		"Destripador":
+			if spec.technique == "execute" and target.has_status(&"sangrado"):
+				m *= 1.35
+		"Piromante":
+			if spec.element == &"fuego" and target.has_status(&"quemado"):
+				m *= 1.25
+		"Criomante":
+			if shatter and spec.technique == "nova":
+				m *= 2.0 / SHATTER_BONUS
+	var points := 0
+	var mark := &""
+	var expiry := &""
+	if spec.role == "Asesino" and src:
+		mark = StringName("corte_%d" % src.uid)
+		expiry = StringName("corte_fin_%d" % src.uid)
+		if target.clock < target.procs.get(expiry, 0.0):
+			points = int(target.procs.get(mark, 0))
+		if spec.technique == "execute":
+			m *= 1.0 + 0.35 * points
+	match spec.role:
+		"Asesino":
+			if target.health < target.max_health() * 0.35:
+				m *= 1.25
+		"Ninja":
+			if target.health > target.max_health() * 0.85:
+				m *= 1.3
+		"Mentalista":
+			if target.clock < target.procs.get(&"fractura_mental", 0.0):
+				m *= 1.25
+	if spec.effect == "finish" and target.health < target.max_health() * 0.35:
+		m *= 2.0
+	if spec.technique == "stun" and target.has_status(&"sangrado"):
+		m *= 1.35
+	if spec.technique == "execute" and target.has_status(&"envenenado"):
+		m *= 1.4
 	var tags: Array = opts.get("tags", [])
 	if src and src.stats.has_flag(&"leg_mit_invierno") and spec.element == &"fuego":
 		m *= 1.0 - LegendaryHooks.param(src, &"leg_mit_invierno", "fuego") / 100.0
@@ -29,6 +65,8 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 	dir.y = 0.0
 	h.direction = dir.normalized()
 	h.knockback = float(opts.get("knockback", KNOCKBACK.get(spec.element, 0.0)))
+	if spec.effect == "push":
+		h.knockback += 5.0
 	var pull: Vector3 = opts.get("pull_to", from)
 	h.position = pull if spec.element == &"gravedad" else target.aim_point()
 	if src and src.stats.has_flag(&"leg_mit_invierno") and spec.element != &"hielo":
@@ -37,10 +75,59 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 	var r := target.receive(h)
 	if r.dodged or r.parried:
 		return r
+	if src and r.final > 0:
+		if spec.technique == "seed":
+			src.procs[&"semilla"] = src.clock + 6.0
+		elif spec.technique == "roar" and spec.path == "Tanque":
+			target.procs[&"rugido"] = target.clock + 5.0
+	if src and not r.killed and r.final > 0:
+		if spec.path == "Alquimista oscuro" and target.has_status(&"envenenado"):
+			target.procs[&"toxina_debil"] = target.clock + 5.0
+		if spec.path == "Dominador" and spec.effect == "illusion":
+			var spread := 0
+			for other in MagicUtil.hostiles(src.faction, target.world_position(), 5.0):
+				if other != target and not other.boss and other.body() is Enemy:
+					(other.body() as Enemy).mind_control(false)
+					spread += 1
+					if spread >= 3:
+						break
+		if spec.path == "Gravitatorio" and spec.effect in ["lift", "illusion"]:
+			for other in MagicUtil.hostiles(src.faction, target.world_position(), 6.0).slice(0, 8):
+				MagicUtil.pull_to(other, target.world_position(), 3.0)
+	if mark != &"" and r.final > 0 and not spec.victims.has(target.uid):
+		spec.victims[target.uid] = true
+		if spec.technique in ["cut", "ricochet", "toxin"]:
+			target.procs[mark] = float(mini(3, points + 1))
+			target.procs[expiry] = target.clock + 7.0
+		elif spec.technique in ["fang", "execute"] and points > 0:
+			target.procs.erase(mark)
+			target.procs.erase(expiry)
+			if spec.technique == "fang":
+				src.heal(src.max_health() * 0.03 * points)
+	if spec.technique == "pulse" and src and r.final > 0 and not r.killed and target.body() is Enemy:
+		var enemy := target.body() as Enemy
+		var reaction := enemy.break_control()
+		if reaction == "slam":
+			target.apply_status(&"aturdido", 1.2, 1.0, src)
+			SpellVfx.pulse(spec, target.world_position(), 2.0)
+		elif reaction == "panic":
+			SpellVfx.pulse(spec, target.world_position(), 5.0)
+			for nearby in MagicUtil.hostiles(src.faction, target.world_position(), 5.0).slice(0, 6):
+				if not nearby.boss:
+					nearby.apply_status(&"aturdido", 1.5, 1.0, src)
+		elif spec.combo == "lift" and spec.effect not in ["lift", "illusion"]:
+			enemy.mind_control(true)
+	if spec.role == "Mentalista" and spec.effect in ["lift", "illusion"] and r.final > 0 and not r.killed:
+		target.procs[&"fractura_mental"] = target.clock + 5.0
+	if spec.effect == "slow" and spec.physical and not target.boss:
+		target.procs[&"lesion"] = target.clock + 3.0
+	if spec.effect in ["lift","illusion"] and not r.killed and target.body() is Enemy:
+		(target.body() as Enemy).mind_control(spec.effect == "lift")
 	if target.faction != Combatant.Faction.PLAYER:
 		SpellVfx.body_hit(spec.element, target.body())
 	if src and spec.refund > 0.0 and r.final > 0.0:
-		src.restore_mana(src.max_mana() * spec.refund / 100.0)
+		if src.hero_class != "Druida":
+			src.restore_mana(src.max_mana() * spec.refund / 100.0)
 		spec.refund = 0.0
 		spec.basic = false
 	if spec.element == &"gravedad" and not r.killed:

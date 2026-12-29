@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"orden_mentalista"
+display_name = "Mente infinita"
+description = "Clase · Mentalista"
+gear = true
+kind = &"mezcla"
+min_level = 4
+pieces = Array[StringName]([&"orden_mentalista_torso", &"orden_mentalista_manos", &"orden_mentalista_piernas", &"orden_mentalista_botas"])
+bonuses = {2: {&"mana_max": 6.0}, 4: {&"reduccion_enfriamiento": 12.0}}
+texts = {2: "+6 de maná", 4: "+12 % de reducción de recarga"}

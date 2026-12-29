@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_a12_0"]
 script = ExtResource("2_paso")
 id = &"ferro"
-text = "Derrotá al capitán Ferro en el fortín"
+text = "Derrotá al capitán Ferro en el fortín para que deje de cerrar caminos"
 type = &"boss"
 target = &"capitan_ferro"
 hint = "Para de frente. Cuando baja el escudo, pegale. Rodealo si podés."
@@ -15,7 +15,7 @@ marker = &"fortin_desertores"
 [sub_resource type="Resource" id="Resource_a12_1"]
 script = ExtResource("2_paso")
 id = &"estandarte"
-text = "Bajá su estandarte"
+text = "Bajá el estandarte del fortín para que sus desertores se dispersen"
 type = &"interact"
 target = &"estandarte_ferro"
 effects = Array[Dictionary]([{
@@ -28,7 +28,7 @@ marker = &"fortin_desertores"
 [sub_resource type="Resource" id="Resource_a12_2"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Llevale la noticia a Inés"
+text = "Contale a Inés que cayó Ferro y el camino quedó libre"
 type = &"interact"
 target = &"charla_ines_ferro"
 marker = &"ines"

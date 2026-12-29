@@ -58,5 +58,5 @@ void fragment() {
 		c = mix(vec3(0.0, 0.0, 0.012), col_mid * boost, rim) + col_core * boost * pow(rim, 4.0) * n * 2.0;
 	}
 	ALBEDO = c;
-	ALPHA = a * fade;
+	ALPHA = a * fade * near_fade(-VERTEX.z);
 }

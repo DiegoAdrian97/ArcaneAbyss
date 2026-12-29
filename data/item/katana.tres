@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"katana"
+display_name = "Katana de la luna"
+slot = &"arma_principal"
+category = &"katana"
+icon_path = "res://assets/textures/iconos/espada_hierro.png"
+base_stats = Dictionary[StringName, float]({&"dano_arma":13.0})
+model_path = "res://assets/models/armas/katana.tscn"
+weapon_speed = 1.17
+reach = 2.45
+poise = 17.0
+two_handed = false

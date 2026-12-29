@@ -1,5 +1,268 @@
 extends "res://tests/test_case.gd"
 
+func test_advanced_sequences() -> void:
+	var caster := _scene()
+	GameSession.character.hero_class = "Arcano"
+	GameSession.character.level = 40
+	caster.combatant.hero_class = "Arcano"
+	for i in 6:
+		var spec := _spec(SpellFactory.Kit.key("Arcano", i), caster)
+		caster._prepare_combo(spec)
+		eq(GameSession.buffs.has(&"cadencia"), i >= 2, "cadena corta")
+		eq(GameSession.buffs.has(&"impulso"), i == 5, "cadena de velocidad")
+	ok(SpellFactory.Kit.passives("Arcano", 9).is_empty(), "sin adelantar pasiva")
+	eq(SpellFactory.Kit.passives("Arcano", 20).size(), 2, "dos pasivas")
+
+func test_druid_support() -> void:
+	var caster := _scene()
+	var c := caster.combatant
+	GameSession.character.hero_class = "Druida"
+	GameSession.character.level = 20
+	c.hero_class = "Druida"
+	caster.free_mode = true
+	SpellFactory.Kit.select_path("Curación y Soporte")
+	var friend := _dummy(Vector3.RIGHT)
+	friend.faction = P
+	friend.health = 100
+	friend.apply_status(&"envenenado", 4, 1, c)
+	_cast(caster, _spec(SpellFactory.Kit.key("Druida", 1), caster))
+	ok(friend.health > 100 and not friend.has_status(&"envenenado"), "cura y purifica al aliado")
+
+func test_reactions() -> void:
+	var caster := _scene()
+	var c := caster.combatant
+	var i := 0
+	for pair in CombatResolver.PAIRS:
+		var foe := _dummy(Vector3.RIGHT * i * 12.0)
+		i += 1
+		for tag in pair.slice(0, 2):
+			var s := SpellSpec.new()
+			s.key = &"test"
+			s.element = tag if SpellFactory.ELEMENTS.has(tag) else &"fisico"
+			s.damage = 10
+			if tag in [&"agua", &"viento"]:
+				s.catalyst = tag
+			if tag == &"ilusion":
+				s.effect = "illusion"
+			if tag in [&"sangrado", &"veneno"]:
+				s.statuses.append({"id": &"sangrado" if tag == &"sangrado" else &"envenenado", "seconds": 4, "potency": 1})
+			var h := s.make_hit(c)
+			if tag == &"pesado":
+				h.tags.append(&"pesado")
+			foe.receive(h)
+		ok(foe.procs.has(&"reaction_cd"), "reacción " + String(pair[2]))
+		if pair[2] == &"congelacion":
+			ok(foe.has_status(&"congelado"), "congela")
+	_sim(0.6)
+
+func test_resource_classes() -> void:
+	var caster := _scene()
+	var c := caster.combatant
+	var foe := _dummy(Vector3.FORWARD)
+	for role in ["Guerrero", "Druida", "Asesino", "Ninja", "Mentalista", "Arcano"]:
+		c.hero_class = role
+		c.mana = 0
+		c.procs.clear()
+		c.stats.add_mod(&"regen_test", &"mana_regen", 3.0)
+		CombatResolver.tick(c, 5.0)
+		if role in ["Asesino", "Arcano"]:
+			ok(c.mana > 0, role)
+			continue
+		eq(c.mana, 0.0, role)
+		if role in ["Guerrero", "Druida"]:
+			_enemy_hit(foe, c, 10)
+		elif role == "Ninja":
+			c.dodge_time = 0.25
+			c.receive(HitInfo.make(foe, 10, &"fisico", [&"melee"]))
+		else:
+			SpellEffects.hit(c, _spec(SpellFactory.Kit.key("Mentalista", 0), caster), foe)
+		ok(c.mana > 0, "recupera " + role)
+
+func test_combat_paths() -> void:
+	var hero := GameSession.character
+	var caster := _scene()
+	caster.free_mode = true
+	for role: String in SpellFactory.Kit.PATHS:
+		hero.hero_class = role
+		hero.level = 19
+		var choices: Array = SpellFactory.Kit.PATHS[role]
+		ok(not SpellFactory.Kit.select_path(choices[0]), "nivel mínimo")
+		hero.level = 20
+		ok(not SpellFactory.Kit.select_path("Centinela" if role != "Guerrero" else "Sombra"), "clase incorrecta")
+		for path: String in choices:
+			ok(SpellFactory.Kit.select_path(path), path)
+			eq(SpellFactory.Kit.path_for(CharacterState.from_dict(hero.to_dict())), path, "guardar rama")
+			var book := (load("res://scenes/ui/grimorio.tscn") as PackedScene).instantiate()
+			book.setup({"tab":"ramas"})
+			tree.root.add_child(book)
+			ok(book.find_children("*", "Button", true, false).size() >= 2, "comparación")
+			book.free()
+			if role == "Ninja":
+				var veil := _spec(SpellFactory.Kit.key(role, 1), caster)
+				_cast(caster, veil)
+				eq(veil.stealth, 6.0 if path == "Sombra" else 4.0, path)
+				if path == "Maestro de ilusiones":
+					ok(caster.combatant.procs.has(&"sustitucion"), "doble")
+
+func test_class_progression() -> void:
+	for role: String in SpellFactory.Kit.ROLES:
+		var c := CharacterState.new()
+		c.hero_class = role
+		var seen := {}
+		for i in 30:
+			var k := SpellFactory.Kit.key(role, i)
+			seen[k] = true
+			c.level = SpellFactory.Kit.LEVELS[i] - 1
+			ok(not SpellFactory.Kit.allowed(c, k), "bloqueada " + k)
+			c.level += 1
+			ok(SpellFactory.Kit.allowed(c, k), "disponible " + k)
+			var parts := k.split(".")
+			var spec := SpellFactory.build(parts[0], parts[1], parts[2])
+			ok(spec.valid and spec.technique != "" and spec.cooldown > 0, spec.name)
+			eq(spec.role, role, "pasiva")
+			for charge in [true, false]:
+				var clip := ViewmodelPoses.gesture(spec, charge)
+				var data := ViewmodelPoses.lookup(clip)
+				ok(ViewmodelPoses.gestures.has(clip), "gesto propio " + k)
+				var hand := "r" if data.has("r") else "l"
+				var pose := ViewmodelPoses.sample(data[hand], 0.35, ViewmodelPoses.BASE[&""][hand], false)
+				ok(pose[0].is_finite() and pose[1].is_finite(), "pose válida")
+		eq(seen.size(), 30, role)
+		eq(CharacterState.from_dict(c.to_dict()).hero_class, role, "persistencia")
+	eq(SpellFactory.Kit.mastery(100), 1.495, "potencia")
+
+func test_combo_warrior() -> void:
+	var caster := _scene()
+	caster.free_mode = true
+	var c := caster.combatant
+	_dummy(Vector3(0, 0, -2))
+	_dummy(Vector3(1, 0, -2))
+	_cast(caster, _spec(SpellFactory.Kit.key("Guerrero", 0), caster))
+	eq(c.procs.get(&"furia"), 2.0, "furia por víctima")
+	_cast(caster, _spec(SpellFactory.Kit.key("Guerrero", 4), caster))
+	ok(not c.procs.has(&"furia"), "gasta furia")
+	var ring := tree.get_first_node_in_group(&"spell_areas") as SpellArea
+	ok(ring != null and ring.left > 2.6, "giro extendido")
+	if ring:
+		c.body().global_position = Vector3.RIGHT
+		ring.step(0.1)
+		eq(ring.global_position, c.world_position(), "giro móvil")
+
+func test_combo_assassin() -> void:
+	var caster := _scene()
+	var c := caster.combatant
+	c.health = 400
+	var a := _dummy(Vector3.FORWARD)
+	var b := _dummy(Vector3.RIGHT)
+	var key := StringName("corte_%d" % c.uid)
+	for i in 4:
+		SpellEffects.hit(c, _spec(SpellFactory.Kit.key("Asesino", 0), caster), a)
+	eq(a.procs.get(key), 3.0, "límite")
+	SpellEffects.hit(c, _spec(SpellFactory.Kit.key("Asesino", 4), caster), b)
+	ok(a.procs.has(key), "otra víctima")
+	SpellEffects.hit(c, _spec(SpellFactory.Kit.key("Asesino", 2), caster), a)
+	ok(c.health >= 490 and not a.procs.has(key), "canje por vida")
+
+func test_counter_guard() -> void:
+	var caster := _scene()
+	var foe := _dummy(Vector3.FORWARD)
+	var c := caster.combatant
+	_cast(caster, _spec(SpellFactory.Kit.key("Guerrero", 2), caster))
+	_enemy_hit(foe, c, 5)
+	ok(c.procs.has(&"replica"), "contraataque disponible")
+	eq(c.procs.get(&"furia"), 2.0, "furia defensiva")
+
+func test_assassin_opening() -> void:
+	var caster := _scene()
+	caster.free_mode = true
+	var foe := _dummy(Vector3.FORWARD * 2)
+	var casts: Array[SpellSpec] = []
+	caster.cast_done.connect(func(s: SpellSpec): casts.append(s))
+	var cut := _spec(SpellFactory.Kit.key("Asesino", 0), caster)
+	_cast(caster, _spec(SpellFactory.Kit.key("Asesino", 5), caster))
+	foe.receive(HitInfo.make(caster.combatant, 1.0, &"fisico", [&"dot"]))
+	_cast(caster, cut)
+	_cast(caster, cut)
+	ok(is_equal_approx(casts[1].damage, casts[2].damage * 1.5), "sigilo potencia solo la apertura y sobrevive al daño periódico")
+
+func test_smoke() -> void:
+	var caster := _scene()
+	var foe := _dummy(Vector3.FORWARD)
+	_cast(caster, _spec(SpellFactory.Kit.key("Ninja", 1), caster))
+	_sim(1.2)
+	ok(caster.combatant.procs.has(&"velo_ninja") and _dealt(foe) == 0 and caster.combatant.shield == 0, "humo sin daño automático")
+
+func test_combo_ninja() -> void:
+	var caster := _scene()
+	caster.free_mode = true
+	var victim := _dummy(Vector3.FORWARD * 4)
+	var mine := SpellArea.cast(caster.combatant, _spec(SpellFactory.Kit.key("Ninja", 4), caster), victim.world_position(), AHEAD)
+	mine.step(0.1)
+	eq(_dealt(victim), 0.0, "espera")
+	_cast(caster, _spec(SpellFactory.Kit.key("Ninja", 2), caster))
+	ok(mine.is_queued_for_deletion() and _dealt(victim) > 0, "detonación remota")
+
+func test_combo_mind() -> void:
+	var caster := _scene()
+	var victim := _dummy(Vector3.FORWARD * 4)
+	var well := SpellArea.cast(caster.combatant, _spec(SpellFactory.Kit.key("Mentalista", 4), caster), victim.world_position(), AHEAD)
+	well.step(1.0)
+	eq(_dealt(victim), 0.0, "primero reúne")
+	well.step(1.1)
+	ok(_dealt(victim) > 0, "después impacta")
+
+func test_combo_arcane() -> void:
+	var caster := _scene()
+	caster.free_mode = true
+	var casts: Array[SpellSpec] = []
+	caster.cast_done.connect(func(s: SpellSpec): casts.append(s))
+	for i in [0,1,0]:
+		_cast(caster, _spec(SpellFactory.Kit.key("Arcano", i), caster))
+	eq(casts[2].count, casts[0].count + 2, "cadena divide orbe")
+	eq(casts[1].jumps, _spec(SpellFactory.Kit.key("Arcano", 1), caster).jumps + 2, "orbe amplía cadena")
+
+func test_resonance() -> void:
+	var caster := _scene()
+	var c := caster.combatant
+	GameSession.character.hero_class = "Arcano"
+	_group()
+	var ray := _spec(SpellFactory.Kit.key("Arcano", 1), caster)
+	caster.free_mode = true
+	ok(_cast(caster, ray), "sin piezas")
+	_sim(0.5)
+	ok(not c.procs.has(&"resonancia"), "requiere Prisma")
+	c.stats.add_flag(&"test", &"cj_color_4")
+	for i in 4:
+		caster.cooldowns.clear()
+		caster.recovery = 0
+		ok(_cast(caster, ray), "lanzamiento")
+		_sim(0.5)
+		eq(int(c.procs.get(&"resonancia", 0)), (i + 1) % 4, "una carga por lanzamiento")
+	await tree.process_frame
+	ok(_hits.any(func(h): return h.tags.has(&"reflejo")), "detonación")
+
+func test_class_combat() -> void:
+	var caster := _scene()
+	var foe := _dummy(Vector3(0, 0, -2))
+	var slash := _spec(SpellFactory.Kit.key("Guerrero", 0), caster)
+	ok(_cast(caster, slash), "tajo")
+	ok(_dealt(foe) > 0.0 and foe.has_status(&"sangrado"), "golpe frontal físico")
+	var dart := _spec(SpellFactory.Kit.key("Asesino", 3), caster)
+	SpellEffects.hit(caster.combatant, dart, foe)
+	ok(foe.has_status(&"envenenado"), "veneno propio")
+	var hero := GameSession.character
+	hero.hero_class = "Ninja"
+	hero.level = 2
+	var book := (load("res://scenes/ui/grimorio.tscn") as PackedScene).instantiate()
+	book.setup({})
+	tree.root.add_child(book)
+	var veil := SpellFactory.Kit.key("Ninja", 1)
+	book.assign(&"q", veil)
+	book.assign(&"q", SpellFactory.Kit.key("Ninja", 2))
+	book.assign(&"q", slash.key)
+	eq(hero.loadout[&"q"], veil, "bloquea nivel y otra clase")
+	book.free()
+
 func test_database_valid() -> void:
 	eq(Array(Database.validate()), [], "validate")
 	eq(Database.all(&"rune").size(), 14, "14 runas")
@@ -523,3 +786,20 @@ func test_basic_attack_gives_mana_back() -> void:
 		ok(c.cast(s, EYE, AHEAD, 2.0), "%s: sin maná se dispara igual" % kind)
 		_sim(0.5)
 		eq(me.mana, me.max_mana() * float(Formulas.BASIC_MANA[kind]) / 100.0, "%s: al acertar vuelve maná" % kind)
+
+func test_flight_reuse() -> void:
+	var c := _scene()
+	var s := _spec("arcano.proyectil.ninguno",c)
+	var shot := SpellProjectile.spawn(c.combatant,s,EYE,AHEAD)
+	var vis := shot.get_child(0) as VfxNode
+	vis.advance(0.03)
+	var generation := vis.flight_id
+	shot.hit_uids.append(123)
+	shot.split = 3
+	shot._finish()
+	ok(not shot.is_inside_tree(),"desactivar fuera del mundo")
+	var next := SpellProjectile.spawn(c.combatant,s,EYE,Vector3.BACK)
+	ok(next == shot and next.get_child(0) == vis,"reciclar cuerpo y efecto")
+	ok(vis.flight_id != generation and vis.age == 0.0,"estela independiente")
+	ok(next.hit_uids.is_empty() and next.split == 0 and not next._done,"limpiar modificadores")
+	next._finish()

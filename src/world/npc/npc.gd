@@ -45,6 +45,7 @@ var _talk_left := 0.0
 var _greeting_left := 0.0
 var _attentive := false
 var _danger_until := 0
+var _danger_count := -1
 var _danger := false
 var _post := Vector3.ZERO ## Centro del paseo cuando la rutina es caminar.
 var _pause := 0.0
@@ -62,6 +63,9 @@ var _seated := false
 var _tool: NpcTool ## la herramienta de su oficio: solo mientras trabaja
 var _facing := NAN ## hacia dónde mira en su puesto (la marca lo dice)
 var _late := false ## Cambió la hora en medio de una charla: la rutina nueva espera.
+var _demo_left := 0.0 ## Mostrando una técnica: ni reposo ni mirar al jugador.
+var _said: Dictionary = {} ## frase -> milisegundos en que la dijo
+const REPEAT_MS := 60000
 
 class TalkArea:
 	extends Interactable
@@ -190,7 +194,39 @@ static func prepare_speech(player_anim: AnimationPlayer) -> void:
 			clip.rotation_track_insert_key(i, t * clip.length, neutral.slerp(pose, beat * weight))
 	player_anim.get_animation_library(&"").add_animation(&"conversar", clip)
 
+func _work_cycle() -> StringName:
+	var kind := StringName(model_path(npc_id).get_file().get_basename())
+	var tool: StringName = NpcTool.DE.get(kind, &"cuchillo")
+	if tool == &"" or not anim.has_animation(&"work"):
+		return &"work"
+	var key := StringName("oficio_" + tool)
+	if anim.has_animation(key):
+		return key
+	var clip := anim.get_animation(&"work").duplicate() as Animation
+	for i in clip.get_track_count():
+		if clip.track_get_type(i) != Animation.TYPE_ROTATION_3D:
+			continue
+		var bone := String(clip.track_get_path(i).get_concatenated_subnames()).replace("_",".")
+		if not bone.ends_with(".r") or not ("arm" in bone or "hand" in bone):
+			continue
+		var rest := clip.rotation_track_interpolate(i,0)
+		for k in clip.track_get_key_count(i):
+			var q: Quaternion = clip.track_get_key_value(i,k)
+			var phase := TAU * clip.track_get_key_time(i,k) / clip.length
+			if tool == &"pluma":
+				q = rest.slerp(q,0.22) * Quaternion(Vector3.UP,0.09*sin(phase*4))
+			elif tool == &"martillo":
+				q *= Quaternion(Vector3.RIGHT,0.15*sin(phase))
+			else:
+				q = rest.slerp(q,0.7) * Quaternion(Vector3.BACK,0.08*sin(phase*2))
+			clip.track_set_key_value(i,k,q)
+	anim.get_animation_library(&"").add_animation(key,clip)
+	return key
+
 func play(name_: StringName) -> void:
+	var working := name_ == &"work"
+	if working and anim:
+		name_ = _work_cycle()
 	if name_ in [&"talk", &"idle"] and anim:
 		prepare_speech(anim)
 		var social := &"conversar" if name_ == &"talk" else &"escuchar"
@@ -199,10 +235,10 @@ func play(name_: StringName) -> void:
 	if anim and anim.has_animation(name_) and anim.current_animation != name_:
 		anim.speed_scale = 1.0
 		anim.play(name_, 0.38 if name_ in [&"talk", &"escuchar", &"conversar", &"idle", &"work"] else 0.22)
-		if name_ == &"work" and _tool == null:
+		if working and _tool == null:
 			_tool = NpcTool.give(model, StringName(model_path(npc_id).get_file().get_basename()))
 		if _tool:
-			_tool.visible = name_ == &"work"
+			_tool.visible = working
 
 ## Última entrada con hora <= hour (o la última del día anterior).
 static func routine_entry(routine: Array, hour: float) -> Dictionary:
@@ -231,6 +267,9 @@ func apply_routine(hour: float, teleport: bool = false) -> void:
 	routine_anim = StringName(e.get("anim", "idle"))
 	var point := _story_point(StringName(e.get("point", "")))
 	var at := spot(point)
+	if at and npc_id == &"ysra" and point == &"casa_ysra_cama":
+		var b := PoiRescoldo.ysra_point(PoiRescoldo.BEDSIDE.x, PoiRescoldo.BEDSIDE.y)
+		at.global_position = Vector3(b.x, at.global_position.y, b.y) # el punto horneado queda pegado a la cama
 	var seat := _seats.get(point) as NpcSeat if routine_anim == &"sit" else null
 	if _seated and seat != _seat:
 		_stand()
@@ -276,7 +315,7 @@ func _on_mesh(p: Vector3) -> Vector3:
 	var map := get_world_3d().navigation_map
 	if NavigationServer3D.map_get_iteration_id(map) == 0: # recién cargado: todavía no hay malla que consultar
 		return p
-	var near := NavigationServer3D.map_get_closest_point(map, p)
+	var near := NavTiles.closest(map, p)
 	return Vector3(near.x, p.y, near.z) if near.distance_to(p) < 3.0 else p
 
 ## Se puede ir de `from` a `to` en línea recta y entra parado ahí.
@@ -293,12 +332,12 @@ func _free(from: Vector3, to: Vector3) -> bool:
 	q.exclude = [get_rid()]
 	return space.intersect_shape(q, 1).is_empty()
 
-## Durante el despertar Ysra no sigue su rutina: cuida tu cama y después sale al patio.
+## Durante el despertar Ysra no sigue su rutina: se queda a un costado, adentro.
 func _story_point(point: StringName) -> StringName:
 	var step := QuestService.current_step(&"m1_despertar") if npc_id == &"ysra" else null
 	if step == null:
 		return point
-	return &"casa_ysra_cama" if step.id in [&"mirar", &"mover", &"saltar", &"hablar"] else &"casa_ysra_patio"
+	return &"casa_ysra_cama" # adentro y de costado: nunca en la puerta
 
 func _indoors(at: Vector3) -> bool:
 	return [&"casa_ysra_cama", &"casa_ysra_cocina"].any(func(n: StringName) -> bool:
@@ -314,8 +353,10 @@ func mood() -> StringName:
 ## Solo asusta lo que pelea cerca: que vengas de una pelea lejos no corta la charla.
 func _enemy_near() -> bool:
 	var now := Time.get_ticks_msec()
-	if now < _danger_until:
+	var count := get_tree().get_node_count_in_group(&"enemies")
+	if now < _danger_until and count == _danger_count:
 		return _danger
+	_danger_count = count
 	_danger_until = now + 180 + get_instance_id() % 80
 	_danger = get_tree().get_nodes_in_group(&"enemies").any(func(n: Node) -> bool:
 		var e := n as Enemy
@@ -336,7 +377,7 @@ func greeting() -> String:
 	var chosen := String(c.decisions.get(&"m9_ruptura", ""))
 	if def.faction != &"" and chosen != "" and def.faction != &"liga_artesanos":
 		return "Sé a quién le entregaste los fragmentos. " + ("Bienvenido." if chosen == String(def.faction) else "No me olvido.")
-	if WEATHER_LINES.has(GameSession.world.weather) and pick % 2 == 0:
+	if WEATHER_LINES.has(GameSession.world.weather) and pick % 2 == 0 and not String(npc_id).begins_with("instructor_"):
 		return WEATHER_LINES[GameSession.world.weather]
 	if def.faction != &"":
 		var rep := int(c.reputation.get(def.faction, 0))
@@ -355,6 +396,8 @@ func greeting() -> String:
 
 ## "" | "!" hay misión | "?" para entregar o hablar
 func quest_marker() -> String:
+	if String(npc_id).begins_with("instructor_") and ClassTrial.pending():
+		return "!"
 	for id: StringName in QuestService.active_quests():
 		var s := QuestService.current_step(id)
 		# Las entregas son pasos interact/choice con marker = NPC; en el tutorial, solo "hablar".
@@ -407,16 +450,37 @@ func _face(point: Vector3, weight: float) -> void:
 	if Vector2(to.x, to.z).length_squared() > 0.01:
 		model.rotation.y = rotate_toward(model.rotation.y, atan2(-to.x, -to.z) - global_rotation.y, weight * 0.8)
 
+var _far_elapsed := 0.0
+var _far_rest := false
+
 func _physics_process(delta: float) -> void:
+	if _far_rest:
+		_far_elapsed += delta
+		if (Engine.get_physics_frames()+get_instance_id()) % 8 != 0:
+			return
+		delta = _far_elapsed
+		_far_elapsed = 0.0
 	_bark_cd = maxf(0.0, _bark_cd - delta)
 	_talk_left = maxf(0.0, _talk_left - delta)
 	_greeting_left = maxf(0.0, _greeting_left - delta)
 	_retry_left = maxf(0.0, _retry_left - delta)
+	if _demo_left > 0.0:
+		_demo_left -= delta
+		return
 	var p := GameSession.player
 	var dist := p.global_position.distance_to(global_position) if is_instance_valid(p) else INF
-	if _sleeping(dist):
+	_far_rest = _sleeping(dist)
+	if _far_rest:
 		return
 	var feeling := mood()
+	if model and dist < 35:
+		var storm := GameSession.world.weather in [&"lluvia",&"tormenta",&"nieve",&"ventisca"] and not _seated
+		var beat := float(Time.get_ticks_msec())*0.001 + float(get_instance_id()%91)
+		var rest := not walking and not _seated and _talk_left <= 0 and routine_anim != &"work"
+		model.rotation.x = lerpf(model.rotation.x,-0.048 if storm else 0.0,1.0-exp(-4*delta))
+		model.rotation.z = lerpf(model.rotation.z,0.012*sin(beat*0.91) if rest else 0.0,1.0-exp(-5*delta))
+		if face:
+			face.shelter = 0.24 if storm else (0.1 if feeling == &"miedo" else 0.0)
 	_talking(dist)
 	if not walking or feeling == &"miedo" or _talk_left > 0.0 or _retry_left > 0.0:
 		_pace = 0.0
@@ -489,9 +553,37 @@ func _sleeping(dist: float) -> bool:
 
 func _bark(dist: float, feeling: StringName) -> void:
 	if dist < BARK_RANGE and _bark_cd <= 0.0 and feeling != &"miedo" and _talk_left <= 0.0 and not UiManager.is_open():
+		var line := fresh_line(Time.get_ticks_msec())
+		if line == "":
+			return
 		_bark_cd = BARK_COOLDOWN
 		_greeting_left = 3.5
-		EventBus.subtitle.emit(def.display_name, greeting(), 3.5)
+		EventBus.subtitle.emit(def.display_name, line, 3.5)
+
+## Saludo al pasar: nunca durante el despertar ni una prueba, y nunca la misma frase antes de un minuto.
+func fresh_line(now: int) -> String:
+	if QuestService.state(&"m1_despertar") == &"activa" or GameSession.flag(&"prueba_activa", false):
+		return ""
+	var pool: Array = [greeting()]
+	for k: Variant in def.greetings:
+		if k is int and int(k) == band(GameSession.character.level):
+			pool.append_array(def.greetings[k])
+	for line: String in pool:
+		if now - int(_said.get(line, -REPEAT_MS)) >= REPEAT_MS:
+			_said[line] = now
+			return line
+	return ""
+
+## Anima `clip` mirando hacia `yaw` durante `seconds`.
+func demo(clip: StringName, yaw: float, seconds: float) -> void:
+	if not anim or not anim.has_animation(clip):
+		return
+	_demo_left = seconds
+	walking = false
+	model.rotation.y = yaw - global_rotation.y
+	anim.speed_scale = 1.0
+	anim.stop()
+	anim.play(clip, 0.15)
 
 ## El mundo sigue mientras charlan o comercian: no se va hasta que se cierra la pantalla.
 func _talking(dist: float) -> void:
@@ -591,6 +683,7 @@ func _unstick() -> void:
 	_detour = side * (1.0 if _tries % 2 == 1 else -1.0) - (goal - global_position).normalized() * 0.3
 	_detour.y = 0.0
 	_detour_left = 0.9
+	_nav.navigation_layers = NavTiles.layers(global_position, goal, 128.0)
 	_nav.target_position = goal
 
 ## El jugador podría verlo aparecer o desaparecer ahí.
@@ -616,6 +709,7 @@ func _idle_at_post(delta: float) -> void:
 		_start_walk()
 
 func _start_walk() -> void:
+	_nav.navigation_layers = NavTiles.layers(global_position, goal, 128.0)
 	_nav.target_position = goal
 	_mark = global_position + Vector3.FORWARD # el primer segundo no cuenta
 	_mark_left = 1.0

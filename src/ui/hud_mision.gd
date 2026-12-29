@@ -1,28 +1,27 @@
 class_name HudMision
 extends Control
-## Seguimiento de misión a la derecha: la primera activa completa y hasta dos más en compacto.
-## Sin caja: un lavado de tinta que se desvanece hacia la izquierda.
+## Rastreador compacto a la derecha: título, UN objetivo y la distancia. Las demás misiones viven en el diario.
+## Al cambiar de paso el viejo se tacha y entra el nuevo.
 
 const W := 400.0
 const GOLD := Color("d9bd85")
+const Diary := preload("res://src/ui/misiones.gd")
+const STRIKE := 0.5 ## Lo que tarda la raya en tachar.
+const GHOST := 1.6 ## Lo que se queda el paso tachado.
 
 var _box: VBoxContainer
 var _sig := ""
-## misión -> [paso, progreso] de la última vez, para saber qué avanzó.
+## Lo mostrado la última vez: {quest, step, progress, text}.
 var _last: Dictionary = {}
 var _objective: Label
+var _ghost: Label
+var _ghost_text := ""
+var _ghost_left := 0.0
 var _count: Label
 var _bar: Control
 var _distance: Label
-var _extra: Array[Control] = []
-var _quest: StringName
-var _tone := UiKit.BONE
 var _fill := 0.0
-## Segundos de resaltado que quedan.
-var _new_step := 0.0
 var _new_count := 0.0
-## Ya se pintó sin resaltado: no hace falta tocar nada hasta que algo avance.
-var _calm := false
 
 func _init() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
@@ -35,30 +34,27 @@ func _init() -> void:
 ## Reconstruye solo si cambió lo que se muestra; la distancia se actualiza siempre.
 func refresh() -> void:
 	visible = bool(SettingsService.get_value(&"gameplay", &"tracker"))
-	var entries := _entries()
-	var offer := _offer() if entries.is_empty() else {}
-	var sig := str(entries, offer.get("quest", ""), UiKit.ts(), UiKit.key_label(&"misiones"))
+	var entry := _entry()
+	var offer := _offer() if entry.is_empty() else {}
+	var sig := str(entry, offer.get("quest", ""), UiKit.ts(), UiKit.key_label(&"misiones"))
 	if sig != _sig:
 		_sig = sig
-		_rebuild(entries, offer)
+		_rebuild(entry, offer)
 	if _distance:
-		_distance.text = _where(entries[0] if not entries.is_empty() else {}, offer)
+		_distance.text = _where(entry, offer)
 		_distance.visible = _distance.text != ""
 
-func _entries() -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
+## La seguida (la primera activa), o {}.
+func _entry() -> Dictionary:
 	for q: StringName in QuestService.active_quests():
 		var def := Database.get_def(&"quest", q) as QuestDefinition
-		if def == null or out.size() >= 3:
+		if def == null:
 			continue
 		var step := QuestService.current_step(q)
 		var label := step.text if step else "Elegí tu recompensa en el diario."
-		if step and q in [&"contrato_vigilia", &"contrato_hierro"]:
-			label = "Asesinados %d/%d %s" % [QuestService.progress(q), step.count, "espectros" if q == &"contrato_vigilia" else "guardianes"]
-		out.append({"quest": q, "name": def.display_name, "step": step.id if step else &"eleccion",
-			"text": label, "hint": step.hint if step else "",
-			"count": step.count if step else 1, "progress": QuestService.progress(q), "turn": QuestPlaces.is_turn_in(q)})
-	return out
+		return {"quest": q, "name": def.display_name, "step": step.id if step else &"eleccion", "text": Diary._keys(label),
+			"count": step.count if step else 1, "progress": QuestService.progress(q), "turn": QuestPlaces.is_turn_in(q)}
+	return {}
 
 ## La oferta más cercana: {quest, place}.
 func _offer() -> Dictionary:
@@ -92,84 +88,52 @@ func _line(text: String, size_px: int, color: Color, f: Font = null) -> Label:
 	_box.add_child(l)
 	return l
 
-func _rebuild(entries: Array[Dictionary], offer: Dictionary) -> void:
+func _rebuild(entry: Dictionary, offer: Dictionary) -> void:
 	for c in _box.get_children():
 		_box.remove_child(c)
 		c.queue_free()
 	_objective = null
+	_ghost = null
 	_count = null
 	_bar = null
 	_distance = null
-	_calm = false
-	_extra.clear()
-	var seen := {}
-	var sound: StringName = &""
-	for i in entries.size():
-		var e := entries[i]
-		var turn: bool = e.turn
-		var tone := UiGlyphs.QUEST_GOLD if turn else UiKit.BONE
-		var progress := "%d/%d" % [e.progress, e.count] if e.count > 1 and e.quest not in [&"contrato_vigilia", &"contrato_hierro"] else ""
-		if i == 0:
-			_line(e.name, 32, GOLD, UiKit.display())
-			_objective = _line(("?  " if turn else "") + e.text, 25, tone, UiKit.bold() if turn else null)
-			_tone = tone
-			_quest = e.quest
-			if progress != "":
-				_count = _line(progress, 46, UiKit.BONE, UiKit.bold())
-				_fill = clampf(float(e.progress) / e.count, 0.0, 1.0)
-				_bar = UiKit.spacer(Vector2(W, 8))
-				_bar.draw.connect(_draw_bar.bind(_bar))
-				_box.add_child(_bar)
-			if e.hint != "":
-				_box.add_child(UiKit.keyed(e.hint, 20, GOLD, W))
-			_distance = _line("", 20, UiKit.ASH.lightened(0.25))
-		else:
-			var group := UiKit.vbox(0)
-			group.mouse_filter = MOUSE_FILTER_IGNORE
-			_box.add_child(group)
-			_extra.append(group)
-			for l: Label in [_line(e.name, 23, GOLD.darkened(0.12), UiKit.display()),
-					_line(("? " if turn else "") + e.text + (" · " + progress if progress else ""), 19, UiGlyphs.QUEST_GOLD if turn else UiKit.ASH.lightened(0.2))]:
-				l.reparent(group, false)
-		var now := [e.step, e.progress]
-		var before: Array = _last.get(e.quest, [])
-		if before != now:
-			if i == 0:
-				if before.is_empty() or before[0] != e.step:
-					_new_step = 2.0
-				else:
-					_new_count = 0.6
-			if not before.is_empty():
-				sound = &"mision_paso" if before[0] != e.step else &"ui_mover"
-		seen[e.quest] = now
-	_last = seen
-	if sound != &"":
-		AudioService.play(sound)
 	if not offer.is_empty():
-		_line("Alguien te busca", 32, UiGlyphs.QUEST_GOLD, UiKit.display())
-		_distance = _line("", 24, UiKit.BONE)
-	if not entries.is_empty():
-		var foot := UiKit.hbox(10)
-		foot.mouse_filter = MOUSE_FILTER_IGNORE
-		foot.add_child(UiKit.keycap(UiKit.key_label(&"misiones"), 18))
-		var diary := UiKit.label("Diario", 19, UiKit.ASH.lightened(0.2))
-		diary.add_theme_color_override(&"font_outline_color", Color(UiKit.OBSIDIAN, 0.9))
-		diary.add_theme_constant_override(&"outline_size", 6)
-		foot.add_child(diary)
-		_box.add_child(foot)
+		_line("Alguien te busca", 30, UiGlyphs.QUEST_GOLD, UiKit.display())
+		_distance = _line("", 22, UiKit.BONE)
+	if entry.is_empty():
+		_last = {}
+		_ghost_left = 0.0
+		return
+	var same: bool = _last.get("quest") == entry.quest
+	if same and _last.step != entry.step:
+		_ghost_text = _last.text
+		_ghost_left = GHOST
+		AudioService.play(&"mision_paso")
+	elif same and _last.progress != entry.progress:
+		_new_count = 0.6
+		AudioService.play(&"ui_mover")
+	elif not same:
+		_ghost_left = 0.0
+	_last = entry
+	var turn: bool = entry.turn
+	var progress := "%d/%d" % [entry.progress, entry.count] if entry.count > 1 else ""
+	_line(entry.name, 30, GOLD, UiKit.display())
+	if _ghost_left > 0.0:
+		_ghost = _line(_ghost_text, 21, UiKit.ASH)
+		_ghost.draw.connect(_draw_strike.bind(_ghost))
+	_objective = _line(entry.text, 24, UiGlyphs.QUEST_GOLD if turn else UiKit.BONE, UiKit.bold())
+	_objective.modulate.a = 0.0 if _ghost_left > GHOST - STRIKE else 1.0
+	_objective.draw.connect(_draw_point.bind(_objective, &"entrega" if turn else &"mision"))
+	if progress != "":
+		_count = _line(progress, 34, UiKit.BONE, UiKit.bold())
+		_fill = clampf(float(entry.progress) / entry.count, 0.0, 1.0)
+		_bar = UiKit.spacer(Vector2(W, 8))
+		_bar.draw.connect(_draw_bar.bind(_bar))
+		_box.add_child(_bar)
+	_distance = _line("", 19, UiKit.ASH.lightened(0.25))
 
-## Esconde las misiones secundarias si la lista no entra en `room` píxeles de alto.
 func fit(room: float) -> void:
-	var height := _box.get_combined_minimum_size().y
-	for i in range(_extra.size() - 1, -1, -1):
-		var g := _extra[i]
-		var h := g.get_combined_minimum_size().y + 6.0
-		if g.visible and height > room:
-			g.visible = false
-			height -= h
-		elif not g.visible and height + h <= room:
-			g.visible = true
-			height += h
+	var height := minf(room, _box.get_combined_minimum_size().y)
 	_box.size = Vector2(W, height)
 	size = Vector2(W, height)
 
@@ -179,44 +143,35 @@ func _draw_bar(bar: Control) -> void:
 	bar.draw_rect(Rect2(1, 2, W - 2, 4), Color(UiKit.BRASS_DIM, 0.6))
 	bar.draw_rect(Rect2(1, 2, (W - 2) * _fill, 4), UiKit.BRASS.lightened(0.15).lerp(Color.WHITE, hot))
 
+func _draw_point(l: Label, kind: StringName) -> void:
+	UiGlyphs.mark(l, kind, Vector2(-18, l.get_line_height() / 2.0), 6.0)
+
+## Raya que avanza renglón por renglón.
+func _draw_strike(l: Label) -> void:
+	var done := clampf((GHOST - _ghost_left) / STRIKE, 0.0, 1.0) * l.get_line_count()
+	var h := l.get_line_height()
+	var full := minf(W, l.get_theme_font(&"font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size(&"font_size")).x)
+	for i in l.get_line_count():
+		var k := clampf(done - i, 0.0, 1.0)
+		if k > 0.0:
+			var y := h * (i + 0.55)
+			l.draw_line(Vector2(0, y), Vector2(full * k, y), GOLD, 2.0)
+
 func _flashes() -> float:
 	return float(SettingsService.get_value(&"accessibility", &"flashes"))
 
 func _process(delta: float) -> void:
-	_new_step = maxf(0.0, _new_step - delta)
-	_new_count = maxf(0.0, _new_count - delta)
-	if _new_step <= 0.0 and _new_count <= 0.0 and _calm:
-		return
-	_calm = _new_step <= 0.0 and _new_count <= 0.0
-	if _objective:
-		# Con los destellos en 0 el paso nuevo igual queda marcado, en dorado y quieto.
-		var k := clampf(_new_step, 0.0, 1.0)
-		_objective.add_theme_color_override(&"font_color", _tone.lerp(UiGlyphs.QUEST_GOLD, k))
 	if _count:
+		_new_count = maxf(0.0, _new_count - delta)
 		_count.add_theme_color_override(&"font_color", UiKit.BONE.lerp(UiGlyphs.QUEST_GOLD, clampf(_new_count / 0.6, 0.0, 1.0)))
 		_bar.queue_redraw()
-	queue_redraw()
-
-func _draw() -> void:
-	if _box.get_child_count() == 0:
-		return
-	_wash(Rect2(-190, -46, size.x + 222, size.y + 92), [0.0, 0.62, 0.86], [0.0, 46.0])
-	var glow := clampf(_new_step - 1.2, 0.0, 1.0) * _flashes()
-	if _objective and glow > 0.0:
-		var r := _objective.get_rect()
-		_wash(Rect2(-60, r.position.y - 6, size.x + 92, r.size.y + 12), [0.0, 0.5, 0.5], [0.0, 6.0], Color(UiKit.BRASS, glow))
-
-## Degradé de tinta: opacidad por columna (borde izquierdo, inicio del texto, derecha) y bordes blandos arriba y abajo.
-func _wash(r: Rect2, alpha: Array, fade: Array, color := UiKit.OBSIDIAN) -> void:
-	var xs := [r.position.x, r.position.x + (r.size.x - size.x) * 1.05, r.end.x]
-	var ys := [r.position.y, r.position.y + float(fade[1]), r.end.y - float(fade[1]), r.end.y]
-	for i in 2:
-		for j in 3:
-			var top := 0.0 if j == 0 else 1.0
-			var low := 0.0 if j == 2 else 1.0
-			var a := Color(color, color.a * float(alpha[i]) * top)
-			var b := Color(color, color.a * float(alpha[i + 1]) * top)
-			var c := Color(color, color.a * float(alpha[i + 1]) * low)
-			var d := Color(color, color.a * float(alpha[i]) * low)
-			draw_polygon(PackedVector2Array([Vector2(xs[i], ys[j]), Vector2(xs[i + 1], ys[j]), Vector2(xs[i + 1], ys[j + 1]), Vector2(xs[i], ys[j + 1])]),
-				PackedColorArray([a, b, c, d]))
+	if _ghost_left > 0.0:
+		_ghost_left -= delta
+		if is_instance_valid(_ghost):
+			_ghost.queue_redraw()
+			_objective.modulate.a = clampf((GHOST - STRIKE - _ghost_left) * 3.0, 0.0, 1.0)
+			if _ghost_left <= 0.0:
+				_box.remove_child(_ghost)
+				_ghost.queue_free()
+				_ghost = null
+				_objective.modulate.a = 1.0

@@ -6,14 +6,14 @@
 [sub_resource type="Resource" id="Resource_hn4cx"]
 script = ExtResource("2_b47k2")
 id = &"vacio"
-text = "Bajá al Vacío"
+text = "Bajá en el Abismo hasta el Vacío, donde sigue hablando el Primer Arcanista"
 type = &"reach"
 target = &"umbral_estrato_5"
 
 [sub_resource type="Resource" id="Resource_b47k2"]
 script = ExtResource("2_b47k2")
 id = &"jefe"
-text = "Derrotá al Primer Arcanista"
+text = "Derrotá al Primer Arcanista en el Vacío e interrumpí sus frases para callarlo"
 type = &"boss"
 target = &"primer_arcanista"
 hint = "Cuando pronuncie, moverte no alcanza: cortale la frase."

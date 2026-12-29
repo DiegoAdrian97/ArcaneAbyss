@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_ikquf"]
 script = ExtResource("2_ggqgv")
 id = &"llegar"
-text = "Viajá a la Ciudad de las Agujas"
+text = "Viajá a la Ciudad de las Agujas por el Paso del Sur para buscar respuestas"
 type = &"reach"
 target = &"ciudad"
 marker = &"paso_norte"
@@ -14,7 +14,7 @@ marker = &"paso_norte"
 [sub_resource type="Resource" id="Resource_ggqgv"]
 script = ExtResource("2_ggqgv")
 id = &"ordenes"
-text = "Presentate ante la Orden del Sello, el Círculo y la Liga"
+text = "Presentate ante la Orden, el Círculo y la Liga en la plaza del pozo para saber qué quiere cada uno"
 type = &"interact"
 target = &"presentacion_orden"
 count = 3

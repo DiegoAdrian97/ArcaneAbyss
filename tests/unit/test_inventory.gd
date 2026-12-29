@@ -2,6 +2,46 @@ extends "res://tests/test_case.gd"
 
 var _rng := LootService.seeded(5)
 
+func test_dual_and_runes() -> void:
+	var c := GameSession.character
+	c.hero_class = "Asesino"
+	var a := _give(&"daga_hierro")
+	var b := _give(&"daga_hierro")
+	eq(InventoryService.equip(a.uid), &"", "mano principal")
+	var one := DamageSheet.now(c)
+	eq(InventoryService.target_slot(b), &"arma_secundaria", "segunda mano")
+	eq(InventoryService.equip(b.uid), &"", "doble daga")
+	ok(DamageSheet.now(c).segundo > one.segundo, "daño adicional")
+	c.resources[&"oro"] = 1000
+	eq(CraftingService.enchant(b.uid, &"dano_arma_pct"), &"", "runa")
+	eq(ItemInstance.from_dict(b.to_dict()).enchant, &"dano_arma_pct", "persistencia")
+	eq(InventoryService.unequip(&"arma_principal"), &"", "retirar")
+	eq(c.equipment[&"arma_principal"].uid, b.uid, "promover")
+
+func test_orders() -> void:
+	var c := GameSession.character
+	c.level = 20
+	for role: String in LootService.PREFERRED:
+		var piece := LootService.special_piece(role, 20, _rng)
+		c.hero_class = role
+		eq(InventoryService.can_equip(piece, piece.definition().slot), &"", role)
+		c.hero_class = "Ninja" if role != "Ninja" else "Druida"
+		eq(InventoryService.can_equip(piece, piece.definition().slot), &"clase", "exclusividad")
+	for region: String in ["valle", "marjal", "cordillera", "ciudad", "abismo"]:
+		var piece := LootService.special_piece(region, 20, _rng)
+		eq(piece.definition().collection, StringName("orden_" + region), "región")
+		ok(DamageSheet.wearing(c, piece, piece.definition().slot).recibido < DamageSheet.now(c).recibido, "defensa")
+
+func test_dagger() -> void:
+	var it := _give(&"daga_hierro")
+	for role: String in SpellFactory.Kit.ROLES:
+		GameSession.character.hero_class = role
+		eq(InventoryService.can_equip(it, &"arma_principal"), &"" if role == "Asesino" else &"clase", role)
+	eq(LootService.tier_of(it.definition().id, 65), &"daga_abismo", "nivel de daga")
+	var model := (load(it.definition().model_path) as PackedScene).instantiate()
+	ok(model.get_child_count() >= 4, "modelo")
+	model.free()
+
 func test_bag_filters() -> void:
 	var sword := _give(&"espada_hierro")
 	var potion := _give(&"pocion_vida")
@@ -196,7 +236,7 @@ func test_merchant_no_repeats_and_potions() -> void:
 	var gold := GameSession.resource(&"oro")
 	for i in 3:
 		eq(InventoryService.buy(&"lio", potion.uid), &"", "compra %d" % i)
-	eq(gold - GameSession.resource(&"oro"), 3 * potion.buy_price(), "cobra 3 veces")
+	eq(gold - GameSession.resource(&"oro"), 3 * InventoryService.market_price(&"lio", potion), "cobra 3 veces")
 	eq(InventoryService.count_of(&"pocion_vida"), 3, "3 unidades")
 	ok(offer.call(&"lio", &"pocion_vida") != null, "sigue en venta")
 	# Con la pila llena, la compra siguiente abre otra con uid propio.

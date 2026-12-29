@@ -8,7 +8,7 @@ extends Interactable
 @export var tutorial: StringName ## notifies this tutorial_action too
 
 const PROMPTS := {"fractura": "Tocar la fractura", "runa": "Tomar la runa", "herramientas": "Recoger las herramientas",
-	"luz": "Apagar la luz", "altar": "Tocar el altar", "espada": "Agarrar la espada", "fisura": "Coser la fisura",
+	"luz": "Apagar la luz", "altar": "Tocar el altar", "espada": "Recoger equipo de clase", "fisura": "Coser la fisura",
 	"mastil": "Tocar el mástil", "tumba": "Cerrar la tumba", "lapida": "Leer la lápida", "carga": "Recuperar la carga",
 	"inscripcion": "Leer la inscripción", "faro": "Encender el faro", "alarma": "Tocar la alarma", "badajo": "Sacar el badajo",
 	"guarida": "Revisar la guarida", "corazon": "Apagar el corazón", "torno": "Montar el engranaje",
@@ -32,12 +32,13 @@ var _animal: MountLook
 var _flight: FlightIn ## el grifo llega volando cuando el nido quedó a salvo
 var _waiting := false ## ya se miró una vez: lo que cambie de acá en más pasa delante tuyo
 var _lit: Node3D ## Lo que se enciende (faro, mástil) o se apaga (tumba) al usarlo.
+var _dressed := "-"
 
 
 func _setup() -> void:
 	prompt = PROMPTS[look]
 	use_sound = &"recoger" if look in PICKED else (&"cofre_abrir" if look in ["tumba", "guarida"] else &"runa_nueva")
-	use_size = Vector3(1.4, 1.8, 1.4)
+	use_size = Vector3(0.8, 0.45, 1.2) if look == "espada" else Vector3(1.4, 1.8, 1.4)
 	_visual = Node3D.new()
 	add_child(_visual)
 	match look:
@@ -51,9 +52,7 @@ func _setup() -> void:
 			_visual.add_child(LootLook.kit("caja_herramientas"))
 			_visual.add_child(Props.light(Color(1.0, 0.75, 0.4), 0.8, 4.0, Vector3(0, 1.0, 0)))
 		"espada":
-			_visual.add_child(Props.box(Vector3(0.9, 0.8, 0.6), Color(0.28, 0.2, 0.13), Vector3(0, 0.4, 0)))
-			_visual.add_child(Props.box(Vector3(0.75, 0.04, 0.09), Color(0.55, 0.57, 0.6), Vector3(0.05, 0.84, 0)))
-			_visual.add_child(Props.box(Vector3(0.05, 0.06, 0.3), Color(0.4, 0.3, 0.18), Vector3(-0.25, 0.85, 0)))
+			_lay_weapon()
 		"fisura":
 			_crystals(Color(0.95, 0.2, 0.8))
 			_visual.add_child(Props.light(Color(0.9, 0.2, 0.8), 2.4, 9.0, Vector3(0, 1.2, 0)))
@@ -226,6 +225,24 @@ func _setup() -> void:
 	_refresh()
 
 
+## El arma de la clase, acostada sobre la mesa (el nodo está apoyado en la tabla, con Z a lo largo).
+func _lay_weapon() -> void:
+	var role := GameSession.character.hero_class
+	if _visual.get_child_count() > 0 and _dressed == role:
+		return
+	_dressed = role
+	for old in _visual.get_children():
+		_visual.remove_child(old)
+		old.queue_free()
+	var id: StringName = LootService.PREFERRED.get(role, &"espada_oxidada")
+	var path := (Database.get_def(&"item", id) as ItemDefinition).model_path
+	for i in (2 if role == "Asesino" else 1):
+		var weapon := LootLook._lying(path)
+		weapon.rotation.y = PI / 2.0
+		weapon.position = Vector3(-0.16 * i, 0, 0.08 * i)
+		_visual.add_child(weapon)
+
+
 func _model(kit_name: String) -> Node3D:
 	var n := Props.model(kit_name, Vector3(0.8, 1.0, 0.8), Color(0.4, 0.38, 0.36))
 	MaterialLibrary.apply(n)
@@ -279,9 +296,12 @@ func _refresh() -> void:
 		var step := QuestService.current_step(q)
 		if step != null and (step.target == target or (tutorial != &"" and step.target == tutorial)):
 			wanted = true
+	if look == "espada": # se puede tomar apenas te levantás, y eso también cuenta
+		wanted = QuestService.state(&"m1_despertar") == &"activa" and not GameSession.flag(&"m1_espada", false)
+		_lay_weapon()
 	enabled = wanted and not is_done()
 	# Sword, tools and lights disappear once taken; rift and runes stay, dimmed.
-	_visual.visible = not (is_done() and look in GONE)
+	_visual.visible = not (is_done() and look in GONE) and (look != "espada" or wanted)
 	# El animal se carga recién cuando alguien lo busca.
 	if ANIMALS.has(look):
 		soon = (wanted if look == "grifo" else soon) and not is_done() # el grifo no está hasta que toca

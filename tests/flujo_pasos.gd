@@ -1,12 +1,21 @@
 extends Node
 ## Recorrido real con capturas: gd flujo <carpeta> <paso>…  Pasos: menu | juego | region=id[,entrada] | hora=H | ir=x,z,yaw[,pitch] | cripta[=sala] | ui=pantalla | foto=nombre | esperar=n | accion=nombre | mision=limpiar | mision=id,estado,paso,progreso | enemigo=id | nivel=n | estado=id | conjunto=id | equipar=id[,rareza] | pose=clip,t | rematar[=cuadros] | estallido=elemento
+## Recorrido (tools/recorrido/recorrer.py): real | clase=Rol | subir=nivel | secuencia=nombre,n,cada | tutorial=Rol | movimientos |
+## basico=nombre | armas | tecnicas | tecnica=i[,nombre] | definitiva | lugares=n,nombre | casas=n | salas=n | enemigos | escala=f | morir | revivir
+## Nunca toca las partidas reales: guarda en user://test/saves_recorrido.
+const SAVES := "user://test/saves_recorrido"
+const CFG := "user://test/settings.cfg"
+const Kit := preload("res://src/magic/class_kit.gd")
 var dir := ""
+var rol := "" ## clase pedida antes de "juego"
+var _sin_ventana := DisplayServer.get_name() == "headless"
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var a := OS.get_cmdline_user_args()
 	dir = a[0]
 	World.warm = false
 	World.stream = false # dos regiones y el dibujo por software no entran en la memoria: se pide con "vecina"
+	_aislar()
 	DirAccess.make_dir_recursive_absolute(dir)
 	await get_tree().process_frame
 	for s: String in a.slice(1):
@@ -18,8 +27,11 @@ func _ready() -> void:
 				get_tree().change_scene_to_file("res://scenes/ui/menu.tscn")
 				await _frames(6)
 			"juego":
-				SaveService.delete(1) # si quedó una de otra corrida, se cargaría esa
+				SaveService.delete(1) # si quedó una de otra corrida, se cargaría esa (en SAVES, no la del jugador)
 				GameSession.new_game(1, "Prueba", &"normal")
+				if rol != "":
+					GameSession.character.hero_class = rol
+					GameSession.character.loadout[&"q"] = Kit.key(rol, 0)
 				if v != "": # juego=ciudad: arranca directo en esa región
 					GameSession.world.region = StringName(v)
 					GameSession.world.position = Continent.origin_of(StringName(v))
@@ -269,14 +281,355 @@ func _ready() -> void:
 						var k := 270.0 / tan(deg_to_rad(31.0)) / -p.z
 						var dors := -g.basis.z.normalized()
 						print("MEDIDA %s %s.%s pantalla=(%d,%d) z=%.2f dorso_a_camara=%.2f" % [v, f, sd, 480 + p.x * k, 270 - p.y * k, p.z, dors.dot((cam.global_position - g.origin).normalized())])
+			"real": # como juega el dueño: shaders precalentados y regiones vecinas
+				World.warm = not _sin_ventana
+				World.stream = not _sin_ventana
+			"clase":
+				rol = v
+			"subir":
+				await _subir(v.to_int())
+			"secuencia":
+				var q := v.split(",")
+				await _secuencia(q[0], q[1].to_int(), q[2].to_int())
+			"tutorial":
+				await _tutorial()
+			"movimientos":
+				await _movimientos()
+			"basico":
+				await _basico(v)
+			"armas":
+				await _armas()
+			"tecnicas":
+				for i in (Kit.SKILLS[rol] as Array).size():
+					await _tecnica(i, "tecnica_%02d" % i)
+			"tecnica":
+				await _tecnica(v.get_slice(",", 0).to_int(), v.get_slice(",", 1) if "," in v else "tecnica_" + v)
+			"definitiva":
+				await _definitiva()
+			"lugares":
+				await _lugares(v.get_slice(",", 0).to_int(), v.get_slice(",", 1))
+			"casas":
+				await _casas(v.to_int())
+			"salas":
+				await _salas(v.to_int())
+			"enemigos":
+				await _enemigos()
+			"escala":
+				SettingsService.set_value(&"accessibility", &"ui_scale", v.to_float())
+				await _frames(4)
+			"morir":
+				World.current.player.combatant.receive(HitInfo.make(null, 9999999.0, &"fisico"))
+				await _frames(150)
+			"revivir":
+				if UiManager.current == &"muerte":
+					(UiManager.get("_screen") as Node).call(&"_respawn")
+				await _frames(60)
 			"foto":
-				await RenderingServer.frame_post_draw
-				get_tree().root.get_texture().get_image().save_png(dir.path_join(v + ".png"))
-				var pl2: Player = World.current.player if World.current else null
-				print("foto %s  memoria: texturas %.0f, mallas %.0f, total video %.0f, resto %.0f MB" % [v, Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1e6, Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED) / 1e6, Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1e6, Performance.get_monitor(Performance.MEMORY_STATIC) / 1e6])
-				print("foto %s  dibujos=%d tris=%.2fM  jugador=%s" % [v, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6, pl2.global_position if pl2 else "-"])
+				await _foto(v)
 		print("paso %s  %.1fs" % [s, (Time.get_ticks_msec() - t) / 1000.0])
 	get_tree().quit()
 func _frames(n: int) -> void:
 	for i in n:
-		await RenderingServer.frame_post_draw
+		if _sin_ventana: # sin ventana no se dibuja: frame_post_draw no llega nunca
+			await get_tree().process_frame
+		else:
+			await RenderingServer.frame_post_draw
+
+## Partidas y ajustes de prueba: las del jugador no se leen ni se escriben.
+func _aislar() -> void:
+	SaveService.dir = SAVES
+	DirAccess.make_dir_recursive_absolute(SAVES)
+	SettingsService.set(&"path", CFG)
+	SettingsService.load_settings()
+	for kv: Array in [[&"window_mode", "ventana"], [&"vsync", false], [&"max_fps", 0], [&"resolucion_dinamica", false]]:
+		SettingsService.set_value(&"video", kv[0], kv[1])
+
+func _imagen() -> Image:
+	if _sin_ventana:
+		return null
+	await RenderingServer.frame_post_draw
+	return get_tree().root.get_texture().get_image()
+
+func _foto(nombre: String) -> void:
+	var img := await _imagen()
+	if img == null:
+		print("foto %s  (sin imagen)" % nombre)
+		return
+	img.save_jpg(dir.path_join(nombre + ".jpg"), 0.85)
+	var pl: Player = World.current.player if World.current else null
+	print("foto %s  dibujos=%d tris=%.2fM video=%.0f MB  jugador=%s" % [nombre,
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6,
+		Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1e6, pl.global_position if pl else "-"])
+
+## n cuadros, uno cada `cada`, pegados en una sola grilla de 4 columnas. `paso` corre antes de cada cuadro.
+func _secuencia(nombre: String, n: int, cada: int, paso := Callable()) -> void:
+	var hoja: Image = null
+	for i in n:
+		for k in cada:
+			if paso.is_valid():
+				paso.call()
+			await _frames(1)
+		var img := await _imagen()
+		if img == null:
+			continue
+		img.convert(Image.FORMAT_RGB8)
+		img.resize(480, 270)
+		if hoja == null:
+			hoja = Image.create(480 * mini(n, 4), 270 * ceili(n / 4.0), false, Image.FORMAT_RGB8)
+		hoja.blit_rect(img, Rect2i(0, 0, 480, 270), Vector2i(480 * (i % 4), 270 * (i / 4)))
+	if hoja == null:
+		print("secuencia %s  (sin imagen)" % nombre)
+		return
+	hoja.save_jpg(dir.path_join(nombre + ".jpg"), 0.85)
+	print("secuencia %s" % nombre)
+
+func _ubicar(at: Vector3, yaw: float, pitch := 0.0) -> void:
+	var p: Player = World.current.player
+	p.global_position = at
+	p.velocity = Vector3.ZERO
+	p.look_yaw = yaw
+	p.rotation.y = yaw
+	p.look_pitch = pitch
+	p.reset_physics_interpolation()
+
+func _hacia(from: Vector3, to: Vector3) -> float:
+	return atan2(from.x - to.x, from.z - to.z)
+
+## El claro de las pruebas de clase: piso llano al aire libre en el valle.
+func _al_claro() -> void:
+	var t := get_tree().get_first_node_in_group(&"class_trial") as Node3D
+	if t == null:
+		print("aviso: no hay claro de pruebas; se sigue donde está")
+		return
+	var at := t.global_position + Vector3(0, 0, 3)
+	at.y = World.ground_y(at) + 0.1
+	_ubicar(at, _hacia(at, t.global_position + Vector3(7, 0, -5)))
+	await _frames(20)
+
+func _subir(nivel: int) -> void:
+	var c := GameSession.character
+	c.level = nivel
+	c.attr[&"vitalidad"] = 5000
+	for r: RuneDefinition in Database.all(&"rune"):
+		GameSession.unlock_rune(r.id)
+	GameSession.rebuild_stats()
+	World.current.player.combatant.refill()
+	await _frames(4)
+
+func _tutorial() -> void:
+	var t := get_tree().get_first_node_in_group(&"class_trial") as ClassTrial
+	if t == null:
+		push_error("recorrido: no está la prueba de clase")
+		return
+	await _al_claro()
+	await _foto("prueba_00_instructor")
+	t.start(rol)
+	for i in t.steps.size():
+		t._enter(i)
+		await _frames(75) # la demostración del instructor
+		World.current.player.combatant.refill()
+		await _foto("prueba_%02d" % (i + 1))
+	t.skip()
+	await _frames(10)
+
+func _movimientos() -> void:
+	await _al_claro()
+	var p: Player = World.current.player
+	var casa := p.global_position
+	await _secuencia("manos_quieto", 8, 12)
+	Input.action_press(&"mover_adelante")
+	await _secuencia("caminar", 8, 6)
+	Input.action_press(&"correr")
+	await _secuencia("correr", 8, 6)
+	Input.action_release(&"correr")
+	Input.action_release(&"mover_adelante")
+	_ubicar(casa, p.look_yaw)
+	await _frames(30)
+	Input.action_press(&"saltar")
+	await _secuencia("saltar", 8, 6, Input.action_release.bind(&"saltar"))
+	await _secuencia("girar", 8, 6, func() -> void:
+		p.look_yaw += deg_to_rad(4.0)
+		p.rotation.y = p.look_yaw)
+	_ubicar(casa + Vector3.UP * 7.0, p.look_yaw, deg_to_rad(-20.0))
+	await _secuencia("caer", 8, 8)
+	p.combatant.refill()
+	_ubicar(casa, p.look_yaw)
+	await _frames(30)
+
+## Enemigo quieto y con vida de sobra delante del jugador, que lo mira.
+func _blanco(metros: float) -> Enemy:
+	var p: Player = World.current.player
+	var at := p.global_position - p.global_basis.z * metros
+	at.y = World.ground_y(at) + 0.1
+	var e := EnemyFactory.spawn(&"guardian", 3, at, {"parent": World.current.actors})
+	e.combatant.stats.set_base(&"vida_max", 1e7)
+	e.combatant.refill()
+	e.rotation.y = p.rotation.y + PI
+	e.play(&"idle")
+	e.set_physics_process(false)
+	await _frames(3)
+	var to := e.combatant.aim_point() - p.eye_position()
+	p.look_pitch = atan2(to.y, Vector2(to.x, to.z).length())
+	return e
+
+func _quitar(e: Enemy) -> void:
+	if is_instance_valid(e):
+		e.remove_from_group(&"enemies")
+		e.queue_free()
+	World.current.player.look_pitch = 0.0
+	await _frames(2)
+
+func _listo_para_lanzar() -> void:
+	var p: Player = World.current.player
+	p.caster.cancel_hold()
+	p.caster.stop_channel()
+	p.caster.cooldowns.clear()
+	p.caster.recovery = 0.0
+	p.combat.cancel()
+	p.combatant.refill()
+
+func _basico(nombre: String) -> void:
+	await _al_claro()
+	var lejos: bool = World.current.player.combat.weapon_kind() in [&"baston", &"varita", &"arco"]
+	var e := await _blanco(6.0 if lejos else 2.0)
+	Input.action_press(&"atacar")
+	# El arco dispara al soltar; las armas de mano encadenan el combo si se vuelve a tocar.
+	var n := [0]
+	await _secuencia(nombre, 8, 6, func() -> void:
+		n[0] += 1
+		if n[0] % 24 == 12:
+			Input.action_release(&"atacar")
+		elif n[0] % 24 == 0:
+			Input.action_press(&"atacar"))
+	Input.action_release(&"atacar")
+	await _quitar(e)
+
+func _armas() -> void:
+	for cat: String in Kit.WEAPONS[rol]:
+		var found := Database.all(&"item").filter(func(d: ItemDefinition) -> bool: return String(d.category) == cat)
+		if found.is_empty():
+			continue
+		found.sort_custom(func(a: ItemDefinition, b: ItemDefinition) -> bool: return String(a.id) < String(b.id))
+		var it := LootService.make_item(found[0].id)
+		InventoryService.add(it)
+		var why := InventoryService.equip(it.uid)
+		if why != &"":
+			print("aviso: no se pudo equipar %s (%s)" % [found[0].id, why])
+			continue
+		await _secuencia("arma_" + cat, 8, 6)
+	# Con el arma propia de la clase para lo que sigue.
+	await _equipar_clase()
+
+func _equipar_clase() -> void:
+	var it := LootService.make_item(LootService.PREFERRED[rol])
+	InventoryService.add(it)
+	InventoryService.equip(it.uid)
+	await _frames(20)
+
+func _tecnica(i: int, nombre: String) -> void:
+	if i == 0:
+		await _al_claro()
+	_listo_para_lanzar()
+	GameSession.character.loadout[&"q"] = Kit.key(rol, i)
+	EventBus.loadout_changed.emit()
+	var e := await _blanco(6.0)
+	Input.action_press(&"habilidad_q")
+	await _frames(4)
+	if World.current.player.caster.holding != null: # se carga: sale al soltar. Los canalizados siguen apretados
+		Input.action_release(&"habilidad_q")
+	await _secuencia(nombre, 8, 6)
+	Input.action_release(&"habilidad_q")
+	var salio: bool = World.current.player.caster.cooldown_left(Kit.key(rol, i)) > 0.0
+	print("técnica %d: %s%s" % [i, Kit.title(rol, i), "" if salio else "  (aviso: no salió)"])
+	await _quitar(e)
+
+func _definitiva() -> void:
+	await _al_claro()
+	_listo_para_lanzar()
+	var p: Player = World.current.player
+	# Una distinta por clase, así entre las seis se ven las cuatro.
+	var cual: StringName = SpellCaster.ULTIMATES.keys()[maxi(0, Kit.ROLES.keys().find(rol)) % SpellCaster.ULTIMATES.size()]
+	p.combatant.stats.add_flag(&"recorrido", SpellCaster.ULTIMATES[cual])
+	GameSession.character.loadout[&"definitiva"] = cual
+	p.caster.ult_charge = 1.0
+	var e := await _blanco(8.0)
+	Input.action_press(&"definitiva")
+	await _frames(4)
+	Input.action_release(&"definitiva")
+	await _secuencia("definitiva", 12, 15)
+	if not is_instance_valid(p.caster.ultimate) and p.caster.ult_charge >= 1.0:
+		print("aviso: la definitiva no salió")
+	await _quitar(e)
+
+## Puntos interesantes de la región: zonas de misión y santuarios, separados entre sí.
+func _puntos(n: int) -> Array[Vector3]:
+	var all: Array[Node] = World.current.level_root.find_children("Zona_*", "Area3D", true, false)
+	all.append_array(get_tree().get_nodes_in_group(&"interactable").filter(func(x: Node) -> bool: return x is Shrine))
+	all.append_array(get_tree().get_nodes_in_group(&"npcs"))
+	var out: Array[Vector3] = []
+	for node: Node in all:
+		var at := (node as Node3D).global_position
+		if out.size() < n and out.all(func(o: Vector3) -> bool: return Vector2(o.x - at.x, o.z - at.z).length() > 25.0):
+			out.append(at)
+	return out
+
+func _lugares(n: int, nombre: String) -> void:
+	var land := World.current.level_root as Region
+	var puntos := _puntos(n)
+	print("lugares: %d" % puntos.size())
+	for i in puntos.size():
+		# Unos metros antes del punto, mirándolo.
+		var at := puntos[i] + Vector3(0, 0, 9)
+		at.y = land.height_at(at.x - land.position.x, at.z - land.position.z) + land.position.y + 0.1
+		_ubicar(at, _hacia(at, puntos[i]))
+		await _frames(20)
+		World.current.player.combatant.refill()
+		await _foto("%s_%02d" % [nombre, i])
+
+func _casas(n: int) -> void:
+	var luces := World.current.level_root.find_children("luz_*", "", true, false).filter(func(x: Node) -> bool: return x is Node3D)
+	var hechas: Array[Vector3] = []
+	for node: Node in luces:
+		var at := (node as Node3D).global_position
+		if hechas.size() >= n or not hechas.all(func(o: Vector3) -> bool: return o.distance_to(at) > 8.0):
+			continue
+		hechas.append(at)
+		_ubicar(Vector3(at.x, World.ground_y(at) + 0.1, at.z), PI * 0.5 * hechas.size())
+		await _frames(20)
+		await _foto("adentro_%d" % hechas.size())
+	print("interiores: %d" % hechas.size())
+
+func _salas(n: int) -> void:
+	var d := World.current.level_root as DungeonBuilder
+	var p: Player = World.current.player
+	for i in mini(n, d.rooms.size()):
+		var k := i * d.rooms.size() / mini(n, d.rooms.size())
+		var marks: Array = d.rooms[k].markers(&"centro")
+		if marks.is_empty():
+			continue
+		p.place(Transform3D(Basis.IDENTITY, d.rooms[k].global_transform * marks[0].position + Vector3.UP * 0.4))
+		await _frames(30)
+		p.combatant.refill()
+		await _secuencia("sala_%02d" % k, 4, 8, func() -> void:
+			p.look_yaw += deg_to_rad(11.25)
+			p.rotation.y = p.look_yaw)
+
+## Uno de cada enemigo común.
+func _enemigos() -> void:
+	await _al_claro()
+	var p: Player = World.current.player
+	var defs := Database.all(&"enemy").filter(func(d: EnemyDefinition) -> bool: return not d.boss)
+	defs.sort_custom(func(a: EnemyDefinition, b: EnemyDefinition) -> bool: return String(a.id) < String(b.id))
+	for d: EnemyDefinition in defs:
+		var at := p.global_position - p.global_basis.z * 3.8
+		at.y = World.ground_y(at) + 0.1
+		var e := EnemyFactory.spawn(d.id, 3, at, {"parent": World.current.actors})
+		if e == null:
+			continue
+		e.rotation.y = p.rotation.y + PI
+		e.play(&"idle")
+		e.set_physics_process(false)
+		await _frames(12)
+		await _foto("enemigo_" + d.id)
+		await _quitar(e)

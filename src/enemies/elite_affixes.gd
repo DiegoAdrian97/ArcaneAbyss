@@ -2,13 +2,18 @@ class_name EliteAffixes
 extends RefCounted
 ## Afijos de élite: estadísticas, aura visible y comportamiento periódico.
 
-const ALL: Array[StringName] = [&"veloz", &"blindado", &"vampirico", &"explosivo", &"glacial", &"tormentoso", &"espejado", &"regenerador", &"comandante"]
+const ALL: Array[StringName] = [&"veloz", &"blindado", &"vampirico", &"explosivo", &"glacial", &"tormentoso", &"espejado", &"regenerador", &"comandante",
+	&"gemelo", &"carcelero", &"teletransportador", &"berserker", &"antimagia", &"invocador", &"acorazado", &"devorador"]
 const COLORS := {
+	&"gemelo": Color("77cccc"), &"carcelero": Color("b3834b"), &"teletransportador": Color("9f65e7"), &"berserker": Color("d54726"),
+	&"antimagia": Color("6863cd"), &"invocador": Color("88ce42"), &"acorazado": Color("9fabbf"), &"devorador": Color("993867"),
 	&"veloz": Color(1.0, 0.9, 0.3), &"blindado": Color(0.65, 0.68, 0.75), &"vampirico": Color(0.8, 0.05, 0.1),
 	&"explosivo": Color(1.0, 0.4, 0.05), &"glacial": Color(0.4, 0.85, 1.0), &"tormentoso": Color(0.55, 0.4, 1.0),
 	&"espejado": Color(0.9, 0.95, 1.0), &"regenerador": Color(0.3, 1.0, 0.35), &"comandante": Color(1.0, 0.75, 0.2),
 }
 const NAMES := {
+	&"gemelo": "Gemelo", &"carcelero": "Carcelero", &"teletransportador": "Teletransportador", &"berserker": "Berserker",
+	&"antimagia": "Antimagia", &"invocador": "Invocador", &"acorazado": "Acorazado", &"devorador": "Devorador",
 	&"veloz": "Veloz", &"blindado": "Blindado", &"vampirico": "Vampírico", &"explosivo": "Explosivo", &"glacial": "Glacial",
 	&"tormentoso": "Tormentoso", &"espejado": "Espejado", &"regenerador": "Regenerador", &"comandante": "Comandante",
 }
@@ -62,7 +67,19 @@ static func tick(e: Enemy, delta: float) -> void:
 		return
 	var fighting := e.target != null
 	var t: float = e.get_meta(&"affix_t", 0.0) + delta
+	if fighting and e.affixes.has(&"gemelo") and not e.has_meta(&"doble"):
+		e.set_meta(&"doble", true)
+		e.summon({"unit": e.def.id, "count": 1, "weak": true})
+	if fighting and e.affixes.has(&"antimagia") and e.global_position.distance_squared_to(e.target.world_position()) < 36.0:
+		e.target.procs[&"antimagia"] = e.target.clock + 0.4
 	if fighting and t >= 6.0:
+		if e.affixes.has(&"teletransportador"):
+			e.blink(3.0)
+		if e.affixes.has(&"invocador"):
+			e.summon({"unit": &"esbirro_oseo", "count": 1, "max": 2})
+		if e.affixes.has(&"carcelero") and e.global_position.distance_to(e.target.world_position()) < 9.0:
+			e.target.procs[&"prision"] = e.target.clock + 1.1
+			EnemyFx.burst(e, e.target.world_position(), COLORS[&"carcelero"], 15, 1.5)
 		t = 0.0
 		var dmg := Formulas.enemy_damage(e.def.base_damage, e.level)
 		if e.affixes.has(&"tormentoso"):

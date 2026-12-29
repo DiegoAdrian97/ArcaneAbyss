@@ -12,6 +12,7 @@ var _text := ""
 var _quest: StringName
 var _step: StringName
 var _left := 0.0
+var _fixed := false ## Indicación del Despertar o de una prueba: no se va sola.
 
 func _init(hud: Control) -> void:
 	_hud = hud
@@ -111,6 +112,7 @@ func step(template: String, quest: StringName) -> void:
 	_quest = quest
 	var s := QuestService.current_step(quest)
 	_step = s.id if s else &""
+	_fixed = quest == &"m1_despertar"
 	_show(template)
 
 func _show(template: String) -> void:
@@ -127,14 +129,43 @@ func redraw() -> void:
 	panel.visible = _text != ""
 	if _text == "":
 		return
-	panel.add_child(UiKit.keyed(_text, 24, UiKit.BONE, 400.0, 28))
+	var box := UiKit.vbox(6)
+	var lines := _text.split("\n")
+	for i in lines.size():
+		# Indicación fija: manda lo que hay que hacer; título y omitir quedan en voz baja.
+		var size := 24
+		if _fixed:
+			size = 28 if lines.size() == 1 or i == 1 else (18 if i == 0 or i == lines.size() - 1 else 22)
+		box.add_child(UiKit.keyed(lines[i], size, UiKit.ASH if size == 18 else UiKit.BONE, 400.0, size + 4))
+	panel.add_child(box)
 	panel.reset_size.call_deferred()
 
 func clear() -> void:
 	_text = ""
 	redraw()
 
+## La indicación fija pisa a los consejos: nunca hay dos cosas explicando a la vez.
+func _fixed_tick() -> bool:
+	var want := QuestService.guide
+	if want == "" and SettingsService.get_value(&"gameplay", &"tutorials"):
+		var s := QuestService.current_step(&"m1_despertar")
+		if s:
+			want = s.hint
+			_quest = &"m1_despertar"
+			_step = s.id
+	if want == "":
+		if _fixed:
+			_fixed = false
+			clear()
+		return false
+	_fixed = true
+	if _text != want:
+		_show(want)
+	return true
+
 func tick(delta: float) -> void:
+	if _fixed_tick():
+		return
 	if Lantern.is_night(GameSession.world.hour) or (is_instance_valid(World.current) and World.current.level_root \
 			and World.current.level_root.has_method(&"layout_map")):
 		offer(&"luz")
@@ -160,7 +191,7 @@ func tick(delta: float) -> void:
 
 ## Se va al usar la tecla que enseña (con un momento para alcanzar a leerlo).
 func input(event: InputEvent) -> void:
-	if _text == "" or _left > SECONDS - 1.0 or UiManager.is_open():
+	if _fixed or _text == "" or _left > SECONDS - 1.0 or UiManager.is_open():
 		return
 	for a: StringName in SettingsService.ACTIONS:
 		if _text.contains("{%s}" % a) and event.is_action_pressed(a):

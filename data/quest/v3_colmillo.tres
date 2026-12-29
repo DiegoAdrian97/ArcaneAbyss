@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_v3_0"]
 script = ExtResource("2_paso")
 id = &"guarida"
-text = "Encontrá la guarida de Colmillo, al sur del campamento de Nara"
+text = "Buscá la guarida de Colmillo, al sur del campamento de Nara"
 type = &"reach"
 target = &"guarida_colmillo"
 marker = &"guarida_colmillo"
@@ -14,7 +14,7 @@ marker = &"guarida_colmillo"
 [sub_resource type="Resource" id="Resource_v3_1"]
 script = ExtResource("2_paso")
 id = &"matar"
-text = "Matá a Colmillo"
+text = "Matá a Colmillo en su guarida para salvar a las ovejas"
 type = &"kill"
 target = &"acechador_colmillo"
 marker = &"guarida_colmillo"
@@ -22,7 +22,7 @@ marker = &"guarida_colmillo"
 [sub_resource type="Resource" id="Resource_v3_2"]
 script = ExtResource("2_paso")
 id = &"revisar"
-text = "Revisá lo que juntó en la guarida"
+text = "Revisá en la guarida lo que juntó Colmillo"
 type = &"interact"
 target = &"guarida_botin"
 effects = Array[Dictionary]([{
@@ -34,7 +34,7 @@ marker = &"guarida_colmillo"
 [sub_resource type="Resource" id="Resource_v3_3"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Avisale al guardia"
+text = "Avisale al guardia Teo que Colmillo no vuelve"
 type = &"interact"
 target = &"charla_guardia_colmillo"
 marker = &"guardia"

@@ -6,6 +6,12 @@ extends Node
 ## Efectos (diálogos y pasos): [{type: quest_start|quest_skip|choice|flag|reputation|resource|item|item_remove|rune|xp|notify|open, id, value}] (flag sin value = true).
 ## Condiciones: [{type: quest_state|quest_step|flag|level_min|rune|reputation_min|decision|resource_min, id, value, not}].
 
+## Orden de un diálogo para la prueba de clase: empezar, rama u omitir.
+signal trial_requested(what: StringName)
+
+## Indicación fija de la prueba de clase ("" = nada). La pinta HudConsejos, una sola y grande.
+var guide := ""
+
 var _c: CharacterState:
 	get:
 		return GameSession.character
@@ -15,7 +21,10 @@ func _ready() -> void:
 	EventBus.region_entered.connect(func(id: StringName) -> void: notify(&"reach", id))
 	EventBus.poi_discovered.connect(func(id: StringName) -> void: notify(&"reach", id))
 	EventBus.shrine_activated.connect(func(id: StringName) -> void: notify(&"reach", id))
-	EventBus.dialogue_requested.connect(func(npc: StringName, _d: StringName) -> void: notify.call_deferred(&"talk", npc))
+	EventBus.dialogue_requested.connect(func(npc: StringName, _d: StringName) -> void:
+		notify.call_deferred(&"talk", npc)
+		if npc == &"ysra": # hablarle cuenta, elijas lo que elijas
+			notify.call_deferred(&"tutorial_action", &"hablar"))
 	EventBus.spell_cast.connect(_on_spell_cast)
 	EventBus.resource_changed.connect(func(id: StringName, _t: int, delta: int) -> void:
 		if delta > 0:
@@ -38,7 +47,15 @@ func current_step(id: StringName) -> QuestStep:
 	if q == null or state(id) != &"activa":
 		return null
 	var i: int = _c.quests[id][&"step"]
-	return q.steps[i] if i < q.steps.size() else null
+	if i >= q.steps.size():
+		return null
+	var step: QuestStep = q.steps[i]
+	if id == &"m1_despertar" and step.id == &"agarrar" and LootService.PREFERRED.has(_c.hero_class):
+		var intro := step.duplicate() as QuestStep
+		var weapon := Database.get_def(&"item", LootService.PREFERRED[_c.hero_class]) as ItemDefinition
+		intro.text = "Agarrá las dos dagas de la mesa" if _c.hero_class == "Asesino" else "Agarrá de la mesa: " + weapon.display_name
+		return intro
+	return step
 
 func progress(id: StringName) -> int:
 	return int(_c.quests.get(id, {}).get(&"progress", 0))
@@ -58,6 +75,8 @@ func start(id: StringName) -> bool:
 	if not can_start(id):
 		return false
 	_c.quests[id] = {&"state": &"activa", &"step": 0, &"progress": 0}
+	if id == &"m1_despertar":
+		GameSession.set_flag(&"m1_v2", true)
 	if (Database.get_def(&"quest", id) as QuestDefinition).main: # la historia va primera en el seguimiento
 		var rest := _c.quests.duplicate()
 		_c.quests.clear()
@@ -68,6 +87,8 @@ func start(id: StringName) -> bool:
 	return true
 
 func check_auto_start() -> void:
+	ClassTrial.restore_loan()
+	_migrate_despertar()
 	for q: QuestDefinition in Database.all(&"quest"):
 		if not q.auto_start:
 			continue
@@ -78,6 +99,37 @@ func check_auto_start() -> void:
 		elif not ready and _c.quests.get(q.id) == {&"state": &"activa", &"step": 0, &"progress": 0}:
 			_c.quests.erase(q.id)
 
+## Partidas a medias del Despertar largo (11 pasos): los primeros se corresponden y, con el arma en la mano, ya terminó.
+func _migrate_despertar() -> void:
+	if state(&"m1_despertar") != &"activa" or GameSession.flag(&"m1_v2", false):
+		return
+	GameSession.set_flag(&"m1_v2", true)
+	var old: int = _c.quests[&"m1_despertar"][&"step"]
+	if old >= 5:
+		_finish(&"m1_despertar")
+		return
+	_c.quests[&"m1_despertar"][&"step"] = [0, 1, 2, 2, 3][old]
+	_c.quests[&"m1_despertar"][&"progress"] = 0
+	_enter_step(&"m1_despertar")
+
+## Arma de la clase (y escudo o armadura), una sola vez. Sin clase, lo que dice el paso.
+func _give_weapon() -> void:
+	if GameSession.flag(&"m1_espada", false):
+		return
+	GameSession.set_flag(&"m1_espada", true)
+	if not LootService.PREFERRED.has(_c.hero_class):
+		for s: QuestStep in (Database.get_def(&"quest", &"m1_despertar") as QuestDefinition).steps:
+			if s.id == &"agarrar":
+				apply_effects(s.effects)
+		return
+	_give_item(LootService.PREFERRED[_c.hero_class])
+	if _c.hero_class == "Asesino":
+		var second := LootService.make_item(&"daga_hierro")
+		_hand_over(second)
+		InventoryService.equip(second.uid)
+	_give_item(&"escudo_madera") # a quien no lleva escudo se le da una pechera
+	GameSession.set_flag(&"m1_escudo", true)
+
 ## Omitir (tutorial): completa sin pasos, con recompensas.
 func skip(id: StringName) -> bool:
 	var q := Database.get_def(&"quest", id) as QuestDefinition
@@ -87,20 +139,22 @@ func skip(id: StringName) -> bool:
 		return false
 	if state(id) != &"activa":
 		return false
+	if id == &"m1_despertar":
+		_give_weapon()
 	_finish(id)
 	return true
 
 const CONTRACT_XP := 0.2 ## Parte del nivel actual que paga un contrato, como mínimo.
 
-## Acciones que cuentan aunque el tutorial las pida más adelante.
-const EARLY := [&"hablar", &"golpear_muneco"]
-
 func notify(type: StringName, target: StringName, count: int = 1, tags: Array = []) -> void:
 	if count <= 0:
 		return
-	if type == &"tutorial_action" and target in EARLY and state(&"m1_despertar") == &"activa":
+	# Durante el Despertar todo lo que hagas antes de tiempo queda anotado.
+	if type == &"tutorial_action" and state(&"m1_despertar") == &"activa":
 		var key := StringName("tut_" + target)
 		GameSession.world.flags[key] = int(GameSession.flag(key, 0)) + count
+		if target == &"agarrar":
+			_give_weapon()
 	for id: StringName in active_quests():
 		var s := current_step(id)
 		if s == null or s.type != type:
@@ -145,7 +199,10 @@ func _advance(id: StringName) -> void:
 	var done: QuestStep = q.steps[_c.quests[id][&"step"]]
 	_c.quests[id][&"step"] += 1
 	_c.quests[id][&"progress"] = 0
-	apply_effects(done.effects)
+	if id == &"m1_despertar" and done.id == &"agarrar":
+		_give_weapon()
+	else:
+		apply_effects(done.effects)
 	if state(id) != &"activa":
 		return
 	if _c.quests[id][&"step"] >= q.steps.size():
@@ -162,10 +219,9 @@ func _enter_step(id: StringName) -> void:
 	if s.hint != "":
 		EventBus.tutorial_hint.emit.call_deferred(s.id)
 	# Lo que se hizo antes de que el paso lo pidiera (cofre, sala, jefe) cuenta igual.
-	var done_before: bool = (s.type in [&"interact", &"boss"] and GameSession.world.opened.has(s.target)) \
-		or (s.id == &"abrir_cofre" and GameSession.world.opened.has(&"valle/cofre_ysra"))
+	var done_before: bool = s.type in [&"interact", &"boss"] and GameSession.world.opened.has(s.target)
 	var early := 0
-	if id == &"m1_despertar" and s.type == &"tutorial_action" and s.target in EARLY:
+	if id == &"m1_despertar" and s.type == &"tutorial_action":
 		early = int(GameSession.flag(StringName("tut_" + s.target), 0))
 	if done_before or early >= s.count:
 		_advance(id)
@@ -233,6 +289,8 @@ func _give(rewards: Dictionary) -> void:
 ## id de objeto o de legendario. Si no entra en el inventario, va al baúl.
 ## "conjunto", "abismo" y "abismo_entero": ver LootService.GIFTS.
 func _give_item(id: StringName) -> void:
+	if id == &"escudo_madera" and state(&"m1_despertar") == &"activa" and not SpellFactory.Kit.accepts(_c.hero_class, &"escudo"):
+		id = &"cuero_torso_0"
 	if id in LootService.GIFTS:
 		var reward := LootService.quest_roll(id, _c.level, LootService.seeded(randi()))
 		if reward:
@@ -276,6 +334,7 @@ func apply_effects(effects: Array) -> void:
 			"notify": notify(StringName(value), id)
 			"rest": _sleep()
 			"open": UiManager.open(id, e)
+			"trial": trial_requested.emit.call_deferred(id)
 
 ## Una noche en la posada: entero, repuesto y a la mañana siguiente.
 func _sleep() -> void:

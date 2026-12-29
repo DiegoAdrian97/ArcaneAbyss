@@ -94,11 +94,13 @@ func _physics_process(delta: float) -> void:
 		busy = maxf(0.0, busy - delta)
 		_speed = 0.0
 		_play(resting)
-		face.talking = resting == &"talk"
+		if face:
+			face.talking = resting == &"talk"
 		if look_at_point.is_finite():
 			_turn(look_at_point - global_position, delta * 4.0)
 		return
-	face.talking = false
+	if face:
+		face.talking = false
 	var to := path[_step] - global_position
 	var flat := Vector3(to.x, 0, to.z)
 	var dir := flat.normalized()

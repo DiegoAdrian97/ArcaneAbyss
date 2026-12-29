@@ -10,7 +10,13 @@ var position: Vector3
 var yaw: float = 0.0
 var hour: float = 9.0
 var day: int = 1
-var weather: StringName = &"despejado"
+# Guardar el pronóstico aunque se juegue con cielo despejado.
+var forecast: StringName = &"despejado"
+var weather: StringName:
+	get:
+		return forecast if SettingsService.get_value(&"video", &"dynamic_weather") else &"despejado"
+	set(value):
+		forecast = value
 var flags: Dictionary = {}
 var opened: Dictionary = {}
 var killed_unique: Dictionary = {}
@@ -24,7 +30,7 @@ var max_depth: int = 0
 func to_dict() -> Dictionary:
 	var d := {}
 	for p in PLAIN:
-		d[String(p)] = JsonUtil.to_json(get(p))
+		d[String(p)] = JsonUtil.to_json(forecast if p == &"weather" else get(p))
 	d["position"] = JsonUtil.to_json(position)
 	return d
 

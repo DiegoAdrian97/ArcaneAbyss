@@ -27,6 +27,7 @@ var _acc := 0.0
 var _calm := 0.0
 var _visual: Node3D
 var _closed := false
+var _reacted := false
 
 static func raise(source: Combatant, s: SpellSpec) -> SpellShield:
 	var main := _attach(source, source, s, s.shield)
@@ -75,11 +76,13 @@ func step(delta: float) -> void:
 	if not is_instance_valid(caster):
 		caster = null
 	left -= delta
+	if spec.technique == "bark" and spec.effect == "regen":
+		owner_c.heal(owner_c.max_health() * 0.02 * delta)
 	_calm += delta
 	_acc += delta
 	if _visual:
 		_visual.rotate_y(delta * 2.5)
-	if _acc >= CONTACT_TICK:
+	if _acc >= CONTACT_TICK and spec.technique not in ["guard", "mindguard", "veil"]:
 		_acc -= CONTACT_TICK
 		for c: Combatant in MagicUtil.hostiles(owner_c.faction, owner_c.world_position(), spec.radius + 0.5):
 			_strike(c, CONTACT_MULT)
@@ -108,6 +111,32 @@ func _on_damaged(hit: HitInfo, result: HitResult) -> void:
 	var attacker: Combatant = hit.source if is_instance_valid(hit.source) else null
 	# "castigo" evita que dos escudos se respondan sin fin.
 	if attacker and not hit.tags.has(&"castigo") and not hit.tags.has(&"dot") and MagicUtil.hostile(owner_c.faction, attacker.faction):
+		if spec.technique == "bark" and spec.effect == "thorns":
+			_strike(attacker, 0.6)
+		if not _reacted and spec.technique == "mindguard" and not attacker.boss and attacker.body() is Enemy:
+			_reacted = true
+			(attacker.body() as Enemy).mind_control(false)
+		if not _reacted and spec.technique == "guard":
+			_reacted = true
+			var idx := SpellFactory.Kit.index("Guerrero", spec.key)
+			match idx:
+				2:
+					owner_c.procs[&"replica"] = owner_c.clock + 6.0
+				7:
+					for foe in MagicUtil.hostiles(owner_c.faction, owner_c.world_position(), 4.0):
+						MagicUtil.push(foe, (foe.world_position() - owner_c.world_position()).slide(Vector3.UP).normalized() * 1.5)
+				12:
+					if not attacker.boss:
+						attacker.apply_status(&"aturdido", 1.0, 1.0, owner_c)
+				17:
+					owner_c.stamina = minf(owner_c.max_stamina(), owner_c.stamina + owner_c.max_stamina() * 0.12)
+					owner_c.resources_changed.emit()
+				22:
+					MagicUtil.pull_to(attacker, owner_c.world_position(), 5.0)
+				27:
+					var controller := owner_c.get_parent().get_node_or_null(^"SpellCaster") as SpellCaster
+					if controller:
+						controller.cooldowns.erase(SpellFactory.Kit.key("Guerrero", 1))
 		if spec.modifier == &"encadenamiento":
 			SpellVfx.chain_arc(spec, owner_c.aim_point(), attacker.aim_point())
 			_strike(attacker, PUNISH_MULT)

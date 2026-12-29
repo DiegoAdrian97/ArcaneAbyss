@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"valle"
+dialogue = &"dlg_instructor_arcano"
+scene_path = "res://assets/models/chars/erudito.tscn"
+greetings = {
+1: ["El maná se gasta rápido y vuelve lento. Observá, y sin tocar nada.", "Fuego y hielo no perdonan la distracción. Cuando gustes."]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.8,
+&"cara": &"osvaldo",
+&"color": &"gris",
+&"pelo": &"pelo_costados",
+&"sombrero": false
+}
+id = &"instructor_arcano"
+display_name = "Magíster Ovidio"

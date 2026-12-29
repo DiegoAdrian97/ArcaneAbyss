@@ -111,11 +111,17 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(p):
 		return
 	alive = alive.filter(func(e: Variant) -> bool: return is_instance_valid(e) and not (e as Enemy).is_dead())
+	var night := Lantern.is_night(GameSession.world.hour)
+	if not night:
+		for foe in alive:
+			if foe.def.id == &"espectro_nocturno" and foe.state in [&"patrulla",&"aparicion"]:
+				foe.queue_free()
 	var far := global_position.distance_to(p.global_position)
 	if far < NEAR and wanted() and (far < CLOSE or get_tree().get_node_count_in_group(&"enemies") < CROWD):
 		# De a uno por vuelta: armar varios juntos se nota como un tirón.
-		for i in count:
-			if _spawn_one(i):
+		var lunar := night and count > 0 and _wild() and hash(spawner_id)%5 == 2 and get_tree().get_node_count_in_group(&"enemies") < CROWD
+		for i in (count+int(lunar)):
+			if _spawn_one(i, true):
 				_wait = 0.03
 				return
 	elif far > FAR:
@@ -139,7 +145,7 @@ func spawn_group() -> void:
 			_spawn_one(i)
 
 ## Crea el enemigo del puesto `i` si falta. Lo que toca en cada puesto sale siempre igual en el día.
-func _spawn_one(i: int) -> bool:
+func _spawn_one(i: int, wait := false) -> bool:
 	var uid := enemy_uid(i)
 	if enemy_ids.is_empty() or is_dead_slot(i) or alive.any(func(e: Variant) -> bool: return is_instance_valid(e) and (e as Enemy).uid == uid and not (e as Enemy).is_queued_for_deletion()):
 		return false
@@ -151,6 +157,12 @@ func _spawn_one(i: int) -> bool:
 	if region_tag != &"" and Database.get_def(&"enemy", variant):
 		id = variant
 	var wild := _wild()
+	if i == count:
+		if not wild or not Lantern.is_night(GameSession.world.hour):
+			return false
+		id = &"espectro_nocturno"
+	if wait and not EnemyFactory.ready_for(id):
+		return false
 	var solo := wild and (i >= 2 or hash(spawner_id) % 5 != 0)
 	var angle := TAU * i / count + rng.randf()
 	var distance := rng.randf_range(radius * 0.3, radius)
@@ -161,6 +173,9 @@ func _spawn_one(i: int) -> bool:
 	if e == null:
 		return false
 	e.solitary = solo
+	if not solo and count >= 2 and only_quest == &"" and respawn != "never" and e.def.archetype in [&"humano", &"hechicero"]:
+		e.set_meta(&"camp", global_position)
+		e.set_meta(&"watch", i % 2)
 	alive.append(e)
 	e.combatant.died.connect(_on_enemy_died.bind(uid, e))
 	return true

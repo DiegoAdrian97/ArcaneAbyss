@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_tq512"]
 script = ExtResource("2_1d2ku")
 id = &"carteles"
-text = "Juntá los tres carteles del programa"
+text = "Juntá los tres carteles del programa en el circo para saber qué números faltan"
 type = &"interact"
 target = &"cartel_circo"
 count = 3
@@ -15,7 +15,7 @@ marker = &"circo"
 [sub_resource type="Resource" id="Resource_1d2ku"]
 script = ExtResource("2_1d2ku")
 id = &"funcion"
-text = "Dale comienzo a la última función"
+text = "Dale comienzo a la última función del circo para que la banda pueda descansar"
 type = &"interact"
 target = &"funcion_circo"
 hint = "Son tres números. Aplaudir es opcional."
@@ -24,7 +24,7 @@ marker = &"circo"
 [sub_resource type="Resource" id="Resource_bp0pe"]
 script = ExtResource("2_1d2ku")
 id = &"volver"
-text = "Contale a Nélida cómo estuvo"
+text = "Contale a Nélida cómo salió la función"
 type = &"interact"
 target = &"charla_nelida_circo"
 marker = &"nelida"

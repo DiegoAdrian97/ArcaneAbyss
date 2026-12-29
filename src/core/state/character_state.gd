@@ -7,11 +7,14 @@ const STASH_SIZE := 120
 const EQUIP_SLOTS: Array[StringName] = [&"arma_principal", &"arma_secundaria", &"cabeza", &"torso", &"manos", &"piernas", &"botas", &"amuleto", &"anillo_1", &"anillo_2"]
 const LOADOUT_KEYS: Array[StringName] = [&"q", &"e", &"rapido_1", &"rapido_2", &"rapido_3", &"rapido_4", &"definitiva"]
 ## Propiedades simples que se guardan tal cual.
-const PLAIN: Array[StringName] = [&"name", &"level", &"xp", &"attr", &"attr_points", &"talents", &"talent_points",
+const PLAIN: Array[StringName] = [&"name", &"hero_class", &"level", &"xp", &"attr", &"attr_points", &"talents", &"talent_points",
+	&"combat_path",
 	&"resources", &"unsecured", &"runes", &"grimoire", &"loadout", &"professions", &"specialization",
 	&"reputation", &"quests", &"decisions", &"collections", &"recipes", &"pity", &"last_shrine", &"house", &"stats_log", &"consumables", &"mount", &"look"]
 
 var name: String = "Sin nombre"
+var hero_class := ""
+var combat_path := ""
 var level: int = 1
 var xp: int = 0
 var attr: Dictionary = {&"vitalidad": 0, &"intelecto": 0, &"destreza": 0, &"voluntad": 0, &"fortaleza": 0}

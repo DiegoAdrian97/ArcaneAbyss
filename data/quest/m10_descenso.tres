@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_gbud5"]
 script = ExtResource("2_k215o")
 id = &"estrato1"
-text = "Bajá a las Galerías de Hueso"
+text = "Bajá por el ascensor del pozo hasta las Galerías de Hueso para empezar el descenso"
 type = &"reach"
 target = &"umbral_estrato_1"
 marker = &"ascensor_pozo"
@@ -14,28 +14,28 @@ marker = &"ascensor_pozo"
 [sub_resource type="Resource" id="Resource_k215o"]
 script = ExtResource("2_k215o")
 id = &"jefe1"
-text = "Derrotá a quien manda en las Galerías"
+text = "Derrotá al que manda en las Galerías de Hueso para seguir bajando"
 type = &"boss"
 target = &"jefe"
 
 [sub_resource type="Resource" id="Resource_f70mp"]
 script = ExtResource("2_k215o")
 id = &"estrato2"
-text = "Llegá al Bosque Hondo"
+text = "Seguí bajando hasta el Bosque Hondo para ver qué hay después"
 type = &"reach"
 target = &"umbral_estrato_2"
 
 [sub_resource type="Resource" id="Resource_lo3bm"]
 script = ExtResource("2_k215o")
 id = &"jefe2"
-text = "Derrotá a quien manda en el Bosque"
+text = "Derrotá al que manda en el Bosque Hondo para abrir el camino"
 type = &"boss"
 target = &"jefe"
 
 [sub_resource type="Resource" id="Resource_515kf"]
 script = ExtResource("2_k215o")
 id = &"informar"
-text = "Contale a Lázaro lo que viste"
+text = "Contale a Lázaro en las Agujas lo que viste abajo"
 type = &"interact"
 target = &"charla_erudito_m10"
 marker = &"erudito"

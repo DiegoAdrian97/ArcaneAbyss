@@ -3,9 +3,12 @@ extends RefCounted
 ## Arma un Enemy completo desde su EnemyDefinition.
 
 const MODEL := "res://assets/models/chars/%s.tscn"
+const ANIMS := "res://assets/models/chars/%s_anims.res"
+const WEAPON := "res://assets/models/armas/%s.glb"
 const WORLD_SCRIPT := "res://src/world/world.gd"
 ## id base -> [radio, alto]
 const SIZES := {
+	"devorador": [1.1, 3.4],
 	"acechador": [0.55, 1.2], "guardian": [0.75, 2.4], "hechicero": [0.42, 1.9], "invocador": [0.45, 2.0],
 	"espectro": [0.45, 2.0], "esbirro": [0.33, 1.5], "guardia": [0.42, 1.85], "adepto": [0.4, 1.85],
 	"custodio": [1.1, 3.4], "madre": [1.3, 3.2], "coloso": [1.6, 4.6], "gran": [0.45, 2.1],
@@ -49,8 +52,11 @@ static func spawn(id: StringName, level: int, pos: Vector3, opts: Dictionary = {
 	e.quadruped = def.archetype == &"bestia"
 
 	var dims: Array = SIZES.get(String(id).get_slice("_", 0), [0.45, 1.85])
-	var radius: float = dims[0] * def.model_scale
-	var height: float = dims[1] * def.model_scale
+	var stature := def.model_scale
+	if not def.boss and e.uid != &"":
+		stature *= 0.94 + 0.01 * (hash(e.uid) % 13)
+	var radius: float = dims[0] * stature
+	var height: float = dims[1] * stature
 	e.set_meta(&"height", height)
 	e.set_meta(&"hit_radius", radius)
 	_add_shapes(e, def, radius, height)
@@ -60,16 +66,19 @@ static func spawn(id: StringName, level: int, pos: Vector3, opts: Dictionary = {
 	c.owner_actor = e
 	c.boss = def.boss
 	var st := StatBlock.new()
-	st.set_base(&"vida_max", Formulas.encounter_hp(def.base_hp, e.level, GameSession.difficulty, def.boss))
+	var tier := Expedition.tier()
+	e.damage_mult *= float(Expedition.DAMAGE[tier]) * sqrt(Expedition.current_scale())
+	st.set_base(&"vida_max", Formulas.encounter_hp(def.base_hp, e.level, GameSession.difficulty, def.boss) * float(Expedition.HEALTH[tier]) * Expedition.current_scale())
 	st.set_base(&"armadura", def.armor)
-	for elem: StringName in def.resists:
-		st.set_base(StringName("resist_" + elem), def.resists[elem])
+	var affinities := def.affinities()
+	for elem: StringName in affinities:
+		st.set_base(StringName("resist_" + elem), affinities[elem])
 	c.setup(st, e.level, Combatant.Faction.ENEMY)
 	e.combatant = c
 	e.add_child(c)
 
 	e.model = _model(def, dims[1])
-	e.model.scale = Vector3.ONE * def.model_scale
+	e.model.scale = Vector3.ONE * stature
 	e.add_child(e.model)
 	var players := e.model.find_children("*", "AnimationPlayer", true, false)
 	e.anim = players[0] as AnimationPlayer if not players.is_empty() else null
@@ -106,6 +115,8 @@ static func spawn(id: StringName, level: int, pos: Vector3, opts: Dictionary = {
 		c.refill()
 		e.damage_mult *= 1.15
 		EliteAffixes.apply(e, list)
+		if not def.boss:
+			preload("res://src/enemies/regalia.gd").promote(e.model, def)
 	if e is Boss:
 		(e as Boss).configure(opts)
 	parent.add_child(e)
@@ -121,9 +132,10 @@ static func default_parent() -> Node:
 
 static func _instance(def: EnemyDefinition) -> Enemy:
 	match def.id:
+		&"devorador_estrellas": return (load("res://src/enemies/bosses/devorador.gd") as GDScript).new() as Enemy
 		&"custodio": return BossCustodio.new()
 		&"madre_ecos": return BossMadreEcos.new()
-		&"coloso_prismatico": return BossColoso.new()
+		&"coloso_prismatico", &"coloso_lunar": return BossColoso.new()
 		&"gran_inquisidor": return BossInquisidor.new()
 		&"capitan_ferro": return BossCapitan.new()
 		&"archimaga_selene": return BossSelene.new()
@@ -152,19 +164,41 @@ static func preview(id: StringName) -> Array[Node3D]:
 		out.append(n)
 	return out
 
-static func _model(def: EnemyDefinition, height: float) -> Node3D:
+## ¿Ya están en memoria los modelos de ese enemigo? Si faltan, los pide en hilo.
+static func ready_for(id: StringName) -> bool:
+	var def := Database.get_def(&"enemy", id) as EnemyDefinition
+	if def == null:
+		return true
+	var paths: Array[String] = [_model_path(def)]
+	if def.atuendo.has("clips"):
+		paths.append(ANIMS % def.atuendo.clips)
+	if def.atuendo.has("arma"):
+		paths.append(WEAPON % def.atuendo.arma)
+	return Streaming.ready(paths)
+
+static func _model_path(def: EnemyDefinition) -> String:
+	if def.id == &"invocador_viuda" and not def.boss and def.scene_path.is_empty():
+		return MODEL % "invocador"
 	var base := String(def.id)
 	for suffix: String in ["_pantano", "_hielo", "_vacio"]:
 		base = base.trim_suffix(suffix)
 	for path: String in [def.scene_path, MODEL % def.id, MODEL % base]:
 		if path != "" and (_scenes.has(path) or ResourceLoader.exists(path)):
-			if not _scenes.has(path):
-				_scenes[path] = load(path)
-			var node := (_scenes[path] as PackedScene).instantiate() as Node3D
-			if not def.atuendo.is_empty():
-				_dress(node, def)
-			return node
-	return EnemyPlaceholder.build(def, height)
+			return path
+	return ""
+
+static func _model(def: EnemyDefinition, height: float) -> Node3D:
+	var path := _model_path(def)
+	if path == "":
+		return EnemyPlaceholder.build(def, height)
+	if not _scenes.has(path):
+		_scenes[path] = load(path)
+	var node := (_scenes[path] as PackedScene).instantiate() as Node3D
+	if not def.atuendo.is_empty():
+		_dress(node, def)
+	if not def.boss:
+		preload("res://src/enemies/regalia.gd").dress(node, def)
+	return node
 
 ## Un vecino con mañas de enemigo, o un animal con otro pelaje.
 static func _dress(node: Node3D, def: EnemyDefinition) -> void:
@@ -172,7 +206,7 @@ static func _dress(node: Node3D, def: EnemyDefinition) -> void:
 	if a.has("clips"):
 		var player := node.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 		player.remove_animation_library(&"")
-		player.add_animation_library(&"", load("res://assets/models/chars/%s_anims.res" % a.clips))
+		player.add_animation_library(&"", load(ANIMS % a.clips))
 	if a.has("tinte"):
 		for mi: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false):
 			if mi.name.ends_with("_piel"):
@@ -193,7 +227,7 @@ static func _dress(node: Node3D, def: EnemyDefinition) -> void:
 		var hand := BoneAttachment3D.new()
 		hand.bone_name = a.get("mano", "handslot.r")
 		(node.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D).add_child(hand)
-		var arm := (load("res://assets/models/armas/%s.glb" % a.arma) as PackedScene).instantiate() as Node3D
+		var arm := (load(WEAPON % a.arma) as PackedScene).instantiate() as Node3D
 		arm.rotation = a.get("giro", Vector3.ZERO)
 		hand.add_child(arm)
 

@@ -9,7 +9,7 @@ static var _ring_mesh: TorusMesh
 
 static func body(spec: SpellSpec) -> VfxNode:
 	var tier := clampi(spec.tier if spec else 0, 0, 6)
-	var element: StringName = spec.element if spec else &"fisico"
+	var element: StringName = SpellVfx.Art.palette(spec)
 	var modifier: StringName = spec.modifier if spec else &"ninguno"
 	var r := 0.07 + 0.03 * tier
 	var k := 0.45 + 0.16 * tier
@@ -25,6 +25,8 @@ static func body(spec: SpellSpec) -> VfxNode:
 		&"arcano": _saw(n, b, r, k, tier)
 		&"gravedad": _hole(n, b, r, k, tier)
 		_: E.orb(b, element, r, 2.0)
+	if spec and spec.role != "" and element in [&"fisico",&"zarza",&"sangre",&"veneno"]:
+		VfxParticles.add(n,&"streaks",element,0.48,r*0.4,0.45,false,Vector3.ZERO,{"dir":Vector3.BACK,"vel":Vector2(0.4,1.0),"life":0.16})
 	match modifier:
 		&"explosion": _unstable(n, b, element, r, k)
 		&"encadenamiento": _linked(n, b, element, r)
@@ -34,19 +36,18 @@ static func body(spec: SpellSpec) -> VfxNode:
 			(p as GPUParticles3D).amount = maxi(1, (p as GPUParticles3D).amount / 3)
 	n.glow(VfxLib.pal(element)[1], 0.7 + 0.45 * tier, 2.5 + 0.8 * tier)
 	# Los enemigos no giran el nodo: el frente sale del movimiento.
-	var last := [Vector3.INF]
 	n.tracks.append(func(_age: float, _d: float) -> void:
 		if not n.is_inside_tree():
 			return
 		var p := n.global_position
-		var v: Vector3 = p - last[0] if last[0] != Vector3.INF else Vector3.ZERO
+		var v: Vector3 = p - n.last_position if n.last_position != Vector3.INF else Vector3.ZERO
 		if v.length_squared() > 0.0004:
 			var d := v.normalized()
 			var s := b.scale
 			b.global_basis = Basis.looking_at(d, Vector3.RIGHT if absf(d.y) > 0.98 else Vector3.UP)
 			b.scale = s
-		if v.length_squared() > 0.0004 or last[0] == Vector3.INF:
-			last[0] = p)
+		if v.length_squared() > 0.0004 or n.last_position == Vector3.INF:
+			n.last_position = p)
 	if element in [&"electricidad", &"arcano", &"gravedad"] or modifier in [&"persistencia", &"absorcion"]:
 		_wake(n, b, element, modifier, r)
 	return n
@@ -320,14 +321,13 @@ static func _siphon(n: VfxNode, b: Node3D, element: StringName, r: float) -> voi
 
 ## Lo que queda atrás vive en un nodo aparte: sigue apagándose cuando el proyectil ya chocó.
 static func _wake(n: VfxNode, b: Node3D, element: StringName, modifier: StringName, r: float) -> void:
-	var st := {"made": false}
 	var ref: WeakRef = weakref(n)
 	var body_ref: WeakRef = weakref(b)
 	n.tracks.append(func(_age: float, _d: float) -> void:
 		var src := ref.get_ref() as VfxNode
-		if st.made or src == null or not src.is_inside_tree():
+		if src == null or src.wake_id == src.flight_id or not src.is_inside_tree():
 			return
-		st.made = true
+		src.wake_id = src.flight_id
 		var w := VfxNode.new()
 		w.top_level = true
 		SpellVfx.effects_root().add_child(w)
@@ -335,6 +335,7 @@ static func _wake(n: VfxNode, b: Node3D, element: StringName, modifier: StringNa
 
 static func _wake_build(w: VfxNode, ref: WeakRef, body_ref: WeakRef, element: StringName, modifier: StringName, r: float) -> void:
 	var src := ref.get_ref() as VfxNode
+	var flight := src.flight_id
 	var start: Vector3 = src.global_position
 	# [posición, nacimiento, ...]
 	var path: Array[Array] = []
@@ -362,7 +363,7 @@ static func _wake_build(w: VfxNode, ref: WeakRef, body_ref: WeakRef, element: St
 	rng.seed = 17
 	w.tracks.append(func(age: float, _d: float) -> void:
 		var n := ref.get_ref() as VfxNode
-		var alive := n != null and n.is_inside_tree() and not n.is_queued_for_deletion()
+		var alive := n != null and n.flight_id == flight and n.is_inside_tree() and not n.is_queued_for_deletion()
 		if not alive:
 			if st.gone < 0.0:
 				st.gone = age
@@ -433,7 +434,7 @@ static func _wake_build(w: VfxNode, ref: WeakRef, body_ref: WeakRef, element: St
 		if thread:
 			thread.clear()
 			var n := ref.get_ref() as VfxNode
-			if n == null or not n.is_inside_tree():
+			if n == null or n.flight_id != flight or not n.is_inside_tree():
 				return
 			var back: Vector3 = start
 			var who: Variant = n.get_meta(&"lanzador") if n.has_meta(&"lanzador") else null

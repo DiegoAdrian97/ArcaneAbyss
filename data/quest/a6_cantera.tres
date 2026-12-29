@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_a6_0"]
 script = ExtResource("2_paso")
 id = &"guardianes"
-text = "Limpiá la cantera de guardianes"
+text = "Limpiá la cantera de las Agujas de guardianes para que se pueda trabajar"
 type = &"kill"
 target = &"guardian"
 count = 3
@@ -15,7 +15,7 @@ marker = &"cantera_agujas"
 [sub_resource type="Resource" id="Resource_a6_1"]
 script = ExtResource("2_paso")
 id = &"polvora"
-text = "Colocá las tres cargas en el derrumbe"
+text = "Colocá las tres cargas en el derrumbe de la cantera para abrirlo"
 type = &"interact"
 target = &"polvora_cantera"
 count = 3
@@ -24,7 +24,7 @@ marker = &"cantera_agujas"
 [sub_resource type="Resource" id="Resource_a6_2"]
 script = ExtResource("2_paso")
 id = &"volar"
-text = "Volá el derrumbe"
+text = "Detoná las cargas en la cantera para despejar el derrumbe"
 type = &"interact"
 target = &"detonar_cantera"
 effects = Array[Dictionary]([{
@@ -37,7 +37,7 @@ marker = &"cantera_agujas"
 [sub_resource type="Resource" id="Resource_a6_3"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Avisale a Brígida"
+text = "Avisale a Brígida que la cantera quedó abierta"
 type = &"interact"
 target = &"charla_brigida_cantera"
 marker = &"brigida"

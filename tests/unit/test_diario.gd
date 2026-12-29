@@ -157,3 +157,22 @@ func test_nothing_to_do() -> void:
 	var s := _open()
 	ok(_text(s).contains("tablón"), "qué hacer ahora")
 	_close(s)
+
+func test_jobs() -> void:
+	GameSession.character.stats_log["renombre"] = 10000
+	GameSession.set_flag(&"encargo", 0)
+	var s := _open()
+	s.set(&"chronicles", true)
+	s.call(&"rebuild")
+	var labels := func() -> Array:
+		return s.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return not b.is_queued_for_deletion()).map(func(b: Button) -> String: return b.text)
+	eq(labels.call().filter(func(t: String) -> bool: return t.begins_with("Inspeccionar")).size(), 3, "tres pistas")
+	ok("Abandonar encargo" in labels.call(), "se puede abandonar")
+	var job: String = s.get_script().JOBS[4]
+	GameSession.set_flag(&"encargo_dia_4", GameSession.world.day)
+	s.call(&"_choose_job", -1)
+	ok(job not in labels.call(), "cobrado hoy no se ofrece")
+	GameSession.world.day += 1
+	s.call(&"rebuild")
+	ok(job in labels.call(), "al otro día vuelve")
+	_close(s)

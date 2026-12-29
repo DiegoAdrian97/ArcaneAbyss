@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_vm4l4"]
 script = ExtResource("2_34wp6")
 id = &"llegar"
-text = "Entrá a la Cripta de la Fractura, al norte"
+text = "Entrá a la Cripta de la Fractura, al norte, para saber por qué respira"
 type = &"reach"
 target = &"cripta_fractura"
 marker = &"cripta_fractura"
@@ -14,7 +14,7 @@ marker = &"cripta_fractura"
 [sub_resource type="Resource" id="Resource_34wp6"]
 script = ExtResource("2_34wp6")
 id = &"bifurcacion"
-text = "Abrí el cofre de la bifurcación"
+text = "Abrí el cofre de la bifurcación de la cripta para equiparte antes de seguir"
 type = &"interact"
 target = &"cripta_cofre_bifurcacion"
 effects = Array[Dictionary]([{
@@ -26,7 +26,7 @@ marker = &"cripta_fractura"
 [sub_resource type="Resource" id="Resource_3gc4p"]
 script = ExtResource("2_34wp6")
 id = &"elite"
-text = "Vaciá la sala del guardia mayor"
+text = "Vaciá la sala del guardia mayor de la cripta para abrir el camino al fondo"
 type = &"interact"
 target = &"cripta_sala_elite"
 effects = Array[Dictionary]([{

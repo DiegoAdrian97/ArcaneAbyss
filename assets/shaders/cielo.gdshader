@@ -19,6 +19,8 @@ uniform vec3 nube_luz : source_color = vec3(0.85, 0.82, 0.80);
 uniform vec3 nube_sombra : source_color = vec3(0.22, 0.24, 0.32);
 uniform float estrellas = 0.0;
 uniform float aurora = 0.0;
+uniform float eclipse = 0.0;
+uniform float meteoros = 0.0;
 uniform float fractura = 1.0;
 uniform vec3 fractura_dir = vec3(-0.35, 0.5, -0.8);
 uniform float fractura_largo = 0.75;
@@ -147,6 +149,20 @@ void sky() {
 					+ mix(fractura_color, vec3(1.0, 0.75, 1.0), 0.35) * lip * 2.4;
 				col += glow * pulse * shown * fractura * (1.0 - inside * 0.75);
 			}
+		}
+		if (eclipse > 0.001) {
+			float r = length(d - sol_dir);
+			col *= 1.0 - eclipse * 0.8;
+			col = mix(col, vec3(0.009,0.004,0.02), eclipse * (1.0 - smoothstep(0.055,0.059,r)));
+			col += vec3(1.0,0.45,0.14) * eclipse * exp(-abs(r - 0.059)*280.0);
+		}
+		if (meteoros > 0.01 && d.y > 0.1 && !AT_CUBEMAP_PASS) {
+			vec2 uv = d.xz / (d.y + 0.25);
+			float t = TIME * 0.47;
+			vec2 p = uv - vec2(sin(floor(t)*21.3), cos(floor(t)*5.7));
+			float tail = fract(t) * 2.8 - 1.4 - p.x;
+			float line_light = exp(-abs(p.y - p.x * 0.45) * 350.0);
+			col += vec3(0.65,0.82,1.0) * meteoros * line_light * step(0.0,tail) * exp(-max(tail,0.0)*8.0) * sin(fract(t)*3.14159);
 		}
 		vec4 c = HALF_RES_COLOR;
 		// Clouds drifting past the wound catch its light.

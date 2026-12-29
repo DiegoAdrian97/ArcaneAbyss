@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"orden_cordillera"
+display_name = "Cumbre helada"
+description = "Región · cordillera"
+gear = true
+kind = &"mezcla"
+min_level = 4
+pieces = Array[StringName]([&"orden_cordillera_torso", &"orden_cordillera_manos", &"orden_cordillera_piernas", &"orden_cordillera_botas"])
+bonuses = {2: {&"armadura": 6.0}, 4: {&"vida_max": 12.0}}
+texts = {2: "+6 de armadura", 4: "+12 de vida"}

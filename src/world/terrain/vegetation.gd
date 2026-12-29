@@ -20,11 +20,13 @@ const SPECIES: Dictionary = {
 }
 ## class -> [lod0 end, lod1 end, lod2 end, near cell size, shadows]
 const CLASSES: Dictionary = {
-	"arbol": [32.0, 90.0, 650.0, 32.0, true], "roca": [70.0, 160.0, 520.0, 64.0, true],
-	"medio": [45.0, 100.0, 0.0, 32.0, true], "chico": [30.0, 55.0, 0.0, 16.0, false],
+	"arbol": [32.0, 90.0, 650.0, 44.0, true], "roca": [70.0, 160.0, 520.0, 64.0, true],
+	"medio": [45.0, 100.0, 0.0, 32.0, true], "chico": [30.0, 55.0, 0.0, 22.0, false],
 }
 const BODY_CELL := 32.0
 const REACH := 56.0
+## Desde acá el árbol es un cartel (TreeImpostor): la malla media termina antes.
+const IMPOSTOR_FROM := {"bajo": 48.0, "mac": 48.0, "medio": 55.0, "alto": 60.0, "ultra": 80.0}
 
 ## Golpes para voltear un árbol y madera que da.
 const CHOPS := 3
@@ -89,6 +91,9 @@ static func model(species: String) -> Dictionary:
 			shapes.append([cs.shape, xf])
 		root.free()
 		if lods[0] != null:
+			for mesh: Mesh in lods:
+				if mesh != null:
+					MaterialLibrary.apply_mesh(mesh)
 			out = {"lods": lods, "shapes": shapes, "scale": float(o[1]), "class": spec[0],
 				"shadow": _shadow_mesh(lods[2], species) if spec[0] == "arbol" and lods[2] != null else null}
 			break
@@ -125,6 +130,57 @@ static func transform_of(list: PackedFloat32Array, i: int, factor: float) -> Tra
 
 
 var _built := false
+var _forest: Array[Array] = []
+var _detail_key := Vector2.ZERO
+var _detail_preset := ""
+var _distant: Array[MultiMeshInstance3D] = [] ## siluetas lejanas de árboles, una por celda
+var _impostors_on := true
+
+func _detail() -> void:
+	var view := clampf(float(SettingsService.get_value(&"video", &"view_distance")), 240.0, 600.0)
+	var shadow := float(GfxQuality.get_value("sombra_dist"))
+	var key := Vector2(view,shadow)
+	if _detail_key == key and _detail_preset == GfxQuality.preset:
+		return
+	_detail_key = key
+	_detail_preset = GfxQuality.preset
+	var ranges: Vector4 = {
+		"bajo": Vector4(32, 90, 76, 44), "mac": Vector4(32, 90, 76, 44),
+		"medio": Vector4(36, 115, 94, 54), "alto": Vector4(41, 134, 120, 66),
+		"ultra": Vector4(52, minf(view * 0.78, 255.0), 180, 96)
+	}.get(GfxQuality.preset, Vector4(36, 115, 94, 54))
+	for group in _forest:
+		var items: Array = group[0]
+		var last := items.back() as MultiMeshInstance3D
+		var mid := items[1] as MultiMeshInstance3D
+		var tree: bool = group[1] == "arbol"
+		# Escalonar las celdas sin volver transparentes los troncos.
+		var cell := (items[0] as MultiMeshInstance3D).position
+		var stagger := 1.0 + 0.06 * sin(cell.x * 1.7 + cell.z * 0.71)
+		var split := (ranges.x if tree else float(group[2])) * stagger
+		# Reservar los planos cruzados solo para el banco de niebla.
+		var limit := view * 0.9 if GfxQuality.preset == "ultra" else (minf(view * 0.68, ranges.y * 1.15) if GfxQuality.preset == "alto" else ranges.y)
+		var card: bool = _impostors_on and group[3] != null and (group[3] as Node).has_meta(&"impostor")
+		var crown: float = (float(IMPOSTOR_FROM.get(GfxQuality.preset, 55.0)) if card else maxf(ranges.y, limit)) * stagger
+		# Sin fundido, algo oculto aparece recién a `margen` del corte: hay que solaparlos o queda un anillo vacío.
+		var m := split * 0.0275
+		items[0].visibility_range_end_margin = m
+		mid.visibility_range_begin_margin = m
+		items[0].visibility_range_end = split + m
+		mid.visibility_range_begin = split - m
+		if tree:
+			mid.visibility_range_end = crown if group[3] else 650.0
+			if group[3]:
+				var k := ranges.y * 0.0275
+				mid.visibility_range_end = crown + k
+				group[3].visibility_range_begin = crown - k
+				mid.visibility_range_end_margin = k
+				group[3].visibility_range_begin_margin = k
+				group[3].visibility_range_end = view * 0.93 + 36.0
+			if last != mid:
+				last.visibility_range_end = Vector2(shadow,206.0).length() + 32.0
+		else:
+			mid.visibility_range_end = (ranges.z if group[1] == "medio" else ranges.w) * stagger
 
 
 func _ready() -> void:
@@ -132,6 +188,12 @@ func _ready() -> void:
 	if data == null:
 		return
 	_restore_felled()
+	GfxQuality.changed.connect(_detail)
+	_detail()
+	add_to_group(TreeImpostor.GROUP)
+	for d in _distant:
+		TreeImpostor.request(d.get_meta(&"especie"), d.get_meta(&"fuente"))
+		apply_impostor(d.get_meta(&"especie"))
 	EventBus.hour_changed.connect(func(_h: float) -> void: _regrow())
 	if not missing.is_empty():
 		print("vegetación sin modelo: ", ", ".join(missing))
@@ -156,6 +218,9 @@ func _add_species(m: Dictionary, list: PackedFloat32Array, species: String) -> v
 	var gives_wood: bool = m["class"] == "arbol" or species == "tronco_caido"
 	var mine: Array[Dictionary] = []
 	var cls: Array = CLASSES[m["class"]].duplicate()
+	var holder := Node3D.new() # uno por especie: Continent los suma de a uno
+	holder.name = species
+	add_child(holder)
 	# Mantener la silueta lejana, acortar el tramo de geometría densa.
 	if m["class"] == "arbol":
 		cls[0] = 24.0
@@ -167,16 +232,15 @@ func _add_species(m: Dictionary, list: PackedFloat32Array, species: String) -> v
 		cls[0] = 21.0
 		cls[1] = 42.0
 	var near: Dictionary = {}
-	var far: Dictionary = {}
+	var far := near
 	for i in range(0, list.size(), 5):
 		var xf := transform_of(list, i, m["scale"])
 		var flat := Vector2(xf.origin.x, xf.origin.z)
 		(near.get_or_add(Vector2i((flat / float(cls[3])).floor()), []) as Array).append(xf)
-		(far.get_or_add(Vector2i((flat / 64.0).floor()), []) as Array).append(xf)
 		var tree := {}
 		if gives_wood:
 			var near_cell := Vector2i((flat / float(cls[3])).floor())
-			var far_cell := Vector2i((flat / 64.0).floor())
+			var far_cell := near_cell
 			tree = {"uid": StringName("%s%d,%d" % [FELLED, roundi(flat.x + _home.x), roundi(flat.y + _home.y)]), "xf": xf, "mesh": m["lods"][0], "falls": m["class"] == "arbol",
 				"hits": 0, "slots": [], "near": [near_cell, near[near_cell].size() - 1], "far": [far_cell, far[far_cell].size() - 1]}
 			mine.append(tree)
@@ -187,55 +251,151 @@ func _add_species(m: Dictionary, list: PackedFloat32Array, species: String) -> v
 				solids.append([s[0], xf * (s[1] as Transform3D), tree])
 	var near_mm := {}
 	var far_mm := {}
+	var boxes: Dictionary[Vector2i, AABB] = {}
 	var lods: Array = m["lods"]
 	# La sombra de un árbol sale de su silueta (4 triángulos): dibujar cada hoja en el mapa de sombras
 	# costaba más de la mitad del cuadro en el bosque.
 	var proxy := m["shadow"] as Mesh
+	# Caja común de todas las representaciones, en CPU: preguntarle el AABB al MultiMesh desde el hilo
+	# de Continent espera un cuadro entero por llamada.
+	var whole := (lods[0] as Mesh).get_aabb()
+	for shape: Mesh in [lods[1], lods[2], proxy]:
+		if shape != null:
+			whole = whole.merge(shape.get_aabb())
 	for cell: Vector2i in near:
-		near_mm[cell] = [_batch(lods[0], near[cell], 0.0, cls[0], cls[4] and proxy == null),
-			_batch(lods[1] if lods[1] != null else lods[0], near[cell], cls[0], cls[1], cls[4] and m["class"] != "medio" and proxy == null)]
+		var packed := _pack_cell(near[cell], whole)
+		boxes[cell] = packed[3]
+		near_mm[cell] = [_batch(holder, lods[0], packed, 0.0, cls[0], cls[4] and proxy == null),
+			_batch(holder, lods[1] if lods[1] != null else lods[0], packed, cls[0], cls[1], cls[4] and m["class"] != "medio" and proxy == null)]
 		if proxy != null:
-			var shade := _batch(proxy, near[cell], 0.0, 48.0, true)
+			var shade := _batch(holder, proxy, packed, 0.0, 48.0, true)
 			shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 			near_mm[cell].append(shade)
-	if float(cls[2]) > 0.0 and lods[2] != null:
-		for cell: Vector2i in far:
-			# La LOD lejana original conserva la silueta vertical durante el vuelo.
-			# El proxy horizontal queda reservado para sombras y producía árboles
-			# deformados al mirarlos desde arriba.
-			far_mm[cell] = [_batch(lods[2], far[cell], cls[1], cls[2], false)]
+		if float(cls[2]) > 0.0 and lods[2] != null:
+			if proxy:
+				# La silueta lejana y la sombra usan las mismas transformaciones, incluso al talar.
+				var shade_instance: MultiMeshInstance3D = near_mm[cell][2]
+				var distant_instance := MultiMeshInstance3D.new()
+				distant_instance.multimesh = shade_instance.multimesh
+				distant_instance.position = shade_instance.position
+				distant_instance.visibility_range_begin = cls[1]
+				distant_instance.visibility_range_end = cls[2]
+				distant_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				holder.add_child(distant_instance)
+				far_mm[cell] = [distant_instance]
+				distant_instance.set_meta(&"especie", species)
+				distant_instance.set_meta(&"fuente", lods[1] if lods[1] != null else lods[0])
+				distant_instance.set_meta(&"datos", packed)
+				distant_instance.set_meta(&"arboles", mine.filter(func(t: Dictionary) -> bool: return t["near"][0] == cell))
+				_distant.append(distant_instance)
+			else:
+				far_mm[cell] = [_batch(holder, lods[2], packed, cls[1], cls[2], false)]
+	for cell: Vector2i in near_mm:
+		var items: Array = near_mm[cell]
+		var distant := far_mm[cell][0] as MultiMeshInstance3D if far_mm.has(cell) else null
+		# Godot mide desde el centro del AABB. Todas las representaciones de
+		# una celda deben usar exactamente el mismo centro y los mismos límites.
+		var parts := items.duplicate()
+		if distant:
+			parts.append(distant)
+		for part: MultiMeshInstance3D in parts:
+			part.custom_aabb = boxes[cell]
+		if m["class"] != "roca":
+			_forest.append([items, m["class"], cls[0], distant])
 	for t in mine:
-		for part: Array in [[near_mm, t["near"]], [far_mm, t["far"]]]:
+		var layers := [[near_mm,t["near"]]]
+		if proxy == null:
+			layers.append([far_mm,t["far"]])
+		for part: Array in layers:
 			for mmi: MultiMeshInstance3D in (part[0] as Dictionary).get(part[1][0], []):
-				t["slots"].append([mmi.multimesh, part[1][1], mmi.multimesh.get_instance_transform(part[1][1])])
+				t["slots"].append([mmi.multimesh, part[1][1], Transform3D(t["xf"].basis, t["xf"].origin - mmi.position)])
 
 
-func _batch(mesh: Mesh, list: Array, begin: float, end: float, shadows: bool) -> MultiMeshInstance3D:
+## Cambia la silueta lejana por el cartel de 8 vistas. La sombra sigue usando la silueta.
+func apply_impostor(species: String) -> void:
+	var card := TreeImpostor.mesh_of(species)
+	if card == null:
+		return
+	var changed := false
+	for d in _distant:
+		if d.get_meta(&"especie") != species or d.has_meta(&"impostor"):
+			continue
+		var packed: Array = d.get_meta(&"datos")
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = card
+		mm.instance_count = packed[2]
+		mm.buffer = packed[1]
+		for tree: Dictionary in d.get_meta(&"arboles"):
+			var xf := Transform3D((tree["xf"] as Transform3D).basis, (tree["xf"] as Transform3D).origin - d.position)
+			tree["slots"].append([mm, tree["near"][1], xf])
+			if is_felled(tree):
+				mm.set_instance_transform(tree["near"][1], Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), xf.origin))
+		d.set_meta(&"silueta", d.multimesh)
+		d.set_meta(&"impostor", mm)
+		# El cartel es más ancho que la silueta: agrandar parejo, sin mover el centro que mide Godot.
+		d.custom_aabb = d.custom_aabb.grow(card.custom_aabb.size.x * 0.5)
+		if _impostors_on:
+			d.multimesh = mm
+		changed = true
+	if changed:
+		_redetail()
+
+
+## Para medir: vuelve a la silueta y a las distancias de antes.
+func use_impostors(on: bool) -> void:
+	_impostors_on = on
+	for d in _distant:
+		if d.has_meta(&"impostor"):
+			d.multimesh = d.get_meta(&"impostor" if on else &"silueta")
+	_redetail()
+
+
+func _redetail() -> void:
+	_detail_preset = ""
+	_detail()
+
+
+# Las tres distancias y la sombra comparten el cálculo de las transformaciones.
+func _pack_cell(list: Array, whole: AABB) -> Array:
 	var center := Vector3.ZERO
 	for xf: Transform3D in list:
 		center += xf.origin
 	center /= list.size()
+	# Un envío contiguo por lote, incluso cuando se prepara otra región.
+	var buffer := PackedFloat32Array()
+	buffer.resize(list.size() * 12)
+	var bounds := AABB()
+	for i in list.size():
+		var xf: Transform3D = list[i]
+		var b := xf.basis
+		var origin := xf.origin - center
+		var box := Transform3D(b, origin) * whole
+		bounds = box if i == 0 else bounds.merge(box)
+		for row in 3:
+			var offset := i * 12 + row * 4
+			buffer[offset] = b.x[row]
+			buffer[offset + 1] = b.y[row]
+			buffer[offset + 2] = b.z[row]
+			buffer[offset + 3] = origin[row]
+	return [center, buffer, list.size(), bounds.grow(0.6)]
+
+func _batch(holder: Node3D, mesh: Mesh, packed: Array, begin: float, end: float, shadows: bool) -> MultiMeshInstance3D:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = mesh
-	mm.instance_count = list.size()
-	for i in list.size():
-		var xf: Transform3D = list[i]
-		xf.origin -= center
-		mm.set_instance_transform(i, xf)
+	mm.instance_count = packed[2]
+	mm.buffer = packed[1]
 	var mmi := MultiMeshInstance3D.new()
 	mmi.multimesh = mm
-	mmi.position = center
+	mmi.position = packed[0]
 	mmi.visibility_range_begin = begin
 	mmi.visibility_range_end = end
-	# Solapar los límites y fundir el cambio evita parpadeos cuando la cámara
-	# se mueve rápido o cambia de altura sobre el bosque.
-	mmi.visibility_range_begin_margin = 10.0 if begin > 0.0 else 0.0
-	mmi.visibility_range_end_margin = 42.0 if end > 0.0 else 0.0
-	mmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	# El fundido alfa ordenaba troncos y copas por lote, incluso a corta distancia.
+	mmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 	if not shadows:
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(mmi)
+	holder.add_child(mmi)
 	return mmi
 
 
@@ -246,16 +406,25 @@ func _physics_process(delta: float) -> void:
 	_tick = 0.3
 	var cam := get_viewport().get_camera_3d()
 	var points: Array[Vector2] = []
+	if cam and get_parent() is Region and _bodies.is_empty():
+		var dist := (Vector2(cam.global_position.x, cam.global_position.z) - _home).abs()
+		if maxf(dist.x,dist.y) > (get_parent() as Region).half + 160.0:
+			return
 	if cam != null:
 		points.append(Vector2(cam.global_position.x, cam.global_position.z) - _home)
+	var occupied := {}
 	for n: Node in get_tree().get_nodes_in_group(&"enemies") + get_tree().get_nodes_in_group(&"npcs"):
 		var p := (n as Node3D).global_position
 		if cam and p.distance_squared_to(cam.global_position) > 115.0 * 115.0:
 			continue
-		points.append(Vector2(p.x, p.z) - _home)
+		var local := Vector2(p.x,p.z)-_home
+		var slot := Vector2i((local/8.0).floor())
+		if not occupied.has(slot):
+			occupied[slot] = true
+			points.append((Vector2(slot)+Vector2(0.5,0.5))*8.0)
 	var wanted: Dictionary = {}
 	for k in points.size():
-		var reach := REACH if k == 0 else 8.0
+		var reach := REACH if k == 0 else 12.0
 		var lo := Vector2i(((points[k] - Vector2.ONE * reach) / BODY_CELL).floor())
 		var hi := Vector2i(((points[k] + Vector2.ONE * reach) / BODY_CELL).floor())
 		for z in range(lo.y, hi.y + 1):

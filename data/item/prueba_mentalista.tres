@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"prueba_mentalista"
+display_name = "Lágrima de Iris"
+description = "Te devuelve la mirada."
+slot = &"amuleto"
+category = &"joya"
+base_stats = Dictionary[StringName, float]({&"mana_max": 12.0, &"vida_max": 6.0})
+icon_path = "res://assets/textures/iconos/amuleto_prisma.png"
+droppable = false
+max_durability = 0

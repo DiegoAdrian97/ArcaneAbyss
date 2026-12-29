@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_e6kdp"]
 script = ExtResource("2_6uwd7")
 id = &"sabotaje"
-text = "Eliminá a los saboteadores del faro"
+text = "Eliminá a los saboteadores del Faro sin Mar antes de que rompan la lámpara"
 type = &"kill"
 target = &"saboteador_faro"
 count = 3
@@ -15,7 +15,7 @@ marker = &"faro_sin_mar"
 [sub_resource type="Resource" id="Resource_6uwd7"]
 script = ExtResource("2_6uwd7")
 id = &"lampara"
-text = "Encendé la lámpara y aguantá lo que venga"
+text = "Encendé la lámpara del faro y defendela, porque la luz atrae cosas"
 type = &"interact"
 target = &"lampara_faro"
 hint = "Vienen por la luz. Son tres tandas."
@@ -24,7 +24,7 @@ marker = &"faro_sin_mar"
 [sub_resource type="Resource" id="Resource_efneb"]
 script = ExtResource("2_6uwd7")
 id = &"decidir"
-text = "Decidí qué hacer con la luz"
+text = "Decidí con Eliseo si la luz del faro sigue prendida"
 type = &"choice"
 options = Array[Dictionary]([{
 "effects": [{

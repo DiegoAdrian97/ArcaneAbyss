@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"orden_ninja"
+display_name = "Velo nocturno"
+description = "Clase · Ninja"
+gear = true
+kind = &"mezcla"
+min_level = 4
+pieces = Array[StringName]([&"orden_ninja_torso", &"orden_ninja_manos", &"orden_ninja_piernas", &"orden_ninja_botas"])
+bonuses = {2: {&"vel_mov": 6.0}, 4: {&"critico_dano": 12.0}}
+texts = {2: "+6 % de velocidad de movimiento", 4: "+12 % de daño crítico"}

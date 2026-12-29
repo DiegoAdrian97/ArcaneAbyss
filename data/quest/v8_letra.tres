@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_v8_0"]
 script = ExtResource("2_paso")
 id = &"ermita"
-text = "Andá a la Ermita Hundida, pasando la mina"
+text = "Andá a la Ermita Hundida, pasando la mina, a leer lo que tachó la abuela de Ysra"
 type = &"reach"
 target = &"ermita_hundida"
 marker = &"ermita_hundida"
@@ -14,7 +14,7 @@ marker = &"ermita_hundida"
 [sub_resource type="Resource" id="Resource_v8_1"]
 script = ExtResource("2_paso")
 id = &"leer"
-text = "Leé las tres inscripciones"
+text = "Leé las tres inscripciones de la ermita para armar el mensaje"
 type = &"interact"
 target = &"inscripcion_ermita"
 count = 3
@@ -23,7 +23,7 @@ marker = &"ermita_hundida"
 [sub_resource type="Resource" id="Resource_v8_2"]
 script = ExtResource("2_paso")
 id = &"altar"
-text = "Tocá el altar"
+text = "Tocá el altar de la ermita para completar lo escrito"
 type = &"interact"
 target = &"altar_ermita"
 effects = Array[Dictionary]([{
@@ -35,7 +35,7 @@ marker = &"ermita_hundida"
 [sub_resource type="Resource" id="Resource_v8_3"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Contale a Ysra lo que decía"
+text = "Contale a Ysra lo que decía su abuela"
 type = &"interact"
 target = &"charla_ysra_letra"
 marker = &"ysra"

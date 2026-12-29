@@ -44,6 +44,9 @@ static var _skins: Dictionary = {} ## cara o atlas -> Material
 
 var look: Dictionary = {}
 var talking := false
+var dialogue_open := -1.0
+var shelter := 0.0
+var _squint := 0.0
 var _skeleton: Skeleton3D
 var _pieces: Dictionary[StringName, MeshInstance3D] = {} ## cara | pelo | barba
 var _blink := 2.0
@@ -165,6 +168,7 @@ func _material(slot: String) -> Material:
 		_:
 			var h := ShaderMaterial.new()
 			h.shader = HAIR
+			h.set_shader_parameter("mechones", slot == "pelo")
 			h.set_shader_parameter("atlas", load(DIR + ("pestanas" if slot == "pestanas" else "pelo") + "_atlas.png"))
 			h.set_shader_parameter("recorte", 0.38 if slot == "pelo" else 0.3)
 			h.set_shader_parameter("barba", 1.0 if slot == "barba" else 0.0)
@@ -206,9 +210,12 @@ func _process(delta: float) -> void:
 		_blink = randf_range(2.2, 5.5)
 		_shut = 0.16
 	_shut = maxf(0.0, _shut - delta)
-	_shape(_pieces[&"cara"], &"parpadeo", sin(_shut / 0.16 * PI))
+	_squint = lerpf(_squint,shelter,1.0-exp(-5.0*delta))
+	_shape(_pieces[&"cara"], &"parpadeo", maxf(_squint,sin(_shut / 0.16 * PI)))
 	var open := (0.35 + 0.35 * sin(Time.get_ticks_msec() * 0.013) + 0.3 * sin(Time.get_ticks_msec() * 0.0217)) if talking else 0.0
-	_mouth = move_toward(_mouth, clampf(open, 0.0, 1.0), delta * 6.0)
+	if dialogue_open >= 0:
+		open = dialogue_open
+	_mouth = move_toward(_mouth, clampf(open, 0.0, 1.0), delta * 10.0)
 	for k: StringName in [&"cara", &"barba"]:
 		if _pieces.has(k):
 			_shape(_pieces[k], &"habla", _mouth)

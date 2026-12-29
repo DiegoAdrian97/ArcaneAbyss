@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_wdd0f"]
 script = ExtResource("2_haq2m")
 id = &"afinar"
-text = "Afiná los tres cristales cantores"
+text = "Afiná los tres cristales del Refugio de Escarcha, de grave a agudo, para evitar un alud"
 type = &"interact"
 target = &"cristal_cantor"
 count = 3
@@ -16,7 +16,7 @@ marker = &"refugio_escarcha"
 [sub_resource type="Resource" id="Resource_haq2m"]
 script = ExtResource("2_haq2m")
 id = &"volver"
-text = "Volvé al Refugio de Escarcha"
+text = "Volvé al Refugio de Escarcha y avisale a Tadeo que ya no desafinan"
 type = &"interact"
 target = &"charla_tadeo_cristal"
 marker = &"tadeo"

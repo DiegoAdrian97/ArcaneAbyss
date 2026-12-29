@@ -38,6 +38,8 @@ func _instance(id: StringName) -> Node:
 	return (load(path) as PackedScene).instantiate()
 
 func open(screen: StringName, data: Dictionary = {}) -> void:
+	if screen == &"banco_hechizos" and GameSession.character.hero_class != "":
+		screen = &"grimorio"
 	if screen == &"hud":
 		show_hud()
 		return

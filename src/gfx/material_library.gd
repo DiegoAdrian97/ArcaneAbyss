@@ -66,6 +66,8 @@ static func get_material(name: StringName) -> Material:
 ## Replaces every surface whose material (or surface) name is known. Unknown names are left alone.
 ## `techo`: a slate of another colour for the roofs of one building (meta "techo" on its node).
 static func apply(root: Node, techo: StringName = &"") -> void:
+	if root is Vegetation: # sus mallas ya vienen con material
+		return
 	if techo == &"":
 		var up := root
 		for i in 3:
@@ -97,13 +99,16 @@ static func apply(root: Node, techo: StringName = &"") -> void:
 				mi.set_surface_override_material(i, shared)
 	var mmi := root as MultiMeshInstance3D
 	if mmi != null and mmi.multimesh != null and mmi.multimesh.mesh != null:
-		var mesh := mmi.multimesh.mesh
-		for i in mesh.get_surface_count():
-			var shared := get_material(_surface_name(mesh, i))
-			if shared != null:
-				mesh.surface_set_material(i, shared)
+		apply_mesh(mmi.multimesh.mesh)
 	for child in root.get_children():
 		apply(child, techo)
+
+
+static func apply_mesh(mesh: Mesh) -> void:
+	for i in mesh.get_surface_count():
+		var shared := get_material(_surface_name(mesh, i))
+		if shared != null:
+			mesh.surface_set_material(i, shared)
 
 
 static func _cull_far(node: Node, distance: float) -> void:
@@ -135,7 +140,7 @@ static func _build(n: String) -> Material:
 		return slate
 	if n.begins_with("cristal"):
 		var el := n.trim_prefix("cristal_")
-		return _crystal(Color(String(ELEMENT_COLORS.get(el, "ff2fb3"))), 3.2)
+		return _crystal(Color(String(ELEMENT_COLORS.get(el, "ff2fb3"))), 1.6)
 	if n in TERRAIN_LAYERS: # un túmulo es del mismo pasto que el suelo
 		return _surface(n)
 	match n:
@@ -156,10 +161,8 @@ static func _build(n: String) -> Material:
 			return shader_material("grieta")
 		"brasa":
 			return _glow("roca", Color("ff5a0a"), 3.0)
-		"vela":
-			return _glow("cera", Color("ffb45a"), 0.5)
-		"llama":
-			return _glow("cera", Color("ff7a14"), 4.0)
+		"vela", "llama", "emisivo_fuego": # el último es el nombre con que salen los conos y brasas de los GLB
+			return shader_material("llama")
 		"hongo":
 			var f := _glow("cera", Color("35d6b0"), 2.4)
 			f.set_shader_parameter(&"tinte", Color(0.35, 0.55, 0.55))
@@ -187,10 +190,6 @@ static func _surface(set_name: String) -> ShaderMaterial:
 	m.set_shader_parameter(&"orm_tex", _pbr(set_name, "orm"))
 	if set_name in ["piedra_tallada", "piedra_sillar", "piedra_rustica", "ladrillo_oscuro", "losa", "adoquin", "roca"]:
 		m.set_shader_parameter(&"acabado", 1)
-	elif set_name in ["madera_tabla", "madera_viga"]:
-		m.set_shader_parameter(&"acabado", 2)
-	elif set_name == "tela":
-		m.set_shader_parameter(&"acabado", 3)
 	if set_name in ["madera_tabla", "madera_viga", "corteza", "corteza_muerta"]:
 		m.set_shader_parameter(&"fibra", 1.0)
 		m.set_shader_parameter(&"detalle", 0.38)
@@ -249,7 +248,7 @@ static func water(preset: StringName) -> ShaderMaterial:
 	var p: Dictionary = {}
 	match preset:
 		&"agua_pantano":
-			p = {"color_somero": Color("3b4526"), "color_profundo": Color("101608"), "color_espuma": Color("6f7a4a"),
+			p = {"color_somero": Color("2a331c"), "color_profundo": Color("070b04"), "color_espuma": Color("6f7a4a"),
 				"claridad": 0.6, "olas_fuerza": 0.16, "flujo": Vector2(0.004, 0.003), "espuma_ancho": 0.25,
 				"refraccion": 0.01, "rugosidad": 0.1}
 		&"agua_rio":

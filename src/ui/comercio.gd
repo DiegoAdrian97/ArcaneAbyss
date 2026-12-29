@@ -70,7 +70,7 @@ func _fill() -> void:
 	_detail = p[1]
 	row.add_child(p[0])
 	_show()
-	body.add_child(UiKit.label("Tu oro: %d" % GameSession.resource(&"oro"), UiKit.BODY, UiKit.BONE, UiKit.bold()))
+	body.add_child(UiKit.label("Tu oro: %d · %s · Día %d" % [GameSession.resource(&"oro"), InventoryService.merchant_bloc(npc), GameSession.world.day], UiKit.BODY, UiKit.BONE, UiKit.bold()))
 	hint("Enter", {&"comprar": "Comprar", &"vender": "Vender", &"recomprar": "Recomprar"}[tab])
 
 func _pick(it: ItemInstance) -> void:
@@ -86,7 +86,7 @@ func price() -> int:
 	if _picked == null:
 		return 0
 	match tab:
-		&"comprar": return _picked.buy_price()
+		&"comprar": return InventoryService.market_price(npc, _picked)
 		&"vender": return InventoryService.sell_value(_picked) * quantity
 	return InventoryService.sell_value(_picked) * _picked.count
 

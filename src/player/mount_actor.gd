@@ -11,6 +11,8 @@ var id: StringName
 var look: MountLook
 var player: Player
 var _coming := false
+var _rest_clock := 0.0
+var _greeted := false
 var _leaving := false
 var _pace := 0.0
 var _stuck := 0.0
@@ -145,6 +147,13 @@ func _physics_process(delta: float) -> void:
 		return
 	if not _coming:
 		_go(Vector3.ZERO, 0.0, delta)
+		_rest_clock += delta
+		if flat.length() < 1.7 and not _greeted and _turn <= 0.0:
+			_greeted = true
+			look.once(&"call")
+		elif flat.length() > 3:
+			_greeted = false
+		look.rotation.x = 0.025 * sin(_rest_clock * 1.7) * smoothstep(1.0, 3.0, _rest_clock)
 		if _turn > 0.0: # se pone de costado, para que subas
 			_turn -= delta
 			var side := atan2(-flat.x, -flat.z) + PI * 0.5

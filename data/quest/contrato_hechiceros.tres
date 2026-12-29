@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_contrato_0"]
 script = ExtResource("2_paso")
 id = &"cazar"
-text = "Bajá hechiceros"
+text = "Bajá hechiceros en el Valle para cobrar por cada sombrero"
 type = &"kill"
 target = &"hechicero"
 count = 6

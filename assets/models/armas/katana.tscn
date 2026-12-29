@@ -1,0 +1,191 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.55,0.72,0.84,1)
+metallic = 0.65
+roughness = 0.26
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(0.84,0.52,0.17,1)
+metallic = 0.55
+
+[sub_resource type="StandardMaterial3D" id="silk"]
+albedo_color = Color(0.095,0.047,0.16,1)
+
+[sub_resource type="CylinderMesh" id="grip"]
+material = SubResource("silk")
+top_radius = 0.017
+bottom_radius = 0.018
+height = 0.25
+radial_segments = 10
+rings = 0
+
+[sub_resource type="CylinderMesh" id="guard"]
+material = SubResource("gold")
+top_radius = 0.052
+bottom_radius = 0.052
+height = 0.012
+radial_segments = 12
+rings = 0
+
+[sub_resource type="CylinderMesh" id="band"]
+material = SubResource("gold")
+top_radius = 0.019
+bottom_radius = 0.019
+height = 0.009
+radial_segments = 10
+rings = 0
+
+[sub_resource type="CylinderMesh" id="b0"]
+material = SubResource("steel")
+top_radius = 0.021
+bottom_radius = 0.0217
+height = 0.101
+radial_segments = 4
+rings = 0
+
+[sub_resource type="CylinderMesh" id="b1"]
+material = SubResource("steel")
+top_radius = 0.020300000000000002
+bottom_radius = 0.021
+height = 0.101
+radial_segments = 4
+rings = 0
+
+[sub_resource type="CylinderMesh" id="b2"]
+material = SubResource("steel")
+top_radius = 0.019600000000000003
+bottom_radius = 0.020300000000000002
+height = 0.101
+radial_segments = 4
+rings = 0
+
+[sub_resource type="CylinderMesh" id="b3"]
+material = SubResource("steel")
+top_radius = 0.0189
+bottom_radius = 0.0196
+height = 0.101
+radial_segments = 4
+rings = 0
+
+[sub_resource type="CylinderMesh" id="b4"]
+material = SubResource("steel")
+top_radius = 0.0182
+bottom_radius = 0.0189
+height = 0.101
+radial_segments = 4
+rings = 0
+
+[sub_resource type="CylinderMesh" id="b5"]
+material = SubResource("steel")
+top_radius = 0.0175
+bottom_radius = 0.0182
+height = 0.101
+radial_segments = 4
+rings = 0
+
+[sub_resource type="CylinderMesh" id="b6"]
+material = SubResource("steel")
+top_radius = 0.016800000000000002
+bottom_radius = 0.0175
+height = 0.101
+radial_segments = 4
+rings = 0
+
+[sub_resource type="CylinderMesh" id="b7"]
+material = SubResource("steel")
+top_radius = 0.0003
+bottom_radius = 0.016800000000000002
+height = 0.101
+radial_segments = 4
+rings = 0
+
+[node name="Katana" type="Node3D"]
+
+[node name="Seda" type="MeshInstance3D" parent="."]
+mesh = SubResource("grip")
+position = Vector3(0,-0.035,0)
+rotation = Vector3(0,0,0)
+
+[node name="Tsuba" type="MeshInstance3D" parent="."]
+mesh = SubResource("guard")
+position = Vector3(0,0.09,0)
+rotation = Vector3(0,0,0)
+
+[node name="Anillo0" type="MeshInstance3D" parent="."]
+mesh = SubResource("band")
+position = Vector3(0,-0.1530,0)
+rotation = Vector3(0,0,0)
+
+[node name="Anillo1" type="MeshInstance3D" parent="."]
+mesh = SubResource("band")
+position = Vector3(0,-0.1070,0)
+rotation = Vector3(0,0,0)
+
+[node name="Anillo2" type="MeshInstance3D" parent="."]
+mesh = SubResource("band")
+position = Vector3(0,-0.0610,0)
+rotation = Vector3(0,0,0)
+
+[node name="Anillo3" type="MeshInstance3D" parent="."]
+mesh = SubResource("band")
+position = Vector3(0,-0.0150,0)
+rotation = Vector3(0,0,0)
+
+[node name="Anillo4" type="MeshInstance3D" parent="."]
+mesh = SubResource("band")
+position = Vector3(0,0.0310,0)
+rotation = Vector3(0,0,0)
+
+[node name="Anillo5" type="MeshInstance3D" parent="."]
+mesh = SubResource("band")
+position = Vector3(0,0.0770,0)
+rotation = Vector3(0,0,0)
+
+[node name="Filo0" type="MeshInstance3D" parent="."]
+mesh = SubResource("b0")
+position = Vector3(0,0.1400,0.00016)
+rotation = Vector3(0.0064,0,0)
+scale = Vector3(0.24,1,1)
+
+[node name="Filo1" type="MeshInstance3D" parent="."]
+mesh = SubResource("b1")
+position = Vector3(0,0.2400,0.00144)
+rotation = Vector3(0.0192,0,0)
+scale = Vector3(0.24,1,1)
+
+[node name="Filo2" type="MeshInstance3D" parent="."]
+mesh = SubResource("b2")
+position = Vector3(0,0.3400,0.00400)
+rotation = Vector3(0.0320,0,0)
+scale = Vector3(0.24,1,1)
+
+[node name="Filo3" type="MeshInstance3D" parent="."]
+mesh = SubResource("b3")
+position = Vector3(0,0.4400,0.00784)
+rotation = Vector3(0.0448,0,0)
+scale = Vector3(0.24,1,1)
+
+[node name="Filo4" type="MeshInstance3D" parent="."]
+mesh = SubResource("b4")
+position = Vector3(0,0.5400,0.01296)
+rotation = Vector3(0.0576,0,0)
+scale = Vector3(0.24,1,1)
+
+[node name="Filo5" type="MeshInstance3D" parent="."]
+mesh = SubResource("b5")
+position = Vector3(0,0.6400,0.01936)
+rotation = Vector3(0.0704,0,0)
+scale = Vector3(0.24,1,1)
+
+[node name="Filo6" type="MeshInstance3D" parent="."]
+mesh = SubResource("b6")
+position = Vector3(0,0.7400,0.02704)
+rotation = Vector3(0.0832,0,0)
+scale = Vector3(0.24,1,1)
+
+[node name="Filo7" type="MeshInstance3D" parent="."]
+mesh = SubResource("b7")
+position = Vector3(0,0.8400,0.03600)
+rotation = Vector3(0.0960,0,0)
+scale = Vector3(0.24,1,1)

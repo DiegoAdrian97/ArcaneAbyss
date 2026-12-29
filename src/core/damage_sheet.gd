@@ -66,10 +66,19 @@ static func _build(c: CharacterState, equipment: Dictionary) -> Dictionary:
 	copy.level = c.level
 	copy.attr = c.attr
 	copy.talents = c.talents
+	copy.hero_class = c.hero_class
 	for slot: StringName in equipment:
 		copy.equipment[slot] = equipment[slot]
 	var weapon: ItemInstance = copy.equipment.get(&"arma_principal")
-	return of(CharacterStats.build(copy), weapon.definition() if weapon and not weapon.broken() else null)
+	var stats := CharacterStats.build(copy)
+	if c == GameSession.character:
+		for id: StringName in GameSession.buffs:
+			var bonus: Dictionary = GameSession.buffs[id].stats
+			for stat in bonus:
+				stats.add_mod(StringName("buff:" + id), StringName(stat), float(bonus[stat]))
+	var result := of(stats, weapon.definition() if weapon and not weapon.broken() else null)
+	result["recibido"] = 100.0 * Formulas.armor_mitigation(stats.get_stat(&"armadura"), c.level)
+	return result
 
 static func now(c: CharacterState) -> Dictionary:
 	return _build(c, c.equipment)
@@ -78,7 +87,7 @@ static func now(c: CharacterState) -> Dictionary:
 static func wearing(c: CharacterState, it: ItemInstance, slot: StringName) -> Dictionary:
 	var eq := c.equipment.duplicate()
 	eq[slot] = it
-	if slot == &"arma_principal" and it.definition().two_handed:
+	if slot == &"arma_principal" and (it.definition().two_handed or (it.definition().category != &"daga" and eq.has(&"arma_secundaria") and eq[&"arma_secundaria"].definition().category == &"daga")):
 		eq.erase(&"arma_secundaria")
 	elif slot == &"arma_secundaria" and eq.has(&"arma_principal") and (eq[&"arma_principal"] as ItemInstance).definition().two_handed:
 		eq.erase(&"arma_principal")

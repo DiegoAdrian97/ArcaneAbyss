@@ -22,7 +22,7 @@ R res:oro=40; res:esencia=2; flag:fractura_cerrada; flag:ceniza_menos
 S llegar|reach|primera_fractura|1|primera_fractura|Encontrá la fractura del bosque, al oeste del Cruce||
 S cazar|kill|acechador|3|primera_fractura|Matá a los acechadores del claro|Cuando brillen, van a saltar.|
 S tocar|interact|fractura_primera_toque|1|primera_fractura|Tocá la fractura|Ysra dijo que no. La fractura opina distinto.|rune:fuego; rune:proyectil
-S crear_hechizo|tutorial_action|crear_hechizo|1|banco_rescoldo|Uní fuego y proyectil|Abrí el grimorio con {grimorio}, combiná las runas y asignalo a {habilidad_q}.|
+S crear_hechizo|tutorial_action|crear_hechizo|1|banco_rescoldo|Abrí el Grimorio y asigná una técnica a la barra|Abrí el Grimorio con {grimorio} y asigná una técnica a {habilidad_q}.|
 S lanzar|cast||1||Lanzá tu primer hechizo|Apretá {habilidad_q}. Cuesta maná.|
 S informar|interact|charla_ysra_m2|1|ysra|Contale a Ysra lo que pasó||
 
@@ -32,7 +32,7 @@ R res:oro=60; res:fragmento_hielo=1; flag:atalaya_libre
 S llegar|reach|atalaya_rota|1|atalaya_rota|Subí a la Atalaya Rota, al este||
 S guardian|kill|guardian|1|atalaya_rota|Derribá al guardián|Su punto débil brilla en la espalda.|
 S tomar|interact|runa_hielo_atalaya|1|atalaya_rota|Tomá la runa de hielo||rune:hielo
-S probar|cast|hielo.proyectil.ninguno|1|banco_rescoldo|Forjá un Proyectil de hielo y probalo en el banco de pruebas|Banco de hechizos: hielo y proyectil.|
+S probar|cast|any|1|banco_rescoldo|Probá una técnica de tu clase|Asigná una técnica en el Grimorio y usala.|
 S informar|interact|charla_ysra_m3|1|ysra|Volvé con Ysra||
 
 @m4_cripta|La Cripta de la Fractura|1|main auto|ysra|valle|5|m3_runa

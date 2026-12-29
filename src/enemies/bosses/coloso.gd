@@ -39,6 +39,8 @@ func start_fight(c: Combatant) -> void:
 	grow_plates()
 
 func grow_plates() -> void:
+	if not fighting or is_dead():
+		return
 	for i in PLATE_COUNT - intact_plates():
 		var mi := MeshInstance3D.new()
 		var m := PrismMesh.new()
@@ -64,6 +66,13 @@ func _on_plate_broken(_p: Destructible) -> void:
 
 func on_phase(_p: int) -> void:
 	grow_plates.call_deferred()
+	if def.id == &"coloso_lunar" and is_instance_valid(target):
+		EventBus.subtitle.emit(display_name, "¡Marea lunar! Salí de los círculos.", 3.0)
+		var centre := target.world_position()
+		for i in _p:
+			var pos := centre + Vector3.RIGHT.rotated(Vector3.UP, i * 2.4) * i * 1.7
+			keep(Hazard.spawn(self, combatant, EnemyFx.ground_point(get_world_3d(), pos),
+				{"element": &"gravedad", "radius": 2.5, "damage": attack_damage({}) * 0.75, "pull": 4.0, "delay": 1.8 + i * 0.45}))
 
 func filter_hit(hit: HitInfo) -> bool:
 	if intact_plates() > 0 and _window <= 0.0:

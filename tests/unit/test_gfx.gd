@@ -1,5 +1,35 @@
 extends "res://tests/test_case.gd"
 
+func test_tree_depth_and_lod() -> void:
+	var v := Vegetation.new()
+	v.data = VegData.new()
+	for species in ["arbol_bosque_a", "arbol_otono", "sauce"]:
+		v.data.instances[species] = PackedFloat32Array([2,0,3,0,1, 34,0,3,0,1, 50,0,3,0,1])
+	v.build()
+	v._detail()
+	eq(v._forest.size(), 6, "dos celdas por especie")
+	for group in v._forest:
+		var near: MultiMeshInstance3D = group[0][0]
+		var mid: MultiMeshInstance3D = group[0][1]
+		var far: MultiMeshInstance3D = group[3]
+		var transforms := near.multimesh.instance_count
+		eq(mid.multimesh.instance_count, transforms, "misma población media")
+		eq(far.multimesh.instance_count, transforms, "misma población lejana")
+		eq(transforms, 2 if near.position.x < 44 else 1, "agrupación sin perder instancias")
+		eq(near.visibility_range_fade_mode, GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED, "tronco opaco")
+		var holes := 0
+		for step in 801:
+			var d := step * 0.25
+			# En frío (oculta), una LOD aparece solo dentro de sus márgenes.
+			if not [near, mid, far].any(func(l: GeometryInstance3D) -> bool:
+					return d >= l.visibility_range_begin + l.visibility_range_begin_margin and (l.visibility_range_end == 0.0 or d <= l.visibility_range_end - l.visibility_range_end_margin)):
+				holes += 1
+		eq(holes, 0, "sin huecos en frío")
+		ok(group[0][2].multimesh == far.multimesh,"sombra comparte buffer")
+		eq(near.custom_aabb, far.custom_aabb, "centro de dibujo común")
+		ok(group[0][2].visibility_range_end > GfxQuality.get_value("sombra_dist"), "sombra hasta el límite")
+	v.free()
+
 func test_lots_and_patrols() -> void:
 	var blocks := (load("res://scenes/poi/barrios_agujas.tscn") as PackedScene).instantiate()
 	var bodies := blocks.find_children("*", "StaticBody3D", true, false).size()
@@ -53,7 +83,7 @@ func test_blind_governor() -> void:
 	q.call(&"apply", "mac")
 	q.set(&"_blind", true)
 	var limit := 1000.0 / 60.0 * 1.06
-	for i in 3:
+	for i in 8: # primero partículas, sombras lejanas y detalle chico; después la resolución
 		q.call(&"_judge", 22.0, limit)
 	eq(snappedf(q.get(&"scale"), 0.01), 0.6, "baja hasta el mínimo")
 	for i in 15:
@@ -118,3 +148,54 @@ func test_speech_balance() -> void:
 			worst = maxf(worst, absf(lean.z))
 		ok(worst < 0.16, "inclinación %s %.3f" % [kind,worst])
 		m.free()
+
+func test_build_in_thread() -> void:
+	var v := Vegetation.new()
+	v.data = VegData.new()
+	for species in ["arbol_bosque_a", "roca_a", "helecho"]:
+		Vegetation.model(species)
+		v.data.instances[species] = PackedFloat32Array([2,0,3,0,1, 34,0,3,0,1])
+	var worker := Thread.new()
+	worker.start(v.build)
+	var end := Time.get_ticks_msec() + 5000
+	while worker.is_alive() and Time.get_ticks_msec() < end:
+		OS.delay_msec(5)
+	ok(not worker.is_alive(), "no espera al dibujo")
+	while worker.is_alive():
+		RenderingServer.force_sync()
+		OS.delay_msec(1)
+	worker.wait_to_finish()
+	v.free()
+
+func test_nav_tiles() -> void:
+	var region := Region.new()
+	for x: float in [0.0, 200.0]:
+		var nav := NavigationRegion3D.new()
+		nav.navigation_mesh = NavigationMesh.new()
+		nav.navigation_mesh.vertices = PackedVector3Array([Vector3.ZERO, Vector3(20, 0, 0), Vector3(0, 0, 20)])
+		nav.position.x = x
+		region.add_child(nav)
+	var tiles := NavTiles.survey(region)
+	NavTiles.publish(tiles)
+	var a := int(tiles[0].bit)
+	var b := int(tiles[1].bit)
+	eq(NavTiles.layers(Vector3(5, 0, 5), Vector3(10, 0, 5)), a, "solo la cercana")
+	eq(NavTiles.layers(Vector3(5, 0, 5), Vector3(210, 0, 5)), a | b, "las dos que cruza")
+	eq(NavTiles.layers(Vector3(900, 0, 900), Vector3(910, 0, 900)), 1, "lejos de todas")
+	NavTiles.forget(region)
+	eq(NavTiles.layers(Vector3(5, 0, 5), Vector3(10, 0, 5)), 1, "olvidada")
+	region.free()
+
+func test_audio_setting_keeps_quality() -> void:
+	var q: Node = (load("res://src/gfx/gfx_quality.gd") as GDScript).new()
+	tree.root.add_child(q)
+	_nodes.append(q)
+	q.set_process(false)
+	q.set(&"scale", 0.65)
+	var emitted := [0]
+	q.connect(&"changed", func() -> void: emitted[0] += 1)
+	var settings := tree.root.get_node(^"SettingsService")
+	settings.emit_signal(&"changed", &"audio", &"master")
+	eq(snappedf(q.get(&"scale"), 0.01), 0.65, "la escala queda")
+	eq(emitted[0], 0, "sin changed")
+

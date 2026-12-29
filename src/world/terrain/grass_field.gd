@@ -10,13 +10,16 @@ const MESH := "res://assets/models/nat/pasto_a.glb"
 @export var terrain_path: NodePath = ^"../Terrain"
 
 var _data: TerrainData
-var _mesh: Mesh
+static var _mesh: Mesh
 var _cells: Dictionary = {} ## Vector2i -> MultiMeshInstance3D
 var _pool: Array[MultiMeshInstance3D] = []
 var _queue: Array[Vector2i] = []
+var _wanted := {}
 var _task := -1
-var _result: PackedFloat32Array
-var _result_cell: Vector2i
+var _generation := 0
+var _job_generation := 0
+var _results: Array[PackedFloat32Array] = []
+var _pending: Array[Vector2i] = []
 var _center := Vector2i(99999, 99999)
 var _dist := 45.0
 var _density := 0.85
@@ -28,14 +31,15 @@ func _ready() -> void:
 		set_process(false)
 		return
 	_data = terrain.data
-	var model := (load(MESH) as PackedScene).instantiate()
-	var found := model.find_children("*_lod0", "MeshInstance3D", true, false)
-	if not found.is_empty():
-		_mesh = (found[0] as MeshInstance3D).mesh.duplicate()
-		var mat := MaterialLibrary.get_material(&"pasto")
-		for i in _mesh.get_surface_count():
-			_mesh.surface_set_material(i, mat)
-	model.free()
+	if _mesh == null:
+		var model := (load(MESH) as PackedScene).instantiate()
+		var found := model.find_children("*_lod0", "MeshInstance3D", true, false)
+		if not found.is_empty():
+			_mesh = (found[0] as MeshInstance3D).mesh.duplicate()
+			var mat := MaterialLibrary.get_material(&"pasto")
+			for i in _mesh.get_surface_count():
+				_mesh.surface_set_material(i, mat)
+		model.free()
 	if _mesh == null:
 		set_process(false)
 		return
@@ -51,6 +55,7 @@ func _apply_quality() -> void:
 	var density := float(quality.call(&"get_value", "pasto_densidad"))
 	if dist == _dist and density == _density and _center.x != 99999:
 		return
+	_generation += 1
 	_dist = dist
 	_density = density
 	for key: Vector2i in _cells.keys():
@@ -73,30 +78,48 @@ func _process(_delta: float) -> void:
 	var half := (_data.size - 1) * 0.5 + _dist + CELL
 	if absf(at.x) > half or absf(at.y) > half: # el jugador anda por otra región
 		return
+	# El shader ya ha ocultado las briznas a esta distancia. Conservar los lotes para el descenso.
+	var above := eye.y - _data.height_at(eye.x,eye.z)
+	if above > _dist + 18.0:
+		if visible:
+			visible = false
+		return
+	visible = true
 	var here := Vector2i((at / CELL).floor())
 	var first := _center.x == 99999
 	if here != _center:
 		_center = here
 		_refresh(at)
 	if first:
-		# First fill (spawn, teleport, capture) is immediate.
-		for cell in _queue:
-			_apply(cell, _build(cell))
-		_queue.clear()
+		# Solo el entorno inmediato requiere trabajo síncrono; el resto entra en lotes.
+		while not _queue.is_empty() and float(_wanted[_queue[0]]) <= CELL*2.0:
+			var nearby: Vector2i = _queue.pop_front()
+			_apply(nearby, _build(nearby))
 	if _task >= 0 and WorkerThreadPool.is_task_completed(_task):
 		WorkerThreadPool.wait_for_task_completion(_task)
 		_task = -1
-		_apply(_result_cell, _result)
+		if _job_generation == _generation:
+			for i in _pending.size():
+				if _wanted.has(_pending[i]):
+					_apply(_pending[i],_results[i])
+		_pending.clear()
+		_results.clear()
 	if _task < 0 and not _queue.is_empty():
-		_result_cell = _queue.pop_front()
-		var cell := _result_cell
-		_task = WorkerThreadPool.add_task(func() -> void: _result = _build(cell))
+		for i in mini(6,_queue.size()):
+			_pending.append(_queue.pop_front())
+		var density := _density
+		_job_generation = _generation
+		var batch := _pending.duplicate()
+		_task = WorkerThreadPool.add_task(func() -> void:
+			for cell in batch:
+				_results.append(_build(cell,density)))
 
 
 func _refresh(at: Vector2) -> void:
 	var reach := _dist + CELL
 	var r := int(ceil(reach / CELL))
 	var wanted: Dictionary = {}
+	_wanted = wanted
 	for dz in range(-r, r + 1):
 		for dx in range(-r, r + 1):
 			var cell := _center + Vector2i(dx, dz)
@@ -108,18 +131,18 @@ func _refresh(at: Vector2) -> void:
 			_release(key)
 	_queue.clear()
 	for key: Vector2i in wanted:
-		if not _cells.has(key) and not (_task >= 0 and key == _result_cell):
+		if not _cells.has(key) and not (_task >= 0 and _generation == _job_generation and _pending.has(key)):
 			_queue.append(key)
 	_queue.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return wanted[a] < wanted[b])
 
 
 ## Thread safe: reads only the baked arrays.
-func _build(cell: Vector2i) -> PackedFloat32Array:
+func _build(cell: Vector2i, density: float = -1.0) -> PackedFloat32Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(cell)
 	var out := PackedFloat32Array()
 	var limit := (_data.size - 1) * 0.5 - 2.0
-	for i in int(CELL * CELL * PER_M2 * _density):
+	for i in int(CELL * CELL * PER_M2 * (density if density >= 0.0 else _density)):
 		var x := (cell.x + rng.randf()) * CELL
 		var z := (cell.y + rng.randf()) * CELL
 		var roll := rng.randf()
@@ -142,6 +165,9 @@ func _build(cell: Vector2i) -> PackedFloat32Array:
 func _apply(cell: Vector2i, buffer: PackedFloat32Array) -> void:
 	if _cells.has(cell):
 		return
+	if buffer.is_empty():
+		_cells[cell] = null
+		return
 	var mmi: MultiMeshInstance3D
 	if _pool.is_empty():
 		mmi = MultiMeshInstance3D.new()
@@ -161,12 +187,14 @@ func _apply(cell: Vector2i, buffer: PackedFloat32Array) -> void:
 		mmi.multimesh.buffer = buffer
 		var y := buffer[7]
 		mmi.custom_aabb = AABB(Vector3(cell.x * CELL, y - 8.0, cell.y * CELL), Vector3(CELL, 16.0, CELL))
+	mmi.visibility_range_end = _dist + CELL * 1.5
 	mmi.visible = count > 0
 	_cells[cell] = mmi
 
 
 func _release(cell: Vector2i) -> void:
 	var mmi: MultiMeshInstance3D = _cells[cell]
-	mmi.visible = false
-	_pool.append(mmi)
+	if mmi:
+		mmi.visible = false
+		_pool.append(mmi)
 	_cells.erase(cell)

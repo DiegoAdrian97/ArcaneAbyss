@@ -8,6 +8,9 @@ entries = Array[Dictionary]([{
 "item": "sello_quebrado",
 "weight": 2.0
 }, {
+"item": "daga_hierro",
+"weight": 0.8
+}, {
 "item": "espada_hierro",
 "weight": 1.0
 }, {

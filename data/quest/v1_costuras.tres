@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_v1_0"]
 script = ExtResource("2_paso")
 id = &"coser"
-text = "Cosé las tres fisuras del valle"
+text = "Cosé las tres fisuras del Valle para que no entre más frío"
 type = &"interact"
 target = &"fisura_valle"
 count = 3
@@ -18,7 +18,7 @@ effects = Array[Dictionary]([{
 [sub_resource type="Resource" id="Resource_v1_1"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Contale a Ysra"
+text = "Contale a Ysra en Rescoldo que las fisuras quedaron cerradas"
 type = &"interact"
 target = &"charla_ysra_costuras"
 marker = &"ysra"

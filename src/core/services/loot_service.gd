@@ -149,8 +149,31 @@ const ORIGINS := {
 }
 
 ## base_id != "" limita a legendarios de ese objeto.
+const PREFERRED := {
+	"Druida": &"baston_aprendiz",
+	"Asesino": &"daga_hierro", "Guerrero": &"espada_hierro", "Ninja": &"katana",
+	"Arcano": &"baston_aprendiz", "Mentalista": &"varita_roble"
+}
+
+static func affinity(id: StringName, role: String) -> float:
+	if not PREFERRED.has(role):
+		return 1.0
+	var d := Database.get_def(&"item", id) as ItemDefinition
+	if not d:
+		return 1.0
+	if d.slot in [&"arma_principal", &"arma_secundaria"]:
+		var preferred := Database.get_def(&"item", PREFERRED[role]) as ItemDefinition
+		if d.category == preferred.category:
+			return 4.0
+		return 1.8 if SpellFactory.Kit.accepts(role, d.category) else 0.4
+	if d.category == &"armadura":
+		var material := "placas" if role == "Guerrero" else ("cuero" if role in ["Ninja", "Asesino"] else "tunica")
+		if id.begins_with(material + "_"):
+			return 1.6
+	return 1.0
+
 static func _pick_legendary(mythic: bool, level: int, source: StringName, base_id: StringName,
-		rng: RandomNumberGenerator, zone: LootTable = null) -> LegendaryDefinition:
+		rng: RandomNumberGenerator, zone: LootTable = null, role := "") -> LegendaryDefinition:
 	var pool: Array = Database.all(&"legendary").filter(func(l: LegendaryDefinition) -> bool:
 		if source != &"" and ORIGINS.has(l.id) and (zone == null or zone.id != ORIGINS[l.id]):
 			return false
@@ -159,7 +182,7 @@ static func _pick_legendary(mythic: bool, level: int, source: StringName, base_i
 	if pool.is_empty():
 		return null
 	# Los de tu altura, antes que los que te quedaron chicos.
-	return _weighted(pool, pool.map(func(l: LegendaryDefinition) -> float: return l.weight * pow(0.94, level - l.min_level)), rng)
+	return _weighted(pool, pool.map(func(l: LegendaryDefinition) -> float: return l.weight * pow(0.94, level - l.min_level) * affinity(l.item_base, role)), rng)
 
 static func set_of(d: ItemDefinition) -> CollectionDefinition:
 	var c := Database.get_def(&"collection", d.collection) as CollectionDefinition if d and d.collection != &"" else null
@@ -171,7 +194,7 @@ const SETS_OF_DAY := &"conjuntos_del_dia"
 ## Tres piezas de cada uno de los `n` conjuntos que tocan ese día, entre los que ya podés usar: ayuda a terminar uno, no lo regala.
 static func sets_of_day(day: int, level: int, n: int = 2) -> Array[StringName]:
 	var rng := seeded(hash("conjuntos:%d" % day))
-	var pool := Database.all(&"collection").filter(func(c: CollectionDefinition) -> bool: return c.gear and c.min_level <= level)
+	var pool := Database.all(&"collection").filter(func(c: CollectionDefinition) -> bool: return c.gear and not c.id.begins_with("orden_") and c.min_level <= level)
 	pool.sort_custom(func(a: CollectionDefinition, b: CollectionDefinition) -> bool: return String(a.id) < String(b.id))
 	var out: Array[StringName] = []
 	while n > 0 and not pool.is_empty():
@@ -197,7 +220,7 @@ static func band_of(level: int) -> int:
 
 ## Los conjuntos de ropa y armas de ese tramo.
 static func sets_in(band: int) -> Array:
-	return Database.all(&"collection").filter(func(c: CollectionDefinition) -> bool: return c.gear and band_of(c.min_level) == band)
+	return Database.all(&"collection").filter(func(c: CollectionDefinition) -> bool: return c.gear and not c.id.begins_with("orden_") and band_of(c.min_level) == band)
 
 ## Qué piezas de cada conjunto tiene el personaje, puestas o guardadas: conjunto -> {pieza: true}.
 static func owned_pieces(extra: Array[ItemInstance] = []) -> Dictionary:
@@ -240,15 +263,27 @@ static func _eligible(ids: Array, level: int) -> Array:
 	var out: Array = []
 	for id: StringName in ids:
 		var col := Database.get_def(&"collection", id) as CollectionDefinition
-		if col and col.gear and col.min_level <= level:
+		if col and col.gear and col.min_level <= level and not col.id.begins_with("orden_"):
 			out.append(col)
 	return out
 
 ## Una tirada elige la procedencia, otra el conjunto y otra la pieza.
 ## Siempre queda una posibilidad de repetir, incluso cuando falta una sola.
+static func special_piece(key: String, level: int, rng: RandomNumberGenerator) -> ItemInstance:
+	var col := Database.get_def(&"collection", StringName("orden_" + key.to_lower())) as CollectionDefinition
+	if not col or level < col.min_level:
+		return null
+	return make_item(col.pieces[rng.randi() % col.pieces.size()], level, &"conjunto", rng)
+
 static func make_set_piece(level: int, rng: RandomNumberGenerator, which: StringName = &"", dropped: Array[ItemInstance] = [],
-		zone: LootTable = null, source: StringName = &"") -> ItemInstance:
+		zone: LootTable = null, source: StringName = &"", role := "") -> ItemInstance:
 	var own := owned_pieces(dropped)
+	if which == &"" and level >= 4 and not HUNTS.has(source):
+		var roll := rng.randf()
+		if roll < 0.24 and PREFERRED.has(role):
+			return special_piece(role, level, rng)
+		if roll >= 0.24 and roll < 0.44 and zone and zone.id in [&"valle", &"marjal", &"cordillera", &"abismo", &"ciudad"]:
+			return special_piece(zone.id, level, rng)
 	var pool: Array = []
 	if which != &"":
 		pool = _eligible([which], level)
@@ -277,6 +312,9 @@ static func make_set_piece(level: int, rng: RandomNumberGenerator, which: String
 	var missing := candidates.filter(func(id: StringName) -> bool: return not held.has(id))
 	if not missing.is_empty() and rng.randf() < MISSING_CHANCE:
 		candidates = missing
+	if PREFERRED.has(role):
+		var weights := candidates.map(func(id: StringName) -> float: return affinity(id, role))
+		return make_item(_weighted(candidates, weights, rng), level, &"conjunto", rng)
 	return make_item(candidates[rng.randi() % candidates.size()], level, &"conjunto", rng)
 
 # ---------------- El conjunto de El Abismo ----------------
@@ -390,16 +428,18 @@ static func tier_of(base_id: StringName, level: int, rng: RandomNumberGenerator 
 
 ## Un objeto elegible según tabla, nivel y rareza. `level` es el del enemigo o el cofre; el del objeto se sortea.
 static func roll_item(table: LootTable, level: int, rng: RandomNumberGenerator, pity: int = 0,
-		magic_find: float = 0.0, source: StringName = &"", dropped: Array[ItemInstance] = [], zone: LootTable = null) -> ItemInstance:
+		magic_find: float = 0.0, source: StringName = &"", dropped: Array[ItemInstance] = [], zone: LootTable = null, role := "") -> ItemInstance:
 	level = roll_level(level, rng, zone)
 	var rarity := roll_rarity(rng, pity, magic_find)
 	if rarity == &"legendario" or rarity == &"mitico":
-		var leg := _pick_legendary(rarity == &"mitico", level, source if source else &"cofre", &"", rng, zone)
+		var leg := _pick_legendary(rarity == &"mitico", level, source if source else &"cofre", &"", rng, zone, role)
 		if leg:
-			return make_item(leg.item_base, level, rarity, rng, leg.id)
+			var unique := make_item(leg.item_base, level, rarity, rng, leg.id)
+			unique.ancestral = rarity == &"legendario" and level >= 30 and rng.randf() < 0.1
+			return unique
 		rarity = &"raro"
 	if rarity == &"conjunto":
-		var piece := make_set_piece(level, rng, &"", dropped, zone, source if source else &"cofre")
+		var piece := make_set_piece(level, rng, &"", dropped, zone, source if source else &"cofre", role)
 		if piece:
 			return piece
 		rarity = &"raro"
@@ -419,6 +459,24 @@ static func roll_item(table: LootTable, level: int, rng: RandomNumberGenerator, 
 			if d:
 				ids.append(d.id)
 				weights.append(float(entry.get("weight", 1.0)))
+	# Las tablas con armas comunes pueden incluir la familia preferida que falte.
+	if PREFERRED.has(role):
+		var families := {}
+		var preferred := Database.get_def(&"item", PREFERRED[role]) as ItemDefinition
+		for i in ids.size():
+			var factor := affinity(ids[i], role)
+			var item := Database.get_def(&"item", ids[i]) as ItemDefinition
+			if item.droppable and item.slot == &"arma_principal":
+				families[item.category] = float(families.get(item.category, 0.0)) + float(weights[i])
+			weights[i] *= factor
+		if not families.is_empty():
+			if role == "Guerrero" and not families.has(&"mandoble"):
+				ids.append(&"mandoble")
+				weights.append(float(families.values().max()) * 2.0)
+			var gap := float(families.values().max()) - float(families.get(preferred.category, 0.0))
+			if gap > 0.0:
+				ids.append(preferred.id)
+				weights.append(gap * affinity(preferred.id, role))
 	while not ids.is_empty():
 		var picked: StringName = _weighted(ids, weights, rng)
 		var base := tier_of(picked, level, rng)
@@ -435,6 +493,7 @@ static func roll_item(table: LootTable, level: int, rng: RandomNumberGenerator, 
 static func drop(info: Dictionary, rng: RandomNumberGenerator, region: StringName = &"", pity: int = 0,
 		magic_find: float = 0.0, gold_pct: float = 0.0) -> Dictionary:
 	var level := int(info.get("level", 1))
+	var role := String(info.get("killer_class", ""))
 	var id := StringName(info.get("id", ""))
 	var boss: bool = info.get("boss", false)
 	var elite: bool = info.get("elite", false)
@@ -445,13 +504,15 @@ static func drop(info: Dictionary, rng: RandomNumberGenerator, region: StringNam
 	var bonus := 100.0 if boss else (50.0 if elite else (25.0 if info.get("named", false) else 0.0))
 	var items: Array[ItemInstance] = []
 	for i in n:
-		var it := roll_item(table, level, rng, pity, magic_find + bonus, id, items, zone)
+		var it := roll_item(table, level, rng, pity, magic_find + bonus, id, items, zone, role)
 		if it:
 			items.append(it)
+	if boss and id in [&"custodio", &"madre_ecos", &"coloso_prismatico", &"gran_inquisidor", &"primer_arcanista"] and rng.randf() < 0.12:
+		items.append(make_item(StringName("sello_" + id), level, &"raro", rng))
 	# Tirada adicional independiente, sin contador ni premio obligatorio.
 	var chance := BOSS_SET if boss else (NAMED_SET if info.get("named", false) else (ELITE_SET if elite else 0.0))
 	if level >= 4 and chance > 0.0 and rng.randf() < chance:
-		var piece := make_set_piece(maxi(4, roll_level(level, rng, zone)), rng, &"", items, zone, id)
+		var piece := make_set_piece(maxi(4, roll_level(level, rng, zone)), rng, &"", items, zone, id, role)
 		if piece:
 			items.append(piece)
 	var res := {}

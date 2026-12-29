@@ -78,7 +78,7 @@ func _process(delta: float) -> void:
 	for i in _walkers.size():
 		var w := _walkers[i]
 		var far := w.global_position.distance_to(p.global_position)
-		w.visible = not (night and i >= NIGHT and far > 30.0)
+		w.visible = w.has_meta(&"patrulla") or not (night and i >= NIGHT and far > 30.0)
 		w.freeze(not w.visible or far > AWAKE * 1.6)
 		if not w.is_physics_processing():
 			continue
@@ -115,20 +115,49 @@ func _person() -> Passerby:
 	return w
 
 func _ground(at: Vector3) -> Vector3:
-	return NavigationServer3D.map_get_closest_point(get_world_3d().navigation_map, at)
+	return NavTiles.closest(get_world_3d().navigation_map, at)
+
+func _wall_route(i: int) -> PackedVector3Array:
+	var route := PackedVector3Array()
+	var walls := World.current.level_root.find_child("MurallasAgujas", true, false) as Node3D if is_instance_valid(World.current) and World.current.level_root else null
+	if not walls:
+		return route
+	var space := get_world_3d().direct_space_state
+	for step in 11:
+		var pos := walls.to_global(Vector3((15.0 + step) * (-1 if i == 0 else 1), 0, -104.32))
+		var ray := PhysicsRayQueryParameters3D.create(pos + Vector3.UP * 14, pos + Vector3.UP * 7, 1)
+		var hit := space.intersect_ray(ray)
+		if hit.is_empty() or hit.normal.y < 0.9 or (not route.is_empty() and absf(route[-1].y - hit.position.y) > 0.3):
+			return PackedVector3Array()
+		route.append(hit.position)
+	return route
 
 func _arrive(i: int) -> void:
-	var w := _person()
+	var w := Passerby.new(&"guardia", {&"cara": &"osvaldo"}, 0) if i < 3 else _person()
+	if i < 3:
+		w.set_meta(&"patrulla", i)
 	add_child(w)
 	var spot := _ground(_strolls[i % _strolls.size()])
 	var beside := _ground(spot + Vector3(_rng.randf_range(-2, 2), 0, _rng.randf_range(-2, 2)))
-	var way := NavigationServer3D.map_get_path(get_world_3d().navigation_map, spot, beside, true)
+	var way := NavigationServer3D.map_get_path(get_world_3d().navigation_map, spot, beside, true, NavTiles.layers(spot, beside))
 	# al lado, pero nunca del otro lado de una pared: ahí adentro no hay salida
 	w.global_position = beside if not way.is_empty() and way[-1].distance_to(beside) < 0.5 else spot
+	if i in [0,1]:
+		var route := _wall_route(i)
+		if not route.is_empty():
+			w.global_position = route[0]
+			w.set_meta(&"muralla", route)
 	w.rest(_rng.randf_range(0.0, 3.0), &"idle", Vector3.INF)
 	_walkers.append(w)
 
 func _next(w: Passerby) -> void:
+	if w.has_meta(&"muralla"):
+		var route: PackedVector3Array = w.get_meta(&"muralla")
+		w.go(route.duplicate())
+		route.reverse()
+		w.set_meta(&"muralla", route)
+		w.rest(3.0, &"idle", Vector3.INF)
+		return
 	if w.has_meta(&"local"): # ya miró: sale a la calle y sigue
 		var id: String = w.get_meta(&"local")
 		w.remove_meta(&"local")
@@ -136,12 +165,24 @@ func _next(w: Passerby) -> void:
 	# De esquina en esquina: cruzar la ciudad entera de un tirón pasa el tope de polígonos de la búsqueda de camino.
 	var here := w.global_position
 	var free := _shops.filter(func(s: Dictionary) -> bool: return not _taken.has(s.id) and (s.cliente as Vector3).distance_to(here) < NEARBY)
-	if _rng.randf() < 0.5 and not free.is_empty():
+	var rain := GameSession.world.weather in [&"lluvia", &"tormenta", &"nieve",&"ventisca"]
+	var hour := GameSession.world.hour
+	var market := (hour>=8 and hour<12) or (hour>=16 and hour<20)
+	if w.has_meta(&"patrulla"):
+		var cursor := int(w.get_meta(&"patrulla"))
+		for step in range(1, _strolls.size()):
+			var index := (cursor + step) % _strolls.size()
+			var distance := here.distance_to(_strolls[index])
+			if distance > 6 and distance < NEARBY and _send(w, _strolls[index]):
+				w.set_meta(&"patrulla", index)
+				w.rest(3.0, &"idle", Vector3.INF)
+				return
+	elif (rain or _rng.randf() < (0.78 if market else 0.18)) and not free.is_empty():
 		var s: Dictionary = free[_rng.randi() % free.size()]
 		if _send(w, s.cliente):
 			_taken[s.id] = w
 			w.set_meta(&"local", s.id)
-			w.rest(_rng.randf_range(9.0, 22.0), &"talk" if _rng.randf() < 0.6 else &"idle", s.mira)
+			w.rest(45.0 if rain else _rng.randf_range(9.0, 22.0), &"talk" if _rng.randf() < 0.6 else &"idle", s.mira)
 			return
 	var around := _strolls.filter(func(at: Vector3) -> bool: return at.distance_to(here) > 8.0 and at.distance_to(here) < NEARBY)
 	for k in mini(6, around.size()):
@@ -153,7 +194,7 @@ func _next(w: Passerby) -> void:
 
 func _send(w: Passerby, to: Vector3) -> bool:
 	var goal := _ground(to)
-	var way := NavigationServer3D.map_get_path(get_world_3d().navigation_map, w.global_position, goal, true)
+	var way := NavigationServer3D.map_get_path(get_world_3d().navigation_map, w.global_position, goal, true, NavTiles.layers(w.global_position, goal))
 	if way.is_empty() or way[-1].distance_to(goal) > 1.0 or goal.distance_to(to) > 2.5:
 		return false
 	w.go(way)
@@ -187,4 +228,12 @@ func _chat(delta: float, p: Node3D) -> void:
 		g.chat -= delta
 		if g.chat <= 0.0 and p.global_position.distance_to(g.center) < 5.0 and not UiManager.is_open() and not GameSession.in_combat:
 			g.chat = 40.0
-			EventBus.subtitle.emit("", GOSSIP[_rng.randi() % GOSSIP.size()], 4.5)
+			var line := GOSSIP[_rng.randi() % GOSSIP.size()]
+			if _rng.randf() < 0.4:
+				if GameSession.world.weather in [&"tormenta",&"lluvia"]:
+					line = "-Se viene otro chaparrón. -Bajo el toldo de Casilda entramos los dos."
+				elif Lantern.is_night(GameSession.world.hour):
+					line = "-¿Oíste voces en la arboleda? -Las oí. No les contestes."
+				elif GameSession.world.hour < 10:
+					line = "-Recién abren los puestos. -Vamos antes de que se llene la calle."
+			EventBus.subtitle.emit("",line,4.5)

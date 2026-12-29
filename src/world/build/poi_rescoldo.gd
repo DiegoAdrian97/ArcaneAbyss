@@ -5,6 +5,8 @@ extends PoiBase
 const C := Vector2(-20, 150)
 const YSRA := Vector2(-40, 167)
 const YSRA_SCALE := 0.9
+## Dónde te cuida Ysra (coordenadas de la casa): a 3 m de donde despertás y lejos de la puerta.
+const BEDSIDE := Vector2(-1.6, 1.2)
 
 
 ## World (x, z) of a point given in Ysra's house local metres (door at -Z, like the art model).
@@ -76,7 +78,17 @@ func rescoldo() -> Node3D:
 	kit.piece(p, ["yunque"], -5.5, 139, 0.4, func() -> Node3D: return kit.block(Vector3(0.7, 0.6, 0.35), "hierro"))
 
 	# Ysra's yard: the tutorial happens here
-	kit.quest(p, "espada_mesa", "espada", -33.5, 161, 0.0, "agarrar")
+	# El arma va apoyada sobre la mesa de la casa (tablero a 0,9 m locales, escala 0,9).
+	var table := ysra_point(-1.07, -0.55)
+	var weapon := kit.quest(p, "espada_mesa", "espada", table.x, table.y,
+		kit.y(YSRA.x, YSRA.y) - kit.y(table.x, table.y) + 0.9 * YSRA_SCALE, "agarrar")
+	weapon.rotation.y = RegionKit.face(YSRA.x, YSRA.y, C.x, C.y)
+
+	# Claro de las pruebas de clase, libre de vecinos
+	var trial := ClassTrial.new()
+	trial.name = "PruebaDeClase"
+	kit.add(p, trial, -60, 177, 0.0, 0.0, "PruebaDeClase")
+	clear(-60, 177, 9.0)
 	for d: Array in [["muneco_practica", -28.5, 165], ["bolsa_practica", -31, 170]]:
 		var dummy := TrainingDummy.new()
 		kit.interact(p, dummy, d[0], d[1], d[2])
@@ -116,7 +128,7 @@ func rescoldo() -> Node3D:
 	zone.ambience = [&"aldea", &"bosque_dia"] as Array[StringName]
 
 	var hearth := ysra_point(-1.6, 1.2)
-	var bedside := ysra_point(0.6, 1.0)
+	var bedside := ysra_point(BEDSIDE.x, BEDSIDE.y)
 	spot("casa_ysra_cocina", hearth.x, hearth.y)
 	spot("casa_ysra_cama", bedside.x, bedside.y)
 	spot("casa_ysra_patio", -35.2, 160.0)

@@ -67,6 +67,9 @@ func can_use(a: Dictionary) -> bool:
 		return false
 	return super(a)
 
+func attack_damage(a: Dictionary) -> float:
+	return super(a) * (1.15 if phase >= 4 else 1.0)
+
 func filter_hit(hit: HitInfo) -> bool:
 	if not fighting:
 		# Un golpe desde afuera también despierta al jefe.
@@ -122,6 +125,8 @@ func tick_extra(delta: float) -> void:
 
 func _enter_phase(p: int) -> void:
 	phase = p
+	model.scale = Vector3.ONE * def.model_scale * (1.0 + 0.045 * (phase - 1))
+	EnemyFx.burst(self, combatant.aim_point(), Color("efa85a"), 25, 2.0 + phase)
 	_window = 0.0
 	_cancel_attack()
 	_invulnerable = TRANSITION_TIME
@@ -197,6 +202,7 @@ func reset_fight() -> void:
 	cleanup()
 	fighting = false
 	phase = 1
+	model.scale = Vector3.ONE * def.model_scale
 	target = null
 	_window = 0.0
 	_cooldowns.clear()

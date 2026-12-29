@@ -1,5 +1,35 @@
 extends "res://tests/test_case.gd"
 
+func test_boss_seals() -> void:
+	var dice := LootService.seeded(902)
+	for id: StringName in [&"custodio", &"madre_ecos", &"coloso_prismatico", &"gran_inquisidor", &"primer_arcanista"]:
+		var seals := 0
+		for i in 80:
+			var drop := LootService.drop({"id": id, "level": 40, "boss": true}, dice, &"valle")
+			for it: ItemInstance in drop.items:
+				if it.base_id.begins_with("sello_") and it.base_id in [&"sello_custodio", &"sello_madre_ecos", &"sello_coloso_prismatico", &"sello_gran_inquisidor", &"sello_primer_arcanista"]:
+					eq(it.base_id, StringName("sello_" + id), "procedencia")
+					seals += 1
+		ok(seals > 0 and seals < 80, "probabilidad " + id)
+
+func test_class_loot() -> void:
+	var table := LootTable.new()
+	table.entries = [{"item":"espada_hierro"}, {"item":"escudo_madera"}]
+	for role: String in ["Asesino", "Mentalista", ""]:
+		var rng := LootService.seeded(553)
+		var counts := {}
+		for i in 1200:
+			var it := LootService.roll_item(table, 1, rng, 0, 0.0, &"bandolero", [], null, role)
+			if it:
+				var cat := it.definition().category
+				counts[cat] = counts.get(cat, 0) + 1
+		ok(counts.get(&"escudo", 0) > 0 and counts.get(&"espada", 0) > 0, "otras clases conservan chances")
+		if role == "":
+			ok(not counts.has(&"daga") and not counts.has(&"varita"), "sin autor no hay preferencia")
+		else:
+			var best := &"daga" if role == "Asesino" else &"varita"
+			ok(counts.get(best, 0) > counts[&"espada"] and counts.get(best, 0) > counts[&"escudo"], str(counts))
+
 func test_distribution_200k() -> void:
 	var rng := LootService.seeded(12345)
 	var n := 200000

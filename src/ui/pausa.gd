@@ -1,6 +1,11 @@
 extends UiScreen
 ## Pause: actions on the left, where you stand on the right.
 
+## Antes que la interfaz: con un cartel de ayuda a la vista, Godot se queda con el primer Esc.
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"ui_cancel"):
+		_unhandled_input(event)
+
 func _init() -> void:
 	title = "Pausa"
 	dim = 0.78

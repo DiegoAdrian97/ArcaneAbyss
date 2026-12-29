@@ -14,7 +14,7 @@ uniform sampler2D teja_normal : hint_normal, filter_linear_mipmap_anisotropic, r
 uniform sampler2D teja_orm : filter_linear_mipmap, repeat_enable;
 uniform vec3 patina : source_color = vec3(0.0);
 uniform float fibra = 0.0;
-uniform int acabado = 0; // 1 mampostería, 2 veta, 3 trama
+uniform int acabado = 0; // 1 mampostería
 uniform vec3 tinte : source_color = vec3(1.0);
 uniform float uv_escala = 1.0;
 uniform float rugosidad = 1.0;
@@ -59,14 +59,12 @@ void fragment() {
 		nm = mix(nm, texture(teja_normal, uv).rg, roof);
 		orm = mix(orm, texture(teja_orm, uv).rgb, roof);
 	}
-	vec2 scale_uv = mix(vec2(4.7), vec2(2.7, 5.5), fibra);
-	vec2 micro_uv = uv * scale_uv + vec2(0.29, 0.63);
+	// Grano fino solo de cerca: relieve, nunca color.
+	float close_up = detalle * 0.35 * (1.0 - roof) * (1.0 - smoothstep(1.2, 2.5, length(VERTEX)));
+	vec2 micro_uv = uv * mix(vec2(4.7), vec2(2.7, 5.5), fibra) + vec2(0.29, 0.63);
 	vec2 dx = dFdx(micro_uv), dy = dFdy(micro_uv);
-	float close_up = detalle * (1.0 - roof) * (1.0 - smoothstep(2.0, 9.0, length(VERTEX)));
 	if (close_up > 0.001) {
-		vec2 grain = textureGrad(normal_tex, micro_uv, dx, dy).rg - 0.5;
-		nm += grain * close_up;
-		albedo *= 1.0 + (grain.x + grain.y) * close_up * 0.18;
+		nm += (textureGrad(normal_tex, micro_uv, dx, dy).rg - 0.5) * close_up;
 	}
 	albedo = macro_var(albedo, w_pos, variacion);
 	float rough = clamp(orm.g * rugosidad, 0.04, 1.0);
@@ -74,29 +72,17 @@ void fragment() {
 	vec4 mottling = ruido(w_pos.xz * 0.9 + w_pos.y * vec2(1.3, 0.57));
 	float wear = v_wear * smoothstep(0.26, 0.72, mottling.g);
 	float recess = 1.0 - smoothstep(0.42, 0.97, ao);
-	// Detalle procedural. Las derivadas desvanecen la trama antes de que forme moiré.
-	vec2 footprint = fwidth(uv);
-	if (acabado == 1) {
+	// Chorreado y liquen: solo en exteriores con musgo (las cuevas y las casas quedan limpias).
+	float damp = smoothstep(0.15, 0.25, g_musgo) * v_mask;
+	if (acabado == 1 && damp > 0.001) {
 		// Vetas de óxido de hierro y liquen en las juntas, continuas entre piezas.
 		vec2 wall = vec2(dot(w_pos.xz, vec2(0.83, 0.71)), w_pos.y);
 		vec4 stains = ruido(wall * vec2(0.65, 0.064) + 0.04 * mottling.rg);
 		float runoff = smoothstep(0.49, 0.79, stains.g + 0.18 * recess) * (1.0 - abs(w_nor.y));
 		float bloom = smoothstep(0.63, 0.91, mottling.b + 0.28 * recess + 0.13 * stains.r);
-		albedo *= mix(vec3(1.0), vec3(0.85, 0.76, 0.69), runoff);
-		albedo = mix(albedo, vec3(0.093, 0.119, 0.054), bloom * (0.14 + 0.54 * g_musgo));
-		rough = mix(rough, 0.91, bloom * 0.55);
-	} else if (acabado == 2) {
-		vec2 timber = uv * vec2(3.0, 0.55);
-		vec4 knot = ruido(timber);
-		float line = uv.x * 52.0 + knot.r * 2.8 + knot.g * 0.55;
-		float rings = sin(6.283185 * line) * (1.0 - smoothstep(0.16, 0.48, fwidth(line)));
-		albedo *= vec3(1.0) + vec3(0.09, 0.13, 0.16) * rings;
-		nm.x += rings * 0.023;
-		rough += rings * 0.045;
-	} else if (acabado == 3) {
-		vec2 thread = sin(uv * 603.18579) * (1.0 - smoothstep(vec2(0.14), vec2(0.45), footprint * 96.0));
-		nm += thread * 0.055;
-		albedo *= 1.0 + 0.13 * thread.x * thread.y;
+		albedo *= mix(vec3(1.0), vec3(0.85, 0.76, 0.69), runoff * 0.45 * damp);
+		albedo = mix(albedo, vec3(0.093, 0.119, 0.054), bloom * (0.06 + 0.24 * g_musgo) * damp);
+		rough = mix(rough, 0.91, bloom * 0.25 * damp);
 	}
 	nm = clamp(nm, vec2(0.0), vec2(1.0));
 	float oxide = smoothstep(0.54, 0.87, mottling.r + recess * 0.32 + (mottling.a - 0.5) * 0.22)
@@ -106,7 +92,7 @@ void fragment() {
 	rough = mix(rough, 0.86, oxide);
 	rough = mix(rough, rough * 0.68, wear);
 	rough = clamp(rough + (mottling.a - 0.5) * 0.09 + recess * 0.07, 0.05, 1.0);
-	albedo *= mix(0.55, 1.0, ao);
+	albedo *= mix(0.68, 1.0, ao);
 
 	float cover;
 	float up = w_nor.y + (nm.g - 0.5) * 0.5;

@@ -51,7 +51,7 @@ func _ready() -> void:
 				free_range = false
 				break
 		if free_range:
-			herds.append({"at": spot, "kind": &"potro" if herds.size() % 3 == 1 else &"ciervo", "n": 3, "r": 6.0})
+			herds.append({"at": spot, "kind": [&"ciervo", &"potro", &"toro", &"caballo", &"pantera"][herds.size() % 5], "n": 3, "r": 6.0})
 
 
 func _process(delta: float) -> void:
@@ -181,6 +181,11 @@ func _census(at: Vector2) -> void:
 			break
 		var key := "m%d" % i
 		if not _live.has(key) and _inside(herds[i].at, at):
+			var paths: Array[String] = [Mounts.SCENE % herds[i].kind]
+			if herds[i].kind == &"ciervo":
+				paths.append(Mounts.SCENE % "cierva")
+			if not Streaming.ready(paths):
+				continue
 			var group := herds[i].duplicate()
 			group.n = mini(int(group.n) + 1, 12 - active)
 			_live[key] = _make_herd(group)
@@ -220,7 +225,7 @@ func _make_herd(def: Dictionary) -> Dictionary:
 	var node := Node3D.new()
 	add_child(node)
 	var animals: Array[Dictionary] = []
-	for i in int(def.n):
+	for i in (1 if def.kind == &"pantera" else int(def.n)):
 		var kind := StringName(def.kind)
 		if kind == &"ciervo" and i % 4 != 0: # un macho cada tanto
 			kind = &"cierva"
@@ -346,7 +351,7 @@ func _make_flock(home: Vector2) -> Dictionary:
 		var q := home + Vector2.from_angle(_rng.randf() * TAU) * _rng.randf_range(0.5, 5.5)
 		birds.append({"at": _floor(q) + Vector3(0, 0.06, 0) - node.position, "v": Vector3.ZERO, "yaw": _rng.randf() * TAU, "hop": _rng.randf_range(0.2, 3.0), "wait": 0.0})
 		node.multimesh.set_instance_color(i, tone.lightened(_rng.randf() * 0.12))
-	return {"node": node, "home": home, "birds": birds, "up": 0.0}
+	return {"node": node, "home": home, "birds": birds, "up": 0.0, "span": _rng.randf_range(0.68, 1.5)}
 
 
 func _flock(g: Dictionary, player: Vector2, delta: float) -> void:
@@ -380,10 +385,10 @@ func _flock(g: Dictionary, player: Vector2, delta: float) -> void:
 				b.at = Vector3(q.x, _data.height_at(q.x, q.z) + 0.06, q.z) - node.position
 		var pitch := clampf(b.v.y * 0.12, -0.3, 0.6) if flying else 0.0
 		var bank := -0.16 if flying else 0.0
-		var size := 0.66 * (1.0 - smoothstep(10.0, 14.0, float(g.up)))
+		var size := 0.66 * float(g.span) * (1.0 - smoothstep(10.0, 14.0, float(g.up)))
 		node.multimesh.set_instance_transform(i, Transform3D(Basis.from_euler(Vector3(pitch, b.yaw, bank)).scaled(Vector3.ONE * size), b.at))
 		var flap := 1.0 - 0.84 * smoothstep(2.0, 4.0, float(g.up)) * smoothstep(-0.5, 0.4, sin(float(g.up) * 2.2 + i))
-		node.multimesh.set_instance_custom_data(i, Color(i * 0.137, flap if flying else 0.0, 0.0 if flying else 1.0, 0.36))
+		node.multimesh.set_instance_custom_data(i, Color(i * 0.137, flap if flying else 0.0, 0.0 if flying else 1.0, 0.36 / float(g.span)))
 	node.visible = g.up < 14.0 # ya son un punto
 
 

@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_a1_0"]
 script = ExtResource("2_paso")
 id = &"desertores"
-text = "Echá a los desertores del control, al norte de la ciudad"
+text = "Echá a los desertores del control, al norte de la ciudad, que tienen los papeles"
 type = &"kill"
 target = &"guardia_orden"
 count = 3
@@ -16,7 +16,7 @@ marker = &"control_norte"
 [sub_resource type="Resource" id="Resource_a1_1"]
 script = ExtResource("2_paso")
 id = &"papeles"
-text = "Recuperá los salvoconductos"
+text = "Recuperá los salvoconductos en el control del norte para poder circular"
 type = &"interact"
 target = &"salvoconductos"
 marker = &"control_norte"
@@ -24,7 +24,7 @@ marker = &"control_norte"
 [sub_resource type="Resource" id="Resource_a1_2"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Llevale los papeles a Inés"
+text = "Llevale los salvoconductos a Inés para que te dé el tuyo"
 type = &"interact"
 target = &"charla_ines_papeles"
 marker = &"ines"

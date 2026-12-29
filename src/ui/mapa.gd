@@ -8,7 +8,7 @@ var _map: RegionMap
 func _init() -> void:
 	title = "Mapa"
 
-const NAMES := {&"espada_mesa": "La espada", &"muneco_practica": "Muñeco de práctica",
+const NAMES := {&"espada_mesa": "Equipo de clase", &"muneco_practica": "Muñeco de práctica",
 	&"cofre_ysra": "Cofre del galpón", &"tablon": "Tablón", &"ascensor_portal": "Ascensor del pozo", &"banco_rescoldo": "Banco de hechizos", &"primera_fractura": "La fractura del bosque"}
 
 ## {id: {pos: Vector2, name: String, node: Node3D}} of every place, NPC and interactable in the loaded level

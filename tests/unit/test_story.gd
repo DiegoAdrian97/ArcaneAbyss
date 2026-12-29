@@ -2,7 +2,7 @@ extends "res://tests/test_case.gd"
 ## Historia: datos de misiones, diálogos, notas, epílogo e IDs del mundo.
 
 const COND := ["quest_state", "quest_step", "flag", "level_min", "rune", "reputation_min", "decision", "resource_min"]
-const EFF := ["quest_start", "quest_skip", "choice", "flag", "reputation", "resource", "item", "rune", "xp", "notify", "open", "rest"]
+const EFF := ["quest_start", "quest_skip", "choice", "flag", "reputation", "resource", "item", "rune", "xp", "notify", "open", "rest", "trial"]
 const SCREENS := ["comercio", "banco_hechizos", "epilogo", "monturas", "artesania"]
 const TALK := ["charla_", "presentacion_orden", "entrega_mineral"]
 
@@ -84,7 +84,7 @@ func test_counts_and_references() -> void:
 	var mains := _quests().filter(func(q: QuestDefinition) -> bool: return q.main)
 	var contracts := _quests().filter(func(q: QuestDefinition) -> bool: return q.repeatable)
 	eq(mains.size(), 14, "principales")
-	eq(contracts.size(), 16, "contratos")
+	eq(contracts.size(), 20, "contratos")
 	eq(_quests().size() - mains.size() - contracts.size(), 49, "secundarias")
 	for q: QuestDefinition in _quests():
 		var ids := {}
@@ -183,11 +183,7 @@ func _play(id: StringName, choices: Dictionary = {}) -> void:
 			&"collect": GameSession.add_resource(s.target, s.count, true)
 			&"cast": QuestService.notify(&"cast", s.target if s.target != &"" else &"fuego.proyectil.ninguno")
 			&"kill", &"boss": QuestService.notify(s.type, s.target, s.count)
-			_:
-				if s.id == &"hablar":
-					ok(_say("notify", t), "%s: nadie notifica hablar" % id)
-				else:
-					QuestService.notify(s.type, s.target, s.count)
+			_: QuestService.notify(s.type, s.target, s.count) # "hablar" lo avisa QuestService al abrir el diálogo
 	eq(QuestService.state(id), &"completada", "completa %s (paso %s)" % [id, QuestService.current_step(id).id if QuestService.current_step(id) else &"-"])
 
 func _main_ids() -> Array:

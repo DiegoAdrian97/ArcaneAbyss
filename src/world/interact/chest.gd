@@ -58,12 +58,43 @@ func _use(_player: Node) -> bool:
 	if trapped:
 		TrapZone.burst(self, &"fuego", 2.2, 0.9)
 	if is_inside_tree():
-		create_tween().tween_property(_lid, ^"rotation:x", -1.9, 0.5).set_trans(Tween.TRANS_BACK)
+		# Espera a las manos; la tapa golpea y rebota.
+		var open := create_tween()
+		open.tween_interval(0.3)
+		open.tween_property(_lid, ^"rotation:x", -2.15, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		open.tween_property(_lid, ^"rotation:x", -1.9, 0.45).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+		_shine()
 	vfx(Color(1.0, 0.8, 0.35))
 	_spill()
 	if uid == &"valle/cofre_ysra":
 		QuestService.notify(&"tutorial_action", &"abrir_cofre")
 	return true
+
+## Color de la luz que sale según lo que guarda el nivel.
+const GLOW := {"comun": Color("e8d9a8"), "raro": Color("4aa3ff"), "oculto": Color("c45bff"), "jefe": Color("ff9a1f")}
+
+func _shine() -> void:
+	var color: Color = GLOW.get(tier, GLOW["comun"])
+	var power := 1.0 + 0.5 * GLOW.keys().find(tier)
+	var light := OmniLight3D.new()
+	light.light_color = color
+	light.light_energy = 0.0
+	light.omni_range = 2.5 + power
+	light.position = Vector3(0, 0.7, 0)
+	add_child(light)
+	var beam := LootDrop.beam(color, 0.8 + 0.5 * power, 0.5)
+	beam.position.y += 0.4
+	beam.scale.y = 0.001
+	add_child(beam)
+	var t := create_tween()
+	t.tween_interval(0.35)
+	t.tween_property(light, ^"light_energy", power, 0.25)
+	t.parallel().tween_property(beam, ^"scale:y", 1.0, 0.35)
+	t.tween_interval(1.4)
+	t.tween_property(light, ^"light_energy", 0.0, 0.8)
+	t.parallel().tween_property(beam, ^"scale:x", 0.001, 0.8)
+	t.tween_callback(light.queue_free)
+	t.tween_callback(beam.queue_free)
 
 ## Determinista por cofre y personaje.
 func contents() -> Dictionary:
@@ -72,6 +103,10 @@ func contents() -> Dictionary:
 	if table == null:
 		table = LootTable.new()
 	var items: Array[ItemInstance] = []
+	if tier == "oculto" and level >= 4 and rng.randf() < 0.45:
+		var regional := LootService.special_piece(GameSession.world.region, level, rng)
+		if regional:
+			items.append(regional)
 	for i in int(TIERS[StringName(tier)]):
 		var it := LootService.roll_item(table, level, rng, GameSession.character.pity,
 			GameSession.stats.get_stat(&"hallazgo_magico"), &"", items, LootService.zone_table())

@@ -573,7 +573,7 @@ func test_pantalla() -> void:
 	var screen: Control = (load("res://scenes/ui/conjuntos.tscn") as PackedScene).instantiate()
 	tree.root.add_child(screen)
 	_nodes.append(screen)
-	eq(screen.find_children("set_*", "Button", true, false).size(), 32, "los treinta y dos")
+	eq(screen.find_children("set_*", "Button", true, false).size(), 43, "los treinta y dos y las once órdenes")
 	eq(screen.selected, &"erizo", "arranca en el que llevás")
 	screen._select(&"la_veleta")
 	var texts: Array = screen._detail.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)

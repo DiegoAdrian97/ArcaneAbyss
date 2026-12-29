@@ -39,6 +39,9 @@ func _ready() -> void:
 	EventBus.actor_died.connect(_on_died)
 	EventBus.enemy_killed.connect(_on_enemy_killed)
 	EventBus.spell_cast.connect(_on_spell_cast)
+	EventBus.player_died.connect(func() -> void:
+		if Expedition.active():
+			world.expedition[&"deaths"] = int(world.expedition.get(&"deaths", 0)) + 1)
 	EventBus.player_died.connect(apply_death_penalty)
 	EventBus.expedition_ended.connect(func(_d: Dictionary, success: bool) -> void:
 		if success:
@@ -64,6 +67,7 @@ func new_game(new_slot: int, char_name: String, new_difficulty: StringName = &"n
 	c.name = char_name
 	var w := WorldState.new()
 	w.flags[&"dificultad"] = new_difficulty if Formulas.DIFFICULTIES.has(new_difficulty) else &"normal"
+	w.flags[&"furia_cero"] = true # personaje recién creado: el Guerrero aparece sin furia
 	load_state(new_slot, c, w)
 
 ## Reemplaza la partida (nueva o cargada).
@@ -126,7 +130,13 @@ func player_combatant() -> Combatant:
 	return player.get_node_or_null(^"Combatant") as Combatant if is_instance_valid(player) else null
 
 func grant_xp(n: int) -> void:
-	if n <= 0 or character.level >= Formulas.MAX_LEVEL:
+	if n > 0 and character.level >= Formulas.MAX_LEVEL:
+		var before := int(character.stats_log.get(&"renombre", 0))
+		character.stats_log[&"renombre"] = before + n
+		if floori(float(before + n) / 10000) > floori(float(before) / 10000):
+			EventBus.toast.emit("Renombre %d · Nuevo rango de leyenda" % floori(float(before + n) / 10000), &"bien")
+		return
+	if n <= 0:
 		return
 	var total := roundi(n * (1.0 + stats.get_stat(&"xp_pct") / 100.0))
 	character.xp += total
@@ -141,6 +151,12 @@ func grant_xp(n: int) -> void:
 		if c and c.is_alive():
 			c.refill()
 		EventBus.level_up.emit(character.level)
+		if character.level == SpellFactory.Kit.PATH_LEVEL and character.hero_class != "":
+			EventBus.toast.emit("Elegí tu especialización en el grimorio", &"info")
+		if character.hero_class != "":
+			var unlock := SpellFactory.Kit.LEVELS.find(character.level)
+			if unlock >= 0:
+				EventBus.toast.emit("Nueva técnica · " + SpellFactory.Kit.title(character.hero_class, unlock), &"info")
 		for m: MilestoneDefinition in Database.all(&"milestone"):
 			if m.level == character.level:
 				EventBus.milestone_unlocked.emit(m.id)
@@ -248,6 +264,8 @@ func _wear(slots: Array[StringName], every: int = HITS_PER_WEAR) -> void:
 
 func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 	var src_player: bool = is_instance_valid(hit.source) and hit.source.faction == Combatant.Faction.PLAYER
+	if src_player and target.faction == Combatant.Faction.ENEMY and Expedition.active():
+		world.expedition[&"damage"] = float(world.expedition.get(&"damage", 0.0)) + r.final
 	var me := player_combatant()
 	if me:
 		# Único lugar de desgaste por uso: arma al pegar, escudo/arma al bloquear, armadura al recibir.
@@ -265,12 +283,12 @@ func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 
 func _on_died(_target: Combatant, hit: HitInfo) -> void:
 	var key := hit.spell.key if hit.spell else hit.origin_spell
-	if key != &"" and character.runes.has(StringName(String(key).get_slice(".", 0))) and is_instance_valid(hit.source) and hit.source.faction == Combatant.Faction.PLAYER:
+	if key != &"" and (SpellFactory.Kit.allowed(character, key) or character.runes.has(StringName(String(key).get_slice(".", 0)))) and is_instance_valid(hit.source) and hit.source.faction == Combatant.Faction.PLAYER:
 		discover_spell(key)
 		character.grimoire[key][&"kills"] += 1
 
 func _on_spell_cast(spec: SpellSpec, caster: Combatant) -> void:
-	if caster and caster.faction == Combatant.Faction.PLAYER and character.runes.has(spec.element): # lo prestado no se aprende
+	if caster and caster.faction == Combatant.Faction.PLAYER and not spec.basic and (spec.technique != "" or character.runes.has(spec.element)):
 		discover_spell(spec.key)
 		character.grimoire[spec.key][&"casts"] += 1
 

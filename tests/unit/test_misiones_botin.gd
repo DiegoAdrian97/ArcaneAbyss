@@ -1,31 +1,15 @@
 extends "res://tests/test_case.gd"
-## Regresiones de botín y entrega de misiones (reporte de la v0.1.0).
 
 func test_tutorial_out_of_order() -> void:
 	QuestService.check_auto_start()
-	# Antes de tiempo: charla, muñeco y cofre.
+	# Antes de tiempo: charla y arma de la mesa.
 	QuestService.notify(&"tutorial_action", &"hablar")
-	QuestService.notify(&"tutorial_action", &"golpear_muneco", 3)
-	GameSession.world.opened[&"valle/cofre_ysra"] = true
-	for a: StringName in [&"mirar", &"mover", &"saltar", &"agarrar", &"esquivar"]:
-		QuestService.notify(&"tutorial_action", a)
-	# hablar, golpear y el cofre ya contaban: queda equipar.
-	eq(QuestService.current_step(&"m1_despertar").id, &"equipar", "paso")
-	InventoryService.equip(GameSession.character.inventory.filter(
-		func(i: ItemInstance) -> bool: return i.base_id == &"escudo_madera")[0].uid)
-	QuestService.notify(&"tutorial_action", &"bloquear")
-	QuestService.notify(&"interact", &"charla_ysra_m1")
+	QuestService.notify(&"tutorial_action", &"agarrar")
+	QuestService.notify(&"tutorial_action", &"mirar")
+	QuestService.notify(&"tutorial_action", &"mover")
+	eq(QuestService.current_step(&"m1_despertar").id, &"salir", "lo hecho ya contaba")
+	QuestService.notify(&"reach", &"casa_ysra_patio")
 	eq(QuestService.state(&"m1_despertar"), &"completada", "termina")
-
-func test_practice_hits() -> void:
-	QuestService.check_auto_start()
-	QuestService.notify(&"tutorial_action", &"golpear_muneco")
-	for action: StringName in [&"mirar", &"mover", &"saltar", &"hablar", &"agarrar"]:
-		QuestService.notify(&"tutorial_action", action)
-	QuestService.notify(&"tutorial_action", &"golpear", 3)
-	eq(QuestService.progress(&"m1_despertar"), 1, "solo vale el golpe al muneco")
-	QuestService.notify(&"tutorial_action", &"golpear_muneco", 2)
-	eq(QuestService.current_step(&"m1_despertar").id, &"esquivar", "tres golpes en total")
 
 func test_npc_marker_on_delivery() -> void:
 	var bram := Npc.new()
@@ -35,7 +19,7 @@ func test_npc_marker_on_delivery() -> void:
 	bram.free()
 
 func test_dialogue_marks_the_way() -> void:
-	GameSession.character.quests[&"m1_despertar"] = {&"state": &"completada", &"step": 11, &"progress": 0}
+	GameSession.character.quests[&"m1_despertar"] = {&"state": &"completada", &"step": 5, &"progress": 0}
 	var screen: Control = (load("res://src/ui/dialogo.gd") as GDScript).new()
 	screen.call(&"setup", {"npc": &"lio", "dialogue": &"dlg_lio"})
 	var first: Dictionary = screen.call(&"options")[0]

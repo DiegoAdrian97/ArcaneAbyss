@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_shcsa"]
 script = ExtResource("2_hwt2y")
 id = &"llegar"
-text = "Encontrá la fractura del bosque, al oeste del Cruce"
+text = "Andá al claro del bosque, al oeste del Cruce, para ver la fractura"
 type = &"reach"
 target = &"primera_fractura"
 marker = &"primera_fractura"
@@ -14,7 +14,7 @@ marker = &"primera_fractura"
 [sub_resource type="Resource" id="Resource_hwt2y"]
 script = ExtResource("2_hwt2y")
 id = &"cazar"
-text = "Matá a los acechadores del claro"
+text = "Matá a los acechadores del claro para poder acercarte a la fractura"
 type = &"kill"
 target = &"acechador"
 count = 3
@@ -24,7 +24,7 @@ marker = &"primera_fractura"
 [sub_resource type="Resource" id="Resource_pmwwi"]
 script = ExtResource("2_hwt2y")
 id = &"tocar"
-text = "Tocá la fractura"
+text = "Tocá la fractura del claro para sentir qué se abrió"
 type = &"interact"
 target = &"fractura_primera_toque"
 effects = Array[Dictionary]([{
@@ -40,23 +40,23 @@ marker = &"primera_fractura"
 [sub_resource type="Resource" id="Resource_1jyao"]
 script = ExtResource("2_hwt2y")
 id = &"crear_hechizo"
-text = "Uní fuego y proyectil"
+text = "Abrí el Grimorio y asigná una técnica a la barra para poder defenderte"
 type = &"tutorial_action"
 target = &"crear_hechizo"
-hint = "En el banco de hechizos de Rescoldo, uní las runas y asignalo a {habilidad_q}."
+hint = "Abrí el Grimorio con {grimorio} y asigná una técnica a {habilidad_q}."
 marker = &"banco_rescoldo"
 
 [sub_resource type="Resource" id="Resource_emltp"]
 script = ExtResource("2_hwt2y")
 id = &"lanzar"
-text = "Lanzá tu primer hechizo"
+text = "Lanzá tu primer hechizo para probar la técnica que elegiste"
 type = &"cast"
 hint = "Apretá {habilidad_q}. Cuesta maná."
 
 [sub_resource type="Resource" id="Resource_elem1"]
 script = ExtResource("2_hwt2y")
 id = &"elementos"
-text = "Probá los seis elementos en el muñeco del patio de Ysra"
+text = "Probá los seis elementos en el muñeco del patio de Ysra para conocer qué hace cada uno"
 type = &"tutorial_action"
 target = &"elemento"
 count = 6
@@ -66,7 +66,7 @@ marker = &"frascos_ysra"
 [sub_resource type="Resource" id="Resource_s2vif"]
 script = ExtResource("2_hwt2y")
 id = &"informar"
-text = "Contale a Ysra lo que pasó"
+text = "Contale a Ysra en Rescoldo lo que pasó en el claro"
 type = &"interact"
 target = &"charla_ysra_m2"
 marker = &"ysra"

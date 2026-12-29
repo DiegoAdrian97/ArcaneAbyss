@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_contrato_0"]
 script = ExtResource("2_paso")
 id = &"cazar"
-text = "Eliminá guardianes"
+text = "Eliminá guardianes de cualquier región para juntar hierro viejo"
 type = &"kill"
 target = &"guardian"
 count = 12

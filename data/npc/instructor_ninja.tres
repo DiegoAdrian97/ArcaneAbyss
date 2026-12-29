@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"valle"
+dialogue = &"dlg_instructor_ninja"
+scene_path = "res://assets/models/chars/exploradora_nara.tscn"
+greetings = {
+1: ["Que no te vean es la mitad. Mirá cómo me muevo.", "La sombra no apura a nadie. Pedime el camino."]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"mei",
+&"color": &"negro",
+&"pelo": &"pelo_atras",
+&"sombrero": false
+}
+id = &"instructor_ninja"
+display_name = "Kaede la Callada"

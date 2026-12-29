@@ -57,5 +57,5 @@ void fragment() {
 		c *= 0.5 + nz(UV + pseed * 3.0).g - p.y * 0.4;
 	}
 	ALBEDO = c * boost;
-	ALPHA = a * COLOR.a;
+	ALPHA = a * COLOR.a * near_fade(-VERTEX.z);
 }

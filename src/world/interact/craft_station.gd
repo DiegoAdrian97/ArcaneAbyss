@@ -16,6 +16,8 @@ const KINDS := {
 func _setup() -> void:
 	var info: Array = KINDS[StringName(kind)]
 	prompt = info[0]
+	if kind == "banco_hechizos" and GameSession.character.hero_class != "":
+		prompt = "Configurar técnicas"
 	use_sound = info[3]
 	use_size = Vector3(1.8, 1.4, 1.2)
 	add_child(Props.solid(Vector3(1.4, 0.9, 0.7)))

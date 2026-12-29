@@ -2,6 +2,13 @@ extends UiScreen
 ## Conversation: speaker, short line revealed fast (skippable), up to 4 options on keys 1-4. The world stays visible.
 
 const SPEED := 90.0
+const BAR := 0.035 ## Cada franja: entre las dos, 7 % de la pantalla.
+## Oficio de quienes no lo llevan en el nombre.
+const JOBS := {&"ysra": "curandera", &"bram": "herrero", &"lio": "posadera", &"nara": "exploradora", &"ona": "médium",
+	&"mara": "boticaria", &"tadeo": "guardarrefugio", &"tobias": "mercader", &"vera": "Liga de Artesanos", &"voss": "Orden del Sello",
+	&"ines": "guarnición de las Agujas", &"aurelio": "Orden del Sello", &"selene": "Círculo del Vacío", &"remedios": "viñatera",
+	&"aldeana": "vecina de Rescoldo", &"aldeano": "huertero", &"beno": "pescador de siete años", &"erudito": "estudioso de las grietas",
+	&"guardia": "guardia de Rescoldo", &"eco_arcanista": "voz del Abismo"}
 
 var _def: DialogueDefinition
 var _npc: StringName
@@ -9,7 +16,20 @@ var _node: Dictionary
 var _greeting := ""
 var _text: Label
 var _options: VBoxContainer
+var _speaker_face: Rostro
 var _shown := 0.0
+
+func _release_face() -> void:
+	if is_instance_valid(_speaker_face):
+		_speaker_face.dialogue_open = -1
+	_speaker_face = null
+
+func _articulate() -> void:
+	if not is_instance_valid(_speaker_face):
+		return
+	var pos := _text.visible_characters
+	var ch := _text.text.substr(pos,1).to_lower() if pos >= 0 and pos < _text.text.length() else ""
+	_speaker_face.dialogue_open = 0.0 if ch == "" or ch in " ,.?!¡¿;:mpb" else (0.86 if ch in "aáoó" else (0.52 if ch in "eéiíuú" else 0.24))
 
 func _init() -> void:
 	dim = 0.0
@@ -28,9 +48,9 @@ func _backdrop() -> void:
 	bars.draw.connect(func() -> void:
 		var w := bars.size.x
 		var h := bars.size.y
-		bars.draw_rect(Rect2(0, 0, w, h * 0.08), UiKit.OBSIDIAN)
-		bars.draw_rect(Rect2(0, h * 0.92, w, h * 0.08), UiKit.OBSIDIAN)
-		bars.draw_polygon([Vector2(0, h * 0.48), Vector2(w, h * 0.48), Vector2(w, h * 0.92), Vector2(0, h * 0.92)],
+		bars.draw_rect(Rect2(0, 0, w, h * BAR), UiKit.OBSIDIAN)
+		bars.draw_rect(Rect2(0, h * (1.0 - BAR), w, h * BAR), UiKit.OBSIDIAN)
+		bars.draw_polygon([Vector2(0, h * 0.55), Vector2(w, h * 0.55), Vector2(w, h * (1.0 - BAR)), Vector2(0, h * (1.0 - BAR))],
 			[Color(UiKit.OBSIDIAN, 0.0), Color(UiKit.OBSIDIAN, 0.0), Color(UiKit.OBSIDIAN, 0.92), Color(UiKit.OBSIDIAN, 0.92)]))
 	add_child(bars)
 
@@ -46,14 +66,30 @@ func _fill() -> void:
 	var npc := Database.get_def(&"npc", _npc) as NpcDefinition
 	var speaker := String(_node.get("speaker", npc.display_name if npc else ""))
 	if speaker != "":
-		col.add_child(UiKit.title(speaker, UiKit.H2))
+		var who := speaker_of(speaker, _npc)
+		var name_row := UiKit.hbox(16)
+		name_row.add_child(UiKit.title(who[0], UiKit.H2))
+		if who[1] != "":
+			var job := UiKit.label(who[1], UiKit.SMALL, UiKit.ASH, UiKit.italic())
+			job.size_flags_vertical = SIZE_SHRINK_END
+			name_row.add_child(job)
+		col.add_child(name_row)
 		col.add_child(UiKit.rule(UiKit.BRASS))
 	if _greeting == "" and npc and StringName(_node.get("id", "")) == &"inicio":
 		_greeting = greet(npc)
 	var said := _greeting if StringName(_node.get("id", "")) == &"inicio" and _greeting != "" else String(_node.get("text", ""))
+	_release_face()
+	if not tree_exiting.is_connected(_release_face):
+		tree_exiting.connect(_release_face)
+	if npc and speaker == npc.display_name:
+		for actor in get_tree().get_nodes_in_group(&"npcs"):
+			if actor is Npc and actor.npc_id == _npc and actor.face:
+				_speaker_face = actor.face
+				break
 	_text = UiKit.wrap_label(said, UiKit.H3, UiKit.BONE, 1100.0)
 	_text.custom_minimum_size.y = UiKit.fs(UiKit.H3) * 3
 	_text.visible_characters = int(_shown)
+	_articulate()
 	col.add_child(_text)
 	_options = UiKit.vbox(2)
 	col.add_child(_options)
@@ -61,24 +97,50 @@ func _fill() -> void:
 	for o: Dictionary in options():
 		i += 1
 		var mark := mark_of(o)
-		var b := UiKit.button("%d.  %s%s" % [i, mark + "  " if mark != "" else "", o.get("text", "")], pick.bind(o), true)
+		var b := UiKit.button("%d.  %s" % [i, o.get("text", "")], pick.bind(o), true)
 		b.name = "opcion_%d" % i
 		if mark != "":
-			for c: StringName in [&"font_color", &"font_focus_color", &"font_hover_color"]:
-				b.add_theme_color_override(c, UiKit.BRASS)
+			_tag(b, mark)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_options.add_child(b)
 	if i == 0:
 		var b := UiKit.button("1.  Seguir.", close, true)
 		b.name = "opcion_1"
+		i = 1
 		_options.add_child(b)
-	for q in waiting_on_tutorial():
-		var first := Database.get_def(&"quest", &"m1_despertar") as QuestDefinition
-		_options.add_child(UiKit.label("(Primero terminá «%s».)" % first.display_name, UiKit.BODY, UiKit.ASH, UiKit.italic()))
-		break
+	# La nota del tutorial sale solo si preguntás por más trabajo.
+	if StringName(_node.get("id", "")) == _def.start and not waiting_on_tutorial().is_empty():
+		var b := UiKit.button("%d.  ¿Tenés algo más para mí?" % (i + 1), _ask_more, true)
+		b.name = "opcion_%d" % (i + 1)
+		_options.add_child(b)
 	_options.modulate.a = 1.0 if _text.visible_characters < 0 else 0.0
 	hint("1–4", "Responder")
 	hint("Espacio", "Apurar")
+
+## [nombre, oficio]: "Aldo, arquero" se parte solo.
+static func speaker_of(speaker: String, npc: StringName) -> Array:
+	var cut := speaker.find(", ")
+	if cut >= 0:
+		return [speaker.left(cut), speaker.substr(cut + 2)]
+	var def := Database.get_def(&"npc", npc) as NpcDefinition
+	return [speaker, JOBS.get(npc, "") if def and speaker == def.display_name else ""]
+
+## Ícono y color propios: dorado con "!" es un pedido nuevo, magenta es avanzar algo que ya tenés.
+func _tag(b: Button, mark: String) -> void:
+	var offer := mark == "!"
+	var color := UiGlyphs.QUEST_GOLD if offer else UiKit.FRACTURE.lightened(0.45)
+	for c: StringName in [&"font_color", &"font_focus_color", &"font_hover_color"]:
+		b.add_theme_color_override(c, color)
+	b.tooltip_text = "Misión nueva" if offer else "Avanza tu misión"
+	b.draw.connect(func() -> void:
+		UiGlyphs.mark(b, &"ofrece" if offer else &"mision", Vector2(b.size.x - 30.0, b.size.y / 2.0), 9.0))
+
+func _ask_more() -> void:
+	var first := Database.get_def(&"quest", &"m1_despertar") as QuestDefinition
+	_node = {"id": "mas_trabajo", "text": "Primero terminá «%s». Después hablamos." % first.display_name,
+		"options": [{"text": "Volver.", "next": String(_def.start)}]}
+	_shown = 0.0
+	rebuild()
 
 ## Options of the current node whose conditions pass; the ones leading to a quest go first.
 func options() -> Array:
@@ -122,6 +184,11 @@ func mark_of(option: Dictionary) -> String:
 
 ## Misiones de este NPC a las que solo les falta terminar el tutorial.
 func waiting_on_tutorial() -> Array:
+	# Nunca con quien te está guiando en el tutorial.
+	var step := QuestService.current_step(&"m1_despertar")
+	var teacher := Database.get_def(&"quest", &"m1_despertar") as QuestDefinition
+	if step and teacher and (_npc == teacher.giver or _npc == step.marker):
+		return []
 	return Database.all(&"quest").filter(func(q: QuestDefinition) -> bool:
 		return q.giver == _npc and not q.auto_start and QuestService.state(q.id) == &"" \
 			and QuestService.state(&"m1_despertar") != &"completada" and q.prerequisites.has(&"m1_despertar") \
@@ -147,6 +214,7 @@ func skip_reveal() -> void:
 	if revealing():
 		_shown = -1.0
 		_text.visible_characters = -1
+		_articulate()
 		_options.modulate.a = 1.0
 
 func _process(delta: float) -> void:
@@ -154,6 +222,7 @@ func _process(delta: float) -> void:
 		return
 	_shown += SPEED * delta
 	_text.visible_characters = int(_shown)
+	_articulate()
 	if _shown >= _text.text.length():
 		skip_reveal()
 
@@ -187,7 +256,7 @@ static func greet(npc: NpcDefinition, rng: RandomNumberGenerator = null) -> Stri
 			var h := GameSession.world.hour
 			if not (h >= a and h < b if a <= b else h >= a or h < b):
 				continue
-		if x.has("weather") and not (x.weather as Array).has(String(GameSession.world.weather)):
+		if x.has("weather") and not (x.weather as Array).has(String(GameSession.world.forecast)):
 			continue
 		pool.append_array(x.get("lines", []))
 	if pool.is_empty() or rng.randf() >= 0.7:

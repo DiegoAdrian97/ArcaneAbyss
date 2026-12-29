@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_8m3n0"]
 script = ExtResource("2_b7rst")
 id = &"mirar"
-text = "Mirá la región desde los tres catalejos"
+text = "Mirá por los catalejos del Faro sin Mar, el Lago Espejo y el Mirador del Este para corregir los mapas"
 type = &"interact"
 target = &"vista_agujas"
 count = 3
@@ -16,7 +16,7 @@ marker = &"faro_sin_mar"
 [sub_resource type="Resource" id="Resource_b7rst"]
 script = ExtResource("2_b7rst")
 id = &"volver"
-text = "Contale a Ulises qué dice la realidad"
+text = "Contale a Ulises si sus mapas coinciden con lo que viste"
 type = &"interact"
 target = &"charla_ulises_catalejos"
 marker = &"ulises"

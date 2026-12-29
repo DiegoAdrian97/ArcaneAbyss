@@ -6,6 +6,11 @@ const U := preload("res://src/ui/ui2.gd")
 var _detail: VBoxContainer
 var _picked: ItemInstance
 
+## Con un cartel de ayuda a la vista, Esc igual cierra.
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"ui_cancel"):
+		_unhandled_input(event)
+
 func _init() -> void:
 	title = "Baúl"
 

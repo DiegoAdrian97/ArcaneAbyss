@@ -283,6 +283,12 @@ func _draw() -> void:
 		if focus == &"" or m.quest == focus:
 			var color := UiKit.FRACTURE.lightened(0.35) if m.kind == &"mision" else UiGlyphs.QUEST_GOLD
 			_label(_to_px(m.pos), 36.0 if not ring.is_empty() and m == ring else 14.0, m.label, Color(color, 0.75 if m.later else 1.0), m.quest == focus and not m.later)
+	if _dungeon.is_empty():
+		var valley := Continent.origin_of(&"valle")
+		var woods := _to_px(Vector2(valley.x-136,valley.z-196))
+		draw_circle(woods,94.0*s,Color(0.3,0.8,0.76,0.13))
+		UiGlyphs.mark(self,&"lugar",woods,8.0)
+		_label(woods,10.0,"Bosque de los Susurros",Color("98e0d7"), true)
 	for m in pois:
 		_label(_to_px(m.pos), 10.0, m.name, UiKit.BONE if focus == &"" else UiKit.ASH)
 

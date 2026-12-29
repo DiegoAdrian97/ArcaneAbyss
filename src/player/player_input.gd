@@ -45,6 +45,23 @@ func _ui_open() -> bool:
 func _unhandled_input(event: InputEvent) -> void:
 	if _ui_open() or player.combatant.benchmark_protected:
 		return
+	if not player.dead and player.discipline and (event.is_action_pressed(&"accion_clase") or event.is_action_pressed(&"elegir_forma")):
+		if event.is_action_pressed(&"accion_clase"):
+			player.discipline.requested = true
+		else:
+			player.discipline.cycle()
+		get_viewport().set_input_as_handled()
+		return
+	if player.head.third_person and event is InputEventMouseButton and event.pressed and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+			player.head.zoom_distance = clampf(player.head.zoom_distance + (-0.5 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 0.5),1.6,9.0)
+			get_viewport().set_input_as_handled()
+			return
+	if event.is_action_pressed(&"hombro") and player.head.third_person:
+		var side := player.head.shoulder
+		player.head.shoulder = 0.62 if side == 0 else (-0.62 if side > 0 else 0.0)
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed(&"cambiar_camara") and not player.dead:
 		player.head.third_person = not player.head.third_person
 		get_viewport().set_input_as_handled()

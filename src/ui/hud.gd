@@ -17,10 +17,10 @@ var _root: Control
 var _world: Control
 var _reticle: Control
 var _compass: Control
-var _health: UiBar
-var _mana: UiBar
-var _stamina: UiBar
-var _nums: Array[Label] = []
+var _vitals: HudVitals
+var _calm := HudCalma.new()
+## id de HudLayout -> contenedor a pantalla completa de ese bloque.
+var _holders: Dictionary[StringName, Control] = {}
 var _status_row: HBoxContainer
 var _status_sig := ""
 var _skills: Array[UiSkill] = []
@@ -42,22 +42,20 @@ var _prompt_text: Label
 var _subtitle: VBoxContainer
 var _captions: VBoxContainer
 var _hint: PanelContainer
-var _cards: VBoxContainer
+var _cards: HudTarjetas
 var _post: ShaderMaterial
 var _combatant: Combatant
 ## Age-based lifetimes: [control, seconds_left]
 var _fading: Array = []
-## {pos, text, color, size, t, drift}
-var _numbers: Array[Dictionary] = []
+var _numbers := HudNumeros.new()
 ## instance_id of Combatant -> seconds left visible
 var _seen: Dictionary = {}
 ## {kind, t}
 var _mark := {"kind": "", "t": 0.0}
-## {pos, t}
+## {pos, t, blocked, power}
 var _from: Array[Dictionary] = []
 var _lost: Dictionary = {}
 var _hurt := 0.0
-var _land: Control ## cartel de región a la vista
 var _focus_target: Node
 ## Lugares marcados ahora: {place, kind: mision|entrega|ofrece, followed}. Los comparten brújula, marcas y radar.
 var _goals: Array[Dictionary] = []
@@ -76,14 +74,15 @@ func _ready() -> void:
 	b.subtitle.connect(_on_subtitle)
 	b.tutorial_hint.connect(_on_hint)
 	b.item_looted.connect(func(it: ItemInstance) -> void:
+		_calm.poke()
 		pickup(it.display_name() + (" ×%d" % it.count if it.count > 1 else ""), UiKit.RARITY.get(it.rarity, UiKit.BONE), it))
 	b.resource_changed.connect(_on_resource)
 	b.quest_started.connect(func(i: StringName) -> void:
-		_quest_notice("Misión nueva", i)
+		_cards.push({"quest": i, "done": false})
 		_refresh_quests())
 	b.quest_updated.connect(func(_i: StringName) -> void: _refresh_quests())
 	b.quest_completed.connect(func(i: StringName) -> void:
-		_quest_notice("Misión completada", i)
+		_cards.push({"quest": i, "done": true})
 		if i == &"m5_custodio" and not RegionDefinition.playable(&"ciudad"):
 			_card("Fin del Acto I", "La historia sigue en la Ciudad de las Agujas, en una próxima versión. En Rescoldo te quedan encargos y contratos.", UiKit.BRASS)
 		_refresh_quests())
@@ -99,7 +98,10 @@ func _ready() -> void:
 		if m:
 			_card(m.display_name, m.description, UiKit.FRACTURE))
 	b.region_entered.connect(region_card)
-	b.loadout_changed.connect(_refresh_skills)
+	b.talents_changed.connect(_refresh_skills)
+	b.loadout_changed.connect(func() -> void:
+		_calm.poke()
+		_refresh_skills())
 	b.rune_unlocked.connect(func(id: StringName) -> void:
 		var r := Database.get_def(&"rune", id) as RuneDefinition
 		if r:
@@ -109,6 +111,7 @@ func _ready() -> void:
 	SettingsService.changed.connect(_on_settings)
 	for it: ItemInstance in GameSession.character.inventory: # partidas de antes de los accesos rápidos
 		InventoryService.fill_quick(it.base_id)
+	resized.connect(_apply_layout)
 	_refresh_quests()
 
 func _on_settings(_s: StringName, key: StringName) -> void:
@@ -117,10 +120,36 @@ func _on_settings(_s: StringName, key: StringName) -> void:
 	elif _s == &"gameplay":
 		_radar.apply()
 		_place_radar()
+		_apply_layout()
+		_calm.poke()
 		_refresh_quests()
 
 func _input(event: InputEvent) -> void:
 	_tips.input(event)
+	if wakes(event):
+		_calm.poke()
+
+## Caminar y mirar no despiertan el HUD; cualquier otra tecla o botón sí.
+static func wakes(event: InputEvent) -> bool:
+	if not (event is InputEventKey or event is InputEventMouseButton) or not event.is_pressed() or event.is_echo():
+		return false
+	for a: StringName in [&"mover_adelante", &"mover_atras", &"mover_izquierda", &"mover_derecha", &"saltar", &"correr"]:
+		if event.is_action(a):
+			return false
+	return true
+
+## Un bloque movible: a pantalla completa, para que lo de adentro siga anclado como siempre.
+func _block(id: StringName) -> Control:
+	var c := Control.new()
+	c.name = id
+	c.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(c)
+	_holders[id] = c
+	return c
+
+func _apply_layout() -> void:
+	for id: StringName in _holders:
+		HudLayout.apply(_holders[id], id, size)
 
 func _place_radar() -> void:
 	var d := _radar.diameter()
@@ -175,8 +204,11 @@ func _build() -> void:
 	for c in get_children():
 		remove_child(c)
 		c.queue_free()
+	var waiting: Array[Dictionary] = []
+	if _cards:
+		waiting = _cards.queue
+	_holders.clear()
 	_skills.clear()
-	_nums.clear()
 	_fading.clear()
 	_status_sig = ""
 	theme = UiKit.theme()
@@ -193,9 +225,11 @@ func _build() -> void:
 	_place(_world, PRESET_FULL_RECT, Rect2())
 	_reticle = _layer(_draw_reticle)
 	_place(_reticle, PRESET_CENTER, Rect2())
+	_root = _block(&"brujula")
 	_compass = _layer(_draw_compass)
 	_place(_compass, PRESET_CENTER_TOP, Rect2(-380, 18, 760, 64))
 
+	_root = _block(&"vitales")
 	var vitals := UiKit.vbox(4)
 	var quick := UiKit.hbox(8)
 	quick.name = "consumibles"
@@ -204,53 +238,43 @@ func _build() -> void:
 	vitals.add_child(quick)
 	_status_row = UiKit.hbox(8)
 	vitals.add_child(_status_row)
-	_health = UiBar.new(UiKit.HEALTH, Vector2(440, 26), 4.0)
-	_mana = UiBar.new(UiKit.MANA, Vector2(390, 19), 4.0)
-	_stamina = UiBar.new(UiKit.STAMINA, Vector2(340, 13), 1.0)
-	for bar: UiBar in [_health, _mana, _stamina]:
-		var row := UiKit.hbox(10)
-		bar.size_flags_vertical = SIZE_SHRINK_CENTER
-		row.add_child(bar)
-		var n := UiKit.label("", 19 if bar != _health else 22, UiKit.BONE, UiKit.bold())
-		_shadow(n)
-		if bar == _stamina:
-			n.visible = false
-		row.add_child(n)
-		_nums.append(n)
-		vitals.add_child(row)
-	_place(vitals, PRESET_BOTTOM_LEFT, Rect2(44, -44, 0, 0), GROW_DIRECTION_END, GROW_DIRECTION_BEGIN)
+	_vitals = HudVitals.new()
+	vitals.add_child(_vitals)
+	_place(vitals, PRESET_BOTTOM_LEFT, Rect2(44, -36, 0, 0), GROW_DIRECTION_END, GROW_DIRECTION_BEGIN)
 
+	_root = _block(&"tecnicas")
 	var skills := UiKit.hbox(14)
 	for i in SLOTS.size():
-		if i == 2:
-			skills.add_child(UiKit.spacer(Vector2(20, 1)))
 		var s := UiSkill.new(78.0 if i < 2 else 68.0)
 		s.size_flags_vertical = SIZE_SHRINK_END
 		s.key_text = UiKit.key_label(ACTION_OF[SLOTS[i]])
+		s.draw.connect(_draw_skill_extra.bind(s))
 		_skills.append(s)
 		skills.add_child(s)
-	skills.add_child(UiKit.spacer(Vector2(26, 1)))
 	_ultimate = _layer(_draw_ultimate)
 	_ultimate.custom_minimum_size = Vector2(96, 96 + UiKit.fs(20) + 6)
 	_ultimate.size_flags_vertical = SIZE_SHRINK_END
 	skills.add_child(_ultimate)
 	_place(skills, PRESET_CENTER_BOTTOM, Rect2(40, -30, 0, 0), GROW_DIRECTION_BOTH, GROW_DIRECTION_BEGIN)
 
+	_root = self
 	_boss_box = UiKit.vbox(2)
 	_place(_boss_box, PRESET_CENTER_TOP, Rect2(-450, 96, 900, 0))
 	_tracker = HudMision.new()
-	add_child(_tracker)
+	_block(&"mision").add_child(_tracker)
 	_radar = HudRadar.new()
 	_radar.goals = _goals
+	_root = _block(&"radar")
 	_place(_radar, PRESET_BOTTOM_RIGHT, Rect2())
 	_radar.apply()
 	_place_radar()
+	_root = self
 	_toasts = UiKit.vbox(8)
 	_place(_toasts, PRESET_TOP_LEFT, Rect2(44, 36, 420, 0))
 	_feed = UiKit.vbox(6)
 	_feed.alignment = BoxContainer.ALIGNMENT_END
 	# Abajo a la izquierda, sobre las barras: la esquina derecha es del radar.
-	_place(_feed, PRESET_BOTTOM_LEFT, Rect2(44, -230, 476, 0), GROW_DIRECTION_END, GROW_DIRECTION_BEGIN)
+	_place(_feed, PRESET_BOTTOM_LEFT, Rect2(44, -330, 476, 0), GROW_DIRECTION_END, GROW_DIRECTION_BEGIN)
 
 	_prompt = PanelContainer.new()
 	_prompt.add_theme_stylebox_override(&"panel", UiInkBox.make(Color(UiKit.OBSIDIAN, 0.85), UiKit.BRASS, 18.0, 24.0))
@@ -275,10 +299,12 @@ func _build() -> void:
 	_hint = PanelContainer.new()
 	_hint.visible = false
 	_place(_hint, PRESET_CENTER_LEFT, Rect2(44, -210, 460, 0))
-	_cards = UiKit.vbox(10)
-	_place(_cards, PRESET_CENTER_TOP, Rect2(-500, 200, 1000, 0))
-	for n: Control in [vitals, skills, _toasts, _feed, _cards, voice, _boss_box]:
+	_cards = HudTarjetas.new()
+	_cards.queue = waiting
+	_place(_cards, PRESET_CENTER_TOP, Rect2(-500, 150, 1000, 0))
+	for n: Control in [vitals, skills, _toasts, _feed, voice, _boss_box]:
 		_ignore_mouse(n)
+	_apply_layout()
 	_refresh_skills()
 	_refresh_quests()
 	_tips.redraw()
@@ -321,7 +347,7 @@ func _on_focus(target: Node) -> void:
 
 func toast(text: String, kind: StringName = &"info") -> void:
 	# The reticle already says it where the player is looking.
-	if text == "Sin maná":
+	if text == "Sin " + String(SpellFactory.Kit.RESOURCES.get(GameSession.character.hero_class, "Maná")).to_lower():
 		no_mana()
 		return
 	var color: Color = {&"bien": UiKit.GOOD, &"mal": UiKit.BAD, &"botin": UiKit.RARITY[&"raro"], &"mision": UiKit.BRASS}.get(kind, UiKit.BONE)
@@ -362,6 +388,7 @@ func _drop(c: Control) -> void:
 	c.queue_free()
 
 func _on_resource(id: StringName, _total: int, delta: int) -> void:
+	_calm.poke()
 	if delta > 0:
 		pickup(String(UiKit.RESOURCE_NAMES.get(id, id)).to_lower(), UiKit.BONE, null, id, delta)
 	elif delta < 0:
@@ -413,42 +440,21 @@ func _on_hint(id: StringName) -> void:
 	if text != "":
 		_tips.step(text, quest)
 
-func _card(head: String, text: String, color: Color) -> Control:
-	var box := UiKit.vbox(0)
-	var h := _text(head, 76, UiKit.BONE, UiKit.display(), HORIZONTAL_ALIGNMENT_CENTER)
-	box.add_child(h)
-	var rule := UiKit.rule(color)
-	rule.custom_minimum_size.x = 420
-	rule.size_flags_horizontal = SIZE_SHRINK_CENTER
-	box.add_child(rule)
-	if text != "":
-		box.add_child(_text(text, 25, UiKit.BONE, UiKit.italic(), HORIZONTAL_ALIGNMENT_CENTER))
-	_cards.add_child(box)
-	_expire(box, 4.5)
-	while _cards.get_child_count() > 2:
-		_drop(_cards.get_child(0) as Control)
-	return box
+func _card(head: String, text: String, color: Color) -> void:
+	_cards.push({"title": head, "line": text, "color": color})
 
 func region_card(id: StringName) -> void:
-	if is_instance_valid(_land) and not _land.is_queued_for_deletion(): # ir y venir por la frontera no apila carteles
-		_drop(_land)
 	var def := Database.get_def(&"region", id) as RegionDefinition
-	var levels := "Niveles %d a %d" % [def.level_min, def.level_max] if def else ""
-	levels += " · Botín según el nivel del enemigo"
-	_land = _card(def.display_name if def else UiKit.REGION_NAMES.get(id, String(id).capitalize()), levels, UiKit.BRASS)
-
-## Con un diálogo abierto el HUD está tapado y el aviso espera: aparece al cerrarlo.
-func _quest_notice(head: String, id: StringName) -> void:
-	var def := Database.get_def(&"quest", id) as QuestDefinition
-	if def:
-		toast("%s: %s" % [head, def.display_name], &"mision")
-		AudioService.play(&"mision_paso")
+	var levels := "Niveles %d a %d. " % [def.level_min, def.level_max] if def else ""
+	_cards.push({"region": id, "title": def.display_name if def else UiKit.REGION_NAMES.get(id, String(id).capitalize()),
+		"line": levels + "El botín depende del nivel del enemigo.", "color": UiKit.BRASS})
 
 func _refresh_quests() -> void:
 	_scan_goals()
 	_tracker.refresh()
 
 func _refresh_skills() -> void:
+	_ultimate.visible = GameSession.stats.has_flag(&"def_meteoritos")
 	var c := GameSession.character
 	var p := GameSession.player as Player
 	for i in _skills.size():
@@ -457,6 +463,7 @@ func _refresh_skills() -> void:
 		if i == 0 and is_instance_valid(p) and p.combat.loan != &"":
 			s.spell = SpellFactory.make_key(p.combat.loan, &"proyectil")
 		s.locked = (i == 1 and not GameSession.stats.has_flag(&"ranura_e")) or (i >= 2 and not GameSession.stats.has_flag(&"ranuras_rapidas"))
+		s.visible = not s.locked and s.spell != &"" # la barra crece a medida que se desbloquea
 
 func _spec(key: StringName) -> SpellSpec:
 	var p := String(key).split(".")
@@ -469,11 +476,13 @@ func _spec(key: StringName) -> SpellSpec:
 func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 	var mine: bool = is_instance_valid(hit.source) and hit.source.faction == Combatant.Faction.PLAYER
 	if target.faction == Combatant.Faction.PLAYER:
+		_calm.poke()
 		if r.final > 0.0:
-			_health.flash = 1.0
+			_vitals.hurt = 1.0
 			_hurt = 1.0
 		if is_instance_valid(hit.source) and hit.source != target:
-			_from.append({"pos": hit.source.world_position(), "t": 1.2, "blocked": r.blocked or r.parried})
+			_from.append({"pos": hit.source.world_position(), "t": 1.2, "blocked": r.blocked or r.parried,
+				"power": clampf(r.final / maxf(1.0, target.max_health()) * 5.0, 0.0, 1.0)})
 		if r.blocked or r.parried:
 			_mark = {"kind": "block", "t": 0.3}
 		return
@@ -484,16 +493,16 @@ func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 		_mark = {"kind": "kill" if r.killed else ("block" if r.blocked else ("crit" if r.crit else "hit")), "t": 0.45 if r.killed else 0.25}
 	if not SettingsService.get_value(&"gameplay", &"damage_numbers"):
 		return
-	var text := "Bloqueado" if r.blocked and r.final < 1.0 else ("Esquivado" if r.dodged else str(roundi(r.final)))
+	var blocked := r.blocked and r.final < 1.0
+	var text := "Bloqueado" if blocked else ("Esquivado" if r.dodged else str(roundi(r.final)))
+	var element: StringName = &"escudo" if blocked else hit.element
 	var color: Color = UiKit.ELEMENT.get(hit.element, UiKit.BONE)
 	var ghost := target.get(&"owner_actor") as Espectro # muñecos y urnas no tienen dueño
 	if ghost and ghost.ethereal:
 		text += " etéreo"
 		color = Color(0.35, 0.8, 1.0)
-	_numbers.append({"pos": target.aim_point() + Vector3(randf_range(-0.25, 0.25), 0.4, randf_range(-0.25, 0.25)),
-		"text": text + ("!" if r.crit else ""), "color": color.lightened(0.25), "size": 40 if r.crit else (22 if hit.tags.has(&"dot") else 28), "t": 0.0})
-	if _numbers.size() > 40:
-		_numbers.pop_front()
+	_numbers.add(target.get_instance_id(), target.aim_point() + Vector3(0, 0.4, 0), r.final, text + ("!" if r.crit else ""),
+		element, color.lightened(0.25), r.crit, hit.tags.has(&"dot") and r.final >= 1.0)
 
 func _on_enemy_state(state: StringName, enemy: Node3D) -> void:
 	if state == &"ataque" and visible:
@@ -503,7 +512,8 @@ func _on_enemy_state(state: StringName, enemy: Node3D) -> void:
 
 func no_mana() -> void:
 	_mark = {"kind": "mana", "t": 0.5}
-	_mana.flash = 0.7
+	_vitals.flash = 1.0
+	_calm.poke()
 
 func _on_boss(boss: Node) -> void:
 	_boss = boss
@@ -546,6 +556,7 @@ func _process(delta: float) -> void:
 	if covered or get_tree().paused:
 		# El mundo sigue detrás de las pantallas: al volver no aparecen de golpe los golpes viejos. Los carteles sí esperan.
 		_numbers.clear()
+		_calm.poke()
 		_from.clear()
 		_hurt = 0.0
 		if is_instance_valid(_combatant) and _combatant.is_alive(): # gastar en un comercio no es perder
@@ -564,9 +575,7 @@ func _process(delta: float) -> void:
 		_seen[id] -= delta
 		if _seen[id] <= 0.0:
 			_seen.erase(id)
-	for n in _numbers:
-		n.t += delta
-	_numbers = _numbers.filter(func(n: Dictionary) -> bool: return n.t < 0.9)
+	_numbers.tick(delta)
 	for a in _from:
 		a.t -= delta
 	_from = _from.filter(func(a: Dictionary) -> bool: return a.t > 0.0)
@@ -580,24 +589,36 @@ func _process(delta: float) -> void:
 		_scan = 0.25
 		_refresh_quests()
 	_fit_tracker()
+	_cards.tick(delta)
+	# Mientras el cartel presenta la misión, el rastreador espera.
+	var presenting: bool = _cards.current.has("quest") and not _cards.current.get("done", false)
+	_tracker.modulate.a = move_toward(_tracker.modulate.a, 0.0 if presenting else 1.0, delta * 4.0)
+	_fade_calm(delta)
 	_world.queue_redraw()
 	_reticle.queue_redraw()
 	_compass.queue_redraw()
 	_ultimate.queue_redraw()
+
+func _fade_calm(delta: float) -> void:
+	var c := _combatant
+	var busy := GameSession.in_combat or is_instance_valid(_boss) or (c != null and c.health < c.max_health() * 0.35)
+	var a := _calm.tick(delta, busy, String(SettingsService.get_value(&"gameplay", &"hud_hide")))
+	for id: StringName in [&"vitales", &"tecnicas", &"radar"]:
+		_holders[id].modulate.a = a
 
 func _update_player(_delta: float) -> void:
 	_combatant = GameSession.player_combatant()
 	var c := _combatant
 	if c == null:
 		return
-	_health.set_value(c.health, c.max_health())
-	_mana.set_value(c.mana, c.max_mana())
-	_stamina.set_value(c.stamina, c.max_stamina())
-	_nums[0].text = "%d / %d" % [ceili(c.health), roundi(c.max_health())] + ("  escudo %d" % roundi(c.shield) if c.shield > 0.0 else "")
-	_nums[1].text = "%d / %d" % [floori(c.mana), roundi(c.max_mana())]
+	if _vitals.update(c):
+		_calm.poke()
 	var caster := GameSession.player.get_node_or_null(^"SpellCaster")
+	var chain: Dictionary = (caster as SpellCaster).chain_next() if caster is SpellCaster else {"idx": -1, "left": 0.0}
 	for i in _skills.size():
 		var s := _skills[i]
+		var next: bool = chain.idx > 0 and s.visible and SpellFactory.Kit.index(c.hero_class, s.spell) == chain.idx
+		s.set_meta(&"combo", chain.left if next else 0.0)
 		var spec := _spec(s.spell)
 		var cost: float = (caster as SpellCaster).cost_of(spec) if spec and caster is SpellCaster else 0.0
 		s.lacks_mana = cost > c.mana
@@ -607,7 +628,9 @@ func _update_player(_delta: float) -> void:
 		s.cost = roundi(cost)
 		if spec and caster and caster.has_method(&"cooldown_left"):
 			s.set_cooldown(float(caster.call(&"cooldown_left", s.spell)), spec.cooldown)
-	var sig := ""
+	var sig := "%d/%d" % [c.procs.get(&"resonancia", 0), c.procs.get(&"furia", 0)]
+	if c.clock < c.procs.get(&"velo_ninja", 0.0):
+		sig += "velo%d" % ceili(c.procs[&"velo_ninja"] - c.clock)
 	for id: StringName in c.statuses:
 		sig += "%s:%d " % [id, ceili(c.statuses[id].time)]
 	for id: StringName in GameSession.buffs:
@@ -629,6 +652,12 @@ func _refresh_statuses(c: Combatant) -> void:
 	for n in _status_row.get_children():
 		_status_row.remove_child(n)
 		n.queue_free()
+	if c.clock < c.procs.get(&"velo_ninja", 0.0):
+		_status_chip("Sigilo %d s" % ceili(c.procs[&"velo_ninja"] - c.clock), Color("ab98ff"), true)
+	if c.procs.has(&"furia"):
+		_status_chip("Impulso %d/3" % int(c.procs[&"furia"]), Color("ffa064"), true)
+	if c.procs.has(&"resonancia"):
+		_status_chip("Resonancia %d/4" % int(c.procs[&"resonancia"]), Color("bc85ff"), true)
 	for id: StringName in c.statuses:
 		var d := Database.get_def(&"status", id) as StatusDefinition
 		if d:
@@ -654,6 +683,24 @@ func _status_chip(text: String, color: Color, good: bool) -> void:
 	_status_row.add_child(box)
 
 # --- Drawing ---
+
+## Encima de cada casilla: la siguiente de la cadena late con su tecla y la cuenta, y destello al volver.
+func _draw_skill_extra(s: UiSkill) -> void:
+	var px := s.size.x
+	var c := Vector2(px / 2.0, px / 2.0)
+	var flashes := float(SettingsService.get_value(&"accessibility", &"flashes"))
+	if s.ready_flash > 0.0:
+		s.draw_circle(c, px / 2.0 - 3.0, Color(1, 1, 1, s.ready_flash * s.ready_flash * 0.6 * flashes))
+	var left := float(s.get_meta(&"combo", 0.0))
+	if left <= 0.0:
+		return
+	var beat := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.012)
+	var color := UiGlyphs.QUEST_GOLD
+	s.draw_arc(c, px / 2.0 + 4.0 + beat * 5.0, 0, TAU, 48, Color(color, 0.35 + 0.35 * beat), 3.0, true)
+	s.draw_arc(c, px / 2.0 + 1.0, -PI / 2.0, -PI / 2.0 + TAU * left, 48, color, 6.0, true)
+	var tag := Rect2(c.x - 34.0, -46.0 - beat * 4.0, 68.0, 32.0)
+	s.draw_rect(tag, color)
+	s.draw_string(UiKit.bold(), Vector2(tag.position.x, tag.position.y + 23.0), s.key_text, HORIZONTAL_ALIGNMENT_CENTER, tag.size.x, UiKit.fs(20), UiKit.OBSIDIAN)
 
 func _draw_reticle() -> void:
 	var c := _reticle
@@ -683,9 +730,10 @@ func _draw_reticle() -> void:
 		"mana":
 			var x := sin(t * 60.0) * 5.0
 			for i in 6:
-				c.draw_arc(Vector2(x, 0), 24.0, i * TAU / 6.0, i * TAU / 6.0 + 0.55, 6, UiKit.MANA.lightened(0.3), 3.0, true)
-			c.draw_string_outline(UiKit.bold(), Vector2(-100, 54), "Sin maná", HORIZONTAL_ALIGNMENT_CENTER, 200, UiKit.fs(21), 7, UiKit.OBSIDIAN)
-			c.draw_string(UiKit.bold(), Vector2(-100, 54), "Sin maná", HORIZONTAL_ALIGNMENT_CENTER, 200, UiKit.fs(21), UiKit.MANA.lightened(0.4))
+				c.draw_arc(Vector2(x, 0), 24.0, i * TAU / 6.0, i * TAU / 6.0 + 0.55, 6, HudVitals.color_of(GameSession.character.hero_class).lightened(0.3), 3.0, true)
+			var msg := "Sin " + String(SpellFactory.Kit.RESOURCES.get(GameSession.character.hero_class, "Maná")).to_lower()
+			c.draw_string_outline(UiKit.bold(), Vector2(-120, 54), msg, HORIZONTAL_ALIGNMENT_CENTER, 240, UiKit.fs(21), 7, UiKit.OBSIDIAN)
+			c.draw_string(UiKit.bold(), Vector2(-120, 54), msg, HORIZONTAL_ALIGNMENT_CENTER, 240, UiKit.fs(21), HudVitals.color_of(GameSession.character.hero_class).lightened(0.4))
 	var cam := get_viewport().get_camera_3d()
 	for a in _from:
 		if cam == null:
@@ -693,8 +741,14 @@ func _draw_reticle() -> void:
 		var local: Vector3 = cam.global_transform.affine_inverse() * (a.pos as Vector3)
 		var ang := atan2(local.z, local.x)
 		var color := Color(UiKit.BRASS if a.blocked else Color("e0453a"), minf(1.0, a.t))
-		c.draw_arc(Vector2.ZERO, 150.0, ang - 0.32, ang + 0.32, 20, color, 7.0, true)
-		c.draw_arc(Vector2.ZERO, 162.0, ang - 0.14, ang + 0.14, 10, color, 3.0, true)
+		var fat := 8.0 + 12.0 * float(a.power)
+		c.draw_arc(Vector2.ZERO, 150.0, ang - 0.34, ang + 0.34, 24, Color(UiKit.OBSIDIAN, color.a * 0.7), fat + 5.0, true)
+		c.draw_arc(Vector2.ZERO, 150.0, ang - 0.34, ang + 0.34, 24, color, fat, true)
+		# Punta que señala de dónde vino.
+		var out := Vector2.from_angle(ang)
+		var side := out.orthogonal() * (18.0 + 10.0 * float(a.power))
+		var base := out * (152.0 + fat / 2.0)
+		c.draw_colored_polygon(PackedVector2Array([base + side, base + out * (26.0 + 18.0 * float(a.power)), base - side]), color)
 
 func _draw_ultimate() -> void:
 	var u := _ultimate
@@ -822,6 +876,10 @@ func _draw_world() -> void:
 			c.draw_line(at + Vector2(-w / 2 - 2, 12), at + Vector2(w / 2 - 16, 12), UiKit.BRASS, 1.5)
 			UiGlyphs.diamond(c, at + Vector2(-w / 2 - 12, 4), 7.0, UiKit.RARITY[&"raro"])
 		var title := "%s  nv. %d" % [def.display_name if def else "Enemigo", cb.level]
+		if GameSession.character.hero_class == "Asesino":
+			var attacker := GameSession.player_combatant()
+			if attacker and cb.clock < cb.procs.get(StringName("corte_fin_%d" % attacker.uid), 0.0):
+				title += "  ◆ %d/3" % int(cb.procs.get(StringName("corte_%d" % attacker.uid), 0))
 		var y := at.y - 10.0
 		if elite:
 			var names := ", ".join(PackedStringArray(affixes.map(func(a: Variant) -> String: return String(a).capitalize())))
@@ -830,14 +888,7 @@ func _draw_world() -> void:
 		_world_text(title, Vector2(at.x, y), 20, UiKit.BONE)
 	if SettingsService.get_value(&"gameplay", &"quest_markers"):
 		_draw_marks(cam)
-	for n in _numbers:
-		var pos: Vector3 = n.pos
-		if cam.is_position_behind(pos):
-			continue
-		var t: float = n.t
-		var at := cam.unproject_position(pos) + Vector2(0, -70.0 * t + 40.0 * t * t)
-		var pop := 1.0 + maxf(0.0, 0.12 - t) * 3.0
-		_world_text(n.text, at, int(n.size * pop), Color(n.color, clampf((0.9 - t) * 4.0, 0.0, 1.0)), UiKit.bold())
+	_numbers.draw(c, cam)
 
 ## Marcas sobre la gente y sobre el objetivo seguido. Fuera de pantalla no se dibuja nada.
 func _draw_marks(cam: Camera3D) -> void:

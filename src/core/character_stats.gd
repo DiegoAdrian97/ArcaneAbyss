@@ -8,9 +8,26 @@ const BASE := {
 	&"vel_mov": 100.0, &"vel_ataque": 100.0, &"vel_lanzamiento": 100.0, &"bloqueo_pct": 40.0, &"dano_arma": 6.0,
 }
 
+const LEGACIES := [
+	["Sin legado",0,&"",0.0],
+	["Caminante · +5 % de movimiento",1,&"vel_mov",5.0],
+	["Buscador · +8 de hallazgo mágico",2,&"hallazgo_magico",8.0],
+	["Vigía · +15 de resistencia máxima",3,&"resistencia_max",15.0],
+	["Custodio · +8 % de resistencia al control",5,&"res_control",8.0]
+]
+
+static func legacy_unlocked(c: CharacterState,index: int) -> bool:
+	return c.level >= Formulas.MAX_LEVEL and index>=0 and index<LEGACIES.size() and int(c.stats_log.get(&"renombre",0))>=int(LEGACIES[index][1])*10000
+
 static func build(c: CharacterState, out: StatBlock = null) -> StatBlock:
 	var s := out if out else StatBlock.new()
 	s.clear()
+	var legacy := int(c.stats_log.get(&"legado",0))
+	if legacy>0 and legacy_unlocked(c,legacy):
+		s.add_mod(&"legado",LEGACIES[legacy][2],LEGACIES[legacy][3])
+	var discipline := SpellFactory.Kit.passives(c.hero_class, c.level)
+	for stat: StringName in discipline:
+		s.add_mod(&"disciplina", stat, discipline[stat])
 	for k: StringName in BASE:
 		s.set_base(k, BASE[k])
 	s.set_base(&"vida_max", Formulas.BASE_LIFE + Formulas.LIFE_PER_LEVEL * (c.level - 1))
@@ -70,7 +87,7 @@ static func _equipment(c: CharacterState, s: StatBlock) -> void:
 			# El bloqueo del escudo reemplaza al del arma.
 			if st == &"bloqueo_pct" and slot == &"arma_secundaria":
 				s.set_base(&"bloqueo_pct", 0.0)
-			s.add_mod(src, st, totals[st])
+			s.add_mod(src, st, float(totals[st]) * (0.35 if slot == &"arma_secundaria" and st == &"dano_arma" else 1.0))
 		var leg := it.legendary()
 		if leg:
 			for f: StringName in leg.flags:

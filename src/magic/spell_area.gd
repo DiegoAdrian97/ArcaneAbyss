@@ -59,7 +59,27 @@ static func cast(source: Combatant, s: SpellSpec, at: Vector3, dir: Vector3) -> 
 	var hooks := LegendaryHooks.of(source)
 	if hooks:
 		hooks.setup_area(a)
+	match s.technique:
+		"trap":
+			a.mode = &"trap"
+			a.left = 9.0
+			a.tick = 0.15
+		"collapse":
+			a.mode = &"singularity"
+			a.left = 2.0
+			a.well_radius = a.radius * (2.4 if s.path == "Gravitatorio" else 1.6)
+			a.well_strength = 6.0
+			a.tick = 0.3
+			a.mult = 0.0
+		"ring":
+			a.mode = &"zone"
+		"nova":
+			if s.combo == "stream":
+				a._echoes.append({"t": 0.55, "m": 0.5})
+				a.left = 0.9
 	a._enter(at, dir)
+	if a.mode == &"trap":
+		a.add_to_group(&"ninja_traps")
 	return a
 
 static func puddle(source: Combatant, s: SpellSpec, at: Vector3) -> SpellArea:
@@ -102,6 +122,7 @@ func _enter(at: Vector3, dir: Vector3) -> void:
 	add_to_group(&"spell_areas")
 	SpellVfx.effects_root().add_child(self)
 	global_position = at
+	SpellVfx.Art.play(spec,at+Vector3.UP*0.12,Vector3.DOWN,"zone",maxf(0.4,radius*0.9))
 	if mode == &"wall":
 		_build_wall(dir)
 	elif mode == &"singularity":
@@ -180,12 +201,38 @@ func around(from: Vector3, to: Vector3, body_radius: float) -> Vector3:
 func _physics_process(delta: float) -> void:
 	step(delta)
 
+func trigger_trap(remote: bool) -> void:
+	if mode != &"trap" or is_queued_for_deletion():
+		return
+	mode = &"spent"
+	remove_from_group(&"ninja_traps")
+	if caster and not caster.dead:
+		var reach := radius * (1.4 if remote else 1.0)
+		SpellEffects.explosion(caster, faction, spec, global_position, reach, 1.6)
+	finish()
+
 func step(delta: float) -> void:
 	if is_queued_for_deletion():
 		return
 	if not is_instance_valid(caster):
 		caster = null
 	_clock += delta
+	if spec.technique == "ring" or mode == &"trap" or spec.technique == "collapse":
+		if not caster or caster.dead:
+			finish()
+			return
+		if spec.technique == "ring":
+			global_position = caster.world_position()
+	if mode == &"trap":
+		left -= delta
+		_acc += delta
+		if left <= 0.0:
+			finish()
+		elif _clock >= 0.5 and _acc >= tick:
+			_acc = 0.0
+			if not MagicUtil.hostiles(faction, global_position, radius * 0.6).is_empty():
+				trigger_trap(false)
+		return
 	for e: Dictionary in _echoes.duplicate():
 		e.t -= delta
 		if e.t <= 0.0:
@@ -209,6 +256,8 @@ func step(delta: float) -> void:
 			_pulse()
 	left -= delta
 	if left <= 0.0001 and _echoes.is_empty():
+		if spec.technique == "collapse":
+			_nova(1.0)
 		finish()
 
 func _nova(m: float) -> void:
@@ -231,6 +280,9 @@ func _nova(m: float) -> void:
 
 func _pulse() -> void:
 	var src: Combatant = caster if is_instance_valid(caster) else null
+	if src and spec.technique == "grove" and (spec.path == "Curación y Soporte" or spec.effect == "regen"):
+		for ally: Combatant in MagicUtil.allies(faction, global_position, radius).slice(0, 5):
+			ally.heal(ally.max_health() * 0.025 * tick)
 	var found := MagicUtil.hostiles(faction, global_position, radius)
 	var cap := spec.max_targets if spec.max_targets > 1 else 8
 	var opts := {"from": global_position, "pull_to": global_position, "knockback": 0.0}
@@ -253,6 +305,8 @@ func _pulse() -> void:
 			for c in found.slice(0, cap):
 				CombatResolver.apply_status(c, &"atraido", 0.4, well_strength, src, global_position)
 				if mult > 0.0:
+					if spec.key == &"" and spec.element in [&"electricidad", &"fuego"]:
+						opts["tags"] = [&"reflejo"]
 					SpellEffects.hit(src, spec, c, mult, opts)
 			MagicUtil.pull_bodies(self, global_position, radius, well_strength * 0.3)
 		_:

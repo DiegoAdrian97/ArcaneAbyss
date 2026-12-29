@@ -27,6 +27,8 @@ const SCHOOL_ELEMENT := {
 var free_mode := false
 var cooldowns: Dictionary[StringName, float] = {}
 var recovery := 0.0
+var _last_element: StringName
+var _last_cast := -10.0
 var ult_charge := 0.0
 ## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
 var ultimate: Ultimate:
@@ -62,7 +64,168 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	step(delta)
 
+var _origin: Vector3
+var _stored := 0.0
+var _anchored := false
+var _expires := 0.0
+
+func _wears_prism() -> bool:
+	return not combatant.dead and combatant.stats.has_flag(&"cj_color_4") and GameSession.character.hero_class == "Arcano"
+
+func _check_resonance() -> void:
+	if _stored <= 0.0:
+		return
+	if combatant.clock >= _expires or not _wears_prism():
+		_stored = 0.0
+		combatant.procs.erase(&"resonancia")
+	elif combatant.world_position().distance_squared_to(_origin) > 4.0:
+		_anchored = false
+
+func _resonate(s: SpellSpec, at: Vector3) -> void:
+	if not s.resonance.erase("ready") or not _wears_prism() or s.damage <= 0.0:
+		return
+	_check_resonance()
+	if _stored == 0.0:
+		_origin = combatant.world_position()
+		_anchored = true
+	_stored += s.damage
+	_expires = combatant.clock + 8.0
+	var count := int(combatant.procs.get(&"resonancia", 0)) + 1
+	if count < 4:
+		combatant.procs[&"resonancia"] = float(count)
+		return
+	_burst.call_deferred(at, _stored * (0.75 if _anchored else 0.5))
+	_stored = 0.0
+	combatant.procs.erase(&"resonancia")
+
+func _burst(at: Vector3, power: float) -> void:
+	if not is_inside_tree() or not is_instance_valid(combatant) or combatant.dead:
+		return
+	var burst := SpellSpec.new()
+	burst.element = &"arcano"
+	burst.form = &"area"
+	burst.color = Color("bc85ff")
+	burst.damage = power
+	SpellEffects.explosion(combatant, combatant.faction, burst, at, 5.0, 1.0, [], {"tags": [&"reflejo"]})
+
+var _last_pattern := ""
+const CHAIN_SECONDS := 6.0
+const RAGE_CALM := 8.0 ## Segundos sin golpes (dados o recibidos) antes de que la furia baje.
+const RAGE_FADE := 0.04 ## Parte del máximo que se pierde por segundo.
+var _chain := 0
+var _chain_end := 0.0
+var _path_step := 0
+var _path_until := 0.0
+var _path_key := ""
+
+func _sequence(s: SpellSpec, idx: int) -> void:
+	if not SpellFactory.Kit.FLOW.has(s.path) or s.role != combatant.hero_class:
+		_path_step = 0
+		return
+	var seq: Array = SpellFactory.Kit.GUIDE[s.path][2]
+	if _path_key != s.path or combatant.clock >= _path_until:
+		_path_step = 0
+	_path_key = s.path
+	_path_step = _path_step+1 if idx == seq[_path_step] else (1 if idx == seq[0] else 0)
+	_path_until = combatant.clock + 15.0
+	if _path_step == seq.size():
+		_path_step = 0
+		var reward: Array = SpellFactory.Kit.FLOW[s.path]
+		GameSession.add_buff(&"ritmo_clase",{reward[0]:float(reward[1])},6.0,s.path,1)
+
+
+## La técnica que sigue en la cadena: {idx (-1 = ninguna), left (fracción de tiempo que queda)}.
+func chain_next() -> Dictionary:
+	var left := _chain_end - combatant.clock if combatant else 0.0
+	if _chain <= 0 or left <= 0.0:
+		return {"idx": -1, "left": 0.0}
+	return {"idx": _chain, "left": clampf(left / CHAIN_SECONDS, 0.0, 1.0)}
+
+func _prepare_combo(s: SpellSpec) -> void:
+	var c := combatant
+	s.victims = {}
+	if _is_player() and not s.basic:
+		var idx := SpellFactory.Kit.index(s.role, s.key)
+		_sequence(s,idx)
+		if c.clock > _chain_end or idx != _chain:
+			_chain = 0
+		if idx == 3:
+			_chain = 3
+		if idx == _chain:
+			_chain += 1
+			_chain_end = c.clock + CHAIN_SECONDS
+			if _chain == 6:
+				_chain = 0
+				GameSession.add_buff(&"impulso", {&"vel_mov": 15.0, &"vel_ataque": 20.0, &"vel_lanzamiento": 20.0}, 6.0, "Impulso", 1)
+			elif _chain == 3:
+				if GameSession.flag(&"hecho_8", false):
+					s.damage *= 1.25
+					EventBus.toast.emit("Remate del maestro", &"bien")
+				_chain = 0
+				GameSession.add_buff(&"cadencia", {&"dano_total_pct": 15.0}, 5.0, "Cadencia", 1)
+	match s.role:
+		"Guerrero":
+			if s.technique in ["slash", "stun"] and c.clock < c.procs.get(&"replica", 0.0):
+				s.damage *= 2.0 if s.path == "Centinela" else 1.5
+				c.procs.erase(&"replica")
+			if s.technique == "guard":
+				c.procs[&"guardia"] = c.clock + 4.0
+			elif s.technique in ["stun", "quake", "ring"]:
+				var rage := int(c.procs.get(&"furia", 0)) if c.clock < c.procs.get(&"furia_fin", 0.0) else 0
+				c.procs.erase(&"furia")
+				if s.technique == "stun":
+					s.damage *= 1.0 + 0.25 * rage
+				elif s.technique == "quake":
+					s.radius *= 1.0 + 0.2 * rage
+				else:
+					s.tick = 0.45
+					s.duration = (4 + rage) * s.tick
+					s.damage *= 0.55
+		"Mentalista":
+			if s.technique == "mindguard":
+				c.procs[&"levitar"] = c.clock + 6.0
+			elif s.technique == "pulse" and c.clock < c.procs.get(&"levitar", 0.0):
+				s.combo = "lift"
+				c.procs.erase(&"levitar")
+		"Ninja":
+			if c.clock < c.procs.get(&"velo_ninja", 0.0):
+				if s.technique == "star":
+					s.count += 2
+					s.damage *= 0.75
+				elif s.technique == "ambush":
+					s.combo = "reset"
+		"Arcano":
+			if c.clock - _last_cast <= 6.0:
+				s.combo = _last_pattern
+				if s.technique == "orb" and s.combo == "chain":
+					s.count += 2
+					s.damage *= 0.7
+				elif s.technique == "chain" and s.combo == "orb":
+					s.jumps += 2
+			_last_pattern = s.technique
+
+func _rage(amount: int) -> void:
+	var c := combatant
+	var prior := int(c.procs.get(&"furia", 0)) if c.clock < c.procs.get(&"furia_fin", 0.0) else 0
+	c.procs[&"furia"] = float(mini(3, prior + amount))
+	c.procs[&"furia_fin"] = c.clock + 8.0
+
+var _mental_target: Combatant
+
 func step(delta: float) -> void:
+	_check_resonance()
+	if is_instance_valid(_mental_target) and combatant and not combatant.dead:
+		var foe := _mental_target
+		if not foe.dead and (foe.has_status(&"aturdido") or foe.has_status(&"atraido") or (foe.body() is Enemy and (foe.body() as Enemy).controlled())):
+			combatant.procs[&"mental_hold"] = combatant.clock + 0.1
+		else:
+			_mental_target = null
+	if combatant and combatant.procs.has(&"furia") and (combatant.dead or combatant.clock >= combatant.procs[&"furia_fin"]):
+		combatant.procs.erase(&"furia")
+	if combatant and combatant.hero_class == "Guerrero" and not combatant.dead and combatant.mana > 0.0 \
+			and combatant.clock - combatant.procs.get(&"golpe", 0.0) >= RAGE_CALM:
+		combatant.mana = maxf(0.0, combatant.mana - combatant.max_mana() * RAGE_FADE * delta)
+		combatant.resources_changed.emit()
 	recovery = maxf(0.0, recovery - delta)
 	for key: StringName in cooldowns.keys():
 		var before: float = cooldowns[key]
@@ -89,7 +252,10 @@ func cooldown_left(key: StringName) -> float:
 func cost_of(spec: SpellSpec) -> float:
 	if free_mode:
 		return 0.0
-	return hooks.cost_of(spec) if hooks else spec.cost
+	var base_cost := hooks.cost_of(spec) if hooks else spec.cost
+	if combatant and not spec.basic and not spec.physical and combatant.clock < combatant.procs.get(&"antimagia", 0.0):
+		return base_cost * 1.5
+	return base_cost
 
 ## "" = se puede lanzar.
 func can_cast(spec: SpellSpec) -> StringName:
@@ -98,6 +264,10 @@ func can_cast(spec: SpellSpec) -> StringName:
 	var c := combatant
 	if c == null or c.dead:
 		return &"muerto"
+	if spec.dash != Vector2.ZERO and c.body() is Player and not (c.body() as Player).can_dash():
+		return &"sin_apoyo"
+	if spec.technique != "" and c == GameSession.player_combatant() and not SpellFactory.Kit.allowed(GameSession.character, spec.key):
+		return &"tecnica_bloqueada"
 	if c.has_status(&"aturdido") or c.has_status(&"congelado"):
 		return &"aturdido"
 	if free_mode:
@@ -121,6 +291,31 @@ func cast(spec: SpellSpec, origin: Vector3, dir: Vector3, charge: float = 1.0) -
 	charge = minf(charge, affordable_charge(spec))
 	var cost := cost_of(spec) * Formulas.charge_cost(charge)
 	var s := hooks.modify(spec)
+	if s.role != "":
+		_prepare_combo(s)
+		if c.body() is Player and (c.body() as Player).body and not s.basic:
+			(c.body() as Player).body.technique(s)
+			(c.body() as Player).viewmodel.gesture(s)
+	if s.role == "Guerrero" and c.health < c.max_health() * 0.4:
+		s.damage *= 1.2
+		s.shield *= 1.3
+	if s.role == "Arcano":
+		if _is_player() and _wears_prism() and not s.basic and s.form != &"escudo":
+			s.resonance = {"ready": true}
+		if c.clock - _last_cast <= 6.0 and s.element != _last_element:
+			s.damage *= 1.2
+		_last_element = s.element
+		_last_cast = c.clock
+	if s.stealth > 0:
+		c.procs[&"velo_ninja"] = c.clock + s.stealth
+		if c.hero_class == "Ninja":
+			c.restore_mana(c.max_mana() * 0.18)
+	elif c.procs.has(&"velo_ninja") and s.technique != "trap":
+		if s.role == "Asesino" and s.technique in ["cut", "execute", "fang"] and c.clock < c.procs[&"velo_ninja"]:
+			s.damage *= 1.5
+		if s.effect == "ambush" and c.clock < c.procs[&"velo_ninja"]:
+			s.damage *= 4.0 if s.path == "Sombra" else 3.0
+		c.procs.erase(&"velo_ninja")
 	s.damage *= charge
 	s.shield *= charge
 	if c.gear:
@@ -145,9 +340,10 @@ func cast(spec: SpellSpec, origin: Vector3, dir: Vector3, charge: float = 1.0) -
 					_full_cooldown[variant_key] = 0.0
 		var speed := c.stats.get_stat(&"vel_lanzamiento")
 		recovery = BASE_RECOVERY * 100.0 / (speed if speed > 0.0 else 100.0)
+	SpellVfx.Art.play(s,origin+dir*0.94,dir,"cast",0.36 if s.physical else 0.24)
 	_launch(s, origin, dir)
 	var channeled := s.form == &"rayo" and s.modifier == &"persistencia"
-	if s.form != &"escudo" and not channeled:
+	if s.form != &"escudo" and not channeled and s.dash == Vector2.ZERO:
 		if c.stats.has_flag(&"lanzamiento_doble"):
 			_pending.append({"t": DOUBLE_DELAY, "spec": s, "origin": origin, "dir": dir})
 		if c.stats.has_flag(&"leg_mit_eco"):
@@ -155,7 +351,8 @@ func cast(spec: SpellSpec, origin: Vector3, dir: Vector3, charge: float = 1.0) -
 	hooks.on_cast(s)
 	_muzzle(s, origin)
 	MagicUtil.sfx("lanzar_%s" % s.element, origin)
-	EventBus.noise_made.emit(origin, 12.0, c.body())
+	if s.stealth <= 0.0 and c.clock >= c.procs.get(&"velo_ninja", 0.0):
+		EventBus.noise_made.emit(origin, 12.0, c.body())
 	EventBus.spell_cast.emit(s, c)
 	cast_done.emit(s)
 	return true
@@ -173,8 +370,74 @@ func _muzzle(s: SpellSpec, origin: Vector3) -> void:
 	SpellVfx.muzzle(s, mark)
 	mark.queue_free()
 
+func _bloom(s: SpellSpec) -> void:
+	var c := combatant
+	var allies := MagicUtil.allies(c.faction, c.world_position(), 12.0)
+	if not allies.has(c):
+		allies.append(c)
+	allies.sort_custom(func(a: Combatant, b: Combatant): return a.health / a.max_health() < b.health / b.max_health())
+	var ratio := 0.12 * SpellFactory.Kit.mastery(c.level)
+	if c.clock < c.procs.get(&"semilla", 0.0):
+		ratio *= 1.5
+		c.procs.erase(&"semilla")
+	if s.path == "Curación y Soporte":
+		ratio *= 1.4
+	for ally: Combatant in allies.slice(0, 5 if s.effect == "group" else 1):
+		var amount := ally.max_health() * ratio
+		if s.effect == "rescue" and ally.health < ally.max_health() * 0.35:
+			amount *= 2
+		ally.heal(amount)
+		if s.effect == "vigor":
+			ally.stamina = minf(ally.max_stamina(), ally.stamina + ally.max_stamina() * 0.25)
+			ally.resources_changed.emit()
+		if s.effect == "cleanse" or s.path == "Curación y Soporte":
+			for id in [&"congelado", &"aturdido", &"envenenado", &"quemado", &"sangrado", &"helado"]:
+				if ally.has_status(id):
+					ally.remove_status(id)
+					break
+		SpellVfx.heal_burst(ally.aim_point())
+
 func _launch(s: SpellSpec, origin: Vector3, dir: Vector3) -> void:
 	var c := combatant
+	if s.technique == "bloom":
+		_bloom(s)
+		return
+	if s.stealth > 0.0:
+		if s.path == "Maestro de ilusiones":
+			var clone := PlayerBody.new()
+			SpellVfx.effects_root().add_child(clone)
+			clone.global_position = c.world_position()
+			clone.set_look(GameSession.character.look)
+			clone.dress(GameSession.character.equipment)
+			clone.stand()
+			clone.create_tween().tween_callback(clone.queue_free).set_delay(3.0)
+			c.procs[&"sustitucion"] = c.clock + 3.0
+			for foe in MagicUtil.hostiles(c.faction, c.world_position(), 8.0).slice(0, 5):
+				if foe.body() is Enemy:
+					(foe.body() as Enemy).mind_control(false, clone.global_position)
+		if s.dash != Vector2.ZERO and c.body() is Player:
+			(c.body() as Player).start_dash(s.dash)
+		SpellVfx.pulse(s, c.world_position(), 2.5)
+		return
+	if s.technique == "bomb":
+		for area: SpellArea in get_tree().get_nodes_in_group(&"ninja_traps"):
+			if area.caster == c:
+				area.trigger_trap(true)
+	if s.technique in ["slash","stun","cut","execute","fang","ambush"]:
+		var front := Vector3(dir.x, 0, dir.z).normalized()
+		var count := 0
+		for foe in MagicUtil.hostiles(c.faction, c.world_position(), s.range):
+			var offset := foe.world_position() - c.world_position()
+			if front.dot(Vector3(offset.x, 0, offset.z).normalized()) < 0.5:
+				continue
+			if not EnemyFx.clear_line(get_viewport().world_3d, c.aim_point(), foe.aim_point()):
+				continue
+			SpellVfx.impact(s, foe.aim_point(), -front)
+			SpellEffects.hit(c, s, foe)
+			count += 1
+			if count >= (3 if s.technique in ["slash","stun"] else 1):
+				break
+		return
 	match s.form:
 		&"proyectil":
 			for i in maxi(1, s.count):
@@ -187,8 +450,10 @@ func _launch(s: SpellSpec, origin: Vector3, dir: Vector3) -> void:
 				# Sostenerlo suma daño, así que también suma maná.
 				if not free_mode and s.duration > 0.0:
 					ray.upkeep = s.spent * Formulas.CHARGE_COST * s.tick / s.duration
+					if s.combo == "ward":
+						ray.upkeep *= 0.5
 		&"area":
-			SpellArea.cast(c, s, aim_point(s, origin, dir), dir)
+			SpellArea.cast(c, s, c.world_position() if s.technique in ["quake","ring","roar"] else aim_point(s, origin, dir), dir)
 		&"escudo":
 			SpellShield.raise(c, s)
 
@@ -208,6 +473,11 @@ func stop_channel() -> void:
 
 # ---------------- Mantener: vista previa y sobrecarga ----------------
 
+var _preparation: VfxNode
+
+func _exit_tree() -> void:
+	cancel_hold()
+
 func begin_hold(spec: SpellSpec) -> StringName:
 	cancel_hold()
 	var reason := can_cast(spec)
@@ -220,6 +490,14 @@ func update_hold(origin: Vector3, dir: Vector3, delta: float) -> void:
 	if holding == null:
 		return
 	hold_time += delta
+	if holding.role != "" and not holding.basic:
+		if not is_instance_valid(_preparation):
+			_preparation = VfxNode.new()
+			SpellVfx.effects_root().add_child(_preparation)
+			SpellVfx.Art.attach(_preparation,holding,"charge",0.105)
+		_preparation.global_position = origin+dir*0.43
+		if dir.length_squared() > 0.001:
+			_preparation.global_basis = Basis.looking_at(dir.normalized(),Vector3.RIGHT if absf(dir.y)>0.98 else Vector3.UP).scaled(Vector3.ONE*(0.56+0.62*charge_ratio()))
 	if holding.form == &"area":
 		var wall: bool = holding.modifier == &"persistencia" \
 			and (SpellArea.SOLID_ELEMENTS.has(holding.element) or combatant.stats.has_flag(&"muro"))
@@ -270,6 +548,9 @@ func release(origin: Vector3, dir: Vector3) -> bool:
 	return cast(spec, origin, dir, m)
 
 func cancel_hold() -> void:
+	if is_instance_valid(_preparation):
+		_preparation.queue_free()
+	_preparation = null
 	holding = null
 	hold_time = 0.0
 	SpellVfx.release(_preview)
@@ -349,10 +630,56 @@ func dominant_element() -> StringName:
 			best = e
 	return best
 
+func _resource_hit(c: Combatant, target: Combatant, hit: HitInfo, r: HitResult) -> void:
+	if c.dead or not is_instance_valid(hit.source) or hit.tags.has(&"reflejo") or hit.tags.has(&"dot"):
+		return
+	var incoming := target == c
+	if not incoming and hit.source != c:
+		return
+	if not MagicUtil.hostile(hit.source.faction, target.faction):
+		return
+	if c.hero_class == "Guerrero":
+		c.procs[&"golpe"] = c.clock
+	if r.dodged and incoming and c.hero_class == "Ninja" and c.dodge_time > 0.0 and c.clock >= c.procs.get(&"ki_dodge", 0.0):
+		c.procs[&"ki_dodge"] = c.clock + 0.4
+		c.restore_mana(c.max_mana() * 0.24)
+	if r.final <= 0 or c.clock < c.procs.get(&"resource_hit", 0.0):
+		return
+	var gain := 0.0
+	match c.hero_class:
+		"Guerrero", "Druida":
+			gain = 0.08 if incoming else (0.1 if not hit.spell else 0.045)
+		"Ninja":
+			if not incoming and hit.spell and hit.spell.technique == "ambush":
+				gain = 0.15
+		"Asesino":
+			if not incoming and hit.spell and hit.spell.technique == "execute":
+				gain = 0.15
+		"Mentalista":
+			if not incoming and hit.spell and hit.spell.role == "Mentalista" and hit.spell.effect in ["lift","illusion","stun","push","pull"] and not target.boss and not r.killed:
+				gain = 0.09
+				_mental_target = target
+	if gain > 0:
+		c.procs[&"resource_hit"] = c.clock + 0.5
+		c.restore_mana(c.max_mana() * gain)
+
 func _on_damaged(target: Combatant, hit: HitInfo, result: HitResult) -> void:
 	var c := combatant
+	if c and c.hero_class != "":
+		_resource_hit(c, target, hit, result)
+	if c and target == c and c.clock < c.procs.get(&"guardia", 0.0) and not hit.tags.has(&"dot") and is_instance_valid(hit.source) and MagicUtil.hostile(c.faction, hit.source.faction) and result.final + result.absorbed > 0:
+		_rage(2)
 	if c == null or not is_instance_valid(hit.source) or hit.source != c or target == c or hit.tags.has(&"definitiva"):
 		return
+	if hit.spell and result.final > 0 and not hit.tags.has(&"dot") and MagicUtil.hostile(c.faction, target.faction):
+		_resonate(hit.spell, target.world_position())
+		if hit.spell.technique == "slash":
+			_rage(1)
+		if hit.spell.combo == "reset":
+			for k: StringName in cooldowns.keys():
+				var idx := SpellFactory.Kit.index("Ninja", k)
+				if idx >= 0 and SpellFactory.Kit.row("Ninja", idx)[6] == "star":
+					cooldowns.erase(k)
 	if ult_charge < 1.0 and not unlocked_ultimates().is_empty():
 		ult_charge = minf(1.0, ult_charge + result.final / (ULT_DAMAGE * MagicUtil.power(c)))
 		ultimate_charge_changed.emit(ult_charge)
@@ -360,9 +687,19 @@ func _on_damaged(target: Combatant, hit: HitInfo, result: HitResult) -> void:
 ## Los malditos por este lanzador dejan un ánima a su servicio.
 func _on_died(target: Combatant, hit: HitInfo) -> void:
 	var c := combatant
+	if c and c == target:
+		_last_cast = -10.0
+		_last_pattern = ""
+		_path_step = 0
+		_chain = 0
+		for id in [&"cambio",&"exceso",&"oso",&"pluma",&"guardia", &"replica", &"furia", &"levitar", &"velo_ninja"]:
+			c.procs.erase(id)
 	if c == null or c.dead or target == c or target.body() is SummonAlly or not MagicUtil.hostile(c.faction, target.faction):
 		return
 	var cursed_by_me: bool = target.has_status(&"maldito") and target.statuses[&"maldito"].source == c
+	if c.hero_class == "Asesino" and hit.source == c and c.clock >= c.procs.get(&"energy_kill", 0.0):
+		c.restore_mana(c.max_mana() * 0.16)
+		c.procs[&"energy_kill"] = c.clock + 1.0
 	var dark_blow: bool = hit.spell != null and hit.spell.element == &"oscuridad" and hit.source == c
 	if cursed_by_me or dark_blow:
 		SummonAlly.summon(c, target.world_position())

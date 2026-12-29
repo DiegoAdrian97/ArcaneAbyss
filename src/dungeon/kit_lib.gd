@@ -4,7 +4,7 @@ class_name KitLib
 
 const DIR := "res://assets/models/env/cripta/%s.glb"
 ## Material del kit que la librería compartida conoce con otro nombre.
-const ALIAS := {&"emisivo_arcano": &"runa", &"emisivo_fuego": &"brasa"}
+const ALIAS := {&"emisivo_arcano": &"runa", &"emisivo_fuego": &"llama"}
 
 static var _cache: Dictionary = {}
 

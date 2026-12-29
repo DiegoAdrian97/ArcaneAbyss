@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/item_definition.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+slot = &"arma_principal"
+category = &"daga"
+weapon_speed = 1.35
+reach = 1.75
+poise = 10.0
+level_req = 25
+base_stats = Dictionary[StringName, float]({&"dano_arma": 14.0})
+model_path = "res://assets/models/armas/daga.tscn"
+icon_path = "res://assets/textures/iconos/espada_hierro.png"
+id = &"daga_ceniza"
+display_name = "Colmillo de ceniza"
+description = "Exclusiva de Asesino. Hoja corta de ataque rápido."

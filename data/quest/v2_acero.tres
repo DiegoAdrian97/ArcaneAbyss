@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_v2_0"]
 script = ExtResource("2_paso")
 id = &"mineral"
-text = "Juntá mineral"
+text = "Juntá mineral de las vetas de la roca para que Bram tenga con qué forjar"
 type = &"collect"
 target = &"mineral"
 count = 12
@@ -14,7 +14,7 @@ count = 12
 [sub_resource type="Resource" id="Resource_v2_1"]
 script = ExtResource("2_paso")
 id = &"placas"
-text = "Sacales las placas a tres guardianes"
+text = "Sacales las placas a los guardianes del bosque, pegándoles en la espalda"
 type = &"kill"
 target = &"guardian"
 count = 3
@@ -23,7 +23,7 @@ hint = "El guardián es duro de frente. El núcleo está en la espalda."
 [sub_resource type="Resource" id="Resource_v2_2"]
 script = ExtResource("2_paso")
 id = &"elegir"
-text = "Elegí qué te forja Bram"
+text = "Elegí en la herrería qué te forja Bram"
 type = &"choice"
 options = Array[Dictionary]([{
 "effects": [{

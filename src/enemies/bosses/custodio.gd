@@ -84,5 +84,5 @@ func fire_rain(a: Dictionary) -> void:
 			"damage": attack_damage(a), "element": &"fuego", "delay": 0.9 + i * 0.15, "linger": 3.0,
 			"statuses": attack_statuses(a)}))
 	get_tree().create_timer(1.6, false, true).timeout.connect(func() -> void:
-		if fighting and phase == 3:
+		if fighting and phase >= 3:
 			open_window(3.0))

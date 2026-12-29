@@ -1,5 +1,59 @@
 class_name ViewmodelPoses
 extends RefCounted
+
+# Desplazamiento lateral hacia el centro, altura y extensión de cada gesto.
+const STROKES := {
+	"seed": Vector3(0.14,-0.09,0.64), "bloom": Vector3(0.2,0.04,0.48),
+	"bark": Vector3(0.24,-0.08,0.42), "grove": Vector3(0.15,-0.28,0.6), "roar": Vector3(-0.04,0.03,0.56),
+	"slash": Vector3(0.34, -0.12, 0.62), "quake": Vector3(0.19, -0.34, 0.64),
+	"guard": Vector3(0.22, -0.03, 0.48), "stun": Vector3(0.12, -0.22, 0.69),
+	"ring": Vector3(0.41, -0.02, 0.57), "cut": Vector3(0.25, -0.16, 0.68),
+	"ricochet": Vector3(0.30, -0.04, 0.64), "fang": Vector3(0.11, 0.02, 0.69),
+	"toxin": Vector3(0.17, -0.09, 0.61), "execute": Vector3(0.28, -0.26, 0.65),
+	"star": Vector3(0.31, -0.12, 0.62), "veil": Vector3(0.26, 0.02, 0.42),
+	"bomb": Vector3(0.1, 0.04, 0.63), "ambush": Vector3(0.18, -0.06, 0.71),
+	"trap": Vector3(0.09, -0.33, 0.60), "orb": Vector3(0.18, -0.1, 0.65),
+	"chain": Vector3(0.26, -0.06, 0.67), "ward": Vector3(0.12, 0.03, 0.51),
+	"stream": Vector3(0.15, -0.12, 0.70), "nova": Vector3(-0.04, 0.07, 0.57),
+	"pulse": Vector3(0.14, -0.08, 0.69), "mind": Vector3(0.12, 0.09, 0.52),
+	"echo": Vector3(0.26, 0.01, 0.56), "mindguard": Vector3(0.22, 0.06, 0.44),
+	"collapse": Vector3(0.24, -0.24, 0.47)
+}
+static var gestures := {}
+
+static func lookup(clip: StringName) -> Dictionary:
+	return gestures.get(clip, CLIPS.get(clip, {}))
+
+static func gesture(s: SpellSpec, charging := false) -> StringName:
+	var prefix := "spell_charge_" if charging else "cast_"
+	if not STROKES.has(s.technique):
+		return StringName(prefix + String(s.element) if charging else CombatController.CAST_CLIPS % [s.element, s.form])
+	var clip := StringName(prefix + String(s.element) + "_" + String(s.key))
+	if gestures.has(clip):
+		return clip
+	var blade := s.technique in ["slash","quake","stun","ring","cut","fang","execute","ambush"]
+	var side := 1.0 if blade or s.role == "Ninja" else -1.0
+	var path: Vector3 = STROKES[s.technique]
+	var idx := int(String(s.key).get_slice("_", 2))
+	var tilt := (idx % 6 - 2.5) * 5.0 + floorf(idx / 6.0) * 0.8
+	var heavy := s.technique in ["quake", "stun", "execute", "nova", "collapse", "ring", "trap"]
+	var high := s.technique in ["quake","stun","execute","bomb","collapse"]
+	var start := Vector3(side * 0.32, 0.06 if high else -0.26, -0.38)
+	var end := Vector3(side * (0.29 - path.x), path.y + tilt * 0.002, -path.z)
+	var wind := Vector3(28 if high else -12, side * 20, side * (32 + tilt))
+	var strike := Vector3(-64 if blade else 14, -side * path.x * 85, side * (tilt - 24))
+	var grip := &"agarre" if blade else (&"apunta" if s.form == &"rayo" else &"abierta")
+	var keys := [[0.0, "out", null, null]]
+	if charging:
+		keys.append([1.0, "out", start, wind, grip])
+	else:
+		keys.append([0.12, "inout", start, wind, grip])
+		keys.append([0.36 if heavy else 0.28, "out", end, strike, grip])
+		keys.append([0.63, "inout", end + Vector3(-side * 0.035, -0.035, 0.055), strike * 0.8, grip])
+		keys.append([1.0, "inout", null, null])
+	gestures[clip] = {"hold": charging}
+	gestures[clip]["r" if side > 0 else "l"] = keys
+	return clip
 ## Tablas de animación en espacio de cámara (x derecha, y arriba, -z adelante).
 ## Mano: +Y es el eje del arma, -Z el filo/nudillos. Rotaciones en grados.
 ## Clave de clip: [t 0..1, curva, posición, rotación, dedos?]. Posición null = pose base del arma.
@@ -13,6 +67,20 @@ const BASE := {
 	&"varita": {"r": [Vector3(0.22, -0.22, -0.46), Vector3(-62, 14, 6), &"varita"], "l": [Vector3(-0.29, -0.37, -0.46), Vector3(20, -20, -25), &"relajada"]},
 	&"arco": {"r": [Vector3(0.22, -0.34, -0.40), Vector3(0, 0, 20), &"relajada"], "l": [Vector3(-0.19, -0.23, -0.56), Vector3(-6, 0, -22), &"agarre"]},
 }
+## Guardia propia de cada clase, sumada a la base. r/l: [metros, grados, dedos]; l solo si la mano está libre.
+## weight: cuánto pesa el arma al atrasarse; sway/bob: cuánto se mueve; breath: [rad/s, metros]; float: palmas que flotan.
+const STANCE := {
+	"Guerrero": {"r": [Vector3(0.015, -0.05, 0.02), Vector3(10, 0, 12)], "l": [Vector3(0.0, -0.02, 0.02), Vector3(8, 0, 0)], "weight": 1.5, "sway": 0.8, "bob": 1.15, "breath": Vector2(1.2, 0.005), "float": 0.0},
+	"Asesino": {"r": [Vector3(-0.03, -0.055, -0.02), Vector3(-34, 8, 14)], "l": [Vector3(0.03, -0.035, -0.02), Vector3(-34, -8, -14)], "weight": 0.7, "sway": 1.0, "bob": 0.8, "breath": Vector2(1.8, 0.003), "float": 0.0},
+	"Ninja": {"r": [Vector3(-0.14, 0.015, -0.04), Vector3(-16, -6, -22)], "l": [Vector3(0.13, 0.11, -0.06), Vector3(-10, 8, 0), &"agarre"], "weight": 0.8, "sway": 0.25, "bob": 0.35, "breath": Vector2(1.1, 0.0015), "float": 0.0},
+	"Arcano": {"r": [Vector3(0.0, 0.025, 0.0), Vector3(-6, 0, -4)], "l": [Vector3(0.05, 0.19, -0.07), Vector3(24, 24, 58), &"abierta"], "weight": 1.1, "sway": 0.6, "bob": 0.7, "breath": Vector2(1.0, 0.004), "float": 0.004},
+	"Mentalista": {"r": [Vector3(-0.02, 0.045, 0.0), Vector3(6, 0, -6), &"relajada"], "l": [Vector3(0.05, 0.17, -0.06), Vector3(30, 22, 44), &"abierta"], "weight": 0.8, "sway": 0.7, "bob": 0.3, "breath": Vector2(1.4, 0.004), "float": 0.016},
+	"Druida": {"r": [Vector3(0.02, -0.01, 0.0), Vector3(4, 0, 8)], "l": [Vector3(0.02, 0.11, -0.04), Vector3(16, 10, 22), &"garra"], "weight": 1.2, "sway": 1.8, "bob": 1.35, "breath": Vector2(0.9, 0.009), "float": 0.0},
+}
+const NO_STANCE := {"r": [Vector3.ZERO, Vector3.ZERO], "l": [Vector3.ZERO, Vector3.ZERO], "weight": 1.0, "sway": 1.0, "bob": 1.0, "breath": Vector2(1.6, 0.0035), "float": 0.0}
+## Cuánto pesa cada arma en la mano (atraso, retroceso y pausa de impacto).
+const WEIGHT := {&"daga": 0.6, &"katana": 0.9, &"espada": 1.0, &"mandoble": 1.8, &"baston": 1.3, &"varita": 0.6, &"arco": 1.0}
+
 const SHIELD := [Vector3(-0.34, -0.33, -0.54), Vector3(0, 32, -6), &"escudo"]
 
 ## La mano que no pega, mientras tanto, cubre la cara.
@@ -22,15 +90,17 @@ const GUARDIA_L := [[0, "out", null, null, &"punio"], [0.3, "out", Vector3(-0.16
 const A_MANO := {&"heavy_charge": &"punch_charge", &"heavy_release": &"punch_heavy", &"guard": &"guard_fists", &"parry": &"parry_fists"}
 
 const CLIPS := {
-	&"slash_1": {"r": [[0.0, "out", null, null], [0.24, "out", Vector3(0.40, -0.10, -0.46), Vector3(2, -25, -58)],
-		[0.38, "in", Vector3(0.12, -0.15, -0.60), Vector3(-72, -5, -20)], [0.52, "out", Vector3(-0.20, -0.25, -0.50), Vector3(-86, 55, 35)],
-		[0.66, "out", Vector3(-0.27, -0.29, -0.45), Vector3(-90, 75, 55)], [1.0, "inout", null, null]]},
-	&"slash_2": {"r": [[0.0, "out", null, null], [0.24, "out", Vector3(-0.14, -0.22, -0.48), Vector3(-30, 45, 70)],
-		[0.38, "in", Vector3(0.07, -0.17, -0.60), Vector3(-78, 5, 25)], [0.52, "out", Vector3(0.38, -0.14, -0.50), Vector3(-78, -55, -35)],
-		[0.66, "out", Vector3(0.44, -0.13, -0.45), Vector3(-68, -70, -55)], [1.0, "inout", null, null]]},
-	&"slash_3": {"r": [[0.0, "out", null, null], [0.27, "out", Vector3(0.20, 0.04, -0.42), Vector3(34, 6, 4)],
-		[0.40, "in", Vector3(0.13, -0.05, -0.60), Vector3(-50, 4, 6)], [0.52, "out", Vector3(0.07, -0.30, -0.54), Vector3(-108, 6, 4)],
-		[0.68, "out", Vector3(0.07, -0.35, -0.48), Vector3(-118, 8, 2)], [1.0, "inout", null, null]]},
+	&"slash_1": {"r": [[0.0, "out", null, null], [0.22, "out", Vector3(0.44, -0.07, -0.44), Vector3(8, -30, -62)],
+		[0.30, "inout", Vector3(0.46, -0.06, -0.43), Vector3(12, -34, -68)], [0.42, "in", Vector3(0.08, -0.14, -0.66), Vector3(-76, -5, -20)],
+		[0.55, "out", Vector3(-0.30, -0.26, -0.48), Vector3(-90, 62, 40)], [0.68, "out", Vector3(-0.38, -0.31, -0.42), Vector3(-94, 80, 60)], [1.0, "inout", null, null]]},
+	&"dual_cut": {"l": [[0.0, "out", null, null], [0.2, "out", Vector3(-0.40,-0.16,-0.40), Vector3(-20,55,-32)],
+		[0.48, "inout", Vector3(-0.04,-0.14,-0.72), Vector3(-76,12,-50)], [0.67, "out", Vector3(0.14,-0.22,-0.57), Vector3(-55,-45,-40)], [1.0, "inout", null, null]]},
+	&"slash_2": {"r": [[0.0, "out", null, null], [0.22, "out", Vector3(-0.24, -0.24, -0.46), Vector3(-30, 52, 76)],
+		[0.30, "inout", Vector3(-0.27, -0.25, -0.44), Vector3(-30, 56, 82)], [0.42, "in", Vector3(0.08, -0.14, -0.66), Vector3(-80, 5, 25)],
+		[0.55, "out", Vector3(0.45, -0.08, -0.50), Vector3(-72, -62, -40)], [0.68, "out", Vector3(0.50, -0.06, -0.44), Vector3(-60, -76, -60)], [1.0, "inout", null, null]]},
+	&"slash_3": {"r": [[0.0, "out", null, null], [0.24, "out", Vector3(0.20, 0.08, -0.42), Vector3(40, 6, 4)],
+		[0.34, "inout", Vector3(0.20, 0.11, -0.40), Vector3(52, 6, 4)], [0.45, "in", Vector3(0.11, -0.05, -0.68), Vector3(-55, 4, 6)],
+		[0.57, "out", Vector3(0.05, -0.33, -0.55), Vector3(-112, 6, 4)], [0.72, "out", Vector3(0.05, -0.38, -0.48), Vector3(-122, 8, 2)], [1.0, "inout", null, null]]},
 	&"heavy_charge": {"hold": true, "r": [[0.0, "out", null, null], [0.55, "out", Vector3(0.38, -0.05, -0.42), Vector3(8, -30, -52)],
 		[1.0, "out", Vector3(0.41, -0.02, -0.40), Vector3(20, -38, -66)]]},
 	&"heavy_release": {"r": [[0.0, "out", Vector3(0.41, -0.02, -0.40), Vector3(20, -38, -66)], [0.13, "out", Vector3(0.43, 0.01, -0.38), Vector3(28, -44, -74)],
@@ -205,7 +275,20 @@ const CLIPS := {
 		[0.55, "in", Vector3(0.18, -0.24, -0.60), Vector3(-70, 0, 15)], [1.0, "inout", null, null]]},
 	&"drink": {"l": [[0.0, "out", null, null], [0.35, "out", Vector3(-0.10, -0.19, -0.36), Vector3(0, -10, -20), &"agarre"],
 		[0.60, "inout", Vector3(-0.05, -0.12, -0.30), Vector3(65, -10, -30), &"agarre"], [0.78, "inout", Vector3(-0.05, -0.11, -0.30), Vector3(80, -10, -30), &"agarre"], [1.0, "inout", null, null]]},
-	&"pickup": {"add": true, "l": [[0.0, "out", Vector3.ZERO, Vector3.ZERO], [0.45, "out", Vector3(0.14, 0.16, -0.18), Vector3(-25, -20, 0), &"abierta"], [1.0, "inout", Vector3.ZERO, Vector3.ZERO]]},
+	# La mano baja, cierra y vuelve.
+	&"pickup": {"l": [[0.0, "out", null, null], [0.4, "out", Vector3(-0.08, -0.33, -0.60), Vector3(-50, -10, -30), &"abierta"],
+		[0.55, "inout", Vector3(-0.08, -0.35, -0.60), Vector3(-52, -10, -30), &"agarre"], [1.0, "inout", null, null]]},
+	&"door": {"l": [[0.0, "out", null, null], [0.35, "out", Vector3(-0.12, -0.14, -0.50), Vector3(30, -10, -20), &"abierta"],
+		[0.62, "in", Vector3(-0.08, -0.11, -0.72), Vector3(36, -10, -20), &"abierta"], [1.0, "inout", null, null]]},
+	&"chest_open": {"r": [[0.0, "out", null, null], [0.25, "out", Vector3(0.14, -0.28, -0.56), Vector3(-20, 10, 20), &"abierta"],
+		[0.4, "inout", Vector3(0.13, -0.29, -0.57), Vector3(-22, 10, 20), &"agarre"], [0.7, "out", Vector3(0.15, -0.07, -0.62), Vector3(20, 6, 16), &"abierta"], [1.0, "inout", null, null]],
+		"l": [[0.0, "out", null, null], [0.25, "out", Vector3(-0.14, -0.28, -0.56), Vector3(-20, -10, -20), &"abierta"],
+		[0.4, "inout", Vector3(-0.13, -0.29, -0.57), Vector3(-22, -10, -20), &"agarre"], [0.7, "out", Vector3(-0.15, -0.07, -0.62), Vector3(20, -6, -16), &"abierta"], [1.0, "inout", null, null]]},
+	# Apoyar la mano en el borde al pasar un obstáculo bajo.
+	&"vault": {"l": [[0.0, "out", null, null], [0.3, "out", Vector3(-0.22, -0.28, -0.50), Vector3(-70, 0, -10), &"abierta"],
+		[0.7, "inout", Vector3(-0.24, -0.38, -0.40), Vector3(-78, 0, -10), &"abierta"], [1.0, "inout", null, null]]},
+	&"land": {"add": true, "r": [[0.0, "out", Vector3.ZERO, Vector3.ZERO], [0.2, "out", Vector3(0.02, -0.13, 0.05), Vector3(-18, 0, 10)], [1.0, "inout", Vector3.ZERO, Vector3.ZERO]],
+		"l": [[0.0, "out", Vector3.ZERO, Vector3.ZERO], [0.2, "out", Vector3(-0.02, -0.13, 0.05), Vector3(-18, 0, -10)], [1.0, "inout", Vector3.ZERO, Vector3.ZERO]]},
 	&"equip": {"add": true, "r": [[0.0, "out", Vector3(0.05, -0.36, 0.06), Vector3(-45, 0, 25)], [0.8, "back", Vector3(0, 0.012, 0), Vector3(4, 0, -2)], [1.0, "inout", Vector3.ZERO, Vector3.ZERO]],
 		"l": [[0.0, "out", Vector3(-0.05, -0.36, 0.06), Vector3(-45, 0, -25)], [0.8, "back", Vector3(0, 0.012, 0), Vector3(4, 0, 2)], [1.0, "inout", Vector3.ZERO, Vector3.ZERO]]},
 	&"unequip": {"add": true, "hold": true, "r": [[0.0, "out", Vector3.ZERO, Vector3.ZERO], [1.0, "in", Vector3(0.05, -0.36, 0.06), Vector3(-45, 0, 25)]],

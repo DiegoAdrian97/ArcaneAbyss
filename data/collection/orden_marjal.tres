@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"orden_marjal"
+display_name = "Loto del marjal"
+description = "Región · marjal"
+gear = true
+kind = &"mezcla"
+min_level = 4
+pieces = Array[StringName]([&"orden_marjal_torso", &"orden_marjal_manos", &"orden_marjal_piernas", &"orden_marjal_botas"])
+bonuses = {2: {&"mana_max": 6.0}, 4: {&"vel_lanzamiento": 12.0}}
+texts = {2: "+6 de maná", 4: "+12 % de velocidad de lanzamiento"}

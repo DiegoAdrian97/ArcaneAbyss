@@ -6,12 +6,15 @@ const BOB_Y := 0.028
 const BOB_X := 0.018
 const SPRING := 190.0
 const DAMP := 20.0
-const HITSTOP_SCALE := 0.08
 
 ## Reducción de FOV al apuntar (grados), la fija CombatController.
 var aim_zoom := 0.0
 var third_person := false
 var _reach := 0.0
+var zoom_distance := 4.0
+var shoulder := 0.0
+var _side := 0.0
+var _framing := 0.0
 var _probe := SphereShape3D.new()
 
 var _prev := Vector3.ZERO
@@ -30,7 +33,8 @@ var _roll := 0.0
 var _bob := 0.0
 var _time := 0.0
 var _noise := FastNoiseLite.new()
-var _stopping := false
+var _hit_roll := 0.0
+var _pant := 0.0
 
 @onready var player: Player = get_parent() as Player
 @onready var camera: Camera3D = $Camera3D
@@ -46,10 +50,16 @@ func _ready() -> void:
 	EventBus.hit_stop.connect(_on_hit_stop)
 	player.landed.connect(func(speed: float) -> void: _dip_vel -= clampf(speed * 0.09, 0.2, 1.6))
 	player.dodged.connect(func() -> void: _fov_kick = 9.0)
+	player.skidded.connect(func(side: float) -> void:
+		_hit_roll += side * 0.035
+		_dip_vel -= 0.5)
 
-func _exit_tree() -> void:
-	if _stopping:
-		Engine.time_scale = 1.0
+## Golpe de frente: la cabeza se va atrás; de atrás, adelante; de costado, se ladea.
+func hit_from(local: Vector3, strength: float) -> void:
+	add_recoil(local.z * strength * 16.0, -local.x * strength * 7.0)
+	_hit_roll -= local.x * strength * 0.22
+	if local.z < -0.5:
+		_dip_vel -= strength * 3.0
 
 func snap() -> void:
 	_curr = player.global_position
@@ -112,12 +122,17 @@ func _process(delta: float) -> void:
 	var eye := player.riding.eye_height() if not player.dead else 0.35
 	_fov_extra = lerpf(_fov_extra, (0.0 if not player.sprinting else (3.0 if player.riding.active() and not player.riding.flying else 6.0)) - aim_zoom, 1.0 - exp(-9.0 * delta))
 	var pos := _prev.lerp(_curr, Engine.get_physics_interpolation_fraction())
+	# Agitado se respira con todo el cuerpo; herido, la vista se bambolea.
+	var tired := player.tiredness() * shake_scale
+	var hurt := (1.0 - smoothstep(0.1, 0.37, player.health_ratio())) * shake_scale
+	_pant += delta * lerpf(3.0, 7.0, tired)
+	_hit_roll *= exp(-7.0 * delta)
 	var basis_now := Basis.from_euler(Vector3(
-		player.look_pitch + deg_to_rad(_recoil.y) + shake.x,
+		player.look_pitch + deg_to_rad(_recoil.y) + shake.x + sin(_pant) * 0.006 * tired,
 		player.look_yaw + deg_to_rad(_recoil.x) + shake.y,
-		_roll + shake.z + (0.5 if player.dead else 0.0)))
+		_roll + shake.z + _hit_roll + sin(_time * 1.7) * 0.012 * hurt + (0.5 if player.dead else 0.0)))
 	var bob := basis_now.x * sin(phase) * BOB_X * _bob + Vector3.UP * (absf(cos(phase)) - 0.6) * BOB_Y * _bob
-	pos.y += _step_offset + _dip * 0.35 + player.riding.dip()
+	pos.y += _step_offset + _dip * 0.35 + player.riding.dip() + sin(_pant) * 0.012 * tired
 	var target_eye := lerpf(position.y - pos.y, eye, 1.0 - exp(-4.0 * delta)) if player.dead else eye
 	global_transform = Transform3D(basis_now, pos + Vector3.UP * target_eye + bob)
 	camera.fov = clampf(float(SettingsService.get_value(&"video", &"fov")) + _fov_extra + _fov_kick, 30.0, 120.0)
@@ -127,10 +142,15 @@ func _process(delta: float) -> void:
 # El origen de los ataques sigue en los ojos, incluso cuando la cámara retrocede.
 func _update_view(delta: float) -> void:
 	var offset := Vector3.ZERO
-	if third_person and not player.dead:
+	_framing = move_toward(_framing,1.0 if third_person else 0.0,delta*4.5)
+	_side = lerpf(_side,shoulder,1.0-exp(-10.0*delta))
+	if _framing > 0.0 and not player.dead:
 		var mounted := player.riding.active()
-		var length := 6.6 if mounted else (2.6 if aim_zoom > 0.0 else 4.0)
-		var arm := Vector3(0.0, 1.1 if mounted else 0.48, length)
+		var follow := zoom_distance + (2.6 if mounted else 0.0)
+		if mounted and player.riding.flying:
+			follow += clampf(player.velocity.length()/16.0,0.0,1.5)
+		var length := minf(follow,2.6) if aim_zoom > 0.0 and not mounted else follow
+		var arm := Vector3(_side,1.1 if mounted else 0.48,length)*smoothstep(0.0,1.0,_framing)
 		var query := PhysicsShapeQueryParameters3D.new()
 		_probe.radius = 0.22
 		query.shape = _probe
@@ -157,18 +177,14 @@ func _update_view(delta: float) -> void:
 	var close := offset == Vector3.ZERO
 	if player.body.first_person != close:
 		player.body.first_person = close
-		player.viewmodel.visible = close and not player.dead and not player.riding.active()
+		player.viewmodel.visible = close and not player.transformed() and not player.dead and not player.riding.active()
 
 func _on_shake(strength: float, seconds: float) -> void:
 	_trauma = clampf(maxf(_trauma, strength), 0.0, 1.0)
 	_trauma_decay = _trauma / maxf(seconds, 0.05)
 
+## Solo se frena la animación de las manos: el juego sigue a su ritmo.
 func _on_hit_stop(ms: int) -> void:
 	# null = ajuste todavía inexistente en SettingsService.
-	if _stopping or SettingsService.get_value(&"accessibility", &"hit_stop") == false:
-		return
-	_stopping = true
-	Engine.time_scale = HITSTOP_SCALE
-	await get_tree().create_timer(ms / 1000.0, true, false, true).timeout
-	Engine.time_scale = 1.0
-	_stopping = false
+	if SettingsService.get_value(&"accessibility", &"hit_stop") != false:
+		player.viewmodel.hit_stop(ms)

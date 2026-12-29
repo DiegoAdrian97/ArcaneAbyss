@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_a11_0"]
 script = ExtResource("2_paso")
 id = &"llegar"
-text = "Andá a la Aguja Caída, al sur de la muralla"
+text = "Andá a la Aguja Caída, al sur de la muralla, para ver por qué zumba"
 type = &"reach"
 target = &"aguja_caida"
 marker = &"aguja_caida"
@@ -14,7 +14,7 @@ marker = &"aguja_caida"
 [sub_resource type="Resource" id="Resource_a11_1"]
 script = ExtResource("2_paso")
 id = &"corazon"
-text = "Apagá el corazón de la aguja"
+text = "Apagá el corazón de la Aguja Caída antes de que el zumbido crezca"
 type = &"interact"
 target = &"corazon_aguja"
 effects = Array[Dictionary]([{
@@ -28,7 +28,7 @@ marker = &"aguja_caida"
 [sub_resource type="Resource" id="Resource_a11_2"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Lázaro"
+text = "Volvé con Lázaro y contale que la aguja se calló"
 type = &"interact"
 target = &"charla_erudito_caida"
 marker = &"erudito"

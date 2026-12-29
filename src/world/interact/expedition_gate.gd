@@ -28,6 +28,19 @@ func _use(_player: Node) -> bool:
 		"modificadores": Database.all(&"modifier"), "profundidad_max": GameSession.world.max_depth + 1})
 	return true
 
-func begin(stratum: StringName, depth: int, modifiers: Array) -> void:
+func begin(stratum: StringName, depth: int, modifiers: Array, rank := 0, ritual := 0, tower := false) -> void:
+	if tower:
+		if GameSession.character.level < 100:
+			return
+		rank = 3
+		ritual = 0
+	if ritual < 0 or ritual >= Expedition.RITUALS.size():
+		return
+	if ritual > 0 and not GameSession.spend_resources({&"fragmento_runa": 3} if ritual == 1 else {&"esencia": 8}):
+		say("Necesitás tres fragmentos de runa." if ritual == 1 else "Necesitás ocho esencias.", &"mal")
+		return
 	UiManager.close()
-	Portal.router.call(&"dungeon", Expedition.start(stratum, depth, modifiers), &"inicio")
+	var params := Expedition.start(stratum, depth, modifiers, -1, &"", rank, ritual > 0, tower)
+	GameSession.world.expedition[&"ritual"] = Expedition.RITUALS[ritual]
+	params[&"ritual"] = Expedition.RITUALS[ritual]
+	Portal.router.call(&"dungeon", params, &"inicio")

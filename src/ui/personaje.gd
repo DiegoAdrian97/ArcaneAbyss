@@ -2,7 +2,7 @@ extends UiScreen
 ## Attributes with live preview and every derived stat.
 
 const ATTR := {&"vitalidad": ["Vitalidad", "Más vida."], &"intelecto": ["Intelecto", "Más poder mágico."],
-	&"destreza": ["Destreza", "Más daño con armas y crítico."], &"voluntad": ["Voluntad", "Más maná y recuperación."],
+	&"destreza": ["Destreza", "Más daño con armas y crítico."], &"voluntad": ["Voluntad", "Más reserva y recuperación."],
 	&"fortaleza": ["Fortaleza", "Más resistencia y armadura."]}
 const U := preload("res://src/ui/ui2.gd")
 const GROUPS := {"Recursos": [&"vida_max", &"vida_regen", &"mana_max", &"mana_regen", &"resistencia_max", &"resistencia_regen"],
@@ -43,12 +43,31 @@ func _fill() -> void:
 	(row.get_child(0) as Control).size_flags_horizontal = SIZE_FILL
 	(row.get_child(0) as Control).custom_minimum_size.x = 680
 	left.add_child(UiKit.title("%s, nivel %d" % [c.name, c.level], UiKit.H2, UiKit.BONE))
-	var need := Formulas.xp_to_next(c.level)
+	var legend := c.level >= Formulas.MAX_LEVEL
+	var earned := int(c.stats_log.get(&"renombre",0))%10000 if legend else c.xp
+	var need := 10000 if legend else Formulas.xp_to_next(c.level)
 	var xp := UiBar.new(UiKit.BRASS, Vector2(600, 16), 10.0)
-	xp.set_value(c.xp, need)
+	xp.set_value(earned,need)
 	xp.lag = xp.value
 	left.add_child(xp)
-	left.add_child(UiKit.label("%d de %d de experiencia para el nivel %d" % [c.xp, need, mini(c.level + 1, Formulas.MAX_LEVEL)], UiKit.SMALL, UiKit.ASH))
+	if legend:
+		left.add_child(UiKit.title("Legados · elegí uno fuera de combate",UiKit.BODY))
+		for i in CharacterStats.LEGACIES.size():
+			var perk: Array = CharacterStats.LEGACIES[i]
+			var unlocked := CharacterStats.legacy_unlocked(c,i)
+			var selected := int(c.stats_log.get(&"legado",0))==i
+			var choice := UiKit.button(("✓ " if selected else "")+String(perk[0])+("" if unlocked else " · Rango %d"%perk[1]),func() -> void:
+				if GameSession.in_combat or not CharacterStats.legacy_unlocked(c,i):
+					return
+				c.stats_log[&"legado"] = i
+				GameSession.rebuild_stats()
+				rebuild())
+			choice.disabled = not unlocked or selected or GameSession.in_combat
+			left.add_child(choice)
+		left.add_child(UiKit.wrap_label("Cacerías diarias · Colmillo de Escarcha en el bosque de día, la Voz sin Rostro de noche y el Custodio de Bronce fuera de las murallas de las Agujas.",UiKit.SMALL))
+		left.add_child(UiKit.label("%s - Renombre %d (%d / 10000)"%[Expedition.TITLES[Expedition.title_index()],Expedition.renown_rank(),earned],UiKit.SMALL,UiKit.BRASS))
+	else:
+		left.add_child(UiKit.label("%d de %d de experiencia para el nivel %d" % [c.xp, need, mini(c.level + 1, Formulas.MAX_LEVEL)], UiKit.SMALL, UiKit.ASH))
 	left.add_child(UiKit.spacer(Vector2(1, 8)))
 	var free := _left()
 	left.add_child(UiKit.label("Puntos para repartir: %d" % free, UiKit.BODY, UiKit.GOOD if free > 0 else UiKit.ASH, UiKit.bold()))
@@ -118,7 +137,7 @@ func _fill() -> void:
 			if a == 0.0 and b == 0.0:
 				continue
 			var line := UiKit.hbox(10)
-			line.add_child(UiKit.wrap_label(UiKit.stat_name(s), UiKit.SMALL + 1))
+			line.add_child(UiKit.wrap_label(UiKit.class_stat_name(s), UiKit.SMALL + 1))
 			line.add_child(UiKit.label(UiKit.stat_value(s, a), UiKit.SMALL + 1, UiKit.ASH if absf(b - a) > 0.001 else UiKit.BONE, UiKit.bold()))
 			if absf(b - a) > 0.001:
 				line.add_child(UiKit.label("pasa a " + UiKit.stat_value(s, b), UiKit.SMALL + 1, UiKit.GOOD, UiKit.bold()))

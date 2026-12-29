@@ -38,4 +38,9 @@ func _run() -> void:
 				print("FALLA %s::%s %s" % [f, name, "; ".join(errors) if errors else "(sin aserciones)"])
 			suite.call(&"cleanup")
 	print("tests: %d, pasan: %d, fallan: %d" % [total, total - failed, failed])
+	await create_timer(0.45).timeout
+	for node in root.find_children("*", "AudioStreamPlayer", true, false) + root.find_children("*", "AudioStreamPlayer3D", true, false):
+		node.call(&"stop")
+		node.set(&"stream", null)
+	await create_timer(0.12).timeout
 	quit(1 if failed or total == 0 else 0)

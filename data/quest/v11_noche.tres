@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_v11_0"]
 script = ExtResource("2_paso")
 id = &"faros"
-text = "Encendé los tres faros alrededor de Rescoldo"
+text = "Encendé los tres faros alrededor de Rescoldo para ver venir el ataque"
 type = &"interact"
 target = &"faro_rescoldo"
 count = 3
@@ -14,7 +14,7 @@ count = 3
 [sub_resource type="Resource" id="Resource_v11_1"]
 script = ExtResource("2_paso")
 id = &"asedio"
-text = "Tocá la alarma y defendé la puerta norte"
+text = "Tocá la alarma y defendé la puerta norte de Rescoldo toda la noche"
 type = &"interact"
 target = &"asedio_rescoldo"
 hint = "Son cuatro oleadas. Una pared de hechizo en la puerta las frena."
@@ -22,7 +22,7 @@ hint = "Son cuatro oleadas. Una pared de hechizo en la puerta las frena."
 [sub_resource type="Resource" id="Resource_v11_2"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Buscá al guardia"
+text = "Buscá al guardia Teo y confirmale que el pueblo aguantó"
 type = &"interact"
 target = &"charla_guardia_noche"
 marker = &"guardia"

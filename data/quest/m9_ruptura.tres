@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_nnfso"]
 script = ExtResource("2_mhkpd")
 id = &"aviso"
-text = "Hablá con Vera antes de entregar nada"
+text = "Hablá con Vera antes de entregar los fragmentos, que tiene algo que advertirte"
 type = &"interact"
 target = &"charla_vera_aviso"
 marker = &"vera"
@@ -14,7 +14,7 @@ marker = &"vera"
 [sub_resource type="Resource" id="Resource_mhkpd"]
 script = ExtResource("2_mhkpd")
 id = &"decidir"
-text = "Entregá los fragmentos a la Orden o al Círculo"
+text = "Elegí en la plaza del pozo quién se queda con los fragmentos, la Orden o el Círculo"
 type = &"choice"
 options = Array[Dictionary]([{
 "effects": [],
@@ -49,7 +49,7 @@ marker = &"plaza_pozo"
 [sub_resource type="Resource" id="Resource_adc5n"]
 script = ExtResource("2_mhkpd")
 id = &"rival"
-text = "La otra casa viene a buscarte"
+text = "Vencé a la gente de la otra casa en la arena, que viene a buscarte"
 type = &"boss"
 target = &"humano"
 effects = Array[Dictionary]([{
@@ -63,7 +63,7 @@ marker = &"arena_ruptura"
 [sub_resource type="Resource" id="Resource_ngmtu"]
 script = ExtResource("2_mhkpd")
 id = &"informar"
-text = "Volvé con quien elegiste"
+text = "Volvé a la plaza del pozo con la casa que elegiste para cerrar el trato"
 type = &"interact"
 target = &"charla_m9_despues"
 marker = &"plaza_pozo"

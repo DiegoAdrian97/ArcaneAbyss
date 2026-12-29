@@ -79,6 +79,8 @@ func _fill() -> void:
 	split.add_child(scroll)
 	_figure = UiFigure.new(Vector2(300, 620)) # el personaje con el conjunto completo
 	split.add_child(_figure)
+	if GameSession.character.hero_class != "":
+		_figure.set_stance(GameSession.character.hero_class)
 	_show_detail()
 	hint("Enter", "Ver")
 

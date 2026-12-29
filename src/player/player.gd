@@ -6,6 +6,8 @@ signal footstep(surface: StringName)
 signal jumped()
 signal dodged()
 signal landed(speed: float)
+signal vaulted()
+signal skidded(side: float) ## cambio brusco de dirección: +1 derecha, -1 izquierda
 
 const WALK := 3.2
 const SPRINT := 5.0
@@ -24,6 +26,8 @@ const DODGE_TIME := 0.32
 const DODGE_SPEED := 13.0
 const DODGE_IFRAMES := 0.28
 const GLIDE_FALL := 2.5
+## Desde esta velocidad de caída se aterriza pesado y cuesta un instante arrancar.
+const HARD_LANDING := 9.0
 const FALL_SAFE_SPEED := 14.0
 ## Fracción de vida máxima por cada m/s por encima del umbral.
 const FALL_DAMAGE := 0.05
@@ -46,6 +50,8 @@ var stride := 0.0
 
 var caster: SpellCaster
 var riding: Riding
+const Discipline := preload("res://src/player/class_action.gd")
+var discipline: Discipline
 var body: PlayerBody ## lo que uno ve de sí mismo al mirar abajo, y la sombra
 ## Para el HUD.
 var ultimate_charge: float:
@@ -55,6 +61,9 @@ var ultimate_element: StringName:
 	get:
 		return caster.dominant_element() if caster else &""
 var _buttons: int = 0
+var winded := 0.0 ## 0..1, sube corriendo
+var _recover := 0.0
+var _skid := 0.0
 var _coyote := 0.0
 var _buffer := 0.0
 var _air_jumps := 0
@@ -63,6 +72,7 @@ var _fall_speed := 0.0
 var _was_on_floor := true
 var _air := 0.0 ## segundos sin pisar
 var _water: int = 0
+var current_drift := Vector3.ZERO
 var _death_left := 0.0
 var _knock := Vector3.ZERO
 var _firm := Transform3D.IDENTITY ## último lugar con suelo
@@ -81,14 +91,18 @@ func _ready() -> void:
 	add_to_group(&"player")
 	GameSession.player = self
 	combatant.setup(GameSession.stats, GameSession.character.level, Combatant.Faction.PLAYER)
+	combatant.hero_class = GameSession.character.hero_class
 	GameSession.rebuild_stats()
 	combatant.refill()
+	if GameSession.world.flags.erase(&"furia_cero") and combatant.hero_class == "Guerrero":
+		combatant.mana = 0.0 # la furia se gana peleando
 	caster = SpellCaster.new()
 	caster.name = "SpellCaster"
 	add_child(caster)
 	riding = Riding.new()
 	riding.name = "Riding"
 	add_child(riding)
+	add_child(preload("res://src/player/local_duo.gd").new())
 	# Lo que se puede usar cambia al subir y al bajar: el cartel se vuelve a escribir.
 	riding.mounted.connect(func(_id: StringName) -> void: interactor.refocus())
 	riding.dismounted.connect(interactor.refocus)
@@ -100,6 +114,9 @@ func _ready() -> void:
 	body.show_weapons(true)
 	add_child(body)
 	body.manual_animation()
+	if combatant.hero_class != "":
+		discipline = preload("res://src/player/class_action.gd").new()
+		add_child(discipline)
 	_dress()
 	EventBus.equipment_changed.connect(_dress)
 	EventBus.look_changed.connect(_dress)
@@ -121,24 +138,60 @@ func _dress(_slot: StringName = &"") -> void:
 	body.set_look(GameSession.character.look)
 	body.dress(GameSession.character.equipment)
 
+var _body_yaw := 0.0
+var _pivot := 0.0
+var _pivot_phase := 0.0
+var _stride_speed := 0.0
+
+## 0..1 de agitación: sin resistencia o recién corrido un buen rato.
+func tiredness() -> float:
+	return maxf(1.0 - smoothstep(0.08, 0.33, stamina_ratio()), smoothstep(0.6, 1.0, winded))
+
+## Pendiente real hacia donde se mira: positiva cuesta arriba.
+func slope() -> float:
+	if not is_on_floor():
+		return 0.0
+	return clampf(-get_floor_normal().dot(Basis(Vector3.UP, look_yaw) * Vector3.FORWARD), -0.7, 0.7)
+
 func _process(_delta: float) -> void:
-	body.visible = not dead
+	winded = move_toward(winded, 1.0 if sprinting and velocity.length_squared() > 9.0 else 0.0, _delta * (0.18 if sprinting else 0.22))
+	body.visible = not dead and not transformed()
 	if dead or riding.active(): # montado lo ubica Riding, en la silla
 		return
 	body.looking_back = false
-	body.global_transform = Transform3D(Basis(Vector3.UP, look_yaw), head.body_position())
+	var difference := wrapf(look_yaw-_body_yaw,-PI,PI)
+	var stationary := velocity.length_squared()<0.16
+	var amount := minf(absf(difference),_delta*(8.0 if stationary else 14.0))
+	if body.first_person or not is_on_floor():
+		amount = absf(difference)
+	_body_yaw += signf(difference)*amount
+	_pivot = lerpf(_pivot,clampf(difference,-0.6,0.6),1-exp(-15*_delta))
+	_pivot_phase += amount*3.1
+	body.turn_bias = _pivot
+	body.global_transform = Transform3D(Basis(Vector3.UP, _body_yaw), head.body_position())
 	var go := Basis(Vector3.UP, -look_yaw) * velocity
 	var v := Vector2(go.x, go.z).length()
+	_stride_speed = move_toward(_stride_speed,v,_delta*(22.0 if v>_stride_speed else 15.0))
 	if not is_on_floor() and _air > 0.12:
 		body.play(&"jump")
 		body.stand()
-	elif v < 0.4:
+	elif v < 0.4 and absf(_pivot)>0.13 and not body.first_person:
+		body.walk(&"walk",1.4,_pivot_phase,signf(_pivot)*0.46)
+	elif v < 0.4 and _stride_speed < 0.45:
 		body.play(&"idle")
 		body.stand()
 	else:
 		var back := _backwards(go)
+		if v < 0.4:
+			_pivot_phase += _delta*_stride_speed*1.25
+			body.walk(&"walk",_stride_speed,_pivot_phase,0.0)
+			return
+		_pivot_phase = stride
 		var aside := clampf(atan2(-go.x, -go.z) if not back else atan2(go.x, go.z), -PlayerBody.DE_COSTADO, PlayerBody.DE_COSTADO)
-		body.walk(&"walk" if v < JOG else &"run", -v if back else v, stride, aside)
+		body.walk(&"walk" if _stride_speed < JOG else &"run", -_stride_speed if back else _stride_speed, stride, aside)
+
+func transformed() -> bool:
+	return discipline != null and discipline.form != ""
 
 func _backwards(go: Vector3) -> bool:
 	return go.z > absf(go.x) * 0.5
@@ -151,9 +204,12 @@ func step_length() -> float:
 
 ## La llama la cámara al terminar su cuadro: primero la animación, después el cuerpo bajo el ojo.
 func place_body(delta: float) -> void:
+	body.motion(delta, velocity, is_on_floor() and not riding.active() and not dead)
 	body.advance(delta)
 	if not dead and not riding.active():
 		body.follow_eye(head.global_position, look_yaw)
+		if not body.first_person and is_on_floor():
+			body.plant_feet(delta, get_rid())
 		body.follow_hands(viewmodel.arms, viewmodel.showing(), delta)
 
 # --- Exposición para HUD ---
@@ -197,6 +253,7 @@ func apply_command(cmd: PlayerCommand, delta: float) -> void:
 	var released := _buttons & ~cmd.buttons
 	_buttons = cmd.buttons
 	if dead:
+		_dash_left = 0.0
 		_tick_dead(delta)
 		return
 	# Contra el tick anterior: el mouse ya movió look_yaw antes de llegar acá.
@@ -211,8 +268,10 @@ func apply_command(cmd: PlayerCommand, delta: float) -> void:
 	riding.key(pressed & PlayerCommand.MOUNT != 0, released & PlayerCommand.MOUNT != 0, cmd.has(PlayerCommand.MOUNT), delta)
 	riding.check_shelter(delta)
 	var hands := riding.hands(cmd)
+	_side_input = cmd.move.x
 	combat.update(hands, pressed & hands.buttons, released, delta)
 	if riding.active():
+		_dash_left = 0.0
 		_ride(cmd, pressed, delta)
 	else:
 		_move(cmd, pressed, delta)
@@ -233,6 +292,20 @@ func _ride(cmd: PlayerCommand, pressed: int, delta: float) -> void:
 	if not riding.flying:
 		_rescue()
 
+var _dash_left := 0.0
+var _dash_velocity := Vector3.ZERO
+var _side_input := 0.0
+
+func can_dash() -> bool:
+	return not dead and not riding.active() and is_on_floor() and dodge_left <= 0.0 and _dash_left <= 0.0 and combatant.speed_mult() > 0.0
+
+func start_dash(distance: Vector2) -> void:
+	if not can_dash():
+		return
+	_dash_left = 0.22 if combatant.hero_class == "Asesino" else 0.3
+	var side := -1.0 if _side_input < -0.1 else 1.0
+	_dash_velocity = Basis(Vector3.UP, look_yaw) * Vector3(distance.x * side, 0, -distance.y) / _dash_left
+
 func _move(cmd: PlayerCommand, pressed: int, delta: float) -> void:
 	var control := combatant.speed_mult()
 	var wish := Basis(Vector3.UP, look_yaw) * Vector3(cmd.move.x, 0.0, -cmd.move.y)
@@ -243,18 +316,47 @@ func _move(cmd: PlayerCommand, pressed: int, delta: float) -> void:
 	if on_floor:
 		_air_jumps = 1 if combatant.stats.has_flag(&"doble_salto") else 0
 	sprinting = cmd.has(PlayerCommand.SPRINT) and cmd.move.y > 0.1 and not combatant.blocking and control > 0.0
-	if pressed & PlayerCommand.DODGE and control > 0.0:
+	if pressed & PlayerCommand.DODGE and control > 0.0 and _dash_left <= 0.0:
 		_start_dodge(wish)
 
 	var speed := (SPRINT if sprinting else WALK) * combatant.stats.get_stat(&"vel_mov") / 100.0 * control
 	speed *= combat.move_mult()
+	_recover = maxf(0.0, _recover - delta)
+	_skid = maxf(0.0, _skid - delta)
+	if _recover > 0.0:
+		speed *= 0.45
+	var run := Vector3(velocity.x, 0.0, velocity.z)
+	if on_floor and _skid <= 0.0 and dodge_left <= 0.0 and run.length() > 3.6 and wish.length() > 0.5 and run.normalized().dot(wish.normalized()) < 0.1:
+		_skid = 0.5
+		var side := signf(run.cross(wish).y)
+		skidded.emit(-side if side != 0.0 else 1.0)
+		EnemyFx.impact(self, global_position + Vector3.UP * 0.08, -run.normalized(), &"tierra")
+		AudioService.play(&"aterrizaje", null, 0.1, -14.0)
+	if transformed():
+		match discipline.form:
+			"Lobo": speed *= 1.35
+			"Oso": speed *= 0.84
+			"Árbol ancestral": speed *= 0.35
+	if combatant.hero_class == "Asesino":
+		speed *= 1.18
+	elif combatant.hero_class == "Ninja":
+		speed *= 1.1
 	if _water > 0:
 		speed *= WATER_MOVE
 
-	if modo_vuelo or combatant.stats.has_flag(&"vuelo"):
+	var dashing := _dash_left > 0.0
+	if dashing:
+		var impulse := _dash_velocity * minf(1.0, _dash_left / delta) * minf(control, 1.0)
+		velocity.x = impulse.x
+		velocity.z = impulse.z
+		velocity += get_gravity() * delta
+		_dash_left = maxf(0.0, _dash_left - delta)
+		_buffer = 0.0
+	elif modo_vuelo or combatant.stats.has_flag(&"vuelo") or (transformed() and discipline.form == "Águila"):
 		var fly := aim_basis() * Vector3(cmd.move.x, 0.0, -cmd.move.y)
 		fly.y += 1.0 if cmd.has(PlayerCommand.JUMP) else 0.0
 		velocity = velocity.move_toward(fly.limit_length(1.0) * SPRINT * 1.4 * control, ACCEL * delta)
+		dodge_left = maxf(0.0, dodge_left - delta)
 	elif dodge_left > 0.0:
 		dodge_left -= delta
 		var t := clampf(1.0 - dodge_left / DODGE_TIME, 0.0, 1.0)
@@ -287,11 +389,23 @@ func _move(cmd: PlayerCommand, pressed: int, delta: float) -> void:
 	if on_floor and velocity.y <= 0.0:
 		_step_up(delta)
 	move_and_slide()
+	if dashing:
+		if is_on_wall() or not is_on_floor() or control <= 0.0:
+			_dash_left = 0.0
+		if _dash_left <= 0.0:
+			velocity.x = 0.0
+			velocity.z = 0.0
 	_apply_forces(delta)
 	_after_move(delta)
 	_rescue()
 
 func _on_hurt(hit: HitInfo, result: HitResult) -> void:
+	if result.final > 0 and not hit.tags.has(&"dot") and is_instance_valid(body):
+		var strength := clampf(result.final / maxf(combatant.max_health(), 1.0) * 2.5, 0.05, 0.28)
+		body.recoil(hit.direction, strength)
+		var local := Basis(Vector3.UP, -look_yaw) * hit.direction.slide(Vector3.UP).normalized()
+		head.hit_from(local, strength)
+		viewmodel.hit_from(local, strength * 3.0)
 	if hit.knockback <= 0.0 or hit.tags.has(&"dot"):
 		return
 	_knock = hit.direction.slide(Vector3.UP).normalized() * minf(hit.knockback, 8.0) * (0.4 if result.blocked else 1.0)
@@ -300,6 +414,8 @@ func _on_hurt(hit: HitInfo, result: HitResult) -> void:
 func _apply_forces(delta: float) -> void:
 	var push := _knock
 	_knock = _knock.move_toward(Vector3.ZERO, KNOCK_FRICTION * delta)
+	if is_on_floor() and _dash_left <= 0.0:
+		push += current_drift
 	if combatant.has_status(&"atraido"):
 		var status: Dictionary = combatant.statuses[&"atraido"]
 		var to: Vector3 = ((status.position as Vector3) - global_position).slide(Vector3.UP)
@@ -353,6 +469,8 @@ func _step_up(delta: float, height := STEP_HEIGHT) -> void:
 	if rise > 0.02:
 		global_position.y += rise
 		head.on_step(rise)
+		if rise > 0.28:
+			vaulted.emit()
 
 func _after_move(delta: float) -> void:
 	var on_floor := is_on_floor()
@@ -377,8 +495,14 @@ func _after_move(delta: float) -> void:
 			_footstep()
 
 func _land(speed: float) -> void:
+	if combatant.clock < combatant.procs.get(&"pluma",0.0):
+		combatant.procs.erase(&"pluma")
+		return
 	if speed < 3.0:
 		return
+	if speed >= HARD_LANDING and _water == 0:
+		_recover = clampf((speed - HARD_LANDING) * 0.05 + 0.2, 0.2, 0.6)
+		EnemyFx.impact(self, global_position + Vector3.UP * 0.08, Vector3.UP, &"tierra", true)
 	landed.emit(speed)
 	AudioService.play(&"aterrizaje", null, 0.06, linear_to_db(clampf(speed / 10.0, 0.3, 1.0)))
 	EventBus.noise_made.emit(global_position, clampf(speed, 4.0, 16.0), self)
@@ -394,7 +518,8 @@ func _footstep() -> void:
 	var surface := surface_type()
 	footstep.emit(surface)
 	AudioService.play(StringName("paso_%s" % surface), null, 0.08, -4.0 if sprinting else -9.0)
-	EventBus.noise_made.emit(global_position, 10.0 if sprinting else 5.0, self)
+	if combatant.clock >= combatant.procs.get(&"velo_ninja", 0.0):
+		EventBus.noise_made.emit(global_position, 10.0 if sprinting else 5.0, self)
 
 ## Metadato `superficie` del collider pisado; si no, Region.surface_at(x, z).
 func surface_type() -> StringName:
@@ -422,6 +547,11 @@ func _on_area(area: Area3D, change: int) -> void:
 # --- Muerte y reaparición ---
 
 func _on_died() -> void:
+	if discipline:
+		discipline.end_form()
+		discipline.chain = 0
+		discipline.active_until = 0
+		discipline.requested = false
 	if dead or not combatant.dead:
 		return
 	dead = true
@@ -458,6 +588,8 @@ func place(at: Transform3D) -> void:
 	_knock = Vector3.ZERO
 	combat.cancel()
 	reset_physics_interpolation()
+	_body_yaw = look_yaw
+	_pivot = 0.0
 	head.snap()
 	_firm = at
 
@@ -486,4 +618,6 @@ func respawn() -> void:
 	place(respawn_point)
 	look_pitch = 0.0
 	combatant.refill()
+	if combatant.hero_class == "Guerrero":
+		combatant.mana = 0.0
 	EventBus.player_respawned.emit()

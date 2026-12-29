@@ -22,8 +22,12 @@ func test_tracker_counter_order_and_turn_in() -> void:
 	ok(texts.has("24/50"), "contador grande: %s" % [texts])
 	var first := (Database.get_def(&"quest", &"contrato_mineral") as QuestDefinition).display_name
 	eq(texts[0], first, "la primera activa va arriba")
-	var gold := _labels(t).filter(func(l: Label) -> bool: return l.text.begins_with("? "))
-	eq(gold.size(), 1, "la entrega lleva ?")
+	var other := (Database.get_def(&"quest", &"s2_herramientas") as QuestDefinition).display_name
+	ok(not texts.has(other), "las otras solo en el diario")
+	GameSession.character.quests.erase(&"contrato_mineral")
+	t.refresh()
+	var gold := _labels(t).filter(func(l: Label) -> bool: return l.text.begins_with("Elegí tu recompensa"))
+	eq(gold.size(), 1, "entrega")
 	eq(gold[0].get_theme_color(&"font_color") if gold else Color.BLACK, UiGlyphs.QUEST_GOLD, "en dorado")
 	step.count = was
 

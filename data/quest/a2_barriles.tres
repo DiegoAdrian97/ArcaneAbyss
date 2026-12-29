@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_a2_0"]
 script = ExtResource("2_paso")
 id = &"barriles"
-text = "Recuperá los tres barriles"
+text = "Recuperá los tres barriles de Dorotea en la granja del oeste, el camino del este y el sur"
 type = &"interact"
 target = &"barril_dorotea"
 count = 3
@@ -15,7 +15,7 @@ hint = "Uno en la granja del oeste, uno en el camino del este y uno al sur."
 [sub_resource type="Resource" id="Resource_a2_1"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé a la taberna"
+text = "Volvé a la taberna y avisale a Dorotea que aparecieron"
 type = &"interact"
 target = &"charla_dorotea_barriles"
 marker = &"dorotea"

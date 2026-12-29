@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_2d4k2"]
 script = ExtResource("2_wfr5e")
 id = &"dientes"
-text = "Encontrá los tres dientes del coloso"
+text = "Encontrá en el Costillar los tres dientes que le faltan al coloso"
 type = &"interact"
 target = &"diente_coloso"
 count = 3
@@ -15,7 +15,7 @@ marker = &"costillar"
 [sub_resource type="Resource" id="Resource_wfr5e"]
 script = ExtResource("2_wfr5e")
 id = &"guardian"
-text = "Tirá abajo al guardián que echó raíces entre las costillas"
+text = "Derribá al guardián que echó raíces entre las costillas del coloso"
 type = &"kill"
 target = &"guardian_musgo"
 hint = "El fuego lo apura."
@@ -24,7 +24,7 @@ marker = &"costillar"
 [sub_resource type="Resource" id="Resource_rc4ct"]
 script = ExtResource("2_wfr5e")
 id = &"decidir"
-text = "Decidí adónde van los dientes"
+text = "Decidí con Amparo adónde van los dientes"
 type = &"choice"
 options = Array[Dictionary]([{
 "effects": [{

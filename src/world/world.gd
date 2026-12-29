@@ -21,6 +21,42 @@ var level_root: Node3D
 var continent: Continent ## null en una mazmorra
 var player: Player
 var build_mode: BuildMode
+# Revisar una fracción por paso. Las referencias muertas salen al recorrer su lote.
+var _sleepers: Array[Array] = [[],[],[],[],[],[]]
+var _cursor := 0
+var _next_slot := 0
+var _sim_clock := 0.0
+
+func park_enemy(actor: Enemy) -> void:
+	if not actor.sleep_queued:
+		actor.sleep_queued = true
+		_sleepers[_next_slot].append(actor)
+		_next_slot = (_next_slot + 1) % _sleepers.size()
+	actor.sleep_since = _sim_clock
+	actor.set_physics_process(false)
+	actor.combatant.set_physics_process(false)
+
+func _poll_sleepers(delta: float) -> void:
+	_sim_clock += delta
+	var batch := _sleepers[_cursor]
+	_cursor = (_cursor + 1) % _sleepers.size()
+	if batch.is_empty():
+		return
+	var hero := player.global_position if is_instance_valid(player) else Vector3.INF
+	for i in range(batch.size()-1,-1,-1):
+		if not is_instance_valid(batch[i]):
+			batch.remove_at(i)
+			continue
+		var e := batch[i] as Enemy
+		if not e.is_inside_tree() or e.sleep_since < 0.0:
+			e.sleep_queued = false
+			batch.remove_at(i)
+			continue
+		if hero == Vector3.INF or e.global_position.distance_squared_to(hero) <= 74.0*74.0 or not e.can_sleep():
+			e.sleep_queued = false
+			e.wake_simulation()
+			batch.remove_at(i)
+
 var _aggro_timer := 0.0
 var rng := RandomNumberGenerator.new()
 
@@ -40,6 +76,7 @@ func _ready() -> void:
 	add_child(build_mode)
 
 func _physics_process(delta: float) -> void:
+	_poll_sleepers(delta)
 	_aggro_timer -= delta
 	if _aggro_timer <= 0.0:
 		_aggro_timer = 0.5
@@ -59,6 +96,12 @@ func enemy_engaged() -> bool:
 	return false
 
 func clear() -> void:
+	for batch in _sleepers:
+		for actor in batch:
+			if is_instance_valid(actor):
+				actor.sleep_queued = false
+				actor.wake_simulation()
+		batch.clear()
 	for container: Node in [actors, effects, drops]:
 		for c in container.get_children():
 			container.remove_child(c)
@@ -98,6 +141,9 @@ func load_region(id: StringName, entry: StringName = &"inicio") -> void:
 		continent = Continent.new()
 		continent.name = "Continente"
 		add_child(continent)
+		var seasons := (load("res://src/world/outdoor_events.gd") as GDScript).new() as Node3D
+		seasons.name = "Ciclos"
+		continent.add_child(seasons)
 		level_root.position = Continent.origin_of(id)
 		continent.add_child(level_root)
 	else:
@@ -254,6 +300,29 @@ func _update_ambience() -> void:
 	AudioService.set_reverb(def.reverb)
 
 func _on_enemy_killed(info: Dictionary) -> void:
+	if int(GameSession.flag(&"encargo", -1)) == 6 and String(info.get("id","")).begins_with("espectro"):
+		var kills := int(GameSession.flag(&"bajas_eco",0)) + 1
+		GameSession.set_flag(&"bajas_eco", kills)
+		EventBus.toast.emit("Espectros eliminados %d/20" % kills, &"bien")
+		if kills >= 20:
+			GameSession.set_flag(&"encargo", -1)
+			GameSession.set_flag(&"encargo_dia_6", GameSession.world.day)
+			GameSession.add_resource(&"oro", 200)
+	var reward := &""
+	var chance := 0.08
+	match String(info.get("id", "")):
+		"devorador_estrellas":
+			reward = &"grifo"
+			chance = 0.16
+		"coloso_lunar":
+			reward = &"buey"
+			chance = 0.20
+		_:
+			if info.get("elite", false) and not Expedition.active():
+				reward = {&"marjal": &"pantera", &"cordillera": &"buey"}.get(GameSession.world.region, &"")
+	if reward != &"" and not Mounts.owned(reward) and rng.randf() < chance:
+		GameSession.set_flag(Mounts.flag(reward), true)
+		EventBus.toast.emit("Nueva montura · " + String(Mounts.DEFS[reward].kind), &"bien")
 	var loot := LootService.drop(info, rng, GameSession.world.region, GameSession.character.pity,
 		GameSession.stats.get_stat(&"hallazgo_magico"), GameSession.stats.get_stat(&"oro_pct"))
 	if Expedition.active():

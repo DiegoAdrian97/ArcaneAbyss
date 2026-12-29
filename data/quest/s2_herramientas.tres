@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_ebrmt"]
 script = ExtResource("2_2hawe")
 id = &"mina"
-text = "Andá a la Mina Vieja, al sudeste"
+text = "Andá a la Mina Vieja, al sudeste del Cruce, donde Bram dejó sus herramientas"
 type = &"reach"
 target = &"mina_vieja"
 marker = &"mina_vieja"
@@ -14,7 +14,7 @@ marker = &"mina_vieja"
 [sub_resource type="Resource" id="Resource_2hawe"]
 script = ExtResource("2_2hawe")
 id = &"huesos"
-text = "Sacá a los inquilinos"
+text = "Sacá a los esbirros óseos de la Mina Vieja para poder buscar"
 type = &"kill"
 target = &"esbirro_oseo"
 count = 3
@@ -23,7 +23,7 @@ marker = &"mina_vieja"
 [sub_resource type="Resource" id="Resource_0qcor"]
 script = ExtResource("2_2hawe")
 id = &"tomar"
-text = "Recuperá las herramientas"
+text = "Recuperá las herramientas de Bram en la Mina Vieja"
 type = &"interact"
 target = &"herramientas_mina"
 effects = Array[Dictionary]([{
@@ -35,7 +35,7 @@ marker = &"mina_vieja"
 [sub_resource type="Resource" id="Resource_ny82r"]
 script = ExtResource("2_2hawe")
 id = &"entregar"
-text = "Devolvéselas a Bram"
+text = "Devolvéselas a Bram en la herrería de Rescoldo"
 type = &"interact"
 target = &"charla_bram_herramientas"
 marker = &"bram"

@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_6glbg"]
 script = ExtResource("2_mx73m")
 id = &"banderas"
-text = "Bajá la bandera de cada campamento"
+text = "Bajá la bandera de cada campamento en el campo de batalla"
 type = &"interact"
 target = &"bandera_batalla"
 count = 2
@@ -15,7 +15,7 @@ marker = &"campo_batalla"
 [sub_resource type="Resource" id="Resource_mx73m"]
 script = ExtResource("2_mx73m")
 id = &"juntar"
-text = "Plantá las dos banderas en la misma piedra"
+text = "Plantá las dos banderas en la misma piedra del campo para terminar la guerra"
 type = &"interact"
 target = &"dos_banderas"
 hint = "Se van a levantar todos. Guardá pociones."
@@ -24,7 +24,7 @@ marker = &"campo_batalla"
 [sub_resource type="Resource" id="Resource_88mxl"]
 script = ExtResource("2_mx73m")
 id = &"volver"
-text = "Decile al sargento quién ganó"
+text = "Decile al sargento Montiel quién ganó para que descanse"
 type = &"interact"
 target = &"charla_montiel_final"
 marker = &"sargento_montiel"

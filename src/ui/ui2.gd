@@ -112,7 +112,7 @@ static func item_tip(it: ItemInstance) -> String:
 		lines.append(level_text(it))
 	var totals := it.stat_totals()
 	for s: StringName in totals:
-		lines.append("%s %s" % [UiKit.stat_name(s), UiKit.stat_value(s, totals[s], true)])
+		lines.append("%s %s" % [UiKit.class_stat_name(s), UiKit.stat_value(s, totals[s], true)])
 	for owner_set: CollectionDefinition in sets_of(it):
 		lines.append("%s, %d de %d" % [owner_set.display_name, pieces_worn(owner_set), owner_set.pieces.size()])
 	if it.broken():
@@ -186,6 +186,8 @@ static func set_steps(box: Container, col: CollectionDefinition) -> void:
 static func damage_lines(box: Container, it: ItemInstance, slot: StringName) -> void:
 	var now := DamageSheet.now(GameSession.character)
 	var next := DamageSheet.wearing(GameSession.character, it, slot)
+	if not is_equal_approx(now.recibido, next.recibido):
+		box.add_child(line("Daño por 100 físico · igual nivel", "%.1f → %.1f" % [now.recibido, next.recibido], UiKit.GOOD if next.recibido < now.recibido else UiKit.BAD))
 	for q: Array in [["golpe", "Golpe"], ["segundo", "Daño por segundo"], ["hechizo", "Hechizo"]]:
 		var a := roundi(now[q[0]])
 		var b := roundi(next[q[0]])
@@ -196,13 +198,15 @@ static func damage_lines(box: Container, it: ItemInstance, slot: StringName) -> 
 static func item_card(col: Container, it: ItemInstance, compare := true) -> void:
 	var d := it.definition()
 	var color: Color = UiKit.RARITY.get(it.rarity, UiKit.BONE)
-	var title := it.display_name() + (" +%d" % it.upgrade if it.upgrade > 0 else "") + (" ×%d" % it.count if it.count > 1 else "")
+	var title := it.display_name() + (" ×%d" % it.count if it.count > 1 else "")
 	col.add_child(UiKit.wrap_label(title, UiKit.H3, color, 0.0, UiKit.display()))
 	item_header(col, it)
+	if it.enchant != &"":
+		col.add_child(UiKit.label("Runa · " + UiKit.class_stat_name(it.enchant) + " +5", UiKit.SMALL, UiKit.BRASS))
 	col.add_child(UiKit.rule())
 	var totals := it.stat_totals()
 	for s: StringName in totals:
-		col.add_child(line(UiKit.stat_name(s), UiKit.stat_value(s, totals[s], true)))
+		col.add_child(line(UiKit.class_stat_name(s), UiKit.stat_value(s, totals[s], true)))
 	if d and d.description != "":
 		col.add_child(UiKit.wrap_label(d.description, UiKit.SMALL, UiKit.ASH, 0.0, UiKit.italic()))
 	if d and d.max_durability > 0:
@@ -215,7 +219,7 @@ static func item_card(col: Container, it: ItemInstance, compare := true) -> void
 		for s: StringName in diff:
 			if absf(diff[s]) > 0.001:
 				any = true
-				col.add_child(line(UiKit.stat_name(s), UiKit.stat_value(s, diff[s], true), UiKit.GOOD if diff[s] > 0 else UiKit.BAD))
+				col.add_child(line(UiKit.class_stat_name(s), UiKit.stat_value(s, diff[s], true), UiKit.GOOD if diff[s] > 0 else UiKit.BAD))
 		if not any:
 			col.add_child(UiKit.label("Sin cambios.", UiKit.SMALL, UiKit.ASH))
 	for owner_set: CollectionDefinition in sets_of(it):
@@ -254,3 +258,20 @@ static func flow(sep := 10) -> HFlowContainer:
 	f.add_theme_constant_override(&"h_separation", sep)
 	f.add_theme_constant_override(&"v_separation", sep)
 	return f
+
+## Con la interfaz agrandada (escala 1,1 a 1,3) el lienzo se achica: márgenes y título menores. A escala 1 no toca nada.
+static func compact(screen: UiScreen) -> bool:
+	var view := screen.get_viewport_rect().size
+	if view.x >= 1800.0 and view.y >= 1000.0:
+		return false
+	var col := screen.body.get_parent() as VBoxContainer
+	var margin := col.get_parent() as MarginContainer
+	for side: String in ["left", "right"]:
+		margin.add_theme_constant_override("margin_" + side, 28)
+	margin.add_theme_constant_override(&"margin_top", 10)
+	margin.add_theme_constant_override(&"margin_bottom", 10)
+	col.add_theme_constant_override(&"separation", 8)
+	screen.body.add_theme_constant_override(&"separation", 8)
+	if screen._title_label:
+		screen._title_label.add_theme_font_size_override(&"font_size", UiKit.fs(UiKit.H2))
+	return true

@@ -105,20 +105,32 @@ func target_slot(item: ItemInstance) -> StringName:
 	var d := item.definition()
 	if d == null or d.slot == &"":
 		return &""
+	if _dual(d) and not _c.equipment.has(&"arma_secundaria"):
+		return &"arma_secundaria"
 	if d.slot != &"anillo":
 		return d.slot
 	if not _c.equipment.has(&"anillo_1"):
 		return &"anillo_1"
 	return &"anillo_2" if not _c.equipment.has(&"anillo_2") else &"anillo_1"
 
+func _dual(d: ItemDefinition) -> bool:
+	var main: ItemInstance = _c.equipment.get(&"arma_principal")
+	return _c.hero_class == "Asesino" and d.category == &"daga" and main != null and main.definition().category == &"daga"
+
 func can_equip(item: ItemInstance, slot: StringName) -> StringName:
 	var d := item.definition()
 	if d == null or d.slot == &"":
 		return &"no_equipable"
-	if not (slot == d.slot or (d.slot == &"anillo" and (slot == &"anillo_1" or slot == &"anillo_2"))):
+	if item.base_id.begins_with("orden_"):
+		for role: String in LootService.PREFERRED:
+			if role != _c.hero_class and item.base_id.begins_with("orden_" + role.to_lower() + "_"):
+				return &"clase"
+	if not ((slot == &"arma_secundaria" and _dual(d)) or slot == d.slot or (d.slot == &"anillo" and (slot == &"anillo_1" or slot == &"anillo_2"))):
 		return &"ranura_invalida"
 	if item.required_level() > _c.level:
 		return &"nivel"
+	if slot in [&"arma_principal", &"arma_secundaria"] and not SpellFactory.Kit.accepts(_c.hero_class, d.category):
+		return &"clase"
 	var leg := item.legendary()
 	for s: StringName in _c.equipment:
 		if s == slot:
@@ -155,7 +167,7 @@ func equip(uid: String, slot: StringName = &"") -> StringName:
 	var out: Array[StringName] = []
 	if _c.equipment.has(slot):
 		out.append(slot)
-	if slot == &"arma_principal" and item.definition().two_handed and _c.equipment.has(&"arma_secundaria"):
+	if slot == &"arma_principal" and _c.equipment.has(&"arma_secundaria") and (item.definition().two_handed or (item.definition().category != &"daga" and _c.equipment[&"arma_secundaria"].definition().category == &"daga")):
 		out.append(&"arma_secundaria")
 	if slot == &"arma_secundaria" and _c.equipment.has(&"arma_principal") and _c.equipment[&"arma_principal"].definition().two_handed:
 		out.append(&"arma_principal")
@@ -182,6 +194,10 @@ func unequip(slot: StringName) -> StringName:
 		return &"inventario_lleno"
 	_c.inventory.append(_c.equipment[slot])
 	_c.equipment.erase(slot)
+	if slot == &"arma_principal" and _c.equipment.has(&"arma_secundaria") and _c.equipment[&"arma_secundaria"].definition().category == &"daga":
+		_c.equipment[slot] = _c.equipment[&"arma_secundaria"]
+		_c.equipment.erase(&"arma_secundaria")
+		EventBus.equipment_changed.emit(&"arma_secundaria")
 	EventBus.equipment_changed.emit(slot)
 	EventBus.inventory_changed.emit()
 	return &""
@@ -193,14 +209,18 @@ func compare(item: ItemInstance, slot: StringName = &"") -> Dictionary:
 		if slot.begins_with("anillo"):
 			slot = &"anillo_1"
 	var diff := item.stat_totals()
+	if slot == &"arma_secundaria" and diff.has(&"dano_arma"):
+		diff[&"dano_arma"] *= 0.35
 	var worn: Array[StringName] = [slot]
-	if slot == &"arma_principal" and item.definition().two_handed:
+	if slot == &"arma_principal" and _c.equipment.has(&"arma_secundaria") and (item.definition().two_handed or (item.definition().category != &"daga" and _c.equipment[&"arma_secundaria"].definition().category == &"daga")):
 		worn.append(&"arma_secundaria")
+	if slot == &"arma_secundaria" and _c.equipment.has(&"arma_principal") and _c.equipment[&"arma_principal"].definition().two_handed:
+		worn.append(&"arma_principal")
 	for s in worn:
 		if _c.equipment.has(s):
 			var cur: Dictionary = _c.equipment[s].stat_totals()
 			for st: StringName in cur:
-				diff[st] = diff.get(st, 0.0) - cur[st]
+				diff[st] = diff.get(st, 0.0) - float(cur[st]) * (0.35 if s == &"arma_secundaria" and st == &"dano_arma" else 1.0)
 	return diff
 
 ## Desmonta del inventario. {} = no se puede (favorito o inexistente).
@@ -321,11 +341,32 @@ func merchant_stock(npc_id: StringName) -> Array[ItemInstance]:
 			out.append(it)
 	return out
 
+func merchant_bloc(npc_id: StringName) -> String:
+	var npc := Database.get_def(&"npc", npc_id) as NpcDefinition
+	if npc:
+		match npc.faction:
+			&"liga_artesanos": return "Liga"
+			&"orden_sello": return "Orden"
+			&"circulo_vacio": return "Círculo"
+	return "Orden" if npc_id in [&"tadeo",&"sabas",&"perpetua"] else "Independiente"
+
+func market_price(npc_id: StringName, it: ItemInstance) -> int:
+	var w := GameSession.world
+	if w.day <= 1 and not w.flags.has("pacto"):
+		return it.buy_price()
+	var variation := 0 if w.day <= 1 else posmod(hash("%s/%s/%d" % [npc_id, it.base_id, w.day]), 21) - 10
+	var bloc := merchant_bloc(npc_id)
+	var pact := String(w.flags.get("pacto", ""))
+	if pact != "":
+		var relation := int(w.flags.get("trato_" + bloc, 0))
+		variation -= relation
+	return maxi(1, roundi(it.buy_price() * (1.0 + variation * 0.01)))
+
 func buy(npc_id: StringName, uid: String) -> StringName:
 	for it: ItemInstance in merchant_stock(npc_id):
 		if it.uid != uid:
 			continue
-		var price := it.buy_price()
+		var price := market_price(npc_id, it)
 		if GameSession.resource(&"oro") < price:
 			return &"sin_oro"
 		var sold_key := _sold_key(npc_id, it)

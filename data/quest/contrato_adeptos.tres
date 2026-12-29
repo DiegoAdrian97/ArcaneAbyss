@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_contrato_0"]
 script = ExtResource("2_paso")
 id = &"cazar"
-text = "Bajá adeptos sueltos"
+text = "Bajá adeptos sueltos en la zona de las Agujas, que el Círculo paga por callarlos"
 type = &"kill"
 target = &"adepto_circulo"
 count = 6

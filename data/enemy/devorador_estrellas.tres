@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"devorador_estrellas"
+display_name = "El Devorador de Estrellas"
+archetype = &"jefe"
+base_hp = 1450.0
+base_damage = 14.0
+base_xp = 900.0
+armor = 0.0
+resists = Dictionary[StringName, float]({&"fuego": 40.0, &"hielo": -15.0})
+scene_path = "res://assets/models/chars/custodio.tscn"
+boss = true
+elite_allowed = false
+move_speed = 1.8
+run_speed = 2.5
+sight_range = 30.0
+sight_angle = 360.0
+hearing_range = 20.0
+attack_range = 3.5
+retreat_hp = 0.0
+poise = 260.0
+phases = Array[float]([0.75, 0.5, 0.25])
+summons = Array[StringName]([])
+tags = Array[StringName]([])
+attacks = Array[Dictionary]([{"id": &"mazazo", "shape": &"arc", "kind": &"melee", "anim": &"attack_a", "damage_mult": 1.2, "windup": 1.0, "recover": 1.3, "cooldown": 3.0, "range": 4.8, "element": &"fisico", "arc": 110, "knockback": 7.0, "stagger": 30.0}, {"id": &"barrido", "shape": &"arc", "kind": &"melee", "anim": &"attack_b", "damage_mult": 1.0, "windup": 0.9, "recover": 1.2, "cooldown": 5.0, "range": 4.8, "element": &"fisico", "arc": 220, "knockback": 6.0}, {"id": &"brasas", "shape": &"custom", "kind": &"distancia", "anim": &"cast", "damage_mult": 0.8, "windup": 0.9, "recover": 0.8, "cooldown": 4.5, "range": 26.0, "element": &"fuego", "fn": &"ember_volley", "min_range": 4.0, "count": 3}, {"id": &"pisoton", "shape": &"nova", "kind": &"area", "anim": &"cast_big", "damage_mult": 1.3, "windup": 1.2, "recover": 1.4, "cooldown": 9.0, "range": 6.0, "element": &"fuego", "radius": 6.0, "phase": 2, "knockback": 8.0}, {"id": &"lluvia_de_fuego", "shape": &"custom", "kind": &"distancia", "anim": &"cast_big", "damage_mult": 1.1, "windup": 1.3, "recover": 0.6, "cooldown": 10.0, "range": 40.0, "element": &"fuego", "fn": &"fire_rain", "radius": 3.2, "phase": 3, "weight": 4.0, "statuses": [{"id": &"quemado", "seconds": 3.0, "potency": 0.0, "dps": 0.15}]}, {"id": &"aliento_frio", "shape": &"nova", "kind": &"area", "anim": &"cast_big", "damage_mult": 1.0, "windup": 1.3, "recover": 0.8, "cooldown": 11.0, "range": 7.0, "element": &"hielo", "radius": 7.0, "alt": true, "statuses": [{"id": &"helado", "seconds": 4.0, "potency": 60.0}]}])
+description = "Guarda la fractura de la cripta. Los braseros lo alimentan."
+loot_table = &"jefe_custodio"

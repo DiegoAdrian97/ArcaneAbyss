@@ -18,7 +18,7 @@ const REGEN_DELAY := 1.0
 ## Curación en reposo del jugador: arranca tras tantos segundos sin recibir daño y de 0 a 100 % tarda cinco minutos.
 const REST_HEAL_DELAY := 30.0
 const REST_HEAL_SECONDS := 300.0
-const MANA_REGEN_PCT := 6.0
+const MANA_REGEN_PCT := 3.25
 ## Ningún ataque básico gasta maná, y cada uno que acierta devuelve este % del total: pegar paga las habilidades.
 ## La varita pega mucho más seguido y el bastón más lento, así que por segundo todas devuelven parecido.
 const BASIC_MANA := {&"varita": 3.5, &"baston": 6.0}

@@ -55,3 +55,18 @@ extends Def
 
 func def_kind() -> StringName:
 	return &"enemy"
+
+## Las variantes regionales conservan sus propias afinidades.
+func affinities() -> Dictionary:
+	var values := resists.duplicate()
+	if not boss:
+		match archetype:
+			&"bestia":
+				values.merge({&"hielo":10.0,&"fuego":-10.0})
+			&"guardian":
+				values.merge({&"fuego":15.0,&"electricidad":-15.0})
+			&"esbirro":
+				values.merge({&"oscuridad":20.0,&"gravedad":-15.0})
+			&"espectro":
+				values.merge({&"oscuridad":25.0,&"arcano":-15.0})
+	return values

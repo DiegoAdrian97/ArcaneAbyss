@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_vgp8q"]
 script = ExtResource("2_y80sq")
 id = &"semillas"
-text = "Juntá las cuatro semillas"
+text = "Juntá las cuatro semillas del invernadero que pide Flora"
 type = &"interact"
 target = &"semilla_flora"
 count = 4
@@ -15,7 +15,7 @@ marker = &"invernadero"
 [sub_resource type="Resource" id="Resource_y80sq"]
 script = ExtResource("2_y80sq")
 id = &"musgo"
-text = "Podá a los que se ofendieron"
+text = "Podá a los guardianes de musgo del invernadero, que se ofendieron"
 type = &"kill"
 target = &"guardian_musgo"
 count = 2
@@ -25,7 +25,7 @@ marker = &"invernadero"
 [sub_resource type="Resource" id="Resource_i6j3w"]
 script = ExtResource("2_y80sq")
 id = &"bulbo"
-text = "Apagá el bulbo del medio"
+text = "Apagá el bulbo del medio del invernadero para que las plantas dejen de negociar"
 type = &"interact"
 target = &"bulbo_flora"
 marker = &"invernadero"
@@ -33,7 +33,7 @@ marker = &"invernadero"
 [sub_resource type="Resource" id="Resource_ytmja"]
 script = ExtResource("2_y80sq")
 id = &"volver"
-text = "Llevale todo a Flora"
+text = "Llevale las semillas y el bulbo a Flora"
 type = &"interact"
 target = &"charla_flora_bulbo"
 marker = &"flora"

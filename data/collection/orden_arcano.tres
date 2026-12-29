@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CollectionDefinition" format=3]
+[ext_resource type="Script" path="res://src/core/defs/collection_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"orden_arcano"
+display_name = "Sol partido"
+description = "Clase · Arcano"
+gear = true
+kind = &"mezcla"
+min_level = 4
+pieces = Array[StringName]([&"orden_arcano_torso", &"orden_arcano_manos", &"orden_arcano_piernas", &"orden_arcano_botas"])
+bonuses = {2: {&"poder_magico": 6.0}, 4: {&"dano_hechizo_pct": 12.0}}
+texts = {2: "+6 de poder mágico", 4: "+12 % de daño de hechizos"}

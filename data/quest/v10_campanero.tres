@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_v10_0"]
 script = ExtResource("2_paso")
 id = &"campanero"
-text = "Enfrentá al Campanero en el Santuario Mudo"
+text = "Enfrentá al Campanero en el Santuario Mudo, que toca la campana de noche"
 type = &"kill"
 target = &"espectro_campanero"
 marker = &"santuario_mudo"
@@ -14,7 +14,7 @@ marker = &"santuario_mudo"
 [sub_resource type="Resource" id="Resource_v10_1"]
 script = ExtResource("2_paso")
 id = &"badajo"
-text = "Sacale el badajo a la campana"
+text = "Sacale el badajo a la campana del Santuario Mudo para que no vuelva a sonar"
 type = &"interact"
 target = &"badajo_mudo"
 marker = &"santuario_mudo"
@@ -22,7 +22,7 @@ marker = &"santuario_mudo"
 [sub_resource type="Resource" id="Resource_v10_2"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Llevale el badajo a Dina"
+text = "Llevale el badajo a Dina en Rescoldo"
 type = &"interact"
 target = &"charla_dina_campanero"
 marker = &"aldeana"
