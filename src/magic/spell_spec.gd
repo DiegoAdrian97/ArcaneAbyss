@@ -11,6 +11,7 @@ var dash := Vector2.ZERO # distancia lateral y hacia delante
 var stealth := 0.0
 var combo := ""
 var victims := {}
+var resource_rewarded := false ## Una devolución por lanzamiento, no por pulso o por víctima.
 var resonance: Dictionary = {}
 var effect := ""
 var physical := false

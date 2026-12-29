@@ -25,6 +25,8 @@ static func build(c: CharacterState, out: StatBlock = null) -> StatBlock:
 	var legacy := int(c.stats_log.get(&"legado",0))
 	if legacy>0 and legacy_unlocked(c,legacy):
 		s.add_mod(&"legado",LEGACIES[legacy][2],LEGACIES[legacy][3])
+	if c.hero_class == "Arcano":
+		s.add_flag(&"disciplina", &"regen_arcana")
 	var discipline := SpellFactory.Kit.passives(c.hero_class, c.level)
 	for stat: StringName in discipline:
 		s.add_mod(&"disciplina", stat, discipline[stat])

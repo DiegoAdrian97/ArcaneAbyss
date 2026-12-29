@@ -116,7 +116,7 @@ const PASSIVES := {
 }
 
 const RESOURCES := {"Guerrero":"Furia", "Asesino":"Energía", "Ninja":"Ki", "Arcano":"Maná", "Mentalista":"Concentración", "Druida":"Maná"}
-const SOURCES := {"Guerrero":"Golpes dados y recibidos.", "Asesino":"Regeneración rápida y ejecuciones.", "Ninja":"Esquivas perfectas, sigilo y emboscadas.", "Arcano":"Regeneración, canalizaciones y absorción.", "Mentalista":"Control y efectos mentales sostenidos.", "Druida":"Daño infligido y recibido."}
+const SOURCES := {"Guerrero":"Golpes dados y recibidos.", "Asesino":"Regeneración rápida, remates y bajas.", "Ninja":"Esquivas perfectas, sigilo y emboscadas.", "Arcano":"El maná vuelve tras 1,25 s sin gasto, con rendimiento decreciente. También lo recuperás con básicos y absorción.", "Mentalista":"Control y efectos mentales sostenidos.", "Druida":"Daño infligido y recibido."}
 
 static func summary(role: String) -> String:
 	return ROLES[role] + "\n" + PASSIVES[role] + "\n" + RESOURCES[role] + " · " + SOURCES[role] + "\nEquipo compatible · " + ", ".join(WEAPONS[role]).replace("baston", "bastón")
@@ -408,7 +408,7 @@ const COMBOS := {
 	"ricochet": "Cada víctima de la daga recibe un punto de combo durante 7 s.",
 	"toxin": "El impacto inicial prepara un punto de combo por víctima.",
 	"fang": "Consume puntos de la víctima para recuperar un 3 % de vida por punto.",
-	"execute": "Consume puntos de la víctima para infligir +35 % de daño por punto.",
+	"execute": "Consume puntos de la víctima para infligir +35 % por punto. Recupera un 10 % de energía al rematar.",
 	"trap": "La trampa queda armada 9 s. Se activa por proximidad o al lanzar una bomba.",
 	"bomb": "Detona a distancia tus trampas activas con un 40 % más de radio.",
 	"star": "Desde el sigilo, lanza dos estrellas adicionales en abanico.",
@@ -435,6 +435,42 @@ const GUARDS := [
 	"Bloquear habilita otro pisotón."
 ]
 
+## Potencia por impacto y coste en puntos a nivel 1. Las áreas explosivas
+## ya detonan por dos, los campos y canales hacen varios impactos por uso.
+const ECONOMY := {
+	"slash": Vector2(0.94, 9), "quake": Vector2(0.82, 24), "guard": Vector2(1, 18),
+	"stun": Vector2(0.80, 21), "ring": Vector2(0.84, 23),
+	"cut": Vector2(0.96, 10), "ricochet": Vector2(0.94, 16), "fang": Vector2(0.85, 21),
+	"toxin": Vector2(0.87, 18), "execute": Vector2(0.76, 26),
+	"star": Vector2(0.92, 10), "veil": Vector2(1, 18), "bomb": Vector2(0.86, 22),
+	"ambush": Vector2(0.89, 23), "trap": Vector2(0.89, 19),
+	"orb": Vector2(1.0, 10), "chain": Vector2(0.94, 18), "ward": Vector2(1, 28),
+	"stream": Vector2(0.88, 21), "nova": Vector2(0.78, 32),
+	"pulse": Vector2(0.92, 9), "mind": Vector2(0.85, 15), "echo": Vector2(0.86, 18),
+	"mindguard": Vector2(1, 19), "collapse": Vector2(0.78, 26),
+	"seed": Vector2(0.92, 9), "bloom": Vector2(1, 17), "bark": Vector2(1, 21),
+	"grove": Vector2(0.87, 23), "roar": Vector2(0.81, 24)
+}
+
+## Pausa entre variantes de un mismo estallido. Las otras familias y
+## habilidades de preparación permanecen disponibles para encadenar.
+static func shared_pause(s: SpellSpec) -> float:
+	if s.technique in ["quake", "nova", "collapse", "roar"] and s.cooldown > 0.0:
+		return minf(s.cooldown * 0.18, 2.6)
+	return 0.0
+
+static func technique_cost(s: SpellSpec, level: int, st: StatBlock, weight: float) -> float:
+	var values: Vector2 = ECONOMY[s.technique]
+	# Escala con la reserva natural, nunca con el maná ganado por equipo o voluntad.
+	var natural := Formulas.BASE_MANA + Formulas.MANA_PER_LEVEL * (clampi(level, 1, Formulas.MAX_LEVEL) - 1)
+	var reduction := clampf(st.get_stat(&"reduccion_costo") * 0.01, 0.0, 0.75)
+	var points := values.y * sqrt(weight)
+	if s.effect in ["rush", "escape"]:
+		points = 14.0
+	elif s.effect in ["group", "venom", "drain"]:
+		points *= 1.10
+	return natural * minf(points / Formulas.BASE_MANA, 0.40) * (1.0 - reduction)
+
 static func tune(s: SpellSpec, role: String, level: int, st: StatBlock) -> void:
 	var i := index(role, s.key)
 	if i < 0:
@@ -453,13 +489,15 @@ static func tune(s: SpellSpec, role: String, level: int, st: StatBlock) -> void:
 	s.cooldown = skill[3] * (1.0 - clampf(st.get_stat(&"reduccion_enfriamiento") / 100.0, 0.0, 0.6))
 	var weight := clampf(pow(float(skill[3]) / float(r[4]), 0.55), 0.7, 1.8)
 	s.damage *= float(r[5]) * weight
-	s.cost *= sqrt(weight)
+	s.cost = technique_cost(s, level, st, weight)
 	s.shield *= weight
 	s.description = {"proyectil":"Disparo a distancia.", "escudo":"Barrera defensiva.", "rayo":"Ataque dirigido.", "area":"Ataque de zona."}[s.form]
 	if s.technique in ["slash","cut","stun","execute","ambush","fang"]:
 		s.damage += st.get_stat(&"dano_arma") * 0.65
 		s.description = "Golpe frontal a corta distancia. Suma parte del daño del arma."
-		s.cost *= 0.6
+	# El daño de arma comparte el ajuste de la técnica.
+	var economy: Vector2 = ECONOMY[s.technique]
+	s.damage *= economy.x
 	if s.technique in ["quake","ring"]:
 		s.description = "Golpea alrededor del guerrero."
 	if s.effect == "stun":
@@ -483,11 +521,11 @@ static func tune(s: SpellSpec, role: String, level: int, st: StatBlock) -> void:
 	if s.effect == "drain":
 		s.absorb *= 1.25
 	if s.effect == "finish":
-		s.description += " Doble daño contra objetivos por debajo del 35 % de vida."
+		s.description += " +100 % de daño base bajo el 35 % de vida." if s.technique == "execute" else " Doble daño contra objetivos por debajo del 35 % de vida."
 	if role == "Guerrero" and s.technique == "stun":
 		s.description += " +35 % de daño contra objetivos con sangrado."
 	if role == "Asesino" and s.technique == "execute":
-		s.description += " +40 % de daño si el objetivo está envenenado."
+		s.description += " +40 % si el objetivo está envenenado. Los bonos del remate se suman."
 	if s.technique == "guard":
 		s.shield *= 1.4
 	var rank := rank_at(level, i)
@@ -558,5 +596,7 @@ static func tune(s: SpellSpec, role: String, level: int, st: StatBlock) -> void:
 	elif role == "Ninja" and i == 16:
 		s.dash = Vector2(3, 0)
 		s.description += " Desplazate 3 m hacia el lado que pulses (derecha por defecto)."
+	if shared_pause(s) > 0.0:
+		s.description += " Pausa entre variantes de esta técnica de %.1f s." % shared_pause(s)
 	if rank > 0:
 		s.description += " Maestría %d · +%d %% daño y barrera, −%d %% enfriamiento." % [rank, 6 * rank, 3 * rank]

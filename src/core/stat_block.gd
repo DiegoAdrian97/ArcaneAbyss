@@ -56,6 +56,10 @@ func get_stat(stat: StringName) -> float:
 			PCT: pct += m[1]
 			MULT: mult *= m[1]
 	var v := flat * (1.0 + pct / 100.0) * mult
+	# Aplicar la curva después de equipo y beneficios para que la ficha
+	# muestre el mismo porcentaje que entra al depósito cada segundo.
+	if stat == &"mana_regen" and has_flag(&"regen_arcana"):
+		v = Formulas.arcane_regen(v)
 	_cache[stat] = v
 	return v
 
