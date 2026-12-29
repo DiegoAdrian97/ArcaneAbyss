@@ -194,7 +194,17 @@ static func impact(spec: SpellSpec, pos: Vector3, normal: Vector3 = Vector3.UP) 
 		b.position = normal * R * 0.18
 		n.add_child(b)
 		VfxElements.burst(b, element, R, tier, false)
-	if normal.y > 0.7 and on_wall:
+	if on_wall and absf(surface.normal.y) < 0.7 and surface.collider is StaticBody3D:
+		# Proyectar la marca sobre la pared, sin manchar el suelo del otro lado.
+		var wall := VfxNode.new(2.6)
+		wall.fade_time = 0.95
+		_spawn(wall,surface.position)
+		wall.global_basis = Basis(Quaternion(Vector3.UP, surface.normal.normalized()))
+		wall.scale.y = 0.18
+		VfxElements.ground_mark(wall,element,R*0.58)
+	elif on_wall and surface.normal.y >= 0.7:
+		if element == &"fuego":
+			n.get_tree().call_group(&"impact_response",&"singe",surface.position,R*1.2)
 		if spec and spec.role != "" and not spec.basic:
 			Art.remains(element, pos, R)
 		VfxParticles.floor_collider(n, 0.0, R * 2.0)
@@ -238,6 +248,7 @@ static func explosion(spec: SpellSpec, pos: Vector3, radius: float, struck := tr
 		if is_nan(y):
 			VfxElements.burst(b, element, radius * 0.8, tier, true)
 		else:
+			b.get_tree().call_group(&"impact_response", &"blast", Vector3(pos.x,y,pos.z),radius,element)
 			VfxField.boom(b, element, radius, tier, y - pos.y))
 	if not is_nan(y):
 		if spec and spec.role != "" and not spec.basic:

@@ -89,6 +89,7 @@ func _exit_tree() -> void:
 		current = null
 
 func _ready() -> void:
+	add_child(preload("res://src/magic/vfx/impact_response.gd").new())
 	rng.randomize()
 	EventBus.enemy_killed.connect(_on_enemy_killed)
 	EventBus.hour_changed.connect(func(_h: float) -> void: _update_ambience())
@@ -118,6 +119,8 @@ func enemy_engaged() -> bool:
 	return false
 
 func clear() -> void:
+	if is_inside_tree() and current == self:
+		get_tree().call_group(&"impact_response", &"reset_field")
 	for batch in _sleepers:
 		for actor in batch:
 			if is_instance_valid(actor):

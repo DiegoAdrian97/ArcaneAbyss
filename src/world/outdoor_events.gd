@@ -61,6 +61,7 @@ func _ignite(target: Combatant, hit: HitInfo, result: HitResult) -> void:
 	if absf(pos.y - target.world_position().y) > 2.0:
 		return
 	fire_cd = 1.0
+	get_tree().call_group(&"impact_response", &"singe", pos, 1.4)
 	var patch := Node3D.new()
 	add_child(patch)
 	patch.global_position = pos

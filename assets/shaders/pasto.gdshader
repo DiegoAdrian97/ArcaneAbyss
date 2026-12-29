@@ -13,6 +13,30 @@ uniform sampler2D rastro : hint_default_black, filter_linear, repeat_enable; // 
 varying float h;
 varying vec3 tint;
 varying flat vec2 flor_uv;
+global uniform vec4 g_onda_impacto;
+// xyz = origen mundial, w = radio. La edad avanza con el juego incluso si se recicla la celda.
+global uniform vec4 g_quema_0;
+global uniform vec4 g_quema_1;
+global uniform vec4 g_quema_2;
+global uniform vec4 g_quema_3;
+global uniform vec4 g_quema_edades;
+
+varying vec2 burn;
+
+// Carbón y rescoldo por mata. El borde irregular depende del lugar, no de la cámara.
+vec2 scorch(vec3 root, vec4 patch_data, float age, float variation) {
+	if (age <= 0.0) return vec2(0.0);
+	vec3 d = root - patch_data.xyz;
+	float r = patch_data.w;
+	float d2 = dot(d.xz,d.xz);
+	if (d2 >= r*r || abs(d.y) > 0.6 + r*0.46) return vec2(0.0);
+	float radial = sqrt(d2) / max(0.01,r);
+	float edge = 1.0-smoothstep(0.60+variation*0.22,1.0,radial);
+	float since = age - radial*0.52 - variation*0.06;
+	float charred = smoothstep(0.0,0.19,since) * (1.0-smoothstep(4.4+variation,8.0,age));
+	float ember = (1.0-smoothstep(0.12,1.6+variation,since)) * (0.68 + 0.32*sin(15.0*since+variation*11.0));
+	return vec2(charred,ember*charred)*edge;
+}
 
 void vertex() {
 	vec3 root = MODEL_MATRIX[3].xyz;
@@ -32,6 +56,23 @@ void vertex() {
 	float pisado = textureLod(rastro, root.xz / 32.0, 0.0).r * (1.0 - smoothstep(12.0, 15.0, d));
 	VERTEX.y -= pisado * bend * altura * 0.65;
 	VERTEX.xz += dir * pisado * bend * altura * 0.3;
+	burn = vec2(0.0);
+	if (any(greaterThan(g_quema_edades,vec4(0.0)))) {
+		float seed = fract(dot(root.xz, vec2(34.17,16.39)));
+		burn = max(scorch(root,g_quema_0,g_quema_edades.x,seed),scorch(root,g_quema_1,g_quema_edades.y,seed));
+		burn = max(burn,scorch(root,g_quema_2,g_quema_edades.z,seed));
+		burn = max(burn,scorch(root,g_quema_3,g_quema_edades.w,seed));
+		VERTEX.y = mix(VERTEX.y,root.y,burn.x*(0.32+0.36*seed));
+		VERTEX.xz += dir*burn.x*bend*altura*(seed-.5)*.38;
+	}
+	if (g_onda_impacto.w > 0.0) {
+		vec3 offset = root - g_onda_impacto.xyz;
+		float dist = length(offset.xz);
+		float impulse = (1.0 - smoothstep(0.0, 1.15, abs(dist - g_onda_impacto.w)))
+			* (1.0 - smoothstep(1.0, 2.8, abs(offset.y))) * bend;
+		VERTEX.xz += offset.xz / max(dist, 0.01) * impulse * altura * .85;
+		VERTEX.y -= impulse * altura * .48;
+	}
 	// Shrink into the ground instead of popping at the draw distance.
 	float fade = 1.0 - smoothstep(g_pasto_dist * 0.65, max(0.01, g_pasto_dist), distance(root, CAMERA_POSITION_WORLD));
 	VERTEX = mix(root, VERTEX, fade);
@@ -58,6 +99,9 @@ void fragment() {
 	float cover = max(g_nieve, g_ceniza);
 	alb = mix(alb, mix(vec3(0.14, 0.13, 0.12), vec3(0.7, 0.75, 0.82), g_nieve / max(g_nieve + g_ceniza, 0.001)), cover * h * 0.75);
 	alb *= 1.0 - g_humedad * 0.3;
+	vec3 ash = mix(vec3(0.009,0.006,0.004), vec3(0.088,0.069,0.058),h*h*h);
+	alb = mix(alb,ash*(0.43+0.57*t.rgb),burn.x);
+	EMISSION = vec3(2.25,0.34,0.035)*burn.y*smoothstep(0.24,0.94,h)*(1.0-0.65*g_humedad);
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}

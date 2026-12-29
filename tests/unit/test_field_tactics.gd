@@ -20,6 +20,9 @@ func test_book() -> void:
 	if lunar:
 		var page := BOOK.dossier(lunar)
 		ok("Eclipse Lunar" in page and "Velo" in page,page)
+		ok("radio 5 m" in page and "Esencia arcana ×1 (20 %)" in page, page)
+	var guard := BOOK.dossier(Database.get_def(&"enemy",&"guardian"))
+	ok("Yunque y Martillo (nivel 4+)" in guard and "×1–3 (35 %)" in guard,guard)
 	for foe: EnemyDefinition in Database.all(&"enemy"):
 		ok("Bot" in BOOK.dossier(foe),String(foe.id))
 

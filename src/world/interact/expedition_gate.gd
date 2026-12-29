@@ -21,7 +21,8 @@ static func open_strata() -> Array:
 	return Database.all(&"stratum").filter(func(s: StratumDefinition) -> bool: return s.index <= 1 or QuestService.state(&"m10_descenso") != &"")
 
 func _use(_player: Node) -> bool:
-	if unlock_flag != &"" and not GameSession.flag(unlock_flag, false):
+	# La historia principal no puede quedar esperando la misión secundaria que lo repara.
+	if unlock_flag != &"" and not GameSession.flag(unlock_flag, false) and QuestService.state(&"m10_descenso") == &"":
 		say(locked_text, &"mal")
 		return false
 	UiManager.open(&"expedicion", {"portal": self, "estratos": open_strata(),
