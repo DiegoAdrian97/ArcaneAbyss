@@ -15,10 +15,13 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 	watch(target)
 	var shatter := target.has_status(&"congelado")
 	var m := mult * (SHATTER_BONUS if shatter else 1.0)
+	# Los factores externos (crítico, carga, congelación) se mantienen separados.
+	# Las condiciones de una misma ejecución se suman al golpe base una sola vez.
+	var finisher_bonus := 0.0
 	match spec.path:
 		"Destripador":
 			if spec.technique == "execute" and target.has_status(&"sangrado"):
-				m *= 1.35
+				finisher_bonus += 0.35
 		"Piromante":
 			if spec.element == &"fuego" and target.has_status(&"quemado"):
 				m *= 1.25
@@ -34,11 +37,14 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 		if target.clock < target.procs.get(expiry, 0.0):
 			points = int(target.procs.get(mark, 0))
 		if spec.technique == "execute":
-			m *= 1.0 + 0.35 * points
+			finisher_bonus += 0.35 * clampi(points, 0, 3)
 	match spec.role:
 		"Asesino":
 			if target.health < target.max_health() * 0.35:
-				m *= 1.25
+				if spec.technique == "execute":
+					finisher_bonus += 0.25
+				else:
+					m *= 1.25
 		"Ninja":
 			if target.health > target.max_health() * 0.85:
 				m *= 1.3
@@ -46,11 +52,16 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 			if target.clock < target.procs.get(&"fractura_mental", 0.0):
 				m *= 1.25
 	if spec.effect == "finish" and target.health < target.max_health() * 0.35:
-		m *= 2.0
+		if spec.technique == "execute":
+			finisher_bonus += 1.0
+		else:
+			m *= 2.0
 	if spec.technique == "stun" and target.has_status(&"sangrado"):
 		m *= 1.35
-	if spec.technique == "execute" and target.has_status(&"envenenado"):
-		m *= 1.4
+	if spec.technique == "execute":
+		if target.has_status(&"envenenado"):
+			finisher_bonus += 0.4
+		m *= 1.0 + finisher_bonus
 	var tags: Array = opts.get("tags", [])
 	if src and src.stats.has_flag(&"leg_mit_invierno") and spec.element == &"fuego":
 		m *= 1.0 - LegendaryHooks.param(src, &"leg_mit_invierno", "fuego") / 100.0
@@ -126,10 +137,9 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 	if target.faction != Combatant.Faction.PLAYER:
 		SpellVfx.body_hit(spec.element, target.body())
 	if src and spec.refund > 0.0 and r.final > 0.0:
-		if src.hero_class != "Druida":
+		if src.hero_class not in ["Druida", "Guerrero"]:
 			src.restore_mana(src.max_mana() * spec.refund / 100.0)
 		spec.refund = 0.0
-		spec.basic = false
 	if spec.element == &"gravedad" and not r.killed:
 		MagicUtil.pull_to(target, pull, 0.8)
 	if shatter and not tags.has(&"dot"):

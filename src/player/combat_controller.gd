@@ -1,7 +1,7 @@
 class_name CombatController
 extends Node
 const CAST_CLIPS := "cast_%s_%s"
-const WINDUP := 0.14 ## Preparación visible de una técnica antes de salir.
+const WINDUP := 0.14 ## Preparación de reserva para técnicas sin firma.
 ## Armas, escudo, hechizos y consumibles del jugador. El daño pasa siempre por Combatant.receive.
 
 const HEAVY_THRESHOLD := 0.2
@@ -36,6 +36,7 @@ var _swing_dir := Vector3.RIGHT ## hacia dónde va la hoja: ahí salpica
 var _damage_mult := 1.0
 var _cast_spec: SpellSpec
 var _cast_at := 0.0
+var _cast_side := "l"
 var _charge_bit := 0
 var _mana_paid := false ## El tajo en curso ya devolvió maná.
 var _drink_uid := ""
@@ -221,7 +222,7 @@ func _advance(cmd: PlayerCommand, released: int, delta: float) -> void:
 			if released & _charge_bit or not cmd.has(_charge_bit):
 				_release_spell()
 		&"windup":
-			if _t >= WINDUP:
+			if _t >= _cast_at:
 				action = &"cast"
 				_t = 0.0
 				_cast_at = 0.0
@@ -250,6 +251,9 @@ func drop_charge() -> void:
 		cancel()
 
 func cancel() -> void:
+	if action in [&"windup", &"cast"] and player.body:
+		player.body.cancel_technique()
+	_cast_side = "l"
 	action = &""
 	_buffered = false
 	_cast_spec = null
@@ -450,7 +454,7 @@ func _muzzle_origin(side: float) -> Vector3:
 ## El rayo mantenido sale de la palma que se ve, salvo pegado a una pared (saldría del otro lado).
 func _palm_origin() -> Vector3:
 	var eye := player.eye_position()
-	var palm := player.viewmodel.palm() + player.aim_dir() * 0.06
+	var palm := _muzzle_origin(0.0) if _cast_side == "pie" else player.viewmodel.palm(_cast_side) + player.aim_dir() * 0.06
 	var q := PhysicsRayQueryParameters3D.create(eye, palm, 1, [player.get_rid()])
 	return palm if player.get_world_3d().direct_space_state.intersect_ray(q).is_empty() else eye
 
@@ -495,11 +499,13 @@ func _do_cast() -> void:
 	var power := _basic_power
 	_cast_spec = null
 	_basic_power = 0.0
-	var origin := _muzzle_origin(0.2 if power > 0.0 else -0.2)
+	var origin := _palm_origin() if spec.role != "" and not spec.basic else _muzzle_origin(0.2 if power > 0.0 else -0.2)
 	var dir := _aim_from(origin)
 	if player.caster.cast(spec, origin, dir, maxf(1.0, power)):
 		player.head.add_recoil(clampf(spec.damage * maxf(1.0, power) / 30.0, 0.6, 2.5))
 		QuestService.notify(&"tutorial_action", &"lanzar")
+	elif player.body:
+		player.body.cancel_technique()
 
 func _release_arrow() -> void:
 	action = &""
@@ -564,6 +570,7 @@ func _use_slot(slot: StringName, bit: int) -> void:
 	cancel()
 	_t = 0.0
 	_speed = _cast_speed()
+	_cast_side = Firma.gesto(spec).get("lado", "l")
 	_basic_power = 0.0
 	_charge_bit = bit
 	# Todo hechizo se puede mantener para cargarlo, salvo el escudo (tiene que salir ya) y el rayo sostenido.
@@ -581,8 +588,16 @@ func _use_slot(slot: StringName, bit: int) -> void:
 func _begin_cast(at: float) -> void:
 	action = &"cast"
 	_t = 0.0
-	_cast_at = at
-	player.viewmodel.play(ViewmodelPoses.gesture(_cast_spec), (at + 0.3) / _speed)
+	_play_technique(_cast_spec, at)
+
+func _play_technique(spec: SpellSpec, fallback: float) -> void:
+	var own := Firma.gesto(spec)
+	var timing := Firma.ritmo(spec) if not own.is_empty() else Vector2(fallback, 0.3)
+	_cast_at = timing.x
+	var duration := (timing.x + timing.y) / _speed
+	player.viewmodel.play(ViewmodelPoses.gesture(spec), duration)
+	if player.body and not own.is_empty():
+		player.body.prepare_technique(spec, duration, has_shield())
 
 ## La sobrecarga (daño) la aplica SpellCaster; acá se la hace ver más grande.
 func _release_spell() -> void:
@@ -600,8 +615,7 @@ func _release_spell() -> void:
 	if spec.role != "" and not spec.basic:
 		action = &"windup"
 		_t = 0.0
-		_speed = 1.0
-		player.viewmodel.play(ViewmodelPoses.gesture(spec), WINDUP + 0.3)
+		_play_technique(spec, WINDUP)
 		SpellVfx.Art.stamp(spec, player.eye_position() + player.aim_dir() * 0.9 + Vector3.DOWN * 0.15, 0.18)
 		return
 	action = &"cast"
@@ -612,10 +626,13 @@ func _release_spell() -> void:
 
 func _launch_held() -> void:
 	var mult := player.caster.overcharge_mult()
-	var from := _muzzle_origin(-0.2)
+	var spec := player.caster.holding
+	var from := _palm_origin() if spec and spec.role != "" and not spec.basic else _muzzle_origin(-0.2)
 	if player.caster.release(from, _aim_from(from)):
 		player.head.add_recoil(1.5 * mult)
 		QuestService.notify(&"tutorial_action", &"lanzar")
+	elif player.body:
+		player.body.cancel_technique()
 
 func _update_channel(cmd: PlayerCommand) -> void:
 	if _channel_bit == 0 or player.caster == null:
@@ -635,7 +652,7 @@ func _update_channel(cmd: PlayerCommand) -> void:
 
 ## Consumible asignado a la tecla i (0..2).
 func use_item_slot(i: int) -> void:
-	if action in [&"spell_charge", &"drink", &"equip", &"cast"]:
+	if action in [&"spell_charge", &"windup", &"drink", &"equip", &"cast"]:
 		return
 	var id: StringName = GameSession.character.consumables[i]
 	var d := Database.get_def(&"item", id) as ItemDefinition

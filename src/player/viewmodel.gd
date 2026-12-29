@@ -287,11 +287,16 @@ func hold_cast(clip: StringName) -> void:
 			if arm.clip == &"":
 				_start(arm, clip, 0.4)
 			if arm.clip == clip:
-				arm.hold = HOLD_AT
+				arm.hold = float(data.get("contacto", HOLD_AT))
 
 ## Dónde se ve la palma que lanza, en el mundo.
-func palm() -> Vector3:
-	return _to_world_fov(arms[1].hand.global_transform * Vector3(0.0, 0.0, -0.06))
+func palm(side := "l") -> Vector3:
+	if side == "ambas":
+		return palm("r").lerp(palm("l"), 0.5)
+	var index := 1 if side == "l" or (side == "escudo" and _shield) else 0
+	if player.body and not player.body.first_person:
+		return player.body.grip(index)
+	return _to_world_fov(arms[index].hand.global_transform * Vector3(0.0, 0.0, -0.06))
 
 ## Fija un clip en un instante (capturas y pruebas).
 func pose(clip: StringName, t: float) -> void:
@@ -401,9 +406,9 @@ func _start(arm: Arm, clip: StringName, duration: float) -> void:
 func _data(clip: StringName) -> Dictionary:
 	var data := ViewmodelPoses.lookup(clip)
 	if data.has("sin_escudo") and not _shield:
-		return {"hold": data.hold, "r": data.sin_escudo}
+		return {"hold": data.hold, "r": data.sin_escudo, "contacto": data.get("contacto", HOLD_AT)}
 	if data.has("dos") and _greatsword:
-		return {"hold": data.hold, "r": data.r}
+		return {"hold": data.hold, "r": data.r, "contacto": data.get("contacto", HOLD_AT)}
 	return data
 
 ## Marcador en el mundo sobre lo que de verdad pega: "r", "l", "ambas", "pie" o "escudo".
@@ -421,6 +426,10 @@ func _place_anchor(lado: String, n: Node3D) -> void:
 	if lado == "pie": # en el piso, adelante: los pies propios no se ven en primera persona
 		var turn := Basis(Vector3.UP, player.look_yaw)
 		n.global_transform = Transform3D(turn, player.global_position + turn * Vector3(0.3, 0.02, -2.3))
+		n.set_meta(&"largo", 0.0)
+		return
+	if player.body and not player.body.first_person:
+		n.global_transform = Transform3D(player.aim_basis(), palm(lado))
 		n.set_meta(&"largo", 0.0)
 		return
 	var arm := arms[1 if lado == "l" or (lado == "escudo" and _shield) else 0]

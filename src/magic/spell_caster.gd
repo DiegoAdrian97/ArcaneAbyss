@@ -146,6 +146,7 @@ func chain_next() -> Dictionary:
 func _prepare_combo(s: SpellSpec) -> void:
 	var c := combatant
 	s.victims = {}
+	s.resource_rewarded = false
 	if _is_player() and not s.basic:
 		var idx := SpellFactory.Kit.index(s.role, s.key)
 		_sequence(s,idx)
@@ -282,6 +283,11 @@ func can_cast(spec: SpellSpec) -> StringName:
 		return &"sin_mana"
 	return &""
 
+func _share_delay(key: StringName, seconds: float) -> void:
+	if cooldown_left(key) < seconds:
+		cooldowns[key] = seconds
+		_full_cooldown[key] = 0.0
+
 func cast(spec: SpellSpec, origin: Vector3, dir: Vector3, charge: float = 1.0) -> bool:
 	var reason := can_cast(spec)
 	if reason != &"":
@@ -312,8 +318,6 @@ func cast(spec: SpellSpec, origin: Vector3, dir: Vector3, charge: float = 1.0) -
 		_last_cast = c.clock
 	if s.stealth > 0:
 		c.procs[&"velo_ninja"] = c.clock + s.stealth
-		if c.hero_class == "Ninja":
-			c.restore_mana(c.max_mana() * 0.18)
 	elif c.procs.has(&"velo_ninja") and s.technique != "trap":
 		if s.role == "Asesino" and s.technique in ["cut", "execute", "fang"] and c.clock < c.procs[&"velo_ninja"]:
 			s.damage *= 1.5
@@ -329,6 +333,9 @@ func cast(spec: SpellSpec, origin: Vector3, dir: Vector3, charge: float = 1.0) -
 	s.spent = minf(cost, c.mana)
 	if s.spent > 0.0:
 		c.spend_mana(s.spent)
+	if s.stealth > 0.0 and c.hero_class == "Ninja" and s.spent > 0.0:
+		# Primero pagar el velo. A reserva llena no se pierde la devolución.
+		c.restore_mana(minf(s.spent, c.max_mana() * 0.14))
 	if s.absorb > 0.0:
 		s.start_absorption(c)
 	if not free_mode:
@@ -337,11 +344,15 @@ func cast(spec: SpellSpec, origin: Vector3, dir: Vector3, charge: float = 1.0) -
 		# Cambiar de elemento permite rotar, pero no encadenar seis novas de golpe.
 		var shared := SpellFactory.shared_cooldown(s)
 		if shared > 0.0:
-			for element in SpellFactory.ELEMENTS:
-				var variant_key := SpellFactory.make_key(element, s.form, s.modifier)
-				if cooldown_left(variant_key) < shared:
-					cooldowns[variant_key] = shared
-					_full_cooldown[variant_key] = 0.0
+			if s.technique != "" and SpellFactory.Kit.SKILLS.has(s.role):
+				for i in SpellFactory.Kit.LEVELS.size():
+					if SpellFactory.Kit.LEVELS[i] > c.level:
+						continue
+					if SpellFactory.Kit.row(s.role, i)[6] == s.technique:
+						_share_delay(SpellFactory.Kit.key(s.role, i), shared)
+			else:
+				for element in SpellFactory.ELEMENTS:
+					_share_delay(SpellFactory.make_key(element, s.form, s.modifier), shared)
 		var speed := c.stats.get_stat(&"vel_lanzamiento")
 		recovery = BASE_RECOVERY * 100.0 / (speed if speed > 0.0 else 100.0)
 	SpellVfx.Art.play(s,origin+dir*0.94,dir,"cast",0.36 if s.physical else 0.24)
@@ -656,24 +667,40 @@ func _resource_hit(c: Combatant, target: Combatant, hit: HitInfo, r: HitResult) 
 	if r.dodged and incoming and c.hero_class == "Ninja" and c.dodge_time > 0.0 and c.clock >= c.procs.get(&"ki_dodge", 0.0):
 		c.procs[&"ki_dodge"] = c.clock + 0.4
 		c.restore_mana(c.max_mana() * 0.24)
-	if r.final <= 0 or c.clock < c.procs.get(&"resource_hit", 0.0):
+	var source_key := &"resource_taken" if incoming else &"resource_hit"
+	if r.final <= 0 or c.clock < c.procs.get(source_key, 0.0):
+		return
+	var spell := hit.spell as SpellSpec
+	if not incoming and spell and spell.resource_rewarded:
 		return
 	var gain := 0.0
 	match c.hero_class:
 		"Guerrero", "Druida":
-			gain = 0.08 if incoming else (0.1 if not hit.spell else 0.045)
+			if incoming:
+				gain = 0.08 if c.hero_class == "Guerrero" else 0.065
+			elif not spell or spell.basic:
+				gain = 0.10
+			elif spell.technique == "seed":
+				gain = 0.085
+			else:
+				gain = 0.035
 		"Ninja":
-			if not incoming and hit.spell and hit.spell.technique == "ambush":
-				gain = 0.15
+			if not incoming and spell and spell.technique == "ambush":
+				gain = 0.12
 		"Asesino":
-			if not incoming and hit.spell and hit.spell.technique == "execute":
-				gain = 0.15
+			if not incoming and spell and spell.technique == "execute":
+				gain = 0.10
 		"Mentalista":
-			if not incoming and hit.spell and hit.spell.role == "Mentalista" and hit.spell.effect in ["lift","illusion","stun","push","pull"] and not target.boss and not r.killed:
-				gain = 0.09
-				_mental_target = target
+			if not incoming and spell and spell.role == "Mentalista" and spell.effect in ["lift", "illusion", "stun", "push", "pull"]:
+				# El impacto aún aporta concentración contra objetivos inmunes.
+				# El flujo sostenido requiere que el control exista de verdad.
+				gain = 0.045 if target.boss or r.killed else 0.09
+				if not target.boss and not r.killed:
+					_mental_target = target
 	if gain > 0:
-		c.procs[&"resource_hit"] = c.clock + 0.5
+		if not incoming and spell:
+			spell.resource_rewarded = true
+		c.procs[source_key] = c.clock + 0.5
 		c.restore_mana(c.max_mana() * gain)
 
 ## Sangre y veneno puestos por un arma también se ven; si sangra, cada golpe deja su tajo.
@@ -748,7 +775,7 @@ func _on_died(target: Combatant, hit: HitInfo) -> void:
 		return
 	var cursed_by_me: bool = target.has_status(&"maldito") and target.statuses[&"maldito"].source == c
 	if c.hero_class == "Asesino" and hit.source == c and c.clock >= c.procs.get(&"energy_kill", 0.0):
-		c.restore_mana(c.max_mana() * 0.16)
+		c.restore_mana(c.max_mana() * 0.12)
 		c.procs[&"energy_kill"] = c.clock + 1.0
 	var dark_blow: bool = hit.spell != null and hit.spell.element == &"oscuridad" and hit.source == c
 	if cursed_by_me or dark_blow:

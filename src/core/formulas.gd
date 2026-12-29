@@ -19,6 +19,14 @@ const REGEN_DELAY := 1.0
 const REST_HEAL_DELAY := 30.0
 const REST_HEAL_SECONDS := 300.0
 const MANA_REGEN_PCT := 3.25
+const ARCANE_DELAY := 1.25
+
+## Porcentaje efectivo por segundo. La recuperación por golpe y por absorción
+## se liquida aparte, sin aplicarle esta curva de rendimientos decrecientes.
+static func arcane_regen(raw: float) -> float:
+	var points := maxf(0.0, raw)
+	return 5.0 * points / (points + 4.5)
+
 ## Ningún ataque básico gasta maná, y cada uno que acierta devuelve este % del total: pegar paga las habilidades.
 ## La varita pega mucho más seguido y el bastón más lento, así que por segundo todas devuelven parecido.
 const BASIC_MANA := {&"varita": 3.5, &"baston": 6.0}

@@ -25,7 +25,7 @@ static func offensive_cooldown(form: StringName, modifier: StringName) -> float:
 
 static func shared_cooldown(s: SpellSpec) -> float:
 	if s.technique != "":
-		return 0.0
+		return Kit.shared_pause(s)
 	if s.form == &"area" or (s.form == &"rayo" and s.modifier == &"explosion"):
 		return s.cooldown * 0.3
 	return 0.0
@@ -65,20 +65,31 @@ static func validate(element: StringName, form: StringName, modifier: StringName
 	return &""
 
 static func build(element: StringName, form: StringName, modifier: StringName = &"ninguno", caster: Combatant = null, preview: CharacterState = null) -> SpellSpec:
-	var s := SpellSpec.new()
 	if modifier.begins_with("cl_"):
 		var role := String(modifier).get_slice("_", 1)
 		var k := make_key(element, form, modifier)
 		var i := Kit.index(role, k)
 		if i < 0:
-			return s
+			return SpellSpec.new()
 		var r := Kit.row(role, i)
-		s = build(&"arcano" if element == &"fisico" else element, form, r[1], caster)
+		var character: CharacterState = preview if preview else GameSession.character
+		var level := caster.level if caster else (character.level if character else 1)
+		var sheet: StatBlock = caster.stats if caster and caster.stats else GameSession.stats
+		if not caster and preview and preview != GameSession.character:
+			sheet = CharacterStats.build(preview)
+		var s := _compose(&"arcano" if element == &"fisico" else element, form, r[1], sheet, level, element == &"fisico")
+		if not s.valid:
+			return s
 		s.key = k
-		Kit.tune(s, role, caster.level if caster else GameSession.character.level, caster.stats if caster else GameSession.stats)
-		Kit.specialize(s, preview if preview else GameSession.character)
-		s.tier = tier_for(caster.level if caster else (preview.level if preview else GameSession.character.level))
+		Kit.tune(s, role, level, sheet)
+		Kit.specialize(s, character)
 		return s
+	return _compose(element, form, modifier, caster.stats if caster and caster.stats else StatBlock.new(), caster.level if caster else 1)
+
+## La ficha del grimorio y la simulación construyen la misma técnica, incluidos
+## poder, rango y descuentos. No consultar de nuevo al jugador a mitad del cálculo.
+static func _compose(element: StringName, form: StringName, modifier: StringName, st: StatBlock, level: int, physical := false) -> SpellSpec:
+	var s := SpellSpec.new()
 	s.element = element
 	s.form = form
 	s.modifier = modifier
@@ -93,14 +104,14 @@ static func build(element: StringName, form: StringName, modifier: StringName = 
 	var o: SpellDefinition = Database.get_def(&"spell", s.key) as SpellDefinition
 	if o == null:
 		o = SpellDefinition.new()
-	var st: StatBlock = caster.stats if caster and caster.stats else StatBlock.new()
 
 	s.name = o.display_name if o.display_name else _default_name(e, f, m)
 	s.description = o.description if o.description else ("%s %s %s" % [f.description, e.description, m.description]).strip_edges()
 	s.color = e.color
-	s.tier = tier_for(caster.level if caster else 1)
+	s.tier = tier_for(level)
 
-	var bonus := 1.0 + (st.get_stat(StringName("dano_%s_pct" % element)) + st.get_stat(StringName("dano_%s_pct" % form))
+	var damage_type := &"fisico" if physical else element
+	var bonus := 1.0 + (st.get_stat(StringName("dano_%s_pct" % damage_type)) + st.get_stat(StringName("dano_%s_pct" % form))
 		+ st.get_stat(StringName("dano_%s_pct" % modifier))) / 100.0
 	if form == &"area" and st.has_flag(&"muro"):
 		bonus *= 1.3
@@ -118,7 +129,6 @@ static func build(element: StringName, form: StringName, modifier: StringName = 
 	var base_cost: float = o.cost if o.cost >= 0.0 else Formulas.BASE_COST * e.cost_mult * f.cost_mult * m.cost_mult
 	# El escudo ya cuesta 1,75 veces un proyectil. Graduar el recargo inicial.
 	if modifier == &"absorcion" and form == &"escudo" and o.cost < 0.0:
-		var level := caster.level if caster else 1
 		base_cost *= lerpf(1.22, m.cost_mult, clampf((level - 5.0) / 25.0, 0.0, 1.0)) / m.cost_mult
 	# Pegar más fuerte cuesta más: el doble de daño, casi un cuarto más de maná.
 	s.cost = base_cost * pow(maxf(1.0, growth), 0.3) * (1.0 - clampf(st.get_stat(&"reduccion_costo") / 100.0, 0.0, 0.75))

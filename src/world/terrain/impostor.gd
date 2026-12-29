@@ -1,14 +1,15 @@
 class_name TreeImpostor
 extends Node
-## Atlas de 8 vistas por especie, dibujado en la placa del jugador la primera vez que se carga y guardado
+## Atlas de 8 perfiles y una vista cenital por especie, dibujado en la placa del jugador la primera vez que se carga y guardado
 ## en user://. Una especie por vez; hasta que está, Vegetation sigue con la malla lejana.
 
-const VERSION := 1 ## subir si cambia el horneado
+const VERSION := 2 ## subir si cambia el horneado
 const VIEWS := 8
 const TILE := 256
 const DIR := "user://impostores/"
 const GROUP := &"vegetacion"
 const SHADER := preload("res://assets/shaders/impostor.gdshader")
+const SHADOW_SHADER := preload("res://assets/shaders/sombra_copa.gdshader")
 ## Solo albedo y recorte: sin luces, clima ni tinte de región (eso lo pone impostor.gdshader al dibujar).
 const BAKE := "shader_type spatial;
 render_mode unshaded, cull_disabled;
@@ -22,7 +23,8 @@ void vertex() { interior = smoothstep(0.0, 2.2, length(VERTEX - vec3(0.0, centro
 void fragment() {
 	vec4 t = texture(tex, UV * uv_escala);
 	if (hoja > 0.5) {
-		ALPHA = t.a;
+		float lod = clamp(textureQueryLod(tex, UV * uv_escala).y, 0.0, 4.0);
+		ALPHA = min(1.0, t.a * (1.0 + lod * 0.22));
 		ALPHA_SCISSOR_THRESHOLD = 0.45;
 	}
 	ALBEDO = t.rgb * tinte * (hoja > 0.5 ? mix(0.8, 1.35, interior) : mix(0.75, 1.0, COLOR.r));
@@ -82,13 +84,17 @@ static func bake_material(source: Material) -> ShaderMaterial:
 
 ## Cambia si cambia la malla, su textura o VERSION.
 static func key(source: Mesh) -> int:
-	var parts: Array = [VERSION, TILE]
+	var parts: Array = [VERSION, TILE, VIEWS, BAKE, ProjectSettings.get_setting("application/config/version", "")]
 	for i in source.get_surface_count():
 		var arrays := source.surface_get_arrays(i)
 		var bake := bake_material(source.surface_get_material(i))
 		var tex := bake.get_shader_parameter(&"tex") as Texture2D
-		parts.append_array([arrays[Mesh.ARRAY_VERTEX], arrays[Mesh.ARRAY_TEX_UV], tex.resource_path if tex else "",
-			bake.get_shader_parameter(&"tinte")])
+		var path := tex.resource_path.get_slice("::", 0) if tex else ""
+		var modified := FileAccess.get_modified_time(path) if path != "" and FileAccess.file_exists(path) else 0
+		parts.append_array([arrays[Mesh.ARRAY_VERTEX], arrays[Mesh.ARRAY_TEX_UV], arrays[Mesh.ARRAY_INDEX],
+			tex.resource_path if tex else "", modified,
+			bake.get_shader_parameter(&"tinte"), bake.get_shader_parameter(&"hoja"),
+			bake.get_shader_parameter(&"centro_y"), bake.get_shader_parameter(&"uv_escala")])
 	return hash(parts)
 
 ## Promedio lineal de lo que se ve (alfa sobre el recorte).
@@ -104,7 +110,7 @@ static func mean_albedo(img: Image) -> Color:
 	return Color(sum.r / n, sum.g / n, sum.b / n) if n else Color(0, 0, 0, 0)
 
 ## Arma el cartel de una especie a partir de su atlas.
-static func register(species: String, atlas: Texture2D, data: Dictionary) -> ArrayMesh:
+static func register(species: String, atlas: Texture2D, data: Dictionary, top: Texture2D = null) -> ArrayMesh:
 	var side: float = data.side
 	var base: float = data.base
 	var arrays: Array = []
@@ -118,12 +124,45 @@ static func register(species: String, atlas: Texture2D, data: Dictionary) -> Arr
 	mesh.custom_aabb = AABB(Vector3(-side / 2, base, -side / 2), Vector3.ONE * side)
 	var m := ShaderMaterial.new()
 	m.shader = SHADER
+	if top:
+		m.set_shader_parameter(&"cenital", top)
+		m.set_shader_parameter(&"con_copa", true)
+		mesh.set_meta(&"sombra_copa", _shadow_card(atlas, top, data))
 	for p: Array in [[&"atlas", atlas], [&"lado", side], [&"base_y", base], [&"centro_y", data.centro],
 			[&"hoja", data.hoja], [&"translucidez", data.translucidez], [&"caduca", data.get("caduca", 0.0)]]:
 		m.set_shader_parameter(p[0], p[1])
 	mesh.surface_set_material(0, m)
 	_done[species] = mesh
 	return mesh
+
+## Dos perfiles a 90° y una copa en la orientación real del tronco.
+## Igual que la silueta de reserva, son seis triángulos en una sola superficie.
+## Ningún vértice se orienta hacia el grifo ni depende de la cámara de sombras.
+static func _shadow_card(atlas: Texture2D, top: Texture2D, data: Dictionary) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var side: float = data.side
+	var center: float = data.centro
+	var bottom: float = data.base
+	for plane in 3:
+		for uv: Vector2 in [Vector2(0, 1), Vector2(0, 0), Vector2(1, 0), Vector2(1, 1)]:
+			var x := (uv.x - 0.5) * side
+			var y := bottom + (1.0 - uv.y) * side
+			st.set_uv(uv)
+			st.set_uv2(Vector2(2.0 if plane == 1 else 0.0, 1.0 if plane == 2 else 0.0))
+			match plane:
+				0: st.add_vertex(Vector3(x, y, 0))
+				1: st.add_vertex(Vector3(0, y, -x))
+				2: st.add_vertex(Vector3(x, center, (uv.y - 0.5) * side))
+		for i: int in [0, 1, 2, 0, 2, 3]:
+			st.add_index(plane * 4 + i)
+	var m := ShaderMaterial.new()
+	m.shader = SHADOW_SHADER
+	m.set_shader_parameter(&"atlas", atlas)
+	m.set_shader_parameter(&"cenital", top)
+	m.set_shader_parameter(&"caduca", data.get("caduca", 0.0))
+	st.set_material(m)
+	return st.commit()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -133,10 +172,10 @@ func _ready() -> void:
 		var path := "%s%s_%x.png" % [DIR, species, key(source)]
 		var data := info(source)
 		var img: Image = Image.load_from_file(path) if FileAccess.file_exists(path) else null
-		if img == null:
+		if img == null or img.get_size() != Vector2i(TILE * 4, TILE * 3):
 			img = await _bake(source, data)
 			# Un atlas vacío dejaría el árbol invisible: mejor seguir con la malla.
-			if img != null and mean_albedo(img).a > 0.0:
+			if img != null and mean_albedo(img.get_region(Rect2i(0, 0, TILE * 4, TILE * 2))).a > 0.0:
 				DirAccess.make_dir_recursive_absolute(DIR)
 				img.save_png(path)
 				print("impostor %s: albedo medio del atlas %s" % [species, mean_albedo(img)])
@@ -146,25 +185,33 @@ func _ready() -> void:
 		if img == null:
 			_done[species] = null
 		else:
+			# La tercera fila existe solo durante el horneado. La GPU guarda nueve celdas.
+			var crown := img.get_region(Rect2i(0, TILE * 2, TILE, TILE))
+			var top: Texture2D
+			if mean_albedo(crown).a > 0.0:
+				crown.fix_alpha_edges()
+				crown.generate_mipmaps()
+				top = ImageTexture.create_from_image(crown)
+			img.crop(TILE * 4, TILE * 2)
 			img.fix_alpha_edges()
 			img.generate_mipmaps()
-			register(species, ImageTexture.create_from_image(img), data)
+			register(species, ImageTexture.create_from_image(img), data, top)
 			get_tree().call_group(GROUP, &"apply_impostor", species)
 		await get_tree().process_frame
 	_baker = null
 	queue_free()
 
-## Las 8 vistas en una sola pasada: 8 copias giradas, en grilla, frente a una cámara ortográfica.
+## Una sola pasada ortográfica. El noveno árbol se mira desde +Y, con -Z hacia arriba.
 func _bake(source: Mesh, data: Dictionary) -> Image:
 	var side: float = data.side
 	var viewport := SubViewport.new()
-	viewport.size = Vector2i(TILE * 4, TILE * 2)
+	viewport.size = Vector2i(TILE * 4, TILE * 3)
 	viewport.own_world_3d = true
 	viewport.transparent_bg = true
 	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.size = side * 2.0
+	camera.size = side * 3.0
 	camera.position.z = 200.0 # lejos: también apaga cualquier efecto por cercanía
 	camera.far = 400.0
 	camera.environment = Environment.new()
@@ -172,13 +219,17 @@ func _bake(source: Mesh, data: Dictionary) -> Image:
 	var finish: Array[ShaderMaterial] = []
 	for i in source.get_surface_count():
 		finish.append(bake_material(source.surface_get_material(i)))
-	for k in VIEWS:
+	for k in VIEWS + 1:
 		var copy := MeshInstance3D.new()
 		copy.mesh = source
 		for i in finish.size():
 			copy.set_surface_override_material(i, finish[i])
-		copy.basis = Basis(Vector3.UP, -TAU * k / VIEWS)
-		copy.position = Vector3((k % 4 - 1.5) * side, (0.5 - floorf(k / 4.0)) * side - (float(data.base) + side * 0.5), 0.0)
+		if k == VIEWS:
+			copy.basis = Basis(Vector3.RIGHT, PI * 0.5)
+			copy.position = Vector3(-1.5 * side, -side, 0.0)
+		else:
+			copy.basis = Basis(Vector3.UP, -TAU * k / VIEWS)
+			copy.position = Vector3((k % 4 - 1.5) * side, (0.5 - floorf(k / 4.0)) * side - float(data.base), 0.0)
 		viewport.add_child(copy)
 	add_child(viewport)
 	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE

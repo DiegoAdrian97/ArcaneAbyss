@@ -13,6 +13,7 @@ const HUES := {
 static var kits := {}
 static var finishes := {}
 static var alloy: ShaderMaterial
+static var patinas: Dictionary = {}
 static var grain: ImageTexture
 var st := SurfaceTool.new()
 var bone := 0
@@ -28,6 +29,7 @@ var chest: Vector3
 static func release() -> void:
 	kits.clear()
 	finishes.clear()
+	patinas.clear()
 	alloy = null
 	grain = null
 
@@ -84,6 +86,23 @@ static func dress(root: Node3D, d: EnemyDefinition) -> void:
 	detail.extra_cull_margin = 0.6
 	sk.add_child(detail)
 
+## Variante estable entre cargas sin duplicar esqueleto, textura ni malla.
+## Las tres pátinas se comparten entre todas las especies, incluso tras ascender a élite.
+static func weather(root: Node3D, uid: StringName) -> void:
+	if uid == &"" or not alloy:
+		return
+	var detail := root.find_child("Insignias", true, false) as MeshInstance3D
+	if not detail:
+		return
+	var variant := posmod(hash(uid), 3)
+	if variant == 0:
+		return
+	if not patinas.has(variant):
+		var mat := alloy.duplicate() as ShaderMaterial
+		mat.set_shader_parameter(&"patina", -1.0 if variant == 1 else 1.0)
+		patinas[variant] = mat
+	detail.set_surface_override_material(0, patinas[variant])
+
 static func promote(root: Node3D, d: EnemyDefinition) -> void:
 	if d.boss:
 		return
@@ -139,9 +158,12 @@ func build(sk: Skeleton3D, d: EnemyDefinition, elite := false) -> void:
 		_: occult()
 	if family not in ["bestia","guardian"]:
 		regional_trim()
-	st.index()
+	field_gear(d)
 	if elite:
 		crest()
+	# Indexar también las piezas de élite. Después de indexar, los
+	# vértices nuevos no se referencian desde el índice ya generado.
+	st.index()
 	kits[id+("/elite" if elite else "")] = [st.commit(),skin,dark,fire,0.56 if style in ["hielo","pantano","vacio","nocturno","viuda"] else 0.22]
 
 func crest() -> void:
@@ -156,14 +178,16 @@ func crest() -> void:
 		seal(p+Vector3(side*0.12,0.115,-0.071),0.076)
 
 # Facetas con bordes biselados. UV.x distingue metal, cuero y piedras luminosas.
-func tri(a:Vector3,b:Vector3,c:Vector3,col:Color) -> void:
+func tri(a:Vector3,b:Vector3,c:Vector3,col:Color, relief := false) -> void:
 	var n := (b-a).cross(c-a).normalized()
 	if n.is_zero_approx():
 		return
 	for p:Vector3 in [a,c,b]:
 		st.set_normal(n)
 		st.set_color(col)
-		st.set_uv(Vector2(1.0 if col==fire else (0.6 if col==gold else 0.0),0))
+		st.set_uv(Vector2(1.0 if col==fire else (0.6 if col==gold else 0.0), 1.0 if relief and p == b else 0.0))
+		# Coordenadas en reposo para que el grabado acompañe pecho y cabeza al animar.
+		st.set_uv2(Vector2(p.x + 0.43 * p.z, p.y + 0.71 * p.z) * 2.6)
 		st.set_bones(PackedInt32Array([bone,0,0,0]))
 		st.set_weights(PackedFloat32Array([1,0,0,0]))
 		st.add_vertex(p)
@@ -190,7 +214,7 @@ func plate(p:Vector3,w:float,h:float,z:float,col:Color,lean:=0.0) -> void:
 		var y := b.lerp(p,0.13)+Vector3.FORWARD*z*0.23
 		tri(a,x,b,gold)
 		tri(x,y,b,gold)
-		tri(x,p+Vector3.FORWARD*z,y,col)
+		tri(x,p+Vector3.FORWARD*z,y,col,true)
 		tri(a,b,p+Vector3.BACK*z*0.4,dark)
 
 func seal(p:Vector3,size:float) -> void:
@@ -202,6 +226,98 @@ func arc(p:Vector3,r:float,start:float,end:float,steps:int,width:float) -> void:
 		var a := lerpf(start,end,float(i)/steps)
 		var b := lerpf(start,end,float(i+1)/steps)
 		shaft(p+Vector3(sin(a),cos(a),0)*r,p+Vector3(sin(b),cos(b),0)*r,width,width,gold,5)
+
+## El equipo de campaña se entiende también de espaldas. Las piezas se sueldan
+## a la malla de la especie, sin nodos, colisiones ni luces adicionales.
+func field_gear(d: EnemyDefinition) -> void:
+	bone = 0
+	match family:
+		"humano", "esbirro":
+			var ranged := false
+			for attack: Dictionary in d.attacks:
+				if attack.get("kind") == &"distancia" and attack.get("element", &"fisico") == &"fisico":
+					ranged = true
+					break
+			if ranged:
+				_quiver()
+			elif d.tags.has(&"escudo") or style == "orden":
+				# Gorjal escalonado y una hombrera reforzada del lado del escudo.
+				for j in 3:
+					plate(chest + Vector3(-0.27 - j*0.014, 0.21 - j*0.086, 0.032), 0.114, 0.137, 0.08, dark, -0.045)
+				for side: float in [-1.0, 1.0]:
+					var hinge := chest + Vector3(side*0.16, 0.22, -0.14)
+					shaft(hinge, chest + Vector3(0, 0.09, -0.206), 0.033, 0.022, gold, 6)
+				plate(chest + Vector3(0, 0.14, 0.185), 0.15, 0.262, 0.036, dark)
+			else:
+				# Bandolera de cuero con cierre y tres remaches.
+				var start := chest + Vector3(-0.18, 0.265, -0.144)
+				var end := chest + Vector3(0.135, -0.142, -0.159)
+				shaft(start, end, 0.037, 0.033, dark, 6)
+				for j in 3:
+					var rivet := start.lerp(end, 0.58 + j*0.125) + Vector3.FORWARD*0.035
+					plate(rivet, 0.014, 0.017, 0.009, gold)
+			if family == "esbirro":
+				for side: float in [-1.0, 1.0]:
+					for j in 3:
+						var rib := chest + Vector3(side*0.15, 0.09 - j*0.068, -0.115)
+						shaft(rib, rib + Vector3(-side*0.113, -0.076, -0.069), 0.028, 0.004, gold, 5)
+		"guardian":
+			# Branquias de fundición debajo del núcleo. Se conserva el punto débil posterior.
+			for side: float in [-1.0, 1.0]:
+				for j in 3:
+					var slot := chest + Vector3(side*(0.28 - j*0.036), 0.068 - j*0.092, -0.363)
+					plate(slot, 0.112, 0.076, 0.048, dark, side*0.052)
+					plate(slot + Vector3.FORWARD*0.047, 0.069, 0.016, 0.012, fire, side*0.019)
+		"bestia":
+			# Gorguera de escamas alternadas, dejando libre la mandíbula.
+			for side: float in [-1.0, 1.0]:
+				for j in 4:
+					var base := chest + Vector3(side*(0.131 + j*0.023), 0.17 - j*0.063, -0.107 + j*0.028)
+					plate(base, 0.066, 0.155 - j*0.012, 0.048, dark, -side*0.082)
+		"espectro":
+			# Dos medias lunas apuntadas, con nervio luminoso.
+			for side: float in [-1.0, 1.0]:
+				var hook := chest + Vector3(side*0.17, 0.20, 0.131)
+				var bend := hook + Vector3(side*0.22, -0.29, 0.16)
+				var tip := hook + Vector3(side*0.073, -0.72, 0.21)
+				shaft(hook, bend, 0.071, 0.041, gold, 5)
+				shaft(bend, tip, 0.042, 0.0, gold, 5)
+				shaft(bend + Vector3.FORWARD*0.043, tip, 0.018, 0.0, fire, 4)
+		"invocador":
+			for i in 5:
+				_streamer(i - 2)
+		"hechicero":
+			# Astrolabio de nuca con órbitas quebradas y piedra central.
+			var hub := chest + Vector3(0, 0.15, 0.255)
+			for side: float in [-1.0, 1.0]:
+				arc(hub, 0.193, 0.12*side, 2.85*side, 9, 0.009)
+				shaft(hub, hub + Vector3(side*0.193, 0, 0), 0.012, 0.008, gold, 4)
+			shaft(hub + Vector3.FORWARD*0.14, hub + Vector3.BACK*0.052, 0.048, 0.059, dark, 6)
+			shaft(hub + Vector3.BACK*0.05, hub + Vector3.BACK*0.118, 0.054, 0.0, fire, 6)
+
+func _quiver() -> void:
+	var base := chest + Vector3(-0.123, -0.135, 0.188)
+	var lip := chest + Vector3(0.205, 0.314, 0.206)
+	var axis := (lip - base).normalized()
+	shaft(base, lip, 0.056, 0.085, dark, 8)
+	shaft(lip - axis*0.038, lip, 0.089, 0.091, gold, 8)
+	shaft(base, base + axis*0.037, 0.063, 0.063, gold, 8)
+	for i in 4:
+		var offset := Vector3(0.027, -0.019, 0.0).rotated(axis, i * PI * 0.5)
+		var nock := lip + offset*1.36 + axis*(0.215 + i*0.021)
+		shaft(lip + offset, nock, 0.008, 0.006, gold, 4)
+		plate(nock - axis*0.056, 0.018, 0.054, 0.009, dark, 0.035)
+
+func _streamer(i: int) -> void:
+	var hook := chest + Vector3(i*0.082, 0.242, 0.15)
+	var fold := hook + Vector3(i*0.046, -0.257, 0.114)
+	var tip := fold + Vector3(i*0.04, -0.446 + absf(i)*0.087, 0.103)
+	var edge := Vector3.RIGHT*0.045
+	tri(hook - edge, hook + edge, fold - edge, dark)
+	tri(fold - edge, hook + edge, fold + edge, dark)
+	tri(fold - edge, fold + edge, tip, dark)
+	shaft(fold - edge, tip, 0.008, 0.002, gold, 4)
+	plate(fold + Vector3.BACK*0.012, 0.033, 0.069, 0.015, gold)
 
 func regional_trim() -> void:
 	bone = 0

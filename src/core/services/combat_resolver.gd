@@ -509,12 +509,16 @@ func tick(c: Combatant, delta: float) -> void:
 	var rate := c.stats.get_stat(&"mana_regen")
 	match c.hero_class:
 		"Guerrero", "Druida", "Ninja": mana_ready = false
+		"Arcano":
+			mana_ready = c.clock - c.last_mana_spend >= Formulas.ARCANE_DELAY
+			if not c.stats.has_flag(&"regen_arcana"):
+				rate = Formulas.arcane_regen(rate)
 		"Asesino":
 			mana_ready = c.clock - c.last_mana_spend >= 0.35
-			rate = minf(14.0, 8.0 + rate * 0.5)
+			rate = clampf(6.5 + rate * 0.4, 6.5, 12.0)
 		"Mentalista":
 			mana_ready = c.clock < c.procs.get(&"mental_hold", 0.0)
-			rate = 5.0
+			rate = 4.0
 	var stamina_ready := c.clock - c.last_stamina_spend >= Formulas.REGEN_DELAY and not c.blocking
 	if mana_ready or stamina_ready:
 		var mm := c.max_mana()

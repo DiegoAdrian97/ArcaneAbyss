@@ -78,6 +78,8 @@ static func spawn(id: StringName, level: int, pos: Vector3, opts: Dictionary = {
 	e.add_child(c)
 
 	e.model = _model(def, dims[1])
+	if not def.boss:
+		preload("res://src/enemies/regalia.gd").weather(e.model, e.uid)
 	e.model.scale = Vector3.ONE * stature
 	e.add_child(e.model)
 	var players := e.model.find_children("*", "AnimationPlayer", true, false)

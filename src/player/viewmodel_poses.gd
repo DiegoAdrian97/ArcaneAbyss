@@ -79,7 +79,7 @@ static func _firma(s: SpellSpec, own: Dictionary, prefix: String, charging: bool
 	if not gestures.has(clip):
 		var keys: Array = own["carga" if charging else "golpe"]
 		var other := Firma.espejar(keys)
-		var data := {"hold": charging, "firma": true}
+		var data := {"hold": charging, "firma": true, "contacto": own.contacto}
 		match own.lado:
 			"l": data.l = other
 			"ambas", "pie":

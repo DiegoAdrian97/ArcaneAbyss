@@ -9,11 +9,43 @@ const CLASES := {
 	"Mentalista": "res://src/magic/vfx/tecnicas/mentalista.gd", "Druida": "res://src/magic/vfx/tecnicas/druida.gd"}
 
 static var _mallas := {}
+static var _scripts := {}
+static var _gestos := {}
+
+## Segundos hasta el contacto y de acompañamiento. El último tramo es visual,
+## nunca impone un segundo bloqueo al jugador. No depende de la recarga del equipo.
+const TIEMPOS := {
+	"slash": Vector2(0.116, 0.235), "quake": Vector2(0.184, 0.344), "guard": Vector2(0.084, 0.27),
+	"stun": Vector2(0.165, 0.32), "ring": Vector2(0.15, 0.38),
+	"cut": Vector2(0.083, 0.185), "ricochet": Vector2(0.098, 0.205), "fang": Vector2(0.11, 0.24),
+	"toxin": Vector2(0.124, 0.238), "execute": Vector2(0.146, 0.28),
+	"star": Vector2(0.091, 0.21), "veil": Vector2(0.086, 0.248), "bomb": Vector2(0.115, 0.265),
+	"ambush": Vector2(0.098, 0.234), "trap": Vector2(0.148, 0.284),
+	"orb": Vector2(0.124, 0.275), "chain": Vector2(0.136, 0.282), "ward": Vector2(0.094, 0.29),
+	"stream": Vector2(0.128, 0.32), "nova": Vector2(0.204, 0.402),
+	"pulse": Vector2(0.11, 0.24), "mind": Vector2(0.138, 0.306), "echo": Vector2(0.15, 0.315),
+	"mindguard": Vector2(0.088, 0.29), "collapse": Vector2(0.186, 0.378),
+	"seed": Vector2(0.12, 0.25), "bloom": Vector2(0.111, 0.31), "bark": Vector2(0.094, 0.267),
+	"grove": Vector2(0.169, 0.362), "roar": Vector2(0.146, 0.31)
+}
+
+static func ritmo(spec: SpellSpec) -> Vector2:
+	var timing: Vector2 = TIEMPOS.get(spec.technique, Vector2(0.14, 0.3))
+	if spec.effect in ["rush", "escape", "rescue"]:
+		return Vector2(0.075, 0.215)
+	var i := indice(spec)
+	if i >= 0:
+		var base := float(SpellFactory.Kit.row(spec.role, i)[4])
+		var cooldown := float(SpellFactory.Kit.SKILLS[spec.role][i][3])
+		timing *= clampf(pow(cooldown / base, 0.16), 0.90, 1.15)
+	return timing
 
 static func _clase(spec: SpellSpec) -> GDScript:
 	if spec == null or spec.basic or not CLASES.has(spec.role):
 		return null
-	return load(CLASES[spec.role]) as GDScript
+	if not _scripts.has(spec.role):
+		_scripts[spec.role] = load(CLASES[spec.role]) as GDScript
+	return _scripts[spec.role]
 
 static func indice(spec: SpellSpec) -> int:
 	return SpellFactory.Kit.index(spec.role, spec.key)
@@ -35,8 +67,25 @@ static func tiene(spec: SpellSpec) -> bool:
 # ---------------- despacho ----------------
 
 static func gesto(spec: SpellSpec) -> Dictionary:
+	if spec == null or spec.basic:
+		return {}
+	if _gestos.has(spec.key):
+		return _gestos[spec.key]
 	var out: Variant = _llamar(&"gesto", spec)
-	return out if out is Dictionary else {}
+	if not out is Dictionary or out.is_empty():
+		return {}
+	# Mantener los fotogramas propios de cada técnica y ubicar el remate
+	# exactamente en el instante en que CombatController libera el hechizo.
+	var timing := ritmo(spec)
+	var contact := timing.x / (timing.x + timing.y)
+	var keys: Array = out.golpe
+	keys[1][0] = contact * 0.4
+	keys[2][0] = contact
+	keys[3][0] = lerpf(contact, 1.0, 0.42)
+	# No inclinar una espada o soltar el escudo al sostener el canal.
+	out.contacto = contact
+	_gestos[spec.key] = out
+	return out
 
 ## Queda como hijo de `ancla` (mano, arma, pie o escudo que de verdad pega). La libera quien llama.
 static func carga(spec: SpellSpec, ancla: Node3D) -> VfxNode:
