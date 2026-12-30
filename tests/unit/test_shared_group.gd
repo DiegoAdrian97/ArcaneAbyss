@@ -275,6 +275,27 @@ func test_guest_keeps_own_mount() -> void:
 	Coop.story.flags = {}
 	ok(Mounts.owned(&"caballo"),"la montura es del personaje, no de la campaña anfitriona")
 
+func test_remote_mount_is_drawn() -> void:
+	var Mirror := preload("res://src/multiplayer/mount_mirror.gd")
+	var body := PlayerBody.new()
+	tree.root.add_child(body)
+	_nodes.append(body)
+	body.manual_animation()
+	var at := Transform3D(Basis(Vector3.UP,0.5),Vector3(3,0,2))
+	var state := ["caballo",true,at,Transform3D(Basis.IDENTITY,Vector3(0,0.6,0)),"walk",0.2,1.0,false,"",0.0]
+	ok(Mirror.valid(state),"estado válido")
+	ok(not Mirror.valid(["dragon",true,at,at,"walk",0.0,1.0,false,"",0.0]),"animal inventado se rechaza")
+	ok(not Mirror.valid(["caballo",true]),"paquete corto se rechaza")
+	var huge := state.duplicate()
+	huge[2] = Transform3D(Basis.from_scale(Vector3(1000,0.001,1)),Vector3.ZERO)
+	ok(not Mirror.valid(huge),"animal deformado se rechaza")
+	ok(Mirror.show(body,state,0.05),"va montado")
+	var look := body.get_meta("mount") as MountLook
+	ok(look!=null and look.global_position.is_equal_approx(at.origin),"el animal está donde lo dice el dueño")
+	ok(body.global_position.distance_to(at.origin+Vector3(0,0.6,0))<0.01,"el jinete va en la silla")
+	ok(not Mirror.show(body,[],0.05),"al bajar deja de ir montado")
+	ok(not body.has_meta("mount") and not body.reins,"sin animal ni riendas")
+
 func test_remote_body_swings_arm() -> void:
 	var body := PlayerBody.new()
 	tree.root.add_child(body)

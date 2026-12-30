@@ -198,6 +198,13 @@ func _story_host() -> void:
 	Expedition.extract()
 	await SceneRouter.goto_region(&"valle", &"inicio")
 	check(await _hear("afuera", 90), "salen juntos")
+	await frames(60)
+	GameSession.set_flag(&"montura_caballo", true)
+	player.riding.mount(&"caballo")
+	check(player.riding.active(), "el anfitrión monta")
+	Coop.net.say("monto")
+	check(await _hear("te veo", 30), "el invitado ve la montura")
+	player.riding.dismount()
 
 func _story_guest() -> void:
 	_listen()
@@ -262,7 +269,17 @@ func _story_guest() -> void:
 	await frames(30)
 	check(not Expedition.active() and player.global_position.distance_to(Coop.net.poses[1][2]) < 20.0, "salgo con él", "%s y él en %s %s" % [Expedition.active(), Coop.net.poses[1], Coop.zone])
 	Coop.net.say("afuera")
+	check(await _hear("monto", 30), "avisa que montó")
 	await frames(60)
+	var rider: PlayerBody = Coop.actors.get(1)
+	var seen := rider != null and rider.has_meta("mount") and rider.reins
+	check(seen and (rider.get_meta("mount") as MountLook).global_position.distance_to(Coop.net.poses[1][2]) < 4.0, "ve al anfitrión montado")
+	if seen: # el anfitrión está en primera persona: el jinete va en la silla y no sobre la cruz
+		var look := rider.get_meta("mount") as MountLook
+		var at: Vector3 = look.global_transform.affine_inverse() * rider.global_position
+		var sent: Vector3 = Coop.net.poses[1][7][3].origin
+		check(at.distance_to(sent) < 0.1, "el jinete en su lugar", "%s y %s" % [at, sent])
+	Coop.net.say("te veo")
 	var own := Expedition.start(&"estrato_1", 1, [], 77)
 	check(not Coop.trip.helping() and not own.get(&"coop", false), "su próxima expedición es suya")
 	Expedition.extract()

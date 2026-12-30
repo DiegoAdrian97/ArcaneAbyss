@@ -187,6 +187,13 @@ func walk(clip: StringName, pace: float, phase: float, aside := 0.0, turn := 0.0
 func stand() -> void:
 	_aside_goal = 0.0
 
+## Para que otro lo repita igual (cooperativo): dónde está el modelo y si va al galope.
+func model_transform() -> Transform3D:
+	return _model.global_transform
+
+func galloping() -> bool:
+	return String(_anim.current_animation).begins_with("galope_")
+
 # --- Motion Matching ---
 
 const MELT := 0.24 ## lo que tarda en fundirse una pose con la siguiente

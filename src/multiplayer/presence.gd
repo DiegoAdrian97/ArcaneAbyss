@@ -1,6 +1,7 @@
 extends Node
 
 const Party = preload("res://src/multiplayer/party.gd")
+const MountMirror := preload("res://src/multiplayer/mount_mirror.gd")
 var net := Party.new()
 var link := preload("res://src/multiplayer/link.gd").new()
 var shared := preload("res://src/multiplayer/world_view.gd").new()
@@ -211,7 +212,7 @@ func _process(delta: float) -> void:
 			var speed := player.velocity.length()
 			var motion := 3 if not player.is_on_floor() else (2 if speed > 2.3 else (1 if speed > 0.2 else 0))
 			var hp := clampf(player.combatant.health / maxf(1,player.combatant.max_health()),0,1)
-			net.send_pose(zone,player.global_position,player.body.global_rotation.y,hp,motion)
+			net.send_pose(zone,player.global_position,player.body.global_rotation.y,hp,motion,player.body.sheathed,MountMirror.state(player))
 		_update_hud(player)
 	for id: int in net.poses:
 		if id == net.local_id:
@@ -233,11 +234,14 @@ func _process(delta: float) -> void:
 			actors[id] = body
 			body.global_position = target
 			body.rotation.y = packet[3]
+		body.sheathed = packet.size()>6 and packet[6]
+		var mounted := MountMirror.show(body,packet[7] if packet.size()>7 else [],delta)
 		var weight := 1.0 - exp(-18.0 * delta)
-		body.global_position = target if body.global_position.distance_to(target) > 6 else body.global_position.lerp(target,weight)
-		body.rotation.y = lerp_angle(body.rotation.y,packet[3],weight)
-		body.play([&"idle",&"walk",&"run",&"jump"][packet[5]])
-		body.advance(delta)
+		if not mounted:
+			body.global_position = target if body.global_position.distance_to(target) > 6 else body.global_position.lerp(target,weight)
+			body.rotation.y = lerp_angle(body.rotation.y,packet[3],weight)
+			body.play([&"idle",&"walk",&"run",&"jump"][packet[5]])
+			body.advance(delta)
 		if body.has_meta("party_plate"):
 			body.get_meta("party_plate").update_info(net.members[id].name,packet[4],duel.fighting(id))
 

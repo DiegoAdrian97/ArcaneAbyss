@@ -1,4 +1,5 @@
 extends Node
+const MountMirror := preload("res://src/multiplayer/mount_mirror.gd")
 ## Canal aislado de presencia. Nunca recibe recursos, partidas ni objetos de inventario.
 ## Para entrar hay que probar que se conocen el código de la sala y la contraseña; ninguno de los dos viaja por la red.
 signal changed
@@ -9,7 +10,7 @@ signal dropped ## se cortó sin que nadie se fuera: conviene volver a entrar
 signal ended ## el anfitrión cerró la sala o nos sacó
 signal notice(line: String)
 
-const VERSION := "coop-8" # subirlo cuando cambien los mensajes: Windows y Mac se entienden si coincide
+const VERSION := "coop-9" # subirlo cuando cambien los mensajes: Windows y Mac se entienden si coincide
 const PORT := 27481
 const Keys := preload("res://src/multiplayer/invite.gd")
 var members := {}
@@ -386,11 +387,11 @@ func _roster(data: Dictionary) -> void:
 			poses.erase(id)
 	changed.emit()
 
-func send_pose(zone: String, pos: Vector3, yaw: float, health: float, motion: int) -> void:
+func send_pose(zone: String, pos: Vector3, yaw: float, health: float, motion: int, sheathed := false, mount: Array = []) -> void:
 	if not local_id:
 		return
 	serial += 1
-	var packet := [serial, zone, pos, yaw, health, motion]
+	var packet := [serial, zone, pos, yaw, health, motion, sheathed, mount]
 	if local_id == 1:
 		_accept(1, packet)
 	else:
@@ -414,11 +415,13 @@ func _submit(packet: Array) -> void:
 		_accept(multiplayer.get_remote_sender_id(),packet)
 
 func _accept(id: int, p: Array) -> void:
-	if not _allowed(id,"pose",20) or p.size() != 6:
+	if not _allowed(id,"pose",20) or p.size() != 8:
 		return
 	if not (p[0] is int and p[1] is String and p[2] is Vector3 and p[3] is float and p[4] is float and p[5] is int):
 		return
-	if p[1].length() > 80 or not p[2].is_finite() or p[2].length() > 100000 or not is_finite(p[3]) or not is_finite(p[4]) or p[4] < 0 or p[4] > 1 or p[5] not in [0,1,2,3]:
+	if p[1].length() > 80 or not p[2].is_finite() or p[2].length() > 100000 or not is_finite(p[3]) or not is_finite(p[4]) or p[4] < 0 or p[4] > 1 or p[5] not in [0,1,2,3] or not p[6] is bool or not MountMirror.valid(p[7]):
+		return
+	if not p[7].is_empty() and p[7][2].origin.distance_to(p[2]) > (10.0 if p[7][1] else 90.0): # el animal va donde va su dueño
 		return
 	_receive(id,p)
 	pose_time[id] = Time.get_ticks_msec()
