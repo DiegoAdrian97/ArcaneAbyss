@@ -4,7 +4,7 @@ signal changed
 signal message(id: int, line: String)
 signal marker(id: int, point: Vector3, zone: String)
 
-const VERSION := "0.13.1-presence-1"
+const VERSION := "0.13.1-world-2"
 const PORT := 27481
 var members := {}
 var poses := {}
@@ -42,6 +42,10 @@ func stop(reason := "Sin conexión") -> void:
 		peer = null
 	local_id = 0
 	members.clear()
+	viewers.clear()
+	viewing = false
+	last_frame = 0
+	frame_no = 0
 	poses.clear()
 	pending.clear()
 	rates.clear()
@@ -111,6 +115,7 @@ func _hello(version: String, data: Dictionary) -> void:
 	_publish()
 
 func _departed(id: int) -> void:
+	viewers.erase(id)
 	pending.erase(id)
 	if local_id == 1 and members.erase(id):
 		poses.erase(id)
@@ -227,3 +232,41 @@ func _change(data: Dictionary) -> void:
 	if local_id == 1 and _allowed(id,"profile",350) and _valid(data):
 		members[id] = data
 		_publish()
+
+# El invitado solicita una vista de solo lectura. El servidor nunca acepta entidades.
+signal world_frame(sequence: int, region: String, center: Vector3, rows: Array)
+var viewers := {}
+var viewing := false
+var last_frame := 0
+var frame_no := 0
+
+func watch(on: bool) -> void:
+	if local_id <= 1:
+		return
+	viewing = on
+	_watch.rpc_id(1,on)
+	changed.emit()
+
+@rpc("any_peer","call_remote","reliable")
+func _watch(on: bool) -> void:
+	var id := multiplayer.get_remote_sender_id()
+	if local_id == 1 and members.has(id):
+		if on:
+			viewers[id] = true
+		else:
+			viewers.erase(id)
+
+func broadcast_world(region: String, center: Vector3, rows: Array) -> void:
+	if local_id != 1:
+		return
+	frame_no += 1
+	for id: int in viewers:
+		if poses.has(id) and poses[id][1] == region and center.distance_squared_to(poses[id][2]) <= 1600.0:
+			_world.rpc_id(id,frame_no,region,center,rows)
+
+@rpc("authority","call_remote","unreliable",3)
+func _world(sequence: int, region: String, center: Vector3, rows: Array) -> void:
+	if not viewing or sequence <= last_frame or rows.size() > 128 or not center.is_finite():
+		return
+	last_frame = sequence
+	world_frame.emit(sequence,region,center,rows)

@@ -6,6 +6,7 @@ var status: Label
 var messages: Label
 var controls: HBoxContainer
 var leave: Button
+var watch_button: Button
 var group: VBoxContainer
 
 func _init() -> void:
@@ -23,7 +24,7 @@ func _fill() -> void:
 	col.custom_minimum_size.x = 790
 	body.add_child(col)
 	col.add_child(UiKit.title("Grupo privado", UiKit.H2, UiKit.BONE))
-	col.add_child(UiKit.wrap_label("Solo para redes de confianza. Compartís presencia y chat. El combate, las misiones y el botín siguen siendo locales.", UiKit.BODY))
+	col.add_child(UiKit.wrap_label("Solo para redes de confianza. Podés observar enemigos cercanos sin atacarlos. Combate, misiones y botín siguen siendo locales.", UiKit.BODY))
 	col.add_child(status)
 	col.add_child(controls)
 	address.placeholder_text = "IP del anfitrión"
@@ -33,6 +34,8 @@ func _fill() -> void:
 	controls.add_child(UiKit.button("Unirme", _start.bind(false),true))
 	col.add_child(group)
 	group.add_child(messages)
+	watch_button = UiKit.button("Observar",_watch,true)
+	group.add_child(watch_button)
 	input.placeholder_text = "Enter para enviar · /aqui para marcar tu ubicación"
 	input.max_length = 180
 	input.custom_minimum_size.y = 48
@@ -51,6 +54,9 @@ func _fill() -> void:
 func _start(hosting: bool) -> void:
 	Coop.begin(hosting,address.text)
 
+func _watch() -> void:
+	Coop.net.watch(not Coop.net.viewing)
+
 func _leave() -> void:
 	Coop.net.stop()
 
@@ -63,6 +69,8 @@ func _chat(_id: int,_line: String) -> void:
 
 func _refresh() -> void:
 	leave.visible = Coop.net.peer != null
+	watch_button.visible = Coop.net.local_id > 1
+	watch_button.text = "Volver a enemigos locales" if Coop.net.viewing else "Observar enemigos del anfitrión · 40 m · sin combate"
 	controls.visible = Coop.net.peer == null
 	group.visible = Coop.net.local_id != 0
 	status.text = "%s · %d/4" % [Coop.net.status,Coop.net.members.size()]

@@ -18,3 +18,11 @@ Con la misma revisión en ambos equipos, cargar personajes por separado en el mi
 - [ ] Separar guardado de mundo y personaje, respaldo, transacciones de loot, misiones compatibles, decisiones, comercio y recuperación ante caídas.
 - [ ] Viaje, monturas, mazmorras, jefes y contenido de grupo. Coordinar con Claude antes de cambiar jefes.
 - [ ] Salas autenticadas, invitaciones, relay, reingreso, moderación y pruebas de pérdida de paquetes. No publicar como multijugador completo antes de validar.
+
+## Mundo compartido · primera etapa
+
+- [x] Protocolo world-2. Ambos equipos deben usar esta revisión. Pausa → Cooperativo → Unirme → Observar enemigos del anfitrión. Vista opcional sin interacción. Para volver al combate local elegí Volver a enemigos locales.
+- [x] El anfitrión envía hasta ocho muestras por segundo de enemigos comunes visibles en un radio de 80 m. Solo reciben la vista invitados en su región a 40 m o menos. Identidad de instancia válida durante la sesión, especie, variación, transformación, vida y clip de animación. Se retiran las réplicas ausentes. Los jefes se mantienen locales.
+- [x] Mientras hay datos vigentes se suspenden y ocultan los enemigos locales de ese radio. Se recuperan al salir de la región, desconectarse, cancelar la vista o pasar 1,2 s sin una muestra válida. Con más de 128 enemigos se interrumpe el envío en lugar de recortar el grupo.
+- [x] bash world_test.sh en Godot 4.8 con dos procesos ENet y modelos simulados. Prueba alta, interpolación, vida, baja, restauración y exclusión de jefes. bash run_isolated.sh para grupo de cuatro.
+- [ ] Validar con recursos reales. El ID de instancia no persiste al recargar. Verificar señales, selección de objetivo, colisiones, animaciones, carga de modelos y tráfico en zonas densas. No hay simulación de combate compartido ni sincronización de hora, clima, misiones o guardado. No usar para una campaña.
