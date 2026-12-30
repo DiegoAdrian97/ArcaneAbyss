@@ -119,6 +119,7 @@ func test_atlas_junta_dibujos() -> void:
 		var counts := []
 		for use_atlas in [false, true]:
 			Atlas._made.clear()
+			Batcher._ready_made.clear()
 			Atlas._failed = not use_atlas
 			var saved: ShaderMaterial = Atlas._material
 			if not use_atlas:
@@ -134,6 +135,7 @@ func test_atlas_junta_dibujos() -> void:
 		total[1] += counts[1]
 		print("dibujos %s: %d -> %d" % [scene, counts[0], counts[1]])
 	Atlas._made.clear()
+	Batcher._ready_made.clear()
 	ok(total[1] < total[0], "menos dibujos: %s" % [total])
 
 
