@@ -1,6 +1,7 @@
 extends Node3D
 ## Los pedidos solo aportan técnica y puntería. Daño, alcance y blancos se resuelven aquí.
 var net
+var native
 var view
 var pending := []
 var shots := []
@@ -37,6 +38,10 @@ func _queue(id: int,key: String,dir: Vector3) -> void:
 
 func _spell(spec: SpellSpec,caster: Combatant) -> void:
 	if net.local_id and caster == GameSession.player_combatant():
+		if native and not spec.basic:
+			if net.viewing and view.expires:
+				net.request_action("%s|%.4f" % [spec.key,float(spec.get_meta("coop_charge",1.0))],spec.get_meta("coop_direction",(GameSession.player as Player).aim_dir()))
+			return
 		local("magic" if spec.basic else String(spec.key))
 
 func local(key: String) -> void:
@@ -54,9 +59,9 @@ func _queue_native(key: String,dir: Vector3,origin: Vector3) -> void:
 	pending.append([1,key,dir,origin])
 
 func _damage(target: Combatant, hit: HitInfo, result: HitResult) -> void:
-	if net.local_id == 1 and not net.viewers.is_empty() and hit.source == GameSession.player_combatant() and target.body() is Enemy and result.final > 0:
+	if net.local_id == 1 and not net.viewers.is_empty() and hit.source and (hit.source == GameSession.player_combatant() or hit.source.get("peer_id")) and target.body() is Enemy and result.final > 0:
 		var pos := target.aim_point()
-		net.effect(1,region,"impact",pos,pos,Color.GOLD,0.22,result.final)
+		net.effect(int(hit.source.get("peer_id")) if hit.source.get("peer_id") else 1,region,"impact",pos,pos,Color.GOLD,0.22,result.final)
 
 func _physics_process(delta: float) -> void:
 	if not net.local_id:
@@ -124,15 +129,22 @@ func _wall(a: Vector3,b: Vector3) -> Vector3:
 
 func _launch(entry: Array) -> void:
 	var id: int = entry[0]
-	var key: String = entry[1]
+	var raw: String = entry[1]
+	var key := raw.get_slice("|",0)
 	var dir: Vector3 = entry[2]
-	var native := id == 1
-	if not net.members.has(id) or (not native and not net.in_encounter(id,region)):
+	var is_host := id == 1
+	if not net.members.has(id) or (not is_host and not net.in_encounter(id,region)):
 		return
-	var s := _spec(id,key)
-	if not s or (not native and not _pay(id,key,s)):
+	if self.native and key not in ["light","heavy","arrow","magic"]:
+		if id != 1:
+			self.native.launch(id,raw,dir)
 		return
-	var a: Vector3 = entry[3] if native else net.poses[id][2] + Vector3.UP*1.5
+	var s: SpellSpec = _spec(id,key)
+	if self.native and not is_host:
+		s = self.native.basic(id,raw)
+	if not s or (not is_host and not _pay(id,key,s)):
+		return
+	var a: Vector3 = entry[3] if is_host else net.poses[id][2] + Vector3.UP*1.5
 	var end := _wall(a,a+dir*clampf(s.range,1,40))
 	if s.form == &"area" and s.technique not in ["quake","ring","roar"]:
 		for node in get_tree().get_nodes_in_group(&"enemies"):
@@ -149,7 +161,7 @@ func _launch(entry: Array) -> void:
 	var duration := clampf(a.distance_to(end)/maxf(8,s.speed),0.05,5.0) if kind == "proyectil" else 0.2
 	net.effect(id,region,kind,a,end,s.color,duration)
 	# El jugador anfitrión ya produjo su golpe mediante el controlador normal.
-	if native or kind == "escudo" or s.damage <= 0:
+	if is_host or kind == "escudo" or s.damage <= 0:
 		return
 	shots.append({"id":id,"s":s,"a":a,"b":end,"time":duration,"elapsed":0.0})
 
@@ -180,11 +192,18 @@ func _step(shot: Dictionary,delta: float) -> bool:
 		var t: Combatant = targets[i][1]
 		if not is_instance_valid(t) or t.dead:
 			continue
-		var hit := s.make_hit(null)
+		var hit: HitInfo
+		if native:
+			hit = native.weapon_hit(shot.id,s,last,targets[i][2])
+			if not hit:
+				return true
+		else:
+			hit = s.make_hit(null)
 		hit.tags.append(&"cooperativo")
 		hit.set_meta("peer_id",shot.id)
 		var result := t.receive(hit)
-		net.effect(shot.id,region,"impact",targets[i][2],targets[i][2],s.color,0.22,result.final)
+		if not native:
+			net.effect(shot.id,region,"impact",targets[i][2],targets[i][2],s.color,0.22,result.final)
 	return not projectile or not targets.is_empty() or shot.elapsed >= shot.time
 
 func _fx(_id: int,zone: String,kind: String,a: Vector3,b: Vector3,tint: Color,seconds: float,amount: float) -> void:

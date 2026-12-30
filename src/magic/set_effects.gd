@@ -74,9 +74,9 @@ func _exit_tree() -> void:
 ## Crea o apaga los poderes según las piezas puestas.
 func refresh() -> void:
 	var c := _c
-	if c == null or c.faction != Combatant.Faction.PLAYER or GameSession.character == null:
+	if c == null or c.faction != Combatant.Faction.PLAYER or c.sheet_owner() == null:
 		return
-	var worn := CharacterStats.worn_ids(GameSession.character)
+	var worn := CharacterStats.worn_ids(c.sheet_owner())
 	var want: Dictionary[StringName, int] = {}
 	if not c.dead and not worn.is_empty():
 		for col: CollectionDefinition in Database.all(&"collection"):
@@ -264,7 +264,7 @@ func _prism(element: StringName, target: Combatant) -> void:
 	var c := _c
 	_colors[element] = c.clock
 	var n := mini(_colors.values().filter(func(t: float) -> bool: return c.clock - t <= _p(&"cj_color_4", "seg")).size(), int(_p(&"cj_color_4", "max")))
-	GameSession.add_buff(&"cj_prisma", {&"dano_total_pct": _p(&"cj_color_4", "por") * n}, _p(&"cj_color_4", "seg"), "Prisma", n)
+	_c.grant_buff(&"cj_prisma", {&"dano_total_pct": _p(&"cj_color_4", "por") * n}, _p(&"cj_color_4", "seg"), "Prisma", n)
 	if has(&"cj_color_6") and n >= int(_p(&"cj_color_6", "con")) and cool(&"cj_color_6", _p(&"cj_color_6", "cd")):
 		var at := target.world_position()
 		var spec := look(element)
@@ -308,11 +308,11 @@ func _on_died(target: Combatant, hit: HitInfo) -> void:
 			&"vel_ataque": _p(&"cj_sangre_6", "vel"), &"vel_lanzamiento": _p(&"cj_sangre_6", "vel")})
 
 func stack(id: StringName, label: String, top: int, seconds: float, each: Dictionary) -> void:
-	var n := mini(GameSession.buff_stacks(id) + 1, top)
+	var n := mini(int(_c.active_buffs().get(id,{}).get("stacks",0)) + 1, top)
 	var bonus := {}
 	for s: StringName in each:
 		bonus[s] = each[s] * n
-	GameSession.add_buff(id, bonus, seconds, label, n)
+	_c.grant_buff(id, bonus, seconds, label, n)
 
 func _ice(at: Vector3) -> void:
 	later(&"hielo", at, _p(&"cj_hielo_4", "radio"), power() * _p(&"cj_hielo_4", "poder"),
@@ -431,8 +431,8 @@ func step(delta: float) -> void:
 func _labels() -> void:
 	var c := _c
 	for id: StringName in STACKING:
-		if GameSession.buffs.has(id) and not has(STACKING[id]):
-			GameSession.buffs[id].left = 0.0
+		if _c.active_buffs().has(id) and not has(STACKING[id]):
+			_c.active_buffs()[id].left = 0.0
 	if has(&"cj_anima_6"):
 		var now: Dictionary[int, Vector3] = {}
 		for a: SummonAlly in SummonAlly.of(c):
@@ -443,8 +443,8 @@ func _labels() -> void:
 				later(&"oscuridad", _animas[id], _p(&"cj_anima_6", "radio"), power() * _p(&"cj_anima_6", "poder"))
 		_animas = now
 		if not now.is_empty():
-			GameSession.add_buff(&"cj_coro", {&"dano_total_pct": _p(&"cj_anima_6", "por") * now.size()}, 1.2, "Coro", now.size())
+			_c.grant_buff(&"cj_coro", {&"dano_total_pct": _p(&"cj_anima_6", "por") * now.size()}, 1.2, "Coro", now.size())
 	if has(&"cj_rayo_6") and _charge >= _p(&"cj_rayo_6", "metros"):
-		GameSession.add_buff(&"cj_carga", {}, 1.2, "Cargado")
+		_c.grant_buff(&"cj_carga", {}, 1.2, "Cargado")
 	if has(&"cj_zarza_6") and _grudge > 0.0:
-		GameSession.add_buff(&"cj_rencor", {}, 1.2, "Rencor: %d" % roundi(_grudge))
+		_c.grant_buff(&"cj_rencor", {}, 1.2, "Rencor: %d" % roundi(_grudge))

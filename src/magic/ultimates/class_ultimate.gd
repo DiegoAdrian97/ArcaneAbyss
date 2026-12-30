@@ -57,6 +57,7 @@ func _update(delta: float) -> void:
 					finish()
 					return
 				at = _marked.world_position()
+				EventBus.coop_visual.emit(spec,"burst",at,Vector3.ZERO,0.0)
 				Look.descarga(role, spec.color, at)
 				var execute := _marked.health < _marked.max_health() * 0.35
 				strike(_marked, (12.0 if execute else 6.0) if _pulse == 6 else 2.2, at)
@@ -66,6 +67,7 @@ func _update(delta: float) -> void:
 				at = owner_c.world_position()
 				wave(at, 12.0)
 				for target: Combatant in foes(at, 12.0).slice(0, 8):
+					EventBus.coop_visual.emit(spec,"burst",target.world_position(),Vector3.ZERO,0.0)
 					Look.descarga(role, spec.color, target.world_position())
 					strike(target, 4.5, at)
 				_next += 1.0
@@ -93,8 +95,11 @@ func _update(delta: float) -> void:
 					_next += 0.5
 			"Druida":
 				wave(at, 8.0)
-				if at.distance_to(owner_c.world_position()) <= 8.0:
+				if not owner_c.has_meta("coop_guest") and at.distance_to(owner_c.world_position()) <= 8.0:
 					owner_c.heal(owner_c.max_health() * 0.05)
+				for ally: Combatant in MagicUtil.allies(owner_c.faction,at,8.0):
+					if ally != owner_c and (ally.peer_id or (owner_c.peer_id and ally == GameSession.player_combatant())):
+						ally.heal(ally.max_health()*0.05)
 				for target in foes(at, 8.0):
 					strike(target, 1.2, at)
 				_next += 1.0

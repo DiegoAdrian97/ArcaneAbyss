@@ -4,6 +4,7 @@ const Party = preload("res://src/multiplayer/party.gd")
 var net := Party.new()
 var shared := preload("res://src/multiplayer/world_view.gd").new()
 var battle := preload("res://src/multiplayer/combat.gd").new()
+var native := preload("res://src/multiplayer/native_spells.gd").new()
 var actors := {}
 var marks := {}
 var history := PackedStringArray()
@@ -22,6 +23,9 @@ func _ready() -> void:
 	shared.bind(net)
 	add_child(battle)
 	battle.bind(net,shared)
+	add_child(native)
+	native.bind(net,shared)
+	battle.native = native
 	net.changed.connect(_changed)
 	net.message.connect(_message)
 	net.marker.connect(_mark)

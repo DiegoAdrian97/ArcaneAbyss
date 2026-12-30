@@ -4,7 +4,7 @@ signal changed
 signal message(id: int, line: String)
 signal marker(id: int, point: Vector3, zone: String)
 
-const VERSION := "0.13.1-combat-3"
+const VERSION := "0.13.1-combat-4"
 const PORT := 27481
 var members := {}
 var poses := {}
@@ -317,3 +317,57 @@ func effect(who: int,zone: String,kind: String,a: Vector3,b: Vector3,tint: Color
 func _fx(who: int,zone: String,kind: String,a: Vector3,b: Vector3,tint: Color,seconds: float,amount: float) -> void:
 	if viewing and a.is_finite() and b.is_finite() and is_finite(seconds) and seconds > 0 and seconds <= 6:
 		combat_fx.emit(who,zone,kind,a,b,tint,seconds,amount)
+
+signal kit_received(id: int, data: Dictionary)
+signal channel_received(id: int, aim: Vector3)
+signal stage_received(data: Array)
+signal restored(life: float, mana: float, charge: float)
+
+func equip(data: Dictionary) -> void:
+	if local_id > 1 and viewing:
+		_loadout.rpc_id(1,data)
+
+@rpc("any_peer","call_remote","reliable",4)
+func _loadout(data: Dictionary) -> void:
+	var id := multiplayer.get_remote_sender_id()
+	if local_id == 1 and viewers.has(id) and _allowed(id,"kit",200) and data.size() <= 12 and var_to_bytes(data).size() <= 24576:
+		kit_received.emit(id,data)
+
+func aim(direction: Vector3) -> void:
+	if local_id > 1 and viewing:
+		_aim.rpc_id(1,direction)
+
+@rpc("any_peer","call_remote","unreliable_ordered",6)
+func _aim(direction: Vector3) -> void:
+	var id := multiplayer.get_remote_sender_id()
+	if local_id == 1 and viewers.has(id) and direction.is_finite() and (direction == Vector3.ZERO or absf(direction.length_squared()-1.0)<0.02):
+		channel_received.emit(id,direction)
+
+func presentation(who: int, zone: String, packet: Array, moving := false) -> void:
+	if local_id != 1:
+		return
+	for id: int in viewers:
+		if (who != id or packet[1] in ["healing","drain","flight","impact","chain_arc","explosion"]) and in_encounter(id,zone):
+			if moving:
+				_flying.rpc_id(id,packet)
+			else:
+				_stage.rpc_id(id,packet)
+
+@rpc("authority","call_remote","unreliable",7)
+func _flying(packet: Array) -> void:
+	if viewing:
+		stage_received.emit(packet)
+
+@rpc("authority","call_remote","reliable",5)
+func _stage(packet: Array) -> void:
+	if viewing:
+		stage_received.emit(packet)
+
+func restore(id: int,life: float,mana: float,charge: float) -> void:
+	if local_id == 1 and viewers.has(id):
+		_restore.rpc_id(id,life,mana,charge)
+
+@rpc("authority","call_remote","reliable",4)
+func _restore(life: float,mana: float,charge: float) -> void:
+	if viewing and is_finite(life) and is_finite(mana) and is_finite(charge):
+		restored.emit(life,mana,charge)

@@ -146,6 +146,8 @@ static func muzzle(spec: SpellSpec, parent: Node3D) -> void:
 ## Cuerpo del proyectil; -Z es el frente. Una forma por elemento: VfxFlight.
 ## Destello de salida propio de la técnica; false = sin firma, va el de siempre.
 static func salida(spec: SpellSpec, from: Vector3, dir: Vector3) -> bool:
+	if spec and spec.has_meta("source_peer"):
+		EventBus.coop_visual.emit(spec,"salida",from,dir,0.0)
 	return Firma.salida(spec, from, dir) != null
 
 static func projectile(spec: SpellSpec) -> Node3D:
@@ -157,6 +159,8 @@ static func projectile(spec: SpellSpec) -> Node3D:
 	return n
 
 static func impact(spec: SpellSpec, pos: Vector3, normal: Vector3 = Vector3.UP) -> void:
+	if spec and spec.has_meta("source_peer"):
+		EventBus.coop_visual.emit(spec,"impact",pos,normal,0.0)
 	Wildfire.touch(spec, pos)
 	if Firma.impacto(spec, pos, normal):
 		return
@@ -214,6 +218,8 @@ static func impact(spec: SpellSpec, pos: Vector3, normal: Vector3 = Vector3.UP) 
 
 ## struck: chocó con algo. Si estalló en el aire, solo toca el piso cuando lo tiene pegado.
 static func explosion(spec: SpellSpec, pos: Vector3, radius: float, struck := true) -> void:
+	if spec and spec.has_meta("source_peer"):
+		EventBus.coop_visual.emit(spec,"explosion",pos,Vector3.ZERO,radius)
 	Wildfire.touch(spec, pos)
 	if Firma.estallido(spec, pos, radius):
 		return
@@ -275,6 +281,8 @@ static func gear_burst(element: StringName, pos: Vector3, radius: float) -> void
 
 ## Destello instantáneo de rayo.
 static func ray(spec: SpellSpec, from: Vector3, to: Vector3) -> void:
+	if spec and spec.has_meta("source_peer"):
+		EventBus.coop_visual.emit(spec,"ray",from,to,0.0)
 	if Firma.rayo(spec, from, to):
 		return
 	var tier := _tier(spec)
@@ -308,6 +316,8 @@ static func beam_update(node: Variant, from: Vector3, to: Vector3) -> void:
 
 ## Eslabón que salta de un objetivo a otro.
 static func chain_arc(spec: SpellSpec, from: Vector3, to: Vector3) -> void:
+	if spec and spec.has_meta("source_peer"):
+		EventBus.coop_visual.emit(spec,"chain_arc",from,to,0.0)
 	if spec and spec.role == "Arcano" and Firma.rayo(spec, from, to):
 		return
 	if spec and spec.role == "Asesino" and Firma.tiene(spec):
@@ -327,6 +337,8 @@ static func chain_arc(spec: SpellSpec, from: Vector3, to: Vector3) -> void:
 
 ## Motas que vuelven del objetivo al lanzador (absorción). Cada elemento devuelve su propia materia.
 static func drain(spec: SpellSpec, from: Vector3, to: Vector3) -> void:
+	if spec and spec.has_meta("source_peer"):
+		EventBus.coop_visual.emit(spec,"drain",from,to,0.0)
 	if spec and spec.role == "Asesino" and Firma.tiene(spec): # su firma ya dibuja el hilo de sangre
 		return
 	var tier := _tier(spec)
@@ -385,6 +397,8 @@ static func area(spec: SpellSpec) -> Node3D:
 	return n
 
 static func pulse(spec: SpellSpec, pos: Vector3, radius: float) -> void:
+	if spec and spec.has_meta("source_peer"):
+		EventBus.coop_visual.emit(spec,"pulse",pos,Vector3.ZERO,radius)
 	Wildfire.touch(spec, pos)
 	if Firma.pulso(spec, pos, radius):
 		return

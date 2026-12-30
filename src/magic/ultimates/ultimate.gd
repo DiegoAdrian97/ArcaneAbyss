@@ -26,6 +26,9 @@ func start(from_caster: SpellCaster, dominant: StringName, origin: Vector3, dir:
 	role = owner_c.hero_class
 	spec = SpellFactory.build(element, &"area", &"ninguno", owner_c)
 	spec.key = &""
+	spec.set_meta("source_peer",owner_c.peer_id if owner_c.peer_id else (1 if owner_c == GameSession.player_combatant() else 0))
+	spec.set_meta("ultimate_role",role)
+	EventBus.coop_visual.emit(spec,"ultimate",owner_c.world_position(),dir,0.0)
 	spec.damage = MagicUtil.power(owner_c)
 	add_to_group(&"magic_ultimates")
 	SpellVfx.effects_root().add_child(self)
@@ -64,6 +67,7 @@ func finish() -> void:
 
 ## Onda de la definitiva, con la marca de la clase.
 func wave(at: Vector3, radius: float) -> void:
+	EventBus.coop_visual.emit(spec,"wave",at,Vector3.ZERO,radius)
 	if Look.tiene(role):
 		Wildfire.touch(spec, at) # la onda genérica también lo hacía
 		Look.onda(role, spec.color, at, radius)

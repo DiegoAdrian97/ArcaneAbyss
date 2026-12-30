@@ -286,7 +286,7 @@ func _nova(m: float) -> void:
 
 func _pulse() -> void:
 	var src: Combatant = caster if is_instance_valid(caster) else null
-	if src and spec.technique == "grove" and (spec.path == "Curación y Soporte" or spec.effect == "regen"):
+	if src and not src.has_meta("coop_guest") and spec.technique == "grove" and (spec.path == "Curación y Soporte" or spec.effect == "regen"):
 		for ally: Combatant in MagicUtil.allies(faction, global_position, radius).slice(0, 5):
 			ally.heal(ally.max_health() * 0.025 * tick)
 	var found := MagicUtil.hostiles(faction, global_position, radius)
@@ -318,7 +318,7 @@ func _pulse() -> void:
 		_:
 			for c in found.slice(0, cap):
 				SpellEffects.hit(src, spec, c, mult, opts)
-			if mode == &"heal" and src:
+			if mode == &"heal" and src and not src.has_meta("coop_guest"):
 				for a: Combatant in MagicUtil.allies(faction, global_position, radius):
 					var gain := spec.drain_gain("hp", minf(a.max_health() - a.health, spec.damage * spec.absorb))
 					if gain > 0.0:

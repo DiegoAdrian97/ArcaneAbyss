@@ -19,7 +19,7 @@ const ClassUlt := preload("res://src/magic/ultimates/class_ultimate.gd")
 
 func ultimate_element() -> StringName:
 	if combatant and ClassUlt.KIT.has(combatant.hero_class):
-		if combatant.hero_class == "Arcano" and _is_player() and SpellFactory.Kit.path_for(GameSession.character) == "Criomante":
+		if combatant.hero_class == "Arcano" and _is_player() and SpellFactory.Kit.path_for(combatant.sheet_owner()) == "Criomante":
 			return &"hielo"
 		return ClassUlt.KIT[combatant.hero_class][2]
 	return dominant_element()
@@ -81,7 +81,7 @@ var _anchored := false
 var _expires := 0.0
 
 func _wears_prism() -> bool:
-	return not combatant.dead and combatant.stats.has_flag(&"cj_color_4") and GameSession.character.hero_class == "Arcano"
+	return not combatant.dead and combatant.stats.has_flag(&"cj_color_4") and combatant.sheet_owner().hero_class == "Arcano"
 
 func _check_resonance() -> void:
 	if _stored <= 0.0:
@@ -142,7 +142,10 @@ func _sequence(s: SpellSpec, idx: int) -> void:
 	if _path_step == seq.size():
 		_path_step = 0
 		var reward: Array = SpellFactory.Kit.FLOW[s.path]
-		GameSession.add_buff(&"ritmo_clase",{reward[0]:SpellFactory.Kit.flow_value(s.path)},6.0,s.path,1)
+		var bonus := SpellFactory.Kit.flow_value(s.path)
+		if combatant.peer_character:
+			bonus = float(SpellFactory.Kit.FLOW[s.path][1]) * (1.5 if combatant.peer_character.get_meta("coop_mastery",false) else 1.0)
+		combatant.grant_buff(&"ritmo_clase",{reward[0]:bonus},6.0,s.path,1)
 
 
 ## La técnica que sigue en la cadena: {idx (-1 = ninguna), left (fracción de tiempo que queda)}.
@@ -168,13 +171,14 @@ func _prepare_combo(s: SpellSpec) -> void:
 			_chain_end = c.clock + CHAIN_SECONDS
 			if _chain == 6:
 				_chain = 0
-				GameSession.add_buff(&"impulso", {&"vel_mov": 15.0, &"vel_ataque": 20.0, &"vel_lanzamiento": 20.0}, 6.0, "Impulso", 1)
+				combatant.grant_buff(&"impulso", {&"vel_mov": 15.0, &"vel_ataque": 20.0, &"vel_lanzamiento": 20.0}, 6.0, "Impulso", 1)
 			elif _chain == 3:
-				if GameSession.flag(&"hecho_8", false):
+				if (c.peer_character.get_meta("coop_finisher",false) if c.peer_character else GameSession.flag(&"hecho_8", false)):
 					s.damage *= 1.25
-					EventBus.toast.emit("Remate del maestro", &"bien")
+					if not c.peer_id:
+						EventBus.toast.emit("Remate del maestro", &"bien")
 				_chain = 0
-				GameSession.add_buff(&"cadencia", {&"dano_total_pct": 15.0}, 5.0, "Cadencia", 1)
+				combatant.grant_buff(&"cadencia", {&"dano_total_pct": 15.0}, 5.0, "Cadencia", 1)
 	match s.role:
 		"Guerrero":
 			if s.technique in ["slash", "stun"] and c.clock < c.procs.get(&"replica", 0.0):
@@ -278,7 +282,7 @@ func can_cast(spec: SpellSpec) -> StringName:
 		return &"muerto"
 	if spec.dash != Vector2.ZERO and c.body() is Player and not (c.body() as Player).can_dash():
 		return &"sin_apoyo"
-	if spec.technique != "" and c == GameSession.player_combatant() and not SpellFactory.Kit.allowed(GameSession.character, spec.key):
+	if spec.technique != "" and c == GameSession.player_combatant() and not SpellFactory.Kit.allowed(combatant.sheet_owner(), spec.key):
 		return &"tecnica_bloqueada"
 	if c.has_status(&"aturdido") or c.has_status(&"congelado"):
 		return &"aturdido"
@@ -309,6 +313,7 @@ func cast(spec: SpellSpec, origin: Vector3, dir: Vector3, charge: float = 1.0) -
 	var cost := cost_of(spec) * Formulas.charge_cost(charge)
 	var s := hooks.modify(spec)
 	s.mine = _is_player()
+	s.set_meta("source_peer",c.peer_id if c.peer_id else (1 if c == GameSession.player_combatant() else 0))
 	if s.role != "":
 		_prepare_combo(s)
 		if c.body() is Player and (c.body() as Player).body and not s.basic:
@@ -380,6 +385,8 @@ func cast(spec: SpellSpec, origin: Vector3, dir: Vector3, charge: float = 1.0) -
 	MagicUtil.sfx("lanzar_%s" % s.element, origin)
 	if s.stealth <= 0.0 and c.clock >= c.procs.get(&"velo_ninja", 0.0):
 		EventBus.noise_made.emit(origin, 12.0, c.body())
+	s.set_meta("coop_charge",charge)
+	s.set_meta("coop_direction",dir)
 	EventBus.spell_cast.emit(s, c)
 	cast_done.emit(s)
 	return true
@@ -398,6 +405,8 @@ func _muzzle(s: SpellSpec, origin: Vector3) -> void:
 	mark.queue_free()
 
 func _bloom(s: SpellSpec) -> void:
+	if combatant.has_meta("coop_guest"):
+		return
 	var c := combatant
 	var allies := MagicUtil.allies(c.faction, c.world_position(), 12.0)
 	if not allies.has(c):
@@ -422,6 +431,7 @@ func _bloom(s: SpellSpec) -> void:
 				if ally.has_status(id):
 					ally.remove_status(id)
 					break
+		EventBus.coop_visual.emit(s,"healing",ally.aim_point(),Vector3.UP,0.0)
 		if not Firma.impacto(s, ally.aim_point(), Vector3.UP):
 			SpellVfx.heal_burst(ally.aim_point())
 
@@ -435,8 +445,8 @@ func _launch(s: SpellSpec, origin: Vector3, dir: Vector3) -> void:
 			var clone := PlayerBody.new()
 			SpellVfx.effects_root().add_child(clone)
 			clone.global_position = c.world_position()
-			clone.set_look(GameSession.character.look)
-			clone.dress(GameSession.character.equipment)
+			clone.set_look(combatant.sheet_owner().look)
+			clone.dress(combatant.sheet_owner().equipment)
 			clone.stand()
 			clone.create_tween().tween_callback(clone.queue_free).set_delay(3.0)
 			c.procs[&"sustitucion"] = c.clock + 3.0
@@ -468,6 +478,8 @@ func _launch(s: SpellSpec, origin: Vector3, dir: Vector3) -> void:
 		return
 	match s.form:
 		&"proyectil":
+			if c.has_meta("coop_guest") and not s.basic and s.role != "":
+				return
 			for i in maxi(1, s.count):
 				var spread := deg_to_rad(8.0) * (i - (s.count - 1) * 0.5)
 				SpellProjectile.spawn(c, s, origin, dir.rotated(Vector3.UP, spread))
@@ -609,8 +621,8 @@ func unlocked_ultimates() -> Array[StringName]:
 ## La equipada si está desbloqueada; si no, la mejor disponible.
 func current_ultimate() -> StringName:
 	var unlocked := unlocked_ultimates()
-	if _is_player() and GameSession.character:
-		var chosen := StringName(GameSession.character.loadout.get(&"definitiva", &""))
+	if _is_player() and combatant.sheet_owner():
+		var chosen := StringName(combatant.sheet_owner().loadout.get(&"definitiva", &""))
 		if unlocked.has(chosen):
 			return chosen
 	return unlocked[-1] if not unlocked.is_empty() else &""
@@ -646,6 +658,7 @@ func cast_ultimate(origin: Vector3, dir: Vector3, id: StringName = &"") -> bool:
 		ultimate_charge_changed.emit(0.0)
 	stop_channel()
 	ultimate.start(self, ultimate_element(), origin, dir)
+	EventBus.coop_ultimate.emit(combatant,id,origin,dir)
 	ultimate_used.emit(id)
 	return true
 
@@ -656,8 +669,8 @@ func dominant_element() -> StringName:
 	var score := {}
 	for e: StringName in SpellFactory.ELEMENTS:
 		score[e] = 0
-	if _is_player() and GameSession.character:
-		var ch := GameSession.character
+	if _is_player() and combatant.sheet_owner():
+		var ch := combatant.sheet_owner()
 		for key: Variant in ch.grimoire:
 			var e := StringName(String(key).get_slice(".", 0))
 			if score.has(e):
@@ -770,7 +783,7 @@ static func mastery_news(role: String, level: int) -> PackedStringArray:
 	return out
 
 func _on_level_up(level: int) -> void:
-	if not _is_player():
+	if not _is_player() or combatant.peer_id:
 		return
 	var news := mastery_news(combatant.hero_class, level)
 	for line in news.slice(0, 3):

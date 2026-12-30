@@ -83,7 +83,44 @@ func refill() -> void:
 	health_changed.emit(health, max_health())
 	resources_changed.emit()
 
+var peer_character: CharacterState
+var peer_id := 0
+var peer_buffs := {}
+
+func sheet_owner() -> CharacterState:
+	return peer_character if peer_character else GameSession.character
+
+func active_buffs() -> Dictionary:
+	return peer_buffs if peer_character else GameSession.buffs
+
+func grant_buff(id: StringName, bonus: Dictionary, seconds: float, label := "", stacks := 0) -> void:
+	if not peer_character:
+		GameSession.add_buff(id,bonus,seconds,label,stacks)
+		return
+	var same: bool = peer_buffs.has(id) and peer_buffs[id].stats == bonus
+	peer_buffs[id] = {"stats":bonus,"left":seconds,"stacks":stacks}
+	if not same:
+		rebuild_peer()
+
+func rebuild_peer() -> void:
+	CharacterStats.build(peer_character,stats)
+	for id: StringName in peer_buffs:
+		for key: Variant in peer_buffs[id].stats:
+			stats.add_mod(StringName("buff:"+id),StringName(key),float(peer_buffs[id].stats[key]))
+	health = minf(health,max_health())
+	mana = minf(mana,max_mana())
+	stamina = minf(stamina,max_stamina())
+
 func _physics_process(delta: float) -> void:
+	if peer_character and not peer_buffs.is_empty():
+		var dirty := false
+		for id: StringName in peer_buffs.keys():
+			peer_buffs[id].left -= delta
+			if peer_buffs[id].left <= 0:
+				peer_buffs.erase(id)
+				dirty = true
+		if dirty:
+			rebuild_peer()
 	CombatResolver.tick(self, delta)
 
 ## Entera, como la que se muestra: con decimales la barra decía 241 / 240.
@@ -128,6 +165,8 @@ func heal(n: float) -> float:
 	var before := health
 	health = minf(max_health(), health + n)
 	if health > before:
+		if peer_id:
+			EventBus.peer_gain.emit(peer_id,health-before,0.0)
 		health_changed.emit(health, max_health())
 		CombatResolver.emit_event(&"heal", self, self, health - before)
 	if gear and n > health - before:
@@ -147,6 +186,8 @@ func spend_mana(v: float) -> bool:
 	return true
 
 func restore_mana(v: float) -> void:
+	if peer_id and v > 0:
+		EventBus.peer_gain.emit(peer_id,0.0,minf(v,max_mana()-mana))
 	mana = minf(max_mana(), mana + v)
 	resources_changed.emit()
 

@@ -83,7 +83,7 @@ func resolve(hit: HitInfo) -> HitResult:
 		EventBus.actor_damaged.emit(t, hit, r)
 		return r
 	var amount := maxf(hit.amount, 0.0)
-	if s and s.faction == Combatant.Faction.PLAYER and not secondary and SpellFactory.Kit.path_for(GameSession.character) == "Berserker":
+	if s and s.faction == Combatant.Faction.PLAYER and not secondary and SpellFactory.Kit.path_for(s.sheet_owner()) == "Berserker":
 		amount *= 1.3
 	if s and not secondary and s.faction == Combatant.Faction.PLAYER:
 		if s.hero_class == "Arcano" and hit.spell and not hit.spell.basic and s.clock < s.procs.get(&"exceso",0.0):
@@ -144,7 +144,7 @@ func resolve(hit: HitInfo) -> HitResult:
 			amount *= sd.damage_taken_mult
 	if t.faction == Combatant.Faction.PLAYER and s and s.faction == Combatant.Faction.ENEMY:
 		amount *= Formulas.DIFF_DAMAGE_TAKEN.get(GameSession.difficulty, 1.0)
-		match SpellFactory.Kit.path_for(GameSession.character):
+		match SpellFactory.Kit.path_for(t.sheet_owner()):
 			"Berserker": amount *= 1.2
 			"Centinela": amount *= 0.85
 			"Tanque": amount *= 0.82

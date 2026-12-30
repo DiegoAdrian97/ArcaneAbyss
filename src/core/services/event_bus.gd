@@ -49,3 +49,6 @@ signal screen_flash(color: Color, strength: float)
 signal tutorial_hint(id: StringName)
 
 signal basic_released(kind: String)
+signal coop_ultimate(caster: Combatant, id: StringName, origin: Vector3, direction: Vector3)
+signal coop_visual(spec: SpellSpec, kind: String, a: Vector3, b: Vector3, size: float)
+signal peer_gain(id: int, hp: float, mp: float)

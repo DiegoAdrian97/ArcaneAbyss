@@ -102,6 +102,7 @@ func _trace() -> Array:
 func _draw(end: Vector3) -> void:
 	if _beam:
 		SpellVfx.beam_update(_beam, origin, end)
+		EventBus.coop_visual.emit(spec,"beam",origin,end,0.0)
 
 func _shoot() -> void:
 	var trace := _trace()

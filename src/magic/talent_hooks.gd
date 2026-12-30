@@ -232,7 +232,7 @@ static func _act(flag: StringName, from: SpellCaster, spec: SpellSpec = null, fo
 	if r.has("stealth"):
 		me.procs[&"velo_ninja"] = maxf(me.procs.get(&"velo_ninja", 0.0), me.clock + r.stealth)
 	if r.has("buff"):
-		GameSession.add_buff(flag, {r.buff[0]: r.buff[1]}, r.buff[2], "Talento", 1)
+		me.grant_buff(flag, {r.buff[0]: r.buff[1]}, r.buff[2], "Talento", 1)
 	if r.has("wave"):
 		_wave(r, me, foe)
 
