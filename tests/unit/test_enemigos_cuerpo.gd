@@ -35,15 +35,42 @@ func test_cuerpo_y_elite() -> void:
 		model.free()
 
 func test_variante_cambia_forma() -> void:
-	for pair: Array in [[&"guardian", &"guardian_hielo", "hielo"], [&"acechador", &"acechador_pantano", "pantano"], [&"esbirro_oseo", &"esbirro_oseo_vacio", "vacio"], [&"hechicero", &"hechicero_vacio", "vacio"], [&"hechicero", &"hechicero_hielo", "hielo"], [&"invocador", &"invocador_vacio", "vacio"], [&"invocador", &"invocador_pantano", "pantano"], [&"acechador", &"acechador_hielo", "hielo"], [&"acechador", &"acechador_vacio", "vacio"], [&"acechador", &"acechador_colmillo", "colmillo"], [&"esbirro_oseo", &"esbirro_oseo_hielo", "hielo"], [&"esbirro_oseo", &"esbirro_oseo_pantano", "pantano"], [&"guardian", &"guardian_pantano", "pantano"], [&"guardian", &"guardian_vacio", "vacio"], [&"guardian", &"guardian_musgo", "musgo"], [&"guardian", &"guardian_primero", "primero"], [&"espectro", &"espectro_hielo", "hielo"], [&"espectro", &"espectro_pantano", "pantano"], [&"espectro", &"espectro_vacio", "vacio"], [&"espectro", &"espectro_nocturno", "nocturno"], [&"espectro", &"espectro_campanero", "campanero"]]:
+	for pair: Array in [[&"guardian", &"guardian_musgo", "musgo"], [&"guardian", &"guardian_primero", "primero"], [&"acechador", &"acechador_colmillo", "colmillo"], [&"espectro", &"espectro_nocturno", "nocturno"], [&"espectro", &"espectro_campanero", "campanero"]]:
 		var base := EnemyFactory._model(Database.get_def(&"enemy", pair[0]) as EnemyDefinition, 1.85)
 		var variant := EnemyFactory._model(Database.get_def(&"enemy", pair[1]) as EnemyDefinition, 1.85)
 		ok(pair[2] not in _shown(base) and pair[2] in _shown(variant), "%s suma piezas" % pair[1])
-		if pair[2] == "vacio":
-			var quita := func(n: String) -> bool: return n.begins_with("quita")
-			ok(_shown(base).filter(quita).size() > _shown(variant).filter(quita).size(), "al del vacío le faltan partes")
 		base.free()
 		variant.free()
+
+## Pantano, hielo y vacío: cuerpo, esqueleto y animaciones propias, no el de siempre con otro disfraz.
+func test_cuerpos_de_region() -> void:
+	var seen := {}
+	for family: String in ["acechador", "esbirro_oseo", "espectro", "guardian", "hechicero", "invocador"]:
+		for zone: String in ["pantano", "hielo", "vacio"]:
+			var id := StringName(family + "_" + zone)
+			var d := Database.get_def(&"enemy", id) as EnemyDefinition
+			var model := EnemyFactory._model(d, 1.85)
+			ok(model.has_meta(&"cuerpo_regional"), id + " tiene cuerpo propio")
+			ok(not seen.has(d.scene_path), id + " no comparte modelo")
+			seen[d.scene_path] = true
+			var sk := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+			var player := model.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+			for attack: Dictionary in d.attacks:
+				var clip := player.get_animation(attack.anim)
+				ok(clip != null and clip.get_track_count() > 5, "%s anima %s" % [id, attack.anim])
+			var walk := player.get_animation(&"walk")
+			for t in walk.get_track_count():
+				if walk.track_get_type(t) == Animation.TYPE_ROTATION_3D:
+					var a := walk.rotation_track_interpolate(t, 0.0)
+					var b := walk.rotation_track_interpolate(t, walk.length)
+					ok(absf(a.dot(b)) > 0.995, "%s: el paso cierra en %s" % [id, walk.track_get_path(t)])
+			var tris := 0
+			for m in EnemyFx.meshes(model):
+				if m.visible:
+					tris += m.mesh.get_faces().size() / 3
+			ok(tris > 5000 and tris < 14000, "%s: %d triángulos" % [id, tris])
+			ok(sk.get_bone_count() < 60, "%s: %d huesos" % [id, sk.get_bone_count()])
+			model.free()
 
 func test_la_viuda_tiene_cuerpo_propio() -> void:
 	var d := Database.get_def(&"enemy", &"invocador_viuda") as EnemyDefinition

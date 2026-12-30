@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/mano_errante.glb" id="1_7scgo"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/mano_errante_albedo.png" id="2_g3psb"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/mano_errante_orm.png" id="3_yiin4"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/mano_errante_emis.png" id="4_txec1"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/mano_errante_normal.png" id="5_jnl3u"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/mano_errante_anims.res" id="6_u32ev"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_40nl8"]
+cull_mode = 2
+albedo_texture = ExtResource("2_g3psb")
+metallic = 1.0
+metallic_texture = ExtResource("3_yiin4")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_yiin4")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 5.0
+emission_texture = ExtResource("4_txec1")
+normal_enabled = true
+normal_texture = ExtResource("5_jnl3u")
+ao_enabled = true
+ao_texture = ExtResource("3_yiin4")
+
+[node name="mano_errante" type="Node3D" unique_id=434603605]
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="modelo" parent="." unique_id=111307651 instance=ExtResource("1_7scgo")]
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(111307651, 2051236064) index="0" unique_id=730330977]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_40nl8")
+
+[node name="mano_errante" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(111307651, 2051236064) index="1" unique_id=728466904]
+surface_material_override/0 = SubResource("StandardMaterial3D_40nl8")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(111307651, 2051236064) index="2" unique_id=2087182205]
+bone_name = "hoja"
+bone_idx = 24
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(111307651, 2051236064) index="3" unique_id=873110436]
+bone_name = "f4c"
+bone_idx = 14
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=642293598]
+libraries/ = ExtResource("6_u32ev")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=134236598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.34)
+
+[node name="centro" type="Marker3D" parent="." unique_id=672792831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+
+[editable path="modelo"]

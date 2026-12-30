@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/farol_ahogados.glb" id="1_27jqe"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/farol_ahogados_albedo.png" id="2_hmdid"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/farol_ahogados_orm.png" id="3_5y1m5"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/farol_ahogados_emis.png" id="4_pqrb8"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/farol_ahogados_normal.png" id="5_sfivy"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/farol_ahogados_anims.res" id="6_3p0to"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c6f7e"]
+cull_mode = 2
+albedo_texture = ExtResource("2_hmdid")
+metallic = 1.0
+metallic_texture = ExtResource("3_5y1m5")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_5y1m5")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 4.5
+emission_texture = ExtResource("4_pqrb8")
+normal_enabled = true
+normal_texture = ExtResource("5_sfivy")
+ao_enabled = true
+ao_texture = ExtResource("3_5y1m5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nn7cy"]
+transparency = 4
+cull_mode = 2
+albedo_color = Color(1, 1, 1, 0.72)
+albedo_texture = ExtResource("2_hmdid")
+metallic = 1.0
+metallic_texture = ExtResource("3_5y1m5")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_5y1m5")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 4.5
+emission_texture = ExtResource("4_pqrb8")
+normal_enabled = true
+normal_texture = ExtResource("5_sfivy")
+ao_enabled = true
+ao_texture = ExtResource("3_5y1m5")
+
+[node name="farol_ahogados" type="Node3D" unique_id=1445633174]
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="modelo" parent="." unique_id=913080919 instance=ExtResource("1_27jqe")]
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(913080919, 15519549) index="0" unique_id=406750321]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_c6f7e")
+
+[node name="farol_ahogados" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(913080919, 15519549) index="1" unique_id=432397105]
+surface_material_override/0 = SubResource("StandardMaterial3D_c6f7e")
+surface_material_override/1 = SubResource("StandardMaterial3D_nn7cy")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(913080919, 15519549) index="2" unique_id=1886673249]
+bone_name = "t_fr2"
+bone_idx = 15
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(913080919, 15519549) index="3" unique_id=102441959]
+bone_name = "t_fl2"
+bone_idx = 13
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=431995841]
+libraries/ = ExtResource("6_3p0to")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=417297856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.93, -0.55)
+
+[node name="centro" type="Marker3D" parent="." unique_id=330905241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44, 0)
+
+[editable path="modelo"]

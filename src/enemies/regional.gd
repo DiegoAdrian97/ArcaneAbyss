@@ -19,7 +19,7 @@ var vertex := 0
 
 static func attach(root: Node3D, id: String) -> void:
 	var suffix := id.get_slice("_", id.get_slice_count("_") - 1)
-	if not SURFACES.has(suffix):
+	if not SURFACES.has(suffix) or root.has_meta(&"cuerpo_regional"):
 		return
 	var family_id := id.trim_suffix("_" + suffix)
 	if family_id not in ["guardian","esbirro_oseo","espectro","acechador","invocador","hechicero"]:

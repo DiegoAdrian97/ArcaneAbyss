@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/segador_grietas.glb" id="1_6mjk8"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/segador_grietas_albedo.png" id="2_wxfnv"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/segador_grietas_orm.png" id="3_p7e2p"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/segador_grietas_emis.png" id="4_obivf"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/segador_grietas_normal.png" id="5_aai6j"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/segador_grietas_anims.res" id="6_o5h64"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m6y2k"]
+cull_mode = 2
+albedo_texture = ExtResource("2_wxfnv")
+metallic = 1.0
+metallic_texture = ExtResource("3_p7e2p")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_p7e2p")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 5.0
+emission_texture = ExtResource("4_obivf")
+normal_enabled = true
+normal_texture = ExtResource("5_aai6j")
+ao_enabled = true
+ao_texture = ExtResource("3_p7e2p")
+
+[node name="segador_grietas" type="Node3D" unique_id=1767476145]
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="modelo" parent="." unique_id=1587314842 instance=ExtResource("1_6mjk8")]
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1587314842, 683512544) index="0" unique_id=820213041]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_m6y2k")
+
+[node name="segador_grietas" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1587314842, 683512544) index="1" unique_id=1315130641]
+surface_material_override/0 = SubResource("StandardMaterial3D_m6y2k")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1587314842, 683512544) index="2" unique_id=991694367]
+bone_name = "hoja_r"
+bone_idx = 8
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1587314842, 683512544) index="3" unique_id=248068810]
+bone_name = "hoja_l"
+bone_idx = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=56022001]
+libraries/ = ExtResource("6_o5h64")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=164620021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, -0.98)
+
+[node name="centro" type="Marker3D" parent="." unique_id=160931137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.1)
+
+[editable path="modelo"]

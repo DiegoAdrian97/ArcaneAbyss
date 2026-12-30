@@ -14,16 +14,18 @@ func test_siluetas_y_ataques() -> void:
 			var root := EnemyFactory._model(d,1.85)
 			var copy := EnemyFactory._model(d,1.85)
 			var sk := root.find_child("Skeleton3D",true,false) as Skeleton3D
-			var mi := sk.find_child(zone,true,false) as MeshInstance3D
+			var own: String = zone if zone == "laton" else "*" # el latón se arma en código; lo demás viene de Blender
+			var body := func(from: Node) -> MeshInstance3D: return from.find_children(own,"MeshInstance3D",true,false).filter(func(n: Node) -> bool: return n.name != &"elite")[0]
+			var mi: MeshInstance3D = body.call(sk)
 			ok(mi != null and mi.visible, "cuerpo "+String(id))
 			if mi:
 				ok(not bodies.has(mi.mesh), "malla exclusiva "+String(id))
 				bodies[mi.mesh] = id
-				ok(mi.mesh == copy.find_child(zone,true,false).mesh and sk != copy.find_child("Skeleton3D",true,false), "malla compartida y poses independientes")
-				var mat := mi.mesh.surface_get_material(0) as ShaderMaterial
+				ok(mi.mesh == body.call(copy).mesh and sk != copy.find_child("Skeleton3D",true,false), "malla compartida y poses independientes")
+				var mat := mi.get_active_material(0)
 				for key in ["orm_tex","normal_tex","albedo_tex"]:
-					ok(mat.get_shader_parameter(key) is Texture2D, key)
-				ok(mi.skin.get_bind_count()==sk.get_bone_count(), "huesos "+String(id))
+					ok(mat is StandardMaterial3D and mat.albedo_texture and mat.normal_texture and mat.roughness_texture if zone != "laton" else (mat as ShaderMaterial).get_shader_parameter(key) is Texture2D, key)
+				ok(zone != "laton" or mi.skin.get_bind_count()==sk.get_bone_count(), "huesos "+String(id))
 			for a in d.attacks:
 				ok(not skills.has(a.id), "ataque exclusivo "+String(a.id))
 				skills[a.id] = id

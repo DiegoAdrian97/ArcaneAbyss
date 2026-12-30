@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/mantarraya_ventisca.glb" id="1_xaary"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/mantarraya_ventisca_albedo.png" id="2_tlp7t"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/mantarraya_ventisca_orm.png" id="3_g3dqd"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/mantarraya_ventisca_emis.png" id="4_1q2n0"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/mantarraya_ventisca_normal.png" id="5_s7b0b"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/mantarraya_ventisca_anims.res" id="6_cwh1c"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xe5en"]
+cull_mode = 2
+albedo_texture = ExtResource("2_tlp7t")
+metallic = 1.0
+metallic_texture = ExtResource("3_g3dqd")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_g3dqd")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 5.0
+emission_texture = ExtResource("4_1q2n0")
+normal_enabled = true
+normal_texture = ExtResource("5_s7b0b")
+ao_enabled = true
+ao_texture = ExtResource("3_g3dqd")
+
+[node name="mantarraya_ventisca" type="Node3D" unique_id=484295190]
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="modelo" parent="." unique_id=754733001 instance=ExtResource("1_xaary")]
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(754733001, 382770625) index="0" unique_id=393503587]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_xe5en")
+
+[node name="mantarraya_ventisca" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(754733001, 382770625) index="1" unique_id=477677486]
+surface_material_override/0 = SubResource("StandardMaterial3D_xe5en")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(754733001, 382770625) index="2" unique_id=2000425815]
+bone_name = "ala_r3"
+bone_idx = 10
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(754733001, 382770625) index="3" unique_id=1562793556]
+bone_name = "ala_l3"
+bone_idx = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1922618158]
+libraries/ = ExtResource("6_cwh1c")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=872526867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.66)
+
+[node name="centro" type="Marker3D" parent="." unique_id=1318241737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, 0)
+
+[editable path="modelo"]

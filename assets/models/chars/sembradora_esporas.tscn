@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/sembradora_esporas.glb" id="1_be5gk"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/sembradora_esporas_albedo.png" id="2_65jmt"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/sembradora_esporas_orm.png" id="3_15838"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/sembradora_esporas_emis.png" id="4_77y8p"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/sembradora_esporas_normal.png" id="5_3ghct"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/sembradora_esporas_anims.res" id="6_547sh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3usl4"]
+cull_mode = 2
+albedo_texture = ExtResource("2_65jmt")
+metallic = 1.0
+metallic_texture = ExtResource("3_15838")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_15838")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 4.0
+emission_texture = ExtResource("4_77y8p")
+normal_enabled = true
+normal_texture = ExtResource("5_3ghct")
+ao_enabled = true
+ao_texture = ExtResource("3_15838")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g1566"]
+transparency = 4
+cull_mode = 2
+albedo_color = Color(1, 1, 1, 0.82)
+albedo_texture = ExtResource("2_65jmt")
+metallic = 1.0
+metallic_texture = ExtResource("3_15838")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_15838")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 4.0
+emission_texture = ExtResource("4_77y8p")
+normal_enabled = true
+normal_texture = ExtResource("5_3ghct")
+ao_enabled = true
+ao_texture = ExtResource("3_15838")
+
+[node name="sembradora_esporas" type="Node3D" unique_id=323011428]
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="modelo" parent="." unique_id=2014088145 instance=ExtResource("1_be5gk")]
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2014088145, 1496059107) index="0" unique_id=1605602905]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_3usl4")
+
+[node name="sembradora_esporas" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2014088145, 1496059107) index="1" unique_id=667785522]
+surface_material_override/0 = SubResource("StandardMaterial3D_3usl4")
+surface_material_override/1 = SubResource("StandardMaterial3D_g1566")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2014088145, 1496059107) index="2" unique_id=1067327446]
+bone_name = "handslot.r"
+bone_idx = 16
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(2014088145, 1496059107) index="3" unique_id=113677550]
+bone_name = "handslot.l"
+bone_idx = 11
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=822758298]
+libraries/ = ExtResource("6_547sh")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=274068104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 1.4, -0.52)
+
+[node name="centro" type="Marker3D" parent="." unique_id=76890925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+
+[editable path="modelo"]

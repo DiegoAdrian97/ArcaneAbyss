@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/sauce_devorador.glb" id="1_rddgc"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/sauce_devorador_albedo.png" id="2_rb1gg"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/sauce_devorador_orm.png" id="3_rpe6n"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/sauce_devorador_emis.png" id="4_2r5c8"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/sauce_devorador_normal.png" id="5_d6gkj"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/sauce_devorador_anims.res" id="6_iy7gn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_am4r3"]
+cull_mode = 2
+albedo_texture = ExtResource("2_rb1gg")
+metallic = 1.0
+metallic_texture = ExtResource("3_rpe6n")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_rpe6n")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 4.5
+emission_texture = ExtResource("4_2r5c8")
+normal_enabled = true
+normal_texture = ExtResource("5_d6gkj")
+ao_enabled = true
+ao_texture = ExtResource("3_rpe6n")
+
+[node name="sauce_devorador" type="Node3D" unique_id=1419497551]
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="modelo" parent="." unique_id=979078801 instance=ExtResource("1_rddgc")]
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(979078801, 904688147) index="0" unique_id=866064228]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_am4r3")
+
+[node name="sauce_devorador" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(979078801, 904688147) index="1" unique_id=1835389380]
+surface_material_override/0 = SubResource("StandardMaterial3D_am4r3")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(979078801, 904688147) index="2" unique_id=1991174301]
+bone_name = "mano_r"
+bone_idx = 24
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(979078801, 904688147) index="3" unique_id=414116702]
+bone_name = "mano_l"
+bone_idx = 19
+
+[node name="nucleo_hueso" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(979078801, 904688147) index="4" unique_id=1014794570]
+bone_name = "chest"
+bone_idx = 15
+
+[node name="nucleo" type="OmniLight3D" parent="modelo/Armature/Skeleton3D/nucleo_hueso" unique_id=873744389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4935517e-08, 0.22335732, 0.1860418)
+light_color = Color(0.6117647, 1, 0.22745098, 1)
+light_energy = 1.4
+omni_range = 2.2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=626989990]
+libraries/ = ExtResource("6_iy7gn")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=346356367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.45)
+
+[node name="centro" type="Marker3D" parent="." unique_id=1977171859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+
+[editable path="modelo"]

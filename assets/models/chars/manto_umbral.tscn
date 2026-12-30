@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/manto_umbral.glb" id="1_n8sd2"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/manto_umbral_albedo.png" id="2_l4yny"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/manto_umbral_orm.png" id="3_yg8gl"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/manto_umbral_emis.png" id="4_n3y27"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/manto_umbral_normal.png" id="5_qwp8h"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/manto_umbral_anims.res" id="6_bdg0g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grqq2"]
+cull_mode = 2
+albedo_texture = ExtResource("2_l4yny")
+metallic = 1.0
+metallic_texture = ExtResource("3_yg8gl")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_yg8gl")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 4.5
+emission_texture = ExtResource("4_n3y27")
+normal_enabled = true
+normal_texture = ExtResource("5_qwp8h")
+ao_enabled = true
+ao_texture = ExtResource("3_yg8gl")
+
+[node name="manto_umbral" type="Node3D" unique_id=325976160]
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="modelo" parent="." unique_id=645501365 instance=ExtResource("1_n8sd2")]
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(645501365, 1897713197) index="0" unique_id=1256225872]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_grqq2")
+
+[node name="manto_umbral" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(645501365, 1897713197) index="1" unique_id=571671532]
+surface_material_override/0 = SubResource("StandardMaterial3D_grqq2")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(645501365, 1897713197) index="2" unique_id=739228448]
+bone_name = "mano_r"
+bone_idx = 39
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(645501365, 1897713197) index="3" unique_id=856932295]
+bone_name = "mano_l"
+bone_idx = 38
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1041604076]
+libraries/ = ExtResource("6_bdg0g")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=69945425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.3)
+
+[node name="centro" type="Marker3D" parent="." unique_id=2079251374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+
+[editable path="modelo"]

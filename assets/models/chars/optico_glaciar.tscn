@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/optico_glaciar.glb" id="1_qajgp"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/optico_glaciar_albedo.png" id="2_e4vxq"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/optico_glaciar_orm.png" id="3_3kcdc"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/optico_glaciar_emis.png" id="4_qub2e"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/optico_glaciar_normal.png" id="5_o7hqp"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/optico_glaciar_anims.res" id="6_4rem4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r4fe1"]
+cull_mode = 2
+albedo_texture = ExtResource("2_e4vxq")
+metallic = 1.0
+metallic_texture = ExtResource("3_3kcdc")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_3kcdc")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 5.0
+emission_texture = ExtResource("4_qub2e")
+normal_enabled = true
+normal_texture = ExtResource("5_o7hqp")
+ao_enabled = true
+ao_texture = ExtResource("3_3kcdc")
+
+[node name="optico_glaciar" type="Node3D" unique_id=2055154829]
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="modelo" parent="." unique_id=1011876802 instance=ExtResource("1_qajgp")]
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1011876802, 1153987181) index="0" unique_id=63699655]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_r4fe1")
+
+[node name="optico_glaciar" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1011876802, 1153987181) index="1" unique_id=253134615]
+surface_material_override/0 = SubResource("StandardMaterial3D_r4fe1")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1011876802, 1153987181) index="2" unique_id=818806188]
+bone_name = "handslot.r"
+bone_idx = 14
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1011876802, 1153987181) index="3" unique_id=629109160]
+bone_name = "handslot.l"
+bone_idx = 9
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=89424336]
+libraries/ = ExtResource("6_4rem4")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=1941489417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 1.48, -0.98)
+
+[node name="centro" type="Marker3D" parent="." unique_id=340549882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+
+[editable path="modelo"]
