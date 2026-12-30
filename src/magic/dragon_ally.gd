@@ -62,7 +62,7 @@ func step(delta: float) -> void:
 	if left <= 0.0 or not is_instance_valid(master) or master.dead:
 		queue_free()
 		return
-	var foes := MagicUtil.hostiles(master.faction, master.world_position(), 30.0)
+	var foes := MagicUtil.hostiles(master.faction, master.world_position(), 30.0,master)
 	var aim := foes[0].world_position() if not foes.is_empty() else master.world_position() + master.forward() * 8.0
 	focus = focus.lerp(aim, minf(1.0, 1.5 * delta))
 	_angle += ORBIT_SPEED * delta
@@ -91,7 +91,7 @@ func step(delta: float) -> void:
 
 ## Cono de aliento más salpicadura donde toca el suelo.
 func _breathe(mouth: Vector3, dir: Vector3, at: Vector3) -> void:
-	for c: Combatant in MagicUtil.hostiles(master.faction, at, BREATH_RANGE):
+	for c: Combatant in MagicUtil.hostiles(master.faction, at, BREATH_RANGE,master):
 		var to := c.aim_point() - mouth
 		if c.world_position().distance_to(at) <= 3.5 or (to.length() <= BREATH_RANGE and dir.dot(to.normalized()) >= BREATH_COS):
 			SpellEffects.hit(master, spec, c, BREATH_MULT, {"from": mouth, "pull_to": at, "tags": [&"definitiva"]})

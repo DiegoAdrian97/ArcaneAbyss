@@ -254,7 +254,7 @@ func _cash_poison(target: Combatant) -> void:
 func _fork(from: Combatant, amount: float) -> void:
 	var left := int(_p(&"cj_rayo_4", "a"))
 	var spec := look(&"electricidad")
-	for f: Combatant in MagicUtil.hostiles(_c.faction, from.world_position(), _p(&"cj_rayo_4", "radio")):
+	for f: Combatant in MagicUtil.hostiles(_c.faction, from.world_position(), _p(&"cj_rayo_4", "radio"),_c):
 		if f != from and left > 0:
 			left -= 1
 			SpellVfx.chain_arc(spec, from.aim_point(), f.aim_point())
@@ -383,7 +383,7 @@ func blast(element: StringName, at: Vector3, radius: float, amount: float, statu
 	SpellVfx.gear_burst(&"zarza" if element == &"fisico" else element, at + Vector3.UP * 0.6, radius)
 	MagicUtil.sfx("impacto_%s" % (element if SpellFactory.ELEMENTS.has(element) else (&"oscuridad" if element == &"veneno" else &"arcano")), at)
 	var pct := _c.stats.get_stat(StringName("dano_%s_pct" % element)) / 100.0
-	for f: Combatant in MagicUtil.hostiles(_c.faction, at, radius):
+	for f: Combatant in MagicUtil.hostiles(_c.faction, at, radius,_c):
 		strike(f, amount * (1.0 + pct), element, statuses)
 
 func later(element: StringName, at: Vector3, radius: float, amount: float, statuses: Array = []) -> void:

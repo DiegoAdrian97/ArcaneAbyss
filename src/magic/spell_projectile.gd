@@ -147,7 +147,7 @@ func step(delta: float) -> void:
 	var best: Combatant = null
 	var best_t := 2.0
 	for c: Combatant in MagicUtil.combatants():
-		if not is_instance_valid(c) or c.dead or hit_uids.has(c.uid) or not MagicUtil.hostile(faction, c.faction):
+		if not is_instance_valid(c) or c.dead or hit_uids.has(c.uid) or not MagicUtil.can_hit(caster,c):
 			continue
 		var t := MagicUtil.segment_hit(c, from, end, COLLIDE)
 		if t >= 0.0 and t < best_t:
@@ -179,7 +179,7 @@ func _steer(delta: float) -> void:
 		velocity = velocity.slerp((caster.aim_point() - global_position).normalized() * speed, minf(1.0, 8.0 * delta))
 	elif turn > 0.0:
 		var forward := velocity / maxf(speed, 0.001)
-		for c: Combatant in MagicUtil.hostiles(faction, global_position, 18.0):
+		for c: Combatant in MagicUtil.hostiles(faction, global_position, 18.0,caster):
 			var want := (c.aim_point() - global_position).normalized()
 			if not hit_uids.has(c.uid) and forward.dot(want) > 0.9:
 				var angle := forward.angle_to(want)
@@ -200,7 +200,7 @@ func _drag(delta: float) -> void:
 	if attract <= 0.0:
 		return
 	_attract_t -= delta
-	for c: Combatant in MagicUtil.hostiles(faction, global_position, attract):
+	for c: Combatant in MagicUtil.hostiles(faction, global_position, attract,caster):
 		if _attract_t <= 0.0:
 			CombatResolver.apply_status(c, &"atraido", 0.3, attract_force, caster if is_instance_valid(caster) else null, global_position)
 		MagicUtil.pull_to(c, global_position, attract_force * delta)

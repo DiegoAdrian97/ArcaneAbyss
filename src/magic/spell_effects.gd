@@ -12,6 +12,8 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 	if not is_instance_valid(target) or target.dead:
 		return null
 	var src: Combatant = caster if is_instance_valid(caster) else null
+	if src and src!=target and (Coop.duel.isolated(src,target) or (src.faction==Combatant.Faction.PLAYER and target.faction==Combatant.Faction.PLAYER and not Coop.duel.allowed(src,target))):
+		return null
 	watch(target)
 	var shatter := target.has_status(&"congelado")
 	var m := mult * (SHATTER_BONUS if shatter else 1.0)
@@ -96,14 +98,14 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 			target.procs[&"toxina_debil"] = target.clock + 5.0
 		if spec.path == "Dominador" and spec.effect == "illusion":
 			var spread := 0
-			for other in MagicUtil.hostiles(src.faction, target.world_position(), 5.0):
+			for other in MagicUtil.hostiles(src.faction, target.world_position(), 5.0,src):
 				if other != target and not other.boss and other.body() is Enemy:
 					MindEffect.apply(other.body() as Enemy, MindEffect.kind_of(spec.name), src)
 					spread += 1
 					if spread >= 3:
 						break
 		if spec.path == "Gravitatorio" and spec.effect in ["lift", "illusion"]:
-			for other in MagicUtil.hostiles(src.faction, target.world_position(), 6.0).slice(0, 8):
+			for other in MagicUtil.hostiles(src.faction, target.world_position(), 6.0,src).slice(0, 8):
 				MagicUtil.pull_to(other, target.world_position(), 3.0)
 	if mark != &"" and r.final > 0 and not spec.victims.has(target.uid):
 		spec.victims[target.uid] = true
@@ -123,7 +125,7 @@ static func hit(caster: Combatant, spec: SpellSpec, target: Combatant, mult: flo
 			SpellVfx.pulse(spec, target.world_position(), 2.0)
 		elif reaction == "panic":
 			SpellVfx.pulse(spec, target.world_position(), 5.0)
-			for nearby in MagicUtil.hostiles(src.faction, target.world_position(), 5.0).slice(0, 6):
+			for nearby in MagicUtil.hostiles(src.faction, target.world_position(), 5.0,src).slice(0, 6):
 				if not nearby.boss:
 					nearby.apply_status(&"aturdido", 1.5, 1.0, src)
 		elif spec.combo == "lift" and spec.effect not in ["lift", "illusion"]:
@@ -171,7 +173,7 @@ static func explosion(caster: Combatant, faction: Combatant.Faction, spec: Spell
 		SpellVfx.explosion(spec, at, radius, opts.get("struck", true))
 	MagicUtil.sfx("impacto_%s" % spec.element, at)
 	var n := 0
-	for c: Combatant in MagicUtil.hostiles(faction, at, radius):
+	for c: Combatant in MagicUtil.hostiles(faction, at, radius,caster):
 		if exclude.has(c.uid):
 			continue
 		var o := opts.duplicate()
@@ -192,7 +194,7 @@ static func chain(caster: Combatant, faction: Combatant.Faction, spec: SpellSpec
 	var at := first.world_position()
 	var m := mult
 	for i in jumps:
-		var next := nearest_new(faction, at, CHAIN_RANGE, seen)
+		var next := nearest_new(faction, at, CHAIN_RANGE, seen,caster)
 		if next == null:
 			break
 		seen.append(next.uid)
@@ -211,8 +213,8 @@ static func next_mult(caster: Combatant, next: Combatant, mult: float, falloff: 
 		return mult
 	return mult * (1.0 - falloff)
 
-static func nearest_new(faction: Combatant.Faction, at: Vector3, radius: float, seen: Array) -> Combatant:
-	for c: Combatant in MagicUtil.hostiles(faction, at, radius):
+static func nearest_new(faction: Combatant.Faction, at: Vector3, radius: float, seen: Array, caster: Combatant = null) -> Combatant:
+	for c: Combatant in MagicUtil.hostiles(faction, at, radius,caster):
 		if not seen.has(c.uid):
 			return c
 	return null

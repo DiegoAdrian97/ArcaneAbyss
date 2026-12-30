@@ -34,7 +34,7 @@ func _begin(origin: Vector3, dir: Vector3) -> void:
 
 static func weakest(source: Combatant) -> Combatant:
 	var best: Combatant
-	for target in MagicUtil.hostiles(source.faction, source.world_position(), 14.0):
+	for target in MagicUtil.hostiles(source.faction, source.world_position(), 14.0,source):
 		if best == null or target.health / target.max_health() < best.health / best.max_health():
 			best = target
 	return best
@@ -97,7 +97,7 @@ func _update(delta: float) -> void:
 				wave(at, 8.0)
 				if not owner_c.has_meta("coop_guest") and at.distance_to(owner_c.world_position()) <= 8.0:
 					owner_c.heal(owner_c.max_health() * 0.05)
-				for ally: Combatant in MagicUtil.allies(owner_c.faction,at,8.0):
+				for ally: Combatant in MagicUtil.allies(owner_c.faction,at,8.0,owner_c):
 					if ally != owner_c and (ally.peer_id or (owner_c.peer_id and ally == GameSession.player_combatant())):
 						ally.heal(ally.max_health()*0.05)
 				for target in foes(at, 8.0):

@@ -43,7 +43,7 @@ func locked() -> bool:
 	return journal().get("state","") == "prepared"
 
 func _near(a: int,b: int) -> bool:
-	if not net.members.has(a) or not net.members.has(b):
+	if Coop.duel.fighting(a) or Coop.duel.fighting(b) or not net.members.has(a) or not net.members.has(b):
 		return false
 	if not net.poses.has(a) or not net.poses.has(b):
 		return false

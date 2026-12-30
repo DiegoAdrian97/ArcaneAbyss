@@ -87,7 +87,7 @@ func _trace() -> Array:
 		end = wall.position
 	var found: Array = []
 	for c: Combatant in MagicUtil.combatants():
-		if is_instance_valid(c) and not c.dead and MagicUtil.hostile(faction, c.faction):
+		if is_instance_valid(c) and not c.dead and MagicUtil.can_hit(caster,c):
 			var t := MagicUtil.segment_hit(c, origin, end, spec.radius if spec.radius < 1.0 else 0.2)
 			if t >= 0.0:
 				found.append([t, c])

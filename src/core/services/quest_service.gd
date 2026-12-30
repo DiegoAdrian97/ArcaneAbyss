@@ -19,7 +19,7 @@ var guide := ""
 
 var _c: CharacterState:
 	get:
-		return GameSession.character
+		return Coop.story.sheet if Coop.story.following() else GameSession.character
 
 func _ready() -> void:
 	EventBus.enemy_killed.connect(_on_enemy_killed)
@@ -82,6 +82,8 @@ func tutorial_done() -> bool:
 	return not GameSession.flag(&"tutorial_pendiente", false)
 
 func finish_tutorial() -> void:
+	if Coop.story.following():
+		return
 	if tutorial_done():
 		return
 	# Quien omite no queda desarmado: la primera técnica va sola a la Q.
@@ -105,6 +107,8 @@ func can_start(id: StringName) -> bool:
 	return q.prerequisites.all(func(p: StringName) -> bool: return state(p) == &"completada")
 
 func start(id: StringName) -> bool:
+	if Coop.story.following():
+		return Coop.story.command("start",{"id":String(id)})
 	if not can_start(id):
 		return false
 	_c.quests[id] = {&"state": &"activa", &"step": 0, &"progress": 0}
@@ -122,6 +126,8 @@ func start(id: StringName) -> bool:
 	return true
 
 func check_auto_start() -> void:
+	if Coop.story.following():
+		return
 	ClassTrial.restore_loan()
 	_migrate_inicio() # antes que el Despertar: terminarlo ya no puede arrancar m2 solo
 	_migrate_m2()
@@ -198,6 +204,8 @@ func _give_weapon() -> void:
 
 ## Omitir (tutorial): completa sin pasos, con recompensas.
 func skip(id: StringName) -> bool:
+	if Coop.story.following():
+		return false
 	var q := Database.get_def(&"quest", id) as QuestDefinition
 	if q == null or not q.skippable:
 		return false
@@ -213,6 +221,9 @@ func skip(id: StringName) -> bool:
 const CONTRACT_XP := 0.2 ## Parte del nivel actual que paga un contrato, como mínimo.
 
 func notify(type: StringName, target: StringName, count: int = 1, tags: Array = []) -> void:
+	if Coop.story.following():
+		Coop.story.forward_action(type,target)
+		return
 	if count <= 0:
 		return
 	# Durante el Despertar todo lo que hagas antes de tiempo queda anotado.
@@ -237,6 +248,8 @@ func notify(type: StringName, target: StringName, count: int = 1, tags: Array = 
 
 ## Resuelve un paso type=choice. Queda registrado en character.decisions[quest_id].
 func choose(id: StringName, option_id: StringName) -> bool:
+	if Coop.story.following():
+		return Coop.story.command("choose",{"id":String(id),"option":String(option_id)})
 	var s := current_step(id)
 	if s == null or s.type != &"choice":
 		return false
@@ -251,6 +264,8 @@ func choose(id: StringName, option_id: StringName) -> bool:
 
 ## Recompensa a elegir (estado "eleccion").
 func claim_reward(id: StringName, choice_id: StringName) -> bool:
+	if Coop.story.following():
+		return Coop.story.command("claim",{"id":String(id),"option":String(choice_id)})
 	if state(id) != &"eleccion":
 		return false
 	var q := Database.get_def(&"quest", id) as QuestDefinition
@@ -385,6 +400,8 @@ func add_reputation(faction: StringName, delta: int) -> void:
 	EventBus.reputation_changed.emit(faction, _c.reputation[faction])
 
 func apply_effects(effects: Array) -> void:
+	if Coop.story.following():
+		return
 	for e: Dictionary in effects:
 		var id := StringName(e.get("id", ""))
 		var value: Variant = e.get("value", 1)
@@ -445,7 +462,7 @@ func check_conditions(conditions: Array) -> bool:
 			"rune": ok = _c.runes.has(id)
 			"reputation_min": ok = int(_c.reputation.get(id, 0)) >= int(value)
 			"decision": ok = StringName(_c.decisions.get(id, &"")) == StringName(value)
-			"resource_min": ok = GameSession.resource(id) >= int(value)
+			"resource_min": ok = int(_c.resources.get(id,0)) >= int(value)
 			"can_start": ok = can_start(id)
 		if ok == bool(c.get("not", false)):
 			return false

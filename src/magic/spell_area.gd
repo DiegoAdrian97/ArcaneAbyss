@@ -231,7 +231,7 @@ func step(delta: float) -> void:
 			finish()
 		elif _clock >= 0.5 and _acc >= tick:
 			_acc = 0.0
-			if not MagicUtil.hostiles(faction, global_position, radius * 0.6).is_empty():
+			if not MagicUtil.hostiles(faction, global_position, radius * 0.6,caster).is_empty():
 				trigger_trap(false)
 		return
 	for e: Dictionary in _echoes.duplicate():
@@ -240,13 +240,13 @@ func step(delta: float) -> void:
 			_echoes.erase(e)
 			_nova(e.m)
 	if wander > 0.0:
-		var near := MagicUtil.hostiles(faction, global_position, 10.0)
+		var near := MagicUtil.hostiles(faction, global_position, 10.0,caster)
 		if not near.is_empty():
 			var d := near[0].world_position() - global_position
 			d.y = 0.0
 			global_position += d.limit_length(wander * delta)
 	if well_strength > 0.0:
-		for c: Combatant in MagicUtil.hostiles(faction, global_position, well_radius):
+		for c: Combatant in MagicUtil.hostiles(faction, global_position, well_radius,caster):
 			MagicUtil.pull_to(c, global_position, well_strength * delta)
 	if mode == &"wall":
 		_wall_contact()
@@ -270,11 +270,11 @@ func _nova(m: float) -> void:
 	if spec.element == &"gravedad":
 		opts = {"knockback": 0.0}
 	if spec.element == &"hielo" and is_instance_valid(caster):
-		for c: Combatant in MagicUtil.hostiles(faction, global_position, radius):
+		for c: Combatant in MagicUtil.hostiles(faction, global_position, radius,caster):
 			c.apply_status(&"helado", 5.0, 35.0, caster)
 	SpellEffects.explosion(caster, faction, spec, global_position, radius, NOVA_MULT * m, [], opts)
 	if spec.element == &"gravedad":
-		for c: Combatant in MagicUtil.hostiles(faction, global_position, radius * 1.6):
+		for c: Combatant in MagicUtil.hostiles(faction, global_position, radius * 1.6,caster):
 			c.apply_status(&"atraido", 0.8, 8.0, caster if is_instance_valid(caster) else null)
 			if c.has_status(&"atraido"):
 				c.statuses[&"atraido"].position = global_position
@@ -287,9 +287,9 @@ func _nova(m: float) -> void:
 func _pulse() -> void:
 	var src: Combatant = caster if is_instance_valid(caster) else null
 	if src and not src.has_meta("coop_guest") and spec.technique == "grove" and (spec.path == "Curación y Soporte" or spec.effect == "regen"):
-		for ally: Combatant in MagicUtil.allies(faction, global_position, radius).slice(0, 5):
+		for ally: Combatant in MagicUtil.allies(faction, global_position, radius,caster).slice(0, 5):
 			ally.heal(ally.max_health() * 0.025 * tick)
-	var found := MagicUtil.hostiles(faction, global_position, radius)
+	var found := MagicUtil.hostiles(faction, global_position, radius,caster)
 	var cap := spec.max_targets if spec.max_targets > 1 else 8
 	var opts := {"from": global_position, "pull_to": global_position, "knockback": 0.0}
 	if spec.element == &"gravedad":
@@ -319,7 +319,7 @@ func _pulse() -> void:
 			for c in found.slice(0, cap):
 				SpellEffects.hit(src, spec, c, mult, opts)
 			if mode == &"heal" and src and not src.has_meta("coop_guest"):
-				for a: Combatant in MagicUtil.allies(faction, global_position, radius):
+				for a: Combatant in MagicUtil.allies(faction, global_position, radius,caster):
 					var gain := spec.drain_gain("hp", minf(a.max_health() - a.health, spec.damage * spec.absorb))
 					if gain > 0.0:
 						a.heal(gain)
@@ -327,7 +327,7 @@ func _pulse() -> void:
 
 func _wall_contact() -> void:
 	var src: Combatant = caster if is_instance_valid(caster) else null
-	for c: Combatant in MagicUtil.hostiles(faction, global_position, wall_length * 0.5 + 1.0):
+	for c: Combatant in MagicUtil.hostiles(faction, global_position, wall_length * 0.5 + 1.0,caster):
 		var p := to_local(c.world_position())
 		var r := MagicUtil.radius_of(c)
 		if absf(p.x) > wall_length * 0.5 + r or absf(p.z) > WALL_THICK * 0.5 + r + 0.25 or absf(p.y) > WALL_HEIGHT:

@@ -70,6 +70,18 @@ static func _way_to(quest: StringName) -> Dictionary:
 
 ## Primero lo exacto (el objeto, el enemigo, la persona) y recién si no está cargado o no existe, el lugar del paso.
 static func of_step(step: QuestStep) -> Dictionary:
+	if step.type in [&"kill",&"boss"] and Coop.net.local_id>1 and Coop.net.viewing and Coop.shared.expires>0:
+		var nearest := {}
+		for code: int in Coop.shared.latest:
+			var row: Array = Coop.shared.latest[code]
+			var def := Database.get_def(&"enemy",StringName(row[1])) as EnemyDefinition
+			if not def or not (def.id==step.target or def.archetype==step.target or def.tags.has(step.target)):
+				continue
+			var node: Node3D = Coop.shared.replicas.get(code)
+			if node and (nearest.is_empty() or node.global_position.distance_to(GameSession.player.global_position)<(nearest.node as Node3D).global_position.distance_to(GameSession.player.global_position)):
+				nearest = {"node":node,"name":def.display_name,"id":def.id,"poi":false,"pos":Vector2(node.global_position.x,node.global_position.z)}
+		if not nearest.is_empty():
+			return nearest
 	var area := find(step.marker)
 	var label: String = area.get("name", "")
 	var at: Vector3 = (area.node as Node3D).global_position if not area.is_empty() else Vector3.INF
@@ -101,7 +113,7 @@ static func of_step(step: QuestStep) -> Dictionary:
 				label = "Enemigos"
 			var foe := func(n: Node) -> bool:
 				var e := n as Enemy
-				return e != null and not e.is_dead() and (e.def.id == step.target or e.def.archetype == step.target or e.def.tags.has(step.target) or (step.target == &"elite" and e.elite))
+				return e != null and not e.has_meta("coop_suspended") and not e.combatant.has_meta("coop_suspended") and not e.is_dead() and (e.def.id == step.target or e.def.archetype == step.target or e.def.tags.has(step.target) or (step.target == &"elite" and e.elite))
 			var fits := func(id: StringName) -> bool:
 				var d := Database.get_def(&"enemy", id) as EnemyDefinition
 				return id == step.target or (d != null and (d.archetype == step.target or d.tags.has(step.target)))
@@ -175,7 +187,7 @@ static func _nearest(group: StringName, want: Callable, label: String, from := V
 		from = p.global_position
 	var best: Node3D = null
 	for n: Node in root.get_tree().get_nodes_in_group(group):
-		if want.call(n) and (best == null or (n as Node3D).global_position.distance_squared_to(from) < best.global_position.distance_squared_to(from)):
+		if not n.get_meta("coop_shadow",false) and not (n.get_parent() and n.get_parent().get_meta("coop_shadow",false)) and want.call(n) and (best == null or (n as Node3D).global_position.distance_squared_to(from) < best.global_position.distance_squared_to(from)):
 			best = n
 	if best == null:
 		return {}

@@ -8,11 +8,17 @@ var battle := preload("res://src/multiplayer/combat.gd").new()
 var native := preload("res://src/multiplayer/native_spells.gd").new()
 var rescue := preload("res://src/multiplayer/rescue.gd").new()
 var trade := preload("res://src/multiplayer/trade.gd").new()
+var scene: Node = preload("res://src/multiplayer/shared_npcs.gd").new()
+var story: Node = preload("res://src/multiplayer/shared_story.gd").new()
+var duel: Node = preload("res://src/multiplayer/duel.gd").new()
+var scaling: Node = preload("res://src/multiplayer/enemy_scaling.gd").new()
 var trip := preload("res://src/multiplayer/trip.gd").new()
 var actors := {}
 var marks := {}
 var history := PackedStringArray()
 var hud := Label.new()
+var self_plate: Node3D
+var party_hud := preload("res://src/ui/party_hud.gd").new()
 var elapsed := 0.0
 var zone := ""
 var slot := -1
@@ -41,12 +47,22 @@ func _ready() -> void:
 	rescue.bind(net,self)
 	add_child(trade)
 	trade.bind(net,self)
+	add_child(scene)
+	scene.bind(net,self)
+	add_child(story)
+	story.bind(net,self)
+	add_child(duel)
+	duel.bind(net,self)
+	add_child(scaling)
+	scaling.bind(net)
 	net.changed.connect(_changed)
 	net.message.connect(_message)
 	net.marker.connect(_mark)
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	layer.add_child(hud)
+	layer.add_child(party_hud)
+	party_hud.bind(self)
 	hud.position = Vector2(32,170)
 	hud.add_theme_font_size_override("font_size",20)
 	hud.add_theme_constant_override("outline_size",6)
@@ -174,6 +190,13 @@ func _process(delta: float) -> void:
 			_remove(actors,id)
 		for id: int in marks.keys():
 			_remove(marks,id)
+	if player and player.body:
+		if not is_instance_valid(self_plate):
+			self_plate = preload("res://src/ui/party_plate.gd").new()
+			player.body.add_child(self_plate)
+		self_plate.visible = duel.fighting(net.local_id) and not player.body.first_person
+		if self_plate.visible:
+			self_plate.update_info(GameSession.character.name,player.health_ratio(),true)
 	shared.tick(zone,player,delta)
 	refresh += delta
 	if refresh > 1.0:
@@ -203,7 +226,9 @@ func _process(delta: float) -> void:
 			body = PlayerBody.new()
 			add_child(body)
 			_dress(body,net.members[id].gear)
-			_label(body,net.members[id].name)
+			var plate := preload("res://src/ui/party_plate.gd").new()
+			body.add_child(plate)
+			body.set_meta("party_plate",plate)
 			actors[id] = body
 			body.global_position = target
 			body.rotation.y = packet[3]
@@ -211,6 +236,8 @@ func _process(delta: float) -> void:
 		body.global_position = target if body.global_position.distance_to(target) > 6 else body.global_position.lerp(target,weight)
 		body.rotation.y = lerp_angle(body.rotation.y,packet[3],weight)
 		body.play([&"idle",&"walk",&"run",&"jump"][packet[5]])
+		if body.has_meta("party_plate"):
+			body.get_meta("party_plate").update_info(net.members[id].name,packet[4],duel.fighting(id))
 
 func _update_hud(player: Player) -> void:
 	hud.visible = not UiManager.is_open() and not zone.is_empty()
@@ -231,4 +258,5 @@ func _update_hud(player: Player) -> void:
 		rows.append("Misión de %s · %s\n%s" % [net.members[1].name, net.tale.mision, preload("res://src/ui/misiones.gd")._keys(str(net.tale.get("paso", "")))])
 	if rescue.caption() != "":
 		rows.insert(0,rescue.caption())
-	hud.text = "\n\n".join(rows)
+	hud.text = rescue.caption()
+	hud.position.y = 150+party_hud.cards.size()*91

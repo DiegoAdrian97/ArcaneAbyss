@@ -149,6 +149,18 @@ func _spawn(id: int,pos: Vector3) -> void:
 	unit.hero_class = c.hero_class
 	unit.setup(CharacterStats.build(c),c.level,Combatant.Faction.PLAYER)
 	root.add_child(unit)
+	var hurt := Area3D.new()
+	hurt.name = "DuelHurt"
+	hurt.collision_layer = 0
+	hurt.collision_mask = 0
+	hurt.set_meta("combatant",unit)
+	var hit_shape := CollisionShape3D.new()
+	hit_shape.shape = CapsuleShape3D.new()
+	hit_shape.shape.height = 1.8
+	hit_shape.shape.radius = 0.4
+	hit_shape.position.y = 0.9
+	hurt.add_child(hit_shape)
+	root.add_child(hurt)
 	var caster := SpellCaster.new()
 	caster.name = "Caster"
 	root.add_child(caster)
@@ -202,9 +214,11 @@ func _physics_process(delta: float) -> void:
 		var root: Node3D = actors[id]
 		root.global_position = pose[2]
 		root.rotation.y = pose[3]
+		(root.get_node("DuelHurt") as Area3D).collision_layer = (1<<4) if Coop.duel.fighting(id) else 0
 		var caster := get_caster(id)
 		var unit := caster.combatant
-		unit.health = maxf(1.0,pose[4]*unit.max_health())
+		if not Coop.duel.fighting(id):
+			unit.health = maxf(1.0,pose[4]*unit.max_health())
 		if Coop.rescue.deadlines.has(id):
 			unit.set_meta("coop_downed",true)
 		else:

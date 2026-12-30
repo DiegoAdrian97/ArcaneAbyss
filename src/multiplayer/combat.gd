@@ -185,6 +185,19 @@ func _step(shot: Dictionary,delta: float) -> bool:
 		if near.distance_to(point) > radius or _wall(near,point).distance_to(point) > 0.1:
 			continue
 		targets.append([point.distance_squared_to(last),e.combatant,point])
+	if native and Coop.duel.fighting(shot.id):
+		var caster: SpellCaster = native.get_caster(shot.id)
+		if caster:
+			for other: int in Coop.duel.pair:
+				if other==shot.id:
+					continue
+				var t: Combatant = Coop.duel.unit(other)
+				if not t or not Coop.duel.allowed(caster.combatant,t):
+					continue
+				var at := t.aim_point()
+				var closest := next if area or last.is_equal_approx(next) else Geometry3D.get_closest_point_to_segment(at,last,next)
+				if closest.distance_to(at)<=(clampf(s.radius,1,10) if area else 1.2) and _wall(closest,at).distance_to(at)<0.1:
+					targets.append([at.distance_squared_to(last),t,at])
 	targets.sort_custom(func(x,y): return x[0] < y[0])
 	for i in mini(targets.size(),12 if area else 1):
 		var t: Combatant = targets[i][1]

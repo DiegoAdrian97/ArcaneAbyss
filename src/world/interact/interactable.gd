@@ -38,6 +38,12 @@ func _use(_player: Node) -> bool:
 	return true
 
 func interact(player: Node) -> void:
+	if Coop.story.following():
+		if get_parent() is Npc:
+			Coop.story.command("open_dialogue",{"npc":String((get_parent() as Npc).npc_id)})
+		else:
+			Coop.story.command("use",{"uid":String(uid)})
+		return
 	if not enabled or not _use(player):
 		return
 	sound(use_sound)

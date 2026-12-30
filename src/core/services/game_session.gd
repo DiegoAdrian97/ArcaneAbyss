@@ -226,6 +226,8 @@ func set_flag(key: StringName, value: Variant) -> void:
 	EventBus.world_flag_changed.emit(key, value)
 
 func flag(key: StringName, default: Variant = null) -> Variant:
+	if Coop.story.following():
+		return Coop.story.flags.get(key,default)
 	return world.flags.get(key, default)
 
 func unlock_rune(id: StringName) -> void:

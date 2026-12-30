@@ -8,12 +8,28 @@ const PLAIN: Array[StringName] = [&"region", &"yaw", &"hour", &"day", &"weather"
 var region: StringName = &"valle"
 var position: Vector3
 var yaw: float = 0.0
-var hour: float = 9.0
-var day: int = 1
+var _hour := 9.0
+var _day := 1
+func _shared() -> bool:
+	return is_instance_valid(Coop) and Coop.story and self==GameSession.world and Coop.story.following()
+var hour: float:
+	get:
+		return float(Coop.story.environment.get("hour",_hour)) if _shared() else _hour
+	set(value):
+		if not _shared():
+			_hour = value
+var day: int:
+	get:
+		return int(Coop.story.environment.get("day",_day)) if _shared() else _day
+	set(value):
+		if not _shared():
+			_day = value
 # Guardar el pronóstico aunque se juegue con cielo despejado.
 var forecast: StringName = &"despejado"
 var weather: StringName:
 	get:
+		if _shared():
+			return StringName(Coop.story.environment.get("weather","despejado"))
 		return forecast if SettingsService.get_value(&"video", &"dynamic_weather") else &"despejado"
 	set(value):
 		forecast = value
@@ -31,6 +47,8 @@ func to_dict() -> Dictionary:
 	var d := {}
 	for p in PLAIN:
 		d[String(p)] = JsonUtil.to_json(forecast if p == &"weather" else get(p))
+	d["hour"] = _hour
+	d["day"] = _day
 	d["position"] = JsonUtil.to_json(position)
 	return d
 

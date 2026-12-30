@@ -32,7 +32,7 @@ var _reacted := false
 static func raise(source: Combatant, s: SpellSpec) -> SpellShield:
 	var main := _attach(source, source, s, s.shield)
 	if s.modifier == &"encadenamiento":
-		for a: Combatant in MagicUtil.allies(source.faction, source.world_position(), ALLY_RADIUS):
+		for a: Combatant in MagicUtil.allies(source.faction, source.world_position(), ALLY_RADIUS,source):
 			if a != source:
 				SpellVfx.chain_arc(s, source.aim_point(), a.aim_point())
 				_attach(source, a, s, s.shield * ALLY_SHARE)
@@ -84,7 +84,7 @@ func step(delta: float) -> void:
 		_visual.rotate_y(delta * 2.5)
 	if _acc >= CONTACT_TICK and spec.technique not in ["guard", "mindguard", "veil"]:
 		_acc -= CONTACT_TICK
-		for c: Combatant in MagicUtil.hostiles(owner_c.faction, owner_c.world_position(), spec.radius + 0.5):
+		for c: Combatant in MagicUtil.hostiles(owner_c.faction, owner_c.world_position(), spec.radius + 0.5,owner_c):
 			_strike(c, CONTACT_MULT)
 	if spec.modifier == &"persistencia" and _calm >= 1.0 and remaining < capacity:
 		var gain := minf(capacity - remaining, capacity * REGEN_PCT * delta)
@@ -110,7 +110,7 @@ func _on_damaged(hit: HitInfo, result: HitResult) -> void:
 		owner_c.restore_mana(spec.drain_gain("mana", result.absorbed * spec.absorb))
 	var attacker: Combatant = hit.source if is_instance_valid(hit.source) else null
 	# "castigo" evita que dos escudos se respondan sin fin.
-	if attacker and not hit.tags.has(&"castigo") and not hit.tags.has(&"dot") and MagicUtil.hostile(owner_c.faction, attacker.faction):
+	if attacker and not hit.tags.has(&"castigo") and not hit.tags.has(&"dot") and MagicUtil.can_hit(owner_c,attacker):
 		if spec.technique == "bark" and spec.effect == "thorns":
 			_strike(attacker, 0.6)
 		if not _reacted and spec.technique == "mindguard" and not attacker.boss and attacker.body() is Enemy:
@@ -123,7 +123,7 @@ func _on_damaged(hit: HitInfo, result: HitResult) -> void:
 				2:
 					owner_c.procs[&"replica"] = owner_c.clock + 6.0
 				7:
-					for foe in MagicUtil.hostiles(owner_c.faction, owner_c.world_position(), 4.0):
+					for foe in MagicUtil.hostiles(owner_c.faction, owner_c.world_position(), 4.0,owner_c):
 						MagicUtil.push(foe, (foe.world_position() - owner_c.world_position()).slide(Vector3.UP).normalized() * 1.5)
 				12:
 					if not attacker.boss:

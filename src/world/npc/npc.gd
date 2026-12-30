@@ -251,6 +251,8 @@ func spot(point: StringName) -> Node3D:
 	return null
 
 func apply_routine(hour: float, teleport: bool = false) -> void:
+	if has_meta("coop_remote"):
+		return
 	_late = _talk_left > 0.0 and _in_talk()
 	if _late:
 		return
@@ -390,7 +392,7 @@ func greeting() -> String:
 
 ## "" | "!" hay misión | "?" para entregar o hablar
 func quest_marker() -> String:
-	if String(npc_id).begins_with("instructor_") and ClassTrial.pending():
+	if not Coop.story.following() and String(npc_id).begins_with("instructor_") and ClassTrial.pending():
 		return "!"
 	for id: StringName in QuestService.active_quests():
 		var s := QuestService.current_step(id)
@@ -412,6 +414,9 @@ func update_marker() -> void:
 	marker_kind = {"!": &"ofrece", "?": &"entrega"}.get(quest_marker(), &"")
 
 func talk(player: Node) -> bool:
+	if Coop.story.following():
+		Coop.story.command("open_dialogue",{"npc":String(npc_id)})
+		return true
 	if mood() == &"miedo":
 		EventBus.subtitle.emit(def.display_name, "¡Ahora no!", 2.0)
 		return false
@@ -449,6 +454,8 @@ var _pose_left := 0.0
 var _far_rest := false
 
 func _physics_process(delta: float) -> void:
+	if has_meta("coop_remote"):
+		return
 	if _far_rest:
 		_far_elapsed += delta
 		if (Engine.get_physics_frames()+get_instance_id()) % 8 != 0:

@@ -233,7 +233,7 @@ func _save_from_death(result: HitResult) -> void:
 	c.health_changed.emit(c.health, c.max_health())
 	SpellVfx.heal_burst(c.aim_point())
 	_nova(&"arcano", c.world_position(), 5.0, 1.0)
-	for f: Combatant in MagicUtil.hostiles(c.faction, c.world_position(), 6.0):
+	for f: Combatant in MagicUtil.hostiles(c.faction, c.world_position(), 6.0,c):
 		MagicUtil.push(f, (f.world_position() - c.world_position()).normalized() * 3.0)
 		f.apply_status(&"aturdido", 1.0, 0.0, c)
 
@@ -281,7 +281,7 @@ func _thorns_step(delta: float) -> void:
 		_thorns_t = 0.5
 		var s := effect_spec(&"arcano", p(&"leg_espinas_quieto", "dano"))
 		s.statuses.clear()
-		for f: Combatant in MagicUtil.hostiles(_c.faction, _c.world_position(), radius):
+		for f: Combatant in MagicUtil.hostiles(_c.faction, _c.world_position(), radius,_c):
 			SpellEffects.hit(_c, s, f, 1.0, {"tags": [&"reflejo"], "knockback": 0.0})
 
 func _on_dodge() -> void:

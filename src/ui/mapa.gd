@@ -32,7 +32,9 @@ static func _places_in(root: Node) -> Dictionary:
 	for group: StringName in [&"interactable", &"npcs", TriggerZone.GROUP]:
 		found.append_array(root.get_tree().get_nodes_in_group(group))
 	for n in found:
-		if not root.is_ancestor_of(n):
+		if n.get_meta("coop_shadow",false) or (n.get_parent() and n.get_parent().get_meta("coop_shadow",false)):
+			continue
+		if not root.is_ancestor_of(n) and not (n is Npc and n.has_meta("coop_remote")):
 			continue
 		var id: StringName
 		var label := ""

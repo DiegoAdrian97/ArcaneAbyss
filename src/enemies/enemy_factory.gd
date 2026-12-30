@@ -126,6 +126,7 @@ static func spawn(id: StringName, level: int, pos: Vector3, opts: Dictionary = {
 	if e is Boss:
 		(e as Boss).configure(opts)
 	parent.add_child(e)
+	Coop.scaling.apply(e)
 	return e
 
 static func default_parent() -> Node:

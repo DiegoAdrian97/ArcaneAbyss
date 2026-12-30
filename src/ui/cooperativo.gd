@@ -18,6 +18,9 @@ var go_button: Button
 var code_row: Control
 var code_label: Label
 var leave: Button
+var duel_accept: Button
+var duel_decline: Button
+var duel_giveup: Button
 var seats := 4
 
 func _init() -> void:
@@ -64,6 +67,12 @@ func _fill() -> void:
 	inside.add_child(code_row)
 	people = UiKit.vbox(6)
 	inside.add_child(people)
+	duel_accept = UiKit.button("Aceptar desafío PvP",Coop.duel.respond.bind(true))
+	inside.add_child(duel_accept)
+	duel_decline = UiKit.button("Rechazar desafío",Coop.duel.respond.bind(false))
+	inside.add_child(duel_decline)
+	duel_giveup = UiKit.button("Rendirse en el duelo",Coop.duel.surrender)
+	inside.add_child(duel_giveup)
 	inside.add_child(UiKit.button("Abrir comercio",func() -> void: UiManager.open(&"intercambio",{"back":&"cooperativo"})))
 	watch_button = UiKit.button("", func() -> void: Coop.net.watch(not Coop.net.viewing))
 	inside.add_child(watch_button)
@@ -79,7 +88,7 @@ func _fill() -> void:
 	leave = UiKit.button("", func() -> void: Coop.link.leave())
 	col.add_child(leave)
 	col.add_child(UiKit.wrap_label("El invitado ayuda en el mundo del anfitrión: enemigos, jefes y mazmorras a menos de 70 m. Lo que cae cuenta para las misiones del anfitrión, y cada uno recibe su experiencia y su botín.", UiKit.SMALL, UiKit.ASH, 900))
-	for s: Signal in [Coop.net.changed, Coop.link.changed, Coop.rescue.changed, Coop.trade.changed]:
+	for s: Signal in [Coop.net.changed, Coop.link.changed, Coop.rescue.changed, Coop.trade.changed, Coop.duel.changed]:
 		if not s.is_connected(_refresh):
 			s.connect(_refresh)
 	if not Coop.net.message.is_connected(_chat):
@@ -125,6 +134,9 @@ func _refresh() -> void:
 	var net: Node = Coop.net
 	var host: bool = net.local_id == 1
 	var full: bool = net.local_id != 0
+	duel_accept.visible = int(Coop.duel.pending.get("to",0))==net.local_id and net.local_id!=0
+	duel_decline.visible = duel_accept.visible
+	duel_giveup.visible = Coop.duel.fighting(net.local_id)
 	door.visible = not full and not Coop.link.busy
 	inside.visible = full
 	leave.visible = full or Coop.link.busy
@@ -151,7 +163,11 @@ func _refresh() -> void:
 				row.add_child(UiKit.button("Comerciar",func() -> void:
 					Coop.trade.invite(id)
 					UiManager.open(&"intercambio",{"back":&"cooperativo"})))
+		if id != net.local_id and Coop.duel.pair.is_empty():
+			row.add_child(UiKit.button("Desafiar a duelo",Coop.duel.request.bind(id)))
 		if host and id != 1:
 			row.add_child(UiKit.button("Sacar", net.kick.bind(id)))
+	if not Coop.duel.pending.is_empty():
+		status.text += "\nDesafío PvP: %s → %s. Solo la persona desafiada puede aceptarlo." % [net.members.get(Coop.duel.pending.from,{}).get("name",""),net.members.get(Coop.duel.pending.to,{}).get("name","")]
 	messages.text = "\n".join(Coop.history.slice(maxi(0, Coop.history.size() - 4)))
 	messages.visible = messages.text != ""

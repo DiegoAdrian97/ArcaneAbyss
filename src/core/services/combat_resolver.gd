@@ -68,6 +68,8 @@ func resolve(hit: HitInfo) -> HitResult:
 	if not _ok(t) or t.dead or t.benchmark_protected or t.has_meta("coop_suspended") or (t == GameSession.player_combatant() and Coop.rescue.down):
 		return r
 	var s: Combatant = hit.source if _ok(hit.source) else null
+	if s and s!=t and (Coop.duel.isolated(s,t) or (s.faction==Combatant.Faction.PLAYER and t.faction==Combatant.Faction.PLAYER and not Coop.duel.allowed(s,t))):
+		return r
 	var dot := hit.tags.has(&"dot")
 	var secondary := dot or hit.tags.has(&"reflejo")
 	var substitute: bool = not dot and s and s.faction == Combatant.Faction.ENEMY and t.clock < t.procs.get(&"sustitucion", 0.0)
@@ -186,7 +188,9 @@ func resolve(hit: HitInfo) -> HitResult:
 		if s and s != t and not hit.tags.has(&"dot"):
 			s.procs.erase(&"velo_ninja")
 		t.last_hurt = t.clock
-	if Coop.rescue.intercept(t,r.final):
+	if Coop.duel.intercept(s,t,r.final):
+		r.final = maxf(0.0,t.health-1.0)
+	elif Coop.rescue.intercept(t,r.final):
 		r.final = maxf(0.0,t.health-1.0)
 	var life_before := t.health
 	t.health = maxf(0.0, t.health - r.final)

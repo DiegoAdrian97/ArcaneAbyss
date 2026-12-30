@@ -51,9 +51,13 @@ func collect() -> void:
 		if n is Shrine:
 			marks.append({"node": n, "kind": &"santuario"})
 	if _opt(&"radar_enemies"):
+		if Coop.net.local_id>1 and Coop.net.viewing and Coop.shared.expires>0:
+			for replica: Node3D in Coop.shared.replicas.values():
+				if is_instance_valid(replica) and replica.global_position.distance_to(p.global_position)<=ENEMY_RANGE:
+					marks.append({"node":replica,"kind":&"enemigo","filled":false})
 		for n: Node in get_tree().get_nodes_in_group(&"enemies"):
 			var e := n as Enemy
-			if e and not e.is_dead() and e.global_position.distance_to(p.global_position) <= ENEMY_RANGE:
+			if e and not e.combatant.has_meta("coop_suspended") and not e.is_dead() and e.global_position.distance_to(p.global_position) <= ENEMY_RANGE:
 				marks.append({"node": e, "kind": &"enemigo", "filled": e.state in CHASING})
 	# Al final: se dibujan encima.
 	for g: Dictionary in goals:

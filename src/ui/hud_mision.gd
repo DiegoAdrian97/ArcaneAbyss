@@ -47,7 +47,7 @@ func refresh() -> void:
 ## La seguida (la primera activa), o {}.
 func _entry() -> Dictionary:
 	var job := Jobs.current() # el encargo que elegiste va primero
-	if job >= 0 and not Jobs.blocked():
+	if not Coop.story.following() and job >= 0 and not Jobs.blocked():
 		return _job_entry(job)
 	for q: StringName in QuestService.active_quests():
 		var def := Database.get_def(&"quest", q) as QuestDefinition

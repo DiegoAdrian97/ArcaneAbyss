@@ -18,6 +18,20 @@ static func hostile(a: Combatant.Faction, b: Combatant.Faction) -> bool:
 		or (a == Combatant.Faction.ENEMY and b == Combatant.Faction.PLAYER)
 
 ## Sin caché: con pocas decenas de actores, iterar el grupo es más barato que invalidarla bien.
+static func can_hit(a: Combatant,b: Combatant) -> bool:
+	if not is_instance_valid(a) or not is_instance_valid(b) or a==b:
+		return false
+	if Coop.duel.isolated(a,b):
+		return false
+	return hostile(a.faction,b.faction) or Coop.duel.allowed(a,b)
+
+static func can_support(a: Combatant,b: Combatant) -> bool:
+	if not is_instance_valid(b):
+		return false
+	if not is_instance_valid(a):
+		return not Coop.duel.fighting(Coop.duel.id_of(b))
+	return a==b or (a.faction==b.faction and not Coop.duel.fighting(Coop.duel.id_of(a)) and not Coop.duel.fighting(Coop.duel.id_of(b)))
+
 static func combatants() -> Array[Node]:
 	return tree().get_nodes_in_group(&"combatants")
 
@@ -26,19 +40,19 @@ static func radius_of(c: Combatant) -> float:
 	return float(b.get_meta(&"hit_radius", BODY_RADIUS)) if b else BODY_RADIUS
 
 ## Enemigos vivos de `faction` a `radius` de `at` (distancia en planta), del más cercano al más lejano.
-static func hostiles(faction: Combatant.Faction, at: Vector3, radius: float) -> Array[Combatant]:
-	return _around(faction, at, radius, true)
+static func hostiles(faction: Combatant.Faction, at: Vector3, radius: float, source: Combatant = null) -> Array[Combatant]:
+	return _around(faction, at, radius, true,source)
 
 ## Aliados vivos (mismo bando) a `radius` de `at`.
-static func allies(faction: Combatant.Faction, at: Vector3, radius: float) -> Array[Combatant]:
-	return _around(faction, at, radius, false)
+static func allies(faction: Combatant.Faction, at: Vector3, radius: float, source: Combatant = null) -> Array[Combatant]:
+	return _around(faction, at, radius, false,source)
 
-static func _around(faction: Combatant.Faction, at: Vector3, radius: float, foes: bool) -> Array[Combatant]:
+static func _around(faction: Combatant.Faction, at: Vector3, radius: float, foes: bool, source: Combatant = null) -> Array[Combatant]:
 	var out: Array[Combatant] = []
 	for c: Combatant in combatants():
 		if not is_instance_valid(c) or c.dead or not c.is_inside_tree():
 			continue
-		if (hostile(faction, c.faction) if foes else c.faction == faction):
+		if (can_hit(source,c) if source else hostile(faction,c.faction)) if foes else (c.faction==faction and can_support(source,c)):
 			var p := c.world_position()
 			if Vector2(p.x - at.x, p.z - at.z).length() <= radius + radius_of(c) and absf(p.y + 1.0 - at.y) <= radius + BODY_HEIGHT:
 				out.append(c)

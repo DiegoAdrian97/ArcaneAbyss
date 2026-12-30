@@ -408,7 +408,7 @@ func _bloom(s: SpellSpec) -> void:
 	if combatant.has_meta("coop_guest"):
 		return
 	var c := combatant
-	var allies := MagicUtil.allies(c.faction, c.world_position(), 12.0)
+	var allies := MagicUtil.allies(c.faction, c.world_position(), 12.0,c)
 	if not allies.has(c):
 		allies.append(c)
 	allies.sort_custom(func(a: Combatant, b: Combatant): return a.health / a.max_health() < b.health / b.max_health())
@@ -450,7 +450,7 @@ func _launch(s: SpellSpec, origin: Vector3, dir: Vector3) -> void:
 			clone.stand()
 			clone.create_tween().tween_callback(clone.queue_free).set_delay(3.0)
 			c.procs[&"sustitucion"] = c.clock + 3.0
-			for foe in MagicUtil.hostiles(c.faction, c.world_position(), 8.0).slice(0, 5):
+			for foe in MagicUtil.hostiles(c.faction, c.world_position(), 8.0,c).slice(0, 5):
 				if foe.body() is Enemy:
 					(foe.body() as Enemy).mind_control(false, clone.global_position)
 		if s.dash != Vector2.ZERO and c.body() is Player:
@@ -464,7 +464,7 @@ func _launch(s: SpellSpec, origin: Vector3, dir: Vector3) -> void:
 	if s.technique in ["slash","stun","cut","execute","fang","ambush"]:
 		var front := Vector3(dir.x, 0, dir.z).normalized()
 		var count := 0
-		for foe in MagicUtil.hostiles(c.faction, c.world_position(), s.range):
+		for foe in MagicUtil.hostiles(c.faction, c.world_position(), s.range,c):
 			var offset := foe.world_position() - c.world_position()
 			if front.dot(Vector3(offset.x, 0, offset.z).normalized()) < 0.5:
 				continue
@@ -691,7 +691,7 @@ func _resource_hit(c: Combatant, target: Combatant, hit: HitInfo, r: HitResult) 
 	var incoming := target == c
 	if not incoming and hit.source != c:
 		return
-	if not MagicUtil.hostile(hit.source.faction, target.faction):
+	if not MagicUtil.can_hit(hit.source,target):
 		return
 	if c.hero_class == "Guerrero":
 		c.procs[&"golpe"] = c.clock
@@ -754,11 +754,11 @@ func _on_damaged(target: Combatant, hit: HitInfo, result: HitResult) -> void:
 		_wound_marks(target, hit)
 	if c and c.hero_class != "":
 		_resource_hit(c, target, hit, result)
-	if c and target == c and c.clock < c.procs.get(&"guardia", 0.0) and not hit.tags.has(&"dot") and is_instance_valid(hit.source) and MagicUtil.hostile(c.faction, hit.source.faction) and result.final + result.absorbed > 0:
+	if c and target == c and c.clock < c.procs.get(&"guardia", 0.0) and not hit.tags.has(&"dot") and is_instance_valid(hit.source) and MagicUtil.can_hit(c,hit.source) and result.final + result.absorbed > 0:
 		_rage(2)
 	if c == null or not is_instance_valid(hit.source) or hit.source != c or target == c or hit.tags.has(&"definitiva"):
 		return
-	if hit.spell and result.final > 0 and not hit.tags.has(&"dot") and MagicUtil.hostile(c.faction, target.faction):
+	if hit.spell and result.final > 0 and not hit.tags.has(&"dot") and MagicUtil.can_hit(c,target):
 		_resonate(hit.spell, target.world_position())
 		if hit.spell.technique == "slash":
 			_rage(1)
@@ -802,7 +802,7 @@ func _on_died(target: Combatant, hit: HitInfo) -> void:
 		_chain = 0
 		for id in [&"cambio",&"exceso",&"oso",&"pluma",&"guardia", &"replica", &"furia", &"levitar", &"velo_ninja"]:
 			c.procs.erase(id)
-	if c == null or c.dead or target == c or target.body() is SummonAlly or not MagicUtil.hostile(c.faction, target.faction):
+	if c == null or c.dead or target == c or target.body() is SummonAlly or not MagicUtil.can_hit(c,target):
 		return
 	var cursed_by_me: bool = target.has_status(&"maldito") and target.statuses[&"maldito"].source == c
 	if c.hero_class == "Asesino" and hit.source == c and c.clock >= c.procs.get(&"energy_kill", 0.0):

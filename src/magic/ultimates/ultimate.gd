@@ -75,7 +75,7 @@ func wave(at: Vector3, radius: float) -> void:
 		SpellVfx.pulse(spec, at, radius)
 
 func foes(at: Vector3, radius: float) -> Array[Combatant]:
-	return MagicUtil.hostiles(owner_c.faction, at, radius)
+	return MagicUtil.hostiles(owner_c.faction, at, radius,owner_c)
 
 func strike(c: Combatant, mult: float, from: Vector3) -> void:
 	SpellEffects.hit(owner_c, spec, c, mult, {"from": from, "pull_to": from, "tags": [&"definitiva"]})

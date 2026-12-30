@@ -77,7 +77,7 @@ func _fill() -> void:
 		col.add_child(UiKit.rule(UiKit.BRASS))
 	if _greeting == "" and npc and StringName(_node.get("id", "")) == &"inicio":
 		_greeting = greet(npc)
-	var said := _greeting if StringName(_node.get("id", "")) == &"inicio" and _greeting != "" else String(_node.get("text", ""))
+	var said: String = str(data.get("shared_text",_greeting if StringName(_node.get("id", "")) == &"inicio" and _greeting != "" else String(_node.get("text", ""))))
 	_release_face()
 	if not tree_exiting.is_connected(_release_face):
 		tree_exiting.connect(_release_face)
@@ -197,7 +197,11 @@ func waiting_on_tutorial() -> Array:
 func pick(o: Dictionary) -> void:
 	var was := UiManager.current
 	var next := StringName(o.get("next", ""))
-	QuestService.apply_effects(o.get("effects", []))
+	if Coop.story.following():
+		Coop.story.dialogue(_npc,_def.id,StringName(_node.get("id","")),o)
+		return
+	else:
+		QuestService.apply_effects(o.get("effects", []))
 	if UiManager.current != was:
 		return # an effect opened another screen; it replaced us
 	if next == &"":
