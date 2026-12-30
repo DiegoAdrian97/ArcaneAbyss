@@ -23,6 +23,7 @@ var _grid: GridContainer
 var _equip: Control
 var _figure: UiFigure
 var _sheet: VBoxContainer
+var _overview: VBoxContainer
 var _level: StringName
 var _mine := false
 var _sets := false
@@ -46,6 +47,9 @@ func _ready() -> void:
 	EventBus.equipment_changed.connect(_on_equipment)
 	EventBus.resource_changed.connect(_on_resource)
 	EventBus.look_changed.connect(_refresh)
+	EventBus.level_up.connect(_level_changed)
+	EventBus.attributes_changed.connect(_refresh)
+	EventBus.talents_changed.connect(_refresh)
 
 func _exit_tree() -> void:
 	super()
@@ -53,6 +57,12 @@ func _exit_tree() -> void:
 	EventBus.equipment_changed.disconnect(_on_equipment)
 	EventBus.resource_changed.disconnect(_on_resource)
 	EventBus.look_changed.disconnect(_refresh)
+	EventBus.level_up.disconnect(_level_changed)
+	EventBus.attributes_changed.disconnect(_refresh)
+	EventBus.talents_changed.disconnect(_refresh)
+
+func _level_changed(_level: int) -> void:
+	_refresh()
 
 func _on_equipment(_s: StringName) -> void:
 	_refresh()
@@ -76,16 +86,23 @@ func _fill() -> void:
 	var c := GameSession.character
 	var small := U.compact(self)
 	var cell := 72.0 if small else 90.0
-	var gear := 72.0 if small else 100.0
+	var gear := 60.0 if small else 82.0
 	var wide := 340.0 if small else 430.0
 	var row := UiKit.hbox(16 if small else 32)
 	row.size_flags_vertical = SIZE_EXPAND_FILL
 	body.add_child(row)
 
+	var left := UiKit.vbox(5)
+	row.add_child(left)
 	_equip = Control.new()
-	_equip.custom_minimum_size = Vector2(wide, 470 if small else 660)
-	row.add_child(_equip)
-	var figure := UiFigure.new(Vector2(wide, 450 if small else 640)) # debajo de los casilleros: las armas no se recortan
+	_equip.custom_minimum_size = Vector2(wide, 358 if small else 482)
+	left.add_child(_equip)
+	_overview = UiKit.vbox(4)
+	_overview.name = "estadisticas"
+	var stats_scroll := UiKit.scroll(_overview)
+	stats_scroll.custom_minimum_size.y = 108
+	left.add_child(stats_scroll)
+	var figure := UiFigure.new(Vector2(wide, 350 if small else 476)) # debajo de los casilleros: las armas no se recortan
 	figure.name = "figura"
 	figure.body.set_look(c.look)
 	figure.dress(c.equipment)
@@ -96,7 +113,7 @@ func _fill() -> void:
 	var look := UiKit.button("Aspecto", UiManager.open.bind(&"aspecto"))
 	look.name = "aspecto"
 	look.tooltip_text = "Cara, peinado, barba y color de pelo"
-	look.position = Vector2((wide - 170.0) / 2.0, 420 if small else 604)
+	look.position = Vector2((wide - 170.0) / 2.0, 306 if small else 428)
 	look.custom_minimum_size = Vector2(170, 0)
 	_equip.add_child(look)
 	for side in 2:
@@ -112,7 +129,7 @@ func _fill() -> void:
 			elif slot_id == &"arma_secundaria":
 				s.empty_glyph = &"escudo"
 			s.tooltip_text = UiKit.SLOT_NAMES[slot_id] if s.item == null else ""
-			s.position = Vector2(side * (wide - gear - 12) + 6, 6 + i * (gear + (12 if small else 22)))
+			s.position = Vector2(side * (wide - gear - 12) + 6, 6 + i * (gear + (8 if small else 12)))
 			s.size = s.custom_minimum_size
 			if s.item:
 				s.drag_id = {"uid": s.item.uid, "from": slot_id}
@@ -383,6 +400,56 @@ func _first_focus() -> Control:
 	return _grid.get_child(0) as Control
 
 ## Daño y defensa reales, siempre arriba; con un objeto a la vista, cómo quedarían.
+func _summary(now: Dictionary, preview: Dictionary) -> void:
+	U.clear(_overview)
+	var c := GameSession.character
+	var role: String = c.hero_class
+	var resource := String(SpellFactory.Kit.RESOURCES.get(role, "Maná"))
+	var caption := "%s · Nivel %d" % [role if role != "" else "Personaje", c.level]
+	_overview.add_child(UiKit.label(caption, 18, UiKit.BRASS, UiKit.bold()))
+	_overview.add_child(UiKit.rule())
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override(&"h_separation", 12)
+	grid.add_theme_constant_override(&"v_separation", 3)
+	_overview.add_child(grid)
+	_metric(grid, "Vida máx.", &"vida_max", now, preview)
+	_metric(grid, resource, &"mana_max", now, preview)
+	_metric(grid, "Daño / golpe", &"golpe", now, preview)
+	_metric(grid, "Daño / s", &"segundo", now, preview)
+	_metric(grid, "Armadura", &"armadura", now, preview)
+	_metric(grid, "Crítico", &"critico_prob", now, preview, "%")
+	_metric(grid, "Vida / s", &"vida_regen", now, preview)
+	if role == "Arcano" or role == "":
+		_metric(grid, "Maná / s", &"mana_regen", now, preview, "%")
+	else:
+		_metric(grid, "Robo de vida", &"robo_vida", now, preview, "%")
+	_metric(grid, "Resistencia", &"resistencia_max", now, preview)
+	_metric(grid, "Resist. / s", &"resistencia_regen", now, preview)
+	_overview.add_child(UiKit.wrap_label(String(SpellFactory.Kit.SOURCES.get(role, "")), 15, UiKit.ASH))
+	if not is_same(now, preview):
+		_overview.add_child(UiKit.wrap_label("Los cambios indican qué ganarías o perderías al equipar la pieza.", 15, UiKit.ASH))
+
+func _metric(grid: GridContainer, caption: String, key: StringName, now: Dictionary, preview: Dictionary, suffix := "") -> void:
+	var value := snappedf(float(now[key]), 0.01)
+	var change := snappedf(float(preview[key]), 0.01) - value
+	var cell := UiKit.vbox(0)
+	cell.size_flags_horizontal = SIZE_EXPAND_FILL
+	grid.add_child(cell)
+	var line := UiKit.hbox(5)
+	var label := UiKit.label(caption, 16, UiKit.ASH)
+	label.size_flags_horizontal = SIZE_EXPAND_FILL
+	label.clip_text = true
+	cell.add_child(label)
+	cell.add_child(line)
+	var amount := String.num(value, 2).trim_suffix(".0") + suffix
+	line.add_child(UiKit.label(amount, 16, UiKit.BONE, UiKit.bold()))
+	cell.tooltip_text = caption + " · " + amount
+	if not is_zero_approx(change):
+		var delta := ("+" if change > 0.0 else "") + String.num(change, 2).trim_suffix(".0")
+		line.add_child(UiKit.label(delta, 15, UiKit.GOOD if change > 0 else UiKit.BAD))
+		cell.tooltip_text += " → " + String.num(value + change, 2).trim_suffix(".0") + suffix
+
 func _show_sheet(it: ItemInstance) -> void:
 	if not is_instance_valid(_sheet):
 		return
@@ -390,14 +457,12 @@ func _show_sheet(it: ItemInstance) -> void:
 	var c := GameSession.character
 	var now := DamageSheet.now(c)
 	var next := now
-	var armor := CharacterStats.build(c).get_stat(&"armadura")
-	var armor_next := armor
 	var d := it.definition() if it else null
 	if d and d.slot != &"" and not c.equipment.values().has(it):
 		next = DamageSheet.wearing(c, it, InventoryService.target_slot(it))
-		armor_next += float(InventoryService.compare(it).get(&"armadura", 0.0))
+	_summary(now, next)
 	for q: Array in [["Daño por golpe", now.golpe, next.golpe, false], ["Daño por segundo", now.segundo, next.segundo, false],
-			["Daño de hechizo", now.hechizo, next.hechizo, false], ["Armadura", armor, armor_next, false],
+			["Daño de hechizo", now.hechizo, next.hechizo, false], ["Armadura", now.armadura, next.armadura, false],
 			["Recibís por cada 100", now.recibido, next.recibido, true]]:
 		_sheet.add_child(DiffBar.new(q[0], q[1], q[2], str(roundi(q[1])), str(roundi(q[2])), q[3]))
 
