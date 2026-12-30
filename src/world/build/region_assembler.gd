@@ -55,6 +55,7 @@ func finish(pois: Array[Node3D]) -> void:
 	var vdata := VegData.new()
 	for species: String in kit.veg:
 		vdata.instances[species] = PackedFloat32Array(kit.veg[species])
+	VegVariar.apply(vdata, kit.region)
 	var navs := _bake_nav(pois, vdata)
 	for i in navs.size():
 		ResourceSaver.save(navs[i], _out + "navmesh_%d.res" % i, ResourceSaver.FLAG_COMPRESS)

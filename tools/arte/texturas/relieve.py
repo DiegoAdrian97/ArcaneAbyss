@@ -14,7 +14,7 @@ from lib import Tex, PBR, ROOT, blur, col, mix, norm, save_png, write_import
 
 NAT = os.path.join(ROOT, 'assets/textures/nat')
 HOJAS = ['hojas', 'hojas_oscuras', 'hojas_pantano', 'agujas', 'agujas_nevadas', 'helecho', 'arbusto', 'flor', 'junco',
-	'hojas_otono', 'hojas_doradas', 'hojas_sauce', 'hojas_flor', 'campo', 'nenufar', 'enredadera']
+	'hojas_otono', 'hojas_doradas', 'hojas_sauce', 'hojas_flor', 'campo', 'hojas_abedul', 'hojas_haya', 'hojas_arce', 'agujas_doradas', 'nenufar', 'enredadera']
 
 
 def normal_de(h, desvio):

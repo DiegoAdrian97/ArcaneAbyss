@@ -166,7 +166,7 @@ def montar(nombre, mallas, cols, impost=True):
     for o, s in zip(objs, ("_lod0", "_lod1", "_lod2")):
         o.name = o.data.name = nombre + s
     if impost:
-        objs.append(nat.impostor(nombre, objs[0]))
+        objs.append(nat.impostor(nombre, objs[0], mallas[0]))
     for i, c in enumerate(cols):
         objs.append(c(i))
     return objs
@@ -185,18 +185,28 @@ def col_tronco(tronco, r, alto=3.0):
 
 
 def latifoliado(nombre, rng, H=5.2, r=.46, n_limbos=6, largo_limbo=3.4, inclina=.16, tam=1.05, hojas="hojas",
-                corteza="corteza", cartas=(470, 150), musgos=26, pantano=False):
-    """Roble/árbol de pantano retorcido: copa en pisos, brazos gruesos, raíces y musgo colgante."""
+                corteza="corteza", cartas=(470, 105), musgos=26, pantano=False, desde=.5, subida=.25, perfil=None,
+                doble=False, zancos=(9, .8, 1.9), madera=(3000, 400)):
+    """Roble/árbol de pantano retorcido: copa en pisos, brazos gruesos, raíces y musgo colgante.
+    desde = altura (0-1) de la primera rama; subida = cuánto trepan; perfil(0-1) = largo de rama por altura;
+    doble = dos troncos; zancos = (raíces aéreas, altura mínima, máxima)."""
     tronco = crecer(rng, (0, 0, -.15), (inclina * rng.choice((-1, 1)), inclina * .4, 1), H, r, r * .5, 9, .17, .09, .12)
     pts, radios = tronco
     radios = [x * (1 + .75 * math.exp(-max(0, pts[i].z) / .42)) for i, x in enumerate(radios)]
     tronco = (pts, radios)
     ramas = [tronco]
+    troncos = [tronco]
+    if doble:
+        lado = Vector((-tronco[0][-1].x, -tronco[0][-1].y, 0))
+        lado = lado.normalized() if lado.length > .1 else Vector((1, 0, 0))
+        p0, rr, _ = punto(tronco, .12)
+        troncos.append(crecer(rng, p0, lado * .42 + UP, H * .86, rr * .72, r * .4, 8, .13, .07, .1))
+        ramas.append(troncos[1])
     if pantano:
-        for i in range(9):
-            a = TAU * i / 9 + rng.uniform(-.25, .25)
+        for i in range(zancos[0]):
+            a = TAU * i / zancos[0] + rng.uniform(-.25, .25)
             d = Vector((math.cos(a), math.sin(a), 0))
-            z = rng.uniform(.8, 1.9)
+            z = rng.uniform(*zancos[1:])
             p0, rr, _ = punto(tronco, z / H)
             l = rng.uniform(1.0, 1.9) * (.6 + z / 3)
             ramas.append(([p0, p0 + d * l * .45 + UP * .15, p0 + d * l * .85 - UP * z * .45,
@@ -207,12 +217,12 @@ def latifoliado(nombre, rng, H=5.2, r=.46, n_limbos=6, largo_limbo=3.4, inclina=
     limbos, ramitas = [], []
     a0 = rng.random() * TAU
     for i in range(n_limbos):
-        t = .5 + .5 * i / (n_limbos - 1)
-        p, rr, dt = punto(tronco, t)
+        t = desde + (1 - desde) * i / (n_limbos - 1)
+        p, rr, dt = punto(troncos[i % len(troncos)], t)
         a = a0 + i * 2.4 + rng.uniform(-.3, .3)
-        arriba = .25 + .9 * (i / n_limbos) ** 2
+        arriba = subida + .9 * (i / n_limbos) ** 2
         d = Vector((math.cos(a), math.sin(a), arriba))
-        l = largo_limbo * (1.05 - .3 * i / n_limbos) * rng.uniform(.8, 1.15)
+        l = largo_limbo * (perfil(i / n_limbos) if perfil else 1.05 - .3 * i / n_limbos) * rng.uniform(.8, 1.15)
         rama = crecer(rng, p, d, l, rr * .68, .05, 7, .24, rng.uniform(-.03, .09), .18)
         limbos.append(rama)
         for j in range(3):
@@ -242,22 +252,23 @@ def latifoliado(nombre, rng, H=5.2, r=.46, n_limbos=6, largo_limbo=3.4, inclina=
     rng.shuffle(puntos)
 
     lods = []
-    pieles = piel(None, ramas, .055, (3000, 620), rng.randrange(1000))
+    pieles = piel(None, ramas, .055, madera, rng.randrange(1000))
     for lod, datos in enumerate(pieles):
         M = Malla(nombre)
         ids = poner_piel(M, datos, corteza, .9, alto, 4 if lod == 0 else 3, True)
         M.hornear(range(len(M.v)), dist=1.4, n=12)
-        racimos(M, rng, puntos, cartas[lod], tam * (1 if lod == 0 else 1.5), hojas, centro, radio)
+        racimos(M, rng, puntos, cartas[lod], tam * (1 if lod == 0 else 1.75), hojas, centro, radio)
         colgajos(M, rng, limbos, musgos if lod == 0 else musgos // 3, (.7, 2.3), .5 if lod == 0 else .8, centro)
         lods.append(M)
     return montar(nombre, lods, [col_tronco(tronco, r * 1.05)])
 
 
 def conifera(nombre, rng, H=11.0, r=.36, z0=2.0, largo=3.0, hojas="agujas", cartas_por=7, nieve=0.0, caida=.32,
-             musgos=16):
-    tronco = crecer(rng, (0, 0, -.15), (.05, .04, 1), H, r, .03, 11, .06, .12)
+             musgos=16, niveles=22, bandera=0.0, bota=.8):
+    """bandera = 0-1: el viento peinó las ramas hacia un lado y dobló el tronco; bota = ensanche de la base."""
+    tronco = crecer(rng, (0, 0, -.15), (.05 + bandera * .3, .04, 1), H, r, .03, 11, .06, .12)
     pts, radios = tronco
-    tronco = (pts, [x * (1 + .8 * math.exp(-max(0, pts[i].z) / .4)) for i, x in enumerate(radios)])
+    tronco = (pts, [x * (1 + bota * math.exp(-max(0, pts[i].z) / .4)) for i, x in enumerate(radios)])
     ramas = [tronco]
     raices(rng, ramas, r, 5, (.9, 1.4), .5)
     secas = []
@@ -266,7 +277,6 @@ def conifera(nombre, rng, H=11.0, r=.36, z0=2.0, largo=3.0, hojas="agujas", cart
         a = rng.random() * TAU
         secas.append(crecer(rng, p, (math.cos(a), math.sin(a), rng.uniform(-.2, .2)), rng.uniform(.4, 1.0),
                             rr * .22, .012, 3, .3, -.08))
-    niveles = 22
     brazos = []
     for k in range(niveles):
         t = k / (niveles - 1)
@@ -276,10 +286,10 @@ def conifera(nombre, rng, H=11.0, r=.36, z0=2.0, largo=3.0, hojas="agujas", cart
         a0 = k * 1.9 + rng.random()
         for j in range(n):
             a = a0 + TAU * j / n + rng.uniform(-.3, .3)
-            brazos.append((z + rng.uniform(-.22, .22), a, l * rng.uniform(.72, 1.18), t))
+            brazos.append((z + rng.uniform(-.22, .22), a, l * rng.uniform(.72, 1.18) * (1 + bandera * math.cos(a)), t))
     centro_de = lambda z: punto(tronco, max(0, min(1, (z + .15) / H)))[0]
     lods = []
-    pieles = piel(None, ramas, .05, (1500, 420), rng.randrange(1000), relieve=.035, estrias=.1)
+    pieles = piel(None, ramas, .05, (1500, 260), rng.randrange(1000), relieve=.035, estrias=.1)
     for lod, datos in enumerate(pieles):
         M = Malla(nombre)
         rl = random.Random(f"{nombre}{lod}")
@@ -287,11 +297,11 @@ def conifera(nombre, rng, H=11.0, r=.36, z0=2.0, largo=3.0, hojas="agujas", cart
         for pts_, rad in secas if lod == 0 else secas[::3]:
             M.tubo(pts_, rad, 4, "corteza", liso=True)
         M.hornear(range(len(M.v)), dist=1.0, n=10)
-        sel = brazos if lod == 0 else brazos[::2]
+        sel = brazos if lod == 0 else [b for i, b in enumerate(brazos) if i % 5 in (0, 2)]
         for z, a, l, t in sel:
             c = centro_de(z)
             d = Vector((math.cos(a), math.sin(a), -caida + t * .5 + rl.uniform(-.14, .14)))
-            esc = 1.0 if lod == 0 else 1.25
+            esc = 1.0 if lod == 0 else 1.4
             sombra = .45 + .55 * min(1, t * .8 + rl.uniform(.1, .45))
             M.carta(c + d.normalized() * .08, d, UP + rvec(rl) * .25, l * .92 * esc, l * 1.02 * (1 if lod == 0 else 1.1),
                     cuad(rl.randrange(4)), hojas, c - UP * .6, curva=.17, pliegue=-.0 + .1, segs=3 if lod == 0 else 1,
@@ -317,7 +327,7 @@ def conifera(nombre, rng, H=11.0, r=.36, z0=2.0, largo=3.0, hojas="agujas", cart
     return montar(nombre, lods, [col_tronco(tronco, r * 1.1)])
 
 
-def muerto(nombre, rng, H=5.6, r=.42, inclina=.22):
+def muerto(nombre, rng, H=5.6, r=.42, inclina=.22, n_ramas=6):
     """Árbol seco: tronco partido y ramas en garra."""
     tronco = crecer(rng, (0, 0, -.15), (inclina, -inclina * .3, 1), H, r, r * .34, 10, .2, .11, .22)
     pts, radios = tronco
@@ -326,7 +336,7 @@ def muerto(nombre, rng, H=5.6, r=.42, inclina=.22):
     raices(rng, ramas, r, 6, (1.2, 2.0), .6)
     a0 = rng.random() * TAU
     garras = []
-    for i in range(6):
+    for i in range(n_ramas):
         t = .42 + .58 * i / 5
         p, rr, _ = punto(tronco, t)
         a = a0 + i * 2.5
@@ -344,7 +354,7 @@ def muerto(nombre, rng, H=5.6, r=.42, inclina=.22):
         p, rr, d = punto(g, .7)
         ramas.append(crecer(rng, p, d + rvec(rng) * .9, rng.uniform(.3, .65), .028, .006, 3, .15, -.3))
     lods = []
-    pieles = piel(None, ramas, .05, (3400, 800), rng.randrange(1000), relieve=.055, estrias=.24)
+    pieles = piel(None, ramas, .05, (3400, 620), rng.randrange(1000), relieve=.055, estrias=.24)
     for lod, datos in enumerate(pieles):
         M = Malla(nombre)
         finas = datos[4] if lod == 0 else datos[4][::2]
@@ -357,7 +367,7 @@ def muerto(nombre, rng, H=5.6, r=.42, inclina=.22):
 pieza("arbol_bosque_a", latifoliado)
 pieza("arbol_bosque_b", conifera)
 pieza("arbol_bosque_c", latifoliado, H=4.2, r=.36, n_limbos=5, largo_limbo=2.8, inclina=.34, tam=.95,
-      hojas="hojas_oscuras", cartas=(440, 180), musgos=14)
+      hojas="hojas_oscuras", cartas=(440, 100), musgos=14)
 pieza("arbol_otono", latifoliado, H=5.4, r=.42, n_limbos=6, largo_limbo=3.1, inclina=.12, hojas="hojas_otono", musgos=6)
 pieza("arbol_dorado", latifoliado, H=7.6, r=.24, n_limbos=8, largo_limbo=1.9, inclina=.07, tam=.85, hojas="hojas_doradas", musgos=0)
 pieza("sauce", latifoliado, H=4.6, r=.5, n_limbos=7, largo_limbo=3.7, inclina=.2, tam=1.15, hojas="hojas_sauce", musgos=150)
@@ -367,23 +377,52 @@ pieza("pino_b", conifera, H=8.0, r=.26, z0=.9, largo=2.5, musgos=0)
 pieza("arbol_muerto_a", muerto)
 pieza("arbol_muerto_b", muerto, H=4.4, r=.5, inclina=.42)
 pieza("arbol_pantano_a", latifoliado, H=5.6, r=.44, n_limbos=6, largo_limbo=3.0, hojas="hojas_pantano",
-      cartas=(330, 140), musgos=70, pantano=True)
+      cartas=(330, 95), musgos=70, pantano=True)
 pieza("arbol_pantano_b", latifoliado, H=4.3, r=.38, n_limbos=5, largo_limbo=3.3, inclina=.32,
-      hojas="hojas_pantano", cartas=(270, 120), musgos=55, pantano=True)
+      hojas="hojas_pantano", cartas=(270, 85), musgos=55, pantano=True)
 pieza("pino_nevado_a", conifera, H=10.0, hojas="agujas_nevadas", nieve=.8, caida=.45, musgos=0)
 pieza("pino_nevado_b", conifera, H=7.0, r=.28, z0=1.2, largo=2.4, hojas="agujas_nevadas", nieve=.8, caida=.4,
       musgos=0)
+
+# ---- bosque: que no sean siempre los mismos tres
+pieza("arbol_abedul", latifoliado, H=8.4, r=.17, n_limbos=12, largo_limbo=1.8, inclina=.06, tam=.8, hojas="hojas_abedul",
+      corteza="corteza_abedul", cartas=(340, 85), musgos=0, madera=(2000, 420), desde=.32, subida=.75, perfil=lambda t: 1.15 - .6 * t)
+pieza("arbol_alamo", latifoliado, H=10.5, r=.25, n_limbos=15, largo_limbo=2.1, inclina=.03, tam=.8, hojas="hojas_haya",
+      corteza="corteza_lisa", cartas=(380, 95), musgos=0, desde=.1, subida=2.4, perfil=lambda t: .75 + 1.1 * t * (1 - t))
+pieza("arbol_haya", latifoliado, H=6.4, r=.48, n_limbos=9, largo_limbo=3.9, inclina=.05, tam=1.15, hojas="hojas_haya",
+      corteza="corteza_lisa", cartas=(470, 105), musgos=0, desde=.38, subida=.35)
+pieza("arbol_roble_viejo", latifoliado, H=4.6, r=.74, n_limbos=8, largo_limbo=5.0, inclina=.2, tam=1.3, hojas="hojas_oscuras",
+      cartas=(520, 120), musgos=48, desde=.42, subida=.1)
+pieza("arbol_fresno", latifoliado, H=6.6, r=.36, n_limbos=8, largo_limbo=2.7, inclina=.24, tam=1.0, hojas="hojas_abedul",
+      corteza="corteza_lisa", cartas=(420, 100), musgos=6, desde=.45, subida=.5, doble=True)
+pieza("arbol_joven", latifoliado, H=2.6, r=.09, n_limbos=6, largo_limbo=1.1, inclina=.1, tam=.62, hojas="hojas",
+      cartas=(150, 45), musgos=0, desde=.35, subida=.5, madera=(700, 160))
+pieza("arbol_arce", latifoliado, H=5.2, r=.34, n_limbos=8, largo_limbo=3.0, inclina=.1, tam=1.05, hojas="hojas_arce",
+      corteza="corteza_lisa", cartas=(440, 100), musgos=0, desde=.4, subida=.4)
+pieza("pino_tejo", conifera, H=5.6, r=.42, z0=.5, largo=3.1, caida=.12, cartas_por=8, niveles=14, musgos=6)
+pieza("pino_alerce", conifera, H=12.5, r=.3, z0=3.2, largo=2.3, hojas="agujas_doradas", cartas_por=5, caida=.2, musgos=4)
+pieza("arbol_muerto_c", muerto, H=2.9, r=.55, inclina=.12, n_ramas=2)
+# ---- pantano
+pieza("arbol_mangle", latifoliado, H=6.6, r=.3, n_limbos=7, largo_limbo=3.3, inclina=.14, hojas="hojas_pantano",
+      cartas=(330, 95), musgos=30, pantano=True, zancos=(13, 1.5, 3.2), desde=.55, subida=.3)
+pieza("pino_cipres", conifera, H=13.5, r=.5, z0=5.0, largo=2.7, caida=.05, cartas_por=6, musgos=70, bota=2.0)
+# ---- cordillera
+pieza("pino_torcido", conifera, H=6.2, r=.34, z0=1.4, largo=2.5, hojas="agujas_nevadas", nieve=.7, caida=.1,
+      cartas_por=6, niveles=15, musgos=0, bandera=.75)
+pieza("pino_cedro", conifera, H=9.5, r=.45, z0=1.8, largo=3.9, hojas="agujas_nevadas", nieve=.6, caida=-.02, cartas_por=8,
+      niveles=11, musgos=0)
 
 
 # ====================================================================== rocas
 
 
 def roca_malla(nombre, rng, bloques, voxel, tris, estrato=.55, sal=.07, rugoso=.06, musgo=1.5, mat="roca",
-               liso_ang=34, extra=None):
-    """bloques: [(pos, dim)] → LODs de roca cincelada con estratos, musgo arriba y canto gastado."""
-    solidos = [nat.bloque_tallado(rng, p, d, cortes=rng.randint(10, 15), prof=(.6, .93),
+               liso_ang=34, extra=None, cortes=(10, 15), prof=(.6, .93), vuelco=.3):
+    """bloques: [(pos, dim)] → LODs de roca cincelada con estratos, musgo arriba y canto gastado.
+    Muchos cortes poco hondos = canto rodado; vuelco alto = lajas caídas y agujas."""
+    solidos = [nat.bloque_tallado(rng, p, d, cortes=rng.randint(*cortes), prof=prof,
                                   rot=Matrix.Rotation(rng.uniform(-.5, .5), 4, "Z") @
-                                  Matrix.Rotation(rng.uniform(-.3, .3), 4, "Y")) for p, d in bloques]
+                                  Matrix.Rotation(rng.uniform(-vuelco, vuelco), 4, "Y")) for p, d in bloques]
     me = nat.remallar(solidos, voxel)
     nat.esculpir_roca(me, rng.randrange(100), estrato, sal, rugoso)
     lods = []
@@ -433,7 +472,29 @@ pieza("roca_f", roca, [((-.5, 0, 1.0), (1.7, 1.5, 2.3)), ((.9, .1, .75), (1.5, 1
                        ((.15, -.05, 2.05), (2.7, 1.5, .8)), ((1.7, -.5, .2), (.9, .8, .7))], estrato=.5)
 
 
-def acantilado(nombre, rng, ancho=13.0, alto=9.0):
+# lajas apiladas y canto rodado
+pieza("roca_g", roca, [((0, 0, .3), (2.5, 2.0, .6)), ((.15, -.1, .85), (2.1, 1.7, .5)), ((-.2, .1, 1.3), (1.7, 1.5, .45)),
+                       ((.1, 0, 1.72), (1.2, 1.1, .4))], estrato=.22, sal=.05, vuelco=.08)
+pieza("roca_h", roca, [((0, 0, .75), (2.2, 1.9, 1.8)), ((1.2, -.4, .3), (.9, .8, .75))], cortes=(34, 40), prof=(.74, .86),
+      estrato=9.0, sal=.01, rugoso=.03, musgo=2.2)
+# Marjal: gastadas, oscuras, comidas por el musgo
+pieza("roca_musgo_a", roca, [((0, 0, .6), (2.5, 2.0, 1.6)), ((-1.0, .5, .3), (1.2, 1.1, .8))], cortes=(26, 32), prof=(.7, .86),
+      estrato=2.4, sal=.05, rugoso=.05, musgo=3.4, mat="roca_pantano")
+pieza("roca_musgo_b", roca, [((0, 0, .2), (2.3, 1.8, .7)), ((.7, .5, .3), (1.0, .9, .7))], cortes=(26, 32), prof=(.7, .86),
+      estrato=2.4, sal=.03, rugoso=.05, musgo=3.4, mat="roca_pantano")
+pieza("roca_musgo_c", roca, [((0, 0, 1.3), (1.3, 1.2, 3.1)), ((.6, .2, .5), (1.2, 1.1, 1.3)), ((-.1, 0, 2.5), (1.8, 1.4, .9))],
+      cortes=(20, 26), prof=(.68, .88), estrato=1.6, sal=.09, rugoso=.07, musgo=2.8, mat="roca_pantano")
+# Cordillera: roca partida por el hielo, de punta
+pieza("roca_helada_a", roca, [((0, 0, .8), (1.1, .9, 2.2)), ((.7, .2, .5), (.8, .7, 1.5)), ((-.7, -.2, .55), (.9, .7, 1.6)),
+                              ((.1, -.6, .3), (1.2, .8, .8))], estrato=1.4, sal=.03, vuelco=.55, prof=(.5, .85), musgo=3.0,
+      mat="roca_helada")
+pieza("roca_helada_b", roca, [((0, 0, 1.5), (1.3, 1.1, 3.6)), ((.8, -.2, .9), (.9, .8, 2.3)), ((-.75, .3, .7), (.9, .9, 1.9))],
+      estrato=1.8, sal=.04, vuelco=.38, prof=(.5, .85), musgo=2.6, mat="roca_helada")
+pieza("roca_helada_c", roca, [((0, 0, .2), (2.2, 1.6, .55)), ((.5, .3, .5), (1.5, .9, .35))], estrato=.9, sal=.03, vuelco=.42,
+      prof=(.5, .85), musgo=3.2, mat="roca_helada")
+
+
+def acantilado(nombre, rng, ancho=13.0, alto=9.0, mat="roca", musgo=1.5):
     """Cara modular: ancho en X, frente +Y, pivote centro de la base; hunde 1 m para tapar el terreno."""
     bloques = []
     z = -1.0
@@ -453,7 +514,7 @@ def acantilado(nombre, rng, ancho=13.0, alto=9.0):
     for _ in range(6):  # derrubio al pie
         s = rng.uniform(.8, 1.8)
         bloques.append(((rng.uniform(-ancho / 2 + 1, ancho / 2 - 1), rng.uniform(.7, 1.3), s * .2), (s, s * .9, s * .75)))
-    lods = roca_malla(nombre, rng, bloques, .14, (7000, 2000, 500), estrato=1.15, sal=.16, rugoso=.13)
+    lods = roca_malla(nombre, rng, bloques, .14, (7000, 2000, 500), estrato=1.15, sal=.16, rugoso=.13, mat=mat, musgo=musgo)
     objs = montar(nombre, lods, [], impost=False)
     for o in objs:
         o.data.set_sharp_from_angle(angle=math.radians(38))
@@ -468,6 +529,7 @@ def acantilado(nombre, rng, ancho=13.0, alto=9.0):
 
 pieza("acantilado_a", acantilado, 14.0, 10.0)
 pieza("acantilado_b", acantilado, 11.0, 13.0)
+pieza("acantilado_helado", acantilado, 12.5, 11.5, "roca_helada", 2.6)
 
 
 # ====================================================================== sotobosque

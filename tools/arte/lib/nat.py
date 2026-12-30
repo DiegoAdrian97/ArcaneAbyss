@@ -392,6 +392,10 @@ def atlas(solo=None):
         "hojas_doradas": lambda: _atlas_hojas("hojas_doradas", "b98a2c", .105, .8, seed=32),
         "hojas_sauce": lambda: _atlas_hojas("hojas_sauce", "7d8c44", .24, .2, seed=33),
         "hojas_flor": lambda: _atlas_hojas("hojas_flor", "c98a9c", .085, .95, seed=34),
+        "hojas_abedul": lambda: _atlas_hojas("hojas_abedul", "74863a", .085, .72, .1, seed=35),
+        "hojas_haya": lambda: _atlas_hojas("hojas_haya", "46602e", .125, .74, seed=36),
+        "hojas_arce": lambda: _atlas_hojas("hojas_arce", "8a2a22", .15, .9, .42, seed=37),
+        "agujas_doradas": lambda: _atlas_agujas("agujas_doradas", "9a7a30", seed=38),
         "campo": _atlas_campo,
         "helecho": _atlas_helecho, "junco": _atlas_junco, "flor": _atlas_flor, "nenufar": _atlas_nenufar,
         "enredadera": _atlas_enredadera, "pasto": _atlas_pasto, "corteza": _atlas_corteza,
@@ -797,7 +801,10 @@ def _ruta_tex(nom, sufijo):
 
 
 HOJAS = {"hojas", "hojas_oscuras", "hojas_pantano", "agujas", "agujas_nevadas", "helecho", "arbusto", "flor",
-         "junco", "nenufar", "enredadera", "hojas_otono", "hojas_doradas", "hojas_sauce", "hojas_flor", "campo"}
+         "junco", "nenufar", "enredadera", "hojas_otono", "hojas_doradas", "hojas_sauce", "hojas_flor", "campo",
+         "hojas_abedul", "hojas_haya", "hojas_arce", "agujas_doradas"}
+# los que en el juego son otra textura con tinte (MaterialLibrary.TINTADOS, lineal)
+TINTADA = {"corteza_abedul": ("corteza_muerta", (3.2, 3.1, 2.9)), "corteza_lisa": ("corteza_muerta", (1.25, 1.2, 1.1))}
 # color, rugosidad, emisión (color, fuerza)
 LISOS = {
     "pasto": ("5c6432", .9, None), "cuero": ("5a3830", .55, None), "hueso": ("b8ab8e", .7, None),
@@ -900,106 +907,68 @@ def mat_preview(m):
 kit._mat_preview = mat_preview
 
 
-def impostor(nombre, ob, res=(384, 512), n_planos=2):
-    """Renderiza ob (albedo × oclusión) de frente y de costado → cartas cruzadas `<nombre>_lod2`."""
-    sc = bpy.context.scene
-    mats = list(ob.data.materials)
-    temporales = []
-    for i, m in enumerate(mats):
-        t = bpy.data.materials.new("_imp_src")
-        nom = m.name.split(".")[0]
-        nt, N, L = _nodos(t)
-        out = N("ShaderNodeOutputMaterial")
-        em = N("ShaderNodeEmission")
-        vc = N("ShaderNodeAttribute")
-        vc.attribute_name = "Col"
-        sep = N("ShaderNodeSeparateColor")
-        L(vc.outputs["Color"], sep.inputs[0])
-        r = _ruta_tex(nom, "albedo")
-        if r:
-            tx = N("ShaderNodeTexImage")
-            tx.image = bpy.data.images.load(r, check_existing=True)
-            base = tx.outputs[0]
-        else:
-            base = [*kit.lin(LISOS.get(nom, ("55534f",))[0]), 1]
-        geo = N("ShaderNodeNewGeometry")
-        sz = N("ShaderNodeSeparateXYZ")
-        L(geo.outputs["Normal"], sz.inputs[0])
-        mr = N("ShaderNodeMapRange")
-        mr.inputs[1].default_value, mr.inputs[2].default_value = -1, 1
-        mr.inputs[3].default_value, mr.inputs[4].default_value = .65, 1.2
-        L(sz.outputs[2], mr.inputs[0])
-        k = N("ShaderNodeMath")
-        k.operation = "MULTIPLY"
-        L(mr.outputs[0], k.inputs[0])
-        cav = N("ShaderNodeMapRange")
-        cav.inputs[3].default_value = .4
-        L(sep.outputs[0], cav.inputs[0])
-        L(cav.outputs[0], k.inputs[1])
-        esc = N("ShaderNodeVectorMath")
-        esc.operation = "SCALE"
-        if isinstance(base, list):
-            esc.inputs[0].default_value = base[:3]
-        else:
-            L(base, esc.inputs[0])
-        L(k.outputs[0], esc.inputs["Scale"])
-        L(esc.outputs[0], em.inputs[0])
-        if r and nom in HOJAS:
-            tr = N("ShaderNodeBsdfTransparent")
-            mix = N("ShaderNodeMixShader")
-            corte = N("ShaderNodeMath")
-            corte.operation = "GREATER_THAN"
-            corte.inputs[1].default_value = .5
-            L(tx.outputs["Alpha"], corte.inputs[0])
-            L(corte.outputs[0], mix.inputs[0])
-            L(tr.outputs[0], mix.inputs[1])
-            L(em.outputs[0], mix.inputs[2])
-            L(mix.outputs[0], out.inputs[0])
-        else:
-            L(em.outputs[0], out.inputs[0])
-        ob.data.materials[i] = t
-        temporales.append(t)
+def _proyectar(M, d, z0, alto, ancho, res):
+    """Malla vista desde `d` en ortogonal: albedo × oclusión, con recorte de hojas. Sin motor de render: z-buffer propio."""
+    der = UP.cross(d)
+    w, h = res
+    V = np.array(M.v)
+    X = (V @ np.array(der) / ancho + .5) * w
+    Y = (1 - (V[:, 2] - z0) / alto) * h
+    Z = V @ np.array(d)
+    ao = np.array(M.col)[:, 0]
+    tex = {}
+    for m in M.mats:
+        r = _ruta_tex(TINTADA.get(m, (m,))[0], "albedo")
+        t = cv2.imread(r, cv2.IMREAD_UNCHANGED).astype(np.float32) / 255
+        t = cv2.resize(t, (512, 512), interpolation=cv2.INTER_AREA)
+        t[..., :3] = t[..., :3] ** 2.2 * np.array(TINTADA.get(m, (m, (1, 1, 1)))[1])[::-1]
+        tex[m] = t
+    img, zb = np.zeros((h, w, 4), np.float32), np.full((h, w), -1e9)
+    for f, uv, fm in zip(M.f, M.uv, M.fm):
+        t = tex[M.mats[fm]]
+        for k in range(1, len(f) - 1):
+            i = [f[0], f[k], f[k + 1]]
+            q = np.array([uv[0], uv[k], uv[k + 1]])
+            x, y = X[i], Y[i]
+            x0, x1 = max(int(x.min()), 0), min(int(x.max()) + 1, w)
+            y0, y1 = max(int(y.min()), 0), min(int(y.max()) + 1, h)
+            det = (y[1] - y[2]) * (x[0] - x[2]) + (x[2] - x[1]) * (y[0] - y[2])
+            if x0 >= x1 or y0 >= y1 or abs(det) < 1e-6:
+                continue
+            gx, gy = np.meshgrid(np.arange(x0, x1) + .5, np.arange(y0, y1) + .5)
+            a = ((y[1] - y[2]) * (gx - x[2]) + (x[2] - x[1]) * (gy - y[2])) / det
+            b = ((y[2] - y[0]) * (gx - x[2]) + (x[0] - x[2]) * (gy - y[2])) / det
+            c = 1 - a - b
+            z = a * Z[i[0]] + b * Z[i[1]] + c * Z[i[2]]
+            ok = (a >= 0) & (b >= 0) & (c >= 0) & (z > zb[y0:y1, x0:x1])
+            if not ok.any():
+                continue
+            W = np.stack((a[ok], b[ok], c[ok]), 1)
+            p = W @ q
+            tx = t[((1 - p[:, 1]) % 1 * 511).astype(int), (p[:, 0] % 1 * 511).astype(int)]
+            fn = np.cross(V[i[1]] - V[i[0]], V[i[2]] - V[i[0]])
+            nz = abs(fn[2]) / (np.linalg.norm(fn) + 1e-9) if M.mats[fm] in HOJAS else fn[2] / (np.linalg.norm(fn) + 1e-9)
+            luz = (.925 + .275 * nz) * (.4 + .6 * W @ ao[i])
+            v = tx[:, 3] > .5 if tx.shape[1] == 4 and M.mats[fm] in HOJAS else np.ones(len(tx), bool)
+            yy, xx = np.nonzero(ok)
+            yy, xx = yy[v] + y0, xx[v] + x0
+            img[yy, xx, :3] = tx[v, :3] * luz[v, None]
+            img[yy, xx, 3] = 1
+            zb[yy, xx] = z[ok][v]
+    img[..., :3] = np.clip(img[..., :3], 0, 1) ** (1 / 2.2)
+    return (img * 255 + .5).astype(np.uint8)
+
+
+def impostor(nombre, ob, malla, res=(384, 512), n_planos=2):
+    """ob (albedo × oclusión) de frente y de costado → cartas cruzadas `<nombre>_lod2`."""
     pts = [Vector(c) for c in ob.bound_box]
     z0, z1 = min(p.z for p in pts), max(p.z for p in pts)
     medio = max(max(abs(p.x), abs(p.y)) for p in pts)
     alto = z1 - z0
     ancho = max(medio * 2, alto * res[0] / res[1])
     alto = max(alto, ancho * res[1] / res[0])
-    cam = bpy.data.cameras.new("imp")
-    cam.type = "ORTHO"
-    cam.ortho_scale = max(alto, ancho)
-    co = bpy.data.objects.new("imp", cam)
-    sc.collection.objects.link(co)
-    sc.camera = co
-    sc.render.engine = "CYCLES"
-    sc.cycles.samples = 8
-    sc.cycles.use_denoising = False
-    sc.cycles.transparent_max_bounces = 48
-    sc.render.film_transparent = True
-    sc.render.resolution_x, sc.render.resolution_y = res
-    sc.view_settings.view_transform = "Standard"
-    sc.render.image_settings.color_mode = "RGBA"
-    otros = [o for o in sc.collection.objects if o is not ob and o.type == "MESH" and not o.hide_render]
-    for o in otros:
-        o.hide_render = True
-    vistas = []
-    for k in range(n_planos):
-        a = math.pi * k / n_planos
-        d = Vector((math.sin(a), math.cos(a), 0))  # la carta k mira a d
-        co.location = d * 60 + UP * (z0 + alto / 2)
-        co.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
-        ruta = f"/tmp/imp_{nombre}_{k}.png"
-        sc.render.filepath = ruta
-        bpy.ops.render.render(write_still=True)
-        vistas.append(cv2.imread(ruta, cv2.IMREAD_UNCHANGED))
-    for o in otros:
-        o.hide_render = False
-    for i, m in enumerate(mats):
-        ob.data.materials[i] = m
-    for t in temporales:
-        bpy.data.materials.remove(t)
-    bpy.data.objects.remove(co)
-    sc.render.film_transparent = False
+    vistas = [_proyectar(malla, Vector((math.sin(math.pi * k / n_planos), math.cos(math.pi * k / n_planos), 0)),
+                         z0, alto, ancho, res) for k in range(n_planos)]
     img = np.concatenate(vistas, axis=1)
     a = img[..., 3]
     idx = distance_transform_edt(a < 60, return_distances=False, return_indices=True)

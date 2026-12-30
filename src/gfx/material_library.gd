@@ -41,11 +41,19 @@ const FOLIAGE: Dictionary = {
 	"arbusto": ["3f4a2a", "6d8230", 0.8], "flor": ["8a6f8c", "b07ab0", 0.9], "junco": ["5b5a32", "8c8a40", 1.2],
 	"hojas_otono": ["8a4522", "c8642a", 1.0], "hojas_doradas": ["a87c2a", "d8a83a", 1.1], "hojas_sauce": ["6d7a3e", "9aa850", 1.2],
 	"hojas_flor": ["b87a8c", "e0a0b0", 1.0], "campo": ["8a7a3a", "b89a48", 1.1],
+	"hojas_abedul": ["6e7c3a", "a2ac4c", 1.3], "hojas_haya": ["42572c", "78903a", 0.9], "hojas_arce": ["7a2a20", "c8482c", 1.0],
+	"agujas_doradas": ["8a6c2c", "b8923c", 0.6],
 	"nenufar": ["35452b", "5c7a34", 0.1], "enredadera": ["38482a", "66803a", 0.3],
 }
 const ELEMENT_COLORS: Dictionary = {
 	"fuego": "ff7a1a", "hielo": "4fe3ff", "electricidad": "a56bff", "oscuridad": "6a1fb0",
 	"arcano": "ff2fb3", "gravedad": "3a3cff",
+}
+
+## Otra piedra u otra corteza con la misma textura: nombre -> [juego, tinte].
+const TINTADOS: Dictionary = {
+	"corteza_abedul": ["corteza_muerta", Color(1.66, 1.64, 1.6)], "corteza_lisa": ["corteza_muerta", Color(1.1, 1.08, 1.04)],
+	"roca_pantano": ["roca", Color(0.74, 0.78, 0.66)],
 }
 
 static var _cache: Dictionary = {}
@@ -180,6 +188,10 @@ static func _build(n: String) -> Material:
 		web.cull_mode = BaseMaterial3D.CULL_DISABLED
 		web.roughness = 0.9
 		return relieve(web, "tela")
+	if TINTADOS.has(n):
+		var dyed := _surface(TINTADOS[n][0])
+		dyed.set_shader_parameter(&"tinte", TINTADOS[n][1])
+		return dyed
 	if SETS.has(n) and n != "cristal" and n != "hielo":
 		return _surface(n)
 	if FOLIAGE.has(n):
