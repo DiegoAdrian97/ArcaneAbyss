@@ -460,7 +460,7 @@ static func _agua(d: MundoData, t: TerrainData, c: Vector3, id: StringName) -> N
 	var mi := MeshInstance3D.new()
 	mi.name = "Lamina"
 	mi.mesh = mesh
-	mi.set_meta(&"agua", AGUA.get(id, "agua_rio"))
+	mesh.surface_set_name(0, AGUA.get(id, "agua_rio")) # MaterialLibrary viste cada superficie por su nombre
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var group := Node3D.new()
 	group.name = "Agua"

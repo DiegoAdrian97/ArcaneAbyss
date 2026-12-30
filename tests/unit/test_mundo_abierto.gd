@@ -210,3 +210,12 @@ func test_suelo_sin_cortes() -> void:
 				n += 1
 		print("    %s: cambio medio de suelo en el borde %.2f" % [id, total / n])
 		ok(total / n < 0.3, "%s: el suelo cambia de golpe en el borde (%.2f)" % [id, total / n])
+
+
+func test_el_agua_de_las_zonas_nuevas_tiene_material() -> void:
+	var lago: Array = Mundo.info().lagos[0]
+	var s := _armar(lago[0], lago[1])
+	var mi := s.get_node(^"Agua/Lamina") as MeshInstance3D
+	MaterialLibrary.apply(s)
+	ok(mi.get_surface_override_material(0) is ShaderMaterial, "lámina sin material de agua")
+	s.free()
