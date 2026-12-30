@@ -50,26 +50,26 @@ billboard_mode = 3
 [sub_resource type="QuadMesh" id="QuadMesh_7dyo2"]
 material = SubResource("StandardMaterial3D_y5dk4")
 
-[node name="ParadorEste" type="Node3D" unique_id=623551015]
+[node name="ParadorEste" type="Node3D" unique_id=730029581]
 
 [node name="fogata" parent="." unique_id=1651407241 instance=ExtResource("1_xq5gf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.10666275, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.106300354, 3)
 
-[node name="Llama" type="Node3D" parent="." unique_id=1786366605]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.20666313, 3)
+[node name="Llama" type="Node3D" parent="." unique_id=1366678840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.20630074, 3)
 script = ExtResource("2_ebx1k")
 size = 1.2
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1212434411]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.3066635, 3)
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1326147437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.3063011, 3)
 light_color = Color(1, 0.55, 0.22, 1)
 light_energy = 3.0
 omni_range = 14.0
 script = ExtResource("3_40x1k")
 parpadeo = 0.14
 
-[node name="Humo" type="GPUParticles3D" parent="." unique_id=503901963]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.3066635, 3)
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=670051805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.3063011, 3)
 cast_shadow = 0
 visibility_range_end = 320.0
 amount = 16
@@ -80,48 +80,48 @@ process_material = SubResource("ParticleProcessMaterial_soge4")
 draw_pass_1 = SubResource("QuadMesh_7dyo2")
 
 [node name="galpon" parent="." unique_id=1935871957 instance=ExtResource("4_mlpih")]
-transform = Transform3D(-0.11043157, 0, 0.9938837, 0, 1, 0, -0.9938837, 0, -0.11043157, 9, 0.27022934, -1)
+transform = Transform3D(-0.11043157, 0, 0.9938837, 0, 1, 0, -0.9938837, 0, -0.11043157, 9, 0.27051544, -1)
 
 [node name="carro" parent="." unique_id=424173018 instance=ExtResource("5_7e5q4")]
-transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, 5.6717834, 0.14272273, -4.726696)
+transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, 5.6717834, 0.14300692, -4.726696)
 
-[node name="carro2" parent="." unique_id=623804181 instance=ExtResource("5_7e5q4")]
-transform = Transform3D(-0.41614684, 0, 0.9092974, 0, 1, 0, -0.9092974, 0, -0.41614684, 8, 0.17789078, 6)
+[node name="carro2" parent="." unique_id=761097793 instance=ExtResource("5_7e5q4")]
+transform = Transform3D(-0.41614684, 0, 0.9092974, 0, 1, 0, -0.9092974, 0, -0.41614684, 8, 0.17817688, 6)
 
 [node name="caja" parent="." unique_id=1195951864 instance=ExtResource("6_wiww0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.25287247, 0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.25315094, 0.5)
 
 [node name="barril" parent="." unique_id=1447486172 instance=ExtResource("7_7kpi6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.28291893, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.28320503, -3)
 
 [node name="mesa" parent="." unique_id=1187595096 instance=ExtResource("8_wmqge")]
-transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, 1.5, -0.37807083, 6)
+transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, 1.5, -0.38140106, 6)
 
 [node name="costal" parent="." unique_id=1031526047 instance=ExtResource("9_1gfw3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.02777481, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.027002335, 7)
 
-[node name="santuario_parador" type="Area3D" parent="." unique_id=946941836]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052627563, -1.1957045, 11.021)
+[node name="santuario_parador" type="Area3D" parent="." unique_id=245049165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052627563, -1.2022696, 11.021)
 script = ExtResource("10_iusf1")
 shrine_name = "Santuario del Parador"
 uid = &"ciudad/santuario_parador"
 
-[node name="frascos_parador" type="Area3D" parent="." unique_id=263139571]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.199997, 0.23239899, 2)
+[node name="frascos_parador" type="Area3D" parent="." unique_id=1617824767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.199997, 0.23268509, 2)
 script = ExtResource("11_fx00a")
 look = "frascos"
 uid = &"ciudad/frascos_parador"
 quest_id = &"frasco_contrabando"
 
-[node name="Zona_parador_este" type="Area3D" parent="." unique_id=1319038085]
+[node name="Zona_parador_este" type="Area3D" parent="." unique_id=1988679813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("12_0bj3b")
 reach_id = &"parador_este"
 size = Vector3(26, 8, 26)
 title = "Parador del Este"
 
-[node name="Spawner_parador" type="Node3D" parent="." unique_id=721581654]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -0.16488075, -8)
+[node name="Spawner_parador" type="Node3D" parent="." unique_id=47599321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -0.16459274, -8)
 script = ExtResource("13_nthby")
 spawner_id = &"ciudad/parador"
 enemy_ids = Array[StringName]([&"adepto_circulo"])

@@ -6,7 +6,7 @@
 script = ExtResource("1_efsli")
 id = &"archipielago"
 display_name = "Archipiélago Celestial"
-description = "Islas sobre el mar de nubes. Cruzá las pasarelas o volá."
+description = "Tierra rodeada por un río que ninguna barca cruza. Solo se llega volando."
 half = 144.0
 level_min = 55
 level_max = 70

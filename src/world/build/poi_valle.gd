@@ -625,7 +625,7 @@ func salida_sur() -> Node3D:
 		var z := 365.0 + (i / 9) * 2.0 + kit.rng.randf_range(-1.0, 1.0)
 		var s := kit.rng.randf_range(2.0, 4.8)
 		_rock(rubble, Vector3(s, s * 0.8, s), x, z, s * 0.2 + (i / 18) * 1.6)
-	kit.add(rubble, kit.solid(Vector3(26.0, 14.0, 4.0)), 0, 368, 0.0, -1.0, "Tapon") # entre piedra y piedra tampoco se pasa
+	kit.add(rubble, kit.solid(Vector3(22.0, 5.0, 4.0)), 0, 368, 0.0, -1.0, "Tapon") # entre piedra y piedra tampoco se pasa
 	for k in 3:
 		var beam := kit.box(Vector3(0.3, 6.0, 0.3), "madera_viga")
 		beam.rotation.z = 0.5 - k * 0.45

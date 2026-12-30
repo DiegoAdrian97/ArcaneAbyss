@@ -132,6 +132,11 @@ for poly, top, edge in getattr(L, "PLATEAUS", []):  # tableland: a height of its
     pd = ndimage.map_coordinates(pd.astype(np.float32), [wz + HALF, wx + HALF], order=1, mode="nearest")
     k = smooth(-edge * 0.5, edge * 0.5, pd + fbm(11, 47, 3) * 2.5)
     h += (top + (h - 12) * 0.45 - h) * k
+# One open world (tools/mundo/mundo.py): no walls between regions, the land just goes on. BASIN is where a region's own
+# content ends; a region that still wants its bowl sets CERRADA.
+OPEN = not getattr(L, "CERRADA", False)
+if OPEN:
+    sd = np.full((N, N), -60.0, np.float32)
 h += smooth(-14, 2, sd) * 3.0 + smooth(1, 7, sd) * 13.0 + smooth(14, 22, sd) * (15.0 + crest * 0.6) + smooth(24, 60, sd) * (10 + crest)
 h += fbm(9, 43, 3) * 1.6 * smooth(0, 10, sd)
 # The crypt cliff: one tall flat face the entrance is carved into.
@@ -537,7 +542,7 @@ put("acantilado", x[m], z[m], 0.8, 1.5, 2.2)
 # A cliff all the way round, over the river mouths too: nothing walks off the map except through PASOS.
 # Raised after the scatter so the rest of the valley keeps every tree and rock where it was.
 rim_d = HALF - np.maximum(np.abs(X), np.abs(Z)) + fbm(16, 57, 3) * 2.0
-rim = smooth(17, 9, rim_d)
+rim = smooth(17, 9, rim_d) * (0 if OPEN else 1)
 # Gorges to the next region: (x0, z0, y0, x1, z1, y1, half width). Both sides end at the same height on the shared edge.
 gorge = np.zeros((N, N), np.float32)
 for x0, z0, y0, x1, z1, y1, half in getattr(L, "PASOS", []):
@@ -577,7 +582,7 @@ for side, other in getattr(L, "COSTURAS", {}).items():
     pad = (N - n0) // 2
     full = np.pad(line, max(pad, 0), mode="edge") if pad >= 0 else line[-pad:N - pad]
     across = X if side in "NS" else Z
-    k = smooth(30, 0, {"N": Z + HALF, "S": HALF - Z, "O": X + HALF, "E": HALF - X}[side])
+    k = smooth(getattr(L, "COSTURA_ANCHO", 90) if OPEN else 30, 0, {"N": Z + HALF, "S": HALF - Z, "O": X + HALF, "E": HALF - X}[side])
     k = k * (1 - smooth((n0 - 1) / 2, (n0 - 1) / 2 + 24, np.abs(across)))
     h += ((full[None, :] if side in "NS" else full[:, None]) - h) * k
 moved = h - before

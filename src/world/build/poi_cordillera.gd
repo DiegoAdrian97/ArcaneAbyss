@@ -55,10 +55,6 @@ func _campamento(p: Node3D, id: String, x: float, z: float, quienes: Array, cuan
 
 func paso() -> Node3D:
 	var p := _lugar("Paso", -224, -14)
-	var muro := Muro.new()
-	muro.flag = &"puerta_este"
-	muro.aviso = "La nieve cerró el paso de la Cordillera."
-	kit.add(p, muro, -247, -14, PI * 0.5, -0.3, "Muro")
 	kit.piece(p, ["cartel"], -228, -6, RegionKit.face(-228, -6, -250, -14))
 	lantern(p, -228, -22)
 	lantern(p, -212, -6)

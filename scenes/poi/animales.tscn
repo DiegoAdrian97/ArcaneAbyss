@@ -48,38 +48,38 @@ billboard_mode = 3
 [sub_resource type="QuadMesh" id="QuadMesh_6sp5h"]
 material = SubResource("StandardMaterial3D_0bstv")
 
-[node name="Animales" type="Node3D" unique_id=397626353]
+[node name="Animales" type="Node3D" unique_id=1408434166]
 
-[node name="huella_zaino_1" type="Area3D" parent="." unique_id=47863783]
+[node name="huella_zaino_1" type="Area3D" parent="." unique_id=1319287899]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 10.9703865, 88)
 script = ExtResource("1_6fxif")
 look = "huella"
 uid = &"valle/huella_zaino_1"
 quest_id = &"huella_zaino"
 
-[node name="huella_zaino_2" type="Area3D" parent="." unique_id=1288425101]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 10.749203, 54)
+[node name="huella_zaino_2" type="Area3D" parent="." unique_id=1011285592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 10.749137, 54)
 script = ExtResource("1_6fxif")
 look = "huella"
 uid = &"valle/huella_zaino_2"
 quest_id = &"huella_zaino"
 
-[node name="huella_zaino_3" type="Area3D" parent="." unique_id=17959046]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 10.663065, 47)
+[node name="huella_zaino_3" type="Area3D" parent="." unique_id=1087833334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 10.66396, 47)
 script = ExtResource("1_6fxif")
 look = "huella"
 uid = &"valle/huella_zaino_3"
 quest_id = &"huella_zaino"
 
-[node name="Zona_claro_zaino" type="Area3D" parent="." unique_id=1923266073]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 8.5023, 45)
+[node name="Zona_claro_zaino" type="Area3D" parent="." unique_id=1171871668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 8.499031, 45)
 script = ExtResource("2_7lfo6")
 reach_id = &"claro_zaino"
 size = Vector3(26, 10, 26)
 title = "Claro del Zaino"
 
-[node name="Spawner_zaino_acechadores" type="Node3D" parent="." unique_id=1533713423]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 10.439011, 41)
+[node name="Spawner_zaino_acechadores" type="Node3D" parent="." unique_id=1392562293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 10.436332, 41)
 script = ExtResource("3_vai2t")
 spawner_id = &"valle/zaino_acechadores"
 enemy_ids = Array[StringName]([&"acechador"])
@@ -89,34 +89,34 @@ elite_chance = 0.0
 radius = 7.0
 only_quest = &"e1_zaino"
 
-[node name="zaino_suelto" type="Area3D" parent="." unique_id=1708442992]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 10.521341, 46)
+[node name="zaino_suelto" type="Area3D" parent="." unique_id=1637499069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 10.518739, 46)
 script = ExtResource("1_6fxif")
 look = "caballo"
 uid = &"valle/zaino_suelto"
 quest_id = &"zaino_suelto"
 
 [node name="tienda" parent="." unique_id=393681831 instance=ExtResource("4_tpfnk")]
-transform = Transform3D(-0.58850116, 0, 0.80849636, 0, 1, 0, -0.80849636, 0, -0.58850116, 84, 11.6580515, -47)
+transform = Transform3D(-0.58850116, 0, 0.80849636, 0, 1, 0, -0.80849636, 0, -0.58850116, 84, 11.680344, -47)
 
 [node name="fogata" parent="." unique_id=1651407241 instance=ExtResource("5_t7dqs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 11.048181, -39)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 10.995902, -39)
 
-[node name="Llama" type="Node3D" parent="." unique_id=1071879488]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 11.148181, -39)
+[node name="Llama" type="Node3D" parent="." unique_id=552229551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 11.095902, -39)
 script = ExtResource("6_a8uml")
 size = 1.2
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=603010671]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 12.24818, -39)
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1453161652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 12.195902, -39)
 light_color = Color(1, 0.55, 0.22, 1)
 light_energy = 3.0
 omni_range = 14.0
 script = ExtResource("7_rikjh")
 parpadeo = 0.14
 
-[node name="Humo" type="GPUParticles3D" parent="." unique_id=1115452807]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 12.24818, -39)
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=2113352868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 12.195902, -39)
 cast_shadow = 0
 visibility_range_end = 320.0
 amount = 16
@@ -127,16 +127,16 @@ process_material = SubResource("ParticleProcessMaterial_lm2ij")
 draw_pass_1 = SubResource("QuadMesh_6sp5h")
 
 [node name="caja" parent="." unique_id=1195951864 instance=ExtResource("8_cdbam")]
-transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, 83, 11.154855, -41)
+transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, 83, 11.099309, -41)
 
 [node name="barril" parent="." unique_id=1447486172 instance=ExtResource("9_i18op")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 11.242884, -42.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 11.191431, -42.5)
 
 [node name="carro" parent="." unique_id=424173018 instance=ExtResource("10_iwsap")]
-transform = Transform3D(0.62161, 0, 0.7833269, 0, 1, 0, -0.7833269, 0, 0.62161, 71, 12.509454, -48)
+transform = Transform3D(0.62161, 0, 0.7833269, 0, 1, 0, -0.7833269, 0, 0.62161, 71, 12.467305, -48)
 
-[node name="Spawner_cazadores" type="Node3D" parent="." unique_id=82405151]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79, 11.224581, -40)
+[node name="Spawner_cazadores" type="Node3D" parent="." unique_id=1894304938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79, 11.182153, -40)
 script = ExtResource("3_vai2t")
 spawner_id = &"valle/cazadores"
 enemy_ids = Array[StringName]([&"hechicero", &"hechicero", &"invocador"])
@@ -144,8 +144,8 @@ level_min = 12
 level_max = 14
 radius = 7.0
 
-[node name="cazadores_cofre" type="Area3D" parent="." unique_id=1238735019]
-transform = Transform3D(-0.58850116, 0, 0.80849636, 0, 1, 0, -0.80849636, 0, -0.58850116, 86, 11.320402, -44)
+[node name="cazadores_cofre" type="Area3D" parent="." unique_id=1220282658]
+transform = Transform3D(-0.58850116, 0, 0.80849636, 0, 1, 0, -0.80849636, 0, -0.58850116, 86, 11.296381, -44)
 script = ExtResource("11_7q0yq")
 tier = "raro"
 level = 13

@@ -479,7 +479,7 @@ func _fly(cmd: PlayerCommand, def: Dictionary, delta: float, control: float) -> 
 	var dir := -Basis(Vector3.UP, heading).z
 	var v := Vector3(dir.x * pace, move_toward(player.velocity.y, climb, 16.0 * delta), dir.z * pace)
 	# El techo y los bordes del mapa: el grifo no los cruza.
-	var high := player.global_position.y - Mounts.CEILING
+	var high := player.global_position.y - _ceiling()
 	if high > -12.0:
 		v.y = minf(v.y, -high * 0.6)
 	var edge := World.current.continent.edge(player.global_position) if World.current.continent else {"left": INF, "back": Vector3.ZERO}
@@ -492,6 +492,16 @@ func _fly(cmd: PlayerCommand, def: Dictionary, delta: float, control: float) -> 
 			_warned = 12.0
 			EventBus.toast.emit("El viento de la fractura los devuelve. Más allá no se vuela.", &"info")
 	player.velocity = v
+
+## Sobre tierra alta el techo sube con ella, mirando lo que viene: si no, una montaña lo cruzaría.
+func _ceiling() -> float:
+	var top := Mounts.CEILING
+	var here := player.global_position
+	if here.y < Continent.SKY:
+		for ahead: float in [0.0, 90.0, 200.0]:
+			var at := here - Basis(Vector3.UP, heading).z * ahead
+			top = maxf(top, World.ground_y(at) + 90.0)
+	return top
 
 # ---------------- Lo propio de cada una ----------------
 

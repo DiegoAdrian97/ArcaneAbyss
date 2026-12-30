@@ -71,6 +71,7 @@ func _correr() -> void:
 		if not World.current.continent.regions.has(region.id):
 			_anotar("Sin cargar " + region.id)
 			continue
+		World.current.level_root = World.current.continent.regions[region.id]
 		World.current.enter_region(region.id)
 		var land := World.current.level_root as Region
 		var hero := World.current.player
@@ -91,6 +92,18 @@ func _correr() -> void:
 			await get_tree().create_timer(3.0).timeout
 			create_tween().tween_property(hero, "look_yaw", hero.look_yaw + TAU, 6.0)
 			_fila("%s %s" % [region.id, zona[0]], await GfxQuality.benchmark(6.0))
+	for id: StringName in Mundo.centros():
+		if Sector.MANO.has(id):
+			continue
+		var gate := Mundo.puerta(id)
+		World.current.level_root = await World.current.continent.mundo.alrededor(gate)
+		World.current.enter_region(id)
+		World.current.player.place(Transform3D(Basis.IDENTITY, gate + Vector3.UP * 0.2))
+		cartel.text = "Midiendo %s" % id
+		await get_tree().create_timer(10.0).timeout # que llegue lo de alrededor
+		create_tween().tween_property(World.current.player, "look_yaw", World.current.player.look_yaw + TAU, 6.0)
+		_fila("%s mundo abierto" % id, await GfxQuality.benchmark(6.0))
+	World.current.level_root = World.current.continent.regions[&"valle"]
 	World.current.enter_region(&"valle")
 	_ubicar("bosque")
 	await _cripta()

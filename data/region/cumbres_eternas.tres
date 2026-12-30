@@ -6,7 +6,7 @@
 script = ExtResource("1_efsli")
 id = &"cumbres_eternas"
 display_name = "Cumbres Eternas"
-description = "Ventiscas entre picos y terrazas de hielo."
+description = "El norte, donde el camino sube. Campanas que nadie toca y grutas bajo la nieve."
 half = 144.0
 level_min = 35
 level_max = 50

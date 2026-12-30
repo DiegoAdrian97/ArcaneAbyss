@@ -321,8 +321,9 @@ class Pieza:
         q = d.to_track_quat("X", "Z")
         M = Matrix.Translation((a + b) / 2) @ q.to_matrix().to_4x4()
         kw.setdefault("uv_dir", d)
+        kw.setdefault("astillas", .6)
         self.bloque((0, 0, 0), (d.length, ancho, alto), bisel=bisel, desorden=.008,
-                    astillas=.6, mat=mat, M=M, **kw)
+                    mat=mat, M=M, **kw)
 
     def sdf(self, campo, mn, mx, voxel, tris, mat="piedra_tallada", M=None, **kw):
         """Malla de un campo SDF (función de array (N,3)) por marching cubes + decimate."""

@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="1_g17eq"]
 
-[node name="PatrullasValle" type="Node3D" unique_id=1548611888]
+[node name="PatrullasValle" type="Node3D" unique_id=1638594938]
 
-[node name="Spawner_confin_0" type="Node3D" parent="." unique_id=1568945290]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200, 18.820662, -290)
+[node name="Spawner_confin_0" type="Node3D" parent="." unique_id=1748303630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200, 18.79983, -290)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_0"
 enemy_ids = Array[StringName]([&"fiera_monte"])
@@ -14,8 +14,8 @@ level_min = 9
 level_max = 11
 radius = 7.0
 
-[node name="Spawner_confin_1" type="Node3D" parent="." unique_id=1621518699]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140, 19.271734, -270)
+[node name="Spawner_confin_1" type="Node3D" parent="." unique_id=1362159471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140, 19.263145, -270)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_1"
 enemy_ids = Array[StringName]([&"guardian_musgo", &"acechador"])
@@ -23,8 +23,8 @@ level_min = 9
 level_max = 11
 radius = 7.0
 
-[node name="Spawner_confin_2" type="Node3D" parent="." unique_id=1762367588]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 20.151913, -330)
+[node name="Spawner_confin_2" type="Node3D" parent="." unique_id=277456186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 19.607985, -330)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_2"
 enemy_ids = Array[StringName]([&"toro_ceniza"])
@@ -33,8 +33,8 @@ level_min = 10
 level_max = 12
 radius = 7.0
 
-[node name="Spawner_confin_3" type="Node3D" parent="." unique_id=1241749790]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 17.367344, -330)
+[node name="Spawner_confin_3" type="Node3D" parent="." unique_id=28964857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 17.161219, -330)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_3"
 enemy_ids = Array[StringName]([&"fiera_monte", &"fiera_monte", &"acechador"])
@@ -42,8 +42,8 @@ level_min = 10
 level_max = 12
 radius = 7.0
 
-[node name="Spawner_confin_4" type="Node3D" parent="." unique_id=648370215]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210, 16.979113, -200)
+[node name="Spawner_confin_4" type="Node3D" parent="." unique_id=676486315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210, 16.981386, -200)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_4"
 enemy_ids = Array[StringName]([&"bandolero", &"bandolera", &"bruto_camino"])
@@ -52,8 +52,8 @@ level_min = 10
 level_max = 12
 radius = 7.0
 
-[node name="Spawner_confin_5" type="Node3D" parent="." unique_id=2062345296]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 15.907137, -190)
+[node name="Spawner_confin_5" type="Node3D" parent="." unique_id=1663874531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 15.666659, -190)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_5"
 enemy_ids = Array[StringName]([&"toro_ceniza"])
@@ -62,8 +62,8 @@ level_min = 11
 level_max = 13
 radius = 7.0
 
-[node name="Spawner_confin_6" type="Node3D" parent="." unique_id=884210046]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 15.136235, -240)
+[node name="Spawner_confin_6" type="Node3D" parent="." unique_id=1805510333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 15.109154, -240)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_6"
 enemy_ids = Array[StringName]([&"espectro", &"hechicero"])
@@ -71,8 +71,8 @@ level_min = 11
 level_max = 13
 radius = 7.0
 
-[node name="Spawner_confin_7" type="Node3D" parent="." unique_id=1831527274]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 330, 12.972792, -20)
+[node name="Spawner_confin_7" type="Node3D" parent="." unique_id=315927071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 330, 11.164015, -20)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_7"
 enemy_ids = Array[StringName]([&"fiera_monte"])
@@ -81,8 +81,8 @@ level_min = 8
 level_max = 10
 radius = 7.0
 
-[node name="Spawner_confin_8" type="Node3D" parent="." unique_id=1349389300]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 15.385294, 80)
+[node name="Spawner_confin_8" type="Node3D" parent="." unique_id=1639811883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 15.443287, 80)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_8"
 enemy_ids = Array[StringName]([&"bandolero", &"bandolero", &"bandolera"])
@@ -91,8 +91,8 @@ level_min = 9
 level_max = 11
 radius = 7.0
 
-[node name="Spawner_confin_9" type="Node3D" parent="." unique_id=2022695128]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210, 10.31633, 190)
+[node name="Spawner_confin_9" type="Node3D" parent="." unique_id=1889737850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210, 10.316105, 190)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_9"
 enemy_ids = Array[StringName]([&"guardian_musgo", &"esbirro_oseo", &"esbirro_oseo"])
@@ -101,8 +101,8 @@ level_min = 9
 level_max = 11
 radius = 7.0
 
-[node name="Spawner_confin_10" type="Node3D" parent="." unique_id=469728002]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 303.77206, 10.98624, 226.38712)
+[node name="Spawner_confin_10" type="Node3D" parent="." unique_id=853938735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 303.77206, 10.98134, 226.38712)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_10"
 enemy_ids = Array[StringName]([&"fiera_monte", &"fiera_monte"])
@@ -110,8 +110,8 @@ level_min = 10
 level_max = 12
 radius = 7.0
 
-[node name="Spawner_confin_11" type="Node3D" parent="." unique_id=1761629215]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 13.565099, 330)
+[node name="Spawner_confin_11" type="Node3D" parent="." unique_id=974805567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 13.470888, 330)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_11"
 enemy_ids = Array[StringName]([&"esbirro_oseo", &"hechicero"])
@@ -120,8 +120,8 @@ level_min = 7
 level_max = 9
 radius = 7.0
 
-[node name="Spawner_confin_12" type="Node3D" parent="." unique_id=337943225]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 11.327335, 240)
+[node name="Spawner_confin_12" type="Node3D" parent="." unique_id=669123642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 11.329853, 240)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_12"
 enemy_ids = Array[StringName]([&"acechador"])
@@ -130,8 +130,8 @@ level_min = 4
 level_max = 6
 radius = 7.0
 
-[node name="Spawner_confin_13" type="Node3D" parent="." unique_id=554254883]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 11.111759, 250)
+[node name="Spawner_confin_13" type="Node3D" parent="." unique_id=1555442207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 11.108014, 250)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_13"
 enemy_ids = Array[StringName]([&"esbirro_oseo", &"acechador"])
@@ -140,8 +140,8 @@ level_min = 4
 level_max = 6
 radius = 7.0
 
-[node name="Spawner_confin_14" type="Node3D" parent="." unique_id=1311690337]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -180, 14.705413, 330)
+[node name="Spawner_confin_14" type="Node3D" parent="." unique_id=817290006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -180, 13.689114, 330)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_14"
 enemy_ids = Array[StringName]([&"bandolero", &"bruto_camino"])
@@ -149,8 +149,8 @@ level_min = 8
 level_max = 10
 radius = 7.0
 
-[node name="Spawner_confin_15" type="Node3D" parent="." unique_id=2083843044]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -290, 12.976638, 310)
+[node name="Spawner_confin_15" type="Node3D" parent="." unique_id=2112603687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -290, 11.812748, 310)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_15"
 enemy_ids = Array[StringName]([&"toro_ceniza"])
@@ -159,8 +159,8 @@ level_min = 10
 level_max = 12
 radius = 7.0
 
-[node name="Spawner_confin_16" type="Node3D" parent="." unique_id=1081038565]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -320, 8.360173, 190)
+[node name="Spawner_confin_16" type="Node3D" parent="." unique_id=1410462337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -320, 8.1201725, 190)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_16"
 enemy_ids = Array[StringName]([&"guardian_musgo", &"espectro"])
@@ -168,8 +168,8 @@ level_min = 10
 level_max = 12
 radius = 7.0
 
-[node name="Spawner_confin_17" type="Node3D" parent="." unique_id=1414447245]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -320, 10.245377, 30)
+[node name="Spawner_confin_17" type="Node3D" parent="." unique_id=695334838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -320, 10.048971, 30)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_17"
 enemy_ids = Array[StringName]([&"fiera_monte", &"fiera_monte"])
@@ -177,8 +177,8 @@ level_min = 9
 level_max = 11
 radius = 7.0
 
-[node name="Spawner_confin_18" type="Node3D" parent="." unique_id=1971341071]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 10.888293, 20)
+[node name="Spawner_confin_18" type="Node3D" parent="." unique_id=1799156163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 10.860043, 20)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_18"
 enemy_ids = Array[StringName]([&"bandolera", &"bandolero"])
@@ -186,8 +186,8 @@ level_min = 8
 level_max = 10
 radius = 7.0
 
-[node name="Spawner_confin_19" type="Node3D" parent="." unique_id=1592657111]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210, 16.610435, -210)
+[node name="Spawner_confin_19" type="Node3D" parent="." unique_id=182295419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210, 16.611763, -210)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_19"
 enemy_ids = Array[StringName]([&"acechador", &"hechicero"])
@@ -196,8 +196,8 @@ level_min = 8
 level_max = 10
 radius = 7.0
 
-[node name="Spawner_confin_20" type="Node3D" parent="." unique_id=193758032]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -300, 16.199074, -70)
+[node name="Spawner_confin_20" type="Node3D" parent="." unique_id=561731420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -300, 16.347055, -70)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_20"
 enemy_ids = Array[StringName]([&"espectro", &"acechador"])
@@ -206,8 +206,8 @@ level_min = 9
 level_max = 11
 radius = 7.0
 
-[node name="Spawner_confin_21" type="Node3D" parent="." unique_id=963011706]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 302.54507, 13.755596, 324.56653)
+[node name="Spawner_confin_21" type="Node3D" parent="." unique_id=614195161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 298.06516, 9.380263, 326.27222)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_21"
 enemy_ids = Array[StringName]([&"fiera_monte"])
@@ -216,8 +216,8 @@ level_min = 11
 level_max = 13
 radius = 7.0
 
-[node name="Spawner_confin_22" type="Node3D" parent="." unique_id=345734121]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 13.496269, 340)
+[node name="Spawner_confin_22" type="Node3D" parent="." unique_id=540563747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 11.265943, 340)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_22"
 enemy_ids = Array[StringName]([&"esbirro_oseo", &"esbirro_oseo", &"hechicero"])
@@ -226,8 +226,8 @@ level_min = 6
 level_max = 8
 radius = 7.0
 
-[node name="Spawner_confin_23" type="Node3D" parent="." unique_id=1273413113]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 17.224628, -210)
+[node name="Spawner_confin_23" type="Node3D" parent="." unique_id=1176216914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 17.22463, -210)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_23"
 enemy_ids = Array[StringName]([&"toro_ceniza"])
@@ -236,8 +236,8 @@ level_min = 9
 level_max = 11
 radius = 7.0
 
-[node name="Spawner_confin_24" type="Node3D" parent="." unique_id=1032628958]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.468437, 20.666502, -271.6097)
+[node name="Spawner_confin_24" type="Node3D" parent="." unique_id=1981448210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.468437, 20.653147, -271.6097)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_24"
 enemy_ids = Array[StringName]([&"bandolero", &"bandolera", &"bandolero"])
@@ -246,8 +246,8 @@ level_min = 9
 level_max = 11
 radius = 7.0
 
-[node name="Spawner_confin_25" type="Node3D" parent="." unique_id=1996797535]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240, 9.679423, 230)
+[node name="Spawner_confin_25" type="Node3D" parent="." unique_id=1671975551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240, 9.6744795, 230)
 script = ExtResource("1_g17eq")
 spawner_id = &"valle/confin_25"
 enemy_ids = Array[StringName]([&"bandolero", &"bandolera"])

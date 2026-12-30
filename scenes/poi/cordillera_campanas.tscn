@@ -4,43 +4,43 @@
 [ext_resource type="Script" path="res://src/world/interact/resource_node.gd" id="2_fyliw"]
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="3_hkwnx"]
 
-[node name="CordilleraCampanas" type="Node3D" unique_id=1514871803]
+[node name="CordilleraCampanas" type="Node3D" unique_id=238919428]
 
-[node name="cristal_cantor" parent="." unique_id=563160960 instance=ExtResource("1_m80ia")]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -8, 1.1274452, 0)
+[node name="cristal_cantor" parent="." unique_id=1767118048 instance=ExtResource("1_m80ia")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -8, 1.1650314, 0)
 
-[node name="cristal_cantor2" parent="." unique_id=926538407 instance=ExtResource("1_m80ia")]
-transform = Transform3D(0.40823647, 0, 0.80208665, 0, 0.9, 0, -0.80208665, 0, 0.40823647, -6.300003, 0.6598778, 1.9709015)
+[node name="cristal_cantor2" parent="." unique_id=729582101 instance=ExtResource("1_m80ia")]
+transform = Transform3D(0.40823647, 0, 0.80208665, 0, 0.9, 0, -0.80208665, 0, 0.40823647, -6.300003, 0.7263527, 1.9709015)
 
-[node name="cristal_cantor3" parent="." unique_id=605985378 instance=ExtResource("1_m80ia")]
-transform = Transform3D(-0.64735126, 0, 0.889346, 0, 1.1, 0, -0.889346, 0, -0.64735126, -4.5999985, 0.48519516, 0.6699753)
+[node name="cristal_cantor3" parent="." unique_id=1949532801 instance=ExtResource("1_m80ia")]
+transform = Transform3D(-0.64735126, 0, 0.889346, 0, 1.1, 0, -0.889346, 0, -0.64735126, -4.5999985, 0.48498535, 0.6699753)
 
-[node name="cristal_cantor4" parent="." unique_id=1341127259 instance=ExtResource("1_m80ia")]
-transform = Transform3D(-1.2837237, 0, -0.20506933, 0, 1.3, 0, 0.20506933, 0, -1.2837237, -2.6813354, 0.69517297, -3.6107788)
+[node name="cristal_cantor4" parent="." unique_id=1523537863 instance=ExtResource("1_m80ia")]
+transform = Transform3D(-1.2837237, 0, -0.20506933, 0, 1.3, 0, 0.20506933, 0, -1.2837237, -2.6813354, 0.69494486, -3.6107788)
 
-[node name="cristal_cantor5" parent="." unique_id=1675246583 instance=ExtResource("1_m80ia")]
-transform = Transform3D(-0.4609992, 0, -1.4274032, 0, 1.5, 0, 1.4274032, 0, -0.4609992, -0.83647156, 0.34678525, -2.162796)
+[node name="cristal_cantor5" parent="." unique_id=1069871404 instance=ExtResource("1_m80ia")]
+transform = Transform3D(-0.4609992, 0, -1.4274032, 0, 1.5, 0, 1.4274032, 0, -0.4609992, -0.83647156, 0.3472553, -2.162796)
 
-[node name="recurso_esencia_-68_94" type="Area3D" parent="." unique_id=243603567]
-transform = Transform3D(0.69255686, 0, -0.7213633, 0, 1, 0, 0.7213633, 0, 0.69255686, 2.4557343, -0.3753534, 1.46138)
+[node name="recurso_esencia_-68_94" type="Area3D" parent="." unique_id=1535715058]
+transform = Transform3D(0.69255686, 0, -0.7213633, 0, 1, 0, 0.7213633, 0, 0.69255686, 2.4557343, -0.37145814, 1.46138)
 script = ExtResource("2_fyliw")
 kind = "esencia"
 uid = &"cordillera/recurso_esencia_-68_94"
 
-[node name="recurso_esencia_-80_92" type="Area3D" parent="." unique_id=1684387753]
-transform = Transform3D(0.031184398, 0, -0.9995136, 0, 1, 0, 0.9995136, 0, 0.031184398, -10.582314, 0.6088295, 2.3818436)
+[node name="recurso_esencia_-80_92" type="Area3D" parent="." unique_id=1271978313]
+transform = Transform3D(0.031184398, 0, -0.9995136, 0, 1, 0, 0.9995136, 0, 0.031184398, -10.582314, 0.7460518, 2.3818436)
 script = ExtResource("2_fyliw")
 kind = "esencia"
 uid = &"cordillera/recurso_esencia_-80_92"
 
-[node name="recurso_esencia_-72_83" type="Area3D" parent="." unique_id=738961080]
-transform = Transform3D(0.91157216, 0, -0.41114014, 0, 1, 0, 0.41114014, 0, 0.91157216, -2.7715836, 0.7880173, -6.8913727)
+[node name="recurso_esencia_-72_83" type="Area3D" parent="." unique_id=1280750452]
+transform = Transform3D(0.91157216, 0, -0.41114014, 0, 1, 0, 0.41114014, 0, 0.91157216, -2.7715836, 0.8759079, -6.8913727)
 script = ExtResource("2_fyliw")
 kind = "esencia"
 uid = &"cordillera/recurso_esencia_-72_83"
 
-[node name="Zona_campanas_viento" type="Area3D" parent="." unique_id=1220003666]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -1.7715912, 0)
+[node name="Zona_campanas_viento" type="Area3D" parent="." unique_id=842260541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -1.7715683, 0)
 script = ExtResource("3_hkwnx")
 reach_id = &"campanas_viento"
 size = Vector3(18, 10, 18)

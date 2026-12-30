@@ -1,0 +1,363 @@
+class_name Mundo
+extends Node3D
+## El mundo abierto: sectores de 256 m que se arman alrededor del jugador (en otro hilo, sin pantalla de carga) y se sueltan
+## al alejarse. Las zonas hechas a mano (valle, ciudad, marjal, cordillera) van en su lugar, dentro de los mismos sectores;
+## lo que todavía no está armado se ve en la malla lejana.
+
+const DATOS := "res://assets/mundo/mundo.res"
+const INFO := "res://data/mundo.json"
+const S := 256.0
+const LADOS := 32
+## Metros más allá de lo que se ve en detalle: se arma antes y se suelta después.
+const MARGEN := 40.0
+const SOLTAR := 170.0
+const BORDE := 150.0 ## metros desde el fin del mapa donde está la pared
+
+static var _datos: MundoData
+static var _info: Dictionary = {}
+static var _por_sector: Dictionary[Vector2i, Array] = {}
+
+var sectores: Dictionary[Vector2i, Sector] = {}
+var _hilo: Thread
+var _viene: Array[Sector] = []
+var _sueltos: Array[Array] = []
+var _ocupado := false
+var _tick := 0.0
+var _mascara: Image
+var _mascara_tex: ImageTexture
+var _lejos: Array[ShaderMaterial] = []
+
+
+static func hay() -> bool:
+	return ResourceLoader.exists(DATOS)
+
+static func datos() -> MundoData:
+	if _datos == null and hay():
+		_datos = load(DATOS)
+	return _datos
+
+static func info() -> Dictionary:
+	if _info.is_empty() and FileAccess.file_exists(INFO):
+		_info = JSON.parse_string(FileAccess.get_file_as_string(INFO))
+		for p: Dictionary in _info.lugares:
+			(_por_sector.get_or_add(clave(p.x, p.z), []) as Array).append(p)
+	return _info
+
+## Id con el que se guarda lo que queda tirado en un sector.
+static func ficha(x: float, z: float) -> StringName:
+	var k := clave(x, z)
+	return StringName("sector_%d_%d" % [k.x, k.y])
+
+static func lugares_de(k: Vector2i) -> Array:
+	info()
+	return _por_sector.get(k, [])
+
+static var _centros: Dictionary[StringName, Vector2] = {}
+## Dónde se escribe el nombre de cada zona en el mapa.
+static func centros() -> Dictionary[StringName, Vector2]:
+	if _centros.is_empty():
+		var many := {}
+		for p: Dictionary in info().lugares:
+			var id := StringName(p.b)
+			_centros[id] = _centros.get(id, Vector2.ZERO) + Vector2(p.x, p.z)
+			many[id] = many.get(id, 0) + 1
+		for id: StringName in many:
+			_centros[id] /= many[id]
+		for id in Sector.MANO:
+			_centros[id] = Vector2(Sector.MANO[id].x, Sector.MANO[id].y)
+	return _centros
+
+static func clave(x: float, z: float) -> Vector2i:
+	return Vector2i(floori((x - MundoData.X0) / S), floori((z - MundoData.Z0) / S))
+
+static func centro(k: Vector2i) -> Vector3:
+	return Vector3(MundoData.X0 + (k.x + 0.5) * S, 0.0, MundoData.Z0 + (k.y + 0.5) * S)
+
+static func dentro(k: Vector2i) -> bool:
+	return k.x >= 0 and k.y >= 0 and k.x < LADOS and k.y < LADOS
+
+## Zonas sin escena propia: existen solo en el mundo abierto.
+static func es_zona(id: StringName) -> bool:
+	return hay() and String(id) in datos().zonas
+
+## Por dónde se llega a una zona: su santuario más cercano a la ciudad.
+static func puerta(id: StringName) -> Vector3:
+	var best := Vector3.ZERO
+	var least := INF
+	for p: Dictionary in info().lugares:
+		if p.b == String(id) and p.t in ["santuario", "jefe"]:
+			var d := Vector2(p.x, p.z).distance_to(Vector2(0, 928)) + (9000.0 if p.t == "jefe" else 0.0)
+			if d < least:
+				least = d
+				best = Vector3(p.x, p.y, p.z)
+	return best + Vector3(0, 0.2, 4)
+
+## Nivel de los enemigos en ese punto: el de la zona; en las tierras de afuera del valle y la ciudad, sube con la distancia.
+static func nivel(id: StringName, x: float, z: float) -> Vector2i:
+	var def := Database.get_def(&"region", id) as RegionDefinition
+	if def == null:
+		return Vector2i(1, 5)
+	var far := Vector2(x, z).distance_to(Vector2(def.origin.x, def.origin.z))
+	match id:
+		&"valle": # 8 junto al valle, 22 en el fondo del bosque
+			var low := clampi(roundi(remap(far, 400, 2600, 7, 21)), 7, 21)
+			return Vector2i(low, low + 2)
+		&"ciudad":
+			var low := clampi(roundi(remap(far, 600, 1900, 14, 27)), 14, 27)
+			return Vector2i(low, low + 3)
+		&"marjal", &"cordillera":
+			return Vector2i(def.level_min + 2, def.level_max + 1)
+	var mid := lerpf(def.level_min, def.level_max, clampf(absf(sin(x * 0.0021) + cos(z * 0.0017)) * 0.5, 0.0, 1.0))
+	return Vector2i(maxi(def.level_min, roundi(mid) - 2), mini(def.level_max, roundi(mid) + 2))
+
+
+func _ready() -> void:
+	name = "Mundo"
+	_mascara = Image.create_empty(256, 256, false, Image.FORMAT_R8)
+	_mascara_tex = ImageTexture.create_from_image(_mascara)
+	for wall: Array in [[Vector3(1, 0, 0), MundoData.X0 + MundoData.LADO - BORDE], [Vector3(-1, 0, 0), -(MundoData.X0 + BORDE)],
+			[Vector3(0, 0, 1), MundoData.Z0 + MundoData.LADO - BORDE], [Vector3(0, 0, -1), -(MundoData.Z0 + BORDE)]]:
+		var body := StaticBody3D.new()
+		body.collision_layer = 1
+		body.collision_mask = 0
+		var cs := CollisionShape3D.new()
+		var plane := WorldBoundaryShape3D.new()
+		plane.plane = Plane(-(wall[0] as Vector3), -float(wall[1]))
+		cs.shape = plane
+		body.add_child(cs)
+		add_child(body)
+
+## La malla lejana no se dibuja donde ya hay suelo de verdad.
+func tapar(lejos: Node) -> void:
+	for mi: Node in lejos.find_children("*", "MeshInstance3D", true, false):
+		var m := (mi as MeshInstance3D).mesh.surface_get_material(0) as ShaderMaterial
+		if m and not m in _lejos:
+			_lejos.append(m)
+			m.set_shader_parameter(&"mascara", _mascara_tex)
+			m.set_shader_parameter(&"mapa", Vector4(MundoData.X0, MundoData.Z0, MundoData.LADO, 1.0))
+	marcar()
+
+func marcar() -> void:
+	_mascara.fill(Color.BLACK)
+	for k in sectores:
+		_mascara.fill_rect(Rect2i(k * 8, Vector2i(8, 8)), Color.WHITE)
+	var land := get_parent() as Continent
+	if land:
+		for def in Continent.built():
+			if Sector.MANO.has(def.id): # sin armar, la zona a mano se ve en la malla lejana aunque el sector de al lado ya esté
+				var from := Vector2i(roundi((def.origin.x - def.half - MundoData.X0) / 32.0), roundi((def.origin.z - def.half - MundoData.Z0) / 32.0))
+				_mascara.fill_rect(Rect2i(from, Vector2i.ONE * roundi(def.half / 16.0)), Color.WHITE if land.regions.has(def.id) else Color.BLACK)
+	_mascara_tex.update(_mascara)
+
+func sector_en(x: float, z: float) -> Sector:
+	return sectores.get(clave(x, z))
+
+func height_at(x: float, z: float) -> float:
+	var s := sector_en(x, z)
+	return s.height_at(x, z) if s else datos().alto_en(x, z)
+
+static func _vista() -> float:
+	return clampf(Continent._view() * 0.72, 190.0, 400.0)
+
+static func _hueco(k: Vector2i, at: Vector3) -> float:
+	var c := centro(k)
+	return maxf(absf(at.x - c.x), absf(at.z - c.z)) - S * 0.5
+
+## [sector que falta más cerca, sector para soltar]; Vector2i(-1, -1) = nada.
+static func plan(cargados: Array, at: Vector3, next: Vector3, vista: float) -> Array[Vector2i]:
+	var out: Array[Vector2i] = [Vector2i(-1, -1), Vector2i(-1, -1)]
+	var least := vista + MARGEN
+	var r := ceili((vista + MARGEN) / S) + 1
+	for center: Vector2i in [clave(at.x, at.z), clave(next.x, next.z)]:
+		for dz in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var k := center + Vector2i(dx, dz)
+				if not dentro(k) or k in cargados or Sector.vacio(k):
+					continue
+				var d := minf(_hueco(k, at), _hueco(k, next))
+				if d < least:
+					least = d
+					out[0] = k
+	var most := vista + SOLTAR
+	for k: Vector2i in cargados:
+		var d := minf(_hueco(k, at), _hueco(k, next))
+		if d > most:
+			most = d
+			out[1] = k
+	return out
+
+## Lo que rodea a `at`, ya: detrás de la pantalla de carga o al viajar.
+func alrededor(at: Vector3, reach := 90.0) -> Sector:
+	await _modelos()
+	while true:
+		if not is_inside_tree():
+			return null
+		var k := plan(sectores.keys(), at, at, reach - MARGEN)[0]
+		if k.x < 0:
+			break
+		while _ocupado:
+			await get_tree().process_frame
+			if not is_inside_tree():
+				return null
+		if not sectores.has(k):
+			await _traer(k, true)
+	return sector_en(at.x, at.z)
+
+## Los hilos no pueden pelearse por las cachés de modelos: las especies se cargan antes, de a una.
+func _modelos() -> void:
+	for plantilla: String in ["plantilla_fuste_8", "plantilla_fuste_14"]:
+		Props.mesh(plantilla)
+	for species: String in Vegetation.SPECIES:
+		if not Vegetation._models.has(species):
+			Vegetation.model(species)
+			await get_tree().process_frame
+			if not is_inside_tree():
+				return
+
+func _traer(k: Vector2i, apuro := false) -> void:
+	_ocupado = true
+	var land := get_parent() as Continent
+	while land._worker != null: # un hilo por vez: comparten las cachés de materiales
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	var box := _viene
+	var d := datos()
+	_hilo = Thread.new()
+	_hilo.start(func() -> void: box.append(Sector.armar(d, k)))
+	while _hilo.is_alive():
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	_hilo.wait_to_finish()
+	_hilo = null
+	var s := _viene[0]
+	var parts := _sueltos
+	for p in s.get_children():
+		s.remove_child(p)
+		parts.append([p, s])
+		if p is Terrain or p is Vegetation:
+			for piece in p.get_children():
+				p.remove_child(piece)
+				parts.append([piece, p])
+	s.piecemeal = true
+	add_child(s)
+	_viene.clear()
+	parts.reverse()
+	while not parts.is_empty():
+		var start := Time.get_ticks_usec()
+		var budget := 40000.0 if apuro else land._slice()
+		while not parts.is_empty() and Time.get_ticks_usec() - start < budget:
+			var next: Array = parts.pop_back()
+			(next[1] as Node).add_child(next[0])
+			if not next[1] is Vegetation and not next[1] is Terrain:
+				MaterialLibrary.apply(next[0])
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	sectores[k] = s
+	land.textures.note(s, s.clave_tex())
+	marcar()
+	_ocupado = false
+	land.region_ready.emit(s.clave_tex())
+
+func _soltar(k: Vector2i) -> void:
+	_ocupado = true
+	var s := sectores[k]
+	sectores.erase(k)
+	marcar()
+	var land := get_parent() as Continent
+	land.textures.forget(s.clave_tex())
+	NavTiles.forget(s)
+	if is_instance_valid(World.current):
+		for drop: Node in World.current.drops.get_children():
+			if drop is LootDrop and s.contains((drop as LootDrop).position.x, (drop as LootDrop).position.z):
+				drop.queue_free()
+	s.hide()
+	var parts: Array[Node] = []
+	for child in s.get_children():
+		parts.append(child)
+		if child.get_script() == null or child is Terrain or child is Vegetation: # un enemigo se va entero
+			parts.append_array(child.get_children())
+	while not parts.is_empty():
+		var start := Time.get_ticks_usec()
+		var budget := land._slice()
+		while not parts.is_empty() and Time.get_ticks_usec() - start < budget:
+			var piece: Variant = parts.pop_back()
+			if is_instance_valid(piece):
+				(piece as Node).free()
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	s.free()
+	_ocupado = false
+
+func _exit_tree() -> void:
+	if _hilo: # al salir se espera: arma solo datos y nodos sueltos
+		var box := _viene
+		while _hilo.is_alive():
+			RenderingServer.force_sync()
+			OS.delay_msec(1)
+		_hilo.wait_to_finish()
+		_hilo = null
+		for s in box:
+			s.free()
+	for left in _sueltos:
+		(left[0] as Node).free()
+	_sueltos.clear()
+	for s in _viene:
+		if is_instance_valid(s) and not s.is_inside_tree():
+			s.free()
+	_viene.clear()
+
+func _physics_process(delta: float) -> void:
+	_tick -= delta
+	if _tick > 0.0:
+		return
+	_tick = 0.15
+	var p := GameSession.player as Player
+	if not is_instance_valid(p) or not p.is_inside_tree():
+		return
+	_corriente(p, 0.15)
+	if _ocupado or not World.stream or p.global_position.y > Continent.SKY:
+		return
+	var next := plan(sectores.keys(), p.global_position, Continent.ahead(p), _vista())
+	if next[0].x >= 0:
+		_traer(next[0])
+	elif next[1].x >= 0 and World.current.level_root != sectores[next[1]]:
+		_soltar(next[1])
+
+# --- Agua honda: a pie no se cruza ---
+
+const HONDO := 1.7
+const AGUANTE := 1.3
+var _hundido := 0.0
+var _orilla := Vector3.INF
+
+func _corriente(p: Player, step: float) -> void:
+	var at := p.global_position
+	if at.y > Continent.SKY:
+		return
+	var level := datos().agua_en(at.x, at.z)
+	var ground := height_at(at.x, at.z)
+	if at.y < ground - 6.0 and sector_en(at.x, at.z) == null and Continent.at_mano(at) == &"": # se adelantó al suelo
+		p.place(Transform3D(p.global_basis, Vector3(at.x, ground + 0.3, at.z)))
+		return
+	if level < -100.0 or Continent.at_mano(at) != &"" or level - ground < HONDO:
+		if p.is_on_floor() and (level < -100.0 or level - ground < 0.6):
+			_orilla = at
+		_hundido = 0.0
+		return
+	if at.y > level - 0.7 or p.dead:
+		_hundido = 0.0
+		return
+	_hundido += step
+	if _hundido < AGUANTE:
+		return
+	_hundido = 0.0
+	if p.riding.active():
+		p.riding.dismount()
+	var back := _orilla if _orilla.is_finite() else Vector3(at.x, level + 1.0, at.z)
+	p.place(Transform3D(p.global_basis, back + Vector3.UP * 0.2))
+	p.velocity = Vector3.ZERO
+	EventBus.toast.emit("La corriente te devolvió a la orilla. Este río se cruza volando.", &"info")

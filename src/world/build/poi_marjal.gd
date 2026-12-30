@@ -7,7 +7,6 @@ const Gas := preload("res://src/world/build/poi_marjal_gas.gd")
 const Negra := preload("res://src/world/build/poi_marjal_negra.gd")
 const Fatuo := preload("res://src/world/build/poi_marjal_fatuo.gd")
 const Jefe := preload("res://src/world/build/poi_marjal_jefe.gd")
-const Paso := preload("res://src/world/build/poi_marjal_paso.gd")
 
 const WATER := 8.0
 const DECK := 8.55 ## lo de arriba de las tablas
@@ -122,12 +121,6 @@ func _spot_at(name: String, x: float, y: float, z: float, tx: float, tz: float) 
 	var m := Marker3D.new()
 	_at(spots, m, x, y + 0.05, z, name, RegionKit.face(x, z, tx, tz))
 	m.add_to_group(&"spots", true)
-
-
-## kit.add pone posiciones respecto del lugar: en un grupo aparte dentro de él hay que descontarlo.
-func _shift(group: Node3D, p: Node3D) -> void:
-	for c: Node3D in group.get_children():
-		c.position -= p.position
 
 
 ## Objetivo de misión con su cartel.
@@ -352,7 +345,6 @@ func alambique() -> Node3D:
 	_quest(p, "reparar_alambique", "reparar_alambique", "torno", "Colocar el serpentín", c.x + 0.5, kit.y(c.x + 0.5, c.y - 2.0), c.y - 2.0)
 	var smoke_at := kit.group(p, "Humo")
 	kit.smoke(smoke_at, c.x - 2.5, c.y - 2.0, 4.0, 20, 1.2)
-	_shift(smoke_at, p)
 	var sw := FlagSwitch.new()
 	sw.flag = &"alambique_humea"
 	sw.shown_when_true.assign([NodePath("../Humo")])
@@ -390,7 +382,7 @@ func osario() -> Node3D:
 			continue
 		_mdl(p, "costilla", at.x, WATER - 0.4, at.y, PI - a) # curvada hacia el centro
 	_quest(p, "serpentin_osario", "serpentin_osario", "carga", "Recuperar el serpentín", 181, DECK, 49)
-	kit.chest(p, "osario_cofre", 195.5, 51.5, -1.0, "raro", 17, DECK - kit.y(195.5, 51.5))
+	kit.chest(p, "osario_cofre", 195.5, 51.5, -1.0, "raro", 17, maxf(DECK - kit.y(195.5, 51.5), 0.0))
 	kit.light(p, Color(0.55, 1.0, 0.55), 2.0, 16.0, 182, 46, 4.0)
 	kit.trigger(p, "osario_flotante", 182, 46, Vector3(30, 10, 30), "Osario Flotante")
 	kit.spawner(p, "osario", 168, 60, ["esbirro_oseo_pantano", "esbirro_oseo_pantano", "espectro_pantano"], 4, 14, 16, 5.0)
@@ -535,25 +527,13 @@ func faro_fatuo() -> Node3D:
 # ------------------------------------------------------------------ entrada, caminos, aguas, fieras
 
 func paso() -> Node3D:
-	var p := Paso.new()
+	var p := Node3D.new()
 	p.name = "MarjalPaso"
 	p.position = Vector3(232, kit.y(232, 14), 14)
 	clear(232, 14, 8.0)
 	for side: float in [-1.0, 1.0]:
 		brazier(p, 230, 14 + side * 4.6, 0.0, Color(0.4, 1.0, 0.75), 2.4)
 	_mdl(p, "portico", 236, kit.y(236, 14), 14, PI * 0.5)
-	# Sin permiso de la Orden no se cruza, tampoco a pie.
-	var bars := kit.group(p, "Barricada_orden")
-	for i in 4:
-		var z := 8.0 + i * 4.0
-		_mdl(bars, "reja_paso", 250, kit.y(250, z), z, PI * 0.5)
-	bars.set_meta(&"sin_navmesh", true) # se abre con la historia: la navegación pasa
-	_shift(bars, p)
-	var sw := FlagSwitch.new()
-	sw.flag = &"puerta_oeste"
-	sw.hidden_when_true.assign([NodePath("../Barricada_orden")])
-	sw.name = "Switch_orden"
-	p.add_child(sw, true)
 	kit.shrine(p, "entrada_marjal", "Santuario del Desfiladero", 184, 4)
 	kit.piece(p, ["cartel"], 180, 21, RegionKit.face(180, 21, 190, 14))
 	kit.trigger(p, "paso_marjal", 214, 14, Vector3(30, 10, 24), "Paso del Marjal")

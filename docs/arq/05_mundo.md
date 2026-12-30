@@ -2,6 +2,12 @@
 
 Cada región es un cuadrado de `RegionDefinition.half` × 2 metros (Valle 768×768, Ciudad de las Agujas 1088×1088), centro en (0,0), norte = −Z, alturas 1 muestra/m . Bordes: riscos o agua, nunca pared invisible a la vista. Regla de oro: desde cada cruce se ven ≥ 2 puntos de interés (silueta alta, luz o humo). Santuario cada ~120 m de recorrido. Coordenadas aproximadas: ajustar al relieve.
 
+## Mundo abierto
+Un solo mapa de 8192 × 8192 m (X −4096…4096, Z −3328…4864) sin murallas entre zonas: solo el borde del mapa está cerrado, por cordilleras. Se cruza todo a pie menos el **Archipiélago Celestial**, rodeado por un río de 120 m que obliga a volar (`Mundo._corriente` devuelve a la orilla).
+- `python3 tools/mundo/mundo.py` (~90 s): relieve cada 4 m, zonas, ríos, caminos y ~1340 lugares → `data/mundo.json`, `mapa.png` y crudos en `tools/mundo/out/mundo/`. Después `--import` y `godot --headless --path . -s res://tools/mundo/mundo.gd` → `assets/mundo/mundo.res` y `lejos.scn`. Rehacerlo si cambia el borde de una zona hecha a mano.
+- Valle, Ciudad, Marjal y Cordillera siguen hechas a mano en su cuadrado; lo demás se arma jugando: `Mundo` (hijo de `Continent`) pide sectores de 256 m a `Sector.armar`, en otro hilo (~0,1 s cada uno). Flora por zona: `Sector.FLORA`. Constructores de lugares: `lugares.gd` (una función por tipo). Hitos de Blender: `tools/arte/mundo.py`.
+- `World.level_root` es el pedazo que se pisa (zona a mano o sector); `GameSession.world.region`, la zona. `Continent.at` da la zona de un punto, `at_mano` solo las hechas a mano, `under` el nodo cargado. El Abismo flota a 900 m (`Continent.SKY`).
+
 ## Canal de construcción
 1. `tools/mundo/terreno.py <region>` (offline, numpy/C): relieve a mano (valles, mesetas de POI, cauces, senderos por splines) + ruido + erosión hidráulica → `assets/regions/<id>/`: `altura.res`, `control_a.png control_b.png` (pesos de 8 capas), `senderos.json`, `dispersion.res` (especie, posición, rotación, escala), `mapa.png` (mapa ilustrado 1024² para la UI), `poi.json`.
 2. `src/world/build/region_builder.gd` (se corre headless): arma `scenes/regions/<id>.tscn` con mallas de terreno por trozos de 32 m con 4 LOD y faldones, HeightMapShape3D, MultiMesh de vegetación por celdas de 64 m y LOD, colisión de árboles y rocas, instancias de POI, spawners, navmesh horneada (guardada como recurso), zonas de audio. Escenas abribles y editables en el editor.
@@ -34,7 +40,7 @@ Biomas de estrato reutilizan el kit cripta con otra paleta/acumulación + piezas
 ## Agua, relieve y ambientación (0.4.0)
 - `tools/mundo/<region>.py` además de FLATS/HILLS/ROADS: `STREAMS` (arroyos; un punto con cuatro números es una cascada: nivel de arriba y de abajo), `PLATEAUS` (mesetas con borde de risco), `MEADOWS` (claros con flores), `WOODS` (especies por zona), `FIELDS` (cultivos en hileras), `PATCHES` (algo tupido en un lugar). `terreno.py <id> --cauces` imprime el suelo natural en cada punto del agua para elegir los niveles.
 - Los caminos no pasan de 24 % de pendiente y donde cruzan un arroyo sale un puente solo (`bridges` en poi.json → `PoiDetalles.puentes`).
-- Orden para rehornear: `terreno.py valle`, `terreno.py ciudad` (lee la costura del valle), `continente.py`, y después `region_builder.gd -- valle | ciudad | continente`.
+- Orden para rehornear: `terreno.py valle`, `terreno.py ciudad` (lee la costura del valle), `region_builder.gd -- valle | ciudad`, `fundir.gd` y después el mundo abierto (abajo), que se apoya en sus bordes.
 - `poi_detalles.gd`: ~27 escenas chicas (carro volcado, corro de hongos, espantapájaros…) que se reparten solas donde hay lugar. `poi_confines.gd` y `poi_confines_agujas.gd`: los lugares con nombre de la mitad nueva.
 - `region_assembler.gd`: `_free_roads` corre lo que quedó sobre un camino, `_calm_shrines` aleja las patrullas de santuarios y vecinos, `_weld` cose los mosaicos de la malla de caminar (sin eso el motor tarda medio minuto en unirlos).
 - `src/world/terrain/{waterfall,river_voice,fauna}.gd`: cascadas, rumor del agua, manadas, bandadas, mariposas y luciérnagas.

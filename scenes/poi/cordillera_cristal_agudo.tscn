@@ -16,44 +16,44 @@ shader_parameter/color = Color(0.3, 0.85, 1, 1)
 material = SubResource("ShaderMaterial_kttkf")
 size = Vector2(2.52, 45)
 
-[node name="CordilleraCristalAgudo" type="Node3D" unique_id=1290754898]
+[node name="CordilleraCristalAgudo" type="Node3D" unique_id=1294963241]
 
-[node name="cristal_3" type="Area3D" parent="." unique_id=1622133090]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.20559692, -2)
+[node name="cristal_3" type="Area3D" parent="." unique_id=1617645643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.2060852, -2)
 script = ExtResource("1_ay6rp")
 target_tone = 4
 uid = &"cordillera/cristal_3"
 quest_id = &"cristal_afinar"
 
-[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=1484411607]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 26.705597, -2)
+[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=963056554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 26.706085, -2)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_va7ey")
 
 [node name="cristal_gigante" parent="." unique_id=1400023908 instance=ExtResource("3_edjdo")]
-transform = Transform3D(0.27972448, 0, 0.3524971, 0, 0.45, 0, -0.3524971, 0, 0.27972448, 6.972885, -0.14631653, 4.266617)
+transform = Transform3D(0.27972448, 0, 0.3524971, 0, 0.45, 0, -0.3524971, 0, 0.27972448, 6.972885, -0.14569092, 4.266617)
 
-[node name="cristal_gigante2" parent="." unique_id=192245363 instance=ExtResource("3_edjdo")]
-transform = Transform3D(-0.52426857, 0, 0.077733316, 0, 0.53, 0, -0.077733316, 0, -0.52426857, -5.9134827, -0.23696136, -0.8266678)
+[node name="cristal_gigante2" parent="." unique_id=1130842242 instance=ExtResource("3_edjdo")]
+transform = Transform3D(-0.52426857, 0, 0.077733316, 0, 0.53, 0, -0.077733316, 0, -0.52426857, -5.9134827, -0.23777008, -0.8266678)
 
-[node name="cristal_gigante3" parent="." unique_id=1014348689 instance=ExtResource("3_edjdo")]
-transform = Transform3D(0.2242215, 0, -0.56729597, 0, 0.61, 0, 0.56729597, 0, 0.2242215, 4.940613, -0.1767044, -9.439949)
+[node name="cristal_gigante3" parent="." unique_id=423287959 instance=ExtResource("3_edjdo")]
+transform = Transform3D(0.2242215, 0, -0.56729597, 0, 0.61, 0, 0.56729597, 0, 0.2242215, 4.940613, -0.1760788, -9.439949)
 
-[node name="santuario_agudo" type="Area3D" parent="." unique_id=1400990011]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.57889557, 4)
+[node name="santuario_agudo" type="Area3D" parent="." unique_id=1752436557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.2653122, 4)
 script = ExtResource("4_6fuo1")
 shrine_name = "Santuario del Cristal Agudo"
 uid = &"cordillera/santuario_agudo"
 
-[node name="Zona_cristal_agudo" type="Area3D" parent="." unique_id=1868068387]
+[node name="Zona_cristal_agudo" type="Area3D" parent="." unique_id=1013508487]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("5_rllkd")
 reach_id = &"cristal_agudo"
 size = Vector3(24, 14, 24)
 title = "El Cristal Agudo"
 
-[node name="Spawner_agudo" type="Node3D" parent="." unique_id=877397986]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.25618744, 6)
+[node name="Spawner_agudo" type="Node3D" parent="." unique_id=1750527700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.25681305, 6)
 script = ExtResource("6_ag2ns")
 spawner_id = &"cordillera/agudo"
 enemy_ids = Array[StringName]([&"espectro_hielo", &"hechicero_hielo", &"guardian_hielo"])

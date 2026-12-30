@@ -54,67 +54,67 @@ _surfaces = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_5jeno"]
 size = Vector3(1.9, 0.95, 0.5)
 
-[node name="CascadaAlta" type="Node3D" unique_id=1586482964]
+[node name="CascadaAlta" type="Node3D" unique_id=175785176]
 
-[node name="Banco" type="Node3D" parent="." unique_id=1295090027]
-transform = Transform3D(0.81153435, 0, 0.58430475, 0, 1, 0, -0.58430475, 0, 0.81153435, 8, 0.7644892, 5)
+[node name="Banco" type="Node3D" parent="." unique_id=822978796]
+transform = Transform3D(0.81153435, 0, 0.58430475, 0, 1, 0, -0.58430475, 0, 0.81153435, 8, 0.7646742, 5)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Banco" unique_id=573887846]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Banco" unique_id=1166885049]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 mesh = SubResource("ArrayMesh_vettt")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Banco" unique_id=895006999]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Banco" unique_id=943480306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0.24)
 mesh = SubResource("ArrayMesh_rsp7g")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Banco" unique_id=804121920]
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Banco" unique_id=676882828]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 0)
 mesh = SubResource("ArrayMesh_l2mwh")
 
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Banco" unique_id=542682855]
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Banco" unique_id=316277782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0)
 mesh = SubResource("ArrayMesh_l2mwh")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Banco" unique_id=562790897]
+[node name="StaticBody3D" type="StaticBody3D" parent="Banco" unique_id=1226522189]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Banco/StaticBody3D" unique_id=1246624204]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Banco/StaticBody3D" unique_id=187943254]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
 shape = SubResource("BoxShape3D_5jeno")
 
-[node name="Farol" type="Node3D" parent="." unique_id=1448309076]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.636055, 0.55687237, 4.1917114)
+[node name="Farol" type="Node3D" parent="." unique_id=1513768447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.636055, 0.557354, 4.1917114)
 script = ExtResource("1_0wpen")
 
-[node name="recurso_hierba_81_-181" type="Area3D" parent="." unique_id=325305884]
+[node name="recurso_hierba_81_-181" type="Area3D" parent="." unique_id=790630075]
 transform = Transform3D(-0.49318486, 0, -0.86992455, 0, 1, 0, 0.86992455, 0, -0.49318486, 5.7212143, 0.73663616, 4.9155884)
 script = ExtResource("2_2l52y")
 kind = "hierba"
 uid = &"valle/recurso_hierba_81_-181"
 
 [node name="estatua_llorona" parent="." unique_id=1789240545 instance=ExtResource("3_04srs")]
-transform = Transform3D(0.6074501, 0, 0.79435784, 0, 1, 0, -0.79435784, 0, 0.6074501, 9, 0.7955713, -5)
+transform = Transform3D(0.6074501, 0, 0.79435784, 0, 1, 0, -0.79435784, 0, 0.6074501, 9, 0.7954531, -5)
 
-[node name="cascada_alta_cofre" type="Area3D" parent="." unique_id=3991406]
-transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, 7, 0.11164665, -13)
+[node name="cascada_alta_cofre" type="Area3D" parent="." unique_id=70778739]
+transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, 7, 0.11035442, -13)
 script = ExtResource("4_52c11")
 tier = "oculto"
 level = 9
 uid = &"valle/cascada_alta_cofre"
 
-[node name="recurso_hierba_88_-184" type="Area3D" parent="." unique_id=1709883326]
-transform = Transform3D(0.61458546, 0, 0.78885025, 0, 1, 0, -0.78885025, 0, 0.61458546, 12, 0.36453438, 2)
+[node name="recurso_hierba_88_-184" type="Area3D" parent="." unique_id=318781568]
+transform = Transform3D(0.61458546, 0, 0.78885025, 0, 1, 0, -0.78885025, 0, 0.61458546, 12, 0.36585045, 2)
 script = ExtResource("2_2l52y")
 kind = "hierba"
 uid = &"valle/recurso_hierba_88_-184"
 
-[node name="recurso_mineral_87_-195" type="Area3D" parent="." unique_id=1219377840]
-transform = Transform3D(-0.3587335, 0, 0.93344, 0, 1, 0, -0.93344, 0, -0.3587335, 11, -0.40736485, -9)
+[node name="recurso_mineral_87_-195" type="Area3D" parent="." unique_id=1190492444]
+transform = Transform3D(-0.3587335, 0, 0.93344, 0, 1, 0, -0.93344, 0, -0.3587335, 11, -0.40959072, -9)
 script = ExtResource("2_2l52y")
 kind = "mineral"
 uid = &"valle/recurso_mineral_87_-195"
 
-[node name="Zona_cascada_alta" type="Area3D" parent="." unique_id=1423668400]
+[node name="Zona_cascada_alta" type="Area3D" parent="." unique_id=1341440126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8574743, -4)
 script = ExtResource("5_urlan")
 reach_id = &"cascada_alta"

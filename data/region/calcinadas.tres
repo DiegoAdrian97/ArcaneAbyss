@@ -6,7 +6,7 @@
 script = ExtResource("1_8gq76")
 id = &"calcinadas"
 display_name = "Tierras Calcinadas"
-description = "Conos volcánicos y ríos de magma."
+description = "El noreste arde: fumarolas, bocas de lava y la forja de alguien enorme."
 half = 144.0
 level_min = 65
 level_max = 80

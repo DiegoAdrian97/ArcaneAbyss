@@ -1,7 +1,7 @@
 class_name Continent
 extends Node3D
-## La superficie es un solo mapa: cada región va en su lugar (`RegionDefinition.origin`). La que pisás llega con la
-## pantalla de carga; las demás se arman detrás, de a pedazos, sin frenar el juego. Lo que falta del continente se ve a lo lejos.
+## La superficie es un solo mapa sin cortes: las zonas hechas a mano van en su lugar (`RegionDefinition.origin`) y todo lo de
+## alrededor lo arma Mundo, de a sectores. Lo que pisás llega con la pantalla de carga; lo demás se arma detrás, de a pedazos.
 ## Las que quedan lejos se sueltan de a pedazos y se vuelven a armar al acercarse: lo que importa (cofres, muertes,
 ## puertas, botín) vive en la partida, no en los nodos.
 
@@ -10,15 +10,16 @@ signal region_ready(id: StringName)
 const FAR_LAND := "res://assets/regions/continente/lejos.scn"
 const TICK := 0.2
 const BUDGET := 0.09 ## parte del cuadro para sumar pedazos de la vecina: a pocos fps no se eterniza
-const SIDES := {&"N": Vector3(0, 0, -1), &"S": Vector3(0, 0, 1), &"O": Vector3(-1, 0, 0), &"E": Vector3(1, 0, 0)}
-const MARGIN := 4.0 ## metros adentro de la otra región para que cuente como haber cruzado
-const EDGE := 7.0 ## Hasta dónde se puede volar antes del borde de tierra.
+const MARGIN := 4.0 ## metros afuera de un pedazo del mapa para que cuente como haber cruzado
+const EDGE := 7.0 ## Hasta dónde se puede volar antes de la pared del fin del mapa.
+const SETTLE := 0.6 ## segundos en la zona nueva antes de anunciarla: por la frontera se va y viene
 ## Metros más allá de la distancia de vista: se arma antes de LOAD y se suelta recién pasado DROP.
 const LOAD_MARGIN := 60.0
 const DROP_MARGIN := 180.0
 const LOOK_AHEAD := 4.0 ## segundos: volando se pide lo que hay donde vas a estar
 const FLIGHT := 14.0 ## m/s desde los que se carga con apuro
 const RUSH := 2.0
+const SKY := 600.0 ## de acá para arriba está el Abismo
 
 const LOOT := "res://assets/models/env/botin/"
 const Interiores := preload("res://src/world/build/interiores.gd")
@@ -44,7 +45,8 @@ var _coming: Array[Region] = []
 static var _built: Array[RegionDefinition] = []
 static var _orphans: Dictionary[Thread, Array] = {} ## hilo -> regiones que nadie espera
 var _loose: Array[Array] = [] ## [nodo, padre] que todavía no entraron
-var _walls: Array[StaticBody3D] = []
+var mundo: Mundo
+var _stay := 0.0
 
 static func origin_of(id: StringName) -> Vector3:
 	var def := Database.get_def(&"region", id) as RegionDefinition
@@ -58,12 +60,25 @@ static func built() -> Array[RegionDefinition]:
 				_built.append(def)
 	return _built
 
-## Región que contiene ese punto ("" = tierra de nadie).
+## Zona de ese punto.
 static func at(pos: Vector3) -> StringName:
+	var hand := at_mano(pos)
+	return hand if hand != &"" else Mundo.datos().zona_en(pos.x, pos.z)
+
+## Zona hecha a mano que contiene ese punto ("" = la tierra de alrededor). El Abismo flota arriba de las demás.
+static func at_mano(pos: Vector3) -> StringName:
 	for def in built():
-		if absf(pos.x - def.origin.x) <= def.half and absf(pos.z - def.origin.z) <= def.half:
+		if absf(pos.x - def.origin.x) <= def.half and absf(pos.z - def.origin.z) <= def.half and _same_height(def, pos):
 			return def.id
 	return &""
+
+static func _same_height(def: RegionDefinition, pos: Vector3) -> bool:
+	return (def.origin.y > SKY) == (pos.y > SKY)
+
+## El pedazo de mapa cargado que contiene ese punto: una zona a mano o un sector. null = todavía no está.
+func under(pos: Vector3) -> Region:
+	var hand := at_mano(pos)
+	return regions.get(hand) if hand != &"" else mundo.sector_en(pos.x, pos.z)
 
 func add(region: Region) -> void:
 	if not region.has_meta(&"vestida"):
@@ -76,14 +91,18 @@ func add(region: Region) -> void:
 		region.set_meta(&"vestida", true)
 	textures.note(region, region.region_id)
 	regions[region.region_id] = region
-	_fence()
+	mundo.marcar()
 	QuestPlaces.forget()
 	region_ready.emit(region.region_id)
 
 func _ready() -> void:
 	add_child(textures)
+	mundo = Mundo.new()
+	add_child(mundo)
 	if ResourceLoader.exists(FAR_LAND):
-		add_child((load(FAR_LAND) as PackedScene).instantiate())
+		var far := (load(FAR_LAND) as PackedScene).instantiate()
+		add_child(far)
+		mundo.tapar(far)
 
 ## Si se entra a una mazmorra con la vecina a medio armar, lo que quedó suelto se borra acá.
 func _exit_tree() -> void:
@@ -123,11 +142,11 @@ func height_at(x: float, z: float) -> float:
 	for r: Region in regions.values():
 		if r.contains(x, z):
 			return r.height_at(x, z)
-	return -INF
+	return mundo.height_at(x, z)
 
 ## Metros desde `pos` hasta el cuadrado de una región (0 o menos = adentro).
 static func gap(def: RegionDefinition, pos: Vector3) -> float:
-	return maxf(absf(pos.x - def.origin.x), absf(pos.z - def.origin.z)) - def.half
+	return maxf(absf(pos.x - def.origin.x), absf(pos.z - def.origin.z)) - def.half + (0.0 if _same_height(def, pos) else 9000.0)
 
 ## Qué conviene hacer: [región a armar, región a soltar] ("" = nada). Histéresis entre los dos márgenes.
 ## `next`: dónde vas a estar; lo que queda cerca de cualquiera de los dos puntos se trae y no se suelta.
@@ -185,7 +204,7 @@ func release(id: StringName) -> void:
 	regions.erase(id)
 	textures.forget(id)
 	NavTiles.forget(region)
-	_fence()
+	mundo.marcar()
 	QuestPlaces.forget()
 	# El cielo es uno solo y puede vivir en la región que se va.
 	for a: Node in region.find_children("*", "Atmosphere", true, false):
@@ -245,6 +264,10 @@ func _bring(def: RegionDefinition) -> void:
 			if not is_inside_tree():
 				return
 		Vegetation.model(species)
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	while mundo._hilo != null: # un hilo por vez: comparten las cachés de materiales
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return
@@ -373,7 +396,7 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(p):
 		return
 	if release_far and _streaming and not _busy:
-		var next := plan(built(), regions.keys(), GameSession.world.region, p.global_position, _view(), ahead(p))
+		var next := plan(built(), regions.keys(), under_id(), p.global_position, _view(), ahead(p))
 		if next[1] != &"":
 			release(next[1])
 		elif next[0] != &"" and World.stream:
@@ -394,9 +417,25 @@ func _physics_process(delta: float) -> void:
 			foliage.process_mode = int(foliage.get_meta(&"suspendida")) as Node.ProcessMode
 			foliage.remove_meta(&"suspendida")
 			foliage.show()
-	var here := at(p.global_position)
-	var off := (p.global_position - origin_of(GameSession.world.region)).abs()
-	if here != &"" and here != GameSession.world.region and regions.has(here) and maxf(off.x, off.z) > Region.half_of(GameSession.world.region) + MARGIN:
+	_stand(p.global_position)
+
+## La zona a mano que se está pisando: esa no se suelta nunca.
+static func under_id() -> StringName:
+	var root := World.current.level_root as Region if is_instance_valid(World.current) else null
+	return &"" if root == null or root is Sector else root.region_id
+
+## Cambia el pedazo de mapa que se pisa y, si se quedó en otra zona, la anuncia.
+func _stand(pos: Vector3) -> void:
+	var root := under(pos)
+	var old := World.current.level_root as Region
+	if root != null and root != old:
+		var off := (pos - old.global_position).abs()
+		if maxf(off.x, off.z) > old.half + MARGIN:
+			World.current.level_root = root
+	var here := at(pos)
+	_stay = _stay + TICK if here != GameSession.world.region else 0.0
+	if _stay > SETTLE:
+		_stay = 0.0
 		World.current.enter_region(here)
 
 func _stream_in(id: StringName) -> void:
@@ -405,62 +444,17 @@ func _stream_in(id: StringName) -> void:
 	if is_inside_tree():
 		_busy = false
 
-## Pared invisible en cada costado que no da a otra región ya cargada. Si la vecina es más angosta, a los lados del cruce.
-func _fence() -> void:
-	for old: StaticBody3D in _walls:
-		old.queue_free()
-	_walls.clear()
-	for id: StringName in regions:
-		var half := Region.half_of(id)
-		for side: StringName in SIDES:
-			var along: Vector3 = (SIDES[side] as Vector3).cross(Vector3.UP).abs()
-			var from := -half
-			while from < half:
-				var open := _open(id, side, from + 1.0)
-				var to := from + 8.0
-				while to < half and _open(id, side, to + 1.0) == open:
-					to += 8.0
-				if not open:
-					_wall(origin_of(id) + SIDES[side] * (half - 3.0) + along * (from + to) * 0.5 + Vector3.UP * 100.0,
-						along * (to - from) + (SIDES[side] as Vector3).abs() * 4.0 + Vector3.UP * 700.0)
-				from = to
-
-## ¿Del otro lado de ese costado, a esa altura, sigue el mapa?
-func _open(id: StringName, side: StringName, at_: float) -> bool:
-	var along: Vector3 = (SIDES[side] as Vector3).cross(Vector3.UP).abs()
-	return regions.has(at(origin_of(id) + SIDES[side] * (Region.half_of(id) + 10.0) + along * at_))
-
-func _wall(center: Vector3, size: Vector3) -> void:
-	var body := StaticBody3D.new()
-	body.collision_layer = 1
-	body.collision_mask = 0
-	var cs := CollisionShape3D.new()
-	var shape := BoxShape3D.new()
-	shape.size = size
-	cs.shape = shape
-	body.add_child(cs)
-	body.position = center
-	add_child(body)
-	_walls.append(body)
-
 ## Cuánto falta para el borde del mapa en la dirección más cercana, y hacia dónde queda el centro.
 func edge(pos: Vector3) -> Dictionary:
-	var best := {"left": -INF, "back": Vector3.ZERO}
-	for id: StringName in regions:
-		var o := origin_of(id)
-		var half := Region.half_of(id)
-		var left := INF
-		var back := Vector3.ZERO
-		for side: StringName in SIDES:
-			var along: Vector3 = (SIDES[side] as Vector3).cross(Vector3.UP).abs()
-			if _open(id, side, clampf((pos - o).dot(along), -half, half)):
-				continue
-			var d := half - EDGE - (pos - o).dot(SIDES[side])
-			if d < left:
-				left = d
-				back = -SIDES[side]
-		if absf(pos.x - o.x) <= half and absf(pos.z - o.z) <= half:
-			return {"left": left, "back": back}
-		if left > best.left:
-			best = {"left": left, "back": back}
+	var lo := Vector2(MundoData.X0, MundoData.Z0) + Vector2.ONE * (Mundo.BORDE + EDGE)
+	var hi := lo + Vector2.ONE * (MundoData.LADO - 2.0 * (Mundo.BORDE + EDGE))
+	var aloft := at_mano(pos) == &"abismo" # flota sola: su borde es el de la isla
+	if aloft:
+		var o := origin_of(&"abismo")
+		lo = Vector2(o.x, o.z) - Vector2.ONE * (Region.half_of(&"abismo") - EDGE)
+		hi = Vector2(o.x, o.z) * 2.0 - lo
+	var best := {"left": INF, "back": Vector3.ZERO}
+	for side: Array in [[pos.x - lo.x, Vector3.RIGHT], [hi.x - pos.x, Vector3.LEFT], [pos.z - lo.y, Vector3.BACK], [hi.y - pos.z, Vector3.FORWARD]]:
+		if side[0] < best.left:
+			best = {"left": side[0], "back": side[1]}
 	return best

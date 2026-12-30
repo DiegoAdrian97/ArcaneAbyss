@@ -4,7 +4,7 @@ extends RefCounted
 ## their POI (translation only), so local = world - parent.position.
 
 const MODEL_DIRS: Array[String] = ["res://assets/models/env/aldea/", "res://assets/models/env/ruinas/",
-	"res://assets/models/env/cripta/", "res://assets/models/env/ciudad/"]
+	"res://assets/models/env/cripta/", "res://assets/models/env/ciudad/", "res://assets/models/env/mundo/", "res://assets/models/env/objetos/"]
 
 var data: TerrainData
 var region := "valle" ## prefix of every persistent id
@@ -12,6 +12,7 @@ var veg: Dictionary = {}
 var missing: Dictionary = {}
 var rng := RandomNumberGenerator.new()
 
+var horneado := true ## se guarda como escena (en el editor); los sectores se arman jugando
 var _materials: Dictionary = {}
 var _meshes: Dictionary = {}
 
@@ -24,19 +25,28 @@ func group(parent: Node, name: String, x: float = 0.0, z: float = 0.0) -> Node3D
 	var g := Node3D.new()
 	g.name = name
 	if x != 0.0 or z != 0.0:
-		g.position = Vector3(x, y(x, z), z)
+		g.position = Vector3(x, y(x, z), z) - _origin(parent)
 	parent.add_child(g, true)
 	return g
 
 
 ## Adds `node` at world (x, ground + dy, z).
 func add(parent: Node3D, node: Node3D, x: float, z: float, yaw: float = 0.0, dy: float = 0.0, name: String = "") -> Node3D:
-	node.position = Vector3(x, y(x, z) + dy, z) - parent.position
+	node.position = Vector3(x, y(x, z) + dy, z) - _origin(parent)
 	node.rotation.y = yaw
 	if name != "":
 		node.name = name
 	parent.add_child(node, true)
 	return node
+
+
+## Where `parent` ends up in the region: groups can hang from a place that is itself off centre.
+static func _origin(parent: Node) -> Vector3:
+	var at := Vector3.ZERO
+	while parent is Node3D and not parent is Region:
+		at += (parent as Node3D).position
+		parent = parent.get_parent()
+	return at
 
 
 ## Yaw so that the node's front (-Z) looks from (x,z) towards (tx,tz).
@@ -52,7 +62,7 @@ func piece(parent: Node3D, names: Array, x: float, z: float, yaw: float = 0.0, f
 		for dir in MODEL_DIRS:
 			var path: String = dir + String(names[i]) + ".glb"
 			if ResourceLoader.exists(path):
-				node = (load(path) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE) as Node3D
+				node = (load(path) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE if horneado else PackedScene.GEN_EDIT_STATE_DISABLED) as Node3D
 				break
 		if node != null:
 			break

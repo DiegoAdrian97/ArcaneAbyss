@@ -6,47 +6,47 @@
 [ext_resource type="Script" path="res://src/world/interact/inscription.gd" id="4_lg5ii"]
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="5_2kgt1"]
 
-[node name="MarjalLloronas" type="Node3D" unique_id=1585465288]
+[node name="MarjalLloronas" type="Node3D" unique_id=354157061]
 
 [node name="estatua_llorona" parent="." unique_id=1789240545 instance=ExtResource("1_xjj83")]
-transform = Transform3D(0.29552, 0, 0.9553366, 0, 1, 0, -0.9553366, 0, 0.29552, 7.165024, -0.20219803, 2.2164001)
+transform = Transform3D(0.29552, 0, 0.9553366, 0, 1, 0, -0.9553366, 0, 0.29552, 7.165024, -0.20213032, 2.2164001)
 
-[node name="estatua_llorona2" parent="." unique_id=1115849417 instance=ExtResource("1_xjj83")]
-transform = Transform3D(0.97510576, 0, 0.22174022, 0, 1, 0, -0.22174022, 0, 0.97510576, 1.6630516, -0.1918354, 7.3132935)
+[node name="estatua_llorona2" parent="." unique_id=1832755668 instance=ExtResource("1_xjj83")]
+transform = Transform3D(0.97510576, 0, 0.22174022, 0, 1, 0, -0.22174022, 0, 0.97510576, 1.6630516, -0.19176674, 7.3132935)
 
-[node name="estatua_llorona3" parent="." unique_id=1545380652 instance=ExtResource("1_xjj83")]
-transform = Transform3D(0.6795857, 0, -0.73359615, 0, 1, 0, 0.73359615, 0, 0.6795857, -5.501972, -0.1559391, 5.0968933)
+[node name="estatua_llorona3" parent="." unique_id=391280083 instance=ExtResource("1_xjj83")]
+transform = Transform3D(0.6795857, 0, -0.73359615, 0, 1, 0, 0.73359615, 0, 0.6795857, -5.501972, -0.15596294, 5.0968933)
 
-[node name="estatua_llorona4" parent="." unique_id=866142822 instance=ExtResource("1_xjj83")]
-transform = Transform3D(-0.29551998, 0, -0.9553366, 0, 1, 0, 0.9553366, 0, -0.29551998, -7.165024, -0.16244602, -2.2164001)
+[node name="estatua_llorona4" parent="." unique_id=1759162192 instance=ExtResource("1_xjj83")]
+transform = Transform3D(-0.29551998, 0, -0.9553366, 0, 1, 0, 0.9553366, 0, -0.29551998, -7.165024, -0.16246986, -2.2164001)
 
-[node name="estatua_llorona5" parent="." unique_id=1839560255 instance=ExtResource("1_xjj83")]
-transform = Transform3D(-0.9751058, 0, -0.2217401, 0, 1, 0, 0.2217401, 0, -0.9751058, -1.6630516, -0.12771702, -7.3132935)
+[node name="estatua_llorona5" parent="." unique_id=1844528796 instance=ExtResource("1_xjj83")]
+transform = Transform3D(-0.9751058, 0, -0.2217401, 0, 1, 0, 0.2217401, 0, -0.9751058, -1.6630516, -0.12774086, -7.3132935)
 
-[node name="estatua_llorona6" parent="." unique_id=2049997421 instance=ExtResource("1_xjj83")]
-transform = Transform3D(-0.67958575, 0, 0.7335961, 0, 1, 0, -0.7335961, 0, -0.67958575, 5.501972, -0.1126852, -5.0968933)
+[node name="estatua_llorona6" parent="." unique_id=2010578467 instance=ExtResource("1_xjj83")]
+transform = Transform3D(-0.67958575, 0, 0.7335961, 0, 1, 0, -0.7335961, 0, -0.67958575, 5.501972, -0.112709045, -5.0968933)
 
-[node name="GlifosLloronas" type="Node3D" parent="." unique_id=396170365]
+[node name="GlifosLloronas" type="Node3D" parent="." unique_id=337105778]
 script = ExtResource("2_1fygd")
 uid = &"marjal/lloronas_glifos"
 reveals = Array[NodePath]([NodePath("../lloronas_cofre")])
 
-[node name="lloronas_cofre" type="Area3D" parent="." unique_id=439316249]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.031690598, -4)
+[node name="lloronas_cofre" type="Area3D" parent="." unique_id=758286401]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.031666756, -4)
 script = ExtResource("3_yirp0")
 tier = "oculto"
 level = 18
 hidden = true
 uid = &"marjal/lloronas_cofre"
 
-[node name="lloronas_pedestal" type="Area3D" parent="." unique_id=24357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2694206, -0.07987806, 3.7423973)
+[node name="lloronas_pedestal" type="Area3D" parent="." unique_id=1690067771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2694206, -0.079769276, 3.7423973)
 script = ExtResource("4_lg5ii")
 title = "Pedestal de las lloronas"
 text = "Lloraron primero al monte, después a la luna, por último a la estrella."
 uid = &"marjal/lloronas_pedestal"
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1578907352 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=209529451 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 light_color = Color(0.6, 0.85, 1, 1)
 light_energy = 1.6
@@ -55,7 +55,7 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 12.0
 
-[node name="Zona_lloronas" type="Area3D" parent="." unique_id=191552604]
+[node name="Zona_lloronas" type="Area3D" parent="." unique_id=118650016]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("5_2kgt1")
 reach_id = &"lloronas"

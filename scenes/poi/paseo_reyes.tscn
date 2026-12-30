@@ -67,202 +67,202 @@ size = Vector3(3.4, 1.3, 3.4)
 [sub_resource type="BoxShape3D" id="BoxShape3D_wkh3w"]
 size = Vector3(2, 5, 2)
 
-[node name="PaseoReyes" type="Node3D" unique_id=2109128271]
+[node name="PaseoReyes" type="Node3D" unique_id=843799008]
 
-[node name="Pedestal" type="Node3D" parent="." unique_id=313021037]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0.4705429, -9.36)
+[node name="Pedestal" type="Node3D" parent="." unique_id=773219382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0.48292828, -9.36)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pedestal" unique_id=165745405]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pedestal" unique_id=502740393]
 mesh = SubResource("ArrayMesh_lx8fi")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pedestal" unique_id=1666413719]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pedestal" unique_id=1930133532]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal/StaticBody3D" unique_id=361246299]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal/StaticBody3D" unique_id=1149719038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 shape = SubResource("BoxShape3D_qu05x")
 
 [node name="estatua_guardian" parent="." unique_id=479541515 instance=ExtResource("1_7ln6i")]
-transform = Transform3D(-2.3, 0, -2.0107238e-07, 0, 2.3, 0, 2.0107238e-07, 0, -2.3, -34, 1.7205429, -9.36)
+transform = Transform3D(-2.3, 0, -2.0107238e-07, 0, 2.3, 0, 2.0107238e-07, 0, -2.3, -34, 1.7329292, -9.36)
 
-[node name="Solido" type="StaticBody3D" parent="." unique_id=787673735]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 1.7705421, -9.36)
+[node name="Solido" type="StaticBody3D" parent="." unique_id=1740584086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 1.7829285, -9.36)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido" unique_id=2134863945]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido" unique_id=1678955384]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("BoxShape3D_ooshg")
 
-[node name="Pedestal2" type="Node3D" parent="." unique_id=1890938253]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0.29718494, 8.639999)
+[node name="Pedestal2" type="Node3D" parent="." unique_id=1641142028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0.26324844, 8.639999)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pedestal2" unique_id=1927906069]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pedestal2" unique_id=85330027]
 mesh = SubResource("ArrayMesh_lx8fi")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pedestal2" unique_id=1041706685]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pedestal2" unique_id=1032838098]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal2/StaticBody3D" unique_id=1568471611]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal2/StaticBody3D" unique_id=1982032479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 shape = SubResource("BoxShape3D_6eu2c")
 
-[node name="estatua_guardian2" parent="." unique_id=269339745 instance=ExtResource("1_7ln6i")]
-transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, -34, 1.547185, 8.639999)
+[node name="estatua_guardian2" parent="." unique_id=1269155108 instance=ExtResource("1_7ln6i")]
+transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, -34, 1.5132484, 8.639999)
 
-[node name="Solido2" type="StaticBody3D" parent="." unique_id=1051285247]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 1.5971851, 8.639999)
+[node name="Solido2" type="StaticBody3D" parent="." unique_id=863409140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 1.5632477, 8.639999)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido2" unique_id=854124758]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido2" unique_id=1102997650]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("BoxShape3D_ru88a")
 
-[node name="Pedestal3" type="Node3D" parent="." unique_id=2076052185]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.26779842, -8.540001)
+[node name="Pedestal3" type="Node3D" parent="." unique_id=1142762314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.26517868, -8.540001)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pedestal3" unique_id=540954508]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pedestal3" unique_id=909013216]
 mesh = SubResource("ArrayMesh_lx8fi")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pedestal3" unique_id=1562624003]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pedestal3" unique_id=1582411196]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal3/StaticBody3D" unique_id=700901403]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal3/StaticBody3D" unique_id=2049758975]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 shape = SubResource("BoxShape3D_3r5ec")
 
-[node name="estatua_guardian3" parent="." unique_id=2001285616 instance=ExtResource("1_7ln6i")]
-transform = Transform3D(-2.3, 0, -2.0107238e-07, 0, 2.3, 0, 2.0107238e-07, 0, -2.3, -17, 1.5177984, -8.540001)
+[node name="estatua_guardian3" parent="." unique_id=1226101355 instance=ExtResource("1_7ln6i")]
+transform = Transform3D(-2.3, 0, -2.0107238e-07, 0, 2.3, 0, 2.0107238e-07, 0, -2.3, -17, 1.5151787, -8.540001)
 
-[node name="Solido3" type="StaticBody3D" parent="." unique_id=967077680]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.5677986, -8.540001)
+[node name="Solido3" type="StaticBody3D" parent="." unique_id=303510625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.5651789, -8.540001)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido3" unique_id=1111821669]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido3" unique_id=1446226925]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("BoxShape3D_yfvod")
 
-[node name="Pedestal4" type="Node3D" parent="." unique_id=1733902381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.41571426, 9.459999)
+[node name="Pedestal4" type="Node3D" parent="." unique_id=1226317532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.44099808, 9.459999)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pedestal4" unique_id=595796074]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pedestal4" unique_id=115079144]
 mesh = SubResource("ArrayMesh_lx8fi")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pedestal4" unique_id=1015816985]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pedestal4" unique_id=1876857418]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal4/StaticBody3D" unique_id=1905114840]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal4/StaticBody3D" unique_id=773039253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 shape = SubResource("BoxShape3D_6so0i")
 
-[node name="estatua_guardian4" parent="." unique_id=525229162 instance=ExtResource("1_7ln6i")]
-transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, -17, 1.6657143, 9.459999)
+[node name="estatua_guardian4" parent="." unique_id=1646205005 instance=ExtResource("1_7ln6i")]
+transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, -17, 1.6909981, 9.459999)
 
-[node name="Solido4" type="StaticBody3D" parent="." unique_id=1160832212]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.7157154, 9.459999)
+[node name="Solido4" type="StaticBody3D" parent="." unique_id=1380407599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.7409973, 9.459999)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido4" unique_id=90937047]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido4" unique_id=392773479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("BoxShape3D_5dt1c")
 
-[node name="Pedestal5" type="Node3D" parent="." unique_id=783433616]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3341093, -9.91)
+[node name="Pedestal5" type="Node3D" parent="." unique_id=703110134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33875847, -9.91)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pedestal5" unique_id=723729696]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pedestal5" unique_id=93978200]
 mesh = SubResource("ArrayMesh_lx8fi")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pedestal5" unique_id=66764118]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pedestal5" unique_id=2052395060]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal5/StaticBody3D" unique_id=22220314]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal5/StaticBody3D" unique_id=1243619157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 shape = SubResource("BoxShape3D_6543e")
 
-[node name="estatua_guardian5" parent="." unique_id=1428829566 instance=ExtResource("1_7ln6i")]
-transform = Transform3D(-2.3, 0, -2.0107238e-07, 0, 2.3, 0, 2.0107238e-07, 0, -2.3, 0, 1.5841093, -9.91)
+[node name="estatua_guardian5" parent="." unique_id=1470102820 instance=ExtResource("1_7ln6i")]
+transform = Transform3D(-2.3, 0, -2.0107238e-07, 0, 2.3, 0, 2.0107238e-07, 0, -2.3, 0, 1.5887585, -9.91)
 
-[node name="Solido5" type="StaticBody3D" parent="." unique_id=1924467744]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6341095, -9.91)
+[node name="Solido5" type="StaticBody3D" parent="." unique_id=773007060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6387577, -9.91)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido5" unique_id=875748725]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido5" unique_id=1433906131]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("BoxShape3D_7o7qi")
 
-[node name="Pedestal6" type="Node3D" parent="." unique_id=418797312]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29687977, 8.09)
+[node name="Pedestal6" type="Node3D" parent="." unique_id=92272463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29787064, 8.09)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pedestal6" unique_id=760458908]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pedestal6" unique_id=1304030659]
 mesh = SubResource("ArrayMesh_lx8fi")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pedestal6" unique_id=20145028]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pedestal6" unique_id=2042877430]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal6/StaticBody3D" unique_id=1737646783]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal6/StaticBody3D" unique_id=1481753735]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 shape = SubResource("BoxShape3D_vcgwo")
 
-[node name="estatua_guardian6" parent="." unique_id=856682094 instance=ExtResource("1_7ln6i")]
-transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, 0, 0.95312023, 8.09)
+[node name="estatua_guardian6" parent="." unique_id=559684559 instance=ExtResource("1_7ln6i")]
+transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, 0, 0.95212936, 8.09)
 
-[node name="Solido6" type="StaticBody3D" parent="." unique_id=2139378322]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0031204, 8.09)
+[node name="Solido6" type="StaticBody3D" parent="." unique_id=1358124498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0021296, 8.09)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido6" unique_id=2100848053]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido6" unique_id=729310202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("BoxShape3D_aognd")
 
-[node name="Pedestal7" type="Node3D" parent="." unique_id=1534960837]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.447876, -0.33115813, -13.038649)
+[node name="Pedestal7" type="Node3D" parent="." unique_id=826934213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.447876, -0.32739758, -13.038649)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pedestal7" unique_id=1787736990]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pedestal7" unique_id=358391040]
 mesh = SubResource("ArrayMesh_lx8fi")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pedestal7" unique_id=1174819825]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pedestal7" unique_id=1473218161]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal7/StaticBody3D" unique_id=901069669]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal7/StaticBody3D" unique_id=403632520]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 shape = SubResource("BoxShape3D_rphyy")
 
-[node name="estatua_guardian7" parent="." unique_id=879450151 instance=ExtResource("1_7ln6i")]
-transform = Transform3D(-2.3, 0, -2.0107238e-07, 0, 2.3, 0, 2.0107238e-07, 0, -2.3, 18.230164, 0.9377343, -13.338778)
+[node name="estatua_guardian7" parent="." unique_id=1099116405 instance=ExtResource("1_7ln6i")]
+transform = Transform3D(-2.3, 0, -2.0107238e-07, 0, 2.3, 0, 2.0107238e-07, 0, -2.3, 18.230164, 0.94138587, -13.338778)
 
-[node name="Solido7" type="StaticBody3D" parent="." unique_id=1081915203]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.799286, 1.0149283, -14.088829)
+[node name="Solido7" type="StaticBody3D" parent="." unique_id=1887276133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.799286, 1.0177544, -14.088829)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido7" unique_id=494904066]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido7" unique_id=912597030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("BoxShape3D_7qfll")
 
-[node name="Pedestal8" type="Node3D" parent="." unique_id=575544432]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -0.8362665, 3.5900002)
+[node name="Pedestal8" type="Node3D" parent="." unique_id=600610691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -0.82097054, 3.5900002)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pedestal8" unique_id=1477534677]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pedestal8" unique_id=1640897548]
 mesh = SubResource("ArrayMesh_lx8fi")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pedestal8" unique_id=1711798995]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pedestal8" unique_id=731526559]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal8/StaticBody3D" unique_id=2046936882]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal8/StaticBody3D" unique_id=1807111945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 shape = SubResource("BoxShape3D_6t1q0")
 
-[node name="estatua_guardian8" parent="." unique_id=921662913 instance=ExtResource("1_7ln6i")]
-transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, 17, 0.41373348, 3.5900002)
+[node name="estatua_guardian8" parent="." unique_id=834530167 instance=ExtResource("1_7ln6i")]
+transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, 17, 0.42902946, 3.5900002)
 
-[node name="Solido8" type="StaticBody3D" parent="." unique_id=844456870]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.46373367, 3.5900002)
+[node name="Solido8" type="StaticBody3D" parent="." unique_id=955815855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.47902966, 3.5900002)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido8" unique_id=708351577]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido8" unique_id=1601723702]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("BoxShape3D_wkh3w")
 
-[node name="Zona_paseo_reyes" type="Area3D" parent="." unique_id=960053227]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -1.8630228, 0)
+[node name="Zona_paseo_reyes" type="Area3D" parent="." unique_id=1320774750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -1.8569117, 0)
 script = ExtResource("2_iogi6")
 reach_id = &"paseo_reyes"
 size = Vector3(76, 14, 34)

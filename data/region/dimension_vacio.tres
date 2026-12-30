@@ -6,7 +6,7 @@
 script = ExtResource("1_8gq76")
 id = &"dimension_vacio"
 display_name = "Dimensión del Vacío"
-description = "Baja gravedad y piedras que orbitan en la oscuridad."
+description = "El sudeste se rompió. Obeliscos partidos, jaulas abiertas y ojos que siguen al que pasa."
 half = 144.0
 level_min = 85
 level_max = 100

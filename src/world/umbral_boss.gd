@@ -18,7 +18,7 @@ func _ready() -> void:
 	mat.emission_enabled = true
 	mat.emission = _move_color()
 	MaterialLibrary.relieve(mat, "cristal", true)
-	var index := preload("res://src/world/umbrales.gd").LORDS.find(def.id)
+	var index := EnemyFactory.LORDS.find(def.id)
 	var count: int = [5,12,8,4,16,6,9,2][index]
 	var shard := Props.drum(0.02,0.13,0.46)
 	shard.radial_segments = 4

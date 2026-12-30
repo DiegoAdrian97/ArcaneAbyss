@@ -22,7 +22,7 @@ El juego YA corre: menú → `SceneRouter.start_game` → `scenes/regions/valle.
 - Motion Matching del jugador: banco `assets/anim/pasos.res` (`tools/arte/personajes/pasos.py` + `pasos.gd`), búsqueda `src/player/motion_match.gd`, pose y pie clavado en `player_body.gd` (`_base_pose`, `_steps`). Enemigos y vecinos: `src/core/clip_match.gd` (entrada al clip) y `Enemy._gait`. Los pesos de `pasos.py` y `motion_match.gd` van juntos.
 - Rendimiento: turnos de IA `src/enemies/ai_budget.gd`; mallas cercanas del terreno solo alrededor (`terrain.gd` `refine`); al soltar una región, `src/world/lod/purga.gd`; nodos reciclados `src/core/pool.gd`.
 - Barras: 5 × 6 en `CharacterState` (`slot_at`, `action_at`), teclas `tecnica_7..30`; configuraciones `ConfigService`; daño por técnica `DamageLog`.
-- Umbrales (7 regiones fuera del continente, desde el mapa): `src/world/umbrales.gd` y `umbral_boss.gd`.
+- Mundo abierto (8 × 8 km, 11 zonas pegadas): `src/world/mundo/` (ver 05_mundo). Jefes de zona: `umbral_boss.gd`, `EnemyFactory.LORDS`. Pruebas: `test_mundo_abierto.gd` y `tests/mundo.gd` (lo cruza entero a pie, ~6 min).
 - Misiones de especialización: `tools/datos/historia/ramas/ramas.txt` → `historia.gd -- ramas`.
 - UI: kit en `src/ui/ui_kit.gd` + `ui2.gd`; hechas: menu carga hud inventario personaje grimorio banco_hechizos dialogo opciones pausa muerte ayuda. Texto largo: `wrap_label` (no `wrap`, choca con la función global).
 - Primera persona: clips en `assets/models/fp/brazos_anim.glb` (`tools/arte/brazos_anim.py`, lee las poses clave de `viewmodel_poses.gd`: si las cambiás, regeneralo); los lee `src/player/viewmodel_clips.gd`, nombres `<familia>__<clip>`.

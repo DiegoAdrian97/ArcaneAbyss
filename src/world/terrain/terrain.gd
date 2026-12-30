@@ -39,29 +39,44 @@ func build() -> void:
 	_built = true
 	var home := (get_parent() as Node3D).position if get_parent() is Region else Vector3.ZERO
 	var mat := MaterialLibrary.terrain_material(data.control_a, data.control_b, data.layers,
-		Vector2(home.x, home.z) - Vector2.ONE * ((data.size - 1) * 0.5 + 0.5), Vector2.ONE * data.size)
+		Vector2(home.x, home.z) - Vector2.ONE * ((data.size - 1) * 0.5 + 0.5), Vector2.ONE * data.size) if data.control_rect.size == Vector2.ZERO \
+		else MaterialLibrary.terrain_material(data.control_a, data.control_b, data.layers, data.control_rect.position, data.control_rect.size, data.cliff)
 	var n := (data.size - 1) / CHUNK
 	if not data.meshes.is_empty():
 		for level: Array in BLOCKS: # de mayor a menor: cada nodo cuelga del bloque que lo contiene
 			for z in range(0, n, level[0]):
 				for x in range(0, n, level[0]):
+					if _holed(x, z, level[0], n):
+						continue
 					_piece(TerrainBaker.block(data, x * CHUNK, z * CHUNK, level[0] * CHUNK, level[1]), mat, x, z, level[0], level[2], 0.0)
 	_side = n
 	_mat = mat
 	for i in data.meshes.size():
-		_coarse.append(_piece(data.meshes[i], mat, i % n, i / n, 1, 0.0, 0.0))
+		_coarse.append(null if data.meshes[i] == null else _piece(data.meshes[i], mat, i % n, i / n, 1, 0.0, 0.0))
 	var body := StaticBody3D.new()
 	body.collision_layer = 1
 	body.collision_mask = 0
 	var shape := HeightMapShape3D.new()
 	shape.map_width = data.size
 	shape.map_depth = data.size
-	shape.map_data = data.heights
+	shape.map_data = data.heights if data.solid.is_empty() else data.solid
 	var cs := CollisionShape3D.new()
 	cs.shape = shape
 	body.add_child(cs)
 	add_child(body)
-	add_child(_occluder())
+	if data.solid.is_empty():
+		add_child(_occluder())
+
+
+## ¿Ese bloque pisa una zona hecha a mano? Entonces no va, y sus trozos se dibujan sueltos.
+func _holed(x: int, z: int, side: int, n: int) -> bool:
+	if data.holes.is_empty():
+		return false
+	for dz in side:
+		for dx in side:
+			if data.holes[(z + dz) * n + x + dx]:
+				return true
+	return false
 
 
 func _piece(mesh: Mesh, mat: Material, x: int, z: int, side: int, begin: float, end: float) -> MeshInstance3D:
@@ -76,7 +91,7 @@ func _piece(mesh: Mesh, mat: Material, x: int, z: int, side: int, begin: float, 
 	if side > 1:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var up := side * 2
-	if up <= int(BLOCKS[0][0]):
+	if up <= int(BLOCKS[0][0]) and not _holed(x / up * up, z / up * up, up, (data.size - 1) / CHUNK):
 		mi.visibility_parent = NodePath("../T%d_%d_%d" % [up, x / up * up, z / up * up])
 	add_child(mi)
 	return mi
@@ -124,7 +139,7 @@ func refine(at: Vector3, next: Vector3) -> void:
 	for z in range(from.y, to.y + 1):
 		for x in range(from.x, to.x + 1):
 			var i := z * _side + x
-			if _fine.has(i):
+			if _fine.has(i) or _coarse[i] == null:
 				continue
 			var d := _centre(i).distance_to(way.call(_centre(i), here, there))
 			if d < FINE_IN:

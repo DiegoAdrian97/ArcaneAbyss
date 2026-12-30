@@ -6,7 +6,7 @@
 script = ExtResource("1_fmh8o")
 id = &"pantano_almas"
 display_name = "Pantano de las Almas"
-description = "Aguas malditas y espíritus entre los troncos."
+description = "Agua quieta al oeste. Árboles con jaulas, corros de ánimas y barcas sin dueño."
 half = 144.0
 level_min = 45
 level_max = 60

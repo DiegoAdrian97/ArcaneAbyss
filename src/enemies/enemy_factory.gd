@@ -34,6 +34,9 @@ static func level_for(base: int, sway: int = 0) -> int:
 		mine = mini(mine, land.level_max + OVER)
 	return clampi(maxi(base, mine), 1, Formulas.MAX_LEVEL)
 
+## Jefes de las zonas del mundo abierto (umbral_boss.gd).
+const LORDS: Array[StringName] = [&"titan_sepultado", &"guardian_tiempo", &"corazon_bosque", &"reina_reflejos", &"heraldo_eclipse", &"coleccionista_almas", &"arquitecto_vacio", &"gemelos_abismo"]
+
 ## opts: parent, state, group, uid, affixes (Array), elite (bool), summoned, alternate, arena_radius.
 static func spawn(id: StringName, level: int, pos: Vector3, opts: Dictionary = {}) -> Enemy:
 	var def := Database.get_def(&"enemy", id) as EnemyDefinition
@@ -134,7 +137,7 @@ static func default_parent() -> Node:
 	return tree.current_scene if tree.current_scene else tree.root
 
 static func _instance(def: EnemyDefinition) -> Enemy:
-	if def.id in preload("res://src/world/umbrales.gd").LORDS:
+	if def.id in LORDS:
 		return (load("res://src/world/umbral_boss.gd") as GDScript).new() as Enemy
 	match def.id:
 		&"devorador_estrellas": return (load("res://src/enemies/bosses/devorador.gd") as GDScript).new() as Enemy

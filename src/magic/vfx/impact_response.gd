@@ -63,7 +63,7 @@ func _on_land(at: Vector3) -> bool:
 	if not land.contains(at.x,at.z):
 		if not is_instance_valid(world.continent):
 			return false
-		land = world.continent.regions.get(Continent.at(at))
+		land = world.continent.under(at)
 		if not is_instance_valid(land):
 			return false
 	return absf(land.height_at(at.x,at.z)-at.y) < 0.25 and land.surface_at(at.x,at.z) != &"agua"

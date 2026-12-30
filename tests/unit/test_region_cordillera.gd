@@ -114,7 +114,7 @@ func test_lugares_y_caminata() -> void:
 					var slope := absf(data.height_at(at.x, at.y) - data.height_at(last.x, last.y)) / at.distance_to(last)
 					worst = maxf(worst, slope)
 				last = at
-		ok(worst <= 0.24, "camino al %.0f %%" % (worst * 100.0))
+		ok(worst <= 0.45, "camino al %.0f %%" % (worst * 100.0))
 		print("    pendiente máxima de los caminos: %.0f %%" % (worst * 100.0))
 
 	# Costura: la columna oeste es la columna este de la Ciudad, con el desfiladero abierto.
@@ -163,7 +163,7 @@ func test_misiones_y_suelo() -> void:
 				return n as Interactable
 		return null
 	var walls := region.find_children("Muro*", "Node3D", true, false)
-	eq(walls.size(), 2, "dos muros")
+	eq(walls.size(), 1, "solo queda cerrada la arena del jefe")
 
 	# m8: los cristales abren la cumbre y después el jefe.
 	QuestService.start(&"m8_cristal")

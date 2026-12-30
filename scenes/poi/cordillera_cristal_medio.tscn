@@ -17,63 +17,63 @@ shader_parameter/color = Color(0.65, 0.45, 1, 1)
 material = SubResource("ShaderMaterial_ustmc")
 size = Vector2(2.52, 45)
 
-[node name="CordilleraCristalMedio" type="Node3D" unique_id=958663327]
+[node name="CordilleraCristalMedio" type="Node3D" unique_id=1229287001]
 
-[node name="cristal_2" type="Area3D" parent="." unique_id=187913717]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2668152, -4)
+[node name="cristal_2" type="Area3D" parent="." unique_id=2120118485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26688385, -4)
 script = ExtResource("1_u3ucp")
 uid = &"cordillera/cristal_2"
 quest_id = &"cristal_afinar"
 
-[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=2097417792]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 26.766815, -4)
+[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=1994305390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 26.766884, -4)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_k8jts")
 
 [node name="cristal_gigante" parent="." unique_id=1400023908 instance=ExtResource("3_oe3bx")]
-transform = Transform3D(0.27972448, 0, 0.3524971, 0, 0.45, 0, -0.3524971, 0, 0.27972448, 4.721504, -0.8143937, -1.3284721)
+transform = Transform3D(0.27972448, 0, 0.3524971, 0, 0.45, 0, -0.3524971, 0, 0.27972448, 4.721504, -0.8142635, -1.3284721)
 
-[node name="cristal_gigante2" parent="." unique_id=1551573925 instance=ExtResource("3_oe3bx")]
-transform = Transform3D(-0.52426857, 0, 0.077733316, 0, 0.53, 0, -0.077733316, 0, -0.52426857, -8.696236, 0.38097492, -2.1904564)
+[node name="cristal_gigante2" parent="." unique_id=1467138918 instance=ExtResource("3_oe3bx")]
+transform = Transform3D(-0.52426857, 0, 0.077733316, 0, 0.53, 0, -0.077733316, 0, -0.52426857, -8.696236, 0.379983, -2.1904564)
 
-[node name="cristal_gigante3" parent="." unique_id=1476282893 instance=ExtResource("3_oe3bx")]
-transform = Transform3D(0.2242215, 0, -0.56729597, 0, 0.61, 0, 0.56729597, 0, 0.2242215, 2.940609, -0.8957825, -11.439949)
+[node name="cristal_gigante3" parent="." unique_id=2120907845 instance=ExtResource("3_oe3bx")]
+transform = Transform3D(0.2242215, 0, -0.56729597, 0, 0.61, 0, 0.56729597, 0, 0.2242215, 2.940609, -0.8954544, -11.439949)
 
-[node name="santuario_medio" type="Area3D" parent="." unique_id=95016365]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.032234, -2.2004166, 9.973583)
+[node name="santuario_medio" type="Area3D" parent="." unique_id=1192059287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.032234, -2.1993332, 9.973583)
 script = ExtResource("4_svxhx")
 shrine_name = "Santuario del Cristal Medio"
 uid = &"cordillera/santuario_medio"
 
-[node name="Zona_cristal_medio" type="Area3D" parent="." unique_id=695916048]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8704834, -2)
+[node name="Zona_cristal_medio" type="Area3D" parent="." unique_id=164026182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8704529, -2)
 script = ExtResource("5_hesv6")
 reach_id = &"cristal_medio"
 size = Vector3(24, 14, 24)
 title = "El Cristal Medio"
 
-[node name="Spawner_medio" type="Node3D" parent="." unique_id=426237438]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.2570038, -8)
+[node name="Spawner_medio" type="Node3D" parent="." unique_id=1632692362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.2571335, -8)
 script = ExtResource("6_37x2x")
 spawner_id = &"cordillera/medio"
 enemy_ids = Array[StringName]([&"hechicero_hielo", &"guardian_hielo"])
 level_min = 26
 level_max = 27
 
-[node name="recurso_mineral_38_-34" type="Area3D" parent="." unique_id=1133731239]
-transform = Transform3D(-0.26374483, 0, -0.9645925, 0, 1, 0, 0.9645925, 0, -0.26374483, 8.898693, -0.9330197, 4.0347443)
+[node name="recurso_mineral_38_-34" type="Area3D" parent="." unique_id=203453857]
+transform = Transform3D(-0.26374483, 0, -0.9645925, 0, 1, 0, 0.9645925, 0, -0.26374483, 8.898693, -0.93309927, 4.0347443)
 script = ExtResource("7_jnrc0")
 kind = "mineral"
 uid = &"cordillera/recurso_mineral_38_-34"
 
-[node name="recurso_mineral_19_-38" type="Area3D" parent="." unique_id=1742982419]
-transform = Transform3D(-0.19619352, 0, -0.9805652, 0, 1, 0, 0.9805652, 0, -0.19619352, -10.34363, -0.4822235, 1.7429008)
+[node name="recurso_mineral_19_-38" type="Area3D" parent="." unique_id=1066913884]
+transform = Transform3D(-0.19619352, 0, -0.9805652, 0, 1, 0, 0.9805652, 0, -0.19619352, -10.34363, -0.48191833, 1.7429008)
 script = ExtResource("7_jnrc0")
 kind = "mineral"
 uid = &"cordillera/recurso_mineral_19_-38"
 
-[node name="recurso_mineral_31_-52" type="Area3D" parent="." unique_id=119741970]
-transform = Transform3D(-0.053117525, 0, -0.99858826, 0, 1, 0, 0.99858826, 0, -0.053117525, 1.9303646, -0.49320984, -12.8293)
+[node name="recurso_mineral_31_-52" type="Area3D" parent="." unique_id=1968959974]
+transform = Transform3D(-0.053117525, 0, -0.99858826, 0, 1, 0, 0.99858826, 0, -0.053117525, 1.9303646, -0.49253845, -12.8293)
 script = ExtResource("7_jnrc0")
 kind = "mineral"
 uid = &"cordillera/recurso_mineral_31_-52"

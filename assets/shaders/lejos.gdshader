@@ -7,6 +7,9 @@ global uniform sampler2D g_ruido : filter_linear_mipmap, repeat_enable;
 global uniform vec4 g_niebla : source_color; // color de la niebla (Atmosphere)
 global uniform vec4 g_color_region : source_color; // a = fase de la estación
 
+uniform sampler2D mascara : filter_nearest, repeat_disable, hint_default_black; // donde ya hay suelo de verdad
+uniform vec4 mapa = vec4(0.0, 0.0, 1.0, 0.0);
+
 varying vec3 mundo;
 
 void vertex() {
@@ -14,6 +17,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (mapa.w > 0.5 && texture(mascara, (mundo.xz - mapa.xy) / mapa.z).r > 0.5) {
+		discard;
+	}
 	float agua = COLOR.a;
 	float grueso = texture(g_ruido, mundo.xz / 90.0).r;
 	float fino = texture(g_ruido, vec2(mundo.x + mundo.y * 0.6, mundo.z - mundo.y * 0.6) / 17.0).g;

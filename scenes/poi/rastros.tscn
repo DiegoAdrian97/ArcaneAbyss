@@ -5,17 +5,17 @@
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="3_1mfw3"]
 [ext_resource type="Script" path="res://src/world/build/siege.gd" id="4_3xy42"]
 
-[node name="Rastros" type="Node3D" unique_id=907540449]
+[node name="Rastros" type="Node3D" unique_id=67159488]
 
-[node name="fisura_valle_1" type="Area3D" parent="." unique_id=1414887160]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77, 10.963648, 10)
+[node name="fisura_valle_1" type="Area3D" parent="." unique_id=1064257642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77, 10.962206, 10)
 script = ExtResource("1_36bm6")
 look = "fisura"
 uid = &"valle/fisura_valle_1"
 quest_id = &"fisura_valle"
 
-[node name="Spawner_fisura_1" type="Node3D" parent="." unique_id=611191072]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76, 10.837047, 15)
+[node name="Spawner_fisura_1" type="Node3D" parent="." unique_id=1574344574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76, 10.843064, 15)
 script = ExtResource("2_7kr55")
 spawner_id = &"valle/fisura_1"
 enemy_ids = Array[StringName]([&"espectro", &"esbirro_oseo"])
@@ -25,15 +25,15 @@ elite_chance = 0.0
 radius = 5.0
 only_quest = &"v1_costuras"
 
-[node name="fisura_valle_2" type="Area3D" parent="." unique_id=2073288882]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 15.159741, -118)
+[node name="fisura_valle_2" type="Area3D" parent="." unique_id=2063259944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 15.167288, -118)
 script = ExtResource("1_36bm6")
 look = "fisura"
 uid = &"valle/fisura_valle_2"
 quest_id = &"fisura_valle"
 
-[node name="Spawner_fisura_2" type="Node3D" parent="." unique_id=1485049809]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 15.097692, -113)
+[node name="Spawner_fisura_2" type="Node3D" parent="." unique_id=1845396230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 15.104146, -113)
 script = ExtResource("2_7kr55")
 spawner_id = &"valle/fisura_2"
 enemy_ids = Array[StringName]([&"espectro", &"esbirro_oseo"])
@@ -43,15 +43,15 @@ elite_chance = 0.0
 radius = 5.0
 only_quest = &"v1_costuras"
 
-[node name="fisura_valle_3" type="Area3D" parent="." unique_id=1182127090]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 9.230581, 38)
+[node name="fisura_valle_3" type="Area3D" parent="." unique_id=1271145581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 9.2314625, 38)
 script = ExtResource("1_36bm6")
 look = "fisura"
 uid = &"valle/fisura_valle_3"
 quest_id = &"fisura_valle"
 
-[node name="Spawner_fisura_3" type="Node3D" parent="." unique_id=689053000]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 9.255539, 43)
+[node name="Spawner_fisura_3" type="Node3D" parent="." unique_id=1911577651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 9.250671, 43)
 script = ExtResource("2_7kr55")
 spawner_id = &"valle/fisura_3"
 enemy_ids = Array[StringName]([&"espectro", &"esbirro_oseo"])
@@ -61,8 +61,8 @@ elite_chance = 0.0
 radius = 5.0
 only_quest = &"v1_costuras"
 
-[node name="Spawner_cabeza_1" type="Node3D" parent="." unique_id=1221544824]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95, 15.594943, -118)
+[node name="Spawner_cabeza_1" type="Node3D" parent="." unique_id=466930616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95, 15.5943575, -118)
 script = ExtResource("2_7kr55")
 spawner_id = &"valle/cabeza_1"
 enemy_ids = Array[StringName]([&"guardian"])
@@ -73,8 +73,8 @@ elite_chance = 1.0
 radius = 2.0
 only_quest = &"v7_cabezas"
 
-[node name="Spawner_cabeza_1_banda" type="Node3D" parent="." unique_id=1128609572]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95, 15.594943, -118)
+[node name="Spawner_cabeza_1_banda" type="Node3D" parent="." unique_id=1362442327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95, 15.5943575, -118)
 script = ExtResource("2_7kr55")
 spawner_id = &"valle/cabeza_1_banda"
 enemy_ids = Array[StringName]([&"esbirro_oseo", &"hechicero"])
@@ -83,8 +83,8 @@ level_max = 13
 elite_chance = 0.0
 only_quest = &"v7_cabezas"
 
-[node name="Spawner_cabeza_2" type="Node3D" parent="." unique_id=1359108732]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 10.966176, 30)
+[node name="Spawner_cabeza_2" type="Node3D" parent="." unique_id=448513636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 10.986515, 30)
 script = ExtResource("2_7kr55")
 spawner_id = &"valle/cabeza_2"
 enemy_ids = Array[StringName]([&"invocador"])
@@ -95,8 +95,8 @@ elite_chance = 1.0
 radius = 2.0
 only_quest = &"v7_cabezas"
 
-[node name="Spawner_cabeza_2_banda" type="Node3D" parent="." unique_id=776631953]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 10.966176, 30)
+[node name="Spawner_cabeza_2_banda" type="Node3D" parent="." unique_id=1682131366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 10.986515, 30)
 script = ExtResource("2_7kr55")
 spawner_id = &"valle/cabeza_2_banda"
 enemy_ids = Array[StringName]([&"esbirro_oseo", &"hechicero"])
@@ -105,8 +105,8 @@ level_max = 13
 elite_chance = 0.0
 only_quest = &"v7_cabezas"
 
-[node name="Spawner_cabeza_3" type="Node3D" parent="." unique_id=1438169424]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140, 10.5164995, 140)
+[node name="Spawner_cabeza_3" type="Node3D" parent="." unique_id=767115620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140, 10.517907, 140)
 script = ExtResource("2_7kr55")
 spawner_id = &"valle/cabeza_3"
 enemy_ids = Array[StringName]([&"acechador"])
@@ -117,8 +117,8 @@ elite_chance = 1.0
 radius = 2.0
 only_quest = &"v7_cabezas"
 
-[node name="Spawner_cabeza_3_banda" type="Node3D" parent="." unique_id=1432730259]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140, 10.5164995, 140)
+[node name="Spawner_cabeza_3_banda" type="Node3D" parent="." unique_id=517859629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140, 10.517907, 140)
 script = ExtResource("2_7kr55")
 spawner_id = &"valle/cabeza_3_banda"
 enemy_ids = Array[StringName]([&"esbirro_oseo", &"hechicero"])
@@ -127,49 +127,49 @@ level_max = 13
 elite_chance = 0.0
 only_quest = &"v7_cabezas"
 
-[node name="inscripcion_ermita_1" type="Area3D" parent="." unique_id=1798324541]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.5, 5.9140806, 107.5)
+[node name="inscripcion_ermita_1" type="Area3D" parent="." unique_id=1789979328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.5, 5.9140587, 107.5)
 script = ExtResource("1_36bm6")
 look = "inscripcion"
 uid = &"valle/inscripcion_ermita_1"
 quest_id = &"inscripcion_ermita"
 
-[node name="inscripcion_ermita_2" type="Area3D" parent="." unique_id=1823453015]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184.5, 5.6035395, 114.5)
+[node name="inscripcion_ermita_2" type="Area3D" parent="." unique_id=725062631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184.5, 5.6035385, 114.5)
 script = ExtResource("1_36bm6")
 look = "inscripcion"
 uid = &"valle/inscripcion_ermita_2"
 quest_id = &"inscripcion_ermita"
 
-[node name="inscripcion_ermita_3" type="Area3D" parent="." unique_id=223684726]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186.5, 5.663523, 105.8)
+[node name="inscripcion_ermita_3" type="Area3D" parent="." unique_id=675689779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186.5, 5.6635222, 105.8)
 script = ExtResource("1_36bm6")
 look = "inscripcion"
 uid = &"valle/inscripcion_ermita_3"
 quest_id = &"inscripcion_ermita"
 
-[node name="altar_ermita" type="Area3D" parent="." unique_id=2126844558]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186.33968, 5.6919775, 110.00596)
+[node name="altar_ermita" type="Area3D" parent="." unique_id=454652489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186.33968, 5.691974, 110.00596)
 script = ExtResource("1_36bm6")
 look = "altar"
 uid = &"valle/altar_ermita"
 quest_id = &"altar_ermita"
 
-[node name="Zona_ermita_hundida" type="Area3D" parent="." unique_id=626124891]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185, 3.6278381, 110)
+[node name="Zona_ermita_hundida" type="Area3D" parent="." unique_id=679388131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185, 3.6278348, 110)
 script = ExtResource("3_1mfw3")
 reach_id = &"ermita_hundida"
 size = Vector3(24, 10, 20)
 title = "Ermita Hundida"
 
-[node name="badajo_mudo" type="Area3D" parent="." unique_id=716973792]
+[node name="badajo_mudo" type="Area3D" parent="." unique_id=1406788213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 21.036633, -155)
 script = ExtResource("1_36bm6")
 look = "badajo"
 uid = &"valle/badajo_mudo"
 quest_id = &"badajo_mudo"
 
-[node name="Spawner_campanero" type="Node3D" parent="." unique_id=1084116864]
+[node name="Spawner_campanero" type="Node3D" parent="." unique_id=2142577577]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 21.055763, -143)
 script = ExtResource("2_7kr55")
 spawner_id = &"valle/campanero"
@@ -181,28 +181,28 @@ elite_chance = 0.0
 radius = 2.0
 only_quest = &"v10_campanero"
 
-[node name="faro_rescoldo_1" type="Area3D" parent="." unique_id=214177585]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 10.774228, 147)
+[node name="faro_rescoldo_1" type="Area3D" parent="." unique_id=348648660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 10.774383, 147)
 script = ExtResource("1_36bm6")
 look = "faro"
 uid = &"valle/faro_rescoldo_1"
 quest_id = &"faro_rescoldo"
 
-[node name="faro_rescoldo_2" type="Area3D" parent="." unique_id=1578923264]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 10.197734, 140)
+[node name="faro_rescoldo_2" type="Area3D" parent="." unique_id=1615535757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 10.204381, 140)
 script = ExtResource("1_36bm6")
 look = "faro"
 uid = &"valle/faro_rescoldo_2"
 quest_id = &"faro_rescoldo"
 
-[node name="faro_rescoldo_3" type="Area3D" parent="." unique_id=874753778]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 10.918251, 206)
+[node name="faro_rescoldo_3" type="Area3D" parent="." unique_id=2020389614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 10.918088, 206)
 script = ExtResource("1_36bm6")
 look = "faro"
 uid = &"valle/faro_rescoldo_3"
 quest_id = &"faro_rescoldo"
 
-[node name="asedio_rescoldo" type="Area3D" parent="." unique_id=1355906854]
+[node name="asedio_rescoldo" type="Area3D" parent="." unique_id=1784788467]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 10.525486, 112.5)
 script = ExtResource("4_3xy42")
 waves = [["esbirro_oseo", "esbirro_oseo", "esbirro_oseo", "acechador"], ["acechador", "acechador", "hechicero", "hechicero"], ["guardian", "esbirro_oseo", "esbirro_oseo", "invocador"], ["guardian", "espectro", "espectro", "hechicero"]]
@@ -213,8 +213,8 @@ look = "alarma"
 uid = &"valle/asedio_rescoldo"
 quest_id = &"asedio_rescoldo"
 
-[node name="Spawner_primero" type="Node3D" parent="." unique_id=1583987803]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95, 12.012354, -29)
+[node name="Spawner_primero" type="Node3D" parent="." unique_id=759692055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95, 12.012355, -29)
 script = ExtResource("2_7kr55")
 spawner_id = &"valle/primero"
 enemy_ids = Array[StringName]([&"guardian_primero"])
@@ -225,8 +225,8 @@ elite_chance = 0.0
 radius = 2.0
 only_quest = &"v12_primero"
 
-[node name="Spawner_primero_corte" type="Node3D" parent="." unique_id=59153891]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95, 12.012354, -29)
+[node name="Spawner_primero_corte" type="Node3D" parent="." unique_id=1781443126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95, 12.012355, -29)
 script = ExtResource("2_7kr55")
 spawner_id = &"valle/primero_corte"
 enemy_ids = Array[StringName]([&"hechicero", &"invocador"])
@@ -236,8 +236,8 @@ elite_chance = 0.0
 radius = 9.0
 only_quest = &"v12_primero"
 
-[node name="corazon_fractura" type="Area3D" parent="." unique_id=1311039970]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93, 11.932981, -39)
+[node name="corazon_fractura" type="Area3D" parent="." unique_id=951510784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93, 11.9329815, -39)
 script = ExtResource("1_36bm6")
 look = "corazon"
 uid = &"valle/corazon_fractura"

@@ -8,9 +8,10 @@ signal quest_clicked(id: StringName)
 const UiMap := preload("res://src/ui/mapa.gd")
 ## Metres seen at zoom 1. Each region's own map covers its whole square.
 const SPAN := 512.0
-## The whole continent (tools/mundo/continente.py): x, z, width, height.
-const LAND := Rect2(-2240, -1728, 4480, 4480)
-const FAR := 0.215 ## zoom with all of it in view
+## The whole world (tools/mundo/mundo.py): x, z, width, height.
+const LAND := Rect2(MundoData.X0, MundoData.Z0, MundoData.LADO, MundoData.LADO)
+const FAR := 0.0625 ## zoom with all of it in view
+const Lugares := preload("res://src/world/mundo/lugares.gd")
 
 var focus: StringName
 ## Line written over the bottom of the map (why there is no mark, "Terminada").
@@ -38,6 +39,7 @@ var _manual := false
 var _press := Vector2.INF
 var _tween: Tween
 var _used: Array[Rect2] = []
+var _aloft := false
 
 func _init() -> void:
 	name = "lienzo"
@@ -54,9 +56,13 @@ func _ready() -> void:
 	var root: Node = world.level_root if is_instance_valid(world) else null
 	_dungeon = root.call(&"layout_map") if root and root.has_method(&"layout_map") else {}
 	_places = UiMap.places(root)
-	if _dungeon.is_empty() and not GameSession.world.region in preload("res://src/world/umbrales.gd").IDS:
-		_sheet("continente", LAND)
+	_aloft = GameSession.world.region == &"abismo"
+	if _dungeon.is_empty():
+		if not _aloft: # el Abismo flota arriba de otra tierra: se mira solo
+			_sheet("continente", LAND)
 		for def in Continent.built():
+			if (def.id == &"abismo") != _aloft:
+				continue
 			_sheet(def.id, Rect2(def.origin.x - def.half, def.origin.z - def.half, def.half * 2.0, def.half * 2.0))
 	refresh()
 
@@ -213,22 +219,7 @@ func _draw() -> void:
 	for sheet: Array in _sheets:
 		var area: Rect2 = sheet[1]
 		draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false, Color.WHITE if area.size.x < LAND.size.x else Color(0.62, 0.62, 0.6))
-	if _dungeon.is_empty() and GameSession.world.region in preload("res://src/world/umbrales.gd").IDS:
-		var id := GameSession.world.region
-		var ix := preload("res://src/world/umbrales.gd").IDS.find(id)
-		var shade := Color(preload("res://src/world/umbrales.gd").HUES[ix])
-		if ix == 3:
-			for center_at: Vector2 in [Vector2(0,72), Vector2.ZERO, Vector2(0,-72), Vector2(64,0), Vector2(-64,0)]:
-				draw_line(_to_px(Vector2.ZERO),_to_px(center_at),shade,3)
-				draw_circle(_to_px(center_at), (27 if center_at.x==0 else 15)*s,shade.darkened(0.6))
-		else:
-			draw_rect(Rect2(_to_px(Vector2(-108,-108)),Vector2(228,216)*s),shade.darkened(0.7))
-			_label(_to_px(Vector2(56,80)),8, "Ruinas", UiKit.BONE,true)
-		var boss := Database.get_def(&"enemy",preload("res://src/world/umbrales.gd").LORDS[ix]) as EnemyDefinition
-		_label(_to_px(Vector2(0,-75)),8,boss.display_name,UiKit.BRASS,true)
-		if ix == 6:
-			_label(_to_px(Vector2(-73,12)),8,"Los Gemelos del Abismo",UiKit.BRASS,true)
-	elif _sheets.is_empty() and _dungeon.is_empty():
+	if _sheets.is_empty() and _dungeon.is_empty():
 		_label(size / 2.0, 20.0, "Nadie dibujó este lugar.", UiKit.ASH, true)
 	for r: Dictionary in _dungeon.get("rooms", []):
 		var rect := Rect2(_to_px(Vector2(r.rect.position) * RoomTemplate.CELL), Vector2(r.rect.size) * RoomTemplate.CELL * s).grow(-2)
@@ -256,15 +247,25 @@ func _draw() -> void:
 
 	if _dungeon.is_empty():
 		for sh: Dictionary in Shrine.travel_list():
-			if s > 0.6:
-				UiGlyphs.mark(self, &"santuario", _to_px(Vector2(sh.pos.x, sh.pos.z)), 10.0)
+			if (sh.pos.y > Continent.SKY) == _aloft:
+				UiGlyphs.mark(self, &"santuario", _to_px(Vector2(sh.pos.x, sh.pos.z)), 10.0 if s > 0.4 else 7.0)
 	var pois: Array[Dictionary] = []
 	for id: StringName in _places:
 		var m: Dictionary = _places[id]
-		if s > 0.6 and m.poi and GameSession.world.pois.has(id) and not marks.any(func(q: Dictionary) -> bool: return q.pos.distance_to(m.pos) < 3.0):
+		if s > 0.6 and m.poi and GameSession.world.pois.has(id) and not (m.node as Node).get_parent().has_meta(&"lugar") and not marks.any(func(q: Dictionary) -> bool: return q.pos.distance_to(m.pos) < 3.0):
 			UiGlyphs.mark(self, &"lugar", _to_px(m.pos), 8.0)
 			_occupy(_to_px(m.pos), 8.0)
 			pois.append(m)
+
+	if _dungeon.is_empty() and not _aloft and s > 0.14: # lo descubierto en el mundo abierto, esté armado o no
+		var view := Rect2(Vector2.ZERO, size).grow(10)
+		for p: Dictionary in Mundo.info().lugares:
+			var at := _to_px(Vector2(p.x, p.z))
+			if view.has_point(at) and GameSession.world.pois.has(StringName(Lugares.ficha(p))):
+				UiGlyphs.mark(self, &"lugar", at, 8.0 if s > 0.6 else 5.0)
+				if s > 0.6:
+					_occupy(at, 8.0)
+					pois.append({"pos": Vector2(p.x, p.z), "name": Lugares.titulo(p)})
 
 	# Primero las apagadas: la enfocada queda arriba.
 	for i in range(marks.size() - 1, -1, -1):
@@ -288,17 +289,18 @@ func _draw() -> void:
 		var p := _player().global_position
 		UiGlyphs.mark(self, &"vos", _to_px(Vector2(p.x, p.z)), 11.0, _player().global_rotation.y)
 
-	if zoom < 0.9 and _dungeon.is_empty(): # de lejos se leen las tierras, no los lugares
-		for def: RegionDefinition in Database.all(&"region"):
-			if def.scene_path != "":
-				_label(_to_px(Vector2(def.origin.x, def.origin.z)), 0.0, UiKit.REGION_NAMES.get(def.id, def.display_name),
-					UiKit.BONE if ResourceLoader.exists(def.scene_path) else UiKit.ASH, true)
+	if zoom < 0.6 and _dungeon.is_empty() and not _aloft: # de lejos se leen las tierras, no los lugares
+		var level := GameSession.character.level
+		for id: StringName in Mundo.centros():
+			var def := Database.get_def(&"region", id) as RegionDefinition
+			var text: String = UiKit.REGION_NAMES.get(id, def.display_name)
+			_label(_to_px(Mundo.centros()[id]), 0.0, text + ("" if level >= def.level_min else " · Nv. %d" % def.level_min), UiKit.BONE if level >= def.level_min else UiKit.ASH, true)
 	# Etiquetas, por importancia: la enfocada, las demás misiones, los lugares.
 	for m: Dictionary in marks:
 		if focus == &"" or m.quest == focus:
 			var color := UiKit.FRACTURE.lightened(0.35) if m.kind == &"mision" else UiGlyphs.QUEST_GOLD
 			_label(_to_px(m.pos), 36.0 if not ring.is_empty() and m == ring else 14.0, m.label, Color(color, 0.75 if m.later else 1.0), m.quest == focus and not m.later)
-	if _dungeon.is_empty():
+	if _dungeon.is_empty() and not _aloft and s > 0.3:
 		var valley := Continent.origin_of(&"valle")
 		var woods := _to_px(Vector2(valley.x-136,valley.z-196))
 		draw_circle(woods,94.0*s,Color(0.3,0.8,0.76,0.13))

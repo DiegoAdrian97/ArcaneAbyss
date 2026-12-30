@@ -40,6 +40,7 @@ var ambience: AudioStreamPlayer3D
 var rng := RandomNumberGenerator.new()
 var fire_cd := 0.0
 var weather_slot := -1
+var _weather_zone := &""
 const FORECAST := [
 	[&"despejado", &"lluvia", &"despejado", &"tormenta", &"niebla"],
 	[&"despejado", &"despejado", &"tormenta", &"despejado", &"despejado"],
@@ -47,21 +48,27 @@ const FORECAST := [
 	[&"nieve", &"despejado", &"niebla", &"nieve", &"despejado"]
 ]
 
+## Lo que en el valle es lluvia, en otra zona cae distinto.
+const LOCAL := {
+	&"cordillera": {&"tormenta": &"ventisca", &"lluvia": &"nieve"}, &"cumbres_eternas": {&"tormenta": &"ventisca", &"lluvia": &"nieve"},
+	&"desierto_cristal": {&"tormenta": &"ceniza", &"lluvia": &"despejado", &"nieve": &"despejado"},
+	&"calcinadas": {&"tormenta": &"ceniza", &"lluvia": &"ceniza", &"nieve": &"ceniza"},
+	&"dimension_vacio": {&"tormenta": &"ceniza", &"lluvia": &"niebla", &"nieve": &"niebla"},
+	&"archipielago": {&"tormenta": &"lluvia", &"nieve": &"despejado"}, &"sumergido": {&"nieve": &"lluvia"}, &"pantano_almas": {&"nieve": &"niebla"},
+}
+
 func _seasonal_weather(land: Region) -> void:
 	var w := GameSession.world
 	var slot := w.day * 4 + floori(w.hour / 6.0)
-	if slot == weather_slot and current_region == land.region_id:
+	if slot == weather_slot and _weather_zone == w.region:
 		return
 	weather_slot = slot
+	_weather_zone = w.region
 	if land.clima != &"" or land.region_id == &"abismo":
 		return
 	var season := floori((w.day - 1) / 7.0) % 4
 	var weather: StringName = FORECAST[season][slot % 5]
-	if land.region_id == &"cordillera":
-		if weather == &"tormenta":
-			weather = &"ventisca"
-		elif weather == &"lluvia":
-			weather = &"nieve"
+	weather = (LOCAL.get(GameSession.world.region, {}) as Dictionary).get(weather, weather)
 	if weather != w.forecast:
 		w.weather = weather
 		EventBus.weather_changed.emit(w.weather)
@@ -143,18 +150,23 @@ func _physics_process(delta: float) -> void:
 	if not land.contains(at.x, at.z):
 		return
 	var w := GameSession.world
-	_contract(land, p, _since)
+	var hand := land if not land is Sector else null # lo que está escrito para una zona a mano
+	if hand:
+		_contract(hand, p, _since)
+	elif is_instance_valid(stage):
+		_stop_job()
 	_since = 0.0
 	_seasonal_weather(land)
-	if QuestService.tutorial_done():
+	if hand and QuestService.tutorial_done():
 		_woods(land,p)
 		_hunt(land,p)
-	if current_region != land.region_id or dark != Lantern.is_night(w.hour):
+	if current_region != w.region or dark != Lantern.is_night(w.hour):
 		dark = Lantern.is_night(w.hour)
-		current_region = land.region_id
+		current_region = w.region
 		if is_instance_valid(ambience):
 			ambience.queue_free()
-		var sound: StringName = {&"marjal": &"pantano", &"cordillera": &"montana", &"ciudad": &"ciudad", &"abismo": &"abismo"}.get(current_region, &"bosque_noche" if Lantern.is_night(w.hour) else &"bosque_dia")
+		var sound: StringName = {&"marjal": &"pantano", &"cordillera": &"montana", &"ciudad": &"ciudad", &"abismo": &"abismo", &"pantano_almas": &"pantano", &"sumergido": &"pantano",
+			&"cumbres_eternas": &"montana", &"archipielago": &"montana", &"desierto_cristal": &"montana", &"calcinadas": &"abismo", &"dimension_vacio": &"abismo"}.get(current_region, &"bosque_noche" if Lantern.is_night(w.hour) else &"bosque_dia")
 		ambience = AudioService.loop(sound, self) as AudioStreamPlayer3D
 		if ambience:
 			ambience.volume_db = -12.0
@@ -204,6 +216,10 @@ func _physics_process(delta: float) -> void:
 			for j in 2:
 				var spot := EnemyFx.ground_point(get_world_3d(), center + Vector3.RIGHT * j * 2.0)
 				var pair: Array = {
+					&"desierto_cristal": [&"escarabajo_vidrio", &"bandolero"], &"cumbres_eternas": [&"quebrantahielo", &"acechador_hielo"],
+					&"pantano_almas": [&"anima_lodo", &"acechador_pantano"], &"archipielago": [&"velero_nubes", &"espectro"],
+					&"calcinadas": [&"sabueso_magma", &"toro_ceniza"], &"sumergido": [&"oraculo_arrecife", &"esbirro_oseo_pantano"],
+					&"dimension_vacio": [&"fractura_viva", &"acechador_vacio"],
 					&"ciudad": [&"alabardero_laton", &"bobinador"],
 					&"marjal": [&"acechador_pantano", &"esbirro_oseo_pantano"],
 					&"cordillera": [&"acechador_hielo", &"hechicero_hielo"],

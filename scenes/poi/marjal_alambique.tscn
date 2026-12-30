@@ -88,44 +88,44 @@ billboard_mode = 3
 material = SubResource("StandardMaterial3D_opxwc")
 size = Vector2(1.2, 1.2)
 
-[node name="MarjalAlambique" type="Node3D" unique_id=1088583465]
+[node name="MarjalAlambique" type="Node3D" unique_id=212244825]
 
-[node name="puente_alambique" parent="." unique_id=1705468313 instance=ExtResource("1_poeal")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.028752327, -2)
+[node name="puente_alambique" parent="." unique_id=2030643903 instance=ExtResource("1_poeal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.02875328, -2)
 
 [node name="galpon" parent="." unique_id=1935871957 instance=ExtResource("2_0auq2")]
-transform = Transform3D(0.11313708, 0, 0.79195964, 0, 0.8, 0, -0.79195964, 0, 0.11313708, 7, 0.048635483, 1)
+transform = Transform3D(0.11313708, 0, 0.79195964, 0, 0.8, 0, -0.79195964, 0, 0.11313708, 7, 0.04857254, 1)
 
 [node name="barril" parent="." unique_id=1447486172 instance=ExtResource("3_aq07l")]
-transform = Transform3D(0.44721356, 0, -0.89442724, 0, 1, 0, 0.89442724, 0, 0.44721356, -4.982132, -0.08256132, 3.5751038)
+transform = Transform3D(0.44721356, 0, -0.89442724, 0, 1, 0, 0.89442724, 0, 0.44721356, -4.982132, -0.08260787, 3.5751038)
 
-[node name="barril2" parent="." unique_id=2007429228 instance=ExtResource("3_aq07l")]
-transform = Transform3D(0.6139406, 0, -0.78935224, 0, 1, 0, 0.78935224, 0, 0.6139406, -5.268265, -0.06524947, 4.288452)
+[node name="barril2" parent="." unique_id=2018193641 instance=ExtResource("3_aq07l")]
+transform = Transform3D(0.6139406, 0, -0.78935224, 0, 1, 0, 0.78935224, 0, 0.6139406, -5.268265, -0.065304406, 4.288452)
 
 [node name="mesa_alquimia" parent="." unique_id=1977426339 instance=ExtResource("4_laotc")]
-transform = Transform3D(0.9284767, 0, 0.37139067, 0, 1, 0, -0.37139067, 0, 0.9284767, 2, 0.09845734, 5)
+transform = Transform3D(0.9284767, 0, 0.37139067, 0, 1, 0, -0.37139067, 0, 0.9284767, 2, 0.09846401, 5)
 
 [node name="lena" parent="." unique_id=324538190 instance=ExtResource("5_03ot0")]
-transform = Transform3D(-0.6401844, 0, -0.76822126, 0, 1, 0, 0.76822126, 0, -0.6401844, -6, -0.0018291473, -5)
+transform = Transform3D(-0.6401844, 0, -0.76822126, 0, 1, 0, 0.76822126, 0, -0.6401844, -6, -0.0018234253, -5)
 
 [node name="fogata" parent="." unique_id=1651407241 instance=ExtResource("6_4guee")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.805172, -0.031589113, 2.3129044)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.805172, -0.03160181, 2.3129044)
 
-[node name="Llama" type="Node3D" parent="." unique_id=1900391350]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.025773048, 1.199997)
+[node name="Llama" type="Node3D" parent="." unique_id=609708138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.0257864, 1.199997)
 script = ExtResource("7_x0ycn")
 size = 1.2
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1971290130]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.0742264, 1.199997)
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1020724768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.074213, 1.199997)
 light_color = Color(1, 0.55, 0.22, 1)
 light_energy = 3.0
 omni_range = 14.0
 script = ExtResource("8_i0led")
 parpadeo = 0.14
 
-[node name="Humo" type="GPUParticles3D" parent="." unique_id=676887548]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.0742264, 1.199997)
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=49218293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.074213, 1.199997)
 cast_shadow = 0
 visibility_range_end = 320.0
 amount = 16
@@ -135,18 +135,18 @@ visibility_aabb = AABB(-12, -2, -12, 24, 34, 24)
 process_material = SubResource("ParticleProcessMaterial_v2o2q")
 draw_pass_1 = SubResource("QuadMesh_bao1c")
 
-[node name="reparar_alambique" type="Area3D" parent="." unique_id=343614182]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2227402, -0.016742706, -0.48098755)
+[node name="reparar_alambique" type="Area3D" parent="." unique_id=1070818543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2227402, -0.016742595, -0.48098755)
 script = ExtResource("9_hop88")
 label = "Colocar el serpentín"
 look = "torno"
 uid = &"marjal/reparar_alambique"
 quest_id = &"reparar_alambique"
 
-[node name="Humo2" type="Node3D" parent="." unique_id=2017668306]
+[node name="Humo2" type="Node3D" parent="." unique_id=783125417]
 
-[node name="Humo" type="GPUParticles3D" parent="Humo2" unique_id=756763754]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 3.9712477, -2)
+[node name="Humo" type="GPUParticles3D" parent="Humo2" unique_id=678896894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 3.9712467, -2)
 cast_shadow = 0
 visibility_range_end = 320.0
 amount = 20
@@ -156,32 +156,32 @@ visibility_aabb = AABB(-12, -2, -12, 24, 34, 24)
 process_material = SubResource("ParticleProcessMaterial_rlavu")
 draw_pass_1 = SubResource("QuadMesh_p0tb2")
 
-[node name="Switch_alambique" type="Node" parent="." unique_id=40375951]
+[node name="Switch_alambique" type="Node" parent="." unique_id=929489124]
 script = ExtResource("10_tflje")
 flag = &"alambique_humea"
 shown_when_true = Array[NodePath]([NodePath("../Humo")])
 
-[node name="nota_13" type="Area3D" parent="." unique_id=189137954]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5999985, 0.11119938, 3)
+[node name="nota_13" type="Area3D" parent="." unique_id=1900748343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5999985, 0.111206055, 3)
 script = ExtResource("11_axvtj")
 dialogue_id = &"nota_13"
 uid = &"marjal/nota_13"
 
-[node name="santuario_alambique" type="Area3D" parent="." unique_id=1500984128]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.3094902, -14)
+[node name="santuario_alambique" type="Area3D" parent="." unique_id=1938380678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.3077526, -14)
 script = ExtResource("12_1yflt")
 shrine_name = "Santuario del Alambique"
 uid = &"marjal/santuario_alambique"
 
-[node name="Zona_alambique_marjal" type="Area3D" parent="." unique_id=1950099035]
+[node name="Zona_alambique_marjal" type="Area3D" parent="." unique_id=2044653506]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("13_6crqd")
 reach_id = &"alambique_marjal"
 size = Vector3(26, 10, 26)
 title = "Alambique de Mara"
 
-[node name="Spawner_alambique" type="Node3D" parent="." unique_id=1878605034]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.019631386, -8)
+[node name="Spawner_alambique" type="Node3D" parent="." unique_id=1207583665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.01966095, -8)
 script = ExtResource("14_21886")
 spawner_id = &"marjal/alambique"
 enemy_ids = Array[StringName]([&"espectro_pantano"])

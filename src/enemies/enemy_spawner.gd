@@ -39,7 +39,7 @@ func _wild() -> bool:
 	for prefix: String in ["valle/bosque_", "valle/confin_", "ciudad/afueras_", "ciudad/lejos_"]:
 		if String(spawner_id).begins_with(prefix):
 			return true
-	return false
+	return String(spawner_id).contains("/suelta_") # las patrullas del mundo abierto
 
 # Conservar los puestos originales para persistencia y para reponer los objetivos de misión.
 const CITY := {

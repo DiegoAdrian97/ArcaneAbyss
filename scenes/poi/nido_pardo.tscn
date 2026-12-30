@@ -71,86 +71,86 @@ _surfaces = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_vi4pt"]
 size = Vector3(2.5600002, 3.3279998, 2.5600002)
 
-[node name="NidoPardo" type="Node3D" unique_id=168419206]
+[node name="NidoPardo" type="Node3D" unique_id=1939762440]
 
-[node name="pluma_grifo_1" type="Area3D" parent="." unique_id=1593598833]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, -3.7835503, 25)
+[node name="pluma_grifo_1" type="Area3D" parent="." unique_id=818930118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, -3.7884598, 25)
 script = ExtResource("1_rkqpk")
 look = "pluma"
 uid = &"valle/pluma_grifo_1"
 quest_id = &"pluma_grifo"
 
-[node name="pluma_grifo_2" type="Area3D" parent="." unique_id=1185114365]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.4215775, 25)
+[node name="pluma_grifo_2" type="Area3D" parent="." unique_id=1927930204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -2.1199226, 25)
 script = ExtResource("1_rkqpk")
 look = "pluma"
 uid = &"valle/pluma_grifo_2"
 quest_id = &"pluma_grifo"
 
-[node name="pluma_grifo_3" type="Area3D" parent="." unique_id=1016076021]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -3.778984, 11)
+[node name="pluma_grifo_3" type="Area3D" parent="." unique_id=1218212958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -2.1107922, 11)
 script = ExtResource("1_rkqpk")
 look = "pluma"
 uid = &"valle/pluma_grifo_3"
 quest_id = &"pluma_grifo"
 
-[node name="Roca" type="Node3D" parent="." unique_id=188340133]
+[node name="Roca" type="Node3D" parent="." unique_id=1975137488]
 transform = Transform3D(-0.99997586, 0, 0.0069454666, 0, 1, 0, -0.0069454666, 0, -0.99997586, -10, 1.2925892, 3)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca" unique_id=1155537228]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca" unique_id=1456770613]
 mesh = SubResource("ArrayMesh_l2sg3")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca" unique_id=137771206]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca" unique_id=897058313]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.6, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca/StaticBody3D" unique_id=2144023551]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca/StaticBody3D" unique_id=1679777485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6000001, 0)
 shape = SubResource("BoxShape3D_mh38e")
 
-[node name="Roca2" type="Node3D" parent="." unique_id=1782984491]
+[node name="Roca2" type="Node3D" parent="." unique_id=788533584]
 transform = Transform3D(-0.8310668, 0, -0.5561726, 0, 1, 0, 0.5561726, 0, -0.8310668, -9, 1.0557499, -6)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca2" unique_id=1143108590]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca2" unique_id=1640601132]
 mesh = SubResource("ArrayMesh_03u7p")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca2" unique_id=1654120204]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca2" unique_id=1379311543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.184, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca2/StaticBody3D" unique_id=1671746766]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca2/StaticBody3D" unique_id=447694229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.184, 0)
 shape = SubResource("BoxShape3D_iodl3")
 
-[node name="Roca3" type="Node3D" parent="." unique_id=1502490093]
+[node name="Roca3" type="Node3D" parent="." unique_id=683405693]
 transform = Transform3D(0.59198, 0, 0.80595267, 0, 1, 0, -0.80595267, 0, 0.59198, -3, 1.2168636, -11)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca3" unique_id=762183156]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca3" unique_id=785868863]
 mesh = SubResource("ArrayMesh_foepu")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca3" unique_id=469245456]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca3" unique_id=1705414483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.392, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca3/StaticBody3D" unique_id=916761722]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca3/StaticBody3D" unique_id=1958142277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.392, 0)
 shape = SubResource("BoxShape3D_ong8k")
 
-[node name="Roca4" type="Node3D" parent="." unique_id=349414023]
+[node name="Roca4" type="Node3D" parent="." unique_id=1391816139]
 transform = Transform3D(-0.34370744, 0, -0.9390768, 0, 1, 0, 0.9390768, 0, -0.34370744, 5.5, 0.86283493, -10.5)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca4" unique_id=1715793549]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca4" unique_id=679384421]
 mesh = SubResource("ArrayMesh_pka61")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Roca4" unique_id=525254863]
+[node name="StaticBody3D" type="StaticBody3D" parent="Roca4" unique_id=1362296765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6639999, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca4/StaticBody3D" unique_id=442997202]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roca4/StaticBody3D" unique_id=578161189]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6639999, 0)
 shape = SubResource("BoxShape3D_vi4pt")
 
-[node name="nido_grifo" type="Area3D" parent="." unique_id=145252419]
+[node name="nido_grifo" type="Area3D" parent="." unique_id=2128929627]
 script = ExtResource("2_po1q7")
 waves = [["bandolero", "bandolero"], ["bandolero", "bandolero", "hechicero"], ["bruto_camino", "bandolero", "bandolero"]]
 level = 20
@@ -159,14 +159,14 @@ look = "nido"
 uid = &"valle/nido_grifo"
 quest_id = &"nido_grifo"
 
-[node name="heraldo_nido" type="Area3D" parent="." unique_id=566546555]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.048444748, 4.5)
+[node name="heraldo_nido" type="Area3D" parent="." unique_id=1080335779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.06832123, 4.5)
 script = ExtResource("1_rkqpk")
 look = "grifo"
 uid = &"valle/heraldo_nido"
 quest_id = &"heraldo_nido"
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=481073555 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=255663681 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
 light_color = Color(1, 0.82, 0.5, 1)
 light_energy = 1.6
@@ -175,7 +175,7 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="Zona_nido_alto" type="Area3D" parent="." unique_id=2122706576]
+[node name="Zona_nido_alto" type="Area3D" parent="." unique_id=1985500333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("3_rhmu1")
 reach_id = &"nido_alto"

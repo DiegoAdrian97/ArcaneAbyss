@@ -1,0 +1,168 @@
+extends "res://tests/test_case.gd"
+## El mundo abierto: zonas pegadas, sin murallas, y una sola que obliga a volar.
+
+const ZONAS: Array[StringName] = [&"desierto_cristal", &"cumbres_eternas", &"pantano_almas", &"archipielago", &"calcinadas", &"sumergido", &"dimension_vacio"]
+const Lugares := preload("res://src/world/mundo/lugares.gd")
+
+
+func test_datos_de_las_zonas() -> void:
+	for id in ZONAS:
+		var def := Database.get_def(&"region", id) as RegionDefinition
+		ok(def != null and def.level_min < def.level_max, "%s: región" % id)
+		ok(Database.get_def(&"loot", id) != null, "%s: botín" % id)
+		ok(ResourceLoader.exists("res://data/region_ambiente/%s.tres" % id), "%s: ambiente" % id)
+		var here: Array = Mundo.info().lugares.filter(func(p: Dictionary) -> bool: return p.b == String(id))
+		ok(here.any(func(p: Dictionary) -> bool: return p.t == "santuario"), "%s: santuario" % id)
+		ok(here.any(func(p: Dictionary) -> bool: return p.t == "jefe"), "%s: jefe" % id)
+		ok(Continent.at(Mundo.puerta(id)) == id, "%s: se llega adentro" % id)
+	for id: StringName in Lugares.GENTE:
+		for e: String in Lugares.GENTE[id]:
+			ok(Database.get_def(&"enemy", StringName(e)) != null, "%s: %s" % [id, e])
+	for id: StringName in EnemyFactory.LORDS:
+		var lord := Database.get_def(&"enemy", id) as EnemyDefinition
+		for a: Dictionary in lord.attacks: # con una forma que no existe el golpe se anuncia pero nunca pega
+			ok(StringName(a.shape) in [&"arc", &"area", &"nova"], "%s: %s" % [id, a.shape])
+			ok(a.shape != &"nova" or float(a.range) <= float(a.radius) + 0.5, "%s: la onda llega a quien la dispara" % id)
+		ok(lord != null and lord.boss and ResourceLoader.exists(lord.scene_path), "%s: jefe con cuerpo" % id)
+		ok(String(id) in Lugares.JEFES.values(), "%s: tiene su lugar" % id)
+
+
+## Inunda el mapa desde el valle por donde se puede caminar: se llega a todos los jefes menos al del archipiélago.
+func test_se_llega_a_pie_a_todas_menos_una() -> void:
+	const PASO := 8
+	const N := 1024
+	var d := Mundo.datos()
+	var h := PackedFloat32Array()
+	var ok_ := PackedByteArray()
+	h.resize(N * N)
+	ok_.resize(N * N)
+	for z in N:
+		for x in N:
+			var i := z * N + x
+			h[i] = d.y_de(z * 2 * MundoData.N + x * 2)
+			var wx := MundoData.X0 + x * PASO
+			var wz := MundoData.Z0 + z * PASO
+			ok_[i] = int(d.agua_en(wx, wz) - h[i] < 1.6) # Mundo.HONDO
+	var seen := PackedByteArray()
+	seen.resize(N * N)
+	var at: Callable = func(x: float, z: float) -> int: return int((z - MundoData.Z0) / PASO) * N + int((x - MundoData.X0) / PASO)
+	var queue := PackedInt32Array([at.call(0, 300)])
+	seen[queue[0]] = 1
+	var head := 0
+	while head < queue.size():
+		var i := queue[head]
+		head += 1
+		for step: int in [1, -1, N, -N]:
+			var j := i + step
+			if j < 0 or j >= N * N or seen[j] or not ok_[j] or absf(h[j] - h[i]) > PASO * 0.95:
+				continue
+			seen[j] = 1
+			queue.append(j)
+	for p: Dictionary in Mundo.info().lugares:
+		if p.t in ["jefe", "santuario"]:
+			var reached: bool = seen[at.call(p.x, p.z)] == 1
+			eq(reached, p.b != "archipielago", "%s de %s en %d, %d" % [p.t, p.b, p.x, p.z])
+	print("    a pie se llega al %.1f %% del mapa" % (100.0 * queue.size() / (N * N)))
+
+
+func _armar(x: float, z: float) -> Sector:
+	for species: String in Vegetation.SPECIES:
+		Vegetation.model(species)
+	return Sector.armar(Mundo.datos(), Mundo.clave(x, z))
+
+
+func test_vecinos_sin_escalon() -> void:
+	for q: Vector2 in [Vector2(-1500, -700), Vector2(3000, 1100), Vector2(0, 3500)]:
+		var a := _armar(q.x, q.y)
+		var b := _armar(q.x + 256.0, q.y)
+		var worst := 0.0
+		var edge := a.position.x + 128.0
+		for i in range(-128, 129, 2):
+			worst = maxf(worst, absf(a.height_at(edge, a.position.z + i) - b.height_at(edge, a.position.z + i)))
+		ok(worst < 0.02, "escalón de %.3f m entre sectores en %s" % [worst, q])
+		a.free()
+		b.free()
+
+
+## Todo el contorno de cada zona a mano, metro a metro: el suelo de afuera empieza justo donde termina el de adentro.
+func test_contorno_de_las_zonas_a_mano() -> void:
+	var made: Dictionary[Vector2i, Sector] = {}
+	for id in Sector.MANO:
+		var q := Sector.MANO[id]
+		var land := load("res://assets/regions/%s/altura.res" % id) as TerrainData
+		var worst := 0.0
+		var steep := 0
+		var total := 0
+		for i in range(-int(q.z) + 4, int(q.z) - 3, 6):
+			for side: Vector2 in [Vector2(-1, 0), Vector2(1, 0), Vector2(0, -1), Vector2(0, 1)]:
+				var edge := side * q.z + side.orthogonal() * i
+				var world := edge + Vector2(q.x, q.y)
+				if Sector.hasta_mano(world.x + side.x * 2.0, world.y + side.y * 2.0)[0] <= 0.0:
+					continue # del otro lado hay otra zona a mano
+				var k := Mundo.clave(world.x + side.x * 2.0, world.y + side.y * 2.0)
+				if not made.has(k):
+					made[k] = _armar(world.x + side.x * 2.0, world.y + side.y * 2.0)
+				var s := made[k]
+				var inside := land.height_at(edge.x, edge.y)
+				worst = maxf(worst, absf(s.height_at(world.x, world.y) - inside))
+				var out := s.height_at(world.x + side.x * 24.0, world.y + side.y * 24.0) if s.contains(world.x + side.x * 24.0, world.y + side.y * 24.0) else inside
+				total += 1
+				steep += int(absf(out - inside) > 22.0)
+		ok(worst < 0.05, "%s: escalón de %.2f m en el borde" % [id, worst])
+		ok(steep < total * 0.12, "%s: %d de %d puntos del borde siguen siendo pared" % [id, steep, total])
+		print("    %s: costura %.3f m, paredes %d/%d" % [id, worst, steep, total])
+	for s: Sector in made.values():
+		s.free()
+
+
+## Cada tipo de lugar se arma, con todos sus modelos y sin repetir identificadores.
+func test_todos_los_lugares() -> void:
+	var seen := {}
+	var uids := {}
+	for p: Dictionary in Mundo.info().lugares:
+		var key := String(p.t) + String(p.get("j", ""))
+		if seen.has(key):
+			continue
+		seen[key] = true
+		var s := _armar(p.x, p.z)
+		var spot: Node
+		for c in s.get_children():
+			if c.has_meta(&"lugar") and Lugares.ficha(c.get_meta(&"lugar")) == Lugares.ficha(p):
+				spot = c
+		ok(spot != null and spot.get_child_count() > 0, "%s: vacío" % key)
+		if seen.has(s.sitio):
+			s.free()
+			continue
+		seen[s.sitio] = true
+		for n: Node in s.find_children("*", "", true, false):
+			var id: Variant = n.get(&"uid") if n is Interactable else (n.get(&"spawner_id") if n is EnemySpawner else null)
+			if id != null:
+				ok(not uids.has(id), "%s: repite %s" % [key, id])
+				uids[id] = true
+		s.free()
+	ok(seen.size() >= 80, "tipos de lugar: %d" % seen.size())
+
+
+func test_plan_de_sectores() -> void:
+	var at := Vector3(-1500, 0, -700)
+	var have: Array = []
+	for i in 80:
+		var k := Mundo.plan(have, at, at, 300.0)[0]
+		if k.x < 0:
+			break
+		have.append(k)
+	ok(have.size() >= 9 and have.size() < 30, "alrededor: %d sectores" % have.size())
+	eq(have[0], Mundo.clave(at.x, at.z), "primero el que pisás")
+	eq(Mundo.plan(have, at, at, 300.0)[1], Vector2i(-1, -1), "quieto no se suelta nada")
+	ok(Mundo.plan(have, at + Vector3(1200, 0, 0), at + Vector3(1200, 0, 0), 300.0)[1].x >= 0, "lejos sí")
+
+
+func test_correr_no_roba_los_atajos() -> void:
+	var c := GameSession.character
+	var before := c.loadout.duplicate()
+	var input := PlayerInput.new()
+	c.loadout.erase(CharacterState.slot_at(22))
+	ok(input._equipped(&"rapido_1"), "el 1 siempre")
+	ok(not input._equipped(&"tecnica_23"), "Shift+1 vacío deja pasar el 1")
+	c.loadout = before
+	input.free()

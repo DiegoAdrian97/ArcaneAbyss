@@ -9,7 +9,7 @@ NORTH_RISE = 0.0
 SPARSE = 0.30  # pinar ralo
 COSTURAS = {"O": "ciudad"}
 
-# Escalones de norte a sur: (z donde empieza a subir, alto). Entre uno y otro hay un farallón de ~10 m de ancho.
+# Escalones de norte a sur: (z donde empieza a subir, alto). Entre uno y otro, una ladera que se sube a pie.
 TERRAZAS = [(150, 30), (100, 46), (30, 60), (-25, 74), (-70, 88), (-110, 100), (-150, 114)]
 ARENA = (0, -200, 24.0, 126.0)  # x, z, radio, alto
 
@@ -24,7 +24,7 @@ def relieve(h, X, Z, wx, wz, fbm):
     lvl = np.full(h.shape, 22.0, np.float32)
     prev = 22.0
     for z0, alto in TERRAZAS:
-        lvl += (alto - prev) * _smooth(z0 + 5, z0 - 5, zz)
+        lvl += (alto - prev) * _smooth(z0 + 17, z0 - 17, zz)
         prev = alto
     lvl += fbm(60, 201) * 3.0 + fbm(21, 202, 3) * 1.2 + np.clip(fbm(75, 203), 0, 1) * 9.0 * _smooth(150, 60, Z)
     # Los senderos se tallan antes, con su altura en cada cruce: así ninguno pasa del 20 % ni deja escalones.
@@ -151,7 +151,7 @@ BASIN = [(-226, -40), (-216, -130), (-170, -200), (-80, -232), (70, -234), (170,
          (224, 80), (222, 170), (160, 222), (30, 230), (-100, 226), (-200, 200), (-228, 90), (-232, 20), (-270, 6), (-270, -34)]
 
 # Arroyo helado al sur: no corta ningún camino.
-RIVER = [(270, 236, 19.0), (130, 230, 18.8), (10, 236, 18.6), (-120, 240, 18.4), (-270, 238, 18.2)]
+RIVER = [(-150, 238, 19.0), (-120, 240, 18.9), (10, 236, 18.7), (130, 230, 18.5), (270, 236, 18.2)]
 RIVER_HALF = 3.0
 BRIDGE = (10.0, 236.0, 0.0, 8.0, 3.0)
 PASOS = [(-270, -14, 20.0, -230, -14, 20.0, 6.5)]

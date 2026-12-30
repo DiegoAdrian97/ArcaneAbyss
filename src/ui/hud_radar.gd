@@ -43,6 +43,7 @@ func collect() -> void:
 				_rooms.append(Rect2(Vector2(r.rect.position) * RoomTemplate.CELL, Vector2(r.rect.size) * RoomTemplate.CELL))
 	elif _sheets.is_empty():
 		# Una vez: si se suelta, se vuelve a leer y descomprimir del disco.
+		_sheets[&"continente"] = load("res://assets/regions/continente/mapa.png")
 		for def in Continent.built():
 			var path := "res://assets/regions/%s/mapa.png" % def.id
 			_sheets[def.id] = load(path) if ResourceLoader.exists(path) else null
@@ -85,9 +86,12 @@ func _draw() -> void:
 	for id: StringName in _sheets:
 		if _sheets[id] == null:
 			continue
-		var o := Continent.origin_of(id)
+		var whole := id == &"continente"
+		if (id == &"abismo") != (p.global_position.y > Continent.SKY):
+			continue
+		var o := Vector3(MundoData.X0, 0, MundoData.Z0) + Vector3(1, 0, 1) * MundoData.LADO * 0.5 if whole else Continent.origin_of(id)
 		var off := me - Vector2(o.x, o.z)
-		var half := Region.half_of(id) # el mapa.png cubre toda la región
+		var half := MundoData.LADO * 0.5 if whole else Region.half_of(id) # el mapa.png cubre toda la región
 		var far := half + reach
 		if absf(off.x) > far or absf(off.y) > far:
 			continue

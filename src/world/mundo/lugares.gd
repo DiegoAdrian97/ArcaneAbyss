@@ -1,0 +1,697 @@
+extends RefCounted
+## Los lugares del mundo abierto. `armar` elige el constructor por el tipo que viene en data/mundo.json (mundo.py los reparte
+## sobre suelo parejo de radio `r`). Adentro de cada uno todo va en metros desde su centro, girado con el lugar.
+
+## Quién anda suelto en cada zona.
+const GENTE := {&"valle": ["acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro"],
+	&"ciudad": ["alabardero_laton", "bobinador", "saboteador_faro", "guardian_laton", "esbirro_oseo_laton", "espectro_laton"],
+	&"marjal": ["acechador_pantano", "espectro_pantano", "invocador_pantano", "guardian_pantano", "hechicero_pantano"],
+	&"cordillera": ["acechador_hielo", "esbirro_oseo_hielo", "guardian_hielo", "hechicero_hielo", "espectro_hielo"],
+	&"desierto_cristal": ["escarabajo_vidrio", "escarabajo_vidrio", "bandolero", "hechicero", "guardian"],
+	&"cumbres_eternas": ["quebrantahielo", "acechador_hielo", "guardian_hielo", "espectro_hielo", "hechicero_hielo"],
+	&"pantano_almas": ["anima_lodo", "anima_lodo", "espectro_pantano", "invocador_pantano", "guardian_pantano"],
+	&"archipielago": ["velero_nubes", "velero_nubes", "espectro", "hechicero", "guardian_musgo"],
+	&"calcinadas": ["sabueso_magma", "sabueso_magma", "toro_ceniza", "esbirro_oseo", "hechicero"],
+	&"sumergido": ["oraculo_arrecife", "oraculo_arrecife", "espectro_pantano", "guardian_pantano", "esbirro_oseo_pantano"],
+	&"dimension_vacio": ["fractura_viva", "fractura_viva", "acechador_vacio", "espectro_vacio", "invocador_vacio", "guardian_vacio"]}
+## Color de las luces de cada zona.
+const LUZ := {&"valle": "ffb060", &"ciudad": "ffc878", &"marjal": "8fe0a0", &"cordillera": "9fd8ff", &"desierto_cristal": "ffc375", &"cumbres_eternas": "b5deff",
+	&"pantano_almas": "67e48a", &"archipielago": "c4ffff", &"calcinadas": "ff6022", &"sumergido": "32e4db", &"dimension_vacio": "b080ff"}
+const JEFES := {"desierto_cristal": "titan_sepultado", "cumbres_eternas": "guardian_tiempo", "pantano_almas": "corazon_bosque", "archipielago": "reina_reflejos",
+	"calcinadas": "heraldo_eclipse", "sumergido": "coleccionista_almas", "dimension_vacio": "arquitecto_vacio", "gemelos": "gemelos_abismo"}
+## Nombre de los lugares que se descubren al llegar.
+const TITULOS := {"aguja": "La Aguja", "osamenta": "Los Huesos", "oasis": "El Ojo de Agua", "mercado_muerto": "El Mercado Muerto", "campana": "La Campana",
+	"altar_nieve": "El Altar Blanco", "gruta": "La Gruta", "refugio": "El Refugio", "animas": "El Corro de Ánimas", "ahorcados": "El Árbol de las Jaulas", "hongal": "El Hongal",
+	"barcas": "El Varadero", "isla_flotante": "La Isla Suelta", "jardin": "El Jardín", "arco_cielo": "El Arco", "espejos": "Los Espejos", "fumarola": "La Fumarola",
+	"forja": "La Forja", "lava": "La Boca de Lava", "cupula": "La Cúpula", "columnata": "La Columnata", "naufragio": "El Naufragio", "ofrenda": "La Ofrenda",
+	"fractura": "La Fractura", "obelisco": "El Obelisco", "jaula": "La Jaula", "mirada": "La Mirada", "torre": "La Torre", "granja": "La Granja", "posta": "La Posta",
+	"fortin": "El Fortín", "menhires": "Las Piedras", "ruina": "Las Ruinas", "tumbas": "Las Tumbas", "cristales": "El Cristalar", "lenadores": "El Claro de los Leñadores", "arboleda": "La Arboleda"}
+const DE := ["del Alba", "de la Ceniza", "del Viento", "de los Pasos", "del Silencio", "de la Vigilia", "del Último Farol", "de los Nombres",
+	"de la Sal", "del Eco", "de Tres Lunas", "del Viajero", "de la Espera", "del Cuervo", "de la Llama Quieta", "del Vado", "de Nadie", "de Ysra", "del Norte Falso", "del Juramento"]
+## Lo que quedó escrito en las tumbas y altares.
+const ESCRITO := ["Caminamos hasta que el mapa se terminó. Después seguimos.", "No era un río: era una frontera. Los de la otra orilla volaban.",
+	"Conté siete lunas. La octava me contó a mí.", "Si el cristal canta, no respondas.", "Aquí dejamos las armas. Volvimos por ellas al tercer día.",
+	"El que duerme bajo la arena sueña con nosotros.", "La campana suena sola cuando alguien miente en el valle.", "Cambié mi nombre por agua. Volvería a hacerlo.",
+	"Los espejos del cielo muestran lo que dejaste atrás.", "Fuego que no calienta: ahí empieza el Vacío.", "La Orden pasó por acá. La Orden no volvió.",
+	"Todos los caminos llevan a las Agujas. Casi todos vuelven."]
+
+var kit: RegionKit
+var root: Node3D
+var p: Dictionary
+var x: float ## respecto del sector
+var z: float
+var giro: float
+var rng := RandomNumberGenerator.new()
+var zona: StringName
+var nivel: Vector2i
+var luz: Color
+
+
+static func armar(k: RegionKit, lugar: Dictionary, c: Vector3) -> Node3D:
+	var l := new()
+	l.kit = k
+	l.p = lugar
+	l.x = float(lugar.x) - c.x
+	l.z = float(lugar.z) - c.z
+	l.zona = StringName(lugar.b)
+	l.nivel = Mundo.nivel(l.zona, lugar.x, lugar.z)
+	l.luz = Color(String(LUZ[l.zona]))
+	l.rng.seed = hash([lugar.x, lugar.z, 3])
+	l.giro = l.rng.randf() * TAU
+	l.root = Node3D.new()
+	l.root.name = l.uid()
+	l.root.position = Vector3(l.x, k.y(l.x, l.z), l.z)
+	l.root.set_meta(&"lugar", lugar)
+	var before := k.region
+	k.region = String(lugar.b)
+	l.call(&"cofre_suelto" if lugar.t == "cofre" else StringName(lugar.t))
+	k.region = before
+	return l.root
+
+func uid() -> String:
+	return ficha(p)
+
+static func ficha(lugar: Dictionary) -> String:
+	return "%s_%d_%d" % [lugar.t, lugar.x, lugar.z]
+
+func nombre(base := "") -> String:
+	return titulo(p, base)
+
+static func titulo(lugar: Dictionary, base := "") -> String:
+	if lugar.t == "jefe":
+		return "Dominio de " + (Database.get_def(&"enemy", StringName(JEFES[lugar.j])) as EnemyDefinition).display_name
+	return "%s %s" % [base if base != "" else String(TITULOS.get(lugar.t, "Lugar")), DE[absi(hash([lugar.x, lugar.z])) % DE.size()]]
+
+static func patrulla(k: RegionKit, parent: Node3D, id: String, at_x: float, at_z: float, c: Vector3, count: int) -> EnemySpawner:
+	var zone := Mundo.datos().zona_en(c.x + at_x, c.z + at_z)
+	var lv := Mundo.nivel(zone, c.x + at_x, c.z + at_z)
+	var pool: Array = GENTE[zone]
+	var a: String = pool[k.rng.randi() % pool.size()]
+	var b: String = pool[k.rng.randi() % pool.size()]
+	var before := k.region
+	k.region = String(zone)
+	var s := k.spawner(parent, id, at_x, at_z, [a, b] if count > 2 else [a], count, lv.x, lv.y, 7.0)
+	s.elite_chance = 0.08
+	k.region = before
+	return s
+
+
+# --- Herramientas: metros desde el centro, girados con el lugar ---
+
+func _en(dx: float, dz: float) -> Vector2:
+	return Vector2(x, z) + Vector2(dx, dz).rotated(giro)
+
+## Modelo del kit. `rumbo` gira respecto del lugar; lo chico deja de dibujarse antes que lo grande.
+func pon(modelo: String, dx := 0.0, dz := 0.0, rumbo := 0.0, escala := 1.0, dy := 0.0) -> Node3D:
+	var at := _en(dx, dz)
+	var n := kit.piece(root, [modelo], at.x, at.y, rumbo - giro, Callable(), escala, dy)
+	if n == null:
+		push_error("Falta el modelo " + modelo)
+		return Node3D.new()
+	for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false) + ([n] if n is MeshInstance3D else []):
+		mi.visibility_range_end = clampf(mi.mesh.get_aabb().size.length() * escala * 34.0, 60.0, 520.0)
+		mi.visibility_range_end_margin = 8.0
+	return n
+
+## `n` cosas en ronda, mirando al centro.
+func ronda(modelos: Array, n: int, radio: float, escala := 1.0, desorden := 0.0, dy := 0.0, saltea := 0.0) -> void:
+	for i in n:
+		if rng.randf() < saltea:
+			continue
+		var a := TAU * i / n + rng.randf_range(-desorden, desorden) * 0.3
+		var r := radio + rng.randf_range(-desorden, desorden)
+		pon(modelos[rng.randi() % modelos.size()], cos(a) * r, sin(a) * r, -a - PI * 0.5 + rng.randf_range(-desorden, desorden) * 0.4, escala * rng.randf_range(1.0 - desorden * 0.12, 1.0 + desorden * 0.12), dy)
+
+func planta(especie: String, dx: float, dz: float, escala := 1.0, dy := 0.0) -> void:
+	var at := _en(dx, dz)
+	kit.scatter(especie, at.x, at.y, escala, -1.0, dy)
+
+func plantas(especies: Array, n: int, desde: float, hasta: float, lo := 0.8, hi := 1.4) -> void:
+	for i in n:
+		var a := rng.randf() * TAU
+		var r := sqrt(rng.randf_range(desde * desde, hasta * hasta))
+		planta(especies[rng.randi() % especies.size()], cos(a) * r, sin(a) * r, rng.randf_range(lo, hi), -0.05)
+
+func cofre(tier: String, dx := 0.0, dz := 0.0, rumbo := 0.0, dy := 0.0) -> void:
+	var at := _en(dx, dz)
+	kit.chest(root, uid() + "/cofre", at.x, at.y, rumbo - giro, tier, nivel.x + 1, dy)
+
+func recurso(tipo: String, dx: float, dz: float) -> void:
+	var at := _en(dx, dz)
+	kit.resource(root, tipo, at.x, at.y)
+	root.get_child(-1).uid = StringName("%s/recurso_%d_%d" % [zona, roundi(float(p.x) + at.x - x), roundi(float(p.z) + at.y - z)])
+
+func gente(n: int, dx := 0.0, dz := 0.0, radio := 6.0, quienes: Array = [], elite := 0.12) -> EnemySpawner:
+	var pool: Array = quienes if not quienes.is_empty() else GENTE[zona]
+	var two := [pool[rng.randi() % pool.size()], pool[rng.randi() % pool.size()]]
+	var at := _en(dx, dz)
+	var s := kit.spawner(root, uid() + ("" if dx == 0.0 and dz == 0.0 else "_%d_%d" % [dx, dz]), at.x, at.y, two, n, nivel.x, nivel.y, radio)
+	s.elite_chance = elite
+	return s
+
+func brillo(dx := 0.0, dz := 0.0, dy := 2.0, energia := 2.4, radio := 11.0, color := Color.TRANSPARENT) -> void:
+	var at := _en(dx, dz)
+	kit.light(root, luz if color.a == 0.0 else color, energia, radio, at.x, at.y, dy)
+
+func fogata(dx := 0.0, dz := 0.0) -> void:
+	pon("fogata", dx, dz)
+	pon("fuego", dx, dz, 0.0, 1.0, 0.12)
+	var at := _en(dx, dz)
+	kit.fire_light(root, Color(1.0, 0.55, 0.25), 2.6, 10.0, at.x, at.y, 0.9, true)
+
+func humo(dx := 0.0, dz := 0.0, dy := 0.0, cuanto := 28, ancho := 1.4) -> void:
+	var at := _en(dx, dz)
+	kit.smoke(root, at.x, at.y, dy, cuanto, ancho)
+
+## Al llegar, el lugar se descubre y queda en el mapa.
+func descubrir(radio := 14.0, base := "") -> void:
+	kit.trigger(root, uid(), x, z, Vector3(radio * 2.0, 14.0, radio * 2.0), nombre(base))
+
+func leer(dx: float, dz: float, rumbo := 0.0) -> void:
+	var at := _en(dx, dz)
+	var i := Inscription.new()
+	i.title = nombre()
+	i.text = ESCRITO[absi(hash([p.x, p.z, 1])) % ESCRITO.size()]
+	kit.interact(root, i, uid() + "/escrito", at.x, at.y, rumbo - giro)
+
+func premio(cada := 2) -> String:
+	return "raro" if absi(hash([p.x, p.z, 8])) % cada == 0 else "comun"
+
+
+# --- De todas las zonas ---
+
+func santuario() -> void:
+	giro = 0.0
+	kit.shrine(root, "%d_%d" % [p.x, p.z], nombre("Santuario"), x, z)
+	pon("piso_circular", 0, 0, 0, 1.0, 0.02)
+	for i in 4:
+		var a := TAU * (i + 0.5) / 4.0
+		pon("farol", cos(a) * 5.2, sin(a) * 5.2)
+		brillo(cos(a) * 5.2, sin(a) * 5.2, 2.2, 1.1, 6.0)
+	pon("menhir", -6.5, -3.0, 0.4)
+	pon("menhir", 6.5, -3.2, -0.3, 0.8)
+
+func campamento() -> void:
+	fogata()
+	for i in 3:
+		var a := i * 2.0 + 0.4
+		pon("tienda_lona", cos(a) * 6.4, sin(a) * 6.4, -a - PI * 0.5)
+	pon("caja", 3.0, -3.4, 0.4)
+	pon("barril", 3.9, -2.8)
+	pon("lena", -2.6, 2.2, 1.1)
+	pon("pieza_estandarte", -4.2, -4.4, 0.7)
+	cofre(premio(3), 4.4, -4.6, 2.4)
+	gente(4, 0, 0, 5.0)
+
+func ruina() -> void:
+	pon("piso_circular", 0, 0, 0, 1.0, 0.02)
+	pon("muro_a", 0, -8.2)
+	pon("muro_b", -7.2, -3.4, PI * 0.5)
+	pon("muro_a", 7.6, -2.0, -PI * 0.5)
+	pon("arco", 0, 8.4)
+	pon("columna_a", -4.6, 4.4)
+	pon("columna_b", 4.6, 4.4)
+	pon("columna_caida", 2.6, -3.6, 0.8)
+	pon("columna_b", -4.6, -4.8)
+	cofre(premio(2), 0, -5.8, PI)
+	leer(3.0, 6.0, PI)
+	gente(3, 0, 1.5, 5.0)
+	descubrir(13)
+
+func menhires() -> void:
+	ronda(["menhir"], 9, 7.0, 1.15, 0.5)
+	pon("altar_antiguo", 0, 0)
+	brillo(0, 0, 1.6, 2.2, 9.0)
+	recurso("esencia", 2.8, 1.6)
+	leer(-2.6, 2.4, 0.8)
+	descubrir(9)
+
+func torre() -> void:
+	pon("torre", 0, 0)
+	pon("muro_b", 6.4, 3.0, 0.9)
+	pon("columna_caida", -5.6, 4.2, 0.4)
+	pon("escombros", 3.6, -4.6, 1.0, 1.3)
+	cofre(premio(2), -4.4, -4.4, 0.8)
+	gente(3, 0, 6.0, 4.0)
+	descubrir(10)
+
+func tumbas() -> void:
+	for i in 9:
+		if rng.randf() < 0.85:
+			pon(["tumba_a", "tumba_b", "losa_tumba"][rng.randi() % 3], (i % 3 - 1) * 3.4 + rng.randf_range(-0.4, 0.4), (floori(i / 3.0) - 1) * 3.6 + rng.randf_range(-0.4, 0.4), rng.randf_range(-0.2, 0.2))
+	pon("estatua_llorona", 0, -7.6)
+	pon("velas", 1.3, -6.6)
+	planta("arbol_muerto_a", -7.4, -5.0, 1.0)
+	leer(-1.8, -6.6)
+	gente(3, 0, 0, 6.0, ["esbirro_oseo", "espectro"] if zona in [&"valle", &"desierto_cristal", &"archipielago", &"calcinadas"] else [])
+	cofre("comun", 6.2, 4.8, -0.8)
+
+## Un cofre a trasmano, entre piedras.
+func cofre_suelto() -> void:
+	pon("muro_b", -1.8, -2.2, 0.3)
+	pon("escombros", 2.0, -1.4, 0.7)
+	pon("calaveras", 1.6, 1.0, 0.3)
+	cofre(premio(2), 0, -0.4, PI)
+	brillo(0, 0, 1.4, 1.0, 5.0)
+
+func veta() -> void:
+	for i in 3:
+		var a := i * TAU / 3.0
+		recurso("mineral" if i < 2 else "esencia", cos(a) * 3.4, sin(a) * 3.4)
+	plantas(["roca_a", "roca_d"], 5, 3.0, 6.5, 0.5, 1.1)
+	pon("carro", 0.6, 0.4, 0.8)
+	gente(2, 0, 5.0, 3.0)
+
+
+# --- Valle, Agujas, Marjal, Cordillera ---
+
+func granja() -> void:
+	pon("molino", -9.0, -7.0, 0.6)
+	pon("casa_b", 5.0, -8.0, PI)
+	pon("galpon", 10.0, 5.0, PI * 0.5)
+	pon("pozo", 0, 0)
+	pon("heno", 4.6, 6.4, 0.5)
+	pon("heno", 6.0, 8.2, 1.2)
+	pon("carro", -3.4, 6.0, 0.9)
+	for i in 5:
+		pon("cerca", -13.0 + i * 2.6, 12.5)
+	for i in 60:
+		planta("trigo", -11.0 + (i % 10) * 0.95, 4.6 + floori(i / 10.0) * 1.1, 1.0 + rng.randf() * 0.3, -0.02)
+	humo(5.0, -8.0, 6.0, 16, 0.9)
+	cofre("comun", 12.4, 1.2, PI * 0.5)
+	recurso("hierba", -5.0, -1.4)
+	gente(3, 2.0, 3.0, 6.0, ["bandolero", "bandolera", "fiera_monte"])
+	descubrir(17)
+
+func arboleda() -> void:
+	var viejo: String = {&"marjal": "sauce", &"valle": "arbol_roble_viejo"}.get(zona, "arbol_dorado")
+	planta(viejo, 0, -1.5, 1.7, -0.2)
+	plantas(["flor_a", "flor_b", "lavanda"], 26, 2.5, 9.0)
+	plantas(["helecho", "hongo_a"], 12, 5.0, 10.5)
+	pon("altar_antiguo", 0, 2.4)
+	pon("velas", 0.9, 3.0)
+	recurso("hierba", -3.4, 2.6)
+	recurso("hierba", 3.8, 1.2)
+	recurso("esencia", -2.0, -5.4)
+	brillo(0, 1.0, 3.0, 1.6, 12.0, Color("bfe88a"))
+	descubrir(10)
+
+func lenadores() -> void:
+	fogata(2.0, 1.0)
+	pon("tienda_lona", -4.6, -4.4, 0.7)
+	pon("casa_a", 6.0, -5.6, PI)
+	for q: Vector2 in [Vector2(-5.4, 3.0), Vector2(-3.2, 4.8), Vector2(-6.2, 5.6)]:
+		pon("lena", q.x, q.y, rng.randf() * 3.0)
+	plantas(["tocon", "tocon", "tronco_caido"], 9, 5.0, 11.0)
+	recurso("madera", 9.0, 5.0)
+	recurso("madera", -9.0, 0.5)
+	cofre("comun", 2.4, -4.0, PI)
+	gente(3, 0, 3.0, 5.0, ["bandolero", "bandolera"])
+
+func posta() -> void:
+	pon("taberna", 0, -5.0, PI)
+	pon("establo", -9.4, 3.4, PI * 0.5)
+	pon("cartel", 3.4, 6.2)
+	pon("farol", -2.8, 3.8)
+	pon("farol", 4.0, 2.8)
+	brillo(-2.8, 3.8, 2.3, 1.8, 8.0)
+	brillo(4.0, 2.8, 2.3, 1.8, 8.0)
+	pon("carro", 7.6, 3.6, 1.2)
+	pon("barril", 5.2, -1.0)
+	humo(2.0, -6.0, 8.0, 18, 0.9)
+	cofre("comun", 8.8, -3.0, -PI * 0.5)
+	recurso("hierba", 9.0, 7.0)
+	descubrir(13)
+
+func fortin() -> void:
+	for s: float in [-1.0, 1.0]:
+		for t: float in [-1.0, 1.0]:
+			pon("torre_vigia", s * 12.0, t * 12.0, 0.0)
+		for i in 7:
+			var along := -9.0 + i * 3.0
+			pon("pieza_pared_piedra", s * 12.0, along, PI * 0.5)
+			if s < 0.0 or absf(along) > 2.0: # la puerta
+				pon("pieza_pared_piedra", along, s * 12.0)
+	fogata(0, 2.0)
+	pon("tienda_lona", -6.0, -5.6, 0.5)
+	pon("tienda_lona", 6.0, -5.6, -0.5)
+	pon("yunque", 6.4, 3.4)
+	pon("estanteria", -8.6, 1.0, PI * 0.5)
+	pon("pieza_estandarte", 0, -8.4)
+	cofre("raro", 0, -9.8, PI)
+	gente(5, 0, 0, 7.0, [], 0.2)
+	gente(2, 0, 16.0, 3.0)
+	descubrir(16)
+
+func hongal() -> void:
+	plantas(["hongo_gigante"], 7, 3.5, 10.0, 0.9, 2.2)
+	plantas(["hongo_b", "hongo_c", "hongo_a"], 30, 1.5, 11.0, 0.8, 2.2)
+	for i in 3:
+		var a := i * TAU / 3.0
+		brillo(cos(a) * 5.0, sin(a) * 5.0, 2.4, 1.6, 9.0, Color("35d6b0"))
+	recurso("hierba", 1.0, 1.0)
+	recurso("esencia", -2.0, -2.4)
+	cofre("comun", 0, -5.6, PI)
+	gente(3, 0, 0, 6.0)
+	descubrir(11)
+
+func barcas() -> void:
+	pon("barca", -3.0, 1.0, 0.4)
+	pon("barca", 3.6, -2.0, 1.7, 1.0, -0.12).rotation.z = 0.5
+	pon("barca", 0.6, 5.4, 2.6, 0.9, 0.25).rotation.z = 2.9
+	pon("farol", -0.6, -1.6)
+	brillo(-0.6, -1.6, 2.2, 1.8, 8.0)
+	pon("costal", 1.0, -4.2)
+	pon("caja", 1.9, -4.8, 0.3)
+	plantas(["juncos"], 18, 4.0, 10.0)
+	cofre("comun", -5.0, -4.0, 0.7)
+	gente(3, 0, 2.0, 6.0)
+
+func cristales() -> void:
+	plantas(["cristal_a", "cristal_b"], 12, 2.5, 10.0, 1.0, 2.8)
+	plantas(["cristal_gigante"], 2, 4.0, 8.0, 0.8, 1.2)
+	recurso("esencia", 0, 2.0)
+	recurso("esencia", 2.2, -1.6)
+	brillo(0, 0, 2.4, 2.4, 13.0, Color("d08aff"))
+	gente(3, 0, 5.0, 5.0)
+	descubrir(11)
+
+func refugio() -> void:
+	pon("casa_c", 0, -3.4, PI)
+	fogata(1.6, 4.0)
+	pon("lena", -3.6, 3.0, 0.3)
+	pon("cerca", -4.8, 6.0)
+	pon("cerca", 4.8, 6.0)
+	pon("farol", 3.6, 1.2)
+	brillo(3.6, 1.2, 2.2, 1.8, 9.0, Color("ffb060"))
+	humo(0, -3.4, 7.0, 18, 0.9)
+	var at := _en(-1.6, 4.6)
+	kit.interact(root, Bed.new(), uid() + "/catre", at.x, at.y, -giro)
+	cofre("comun", 4.8, -1.6, -PI * 0.5)
+	descubrir(11)
+
+func gruta() -> void:
+	pon("boca_gruta", 0, 0)
+	brillo(0, 1.4, 1.8, 2.4, 9.0)
+	cofre("oculto" if absi(hash([p.x, p.z])) % 3 == 0 else "raro", 0, 2.6, PI)
+	pon("huesos", -1.4, -1.0, 0.6)
+	recurso("mineral", 1.4, 0.6)
+	gente(3, 0, -9.0, 4.0)
+	descubrir(11)
+
+
+# --- Desierto de Cristal ---
+
+func aguja() -> void:
+	pon("aguja_colosal", 0, 0, 0, rng.randf_range(0.75, 1.25))
+	brillo(0, 5.0, 3.0, 3.0, 16.0, Color("ff9ad8"))
+	recurso("esencia", -4.6, 6.6)
+	recurso("esencia", 5.8, 7.0)
+	gente(3, 0, 10.0, 5.0)
+	descubrir(13)
+
+func osamenta() -> void:
+	pon("costillar", 0, 0)
+	pon("escombros", -4.4, 5.0, 0.4)
+	cofre(premio(2), 0.4, 0.8, 0.0)
+	gente(4, 0, 4.0, 6.0)
+	descubrir(14)
+
+func oasis() -> void:
+	pon("pozo", 0, 0)
+	plantas(["sauce", "arbol_joven"], 5, 4.0, 8.5, 0.8, 1.2)
+	plantas(["juncos", "flor_b", "helecho"], 30, 1.8, 7.0)
+	pon("tienda_lona", 6.0, -4.0, -0.8)
+	recurso("hierba", -2.6, 2.4)
+	recurso("hierba", 2.8, 3.4)
+	brillo(0, 0, 2.0, 1.4, 10.0, Color("bfe88a"))
+	var at := _en(6.0, -1.2)
+	kit.interact(root, Bed.new(), uid() + "/catre", at.x, at.y, -giro)
+	descubrir(10)
+
+func mercado_muerto() -> void:
+	for i in 6:
+		var s := -1.0 if i % 2 else 1.0
+		var n := pon("puesto_mercado", s * 5.0, -8.0 + floori(i / 2.0) * 7.0, -s * PI * 0.5)
+		if i in [1, 4]:
+			n.rotation.x = 0.35
+	pon("carro", 0.6, -9.0, 0.3).rotation.z = 0.5
+	for i in 7:
+		pon(["barril", "caja", "costal"][i % 3], rng.randf_range(-3.6, 3.6), rng.randf_range(-9.0, 9.0), rng.randf() * TAU)
+	pon("columna_a", -10.0, 0)
+	pon("columna_b", 10.0, 2.0)
+	cofre("raro", 0, 9.8, 0)
+	gente(5, 0, 0, 7.0)
+	descubrir(15)
+
+
+# --- Cumbres Eternas ---
+
+func campana() -> void:
+	pon("campanario", 0, 0)
+	brillo(0, 0, 4.0, 2.4, 14.0)
+	pon("escalinata", 0, 6.0, 0, 0.6, -0.4)
+	leer(3.4, 6.0, 0)
+	cofre(premio(2), 0, -6.4, PI)
+	gente(3, 0, 10.0, 4.0)
+	descubrir(12)
+
+func altar_nieve() -> void:
+	pon("altar_hielo", 0, 0)
+	brillo(0, 0.4, 2.6, 2.6, 13.0)
+	recurso("esencia", 4.4, 5.0)
+	leer(-3.6, 5.0)
+	gente(3, 0, 7.0, 4.0)
+	descubrir(11)
+
+
+# --- Pantano de las Almas ---
+
+func animas() -> void:
+	ronda(["tumba_a", "tumba_b", "menhir"], 10, 7.4, 0.9, 0.6)
+	pon("circulo_piedra", 0, 0, 0, 1.4)
+	pon("brasero", 0, 0)
+	for i in 3:
+		var a := i * TAU / 3.0
+		pon("velas", cos(a) * 3.0, sin(a) * 3.0)
+	brillo(0, 0, 1.8, 3.0, 13.0)
+	cofre("comun", 0, -5.4, PI)
+	gente(4, 0, 0, 5.0, ["anima_lodo", "espectro_pantano"], 0.2)
+	descubrir(11)
+
+func ahorcados() -> void:
+	pon("arbol_ahorcado", 0, 0, 0, rng.randf_range(0.95, 1.3))
+	pon("huesos", 2.4, 2.0, 0.4)
+	pon("calaveras", -2.2, 2.8, 1.0)
+	pon("farol", 4.6, 4.0)
+	brillo(4.6, 4.0, 2.2, 2.0, 9.0)
+	leer(-4.2, 3.8)
+	cofre(premio(2), 0, -4.4, PI)
+	gente(3, 0, 6.0, 5.0)
+	descubrir(11)
+
+
+# --- Archipiélago Celestial ---
+
+## Tres islas sueltas en el aire; arriba espera un cofre bueno: hay que llegar volando.
+func isla_flotante() -> void:
+	var h := 0.0
+	for i in 3:
+		var d: int = [26, 16, 14][i]
+		var q: Vector2 = [Vector2(0, 0), Vector2(-20, 9), Vector2(17, 15)][i]
+		h = [24.0, 17.0, 31.0][i]
+		var at := _en(q.x, q.y)
+		var up := root.position.y + h - kit.y(at.x, at.y)
+		pon("isla_roca_%d" % d, q.x, q.y, 0, 1.0, up)
+		pon("isla_borde_%d" % d, q.x, q.y, 0, 1.0, up)
+		var body := kit.solid(Vector3(d * 0.72, 2.4, d * 0.72))
+		kit.add(root, body, at.x, at.y, -giro, up - 2.35, "Piso")
+		var tapa := kit.cylinder(d * 0.5, d * 0.49, 0.5, "musgo")
+		kit.add(root, tapa, at.x, at.y, 0.0, up - 0.45, "Pasto")
+		planta("cerezo", q.x + d * 0.2, q.y - d * 0.18, 1.0, up)
+		for k in 7:
+			planta(["flor_a", "flor_b", "lavanda"][k % 3], q.x + rng.randf_range(-d, d) * 0.3, q.y + rng.randf_range(-d, d) * 0.3, 1.1, up)
+	cofre("oculto", 0, 0, 0, 24.05)
+	pon("espejo", 5.0, 4.0, 0.6)
+	recurso("esencia", -4.0, 5.0)
+	brillo(0, 0, 27.0, 3.0, 20.0)
+	descubrir(13)
+
+func jardin() -> void:
+	plantas(["flor_a", "flor_b", "lavanda", "girasol"], 70, 2.6, 11.0, 0.9, 1.5)
+	pon("fuente", 0, 0)
+	planta("cerezo", -7.0, -4.0, 1.4)
+	planta("cerezo", 7.0, -3.0, 1.3)
+	planta("cerezo", 0.0, -9.0, 1.5)
+	recurso("hierba", 4.0, 4.0)
+	recurso("hierba", -4.4, 3.4)
+	brillo(0, 0, 3.0, 2.0, 13.0)
+	descubrir(11)
+
+func arco_cielo() -> void:
+	pon("arco_celeste", 0, 0)
+	brillo(0, 0, 7.4, 3.6, 18.0)
+	recurso("esencia", 0, 6.0)
+	leer(5.0, 5.4)
+	gente(3, 0, 9.0, 5.0)
+	descubrir(12)
+
+func espejos() -> void:
+	ronda(["espejo"], 7, 7.0, 1.1, 0.2)
+	pon("piso_circular", 0, 0, 0, 1.0, 0.02)
+	brillo(0, 0, 3.0, 2.6, 13.0)
+	cofre(premio(2), 0, 0)
+	gente(4, 0, 2.0, 5.0, [], 0.25)
+	descubrir(11)
+
+
+# --- Tierras Calcinadas ---
+
+func fumarola() -> void:
+	pon("fumarola", 0, 0, 0, rng.randf_range(0.9, 1.6))
+	humo(0, 0, 7.0, 40, 3.4)
+	brillo(0, 0, 7.0, 4.0, 20.0)
+	plantas(["roca_f", "roca_b"], 6, 6.0, 11.0, 0.7, 1.7)
+	recurso("mineral", 5.6, 5.2)
+	gente(2, 0, 9.0, 4.0)
+
+func forja() -> void:
+	pon("forja_magma", 0, 0)
+	brillo(-5.2, 1.5, 3.0, 4.0, 14.0)
+	pon("yunque", 3.0, 6.0, 0.6)
+	recurso("mineral", 7.8, -4.0)
+	cofre("raro", 0, -4.6, PI)
+	gente(4, 0, 6.0, 5.0, [], 0.2)
+	descubrir(13)
+
+func lava() -> void:
+	pon("charco_lava", 0, 0)
+	brillo(0, 0, 2.2, 4.4, 17.0)
+	humo(1.0, 0, 0.6, 24, 2.2)
+	var at := _en(0, 0)
+	var trap := Ardor.new()
+	kit.add(root, trap, at.x, at.y, 0.0, 0.0, "Ardor")
+	plantas(["roca_f"], 5, 6.4, 10.0, 0.8, 1.6)
+	recurso("esencia", 7.4, 2.0)
+	gente(2, 0, 9.0, 4.0)
+
+
+# --- Reino Sumergido ---
+
+func cupula() -> void:
+	pon("cupula_rota", 0, 0)
+	brillo(0, 0, 4.0, 3.2, 17.0)
+	cofre("raro", 0, 0, 0, 1.6)
+	gente(4, 0, 3.0, 5.0, [], 0.2)
+	descubrir(15)
+
+func columnata() -> void:
+	for i in 6:
+		for s: float in [-1.0, 1.0]:
+			if rng.randf() < 0.86:
+				pon("columna_coral", s * 4.6, -11.0 + i * 4.4, rng.randf() * TAU, rng.randf_range(0.9, 1.1))
+	pon("columna_caida", 1.4, -3.0, 0.6)
+	pon("estatua_guardian", 0, -13.0, PI)
+	brillo(0, -6.0, 3.0, 2.0, 13.0)
+	brillo(0, 6.0, 3.0, 2.0, 13.0)
+	cofre("comun", 0, -10.6, PI)
+	gente(3, 0, 2.0, 6.0)
+	descubrir(15)
+
+func naufragio() -> void:
+	pon("navio", 0, 0, 0, 1.0, -0.3).rotation.z = 0.22
+	pon("caja", 5.4, 2.0, 0.6)
+	pon("barril", 6.0, 4.0)
+	brillo(0, 2.0, 2.0, 2.0, 10.0)
+	cofre(premio(2), 5.2, -3.4, -1.0)
+	gente(4, 6.0, 5.0, 4.0)
+	descubrir(13)
+
+func ofrenda() -> void:
+	pon("ofrenda_mar", 0, 0)
+	brillo(0, 0, 2.2, 3.0, 11.0)
+	recurso("esencia", 4.0, 3.0)
+	leer(-3.8, 3.4)
+	gente(2, 0, 7.0, 4.0)
+	descubrir(10)
+
+
+# --- Dimensión del Vacío ---
+
+func fractura() -> void:
+	pon("fractura_marco", 0, 0, 0, 1.6)
+	plantas(["cristal_b"], 6, 3.4, 9.0, 0.8, 2.0)
+	brillo(0, 0.6, 3.0, 4.0, 15.0)
+	recurso("esencia", 3.6, 3.6)
+	gente(4, 0, 5.0, 5.0, ["fractura_viva", "acechador_vacio"], 0.2)
+	descubrir(11)
+
+func obelisco() -> void:
+	pon("obelisco_vacio", 0, 0, 0, rng.randf_range(0.9, 1.3))
+	brillo(0, 3.4, 3.0, 3.0, 14.0, Color("ff2fb3"))
+	leer(0, 4.6)
+	recurso("esencia", 4.8, -1.0)
+	gente(2, 0, 8.0, 4.0)
+	descubrir(10)
+
+func jaula() -> void:
+	pon("jaula_vacio", 0, 0)
+	brillo(0, 0, 4.4, 3.4, 13.0)
+	cofre(premio(2), 0, 5.4)
+	gente(3, 0, 8.0, 5.0)
+	descubrir(11)
+
+func mirada() -> void:
+	pon("ojo_vacio", 0, 0, 0, rng.randf_range(0.85, 1.3))
+	brillo(0, -4.0, 5.0, 2.6, 13.0, Color("ff2fb3"))
+	pon("circulo_piedra", 0, -7.0)
+	gente(3, 0, -7.0, 5.0, [], 0.2)
+	descubrir(11)
+
+
+# --- Jefes: cada uno en una arena abierta de su zona ---
+
+func jefe() -> void:
+	giro = 0.0
+	var quien := String(JEFES[p.j])
+	var r: float = p.r - 6.0
+	match String(p.j):
+		"desierto_cristal":
+			for i in 5:
+				var a := TAU * (i + 0.5) / 5.0
+				pon("aguja_colosal", cos(a) * (r + 5.0), sin(a) * (r + 5.0), a, 0.9)
+			pon("costillar", 0, -r + 3.0, PI * 0.5, 1.3)
+		"cumbres_eternas":
+			ronda(["altar_hielo"], 6, r + 2.0, 1.1)
+			pon("campanario", 0, -r - 6.0, 0, 1.6)
+		"pantano_almas":
+			ronda(["arbol_ahorcado"], 7, r + 3.0, 1.35, 0.4)
+			plantas(["hongo_gigante"], 10, r - 2.0, r + 6.0, 1.2, 2.6)
+		"archipielago":
+			ronda(["espejo"], 14, r, 1.5)
+			pon("arco_celeste", 0, -r - 6.0, 0, 1.8)
+		"calcinadas":
+			ronda(["fumarola"], 6, r + 5.0, 1.5, 0.3)
+			for i in 6:
+				var a := TAU * i / 6.0
+				humo(cos(a) * (r + 5.0), sin(a) * (r + 5.0), 8.0, 30, 3.2)
+			pon("forja_magma", 0, -r + 2.0, 0, 1.6)
+		"sumergido":
+			ronda(["columna_coral"], 16, r, 1.3, 0.1, 0.0, 0.15)
+			pon("cupula_rota", 0, -r - 8.0, 0, 1.5)
+		"dimension_vacio":
+			ronda(["obelisco_vacio"], 6, r + 2.0, 1.2)
+			pon("ojo_vacio", 0, -r - 4.0, PI, 2.2)
+		"gemelos":
+			for s: float in [-1.0, 1.0]:
+				pon("ojo_vacio", s * (r + 1.0), 0, s * PI * 0.5, 1.7)
+				pon("jaula_vacio", s * 13.0, -r, 0, 1.2)
+	for i in 8:
+		var a := TAU * i / 8.0 + 0.2
+		pon("brasero", cos(a) * (r - 3.0), sin(a) * (r - 3.0))
+		brillo(cos(a) * (r - 3.0), sin(a) * (r - 3.0), 1.8, 2.0, 10.0)
+	var boss := kit.spawner(root, "jefe_" + String(p.j), x, z, [quien], 1, nivel.x, nivel.y, 0.0)
+	boss.respawn = "day"
+	boss.elite_chance = 0.0
+	cofre("jefe", 0, -r + 7.0, PI)
+	kit.trigger(root, uid(), x, z, Vector3(p.r * 2.0, 20, p.r * 2.0), nombre())

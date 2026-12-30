@@ -11,6 +11,12 @@ extends Resource
 @export var control_a: Texture2D
 @export var control_b: Texture2D
 @export var layers: PackedInt32Array
+## Solo en los sectores del mundo abierto (mundo/sector.gd): trozos que no van (ahí hay una zona hecha a mano), relieve con
+## agujeros para la física, qué rectángulo cubren los mapas de control y la capa de las paredes.
+var holes: PackedByteArray
+var solid: PackedFloat32Array
+var control_rect := Rect2()
+var cliff := 5
 @export var meshes: Array[ArrayMesh] ## la de media distancia de cada sector; la de cerca la arma Terrain al acercarse
 
 

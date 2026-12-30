@@ -53,6 +53,7 @@ const ELEMENT_COLORS: Dictionary = {
 ## Otra piedra u otra corteza con la misma textura: nombre -> [juego, tinte].
 const TINTADOS: Dictionary = {
 	"corteza_abedul": ["corteza_muerta", Color(1.66, 1.64, 1.6)], "corteza_lisa": ["corteza_muerta", Color(1.1, 1.08, 1.04)],
+	"coral": ["roca", Color(2.3, 0.95, 0.85)],
 	"roca_pantano": ["roca", Color(0.74, 0.78, 0.66)],
 }
 

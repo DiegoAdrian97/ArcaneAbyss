@@ -26,18 +26,18 @@ _surfaces = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_i0a57"]
 size = Vector3(5, 0.9, 4)
 
-[node name="Picota" type="Node3D" unique_id=878094486]
+[node name="Picota" type="Node3D" unique_id=1486603765]
 
-[node name="Tarima" type="Node3D" parent="." unique_id=261736974]
+[node name="Tarima" type="Node3D" parent="." unique_id=1008574268]
 transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, 0, -0.10000038, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Tarima" unique_id=1732745478]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Tarima" unique_id=891212342]
 mesh = SubResource("ArrayMesh_thqmu")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Tarima" unique_id=1078536022]
+[node name="StaticBody3D" type="StaticBody3D" parent="Tarima" unique_id=834749203]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Tarima/StaticBody3D" unique_id=626667156]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tarima/StaticBody3D" unique_id=392872540]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("BoxShape3D_i0a57")
 
@@ -50,19 +50,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4000015, 0.821167, 0)
 [node name="huesos" parent="." unique_id=40329977 instance=ExtResource("3_cyj2p")]
 transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, 3.5999985, -0.029863358, 2.4000015)
 
-[node name="nota_a8" type="Area3D" parent="." unique_id=487906010]
+[node name="nota_a8" type="Area3D" parent="." unique_id=924064333]
 transform = Transform3D(-0.6596542, 0, -0.7515692, 0, 1, 0, 0.7515692, 0, -0.6596542, 1, -0.0038852692, 3.5999985)
 script = ExtResource("4_rydio")
 dialogue_id = &"nota_a8"
 uid = &"ciudad/nota_a8"
 
-[node name="picota_cofre" type="Area3D" parent="." unique_id=13255976]
+[node name="picota_cofre" type="Area3D" parent="." unique_id=1141280506]
 transform = Transform3D(-0.7373938, 0, 0.67546314, 0, 1, 0, -0.67546314, 0, -0.7373938, -3.5999985, 0.045598984, 3)
 script = ExtResource("5_7pk3b")
 level = 23
 uid = &"ciudad/picota_cofre"
 
-[node name="Zona_picota" type="Area3D" parent="." unique_id=1991314511]
+[node name="Zona_picota" type="Area3D" parent="." unique_id=1379938967]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("6_voqtu")
 reach_id = &"picota"

@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="1_u5gte"]
 
-[node name="EncuentrosAgujas" type="Node3D" unique_id=1460687071]
+[node name="EncuentrosAgujas" type="Node3D" unique_id=198705466]
 
-[node name="Spawner_afueras_00" type="Node3D" parent="." unique_id=125781822]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -124, 16.128965, -191)
+[node name="Spawner_afueras_00" type="Node3D" parent="." unique_id=1560445337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -124, 16.128277, -191)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_00"
 enemy_ids = Array[StringName]([&"guardia_orden"])
@@ -14,8 +14,8 @@ level_min = 24
 level_max = 26
 radius = 7.0
 
-[node name="Spawner_afueras_01" type="Node3D" parent="." unique_id=1645802199]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 16.608305, -210)
+[node name="Spawner_afueras_01" type="Node3D" parent="." unique_id=1832444958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 16.612993, -210)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_01"
 enemy_ids = Array[StringName]([&"invocador", &"esbirro_oseo", &"acechador"])
@@ -24,8 +24,8 @@ level_min = 24
 level_max = 26
 radius = 7.0
 
-[node name="Spawner_afueras_02" type="Node3D" parent="." unique_id=1553120089]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.484627, 16.02901, -185.16953)
+[node name="Spawner_afueras_02" type="Node3D" parent="." unique_id=553763636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.484627, 16.0105, -185.16953)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_02"
 enemy_ids = Array[StringName]([&"espectro_vacio", &"acechador"])
@@ -34,8 +34,8 @@ level_min = 23
 level_max = 25
 radius = 7.0
 
-[node name="Spawner_afueras_03" type="Node3D" parent="." unique_id=250481269]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65, 16.125793, -201)
+[node name="Spawner_afueras_03" type="Node3D" parent="." unique_id=2027606932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65, 16.12449, -201)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_03"
 enemy_ids = Array[StringName]([&"guardia_orden", &"guardia_orden", &"adepto_circulo"])
@@ -44,7 +44,7 @@ level_min = 24
 level_max = 26
 radius = 7.0
 
-[node name="Spawner_afueras_04" type="Node3D" parent="." unique_id=2035023513]
+[node name="Spawner_afueras_04" type="Node3D" parent="." unique_id=11860630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -134, 16.839643, -151)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_04"
@@ -54,8 +54,8 @@ level_min = 23
 level_max = 25
 radius = 7.0
 
-[node name="Spawner_afueras_05" type="Node3D" parent="." unique_id=516238427]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 15.771826, -217)
+[node name="Spawner_afueras_05" type="Node3D" parent="." unique_id=634712281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 15.78136, -217)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_05"
 enemy_ids = Array[StringName]([&"adepto_circulo", &"hechicero"])
@@ -64,8 +64,8 @@ level_min = 24
 level_max = 26
 radius = 7.0
 
-[node name="Spawner_afueras_06" type="Node3D" parent="." unique_id=476925460]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104, 15.549441, -216)
+[node name="Spawner_afueras_06" type="Node3D" parent="." unique_id=991469692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104, 15.541687, -216)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_06"
 enemy_ids = Array[StringName]([&"guardian", &"esbirro_oseo", &"esbirro_oseo"])
@@ -74,8 +74,8 @@ level_min = 25
 level_max = 27
 radius = 7.0
 
-[node name="Spawner_afueras_07" type="Node3D" parent="." unique_id=769089455]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71, 18.180338, -188)
+[node name="Spawner_afueras_07" type="Node3D" parent="." unique_id=1190957242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71, 18.177584, -188)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_07"
 enemy_ids = Array[StringName]([&"espectro", &"hechicero"])
@@ -84,8 +84,8 @@ level_min = 23
 level_max = 25
 radius = 7.0
 
-[node name="Spawner_afueras_08" type="Node3D" parent="." unique_id=39212499]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135, 15.363424, -105)
+[node name="Spawner_afueras_08" type="Node3D" parent="." unique_id=768624117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135, 15.363436, -105)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_08"
 enemy_ids = Array[StringName]([&"espectro_vacio", &"acechador"])
@@ -94,8 +94,8 @@ level_min = 23
 level_max = 25
 radius = 7.0
 
-[node name="Spawner_afueras_09" type="Node3D" parent="." unique_id=1250407913]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178, 14.275498, 9)
+[node name="Spawner_afueras_09" type="Node3D" parent="." unique_id=1161011658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178, 14.275461, 9)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_09"
 enemy_ids = Array[StringName]([&"guardia_orden", &"guardia_orden", &"adepto_circulo"])
@@ -104,7 +104,7 @@ level_min = 23
 level_max = 25
 radius = 7.0
 
-[node name="Spawner_afueras_10" type="Node3D" parent="." unique_id=1411860970]
+[node name="Spawner_afueras_10" type="Node3D" parent="." unique_id=1786295901]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -174, 14.328468, 30)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_10"
@@ -114,8 +114,8 @@ level_min = 22
 level_max = 24
 radius = 7.0
 
-[node name="Spawner_afueras_11" type="Node3D" parent="." unique_id=974648506]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -217, 20.694315, -162)
+[node name="Spawner_afueras_11" type="Node3D" parent="." unique_id=1136390554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -217, 20.691765, -162)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_11"
 enemy_ids = Array[StringName]([&"guardian", &"esbirro_oseo", &"esbirro_oseo"])
@@ -124,8 +124,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_12" type="Node3D" parent="." unique_id=241742753]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178, 17.654356, -195)
+[node name="Spawner_afueras_12" type="Node3D" parent="." unique_id=431388092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178, 17.654682, -195)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_12"
 enemy_ids = Array[StringName]([&"espectro", &"hechicero"])
@@ -134,8 +134,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_13" type="Node3D" parent="." unique_id=68967412]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154, 16.326855, -163)
+[node name="Spawner_afueras_13" type="Node3D" parent="." unique_id=89237827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154, 16.32708, -163)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_13"
 enemy_ids = Array[StringName]([&"guardia_orden"])
@@ -144,8 +144,8 @@ level_min = 25
 level_max = 27
 radius = 7.0
 
-[node name="Spawner_afueras_14" type="Node3D" parent="." unique_id=1617175025]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190, 17.895222, -185)
+[node name="Spawner_afueras_14" type="Node3D" parent="." unique_id=2089273738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190, 17.895226, -185)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_14"
 enemy_ids = Array[StringName]([&"invocador", &"esbirro_oseo", &"acechador"])
@@ -154,8 +154,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_15" type="Node3D" parent="." unique_id=53093702]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206, 14.166245, -28)
+[node name="Spawner_afueras_15" type="Node3D" parent="." unique_id=201588664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206, 14.156324, -28)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_15"
 enemy_ids = Array[StringName]([&"espectro_vacio", &"acechador"])
@@ -164,8 +164,8 @@ level_min = 25
 level_max = 27
 radius = 7.0
 
-[node name="Spawner_afueras_16" type="Node3D" parent="." unique_id=956904043]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177, 15.282817, -139)
+[node name="Spawner_afueras_16" type="Node3D" parent="." unique_id=768819500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177, 15.288649, -139)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_16"
 enemy_ids = Array[StringName]([&"guardia_orden", &"guardia_orden", &"adepto_circulo"])
@@ -174,8 +174,8 @@ level_min = 25
 level_max = 27
 radius = 7.0
 
-[node name="Spawner_afueras_17" type="Node3D" parent="." unique_id=344219109]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -207, 15.792432, -18)
+[node name="Spawner_afueras_17" type="Node3D" parent="." unique_id=565614980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -207, 15.79245, -18)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_17"
 enemy_ids = Array[StringName]([&"adepto_circulo", &"hechicero"])
@@ -184,8 +184,8 @@ level_min = 24
 level_max = 26
 radius = 7.0
 
-[node name="Spawner_afueras_18" type="Node3D" parent="." unique_id=355435127]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141, 17.938961, -209)
+[node name="Spawner_afueras_18" type="Node3D" parent="." unique_id=1280129779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141, 17.969557, -209)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_18"
 enemy_ids = Array[StringName]([&"guardian", &"esbirro_oseo", &"esbirro_oseo"])
@@ -194,8 +194,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_19" type="Node3D" parent="." unique_id=1126914266]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 13.833698, 46)
+[node name="Spawner_afueras_19" type="Node3D" parent="." unique_id=530634693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 13.8306875, 46)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_19"
 enemy_ids = Array[StringName]([&"espectro", &"hechicero"])
@@ -204,8 +204,8 @@ level_min = 24
 level_max = 26
 radius = 7.0
 
-[node name="Spawner_afueras_20" type="Node3D" parent="." unique_id=2069147178]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -186, 15.390712, -71)
+[node name="Spawner_afueras_20" type="Node3D" parent="." unique_id=1188785521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -186, 15.399629, -71)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_20"
 enemy_ids = Array[StringName]([&"guardia_orden"])
@@ -214,8 +214,8 @@ level_min = 23
 level_max = 25
 radius = 7.0
 
-[node name="Spawner_afueras_21" type="Node3D" parent="." unique_id=57036842]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117.1699, 15.7924795, -130.70808)
+[node name="Spawner_afueras_21" type="Node3D" parent="." unique_id=1351885958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117.1699, 15.791893, -130.70808)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_21"
 enemy_ids = Array[StringName]([&"invocador", &"esbirro_oseo", &"acechador"])
@@ -224,7 +224,7 @@ level_min = 23
 level_max = 25
 radius = 7.0
 
-[node name="Spawner_afueras_22" type="Node3D" parent="." unique_id=1556109772]
+[node name="Spawner_afueras_22" type="Node3D" parent="." unique_id=72639116]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -175, 17.09732, -33)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_22"
@@ -234,8 +234,8 @@ level_min = 22
 level_max = 24
 radius = 7.0
 
-[node name="Spawner_afueras_23" type="Node3D" parent="." unique_id=56358750]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -168, 16.697428, -163)
+[node name="Spawner_afueras_23" type="Node3D" parent="." unique_id=451481159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -168, 16.696615, -163)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_23"
 enemy_ids = Array[StringName]([&"guardia_orden", &"guardia_orden", &"adepto_circulo"])
@@ -244,8 +244,8 @@ level_min = 25
 level_max = 27
 radius = 7.0
 
-[node name="Spawner_afueras_24" type="Node3D" parent="." unique_id=702766454]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 214, 16.062319, -142)
+[node name="Spawner_afueras_24" type="Node3D" parent="." unique_id=1315643701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 214, 16.0617, -142)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_24"
 enemy_ids = Array[StringName]([&"adepto_circulo", &"hechicero"])
@@ -254,8 +254,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_25" type="Node3D" parent="." unique_id=724926]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 204, 14.604744, 20)
+[node name="Spawner_afueras_25" type="Node3D" parent="." unique_id=2006840106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 204, 14.604195, 20)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_25"
 enemy_ids = Array[StringName]([&"guardian", &"esbirro_oseo", &"esbirro_oseo"])
@@ -264,8 +264,8 @@ level_min = 24
 level_max = 26
 radius = 7.0
 
-[node name="Spawner_afueras_26" type="Node3D" parent="." unique_id=529778209]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -217, 13.59143, 35)
+[node name="Spawner_afueras_26" type="Node3D" parent="." unique_id=1810813537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -217, 13.597458, 35)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_26"
 enemy_ids = Array[StringName]([&"espectro", &"hechicero"])
@@ -274,8 +274,8 @@ level_min = 24
 level_max = 26
 radius = 7.0
 
-[node name="Spawner_afueras_27" type="Node3D" parent="." unique_id=766534611]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103, 19.024878, -210)
+[node name="Spawner_afueras_27" type="Node3D" parent="." unique_id=65465044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103, 18.979977, -210)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_27"
 enemy_ids = Array[StringName]([&"guardia_orden"])
@@ -284,8 +284,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_28" type="Node3D" parent="." unique_id=926918578]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59, 12.579296, 165)
+[node name="Spawner_afueras_28" type="Node3D" parent="." unique_id=900628238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59, 12.577966, 165)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_28"
 enemy_ids = Array[StringName]([&"espectro_vacio", &"acechador"])
@@ -294,7 +294,7 @@ level_min = 24
 level_max = 26
 radius = 7.0
 
-[node name="Spawner_afueras_29" type="Node3D" parent="." unique_id=1739863133]
+[node name="Spawner_afueras_29" type="Node3D" parent="." unique_id=1762806522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 14.299016, 206)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_29"
@@ -304,7 +304,7 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_30" type="Node3D" parent="." unique_id=770685472]
+[node name="Spawner_afueras_30" type="Node3D" parent="." unique_id=1039763806]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78, 14.903804, 154)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_30"
@@ -314,7 +314,7 @@ level_min = 24
 level_max = 26
 radius = 7.0
 
-[node name="Spawner_afueras_31" type="Node3D" parent="." unique_id=1917758166]
+[node name="Spawner_afueras_31" type="Node3D" parent="." unique_id=1667489767]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 14.934317, 196)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_31"
@@ -324,7 +324,7 @@ level_min = 25
 level_max = 27
 radius = 7.0
 
-[node name="Spawner_afueras_32" type="Node3D" parent="." unique_id=1183668706]
+[node name="Spawner_afueras_32" type="Node3D" parent="." unique_id=643651690]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 16.25317, 189)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_32"
@@ -334,7 +334,7 @@ level_min = 25
 level_max = 27
 radius = 7.0
 
-[node name="Spawner_afueras_33" type="Node3D" parent="." unique_id=71697129]
+[node name="Spawner_afueras_33" type="Node3D" parent="." unique_id=517327045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -133, 14.45502, 201)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_33"
@@ -344,8 +344,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_34" type="Node3D" parent="." unique_id=1369134666]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 13.155085, 192)
+[node name="Spawner_afueras_34" type="Node3D" parent="." unique_id=1436744933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 13.155087, 192)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_34"
 enemy_ids = Array[StringName]([&"espectro", &"hechicero"])
@@ -354,7 +354,7 @@ level_min = 25
 level_max = 27
 radius = 7.0
 
-[node name="Spawner_afueras_35" type="Node3D" parent="." unique_id=1556124941]
+[node name="Spawner_afueras_35" type="Node3D" parent="." unique_id=636403707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -131, 13.580802, 168)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_35"
@@ -364,8 +364,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_36" type="Node3D" parent="." unique_id=663440482]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, 13.239011, 174)
+[node name="Spawner_afueras_36" type="Node3D" parent="." unique_id=659537687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, 13.23618, 174)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_36"
 enemy_ids = Array[StringName]([&"espectro_vacio", &"acechador"])
@@ -374,8 +374,8 @@ level_min = 28
 level_max = 30
 radius = 7.0
 
-[node name="Spawner_afueras_37" type="Node3D" parent="." unique_id=322692224]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -199, 12.891192, 113)
+[node name="Spawner_afueras_37" type="Node3D" parent="." unique_id=303782593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -199, 12.905872, 113)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_37"
 enemy_ids = Array[StringName]([&"guardia_orden", &"guardia_orden", &"adepto_circulo"])
@@ -384,8 +384,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_38" type="Node3D" parent="." unique_id=1995149156]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 162, 14.587159, 101)
+[node name="Spawner_afueras_38" type="Node3D" parent="." unique_id=708223545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 162, 14.58716, 101)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_38"
 enemy_ids = Array[StringName]([&"acechador"])
@@ -394,8 +394,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_39" type="Node3D" parent="." unique_id=2102514768]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 166, 13.318268, 135)
+[node name="Spawner_afueras_39" type="Node3D" parent="." unique_id=2111934965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 166, 13.298166, 135)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_39"
 enemy_ids = Array[StringName]([&"adepto_circulo", &"hechicero"])
@@ -404,8 +404,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_40" type="Node3D" parent="." unique_id=1584293812]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -164, 13.588263, 153)
+[node name="Spawner_afueras_40" type="Node3D" parent="." unique_id=1219455975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -164, 13.591674, 153)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_40"
 enemy_ids = Array[StringName]([&"guardian", &"esbirro_oseo", &"esbirro_oseo"])
@@ -414,8 +414,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_41" type="Node3D" parent="." unique_id=1904253363]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -195, 15.713716, 153)
+[node name="Spawner_afueras_41" type="Node3D" parent="." unique_id=165345245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -195, 15.703022, 153)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_41"
 enemy_ids = Array[StringName]([&"espectro", &"hechicero"])
@@ -424,8 +424,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_42" type="Node3D" parent="." unique_id=1755236996]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131, 12.995092, 201)
+[node name="Spawner_afueras_42" type="Node3D" parent="." unique_id=434158494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131, 12.994354, 201)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_42"
 enemy_ids = Array[StringName]([&"guardia_orden"])
@@ -434,8 +434,8 @@ level_min = 28
 level_max = 30
 radius = 7.0
 
-[node name="Spawner_afueras_43" type="Node3D" parent="." unique_id=437643873]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -168, 12.927491, 117)
+[node name="Spawner_afueras_43" type="Node3D" parent="." unique_id=270616823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -168, 12.939094, 117)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_43"
 enemy_ids = Array[StringName]([&"invocador", &"esbirro_oseo", &"acechador"])
@@ -444,8 +444,8 @@ level_min = 25
 level_max = 27
 radius = 7.0
 
-[node name="Spawner_afueras_44" type="Node3D" parent="." unique_id=1640771534]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 217, 13.862388, 103)
+[node name="Spawner_afueras_44" type="Node3D" parent="." unique_id=14472609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 217, 13.866915, 103)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_44"
 enemy_ids = Array[StringName]([&"espectro_vacio", &"acechador"])
@@ -454,7 +454,7 @@ level_min = 28
 level_max = 30
 radius = 7.0
 
-[node name="Spawner_afueras_45" type="Node3D" parent="." unique_id=283910284]
+[node name="Spawner_afueras_45" type="Node3D" parent="." unique_id=1247757027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -159, 14.703972, 182)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_45"
@@ -464,8 +464,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_46" type="Node3D" parent="." unique_id=1699302221]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 181, 14.398002, 74)
+[node name="Spawner_afueras_46" type="Node3D" parent="." unique_id=1532129727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 181, 14.414127, 74)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_46"
 enemy_ids = Array[StringName]([&"acechador"])
@@ -474,8 +474,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_47" type="Node3D" parent="." unique_id=29288050]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, 13.235811, 203)
+[node name="Spawner_afueras_47" type="Node3D" parent="." unique_id=131754706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, 13.228579, 203)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_47"
 enemy_ids = Array[StringName]([&"guardian", &"esbirro_oseo", &"esbirro_oseo"])
@@ -484,8 +484,8 @@ level_min = 28
 level_max = 30
 radius = 7.0
 
-[node name="Spawner_afueras_48" type="Node3D" parent="." unique_id=2128618676]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -266, 15.095747, -16)
+[node name="Spawner_afueras_48" type="Node3D" parent="." unique_id=192648882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -266, 15.099459, -16)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_48"
 enemy_ids = Array[StringName]([&"guardia_orden", &"guardia_orden", &"adepto_circulo"])
@@ -494,8 +494,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_49" type="Node3D" parent="." unique_id=1718012638]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -226, 15.78286, 216)
+[node name="Spawner_afueras_49" type="Node3D" parent="." unique_id=1810236508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -226, 15.779368, 216)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_49"
 enemy_ids = Array[StringName]([&"acechador"])
@@ -504,8 +504,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_50" type="Node3D" parent="." unique_id=1927353728]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -213, 19.088629, -289)
+[node name="Spawner_afueras_50" type="Node3D" parent="." unique_id=1539438400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -213, 19.091274, -289)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_50"
 enemy_ids = Array[StringName]([&"adepto_circulo", &"hechicero"])
@@ -514,8 +514,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_51" type="Node3D" parent="." unique_id=652498158]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 333, 21.100344, 165)
+[node name="Spawner_afueras_51" type="Node3D" parent="." unique_id=1467538704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 333, 21.100637, 165)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_51"
 enemy_ids = Array[StringName]([&"guardian", &"esbirro_oseo", &"esbirro_oseo"])
@@ -524,7 +524,7 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_52" type="Node3D" parent="." unique_id=1010865660]
+[node name="Spawner_afueras_52" type="Node3D" parent="." unique_id=221404544]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 18.6841, -261)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_52"
@@ -534,7 +534,7 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_53" type="Node3D" parent="." unique_id=1525501092]
+[node name="Spawner_afueras_53" type="Node3D" parent="." unique_id=1206689927]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173, 18.127148, 308)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_53"
@@ -544,8 +544,8 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_54" type="Node3D" parent="." unique_id=1916975450]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 280, 14.345704, 130)
+[node name="Spawner_afueras_54" type="Node3D" parent="." unique_id=1671852006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 280, 14.344186, 130)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_54"
 enemy_ids = Array[StringName]([&"invocador", &"esbirro_oseo", &"acechador"])
@@ -554,8 +554,8 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_55" type="Node3D" parent="." unique_id=121439377]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177, 18.91948, -327)
+[node name="Spawner_afueras_55" type="Node3D" parent="." unique_id=1222341855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177, 18.829878, -327)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_55"
 enemy_ids = Array[StringName]([&"espectro_vacio", &"acechador"])
@@ -564,8 +564,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_56" type="Node3D" parent="." unique_id=1410121773]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -231, 15.197522, 311)
+[node name="Spawner_afueras_56" type="Node3D" parent="." unique_id=1668587426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -231, 15.223, 311)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_56"
 enemy_ids = Array[StringName]([&"guardia_orden", &"guardia_orden", &"adepto_circulo"])
@@ -574,8 +574,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_57" type="Node3D" parent="." unique_id=708327210]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 254, 15.484363, -84)
+[node name="Spawner_afueras_57" type="Node3D" parent="." unique_id=2040092592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 254, 15.48616, -84)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_57"
 enemy_ids = Array[StringName]([&"acechador"])
@@ -584,8 +584,8 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_58" type="Node3D" parent="." unique_id=1211812745]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -180, 17.27578, 305)
+[node name="Spawner_afueras_58" type="Node3D" parent="." unique_id=1568830180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -180, 17.320257, 305)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_58"
 enemy_ids = Array[StringName]([&"adepto_circulo", &"hechicero"])
@@ -594,8 +594,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_59" type="Node3D" parent="." unique_id=999316404]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 260, 12.421506, 208)
+[node name="Spawner_afueras_59" type="Node3D" parent="." unique_id=44877975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 260, 12.423659, 208)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_59"
 enemy_ids = Array[StringName]([&"guardian", &"esbirro_oseo", &"esbirro_oseo"])
@@ -604,8 +604,8 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_60" type="Node3D" parent="." unique_id=2069554195]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51, 17.022678, -328)
+[node name="Spawner_afueras_60" type="Node3D" parent="." unique_id=1056474795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51, 17.042305, -328)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_60"
 enemy_ids = Array[StringName]([&"espectro", &"hechicero"])
@@ -614,8 +614,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_61" type="Node3D" parent="." unique_id=959873715]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -264, 16.68715, -115)
+[node name="Spawner_afueras_61" type="Node3D" parent="." unique_id=222815163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -264, 16.698872, -115)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_61"
 enemy_ids = Array[StringName]([&"guardia_orden"])
@@ -624,8 +624,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_62" type="Node3D" parent="." unique_id=153621105]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 319, 15.631633, -219)
+[node name="Spawner_afueras_62" type="Node3D" parent="." unique_id=1178743064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 319, 15.630488, -219)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_62"
 enemy_ids = Array[StringName]([&"invocador", &"esbirro_oseo", &"acechador"])
@@ -634,8 +634,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_63" type="Node3D" parent="." unique_id=1852061830]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109, 16.0388, 337)
+[node name="Spawner_afueras_63" type="Node3D" parent="." unique_id=1583039017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109, 16.015604, 337)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_63"
 enemy_ids = Array[StringName]([&"espectro_vacio", &"acechador"])
@@ -644,8 +644,8 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_64" type="Node3D" parent="." unique_id=888244641]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 215, 13.367933, 231)
+[node name="Spawner_afueras_64" type="Node3D" parent="." unique_id=140576977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 215, 13.364853, 231)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_64"
 enemy_ids = Array[StringName]([&"guardia_orden", &"guardia_orden", &"adepto_circulo"])
@@ -654,8 +654,8 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_65" type="Node3D" parent="." unique_id=839546487]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -273, 13.027816, 116)
+[node name="Spawner_afueras_65" type="Node3D" parent="." unique_id=367598970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -273, 13.0300865, 116)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_65"
 enemy_ids = Array[StringName]([&"acechador"])
@@ -664,8 +664,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_66" type="Node3D" parent="." unique_id=1997356381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -331, 13.988685, 159)
+[node name="Spawner_afueras_66" type="Node3D" parent="." unique_id=1219414294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -331, 13.9934225, 159)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_66"
 enemy_ids = Array[StringName]([&"adepto_circulo", &"hechicero"])
@@ -674,8 +674,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_67" type="Node3D" parent="." unique_id=148080528]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -147, 17.484547, -338)
+[node name="Spawner_afueras_67" type="Node3D" parent="." unique_id=944104516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -147, 17.49028, -338)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_67"
 enemy_ids = Array[StringName]([&"guardian", &"esbirro_oseo", &"esbirro_oseo"])
@@ -684,8 +684,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_68" type="Node3D" parent="." unique_id=373918710]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -271, 12.574438, 191)
+[node name="Spawner_afueras_68" type="Node3D" parent="." unique_id=1434088425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -271, 12.558865, 191)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_68"
 enemy_ids = Array[StringName]([&"espectro", &"hechicero"])
@@ -694,8 +694,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_69" type="Node3D" parent="." unique_id=830289260]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102, 17.628191, -266)
+[node name="Spawner_afueras_69" type="Node3D" parent="." unique_id=1133609968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102, 17.625027, -266)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_69"
 enemy_ids = Array[StringName]([&"guardia_orden"])
@@ -704,8 +704,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_70" type="Node3D" parent="." unique_id=1626536023]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -232, 16.5205, -221)
+[node name="Spawner_afueras_70" type="Node3D" parent="." unique_id=1625962525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -232, 16.52313, -221)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_70"
 enemy_ids = Array[StringName]([&"invocador", &"esbirro_oseo", &"acechador"])
@@ -714,8 +714,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_71" type="Node3D" parent="." unique_id=354029670]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 326, 16.747698, -151)
+[node name="Spawner_afueras_71" type="Node3D" parent="." unique_id=189326349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 326, 16.753923, -151)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_71"
 enemy_ids = Array[StringName]([&"espectro_vacio", &"acechador"])
@@ -724,8 +724,8 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_72" type="Node3D" parent="." unique_id=261816913]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 13.976362, 280)
+[node name="Spawner_afueras_72" type="Node3D" parent="." unique_id=1406283075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 13.976343, 280)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_72"
 enemy_ids = Array[StringName]([&"guardia_orden", &"guardia_orden", &"adepto_circulo"])
@@ -734,8 +734,8 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_73" type="Node3D" parent="." unique_id=770374741]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 17.20926, -274)
+[node name="Spawner_afueras_73" type="Node3D" parent="." unique_id=5499404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 17.264982, -274)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_73"
 enemy_ids = Array[StringName]([&"acechador"])
@@ -744,8 +744,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_74" type="Node3D" parent="." unique_id=2026043614]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -320, 15.848767, -236)
+[node name="Spawner_afueras_74" type="Node3D" parent="." unique_id=612979012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -320, 15.860843, -236)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_74"
 enemy_ids = Array[StringName]([&"adepto_circulo", &"hechicero"])
@@ -754,8 +754,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_75" type="Node3D" parent="." unique_id=475629892]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 329, 16.08489, 93)
+[node name="Spawner_afueras_75" type="Node3D" parent="." unique_id=1956647631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 329, 16.070627, 93)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_75"
 enemy_ids = Array[StringName]([&"guardian", &"esbirro_oseo", &"esbirro_oseo"])
@@ -764,8 +764,8 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_76" type="Node3D" parent="." unique_id=516685834]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 13.713242, 318)
+[node name="Spawner_afueras_76" type="Node3D" parent="." unique_id=377337636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 13.711559, 318)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_76"
 enemy_ids = Array[StringName]([&"espectro", &"hechicero"])
@@ -774,8 +774,8 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_77" type="Node3D" parent="." unique_id=175622628]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 253, 14.964188, -23)
+[node name="Spawner_afueras_77" type="Node3D" parent="." unique_id=322496107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 253, 14.9674015, -23)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_77"
 enemy_ids = Array[StringName]([&"guardia_orden"])
@@ -784,8 +784,8 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_78" type="Node3D" parent="." unique_id=1934695296]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160, 18.040833, -251)
+[node name="Spawner_afueras_78" type="Node3D" parent="." unique_id=2024466263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160, 18.046791, -251)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_78"
 enemy_ids = Array[StringName]([&"invocador", &"esbirro_oseo", &"acechador"])
@@ -794,8 +794,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_79" type="Node3D" parent="." unique_id=562126386]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125, 16.99706, -320)
+[node name="Spawner_afueras_79" type="Node3D" parent="." unique_id=1411369184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125, 16.965122, -320)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_79"
 enemy_ids = Array[StringName]([&"espectro_vacio", &"acechador"])
@@ -804,7 +804,7 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_80" type="Node3D" parent="." unique_id=1369568585]
+[node name="Spawner_afueras_80" type="Node3D" parent="." unique_id=1347863302]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -178, 15.224957, 241)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_80"
@@ -814,8 +814,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_81" type="Node3D" parent="." unique_id=1496174648]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 331, 14.324059, -72)
+[node name="Spawner_afueras_81" type="Node3D" parent="." unique_id=1215575805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 331, 14.394113, -72)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_81"
 enemy_ids = Array[StringName]([&"acechador"])
@@ -824,8 +824,8 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_82" type="Node3D" parent="." unique_id=1649733920]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -270, 16.644888, -68)
+[node name="Spawner_afueras_82" type="Node3D" parent="." unique_id=13298008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -270, 16.6783, -68)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_82"
 enemy_ids = Array[StringName]([&"adepto_circulo", &"hechicero"])
@@ -834,8 +834,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_83" type="Node3D" parent="." unique_id=457224440]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -322, 18.49476, 209)
+[node name="Spawner_afueras_83" type="Node3D" parent="." unique_id=777326184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -322, 18.494759, 209)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_83"
 enemy_ids = Array[StringName]([&"guardian", &"esbirro_oseo", &"esbirro_oseo"])
@@ -844,8 +844,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_84" type="Node3D" parent="." unique_id=798073710]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -332, 13.710839, -29)
+[node name="Spawner_afueras_84" type="Node3D" parent="." unique_id=862839801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -332, 13.733822, -29)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_84"
 enemy_ids = Array[StringName]([&"espectro", &"hechicero"])
@@ -854,8 +854,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_85" type="Node3D" parent="." unique_id=1706746878]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 234, 16.601036, -202)
+[node name="Spawner_afueras_85" type="Node3D" parent="." unique_id=2076632499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 234, 16.600847, -202)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_85"
 enemy_ids = Array[StringName]([&"guardia_orden"])
@@ -864,8 +864,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_86" type="Node3D" parent="." unique_id=1337716524]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -99, 15.487337, -340)
+[node name="Spawner_afueras_86" type="Node3D" parent="." unique_id=571094710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -99, 15.487932, -340)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_86"
 enemy_ids = Array[StringName]([&"invocador", &"esbirro_oseo", &"acechador"])
@@ -874,8 +874,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_87" type="Node3D" parent="." unique_id=493025905]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -331, 17.97882, -76)
+[node name="Spawner_afueras_87" type="Node3D" parent="." unique_id=2070785206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -331, 17.981659, -76)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_87"
 enemy_ids = Array[StringName]([&"espectro_vacio", &"acechador"])
@@ -884,8 +884,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_88" type="Node3D" parent="." unique_id=2007366160]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 229, 15.582206, 150)
+[node name="Spawner_afueras_88" type="Node3D" parent="." unique_id=985785577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 229, 15.582479, 150)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_88"
 enemy_ids = Array[StringName]([&"guardia_orden", &"guardia_orden", &"adepto_circulo"])
@@ -894,8 +894,8 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_89" type="Node3D" parent="." unique_id=1849631309]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -325, 19.056753, -140)
+[node name="Spawner_afueras_89" type="Node3D" parent="." unique_id=1540436927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -325, 19.06393, -140)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_89"
 enemy_ids = Array[StringName]([&"acechador"])
@@ -904,8 +904,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_90" type="Node3D" parent="." unique_id=1777454979]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 204, 16.803066, -286)
+[node name="Spawner_afueras_90" type="Node3D" parent="." unique_id=118653224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 204, 16.835129, -286)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_90"
 enemy_ids = Array[StringName]([&"adepto_circulo", &"hechicero"])
@@ -914,8 +914,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_91" type="Node3D" parent="." unique_id=2000764078]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 304, 12.024998, 227)
+[node name="Spawner_afueras_91" type="Node3D" parent="." unique_id=464450698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 304, 12.045847, 227)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_91"
 enemy_ids = Array[StringName]([&"guardian", &"esbirro_oseo", &"esbirro_oseo"])
@@ -924,8 +924,8 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_92" type="Node3D" parent="." unique_id=195476186]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133, 17.357714, -256)
+[node name="Spawner_afueras_92" type="Node3D" parent="." unique_id=111531893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133, 17.358711, -256)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_92"
 enemy_ids = Array[StringName]([&"espectro", &"hechicero"])
@@ -934,8 +934,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_93" type="Node3D" parent="." unique_id=1439629694]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 17.276478, -320)
+[node name="Spawner_afueras_93" type="Node3D" parent="." unique_id=885880042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 17.294851, -320)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_93"
 enemy_ids = Array[StringName]([&"guardia_orden"])
@@ -944,8 +944,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_94" type="Node3D" parent="." unique_id=1893732185]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 329, 15.478631, -276)
+[node name="Spawner_afueras_94" type="Node3D" parent="." unique_id=347053190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 329, 15.483093, -276)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_94"
 enemy_ids = Array[StringName]([&"invocador", &"esbirro_oseo", &"acechador"])
@@ -954,7 +954,7 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_95" type="Node3D" parent="." unique_id=859012673]
+[node name="Spawner_afueras_95" type="Node3D" parent="." unique_id=1616456431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143, 16.203537, 270)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_95"
@@ -964,7 +964,7 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_96" type="Node3D" parent="." unique_id=1997012841]
+[node name="Spawner_afueras_96" type="Node3D" parent="." unique_id=208088885]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 14.08694, 275)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_96"
@@ -974,7 +974,7 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_97" type="Node3D" parent="." unique_id=44098508]
+[node name="Spawner_afueras_97" type="Node3D" parent="." unique_id=491646600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -117, 15.803747, 252)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_97"
@@ -984,8 +984,8 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_98" type="Node3D" parent="." unique_id=12858370]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -268, 16.13666, -178)
+[node name="Spawner_afueras_98" type="Node3D" parent="." unique_id=1917104188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -268, 16.13614, -178)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_98"
 enemy_ids = Array[StringName]([&"adepto_circulo", &"hechicero"])
@@ -994,8 +994,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_99" type="Node3D" parent="." unique_id=981872]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -194, 17.238024, -338)
+[node name="Spawner_afueras_99" type="Node3D" parent="." unique_id=6283274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -194, 17.260292, -338)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_99"
 enemy_ids = Array[StringName]([&"guardian", &"esbirro_oseo", &"esbirro_oseo"])
@@ -1004,8 +1004,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_100" type="Node3D" parent="." unique_id=1973734031]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -332, 12.940902, 110)
+[node name="Spawner_afueras_100" type="Node3D" parent="." unique_id=25426128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -332, 12.942342, 110)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_100"
 enemy_ids = Array[StringName]([&"espectro", &"hechicero"])
@@ -1014,7 +1014,7 @@ level_min = 27
 level_max = 29
 radius = 7.0
 
-[node name="Spawner_afueras_101" type="Node3D" parent="." unique_id=94974886]
+[node name="Spawner_afueras_101" type="Node3D" parent="." unique_id=2033208168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 262, 17.718521, -145)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_101"
@@ -1024,8 +1024,8 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_102" type="Node3D" parent="." unique_id=447025034]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199, 16.594767, -238)
+[node name="Spawner_afueras_102" type="Node3D" parent="." unique_id=2080261060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199, 16.586843, -238)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_102"
 enemy_ids = Array[StringName]([&"invocador", &"esbirro_oseo", &"acechador"])
@@ -1034,8 +1034,8 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_afueras_103" type="Node3D" parent="." unique_id=1335230187]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 13.916697, 336)
+[node name="Spawner_afueras_103" type="Node3D" parent="." unique_id=190891322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 13.915901, 336)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_103"
 enemy_ids = Array[StringName]([&"espectro_vacio", &"acechador"])
@@ -1044,8 +1044,8 @@ level_min = 29
 level_max = 31
 radius = 7.0
 
-[node name="Spawner_afueras_104" type="Node3D" parent="." unique_id=756489411]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -322, 16.200764, -189)
+[node name="Spawner_afueras_104" type="Node3D" parent="." unique_id=1411923759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -322, 16.159098, -189)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/afueras_104"
 enemy_ids = Array[StringName]([&"guardia_orden", &"guardia_orden", &"adepto_circulo"])
@@ -1054,7 +1054,7 @@ level_min = 26
 level_max = 28
 radius = 7.0
 
-[node name="Spawner_ladron_1" type="Node3D" parent="." unique_id=342946191]
+[node name="Spawner_ladron_1" type="Node3D" parent="." unique_id=618770194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 9.480208, 200)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/ladron_1"
@@ -1066,7 +1066,7 @@ elite_chance = 1.0
 radius = 2.0
 only_quest = &"a10_dedos"
 
-[node name="Spawner_ladron_1_banda" type="Node3D" parent="." unique_id=559443999]
+[node name="Spawner_ladron_1_banda" type="Node3D" parent="." unique_id=617603361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 9.480208, 200)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/ladron_1_banda"
@@ -1076,8 +1076,8 @@ level_max = 26
 elite_chance = 0.0
 only_quest = &"a10_dedos"
 
-[node name="Spawner_ladron_2" type="Node3D" parent="." unique_id=202630577]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206, 14.232641, 66)
+[node name="Spawner_ladron_2" type="Node3D" parent="." unique_id=791087626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206, 14.232323, 66)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/ladron_2"
 enemy_ids = Array[StringName]([&"guardian"])
@@ -1088,8 +1088,8 @@ elite_chance = 1.0
 radius = 2.0
 only_quest = &"a10_dedos"
 
-[node name="Spawner_ladron_2_banda" type="Node3D" parent="." unique_id=1756335736]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206, 14.232641, 66)
+[node name="Spawner_ladron_2_banda" type="Node3D" parent="." unique_id=866429451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206, 14.232323, 66)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/ladron_2_banda"
 enemy_ids = Array[StringName]([&"hechicero"])
@@ -1098,8 +1098,8 @@ level_max = 26
 elite_chance = 0.0
 only_quest = &"a10_dedos"
 
-[node name="Spawner_ladron_3" type="Node3D" parent="." unique_id=1644975402]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -214, 15.643785, -58)
+[node name="Spawner_ladron_3" type="Node3D" parent="." unique_id=1480847267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -214, 15.610209, -58)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/ladron_3"
 enemy_ids = Array[StringName]([&"invocador"])
@@ -1110,8 +1110,8 @@ elite_chance = 1.0
 radius = 2.0
 only_quest = &"a10_dedos"
 
-[node name="Spawner_ladron_3_banda" type="Node3D" parent="." unique_id=1928831997]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -214, 15.643785, -58)
+[node name="Spawner_ladron_3_banda" type="Node3D" parent="." unique_id=1292821880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -214, 15.610209, -58)
 script = ExtResource("1_u5gte")
 spawner_id = &"ciudad/ladron_3_banda"
 enemy_ids = Array[StringName]([&"esbirro_oseo"])

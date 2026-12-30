@@ -6,7 +6,7 @@
 script = ExtResource("1_fmh8o")
 id = &"sumergido"
 display_name = "Reino Sumergido"
-description = "Cúpulas, columnas y criaturas del fondo marino."
+description = "Costa del sudoeste. Templos que el mar devolvió a medias y barcos partidos."
 half = 144.0
 level_min = 75
 level_max = 90

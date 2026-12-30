@@ -151,31 +151,45 @@ func region_def() -> RegionDefinition:
 func load_region(id: StringName, entry: StringName = &"inicio") -> void:
 	clear()
 	await _let_go()
-	if entry == &"guardado" and Continent.built().any(func(d: RegionDefinition) -> bool: return d.id == id):
-		var there := Continent.at(GameSession.world.position) # justo en la frontera, el piso puede ser de la otra
-		if there != &"":
-			id = there
+	var goal := Vector3.INF # dónde va a aparecer, si no es una entrada de una zona a mano
+	if entry == &"guardado":
+		goal = GameSession.world.position
+		if Mundo.es_zona(id) and Continent.at_mano(goal) == &"valle": # partida de cuando esa zona era un lugar aparte
+			goal = Mundo.puerta(id)
+			entry = &"inicio"
+	elif String(entry).begins_with(Shrine.KEY):
+		goal = JsonUtil.vec3((GameSession.flag(entry, {}) as Dictionary).get("pos"))
+	elif Mundo.es_zona(id) and not Sector.MANO.has(id):
+		goal = Mundo.puerta(id)
+	var mapped := Database.get_def(&"region", id) != null # las de prueba no están en el mapa
+	if mapped and goal.is_finite():
+		id = Continent.at(goal) # justo en la frontera, el piso puede ser de la otra
 	GameSession.world.region = id
 	var def := region_def()
-	if id in preload("res://src/world/umbrales.gd").IDS:
-		var realm := preload("res://src/world/umbrales.gd").new()
-		realm.region_id = id
-		level_root = realm
+	var open := mapped and goal.is_finite() and Continent.at_mano(goal) == &"" # en la tierra de alrededor, que se arma de a sectores
+	if open:
+		level_root = null
 	elif def and ResourceLoader.exists(def.scene_path):
 		level_root = (load(def.scene_path) as PackedScene).instantiate() as Node3D
 	else:
 		var stub := StubRegion.new()
 		stub.region_id = id
 		level_root = stub
-	if level_root is Region:
+	if open or level_root is Region:
 		continent = Continent.new()
 		continent.name = "Continente"
 		add_child(continent)
 		var seasons := (load("res://src/world/outdoor_events.gd") as GDScript).new() as Node3D
 		seasons.name = "Ciclos"
 		continent.add_child(seasons)
-		level_root.position = Continent.origin_of(id)
-		continent.add_child(level_root)
+		continent.region_ready.connect(func(other: StringName) -> void: LootDrop.restore(drops, String(other)))
+		if open:
+			level_root = await continent.mundo.alrededor(goal)
+			if not is_instance_valid(level_root):
+				return
+		else:
+			level_root.position = Continent.origin_of(id)
+			continent.add_child(level_root)
 	else:
 		add_child(level_root)
 	_ensure_atmosphere()
@@ -184,15 +198,18 @@ func load_region(id: StringName, entry: StringName = &"inicio") -> void:
 		await get_tree().physics_frame
 	var at: Transform3D
 	if entry == &"guardado":
-		at = Transform3D(Basis(Vector3.UP, GameSession.world.yaw), GameSession.world.position)
+		at = Transform3D(Basis(Vector3.UP, GameSession.world.yaw), goal)
 	elif String(entry).begins_with(Shrine.KEY):
-		var d: Dictionary = GameSession.flag(entry, {})
-		at = Transform3D(Basis.IDENTITY, beside(shrine_pos(StringName(String(entry).trim_prefix(Shrine.KEY)), JsonUtil.vec3(d.get("pos")))))
+		at = Transform3D(Basis.IDENTITY, beside(shrine_pos(StringName(String(entry).trim_prefix(Shrine.KEY)), goal)))
+	elif open:
+		at = Transform3D(Basis.IDENTITY, goal)
 	else:
 		at = level_root.call(&"entry", entry)
 	if continent:
-		continent.region_ready.connect(func(other: StringName) -> void: LootDrop.restore(drops, String(other)))
-		continent.add(level_root as Region)
+		if not open:
+			continent.add(level_root as Region)
+			if id != &"abismo":
+				await continent.mundo.alrededor(at.origin, 30.0) # cerca del borde, el suelo de al lado también
 	else:
 		LootDrop.restore(drops, String(id))
 	spawn_player(at)
@@ -201,9 +218,8 @@ func load_region(id: StringName, entry: StringName = &"inicio") -> void:
 	if continent and stream:
 		continent.bring_neighbours()
 
-## Cruzar a otra región caminando o volando: sin pantalla de carga.
+## Cruzar a otra zona caminando o volando: sin pantalla de carga. Lo que se pisa (`level_root`) lo lleva el continente.
 func enter_region(id: StringName) -> void:
-	level_root = continent.regions[id]
 	GameSession.world.region = id
 	_update_ambience()
 	EventBus.region_entered.emit(id)
@@ -276,7 +292,7 @@ func travel(shrine_uid: StringName) -> bool:
 		if s.id == shrine_uid:
 			SaveService.autosave()
 			UiManager.close()
-			var here: bool = continent.regions.has(s.region) if continent else level_root is StubRegion
+			var here: bool = is_instance_valid(continent.under(s.pos)) if continent else level_root is StubRegion
 			if is_instance_valid(player) and here:
 				player.place(Transform3D(player.global_basis, beside(shrine_pos(s.id, s.pos))))
 			else:
@@ -315,17 +331,15 @@ func spawn_player(at: Transform3D) -> void:
 		return
 	player = (load(PLAYER) as PackedScene).instantiate() as Player
 	# Una partida guardada cayendo al vacío vuelve a la superficie.
-	if GameSession.world.region in preload("res://src/world/umbrales.gd").IDS and at.origin.x > 48 and at.origin.z > 6 and at.origin.y < -3:
-		at.origin.y = maxf(at.origin.y,-11.95)
-	else:
-		at.origin.y = maxf(at.origin.y, ground_y(at.origin) + 0.05)
+	at.origin.y = maxf(at.origin.y, ground_y(at.origin) + 0.05)
 	player.transform = at
 	actors.add_child(player)
 	player.respawn_point = at
 
 func _ensure_atmosphere() -> void:
-	if level_root.find_children("*", "Atmosphere", true, false).is_empty() and ResourceLoader.exists(ATMOSPHERE):
-		level_root.add_child((load(ATMOSPHERE) as PackedScene).instantiate())
+	var host: Node = continent if continent else level_root
+	if host.find_children("*", "Atmosphere", true, false).is_empty() and ResourceLoader.exists(ATMOSPHERE):
+		host.add_child((load(ATMOSPHERE) as PackedScene).instantiate())
 
 func _update_ambience() -> void:
 	var def := region_def()

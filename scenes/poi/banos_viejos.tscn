@@ -12,7 +12,7 @@
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="10_86t8t"]
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="11_gql0d"]
 
-[node name="BanosViejos" type="Node3D" unique_id=1231527670]
+[node name="BanosViejos" type="Node3D" unique_id=1248612465]
 
 [node name="piso_circular" parent="." unique_id=724619743 instance=ExtResource("1_x4fmh")]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, -0.049999237, 0)
@@ -29,48 +29,48 @@ transform = Transform3D(0.5525313, 0, 0.83349216, 0, 1, 0, -0.83349216, 0, 0.552
 [node name="pilar_roto" parent="." unique_id=707597590 instance=ExtResource("5_ini75")]
 transform = Transform3D(-0.1986693, 0, 0.9800666, 0, 1, 0, -0.9800666, 0, -0.1986693, -1.5098877, -0.07598877, 7.4485016)
 
-[node name="columna_a2" parent="." unique_id=1112323988 instance=ExtResource("3_86q4h")]
+[node name="columna_a2" parent="." unique_id=2067142429 instance=ExtResource("3_86q4h")]
 transform = Transform3D(-0.83349216, 0, 0.55253124, 0, 1, 0, -0.55253124, 0, -0.83349216, -6.3345413, -0.045900345, 4.199234)
 
-[node name="columna_b2" parent="." unique_id=400783117 instance=ExtResource("4_5uwur")]
+[node name="columna_b2" parent="." unique_id=750234477 instance=ExtResource("4_5uwur")]
 transform = Transform3D(-0.9800666, 0, -0.19866922, 0, 1, 0, 0.19866922, 0, -0.9800666, -7.448509, -0.025787354, -1.5098877)
 
-[node name="pilar_roto2" parent="." unique_id=946869246 instance=ExtResource("5_ini75")]
+[node name="pilar_roto2" parent="." unique_id=109338876 instance=ExtResource("5_ini75")]
 transform = Transform3D(-0.5525313, 0, -0.83349216, 0, 1, 0, 0.83349216, 0, -0.5525313, -4.199234, -0.008592606, -6.3345337)
 
-[node name="columna_a3" parent="." unique_id=446891082 instance=ExtResource("3_86q4h")]
+[node name="columna_a3" parent="." unique_id=14962705 instance=ExtResource("3_86q4h")]
 transform = Transform3D(0.19866915, 0, -0.9800666, 0, 1, 0, 0.9800666, 0, 0.19866915, 1.5098877, -0.030225754, -7.4485016)
 
-[node name="columna_b3" parent="." unique_id=622887089 instance=ExtResource("4_5uwur")]
+[node name="columna_b3" parent="." unique_id=1283481593 instance=ExtResource("4_5uwur")]
 transform = Transform3D(0.8334922, 0, -0.5525312, 0, 1, 0, 0.5525312, 0, 0.8334922, 6.3345413, -0.03172493, -4.199234)
 
 [node name="muro_b" parent="." unique_id=928168664 instance=ExtResource("6_r58nu")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.599998, -0.21025467, -2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.599998, -0.2102356, -2)
 
 [node name="muro_a" parent="." unique_id=516358239 instance=ExtResource("7_d0o4e")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.599998, -0.25469017, -2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.599998, -0.25478745, -2)
 
-[node name="banos_cofre" type="Area3D" parent="." unique_id=2132493732]
-transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 2, -0.031930923, -9)
+[node name="banos_cofre" type="Area3D" parent="." unique_id=1145354871]
+transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 2, -0.031835556, -9)
 script = ExtResource("8_8f8nx")
 tier = "raro"
 level = 25
 uid = &"ciudad/banos_cofre"
 
-[node name="recurso_hierba_68_-222" type="Area3D" parent="." unique_id=1057669139]
+[node name="recurso_hierba_68_-222" type="Area3D" parent="." unique_id=57505619]
 transform = Transform3D(0.51975626, 0, 0.8543146, 0, 1, 0, -0.8543146, 0, 0.51975626, -6, -0.044872284, 4)
 script = ExtResource("9_bt0x8")
 kind = "hierba"
 uid = &"ciudad/recurso_hierba_68_-222"
 
-[node name="Zona_banos_viejos" type="Area3D" parent="." unique_id=304411441]
+[node name="Zona_banos_viejos" type="Area3D" parent="." unique_id=968089930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("10_86t8t")
 reach_id = &"banos_viejos"
 size = Vector3(26, 10, 26)
 title = "Baños Viejos"
 
-[node name="Spawner_banos" type="Node3D" parent="." unique_id=309543237]
+[node name="Spawner_banos" type="Node3D" parent="." unique_id=558575446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03619957, 5)
 script = ExtResource("11_gql0d")
 spawner_id = &"ciudad/banos"

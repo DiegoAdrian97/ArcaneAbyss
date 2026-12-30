@@ -27,11 +27,12 @@ static func find(id: StringName) -> Dictionary:
 	if root == null or id == &"":
 		return {}
 	var now := Time.get_ticks_msec() / 1000.0
-	var hit: Dictionary = _index.get(id, {}) if _level == root.get_instance_id() else {}
+	var where := (World.current.continent if World.current.continent else root).get_instance_id() # en la superficie, caminar no cambia de nivel
+	var hit: Dictionary = _index.get(id, {}) if _level == where else {}
 	if hit.is_empty() or not is_instance_valid(hit.node):
-		if _level == root.get_instance_id() and now - _scanned < RETRY_SECONDS:
+		if _level == where and now - _scanned < RETRY_SECONDS:
 			return {}
-		_level = root.get_instance_id()
+		_level = where
 		_scanned = now
 		_index = UiMap.places(root)
 		hit = _index.get(id, {})

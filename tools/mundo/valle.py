@@ -68,7 +68,7 @@ STREAMS = [
     # Arroyo de las Velas: from the western hills past the cave of lights
     (1.8, [(-398, 118, 17.0), (-330, 112, 15.2), (-304, 100, 14.8, 11.9), (-268, 88, 11.6), (-222, 92, 11.1), (-204, 34, 10.8), (-172, 12, 10.3)]),
     # Arroyo del Sur: from the lookout hill round the village
-    (1.6, [(-150, 398, 15.0), (-140, 330, 13.6), (-150, 262, 12.4), (-112, 214, 11.2), (-104, 160, 10.6), (-118, 118, 10.2), (-112, 66, 9.3)]),
+    (1.6, [(-146, 366, 14.4), (-140, 330, 13.6), (-150, 262, 12.4), (-112, 214, 11.2), (-104, 160, 10.6), (-118, 118, 10.2), (-112, 66, 9.3)]),
 ]
 PASOS = [(0, 354, 13.0, 0, 385, 15.0, 6.5)]  # the south gorge, into the city's land
 # Same places as kit.shrine() in poi_valle.gd and poi_rescoldo.gd.

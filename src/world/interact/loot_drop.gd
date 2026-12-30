@@ -157,8 +157,10 @@ func _use(_player: Node) -> bool:
 static func place_of(at: Vector3) -> String:
 	if Expedition.active():
 		return "mazmorra/%s" % GameSession.world.expedition.get(&"seed", 0)
-	var region := Continent.at(at) if is_instance_valid(World.current) and World.current.continent else &""
-	return String(region if region != &"" else GameSession.world.region)
+	if not is_instance_valid(World.current) or World.current.continent == null:
+		return String(GameSession.world.region)
+	var hand := Continent.at_mano(at)
+	return String(hand if hand != &"" else Mundo.ficha(at.x, at.z))
 
 func _remember() -> void:
 	var all: Dictionary = GameSession.world.flags.get_or_add(PENDING, {})
