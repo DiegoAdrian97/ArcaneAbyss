@@ -31,21 +31,24 @@ func test_cada_clase_tiene_las_suyas() -> void:
 	SpellVfx.root_override = null
 	VfxLib.manual = false
 
-func test_las_cuatro_corren_con_cada_clase() -> void:
+func test_cada_clase_corre_su_definitiva() -> void:
 	for rol: String in Look.CLASES:
-		for id: StringName in SpellCaster.ULTIMATES:
-			var me := actor(Combatant.Faction.PLAYER, 500.0)
-			me.hero_class = rol
-			var caster := SpellCaster.new()
-			me.get_parent().add_child(caster)
-			caster.combatant = me
-			caster.free_mode = true
-			me.stats.add_flag(&"t", SpellCaster.ULTIMATES[id])
-			ok(caster.cast_ultimate(Vector3(0, 1.6, 0), Vector3(0, -0.3, -1).normalized(), id), "%s %s sale" % [rol, id])
+		var id: StringName = SpellCaster.ClassUlt.KIT[rol][0]
+		var me := actor(Combatant.Faction.PLAYER, 500.0)
+		me.hero_class = rol
+		actor(Combatant.Faction.ENEMY, 100000.0, Vector3(0, 0, -3)) # la del Asesino pide un enemigo cerca
+		var caster := SpellCaster.new()
+		me.get_parent().add_child(caster)
+		caster.combatant = me
+		caster.free_mode = true
+		me.stats.add_flag(&"t", &"def_meteoritos")
+		var salio := caster.cast_ultimate(Vector3(0, 1.6, 0), Vector3(0, -0.3, -1).normalized(), id)
+		ok(salio, "%s %s sale" % [rol, id])
+		if salio:
 			var u := caster.ultimate
 			eq(u.role, rol, "%s %s sabe su clase" % [rol, id])
 			for k in 200:
 				if is_instance_valid(u) and not u.is_queued_for_deletion():
 					u.step(0.1)
 			ok(not is_instance_valid(u) or u.is_queued_for_deletion(), "%s %s termina" % [rol, id])
-			cleanup()
+		cleanup()

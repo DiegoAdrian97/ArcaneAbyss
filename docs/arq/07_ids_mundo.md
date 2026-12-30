@@ -74,6 +74,7 @@
 | `caravana_tobias` / `carga_caravana` | reach / interact ×3 | Valle (72,11) | `v5_caravana`: 3 `hechicero`, 2 `esbirro_oseo` |
 | `camposanto` / `tumba_abierta` / `lapida_sin_nombre` | reach / interact ×4 / interact | Valle (63,170) | `v6_camposanto`: 4 `espectro` |
 | `ermita_hundida` / `inscripcion_ermita` / `altar_ermita` | reach / interact ×3 / interact | Valle (185,110) | `v8_letra` |
+| `elegir_rama` | interact | Grimorio, pestaña Especialización | `elegir_rama`: se cumple al elegir rama (nivel 20) |
 | `badajo_mudo` | interact | Santuario Mudo | `v10_campanero`: `espectro_campanero` |
 | `faro_rescoldo` / `asedio_rescoldo` | interact ×3 / oleadas | alrededores y puerta norte de Rescoldo | `v11_noche`: 4 oleadas |
 | `corazon_fractura` | interact | Primera Fractura | `v12_primero`: `guardian_primero` |

@@ -70,3 +70,43 @@ func test_barriles_del_kit() -> void:
 	for piece in pieces:
 		ok(not piece.find_children("*", "CollisionShape3D", true, false).is_empty(), "conserva la colision importada")
 	house.free()
+
+
+## Cada pieza de la casa tiene su modelo, entra en su módulo y se agrupa al repetirse.
+func test_piezas_de_casa() -> void:
+	for file in ["columna", "escalera_madera", "estandarte", "pared_madera", "pared_piedra", "pared_puerta", "pared_ventana",
+			"piso_madera", "piso_piedra", "techo_paja", "techo_teja"]:
+		var def := load("res://data/piece/%s.tres" % file) as BuildPieceDefinition
+		ok(ResourceLoader.exists(def.scene_path), file + " tiene modelo")
+		var house := Node3D.new()
+		var hub := Node3D.new()
+		house.add_child(hub)
+		var pieces: Array[Node3D] = []
+		var hidden: Array[MeshInstance3D] = []
+		var scenes := {}
+		for i in 3:
+			var piece := PlayerHouse.visual(def, scenes)
+			piece.position.x = i * 2.0
+			house.add_child(piece)
+			pieces.append(piece)
+		var mi := pieces[0].find_children("*", "MeshInstance3D", true, false)
+		if pieces[0] is MeshInstance3D:
+			mi.append(pieces[0])
+		eq(mi.size(), 1, file + " es una sola malla")
+		var box := (mi[0] as MeshInstance3D).mesh.get_aabb()
+		var top := 0.08 if PlayerHouse.is_floor(def) else float(def.size.y)
+		ok(box.size.x <= def.size.x + 0.05 and box.end.y <= top + 0.01 and box.position.y > -0.07, "%s entra en su módulo: %s" % [file, box])
+		for i in (mi[0] as MeshInstance3D).mesh.get_surface_count():
+			ok((mi[0] as MeshInstance3D).get_active_material(i) is ShaderMaterial, "%s: material %d del mundo" % [file, i])
+		eq(Batcher.rebuild(hub, pieces, hidden), 3, file + " se agrupa")
+		eq(hub.get_child_count(), 1, file + " en un lote")
+		house.free()
+
+
+## El relieve no cambia cuánto metal pide cada material: sin reflejos se baja a propósito.
+func test_relieve_respeta_el_metal() -> void:
+	for metal: float in [0.0, 0.1, 0.4, 0.95]:
+		var m := StandardMaterial3D.new()
+		m.metallic = metal
+		MaterialLibrary.relieve(m, "hierro")
+		eq(m.metallic, metal, "metal pedido")

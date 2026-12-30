@@ -152,7 +152,6 @@ static func relieve(m: BaseMaterial3D, set_name: String, triplanar := false) -> 
 	if set_name in METALS and m.metallic_texture == null:
 		m.metallic_texture = orm
 		m.metallic_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_BLUE
-		m.metallic = maxf(m.metallic, 0.78)
 	m.roughness = clampf(m.roughness / _mean_rough(set_name, orm), 0.04, 1.0)
 	if triplanar:
 		m.uv1_triplanar = true
