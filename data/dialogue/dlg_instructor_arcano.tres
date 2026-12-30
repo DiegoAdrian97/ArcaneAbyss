@@ -75,6 +75,108 @@ nodes = Array[Dictionary]([{
 "next": "",
 "text": "Ya sé pelear. Salteemos la prueba."
 }, {
+"conditions": [{
+"id": "r_piromante_1",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_piromante_1",
+"text": "¿Qué estudiamos, magíster?"
+}, {
+"conditions": [{
+"id": "r_piromante_1",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_piromante_1_fin",
+"text": "La hipótesis se sostiene."
+}, {
+"conditions": [{
+"id": "r_piromante_2",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_piromante_2",
+"text": "¿Hay segundo ensayo?"
+}, {
+"conditions": [{
+"id": "r_piromante_2",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_piromante_2_fin",
+"text": "Evaristo anotó tres cráteres."
+}, {
+"conditions": [{
+"id": "r_piromante_3",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_piromante_3",
+"text": "Quiero defender mi tesis."
+}, {
+"conditions": [{
+"id": "r_piromante_3",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_piromante_3_fin",
+"text": "Aprobada."
+}, {
+"conditions": [{
+"id": "r_criomante_1",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_criomante_1",
+"text": "¿Qué medimos hoy?"
+}, {
+"conditions": [{
+"id": "r_criomante_1",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_criomante_1_fin",
+"text": "Se congelan."
+}, {
+"conditions": [{
+"id": "r_criomante_2",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_criomante_2",
+"text": "Sigamos con el hielo."
+}, {
+"conditions": [{
+"id": "r_criomante_2",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_criomante_2_fin",
+"text": "Ysra me dio sopa."
+}, {
+"conditions": [{
+"id": "r_criomante_3",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_criomante_3",
+"text": "La lección final."
+}, {
+"conditions": [{
+"id": "r_criomante_3",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_criomante_3_fin",
+"text": "Hielo en todo el Costillar."
+}, {
 "conditions": [],
 "effects": [],
 "next": "",
@@ -82,6 +184,252 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Magíster Ovidio",
 "text": "¿Practicamos?"
+}, {
+"id": "r_piromante_1",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_piromante_1",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Traigo datos."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Otro día."
+}],
+"speaker": "Magíster Ovidio",
+"text": "La combustión sostenida. Hipótesis: lo que ya arde arde mejor. Verifíquelo en el Hongal. Sin tocar los hongos."
+}, {
+"id": "r_piromante_1_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_piromante_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Casi intactos."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_piromante_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Siguiente ensayo?"
+}],
+"speaker": "Magíster Ovidio",
+"text": "Excelente. Y los hongos, ¿intactos? No responda, huelo desde acá."
+}, {
+"id": "r_piromante_2",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_piromante_2",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a calcular."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Más tarde."
+}],
+"speaker": "Magíster Ovidio",
+"text": "Área. Quince mediciones contra ganado hostil. Y que el cartógrafo anote los cráteres, por si reclaman."
+}, {
+"id": "r_piromante_2_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_piromante_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Fueron seis."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_piromante_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Prefiero su número."
+}],
+"speaker": "Magíster Ovidio",
+"text": "Yo conté cinco. El hombre redondea a la baja. Muy bien."
+}, {
+"id": "r_piromante_3",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_piromante_3",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Acepto el jurado."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Falta bibliografía."
+}],
+"speaker": "Magíster Ovidio",
+"text": "Jurado: los guardianes del Templo del Arroyo Frío. No leen. Convénzalos."
+}, {
+"id": "r_piromante_3_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_piromante_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "La ceja crece."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_piromante_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Gracias, magíster."
+}],
+"speaker": "Magíster Ovidio",
+"text": "Con distinción y una ceja menos. Maestría, piromante. Publique, pero lejos de mi biblioteca."
+}, {
+"id": "r_criomante_1",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_criomante_1",
+"type": "quest_start"
+}],
+"next": "",
+"text": "En ese orden."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Hoy no."
+}],
+"speaker": "Magíster Ovidio",
+"text": "El umbral de congelación en bandoleros. Congele, golpee, tome nota. En ese orden."
+}, {
+"id": "r_criomante_1_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_criomante_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Castañetean."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_criomante_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Algo más?"
+}],
+"speaker": "Magíster Ovidio",
+"text": "Fascinante. ¿Y protestan? No, claro. Justamente."
+}, {
+"id": "r_criomante_2",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_criomante_2",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Rompo y meriendo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Luego."
+}],
+"speaker": "Magíster Ovidio",
+"text": "Fractura. Cinco ejemplares rotos en estado sólido. Después tome algo caliente, que lo veo azul."
+}, {
+"id": "r_criomante_2_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_criomante_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "La sopa también."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_criomante_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Sigo con frío."
+}],
+"speaker": "Magíster Ovidio",
+"text": "Variable no controlada, pero aceptable. Los datos son limpios."
+}, {
+"id": "r_criomante_3",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_criomante_3",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Los detengo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Preciso abrigo."
+}],
+"speaker": "Magíster Ovidio",
+"text": "Toros cimarrones. Sangre caliente, mucha masa. Si los detiene, detiene cualquier cosa."
+}, {
+"id": "r_criomante_3_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_criomante_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "No toqué nada."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_criomante_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Hasta junio, entonces."
+}],
+"speaker": "Magíster Ovidio",
+"text": "Hasta junio, calculo. Maestría, criomante. Impecable, y sin tocar nada mío."
 }])
 id = &"dlg_instructor_arcano"
 display_name = "Magíster Ovidio"

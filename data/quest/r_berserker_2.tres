@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_jb6om"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_y4pbj"]
+
+[sub_resource type="Resource" id="Resource_jb6om"]
+script = ExtResource("2_y4pbj")
+id = &"vuelta"
+text = "Acertá con Torbellino o sus variantes en el Templo del Arroyo Frío"
+type = &"skill"
+target = &"ring"
+count = 20
+hint = "La furia juntada le suma pulsos."
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_y4pbj"]
+script = ExtResource("2_y4pbj")
+id = &"remate"
+text = "Rematá a cuatro estando con menos de la mitad de la vida"
+type = &"skill"
+target = &"baja:rama@herido"
+count = 4
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_08m20"]
+script = ExtResource("2_y4pbj")
+id = &"amparo"
+text = "Pedile a Amparo que dibuje lo que quedó de tu hacha"
+type = &"talk"
+target = &"amparo"
+marker = &"amparo"
+
+[sub_resource type="Resource" id="Resource_tgyu3"]
+script = ExtResource("2_y4pbj")
+id = &"volver"
+text = "Volvé con Sargenta Ibarra"
+type = &"interact"
+target = &"charla_r_berserker_2"
+marker = &"instructor_guerrero"
+
+[resource]
+script = ExtResource("1_jb6om")
+act = 2
+giver = &"instructor_guerrero"
+region = &"valle"
+path = "Berserker"
+level = 26
+steps = Array[ExtResource("2_y4pbj")]([SubResource("Resource_jb6om"), SubResource("Resource_y4pbj"), SubResource("Resource_08m20"), SubResource("Resource_tgyu3")])
+rewards = {
+"resources": {
+"esencia": 8,
+"oro": 650
+},
+"xp": 6506
+}
+prerequisites = Array[StringName]([&"r_berserker_1"])
+min_level = 26
+id = &"r_berserker_2"
+display_name = "El barrido"
+description = "Ibarra quiere ver un torbellino que no deje a nadie para contarlo."

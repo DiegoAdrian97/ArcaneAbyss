@@ -50,7 +50,7 @@ func _echo_cast(echo: Variant) -> void:
 	var from := d.combatant.aim_point()
 	var element: StringName = last_spell.element if last_spell else &"oscuridad"
 	var dmg := Formulas.enemy_damage(def.base_damage, level) * 0.7 * damage_mult
-	Telegraph.spawn(d, &"line", d.global_position, target.world_position() - d.global_position, 14.0, 0.6, EnemyFx.color(element), 0.7)
+	Telegraph.spawn(d, &"line", d.global_position, target.world_position() - d.global_position, 14.0, 0.6, EnemyFx.color(element), 0.7, true)
 	EnemyFx.sound(d, "aviso_proyectil", from)
 	var aim := target.aim_point()
 	get_tree().create_timer(0.7, false, true).timeout.connect(func() -> void:

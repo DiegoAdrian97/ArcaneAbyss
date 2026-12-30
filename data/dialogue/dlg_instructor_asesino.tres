@@ -75,6 +75,108 @@ nodes = Array[Dictionary]([{
 "next": "",
 "text": "Ya sé pelear. Salteemos la prueba."
 }, {
+"conditions": [{
+"id": "r_destripador_1",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_destripador_1",
+"text": "¿Hay trabajo?"
+}, {
+"conditions": [{
+"id": "r_destripador_1",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_destripador_1_fin",
+"text": "La torre quedó libre."
+}, {
+"conditions": [{
+"id": "r_destripador_2",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_destripador_2",
+"text": "¿Algo más fino?"
+}, {
+"conditions": [{
+"id": "r_destripador_2",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_destripador_2_fin",
+"text": "Tobías dice que no vio nada."
+}, {
+"conditions": [{
+"id": "r_destripador_3",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_destripador_3",
+"text": "El contrato grande."
+}, {
+"conditions": [{
+"id": "r_destripador_3",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_destripador_3_fin",
+"text": "Firme acá."
+}, {
+"conditions": [{
+"id": "r_alquimista_oscuro_1",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_alquimista_oscuro_1",
+"text": "¿Sabe de venenos?"
+}, {
+"conditions": [{
+"id": "r_alquimista_oscuro_1",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_alquimista_oscuro_1_fin",
+"text": "Funcionó la dosis."
+}, {
+"conditions": [{
+"id": "r_alquimista_oscuro_2",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_alquimista_oscuro_2",
+"text": "¿Segunda receta?"
+}, {
+"conditions": [{
+"id": "r_alquimista_oscuro_2",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_alquimista_oscuro_2_fin",
+"text": "Hilario no va a tocar nada."
+}, {
+"conditions": [{
+"id": "r_alquimista_oscuro_3",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_alquimista_oscuro_3",
+"text": "Quiero el último."
+}, {
+"conditions": [{
+"id": "r_alquimista_oscuro_3",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_alquimista_oscuro_3_fin",
+"text": "El Campo está callado."
+}, {
 "conditions": [],
 "effects": [],
 "next": "",
@@ -82,6 +184,252 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Maese Cuervo",
 "text": "¿Practicamos?"
+}, {
+"id": "r_destripador_1",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_destripador_1",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Acepto el contrato."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No me interesa."
+}],
+"speaker": "Maese Cuervo",
+"text": "Siempre. Unos caballeros ocupan una torre que lleva mi nombre. No me gusta compartirlo."
+}, {
+"id": "r_destripador_1_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_destripador_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Con eso alcanza."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_destripador_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "La próxima sin gritos."
+}],
+"speaker": "Maese Cuervo",
+"text": "Discreto, no. Efectivo, sí. Cobrás lo efectivo."
+}, {
+"id": "r_destripador_2",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_destripador_2",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Firmo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Otro día."
+}],
+"speaker": "Maese Cuervo",
+"text": "Ejecuciones. Limpias, cinco, firmadas. Después pasá por lo de Tobías: alguien tiene que vender los restos."
+}, {
+"id": "r_destripador_2_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_destripador_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Empiezo?"
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_destripador_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Me basta por hoy."
+}],
+"speaker": "Maese Cuervo",
+"text": "Tobías es un profesional. Vos empezás a serlo."
+}, {
+"id": "r_destripador_3",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_destripador_3",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Como iguales, entonces."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Dejame afilar."
+}],
+"speaker": "Maese Cuervo",
+"text": "Presas que no se mueren de susto. Si las desangrás, firmamos como iguales."
+}, {
+"id": "r_destripador_3_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_destripador_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Nunca lo presté."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_destripador_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Un gusto, maese."
+}],
+"speaker": "Maese Cuervo",
+"text": "Ya firmaste vos, en el pasto. Maestría, destripador. El cuchillo no se presta."
+}, {
+"id": "r_alquimista_oscuro_1",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_alquimista_oscuro_1",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a medir bien."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Hoy no."
+}],
+"speaker": "Maese Cuervo",
+"text": "Sé cobrar por ellos. El Hongal tiene bichos grandes: practicá la dosis ahí, donde nadie pregunta."
+}, {
+"id": "r_alquimista_oscuro_1_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_alquimista_oscuro_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Sobró algo?"
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_alquimista_oscuro_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Aprendí a esperar."
+}],
+"speaker": "Maese Cuervo",
+"text": "Si no hubiera funcionado, me lo contaba otro. Bien medido."
+}, {
+"id": "r_alquimista_oscuro_2",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_alquimista_oscuro_2",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Aviso y vuelvo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Más adelante."
+}],
+"speaker": "Maese Cuervo",
+"text": "Los brutos de las Carboneras pegan fuerte. Envenenalos y notá la diferencia. Y avisale al chacarero: no quiero accidentes gratis."
+}, {
+"id": "r_alquimista_oscuro_2_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_alquimista_oscuro_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Cuidado, no oficio."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_alquimista_oscuro_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Próximo encargo?"
+}],
+"speaker": "Maese Cuervo",
+"text": "Un testigo menos, sin costo. Vas entendiendo el oficio."
+}, {
+"id": "r_alquimista_oscuro_3",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_alquimista_oscuro_3",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Los voy a convencer."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Todavía no."
+}],
+"speaker": "Maese Cuervo",
+"text": "Los muertos del Campo de los Dos Bandos no se envenenan fácil. Por eso pago bien."
+}, {
+"id": "r_alquimista_oscuro_3_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_alquimista_oscuro_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Ni loco."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_alquimista_oscuro_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Trato hecho."
+}],
+"speaker": "Maese Cuervo",
+"text": "Callado, verde y sin firma. Maestría, alquimista. A partir de hoy probás vos mi té."
 }])
 id = &"dlg_instructor_asesino"
 display_name = "Maese Cuervo"

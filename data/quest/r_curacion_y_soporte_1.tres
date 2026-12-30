@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_y124g"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_ruloq"]
+
+[sub_resource type="Resource" id="Resource_y124g"]
+script = ExtResource("2_ruloq")
+id = &"llegar"
+text = "Llegate hasta el Acueducto, gurí"
+type = &"reach"
+target = &"acueducto"
+marker = &"acueducto"
+
+[sub_resource type="Resource" id="Resource_ruloq"]
+script = ExtResource("2_ruloq")
+id = &"semilla"
+text = "Sembrá con Semilla espinosa o sus variantes"
+type = &"skill"
+target = &"seed"
+count = 18
+hint = "Cada impacto prepara una cura mayor."
+marker = &"acueducto"
+
+[sub_resource type="Resource" id="Resource_ama05"]
+script = ExtResource("2_ruloq")
+id = &"aguante"
+text = "Seguí peleando con menos de la mitad de la vida y levantate"
+type = &"skill"
+target = &"rama@herido"
+count = 8
+marker = &"acueducto"
+
+[sub_resource type="Resource" id="Resource_xskq2"]
+script = ExtResource("2_ruloq")
+id = &"volver"
+text = "Volvé con Abuelo Tilo"
+type = &"interact"
+target = &"charla_r_curacion_y_soporte_1"
+marker = &"instructor_druida"
+
+[resource]
+script = ExtResource("1_y124g")
+act = 2
+giver = &"instructor_druida"
+region = &"valle"
+path = "Curación y Soporte"
+level = 20
+steps = Array[ExtResource("2_ruloq")]([SubResource("Resource_y124g"), SubResource("Resource_ruloq"), SubResource("Resource_ama05"), SubResource("Resource_xskq2")])
+rewards = {
+"resources": {
+"esencia": 6,
+"oro": 500
+},
+"xp": 4566
+}
+min_level = 20
+id = &"r_curacion_y_soporte_1"
+display_name = "Primero, el que sangra"
+description = "Tilo dice que no cura bien quien no sabe lo que duele."

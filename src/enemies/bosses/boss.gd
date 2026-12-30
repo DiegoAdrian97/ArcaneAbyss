@@ -363,7 +363,7 @@ func start_ritual() -> void:
 	for i in count:
 		var at := arena_point(TAU * i / count + rng.randf() * 0.6 + 2.2, minf(arena_radius * 0.55, 8.0))
 		_prop(devices, at, 25.0, 0.7, 2.0, BossKit.device(info[0], _move_color()))
-		Telegraph.spawn(self, &"circle", at, Vector3.FORWARD, 1.3, 0.0, Color(1.0, 0.85, 0.2), BossKit.RITUAL_TIME)
+		Telegraph.spawn(self, &"circle", at, Vector3.FORWARD, 1.3, 0.0, Color(1.0, 0.85, 0.2), BossKit.RITUAL_TIME, true)
 	cast = {"kind": &"ritual", "device": info[0], "left": BossKit.RITUAL_TIME}
 	_announce(info[1], 4.0)
 
@@ -374,10 +374,10 @@ func start_cover() -> void:
 	grow_covers()
 	var from := global_position
 	cast = {"kind": &"cover", "from": from, "left": BossKit.COVER_WARN}
-	Telegraph.spawn(self, &"circle", from, Vector3.FORWARD, arena_radius + 2.0, 0.0, _move_color(), BossKit.COVER_WARN)
+	Telegraph.spawn(self, &"circle", from, Vector3.FORWARD, arena_radius + 2.0, 0.0, _move_color(), BossKit.COVER_WARN, true)
 	for c in covers:
 		var safe := c.global_position + (c.global_position - from).slide(Vector3.UP).normalized() * 1.6
-		Telegraph.spawn(self, &"circle", safe, Vector3.FORWARD, 1.0, 0.0, Color(0.2, 1.0, 0.4), BossKit.COVER_WARN)
+		Telegraph.spawn(self, &"circle", safe, Vector3.FORWARD, 1.0, 0.0, Color(0.2, 1.0, 0.4), BossKit.COVER_WARN, true)
 	_announce("¡%s! Ponete detrás de un pilar." % info[0], BossKit.COVER_WARN)
 
 func start_pattern() -> void:
@@ -389,7 +389,7 @@ func start_pattern() -> void:
 	_announce(info[1], BossKit.STRIKE_WARN)
 
 func add_strike(at: Vector3, radius: float, delay: float) -> void:
-	Telegraph.spawn(self, &"circle", at, Vector3.FORWARD, radius, 0.0, _move_color(), delay)
+	Telegraph.spawn(self, &"circle", at, Vector3.FORWARD, radius, 0.0, _move_color(), delay, true)
 	strikes.append({"at": at, "radius": radius, "left": delay})
 
 func _tick_cast(delta: float) -> void:

@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_7kpqa"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_dqghs"]
+
+[sub_resource type="Resource" id="Resource_7kpqa"]
+script = ExtResource("2_dqghs")
+id = &"llegar"
+text = "Subí a la Torre de los Cuervos"
+type = &"reach"
+target = &"torre_cuervos"
+marker = &"torre_cuervos"
+
+[sub_resource type="Resource" id="Resource_dqghs"]
+script = ExtResource("2_dqghs")
+id = &"enganos"
+text = "Sembrá dudas con Falso enemigo o sus variantes"
+type = &"skill"
+target = &"echo"
+count = 12
+marker = &"torre_cuervos"
+
+[sub_resource type="Resource" id="Resource_knttw"]
+script = ExtResource("2_dqghs")
+id = &"pulsos"
+text = "Rompé el engaño con Pulso mental o sus variantes"
+type = &"skill"
+target = &"pulse"
+count = 15
+hint = "El pulso sobre un iluso contagia el pánico."
+marker = &"torre_cuervos"
+
+[sub_resource type="Resource" id="Resource_fwdln"]
+script = ExtResource("2_dqghs")
+id = &"volver"
+text = "Volvé con Doña Iris"
+type = &"interact"
+target = &"charla_r_dominador_1"
+marker = &"instructor_mentalista"
+
+[resource]
+script = ExtResource("1_7kpqa")
+act = 2
+giver = &"instructor_mentalista"
+region = &"valle"
+path = "Dominador"
+level = 20
+steps = Array[ExtResource("2_dqghs")]([SubResource("Resource_7kpqa"), SubResource("Resource_dqghs"), SubResource("Resource_knttw"), SubResource("Resource_fwdln")])
+rewards = {
+"resources": {
+"esencia": 6,
+"oro": 500
+},
+"xp": 4566
+}
+min_level = 20
+id = &"r_dominador_1"
+display_name = "El primer susurro"
+description = "Iris ya sabe que vas a preguntar. Igual quiere oírte antes de mandarte."

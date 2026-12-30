@@ -85,7 +85,9 @@ func _process(delta: float) -> void:
 	_tick = TICK
 	var p := GameSession.player as Node3D
 	if is_instance_valid(p) and p.is_inside_tree():
-		update(Vector2(p.global_position.x, p.global_position.z))
+		# Volando se pide la de donde vas a estar: la de abajo ya quedó atrás cuando llega.
+		var at := Continent.ahead(p) if Continent.rushing() else p.global_position
+		update(Vector2(at.x, at.z))
 
 
 ## Un cambio por vuelta: nunca dos subidas o bajadas juntas.

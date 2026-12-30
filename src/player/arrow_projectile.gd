@@ -5,6 +5,8 @@ extends Node3D
 const GRAVITY := 12.0
 const MASK := 1 | (1 << 2) | (1 << 4)
 const LIFE := 8.0
+## Flechas guardadas para reusar.
+const IDLE := 24
 
 var velocity := Vector3.ZERO
 ## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
@@ -21,6 +23,26 @@ var _stuck := false
 var _paid := false
 var _hit: Array[Combatant] = []
 
+## Una flecha como nueva (reciclada si hay); quien la pide la cuelga de `holder`.
+static func take(holder: Node) -> ArrowProjectile:
+	var a := Pool.take(holder, &"flecha") as ArrowProjectile
+	return a if a else ArrowProjectile.new()
+
+func _recycle() -> void:
+	source = null
+	velocity = Vector3.ZERO
+	damage = 10.0
+	element = &"fisico"
+	pierce = 0
+	exclude = []
+	_age = 0.0
+	_stuck = false
+	_paid = false
+	_hit.clear()
+	transform = Transform3D.IDENTITY
+	request_ready() # vuelve a orientarse al entrar
+	Pool.give(get_parent(), &"flecha", self, IDLE)
+
 func _ready() -> void:
 	if get_child_count() == 0:
 		var mesh := ViewmodelMeshes.arrow()
@@ -31,8 +53,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_age += delta
 	if _age > LIFE:
-		queue_free()
-	if _stuck or _age > LIFE:
+		_recycle()
+		return
+	if _stuck:
 		return
 	velocity.y -= GRAVITY * delta
 	var from := global_position
@@ -58,7 +81,7 @@ func _physics_process(delta: float) -> void:
 		_damage(c, res.position)
 		CombatController._sparks(res.position, res.normal)
 		if pierce <= 0:
-			queue_free()
+			_recycle()
 			return
 		pierce -= 1
 	global_position = to

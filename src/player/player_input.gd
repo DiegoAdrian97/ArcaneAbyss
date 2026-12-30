@@ -6,7 +6,7 @@ const PITCH_LIMIT := 1.53
 ## Grados por píxel con sensibilidad 1.0.
 const MOUSE_DEG := 0.4
 const TAP_SECONDS := 0.2
-var SKILLS := {&"habilidad_q": PlayerCommand.SKILL_Q, &"habilidad_e": PlayerCommand.SKILL_E,
+static var SKILLS := {&"habilidad_q": PlayerCommand.SKILL_Q, &"habilidad_e": PlayerCommand.SKILL_E,
 	&"rapido_1": PlayerCommand.SLOT_1, &"rapido_2": PlayerCommand.SLOT_2,
 	&"rapido_3": PlayerCommand.SLOT_3, &"rapido_4": PlayerCommand.SLOT_4}
 const PLAIN := {&"saltar": PlayerCommand.JUMP, &"atacar": PlayerCommand.ATTACK,
@@ -52,6 +52,23 @@ func _ui_open() -> bool:
 
 var _shift_combo := false
 
+## ¿Ese atajo tiene una técnica puesta? Si no, corriendo con Shift el 1 sigue siendo el 1.
+func _equipped(action: StringName) -> bool:
+	if not action.begins_with("tecnica_"):
+		return true
+	var c := GameSession.character
+	return c.can_use_bars() and StringName(c.loadout.get(CharacterState.slot_at(int(action.trim_prefix("tecnica_")) - 1), &"")) != &""
+
+## ¿Hay alguna técnica puesta en un lugar con Shift? Si no, la esquiva sale al apretar, sin esperar a que sueltes.
+func _shift_skills() -> bool:
+	var c := GameSession.character
+	if not c.can_use_bars():
+		return false
+	for i in range(CharacterState.BAR_SIZE, CharacterState.BAR_SIZE * CharacterState.BAR_COUNT):
+		if c.loadout.has(CharacterState.slot_at(i)) and SettingsService.binding(CharacterState.action_at(i)).begins_with("k:Shift+"):
+			return true
+	return false
+
 func _input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo or _ui_open() or player.dead:
 		return
@@ -59,6 +76,8 @@ func _input(event: InputEvent) -> void:
 	if skill == &"":
 		return
 	if event.shift_pressed:
+		if not _equipped(skill):
+			return
 		_shift_combo = true
 		_shift_held = 0.0
 		# Godot también marca pulsada la tecla simple. Ignorarla hasta soltarla.
@@ -86,6 +105,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"hombro") and player.head.third_person:
 		var side := player.head.shoulder
 		player.head.shoulder = 0.62 if side == 0 else (-0.62 if side > 0 else 0.0)
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed(&"cambiar_config") and not player.dead:
+		ConfigService.next()
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed(&"guardar_arma") and not player.dead:
@@ -158,7 +181,7 @@ func _dodge_and_sprint(cmd: PlayerCommand, delta: float) -> void:
 				cmd.buttons |= PlayerCommand.DODGE
 			_shift_held = 0.0
 		sprint = _shift_held > TAP_SECONDS
-	elif shift_dodge:
+	elif shift_dodge and _shift_skills():
 		# Al soltar se distingue el toque de esquiva de un acorde Shift + tecla.
 		if Input.is_action_just_released(&"esquivar"):
 			cmd.buttons |= PlayerCommand.DODGE

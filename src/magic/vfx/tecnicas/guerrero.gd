@@ -309,7 +309,7 @@ static func _polvo(n: Node3D, pos: Vector3, aro: float, cuantas: int, empuje: fl
 		q.material = _mat("polvo")
 		_procesos[clave] = [m, q]
 	var par: Array = _procesos[clave]
-	var g := GPUParticles3D.new()
+	var g := VfxParticles.emitter(golpe)
 	g.process_material = par[0]
 	g.draw_pass_1 = par[1]
 	g.amount = maxi(2, roundi(cuantas * VfxLib.particle_factor()))
@@ -322,8 +322,7 @@ static func _polvo(n: Node3D, pos: Vector3, aro: float, cuantas: int, empuje: fl
 	var alcance := aro + empuje + 2.0
 	g.visibility_aabb = AABB(Vector3.ONE * -alcance, Vector3.ONE * alcance * 2.0)
 	g.position = pos
-	n.add_child(g)
-	VfxParticles._budget(g, VfxParticles._priority(n))
+	VfxParticles.start(n, g)
 	return g
 
 static func _chispas(n: Node3D, pos: Vector3, cuantas: float, tam := 0.05, dir := Vector3.UP, abre := 180.0) -> void:

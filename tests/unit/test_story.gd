@@ -1,7 +1,7 @@
 extends "res://tests/test_case.gd"
 ## Historia: datos de misiones, diálogos, notas, epílogo e IDs del mundo.
 
-const COND := ["quest_state", "quest_step", "flag", "level_min", "rune", "reputation_min", "decision", "resource_min"]
+const COND := ["quest_state", "quest_step", "flag", "level_min", "rune", "reputation_min", "decision", "resource_min", "can_start"]
 const EFF := ["quest_start", "quest_skip", "choice", "flag", "reputation", "resource", "item", "rune", "xp", "notify", "open", "rest", "trial"]
 const SCREENS := ["comercio", "banco_hechizos", "epilogo", "monturas", "artesania"]
 const TALK := ["charla_", "presentacion_orden", "entrega_mineral"]
@@ -57,7 +57,7 @@ func _check_conditions(where: String, conds: Array) -> void:
 		var id := String(c.id)
 		ok(t in COND, "%s: condición %s" % [where, t])
 		match t:
-			"quest_state", "quest_step", "decision":
+			"quest_state", "quest_step", "decision", "can_start":
 				ok(Database.get_def(&"quest", StringName(id)) != null, "%s: misión %s" % [where, id])
 				if t == "quest_step":
 					ok(_step_of(id, String(c.value)), "%s: paso %s/%s" % [where, id, c.value])
@@ -85,7 +85,7 @@ func test_counts_and_references() -> void:
 	var contracts := _quests().filter(func(q: QuestDefinition) -> bool: return q.repeatable)
 	eq(mains.size(), 14, "principales")
 	eq(contracts.size(), 20, "contratos")
-	eq(_quests().size() - mains.size() - contracts.size(), 50, "secundarias")
+	eq(_quests().size() - mains.size() - contracts.size(), 50 + 36, "secundarias y de rama")
 	for q: QuestDefinition in _quests():
 		var ids := {}
 		for s: QuestStep in q.steps:
@@ -230,14 +230,14 @@ func test_first_town_reaches_level_twenty() -> void:
 	for id: StringName in _main_ids().slice(0, 5):
 		_play(id)
 	for q: QuestDefinition in _quests():
-		if q.region == &"valle" and not q.repeatable and QuestService.state(q.id) == &"":
+		if q.region == &"valle" and q.path == "" and not q.repeatable and QuestService.state(q.id) == &"":
 			_before(q)
 			if QuestService.state(q.id) == &"":
 				_offered(q.id)
 			if QuestService.state(q.id) == &"activa":
 				_play(q.id)
 	for q: QuestDefinition in _quests():
-		if q.region == &"valle":
+		if q.region == &"valle" and q.path == "": # las de rama: test_ramas
 			ok(q.repeatable or QuestService.state(q.id) == &"completada", "%s queda sin hacer" % q.id)
 	ok(GameSession.character.level >= 17 and GameSession.character.level <= 22, "solo con premios llega a %d" % GameSession.character.level)
 	for r: RuneDefinition in Database.all(&"rune"):
@@ -254,7 +254,7 @@ func test_enemies_grow_with_the_player() -> void:
 
 func test_side_quests_and_contracts() -> void:
 	for q: QuestDefinition in _quests():
-		if q.main:
+		if q.main or q.path != "":
 			continue
 		var options: Array = [""]
 		for s: QuestStep in q.steps:

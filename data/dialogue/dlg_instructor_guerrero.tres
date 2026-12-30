@@ -75,6 +75,108 @@ nodes = Array[Dictionary]([{
 "next": "",
 "text": "Ya sé pelear. Salteemos la prueba."
 }, {
+"conditions": [{
+"id": "r_berserker_1",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_berserker_1",
+"text": "¿Qué le falta a mi furia?"
+}, {
+"conditions": [{
+"id": "r_berserker_1",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_berserker_1_fin",
+"text": "Volví. Entero, más o menos."
+}, {
+"conditions": [{
+"id": "r_berserker_2",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_berserker_2",
+"text": "¿Hay otra lección?"
+}, {
+"conditions": [{
+"id": "r_berserker_2",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_berserker_2_fin",
+"text": "Amparo hizo el dibujo."
+}, {
+"conditions": [{
+"id": "r_berserker_3",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_berserker_3",
+"text": "Quiero la prueba final."
+}, {
+"conditions": [{
+"id": "r_berserker_3",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_berserker_3_fin",
+"text": "No aflojé."
+}, {
+"conditions": [{
+"id": "r_centinela_1",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_centinela_1",
+"text": "Enséñeme a cubrirme."
+}, {
+"conditions": [{
+"id": "r_centinela_1",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_centinela_1_fin",
+"text": "Nadie pasó."
+}, {
+"conditions": [{
+"id": "r_centinela_2",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_centinela_2",
+"text": "¿Qué viene ahora?"
+}, {
+"conditions": [{
+"id": "r_centinela_2",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_centinela_2_fin",
+"text": "Bram dice que el escudo sirve."
+}, {
+"conditions": [{
+"id": "r_centinela_3",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_centinela_3",
+"text": "¿Cuál es la última?"
+}, {
+"conditions": [{
+"id": "r_centinela_3",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_centinela_3_fin",
+"text": "Sigo parado."
+}, {
 "conditions": [],
 "effects": [],
 "next": "",
@@ -82,6 +184,252 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Sargenta Ibarra",
 "text": "¿Practicamos?"
+}, {
+"id": "r_berserker_1",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_berserker_1",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a sangrar un rato."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Hoy no."
+}],
+"speaker": "Sargenta Ibarra",
+"text": "Te falta sangrar, soldado. Andá a las Carboneras y pegá cuando ya te duela."
+}, {
+"id": "r_berserker_1_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_berserker_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Todavía me tiembla el brazo."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_berserker_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Qué sigue?"
+}],
+"speaker": "Sargenta Ibarra",
+"text": "Más o menos es como se vuelve. Te vi la cara: ya no preguntás si podés."
+}, {
+"id": "r_berserker_2",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_berserker_2",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Barro y vuelvo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Cuando me cure."
+}],
+"speaker": "Sargenta Ibarra",
+"text": "Pegarle a uno lo hace cualquiera. Quiero que barras. Después pasá por lo de Amparo: que quede registro."
+}, {
+"id": "r_berserker_2_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_berserker_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Pienso dejarla así."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_berserker_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "La voy a afilar igual."
+}],
+"speaker": "Sargenta Ibarra",
+"text": "Mirá eso. Más mella que filo. Así se ve un arma que trabajó."
+}, {
+"id": "r_berserker_3",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_berserker_3",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Yo no freno."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Dejame pensarlo."
+}],
+"speaker": "Sargenta Ibarra",
+"text": "Toros. No se asustan, no negocian y no frenan. Vos tampoco, ¿o sí?"
+}, {
+"id": "r_berserker_3_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_berserker_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Gracias, sargenta."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_berserker_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "La pagué cara."
+}],
+"speaker": "Sargenta Ibarra",
+"text": "Ya sé. Si aflojabas no estabas parado acá. Maestría, berserker. No se la cuentes a nadie que la quiera fácil."
+}, {
+"id": "r_centinela_1",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_centinela_1",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Recibo y devuelvo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Después."
+}],
+"speaker": "Sargenta Ibarra",
+"text": "Cubrirte sabés. Lo que no sabés es contestar. Al Acueducto: recibís uno, devolvés uno."
+}, {
+"id": "r_centinela_1_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_centinela_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Costó."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_centinela_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Y ahora?"
+}],
+"speaker": "Sargenta Ibarra",
+"text": "Esa es la única frase que quiero oír de un centinela. Anotada."
+}, {
+"id": "r_centinela_2",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_centinela_2",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy al Hongal."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Más tarde."
+}],
+"speaker": "Sargenta Ibarra",
+"text": "Aturdir. Un enemigo aturdido es un minuto de sueldo gratis. Y después que Bram te mire ese escudo."
+}, {
+"id": "r_centinela_2_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_centinela_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Me quedo con ese."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_centinela_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Pesa menos que antes."
+}],
+"speaker": "Sargenta Ibarra",
+"text": "Bram dice que sirve de todo lo que no tiene que forjar de nuevo. Bien igual."
+}, {
+"id": "r_centinela_3",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_centinela_3",
+"type": "quest_start"
+}],
+"next": "",
+"text": "No me muevo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Todavía no."
+}],
+"speaker": "Sargenta Ibarra",
+"text": "Dos ejércitos muertos y vos en el medio. No te pido que ganes la guerra. Te pido que no te muevas."
+}, {
+"id": "r_centinela_3_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_centinela_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Me alcanza."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_centinela_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Fue un honor, sargenta."
+}],
+"speaker": "Sargenta Ibarra",
+"text": "Entonces ya sabés lo que sos: el lugar donde los demás se salvan. Maestría, centinela."
 }])
 id = &"dlg_instructor_guerrero"
 display_name = "Sargenta Ibarra"

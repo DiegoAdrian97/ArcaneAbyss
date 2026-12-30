@@ -12,3 +12,6 @@ La superficie de los juegos de `assets/textures/pbr/` sale de escaneos CC0 combi
 - **Poly Haven** (https://polyhaven.com): rock_05, sandstone_cracks, forrest_ground_03, aerial_grass_rock, mossy_rock, bark_brown_02, brown_planks_04.
 - **ambientCG** (https://ambientcg.com): Wood027, Fabric026, Metal009, Snow003, Snow004.
 - **Cuero**: brown_leather de Poly Haven (Rob Tuytel, CC0), tomado del paquete fitout-assets (`fabric.leather`).
+
+## Captura de movimiento
+Las poses del jugador al andar (`assets/anim/pasos.res`) y los gestos de los vecinos salen de la **CMU Graphics Lab Motion Capture Database** (http://mocap.cs.cmu.edu, uso libre; financiada por NSF EIA-0196217), conversión BVH de B. Hahne.

@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_ot40h"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_0wb5d"]
+
+[sub_resource type="Resource" id="Resource_ot40h"]
+script = ExtResource("2_0wb5d")
+id = &"debiles"
+text = "Golpeá con técnicas a enemigos envenenados"
+type = &"skill"
+target = &"rama@envenenado"
+count = 25
+marker = &"carboneros"
+
+[sub_resource type="Resource" id="Resource_0wb5d"]
+script = ExtResource("2_0wb5d")
+id = &"brutos"
+text = "Tumbá a dos brutos del camino"
+type = &"kill"
+target = &"bruto_camino"
+count = 2
+marker = &"carboneros"
+
+[sub_resource type="Resource" id="Resource_f4flk"]
+script = ExtResource("2_0wb5d")
+id = &"hilario"
+text = "Avisale a Hilario que no toque los yuyos de las Carboneras"
+type = &"talk"
+target = &"hilario"
+marker = &"hilario"
+
+[sub_resource type="Resource" id="Resource_qy6qh"]
+script = ExtResource("2_0wb5d")
+id = &"volver"
+text = "Volvé con Maese Cuervo"
+type = &"interact"
+target = &"charla_r_alquimista_oscuro_2"
+marker = &"instructor_asesino"
+
+[resource]
+script = ExtResource("1_ot40h")
+act = 2
+giver = &"instructor_asesino"
+region = &"valle"
+path = "Alquimista oscuro"
+level = 26
+steps = Array[ExtResource("2_0wb5d")]([SubResource("Resource_ot40h"), SubResource("Resource_0wb5d"), SubResource("Resource_f4flk"), SubResource("Resource_qy6qh")])
+rewards = {
+"resources": {
+"esencia": 8,
+"oro": 650
+},
+"xp": 6506
+}
+prerequisites = Array[StringName]([&"r_alquimista_oscuro_1"])
+min_level = 26
+id = &"r_alquimista_oscuro_2"
+display_name = "Los que ya no pegan"
+description = "Un envenenado pega un quinto menos. Cuervo quiere que lo compruebes con la piel."

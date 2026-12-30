@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_dgfc5"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_vhgrq"]
+
+[sub_resource type="Resource" id="Resource_dgfc5"]
+script = ExtResource("2_vhgrq")
+id = &"hoja"
+text = "Matá a cinco desde el sigilo con Hoja oculta o sus variantes"
+type = &"skill"
+target = &"baja:ambush@sigilo"
+count = 5
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_vhgrq"]
+script = ExtResource("2_vhgrq")
+id = &"espectros"
+text = "Apagá cuatro espectros del Templo"
+type = &"kill"
+target = &"espectro"
+count = 4
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_2cs3g"]
+script = ExtResource("2_vhgrq")
+id = &"delfina"
+text = "Preguntale a Delfina si escuchó algo anoche"
+type = &"talk"
+target = &"delfina"
+marker = &"delfina"
+
+[sub_resource type="Resource" id="Resource_d173f"]
+script = ExtResource("2_vhgrq")
+id = &"volver"
+text = "Volvé con Kaede la Callada"
+type = &"interact"
+target = &"charla_r_sombra_2"
+marker = &"instructor_ninja"
+
+[resource]
+script = ExtResource("1_dgfc5")
+act = 2
+giver = &"instructor_ninja"
+region = &"valle"
+path = "Sombra"
+level = 26
+steps = Array[ExtResource("2_vhgrq")]([SubResource("Resource_dgfc5"), SubResource("Resource_vhgrq"), SubResource("Resource_2cs3g"), SubResource("Resource_d173f")])
+rewards = {
+"resources": {
+"esencia": 8,
+"oro": 650
+},
+"xp": 6506
+}
+prerequisites = Array[StringName]([&"r_sombra_1"])
+min_level = 26
+id = &"r_sombra_2"
+display_name = "Un solo corte"
+description = "La hoja oculta no tiene segundo intento."

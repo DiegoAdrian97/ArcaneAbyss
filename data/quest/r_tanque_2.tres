@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_o4hpm"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_2cqm7"]
+
+[sub_resource type="Resource" id="Resource_o4hpm"]
+script = ExtResource("2_2cqm7")
+id = &"llegar"
+text = "Ponete delante en el Templo del Arroyo Frío"
+type = &"reach"
+target = &"templo_frio"
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_2cqm7"]
+script = ExtResource("2_2cqm7")
+id = &"herido"
+text = "Seguí golpeando con menos de la mitad de la vida"
+type = &"skill"
+target = &"rama@herido"
+count = 12
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_j55kc"]
+script = ExtResource("2_2cqm7")
+id = &"guardianes"
+text = "Volteá tres guardianes"
+type = &"kill"
+target = &"guardian"
+count = 3
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_qyxu3"]
+script = ExtResource("2_2cqm7")
+id = &"guardia"
+text = "Contale al guardia de Rescoldo cómo se aguanta"
+type = &"talk"
+target = &"guardia"
+marker = &"guardia"
+
+[sub_resource type="Resource" id="Resource_ppkb5"]
+script = ExtResource("2_2cqm7")
+id = &"volver"
+text = "Volvé con Abuelo Tilo"
+type = &"interact"
+target = &"charla_r_tanque_2"
+marker = &"instructor_druida"
+
+[resource]
+script = ExtResource("1_o4hpm")
+act = 2
+giver = &"instructor_druida"
+region = &"valle"
+path = "Tanque"
+level = 26
+steps = Array[ExtResource("2_2cqm7")]([SubResource("Resource_o4hpm"), SubResource("Resource_2cqm7"), SubResource("Resource_j55kc"), SubResource("Resource_qyxu3"), SubResource("Resource_ppkb5")])
+rewards = {
+"resources": {
+"esencia": 8,
+"oro": 650
+},
+"xp": 6506
+}
+prerequisites = Array[StringName]([&"r_tanque_1"])
+min_level = 26
+id = &"r_tanque_2"
+display_name = "Delante de todos"
+description = "El que aguanta elige dónde pararse: entre el golpe y el resto."

@@ -16,6 +16,9 @@ const EDGE := 7.0 ## Hasta dónde se puede volar antes del borde de tierra.
 ## Metros más allá de la distancia de vista: se arma antes de LOAD y se suelta recién pasado DROP.
 const LOAD_MARGIN := 60.0
 const DROP_MARGIN := 180.0
+const LOOK_AHEAD := 4.0 ## segundos: volando se pide lo que hay donde vas a estar
+const FLIGHT := 14.0 ## m/s desde los que se carga con apuro
+const RUSH := 2.0
 
 const LOOT := "res://assets/models/env/botin/"
 const Interiores := preload("res://src/world/build/interiores.gd")
@@ -23,6 +26,7 @@ const Batcher := preload("res://src/world/build/batcher.gd")
 const Fusion := preload("res://src/world/lod/fusion.gd")
 const Hlod := preload("res://src/world/lod/hlod.gd")
 const TextureStream := preload("res://src/world/lod/texture_stream.gd")
+const Purga := preload("res://src/world/lod/purga.gd")
 
 ## El medidor recorre todas: ahí no se suelta ninguna.
 var release_far := Medidor.pedido() == ""
@@ -32,6 +36,7 @@ var _busy := false
 
 var regions: Dictionary[StringName, Region] = {}
 var _held: Dictionary[String, Resource] = {}
+var _models: Dictionary[StringName, Array] = {} ## región -> modelos que trajo
 var _tick := 0.0
 ## Arma la región que viene. Hilo propio: en los del motor, esperando al dibujo, dejaba sin lugar al pasto y se trababa todo.
 var _worker: Thread
@@ -125,11 +130,12 @@ static func gap(def: RegionDefinition, pos: Vector3) -> float:
 	return maxf(absf(pos.x - def.origin.x), absf(pos.z - def.origin.z)) - def.half
 
 ## Qué conviene hacer: [región a armar, región a soltar] ("" = nada). Histéresis entre los dos márgenes.
-static func plan(defs: Array[RegionDefinition], loaded: Array, keep: StringName, pos: Vector3, view: float) -> Array[StringName]:
+## `next`: dónde vas a estar; lo que queda cerca de cualquiera de los dos puntos se trae y no se suelta.
+static func plan(defs: Array[RegionDefinition], loaded: Array, keep: StringName, pos: Vector3, view: float, next := Vector3.INF) -> Array[StringName]:
 	var out: Array[StringName] = [&"", &""]
 	var nearest := view + LOAD_MARGIN
 	for def in defs:
-		var d := gap(def, pos)
+		var d := minf(gap(def, pos), gap(def, next)) if next.is_finite() else gap(def, pos)
 		if def.id in loaded:
 			if def.id != keep and d > view + DROP_MARGIN:
 				out[1] = def.id
@@ -137,6 +143,19 @@ static func plan(defs: Array[RegionDefinition], loaded: Array, keep: StringName,
 			nearest = d
 			out[0] = def.id
 	return out
+
+## Dónde va a estar el jugador en unos segundos si sigue así.
+static func ahead(p: Node3D) -> Vector3:
+	var body := p as CharacterBody3D
+	return p.global_position + (body.velocity * Vector3(1, 0, 1) * LOOK_AHEAD if body else Vector3.ZERO)
+
+static func rushing() -> bool:
+	var p := GameSession.player as CharacterBody3D
+	return is_instance_valid(p) and Vector2(p.velocity.x, p.velocity.z).length() > FLIGHT
+
+## Microsegundos por cuadro para sumar o soltar pedazos.
+func _slice() -> float:
+	return clampf(get_process_delta_time() * 1e6 * BUDGET, 1500.0, 5000.0) * (RUSH if rushing() else 1.0)
 
 static func _view() -> float:
 	return clampf(float(SettingsService.get_value(&"video", &"view_distance")), 240, 600)
@@ -190,7 +209,7 @@ func release(id: StringName) -> void:
 			parts.append_array(child.get_children().filter(func(n: Node) -> bool: return not String(n.name).begins_with("Lejano")))
 	while not parts.is_empty():
 		var start := Time.get_ticks_usec()
-		var budget_us := clampf(get_process_delta_time() * 1e6 * BUDGET, 1500.0, 5000.0)
+		var budget_us := _slice()
 		while not parts.is_empty() and Time.get_ticks_usec() - start < budget_us:
 			var piece: Variant = parts.pop_back()
 			if is_instance_valid(piece):
@@ -201,6 +220,17 @@ func release(id: StringName) -> void:
 	var def := Database.get_def(&"region", id) as RegionDefinition
 	region.free()
 	_held.erase(def.scene_path) # con la escena se van el relieve y la vegetación
+	var shared := {}
+	for path: String in _models.get(id, []):
+		shared[path] = true
+	_models.erase(id)
+	for other: Array in _models.values():
+		for path: String in other:
+			shared.erase(path)
+	for path: String in shared:
+		_held.erase(path)
+	await get_tree().process_frame
+	Purga.run()
 	_busy = false
 
 func _bring(def: RegionDefinition) -> void:
@@ -248,16 +278,16 @@ func _bring(def: RegionDefinition) -> void:
 			paths.append(LOOT + file)
 	# Solapar E/S de modelos únicos, con un máximo de tres solicitudes simultáneas.
 	var unique := {}
+	_models[def.id] = paths.filter(func(path: String) -> bool: return not path.begins_with(LOOT))
 	for path in paths:
 		if path != "" and not _held.has(path) and ResourceLoader.exists(path):
 			unique[path] = true
 	paths.assign(unique.keys())
+	var asked := 0
 	for i in paths.size():
-		if i == 0:
-			for j in mini(3,paths.size()):
-				ResourceLoader.load_threaded_request(paths[j])
-		elif i+2 < paths.size():
-			ResourceLoader.load_threaded_request(paths[i+2])
+		while asked < mini(paths.size(), i + (6 if rushing() else 3)):
+			ResourceLoader.load_threaded_request(paths[asked])
+			asked += 1
 		await _load(paths[i],true)
 		if not is_inside_tree():
 			return
@@ -279,7 +309,7 @@ func _bring(def: RegionDefinition) -> void:
 	parts.reverse()
 	while not parts.is_empty():
 		var start := Time.get_ticks_usec()
-		var budget_us := clampf(get_process_delta_time() * 1e6 * BUDGET, 1500.0, 5000.0)
+		var budget_us := _slice()
 		while not parts.is_empty() and Time.get_ticks_usec() - start < budget_us:
 			var next: Array = parts.pop_back()
 			var node: Node = next[0]
@@ -311,6 +341,7 @@ func _bring(def: RegionDefinition) -> void:
 			return
 	region.set_meta(&"vestida", true)
 	add(region)
+	_held.erase(def.scene_path) # ya está armada: la escena solo retenía las piezas que se juntaron en lotes
 
 ## Los lugares horneados (scenes/poi), que es lo que se amuebla y se junta en lotes.
 static func _places(region: Node) -> Array[Node3D]:
@@ -342,7 +373,7 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(p):
 		return
 	if release_far and _streaming and not _busy:
-		var next := plan(built(), regions.keys(), GameSession.world.region, p.global_position, _view())
+		var next := plan(built(), regions.keys(), GameSession.world.region, p.global_position, _view(), ahead(p))
 		if next[1] != &"":
 			release(next[1])
 		elif next[0] != &"" and World.stream:

@@ -78,7 +78,7 @@ func recite(a: Dictionary) -> void:
 		&"rayo":
 			EnemyFx.beam_charge(self, origin, target.aim_point())
 			var at := target.aim_point()
-			Telegraph.spawn(self, &"line", global_position, at - global_position, arena_radius * 1.5, 1.4, EnemyFx.color(spec.element), 0.8)
+			Telegraph.spawn(self, &"line", global_position, at - global_position, arena_radius * 1.5, 1.4, EnemyFx.color(spec.element), 0.8, true)
 			get_tree().create_timer(0.8, false, true).timeout.connect(func() -> void:
 				if fighting:
 					EnemyAttacks.beam(self, {"element": spec.element, "range": arena_radius * 1.5, "radius": 0.8, "damage_mult": a.get("damage_mult", 1.0)}, origin, at))
@@ -103,7 +103,7 @@ func ring_sweep(a: Dictionary) -> void:
 			if not fighting:
 				return
 			for d in dirs:
-				Telegraph.spawn(self, &"line", home, d, reach, 1.8, EnemyFx.color(&"arcano"), 0.8)
+				Telegraph.spawn(self, &"line", home, d, reach, 1.8, EnemyFx.color(&"arcano"), 0.8, true)
 			EnemyFx.sound(self, "aviso_area", home))
 		get_tree().create_timer(delay + 0.8, false, true).timeout.connect(func() -> void:
 			if not fighting:
@@ -126,8 +126,8 @@ func complete_spell(a: Dictionary) -> void:
 	var safe := safe_spot()
 	var dmg := attack_damage(a)
 	var time := 2.4
-	Telegraph.spawn(self, &"circle", home, Vector3.FORWARD, arena_radius, 0.0, EnemyFx.color(&"arcano"), time)
-	Telegraph.spawn(self, &"circle", safe, Vector3.FORWARD, 3.0, 0.0, Color(0.3, 1.0, 0.5), time)
+	Telegraph.spawn(self, &"circle", home, Vector3.FORWARD, arena_radius, 0.0, EnemyFx.color(&"arcano"), time, true)
+	Telegraph.spawn(self, &"circle", safe, Vector3.FORWARD, 3.0, 0.0, Color(0.3, 1.0, 0.5), time, true)
 	EnemyFx.sound(self, "aviso_fuerte", home)
 	get_tree().create_timer(time, false, true).timeout.connect(func() -> void:
 		if not fighting:

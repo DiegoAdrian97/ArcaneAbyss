@@ -193,7 +193,7 @@ func resolve(hit: HitInfo) -> HitResult:
 		if finish:
 			s.weave_target = 0
 			s.weave_until = 0.0
-			EventBus.toast.emit("Enlace · Técnica +15 %" if weave < 0 else "Enlace · Básico +25 %", &"bien")
+			r.linked = true
 		elif not r.killed and (s.weave_until <= s.clock or absi(s.weave_target) == t.uid or s.weave_until < s.clock + 3.0):
 			s.weave_target = weave * t.uid
 			s.weave_until = s.clock + 3.0

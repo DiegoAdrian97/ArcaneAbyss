@@ -9,7 +9,6 @@ var region_id: StringName
 var zone: int
 var rng := RandomNumberGenerator.new()
 var mats := {}
-var nav := NavigationMesh.new()
 var danger: Array[Vector3] = []
 var crystals: Array[Vector3] = []
 var recharge := 0.0
@@ -33,14 +32,10 @@ func _mat(key: String, glow := false) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	var path := "res://assets/textures/pbr/" + key
 	m.albedo_texture = load(path + "_albedo.png")
-	m.normal_enabled = true
-	m.normal_texture = load(path + "_normal.png")
-	m.roughness_texture = load(path + "_orm.png")
-	m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
-	m.metallic_texture = m.roughness_texture
+	m.metallic_texture = load(path + "_orm.png")
 	m.metallic_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_BLUE
 	m.metallic = 1
-	m.uv1_triplanar = true
+	MaterialLibrary.relieve(m, key, true)
 	m.uv1_scale = Vector3.ONE * 0.23
 	if glow:
 		m.emission_enabled = true
@@ -57,7 +52,7 @@ func _mesh(mesh: PrimitiveMesh, at: Vector3, key: String, glow := false) -> Mesh
 	add_child(n)
 	return n
 
-func _box(at: Vector3, dims: Vector3, key: String, walk := false) -> StaticBody3D:
+func _box(at: Vector3, dims: Vector3, key: String) -> StaticBody3D:
 	var body := Props.solid(dims)
 	body.position = at - Vector3.UP * dims.y
 	add_child(body)
@@ -68,13 +63,6 @@ func _box(at: Vector3, dims: Vector3, key: String, walk := false) -> StaticBody3
 	m.material_override = _mat(key)
 	m.position.y = dims.y * 0.5
 	body.add_child(m)
-	if walk:
-		var v := nav.vertices
-		var k := v.size()
-		for q: Vector2 in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]:
-			v.append(at + Vector3(q.x*dims.x,0,q.y*dims.z)*0.5)
-		nav.vertices = v
-		nav.add_polygon(PackedInt32Array([k,k+1,k+2,k+3]))
 	return body
 
 func _spire(at: Vector3, h: float, radius: float, glow := false) -> MeshInstance3D:
@@ -99,18 +87,18 @@ func _ready() -> void:
 	# La plataforma norte contiene la arena, la sur el acceso. El este baja a las galerías.
 	if zone == 3:
 		for z in [-72,0,72]:
-			_box(Vector3(0,0,z),Vector3(54,4,54),FLOORS[zone],true)
+			_box(Vector3(0,0,z),Vector3(54,4,54),FLOORS[zone])
 			_mesh(Props.drum(27,4,29),Vector3(0,-18,z),"roca")
 		for z in [-36,36]:
-			_box(Vector3(0,0,z),Vector3(5,1,18),"madera_tabla",true)
+			_box(Vector3(0,0,z),Vector3(5,1,18),"madera_tabla")
 		for x in [-64,64]:
-			_box(Vector3(x,0,0),Vector3(30,4,30),"losa",true)
-			_box(Vector3(signi(x)*38,0,0),Vector3(22,1,4),"madera_tabla",true)
+			_box(Vector3(x,0,0),Vector3(30,4,30),"losa")
+			_box(Vector3(signi(x)*38,0,0),Vector3(22,1,4),"madera_tabla")
 			_mesh(Props.drum(15,2,16),Vector3(x,-12,0),"roca")
 			_spire(Vector3(x,0,-6),15,3,true)
 	else:
-		_box(Vector3(-30,0,0),Vector3(156,3,216),FLOORS[zone],true)
-		_box(Vector3(84,0,-24),Vector3(72,3,168),FLOORS[zone],true)
+		_box(Vector3(-30,0,0),Vector3(156,3,216),FLOORS[zone])
+		_box(Vector3(84,0,-24),Vector3(72,3,168),FLOORS[zone])
 		_ruins()
 		_relief()
 		for i in 52:
@@ -171,9 +159,7 @@ func _ready() -> void:
 		field.gravity = 3.2
 		field.add_child(Props.shape(Vector3(340,260,340),Vector3(0,55,0)))
 		add_child(field)
-	var network := NavigationRegion3D.new()
-	network.navigation_mesh = nav
-	add_child(network)
+	_walkable()
 	for side in [-1,1]:
 		var chest := Chest.new()
 		chest.tier = "oculto"
@@ -188,6 +174,32 @@ func _ready() -> void:
 	EnemyFactory.spawn(LORDS[zone],level,Vector3(0,0.15,-75),{"parent":self,"arena_radius":21.0})
 	if zone == 6:
 		EnemyFactory.spawn(LORDS[7],level,Vector3(-73,0.15,12),{"parent":self,"arena_radius":22.0})
+
+# Por dónde se camina sale de lo que de verdad choca (relieve, agujas, puentes, rampas), horneado en otro hilo.
+func _walkable() -> void:
+	var nm := NavigationMesh.new()
+	nm.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
+	nm.geometry_collision_mask = 1
+	nm.cell_size = 0.4
+	nm.cell_height = 0.2
+	nm.agent_radius = 0.4
+	nm.agent_height = 2.0
+	nm.agent_max_climb = 0.4
+	var map := get_world_3d().navigation_map # una mazmorra deja otra grilla en el mapa
+	NavigationServer3D.map_set_cell_size(map, nm.cell_size)
+	NavigationServer3D.map_set_cell_height(map, nm.cell_height)
+	var data := NavigationMeshSourceGeometryData3D.new()
+	NavigationServer3D.parse_source_geometry_data(nm, data, self)
+	var done := [false]
+	NavigationServer3D.bake_from_source_geometry_data_async(nm, data, func() -> void: done[0] = true)
+	while not done[0]:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	var network := NavigationRegion3D.new() # con la malla puesta antes de entrar: si no, a veces el mapa no se entera
+	network.name = "Navegacion"
+	network.navigation_mesh = nm
+	add_child(network)
 
 # Relieve fuera del camino de los encuentros. Las mismas caras sirven al dibujo y a la física.
 func _relief() -> void:

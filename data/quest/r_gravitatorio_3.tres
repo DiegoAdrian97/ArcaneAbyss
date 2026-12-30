@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_w21vf"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_6hl6x"]
+
+[sub_resource type="Resource" id="Resource_w21vf"]
+script = ExtResource("2_6hl6x")
+id = &"llegar"
+text = "Volvé al Hongal"
+type = &"reach"
+target = &"hongal"
+marker = &"hongal"
+
+[sub_resource type="Resource" id="Resource_6hl6x"]
+script = ExtResource("2_6hl6x")
+id = &"musgo"
+text = "Aplastá a diez con tus técnicas"
+type = &"skill"
+target = &"baja:rama"
+count = 10
+marker = &"hongal"
+
+[sub_resource type="Resource" id="Resource_mo4bm"]
+script = ExtResource("2_6hl6x")
+id = &"guardianes"
+text = "Arrancá de raíz tres guardianes de musgo"
+type = &"kill"
+target = &"guardian_musgo"
+count = 3
+hint = "Hay uno en el Hongal y otros sueltos por el borde del valle."
+
+[sub_resource type="Resource" id="Resource_2uvl0"]
+script = ExtResource("2_6hl6x")
+id = &"volver"
+text = "Volvé con Doña Iris"
+type = &"interact"
+target = &"charla_r_gravitatorio_3"
+marker = &"instructor_mentalista"
+
+[resource]
+script = ExtResource("1_w21vf")
+act = 2
+giver = &"instructor_mentalista"
+region = &"valle"
+path = "Gravitatorio"
+level = 32
+steps = Array[ExtResource("2_6hl6x")]([SubResource("Resource_w21vf"), SubResource("Resource_6hl6x"), SubResource("Resource_mo4bm"), SubResource("Resource_2uvl0")])
+rewards = {
+"flags": {
+"maestria_gravitatorio": true
+},
+"items": ["conjunto"],
+"resources": {
+"esencia": 12,
+"oro": 900
+},
+"xp": 8610
+}
+prerequisites = Array[StringName]([&"r_gravitatorio_2"])
+min_level = 32
+id = &"r_gravitatorio_3"
+display_name = "Horizonte"
+description = "La prueba final: que lo pesado flote y lo demás vaya detrás. Premio de maestría: el bono de tu secuencia de Gravitatorio pasa de 12 % a 18 % de daño total."

@@ -109,6 +109,7 @@ func _ready() -> void:
 	EventBus.hour_changed.connect(func(h: float) -> void: apply_routine(h))
 	for s: Signal in [EventBus.quest_started, EventBus.quest_updated, EventBus.quest_completed]:
 		s.connect(func(_id: StringName) -> void: update_marker())
+	EventBus.level_up.connect(func(_level: int) -> void: update_marker()) # hay encargos que se abren por nivel
 	if npc_id == &"ysra":
 		EventBus.quest_started.connect(func(id: StringName) -> void:
 			if id == &"m1_despertar":
@@ -224,7 +225,7 @@ func play(name_: StringName) -> void:
 			name_ = social
 	if anim and anim.has_animation(name_) and anim.current_animation != name_:
 		anim.speed_scale = 1.0
-		anim.play(name_, 0.38 if name_ in [&"talk", &"escuchar", &"conversar", &"idle", &"work"] else 0.22)
+		ClipMatch.play(anim, name_, 0.38 if name_ in [&"talk", &"escuchar", &"conversar", &"idle", &"work"] else 0.22)
 		if working and _tool == null:
 			_tool = NpcTool.give(model, StringName(model_path(npc_id).get_file().get_basename()), Oficio.of(npc_id))
 		if _tool:

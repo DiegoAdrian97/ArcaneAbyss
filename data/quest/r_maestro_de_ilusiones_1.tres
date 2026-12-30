@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_1j02s"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_o1r18"]
+
+[sub_resource type="Resource" id="Resource_1j02s"]
+script = ExtResource("2_o1r18")
+id = &"llegar"
+text = "Buscá público en las Carboneras"
+type = &"reach"
+target = &"carboneros"
+marker = &"carboneros"
+
+[sub_resource type="Resource" id="Resource_o1r18"]
+script = ExtResource("2_o1r18")
+id = &"humo"
+text = "Atacá desde el humo, con tu doble en escena"
+type = &"skill"
+target = &"rama@sigilo"
+count = 6
+marker = &"carboneros"
+
+[sub_resource type="Resource" id="Resource_17dkm"]
+script = ExtResource("2_o1r18")
+id = &"estrellas"
+text = "Acertá con Shuriken o sus variantes"
+type = &"skill"
+target = &"star"
+count = 15
+marker = &"carboneros"
+
+[sub_resource type="Resource" id="Resource_lmra1"]
+script = ExtResource("2_o1r18")
+id = &"volver"
+text = "Volvé con Kaede la Callada"
+type = &"interact"
+target = &"charla_r_maestro_de_ilusiones_1"
+marker = &"instructor_ninja"
+
+[resource]
+script = ExtResource("1_1j02s")
+act = 2
+giver = &"instructor_ninja"
+region = &"valle"
+path = "Maestro de ilusiones"
+level = 20
+steps = Array[ExtResource("2_o1r18")]([SubResource("Resource_1j02s"), SubResource("Resource_o1r18"), SubResource("Resource_17dkm"), SubResource("Resource_lmra1")])
+rewards = {
+"resources": {
+"esencia": 6,
+"oro": 500
+},
+"xp": 4566
+}
+min_level = 20
+id = &"r_maestro_de_ilusiones_1"
+display_name = "El que no estaba"
+description = "Kaede dice que la mejor forma de esquivar es no haber estado nunca ahí."

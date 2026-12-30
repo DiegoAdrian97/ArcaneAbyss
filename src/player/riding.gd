@@ -13,7 +13,7 @@ const HIPS := 0.90 ## altura de la cola del jinete en su pose: lo que apoya en l
 const NAPE := 0.31 ## cuánto queda la cabeza por detrás de los ojos
 const HOLD := 0.35
 const FIGHT := PlayerCommand.ATTACK | PlayerCommand.SECONDARY | PlayerCommand.SKILL_Q | PlayerCommand.SKILL_E | PlayerCommand.ULTIMATE \
-	| PlayerCommand.SLOT_1 | PlayerCommand.SLOT_2 | PlayerCommand.SLOT_3 | PlayerCommand.SLOT_4
+	| PlayerCommand.SLOT_1 | PlayerCommand.SLOT_2 | PlayerCommand.SLOT_3 | PlayerCommand.SLOT_4 | CharacterState.BAR_BITS
 const REACH := 4.0 ## a esta distancia un toque ya sube
 const LOST := 60.0
 const STEP := 0.75

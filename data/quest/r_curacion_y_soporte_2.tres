@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_bmn36"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_xgefm"]
+
+[sub_resource type="Resource" id="Resource_bmn36"]
+script = ExtResource("2_xgefm")
+id = &"raices"
+text = "Cubrí el Hongal con Raíces profundas o sus variantes"
+type = &"skill"
+target = &"grove"
+count = 20
+marker = &"hongal"
+
+[sub_resource type="Resource" id="Resource_xgefm"]
+script = ExtResource("2_xgefm")
+id = &"bestias"
+text = "Calmá para siempre a cuatro acechadores"
+type = &"kill"
+target = &"acechador"
+count = 4
+marker = &"hongal"
+
+[sub_resource type="Resource" id="Resource_qay4w"]
+script = ExtResource("2_xgefm")
+id = &"ysra"
+text = "Llevale a Ysra un yuyo del Hongal"
+type = &"talk"
+target = &"ysra"
+marker = &"ysra"
+
+[sub_resource type="Resource" id="Resource_td8e6"]
+script = ExtResource("2_xgefm")
+id = &"volver"
+text = "Volvé con Abuelo Tilo"
+type = &"interact"
+target = &"charla_r_curacion_y_soporte_2"
+marker = &"instructor_druida"
+
+[resource]
+script = ExtResource("1_bmn36")
+act = 2
+giver = &"instructor_druida"
+region = &"valle"
+path = "Curación y Soporte"
+level = 26
+steps = Array[ExtResource("2_xgefm")]([SubResource("Resource_bmn36"), SubResource("Resource_xgefm"), SubResource("Resource_qay4w"), SubResource("Resource_td8e6")])
+rewards = {
+"resources": {
+"esencia": 8,
+"oro": 650
+},
+"xp": 6506
+}
+prerequisites = Array[StringName]([&"r_curacion_y_soporte_1"])
+min_level = 26
+id = &"r_curacion_y_soporte_2"
+display_name = "Lo que envenena"
+description = "Los hongos enfermaron el claro. A veces curar empieza por sacar lo malo."

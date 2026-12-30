@@ -15,20 +15,32 @@ void fragment() {
 
 var duration: float = 1.0
 var elapsed: float = 0.0
+var _suelto := false
+
+## Marcas guardadas para reusar.
+const IDLE := 16
 
 ## shape: &"circle" (size=radio), &"cone" (size=radio, extra=ángulo°), &"line" (size=largo, extra=ancho).
-static func spawn(ctx: Node, shape: StringName, origin: Vector3, facing: Vector3, size: float, extra: float, col: Color, time: float) -> Telegraph:
-	var t := Telegraph.new()
+## suelto: nadie guarda la referencia, así que la marca se puede reciclar.
+static func spawn(ctx: Node, shape: StringName, origin: Vector3, facing: Vector3, size: float, extra: float, col: Color, time: float, suelto := false) -> Telegraph:
+	var holder := EnemyFx.root_of(ctx)
+	var t: Telegraph = Pool.take(holder, &"marca") as Telegraph if suelto else null
+	if not t:
+		t = Telegraph.new()
+		t.material_override = EnemyFx.material(CODE)
+	t._suelto = suelto
+	t.elapsed = 0.0
 	t.duration = maxf(time, 0.05)
-	var m := EnemyFx.material(CODE)
+	var m := t.material_override as ShaderMaterial
+	m.set_shader_parameter(&"progress", 0.0)
 	m.set_shader_parameter(&"color", col)
 	t.mesh = _shape_mesh(shape, size, extra)
-	t.material_override = m
 	t.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var f := Vector3(facing.x, 0.0, facing.z)
 	var yaw := atan2(-f.x, -f.z) if f.length_squared() > 0.001 else 0.0
 	t.transform = Transform3D(Basis(Vector3.UP, yaw), origin + Vector3.UP * 0.06)
-	EnemyFx.root_of(ctx).add_child(t)
+	holder.add_child(t)
+	t.reset_physics_interpolation()
 	return t
 
 static var _shapes: Dictionary = {} ## [forma, tamaño, ancho] -> malla: los ataques repiten siempre las mismas
@@ -66,4 +78,7 @@ func _physics_process(delta: float) -> void:
 	elapsed += delta
 	(material_override as ShaderMaterial).set_shader_parameter(&"progress", clampf(elapsed / duration, 0.0, 1.0))
 	if elapsed >= duration + 0.08:
-		queue_free()
+		if _suelto:
+			Pool.give(get_parent(), &"marca", self, IDLE)
+		else:
+			queue_free()

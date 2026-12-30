@@ -1,0 +1,266 @@
+# # Cadenas de especialización. Formato en historia.gd (_ramas). S id|tipo|objetivo|cant|marcador|texto|pista
+@Berserker|instructor_guerrero
+=Sangre propia
+- Ibarra dice que un berserker que nunca peleó herido es un tipo enojado con un hacha.
+S llegar|reach|carboneros|1|carboneros|Andá a las Carboneras, donde hay quien pegue de vuelta|
+S herido|skill|rama@herido|15|carboneros|Acertá técnicas con menos de la mitad de la vida|Dejate pegar antes. Las pociones, en el bolsillo.
+S limpiar|kill|bandolero|5|carboneros|Terminá con los bandoleros de las Carboneras|
+D ¿Qué le falta a mi furia?|Te falta sangrar, soldado. Andá a las Carboneras y pegá cuando ya te duela.|Voy a sangrar un rato.|Hoy no.
+F Volví. Entero, más o menos.|Más o menos es como se vuelve. Te vi la cara: ya no preguntás si podés.|Todavía me tiembla el brazo.|¿Qué sigue?
+=El barrido
+- Ibarra quiere ver un torbellino que no deje a nadie para contarlo.
+S vuelta|skill|ring|20|templo_frio|Acertá con Torbellino o sus variantes en el Templo del Arroyo Frío|La furia juntada le suma pulsos.
+S remate|skill|baja:rama@herido|4|templo_frio|Rematá a cuatro estando con menos de la mitad de la vida|
+S amparo|talk|amparo|1|amparo|Pedile a Amparo que dibuje lo que quedó de tu hacha|
+D ¿Hay otra lección?|Pegarle a uno lo hace cualquiera. Quiero que barras. Después pasá por lo de Amparo: que quede registro.|Barro y vuelvo.|Cuando me cure.
+F Amparo hizo el dibujo.|Mirá eso. Más mella que filo. Así se ve un arma que trabajó.|Pienso dejarla así.|La voy a afilar igual.
+=Última línea
+- Lo que queda abajo del Costillar embiste sin pensar. Ibarra quiere saber quién de los dos afloja primero.
+S llegar|reach|costillar|1|costillar|Bajá al Costillar del Coloso|
+S bestias|kill|toro_ceniza|3||Frená a tres toros cimarrones|Pastan en los campos del borde del valle; en el Costillar hay uno.
+S fuego|skill|baja:rama@herido|8|costillar|Rematá a ocho peleando herido|Con menos del 40 % de vida se enciende Última línea.
+D Quiero la prueba final.|Toros. No se asustan, no negocian y no frenan. Vos tampoco, ¿o sí?|Yo no freno.|Dejame pensarlo.
+F No aflojé.|Ya sé. Si aflojabas no estabas parado acá. Maestría, berserker. No se la cuentes a nadie que la quiera fácil.|Gracias, sargenta.|La pagué cara.
+@Centinela|instructor_guerrero
+=La guardia
+- Ibarra sostiene que la guardia no es para aguantar: es para elegir cuándo devolver.
+S llegar|reach|acueducto|1|acueducto|Plantate en el Acueducto|
+S corte|skill|slash|18|acueducto|Contraatacá con Tajo abierto o sus variantes|Cubrite con Guardia alta, recibí y respondé.
+S limpiar|kill|bandolero|5|acueducto|Sacá a los bandoleros del Acueducto|
+D Enséñeme a cubrirme.|Cubrirte sabés. Lo que no sabés es contestar. Al Acueducto: recibís uno, devolvés uno.|Recibo y devuelvo.|Después.
+F Nadie pasó.|Esa es la única frase que quiero oír de un centinela. Anotada.|Costó.|¿Y ahora?
+=Romper al que rompe
+- A un guardián de musgo no se le gana a golpes sueltos. Primero se lo para.
+S yelmo|skill|stun|15|hongal|Quebrá guardias con Rompeyelmos en el Hongal|
+S musgo|kill|guardian_musgo|3||Derribá tres guardianes de musgo|Hay uno en el Hongal y otros sueltos por el borde del valle.
+S bram|talk|bram|1|bram|Llevale a Bram el escudo abollado|
+D ¿Qué viene ahora?|Aturdir. Un enemigo aturdido es un minuto de sueldo gratis. Y después que Bram te mire ese escudo.|Voy al Hongal.|Más tarde.
+F Bram dice que el escudo sirve.|Bram dice que sirve de todo lo que no tiene que forjar de nuevo. Bien igual.|Me quedo con ese.|Pesa menos que antes.
+=El que se queda
+- El Campo de los Dos Bandos no se vacía nunca. Ibarra quiere que alguien se quede parado en el medio.
+S llegar|reach|campo_batalla|1|campo_batalla|Ocupá el Campo de los Dos Bandos|
+S aturdidos|skill|rama@aturdido|20|campo_batalla|Golpeá con técnicas a enemigos aturdidos|Aturdí primero con Rompeyelmos o Pisotón.
+S huesos|kill|esbirro_oseo|8|campo_batalla|Aguantá hasta tumbar ocho esbirros|
+D ¿Cuál es la última?|Dos ejércitos muertos y vos en el medio. No te pido que ganes la guerra. Te pido que no te muevas.|No me muevo.|Todavía no.
+F Sigo parado.|Entonces ya sabés lo que sos: el lugar donde los demás se salvan. Maestría, centinela.|Me alcanza.|Fue un honor, sargenta.
+@Destripador|instructor_asesino
+=Abrir la herida
+- Cuervo paga por precisión. Un corte que no sangra es un corte que no se cobra.
+S llegar|reach|torre_cuervos|1|torre_cuervos|Visitá la Torre de los Cuervos|
+S sangre|skill|rama@sangrado|18|torre_cuervos|Golpeá con técnicas a enemigos que sangran|Primero el corte, después todo lo demás.
+S limpiar|kill|bandolero|5|torre_cuervos|Cerrá el asunto con los de la Torre|
+D ¿Hay trabajo?|Siempre. Unos caballeros ocupan una torre que lleva mi nombre. No me gusta compartirlo.|Acepto el contrato.|No me interesa.
+F La torre quedó libre.|Discreto, no. Efectivo, sí. Cobrás lo efectivo.|Con eso alcanza.|La próxima sin gritos.
+=Sentencia
+- El segundo contrato tiene una cláusula: se cierra con un degüello o no se paga.
+S degollar|skill|baja:execute|5|templo_frio|Rematá a cinco con Degüello o sus variantes|El remate pega más si la víctima ya sangra.
+S hechiceros|kill|hechicero|3|templo_frio|Silenciá a tres hechiceros del Templo|
+S tobias|talk|tobias|1|tobias|Preguntale a Tobías quién compra lo que dejaron|
+D ¿Algo más fino?|Ejecuciones. Limpias, cinco, firmadas. Después pasá por lo de Tobías: alguien tiene que vender los restos.|Firmo.|Otro día.
+F Tobías dice que no vio nada.|Tobías es un profesional. Vos empezás a serlo.|¿Empiezo?|Me basta por hoy.
+=Contrato mayor
+- Los toros del Costillar tienen la piel gruesa. Cuervo quiere ver cuánto tardás en encontrar la vena.
+S heridas|skill|fang|12|costillar|Bebé de las heridas con Sangre robada o sus variantes|
+S toros|kill|toro_ceniza|3||Desangrá tres toros cimarrones|Pastan en los campos del borde del valle; en el Costillar hay uno.
+S firma|skill|baja:rama@sangrado|8|costillar|Cobrá ocho piezas que estén sangrando|
+D El contrato grande.|Presas que no se mueren de susto. Si las desangrás, firmamos como iguales.|Como iguales, entonces.|Dejame afilar.
+F Firme acá.|Ya firmaste vos, en el pasto. Maestría, destripador. El cuchillo no se presta.|Nunca lo presté.|Un gusto, maese.
+@Alquimista oscuro|instructor_asesino
+=La primera dosis
+- Cuervo no cree en venenos rápidos. Cree en los que dejan tiempo para irse caminando.
+S llegar|reach|hongal|1|hongal|Entrá al Hongal|
+S aguja|skill|toxin|12|hongal|Inoculá con Aguja tóxica o sus variantes|
+S bestias|kill|acechador|4|hongal|Que caigan cuatro acechadores|
+D ¿Sabe de venenos?|Sé cobrar por ellos. El Hongal tiene bichos grandes: practicá la dosis ahí, donde nadie pregunta.|Voy a medir bien.|Hoy no.
+F Funcionó la dosis.|Si no hubiera funcionado, me lo contaba otro. Bien medido.|¿Sobró algo?|Aprendí a esperar.
+=Los que ya no pegan
+- Un envenenado pega un quinto menos. Cuervo quiere que lo compruebes con la piel.
+S debiles|skill|rama@envenenado|25|carboneros|Golpeá con técnicas a enemigos envenenados|
+S brutos|kill|bruto_camino|2|carboneros|Tumbá a dos brutos del camino|
+S hilario|talk|hilario|1|hilario|Avisale a Hilario que no toque los yuyos de las Carboneras|
+D ¿Segunda receta?|Los brutos de las Carboneras pegan fuerte. Envenenalos y notá la diferencia. Y avisale al chacarero: no quiero accidentes gratis.|Aviso y vuelvo.|Más adelante.
+F Hilario no va a tocar nada.|Un testigo menos, sin costo. Vas entendiendo el oficio.|Cuidado, no oficio.|¿Próximo encargo?
+=Miasma
+- El último trabajo no es un nombre: es un campo entero que se apague de a poco.
+S miasma|skill|baja:rama@envenenado|10|campo_batalla|Terminá con diez enemigos envenenados|El veneno solo también cobra.
+S rebote|skill|ricochet|20|campo_batalla|Repartí la toxina con Daga gemela o sus variantes|
+S huesos|kill|esbirro_oseo|6|campo_batalla|Disolvé seis esbirros del Campo|
+D Quiero el último.|Los muertos del Campo de los Dos Bandos no se envenenan fácil. Por eso pago bien.|Los voy a convencer.|Todavía no.
+F El Campo está callado.|Callado, verde y sin firma. Maestría, alquimista. A partir de hoy probás vos mi té.|Ni loco.|Trato hecho.
+@Sombra|instructor_ninja
+=Antes del golpe
+- Kaede no cuenta golpes. Cuenta los que nadie vio venir.
+S llegar|reach|torre_cuervos|1|torre_cuervos|Acercate a la Torre de los Cuervos|
+S velado|skill|rama@sigilo|8|torre_cuervos|Acertá técnicas saliendo del sigilo|Cortina de humo primero.
+S limpiar|kill|bandolero|4|torre_cuervos|Que la torre quede muda|
+D ¿Me vieron venir?|Siempre. Hacés ruido hasta callado. Torre de los Cuervos. Desaparecé, después pegá.|Voy.|No.
+F No me vieron.|Alguno sí. Ya no puede contarlo.|Sirve.|¿Otra?
+=Un solo corte
+- La hoja oculta no tiene segundo intento.
+S hoja|skill|baja:ambush@sigilo|5|templo_frio|Matá a cinco desde el sigilo con Hoja oculta o sus variantes|
+S espectros|kill|espectro|4|templo_frio|Apagá cuatro espectros del Templo|
+S delfina|talk|delfina|1|delfina|Preguntale a Delfina si escuchó algo anoche|
+D Otra lección.|Cinco muertes sin aviso. Los espectros también tienen espalda. Después preguntá en el lavadero si te oyeron.|Sin aviso.|Después.
+F Delfina no oyó nada.|Ella oye todo. Bien.|Se sorprendió de verme.|¿Qué falta?
+=Sin luna
+- Kaede quiere un campo entero que caiga sin saber de dónde.
+S baja|skill|baja:rama@sigilo|10|campo_batalla|Matá a diez saliendo del sigilo|
+S bombas|skill|bomb|12|campo_batalla|Detoná con Bomba de clavos o sus variantes|
+S huesos|kill|esbirro_oseo|6|campo_batalla|Que no quede ninguno despierto|
+D El último camino.|Dos ejércitos. Ninguno te ve. Si uno te ve, empezás de nuevo en tu cabeza.|Ninguno.|Aún no.
+F Ninguno.|Entonces no tengo más que mostrarte. Maestría, sombra.|Gracias, Kaede.|Te extrañaré poco.
+@Maestro de ilusiones|instructor_ninja
+=El que no estaba
+- Kaede dice que la mejor forma de esquivar es no haber estado nunca ahí.
+S llegar|reach|carboneros|1|carboneros|Buscá público en las Carboneras|
+S humo|skill|rama@sigilo|6|carboneros|Atacá desde el humo, con tu doble en escena|
+S estrellas|skill|star|15|carboneros|Acertá con Shuriken o sus variantes|
+D ¿Cómo engaño mejor?|Dejá algo que mirar. Mientras miran eso, vos estás en otra parte. Carboneras.|Voy a actuar.|No.
+F Le pegaron al doble.|Con ganas, espero. Así se miente.|Con muchas ganas.|Me dio pena.
+=Público difícil
+- Los bandidos caen fácil. Kaede quiere que engañes a alguien que sabe de trucos.
+S abrojos|skill|trap|12|torre_cuervos|Sembrá el piso con Abrojos o sus variantes|
+S hechiceros|kill|hechicero|3|templo_frio|Burlá y derribá a tres hechiceros|
+S lio|talk|lio|1|lio|Mostrale un truco a Lío|
+D Quiero un público mejor.|Hechiceros. Y el chico Lío. Si engañás a los dos, sabés algo.|Acepto.|Luego.
+F Lío pidió el truco otra vez.|Y no se lo diste. Bien.|Se lo di dos veces.|Nunca lo entendió.
+=El teatro vacío
+- La última función es en el Campo, ante muertos que ya no se creen nada.
+S llegar|reach|campo_batalla|1|campo_batalla|Montá la escena en el Campo de los Dos Bandos|
+S emboscadas|skill|ambush@sigilo|10|campo_batalla|Emboscá desde atrás del telón|
+S elite|kill|elite|2|campo_batalla|Hacé caer a dos enemigos de élite|Los de élite aparecen sueltos por el valle.
+D La función final.|Dos campeones que creen ver todo. Que mueran mirando para el otro lado.|Que empiece.|No estoy listo.
+F Cayó el telón.|Sin aplausos. Los buenos no tienen. Maestría, ilusionista.|Me aplaudo solo.|Gracias, Kaede.
+@Piromante|instructor_arcano
+=Observación primera
+- Ovidio sostiene que el fuego es una variable acumulativa. Quiere datos, no hogueras.
+S llegar|reach|hongal|1|hongal|Instalate en el Hongal, donde hay combustible de sobra|
+S quemar|skill|rama@quemado|18|hongal|Acertá hechizos sobre enemigos en llamas|Chispa enciende. Todo lo demás aprovecha.
+S bestias|kill|acechador|4|hongal|Incinerá cuatro acechadores|
+D ¿Qué estudiamos, magíster?|La combustión sostenida. Hipótesis: lo que ya arde arde mejor. Verifíquelo en el Hongal. Sin tocar los hongos.|Traigo datos.|Otro día.
+F La hipótesis se sostiene.|Excelente. Y los hongos, ¿intactos? No responda, huelo desde acá.|Casi intactos.|¿Siguiente ensayo?
+=Radio de acción
+- La segunda parte exige medir explosiones contra cuerpos que no se queman por gusto.
+S estrellas|skill|nova|15|costillar|Medí impactos de Estrella caída o sus variantes|
+S toros|kill|toro_ceniza|3||Reducí a ceniza tres toros cimarrones|Pastan en los campos del borde del valle; en el Costillar hay uno.
+S evaristo|talk|evaristo|1|evaristo|Pedile a Evaristo que marque los cráteres en su mapa|
+D ¿Hay segundo ensayo?|Área. Quince mediciones contra ganado hostil. Y que el cartógrafo anote los cráteres, por si reclaman.|Voy a calcular.|Más tarde.
+F Evaristo anotó tres cráteres.|Yo conté cinco. El hombre redondea a la baja. Muy bien.|Fueron seis.|Prefiero su número.
+=Tesis
+- La tesis se defiende contra guardianes de piedra, que es donde el fuego discute.
+S corriente|skill|baja:rama@quemado|10|templo_frio|Terminá con diez enemigos mientras arden|
+S guardianes|kill|guardian|3|templo_frio|Demolé tres guardianes|
+S cadena|skill|orb|20|templo_frio|Acertá con Chispa o sus variantes|
+D Quiero defender mi tesis.|Jurado: los guardianes del Templo del Arroyo Frío. No leen. Convénzalos.|Acepto el jurado.|Falta bibliografía.
+F Aprobada.|Con distinción y una ceja menos. Maestría, piromante. Publique, pero lejos de mi biblioteca.|La ceja crece.|Gracias, magíster.
+@Criomante|instructor_arcano
+=Punto de congelación
+- Ovidio quiere establecer cuánto frío hace falta para que un ser vivo deje de opinar.
+S llegar|reach|acueducto|1|acueducto|Instalate en el Acueducto, que tiene agua a mano|
+S congelar|skill|rama@congelado|10|acueducto|Acertá hechizos sobre enemigos congelados|El frío se acumula: insistí con hielo.
+S sujetos|kill|bandolero|4|acueducto|Retirá cuatro sujetos de estudio|
+D ¿Qué medimos hoy?|El umbral de congelación en bandoleros. Congele, golpee, tome nota. En ese orden.|En ese orden.|Hoy no.
+F Se congelan.|Fascinante. ¿Y protestan? No, claro. Justamente.|Castañetean.|¿Algo más?
+=Ruptura
+- Un cuerpo congelado es frágil. Falta saber cuántos fragmentos.
+S romper|skill|baja:rama@congelado|5|templo_frio|Rompé a cinco mientras están congelados|La nova duplica su daño contra ellos.
+S lanzas|skill|stream|20|templo_frio|Acertá con Lanza de hielo o sus variantes|
+S ysra|talk|ysra|1|ysra|Pedile a Ysra algo caliente y contale el resultado|
+D Sigamos con el hielo.|Fractura. Cinco ejemplares rotos en estado sólido. Después tome algo caliente, que lo veo azul.|Rompo y meriendo.|Luego.
+F Ysra me dio sopa.|Variable no controlada, pero aceptable. Los datos son limpios.|La sopa también.|Sigo con frío.
+=Invierno eterno
+- La última lección es sostener el invierno sobre algo que pesa media tonelada.
+S llegar|reach|costillar|1|costillar|Llevá el invierno al Costillar|
+S helados|skill|nova|12|costillar|Acertá con Estrella caída, Invierno eterno u otra variante|
+S toros|skill|baja:rama@congelado|8|costillar|Partí a ocho estando congelados|
+D La lección final.|Toros cimarrones. Sangre caliente, mucha masa. Si los detiene, detiene cualquier cosa.|Los detengo.|Preciso abrigo.
+F Hielo en todo el Costillar.|Hasta junio, calculo. Maestría, criomante. Impecable, y sin tocar nada mío.|No toqué nada.|Hasta junio, entonces.
+@Dominador|instructor_mentalista
+=El primer susurro
+- Iris ya sabe que vas a preguntar. Igual quiere oírte antes de mandarte.
+S llegar|reach|torre_cuervos|1|torre_cuervos|Subí a la Torre de los Cuervos|
+S enganos|skill|echo|12|torre_cuervos|Sembrá dudas con Falso enemigo o sus variantes|
+S pulsos|skill|pulse|15|torre_cuervos|Rompé el engaño con Pulso mental o sus variantes|El pulso sobre un iluso contagia el pánico.
+D Quiero preguntarle...|...si podés meter miedo ajeno. Podés. Andá a la torre, mentí primero y despertalos después.|Ya voy.|Ahora no. Y ya lo sabía.
+F Se asustaron entre ellos.|Lo sé, los oí desde acá. No te enamores del grito.|Un poco me gustó.|¿Qué más hay?
+=Contagio
+- El miedo de uno no sirve. El de cinco hace el trabajo solo.
+S espectros|skill|baja:rama|8|templo_frio|Acabá con ocho usando tus técnicas|
+S hechiceros|kill|hechicero|3|templo_frio|Quebrale la cabeza a tres hechiceros|
+S montiel|talk|sargento_montiel|1|sargento_montiel|Escuchá lo que teme el sargento Montiel|
+D ¿Puede haber más?|Hechiceros: creen que su mente es suya. Después visitá al sargento. Aprendé a escuchar un miedo sin usarlo.|Escucho y no toco.|Más adelante.
+F No usé su miedo.|Sí, lo pensaste. Y no lo hiciste. Esa era la lección.|No se le escapa nada.|Fue difícil.
+=Pesadilla colectiva
+- Iris quiere que un campo entero sueñe lo mismo.
+S llegar|reach|campo_batalla|1|campo_batalla|Andá al Campo de los Dos Bandos|
+S eco|skill|echo|20|campo_batalla|Propagá ilusiones con Falso enemigo o sus variantes|
+S mente|skill|baja:rama|12|campo_batalla|Terminá con doce en plena pesadilla|
+D La última puerta.|Soldados que todavía creen estar en guerra. Dales otra. Una sola para todos.|La voy a soñar.|No quiero todavía.
+F Ya duermen.|Mejor que antes. Maestría, dominador. Y no, no voy a decirte en qué pienso.|No iba a preguntar.|Iba a preguntar.
+@Gravitatorio|instructor_mentalista
+=El peso de las cosas
+- Iris dice que nadie pelea bien cuando no sabe dónde queda abajo.
+S llegar|reach|acueducto|1|acueducto|Bajá al Acueducto|
+S levantar|skill|mind|12|acueducto|Levantá enemigos con Suspensión o sus variantes|
+S limpiar|kill|bandolero|4|acueducto|Que aterricen cuatro, y se queden|
+D Sobre la gravedad...|Ibas a decir que te cuesta. Te cuesta porque mirás el cuerpo. Mirá el piso. Andá al Acueducto.|Miro el piso.|Después, ya sabe.
+F Volaron.|Y bajaron, que es la mitad que la gente olvida.|Bajaron rápido.|¿Sigue?
+=El pozo
+- Un pozo junta lo que está lejos. Falta que juntes cosas que no quieren venir.
+S pozos|skill|collapse|18|costillar|Arrastrá bestias con Pozo de presión o sus variantes|Los pozos de tu rama atraen desde más lejos.
+S fieras|kill|fiera_monte|6|costillar|Derribá seis fieras del monte|
+S jacinta|talk|jacinta|1|jacinta|Tranquilizá a Jacinta: ningún caballo salió volando|
+D ¿Qué hay después de levantar?|Juntar. Las fieras del Costillar andan sueltas; ponelas juntas. Jacinta va a preguntar por sus caballos.|Los caballos quedan.|Otro rato.
+F Jacinta contó los caballos.|Dos veces. Lo sé. No faltaba ninguno.|Uno flotó un poco.|Menos mal.
+=Horizonte
+- La prueba final: que lo pesado flote y lo demás vaya detrás.
+S llegar|reach|hongal|1|hongal|Volvé al Hongal|
+S musgo|skill|baja:rama|10|hongal|Aplastá a diez con tus técnicas|
+S guardianes|kill|guardian_musgo|3||Arrancá de raíz tres guardianes de musgo|Hay uno en el Hongal y otros sueltos por el borde del valle.
+D Estoy para más.|Lo sé antes que vos. Guardianes: echaron raíces y creen que no se mueven. Corregilos.|Los corrijo.|Todavía no.
+F Nada quedó en su lugar.|Salvo vos. Esa era la idea. Maestría, gravitatorio.|Me mareé igual.|Gracias, Iris.
+@Curación y Soporte|instructor_druida
+=Primero, el que sangra
+- Tilo dice que no cura bien quien no sabe lo que duele.
+S llegar|reach|acueducto|1|acueducto|Llegate hasta el Acueducto, gurí|
+S semilla|skill|seed|18|acueducto|Sembrá con Semilla espinosa o sus variantes|Cada impacto prepara una cura mayor.
+S aguante|skill|rama@herido|8|acueducto|Seguí peleando con menos de la mitad de la vida y levantate|
+D ¿Cómo se cuida a otro, abuelo?|Primero sabiendo lo que es andar roto. Andá al Acueducto, sembrá, y no te cures al primer raspón.|Voy, abuelo.|Mañana.
+F Me aguanté el dolor.|Y después te curaste, espero. El que se deja morir no cuida a nadie.|Me curé, tranquilo.|Casi me olvido.
+=Lo que envenena
+- Los hongos enfermaron el claro. A veces curar empieza por sacar lo malo.
+S raices|skill|grove|20|hongal|Cubrí el Hongal con Raíces profundas o sus variantes|
+S bestias|kill|acechador|4|hongal|Calmá para siempre a cuatro acechadores|
+S ysra|talk|ysra|1|ysra|Llevale a Ysra un yuyo del Hongal|
+D ¿Qué le pasa al monte?|Anda con fiebre por el lado del Hongal. Limpialo y llevale un yuyo a la Ysra, que ella sabe hervirlo.|Se lo llevo.|Después.
+F Ysra puso la olla.|Entonces hay remedio. Vas teniendo mano, gurí.|Huele horrible.|Me convidó.
+=Florecer en el barro
+- El Campo de los Dos Bandos no florece hace noventa años. Tilo quiere probar.
+S llegar|reach|campo_batalla|1|campo_batalla|Andá al Campo de los Dos Bandos|
+S arboleda|skill|grove|25|campo_batalla|Echá raíces donde hubo guerra|
+S herido|skill|rama@herido|12|campo_batalla|Resistí herido sin abandonar el campo|
+D ¿Puede brotar algo ahí?|Si le das, da. Pero ese suelo cobra caro: vas a tener que poner el cuerpo.|Lo pongo.|No todavía.
+F Salió un brote.|Uno solito, después de noventa años. Maestría, gurí. Cuidalo como te cuidaste vos.|Lo voy a regar.|Mejor que yo.
+@Tanque|instructor_druida
+=Como el roble
+- Tilo dice que el roble no pelea: se queda, y el hacha se cansa.
+S llegar|reach|carboneros|1|carboneros|Plantate en las Carboneras|
+S rugido|skill|roar|15|carboneros|Hacete mirar con Rugido del oso o sus variantes|El rugido baja el daño que recibís del grupo.
+S limpiar|kill|bandolero|5|carboneros|Que se vayan de las Carboneras|
+D Quiero ser más duro.|Duro es la piedra, y se parte. Aguantador es el roble. Andá donde talan para carbón y explicales.|Les explico.|Otro día.
+F Se cansaron antes que yo.|Ahí tenés. El hacha siempre se cansa.|A mí me duele todo.|¿Y ahora?
+=Delante de todos
+- El que aguanta elige dónde pararse: entre el golpe y el resto.
+S llegar|reach|templo_frio|1|templo_frio|Ponete delante en el Templo del Arroyo Frío|
+S herido|skill|rama@herido|12|templo_frio|Seguí golpeando con menos de la mitad de la vida|
+S guardianes|kill|guardian|3|templo_frio|Volteá tres guardianes|
+S guardia|talk|guardia|1|guardia|Contale al guardia de Rescoldo cómo se aguanta|
+D ¿Qué más hay, abuelo?|Pararte adelante cuando no conviene. Y después enseñale al muchacho de la guardia, que se cae de un soplido.|Me paro.|Luego.
+F El guardia tomó nota.|Ese anota todo y practica poco. Pero bueno, sembraste.|Algo le quedó.|Bostezó.
+=Raíz ancestral
+- Las bestias del Costillar embisten sin mirar. Tilo quiere que se rompan contra vos.
+S llegar|reach|costillar|1|costillar|Bajá al Costillar del Coloso|
+S rugidos|skill|roar|20|costillar|Rugí en medio de la tropilla|
+S toros|kill|toro_ceniza|4||Que caigan cuatro toros contra tu corteza|Pastan en los campos del borde del valle; en el Costillar hay uno.
+D La última, abuelo.|Toros. No te corras. Si te corrés, el golpe lo come otro.|No me corro.|Dejame curarme.
+F No me corrí.|Entonces ya sos raíz. Maestría, gurí. Sentate, que te lo ganaste.|Me siento.|Estoy entero.

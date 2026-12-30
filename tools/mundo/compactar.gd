@@ -10,8 +10,7 @@ func _initialize() -> void:
 		var n := (d.size - 1) / TerrainBaker.CHUNK
 		for cz in n:
 			for cx in n:
-				for lod in 2:
-					d.meshes.append(TerrainBaker.block(d, cx * TerrainBaker.CHUNK, cz * TerrainBaker.CHUNK, TerrainBaker.CHUNK, 1 << lod))
+				d.meshes.append(TerrainBaker.block(d, cx * TerrainBaker.CHUNK, cz * TerrainBaker.CHUNK, TerrainBaker.CHUNK, 2))
 		ResourceSaver.save(d, path, ResourceSaver.FLAG_COMPRESS)
 		print(id, " ", FileAccess.get_file_as_bytes(path).size() / 1048576, " MB")
 	quit()

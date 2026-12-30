@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_2fw8h"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_dxl3q"]
+
+[sub_resource type="Resource" id="Resource_2fw8h"]
+script = ExtResource("2_dxl3q")
+id = &"llegar"
+text = "Acercate a la Torre de los Cuervos"
+type = &"reach"
+target = &"torre_cuervos"
+marker = &"torre_cuervos"
+
+[sub_resource type="Resource" id="Resource_dxl3q"]
+script = ExtResource("2_dxl3q")
+id = &"velado"
+text = "Acertá técnicas saliendo del sigilo"
+type = &"skill"
+target = &"rama@sigilo"
+count = 8
+hint = "Cortina de humo primero."
+marker = &"torre_cuervos"
+
+[sub_resource type="Resource" id="Resource_p3r7p"]
+script = ExtResource("2_dxl3q")
+id = &"limpiar"
+text = "Que la torre quede muda"
+type = &"kill"
+target = &"bandolero"
+count = 4
+marker = &"torre_cuervos"
+
+[sub_resource type="Resource" id="Resource_juxhb"]
+script = ExtResource("2_dxl3q")
+id = &"volver"
+text = "Volvé con Kaede la Callada"
+type = &"interact"
+target = &"charla_r_sombra_1"
+marker = &"instructor_ninja"
+
+[resource]
+script = ExtResource("1_2fw8h")
+act = 2
+giver = &"instructor_ninja"
+region = &"valle"
+path = "Sombra"
+level = 20
+steps = Array[ExtResource("2_dxl3q")]([SubResource("Resource_2fw8h"), SubResource("Resource_dxl3q"), SubResource("Resource_p3r7p"), SubResource("Resource_juxhb")])
+rewards = {
+"resources": {
+"esencia": 6,
+"oro": 500
+},
+"xp": 4566
+}
+min_level = 20
+id = &"r_sombra_1"
+display_name = "Antes del golpe"
+description = "Kaede no cuenta golpes. Cuenta los que nadie vio venir."

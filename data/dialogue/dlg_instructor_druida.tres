@@ -75,6 +75,108 @@ nodes = Array[Dictionary]([{
 "next": "",
 "text": "Ya sé pelear. Salteemos la prueba."
 }, {
+"conditions": [{
+"id": "r_curacion_y_soporte_1",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_curacion_y_soporte_1",
+"text": "¿Cómo se cuida a otro, abuelo?"
+}, {
+"conditions": [{
+"id": "r_curacion_y_soporte_1",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_curacion_y_soporte_1_fin",
+"text": "Me aguanté el dolor."
+}, {
+"conditions": [{
+"id": "r_curacion_y_soporte_2",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_curacion_y_soporte_2",
+"text": "¿Qué le pasa al monte?"
+}, {
+"conditions": [{
+"id": "r_curacion_y_soporte_2",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_curacion_y_soporte_2_fin",
+"text": "Ysra puso la olla."
+}, {
+"conditions": [{
+"id": "r_curacion_y_soporte_3",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_curacion_y_soporte_3",
+"text": "¿Puede brotar algo ahí?"
+}, {
+"conditions": [{
+"id": "r_curacion_y_soporte_3",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_curacion_y_soporte_3_fin",
+"text": "Salió un brote."
+}, {
+"conditions": [{
+"id": "r_tanque_1",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_tanque_1",
+"text": "Quiero ser más duro."
+}, {
+"conditions": [{
+"id": "r_tanque_1",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_tanque_1_fin",
+"text": "Se cansaron antes que yo."
+}, {
+"conditions": [{
+"id": "r_tanque_2",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_tanque_2",
+"text": "¿Qué más hay, abuelo?"
+}, {
+"conditions": [{
+"id": "r_tanque_2",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_tanque_2_fin",
+"text": "El guardia tomó nota."
+}, {
+"conditions": [{
+"id": "r_tanque_3",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_tanque_3",
+"text": "La última, abuelo."
+}, {
+"conditions": [{
+"id": "r_tanque_3",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_tanque_3_fin",
+"text": "No me corrí."
+}, {
 "conditions": [],
 "effects": [],
 "next": "",
@@ -82,6 +184,252 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Abuelo Tilo",
 "text": "¿Practicamos?"
+}, {
+"id": "r_curacion_y_soporte_1",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_curacion_y_soporte_1",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy, abuelo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Mañana."
+}],
+"speaker": "Abuelo Tilo",
+"text": "Primero sabiendo lo que es andar roto. Andá al Acueducto, sembrá, y no te cures al primer raspón."
+}, {
+"id": "r_curacion_y_soporte_1_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_curacion_y_soporte_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Me curé, tranquilo."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_curacion_y_soporte_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Casi me olvido."
+}],
+"speaker": "Abuelo Tilo",
+"text": "Y después te curaste, espero. El que se deja morir no cuida a nadie."
+}, {
+"id": "r_curacion_y_soporte_2",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_curacion_y_soporte_2",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Se lo llevo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Después."
+}],
+"speaker": "Abuelo Tilo",
+"text": "Anda con fiebre por el lado del Hongal. Limpialo y llevale un yuyo a la Ysra, que ella sabe hervirlo."
+}, {
+"id": "r_curacion_y_soporte_2_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_curacion_y_soporte_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Huele horrible."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_curacion_y_soporte_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Me convidó."
+}],
+"speaker": "Abuelo Tilo",
+"text": "Entonces hay remedio. Vas teniendo mano, gurí."
+}, {
+"id": "r_curacion_y_soporte_3",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_curacion_y_soporte_3",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Lo pongo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No todavía."
+}],
+"speaker": "Abuelo Tilo",
+"text": "Si le das, da. Pero ese suelo cobra caro: vas a tener que poner el cuerpo."
+}, {
+"id": "r_curacion_y_soporte_3_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_curacion_y_soporte_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Lo voy a regar."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_curacion_y_soporte_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Mejor que yo."
+}],
+"speaker": "Abuelo Tilo",
+"text": "Uno solito, después de noventa años. Maestría, gurí. Cuidalo como te cuidaste vos."
+}, {
+"id": "r_tanque_1",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_tanque_1",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Les explico."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Otro día."
+}],
+"speaker": "Abuelo Tilo",
+"text": "Duro es la piedra, y se parte. Aguantador es el roble. Andá donde talan para carbón y explicales."
+}, {
+"id": "r_tanque_1_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_tanque_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "A mí me duele todo."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_tanque_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Y ahora?"
+}],
+"speaker": "Abuelo Tilo",
+"text": "Ahí tenés. El hacha siempre se cansa."
+}, {
+"id": "r_tanque_2",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_tanque_2",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Me paro."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Luego."
+}],
+"speaker": "Abuelo Tilo",
+"text": "Pararte adelante cuando no conviene. Y después enseñale al muchacho de la guardia, que se cae de un soplido."
+}, {
+"id": "r_tanque_2_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_tanque_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Algo le quedó."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_tanque_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Bostezó."
+}],
+"speaker": "Abuelo Tilo",
+"text": "Ese anota todo y practica poco. Pero bueno, sembraste."
+}, {
+"id": "r_tanque_3",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_tanque_3",
+"type": "quest_start"
+}],
+"next": "",
+"text": "No me corro."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Dejame curarme."
+}],
+"speaker": "Abuelo Tilo",
+"text": "Toros. No te corras. Si te corrés, el golpe lo come otro."
+}, {
+"id": "r_tanque_3_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_tanque_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Me siento."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_tanque_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Estoy entero."
+}],
+"speaker": "Abuelo Tilo",
+"text": "Entonces ya sos raíz. Maestría, gurí. Sentate, que te lo ganaste."
 }])
 id = &"dlg_instructor_druida"
 display_name = "Abuelo Tilo"

@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_x8yy6"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_vjstn"]
+
+[sub_resource type="Resource" id="Resource_x8yy6"]
+script = ExtResource("2_vjstn")
+id = &"llegar"
+text = "Plantate en las Carboneras"
+type = &"reach"
+target = &"carboneros"
+marker = &"carboneros"
+
+[sub_resource type="Resource" id="Resource_vjstn"]
+script = ExtResource("2_vjstn")
+id = &"rugido"
+text = "Hacete mirar con Rugido del oso o sus variantes"
+type = &"skill"
+target = &"roar"
+count = 15
+hint = "El rugido baja el daño que recibís del grupo."
+marker = &"carboneros"
+
+[sub_resource type="Resource" id="Resource_vsjbq"]
+script = ExtResource("2_vjstn")
+id = &"limpiar"
+text = "Que se vayan de las Carboneras"
+type = &"kill"
+target = &"bandolero"
+count = 5
+marker = &"carboneros"
+
+[sub_resource type="Resource" id="Resource_whbvc"]
+script = ExtResource("2_vjstn")
+id = &"volver"
+text = "Volvé con Abuelo Tilo"
+type = &"interact"
+target = &"charla_r_tanque_1"
+marker = &"instructor_druida"
+
+[resource]
+script = ExtResource("1_x8yy6")
+act = 2
+giver = &"instructor_druida"
+region = &"valle"
+path = "Tanque"
+level = 20
+steps = Array[ExtResource("2_vjstn")]([SubResource("Resource_x8yy6"), SubResource("Resource_vjstn"), SubResource("Resource_vsjbq"), SubResource("Resource_whbvc")])
+rewards = {
+"resources": {
+"esencia": 6,
+"oro": 500
+},
+"xp": 4566
+}
+min_level = 20
+id = &"r_tanque_1"
+display_name = "Como el roble"
+description = "Tilo dice que el roble no pelea: se queda, y el hacha se cansa."

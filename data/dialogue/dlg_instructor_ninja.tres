@@ -75,6 +75,108 @@ nodes = Array[Dictionary]([{
 "next": "",
 "text": "Ya sé pelear. Salteemos la prueba."
 }, {
+"conditions": [{
+"id": "r_sombra_1",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_sombra_1",
+"text": "¿Me vieron venir?"
+}, {
+"conditions": [{
+"id": "r_sombra_1",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_sombra_1_fin",
+"text": "No me vieron."
+}, {
+"conditions": [{
+"id": "r_sombra_2",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_sombra_2",
+"text": "Otra lección."
+}, {
+"conditions": [{
+"id": "r_sombra_2",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_sombra_2_fin",
+"text": "Delfina no oyó nada."
+}, {
+"conditions": [{
+"id": "r_sombra_3",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_sombra_3",
+"text": "El último camino."
+}, {
+"conditions": [{
+"id": "r_sombra_3",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_sombra_3_fin",
+"text": "Ninguno."
+}, {
+"conditions": [{
+"id": "r_maestro_de_ilusiones_1",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_maestro_de_ilusiones_1",
+"text": "¿Cómo engaño mejor?"
+}, {
+"conditions": [{
+"id": "r_maestro_de_ilusiones_1",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_maestro_de_ilusiones_1_fin",
+"text": "Le pegaron al doble."
+}, {
+"conditions": [{
+"id": "r_maestro_de_ilusiones_2",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_maestro_de_ilusiones_2",
+"text": "Quiero un público mejor."
+}, {
+"conditions": [{
+"id": "r_maestro_de_ilusiones_2",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_maestro_de_ilusiones_2_fin",
+"text": "Lío pidió el truco otra vez."
+}, {
+"conditions": [{
+"id": "r_maestro_de_ilusiones_3",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_maestro_de_ilusiones_3",
+"text": "La función final."
+}, {
+"conditions": [{
+"id": "r_maestro_de_ilusiones_3",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_maestro_de_ilusiones_3_fin",
+"text": "Cayó el telón."
+}, {
 "conditions": [],
 "effects": [],
 "next": "",
@@ -82,6 +184,252 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Kaede la Callada",
 "text": "¿Practicamos?"
+}, {
+"id": "r_sombra_1",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_sombra_1",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No."
+}],
+"speaker": "Kaede la Callada",
+"text": "Siempre. Hacés ruido hasta callado. Torre de los Cuervos. Desaparecé, después pegá."
+}, {
+"id": "r_sombra_1_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_sombra_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Sirve."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_sombra_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Otra?"
+}],
+"speaker": "Kaede la Callada",
+"text": "Alguno sí. Ya no puede contarlo."
+}, {
+"id": "r_sombra_2",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_sombra_2",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Sin aviso."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Después."
+}],
+"speaker": "Kaede la Callada",
+"text": "Cinco muertes sin aviso. Los espectros también tienen espalda. Después preguntá en el lavadero si te oyeron."
+}, {
+"id": "r_sombra_2_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_sombra_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Se sorprendió de verme."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_sombra_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Qué falta?"
+}],
+"speaker": "Kaede la Callada",
+"text": "Ella oye todo. Bien."
+}, {
+"id": "r_sombra_3",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_sombra_3",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Ninguno."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Aún no."
+}],
+"speaker": "Kaede la Callada",
+"text": "Dos ejércitos. Ninguno te ve. Si uno te ve, empezás de nuevo en tu cabeza."
+}, {
+"id": "r_sombra_3_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_sombra_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Gracias, Kaede."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_sombra_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Te extrañaré poco."
+}],
+"speaker": "Kaede la Callada",
+"text": "Entonces no tengo más que mostrarte. Maestría, sombra."
+}, {
+"id": "r_maestro_de_ilusiones_1",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_maestro_de_ilusiones_1",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Voy a actuar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No."
+}],
+"speaker": "Kaede la Callada",
+"text": "Dejá algo que mirar. Mientras miran eso, vos estás en otra parte. Carboneras."
+}, {
+"id": "r_maestro_de_ilusiones_1_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_maestro_de_ilusiones_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Con muchas ganas."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_maestro_de_ilusiones_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Me dio pena."
+}],
+"speaker": "Kaede la Callada",
+"text": "Con ganas, espero. Así se miente."
+}, {
+"id": "r_maestro_de_ilusiones_2",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_maestro_de_ilusiones_2",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Acepto."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Luego."
+}],
+"speaker": "Kaede la Callada",
+"text": "Hechiceros. Y el chico Lío. Si engañás a los dos, sabés algo."
+}, {
+"id": "r_maestro_de_ilusiones_2_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_maestro_de_ilusiones_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Se lo di dos veces."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_maestro_de_ilusiones_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Nunca lo entendió."
+}],
+"speaker": "Kaede la Callada",
+"text": "Y no se lo diste. Bien."
+}, {
+"id": "r_maestro_de_ilusiones_3",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_maestro_de_ilusiones_3",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Que empiece."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No estoy listo."
+}],
+"speaker": "Kaede la Callada",
+"text": "Dos campeones que creen ver todo. Que mueran mirando para el otro lado."
+}, {
+"id": "r_maestro_de_ilusiones_3_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_maestro_de_ilusiones_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Me aplaudo solo."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_maestro_de_ilusiones_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Gracias, Kaede."
+}],
+"speaker": "Kaede la Callada",
+"text": "Sin aplausos. Los buenos no tienen. Maestría, ilusionista."
 }])
 id = &"dlg_instructor_ninja"
 display_name = "Kaede la Callada"

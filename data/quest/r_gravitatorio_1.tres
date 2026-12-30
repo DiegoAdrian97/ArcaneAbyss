@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_maycw"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_chqkw"]
+
+[sub_resource type="Resource" id="Resource_maycw"]
+script = ExtResource("2_chqkw")
+id = &"llegar"
+text = "Bajá al Acueducto"
+type = &"reach"
+target = &"acueducto"
+marker = &"acueducto"
+
+[sub_resource type="Resource" id="Resource_chqkw"]
+script = ExtResource("2_chqkw")
+id = &"levantar"
+text = "Levantá enemigos con Suspensión o sus variantes"
+type = &"skill"
+target = &"mind"
+count = 12
+marker = &"acueducto"
+
+[sub_resource type="Resource" id="Resource_bcs1f"]
+script = ExtResource("2_chqkw")
+id = &"limpiar"
+text = "Que aterricen cuatro, y se queden"
+type = &"kill"
+target = &"bandolero"
+count = 4
+marker = &"acueducto"
+
+[sub_resource type="Resource" id="Resource_rmdb2"]
+script = ExtResource("2_chqkw")
+id = &"volver"
+text = "Volvé con Doña Iris"
+type = &"interact"
+target = &"charla_r_gravitatorio_1"
+marker = &"instructor_mentalista"
+
+[resource]
+script = ExtResource("1_maycw")
+act = 2
+giver = &"instructor_mentalista"
+region = &"valle"
+path = "Gravitatorio"
+level = 20
+steps = Array[ExtResource("2_chqkw")]([SubResource("Resource_maycw"), SubResource("Resource_chqkw"), SubResource("Resource_bcs1f"), SubResource("Resource_rmdb2")])
+rewards = {
+"resources": {
+"esencia": 6,
+"oro": 500
+},
+"xp": 4566
+}
+min_level = 20
+id = &"r_gravitatorio_1"
+display_name = "El peso de las cosas"
+description = "Iris dice que nadie pelea bien cuando no sabe dónde queda abajo."

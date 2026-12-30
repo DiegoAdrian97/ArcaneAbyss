@@ -89,6 +89,30 @@ static func learn(id: StringName) -> StringName:
 	EventBus.talents_changed.emit()
 	return &""
 
+## Cambia todos los puestos por `wanted`, hasta donde alcancen los puntos y las reglas del árbol.
+static func set_all(wanted: Dictionary) -> void:
+	var c := GameSession.character
+	if c.talents == wanted:
+		return
+	for id: StringName in c.talents:
+		c.talent_points += rank(id)
+	c.talents.clear()
+	var left: Array = []
+	for id: Variant in wanted:
+		for i in int(wanted[id]):
+			left.append(StringName(id))
+	# De a vueltas: un escalón se abre recién con los puntos del anterior.
+	var moved := true
+	while moved:
+		moved = false
+		for id: StringName in left.duplicate():
+			if can_learn(id) == &"":
+				c.talents[id] = rank(id) + 1
+				c.talent_points -= 1
+				left.erase(id)
+				moved = true
+	EventBus.talents_changed.emit()
+
 static func can_respec() -> bool:
 	return not GameSession.in_combat and not GameSession.world.expedition.get(&"active", false) \
 		and VILLAGE_REGIONS.has(GameSession.world.region)

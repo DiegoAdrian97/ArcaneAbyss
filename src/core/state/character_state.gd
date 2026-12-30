@@ -10,7 +10,8 @@ const LOADOUT_KEYS: Array[StringName] = [&"q", &"e", &"rapido_1", &"rapido_2", &
 const PLAIN: Array[StringName] = [&"name", &"hero_class", &"level", &"xp", &"attr", &"attr_points", &"talents", &"talent_points",
 	&"combat_path", &"skill_bar",
 	&"resources", &"unsecured", &"runes", &"grimoire", &"loadout", &"professions", &"specialization",
-	&"reputation", &"quests", &"decisions", &"collections", &"recipes", &"pity", &"last_shrine", &"house", &"stats_log", &"consumables", &"mount", &"look"]
+	&"reputation", &"quests", &"decisions", &"collections", &"recipes", &"pity", &"last_shrine", &"house", &"stats_log", &"consumables", &"mount", &"look",
+	&"configs", &"config", &"damage_log"]
 
 var name: String = "Sin nombre"
 var hero_class := ""
@@ -43,6 +44,9 @@ static func action_at(index: int) -> StringName:
 static func slot_at(index: int) -> StringName:
 	var base := LOADOUT_KEYS[index % BAR_SIZE]
 	return base if index < BAR_SIZE else StringName("barra_%d_%s" % [1 + floori(index / 6.0), base])
+
+## Botones de las barras 2 a 5, después de los de PlayerCommand.
+const BAR_BITS := ((1 << (BAR_COUNT - 1) * BAR_SIZE) - 1) << 18
 
 # La barra elegida solo selecciona el grupo que se edita en el grimorio.
 var skill_bar: int = 0
@@ -80,6 +84,11 @@ var consumables: Array = [&"", &"", &""]
 var mount: StringName
 ## Cara, pelo, barba y color (ver Rostro).
 var look: Dictionary = {&"cara": &"teo", &"pelo": &"pelo_corto", &"barba": &"", &"color": &"castano_oscuro"}
+## Configuraciones guardadas (ConfigService) y cuál está puesta (-1 = ninguna).
+var configs: Array = []
+var config: int = -1
+## Daño total por técnica (DamageLog).
+var damage_log: Dictionary = {}
 var pity: int = 0
 var last_shrine: StringName
 ## {pieces: [{id, pos:[x,y,z], rot}], storage: {}}

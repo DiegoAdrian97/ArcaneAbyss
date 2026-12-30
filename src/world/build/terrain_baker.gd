@@ -22,8 +22,7 @@ static func bake(src: String, layers: PackedInt32Array) -> TerrainData:
 	var n := (d.size - 1) / CHUNK
 	for cz in n:
 		for cx in n:
-			for lod in 2: # lo lejano son los bloques de Terrain, que se arman al cargar
-				d.meshes.append(block(d, cx * CHUNK, cz * CHUNK, CHUNK, 1 << lod))
+			d.meshes.append(block(d, cx * CHUNK, cz * CHUNK, CHUNK, 2)) # lo lejano y lo cercano los arma Terrain
 	return d
 
 

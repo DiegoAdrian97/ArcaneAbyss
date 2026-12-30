@@ -138,6 +138,7 @@ func clear() -> void:
 	continent = null
 	level_root = null
 	player = null
+	Continent.Purga.later()
 
 ## Lo anterior se libera al final del cuadro: cargar encima tendría dos regiones enteras en la memoria de la placa.
 func _let_go() -> void:

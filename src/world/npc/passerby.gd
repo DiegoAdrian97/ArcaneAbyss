@@ -189,7 +189,7 @@ func _play(clip: StringName, speed := 1.0) -> void:
 		if _anim.has_animation(social):
 			clip = social
 	if _anim.current_animation != clip:
-		_anim.play(clip, 0.42 if clip in [&"talk", &"escuchar", &"conversar", &"idle"] else 0.24)
+		ClipMatch.play(_anim, clip, 0.42 if clip in [&"talk", &"escuchar", &"conversar", &"idle"] else 0.24)
 		if clip in [&"idle", &"escuchar", &"talk", &"conversar"]:
 			_anim.seek(_phase * _anim.current_animation_length)
 	if clip != &"walk":

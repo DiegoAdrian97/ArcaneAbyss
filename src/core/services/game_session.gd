@@ -19,6 +19,7 @@ var player: CharacterBody3D:
 	get:
 		return player if is_instance_valid(player) else null
 var in_combat: bool = false
+var damage := DamageLog.new()
 var stats := StatBlock.new()
 ## Mejoras temporales: id -> {stats: {stat: valor}, left: segundos}. No se guardan.
 var buffs: Dictionary = {}
@@ -241,6 +242,8 @@ func set_in_combat(on: bool) -> void:
 		_combat_left = COMBAT_TIMEOUT
 	if on != in_combat:
 		in_combat = on
+		if not on:
+			damage.end_fight()
 		EventBus.combat_state_changed.emit(on)
 
 ## Desgaste por uso: arma al pegar, armadura al recibir.
@@ -264,6 +267,9 @@ func _wear(slots: Array[StringName], every: int = HITS_PER_WEAR) -> void:
 
 func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 	var src_player: bool = is_instance_valid(hit.source) and hit.source.faction == Combatant.Faction.PLAYER
+	if src_player and target.faction == Combatant.Faction.ENEMY:
+		# El muñeco sirve para medir, pero no suma al total.
+		damage.note(hit, r, player_combatant(), {} if target.has_meta(&"practica") else character.damage_log)
 	if src_player and target.faction == Combatant.Faction.ENEMY and Expedition.active():
 		world.expedition[&"damage"] = float(world.expedition.get(&"damage", 0.0)) + r.final
 	var me := player_combatant()

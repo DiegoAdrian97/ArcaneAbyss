@@ -8,7 +8,7 @@ signal changed()
 const REACH := 8.0
 const CATEGORIES: Array[StringName] = [&"estructura", &"mueble", &"decoracion"]
 const BLOCKED := PlayerCommand.ATTACK | PlayerCommand.SKILL_Q | PlayerCommand.SKILL_E | PlayerCommand.ULTIMATE \
-	| PlayerCommand.SLOT_1 | PlayerCommand.SLOT_2 | PlayerCommand.SLOT_3 | PlayerCommand.SLOT_4
+	| PlayerCommand.SLOT_1 | PlayerCommand.SLOT_2 | PlayerCommand.SLOT_3 | PlayerCommand.SLOT_4 | CharacterState.BAR_BITS
 const ERRORS := {&"fuera": "Fuera de tu parcela", &"ocupado": "No hay lugar", &"sin_apoyo": "Necesita apoyo",
 	&"recursos": "No te alcanzan los materiales", &"nivel_oficio": "Te falta nivel de construcción", &"sostiene": "Sostiene otra pieza"}
 

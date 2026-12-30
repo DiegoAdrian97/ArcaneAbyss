@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_5pnl3"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_8dpyb"]
+
+[sub_resource type="Resource" id="Resource_5pnl3"]
+script = ExtResource("2_8dpyb")
+id = &"corriente"
+text = "Terminá con diez enemigos mientras arden"
+type = &"skill"
+target = &"baja:rama@quemado"
+count = 10
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_8dpyb"]
+script = ExtResource("2_8dpyb")
+id = &"guardianes"
+text = "Demolé tres guardianes"
+type = &"kill"
+target = &"guardian"
+count = 3
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_jhjor"]
+script = ExtResource("2_8dpyb")
+id = &"cadena"
+text = "Acertá con Chispa o sus variantes"
+type = &"skill"
+target = &"orb"
+count = 20
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_m2up5"]
+script = ExtResource("2_8dpyb")
+id = &"volver"
+text = "Volvé con Magíster Ovidio"
+type = &"interact"
+target = &"charla_r_piromante_3"
+marker = &"instructor_arcano"
+
+[resource]
+script = ExtResource("1_5pnl3")
+act = 2
+giver = &"instructor_arcano"
+region = &"valle"
+path = "Piromante"
+level = 32
+steps = Array[ExtResource("2_8dpyb")]([SubResource("Resource_5pnl3"), SubResource("Resource_8dpyb"), SubResource("Resource_jhjor"), SubResource("Resource_m2up5")])
+rewards = {
+"flags": {
+"maestria_piromante": true
+},
+"items": ["conjunto"],
+"resources": {
+"esencia": 12,
+"oro": 900
+},
+"xp": 8610
+}
+prerequisites = Array[StringName]([&"r_piromante_2"])
+min_level = 32
+id = &"r_piromante_3"
+display_name = "Tesis"
+description = "La tesis se defiende contra guardianes de piedra, que es donde el fuego discute. Premio de maestría: el bono de tu secuencia de Piromante pasa de 22 % a 33 % de daño contra quemados."

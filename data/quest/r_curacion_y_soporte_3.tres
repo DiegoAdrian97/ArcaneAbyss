@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_1ai6n"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_ktafo"]
+
+[sub_resource type="Resource" id="Resource_1ai6n"]
+script = ExtResource("2_ktafo")
+id = &"llegar"
+text = "Andá al Campo de los Dos Bandos"
+type = &"reach"
+target = &"campo_batalla"
+marker = &"campo_batalla"
+
+[sub_resource type="Resource" id="Resource_ktafo"]
+script = ExtResource("2_ktafo")
+id = &"arboleda"
+text = "Echá raíces donde hubo guerra"
+type = &"skill"
+target = &"grove"
+count = 25
+marker = &"campo_batalla"
+
+[sub_resource type="Resource" id="Resource_wkb8r"]
+script = ExtResource("2_ktafo")
+id = &"herido"
+text = "Resistí herido sin abandonar el campo"
+type = &"skill"
+target = &"rama@herido"
+count = 12
+marker = &"campo_batalla"
+
+[sub_resource type="Resource" id="Resource_i7e7v"]
+script = ExtResource("2_ktafo")
+id = &"volver"
+text = "Volvé con Abuelo Tilo"
+type = &"interact"
+target = &"charla_r_curacion_y_soporte_3"
+marker = &"instructor_druida"
+
+[resource]
+script = ExtResource("1_1ai6n")
+act = 2
+giver = &"instructor_druida"
+region = &"valle"
+path = "Curación y Soporte"
+level = 32
+steps = Array[ExtResource("2_ktafo")]([SubResource("Resource_1ai6n"), SubResource("Resource_ktafo"), SubResource("Resource_wkb8r"), SubResource("Resource_i7e7v")])
+rewards = {
+"flags": {
+"maestria_curacion_y_soporte": true
+},
+"items": ["conjunto"],
+"resources": {
+"esencia": 12,
+"oro": 900
+},
+"xp": 8610
+}
+prerequisites = Array[StringName]([&"r_curacion_y_soporte_2"])
+min_level = 32
+id = &"r_curacion_y_soporte_3"
+display_name = "Florecer en el barro"
+description = "El Campo de los Dos Bandos no florece hace noventa años. Tilo quiere probar. Premio de maestría: el bono de tu secuencia de Curación y Soporte pasa de 22 % a 33 % de velocidad de lanzamiento."

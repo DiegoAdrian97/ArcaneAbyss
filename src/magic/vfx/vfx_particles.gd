@@ -7,6 +7,8 @@ static var _cache: Dictionary = {}
 static var _live: Array[Array] = []
 const MAX_EMITTERS := 40
 const MAX_PARTICLES := 700
+## Emisores de un disparo guardados para reusar.
+const IDLE := 48
 
 ## Preset fields: n life shape add boost size(Vector2) vel(Vector2) spread dir grav damp scale(curve start,mid,end)
 ## sphere turb spin colors("core"/"mid"/"dark"/"smoke" names) alpha align explosive
@@ -63,7 +65,7 @@ static func add(parent: Node3D, preset: StringName, element: StringName, size :=
 	if not _cache.has(key):
 		_cache[key] = _build(d, element, size, radius)
 	var c: Array = _cache[key]
-	var g := GPUParticles3D.new()
+	var g := emitter(one_shot)
 	g.process_material = c[0]
 	g.draw_pass_1 = c[1]
 	g.amount = maxi(1, roundi(float(d.n) * count * VfxLib.particle_factor()))
@@ -79,9 +81,47 @@ static func add(parent: Node3D, preset: StringName, element: StringName, size :=
 	var reach: float = radius + float(d.vel.y) * float(d.life) * 0.6 + 2.0
 	g.visibility_aabb = AABB(Vector3.ONE * -reach, Vector3.ONE * reach * 2.0)
 	g.position = pos
-	parent.add_child(g)
-	_budget(g, _priority(parent))
+	start(parent, g)
 	return g
+
+## Emisor limpio: uno reciclado si es de un disparo (los continuos los guarda quien los creó), o nuevo.
+static func emitter(one_shot: bool) -> GPUParticles3D:
+	if not one_shot:
+		return GPUParticles3D.new()
+	var holder := SpellVfx.effects_root()
+	var g := Pool.take(holder, &"gpu") as GPUParticles3D
+	if not g:
+		g = GPUParticles3D.new()
+		g.set_meta(&"pool_holder", weakref(holder))
+		return g
+	g.transform = Transform3D.IDENTITY
+	g.visible = true
+	g.amount_ratio = 1.0
+	g.speed_scale = 1.0
+	g.randomness = 0.0
+	g.transform_align = GPUParticles3D.TRANSFORM_ALIGN_DISABLED
+	return g
+
+## Lo cuelga, lo prende desde cero y lo cuenta en el presupuesto.
+static func start(parent: Node3D, g: GPUParticles3D) -> void:
+	parent.add_child(g)
+	g.restart()
+	g.emitting = true
+	g.reset_physics_interpolation()
+	_budget(g, _priority(parent))
+
+## Devuelve a la reserva los emisores de un disparo que cuelgan de un efecto que se va.
+static func reclaim(effect: Node) -> void:
+	for n: Node in effect.find_children("*", "GPUParticles3D", true, false):
+		if not n.has_meta(&"pool_holder"):
+			continue
+		(n as GPUParticles3D).emitting = false
+		for i in range(_live.size() - 1, -1, -1):
+			if is_same(_live[i][0], n):
+				_live.remove_at(i)
+		var holder: Variant = (n.get_meta(&"pool_holder") as WeakRef).get_ref()
+		if holder:
+			Pool.give(holder, &"gpu", n, IDLE)
 
 ## [emisores, partículas] vivos como máximo con ese factor de calidad.
 static func caps(factor: float) -> Vector2i:

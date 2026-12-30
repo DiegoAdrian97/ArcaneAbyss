@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_oi7vu"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_ucxpg"]
+
+[sub_resource type="Resource" id="Resource_oi7vu"]
+script = ExtResource("2_ucxpg")
+id = &"llegar"
+text = "Llevá el invierno al Costillar"
+type = &"reach"
+target = &"costillar"
+marker = &"costillar"
+
+[sub_resource type="Resource" id="Resource_ucxpg"]
+script = ExtResource("2_ucxpg")
+id = &"helados"
+text = "Acertá con Estrella caída, Invierno eterno u otra variante"
+type = &"skill"
+target = &"nova"
+count = 12
+marker = &"costillar"
+
+[sub_resource type="Resource" id="Resource_w4j2m"]
+script = ExtResource("2_ucxpg")
+id = &"toros"
+text = "Partí a ocho estando congelados"
+type = &"skill"
+target = &"baja:rama@congelado"
+count = 8
+marker = &"costillar"
+
+[sub_resource type="Resource" id="Resource_i25h4"]
+script = ExtResource("2_ucxpg")
+id = &"volver"
+text = "Volvé con Magíster Ovidio"
+type = &"interact"
+target = &"charla_r_criomante_3"
+marker = &"instructor_arcano"
+
+[resource]
+script = ExtResource("1_oi7vu")
+act = 2
+giver = &"instructor_arcano"
+region = &"valle"
+path = "Criomante"
+level = 32
+steps = Array[ExtResource("2_ucxpg")]([SubResource("Resource_oi7vu"), SubResource("Resource_ucxpg"), SubResource("Resource_w4j2m"), SubResource("Resource_i25h4")])
+rewards = {
+"flags": {
+"maestria_criomante": true
+},
+"items": ["conjunto"],
+"resources": {
+"esencia": 12,
+"oro": 900
+},
+"xp": 8610
+}
+prerequisites = Array[StringName]([&"r_criomante_2"])
+min_level = 32
+id = &"r_criomante_3"
+display_name = "Invierno eterno"
+description = "La última lección es sostener el invierno sobre algo que pesa media tonelada. Premio de maestría: el bono de tu secuencia de Criomante pasa de 25 % a 38 % de daño contra congelados."

@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_flquu"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_wymh7"]
+
+[sub_resource type="Resource" id="Resource_flquu"]
+script = ExtResource("2_wymh7")
+id = &"estrellas"
+text = "Medí impactos de Estrella caída o sus variantes"
+type = &"skill"
+target = &"nova"
+count = 15
+marker = &"costillar"
+
+[sub_resource type="Resource" id="Resource_wymh7"]
+script = ExtResource("2_wymh7")
+id = &"toros"
+text = "Reducí a ceniza tres toros cimarrones"
+type = &"kill"
+target = &"toro_ceniza"
+count = 3
+hint = "Pastan en los campos del borde del valle; en el Costillar hay uno."
+
+[sub_resource type="Resource" id="Resource_kraxb"]
+script = ExtResource("2_wymh7")
+id = &"evaristo"
+text = "Pedile a Evaristo que marque los cráteres en su mapa"
+type = &"talk"
+target = &"evaristo"
+marker = &"evaristo"
+
+[sub_resource type="Resource" id="Resource_i2yqp"]
+script = ExtResource("2_wymh7")
+id = &"volver"
+text = "Volvé con Magíster Ovidio"
+type = &"interact"
+target = &"charla_r_piromante_2"
+marker = &"instructor_arcano"
+
+[resource]
+script = ExtResource("1_flquu")
+act = 2
+giver = &"instructor_arcano"
+region = &"valle"
+path = "Piromante"
+level = 26
+steps = Array[ExtResource("2_wymh7")]([SubResource("Resource_flquu"), SubResource("Resource_wymh7"), SubResource("Resource_kraxb"), SubResource("Resource_i2yqp")])
+rewards = {
+"resources": {
+"esencia": 8,
+"oro": 650
+},
+"xp": 6506
+}
+prerequisites = Array[StringName]([&"r_piromante_1"])
+min_level = 26
+id = &"r_piromante_2"
+display_name = "Radio de acción"
+description = "La segunda parte exige medir explosiones contra cuerpos que no se queman por gusto."

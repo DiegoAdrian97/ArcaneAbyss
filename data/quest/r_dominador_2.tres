@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_3mp5e"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_pvhvi"]
+
+[sub_resource type="Resource" id="Resource_3mp5e"]
+script = ExtResource("2_pvhvi")
+id = &"espectros"
+text = "Acabá con ocho usando tus técnicas"
+type = &"skill"
+target = &"baja:rama"
+count = 8
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_pvhvi"]
+script = ExtResource("2_pvhvi")
+id = &"hechiceros"
+text = "Quebrale la cabeza a tres hechiceros"
+type = &"kill"
+target = &"hechicero"
+count = 3
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_8w41q"]
+script = ExtResource("2_pvhvi")
+id = &"montiel"
+text = "Escuchá lo que teme el sargento Montiel"
+type = &"talk"
+target = &"sargento_montiel"
+marker = &"sargento_montiel"
+
+[sub_resource type="Resource" id="Resource_ewnh1"]
+script = ExtResource("2_pvhvi")
+id = &"volver"
+text = "Volvé con Doña Iris"
+type = &"interact"
+target = &"charla_r_dominador_2"
+marker = &"instructor_mentalista"
+
+[resource]
+script = ExtResource("1_3mp5e")
+act = 2
+giver = &"instructor_mentalista"
+region = &"valle"
+path = "Dominador"
+level = 26
+steps = Array[ExtResource("2_pvhvi")]([SubResource("Resource_3mp5e"), SubResource("Resource_pvhvi"), SubResource("Resource_8w41q"), SubResource("Resource_ewnh1")])
+rewards = {
+"resources": {
+"esencia": 8,
+"oro": 650
+},
+"xp": 6506
+}
+prerequisites = Array[StringName]([&"r_dominador_1"])
+min_level = 26
+id = &"r_dominador_2"
+display_name = "Contagio"
+description = "El miedo de uno no sirve. El de cinco hace el trabajo solo."

@@ -30,6 +30,14 @@ const FLOW := {
 	"Tanque":[&"armadura",20,"armadura"]
 }
 const PATH_LEVEL := 20
+## Para ids y flags de la rama.
+static func slug(path: String) -> String:
+	return path.to_lower().replace(" ", "_").replace("ó", "o")
+
+## Premio de la secuencia de la rama; su cadena de misiones (maestría) lo sube un 50 %.
+static func flow_value(path: String) -> float:
+	return float(FLOW[path][1]) * (1.5 if GameSession.flag(StringName("maestria_" + slug(path)), false) else 1.0)
+
 const PATHS := {
 	"Druida": ["Curación y Soporte", "Tanque"],
 	"Guerrero": ["Berserker", "Centinela"],

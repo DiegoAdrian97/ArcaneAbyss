@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_knlg8"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_6xh15"]
+
+[sub_resource type="Resource" id="Resource_knlg8"]
+script = ExtResource("2_6xh15")
+id = &"llegar"
+text = "Visitá la Torre de los Cuervos"
+type = &"reach"
+target = &"torre_cuervos"
+marker = &"torre_cuervos"
+
+[sub_resource type="Resource" id="Resource_6xh15"]
+script = ExtResource("2_6xh15")
+id = &"sangre"
+text = "Golpeá con técnicas a enemigos que sangran"
+type = &"skill"
+target = &"rama@sangrado"
+count = 18
+hint = "Primero el corte, después todo lo demás."
+marker = &"torre_cuervos"
+
+[sub_resource type="Resource" id="Resource_osjvd"]
+script = ExtResource("2_6xh15")
+id = &"limpiar"
+text = "Cerrá el asunto con los de la Torre"
+type = &"kill"
+target = &"bandolero"
+count = 5
+marker = &"torre_cuervos"
+
+[sub_resource type="Resource" id="Resource_lxg7q"]
+script = ExtResource("2_6xh15")
+id = &"volver"
+text = "Volvé con Maese Cuervo"
+type = &"interact"
+target = &"charla_r_destripador_1"
+marker = &"instructor_asesino"
+
+[resource]
+script = ExtResource("1_knlg8")
+act = 2
+giver = &"instructor_asesino"
+region = &"valle"
+path = "Destripador"
+level = 20
+steps = Array[ExtResource("2_6xh15")]([SubResource("Resource_knlg8"), SubResource("Resource_6xh15"), SubResource("Resource_osjvd"), SubResource("Resource_lxg7q")])
+rewards = {
+"resources": {
+"esencia": 6,
+"oro": 500
+},
+"xp": 4566
+}
+min_level = 20
+id = &"r_destripador_1"
+display_name = "Abrir la herida"
+description = "Cuervo paga por precisión. Un corte que no sangra es un corte que no se cobra."

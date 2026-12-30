@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_vsvxm"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_336f3"]
+
+[sub_resource type="Resource" id="Resource_vsvxm"]
+script = ExtResource("2_336f3")
+id = &"llegar"
+text = "Andá a las Carboneras, donde hay quien pegue de vuelta"
+type = &"reach"
+target = &"carboneros"
+marker = &"carboneros"
+
+[sub_resource type="Resource" id="Resource_336f3"]
+script = ExtResource("2_336f3")
+id = &"herido"
+text = "Acertá técnicas con menos de la mitad de la vida"
+type = &"skill"
+target = &"rama@herido"
+count = 15
+hint = "Dejate pegar antes. Las pociones, en el bolsillo."
+marker = &"carboneros"
+
+[sub_resource type="Resource" id="Resource_eodiv"]
+script = ExtResource("2_336f3")
+id = &"limpiar"
+text = "Terminá con los bandoleros de las Carboneras"
+type = &"kill"
+target = &"bandolero"
+count = 5
+marker = &"carboneros"
+
+[sub_resource type="Resource" id="Resource_2vdf2"]
+script = ExtResource("2_336f3")
+id = &"volver"
+text = "Volvé con Sargenta Ibarra"
+type = &"interact"
+target = &"charla_r_berserker_1"
+marker = &"instructor_guerrero"
+
+[resource]
+script = ExtResource("1_vsvxm")
+act = 2
+giver = &"instructor_guerrero"
+region = &"valle"
+path = "Berserker"
+level = 20
+steps = Array[ExtResource("2_336f3")]([SubResource("Resource_vsvxm"), SubResource("Resource_336f3"), SubResource("Resource_eodiv"), SubResource("Resource_2vdf2")])
+rewards = {
+"resources": {
+"esencia": 6,
+"oro": 500
+},
+"xp": 4566
+}
+min_level = 20
+id = &"r_berserker_1"
+display_name = "Sangre propia"
+description = "Ibarra dice que un berserker que nunca peleó herido es un tipo enojado con un hacha."

@@ -10,6 +10,8 @@ extends Def
 @export var giver: StringName
 ## Región.
 @export var region: StringName
+## Especialización que la puede tomar ("" = todas).
+@export var path: String = ""
 ## Nivel sugerido.
 @export var level: int = 1
 ## Pasos en orden.

@@ -21,9 +21,16 @@ var knockback: float = 0.0
 var _t: float = 0.0
 var _next: float = 0.0
 var _armed: bool = false
+var _disc: MeshInstance3D
+
+## Áreas guardadas para reusar.
+const IDLE := 16
 
 static func spawn(ctx: Node, src: Combatant, pos: Vector3, props: Dictionary) -> Hazard:
-	var h := Hazard.new()
+	var holder := EnemyFx.root_of(ctx)
+	var h := Pool.take(holder, &"area") as Hazard
+	if not h:
+		h = Hazard.new()
 	h.source = src
 	for k: String in props:
 		if k == "statuses":
@@ -32,9 +39,10 @@ static func spawn(ctx: Node, src: Combatant, pos: Vector3, props: Dictionary) ->
 			h.set(k, props[k])
 	h.position = pos
 	h.add_to_group(&"enemy_hazards")
-	EnemyFx.root_of(ctx).add_child(h)
+	holder.add_child(h)
+	h.reset_physics_interpolation()
 	if h.delay > 0.0:
-		Telegraph.spawn(h, &"circle", pos, Vector3.FORWARD, h.radius, 0.0, EnemyFx.color(h.element), h.delay)
+		Telegraph.spawn(h, &"circle", pos, Vector3.FORWARD, h.radius, 0.0, EnemyFx.color(h.element), h.delay, true)
 		EnemyFx.sound(h, "aviso_area", pos)
 	return h
 
@@ -47,23 +55,46 @@ func _physics_process(delta: float) -> void:
 		_strike(damage)
 		EnemyFx.burst(self, global_position + Vector3.UP * 0.2, EnemyFx.color(element), 32, 5.0)
 		if linger <= 0.0:
-			queue_free()
+			_recycle()
 			return
-		var disc := MeshInstance3D.new()
-		var cm := CylinderMesh.new()
+		if not _disc:
+			_disc = MeshInstance3D.new()
+			_disc.mesh = CylinderMesh.new()
+			add_child(_disc)
+		var cm := _disc.mesh as CylinderMesh
 		cm.top_radius = radius
 		cm.bottom_radius = radius
 		cm.height = 0.05
 		cm.material = EnemyFx.glow_material(EnemyFx.color(element), 1.2, 0.35)
-		disc.mesh = cm
-		disc.position.y = 0.05
-		add_child(disc)
+		_disc.position.y = 0.05
+		_disc.visible = true
 	_next += delta
 	if _next >= tick:
 		_next -= tick
 		_strike(damage * 0.4)
 	if _t >= delay + linger:
-		queue_free()
+		_recycle()
+
+## Vuelve a los valores de fábrica y a la reserva (boss.cleanup puede tener la referencia: liberarla es inocuo).
+func _recycle() -> void:
+	source = null
+	radius = 2.0
+	damage = 8.0
+	element = &"fuego"
+	statuses.clear()
+	delay = 0.8
+	linger = 0.0
+	tick = 0.6
+	pull = 0.0
+	knockback = 0.0
+	_t = 0.0
+	_next = 0.0
+	_armed = false
+	if _disc:
+		_disc.visible = false
+	transform = Transform3D.IDENTITY
+	remove_from_group(&"enemy_hazards")
+	Pool.give(get_parent(), &"area", self, IDLE)
 
 func _strike(amount: float) -> void:
 	var src: Combatant = source if is_instance_valid(source) else null

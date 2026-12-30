@@ -2,6 +2,7 @@
 /build/
 *.tmp
 __pycache__/
+/tools/arte/personajes/pasos.bin
 *.blend1
 .DS_Store
 /tools/entregas/*.zip

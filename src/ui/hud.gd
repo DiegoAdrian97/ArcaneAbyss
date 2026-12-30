@@ -285,6 +285,7 @@ func _build() -> void:
 		var holder := _block(bar)
 		for j in 6:
 			var icon := UiSkill.new(48.0)
+			icon.lazy = true
 			icon.key_text = UiKit.key_label(CharacterState.action_at(_skills.size())).replace("Shift+", "⇧")
 			icon.draw.connect(_draw_skill_extra.bind(icon))
 			_skills.append(icon)
@@ -511,6 +512,7 @@ func _refresh_skills() -> void:
 		if empty_q:
 			s.locked = not QuestService.tutorial_done() and _trial_step() == &""
 		s.visible = empty_q or (not s.locked and (s.spell != &"" or expanded)) # la barra crece a medida que se desbloquea
+		s.queue_redraw()
 
 ## Paso de los primeros de la prueba de clase (&"" si no hay).
 func _trial_step() -> StringName:
@@ -554,7 +556,7 @@ func _on_damaged(target: Combatant, hit: HitInfo, r: HitResult) -> void:
 	if ghost and ghost.ethereal:
 		text += " etéreo"
 		color = Color(0.35, 0.8, 1.0)
-	_numbers.add(target.get_instance_id(), target.aim_point() + Vector3(0, 0.4, 0), r.final, text + ("!" if r.crit else ""),
+	_numbers.add(target.get_instance_id(), target.aim_point() + Vector3(0, 0.4, 0), r.final, text + ("!" if r.crit else "") + (" · Enlace" if r.linked else ""),
 		element, color.lightened(0.25), r.crit, hit.tags.has(&"dot") and r.final >= 1.0)
 
 func _on_enemy_state(state: StringName, enemy: Node3D) -> void:
@@ -687,6 +689,8 @@ func _update_player(_delta: float) -> void:
 			s.set_meta(&"combo", 0.0)
 			continue
 		var next: bool = chain.idx > 0 and s.visible and SpellFactory.Kit.index(c.hero_class, s.spell) == chain.idx
+		if s.lazy and (next or float(s.get_meta(&"combo", 0.0)) > 0.0):
+			s.queue_redraw()
 		s.set_meta(&"combo", chain.left if next else 0.0)
 		var spec := _spec(s.spell)
 		var cost: float = (caster as SpellCaster).cost_of(spec) if spec and caster is SpellCaster else 0.0

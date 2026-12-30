@@ -218,7 +218,14 @@ static func part(parent: Node3D, kind: StringName, material: Material, element: 
 static func light(parent: Node3D, color: Color, energy: float, reach: float, pos := Vector3.ZERO) -> OmniLight3D:
 	if _lights >= MAX_LIGHTS:
 		return null
-	var l := OmniLight3D.new()
+	var holder := SpellVfx.effects_root()
+	var l := Pool.take(holder, &"luz") as OmniLight3D
+	if not l:
+		l = OmniLight3D.new()
+		l.set_meta(&"pool_holder", weakref(holder))
+	l.transform = Transform3D.IDENTITY
+	l.visible = true
+	l.light_negative = false
 	l.light_color = color
 	l.light_energy = energy
 	l.omni_range = reach
@@ -229,9 +236,23 @@ static func light(parent: Node3D, color: Color, energy: float, reach: float, pos
 	l.distance_fade_length = 10.0
 	l.light_volumetric_fog_energy = 1.4
 	_lights += 1
-	l.tree_exiting.connect(func() -> void: _lights -= 1, CONNECT_ONE_SHOT)
+	if not l.tree_exiting.is_connected(_light_gone):
+		l.tree_exiting.connect(_light_gone, CONNECT_ONE_SHOT)
 	parent.add_child(l)
+	l.reset_physics_interpolation()
 	return l
+
+static func _light_gone() -> void:
+	_lights -= 1
+
+## Devuelve a la reserva las luces de un efecto que se va.
+static func reclaim_lights(effect: Node) -> void:
+	for n: Node in effect.find_children("*", "OmniLight3D", true, false):
+		if not n.has_meta(&"pool_holder"):
+			continue
+		var holder: Variant = (n.get_meta(&"pool_holder") as WeakRef).get_ref()
+		if holder:
+			Pool.give(holder, &"luz", n, MAX_LIGHTS)
 
 ## Caps one-shot effects: the oldest is dropped first.
 static func track(n: Node) -> void:

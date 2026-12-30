@@ -142,7 +142,7 @@ func _sequence(s: SpellSpec, idx: int) -> void:
 	if _path_step == seq.size():
 		_path_step = 0
 		var reward: Array = SpellFactory.Kit.FLOW[s.path]
-		GameSession.add_buff(&"ritmo_clase",{reward[0]:float(reward[1])},6.0,s.path,1)
+		GameSession.add_buff(&"ritmo_clase",{reward[0]:SpellFactory.Kit.flow_value(s.path)},6.0,s.path,1)
 
 
 ## La técnica que sigue en la cadena: {idx (-1 = ninguna), left (fracción de tiempo que queda)}.
@@ -328,6 +328,8 @@ func cast(spec: SpellSpec, origin: Vector3, dir: Vector3, charge: float = 1.0) -
 	if s.stealth > 0:
 		c.procs[&"velo_ninja"] = c.clock + s.stealth
 	elif c.procs.has(&"velo_ninja") and s.technique != "trap":
+		if c.clock < c.procs[&"velo_ninja"]:
+			s.set_meta(&"sigilo", true) # el velo se gasta acá y las misiones lo miran al impactar
 		if s.role == "Asesino" and s.technique in ["cut", "execute", "fang"] and c.clock < c.procs[&"velo_ninja"]:
 			s.damage *= 1.5
 		if s.effect == "ambush" and c.clock < c.procs[&"velo_ninja"]:

@@ -49,7 +49,7 @@ const REGION_NAMES := {&"desierto_cristal":"Desierto de Cristal", &"cumbres_eter
 	&"sumergido":"Reino Sumergido", &"dimension_vacio":"Dimensión del Vacío",
 	&"valle": "Valle de Ceniza", &"ciudad": "Ciudad de las Agujas", &"agujas": "Ciudad de las Agujas",
 	&"pantano": "Marjal de los Ecos", &"marjal": "Marjal de los Ecos", &"montana": "Cordillera de Cristal", &"cordillera": "Cordillera de Cristal", &"cripta": "Cripta de la Fractura", &"abismo": "El Abismo"}
-const ACTION_NAMES := {&"accion_clase":"Acción de clase", &"elegir_forma":"Elegir forma", &"hombro":"Cambiar hombro", &"mover_adelante": "Avanzar", &"mover_atras": "Retroceder", &"mover_izquierda": "Izquierda",
+const ACTION_NAMES := {&"cambiar_config": "Siguiente configuración", &"accion_clase":"Acción de clase", &"elegir_forma":"Elegir forma", &"hombro":"Cambiar hombro", &"mover_adelante": "Avanzar", &"mover_atras": "Retroceder", &"mover_izquierda": "Izquierda",
 	&"mover_derecha": "Derecha", &"saltar": "Saltar", &"esquivar": "Esquivar", &"correr": "Correr", &"atacar": "Atacar",
 	&"secundario": "Bloquear / secundario", &"habilidad_q": "Habilidad 1", &"habilidad_e": "Habilidad 2",
 	&"definitiva": "Definitiva", &"rapido_1": "Acceso rápido 1", &"rapido_2": "Acceso rápido 2",
@@ -232,6 +232,15 @@ static func stat_value(id: StringName, v: float, signed := false) -> String:
 static func key_label(action: StringName) -> String:
 	var k := SettingsService.binding_label(action)
 	return {"Space": "Espacio", "Escape": "Esc", "Ctrl": "Ctrl", "Shift": "Shift"}.get(k, k)
+
+## 12.340 con punto de miles; de un millón en adelante, "1,2 M".
+static func amount(v: float) -> String:
+	if v >= 1e6:
+		return ("%.1f M" % (v / 1e6)).replace(".", ",")
+	var out := str(roundi(v))
+	for i in range(out.length() - 3, 0, -3):
+		out = out.insert(i, ".")
+	return out
 
 static func time_text(seconds: int) -> String:
 	return "%d h %02d min" % [seconds / 3600, (seconds % 3600) / 60]

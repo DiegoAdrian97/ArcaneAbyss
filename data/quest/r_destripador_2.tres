@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_6epl0"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_k23ee"]
+
+[sub_resource type="Resource" id="Resource_6epl0"]
+script = ExtResource("2_k23ee")
+id = &"degollar"
+text = "Rematá a cinco con Degüello o sus variantes"
+type = &"skill"
+target = &"baja:execute"
+count = 5
+hint = "El remate pega más si la víctima ya sangra."
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_k23ee"]
+script = ExtResource("2_k23ee")
+id = &"hechiceros"
+text = "Silenciá a tres hechiceros del Templo"
+type = &"kill"
+target = &"hechicero"
+count = 3
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_b77qc"]
+script = ExtResource("2_k23ee")
+id = &"tobias"
+text = "Preguntale a Tobías quién compra lo que dejaron"
+type = &"talk"
+target = &"tobias"
+marker = &"tobias"
+
+[sub_resource type="Resource" id="Resource_13yxr"]
+script = ExtResource("2_k23ee")
+id = &"volver"
+text = "Volvé con Maese Cuervo"
+type = &"interact"
+target = &"charla_r_destripador_2"
+marker = &"instructor_asesino"
+
+[resource]
+script = ExtResource("1_6epl0")
+act = 2
+giver = &"instructor_asesino"
+region = &"valle"
+path = "Destripador"
+level = 26
+steps = Array[ExtResource("2_k23ee")]([SubResource("Resource_6epl0"), SubResource("Resource_k23ee"), SubResource("Resource_b77qc"), SubResource("Resource_13yxr")])
+rewards = {
+"resources": {
+"esencia": 8,
+"oro": 650
+},
+"xp": 6506
+}
+prerequisites = Array[StringName]([&"r_destripador_1"])
+min_level = 26
+id = &"r_destripador_2"
+display_name = "Sentencia"
+description = "El segundo contrato tiene una cláusula: se cierra con un degüello o no se paga."

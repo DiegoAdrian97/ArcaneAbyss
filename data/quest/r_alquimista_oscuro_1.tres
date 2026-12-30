@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_bid43"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_ov6xc"]
+
+[sub_resource type="Resource" id="Resource_bid43"]
+script = ExtResource("2_ov6xc")
+id = &"llegar"
+text = "Entrá al Hongal"
+type = &"reach"
+target = &"hongal"
+marker = &"hongal"
+
+[sub_resource type="Resource" id="Resource_ov6xc"]
+script = ExtResource("2_ov6xc")
+id = &"aguja"
+text = "Inoculá con Aguja tóxica o sus variantes"
+type = &"skill"
+target = &"toxin"
+count = 12
+marker = &"hongal"
+
+[sub_resource type="Resource" id="Resource_4xhd6"]
+script = ExtResource("2_ov6xc")
+id = &"bestias"
+text = "Que caigan cuatro acechadores"
+type = &"kill"
+target = &"acechador"
+count = 4
+marker = &"hongal"
+
+[sub_resource type="Resource" id="Resource_rnoyx"]
+script = ExtResource("2_ov6xc")
+id = &"volver"
+text = "Volvé con Maese Cuervo"
+type = &"interact"
+target = &"charla_r_alquimista_oscuro_1"
+marker = &"instructor_asesino"
+
+[resource]
+script = ExtResource("1_bid43")
+act = 2
+giver = &"instructor_asesino"
+region = &"valle"
+path = "Alquimista oscuro"
+level = 20
+steps = Array[ExtResource("2_ov6xc")]([SubResource("Resource_bid43"), SubResource("Resource_ov6xc"), SubResource("Resource_4xhd6"), SubResource("Resource_rnoyx")])
+rewards = {
+"resources": {
+"esencia": 6,
+"oro": 500
+},
+"xp": 4566
+}
+min_level = 20
+id = &"r_alquimista_oscuro_1"
+display_name = "La primera dosis"
+description = "Cuervo no cree en venenos rápidos. Cree en los que dejan tiempo para irse caminando."

@@ -140,6 +140,7 @@ func _neck() -> void:
 
 ## idle | walk | run | sit | jump | montado_<animal> | galope_<animal>
 func play(clip: StringName, speed := 1.0) -> void:
+	_match_off()
 	if _anim.has_animation(clip):
 		_anim.speed_scale = speed
 		if _anim.current_animation != String(clip):
@@ -147,6 +148,8 @@ func play(clip: StringName, speed := 1.0) -> void:
 
 ## De pie, derecho y sin moverse: para mirarle la cara.
 func hold_still() -> void:
+	_match_off()
+	_melt = 0.0
 	_anim.play(&"idle")
 	_anim.seek(0.0, true)
 	_anim.pause()
@@ -162,7 +165,15 @@ func ride(mount: StringName, run: bool, cycle: float) -> void:
 		_anim.seek(cycle * _anim.get_animation(clip).length)
 
 ## Andar a ritmo: `phase` son los pasos dados (uno por pie), `pace` los metros por segundo. Los pies pisan donde van.
-func walk(clip: StringName, pace: float, phase: float, aside := 0.0) -> void:
+## Con capturas (MotionMatch) la pose la elige la búsqueda; `turn` es cuánto gira el cuerpo, en radianes por segundo.
+func walk(clip: StringName, pace: float, phase: float, aside := 0.0, turn := 0.0, delta := 1.0 / 60.0) -> void:
+	if _matcher != null:
+		if not _matching:
+			_matching = true
+			_matcher.start()
+		_matcher.aim(pace, turn, phase * 0.5, delta)
+		_aside_goal = aside
+		return
 	if not _anim.has_animation(clip):
 		return
 	var length := _anim.get_animation(clip).length
@@ -175,6 +186,93 @@ func walk(clip: StringName, pace: float, phase: float, aside := 0.0) -> void:
 
 func stand() -> void:
 	_aside_goal = 0.0
+
+# --- Motion Matching ---
+
+const MELT := 0.24 ## lo que tarda en fundirse una pose con la siguiente
+var _matcher: MotionMatch = MotionMatch.new() if MotionMatch.ready() else null
+var _matching := false
+var _melt := 0.0
+var _melt_ask := false
+var _shown: Array[Quaternion] = [] ## la pose base que se vio en el cuadro anterior
+var _off: Array[Quaternion] = []
+var _shown_hips := Vector3.ZERO
+var _off_hips := Vector3.ZERO
+
+## ¿Hay capturas para mover las piernas?
+func captured() -> bool:
+	return _matcher != null
+
+func _match_off() -> void:
+	if _matching:
+		_matching = false
+		_melt_ask = true
+
+## La pose base del cuadro: la captura elegida o el clip. Al saltar de una a otra, la diferencia se disuelve sola.
+func _base_pose(delta: float) -> void:
+	var count := _skeleton.get_bone_count()
+	var hip := _bone("hips")
+	if _matching:
+		var jumped := _matcher.step(delta)
+		_melt_ask = _melt_ask or jumped
+		for i in count:
+			_skeleton.set_bone_pose_rotation(i, _matcher.rotation(i))
+		var rest := _skeleton.get_bone_rest(_skeleton.get_bone_parent(hip)).basis.orthonormalized()
+		_skeleton.set_bone_pose_position(hip, _skeleton.get_bone_rest(hip).origin + rest.inverse() * _matcher.hips())
+	else:
+		_anim.advance(delta)
+	if _matcher == null:
+		return
+	if _melt_ask and _shown.size() == count:
+		_melt = MELT
+		_off.resize(count)
+		for i in count:
+			_off[i] = (_shown[i] * _skeleton.get_bone_pose_rotation(i).inverse()).normalized()
+		_off_hips = _shown_hips - _skeleton.get_bone_pose_position(hip)
+	_melt_ask = false
+	_shown.resize(count)
+	if _melt > 0.0:
+		var w := smoothstep(0.0, 1.0, _melt / MELT)
+		for i in count:
+			_skeleton.set_bone_pose_rotation(i, (Quaternion.IDENTITY.slerp(_off[i], w) * _skeleton.get_bone_pose_rotation(i)).normalized())
+		_skeleton.set_bone_pose_position(hip, _skeleton.get_bone_pose_position(hip) + _off_hips * w)
+		_melt -= delta
+	for i in count:
+		_shown[i] = _skeleton.get_bone_pose_rotation(i)
+	_shown_hips = _skeleton.get_bone_pose_position(hip)
+	if _matching:
+		_steps(delta)
+	else:
+		_held = [Vector3.INF, Vector3.INF]
+		_slip = [Vector3.ZERO, Vector3.ZERO]
+
+## Pie clavado: el punto del mundo donde pisó, y lo que falta para volver a la animación al soltarse.
+const SLIP_MAX := 0.24
+var _held: Array[Vector3] = [Vector3.INF, Vector3.INF]
+var _slip: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+
+## El paso se alarga o acorta lo que pide la velocidad, y el pie apoyado no se mueve de donde pisó.
+func _steps(delta: float) -> void:
+	# De costado la cadera gira después (_twist): el punto del piso se mira ya girado.
+	var pivot := _skeleton.get_bone_global_pose(_bone("hips")).origin
+	var turn := Basis(Vector3.UP, _aside)
+	var xf := _skeleton.global_transform * Transform3D(turn, pivot - turn * pivot)
+	for i in 2:
+		var side: String = [".l", ".r"][i]
+		var foot := _skeleton.get_bone_global_pose(_bone("foot" + side)).origin
+		foot.z = pivot.z + (foot.z - pivot.z) * _matcher.reach
+		var free := xf * foot
+		if _matcher.planted(i):
+			if _held[i] == Vector3.INF:
+				_held[i] = free + _slip[i]
+			_slip[i] = (_held[i] - free).slide(Vector3.UP)
+			if _slip[i].length() > SLIP_MAX: # se fue lejos: da el paso
+				_held[i] = Vector3.INF
+		else:
+			_held[i] = Vector3.INF
+		if _held[i] == Vector3.INF:
+			_slip[i] = _slip[i] * exp(-14.0 * delta)
+		_place_foot(side, xf.affine_inverse() * (free + _slip[i]), Vector3.FORWARD)
 
 ## La sombra hace lo mismo que las manos que se ven: cada brazo del cuerpo va, con cinemática inversa, a la mano del viewmodel.
 func follow_hands(arms: Array[Viewmodel.Arm], want: Array[float], delta: float) -> void:
@@ -317,16 +415,26 @@ func plant_feet(delta: float, exclude: RID) -> void:
 		if absf(_foot_offsets[i]) < 0.002:
 			continue
 		var target := inv * (ankle + Vector3.UP * float(_foot_offsets[i]))
-		var axis := (target-a.origin).normalized()
-		var upper := b.origin-a.origin
-		var lower := end.origin-b.origin
-		var dist := clampf(target.distance_to(a.origin),0.05,upper.length()+lower.length()-0.001)
-		var along := (upper.length_squared()-lower.length_squared()+dist*dist)/(2.0*dist)
-		var pole := (inv.basis * -global_basis.z).slide(axis).normalized()
-		var bend := axis*along + pole*sqrt(maxf(0,upper.length_squared()-along*along))
-		_turn(hip,Basis(Quaternion(upper.normalized(),bend.normalized()))*a.basis.orthonormalized())
-		_turn(knee,Basis(Quaternion(lower.normalized(),(axis*dist-bend).normalized()))*b.basis.orthonormalized())
-		_turn(foot,end.basis.orthonormalized())
+		_place_foot(side, target, inv.basis * -global_basis.z)
+
+## Pierna de dos segmentos: el tobillo en `target` y la rodilla hacia `front`, en el espacio del esqueleto.
+func _place_foot(side: String, target: Vector3, front: Vector3) -> void:
+	var hip := _bone("upperleg" + side)
+	var knee := _bone("lowerleg" + side)
+	var foot := _bone("foot" + side)
+	var a := _skeleton.get_bone_global_pose(hip)
+	var b := _skeleton.get_bone_global_pose(knee)
+	var end := _skeleton.get_bone_global_pose(foot)
+	var axis := (target-a.origin).normalized()
+	var upper := b.origin-a.origin
+	var lower := end.origin-b.origin
+	var dist := clampf(target.distance_to(a.origin),0.05,upper.length()+lower.length()-0.001)
+	var along := (upper.length_squared()-lower.length_squared()+dist*dist)/(2.0*dist)
+	var pole := front.slide(axis).normalized()
+	var bend := axis*along + pole*sqrt(maxf(0,upper.length_squared()-along*along))
+	_turn(hip,Basis(Quaternion(upper.normalized(),bend.normalized()))*a.basis.orthonormalized())
+	_turn(knee,Basis(Quaternion(lower.normalized(),(axis*dist-bend).normalized()))*b.basis.orthonormalized())
+	_turn(foot,end.basis.orthonormalized())
 
 var _pose_left := 0.0
 var _pose_duration := 0.46
@@ -433,7 +541,7 @@ func technique(s: SpellSpec) -> void:
 		EnemyFx.burst(self, grip(1), s.color, 5 + idx % 6, 0.6 + 0.15 * (idx % 4))
 
 func advance(delta: float) -> void:
-	_anim.advance(delta)
+	_base_pose(delta)
 	_aside = lerpf(_aside, _aside_goal, 1.0 - exp(-13.0 * delta))
 	_twist()
 	_class_arms(delta)

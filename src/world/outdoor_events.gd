@@ -14,13 +14,13 @@ func _eclipse_pack(p: Player, land: Region) -> void:
 	if eclipse_day == w.day:
 		return
 	var at := p.global_position
-	if at.y > World.ground_y(at) + 4.0:
+	if at.y > World.ground_y(at) + 4.0 or Town.holds(at) or not QuestService.tutorial_done():
 		return
 	eclipse_day = w.day
 	for i in 2:
 		var pos := at + Vector3(18 if i==0 else -18,0,14)
 		pos.y = World.ground_y(pos) + 0.2
-		if pos.is_finite() and land.contains(pos.x,pos.z):
+		if pos.is_finite() and land.contains(pos.x,pos.z) and not Town.holds(pos):
 			eclipse_pack.append(EnemyFactory.spawn(&"umbra_eclipse" if i==0 else &"devoraluz",GameSession.character.level,pos,{"parent":self}))
 
 var last := Vector3.INF

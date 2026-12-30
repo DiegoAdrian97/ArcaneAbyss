@@ -192,7 +192,7 @@ func _process(_delta: float) -> void:
 		body.play(&"jump")
 		body.stand()
 	elif v < 0.4 and (_turning or (absf(_pivot)>0.13 and not body.first_person)):
-		body.walk(&"walk",1.4,_pivot_phase,signf(_pivot)*0.46)
+		body.walk(&"walk",0.0 if body.captured() else 1.4,_pivot_phase,0.0 if body.captured() else signf(_pivot)*0.46,signf(difference)*amount/maxf(_delta,0.001),_delta)
 	elif v < 0.4 and _stride_speed < 0.45:
 		body.play(&"idle")
 		body.stand()
@@ -200,11 +200,11 @@ func _process(_delta: float) -> void:
 		var back := _backwards(go)
 		if v < 0.4:
 			_pivot_phase += _delta*_stride_speed*1.25
-			body.walk(&"walk",_stride_speed,_pivot_phase,0.0)
+			body.walk(&"walk",_stride_speed,_pivot_phase,0.0,0.0,_delta)
 			return
 		_pivot_phase = stride
 		var aside := clampf(atan2(-go.x, -go.z) if not back else atan2(go.x, go.z), -PlayerBody.DE_COSTADO, PlayerBody.DE_COSTADO)
-		body.walk(&"walk" if _stride_speed < JOG else &"run", -_stride_speed if back else _stride_speed, stride, aside)
+		body.walk(&"walk" if _stride_speed < JOG else &"run", -_stride_speed if back else _stride_speed, stride, aside, signf(difference) * amount / maxf(_delta, 0.001), _delta)
 
 ## Arranca a girar los pies pasado el límite y no para hasta quedar de frente.
 static func turning(difference: float, already: bool) -> bool:
@@ -223,6 +223,8 @@ func _backwards(go: Vector3) -> bool:
 func step_length() -> float:
 	if riding.active():
 		return riding.beat()
+	if body.captured():
+		return MotionMatch.cycle(Vector2(velocity.x, velocity.z).length()) * 0.5
 	return float(PlayerBody.CICLO[&"walk" if Vector2(velocity.x, velocity.z).length() < JOG else &"run"]) * 0.5
 
 ## La llama la cámara al terminar su cuadro: primero la animación, después el cuerpo bajo el ojo.

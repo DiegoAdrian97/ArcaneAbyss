@@ -11,6 +11,8 @@ var lacks_mana := false
 ## Maná que gasta (0 = no se muestra).
 var cost := 0
 var ready_flash := 0.0
+## Las de las barras 2 a 5 solo se redibujan cuando algo cambia: son hasta 24.
+var lazy := false
 
 func _init(px := 76.0) -> void:
 	custom_minimum_size = Vector2(px, px + UiKit.fs(20) + 6)
@@ -19,10 +21,14 @@ func _init(px := 76.0) -> void:
 func set_cooldown(left: float, total: float) -> void:
 	if cooldown_left > 0.0 and left <= 0.0:
 		ready_flash = 1.0
+	if lazy and (left > 0.0 or cooldown_left > 0.0):
+		queue_redraw()
 	cooldown_left = left
 	cooldown_total = total
 
 func _process(delta: float) -> void:
+	if lazy and ready_flash <= 0.0:
+		return
 	ready_flash = maxf(0.0, ready_flash - delta * 2.0)
 	queue_redraw()
 

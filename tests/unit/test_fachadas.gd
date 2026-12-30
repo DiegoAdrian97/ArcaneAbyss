@@ -31,7 +31,7 @@ func test_fachadas_puestas_y_fijas() -> void:
 func test_mallas_cuantizadas() -> void:
 	for id: String in ["valle", "ciudad", "marjal", "cordillera"]:
 		var d := load("res://assets/regions/%s/altura.res" % id) as TerrainData
-		eq(d.meshes.size(), int((d.size - 1) / 32) ** 2 * 2, "dos LOD por pedazo")
+		eq(d.meshes.size(), int((d.size - 1) / 32) ** 2, "el LOD de media distancia por pedazo: el de cerca se arma al llegar")
 		var flat := true
 		for m in d.meshes:
 			flat = flat and (m.surface_get_format(0) & Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES) != 0
@@ -39,7 +39,7 @@ func test_mallas_cuantizadas() -> void:
 		# La cuantización no corre el suelo.
 		var mesh: ArrayMesh = d.meshes[0]
 		var worst := 0.0
-		for v: Vector3 in mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].slice(0, 33 * 33):
+		for v: Vector3 in mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].slice(0, 17 * 17):
 			var half := (d.size - 1) * 0.5
 			worst = maxf(worst, absf(d.height_at(v.x + 16.0 - half, v.z + 16.0 - half) - v.y))
 		ok(worst < 0.01, "%s: se corre %.4f m" % [id, worst])

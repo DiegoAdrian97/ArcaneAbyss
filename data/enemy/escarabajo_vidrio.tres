@@ -19,4 +19,4 @@ description = "Aparece en Desierto de Cristal."
 loot_table = &"arq_bestia"
 archetype = &"bestia"
 run_speed = 4.300000000000001
-attacks = Array[Dictionary]([{"id": &"golpe_escarabajo_vidrio", "anim": &"attack_a", "kind": &"melee", "shape": &"cone", "range": 3.6, "angle": 95.0, "windup": 0.92, "recover": 0.7, "cooldown": 1.4, "damage_mult": 1.0, "element": &"arcano"}, {"id": &"escarabajo_vidrio", "anim": &"attack_b", "kind": &"area", "shape": &"nova", "range": 7.0, "radius": 3.0, "damage_mult": 1.3, "element": &"arcano", "windup": 1.35, "recover": 0.85, "cooldown": 7.0, "knockback": 4.0}])
+attacks = Array[Dictionary]([{"id": &"golpe_escarabajo_vidrio", "anim": &"attack_a", "kind": &"melee", "shape": &"arc", "range": 3.6, "arc": 95.0, "windup": 0.92, "recover": 0.7, "cooldown": 1.4, "damage_mult": 1.0, "element": &"arcano"}, {"id": &"escarabajo_vidrio", "anim": &"attack_b", "kind": &"area", "shape": &"nova", "range": 3.3, "radius": 3.0, "damage_mult": 1.3, "element": &"arcano", "windup": 1.35, "recover": 0.85, "cooldown": 7.0, "knockback": 4.0}])

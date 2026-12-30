@@ -85,7 +85,7 @@ func prism_beam(a: Dictionary) -> void:
 		var end := crystal + (aim - crystal).normalized() * arena_radius * 1.6
 		var col := EnemyFx.color(&"arcano")
 		var g := EnemyFx.ground_point(get_world_3d(), crystal)
-		Telegraph.spawn(self, &"line", g, aim - crystal, arena_radius * 1.6, 1.4, col, 0.8 + s * 0.4)
+		Telegraph.spawn(self, &"line", g, aim - crystal, arena_radius * 1.6, 1.4, col, 0.8 + s * 0.4, true)
 		EnemyFx.beam_charge(self, from, crystal)
 		var dmg := attack_damage(a)
 		get_tree().create_timer(0.8 + s * 0.4, false, true).timeout.connect(func() -> void:

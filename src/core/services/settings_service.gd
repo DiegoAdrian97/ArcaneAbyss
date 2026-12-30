@@ -28,7 +28,7 @@ const ACTIONS := {
 	&"tecnica_27": "k:Shift+5", &"tecnica_28": "k:Shift+6", &"tecnica_29": "k:Shift+7", &"tecnica_30": "k:Shift+8",
 	&"consumible_1": "k:Z", &"consumible_2": "k:X", &"consumible_3": "k:C",
 	&"interactuar": "k:F", &"luz": "k:V", &"guardar_arma": "k:N", &"inventario": "k:I", &"grimorio": "k:G", &"talentos": "k:T",
-	&"mapa": "k:M", &"misiones": "k:L", &"personaje": "k:P", &"construir": "k:B", &"montura": "k:H", &"cambiar_camara": "k:Y", &"accion_clase": "k:J", &"elegir_forma": "k:K", &"hombro": "k:F7", &"pausa": "k:Escape",
+	&"mapa": "k:M", &"misiones": "k:L", &"personaje": "k:P", &"construir": "k:B", &"montura": "k:H", &"cambiar_camara": "k:Y", &"accion_clase": "k:J", &"elegir_forma": "k:K", &"hombro": "k:F7", &"pausa": "k:Escape", &"cambiar_config": "k:O",
 }
 
 ## Tecla libre junto a Shift. En Mac, Ctrl + clic es clic derecho: correr con Ctrl y pegar bloquearía.
@@ -73,6 +73,8 @@ func load_settings() -> void:
 			_binds[&"montura"] = ""
 		if int(cfg.get_value("meta", "version", 1)) < 5 and conflict(&"cambiar_camara", _binds[&"cambiar_camara"]) != &"":
 			_binds[&"cambiar_camara"] = ""
+		if not cfg.has_section_key("binds", "cambiar_config") and conflict(&"cambiar_config", _binds[&"cambiar_config"]) != &"":
+			_binds[&"cambiar_config"] = ""
 		for index in range(6, 30):
 			var action := CharacterState.action_at(index)
 			if not cfg.has_section_key("binds", action) and conflict(action, _binds[action]) != &"":

@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_kjtil"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_rx23f"]
+
+[sub_resource type="Resource" id="Resource_kjtil"]
+script = ExtResource("2_rx23f")
+id = &"yelmo"
+text = "Quebrá guardias con Rompeyelmos en el Hongal"
+type = &"skill"
+target = &"stun"
+count = 15
+marker = &"hongal"
+
+[sub_resource type="Resource" id="Resource_rx23f"]
+script = ExtResource("2_rx23f")
+id = &"musgo"
+text = "Derribá tres guardianes de musgo"
+type = &"kill"
+target = &"guardian_musgo"
+count = 3
+hint = "Hay uno en el Hongal y otros sueltos por el borde del valle."
+
+[sub_resource type="Resource" id="Resource_cjh2m"]
+script = ExtResource("2_rx23f")
+id = &"bram"
+text = "Llevale a Bram el escudo abollado"
+type = &"talk"
+target = &"bram"
+marker = &"bram"
+
+[sub_resource type="Resource" id="Resource_wpevg"]
+script = ExtResource("2_rx23f")
+id = &"volver"
+text = "Volvé con Sargenta Ibarra"
+type = &"interact"
+target = &"charla_r_centinela_2"
+marker = &"instructor_guerrero"
+
+[resource]
+script = ExtResource("1_kjtil")
+act = 2
+giver = &"instructor_guerrero"
+region = &"valle"
+path = "Centinela"
+level = 26
+steps = Array[ExtResource("2_rx23f")]([SubResource("Resource_kjtil"), SubResource("Resource_rx23f"), SubResource("Resource_cjh2m"), SubResource("Resource_wpevg")])
+rewards = {
+"resources": {
+"esencia": 8,
+"oro": 650
+},
+"xp": 6506
+}
+prerequisites = Array[StringName]([&"r_centinela_1"])
+min_level = 26
+id = &"r_centinela_2"
+display_name = "Romper al que rompe"
+description = "A un guardián de musgo no se le gana a golpes sueltos. Primero se lo para."

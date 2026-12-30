@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_25tod"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_x0aj5"]
+
+[sub_resource type="Resource" id="Resource_25tod"]
+script = ExtResource("2_x0aj5")
+id = &"abrojos"
+text = "Sembrá el piso con Abrojos o sus variantes"
+type = &"skill"
+target = &"trap"
+count = 12
+marker = &"torre_cuervos"
+
+[sub_resource type="Resource" id="Resource_x0aj5"]
+script = ExtResource("2_x0aj5")
+id = &"hechiceros"
+text = "Burlá y derribá a tres hechiceros"
+type = &"kill"
+target = &"hechicero"
+count = 3
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_qhfyb"]
+script = ExtResource("2_x0aj5")
+id = &"lio"
+text = "Mostrale un truco a Lío"
+type = &"talk"
+target = &"lio"
+marker = &"lio"
+
+[sub_resource type="Resource" id="Resource_yhktf"]
+script = ExtResource("2_x0aj5")
+id = &"volver"
+text = "Volvé con Kaede la Callada"
+type = &"interact"
+target = &"charla_r_maestro_de_ilusiones_2"
+marker = &"instructor_ninja"
+
+[resource]
+script = ExtResource("1_25tod")
+act = 2
+giver = &"instructor_ninja"
+region = &"valle"
+path = "Maestro de ilusiones"
+level = 26
+steps = Array[ExtResource("2_x0aj5")]([SubResource("Resource_25tod"), SubResource("Resource_x0aj5"), SubResource("Resource_qhfyb"), SubResource("Resource_yhktf")])
+rewards = {
+"resources": {
+"esencia": 8,
+"oro": 650
+},
+"xp": 6506
+}
+prerequisites = Array[StringName]([&"r_maestro_de_ilusiones_1"])
+min_level = 26
+id = &"r_maestro_de_ilusiones_2"
+display_name = "Público difícil"
+description = "Los bandidos caen fácil. Kaede quiere que engañes a alguien que sabe de trucos."

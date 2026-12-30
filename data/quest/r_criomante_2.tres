@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_weea0"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_qn62d"]
+
+[sub_resource type="Resource" id="Resource_weea0"]
+script = ExtResource("2_qn62d")
+id = &"romper"
+text = "Rompé a cinco mientras están congelados"
+type = &"skill"
+target = &"baja:rama@congelado"
+count = 5
+hint = "La nova duplica su daño contra ellos."
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_qn62d"]
+script = ExtResource("2_qn62d")
+id = &"lanzas"
+text = "Acertá con Lanza de hielo o sus variantes"
+type = &"skill"
+target = &"stream"
+count = 20
+marker = &"templo_frio"
+
+[sub_resource type="Resource" id="Resource_og5fb"]
+script = ExtResource("2_qn62d")
+id = &"ysra"
+text = "Pedile a Ysra algo caliente y contale el resultado"
+type = &"talk"
+target = &"ysra"
+marker = &"ysra"
+
+[sub_resource type="Resource" id="Resource_hwf2f"]
+script = ExtResource("2_qn62d")
+id = &"volver"
+text = "Volvé con Magíster Ovidio"
+type = &"interact"
+target = &"charla_r_criomante_2"
+marker = &"instructor_arcano"
+
+[resource]
+script = ExtResource("1_weea0")
+act = 2
+giver = &"instructor_arcano"
+region = &"valle"
+path = "Criomante"
+level = 26
+steps = Array[ExtResource("2_qn62d")]([SubResource("Resource_weea0"), SubResource("Resource_qn62d"), SubResource("Resource_og5fb"), SubResource("Resource_hwf2f")])
+rewards = {
+"resources": {
+"esencia": 8,
+"oro": 650
+},
+"xp": 6506
+}
+prerequisites = Array[StringName]([&"r_criomante_1"])
+min_level = 26
+id = &"r_criomante_2"
+display_name = "Ruptura"
+description = "Un cuerpo congelado es frágil. Falta saber cuántos fragmentos."

@@ -75,6 +75,108 @@ nodes = Array[Dictionary]([{
 "next": "",
 "text": "Ya sé pelear. Salteemos la prueba."
 }, {
+"conditions": [{
+"id": "r_dominador_1",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_dominador_1",
+"text": "Quiero preguntarle..."
+}, {
+"conditions": [{
+"id": "r_dominador_1",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_dominador_1_fin",
+"text": "Se asustaron entre ellos."
+}, {
+"conditions": [{
+"id": "r_dominador_2",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_dominador_2",
+"text": "¿Puede haber más?"
+}, {
+"conditions": [{
+"id": "r_dominador_2",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_dominador_2_fin",
+"text": "No usé su miedo."
+}, {
+"conditions": [{
+"id": "r_dominador_3",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_dominador_3",
+"text": "La última puerta."
+}, {
+"conditions": [{
+"id": "r_dominador_3",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_dominador_3_fin",
+"text": "Ya duermen."
+}, {
+"conditions": [{
+"id": "r_gravitatorio_1",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_gravitatorio_1",
+"text": "Sobre la gravedad..."
+}, {
+"conditions": [{
+"id": "r_gravitatorio_1",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_gravitatorio_1_fin",
+"text": "Volaron."
+}, {
+"conditions": [{
+"id": "r_gravitatorio_2",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_gravitatorio_2",
+"text": "¿Qué hay después de levantar?"
+}, {
+"conditions": [{
+"id": "r_gravitatorio_2",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_gravitatorio_2_fin",
+"text": "Jacinta contó los caballos."
+}, {
+"conditions": [{
+"id": "r_gravitatorio_3",
+"type": "can_start"
+}],
+"effects": [],
+"next": "r_gravitatorio_3",
+"text": "Estoy para más."
+}, {
+"conditions": [{
+"id": "r_gravitatorio_3",
+"type": "quest_step",
+"value": "volver"
+}],
+"effects": [],
+"next": "r_gravitatorio_3_fin",
+"text": "Nada quedó en su lugar."
+}, {
 "conditions": [],
 "effects": [],
 "next": "",
@@ -82,6 +184,252 @@ nodes = Array[Dictionary]([{
 }],
 "speaker": "Doña Iris",
 "text": "¿Practicamos?"
+}, {
+"id": "r_dominador_1",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_dominador_1",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Ya voy."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Ahora no. Y ya lo sabía."
+}],
+"speaker": "Doña Iris",
+"text": "...si podés meter miedo ajeno. Podés. Andá a la torre, mentí primero y despertalos después."
+}, {
+"id": "r_dominador_1_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_dominador_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Un poco me gustó."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_dominador_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Qué más hay?"
+}],
+"speaker": "Doña Iris",
+"text": "Lo sé, los oí desde acá. No te enamores del grito."
+}, {
+"id": "r_dominador_2",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_dominador_2",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Escucho y no toco."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Más adelante."
+}],
+"speaker": "Doña Iris",
+"text": "Hechiceros: creen que su mente es suya. Después visitá al sargento. Aprendé a escuchar un miedo sin usarlo."
+}, {
+"id": "r_dominador_2_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_dominador_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "No se le escapa nada."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_dominador_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Fue difícil."
+}],
+"speaker": "Doña Iris",
+"text": "Sí, lo pensaste. Y no lo hiciste. Esa era la lección."
+}, {
+"id": "r_dominador_3",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_dominador_3",
+"type": "quest_start"
+}],
+"next": "",
+"text": "La voy a soñar."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "No quiero todavía."
+}],
+"speaker": "Doña Iris",
+"text": "Soldados que todavía creen estar en guerra. Dales otra. Una sola para todos."
+}, {
+"id": "r_dominador_3_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_dominador_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "No iba a preguntar."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_dominador_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Iba a preguntar."
+}],
+"speaker": "Doña Iris",
+"text": "Mejor que antes. Maestría, dominador. Y no, no voy a decirte en qué pienso."
+}, {
+"id": "r_gravitatorio_1",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_gravitatorio_1",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Miro el piso."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Después, ya sabe."
+}],
+"speaker": "Doña Iris",
+"text": "Ibas a decir que te cuesta. Te cuesta porque mirás el cuerpo. Mirá el piso. Andá al Acueducto."
+}, {
+"id": "r_gravitatorio_1_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_gravitatorio_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Bajaron rápido."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_gravitatorio_1",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "¿Sigue?"
+}],
+"speaker": "Doña Iris",
+"text": "Y bajaron, que es la mitad que la gente olvida."
+}, {
+"id": "r_gravitatorio_2",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_gravitatorio_2",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Los caballos quedan."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Otro rato."
+}],
+"speaker": "Doña Iris",
+"text": "Juntar. Las fieras del Costillar andan sueltas; ponelas juntas. Jacinta va a preguntar por sus caballos."
+}, {
+"id": "r_gravitatorio_2_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_gravitatorio_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Uno flotó un poco."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_gravitatorio_2",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Menos mal."
+}],
+"speaker": "Doña Iris",
+"text": "Dos veces. Lo sé. No faltaba ninguno."
+}, {
+"id": "r_gravitatorio_3",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "r_gravitatorio_3",
+"type": "quest_start"
+}],
+"next": "",
+"text": "Los corrijo."
+}, {
+"conditions": [],
+"effects": [],
+"next": "",
+"text": "Todavía no."
+}],
+"speaker": "Doña Iris",
+"text": "Lo sé antes que vos. Guardianes: echaron raíces y creen que no se mueven. Corregilos."
+}, {
+"id": "r_gravitatorio_3_fin",
+"options": [{
+"conditions": [],
+"effects": [{
+"id": "charla_r_gravitatorio_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Me mareé igual."
+}, {
+"conditions": [],
+"effects": [{
+"id": "charla_r_gravitatorio_3",
+"type": "notify",
+"value": "interact"
+}],
+"next": "",
+"text": "Gracias, Iris."
+}],
+"speaker": "Doña Iris",
+"text": "Salvo vos. Esa era la idea. Maestría, gravitatorio."
 }])
 id = &"dlg_instructor_mentalista"
 display_name = "Doña Iris"

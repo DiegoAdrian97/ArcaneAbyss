@@ -1,10 +1,11 @@
 extends Node
 ## Autoload QuestService. Estado en character.quests[id] = {state: activa|eleccion|completada, step, progress}.
 ##
-## Objetivos (QuestStep.type): talk reach kill collect interact cast craft equip tutorial_action boss choice.
-## reach/kill/collect/cast/equip/talk se detectan solos; interact y tutorial_action: llamar notify().
+## Objetivos (QuestStep.type): talk reach kill collect interact cast craft equip tutorial_action boss choice skill.
+## skill: técnica de clase, "[baja:]<técnica|rama>[@herido|@sigilo|@<estado del blanco>]"; cuenta impactos, o bajas con "baja:".
+## reach/kill/collect/cast/equip/talk/skill se detectan solos; interact y tutorial_action: llamar notify().
 ## Efectos (diálogos y pasos): [{type: quest_start|quest_skip|choice|flag|reputation|resource|item|item_remove|rune|xp|notify|open, id, value}] (flag sin value = true).
-## Condiciones: [{type: quest_state|quest_step|flag|level_min|rune|reputation_min|decision|resource_min, id, value, not}].
+## Condiciones: [{type: quest_state|quest_step|flag|level_min|rune|reputation_min|decision|resource_min|can_start, id, value, not}].
 
 const Trials := preload("res://src/world/tutorial/trials.gd")
 ## Pasos de m2 antes de sacar la forja, el primer lanzamiento y los frascos (para partidas viejas).
@@ -33,6 +34,7 @@ func _ready() -> void:
 		if npc == &"ysra": # hablarle cuenta, elijas lo que elijas
 			notify.call_deferred(&"tutorial_action", &"hablar"))
 	EventBus.spell_cast.connect(_on_spell_cast)
+	EventBus.actor_damaged.connect(_on_damaged)
 	EventBus.resource_changed.connect(func(id: StringName, _t: int, delta: int) -> void:
 		if delta > 0:
 			notify(&"collect", id, delta))
@@ -62,7 +64,15 @@ func current_step(id: StringName) -> QuestStep:
 		var weapon := Database.get_def(&"item", LootService.PREFERRED[_c.hero_class]) as ItemDefinition
 		intro.text = "Agarrá las dos dagas de la mesa" if _c.hero_class == "Asesino" else "Agarrá de la mesa: " + weapon.display_name
 		return intro
+	if step.type == &"skill" and _off_path(q):
+		var off := step.duplicate() as QuestStep
+		off.text = "[Sin la rama %s no cuenta] %s" % [q.path, step.text]
+		off.hint = "Activá %s en el Grimorio, pestaña Especialización, para que este paso avance." % q.path
+		return off
 	return step
+
+func _off_path(q: QuestDefinition) -> bool:
+	return q.path != "" and SpellFactory.Kit.path_for(_c) != q.path
 
 func progress(id: StringName) -> int:
 	return int(_c.quests.get(id, {}).get(&"progress", 0))
@@ -90,7 +100,7 @@ func can_start(id: StringName) -> bool:
 	var s := state(id)
 	if s != &"" and not (q.repeatable and s == &"completada"):
 		return false
-	if _c.level < q.min_level:
+	if _c.level < q.min_level or _off_path(q):
 		return false
 	return q.prerequisites.all(func(p: StringName) -> bool: return state(p) == &"completada")
 
@@ -217,6 +227,8 @@ func notify(type: StringName, target: StringName, count: int = 1, tags: Array = 
 			continue
 		if s.target != &"" and s.target != &"any" and s.target != target and not tags.has(s.target):
 			continue
+		if type == &"skill" and _off_path(Database.get_def(&"quest", id)):
+			continue
 		_c.quests[id][&"progress"] += count
 		if _c.quests[id][&"progress"] >= s.count:
 			_advance(id)
@@ -289,7 +301,7 @@ func _enter_step(id: StringName) -> void:
 			_c.quests[id][&"progress"] = mini(have, s.count)
 			if have >= s.count:
 				_advance(id)
-	elif s.type == &"reach" and (GameSession.world.pois.has(s.target) or GameSession.world.shrines.has(s.target) or GameSession.world.region == s.target):
+	elif s.type == &"reach" and (Database.get_def(&"quest", id) as QuestDefinition).path == "" and (GameSession.world.pois.has(s.target) or GameSession.world.shrines.has(s.target) or GameSession.world.region == s.target):
 		_advance(id)
 	elif s.type == &"equip":
 		for slot: StringName in _c.equipment:
@@ -434,6 +446,7 @@ func check_conditions(conditions: Array) -> bool:
 			"reputation_min": ok = int(_c.reputation.get(id, 0)) >= int(value)
 			"decision": ok = StringName(_c.decisions.get(id, &"")) == StringName(value)
 			"resource_min": ok = GameSession.resource(id) >= int(value)
+			"can_start": ok = can_start(id)
 		if ok == bool(c.get("not", false)):
 			return false
 	return true
@@ -451,6 +464,37 @@ func _on_enemy_killed(info: Dictionary) -> void:
 func _on_spell_cast(spec: SpellSpec, caster: Combatant) -> void:
 	if caster and caster.faction == Combatant.Faction.PLAYER:
 		notify(&"cast", spec.key, 1, [spec.element, spec.form, spec.modifier])
+
+func _on_damaged(target: Combatant, hit: HitInfo, result: HitResult) -> void:
+	var src := hit.source
+	if src == null or src.faction != Combatant.Faction.PLAYER or target.faction != Combatant.Faction.ENEMY \
+			or result.dodged or result.parried or (hit.tags.has(&"dot") and not result.killed) or target.get_parent() is TrainingDummy:
+		return
+	if not active_quests().any(func(id: StringName) -> bool: return current_step(id) != null and current_step(id).type == &"skill"):
+		return
+	var tech := ""
+	if hit.spell:
+		tech = "" if hit.spell.basic else hit.spell.technique
+	else: # daño en el tiempo: solo queda la clave del hechizo
+		var i := SpellFactory.Kit.index(_c.hero_class, hit.origin_spell)
+		if i >= 0:
+			tech = SpellFactory.Kit.row(_c.hero_class, i)[6]
+	if tech == "":
+		return
+	var conds: Array[String] = [""]
+	if src.health < src.max_health() * 0.5:
+		conds.append("@herido")
+	if hit.spell and hit.spell.has_meta(&"sigilo"):
+		conds.append("@sigilo")
+	for st: StringName in target.statuses:
+		conds.append("@" + st)
+	var tags: Array = []
+	for base: String in [tech, "rama"]:
+		for cond in conds:
+			tags.append(StringName(base + cond))
+			if result.killed:
+				tags.append(StringName("baja:" + base + cond))
+	notify(&"skill", StringName(tech), 1, tags)
 
 func _on_equipment(slot: StringName) -> void:
 	var it: ItemInstance = _c.equipment.get(slot)

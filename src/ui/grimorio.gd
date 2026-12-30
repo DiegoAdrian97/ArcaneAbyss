@@ -53,6 +53,8 @@ func _fill() -> void:
 	if GameSession.character.hero_class != "":
 		tabs.insert(1,[&"escuela","Escuela"])
 		tabs.insert(1, [&"ramas", "Especialización"])
+	tabs.insert(tabs.size() - 2, [&"configuraciones", "Configuraciones"])
+	tabs.insert(tabs.size() - 2, [&"estadisticas", "Estadísticas"])
 	body.add_child(U.tabs(tabs, tab,
 		func(id: StringName) -> void:
 			if id == &"ayuda":
@@ -68,6 +70,8 @@ func _fill() -> void:
 		&"ramas": _paths(row)
 		&"definitivas": _ultimates(row)
 		&"cronicas": _lore(row)
+		&"configuraciones": _configs(row)
+		&"estadisticas": _stats(row)
 		_: _spells(row)
 
 const PATH_ART := {"Berserker": &"espada", "Centinela": &"muralla", "Destripador": &"garra", "Alquimista oscuro": &"gota",
@@ -467,7 +471,7 @@ static func chains(role: String, i: int) -> Array:
 		var seq: Array = SpellFactory.Kit.GUIDE[path][2]
 		if i in seq:
 			var flow: Array = SpellFactory.Kit.FLOW[path]
-			out.append(["%s: +%d de %s por 6 s" % [path, flow[1], flow[2]], seq, "con la rama activa"])
+			out.append(["%s: +%d de %s por 6 s" % [path, roundi(SpellFactory.Kit.flow_value(path)), flow[2]], seq, "con la rama activa"])
 	return out
 
 func _show_technique(k: StringName, s: SpellSpec, c: CharacterState) -> void:
@@ -517,6 +521,10 @@ func _show_technique(k: StringName, s: SpellSpec, c: CharacterState) -> void:
 	if arbol and is_instance_valid(arbol):
 		arbol.highlight = links[0][1] if not links.is_empty() else []
 	var g: Dictionary = c.grimoire.get(k, {})
+	var hurt: Dictionary = c.damage_log.get(k, {})
+	if not hurt.is_empty():
+		_detail.add_child(U.line("Daño hecho", UiKit.amount(hurt[&"dano"]), UiKit.BONE, UiKit.SMALL))
+		_detail.add_child(U.line("Golpe más fuerte", UiKit.amount(hurt[&"mayor"]), UiKit.BONE, UiKit.SMALL))
 	if open:
 		_detail.add_child(U.line("Veces lanzado", str(int(g.get(&"casts", 0))), UiKit.BONE, UiKit.SMALL))
 
@@ -753,3 +761,130 @@ func _school(row: HBoxContainer) -> void:
 	var steps := trial_steps(role)
 	if not steps.is_empty():
 		_trials(row, role, steps)
+
+# --- Configuraciones ---
+
+const CONFIG_ERRORS := {&"en_combate": "No se puede cambiar en combate.", &"lleno": "Ya tenés las diez. Borrá una para guardar otra."}
+
+func _configs(row: HBoxContainer) -> void:
+	var c := GameSession.character
+	var p := U.panel()
+	row.add_child(p[0])
+	var col: VBoxContainer = p[1]
+	col.add_child(UiKit.title("Configuraciones", UiKit.H2))
+	col.add_child(UiKit.wrap_label("Cada una guarda tus barras, tu especialización, tus talentos y tus consumibles. Se cambian fuera de combate, acá o con la tecla %s." % UiKit.key_label(&"cambiar_config"), UiKit.SMALL, UiKit.ASH))
+	var add := UiKit.button("Guardar lo que tengo puesto", func() -> void:
+		var err := ConfigService.save_new()
+		if err != &"":
+			U.fail(CONFIG_ERRORS.get(err, ""))
+		rebuild())
+	add.name = "config_nueva"
+	add.disabled = c.configs.size() >= ConfigService.MAX
+	col.add_child(add)
+	if c.configs.is_empty():
+		col.add_child(U.empty("Todavía no guardaste ninguna."))
+	for i in c.configs.size():
+		col.add_child(_config_row(i, c))
+
+func _config_row(i: int, c: CharacterState) -> Control:
+	var kept: Dictionary = c.configs[i]
+	var box := UiKit.vbox(6)
+	var line := UiKit.hbox(10)
+	var field := LineEdit.new()
+	field.name = "config_nombre_%d" % i
+	field.text = kept[&"nombre"]
+	field.max_length = ConfigService.NAME_LENGTH
+	field.size_flags_horizontal = SIZE_EXPAND_FILL
+	field.text_changed.connect(func(t: String) -> void: ConfigService.rename(i, t))
+	line.add_child(field)
+	var about := PackedStringArray()
+	if i == c.config:
+		about.append("En uso")
+	if String(kept[&"rama"]) != "":
+		about.append(kept[&"rama"])
+	line.add_child(UiKit.label(". ".join(about), UiKit.SMALL, UiKit.GOOD if i == c.config else UiKit.ASH))
+	var use := UiKit.button("Usar", func() -> void:
+		var err := ConfigService.use(i)
+		if err != &"":
+			U.fail(CONFIG_ERRORS.get(err, ""))
+		rebuild())
+	use.name = "config_usar_%d" % i
+	use.disabled = GameSession.in_combat
+	var update := UiKit.button("Actualizar", func() -> void:
+		ConfigService.update(i)
+		UiKit.sound(&"equipar")
+		rebuild())
+	update.name = "config_actualizar_%d" % i
+	var remove := UiKit.button("Borrar", func() -> void:
+		ConfigService.remove(i)
+		rebuild())
+	remove.name = "config_borrar_%d" % i
+	for b: Button in [use, update, remove]:
+		line.add_child(b)
+	box.add_child(line)
+	var icons := UiKit.hbox(4)
+	for n in CharacterState.BAR_COUNT * CharacterState.BAR_SIZE:
+		var k := StringName(kept[&"barra"].get(CharacterState.slot_at(n), &""))
+		if "." in k:
+			icons.add_child(UiIcon.spell(k, 34.0))
+	box.add_child(icons)
+	box.add_child(UiKit.rule())
+	return box
+
+
+# --- Estadísticas ---
+
+var _whole := false
+
+func _stats(row: HBoxContainer) -> void:
+	var c := GameSession.character
+	var p := U.panel()
+	row.add_child(p[0])
+	var col: VBoxContainer = p[1]
+	var log := GameSession.damage
+	col.add_child(U.tabs([[&"pelea", "Última pelea"], [&"total", "Total"]], &"total" if _whole else &"pelea", func(id: StringName) -> void:
+		_whole = id == &"total"
+		rebuild()))
+	var book: Dictionary = c.damage_log if _whole else log.fight
+	var list := DamageLog.ranking(book)
+	if list.is_empty():
+		col.add_child(U.empty("Peleá con algo y volvé: acá vas a ver cuánto daño hizo cada técnica."))
+		return
+	var sum := 0.0
+	for e: Array in list:
+		sum += float(e[1][&"dano"])
+	col.add_child(UiKit.wrap_label("%s de daño" % UiKit.amount(sum) if _whole else "%s de daño en %d s. %s por segundo." % [UiKit.amount(sum), roundi(log.seconds()), UiKit.amount(sum / log.seconds())], UiKit.BODY, UiKit.BRASS))
+	var grid := GridContainer.new()
+	grid.name = "tabla_dano"
+	var heads := ["Técnica", "Daño", "Parte", "Golpes", "Críticos", "Promedio", "Mayor", "Bajas"]
+	if not _whole:
+		heads.append("Por segundo")
+	grid.columns = heads.size()
+	grid.add_theme_constant_override(&"h_separation", 26)
+	grid.add_theme_constant_override(&"v_separation", 8)
+	for h: String in heads:
+		grid.add_child(UiKit.label(h, UiKit.SMALL, UiKit.BRASS, UiKit.bold()))
+	for e: Array in list:
+		var d: Dictionary = e[1]
+		var hits := maxi(1, int(d[&"golpes"]))
+		var name_box := UiKit.hbox(10)
+		name_box.size_flags_horizontal = SIZE_EXPAND_FILL
+		if "." in e[0]:
+			name_box.add_child(UiIcon.spell(e[0], 32.0))
+		name_box.add_child(UiKit.label(DamageLog.title(e[0], c.hero_class), UiKit.BODY))
+		grid.add_child(name_box)
+		var cells := [UiKit.amount(d[&"dano"]), "%d %%" % roundi(e[2] * 100.0), UiKit.amount(hits), "%d %%" % roundi(100.0 * int(d[&"criticos"]) / hits),
+			UiKit.amount(float(d[&"dano"]) / hits), UiKit.amount(d[&"mayor"]), str(int(d[&"bajas"]))]
+		if not _whole:
+			cells.append(UiKit.amount(float(d[&"dano"]) / log.seconds()))
+		for t: String in cells:
+			var l := UiKit.label(t, UiKit.BODY)
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			grid.add_child(l)
+	col.add_child(grid)
+	if _whole:
+		var wipe := UiKit.button("Empezar de cero", func() -> void:
+			c.damage_log.clear()
+			rebuild())
+		wipe.name = "borrar_dano"
+		col.add_child(wipe)

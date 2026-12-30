@@ -16,14 +16,14 @@ func park_flight() -> void:
 	if emitters.is_empty():
 		emitters.assign(find_children("*","GPUParticles3D",true,false))
 	for emitter in emitters:
-		if is_instance_valid(emitter):
+		if is_instance_valid(emitter) and is_ancestor_of(emitter):
 			emitter.emitting = false
 
 func resume_flight() -> void:
 	age = 0.0
 	last_position = Vector3.INF
 	for emitter in emitters:
-		if is_instance_valid(emitter):
+		if is_instance_valid(emitter) and is_ancestor_of(emitter):
 			emitter.restart()
 			emitter.emitting = true
 var fade_time := 0.25
@@ -35,6 +35,12 @@ var _lights: Array[Array] = []
 
 func _init(seconds: float = 0.0) -> void:
 	life = seconds
+
+## Al liberarse, sus emisores de un disparo y sus luces vuelven a la reserva.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		VfxParticles.reclaim(self)
+		VfxLib.reclaim_lights(self)
 
 func glow(color: Color, energy: float, reach: float, pos := Vector3.ZERO, decay := 0.0, flicker := 0.0) -> OmniLight3D:
 	var l := VfxLib.light(self, color, energy, reach, pos)

@@ -85,6 +85,7 @@ var _safe: Vector3
 var _lod_acc: float = 0.0
 var _band := 0
 var _stride := 1
+var _pace := 0.0 ## velocidad real, suavizada
 var _shadows: Array[GeometryInstance3D] = []
 var _repath_at := 0.0
 var _routed := false
@@ -226,12 +227,36 @@ func alert(at: Vector3, source: Combatant = null) -> void:
 func play(logical: StringName, speed: float = 1.0) -> void:
 	if anim == null:
 		return
+	if logical in [&"walk", &"run"]:
+		logical = _gait(logical)
 	var n: StringName = def.anim_map.get(logical, logical)
 	if not anim.has_animation(n):
 		return
 	if anim.current_animation == n and anim.is_playing() and logical in [&"idle", &"walk", &"run"]:
 		return
-	anim.play(n, 0.15, speed)
+	if logical in [&"idle", &"walk", &"run"]:
+		ClipMatch.play(anim, n, 0.2, speed)
+	else:
+		anim.play(n, 0.15, speed)
+
+## Andar según lo que de verdad avanza (frenado, contra algo, empujado), con las patas a esa velocidad.
+func _gait(asked: StringName) -> StringName:
+	var mult := maxf(combatant.speed_mult(), 0.05)
+	var moving := Vector2(velocity.x, velocity.z).length()
+	_pace = lerpf(_pace, moving, 0.25)
+	if combatant.boss or flying or def.move_speed <= 0.0 or def.run_speed <= 0.0 or _desired.is_zero_approx():
+		return asked
+	var natural := PackedFloat32Array([def.move_speed * mult, def.run_speed * mult])
+	var pick := ClipMatch.gait(_pace, natural)
+	var got: StringName = [&"walk", &"run"][pick]
+	if not anim.has_animation(def.anim_map.get(got, got)):
+		return asked
+	var now := 1 if anim.current_animation == String(def.anim_map.get(&"run", &"run")) else 0
+	if pick != now and absf(log(_pace / natural[0]) - log(natural[1] / natural[0]) * 0.5) < 0.12: # justo en el medio no va y viene
+		pick = now
+		got = [&"walk", &"run"][now]
+	anim.speed_scale = mult * clampf(_pace / natural[pick], 0.6, 1.4)
+	return got
 
 ## Voces prestadas: principio del id -> de quién es la voz.
 const VOICES := {"devorador": "arcanista", "guardia": "inquisidor", "capitan": "inquisidor", "gran": "inquisidor", "adepto": "hechicero", "archimaga": "hechicero",
@@ -409,7 +434,7 @@ func _physics_process(delta: float) -> void:
 			anim.active = true
 	_lod_acc += delta
 	var resting := state == &"patrulla" and not target and not combatant.boss and not raider
-	var interval := BAND_THINK[band]
+	var interval := BAND_THINK[band] * AiBudget.stretch(band)
 	if band == 0 and resting and cam_dist > 18.0:
 		interval = 0.075
 	# Escalonado: cada uno decide en su cuadro.
@@ -417,6 +442,8 @@ func _physics_process(delta: float) -> void:
 	if interval > 0.0:
 		var stride := maxi(1, roundi(interval * Engine.physics_ticks_per_second))
 		waiting = (Engine.get_physics_frames() + _phase) % stride != 0 and _lod_acc < interval * 1.5
+	if not waiting and not AiBudget.grant(hot, _lod_acc):
+		waiting = true
 	_stride = BAND_MOVE[band]
 	var moves := _stride == 1 or (Engine.get_physics_frames() + _phase) % _stride == 0
 	if waiting:
@@ -430,6 +457,7 @@ func _physics_process(delta: float) -> void:
 	if anim:
 		anim.speed_scale = combatant.speed_mult()
 	_think(_brain_step)
+	AiBudget.done()
 	if moves:
 		_move(delta * _stride)
 	_update_overlay()

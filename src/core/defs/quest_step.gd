@@ -6,7 +6,7 @@ extends Resource
 @export var id: StringName
 ## Texto del diario.
 @export var text: String
-## talk reach kill collect interact cast craft equip tutorial_action boss choice.
+## talk reach kill collect interact cast craft equip tutorial_action boss choice skill (formato en QuestService).
 @export var type: StringName
 ## ID objetivo (npc, región/poi, enemigo/arquetipo/tag, recurso/objeto, hechizo/elemento…). Vacío o any = cualquiera.
 @export var target: StringName

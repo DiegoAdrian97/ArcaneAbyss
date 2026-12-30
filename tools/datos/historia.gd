@@ -3,6 +3,7 @@ extends SceneTree
 ## tools/gd run -s res://tools/datos/historia.gd — los .tres son la fuente de verdad; volver a correr pisa ediciones a mano.
 
 ## Con `-- confines` siembra solo lo de esa subcarpeta, sin tocar lo demás.
+## `-- ramas` genera las misiones de especialización y agrega sus opciones a los dlg_instructor_* (base a mano).
 var SRC := "res://tools/datos/historia/"
 var n := {}
 
@@ -12,6 +13,7 @@ func _initialize() -> void:
 	_quests()
 	_people()
 	_notes()
+	_ramas()
 	print(n)
 	quit()
 
@@ -233,3 +235,91 @@ func _notes() -> void:
 		d.nodes.append({"id": "inicio", "speaker": f[3], "text": f[4], "options": [
 			{"text": "Cerrar", "next": "", "conditions": [], "effects": [{"type": "flag", "id": "leida_" + f[0], "value": true}]}]})
 		_save("dialogue", d)
+
+## Nivel, oro y esencia de la 1.ª, 2.ª y 3.ª de cada rama.
+const RAMA_TIERS := [[20, 500, 6], [26, 650, 8], [32, 900, 12]]
+
+## @Rama|instructor, =título, - diario, S paso, D opción|oferta|sí|no, F opción|cierre|respuesta|respuesta.
+func _ramas() -> void:
+	if not FileAccess.file_exists(SRC + "ramas.txt"):
+		return
+	var kit: GDScript = load("res://src/magic/class_kit.gd")
+	var dialogues := {}
+	var path := ""
+	var giver := ""
+	var tier := 0
+	var q: QuestDefinition
+	for l: String in _lines("ramas.txt"):
+		var body := l.substr(2)
+		var f := body.split("|")
+		match l[0]:
+			"@":
+				path = l.substr(1).get_slice("|", 0)
+				giver = l.get_slice("|", 1)
+				tier = 0
+				if not dialogues.has(giver):
+					dialogues[giver] = _clean_instructor(giver)
+			"=":
+				var t: Array = RAMA_TIERS[tier]
+				q = QuestDefinition.new()
+				q.id = "r_%s_%d" % [kit.slug(path), tier + 1]
+				q.display_name = l.substr(1)
+				q.path = path
+				q.act = 2
+				q.giver = giver
+				q.region = &"valle"
+				q.level = t[0]
+				q.min_level = t[0]
+				if tier > 0:
+					q.prerequisites.append(StringName("r_%s_%d" % [kit.slug(path), tier]))
+				q.rewards = {"xp": roundi(Formulas.xp_to_next(t[0]) * 0.8), "resources": {"oro": t[1], "esencia": t[2]}}
+				if tier == 2:
+					q.rewards["items"] = ["conjunto"]
+					q.rewards["flags"] = {"maestria_" + kit.slug(path): true}
+				tier += 1
+			"-":
+				q.description = body
+				if tier == 3:
+					var flow: Array = kit.FLOW[path]
+					q.description += " Premio de maestría: el bono de tu secuencia de %s pasa de %d %% a %d %% de %s." % [path, flow[1], roundi(flow[1] * 1.5), flow[2]]
+			"S":
+				var s := QuestStep.new()
+				s.id = f[0]
+				s.type = f[1]
+				s.target = f[2]
+				s.count = int(f[3])
+				s.marker = f[4]
+				s.text = f[5]
+				s.hint = f[6]
+				q.steps.append(s)
+			"D":
+				_offer(dialogues[giver], q.id, f[0], {"type": "can_start", "id": String(q.id)}, f[1], [
+					[f[2], [{"type": "quest_start", "id": String(q.id)}]], [f[3], []]])
+			"F":
+				var end := QuestStep.new()
+				end.id = &"volver"
+				end.type = &"interact"
+				end.target = StringName("charla_" + q.id)
+				end.marker = giver
+				end.text = "Volvé con " + (dialogues[giver] as DialogueDefinition).display_name
+				q.steps.append(end)
+				var done := [{"type": "notify", "id": String(end.target), "value": "interact"}]
+				_offer(dialogues[giver], q.id + "_fin", f[0], {"type": "quest_step", "id": String(q.id), "value": "volver"}, f[1], [
+					[f[2], done], [f[3], done]])
+				_save("quest", q)
+	for d: DialogueDefinition in dialogues.values():
+		_save("dialogue", d)
+
+## El diálogo del instructor sin lo que agregó una corrida anterior.
+func _clean_instructor(giver: String) -> DialogueDefinition:
+	var d: DialogueDefinition = load("res://data/dialogue/dlg_%s.tres" % giver)
+	d.nodes.assign(d.nodes.filter(func(node: Dictionary) -> bool: return not String(node.id).begins_with("r_")))
+	d.nodes[0].options = (d.nodes[0].options as Array).filter(func(o: Dictionary) -> bool: return not String(o.next).begins_with("r_"))
+	return d
+
+## Opción en el saludo (antes de despedirse) y el nodo al que lleva: replies = [[texto, efectos]].
+func _offer(d: DialogueDefinition, node: String, option: String, condition: Dictionary, text: String, replies: Array) -> void:
+	var first: Array = d.nodes[0].options
+	first.insert(first.size() - 1, {"text": option, "next": node, "conditions": [condition], "effects": []})
+	d.nodes.append({"id": node, "speaker": d.display_name, "text": text, "options": replies.map(
+		func(r: Array) -> Dictionary: return {"text": r[0], "next": "", "conditions": [], "effects": r[1]})})

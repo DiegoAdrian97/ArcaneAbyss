@@ -531,7 +531,8 @@ func _release_arrow() -> void:
 	AudioService.play(&"arco_disparo")
 	var full := draw >= 0.999
 	var tired := not player.combatant.spend_stamina(8.0)
-	var arrow := ArrowProjectile.new()
+	var holder := SpellVfx.effects_root()
+	var arrow := ArrowProjectile.take(holder)
 	arrow.source = player.combatant
 	arrow.damage = player.combatant.stats.get_stat(&"dano_arma") * lerpf(0.35, 1.2 if full else 1.0, draw) * (0.7 if tired else 1.0)
 	var element := weapon_element()
@@ -543,7 +544,8 @@ func _release_arrow() -> void:
 	var origin := player.eye_position() + player.aim_basis() * Vector3(0.05, -0.08, -0.4)
 	arrow.velocity = _aim_from(origin) * lerpf(18.0, 55.0, draw)
 	arrow.position = origin
-	SpellVfx.effects_root().add_child(arrow)
+	holder.add_child(arrow)
+	arrow.reset_physics_interpolation()
 	player.head.add_recoil(1.5 * draw)
 
 # --- Hechizos y accesos rápidos ---

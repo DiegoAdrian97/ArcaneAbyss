@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_rcb4o"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_poiew"]
+
+[sub_resource type="Resource" id="Resource_rcb4o"]
+script = ExtResource("2_poiew")
+id = &"pozos"
+text = "Arrastrá bestias con Pozo de presión o sus variantes"
+type = &"skill"
+target = &"collapse"
+count = 18
+hint = "Los pozos de tu rama atraen desde más lejos."
+marker = &"costillar"
+
+[sub_resource type="Resource" id="Resource_poiew"]
+script = ExtResource("2_poiew")
+id = &"fieras"
+text = "Derribá seis fieras del monte"
+type = &"kill"
+target = &"fiera_monte"
+count = 6
+marker = &"costillar"
+
+[sub_resource type="Resource" id="Resource_wow4j"]
+script = ExtResource("2_poiew")
+id = &"jacinta"
+text = "Tranquilizá a Jacinta: ningún caballo salió volando"
+type = &"talk"
+target = &"jacinta"
+marker = &"jacinta"
+
+[sub_resource type="Resource" id="Resource_5ng83"]
+script = ExtResource("2_poiew")
+id = &"volver"
+text = "Volvé con Doña Iris"
+type = &"interact"
+target = &"charla_r_gravitatorio_2"
+marker = &"instructor_mentalista"
+
+[resource]
+script = ExtResource("1_rcb4o")
+act = 2
+giver = &"instructor_mentalista"
+region = &"valle"
+path = "Gravitatorio"
+level = 26
+steps = Array[ExtResource("2_poiew")]([SubResource("Resource_rcb4o"), SubResource("Resource_poiew"), SubResource("Resource_wow4j"), SubResource("Resource_5ng83")])
+rewards = {
+"resources": {
+"esencia": 8,
+"oro": 650
+},
+"xp": 6506
+}
+prerequisites = Array[StringName]([&"r_gravitatorio_1"])
+min_level = 26
+id = &"r_gravitatorio_2"
+display_name = "El pozo"
+description = "Un pozo junta lo que está lejos. Falta que juntes cosas que no quieren venir."
