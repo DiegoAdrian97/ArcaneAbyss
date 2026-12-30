@@ -18,6 +18,7 @@ var _text: Label
 var _options: VBoxContainer
 var _speaker_face: Rostro
 var _shown := 0.0
+var _refresh_pending := false
 
 func _release_face() -> void:
 	if is_instance_valid(_speaker_face):
@@ -40,6 +41,8 @@ func setup(d: Dictionary) -> void:
 	_def = Database.get_def(&"dialogue", StringName(d.get("dialogue", ""))) as DialogueDefinition
 	if _def:
 		_node = _def.node(StringName(d.get("node", "")))
+		if d.get("shared_node") is Dictionary:
+			_node = d.shared_node.duplicate(true)
 
 func _backdrop() -> void:
 	# Letterbox only: the NPC stays in view.
@@ -55,6 +58,9 @@ func _backdrop() -> void:
 	add_child(bars)
 
 func _fill() -> void:
+	for event: Signal in [EventBus.quest_updated,EventBus.quest_started,EventBus.quest_completed]:
+		if not event.is_connected(_queue_refresh):
+			event.connect(_queue_refresh)
 	body.alignment = BoxContainer.ALIGNMENT_END
 	if _node.is_empty():
 		body.add_child(UiKit.label("No hay nada que decir.", UiKit.BODY, UiKit.ASH, UiKit.italic()))
@@ -271,3 +277,19 @@ static func greet(npc: NpcDefinition, rng: RandomNumberGenerator = null) -> Stri
 		if best > 0:
 			pool = npc.greetings[best]
 	return String(pool[rng.randi() % pool.size()]) if not pool.is_empty() else ""
+
+func _queue_refresh(_id: StringName) -> void:
+	if not _refresh_pending:
+		_refresh_pending = true
+		_refresh_options.call_deferred()
+
+func _refresh_options() -> void:
+	_refresh_pending = false
+	if is_inside_tree():
+		rebuild()
+
+func close() -> void:
+	if Coop.story.following() and not Coop.story.displaying:
+		Coop.story.command("close_dialogue",{})
+		return
+	super()

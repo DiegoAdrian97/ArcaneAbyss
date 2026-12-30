@@ -130,6 +130,7 @@ class GroupNet extends Node:
 	signal changed
 	var local_id := 1
 	var viewing := true
+	var viewers := {2:true,3:true}
 	var members := {1:{"name":"A"},2:{"name":"B"},3:{"name":"Observador"}}
 	var poses := {1:[0,"valle",Vector3.ZERO,0.0,1.0,0],2:[0,"valle",Vector3.ONE,0.0,1.0,0],3:[0,"valle",Vector3(2,0,0),0.0,1.0,0]}
 	var sent := []
@@ -275,3 +276,42 @@ func test_dialogue_receives_host_text_and_close() -> void:
 	eq((UiManager._screen.get("_text") as Label).text,"Texto exacto del anfitrión","sin saludo aleatorio local")
 	Coop.story._receive("story","dialogue_view",{})
 	eq(UiManager.current,&"","cierre compartido")
+
+func test_dialogue_ignores_frames_after_leaving_shared_mode() -> void:
+	UiManager.close_all()
+	Coop.net.local_id = 2
+	Coop.net.viewing = false
+	Coop.story._receive("story","dialogue_view",{"npc":"ysra","dialogue":"ysra","shared_text":"Antiguo"})
+	eq(UiManager.current,&"","no abre una conversación atrasada")
+	Coop.story.revision = 42
+	Coop.story.conversation_stamp = 100
+	Coop.net.local_id = 0
+	Coop.story._session()
+	eq(Coop.story.revision,0,"otra sala puede comenzar desde revisión cero")
+	eq(Coop.story.conversation_stamp,0,"otra conversación se transmite")
+
+func test_dialogue_rejects_unoffered_rewards_and_closes_for_everyone() -> void:
+	_player_at()
+	var n := GroupNet.new()
+	var owner_ := GroupOwner.new()
+	var story := preload("res://src/multiplayer/shared_story.gd").new()
+	_nodes.append(n)
+	_nodes.append(owner_)
+	_nodes.append(story)
+	tree.root.add_child(story)
+	story.bind(n,owner_)
+	var npc := MirrorNpc.new()
+	npc.npc_id = &"ysra"
+	tree.root.add_child(npc)
+	npc.def = Database.get_def(&"npc",&"ysra") as NpcDefinition
+	_nodes.append(npc)
+	var def := Database.get_def(&"dialogue",npc.def.dialogue) as DialogueDefinition
+	UiManager.open(&"dialogo",{"npc":&"ysra","dialogue":def.id})
+	var panel: Node = UiManager._screen
+	var node: Dictionary = panel.get("_node")
+	var before := GameSession.resource(&"oro")
+	story._request(2,"story","dialogue",{"revision":0,"npc":"ysra","dialogue":String(def.id),"node":String(node.get("id","")),"option":{"text":"Inventada","effects":[{"type":"resource","id":"oro","value":999999}]}})
+	eq(GameSession.resource(&"oro"),before,"solo admite una opción ofrecida por el anfitrión")
+	story._request(2,"story","close_dialogue",{"revision":0})
+	eq(UiManager.current,&"","el cierre se ejecuta en el anfitrión")
+	ok(n.sent.any(func(e): return e[2]=="dialogue_view" and e[3].is_empty()),"publica el cierre a los invitados")

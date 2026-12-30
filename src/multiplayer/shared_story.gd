@@ -28,8 +28,15 @@ func following() -> bool:
 func _session() -> void:
 	if net.local_id==0 or not net.viewing:
 		_clear()
+		if net.local_id==0:
+			revision = 0
+			stamp = 0
+			conversation_stamp = 0
 
 func _clear() -> void:
+	if UiManager.current==&"dialogo" and UiManager._screen and (UiManager._screen.get("data") as Dictionary).has("shared_text"):
+		UiManager.close()
+	conversation.clear()
 	if sheet:
 		sheet = null
 		for node in get_tree().get_nodes_in_group(&"npcs"):
@@ -62,6 +69,8 @@ func _process(delta: float) -> void:
 	_dialogue_poll()
 
 func _receive(feature: String, action: String,data: Dictionary) -> void:
+	if feature!="story" or net.local_id<=1 or not net.viewing:
+		return
 	if feature=="story" and action=="dialogue_view":
 		displaying = true
 		conversation = data
@@ -121,7 +130,12 @@ func _near(sender: int,at: Vector3,radius := 6.0) -> bool:
 func _request(sender: int,feature: String,action: String,data: Dictionary) -> void:
 	if feature!="story" or not net.in_encounter(sender,coop.zone) or int(data.get("revision",-1))!=revision:
 		return
-	if action=="use":
+	if action=="close_dialogue":
+		if UiManager.current==&"dialogo":
+			UiManager.close()
+			_dialogue_poll()
+		return
+	elif action=="use":
 		var uid := StringName(str(data.get("uid","")))
 		for node in get_tree().get_nodes_in_group(&"interactable"):
 			if node is Interactable and node.uid==uid and node.enabled and node.is_visible_in_tree() and _near(sender,node.global_position):
@@ -145,7 +159,12 @@ func _request(sender: int,feature: String,action: String,data: Dictionary) -> vo
 		var def := Database.get_def(&"dialogue",npc.def.dialogue) as DialogueDefinition
 		if not def:
 			return
-		var node := def.node(StringName(str(data.get("node",""))))
+		var current_panel: Node = UiManager._screen
+		if UiManager.current!=&"dialogo" or not is_instance_valid(current_panel):
+			return
+		var node: Dictionary = current_panel.get("_node")
+		if str(node.get("id",""))!=str(data.get("node","")):
+			return
 		for option: Dictionary in node.get("options",[]):
 			if option==data.get("option",{}) and QuestService.check_conditions(option.get("conditions",[])):
 				npc.play(&"talk")
@@ -198,7 +217,7 @@ func _dialogue_poll() -> void:
 		var node: Dictionary = panel.get("_node")
 		var label: Label = panel.get("_text")
 		if def and label:
-			data = {"npc":String(panel.get("_npc")),"dialogue":String(def.id),"node":String(node.get("id","")),"shared_text":label.text}
+			data = {"npc":String(panel.get("_npc")),"dialogue":String(def.id),"node":String(node.get("id","")),"shared_text":label.text,"shared_node":node.duplicate(true)}
 	var next := hash(data)
 	if next==conversation_stamp:
 		return
