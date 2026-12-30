@@ -392,6 +392,8 @@ func _physics_process(delta: float) -> void:
 	var band := 0 if hot else _band
 	if anim:
 		var every := BAND_POSE[band]
+		if not hot and not Encuadre.ve(self, global_position):
+			every = maxf(every, Encuadre.POSE)
 		if every > 0.0:
 			_pose_elapsed += delta
 			if anim.callback_mode_process != AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
@@ -400,6 +402,7 @@ func _physics_process(delta: float) -> void:
 				anim.advance(_pose_elapsed)
 				_pose_elapsed = 0.0
 		elif anim.callback_mode_process == AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
+			anim.advance(_pose_elapsed)
 			anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
 			_pose_elapsed = 0.0
 		if not anim.active:

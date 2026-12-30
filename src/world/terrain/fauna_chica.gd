@@ -114,7 +114,6 @@ func _spawn(kind: int, home: Vector2) -> Dictionary:
 	mm.instance_count = COUNT[kind]
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = mm
-	node.custom_aabb = AABB(Vector3(home.x - 60.0, -40.0, home.y - 60.0), Vector3(120, 200, 120))
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	node.visibility_range_end = 0.0
@@ -142,6 +141,7 @@ func _move(kind: int, player: Vector2, delta: float) -> void:
 	var g := _groups[kind]
 	var mm := (g.node as MultiMeshInstance3D).multimesh
 	var i := 0
+	var box := AABB()
 	for a: Dictionary in g.animals:
 		var at: Vector2 = a.at
 		var away := flee(at, player, SCARE[kind], sin(_time * 3.0 + float(a.phase)) * 0.8)
@@ -193,12 +193,14 @@ func _move(kind: int, player: Vector2, delta: float) -> void:
 		a.at = at
 		var frame := Transform3D(Basis.from_euler(Vector3(pitch, a.yaw, 0)).scaled(Vector3.ONE * size), Vector3(at.x, y, at.y))
 		mm.set_instance_transform(i, frame)
+		box = AABB(frame.origin, Vector3.ZERO) if i == 0 else box.expand(frame.origin)
 		if not mm.use_colors:
 			mm.set_instance_custom_data(i, Color(float(a.phase) / TAU, 1.0 if running else 0.0, 0.0, 0.0))
 		else:
 			var flying: bool = kind == Kind.MURCIELAGO or float(a.up) > 0.1
 			mm.set_instance_custom_data(i, Color(i * 0.17, 1.2 if flying else 0.0, 0.0 if flying else 1.0, 0.6 if kind == Kind.MURCIELAGO else 0.22))
 		i += 1
+	(g.node as MultiMeshInstance3D).custom_aabb = box.grow(1.5)
 
 
 ## Cuerpo modelado en Blender (tools/arte/objetos.py). Los de tierra se mueven en bicho.gdshader; las alas, en ave.

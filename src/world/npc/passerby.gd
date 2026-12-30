@@ -83,7 +83,10 @@ func rest(seconds: float, clip: StringName, facing: Vector3) -> void:
 	resting = clip
 	look_at_point = facing
 
+var _pose_left := 0.0
+
 func _physics_process(delta: float) -> void:
+	_pose_left = Encuadre.animar(_anim, Encuadre.ve(self, global_position), _pose_left, delta)
 	var p := GameSession.player as Node3D
 	var gap := p.global_position - global_position if is_instance_valid(p) else Vector3.INF
 	_give_way(gap, delta)

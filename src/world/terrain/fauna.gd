@@ -306,10 +306,10 @@ func _swarm(count: int, glow: float, model := "ave") -> MultiMeshInstance3D:
 	mm.use_custom_data = true
 	mm.mesh = _wings(model)
 	mm.instance_count = count
-	mm.custom_aabb = AABB(Vector3(-60, -20, -60), Vector3(120, 80, 120))
 	var mmi := MultiMeshInstance3D.new()
 	mmi.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	mmi.multimesh = mm
+	mmi.extra_cull_margin = 1.0 # las alas se abren en el shader
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mat := MaterialLibrary.shader_material("ave")
 	mat.set_shader_parameter(&"brillo", glow)
@@ -345,6 +345,7 @@ func _flock(g: Dictionary, player: Vector2, delta: float) -> void:
 		AudioService.play(&"aleteo", node.global_position + Vector3(0, 0.5, 0), 0.12, -4.0)
 	if g.up > 0.0:
 		g.up += delta
+	var box := AABB()
 	for i in (g.birds as Array).size():
 		var b: Dictionary = g.birds[i]
 		var flying: bool = g.up > float(b.wait) and g.up > 0.0
@@ -366,6 +367,8 @@ func _flock(g: Dictionary, player: Vector2, delta: float) -> void:
 		node.multimesh.set_instance_transform(i, Transform3D(Basis.from_euler(Vector3(pitch, b.yaw, bank)).scaled(Vector3.ONE * size), b.at))
 		var flap := 1.0 - 0.84 * smoothstep(2.0, 4.0, float(g.up)) * smoothstep(-0.5, 0.4, sin(float(g.up) * 2.2 + i))
 		node.multimesh.set_instance_custom_data(i, Color(i * 0.137, flap if flying else 0.0, 0.0 if flying else 1.0, 0.36 / float(g.span)))
+		box = AABB(b.at, Vector3.ZERO) if i == 0 else box.expand(b.at)
+	node.custom_aabb = box.grow(2.0)
 	node.visible = g.up < 14.0 # ya son un punto
 
 
@@ -387,6 +390,7 @@ func _flutter(player: Vector2, delta: float) -> void:
 			_dance.append(Vector4.ZERO)
 	_butterflies.visible = true
 	_butterflies.position = _floor(player)
+	_butterflies.custom_aabb = AABB(Vector3(-19, -8, -19), Vector3(38, 18, 38))
 	var t := Time.get_ticks_msec() * 0.001
 	for i in _dance.size():
 		var d := _dance[i]

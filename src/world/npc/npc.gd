@@ -444,6 +444,7 @@ func _face(point: Vector3, weight: float) -> void:
 		model.rotation.y = rotate_toward(model.rotation.y, atan2(-to.x, -to.z) - global_rotation.y, weight * 0.8)
 
 var _far_elapsed := 0.0
+var _pose_left := 0.0
 var _far_rest := false
 
 func _physics_process(delta: float) -> void:
@@ -453,6 +454,8 @@ func _physics_process(delta: float) -> void:
 			return
 		delta = _far_elapsed
 		_far_elapsed = 0.0
+	if anim and anim.active:
+		_pose_left = Encuadre.animar(anim, Encuadre.ve(self, global_position), _pose_left, delta)
 	_bark_cd = maxf(0.0, _bark_cd - delta)
 	_talk_left = maxf(0.0, _talk_left - delta)
 	_greeting_left = maxf(0.0, _greeting_left - delta)

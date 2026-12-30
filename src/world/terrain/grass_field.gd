@@ -19,6 +19,7 @@ var _task := -1
 var _generation := 0
 var _job_generation := 0
 var _results: Array[PackedFloat32Array] = []
+var _spans: Array[Vector2] = []
 var _pending: Array[Vector2i] = []
 var _center := Vector2i(99999, 99999)
 var _dist := 45.0
@@ -94,16 +95,18 @@ func _process(_delta: float) -> void:
 		# Solo el entorno inmediato requiere trabajo síncrono; el resto entra en lotes.
 		while not _queue.is_empty() and float(_wanted[_queue[0]]) <= CELL*2.0:
 			var nearby: Vector2i = _queue.pop_front()
-			_apply(nearby, _build(nearby))
+			var blades := _build(nearby)
+			_apply(nearby, blades, _span(blades))
 	if _task >= 0 and WorkerThreadPool.is_task_completed(_task):
 		WorkerThreadPool.wait_for_task_completion(_task)
 		_task = -1
 		if _job_generation == _generation:
 			for i in _pending.size():
 				if _wanted.has(_pending[i]):
-					_apply(_pending[i],_results[i])
+					_apply(_pending[i], _results[i], _spans[i])
 		_pending.clear()
 		_results.clear()
+		_spans.clear()
 	if _task < 0 and not _queue.is_empty():
 		for i in mini(6,_queue.size()):
 			_pending.append(_queue.pop_front())
@@ -112,7 +115,9 @@ func _process(_delta: float) -> void:
 		var batch := _pending.duplicate()
 		_task = WorkerThreadPool.add_task(func() -> void:
 			for cell in batch:
-				_results.append(_build(cell,density)))
+				var blades := _build(cell, density)
+				_results.append(blades)
+				_spans.append(_span(blades)))
 
 
 func _refresh(at: Vector2) -> void:
@@ -162,7 +167,16 @@ func _build(cell: Vector2i, density: float = -1.0) -> PackedFloat32Array:
 	return out
 
 
-func _apply(cell: Vector2i, buffer: PackedFloat32Array) -> void:
+## Alturas mínima y máxima de los pies: en una ladera la celda sube mucho más que en el llano.
+static func _span(buffer: PackedFloat32Array) -> Vector2:
+	var out := Vector2(INF, -INF)
+	for i in range(7, buffer.size(), 16):
+		out.x = minf(out.x, buffer[i])
+		out.y = maxf(out.y, buffer[i])
+	return out
+
+
+func _apply(cell: Vector2i, buffer: PackedFloat32Array, span: Vector2) -> void:
 	if _cells.has(cell):
 		return
 	if buffer.is_empty():
@@ -185,8 +199,7 @@ func _apply(cell: Vector2i, buffer: PackedFloat32Array) -> void:
 	mmi.multimesh.instance_count = count
 	if count > 0:
 		mmi.multimesh.buffer = buffer
-		var y := buffer[7]
-		mmi.custom_aabb = AABB(Vector3(cell.x * CELL, y - 8.0, cell.y * CELL), Vector3(CELL, 16.0, CELL))
+		mmi.custom_aabb = AABB(Vector3(cell.x * CELL, span.x, cell.y * CELL), Vector3(CELL, span.y - span.x + 1.2, CELL)).grow(0.6)
 	mmi.visibility_range_end = _dist + CELL * 1.5
 	mmi.visible = count > 0
 	_cells[cell] = mmi

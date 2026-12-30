@@ -23,6 +23,10 @@ var _trail_tex: ImageTexture
 var _grass: ShaderMaterial
 var _fade := 0.0
 var _dirty := false
+var _node: MultiMeshInstance3D
+var _spots := PackedVector3Array()
+var _born := PackedFloat32Array()
+var _box_wait := 0.0
 
 
 ## Color de la huella según el piso; alfa 0 = ahí no queda marca.
@@ -51,8 +55,12 @@ func _ready() -> void:
 	_mm.mesh = quad
 	_mm.instance_count = MAX
 	_mm.visible_instance_count = 0
-	_mm.custom_aabb = AABB(Vector3(-2000, -200, -2000), Vector3(4000, 800, 4000))
-	var node := MultiMeshInstance3D.new()
+	_spots.resize(MAX)
+	_born.resize(MAX)
+	_born.fill(-LIFE)
+	_node = MultiMeshInstance3D.new()
+	var node := _node
+	node.visible = false
 	node.multimesh = _mm
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -81,6 +89,10 @@ func stamp(at: Vector3, normal: Vector3, dir: Vector3, color: Color, hoof: bool,
 	_mm.set_instance_transform(_next, Transform3D(Basis(right * width, normal, -fwd * size), at + normal * 0.025))
 	_mm.set_instance_color(_next, color)
 	_mm.set_instance_custom_data(_next, Color(clock, 1.0 if hoof else 0.0, 0.0, 0.0))
+	_spots[_next] = at
+	_born[_next] = clock
+	_node.visible = true
+	_node.custom_aabb = _node.custom_aabb.merge(AABB(at, Vector3.ZERO).grow(1.0)) if _node.custom_aabb.has_volume() else AABB(at, Vector3.ZERO).grow(1.0)
 	_next = (_next + 1) % MAX
 	_mm.visible_instance_count = maxi(_mm.visible_instance_count, _next if _next else MAX)
 
@@ -114,6 +126,20 @@ func trail_at(at: Vector3) -> float:
 	return _trail.get_pixel(posmod(floori(at.x / SPAN * CELLS), CELLS), posmod(floori(at.z / SPAN * CELLS), CELLS)).r
 
 
+## Caja de las huellas que todavía se ven: sin esto el lote entero se dibujaba mirando para cualquier lado.
+func fit() -> void:
+	var box := AABB()
+	var any := false
+	for i in _mm.visible_instance_count:
+		if clock - _born[i] > LIFE:
+			continue
+		box = box.expand(_spots[i]) if any else AABB(_spots[i], Vector3.ZERO)
+		any = true
+	_node.visible = any
+	if any:
+		_node.custom_aabb = box.grow(1.0)
+
+
 func _process(delta: float) -> void:
 	_wait -= delta
 	if _wait > 0.0 or atmosfera == null:
@@ -123,6 +149,10 @@ func _process(delta: float) -> void:
 	var erasing := weather in [&"lluvia", &"tormenta", &"nieve", &"ventisca"]
 	clock += TICK * (6.0 if erasing else 1.0)
 	_mat.set_shader_parameter(&"ahora", clock)
+	_box_wait -= TICK
+	if _box_wait <= 0.0:
+		_box_wait = 1.0
+		fit()
 	_fade += TICK * (6.0 if erasing else 1.0)
 	if _fade >= 2.0:
 		_fade = 0.0
