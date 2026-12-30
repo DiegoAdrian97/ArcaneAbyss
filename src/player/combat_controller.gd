@@ -423,7 +423,14 @@ func impact_ms(heavy: bool) -> int:
 	return clampi(roundi(35.0 + 16.0 * weight) + (30 if heavy else 0), 40, 90)
 
 static func _sparks(at: Vector3, normal: Vector3) -> void:
-	var p := CPUParticles3D.new()
+	var root := SpellVfx.effects_root()
+	var p := EnemyFx.take_cached(root, &"spark_pool") as CPUParticles3D
+	if p:
+		p.direction = normal
+		p.global_position = at + normal * 0.03
+		p.restart()
+		return
+	p = CPUParticles3D.new()
 	p.one_shot = true
 	p.explosiveness = 0.95
 	p.amount = 18
@@ -441,10 +448,10 @@ static func _sparks(at: Vector3, normal: Vector3) -> void:
 	mesh.material = mat
 	p.mesh = mesh
 	p.particle_flag_align_y = true
-	SpellVfx.effects_root().add_child(p)
+	root.add_child(p)
 	p.global_position = at + normal * 0.03
 	p.emitting = true
-	p.finished.connect(p.queue_free)
+	p.finished.connect(EnemyFx.cache.bind(p, &"spark_pool", 12))
 
 # --- Bastón, varita, arco ---
 

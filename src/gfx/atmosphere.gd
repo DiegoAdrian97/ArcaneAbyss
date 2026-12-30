@@ -38,6 +38,7 @@ var _rayos: RayosSol
 var _halos := 0.0
 var _post_mat: ShaderMaterial
 var _flash_light: DirectionalLight3D
+var _espejo: ReflejoPlano
 var _w: PackedFloat32Array
 var _rain: GPUParticles3D
 var _snow: GPUParticles3D
@@ -596,6 +597,11 @@ func _update_post(delta: float, player: Node3D) -> void:
 	_post_mat.set_shader_parameter(&"pulso", 1.0 if _flashes() > 0.3 else 0.0)
 	env.adjustment_saturation = region.saturacion * (1.0 - _low_health * 0.6)
 	env.adjustment_contrast = region.contraste
+	var lut := Gradacion.tabla(region_id, 0.0 if region.interior else 1.0 - smoothstep(-0.12, 0.12, sun.basis.z.y))
+	if env.adjustment_color_correction != lut:
+		env.adjustment_color_correction = lut
+	# De noche y bajo techo lo que brilla manda: el resplandor se abre.
+	env.glow_intensity = lerpf(0.55, 0.85, 1.0 if region.interior else maxf(_roof, 1.0 - smoothstep(-0.1, 0.2, sun.basis.z.y)))
 
 
 func _advance_hour(delta: float) -> void:
@@ -630,10 +636,15 @@ func _build_nodes() -> void:
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	env.tonemap_agx_contrast = 1.15
 	env.glow_enabled = true
-	env.glow_intensity = 0.55
-	env.glow_bloom = 0.02
+	# Resplandor de lo emisivo: núcleo nítido y halo ancho. El umbral deja afuera la piedra y la nieve al sol.
+	env.glow_bloom = 0.0
 	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN
-	env.glow_hdr_threshold = 1.0
+	env.glow_hdr_threshold = 1.15
+	env.glow_hdr_scale = 2.0
+	env.glow_hdr_luminance_cap = 16.0
+	env.glow_normalized = true
+	for level: Array in [[1, 0.35], [2, 1.0], [3, 0.9], [4, 0.6], [5, 0.4], [6, 0.2], [7, 0.0]]:
+		env.set("glow_levels/%d" % level[0], level[1])
 	env.fog_enabled = true
 	env.fog_aerial_perspective = 0.3
 	env.fog_sky_affect = 0.12
@@ -647,6 +658,9 @@ func _build_nodes() -> void:
 	env.ssil_radius = 4.0
 	env.ssil_intensity = 0.9
 	env.ssr_max_steps = 48
+	env.ssr_fade_in = 0.1
+	env.ssr_fade_out = 1.5
+	env.ssr_depth_tolerance = 0.4
 	env.sdfgi_use_occlusion = true
 	env.sdfgi_min_cell_size = 0.25
 	env.adjustment_enabled = true
@@ -658,6 +672,10 @@ func _build_nodes() -> void:
 	moon.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	sun.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	_flash_light = _directional()
+	_espejo = ReflejoPlano.new()
+	_espejo.luces = [sun, moon]
+	_espejo.fuente = env
+	add_child(_espejo)
 	_rayos = RayosSol.new()
 	add_child(_rayos)
 	_flash_light.light_color = Color(0.7, 0.75, 1.0)
@@ -741,6 +759,7 @@ func _directional() -> DirectionalLight3D:
 	l.shadow_bias = 0.04
 	l.shadow_normal_bias = 1.2
 	l.directional_shadow_blend_splits = true
+	l.directional_shadow_pancake_size = 30.0
 	add_child(l)
 	return l
 
@@ -840,6 +859,13 @@ func _apply_quality() -> void:
 		var splits := int(quality.call(&"get_value", "cascadas"))
 		l.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if splits == 4 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 		l.shadow_contact_shadows_allow = contacts
+		# Penumbra: la sombra nace nítida en el pie y se ablanda lejos de lo que la hace.
+		l.light_angular_distance = float(quality.call(&"get_value", "sol_blando"))
+		# Más resolución cerca de los ojos; el último tramo se apaga de a poco.
+		l.directional_shadow_split_1 = 0.08 if splits == 4 else 0.2
+		l.directional_shadow_split_2 = 0.22
+		l.directional_shadow_split_3 = 0.5
+		l.directional_shadow_fade_start = 0.85
 
 
 func _world() -> Object:

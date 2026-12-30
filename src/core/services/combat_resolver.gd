@@ -286,7 +286,13 @@ func _react(src: Combatant, t: Combatant, h: HitInfo, damage: float) -> void:
 			t.receive(_secondary(src, damage * 0.45, &"arcano"))
 
 func _steam(at: Vector3) -> void:
-	var cloud := CPUParticles3D.new()
+	var root := SpellVfx.effects_root()
+	var cloud := EnemyFx.take_cached(root, &"steam_pool") as CPUParticles3D
+	if cloud:
+		cloud.global_position = at + Vector3.UP * 0.5
+		cloud.restart()
+		return
+	cloud = CPUParticles3D.new()
 	cloud.one_shot = true
 	cloud.amount = 22
 	cloud.lifetime = 1.2
@@ -304,9 +310,9 @@ func _steam(at: Vector3) -> void:
 	mat.albedo_color = Color(0.85, 0.93, 1, 0.13)
 	mist.material = mat
 	cloud.mesh = mist
-	SpellVfx.effects_root().add_child(cloud)
+	root.add_child(cloud)
 	cloud.global_position = at + Vector3.UP * 0.5
-	cloud.finished.connect(cloud.queue_free)
+	cloud.finished.connect(EnemyFx.cache.bind(cloud, &"steam_pool", 6))
 
 ## Fuente delante del objetivo (cono frontal).
 func _facing(t: Combatant, hit: HitInfo) -> bool:

@@ -14,7 +14,7 @@ const SETS: Dictionary = {
 	"hueso": "b8ab8e", "cera": "c9b98f", "obsidiana": "1c1a22", "marmol_aguja": "8b8a90", "hielo": "8fb4c8",
 	"cristal": "6a3a78", "ladrillo_oscuro": "3f322f",
 	"membrana": "4a2436", "colmillo": "c9bda0", "pelaje": "5a4636", "plumas": "55514c",
-	"piel_bicho": "4c4a3a", "piedra_partida": "5e5a55",
+	"piel_bicho": "4c4a3a", "piedra_partida": "5e5a55", "molduras": "5a5048", # molduras: trim sheet de ocho tiras
 }
 ## Color real de cada metal (F0 lineal) y promedio lineal de su textura (para conservar las manchas).
 const METAL_F0 := {"hierro": Vector3(0.50, 0.49, 0.47), "bronce": Vector3(0.80, 0.55, 0.30), "oro": Vector3(1.0, 0.77, 0.34)}
@@ -115,6 +115,8 @@ static func apply(root: Node, techo: StringName = &"") -> void:
 				shared = _cache[key]
 			if shared != null:
 				mi.set_surface_override_material(i, shared)
+				if set_name in ReflejoPlano.WATERS and mi.mesh.get_surface_count() == 1:
+					ReflejoPlano.mark(mi)
 	var mmi := root as MultiMeshInstance3D
 	if mmi != null and mmi.multimesh != null and mmi.multimesh.mesh != null:
 		apply_mesh(mmi.multimesh.mesh)

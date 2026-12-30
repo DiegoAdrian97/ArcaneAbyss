@@ -11,7 +11,7 @@ extends Resource
 @export var control_a: Texture2D
 @export var control_b: Texture2D
 @export var layers: PackedInt32Array
-@export var meshes: Array[ArrayMesh] ## chunks * 4 LODs, row major
+@export var meshes: Array[ArrayMesh] ## chunks * 2 LODs, row major
 
 
 func height_at(x: float, z: float) -> float:

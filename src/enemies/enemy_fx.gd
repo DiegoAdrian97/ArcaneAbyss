@@ -239,7 +239,8 @@ class Chunk extends MeshInstance3D:
 	func _process(delta: float) -> void:
 		life -= delta
 		if life <= 0.0:
-			queue_free()
+			remove_from_group(&"escombros")
+			EnemyFx.cache(self, &"chunk", CHUNKS_MAX)
 			return
 		velocity.y -= 12.0 * delta
 		position += velocity * delta

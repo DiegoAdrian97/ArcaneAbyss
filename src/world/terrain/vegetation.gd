@@ -35,6 +35,11 @@ const BLOCK := 3 ## celdas por lado que de lejos se dibujan juntas, en un solo l
 ## Desde acá el árbol es un cartel (TreeImpostor): la malla media termina antes.
 const IMPOSTOR_FROM := {"bajo": 48.0, "mac": 48.0, "medio": 55.0, "alto": 60.0, "ultra": 80.0}
 
+## Matas que de lejos también son un cartel (el que hornea TreeImpostor) y así se ven hasta más allá.
+const BUSHES: Array[String] = ["arbusto_a", "arbusto_b"]
+const BUSH_CARD := 44.0 ## metros a los que la mata pasa a cartel
+const BUSH_REACH := 1.5 ## cuánto más lejos llega que la malla
+
 ## Golpes para voltear un árbol y madera que da.
 const CHOPS := 3
 const WOOD := [3, 6]
@@ -221,10 +226,14 @@ func _detail() -> void:
 				last.visibility_range_end = Atmosphere.max_shadow_reach(shadow) + 32.0
 		else:
 			mid.visibility_range_end = (ranges.z if group[1] == "medio" else ranges.w) * stagger
+			if group[3]:
+				mid.visibility_range_end = maxf(BUSH_CARD, split + 4.0) * stagger
+				group[3].visibility_range_begin = mid.visibility_range_end
+				group[3].visibility_range_end = ranges.z * BUSH_REACH * stagger
 			# La celda se corta por su centro: la planta tiene que irse media celda antes.
 			var end: float = (ranges.z if group[1] == "medio" else ranges.w) - (16.0 if group[1] == "medio" else 11.0)
 			for mmi: MultiMeshInstance3D in [items[0], mid]:
-				_fade_out(mmi.multimesh.mesh, end)
+				_fade_out(mmi.multimesh.mesh, 0.0 if group[3] else end)
 	# Un bloque entra recién cuando todas sus celdas ya son siluetas.
 	for b in _blocks:
 		var block := b[0] as MultiMeshInstance3D
@@ -344,6 +353,14 @@ func _add_species(m: Dictionary, list: PackedFloat32Array, species: String) -> v
 				_distant.append(distant_instance)
 			else:
 				far_mm[cell] = [_batch(holder, lods[2], packed, cls[1], cls[2], false)]
+		elif species in BUSHES and lods[2] != null:
+			var bush := _batch(holder, lods[2], packed, BUSH_CARD, cls[1], false)
+			bush.set_meta(&"especie", species)
+			bush.set_meta(&"fuente", lods[1] if lods[1] != null else lods[0])
+			bush.set_meta(&"datos", packed)
+			bush.set_meta(&"arboles", [])
+			far_mm[cell] = [bush]
+			_distant.append(bush)
 	for cell: Vector2i in near_mm:
 		var items: Array = near_mm[cell]
 		var distant := far_mm[cell][0] as MultiMeshInstance3D if far_mm.has(cell) else null

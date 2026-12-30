@@ -22,7 +22,7 @@ static func bake(src: String, layers: PackedInt32Array) -> TerrainData:
 	var n := (d.size - 1) / CHUNK
 	for cz in n:
 		for cx in n:
-			for lod in 4:
+			for lod in 2: # lo lejano son los bloques de Terrain, que se arman al cargar
 				d.meshes.append(block(d, cx * CHUNK, cz * CHUNK, CHUNK, 1 << lod))
 	return d
 
@@ -77,5 +77,5 @@ static func block(d: TerrainData, ox: int, oz: int, span: int, step: int) -> Arr
 	arrays[Mesh.ARRAY_COLOR] = colors
 	arrays[Mesh.ARRAY_INDEX] = indices
 	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
 	return mesh

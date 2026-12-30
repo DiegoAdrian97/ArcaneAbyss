@@ -18,6 +18,11 @@ uniform float refraccion = 0.03;
 uniform float rugosidad = 0.06;
 uniform float hielo : hint_range(0.0, 1.0) = 0.0;
 
+// ReflejoPlano: la orilla vista desde abajo, HDR lineal. Solo vale en el agua que está a la altura del espejo.
+uniform sampler2D reflejo_tex : filter_linear, repeat_disable;
+uniform float reflejo_y = 0.0;
+uniform float reflejo_fuerza : hint_range(0.0, 1.0) = 0.0;
+
 varying vec3 w_pos;
 
 void vertex() {
@@ -66,5 +71,12 @@ void fragment() {
 	EMISSION = under * mix(vec3(1.0), color_somero * 2.5, clamp(absorb * 1.5, 0.0, 1.0)) * see;
 	ROUGHNESS = mix(mix(rugosidad, 0.18, hielo), 0.7, foam);
 	SPECULAR = 0.55;
+	float espejo = reflejo_fuerza * (1.0 - smoothstep(0.3, 0.9, abs(w_pos.y - reflejo_y))) * (FRONT_FACING ? 1.0 : 0.0) * (1.0 - foam);
+	if (espejo > 0.0) {
+		vec2 muv = clamp(vec2(SCREEN_UV.x, 1.0 - SCREEN_UV.y) + n * mix(0.07, 0.02, hielo), vec2(0.002), vec2(0.998));
+		float brillo = mix(0.03, 1.0, pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 5.0));
+		EMISSION += textureLod(reflejo_tex, muv, 0.0).rgb * brillo * espejo * mix(1.0, 0.7, hielo);
+		SPECULAR *= 1.0 - espejo * 0.85; // el cielo ya viene en el espejo
+	}
 	ALPHA = smoothstep(0.0, 0.06, wd);
 }

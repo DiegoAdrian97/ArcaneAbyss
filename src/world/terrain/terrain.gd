@@ -35,8 +35,7 @@ func build() -> void:
 				for x in range(0, n, level[0]):
 					_piece(TerrainBaker.block(data, x * CHUNK, z * CHUNK, level[0] * CHUNK, level[1]), mat, x, z, level[0], level[2], 0.0)
 	for i in data.meshes.size():
-		if i % 4 < 2:
-			_piece(data.meshes[i], mat, (i / 4) % n, i / 4 / n, 1, NEAR if i % 4 == 1 else 0.0, NEAR if i % 4 == 0 else 0.0)
+		_piece(data.meshes[i], mat, (i / 2) % n, i / 2 / n, 1, NEAR if i % 2 == 1 else 0.0, NEAR if i % 2 == 0 else 0.0)
 	var body := StaticBody3D.new()
 	body.collision_layer = 1
 	body.collision_mask = 0

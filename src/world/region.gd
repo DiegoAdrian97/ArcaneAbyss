@@ -110,6 +110,7 @@ func settle() -> void:
 	_ground_props()
 	if region_id == &"ciudad":
 		split_lots(find_child("BarriosAgujas", true, false))
+	Fachadas.vestir(self)
 	get_viewport().use_occlusion_culling = true
 	if hora >= 0.0:
 		GameSession.world.hour = hora

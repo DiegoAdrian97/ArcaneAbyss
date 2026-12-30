@@ -58,7 +58,7 @@ static func build(poi: Node3D) -> int:
 		arrays[Mesh.ARRAY_NORMAL] = normals
 		arrays[Mesh.ARRAY_COLOR] = colors
 		var mesh := ArrayMesh.new()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
 		mesh.surface_set_material(0, material())
 		var far := MeshInstance3D.new()
 		far.name = "Lejano"
@@ -115,7 +115,7 @@ static func _collect(node: Node, xf: Transform3D, cells: Dictionary, root: bool)
 			places.append(xf * mmi.multimesh.get_instance_transform(i))
 		for i in mesh.get_surface_count():
 			mats.append(mmi.material_override if mmi.material_override else mesh.surface_get_material(i))
-	if mesh != null and not places.is_empty():
+	if mesh != null and not places.is_empty() and not mesh.resource_name.begins_with("adorno_"): # de lejos no se ven
 		var size := mesh.get_aabb().size * xf.basis.get_scale().abs()
 		if maxf(size.x, maxf(size.y, size.z)) >= MIN_SIZE:
 			var at: Vector3 = xf.origin if mi != null else xf * mmi.get_aabb().get_center()

@@ -22,7 +22,7 @@ static func spawn(ctx: Node, shape: StringName, origin: Vector3, facing: Vector3
 	t.duration = maxf(time, 0.05)
 	var m := EnemyFx.material(CODE)
 	m.set_shader_parameter(&"color", col)
-	t.mesh = _build(shape, size, extra)
+	t.mesh = _shape_mesh(shape, size, extra)
 	t.material_override = m
 	t.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var f := Vector3(facing.x, 0.0, facing.z)
@@ -30,6 +30,16 @@ static func spawn(ctx: Node, shape: StringName, origin: Vector3, facing: Vector3
 	t.transform = Transform3D(Basis(Vector3.UP, yaw), origin + Vector3.UP * 0.06)
 	EnemyFx.root_of(ctx).add_child(t)
 	return t
+
+static var _shapes: Dictionary = {} ## [forma, tamaño, ancho] -> malla: los ataques repiten siempre las mismas
+
+static func _shape_mesh(shape: StringName, size: float, extra: float) -> ArrayMesh:
+	var key := [shape, snappedf(size, 0.01), snappedf(extra, 0.01)]
+	if not _shapes.has(key):
+		if _shapes.size() >= 128:
+			_shapes.clear()
+		_shapes[key] = _build(shape, size, extra)
+	return _shapes[key]
 
 static func _build(shape: StringName, size: float, extra: float) -> ArrayMesh:
 	var st := SurfaceTool.new()

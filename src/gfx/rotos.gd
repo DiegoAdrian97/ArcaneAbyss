@@ -32,7 +32,11 @@ static func lugar(holder: Node) -> int:
 	return EnemyFx.CHUNKS_MAX - holder.get_tree().get_node_count_in_group(&"escombros")
 
 static func pedazo(holder: Node, malla: Mesh, exterior: Material, interior: Material, donde: Vector3, base: Basis, escala: float, piso: float, vel: Vector3) -> void:
-	var c := EnemyFx.Chunk.new()
+	var c := EnemyFx.take_cached(holder, &"chunk") as EnemyFx.Chunk
+	var nuevo := c == null
+	if nuevo:
+		c = EnemyFx.Chunk.new()
+	c.life = 2.6
 	c.mesh = malla
 	c.add_to_group(&"escombros")
 	for i in malla.get_surface_count():
@@ -42,8 +46,10 @@ static func pedazo(holder: Node, malla: Mesh, exterior: Material, interior: Mate
 	c.floor_y = piso
 	c.velocity = vel
 	c.spin = Vector3(randf_range(-6, 6), randf_range(-6, 6), randf_range(-6, 6))
-	holder.add_child(c)
+	if nuevo:
+		holder.add_child(c)
 	c.global_position = donde
+	c.reset_physics_interpolation()
 
 ## `xform`: dónde estaba la pieza entera (escala pareja). Devuelve cuántos trozos soltó.
 static func soltar(holder: Node, clase: StringName, xform: Transform3D, exterior: Material, interior: Material, piso: float, empuje := Vector3.ZERO) -> int:

@@ -95,10 +95,10 @@ static func _merge(mesh: Mesh) -> Mesh:
 	arrays[Mesh.ARRAY_TEX_UV2] = layers
 	arrays[Mesh.ARRAY_INDEX] = index
 	var out := ArrayMesh.new()
-	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
 	out.surface_set_material(0, _material)
 	for i in rest:
-		out.add_surface_from_arrays(am.surface_get_primitive_type(i), mesh.surface_get_arrays(i))
+		out.add_surface_from_arrays(am.surface_get_primitive_type(i), mesh.surface_get_arrays(i), [], {}, am.surface_get_format(i) & Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
 		out.surface_set_material(out.get_surface_count() - 1, mesh.surface_get_material(i))
 	return out
 
