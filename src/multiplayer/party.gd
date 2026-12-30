@@ -1,0 +1,202 @@
+extends Node
+## Canal aislado de presencia. Nunca recibe recursos, partidas ni objetos de inventario.
+signal changed
+signal message(id: int, line: String)
+signal marker(id: int, point: Vector3, zone: String)
+
+const VERSION := "0.13.1-presence-1"
+const PORT := 27481
+var members := {}
+var poses := {}
+var status := "Sin conexión"
+var peer: ENetMultiplayerPeer
+var local_id := 0
+var profile := {}
+var deadline := 0
+var pending := {}
+var rates := {}
+var serial := 0
+
+func _ready() -> void:
+	process_mode = PROCESS_MODE_ALWAYS
+	var api := SceneMultiplayer.new()
+	api.server_relay = false
+	api.allow_object_decoding = false
+	get_tree().set_multiplayer(api, get_path())
+	api.connected_to_server.connect(_joined)
+	api.connection_failed.connect(_failed)
+	api.server_disconnected.connect(_lost)
+	api.peer_connected.connect(_connected)
+	api.peer_disconnected.connect(_departed)
+
+func _failed() -> void:
+	stop("No se pudo conectar al anfitrión")
+
+func _lost() -> void:
+	stop("El anfitrión cerró la sesión")
+
+func stop(reason := "Sin conexión") -> void:
+	if peer:
+		multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+		peer.close()
+		peer = null
+	local_id = 0
+	members.clear()
+	poses.clear()
+	pending.clear()
+	rates.clear()
+	serial = 0
+	deadline = 0
+	status = reason
+	changed.emit()
+
+func start(address: String, data: Dictionary, hosting: bool, port := PORT) -> Error:
+	stop()
+	profile = data.duplicate(true)
+	if not _valid(profile) or (not hosting and not address.strip_edges().is_valid_ip_address()):
+		stop("Revisá la IP y el personaje")
+		return ERR_INVALID_PARAMETER
+	peer = ENetMultiplayerPeer.new()
+	var err := peer.create_server(port, 3) if hosting else peer.create_client(address.strip_edges(),port)
+	if err != OK:
+		stop("Error de red: " + error_string(err))
+		return err
+	multiplayer.multiplayer_peer = peer
+	if hosting:
+		local_id = 1
+		members[1] = profile
+		status = "Anfitrión · UDP %d" % port
+	else:
+		status = "Conectando…"
+		deadline = Time.get_ticks_msec() + 10000
+	changed.emit()
+	return OK
+
+func _valid(d: Dictionary) -> bool:
+	return d.size() == 3 and d.get("name") is String and d.get("hero") is String and d.get("level") is int and d.name.length() in range(1,33) and d.hero.length() <= 32 and d.name == d.name.strip_escapes() and d.hero == d.hero.strip_escapes() and d.level >= 1 and d.level <= 100
+
+func _process(_delta: float) -> void:
+	var now := Time.get_ticks_msec()
+	if deadline and now > deadline:
+		stop("Sin respuesta. Revisá versión, dirección y cupo.")
+	for id: int in pending.keys():
+		if pending[id] < now:
+			pending.erase(id)
+			peer.disconnect_peer(id)
+
+func _connected(id: int) -> void:
+	if local_id == 1:
+		pending[id] = Time.get_ticks_msec() + 6000
+
+func _joined() -> void:
+	_hello.rpc_id(1, VERSION, profile)
+
+@rpc("any_peer","call_remote","reliable")
+func _hello(version: String, data: Dictionary) -> void:
+	var id := multiplayer.get_remote_sender_id()
+	if local_id != 1 or not pending.erase(id):
+		return
+	if version != VERSION or not _valid(data) or members.size() >= 4:
+		peer.disconnect_peer(id)
+		return
+	members[id] = data
+	_publish()
+
+func _departed(id: int) -> void:
+	pending.erase(id)
+	if local_id == 1 and members.erase(id):
+		poses.erase(id)
+		rates.erase(id)
+		_publish.call_deferred()
+
+func _publish() -> void:
+	for id: int in members:
+		if id != 1 and peer and peer.get_peer(id) and peer.get_peer(id).get_state() == ENetPacketPeer.STATE_CONNECTED:
+			_roster.rpc_id(id,members)
+	changed.emit()
+
+@rpc("authority","call_remote","reliable")
+func _roster(data: Dictionary) -> void:
+	local_id = multiplayer.get_unique_id()
+	deadline = 0
+	status = "Conectado"
+	members = data
+	for id: int in poses.keys():
+		if not members.has(id):
+			poses.erase(id)
+	changed.emit()
+
+func send_pose(zone: String, pos: Vector3, yaw: float, health: float, motion: int) -> void:
+	if not local_id:
+		return
+	serial += 1
+	var packet := [serial, zone, pos, yaw, health, motion]
+	if local_id == 1:
+		_accept(1, packet)
+	else:
+		_submit.rpc_id(1,packet)
+
+func _allowed(id: int, key: String, ms: int) -> bool:
+	if not members.has(id):
+		return false
+	var now := Time.get_ticks_msec()
+	if not rates.has(id):
+		rates[id] = {}
+	if rates[id].get(key,0) > now:
+		return false
+	rates[id][key] = now + ms
+	return true
+
+@rpc("any_peer","call_remote","unreliable_ordered",1)
+func _submit(packet: Array) -> void:
+	if local_id == 1:
+		_accept(multiplayer.get_remote_sender_id(),packet)
+
+func _accept(id: int, p: Array) -> void:
+	if not _allowed(id,"pose",20) or p.size() != 6:
+		return
+	if not (p[0] is int and p[1] is String and p[2] is Vector3 and p[3] is float and p[4] is float and p[5] is int):
+		return
+	if p[1].length() > 80 or not p[2].is_finite() or p[2].length() > 100000 or not is_finite(p[3]) or not is_finite(p[4]) or p[4] < 0 or p[4] > 1 or p[5] not in [0,1,2,3]:
+		return
+	_receive(id,p)
+	for target: int in members:
+		if target != id and target != 1:
+			_receive.rpc_id(target,id,p)
+
+@rpc("authority","call_remote","unreliable",2)
+func _receive(id: int, packet: Array) -> void:
+	if members.has(id) and (not poses.has(id) or poses[id][0] < packet[0]):
+		poses[id] = packet
+
+func say(line: String) -> void:
+	if local_id == 1:
+		_relay(1,line)
+	elif local_id:
+		_request.rpc_id(1,line)
+
+@rpc("any_peer","call_remote","reliable")
+func _request(line: String) -> void:
+	if local_id == 1:
+		_relay(multiplayer.get_remote_sender_id(),line)
+
+func _relay(id: int,line: String) -> void:
+	if not _allowed(id,"chat",500) or line.length() > 180:
+		return
+	line = line.strip_escapes().strip_edges()
+	if line.is_empty():
+		return
+	if line == "/aqui" and not poses.has(id):
+		return
+	for target: int in members:
+		if target == 1:
+			_line(id,line)
+		else:
+			_line.rpc_id(target,id,line)
+
+@rpc("authority","call_remote","reliable")
+func _line(id: int,line: String) -> void:
+	if line == "/aqui" and poses.has(id):
+		marker.emit(id, poses[id][2], poses[id][1])
+	elif members.has(id):
+		message.emit(id,line)
