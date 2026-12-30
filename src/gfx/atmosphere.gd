@@ -9,6 +9,7 @@ signal trueno(distancia: float) ## metres; AudioService delays the thunder by di
 const ROOF_AMBIENT := Color(0.62, 0.56, 0.5)
 const ROOF_REACH := 12.0 ## rayo hacia arriba
 const WALL_REACH := 8.0
+const HALO := 2.6 ## cuánto enciende la niebla cada farol o antorcha
 const HOURS_PER_SECOND := 24.0 / (24.0 * 60.0)
 ## nubes, fog mult, volumetric mult, sun mult, rain, snow, ash, wetness, wind add, lightning
 const WEATHER: Dictionary = {
@@ -33,6 +34,8 @@ var sun: DirectionalLight3D
 var moon: DirectionalLight3D
 
 var _sky_mat: ShaderMaterial
+var _rayos: RayosSol
+var _halos := 0.0
 var _post_mat: ShaderMaterial
 var _flash_light: DirectionalLight3D
 var _w: PackedFloat32Array
@@ -397,7 +400,17 @@ func _update(delta: float) -> void:
 	env.volumetric_fog_albedo = region.volumetrica_albedo
 	env.volumetric_fog_emission = region.volumetrica_emision if indoor else fog * 0.012
 	env.tonemap_exposure = region.exposicion * lerpf(1.2, 1.0, 1.0 if indoor else smoothstep(0.1, 0.45, elev)) * (1.0 + 0.22 * _adapt)
-	env.volumetric_fog_density *= lerpf(1.0, 0.15, _roof)
+	# Bajo techo el aire es fino y sin luz propia: solo se ve el haz que entra por la ventana.
+	env.volumetric_fog_density *= lerpf(1.0, 0.4, _roof)
+	env.volumetric_fog_emission *= 1.0 - _roof
+	env.volumetric_fog_ambient_inject = 0.3 if indoor else lerpf(0.16, 0.03, _roof)
+	sun.light_volumetric_fog_energy = energia_en_niebla(elev, _roof)
+	moon.light_volumetric_fog_energy = lerpf(2.2, 3.0, _roof)
+	_encender_halos(delta)
+	var de_noche := elev < -0.02
+	_rayos.actualizar(cam, moon_dir if de_noche else sun_dir, region.luna_color if de_noche else sun_color,
+		0.0 if indoor else (0.14 * night * (1.0 - overcast) * (1.0 - _roof) if de_noche else RayosSol.fuerza_sol(elev, overcast, _roof) * (1.0 - eclipse)),
+		_muestras_rayos())
 	if not indoor:
 		env.fog_density *= lerpf(1.0, 0.08, _roof) # _niebla_exterior la repone en 1 cada cuadro
 
@@ -491,6 +504,31 @@ func _niebla_exterior(corte: float, alto: float, color: Color) -> void:
 static func _curva(densidad: float, r: float, fin: float) -> float:
 	var f := clampf(1.0 - exp(-r * densidad), 0.0001, 0.999)
 	return log(f) / log(smoothstep(0.0, fin, r))
+
+
+## Cuánto pesa el sol en la niebla volumétrica: haces marcados al amanecer y al atardecer, suaves al mediodía,
+## y más fuertes entrando a una casa (ahí el aire es más fino).
+static func energia_en_niebla(elevacion: float, techo: float) -> float:
+	return lerpf(lerpf(2.6, 1.5, smoothstep(0.15, 0.65, elevacion)), 4.0, techo)
+
+
+func _muestras_rayos() -> int:
+	var quality := get_node_or_null(^"/root/GfxQuality")
+	if quality == null or not bool(quality.call(&"get_value", "rayos_sol")):
+		return 0
+	return int(quality.call(&"get_value", "rayos_num"))
+
+
+## Faroles y antorchas nuevos (las regiones se cargan de a poco) reciben su halo. Lo que ya trae valor propio no se toca.
+func _encender_halos(delta: float) -> void:
+	_halos -= delta
+	if _halos > 0.0:
+		return
+	_halos = 1.0
+	for n: Node in get_tree().get_nodes_in_group(&"antorchas"):
+		var l := n as OmniLight3D
+		if l != null and l.light_volumetric_fog_energy == 1.0:
+			l.light_volumetric_fog_energy = HALO
 
 
 static func adapt_step(adapt: float, roof: float, delta: float) -> float:
@@ -597,7 +635,7 @@ func _build_nodes() -> void:
 	env.fog_enabled = true
 	env.fog_aerial_perspective = 0.3
 	env.fog_sky_affect = 0.12
-	env.volumetric_fog_anisotropy = 0.55
+	env.volumetric_fog_anisotropy = 0.6
 	env.volumetric_fog_length = 56.0
 	env.volumetric_fog_sky_affect = 0.0
 	env.volumetric_fog_ambient_inject = 0.3
@@ -618,6 +656,8 @@ func _build_nodes() -> void:
 	moon.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	sun.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	_flash_light = _directional()
+	_rayos = RayosSol.new()
+	add_child(_rayos)
 	_flash_light.light_color = Color(0.7, 0.75, 1.0)
 	_flash_light.shadow_enabled = false
 	_flash_light.visible = false

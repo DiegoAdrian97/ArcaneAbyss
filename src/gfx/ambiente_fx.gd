@@ -133,7 +133,7 @@ func _place_shafts(here: Vector3) -> void:
 				var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + flat * 7.0, 1))
 				if not hit.is_empty():
 					spots.append((hit.position as Vector3) - flat * 0.25 + Vector3.UP * 0.35 - up * 1.6)
-		else:
+		elif not atmosfera.env.volumetric_fog_enabled: # con luz volumétrica los haces entre los árboles son de verdad
 			var trees := Vegetation.trees_near(get_tree(), here, 1)
 			trees.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_squared_to(here) < b.distance_squared_to(here))
 			for t in trees:

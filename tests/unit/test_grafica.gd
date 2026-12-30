@@ -23,8 +23,9 @@ func test_supervisor_order_and_recovery() -> void:
 				order.append(key)
 		if res_at < 0 and float(q.get(&"scale")) < scale:
 			res_at = order.size()
-	eq(",".join(order.slice(0, 6)), "particulas,sombra_tam,sombra_dist,vol_tam,volumetrica,lod", "orden pedido")
-	eq(res_at, 6, "la resolución recién después")
+	eq(",".join(order.slice(0, 5)), "particulas,sombra_tam,sombra_dist,vol_tam,lod", "orden pedido")
+	eq(order.back(), "volumetrica", "la luz volumétrica es lo último que se apaga")
+	eq(res_at, 5, "la resolución recién después")
 	eq(snappedf(q.get(&"scale"), 0.01), 0.6, "llega al mínimo")
 	ok(order.size() > 6, "sigue con la lista vieja")
 	var back: Array[String] = []
@@ -40,7 +41,7 @@ func test_supervisor_order_and_recovery() -> void:
 			res_back = back.size()
 	order.reverse()
 	eq(",".join(back), ",".join(order), "recupera en orden inverso")
-	eq(res_back, order.size() - 6, "la resolución vuelve antes que lo primero sacado")
+	eq(res_back, order.size() - 5, "la resolución vuelve antes que lo primero sacado")
 	eq(float(q.call(&"get_value", "sombra_dist")), 70.0, "vuelve al valor real")
 
 func test_eye_adapts_slower_leaving() -> void:

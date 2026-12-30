@@ -178,6 +178,7 @@ func _desglose(segundos: float) -> void:
 		"sin pasto": [ver.bind(pasto, false), ver.bind(pasto, true)],
 		"sin ssao": [func() -> void: aire.env.ssao_enabled = false, func() -> void: aire.env.ssao_enabled = true],
 		"sin volumetrica": [func() -> void: aire.env.volumetric_fog_enabled = false, func() -> void: aire.env.volumetric_fog_enabled = true],
+		"sin rayos de sol": [func() -> void: aire._rayos.layers = 0, func() -> void: aire._rayos.layers = RayosSol.CAPA],
 		"sin fsr2": [func() -> void: get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR, func() -> void: get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2],
 	}
 	for v: String in ["bosque", "fractura"]:

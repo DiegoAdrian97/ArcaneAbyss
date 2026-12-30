@@ -3,7 +3,7 @@ extends UiScreen
 
 const TABS := [["video", "Video"], ["audio", "Audio"], ["controles", "Controles"], ["accesibilidad", "Accesibilidad"], ["juego", "Juego"]]
 const EFFECTS := {"ssao": "Oclusión ambiental", "ssil": "Luz indirecta en pantalla", "ssr": "Reflejos en pantalla",
-	"sdfgi": "Iluminación global", "volumetrica": "Niebla volumétrica", "glow": "Resplandor", "contacto": "Sombras de contacto"}
+	"sdfgi": "Iluminación global", "volumetrica": "Luz volumétrica", "rayos_sol": "Rayos de sol", "glow": "Resplandor", "contacto": "Sombras de contacto"}
 const DIFFICULTY := [["historia", "Historia"], ["normal", "Normal"], ["dificil", "Difícil"], ["pesadilla", "Pesadilla"]]
 
 var tab := "video"

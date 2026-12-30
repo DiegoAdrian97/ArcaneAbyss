@@ -68,6 +68,7 @@ func _place(zone: Node3D) -> void:
 		var fresh := ReflectionProbe.new()
 		fresh.update_mode = ReflectionProbe.UPDATE_ONCE
 		fresh.interior = true
+		fresh.cull_mask &= ~RayosSol.CAPA
 		fresh.box_projection = true
 		fresh.enable_shadows = false
 		fresh.ambient_mode = ReflectionProbe.AMBIENT_DISABLED # no cambia la luz, solo el reflejo
