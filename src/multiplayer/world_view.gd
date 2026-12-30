@@ -73,6 +73,7 @@ func _suspend() -> void:
 		if not hidden.has(key):
 			hidden[key] = [e,e.visible,e.process_mode]
 			e.hide()
+			e.combatant.set_meta("coop_suspended",true)
 			e.process_mode = Node.PROCESS_MODE_DISABLED
 	for key: int in hidden.keys():
 		if not nearby.has(key):
@@ -82,6 +83,7 @@ func _restore(key: int) -> void:
 	var saved: Array = hidden[key]
 	hidden.erase(key)
 	if is_instance_valid(saved[0]):
+		saved[0].combatant.remove_meta("coop_suspended")
 		saved[0].visible = saved[1]
 		saved[0].process_mode = saved[2]
 

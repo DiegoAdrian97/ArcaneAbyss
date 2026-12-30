@@ -65,7 +65,7 @@ func _weave_kind(hit: HitInfo) -> int:
 func resolve(hit: HitInfo) -> HitResult:
 	var r := HitResult.new()
 	var t := hit.target
-	if not _ok(t) or t.dead or t.benchmark_protected:
+	if not _ok(t) or t.dead or t.benchmark_protected or t.has_meta("coop_suspended"):
 		return r
 	var s: Combatant = hit.source if _ok(hit.source) else null
 	var dot := hit.tags.has(&"dot")

@@ -47,3 +47,5 @@ signal screen_shake(strength: float, seconds: float)
 signal hit_stop(ms: int)
 signal screen_flash(color: Color, strength: float)
 signal tutorial_hint(id: StringName)
+
+signal basic_released(kind: String)

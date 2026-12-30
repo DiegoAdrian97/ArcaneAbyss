@@ -1,6 +1,6 @@
 # Cooperativo de Arcane Abyss
 
-Rama codex/cooperativo basada en e0188fe (0.13.1). Prototipo para redes de confianza, sin autenticación ni cifrado. No exponer el puerto públicamente. No es todavía una campaña compartida.
+Rama codex/cooperativo basada en e0188fe (0.13.1). Prototipo de combate para redes de confianza, sin autenticación ni cifrado. No exponer el puerto públicamente. No es todavía una campaña compartida. Ver instrucciones de combat-3 al final.
 
 ## Probar
 
@@ -19,10 +19,20 @@ Con la misma revisión en ambos equipos, cargar personajes por separado en el mi
 - [ ] Viaje, monturas, mazmorras, jefes y contenido de grupo. Coordinar con Claude antes de cambiar jefes.
 - [ ] Salas autenticadas, invitaciones, relay, reingreso, moderación y pruebas de pérdida de paquetes. No publicar como multijugador completo antes de validar.
 
-## Mundo compartido · primera etapa
+## Mundo compartido · primera etapa (histórico, reemplazado por combat-3)
 
 - [x] Protocolo world-2. Ambos equipos deben usar esta revisión. Pausa → Cooperativo → Unirme → Observar enemigos del anfitrión. Vista opcional sin interacción. Para volver al combate local elegí Volver a enemigos locales.
 - [x] El anfitrión envía hasta ocho muestras por segundo de enemigos comunes visibles en un radio de 80 m. Solo reciben la vista invitados en su región a 40 m o menos. Identidad de instancia válida durante la sesión, especie, variación, transformación, vida y clip de animación. Se retiran las réplicas ausentes. Los jefes se mantienen locales.
 - [x] Mientras hay datos vigentes se suspenden y ocultan los enemigos locales de ese radio. Se recuperan al salir de la región, desconectarse, cancelar la vista o pasar 1,2 s sin una muestra válida. Con más de 128 enemigos se interrumpe el envío en lugar de recortar el grupo.
 - [x] bash world_test.sh en Godot 4.8 con dos procesos ENet y modelos simulados. Prueba alta, interpolación, vida, baja, restauración y exclusión de jefes. bash run_isolated.sh para grupo de cuatro.
 - [ ] Validar con recursos reales. El ID de instancia no persiste al recargar. Verificar señales, selección de objetivo, colisiones, animaciones, carga de modelos y tráfico en zonas densas. No hay simulación de combate compartido ni sincronización de hora, clima, misiones o guardado. No usar para una campaña.
+
+## Combate compartido experimental · combat-3
+
+Ambos equipos necesitan esta revisión. En una red privada de confianza, el anfitrión crea el grupo y el invitado se une desde Pausa → Cooperativo. En la misma región exterior y a menos de 40 m, elegir **Combatir juntos**. Esperar el HUD de combate compartido. Probar en partidas de prueba con respaldo, ya que el anfitrión puede matar enemigos y cambiar su mundo.
+
+- [x] Mensajes de ataque con ID creciente y puntería. El anfitrión determina blancos, alcance, línea de visión, cadencia, presupuesto de recurso y daño de invitados. Las acciones propias del anfitrión solo se retransmiten para presentación. El invitado protege sus enemigos suspendidos contra daño local.
+- [x] Golpes ligeros/pesados, arco, magia básica, técnicas ofensivas de proyectil, rayo y área. Réplicas visuales simplificadas y números de daño. Escudos solo visuales en remoto.
+- [x] bash world_test.sh ejecuta dos procesos Godot con dobles de catálogo y combatiente. Verifica daño único, repetición, dirección inválida, pared, proyectil, rayo, área, cuerpo a cuerpo, salud del invitado local sin tocar y limpieza por región. bash run_isolated.sh prueba cuatro participantes.
+- [ ] Validar el proyecto completo y cada clase en dos equipos. Protocolo experimental de confianza. El perfil y la posición vienen del cliente. Se normaliza el nivel al menor entre invitado y anfitrión, con atributos base y reserva simplificada. No replica atributos de equipo, pasivas, especialización ni el coste exacto de cada clase. Los impactos remotos llevan peer_id, sin Combatant de origen. No hay paridad de críticos, absorción, duración, rebotes, múltiples proyectiles, combos, definitivas, curas ni trayectorias complejas. El disparo local puede diferir del resultado autoritativo.
+- [ ] Siguiente etapa: contexto y cuerpo de combate por participante, amenazas y ataques enemigos a invitados, sincronizar salud y recursos reales, atribución de bajas y loot. Mantener a Claude al tanto antes de cambiar jefes.

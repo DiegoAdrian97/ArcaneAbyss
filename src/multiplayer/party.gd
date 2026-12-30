@@ -4,7 +4,7 @@ signal changed
 signal message(id: int, line: String)
 signal marker(id: int, point: Vector3, zone: String)
 
-const VERSION := "0.13.1-world-2"
+const VERSION := "0.13.1-combat-3"
 const PORT := 27481
 var members := {}
 var poses := {}
@@ -43,6 +43,9 @@ func stop(reason := "Sin conexión") -> void:
 	local_id = 0
 	members.clear()
 	viewers.clear()
+	request_ids.clear()
+	pose_time.clear()
+	action_id = 0
 	viewing = false
 	last_frame = 0
 	frame_no = 0
@@ -115,6 +118,8 @@ func _hello(version: String, data: Dictionary) -> void:
 	_publish()
 
 func _departed(id: int) -> void:
+	request_ids.erase(id)
+	pose_time.erase(id)
 	viewers.erase(id)
 	pending.erase(id)
 	if local_id == 1 and members.erase(id):
@@ -175,6 +180,7 @@ func _accept(id: int, p: Array) -> void:
 	if p[1].length() > 80 or not p[2].is_finite() or p[2].length() > 100000 or not is_finite(p[3]) or not is_finite(p[4]) or p[4] < 0 or p[4] > 1 or p[5] not in [0,1,2,3]:
 		return
 	_receive(id,p)
+	pose_time[id] = Time.get_ticks_msec()
 	for target: int in members:
 		if target != id and target != 1:
 			_receive.rpc_id(target,id,p)
@@ -270,3 +276,44 @@ func _world(sequence: int, region: String, center: Vector3, rows: Array) -> void
 		return
 	last_frame = sequence
 	world_frame.emit(sequence,region,center,rows)
+
+signal action_requested(id: int, key: String, direction: Vector3)
+signal combat_fx(owner_id: int, zone: String, kind: String, start: Vector3, end: Vector3, tint: Color, seconds: float, amount: float)
+var request_ids := {}
+var pose_time := {}
+var action_id := 0
+
+func request_action(key: String, direction: Vector3) -> void:
+	if viewing and local_id > 1:
+		action_id += 1
+		_action.rpc_id(1,action_id,key,direction)
+
+func in_encounter(id: int, zone: String) -> bool:
+	if zone.is_empty() or not viewers.has(id) or not poses.has(id) or not poses.has(1):
+		return false
+	var p: Array = poses[id]
+	return p[1] == zone and poses[1][1] == zone and p[4] > 0 and p[2].distance_squared_to(poses[1][2]) <= 1600 and Time.get_ticks_msec() - int(pose_time.get(id,-2000)) < 800
+
+@rpc("any_peer","call_remote","reliable",4)
+func _action(seq: int,key: String,direction: Vector3) -> void:
+	var id := multiplayer.get_remote_sender_id()
+	if local_id != 1 or not viewers.has(id) or seq <= request_ids.get(id,0):
+		return
+	request_ids[id] = seq
+	if not _allowed(id,"attack",70) or key.length() > 96 or not direction.is_finite() or absf(direction.length_squared()-1.0) > 0.02:
+		return
+	action_requested.emit(id,key,direction.normalized())
+
+func effect(who: int,zone: String,kind: String,a: Vector3,b: Vector3,tint: Color,seconds: float,amount := 0.0) -> void:
+	if local_id != 1:
+		return
+	if who != 1:
+		combat_fx.emit(who,zone,kind,a,b,tint,seconds,amount)
+	for id: int in viewers:
+		if in_encounter(id,zone) and (id != who or kind == "impact"):
+			_fx.rpc_id(id,who,zone,kind,a,b,tint,seconds,amount)
+
+@rpc("authority","call_remote","reliable",5)
+func _fx(who: int,zone: String,kind: String,a: Vector3,b: Vector3,tint: Color,seconds: float,amount: float) -> void:
+	if viewing and a.is_finite() and b.is_finite() and is_finite(seconds) and seconds > 0 and seconds <= 6:
+		combat_fx.emit(who,zone,kind,a,b,tint,seconds,amount)

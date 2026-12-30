@@ -317,6 +317,7 @@ func _advance_swing(cmd: PlayerCommand, released: int) -> void:
 		return
 	if _t >= windup and _sweep_p < 1.0:
 		if _sweep_p == 0.0:
+			EventBus.basic_released.emit("heavy" if heavy else "light")
 			player.viewmodel.set_trail(true)
 			AudioService.play(StringName("espada_swing_%d" % (3 if heavy else combo + 1)))
 		var p := clampf((_t - windup) / active, 0.001, 1.0)
@@ -532,6 +533,7 @@ func _release_arrow() -> void:
 	var full := draw >= 0.999
 	var tired := not player.combatant.spend_stamina(8.0)
 	var holder := SpellVfx.effects_root()
+	EventBus.basic_released.emit("arrow")
 	var arrow := ArrowProjectile.take(holder)
 	arrow.source = player.combatant
 	arrow.damage = player.combatant.stats.get_stat(&"dano_arma") * lerpf(0.35, 1.2 if full else 1.0, draw) * (0.7 if tired else 1.0)

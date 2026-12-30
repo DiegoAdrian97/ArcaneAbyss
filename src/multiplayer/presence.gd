@@ -3,6 +3,7 @@ extends Node
 const Party = preload("res://src/multiplayer/party.gd")
 var net := Party.new()
 var shared := preload("res://src/multiplayer/world_view.gd").new()
+var battle := preload("res://src/multiplayer/combat.gd").new()
 var actors := {}
 var marks := {}
 var history := PackedStringArray()
@@ -19,6 +20,8 @@ func _ready() -> void:
 	add_child(net)
 	add_child(shared)
 	shared.bind(net)
+	add_child(battle)
+	battle.bind(net,shared)
 	net.changed.connect(_changed)
 	net.message.connect(_message)
 	net.marker.connect(_mark)
@@ -179,5 +182,5 @@ func _update_hud(player: Player) -> void:
 			where += " · %d%% vida" % roundi(p[4]*100)
 		rows.append("%s · Nv. %d · %s\n%s" % [d.name,d.level,d.hero,where])
 	if net.viewing:
-		rows.push_front("Observando enemigos · sin combate" if shared.expires else "Vista local · acercate al anfitrión (40 m)")
+		rows.push_front("Combate compartido · prueba" if shared.expires else "Vista local · acercate al anfitrión (40 m)")
 	hud.text = "\n\n".join(rows)
