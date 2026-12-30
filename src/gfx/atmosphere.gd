@@ -584,6 +584,8 @@ func _update_post(delta: float, player: Node3D) -> void:
 		if combatant != null and combatant.has_method(&"max_health"):
 			set_health_ratio(float(combatant.get("health")) / maxf(float(combatant.call(&"max_health")), 1.0))
 			set_curse(1.0 if combatant.call(&"has_status", &"maldito") else 0.0)
+	var hero := player as Player
+	_post_mat.set_shader_parameter(&"sigilo", hero.velo.cantidad if hero != null and hero.velo != null else 0.0)
 	_damage = move_toward(_damage, 0.0, delta * 2.2)
 	_hurt = move_toward(_hurt, 0.0, delta * 3.2)
 	_post_mat.set_shader_parameter(&"dano", _hurt)

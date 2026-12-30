@@ -86,6 +86,7 @@ var _tick_look := Vector2.ZERO
 var _looked := 0.0
 var _walked := 0.0
 
+var velo: VeloSigilo ## aspecto de fantasma en sigilo
 @onready var combatant: Combatant = $Combatant
 @onready var head: PlayerCamera = $Head
 @onready var viewmodel: Viewmodel = $Viewmodel
@@ -109,6 +110,8 @@ func _ready() -> void:
 	add_child(riding)
 	add_child(preload("res://src/player/local_duo.gd").new())
 	add_child(Breath.new())
+	velo = VeloSigilo.new(self)
+	add_child(velo)
 	# Lo que se puede usar cambia al subir y al bajar: el cartel se vuelve a escribir.
 	riding.mounted.connect(func(_id: StringName) -> void: interactor.refocus())
 	riding.dismounted.connect(interactor.refocus)

@@ -38,7 +38,7 @@ void fragment() {
 	float a = t.a * hebras * (1.0 + max(lod, 0.0) * 0.2);
 	// El borde ocupa siempre alrededor de un píxel, de cerca y de lejos.
 	float ancho = clamp(fwidth(a) * 1.3, 0.05, 0.5);
-	ALPHA = smoothstep(recorte - ancho, recorte + ancho * 0.7, a);
+	ALPHA *= smoothstep(recorte - ancho, recorte + ancho * 0.7, a);
 	vec3 c = mix(color_raiz, color_punta, COLOR.r * COLOR.r);
 	c = mix(c, vec3(0.26, 0.245, 0.23), step(t.g, canas * 0.9) * step(0.001, canas));
 	// En un pelo claro la misma diferencia entre hebras se ve como rayas: cuanto más claro, menos contraste.
