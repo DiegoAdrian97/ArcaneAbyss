@@ -1,0 +1,177 @@
+extends Node
+
+const Party = preload("res://src/multiplayer/party.gd")
+var net := Party.new()
+var actors := {}
+var marks := {}
+var history := PackedStringArray()
+var hud := Label.new()
+var elapsed := 0.0
+var zone := ""
+var slot := -1
+var refresh := 0.0
+const SLOTS := [&"cabeza",&"torso",&"manos",&"piernas",&"botas",&"arma_principal",&"arma_secundaria"]
+
+func _ready() -> void:
+	process_mode = PROCESS_MODE_ALWAYS
+	net.name = "Party"
+	add_child(net)
+	net.changed.connect(_changed)
+	net.message.connect(_message)
+	net.marker.connect(_mark)
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	layer.add_child(hud)
+	hud.position = Vector2(32,170)
+	hud.add_theme_font_size_override("font_size",20)
+	hud.add_theme_constant_override("outline_size",6)
+	hud.add_theme_color_override("font_outline_color",Color.BLACK)
+	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func begin(hosting: bool,address: String) -> void:
+	slot = GameSession.slot
+	net.start(address,_profile(),hosting)
+
+func _profile() -> Dictionary:
+	var c := GameSession.character
+	var gear := []
+	for key: StringName in SLOTS:
+		var item: ItemInstance = c.equipment.get(key)
+		if item and String(item.base_id).is_valid_identifier():
+			gear.append([String(key),String(item.base_id),String(item.rarity)])
+	return {"gear":gear,"name":String(c.name).strip_escapes().left(32),"level":c.level,"hero":String(c.hero_class)}
+
+func _dress(body: PlayerBody, gear: Array) -> void:
+	var equipment := {}
+	for row: Array in gear:
+		if row[0] not in SLOTS or not InventoryService.RARITY_ORDER.has(row[2]):
+			continue
+		var d := Database.get_def(&"item",StringName(row[1])) as ItemDefinition
+		if not d or (d.slot != row[0] and not (row[0] == "arma_secundaria" and d.slot == &"arma_principal")):
+			continue
+		var item := ItemInstance.new()
+		item.base_id = StringName(row[1])
+		item.rarity = StringName(row[2])
+		equipment[StringName(row[0])] = item
+	body.show_weapons(true)
+	body.dress(equipment)
+	body.set_meta("gear",gear)
+
+func _changed() -> void:
+	if not net.peer:
+		history.clear()
+		hud.text = ""
+	for id: int in actors.keys():
+		if not net.members.has(id):
+			_remove(actors,id)
+		elif actors[id].get_meta("gear") != net.members[id].gear:
+			_dress(actors[id],net.members[id].gear)
+	for id: int in marks.keys():
+		if not net.members.has(id):
+			_remove(marks,id)
+
+func _message(id: int, line: String) -> void:
+	var text := "%s · %s" % [net.members[id].name,line]
+	history.append(text)
+	if history.size() > 12:
+		history.remove_at(0)
+	EventBus.toast.emit(text, &"info")
+
+func _remove(bucket: Dictionary,id: int) -> void:
+	if is_instance_valid(bucket.get(id)):
+		bucket[id].queue_free()
+	bucket.erase(id)
+
+func _label(parent: Node,caption: String) -> Label3D:
+	var tag := Label3D.new()
+	tag.text = caption
+	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	tag.modulate = Color("7ce8db")
+	tag.position.y = 2.25
+	tag.visibility_range_end = 65.0
+	parent.add_child(tag)
+	return tag
+
+func _mark(id: int, point: Vector3, region: String) -> void:
+	if region != zone or zone.is_empty() or not net.members.has(id):
+		return
+	_remove(marks,id)
+	var tag := _label(self,"◆ " + String(net.members[id].name))
+	marks[id] = tag
+	tag.global_position = point + Vector3.UP * 3
+	tag.visibility_range_end = 500
+	tag.fixed_size = true
+	tag.pixel_size = 0.001
+	await get_tree().create_timer(12).timeout
+	if is_instance_valid(tag) and marks.get(id) == tag:
+		_remove(marks,id)
+
+func _process(delta: float) -> void:
+	if not net.peer:
+		return
+	if slot != GameSession.slot or not GameSession.character or (get_tree().current_scene and get_tree().current_scene.scene_file_path == SceneRouter.MENU):
+		net.stop()
+		return
+	if not net.local_id:
+		return
+	var player := GameSession.player as Player
+	var region := ""
+	if is_instance_valid(player) and player.is_inside_tree() and not SceneRouter.busy and not Expedition.active():
+		region = String(GameSession.world.region)
+	if region != zone:
+		zone = region
+		for id: int in actors.keys():
+			_remove(actors,id)
+		for id: int in marks.keys():
+			_remove(marks,id)
+	refresh += delta
+	if refresh > 1.0:
+		refresh = 0
+		net.update_profile(_profile())
+	elapsed += delta
+	if elapsed >= 0.05:
+		elapsed = 0
+		if zone.is_empty():
+			net.send_pose("",Vector3.ZERO,0.0,0.0,0)
+		else:
+			var speed := player.velocity.length()
+			var motion := 3 if not player.is_on_floor() else (2 if speed > 2.3 else (1 if speed > 0.2 else 0))
+			var hp := clampf(player.combatant.health / maxf(1,player.combatant.max_health()),0,1)
+			net.send_pose(zone,player.global_position,player.body.global_rotation.y,hp,motion)
+		_update_hud(player)
+	for id: int in net.poses:
+		if id == net.local_id:
+			continue
+		var packet: Array = net.poses[id]
+		if zone.is_empty() or packet[1] != zone or packet[4] <= 0:
+			_remove(actors,id)
+			continue
+		var body: PlayerBody = actors.get(id)
+		var target: Vector3 = packet[2]
+		if not body:
+			body = PlayerBody.new()
+			add_child(body)
+			_dress(body,net.members[id].gear)
+			_label(body,net.members[id].name)
+			actors[id] = body
+			body.global_position = target
+			body.rotation.y = packet[3]
+		var weight := 1.0 - exp(-18.0 * delta)
+		body.global_position = target if body.global_position.distance_to(target) > 6 else body.global_position.lerp(target,weight)
+		body.rotation.y = lerp_angle(body.rotation.y,packet[3],weight)
+		body.play([&"idle",&"walk",&"run",&"jump"][packet[5]])
+
+func _update_hud(player: Player) -> void:
+	hud.visible = not UiManager.is_open() and not zone.is_empty()
+	var rows := PackedStringArray()
+	for id: int in net.members:
+		if id == net.local_id:
+			continue
+		var d: Dictionary = net.members[id]
+		var p: Array = net.poses.get(id,[])
+		var where := "En tránsito"
+		if p and p[1] != "":
+			where = "%d m" % player.global_position.distance_to(p[2]) if zone == p[1] else str(p[1])
+			where += " · %d%% vida" % roundi(p[4]*100)
+		rows.append("%s · Nv. %d · %s\n%s" % [d.name,d.level,d.hero,where])
+	hud.text = "\n\n".join(rows)

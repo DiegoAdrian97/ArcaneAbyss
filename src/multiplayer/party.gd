@@ -73,7 +73,15 @@ func start(address: String, data: Dictionary, hosting: bool, port := PORT) -> Er
 	return OK
 
 func _valid(d: Dictionary) -> bool:
-	return d.size() == 3 and d.get("name") is String and d.get("hero") is String and d.get("level") is int and d.name.length() in range(1,33) and d.hero.length() <= 32 and d.name == d.name.strip_escapes() and d.hero == d.hero.strip_escapes() and d.level >= 1 and d.level <= 100
+	if d.size() != 4 or not d.get("gear") is Array or d.gear.size() > 7:
+		return false
+	for piece: Variant in d.gear:
+		if not piece is Array or piece.size() != 3:
+			return false
+		for v: Variant in piece:
+			if not v is String or v.length() > 96 or not v.is_valid_identifier():
+				return false
+	return d.get("name") is String and d.get("hero") is String and d.get("level") is int and not d.name.is_empty() and d.name.length() <= 32 and d.hero.length() <= 32 and d.name == d.name.strip_escapes() and d.hero == d.hero.strip_escapes() and d.level >= 1 and d.level <= 100
 
 func _process(_delta: float) -> void:
 	var now := Time.get_ticks_msec()
@@ -121,6 +129,7 @@ func _roster(data: Dictionary) -> void:
 	deadline = 0
 	status = "Conectado"
 	members = data
+	profile = members[local_id]
 	for id: int in poses.keys():
 		if not members.has(id):
 			poses.erase(id)
@@ -200,3 +209,20 @@ func _line(id: int,line: String) -> void:
 		marker.emit(id, poses[id][2], poses[id][1])
 	elif members.has(id):
 		message.emit(id,line)
+
+func update_profile(data: Dictionary) -> void:
+	if not local_id or data == profile or not _valid(data):
+		return
+	if local_id == 1:
+		profile = data
+		members[1] = data
+		_publish()
+	else:
+		_change.rpc_id(1,data)
+
+@rpc("any_peer","call_remote","reliable")
+func _change(data: Dictionary) -> void:
+	var id := multiplayer.get_remote_sender_id()
+	if local_id == 1 and _allowed(id,"profile",350) and _valid(data):
+		members[id] = data
+		_publish()

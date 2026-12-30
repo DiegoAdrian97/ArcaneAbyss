@@ -1,0 +1,20 @@
+# Cooperativo de Arcane Abyss
+
+Rama codex/cooperativo basada en e0188fe (0.13.1). Prototipo para redes de confianza, sin autenticación ni cifrado. No exponer el puerto públicamente. No es todavía una campaña compartida.
+
+## Probar
+
+Con la misma revisión en ambos equipos, cargar personajes por separado en el mismo lugar de la misma región exterior. Esc → Cooperativo · Prueba → Crear grupo. En el otro equipo, ingresar la IP privada del anfitrión y elegir Unirme (UDP 27481). Volver al juego. Para chat o marcar posición abrir el mismo panel. Al volver al menú se abandona el grupo. Las expediciones quedan aisladas. No compartir una misma carpeta de partidas entre instancias.
+
+## Checklist
+
+- [x] ENet aislado, anfitrión y tres invitados, límite de versión y validación básica de mensajes.
+- [x] Prueba local con cuatro procesos Godot 4.8, chat, posiciones y desconexión simultánea. Ejecutar bash run_isolated.sh con godot en PATH.
+- [x] Integración inicial de Pausa, HUD, distancia, vida, marcas, cuerpo remoto interpolado y equipo visual por identificadores. Probada con dobles de servicios, pendiente validar en el juego completo.
+- [ ] Verificar en Windows y Mac con dos partidas, cambio de región, monturas, rostro, reconexión y rendimiento.
+- [ ] Extraer PlayerContext de GameSession. Resolver jugador por ID en CombatResolver, InventoryService y QuestService. Mantener modo offline. No usar perfiles visuales como autoridad de combate.
+- [ ] Instanciar mundo del anfitrión y replicar entidades con ID estable, altas, bajas, interés por regiones, reloj y clima. Suspender simulación de enemigos del invitado antes de habilitar daño compartido.
+- [ ] Validar movimiento, acciones, alcance, recursos y tiempos en anfitrión. Predicción y corrección, animaciones de habilidades, proyectiles, amenaza, escalado, derribo, curas, sinergias y definitivas.
+- [ ] Separar guardado de mundo y personaje, respaldo, transacciones de loot, misiones compatibles, decisiones, comercio y recuperación ante caídas.
+- [ ] Viaje, monturas, mazmorras, jefes y contenido de grupo. Coordinar con Claude antes de cambiar jefes.
+- [ ] Salas autenticadas, invitaciones, relay, reingreso, moderación y pruebas de pérdida de paquetes. No publicar como multijugador completo antes de validar.

@@ -16,11 +16,14 @@ func _begin() -> void:
 	var who := OS.get_cmdline_user_args()[0]
 	hosting = who == "host"
 	net.message.connect(func(_id: int, line: String): chat = chat or line == "Hola")
-	if net.start("127.0.0.1",{"name":who,"hero":"arcano","level":5},hosting,28482) != OK:
+	if net.start("127.0.0.1",{"name":who,"hero":"arcano","level":5,"gear":[]},hosting,28482) != OK:
 		quit(2)
 	since = Time.get_ticks_msec()
 
 func _process(_delta: float) -> bool:
+	if Time.get_ticks_msec() > 15000:
+		quit(3)
+		return false
 	if not net.peer:
 		return false
 	if Time.get_ticks_msec() - since > 11000:
