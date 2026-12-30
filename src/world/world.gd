@@ -156,7 +156,11 @@ func load_region(id: StringName, entry: StringName = &"inicio") -> void:
 			id = there
 	GameSession.world.region = id
 	var def := region_def()
-	if def and ResourceLoader.exists(def.scene_path):
+	if id in preload("res://src/world/umbrales.gd").IDS:
+		var realm := preload("res://src/world/umbrales.gd").new()
+		realm.region_id = id
+		level_root = realm
+	elif def and ResourceLoader.exists(def.scene_path):
 		level_root = (load(def.scene_path) as PackedScene).instantiate() as Node3D
 	else:
 		var stub := StubRegion.new()
@@ -310,7 +314,10 @@ func spawn_player(at: Transform3D) -> void:
 		return
 	player = (load(PLAYER) as PackedScene).instantiate() as Player
 	# Una partida guardada cayendo al vacío vuelve a la superficie.
-	at.origin.y = maxf(at.origin.y, ground_y(at.origin) + 0.05)
+	if GameSession.world.region in preload("res://src/world/umbrales.gd").IDS and at.origin.x > 48 and at.origin.z > 6 and at.origin.y < -3:
+		at.origin.y = maxf(at.origin.y,-11.95)
+	else:
+		at.origin.y = maxf(at.origin.y, ground_y(at.origin) + 0.05)
 	player.transform = at
 	actors.add_child(player)
 	player.respawn_point = at

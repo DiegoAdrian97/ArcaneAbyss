@@ -97,6 +97,21 @@ func _fill() -> void:
 			if s.region == GameSession.world.region:
 				_map.center_on(Vector2(s.pos.x, s.pos.z)))
 		col.add_child(b)
+	col.add_child(UiKit.title("Umbrales", UiKit.BODY + 2))
+	if region in Realms.IDS:
+		col.add_child(U.action("regresar_valle", "Volver al Valle de Ceniza", _cross.bind(&"valle"), why))
+	if not GameSession.world.expedition.get("active", false):
+		for id: StringName in Realms.IDS:
+			var def := Database.get_def(&"region", id) as RegionDefinition
+			var boss := Database.get_def(&"enemy", Realms.LORDS[Realms.IDS.find(id)]) as EnemyDefinition
+			var lock := why
+			if id == region:
+				lock = "Estás aquí."
+			elif GameSession.character.level < def.level_min:
+				lock = "Requiere nivel %d." % def.level_min
+			var portal := U.action("umbral_" + id, "%s · Nv. %d" % [def.display_name,def.level_min], _cross.bind(id), lock)
+			portal.tooltip_text = def.description + "\n" + boss.display_name + (" y Los Gemelos del Abismo" if id == &"dimension_vacio" else "") + "\n" + lock
+			col.add_child(portal)
 	col.add_child(UiKit.title("Referencias", UiKit.BODY + 2))
 	for kind: Array in [[&"vos", "Vos"], [&"mision", "Ahí se hace"], [&"entrega", "Ahí se entrega"], [&"ofrece", "Tiene algo para pedirte"],
 			[&"santuario", "Santuario"], [&"lugar", "Lugar descubierto"]]:
@@ -114,3 +129,12 @@ func _first_focus() -> Control:
 func _travel(id: StringName) -> void:
 	if not World.current.travel(id):
 		U.fail("No se puede viajar ahora.")
+
+const Realms := preload("res://src/world/umbrales.gd")
+
+func _cross(id: StringName) -> void:
+	if GameSession.in_combat or Expedition.active() or SceneRouter.busy:
+		return
+	SaveService.autosave()
+	UiManager.close()
+	SceneRouter.goto_region(id)

@@ -22,7 +22,7 @@ func _init() -> void:
 
 func setup(d: Dictionary) -> void:
 	super(d)
-	var p := String(d.get("key", GameSession.character.loadout.get(&"q", &""))).split(".")
+	var p := String(d.get("key", GameSession.character.loadout.get(GameSession.character.bar_slot(&"q"), &""))).split(".")
 	if p.size() == 3:
 		picked = [StringName(p[0]), StringName(p[1]), &"" if p[2] == "ninguno" else StringName(p[2])]
 
@@ -55,7 +55,7 @@ func inscribe(slot: StringName) -> void:
 	var k := key()
 	var fresh := not GameSession.character.grimoire.has(k)
 	GameSession.discover_spell(k)
-	GameSession.character.loadout[slot] = k
+	GameSession.character.loadout[GameSession.character.bar_slot(slot)] = k
 	EventBus.loadout_changed.emit()
 	QuestService.notify(&"tutorial_action", &"crear_hechizo")
 	UiKit.sound(&"equipar")
@@ -180,7 +180,7 @@ func _detail() -> Control:
 	col.add_child(UiKit.wrap_label(s.name, UiKit.H2, s.color.lightened(0.25), 0.0, UiKit.display()))
 	col.add_child(UiKit.wrap_label(s.description, UiKit.SMALL + 1, UiKit.ASH, 0.0, UiKit.italic()))
 	col.add_child(UiKit.rule())
-	var other := U.spec(StringName(GameSession.character.loadout.get(_compare, &"")))
+	var other := U.spec(StringName(GameSession.character.loadout.get(GameSession.character.bar_slot(_compare), &"")))
 	var old := {}
 	if other and other.valid:
 		for e: Array in U.spell_numbers(other):
@@ -205,7 +205,7 @@ func _detail() -> Control:
 		var b := UiKit.button(_slot_text(slot[0]), inscribe.bind(slot[0]))
 		b.name = "slot_" + slot[0]
 		b.disabled = locked
-		var held := U.spec(StringName(GameSession.character.loadout.get(slot[0], &"")))
+		var held := U.spec(StringName(GameSession.character.loadout.get(GameSession.character.bar_slot(slot[0]), &"")))
 		b.tooltip_text = "Se abre con más nivel." if locked else ("Ahora: " + held.name if held else "Vacía")
 		b.focus_entered.connect(_set_compare.bind(slot[0]))
 		row.add_child(b)
@@ -220,7 +220,7 @@ func _set_compare(slot: StringName) -> void:
 static func _slot_text(slot: StringName) -> String:
 	for s: Array in SLOTS:
 		if s[0] == slot:
-			return UiKit.key_label(&"habilidad_" + s[0]) if String(s[0]).length() == 1 else UiKit.key_label(s[0])
+			return UiKit.key_label(CharacterState.action_at(GameSession.character.skill_bar * 6 + CharacterState.LOADOUT_KEYS.find(slot)))
 	return String(slot)
 
 func _ceremony(k: StringName) -> void:
@@ -277,6 +277,7 @@ class ProbeBench extends Node3D:
 	var spell: StringName
 	# shortcut: borrows the Q slot (an autosave meanwhile keeps the borrowed spell); add a lab slot to SpellCaster if it matters.
 	var _old: StringName
+	var _borrowed: StringName
 	var _label: Label
 
 	static func stop(tree: SceneTree) -> void:
@@ -289,8 +290,9 @@ class ProbeBench extends Node3D:
 		global_position = player.global_position
 		global_rotation.y = player.global_rotation.y
 		add_child(SpellLab.new())
-		_old = StringName(GameSession.character.loadout.get(&"q", &""))
-		GameSession.character.loadout[&"q"] = spell
+		_borrowed = GameSession.character.bar_slot(&"q")
+		_old = StringName(GameSession.character.loadout.get(_borrowed, &""))
+		GameSession.character.loadout[_borrowed] = spell
 		EventBus.loadout_changed.emit()
 		var layer := CanvasLayer.new()
 		_label = UiKit.label("", UiKit.BODY, UiKit.BONE, UiKit.bold())
@@ -309,9 +311,9 @@ class ProbeBench extends Node3D:
 		if is_queued_for_deletion():
 			return
 		if _old == &"":
-			GameSession.character.loadout.erase(&"q")
+			GameSession.character.loadout.erase(_borrowed)
 		else:
-			GameSession.character.loadout[&"q"] = _old
+			GameSession.character.loadout[_borrowed] = _old
 		EventBus.loadout_changed.emit()
 		remove_from_group(GROUP)
 		queue_free()

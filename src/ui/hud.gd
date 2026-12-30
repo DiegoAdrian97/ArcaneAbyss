@@ -23,6 +23,7 @@ var _calm := HudCalma.new()
 var _holders: Dictionary[StringName, Control] = {}
 var _status_row: HBoxContainer
 var _status_sig := ""
+var _weave_hint: Label
 var _skills: Array[UiSkill] = []
 var _ultimate: Control
 ## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
@@ -158,6 +159,12 @@ func _block(id: StringName) -> Control:
 func _apply_layout() -> void:
 	for id: StringName in _holders:
 		HudLayout.apply(_holders[id], id, size)
+		if id in HudLayout.EXTRA:
+			var horizontal := HudLayout.horizontal(id)
+			var box := HudLayout.rect(id, size, Vector2.ZERO, 1.0)
+			for j in 6:
+				var icon := _holders[id].get_child(j) as UiSkill
+				icon.position = box.position + (Vector2(j * 68 + 10, 0) if horizontal else Vector2(7, j * 72))
 
 func _place_radar() -> void:
 	var d := _radar.diameter()
@@ -171,7 +178,7 @@ func _fit_tracker() -> void:
 	var floor_y := size.y - (_radar.diameter() + 30.0 if _radar.visible else 30.0) - 20.0
 	_tracker.fit(floor_y - 110.0)
 	var h := _tracker.size.y
-	_tracker.position = Vector2(size.x - _tracker.size.x - 32.0, maxf(110.0, minf((size.y - h) / 2.0, floor_y - h)))
+	_tracker.position = Vector2(size.x - _tracker.size.x - (172.0 if GameSession.character and GameSession.character.can_use_bars() else 32.0), maxf(110.0, minf((size.y - h) / 2.0, floor_y - h)))
 
 func _scan_goals() -> void:
 	_goals.clear()
@@ -269,7 +276,20 @@ func _build() -> void:
 	_ultimate.custom_minimum_size = Vector2(96, 96 + UiKit.fs(20) + 6)
 	_ultimate.size_flags_vertical = SIZE_SHRINK_END
 	skills.add_child(_ultimate)
-	_place(skills, PRESET_CENTER_BOTTOM, Rect2(40, -30, 0, 0), GROW_DIRECTION_BOTH, GROW_DIRECTION_BEGIN)
+	var stack := UiKit.vbox(3)
+	_weave_hint = UiKit.label("", 17, UiKit.BRASS)
+	_weave_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stack.add_child(_weave_hint)
+	stack.add_child(skills)
+	for bar: StringName in HudLayout.EXTRA:
+		var holder := _block(bar)
+		for j in 6:
+			var icon := UiSkill.new(48.0)
+			icon.key_text = UiKit.key_label(CharacterState.action_at(_skills.size())).replace("Shift+", "⇧")
+			icon.draw.connect(_draw_skill_extra.bind(icon))
+			_skills.append(icon)
+			holder.add_child(icon)
+	_place(stack, PRESET_CENTER_BOTTOM, Rect2(40, -30, 0, 0), GROW_DIRECTION_BOTH, GROW_DIRECTION_BEGIN)
 
 	_root = self
 	_boss_box = UiKit.vbox(2)
@@ -470,10 +490,19 @@ func _refresh_quests() -> void:
 func _refresh_skills() -> void:
 	_ultimate.visible = GameSession.stats.has_flag(&"def_meteoritos")
 	var c := GameSession.character
+	var expanded := c.can_use_bars()
+	for id: StringName in HudLayout.EXTRA:
+		_holders[id].visible = expanded
 	var p := GameSession.player as Player
 	for i in _skills.size():
 		var s := _skills[i]
-		s.spell = c.loadout.get(SLOTS[i], &"")
+		var key := StringName(c.loadout.get(CharacterState.slot_at(i), &""))
+		if key != s.spell:
+			s.cooldown_left = 0.0
+			s.ready_flash = 0.0
+			s.cost = 0
+			s.lacks_mana = false
+		s.spell = key
 		if i == 0 and is_instance_valid(p) and p.combat.loan != &"":
 			s.spell = SpellFactory.make_key(p.combat.loan, &"proyectil")
 		s.locked = (i == 1 and not GameSession.stats.has_flag(&"ranura_e")) or (i >= 2 and not GameSession.stats.has_flag(&"ranuras_rapidas"))
@@ -481,7 +510,7 @@ func _refresh_skills() -> void:
 		var empty_q := i == 0 and s.spell == &"" and c.hero_class != ""
 		if empty_q:
 			s.locked = not QuestService.tutorial_done() and _trial_step() == &""
-		s.visible = empty_q or (not s.locked and s.spell != &"") # la barra crece a medida que se desbloquea
+		s.visible = empty_q or (not s.locked and (s.spell != &"" or expanded)) # la barra crece a medida que se desbloquea
 
 ## Paso de los primeros de la prueba de clase (&"" si no hay).
 func _trial_step() -> StringName:
@@ -628,10 +657,16 @@ func _fade_calm(delta: float) -> void:
 	var c := _combatant
 	var busy := GameSession.in_combat or is_instance_valid(_boss) or (c != null and c.health < c.max_health() * 0.35)
 	var a := _calm.tick(delta, busy, String(SettingsService.get_value(&"gameplay", &"hud_hide")))
-	for id: StringName in [&"vitales", &"tecnicas", &"radar"]:
+	for id: StringName in [&"vitales", &"tecnicas", &"radar", &"barra_2", &"barra_3", &"barra_4", &"barra_5"]:
 		_holders[id].modulate.a = a
 
+var _side_timer := 0.0
+
 func _update_player(_delta: float) -> void:
+	_side_timer -= _delta
+	var refresh_sides := _side_timer <= 0
+	if refresh_sides:
+		_side_timer = 0.1
 	_combatant = GameSession.player_combatant()
 	var c := _combatant
 	if c == null:
@@ -639,9 +674,18 @@ func _update_player(_delta: float) -> void:
 	if _vitals.update(c):
 		_calm.poke()
 	var caster := GameSession.player.get_node_or_null(^"SpellCaster")
+	var remaining := c.weave_until - c.clock
+	_weave_hint.visible = remaining > 0.0 and c.weave_target != 0 and not c.dead
+	if _weave_hint.visible:
+		_weave_hint.text = "%s  ·  mismo objetivo  ·  %.1f s" % ["Técnica +15 %" if c.weave_target > 0 else "Básico +25 %", remaining]
 	var chain: Dictionary = (caster as SpellCaster).chain_next() if caster is SpellCaster else {"idx": -1, "left": 0.0}
 	for i in _skills.size():
 		var s := _skills[i]
+		if i >= 6 and not refresh_sides:
+			break
+		if not s.visible or s.spell == &"":
+			s.set_meta(&"combo", 0.0)
+			continue
 		var next: bool = chain.idx > 0 and s.visible and SpellFactory.Kit.index(c.hero_class, s.spell) == chain.idx
 		s.set_meta(&"combo", chain.left if next else 0.0)
 		var spec := _spec(s.spell)
@@ -729,6 +773,8 @@ func _draw_skill_extra(s: UiSkill) -> void:
 	var color := UiGlyphs.QUEST_GOLD
 	s.draw_arc(c, px / 2.0 + 4.0 + beat * 5.0, 0, TAU, 48, Color(color, 0.35 + 0.35 * beat), 3.0, true)
 	s.draw_arc(c, px / 2.0 + 1.0, -PI / 2.0, -PI / 2.0 + TAU * left, 48, color, 6.0, true)
+	if px < 60.0:
+		return
 	var tag := Rect2(c.x - 34.0, -46.0 - beat * 4.0, 68.0, 32.0)
 	s.draw_rect(tag, color)
 	s.draw_string(UiKit.bold(), Vector2(tag.position.x, tag.position.y + 23.0), s.key_text, HORIZONTAL_ALIGNMENT_CENTER, tag.size.x, UiKit.fs(20), UiKit.OBSIDIAN)

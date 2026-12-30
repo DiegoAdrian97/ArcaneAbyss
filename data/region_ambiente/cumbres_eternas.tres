@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="RegionAmbience" format=3]
+
+[ext_resource type="Script" path="res://src/gfx/region_ambience.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cumbres_eternas"
+sol_color = Color(0.96, 0.97, 1, 1)
+sol_energia = 1.7
+luna_energia = 0.5
+cenit_dia = Color(0.24, 0.42, 0.62, 1)
+horizonte_dia = Color(0.69, 0.871, 0.961, 1)
+horizonte_ocaso = Color(0.8, 0.42, 0.45, 1)
+aurora = 1.0
+ambiente_dia = Color(0.55, 0.68, 0.86, 1)
+ambiente_noche = Color(0.18, 0.27, 0.5, 1)
+ambiente_energia = 0.8
+niebla_color = Color(0.66, 0.78, 0.9, 1)
+niebla_densidad = 0.0032
+volumetrica = 0.01
+exposicion = 0.92
+color_region = Color(0.46, 0.5, 0.56, 1)
+nieve = 0.75
+viento = 0.9
+motas = 0.15
+motas_color = Color(0.8, 0.9, 1, 0.6)
+contraste = 1.02
+saturacion = 0.97

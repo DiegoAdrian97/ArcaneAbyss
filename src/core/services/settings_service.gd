@@ -20,6 +20,12 @@ const ACTIONS := {
 	&"saltar": "k:Space", &"esquivar": "k:Shift", &"correr": "k:Ctrl", &"atacar": "m:1", &"secundario": "m:2",
 	&"habilidad_q": "k:Q", &"habilidad_e": "k:E", &"definitiva": "k:R",
 	&"rapido_1": "k:1", &"rapido_2": "k:2", &"rapido_3": "k:3", &"rapido_4": "k:4",
+	&"tecnica_7": "k:5", &"tecnica_8": "k:6", &"tecnica_9": "k:7", &"tecnica_10": "k:8",
+	&"tecnica_11": "k:9", &"tecnica_12": "k:0", &"tecnica_13": "k:F1", &"tecnica_14": "k:F2",
+	&"tecnica_15": "k:F3", &"tecnica_16": "k:F4", &"tecnica_17": "k:F5", &"tecnica_18": "k:F6",
+	&"tecnica_19": "k:F9", &"tecnica_20": "k:F10", &"tecnica_21": "k:F11", &"tecnica_22": "k:F12",
+	&"tecnica_23": "k:Shift+1", &"tecnica_24": "k:Shift+2", &"tecnica_25": "k:Shift+3", &"tecnica_26": "k:Shift+4",
+	&"tecnica_27": "k:Shift+5", &"tecnica_28": "k:Shift+6", &"tecnica_29": "k:Shift+7", &"tecnica_30": "k:Shift+8",
 	&"consumible_1": "k:Z", &"consumible_2": "k:X", &"consumible_3": "k:C",
 	&"interactuar": "k:F", &"luz": "k:V", &"guardar_arma": "k:N", &"inventario": "k:I", &"grimorio": "k:G", &"talentos": "k:T",
 	&"mapa": "k:M", &"misiones": "k:L", &"personaje": "k:P", &"construir": "k:B", &"montura": "k:H", &"cambiar_camara": "k:Y", &"accion_clase": "k:J", &"elegir_forma": "k:K", &"hombro": "k:F7", &"pausa": "k:Escape",
@@ -67,6 +73,10 @@ func load_settings() -> void:
 			_binds[&"montura"] = ""
 		if int(cfg.get_value("meta", "version", 1)) < 5 and conflict(&"cambiar_camara", _binds[&"cambiar_camara"]) != &"":
 			_binds[&"cambiar_camara"] = ""
+		for index in range(6, 30):
+			var action := CharacterState.action_at(index)
+			if not cfg.has_section_key("binds", action) and conflict(action, _binds[action]) != &"":
+				_binds[action] = ""
 	for action: StringName in ACTIONS:
 		_apply_bind(action)
 	_apply_window()
@@ -117,6 +127,18 @@ func reset_section(section: StringName) -> void:
 
 # --- Teclas ---
 
+static func is_skill(action: StringName) -> bool:
+	return action in CharacterState.FIRST_ACTIONS or action.begins_with("tecnica_") or action == &"definitiva"
+
+func skill_for(event: InputEvent) -> StringName:
+	if not event is InputEventKey:
+		return &""
+	var key := event_to_string(event, true)
+	for action: StringName in _binds:
+		if _binds[action] == key and is_skill(action):
+			return action
+	return &""
+
 func binding(action: StringName) -> String:
 	return _binds.get(action, "")
 
@@ -128,10 +150,10 @@ func binding_label(action: StringName) -> String:
 			"8": "Ratón 4", "9": "Ratón 5"}.get(b.substr(2), "Ratón " + b.substr(2))
 	return b.substr(2) if b else "—"
 
-static func event_to_string(event: InputEvent) -> String:
+static func event_to_string(event: InputEvent, modifiers := false) -> String:
 	if event is InputEventKey:
 		var code: int = event.physical_keycode if event.physical_keycode else event.keycode
-		return "k:" + OS.get_keycode_string(code)
+		return "k:" + ("Shift+" if modifiers and event.shift_pressed and code != KEY_SHIFT else "") + OS.get_keycode_string(code)
 	if event is InputEventMouseButton:
 		return "m:%d" % event.button_index
 	return ""
@@ -145,7 +167,7 @@ func conflict(action: StringName, event: String) -> StringName:
 
 ## Devuelve la acción en conflicto sin cambiar nada; con swap=true las intercambia y devuelve "".
 func remap(action: StringName, event: InputEvent, swap: bool = false) -> StringName:
-	var text := event_to_string(event)
+	var text := event_to_string(event, is_skill(action))
 	if text == "" or not ACTIONS.has(action):
 		return &""
 	var other := conflict(action, text)
@@ -179,7 +201,8 @@ func _apply_bind(action: StringName) -> void:
 		InputMap.action_add_event(action, m)
 	elif text.begins_with("k:"):
 		var k := InputEventKey.new()
-		k.physical_keycode = OS.find_keycode_from_string(text.substr(2))
+		k.shift_pressed = text.begins_with("k:Shift+")
+		k.physical_keycode = OS.find_keycode_from_string(text.substr(2).trim_prefix("Shift+"))
 		InputMap.action_add_event(action, k)
 
 func _apply_window() -> void:

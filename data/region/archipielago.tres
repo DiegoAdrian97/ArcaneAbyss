@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RegionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/region_definition.gd" id="1_efsli"]
+
+[resource]
+script = ExtResource("1_efsli")
+id = &"archipielago"
+display_name = "Archipiélago Celestial"
+description = "Islas sobre el mar de nubes. Cruzá las pasarelas o volá."
+half = 144.0
+level_min = 55
+level_max = 70
+music = &"montana"
+ambience_day = Array[StringName]([&"montana"])
+ambience_night = Array[StringName]([&"montana"])
+weather = {"despejado": 2, "niebla": 1}
+enemies = Array[Dictionary]([{"id": "velero_nubes", "weight": 1.0}])

@@ -1,0 +1,102 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_e453q"]
+
+[resource]
+script = ExtResource("1_e453q")
+entries = Array[Dictionary]([{
+"item": "cuero_cabeza_0",
+"weight": 1.0
+}, {
+"item": "cuero_torso_0",
+"weight": 1.0
+}, {
+"item": "cuero_manos_0",
+"weight": 1.0
+}, {
+"item": "cuero_piernas_0",
+"weight": 1.0
+}, {
+"item": "cuero_botas_0",
+"weight": 1.0
+}, {
+"item": "placas_cabeza_0",
+"weight": 1.0
+}, {
+"item": "placas_torso_0",
+"weight": 1.0
+}, {
+"item": "placas_manos_0",
+"weight": 1.0
+}, {
+"item": "placas_piernas_0",
+"weight": 1.0
+}, {
+"item": "placas_botas_0",
+"weight": 1.0
+}, {
+"item": "tunica_cabeza_0",
+"weight": 2.0
+}, {
+"item": "tunica_torso_0",
+"weight": 2.0
+}, {
+"item": "tunica_manos_0",
+"weight": 2.0
+}, {
+"item": "tunica_piernas_0",
+"weight": 2.0
+}, {
+"item": "tunica_botas_0",
+"weight": 2.0
+}, {
+"item": "espada_hierro",
+"weight": 1.6
+}, {
+"item": "arco_caza",
+"weight": 1.6
+}, {
+"item": "baston_aprendiz",
+"weight": 3.2
+}, {
+"item": "varita_roble",
+"weight": 3.2
+}, {
+"item": "escudo_madera",
+"weight": 1.6
+}, {
+"item": "grimorio",
+"weight": 3.2
+}, {
+"item": "anillo_cobre",
+"weight": 3.2
+}, {
+"item": "amuleto_hueso",
+"weight": 3.2
+}, {
+"item": "pocion_vida",
+"weight": 1.5
+}, {
+"item": "pocion_mana",
+"weight": 1.5
+}])
+region = &"dimension_vacio"
+loot_min = 80
+loot_max = 100
+sets = Array[StringName]([&"cinco_colores", &"lago_quieto", &"penitente", &"nube_negra", &"corona_nadie"])
+drop_chance = 0.14
+gold_min = 3
+gold_max = 7
+materials = Array[Dictionary]([{
+"chance": 0.1,
+"id": "esencia",
+"max": 2,
+"min": 1
+}, {
+"chance": 0.15,
+"id": "mineral",
+"max": 3,
+"min": 1
+}])
+id = &"dimension_vacio"
+display_name = "Dimensión del Vacío"

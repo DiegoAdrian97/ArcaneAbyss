@@ -129,6 +129,11 @@ func update(cmd: PlayerCommand, pressed: int, released: int, delta: float) -> vo
 	for bit: int in SLOT_BITS:
 		if pressed & bit:
 			_use_slot(SLOT_BITS[bit], bit)
+	if pressed >> 18 and GameSession.character.can_use_bars():
+		for i in 24:
+			var bit := 1 << (18 + i)
+			if pressed & bit:
+				_use_slot(CharacterState.slot_at(i + 6), bit)
 	for i in 3:
 		if pressed & (PlayerCommand.ITEM_1 << i):
 			use_item_slot(i)

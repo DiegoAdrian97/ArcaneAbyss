@@ -51,6 +51,17 @@ func emit_event(type: StringName, src: Combatant, dst: Combatant, amount: float 
 func _ok(c: Variant) -> bool:
 	return is_instance_valid(c)
 
+# Solo cuentan impactos directos. El primer enemigo alcanzado conserva la apertura
+# aunque el mismo barrido alcance a otros en ese cuadro.
+func _weave_kind(hit: HitInfo) -> int:
+	if hit.tags.has(&"definitiva"):
+		return 0
+	if hit.spell:
+		if hit.spell.basic:
+			return 1
+		return -1 if hit.spell.role != "" else 0
+	return 1 if hit.tags.has(&"arma") and (hit.tags.has(&"melee") or hit.tags.has(&"flecha")) else 0
+
 func resolve(hit: HitInfo) -> HitResult:
 	var r := HitResult.new()
 	var t := hit.target
@@ -109,6 +120,14 @@ func resolve(hit: HitInfo) -> HitResult:
 			amount *= 1.0 - pct * 0.5
 			apply_status(t, &"aturdido", 0.8, 0.0, s)
 		r.blocked = true
+
+	var weave := 0
+	var finish := false
+	if s and not secondary and not r.blocked and s.faction == Combatant.Faction.PLAYER and t.faction == Combatant.Faction.ENEMY and not s.dead:
+		weave = _weave_kind(hit)
+		finish = weave != 0 and s.clock < s.weave_until and s.weave_target == -weave * t.uid
+		if finish:
+			amount *= 1.15 if weave < 0 else 1.25
 
 	if s and not secondary:
 		if hit.can_crit and rng.randf() * 100.0 < s.stats.get_stat(&"critico_prob"):
@@ -170,6 +189,14 @@ func resolve(hit: HitInfo) -> HitResult:
 	var life_before := t.health
 	t.health = maxf(0.0, t.health - r.final)
 	r.killed = t.health <= 0.0
+	if weave != 0 and r.final > 0.0:
+		if finish:
+			s.weave_target = 0
+			s.weave_until = 0.0
+			EventBus.toast.emit("Enlace · Técnica +15 %" if weave < 0 else "Enlace · Básico +25 %", &"bien")
+		elif not r.killed and (s.weave_until <= s.clock or absi(s.weave_target) == t.uid or s.weave_until < s.clock + 3.0):
+			s.weave_target = weave * t.uid
+			s.weave_until = s.clock + 3.0
 	if r.killed:
 		t.dead = true
 

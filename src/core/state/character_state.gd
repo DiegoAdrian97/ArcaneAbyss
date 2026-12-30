@@ -8,7 +8,7 @@ const EQUIP_SLOTS: Array[StringName] = [&"arma_principal", &"arma_secundaria", &
 const LOADOUT_KEYS: Array[StringName] = [&"q", &"e", &"rapido_1", &"rapido_2", &"rapido_3", &"rapido_4", &"definitiva"]
 ## Propiedades simples que se guardan tal cual.
 const PLAIN: Array[StringName] = [&"name", &"hero_class", &"level", &"xp", &"attr", &"attr_points", &"talents", &"talent_points",
-	&"combat_path",
+	&"combat_path", &"skill_bar",
 	&"resources", &"unsecured", &"runes", &"grimoire", &"loadout", &"professions", &"specialization",
 	&"reputation", &"quests", &"decisions", &"collections", &"recipes", &"pity", &"last_shrine", &"house", &"stats_log", &"consumables", &"mount", &"look"]
 
@@ -33,6 +33,36 @@ var runes: Array = []
 ## spell_key -> {casts, kills, discovered_at}
 var grimoire: Dictionary = {}
 var loadout: Dictionary = {}
+const BAR_COUNT := 5
+const BAR_SIZE := 6
+const FIRST_ACTIONS := [&"habilidad_q", &"habilidad_e", &"rapido_1", &"rapido_2", &"rapido_3", &"rapido_4"]
+
+static func action_at(index: int) -> StringName:
+	return FIRST_ACTIONS[index] if index < BAR_SIZE else StringName("tecnica_%d" % (index + 1))
+
+static func slot_at(index: int) -> StringName:
+	var base := LOADOUT_KEYS[index % BAR_SIZE]
+	return base if index < BAR_SIZE else StringName("barra_%d_%s" % [1 + floori(index / 6.0), base])
+
+# La barra elegida solo selecciona el grupo que se edita en el grimorio.
+var skill_bar: int = 0
+
+func bar_slot(base: StringName) -> StringName:
+	if skill_bar == 0 or base == &"definitiva":
+		return base
+	return StringName("barra_%d_%s" % [skill_bar + 1, base])
+
+func can_use_bars() -> bool:
+	return hero_class != "" and GameSession.stats.has_flag(&"ranuras_rapidas")
+
+func select_bar(index: int) -> void:
+	if index < 0 or index >= BAR_COUNT or index == skill_bar:
+		return
+	if index != 0 and not can_use_bars():
+		return
+	skill_bar = index
+	EventBus.loadout_changed.emit()
+
 var professions: Dictionary = {
 	&"herreria": {&"level": 1, &"xp": 0}, &"encantamiento": {&"level": 1, &"xp": 0},
 	&"alquimia": {&"level": 1, &"xp": 0}, &"construccion": {&"level": 1, &"xp": 0}}
@@ -86,6 +116,8 @@ static func from_dict(d: Dictionary) -> CharacterState:
 				c.set(p, String(d[key]))
 			TYPE_STRING_NAME:
 				c.set(p, StringName(str(v)))
+	if c.skill_bar < 0 or c.skill_bar >= BAR_COUNT:
+		c.skill_bar = 0
 	c.runes = c.runes.map(func(r: Variant) -> StringName: return StringName(r))
 	c.recipes = c.recipes.map(func(r: Variant) -> StringName: return StringName(r))
 	c.consumables = range(3).map(func(i: int) -> StringName: return StringName(c.consumables[i]) if i < c.consumables.size() else &"")

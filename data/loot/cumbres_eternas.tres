@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/loot_table.gd" id="1_3pfjd"]
+
+[resource]
+script = ExtResource("1_3pfjd")
+entries = Array[Dictionary]([{
+"item": "cuero_cabeza_0",
+"weight": 1.0
+}, {
+"item": "cuero_torso_0",
+"weight": 1.0
+}, {
+"item": "cuero_manos_0",
+"weight": 1.0
+}, {
+"item": "cuero_piernas_0",
+"weight": 1.0
+}, {
+"item": "cuero_botas_0",
+"weight": 1.0
+}, {
+"item": "placas_cabeza_0",
+"weight": 3.0
+}, {
+"item": "placas_torso_0",
+"weight": 3.0
+}, {
+"item": "placas_manos_0",
+"weight": 3.0
+}, {
+"item": "placas_piernas_0",
+"weight": 3.0
+}, {
+"item": "placas_botas_0",
+"weight": 3.0
+}, {
+"item": "tunica_cabeza_0",
+"weight": 1.0
+}, {
+"item": "tunica_torso_0",
+"weight": 1.0
+}, {
+"item": "tunica_manos_0",
+"weight": 1.0
+}, {
+"item": "tunica_piernas_0",
+"weight": 1.0
+}, {
+"item": "tunica_botas_0",
+"weight": 1.0
+}, {
+"item": "espada_hierro",
+"weight": 4.8
+}, {
+"item": "arco_caza",
+"weight": 1.6
+}, {
+"item": "baston_aprendiz",
+"weight": 3.2
+}, {
+"item": "varita_roble",
+"weight": 1.6
+}, {
+"item": "escudo_madera",
+"weight": 4.8
+}, {
+"item": "grimorio",
+"weight": 1.6
+}, {
+"item": "anillo_cobre",
+"weight": 1.6
+}, {
+"item": "amuleto_hueso",
+"weight": 1.6
+}, {
+"item": "pocion_vida",
+"weight": 1.5
+}, {
+"item": "pocion_mana",
+"weight": 1.5
+}])
+region = &"cumbres_eternas"
+loot_min = 30
+loot_max = 55
+sets = Array[StringName]([&"vela_invierno", &"pararrayos", &"cielo_partido", &"lago_quieto"])
+gold_min = 3
+materials = Array[Dictionary]([{
+"chance": 0.2,
+"id": "mineral",
+"max": 3,
+"min": 1
+}, {
+"chance": 0.01,
+"id": "fragmento_hielo",
+"max": 1,
+"min": 1
+}])
+id = &"cumbres_eternas"
+display_name = "Cumbres Eternas"

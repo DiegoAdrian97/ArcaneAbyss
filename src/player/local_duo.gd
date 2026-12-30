@@ -49,6 +49,8 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_F8:
+				if SettingsService.skill_for(event) != &"":
+					return
 				if event.shift_pressed:
 					leave()
 				else:

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RegionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/region_definition.gd" id="1_5s7jm"]
+
+[resource]
+script = ExtResource("1_5s7jm")
+id = &"desierto_cristal"
+display_name = "Desierto de Cristal"
+description = "Agujas de cuarzo y tormentas de arena."
+half = 144.0
+level_min = 25
+level_max = 40
+music = &"valle"
+ambience_day = Array[StringName]([&"bosque_dia", &"aldea"])
+ambience_night = Array[StringName]([&"bosque_noche"])
+weather = {"despejado": 2, "niebla": 1}
+enemies = Array[Dictionary]([{"id": "escarabajo_vidrio", "weight": 1.0}])

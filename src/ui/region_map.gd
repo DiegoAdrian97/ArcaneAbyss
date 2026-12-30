@@ -54,7 +54,7 @@ func _ready() -> void:
 	var root: Node = world.level_root if is_instance_valid(world) else null
 	_dungeon = root.call(&"layout_map") if root and root.has_method(&"layout_map") else {}
 	_places = UiMap.places(root)
-	if _dungeon.is_empty():
+	if _dungeon.is_empty() and not GameSession.world.region in preload("res://src/world/umbrales.gd").IDS:
 		_sheet("continente", LAND)
 		for def in Continent.built():
 			_sheet(def.id, Rect2(def.origin.x - def.half, def.origin.z - def.half, def.half * 2.0, def.half * 2.0))
@@ -213,7 +213,22 @@ func _draw() -> void:
 	for sheet: Array in _sheets:
 		var area: Rect2 = sheet[1]
 		draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false, Color.WHITE if area.size.x < LAND.size.x else Color(0.62, 0.62, 0.6))
-	if _sheets.is_empty() and _dungeon.is_empty():
+	if _dungeon.is_empty() and GameSession.world.region in preload("res://src/world/umbrales.gd").IDS:
+		var id := GameSession.world.region
+		var ix := preload("res://src/world/umbrales.gd").IDS.find(id)
+		var shade := Color(preload("res://src/world/umbrales.gd").HUES[ix])
+		if ix == 3:
+			for center_at: Vector2 in [Vector2(0,72), Vector2.ZERO, Vector2(0,-72), Vector2(64,0), Vector2(-64,0)]:
+				draw_line(_to_px(Vector2.ZERO),_to_px(center_at),shade,3)
+				draw_circle(_to_px(center_at), (27 if center_at.x==0 else 15)*s,shade.darkened(0.6))
+		else:
+			draw_rect(Rect2(_to_px(Vector2(-108,-108)),Vector2(228,216)*s),shade.darkened(0.7))
+			_label(_to_px(Vector2(56,80)),8, "Ruinas", UiKit.BONE,true)
+		var boss := Database.get_def(&"enemy",preload("res://src/world/umbrales.gd").LORDS[ix]) as EnemyDefinition
+		_label(_to_px(Vector2(0,-75)),8,boss.display_name,UiKit.BRASS,true)
+		if ix == 6:
+			_label(_to_px(Vector2(-73,12)),8,"Los Gemelos del Abismo",UiKit.BRASS,true)
+	elif _sheets.is_empty() and _dungeon.is_empty():
 		_label(size / 2.0, 20.0, "Nadie dibujó este lugar.", UiKit.ASH, true)
 	for r: Dictionary in _dungeon.get("rooms", []):
 		var rect := Rect2(_to_px(Vector2(r.rect.position) * RoomTemplate.CELL), Vector2(r.rect.size) * RoomTemplate.CELL * s).grow(-2)

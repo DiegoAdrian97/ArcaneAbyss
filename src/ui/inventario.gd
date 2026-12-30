@@ -223,6 +223,7 @@ func _fill() -> void:
 	var side_col := UiKit.vbox(8)
 	_sheet = UiKit.vbox(2)
 	_sheet.name = "hoja"
+	side_col.add_child(UiKit.button("Dónde conseguir objetos", _catalogue))
 	side_col.add_child(_sheet)
 	side_col.add_child(UiKit.rule(UiKit.BRASS))
 	side_col.add_child(UiKit.scroll(_detail))
@@ -667,3 +668,62 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_DELETE: _ask_dismantle(_selected)
 		_: return
 	get_viewport().set_input_as_handled()
+
+func _catalogue() -> void:
+	for ch in _detail.get_children():
+		_detail.remove_child(ch)
+		ch.queue_free()
+	var search_box := LineEdit.new()
+	search_box.placeholder_text = "Buscar objeto, zona, jefe o comerciante"
+	_detail.add_child(search_box)
+	var list := UiKit.vbox(6)
+	_detail.add_child(list)
+	var records: Array[Dictionary] = []
+	for kind: StringName in [&"item", &"legendary"]:
+		for d: Def in Database.all(kind):
+			var sources := UiMaterial.all_sources(d)
+			var title_text := d.display_name
+			if d is LegendaryDefinition:
+				title_text += " · " + ("Mítico" if d.mythic else "Legendario")
+			records.append({"title":title_text,"sources":sources,"query":_plain(title_text+" "+sources)})
+	records.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return a.title < b.title)
+	var pager := UiKit.hbox(6)
+	var prev := UiKit.button("Anterior")
+	var next := UiKit.button("Siguiente")
+	var count := UiKit.label("",UiKit.SMALL)
+	pager.add_child(prev)
+	pager.add_child(count)
+	pager.add_child(next)
+	_detail.add_child(pager)
+	_detail.move_child(pager,1)
+	var page := {"start":0}
+	var render := func(query: String) -> void:
+		for child in list.get_children():
+			list.remove_child(child)
+			child.queue_free()
+		var needle := _plain(query.strip_edges())
+		var matches := 0
+		for record in records:
+			if not needle.is_empty() and not String(record.query).contains(needle):
+				continue
+			matches += 1
+			if matches > page.start and matches <= page.start + 24:
+				list.add_child(UiKit.wrap_label(record.title, UiKit.BODY, UiKit.BRASS))
+				list.add_child(UiKit.wrap_label(record.sources, UiKit.SMALL, UiKit.BONE))
+				list.add_child(UiKit.rule())
+		if matches == 0:
+			list.add_child(UiKit.label("Sin coincidencias",UiKit.SMALL))
+		count.text = "%d / %d" % [mini(matches,page.start+24),matches]
+		prev.disabled = page.start == 0
+		next.disabled = page.start+24 >= matches
+	search_box.text_changed.connect(func(query: String) -> void:
+		page.start = 0
+		render.call(query))
+	prev.pressed.connect(func() -> void:
+		page.start -= 24
+		render.call(search_box.text))
+	next.pressed.connect(func() -> void:
+		page.start += 24
+		render.call(search_box.text))
+	render.call("")
+	search_box.grab_focus()

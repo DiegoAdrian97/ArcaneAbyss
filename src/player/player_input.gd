@@ -6,7 +6,7 @@ const PITCH_LIMIT := 1.53
 ## Grados por píxel con sensibilidad 1.0.
 const MOUSE_DEG := 0.4
 const TAP_SECONDS := 0.2
-const SKILLS := {&"habilidad_q": PlayerCommand.SKILL_Q, &"habilidad_e": PlayerCommand.SKILL_E,
+var SKILLS := {&"habilidad_q": PlayerCommand.SKILL_Q, &"habilidad_e": PlayerCommand.SKILL_E,
 	&"rapido_1": PlayerCommand.SLOT_1, &"rapido_2": PlayerCommand.SLOT_2,
 	&"rapido_3": PlayerCommand.SLOT_3, &"rapido_4": PlayerCommand.SLOT_4}
 const PLAIN := {&"saltar": PlayerCommand.JUMP, &"atacar": PlayerCommand.ATTACK,
@@ -25,6 +25,8 @@ var _shift_held: float = 0.0
 var _stale: Dictionary = {}
 
 func _ready() -> void:
+	for i in 24:
+		SKILLS[CharacterState.action_at(6 + i)] = 1 << (18 + i)
 	# Si los ajustes todavía no traen la acción, queda en la N.
 	if not InputMap.has_action(&"guardar_arma"):
 		InputMap.add_action(&"guardar_arma")
@@ -47,6 +49,24 @@ func _on_screen_closed(_id: StringName) -> void:
 func _ui_open() -> bool:
 	var ui := get_node_or_null(^"/root/UiManager")
 	return ui != null and ui.call(&"is_open")
+
+var _shift_combo := false
+
+func _input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo or _ui_open() or player.dead:
+		return
+	var skill := SettingsService.skill_for(event)
+	if skill == &"":
+		return
+	if event.shift_pressed:
+		_shift_combo = true
+		_shift_held = 0.0
+		# Godot también marca pulsada la tecla simple. Ignorarla hasta soltarla.
+		var plain := SettingsService.event_to_string(event)
+		for action: StringName in SettingsService.ACTIONS:
+			if SettingsService.binding(action) == plain:
+				_stale[action] = true
+	get_viewport().set_input_as_handled()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _ui_open() or player.combatant.benchmark_protected:
@@ -120,6 +140,15 @@ func _down(action: StringName) -> bool:
 func _dodge_and_sprint(cmd: PlayerCommand, delta: float) -> void:
 	var hold: bool = SettingsService.get_value(&"controls", &"hold_sprint")
 	var sprint := false
+	var shift_dodge := SettingsService.binding(&"esquivar") == "k:Shift"
+	if _shift_combo:
+		_shift_held = 0.0
+		if not Input.is_key_pressed(KEY_SHIFT):
+			_shift_combo = false
+		if shift_dodge:
+			if _down(&"correr"):
+				cmd.buttons |= PlayerCommand.SPRINT
+			return
 	if SettingsService.get_value(&"controls", &"shift_mode") == "ambas":
 		# Un toque esquiva (al soltar); mantener corre.
 		if Input.is_action_pressed(&"esquivar"):
@@ -129,6 +158,10 @@ func _dodge_and_sprint(cmd: PlayerCommand, delta: float) -> void:
 				cmd.buttons |= PlayerCommand.DODGE
 			_shift_held = 0.0
 		sprint = _shift_held > TAP_SECONDS
+	elif shift_dodge:
+		# Al soltar se distingue el toque de esquiva de un acorde Shift + tecla.
+		if Input.is_action_just_released(&"esquivar"):
+			cmd.buttons |= PlayerCommand.DODGE
 	elif _down(&"esquivar"):
 		cmd.buttons |= PlayerCommand.DODGE
 	if hold:
@@ -164,6 +197,10 @@ func _skills(cmd: PlayerCommand) -> void:
 			if _down(action):
 				cmd.buttons |= bit
 			continue
-		if Input.is_action_just_pressed(action) and not _stale.erase(action):
+		if _stale.has(action):
+			if not Input.is_action_pressed(action):
+				_stale.erase(action)
+			continue
+		if Input.is_action_just_pressed(action):
 			_skill_toggles ^= bit
 		cmd.buttons |= _skill_toggles & bit

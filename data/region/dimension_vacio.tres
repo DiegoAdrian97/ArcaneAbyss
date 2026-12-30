@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RegionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/region_definition.gd" id="1_8gq76"]
+
+[resource]
+script = ExtResource("1_8gq76")
+id = &"dimension_vacio"
+display_name = "Dimensión del Vacío"
+description = "Baja gravedad y piedras que orbitan en la oscuridad."
+half = 144.0
+level_min = 85
+level_max = 100
+music = &"abismo"
+ambience_day = Array[StringName]([&"abismo"])
+ambience_night = Array[StringName]([&"abismo"])
+weather = {"despejado": 2, "niebla": 1}
+enemies = Array[Dictionary]([{"id": "fractura_viva", "weight": 1.0}])

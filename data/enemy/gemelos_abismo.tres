@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"gemelos_abismo"
+display_name = "Los Gemelos del Abismo"
+scene_path = "res://assets/models/chars/carcelero_sima.tscn"
+base_hp = 1915
+base_damage = 15
+base_xp = 1300
+model_scale = 1.25
+boss = true
+elite_allowed = false
+sight_range = 20.0
+attack_range = 3.0
+description = "Un destino, dos cuerpos."
+loot_table = &"jefe_coloso"
+archetype = &"jefe"
+phases = Array[float]([0.75, 0.5, 0.25])
+armor = 26.0
+run_speed = 3.9000000000000004
+attacks = Array[Dictionary]([{"id": &"golpe_gemelos_abismo", "anim": &"attack_a", "kind": &"melee", "shape": &"cone", "range": 3.6, "angle": 95.0, "windup": 0.83, "recover": 0.7, "cooldown": 1.4, "damage_mult": 1.0, "element": &"gravedad"}, {"id": &"doble_espiral", "anim": &"attack_b", "kind": &"area", "shape": &"area", "range": 19.0, "radius": 6.0, "damage_mult": 1.3, "element": &"gravedad", "windup": 1.35, "recover": 0.85, "cooldown": 6.0, "knockback": 3.0}])

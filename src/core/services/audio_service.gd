@@ -57,6 +57,13 @@ func set_reverb(zone: StringName) -> void:
 
 ## Streams de un id: <id>.ext o las variantes <id>_1.._n. Vacío si no hay (avisa una vez).
 func _streams(folder: String, id: StringName, ext: String) -> Array:
+	var voice := String(id).get_slice("_",0)
+	const ALIASES := {"titan":"coloso","corazon":"madre_ecos","reina":"hechicero","heraldo":"inquisidor",
+		"coleccionista":"arcanista","arquitecto":"coloso","gemelos":"guardian","escarabajo":"acechador",
+		"quebrantahielo":"guardian","anima":"espectro","velero":"espectro","sabueso":"acechador",
+		"oraculo":"hechicero","fractura":"hechicero","umbra":"espectro","devoraluz":"acechador"}
+	if ALIASES.has(voice) and String(id).get_slice("_",1) in ["alerta","dolor","muerte","ataque"]:
+		id = StringName(ALIASES[voice] + String(id).trim_prefix(voice))
 	var key := folder + id
 	if not _cache.has(key):
 		var found: Array = []

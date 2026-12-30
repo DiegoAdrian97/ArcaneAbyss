@@ -134,6 +134,8 @@ static func default_parent() -> Node:
 	return tree.current_scene if tree.current_scene else tree.root
 
 static func _instance(def: EnemyDefinition) -> Enemy:
+	if def.id in preload("res://src/world/umbrales.gd").LORDS:
+		return (load("res://src/world/umbral_boss.gd") as GDScript).new() as Enemy
 	match def.id:
 		&"devorador_estrellas": return (load("res://src/enemies/bosses/devorador.gd") as GDScript).new() as Enemy
 		&"custodio": return BossCustodio.new()

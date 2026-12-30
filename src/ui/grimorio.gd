@@ -35,7 +35,7 @@ func setup(d: Dictionary) -> void:
 	if GameSession.character.hero_class != "":
 		title = "Técnicas · " + GameSession.character.hero_class
 	tab = StringName(d.get("tab", tab))
-	selected = StringName(d.get("key", GameSession.character.loadout.get(&"q", &"fuego.proyectil.ninguno")))
+	selected = StringName(d.get("key", GameSession.character.loadout.get(GameSession.character.bar_slot(&"q"), &"fuego.proyectil.ninguno")))
 	element = StringName(String(selected).get_slice(".", 0))
 	var c := GameSession.character
 	if c.hero_class != "":
@@ -286,6 +286,17 @@ func _techniques(row: HBoxContainer, c: CharacterState) -> void:
 	if get_viewport_rect().size.y < 1000.0:
 		arbol.custom_minimum_size.y = 240
 	arbol.apply_filter(search, filters)
+	if c.can_use_bars():
+		var tabs := UiKit.hbox(6)
+		tabs.alignment = BoxContainer.ALIGNMENT_CENTER
+		for i in CharacterState.BAR_COUNT:
+			var tab_button := UiKit.button("Barra %d" % (i + 1), _switch_bar.bind(i))
+			tab_button.add_theme_font_size_override(&"font_size", UiKit.fs(15))
+			tab_button.toggle_mode = true
+			tab_button.button_pressed = c.skill_bar == i
+			tab_button.tooltip_text = "Barra %d · Clic derecho sobre una técnica equipada para quitarla" % (i + 1)
+			tabs.add_child(tab_button)
+		left.add_child(tabs)
 	left.add_child(_hotbar(c))
 
 	var panel := UiFrame.new(22.0, 0.0, false)
@@ -297,9 +308,21 @@ func _techniques(row: HBoxContainer, c: CharacterState) -> void:
 	hint("Arrastrar", "Mover")
 	hint("Rueda", "Zoom")
 	hint("C", "Centrar")
-	hint("Q E 1-4", "Asignar")
+	hint("Atajo", "Asignar")
+	if c.can_use_bars():
+		hint("Clic derecho", "Quitar")
 
 ## Los seis lugares de la barra: se les arrastra una técnica o se toca para poner la elegida.
+func _switch_bar(index: int) -> void:
+	GameSession.character.select_bar(index)
+	rebuild()
+
+func _clear_slot(base: StringName) -> void:
+	var c := GameSession.character
+	if c.can_use_bars() and c.loadout.erase(c.bar_slot(base)):
+		EventBus.loadout_changed.emit()
+		rebuild()
+
 func _hotbar(c: CharacterState) -> Control:
 	var row := UiKit.hbox(10)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -309,11 +332,16 @@ func _hotbar(c: CharacterState) -> Control:
 		b.slot = slot[0]
 		b.name = "barra_" + slot[0]
 		b.key_text = Bank._slot_text(slot[0])
-		b.spell = c.loadout.get(slot[0], &"")
+		b.spell = c.loadout.get(c.bar_slot(slot[0]), &"")
 		b.blocked = slot[2] != &"" and not GameSession.stats.has_flag(slot[2])
 		b.tooltip_text = "Todavía no abriste este lugar." if b.blocked else (
 			SpellFactory.Kit.title(c.hero_class, SpellFactory.Kit.index(c.hero_class, b.spell)) if SpellFactory.Kit.index(c.hero_class, b.spell) >= 0 else "Vacío")
 		b.pressed.connect(func() -> void: assign(slot[0], selected))
+		if c.can_use_bars() and b.spell != &"":
+			b.tooltip_text += "\nClic derecho para quitar"
+			b.gui_input.connect(func(ev: InputEvent) -> void:
+				if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_RIGHT:
+					_clear_slot(b.slot))
 		row.add_child(b)
 	return row
 
@@ -327,11 +355,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if arbol == null or not is_instance_valid(arbol) or not k.pressed or k.echo:
 		return
-	for slot: Array in Bank.SLOTS:
-		var action := StringName({"q": "habilidad_q", "e": "habilidad_e"}.get(slot[0], slot[0]))
-		if event.is_action_pressed(action):
+	var action := SettingsService.skill_for(event)
+	var c := GameSession.character
+	for i in (30 if c.can_use_bars() else 6):
+		if action == CharacterState.action_at(i):
 			get_viewport().set_input_as_handled()
-			assign(StringName(slot[0]), selected)
+			c.select_bar(floori(i / 6.0))
+			assign(CharacterState.LOADOUT_KEYS[i % 6], selected)
 			return
 	match k.keycode:
 		KEY_C: arbol.center()
@@ -411,7 +441,7 @@ func _usage(k: StringName, c: CharacterState) -> void:
 	_assign_row(k, c)
 
 func _assign_row(k: StringName, c: CharacterState) -> void:
-	_detail.add_child(UiKit.title("Asignar a", UiKit.BODY + 2))
+	_detail.add_child(UiKit.title("Asignar a barra %d" % (c.skill_bar + 1), UiKit.BODY + 2))
 	var row := HFlowContainer.new()
 	row.add_theme_constant_override(&"h_separation", 8)
 	row.add_theme_constant_override(&"v_separation", 8)
@@ -419,7 +449,7 @@ func _assign_row(k: StringName, c: CharacterState) -> void:
 		var b := UiKit.button(Bank._slot_text(slot[0]), assign.bind(slot[0], k))
 		b.name = "slot_" + slot[0]
 		b.toggle_mode = true
-		b.button_pressed = c.loadout.get(slot[0], &"") == k
+		b.button_pressed = c.loadout.get(c.bar_slot(slot[0]), &"") == k
 		b.disabled = slot[2] != &"" and not GameSession.stats.has_flag(slot[2])
 		row.add_child(b)
 	_detail.add_child(row)
@@ -593,7 +623,7 @@ func assign(slot: StringName, k: StringName) -> void:
 		return
 	if not slot_open(slot):
 		return
-	GameSession.character.loadout[slot] = k
+	GameSession.character.loadout[GameSession.character.bar_slot(slot)] = k
 	EventBus.loadout_changed.emit()
 	QuestService.notify(&"tutorial_action", &"crear_hechizo")
 	UiKit.sound(&"equipar")

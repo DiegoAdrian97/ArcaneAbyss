@@ -22,6 +22,9 @@ static var _next_uid: int = 1
 @export var boss: bool = false
 
 var uid: int
+# El signo indica el próximo impacto premiado: positivo técnica, negativo básico.
+var weave_target := 0
+var weave_until := 0.0
 var stats: StatBlock
 var health: float = 0.0
 var mana: float = 0.0
@@ -68,6 +71,8 @@ func setup(new_stats: StatBlock, new_level: int, new_faction: Faction) -> void:
 	refill()
 
 func refill() -> void:
+	weave_target = 0
+	weave_until = 0.0
 	dead = false
 	clear_statuses()
 	control_log.clear()

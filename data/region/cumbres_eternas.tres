@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RegionDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/region_definition.gd" id="1_efsli"]
+
+[resource]
+script = ExtResource("1_efsli")
+id = &"cumbres_eternas"
+display_name = "Cumbres Eternas"
+description = "Ventiscas entre picos y terrazas de hielo."
+half = 144.0
+level_min = 35
+level_max = 50
+music = &"montana"
+ambience_day = Array[StringName]([&"montana"])
+ambience_night = Array[StringName]([&"montana"])
+weather = {"despejado": 2, "niebla": 1}
+enemies = Array[Dictionary]([{"id": "quebrantahielo", "weight": 1.0}])

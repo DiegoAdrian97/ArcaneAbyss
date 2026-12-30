@@ -34,6 +34,14 @@ func grow(id: StringName, step: float) -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	var mb := event as InputEventMouseButton
+	if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_RIGHT:
+		var bar := block_at(mb.position)
+		if bar in HudLayout.EXTRA:
+			held = bar
+			HudLayout.rotate_bar(bar, size)
+			queue_redraw()
+			accept_event()
+		return
 	if mb and mb.button_index == MOUSE_BUTTON_LEFT:
 		_drag = mb.pressed
 		if mb.pressed:
@@ -63,4 +71,8 @@ func _draw() -> void:
 		draw_rect(r, Color(UiKit.SLATE_HI, 0.75 if on else 0.5))
 		draw_rect(r, UiKit.BONE if on else UiKit.BRASS, false, 2.0)
 		var label := "%s  %d %%" % [HudLayout.BLOCKS[id].name, roundi(float(HudLayout.saved(id).scale) * 100.0)]
+		if id in HudLayout.EXTRA:
+			label = HudLayout.BLOCKS[id].name
+			draw_string(UiKit.bold(), r.get_center() + Vector2(-r.size.x / 2.0, 6), label, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 17, UiKit.BONE)
+			continue
 		draw_string(UiKit.bold(), r.position + Vector2(10, 30), label, HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 20, UiKit.fs(21), UiKit.BONE)

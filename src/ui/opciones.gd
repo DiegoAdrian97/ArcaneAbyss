@@ -60,7 +60,7 @@ func _fill_move() -> void:
 	move_child(editor, 1) # sobre el velo, debajo del título y los botones
 	_let_through.call_deferred(body.get_parent().get_parent()) # diferido: el pie se completa después
 	body.alignment = BoxContainer.ALIGNMENT_CENTER
-	var help := UiKit.label("Arrastrá cada bloque. Rueda o + y − cambian el tamaño.", UiKit.H3)
+	var help := UiKit.label("Arrastrá para mover · Rueda para escalar · Clic derecho para girar barras 2 a 5", UiKit.H3)
 	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.add_child(help)
 	var row := UiKit.hbox(20)
@@ -249,7 +249,13 @@ func _tab_controles() -> void:
 			_conflict = {}
 			_capturing = action
 			b.text = "Presioná una tecla… (Esc cancela)")
-		_row(UiKit.ACTION_NAMES.get(action, action), b)
+		var caption := String(UiKit.ACTION_NAMES.get(action, action))
+		if action.begins_with("tecnica_"):
+			var index := int(action.trim_prefix("tecnica_")) - 1
+			if index == 6:
+				_list.add_child(UiKit.wrap_label("Barras adicionales · Pulsá una tecla o mantené Shift y pulsá otra. F8 sustituye al acceso local mientras esté asignada.", UiKit.SMALL, UiKit.ASH))
+			caption = "Barra %d · Ranura %d" % [1 + floori(index / 6.0), 1 + index % 6]
+		_row(caption, b)
 
 func _input(event: InputEvent) -> void:
 	if _capturing != &"":
@@ -258,6 +264,8 @@ func _input(event: InputEvent) -> void:
 		if not ((k and k.pressed and not k.echo) or (m and m.pressed)):
 			return
 		get_viewport().set_input_as_handled()
+		if k and SettingsService.is_skill(_capturing) and (k.physical_keycode == KEY_SHIFT or k.keycode == KEY_SHIFT):
+			return
 		var action := _capturing
 		_capturing = &""
 		if not (k and k.physical_keycode == KEY_ESCAPE and action != &"pausa"):

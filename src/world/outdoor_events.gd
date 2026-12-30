@@ -1,5 +1,28 @@
 extends Node3D
 ## El continente es dueño de los efectos y los retira al entrar en una mazmorra.
+var eclipse_pack: Array[Enemy] = []
+var eclipse_day := -1
+
+func _eclipse_pack(p: Player, land: Region) -> void:
+	var w := GameSession.world
+	if w.day % 7 != 0 or absf(w.hour - 12.0) >= 0.85:
+		for actor in eclipse_pack:
+			if is_instance_valid(actor):
+				actor.queue_free()
+		eclipse_pack.clear()
+		return
+	if eclipse_day == w.day:
+		return
+	var at := p.global_position
+	if at.y > World.ground_y(at) + 4.0:
+		return
+	eclipse_day = w.day
+	for i in 2:
+		var pos := at + Vector3(18 if i==0 else -18,0,14)
+		pos.y = World.ground_y(pos) + 0.2
+		if pos.is_finite() and land.contains(pos.x,pos.z):
+			eclipse_pack.append(EnemyFactory.spawn(&"umbra_eclipse" if i==0 else &"devoraluz",GameSession.character.level,pos,{"parent":self}))
+
 var last := Vector3.INF
 var foot := 1
 var tracks: Array[Node3D] = []
@@ -110,6 +133,8 @@ func _physics_process(delta: float) -> void:
 	_since = minf(_since, 0.3)
 	var p := World.current.player
 	var land := World.current.level_root as Region
+	if is_instance_valid(p) and land:
+		_eclipse_pack(p,land)
 	if not land or not is_instance_valid(p) or p.dead:
 		if stage:
 			_stop_job()

@@ -73,6 +73,19 @@ static func origin_of(base_id: StringName, legendary_id: StringName = &"") -> Pa
 			_lines[key] = out
 	return _lines[key]
 
+static func all_sources(d: Def) -> String:
+	var lines := origin_of(d.item_base,d.id) if d is LegendaryDefinition else origin_of(d.id)
+	var full := PackedStringArray()
+	if d is ItemDefinition:
+		var e: Dictionary = _index.get(d.id,{})
+		if LootService.set_of(d):
+			full.append_array(lines)
+		for category: String in ["cae","tienda","receta","mision"]:
+			if e.has(category):
+				var prefix: String = {"cae":"Botín de ","tienda":"En venta en "}.get(category,"")
+				full.append(prefix + ", ".join(PackedStringArray(e[category])))
+	return "\n".join(lines if full.is_empty() else full)
+
 static func _short(names: Array, most: int) -> String:
 	var head := ", ".join(PackedStringArray(names.slice(0, most)))
 	return head if names.size() <= most else "%s y %d más" % [head, names.size() - most]
@@ -123,6 +136,8 @@ static func _table_name(t: LootTable) -> String:
 	if users.is_empty():
 		return _zone_name(t.id)
 	if users.size() <= 2:
+		return ", ".join(PackedStringArray(users.map(func(e: EnemyDefinition) -> String: return e.display_name)))
+	if t.id == &"jefe_coloso":
 		return ", ".join(PackedStringArray(users.map(func(e: EnemyDefinition) -> String: return e.display_name)))
 	return PEOPLE.get(String(t.id), "enemigos")
 

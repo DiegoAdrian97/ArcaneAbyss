@@ -44,13 +44,17 @@ const RESOURCE_NAMES := {&"oro": "Oro", &"madera": "Madera", &"mineral": "Minera
 	&"fragmento_runa": "Fragmento de runa", &"hierba": "Hierba", &"fragmento_fuego": "Fragmento ígneo",
 	&"fragmento_hielo": "Fragmento glacial", &"fragmento_electricidad": "Fragmento voltaico",
 	&"fragmento_oscuridad": "Fragmento sombrío", &"fragmento_arcano": "Fragmento arcano", &"fragmento_gravedad": "Fragmento gravítico"}
-const REGION_NAMES := {&"valle": "Valle de Ceniza", &"ciudad": "Ciudad de las Agujas", &"agujas": "Ciudad de las Agujas",
+const REGION_NAMES := {&"desierto_cristal":"Desierto de Cristal", &"cumbres_eternas":"Cumbres Eternas",
+	&"pantano_almas":"Pantano de las Almas", &"archipielago":"Archipiélago Celestial", &"calcinadas":"Tierras Calcinadas",
+	&"sumergido":"Reino Sumergido", &"dimension_vacio":"Dimensión del Vacío",
+	&"valle": "Valle de Ceniza", &"ciudad": "Ciudad de las Agujas", &"agujas": "Ciudad de las Agujas",
 	&"pantano": "Marjal de los Ecos", &"marjal": "Marjal de los Ecos", &"montana": "Cordillera de Cristal", &"cordillera": "Cordillera de Cristal", &"cripta": "Cripta de la Fractura", &"abismo": "El Abismo"}
 const ACTION_NAMES := {&"accion_clase":"Acción de clase", &"elegir_forma":"Elegir forma", &"hombro":"Cambiar hombro", &"mover_adelante": "Avanzar", &"mover_atras": "Retroceder", &"mover_izquierda": "Izquierda",
 	&"mover_derecha": "Derecha", &"saltar": "Saltar", &"esquivar": "Esquivar", &"correr": "Correr", &"atacar": "Atacar",
 	&"secundario": "Bloquear / secundario", &"habilidad_q": "Habilidad 1", &"habilidad_e": "Habilidad 2",
 	&"definitiva": "Definitiva", &"rapido_1": "Acceso rápido 1", &"rapido_2": "Acceso rápido 2",
-	&"rapido_3": "Acceso rápido 3", &"rapido_4": "Acceso rápido 4", &"interactuar": "Interactuar", &"luz": "Luz", &"guardar_arma": "Guardar arma", &"montura": "Montura", &"cambiar_camara": "Cambiar cámara",
+	&"rapido_3": "Acceso rápido 3", &"rapido_4": "Acceso rápido 4",
+	&"interactuar": "Interactuar", &"luz": "Luz", &"guardar_arma": "Guardar arma", &"montura": "Montura", &"cambiar_camara": "Cambiar cámara",
 	&"consumible_1": "Consumible 1", &"consumible_2": "Consumible 2", &"consumible_3": "Consumible 3",
 	&"inventario": "Inventario", &"grimorio": "Grimorio", &"talentos": "Talentos", &"mapa": "Mapa",
 	&"misiones": "Misiones", &"personaje": "Personaje", &"construir": "Construir", &"pausa": "Pausa"}
