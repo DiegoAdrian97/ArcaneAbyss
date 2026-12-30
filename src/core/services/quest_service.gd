@@ -22,6 +22,9 @@ var _c: CharacterState:
 
 func _ready() -> void:
 	EventBus.enemy_killed.connect(_on_enemy_killed)
+	EventBus.level_up.connect(func(level: int) -> void:
+		if level >= SpellFactory.Kit.PATH_LEVEL and state(&"elegir_rama") == &"":
+			start(&"elegir_rama"))
 	EventBus.region_entered.connect(func(id: StringName) -> void: notify(&"reach", id))
 	EventBus.poi_discovered.connect(func(id: StringName) -> void: notify(&"reach", id))
 	EventBus.shrine_activated.connect(func(id: StringName) -> void: notify(&"reach", id))
@@ -81,6 +84,8 @@ func finish_tutorial() -> void:
 func can_start(id: StringName) -> bool:
 	var q := Database.get_def(&"quest", id) as QuestDefinition
 	if q == null or (id != &"m1_despertar" and not tutorial_done()):
+		return false
+	if id == &"elegir_rama" and (not SpellFactory.Kit.PATHS.has(_c.hero_class) or SpellFactory.Kit.path_for(_c) != ""):
 		return false
 	var s := state(id)
 	if s != &"" and not (q.repeatable and s == &"completada"):

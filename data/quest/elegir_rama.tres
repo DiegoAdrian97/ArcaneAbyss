@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="rama"]
+script = ExtResource("2")
+id = &"elegir"
+text = "Abrí el Grimorio y elegí tu especialización"
+type = &"interact"
+target = &"elegir_rama"
+hint = "Fuera de combate, abrí la pestaña Especialización y compará las dos ramas de tu clase."
+
+[resource]
+script = ExtResource("1")
+id = &"elegir_rama"
+display_name = "Dos caminos, un destino"
+description = "Tu formación te permite elegir una especialización. Compará sus técnicas en el Grimorio y elegí la que mejor acompañe tu forma de luchar."
+level = 20
+min_level = 20
+auto_start = true
+steps = Array[ExtResource("2")]([SubResource("rama")])

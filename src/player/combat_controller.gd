@@ -681,6 +681,8 @@ func use_ultimate() -> void:
 		return
 	if player.caster.cast_ultimate(player.eye_position(), player.aim_dir()):
 		player.viewmodel.play(&"ultimate", 0.9)
+	elif player.caster.can_ultimate() == &"sin_objetivo":
+		EventBus.toast.emit("Acercate a un enemigo para usar Sentencia de sangre.", &"info")
 
 func toggle_light() -> void:
 	if is_instance_valid(_orb):

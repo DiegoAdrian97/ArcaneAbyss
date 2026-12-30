@@ -15,6 +15,15 @@ const OVERCHARGE := [{"flag": &"sobrecarga_2", "hold": 1.6, "mult": 2.4}, {"flag
 const TAP := 0.15
 ## Daño necesario para cargar la definitiva, en múltiplos de la potencia base.
 const ULT_DAMAGE := 14.0
+const ClassUlt := preload("res://src/magic/ultimates/class_ultimate.gd")
+
+func ultimate_element() -> StringName:
+	if combatant and ClassUlt.KIT.has(combatant.hero_class):
+		if combatant.hero_class == "Arcano" and _is_player() and SpellFactory.Kit.path_for(GameSession.character) == "Criomante":
+			return &"hielo"
+		return ClassUlt.KIT[combatant.hero_class][2]
+	return dominant_element()
+
 ## En orden de desbloqueo.
 const ULTIMATES := {
 	&"lluvia_meteoritos": &"def_meteoritos", &"forma_elemental": &"def_elemental",
@@ -586,6 +595,10 @@ func cancel_hold() -> void:
 
 func unlocked_ultimates() -> Array[StringName]:
 	var out: Array[StringName] = []
+	if combatant and ClassUlt.KIT.has(combatant.hero_class):
+		if combatant.stats.has_flag(&"def_meteoritos"):
+			out.append(ClassUlt.KIT[combatant.hero_class][0])
+		return out
 	for id: StringName in ULTIMATES:
 		if combatant and combatant.stats.has_flag(ULTIMATES[id]):
 			out.append(id)
@@ -611,6 +624,8 @@ func can_ultimate(id: StringName = &"") -> StringName:
 		return &"activa"
 	if not free_mode and ult_charge < 1.0:
 		return &"sin_carga"
+	if id == &"sentencia" and ClassUlt.weakest(combatant) == null:
+		return &"sin_objetivo"
 	return &""
 
 func cast_ultimate(origin: Vector3, dir: Vector3, id: StringName = &"") -> bool:
@@ -623,11 +638,12 @@ func cast_ultimate(origin: Vector3, dir: Vector3, id: StringName = &"") -> bool:
 		&"forma_elemental": ultimate = UltimateForm.new()
 		&"dragon": ultimate = UltimateDragon.new()
 		&"tormenta_devastadora": ultimate = UltimateStorm.new()
+		_: ultimate = ClassUlt.new()
 	if not free_mode:
 		ult_charge = 0.0
 		ultimate_charge_changed.emit(0.0)
 	stop_channel()
-	ultimate.start(self, dominant_element(), origin, dir)
+	ultimate.start(self, ultimate_element(), origin, dir)
 	ultimate_used.emit(id)
 	return true
 

@@ -174,13 +174,13 @@ func _cross(id: StringName) -> void:
 	var from := region
 	var to := load("res://data/region_ambiente/%s.tres" % id) as RegionAmbience
 	set_region(id)
-	region = from.duplicate() as RegionAmbience
+	# La capa del suelo pertenece al destino desde el primer cuadro.
+	region = to.duplicate() as RegionAmbience
 	var blended: Array[Dictionary] = []
 	for p: Dictionary in to.get_property_list():
-		if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and p.type in [TYPE_FLOAT, TYPE_COLOR]:
+		if p.name != &"nieve" and p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and p.type in [TYPE_FLOAT, TYPE_COLOR]:
+			region.set(p.name, from.get(p.name))
 			blended.append(p)
-	if _crossing:
-		_crossing.kill()
 	_crossing = create_tween()
 	_crossing.tween_method(func(t: float) -> void:
 		for p in blended:
@@ -189,6 +189,8 @@ func _cross(id: StringName) -> void:
 
 
 func set_region(id: StringName) -> void:
+	if _crossing and _crossing.is_valid():
+		_crossing.kill()
 	if not has_node(^"Sondas"):
 		var probes := Sondas.new()
 		probes.name = "Sondas"
@@ -411,7 +413,7 @@ func _update(delta: float) -> void:
 	var phase := Estacion.fase(date, hora)
 	# En invierno la nieve se junta en pasto, copas y techos; bajo techo no.
 	var winter := Estacion.peso(phase, 3) * 0.55 * outdoor * (1.0 - _roof) * (1.0 - region.ceniza)
-	RenderingServer.global_shader_parameter_set(&"g_nieve", clampf(maxf(region.nieve, winter) + _w[5] * outdoor * 0.4, 0.0, 1.0))
+	RenderingServer.global_shader_parameter_set(&"g_nieve", clampf(maxf(region.nieve, winter) + minf(_w[5], WEATHER[clima][5]) * outdoor * 0.4, 0.0, 1.0))
 	RenderingServer.global_shader_parameter_set(&"g_ceniza", clampf(region.ceniza + _w[6] * outdoor * 0.45, 0.0, 1.0))
 	RenderingServer.global_shader_parameter_set(&"g_musgo", region.musgo)
 	RenderingServer.global_shader_parameter_set(&"g_viento", Vector4(breeze.x, breeze.y, wind, gust * wind))

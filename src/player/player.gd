@@ -59,7 +59,7 @@ var ultimate_charge: float:
 		return caster.ult_charge if caster else 0.0
 var ultimate_element: StringName:
 	get:
-		return caster.dominant_element() if caster else &""
+		return caster.ultimate_element() if caster else &""
 ## Lo que pesa cada clase al pisar: [volumen de las pisadas (dB), cuánto se hunde al caer].
 const PESO := {"Guerrero": [3.0, 1.35], "Asesino": [-8.0, 0.55], "Ninja": [-9.0, 0.45], "Arcano": [-1.0, 1.0],
 	"Mentalista": [-3.0, 0.8], "Druida": [1.0, 1.15]}

@@ -62,6 +62,7 @@ var _thud := 0.0 ## cuánto se hunde la silla por el golpe
 
 func _ready() -> void:
 	player.combatant.damaged.connect(_on_hurt)
+	EventBus.combat_state_changed.connect(_combat_changed)
 	EventBus.player_died.connect(func() -> void: dismount(true))
 	EventBus.equipment_changed.connect(func(_s: StringName) -> void: _chip())
 
@@ -125,7 +126,16 @@ func _under_roof() -> bool:
 			return false
 	return true
 
+func _combat_changed(on: bool) -> void:
+	if on and not active() and is_instance_valid(actor):
+		actor.hide()
+		actor.queue_free()
+		actor = null
+
 func check_shelter(delta: float) -> void:
+	if GameSession.in_combat and not active():
+		_combat_changed(true)
+		return
 	if flying or (not active() and not is_instance_valid(actor)):
 		return
 	_roof_timer -= delta
@@ -253,7 +263,7 @@ func dismount(thrown := false, store_mount := false) -> void:
 	player.velocity = Vector3.ZERO if not thrown else -Basis(Vector3.UP, heading).z * -2.5 + Vector3.UP * 3.0
 	GameSession.buffs.erase(&"montura")
 	if is_instance_valid(look):
-		if store_mount or thrown or player.dead or not is_instance_valid(World.current) or World.current.continent == null:
+		if store_mount or thrown or GameSession.in_combat or player.dead or not is_instance_valid(World.current) or World.current.continent == null:
 			look.queue_free()
 		else:
 			look.drop_reins()

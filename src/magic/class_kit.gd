@@ -63,6 +63,7 @@ static func select_path(path: String) -> bool:
 	if GameSession.in_combat or c.level < PATH_LEVEL or path not in PATHS.get(c.hero_class, []):
 		return false
 	c.combat_path = path
+	QuestService.notify(&"interact", &"elegir_rama")
 	return true
 
 static func specialize(s: SpellSpec, c: CharacterState) -> void:

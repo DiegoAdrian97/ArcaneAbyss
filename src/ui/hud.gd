@@ -94,6 +94,11 @@ func _ready() -> void:
 	b.level_up.connect(func(level: int) -> void:
 		_card("Nivel %d" % level, "Tenés puntos para repartir (%s) y un talento nuevo (%s)." % [UiKit.key_label(&"personaje"), UiKit.key_label(&"talentos")], UiKit.BONE))
 	b.milestone_unlocked.connect(func(id: StringName) -> void:
+		var role := GameSession.character.hero_class
+		if SpellCaster.ClassUlt.KIT.has(role) and id in SpellCaster.ULTIMATES.values():
+			var skill: Array = SpellCaster.ClassUlt.KIT[role]
+			_card(skill[1], skill[3] if id == &"def_meteoritos" else "Tu definitiva gana un 15 % de daño.", UiKit.FRACTURE)
+			return
 		var m := Database.get_def(&"milestone", id) as MilestoneDefinition
 		if m:
 			_card(m.display_name, m.description, UiKit.FRACTURE))

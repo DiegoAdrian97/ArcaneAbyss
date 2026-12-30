@@ -603,6 +603,15 @@ func _ultimates(row: HBoxContainer) -> void:
 	var p := U.panel()
 	row.add_child(p[0])
 	var col: VBoxContainer = p[1]
+	var role := GameSession.character.hero_class
+	if SpellCaster.ClassUlt.KIT.has(role):
+		var skill: Array = SpellCaster.ClassUlt.KIT[role]
+		var unlocked := GameSession.stats.has_flag(&"def_meteoritos")
+		col.add_child(UiKit.wrap_label(skill[1], UiKit.H3, Arbol.color_of(role)))
+		col.add_child(UiKit.wrap_label("Equipada automáticamente · %s" % UiKit.key_label(&"definitiva") if unlocked else "Se desbloquea al nivel 35", UiKit.SMALL, UiKit.BRASS))
+		col.add_child(UiKit.wrap_label(skill[3], UiKit.SMALL, UiKit.BONE))
+		col.add_child(UiKit.wrap_label("Infligí daño para llenar el medidor. Cada hito de definitiva posterior suma un 15 % de daño.", UiKit.SMALL, UiKit.ASH))
+		return
 	col.add_child(UiKit.wrap_label("Se cargan haciendo daño y toman el color de tu elemento dominante. Tecla %s." % UiKit.key_label(&"definitiva"), UiKit.SMALL, UiKit.ASH))
 	var current := StringName(GameSession.character.loadout.get(&"definitiva", &""))
 	for id in ULTIMATES:
@@ -620,6 +629,8 @@ func _ultimates(row: HBoxContainer) -> void:
 		col.add_child(UiKit.wrap_label(m.description if m and open else "Todavía es un rumor.", UiKit.SMALL, UiKit.ASH))
 
 func assign_ultimate(id: StringName) -> void:
+	if SpellCaster.ClassUlt.KIT.has(GameSession.character.hero_class):
+		return
 	GameSession.character.loadout[&"definitiva"] = id
 	EventBus.loadout_changed.emit()
 	rebuild()
