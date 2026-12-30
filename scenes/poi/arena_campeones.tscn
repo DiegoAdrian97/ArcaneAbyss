@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://src/world/interact/shrine.gd" id="12_ee2ox"]
 [ext_resource type="Script" path="res://src/world/interact/chest.gd" id="13_o068i"]
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="14_yicax"]
+[ext_resource type="Script" path="res://src/world/story/duelo_ruptura.gd" id="90_duelo"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jbw8s"]
 resource_name = "revoque"
@@ -1322,3 +1323,6 @@ script = ExtResource("14_yicax")
 reach_id = &"arena_campeones"
 size = Vector3(64, 16, 64)
 title = "Arena de los Campeones"
+
+[node name="DueloRuptura" type="Node3D" parent="."]
+script = ExtResource("90_duelo")

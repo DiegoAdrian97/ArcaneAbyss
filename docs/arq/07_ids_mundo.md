@@ -7,7 +7,7 @@
 4. Jefes de historia y enemigos pedidos por un paso `kill`/`boss`: deben existir (o reaparecer) mientras el paso esté activo.
 5. Regiones cerradas por flag: `paso_agujas` (salida sur del Valle), `puerta_oeste` (Ciudad→Marjal), `puerta_este` (Ciudad→Cordillera), `portal_abismo` (ascensor/portal).
 6. Diálogos sin NPC: emitir `EventBus.dialogue_requested(&"", id)` (tablón, notas, decisión final, pre-jefe).
-7. Pre-jefe m9: con el paso `rival` activo, en `arena_ruptura`: flag `m9_rival` = `selene` → diálogo `selene_ruptura` + enemigo `archimaga_selene`; `voss` → `voss_ruptura` + `gran_inquisidor`. El NPC se ausenta mientras pelea.
+7. Pre-jefe m9: con el paso `rival` activo, en `arena_campeones`: flag `m9_rival` = `selene` → diálogo `selene_ruptura` + enemigo `archimaga_selene`; `voss` → `voss_ruptura` + `gran_inquisidor`. El NPC se ausenta mientras pelea.
 
 ## Diálogo y saludos (pantalla `dialogo`)
 - Mostrar solo opciones cuyas `conditions` pasan `QuestService.check_conditions`; reevaluar al entrar a cada nodo. `next` vacío = cerrar. Aplicar `effects` al elegir; si un efecto abre otra pantalla (`open`: comercio, banco_hechizos, epilogo), no cerrarla.
@@ -37,7 +37,7 @@
 | `cripta_cofre_bifurcacion` `cripta_sala_elite` | interact | cripta | el segundo se notifica al limpiar la sala élite |
 | `ciudad` `marjal` `cordillera` | reach (región) | | automático |
 | `puerta_norte` `puerta_oeste` `puerta_este` | marcador | Ciudad / Valle | |
-| `plaza_pozo` `ascensor_pozo` `arena_ruptura` `nucleo_hechizo` | POI | plaza; estrato 5 | `nucleo_hechizo`: con m13 activa abre diálogo `decision_final` |
+| `plaza_pozo` `ascensor_pozo` `arena_campeones` `nucleo_hechizo` | POI | plaza; estrato 5 | `nucleo_hechizo`: con m13 activa abre diálogo `decision_final` |
 | `presentacion_orden` `charla_*` `entrega_mineral` | interact | (diálogo) | los notifican los diálogos: el mundo no hace nada |
 | `piedra_eco` (marcador `piedra_eco_1`) | interact ×3 | Marjal (−150,40)(60,−20)(150,−120) | `piedra_eco_1..3` |
 | `arbol_madre` | POI arena | Marjal (0,−130) | `madre_ecos` |

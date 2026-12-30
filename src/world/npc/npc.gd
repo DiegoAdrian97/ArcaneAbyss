@@ -336,7 +336,7 @@ func _indoors(at: Vector3) -> bool:
 
 ## normal | miedo (combate cerca) | reverencia (jugador temible)
 func mood() -> StringName:
-	if GameSession.in_combat and _enemy_near():
+	if npc_id != &"eco_arcanista" and GameSession.in_combat and _enemy_near(): # el eco ya está muerto: no se asusta
 		return &"miedo"
 	return &"reverencia" if GameSession.character.level >= 75 else &"normal"
 

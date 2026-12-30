@@ -274,6 +274,30 @@ func _populate(rng: RandomNumberGenerator, depth: int) -> void:
 		var l: Dictionary = s.get_meta(&"link")
 		if l.lock == "sello" and not encounters.has(l.a):
 			s.open()
+	_story()
+
+## Lo que la historia pone en cada estrato (07_ids_mundo): en la sala de entrada, que siempre se alcanza.
+func _story() -> void:
+	if _stratum == null:
+		return
+	var start := entry()
+	match _stratum.index:
+		3: # la placa de la forja (m11)
+			var plate := Note.new()
+			plate.dialogue_id = &"nota_18"
+			plate.uid = &"inscripcion_forja"
+			plate.transform = _beside(start, 2.4)
+			add_child(plate)
+		4: # el eco que espera (m11)
+			var echo := (load("res://scenes/interact/npc.tscn") as PackedScene).instantiate() as Npc
+			echo.npc_id = &"eco_arcanista"
+			echo.transform = _beside(start, 2.4)
+			add_child(echo)
+
+## Al costado de donde se aparece, mirando hacia ahí, y sin tapar el paso.
+static func _beside(start: Transform3D, side: float) -> Transform3D:
+	var at := start.origin + start.basis.x * side - start.basis.z * 1.5
+	return Transform3D(Basis.looking_at((at - start.origin).slide(Vector3.UP).normalized()), at)
 
 func _encounter(room: RoomTemplate, r: Dictionary, ids: Array[StringName], elites: int, boss: bool = false) -> void:
 	var enc := DungeonEncounter.new()
@@ -324,6 +348,10 @@ func _victory() -> void:
 		add_child(portal)
 	for m in room.markers(&"cofre"):
 		_chest(room, m, layout.rooms[layout.boss])
+	if _stratum and _stratum.index == 5 and not GameSession.character.decisions.has(&"m13_decision"):
+		var core := NucleoHechizo.new()
+		core.transform = _marker_transform(room, room.markers(&"centro")[0])
+		add_child(core)
 	var first_flag := StringName("primera_%s" % (_stratum.id if _stratum else &"cripta"))
 	var first: bool = not GameSession.flag(first_flag, false)
 	GameSession.set_flag(first_flag, true)

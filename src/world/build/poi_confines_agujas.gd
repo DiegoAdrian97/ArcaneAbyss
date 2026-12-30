@@ -367,6 +367,7 @@ func arena() -> Node3D:
 	kit.shrine(p, "arena", "Santuario de la Arena", 8, 404)
 	kit.chest(p, "arena_cofre", c.x - 27.0, c.y + 7.0, 1.2, "raro", 33)
 	kit.trigger(p, "arena_campeones", c.x, c.y, Vector3(64, 16, 64), "Arena de los Campeones")
+	kit.add(p, DueloRuptura.new(), c.x, c.y, 0.0, 0.0, "DueloRuptura")
 	return p
 
 

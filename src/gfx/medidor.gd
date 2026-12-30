@@ -179,6 +179,8 @@ func _desglose(segundos: float) -> void:
 		"sin ssao": [func() -> void: aire.env.ssao_enabled = false, func() -> void: aire.env.ssao_enabled = true],
 		"sin volumetrica": [func() -> void: aire.env.volumetric_fog_enabled = false, func() -> void: aire.env.volumetric_fog_enabled = true],
 		"sin rayos de sol": [func() -> void: aire._rayos.layers = 0, func() -> void: aire._rayos.layers = RayosSol.CAPA],
+		"sin reflejos en pantalla": [func() -> void: aire.env.ssr_enabled = false, func() -> void: aire.env.ssr_enabled = true],
+		"sin espejo del agua": [func() -> void: GfxQuality._values["reflejo"] = 0.0, func() -> void: GfxQuality._values["reflejo"] = GfxQuality.PRESETS["alto"]["reflejo"]],
 		"sin fsr2": [func() -> void: get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR, func() -> void: get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2],
 	}
 	for v: String in ["bosque", "fractura"]:
@@ -195,6 +197,21 @@ func _desglose(segundos: float) -> void:
 			_fila(k, await GfxQuality.benchmark(segundos))
 			(pruebas[k][1] as Callable).call()
 		aire.set_process(true)
+	# Ultra enciende lo más caro: cuánto cuesta cada cosa.
+	_anotar("\n== desglose ultra (bosque)")
+	_ubicar("bosque")
+	_libre("ultra", false)
+	await get_tree().create_timer(4.0).timeout
+	for k: String in ["todo", "sdfgi", "ssil", "ssr", "volumetric_fog", "ssao", "sol blando", "espejo"]:
+		cartel.text = "Desglose ultra · " + k
+		match k:
+			"todo": pass
+			"sol blando": aire.sun.light_angular_distance = 0.0
+			"espejo": GfxQuality._values["reflejo"] = 0.0
+			_: aire.env.set(k + "_enabled", false)
+		await get_tree().create_timer(1.6).timeout
+		_fila(k if k == "todo" else "sin " + k, await GfxQuality.benchmark(segundos))
+		GfxQuality.apply("ultra")
 
 func _pasada(q: String, dinamica: bool) -> void:
 	_anotar("\n== %s%s" % [q, " (resolución dinámica, tope 60)" if dinamica else " (sin tope)"])

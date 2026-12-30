@@ -75,7 +75,7 @@ S aviso|interact|charla_vera_aviso|1|vera|Hablá con Vera antes de entregar nada
 S decidir|choice||1|plaza_pozo|Entregá los fragmentos a la Orden o al Círculo|No hay vuelta atrás.|
 O sello|Entregar los fragmentos a la Orden del Sello|rep:orden_sello=25; rep:circulo_vacio=-25; flag:m9_rival=selene|
 O circulo|Entregar los fragmentos al Círculo del Vacío|rep:circulo_vacio=25; rep:orden_sello=-25; flag:m9_rival=voss|
-S rival|boss|humano|1|arena_ruptura|La otra casa viene a buscarte|Los hechiceros bajan la guardia al canalizar.|flag:rival_vencido
+S rival|boss|humano|1|arena_campeones|La otra casa viene a buscarte|Los hechiceros bajan la guardia al canalizar.|flag:rival_vencido
 S informar|interact|charla_m9_despues|1|plaza_pozo|Volvé con quien elegiste||
 
 @m10_descenso|El descenso|3|main auto|erudito|abismo|35|m9_ruptura

@@ -4,9 +4,8 @@ extends Node
 ## que la pantalla no ve (lo que a los reflejos en pantalla les falta). Hay un solo plano vivo, el del agua más cercana.
 
 const GROUP := &"agua_plana"
-const SIN_REFLEJO := 1 << 19 ## capa de lo que el espejo no dibuja: el agua misma y el pasto
+const SIN_REFLEJO := 1 << 19 ## capa de lo que el espejo no dibuja: el agua misma, el pasto y el sol con sombras. Las cámaras solo miran las capas 0 a 19
 const SOLO_REFLEJO := 1 << 20 ## el sol sin sombras del espejo
-const CON_SOMBRA := 1 << 21 ## el sol de siempre: sus sombras no se repiten en el espejo
 const WATERS: Array[StringName] = [&"agua", &"agua_rio", &"agua_pantano", &"agua_hielo"]
 const REACH := 90.0
 const FAR := 220.0
@@ -50,11 +49,12 @@ func _ready() -> void:
 	_view.gui_disable_input = true
 	_cam = Camera3D.new()
 	_cam.environment = _env
-	_cam.cull_mask = 0xFFFFF & ~(SIN_REFLEJO | CON_SOMBRA) | SOLO_REFLEJO
+	_cam.cull_mask = 0xFFFFF & ~SIN_REFLEJO | SOLO_REFLEJO
 	_view.add_child(_cam)
 	add_child(_view)
+	RenderingServer.viewport_set_measure_render_time(_view.get_viewport_rid(), true)
 	for l in luces:
-		l.layers = CON_SOMBRA
+		l.layers = SIN_REFLEJO
 		var twin := DirectionalLight3D.new()
 		twin.layers = SOLO_REFLEJO
 		twin.sky_mode = l.sky_mode
@@ -66,6 +66,7 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	_tell(0.0)
+	GfxQuality.espejo = RID()
 
 
 func _process(delta: float) -> void:
@@ -82,6 +83,7 @@ func _process(delta: float) -> void:
 	_shown = move_toward(_shown, 1.0 if on else 0.0, delta * 3.0)
 	_tell(_shown)
 	_frame += 1
+	GfxQuality.espejo = _view.get_viewport_rid() if on else RID()
 	if not on or _frame % int(GfxQuality.get_value("reflejo_cada")) != 0:
 		return
 	var full := get_viewport().get_visible_rect().size

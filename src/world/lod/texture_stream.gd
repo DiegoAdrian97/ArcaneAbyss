@@ -8,6 +8,7 @@ const TICK := 0.5
 const NEAR := 60.0 ## entra la grande
 const KEEP := 100.0 ## recién acá se suelta
 const CELL := 32.0
+const HEADER := 52 ## bytes antes de los píxeles en un .ctex
 
 var small: Dictionary[String, ImageTexture] = {} ## la chica queda siempre
 var low: Dictionary[String, bool] = {} ## rutas que hoy usan la chica
@@ -124,16 +125,31 @@ func update(here: Vector2) -> void:
 
 func lower(path: String) -> void:
 	if not small.has(path):
-		var tex := load(path) as Texture2D
-		var img := tex.get_image() if tex else null
-		if img == null or img.is_empty() or not img.has_mipmaps():
+		var little := quarter(load(path) as CompressedTexture2D)
+		if little == null:
 			return
-		var little := Image.create_from_data(img.get_width() / 4, img.get_height() / 4, true, img.get_format(),
-			img.get_data().slice(img.get_mipmap_offset(2)))
 		small[path] = ImageTexture.create_from_image(little)
 		small[path].set_meta(&"grande", path)
 	low[path] = true
 	_put(path, small[path])
+
+
+## La versión de un cuarto de lado, leída del archivo importado: pedírsela a la placa (get_image) frena el juego entero.
+static func quarter(tex: CompressedTexture2D) -> Image:
+	var f := FileAccess.open(tex.load_path, FileAccess.READ) if tex else null
+	if f == null or f.get_buffer(4).get_string_from_ascii() != "GST2":
+		return null
+	f.seek(HEADER - 16)
+	var kind := f.get_32() # 0: los píxeles tal cual
+	var w := f.get_16()
+	var h := f.get_16()
+	var mips := f.get_32()
+	var format := f.get_32() as Image.Format
+	if kind != 0 or mips < 3:
+		return null
+	var size := Image.create_empty(w / 4, h / 4, true, format).get_data_size()
+	f.seek(f.get_length() - size)
+	return Image.create_from_data(w / 4, h / 4, true, format, f.get_buffer(size))
 
 
 ## Cambia la textura en todos los materiales compartidos; sin referencias, la grande se descarga sola.

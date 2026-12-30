@@ -29,12 +29,12 @@ const PRESETS: Dictionary = {
 		"contacto": false, "pasto_densidad": 0.6, "pasto_dist": 35.0, "lod": 2.0, "particulas": 0.7, "decals": 64, "aniso": 3, "tex_mb": 192, "sondas": 4, "relieve": false},
 	"alto": {"escala": 0.85, "escala_modo": 2, "aa": 0, "sombra_tam": 4096, "sombra_dist": 70.0, "cascadas": 2,
 		"filtro_sombra": 2, "atlas_pos": 4096, "luces_sombra": 4, "ssao": true, "ssao_cal": 2, "ssil": false,
-		"ssr": true, "reflejo": 0.5, "reflejo_cada": 1, "sol_blando": 0.4, "sdfgi": false, "volumetrica": true, "vol_tam": 96, "vol_prof": 64, "rayos_sol": true, "rayos_num": 16, "glow": true,
+		"ssr": true, "reflejo": 0.4, "reflejo_cada": 2, "sol_blando": 0.0, "sdfgi": false, "volumetrica": true, "vol_tam": 96, "vol_prof": 64, "rayos_sol": true, "rayos_num": 16, "glow": true,
 		"contacto": true, "pasto_densidad": 0.85, "pasto_dist": 45.0, "lod": 1.0, "particulas": 1.0, "decals": 128, "aniso": 4, "tex_mb": 384, "sondas": 6, "relieve": true},
 	"ultra": {"escala": 1.0, "escala_modo": 2, "aa": 0, "sombra_tam": 4096, "sombra_dist": 140.0, "cascadas": 4,
 		"filtro_sombra": 3, "atlas_pos": 4096, "luces_sombra": 4, "ssao": true, "ssao_cal": 3, "ssil": true,
-		"ssr": true, "reflejo": 0.7, "reflejo_cada": 1, "sol_blando": 0.5, "sdfgi": true, "volumetrica": true, "vol_tam": 128, "vol_prof": 96, "rayos_sol": true, "rayos_num": 24, "glow": true,
-		"contacto": true, "pasto_densidad": 1.0, "pasto_dist": 70.0, "lod": 1.0, "particulas": 1.0, "decals": 256, "aniso": 4, "tex_mb": 768, "sondas": 8, "relieve": true},
+		"ssr": true, "reflejo": 0.5, "reflejo_cada": 1, "sol_blando": 0.5, "sdfgi": true, "volumetrica": true, "vol_tam": 128, "vol_prof": 96, "rayos_sol": true, "rayos_num": 24, "glow": true,
+		"contacto": true, "pasto_densidad": 1.0, "pasto_dist": 70.0, "lod": 1.0, "particulas": 1.0, "decals": 256, "aniso": 4, "tex_mb": 512, "sondas": 8, "relieve": true},
 }
 ## Orden pedido por el dueño: partículas, sombras lejanas, finura de la volumétrica y detalle chico (apagarla es lo último de todo); la resolución recién después
 ## (entre FIRST y el resto); y si con todo al mínimo no alcanza, lo demás.
@@ -45,6 +45,7 @@ const STEP_DOWN: Array = [["particulas", 0.55], ["sombra_tam", 2048], ["sombra_d
 const FIRST := 5
 const MIN_SCALE := 0.6
 
+var espejo := RID() ## el reflejo del agua, si se está dibujando: su costo va aparte del de la pantalla
 var preset: String = "alto"
 var dynamic := true
 var scale := 0.85
@@ -167,7 +168,7 @@ func _apply_values() -> void:
 	var ssao := int(_values["ssao_cal"]) as RenderingServer.EnvironmentSSAOQuality
 	RenderingServer.environment_set_ssao_quality(ssao, int(ssao) < 3, 0.5, 2, 50.0, 300.0)
 	RenderingServer.environment_set_ssil_quality(RenderingServer.ENV_SSIL_QUALITY_LOW, true, 0.5, 2, 50.0, 300.0)
-	RenderingServer.environment_set_ssr_half_size(preset != "ultra")
+	RenderingServer.environment_set_ssr_half_size(true)
 	RenderingServer.environment_set_volumetric_fog_volume_size(int(_values["vol_tam"]), int(_values["vol_prof"]))
 	RenderingServer.global_shader_parameter_set(&"g_pasto_dist", float(_values["pasto_dist"]))
 	# Metal de verdad solo donde hay sondas de reflejo; sin ellas los shaders usan el valor viejo.
@@ -186,7 +187,7 @@ func _process(delta: float) -> void:
 	_cooldown -= delta
 	if _cooldown > 0.0:
 		return
-	var gpu := RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())
+	var gpu := gpu_ms()
 	# Metal puede no medir la GPU: ahí manda lo que tarda el cuadro, sin dejar que un tirón suelto pese de más.
 	var cap := 1000.0 / clampf(Engine.max_fps if Engine.max_fps > 0 else 60, 30, 60)
 	_blind = gpu <= 0.0
@@ -200,11 +201,19 @@ func _process(delta: float) -> void:
 	_judge(avg, cap * 1.06 if _blind else cap * 0.93)
 
 
+## Milisegundos de placa del último cuadro, con la parte que le toca al reflejo del agua.
+func gpu_ms() -> float:
+	var ms := RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())
+	if ms > 0.0 and espejo.is_valid():
+		ms += RenderingServer.viewport_get_measured_render_time_gpu(espejo) / int(_values["reflejo_cada"])
+	return ms
+
+
 ## Una ventana de 30 cuadros: `avg` ms contra `limit` ms.
 func _judge(avg: float, limit: float) -> void:
 	if avg > limit:
 		_spare = 0
-		if _blind and _since_up < 6: # el último intento de subir no aguantó: el próximo, más tarde
+		if _since_up < 6: # el último intento de subir no aguantó: el próximo, más tarde (cada cambio de resolución es un tirón)
 			_patience = mini(_patience * 2, 256)
 		_since_up = 1000
 		_fast_windows = 0
@@ -242,7 +251,7 @@ func _judge(avg: float, limit: float) -> void:
 			return
 		# A ciegas no se sabe cuánto sobra: se prueba subir de a poco, y cada vez con más espera.
 		_fast_windows = _fast_windows + 1 if _blind or avg < limit * 0.8 else 0
-		if _fast_windows >= (_patience if _blind else 4) and scale < 1.0:
+		if _fast_windows >= (_patience if _blind else _patience / 4) and scale < 1.0:
 			_fast_windows = 0
 			_since_up = 0
 			_set_scale(scale + 0.05)
@@ -274,7 +283,7 @@ func benchmark(seconds: float) -> Dictionary:
 		var now := Time.get_ticks_usec()
 		frames.append((now - last) / 1000.0)
 		last = now
-		gpu += RenderingServer.viewport_get_measured_render_time_gpu(rid)
+		gpu += gpu_ms()
 		cpu += RenderingServer.viewport_get_measured_render_time_cpu(rid) + RenderingServer.get_frame_setup_time_cpu()
 	var n := frames.size()
 	if n == 0:

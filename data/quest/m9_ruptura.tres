@@ -58,7 +58,7 @@ effects = Array[Dictionary]([{
 "value": true
 }])
 hint = "Los hechiceros bajan la guardia al canalizar."
-marker = &"arena_ruptura"
+marker = &"arena_campeones"
 
 [sub_resource type="Resource" id="Resource_ngmtu"]
 script = ExtResource("2_mhkpd")
