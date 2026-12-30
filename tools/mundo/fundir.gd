@@ -15,9 +15,7 @@ func _initialize() -> void:
 	DirAccess.make_dir_recursive_absolute(dir)
 	var lejos := ProjectSettings.globalize_path("res://assets/regions/lejanos/")
 	DirAccess.make_dir_recursive_absolute(lejos)
-	var lotes := ProjectSettings.globalize_path("res://assets/regions/lotes/")
-	DirAccess.make_dir_recursive_absolute(lotes)
-	for d: String in [dir, lejos, lotes]:
+	for d: String in [dir, lejos]:
 		for f in DirAccess.get_files_at(d):
 			DirAccess.remove_absolute(d + f)
 	var batcher := load("res://src/world/build/batcher.gd")
@@ -54,7 +52,7 @@ func _initialize() -> void:
 		print("%s: %d piezas fundidas, %d copias lejanas" % [id, total, copias])
 		region.free()
 	FileAccess.open(ProjectSettings.globalize_path(SOURCES), FileAccess.WRITE).store_string(JSON.stringify(sources(), "\t") + "\n")
-	print("%d mallas unidas" % DirAccess.get_files_at(lotes).size())
+	print("%d mallas unidas" % batcher.save_shelf())
 	quit()
 
 

@@ -9,8 +9,9 @@ const PLAIN_SCRIPTS := ["res://src/world/build/detail_group.gd"] ## scripts que 
 
 ## Mallas ya unidas (tools/mundo/fundir.gd). Copiar o unir una malla le pide los vértices a la placa y espera la respuesta:
 ## una región trae cientos, y cada una frenaba un cuadro.
-const LOTES := "res://assets/regions/lotes/%s.res"
+const LOTES := "res://assets/regions/fusion/lotes.res"
 static var recording := false ## el horneado: lo que haya que calcular se guarda
+static var _stored: Dictionary = {} ## id de la pieza -> su malla guardada
 static var _ready_made: Dictionary = {} ## [malla, para lote] + materiales -> malla con sus materiales, o null si no se une
 static var _baked: Dictionary = {} ## malla + materiales -> copia con esos materiales puestos
 
@@ -154,9 +155,9 @@ static func _united(mi: MeshInstance3D, copy: bool) -> Mesh:
 
 
 static func _find(mi: MeshInstance3D, mats: Array, copy: bool) -> Mesh:
-	var file := _file_of(mi, mats)
-	if file != "" and Atlas.material() != null and ResourceLoader.exists(file):
-		var e := (load(file) as FusionData).celdas[0]
+	var id := _id_of(mi, mats)
+	if id != "" and Atlas.material() != null and _shelf().has(id):
+		var e: Dictionary = _shelf()[id]
 		if not e.unida and (not copy or e.propia):
 			return mi.mesh if copy else null
 		if e.malla != null:
@@ -165,13 +166,13 @@ static func _find(mi: MeshInstance3D, mats: Array, copy: bool) -> Mesh:
 			return e.malla
 	var from := _mesh_of(mi)
 	var one := Atlas.merged(from)
-	if recording and file != "":
-		_save(file, one, mats, one != from, copy, from == mi.mesh)
+	if recording and id != "":
+		_record(id, one, mats, one != from, copy, from == mi.mesh)
 	return one if copy or one != from else null
 
 
 ## "" si la malla no viene de un archivo o algún material no tiene nombre: no hay cómo reconocerla.
-static func _file_of(mi: MeshInstance3D, mats: Array) -> String:
+static func _id_of(mi: MeshInstance3D, mats: Array) -> String:
 	if mi.mesh.resource_path == "":
 		return ""
 	var size := mi.mesh.get_aabb().size
@@ -183,11 +184,11 @@ static func _file_of(mi: MeshInstance3D, mats: Array) -> String:
 		if m != null and m.resource_name == "":
 			return ""
 		id.append([m.resource_name if m else "", (m as ShaderMaterial).get_shader_parameter(&"alero") if m is ShaderMaterial else null])
-	return LOTES % String.num_uint64(hash(id), 16)
+	return String.num_uint64(hash(id), 16)
 
 
-static func _save(file: String, one: Mesh, mats: Array, merged: bool, copy: bool, own: bool) -> void:
-	if ResourceLoader.exists(file) and not copy:
+static func _record(id: String, one: Mesh, mats: Array, merged: bool, copy: bool, own: bool) -> void:
+	if _shelf().has(id) and not copy:
 		return
 	var from: Array[int] = []
 	var next := 0
@@ -206,9 +207,21 @@ static func _save(file: String, one: Mesh, mats: Array, merged: bool, copy: bool
 		clean.resource_path = ""
 		for s in clean.get_surface_count():
 			clean.surface_set_material(s, null)
+	_shelf()[id] = {"id": id, "unida": merged, "propia": own, "malla": clean, "fuentes": from}
+
+
+static func save_shelf() -> int:
 	var data := FusionData.new()
-	data.celdas = [{"unida": merged, "propia": own, "malla": clean, "fuentes": from}] as Array[Dictionary]
-	ResourceSaver.save(data, file, ResourceSaver.FLAG_COMPRESS)
+	data.celdas.assign(_shelf().values())
+	ResourceSaver.save(data, LOTES, ResourceSaver.FLAG_COMPRESS)
+	return data.celdas.size()
+
+
+static func _shelf() -> Dictionary:
+	if _stored.is_empty() and not recording and ResourceLoader.exists(LOTES):
+		for e in (load(LOTES) as FusionData).celdas:
+			_stored[e.id] = e
+	return _stored
 
 
 ## MultiMesh no admite materiales por superficie: si la pieza tiene, van en una copia compartida de la malla.

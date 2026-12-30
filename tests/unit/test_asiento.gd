@@ -41,7 +41,7 @@ func test_malla_unida_guardada() -> void:
 		MaterialLibrary.apply(barrel)
 		var mi := barrel.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
 		var mats: Array = range(mi.mesh.get_surface_count()).map(func(i: int) -> Material: return mi.get_active_material(i))
-		ok(ResourceLoader.exists(Batcher._file_of(mi, mats)), "está guardada")
+		ok(Batcher._shelf().has(Batcher._id_of(mi, mats)), "está guardada")
 		out.append(Batcher._find(mi, mats, true) if how == 0 else Batcher.Atlas.merged(Batcher._mesh_of(mi)))
 		barrel.free()
 	eq(out[0].get_surface_count(), out[1].get_surface_count(), "mismos dibujos")
