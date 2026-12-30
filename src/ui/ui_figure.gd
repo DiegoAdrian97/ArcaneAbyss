@@ -167,6 +167,15 @@ func stage(distance: float, height: float, fov: float) -> Array[Light3D]:
 		lamps.append(lamp)
 	return lamps
 
+## Espacio para seis cuerpos y armas, también en ventanas estrechas.
+func fit_lineup(distance: float, forward: float, fov: float, columns: int) -> float:
+	var aspect := maxf(0.1, size.x / maxf(1.0, size.y))
+	var tangent := tan(deg_to_rad(fov * 0.5))
+	var half_height := maxf(1.3, float(columns) * 0.85 / aspect)
+	var fitted := maxf(distance, forward + half_height / tangent)
+	_cam.position.z = fitted
+	return fitted
+
 func dress(equipment: Dictionary) -> void:
 	body.dress(equipment)
 

@@ -331,13 +331,15 @@ func _process(delta: float) -> void:
 	var roles: Array = SHOWCASE.keys()
 	var ease_ := 1.0 - exp(-7.0 * delta)
 	# Cada figura queda justo sobre su columna, sea cual sea el ancho.
-	var meter := _stage.size.y / (2.0 * DIST * tan(deg_to_rad(FOV / 2.0)))
+	var distance := _stage.fit_lineup(DIST, FORWARD, FOV, _bodies.size())
+	var meter := _stage.size.y / (2.0 * distance * tan(deg_to_rad(FOV / 2.0)))
 	var spacing := _stage.size.x / 6.0 / maxf(1.0, meter)
 	for i in _bodies.size():
 		var who := _bodies[i]
 		var on: bool = roles[i] == _role
-		who.position.x = (i - 2.5) * spacing
 		who.position.z = lerpf(who.position.z, FORWARD if on else 0.0, ease_)
+		# Mantener la figura sobre su columna al acercarla a la cámara.
+		who.position.x = (i - 2.5) * spacing * (distance - who.position.z) / distance
 		who.rotation.y = lerp_angle(who.rotation.y, PI + (0.28 if on else 0.0), ease_)
 		who.advance(delta)
 		UiFigure.pose(who, roles[i], on)
