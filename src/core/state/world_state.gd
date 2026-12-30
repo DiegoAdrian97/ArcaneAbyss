@@ -11,7 +11,7 @@ var yaw: float = 0.0
 var _hour := 9.0
 var _day := 1
 func _shared() -> bool:
-	return is_instance_valid(Coop) and Coop.story and self==GameSession.world and Coop.story.following()
+	return is_instance_valid(Coop) and Coop.story and self==GameSession.world and Coop.story.under_host_sky()
 var hour: float:
 	get:
 		return float(Coop.story.environment.get("hour",_hour)) if _shared() else _hour
@@ -32,7 +32,12 @@ var weather: StringName:
 			return StringName(Coop.story.environment.get("weather","despejado"))
 		return forecast if SettingsService.get_value(&"video", &"dynamic_weather") else &"despejado"
 	set(value):
-		forecast = value
+		if not _shared(): # el clima del anfitrión no queda en la partida del invitado
+			forecast = value
+
+## El pronóstico que tiene que mostrar el cielo: el del anfitrión estando de visita.
+func sky_forecast() -> StringName:
+	return weather if _shared() else forecast
 var flags: Dictionary = {}
 var opened: Dictionary = {}
 var killed_unique: Dictionary = {}

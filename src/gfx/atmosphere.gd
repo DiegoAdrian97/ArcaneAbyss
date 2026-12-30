@@ -115,8 +115,8 @@ func _ready() -> void:
 	if world != null:
 		hora = float(world.get("hour"))
 		region_id = world.get("region") if String(world.get("region")) != "" else region_id
-		if clima_inicial == &"" and String(world.get("forecast")) != "":
-			clima_inicial = StringName(world.get("forecast"))
+		if clima_inicial == &"" and String(world.call("sky_forecast")) != "":
+			clima_inicial = StringName(world.call("sky_forecast"))
 	set_region(region_id)
 	set_weather(clima_inicial if clima_inicial != &"" else region.clima, 0.0)
 	_wet = maxf(region.humedad, _w[7])
@@ -232,7 +232,7 @@ func _weather_setting(section: StringName, key: StringName) -> void:
 	if section == &"video" and key == &"dynamic_weather":
 		var world := _world()
 		if world != null:
-			set_weather(StringName(world.get("forecast")), 0.0)
+			set_weather(StringName(world.call("sky_forecast")), 0.0)
 
 func set_weather(id: StringName, seconds: float = 8.0) -> void:
 	if not WEATHER.has(id):

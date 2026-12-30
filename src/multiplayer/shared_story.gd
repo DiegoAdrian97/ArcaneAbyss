@@ -25,8 +25,25 @@ func bind(channel: Node, owner_: Node) -> void:
 func following() -> bool:
 	return net and net.local_id>1 and net.viewing and coop.shared.expires>0 and sheet!=null and Time.get_ticks_msec()<expires
 
+## La hora y el clima del anfitrión se quedan mientras dure la visita: si un cuadro tarda, el cielo no vuelve al propio.
+func under_host_sky() -> bool:
+	return net != null and net.local_id>1 and net.viewing and not environment.is_empty()
+
+func _sky(next: Variant) -> void:
+	if not next is Dictionary or not next.get("hour") is float or not is_finite(next.hour) or not next.get("day") is int or next.day<1 or not next.get("weather") is String:
+		return
+	next.hour = clampf(next.hour,0.0,23.999)
+	var old := StringName(environment.get("weather",""))
+	environment = next
+	if StringName(next.get("weather",""))!=old:
+		EventBus.weather_changed.emit(StringName(next.get("weather","despejado")))
+
 func _session() -> void:
 	if net.local_id==0 or not net.viewing:
+		var visited := not environment.is_empty()
+		environment.clear()
+		if visited and GameSession.world:
+			EventBus.weather_changed.emit(GameSession.world.weather)
 		_clear()
 		if net.local_id==0:
 			revision = 0
@@ -42,7 +59,6 @@ func _clear() -> void:
 		for node in get_tree().get_nodes_in_group(&"npcs"):
 			(node as Npc).update_marker()
 		flags.clear()
-		environment.clear()
 		QuestPlaces.forget()
 		changed.emit()
 
@@ -63,9 +79,12 @@ func _process(delta: float) -> void:
 	if next!=stamp:
 		stamp = next
 		revision += 1
+	var sky := {"hour":GameSession.world.hour,"day":GameSession.world.day,"weather":String(GameSession.world.weather)}
 	for id: int in net.viewers:
 		if net.in_encounter(id,coop.zone):
-			net.tell_group(id,"story","frame",{"revision":revision,"zone":coop.zone,"data":data,"environment":{"hour":GameSession.world.hour,"day":GameSession.world.day,"weather":String(GameSession.world.weather)}})
+			net.tell_group(id,"story","frame",{"revision":revision,"zone":coop.zone,"data":data,"environment":sky})
+		else:
+			net.tell_group(id,"story","sky",sky)
 	_dialogue_poll()
 
 func _receive(feature: String, action: String,data: Dictionary) -> void:
@@ -81,6 +100,9 @@ func _receive(feature: String, action: String,data: Dictionary) -> void:
 			UiManager.open(&"dialogo",data)
 		displaying = false
 		return
+	if action=="sky":
+		_sky(data)
+		return
 	if feature=="story" and action=="subtitle":
 		EventBus.subtitle.emit(str(data.get("speaker","")),str(data.get("text","")),float(data.get("seconds",3.0)))
 		return
@@ -88,10 +110,7 @@ func _receive(feature: String, action: String,data: Dictionary) -> void:
 		return
 	if not data.get("data") is Dictionary or int(data.get("revision",-1))<revision:
 		return
-	var old_weather: StringName = StringName(environment.get("weather",""))
-	environment = data.get("environment",{})
-	if StringName(environment.get("weather",""))!=old_weather:
-		EventBus.weather_changed.emit(StringName(environment.get("weather","despejado")))
+	_sky(data.get("environment"))
 	expires = Time.get_ticks_msec()+1800
 	if sheet and revision==int(data.revision):
 		return

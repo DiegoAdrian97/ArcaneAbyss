@@ -43,7 +43,7 @@ static func flag(id: StringName) -> StringName:
 	return StringName("montura_%s" % id)
 
 static func owned(id: StringName) -> bool:
-	return bool(GameSession.flag(flag(id), false))
+	return bool(GameSession.own_flag(flag(id), false))
 
 static func any_owned() -> bool:
 	return IDS.any(owned)

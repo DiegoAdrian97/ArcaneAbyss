@@ -36,7 +36,7 @@ static func slug(path: String) -> String:
 
 ## Premio de la secuencia de la rama; su cadena de misiones (maestría) lo sube un 50 %.
 static func flow_value(path: String) -> float:
-	return float(FLOW[path][1]) * (1.5 if GameSession.flag(StringName("maestria_" + slug(path)), false) else 1.0)
+	return float(FLOW[path][1]) * (1.5 if GameSession.own_flag(StringName("maestria_" + slug(path)), false) else 1.0)
 
 const PATHS := {
 	"Druida": ["Curación y Soporte", "Tanque"],

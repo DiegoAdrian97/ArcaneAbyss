@@ -20,6 +20,7 @@ func cleanup() -> void:
 	Coop.duel.pair.assign(old_pair)
 	Coop.story.sheet = null
 	Coop.story.flags.clear()
+	Coop.story.environment.clear()
 	World.current = old_world
 	super()
 
@@ -260,7 +261,34 @@ func test_environment_follows_host_without_overwriting_save() -> void:
 	eq(GameSession.world.hour,22.0,"no deriva el reloj del invitado")
 	eq(GameSession.world.to_dict().hour,10.0,"guarda su reloj propio")
 	Coop.story.sheet = null
+	eq(GameSession.world.hour,22.0,"un cuadro tardío no vuelve al cielo propio")
+	Coop.net.viewing = false
 	eq(GameSession.world.hour,10.0,"recupera su hora al salir")
+
+func test_guest_keeps_own_mount() -> void:
+	GameSession.set_flag(&"montura_caballo",true)
+	Coop.net.local_id = 2
+	Coop.net.viewing = true
+	Coop.shared.expires = Time.get_ticks_msec()+10000
+	Coop.story.sheet = CharacterState.new()
+	Coop.story.expires = Time.get_ticks_msec()+10000
+	Coop.story.flags = {}
+	ok(Mounts.owned(&"caballo"),"la montura es del personaje, no de la campaña anfitriona")
+
+func test_remote_body_swings_arm() -> void:
+	var body := PlayerBody.new()
+	tree.root.add_child(body)
+	_nodes.append(body)
+	var skeleton := body.find_children("*","Skeleton3D",true,false)[0] as Skeleton3D
+	body.play(&"idle")
+	body.advance(0.05)
+	var arm := skeleton.find_bone("upperarm.r")
+	if arm < 0:
+		arm = skeleton.find_bone("upperarm_r")
+	var before := skeleton.get_bone_global_pose(arm).basis
+	body.swing("light",0)
+	body.advance(0.19)
+	ok(not before.is_equal_approx(skeleton.get_bone_global_pose(arm).basis),"el golpe ajeno mueve el brazo")
 
 func test_dialogue_receives_host_text_and_close() -> void:
 	var npc := Database.get_def(&"npc",&"ysra") as NpcDefinition

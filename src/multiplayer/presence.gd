@@ -225,6 +225,7 @@ func _process(delta: float) -> void:
 		if not body:
 			body = PlayerBody.new()
 			add_child(body)
+			body.manual_animation() # los gestos se suman después de avanzar el clip
 			_dress(body,net.members[id].gear)
 			var plate := preload("res://src/ui/party_plate.gd").new()
 			body.add_child(plate)
@@ -236,6 +237,7 @@ func _process(delta: float) -> void:
 		body.global_position = target if body.global_position.distance_to(target) > 6 else body.global_position.lerp(target,weight)
 		body.rotation.y = lerp_angle(body.rotation.y,packet[3],weight)
 		body.play([&"idle",&"walk",&"run",&"jump"][packet[5]])
+		body.advance(delta)
 		if body.has_meta("party_plate"):
 			body.get_meta("party_plate").update_info(net.members[id].name,packet[4],duel.fighting(id))
 

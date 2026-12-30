@@ -456,6 +456,26 @@ func finisher() -> void:
 	_pose_angle = Vector3(-0.42,0.64,0.17)
 	_gesture = Vector3(-0.3,0.2,0.12)
 
+## Golpe básico visto de afuera: `kind` es light, heavy, arrow o magic.
+func swing(kind: String, combo := 0) -> void:
+	cancel_technique()
+	var side := -1.0 if combo % 2 else 1.0
+	_limb = "ambas" if kind == "arrow" else "r"
+	_contact = 0.45
+	_pose_duration = 0.7 if kind == "heavy" else 0.42
+	_pose_from = _pose_now
+	_pose_left = _pose_duration
+	_pose_angle = Vector3(-0.1, 0.35 * side, 0.05 * side)
+	_gesture = _pose_angle * 0.5
+	if kind in ["light", "heavy"]:
+		_wind = Vector3(-1.9, 0.45 * side, 0.3)
+		_stroke = Vector3(-1.15, -0.5 * side, -0.2)
+		_follow_through = Vector3(-0.6, -0.75 * side, -0.35)
+	else:
+		_wind = Vector3(-1.3, 0.0, 0.0)
+		_stroke = Vector3(-1.6, 0.0, 0.0)
+		_follow_through = _stroke
+
 ## Extremidad que acompaña una técnica con firma.
 var _limb := ""
 var _preparing: StringName

@@ -173,7 +173,7 @@ func _prepare_combo(s: SpellSpec) -> void:
 				_chain = 0
 				combatant.grant_buff(&"impulso", {&"vel_mov": 15.0, &"vel_ataque": 20.0, &"vel_lanzamiento": 20.0}, 6.0, "Impulso", 1)
 			elif _chain == 3:
-				if (c.peer_character.get_meta("coop_finisher",false) if c.peer_character else GameSession.flag(&"hecho_8", false)):
+				if (c.peer_character.get_meta("coop_finisher",false) if c.peer_character else GameSession.own_flag(&"hecho_8", false)):
 					s.damage *= 1.25
 					if not c.peer_id:
 						EventBus.toast.emit("Remate del maestro", &"bien")

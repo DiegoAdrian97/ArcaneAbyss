@@ -58,12 +58,12 @@ func _snapshot(player: Player) -> Dictionary:
 	var c := GameSession.character
 	var items := {}
 	var path := SpellFactory.Kit.path_for(c)
-	var flow: bool = not path.is_empty() and GameSession.flag(StringName("maestria_"+SpellFactory.Kit.slug(path)),false)
+	var flow: bool = not path.is_empty() and GameSession.own_flag(StringName("maestria_"+SpellFactory.Kit.slug(path)),false)
 	for slot: StringName in CharacterState.EQUIP_SLOTS:
 		var it: ItemInstance = c.equipment.get(slot)
 		if it:
 			items[slot] = it.to_dict()
-	return {"finisher":bool(GameSession.flag(&"hecho_8",false)),"flow":flow,"items":items,"attr":c.attr.duplicate(),"talents":c.talents.duplicate(),"path":c.combat_path,
+	return {"finisher":bool(GameSession.own_flag(&"hecho_8",false)),"flow":flow,"items":items,"attr":c.attr.duplicate(),"talents":c.talents.duplicate(),"path":c.combat_path,
 		"legacy":int(c.stats_log.get(&"legado",0)),"renown":int(c.stats_log.get(&"renombre",0)),
 		"level":c.level,"role":c.hero_class,"mana":player.combatant.mana,"charge":player.caster.ult_charge}
 
@@ -254,27 +254,27 @@ func _ultimate(c: Combatant,id: StringName,_origin: Vector3,dir: Vector3) -> voi
 	if net.viewing and view.expires and c == GameSession.player_combatant():
 		net.request_action("ult:"+String(id),dir)
 
-func launch(id: int,key: String,dir: Vector3) -> void:
+func launch(id: int,key: String,dir: Vector3) -> bool:
 	var caster := get_caster(id)
 	if not caster or not net.in_encounter(id,region):
-		return
+		return false
 	var unit := caster.combatant
 	var origin := unit.world_position()+Vector3.UP*1.5
 	if key.begins_with("ult:"):
 		caster.cast_ultimate(origin,dir,StringName(key.substr(4)))
-		return
+		return true
 	var token := key.get_slice("|",0)
 	if not SpellFactory.Kit.allowed(unit.peer_character,StringName(token)):
-		return
+		return false
 	var parts := token.split(".")
 	var spec := SpellFactory.build(parts[0],parts[1],parts[2],unit,unit.peer_character)
 	var mult := key.get_slice("|",1).to_float()
 	if not is_finite(mult):
-		return
+		return false
 	mult = clampf(mult,1.0,float(caster._overcharge().mult))
 	spec.radius *= 1.0 + (mult-1.0)*0.5
 	actors[id].set_meta("aim_time",Time.get_ticks_msec())
-	caster.cast(spec,origin,dir,mult)
+	return caster.cast(spec,origin,dir,mult)
 
 func basic(id: int,raw: String) -> SpellSpec:
 	var caster := get_caster(id)

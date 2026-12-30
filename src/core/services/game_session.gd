@@ -225,6 +225,10 @@ func set_flag(key: StringName, value: Variant) -> void:
 	world.flags[key] = value
 	EventBus.world_flag_changed.emit(key, value)
 
+## Lo que es del personaje y no de la campaña (monturas, maestrías): de visita se sigue mirando lo propio.
+func own_flag(key: StringName, default: Variant = null) -> Variant:
+	return world.flags.get(key, default)
+
 func flag(key: StringName, default: Variant = null) -> Variant:
 	if Coop.story.following():
 		return Coop.story.flags.get(key,default)

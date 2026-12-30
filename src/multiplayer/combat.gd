@@ -41,6 +41,8 @@ func _spell(spec: SpellSpec,caster: Combatant) -> void:
 		if native and not spec.basic:
 			if net.viewing and view.expires:
 				net.request_action("%s|%.4f" % [spec.key,float(spec.get_meta("coop_charge",1.0))],spec.get_meta("coop_direction",(GameSession.player as Player).aim_dir()))
+			elif net.local_id == 1:
+				local(String(spec.key)) # el hechizo ya salió: falta que los demás vean el gesto
 			return
 		local("magic" if spec.basic else String(spec.key))
 
@@ -134,8 +136,9 @@ func _launch(entry: Array) -> void:
 	if not net.members.has(id) or (not is_host and not net.in_encounter(id,region)):
 		return
 	if self.native and key not in ["light","heavy","arrow","magic"]:
-		if id != 1:
-			self.native.launch(id,raw,dir)
+		if is_host or self.native.launch(id,raw,dir):
+			var at: Vector3 = entry[3] if is_host else net.poses[id][2]
+			net.effect(id,region,"skill:"+key,at,at,Color.WHITE,0.2) # solo el gesto
 		return
 	var s: SpellSpec = _spec(id,key)
 	if self.native and not is_host:
@@ -157,7 +160,7 @@ func _launch(entry: Array) -> void:
 	if s.technique in ["quake","ring","roar"] or kind == "escudo":
 		end = a
 	var duration := clampf(a.distance_to(end)/maxf(8,s.speed),0.05,5.0) if kind == "proyectil" else 0.2
-	net.effect(id,region,kind,a,end,s.color,duration)
+	net.effect(id,region,"basic:"+raw if key in ["light","heavy","arrow","magic"] else kind,a,end,s.color,duration)
 	# El jugador anfitrión ya produjo su golpe mediante el controlador normal.
 	if is_host or kind == "escudo" or s.damage <= 0:
 		return
@@ -217,45 +220,89 @@ func _step(shot: Dictionary,delta: float) -> bool:
 			net.effect(shot.id,region,"impact",targets[i][2],targets[i][2],s.color,0.22,result.final)
 	return not projectile or not targets.is_empty() or shot.elapsed >= shot.time
 
-func _fx(_id: int,zone: String,kind: String,a: Vector3,b: Vector3,tint: Color,seconds: float,amount: float) -> void:
+## Lo que se ve de los otros: el gesto del cuerpo y lo que sale de su arma.
+func _fx(who: int,zone: String,kind: String,a: Vector3,b: Vector3,tint: Color,seconds: float,amount: float) -> void:
 	if zone != region or not is_inside_tree() or get_child_count() >= 64:
 		return
+	var body := Coop.actors.get(who) as PlayerBody
 	if kind == "impact":
 		for trail in get_children():
-			if trail.get_meta("shooter",0) == _id and trail.global_position.distance_to(a) < 3.0:
+			if trail.get_meta("shooter",0) == who and trail.global_position.distance_to(a) < 3.0:
 				trail.queue_free()
 				break
-	var visual := MeshInstance3D.new()
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.albedo_color = tint
-	mat.emission_enabled = true
-	mat.emission = tint
-	visual.material_override = mat
-	visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(visual)
-	var tween := visual.create_tween()
-	if kind in ["rayo","melee"] and a.distance_to(b) > 0.01:
-		var beam := BoxMesh.new()
-		beam.size = Vector3(0.06,0.06,a.distance_to(b))
-		visual.mesh = beam
-		visual.global_position = (a+b)*0.5
-		visual.look_at(b,Vector3.RIGHT if absf((b-a).normalized().y)>0.99 else Vector3.UP)
-		tween.tween_property(visual,"scale:x",0.01,seconds)
+		SpellVfx.spark(a)
+		if amount > 0:
+			var label := Label3D.new()
+			label.text = str(roundi(amount))
+			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			add_child(label)
+			label.global_position = b + Vector3.UP
+			label.create_tween().tween_callback(label.queue_free).set_delay(seconds*2.0)
+	elif kind.begins_with("skill:") and body and net.members.has(who):
+		var parts := kind.substr(6).split(".")
+		if parts.size() != 3:
+			return
+		var c := CharacterState.new()
+		c.hero_class = net.members[who].hero
+		c.level = net.members[who].level
+		var spec := SpellFactory.build(parts[0],parts[1],parts[2],null,c)
+		if spec.valid:
+			body.technique(spec)
+	elif kind.begins_with("basic:"):
+		var raw := kind.substr(6)
+		var attack := raw.get_slice("|",0)
+		var combo := int(raw.get_slice("|",1).to_float()) if attack == "light" else 0
+		if body:
+			body.swing(attack,combo)
+		_weapon_visual(who,attack,combo,a,b,tint,seconds)
+
+func _element_of(who: int) -> StringName:
+	for row: Array in net.members.get(who,{}).get("gear",[]):
+		if row[0] == "arma_principal":
+			var d := Database.get_def(&"item",StringName(row[1])) as ItemDefinition
+			if d and d.element in SpellFactory.ELEMENTS:
+				return d.element
+	return &"fisico"
+
+func _weapon_visual(who: int,attack: String,combo: int,a: Vector3,b: Vector3,tint: Color,seconds: float) -> void:
+	if a.distance_squared_to(b) < 0.01:
+		return
+	var element := _element_of(who)
+	var up := Vector3.RIGHT if absf((b-a).normalized().y) > 0.99 else Vector3.UP
+	var node: Node3D
+	if attack in ["light","heavy"]:
+		node = Node3D.new()
+		var arc := VfxRibbon.new(element,{&"core":0.2,&"flow":0.6})
+		var points := PackedVector3Array()
+		var side := -1.0 if combo % 2 else 1.0
+		for i in 9:
+			var turn := lerpf(-1.1,1.1,i/8.0) * side
+			points.append(Vector3(sin(turn),-turn*0.25 - 0.3,-cos(turn))*1.4)
+		node.add_child(arc)
+		arc.add(points,0.14 if attack == "heavy" else 0.08,0.8,true)
+		seconds = 0.16
+		AudioService.play(StringName("espada_swing_%d" % (3 if attack == "heavy" else clampi(combo,0,2)+1)),a)
+	elif attack == "arrow":
+		node = Node3D.new()
+		var mesh := ViewmodelMeshes.arrow()
+		mesh.rotation.x = -PI/2.0
+		node.add_child(mesh)
+		AudioService.play(&"arco_disparo",a)
 	else:
-		visual.mesh = SphereMesh.new()
-		visual.scale = Vector3.ONE*0.26
-		if kind == "proyectil":
-			visual.set_meta("shooter",_id)
-			visual.global_position = a
-			tween.tween_property(visual,"global_position",b,seconds)
-		else:
-			visual.global_position = b
-			if amount > 0:
-				var label := Label3D.new()
-				label.text = str(roundi(amount))
-				label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-				label.position.y = 1
-				visual.add_child(label)
-			tween.tween_property(visual,"scale",Vector3.ONE*(1.8 if kind == "area" else 0.6),seconds)
-	tween.tween_callback(visual.queue_free)
+		var s := SpellSpec.new()
+		s.basic = true
+		s.form = &"proyectil"
+		s.element = element if element != &"fisico" else &"arcano"
+		s.color = tint
+		node = SpellVfx.projectile(s)
+		MagicUtil.sfx("lanzar_%s" % s.element,a)
+	add_child(node)
+	node.global_position = a
+	node.look_at(b,up)
+	var tween := node.create_tween()
+	if attack in ["light","heavy"]:
+		tween.tween_interval(seconds)
+	else:
+		node.set_meta("shooter",who)
+		tween.tween_property(node,"global_position",b,seconds)
+	tween.tween_callback(node.queue_free)
