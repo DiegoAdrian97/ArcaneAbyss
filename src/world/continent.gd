@@ -20,6 +20,7 @@ const DROP_MARGIN := 180.0
 const LOOT := "res://assets/models/env/botin/"
 const Interiores := preload("res://src/world/build/interiores.gd")
 const Batcher := preload("res://src/world/build/batcher.gd")
+const Fusion := preload("res://src/world/lod/fusion.gd")
 const Hlod := preload("res://src/world/lod/hlod.gd")
 const TextureStream := preload("res://src/world/lod/texture_stream.gd")
 
@@ -64,6 +65,7 @@ func add(region: Region) -> void:
 		Interiores.furnish(region)
 		for poi: Node3D in _places(region):
 			Oclusores.vestir(poi)
+			Fusion.put(region.region_id, poi)
 			Batcher.batch(poi)
 			Hlod.build(poi)
 		region.set_meta(&"vestida", true)
@@ -293,6 +295,12 @@ func _bring(def: RegionDefinition) -> void:
 	Interiores.furnish(region)
 	for poi: Node3D in _places(region):
 		Oclusores.vestir(poi) # antes de juntar en lotes: después ya no se sabe qué modelo era
+		var fused := Fusion.path(region.region_id, poi)
+		await _load(fused)
+		if not is_inside_tree():
+			return
+		Fusion.put(region.region_id, poi)
+		_held.erase(fused)
 		Batcher.batch(poi)
 		await get_tree().process_frame
 		if not is_inside_tree():

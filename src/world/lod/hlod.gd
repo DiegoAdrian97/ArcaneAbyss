@@ -102,6 +102,8 @@ static func _collect(node: Node, xf: Transform3D, cells: Dictionary, root: bool)
 	var mats: Array = []
 	var mi := node as MeshInstance3D
 	var mmi := node as MultiMeshInstance3D
+	if mi != null and String(mi.name).begins_with("Fundido"):
+		return # piezas chicas juntas: no son un edificio
 	if mi != null and mi.mesh != null and mi.skin == null and mi.transparency == 0.0 and mi.visibility_range_begin == 0.0:
 		mesh = mi.mesh
 		places = [xf]

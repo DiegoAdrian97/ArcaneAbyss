@@ -23,7 +23,7 @@ static func give(model: Node3D, who: StringName, job: StringName = &"") -> NpcTo
 	t.name = "Herramienta"
 	skel.add_child(t)
 	t.bone_idx = bone
-	Props.add_mesh(t, String(what))
+	Props.Batcher._atlas(Props.add_mesh(t, String(what)))
 	t.visible = false
 	return t
 

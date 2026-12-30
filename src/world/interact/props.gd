@@ -4,6 +4,7 @@ extends RefCounted
 
 ## Lo de tools/arte/objetos.py: utilería, herramientas y plantillas modeladas en Blender.
 const OBJ := "res://assets/models/env/objetos/%s.glb"
+const Batcher := preload("res://src/world/build/batcher.gd")
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _clips: Dictionary[StringName, Animation] = {}
 
@@ -48,6 +49,9 @@ static func model(name: String, size: Vector3, color: Color, scenes: Dictionary 
 			var n := (scenes[p] as PackedScene).instantiate() as Node3D
 			# También cubre los modelos instanciados después de vestir la región.
 			MaterialLibrary.apply(n)
+			for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+				if mi.skin == null and mi.mesh != null:
+					Batcher._atlas(mi) # sus maderas y hierros, en un solo dibujo
 			for far: Node in n.find_children("*_lod?", "MeshInstance3D", true, false):
 				(far as MeshInstance3D).visible = far.name.ends_with("0") # suelto se ve siempre de cerca
 			return n

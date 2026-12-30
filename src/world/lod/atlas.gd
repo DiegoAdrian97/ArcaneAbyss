@@ -137,6 +137,8 @@ static func material() -> ShaderMaterial:
 	var shape := PackedVector4Array()
 	var weather := PackedVector4Array()
 	var rust := PackedVector4Array()
+	var f0 := PackedVector4Array()
+	var mean := PackedVector4Array()
 	for set_name in LAYERS:
 		var m := MaterialLibrary.get_material(set_name) as ShaderMaterial
 		var p := func(key: StringName, fallback: float) -> float:
@@ -146,10 +148,16 @@ static func material() -> ShaderMaterial:
 		weather.append(Vector4(p.call(&"variacion", 1.0), p.call(&"acumula", 1.0), p.call(&"mojable", 1.0), p.call(&"desgaste", 1.0)))
 		var patina: Variant = m.get_shader_parameter(&"patina")
 		var c := (patina as Color).srgb_to_linear() if patina != null else Color.BLACK
-		rust.append(Vector4(c.r, c.g, c.b, 0))
+		rust.append(Vector4(c.r, c.g, c.b, p.call(&"acabado", 0.0)))
+		var metal: Vector3 = MaterialLibrary.METAL_F0.get(set_name, Vector3.ZERO)
+		f0.append(Vector4(metal.x, metal.y, metal.z, p.call(&"fibra", 0.0)))
+		var tone: Vector3 = MaterialLibrary.METAL_MEDIO.get(set_name, Vector3.ONE)
+		mean.append(Vector4(tone.x, tone.y, tone.z, p.call(&"detalle", 0.7)))
 	_material.set_shader_parameter(&"forma", shape)
 	_material.set_shader_parameter(&"clima_capa", weather)
 	_material.set_shader_parameter(&"patina_capa", rust)
+	_material.set_shader_parameter(&"f0_capa", f0)
+	_material.set_shader_parameter(&"medio_capa", mean)
 	return _material
 
 

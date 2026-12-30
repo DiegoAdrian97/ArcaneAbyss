@@ -25,6 +25,7 @@ const CLASSES: Dictionary = {
 }
 const BODY_CELL := 32.0
 const REACH := 56.0
+const BLOCK := 3 ## celdas por lado que de lejos se dibujan juntas, en un solo lote
 ## Desde acá el árbol es un cartel (TreeImpostor): la malla media termina antes.
 const IMPOSTOR_FROM := {"bajo": 48.0, "mac": 48.0, "medio": 55.0, "alto": 60.0, "ultra": 80.0}
 
@@ -165,7 +166,8 @@ var _built := false
 var _forest: Array[Array] = []
 var _detail_key := Vector2.ZERO
 var _detail_preset := ""
-var _distant: Array[MultiMeshInstance3D] = [] ## siluetas lejanas de árboles, una por celda
+var _distant: Array[MultiMeshInstance3D] = [] ## siluetas lejanas de árboles, una por celda y una por bloque
+var _blocks: Array[Array] = [] ## [bloque, celdas que reemplaza, de su centro al de la celda más corrida]
 var _impostors_on := true
 
 func _detail() -> void:
@@ -217,6 +219,16 @@ func _detail() -> void:
 			var end: float = (ranges.z if group[1] == "medio" else ranges.w) - (16.0 if group[1] == "medio" else 11.0)
 			for mmi: MultiMeshInstance3D in [items[0], mid]:
 				_fade_out(mmi.multimesh.mesh, end)
+	# Un bloque entra recién cuando todas sus celdas ya son siluetas.
+	for b in _blocks:
+		var block := b[0] as MultiMeshInstance3D
+		var begin := 0.0
+		var end := 0.0
+		for cell: MultiMeshInstance3D in b[1]:
+			begin = maxf(begin, cell.visibility_range_begin + cell.visibility_range_begin_margin)
+			end = maxf(end, cell.visibility_range_end)
+		block.visibility_range_begin = begin + float(b[2])
+		block.visibility_range_end = maxf(end, begin + 1.0) + float(b[2])
 
 
 func _ready() -> void:
@@ -322,7 +334,7 @@ func _add_species(m: Dictionary, list: PackedFloat32Array, species: String) -> v
 				distant_instance.set_meta(&"especie", species)
 				distant_instance.set_meta(&"fuente", lods[1] if lods[1] != null else lods[0])
 				distant_instance.set_meta(&"datos", packed)
-				distant_instance.set_meta(&"arboles", mine.filter(func(t: Dictionary) -> bool: return t["near"][0] == cell))
+				distant_instance.set_meta(&"arboles", mine.filter(func(t: Dictionary) -> bool: return t["near"][0] == cell).map(func(t: Dictionary) -> Array: return [t, t["near"][1]]))
 				_distant.append(distant_instance)
 			else:
 				far_mm[cell] = [_batch(holder, lods[2], packed, cls[1], cls[2], false)]
@@ -345,6 +357,50 @@ func _add_species(m: Dictionary, list: PackedFloat32Array, species: String) -> v
 		for part: Array in layers:
 			for mmi: MultiMeshInstance3D in (part[0] as Dictionary).get(part[1][0], []):
 				t["slots"].append([mmi.multimesh, part[1][1], Transform3D(t["xf"].basis, t["xf"].origin - mmi.position)])
+	if not far_mm.is_empty():
+		_add_blocks(holder, near, far_mm, mine, whole, species)
+
+
+## De lejos, BLOCK×BLOCK celdas son un solo lote. Lo cambia el motor (`visibility_parent`): o el bloque o sus celdas.
+func _add_blocks(holder: Node3D, near: Dictionary, far_mm: Dictionary, mine: Array[Dictionary], whole: AABB, species: String) -> void:
+	var groups: Dictionary[Vector2i, Array] = {}
+	for cell: Vector2i in far_mm:
+		(groups.get_or_add(Vector2i((Vector2(cell) / BLOCK).floor()), []) as Array).append(cell)
+	for key in groups:
+		var cells: Array = groups[key]
+		if cells.size() < 2:
+			continue
+		var list: Array = []
+		var first: Dictionary[Vector2i, int] = {}
+		for cell: Vector2i in cells:
+			first[cell] = list.size()
+			list.append_array(near[cell])
+		var packed := _pack_cell(list, whole)
+		var sample := far_mm[cells[0]][0] as MultiMeshInstance3D
+		var block := _batch(holder, sample.multimesh.mesh, packed, sample.visibility_range_begin, sample.visibility_range_end, false)
+		block.name = "Bloque%d_%d" % [key.x, key.y]
+		block.custom_aabb = packed[3]
+		var centre := block.position + block.custom_aabb.get_center()
+		var spread := 0.0
+		var parts: Array[MultiMeshInstance3D] = []
+		for cell: Vector2i in cells:
+			var part := far_mm[cell][0] as MultiMeshInstance3D
+			spread = maxf(spread, centre.distance_to(part.position + part.custom_aabb.get_center()))
+			part.visibility_parent = NodePath("../" + block.name)
+			parts.append(part)
+		_blocks.append([block, parts, spread])
+		var trees: Array = []
+		for t in mine:
+			if first.has(t["near"][0]):
+				var i: int = first[t["near"][0]] + int(t["near"][1])
+				trees.append([t, i])
+				t["slots"].append([block.multimesh, i, Transform3D(t["xf"].basis, t["xf"].origin - block.position)])
+		if sample.has_meta(&"especie"):
+			block.set_meta(&"especie", species)
+			block.set_meta(&"fuente", sample.get_meta(&"fuente"))
+			block.set_meta(&"datos", packed)
+			block.set_meta(&"arboles", trees)
+			_distant.append(block)
 
 
 ## Sustituye juntos el árbol lejano y el recorte que proyecta su sombra.
@@ -362,11 +418,12 @@ func apply_impostor(species: String) -> void:
 		mm.mesh = card
 		mm.instance_count = packed[2]
 		mm.buffer = packed[1]
-		for tree: Dictionary in d.get_meta(&"arboles"):
+		for entry: Array in d.get_meta(&"arboles"):
+			var tree: Dictionary = entry[0]
 			var xf := Transform3D((tree["xf"] as Transform3D).basis, (tree["xf"] as Transform3D).origin - d.position)
-			tree["slots"].append([mm, tree["near"][1], xf])
+			tree["slots"].append([mm, entry[1], xf])
 			if is_felled(tree):
-				mm.set_instance_transform(tree["near"][1], Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), xf.origin))
+				mm.set_instance_transform(entry[1], Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), xf.origin))
 		d.set_meta(&"silueta", d.multimesh)
 		d.set_meta(&"impostor", mm)
 		if card.has_meta(&"sombra_copa"):

@@ -19,35 +19,35 @@ static func bake(src: String, layers: PackedInt32Array) -> TerrainData:
 		var img := Image.create_from_data(d.size, d.size, false, Image.FORMAT_RGBA8,
 			FileAccess.get_file_as_bytes(src + "control_%s.bin" % key))
 		d.set("control_" + key, ImageTexture.create_from_image(img))
-	var normals := PackedVector3Array()
-	normals.resize(d.size * d.size)
-	for z in d.size:
-		for x in d.size:
-			var i := z * d.size + x
-			var l := d.heights[i - 1] if x > 0 else d.heights[i]
-			var r := d.heights[i + 1] if x < d.size - 1 else d.heights[i]
-			var u := d.heights[i - d.size] if z > 0 else d.heights[i]
-			var b := d.heights[i + d.size] if z < d.size - 1 else d.heights[i]
-			normals[i] = Vector3(l - r, 2.0, u - b).normalized()
 	var n := (d.size - 1) / CHUNK
 	for cz in n:
 		for cx in n:
 			for lod in 4:
-				d.meshes.append(_chunk(d, normals, cx * CHUNK, cz * CHUNK, 1 << lod))
+				d.meshes.append(block(d, cx * CHUNK, cz * CHUNK, CHUNK, 1 << lod))
 	return d
 
 
-static func _chunk(d: TerrainData, normals: PackedVector3Array, ox: int, oz: int, step: int) -> ArrayMesh:
-	var side := CHUNK / step + 1
+static func _normal(d: TerrainData, x: int, z: int) -> Vector3:
+	var h := d.heights
+	var i := z * d.size + x
+	return Vector3(h[i - 1 if x > 0 else i] - h[i + 1 if x < d.size - 1 else i], 2.0,
+		h[i - d.size if z > 0 else i] - h[i + d.size if z < d.size - 1 else i]).normalized()
+
+
+## `span` metres of ground from sample (ox, oz), one vertex every `step`. What falls off the map folds onto its edge.
+static func block(d: TerrainData, ox: int, oz: int, span: int, step: int) -> ArrayMesh:
+	var side := span / step + 1
 	var verts := PackedVector3Array()
 	var norms := PackedVector3Array()
 	var colors := PackedColorArray()
 	var indices := PackedInt32Array()
 	for z in side:
 		for x in side:
-			var i := (oz + z * step) * d.size + ox + x * step
-			verts.append(Vector3(x * step - CHUNK * 0.5, d.heights[i], z * step - CHUNK * 0.5))
-			norms.append(normals[i])
+			var gx := mini(ox + x * step, d.size - 1)
+			var gz := mini(oz + z * step, d.size - 1)
+			var i := gz * d.size + gx
+			verts.append(Vector3(gx - ox - span * 0.5, d.heights[i], gz - oz - span * 0.5))
+			norms.append(_normal(d, gx, gz))
 			var s := d.shade[i] / 255.0
 			colors.append(Color(s, s, s, 1.0))
 	for z in side - 1:
