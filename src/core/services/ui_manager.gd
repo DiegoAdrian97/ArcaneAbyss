@@ -53,7 +53,7 @@ func open(screen: StringName, data: Dictionary = {}) -> void:
 		node.call(&"setup", data)
 	add_child(node)
 	if not PASSIVE.has(screen):
-		get_tree().paused = LOCKED.has(screen)
+		get_tree().paused = LOCKED.has(screen) and not Coop.net.local_id
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	screen_opened.emit(screen)
 

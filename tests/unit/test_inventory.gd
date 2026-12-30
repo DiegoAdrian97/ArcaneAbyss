@@ -147,6 +147,8 @@ func test_stash() -> void:
 	eq(GameSession.character.inventory.size(), 1, "en inventario")
 
 func test_resources_and_death_penalty() -> void:
+	var before_settings: Dictionary = SettingsService._values.duplicate(true)
+	SettingsService._values[&"gameplay"][&"death_penalty"] = true
 	GameSession.add_resource(&"madera", 10)
 	GameSession.world.expedition[&"active"] = true
 	GameSession.add_resource(&"madera", 8)
@@ -154,6 +156,7 @@ func test_resources_and_death_penalty() -> void:
 	eq(GameSession.resource(&"madera"), 14, "pierde la mitad de lo no asegurado")
 	ok(not GameSession.spend_resources({&"madera": 15}), "no alcanza")
 	ok(GameSession.spend_resources({&"madera": 14}), "alcanza")
+	SettingsService._values = before_settings
 
 func test_wear_by_use() -> void:
 	var sword := _give(&"espada_hierro")

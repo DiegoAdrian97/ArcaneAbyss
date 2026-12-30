@@ -9,7 +9,7 @@ signal dropped ## se cortó sin que nadie se fuera: conviene volver a entrar
 signal ended ## el anfitrión cerró la sala o nos sacó
 signal notice(line: String)
 
-const VERSION := "coop-6" # subirlo cuando cambien los mensajes: Windows y Mac se entienden si coincide
+const VERSION := "coop-7" # subirlo cuando cambien los mensajes: Windows y Mac se entienden si coincide
 const PORT := 27481
 const Keys := preload("res://src/multiplayer/invite.gd")
 var members := {}
@@ -666,3 +666,34 @@ func _tale(data: Dictionary) -> void:
 	if _trusted:
 		tale = data
 		story.emit(data)
+
+# Operaciones de grupo. Solo el anfitrión publica el estado confirmado.
+signal group_request(sender: int, feature: String, action: String, data: Dictionary)
+signal group_update(feature: String, action: String, data: Dictionary)
+
+func ask_group(feature: String, action: String, data := {}) -> void:
+	if local_id == 1:
+		group_request.emit(1,feature,action,data)
+	elif local_id > 1:
+		_group_ask.rpc_id(1,feature,action,data)
+
+@rpc("any_peer","call_remote","reliable",4)
+func _group_ask(feature: String, action: String, data: Dictionary) -> void:
+	var sender := multiplayer.get_remote_sender_id()
+	if local_id != 1 or not members.has(sender) or feature not in ["rescue","trade"] or action.length()>24 or var_to_bytes(data).size()>49152:
+		return
+	if _allowed(sender,"group_"+feature+"_"+action,80):
+		group_request.emit(sender,feature,action,data)
+
+func tell_group(target: int, feature: String, action: String, data := {}) -> void:
+	if local_id != 1:
+		return
+	if target == 1:
+		group_update.emit(feature,action,data)
+	elif members.has(target):
+		_group_tell.rpc_id(target,feature,action,data)
+
+@rpc("authority","call_remote","reliable",4)
+func _group_tell(feature: String, action: String, data: Dictionary) -> void:
+	if feature in ["rescue","trade"] and var_to_bytes(data).size()<=49152:
+		group_update.emit(feature,action,data)

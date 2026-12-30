@@ -65,7 +65,7 @@ func _weave_kind(hit: HitInfo) -> int:
 func resolve(hit: HitInfo) -> HitResult:
 	var r := HitResult.new()
 	var t := hit.target
-	if not _ok(t) or t.dead or t.benchmark_protected or t.has_meta("coop_suspended"):
+	if not _ok(t) or t.dead or t.benchmark_protected or t.has_meta("coop_suspended") or (t == GameSession.player_combatant() and Coop.rescue.down):
 		return r
 	var s: Combatant = hit.source if _ok(hit.source) else null
 	var dot := hit.tags.has(&"dot")
@@ -186,6 +186,8 @@ func resolve(hit: HitInfo) -> HitResult:
 		if s and s != t and not hit.tags.has(&"dot"):
 			s.procs.erase(&"velo_ninja")
 		t.last_hurt = t.clock
+	if Coop.rescue.intercept(t,r.final):
+		r.final = maxf(0.0,t.health-1.0)
 	var life_before := t.health
 	t.health = maxf(0.0, t.health - r.final)
 	r.killed = t.health <= 0.0

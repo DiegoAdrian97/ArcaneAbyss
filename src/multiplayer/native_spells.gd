@@ -205,6 +205,10 @@ func _physics_process(delta: float) -> void:
 		var caster := get_caster(id)
 		var unit := caster.combatant
 		unit.health = maxf(1.0,pose[4]*unit.max_health())
+		if Coop.rescue.deadlines.has(id):
+			unit.set_meta("coop_downed",true)
+		else:
+			unit.remove_meta("coop_downed")
 		if Time.get_ticks_msec()-int(root.get_meta("aim_time")) > 350 and is_instance_valid(caster.channel):
 			caster.stop_channel()
 		if not is_equal_approx(root.get_meta("last_charge"),caster.ult_charge):

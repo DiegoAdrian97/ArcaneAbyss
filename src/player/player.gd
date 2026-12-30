@@ -274,6 +274,15 @@ static func find_combatant(node: Object) -> Combatant:
 # --- Simulación ---
 
 func apply_command(cmd: PlayerCommand, delta: float) -> void:
+	if not dead and (Coop.rescue.blocked() or Coop.trade.locked()):
+		_buttons = cmd.buttons
+		combat.cancel()
+		caster.stop_channel()
+		velocity.x = 0.0
+		velocity.z = 0.0
+		velocity += get_gravity()*delta
+		move_and_slide()
+		return
 	var pressed := cmd.buttons & ~_buttons
 	var released := _buttons & ~cmd.buttons
 	_buttons = cmd.buttons

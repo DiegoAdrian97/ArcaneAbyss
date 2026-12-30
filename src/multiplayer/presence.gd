@@ -6,6 +6,8 @@ var link := preload("res://src/multiplayer/link.gd").new()
 var shared := preload("res://src/multiplayer/world_view.gd").new()
 var battle := preload("res://src/multiplayer/combat.gd").new()
 var native := preload("res://src/multiplayer/native_spells.gd").new()
+var rescue := preload("res://src/multiplayer/rescue.gd").new()
+var trade := preload("res://src/multiplayer/trade.gd").new()
 var trip := preload("res://src/multiplayer/trip.gd").new()
 var actors := {}
 var marks := {}
@@ -35,6 +37,10 @@ func _ready() -> void:
 	battle.native = native
 	add_child(trip)
 	trip.bind(net,self)
+	add_child(rescue)
+	rescue.bind(net,self)
+	add_child(trade)
+	trade.bind(net,self)
 	net.changed.connect(_changed)
 	net.message.connect(_message)
 	net.marker.connect(_mark)
@@ -223,4 +229,6 @@ func _update_hud(player: Player) -> void:
 		rows.insert(0, "Peleando juntos" if shared.expires else "Lejos del anfitrión · Esc → Cooperativo → Ir con el anfitrión")
 	if net.local_id > 1 and String(net.tale.get("mision", "")) != "":
 		rows.append("Misión de %s · %s\n%s" % [net.members[1].name, net.tale.mision, preload("res://src/ui/misiones.gd")._keys(str(net.tale.get("paso", "")))])
+	if rescue.caption() != "":
+		rows.insert(0,rescue.caption())
 	hud.text = "\n\n".join(rows)

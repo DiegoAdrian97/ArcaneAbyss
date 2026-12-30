@@ -45,6 +45,8 @@ func count_of(base_id: StringName) -> int:
 
 ## Agrega (apilando). false = no entra; no cambia nada.
 func add(item: ItemInstance) -> bool:
+	if Coop.trade.locked():
+		return false
 	var base := item.base_id
 	if not _put(_c.inventory, CharacterState.INVENTORY_SIZE, item):
 		return false
@@ -85,6 +87,8 @@ func _put(list: Array[ItemInstance], size: int, item: ItemInstance) -> bool:
 
 ## Quita count unidades del inventario; devuelve lo quitado o null.
 func remove(uid: String, count: int = -1) -> ItemInstance:
+	if Coop.trade.locked():
+		return null
 	for i in _c.inventory.size():
 		var it := _c.inventory[i]
 		if it.uid != uid:
@@ -153,6 +157,8 @@ func can_equip(item: ItemInstance, slot: StringName) -> StringName:
 	return &""
 
 func equip(uid: String, slot: StringName = &"") -> StringName:
+	if Coop.trade.locked():
+		return &"intercambio_pendiente"
 	var idx := -1
 	for i in _c.inventory.size():
 		if _c.inventory[i].uid == uid:
@@ -189,6 +195,8 @@ func equip(uid: String, slot: StringName = &"") -> StringName:
 	return &""
 
 func unequip(slot: StringName) -> StringName:
+	if Coop.trade.locked():
+		return &"intercambio_pendiente"
 	if not _c.equipment.has(slot):
 		return &"no_existe"
 	if _c.inventory.size() >= CharacterState.INVENTORY_SIZE:
@@ -226,6 +234,8 @@ func compare(item: ItemInstance, slot: StringName = &"") -> Dictionary:
 
 ## Desmonta del inventario. {} = no se puede (favorito o inexistente).
 func dismantle(uid: String) -> Dictionary:
+	if Coop.trade.locked():
+		return {}
 	var it := find(uid)
 	if it == null or it.favorite or not _c.inventory.has(it):
 		return {}
@@ -243,6 +253,8 @@ func dismantle(uid: String) -> Dictionary:
 	return yields
 
 func dismantle_junk() -> Dictionary:
+	if Coop.trade.locked():
+		return {}
 	var total := {}
 	for it: ItemInstance in _c.inventory.filter(func(i: ItemInstance) -> bool: return i.junk and not i.favorite):
 		var y := dismantle(it.uid)
@@ -252,6 +264,8 @@ func dismantle_junk() -> Dictionary:
 
 ## mode: rareza | tipo | nivel | nombre. Favoritos primero.
 func sort_inventory(mode: StringName = &"rareza") -> void:
+	if Coop.trade.locked():
+		return 
 	var key := func(i: ItemInstance) -> Array:
 		var d := i.definition()
 		var main: Variant = RARITY_ORDER.get(i.rarity, 5)
@@ -269,6 +283,8 @@ func filtered(rarity: StringName = &"", slot: StringName = &"") -> Array[ItemIns
 		return (rarity == &"" or i.rarity == rarity) and (slot == &"" or (i.definition() and i.definition().slot == slot)))
 
 func set_favorite(uid: String, on: bool) -> void:
+	if Coop.trade.locked():
+		return 
 	var it := find(uid)
 	if it:
 		it.favorite = on
@@ -277,15 +293,21 @@ func set_favorite(uid: String, on: bool) -> void:
 		EventBus.inventory_changed.emit()
 
 func set_junk(uid: String, on: bool) -> void:
+	if Coop.trade.locked():
+		return 
 	var it := find(uid)
 	if it:
 		it.junk = on and not it.favorite
 		EventBus.inventory_changed.emit()
 
 func move_to_stash(uid: String) -> StringName:
+	if Coop.trade.locked():
+		return &"intercambio_pendiente"
 	return _move(uid, _c.inventory, _c.stash, CharacterState.STASH_SIZE)
 
 func move_from_stash(uid: String) -> StringName:
+	if Coop.trade.locked():
+		return &"intercambio_pendiente"
 	return _move(uid, _c.stash, _c.inventory, CharacterState.INVENTORY_SIZE)
 
 func _move(uid: String, from: Array[ItemInstance], to: Array[ItemInstance], size: int) -> StringName:
@@ -358,6 +380,8 @@ func market_price(npc_id: StringName, it: ItemInstance) -> int:
 	return maxi(1, roundi(it.buy_price() * (1.0 + variation * 0.01)))
 
 func buy(npc_id: StringName, uid: String) -> StringName:
+	if Coop.trade.locked():
+		return &"intercambio_pendiente"
 	for it: ItemInstance in merchant_stock(npc_id):
 		if it.uid != uid:
 			continue
@@ -385,6 +409,8 @@ func sell_value(it: ItemInstance) -> int:
 
 ## Devuelve el oro obtenido (0 = no se pudo).
 func sell(uid: String) -> int:
+	if Coop.trade.locked():
+		return 0
 	var it := find(uid)
 	if it == null or it.favorite or not _c.inventory.has(it):
 		return 0
@@ -395,6 +421,8 @@ func sell(uid: String) -> int:
 	return gold
 
 func sell_junk() -> int:
+	if Coop.trade.locked():
+		return 0
 	var total := 0
 	for it: ItemInstance in _c.inventory.filter(func(i: ItemInstance) -> bool: return i.junk):
 		total += sell(it.uid)
@@ -417,6 +445,8 @@ func fill_quick(base_id: StringName) -> void:
 
 ## Consume un consumible del inventario sobre el jugador. No se gasta si no haría nada.
 func use(uid: String) -> StringName:
+	if Coop.trade.locked():
+		return &"intercambio_pendiente"
 	var it := find(uid)
 	if it == null or not _c.inventory.has(it):
 		return &"no_existe"

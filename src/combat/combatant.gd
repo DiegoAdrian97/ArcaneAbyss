@@ -134,7 +134,7 @@ func max_stamina() -> float:
 	return stats.get_stat(&"resistencia_max")
 
 func is_alive() -> bool:
-	return not dead
+	return not dead and not has_meta("coop_downed")
 
 func body() -> Node3D:
 	return get_parent() as Node3D
@@ -163,7 +163,7 @@ func receive(hit: HitInfo) -> HitResult:
 	return CombatResolver.resolve(hit)
 
 func heal(n: float) -> float:
-	if dead or n <= 0.0:
+	if dead or has_meta("coop_downed") or n <= 0.0:
 		return 0.0
 	var before := health
 	health = minf(max_health(), health + n)

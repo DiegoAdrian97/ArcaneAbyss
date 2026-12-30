@@ -191,6 +191,8 @@ func can_afford(cost: Dictionary) -> bool:
 	return true
 
 func spend_resources(cost: Dictionary) -> bool:
+	if Coop.trade.locked() and cost.has(&"oro"):
+		return false
 	if not can_afford(cost):
 		return false
 	for id: StringName in cost:

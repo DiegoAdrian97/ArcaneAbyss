@@ -33,6 +33,8 @@ func autosave() -> void:
 
 ## Al salir (menú o cerrar la ventana) se guarda siempre: en combate también; muerto, reaparece antes.
 func save_on_exit() -> Error:
+	if Coop.rescue.down:
+		Coop.rescue._die()
 	if not autosave_enabled or GameSession.slot <= 0:
 		return OK
 	var c := GameSession.player_combatant()

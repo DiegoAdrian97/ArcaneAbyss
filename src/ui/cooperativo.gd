@@ -64,6 +64,7 @@ func _fill() -> void:
 	inside.add_child(code_row)
 	people = UiKit.vbox(6)
 	inside.add_child(people)
+	inside.add_child(UiKit.button("Abrir comercio",func() -> void: UiManager.open(&"intercambio",{"back":&"cooperativo"})))
 	watch_button = UiKit.button("", func() -> void: Coop.net.watch(not Coop.net.viewing))
 	inside.add_child(watch_button)
 	go_button = UiKit.button("Ir con el anfitrión", _go)
@@ -78,7 +79,7 @@ func _fill() -> void:
 	leave = UiKit.button("", func() -> void: Coop.link.leave())
 	col.add_child(leave)
 	col.add_child(UiKit.wrap_label("El invitado ayuda en el mundo del anfitrión: enemigos, jefes y mazmorras a menos de 70 m. Lo que cae cuenta para las misiones del anfitrión, y cada uno recibe su experiencia y su botín.", UiKit.SMALL, UiKit.ASH, 900))
-	for s: Signal in [Coop.net.changed, Coop.link.changed]:
+	for s: Signal in [Coop.net.changed, Coop.link.changed, Coop.rescue.changed, Coop.trade.changed]:
 		if not s.is_connected(_refresh):
 			s.connect(_refresh)
 	if not Coop.net.message.is_connected(_chat):
@@ -143,6 +144,13 @@ func _refresh() -> void:
 		var row := UiKit.hbox(14)
 		people.add_child(row)
 		row.add_child(UiKit.label("%s · %s · Nv. %d%s" % [d.name, d.hero, d.level, " · Anfitrión" if id == 1 else ""]))
+		if id != net.local_id:
+			if float(Coop.rescue.states.get(id,0.0))>0:
+				row.add_child(UiKit.button("Reanimar (3 m)",func() -> void: Coop.rescue.start_revive(id)))
+			else:
+				row.add_child(UiKit.button("Comerciar",func() -> void:
+					Coop.trade.invite(id)
+					UiManager.open(&"intercambio",{"back":&"cooperativo"})))
 		if host and id != 1:
 			row.add_child(UiKit.button("Sacar", net.kick.bind(id)))
 	messages.text = "\n".join(Coop.history.slice(maxi(0, Coop.history.size() - 4)))
