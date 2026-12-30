@@ -63,6 +63,7 @@ func add(region: Region) -> void:
 	if not region.has_meta(&"vestida"):
 		Interiores.furnish(region)
 		for poi: Node3D in _places(region):
+			Oclusores.vestir(poi)
 			Batcher.batch(poi)
 			Hlod.build(poi)
 		region.set_meta(&"vestida", true)
@@ -291,6 +292,7 @@ func _bring(def: RegionDefinition) -> void:
 	# Interiores y lotes, un lugar por cuadro para no trabar.
 	Interiores.furnish(region)
 	for poi: Node3D in _places(region):
+		Oclusores.vestir(poi) # antes de juntar en lotes: después ya no se sabe qué modelo era
 		Batcher.batch(poi)
 		await get_tree().process_frame
 		if not is_inside_tree():

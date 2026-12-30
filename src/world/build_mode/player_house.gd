@@ -38,6 +38,10 @@ func _queue_rebuild() -> void:
 func _refresh_batches() -> void:
 	_dirty = false
 	if is_inside_tree() and not is_queued_for_deletion():
+		var old := get_node_or_null(Oclusores.NOMBRE)
+		if old != null:
+			old.free()
+		Oclusores.vestir(self)
 		Batcher.rebuild(_batches, nodes, _batched)
 
 func _furnish() -> void:
