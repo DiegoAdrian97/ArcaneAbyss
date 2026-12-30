@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"esbirro_oseo_laton"
+display_name = "Autómata del peaje"
+archetype = &"esbirro"
+base_hp = 44.0
+base_damage = 6.0
+base_xp = 10.0
+armor = 0.0
+resists = Dictionary[StringName, float]({&"electricidad": 25.0, &"gravedad": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/esbirro_rearmado_vacio.tscn"
+move_speed = 1.8
+run_speed = 3.28
+sight_range = 18.0
+sight_angle = 120.0
+hearing_range = 10.0
+attack_range = 1.8
+retreat_hp = 0.0
+poise = 20.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"laton"])
+attacks = Array[Dictionary]([{"id": &"rueda", "shape": &"arc", "kind": &"melee", "anim": &"attack_a", "damage_mult": 1.0, "windup": 0.8, "recover": 0.8, "cooldown": 2.0, "range": 2.4, "element": &"electricidad", "arc": 220, "statuses": [], "knockback": 4.0}, {"id": &"pernos", "shape": &"projectile", "kind": &"distancia", "anim": &"attack_a", "damage_mult": 0.68, "windup": 0.6, "recover": 0.8, "cooldown": 4.2, "range": 9.0, "element": &"electricidad", "arc": 90, "statuses": [], "min_range": 2.5, "count": 2, "speed": 14.0, "spread": 6}])
+description = "Una cuchilla giratoria protege la recarga de su ballesta de pernos."
+loot_table = &"arq_esbirro"

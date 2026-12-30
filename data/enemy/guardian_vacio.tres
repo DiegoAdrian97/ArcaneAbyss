@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_def")
 id = &"guardian_vacio"
-display_name = "Guardián del vacío"
+display_name = "Carcelero de la sima"
 archetype = &"guardian"
 base_hp = 143.0
 base_damage = 13.0
@@ -26,6 +26,6 @@ poise = 90.0
 phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"nucleo", &"vacio"])
-attacks = Array[Dictionary]([{"id": &"golpe", "shape": &"arc", "kind": &"melee", "anim": &"attack_a", "damage_mult": 1.0, "windup": 0.9, "recover": 1.1, "cooldown": 2.5, "range": 3.0, "element": &"gravedad", "arc": 110, "knockback": 4.0, "stagger": 20.0, "statuses": [{"id": &"maldito", "seconds": 3.0, "potency": 0.0}]}, {"id": &"escudazo", "shape": &"arc", "kind": &"melee", "anim": &"attack_b", "damage_mult": 1.4, "windup": 1.1, "recover": 1.5, "cooldown": 6.0, "range": 3.0, "element": &"gravedad", "arc": 170, "knockback": 9.0, "stagger": 40.0, "statuses": [{"id": &"aturdido", "seconds": 0.8, "potency": 0.0}, {"id": &"maldito", "seconds": 3.0, "potency": 0.0}]}, {"id": &"embestida", "shape": &"charge", "kind": &"melee", "anim": &"attack_c", "damage_mult": 1.2, "windup": 1.0, "recover": 1.6, "cooldown": 9.0, "range": 10.0, "element": &"gravedad", "min_range": 5.0, "speed": 9.0, "active": 1.1, "knockback": 8.0, "statuses": [{"id": &"maldito", "seconds": 3.0, "potency": 0.0}]}, {"id": &"pliegue", "shape": &"teleport", "kind": &"distancia", "anim": &"dodge", "damage_mult": 0.0, "windup": 0.6, "recover": 0.8, "cooldown": 8.0, "range": 14.0, "element": &"gravedad", "weight": 2.0, "min_range": 5.0}])
-description = "Blindado por delante y lento para girar. El núcleo de su espalda es frágil."
+attacks = Array[Dictionary]([{"id": &"grilletes", "shape": &"arc", "kind": &"melee", "anim": &"attack_a", "damage_mult": 1.0, "windup": 0.9, "recover": 1.1, "cooldown": 2.5, "range": 3.0, "element": &"gravedad", "arc": 125, "knockback": 4.0, "stagger": 28.0, "statuses": [{"id": &"maldito", "seconds": 3.0, "potency": 0.0}]}, {"id": &"fosa", "shape": &"area", "kind": &"area", "anim": &"attack_b", "damage_mult": 0.32, "windup": 1.1, "recover": 1.5, "cooldown": 8.0, "range": 13.0, "element": &"gravedad", "arc": 170, "knockback": 9.0, "stagger": 40.0, "statuses": [{"id": &"aturdido", "seconds": 0.8, "potency": 0.0}, {"id": &"maldito", "seconds": 3.0, "potency": 0.0}], "pull": 5.5, "linger": 2.2, "radius": 3.8}, {"id": &"ariete_negro", "shape": &"charge", "kind": &"melee", "anim": &"attack_c", "damage_mult": 1.2, "windup": 1.4, "recover": 1.6, "cooldown": 9.0, "range": 10.0, "element": &"gravedad", "min_range": 3.5, "speed": 9.0, "active": 1.1, "knockback": 10.0, "statuses": [{"id": &"maldito", "seconds": 3.0, "potency": 0.0}]}, {"id": &"latigo_de_sima", "shape": &"beam", "kind": &"distancia", "anim": &"attack_a", "damage_mult": 0.56, "windup": 1.25, "recover": 0.76, "cooldown": 9.5, "range": 8.0, "element": &"gravedad", "weight": 0.72, "radius": 0.72, "knockback": 6.0}])
+description = "Encierra a su presa en una fosa y carga contra ella."
 loot_table = &"arq_guardian"

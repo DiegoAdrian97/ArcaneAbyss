@@ -15,9 +15,9 @@ marker = &"invernadero"
 [sub_resource type="Resource" id="Resource_y80sq"]
 script = ExtResource("2_y80sq")
 id = &"musgo"
-text = "Podá a los guardianes de musgo del invernadero, que se ofendieron"
+text = "Detené las prensas de las Agujas cubiertas de musgo en el invernadero"
 type = &"kill"
-target = &"guardian_musgo"
+target = &"guardian_laton"
 count = 2
 hint = "El fuego los apura."
 marker = &"invernadero"

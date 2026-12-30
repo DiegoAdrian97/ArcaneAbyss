@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_def")
 id = &"invocador_vacio"
-display_name = "Invocador del vacío"
+display_name = "Heraldo de la sima"
 archetype = &"invocador"
 base_hp = 105.0
 base_damage = 9.0
@@ -24,8 +24,8 @@ attack_range = 12.0
 retreat_hp = 0.0
 poise = 45.0
 phases = Array[float]([])
-summons = Array[StringName]([&"esbirro_oseo"])
+summons = Array[StringName]([&"esbirro_oseo_vacio"])
 tags = Array[StringName]([&"vacio"])
-attacks = Array[Dictionary]([{"id": &"alzar", "shape": &"summon", "kind": &"invocacion", "anim": &"summon", "damage_mult": 0.0, "windup": 2.0, "recover": 1.2, "cooldown": 9.0, "range": 30.0, "element": &"oscuridad", "count": 2, "max": 3, "weight": 6.0}, {"id": &"orbe", "shape": &"projectile", "kind": &"distancia", "anim": &"cast", "damage_mult": 0.9, "windup": 0.8, "recover": 0.8, "cooldown": 3.0, "range": 18.0, "element": &"oscuridad", "speed": 9.0, "homing": 1.2, "statuses": [{"id": &"maldito", "seconds": 3.0, "potency": 0.0}]}, {"id": &"guarda", "shape": &"shield", "kind": &"distancia", "anim": &"block", "damage_mult": 0.0, "windup": 0.6, "recover": 0.8, "cooldown": 16.0, "range": 20.0, "element": &"oscuridad", "amount": 0.3, "pressed": true, "weight": 3.0}, {"id": &"repulsion", "shape": &"nova", "kind": &"area", "anim": &"cast_big", "damage_mult": 0.9, "windup": 1.0, "recover": 0.8, "cooldown": 10.0, "range": 4.0, "element": &"oscuridad", "radius": 3.5, "knockback": 9.0, "pressed": true, "weight": 3.0, "statuses": [{"id": &"maldito", "seconds": 3.0, "potency": 0.0}]}, {"id": &"colapso", "shape": &"area", "kind": &"area", "anim": &"cast_big", "damage_mult": 1.0, "windup": 1.2, "recover": 0.8, "cooldown": 9.0, "range": 18.0, "element": &"gravedad", "radius": 3.2, "linger": 1.5, "pull": 4.0}])
-description = "Alza huesos mientras se cubre. Matalo primero."
+attacks = Array[Dictionary]([{"id": &"portal", "shape": &"summon", "kind": &"invocacion", "anim": &"summon", "damage_mult": 0.0, "windup": 2.0, "recover": 1.2, "cooldown": 14.0, "range": 30.0, "element": &"oscuridad", "count": 2, "max": 3, "weight": 6.0}, {"id": &"sumidero", "shape": &"nova", "kind": &"area", "anim": &"cast_big", "damage_mult": 0.45, "windup": 1.0, "recover": 0.8, "cooldown": 10.0, "range": 4.0, "element": &"oscuridad", "radius": 3.5, "knockback": 0.0, "pressed": true, "weight": 3.0, "statuses": [{"id": &"maldito", "seconds": 3.0, "potency": 0.0}], "pull": 3.5, "linger": 1.69}, {"id": &"estrella_muerta", "shape": &"projectile", "kind": &"distancia", "anim": &"cast", "damage_mult": 0.9, "windup": 0.8, "recover": 0.8, "cooldown": 2.85, "range": 18.0, "element": &"oscuridad", "speed": 7.8, "homing": 1.2, "statuses": [{"id": &"maldito", "seconds": 3.0, "potency": 0.0}], "splash": 2.3}, {"id": &"cambio_de_plano", "shape": &"teleport", "kind": &"soporte", "anim": &"cast", "damage_mult": 0.0, "windup": 1.0, "recover": 0.76, "cooldown": 9.5, "range": 5.0, "element": &"oscuridad", "weight": 0.72, "pressed": true}, {"id": &"rayo_del_umbral", "shape": &"beam", "kind": &"distancia", "anim": &"cast", "damage_mult": 1.2, "windup": 1.68, "recover": 0.76, "cooldown": 9.5, "range": 17.0, "element": &"oscuridad", "weight": 0.72, "radius": 0.47}])
+description = "Abre portales para las manos errantes y las defiende desde dentro de un remolino."
 loot_table = &"arq_invocador"

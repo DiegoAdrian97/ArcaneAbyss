@@ -26,6 +26,6 @@ poise = 30.0
 phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"humano"])
-attacks = Array[Dictionary]([{"id": "arco_de_bobina", "shape": "projectile", "kind": "distancia", "anim": "cast", "damage_mult": 0.9, "windup": 0.62, "recover": 0.8, "cooldown": 2.0, "range": 18.0, "element": "electricidad", "speed": 19.0}, {"id": "mecha", "shape": "area", "kind": "area", "anim": "cast_big", "damage_mult": 0.9, "windup": 1.55, "recover": 0.8, "cooldown": 8.0, "range": 15.0, "element": "fuego", "radius": 2.5, "linger": 1.6, "knockback": 4.0}])
+attacks = Array[Dictionary]([{"id": "metralla_de_mecha", "shape": "projectile", "kind": "distancia", "anim": "cast", "damage_mult": 0.41, "count": 3, "spread": 13.0, "windup": 0.88, "recover": 0.8, "cooldown": 2.0, "range": 18.0, "element": "electricidad", "speed": 19.0}, {"id": "mecha", "shape": "area", "kind": "area", "anim": "cast_big", "damage_mult": 0.9, "windup": 1.55, "recover": 0.8, "cooldown": 8.0, "range": 15.0, "element": "fuego", "radius": 2.5, "linger": 1.6, "knockback": 4.0}])
 description = "Acumula carga y descarga el suelo. El frío vence el aislamiento de su traje."
 loot_table = &"arq_humano"

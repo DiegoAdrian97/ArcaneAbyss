@@ -25,9 +25,9 @@ marker = &"cataratas"
 [sub_resource type="Resource" id="Resource_ndf74"]
 script = ExtResource("2_2o231")
 id = &"ahogados"
-text = "Echá a los espectros de las Cataratas que escribieron las botellas"
+text = "Desactivá los vigías de los cables de las Cataratas que marcaron las botellas"
 type = &"kill"
-target = &"espectro"
+target = &"espectro_laton"
 count = 2
 marker = &"cataratas"
 

@@ -56,12 +56,12 @@ func _all() -> void:
 	await _tell(&"dorotea", &"a2_barriles", "Tres barriles, algo golpeados.", "Salud.")
 
 	await _ask(&"modesta", &"a3_medida", "¿Qué te falta para coser?", "Voy por el hilo.")
-	for s: EnemySpawner in get_tree().get_nodes_in_group(&"spawners").filter(func(n: Node) -> bool: return &"espectro" in (n as EnemySpawner).enemy_ids and (n as EnemySpawner).wanted()):
+	for s: EnemySpawner in get_tree().get_nodes_in_group(&"spawners").filter(func(n: Node) -> bool: return &"espectro_laton" in (n as EnemySpawner).enemy_ids and (n as EnemySpawner).wanted()):
 		if step_id(&"a3_medida") != "hilo":
 			break
 		await teleport(s.global_position + Vector3(3, 0.3, 3))
 		await frames(120)
-		for e: Enemy in enemies(&"espectro", s.global_position, 30.0):
+		for e: Enemy in enemies(&"espectro_laton", s.global_position, 30.0):
 			await kill(e)
 	await passed(&"a3_medida", "hilo")
 	await _tell(&"modesta", &"a3_medida", "Cinco madejas. Una me habló.", "Voy a volver.")
@@ -82,7 +82,7 @@ func _all() -> void:
 	await _tell(&"fermin", &"a5_callados", "La Viuda no vuelve.", "Que descansen.")
 
 	await _ask(&"brigida", &"a6_cantera", "¿Mucho trabajo?", "En ese orden.")
-	await _hunt_at(&"a6_cantera", &"guardian", zone("cantera_agujas"))
+	await _hunt_at(&"a6_cantera", &"guardian_laton", zone("cantera_agujas"))
 	await _touch(&"a6_cantera", ["polvora_cantera_1", "polvora_cantera_2", "polvora_cantera_3"])
 	await _touch(&"a6_cantera", ["detonar_cantera"])
 	check(GameSession.flag(&"cantera_abierta", false), "cantera: el derrumbe voló")
@@ -98,7 +98,7 @@ func _all() -> void:
 	await _ask_node(&"vera", &"s12_liga_ascensor", ["Taller y ascensor.", "Te busco el engranaje.", "No pregunto."])
 	await _touch(&"s12_liga_ascensor", ["engranaje_almacen"])
 	if step_id(&"s12_liga_ascensor") == "guardianes":
-		await _hunt_at(&"s12_liga_ascensor", &"guardian", zone("almacen_quemado"))
+		await _hunt_at(&"s12_liga_ascensor", &"guardian_laton", zone("almacen_quemado"))
 	await _touch(&"s12_liga_ascensor", ["montar_engranaje"])
 	check(GameSession.flag(&"ascensor_reparado", false), "ascensor reparado")
 

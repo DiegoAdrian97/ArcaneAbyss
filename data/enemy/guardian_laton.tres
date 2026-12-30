@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"guardian_laton"
+display_name = "Prensa de las Agujas"
+archetype = &"guardian"
+base_hp = 143.0
+base_damage = 13.0
+base_xp = 54.0
+armor = 25.0
+resists = Dictionary[StringName, float]({&"electricidad": 25.0, &"gravedad": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/guardian_coloso_vacio.tscn"
+move_speed = 1.4
+run_speed = 2.18
+sight_range = 15.0
+sight_angle = 110.0
+hearing_range = 10.0
+attack_range = 2.4
+retreat_hp = 0.0
+poise = 90.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"nucleo", &"laton"])
+attacks = Array[Dictionary]([{"id": &"piston", "shape": &"arc", "kind": &"melee", "anim": &"attack_a", "damage_mult": 1.0, "windup": 0.86, "recover": 1.1, "cooldown": 2.5, "range": 3.0, "element": &"electricidad", "arc": 72, "knockback": 4.0, "stagger": 25.0, "statuses": []}, {"id": &"anillo_inductor", "shape": &"nova", "kind": &"area", "anim": &"attack_b", "damage_mult": 1.4, "windup": 1.5, "recover": 1.5, "cooldown": 6.0, "range": 5.0, "element": &"electricidad", "arc": 170, "knockback": 9.0, "stagger": 40.0, "statuses": [], "radius": 5.0}, {"id": &"martinete", "shape": &"area", "kind": &"area", "anim": &"attack_c", "damage_mult": 1.2, "windup": 1.25, "recover": 1.6, "cooldown": 5.0, "range": 10.0, "element": &"electricidad", "min_range": 5.0, "speed": 9.0, "active": 1.1, "knockback": 8.0, "statuses": [], "radius": 1.5}])
+description = "Ancla los pies, lanza una descarga circular y aplasta con sus pistones."
+loot_table = &"arq_guardian"

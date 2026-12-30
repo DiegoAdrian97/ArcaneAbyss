@@ -26,7 +26,7 @@ marker = &"osario_flotante"
 [sub_resource type="Resource" id="Resource_73ub8"]
 script = ExtResource("2_727qf")
 id = &"espectros"
-text = "Limpiá de espectros el alambique del Marjal para poder trabajar"
+text = "Sacá a los faroles de los ahogados del alambique del Marjal"
 type = &"kill"
 target = &"espectro_pantano"
 count = 2

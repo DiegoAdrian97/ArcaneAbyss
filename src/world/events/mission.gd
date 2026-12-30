@@ -58,7 +58,7 @@ func sign_over(node: Node3D, text: String, height: float = 2.3, color: Color = M
 	return l
 
 func foe(kind: StringName, at: Vector3, elite: bool = false, title: String = "") -> Enemy:
-	var e := EnemyFactory.spawn(kind, EnemyFactory.level_for(GameSession.character.level), EnemyFx.ground_point(get_world_3d(), at),
+	var e := EnemyFactory.spawn(EnemySpawner.regional_id(GameSession.world.region, kind), EnemyFactory.level_for(GameSession.character.level), EnemyFx.ground_point(get_world_3d(), at),
 		{"parent": self, "elite": elite, "state": &"aparicion", "uid": StringName("encargo_%d_%d" % [get_instance_id(), Combatant._next_uid])})
 	if e == null:
 		return null

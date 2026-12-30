@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_def")
 id = &"hechicero_vacio"
-display_name = "Hechicero del vacío"
+display_name = "Cartógrafo del fin"
 archetype = &"hechicero"
 base_hp = 77.0
 base_damage = 10.0
@@ -26,6 +26,6 @@ poise = 25.0
 phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"vacio"])
-attacks = Array[Dictionary]([{"id": &"descarga", "shape": &"projectile", "kind": &"distancia", "anim": &"cast", "damage_mult": 0.9, "windup": 0.7, "recover": 0.8, "cooldown": 2.4, "range": 18.0, "element": &"gravedad", "speed": 15.0, "statuses": [{"id": &"maldito", "seconds": 3.0, "potency": 0.0}]}, {"id": &"andanada", "shape": &"projectile", "kind": &"distancia", "anim": &"cast_big", "damage_mult": 0.7, "windup": 1.0, "recover": 1.2, "cooldown": 7.0, "range": 16.0, "element": &"gravedad", "speed": 13.0, "count": 3, "spread": 11.0, "statuses": [{"id": &"maldito", "seconds": 3.0, "potency": 0.0}]}, {"id": &"parpadeo", "shape": &"teleport", "kind": &"distancia", "anim": &"dodge", "damage_mult": 0.0, "windup": 0.25, "recover": 0.3, "cooldown": 7.0, "range": 10.0, "element": &"fisico", "pressed": true, "weight": 4.0}, {"id": &"velo", "shape": &"shield", "kind": &"distancia", "anim": &"block", "damage_mult": 0.0, "windup": 0.6, "recover": 0.8, "cooldown": 15.0, "range": 20.0, "element": &"arcano", "amount": 0.25, "weight": 0.4, "min_diff": 2}, {"id": &"colapso", "shape": &"area", "kind": &"area", "anim": &"cast_big", "damage_mult": 1.0, "windup": 1.2, "recover": 0.8, "cooldown": 9.0, "range": 18.0, "element": &"gravedad", "radius": 3.2, "linger": 1.5, "pull": 4.0}])
-description = "Castiga desde lejos y parpadea cuando lo apretás."
+attacks = Array[Dictionary]([{"id": &"horizonte", "shape": &"beam", "kind": &"distancia", "anim": &"cast", "damage_mult": 0.9, "windup": 1.48, "recover": 0.8, "cooldown": 4.2, "range": 21.0, "element": &"gravedad", "speed": 15.0, "statuses": [{"id": &"maldito", "seconds": 3.0, "potency": 0.0}], "radius": 0.8}, {"id": &"plano_roto", "shape": &"area", "kind": &"area", "anim": &"cast_big", "damage_mult": 0.4, "windup": 1.2, "recover": 0.8, "cooldown": 9.0, "range": 18.0, "element": &"gravedad", "radius": 2.2, "linger": 2.0, "pull": 4.0}, {"id": &"orbita", "shape": &"projectile", "kind": &"distancia", "anim": &"cast_big", "damage_mult": 0.7, "windup": 1.0, "recover": 1.2, "cooldown": 3.8, "range": 16.0, "element": &"gravedad", "speed": 6.0, "count": 2, "spread": 24, "statuses": [{"id": &"maldito", "seconds": 3.0, "potency": 0.0}], "homing": 1.45}, {"id": &"permutacion", "shape": &"teleport", "kind": &"soporte", "anim": &"cast", "damage_mult": 0.0, "windup": 1.0, "recover": 0.76, "cooldown": 9.5, "range": 6.0, "element": &"gravedad", "weight": 0.72, "pressed": true}, {"id": &"pulso_inverso", "shape": &"nova", "kind": &"area", "anim": &"cast", "damage_mult": 0.56, "windup": 1.0, "recover": 0.76, "cooldown": 9.5, "range": 5.0, "element": &"gravedad", "weight": 0.72, "pull": 5.0, "knockback": 0.0, "radius": 5.0, "linger": 1.3}])
+description = "Cruza el campo de batalla con rayos y pliega el suelo a distancia."
 loot_table = &"arq_hechicero"

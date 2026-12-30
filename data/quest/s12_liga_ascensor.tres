@@ -18,9 +18,9 @@ marker = &"almacen_quemado"
 [sub_resource type="Resource" id="Resource_m4e56"]
 script = ExtResource("2_m4e56")
 id = &"guardianes"
-text = "Sacate de encima al guardián de la granja quemada que cuida el engranaje"
+text = "Desactivá la prensa de las Agujas que custodia el engranaje en la granja quemada"
 type = &"kill"
-target = &"guardian"
+target = &"guardian_laton"
 marker = &"almacen_quemado"
 
 [sub_resource type="Resource" id="Resource_auuir"]

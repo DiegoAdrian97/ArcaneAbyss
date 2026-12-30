@@ -201,6 +201,7 @@ static func _model(def: EnemyDefinition, height: float) -> Node3D:
 		_dress(node, def)
 	if not def.boss:
 		preload("res://src/enemies/regalia.gd").dress(node, def)
+		preload("res://src/enemies/regional.gd").attach(node, String(def.id))
 	return node
 
 ## Un vecino con mañas de enemigo, o un animal con otro pelaje.

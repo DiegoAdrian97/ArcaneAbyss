@@ -6,9 +6,9 @@
 [sub_resource type="Resource" id="Resource_a3_0"]
 script = ExtResource("2_paso")
 id = &"hilo"
-text = "Cazá espectros en los bosques de las afueras para sacarles el hilo que cose Modesta"
+text = "Cazá vigías de los cables en las afueras para recuperar el hilo de Modesta"
 type = &"kill"
-target = &"espectro"
+target = &"espectro_laton"
 count = 5
 hint = "Hay espectros en los bosques de las afueras y cerca de las grietas."
 

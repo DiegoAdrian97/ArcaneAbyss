@@ -6,9 +6,9 @@
 [sub_resource type="Resource" id="Resource_a6_0"]
 script = ExtResource("2_paso")
 id = &"guardianes"
-text = "Limpiá la cantera de las Agujas de guardianes para que se pueda trabajar"
+text = "Desactivá las prensas de las Agujas que bloquean la cantera"
 type = &"kill"
-target = &"guardian"
+target = &"guardian_laton"
 count = 3
 marker = &"cantera_agujas"
 

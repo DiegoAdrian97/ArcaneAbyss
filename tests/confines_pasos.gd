@@ -71,14 +71,14 @@ func _town() -> void:
 	await _touch(&"a20_catarata", ["botella_rio_1", "botella_rio_2", "botella_rio_3"])
 	await _touch(&"a20_catarata", ["hueco_catarata"])
 	if step_id(&"a20_catarata") == "ahogados":
-		await _hunt_at(&"a20_catarata", &"espectro", npc(&"nelida").global_position, 60.0)
+		await _hunt_at(&"a20_catarata", &"espectro_laton", npc(&"nelida").global_position, 60.0)
 	await _tell_node(&"nelida", &"a20_catarata", ["Leí lo de atrás.", "No tenía firma.", "Cuidate."])
 
 	await _ask_node(&"remedios", &"a21_cosecha", ["¿Problemas con la cosecha?", "Los traigo."])
 	await _to("guarida_canada", &"a21_cosecha")
-	await _hunt_at(&"a21_cosecha", &"bandolero", zone("guarida_canada"), 40.0)
+	await _hunt_at(&"a21_cosecha", &"esbirro_oseo_laton", zone("guarida_canada"), 40.0)
 	if step_id(&"a21_cosecha") == "jefe":
-		await _hunt_at(&"a21_cosecha", &"bruto_camino", zone("guarida_canada"), 40.0)
+		await _hunt_at(&"a21_cosecha", &"guardian_laton", zone("guarida_canada"), 40.0)
 	await _touch(&"a21_cosecha", ["barril_alba_1", "barril_alba_2", "barril_alba_3"])
 	await _tell_node(&"remedios", &"a21_cosecha", ["Tus barriles están libres.", "No te voy a contar cómo.", "A tu salud."])
 
@@ -93,7 +93,7 @@ func _town() -> void:
 	await _ask_node(&"flora", &"a23_invernadero", ["¿Qué pasa adentro?", "Voy a podar."])
 	await _touch(&"a23_invernadero", ["semilla_flora_1", "semilla_flora_2", "semilla_flora_3", "semilla_flora_4"])
 	if step_id(&"a23_invernadero") == "musgo":
-		await _hunt_at(&"a23_invernadero", &"guardian_musgo", zone("invernadero"), 40.0)
+		await _hunt_at(&"a23_invernadero", &"guardian_laton", zone("invernadero"), 40.0)
 	await _touch(&"a23_invernadero", ["bulbo_flora"])
 	await _tell_node(&"flora", &"a23_invernadero", ["Traigo semillas y un bulbo.", "Listo.", "Que crezcan calladas."])
 

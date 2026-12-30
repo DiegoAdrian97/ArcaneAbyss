@@ -14,18 +14,18 @@ marker = &"guarida_canada"
 [sub_resource type="Resource" id="Resource_ot8rc"]
 script = ExtResource("2_ot8rc")
 id = &"gente"
-text = "Vencé a los bandoleros de la guarida para que suelten los barriles"
+text = "Desarmá los autómatas del peaje que custodian los barriles en la guarida"
 type = &"kill"
-target = &"bandolero"
+target = &"esbirro_oseo_laton"
 count = 4
 marker = &"guarida_canada"
 
 [sub_resource type="Resource" id="Resource_1vrmh"]
 script = ExtResource("2_ot8rc")
 id = &"jefe"
-text = "Derribá al jefe de la guarida, que no va a devolver nada por las buenas"
+text = "Destruí la prensa de las Agujas que protege la guarida"
 type = &"kill"
-target = &"bruto_camino"
+target = &"guardian_laton"
 marker = &"guarida_canada"
 
 [sub_resource type="Resource" id="Resource_tw4fr"]

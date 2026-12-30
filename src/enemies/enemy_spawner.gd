@@ -41,16 +41,32 @@ func _wild() -> bool:
 			return true
 	return false
 
+# Conservar los puestos originales para persistencia y para reponer los objetivos de misión.
+const CITY := {
+	&"acechador": &"alabardero_laton", &"acechador_vacio": &"alabardero_laton",
+	&"bandolero": &"esbirro_oseo_laton", &"bandolera": &"saboteador_faro",
+	&"bruto_camino": &"guardian_laton", &"esbirro_oseo": &"esbirro_oseo_laton",
+	&"guardian": &"guardian_laton", &"guardian_musgo": &"guardian_laton", &"guardian_vacio": &"guardian_laton",
+	&"hechicero": &"bobinador", &"hechicero_vacio": &"bobinador", &"invocador": &"invocador_laton",
+	&"espectro": &"espectro_laton", &"espectro_vacio": &"espectro_laton",
+	&"fiera_monte": &"saboteador_faro", &"toro_ceniza": &"alabardero_laton"
+}
+
+static func regional_id(region: StringName, id: StringName) -> StringName:
+	if region == &"ciudad":
+		return CITY.get(id, id)
+	if SUFFIX.has(region):
+		var variant := StringName("%s_%s" % [id, SUFFIX[region]])
+		if Database.get_def(&"enemy", variant) != null:
+			return variant
+	return id
+
 func _ready() -> void:
-	# Las patrullas urbanas conservan algunos focos de criaturas de la Fractura.
-	if _wild() and String(spawner_id).begins_with("ciudad/") and hash(spawner_id) % 4 != 0:
+	# El radar, los contratos y las reposiciones leen la misma lista que el generador.
+	if String(spawner_id).begins_with("ciudad/"):
 		enemy_ids = enemy_ids.duplicate()
 		for i in enemy_ids.size():
-			match enemy_ids[i]:
-				&"guardian", &"esbirro_oseo", &"acechador", &"acechador_vacio":
-					enemy_ids[i] = &"alabardero_laton"
-				&"invocador", &"hechicero", &"hechicero_vacio", &"espectro_vacio":
-					enemy_ids[i] = &"bobinador"
+			enemy_ids[i] = regional_id(&"ciudad",enemy_ids[i])
 	if _wild() and count < 5 and hash(spawner_id) % 4 == 0:
 		count += 1
 	if spawner_id == &"":
@@ -119,7 +135,7 @@ func _physics_process(delta: float) -> void:
 	var far := global_position.distance_to(p.global_position)
 	if far < NEAR and wanted() and (far < CLOSE or get_tree().get_node_count_in_group(&"enemies") < CROWD):
 		# De a uno por vuelta: armar varios juntos se nota como un tirón.
-		var lunar := night and count > 0 and _wild() and hash(spawner_id)%5 == 2 and get_tree().get_node_count_in_group(&"enemies") < CROWD
+		var lunar := night and not String(spawner_id).begins_with("ciudad/") and count > 0 and _wild() and hash(spawner_id)%5 == 2 and get_tree().get_node_count_in_group(&"enemies") < CROWD
 		for i in (count+int(lunar)):
 			if _spawn_one(i, true):
 				_wait = 0.03
@@ -161,6 +177,8 @@ func _spawn_one(i: int, wait := false) -> bool:
 		if not wild or not Lantern.is_night(GameSession.world.hour):
 			return false
 		id = &"espectro_nocturno"
+	var zone := StringName(String(spawner_id).get_slice("/", 0))
+	id = regional_id(zone, id)
 	if wait and not EnemyFactory.ready_for(id):
 		return false
 	var solo := wild and (i >= 2 or hash(spawner_id) % 5 != 0)

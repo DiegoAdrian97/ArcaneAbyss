@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"invocador_laton"
+display_name = "Maquinista de la Liga"
+archetype = &"invocador"
+base_hp = 105.0
+base_damage = 9.0
+base_xp = 66.0
+armor = 0.0
+resists = Dictionary[StringName, float]({&"electricidad": 25.0, &"gravedad": -20.0})
+boss = false
+scene_path = "res://assets/models/chars/invocador_altar_vacio.tscn"
+elite_allowed = true
+move_speed = 1.6
+run_speed = 2.96
+sight_range = 20.0
+sight_angle = 120.0
+hearing_range = 10.0
+attack_range = 12.0
+retreat_hp = 0.0
+poise = 45.0
+phases = Array[float]([])
+summons = Array[StringName]([&"esbirro_oseo_laton"])
+tags = Array[StringName]([&"laton"])
+attacks = Array[Dictionary]([{"id": &"ensamblaje", "shape": &"summon", "kind": &"invocacion", "anim": &"summon", "damage_mult": 0.0, "windup": 2.0, "recover": 1.2, "cooldown": 11.0, "range": 30.0, "element": &"electricidad", "count": 1, "max": 2, "weight": 6.0, "statuses": []}, {"id": &"mina_de_arco", "shape": &"area", "kind": &"area", "anim": &"cast_big", "damage_mult": 0.52, "windup": 1.4, "recover": 0.8, "cooldown": 4.0, "range": 14.0, "element": &"electricidad", "radius": 1.85, "linger": 1.5, "pull": 4.0, "statuses": []}, {"id": &"remache", "shape": &"projectile", "kind": &"distancia", "anim": &"cast", "damage_mult": 0.63, "windup": 0.8, "recover": 0.8, "cooldown": 2.5, "range": 18.0, "element": &"electricidad", "speed": 19.0, "homing": 1.2, "statuses": []}])
+description = "Construye autómatas de peaje y coloca minas bajo tus pies."
+loot_table = &"arq_invocador"

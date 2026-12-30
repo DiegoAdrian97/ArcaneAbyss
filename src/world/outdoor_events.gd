@@ -178,7 +178,13 @@ func _physics_process(delta: float) -> void:
 		else:
 			for j in 2:
 				var spot := EnemyFx.ground_point(get_world_3d(), center + Vector3.RIGHT * j * 2.0)
-				var hunter := EnemyFactory.spawn(&"bandolera" if j else &"bandolero", GameSession.character.level, spot, {"parent": self, "elite": j == 0})
+				var pair: Array = {
+					&"ciudad": [&"alabardero_laton", &"bobinador"],
+					&"marjal": [&"acechador_pantano", &"esbirro_oseo_pantano"],
+					&"cordillera": [&"acechador_hielo", &"hechicero_hielo"],
+					&"abismo": [&"espectro_vacio", &"acechador_vacio"]
+				}.get(w.region, [&"bandolero", &"bandolera"])
+				var hunter := EnemyFactory.spawn(pair[j], GameSession.character.level, spot, {"parent": self, "elite": j == 0})
 				if hunter:
 					raiders.append(hunter)
 					hunter.engage(GameSession.player_combatant())

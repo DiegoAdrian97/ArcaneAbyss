@@ -19,7 +19,7 @@ enemies = Array[Dictionary]([{
 "id": "adepto_circulo",
 "weight": 3.0
 }, {
-"id": "acechador",
+"id": "alabardero_laton",
 "weight": 1.0
 }])
 weather = {

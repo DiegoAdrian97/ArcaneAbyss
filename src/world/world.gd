@@ -293,7 +293,9 @@ func _warm_up(boss: StringName = &"") -> void:
 		if n is Enemy: # el grupo también tiene braseros y placas de jefe
 			seen[(n as Enemy).def.id] = true
 	for id: StringName in [&"acechador", &"esbirro_oseo", &"guardian", &"hechicero", &"invocador", &"espectro", boss]:
-		seen[id] = true
+		seen[EnemySpawner.regional_id(GameSession.world.region, id)] = true
+	if GameSession.world.region == &"ciudad":
+		seen[&"saboteador_faro"] = true
 	for id: StringName in seen:
 		for m in EnemyFactory.preview(id):
 			m.scale = Vector3.ONE * 0.2

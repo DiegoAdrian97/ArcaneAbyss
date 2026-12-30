@@ -6,9 +6,9 @@
 [sub_resource type="Resource" id="Resource_contrato_0"]
 script = ExtResource("2_paso")
 id = &"cazar"
-text = "Matá espectros del vacío junto a las grietas de las Agujas para cobrar"
+text = "Desactivá vigías de los cables junto a las grietas de las Agujas"
 type = &"kill"
-target = &"espectro_vacio"
+target = &"espectro_laton"
 count = 5
 
 [resource]
