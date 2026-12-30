@@ -143,6 +143,7 @@ func send_pose(zone: String, pos: Vector3, yaw: float, health: float, motion: in
 	if local_id == 1:
 		_accept(1, packet)
 	else:
+		_receive(local_id,packet)
 		_submit.rpc_id(1,packet)
 
 func _allowed(id: int, key: String, ms: int) -> bool:

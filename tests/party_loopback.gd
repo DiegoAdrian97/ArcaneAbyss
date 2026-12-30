@@ -34,7 +34,7 @@ func _process(_delta: float) -> bool:
 	if net.members.size() == 4 and not sent:
 		sent = true
 		net.say("Hola")
-	if net.poses.size() >= (4 if hosting else 3) and chat and not full:
+	if net.poses.size() >= 4 and chat and not full:
 		full = true
 		if not hosting:
 			_finish()
