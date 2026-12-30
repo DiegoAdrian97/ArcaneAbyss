@@ -171,6 +171,8 @@ func _announce_season() -> void:
 			bus.emit_signal(&"toast", Estacion.aviso(day), &"info")
 
 
+const CROSS_SECONDS := 22.0 ## lo que tarda en cambiar el aire al pasar a otra zona: no se tiene que notar
+
 ## Pasar caminando o volando a otra región: el cielo y la niebla cambian de a poco.
 func _cross(id: StringName) -> void:
 	if id == region_id:
@@ -178,17 +180,19 @@ func _cross(id: StringName) -> void:
 	var from := region
 	var to := load("res://data/region_ambiente/%s.tres" % id) as RegionAmbience
 	set_region(id)
-	# La capa del suelo pertenece al destino desde el primer cuadro.
 	region = to.duplicate() as RegionAmbience
 	var blended: Array[Dictionary] = []
+	var snow := from.nieve
 	for p: Dictionary in to.get_property_list():
-		if p.name != &"nieve" and p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and p.type in [TYPE_FLOAT, TYPE_COLOR]:
+		if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and p.type in [TYPE_FLOAT, TYPE_COLOR]:
 			region.set(p.name, from.get(p.name))
 			blended.append(p)
 	_crossing = create_tween()
 	_crossing.tween_method(func(t: float) -> void:
 		for p in blended:
-			region.set(p.name, lerp(from.get(p.name), to.get(p.name), t)), 0.0, 1.0, 7.0)
+			region.set(p.name, lerp(from.get(p.name), to.get(p.name), t))
+		# La nieve se va antes: si no, la ciudad queda blanca.
+		region.nieve = lerpf(snow, to.nieve, minf(t * 2.5, 1.0)), 0.0, 1.0, CROSS_SECONDS)
 	_crossing.tween_callback(func() -> void: region = to)
 
 

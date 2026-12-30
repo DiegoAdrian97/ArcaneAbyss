@@ -582,10 +582,17 @@ for side, other in getattr(L, "COSTURAS", {}).items():
     pad = (N - n0) // 2
     full = np.pad(line, max(pad, 0), mode="edge") if pad >= 0 else line[-pad:N - pad]
     across = X if side in "NS" else Z
-    k = smooth(getattr(L, "COSTURA_ANCHO", 90) if OPEN else 30, 0, {"N": Z + HALF, "S": HALF - Z, "O": X + HALF, "E": HALF - X}[side])
+    ancho = getattr(L, "COSTURA_ANCHO", 90) if OPEN else 30
+    if getattr(L, "COSTURA_IRREGULAR", False):  # laderas que entran y salen, no una pared a lo largo del borde
+        libre = smooth(70, 120, np.abs(across - getattr(L, "COSTURA_PASO", 1e4)))  # el paso con su camino queda como estaba
+        ancho = ancho * (1 + (0.35 + np.clip(fbm(75, 231, 3) * 1.5, -0.65, 0.75)) * libre)
+    k = smooth(ancho, 0, {"N": Z + HALF, "S": HALF - Z, "O": X + HALF, "E": HALF - X}[side])
     k = k * (1 - smooth((n0 - 1) / 2, (n0 - 1) / 2 + 24, np.abs(across)))
     h += ((full[None, :] if side in "NS" else full[:, None]) - h) * k
 moved = h - before
+seco_ = (surface == 4) & (moved > 0.25)  # donde el terreno subió ya no hay agua
+surface[seco_] = 0
+under &= ~seco_
 for items in dispersion.values():
     for i in items:
         i[1] = round(i[1] + float(ndimage.map_coordinates(moved, [[i[2] + HALF], [i[0] + HALF]], order=1)[0]), 2)
@@ -643,6 +650,8 @@ json.dump({"river": [[round(float(a), 2), round(float(b), 2), round(float(c), 2)
 def render(dark):
     shade = np.clip(0.55 + (-gx * -0.6 + -gz * -0.6) * 0.45 * (0.7 if dark else 1.0), 0.15, 1.25)
     base = tint * 2 * np.array([0.29, 0.29, 0.165]) * (1.7 if dark else 2.0)
+    if getattr(L, "MAPA_NEVADO", False):  # el suelo es nieve, no pasto
+        base = np.array([0.40, 0.44, 0.50]) * (0.85 + 0.5 * base.mean(-1, keepdims=True) / (base.mean() + 1e-6) * 0.4)
     img = base * shade[..., None]
     f = ndimage.gaussian_filter(forest, 1.0)[..., None]
     speck = smooth(-0.1, 0.4, fbm(3.5, 111, 2))[..., None]

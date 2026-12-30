@@ -6,30 +6,30 @@
 [ext_resource type="Script" path="res://src/world/interact/resource_node.gd" id="4_s5olb"]
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="5_owy0j"]
 
-[node name="CordilleraCuencos" type="Node3D" unique_id=1276073084]
+[node name="CordilleraCuencos" type="Node3D" unique_id=868355940]
 
 [node name="urna" parent="." unique_id=1437404746 instance=ExtResource("1_jf6ug")]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 3.4000015, -1.6191635, 0)
 
-[node name="urna2" parent="." unique_id=394259983 instance=ExtResource("1_jf6ug")]
+[node name="urna2" parent="." unique_id=716593283 instance=ExtResource("1_jf6ug")]
 transform = Transform3D(0.34999996, 0, 0.6062178, 0, 0.7, 0, -0.6062178, 0, 0.34999996, 1.699997, -1.6605148, 2.9444885)
 
-[node name="urna3" parent="." unique_id=209350131 instance=ExtResource("1_jf6ug")]
+[node name="urna3" parent="." unique_id=1436843411 instance=ExtResource("1_jf6ug")]
 transform = Transform3D(-0.35000002, 0, 0.60621774, 0, 0.7, 0, -0.60621774, 0, -0.35000002, -1.699997, -1.6636772, 2.9444885)
 
-[node name="urna4" parent="." unique_id=2035137353 instance=ExtResource("1_jf6ug")]
+[node name="urna4" parent="." unique_id=263843661 instance=ExtResource("1_jf6ug")]
 transform = Transform3D(-0.7, 0, -6.119594e-08, 0, 0.7, 0, 6.119594e-08, 0, -0.7, -3.4000015, -1.5835037, 0)
 
-[node name="urna5" parent="." unique_id=1437370721 instance=ExtResource("1_jf6ug")]
+[node name="urna5" parent="." unique_id=197247804 instance=ExtResource("1_jf6ug")]
 transform = Transform3D(-0.34999993, 0, -0.6062178, 0, 0.7, 0, 0.6062178, 0, -0.34999993, -1.9581757, 0.07358344, -2.8636017)
 
-[node name="urna6" parent="." unique_id=602718784 instance=ExtResource("1_jf6ug")]
+[node name="urna6" parent="." unique_id=873298481 instance=ExtResource("1_jf6ug")]
 transform = Transform3D(0.34999993, 0, -0.6062178, 0, 0.7, 0, 0.6062178, 0, 0.34999993, 1.699997, 0.05236435, -2.9444885)
 
 [node name="menhir" parent="." unique_id=1899546477 instance=ExtResource("2_101a4")]
 transform = Transform3D(-0.92875445, 0, 0.37069553, 0, 1, 0, -0.37069553, 0, -0.92875445, 0, 0, 0)
 
-[node name="secreto_cuencos" type="Area3D" parent="." unique_id=758736241]
+[node name="secreto_cuencos" type="Area3D" parent="." unique_id=989456313]
 transform = Transform3D(0.9179333, 0, -0.39673474, 0, 1, 0, 0.39673474, 0, 0.9179333, 6, -1.6322937, 6)
 script = ExtResource("3_nm28c")
 tier = "oculto"
@@ -37,25 +37,25 @@ level = 22
 hidden = true
 uid = &"cordillera/secreto_cuencos"
 
-[node name="recurso_hierba_76_145" type="Area3D" parent="." unique_id=428607715]
+[node name="recurso_hierba_76_145" type="Area3D" parent="." unique_id=1434815928]
 transform = Transform3D(-0.9413413, 0, -0.33745605, 0, 1, 0, 0.33745605, 0, -0.9413413, 6.1187363, -1.6375504, 5.1537476)
 script = ExtResource("4_s5olb")
 kind = "hierba"
 uid = &"cordillera/recurso_hierba_76_145"
 
-[node name="recurso_hierba_62_142" type="Area3D" parent="." unique_id=2074881464]
+[node name="recurso_hierba_62_142" type="Area3D" parent="." unique_id=475142298]
 transform = Transform3D(0.9390269, 0, 0.3438437, 0, 1, 0, -0.3438437, 0, 0.9390269, -7.52264, -1.682972, 2.722107)
 script = ExtResource("4_s5olb")
 kind = "hierba"
 uid = &"cordillera/recurso_hierba_62_142"
 
-[node name="recurso_hierba_71_132" type="Area3D" parent="." unique_id=1891298391]
+[node name="recurso_hierba_71_132" type="Area3D" parent="." unique_id=935065340]
 transform = Transform3D(-0.901111, 0, 0.43358845, 0, 1, 0, -0.43358845, 0, -0.901111, 1.4039001, -0.015010834, -7.8758545)
 script = ExtResource("4_s5olb")
 kind = "hierba"
 uid = &"cordillera/recurso_hierba_71_132"
 
-[node name="Zona_los_cuencos" type="Area3D" parent="." unique_id=1742470385]
+[node name="Zona_los_cuencos" type="Area3D" parent="." unique_id=1528992661]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("5_owy0j")
 reach_id = &"los_cuencos"

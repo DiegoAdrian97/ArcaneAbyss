@@ -10,18 +10,18 @@
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="8_iuyuy"]
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="9_f021s"]
 
-[node name="CordilleraCaravana" type="Node3D" unique_id=2129138310]
+[node name="CordilleraCaravana" type="Node3D" unique_id=317596275]
 
 [node name="carro" parent="." unique_id=424173018 instance=ExtResource("1_luqa0")]
 transform = Transform3D(-0.9282024, 0, 0.37207574, 0, 1, 0, -0.37207574, 0, -0.9282024, -1.6034241, 0.29641417, -2.9212074)
 
-[node name="carro2" parent="." unique_id=2102956760 instance=ExtResource("1_luqa0")]
+[node name="carro2" parent="." unique_id=1298384633 instance=ExtResource("1_luqa0")]
 transform = Transform3D(0.37947547, 0, -0.9252018, 0, 1, 0, 0.9252018, 0, 0.37947547, 3.797783, -0.47530326, -0.048740387)
 
 [node name="caja" parent="." unique_id=1195951864 instance=ExtResource("2_0s22j")]
 transform = Transform3D(-0.6569744, 0, 0.7539129, 0, 1, 0, -0.7539129, 0, -0.6569744, 1, -0.03453064, -3)
 
-[node name="caja2" parent="." unique_id=1699536121 instance=ExtResource("2_0s22j")]
+[node name="caja2" parent="." unique_id=523191692 instance=ExtResource("2_0s22j")]
 transform = Transform3D(0.88222873, 0, 0.4708211, 0, 1, 0, -0.4708211, 0, 0.88222873, -4.73024, 0.310554, 2.903469)
 
 [node name="barril" parent="." unique_id=1447486172 instance=ExtResource("3_rbdh1")]
@@ -36,13 +36,13 @@ transform = Transform3D(-0.8985743, 0, -0.43882143, 0, 1, 0, 0.43882143, 0, -0.8
 [node name="nieve" parent="." unique_id=2033950416 instance=ExtResource("6_v662v")]
 transform = Transform3D(-0.088142455, 0, 1.096463, 0, 1.1, 0, -1.096463, 0, -0.088142455, -2, 0.3123207, -2)
 
-[node name="nieve2" parent="." unique_id=430916391 instance=ExtResource("6_v662v")]
+[node name="nieve2" parent="." unique_id=479635004 instance=ExtResource("6_v662v")]
 transform = Transform3D(0.99395716, 0, 0.47122094, 0, 1.1, 0, -0.47122094, 0, 0.99395716, 3, -0.6058655, 3)
 
-[node name="nieve3" parent="." unique_id=1033668509 instance=ExtResource("6_v662v")]
+[node name="nieve3" parent="." unique_id=1073787058 instance=ExtResource("6_v662v")]
 transform = Transform3D(-0.043452244, 0, 1.0991415, 0, 1.1, 0, -1.0991415, 0, -0.043452244, -5, 0.25016022, 4)
 
-[node name="secreto_caravana" type="Area3D" parent="." unique_id=627791141]
+[node name="secreto_caravana" type="Area3D" parent="." unique_id=1787001232]
 transform = Transform3D(-0.40326858, 0, 0.9150817, 0, 1, 0, -0.9150817, 0, -0.40326858, -6, -0.121219635, 6)
 script = ExtResource("7_pil50")
 tier = "oculto"
@@ -50,14 +50,14 @@ level = 23
 hidden = true
 uid = &"cordillera/secreto_caravana"
 
-[node name="Zona_caravana_enterrada" type="Area3D" parent="." unique_id=1927499021]
+[node name="Zona_caravana_enterrada" type="Area3D" parent="." unique_id=1386585534]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("8_iuyuy")
 reach_id = &"caravana_enterrada"
 size = Vector3(20, 10, 20)
 title = "Caravana Enterrada"
 
-[node name="Spawner_caravana" type="Node3D" parent="." unique_id=1909714784]
+[node name="Spawner_caravana" type="Node3D" parent="." unique_id=1421003419]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.118312836, -8)
 script = ExtResource("9_f021s")
 spawner_id = &"cordillera/caravana"

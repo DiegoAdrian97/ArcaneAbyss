@@ -10,6 +10,7 @@ const Lugares := preload("res://src/world/mundo/lugares.gd")
 ## Zonas hechas a mano: centro x, z y medio lado.
 const MANO: Dictionary[StringName, Vector3] = {&"valle": Vector3(0, 0, 384), &"ciudad": Vector3(0, 928, 544),
 	&"marjal": Vector3(-800, 928, 256), &"cordillera": Vector3(800, 928, 256)}
+const PARECIDA: Array[int] = [1, 0, 6, 0, 12, 6, 5, 15, 9, 10, 5, 1, 4, 3, 6, 5]
 const ACANTILADO := {&"cordillera": 10, &"cumbres_eternas": 10, &"calcinadas": 12, &"dimension_vacio": 12}
 const AGUA := {&"marjal": "agua_pantano", &"pantano_almas": "agua_pantano", &"cordillera": "agua_hielo", &"cumbres_eternas": "agua_hielo",
 	&"archipielago": "agua_rio", &"sumergido": "agua"}
@@ -50,6 +51,7 @@ const FLORA := {
 		"roca": [["cristal_b", 3, 1.0, 2.8], ["cristal_a", 2, 1.0, 2.6], ["roca_f", 2, 0.8, 1.9], ["acantilado_a", 1, 0.8, 1.7]]},
 }
 
+static var PALETA: Array = MaterialLibrary.TERRAIN_COLORS.map(func(c: String) -> Color: return Color(c))
 static var _ruido := _hacer_ruido(77, 0.045)
 static var _manchas := _hacer_ruido(78, 0.011)
 
@@ -196,6 +198,13 @@ static func _suelo(d: MundoData, k: Vector2i, c: Vector3, id: StringName) -> Ter
 	for i in 8:
 		t.layers.append(order[i])
 		slot[order[i]] = i
+	for v in 16: # la que no entró se dibuja con la más parecida: sin esto se ve la línea entre dos sectores
+		var like := v
+		for hop in 6:
+			if slot[v] >= 0:
+				break
+			like = PARECIDA[like]
+			slot[v] = slot[like]
 	var maps: Array[PackedByteArray] = [PackedByteArray(), PackedByteArray()]
 	for m in maps.size():
 		maps[m].resize(SRC * SRC * 4)
@@ -207,6 +216,8 @@ static func _suelo(d: MundoData, k: Vector2i, c: Vector3, id: StringName) -> Ter
 			maps[a >> 2][i * 4 + (a & 3)] = 255 - part
 		if b >= 0 and b != a:
 			maps[b >> 2][i * 4 + (b & 3)] = part
+		elif a >= 0:
+			maps[a >> 2][i * 4 + (a & 3)] = 255
 	t.control_a = ImageTexture.create_from_image(Image.create_from_data(SRC, SRC, false, Image.FORMAT_RGBA8, maps[0]))
 	t.control_b = ImageTexture.create_from_image(Image.create_from_data(SRC, SRC, false, Image.FORMAT_RGBA8, maps[1]))
 	t.control_rect = Rect2(Vector2(c.x, c.z) - Vector2.ONE * (M + 5.5), Vector2.ONE * SRC * 4.0)
@@ -222,8 +233,10 @@ static func _suelo(d: MundoData, k: Vector2i, c: Vector3, id: StringName) -> Ter
 	var big := _imagen(d.suelo, wide, 70).get_data()
 	var tint := PackedByteArray()
 	var kind := PackedByteArray()
-	for v in big:
-		var col := Color(MaterialLibrary.TERRAIN_COLORS[v >> 4])
+	var big_mix := _imagen(d.mezcla, wide, 70).get_data()
+	for i in big.size():
+		var v := big[i]
+		var col := (PALETA[v >> 4] as Color).lerp(PALETA[v & 15], big_mix[i] / 510.0)
 		tint.append_array(PackedByteArray([mini(255, roundi(col.r / 0.29 * 127.0)), mini(255, roundi(col.g / 0.29 * 127.0)), mini(255, roundi(col.b / 0.165 * 127.0))]))
 		kind.append([0, 0, 0, 0, 0, 1, 0, 1, 3, 3, 1, 0, 1, 0, 0, 1][v >> 4])
 	var rgb := Image.create_from_data(70, 70, false, Image.FORMAT_RGB8, tint)
@@ -348,7 +361,7 @@ static func _flora(d: MundoData, t: TerrainData, k: Vector2i, c: Vector3, kit: R
 				if solid and is_nan(t.solid[i]):
 					continue
 				var y := t.heights[i]
-				var table: Dictionary = FLORA[d.zona_en(wx + (roll - 0.5) * 70.0, wz + (size - 0.5) * 70.0)] # las zonas se mezclan en la frontera
+				var table: Dictionary = FLORA[_flora_de(d, wx, wz, rng.randf() + rng.randf() - 1.0, rng.randf() + rng.randf() - 1.0)]
 				var wet := t.surface[i] == 4
 				match pass_[1]:
 					"arbol":
@@ -380,6 +393,13 @@ static func _flora(d: MundoData, t: TerrainData, k: Vector2i, c: Vector3, kit: R
 	for species: String in lists:
 		out.instances[species] = PackedFloat32Array(lists[species])
 	return out
+
+## Las especies de una zona se van metiendo en la vecina: cada planta mira qué zona hay a hasta 260 m, más seguido cerca.
+## El río del Archipiélago corta: de un lado y del otro crece lo de cada lado.
+static func _flora_de(d: MundoData, x: float, z: float, dx: float, dz: float) -> StringName:
+	var here := d.zona_en(x, z)
+	var there := d.zona_en(x + dx * 260.0, z + dz * 260.0)
+	return here if &"archipielago" in [here, there] else there
 
 static func _elegir(rows: Array, rng: RandomNumberGenerator) -> Array:
 	var sum := 0.0

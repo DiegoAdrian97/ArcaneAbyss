@@ -67,7 +67,7 @@ func _ready() -> void:
 	refresh()
 
 func _sheet(id: String, area: Rect2) -> void:
-	var path := "res://assets/regions/%s/mapa.png" % id
+	var path := "res://assets/regions/%s/%s.png" % [id, "mapa" if id in ["continente", "abismo"] else "mapa_borde"] # con la silueta fundida
 	if ResourceLoader.exists(path):
 		_sheets.append([load(path), area])
 
@@ -218,7 +218,7 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), UiKit.OBSIDIAN)
 	for sheet: Array in _sheets:
 		var area: Rect2 = sheet[1]
-		draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false, Color.WHITE if area.size.x < LAND.size.x else Color(0.62, 0.62, 0.6))
+		draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false, Color.WHITE if _aloft else Color(0.8, 0.8, 0.8))
 	if _sheets.is_empty() and _dungeon.is_empty():
 		_label(size / 2.0, 20.0, "Nadie dibujó este lugar.", UiKit.ASH, true)
 	for r: Dictionary in _dungeon.get("rooms", []):

@@ -9,48 +9,48 @@
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="7_0x1hs"]
 [ext_resource type="Script" path="res://src/world/interact/resource_node.gd" id="8_mdy6m"]
 
-[node name="CordilleraIngravido" type="Node3D" unique_id=1093207420]
+[node name="CordilleraIngravido" type="Node3D" unique_id=2042767380]
 
-[node name="Suelo" type="Node3D" parent="." unique_id=1290579757]
+[node name="Suelo" type="Node3D" parent="." unique_id=1638681589]
 script = ExtResource("1_sjdpo")
 radio = 30.0
 gravedad = 0.35
 
 [node name="plataforma" parent="." unique_id=672522967 instance=ExtResource("2_ebfpa")]
-transform = Transform3D(0.08946886, 0, -0.9959896, 0, 1, 0, 0.9959896, 0, 0.08946886, 4, 3.3152313, 4)
+transform = Transform3D(0.08946886, 0, -0.9959896, 0, 1, 0, 0.9959896, 0, 0.08946886, 6.2224045, 1.5384578, 2.6488724)
 
-[node name="plataforma2" parent="." unique_id=1434878343 instance=ExtResource("2_ebfpa")]
-transform = Transform3D(-0.9016008, 0, -0.43256912, 0, 1, 0, 0.43256912, 0, -0.9016008, -4, 7.515236, -2)
+[node name="plataforma2" parent="." unique_id=1553541880 instance=ExtResource("2_ebfpa")]
+transform = Transform3D(-0.9016008, 0, -0.43256912, 0, 1, 0, 0.43256912, 0, -0.9016008, -4, 5.32003, -2)
 
-[node name="plataforma3" parent="." unique_id=1208652783 instance=ExtResource("2_ebfpa")]
-transform = Transform3D(-0.17252898, 0, -0.9850044, 0, 1, 0, 0.9850044, 0, -0.17252898, 2, 11.715233, -11)
+[node name="plataforma3" parent="." unique_id=1903453457 instance=ExtResource("2_ebfpa")]
+transform = Transform3D(-0.17252898, 0, -0.9850044, 0, 1, 0, 0.9850044, 0, -0.17252898, 2, 9.520027, -11)
 
-[node name="ingravido_cofre" type="Area3D" parent="." unique_id=1640185755]
-transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, 2, 11.715233, -11)
+[node name="ingravido_cofre" type="Area3D" parent="." unique_id=2125941349]
+transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, 2, 9.520027, -11)
 script = ExtResource("3_iaxrq")
 tier = "raro"
 level = 28
 uid = &"cordillera/ingravido_cofre"
 
 [node name="roca_flotante_b" parent="." unique_id=572941505 instance=ExtResource("4_yx8js")]
-transform = Transform3D(-0.41295132, 0, 1.5457915, 0, 1.6, 0, -1.5457915, 0, -0.41295132, -18, 8.767067, 10)
+transform = Transform3D(-0.41295132, 0, 1.5457915, 0, 1.6, 0, -1.5457915, 0, -0.41295132, -18, 9.242401, 10)
 
 [node name="roca_flotante_a" parent="." unique_id=826930362 instance=ExtResource("5_tewko")]
-transform = Transform3D(2.1431265, 0, -0.49700075, 0, 2.2, 0, 0.49700075, 0, 2.1431265, 18, 18.708893, -14)
+transform = Transform3D(2.1431265, 0, -0.49700075, 0, 2.2, 0, 0.49700075, 0, 2.1431265, 18, 19.184227, -14)
 
-[node name="roca_flotante_a2" parent="." unique_id=1692360622 instance=ExtResource("5_tewko")]
-transform = Transform3D(-1.1832503, 0, -0.19979666, 0, 1.2, 0, 0.19979666, 0, -1.1832503, -14, 17.683731, -18)
+[node name="roca_flotante_a2" parent="." unique_id=1187117110 instance=ExtResource("5_tewko")]
+transform = Transform3D(-1.1832503, 0, -0.19979666, 0, 1.2, 0, 0.19979666, 0, -1.1832503, -14, -2.9596634, -18)
 
-[node name="roca_flotante_b2" parent="." unique_id=1138308671 instance=ExtResource("4_yx8js")]
-transform = Transform3D(0.43463343, 0, -0.90060747, 0, 1, 0, 0.90060747, 0, 0.43463343, 14, 10.703987, 14)
+[node name="roca_flotante_b2" parent="." unique_id=1327136524 instance=ExtResource("4_yx8js")]
+transform = Transform3D(0.43463343, 0, -0.90060747, 0, 1, 0, 0.90060747, 0, 0.43463343, 14, 11.179321, 14)
 
-[node name="roca_flotante_a3" parent="." unique_id=133793665 instance=ExtResource("5_tewko")]
-transform = Transform3D(-1.3647839, 0, 0.31203336, 0, 1.4, 0, -0.31203336, 0, -1.3647839, -4, 15.746727, 20)
+[node name="roca_flotante_a3" parent="." unique_id=1473541229 instance=ExtResource("5_tewko")]
+transform = Transform3D(-1.3647839, 0, 0.31203336, 0, 1.4, 0, -0.31203336, 0, -1.3647839, -4, 16.222061, 20)
 
-[node name="roca_flotante_a4" parent="." unique_id=1387847525 instance=ExtResource("5_tewko")]
-transform = Transform3D(0.23284918, 0, 2.5895524, 0, 2.6, 0, -2.5895524, 0, 0.23284918, -24, 23.74472, -6)
+[node name="roca_flotante_a4" parent="." unique_id=1897993937 instance=ExtResource("5_tewko")]
+transform = Transform3D(0.23284918, 0, 2.5895524, 0, 2.6, 0, -2.5895524, 0, 0.23284918, -24, 7.2712936, -6)
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1498555861 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=2002560377 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
 light_color = Color(0.6, 0.5, 1, 1)
 light_energy = 2.2
@@ -59,15 +59,15 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 30.0
 
-[node name="Zona_campo_ingravido" type="Area3D" parent="." unique_id=1740530422]
+[node name="Zona_campo_ingravido" type="Area3D" parent="." unique_id=1292014178]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("6_thp51")
 reach_id = &"campo_ingravido"
 size = Vector3(56, 30, 56)
 title = "Campo Ingrávido"
 
-[node name="Spawner_ingravido" type="Node3D" parent="." unique_id=2005142975]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, -0.17791748, 2)
+[node name="Spawner_ingravido" type="Node3D" parent="." unique_id=98028120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, -1.5793381, 2)
 script = ExtResource("7_0x1hs")
 spawner_id = &"cordillera/ingravido"
 enemy_ids = Array[StringName]([&"espectro_hielo", &"espectro_hielo", &"hechicero_hielo"])
@@ -75,26 +75,26 @@ count = 4
 level_min = 28
 level_max = 29
 
-[node name="recurso_esencia_-106_-99" type="Area3D" parent="." unique_id=1530986810]
-transform = Transform3D(-0.26825434, 0, 0.96334815, 0, 1, 0, -0.96334815, 0, -0.26825434, 13.002319, -0.28427887, 10.951698)
+[node name="recurso_esencia_-106_-99" type="Area3D" parent="." unique_id=1925091473]
+transform = Transform3D(-0.26825434, 0, 0.96334815, 0, 1, 0, -0.96334815, 0, -0.26825434, 13.002319, 0.1910553, 10.951698)
 script = ExtResource("8_mdy6m")
 kind = "esencia"
 uid = &"cordillera/recurso_esencia_-106_-99"
 
-[node name="recurso_esencia_-130_-96" type="Area3D" parent="." unique_id=1855960096]
-transform = Transform3D(0.43136123, 0, -0.9021793, 0, 1, 0, 0.9021793, 0, 0.43136123, -10.951706, -0.2277832, 13.002319)
+[node name="recurso_esencia_-130_-96" type="Area3D" parent="." unique_id=1918187413]
+transform = Transform3D(0.43136123, 0, -0.9021793, 0, 1, 0, 0.9021793, 0, 0.43136123, -10.951706, 0.24755096, 13.002319)
 script = ExtResource("8_mdy6m")
 kind = "esencia"
 uid = &"cordillera/recurso_esencia_-130_-96"
 
-[node name="recurso_esencia_-133_-120" type="Area3D" parent="." unique_id=1398188208]
-transform = Transform3D(0.99272406, 0, 0.12041158, 0, 1, 0, -0.12041158, 0, 0.99272406, -13.002319, -0.32803345, -10.951698)
+[node name="recurso_esencia_-133_-120" type="Area3D" parent="." unique_id=113516245]
+transform = Transform3D(0.99272406, 0, 0.12041158, 0, 1, 0, -0.12041158, 0, 0.99272406, -13.002319, -15.496834, -10.951698)
 script = ExtResource("8_mdy6m")
 kind = "esencia"
 uid = &"cordillera/recurso_esencia_-133_-120"
 
-[node name="recurso_esencia_-109_-123" type="Area3D" parent="." unique_id=769385588]
-transform = Transform3D(-0.63216287, 0, -0.7748355, 0, 1, 0, 0.7748355, 0, -0.63216287, 10.951698, 1.9829788, -13.002319)
+[node name="recurso_esencia_-109_-123" type="Area3D" parent="." unique_id=366431313]
+transform = Transform3D(-0.63216287, 0, -0.7748355, 0, 1, 0, 0.7748355, 0, -0.63216287, 10.951698, 1.637291, -13.002319)
 script = ExtResource("8_mdy6m")
 kind = "esencia"
 uid = &"cordillera/recurso_esencia_-109_-123"

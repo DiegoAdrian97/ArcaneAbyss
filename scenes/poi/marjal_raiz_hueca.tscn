@@ -9,28 +9,28 @@
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="7_wf21p"]
 [ext_resource type="Script" path="res://src/world/interact/resource_node.gd" id="8_fdd54"]
 
-[node name="MarjalRaizHueca" type="Node3D" unique_id=881898420]
+[node name="MarjalRaizHueca" type="Node3D" unique_id=1382100302]
 
 [node name="puente_raiz_alta" parent="." unique_id=36486530 instance=ExtResource("1_6o5l7")]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, -0.17810154, -6)
 
-[node name="puente_raiz_alta2" parent="." unique_id=1909804776 instance=ExtResource("1_6o5l7")]
+[node name="puente_raiz_alta2" parent="." unique_id=1692402987 instance=ExtResource("1_6o5l7")]
 transform = Transform3D(1.45, 0, 0, 0, 1.45, 0, 0, 0, 1.45, 0.25, -0.05238819, -2.600006)
 
-[node name="puente_raiz_alta3" parent="." unique_id=1531322094 instance=ExtResource("1_6o5l7")]
+[node name="puente_raiz_alta3" parent="." unique_id=1497170870 instance=ExtResource("1_6o5l7")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.5, -0.0053596497, 0.80000305)
 
-[node name="puente_raiz_alta4" parent="." unique_id=1463692515 instance=ExtResource("1_6o5l7")]
+[node name="puente_raiz_alta4" parent="." unique_id=1365392440 instance=ExtResource("1_6o5l7")]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0.75, -0.012141228, 4.199997)
 
-[node name="raiz_pared" type="Area3D" parent="." unique_id=1398840427]
+[node name="raiz_pared" type="Area3D" parent="." unique_id=1263708743]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0045280457, 5.5)
 script = ExtResource("2_ejrjt")
 reveals = Array[NodePath]([NodePath("../raiz_cofre")])
 size = Vector3(3.2, 2.6, 0.3)
 uid = &"marjal/raiz_pared"
 
-[node name="raiz_cofre" type="Area3D" parent="." unique_id=741896028]
+[node name="raiz_cofre" type="Area3D" parent="." unique_id=367640060]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0015058517, 8)
 script = ExtResource("3_ns6rg")
 tier = "oculto"
@@ -39,21 +39,21 @@ hidden = true
 uid = &"marjal/raiz_cofre"
 
 [node name="Hongos" parent="." unique_id=690005791 instance=ExtResource("4_c1sgo")]
-transform = Transform3D(1.4486983, 0, 0, 0, 1.4486983, 0, 0, 0, 1.4486983, 1.2649078, -0.0058174133, 2)
+transform = Transform3D(0.9888104, 0, 0, 0, 0.9888104, 0, 0, 0, 0.9888104, 1.2649078, -0.0058174133, 2)
 
-[node name="Hongos2" parent="." unique_id=922068587 instance=ExtResource("4_c1sgo")]
-transform = Transform3D(-0.19360445, 0, 1.4900959, 0, 1.5026205, 0, -1.4900959, 0, -0.19360445, -1.6155472, 0.004515648, 3.4798584)
+[node name="Hongos2" parent="." unique_id=1657682690 instance=ExtResource("4_c1sgo")]
+transform = Transform3D(-0.18665688, 0, 1.4366231, 0, 1.4486983, 0, -1.4366231, 0, -0.18665688, -1.6155472, 0.004515648, 3.4798584)
 
-[node name="Hongos3" parent="." unique_id=327206005 instance=ExtResource("4_c1sgo")]
-transform = Transform3D(-1.4622202, 0, -0.38648966, 0, 1.5124358, 0, 0.38648966, 0, -1.4622202, 0.2474823, -0.0062217712, -0.8175812)
+[node name="Hongos3" parent="." unique_id=635663260 instance=ExtResource("4_c1sgo")]
+transform = Transform3D(-1.4527308, 0, -0.38398144, 0, 1.5026205, 0, 0.38398144, 0, -1.4527308, 0.2474823, -0.0062217712, -0.8175812)
 
-[node name="Hongos4" parent="." unique_id=420247788 instance=ExtResource("4_c1sgo")]
-transform = Transform3D(0.4924154, 0, -1.2061174, 0, 1.3027632, 0, 1.2061174, 0, 0.4924154, 2.0359344, -0.012338638, 4.656128)
+[node name="Hongos4" parent="." unique_id=1190036613 instance=ExtResource("4_c1sgo")]
+transform = Transform3D(0.57166696, 0, -1.4002354, 0, 1.5124358, 0, 1.4002354, 0, 0.57166696, 2.0359344, -0.012338638, 4.656128)
 
-[node name="Hongos5" parent="." unique_id=1696105860 instance=ExtResource("4_c1sgo")]
-transform = Transform3D(0.8674285, 0, 0.4929945, 0, 0.9977353, 0, -0.4929945, 0, 0.8674285, -3.7366257, 0.01967907, 1.3384705)
+[node name="Hongos5" parent="." unique_id=1377072967 instance=ExtResource("4_c1sgo")]
+transform = Transform3D(1.1326189, 0, 0.6437129, 0, 1.3027632, 0, -0.6437129, 0, 1.1326189, -3.7366257, 0.01967907, 1.3384705)
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1111856604 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=390786412 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3953123, 2)
 light_color = Color(0.25, 0.95, 0.9, 1)
 light_energy = 1.3
@@ -62,20 +62,20 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 9.0
 
-[node name="pista_pared" type="Area3D" parent="." unique_id=77802405]
-transform = Transform3D(0.91189533, 0, -0.4104228, 0, 1, 0, 0.4104228, 0, 0.91189533, 3.7071686, -0.047924653, -4.9340057)
+[node name="pista_pared" type="Area3D" parent="." unique_id=1710431244]
+transform = Transform3D(-0.48624584, 0, 0.87382203, 0, 1, 0, -0.87382203, 0, -0.48624584, 3.7071686, -0.047924653, -4.9340057)
 script = ExtResource("5_8cuta")
 dialogue_id = &"pista_pared"
 uid = &"marjal/pista_pared"
 
-[node name="Zona_raiz_hueca" type="Area3D" parent="." unique_id=39021545]
+[node name="Zona_raiz_hueca" type="Area3D" parent="." unique_id=710890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("6_dymjo")
 reach_id = &"raiz_hueca"
 size = Vector3(24, 10, 24)
 title = "Raíz Hueca"
 
-[node name="Spawner_raiz" type="Node3D" parent="." unique_id=2035612938]
+[node name="Spawner_raiz" type="Node3D" parent="." unique_id=1874029395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.122507095, 12)
 script = ExtResource("7_wf21p")
 spawner_id = &"marjal/raiz"
@@ -85,8 +85,8 @@ level_min = 17
 level_max = 18
 radius = 3.0
 
-[node name="recurso_esencia_-122_164" type="Area3D" parent="." unique_id=1557752796]
-transform = Transform3D(0.56994694, 0, 0.8216815, 0, 1, 0, -0.8216815, 0, 0.56994694, -10, -0.07061291, 12)
+[node name="recurso_esencia_-122_164" type="Area3D" parent="." unique_id=443219793]
+transform = Transform3D(0.91189533, 0, -0.4104228, 0, 1, 0, 0.4104228, 0, 0.91189533, -10, -0.07061291, 12)
 script = ExtResource("8_fdd54")
 kind = "esencia"
 uid = &"marjal/recurso_esencia_-122_164"

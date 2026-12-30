@@ -8,17 +8,17 @@
 [ext_resource type="PackedScene" path="res://assets/models/env/aldea/cartel.glb" id="6_3a83p"]
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="7_mbjwu"]
 
-[node name="MarjalPaso" type="Node3D" unique_id=480302963]
+[node name="MarjalPaso" type="Node3D" unique_id=2108828648]
 
 [node name="brasero" parent="." unique_id=1367805254 instance=ExtResource("1_y5lcn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.00023174286, -4.6000004)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.00025558472, -4.6000004)
 
-[node name="Llama" type="Node3D" parent="." unique_id=592542770]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.3002319, -4.6000004)
+[node name="Llama" type="Node3D" parent="." unique_id=1316452771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.2997446, -4.6000004)
 script = ExtResource("2_sqjrq")
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=76544190]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.9002323, -4.6000004)
+[node name="Luz" type="OmniLight3D" parent="." unique_id=74212304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.899745, -4.6000004)
 light_color = Color(0.4, 1, 0.75, 1)
 light_energy = 2.4
 omni_range = 12.0
@@ -26,15 +26,15 @@ script = ExtResource("3_0teqm")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="brasero2" parent="." unique_id=996983493 instance=ExtResource("1_y5lcn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.006606102, 4.6000004)
+[node name="brasero2" parent="." unique_id=216000290 instance=ExtResource("1_y5lcn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.008800507, 4.6000004)
 
-[node name="Llama2" type="Node3D" parent="." unique_id=1096897029]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.2933941, 4.6000004)
+[node name="Llama2" type="Node3D" parent="." unique_id=492128429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.2911997, 4.6000004)
 script = ExtResource("2_sqjrq")
 
-[node name="Luz2" type="OmniLight3D" parent="." unique_id=1919287007]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.8933945, 4.6000004)
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=642170631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.8912001, 4.6000004)
 light_color = Color(0.4, 1, 0.75, 1)
 light_energy = 2.4
 omni_range = 12.0
@@ -43,19 +43,19 @@ parpadeo = 0.14
 puede_sombra = false
 
 [node name="puente_portico" parent="." unique_id=1183285674 instance=ExtResource("4_toroj")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0.002117157, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0.0015592575, 0)
 
-[node name="santuario_entrada_marjal" type="Area3D" parent="." unique_id=1597285138]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, -6.3752737, -10)
+[node name="santuario_entrada_marjal" type="Area3D" parent="." unique_id=2054982079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, -6.820689, -10)
 script = ExtResource("5_bs1rc")
 shrine_name = "Santuario del Desfiladero"
 uid = &"marjal/santuario_entrada_marjal"
 
 [node name="cartel" parent="." unique_id=1767849457 instance=ExtResource("6_3a83p")]
-transform = Transform3D(0.5734623, 0, -0.8192319, 0, 1, 0, 0.8192319, 0, 0.5734623, -52, -6.3892508, 7)
+transform = Transform3D(0.5734623, 0, -0.8192319, 0, 1, 0, 0.8192319, 0, 0.5734623, -52, -6.8309555, 7)
 
-[node name="Zona_paso_marjal" type="Area3D" parent="." unique_id=834574536]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, -2.774994, 0)
+[node name="Zona_paso_marjal" type="Area3D" parent="." unique_id=2058402428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, -2.6559715, 0)
 script = ExtResource("7_mbjwu")
 reach_id = &"paso_marjal"
 size = Vector3(30, 10, 24)

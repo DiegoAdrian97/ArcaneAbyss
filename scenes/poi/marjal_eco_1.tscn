@@ -17,24 +17,24 @@ shader_parameter/color = Color(0.3, 0.8, 1, 1)
 material = SubResource("ShaderMaterial_mtk56")
 size = Vector2(2.16, 34)
 
-[node name="MarjalEco1" type="Node3D" unique_id=426644948]
+[node name="MarjalEco1" type="Node3D" unique_id=1605317504]
 
 [node name="menhir" parent="." unique_id=1899546477 instance=ExtResource("1_e84rf")]
 transform = Transform3D(0.23641637, 0, 0.7642691, 0, 0.8, 0, -0.7642691, 0, 0.23641637, 3.9063263, -0.20876004, -0.2791443)
 
-[node name="menhir2" parent="." unique_id=1622873436 instance=ExtResource("1_e84rf")]
+[node name="menhir2" parent="." unique_id=693362205 instance=ExtResource("1_e84rf")]
 transform = Transform3D(0.7999198, 0, 0.011326249, 0, 0.8, 0, -0.011326249, 0, 0.7999198, 0.09202576, -0.119701385, 6.4993477)
 
-[node name="menhir3" parent="." unique_id=232287854 instance=ExtResource("1_e84rf")]
+[node name="menhir3" parent="." unique_id=820045423 instance=ExtResource("1_e84rf")]
 transform = Transform3D(0.25796157, 0, -0.75726867, 0, 0.8, 0, 0.75726867, 0, 0.25796157, -6.1528015, -0.0094509125, 2.0959358)
 
-[node name="menhir4" parent="." unique_id=661102162 instance=ExtResource("1_e84rf")]
+[node name="menhir4" parent="." unique_id=1221948185 instance=ExtResource("1_e84rf")]
 transform = Transform3D(-0.64049035, 0, -0.47934553, 0, 0.8, 0, 0.47934553, 0, -0.64049035, -3.8946838, -0.02696228, -5.203987)
 
-[node name="menhir5" parent="." unique_id=817676063 instance=ExtResource("1_e84rf")]
+[node name="menhir5" parent="." unique_id=734426718 instance=ExtResource("1_e84rf")]
 transform = Transform3D(-0.65380704, 0, 0.46101665, 0, 0.8, 0, -0.46101665, 0, -0.65380704, 3.745758, -0.09528923, -5.3121796)
 
-[node name="piedra_eco_1" type="Area3D" parent="." unique_id=16723825]
+[node name="piedra_eco_1" type="Area3D" parent="." unique_id=1430499863]
 script = ExtResource("2_ob3ph")
 label = "Escuchar la piedra de eco"
 echo = "«…abajo del árbol… lo guarda con sus hijos…»"
@@ -42,7 +42,7 @@ look = "inscripcion"
 uid = &"marjal/piedra_eco_1"
 quest_id = &"piedra_eco"
 
-[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=909810717]
+[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=617854389]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_1easc")
@@ -50,13 +50,13 @@ mesh = SubResource("QuadMesh_1easc")
 [node name="Hongos" parent="." unique_id=690005791 instance=ExtResource("4_qkpeg")]
 transform = Transform3D(0.92355317, 0, 0, 0, 0.92355317, 0, 0, 0, 0.92355317, 5.4288635, 0.03931713, -4)
 
-[node name="Hongos2" parent="." unique_id=1961872518 instance=ExtResource("4_qkpeg")]
+[node name="Hongos2" parent="." unique_id=1382245240 instance=ExtResource("4_qkpeg")]
 transform = Transform3D(-0.11775026, 0, 0.9062765, 0, 0.913894, 0, -0.9062765, 0, -0.11775026, 2.1750488, 0.024801254, -2.3283157)
 
-[node name="Hongos3" parent="." unique_id=1176656019 instance=ExtResource("4_qkpeg")]
+[node name="Hongos3" parent="." unique_id=2038750983 instance=ExtResource("4_qkpeg")]
 transform = Transform3D(-0.82329714, 0, -0.21761145, 0, 0.85157084, 0, 0.21761145, 0, -0.82329714, 4.2795715, 0.06806183, -7.1827927)
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=2023147675 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=91506710 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.44343, -4)
 light_color = Color(0.25, 0.95, 0.9, 1)
 light_energy = 1.3
@@ -65,7 +65,7 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 8.5
 
-[node name="Spawner_eco_1" type="Node3D" parent="." unique_id=1900266033]
+[node name="Spawner_eco_1" type="Node3D" parent="." unique_id=779687979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.23185539, 4)
 script = ExtResource("5_a3a7o")
 spawner_id = &"marjal/eco_1"
@@ -74,14 +74,14 @@ level_min = 14
 level_max = 16
 radius = 5.0
 
-[node name="Zona_piedra_eco_zona_1" type="Area3D" parent="." unique_id=144267716]
+[node name="Zona_piedra_eco_zona_1" type="Area3D" parent="." unique_id=718440238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("6_70nag")
 reach_id = &"piedra_eco_zona_1"
 size = Vector3(20, 8, 20)
 title = "Piedra de Eco"
 
-[node name="santuario_poniente" type="Area3D" parent="." unique_id=1351775971]
+[node name="santuario_poniente" type="Area3D" parent="." unique_id=324864438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.23185539, 6)
 script = ExtResource("7_m6sim")
 shrine_name = "Santuario del Poniente"

@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="1_lygij"]
 
-[node name="PatrullasMarjal" type="Node3D" unique_id=1664030151]
+[node name="PatrullasMarjal" type="Node3D" unique_id=700619862]
 
-[node name="Spawner_patrulla_0" type="Node3D" parent="." unique_id=1597305670]
+[node name="Spawner_patrulla_0" type="Node3D" parent="." unique_id=882289303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 7.5456996, -20)
 script = ExtResource("1_lygij")
 spawner_id = &"marjal/patrulla_0"
@@ -14,7 +14,7 @@ level_min = 12
 level_max = 14
 radius = 7.0
 
-[node name="Spawner_patrulla_1" type="Node3D" parent="." unique_id=1861426177]
+[node name="Spawner_patrulla_1" type="Node3D" parent="." unique_id=761029024]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 7.8807306, 46)
 script = ExtResource("1_lygij")
 spawner_id = &"marjal/patrulla_1"
@@ -23,7 +23,7 @@ level_min = 13
 level_max = 15
 radius = 7.0
 
-[node name="Spawner_patrulla_2" type="Node3D" parent="." unique_id=86567309]
+[node name="Spawner_patrulla_2" type="Node3D" parent="." unique_id=1115305775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 7.650847, 62)
 script = ExtResource("1_lygij")
 spawner_id = &"marjal/patrulla_2"
@@ -33,7 +33,7 @@ level_min = 14
 level_max = 16
 radius = 7.0
 
-[node name="Spawner_patrulla_3" type="Node3D" parent="." unique_id=46260840]
+[node name="Spawner_patrulla_3" type="Node3D" parent="." unique_id=340462673]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 7.32917, 96)
 script = ExtResource("1_lygij")
 spawner_id = &"marjal/patrulla_3"
@@ -43,7 +43,7 @@ level_min = 14
 level_max = 16
 radius = 7.0
 
-[node name="Spawner_patrulla_4" type="Node3D" parent="." unique_id=734260238]
+[node name="Spawner_patrulla_4" type="Node3D" parent="." unique_id=1465295232]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 7.911582, 70)
 script = ExtResource("1_lygij")
 spawner_id = &"marjal/patrulla_4"
@@ -53,7 +53,7 @@ level_min = 15
 level_max = 17
 radius = 7.0
 
-[node name="Spawner_patrulla_5" type="Node3D" parent="." unique_id=899198592]
+[node name="Spawner_patrulla_5" type="Node3D" parent="." unique_id=1466530389]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 8.090303, 100)
 script = ExtResource("1_lygij")
 spawner_id = &"marjal/patrulla_5"
@@ -62,7 +62,7 @@ level_min = 16
 level_max = 18
 radius = 7.0
 
-[node name="Spawner_patrulla_6" type="Node3D" parent="." unique_id=141506766]
+[node name="Spawner_patrulla_6" type="Node3D" parent="." unique_id=1163305422]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -176, 7.947282, 4)
 script = ExtResource("1_lygij")
 spawner_id = &"marjal/patrulla_6"
@@ -71,7 +71,7 @@ level_min = 17
 level_max = 19
 radius = 7.0
 
-[node name="Spawner_patrulla_7" type="Node3D" parent="." unique_id=1212102759]
+[node name="Spawner_patrulla_7" type="Node3D" parent="." unique_id=471468931]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 7.379258, -96)
 script = ExtResource("1_lygij")
 spawner_id = &"marjal/patrulla_7"
@@ -81,7 +81,7 @@ level_min = 17
 level_max = 19
 radius = 7.0
 
-[node name="Spawner_patrulla_8" type="Node3D" parent="." unique_id=470623942]
+[node name="Spawner_patrulla_8" type="Node3D" parent="." unique_id=1531015566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 7.9569244, -186)
 script = ExtResource("1_lygij")
 spawner_id = &"marjal/patrulla_8"
@@ -91,7 +91,7 @@ level_min = 19
 level_max = 21
 radius = 7.0
 
-[node name="Spawner_patrulla_9" type="Node3D" parent="." unique_id=759490526]
+[node name="Spawner_patrulla_9" type="Node3D" parent="." unique_id=1293907808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 7.5559015, -188)
 script = ExtResource("1_lygij")
 spawner_id = &"marjal/patrulla_9"
@@ -101,8 +101,8 @@ level_min = 19
 level_max = 21
 radius = 7.0
 
-[node name="Spawner_patrulla_10" type="Node3D" parent="." unique_id=1833264829]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180, 8.394486, -150)
+[node name="Spawner_patrulla_10" type="Node3D" parent="." unique_id=776528984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180, 10.889184, -150)
 script = ExtResource("1_lygij")
 spawner_id = &"marjal/patrulla_10"
 enemy_ids = Array[StringName]([&"guardian_pantano", &"espectro_pantano"])
@@ -110,8 +110,8 @@ level_min = 19
 level_max = 21
 radius = 7.0
 
-[node name="Spawner_patrulla_11" type="Node3D" parent="." unique_id=916574960]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186, 10.745851, -60)
+[node name="Spawner_patrulla_11" type="Node3D" parent="." unique_id=1579713797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186, 10.302799, -60)
 script = ExtResource("1_lygij")
 spawner_id = &"marjal/patrulla_11"
 enemy_ids = Array[StringName]([&"espectro_pantano", &"acechador_pantano"])
@@ -120,8 +120,8 @@ level_min = 16
 level_max = 18
 radius = 7.0
 
-[node name="Spawner_patrulla_12" type="Node3D" parent="." unique_id=1723000235]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 7.352457, 110)
+[node name="Spawner_patrulla_12" type="Node3D" parent="." unique_id=1763101936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 9.483988, 110)
 script = ExtResource("1_lygij")
 spawner_id = &"marjal/patrulla_12"
 enemy_ids = Array[StringName]([&"acechador_pantano"])
@@ -130,7 +130,7 @@ level_min = 13
 level_max = 15
 radius = 7.0
 
-[node name="Spawner_patrulla_13" type="Node3D" parent="." unique_id=152142038]
+[node name="Spawner_patrulla_13" type="Node3D" parent="." unique_id=724386539]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 7.529573, 186)
 script = ExtResource("1_lygij")
 spawner_id = &"marjal/patrulla_13"
@@ -139,7 +139,7 @@ level_min = 15
 level_max = 17
 radius = 7.0
 
-[node name="Spawner_patrulla_14" type="Node3D" parent="." unique_id=790421689]
+[node name="Spawner_patrulla_14" type="Node3D" parent="." unique_id=191768264]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 7.976692, 190)
 script = ExtResource("1_lygij")
 spawner_id = &"marjal/patrulla_14"
@@ -149,7 +149,7 @@ level_min = 16
 level_max = 18
 radius = 7.0
 
-[node name="Spawner_patrulla_15" type="Node3D" parent="." unique_id=1031127887]
+[node name="Spawner_patrulla_15" type="Node3D" parent="." unique_id=2030661826]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 7.6082735, -44)
 script = ExtResource("1_lygij")
 spawner_id = &"marjal/patrulla_15"

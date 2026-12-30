@@ -45,7 +45,7 @@ func collect() -> void:
 		# Una vez: si se suelta, se vuelve a leer y descomprimir del disco.
 		_sheets[&"continente"] = load("res://assets/regions/continente/mapa.png")
 		for def in Continent.built():
-			var path := "res://assets/regions/%s/mapa.png" % def.id
+			var path := "res://assets/regions/%s/%s.png" % [def.id, "mapa" if def.id == &"abismo" else "mapa_borde"]
 			_sheets[def.id] = load(path) if ResourceLoader.exists(path) else null
 	for n: Node in get_tree().get_nodes_in_group(&"interactable"):
 		if n is Shrine:
@@ -106,7 +106,7 @@ func _draw() -> void:
 			for at: Vector2 in piece:
 				uvs.append(((at - mid).rotated(-turn) / scale_ + off) / (half * 2.0) + Vector2(0.5, 0.5))
 			if not Geometry2D.triangulate_polygon(piece).is_empty():
-				draw_colored_polygon(piece, Color(0.68, 0.66, 0.64), uvs, _sheets[id])
+				draw_colored_polygon(piece, Color(0.68, 0.66, 0.64) if id == &"abismo" else Color(0.42, 0.41, 0.4), uvs, _sheets[id])
 	for r: Rect2 in _rooms:
 		var quad := PackedVector2Array()
 		for corner: Vector2 in [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]:

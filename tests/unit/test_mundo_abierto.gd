@@ -166,3 +166,47 @@ func test_correr_no_roba_los_atajos() -> void:
 	ok(not input._equipped(&"tecnica_23"), "Shift+1 vacío deja pasar el 1")
 	c.loadout = before
 	input.free()
+
+
+## El suelo no cambia de golpe: de un metro al siguiente, los pesos de las capas se mueven poco, también entre sectores y contra las zonas a mano.
+func test_suelo_sin_cortes() -> void:
+	var weights := func(t: TerrainData, home: Vector2, at: Vector2) -> PackedFloat32Array:
+		var rect := t.control_rect if t.control_rect.size != Vector2.ZERO else Rect2(home - Vector2.ONE * (t.size * 0.5), Vector2.ONE * t.size)
+		var out := PackedFloat32Array()
+		out.resize(16)
+		for m in 2:
+			var img := ((t.control_a if m == 0 else t.control_b) as ImageTexture).get_image()
+			var p := ((at - rect.position) / rect.size * Vector2(img.get_size())).floor()
+			var c := img.get_pixel(clampi(int(p.x), 0, img.get_width() - 1), clampi(int(p.y), 0, img.get_height() - 1))
+			for k in 4:
+				out[t.layers[m * 4 + k]] += c[k]
+		return out
+	var jump := func(a: PackedFloat32Array, b: PackedFloat32Array) -> float:
+		var sum := 0.0
+		for k in 16:
+			sum += absf(a[k] - b[k])
+		return sum * 0.5
+	for id in Sector.MANO:
+		var q := Sector.MANO[id]
+		var land := load("res://assets/regions/%s/altura.res" % id) as TerrainData
+		var total := 0.0
+		var n := 0
+		for side: Vector2 in [Vector2(-1, 0), Vector2(1, 0), Vector2(0, -1), Vector2(0, 1)]:
+			for i in range(-int(q.z) + 24, int(q.z) - 23, 32):
+				var at := Vector2(q.x, q.y) + side * q.z + side.orthogonal() * i
+				var out := at + side * 3.0
+				var there: PackedFloat32Array
+				var hand := &""
+				for other in Sector.MANO:
+					var o := Sector.MANO[other]
+					if other != id and maxf(absf(out.x - o.x), absf(out.y - o.y)) < o.z:
+						hand = other
+				if hand != &"":
+					there = weights.call(load("res://assets/regions/%s/altura.res" % hand), Vector2(Sector.MANO[hand].x, Sector.MANO[hand].y), out)
+				else:
+					var k := Mundo.clave(out.x, out.y)
+					there = weights.call(Sector._suelo(Mundo.datos(), k, Mundo.centro(k), id), Vector2.ZERO, out)
+				total += jump.call(weights.call(land, Vector2(q.x, q.y), at - side * 1.0), there)
+				n += 1
+		print("    %s: cambio medio de suelo en el borde %.2f" % [id, total / n])
+		ok(total / n < 0.3, "%s: el suelo cambia de golpe en el borde (%.2f)" % [id, total / n])

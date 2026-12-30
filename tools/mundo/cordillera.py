@@ -195,3 +195,6 @@ REMAP = {"arbol_bosque_a": ("pino_a", 1), "arbol_bosque_b": ("pino_b", 1), "arbo
          "arbol_dorado": ("pino_a", 1), "sauce": ("pino_b", 2), "cerezo": ("pino_a", 2), "helecho": (None, 1), "arbusto_a": ("roca_e", 6),
          "arbusto_b": ("roca_c", 8), "flor_a": (None, 1), "flor_b": (None, 1), "lavanda": (None, 1), "hongo_a": (None, 1), "hongo_b": (None, 1),
          "juncos": ("cristal_c", 9), "nenufar": (None, 1)}
+MAPA_NEVADO = True
+COSTURA_IRREGULAR = True  # la unión con la ciudad no sigue el cuadrado
+COSTURA_PASO = -14

@@ -7,18 +7,18 @@
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="5_fk2x3"]
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="6_2eab6"]
 
-[node name="CordilleraGruta" type="Node3D" unique_id=2017337104]
+[node name="CordilleraGruta" type="Node3D" unique_id=1122282195]
 
 [node name="arco_hielo" parent="." unique_id=2125960039 instance=ExtResource("1_50p2b")]
 transform = Transform3D(0.69627815, 0, 1.0381217, 0, 1.25, 0, -1.0381217, 0, 0.69627815, 3, 1.2835922, 2)
 
-[node name="arco_hielo2" parent="." unique_id=2032257584 instance=ExtResource("1_50p2b")]
+[node name="arco_hielo2" parent="." unique_id=706934021 instance=ExtResource("1_50p2b")]
 transform = Transform3D(0.6405759, 0, 0.955072, 0, 1.15, 0, -0.955072, 0, 0.6405759, 0, -0.5, 0)
 
-[node name="arco_hielo3" parent="." unique_id=844024303 instance=ExtResource("1_50p2b")]
+[node name="arco_hielo3" parent="." unique_id=1360718641 instance=ExtResource("1_50p2b")]
 transform = Transform3D(0.5848736, 0, 0.8720222, 0, 1.05, 0, -0.8720222, 0, 0.5848736, -3, -1.6096649, -2)
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=273273152 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=743773741 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.2107925, -2)
 light_color = Color(0.3, 0.7, 1, 1)
 light_energy = 2.4
@@ -27,7 +27,7 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 16.0
 
-[node name="secreto_gruta" type="Area3D" parent="." unique_id=2103151291]
+[node name="secreto_gruta" type="Area3D" parent="." unique_id=750560038]
 transform = Transform3D(0.5403023, 0, 0.84147096, 0, 1, 0, -0.84147096, 0, 0.5403023, -9, -5.7873154, -8)
 script = ExtResource("2_xih7v")
 tier = "oculto"
@@ -35,44 +35,44 @@ level = 27
 hidden = true
 uid = &"cordillera/secreto_gruta"
 
-[node name="gruta_pared" type="Area3D" parent="." unique_id=1114334995]
+[node name="gruta_pared" type="Area3D" parent="." unique_id=622910647]
 transform = Transform3D(0.5570225, 0, -0.8304974, 0, 1, 0, 0.8304974, 0, 0.5570225, -6.399994, -3.6793442, -5.4000015)
 script = ExtResource("3_edin6")
 reveals = Array[NodePath]([NodePath("../secreto_gruta")])
 uid = &"cordillera/gruta_pared"
 
-[node name="recurso_mineral_-179_-54" type="Area3D" parent="." unique_id=1079139751]
+[node name="recurso_mineral_-179_-54" type="Area3D" parent="." unique_id=218006440]
 transform = Transform3D(-0.52570975, 0, -0.850664, 0, 1, 0, 0.850664, 0, -0.52570975, 6.118744, 3.226097, 5.15374)
 script = ExtResource("4_ksojb")
 kind = "mineral"
 uid = &"cordillera/recurso_mineral_-179_-54"
 
-[node name="recurso_mineral_-191_-53" type="Area3D" parent="." unique_id=1685889628]
+[node name="recurso_mineral_-191_-53" type="Area3D" parent="." unique_id=2030232278]
 transform = Transform3D(0.47764066, 0, -0.8785553, 0, 1, 0, 0.8785553, 0, 0.47764066, -5.1537476, -2.7441216, 6.1187363)
 script = ExtResource("4_ksojb")
 kind = "mineral"
 uid = &"cordillera/recurso_mineral_-191_-53"
 
-[node name="recurso_mineral_-192_-65" type="Area3D" parent="." unique_id=821625849]
+[node name="recurso_mineral_-192_-65" type="Area3D" parent="." unique_id=663012141]
 transform = Transform3D(0.9019679, 0, 0.43180314, 0, 1, 0, -0.43180314, 0, 0.9019679, -6.118744, -3.4562263, -5.15374)
 script = ExtResource("4_ksojb")
 kind = "mineral"
 uid = &"cordillera/recurso_mineral_-192_-65"
 
-[node name="recurso_mineral_-180_-66" type="Area3D" parent="." unique_id=1243718183]
+[node name="recurso_mineral_-180_-66" type="Area3D" parent="." unique_id=783510811]
 transform = Transform3D(-0.91524684, 0, 0.4028935, 0, 1, 0, -0.4028935, 0, -0.91524684, 5.1537476, 4.1199493, -6.1187363)
 script = ExtResource("4_ksojb")
 kind = "mineral"
 uid = &"cordillera/recurso_mineral_-180_-66"
 
-[node name="Zona_gruta_azul" type="Area3D" parent="." unique_id=163341209]
+[node name="Zona_gruta_azul" type="Area3D" parent="." unique_id=209546983]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("5_fk2x3")
 reach_id = &"gruta_azul"
 size = Vector3(22, 10, 22)
 title = "La Gruta Azul"
 
-[node name="Spawner_gruta" type="Node3D" parent="." unique_id=1042787325]
+[node name="Spawner_gruta" type="Node3D" parent="." unique_id=186470271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4.7500153, 8)
 script = ExtResource("6_2eab6")
 spawner_id = &"cordillera/gruta"

@@ -157,16 +157,19 @@ for r, (cx, cz, half) in MANO.items():
     a = np.fromfile(os.path.join(AQUI, "out", r, "altura.bin"), "<f4").reshape(half * 2 + 1, half * 2 + 1)
     orilla[r] = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])  # norte, sur, oeste, este: una muestra por metro
     d = caja(cx, cz, half)
-    lejos = ndimage.gaussian_filter(a, 9, mode="nearest")
+    lejos, remoto = ndimage.gaussian_filter(a, 9, mode="nearest"), ndimage.gaussian_filter(a, 60, mode="nearest")
     px, pz = np.clip(X - cx, -half, half) + half, np.clip(Z - cz, -half, half) + half
     cerca = ndimage.map_coordinates(a, [pz, px], order=1)
     e = cerca + (ndimage.map_coordinates(lejos, [pz, px], order=1) - cerca) * smooth(4, 46, d)
+    e = e + (ndimage.map_coordinates(remoto, [pz, px], order=1) - e) * smooth(25, 130, d)  # sin esto el borde se estira en surcos
     k = (np.maximum(d, 0) + 3.0) ** -3.0
     peso += k
     suma += k * e
 union = suma / peso
-k = 1 - smooth(6, 400, np.maximum(mano, 0) + fbm(200, 151, 3) * 40 * smooth(20, 110, mano))
-h = np.where(mano <= 0, union, h + (union + (fbm(90, 153, 4) * 6 + suave_ * 5) * smooth(12, 130, mano) - h) * k).astype(np.float32)
+alcance = np.where(caja(-800, 928, 256) <= mano + 1, 150, 400)  # el agua del marjal sigue enseguida
+alcance = ndimage.gaussian_filter(alcance.astype(np.float32), 20)
+k = 1 - smooth(6, alcance, np.maximum(mano, 0) + fbm(200, 151, 3) * 40 * smooth(20, 110, mano))
+h = np.where(mano <= 0, union, h + (union + (fbm(90, 153, 4) * 6 + suave_ * 5) * smooth(12, 130, mano) * ((alcance - 150) / 250) - h) * k).astype(np.float32)
 
 # ---------------------------------------------------------------- agua
 agua = np.full((N, N), -1e3, np.float32)
@@ -393,6 +396,20 @@ pend = np.degrees(np.arctan(np.hypot(gx, gz)))
 n1, n2, n3 = fbm(90, 171, 4), fbm(31, 173, 3), fbm(260, 175, 4)
 bajo_agua = agua > h + 0.05
 da = ndimage.distance_transform_edt(~bajo_agua).astype(np.float32) * PASO
+# Nada cambia de golpe: para el suelo, la flora y el color, cada zona se va metiendo en la vecina a lo largo de cientos de
+# metros, primero en manchones. El Archipiélago no: a él lo separa el río.
+isla_ = w["archipielago"]
+fuera_ = ndimage.gaussian_filter(1 - isla_, 76) + 1e-4
+corre = (Z / PASO - Z0 / PASO + fbm(230, 191, 4) * 26, X / PASO - X0 / PASO + fbm(230, 193, 4) * 26)
+mez = {}
+for i, r in enumerate(ZONAS):
+    if r == "archipielago":
+        continue
+    q = ndimage.gaussian_filter(w[r] * (1 - isla_), 76) / fuera_
+    q = ndimage.map_coordinates(q, corre, order=1, mode="nearest")
+    mez[r] = np.clip(q, 0, 1) * np.exp(1.0 * fbm(120, 201 + i, 4))
+tot = sum(mez.values()) + 1e-6
+w = {r: ((isla_ if r == "archipielago" else mez[r] / tot * (1 - isla_))).astype(np.float32) for r in ZONAS}
 tupido = np.clip(smooth(-0.22, 0.30, fbm(210, 181, 5) + n2 * 0.2), 0, 1)
 C = np.zeros((16, N, N), np.float32)
 verde = w["valle"] + w["ciudad"]
@@ -419,6 +436,48 @@ C[12] += roca * (w["calcinadas"] + w["dimension_vacio"])
 C[10] += roca * frio
 C[3] += (1 - smooth(1, 9, da)) * 1.6 * (verde + w["marjal"] + w["pantano_almas"])
 C[6] += (1 - smooth(1, 9, da)) * 1.6 * (w["archipielago"] + frio + w["desierto_cristal"])
+# Alrededor de cada zona hecha a mano, el suelo arranca igual al de su borde y se va soltando de a poco.
+C /= C.sum(0) + 1e-6
+CAPAS = {"valle": [0, 1, 2, 3, 4, 5, 7, 11], "ciudad": [0, 1, 2, 3, 4, 5, 7, 11], "marjal": [0, 1, 2, 3, 4, 5, 7, 11], "cordillera": [8, 8, 2, 9, 8, 10, 9, 14]}
+ORILLA = 130
+cam_mano, bosque_mano, agua_mano = np.zeros((N, N), np.float32), np.zeros((N, N), np.float32), np.zeros((N, N), bool)
+pasto_mano, k_mano = np.zeros((N, N), np.float32), np.zeros((N, N), np.float32)
+for r, (cx, cz, half) in sorted(MANO.items(), key=lambda e: e[0] == "ciudad"):
+    lado = half * 2 + 1
+    leer = lambda n, c: np.fromfile(os.path.join(AQUI, "out", r, n), np.uint8).reshape(lado, lado, c)
+    ctl = np.concatenate([leer("control_a.bin", 4), leer("control_b.bin", 4)], -1).astype(np.float32) / 255
+    ctl[..., [2, 6]] = 0  # los caminos y calles no se estiran
+    ctl, ancho = (ndimage.gaussian_filter(ctl, (g_, g_, 0), mode="nearest") for g_ in (4, 45))
+    ctl /= ctl.sum(-1, keepdims=True) + 1e-4
+    ancho /= ancho.sum(-1, keepdims=True) + 1e-4
+    v = (slice(int((cz - half - 150 - Z0) // PASO), int((cz + half + 150 - Z0) // PASO)), slice(int((cx - half - 150 - X0) // PASO), int((cx + half + 150 - X0) // PASO)))
+    d = np.hypot(np.maximum(np.abs(X[v] - cx) - half, 0), np.maximum(np.abs(Z[v] - cz) - half, 0))
+    k = 1 - smooth(0, ORILLA, d * (1 + n1[v] * 0.8 + n2[v] * 0.4))
+    iz, ix = (np.clip(a[v] - c0 + half, 0, lado - 1).astype(int) for a, c0 in ((Z, cz), (X, cx)))
+    C[(slice(None), *v)] *= 1 - k
+    for j, capa in enumerate(CAPAS[r]):
+        C[(capa, *v)] += (ctl[iz, ix, j] + (ancho[iz, ix, j] - ctl[iz, ix, j]) * smooth(4, 45, d)) * k
+    # Adentro, lo que de verdad hay (solo para el mapa): suelos, caminos, agua y árboles.
+    dentro_ = d <= 0
+    crudo = np.concatenate([leer("control_a.bin", 4), leer("control_b.bin", 4)], -1).astype(np.float32)[iz, ix] / 255
+    for capa in range(16):
+        C[(capa, *v)] = np.where(dentro_, sum((crudo[..., j] for j, c_ in enumerate(CAPAS[r]) if c_ == capa and j != 2), np.zeros(d.shape, np.float32)), C[(capa, *v)])
+    cam_mano[v] = np.where(dentro_, ndimage.maximum_filter(leer("control_a.bin", 4)[..., 2], 3)[iz, ix] / 255.0, cam_mano[v])
+    agua_mano[v] |= dentro_ & (leer("superficie.bin", 1)[iz, ix, 0] == 4)
+    plantas = json.load(open(os.path.join(AQUI, "out", r, "dispersion.json")))
+    q = np.array([(i[0], i[2]) for e_, l_ in plantas.items() if e_.startswith(("arbol", "pino", "sauce", "cerezo")) for i in l_])
+    cuantos = np.histogram2d(q[:, 1], q[:, 0], bins=half // 2, range=[[-half, half]] * 2)[0].astype(np.float32) / 16 * 31 / 0.72
+    fino, grueso = ndimage.gaussian_filter(cuantos, 1.6), ndimage.gaussian_filter(cuantos, 9, mode="nearest")
+    jz, jx = np.clip(iz // 4, 0, half // 2 - 1), np.clip(ix // 4, 0, half // 2 - 1)
+    bosque_mano[v] = np.where(dentro_, fino[jz, jx], bosque_mano[v] * (1 - k) + grueso[jz, jx] * k)
+    pasto_mano[v] = pasto_mano[v] * (1 - k) + leer("pasto.bin", 1)[iz, ix, 0] / 255.0 * k
+    k_mano[v] = np.maximum(k_mano[v], k)
+# La nieve no arranca en la línea de la ciudad: entra de a poco (en el juego lo hace suelos.gd).
+k = (1 - smooth(0, 110, (X - 544) * (1 + n1 * 1.1))) * (X >= 536) * (np.abs(Z - 928) < 300)
+C *= 1 - k
+for capa, cuanto in ((1, 0.5), (0, 0.32), (5, 0.18)):
+    C[capa] += k * cuanto
+C *= 1.6
 cam = 1 - smooth(-0.8, 1.8, cam_d + n2 * 1.2)
 C *= 1 - cam * 0.95
 C[2] += cam * 2.4
@@ -428,8 +487,9 @@ for p in lugares:
     k = (1 - smooth(r * 0.55, r + 2, np.hypot(X[v] - p["x"], Z[v] - p["z"]) + n2[v] * 3)) * 0.8
     C[(15 if p["t"] in ("jefe", "santuario", "ruina", "columnata", "cupula", "forja") else 6)][v] += k * 1.5
 C = np.clip(C, 0, None)
-orden = np.argsort(-C, 0)[:2]
-c1, c2 = np.take_along_axis(C, orden[:1], 0)[0], np.take_along_axis(C, orden[1:2], 0)[0]
+orden = np.argsort(-C, 0)[:3]
+c1, c2, c3 = (np.take_along_axis(C, orden[i:i + 1], 0)[0] for i in range(3))
+c1, c2 = c1 - c3 * 0.999, c2 - c3  # restando la tercera, cuando dos capas se cruzan de lugar no hay salto
 suelo = (orden[0] * 16 + orden[1]).astype(np.uint8)
 mezcla = np.clip(c2 / np.maximum(c1 + c2, 1e-4) * 510, 0, 255).astype(np.uint8)  # 255 = mitad y mitad
 llano = (1 - smooth(27, 36, pend)) * smooth(0.5, 3.5, cam_d) * (~bajo_agua)
@@ -439,9 +499,12 @@ for p in lugares:
     v = (slice(int((p["z"] - r - 12 - Z0) // PASO), int((p["z"] + r + 12 - Z0) // PASO) + 1), slice(int((p["x"] - r - 12 - X0) // PASO), int((p["x"] + r + 12 - X0) // PASO) + 1))
     hueco[v] = np.minimum(hueco[v], smooth(r - 1, r + 7, np.hypot(X[v] - p["x"], Z[v] - p["z"])))
 pasto = llano * (verde * (0.95 - tupido * 0.45) + w["archipielago"] * 0.95 + w["marjal"] * 0.6 + w["pantano_almas"] * 0.35 + w["sumergido"] * 0.12) * (0.55 + 0.45 * smooth(-0.3, 0.2, n1)) * (0.3 + hueco * 0.7)
+pasto = pasto * (1 - k_mano) + llano * pasto_mano * (0.3 + hueco * 0.7)
 DENSO = {"valle": 1.0, "ciudad": 0.62, "marjal": 0.55, "cordillera": 0.5, "desierto_cristal": 0.34, "cumbres_eternas": 0.42, "pantano_almas": 0.8,
          "archipielago": 0.62, "calcinadas": 0.36, "sumergido": 0.4, "dimension_vacio": 0.42}
 bosque = sum(w[r] * k for r, k in DENSO.items()) * tupido * hueco * smooth(3, 12, cam_d) * (1 - smooth(34, 44, pend)) * (1 - smooth(250, 160, filo) * 0.6)
+
+bosque = np.where(mano <= 0, bosque_mano, bosque * (1 - k_mano) + bosque_mano * (0.5 + tupido) * hueco * smooth(3, 12, cam_d) * (1 - smooth(34, 44, pend))).clip(0, 1)
 
 # ---------------------------------------------------------------- salida
 print("salida", flush=True)
@@ -466,6 +529,10 @@ for r, v in orilla.items():
 json.dump({"zonas": ZONAS, "lugares": lugares, "caminos": caminos, "rios": [[m, [list(q) for q in pts]] for m, _, pts in RIOS], "lagos": [list(q[:4]) for q in LAGOS],
            "foso": [*FOSO, FOSO_ANCHO, FOSO_NIVEL]}, open(os.path.join(RAIZ, "data/mundo.json"), "w"), separators=(",", ":"))
 
+agua = np.where(agua_mano, h + 0.7, agua)
+bajo_agua = np.where(mano <= 0, agua_mano, bajo_agua)
+cam = np.maximum(cam, cam_mano * 0.9)
+
 # ---------------------------------------------------------------- mapa de pergamino
 COLOR = ["35331f", "4b4a2a", "8a6a42", "33291f", "5d5955", "4d4c4b", "605a52", "55514c", "c4cedb", "8fb4c8", "6d7a88", "3d4826", "3a2723", "32424a", "a08a62", "5f6468"]
 hexc = lambda c: np.array([int(c[i:i + 2], 16) for i in (0, 2, 4)], np.float32) / 255
@@ -480,19 +547,39 @@ np.save(f"{OUT}/color.npy", img.astype(np.float32))
 img = img * (1 - (bosque * 0.5)[..., None]) + np.array([0.10, 0.16, 0.10]) * (bosque * 0.5)[..., None] * (1 - (w["dimension_vacio"] + w["calcinadas"])[..., None])
 luz = np.clip(0.80 - (gx + gz) * 0.55, 0.32, 1.4)[..., None]
 img = img * luz * 1.45
-img = np.where(bajo_agua[..., None], np.array([0.15, 0.27, 0.33]) + 0.10 * (agua - h < 1.2)[..., None], img)
+TONO_AGUA = {"marjal": "2c4a3e", "pantano_almas": "2a4a40", "sumergido": "2f6f78", "archipielago": "3a7f92", "cordillera": "4a7890", "cumbres_eternas": "4a7890"}
+mar = sum(w[r][..., None] * hexc(TONO_AGUA.get(r, "2d4c5a")) for r in ZONAS) * (1.18 - 0.42 * smooth(0.2, 3.0, agua - h))[..., None]
+img = img + (mar - img) * smooth(-0.05, 0.22, agua - h)[..., None]
 img = np.where((cam > 0.4)[..., None], np.array([0.66, 0.53, 0.34]), img)
 curvas = (np.abs((h / 20) % 1 - 0.5) > 0.475) & ~bajo_agua & (pend > 5)
 img = np.where(curvas[..., None], img * 0.78, img)
 img *= (0.93 + np.random.default_rng(3).random((N, N))[..., None] * 0.1)
 mapa = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
-for r, (cx, cz, half) in MANO.items():  # las zonas a mano, con su propio mapa
-    p = Image.open(os.path.join(RAIZ, "assets/regions", r, "mapa.png")).convert("RGB").resize((half * 2 // PASO, half * 2 // PASO), Image.LANCZOS)
-    p = Image.fromarray(np.clip(np.asarray(p).astype(np.float32) * (1.9 if r != "cordillera" else 1.5), 0, 255).astype(np.uint8))
-    t = p.width
-    borde = np.minimum(np.arange(t), np.arange(t)[::-1])
-    velo = np.clip(np.minimum(borde[:, None], borde[None, :]) / 9.0, 0, 1)
-    mapa.paste(p, ((cx - half - X0) // PASO, (cz - half - Z0) // PASO), Image.fromarray((velo * 255).astype(np.uint8)))
+base_ = np.clip(np.asarray(mapa).astype(np.float32), 0, 255)
+# El detalle de cada zona a mano entra con una silueta irregular: el cuadrado en el que está hecha no se tiene que ver.
+for r, (cx, cz, half) in MANO.items():
+    F = 1024
+    p = Image.open(os.path.join(RAIZ, "assets/regions", r, "mapa.png")).convert("RGB").resize((F, F), Image.LANCZOS)
+    p = np.asarray(p).astype(np.float32) * (1.9 if r != "cordillera" else 2.7)
+    if r == "marjal":
+        p = np.where((p[..., 2] > p[..., 0] * 1.15)[..., None], p * [0.80, 0.84, 0.66], p)
+    m = (np.arange(F) + 0.5) / F * 2 - 1
+    mx, mz = np.meshgrid(m, m)
+    gx_, gz_ = (mx * half + cx - X0) / PASO, (mz * half + cz - Z0) / PASO
+    de = lambda a_: ndimage.map_coordinates(a_, [gz_, gx_], order=1, mode="nearest")
+    abajo = np.stack([de(base_[..., i]) for i in range(3)], -1)
+    bajas = lambda a_: ndimage.gaussian_filter(a_, (26, 26, 0), mode="nearest")
+    redondo = (np.abs(mx) ** 2.6 + np.abs(mz) ** 2.6) ** (1 / 2.6)
+    lejos_ = redondo + de(fbm(150, 221, 4)) * 0.34 + de(fbm(45, 223, 3)) * 0.10
+    velo = (1 - smooth(0.52, 0.90, lejos_)) * (1 - smooth(0.90, 0.985, np.maximum(np.abs(mx), np.abs(mz))))
+    p = p + (bajas(abajo) - bajas(p)) * smooth(0.30, 0.80, lejos_)[..., None]
+    Image.fromarray(np.dstack([np.clip(p, 0, 255), velo * 255]).astype(np.uint8)).save(os.path.join(RAIZ, "assets/regions", r, "mapa_borde.png"))
+    t = half * 2 // PASO
+    chico = lambda a_: np.asarray(Image.fromarray(np.clip(a_, 0, 255).astype(np.uint8)).resize((t, t), Image.LANCZOS)).astype(np.float32)
+    v = (slice((cz - half - Z0) // PASO, (cz - half - Z0) // PASO + t), slice((cx - half - X0) // PASO, (cx - half - X0) // PASO + t))
+    vv = chico(velo * 255)[..., None] / 255
+    base_[v] = base_[v] * (1 - vv) + chico(p) * vv
+mapa = Image.fromarray(np.clip(base_, 0, 255).astype(np.uint8))
 mapa.save(os.path.join(RAIZ, "assets/regions/continente/mapa.png"))
 print("alturas %.1f..%.1f" % (h.min(), h.max()), "agua %.1f%%" % (bajo_agua.mean() * 100), ">45°: %.1f%%" % ((pend > 45).mean() * 100))
 
@@ -510,7 +597,7 @@ col = np.load(f"{OUT}/color.npy")
 arb = (bosque * 0.75)[..., None] * (1 - (w["dimension_vacio"] + w["calcinadas"] + w["desierto_cristal"])[..., None])
 col = col * (1 - arb) + np.array([0.13, 0.18, 0.11]) * arb
 frio_ = (w["cumbres_eternas"] + w["cordillera"])[..., None]
-col = np.where(bajo_agua[..., None], np.array([0.11, 0.18, 0.21]), col)
+col = np.where(bajo_agua[..., None], mar * 0.8, col)
 lc = np.stack([en(ndimage.gaussian_filter(col[..., i], 3), lx, lz) for i in range(3)] + [en(bajo_agua.astype(np.float32), lx, lz) > 0.55], -1)
 vt = np.concatenate([np.stack([lx, ly, lz], -1), ln, lc], -1).astype("<f4")
 CH = 32

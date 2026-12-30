@@ -20,27 +20,27 @@ shader_parameter/color = Color(0.3, 1, 0.75, 1)
 material = SubResource("ShaderMaterial_jwk3v")
 size = Vector2(2.88, 40)
 
-[node name="MarjalFaroFatuo" type="Node3D" unique_id=1870769843]
+[node name="MarjalFaroFatuo" type="Node3D" unique_id=1589387725]
 
 [node name="columna_a" parent="." unique_id=1307759211 instance=ExtResource("1_uxnrg")]
-transform = Transform3D(0.29551965, 0, 0.95533663, 0, 1, 0, -0.95533663, 0, 0.29551965, 5.7320175, -0.14196491, 1.7731171)
+transform = Transform3D(0.29551965, 0, 0.95533663, 0, 1, 0, -0.95533663, 0, 0.29551965, 5.7320175, 0.06734562, 1.7731171)
 
-[node name="columna_a2" parent="." unique_id=804952399 instance=ExtResource("1_uxnrg")]
-transform = Transform3D(0.9553364, 0, -0.29552045, 0, 1, 0, 0.29552045, 0, 0.9553364, -1.7731247, -0.13884926, 5.732025)
+[node name="columna_a2" parent="." unique_id=303144740 instance=ExtResource("1_uxnrg")]
+transform = Transform3D(0.9553364, 0, -0.29552045, 0, 1, 0, 0.29552045, 0, 0.9553364, -1.7731247, -0.2579832, 5.732025)
 
-[node name="columna_a3" parent="." unique_id=782316468 instance=ExtResource("1_uxnrg")]
-transform = Transform3D(-0.29551962, 0, -0.9553367, 0, 1, 0, 0.9553367, 0, -0.29551962, -5.7320175, -0.11694813, -1.7731171)
+[node name="columna_a3" parent="." unique_id=1836496725 instance=ExtResource("1_uxnrg")]
+transform = Transform3D(-0.29551962, 0, -0.9553367, 0, 1, 0, 0.9553367, 0, -0.29551962, -5.7320175, -0.36237907, -1.7731171)
 
-[node name="columna_a4" parent="." unique_id=2128239314 instance=ExtResource("1_uxnrg")]
-transform = Transform3D(-0.9553364, 0, 0.29552054, 0, 1, 0, -0.29552054, 0, -0.9553364, 1.7731247, -0.20845795, -5.732025)
+[node name="columna_a4" parent="." unique_id=1958595722 instance=ExtResource("1_uxnrg")]
+transform = Transform3D(-0.9553364, 0, 0.29552054, 0, 1, 0, -0.29552054, 0, -0.9553364, 1.7731247, -0.06585121, -5.732025)
 
 [node name="brasero" parent="." unique_id=1367805254 instance=ExtResource("2_puono")]
 
-[node name="Llama" type="Node3D" parent="." unique_id=2042847539]
+[node name="Llama" type="Node3D" parent="." unique_id=1869763588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3000002, 0)
 script = ExtResource("3_ywawf")
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=487839704]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=442004546]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8999996, 0)
 light_color = Color(0.3, 1, 0.75, 1)
 light_energy = 3.5
@@ -49,34 +49,34 @@ script = ExtResource("4_wl4ug")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=366800059]
+[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=989236994]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23, 0)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_00drx")
 
-[node name="fatuo_cofre" type="Area3D" parent="." unique_id=2034697589]
-transform = Transform3D(0.6967067, 0, -0.7173561, 0, 1, 0, 0.7173561, 0, 0.6967067, 4, 0.0057258606, -2)
+[node name="fatuo_cofre" type="Area3D" parent="." unique_id=924425263]
+transform = Transform3D(0.6967067, 0, -0.7173561, 0, 1, 0, 0.7173561, 0, 0.6967067, 4, 0.19669628, -2)
 script = ExtResource("6_se4og")
 tier = "oculto"
 level = 20
 hidden = true
 uid = &"marjal/fatuo_cofre"
 
-[node name="FuegoVerdadero" type="Node3D" parent="." unique_id=1774497419]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1.0523138, 74)
+[node name="FuegoVerdadero" type="Node3D" parent="." unique_id=451826339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2.087247, 74)
 script = ExtResource("7_l7jyo")
-path = PackedVector3Array(22, 1.0523138, 74, 16, 0.6670437, 50, 8, 0.6670437, 26, 2, 1.1279202, 4)
+path = PackedVector3Array(22, 2.087247, 74, 16, 2.7278385, 50, 8, 0.8779497, 26, 2, 1.2007608, 4)
 reveals = NodePath("../fatuo_cofre")
 
-[node name="Zona_faro_fatuo" type="Area3D" parent="." unique_id=194229002]
+[node name="Zona_faro_fatuo" type="Area3D" parent="." unique_id=1790385140]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("8_t88yv")
 reach_id = &"faro_fatuo"
 size = Vector3(20, 8, 20)
 title = "Faro de los Fatuos"
 
-[node name="Spawner_faro" type="Node3D" parent="." unique_id=1214531218]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.5215883, 10)
+[node name="Spawner_faro" type="Node3D" parent="." unique_id=501975154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.062070847, 10)
 script = ExtResource("9_7v2p1")
 spawner_id = &"marjal/faro"
 enemy_ids = Array[StringName]([&"espectro_pantano", &"invocador_pantano"])
@@ -84,8 +84,8 @@ level_min = 18
 level_max = 20
 radius = 5.0
 
-[node name="recurso_esencia_110_-190" type="Area3D" parent="." unique_id=1525830589]
-transform = Transform3D(-0.13050103, 0, 0.99144816, 0, 1, 0, -0.99144816, 0, -0.13050103, -10, 0.023910522, -4)
+[node name="recurso_esencia_110_-190" type="Area3D" parent="." unique_id=427886345]
+transform = Transform3D(0.8632683, 0, 0.50474536, 0, 1, 0, -0.50474536, 0, 0.8632683, -10, -0.7566929, -4)
 script = ExtResource("10_fbw0q")
 kind = "esencia"
 uid = &"marjal/recurso_esencia_110_-190"

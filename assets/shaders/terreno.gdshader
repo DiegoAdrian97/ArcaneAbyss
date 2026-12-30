@@ -64,8 +64,8 @@ void fragment() {
 		hs[k] = -10.0;
 		if (wt[k] > 0.01) {
 			vec3 t = vec3(uv, float(capas[id[k]]));
-			// Slot 6 is cobble: sits a bit darker than the pale source set.
-			als[k] = textureGrad(terreno_albedo, t, dx, dy).rgb * (id[k] == 6 ? 0.8 : 1.0);
+			// Cobble sits a bit darker than the pale source set.
+			als[k] = textureGrad(terreno_albedo, t, dx, dy).rgb * (capas[id[k]] == 7 ? 0.8 : 1.0);
 			orms[k] = textureGrad(terreno_orm, t, dx, dy).rgb;
 			nrms[k] = textureGrad(terreno_normal, t, dx, dy).rg * 2.0 - 1.0;
 			hs[k] = wt[k] * 1.6 + orms[k].b * 0.7;
