@@ -64,6 +64,7 @@ static func of(s: StatBlock, weapon: ItemDefinition) -> Dictionary:
 static func _build(c: CharacterState, equipment: Dictionary) -> Dictionary:
 	var copy := CharacterState.new()
 	copy.level = c.level
+	copy.stats_log = c.stats_log
 	copy.attr = c.attr
 	copy.talents = c.talents
 	copy.hero_class = c.hero_class
@@ -77,6 +78,10 @@ static func _build(c: CharacterState, equipment: Dictionary) -> Dictionary:
 			for stat in bonus:
 				stats.add_mod(StringName("buff:" + id), StringName(stat), float(bonus[stat]))
 	var result := of(stats, weapon.definition() if weapon and not weapon.broken() else null)
+	# La ficha usa el mismo equipo, conjuntos y beneficios que el cálculo de daño.
+	for key: StringName in [&"vida_max", &"mana_max", &"vida_regen", &"mana_regen", &"armadura",
+			&"critico_prob", &"resistencia_max", &"resistencia_regen", &"robo_vida"]:
+		result[key] = stats.get_stat(key)
 	result["recibido"] = 100.0 * Formulas.armor_mitigation(stats.get_stat(&"armadura"), c.level)
 	return result
 
