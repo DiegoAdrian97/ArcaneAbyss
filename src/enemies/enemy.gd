@@ -1242,7 +1242,7 @@ func _player_distance() -> float:
 	var p := GameSession.player as Node3D
 	if not is_instance_valid(p) or not p.is_inside_tree():
 		p = get_tree().get_first_node_in_group(&"player") as Node3D
-	return global_position.distance_to(p.global_position) if p else 0.0
+	return Coop.nearest(global_position, global_position.distance_to(p.global_position)) if p else 0.0
 
 func _apply_auras() -> void:
 	buff_damage = 1.0

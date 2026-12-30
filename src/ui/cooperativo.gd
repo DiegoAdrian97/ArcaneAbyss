@@ -14,6 +14,7 @@ var door: Control
 var inside: Control
 var watch_button: Button
 var lock_button: Button
+var go_button: Button
 var code_row: Control
 var code_label: Label
 var leave: Button
@@ -65,6 +66,8 @@ func _fill() -> void:
 	inside.add_child(people)
 	watch_button = UiKit.button("", func() -> void: Coop.net.watch(not Coop.net.viewing))
 	inside.add_child(watch_button)
+	go_button = UiKit.button("Ir con el anfitrión", _go)
+	inside.add_child(go_button)
 	messages = UiKit.wrap_label("", UiKit.SMALL, UiKit.BONE, 900)
 	inside.add_child(messages)
 	input = _field("Enter para enviar", 180)
@@ -74,7 +77,7 @@ func _fill() -> void:
 	inside.add_child(UiKit.button("Marcar mi posición", _send.bind("/aqui")))
 	leave = UiKit.button("", func() -> void: Coop.link.leave())
 	col.add_child(leave)
-	col.add_child(UiKit.wrap_label("Se comparte el combate contra enemigos comunes cerca del anfitrión. Misiones, botín y jefes son de cada uno.", UiKit.SMALL, UiKit.ASH, 900))
+	col.add_child(UiKit.wrap_label("El invitado ayuda en el mundo del anfitrión: enemigos, jefes y mazmorras a menos de 70 m. Lo que cae cuenta para las misiones del anfitrión, y cada uno recibe su experiencia y su botín.", UiKit.SMALL, UiKit.ASH, 900))
 	for s: Signal in [Coop.net.changed, Coop.link.changed]:
 		if not s.is_connected(_refresh):
 			s.connect(_refresh)
@@ -100,6 +103,12 @@ func _join() -> void:
 	if not Coop.link.busy:
 		Coop.enter(where.text, password.text)
 
+func _go() -> void:
+	UiManager.close_all()
+	var why: String = await Coop.trip.go()
+	if why != "":
+		EventBus.toast.emit(why, &"mal")
+
 func _copy() -> void:
 	DisplayServer.clipboard_set(Invite.pretty(Coop.net.code))
 	EventBus.toast.emit("Código copiado", &"info")
@@ -124,7 +133,8 @@ func _refresh() -> void:
 	code_label.text = Invite.pretty(net.code) if code_row.visible else ""
 	lock_button.text = "Dejar entrar gente" if net.locked else "No dejar entrar a nadie más"
 	watch_button.visible = net.local_id > 1
-	watch_button.text = "Volver a enemigos locales" if net.viewing else "Combatir juntos (hasta 40 m del anfitrión)"
+	go_button.visible = net.local_id > 1
+	watch_button.text = "Volver a enemigos locales" if net.viewing else "Combatir juntos (hasta 70 m del anfitrión)"
 	for old in people.get_children():
 		people.remove_child(old)
 		old.queue_free()

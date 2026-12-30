@@ -70,6 +70,10 @@ func _leave() -> void:
 		EventBus.toast.emit("No podés irte en pleno combate.", &"mal")
 		UiKit.sound(&"error")
 		return
+	if Coop.trip.helping():
+		UiManager.close()
+		Coop.trip.home("Dejás la mazmorra. Volvés a donde estabas.")
+		return
 	UiKit.confirm(self, "¿Volver arriba? Perdés parte de lo que juntaste y no aseguraste.", "Abandonar", func() -> void:
 		var entry: StringName = &"pozo" if int(GameSession.world.expedition.get(&"stratum", 0)) > 0 else &"cripta"
 		Expedition.abandon()

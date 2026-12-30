@@ -28,6 +28,7 @@ var visited: Dictionary = {}
 var _stratum: StratumDefinition
 var _cells: Dictionary = {}
 var _uid := ""
+var _helping := false ## es la mazmorra del anfitrión: sin rejas ni enemigos propios
 var _tick := 0.0
 var _elapsed := 0.0
 var _burst_in := 6.0
@@ -37,6 +38,7 @@ var _seals: Array[Node3D] = []
 func build(params: Dictionary) -> void:
 	_stratum = Database.get_def(&"stratum", StringName(params.get(&"stratum_id", &""))) as StratumDefinition
 	var seed_value := int(params.get(&"seed", 0))
+	_helping = params.get(&"coop", false)
 	var depth := maxi(1, int(params.get(&"depth", 1)))
 	mods = ExpeditionModifiers.new(params.get(&"modifiers", []))
 	if _stratum:
@@ -61,7 +63,7 @@ func build(params: Dictionary) -> void:
 	current_room = -1
 	_enter_room(layout.start)
 	built.emit()
-	if _stratum:
+	if _stratum and not _helping:
 		QuestService.notify(&"reach", StringName("umbral_estrato_%d" % _stratum.index))
 
 ## Transformación de una sala: su huella local (0..w, 0..d) girada y apoyada en la grilla.
@@ -173,6 +175,8 @@ func socket_transform(room_id: int, socket: int) -> Transform3D:
 	return Transform3D(Basis(Vector3.UP, -PI * 0.5 * int(s.dir)), at + Vector3(out.x, 0, out.y) * RoomTemplate.CELL * 0.5)
 
 func _place_locks() -> void:
+	if _helping:
+		return
 	for l: Dictionary in layout.links:
 		if l.lock == "":
 			continue
@@ -300,6 +304,8 @@ static func _beside(start: Transform3D, side: float) -> Transform3D:
 	return Transform3D(Basis.looking_at((at - start.origin).slide(Vector3.UP).normalized()), at)
 
 func _encounter(room: RoomTemplate, r: Dictionary, ids: Array[StringName], elites: int, boss: bool = false) -> void:
+	if _helping:
+		return
 	var enc := DungeonEncounter.new()
 	enc.name = "%s_%d" % [r.template, r.id]
 	enc.ids = ids

@@ -153,6 +153,7 @@ func _spawn(id: int,pos: Vector3) -> void:
 	caster.name = "Caster"
 	root.add_child(caster)
 	add_child(root)
+	root.add_to_group(&"allies") # los enemigos también lo ven y lo atacan
 	unit.mana = clampf(sheets[id][1],0,unit.max_mana())
 	caster.ult_charge = clampf(sheets[id][2],0,1)
 	actors[id] = root

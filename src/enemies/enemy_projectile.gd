@@ -15,6 +15,7 @@ var splash: float = 0.0
 var homing: float = 0.0
 var life: float = 4.0
 var friendly_to_source: bool = false
+var ghost := false ## copia de un disparo del anfitrión: se ve, no pega
 var arrow: bool = false ## flecha de verdad, no un orbe
 
 static func fire(ctx: Node, src: Combatant, origin: Vector3, dir: Vector3, speed: float, dmg: float, elem: StringName, extra: Dictionary = {}) -> EnemyProjectile:
@@ -30,6 +31,7 @@ static func fire(ctx: Node, src: Combatant, origin: Vector3, dir: Vector3, speed
 	p.splash = 0.0
 	p.homing = 0.0
 	p.arrow = false
+	p.ghost = false
 	p.friendly_to_source = false
 	p.source = src
 	p.velocity = dir.normalized() * speed
@@ -40,6 +42,8 @@ static func fire(ctx: Node, src: Combatant, origin: Vector3, dir: Vector3, speed
 			p.statuses.assign(extra[k])
 		else:
 			p.set(k, extra[k])
+	if not p.ghost:
+		Coop.show("disparo", [origin, p.velocity, String(elem), p.arrow])
 	p.position = origin
 	p.add_to_group(&"enemy_projectiles")
 	if p.is_inside_tree():
@@ -92,6 +96,8 @@ func _physics_process(delta: float) -> void:
 	global_position = to
 
 func _hit(c: Combatant, at: Vector3) -> HitResult:
+	if ghost:
+		return HitResult.new()
 	var h := HitInfo.make(source if is_instance_valid(source) else null, damage, element, [&"proyectil"])
 	h.statuses = statuses.duplicate(true)
 	h.position = at
@@ -100,7 +106,7 @@ func _hit(c: Combatant, at: Vector3) -> HitResult:
 	return c.receive(h)
 
 func _end(at: Vector3) -> void:
-	if splash > 0.0:
+	if splash > 0.0 and not ghost:
 		Hazard.spawn(self, source if is_instance_valid(source) else null, EnemyFx.ground_point(get_world_3d(), at),
 			{"radius": splash, "damage": damage * 0.5, "element": element, "delay": 0.0})
 	EnemyFx.burst(self, at, EnemyFx.color(element), 12, 3.0)

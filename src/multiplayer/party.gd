@@ -9,7 +9,7 @@ signal dropped ## se cortó sin que nadie se fuera: conviene volver a entrar
 signal ended ## el anfitrión cerró la sala o nos sacó
 signal notice(line: String)
 
-const VERSION := "coop-5" # subirlo cuando cambien los mensajes: Windows y Mac se entienden si coincide
+const VERSION := "coop-6" # subirlo cuando cambien los mensajes: Windows y Mac se entienden si coincide
 const PORT := 27481
 const Keys := preload("res://src/multiplayer/invite.gd")
 var members := {}
@@ -37,6 +37,7 @@ var _mine: PackedByteArray
 var _trusted := false
 var _bye := false
 const KEEP_SEAT := 130000
+const REACH := 70.0 # metros del anfitrión en que se comparte el combate
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
@@ -130,6 +131,7 @@ func stop(reason := "Sin conexión") -> void:
 	last_frame = 0
 	frame_no = 0
 	poses.clear()
+	tale = {}
 	pending.clear()
 	rates.clear()
 	serial = 0
@@ -277,6 +279,8 @@ func _hello(version: String, data: Dictionary, theirs: PackedByteArray, proof: P
 		seat = Crypto.new().generate_random_bytes(16).hex_encode()
 	_tokens[id] = seat
 	members[id] = data
+	if not tale.is_empty():
+		_tale.rpc_id.call_deferred(id, tale)
 	_welcome.rpc_id(id, Keys.proof(_secret(by_code), theirs + nonce, "anfitrion"), nonce, seat)
 	_say_all("%s %s" % [data.name, "volvió" if back else "se unió"])
 	_publish()
@@ -507,7 +511,7 @@ func broadcast_world(region: String, center: Vector3, rows: Array) -> void:
 	for id: int in viewers:
 		if far.call(id) and frame_no % 3 != 0: # por el camino largo va la tercera parte
 			continue
-		if poses.has(id) and poses[id][1] == region and center.distance_squared_to(poses[id][2]) <= 1600.0:
+		if poses.has(id) and poses[id][1] == region and center.distance_squared_to(poses[id][2]) <= REACH * REACH:
 			_world.rpc_id(id,frame_no,region,center,rows)
 
 @rpc("authority","call_remote","unreliable",3)
@@ -532,7 +536,7 @@ func in_encounter(id: int, zone: String) -> bool:
 	if zone.is_empty() or not viewers.has(id) or not poses.has(id) or not poses.has(1):
 		return false
 	var p: Array = poses[id]
-	return p[1] == zone and poses[1][1] == zone and p[4] > 0 and p[2].distance_squared_to(poses[1][2]) <= 1600 and Time.get_ticks_msec() - int(pose_time.get(id,-2000)) < 800
+	return p[1] == zone and poses[1][1] == zone and p[4] > 0 and p[2].distance_squared_to(poses[1][2]) <= REACH * REACH and Time.get_ticks_msec() - int(pose_time.get(id,-2000)) < 800
 
 @rpc("any_peer","call_remote","reliable",4)
 func _action(seq: int,key: String,direction: Vector3) -> void:
@@ -611,3 +615,54 @@ func restore(id: int,life: float,mana: float,charge: float) -> void:
 func _restore(life: float,mana: float,charge: float) -> void:
 	if viewing and is_finite(life) and is_finite(mana) and is_finite(charge):
 		restored.emit(life,mana,charge)
+
+# --- Lo que el invitado vive en el mundo del anfitrión ---
+
+signal hurt(hit: Array) ## un enemigo del anfitrión lo alcanzó
+signal rewarded(kill: Dictionary) ## cayó un enemigo cerca: experiencia y botín propios
+signal shown(kind: String, data: Array) ## avisos en el suelo, disparos y rayos
+signal story(data: Dictionary) ## misión, dónde está el anfitrión y su mazmorra
+var tale := {}
+
+func send_hurt(id: int, hit: Array) -> void:
+	if local_id == 1 and viewers.has(id):
+		_hurt.rpc_id(id, hit)
+
+@rpc("authority","call_remote","reliable",5)
+func _hurt(hit: Array) -> void:
+	if viewing and hit.size() == 9:
+		hurt.emit(hit)
+
+func send_kill(zone: String, kill: Dictionary) -> void:
+	for id: int in viewers:
+		if in_encounter(id, zone):
+			_killed.rpc_id(id, kill)
+
+@rpc("authority","call_remote","reliable",5)
+func _killed(kill: Dictionary) -> void:
+	if viewing:
+		rewarded.emit(kill)
+
+func show(kind: String, zone: String, data: Array) -> void:
+	for id: int in viewers:
+		if in_encounter(id, zone):
+			_shown.rpc_id(id, kind, data)
+
+@rpc("authority","call_remote","reliable",5)
+func _shown(kind: String, data: Array) -> void:
+	if viewing:
+		shown.emit(kind, data)
+
+func tell(data: Dictionary) -> void:
+	if local_id != 1 or data == tale:
+		return
+	tale = data
+	for id: int in members:
+		if id != 1 and _alive(id):
+			_tale.rpc_id(id, data)
+
+@rpc("authority","call_remote","reliable")
+func _tale(data: Dictionary) -> void:
+	if _trusted:
+		tale = data
+		story.emit(data)

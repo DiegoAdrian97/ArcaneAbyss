@@ -1,6 +1,6 @@
 extends Node3D
 ## Réplicas de presentación. No generan combatientes, loot ni eventos de muerte.
-const RANGE := 80.0
+const RANGE := 110.0 # el alcance del invitado (Party.REACH) y lo que tiene alrededor
 var net
 var region := ""
 var elapsed := 0.0
@@ -33,7 +33,7 @@ func tick(zone: String, player: Node3D, delta: float) -> void:
 		return
 	if not net.viewing or not expires:
 		return
-	if Time.get_ticks_msec() >= expires or player.global_position.distance_squared_to(center) > 1600:
+	if Time.get_ticks_msec() >= expires or player.global_position.distance_squared_to(center) > net.REACH * net.REACH:
 		clear()
 		return
 	if elapsed >= 0.125:
@@ -51,7 +51,7 @@ func _publish(origin: Vector3) -> void:
 	var rows := []
 	for node in get_tree().get_nodes_in_group(&"enemies"):
 		var e := node as Enemy
-		if not e or e.def.boss or e.combatant.dead or not e.model or not e.is_visible_in_tree():
+		if not e or e.combatant.dead or not e.model or not e.is_visible_in_tree():
 			continue
 		if origin.distance_squared_to(e.global_position) > RANGE * RANGE:
 			continue
@@ -66,7 +66,7 @@ func _suspend() -> void:
 	var nearby := {}
 	for node in get_tree().get_nodes_in_group(&"enemies"):
 		var e := node as Enemy
-		if not e or e.def.boss or e.combatant.dead or e.global_position.distance_squared_to(center) > RANGE * RANGE:
+		if not e or e.combatant.dead or e.global_position.distance_squared_to(center) > RANGE * RANGE:
 			continue
 		var key := e.get_instance_id()
 		nearby[key] = true
@@ -88,7 +88,7 @@ func _restore(key: int) -> void:
 		saved[0].process_mode = saved[2]
 
 func _frame(_sequence: int, zone: String, origin: Vector3, rows: Array) -> void:
-	if zone.is_empty() or zone != region or not net.poses.has(net.local_id) or net.poses[net.local_id][2].distance_squared_to(origin) > 1600:
+	if zone.is_empty() or zone != region or not net.poses.has(net.local_id) or net.poses[net.local_id][2].distance_squared_to(origin) > net.REACH * net.REACH:
 		return
 	var next := {}
 	for entry: Variant in rows:
@@ -96,12 +96,12 @@ func _frame(_sequence: int, zone: String, origin: Vector3, rows: Array) -> void:
 			return
 		if not (entry[0] is int and entry[1] is String and entry[2] is String and entry[3] is Transform3D and entry[4] is float and entry[5] is String):
 			return
-		if not entry[3].is_finite() or entry[3].origin.distance_squared_to(origin) > 10000 or entry[3].basis.determinant() <= 0 or entry[3].basis.get_scale().length() > 100:
+		if not entry[3].is_finite() or entry[3].origin.distance_squared_to(origin) > pow(RANGE + 20.0, 2) or entry[3].basis.determinant() <= 0 or entry[3].basis.get_scale().length() > 100:
 			return
 		if not is_finite(entry[4]) or entry[4] < 0 or entry[4] > 1 or entry[1].length() > 96 or entry[2].length() > 128 or entry[5].length() > 96:
 			return
 		var d := Database.get_def(&"enemy",StringName(entry[1])) as EnemyDefinition
-		if not d or d.boss or next.has(entry[0]) or (latest.has(entry[0]) and latest[entry[0]][1] != entry[1]):
+		if not d or next.has(entry[0]) or (latest.has(entry[0]) and latest[entry[0]][1] != entry[1]):
 			return
 		next[entry[0]] = entry
 	center = origin
@@ -128,13 +128,14 @@ func _apply(key: int, row: Array) -> void:
 		var hp := Label3D.new()
 		hp.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		hp.position.y = 2.3
-		hp.visibility_range_end = 28
+		hp.visibility_range_end = 120.0 if d.boss else 28.0
+		hp.set_meta("who", d.display_name + " · " if d.boss else "")
 		model.add_child(hp)
 		model.set_meta("life_label",hp)
 		replicas[key] = model
 	var actor: Node3D = replicas[key]
 	var label: Label3D = actor.get_meta("life_label")
-	label.text = "%d%%" % roundi(row[4]*100)
+	label.text = "%s%d%%" % [label.get_meta("who"), roundi(row[4]*100)]
 	if actor.has_meta("clip_player"):
 		var anim: AnimationPlayer = actor.get_meta("clip_player")
 		if row[5] != "" and anim.has_animation(row[5]) and anim.current_animation != row[5]:

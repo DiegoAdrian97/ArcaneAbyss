@@ -157,6 +157,9 @@ func forward() -> Vector3:
 
 func receive(hit: HitInfo) -> HitResult:
 	hit.target = self
+	if peer_id: # el golpe se resuelve en la PC de ese jugador, con su esquiva y su bloqueo
+		EventBus.peer_hit.emit(peer_id, hit)
+		return HitResult.new()
 	return CombatResolver.resolve(hit)
 
 func heal(n: float) -> float:

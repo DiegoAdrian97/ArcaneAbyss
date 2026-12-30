@@ -32,6 +32,7 @@ func start_game(slot: int) -> void:
 			GameSession.new_game(slot, "Sin nombre", StringName(SettingsService.get_value(&"gameplay", &"difficulty")))
 	UiManager.close_all()
 	var w := GameSession.world
+	Coop.trip.drop() # se cerró el juego ayudando en la mazmorra de otro
 	if w.expedition.get(&"active", false):
 		await goto_dungeon(w.expedition.duplicate(true))
 	else:

@@ -84,7 +84,8 @@ static func start(stratum: StringName, depth: int, modifiers: Array, seed_value:
 	for m in modifier_defs(modifiers):
 		ids.append(m.id)
 	var d := _data()
-	d.merge({&"floor": next_floor() if tower else 0, &"active": true, &"tier": clampi(rank, 0, 3), &"secret": secret, &"victory": false,
+	d.erase(&"back")
+	d.merge({&"coop": false, &"floor": next_floor() if tower else 0, &"active": true, &"tier": clampi(rank, 0, 3), &"secret": secret, &"victory": false,
 		&"damage": 0.0, &"deaths": 0, &"weekly": weekly(), &"seed": seed_value if seed_value >= 0 else randi() % 1000000000,
 		&"stratum": s.index if s else 0, &"stratum_id": stratum, &"template": template, &"depth": maxi(1, depth),
 		&"modifiers": ids, &"started": _seconds(), &"standout": false}, true)

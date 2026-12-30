@@ -132,7 +132,7 @@ func _physics_process(delta: float) -> void:
 		for foe in alive:
 			if foe.def.id == &"espectro_nocturno" and foe.state in [&"patrulla",&"aparicion"]:
 				foe.queue_free()
-	var far := global_position.distance_to(p.global_position)
+	var far: float = Coop.nearest(global_position, global_position.distance_to(p.global_position))
 	if far < NEAR and wanted() and (far < CLOSE or get_tree().get_node_count_in_group(&"enemies") < CROWD):
 		# De a uno por vuelta: armar varios juntos se nota como un tirón.
 		var lunar := night and not String(spawner_id).begins_with("ciudad/") and count > 0 and _wild() and hash(spawner_id)%5 == 2 and get_tree().get_node_count_in_group(&"enemies") < CROWD
@@ -142,7 +142,7 @@ func _physics_process(delta: float) -> void:
 				return
 	elif far > FAR:
 		for e: Enemy in alive:
-			if e.global_position.distance_to(p.global_position) > NEAR:
+			if Coop.nearest(e.global_position, e.global_position.distance_to(p.global_position)) > NEAR:
 				e.queue_free()
 
 ## Hoy, a esta hora y con estas misiones, ¿tiene que haber grupo?

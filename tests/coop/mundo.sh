@@ -56,7 +56,6 @@ var impacts:=0
 var host := false
 var region := "valle"
 var wolf := Enemy.new()
-var boss := Enemy.new()
 var behind := Enemy.new()
 var seen := false
 var removed := false
@@ -87,8 +86,6 @@ func _ready():
 		behind.free()
 	add_child(player)
 	add_child(wolf)
-	boss.def.boss = true
-	add_child(boss)
 	net.start("127.0.0.1",{"name":"Ana","hero":"Arcano","level":3,"gear":[]},host,28483)
 	await get_tree().create_timer(0.65).timeout
 	if not host:
@@ -144,7 +141,6 @@ func _process(delta):
 	if Engine.get_process_frames()%4 == 0:
 		net.send_pose(region,Vector3.ZERO,0.0,1.0,0)
 	view.tick(region,player,delta)
-	assert(boss.visible)
 	if not host and view.replicas.size():
 		assert(view.replicas.size() == 2 and not wolf.visible and not wolf.can_process())
 		seen = true

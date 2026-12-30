@@ -30,6 +30,7 @@ func _prey() -> Enemy:
 func _host(code: String) -> void:
 	Coop.slot = GameSession.slot
 	await Coop.link.host(Coop._profile(), "", 4, code)
+	_listen()
 	check(Coop.net.local_id == 1, "abre la sala", Coop.net.status)
 	UiManager.open(&"cooperativo")
 	await frames(5)
@@ -44,6 +45,8 @@ func _host(code: String) -> void:
 			await frames(1)
 		if e:
 			break
+	if e == null: # de día y con las patrullas lejos puede no haber ninguno
+		e = EnemyFactory.spawn(&"guardian", 10, player.global_position + Vector3(4, 0.5, 0), {"parent": World.current.actors})
 	if not check(e != null, "hay un enemigo"):
 		return
 	await teleport(e.global_position + Vector3(4, 0.3, 0))
@@ -52,15 +55,16 @@ func _host(code: String) -> void:
 	var t := Time.get_ticks_msec()
 	var least := full
 	var hurt := false
-	while Time.get_ticks_msec() - t < 90000 and not (hurt and Coop.net.members.size() == 1):
+	while Time.get_ticks_msec() - t < 90000 and not (hurt and _heard == "volvi"):
 		await frames(2)
 		if is_instance_valid(e) and not e.combatant.dead:
-			e.global_position = player.global_position + Vector3(-4, 0, 0) # quieto, para apuntarle
+			e.global_position = _far() # lejos y quieto, para apuntarle
 			least = minf(least, e.combatant.health)
 		else:
 			least = 0.0
 		hurt = hurt or least < full
 	check(hurt, "el invitado lastima al enemigo de verdad", "%.0f de %.0f" % [least, full])
+	await _story_host()
 	Coop.link.leave()
 	await frames(80)
 
@@ -99,7 +103,8 @@ func _guest(code: String) -> void:
 	for i in 12:
 		var near := Vector3.INF
 		for r: Node3D in Coop.shared.replicas.values():
-			if r.global_position.distance_to(player.global_position) < near.distance_to(player.global_position):
+			var host: Vector3 = Coop.net.poses[1][2]
+			if absf(r.global_position.distance_to(host) - 62.0) < absf(near.distance_to(host) - 62.0) or not near.is_finite():
 				near = r.global_position
 		if not near.is_finite():
 			print("      sin réplicas, vence en ", Coop.shared.expires - Time.get_ticks_msec(), " a ", player.global_position.distance_to(Coop.net.poses[1][2]))
@@ -110,6 +115,7 @@ func _guest(code: String) -> void:
 		await press(PlayerCommand.ATTACK, 4)
 		await frames(30)
 	check(hit[0] > 0, "sus golpes pegan", str(hit[0]))
+	check(player.global_position.distance_to(Coop.net.poses[1][2]) > 50.0, "a más de 50 m del anfitrión", str(player.global_position.distance_to(Coop.net.poses[1][2])))
 	Coop.net.peer.host.destroy()
 	Coop.net._lost()
 	for i in 60 * 40:
@@ -118,6 +124,152 @@ func _guest(code: String) -> void:
 			break
 	await frames(60)
 	check(Coop.net.local_id > 1 and Coop.net.viewing, "vuelve solo y sigue combatiendo", Coop.net.status)
+	await _story_guest()
 	Coop.link.leave()
 	await frames(80)
 	check(get_tree().get_nodes_in_group(&"enemies").all(func(n: Node) -> bool: return not n is Enemy or not (n as Enemy).combatant.has_meta("coop_suspended")), "sus enemigos vuelven a ser suyos")
+
+## A 62 m del anfitrión, sobre el suelo.
+func _far() -> Vector3:
+	var p := player.global_position + Vector3(-62, 0, 0)
+	return Vector3(p.x, World.ground_y(p), p.z)
+
+var _heard := ""
+
+func _hear(what: String, seconds := 60) -> bool:
+	for i in seconds * 60:
+		if _heard == what:
+			return true
+		await frames(1)
+	return false
+
+func _listen() -> void:
+	Coop.net.message.connect(func(id: int, line: String) -> void:
+		if id != Coop.net.local_id:
+			_heard = line)
+
+## Ataque a un invitado, muerte compartida, mazmorra con jefe y salida.
+func _story_host() -> void:
+	var guest := 0
+	for id: int in Coop.net.members:
+		if id != 1:
+			guest = id
+	for i in 600:
+		if Coop.native.get_caster(guest):
+			break
+		await frames(1)
+	var ally: SpellCaster = Coop.native.get_caster(guest)
+	if not check(ally != null, "el invitado tiene cuerpo en el mundo del anfitrión"):
+		return
+	var spot := player.global_position + Vector3(3, 0, 0)
+	spot.y = World.ground_y(spot) + 0.6
+	var e := EnemyFactory.spawn(&"acechador", 10, spot, {"parent": World.current.actors})
+	e.engage(ally.combatant)
+	check(e.target == ally.combatant, "un enemigo lo elige de blanco")
+	Coop.net.say("pegame")
+	await _hear("dolio", 60)
+	check(_heard == "dolio", "el enemigo le pega al invitado")
+	for i in 600: # si se alejó un momento, su cuerpo se arma de nuevo
+		ally = Coop.native.get_caster(guest)
+		if ally:
+			break
+		await frames(1)
+	var before := GameSession.character.stats_log.get(&"enemigos", 0) as int
+	var h := HitInfo.make(ally.combatant, 99999.0, &"fisico", [&"arma"])
+	e.combatant.receive(h)
+	check(e.is_dead() and int(GameSession.character.stats_log.get(&"enemigos", 0)) == before + 1, "lo que mata el invitado le cuenta al anfitrión")
+	await _hear("cobre", 20)
+	check(_heard == "cobre", "el invitado cobra lo suyo")
+	var params := Expedition.start(&"estrato_1" if Database.get_def(&"stratum", &"estrato_1") else (Database.all(&"stratum")[0] as StratumDefinition).id, 1, [], 1234)
+	await SceneRouter.goto_dungeon(params)
+	await frames(30)
+	player.combatant.benchmark_protected = true
+	check(await _hear("adentro", 90), "el invitado lo sigue a la mazmorra")
+	var dungeon := World.current.level_root as DungeonBuilder
+	await teleport(dungeon.rooms[dungeon.layout.boss].transform * dungeon.rooms[dungeon.layout.boss].markers(&"centro")[0].position + Vector3(0, 0.3, 0))
+	Coop.net.say("jefe")
+	check(await _hear("vi", 40), "el invitado ve y lastima al jefe")
+	var boss: Enemy = null
+	for n in get_tree().get_nodes_in_group(&"enemies"):
+		if n is Boss:
+			boss = n
+	check(boss != null and boss.combatant.health < boss.combatant.max_health(), "el jefe perdió vida", str(boss.combatant.health / boss.combatant.max_health()) if boss else "")
+	await frames(60)
+	Expedition.extract()
+	await SceneRouter.goto_region(&"valle", &"inicio")
+	check(await _hear("afuera", 90), "salen juntos")
+
+func _story_guest() -> void:
+	_listen()
+	await Coop.trip.go()
+	await frames(60)
+	check(player.global_position.distance_to(Coop.net.poses[1][2]) < 8.0, "el botón me lleva con él")
+	Coop.net.say("volvi")
+	check(await _hear("pegame"), "sigue la partida")
+	player.combatant.benchmark_protected = false
+	var life := player.combatant.health
+	for i in 60 * 35:
+		await frames(1)
+		if player.combatant.health < life:
+			break
+		var near := _near()
+		if near.is_finite() and near.distance_to(player.global_position) > 3.0 and i % 90 == 0:
+			await teleport(near + Vector3(1.5, 0.2, 0))
+	check(player.combatant.health < life, "me lastimaron", "%.0f de %.0f" % [player.combatant.health, life])
+	player.combatant.benchmark_protected = true
+	var xp := int(GameSession.character.stats_log.get(&"enemigos", 0))
+	Coop.net.say("dolio")
+	for i in 60 * 15:
+		await frames(1)
+		if int(GameSession.character.stats_log.get(&"enemigos", 0)) > xp:
+			break
+	check(int(GameSession.character.stats_log.get(&"enemigos", 0)) > xp, "cobro experiencia por la muerte")
+	await frames(60)
+	check(String(Coop.net.tale.get("zona", "")) != "", "sé dónde anda", str(Coop.net.tale))
+	await Coop.trip.go()
+	Coop.net.say("cobre")
+	var home := Vector3(player.global_position)
+	for i in 60 * 80:
+		await frames(1)
+		if Coop.trip.helping() and not SceneRouter.busy and not Coop.trip._going:
+			break
+	await frames(30)
+	player.combatant.benchmark_protected = true
+	check(Coop.trip.helping() and player.global_position.distance_to(Coop.net.poses[1][2]) < 20.0, "entro con él a la mazmorra")
+	Coop.net.say("adentro")
+	check(await _hear("jefe"), "va al jefe")
+	for i in 300:
+		await frames(1)
+		if player.global_position.distance_to(Coop.net.poses[1][2]) > 4.0:
+			await Coop.trip.go()
+			player.combatant.benchmark_protected = true
+		if Coop.shared.replicas.values().any(func(r: Node3D) -> bool: return r.get_meta("life_label").get_meta("who") != ""):
+			break
+	check(Coop.shared.replicas.values().any(func(r: Node3D) -> bool: return r.get_meta("life_label").get_meta("who") != ""), "veo al jefe")
+	for i in 25:
+		for r: Node3D in Coop.shared.replicas.values():
+			if r.get_meta("life_label").get_meta("who") != "":
+				await teleport(r.global_position + Vector3(1.8, 0.1, 0))
+				face(r.global_position + Vector3.UP)
+				break
+		await press(PlayerCommand.ATTACK, 4)
+		await frames(20)
+	Coop.net.say("vi")
+	for i in 60 * 80:
+		await frames(1)
+		if not Coop.trip.helping() and not SceneRouter.busy and not Coop.trip._going:
+			break
+	await frames(30)
+	check(not Expedition.active() and player.global_position.distance_to(Coop.net.poses[1][2]) < 20.0, "salgo con él", "%s y él en %s %s" % [Expedition.active(), Coop.net.poses[1], Coop.zone])
+	Coop.net.say("afuera")
+	await frames(60)
+	var own := Expedition.start(&"estrato_1", 1, [], 77)
+	check(not Coop.trip.helping() and not own.get(&"coop", false), "su próxima expedición es suya")
+	Expedition.extract()
+
+func _near() -> Vector3:
+	var out := Vector3.INF
+	for r: Node3D in Coop.shared.replicas.values():
+		if r.global_position.distance_to(player.global_position) < out.distance_to(player.global_position):
+			out = r.global_position
+	return out

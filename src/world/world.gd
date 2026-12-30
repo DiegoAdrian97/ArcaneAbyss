@@ -54,7 +54,7 @@ func _poll_sleepers(delta: float) -> void:
 			e.sleep_queued = false
 			batch.remove_at(i)
 			continue
-		if hero == Vector3.INF or not e.can_sleep() or (e.global_position.distance_squared_to(hero) <= WAKE_DIST * WAKE_DIST and not _behind(e.global_position)):
+		if hero == Vector3.INF or not e.can_sleep() or Coop.nearest(e.global_position, INF) <= WAKE_DIST or (e.global_position.distance_squared_to(hero) <= WAKE_DIST * WAKE_DIST and not _behind(e.global_position)):
 			e.sleep_queued = false
 			e.wake_simulation()
 			batch.remove_at(i)
@@ -110,7 +110,7 @@ func _physics_process(delta: float) -> void:
 func enemy_engaged() -> bool:
 	for n: Node in get_tree().get_nodes_in_group(&"enemies"):
 		var e := n as Enemy
-		if e == null or e.is_dead() or not e.state in [&"persecucion", &"ataque", &"recuperacion"]:
+		if e == null or e.is_dead() or e.combatant.has_meta("coop_suspended") or not e.state in [&"persecucion", &"ataque", &"recuperacion"]:
 			continue
 		# El que quedó buscándote del otro lado de una pared no te impide descansar ni viajar.
 		var far := e.global_position.distance_to(player.global_position)
@@ -154,7 +154,7 @@ func load_region(id: StringName, entry: StringName = &"inicio") -> void:
 	var goal := Vector3.INF # dónde va a aparecer, si no es una entrada de una zona a mano
 	if entry == &"guardado":
 		goal = GameSession.world.position
-		if Mundo.es_zona(id) and Continent.at_mano(goal) == &"valle": # partida de cuando esa zona era un lugar aparte
+		if Mundo.es_zona(id) and not Sector.MANO.has(id) and Continent.at_mano(goal) == &"valle": # partida de cuando esa zona era un lugar aparte
 			goal = Mundo.puerta(id)
 			entry = &"inicio"
 	elif String(entry).begins_with(Shrine.KEY):

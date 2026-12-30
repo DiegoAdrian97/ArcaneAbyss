@@ -23,6 +23,7 @@ const IDLE := 16
 ## shape: &"circle" (size=radio), &"cone" (size=radio, extra=ángulo°), &"line" (size=largo, extra=ancho).
 ## suelto: nadie guarda la referencia, así que la marca se puede reciclar.
 static func spawn(ctx: Node, shape: StringName, origin: Vector3, facing: Vector3, size: float, extra: float, col: Color, time: float, suelto := false) -> Telegraph:
+	Coop.show("marca", [String(shape), origin, facing, size, extra, col, time])
 	var holder := EnemyFx.root_of(ctx)
 	var t: Telegraph = Pool.take(holder, &"marca") as Telegraph if suelto else null
 	if not t:

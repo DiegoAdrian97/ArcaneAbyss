@@ -187,7 +187,7 @@ func _try(run: int, ip: String, port: int, local: int, seconds: float) -> Error:
 	busy = false
 	a["token"] = net.token
 	_last = [a.code, net.token]
-	if a.get("view", false):
+	if a.get("view", true):
 		net.watch(true)
 	changed.emit()
 	return OK

@@ -117,6 +117,7 @@ static func beam_visual(ctx: Node, from: Vector3, to: Vector3, elem: StringName,
 	var len_ := from.distance_to(to)
 	if len_ < 0.1:
 		return
+	Coop.show("rayo", [from, to, String(elem), r])
 	var mi := MeshInstance3D.new()
 	var cm := CylinderMesh.new()
 	cm.top_radius = r

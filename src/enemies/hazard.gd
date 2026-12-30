@@ -54,6 +54,8 @@ func _physics_process(delta: float) -> void:
 		_armed = true
 		_strike(damage)
 		EnemyFx.burst(self, global_position + Vector3.UP * 0.2, EnemyFx.color(element), 32, 5.0)
+		if linger > 0.0:
+			Coop.show("marca", ["circle", global_position, Vector3.FORWARD, radius, 0.0, EnemyFx.color(element), linger])
 		if linger <= 0.0:
 			_recycle()
 			return

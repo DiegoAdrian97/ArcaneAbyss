@@ -147,7 +147,7 @@ func _launch(entry: Array) -> void:
 	if s.form == &"area" and s.technique not in ["quake","ring","roar"]:
 		for node in get_tree().get_nodes_in_group(&"enemies"):
 			var e := node as Enemy
-			if not e or e.def.boss or e.combatant.dead or not e.is_visible_in_tree() or a.is_equal_approx(end):
+			if not e or e.combatant.dead or not e.is_visible_in_tree() or a.is_equal_approx(end):
 				continue
 			var aim := e.combatant.aim_point()
 			var near := Geometry3D.get_closest_point_to_segment(aim,a,end)
@@ -177,7 +177,7 @@ func _step(shot: Dictionary,delta: float) -> bool:
 	var targets := []
 	for n in get_tree().get_nodes_in_group(&"enemies"):
 		var e := n as Enemy
-		if not e or e.def.boss or e.combatant.dead or not e.is_visible_in_tree():
+		if not e or e.combatant.dead or not e.is_visible_in_tree():
 			continue
 		var point := e.combatant.aim_point()
 		var near := next if area or last.is_equal_approx(next) else Geometry3D.get_closest_point_to_segment(point,last,next)

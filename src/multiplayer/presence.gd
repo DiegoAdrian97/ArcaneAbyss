@@ -6,6 +6,7 @@ var link := preload("res://src/multiplayer/link.gd").new()
 var shared := preload("res://src/multiplayer/world_view.gd").new()
 var battle := preload("res://src/multiplayer/combat.gd").new()
 var native := preload("res://src/multiplayer/native_spells.gd").new()
+var trip := preload("res://src/multiplayer/trip.gd").new()
 var actors := {}
 var marks := {}
 var history := PackedStringArray()
@@ -32,6 +33,8 @@ func _ready() -> void:
 	add_child(native)
 	native.bind(net,shared)
 	battle.native = native
+	add_child(trip)
+	trip.bind(net,self)
 	net.changed.connect(_changed)
 	net.message.connect(_message)
 	net.marker.connect(_mark)
@@ -43,6 +46,25 @@ func _ready() -> void:
 	hud.add_theme_constant_override("outline_size",6)
 	hud.add_theme_color_override("font_outline_color",Color.BLACK)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+## Avisos, disparos y rayos de los enemigos del anfitrión, para que el invitado los vea venir.
+func show(kind: String, data: Array) -> void:
+	if net.local_id == 1 and not net.viewers.is_empty():
+		net.show(kind, zone, data)
+
+## Dónde se comparte el combate: la tierra abierta es una sola; cada expedición, la suya.
+func _place() -> String:
+	if Expedition.active():
+		var e := GameSession.world.expedition
+		return "exp:%d:%d" % [int(e.get(&"seed", 0)), int(e.get(&"depth", 1))]
+	return "mundo" if is_instance_valid(World.current) and World.current.continent else String(GameSession.world.region)
+
+## Distancia desde `at` hasta quien pelee más cerca: `own` es la del jugador de esta PC; el anfitrión cuenta también a sus invitados.
+func nearest(at: Vector3, own: float) -> float:
+	for id: int in net.viewers:
+		if net.in_encounter(id, zone):
+			own = minf(own, at.distance_to(net.poses[id][2]))
+	return own
 
 func create(password: String, seats: int) -> void:
 	slot = GameSession.slot
@@ -128,6 +150,8 @@ func _mark(id: int, point: Vector3, region: String) -> void:
 
 func _process(delta: float) -> void:
 	if not net.peer and not link.busy:
+		if trip.helping() and get_tree().current_scene and get_tree().current_scene.scene_file_path == SceneRouter.WORLD:
+			trip.home()
 		return
 	if slot != GameSession.slot or not GameSession.character or (get_tree().current_scene and get_tree().current_scene.scene_file_path == SceneRouter.MENU):
 		link.leave()
@@ -136,8 +160,8 @@ func _process(delta: float) -> void:
 		return
 	var player := GameSession.player as Player
 	var region := ""
-	if is_instance_valid(player) and player.is_inside_tree() and not SceneRouter.busy and not Expedition.active():
-		region = String(GameSession.world.region)
+	if is_instance_valid(player) and player.is_inside_tree() and not SceneRouter.busy:
+		region = _place()
 	if region != zone:
 		zone = region
 		for id: int in actors.keys():
@@ -192,9 +216,11 @@ func _update_hud(player: Player) -> void:
 		var p: Array = net.poses.get(id,[])
 		var where := "En tránsito"
 		if p and p[1] != "":
-			where = "%d m" % player.global_position.distance_to(p[2]) if zone == p[1] else str(p[1])
+			where = "%d m" % player.global_position.distance_to(p[2]) if zone == p[1] else ("En una mazmorra" if String(p[1]).begins_with("exp") else "Lejos")
 			where += " · %d%% vida" % roundi(p[4]*100)
 		rows.append("%s · Nv. %d · %s\n%s" % [d.name,d.level,d.hero,where])
 	if net.viewing:
-		rows.insert(0, "Combate compartido · prueba" if shared.expires else "Vista local · acercate al anfitrión (40 m)")
+		rows.insert(0, "Peleando juntos" if shared.expires else "Lejos del anfitrión · Esc → Cooperativo → Ir con el anfitrión")
+	if net.local_id > 1 and String(net.tale.get("mision", "")) != "":
+		rows.append("Misión de %s · %s\n%s" % [net.members[1].name, net.tale.mision, preload("res://src/ui/misiones.gd")._keys(str(net.tale.get("paso", "")))])
 	hud.text = "\n\n".join(rows)
