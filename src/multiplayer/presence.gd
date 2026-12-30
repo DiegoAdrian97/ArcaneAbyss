@@ -2,6 +2,7 @@ extends Node
 
 const Party = preload("res://src/multiplayer/party.gd")
 var net := Party.new()
+var link := preload("res://src/multiplayer/link.gd").new()
 var shared := preload("res://src/multiplayer/world_view.gd").new()
 var battle := preload("res://src/multiplayer/combat.gd").new()
 var native := preload("res://src/multiplayer/native_spells.gd").new()
@@ -19,6 +20,11 @@ func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
 	net.name = "Party"
 	add_child(net)
+	link.name = "Link"
+	add_child(link)
+	link.bind(net)
+	net.far = link.is_far
+	net.notice.connect(func(line: String) -> void: EventBus.toast.emit(line, &"info"))
 	add_child(shared)
 	shared.bind(net)
 	add_child(battle)
@@ -38,9 +44,13 @@ func _ready() -> void:
 	hud.add_theme_color_override("font_outline_color",Color.BLACK)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-func begin(hosting: bool,address: String) -> void:
+func create(password: String, seats: int) -> void:
 	slot = GameSession.slot
-	net.start(address,_profile(),hosting)
+	link.host(_profile(), password, seats)
+
+func enter(where: String, password: String) -> void:
+	slot = GameSession.slot
+	link.join(_profile(), where, password)
 
 func _profile() -> Dictionary:
 	var c := GameSession.character
@@ -117,10 +127,10 @@ func _mark(id: int, point: Vector3, region: String) -> void:
 		_remove(marks,id)
 
 func _process(delta: float) -> void:
-	if not net.peer:
+	if not net.peer and not link.busy:
 		return
 	if slot != GameSession.slot or not GameSession.character or (get_tree().current_scene and get_tree().current_scene.scene_file_path == SceneRouter.MENU):
-		net.stop()
+		link.leave()
 		return
 	if not net.local_id:
 		return
@@ -186,5 +196,5 @@ func _update_hud(player: Player) -> void:
 			where += " · %d%% vida" % roundi(p[4]*100)
 		rows.append("%s · Nv. %d · %s\n%s" % [d.name,d.level,d.hero,where])
 	if net.viewing:
-		rows.push_front("Combate compartido · prueba" if shared.expires else "Vista local · acercate al anfitrión (40 m)")
+		rows.insert(0, "Combate compartido · prueba" if shared.expires else "Vista local · acercate al anfitrión (40 m)")
 	hud.text = "\n\n".join(rows)

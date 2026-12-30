@@ -21,7 +21,7 @@ size = Vector3(11, 0.22, 2.6)
 [sub_resource type="BoxShape3D" id="BoxShape3D_vmqnx"]
 size = Vector3(5.015187, 0.22, 2.6)
 
-[node name="MarjalCapilla" type="Node3D" unique_id=593318961]
+[node name="MarjalCapilla" type="Node3D" unique_id=1831722299]
 
 [node name="capilla" parent="." unique_id=212727520 instance=ExtResource("1_b5u2r")]
 transform = Transform3D(-0.97766644, 0.06854865, -0.19866922, 0.06994285, 0.997551, 0, 0.19818269, -0.013895491, -0.9800666, -2, -1.3101339, -6)
@@ -35,68 +35,68 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, -0.31012917, 5)
 [node name="tumba_b" parent="." unique_id=283597933 instance=ExtResource("4_tnlym")]
 transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, -9.600006, -0.3410368, 7)
 
-[node name="tumba_a2" parent="." unique_id=1596491472 instance=ExtResource("3_tc0x2")]
+[node name="tumba_a2" parent="." unique_id=95924901 instance=ExtResource("3_tc0x2")]
 transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, -6.199997, -0.33982944, 5)
 
-[node name="tumba_b2" parent="." unique_id=1423918546 instance=ExtResource("4_tnlym")]
+[node name="tumba_b2" parent="." unique_id=221782259 instance=ExtResource("4_tnlym")]
 transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, -2.800003, -0.3500104, 7)
 
-[node name="tumba_a3" parent="." unique_id=1718966719 instance=ExtResource("3_tc0x2")]
+[node name="tumba_a3" parent="." unique_id=2003930726 instance=ExtResource("3_tc0x2")]
 transform = Transform3D(0.6967067, 0, 0.7173561, 0, 1, 0, -0.7173561, 0, 0.6967067, 0.5999985, -0.32685137, 5)
 
-[node name="tumba_b3" parent="." unique_id=962013934 instance=ExtResource("4_tnlym")]
+[node name="tumba_b3" parent="." unique_id=1101270009 instance=ExtResource("4_tnlym")]
 transform = Transform3D(0.5403023, 0, 0.84147096, 0, 1, 0, -0.84147096, 0, 0.5403023, 4, -0.31015205, 7)
 
-[node name="puente_tramo" type="Node3D" parent="." unique_id=577792122]
+[node name="puente_tramo" type="Node3D" parent="." unique_id=216665387]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.7706685, 7.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo" unique_id=1054508099]
+[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo" unique_id=1745245228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo/StaticBody3D" unique_id=171802335]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo/StaticBody3D" unique_id=1811966794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 shape = SubResource("BoxShape3D_v57bu")
 
 [node name="pasarela2" parent="puente_tramo" unique_id=69761889 instance=ExtResource("5_3s8c2")]
 transform = Transform3D(0.9166667, 0, 0, 0, 1, 0, 0, 0, 1.0833334, -3.6666667, 0, 0)
 
-[node name="pasarela3" parent="puente_tramo" unique_id=527342139 instance=ExtResource("5_3s8c2")]
+[node name="pasarela3" parent="puente_tramo" unique_id=2031354324 instance=ExtResource("5_3s8c2")]
 transform = Transform3D(0.9166667, 0, 0, 0, 1, 0, 0, 0, 1.0833334, 0, 0, 0)
 
-[node name="pasarela4" parent="puente_tramo" unique_id=433849231 instance=ExtResource("5_3s8c2")]
+[node name="pasarela4" parent="puente_tramo" unique_id=652767164 instance=ExtResource("5_3s8c2")]
 transform = Transform3D(0.9166667, 0, 0, 0, 1, 0, 0, 0, 1.0833334, 3.6666667, 0, 0)
 
 [node name="puente_pilote" parent="." unique_id=1122034848 instance=ExtResource("6_xa0p8")]
 transform = Transform3D(-0.40138754, 0, 0.91590834, 0, 0.41931477, 0, -0.91590834, 0, -0.40138754, 0, 0.15135336, 13)
 
-[node name="puente_pilote2" parent="." unique_id=1437757542 instance=ExtResource("6_xa0p8")]
+[node name="puente_pilote2" parent="." unique_id=1187861159 instance=ExtResource("6_xa0p8")]
 transform = Transform3D(-0.963482, 0, -0.26777294, 0, 0.8561708, 0, 0.26777294, 0, -0.963482, 0, -0.28550243, 7.5)
 
-[node name="puente_pilote3" parent="." unique_id=1123212326 instance=ExtResource("6_xa0p8")]
+[node name="puente_pilote3" parent="." unique_id=1240021572 instance=ExtResource("6_xa0p8")]
 transform = Transform3D(0.53927207, 0, -0.8421316, 0, 0.8537334, 0, 0.8421316, 0, 0.53927207, 0, -0.28306532, 2)
 
-[node name="puente_tramo2" type="Node3D" parent="." unique_id=809171562]
+[node name="puente_tramo2" type="Node3D" parent="." unique_id=1147236301]
 transform = Transform3D(0, 0, -1, -0.07776387, 0.99697185, 0, 0.99697185, 0.07776387, 0, 0, 0.57566786, 15.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo2" unique_id=1192835163]
+[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo2" unique_id=249807471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo2/StaticBody3D" unique_id=453013768]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo2/StaticBody3D" unique_id=1370322830]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 shape = SubResource("BoxShape3D_vmqnx")
 
-[node name="pasarela2" parent="puente_tramo2" unique_id=1932079306 instance=ExtResource("5_3s8c2")]
+[node name="pasarela2" parent="puente_tramo2" unique_id=1323267371 instance=ExtResource("5_3s8c2")]
 transform = Transform3D(1.2537967, 0, 0, 0, 1, 0, 0, 0, 1.0833334, 0, 0, 0)
 
-[node name="nota_12" type="Area3D" parent="." unique_id=1209523735]
+[node name="nota_12" type="Area3D" parent="." unique_id=38649003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0999985, 0.7706685, 4)
 script = ExtResource("7_24ibd")
 dialogue_id = &"nota_12"
 uid = &"marjal/nota_12"
 
-[node name="GlifosCapilla" type="Node3D" parent="." unique_id=1241675749]
+[node name="GlifosCapilla" type="Node3D" parent="." unique_id=1222374244]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8, 0.013802052, 4)
 script = ExtResource("8_fy14g")
 uid = &"marjal/capilla_glifos"
@@ -104,7 +104,7 @@ order = Array[int]([1, 2, 0])
 symbols = Array[String](["☼", "≈", "✝"])
 reveals = Array[NodePath]([NodePath("../capilla_cofre")])
 
-[node name="capilla_cofre" type="Area3D" parent="." unique_id=1598821335]
+[node name="capilla_cofre" type="Area3D" parent="." unique_id=630391934]
 transform = Transform3D(-0.7373938, 0, 0.67546314, 0, 1, 0, -0.67546314, 0, -0.7373938, 10, 0.0015935898, 1)
 script = ExtResource("9_kjdht")
 tier = "oculto"
@@ -112,27 +112,27 @@ level = 18
 hidden = true
 uid = &"marjal/capilla_cofre"
 
-[node name="capilla_lapida" type="Area3D" parent="." unique_id=197457516]
+[node name="capilla_lapida" type="Area3D" parent="." unique_id=901314160]
 transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, -7, -0.0051698685, 7)
 script = ExtResource("10_3ghtx")
 title = "Lápida del cura"
 text = "Primero cae el agua, después se reza, al final sale el sol. Así se abre lo que guardé."
 uid = &"marjal/capilla_lapida"
 
-[node name="santuario_capilla" type="Area3D" parent="." unique_id=277819434]
+[node name="santuario_capilla" type="Area3D" parent="." unique_id=185726842]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -0.04307556, 16)
 script = ExtResource("11_6io7l")
 shrine_name = "Santuario de la Capilla"
 uid = &"marjal/santuario_capilla"
 
-[node name="Zona_capilla_hundida" type="Area3D" parent="." unique_id=517046370]
+[node name="Zona_capilla_hundida" type="Area3D" parent="." unique_id=689604806]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("12_wd27u")
 reach_id = &"capilla_hundida"
 size = Vector3(38, 12, 38)
 title = "Capilla Hundida"
 
-[node name="Spawner_capilla" type="Node3D" parent="." unique_id=1579739629]
+[node name="Spawner_capilla" type="Node3D" parent="." unique_id=1544177651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -0.013180256, 8)
 script = ExtResource("13_y3q2n")
 spawner_id = &"marjal/capilla"
@@ -142,7 +142,7 @@ level_min = 16
 level_max = 18
 radius = 8.0
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=202244313 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=830293870 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3.997271, -4)
 light_color = Color(0.5, 0.7, 1, 1)
 light_energy = 2.0
@@ -154,16 +154,16 @@ omni_range = 16.0
 [node name="Hongos" parent="." unique_id=690005791 instance=ExtResource("14_427yf")]
 transform = Transform3D(0.885809, 0, 0, 0, 0.885809, 0, 0, 0, 0.885809, -11.878677, 0.12066841, -6)
 
-[node name="Hongos2" parent="." unique_id=1931588363 instance=ExtResource("14_427yf")]
+[node name="Hongos2" parent="." unique_id=1843441474 instance=ExtResource("14_427yf")]
 transform = Transform3D(-0.12738001, 0, 0.980393, 0, 0.9886334, 0, -0.980393, 0, -0.12738001, -16.70935, 0.12066841, -3.5181885)
 
-[node name="Hongos3" parent="." unique_id=1603676685 instance=ExtResource("14_427yf")]
+[node name="Hongos3" parent="." unique_id=1441484399 instance=ExtResource("14_427yf")]
 transform = Transform3D(-1.304841, 0, -0.34489167, 0, 1.3496519, 0, 0.34489167, 0, -1.304841, -13.584961, 0.12066841, -10.72522)
 
-[node name="Hongos4" parent="." unique_id=907347435 instance=ExtResource("14_427yf")]
+[node name="Hongos4" parent="." unique_id=849280015 instance=ExtResource("14_427yf")]
 transform = Transform3D(0.39253116, 0, -0.9614619, 0, 1.0385035, 0, 0.9614619, 0, 0.39253116, -10.585632, 0.12066841, -1.5455475)
 
-[node name="Luz2" type="OmniLight3D" parent="." unique_id=831773494 groups=["antorchas"]]
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=449796084 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1.4291816, -6)
 light_color = Color(0.25, 0.95, 0.9, 1)
 light_energy = 1.3

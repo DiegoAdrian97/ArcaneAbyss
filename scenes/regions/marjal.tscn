@@ -213,118 +213,118 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAQwAAAEEAAABDAAAIQwAAAEEAAABDAAAAQwAAAEEAAAhDAAAIQwAAAEEAAABDAAAIQwAAAEEAAAhDAAAAQwAAAEEAAAhDAAAIQwAAAEEAAABDAAAQQwAAAEEAAABDAAAIQwAAAEEAAAhDAAAQQwAAAEEAAABDAAAQQwAAAEEAAAhDAAAIQwAAAEEAAAhDAAAQQwAAAEEAAABDAAAYQwAAAEEAAABDAAAQQwAAAEEAAAhDAAAYQwAAAEEAAABDAAAYQwAAAEEAAAhDAAAQQwAAAEEAAAhDAAAYQwAAAEEAAABDAAAgQwAAAEEAAABDAAAYQwAAAEEAAAhDAAAgQwAAAEEAAABDAAAgQwAAAEEAAAhDAAAYQwAAAEEAAAhDAAAAQwAAAEEAAAhDAAAIQwAAAEEAAAhDAAAAQwAAAEEAABBDAAAIQwAAAEEAAAhDAAAIQwAAAEEAABBDAAAAQwAAAEEAABBDAAAIQwAAAEEAAAhDAAAQQwAAAEEAAAhDAAAIQwAAAEEAABBDAAAQQwAAAEEAAAhDAAAQQwAAAEEAABBDAAAIQwAAAEEAABBDAAAQQwAAAEEAAAhDAAAYQwAAAEEAAAhDAAAQQwAAAEEAABBDAAAYQwAAAEEAAAhDAAAYQwAAAEEAABBDAAAQQwAAAEEAABBDAAAYQwAAAEEAAAhDAAAgQwAAAEEAAAhDAAAYQwAAAEEAABBDAAAgQwAAAEEAAAhDAAAgQwAAAEEAABBDAAAYQwAAAEEAABBDAAAAQwAAAEEAABBDAAAIQwAAAEEAABBDAAAAQwAAAEEAABhDAAAIQwAAAEEAABBDAAAIQwAAAEEAABhDAAAAQwAAAEEAABhDAAAIQwAAAEEAABBDAAAQQwAAAEEAABBDAAAIQwAAAEEAABhDAAAQQwAAAEEAABBDAAAQQwAAAEEAABhDAAAIQwAAAEEAABhDAAAQQwAAAEEAABBDAAAYQwAAAEEAABBDAAAQQwAAAEEAABhDAAAYQwAAAEEAABBDAAAYQwAAAEEAABhDAAAQQwAAAEEAABhDAAAYQwAAAEEAABBDAAAgQwAAAEEAABBDAAAYQwAAAEEAABhDAAAgQwAAAEEAABBDAAAgQwAAAEEAABhDAAAYQwAAAEEAABhDAAAAQwAAAEEAABhDAAAIQwAAAEEAABhDAAAAQwAAAEEAACBDAAAIQwAAAEEAABhDAAAIQwAAAEEAACBDAAAAQwAAAEEAACBDAAAIQwAAAEEAABhDAAAQQwAAAEEAABhDAAAIQwAAAEEAACBDAAAQQwAAAEEAABhDAAAQQwAAAEEAACBDAAAIQwAAAEEAACBDAAAQQwAAAEEAABhDAAAYQwAAAEEAABhDAAAQQwAAAEEAACBDAAAYQwAAAEEAABhDAAAYQwAAAEEAACBDAAAQQwAAAEEAACBDAAAAQwAAAEEAACBDAAAIQwAAAEEAACBDAAAAQwAAAEEAAChDAAAIQwAAAEEAACBDAAAIQwAAAEEAAChDAAAAQwAAAEEAAChDAAAIQwAAAEEAACBDAAAQQwAAAEEAACBDAAAIQwAAAEEAAChDAAAQQwAAAEEAACBDAAAQQwAAAEEAAChDAAAIQwAAAEEAAChD/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+/")
 }]
 
-[node name="Marjal" type="Node3D" unique_id=1387863011]
+[node name="Marjal" type="Node3D" unique_id=1054535167]
 script = ExtResource("1_cfil7")
 region_id = &"marjal"
 
-[node name="Spots" type="Node3D" parent="." unique_id=79298970]
+[node name="Spots" type="Node3D" parent="." unique_id=1861902170]
 
-[node name="palafitos_muelle" type="Marker3D" parent="Spots" unique_id=1958936443 groups=["spots"]]
+[node name="palafitos_muelle" type="Marker3D" parent="Spots" unique_id=1293810575 groups=["spots"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124, 8.6, 143)
 
-[node name="palafitos_cocina" type="Marker3D" parent="Spots" unique_id=895101969 groups=["spots"]]
+[node name="palafitos_cocina" type="Marker3D" parent="Spots" unique_id=257190405 groups=["spots"]]
 transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 106, 8.6, 152)
 
-[node name="palafitos_hamaca" type="Marker3D" parent="Spots" unique_id=1318837756 groups=["spots"]]
+[node name="palafitos_hamaca" type="Marker3D" parent="Spots" unique_id=1490867500 groups=["spots"]]
 transform = Transform3D(0.35112345, 0, 0.9363292, 0, 1, 0, -0.9363292, 0, 0.35112345, 134, 8.6, 156)
 
-[node name="palafitos_barca" type="Marker3D" parent="Spots" unique_id=170953873 groups=["spots"]]
+[node name="palafitos_barca" type="Marker3D" parent="Spots" unique_id=353593714 groups=["spots"]]
 transform = Transform3D(0.6, 0, -0.8, 0, 1, 0, 0.8, 0, 0.6, 141, 8.6, 137)
 
-[node name="palafitos_secadero" type="Marker3D" parent="Spots" unique_id=647126443 groups=["spots"]]
+[node name="palafitos_secadero" type="Marker3D" parent="Spots" unique_id=1433371119 groups=["spots"]]
 transform = Transform3D(-0.79999995, 0, -0.6000001, 0, 1, 0, 0.6000001, 0, -0.79999995, 119, 8.6, 169)
 
-[node name="alambique_marjal" type="Marker3D" parent="Spots" unique_id=595721807 groups=["spots"]]
+[node name="alambique_marjal" type="Marker3D" parent="Spots" unique_id=1182061278 groups=["spots"]]
 transform = Transform3D(0.7525767, 0, 0.6585046, 0, 1, 0, -0.6585046, 0, 0.7525767, -59, 8.595379, 122)
 
-[node name="Entradas" type="Node3D" parent="." unique_id=1958205103]
+[node name="Entradas" type="Node3D" parent="." unique_id=1844667978]
 
-[node name="inicio" type="Marker3D" parent="Entradas" unique_id=1849364058]
+[node name="inicio" type="Marker3D" parent="Entradas" unique_id=961277327]
 transform = Transform3D(0.035066165, 0, 0.999385, 0, 1, 0, -0.999385, 0, 0.035066165, 214, 15.488385, 14)
 
-[node name="ciudad" type="Marker3D" parent="Entradas" unique_id=1109038798]
+[node name="ciudad" type="Marker3D" parent="Entradas" unique_id=669093256]
 transform = Transform3D(0.035066165, 0, 0.999385, 0, 1, 0, -0.999385, 0, 0.035066165, 214, 15.488385, 14)
 
-[node name="Terrain" type="Node3D" parent="." unique_id=1138467299]
+[node name="Terrain" type="Node3D" parent="." unique_id=256241024]
 script = ExtResource("2_lvfue")
 data = ExtResource("3_0446v")
 
-[node name="Vegetation" type="Node3D" parent="." unique_id=1340968235]
+[node name="Vegetation" type="Node3D" parent="." unique_id=531528626]
 script = ExtResource("4_uh6tm")
 data = ExtResource("5_yis6p")
 
-[node name="GrassField" type="Node3D" parent="." unique_id=355208529]
+[node name="GrassField" type="Node3D" parent="." unique_id=53890444]
 script = ExtResource("6_sr51r")
 
-[node name="Atmosphere" parent="." unique_id=484608878 instance=ExtResource("7_wgo3b")]
+[node name="Atmosphere" parent="." unique_id=1659549837 instance=ExtResource("7_wgo3b")]
 
-[node name="Agua" type="Node3D" parent="." unique_id=611878710]
+[node name="Agua" type="Node3D" parent="." unique_id=718934812]
 
-[node name="Agua_-256_-256" type="MeshInstance3D" parent="Agua" unique_id=2118464044]
+[node name="Agua_-256_-256" type="MeshInstance3D" parent="Agua" unique_id=1017381876]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_mnfix")
 
-[node name="Agua_-128_-256" type="MeshInstance3D" parent="Agua" unique_id=840198858]
+[node name="Agua_-128_-256" type="MeshInstance3D" parent="Agua" unique_id=579419367]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_vqyro")
 
-[node name="Agua_0_-256" type="MeshInstance3D" parent="Agua" unique_id=659446198]
+[node name="Agua_0_-256" type="MeshInstance3D" parent="Agua" unique_id=833352300]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_w51lw")
 
-[node name="Agua_128_-256" type="MeshInstance3D" parent="Agua" unique_id=1062433983]
+[node name="Agua_128_-256" type="MeshInstance3D" parent="Agua" unique_id=686044391]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_8171m")
 
-[node name="Agua_-256_-128" type="MeshInstance3D" parent="Agua" unique_id=1774603787]
+[node name="Agua_-256_-128" type="MeshInstance3D" parent="Agua" unique_id=1399072194]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_l4mha")
 
-[node name="Agua_-128_-128" type="MeshInstance3D" parent="Agua" unique_id=1877757609]
+[node name="Agua_-128_-128" type="MeshInstance3D" parent="Agua" unique_id=1265684990]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_p116g")
 
-[node name="Agua_0_-128" type="MeshInstance3D" parent="Agua" unique_id=1395565217]
+[node name="Agua_0_-128" type="MeshInstance3D" parent="Agua" unique_id=1072492905]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_e735t")
 
-[node name="Agua_128_-128" type="MeshInstance3D" parent="Agua" unique_id=1200563989]
+[node name="Agua_128_-128" type="MeshInstance3D" parent="Agua" unique_id=679471519]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_mhhui")
 
-[node name="Agua_-256_0" type="MeshInstance3D" parent="Agua" unique_id=1343660677]
+[node name="Agua_-256_0" type="MeshInstance3D" parent="Agua" unique_id=824920101]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_gdq6o")
 
-[node name="Agua_-128_0" type="MeshInstance3D" parent="Agua" unique_id=772935128]
+[node name="Agua_-128_0" type="MeshInstance3D" parent="Agua" unique_id=1217884531]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_5nsgl")
 
-[node name="Agua_0_0" type="MeshInstance3D" parent="Agua" unique_id=137189620]
+[node name="Agua_0_0" type="MeshInstance3D" parent="Agua" unique_id=1329161701]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_l8mud")
 
-[node name="Agua_128_0" type="MeshInstance3D" parent="Agua" unique_id=1321560209]
+[node name="Agua_128_0" type="MeshInstance3D" parent="Agua" unique_id=313360807]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_nmy7p")
 
-[node name="Agua_-256_128" type="MeshInstance3D" parent="Agua" unique_id=56692717]
+[node name="Agua_-256_128" type="MeshInstance3D" parent="Agua" unique_id=1694195070]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_sgavq")
 
-[node name="Agua_-128_128" type="MeshInstance3D" parent="Agua" unique_id=1782104274]
+[node name="Agua_-128_128" type="MeshInstance3D" parent="Agua" unique_id=1473912031]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_stcao")
 
-[node name="Agua_0_128" type="MeshInstance3D" parent="Agua" unique_id=581188486]
+[node name="Agua_0_128" type="MeshInstance3D" parent="Agua" unique_id=119206422]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_0e5w5")
 
-[node name="Agua_128_128" type="MeshInstance3D" parent="Agua" unique_id=421505312]
+[node name="Agua_128_128" type="MeshInstance3D" parent="Agua" unique_id=800409024]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_nwvi5")
 
-[node name="Fauna" type="Node3D" parent="." unique_id=182215394]
+[node name="Fauna" type="Node3D" parent="." unique_id=1762909150]
 script = ExtResource("8_hfbns")
 herds = Array[Dictionary]([{
 "at": Vector2(60, 40),
@@ -351,77 +351,77 @@ flocks = PackedVector2Array(69.11248, 36.97962, 67.452324, 46.051685, -70.79324,
 meadows = PackedVector3Array(60, 40, 16, -60, -10, 18, 40, -140, 14, -90, 90, 16)
 damp = PackedVector2Array(60, 40, -60, -10, 40, -140, -90, 90)
 
-[node name="Navegacion0" type="NavigationRegion3D" parent="." unique_id=1775161410]
+[node name="Navegacion0" type="NavigationRegion3D" parent="." unique_id=2043490888]
 navigation_mesh = ExtResource("9_q0nxe")
 use_edge_connections = false
 
-[node name="Navegacion1" type="NavigationRegion3D" parent="." unique_id=1195582193]
+[node name="Navegacion1" type="NavigationRegion3D" parent="." unique_id=836416546]
 navigation_mesh = ExtResource("10_ioq4g")
 use_edge_connections = false
 
-[node name="Navegacion2" type="NavigationRegion3D" parent="." unique_id=571088877]
+[node name="Navegacion2" type="NavigationRegion3D" parent="." unique_id=1503937126]
 navigation_mesh = ExtResource("11_1bthm")
 use_edge_connections = false
 
-[node name="Navegacion3" type="NavigationRegion3D" parent="." unique_id=1180356563]
+[node name="Navegacion3" type="NavigationRegion3D" parent="." unique_id=1479623170]
 navigation_mesh = ExtResource("12_57oes")
 use_edge_connections = false
 
-[node name="Navegacion4" type="NavigationRegion3D" parent="." unique_id=70030257]
+[node name="Navegacion4" type="NavigationRegion3D" parent="." unique_id=1708329038]
 navigation_mesh = ExtResource("13_lnjjt")
 
-[node name="MarjalPalafitos" parent="." unique_id=1997016359 instance=ExtResource("14_m3o6n")]
+[node name="MarjalPalafitos" parent="." unique_id=1305042396 instance=ExtResource("14_m3o6n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 7.8570895, 150)
 
-[node name="MarjalArbolMadre" parent="." unique_id=1424049835 instance=ExtResource("15_svtby")]
+[node name="MarjalArbolMadre" parent="." unique_id=361267662 instance=ExtResource("15_svtby")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.342201, -130)
 
-[node name="MarjalEco1" parent="." unique_id=1605317504 instance=ExtResource("16_ywyay")]
+[node name="MarjalEco1" parent="." unique_id=915711913 instance=ExtResource("16_ywyay")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 8.483534, 40)
 
-[node name="MarjalEco2" parent="." unique_id=1851956239 instance=ExtResource("17_mxrle")]
+[node name="MarjalEco2" parent="." unique_id=1819252057 instance=ExtResource("17_mxrle")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 8.35836, -20)
 
-[node name="MarjalEco3" parent="." unique_id=1773476355 instance=ExtResource("18_f2c88")]
+[node name="MarjalEco3" parent="." unique_id=612955750 instance=ExtResource("18_f2c88")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 12.316355, -120)
 
-[node name="MarjalCapilla" parent="." unique_id=593318961 instance=ExtResource("19_7hs22")]
+[node name="MarjalCapilla" parent="." unique_id=1831722299 instance=ExtResource("19_7hs22")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 7.7793317, -150)
 
-[node name="MarjalAlambique" parent="." unique_id=860401672 instance=ExtResource("20_t5ocy")]
+[node name="MarjalAlambique" parent="." unique_id=1151990861 instance=ExtResource("20_t5ocy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 8.527397, 120)
 
-[node name="MarjalOsario" parent="." unique_id=1897413538 instance=ExtResource("21_xhuil")]
+[node name="MarjalOsario" parent="." unique_id=1731096577 instance=ExtResource("21_xhuil")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182, 7.993182, 46)
 
-[node name="MarjalBarcas" parent="." unique_id=2022657356 instance=ExtResource("22_1c3ke")]
+[node name="MarjalBarcas" parent="." unique_id=941655616 instance=ExtResource("22_1c3ke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 8.21, 30)
 
-[node name="MarjalHongal" parent="." unique_id=1570075902 instance=ExtResource("23_hkk0k")]
+[node name="MarjalHongal" parent="." unique_id=1184987894 instance=ExtResource("23_hkk0k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -170, 8.519555, -62)
 
-[node name="MarjalCampanario" parent="." unique_id=1208816478 instance=ExtResource("24_nuf0v")]
+[node name="MarjalCampanario" parent="." unique_id=1320890555 instance=ExtResource("24_nuf0v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 7.727383, 84)
 
-[node name="MarjalRaizHueca" parent="." unique_id=1382100302 instance=ExtResource("25_hqd4x")]
+[node name="MarjalRaizHueca" parent="." unique_id=719469437 instance=ExtResource("25_hqd4x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112, 8.474308, 152)
 
-[node name="MarjalPescadores" parent="." unique_id=1315644406 instance=ExtResource("26_flahn")]
+[node name="MarjalPescadores" parent="." unique_id=1880205850 instance=ExtResource("26_flahn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 8.376242, -80)
 
-[node name="MarjalLloronas" parent="." unique_id=635013132 instance=ExtResource("27_nfd0v")]
+[node name="MarjalLloronas" parent="." unique_id=157618264 instance=ExtResource("27_nfd0v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 8.48786, -62)
 
-[node name="MarjalFaroFatuo" parent="." unique_id=1589387725 instance=ExtResource("28_asmok")]
+[node name="MarjalFaroFatuo" parent="." unique_id=1835570642 instance=ExtResource("28_asmok")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 9.827519, -186)
 
-[node name="MarjalPaso" parent="." unique_id=2108828648 instance=ExtResource("29_jw0td")]
+[node name="MarjalPaso" parent="." unique_id=95243431 instance=ExtResource("29_jw0td")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 232, 15.994357, 14)
 
-[node name="MarjalCaminos" parent="." unique_id=1677496599 instance=ExtResource("30_sf8xg")]
+[node name="MarjalCaminos" parent="." unique_id=544130492 instance=ExtResource("30_sf8xg")]
 
-[node name="MarjalAguas" parent="." unique_id=1925494132 instance=ExtResource("31_in8fq")]
+[node name="MarjalAguas" parent="." unique_id=767302687 instance=ExtResource("31_in8fq")]
 
-[node name="PatrullasMarjal" parent="." unique_id=700619862 instance=ExtResource("32_1xnjp")]
+[node name="PatrullasMarjal" parent="." unique_id=781804282 instance=ExtResource("32_1xnjp")]
 
-[node name="PuentesMarjal" parent="." unique_id=1817837216 instance=ExtResource("33_4lhs3")]
+[node name="PuentesMarjal" parent="." unique_id=859466973 instance=ExtResource("33_4lhs3")]

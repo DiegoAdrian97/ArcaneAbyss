@@ -6,29 +6,29 @@
 [ext_resource type="Script" path="res://src/world/interact/shrine.gd" id="4_jh83c"]
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="5_1a11j"]
 
-[node name="CordilleraPaso" type="Node3D" unique_id=1199798595]
+[node name="CordilleraPaso" type="Node3D" unique_id=36509090]
 
 [node name="cartel" parent="." unique_id=1767849457 instance=ExtResource("1_u3ymp")]
 transform = Transform3D(0.3417431, 0, 0.9397934, 0, 1, 0, -0.9397934, 0, 0.3417431, -4, -0.75829124, 8)
 
-[node name="Farol" type="Node3D" parent="." unique_id=2108517040]
+[node name="Farol" type="Node3D" parent="." unique_id=944862679]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.90078354, -8)
 script = ExtResource("2_86gdy")
 
-[node name="Farol2" type="Node3D" parent="." unique_id=549288212]
+[node name="Farol2" type="Node3D" parent="." unique_id=1119817861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.43614006, 8)
 script = ExtResource("2_86gdy")
 
 [node name="arco_hielo" parent="." unique_id=2125960039 instance=ExtResource("3_gwdxp")]
 transform = Transform3D(-0.39433244, 0, 1.0802786, 0, 1.15, 0, -1.0802786, 0, -0.39433244, 10, -0.33654594, 4)
 
-[node name="santuario_paso" type="Area3D" parent="." unique_id=34665245]
+[node name="santuario_paso" type="Area3D" parent="." unique_id=234116349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -2.442175, 10)
 script = ExtResource("4_jh83c")
 shrine_name = "Santuario del Paso"
 uid = &"cordillera/santuario_paso"
 
-[node name="Zona_paso_cordillera" type="Area3D" parent="." unique_id=1905372388]
+[node name="Zona_paso_cordillera" type="Area3D" parent="." unique_id=1560742885]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("5_1a11j")
 reach_id = &"paso_cordillera"

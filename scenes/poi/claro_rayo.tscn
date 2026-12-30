@@ -5,33 +5,33 @@
 [ext_resource type="Script" path="res://src/world/build/siege.gd" id="3_b4b5w"]
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="4_me1hq"]
 
-[node name="ClaroRayo" type="Node3D" unique_id=1301437010]
+[node name="ClaroRayo" type="Node3D" unique_id=235852134]
 
 [node name="piso_circular" parent="." unique_id=724619743 instance=ExtResource("1_g00sy")]
 transform = Transform3D(0.76426923, 0, 0.23641618, 0, 0.8, 0, -0.23641618, 0, 0.76426923, 0, -0.05000019, 0)
 
-[node name="mastil_rayo_1" type="Area3D" parent="." unique_id=526522025]
+[node name="mastil_rayo_1" type="Area3D" parent="." unique_id=1062296234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5818634, -0.18645573, 3.5956879)
 script = ExtResource("2_xqkbh")
 look = "mastil"
 uid = &"valle/mastil_rayo_1"
 quest_id = &"mastil_rayo"
 
-[node name="mastil_rayo_2" type="Area3D" parent="." unique_id=764634120]
+[node name="mastil_rayo_2" type="Area3D" parent="." unique_id=1152270863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.404892, -0.26151085, 3.9022217)
 script = ExtResource("2_xqkbh")
 look = "mastil"
 uid = &"valle/mastil_rayo_2"
 quest_id = &"mastil_rayo"
 
-[node name="mastil_rayo_3" type="Area3D" parent="." unique_id=25384104]
+[node name="mastil_rayo_3" type="Area3D" parent="." unique_id=91908109]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17697144, 0.35422134, -7.4979095)
 script = ExtResource("2_xqkbh")
 look = "mastil"
 uid = &"valle/mastil_rayo_3"
 quest_id = &"mastil_rayo"
 
-[node name="tormenta_centro" type="Area3D" parent="." unique_id=1185910115]
+[node name="tormenta_centro" type="Area3D" parent="." unique_id=2086887383]
 script = ExtResource("3_b4b5w")
 waves = [["hechicero", "acechador", "acechador"], ["espectro", "hechicero", "hechicero"]]
 level = 11
@@ -39,7 +39,7 @@ ring = 11.0
 uid = &"valle/tormenta_centro"
 quest_id = &"tormenta_centro"
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1563435938 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=202270603 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.999999, 0)
 light_color = Color(0.6, 0.55, 1, 1)
 light_energy = 1.4
@@ -48,7 +48,7 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="Zona_claro_rayo" type="Area3D" parent="." unique_id=1212486887]
+[node name="Zona_claro_rayo" type="Area3D" parent="." unique_id=480350199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("4_me1hq")
 reach_id = &"claro_rayo"

@@ -1,11 +1,17 @@
 extends Node
 ## Canal aislado de presencia. Nunca recibe recursos, partidas ni objetos de inventario.
+## Para entrar hay que probar que se conocen el código de la sala y la contraseña; ninguno de los dos viaja por la red.
 signal changed
 signal message(id: int, line: String)
 signal marker(id: int, point: Vector3, zone: String)
 
-const VERSION := "0.13.1-combat-4"
+signal dropped ## se cortó sin que nadie se fuera: conviene volver a entrar
+signal ended ## el anfitrión cerró la sala o nos sacó
+signal notice(line: String)
+
+const VERSION := "coop-5" # subirlo cuando cambien los mensajes: Windows y Mac se entienden si coincide
 const PORT := 27481
+const Keys := preload("res://src/multiplayer/invite.gd")
 var members := {}
 var poses := {}
 var status := "Sin conexión"
@@ -16,6 +22,21 @@ var deadline := 0
 var pending := {}
 var rates := {}
 var serial := 0
+var password := ""
+var code := ""
+var seats := 4
+var locked := false
+var token := "" ## con esto se recupera el lugar después de un corte
+var refused := "" ## por qué el anfitrión dijo que no
+var viewing_before := false
+var _tokens := {} ## id -> token
+var _saved := {} ## token -> {name, until}: lugares guardados a quien se le cortó
+var _banned := {}
+var _strikes := {} ## dirección -> [fallos, hasta]
+var _mine: PackedByteArray
+var _trusted := false
+var _bye := false
+const KEEP_SEAT := 130000
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
@@ -33,12 +54,71 @@ func _failed() -> void:
 	stop("No se pudo conectar al anfitrión")
 
 func _lost() -> void:
-	stop("El anfitrión cerró la sesión")
+	var inside := local_id > 1
+	local_id = 0 # no hay a quién despedir
+	viewing_before = viewing
+	if refused != "":
+		stop(refused)
+	elif _bye or not inside:
+		stop("El anfitrión cerró la sala" if _bye else "No se pudo conectar al anfitrión")
+	else:
+		stop("Se cortó la conexión")
+		dropped.emit()
+		return
+	if inside:
+		ended.emit()
+
+## Irse avisando: el anfitrión cierra la sala para todos, el invitado libera su lugar.
+func _farewell() -> bool:
+	if local_id == 0 or peer.get_connection_status() != MultiplayerPeer.CONNECTION_CONNECTED:
+		return false
+	for id: int in (members.keys() if local_id == 1 else [1]):
+		if id != local_id and _alive(id):
+			if local_id == 1:
+				_closing.rpc_id(id)
+			else:
+				_leaving.rpc_id(1)
+			peer.get_peer(id).peer_disconnect_later()
+	return true
+
+## El saludo de despedida tarda un ida y vuelta: esa conexión se atiende un momento más y recién ahí se cierra.
+var _old: Array = []
+
+func _bury(now: int) -> void:
+	for row: Array in _old.duplicate():
+		var p: ENetMultiplayerPeer = row[0]
+		if now > row[1] or p.get_connection_status() == MultiplayerPeer.CONNECTION_DISCONNECTED:
+			p.close()
+			_old.erase(row)
+		else:
+			p.poll()
+
+func _exit_tree() -> void:
+	for row: Array in _old:
+		row[0].close()
+
+func _alive(id: int) -> bool:
+	var p := peer.get_peer(id) if peer else null
+	return p != null and p.get_state() == ENetPacketPeer.STATE_CONNECTED
+
+@rpc("authority","call_remote","reliable")
+func _closing() -> void:
+	_bye = true
+
+@rpc("any_peer","call_remote","reliable")
+func _leaving() -> void:
+	var id := multiplayer.get_remote_sender_id()
+	if local_id == 1:
+		_tokens.erase(id)
 
 func stop(reason := "Sin conexión") -> void:
 	if peer:
+		var waiting := _farewell()
 		multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
-		peer.close()
+		if waiting:
+			_old.append([peer, Time.get_ticks_msec() + 700])
+		else:
+			peer.close()
 		peer = null
 	local_id = 0
 	members.clear()
@@ -54,17 +134,30 @@ func stop(reason := "Sin conexión") -> void:
 	rates.clear()
 	serial = 0
 	deadline = 0
+	_tokens.clear()
+	_saved.clear()
+	_banned.clear()
+	_strikes.clear()
+	_trusted = false
+	_bye = false
+	_mine = PackedByteArray()
+	locked = false
 	status = reason
 	changed.emit()
 
-func start(address: String, data: Dictionary, hosting: bool, port := PORT) -> Error:
+func start(address: String, data: Dictionary, hosting: bool, port := PORT, room := {}) -> Error:
 	stop()
+	password = String(room.get("password",""))
+	code = String(room.get("code",""))
+	seats = clampi(int(room.get("seats",4)),2,4)
+	token = String(room.get("token",""))
+	refused = ""
 	profile = data.duplicate(true)
 	if not _valid(profile) or (not hosting and not address.strip_edges().is_valid_ip_address()):
 		stop("Revisá la IP y el personaje")
 		return ERR_INVALID_PARAMETER
 	peer = ENetMultiplayerPeer.new()
-	var err := peer.create_server(port, 3) if hosting else peer.create_client(address.strip_edges(),port)
+	var err := peer.create_server(port, 8) if hosting else peer.create_client(address.strip_edges(),port,0,0,0,int(room.get("local",0)))
 	if err != OK:
 		stop("Error de red: " + error_string(err))
 		return err
@@ -75,7 +168,7 @@ func start(address: String, data: Dictionary, hosting: bool, port := PORT) -> Er
 		status = "Anfitrión · UDP %d" % port
 	else:
 		status = "Conectando…"
-		deadline = Time.get_ticks_msec() + 10000
+		deadline = Time.get_ticks_msec() + int(float(room.get("wait",10.0)) * 1000.0)
 	changed.emit()
 	return OK
 
@@ -92,49 +185,193 @@ func _valid(d: Dictionary) -> bool:
 
 func _process(_delta: float) -> void:
 	var now := Time.get_ticks_msec()
+	_bury(now)
 	if deadline and now > deadline:
 		stop("Sin respuesta. Revisá versión, dirección y cupo.")
 	for id: int in pending.keys():
 		if pending[id] < now:
 			pending.erase(id)
 			peer.disconnect_peer(id)
+	for seat: String in _saved.keys():
+		if _saved[seat].until < now:
+			_saved.erase(seat)
 
 func _connected(id: int) -> void:
+	var p := peer.get_peer(id)
+	if p:
+		p.set_timeout(0, 5000, 12000) # un corte se nota en segundos, no en medio minuto
 	if local_id == 1:
+		var nonce := Crypto.new().generate_random_bytes(16)
 		pending[id] = Time.get_ticks_msec() + 6000
+		_nonces[id] = nonce
+		_challenge.rpc_id(id, VERSION, nonce)
+
+var _nonces := {}
 
 func _joined() -> void:
-	_hello.rpc_id(1, VERSION, profile)
+	pass # el anfitrión habla primero
+
+## Con código, código y contraseña. Por IP no hay código: alcanza la contraseña, o estar en la misma casa si no hay.
+func _secret(with_code: bool) -> String:
+	return "%s|%s" % [code if with_code else "", password]
+
+@rpc("authority","call_remote","reliable")
+func _challenge(version: String, nonce: PackedByteArray) -> void:
+	if local_id != 0 or _trusted or nonce.size() != 16:
+		return
+	if version != VERSION:
+		refused = "El anfitrión tiene otra versión del juego"
+		stop(refused)
+		return
+	_mine = Crypto.new().generate_random_bytes(16)
+	_hello.rpc_id(1, VERSION, profile, _mine, Keys.proof(_secret(true), nonce + _mine, "invitado"), Keys.seat(token, nonce + _mine))
 
 @rpc("any_peer","call_remote","reliable")
-func _hello(version: String, data: Dictionary) -> void:
+func _hello(version: String, data: Dictionary, theirs: PackedByteArray, proof: PackedByteArray, place: PackedByteArray) -> void:
 	var id := multiplayer.get_remote_sender_id()
 	if local_id != 1 or not pending.erase(id):
 		return
-	if version != VERSION or not _valid(data) or members.size() >= 4:
-		peer.disconnect_peer(id)
-		return
+	var nonce: PackedByteArray = _nonces.get(id, PackedByteArray())
+	_nonces.erase(id)
+	var where := _address(id)
+	var strikes: Array = _strikes.get(where, [0, 0])
+	if version != VERSION:
+		return _refuse(id, "El anfitrión tiene otra versión del juego")
+	var known := func(seats_: Array) -> String: # el lugar se prueba, no se manda
+		for s: String in seats_:
+			if Keys.same(place, Keys.seat(s, nonce + theirs)):
+				return s
+		return ""
+	var seat: String = known.call(_saved.keys() + _tokens.values())
+	if seat == "" and strikes[0] >= 5 and Time.get_ticks_msec() < strikes[1]:
+		return _refuse(id, "Demasiados intentos. Probá en un minuto.")
+	if theirs.size() != 16 or nonce.is_empty():
+		return _refuse(id, "Pedido inválido")
+	var by_code := Keys.same(proof, Keys.proof(_secret(true), nonce + theirs, "invitado"))
+	var by_ip := code != "" and Keys.same(proof, Keys.proof(_secret(false), nonce + theirs, "invitado")) \
+			and (password != "" or preload("res://src/multiplayer/link.gd").home(peer.get_peer(id).get_remote_address()))
+	if not by_code and not by_ip:
+		_strikes[where] = [strikes[0] + 1 if Time.get_ticks_msec() < strikes[1] else 1, Time.get_ticks_msec() + 60000]
+		return _refuse(id, "Contraseña incorrecta" if password != "" else "Hace falta el código de invitación")
+	if not _valid(data):
+		return _refuse(id, "Personaje inválido")
+	if known.call(_banned.keys()) != "":
+		return _refuse(id, "El anfitrión te sacó de la sala")
+	for s: String in _saved: # se le cerró el juego: perdió la prueba, pero sabe entrar y se llama igual
+		if seat == "" and _saved[s].name == data.name:
+			seat = s
+	var back := seat != ""
+	if back:
+		for old: int in _tokens.keys(): # el corte todavía no se había notado de este lado
+			if _tokens[old] == seat:
+				_tokens.erase(old)
+				members.erase(old)
+				_forget(old)
+				peer.disconnect_peer(old)
+		_saved.erase(seat)
+	elif locked:
+		return _refuse(id, "La sala está cerrada")
+	elif members.size() + _saved.size() >= seats:
+		return _refuse(id, "La sala está llena")
+	else:
+		seat = Crypto.new().generate_random_bytes(16).hex_encode()
+	_tokens[id] = seat
 	members[id] = data
+	_welcome.rpc_id(id, Keys.proof(_secret(by_code), theirs + nonce, "anfitrion"), nonce, seat)
+	_say_all("%s %s" % [data.name, "volvió" if back else "se unió"])
 	_publish()
 
-func _departed(id: int) -> void:
+func _address(id: int) -> String:
+	var p := peer.get_peer(id)
+	if not p:
+		return ""
+	var ip := p.get_remote_address()
+	return "%s:%d" % [ip, p.get_remote_port()] if ip.trim_prefix("::ffff:") == "127.0.0.1" else ip # por el camino largo todos llegan desde acá
+
+func _refuse(id: int, why: String) -> void:
+	_denied.rpc_id(id, why)
+	var p := peer.get_peer(id)
+	if p:
+		p.peer_disconnect_later()
+
+@rpc("authority","call_remote","reliable")
+func _denied(why: String) -> void:
+	if not _trusted:
+		refused = why.left(120)
+
+## El anfitrión también prueba que es el de la sala: si no, cualquiera podría hacerse pasar.
+@rpc("authority","call_remote","reliable")
+func _welcome(proof: PackedByteArray, nonce: PackedByteArray, seat: String) -> void:
+	if local_id != 0 or _mine.size() != 16 or not Keys.same(proof, Keys.proof(_secret(true), _mine + nonce, "anfitrion")):
+		refused = "Esa sala no es la del código"
+		stop(refused)
+		return
+	_trusted = true
+	token = seat.left(64)
+
+func kick(id: int) -> void:
+	if local_id != 1 or id == 1 or not members.has(id) or not _tokens.has(id):
+		return
+	_banned[_tokens[id]] = true
+	lock(true) # todavía tiene el código
+	notice.emit("La sala quedó cerrada para que no vuelva a entrar")
+	_tokens.erase(id)
+	_kicked.rpc_id(id)
+	peer.get_peer(id).peer_disconnect_later()
+
+@rpc("authority","call_remote","reliable")
+func _kicked() -> void:
+	refused = "El anfitrión te sacó de la sala"
+
+func lock(on: bool) -> void:
+	locked = on
+	changed.emit()
+
+func _say_all(line: String) -> void:
+	for id: int in members:
+		if id == 1:
+			notice.emit(line)
+		elif _alive(id):
+			_notice.rpc_id(id, line)
+
+@rpc("authority","call_remote","reliable")
+func _notice(line: String) -> void:
+	if _trusted:
+		notice.emit(line.left(120))
+
+func _forget(id: int) -> void:
 	request_ids.erase(id)
 	pose_time.erase(id)
 	viewers.erase(id)
 	pending.erase(id)
-	if local_id == 1 and members.erase(id):
-		poses.erase(id)
-		rates.erase(id)
-		_publish.call_deferred()
+	_nonces.erase(id)
+	poses.erase(id)
+	rates.erase(id)
+
+func _departed(id: int) -> void:
+	_forget(id)
+	if local_id != 1 or not members.has(id):
+		return
+	var who: String = members[id].name
+	members.erase(id)
+	if _tokens.has(id): # se cortó sin despedirse: se le guarda el lugar
+		_saved[_tokens[id]] = {"name": who, "until": Time.get_ticks_msec() + KEEP_SEAT}
+		_tokens.erase(id)
+		_say_all("%s perdió la conexión. Se le guarda el lugar." % who)
+	else:
+		_say_all("%s se fue" % who)
+	_publish.call_deferred()
 
 func _publish() -> void:
 	for id: int in members:
-		if id != 1 and peer and peer.get_peer(id) and peer.get_peer(id).get_state() == ENetPacketPeer.STATE_CONNECTED:
+		if id != 1 and _alive(id):
 			_roster.rpc_id(id,members)
 	changed.emit()
 
 @rpc("authority","call_remote","reliable")
 func _roster(data: Dictionary) -> void:
+	if not _trusted or not data.has(multiplayer.get_unique_id()):
+		return
 	local_id = multiplayer.get_unique_id()
 	deadline = 0
 	status = "Conectado"
@@ -245,6 +482,7 @@ var viewers := {}
 var viewing := false
 var last_frame := 0
 var frame_no := 0
+var far := func(_id: int) -> bool: return false
 
 func watch(on: bool) -> void:
 	if local_id <= 1:
@@ -267,6 +505,8 @@ func broadcast_world(region: String, center: Vector3, rows: Array) -> void:
 		return
 	frame_no += 1
 	for id: int in viewers:
+		if far.call(id) and frame_no % 3 != 0: # por el camino largo va la tercera parte
+			continue
 		if poses.has(id) and poses[id][1] == region and center.distance_squared_to(poses[id][2]) <= 1600.0:
 			_world.rpc_id(id,frame_no,region,center,rows)
 

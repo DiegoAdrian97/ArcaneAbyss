@@ -73,93 +73,93 @@ _surfaces = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_cwaaf"]
 size = Vector3(7.8, 3.64, 7.8)
 
-[node name="Tumulos" type="Node3D" unique_id=1234010884]
+[node name="Tumulos" type="Node3D" unique_id=583494615]
 
-[node name="Tumulo" type="MeshInstance3D" parent="." unique_id=1700660690]
+[node name="Tumulo" type="MeshInstance3D" parent="." unique_id=303664020]
 transform = Transform3D(0.7755658, 0, -0.6312667, 0, 1, 0, 0.6312667, 0, 0.7755658, -10, 0.13726902, -6)
 mesh = SubResource("ArrayMesh_ciqja")
 
 [node name="arco" parent="." unique_id=886316927 instance=ExtResource("1_tb0tm")]
 transform = Transform3D(-0.31898737, 0, -0.5316456, 0, 0.62, 0, 0.5316456, 0, -0.31898737, -5.582184, -0.25661182, -3.3493042)
 
-[node name="Solido" type="StaticBody3D" parent="." unique_id=785910458]
+[node name="Solido" type="StaticBody3D" parent="." unique_id=2104520597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -0.06273079, -6)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido" unique_id=1741404998]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido" unique_id=63472126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.96, 0)
 shape = SubResource("BoxShape3D_2wvru")
 
-[node name="Tumulo2" type="MeshInstance3D" parent="." unique_id=1424541979]
+[node name="Tumulo2" type="MeshInstance3D" parent="." unique_id=1526713087]
 transform = Transform3D(0.08749917, 0, -0.9961646, 0, 1, 0, 0.9961646, 0, 0.08749917, 9, 0.18850708, -9)
 mesh = SubResource("ArrayMesh_5dix8")
 
-[node name="arco2" parent="." unique_id=1679511174 instance=ExtResource("1_tb0tm")]
+[node name="arco2" parent="." unique_id=1568982680 instance=ExtResource("1_tb0tm")]
 transform = Transform3D(-0.4384062, 0, 0.4384062, 0, 0.62, 0, -0.4384062, 0, -0.4384062, 5.877411, -0.18289375, -5.877411)
 
-[node name="Solido2" type="StaticBody3D" parent="." unique_id=1459952595]
+[node name="Solido2" type="StaticBody3D" parent="." unique_id=1488554954]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.864014, -0.028337914, -7.956543)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido2" unique_id=1259006850]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido2" unique_id=81343362]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.68, 0)
 shape = SubResource("BoxShape3D_r5m2h")
 
-[node name="Tumulo3" type="MeshInstance3D" parent="." unique_id=1046510895]
+[node name="Tumulo3" type="MeshInstance3D" parent="." unique_id=2124741197]
 transform = Transform3D(0.96017027, 0, -0.2794155, 0, 1, 0, 0.2794155, 0, 0.96017027, 11, 0.22888565, 8)
 mesh = SubResource("ArrayMesh_ptyv7")
 
-[node name="arco3" parent="." unique_id=319511536 instance=ExtResource("1_tb0tm")]
+[node name="arco3" parent="." unique_id=1205498875 instance=ExtResource("1_tb0tm")]
 transform = Transform3D(0.36466643, 0, 0.5014164, 0, 0.62, 0, -0.5014164, 0, 0.36466643, 6.5357666, -0.16532612, 4.753296)
 
-[node name="Solido3" type="StaticBody3D" parent="." unique_id=125255603]
+[node name="Solido3" type="StaticBody3D" parent="." unique_id=1423976347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.96051, 0.028705897, 7.991333)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido3" unique_id=1462472236]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido3" unique_id=1769688954]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
 shape = SubResource("BoxShape3D_f8t0g")
 
-[node name="Tumulo4" type="MeshInstance3D" parent="." unique_id=2093029207]
+[node name="Tumulo4" type="MeshInstance3D" parent="." unique_id=207578985]
 transform = Transform3D(0.4685165, 0, -0.88345474, 0, 1, 0, 0.88345474, 0, 0.4685165, -8, 0.15350342, 10)
 mesh = SubResource("ArrayMesh_do6x5")
 
-[node name="arco4" parent="." unique_id=957566243 instance=ExtResource("1_tb0tm")]
+[node name="arco4" parent="." unique_id=990594011 instance=ExtResource("1_tb0tm")]
 transform = Transform3D(0.48413864, 0, -0.38731095, 0, 0.62, 0, 0.38731095, 0, 0.48413864, -5.011444, -0.25312805, 6.2643127)
 
-[node name="Solido4" type="StaticBody3D" parent="." unique_id=685018451]
+[node name="Solido4" type="StaticBody3D" parent="." unique_id=1013689906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -0.04649639, 10)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido4" unique_id=365766519]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solido4" unique_id=504932258]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, 0)
 shape = SubResource("BoxShape3D_cwaaf")
 
 [node name="menhir" parent="." unique_id=1899546477 instance=ExtResource("2_lxvvg")]
 transform = Transform3D(0.9097721, 0, 0.41510805, 0, 1, 0, -0.41510805, 0, 0.9097721, 4.9003296, 0.025406837, 0.99334717)
 
-[node name="menhir2" parent="." unique_id=2050234726 instance=ExtResource("2_lxvvg")]
+[node name="menhir2" parent="." unique_id=664489191 instance=ExtResource("2_lxvvg")]
 transform = Transform3D(-0.9793031, 0, -0.2023992, 0, 1, 0, 0.2023992, 0, -0.9793031, 2.7626648, 0.017494202, 4.16745)
 
-[node name="menhir3" parent="." unique_id=1297881922 instance=ExtResource("2_lxvvg")]
+[node name="menhir3" parent="." unique_id=1830175008 instance=ExtResource("2_lxvvg")]
 transform = Transform3D(-0.75285625, 0, -0.65818495, 0, 1, 0, 0.65818495, 0, -0.75285625, -0.99334717, -0.022675514, 4.9003296)
 
-[node name="menhir4" parent="." unique_id=1520530298 instance=ExtResource("2_lxvvg")]
+[node name="menhir4" parent="." unique_id=995901684 instance=ExtResource("2_lxvvg")]
 transform = Transform3D(-0.7218648, 0, 0.6920341, 0, 1, 0, -0.6920341, 0, -0.7218648, -4.16745, -0.07327747, 2.7626648)
 
-[node name="menhir5" parent="." unique_id=1748301934 instance=ExtResource("2_lxvvg")]
+[node name="menhir5" parent="." unique_id=922300134 instance=ExtResource("2_lxvvg")]
 transform = Transform3D(0.9989797, 0, -0.04516144, 0, 1, 0, 0.04516144, 0, 0.9989797, -4.9003296, -0.0740118, -0.99334717)
 
-[node name="menhir6" parent="." unique_id=502510030 instance=ExtResource("2_lxvvg")]
+[node name="menhir6" parent="." unique_id=61412814 instance=ExtResource("2_lxvvg")]
 transform = Transform3D(0.46802667, 0, 0.8837143, 0, 1, 0, -0.8837143, 0, 0.46802667, -2.7626648, 0.020816803, -4.16745)
 
-[node name="menhir7" parent="." unique_id=313920765 instance=ExtResource("2_lxvvg")]
+[node name="menhir7" parent="." unique_id=703408567 instance=ExtResource("2_lxvvg")]
 transform = Transform3D(0.9794446, 0, -0.20171314, 0, 1, 0, 0.20171314, 0, 0.9794446, 1.9825134, -0.005803354, -3.5593567)
 
-[node name="menhir8" parent="." unique_id=472647169 instance=ExtResource("2_lxvvg")]
+[node name="menhir8" parent="." unique_id=993272156 instance=ExtResource("2_lxvvg")]
 transform = Transform3D(0.1687994, 0, -0.9856504, 0, 1, 0, 0.9856504, 0, 0.1687994, 4.16745, 0.02276802, -2.7626648)
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1281197580 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=954502761 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6000004, 0)
 light_color = Color(0.45, 0.75, 1, 1)
 light_energy = 1.8
@@ -168,21 +168,21 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 18.0
 
-[node name="tumulos_cofre" type="Area3D" parent="." unique_id=407513359]
+[node name="tumulos_cofre" type="Area3D" parent="." unique_id=171267842]
 transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, 0, 0, 0)
 script = ExtResource("3_nmsn1")
 tier = "raro"
 level = 30
 uid = &"ciudad/tumulos_cofre"
 
-[node name="Zona_tumulos" type="Area3D" parent="." unique_id=235800650]
+[node name="Zona_tumulos" type="Area3D" parent="." unique_id=658302324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("4_mhx3p")
 reach_id = &"tumulos"
 size = Vector3(46, 12, 46)
 title = "Los Túmulos"
 
-[node name="Spawner_tumulos" type="Node3D" parent="." unique_id=1721149212]
+[node name="Spawner_tumulos" type="Node3D" parent="." unique_id=962521928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.0030565262, 4)
 script = ExtResource("5_uvmyj")
 spawner_id = &"ciudad/tumulos"

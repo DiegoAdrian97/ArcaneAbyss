@@ -1,5 +1,6 @@
+#!/bin/bash
 set -eu
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/../.."
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage/src/enemies"
@@ -159,8 +160,9 @@ cat > "$stage/test.tscn" <<'FIXTURE'
 [node name="Test" type="Node"]
 script = ExtResource("1")
 FIXTURE
+mkdir -p "$stage/src/multiplayer"; cp src/multiplayer/{invite,link,rendezvous}.gd "$stage/src/multiplayer/"
 cp src/multiplayer/party.gd src/multiplayer/world_view.gd "$stage/"
-. ./combat_fixture.sh
+. tests/coop/combat_fixture.sh
 cd "$stage"
 godot --headless --editor --quit > import.log 2>&1
 for n in host guest; do

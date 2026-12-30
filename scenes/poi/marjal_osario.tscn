@@ -40,180 +40,180 @@ size = Vector3(5.0151834, 0.22, 2.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_k1ucr"]
 size = Vector3(7.1216674, 0.22, 2.2)
 
-[node name="MarjalOsario" type="Node3D" unique_id=1897413538]
+[node name="MarjalOsario" type="Node3D" unique_id=1731096577]
 
-[node name="puente_tramo" type="Node3D" parent="." unique_id=1336316549]
+[node name="puente_tramo" type="Node3D" parent="." unique_id=1167121875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.556818, -4)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo" unique_id=1152598136]
+[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo" unique_id=497449913]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo/StaticBody3D" unique_id=1027317302]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo/StaticBody3D" unique_id=553044535]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 shape = SubResource("BoxShape3D_qpgoh")
 
 [node name="tablado2" parent="puente_tramo" unique_id=670648946 instance=ExtResource("1_xx13a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
 
-[node name="tablado3" parent="puente_tramo" unique_id=1286159716 instance=ExtResource("1_xx13a")]
+[node name="tablado3" parent="puente_tramo" unique_id=1945262166 instance=ExtResource("1_xx13a")]
 
-[node name="tablado4" parent="puente_tramo" unique_id=588533216 instance=ExtResource("1_xx13a")]
+[node name="tablado4" parent="puente_tramo" unique_id=215403249 instance=ExtResource("1_xx13a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
 
-[node name="puente_tramo2" type="Node3D" parent="." unique_id=2057039187]
+[node name="puente_tramo2" type="Node3D" parent="." unique_id=2056497898]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.556818, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo2" unique_id=868412209]
+[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo2" unique_id=1883580484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo2/StaticBody3D" unique_id=108040708]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo2/StaticBody3D" unique_id=1583005242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 shape = SubResource("BoxShape3D_8nr65")
 
-[node name="tablado2" parent="puente_tramo2" unique_id=149306921 instance=ExtResource("1_xx13a")]
+[node name="tablado2" parent="puente_tramo2" unique_id=1798117085 instance=ExtResource("1_xx13a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
 
-[node name="tablado3" parent="puente_tramo2" unique_id=601951581 instance=ExtResource("1_xx13a")]
+[node name="tablado3" parent="puente_tramo2" unique_id=347256750 instance=ExtResource("1_xx13a")]
 
-[node name="tablado4" parent="puente_tramo2" unique_id=1766366979 instance=ExtResource("1_xx13a")]
+[node name="tablado4" parent="puente_tramo2" unique_id=1229464235 instance=ExtResource("1_xx13a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
 
-[node name="puente_tramo3" type="Node3D" parent="." unique_id=917068897]
+[node name="puente_tramo3" type="Node3D" parent="." unique_id=1100361695]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.556818, 4)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo3" unique_id=272929014]
+[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo3" unique_id=1097601926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo3/StaticBody3D" unique_id=1594325210]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo3/StaticBody3D" unique_id=523162178]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 shape = SubResource("BoxShape3D_7dui0")
 
-[node name="tablado2" parent="puente_tramo3" unique_id=12248579 instance=ExtResource("1_xx13a")]
+[node name="tablado2" parent="puente_tramo3" unique_id=1169269619 instance=ExtResource("1_xx13a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
 
-[node name="tablado3" parent="puente_tramo3" unique_id=436127952 instance=ExtResource("1_xx13a")]
+[node name="tablado3" parent="puente_tramo3" unique_id=1994535455 instance=ExtResource("1_xx13a")]
 
-[node name="tablado4" parent="puente_tramo3" unique_id=1278716891 instance=ExtResource("1_xx13a")]
+[node name="tablado4" parent="puente_tramo3" unique_id=1334000502 instance=ExtResource("1_xx13a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
 
 [node name="puente_pilote" parent="." unique_id=1122034848 instance=ExtResource("2_pryqa")]
 transform = Transform3D(-0.8181955, 0, 0.57494, 0, 1.6485007, 0, -0.57494, 0, -0.8181955, -5.399994, -1.2916827, -5.4000015)
 
-[node name="puente_pilote2" parent="." unique_id=1318143715 instance=ExtResource("2_pryqa")]
+[node name="puente_pilote2" parent="." unique_id=255863687 instance=ExtResource("2_pryqa")]
 transform = Transform3D(-0.40564993, 0, -0.9140285, 0, 0.59694356, 0, 0.9140285, 0, -0.40564993, -5.399994, -0.24012566, 5.4000015)
 
-[node name="puente_pilote3" parent="." unique_id=1595238046 instance=ExtResource("2_pryqa")]
+[node name="puente_pilote3" parent="." unique_id=1665282392 instance=ExtResource("2_pryqa")]
 transform = Transform3D(-0.26231837, 0, 0.9649814, 0, 0.42696893, 0, -0.9649814, 0, -0.26231837, 5.399994, -0.07015133, -5.4000015)
 
-[node name="puente_tramo4" type="Node3D" parent="." unique_id=1011956747]
+[node name="puente_tramo4" type="Node3D" parent="." unique_id=2090586936]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.556818, 4)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo4" unique_id=1852631280]
+[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo4" unique_id=1448406839]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo4/StaticBody3D" unique_id=821154808]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo4/StaticBody3D" unique_id=1740023521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 shape = SubResource("BoxShape3D_ie3wq")
 
-[node name="tablado2" parent="puente_tramo4" unique_id=1463672661 instance=ExtResource("1_xx13a")]
+[node name="tablado2" parent="puente_tramo4" unique_id=951514682 instance=ExtResource("1_xx13a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
 
-[node name="tablado3" parent="puente_tramo4" unique_id=15715460 instance=ExtResource("1_xx13a")]
+[node name="tablado3" parent="puente_tramo4" unique_id=1134644537 instance=ExtResource("1_xx13a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
 
-[node name="puente_tramo5" type="Node3D" parent="." unique_id=184608880]
+[node name="puente_tramo5" type="Node3D" parent="." unique_id=1437196460]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.556818, 8)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo5" unique_id=607116907]
+[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo5" unique_id=1729283438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo5/StaticBody3D" unique_id=520861513]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo5/StaticBody3D" unique_id=31900900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 shape = SubResource("BoxShape3D_g38lb")
 
-[node name="tablado2" parent="puente_tramo5" unique_id=2047397039 instance=ExtResource("1_xx13a")]
+[node name="tablado2" parent="puente_tramo5" unique_id=32836632 instance=ExtResource("1_xx13a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
 
-[node name="tablado3" parent="puente_tramo5" unique_id=1299516318 instance=ExtResource("1_xx13a")]
+[node name="tablado3" parent="puente_tramo5" unique_id=1192890915 instance=ExtResource("1_xx13a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
 
-[node name="puente_tramo6" type="Node3D" parent="." unique_id=1330464621]
+[node name="puente_tramo6" type="Node3D" parent="." unique_id=1096960163]
 transform = Transform3D(-0.24253564, 0, -0.97014254, 0, 1.0000001, 0, 0.97014254, 0, -0.24253564, 3, 0.556818, -8)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo6" unique_id=334112836]
+[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo6" unique_id=159515275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo6/StaticBody3D" unique_id=794381119]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo6/StaticBody3D" unique_id=1542861186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 shape = SubResource("BoxShape3D_qijqi")
 
 [node name="pasarela2" parent="puente_tramo6" unique_id=69761889 instance=ExtResource("3_iuvg6")]
 transform = Transform3D(1.0307764, 0, 0, 0, 1, 0, 0, 0, 1, -2.0615528, 0, 0)
 
-[node name="pasarela3" parent="puente_tramo6" unique_id=116581277 instance=ExtResource("3_iuvg6")]
+[node name="pasarela3" parent="puente_tramo6" unique_id=1234194947 instance=ExtResource("3_iuvg6")]
 transform = Transform3D(1.0307764, 0, 0, 0, 1, 0, 0, 0, 1, 2.0615528, 0, 0)
 
-[node name="puente_pilote4" parent="." unique_id=1692062859 instance=ExtResource("2_pryqa")]
+[node name="puente_pilote4" parent="." unique_id=30366188 instance=ExtResource("2_pryqa")]
 transform = Transform3D(0.15835579, 0, -0.9873821, 0, 0.80549896, 0, 0.9873821, 0, 0.15835579, 4, -0.44868135, -12)
 
-[node name="puente_pilote5" parent="." unique_id=237036181 instance=ExtResource("2_pryqa")]
+[node name="puente_pilote5" parent="." unique_id=1104451048 instance=ExtResource("2_pryqa")]
 transform = Transform3D(0.7558924, 0, 0.65469587, 0, 1.2738947, 0, -0.65469587, 0, 0.7558924, 3, -0.91707706, -8)
 
-[node name="puente_pilote6" parent="." unique_id=15360901 instance=ExtResource("2_pryqa")]
+[node name="puente_pilote6" parent="." unique_id=1505963879 instance=ExtResource("2_pryqa")]
 transform = Transform3D(0.85292643, 0, 0.5220312, 0, 0.88676727, 0, -0.5220312, 0, 0.85292643, 2, -0.52994967, -4)
 
-[node name="puente_tramo7" type="Node3D" parent="." unique_id=1212001079]
+[node name="puente_tramo7" type="Node3D" parent="." unique_id=1103135534]
 transform = Transform3D(0.94868326, 0, -0.3162278, 0, 1, 0, 0.31622776, 0, 0.9486833, 7, 0.556818, 4)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo7" unique_id=1001884907]
+[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo7" unique_id=1431816118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo7/StaticBody3D" unique_id=1030846465]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo7/StaticBody3D" unique_id=1895568840]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 shape = SubResource("BoxShape3D_lba0l")
 
-[node name="pasarela2" parent="puente_tramo7" unique_id=1861983038 instance=ExtResource("3_iuvg6")]
+[node name="pasarela2" parent="puente_tramo7" unique_id=1183016412 instance=ExtResource("3_iuvg6")]
 transform = Transform3D(0.7905694, 0, 0, 0, 1, 0, 0, 0, 1, -1.5811388, 0, 0)
 
-[node name="pasarela3" parent="puente_tramo7" unique_id=371657908 instance=ExtResource("3_iuvg6")]
+[node name="pasarela3" parent="puente_tramo7" unique_id=503168699 instance=ExtResource("3_iuvg6")]
 transform = Transform3D(0.7905694, 0, 0, 0, 1, 0, 0, 0, 1, 1.5811388, 0, 0)
 
-[node name="puente_tramo8" type="Node3D" parent="." unique_id=1607471187]
+[node name="puente_tramo8" type="Node3D" parent="." unique_id=1928180918]
 transform = Transform3D(0, 0, 1, -0.077754796, 0.9969725, 0, -0.9969725, -0.077754796, 0, 4, 0.36184025, -14.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo8" unique_id=1053988311]
+[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo8" unique_id=84789543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo8/StaticBody3D" unique_id=833171188]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo8/StaticBody3D" unique_id=401868942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 shape = SubResource("BoxShape3D_hoc0g")
 
-[node name="pasarela2" parent="puente_tramo8" unique_id=740333554 instance=ExtResource("3_iuvg6")]
+[node name="pasarela2" parent="puente_tramo8" unique_id=810592760 instance=ExtResource("3_iuvg6")]
 transform = Transform3D(1.2537959, 0, 0, 0, 1, 0, 0, 0, 0.9166667, 0, 0, 0)
 
-[node name="puente_tramo9" type="Node3D" parent="." unique_id=873064170]
+[node name="puente_tramo9" type="Node3D" parent="." unique_id=1624563864]
 transform = Transform3D(-0.9829159, -0.18405536, 0, -0.18405536, 0.9829159, 0, 0, 0, -1, -9.5, -0.09857273, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo9" unique_id=1936704453]
+[node name="StaticBody3D" type="StaticBody3D" parent="puente_tramo9" unique_id=130550044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo9/StaticBody3D" unique_id=630008550]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="puente_tramo9/StaticBody3D" unique_id=847134376]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 shape = SubResource("BoxShape3D_k1ucr")
 
-[node name="pasarela2" parent="puente_tramo9" unique_id=832603950 instance=ExtResource("3_iuvg6")]
+[node name="pasarela2" parent="puente_tramo9" unique_id=1395502022 instance=ExtResource("3_iuvg6")]
 transform = Transform3D(0.8902084, 0, 0, 0, 1, 0, 0, 0, 0.9166667, -1.7804168, 0, 0)
 
-[node name="pasarela3" parent="puente_tramo9" unique_id=735741208 instance=ExtResource("3_iuvg6")]
+[node name="pasarela3" parent="puente_tramo9" unique_id=1529970904 instance=ExtResource("3_iuvg6")]
 transform = Transform3D(0.8902084, 0, 0, 0, 1, 0, 0, 0, 0.9166667, 1.7804168, 0, 0)
 
 [node name="puente_huesos" parent="." unique_id=40329977 instance=ExtResource("4_re1c2")]
@@ -222,7 +222,7 @@ transform = Transform3D(0.3764884, 0, 0.92642134, 0, 1, 0, -0.92642134, 0, 0.376
 [node name="puente_calaveras" parent="." unique_id=239930004 instance=ExtResource("5_ti66n")]
 transform = Transform3D(0.23230858, 0, 0.9726421, 0, 1, 0, -0.9726421, 0, 0.23230858, -3, 0.5568178, 4)
 
-[node name="puente_huesos2" parent="." unique_id=505405689 instance=ExtResource("4_re1c2")]
+[node name="puente_huesos2" parent="." unique_id=652316107 instance=ExtResource("4_re1c2")]
 transform = Transform3D(0.8173257, 0, -0.57617587, 0, 1, 0, 0.57617587, 0, 0.8173257, 4, 0.5568178, 4)
 
 [node name="puente_sarcofago" parent="." unique_id=1661762394 instance=ExtResource("6_jmga5")]
@@ -231,28 +231,28 @@ transform = Transform3D(0.4566088, 0, 0.8896676, 0, 1, 0, -0.8896676, 0, 0.45660
 [node name="puente_urna" parent="." unique_id=1437404746 instance=ExtResource("7_k2ac4")]
 transform = Transform3D(0.061433427, 0, 0.9981112, 0, 1, 0, -0.9981112, 0, 0.061433427, 4, 0.5568178, -4)
 
-[node name="puente_calaveras2" parent="." unique_id=1290587824 instance=ExtResource("5_ti66n")]
+[node name="puente_calaveras2" parent="." unique_id=1168501149 instance=ExtResource("5_ti66n")]
 transform = Transform3D(-0.9999372, 0, -0.01121101, 0, 1, 0, 0.01121101, 0, -0.9999372, 13, 0.5568178, 8)
 
 [node name="puente_costilla" parent="." unique_id=717901740 instance=ExtResource("8_e56sc")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.5, -0.39318228, 0)
 
-[node name="puente_costilla2" parent="." unique_id=1961820822 instance=ExtResource("8_e56sc")]
+[node name="puente_costilla2" parent="." unique_id=1779543211 instance=ExtResource("8_e56sc")]
 transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, 10.825317, -0.39318228, 6.25)
 
-[node name="puente_costilla3" parent="." unique_id=1791380894 instance=ExtResource("8_e56sc")]
+[node name="puente_costilla3" parent="." unique_id=1926212342 instance=ExtResource("8_e56sc")]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 6.25, -0.39318228, 10.825317)
 
-[node name="puente_costilla4" parent="." unique_id=144845917 instance=ExtResource("8_e56sc")]
+[node name="puente_costilla4" parent="." unique_id=885679623 instance=ExtResource("8_e56sc")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.39318228, 12.5)
 
-[node name="puente_costilla5" parent="." unique_id=27527878 instance=ExtResource("8_e56sc")]
+[node name="puente_costilla5" parent="." unique_id=1958002563 instance=ExtResource("8_e56sc")]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -6.25, -0.39318228, 10.825317)
 
-[node name="puente_costilla6" parent="." unique_id=1703372368 instance=ExtResource("8_e56sc")]
+[node name="puente_costilla6" parent="." unique_id=1813626573 instance=ExtResource("8_e56sc")]
 transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, 10.825317, -0.39318228, -6.250004)
 
-[node name="serpentin_osario" type="Area3D" parent="." unique_id=1152436335]
+[node name="serpentin_osario" type="Area3D" parent="." unique_id=1398694447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.556818, 3)
 script = ExtResource("9_v64h6")
 label = "Recuperar el serpentín"
@@ -260,14 +260,14 @@ look = "carga"
 uid = &"marjal/serpentin_osario"
 quest_id = &"serpentin_osario"
 
-[node name="osario_cofre" type="Area3D" parent="." unique_id=189563612]
+[node name="osario_cofre" type="Area3D" parent="." unique_id=716038043]
 transform = Transform3D(0.5403023, 0, -0.84147096, 0, 1, 0, 0.84147096, 0, 0.5403023, 13.5, 2.24471, 5.5)
 script = ExtResource("10_bp6kc")
 tier = "raro"
 level = 17
 uid = &"marjal/osario_cofre"
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=713626032 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1800405308 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
 light_color = Color(0.55, 1, 0.55, 1)
 light_energy = 2.0
@@ -276,14 +276,14 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 16.0
 
-[node name="Zona_osario_flotante" type="Area3D" parent="." unique_id=1708101226]
+[node name="Zona_osario_flotante" type="Area3D" parent="." unique_id=1073049525]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("11_vj1u1")
 reach_id = &"osario_flotante"
 size = Vector3(30, 10, 30)
 title = "Osario Flotante"
 
-[node name="Spawner_osario" type="Node3D" parent="." unique_id=2137112651]
+[node name="Spawner_osario" type="Node3D" parent="." unique_id=467005771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.7843342, 14)
 script = ExtResource("12_n4fvg")
 spawner_id = &"marjal/osario"

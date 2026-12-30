@@ -212,8 +212,8 @@ func brazier(parent: Node3D, x: float, z: float, dy: float = 0.0, color := Color
 		n.add_child(kit.solid(Vector3(0.8, 1.35, 0.8)), true)
 		return n
 	kit.piece(parent, ["brasero"], x, z, 0.0, make, 1.0, dy)
-	flame(parent, x, z, dy + 1.3)
-	kit.fire_light(parent, color, energy, 12.0, x, z, dy + 1.9)
+	flame(parent, x, z, dy + 1.1) # justo sobre las brasas
+	kit.fire_light(parent, color, energy, 12.0, x, z, dy + 1.7)
 
 
 func campfire(parent: Node3D, x: float, z: float) -> void:

@@ -212,23 +212,23 @@ billboard_mode = 3
 [sub_resource type="QuadMesh" id="QuadMesh_aeibk"]
 material = SubResource("StandardMaterial3D_i8njy")
 
-[node name="Carboneros" type="Node3D" unique_id=1947593067]
+[node name="Carboneros" type="Node3D" unique_id=510501667]
 
-[node name="Carbonera" type="Node3D" parent="." unique_id=1770350500]
+[node name="Carbonera" type="Node3D" parent="." unique_id=902124280]
 transform = Transform3D(-0.8568887, 0, 0.51550144, 0, 1, 0, -0.51550144, 0, -0.8568887, -7, 0.4442377, -5)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Carbonera" unique_id=1654033595]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Carbonera" unique_id=1199976388]
 mesh = SubResource("ArrayMesh_pkhqq")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Carbonera" unique_id=1656584467]
+[node name="StaticBody3D" type="StaticBody3D" parent="Carbonera" unique_id=361650735]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Carbonera/StaticBody3D" unique_id=199987478]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Carbonera/StaticBody3D" unique_id=148095410]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.17, 0)
 shape = SubResource("BoxShape3D_xdwyl")
 
-[node name="Humo" type="GPUParticles3D" parent="." unique_id=640071284]
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=814367670]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2.0442371, -5)
 cast_shadow = 0
 visibility_range_end = 320.0
@@ -239,22 +239,22 @@ visibility_aabb = AABB(-12, -2, -12, 24, 34, 24)
 process_material = SubResource("ParticleProcessMaterial_cfomg")
 draw_pass_1 = SubResource("QuadMesh_07ep1")
 
-[node name="Carbonera2" type="Node3D" parent="." unique_id=1384204827]
+[node name="Carbonera2" type="Node3D" parent="." unique_id=1071971739]
 transform = Transform3D(-0.58850116, 0, 0.80849636, 0, 1, 0, -0.80849636, 0, -0.58850116, 6.480667, 0.20911469, -9.420944)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Carbonera2" unique_id=1433721218]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Carbonera2" unique_id=1361641934]
 mesh = SubResource("ArrayMesh_4446i")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Carbonera2" unique_id=545790410]
+[node name="StaticBody3D" type="StaticBody3D" parent="Carbonera2" unique_id=81878369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Carbonera2/StaticBody3D" unique_id=40687798]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Carbonera2/StaticBody3D" unique_id=1173146228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99, 0)
 shape = SubResource("BoxShape3D_4trf1")
 
-[node name="Humo2" type="GPUParticles3D" parent="." unique_id=835565485]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6494961, -7)
+[node name="Humo2" type="GPUParticles3D" parent="." unique_id=2062488374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.480667, 1.8091141, -9.420944)
 cast_shadow = 0
 visibility_range_end = 320.0
 amount = 14
@@ -264,22 +264,22 @@ visibility_aabb = AABB(-12, -2, -12, 24, 34, 24)
 process_material = SubResource("ParticleProcessMaterial_8md3o")
 draw_pass_1 = SubResource("QuadMesh_xvfsb")
 
-[node name="Carbonera3" type="Node3D" parent="." unique_id=1632844855]
+[node name="Carbonera3" type="Node3D" parent="." unique_id=1728120245]
 transform = Transform3D(-0.7373938, 0, 0.67546314, 0, 1, 0, -0.67546314, 0, -0.7373938, -3.8598022, 0.4466404, -1.8852158)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Carbonera3" unique_id=828949289]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Carbonera3" unique_id=404795548]
 mesh = SubResource("ArrayMesh_vuvu8")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Carbonera3" unique_id=287353478]
+[node name="StaticBody3D" type="StaticBody3D" parent="Carbonera3" unique_id=409786770]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Carbonera3/StaticBody3D" unique_id=2135386322]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Carbonera3/StaticBody3D" unique_id=840514707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)
 shape = SubResource("BoxShape3D_d6cug")
 
-[node name="Humo3" type="GPUParticles3D" parent="." unique_id=1415142986]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.8093634, 7)
+[node name="Humo3" type="GPUParticles3D" parent="." unique_id=974625064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8598022, 2.04664, -1.8852158)
 cast_shadow = 0
 visibility_range_end = 320.0
 amount = 14
@@ -298,21 +298,21 @@ transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.980
 [node name="fogata" parent="." unique_id=1651407241 instance=ExtResource("3_scms6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3113098, 0.1229866, 0.07989502)
 
-[node name="Llama" type="Node3D" parent="." unique_id=1213830960]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.105358124, 0)
+[node name="Llama" type="Node3D" parent="." unique_id=16007634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3113098, 0.22298698, 0.07989502)
 script = ExtResource("4_iovis")
 size = 1.2
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1567108872]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.2053576, 0)
+[node name="Luz" type="OmniLight3D" parent="." unique_id=367853088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3113098, 1.3229864, 0.07989502)
 light_color = Color(1, 0.55, 0.22, 1)
 light_energy = 3.0
 omni_range = 14.0
 script = ExtResource("5_rb6hu")
 parpadeo = 0.14
 
-[node name="Humo4" type="GPUParticles3D" parent="." unique_id=1460828653]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.2053576, 0)
+[node name="Humo4" type="GPUParticles3D" parent="." unique_id=1937608019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3113098, 1.3229864, 0.07989502)
 cast_shadow = 0
 visibility_range_end = 320.0
 amount = 16
@@ -325,7 +325,7 @@ draw_pass_1 = SubResource("QuadMesh_aeibk")
 [node name="lena" parent="." unique_id=324538190 instance=ExtResource("6_6uxht")]
 transform = Transform3D(0.8615041, 0, 0.50775063, 0, 1, 0, -0.50775063, 0, 0.8615041, -9, 0.1717453, 1)
 
-[node name="lena2" parent="." unique_id=193150182 instance=ExtResource("6_6uxht")]
+[node name="lena2" parent="." unique_id=1357508309 instance=ExtResource("6_6uxht")]
 transform = Transform3D(-0.18136142, 0, -0.9834165, 0, 1, 0, 0.9834165, 0, -0.18136142, -8.399994, 0.1687622, 2.4000015)
 
 [node name="carro" parent="." unique_id=424173018 instance=ExtResource("7_dovy6")]
@@ -340,20 +340,20 @@ transform = Transform3D(0.98710066, 0, -0.16010068, 0, 1, 0, 0.16010068, 0, 0.98
 [node name="herramientas" parent="." unique_id=44096313 instance=ExtResource("10_hsm4p")]
 transform = Transform3D(0.8874088, 0, -0.46098328, 0, 1, 0, 0.46098328, 0, 0.8874088, -5, 0.15697575, 1.4000015)
 
-[node name="carboneros_cofre" type="Area3D" parent="." unique_id=1358290081]
+[node name="carboneros_cofre" type="Area3D" parent="." unique_id=1987391546]
 transform = Transform3D(-0.41614684, 0, -0.9092974, 0, 1, 0, 0.9092974, 0, -0.41614684, 10.5, 0.10230541, 6)
 script = ExtResource("11_o1fqn")
 level = 8
 uid = &"valle/carboneros_cofre"
 
-[node name="Zona_carboneros" type="Area3D" parent="." unique_id=278204233]
+[node name="Zona_carboneros" type="Area3D" parent="." unique_id=1761041073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("12_dtcn5")
 reach_id = &"carboneros"
 size = Vector3(34, 10, 34)
 title = "Las Carboneras"
 
-[node name="Spawner_carboneros" type="Node3D" parent="." unique_id=1715168648]
+[node name="Spawner_carboneros" type="Node3D" parent="." unique_id=207531212]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01782322, 2)
 script = ExtResource("13_3kkw5")
 spawner_id = &"valle/carboneros"

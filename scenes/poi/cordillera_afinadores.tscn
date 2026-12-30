@@ -10,7 +10,7 @@
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="8_oshqc"]
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="9_btst7"]
 
-[node name="CordilleraAfinadores" type="Node3D" unique_id=2029288890]
+[node name="CordilleraAfinadores" type="Node3D" unique_id=50718103]
 
 [node name="columna_a" parent="." unique_id=1307759211 instance=ExtResource("1_blaaa")]
 transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, -4, 1.9375153, -4)
@@ -27,14 +27,14 @@ transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.980
 [node name="arco" parent="." unique_id=886316927 instance=ExtResource("5_ciilu")]
 transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 0, 1.9739685, -8)
 
-[node name="regla_afinadores" type="Area3D" parent="." unique_id=558170868]
+[node name="regla_afinadores" type="Area3D" parent="." unique_id=1224409980]
 transform = Transform3D(0.7648422, 0, 0.64421767, 0, 1, 0, -0.64421767, 0, 0.7648422, -2.561203, -0.5644464, 0.45729065)
 script = ExtResource("6_8tldx")
 title = "Regla de los afinadores"
 text = "Un cristal por cada cosa que no queremos que caiga. El grave sostiene la nieve, el medio la roca, el agudo el cielo."
 uid = &"cordillera/regla_afinadores"
 
-[node name="secreto_afinadores" type="Area3D" parent="." unique_id=360580413]
+[node name="secreto_afinadores" type="Area3D" parent="." unique_id=1821687015]
 transform = Transform3D(-0.6092985, 0, -0.7929409, 0, 1, 0, 0.7929409, 0, -0.6092985, 7, 0.9863434, -7)
 script = ExtResource("7_xsxn1")
 tier = "oculto"
@@ -42,14 +42,14 @@ level = 28
 hidden = true
 uid = &"cordillera/secreto_afinadores"
 
-[node name="Zona_casa_afinadores" type="Area3D" parent="." unique_id=916150062]
+[node name="Zona_casa_afinadores" type="Area3D" parent="." unique_id=752336067]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("8_oshqc")
 reach_id = &"casa_afinadores"
 size = Vector3(24, 12, 24)
 title = "Casa de los Afinadores"
 
-[node name="Spawner_afinadores" type="Node3D" parent="." unique_id=51520692]
+[node name="Spawner_afinadores" type="Node3D" parent="." unique_id=2081822601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -1.436554, 8)
 script = ExtResource("9_btst7")
 spawner_id = &"cordillera/afinadores"

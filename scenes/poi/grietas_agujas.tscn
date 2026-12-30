@@ -506,16 +506,16 @@ shader_parameter/color = Color(0.7, 0.2, 0.95, 1)
 material = SubResource("ShaderMaterial_0skjx")
 size = Vector2(3.6, 40)
 
-[node name="GrietasAgujas" type="Node3D" unique_id=1024227451]
+[node name="GrietasAgujas" type="Node3D" unique_id=1724113855]
 
-[node name="grieta_ciudad_1" type="Area3D" parent="." unique_id=1784248475]
+[node name="grieta_ciudad_1" type="Area3D" parent="." unique_id=569159704]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96.68042, 17.475496, -185.52466)
 script = ExtResource("1_wdd16")
 look = "fisura"
 uid = &"ciudad/grieta_ciudad_1"
 quest_id = &"grieta_ciudad"
 
-[node name="muestra_grieta_1" type="Area3D" parent="." unique_id=1525410082]
+[node name="muestra_grieta_1" type="Area3D" parent="." unique_id=652218352]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.4, 17.532413, -184.2)
 script = ExtResource("1_wdd16")
 look = "muestra"
@@ -525,63 +525,63 @@ quest_id = &"muestra_grieta"
 [node name="fractura_marco" parent="." unique_id=279627398 instance=ExtResource("2_akno2")]
 transform = Transform3D(-0.89634645, 0, -0.44335428, 0, 1, 0, 0.44335428, 0, -0.89634645, -95.362404, 17.5406, -189.72437)
 
-[node name="Flotantes1" type="Node3D" parent="." unique_id=1112512856]
+[node name="Flotantes1" type="Node3D" parent="." unique_id=1920013462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92, 17.398361, -186)
 
-[node name="Flotante" type="MeshInstance3D" parent="Flotantes1" unique_id=1525396321]
+[node name="Flotante" type="MeshInstance3D" parent="Flotantes1" unique_id=38254348]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5999985, 1.8085003, 0)
 mesh = SubResource("ArrayMesh_o3qrb")
 
-[node name="Flotante2" type="MeshInstance3D" parent="Flotantes1" unique_id=265779773]
+[node name="Flotante2" type="MeshInstance3D" parent="Flotantes1" unique_id=1531043896]
 transform = Transform3D(-0.7373938, 0, 0.67546314, 0, 1, 0, -0.67546314, 0, -0.7373938, -3.0970535, 4.7785435, 2.8369446)
 mesh = SubResource("ArrayMesh_iefph")
 
-[node name="Flotante3" type="MeshInstance3D" parent="Flotantes1" unique_id=990457042]
+[node name="Flotante3" type="MeshInstance3D" parent="Flotantes1" unique_id=109315235]
 transform = Transform3D(0.08749917, 0, -0.9961646, 0, 1, 0, 0.9961646, 0, 0.08749917, 0.50749207, 2.5527248, -5.7777557)
 mesh = SubResource("ArrayMesh_mxmf0")
 
-[node name="Flotante4" type="MeshInstance3D" parent="Flotantes1" unique_id=725412581]
+[node name="Flotante4" type="MeshInstance3D" parent="Flotantes1" unique_id=1731137825]
 transform = Transform3D(0.60835147, 0, 0.79366773, 0, 1, 0, -0.79366773, 0, 0.60835147, 4.5018005, 5.501993, 5.8731384)
 mesh = SubResource("ArrayMesh_en25e")
 
-[node name="Flotante5" type="MeshInstance3D" parent="Flotantes1" unique_id=974669220]
+[node name="Flotante5" type="MeshInstance3D" parent="Flotantes1" unique_id=1558610235]
 transform = Transform3D(-0.9846878, 0, -0.17432715, 0, 1, 0, 0.17432715, 0, -0.9846878, -8.86219, 3.1180973, -1.5689392)
 mesh = SubResource("ArrayMesh_d3mpm")
 
-[node name="Flotante6" type="MeshInstance3D" parent="Flotantes1" unique_id=1690473969]
+[node name="Flotante6" type="MeshInstance3D" parent="Flotantes1" unique_id=338262194]
 transform = Transform3D(0.84385395, 0, -0.53657293, 0, 1, 0, 0.53657293, 0, 0.84385395, 2.1940231, 6.003111, -1.3950958)
 mesh = SubResource("ArrayMesh_w0m5m")
 
-[node name="Flotante7" type="MeshInstance3D" parent="Flotantes1" unique_id=1302642105]
+[node name="Flotante7" type="MeshInstance3D" parent="Flotantes1" unique_id=251272300]
 transform = Transform3D(-0.25981697, 0, 0.9656579, 0, 1, 0, -0.9656579, 0, -0.25981697, -1.0912323, 3.7261696, 4.0557556)
 mesh = SubResource("ArrayMesh_t7evw")
 
-[node name="Flotante8" type="MeshInstance3D" parent="Flotantes1" unique_id=1290949717]
+[node name="Flotante8" type="MeshInstance3D" parent="Flotantes1" unique_id=958650347]
 transform = Transform3D(-0.46067926, 0, -0.8875667, 0, 1, 0, 0.8875667, 0, -0.46067926, -2.671936, 6.741562, -5.147888)
 mesh = SubResource("ArrayMesh_5qn20")
 
-[node name="Flotante9" type="MeshInstance3D" parent="Flotantes1" unique_id=904383994]
+[node name="Flotante9" type="MeshInstance3D" parent="Flotantes1" unique_id=1439310255]
 transform = Transform3D(0.9392201, 0, 0.34331566, 0, 1, 0, -0.34331566, 0, 0.9392201, 6.9502335, 4.310667, 2.5405273)
 mesh = SubResource("ArrayMesh_w6fq5")
 
-[node name="Flotante10" type="MeshInstance3D" parent="Flotantes1" unique_id=1401095263]
+[node name="Flotante10" type="MeshInstance3D" parent="Flotantes1" unique_id=44230458]
 transform = Transform3D(-0.9244719, 0, 0.38125014, 0, 1, 0, -0.38125014, 0, -0.9244719, -8.320244, 1.8310146, 3.4312592)
 mesh = SubResource("ArrayMesh_s5vvb")
 
-[node name="Flotante11" type="MeshInstance3D" parent="Flotantes1" unique_id=1352124380]
+[node name="Flotante11" type="MeshInstance3D" parent="Flotantes1" unique_id=1017673997]
 transform = Transform3D(0.42417902, 0, -0.9055784, 0, 1, 0, 0.9055784, 0, 0.42417902, 1.1028671, 4.8882923, -2.3545074)
 mesh = SubResource("ArrayMesh_0xnjf")
 
-[node name="Flotante12" type="MeshInstance3D" parent="Flotantes1" unique_id=234091421]
+[node name="Flotante12" type="MeshInstance3D" parent="Flotantes1" unique_id=561262212]
 transform = Transform3D(0.29889828, 0, 0.95428497, 0, 1, 0, -0.95428497, 0, 0.29889828, 1.2553711, 2.538969, 4.0079956)
 mesh = SubResource("ArrayMesh_rylwm")
 
-[node name="Resplandor" type="MeshInstance3D" parent="Flotantes1" unique_id=1862867713]
+[node name="Resplandor" type="MeshInstance3D" parent="Flotantes1" unique_id=1367880246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23, 0)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_ebbqx")
 
-[node name="Luz" type="OmniLight3D" parent="Flotantes1" unique_id=530130154 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="Flotantes1" unique_id=1698085633 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
 light_color = Color(0.7, 0.25, 0.95, 1)
 light_energy = 2.6
@@ -590,31 +590,31 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 18.0
 
-[node name="Switch1" type="Node" parent="." unique_id=834709051]
+[node name="Switch1" type="Node" parent="." unique_id=861282824]
 script = ExtResource("4_r31gb")
 flag = &"grietas_selladas"
 hidden_when_true = Array[NodePath]([NodePath("../Flotantes1")])
 
-[node name="recurso_esencia_-85_-181" type="Area3D" parent="." unique_id=1956938444]
+[node name="recurso_esencia_-85_-181" type="Area3D" parent="." unique_id=387398087]
 transform = Transform3D(0.22028716, 0, -0.9754351, 0, 1, 0, 0.9754351, 0, 0.22028716, -85, 17.485285, -181)
 script = ExtResource("5_jbm8e")
 kind = "esencia"
 uid = &"ciudad/recurso_esencia_-85_-181"
 
-[node name="recurso_esencia_-85_-192" type="Area3D" parent="." unique_id=2019797068]
+[node name="recurso_esencia_-85_-192" type="Area3D" parent="." unique_id=625056378]
 transform = Transform3D(0.9978533, 0, 0.06548937, 0, 1, 0, -0.06548937, 0, 0.9978533, -85.5, 17.533413, -192)
 script = ExtResource("5_jbm8e")
 kind = "esencia"
 uid = &"ciudad/recurso_esencia_-85_-192"
 
-[node name="Zona_grieta_1" type="Area3D" parent="." unique_id=1997959688]
+[node name="Zona_grieta_1" type="Area3D" parent="." unique_id=1568742663]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92, 15.398361, -186)
 script = ExtResource("6_dqhn2")
 reach_id = &"grieta_1"
 size = Vector3(28, 10, 28)
 title = "Grieta del Norte"
 
-[node name="Spawner_grieta_1" type="Node3D" parent="." unique_id=1720643304]
+[node name="Spawner_grieta_1" type="Node3D" parent="." unique_id=1771459339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89, 17.532125, -182)
 script = ExtResource("7_b5wyx")
 spawner_id = &"ciudad/grieta_1"
@@ -624,80 +624,80 @@ level_min = 22
 level_max = 24
 radius = 9.0
 
-[node name="grieta_ciudad_2" type="Area3D" parent="." unique_id=2023519381]
+[node name="grieta_ciudad_2" type="Area3D" parent="." unique_id=745048956]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 198.09718, 20.959196, -164.5611)
 script = ExtResource("1_wdd16")
 look = "fisura"
 uid = &"ciudad/grieta_ciudad_2"
 quest_id = &"grieta_ciudad"
 
-[node name="muestra_grieta_2" type="Area3D" parent="." unique_id=398880840]
+[node name="muestra_grieta_2" type="Area3D" parent="." unique_id=1765412293]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 198.6, 20.957756, -164.2)
 script = ExtResource("1_wdd16")
 look = "muestra"
 uid = &"ciudad/muestra_grieta_2"
 quest_id = &"muestra_grieta"
 
-[node name="fractura_marco2" parent="." unique_id=1979936149 instance=ExtResource("2_akno2")]
+[node name="fractura_marco2" parent="." unique_id=1620205355 instance=ExtResource("2_akno2")]
 transform = Transform3D(-0.6462912, 0, 0.7630909, 0, 1, 0, -0.7630909, 0, -0.6462912, 200.7068, 20.957664, -172.375)
 
-[node name="Flotantes2" type="Node3D" parent="." unique_id=1067451593]
+[node name="Flotantes2" type="Node3D" parent="." unique_id=789224152]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 196, 20.873714, -166)
 
-[node name="Flotante" type="MeshInstance3D" parent="Flotantes2" unique_id=1019808150]
+[node name="Flotante" type="MeshInstance3D" parent="Flotantes2" unique_id=2124267411]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.600006, 1.8187542, 0)
 mesh = SubResource("ArrayMesh_gcl88")
 
-[node name="Flotante2" type="MeshInstance3D" parent="Flotantes2" unique_id=23084590]
+[node name="Flotante2" type="MeshInstance3D" parent="Flotantes2" unique_id=1447271625]
 transform = Transform3D(-0.7373938, 0, 0.67546314, 0, 1, 0, -0.67546314, 0, -0.7373938, -3.0970612, 4.881441, 2.8369446)
 mesh = SubResource("ArrayMesh_gvowb")
 
-[node name="Flotante3" type="MeshInstance3D" parent="Flotantes2" unique_id=213843719]
+[node name="Flotante3" type="MeshInstance3D" parent="Flotantes2" unique_id=95670942]
 transform = Transform3D(0.08749917, 0, -0.9961646, 0, 1, 0, 0.9961646, 0, 0.08749917, 0.50749207, 2.5220585, -5.7777557)
 mesh = SubResource("ArrayMesh_y3tcn")
 
-[node name="Flotante4" type="MeshInstance3D" parent="Flotantes2" unique_id=2034424792]
+[node name="Flotante4" type="MeshInstance3D" parent="Flotantes2" unique_id=783550605]
 transform = Transform3D(0.60835147, 0, 0.79366773, 0, 1, 0, -0.79366773, 0, 0.60835147, 4.5018005, 5.536928, 5.8731384)
 mesh = SubResource("ArrayMesh_q1ud4")
 
-[node name="Flotante5" type="MeshInstance3D" parent="Flotantes2" unique_id=593938095]
+[node name="Flotante5" type="MeshInstance3D" parent="Flotantes2" unique_id=684012800]
 transform = Transform3D(-0.9846878, 0, -0.17432715, 0, 1, 0, 0.17432715, 0, -0.9846878, -8.862198, 2.9779148, -1.5689392)
 mesh = SubResource("ArrayMesh_qy7n4")
 
-[node name="Flotante6" type="MeshInstance3D" parent="Flotantes2" unique_id=1945123200]
+[node name="Flotante6" type="MeshInstance3D" parent="Flotantes2" unique_id=2037856]
 transform = Transform3D(0.84385395, 0, -0.53657293, 0, 1, 0, 0.53657293, 0, 0.84385395, 2.1940155, 6.0089245, -1.3950958)
 mesh = SubResource("ArrayMesh_6xy3d")
 
-[node name="Flotante7" type="MeshInstance3D" parent="Flotantes2" unique_id=1545770073]
+[node name="Flotante7" type="MeshInstance3D" parent="Flotantes2" unique_id=191495040]
 transform = Transform3D(-0.25981697, 0, 0.9656579, 0, 1, 0, -0.9656579, 0, -0.25981697, -1.0912323, 3.7083836, 4.0557556)
 mesh = SubResource("ArrayMesh_f6b15")
 
-[node name="Flotante8" type="MeshInstance3D" parent="Flotantes2" unique_id=1222096644]
+[node name="Flotante8" type="MeshInstance3D" parent="Flotantes2" unique_id=1335436247]
 transform = Transform3D(-0.46067926, 0, -0.8875667, 0, 1, 0, 0.8875667, 0, -0.46067926, -2.671936, 6.7542133, -5.147888)
 mesh = SubResource("ArrayMesh_8c272")
 
-[node name="Flotante9" type="MeshInstance3D" parent="Flotantes2" unique_id=1204409214]
+[node name="Flotante9" type="MeshInstance3D" parent="Flotantes2" unique_id=1632934685]
 transform = Transform3D(0.9392201, 0, 0.34331566, 0, 1, 0, -0.34331566, 0, 0.9392201, 6.950226, 4.3083363, 2.5405273)
 mesh = SubResource("ArrayMesh_1f5av")
 
-[node name="Flotante10" type="MeshInstance3D" parent="Flotantes2" unique_id=1594621477]
+[node name="Flotante10" type="MeshInstance3D" parent="Flotantes2" unique_id=1746533208]
 transform = Transform3D(-0.9244719, 0, 0.38125014, 0, 1, 0, -0.38125014, 0, -0.9244719, -8.320251, 1.3971539, 3.4312592)
 mesh = SubResource("ArrayMesh_tg0v3")
 
-[node name="Flotante11" type="MeshInstance3D" parent="Flotantes2" unique_id=1030720364]
+[node name="Flotante11" type="MeshInstance3D" parent="Flotantes2" unique_id=1118120392]
 transform = Transform3D(0.42417902, 0, -0.9055784, 0, 1, 0, 0.9055784, 0, 0.42417902, 1.1028595, 4.876316, -2.3545074)
 mesh = SubResource("ArrayMesh_y41op")
 
-[node name="Flotante12" type="MeshInstance3D" parent="Flotantes2" unique_id=1861699496]
+[node name="Flotante12" type="MeshInstance3D" parent="Flotantes2" unique_id=326101753]
 transform = Transform3D(0.29889828, 0, 0.95428497, 0, 1, 0, -0.95428497, 0, 0.29889828, 1.2553711, 2.5116787, 4.0079956)
 mesh = SubResource("ArrayMesh_ejnkw")
 
-[node name="Resplandor" type="MeshInstance3D" parent="Flotantes2" unique_id=1740484553]
+[node name="Resplandor" type="MeshInstance3D" parent="Flotantes2" unique_id=87530037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23, 0)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_xusvt")
 
-[node name="Luz" type="OmniLight3D" parent="Flotantes2" unique_id=630858260 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="Flotantes2" unique_id=520209837 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
 light_color = Color(0.7, 0.25, 0.95, 1)
 light_energy = 2.6
@@ -706,31 +706,31 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 18.0
 
-[node name="Switch2" type="Node" parent="." unique_id=711986873]
+[node name="Switch2" type="Node" parent="." unique_id=939759656]
 script = ExtResource("4_r31gb")
 flag = &"grietas_selladas"
 hidden_when_true = Array[NodePath]([NodePath("../Flotantes2")])
 
-[node name="recurso_esencia_203_-161" type="Area3D" parent="." unique_id=884922969]
+[node name="recurso_esencia_203_-161" type="Area3D" parent="." unique_id=1506238715]
 transform = Transform3D(-0.97696716, 0, 0.21338965, 0, 1, 0, -0.21338965, 0, -0.97696716, 203, 21.011156, -161)
 script = ExtResource("5_jbm8e")
 kind = "esencia"
 uid = &"ciudad/recurso_esencia_203_-161"
 
-[node name="recurso_esencia_202_-172" type="Area3D" parent="." unique_id=558212366]
+[node name="recurso_esencia_202_-172" type="Area3D" parent="." unique_id=1696851718]
 transform = Transform3D(0.998795, 0, -0.049077164, 0, 1, 0, 0.049077164, 0, 0.998795, 202.5, 20.890244, -172)
 script = ExtResource("5_jbm8e")
 kind = "esencia"
 uid = &"ciudad/recurso_esencia_202_-172"
 
-[node name="Zona_grieta_2" type="Area3D" parent="." unique_id=473791218]
+[node name="Zona_grieta_2" type="Area3D" parent="." unique_id=332162519]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 196, 18.873714, -166)
 script = ExtResource("6_dqhn2")
 reach_id = &"grieta_2"
 size = Vector3(28, 10, 28)
 title = "Grieta del Este"
 
-[node name="Spawner_grieta_2" type="Node3D" parent="." unique_id=218472621]
+[node name="Spawner_grieta_2" type="Node3D" parent="." unique_id=341882075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199, 20.997034, -162)
 script = ExtResource("7_b5wyx")
 spawner_id = &"ciudad/grieta_2"
@@ -740,80 +740,80 @@ level_min = 25
 level_max = 27
 radius = 9.0
 
-[node name="grieta_ciudad_3" type="Area3D" parent="." unique_id=1634981234]
+[node name="grieta_ciudad_3" type="Area3D" parent="." unique_id=1185822183]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.3102, 14.929886, 111.73796)
 script = ExtResource("1_wdd16")
 look = "fisura"
 uid = &"ciudad/grieta_ciudad_3"
 quest_id = &"grieta_ciudad"
 
-[node name="muestra_grieta_3" type="Area3D" parent="." unique_id=1597336148]
+[node name="muestra_grieta_3" type="Area3D" parent="." unique_id=1112934476]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192.6, 14.985107, 113.8)
 script = ExtResource("1_wdd16")
 look = "muestra"
 uid = &"ciudad/muestra_grieta_3"
 quest_id = &"muestra_grieta"
 
-[node name="fractura_marco3" parent="." unique_id=2028315726 instance=ExtResource("2_akno2")]
+[node name="fractura_marco3" parent="." unique_id=775223273 instance=ExtResource("2_akno2")]
 transform = Transform3D(0.5078125, 0, 0.8614676, 0, 1, 0, -0.8614676, 0, 0.5078125, 193.64162, 14.975095, 113.83231)
 
-[node name="Flotantes3" type="Node3D" parent="." unique_id=1056702359]
+[node name="Flotantes3" type="Node3D" parent="." unique_id=1331142451]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 14.857251, 112)
 
-[node name="Flotante" type="MeshInstance3D" parent="Flotantes3" unique_id=311805558]
+[node name="Flotante" type="MeshInstance3D" parent="Flotantes3" unique_id=1097276670]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.600006, 1.9318972, 0)
 mesh = SubResource("ArrayMesh_vhhq7")
 
-[node name="Flotante2" type="MeshInstance3D" parent="Flotantes3" unique_id=803299094]
+[node name="Flotante2" type="MeshInstance3D" parent="Flotantes3" unique_id=1884019312]
 transform = Transform3D(-0.7373938, 0, 0.67546314, 0, 1, 0, -0.67546314, 0, -0.7373938, -3.0970612, 4.9248343, 2.8369446)
 mesh = SubResource("ArrayMesh_11tlg")
 
-[node name="Flotante3" type="MeshInstance3D" parent="Flotantes3" unique_id=480946130]
+[node name="Flotante3" type="MeshInstance3D" parent="Flotantes3" unique_id=664579096]
 transform = Transform3D(0.08749917, 0, -0.9961646, 0, 1, 0, 0.9961646, 0, 0.08749917, 0.50749207, 2.4934874, -5.7777557)
 mesh = SubResource("ArrayMesh_apmgn")
 
-[node name="Flotante4" type="MeshInstance3D" parent="Flotantes3" unique_id=1827908681]
+[node name="Flotante4" type="MeshInstance3D" parent="Flotantes3" unique_id=1468765694]
 transform = Transform3D(0.60835147, 0, 0.79366773, 0, 1, 0, -0.79366773, 0, 0.60835147, 4.5018005, 5.5437346, 5.8731384)
 mesh = SubResource("ArrayMesh_y061r")
 
-[node name="Flotante5" type="MeshInstance3D" parent="Flotantes3" unique_id=2104025701]
+[node name="Flotante5" type="MeshInstance3D" parent="Flotantes3" unique_id=624022637]
 transform = Transform3D(-0.9846878, 0, -0.17432715, 0, 1, 0, 0.17432715, 0, -0.9846878, -8.862198, 3.1654444, -1.5689392)
 mesh = SubResource("ArrayMesh_lpmnj")
 
-[node name="Flotante6" type="MeshInstance3D" parent="Flotantes3" unique_id=1965151512]
+[node name="Flotante6" type="MeshInstance3D" parent="Flotantes3" unique_id=1871262937]
 transform = Transform3D(0.84385395, 0, -0.53657293, 0, 1, 0, 0.53657293, 0, 0.84385395, 2.1940155, 6.1311502, -1.3950882)
 mesh = SubResource("ArrayMesh_5uptb")
 
-[node name="Flotante7" type="MeshInstance3D" parent="Flotantes3" unique_id=1438021446]
+[node name="Flotante7" type="MeshInstance3D" parent="Flotantes3" unique_id=1250640072]
 transform = Transform3D(-0.25981697, 0, 0.9656579, 0, 1, 0, -0.9656579, 0, -0.25981697, -1.0912323, 3.730012, 4.0557632)
 mesh = SubResource("ArrayMesh_8d3mv")
 
-[node name="Flotante8" type="MeshInstance3D" parent="Flotantes3" unique_id=1042501399]
+[node name="Flotante8" type="MeshInstance3D" parent="Flotantes3" unique_id=1990317300]
 transform = Transform3D(-0.46067926, 0, -0.8875667, 0, 1, 0, 0.8875667, 0, -0.46067926, -2.671936, 6.742812, -5.147888)
 mesh = SubResource("ArrayMesh_rmp43")
 
-[node name="Flotante9" type="MeshInstance3D" parent="Flotantes3" unique_id=452606]
+[node name="Flotante9" type="MeshInstance3D" parent="Flotantes3" unique_id=829577566]
 transform = Transform3D(0.9392201, 0, 0.34331566, 0, 1, 0, -0.34331566, 0, 0.9392201, 6.950226, 4.3193216, 2.5405273)
 mesh = SubResource("ArrayMesh_w3eog")
 
-[node name="Flotante10" type="MeshInstance3D" parent="Flotantes3" unique_id=1833608918]
+[node name="Flotante10" type="MeshInstance3D" parent="Flotantes3" unique_id=276238133]
 transform = Transform3D(-0.9244719, 0, 0.38125014, 0, 1, 0, -0.38125014, 0, -0.9244719, -8.320251, 1.854249, 3.4312515)
 mesh = SubResource("ArrayMesh_okbyu")
 
-[node name="Flotante11" type="MeshInstance3D" parent="Flotantes3" unique_id=863610746]
+[node name="Flotante11" type="MeshInstance3D" parent="Flotantes3" unique_id=2117397314]
 transform = Transform3D(0.42417902, 0, -0.9055784, 0, 1, 0, 0.9055784, 0, 0.42417902, 1.1028595, 4.9323263, -2.3545074)
 mesh = SubResource("ArrayMesh_t4e5p")
 
-[node name="Flotante12" type="MeshInstance3D" parent="Flotantes3" unique_id=457990515]
+[node name="Flotante12" type="MeshInstance3D" parent="Flotantes3" unique_id=1892598784]
 transform = Transform3D(0.29889828, 0, 0.95428497, 0, 1, 0, -0.95428497, 0, 0.29889828, 1.2553711, 2.52176, 4.0079956)
 mesh = SubResource("ArrayMesh_e7qxg")
 
-[node name="Resplandor" type="MeshInstance3D" parent="Flotantes3" unique_id=1566328465]
+[node name="Resplandor" type="MeshInstance3D" parent="Flotantes3" unique_id=421852996]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23, 0)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_nh1oe")
 
-[node name="Luz" type="OmniLight3D" parent="Flotantes3" unique_id=891546404 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="Flotantes3" unique_id=389910437 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.999999, 0)
 light_color = Color(0.7, 0.25, 0.95, 1)
 light_energy = 2.6
@@ -822,31 +822,31 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 18.0
 
-[node name="Switch3" type="Node" parent="." unique_id=1958324301]
+[node name="Switch3" type="Node" parent="." unique_id=1429223876]
 script = ExtResource("4_r31gb")
 flag = &"grietas_selladas"
 hidden_when_true = Array[NodePath]([NodePath("../Flotantes3")])
 
-[node name="recurso_esencia_197_117" type="Area3D" parent="." unique_id=397331354]
+[node name="recurso_esencia_197_117" type="Area3D" parent="." unique_id=1002820765]
 transform = Transform3D(0.579066, 0, 0.8152807, 0, 1, 0, -0.8152807, 0, 0.579066, 197, 15.006349, 117)
 script = ExtResource("5_jbm8e")
 kind = "esencia"
 uid = &"ciudad/recurso_esencia_197_117"
 
-[node name="recurso_esencia_196_106" type="Area3D" parent="." unique_id=703865711]
+[node name="recurso_esencia_196_106" type="Area3D" parent="." unique_id=1198901830]
 transform = Transform3D(-0.9487073, 0, 0.31615585, 0, 1, 0, -0.31615585, 0, -0.9487073, 196.5, 14.9282055, 106)
 script = ExtResource("5_jbm8e")
 kind = "esencia"
 uid = &"ciudad/recurso_esencia_196_106"
 
-[node name="Zona_grieta_3" type="Area3D" parent="." unique_id=1396046214]
+[node name="Zona_grieta_3" type="Area3D" parent="." unique_id=744126853]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 12.857251, 112)
 script = ExtResource("6_dqhn2")
 reach_id = &"grieta_3"
 size = Vector3(28, 10, 28)
 title = "Grieta del Sur"
 
-[node name="Spawner_grieta_3" type="Node3D" parent="." unique_id=1437011026]
+[node name="Spawner_grieta_3" type="Node3D" parent="." unique_id=156617156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193, 14.978393, 116)
 script = ExtResource("7_b5wyx")
 spawner_id = &"ciudad/grieta_3"

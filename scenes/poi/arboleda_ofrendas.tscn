@@ -10,13 +10,13 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_rnlqy"]
 size = Vector3(1.3, 5, 1.3)
 
-[node name="ArboledaOfrendas" type="Node3D" unique_id=314429833]
+[node name="ArboledaOfrendas" type="Node3D" unique_id=54206335]
 
-[node name="Tronco" type="StaticBody3D" parent="." unique_id=190729271]
+[node name="Tronco" type="StaticBody3D" parent="." unique_id=972431708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14040756, -2)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Tronco" unique_id=1809814371]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tronco" unique_id=956886686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("BoxShape3D_rnlqy")
 
@@ -26,28 +26,28 @@ transform = Transform3D(-3.4969112e-08, 0, 0.8, 0, 0.8, 0, -0.8, 0, -3.4969112e-
 [node name="tumba_b" parent="." unique_id=283597933 instance=ExtResource("2_qvkr6")]
 transform = Transform3D(0.5142303, 0, 0.61283535, 0, 0.8, 0, -0.61283535, 0, 0.5142303, 5.047348, 0.115483545, 4.411148)
 
-[node name="velas2" parent="." unique_id=548205425 instance=ExtResource("1_u188p")]
+[node name="velas2" parent="." unique_id=783024027 instance=ExtResource("1_u188p")]
 transform = Transform3D(0.78784615, 0, 0.1389189, 0, 0.8, 0, -0.1389189, 0, 0.78784615, 1.14608, 0.13101578, 6.4997253)
 
-[node name="velas3" parent="." unique_id=338376392 instance=ExtResource("1_u188p")]
+[node name="velas3" parent="." unique_id=347504996 instance=ExtResource("1_u188p")]
 transform = Transform3D(0.69282037, 0, -0.39999995, 0, 0.8, 0, 0.39999995, 0, 0.69282037, -3.300003, 0.14233303, 5.7157745)
 
-[node name="tumba_b2" parent="." unique_id=1339385269 instance=ExtResource("2_qvkr6")]
+[node name="tumba_b2" parent="." unique_id=523054258 instance=ExtResource("2_qvkr6")]
 transform = Transform3D(0.27361676, 0, -0.75175387, 0, 0.8, 0, 0.75175387, 0, 0.27361676, -6.201973, 0.15685558, 2.2573395)
 
-[node name="velas4" parent="." unique_id=1046416392 instance=ExtResource("1_u188p")]
+[node name="velas4" parent="." unique_id=1313520286 instance=ExtResource("1_u188p")]
 transform = Transform3D(-0.27361673, 0, -0.75175387, 0, 0.8, 0, 0.75175387, 0, -0.27361673, -6.201973, 0.15637875, -2.2573395)
 
-[node name="velas5" parent="." unique_id=437058136 instance=ExtResource("1_u188p")]
+[node name="velas5" parent="." unique_id=2004205667 instance=ExtResource("1_u188p")]
 transform = Transform3D(-0.6928204, 0, -0.39999986, 0, 0.8, 0, 0.39999986, 0, -0.6928204, -3.300003, 0.14498043, -5.7157745)
 
-[node name="tumba_b3" parent="." unique_id=366059875 instance=ExtResource("2_qvkr6")]
+[node name="tumba_b3" parent="." unique_id=98569360 instance=ExtResource("2_qvkr6")]
 transform = Transform3D(-0.78784615, 0, 0.13891882, 0, 0.8, 0, -0.13891882, 0, -0.78784615, 1.14608, 0.109205246, -6.4997253)
 
-[node name="velas6" parent="." unique_id=1965704886 instance=ExtResource("1_u188p")]
+[node name="velas6" parent="." unique_id=2122559972 instance=ExtResource("1_u188p")]
 transform = Transform3D(-0.51423025, 0, 0.6128354, 0, 0.8, 0, -0.6128354, 0, -0.51423025, 5.055893, 0.10168457, -4.242401)
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=83140191 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=953757704 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6362972, 1)
 light_color = Color(1, 0.75, 0.4, 1)
 light_energy = 2.2
@@ -56,26 +56,26 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="arboleda_cofre" type="Area3D" parent="." unique_id=309954435]
+[node name="arboleda_cofre" type="Area3D" parent="." unique_id=1245054751]
 transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 1, 0.12278175, -5)
 script = ExtResource("3_xns7k")
 tier = "raro"
 level = 9
 uid = &"valle/arboleda_cofre"
 
-[node name="recurso_esencia_-118_-191" type="Area3D" parent="." unique_id=782883308]
+[node name="recurso_esencia_-118_-191" type="Area3D" parent="." unique_id=1247052440]
 transform = Transform3D(-0.7176422, 0, -0.696412, 0, 1, 0, 0.696412, 0, -0.7176422, -8, 0.13343906, 5)
 script = ExtResource("4_i1lx4")
 kind = "esencia"
 uid = &"valle/recurso_esencia_-118_-191"
 
-[node name="nota_v7" type="Area3D" parent="." unique_id=1124705724]
+[node name="nota_v7" type="Area3D" parent="." unique_id=2114066970]
 transform = Transform3D(0.95283943, 0, -0.30347496, 0, 1, 0, 0.30347496, 0, 0.95283943, 1.3585434, 0.08058972, 2.4591217)
 script = ExtResource("5_3jjne")
 dialogue_id = &"nota_v7"
 uid = &"valle/nota_v7"
 
-[node name="Zona_arboleda" type="Area3D" parent="." unique_id=486175285]
+[node name="Zona_arboleda" type="Area3D" parent="." unique_id=1952093208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("6_n5l5t")
 reach_id = &"arboleda"

@@ -48,37 +48,37 @@ billboard_mode = 3
 [sub_resource type="QuadMesh" id="QuadMesh_6sp5h"]
 material = SubResource("StandardMaterial3D_0bstv")
 
-[node name="Animales" type="Node3D" unique_id=1408434166]
+[node name="Animales" type="Node3D" unique_id=183165518]
 
-[node name="huella_zaino_1" type="Area3D" parent="." unique_id=1319287899]
+[node name="huella_zaino_1" type="Area3D" parent="." unique_id=1781817304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 10.9703865, 88)
 script = ExtResource("1_6fxif")
 look = "huella"
 uid = &"valle/huella_zaino_1"
 quest_id = &"huella_zaino"
 
-[node name="huella_zaino_2" type="Area3D" parent="." unique_id=1011285592]
+[node name="huella_zaino_2" type="Area3D" parent="." unique_id=1247756196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 10.749137, 54)
 script = ExtResource("1_6fxif")
 look = "huella"
 uid = &"valle/huella_zaino_2"
 quest_id = &"huella_zaino"
 
-[node name="huella_zaino_3" type="Area3D" parent="." unique_id=1087833334]
+[node name="huella_zaino_3" type="Area3D" parent="." unique_id=1617304367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 10.66396, 47)
 script = ExtResource("1_6fxif")
 look = "huella"
 uid = &"valle/huella_zaino_3"
 quest_id = &"huella_zaino"
 
-[node name="Zona_claro_zaino" type="Area3D" parent="." unique_id=1171871668]
+[node name="Zona_claro_zaino" type="Area3D" parent="." unique_id=187553289]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 8.499031, 45)
 script = ExtResource("2_7lfo6")
 reach_id = &"claro_zaino"
 size = Vector3(26, 10, 26)
 title = "Claro del Zaino"
 
-[node name="Spawner_zaino_acechadores" type="Node3D" parent="." unique_id=1392562293]
+[node name="Spawner_zaino_acechadores" type="Node3D" parent="." unique_id=743566199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 10.436332, 41)
 script = ExtResource("3_vai2t")
 spawner_id = &"valle/zaino_acechadores"
@@ -89,7 +89,7 @@ elite_chance = 0.0
 radius = 7.0
 only_quest = &"e1_zaino"
 
-[node name="zaino_suelto" type="Area3D" parent="." unique_id=1637499069]
+[node name="zaino_suelto" type="Area3D" parent="." unique_id=764596851]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 10.518739, 46)
 script = ExtResource("1_6fxif")
 look = "caballo"
@@ -102,12 +102,12 @@ transform = Transform3D(-0.58850116, 0, 0.80849636, 0, 1, 0, -0.80849636, 0, -0.
 [node name="fogata" parent="." unique_id=1651407241 instance=ExtResource("5_t7dqs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 10.995902, -39)
 
-[node name="Llama" type="Node3D" parent="." unique_id=552229551]
+[node name="Llama" type="Node3D" parent="." unique_id=1307408990]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 11.095902, -39)
 script = ExtResource("6_a8uml")
 size = 1.2
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1453161652]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=976582320]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 12.195902, -39)
 light_color = Color(1, 0.55, 0.22, 1)
 light_energy = 3.0
@@ -115,7 +115,7 @@ omni_range = 14.0
 script = ExtResource("7_rikjh")
 parpadeo = 0.14
 
-[node name="Humo" type="GPUParticles3D" parent="." unique_id=2113352868]
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=919777106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 12.195902, -39)
 cast_shadow = 0
 visibility_range_end = 320.0
@@ -135,7 +135,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 11.191431, -42.5)
 [node name="carro" parent="." unique_id=424173018 instance=ExtResource("10_iwsap")]
 transform = Transform3D(0.62161, 0, 0.7833269, 0, 1, 0, -0.7833269, 0, 0.62161, 71, 12.467305, -48)
 
-[node name="Spawner_cazadores" type="Node3D" parent="." unique_id=1894304938]
+[node name="Spawner_cazadores" type="Node3D" parent="." unique_id=1595344136]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79, 11.182153, -40)
 script = ExtResource("3_vai2t")
 spawner_id = &"valle/cazadores"
@@ -144,7 +144,7 @@ level_min = 12
 level_max = 14
 radius = 7.0
 
-[node name="cazadores_cofre" type="Area3D" parent="." unique_id=1220282658]
+[node name="cazadores_cofre" type="Area3D" parent="." unique_id=564976139]
 transform = Transform3D(-0.58850116, 0, 0.80849636, 0, 1, 0, -0.80849636, 0, -0.58850116, 86, 11.296381, -44)
 script = ExtResource("11_7q0yq")
 tier = "raro"

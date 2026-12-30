@@ -113,6 +113,7 @@ func _free_roads(poi: Node3D, node: Node3D) -> void:
 		var r := _girth(n)
 		if r <= 0.0:
 			continue
+		var from := n.position
 		for name: String in roads:
 			var half: float = roads[name]["half"]
 			var pts: Array = roads[name]["points"]
@@ -134,6 +135,10 @@ func _free_roads(poi: Node3D, node: Node3D) -> void:
 				at = to
 			if n == null:
 				break
+		if n != null and n.position != from: # lo encendido se corre con lo que lo sostiene
+			for other in node.get_children():
+				if (other is FlameFx or other is Light3D or other is GPUParticles3D) and Vector2(other.position.x - from.x, other.position.z - from.z).length() < 0.8:
+					other.position += n.position - from
 
 
 ## A shrine is a place to rest and a neighbour is somebody to talk to: no roaming pack waits within sight of either.

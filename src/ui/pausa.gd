@@ -17,7 +17,7 @@ func _fill() -> void:
 	var col := UiKit.vbox(6)
 	col.custom_minimum_size.x = 460
 	var list: Array = [["Continuar", close], ["Inventario", _sub.bind(&"inventario")], ["Personaje", _sub.bind(&"personaje")],
-		["Ayuda", _sub.bind(&"ayuda")], ["Opciones", _sub.bind(&"opciones")], ["Cooperativo · Prueba", _sub.bind(&"cooperativo")], ["Guardar partida", _save], ["Salir al menú", _quit]]
+		["Ayuda", _sub.bind(&"ayuda")], ["Opciones", _sub.bind(&"opciones")], ["Cooperativo", _sub.bind(&"cooperativo")], ["Guardar partida", _save], ["Salir al menú", _quit]]
 	if Expedition.active():
 		list.insert(list.size() - 1, ["Abandonar expedición", _leave])
 	for it: Array in list:

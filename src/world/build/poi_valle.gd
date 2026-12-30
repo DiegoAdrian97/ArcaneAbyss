@@ -232,6 +232,10 @@ func cripta() -> Node3D:
 			n.add_child(kit.box(Vector3(0.16, 3.6, 0.16), "hierro", Vector3(0.75, 1.4, -0.35)), true)
 			return n
 		kit.piece(p, ["estatua_guardian"], x + side * 7.0, -195.5, PI, statue)
+		if model: # los dos braseros altos de la fachada
+			var up := p.position.y + 6.85 - kit.y(x + side * 8.4, -197.9)
+			flame(p, x + side * 8.4, -197.9, up, 1.2)
+			kit.fire_light(p, Color(1.0, 0.45, 0.35), 2.6, 12.0, x + side * 8.4, -197.9, up + 0.8)
 		brazier(p, x + side * 3.8, -198.5, 0.0, Color(1.0, 0.3, 0.55), 3.0)
 		brazier(p, x + side * 4.6, -188, 0.0)
 		brazier(p, x + side * 5.0, -177, 0.0, Color(1.0, 0.55, 0.2), 2.0)

@@ -40,116 +40,116 @@ _surfaces = [{
 "vertex_data": PackedByteArray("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gdr/P53UNueB2v8/ndQ254Ha/z+d1Dbngdr/P53UNueB2v8/LiDAQ4Ja/78uIMBDglr/vy4gwEOCWv+/LiDAQ4Ja/78uIMBDglr/vy4gwEOCWv+/PjzQX3yl/78+PNBffKX/vz480F98pf+/PjzQX3yl/78+PNBffKX/vz480F98pf+/1yxkinyl/7/XLGSKfKX/v9csZIp8pf+/ZQrWrIJa/79lCtasglr/v2UK1qyCWv+/1yxkinyl/7/XLGSKfKX/v9csZIp8pf+/KURgq3yl/78pRGCrfKX/vylEYKt8pf+/ZQrWrIJa/79lCtasglr/v2UK1qyCWv+/KURgq3yl/78pRGCrfKX/vylEYKt8pf+/YSspxIJa/79hKynEglr/v2ErKcSCWv+/YSspxIJa/79hKynEglr/v2ErKcSCWv+/72PQX4Ha/7/vY9Bfgdr/v+9j0F+B2v+/72PQX4Ha/7/vY9Bfgdr/v+9j0F+B2v+/D5zQX///vdIPnNBf//+90g+c0F///73SD5zQX///vdIPnNBf//+90g+c0F///73ScaJkiv//vdJxomSK//+90nGiZIr//73SjV1kioHa/7+NXWSKgdr/v41dZIqB2v+/caJkiv//vdJxomSK//+90nGiZIr//73SyJhgq///vdLImGCr//+90siYYKv//73SjV1kioHa/7+NXWSKgdr/v41dZIqB2v+/yJhgq///vdLImGCr//+90siYYKv//73SNmdgq4Ha/782Z2Crgdr/vzZnYKuB2v+/Nmdgq4Ha/782Z2Crgdr/vzZnYKuB2v+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/")
 }]
 
-[node name="ArbolLamparas" type="Node3D" unique_id=698189300]
+[node name="ArbolLamparas" type="Node3D" unique_id=1768418398]
 
-[node name="Tronco" type="StaticBody3D" parent="." unique_id=953717611]
+[node name="Tronco" type="StaticBody3D" parent="." unique_id=1159819136]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Tronco" unique_id=911918370]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tronco" unique_id=1392194143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("BoxShape3D_talgm")
 
-[node name="Lampara" type="Node3D" parent="." unique_id=1931570402]
+[node name="Lampara" type="Node3D" parent="." unique_id=31909853]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.199997, 2.9032364, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara" unique_id=763660738]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara" unique_id=1773774448]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 mesh = SubResource("ArrayMesh_1v67h")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara" unique_id=1995741602]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara" unique_id=1868870416]
 mesh = SubResource("ArrayMesh_ppos4")
 
-[node name="Lampara2" type="Node3D" parent="." unique_id=1567618382]
+[node name="Lampara2" type="Node3D" parent="." unique_id=769334950]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6405792, 4.2244225, 2.6450348)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara2" unique_id=701966301]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara2" unique_id=1255091598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 mesh = SubResource("ArrayMesh_1v67h")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara2" unique_id=1731066037]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara2" unique_id=1602039789]
 mesh = SubResource("ArrayMesh_ppos4")
 
-[node name="Lampara3" type="Node3D" parent="." unique_id=1201218212]
+[node name="Lampara3" type="Node3D" parent="." unique_id=1076580578]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7922974, 3.736124, 5.5161285)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara3" unique_id=1975486432]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara3" unique_id=1940272528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 mesh = SubResource("ArrayMesh_1v67h")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara3" unique_id=1028006760]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara3" unique_id=449960368]
 mesh = SubResource("ArrayMesh_ppos4")
 
-[node name="Lampara4" type="Node3D" parent="." unique_id=869699307]
+[node name="Lampara4" type="Node3D" parent="." unique_id=1764967855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9888611, 3.3228016, 3.0433807)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara4" unique_id=1840038470]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara4" unique_id=1546305225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 mesh = SubResource("ArrayMesh_1v67h")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara4" unique_id=665253705]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara4" unique_id=1023149522]
 mesh = SubResource("ArrayMesh_ppos4")
 
-[node name="Lampara5" type="Node3D" parent="." unique_id=2064077748]
+[node name="Lampara5" type="Node3D" parent="." unique_id=1679428091]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6405792, 2.8641758, 2.6450348)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara5" unique_id=1709118933]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara5" unique_id=1191063474]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 mesh = SubResource("ArrayMesh_1v67h")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara5" unique_id=74329973]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara5" unique_id=1458041777]
 mesh = SubResource("ArrayMesh_ppos4")
 
-[node name="Lampara6" type="Node3D" parent="." unique_id=1987580104]
+[node name="Lampara6" type="Node3D" parent="." unique_id=974560381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.800003, 4.193039, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara6" unique_id=1618144841]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara6" unique_id=1294451735]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 mesh = SubResource("ArrayMesh_1v67h")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara6" unique_id=1909313599]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara6" unique_id=440679083]
 mesh = SubResource("ArrayMesh_ppos4")
 
-[node name="Lampara7" type="Node3D" parent="." unique_id=2110729557]
+[node name="Lampara7" type="Node3D" parent="." unique_id=1896699433]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.588852, 3.793703, -1.8809204)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara7" unique_id=1884565586]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara7" unique_id=1087678607]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 mesh = SubResource("ArrayMesh_1v67h")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara7" unique_id=1114498195]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara7" unique_id=1707235527]
 mesh = SubResource("ArrayMesh_ppos4")
 
-[node name="Lampara8" type="Node3D" parent="." unique_id=1743746659]
+[node name="Lampara8" type="Node3D" parent="." unique_id=1589560115]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3905792, 3.3631115, -4.2797546)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara8" unique_id=1126039582]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara8" unique_id=1605783204]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 mesh = SubResource("ArrayMesh_1v67h")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara8" unique_id=1307842428]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara8" unique_id=1357811164]
 mesh = SubResource("ArrayMesh_ppos4")
 
-[node name="Lampara9" type="Node3D" parent="." unique_id=763436597]
+[node name="Lampara9" type="Node3D" parent="." unique_id=1468230218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7922974, 2.9232407, -5.5161285)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara9" unique_id=489868151]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara9" unique_id=1240744311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 mesh = SubResource("ArrayMesh_1v67h")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara9" unique_id=1772185066]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara9" unique_id=810135298]
 mesh = SubResource("ArrayMesh_ppos4")
 
-[node name="Lampara10" type="Node3D" parent="." unique_id=752651727]
+[node name="Lampara10" type="Node3D" parent="." unique_id=600479780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.588852, 4.2672405, -1.8809204)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara10" unique_id=458539063]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lampara10" unique_id=587207359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 mesh = SubResource("ArrayMesh_1v67h")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara10" unique_id=2071274347]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lampara10" unique_id=1868854713]
 mesh = SubResource("ArrayMesh_ppos4")
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1973916781 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=474431386 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.5804996, 2)
 light_color = Color(1, 0.72, 0.4, 1)
 light_energy = 3.0
@@ -161,35 +161,35 @@ omni_range = 17.0
 [node name="velas" parent="." unique_id=2032046207 instance=ExtResource("1_eaq4b")]
 transform = Transform3D(0.17880239, 0, 0.88205993, 0, 0.9, 0, -0.88205993, 0, 0.17880239, 6.2724304, 0.0060577393, 1.2714844)
 
-[node name="velas2" parent="." unique_id=342958962 instance=ExtResource("1_eaq4b")]
+[node name="velas2" parent="." unique_id=2071967593 instance=ExtResource("1_eaq4b")]
 transform = Transform3D(0.85328734, 0, 0.2861829, 0, 0.9, 0, -0.2861829, 0, 0.85328734, 2.03508, -0.07115936, 6.0678253)
 
-[node name="velas3" parent="." unique_id=1483707044 instance=ExtResource("1_eaq4b")]
+[node name="velas3" parent="." unique_id=576813446 instance=ExtResource("1_eaq4b")]
 transform = Transform3D(0.6744852, 0, -0.59587723, 0, 0.9, 0, 0.59587723, 0, 0.6744852, -4.2373505, -0.055976868, 4.796341)
 
-[node name="velas4" parent="." unique_id=831867498 instance=ExtResource("1_eaq4b")]
+[node name="velas4" parent="." unique_id=157606024 instance=ExtResource("1_eaq4b")]
 transform = Transform3D(-0.17880237, 0, -0.88205993, 0, 0.9, 0, 0.88205993, 0, -0.17880237, -6.2724304, -0.06059265, -1.2714844)
 
-[node name="velas5" parent="." unique_id=598302367 instance=ExtResource("1_eaq4b")]
+[node name="velas5" parent="." unique_id=651859759 instance=ExtResource("1_eaq4b")]
 transform = Transform3D(-0.85328734, 0, -0.28618294, 0, 0.9, 0, 0.28618294, 0, -0.85328734, -2.03508, 0.016391754, -6.0678253)
 
-[node name="velas6" parent="." unique_id=1438531308 instance=ExtResource("1_eaq4b")]
+[node name="velas6" parent="." unique_id=1754531523 instance=ExtResource("1_eaq4b")]
 transform = Transform3D(-0.67448515, 0, 0.5958773, 0, 0.9, 0, -0.5958773, 0, -0.67448515, 4.2373505, 0.027540207, -4.796341)
 
-[node name="lamparas_cofre" type="Area3D" parent="." unique_id=366486718]
+[node name="lamparas_cofre" type="Area3D" parent="." unique_id=890785653]
 transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, -4, -0.007997513, -5)
 script = ExtResource("2_xdvoh")
 tier = "oculto"
 level = 25
 uid = &"ciudad/lamparas_cofre"
 
-[node name="nota_a7" type="Area3D" parent="." unique_id=417576756]
+[node name="nota_a7" type="Area3D" parent="." unique_id=996759924]
 transform = Transform3D(0.9975456, 0, 0.07001995, 0, 1, 0, -0.07001995, 0, 0.9975456, 4, -0.028902054, 3)
 script = ExtResource("3_1b6bc")
 dialogue_id = &"nota_a7"
 uid = &"ciudad/nota_a7"
 
-[node name="Zona_arbol_lamparas" type="Area3D" parent="." unique_id=1814770978]
+[node name="Zona_arbol_lamparas" type="Area3D" parent="." unique_id=699612070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("4_vdtlq")
 reach_id = &"arbol_lamparas"

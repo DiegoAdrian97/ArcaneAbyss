@@ -2,18 +2,18 @@
 
 [ext_resource type="Script" path="res://src/world/build/poi_marjal_negra.gd" id="1_vduea"]
 
-[node name="MarjalAguas" type="Node3D" unique_id=1925494132]
+[node name="MarjalAguas" type="Node3D" unique_id=767302687]
 
-[node name="AguaNegra" type="Area3D" parent="." unique_id=1893239974]
+[node name="AguaNegra" type="Area3D" parent="." unique_id=993654710]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182, 7, 46)
 script = ExtResource("1_vduea")
 radius = 17.0
 
-[node name="AguaNegra2" type="Area3D" parent="." unique_id=1987278751]
+[node name="AguaNegra2" type="Area3D" parent="." unique_id=905640537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86, 7, -40)
 script = ExtResource("1_vduea")
 radius = 16.0
 
-[node name="AguaNegra3" type="Area3D" parent="." unique_id=107412883]
+[node name="AguaNegra3" type="Area3D" parent="." unique_id=1431426988]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 7, 40)
 script = ExtResource("1_vduea")

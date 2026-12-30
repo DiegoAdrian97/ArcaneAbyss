@@ -286,7 +286,7 @@ billboard_mode = 3
 [sub_resource type="QuadMesh" id="QuadMesh_3o1br"]
 material = SubResource("StandardMaterial3D_8v545")
 
-[node name="TorreCuervos" type="Node3D" unique_id=1495698340]
+[node name="TorreCuervos" type="Node3D" unique_id=1471050832]
 
 [node name="torre" parent="." unique_id=1473569049 instance=ExtResource("1_4wi5n")]
 transform = Transform3D(0.53903663, 0, 0.10926814, 0, 0.55, 0, -0.10926814, 0, 0.53903663, 0, -0.055849075, -6)
@@ -294,111 +294,111 @@ transform = Transform3D(0.53903663, 0, 0.10926814, 0, 0.55, 0, -0.10926814, 0, 0
 [node name="muro_b" parent="." unique_id=928168664 instance=ExtResource("2_at4mf")]
 transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, -9, -0.14898491, 3)
 
-[node name="muro_b2" parent="." unique_id=1302010445 instance=ExtResource("2_at4mf")]
+[node name="muro_b2" parent="." unique_id=676853520 instance=ExtResource("2_at4mf")]
 transform = Transform3D(0.87758255, 0, -0.47942555, 0, 1, 0, 0.47942555, 0, 0.87758255, 9, -0.16672134, 2)
 
 [node name="muro_a" parent="." unique_id=516358239 instance=ExtResource("3_ox3nl")]
 transform = Transform3D(0.3623577, 0, 0.9320391, 0, 1, 0, -0.9320391, 0, 0.3623577, -3.1095276, -0.19354029, 11.820068)
 
-[node name="Cuervo" type="Node3D" parent="." unique_id=553792107]
+[node name="Cuervo" type="Node3D" parent="." unique_id=1245163460]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.900002, 2.7444153, 3)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo" unique_id=2111354228]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo" unique_id=79033249]
 mesh = SubResource("ArrayMesh_r8tto")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo" unique_id=343833524]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo" unique_id=430577256]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.2)
 mesh = SubResource("ArrayMesh_n56a7")
 
-[node name="Cuervo2" type="Node3D" parent="." unique_id=1134304382]
+[node name="Cuervo2" type="Node3D" parent="." unique_id=2017139323]
 transform = Transform3D(0.26749888, 0, 0.9635582, 0, 1, 0, -0.9635582, 0, 0.26749888, 8.099998, 2.7301025, 2)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo2" unique_id=255703488]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo2" unique_id=119612236]
 mesh = SubResource("ArrayMesh_e5ur2")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo2" unique_id=297837992]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo2" unique_id=1820702766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.2)
 mesh = SubResource("ArrayMesh_dwkxn")
 
-[node name="Cuervo3" type="Node3D" parent="." unique_id=300370004]
+[node name="Cuervo3" type="Node3D" parent="." unique_id=362077163]
 transform = Transform3D(-0.8568887, 0, 0.51550144, 0, 1, 0, -0.51550144, 0, -0.8568887, -6.9000015, 2.5006046, 9)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo3" unique_id=704217138]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo3" unique_id=1108387104]
 mesh = SubResource("ArrayMesh_u7gd4")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo3" unique_id=855491428]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo3" unique_id=1655657843]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.2)
 mesh = SubResource("ArrayMesh_jqsuo")
 
-[node name="Cuervo4" type="Node3D" parent="." unique_id=1413819635]
+[node name="Cuervo4" type="Node3D" parent="." unique_id=1612257657]
 transform = Transform3D(-0.72593224, 0, -0.68776625, 0, 1, 0, 0.68776625, 0, -0.72593224, -9, 2.7510166, 3)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo4" unique_id=433874680]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo4" unique_id=290360524]
 mesh = SubResource("ArrayMesh_guc4r")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo4" unique_id=660957367]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo4" unique_id=1814433344]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.2)
 mesh = SubResource("ArrayMesh_yldr6")
 
-[node name="Cuervo5" type="Node3D" parent="." unique_id=418598386]
+[node name="Cuervo5" type="Node3D" parent="." unique_id=1223851618]
 transform = Transform3D(0.4685165, 0, -0.88345474, 0, 1, 0, 0.88345474, 0, 0.4685165, 9, 2.7332802, 2)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo5" unique_id=677980738]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo5" unique_id=1356143648]
 mesh = SubResource("ArrayMesh_jalfi")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo5" unique_id=354501805]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo5" unique_id=1518490121]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.2)
 mesh = SubResource("ArrayMesh_ndrvc")
 
-[node name="Cuervo6" type="Node3D" parent="." unique_id=779330672]
+[node name="Cuervo6" type="Node3D" parent="." unique_id=1285084279]
 transform = Transform3D(0.97658765, 0, 0.21511999, 0, 1, 0, -0.21511999, 0, 0.97658765, -6, 2.5241241, 9)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo6" unique_id=778613481]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo6" unique_id=788386951]
 mesh = SubResource("ArrayMesh_mfj5e")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo6" unique_id=577659157]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo6" unique_id=2122272148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.2)
 mesh = SubResource("ArrayMesh_xyn8v")
 
-[node name="Cuervo7" type="Node3D" parent="." unique_id=1999543938]
+[node name="Cuervo7" type="Node3D" parent="." unique_id=838019235]
 transform = Transform3D(0.05395523, 0, 0.9985434, 0, 1, 0, -0.9985434, 0, 0.05395523, -8.099998, 2.7524662, 3)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo7" unique_id=172394250]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo7" unique_id=1297327170]
 mesh = SubResource("ArrayMesh_m7042")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo7" unique_id=1926762136]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo7" unique_id=478807571]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.2)
 mesh = SubResource("ArrayMesh_ci8jm")
 
-[node name="Cuervo8" type="Node3D" parent="." unique_id=1032961702]
+[node name="Cuervo8" type="Node3D" parent="." unique_id=334895418]
 transform = Transform3D(-0.9477217, 0, 0.319098, 0, 1, 0, -0.319098, 0, -0.9477217, 9.900002, 2.7338467, 2)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo8" unique_id=1638158612]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo8" unique_id=288692958]
 mesh = SubResource("ArrayMesh_qgapu")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo8" unique_id=2037139692]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo8" unique_id=2075690792]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.2)
 mesh = SubResource("ArrayMesh_riuya")
 
-[node name="Cuervo9" type="Node3D" parent="." unique_id=2000867068]
+[node name="Cuervo9" type="Node3D" parent="." unique_id=323883925]
 transform = Transform3D(-0.56098455, 0, -0.82782626, 0, 1, 0, 0.82782626, 0, -0.56098455, -5.0999985, 2.5427723, 9)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo9" unique_id=1835975]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cuervo9" unique_id=1494599290]
 mesh = SubResource("ArrayMesh_t0hg3")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo9" unique_id=253684803]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cuervo9" unique_id=674898355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.2)
 mesh = SubResource("ArrayMesh_yuyhs")
 
 [node name="fogata" parent="." unique_id=1651407241 instance=ExtResource("4_lils5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.036283493, 5)
 
-[node name="Llama" type="Node3D" parent="." unique_id=636470918]
+[node name="Llama" type="Node3D" parent="." unique_id=337943971]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.13628387, 5)
 script = ExtResource("5_yti3r")
 size = 1.2
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=105450015]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1606803268]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.2362843, 5)
 light_color = Color(1, 0.55, 0.22, 1)
 light_energy = 3.0
@@ -406,7 +406,7 @@ omni_range = 14.0
 script = ExtResource("6_dnj7s")
 parpadeo = 0.14
 
-[node name="Humo" type="GPUParticles3D" parent="." unique_id=949956975]
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=1648508992]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.2362843, 5)
 cast_shadow = 0
 visibility_range_end = 320.0
@@ -420,34 +420,34 @@ draw_pass_1 = SubResource("QuadMesh_3o1br")
 [node name="tienda" parent="." unique_id=393681831 instance=ExtResource("7_lthwq")]
 transform = Transform3D(0.6967067, 0, -0.7173561, 0, 1, 0, 0.7173561, 0, 0.6967067, 5, 0.012182236, 1)
 
-[node name="vista_cuervos" type="Area3D" parent="." unique_id=1456802708]
+[node name="vista_cuervos" type="Area3D" parent="." unique_id=156172015]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.028751373, 1.5)
 script = ExtResource("8_16mqa")
 look = "telescopio"
 uid = &"valle/vista_cuervos"
 quest_id = &"vista_valle"
 
-[node name="cuervos_cofre" type="Area3D" parent="." unique_id=867845715]
+[node name="cuervos_cofre" type="Area3D" parent="." unique_id=1568726803]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3, -0.08147049, -9.5)
 script = ExtResource("9_7oogq")
 tier = "raro"
 level = 11
 uid = &"valle/cuervos_cofre"
 
-[node name="nota_v3" type="Area3D" parent="." unique_id=1869407079]
+[node name="nota_v3" type="Area3D" parent="." unique_id=1824072292]
 transform = Transform3D(-0.9657809, 0, 0.25935936, 0, 1, 0, -0.25935936, 0, -0.9657809, -1.7024841, 0.021308865, 6.0015564)
 script = ExtResource("10_wadpl")
 dialogue_id = &"nota_v3"
 uid = &"valle/nota_v3"
 
-[node name="Zona_torre_cuervos" type="Area3D" parent="." unique_id=1241445494]
+[node name="Zona_torre_cuervos" type="Area3D" parent="." unique_id=245608541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("11_ffngp")
 reach_id = &"torre_cuervos"
 size = Vector3(34, 16, 34)
 title = "Torre de los Cuervos"
 
-[node name="Spawner_cuervos" type="Node3D" parent="." unique_id=626292953]
+[node name="Spawner_cuervos" type="Node3D" parent="." unique_id=1820554225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.03385353, 4)
 script = ExtResource("12_vyxra")
 spawner_id = &"valle/cuervos"

@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="1_6fkvo"]
 
-[node name="PatrullasCordillera" type="Node3D" unique_id=1736165951]
+[node name="PatrullasCordillera" type="Node3D" unique_id=1975714689]
 
-[node name="Spawner_ruta_0" type="Node3D" parent="." unique_id=339077759]
+[node name="Spawner_ruta_0" type="Node3D" parent="." unique_id=442094990]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -178, 20.165983, 46)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_0"
@@ -13,7 +13,7 @@ level_min = 21
 level_max = 22
 radius = 8.0
 
-[node name="Spawner_ruta_1" type="Node3D" parent="." unique_id=627841054]
+[node name="Spawner_ruta_1" type="Node3D" parent="." unique_id=689774129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 21.35902, 138)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_1"
@@ -22,7 +22,7 @@ level_min = 21
 level_max = 22
 radius = 8.0
 
-[node name="Spawner_ruta_2" type="Node3D" parent="." unique_id=1320658150]
+[node name="Spawner_ruta_2" type="Node3D" parent="." unique_id=1621016324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 29.924557, 158)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_2"
@@ -31,7 +31,7 @@ level_min = 21
 level_max = 22
 radius = 8.0
 
-[node name="Spawner_ruta_3" type="Node3D" parent="." unique_id=1054410079]
+[node name="Spawner_ruta_3" type="Node3D" parent="." unique_id=1047044632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 38.83167, 122)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_3"
@@ -40,7 +40,7 @@ level_min = 22
 level_max = 23
 radius = 8.0
 
-[node name="Spawner_ruta_4" type="Node3D" parent="." unique_id=605448241]
+[node name="Spawner_ruta_4" type="Node3D" parent="." unique_id=569964530]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 27.659576, 168)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_4"
@@ -49,7 +49,7 @@ level_min = 21
 level_max = 22
 radius = 8.0
 
-[node name="Spawner_ruta_5" type="Node3D" parent="." unique_id=898731349]
+[node name="Spawner_ruta_5" type="Node3D" parent="." unique_id=109713281]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 57.643764, 30)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_5"
@@ -58,7 +58,7 @@ level_min = 24
 level_max = 25
 radius = 8.0
 
-[node name="Spawner_ruta_6" type="Node3D" parent="." unique_id=1144177409]
+[node name="Spawner_ruta_6" type="Node3D" parent="." unique_id=580527228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 69.396545, -6)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_6"
@@ -67,7 +67,7 @@ level_min = 25
 level_max = 26
 radius = 8.0
 
-[node name="Spawner_ruta_7" type="Node3D" parent="." unique_id=1846537805]
+[node name="Spawner_ruta_7" type="Node3D" parent="." unique_id=1925623929]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 78.20781, -54)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_7"
@@ -76,7 +76,7 @@ level_min = 26
 level_max = 27
 radius = 8.0
 
-[node name="Spawner_ruta_8" type="Node3D" parent="." unique_id=564061325]
+[node name="Spawner_ruta_8" type="Node3D" parent="." unique_id=201357566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 68.30373, -30)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_8"
@@ -85,7 +85,7 @@ level_min = 25
 level_max = 26
 radius = 8.0
 
-[node name="Spawner_ruta_9" type="Node3D" parent="." unique_id=578558746]
+[node name="Spawner_ruta_9" type="Node3D" parent="." unique_id=1251279064]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -138, 64.25101, -20)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_9"
@@ -94,7 +94,7 @@ level_min = 25
 level_max = 26
 radius = 8.0
 
-[node name="Spawner_ruta_10" type="Node3D" parent="." unique_id=1387513429]
+[node name="Spawner_ruta_10" type="Node3D" parent="." unique_id=2092637113]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84, 84.21733, -78)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_10"
@@ -103,7 +103,7 @@ level_min = 27
 level_max = 28
 radius = 8.0
 
-[node name="Spawner_ruta_11" type="Node3D" parent="." unique_id=1874642475]
+[node name="Spawner_ruta_11" type="Node3D" parent="." unique_id=2008815602]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 84.88326, -76)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_11"
@@ -112,7 +112,7 @@ level_min = 27
 level_max = 28
 radius = 8.0
 
-[node name="Spawner_ruta_12" type="Node3D" parent="." unique_id=1855973692]
+[node name="Spawner_ruta_12" type="Node3D" parent="." unique_id=1692957767]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 98.569954, -124)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_12"
@@ -121,7 +121,7 @@ level_min = 28
 level_max = 29
 radius = 8.0
 
-[node name="Spawner_ruta_13" type="Node3D" parent="." unique_id=1588740520]
+[node name="Spawner_ruta_13" type="Node3D" parent="." unique_id=2048771463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 111.30072, -146)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_13"
@@ -130,7 +130,7 @@ level_min = 30
 level_max = 31
 radius = 8.0
 
-[node name="Spawner_ruta_14" type="Node3D" parent="." unique_id=2001662406]
+[node name="Spawner_ruta_14" type="Node3D" parent="." unique_id=1768565696]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 41.438675, 82)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_14"
@@ -139,7 +139,7 @@ level_min = 23
 level_max = 24
 radius = 8.0
 
-[node name="Spawner_ruta_15" type="Node3D" parent="." unique_id=636146784]
+[node name="Spawner_ruta_15" type="Node3D" parent="." unique_id=1416442836]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 32.374844, 120)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_15"
@@ -148,7 +148,7 @@ level_min = 22
 level_max = 23
 radius = 8.0
 
-[node name="Spawner_ruta_16" type="Node3D" parent="." unique_id=409081841]
+[node name="Spawner_ruta_16" type="Node3D" parent="." unique_id=1075905671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 51.86236, 30)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_16"
@@ -157,7 +157,7 @@ level_min = 24
 level_max = 25
 radius = 8.0
 
-[node name="Spawner_ruta_17" type="Node3D" parent="." unique_id=469497644]
+[node name="Spawner_ruta_17" type="Node3D" parent="." unique_id=1440762359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 62.664658, 20)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_17"
@@ -166,7 +166,7 @@ level_min = 25
 level_max = 26
 radius = 8.0
 
-[node name="Spawner_ruta_18" type="Node3D" parent="." unique_id=2132894453]
+[node name="Spawner_ruta_18" type="Node3D" parent="." unique_id=277805940]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 92.9381, -110)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_18"
@@ -175,7 +175,7 @@ level_min = 28
 level_max = 29
 radius = 8.0
 
-[node name="Spawner_ruta_19" type="Node3D" parent="." unique_id=1930412343]
+[node name="Spawner_ruta_19" type="Node3D" parent="." unique_id=1207255996]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190, 25.94764, 120)
 script = ExtResource("1_6fkvo")
 spawner_id = &"cordillera/ruta_19"

@@ -209,18 +209,18 @@ _surfaces = [{
 "vertex_data": PackedByteArray("hGs0vXJkqb57uw08iYOnvtlTrr6tewW8gyQZvvsxvb7UN6M+iYOnvtlTrr6tewW8Fmz7vmtbfL7LU6a+1twRv4ueO76frWe8iYOnvtlTrr6tewW86e/rvicPY77oJ4o+gyQZvvsxvb7UN6M+gyQZvvsxvb7UN6M+6e/rvicPY77oJ4o+M1R8vkEecb5wWxc/M1R8vkEecb5wWxc/CJYsPh67c77CQfw+gyQZvvsxvb7UN6M+CJYsPh67c77CQfw+Yt5yPsABkb55QEQ+gyQZvvsxvb7UN6M+gyQZvvsxvb7UN6M+Yt5yPsABkb55QEQ+hGs0vXJkqb57uw08CJYsPh67c77CQfw+8vbIPjsxI77R6IQ+Yt5yPsABkb55QEQ+Yt5yPsABkb55QEQ+8vbIPjsxI77R6IQ+z3cHP9JnV75kelY8Yt5yPsABkb55QEQ+z3cHP9JnV75kelY8adZ3PmJ+hr4+Vie+hGs0vXJkqb57uw08Yt5yPsABkb55QEQ+adZ3PmJ+hr4+Vie+adZ3PmJ+hr4+Vie+z3cHP9JnV75kelY8gCXuPtprOb7TdYu+adZ3PmJ+hr4+Vie+gCXuPtprOb7TdYu+OYcgPiecPb7KnMC+hGs0vXJkqb57uw08adZ3PmJ+hr4+Vie+r+rLvdZmp75Vh4m+hGs0vXJkqb57uw08r+rLvdZmp75Vh4m+iYOnvtlTrr6tewW8adZ3PmJ+hr4+Vie+OYcgPiecPb7KnMC+r+rLvdZmp75Vh4m+r+rLvdZmp75Vh4m+Fmz7vmtbfL7LU6a+iYOnvtlTrr6tewW8r+rLvdZmp75Vh4m+Mh03vkwvUb6L0gW/Fmz7vmtbfL7LU6a+r+rLvdZmp75Vh4m+OYcgPiecPb7KnMC+Mh03vkwvUb6L0gW/OYcgPiecPb7KnMC+t+u+PAAAAAAyrTC/Mh03vkwvUb6L0gW/M1R8vkEecb5wWxc/qcUbvbZlgL3HBCU/CJYsPh67c77CQfw+M1R8vkEecb5wWxc/V4buvgAAAABNdQQ/qcUbvbZlgL3HBCU/V4buvgAAAABNdQQ/vWQtvvWaPj72A8Q+qcUbvbZlgL3HBCU/qcUbvbZlgL3HBCU/EcKkPgAAAAAtsc4+CJYsPh67c77CQfw+CJYsPh67c77CQfw+EcKkPgAAAAAtsc4+8vbIPjsxI77R6IQ+8vbIPjsxI77R6IQ+EcKkPgAAAAAtsc4+MRUbPwAAAABU5T0+8vbIPjsxI77R6IQ+MRUbPwAAAABU5T0+z3cHP9JnV75kelY8EcKkPgAAAAAtsc4+oIvwPsywYT5pIJI+MRUbPwAAAABU5T0+qcUbvbZlgL3HBCU/WjYtPtUeBj5b69I+EcKkPgAAAAAtsc4+EcKkPgAAAAAtsc4+WjYtPtUeBj5b69I+oIvwPsywYT5pIJI+qcUbvbZlgL3HBCU/vWQtvvWaPj72A8Q+WjYtPtUeBj5b69I+WjYtPtUeBj5b69I+5YS9PTYXpz4E0FA+oIvwPsywYT5pIJI+vWQtvvWaPj72A8Q+5YS9PTYXpz4E0FA+WjYtPtUeBj5b69I+BS2Rvjnktj4ZAyo+5YS9PTYXpz4E0FA+vWQtvvWaPj72A8Q+t9n5vo6LQj74UZI+BS2Rvjnktj4ZAyo+vWQtvvWaPj72A8Q+1twRv4ueO76frWe8OojtvgAAAAACy+496e/rvicPY77oJ4o+iYOnvtlTrr6tewW81twRv4ueO76frWe86e/rvicPY77oJ4o+1twRv4ueO76frWe89EkNvwAAAACfDC2+OojtvgAAAAACy+49Fmz7vmtbfL7LU6a+9EkNvwAAAACfDC2+1twRv4ueO76frWe8OojtvgAAAAACy+49V4buvgAAAABNdQQ/6e/rvicPY77oJ4o+6e/rvicPY77oJ4o+V4buvgAAAABNdQQ/M1R8vkEecb5wWxc/OojtvgAAAAACy+49t9n5vo6LQj74UZI+V4buvgAAAABNdQQ/OojtvgAAAAACy+49oWcYv84NbT5qfoQ7t9n5vo6LQj74UZI+9EkNvwAAAACfDC2+oWcYv84NbT5qfoQ7OojtvgAAAAACy+49Mh03vkwvUb6L0gW/Wqh+vgAAAACIxZ++Fmz7vmtbfL7LU6a+Wqh+vgAAAACIxZ++9EkNvwAAAACfDC2+Fmz7vmtbfL7LU6a+Mh03vkwvUb6L0gW/t+u+PAAAAAAyrTC/Wqh+vgAAAACIxZ++t+u+PAAAAAAyrTC/YgbyvUFbPj6F1cm+Wqh+vgAAAACIxZ++t+u+PAAAAAAyrTC/VUNOPn1wPj6C1/W+YgbyvUFbPj6F1cm+Wqh+vgAAAACIxZ++O0DSvvC9Dz5VgHG+9EkNvwAAAACfDC2+Wqh+vgAAAACIxZ++YgbyvUFbPj6F1cm+O0DSvvC9Dz5VgHG+9EkNvwAAAACfDC2+O0DSvvC9Dz5VgHG+oWcYv84NbT5qfoQ7YgbyvUFbPj6F1cm+5ZByvmjgoz7zeBu+O0DSvvC9Dz5VgHG+O0DSvvC9Dz5VgHG+5ZByvmjgoz7zeBu+oWcYv84NbT5qfoQ7gCXuPtprOb7TdYu+3WCxPgAAAAA8BsW+OYcgPiecPb7KnMC+gCXuPtprOb7TdYu+v8gGPwAAAADnfwe+3WCxPgAAAAA8BsW+z3cHP9JnV75kelY8v8gGPwAAAADnfwe+gCXuPtprOb7TdYu+MRUbPwAAAABU5T0+v8gGPwAAAADnfwe+z3cHP9JnV75kelY8v8gGPwAAAADnfwe+tnTaPrg4Uj554n++3WCxPgAAAAA8BsW+MRUbPwAAAABU5T0+ylUHP9cOLj6OxVY8v8gGPwAAAADnfwe+v8gGPwAAAADnfwe+ylUHP9cOLj6OxVY8tnTaPrg4Uj554n++MRUbPwAAAABU5T0+oIvwPsywYT5pIJI+ylUHP9cOLj6OxVY8oIvwPsywYT5pIJI+EUStPl1HtD5jAgk8ylUHP9cOLj6OxVY8ylUHP9cOLj6OxVY8EUStPl1HtD5jAgk8tnTaPrg4Uj554n++3WCxPgAAAAA8BsW+tnTaPrg4Uj554n++VUNOPn1wPj6C1/W+3WCxPgAAAAA8BsW+VUNOPn1wPj6C1/W+t+u+PAAAAAAyrTC/3WCxPgAAAAA8BsW+t+u+PAAAAAAyrTC/OYcgPiecPb7KnMC+VUNOPn1wPj6C1/W+EUnlPYmukz6g+Gu+YgbyvUFbPj6F1cm+tnTaPrg4Uj554n++EUnlPYmukz6g+Gu+VUNOPn1wPj6C1/W+EUnlPYmukz6g+Gu+5ZByvmjgoz7zeBu+YgbyvUFbPj6F1cm+EUStPl1HtD5jAgk8EUnlPYmukz6g+Gu+tnTaPrg4Uj554n++EUnlPYmukz6g+Gu+R7rvu/dnzj6Xdz895ZByvmjgoz7zeBu+EUStPl1HtD5jAgk8R7rvu/dnzj6Xdz89EUnlPYmukz6g+Gu+5ZByvmjgoz7zeBu+R7rvu/dnzj6Xdz89BS2Rvjnktj4ZAyo+5ZByvmjgoz7zeBu+BS2Rvjnktj4ZAyo+oWcYv84NbT5qfoQ7BS2Rvjnktj4ZAyo+R7rvu/dnzj6Xdz895YS9PTYXpz4E0FA+5YS9PTYXpz4E0FA+R7rvu/dnzj6Xdz89EUStPl1HtD5jAgk85YS9PTYXpz4E0FA+EUStPl1HtD5jAgk8oIvwPsywYT5pIJI+oWcYv84NbT5qfoQ7BS2Rvjnktj4ZAyo+t9n5vo6LQj74UZI+V4buvgAAAABNdQQ/t9n5vo6LQj74UZI+vWQtvvWaPj72A8Q+15CDBP/6gD3XkIME//qAPdeQgwT/+oA9xk4tNJzNMVnGTi00nM0xWcZOLTSczTFZzlk0NBzVcVXOWTQ0HNVxVc5ZNDQc1XFVZ1sEOgvU+VVnWwQ6C9T5VWdbBDoL1PlVWImzMjDyGDlYibMyMPIYOViJszIw8hg58JhWK97ibzHwmFYr3uJvMfCYVive4m8xaZrVFDbqGzVpmtUUNuobNWma1RQ26hs1SavuPtzMbiZJq+4+3MxuJkmr7j7czG4m0aLJQpXRyijRoslCldHKKNGiyUKV0cooRpvAFUPpoTRGm8AVQ+mhNEabwBVD6aE0bZrWFDTqGjVtmtYUNOoaNW2a1hQ06ho1xqcZGaXj0jHGpxkZpePSMcanGRml49IxNa+xDJ7uTzc1r7EMnu5PNzWvsQye7k83bZrVFDXqGzVtmtUUNeobNW2a1RQ16hs11IZGBKH70T3UhkYEofvRPdSGRgSh+9E9l7rHF1Xfqi+XuscXVd+qL5e6xxdV36ovn1xPENTslEmfXE8Q1OyUSZ9cTxDU7JRJ9lCNCwPw/Uf2UI0LA/D9R/ZQjQsD8P1HP7z/FLXh2jA/vP8UteHaMD+8/xS14dowMMQZF1XcKy4wxBkXVdwrLjDEGRdV3CsuZpCMVv//IMxmkIxW//8gzGaQjFb//yDMDWQNhCPj/78NZA2EI+P/vw1kDYQj4/+/p3Zsus7u/7+ndmy6zu7/v6d2bLrO7v+/7bFGe///69ntsUZ7///r2e2xRnv//+vZzbrYbCdF/z/NuthsJ0X/P8262GwnRf8/LqoUYf//ztsuqhRh///O2y6qFGH//87bpa4FUsxI/z+lrgVSzEj/P6WuBVLMSP8/+rZ4gf//ztv6tniB///O2/q2eIH//87bfaFLo///Htd9oUuj//8e132hS6P//x7Xa5m2mP//v89rmbaY//+/z2uZtpj//7/Pc4U5wPv1/bpzhTnA+/X9unOFOcD79f26cIU7wP/1/7pwhTvA//X/unCFO8D/9f+6c4U6wPv1/bpzhTrA+/X9unOFOsD79f26MYB+x6b/078xgH7Hpv/TvzGAfsem/9O/NXARuqLkrc01cBG6ouStzTVwEbqi5K3NoTThlPCl/7+hNOGU8KX/v6E04ZTwpf+/ylB8N4XNPFnKUHw3hc08WcpQfDeFzTxZKjN+mySe/78qM36bJJ7/vyozfpsknv+/jgkNYM1n/7+OCQ1gzWf/v44JDWDNZ/+/LQI2fWF//78tAjZ9YX//vy0CNn1hf/+/9ElnWL+x/7/0SWdYv7H/v/RJZ1i/sf+/5A2OcWF//7/kDY5xYX//v+QNjnFhf/+/GjaQYQyf/78aNpBhDJ//vxo2kGEMn/+/1TUCYSSe/7/VNQJhJJ7/v9U1AmEknv+/lidt2v//zSSWJ23a///NJJYnbdr//80kOSGd4f//eys5IZ3h//97KzkhneH//3srJxiZw3FK/78nGJnDcUr/vycYmcNxSv+/YBclw3FK/79gFyXDcUr/v2AXJcNxSv+/1UIF8y/rZsrVQgXzL+tmytVCBfMv62bKHwD9KP//eysfAP0o//97Kx8A/Sj//3srjAVzKv//L1aMBXMq//8vVowFcyr//y9WixsmzclA/7+LGybNyUD/v4sbJs3JQP+/rTP43wXPfNitM/jfBc982K0z+N8Fz3zYrTP33wXPfNitM/ffBc982K0z998Fz3zYyeIrGWHf/z/J4isZYd//P8niKxlh3/8/3PGIvUe1/z/c8Yi9R7X/P9zxiL1Htf8/6vHdW8aY/z/q8d1bxpj/P+rx3VvGmP8/e/HSWo+Z/z978dJaj5n/P3vx0lqPmf8/bfqHuEe1/z9t+oe4R7X/P236h7hHtf8/Re6+p4+Z/z9F7r6nj5n/P0XuvqePmf8/mOm8sSKh/z+Y6byxIqH/P5jpvLEiof8/Ssw4qzFz/z9KzDirMXP/P0rMOKsxc/8/5r2ywGjBtKDmvbLAaMG0oOa9ssBowbSg4sUDyDHBmKDixQPIMcGYoOLFA8gxwZig7/CKxwPA/z/v8IrHA8D/P+/wiscDwP8/xfI8yM/B/z/F8jzIz8H/P8XyPMjPwf8/HtTeKETCIiEe1N4oRMIiIR7U3ihEwiIhMFEP9gny+cYwUQ/2CfL5xjBRD/YJ8vnGUK4L7N7mb7NQrgvs3uZvs1CuC+ze5m+zeE/z/Eb7W8J4T/P8RvtbwnhP8/xG+1vCsLWb7rnn3LOwtZvuuefcs7C1m+6559yzRlq9/6H/LcBGWr3/of8twEZavf+h/y3AMam69qbz0rkxqbr2pvPSuTGpuvam89K5mlyR6vHnBcyaXJHq8ecFzJpckerx5wXMYVaB5Bjhcs9hVoHkGOFyz2FWgeQY4XLP/YJA1aj70739gkDVqPvTvf2CQNWo+9O9fo8w0rDr2LV+jzDSsOvYtX6PMNKw69i1FJAF0czqZbUUkAXRzOpltRSQBdHM6mW1M1ncwBbQ89czWdzAFtDz1zNZ3MAW0PPX/XBJvdHmlsz9cEm90eaWzP1wSb3R5pbM")
 }]
 
-[node name="AtalayaRota" type="Node3D" unique_id=1209260083]
+[node name="AtalayaRota" type="Node3D" unique_id=516233078]
 
 [node name="torre" parent="." unique_id=1473569049 instance=ExtResource("1_4sden")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="runa_hielo_atalaya" type="Area3D" parent="." unique_id=173888937]
+[node name="runa_hielo_atalaya" type="Area3D" parent="." unique_id=579656293]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.15362, 0.5)
 script = ExtResource("2_sgul0")
 uid = &"valle/runa_hielo_atalaya"
 quest_id = &"runa_hielo_atalaya"
 
-[node name="runa_electricidad_torre" type="Area3D" parent="." unique_id=1113036744]
+[node name="runa_electricidad_torre" type="Area3D" parent="." unique_id=196364307]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3999939, 11.095156, 0.5)
 script = ExtResource("3_a8nfe")
 uid = &"valle/runa_electricidad_torre"
@@ -228,12 +228,12 @@ uid = &"valle/runa_electricidad_torre"
 [node name="brasero" parent="." unique_id=1367805254 instance=ExtResource("4_k1gay")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.199997, 11.2717, -0.8999996)
 
-[node name="Llama" type="Node3D" parent="." unique_id=2002123604]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.199997, 12.571703, -0.8999996)
+[node name="Llama" type="Node3D" parent="." unique_id=473132858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.199997, 12.371702, -0.8999996)
 script = ExtResource("5_vhb0u")
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1054674249]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.199997, 13.171701, -0.8999996)
+[node name="Luz" type="OmniLight3D" parent="." unique_id=769057953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.199997, 12.971701, -0.8999996)
 light_color = Color(1, 0.6, 0.25, 1)
 light_energy = 4.0
 omni_range = 12.0
@@ -241,7 +241,7 @@ script = ExtResource("6_e0y1m")
 parpadeo = 0.14
 puede_sombra = false
 
-[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=1942972810]
+[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=576439260]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.199997, 18.071703, -0.8999996)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_gu5je")
@@ -249,165 +249,165 @@ mesh = SubResource("QuadMesh_gu5je")
 [node name="muro_danado" parent="." unique_id=1712162175 instance=ExtResource("8_be447")]
 transform = Transform3D(-0.34441504, 0, -0.8314916, 0, 0.9, 0, 0.8314916, 0, -0.34441504, 11.548492, 0.95215034, 4.7835426)
 
-[node name="muro_danado2" parent="." unique_id=190739434 instance=ExtResource("8_be447")]
+[node name="muro_danado2" parent="." unique_id=1334660328 instance=ExtResource("8_be447")]
 transform = Transform3D(-0.63639605, 0, -0.63639605, 0, 0.9, 0, 0.63639605, 0, -0.63639605, 8.838837, 0.89222527, 8.838835)
 
 [node name="muro_arco_ciego" parent="." unique_id=1722082775 instance=ExtResource("9_mm8jj")]
 transform = Transform3D(-0.83149153, 0, -0.34441513, 0, 0.9, 0, 0.34441513, 0, -0.83149153, 4.783539, 0.8856678, 11.548494)
 
-[node name="muro_danado3" parent="." unique_id=398851815 instance=ExtResource("8_be447")]
+[node name="muro_danado3" parent="." unique_id=1341689283 instance=ExtResource("8_be447")]
 transform = Transform3D(-0.9, 0, 7.86805e-08, 0, 0.9, 0, -7.86805e-08, 0, -0.9, 0, 0.96857643, 12.5)
 
-[node name="muro_danado4" parent="." unique_id=171640498 instance=ExtResource("8_be447")]
+[node name="muro_danado4" parent="." unique_id=2100789854 instance=ExtResource("8_be447")]
 transform = Transform3D(-3.934025e-08, 0, 0.9, 0, 0.9, 0, -0.9, 0, -3.934025e-08, -12.5, 0.9154358, 0)
 
-[node name="muro_arco_ciego2" parent="." unique_id=884606481 instance=ExtResource("9_mm8jj")]
+[node name="muro_arco_ciego2" parent="." unique_id=2038464278 instance=ExtResource("9_mm8jj")]
 transform = Transform3D(0.34441507, 0, 0.83149153, 0, 0.9, 0, -0.83149153, 0, 0.34441507, -11.548492, 0.9244709, -4.7835426)
 
-[node name="muro_danado5" parent="." unique_id=867269107 instance=ExtResource("8_be447")]
+[node name="muro_danado5" parent="." unique_id=67999279 instance=ExtResource("8_be447")]
 transform = Transform3D(0.63639605, 0, 0.63639605, 0, 0.9, 0, -0.63639605, 0, 0.63639605, -8.838837, 0.96860695, -8.838837)
 
-[node name="muro_danado6" parent="." unique_id=784789917 instance=ExtResource("8_be447")]
+[node name="muro_danado6" parent="." unique_id=609873631 instance=ExtResource("8_be447")]
 transform = Transform3D(0.83149153, 0, 0.3444151, 0, 0.9, 0, -0.3444151, 0, 0.83149153, -4.783539, 0.92391396, -11.548492)
 
-[node name="muro_arco_ciego3" parent="." unique_id=614034583 instance=ExtResource("9_mm8jj")]
+[node name="muro_arco_ciego3" parent="." unique_id=20168309 instance=ExtResource("9_mm8jj")]
 transform = Transform3D(0.9, 0, 1.653273e-16, 0, 0.9, 0, -1.653273e-16, 0, 0.9, 0, 0.8817749, -12.5)
 
-[node name="muro_danado7" parent="." unique_id=1996824312 instance=ExtResource("8_be447")]
+[node name="muro_danado7" parent="." unique_id=1637938623 instance=ExtResource("8_be447")]
 transform = Transform3D(0.83149153, 0, -0.3444151, 0, 0.9, 0, 0.3444151, 0, 0.83149153, 4.783539, 0.8878765, -11.548492)
 
-[node name="muro_danado8" parent="." unique_id=1156090167 instance=ExtResource("8_be447")]
+[node name="muro_danado8" parent="." unique_id=1447198832 instance=ExtResource("8_be447")]
 transform = Transform3D(0.63639605, 0, -0.63639605, 0, 0.9, 0, 0.63639605, 0, 0.63639605, 8.838837, 0.9008999, -8.838837)
 
-[node name="muro_arco_ciego4" parent="." unique_id=1146327518 instance=ExtResource("9_mm8jj")]
+[node name="muro_arco_ciego4" parent="." unique_id=1328848339 instance=ExtResource("9_mm8jj")]
 transform = Transform3D(0.34441507, 0, -0.83149153, 0, 0.9, 0, 0.83149153, 0, 0.34441507, 11.548492, 0.90895844, -4.7835426)
 
 [node name="muro_a" parent="." unique_id=516358239 instance=ExtResource("10_1jq85")]
 transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 0.95, 0, 0.95, 0, -4.152582e-08, 12.5, 0.94410515, 0)
 
-[node name="Roca" type="Node3D" parent="." unique_id=2081537384]
+[node name="Roca" type="Node3D" parent="." unique_id=1634626592]
 transform = Transform3D(0.8348521, 0, -0.55047435, 0, 1, 0, 0.55047435, 0, 0.8348521, 9, 1.3558025, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca" unique_id=1442243945]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca" unique_id=509385119]
 mesh = SubResource("ArrayMesh_upa15")
 
-[node name="Roca2" type="Node3D" parent="." unique_id=2112167553]
+[node name="Roca2" type="Node3D" parent="." unique_id=1828502974]
 transform = Transform3D(0.4772828, 0, 0.8787497, 0, 1, 0, -0.8787497, 0, 0.4772828, -5.048462, -0.14023972, 8.632093)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca2" unique_id=1777433668]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca2" unique_id=1875410626]
 mesh = SubResource("ArrayMesh_tllgn")
 
-[node name="Roca3" type="Node3D" parent="." unique_id=1816658701]
+[node name="Roca3" type="Node3D" parent="." unique_id=1642139920]
 transform = Transform3D(-0.88480264, 0, -0.465966, 0, 1, 0, 0.465966, 0, -0.88480264, -5.392868, 1.3248672, -9.587334)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca3" unique_id=326352639]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca3" unique_id=1727851832]
 mesh = SubResource("ArrayMesh_w4224")
 
-[node name="Roca4" type="Node3D" parent="." unique_id=366268480]
+[node name="Roca4" type="Node3D" parent="." unique_id=561690850]
 transform = Transform3D(0.2632324, 0, -0.96473247, 0, 1, 0, 0.96473247, 0, 0.2632324, 11.998306, 1.3478107, 0.20176697)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca4" unique_id=288679612]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca4" unique_id=1490732173]
 mesh = SubResource("ArrayMesh_6sj8v")
 
-[node name="Roca5" type="Node3D" parent="." unique_id=454260736]
+[node name="Roca5" type="Node3D" parent="." unique_id=1663878715]
 transform = Transform3D(-0.06928799, 0, -0.9975967, 0, 1, 0, 0.9975967, 0, -0.06928799, -4.6735992, -0.2338295, 7.691391)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca5" unique_id=1283316651]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca5" unique_id=898092905]
 mesh = SubResource("ArrayMesh_m4bey")
 
-[node name="Roca6" type="Node3D" parent="." unique_id=1562704809]
+[node name="Roca6" type="Node3D" parent="." unique_id=1560303183]
 transform = Transform3D(0.5559966, 0, -0.83118457, 0, 1, 0, 0.83118457, 0, 0.5559966, -4.755371, 1.3146133, -8.796959)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca6" unique_id=776961923]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca6" unique_id=681345950]
 mesh = SubResource("ArrayMesh_h37oq")
 
-[node name="Roca7" type="Node3D" parent="." unique_id=1762990770]
+[node name="Roca7" type="Node3D" parent="." unique_id=1025233221]
 transform = Transform3D(-0.83459, 0, -0.5508716, 0, 1, 0, 0.5508716, 0, -0.83459, 10.993774, 1.3531933, 0.36985397)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca7" unique_id=436246490]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca7" unique_id=1843829212]
 mesh = SubResource("ArrayMesh_2cyhq")
 
-[node name="Roca8" type="Node3D" parent="." unique_id=1907313291]
+[node name="Roca8" type="Node3D" parent="." unique_id=529263827]
 transform = Transform3D(0.5482536, 0, 0.8363121, 0, 1, 0, -0.8363121, 0, 0.5482536, -6.403015, -0.28847885, 10.148962)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca8" unique_id=1771602090]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca8" unique_id=1232166245]
 mesh = SubResource("ArrayMesh_jhe4w")
 
-[node name="Roca9" type="Node3D" parent="." unique_id=1705634817]
+[node name="Roca9" type="Node3D" parent="." unique_id=690652598]
 transform = Transform3D(0.8670325, 0, -0.49825153, 0, 1, 0, 0.49825153, 0, 0.8670325, -4.146103, 1.3090401, -7.988102)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca9" unique_id=430691147]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca9" unique_id=1363711903]
 mesh = SubResource("ArrayMesh_0q5uj")
 
-[node name="Roca10" type="Node3D" parent="." unique_id=271642619]
+[node name="Roca10" type="Node3D" parent="." unique_id=1106920969]
 transform = Transform3D(0.8035901, 0, -0.5951831, 0, 1, 0, 0.5951831, 0, 0.8035901, 9.987274, 1.3572502, 0.5042267)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca10" unique_id=1739500054]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca10" unique_id=409510244]
 mesh = SubResource("ArrayMesh_8nrb2")
 
-[node name="Roca11" type="Node3D" parent="." unique_id=272610665]
+[node name="Roca11" type="Node3D" parent="." unique_id=140347771]
 transform = Transform3D(-0.99645054, 0, 0.08417995, 0, 1, 0, -0.08417995, 0, -0.99645054, -6.0250244, -0.41444778, 9.203212)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca11" unique_id=1289874876]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca11" unique_id=520429018]
 mesh = SubResource("ArrayMesh_jxio5")
 
-[node name="Roca12" type="Node3D" parent="." unique_id=877355761]
+[node name="Roca12" type="Node3D" parent="." unique_id=1595008268]
 transform = Transform3D(0.24909133, 0, -0.96848, 0, 1, 0, 0.96848, 0, 0.24909133, -5.348282, 1.3284912, -10.742249)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca12" unique_id=503395729]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca12" unique_id=1372548448]
 mesh = SubResource("ArrayMesh_rnsvm")
 
-[node name="Roca13" type="Node3D" parent="." unique_id=1280590068]
+[node name="Roca13" type="Node3D" parent="." unique_id=2065537703]
 transform = Transform3D(-0.6694667, 0, 0.7428421, 0, 1, 0, -0.7428421, 0, -0.6694667, 8.979645, 1.3597832, 0.60487175)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca13" unique_id=422232870]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca13" unique_id=595910660]
 mesh = SubResource("ArrayMesh_od357")
 
-[node name="Roca14" type="Node3D" parent="." unique_id=736289260]
+[node name="Roca14" type="Node3D" parent="." unique_id=504220673]
 transform = Transform3D(-0.85544246, 0, -0.51789784, 0, 1, 0, 0.51789784, 0, -0.85544246, -5.6171875, -0.47335815, 8.273279)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca14" unique_id=996450045]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roca14" unique_id=1580939682]
 mesh = SubResource("ArrayMesh_e2h0a")
 
-[node name="nota_06" type="Area3D" parent="." unique_id=681092535]
+[node name="nota_06" type="Area3D" parent="." unique_id=542270154]
 transform = Transform3D(-0.025301661, 0, 0.99967986, 0, 1, 0, -0.99967986, 0, -0.025301661, -7.721298, -0.5347253, 3.4807568)
 script = ExtResource("11_j50ts")
 dialogue_id = &"nota_06"
 uid = &"valle/nota_06"
 
-[node name="pista_torre" type="Area3D" parent="." unique_id=896018049]
+[node name="pista_torre" type="Area3D" parent="." unique_id=609609070]
 transform = Transform3D(0.9998768, 0, -0.01569523, 0, 1, 0, 0.01569523, 0, 0.9998768, -8, 1.109314, -4)
 script = ExtResource("11_j50ts")
 dialogue_id = &"pista_torre"
 uid = &"valle/pista_torre"
 
-[node name="pista_reja" type="Area3D" parent="." unique_id=159205978]
+[node name="pista_reja" type="Area3D" parent="." unique_id=290946928]
 transform = Transform3D(-0.7902113, 0, -0.61283445, 0, 1, 0, 0.61283445, 0, -0.7902113, 10.5, 1.1642017, 3)
 script = ExtResource("11_j50ts")
 dialogue_id = &"pista_reja"
 uid = &"valle/pista_reja"
 
-[node name="secreto_atalaya" type="Area3D" parent="." unique_id=1640258855]
+[node name="secreto_atalaya" type="Area3D" parent="." unique_id=521964910]
 transform = Transform3D(0.6967067, 0, 0.7173561, 0, 1, 0, -0.7173561, 0, 0.6967067, 4, 1.0979481, -9.5)
 script = ExtResource("12_isnxj")
 tier = "oculto"
 level = 4
 uid = &"valle/secreto_atalaya"
 
-[node name="atalaya_cofre" type="Area3D" parent="." unique_id=1709879308]
+[node name="atalaya_cofre" type="Area3D" parent="." unique_id=1740024620]
 transform = Transform3D(-0.99913514, 0, 0.04158076, 0, 1, 0, -0.04158076, 0, -0.99913514, -2, 0.7667198, 8.5)
 script = ExtResource("12_isnxj")
 level = 3
 uid = &"valle/atalaya_cofre"
 
-[node name="Zona_atalaya_rota" type="Area3D" parent="." unique_id=1747466539]
+[node name="Zona_atalaya_rota" type="Area3D" parent="." unique_id=162258658]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("13_28vkf")
 reach_id = &"atalaya_rota"
 size = Vector3(30, 20, 30)
 title = "Atalaya Rota"
 
-[node name="Spawner_atalaya" type="Node3D" parent="." unique_id=790431165]
+[node name="Spawner_atalaya" type="Node3D" parent="." unique_id=1495487961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -1.0774326, 6)
 script = ExtResource("14_hkek7")
 spawner_id = &"valle/atalaya"

@@ -17,9 +17,9 @@ shader_parameter/color = Color(0.75, 0.55, 1, 1)
 material = SubResource("ShaderMaterial_vnvve")
 size = Vector2(7.2, 90)
 
-[node name="CordilleraCorona" type="Node3D" unique_id=1725237244]
+[node name="CordilleraCorona" type="Node3D" unique_id=1917932603]
 
-[node name="Muro" type="Node3D" parent="." unique_id=915491344]
+[node name="Muro" type="Node3D" parent="." unique_id=1046455851]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1159668, 28)
 script = ExtResource("1_ogl70")
 mision = &"m8_cristal"
@@ -29,43 +29,43 @@ aviso = "Afiná los tres cristales para abrir el camino a la cumbre."
 [node name="cristal_gigante" parent="." unique_id=1400023908 instance=ExtResource("2_gtnjy")]
 transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 29, 11.48497, 0)
 
-[node name="cristal_gigante2" parent="." unique_id=2023609380 instance=ExtResource("2_gtnjy")]
+[node name="cristal_gigante2" parent="." unique_id=1597493033 instance=ExtResource("2_gtnjy")]
 transform = Transform3D(0.7391036, 0, 0.30614677, 0, 0.8, 0, -0.30614677, 0, 0.7391036, 26.792507, 8.367615, 11.097824)
 
-[node name="cristal_gigante3" parent="." unique_id=2104066760 instance=ExtResource("2_gtnjy")]
+[node name="cristal_gigante3" parent="." unique_id=261381881 instance=ExtResource("2_gtnjy")]
 transform = Transform3D(0.7424621, 0, 0.7424621, 0, 1.05, 0, -0.7424621, 0, 0.7424621, 20.506096, 12.672195, 20.506104)
 
-[node name="cristal_gigante4" parent="." unique_id=392338149 instance=ExtResource("2_gtnjy")]
+[node name="cristal_gigante4" parent="." unique_id=143695702 instance=ExtResource("2_gtnjy")]
 transform = Transform3D(-0.38890874, 0, 0.38890874, 0, 0.55, 0, -0.38890874, 0, -0.38890874, -20.506096, 11.823639, 20.506104)
 
-[node name="cristal_gigante5" parent="." unique_id=1332762100 instance=ExtResource("2_gtnjy")]
+[node name="cristal_gigante5" parent="." unique_id=61448380 instance=ExtResource("2_gtnjy")]
 transform = Transform3D(-0.7391036, 0, 0.3061468, 0, 0.8, 0, -0.3061468, 0, -0.7391036, -26.792507, 11.043655, 11.097824)
 
-[node name="cristal_gigante6" parent="." unique_id=1510605305 instance=ExtResource("2_gtnjy")]
+[node name="cristal_gigante6" parent="." unique_id=1654347811 instance=ExtResource("2_gtnjy")]
 transform = Transform3D(-1.05, 0, -9.1793915e-08, 0, 1.05, 0, 9.1793915e-08, 0, -1.05, -29, 9.769196, 0)
 
-[node name="cristal_gigante7" parent="." unique_id=1288314478 instance=ExtResource("2_gtnjy")]
+[node name="cristal_gigante7" parent="." unique_id=424573598 instance=ExtResource("2_gtnjy")]
 transform = Transform3D(-0.5081337, 0, -0.21047589, 0, 0.55, 0, 0.21047589, 0, -0.5081337, -26.792507, 10.670959, -11.097824)
 
-[node name="cristal_gigante8" parent="." unique_id=897505529 instance=ExtResource("2_gtnjy")]
+[node name="cristal_gigante8" parent="." unique_id=1159086630 instance=ExtResource("2_gtnjy")]
 transform = Transform3D(-0.56568545, 0, -0.5656854, 0, 0.8, 0, 0.5656854, 0, -0.56568545, -20.506096, 5.3271484, -20.506104)
 
-[node name="cristal_gigante9" parent="." unique_id=1546187940 instance=ExtResource("2_gtnjy")]
+[node name="cristal_gigante9" parent="." unique_id=1600673532 instance=ExtResource("2_gtnjy")]
 transform = Transform3D(-0.40181774, 0, -0.97007346, 0, 1.05, 0, 0.97007346, 0, -0.40181774, -11.097819, 12.014679, -26.792511)
 
-[node name="cristal_gigante10" parent="." unique_id=1650228870 instance=ExtResource("2_gtnjy")]
+[node name="cristal_gigante10" parent="." unique_id=1386339334 instance=ExtResource("2_gtnjy")]
 transform = Transform3D(6.5586847e-09, 0, -0.55, 0, 0.55, 0, 0.55, 0, 6.5586847e-09, -5.3272134e-15, 10.687744, -29)
 
-[node name="cristal_gigante11" parent="." unique_id=805035888 instance=ExtResource("2_gtnjy")]
+[node name="cristal_gigante11" parent="." unique_id=775627655 instance=ExtResource("2_gtnjy")]
 transform = Transform3D(0.3061469, 0, -0.73910356, 0, 0.8, 0, 0.73910356, 0, 0.3061469, 11.097819, 7.5779724, -26.792511)
 
-[node name="cristal_gigante12" parent="." unique_id=1259354915 instance=ExtResource("2_gtnjy")]
+[node name="cristal_gigante12" parent="." unique_id=1988798287 instance=ExtResource("2_gtnjy")]
 transform = Transform3D(0.7424619, 0, -0.7424622, 0, 1.05, 0, 0.7424622, 0, 0.7424619, 20.506096, 9.504211, -20.506104)
 
-[node name="cristal_gigante13" parent="." unique_id=1555776347 instance=ExtResource("2_gtnjy")]
+[node name="cristal_gigante13" parent="." unique_id=591670817 instance=ExtResource("2_gtnjy")]
 transform = Transform3D(0.50813377, 0, -0.21047589, 0, 0.55, 0, 0.21047589, 0, 0.50813377, 26.792507, 10.543228, -11.097824)
 
-[node name="Spawner_coloso" type="Node3D" parent="." unique_id=639892259]
+[node name="Spawner_coloso" type="Node3D" parent="." unique_id=1929438774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.040878296, -4)
 script = ExtResource("3_uvacd")
 spawner_id = &"cordillera/coloso"
@@ -77,19 +77,19 @@ elite_chance = 0.0
 radius = 1.0
 only_quest = &"m8_cristal"
 
-[node name="corona_cofre" type="Area3D" parent="." unique_id=1245064439]
+[node name="corona_cofre" type="Area3D" parent="." unique_id=1876822899]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.023727417, -20)
 script = ExtResource("4_rcw6l")
 tier = "raro"
 level = 30
 uid = &"cordillera/corona_cofre"
 
-[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=1847234287]
+[node name="Resplandor" type="MeshInstance3D" parent="." unique_id=1366036321]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 49.15065, -24)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_h4h75")
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=694522019 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1654723502 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
 light_color = Color(0.55, 0.6, 1, 1)
 light_energy = 2.0
@@ -98,13 +98,13 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 36.0
 
-[node name="santuario_corona" type="Area3D" parent="." unique_id=1460303517]
+[node name="santuario_corona" type="Area3D" parent="." unique_id=471273196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -9.632103, 40)
 script = ExtResource("6_x2ipe")
 shrine_name = "Santuario de la Corona"
 uid = &"cordillera/santuario_corona"
 
-[node name="Zona_corona_prismatica" type="Area3D" parent="." unique_id=2124671597]
+[node name="Zona_corona_prismatica" type="Area3D" parent="." unique_id=34696514]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("7_dbga4")
 reach_id = &"corona_prismatica"

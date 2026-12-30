@@ -70,7 +70,7 @@ func _snapshot(player: Player) -> Dictionary:
 func _decode(data: Dictionary) -> CharacterState:
 	if not data.get("items") is Dictionary or not data.get("path") is String or not data.get("role") is String:
 		return null
-	if not data.get("level") is int or data.level < 1 or data.level > 100 or not SpellFactory.Kit.RESOURCES.has(data.role):
+	if not data.get("level") is int or data.level < 1 or data.level > 100 or (data.role != "" and not SpellFactory.Kit.RESOURCES.has(data.role)):
 		return null
 	for key in ["mana","charge"]:
 		if not data.get(key) is float or not is_finite(data[key]):

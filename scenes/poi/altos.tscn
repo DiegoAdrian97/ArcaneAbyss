@@ -9,48 +9,48 @@
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="7_6ksdc"]
 [ext_resource type="Script" path="res://src/enemies/enemy_spawner.gd" id="8_bor5j"]
 
-[node name="Altos" type="Node3D" unique_id=96506608]
+[node name="Altos" type="Node3D" unique_id=1100534241]
 
 [node name="menhir" parent="." unique_id=1899546477 instance=ExtResource("1_s2w00")]
 transform = Transform3D(-0.930734, 0, 0.3656969, 0, 1, 0, -0.3656969, 0, -0.930734, 11, 0.22789001, 0)
 
-[node name="menhir2" parent="." unique_id=2044621631 instance=ExtResource("1_s2w00")]
+[node name="menhir2" parent="." unique_id=1447330154 instance=ExtResource("1_s2w00")]
 transform = Transform3D(-0.8116252, 0, -0.58417857, 0, 1, 0, 0.58417857, 0, -0.8116252, 9.526276, 0.34632874, 5.5)
 
-[node name="menhir3" parent="." unique_id=145332920 instance=ExtResource("1_s2w00")]
+[node name="menhir3" parent="." unique_id=1537708511 instance=ExtResource("1_s2w00")]
 transform = Transform3D(0.751822, 0, 0.6593661, 0, 1, 0, -0.6593661, 0, 0.751822, 5.5, 0.37862778, 9.526276)
 
-[node name="menhir4" parent="." unique_id=1151268177 instance=ExtResource("1_s2w00")]
+[node name="menhir4" parent="." unique_id=940867456 instance=ExtResource("1_s2w00")]
 transform = Transform3D(-0.80987525, 0, -0.58660215, 0, 1, 0, 0.58660215, 0, -0.80987525, 0, 0.37446404, 11)
 
-[node name="menhir5" parent="." unique_id=1508842154 instance=ExtResource("1_s2w00")]
+[node name="menhir5" parent="." unique_id=713734195 instance=ExtResource("1_s2w00")]
 transform = Transform3D(-0.8379215, 0, -0.5457908, 0, 1, 0, 0.5457908, 0, -0.8379215, -5.5, 0.3804493, 9.526276)
 
-[node name="menhir6" parent="." unique_id=1702857787 instance=ExtResource("1_s2w00")]
+[node name="menhir6" parent="." unique_id=1731682509 instance=ExtResource("1_s2w00")]
 transform = Transform3D(-0.32940492, 0, 0.9441888, 0, 1, 0, -0.9441888, 0, -0.32940492, -9.526276, 0.37891006, 5.5)
 
-[node name="menhir7" parent="." unique_id=811284187 instance=ExtResource("1_s2w00")]
+[node name="menhir7" parent="." unique_id=1020540425 instance=ExtResource("1_s2w00")]
 transform = Transform3D(-0.7246074, 0, 0.6891619, 0, 1, 0, -0.6891619, 0, -0.7246074, -11, 0.36193275, 0)
 
-[node name="menhir8" parent="." unique_id=2054382482 instance=ExtResource("1_s2w00")]
+[node name="menhir8" parent="." unique_id=1548294041 instance=ExtResource("1_s2w00")]
 transform = Transform3D(0.46203977, 0, 0.8868592, 0, 1, 0, -0.8868592, 0, 0.46203977, -9.526276, 0.3169117, -5.5)
 
-[node name="menhir9" parent="." unique_id=725541525 instance=ExtResource("1_s2w00")]
+[node name="menhir9" parent="." unique_id=680468947 instance=ExtResource("1_s2w00")]
 transform = Transform3D(0.9805748, 0, -0.19614565, 0, 1, 0, 0.19614565, 0, 0.9805748, -4.9835205, 0.25536048, -9.507492)
 
-[node name="menhir10" parent="." unique_id=2007691402 instance=ExtResource("1_s2w00")]
+[node name="menhir10" parent="." unique_id=1074091208 instance=ExtResource("1_s2w00")]
 transform = Transform3D(-0.99998444, 0, -0.005577623, 0, 1, 0, 0.005577623, 0, -0.99998444, 0, 0.34043884, -11)
 
-[node name="menhir11" parent="." unique_id=395195318 instance=ExtResource("1_s2w00")]
+[node name="menhir11" parent="." unique_id=1440398113 instance=ExtResource("1_s2w00")]
 transform = Transform3D(-0.5719205, 0, 0.82030904, 0, 1, 0, -0.82030904, 0, -0.5719205, 5.5, -0.7967987, -9.526276)
 
-[node name="menhir12" parent="." unique_id=367984925 instance=ExtResource("1_s2w00")]
+[node name="menhir12" parent="." unique_id=596756535 instance=ExtResource("1_s2w00")]
 transform = Transform3D(0.55583525, 0, -0.83129245, 0, 1, 0, 0.83129245, 0, 0.55583525, 9.526276, -0.61019135, -5.5)
 
 [node name="piso_circular" parent="." unique_id=724619743 instance=ExtResource("2_2gk4c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.049999237, 0)
 
-[node name="vista_altos" type="Area3D" parent="." unique_id=275970584]
+[node name="vista_altos" type="Area3D" parent="." unique_id=128636569]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.042053223, 1)
 script = ExtResource("3_krjm8")
 look = "telescopio"
@@ -60,27 +60,27 @@ quest_id = &"vista_valle"
 [node name="altar_antiguo" parent="." unique_id=1708074288 instance=ExtResource("4_tjsrk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6088257, 0.18061352, -6.20961)
 
-[node name="altos_cofre" type="Area3D" parent="." unique_id=105974039]
+[node name="altos_cofre" type="Area3D" parent="." unique_id=424911572]
 transform = Transform3D(0.6967067, 0, 0.7173561, 0, 1, 0, -0.7173561, 0, 0.6967067, -6, 0.33910942, -6)
 script = ExtResource("5_3e56k")
 tier = "raro"
 level = 11
 uid = &"valle/altos_cofre"
 
-[node name="nota_v1" type="Area3D" parent="." unique_id=2019111261]
+[node name="nota_v1" type="Area3D" parent="." unique_id=1737722383]
 transform = Transform3D(-0.74255407, 0, 0.66978616, 0, 1, 0, -0.66978616, 0, -0.74255407, 5.2191772, -0.24071257, -2.5722198)
 script = ExtResource("6_tagmf")
 dialogue_id = &"nota_v1"
 uid = &"valle/nota_v1"
 
-[node name="Zona_altos_pardo" type="Area3D" parent="." unique_id=1969386844]
+[node name="Zona_altos_pardo" type="Area3D" parent="." unique_id=1827290000]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("7_6ksdc")
 reach_id = &"altos_pardo"
 size = Vector3(34, 14, 34)
 title = "Los Altos del Pardo"
 
-[node name="Spawner_altos" type="Node3D" parent="." unique_id=1894505664]
+[node name="Spawner_altos" type="Node3D" parent="." unique_id=405404002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16626549, 3)
 script = ExtResource("8_bor5j")
 spawner_id = &"valle/altos"

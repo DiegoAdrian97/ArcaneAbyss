@@ -84,8 +84,6 @@ func _spec(id: int,key: String) -> SpellSpec:
 	var c := CharacterState.new()
 	c.hero_class = data.hero
 	c.level = mini(data.level,GameSession.character.level)
-	if not SpellFactory.Kit.RESOURCES.has(c.hero_class):
-		return null
 	if key in ["light","heavy","arrow","magic"]:
 		var s := SpellSpec.new()
 		s.basic = true
@@ -98,7 +96,7 @@ func _spec(id: int,key: String) -> SpellSpec:
 		s.color = Color.WHEAT if s.physical else Color.CYAN
 		s.damage = (6.0 + 1.2*c.level) * (1.7 if key == "heavy" else 1.0)
 		return s
-	if not SpellFactory.Kit.allowed(c,StringName(key)):
+	if not SpellFactory.Kit.RESOURCES.has(c.hero_class) or not SpellFactory.Kit.allowed(c,StringName(key)):
 		return null
 	var parts := key.split(".")
 	var skill := SpellFactory.build(parts[0],parts[1],parts[2],null,c)

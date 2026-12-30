@@ -10,18 +10,18 @@
 [ext_resource type="Script" path="res://src/world/build/note.gd" id="8_j3ert"]
 [ext_resource type="Script" path="res://src/world/interact/trigger_zone.gd" id="9_s1x3f"]
 
-[node name="Explanada" type="Node3D" unique_id=1518304530]
+[node name="Explanada" type="Node3D" unique_id=1847324075]
 
 [node name="estanteria" parent="." unique_id=552061244 instance=ExtResource("1_jgxoc")]
 transform = Transform3D(0.3623577, 0, 0.9320391, 0, 1, 0, -0.9320391, 0, 0.3623577, -8.5, -0.033000946, -6)
 
-[node name="estanteria2" parent="." unique_id=1010476158 instance=ExtResource("1_jgxoc")]
+[node name="estanteria2" parent="." unique_id=545645768 instance=ExtResource("1_jgxoc")]
 transform = Transform3D(0.21900666, 0, 0.9757234, 0, 1, 0, -0.9757234, 0, 0.21900666, -10, -0.01808548, -2.5999985)
 
-[node name="estanteria3" parent="." unique_id=223387129 instance=ExtResource("1_jgxoc")]
+[node name="estanteria3" parent="." unique_id=2113864885 instance=ExtResource("1_jgxoc")]
 transform = Transform3D(0.3623577, 0, -0.9320391, 0, 1, 0, 0.9320391, 0, 0.3623577, 8.5, -0.048926353, -6)
 
-[node name="estanteria4" parent="." unique_id=1256500421 instance=ExtResource("1_jgxoc")]
+[node name="estanteria4" parent="." unique_id=841524531 instance=ExtResource("1_jgxoc")]
 transform = Transform3D(0.21900666, 0, -0.9757234, 0, 1, 0, 0.9757234, 0, 0.21900666, 10, -0.076164246, -2.5999985)
 
 [node name="mesa" parent="." unique_id=1187595096 instance=ExtResource("2_sjc51")]
@@ -30,13 +30,13 @@ transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.995
 [node name="silla" parent="." unique_id=1413711576 instance=ExtResource("3_htklb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, -0.0020217896, -6.0999985)
 
-[node name="mesa2" parent="." unique_id=1063559641 instance=ExtResource("2_sjc51")]
+[node name="mesa2" parent="." unique_id=192458983 instance=ExtResource("2_sjc51")]
 transform = Transform3D(0.9950042, 0, -0.09983342, 0, 1, 0, 0.09983342, 0, 0.9950042, 4.8, 0.010375977, -7.5)
 
-[node name="silla2" parent="." unique_id=1758541489 instance=ExtResource("3_htklb")]
+[node name="silla2" parent="." unique_id=1226409272 instance=ExtResource("3_htklb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.0041980743, -6.0999985)
 
-[node name="mesa3" parent="." unique_id=1885771649 instance=ExtResource("2_sjc51")]
+[node name="mesa3" parent="." unique_id=1249744087 instance=ExtResource("2_sjc51")]
 transform = Transform3D(0.0707372, 0, 0.997495, 0, 1, 0, -0.997495, 0, 0.0707372, -4, 0.014410019, -1.7999992)
 
 [node name="caja" parent="." unique_id=1195951864 instance=ExtResource("4_cek11")]
@@ -48,13 +48,13 @@ transform = Transform3D(0.7648422, 0, 0.64421767, 0, 1, 0, -0.64421767, 0, 0.764
 [node name="reja_ornamental" parent="." unique_id=695483210 instance=ExtResource("6_dotxo")]
 transform = Transform3D(0.0007962743, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, 0.0007962743, -12.6, -0.044758797, -0.5999985)
 
-[node name="reja_ornamental2" parent="." unique_id=1955624675 instance=ExtResource("6_dotxo")]
+[node name="reja_ornamental2" parent="." unique_id=171173152 instance=ExtResource("6_dotxo")]
 transform = Transform3D(0.0007962743, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, 0.0007962743, -12.6, -0.038126945, 2.4000015)
 
 [node name="farol_arcano" parent="." unique_id=1545264590 instance=ExtResource("7_10t6c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, -0.04949379, -11)
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=480933790 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=726910990 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 4.150507, -11)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -63,16 +63,16 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="reja_ornamental3" parent="." unique_id=969297840 instance=ExtResource("6_dotxo")]
+[node name="reja_ornamental3" parent="." unique_id=1709378897 instance=ExtResource("6_dotxo")]
 transform = Transform3D(0.0007962743, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, 0.0007962743, 12.6, -0.11921024, -0.5999985)
 
-[node name="reja_ornamental4" parent="." unique_id=1572375962 instance=ExtResource("6_dotxo")]
+[node name="reja_ornamental4" parent="." unique_id=216490100 instance=ExtResource("6_dotxo")]
 transform = Transform3D(0.0007962743, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, 0.0007962743, 12.6, -0.10500336, 2.4000015)
 
-[node name="farol_arcano2" parent="." unique_id=1901407169 instance=ExtResource("7_10t6c")]
+[node name="farol_arcano2" parent="." unique_id=1923908730 instance=ExtResource("7_10t6c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, -0.021818161, -11)
 
-[node name="Luz2" type="OmniLight3D" parent="." unique_id=2132214769 groups=["antorchas"]]
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=1357019287 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 4.1781826, -11)
 light_color = Color(1, 0.7, 0.55, 1)
 light_energy = 3.2
@@ -81,13 +81,13 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 14.0
 
-[node name="nota_08" type="Area3D" parent="." unique_id=1438898585]
+[node name="nota_08" type="Area3D" parent="." unique_id=1587815616]
 transform = Transform3D(0.84143335, 0, -0.54036087, 0, 1, 0, 0.54036087, 0, 0.84143335, -4.6, 0.89011383, -8.099998)
 script = ExtResource("8_j3ert")
 dialogue_id = &"nota_08"
 uid = &"ciudad/nota_08"
 
-[node name="Luz3" type="OmniLight3D" parent="." unique_id=480708695 groups=["antorchas"]]
+[node name="Luz3" type="OmniLight3D" parent="." unique_id=938299282 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
 light_color = Color(0.9, 0.6, 1, 1)
 light_energy = 2.2
@@ -96,7 +96,7 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 16.0
 
-[node name="Zona_biblioteca_agujas" type="Area3D" parent="." unique_id=645915074]
+[node name="Zona_biblioteca_agujas" type="Area3D" parent="." unique_id=1845692817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9991398, -4)
 script = ExtResource("9_s1x3f")
 reach_id = &"biblioteca_agujas"

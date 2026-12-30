@@ -1,10 +1,11 @@
+#!/bin/bash
 set -eu
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/../.."
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage/src/multiplayer" "$stage/src/magic/ultimates"
-. ./combat_fixture.sh
-cp src/multiplayer/{party,native_spells,spell_mirror}.gd "$stage/src/multiplayer/"
+. tests/coop/combat_fixture.sh
+cp src/multiplayer/{party,invite,link,rendezvous,native_spells,spell_mirror}.gd "$stage/src/multiplayer/"
 cd "$stage"
 sed -i '1i config_version=5\n[autoload]\nDatabase="*res://db.gd"' project.godot
 echo 'extends Node

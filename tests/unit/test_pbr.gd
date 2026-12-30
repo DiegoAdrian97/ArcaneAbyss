@@ -6,7 +6,7 @@ const DRESSED: Array[String] = ["armadura", "brillo", "piel", "ropa", "liquido",
 ## Archivos cuyos StandardMaterial3D son luz, humo, chispa, haz, fantasma o un marcador de lugar.
 const EFFECTS: Array[String] = ["mind_effect", "impact_response", "vfx_body", "technique_art", "region_kit", "poi_abismo_frase",
 	"poi_abismo_salto", "poi_abismo_puente", "fauna", "room_composer", "light_orb", "combat_resolver", "class_trial", "ambiente_fx",
-	"flame_fx", "atmosphere", "enemy_fx", "combat_controller", "waterfall", "props", "material_library"]
+	"flame_fx", "atmosphere", "enemy_fx", "combat_controller", "waterfall", "props", "material_library", "combat"]
 
 
 func _solid_ok(m: Material) -> bool:

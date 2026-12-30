@@ -214,12 +214,12 @@ billboard_mode = 3
 [sub_resource type="QuadMesh" id="QuadMesh_u0562"]
 material = SubResource("StandardMaterial3D_uirnj")
 
-[node name="EmbarcaderoPardo" type="Node3D" unique_id=1282397298]
+[node name="EmbarcaderoPardo" type="Node3D" unique_id=1905567201]
 
 [node name="casa_c" parent="." unique_id=1326660056 instance=ExtResource("1_a5qjl")]
 transform = Transform3D(-0.62469506, 0, 0.49975607, 0, 0.8, 0, -0.49975607, 0, -0.62469506, 8, -0.083137035, -6)
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1740306878 groups=["antorchas"]]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=198758608 groups=["antorchas"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8760376, 2.0067296, -3.3450317)
 light_color = Color(1, 0.62, 0.3, 1)
 light_energy = 1.6
@@ -228,369 +228,369 @@ distance_fade_begin = 55.0
 distance_fade_length = 20.0
 omni_range = 8.0
 
-[node name="Tabla" type="Node3D" parent="." unique_id=1991348817]
+[node name="Tabla" type="Node3D" parent="." unique_id=1022263782]
 transform = Transform3D(-0.21693061, 0, 0.97618705, 0, 1, 0, -0.97618705, 0, -0.21693061, -10.738052, -0.058678083, 2.3862305)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Tabla" unique_id=483329874]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Tabla" unique_id=1818627055]
 mesh = SubResource("ArrayMesh_0lfx0")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Tabla" unique_id=524369079]
+[node name="StaticBody3D" type="StaticBody3D" parent="Tabla" unique_id=1563471434]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Tabla/StaticBody3D" unique_id=1712445440]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tabla/StaticBody3D" unique_id=831282951]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 shape = SubResource("BoxShape3D_fhasj")
 
-[node name="Pilote" type="Node3D" parent="." unique_id=1284984989]
+[node name="Pilote" type="Node3D" parent="." unique_id=1161870261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.976669, -2.7769215, 1.312439)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pilote" unique_id=39896754]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pilote" unique_id=300110662]
 mesh = SubResource("ArrayMesh_i4cfa")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pilote" unique_id=414703210]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pilote" unique_id=1086253660]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pilote/StaticBody3D" unique_id=882757996]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pilote/StaticBody3D" unique_id=1994867938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_t3ebb")
 
-[node name="Pilote2" type="Node3D" parent="." unique_id=929045519]
+[node name="Pilote2" type="Node3D" parent="." unique_id=1370037870]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.499435, -2.7769215, 3.460022)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pilote2" unique_id=1514260422]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pilote2" unique_id=1906100322]
 mesh = SubResource("ArrayMesh_i4cfa")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pilote2" unique_id=995828399]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pilote2" unique_id=1501117002]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pilote2/StaticBody3D" unique_id=1905713682]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pilote2/StaticBody3D" unique_id=782676027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_ns1vu")
 
-[node name="Tabla2" type="Node3D" parent="." unique_id=1577160761]
+[node name="Tabla2" type="Node3D" parent="." unique_id=971253676]
 transform = Transform3D(-0.21693061, 0, 0.97618705, 0, 1, 0, -0.97618705, 0, -0.21693061, -13.4483795, -0.3427998, 2.9885254)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Tabla2" unique_id=62320666]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Tabla2" unique_id=839353709]
 mesh = SubResource("ArrayMesh_0lfx0")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Tabla2" unique_id=1243293854]
+[node name="StaticBody3D" type="StaticBody3D" parent="Tabla2" unique_id=771160579]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Tabla2/StaticBody3D" unique_id=1323927333]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tabla2/StaticBody3D" unique_id=1556457889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 shape = SubResource("BoxShape3D_g8k2o")
 
-[node name="Tabla3" type="Node3D" parent="." unique_id=600601579]
+[node name="Tabla3" type="Node3D" parent="." unique_id=1301872910]
 transform = Transform3D(-0.21693061, 0, 0.97618705, 0, 1, 0, -0.97618705, 0, -0.21693061, -16.158707, -0.62692153, 3.5908203)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Tabla3" unique_id=1821947491]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Tabla3" unique_id=421448692]
 mesh = SubResource("ArrayMesh_0lfx0")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Tabla3" unique_id=2025172510]
+[node name="StaticBody3D" type="StaticBody3D" parent="Tabla3" unique_id=638326962]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Tabla3/StaticBody3D" unique_id=1297399914]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tabla3/StaticBody3D" unique_id=579154998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 shape = SubResource("BoxShape3D_q0q2e")
 
-[node name="Pilote3" type="Node3D" parent="." unique_id=950563894]
+[node name="Pilote3" type="Node3D" parent="." unique_id=829760270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.397324, -2.7769215, 2.5170288)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pilote3" unique_id=361549151]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pilote3" unique_id=2068175130]
 mesh = SubResource("ArrayMesh_i4cfa")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pilote3" unique_id=1401734121]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pilote3" unique_id=177460871]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pilote3/StaticBody3D" unique_id=567886643]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pilote3/StaticBody3D" unique_id=223550168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_qdexf")
 
-[node name="Pilote4" type="Node3D" parent="." unique_id=335222875]
+[node name="Pilote4" type="Node3D" parent="." unique_id=472205039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.92009, -2.7769215, 4.664612)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pilote4" unique_id=1690696353]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pilote4" unique_id=1275687602]
 mesh = SubResource("ArrayMesh_i4cfa")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pilote4" unique_id=499372306]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pilote4" unique_id=1667710917]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pilote4/StaticBody3D" unique_id=1054645747]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pilote4/StaticBody3D" unique_id=595549699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_x1c01")
 
-[node name="Tabla4" type="Node3D" parent="." unique_id=670597555]
+[node name="Tabla4" type="Node3D" parent="." unique_id=1024506703]
 transform = Transform3D(-0.21693061, 0, 0.97618705, 0, 1, 0, -0.97618705, 0, -0.21693061, -18.869019, -0.62692153, 4.193115)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Tabla4" unique_id=993960350]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Tabla4" unique_id=282887255]
 mesh = SubResource("ArrayMesh_0lfx0")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Tabla4" unique_id=2131596676]
+[node name="StaticBody3D" type="StaticBody3D" parent="Tabla4" unique_id=801354442]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Tabla4/StaticBody3D" unique_id=151854872]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tabla4/StaticBody3D" unique_id=1311366808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 shape = SubResource("BoxShape3D_qbb54")
 
-[node name="Tabla5" type="Node3D" parent="." unique_id=1609682095]
+[node name="Tabla5" type="Node3D" parent="." unique_id=1009235051]
 transform = Transform3D(-0.21693061, 0, 0.97618705, 0, 1, 0, -0.97618705, 0, -0.21693061, -21.579346, -0.62692153, 4.79541)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Tabla5" unique_id=1871711799]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Tabla5" unique_id=1503989855]
 mesh = SubResource("ArrayMesh_0lfx0")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Tabla5" unique_id=1851016784]
+[node name="StaticBody3D" type="StaticBody3D" parent="Tabla5" unique_id=174642188]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Tabla5/StaticBody3D" unique_id=1922200120]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tabla5/StaticBody3D" unique_id=1930791351]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 shape = SubResource("BoxShape3D_n8pxx")
 
-[node name="Pilote5" type="Node3D" parent="." unique_id=1559643576]
+[node name="Pilote5" type="Node3D" parent="." unique_id=2116386339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.817963, -2.7769215, 3.7216187)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pilote5" unique_id=1982402034]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pilote5" unique_id=512297565]
 mesh = SubResource("ArrayMesh_i4cfa")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pilote5" unique_id=102903845]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pilote5" unique_id=738941919]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pilote5/StaticBody3D" unique_id=1687876797]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pilote5/StaticBody3D" unique_id=68908729]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_btof1")
 
-[node name="Pilote6" type="Node3D" parent="." unique_id=444131585]
+[node name="Pilote6" type="Node3D" parent="." unique_id=229288597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.340729, -2.7769215, 5.8692017)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pilote6" unique_id=1283840174]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pilote6" unique_id=382348126]
 mesh = SubResource("ArrayMesh_i4cfa")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pilote6" unique_id=2447516]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pilote6" unique_id=2124359801]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pilote6/StaticBody3D" unique_id=278129079]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pilote6/StaticBody3D" unique_id=1208190065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_f4nyq")
 
-[node name="Tabla6" type="Node3D" parent="." unique_id=913811908]
+[node name="Tabla6" type="Node3D" parent="." unique_id=429671698]
 transform = Transform3D(-0.21693061, 0, 0.97618705, 0, 1, 0, -0.97618705, 0, -0.21693061, -24.289673, -0.62692153, 5.397705)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Tabla6" unique_id=1015743799]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Tabla6" unique_id=818268454]
 mesh = SubResource("ArrayMesh_0lfx0")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Tabla6" unique_id=58395692]
+[node name="StaticBody3D" type="StaticBody3D" parent="Tabla6" unique_id=1247498294]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Tabla6/StaticBody3D" unique_id=2056145816]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tabla6/StaticBody3D" unique_id=1482118442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 shape = SubResource("BoxShape3D_hb3uq")
 
-[node name="Tabla7" type="Node3D" parent="." unique_id=2064308706]
+[node name="Tabla7" type="Node3D" parent="." unique_id=1127073384]
 transform = Transform3D(-0.21693061, 0, 0.97618705, 0, 1, 0, -0.97618705, 0, -0.21693061, -27, -0.62692153, 6)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Tabla7" unique_id=223313374]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Tabla7" unique_id=1981141246]
 mesh = SubResource("ArrayMesh_0lfx0")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Tabla7" unique_id=107316231]
+[node name="StaticBody3D" type="StaticBody3D" parent="Tabla7" unique_id=1833003136]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Tabla7/StaticBody3D" unique_id=969075338]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tabla7/StaticBody3D" unique_id=775071391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 shape = SubResource("BoxShape3D_m0b5d")
 
-[node name="Pilote7" type="Node3D" parent="." unique_id=1802746650]
+[node name="Pilote7" type="Node3D" parent="." unique_id=330421754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.238617, -2.7769215, 4.9262085)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pilote7" unique_id=596391141]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pilote7" unique_id=1196665833]
 mesh = SubResource("ArrayMesh_i4cfa")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pilote7" unique_id=1381962478]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pilote7" unique_id=523119516]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pilote7/StaticBody3D" unique_id=718932443]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pilote7/StaticBody3D" unique_id=1717724389]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_sjvsh")
 
-[node name="Pilote8" type="Node3D" parent="." unique_id=1970101615]
+[node name="Pilote8" type="Node3D" parent="." unique_id=199169449]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.761383, -2.7769215, 7.0737915)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pilote8" unique_id=127533226]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pilote8" unique_id=150729208]
 mesh = SubResource("ArrayMesh_i4cfa")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Pilote8" unique_id=1350113743]
+[node name="StaticBody3D" type="StaticBody3D" parent="Pilote8" unique_id=1451031049]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pilote8/StaticBody3D" unique_id=1546259376]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pilote8/StaticBody3D" unique_id=427701964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_tvt2w")
 
-[node name="Bote" type="Node3D" parent="." unique_id=2038679917]
+[node name="Bote" type="Node3D" parent="." unique_id=974838367]
 transform = Transform3D(0.62161, 0, 0.7833269, 0, 1, 0, -0.7833269, 0, 0.62161, -24.768494, -1.7069228, 3.4819946)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Bote" unique_id=711511049]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bote" unique_id=305624635]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, -1.55)
 mesh = SubResource("ArrayMesh_d345y")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bote" unique_id=1817587796]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bote" unique_id=1621159163]
 transform = Transform3D(0.9256374, -0.23635404, -0.29552022, 0.24740396, 0.9689124, 0, 0.2863332, -0.073112875, 0.9553365, -0.2375, 0.24, -1.55)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Bote" unique_id=1439636529]
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Bote" unique_id=1142408786]
 transform = Transform3D(0.9256374, 0.23635404, 0.29552022, -0.24740396, 0.9689124, 0, -0.2863332, -0.073112875, 0.9553365, 0.2375, 0.24, -1.55)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Bote" unique_id=63734024]
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Bote" unique_id=1068668184]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.775)
 mesh = SubResource("ArrayMesh_4ty81")
 
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="Bote" unique_id=1481341683]
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Bote" unique_id=611453047]
 transform = Transform3D(0.9580326, -0.24462588, -0.14943814, 0.24740396, 0.9689124, 0, 0.14479247, -0.036971588, 0.9887711, -0.528125, 0.17, -0.775)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="Bote" unique_id=1820877331]
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Bote" unique_id=790521124]
 transform = Transform3D(0.9580326, 0.24462588, 0.14943814, -0.24740396, 0.9689124, 0, -0.14479247, -0.036971588, 0.9887711, 0.528125, 0.17, -0.775)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="Bote" unique_id=1012053129]
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Bote" unique_id=1792790410]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
 mesh = SubResource("ArrayMesh_wcf8e")
 
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="Bote" unique_id=901079658]
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Bote" unique_id=227134794]
 transform = Transform3D(0.9689124, -0.24740396, 0, 0.24740396, 0.9689124, 0, 0, 0, 1, -0.625, 0.1, 0)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D9" type="MeshInstance3D" parent="Bote" unique_id=1124323842]
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Bote" unique_id=2069855488]
 transform = Transform3D(0.9689124, 0.24740396, 0, -0.24740396, 0.9689124, 0, 0, 0, 1, 0.625, 0.1, 0)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D10" type="MeshInstance3D" parent="Bote" unique_id=1338336063]
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Bote" unique_id=286392894]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.775)
 mesh = SubResource("ArrayMesh_4ty81")
 
-[node name="MeshInstance3D11" type="MeshInstance3D" parent="Bote" unique_id=1106689319]
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Bote" unique_id=200277709]
 transform = Transform3D(0.9580326, -0.24462588, 0.14943814, 0.24740396, 0.9689124, 0, -0.14479247, 0.036971588, 0.9887711, -0.528125, 0.17, 0.775)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D12" type="MeshInstance3D" parent="Bote" unique_id=1101657959]
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Bote" unique_id=178335077]
 transform = Transform3D(0.9580326, 0.24462588, -0.14943814, -0.24740396, 0.9689124, 0, 0.14479247, 0.036971588, 0.9887711, 0.528125, 0.17, 0.775)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D13" type="MeshInstance3D" parent="Bote" unique_id=255853274]
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Bote" unique_id=770023759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 1.55)
 mesh = SubResource("ArrayMesh_d345y")
 
-[node name="MeshInstance3D14" type="MeshInstance3D" parent="Bote" unique_id=2062797179]
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="Bote" unique_id=77017987]
 transform = Transform3D(0.9256374, -0.23635404, 0.29552022, 0.24740396, 0.9689124, 0, -0.2863332, 0.073112875, 0.9553365, -0.2375, 0.24, 1.55)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D15" type="MeshInstance3D" parent="Bote" unique_id=1619511148]
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="Bote" unique_id=663645292]
 transform = Transform3D(0.9256374, 0.23635404, -0.29552022, -0.24740396, 0.9689124, 0, 0.2863332, 0.073112875, 0.9553365, 0.2375, 0.24, 1.55)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D16" type="MeshInstance3D" parent="Bote" unique_id=1130280724]
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="Bote" unique_id=109212622]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.7)
 mesh = SubResource("ArrayMesh_vv4nl")
 
-[node name="MeshInstance3D17" type="MeshInstance3D" parent="Bote" unique_id=538364736]
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="Bote" unique_id=2044432278]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.6)
 mesh = SubResource("ArrayMesh_vv4nl")
 
-[node name="MeshInstance3D18" type="MeshInstance3D" parent="Bote" unique_id=813920511]
+[node name="MeshInstance3D18" type="MeshInstance3D" parent="Bote" unique_id=194257599]
 transform = Transform3D(0.9393727, 0, 0.3428978, 0, 1, 0, -0.3428978, 0, 0.9393727, 0.25, 0.5, 0.1)
 mesh = SubResource("ArrayMesh_afmi8")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Bote" unique_id=311266375]
+[node name="StaticBody3D" type="StaticBody3D" parent="Bote" unique_id=1428511588]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Bote/StaticBody3D" unique_id=1555525421]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bote/StaticBody3D" unique_id=956668202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
 shape = SubResource("BoxShape3D_ig8t2")
 
-[node name="Bote2" type="Node3D" parent="." unique_id=459110318]
+[node name="Bote2" type="Node3D" parent="." unique_id=1439508510]
 transform = Transform3D(-0.390917, 0.14269584, 0.9092974, 0.3428978, 0.9393727, 0, -0.8541692, 0.31179607, -0.41614684, -8.436462, -0.08981738, -7.837799)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Bote2" unique_id=258178403]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bote2" unique_id=19891313]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, -1.55)
 mesh = SubResource("ArrayMesh_d345y")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bote2" unique_id=1148472769]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bote2" unique_id=976411466]
 transform = Transform3D(0.9256374, -0.23635404, -0.29552022, 0.24740396, 0.9689124, 0, 0.2863332, -0.073112875, 0.9553365, -0.2375, 0.24, -1.55)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Bote2" unique_id=386963710]
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Bote2" unique_id=1479448016]
 transform = Transform3D(0.9256374, 0.23635404, 0.29552022, -0.24740396, 0.9689124, 0, -0.2863332, -0.073112875, 0.9553365, 0.2375, 0.24, -1.55)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Bote2" unique_id=773859018]
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Bote2" unique_id=1258708489]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.775)
 mesh = SubResource("ArrayMesh_4ty81")
 
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="Bote2" unique_id=1725837254]
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Bote2" unique_id=1559876031]
 transform = Transform3D(0.9580326, -0.24462588, -0.14943814, 0.24740396, 0.9689124, 0, 0.14479247, -0.036971588, 0.9887711, -0.528125, 0.17, -0.775)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="Bote2" unique_id=1274009854]
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Bote2" unique_id=1605518905]
 transform = Transform3D(0.9580326, 0.24462588, 0.14943814, -0.24740396, 0.9689124, 0, -0.14479247, -0.036971588, 0.9887711, 0.528125, 0.17, -0.775)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="Bote2" unique_id=1139779488]
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Bote2" unique_id=626726892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
 mesh = SubResource("ArrayMesh_wcf8e")
 
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="Bote2" unique_id=1713952887]
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Bote2" unique_id=82384492]
 transform = Transform3D(0.9689124, -0.24740396, 0, 0.24740396, 0.9689124, 0, 0, 0, 1, -0.625, 0.1, 0)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D9" type="MeshInstance3D" parent="Bote2" unique_id=1097835801]
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Bote2" unique_id=1926587684]
 transform = Transform3D(0.9689124, 0.24740396, 0, -0.24740396, 0.9689124, 0, 0, 0, 1, 0.625, 0.1, 0)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D10" type="MeshInstance3D" parent="Bote2" unique_id=304620070]
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Bote2" unique_id=182970370]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.775)
 mesh = SubResource("ArrayMesh_4ty81")
 
-[node name="MeshInstance3D11" type="MeshInstance3D" parent="Bote2" unique_id=1203994473]
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Bote2" unique_id=1113902027]
 transform = Transform3D(0.9580326, -0.24462588, 0.14943814, 0.24740396, 0.9689124, 0, -0.14479247, 0.036971588, 0.9887711, -0.528125, 0.17, 0.775)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D12" type="MeshInstance3D" parent="Bote2" unique_id=2021178268]
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Bote2" unique_id=119174139]
 transform = Transform3D(0.9580326, 0.24462588, -0.14943814, -0.24740396, 0.9689124, 0, 0.14479247, 0.036971588, 0.9887711, 0.528125, 0.17, 0.775)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D13" type="MeshInstance3D" parent="Bote2" unique_id=1201668568]
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Bote2" unique_id=1747013759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 1.55)
 mesh = SubResource("ArrayMesh_d345y")
 
-[node name="MeshInstance3D14" type="MeshInstance3D" parent="Bote2" unique_id=1882728329]
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="Bote2" unique_id=265169687]
 transform = Transform3D(0.9256374, -0.23635404, 0.29552022, 0.24740396, 0.9689124, 0, -0.2863332, 0.073112875, 0.9553365, -0.2375, 0.24, 1.55)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D15" type="MeshInstance3D" parent="Bote2" unique_id=913168480]
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="Bote2" unique_id=1946580853]
 transform = Transform3D(0.9256374, 0.23635404, -0.29552022, -0.24740396, 0.9689124, 0, 0.2863332, 0.073112875, 0.9553365, 0.2375, 0.24, 1.55)
 mesh = SubResource("ArrayMesh_f1eot")
 
-[node name="MeshInstance3D16" type="MeshInstance3D" parent="Bote2" unique_id=395736228]
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="Bote2" unique_id=1321615048]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.7)
 mesh = SubResource("ArrayMesh_vv4nl")
 
-[node name="MeshInstance3D17" type="MeshInstance3D" parent="Bote2" unique_id=747008307]
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="Bote2" unique_id=627203222]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.6)
 mesh = SubResource("ArrayMesh_vv4nl")
 
-[node name="MeshInstance3D18" type="MeshInstance3D" parent="Bote2" unique_id=767428815]
+[node name="MeshInstance3D18" type="MeshInstance3D" parent="Bote2" unique_id=1556770950]
 transform = Transform3D(0.9393727, 0, 0.3428978, 0, 1, 0, -0.3428978, 0, 0.9393727, 0.25, 0.5, 0.1)
 mesh = SubResource("ArrayMesh_afmi8")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Bote2" unique_id=1931120762]
+[node name="StaticBody3D" type="StaticBody3D" parent="Bote2" unique_id=206114515]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Bote2/StaticBody3D" unique_id=1078248824]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bote2/StaticBody3D" unique_id=1886782618]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
 shape = SubResource("BoxShape3D_4m7o3")
 
 [node name="barril" parent="." unique_id=1447486172 instance=ExtResource("2_0cewi")]
 transform = Transform3D(0.2702782, 0, 0.96278226, 0, 1, 0, -0.96278226, 0, 0.2702782, 3, 0.023780346, 2)
 
-[node name="barril2" parent="." unique_id=1768457761 instance=ExtResource("2_0cewi")]
+[node name="barril2" parent="." unique_id=1132678200 instance=ExtResource("2_0cewi")]
 transform = Transform3D(0.57398796, 0, -0.81886375, 0, 1, 0, 0.81886375, 0, 0.57398796, 4, 0.023089409, 2.600006)
 
 [node name="caja" parent="." unique_id=1195951864 instance=ExtResource("3_vcgsb")]
@@ -611,12 +611,12 @@ transform = Transform3D(-0.60967594, 0, 0.79265076, 0, 1, 0, -0.79265076, 0, -0.
 [node name="fogata" parent="." unique_id=1651407241 instance=ExtResource("8_uompp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.05310726, -1.6000061)
 
-[node name="Llama" type="Node3D" parent="." unique_id=1918119098]
+[node name="Llama" type="Node3D" parent="." unique_id=1477829263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.04689312, -1.6000061)
 script = ExtResource("9_7u3a6")
 size = 1.2
 
-[node name="Luz2" type="OmniLight3D" parent="." unique_id=1484759977]
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=1984596605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.146893, -1.6000061)
 light_color = Color(1, 0.55, 0.22, 1)
 light_energy = 3.0
@@ -624,7 +624,7 @@ omni_range = 14.0
 script = ExtResource("10_6sadj")
 parpadeo = 0.14
 
-[node name="Humo" type="GPUParticles3D" parent="." unique_id=15323930]
+[node name="Humo" type="GPUParticles3D" parent="." unique_id=172571794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.146893, -1.6000061)
 cast_shadow = 0
 visibility_range_end = 320.0
@@ -635,40 +635,40 @@ visibility_aabb = AABB(-12, -2, -12, 24, 34, 24)
 process_material = SubResource("ParticleProcessMaterial_ro8jk")
 draw_pass_1 = SubResource("QuadMesh_u0562")
 
-[node name="Farol" type="Node3D" parent="." unique_id=212256231]
+[node name="Farol" type="Node3D" parent="." unique_id=1485134780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.138046, -0.06718683, 2.3862305)
 script = ExtResource("11_km2wh")
 
-[node name="Farol2" type="Node3D" parent="." unique_id=1315201797]
+[node name="Farol2" type="Node3D" parent="." unique_id=2087277416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.23091507, -4)
 script = ExtResource("11_km2wh")
 
-[node name="vista_delta" type="Area3D" parent="." unique_id=531896560]
+[node name="vista_delta" type="Area3D" parent="." unique_id=152660843]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -0.025547981, 6)
 script = ExtResource("12_i83a6")
 look = "telescopio"
 uid = &"valle/vista_delta"
 quest_id = &"vista_valle"
 
-[node name="santuario_delta" type="Area3D" parent="." unique_id=1552051943]
+[node name="santuario_delta" type="Area3D" parent="." unique_id=1235198233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.0462842, -16)
 script = ExtResource("13_ig3jl")
 shrine_name = "Santuario del Embarcadero"
 uid = &"valle/santuario_delta"
 
-[node name="delta_cofre" type="Area3D" parent="." unique_id=2015539000]
+[node name="delta_cofre" type="Area3D" parent="." unique_id=644913675]
 transform = Transform3D(0.6967067, 0, 0.7173561, 0, 1, 0, -0.7173561, 0, 0.6967067, 11.5, -0.11605072, -9)
 script = ExtResource("14_jciyn")
 level = 9
 uid = &"valle/delta_cofre"
 
-[node name="nota_v6" type="Area3D" parent="." unique_id=600995648]
+[node name="nota_v6" type="Area3D" parent="." unique_id=1643583530]
 transform = Transform3D(0.9509691, 0, -0.30928585, 0, 1, 0, 0.30928585, 0, 0.9509691, -4, -0.0773921, -1)
 script = ExtResource("15_pd1uy")
 dialogue_id = &"nota_v6"
 uid = &"valle/nota_v6"
 
-[node name="Zona_embarcadero_pardo" type="Area3D" parent="." unique_id=956980657]
+[node name="Zona_embarcadero_pardo" type="Area3D" parent="." unique_id=1488860822]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 script = ExtResource("16_lxxu3")
 reach_id = &"embarcadero_pardo"

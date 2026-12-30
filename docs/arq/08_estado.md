@@ -23,6 +23,7 @@ El juego YA corre: menú → `SceneRouter.start_game` → `scenes/regions/valle.
 - Rendimiento: turnos de IA `src/enemies/ai_budget.gd`; mallas cercanas del terreno solo alrededor (`terrain.gd` `refine`); al soltar una región, `src/world/lod/purga.gd`; nodos reciclados `src/core/pool.gd`.
 - Barras: 5 × 6 en `CharacterState` (`slot_at`, `action_at`), teclas `tecnica_7..30`; configuraciones `ConfigService`; daño por técnica `DamageLog`.
 - Mundo abierto (8 × 8 km, 11 zonas pegadas): `src/world/mundo/` (ver 05_mundo). Jefes de zona: `umbral_boss.gd`, `EnemyFactory.LORDS`. Pruebas: `test_mundo_abierto.gd` y `tests/mundo.gd` (lo cruza entero a pie, ~6 min).
+- Cooperativo (salas con código, sin abrir puertos): `src/multiplayer/`, ver docs/COOPERATIVO.md; prueba de dos juegos: `WS_DIR=/tmp/ws tests/coop/partida.sh`.
 - Misiones de especialización: `tools/datos/historia/ramas/ramas.txt` → `historia.gd -- ramas`.
 - UI: kit en `src/ui/ui_kit.gd` + `ui2.gd`; hechas: menu carga hud inventario personaje grimorio banco_hechizos dialogo opciones pausa muerte ayuda. Texto largo: `wrap_label` (no `wrap`, choca con la función global).
 - Primera persona: clips en `assets/models/fp/brazos_anim.glb` (`tools/arte/brazos_anim.py`, lee las poses clave de `viewmodel_poses.gd`: si las cambiás, regeneralo); los lee `src/player/viewmodel_clips.gd`, nombres `<familia>__<clip>`.
