@@ -7,6 +7,11 @@ const MIN := 3 ## con menos copias no vale la pena
 const Atlas := preload("res://src/world/lod/atlas.gd")
 const PLAIN_SCRIPTS := ["res://src/world/build/detail_group.gd"] ## scripts que no tocan sus mallas después de cargar
 
+## Mallas ya unidas (tools/mundo/fundir.gd). Copiar o unir una malla le pide los vértices a la placa y espera la respuesta:
+## una región trae cientos, y cada una frenaba un cuadro.
+const LOTES := "res://assets/regions/lotes/%s.res"
+static var recording := false ## el horneado: lo que haya que calcular se guarda
+static var _ready_made: Dictionary = {} ## [malla, para lote] + materiales -> malla con sus materiales, o null si no se une
 static var _baked: Dictionary = {} ## malla + materiales -> copia con esos materiales puestos
 
 
@@ -45,7 +50,7 @@ static func _emit(poi: Node3D, groups: Dictionary, hidden: Array[MeshInstance3D]
 		var first: MeshInstance3D = found[0][0]
 		var many := MultiMesh.new()
 		many.transform_format = MultiMesh.TRANSFORM_3D
-		many.mesh = _mesh_of(first) if first.material_override else Atlas.merged(_mesh_of(first))
+		many.mesh = _mesh_of(first) if first.material_override else _united(first, true)
 		many.instance_count = found.size()
 		var centre := Vector3.ZERO
 		for e: Array in found:
@@ -129,13 +134,81 @@ static func _solo_colision(mi: MeshInstance3D) -> bool:
 static func _atlas(mi: MeshInstance3D) -> void:
 	if mi.material_override != null:
 		return
-	var from := _mesh_of(mi)
-	var one := Atlas.merged(from)
-	if one == from:
+	var one := _united(mi, false)
+	if one == null:
 		return
 	for i in mi.mesh.get_surface_count():
 		mi.set_surface_override_material(i, null)
 	mi.mesh = one
+
+
+## La malla de una pieza con sus materiales puestos y unida si conviene. `copy` falso: null si no hay nada que unir.
+static func _united(mi: MeshInstance3D, copy: bool) -> Mesh:
+	var mats: Array = []
+	for i in mi.mesh.get_surface_count():
+		mats.append(mi.get_active_material(i))
+	var key: Array = [mi.mesh, copy] + mats
+	if not _ready_made.has(key):
+		_ready_made[key] = _find(mi, mats, copy)
+	return _ready_made[key]
+
+
+static func _find(mi: MeshInstance3D, mats: Array, copy: bool) -> Mesh:
+	var file := _file_of(mi, mats)
+	if file != "" and Atlas.material() != null and ResourceLoader.exists(file):
+		var e := (load(file) as FusionData).celdas[0]
+		if not e.unida and (not copy or e.propia):
+			return mi.mesh if copy else null
+		if e.malla != null:
+			for s: int in e.fuentes.size():
+				(e.malla as Mesh).surface_set_material(s, Atlas.material() if e.fuentes[s] < 0 else mats[e.fuentes[s]])
+			return e.malla
+	var from := _mesh_of(mi)
+	var one := Atlas.merged(from)
+	if recording and file != "":
+		_save(file, one, mats, one != from, copy, from == mi.mesh)
+	return one if copy or one != from else null
+
+
+## "" si la malla no viene de un archivo o algún material no tiene nombre: no hay cómo reconocerla.
+static func _file_of(mi: MeshInstance3D, mats: Array) -> String:
+	if mi.mesh.resource_path == "":
+		return ""
+	var size := mi.mesh.get_aabb().size
+	var id: Array = [mi.mesh.resource_path, "%.2f %.2f %.2f" % [size.x, size.y, size.z]]
+	if mi.mesh is ArrayMesh: # si el modelo cambió, no es la misma malla: se une en el momento
+		for i in mi.mesh.get_surface_count():
+			id.append((mi.mesh as ArrayMesh).surface_get_array_len(i))
+	for m: Material in mats:
+		if m != null and m.resource_name == "":
+			return ""
+		id.append([m.resource_name if m else "", (m as ShaderMaterial).get_shader_parameter(&"alero") if m is ShaderMaterial else null])
+	return LOTES % String.num_uint64(hash(id), 16)
+
+
+static func _save(file: String, one: Mesh, mats: Array, merged: bool, copy: bool, own: bool) -> void:
+	if ResourceLoader.exists(file) and not copy:
+		return
+	var from: Array[int] = []
+	var next := 0
+	for s in one.get_surface_count():
+		var m := one.surface_get_material(s)
+		if merged and m == Atlas.material():
+			from.append(-1)
+			continue
+		while mats[next] != m:
+			next += 1
+		from.append(next)
+		next += 1
+	var clean: Mesh = null
+	if merged or copy and not own:
+		clean = one.duplicate()
+		clean.resource_path = ""
+		for s in clean.get_surface_count():
+			clean.surface_set_material(s, null)
+	var data := FusionData.new()
+	data.celdas = [{"unida": merged, "propia": own, "malla": clean, "fuentes": from}] as Array[Dictionary]
+	ResourceSaver.save(data, file, ResourceSaver.FLAG_COMPRESS)
 
 
 ## MultiMesh no admite materiales por superficie: si la pieza tiene, van en una copia compartida de la malla.

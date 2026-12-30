@@ -19,13 +19,17 @@ static func vestir(region: Node3D) -> int:
 		var modelo := de_que_modelo(casa)
 		if modelo == "" or casa.has_node(^"Adorno") or not casa.is_visible_in_tree():
 			continue
-		var mi := MeshInstance3D.new()
-		mi.name = "Adorno"
-		mi.mesh = malla(modelo, variante(casa))
-		mi.visibility_range_end = LEJOS
-		casa.add_child(mi)
+		adornar(casa, modelo, variante(casa))
 		n += 1
 	return n
+
+
+static func adornar(casa: Node3D, modelo: String, v: int) -> void:
+	var mi := MeshInstance3D.new()
+	mi.name = "Adorno"
+	mi.mesh = malla(modelo, v)
+	mi.visibility_range_end = LEJOS
+	casa.add_child(mi)
 
 
 ## "" si no es un edificio de los que se visten.

@@ -8,6 +8,8 @@ extends Node3D
 
 var half := 256.0 ## medio lado, de su definición
 var piecemeal := false ## se arma de a pedazos (Continent): `settle` se llama al terminar
+static var fresh := false ## tools/mundo/fundir.gd: medir de nuevo en vez de usar lo horneado
+const Asiento := preload("res://src/world/build/asiento.gd")
 var _wading := false
 var _tick := 0.0
 var _tiles: Array[Dictionary]
@@ -34,6 +36,12 @@ func prepare() -> void:
 static func half_of(id: StringName) -> float:
 	var def := Database.get_def(&"region", id) as RegionDefinition
 	return def.half if def else 256.0
+
+
+## Sin tocar el árbol: se puede llamar desde un hilo.
+func mark_smoke() -> void:
+	for n: Node in find_children("Humo*", "GPUParticles3D", true, false):
+		n.add_to_group(AmbienteFx.HUMO)
 
 
 ## La región a la que pertenece un nodo; null en una mazmorra.
@@ -98,26 +106,29 @@ static func split_lots(blocks: Node) -> void:
 ## Humo al viento y objetos apoyados en el piso (con su sombra de contacto). Sin esperas: Continent junta
 ## las piezas en lotes apenas termina `settle`, y después ya no hay objetos sueltos que mover.
 func _ground_props() -> void:
-	for n: Node in find_children("Humo*", "GPUParticles3D", true, false):
-		n.add_to_group(AmbienteFx.HUMO)
 	var found := Apoyo.review(self, true)
 	set_meta(&"apoyados", found.apoyos)
 	set_meta(&"corregidos", found.mal)
-	add_to_group(SombraContacto.GROUP)
 
 
 func settle() -> void:
-	_ground_props()
+	if not piecemeal:
+		mark_smoke()
 	if region_id == &"ciudad":
 		split_lots(find_child("BarriosAgujas", true, false))
-	Fachadas.vestir(self)
+	if fresh or not Asiento.put(self):
+		_ground_props()
+		Fachadas.vestir(self)
+	add_to_group(SombraContacto.GROUP)
 	get_viewport().use_occlusion_culling = true
 	if hora >= 0.0:
 		GameSession.world.hour = hora
 		EventBus.hour_changed.emit(hora)
 	if clima != &"":
 		GameSession.world.weather = clima
-	var atmosphere := find_children("*", "Atmosphere", true, false)
+	var atmosphere: Array[Node] = []
+	if not piecemeal:
+		atmosphere = find_children("*", "Atmosphere", true, false)
 	if not atmosphere.is_empty():
 		var a := atmosphere[0] as Atmosphere
 		if hora >= 0.0:
@@ -126,6 +137,8 @@ func settle() -> void:
 		if clima != &"":
 			a.set_weather(clima, 0.0)
 	# The art model's door is a loose leaf: leave it open.
+	if region_id != &"valle":
+		return
 	var house := find_child("casa_ysra", true, false)
 	var door := house.find_child("puerta", true, false) as Node3D if house != null else null
 	if door != null:

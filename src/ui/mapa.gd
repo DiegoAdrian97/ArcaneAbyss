@@ -26,7 +26,14 @@ static func places(root: Node) -> Dictionary:
 
 static func _places_in(root: Node) -> Dictionary:
 	var out := {}
-	for n: Node in root.find_children("*", "Node3D", true, false):
+	if not root.is_inside_tree():
+		return out
+	var found: Array[Node] = []
+	for group: StringName in [&"interactable", &"npcs", TriggerZone.GROUP]:
+		found.append_array(root.get_tree().get_nodes_in_group(group))
+	for n in found:
+		if not root.is_ancestor_of(n):
+			continue
 		var id: StringName
 		var label := ""
 		if n is TriggerZone:

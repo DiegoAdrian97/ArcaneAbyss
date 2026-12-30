@@ -223,6 +223,7 @@ func _traer(k: Vector2i, apuro := false) -> void:
 			return
 	var box := _viene
 	var d := datos()
+	Vegetation.cards = TreeImpostor.done()
 	_hilo = Thread.new()
 	_hilo.start(func() -> void: box.append(Sector.armar(d, k)))
 	while _hilo.is_alive():
@@ -231,6 +232,7 @@ func _traer(k: Vector2i, apuro := false) -> void:
 			return
 	_hilo.wait_to_finish()
 	_hilo = null
+	Vegetation.cards = {}
 	var s := _viene[0]
 	var parts := _sueltos
 	for p in s.get_children():
@@ -284,8 +286,11 @@ func _soltar(k: Vector2i) -> void:
 		var budget := land._slice()
 		while not parts.is_empty() and Time.get_ticks_usec() - start < budget:
 			var piece: Variant = parts.pop_back()
-			if is_instance_valid(piece):
-				(piece as Node).free()
+			if not is_instance_valid(piece):
+				continue
+			if piece is Vegetation:
+				(piece as Vegetation).empty_out()
+			(piece as Node).free()
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return

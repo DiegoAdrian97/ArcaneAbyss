@@ -4,6 +4,8 @@ extends Area3D
 
 signal entered()
 
+const GROUP := &"zonas"
+
 @export var reach_id: StringName
 @export var size: Vector3 = Vector3(10, 4, 10)
 @export var music: StringName
@@ -13,6 +15,7 @@ signal entered()
 @export var tutorial_hint: StringName
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	collision_layer = 1 << 7
 	collision_mask = 1 << 1
 	add_child(Props.shape(size, Vector3(0, size.y * 0.5, 0)))

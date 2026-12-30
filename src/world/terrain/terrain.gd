@@ -17,6 +17,7 @@ const SURFACES: Array[StringName] = [&"tierra", &"piedra", &"madera", &"nieve", 
 const FINE_IN := NEAR + 50.0 ## a esta distancia del centro del sector se arma su malla de cerca
 const FINE_OUT := FINE_IN + 60.0
 const BATCH := 4
+const TILE := 128 ## metros por cuadro de piso sólido en las regiones grandes
 
 var _built := false
 var _side := 0 ## sectores por lado
@@ -53,19 +54,37 @@ func build() -> void:
 	_mat = mat
 	for i in data.meshes.size():
 		_coarse.append(null if data.meshes[i] == null else _piece(data.meshes[i], mat, i % n, i / n, 1, 0.0, 0.0))
+	var tile := data.size - 1 if data.size <= 2 * TILE + 1 else TILE
+	for z in range(0, data.size - 1, tile):
+		for x in range(0, data.size - 1, tile):
+			add_child(_solid(x, z, mini(tile + 1, data.size - x), mini(tile + 1, data.size - z)))
+	if data.solid.is_empty():
+		add_child(_occluder())
+
+
+## Piso sólido, de a cuadros: entero, el de la ciudad (1089 × 1089) frenaba el juego 100 ms al entrar.
+func _solid(x: int, z: int, wide: int, deep: int) -> StaticBody3D:
+	var from := data.heights if data.solid.is_empty() else data.solid
 	var body := StaticBody3D.new()
+	body.name = "Piso_%d_%d" % [x, z]
 	body.collision_layer = 1
 	body.collision_mask = 0
 	var shape := HeightMapShape3D.new()
-	shape.map_width = data.size
-	shape.map_depth = data.size
-	shape.map_data = data.heights if data.solid.is_empty() else data.solid
+	shape.map_width = wide
+	shape.map_depth = deep
+	if wide == data.size and deep == data.size:
+		shape.map_data = from
+	else:
+		var part := PackedFloat32Array()
+		for row in deep:
+			var at := (z + row) * data.size + x
+			part.append_array(from.slice(at, at + wide))
+		shape.map_data = part
+		body.position = Vector3(x + wide / 2, 0, z + deep / 2) - Vector3(data.size / 2, 0, data.size / 2)
 	var cs := CollisionShape3D.new()
 	cs.shape = shape
 	body.add_child(cs)
-	add_child(body)
-	if data.solid.is_empty():
-		add_child(_occluder())
+	return body
 
 
 ## ¿Ese bloque pisa una zona hecha a mano? Entonces no va, y sus trozos se dibujan sueltos.

@@ -180,6 +180,9 @@ var _detail_preset := ""
 var _distant: Array[MultiMeshInstance3D] = [] ## siluetas lejanas de árboles, una por celda y una por bloque
 var _blocks: Array[Array] = [] ## [bloque, celdas que reemplaza, de su centro al de la celda más corrida]
 var _impostors_on := true
+var _quiet := false ## armando, quizá en un hilo: las distancias se calculan una vez, al final, y no se toca nada compartido
+var _fades: Dictionary = {} ## Mesh -> dónde se achica; los materiales son de todos, se cambian en el hilo principal
+static var cards: Dictionary = {} ## copia de TreeImpostor para el hilo que está armando
 
 func _detail() -> void:
 	var view := clampf(float(SettingsService.get_value(&"video", &"view_distance")), 240.0, 600.0)
@@ -233,7 +236,7 @@ func _detail() -> void:
 			# La celda se corta por su centro: la planta tiene que irse media celda antes.
 			var end: float = (ranges.z if group[1] == "medio" else ranges.w) - (16.0 if group[1] == "medio" else 11.0)
 			for mmi: MultiMeshInstance3D in [items[0], mid]:
-				_fade_out(mmi.multimesh.mesh, 0.0 if group[3] else end)
+				_fades[mmi.multimesh.mesh] = 0.0 if group[3] else end
 	# Un bloque entra recién cuando todas sus celdas ya son siluetas.
 	for b in _blocks:
 		var block := b[0] as MultiMeshInstance3D
@@ -244,6 +247,14 @@ func _detail() -> void:
 			end = maxf(end, cell.visibility_range_end)
 		block.visibility_range_begin = begin + float(b[2])
 		block.visibility_range_end = maxf(end, begin + 1.0) + float(b[2])
+	if not _quiet:
+		_fade()
+
+
+func _fade() -> void:
+	for mesh: Mesh in _fades:
+		_fade_out(mesh, _fades[mesh])
+	_fades.clear()
 
 
 func _ready() -> void:
@@ -253,6 +264,7 @@ func _ready() -> void:
 	_restore_felled()
 	GfxQuality.changed.connect(_detail)
 	_detail()
+	_fade()
 	add_to_group(TreeImpostor.GROUP)
 	for d in _distant:
 		TreeImpostor.request(d.get_meta(&"especie"), d.get_meta(&"fuente"))
@@ -275,6 +287,11 @@ func build() -> void:
 			missing.append(species)
 			continue
 		_add_species(m, data.instances[species], species)
+	_quiet = true
+	for species: String in data.instances:
+		apply_impostor(species)
+	_detail()
+	_quiet = false
 
 
 func _add_species(m: Dictionary, list: PackedFloat32Array, species: String) -> void:
@@ -428,7 +445,7 @@ func _add_blocks(holder: Node3D, near: Dictionary, far_mm: Dictionary, mine: Arr
 
 ## Sustituye juntos el árbol lejano y el recorte que proyecta su sombra.
 func apply_impostor(species: String) -> void:
-	var card := TreeImpostor.mesh_of(species)
+	var card: ArrayMesh = cards.get(species) if _quiet else TreeImpostor.mesh_of(species)
 	if card == null:
 		return
 	var changed := false
@@ -445,7 +462,7 @@ func apply_impostor(species: String) -> void:
 			var tree: Dictionary = entry[0]
 			var xf := Transform3D((tree["xf"] as Transform3D).basis, (tree["xf"] as Transform3D).origin - d.position)
 			tree["slots"].append([mm, entry[1], xf])
-			if is_felled(tree):
+			if not _quiet and is_felled(tree): # armando se deja para _restore_felled
 				mm.set_instance_transform(entry[1], Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), xf.origin))
 		d.set_meta(&"silueta", d.multimesh)
 		d.set_meta(&"impostor", mm)
@@ -476,7 +493,36 @@ func use_impostors(on: bool) -> void:
 	_redetail()
 
 
+## Antes de borrarla: las tablas de árboles de una región grande tardan 100 ms en soltarse; que lo haga un hilo.
+func empty_out() -> void:
+	for old in _emptying.duplicate():
+		if WorkerThreadPool.is_task_completed(old):
+			WorkerThreadPool.wait_for_task_completion(old)
+			_emptying.erase(old)
+	var bag: Array = [_trees, _solids, _forest, _distant, _blocks, _felled, data]
+	_trees = {}
+	_solids = {}
+	_forest = []
+	_distant = []
+	_blocks = []
+	_felled = []
+	data = null
+	set_physics_process(false)
+	_emptying.append(WorkerThreadPool.add_task(func() -> void: bag.clear()))
+
+
+static var _emptying: Array[int] = []
+
+
+static func finish() -> void:
+	for task in _emptying:
+		WorkerThreadPool.wait_for_task_completion(task)
+	_emptying.clear()
+
+
 func _redetail() -> void:
+	if _quiet:
+		return
 	_detail_preset = ""
 	_detail()
 

@@ -59,6 +59,10 @@ func _correr() -> void:
 		await _flight()
 		get_tree().quit()
 		return
+	if OS.get_cmdline_user_args().has("--solo-cruce"):
+		await _cruce()
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--solo-desglose"):
 		await _desglose(1.0)
 		get_tree().quit()
@@ -89,7 +93,7 @@ func _correr() -> void:
 			hero.reset_physics_interpolation()
 			GameSession.world.hour = 13
 			cartel.text = "Midiendo %s · %s" % [region.display_name, zona[0]]
-			await get_tree().create_timer(3.0).timeout
+			await _quieto()
 			create_tween().tween_property(hero, "look_yaw", hero.look_yaw + TAU, 6.0)
 			_fila("%s %s" % [region.id, zona[0]], await GfxQuality.benchmark(6.0))
 	for id: StringName in Mundo.centros():
@@ -100,7 +104,7 @@ func _correr() -> void:
 		World.current.enter_region(id)
 		World.current.player.place(Transform3D(Basis.IDENTITY, gate + Vector3.UP * 0.2))
 		cartel.text = "Midiendo %s" % id
-		await get_tree().create_timer(10.0).timeout # que llegue lo de alrededor
+		await _quieto()
 		create_tween().tween_property(World.current.player, "look_yaw", World.current.player.look_yaw + TAU, 6.0)
 		_fila("%s mundo abierto" % id, await GfxQuality.benchmark(6.0))
 	World.current.level_root = World.current.continent.regions[&"valle"]
@@ -109,6 +113,7 @@ func _correr() -> void:
 	await _cripta()
 	await _estratos()
 	await _desglose(3.0)
+	await _cruce()
 	_comparar()
 	_anotar("FIN")
 	cartel.text = "Listo. Informe: " + ProjectSettings.globalize_path(salida)
@@ -145,6 +150,67 @@ func _settle_world() -> void:
 
 	if continent.regions.size() < expected:
 		_anotar("AVISO: carga incompleta. No comparar estos FPS con una prueba estabilizada.")
+
+## Hasta que no quede nada por llegar ni por irse: si no, se miden los FPS de la carga y no los de la zona.
+func _quieto() -> void:
+	var land := World.current.continent
+	var start := Time.get_ticks_msec()
+	var calm := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - calm < 2000 and Time.get_ticks_msec() - start < 60000:
+		await get_tree().process_frame
+		if land._busy or land.mundo._ocupado:
+			calm = Time.get_ticks_msec()
+
+## Corriendo por el mundo mientras zonas y sectores entran y salen, como al jugar: acá se ven los tirones.
+const RUTA: Array[Vector2] = [Vector2(0, 340), Vector2(-900, -300), Vector2(-1500, 200)]
+const PASO := 14.0 ## m/s
+const TIRON := 50.0 ## ms
+
+func _cruce() -> void:
+	_anotar("\n== cruce de zonas (corriendo)")
+	var land := World.current.continent
+	land.release_far = true
+	_libre("alto", false)
+	var hero := World.current.player
+	World.current.level_root = land.regions[&"valle"]
+	World.current.enter_region(&"valle")
+	hero.global_position = Vector3(RUTA[0].x, World.ground_y(Vector3(RUTA[0].x, 0, RUTA[0].y)) + 0.1, RUTA[0].y)
+	await _quieto()
+	cartel.text = "Midiendo cruce de zonas"
+	var hitches := PackedStringArray()
+	var last := [Time.get_ticks_usec(), _pipelines()]
+	var watch := func() -> void:
+		var now := Time.get_ticks_usec()
+		var ms: float = (now - last[0]) / 1000.0
+		var made := _pipelines()
+		if ms > TIRON:
+			hitches.append("%.0f ms en (%d, %d) · zona %s · sector %s · shaders nuevos %d" % [ms, hero.global_position.x, hero.global_position.z,
+				"entrando o saliendo" if land._busy else "quieta", "entrando o saliendo" if land.mundo._ocupado else "quieto", made - int(last[1])])
+		last[0] = now
+		last[1] = made
+	get_tree().process_frame.connect(watch)
+	for i in range(1, RUTA.size()):
+		var from := RUTA[i - 1]
+		var to := RUTA[i]
+		var way := (to - from).normalized() * PASO
+		hero.look_yaw = atan2(-way.x, -way.y)
+		var time := from.distance_to(to) / PASO
+		create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_method(func(k: float) -> void:
+			var q := from.lerp(to, k)
+			hero.global_position = Vector3(q.x, World.ground_y(Vector3(q.x, 0, q.y)) + 0.05, q.y)
+			hero.velocity = Vector3(way.x, 0, way.y), 0.0, 1.0, time)
+		_fila("tramo %d" % i, await GfxQuality.benchmark(time))
+	get_tree().process_frame.disconnect(watch)
+	_anotar("Tirones de más de %d ms: %d" % [TIRON, hitches.size()])
+	for h in hitches:
+		_anotar("  " + h)
+
+static func _pipelines() -> int:
+	var n := 0
+	for m in [Performance.PIPELINE_COMPILATIONS_CANVAS, Performance.PIPELINE_COMPILATIONS_MESH, Performance.PIPELINE_COMPILATIONS_SURFACE,
+			Performance.PIPELINE_COMPILATIONS_DRAW, Performance.PIPELINE_COMPILATIONS_SPECIALIZATION]:
+		n += int(Performance.get_monitor(m))
+	return n
 
 func _desglose(segundos: float) -> void:
 	if World.current.level_root == null or not World.current.level_root.has_method(&"height_at"):
@@ -378,7 +444,12 @@ func _fila(nombre: String, r: Dictionary) -> void:
 	_anotar("%-16s %6.1f fps · peor 1%% %6.1f · GPU %5.1f ms · CPU %4.1f ms · escala %.2f · dibujos %d · %.2f M tris · VRAM %d MB · RAM usada %d MB · mínimo %.1f fps · %s" % [nombre,
 		r.avg_fps, r.low_1_fps, r.gpu_ms, r.cpu_ms, r.escala, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
 		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6,
-		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576, (OS.get_memory_info().physical - OS.get_memory_info().available) / 1048576, r.min_fps, memoria()])
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576, ram_usada(), r.min_fps, memoria()])
+
+## En Windows `available` cuenta también el archivo de paginación y daba memoria usada negativa.
+static func ram_usada() -> int:
+	var ram := OS.get_memory_info()
+	return (int(ram.physical) - int(ram.free if OS.get_name() == "Windows" else ram.available)) / 1048576
 
 ## El contador del motor solo existe en builds de depuración; en el juego instalado, lo que sí informa.
 static func memoria() -> String:

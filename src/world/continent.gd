@@ -87,7 +87,7 @@ func add(region: Region) -> void:
 			Oclusores.vestir(poi)
 			Fusion.put(region.region_id, poi)
 			Batcher.batch(poi)
-			Hlod.build(poi)
+			Hlod.build(poi, region.region_id)
 		region.set_meta(&"vestida", true)
 	textures.note(region, region.region_id)
 	regions[region.region_id] = region
@@ -113,7 +113,7 @@ func _exit_tree() -> void:
 		(left[0] as Node).free()
 	_loose.clear()
 	for r in _coming:
-		r.free()
+		_scrap(r)
 	_coming.clear()
 
 ## Sin esperar: el hilo necesita al cuadro principal para crear mallas, y esperarlo acá los traba a los dos.
@@ -123,15 +123,22 @@ static func _discard(worker: Thread, box: Array[Region]) -> void:
 		await (Engine.get_main_loop() as SceneTree).process_frame
 	_bury(worker)
 
+## Una región que no llegó a entrar, con lo que el hilo ya le había sacado.
+static func _scrap(r: Region) -> void:
+	for left: Array in r.get_meta(&"piezas", []):
+		(left[0] as Node).free()
+	r.free()
+
 static func _bury(worker: Thread) -> void:
 	if _orphans.has(worker):
 		worker.wait_to_finish()
 		for r: Region in _orphans[worker]:
-			r.free()
+			_scrap(r)
 		_orphans.erase(worker)
 
 ## Al cerrar el juego ya no hay cuadros: se atiende al dibujo a mano para que el hilo pueda terminar.
 static func finish() -> void:
+	Vegetation.finish()
 	for worker: Thread in _orphans.keys():
 		while worker.is_alive():
 			RenderingServer.force_sync()
@@ -207,15 +214,15 @@ func release(id: StringName) -> void:
 	mundo.marcar()
 	QuestPlaces.forget()
 	# El cielo es uno solo y puede vivir en la región que se va.
-	for a: Node in region.find_children("*", "Atmosphere", true, false):
-		a.reparent(self)
+	for a: Node in get_tree().get_nodes_in_group(&"atmosfera"):
+		if region.is_ancestor_of(a):
+			a.reparent(self)
 	# El botín sigue anotado en la partida: se recrea al volver.
 	if is_instance_valid(World.current) and World.current.continent == self:
 		for drop: Node in World.current.drops.get_children():
 			if drop is LootDrop and LootDrop.place_of((drop as LootDrop).position) == String(id):
 				drop.queue_free()
-	region.set_physics_process(false)
-	region.hide()
+	region.set_physics_process(false) # sin esconderla: ya está fuera de la vista y avisarle a cada pieza trababa el cuadro
 	# Primero las piezas de adentro; el terreno al final, que otros le preguntan la altura.
 	var parts: Array[Node] = []
 	var ground: Node = region.get_node_or_null(^"Terrain")
@@ -224,15 +231,24 @@ func release(id: StringName) -> void:
 	for child in region.get_children():
 		if child != ground:
 			parts.append(child)
-			# Las copias lejanas se van con su lugar, después de los originales que cuelgan de ellas.
-			parts.append_array(child.get_children().filter(func(n: Node) -> bool: return not String(n.name).begins_with("Lejano")))
+	var opened := {}
 	while not parts.is_empty():
 		var start := Time.get_ticks_usec()
 		var budget_us := _slice()
 		while not parts.is_empty() and Time.get_ticks_usec() - start < budget_us:
 			var piece: Variant = parts.pop_back()
-			if is_instance_valid(piece):
-				(piece as Node).free()
+			if not is_instance_valid(piece):
+				continue
+			var node := piece as Node
+			if node.get_parent() == region and not opened.has(node):
+				opened[node] = true
+				parts.append(node)
+				# Las copias lejanas se van con su lugar, después de los originales que cuelgan de ellas.
+				parts.append_array(node.get_children().filter(func(n: Node) -> bool: return not String(n.name).begins_with("Lejano")))
+				continue
+			if node is Vegetation:
+				(node as Vegetation).empty_out()
+			node.free()
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return
@@ -272,11 +288,14 @@ func _bring(def: RegionDefinition) -> void:
 		if not is_inside_tree():
 			return
 	var box := _coming
+	Vegetation.cards = TreeImpostor.done()
 	_worker = Thread.new()
 	_worker.start(func() -> void:
 		var r := scene.instantiate() as Region
 		r.position = def.origin
 		r.prepare()
+		r.mark_smoke()
+		_split(r)
 		box.append(r))
 	while _worker.is_alive():
 		await get_tree().process_frame
@@ -284,18 +303,10 @@ func _bring(def: RegionDefinition) -> void:
 			return
 	_worker.wait_to_finish()
 	_worker = null
+	Vegetation.cards = {}
 	var region := _coming[0]
-	# La atmósfera es una sola y ya está puesta.
-	for a: Node in region.find_children("*", "Atmosphere", true, false):
-		a.free()
-	# La gente entra de a una y al final: cada persona trae su modelo.
-	var people: Array[Node] = []
-	var homes: Dictionary[Node, Node] = {}
 	var paths: Array[String] = []
-	for n: Node in region.find_children("*", "Npc", true, false):
-		people.append(n)
-		homes[n] = n.get_parent()
-		paths.append(Npc.model_path((n as Npc).npc_id))
+	paths.assign(region.get_meta(&"modelos"))
 	for file in ResourceLoader.list_directory(LOOT):
 		if file.ends_with(".glb"):
 			paths.append(LOOT + file)
@@ -314,32 +325,30 @@ func _bring(def: RegionDefinition) -> void:
 		await _load(paths[i],true)
 		if not is_inside_tree():
 			return
-	for n in people:
-		homes[n].remove_child(n)
-	var parts := _loose # en orden: los barrios, casa por casa
-	for p in region.get_children():
-		region.remove_child(p)
-		parts.append([p, region])
-		if p.get_script() == null or p is Terrain or p is Vegetation:
-			for piece in p.get_children():
-				p.remove_child(piece)
-				parts.append([piece, p])
-	for n in people:
-		parts.append([n, homes[n]])
+	var parts := _loose
+	for e: Array in region.get_meta(&"piezas"):
+		parts.append(e)
+	region.remove_meta(&"piezas")
 	region.piecemeal = true
 	add_child(region)
 	_coming.clear()
 	parts.reverse()
-	while not parts.is_empty():
+	var bare: Array = [] # piezas puestas que todavía no tienen los materiales del juego
+	while not parts.is_empty() or not bare.is_empty():
 		var start := Time.get_ticks_usec()
 		var budget_us := _slice()
-		while not parts.is_empty() and Time.get_ticks_usec() - start < budget_us:
+		while Time.get_ticks_usec() - start < budget_us:
+			if not bare.is_empty():
+				MaterialLibrary.apply_some(bare, start + budget_us)
+				continue
+			if parts.is_empty():
+				break
 			var next: Array = parts.pop_back()
 			var node: Node = next[0]
 			node.owner = null
 			(next[1] as Node).add_child(node)
 			if not next[1] is Vegetation:
-				MaterialLibrary.apply(node)
+				bare.append([node, &""])
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return
@@ -358,13 +367,45 @@ func _bring(def: RegionDefinition) -> void:
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return
-		Hlod.build(poi)
+		var far := Hlod.path(region.region_id, poi)
+		await _load(far)
+		if not is_inside_tree():
+			return
+		Hlod.build(poi, region.region_id)
+		_held.erase(far)
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return
 	region.set_meta(&"vestida", true)
 	add(region)
 	_held.erase(def.scene_path) # ya está armada: la escena solo retenía las piezas que se juntaron en lotes
+
+## En el hilo: separa la región en las piezas que después entran de a poco, en orden (los barrios, casa por casa).
+static func _split(region: Region) -> void:
+	# La atmósfera es una sola y ya está puesta.
+	for a: Node in region.find_children("*", "Atmosphere", true, false):
+		a.free()
+	# La gente entra de a una y al final: cada persona trae su modelo.
+	var people: Array = []
+	var models: Array[String] = []
+	for n: Node in region.find_children("*", "Npc", true, false):
+		people.append([n, n.get_parent()])
+		models.append(Npc.model_path((n as Npc).npc_id))
+	for e: Array in people:
+		(e[1] as Node).remove_child(e[0])
+	var parts: Array = []
+	for p in region.get_children():
+		region.remove_child(p)
+		parts.append([p, region])
+		if p is DetailGroup:
+			(p as DetailGroup).limit()
+		if p.get_script() == null or p is Terrain or p is Vegetation or p is DetailGroup:
+			for piece in p.get_children():
+				p.remove_child(piece)
+				parts.append([piece, p])
+	parts.append_array(people)
+	region.set_meta(&"piezas", parts)
+	region.set_meta(&"modelos", models)
 
 ## Los lugares horneados (scenes/poi), que es lo que se amuebla y se junta en lotes.
 static func _places(region: Node) -> Array[Node3D]:

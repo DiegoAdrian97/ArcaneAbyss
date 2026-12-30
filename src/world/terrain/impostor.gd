@@ -30,6 +30,11 @@ void fragment() {
 	ALBEDO = t.rgb * tinte * (hoja > 0.5 ? mix(0.8, 1.35, interior) : mix(0.75, 1.0, COLOR.r));
 }"
 
+## Copia de los carteles listos, para armar en un hilo mientras acá siguen saliendo otros.
+static func done() -> Dictionary:
+	return _done.duplicate()
+
+
 static var _done: Dictionary = {} ## especie -> ArrayMesh, o null si no salió
 static var _queue: Dictionary = {} ## especie -> malla de origen
 static var _baker: TreeImpostor

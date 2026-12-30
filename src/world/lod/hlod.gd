@@ -10,6 +10,7 @@ const MIN_SURFACES := 3 ## con menos dibujos no vale la pena
 const GRID := 0.4 ## vértices más juntos que esto se funden
 const CACHE := "user://cache/hlod/"
 const SHADER := "res://src/world/lod/hlod.gdshader"
+const BAKED := "res://assets/regions/lejanos/%s_%s.res" ## lo escribe tools/mundo/fundir.gd: leer mallas de la placa en plena partida traba el juego
 const Batcher := preload("res://src/world/build/batcher.gd")
 
 static var _material: ShaderMaterial
@@ -17,63 +18,112 @@ static var _simple: Dictionary = {} ## [malla, materiales] -> [vértices, normal
 static var _colors: Dictionary = {} ## Material -> Color sRGB
 
 
+static func path(region: StringName, poi: Node) -> String:
+	return BAKED % [region, poi.name]
+
+
+## Las mallas lejanas de un lugar ya en lotes, para guardarlas.
+static func bake(poi: Node3D) -> FusionData:
+	var out := FusionData.new()
+	var cells := {}
+	_collect(poi, Transform3D.IDENTITY, cells, true)
+	for key: Vector2i in cells:
+		var sum := _sum(cells[key])
+		var far := _far(cells[key], sum[1]) if sum[0] >= MIN_SURFACES else []
+		if not far.is_empty():
+			out.celdas.append({"centro": sum[1], "malla": far[0], "alcance": far[1],
+				"nodos": (cells[key] as Array).map(func(e: Array) -> NodePath: return poi.get_path_to(e[0]))})
+	return out
+
+
+## [dibujos, centro] de una celda.
+static func _sum(parts: Array) -> Array:
+	var surfaces := 0
+	var centre := Vector3.ZERO
+	var count := 0
+	for e: Array in parts:
+		surfaces += (e[1] as Mesh).get_surface_count()
+		for xf: Transform3D in e[3]:
+			centre += xf.origin
+			count += 1
+	return [surfaces, centre / maxi(count, 1)]
+
+
+## [malla, alcance] o [] si no queda nada.
+static func _far(parts: Array, centre: Vector3) -> Array:
+	var reach := 0.0
+	var verts := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var colors := PackedColorArray()
+	for e: Array in parts:
+		var data := _simplified(e[1], e[2])
+		for xf: Transform3D in e[3]:
+			reach = maxf(reach, xf.origin.distance_to(centre))
+			xf.origin -= centre
+			verts.append_array(xf * (data[0] as PackedVector3Array))
+			normals.append_array(Transform3D(xf.basis.orthonormalized(), Vector3.ZERO) * (data[1] as PackedVector3Array))
+			colors.append_array(data[2])
+	if verts.is_empty():
+		return []
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_COLOR] = colors
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
+	return [mesh, reach]
+
+
 ## Devuelve cuántas copias lejanas armó.
-static func build(poi: Node3D) -> int:
+static func build(poi: Node3D, region := &"") -> int:
 	if poi.has_meta(&"hlod"):
 		return 0
 	poi.set_meta(&"hlod", true)
+	var made := _put(poi, region)
+	if made >= 0:
+		return made
+	made = 0
 	var cells := {} # Vector2i -> Array de [nodo, malla, materiales, transforms]
 	_collect(poi, Transform3D.IDENTITY, cells, true)
-	var made := 0
 	for key: Vector2i in cells:
-		var parts: Array = cells[key]
-		var surfaces := 0
-		var centre := Vector3.ZERO
-		var count := 0
-		for e: Array in parts:
-			surfaces += (e[1] as Mesh).get_surface_count()
-			for xf: Transform3D in e[3]:
-				centre += xf.origin
-				count += 1
-		if surfaces < MIN_SURFACES:
-			continue
-		centre /= count
-		var reach := 0.0
-		var verts := PackedVector3Array()
-		var normals := PackedVector3Array()
-		var colors := PackedColorArray()
-		for e: Array in parts:
-			var data := _simplified(e[1], e[2])
-			for xf: Transform3D in e[3]:
-				reach = maxf(reach, xf.origin.distance_to(centre))
-				xf.origin -= centre
-				verts.append_array(xf * (data[0] as PackedVector3Array))
-				normals.append_array(Transform3D(xf.basis.orthonormalized(), Vector3.ZERO) * (data[1] as PackedVector3Array))
-				colors.append_array(data[2])
-		if verts.is_empty():
-			continue
-		var arrays: Array = []
-		arrays.resize(Mesh.ARRAY_MAX)
-		arrays[Mesh.ARRAY_VERTEX] = verts
-		arrays[Mesh.ARRAY_NORMAL] = normals
-		arrays[Mesh.ARRAY_COLOR] = colors
-		var mesh := ArrayMesh.new()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
-		mesh.surface_set_material(0, material())
-		var far := MeshInstance3D.new()
-		far.name = "Lejano"
-		far.mesh = mesh
-		far.position = centre
-		far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		far.visibility_range_begin = FAR + reach
-		far.visibility_range_begin_margin = MARGIN
-		far.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DEPENDENCIES
-		poi.add_child(far, true)
-		for e: Array in parts:
-			var node := e[0] as GeometryInstance3D
-			node.visibility_parent = node.get_path_to(far)
-		made += 1
+		var sum := _sum(cells[key])
+		var far := _far(cells[key], sum[1]) if sum[0] >= MIN_SURFACES else []
+		if not far.is_empty():
+			_hang(poi, sum[1], far[0], far[1], (cells[key] as Array).map(func(e: Array) -> Node: return e[0]))
+			made += 1
 	return made
+
+
+## Las copias horneadas; -1 si no hay o si falta alguna pieza (la escena cambió): entonces se arman acá.
+static func _put(poi: Node3D, region: StringName) -> int:
+	if region == &"" or not ResourceLoader.exists(path(region, poi)):
+		return -1
+	var data := load(path(region, poi)) as FusionData
+	var nodes: Array[Array] = []
+	for c in data.celdas:
+		var mine: Array = (c.nodos as Array).map(func(p: NodePath) -> Node: return poi.get_node_or_null(p))
+		if mine.any(func(n: Node) -> bool: return not n is GeometryInstance3D):
+			return -1
+		nodes.append(mine)
+	for i in nodes.size():
+		_hang(poi, data.celdas[i].centro, data.celdas[i].malla, data.celdas[i].alcance, nodes[i])
+	return nodes.size()
+
+
+static func _hang(poi: Node3D, centre: Vector3, mesh: ArrayMesh, reach: float, nodes: Array) -> void:
+	mesh.surface_set_material(0, material())
+	var far := MeshInstance3D.new()
+	far.name = "Lejano"
+	far.mesh = mesh
+	far.position = centre
+	far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	far.visibility_range_begin = FAR + reach
+	far.visibility_range_begin_margin = MARGIN
+	far.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DEPENDENCIES
+	poi.add_child(far, true)
+	for n: GeometryInstance3D in nodes:
+		n.visibility_parent = n.get_path_to(far)
 
 
 static func material() -> ShaderMaterial:

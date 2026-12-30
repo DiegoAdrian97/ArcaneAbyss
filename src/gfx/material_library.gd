@@ -85,8 +85,24 @@ static func get_material(name: StringName) -> Material:
 ## Replaces every surface whose material (or surface) name is known. Unknown names are left alone.
 ## `techo`: a slate of another colour for the roofs of one building (meta "techo" on its node).
 static func apply(root: Node, techo: StringName = &"") -> void:
-	if root is Vegetation: # sus mallas ya vienen con material
-		return
+	apply_some([[root, techo]], INF)
+
+
+## Lo mismo por turnos: `left` es [[nodo, techo]...] y se vacía hasta llegar a `until` (Time.get_ticks_usec).
+static func apply_some(left: Array, until: float) -> void:
+	while not left.is_empty():
+		var next: Array = left.pop_back()
+		if is_instance_valid(next[0]) and not next[0] is Vegetation: # sus mallas ya vienen con material
+			var techo := _dress(next[0], next[1])
+			var children := (next[0] as Node).get_children()
+			children.reverse()
+			for child in children:
+				left.append([child, techo])
+		if Time.get_ticks_usec() > until:
+			return
+
+
+static func _dress(root: Node, techo: StringName) -> StringName:
 	if techo == &"":
 		var up := root
 		for i in 3:
@@ -121,8 +137,7 @@ static func apply(root: Node, techo: StringName = &"") -> void:
 	var mmi := root as MultiMeshInstance3D
 	if mmi != null and mmi.multimesh != null and mmi.multimesh.mesh != null:
 		apply_mesh(mmi.multimesh.mesh)
-	for child in root.get_children():
-		apply(child, techo)
+	return techo
 
 
 static func apply_mesh(mesh: Mesh) -> void:

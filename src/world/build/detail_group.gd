@@ -6,6 +6,11 @@ extends Node3D
 
 
 func _ready() -> void:
+	limit()
+
+
+## Sin tocar el árbol: Continent lo llama en su hilo antes de separarle las piezas.
+func limit() -> void:
 	for n: Node in find_children("*", "GeometryInstance3D", true, false):
 		var g := n as GeometryInstance3D
 		if g.visibility_range_end == 0.0:

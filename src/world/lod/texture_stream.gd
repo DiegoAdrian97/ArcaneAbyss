@@ -8,28 +8,43 @@ const TICK := 0.5
 const NEAR := 60.0 ## entra la grande
 const KEEP := 100.0 ## recién acá se suelta
 const CELL := 32.0
+const SLICE := 1500 ## microsegundos por cuadro
 const HEADER := 52 ## bytes antes de los píxeles en un .ctex
 
 var small: Dictionary[String, ImageTexture] = {} ## la chica queda siempre
 var low: Dictionary[String, bool] = {} ## rutas que hoy usan la chica
 var bytes: Dictionary[String, int] = {}
 var _usage: Dictionary[StringName, Dictionary] = {} ## región -> {ruta: {celda XZ: true}}
+var _turns: Dictionary[StringName, int] = {} ## región -> pedido vigente
 var _asked := ""
 var _tick := 0.0
 
 
-## Anota dónde se usa cada textura en esta región.
+## Anota dónde se usa cada textura en esta región, de a poco: recorrerla entera de una frenaba el juego un cuarto de segundo.
 func note(region: Node3D, id: StringName) -> void:
+	var turn := int(_turns.get(id, 0)) + 1
+	_turns[id] = turn
 	var found := {}
-	_walk(region, Transform3D(Basis.IDENTITY, region.position), found)
+	var left: Array = [[region, Transform3D(Basis.IDENTITY, region.position)]]
+	var start := Time.get_ticks_usec()
+	while not left.is_empty():
+		var next: Array = left.pop_back()
+		if is_instance_valid(next[0]):
+			_visit(next[0], next[1], found, left)
+		if Time.get_ticks_usec() - start > SLICE and is_inside_tree():
+			await get_tree().process_frame
+			if not is_inside_tree() or _turns.get(id) != turn or not is_instance_valid(region):
+				return
+			start = Time.get_ticks_usec()
 	_usage[id] = found
 
 
 func forget(id: StringName) -> void:
+	_turns[id] = int(_turns.get(id, 0)) + 1
 	_usage.erase(id)
 
 
-func _walk(node: Node, xf: Transform3D, found: Dictionary) -> void:
+func _visit(node: Node, xf: Transform3D, found: Dictionary, left: Array) -> void:
 	if node is Node3D and node.get_parent() is Node3D and not node is Region:
 		xf = xf * (node as Node3D).transform
 	var mats: Array[Material] = []
@@ -51,7 +66,7 @@ func _walk(node: Node, xf: Transform3D, found: Dictionary) -> void:
 			if path != "":
 				(found.get_or_add(path, {}) as Dictionary)[cell] = true
 	for c in node.get_children():
-		_walk(c, xf, found)
+		left.append([c, xf])
 
 
 ## La ruta de la textura grande que representa `value`; "" si no es de las que se manejan.
