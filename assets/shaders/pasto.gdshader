@@ -6,6 +6,7 @@ render_mode cull_disabled, diffuse_lambert_wrap, specular_disabled, world_vertex
 uniform sampler2D albedo_tex : source_color, hint_default_white, filter_linear_mipmap;
 uniform vec3 color_base : source_color = vec3(0.17, 0.19, 0.09);
 uniform vec3 color_punta : source_color = vec3(0.50, 0.52, 0.24);
+uniform sampler2D detalle_tex : filter_linear_mipmap, repeat_disable;
 uniform float altura = 0.55;
 uniform float viento = 1.0;
 uniform sampler2D rastro : hint_default_black, filter_linear, repeat_enable; // pisadas (Huellas), 32 m que se repiten
@@ -106,7 +107,17 @@ void fragment() {
 		NORMAL = -NORMAL;
 	}
 	ALBEDO = alb;
-	ROUGHNESS = 0.9;
+	// Evitar otra lectura por fragmento lejano y atenuar el relieve de la hoja bajo la nieve.
+	float near_blade = (1.0 - smoothstep(3.0, 11.0, -VERTEX.z)) * (1.0 - cover);
+	vec2 dx = dFdx(UV), dy = dFdy(UV);
+	vec3 px = dFdx(VERTEX), py = dFdy(VERTEX);
+	float rough = 0.9;
+	if (near_blade > 0.0 && !IN_SHADOW_PASS) {
+		vec3 blade = textureGrad(detalle_tex, UV, dx, dy).rgb;
+		NORMAL = relieve_normal(NORMAL, ejes_uv(px, py, dx, dy, NORMAL), blade.rg, near_blade * 0.42);
+		rough = mix(rough, blade.b, near_blade);
+	}
+	ROUGHNESS = mix(rough - g_humedad * 0.17, 0.97, burn.x);
 	AO = mix(0.35, 1.0, h);
 	AO_LIGHT_AFFECT = 0.7;
 	BACKLIGHT = alb * (0.26 + 0.54 * h) * (1.0 - cover * 0.7);

@@ -8,11 +8,13 @@ const RINGS := 6
 const HUMO := &"humo"
 
 var atmosfera: Atmosphere
-var _shafts: Array[MeshInstance3D] = []
+var _shafts: MultiMeshInstance3D
 var _shaft_mat: ShaderMaterial
 var _dust: GPUParticles3D
-var _rings: Array[MeshInstance3D] = []
-var _ring := 0
+const RIPPLE_LIFE := 0.6
+var _rings: MultiMeshInstance3D
+var _centres := PackedVector3Array()
+var _ages := PackedFloat32Array()
 var _walker: Player
 var _wait := 0.0
 
@@ -29,13 +31,8 @@ func _ready() -> void:
 	var quad := QuadMesh.new()
 	quad.size = Vector2(1.3, 9.0)
 	quad.material = _shaft_mat
-	for i in SHAFTS:
-		var mi := MeshInstance3D.new()
-		mi.mesh = quad
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		mi.visible = false
-		add_child(mi)
-		_shafts.append(mi)
+	_shafts = _batch(quad, SHAFTS, false)
+	_shafts.extra_cull_margin = 5.0 # el shader orienta los haces hacia la cámara
 	_dust = _make_dust()
 	add_child(_dust)
 	var torus := TorusMesh.new()
@@ -47,14 +44,23 @@ func _ready() -> void:
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.albedo_color = Color(0.75, 0.82, 0.9, 0.45)
+	m.vertex_color_use_as_albedo = true
 	torus.material = m
-	for i in RINGS:
-		var r := MeshInstance3D.new()
-		r.mesh = torus
-		r.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		r.visible = false
-		add_child(r)
-		_rings.append(r)
+	_rings = _batch(torus, RINGS, true)
+
+func _batch(mesh: Mesh, count: int, colors: bool) -> MultiMeshInstance3D:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = colors
+	mm.mesh = mesh
+	mm.instance_count = count
+	mm.visible_instance_count = 0
+	var draw := MultiMeshInstance3D.new()
+	draw.multimesh = mm
+	draw.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	draw.top_level = true
+	add_child(draw)
+	return draw
 
 
 func _make_dust() -> GPUParticles3D:
@@ -93,6 +99,8 @@ func _make_dust() -> GPUParticles3D:
 
 
 func _process(delta: float) -> void:
+	if not _ages.is_empty():
+		_update_rings(delta)
 	var cam := get_viewport().get_camera_3d()
 	if cam == null or atmosfera == null:
 		return
@@ -133,14 +141,17 @@ func _place_shafts(here: Vector3) -> void:
 					break
 				if t.distance_to(here) > 5.0:
 					spots.append(t + Vector3(sin(t.x) * 2.2, 3.2, cos(t.z) * 2.2))
-	for i in SHAFTS:
-		_shafts[i].visible = i < spots.size()
-		if i < spots.size():
-			var side := up.cross(Vector3.FORWARD).normalized()
-			var basis := Basis(side, up, side.cross(up))
-			if atmosfera.roof() > 0.5:
-				basis = basis.scaled_local(Vector3(0.55, 0.45, 1.0))
-			_shafts[i].global_transform = Transform3D(basis, spots[i])
+	var mm := _shafts.multimesh
+	mm.visible_instance_count = spots.size()
+	if spots.is_empty():
+		return
+	var side := up.cross(Vector3.FORWARD).normalized()
+	var basis := Basis(side, up, side.cross(up))
+	if atmosfera.roof() > 0.5:
+		basis = basis.scaled_local(Vector3(0.55, 0.45, 1.0))
+	_shafts.global_position = here
+	for i in spots.size():
+		mm.set_instance_transform(i, Transform3D(basis, spots[i] - here))
 
 
 func _follow_player() -> void:
@@ -157,16 +168,30 @@ func _step(surface: StringName) -> void:
 
 
 func splash(at: Vector3) -> void:
-	var r := _rings[_ring]
-	_ring = (_ring + 1) % RINGS
-	r.global_position = at
-	r.scale = Vector3(0.12, 0.05, 0.12)
-	r.transparency = 0.0
-	r.visible = true
-	var tw := r.create_tween().set_parallel()
-	tw.tween_property(r, ^"scale", Vector3(0.7, 0.05, 0.7), 0.6)
-	tw.tween_property(r, ^"transparency", 1.0, 0.6)
-	tw.chain().tween_callback(r.hide)
+	if _ages.size() == RINGS:
+		_ages.remove_at(0)
+		_centres.remove_at(0)
+	_ages.append(0.0)
+	_centres.append(at)
+	_update_rings(0.0)
+
+
+## Se compactan en orden de aparición. No quedan tweens viejos ocultando anillos reutilizados.
+func _update_rings(delta: float) -> void:
+	var mm := _rings.multimesh
+	while not _ages.is_empty() and _ages[0] + delta >= RIPPLE_LIFE:
+		_ages.remove_at(0)
+		_centres.remove_at(0)
+	mm.visible_instance_count = _ages.size()
+	if _ages.is_empty():
+		return
+	_rings.global_position = _centres[0]
+	for i in _ages.size():
+		_ages[i] += delta
+		var t := _ages[i] / RIPPLE_LIFE
+		var r := lerpf(0.12, 0.7, t)
+		mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(r, 0.05, r)), _centres[i] - _centres[0]))
+		mm.set_instance_color(i, Color(1, 1, 1, 1.0 - t))
 
 
 static func smoke_gravity(wind: Vector2) -> Vector3:

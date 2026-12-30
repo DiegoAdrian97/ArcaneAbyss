@@ -13,13 +13,32 @@ const XP_PER_PIECE := 5
 
 var nodes: Array[Node3D] = []
 var _undo: Array[Dictionary] = []
+const Batcher := preload("res://src/world/build/batcher.gd")
+var _batches: Node3D
+var _scenes := {}
+var _batched: Array[MeshInstance3D] = []
+var _dirty := false
 
 func _ready() -> void:
 	add_to_group(&"casa")
+	_batches = Node3D.new()
+	_batches.name = "LotesCasa"
+	add_child(_batches)
 	if furnished:
 		_furnish()
 	for e: Dictionary in entries():
 		nodes.append(_instance(e))
+	_refresh_batches()
+
+func _queue_rebuild() -> void:
+	if not _dirty:
+		_dirty = true
+		_refresh_batches.call_deferred()
+
+func _refresh_batches() -> void:
+	_dirty = false
+	if is_inside_tree() and not is_queued_for_deletion():
+		Batcher.rebuild(_batches, nodes, _batched)
 
 func _furnish() -> void:
 	var list: Array = [[Stash.new(), Vector3(-6.5, 0, -6.5), "baul"], [CraftStation.new(), Vector3(-4.0, 0, -6.8), "banco"],
@@ -161,8 +180,10 @@ func remove(i: int, record: bool = true) -> StringName:
 			return &"sostiene"
 	var e: Dictionary = list[i]
 	list.remove_at(i)
+	nodes[i].hide()
 	nodes[i].queue_free()
 	nodes.remove_at(i)
+	_queue_rebuild()
 	var cost: Dictionary = e.get(&"cost", {})
 	for id: Variant in cost:
 		GameSession.add_resource(StringName(id), int(cost[id]), true)
@@ -186,15 +207,16 @@ func undo() -> bool:
 func _add(e: Dictionary) -> void:
 	entries().append(e)
 	nodes.append(_instance(e))
+	_queue_rebuild()
 
-static func visual(def: BuildPieceDefinition) -> Node3D:
+static func visual(def: BuildPieceDefinition, scenes: Dictionary = {}) -> Node3D:
 	var s := Vector3(def.size)
 	if is_floor(def):
 		s.y = 0.08
 	elif def.category == &"estructura" and s.z == 1.0 and s.y > 1.0:
 		s.z = 0.2
 	var color := Color(0.5, 0.48, 0.46) if def.cost.has(&"mineral") else Color(0.45, 0.3, 0.18)
-	return Props.model(def.scene_path, s, color)
+	return Props.model(def.scene_path, s, color, scenes)
 
 func _instance(e: Dictionary) -> Node3D:
 	var def := definition(e.id)
@@ -202,7 +224,7 @@ func _instance(e: Dictionary) -> Node3D:
 	root.position = JsonUtil.vec3(e.pos)
 	root.rotation.y = int(e.rot) * PI * 0.5
 	if def:
-		root.add_child(visual(def))
+		root.add_child(visual(def, _scenes))
 		var s := Vector3(def.size)
 		if is_floor(def):
 			s.y = 0.08

@@ -34,7 +34,7 @@ static func box(size: Vector3, color: Color, at: Vector3 = Vector3.ZERO, emissio
 	return mi
 
 ## Origen en la base. model: nombre en los kits o ruta res://.
-static func model(name: String, size: Vector3, color: Color) -> Node3D:
+static func model(name: String, size: Vector3, color: Color, scenes: Dictionary = {}) -> Node3D:
 	var paths: Array[String] = [name]
 	if not name.begins_with("res://"):
 		paths.clear()
@@ -42,7 +42,12 @@ static func model(name: String, size: Vector3, color: Color) -> Node3D:
 			paths.append(k + name + ".glb")
 	for p in paths:
 		if p != "" and ResourceLoader.exists(p):
-			var n := (load(p) as PackedScene).instantiate() as Node3D
+			# Mantener viva la escena del lote para compartir sus mallas entre copias.
+			if not scenes.has(p):
+				scenes[p] = load(p)
+			var n := (scenes[p] as PackedScene).instantiate() as Node3D
+			# También cubre los modelos instanciados después de vestir la región.
+			MaterialLibrary.apply(n)
 			for far: Node in n.find_children("*_lod?", "MeshInstance3D", true, false):
 				(far as MeshInstance3D).visible = far.name.ends_with("0") # suelto se ve siempre de cerca
 			return n

@@ -145,6 +145,14 @@ static func relieve(m: BaseMaterial3D, set_name: String, triplanar := false) -> 
 	var orm := _pbr(set_name, "orm")
 	m.roughness_texture = orm
 	m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+	if m.ao_texture == null:
+		m.ao_enabled = true
+		m.ao_texture = orm
+		m.ao_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+	if set_name in METALS and m.metallic_texture == null:
+		m.metallic_texture = orm
+		m.metallic_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_BLUE
+		m.metallic = maxf(m.metallic, 0.78)
 	m.roughness = clampf(m.roughness / _mean_rough(set_name, orm), 0.04, 1.0)
 	if triplanar:
 		m.uv1_triplanar = true
@@ -228,7 +236,13 @@ static func shader_material(shader: String) -> ShaderMaterial:
 	init_globals()
 	var m := ShaderMaterial.new()
 	m.shader = load(SHADERS % shader)
-	if shader == "bicho" or shader == "ave":
+	if shader == "pasto":
+		m.set_shader_parameter(&"detalle_tex", load("res://assets/textures/nat/pasto_detalle.png"))
+	elif shader == "cristal" or shader == "lava":
+		var solid := "cristal" if shader == "cristal" else "roca_volcanica"
+		m.set_shader_parameter(&"normal_tex", _pbr(solid, "normal"))
+		m.set_shader_parameter(&"orm_tex", _pbr(solid, "orm"))
+	elif shader == "bicho" or shader == "ave":
 		var coat := "pelaje" if shader == "bicho" else "plumas"
 		m.set_shader_parameter(&"normal_tex", _pbr(coat, "normal"))
 		m.set_shader_parameter(&"orm_tex", _pbr(coat, "orm"))

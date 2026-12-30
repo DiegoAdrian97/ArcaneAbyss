@@ -151,6 +151,8 @@ func build(sk: Skeleton3D, d: EnemyDefinition, elite := false) -> void:
 		alloy = ShaderMaterial.new()
 		alloy.shader = load(FINISH)
 		alloy.set_shader_parameter("grain",grain)
+		alloy.set_shader_parameter("normal_tex", MaterialLibrary._pbr("hierro", "normal"))
+		alloy.set_shader_parameter("orm_tex", MaterialLibrary._pbr("hierro", "orm"))
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	st.set_material(alloy)
 	var skin := Skin.new()

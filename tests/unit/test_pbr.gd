@@ -13,11 +13,13 @@ func _solid_ok(m: Material) -> bool:
 	if m is ShaderMaterial:
 		var s := m as ShaderMaterial
 		var shader := s.shader.resource_path.get_file()
-		if shader == "entorno.gdshader":
+		if shader in ["entorno.gdshader", "lava.gdshader", "cristal.gdshader"]:
 			return s.get_shader_parameter(&"normal_tex") != null and s.get_shader_parameter(&"orm_tex") != null
 		if shader == "follaje.gdshader":
 			return bool(s.get_shader_parameter(&"con_relieve"))
-		return true # agua, llama, cristal, grieta, lava, pasto
+		if shader == "pasto.gdshader":
+			return s.get_shader_parameter(&"detalle_tex") != null
+		return true # agua, llama, grieta
 	var b := m as BaseMaterial3D
 	return b != null and b.normal_texture != null and b.roughness_texture != null
 

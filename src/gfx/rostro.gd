@@ -170,7 +170,9 @@ func _material(slot: String) -> Material:
 			var h := ShaderMaterial.new()
 			h.shader = HAIR
 			h.set_shader_parameter("mechones", slot == "pelo")
-			h.set_shader_parameter("atlas", load(DIR + ("pestanas" if slot == "pestanas" else "pelo") + "_atlas.png"))
+			var path := DIR + ("pestanas" if slot == "pestanas" else "pelo") + "_atlas"
+			h.set_shader_parameter("atlas", load(path + ".png"))
+			h.set_shader_parameter("detalle_tex", load(path + "_detalle.png"))
 			h.set_shader_parameter("recorte", 0.38 if slot == "pelo" else 0.3)
 			h.set_shader_parameter("barba", 1.0 if slot == "barba" else 0.0)
 			m = h

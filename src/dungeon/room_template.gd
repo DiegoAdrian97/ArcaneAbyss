@@ -3,6 +3,7 @@ extends Node3D
 ## Sala armada a mano (scenes/rooms/**). assemble() fusiona las piezas en MultiMesh y una sola colisión.
 
 const CELL := 4.0
+const Atlas := preload("res://src/world/lod/atlas.gd")
 
 @export var template_id: StringName
 ## Huella en celdas.
@@ -74,7 +75,9 @@ func assemble(used: Array) -> void:
 	for key: Array in transforms:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.mesh = KitLib.parts(key[0]).meshes[key[1]][0]
+		# Conservar las piezas interactivas y las colisiones. Sólo unir superficies PBR compatibles.
+		var original: Mesh = KitLib.parts(key[0]).meshes[key[1]][0]
+		mm.mesh = Atlas.merged(original)
 		mm.instance_count = transforms[key].size()
 		for i in mm.instance_count:
 			mm.set_instance_transform(i, transforms[key][i])

@@ -11,6 +11,8 @@ uniform float interior_escala = 0.55;
 uniform float pulso = 0.25;
 uniform float facetas : hint_range(0.0, 1.0) = 1.0;
 uniform float rugosidad = 0.07;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D orm_tex : hint_default_white, filter_linear_mipmap, repeat_enable;
 
 varying vec3 o_pos;
 varying vec3 o_cam;
@@ -64,7 +66,21 @@ void fragment() {
 	float face = fract(dot(floor(flat_n * 3.0 + 0.5), vec3(0.37, 0.61, 0.23))) ;
 	if (ventana) face = 0.42;
 	ALBEDO = cuerpo + color * 0.08;
+	// Proyección local por cara para no depender de tangentes ni UV del cristal procedural.
+	vec3 axis = abs(cross(dFdx(o_pos), dFdy(o_pos)));
+	vec2 uv = (axis.x > max(axis.y, axis.z) ? o_pos.zy : (axis.y > axis.z ? o_pos.xz : o_pos.xy)) * 0.72;
+	vec2 dx = dFdx(uv), dy = dFdy(uv);
+	vec3 px = dFdx(VERTEX), py = dFdy(VERTEX);
+	float close_up = 1.0 - smoothstep(8.0, 22.0, -VERTEX.z);
 	ROUGHNESS = rugosidad;
+	if (close_up > 0.0 && !IN_SHADOW_PASS) {
+		vec3 orm = textureGrad(orm_tex, uv, dx, dy).rgb;
+		vec2 nm = textureGrad(normal_tex, uv, dx, dy).rg;
+		float detail = close_up * (ventana ? 0.25 : 1.0);
+		NORMAL = relieve_normal(NORMAL, ejes_uv(px, py, dx, dy, NORMAL), nm, 0.18 * detail);
+		ROUGHNESS = clamp(rugosidad + (orm.g - 0.35) * 0.13 * detail, 0.04, 1.0);
+		AO = mix(1.0, orm.r, detail * 0.35);
+	}
 	SPECULAR = 0.8;
 	// Núcleo saturado y borde Fresnel; el blanco queda para el brillo especular.
 	float core = ventana ? 0.0 : pow(clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);

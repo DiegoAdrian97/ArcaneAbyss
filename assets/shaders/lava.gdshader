@@ -9,6 +9,8 @@ uniform float energia = 5.0;
 uniform float escala = 0.11;
 uniform vec2 flujo = vec2(0.02, 0.008);
 
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D orm_tex : hint_default_white, filter_linear_mipmap, repeat_enable;
 varying vec3 w_pos;
 
 void vertex() {
@@ -26,6 +28,18 @@ void fragment() {
 	float pulse = 0.85 + sin(TIME * 1.3 + a * 12.0) * 0.15;
 	vec3 hot = mix(color_medio, color_caliente, smoothstep(0.6, 1.0, heat));
 	ALBEDO = color_costra * (0.6 + ruido(p * 6.0).a);
-	ROUGHNESS = 0.85;
+	// La costra tiene la textura del basalto. Las grietas líquidas son más lisas.
+	vec2 uv = p * 5.0 + flujo * TIME * 0.14;
+	vec2 dx = dFdx(uv), dy = dFdy(uv);
+	vec3 px = dFdx(VERTEX), py = dFdy(VERTEX);
+	float crust = (1.0 - heat) * (1.0 - smoothstep(16.0, 45.0, -VERTEX.z));
+	ROUGHNESS = mix(0.85, 0.31, heat);
+	if (crust > 0.0 && !IN_SHADOW_PASS) {
+		vec3 orm = textureGrad(orm_tex, uv, dx, dy).rgb;
+		vec2 nm = textureGrad(normal_tex, uv, dx, dy).rg;
+		NORMAL = relieve_normal(NORMAL, ejes_uv(px,py,dx,dy,NORMAL), nm, 0.78 * crust);
+		ROUGHNESS = mix(ROUGHNESS, clamp(orm.g, 0.57, 0.96), crust);
+		AO = mix(1.0, orm.r, crust);
+	}
 	EMISSION = hot * pow(heat, 2.2) * energia * pulse;
 }
