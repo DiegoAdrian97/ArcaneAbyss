@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_vds2_anforas_0"]
+script = ExtResource("2_paso")
+id = &"cangrejos"
+text = "Sacá a los cangrejos ánfora de la caravana enterrada"
+type = &"kill"
+target = &"cangrejo_anfora"
+count = 3
+marker = &"caravana_enterrada"
+
+[sub_resource type="Resource" id="Resource_vds2_anforas_1"]
+script = ExtResource("2_paso")
+id = &"alacranes"
+text = "Matá a los alacranes de sal que cuidan la carga"
+type = &"kill"
+target = &"alacran_sal"
+count = 2
+marker = &"caravana_enterrada"
+
+[sub_resource type="Resource" id="Resource_vds2_anforas_2"]
+script = ExtResource("2_paso")
+id = &"anforas"
+text = "Desenterrá tres ánforas selladas"
+type = &"interact"
+target = &"anfora_sellada"
+count = 3
+marker = &"caravana_enterrada"
+
+[sub_resource type="Resource" id="Resource_vds2_anforas_3"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Llevale el agua a Saturnino"
+type = &"interact"
+target = &"charla_saturnino_anforas"
+marker = &"saturnino"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"saturnino"
+region = &"desierto_cristal"
+level = 33
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_vds2_anforas_0"), SubResource("Resource_vds2_anforas_1"), SubResource("Resource_vds2_anforas_2"), SubResource("Resource_vds2_anforas_3")])
+rewards = {"xp": 9000, "resources": {"oro": 600}}
+prerequisites = Array[StringName]([])
+id = &"vds2_anforas"
+display_name = "Agua en ánforas"
+description = "Bajo la duna del oeste hay una caravana enterrada con las ánforas todavía selladas. Saturnino quiere el agua; los cangrejos, las ánforas."

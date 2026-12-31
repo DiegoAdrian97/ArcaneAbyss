@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"diapason_eco"
+display_name = "Diapasón de eco"
+description = "Diapasón de bronce que anda en tres patas de mármol. Da una nota y la nota cae donde estabas, tres veces, cada vez más tarde."
+archetype = &"constructo"
+base_hp = 170.0
+base_damage = 14.0
+base_xp = 84.0
+armor = 20.0
+resists = Dictionary[StringName, float]({&"arcano": 40.0, &"fisico": 15.0, &"oscuridad": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/diapason_eco.tscn"
+move_speed = 1.4
+run_speed = 2.8
+sight_range = 15.0
+sight_angle = 120.0
+hearing_range = 11.0
+attack_range = 10.0
+retreat_hp = 0.0
+poise = 60.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"desierto"])
+loot_table = &"arq_constructo"
+attacks = Array[Dictionary]([{"id": &"zumbido_diapason", "anim": &"attack_a", "kind": &"distancia", "shape": &"beam", "range": 12.0, "radius": 0.6, "windup": 1.0, "recover": 0.8, "cooldown": 5.0, "damage_mult": 1.0, "element": &"arcano"}, {"id": &"notas_diapason", "anim": &"attack_b", "kind": &"area", "shape": &"vidriera", "fx": &"notas", "range": 14.0, "radius": 2.0, "windup": 1.0, "recover": 1.0, "cooldown": 9.0, "damage_mult": 0.8, "element": &"arcano", "statuses": [{"id": &"aturdido", "seconds": 0.8, "potency": 0.0, "dps": 0.0}]}])

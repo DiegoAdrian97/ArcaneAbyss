@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"desierto_cristal"
+dialogue = &"dlg_celestina"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "vidrieros_horno"}, {"anim": "idle", "hour": 10, "point": "vidrieros_mesa"}, {"anim": "sit", "hour": 14, "point": "vidrieros_sombra"}, {"anim": "idle", "hour": 18, "point": "vidrieros_horno"}, {"anim": "sit", "hour": 22, "point": "vidrieros_fogon"}])
+greetings = {
+1: ["El vidrio se hace con tres cosas: arena, sol y paciencia. La paciencia es la que se acaba primero.", "Cuidado con los pies, que acá todo corta."],
+50: ["Si traés arena buena, te soplo una copa. Si traés arena que canta, te echo."],
+"extra": [{"conditions": [{"type": "flag", "id": "vidriera_callada", "value": true}], "lines": ["El horno volvió a cantar bajito, como debe. Gracias."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.55,
+&"cara": &"amina",
+&"color": &"gris",
+&"pelo": &"pelo_corona",
+&"sombrero": false
+}
+id = &"celestina"
+display_name = "Maestra Celestina"

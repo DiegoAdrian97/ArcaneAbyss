@@ -14,4 +14,4 @@ music = &"valle"
 ambience_day = Array[StringName]([&"montana"])
 ambience_night = Array[StringName]([&"montana"])
 weather = {"despejado": 2, "niebla": 1}
-enemies = Array[Dictionary]([{"id": "escarabajo_vidrio", "weight": 1.0}])
+enemies = Array[Dictionary]([{"id": "escarabajo_vidrio", "weight": 1.0}, {"id": "vitralero", "weight": 1.0}, {"id": "alacran_sal", "weight": 1.0}, {"id": "culebra_duna", "weight": 1.0}, {"id": "cernicalo_espejo", "weight": 1.0}, {"id": "soplador_hueco", "weight": 1.0}, {"id": "cangrejo_anfora", "weight": 1.0}, {"id": "diapason_eco", "weight": 1.0}, {"id": "basilisco_cuarzo", "weight": 1.0}])

@@ -15,6 +15,8 @@ const SIZES := {
 	"archimaga": [0.45, 2.3], "capitan": [0.45, 1.95], "primer": [0.8, 3.6],
 	"bandolero": [0.4, 1.8], "bandolera": [0.36, 1.7], "bruto": [0.5, 1.95], "fiera": [0.5, 1.1], "toro": [0.75, 1.65],
 	"momio": [0.42, 1.8], "cavaturba": [0.75, 1.45], "libelula": [0.45, 1.9], "sapo": [0.75, 1.4], "anguila": [0.5, 2.7], "tejedor": [0.45, 2.0],
+	"vitralero": [0.45, 2.4], "alacran": [0.7, 1.0], "culebra": [0.5, 2.1], "cernicalo": [0.45, 1.9], "soplador": [0.45, 2.4],
+	"cangrejo": [0.6, 1.1], "diapason": [0.45, 2.3], "basilisco": [0.75, 1.1],
 }
 const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
 

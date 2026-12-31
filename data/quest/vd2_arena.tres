@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_vd2_arena_0"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Andá al osario de arena, al sureste de la Vidriera"
+type = &"reach"
+target = &"osario_cantor"
+marker = &"osario_cantor"
+
+[sub_resource type="Resource" id="Resource_vd2_arena_1"]
+script = ExtResource("2_paso")
+id = &"vitraleros"
+text = "Rompé a los vitraleros que se levantaron en el osario"
+type = &"kill"
+target = &"vitralero"
+count = 3
+marker = &"osario_cantor"
+
+[sub_resource type="Resource" id="Resource_vd2_arena_2"]
+script = ExtResource("2_paso")
+id = &"diapasones"
+text = "Callá a los diapasones de eco"
+type = &"kill"
+target = &"diapason_eco"
+count = 2
+marker = &"osario_cantor"
+
+[sub_resource type="Resource" id="Resource_vd2_arena_3"]
+script = ExtResource("2_paso")
+id = &"arena"
+text = "Devolvé la arena cantora a los huesos"
+type = &"interact"
+target = &"costal_cantor"
+count = 3
+marker = &"osario_cantor"
+
+[sub_resource type="Resource" id="Resource_vd2_arena_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Abundio"
+type = &"interact"
+target = &"charla_abundio_arena"
+marker = &"abundio"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"abundio"
+region = &"desierto_cristal"
+level = 34
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_vd2_arena_0"), SubResource("Resource_vd2_arena_1"), SubResource("Resource_vd2_arena_2"), SubResource("Resource_vd2_arena_3"), SubResource("Resource_vd2_arena_4")])
+rewards = {"xp": 11000, "resources": {"oro": 700}}
+prerequisites = Array[StringName]([&"vd1_espejos"])
+id = &"vd2_arena"
+display_name = "La arena que canta"
+description = "Abundio pulió los espejos con arena de los huesos del titán. Desde entonces el vidrio canta, y lo que canta camina."

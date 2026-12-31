@@ -35,6 +35,13 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "pozo_vejigas", "x": -2020, "z": 1958, "b": "pantano_almas", "r": 12, "y": 10.6},
 	{"t": "zanja_anguilas", "x": -1915, "z": 1930, "b": "pantano_almas", "r": 12, "y": 10.6},
 	{"t": "juncal_tejedores", "x": -1885, "z": 1988, "b": "pantano_almas", "r": 12, "y": 10.4},
+	# La Vidriera del Espejismo, sector (7, 7), en el Desierto de Cristal.
+	{"t": "aldea_vidrieros", "x": 1905, "z": 1930, "b": "desierto_cristal", "r": 24, "y": 28.0},
+	{"t": "horno_sol", "x": 1985, "z": 1812, "b": "desierto_cristal", "r": 18, "y": 29.0},
+	{"t": "osario_cantor", "x": 2010, "z": 2012, "b": "desierto_cristal", "r": 16, "y": 31.0},
+	{"t": "aguja_cantora", "x": 1832, "z": 1810, "b": "desierto_cristal", "r": 16, "y": 29.0},
+	{"t": "taller_hundido", "x": 1955, "z": 2008, "b": "desierto_cristal", "r": 13, "y": 30.0},
+	{"t": "caravana_enterrada", "x": 1830, "z": 1905, "b": "desierto_cristal", "r": 15, "y": 28.0},
 ]
 
 static var _datos: MundoData

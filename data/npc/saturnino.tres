@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"desierto_cristal"
+dialogue = &"dlg_saturnino"
+scene_path = "res://assets/models/chars/mercader_tobias.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "vidrieros_pozo"}, {"anim": "idle", "hour": 10, "point": "vidrieros_puesto"}, {"anim": "sit", "hour": 14, "point": "vidrieros_sombra"}, {"anim": "idle", "hour": 17, "point": "vidrieros_puesto"}, {"anim": "sit", "hour": 22, "point": "vidrieros_fogon"}])
+greetings = {
+1: ["Agua fresca, agua del ojo. La primera es gratis, la segunda te la cobro en charla.", "El desierto no te mata de sed: te mata de apuro."],
+50: ["Una caravana enterrada tiene más agua que este pozo. El problema es quién vive adentro de las jarras."],
+"extra": [{"conditions": [{"type": "flag", "id": "vidriera_callada", "value": true}], "lines": ["Las ánforas selladas guardaron el agua cien años. Sabe a barro y a promesa."]}]
+}
+aspecto = {
+&"barba": &"barba_bigote",
+&"canas": 0.2,
+&"cara": &"bruno",
+&"color": &"castano",
+&"pelo": &"pelo_rulos",
+&"sombrero": false
+}
+id = &"saturnino"
+display_name = "Saturnino el aguatero"

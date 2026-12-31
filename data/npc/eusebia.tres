@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"desierto_cristal"
+dialogue = &"dlg_eusebia"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "sit", "hour": 6, "point": "vidrieros_sombra"}, {"anim": "sit", "hour": 12, "point": "vidrieros_tabla"}, {"anim": "sit", "hour": 17, "point": "vidrieros_sombra"}, {"anim": "sit", "hour": 21, "point": "vidrieros_fogon"}])
+greetings = {
+1: ["Si el cristal canta, no respondas. Eso lo cantaba mi abuela, y la abuela de ella.", "Siéntese, que la arena también escucha."],
+50: ["Las agujas tienen tres notas. Una para despertar, una para llamar y una para dormir. Nadie se acuerda de la tercera."],
+"extra": [{"conditions": [{"type": "flag", "id": "vidriera_callada", "value": true}], "lines": ["Ya no canta. Ahora solo suena cuando pasa el viento, como un vidrio cualquiera."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.9,
+&"cara": &"sofia",
+&"color": &"blanco",
+&"pelo": &"pelo_largo",
+&"sombrero": false
+}
+id = &"eusebia"
+display_name = "Doña Eusebia"

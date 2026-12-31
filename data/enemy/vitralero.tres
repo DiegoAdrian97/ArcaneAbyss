@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"vitralero"
+display_name = "Vitralero"
+description = "Ventanal de capilla que se puso de pie cuando el cristal cantó. Camina con el plomo crujiendo y tira paños de vidrio que se parten en el aire."
+archetype = &"constructo"
+base_hp = 230.0
+base_damage = 15.0
+base_xp = 96.0
+armor = 22.0
+resists = Dictionary[StringName, float]({&"fisico": 20.0, &"arcano": 30.0, &"electricidad": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/vitralero.tscn"
+move_speed = 1.4
+run_speed = 2.6
+sight_range = 15.0
+sight_angle = 120.0
+hearing_range = 11.0
+attack_range = 3.2
+retreat_hp = 0.0
+poise = 80.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"desierto"])
+loot_table = &"arq_constructo"
+attacks = Array[Dictionary]([{"id": &"tajo_vitralero", "anim": &"attack_a", "kind": &"melee", "shape": &"arc", "range": 3.2, "arc": 110.0, "windup": 0.8, "recover": 0.8, "cooldown": 1.8, "damage_mult": 1.1, "element": &"fisico", "knockback": 3.0}, {"id": &"prisma_vitralero", "anim": &"attack_b", "kind": &"distancia", "shape": &"vidriera", "fx": &"prisma", "range": 15.0, "speed": 14.0, "fan": 26.0, "radius": 0.6, "windup": 1.1, "recover": 1.0, "cooldown": 7.0, "damage_mult": 0.9, "element": &"arcano"}])

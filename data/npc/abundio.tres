@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"desierto_cristal"
+dialogue = &"dlg_abundio"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "vidrieros_espejos"}, {"anim": "idle", "hour": 12, "point": "vidrieros_banco"}, {"anim": "sit", "hour": 16, "point": "vidrieros_fogon"}, {"anim": "idle", "hour": 20, "point": "vidrieros_espejos"}, {"anim": "sit", "hour": 23, "point": "vidrieros_fogon"}])
+greetings = {
+1: ["Un espejo bien pulido junta el sol de media duna. Uno mal pulido junta problemas.", "¿Ves tu cara en el bronce? Entonces todavía no está terminado."],
+50: ["Pulí con arena de los huesos. Ya sé. No me lo digas otra vez."],
+"extra": [{"conditions": [{"type": "flag", "id": "vidriera_callada", "value": true}], "lines": ["Ahora pulo con arena de la orilla. Brilla menos. Duermo más."]}]
+}
+aspecto = {
+&"barba": &"barba_candado",
+&"canas": 0.1,
+&"cara": &"kofi",
+&"color": &"negro",
+&"pelo": &"pelo_rapado",
+&"sombrero": false
+}
+id = &"abundio"
+display_name = "Abundio el pulidor"

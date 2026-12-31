@@ -166,6 +166,20 @@ Lugares puestos a mano en `Mundo.FIJOS`, sector x −2048…−1792, z 1792…20
 | `rosaura` `odilon` `clotilde` `eleuterio` `baudilio` | NPC | aldea | dan `tb1`, `tb2`, `tbs1`, `tbs2`, `tb3` |
 | `turberos_fogata` `turberos_mesa` `turberos_horno` `turberos_banco` `turberos_secadero` `turberos_pilas` `turberos_tabla` `turberos_borde` | spot de rutina | aldea | |
 
+## La Vidriera del Espejismo (Desierto de Cristal, mundo abierto)
+Lugares puestos a mano en `Mundo.FIJOS`, sector x 1792…2048, z 1792…2048. Lo de `mundo.json` que se les pisa (oasis, aguja, torre y tumbas del sector) se saca al cargar. Criaturas nuevas con cuerpo armado en código (`src/enemies/vidriera/cuerpo_vidriera.gd`) y golpe `vidriera` (`vidriera_attacks.gd`).
+
+| id | tipo | región / lugar | instancias y notas |
+|---|---|---|---|
+| `aldea_vidrieros` | lugar | aldea (1905,1930) | casas de adobe, horno de vidrio, crisol con espejos; fauna propia |
+| `horno_sol` / `espejo_torcido` | zona / interact ×3 | (1985,1812) | `vd1_espejos`: 3 `cernicalo_espejo`; `espejo_torcido_1..3` |
+| `osario_cantor` / `costal_cantor` | zona / interact ×3 | (2010,2012) | `vd2_arena`: 3 `vitralero`, 2 `diapason_eco`; `costal_cantor_1..3` |
+| `aguja_cantora` / `nota_aguja` | zona / interact ×3 | (1832,1810) | `vd3_cantora`: 2 `basilisco_cuarzo`; `nota_aguja_1..3`; flag `vidriera_callada` |
+| `taller_hundido` / `cana_maestro` | zona / interact | (1955,2008) | `vds1_cana`: 3 `soplador_hueco` |
+| `caravana_enterrada` / `anfora_sellada` | zona / interact ×3 | (1830,1905) | `vds2_anforas`: 3 `cangrejo_anfora`, 2 `alacran_sal`, 2 `culebra_duna`; `anfora_sellada_1..3` |
+| `celestina` `abundio` `eusebia` `filomena` `saturnino` | NPC | aldea | dan `vd1`, `vd2`, `vd3`, `vds1`, `vds2` |
+| `vidrieros_pozo` `vidrieros_puesto` `vidrieros_mesa` `vidrieros_horno` `vidrieros_espejos` `vidrieros_banco` `vidrieros_sombra` `vidrieros_fogon` `vidrieros_tabla` | spot de rutina | aldea | |
+
 ## Cadenas de especialización
 36 misiones `r_<rama>_1..3` (niveles 20, 26, 32), de la especialización activa. Las da y las cierra el instructor de la clase; el cierre es un `interact` `charla_r_<rama>_<n>` que notifica su diálogo. Fuente: `tools/datos/historia/ramas/ramas.txt` (`historia.gd -- ramas`). La 3.ª da el flag `maestria_<rama>` (+50 % al premio de `FLOW`).
 Ramas (`<rama>`): `berserker` `centinela` `destripador` `alquimista_oscuro` `sombra` `maestro_de_ilusiones` `piromante` `criomante` `dominador` `gravitatorio` `curacion_y_soporte` `tanque`.

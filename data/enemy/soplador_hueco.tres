@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"soplador_hueco"
+display_name = "Soplador hueco"
+description = "Lo que quedó de un vidriero que murió soplando: humo de vidrio con forma de hombre y la caña todavía en la boca. Infla una burbuja de vidrio fundido que revienta en esquirlas."
+archetype = &"espectro"
+base_hp = 160.0
+base_damage = 14.0
+base_xp = 80.0
+armor = 4.0
+resists = Dictionary[StringName, float]({&"fuego": 60.0, &"fisico": 30.0, &"hielo": -40.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/soplador_hueco.tscn"
+move_speed = 1.5
+run_speed = 2.8
+sight_range = 15.0
+sight_angle = 120.0
+hearing_range = 11.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 35.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"desierto"])
+loot_table = &"arq_espectro"
+attacks = Array[Dictionary]([{"id": &"soplo_soplador", "anim": &"attack_a", "kind": &"area", "shape": &"nova", "range": 3.0, "radius": 3.2, "windup": 0.9, "recover": 0.8, "cooldown": 4.5, "damage_mult": 0.9, "element": &"fuego", "knockback": 4.0}, {"id": &"burbuja_soplador", "anim": &"attack_b", "kind": &"area", "shape": &"vidriera", "fx": &"burbuja", "range": 12.0, "radius": 1.6, "linger": 2.2, "count": 8, "speed": 11.0, "windup": 1.3, "recover": 1.0, "cooldown": 10.0, "damage_mult": 1.0, "element": &"fuego", "statuses": [{"id": &"quemado", "seconds": 4.0, "potency": 0.0, "dps": 0.12}]}])

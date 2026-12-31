@@ -9,7 +9,8 @@ const GENTE := {&"valle": ["acechador", "bandolero", "bandolera", "fiera_monte",
 	&"ciudad": ["alabardero_laton", "bobinador", "saboteador_faro", "guardian_laton", "esbirro_oseo_laton", "espectro_laton"],
 	&"marjal": ["acechador_pantano", "espectro_pantano", "invocador_pantano", "guardian_pantano", "hechicero_pantano"],
 	&"cordillera": ["acechador_hielo", "esbirro_oseo_hielo", "guardian_hielo", "hechicero_hielo", "espectro_hielo"],
-	&"desierto_cristal": ["escarabajo_vidrio", "escarabajo_vidrio", "bandolero", "hechicero", "guardian"],
+	&"desierto_cristal": ["escarabajo_vidrio", "escarabajo_vidrio", "bandolero", "hechicero", "guardian", "vitralero", "alacran_sal",
+		"culebra_duna", "cernicalo_espejo", "soplador_hueco", "cangrejo_anfora", "diapason_eco", "basilisco_cuarzo"],
 	&"cumbres_eternas": ["quebrantahielo", "acechador_hielo", "guardian_hielo", "espectro_hielo", "hechicero_hielo"],
 	&"pantano_almas": ["jaulero", "sanguijuela_reina", "garza_hueso", "campanero_ahogado", "polilla_mortaja", "momio_turba", "cavaturba",
 		"libelula_cirio", "sapo_vejiga", "anguila_lodo", "tejedor_juncos"],
@@ -32,6 +33,8 @@ const TITULOS := {"aguja": "La Aguja", "osamenta": "Los Huesos", "oasis": "El Oj
 	"claro_polillas": "El Claro de las Mortajas", "orilla_garzas": "La Orilla de Hueso", "charco_sanguijuelas": "El Charco Gordo",
 	"aldea_turberos": "El Turbal Hondo", "cortaderos_turba": "Los Cortaderos", "relicario_turba": "El Relicario de Turba", "nido_cirios": "El Nido de Cirios",
 	"pozo_vejigas": "El Pozo que Eructa", "zanja_anguilas": "La Zanja que Muerde", "juncal_tejedores": "El Juncal Trenzado",
+	"aldea_vidrieros": "La Vidriera del Espejismo", "horno_sol": "El Horno de Sol", "osario_cantor": "El Osario Cantor", "aguja_cantora": "La Aguja Cantora",
+	"taller_hundido": "El Taller Hundido", "caravana_enterrada": "La Caravana Enterrada",
 	"fortin": "El Fortín", "menhires": "Las Piedras", "ruina": "Las Ruinas", "tumbas": "Las Tumbas", "cristales": "El Cristalar", "lenadores": "El Claro de los Leñadores", "arboleda": "La Arboleda"}
 const DE := ["del Alba", "de la Ceniza", "del Viento", "de los Pasos", "del Silencio", "de la Vigilia", "del Último Farol", "de los Nombres",
 	"de la Sal", "del Eco", "de Tres Lunas", "del Viajero", "de la Espera", "del Cuervo", "de la Llama Quieta", "del Vado", "de Nadie", "de Ysra", "del Norte Falso", "del Juramento"]
@@ -1053,6 +1056,302 @@ static func fauna_turbal(c: Vector3) -> Fauna:
 	for q: Array in [[-1880, 1830], [-1990, 2030]]:
 		var v: Vector2 = at.call(q[0], q[1])
 		f.meadows.append(Vector3(v.x, v.y, 6.0))
+	return f
+
+
+# --- La Vidriera del Espejismo (sector a mano del Desierto de Cristal) ---
+# Los vidrieros funden la arena de cristal con el sol: espejos de bronce que juntan la luz en un crisol. Abundio pulió los
+# espejos con arena de los huesos del titán, y el vidrio empezó a cantar. Si el cristal canta, no respondas.
+
+## Casa de adobe con zócalo hondo (las dunas se mueven), techo plano con pretil, vigas que asoman y un toldo en la puerta.
+## Las esquinas van redondeadas con contrafuertes. El frente (-Z) mira a `rumbo`.
+func casa_adobe(dx: float, dz: float, rumbo: float, w := 6.0, d := 5.0, h := 2.8) -> void:
+	var t := 0.6
+	var casa := Node3D.new()
+	var muro := func(size: Vector3, at: Vector3) -> void:
+		casa.add_child(kit.box(size, "revoque", at), true)
+		casa.add_child(kit.solid(size, at), true)
+	casa.add_child(kit.box(Vector3(w + 0.5, 1.6, d + 0.5), "piedra_rustica", Vector3(0, -1.2, 0)), true)
+	muro.call(Vector3(w, h, t), Vector3(0, 0.2, d * 0.5 - t * 0.5))
+	for s: float in [-1.0, 1.0]:
+		muro.call(Vector3(t, h, d), Vector3(s * (w * 0.5 - t * 0.5), 0.2, 0))
+		muro.call(Vector3((w - 1.4) * 0.5, h, t), Vector3(s * (0.7 + (w - 1.4) * 0.25), 0.2, -d * 0.5 + t * 0.5))
+		for q: float in [-1.0, 1.0]:
+			casa.add_child(kit.cylinder(0.55, 0.42, h + 0.2, "revoque", Vector3(s * w * 0.5, -0.1, q * d * 0.5), 12), true)
+	casa.add_child(kit.box(Vector3(1.8, 0.5, t + 0.1), "madera_viga", Vector3(0, h - 0.25, -d * 0.5 + t * 0.5)), true)
+	casa.add_child(kit.box(Vector3(w + 0.2, 0.25, d + 0.2), "revoque", Vector3(0, h + 0.2, 0)), true)
+	for s: float in [-1.0, 1.0]:
+		casa.add_child(kit.box(Vector3(w + 0.3, 0.45, 0.3), "revoque", Vector3(0, h + 0.55, s * (d * 0.5 + 0.0))), true)
+		casa.add_child(kit.box(Vector3(0.3, 0.45, d + 0.3), "revoque", Vector3(s * (w * 0.5 + 0.0), h + 0.55, 0)), true)
+	for i in int(w / 1.1):
+		casa.add_child(kit.box(Vector3(0.16, 0.16, d + 1.1), "madera_viga", Vector3(-w * 0.5 + 0.6 + i * 1.1, h + 0.08, 0)), true)
+	# Toldo de lona sobre dos palos, delante de la puerta.
+	for s: float in [-1.0, 1.0]:
+		casa.add_child(kit.cylinder(0.06, 0.05, 2.3, "madera_viga", Vector3(s * 1.3, 0.0, -d * 0.5 - 1.6)), true)
+	var toldo := kit.box(Vector3(3.0, 0.05, 1.9), "tela", Vector3(0, 2.3, -d * 0.5 - 0.75))
+	toldo.rotation.x = -0.18
+	casa.add_child(toldo, true)
+	var at := _en(dx, dz)
+	kit.add(root, casa, at.x, at.y, rumbo - giro, 0.0, "CasaAdobe")
+	_sin_pasto(dx, dz, maxf(w, d) * 0.6)
+
+## Espejo de sol: disco de bronce pulido en una horquilla sobre un pie de piedra, inclinado hacia el punto (mx, mz).
+func espejo_sol(dx: float, dz: float, mx: float, mz: float, r := 1.1) -> void:
+	var e := Node3D.new()
+	e.add_child(kit.cylinder(0.45, 0.55, 0.9, "piedra_sillar", Vector3(0, -0.2, 0), 10), true)
+	e.add_child(kit.cylinder(0.08, 0.08, 1.4, "madera_viga", Vector3(0, 0.6, 0)), true)
+	var cabeza := Node3D.new()
+	cabeza.position = Vector3(0, 2.1, 0)
+	var disco := kit.cylinder(r, r, 0.06, "bronce", Vector3.ZERO, 24)
+	disco.rotation.x = PI * 0.5
+	cabeza.add_child(disco, true)
+	var aro := kit.cylinder(r + 0.08, r + 0.08, 0.04, "madera_viga", Vector3(0, 0, 0.05), 24)
+	aro.rotation.x = PI * 0.5
+	cabeza.add_child(aro, true)
+	cabeza.rotation.x = -0.55
+	e.add_child(cabeza, true)
+	e.add_child(kit.solid(Vector3(0.9, 2.2, 0.9)), true)
+	var at := _en(dx, dz)
+	kit.add(root, e, at.x, at.y, RegionKit.face(dx, dz, mx, mz) - giro, 0.0, "EspejoSol")
+
+## Crisol: cuenco de piedra sobre un pedestal, con el vidrio fundido brillando adentro.
+func crisol(dx: float, dz: float, encendido := true) -> void:
+	var c := Node3D.new()
+	c.add_child(kit.cylinder(0.9, 1.1, 1.0, "piedra_tallada", Vector3.ZERO, 14), true)
+	c.add_child(kit.cylinder(1.0, 0.7, 0.6, "piedra_rustica", Vector3(0, 1.0, 0), 14), true)
+	c.add_child(kit.cylinder(0.75, 0.75, 0.08, "cera", Vector3(0, 1.55, 0), 14), true)
+	c.add_child(kit.solid(Vector3(2.0, 1.6, 2.0)), true)
+	var at := _en(dx, dz)
+	kit.add(root, c, at.x, at.y, -giro, 0.0, "Crisol")
+	if encendido:
+		brillo(dx, dz, 1.9, 2.4, 9.0, Color("ffb050"))
+		humo(dx, dz, 1.7, 10, 0.6)
+
+## Horno de vidrio: colmena de adobe con la boca encendida y una chimenea corta.
+func horno_vidrio(dx: float, dz: float, rumbo := 0.0) -> void:
+	var h := Node3D.new()
+	h.add_child(kit.cylinder(2.0, 1.8, 1.4, "revoque", Vector3(0, -0.2, 0), 16), true)
+	h.add_child(kit.cylinder(1.8, 1.1, 1.0, "revoque", Vector3(0, 1.2, 0), 16), true)
+	h.add_child(kit.cylinder(1.1, 0.35, 0.8, "revoque", Vector3(0, 2.2, 0), 16), true)
+	h.add_child(kit.cylinder(0.35, 0.3, 0.9, "ladrillo_oscuro", Vector3(0, 2.9, 0), 8), true)
+	h.add_child(kit.box(Vector3(0.9, 0.8, 0.4), "hierro", Vector3(0, 0.3, -1.85)), true)
+	for s: float in [-1.0, 1.0]:
+		h.add_child(kit.box(Vector3(1.4, 0.7, 0.5), "piedra_rustica", Vector3(s * 1.6, -0.1, -1.3)), true)
+	h.add_child(kit.solid(Vector3(3.6, 2.8, 3.6)), true)
+	var at := _en(dx, dz)
+	kit.add(root, h, at.x, at.y, rumbo - giro, 0.0, "HornoVidrio")
+	var boca := Vector2(0, -2.2).rotated(-rumbo) + Vector2(dx, dz)
+	var b := _en(boca.x, boca.y)
+	kit.fire_light(root, Color(1.0, 0.55, 0.2), 2.4, 8.0, b.x, b.y, 0.7, true)
+	var chi := Vector2(dx, dz)
+	humo(chi.x, chi.y, 3.6, 18, 0.7)
+
+## Estante de vidrio soplado: tablas con botellas y copas de colores puestas a enfriar.
+func estante_vidrio(dx: float, dz: float, rumbo: float) -> void:
+	var e := Node3D.new()
+	for x_: float in [-1.2, 1.2]:
+		e.add_child(kit.cylinder(0.06, 0.06, 1.7, "madera_viga", Vector3(x_, 0, 0)), true)
+	for k in 3:
+		e.add_child(kit.box(Vector3(2.6, 0.06, 0.5), "madera_tabla", Vector3(0, 0.45 + k * 0.55, 0)), true)
+		for i in 6:
+			var alto := rng.randf_range(0.18, 0.42)
+			e.add_child(kit.cylinder(rng.randf_range(0.05, 0.09), rng.randf_range(0.03, 0.06), alto, "cristal", Vector3(-1.05 + i * 0.42, 0.48 + k * 0.55, rng.randf_range(-0.1, 0.1)), 8), true)
+	e.add_child(kit.solid(Vector3(2.6, 1.8, 0.5)), true)
+	var at := _en(dx, dz)
+	kit.add(root, e, at.x, at.y, rumbo - giro, 0.0, "EstanteVidrio")
+
+## Tinaja grande de barro, enterrada hasta la mitad.
+func tinaja(dx: float, dz: float, escala := 1.0) -> void:
+	var t := Node3D.new()
+	t.add_child(kit.cylinder(0.35 * escala, 0.55 * escala, 0.5 * escala, "revoque", Vector3(0, -0.1, 0), 12), true)
+	t.add_child(kit.cylinder(0.55 * escala, 0.3 * escala, 0.6 * escala, "revoque", Vector3(0, 0.4 * escala, 0), 12), true)
+	t.add_child(kit.cylinder(0.24 * escala, 0.28 * escala, 0.16 * escala, "revoque", Vector3(0, 1.0 * escala, 0), 10), true)
+	t.add_child(kit.solid(Vector3(1.0, 1.1, 1.0) * escala), true)
+	var at := _en(dx, dz)
+	kit.add(root, t, at.x, at.y, rng.randf() * TAU, -0.2 * escala, "Tinaja")
+
+## Hueso del titán que asoma de la arena: un arco curvo de varias piezas.
+func hueso_titan(dx: float, dz: float, rumbo: float, largo := 9.0, grueso := 0.9) -> void:
+	var b := Node3D.new()
+	var n := 6
+	for i in n:
+		var a := PI * (i + 0.5) / n
+		var seg := kit.cylinder(grueso * (1.0 - i * 0.06), grueso * (0.94 - i * 0.06), largo * 0.32, "hueso", Vector3.ZERO, 10)
+		seg.position = Vector3(cos(a) * largo * 0.5, sin(a) * largo * 0.55 - 0.6, 0)
+		seg.rotation.z = a
+		b.add_child(seg, true)
+	b.add_child(kit.solid(Vector3(grueso * 2.0, largo * 0.55, grueso * 2.0), Vector3(-largo * 0.45, largo * 0.2, 0)), true)
+	b.add_child(kit.solid(Vector3(grueso * 2.0, largo * 0.55, grueso * 2.0), Vector3(largo * 0.45, largo * 0.2, 0)), true)
+	var at := _en(dx, dz)
+	kit.add(root, b, at.x, at.y, rumbo - giro, -0.4, "HuesoTitan")
+
+func aldea_vidrieros() -> void:
+	giro = 0.0
+	for q: Array in [[0, -18, 7.0, 5.6], [-17, -8, 6.0, 5.0], [16, -9, 6.6, 5.2], [-16, 10, 5.8, 5.0], [17, 9, 6.2, 5.4]]:
+		casa_adobe(q[0], q[1], atan2(q[0], q[1]), q[2], q[3])
+	_sin_pasto(0, 0, 9.0)
+	# El ojo de agua en el medio, con su pozo y las tinajas.
+	pon("pozo", 0.0, 0.0)
+	for q: Vector2 in [Vector2(2.2, 1.4), Vector2(-2.4, 1.0), Vector2(1.6, -2.3)]:
+		tinaja(q.x, q.y, rng.randf_range(0.8, 1.1))
+	plantas(["juncos", "pasto_b"], 24, 2.6, 6.0)
+	horno_vidrio(-7.0, 15.0, PI)
+	crisol(8.0, 14.0)
+	for i in 5:
+		var a := PI * 0.15 + PI * 0.7 * i / 4.0
+		espejo_sol(8.0 + cos(a) * 5.0, 14.0 + sin(a) * 5.0, 8.0, 14.0, 0.8)
+	estante_vidrio(-9.6, 2.4, PI * 0.5)
+	estante_vidrio(10.2, -1.4, -PI * 0.5)
+	pon("puesto_mercado", 4.8, -9.0, PI)
+	pon("mesa", -5.0, -3.2, 0.3)
+	pon("silla", -5.2, -1.8, PI)
+	pon("banco_carpintero", 9.6, 3.4, -PI * 0.5)
+	pon("tienda_lona", -21.0, 1.5, 1.6)
+	for q: Array in [["costal", -6.2, 12.0], ["lena", -9.4, 13.4], ["barril", 3.6, -11.0], ["caja", 6.2, -10.8], ["costal", 11.4, 4.8],
+			["carro", -12.0, -1.4], ["olla", 1.6, 4.2]]:
+		pon(q[0], q[1], q[2], rng.randf() * TAU)
+	fogata(-2.4, 5.6)
+	for q: Vector2 in [Vector2(-6, -9), Vector2(6, -6), Vector2(-5, 9), Vector2(5, 9), Vector2(0, 24), Vector2(-24, -6)]:
+		farol(q.x, q.y)
+	brillo(0, 0, 4.0, 1.0, 22.0, Color("ffd8a0"))
+	inscripcion("tabla", 3.0, -13.0, "Lo que se sopla en la Vidriera", "Arena de la orilla, nunca de los huesos. Sol de la mañana, nunca de la siesta. Si el cristal canta, no respondas: se tapa el crisol y se avisa a Eusebia.")
+	_punto("vidrieros_pozo", 1.6, -1.8, Vector2(0, 0))
+	_punto("vidrieros_puesto", 4.8, -7.4, Vector2(4.8, -9))
+	_punto("vidrieros_mesa", -5.0, -1.6, Vector2(-5, -3.2))
+	_punto("vidrieros_horno", -7.0, 12.2, Vector2(-7, 15))
+	_punto("vidrieros_espejos", 8.0, 10.6, Vector2(8, 14))
+	_punto("vidrieros_banco", 8.0, 3.4, Vector2(9.6, 3.4))
+	_punto("vidrieros_sombra", -19.0, 1.5, Vector2(-21, 1.5))
+	_punto("vidrieros_fogon", -3.6, 4.2, Vector2(-2.4, 5.6))
+	_punto("vidrieros_tabla", 3.0, -11.2, Vector2(3, -13))
+	_vecino("celestina", -7.0, 12.2)
+	_vecino("abundio", 8.0, 10.6)
+	_vecino("filomena", 8.0, 3.4)
+	_vecino("saturnino", 1.6, -1.8)
+	_vecino("eusebia", -19.0, 1.5)
+	# Agujas chicas de cuarzo y rocas en el borde: la Vidriera está en una hondonada entre dunas, sin cerco.
+	for i in 26:
+		var a := TAU * i / 26.0 + rng.randf_range(-0.1, 0.1)
+		var r := rng.randf_range(27.0, 36.0)
+		planta(["cristal_a", "roca_e", "cristal_b", "roca_g", "arbusto_b"][i % 5], cos(a) * r, sin(a) * r, rng.randf_range(0.8, 1.5), -0.2)
+	descubrir(26)
+
+func horno_sol() -> void:
+	giro = 0.0
+	# Treinta espejos en media luna sobre una loma, todos mirando al crisol grande. Tres amanecieron torcidos.
+	crisol(0.0, 0.0)
+	var c := Node3D.new()
+	c.add_child(kit.cylinder(2.6, 3.0, 0.6, "piedra_sillar", Vector3(0, -0.3, 0), 18), true)
+	var at := _en(0, 0)
+	kit.add(root, c, at.x, at.y, 0.0, 0.0, "BaseCrisol")
+	var torcidos := [4, 13, 22]
+	for i in 27:
+		var a := PI * 1.1 + PI * 0.8 * i / 26.0
+		var r := 9.0 + (i % 3) * 2.6
+		if i in torcidos:
+			espejo_sol(cos(a) * r, sin(a) * r, cos(a) * r + 6.0, sin(a) * r - 6.0)
+		else:
+			espejo_sol(cos(a) * r, sin(a) * r, 0.0, 0.0)
+	marca("espejo_torcido_1", "espejo_torcido", "lente", "Enderezar el espejo", cos(PI * 1.1 + PI * 0.8 * 4 / 26.0) * 11.6 * 0.86, sin(PI * 1.1 + PI * 0.8 * 4 / 26.0) * 11.6 * 0.86, "El bronce gira con un chirrido y el crisol se pone colorado.")
+	marca("espejo_torcido_2", "espejo_torcido", "lente", "Enderezar el espejo", cos(PI * 1.1 + PI * 0.8 * 13 / 26.0) * 11.6 * 0.86, sin(PI * 1.1 + PI * 0.8 * 13 / 26.0) * 11.6 * 0.86, "La luz cae justo en el crisol. El aire tiembla.")
+	marca("espejo_torcido_3", "espejo_torcido", "lente", "Enderezar el espejo", cos(PI * 1.1 + PI * 0.8 * 22 / 26.0) * 11.6 * 0.86, sin(PI * 1.1 + PI * 0.8 * 22 / 26.0) * 11.6 * 0.86, "Al enderezarlo, el vidrio del crisol da una nota. Una sola.")
+	manada("vidriera_cernicalos", ["cernicalo_espejo"], 3, 0.0, -6.0, 9.0)
+	recurso("esencia", 7.0, 6.0)
+	cofre(premio(2), -6.0, 6.0, 0.4)
+	plantas(["cristal_a", "cristal_c", "roca_e"], 20, 14.0, 20.0, 0.6, 1.2)
+	zona_mision("horno_sol", "El Horno de Sol", 18.0)
+
+func osario_cantor() -> void:
+	giro = 0.0
+	# Donde el titán asoma: costillas del tamaño de una casa y una arena blanca que zumba cuando la pisás.
+	hueso_titan(0.0, -6.0, 0.1, 16.0, 1.1)
+	hueso_titan(0.5, 0.0, 0.05, 18.0, 1.25)
+	hueso_titan(1.0, 6.0, -0.05, 15.0, 1.0)
+	pon("costillar", -9.0, 8.0, 0.8, 0.9)
+	for i in 9:
+		var a := TAU * i / 9.0
+		planta(["cristal_b", "cristal_c", "cristal_a"][i % 3], cos(a) * rng.randf_range(10.0, 14.0), sin(a) * rng.randf_range(10.0, 14.0), rng.randf_range(0.7, 1.3))
+	brillo(0, 0, 1.5, 1.4, 14.0, Color("ff9ad8"))
+	marca("costal_cantor_1", "costal_cantor", "carga", "Volcar la arena", -5.0, -3.0, "La arena cae entre las costillas y se calla.")
+	marca("costal_cantor_2", "costal_cantor", "carga", "Volcar la arena", 6.0, 2.0, "El zumbido baja de tono, como quien se duerme.")
+	marca("costal_cantor_3", "costal_cantor", "carga", "Volcar la arena", -1.0, 9.0, "Lo último que se oye es un suspiro de vidrio.")
+	manada("vidriera_vitraleros", ["vitralero"], 3, 0.0, -2.0, 8.0)
+	manada("vidriera_diapasones", ["diapason_eco"], 2, 4.0, 7.0, 5.0)
+	inscripcion("lapida", 9.0, -4.0, "Piedra de los primeros", "Acá duerme uno de los que sostenían el cielo. No le saquen la arena: es su manta.")
+	cofre("raro", -9.5, -2.0, 0.9)
+	zona_mision("osario_cantor", "El Osario Cantor", 16.0)
+
+func aguja_cantora() -> void:
+	giro = 0.0
+	# Una aguja de cuarzo con tres anillos de bronce clavados a distinta altura: tres notas.
+	pon("aguja_colosal", 0.0, 0.0, 0.3, 1.1)
+	for i in 3:
+		var a := TAU * i / 3.0 + 0.4
+		var p := Node3D.new()
+		p.add_child(kit.cylinder(0.12, 0.12, 2.6 - i * 0.5, "bronce", Vector3.ZERO, 8), true)
+		p.add_child(kit.cylinder(0.5, 0.5, 0.1, "bronce", Vector3(0, 2.6 - i * 0.5, 0), 16), true)
+		var q := _en(cos(a) * 6.5, sin(a) * 6.5)
+		kit.add(root, p, q.x, q.y, 0.0, -0.2, "Diapason")
+	marca("nota_aguja_1", "nota_aguja", "badajo", "Tocar la nota aguda", cos(0.4) * 6.5, sin(0.4) * 6.5, "Una nota fina, como vidrio que se enfría. La aguja deja de vibrar arriba.")
+	marca("nota_aguja_2", "nota_aguja", "badajo", "Tocar la nota del medio", cos(0.4 + TAU / 3.0) * 6.5, sin(0.4 + TAU / 3.0) * 6.5, "La del medio. El zumbido del suelo se apaga.")
+	marca("nota_aguja_3", "nota_aguja", "badajo", "Tocar la nota grave", cos(0.4 + TAU * 2.0 / 3.0) * 6.5, sin(0.4 + TAU * 2.0 / 3.0) * 6.5, "La grave. Algo muy grande, muy abajo, se da vuelta y sigue durmiendo.")
+	brillo(0, 0, 5.0, 3.0, 18.0, Color("b8d8ff"))
+	manada("vidriera_basiliscos", ["basilisco_cuarzo"], 2, 0.0, 8.0, 7.0)
+	plantas(["cristal_a", "cristal_b", "cristal_c"], 30, 8.0, 16.0, 0.6, 1.4)
+	recurso("esencia", -8.0, -6.0)
+	descubrir(14)
+	zona_mision("aguja_cantora", "La Aguja Cantora", 16.0)
+
+func taller_hundido() -> void:
+	giro = 0.0
+	# El taller viejo de Clemente, medio tragado por la duna: muros que asoman, el horno roto y vidrio por todos lados.
+	var t := Node3D.new()
+	for q: Array in [[Vector3(8.0, 2.2, 0.6), Vector3(0, -0.4, -4.0), 0.0], [Vector3(0.6, 1.6, 6.0), Vector3(-4.0, -0.7, 0.0), 0.0],
+			[Vector3(4.0, 1.2, 0.6), Vector3(2.0, -0.9, 4.0), 0.0]]:
+		var m := kit.box(q[0], "revoque", q[1])
+		m.rotation.z = rng.randf_range(-0.12, 0.12)
+		t.add_child(m, true)
+		t.add_child(kit.solid(q[0], q[1]), true)
+	var at := _en(0, 0)
+	kit.add(root, t, at.x, at.y, 0.3, 0.0, "TallerHundido")
+	horno_vidrio(3.0, -1.0, 0.8)
+	estante_vidrio(-2.0, 2.4, 0.3)
+	pon("escombros", -5.0, -4.0, 0.6)
+	pon("banco_carpintero", 5.0, 3.0, 1.2).rotation.z = 0.3
+	for i in 12:
+		planta(["cristal_c", "cristal_b"][i % 2], rng.randf_range(-8.0, 8.0), rng.randf_range(-8.0, 8.0), rng.randf_range(0.3, 0.6))
+	marca("cana_maestro", "cana_maestro", "muestra", "Tomar la caña", 1.0, 1.0, "Tiene las marcas de unos dientes en la boquilla. Todavía está tibia.")
+	manada("vidriera_sopladores", ["soplador_hueco"], 3, 0.0, 0.0, 6.0)
+	cofre(premio(2), -5.5, 3.5, 1.0)
+	zona_mision("taller_hundido", "El Taller Hundido", 13.0)
+
+func caravana_enterrada() -> void:
+	giro = 0.0
+	# Una caravana que la duna se tragó hace cien años: carros volcados, lonas rotas y ánforas por todos lados.
+	pon("carro", -3.0, -2.0, 0.6).rotation.z = 0.5
+	pon("carro", 5.0, 3.0, 2.4).rotation.x = -0.4
+	pon("tienda_lona", -7.0, 5.0, 0.9).rotation.z = 0.25
+	pon("rueda", 2.0, -6.0, 0.3)
+	for i in 10:
+		var a := TAU * i / 10.0 + rng.randf_range(-0.2, 0.2)
+		tinaja(cos(a) * rng.randf_range(3.0, 9.0), sin(a) * rng.randf_range(3.0, 9.0), rng.randf_range(0.7, 1.2))
+	hueso_titan(9.0, -8.0, 1.2, 7.0, 0.5)
+	marca("anfora_sellada_1", "anfora_sellada", "barril", "Desenterrar el ánfora", -5.0, -5.0, "Cera intacta. Adentro se oye el agua moverse.")
+	marca("anfora_sellada_2", "anfora_sellada", "barril", "Desenterrar el ánfora", 7.0, -1.0, "Pesa. Alguien escribió en la panza: «para el que llegue».")
+	marca("anfora_sellada_3", "anfora_sellada", "barril", "Desenterrar el ánfora", 0.0, 8.0, "Fresca, a pesar del sol. La duna la cuidó.")
+	manada("vidriera_cangrejos", ["cangrejo_anfora"], 3, 0.0, 0.0, 7.0)
+	manada("vidriera_alacranes", ["alacran_sal"], 2, -6.0, 4.0, 5.0)
+	manada("vidriera_culebras", ["culebra_duna"], 2, 12.0, 10.0, 8.0)
+	recurso("hierba", -9.0, -7.0)
+	cofre("comun", 8.0, 7.0, -0.7)
+	zona_mision("caravana_enterrada", "La Caravana Enterrada", 15.0)
+
+## Lo que se mueve sin pelear en la Vidriera: bandadas sobre el ojo de agua y en las agujas.
+static func fauna_vidriera(c: Vector3) -> Fauna:
+	var f := Fauna.new()
+	f.name = "Fauna"
+	var at := func(wx: float, wz: float) -> Vector2: return Vector2(wx - c.x, wz - c.z)
+	f.flocks = PackedVector2Array([at.call(1905, 1930), at.call(1840, 1810), at.call(2000, 2000), at.call(1960, 1860)])
 	return f
 
 

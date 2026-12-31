@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"basilisco_cuarzo"
+display_name = "Basilisco de cuarzo"
+description = "Lagarto de las agujas con la espalda cristalizada. Los ojos guardan el sol que miró: cuando gira la cabeza, la mirada barre el suelo y lo deja helado."
+archetype = &"bestia"
+base_hp = 260.0
+base_damage = 16.0
+base_xp = 110.0
+armor = 28.0
+resists = Dictionary[StringName, float]({&"hielo": 50.0, &"fuego": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/basilisco_cuarzo.tscn"
+move_speed = 1.3
+run_speed = 3.2
+sight_range = 15.0
+sight_angle = 120.0
+hearing_range = 11.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 90.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"desierto"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"embestida_basilisco", "anim": &"attack_a", "kind": &"melee", "shape": &"charge", "range": 10.0, "min_range": 4.0, "speed": 10.0, "active": 0.9, "windup": 1.0, "recover": 1.4, "cooldown": 8.0, "damage_mult": 1.2, "element": &"fisico", "knockback": 7.0}, {"id": &"barrido_basilisco", "anim": &"attack_b", "kind": &"distancia", "shape": &"vidriera", "fx": &"barrido", "range": 11.0, "arc": 80.0, "radius": 1.3, "windup": 1.3, "recover": 1.1, "cooldown": 9.5, "damage_mult": 0.9, "element": &"hielo", "statuses": [{"id": &"helado", "seconds": 3.0, "potency": 0.3, "dps": 0.0}]}])

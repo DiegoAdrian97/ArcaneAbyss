@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"desierto_cristal"
+dialogue = &"dlg_filomena"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 7, "point": "vidrieros_horno"}, {"anim": "idle", "hour": 11, "point": "vidrieros_banco"}, {"anim": "idle", "hour": 15, "point": "vidrieros_horno"}, {"anim": "sit", "hour": 21, "point": "vidrieros_fogon"}])
+greetings = {
+1: ["Soplá despacio y el vidrio te obedece. Soplá con miedo y se te parte en la cara.", "Mi maestro soplaba con los ojos cerrados. Yo todavía no me animo."],
+50: ["Algún día voy a soplar una botella que guarde un eco. Celestina dice que no se puede."],
+"extra": [{"conditions": [{"type": "flag", "id": "vidriera_callada", "value": true}], "lines": ["Tengo su caña colgada arriba del horno. A veces juraría que silba."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"rita",
+&"color": &"pelirrojo",
+&"pelo": &"pelo_trenza",
+&"sombrero": false
+}
+id = &"filomena"
+display_name = "Filomena la sopladora"

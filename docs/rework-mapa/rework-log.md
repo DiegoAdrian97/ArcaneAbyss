@@ -7,7 +7,8 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | zona | región | fecha | commit | contorno (px, caja) |
 |---|---|---|---|---|
 | Aldea de barqueros | Pantano de las Almas | 2026-12-31 | 8d6c76d | sector x −2048…−1792, z 256…512 → px 273…307, 478…512 (ya marcada en `mapa-base.png`) |
-| El Turbal Hondo | Pantano de las Almas | 2026-12-31 | ver historial de este archivo | sector x −2048…−1792, z 1792…2048 → contorno orgánico px 269…309, 680…720 |
+| El Turbal Hondo | Pantano de las Almas | 2026-12-31 | fc79b48 | sector x −2048…−1792, z 1792…2048 → contorno orgánico px 269…309, 680…720 |
+| La Vidriera del Espejismo | Desierto de Cristal | 2026-12-31 | ver historial de este archivo | sector x 1792…2048, z 1792…2048 → contorno orgánico px 784…823, 680…717 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -16,3 +17,11 @@ Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cor
 - Vecinos: Rosaura (capataza), Hermano Odilón (Hermandad), Clotilde (cerera), Eleuterio (cava pozos), Don Baudilio (turbero viejo).
 - Misiones: `tb1_momios`, `tb2_relicario`, `tb3_silabas` (cadena) y `tbs1_cirios`, `tbs2_vejigas`.
 - Criaturas nuevas, con cuerpo y ataques propios: momio de turba, cavaturba, libélula cirio, sapo vejiga, anguila de lodo, tejedor de juncos.
+
+## La Vidriera del Espejismo
+En el Desierto de Cristal. Los vidrieros funden arena con espejos de sol; la mejor arena sale de los huesos del Titán Sepultado y hace cantar al vidrio. Cuanto más canta, más se mueve el Titán bajo las dunas. Regla de la aldea: "si el cristal canta, no respondas".
+
+- Construcciones: aldea de cinco casas de adobe, pozo, horno de vidrio, crisol rodeado de espejos de sol, estantes de vidrio y tinajas; horno solar de 27 espejos; osario de huesos del titán; aguja de cristal que canta; taller hundido; caravana enterrada.
+- Vecinos: Celestina, Abundio, Eusebia, Filomena, Saturnino.
+- Misiones: `vd1_espejos`, `vd2_arena`, `vd3_cantora` (cadena) y `vds1_cana`, `vds2_anforas`.
+- Criaturas nuevas, con cuerpo y ataques propios: vitralero, alacrán de sal, culebra de duna, cernícalo espejo, soplador hueco, cangrejo ánfora, diapasón de eco, basilisco de cuarzo.

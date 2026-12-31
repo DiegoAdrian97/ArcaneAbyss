@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"cangrejo_anfora"
+display_name = "Cangrejo ánfora"
+description = "Ermitaño que vive en un ánfora de las caravanas enterradas. Con la pinza grande revolea otras jarras rotas que dejan el suelo sembrado de tiestos."
+archetype = &"bestia"
+base_hp = 200.0
+base_damage = 13.0
+base_xp = 78.0
+armor = 30.0
+resists = Dictionary[StringName, float]({&"fisico": 25.0, &"electricidad": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/cangrejo_anfora.tscn"
+move_speed = 1.3
+run_speed = 2.6
+sight_range = 15.0
+sight_angle = 120.0
+hearing_range = 11.0
+attack_range = 2.8
+retreat_hp = 0.0
+poise = 70.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"desierto"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"tenaza_cangrejo", "anim": &"attack_a", "kind": &"melee", "shape": &"arc", "range": 2.8, "arc": 80.0, "windup": 0.7, "recover": 0.8, "cooldown": 1.8, "damage_mult": 1.2, "element": &"fisico"}, {"id": &"anforas_cangrejo", "anim": &"attack_b", "kind": &"distancia", "shape": &"vidriera", "fx": &"anforas", "range": 13.0, "radius": 1.8, "linger": 4.0, "windup": 1.2, "recover": 1.0, "cooldown": 9.0, "damage_mult": 0.9, "element": &"fisico", "statuses": [{"id": &"sangrado", "seconds": 4.0, "potency": 0.0, "dps": 0.1}]}])

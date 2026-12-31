@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"cernicalo_espejo"
+display_name = "Cernícalo espejo"
+description = "Ave de plumas de bronce pulido. Cada pluma junta el sol: cuando abre las alas, tres destellos te rodean y se cierran sobre vos."
+archetype = &"bestia"
+base_hp = 110.0
+base_damage = 12.0
+base_xp = 64.0
+armor = 6.0
+resists = Dictionary[StringName, float]({&"fuego": 40.0, &"electricidad": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/cernicalo_espejo.tscn"
+move_speed = 2.4
+run_speed = 4.6
+sight_range = 15.0
+sight_angle = 120.0
+hearing_range = 11.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 30.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"desierto"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"picada_cernicalo", "anim": &"attack_a", "kind": &"melee", "shape": &"lunge", "range": 8.0, "min_range": 3.0, "speed": 15.0, "active": 0.45, "windup": 0.7, "recover": 1.0, "cooldown": 4.0, "damage_mult": 1.2, "element": &"fisico", "knockback": 3.0}, {"id": &"pinza_cernicalo", "anim": &"attack_b", "kind": &"distancia", "shape": &"vidriera", "fx": &"pinza", "range": 16.0, "ring": 8.0, "speed": 7.0, "radius": 0.5, "windup": 1.1, "recover": 0.9, "cooldown": 8.0, "damage_mult": 0.8, "element": &"fuego", "statuses": [{"id": &"quemado", "seconds": 3.0, "potency": 0.0, "dps": 0.1}]}])
