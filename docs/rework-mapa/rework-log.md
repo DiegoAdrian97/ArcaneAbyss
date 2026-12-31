@@ -18,8 +18,8 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Archipiélago Celestial | `archipielago` | 2 de 8 |
 | Tierras Calcinadas | `calcinadas` | 2 de 8 |
 | Reino Sumergido | `sumergido` | 2 de 8 |
-| Dimensión del Vacío | `dimension_vacio` | 2 de 8 |
-| **Total** | | 23 de 88 |
+| Dimensión del Vacío | `dimension_vacio` | 3 de 8 |
+| **Total** | | 24 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -41,7 +41,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | El Colmenar de las Viudas | Valle de Ceniza | (4, 9), (5, 9), (4, 10), (5, 10) x −3072…−2560, z −1024…−512 | Codex | 2026-12-31 07:20 |
-| El Vivero de Huecos | Dimensión del Vacío | (28, 23), (29, 23), (28, 24), (29, 24) x 3072…3584, z 2560…3072 | Claude | 2026-12-31 07:56 |
 
 ## Hechas
 
@@ -72,6 +71,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | El Hielo Prometido | Cordillera de Cristal | 2026-12-31 | 7db42f2f | bloque (19…20, 16…17), x 768…1280, z 768…1280 → px 648…717, 546…614 |
 | La Corona de Escoria | Tierras Calcinadas | 2026-12-31 | ccd8a136 | sectores (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560, px 990…1058, 34…102 |
 | La Andariega | Desierto de Cristal | 2026-12-31 | 489c9f86 · corrección b6ad21d6 | bloque (24…25, 17…18), x 2048…2560, z 1024…1536 → px 819…887, 580…648 |
+| El Vivero de Huecos | Dimensión del Vacío | 2026-12-31 | 43503517 | bloque (28…29, 23…24), x 3072…3584, z 2560…3072 → px 956…1024, 785…853 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -252,3 +252,12 @@ La ciudad amurallada del Desierto de Cristal, bloque de 2 × 2 sectores. Hace 21
 - La ciudad está en el lecho de una laguna seca (`MundoData.SECAS`).
 - Mecánica: mudanza. La marca de tiza camina por el piso y no lastima; pega solo donde se detiene y se pone color ladrillo.
 - Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: batea revuelta, cal viva, Capataz Primero, cardón maceta, dromedario azotea, fenec teja, fuente cansada, hiena del escombro, hormiguero rodillo, hornero nido, jerbo balde, lombriz de desagüe, mecedora dejada, muro rezagado, peón de arena, saltamontes escuadra, suricata nivel, termita viga, tero estaca, zaranda hambrienta.
+
+## El Vivero de Huecos
+Vivero de la Dimensión del Vacío, bloque de 2 × 2 sectores. Todos los huecos del mundo (el pozo, el ojal, el ojo de la cerradura) nacen acá de semilla y se venden con su borde puesto. Bernarda plantó uno sin borde, la falta de la hija que se le fue, y ya se tragó medio invernadero. Cada vecino trae su remedio para taparlo y ninguno sirve: a un hueco no se lo tapa, se le pone borde. Al final se elige qué se cuelga en el brocal, un balde o una silla vacía.
+
+- Lugares: el vivero, con la Regadera, las casas maceta y el Semillero; los Almácigos; el Invernadero Grande, inclinado hacia el Hoyo; el Huerto de Cerraduras; la Ojalera, con el sobretodo del gigante; el Hoyo sin Borde; los Brocales; los Tapones; la Compostera; el Cañaveral de Flautas.
+- Vecinos: Bernarda, Jovita, Evelio, Ovidio y Pancracio.
+- Misiones: `hv1_semilla_de_nada`, `hv2_un_remedio_cada_uno`, `hv3_el_brocal` (cadena, con decisión) y `hvs1_tres_en_linea`, `hvs2_una_nota_menos`.
+- Mecánica: siembra. La semilla verde no lastima y se apaga si se la pisa a tiempo; la que nadie pisa se abre en un hueco violeta.
+- Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: almaciguera inquieta, bejín hinchado, bicho canuto, brocal errante, carpintero taladro, chancha alcancía, floripondio ronco, Hortelana Mayor, horma ratonera, jardinero sin cara, lamprea flotante, manzana agusanada, migala tapadera, nepente goloso, perforadora mordedora, picaflor sacabocado, quena enroscada, remolino de podas, tucán podador, vizcacha cuevera.
