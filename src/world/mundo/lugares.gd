@@ -28,7 +28,7 @@ const GENTE := {&"valle": ["acechador", "bandolero", "bandolera", "fiera_monte",
 	&"pantano_almas": ["jaulero", "sanguijuela_reina", "garza_hueso", "campanero_ahogado", "polilla_mortaja", "momio_turba", "cavaturba",
 		"libelula_cirio", "sapo_vejiga", "anguila_lodo", "tejedor_juncos"],
 	&"archipielago": ["velero_nubes", "velero_nubes", "espectro", "hechicero", "guardian_musgo", "rabanito_rayo", "abeja_cobre", "nube_semilla", "lima_rodante", "veleta_loca", "grulla_escritura", "hormiga_mudanza", "perro_tironeado", "murcielago_paraguas", "mojon_caminante", "caballo_carretilla"],
-	&"calcinadas": ["sabueso_magma", "toro_ceniza", "esbirro_oseo", "hechicero", "pulga_ascua", "zorro_tizne", "salamandra_mecha", "carbonizado"],
+	&"calcinadas": ["sabueso_magma", "toro_ceniza", "esbirro_oseo", "hechicero", "pulga_ascua", "zorro_tizne", "salamandra_mecha", "carbonizado", "grillo_sonda", "perro_pumita", "caracol_toba", "cometa_carbon", "cabra_pirita", "buitre_yesca", "raya_termica"],
 	&"sumergido": ["oraculo_arrecife", "oraculo_arrecife", "espectro_pantano", "guardian_pantano", "esbirro_oseo_pantano", "salamanquesa_azul", "salamanquesa_azul", "rastrillo_ciego", "rastrillo_ciego", "ermitanio_dedal", "ermitanio_dedal", "pez_lagrima", "pez_lagrima", "pez_abanico", "pez_abanico", "copa_anemona", "globo_polvera", "globo_polvera", "raya_alfombra", "medusa_mirinaque"],
 	&"dimension_vacio": ["fractura_viva", "fractura_viva", "acechador_vacio", "espectro_vacio", "invocador_vacio", "guardian_vacio", "gaviota_clavos", "sierra_sorda", "grillete_gemelo", "buzo_seco", "farol_abismal", "pasaporte_alado", "valija_viuda", "candado_sordo", "farol_ausentes", "torniquete_vivo"]}
 ## Color de las luces de cada zona.
@@ -12797,3 +12797,256 @@ func hp_barranco() -> void:
 	cofre(premio(1), 0.0, 17.4, 0.0)
 	plantas(["roca_helada_a", "roca_helada_c", "cristal_a"], 12, 15.0, 21.0, 0.8, 1.4)
 	zona_mision("hp_barranco", "El Barranco de los Cajones", 21.0)
+
+# La Corona de Escoria. Un solo origen para que los descansos y las rampas
+# compartan cota incluso si cambia el relieve que rodea la plaza.
+func _tramo_ce(patio: Node3D, inicio: Vector3, rumbo: float) -> void:
+	var tramo := Node3D.new()
+	var pendiente := atan2(8.0,32.0)
+	var largo := Vector2(32,8).length()
+	var puente := Node3D.new()
+	puente.rotation.x = pendiente
+	puente.add_child(kit.block(Vector3(6,0.6,largo),"piedra_rustica",Vector3(0,-0.6,-largo/2)),true)
+	for lado in [-1,1]:
+		puente.add_child(kit.block(Vector3(0.38,1.1,largo),"hierro",Vector3(lado*2.81,0,-largo/2)),true)
+		for i in range(1,8):
+			puente.add_child(kit.box(Vector3(0.54,0.26,0.64),"ladrillo_oscuro",Vector3(lado*2.81,1.1,-largo*i/8)),true)
+	tramo.add_child(puente,true)
+	for i in range(1,4):
+		var h := inicio.y+2*i
+		tramo.add_child(kit.block(Vector3(4.6,h+0.37,2.6),"ladrillo_oscuro",Vector3(0,-inicio.y-1,-8*i)),true)
+	tramo.position = inicio
+	tramo.rotation.y = rumbo
+	patio.add_child(tramo,true)
+
+func _ciudadela_ce() -> void:
+	var patio := Node3D.new()
+	# Tres tramos de ocho metros. El cuarto lado queda abierto a las cuadrillas.
+	_tramo_ce(patio,Vector3(20,0,7),0)
+	_tramo_ce(patio,Vector3(16,8,-29),PI/2)
+	_tramo_ce(patio,Vector3(-20,16,-25),PI)
+	for pos: Vector3 in [Vector3(20,8,-29),Vector3(-20,16,-29),Vector3(-20,24,11)]:
+		var pie := Vector3(pos.x,-1,pos.z)
+		patio.add_child(kit.block(Vector3(8,pos.y+1,8),"ladrillo_oscuro",pie),true)
+		for i in range(2,int(pos.y),4):
+			patio.add_child(kit.box(Vector3(8.3,0.38,8.3),"hierro",pie+Vector3.UP*i),true)
+		for lado in [-1,1]:
+			var torre := Vector3(pos.x+lado*3.4,pos.y,pos.z+3.4)
+			patio.add_child(kit.block(Vector3(1,4,1),"hierro",torre),true)
+			patio.add_child(kit.cylinder(0.86,0.04,3,"ladrillo_oscuro",torre+Vector3.UP*4,8),true)
+	# Campanario sobre el último descanso.
+	for lado in [-1,1]:
+		patio.add_child(kit.block(Vector3(0.8,6,0.8),"hierro",Vector3(-20+lado*2,24,12)),true)
+	patio.add_child(kit.block(Vector3(5,0.7,1),"madera_viga",Vector3(-20,30,12)),true)
+	patio.add_child(kit.cylinder(1.7,0.68,2.7,"hierro",Vector3(-20,27.3,12),16),true)
+	patio.add_child(kit.cylinder(0.21,0.21,1,"hierro",Vector3(-20,26.3,12),8),true)
+	# Borde escalonado del cráter de fundición y contrafuertes radiales.
+	for i in 24:
+		var a := i*TAU/24
+		var costilla := Node3D.new()
+		costilla.rotation.y = a
+		costilla.position = Vector3(0,0,-9)
+		var h := 3.0+sin(a*3)+float(i%3)
+		costilla.add_child(kit.block(Vector3(3.4,h,3),"piedra_rustica",Vector3(0,-0.4,12)),true)
+		costilla.add_child(kit.box(Vector3(3.5,0.3,3.1),"hierro",Vector3(0,h-0.4,12)),true)
+		if i%3 == 0:
+			costilla.add_child(kit.block(Vector3(1.5,8,2),"ladrillo_oscuro",Vector3(0,0,14)),true)
+			costilla.add_child(kit.cylinder(1.3,0.08,4,"hierro",Vector3(0,8,14),8),true)
+		patio.add_child(costilla,true)
+	kit.add(root,patio,x,z,0,0,"Corona")
+	pozo_lava(0,-9,3.4)
+	marca("ce_alto","ce_alto","herramientas","Tocá la campana alta",-20,10,"Veintisiete golpes suben desde la mina.",24)
+	inscripcion("ascenso",17,10,"Relevo de la guardia","Subí por la rampa oriental. La campana está a tres descansos.")
+
+func _cabrestante_ce(dx: float, dz: float, ancho: float, alto: float) -> void:
+	var n := Node3D.new()
+	for lado in [-1,1]:
+		n.add_child(kit.block(Vector3(0.65,alto,0.75),"hierro",Vector3(ancho*lado,0,0)),true)
+	n.add_child(kit.block(Vector3(2*ancho+1,0.55,0.8),"madera_viga",Vector3.UP*alto),true)
+	for lado in [-1,1]:
+		var px := lado*ancho*0.52
+		n.add_child(kit.cylinder(0.065,0.065,alto*0.54,"hierro",Vector3(px,alto*0.46,0)),true)
+		n.add_child(kit.cylinder(0.55,0.3,1,"ladrillo_oscuro",Vector3(px,alto*0.46-1,0)),true)
+	var p := _en(dx,dz)
+	kit.add(root,n,p.x,p.y,-giro,0,"Contrapesos")
+
+func _tiro_ce(dx: float, dz: float, alto: float) -> void:
+	var n := Node3D.new()
+	n.add_child(kit.cylinder(2.1,1.2,alto,"ladrillo_oscuro",Vector3.ZERO,12),true)
+	n.add_child(kit.solid(Vector3(3,alto,3)),true)
+	for cota in [0.0,0.4,0.8,1.0]:
+		var r := 2.3-cota*0.9
+		n.add_child(kit.cylinder(r,r,0.36,"hierro",Vector3.UP*alto*cota,12),true)
+	var p := _en(dx,dz)
+	kit.add(root,n,p.x,p.y,-giro,0,"Respiradero")
+	brillo(dx,dz,alto+0.5,2,6,Color("ff792a"))
+
+func ce_sonda() -> void:
+	giro = 0.14
+	_cabrestante_ce(0,-4,3,4)
+	yunque_enorme(0,-4,0,0.7)
+	for i in 5:
+		pon("cristal_b",-8,-6+i*2,0,0.5+i*0.21)
+	inscripcion("letrero", 3, 2, "Sismógrafo de Hueso", "Dos golpes son roca. Tres, un pedido de auxilio.")
+	manada("ce_grillo_sonda", ["grillo_sonda"], 2, -7, 6, 3.5)
+	manada("ce_mantis_caldera", ["mantis_caldera"], 3, 7, 7, 3.5)
+	manada("ce_perro_pumita", ["perro_pumita"], 2, 11, 1, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ce_temblor", "accion_ce_temblor", "herramientas", "Calcá la línea de hueso", 0, -2, "La pirita deja tres rayas y una pausa.")
+	zona_mision("ce_sonda", "Sismógrafo de Hueso", 17)
+
+func ce_valvula() -> void:
+	giro = -0.79
+	_tiro_ce(-4,-5,7)
+	_tiro_ce(4,-5,7)
+	canal(0,-5,PI/2,8,1.2,true)
+	_cabrestante_ce(0,-5,2,5)
+	inscripcion("letrero", 3, 2, "Válvula del Carnero", "La llave se guarda en casa del fogonero.")
+	manada("ce_carnero_tapon", ["carnero_tapon"], 3, -9, 6, 3.5)
+	manada("ce_molino_azufre", ["molino_azufre"], 2, 6, 8, 3.5)
+	manada("ce_caracol_toba", ["caracol_toba"], 2, 11, -1, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ce_presion", "accion_ce_presion", "herramientas", "Abrí la válvula de alivio", 0, -2, "Una bocanada de aire helado sacude las aspas.")
+	zona_mision("ce_valvula", "Válvula del Carnero", 17)
+
+func ce_puerta() -> void:
+	giro = 0.45
+	_cabrestante_ce(0,-6,4,8)
+	for lado in [-1,1]:
+		_tiro_ce(lado*6,-6,11)
+		_tiro_ce(lado*10,-6,7)
+	inscripcion("letrero", 3, 2, "Puerta de los Fieles", "El regente prohíbe todo relevo hasta que calle la sirena.")
+	manada("ce_alabardero_rojo", ["alabardero_rojo"], 2, -8, 6, 3.5)
+	manada("ce_regente_colada", ["regente_colada", "alabardero_rojo"], 2, 0, 10, 3.5)
+	manada("ce_mascara_escoria", ["mascara_escoria"], 2, 8, 6, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ce_salida", "accion_ce_salida", "herramientas", "Levantá el rastrillo", 0, -2, "Las bisagras ceden. Del otro lado hay huellas pequeñas.")
+	zona_mision("ce_puerta", "Puerta de los Fieles", 17)
+
+func ce_puente() -> void:
+	giro = -0.2
+	for zeta in [-5,4]:
+		_cabrestante_ce(-5,zeta,2.7,6)
+	canal(-5,0,0,11,0.45)
+	yunque_enorme(2,-5,PI/3)
+	inscripcion("letrero", 3, 2, "Puente de las Cargas", "No subir dos hombres en la misma jaula.")
+	manada("ce_hormiga_clavo", ["hormiga_clavo"], 4, -10, 2, 3.5)
+	manada("ce_grua_febril", ["grua_febril"], 2, 6, 6, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ce_carga", "accion_ce_carga", "herramientas", "Soltá el contrapeso", 0, -2, "Una chapa con dos nombres cae al suelo.")
+	zona_mision("ce_puente", "Puente de las Cargas", 17)
+
+func ce_corona() -> void:
+	giro = 0.0
+	_ciudadela_ce()
+	for lado in [-1,1]:
+		_cabrestante_ce(lado*9,17,3,4)
+		yunque_enorme(lado*9,15,0,0.72)
+	_tiro_ce(0,23,7)
+	inscripcion("letrero", 3, 10, "La Corona de Escoria", "Entrada por el este. Prohibido tocar la campana salvo en caso de rescate.")
+	_punto("ce_violeta1", -5, 10)
+	_punto("ce_violeta2", -5, 14)
+	_vecino("violeta", -5, 10)
+	_punto("ce_isaac1", 8, 13)
+	_punto("ce_isaac2", 13, 14)
+	_vecino("isaac", 8, 13)
+	_punto("ce_ada1", 14, 9)
+	_punto("ce_ada2", 6, 8)
+	_vecino("ada", 14, 9)
+	_punto("ce_silvio1", -9, 13)
+	_punto("ce_silvio2", -13, 14)
+	_vecino("silvio", -9, 13)
+	_punto("ce_iris1", 0, 16)
+	_punto("ce_iris2", 4, 19)
+	_vecino("iris", 0, 16)
+	zona_mision("ce_corona", "La Corona de Escoria", 36)
+
+func ce_senales() -> void:
+	giro = 1.2
+	_cabrestante_ce(0,-5,5,6)
+	for i in 3:
+		crisol(-7+i*6,-8,i!=1)
+	inscripcion("letrero", 3, 2, "Patio de Señales", "Si el humo baja, los de abajo respiran.")
+	manada("ce_cobra_humo", ["cobra_humo"], 3, -7, 6, 3.5)
+	manada("ce_cometa_carbon", ["cometa_carbon"], 2, 9, 2, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ce_vuelo", "accion_ce_vuelo", "herramientas", "Recogé la cometa de señales", 0, -2, "La cola tiene una constelación bordada.")
+	zona_mision("ce_senales", "Patio de Señales", 17)
+
+func ce_mina() -> void:
+	giro = -1.05
+	for i in 4:
+		pon("cristal_b",i*2-4,-5-i*0.6,0,1.8-i*0.2)
+	_cabrestante_ce(-6,0,2.5,4)
+	inscripcion("letrero", 3, 2, "Mina de Oro Falso", "El oro de esta veta sólo sirve para escribir.")
+	manada("ce_cabra_pirita", ["cabra_pirita"], 3, -6, 7, 3.5)
+	manada("ce_erizo_bomba", ["erizo_bomba"], 2, 7, 3, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ce_pirita", "ce_pirita", "herramientas", "Raspá la veta", 0, -3, "Brillan las escamas.")
+	zona_mision("ce_mina", "Mina de Oro Falso", 17)
+
+func ce_chimenea() -> void:
+	giro = 0.7
+	_tiro_ce(0,-7,14)
+	for i in [-1,1]:
+		canal(i*4,-6,PI/2,5,1.2,true)
+	inscripcion("letrero", 3, 2, "Chimenea de Guardia", "Quien sienta tres golpes repetirá la señal.")
+	manada("ce_buitre_yesca", ["buitre_yesca"], 4, -5, 6, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ce_pulso", "ce_pulso", "herramientas", "Apoyá la vara", 0, -4, "Tres golpes y el mismo silencio.")
+	zona_mision("ce_chimenea", "Chimenea de Guardia", 17)
+
+func ce_fosa() -> void:
+	giro = -0.4
+	for i in 4:
+		yunque_enorme(i*3-5,-6,PI/2,0.45)
+	_cabrestante_ce(4,2,2,5)
+	inscripcion("letrero", 3, 2, "Fosa del Capataz", "Aquí descansa una chapa a la espera de su dueño.")
+	manada("ce_pala_huerfana", ["pala_huerfana"], 3, 6, 7, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ce_chapa", "ce_chapa", "herramientas", "Enterrá la chapa", 0, -4, "La cadena deja de vibrar.")
+	zona_mision("ce_fosa", "Fosa del Capataz", 17)
+
+func ce_torre() -> void:
+	giro = 1.6
+	_tiro_ce(-5,-6,12)
+	_cabrestante_ce(0,-5,3,9)
+	crisol(5,-6)
+	inscripcion("letrero", 3, 2, "Atalaya del Relevo", "La cuerda debe quedar siempre al viento.")
+	manada("ce_torre_latido", ["torre_latido"], 2, 6, 5, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ce_corte", "ce_corte", "herramientas", "Seccioná la cuerda", 1, -4, "Por fin calla la sirena.")
+	zona_mision("ce_torre", "Atalaya del Relevo", 17)
+
+func ce_filtro() -> void:
+	giro = -0.5
+	for i in 5:
+		_tiro_ce(i*4-8,-6,4+i%3*2)
+	canal(0,-3,PI/2,14,0.8)
+	inscripcion("letrero", 3, 2, "Cañaveral de Piedra", "Quitar la ceniza antes del turno noche.")
+	manada("ce_junco_basaltico", ["junco_basaltico"], 4, -6, 5, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ce_aire", "ce_aire", "herramientas", "Limpiá el filtro", 2, -2, "El hollín sale hacia arriba.")
+	zona_mision("ce_filtro", "Cañaveral de Piedra", 17)
+
+func ce_pozos() -> void:
+	giro = 0.9
+	for lado in [-1,1]:
+		pozo_lava(6*lado,-6,1.3)
+	_cabrestante_ce(0,-5,3,7)
+	inscripcion("letrero", 3, 2, "Pozos de Vuelo", "Nunca soltar dos cometas a la vez.")
+	manada("ce_raya_termica", ["raya_termica"], 3, 0, 8, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ce_hilo", "ce_hilo", "herramientas", "Soltá la cometa", 0, -3, "El hilo vuelve con un dibujo.")
+	zona_mision("ce_pozos", "Pozos de Vuelo", 17)

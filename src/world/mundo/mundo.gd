@@ -232,6 +232,19 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "ao_indice", "x": 1600, "z": 3520, "b": "dimension_vacio", "r": 17, "y": 37.9},
 	{"t": "ao_horno", "x": 1728, "z": 3648, "b": "dimension_vacio", "r": 17, "y": 43.4},
 	{"t": "ao_perchas", "x": 1472, "z": 3648, "b": "dimension_vacio", "r": 17, "y": 40.6},
+	# La Corona de Escoria (29, 1)
+	{"t": "ce_sonda", "x": 3392, "z": -2880, "b": "calcinadas", "r": 17, "y": 36.8},
+	{"t": "ce_valvula", "x": 3648, "z": -3008, "b": "calcinadas", "r": 17, "y": 36.4},
+	{"t": "ce_puerta", "x": 3648, "z": -2880, "b": "calcinadas", "r": 17, "y": 36.4},
+	{"t": "ce_puente", "x": 3520, "z": -2752, "b": "calcinadas", "r": 17, "y": 44.5},
+	{"t": "ce_corona", "x": 3520, "z": -2880, "b": "calcinadas", "r": 42, "y": 36.5},
+	{"t": "ce_senales", "x": 3392, "z": -2752, "b": "calcinadas", "r": 17, "y": 46.5},
+	{"t": "ce_mina", "x": 3392, "z": -3008, "b": "calcinadas", "r": 17, "y": 27.5},
+	{"t": "ce_chimenea", "x": 3520, "z": -3008, "b": "calcinadas", "r": 17, "y": 34.5},
+	{"t": "ce_fosa", "x": 3520, "z": -2624, "b": "calcinadas", "r": 17, "y": 46.3},
+	{"t": "ce_torre", "x": 3776, "z": -2880, "b": "calcinadas", "r": 17, "y": 35.8},
+	{"t": "ce_filtro", "x": 3648, "z": -2752, "b": "calcinadas", "r": 17, "y": 48},
+	{"t": "ce_pozos", "x": 3776, "z": -2752, "b": "calcinadas", "r": 17, "y": 45.6},
 ]
 
 static var _datos: MundoData

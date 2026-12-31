@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ce_carga_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Eliminá tres hormigas de clavo"
+count = 3
+type = &"kill"
+target = &"hormiga_clavo"
+marker = &"ce_puente"
+
+[sub_resource type="Resource" id="ce_carga_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Soltá el contrapeso"
+type = &"interact"
+target = &"accion_ce_carga"
+marker = &"ce_puente"
+
+[sub_resource type="Resource" id="ce_carga_chapa"]
+script = ExtResource("2_paso")
+id = &"chapa"
+text = "Enterrá la chapa en la fosa"
+type = &"interact"
+target = &"ce_chapa"
+marker = &"ce_fosa"
+
+[sub_resource type="Resource" id="ce_carga_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Silvio"
+type = &"interact"
+target = &"charla_ce_silvio"
+marker = &"silvio"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"silvio"
+region = &"calcinadas"
+level = 75
+steps = Array[ExtResource("2_paso")]([SubResource("ce_carga_guardia"), SubResource("ce_carga_oficio"), SubResource("ce_carga_chapa"), SubResource("ce_carga_volver")])
+rewards = {"xp": 22000, "resources": {"oro": 1833}}
+prerequisites = Array[StringName]([])
+id = &"ce_carga"
+display_name = "El peso de un hombre"
+description = "Acabá con tres hormigas que roen el puente del sur. Liberá el peso y llevá la chapa a la fosa más al sur."

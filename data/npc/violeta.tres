@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"calcinadas"
+dialogue = &"dlg_violeta"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "ce_violeta1"}, {"anim": "sit", "hour": 10, "point": "ce_violeta2"}, {"anim": "work", "hour": 16, "point": "ce_violeta1"}, {"anim": "idle", "hour": 22, "point": "ce_violeta2"}])
+greetings = {1: ["Apoyá los dientes en esta vara. ¿Sentís dos golpes o tres?"], "extra": [{"conditions": [{"type": "flag", "id": "corona_abierta", "value": true}], "lines": ["Hoy escuché a mi abuelo pedir café. Nunca sonó tan bien."]}]}
+aspecto = {
+&"barba": &"",
+&"canas": 0.35,
+&"cara": &"carmela",
+&"color": &"negro",
+&"pelo": &"pelo_rodete",
+&"sombrero": false
+}
+id = &"violeta"
+display_name = "Violeta la sismóloga"

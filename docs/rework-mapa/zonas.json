@@ -5032,5 +5032,52 @@
    725,
    562
   ]
+ },
+ {
+  "id": "ce_corona",
+  "nombre": "La Corona de Escoria",
+  "region": "calcinadas",
+  "fecha": "2026-12-31",
+  "commit": "ver registro",
+  "poligono_mundo": [
+   [
+    3328,
+    -3072
+   ],
+   [
+    3840,
+    -3072
+   ],
+   [
+    3840,
+    -2560
+   ],
+   [
+    3328,
+    -2560
+   ]
+  ],
+  "poligono_px": [
+   [
+    990,
+    34
+   ],
+   [
+    1058,
+    34
+   ],
+   [
+    1058,
+    102
+   ],
+   [
+    990,
+    102
+   ]
+  ],
+  "etiqueta_px": [
+   757,
+   68
+  ]
  }
 ]

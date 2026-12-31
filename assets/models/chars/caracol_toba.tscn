@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/corona/caparazon.gd" id="1"]
+
+[node name="caracol_toba" type="Node3D"]
+script = ExtResource("1")
+especie = &"caracol_toba"
+altura = 0.71
+pulso = 1.74
+paso = [["testa", "p", Vector3(0.0, 0.06, 0.17), 0.0, 2], ["iz", Vector3(24.0, 0.0, 0.0), 0.125, 1], ["de", Vector3(24.0, 0.0, 0.0), 0.25, 1], ["cola", Vector3(0.0, 17.0, 0.0), 0.375, 1]]
+poses = [{"testa": Vector3(0.0, 38.0, 0.0)}, {"pecho": Vector3(89.0, 0.0, 0.0)}, {"e:pecho": Vector3(0.7, 1.0, 0.8)}, {"p:cola": Vector3(0.0, 0.04, 0.82), "pecho": Vector3(-19.0, 0.0, 0.0)}]
+partes = Array[Dictionary]([
+{"padre":"pecho", "pos":Vector3(0.000,-0.320,0.000), "rot":Vector3(90,0,0), "forma":"capsula", "tam":[0.28, 1.55], "mat":"rojo"},
+{"padre":"testa", "pos":Vector3(0.000,-0.150,-0.630), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"rojo"},
+{"padre":"testa", "pos":Vector3(-0.135,-0.106,-0.838), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.0546], "mat":"ascua"},
+{"padre":"testa", "pos":Vector3(0.135,-0.106,-0.838), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.0546], "mat":"ascua"},
+{"padre":"testa", "pos":Vector3(-0.140,-0.033,-0.828), "rot":Vector3(0,0,-18), "forma":"caja", "tam":[0.1794, 0.0364, 0.09], "mat":"negro"},
+{"padre":"testa", "pos":Vector3(0.140,-0.033,-0.828), "rot":Vector3(0,0,18), "forma":"caja", "tam":[0.1794, 0.0364, 0.09], "mat":"negro"},
+{"padre":"iz", "pos":Vector3(-0.390,0.190,0.540), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"laton"},
+{"padre":"de", "pos":Vector3(0.390,0.190,0.540), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"laton"},
+{"padre":"iz", "pos":Vector3(-0.390,0.471,0.429), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"de", "pos":Vector3(0.390,0.471,0.429), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"iz", "pos":Vector3(-0.390,0.636,0.194), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"de", "pos":Vector3(0.390,0.636,0.194), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"iz", "pos":Vector3(-0.390,0.642,-0.077), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"laton"},
+{"padre":"de", "pos":Vector3(0.390,0.642,-0.077), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"laton"},
+{"padre":"iz", "pos":Vector3(-0.390,0.506,-0.294), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"de", "pos":Vector3(0.390,0.506,-0.294), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"iz", "pos":Vector3(-0.390,0.287,-0.393), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"de", "pos":Vector3(0.390,0.287,-0.393), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"iz", "pos":Vector3(-0.390,0.065,-0.357), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"laton"},
+{"padre":"de", "pos":Vector3(0.390,0.065,-0.357), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"laton"},
+{"padre":"iz", "pos":Vector3(-0.390,-0.089,-0.213), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"de", "pos":Vector3(0.390,-0.089,-0.213), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"iz", "pos":Vector3(-0.390,-0.133,-0.023), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"de", "pos":Vector3(0.390,-0.133,-0.023), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"iz", "pos":Vector3(-0.390,-0.070,0.144), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"laton"},
+{"padre":"de", "pos":Vector3(0.390,-0.070,0.144), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"laton"},
+{"padre":"iz", "pos":Vector3(-0.390,0.065,0.239), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"de", "pos":Vector3(0.390,0.065,0.239), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"iz", "pos":Vector3(-0.390,0.213,0.242), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"de", "pos":Vector3(0.390,0.213,0.242), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"iz", "pos":Vector3(-0.390,0.325,0.168), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"laton"},
+{"padre":"de", "pos":Vector3(0.390,0.325,0.168), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"laton"},
+{"padre":"iz", "pos":Vector3(-0.390,0.370,0.058), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"de", "pos":Vector3(0.390,0.370,0.058), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"iz", "pos":Vector3(-0.390,0.346,-0.043), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"de", "pos":Vector3(0.390,0.346,-0.043), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"roca"},
+{"padre":"iz", "pos":Vector3(-0.390,0.280,-0.101), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"laton"},
+{"padre":"de", "pos":Vector3(0.390,0.280,-0.101), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"laton"},
+{"padre":"pecho", "pos":Vector3(0.000,0.150,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.55], "mat":"roca"},
+{"padre":"cola", "pos":Vector3(0.000,0.000,0.320), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.15], "mat":"rojo"},
+{"padre":"cola", "pos":Vector3(0.084,0.070,0.489), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.125], "mat":"negro"},
+{"padre":"cola", "pos":Vector3(0.091,0.140,0.659), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.1], "mat":"rojo"},
+{"padre":"cola", "pos":Vector3(0.014,0.210,0.829), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.075], "mat":"negro"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.71, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.71, 0)

@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/corona/caparazon.gd" id="1"]
+
+[node name="mascara_escoria" type="Node3D"]
+script = ExtResource("1")
+especie = &"mascara_escoria"
+altura = 1.52
+pulso = 1.90
+paso = [["pecho", Vector3(0.0, 27.0, 19.0), 0.0, 1], ["pecho", "p", Vector3(0.19, 0.08, 0.0), 0.125, 2], ["testa", Vector3(-14.0, 0.0, 0.0), 0.25, 1]]
+poses = [{"e:testa": Vector3(0.56, 0.56, 0.56)}, {"p:testa": Vector3(0.0, 0.0, -0.81)}, {"pecho": Vector3(0.0, 0.0, 94.0)}, {"pecho": Vector3(0.0, 0.0, -104.0), "e:pecho": Vector3(1.34, 1.34, 1.0)}]
+partes = Array[Dictionary]([
+{"padre":"pecho", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,180), "forma":"prisma", "tam":[1.21, 1.54, 0.35], "mat":"rojo"},
+{"padre":"testa", "pos":Vector3(0.000,0.220,-0.180), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.32], "mat":"laton"},
+{"padre":"testa", "pos":Vector3(-0.166,0.274,-0.436), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.0672], "mat":"ascua"},
+{"padre":"testa", "pos":Vector3(0.166,0.274,-0.436), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.0672], "mat":"ascua"},
+{"padre":"testa", "pos":Vector3(-0.173,0.364,-0.423), "rot":Vector3(0,0,-18), "forma":"caja", "tam":[0.2208, 0.044800000000000006, 0.09], "mat":"negro"},
+{"padre":"testa", "pos":Vector3(0.173,0.364,-0.423), "rot":Vector3(0,0,18), "forma":"caja", "tam":[0.2208, 0.044800000000000006, 0.09], "mat":"negro"},
+{"padre":"iz", "pos":Vector3(-0.260,0.440,0.000), "rot":Vector3(0,0,54), "forma":"cono", "tam":[0.16, 0.008, 0.78, 8], "mat":"marfil"},
+{"padre":"de", "pos":Vector3(0.260,0.440,0.000), "rot":Vector3(0,0,-54), "forma":"cono", "tam":[0.16, 0.008, 0.78, 8], "mat":"marfil"},
+{"padre":"iz", "pos":Vector3(-0.370,0.230,0.000), "rot":Vector3(0,0,72), "forma":"cono", "tam":[0.16, 0.008, 0.78, 8], "mat":"marfil"},
+{"padre":"de", "pos":Vector3(0.370,0.230,0.000), "rot":Vector3(0,0,-72), "forma":"cono", "tam":[0.16, 0.008, 0.78, 8], "mat":"marfil"},
+{"padre":"iz", "pos":Vector3(-0.480,0.020,0.000), "rot":Vector3(0,0,90), "forma":"cono", "tam":[0.16, 0.008, 0.78, 8], "mat":"marfil"},
+{"padre":"de", "pos":Vector3(0.480,0.020,0.000), "rot":Vector3(0,0,-90), "forma":"cono", "tam":[0.16, 0.008, 0.78, 8], "mat":"marfil"},
+{"padre":"iz", "pos":Vector3(-0.590,-0.190,0.000), "rot":Vector3(0,0,108), "forma":"cono", "tam":[0.16, 0.008, 0.78, 8], "mat":"marfil"},
+{"padre":"de", "pos":Vector3(0.590,-0.190,0.000), "rot":Vector3(0,0,-108), "forma":"cono", "tam":[0.16, 0.008, 0.78, 8], "mat":"marfil"},
+{"padre":"iz", "pos":Vector3(-0.140,-0.260,-0.210), "rot":Vector3(0,0,-11), "forma":"caja", "tam":[0.05, 0.42, 0.06], "mat":"ascua"},
+{"padre":"de", "pos":Vector3(0.140,-0.260,-0.210), "rot":Vector3(0,0,11), "forma":"caja", "tam":[0.05, 0.42, 0.06], "mat":"ascua"},
+{"padre":"cola", "pos":Vector3(0.000,0.000,0.320), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.16], "mat":"negro"},
+{"padre":"cola", "pos":Vector3(0.084,0.070,0.501), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.128], "mat":"negro"},
+{"padre":"cola", "pos":Vector3(0.091,0.140,0.682), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.096], "mat":"negro"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.52, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.52, 0)

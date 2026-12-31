@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"calcinadas"
+dialogue = &"dlg_iris"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "ce_iris1"}, {"anim": "sit", "hour": 10, "point": "ce_iris2"}, {"anim": "work", "hour": 16, "point": "ce_iris1"}, {"anim": "idle", "hour": 22, "point": "ce_iris2"}])
+greetings = {1: ["Si mirás al suelo desde la torre vas a ver otro cielo."], "extra": [{"conditions": [{"type": "flag", "id": "corona_abierta", "value": true}], "lines": ["Los mineros salieron buscando estrellas de papel."]}]}
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"mei",
+&"color": &"negro",
+&"pelo": &"pelo_trenza",
+&"sombrero": false
+}
+id = &"iris"
+display_name = "Iris la vigía"

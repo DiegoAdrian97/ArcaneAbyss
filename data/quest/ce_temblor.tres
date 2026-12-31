@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ce_temblor_pirita"]
+script = ExtResource("2_paso")
+id = &"pirita"
+text = "Buscá pirita para el calco"
+type = &"interact"
+target = &"ce_pirita"
+marker = &"ce_mina"
+
+[sub_resource type="Resource" id="ce_temblor_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Sismógrafo de Hueso"
+type = &"reach"
+target = &"ce_sonda"
+marker = &"ce_sonda"
+
+[sub_resource type="Resource" id="ce_temblor_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Calcá la línea de hueso"
+type = &"interact"
+target = &"accion_ce_temblor"
+marker = &"ce_sonda"
+
+[sub_resource type="Resource" id="ce_temblor_pulso"]
+script = ExtResource("2_paso")
+id = &"pulso"
+text = "Compará el pulso en la chimenea"
+type = &"interact"
+target = &"ce_pulso"
+marker = &"ce_chimenea"
+
+[sub_resource type="Resource" id="ce_temblor_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Violeta"
+type = &"interact"
+target = &"charla_ce_violeta"
+marker = &"violeta"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"violeta"
+region = &"calcinadas"
+level = 72
+steps = Array[ExtResource("2_paso")]([SubResource("ce_temblor_pirita"), SubResource("ce_temblor_llegar"), SubResource("ce_temblor_oficio"), SubResource("ce_temblor_pulso"), SubResource("ce_temblor_volver")])
+rewards = {"xp": 22000, "resources": {"oro": 1833}}
+prerequisites = Array[StringName]([])
+id = &"ce_temblor"
+display_name = "La montaña tartamuda"
+description = "Recogé pirita en la mina del noroeste. Con ella calcá el registro del oeste. Comparalo con la chimenea del norte."

@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ce_salida_corte"]
+script = ExtResource("2_paso")
+id = &"corte"
+text = "Cortá la cuerda de la sirena"
+type = &"interact"
+target = &"ce_corte"
+marker = &"ce_torre"
+
+[sub_resource type="Resource" id="ce_salida_mando"]
+script = ExtResource("2_paso")
+id = &"mando"
+text = "Vencé a Regente de la colada"
+type = &"kill"
+target = &"regente_colada"
+marker = &"ce_puerta"
+
+[sub_resource type="Resource" id="ce_salida_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Levantá el rastrillo"
+type = &"interact"
+target = &"accion_ce_salida"
+marker = &"ce_puerta"
+
+[sub_resource type="Resource" id="ce_salida_alto"]
+script = ExtResource("2_paso")
+id = &"alto"
+text = "Tocá la campana en lo alto de la ciudadela"
+type = &"interact"
+target = &"ce_alto"
+marker = &"ce_corona"
+
+[sub_resource type="Resource" id="ce_salida_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Ada"
+type = &"interact"
+target = &"charla_ce_ada"
+marker = &"ada"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"ada"
+region = &"calcinadas"
+level = 74
+steps = Array[ExtResource("2_paso")]([SubResource("ce_salida_corte"), SubResource("ce_salida_mando"), SubResource("ce_salida_oficio"), SubResource("ce_salida_alto"), SubResource("ce_salida_volver")])
+rewards = {"xp": 44000, "resources": {"oro": 1833}, "flags": {"corona_abierta": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"ce_presion"])
+id = &"ce_salida"
+display_name = "Una puerta sin llave"
+description = "Cortá la sirena en la atalaya del este. Derrotá al regente en la puerta y levantá el rastrillo. Subí las rampas de la Corona y tocá la campana alta."

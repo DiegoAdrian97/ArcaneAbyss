@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/corona/caparazon.gd" id="1"]
+
+[node name="cobra_humo" type="Node3D"]
+script = ExtResource("1")
+especie = &"cobra_humo"
+altura = 1
+pulso = 2.05
+paso = [["pecho", Vector3(0.0, 0.0, 24.0), 0.0, 1], ["cola", Vector3(0.0, 38.0, 0.0), 0.125, 1], ["testa", Vector3(0.0, 0.0, -24.0), 0.25, 1]]
+poses = [{"pecho": Vector3(-34.0, 0.0, -16.0)}, {"pecho": Vector3(59.0, 0.0, 0.0)}, {"iz": Vector3(0.0, 0.0, -41.0), "de": Vector3(0.0, 0.0, 41.0)}, {"e:pecho": Vector3(1.6, 0.86, 1.0), "cola": Vector3(0.0, 88.0, 0.0)}]
+partes = Array[Dictionary]([
+{"padre":"pecho", "pos":Vector3(0.000,-0.640,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.24], "mat":"roca"},
+{"padre":"pecho", "pos":Vector3(0.122,-0.490,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.24], "mat":"negro"},
+{"padre":"pecho", "pos":Vector3(0.199,-0.340,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.24], "mat":"roca"},
+{"padre":"pecho", "pos":Vector3(0.201,-0.190,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.24], "mat":"negro"},
+{"padre":"pecho", "pos":Vector3(0.129,-0.040,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.24], "mat":"roca"},
+{"padre":"pecho", "pos":Vector3(0.009,0.110,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.24], "mat":"negro"},
+{"padre":"pecho", "pos":Vector3(-0.115,0.260,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.24], "mat":"roca"},
+{"padre":"pecho", "pos":Vector3(-0.196,0.410,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.24], "mat":"negro"},
+{"padre":"pecho", "pos":Vector3(-0.204,0.560,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.24], "mat":"roca"},
+{"padre":"testa", "pos":Vector3(0.000,0.690,-0.140), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.29], "mat":"rojo"},
+{"padre":"testa", "pos":Vector3(-0.151,0.739,-0.372), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.060899999999999996], "mat":"ascua"},
+{"padre":"testa", "pos":Vector3(0.151,0.739,-0.372), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.060899999999999996], "mat":"ascua"},
+{"padre":"testa", "pos":Vector3(-0.157,0.821,-0.360), "rot":Vector3(0,0,-18), "forma":"caja", "tam":[0.20009999999999997, 0.040600000000000004, 0.09], "mat":"negro"},
+{"padre":"testa", "pos":Vector3(0.157,0.821,-0.360), "rot":Vector3(0,0,18), "forma":"caja", "tam":[0.20009999999999997, 0.040600000000000004, 0.09], "mat":"negro"},
+{"padre":"iz", "pos":Vector3(-0.390,0.330,0.000), "rot":Vector3(0,0,37), "forma":"prisma", "tam":[0.43, 0.85, 0.17], "mat":"rojo"},
+{"padre":"de", "pos":Vector3(0.390,0.330,0.000), "rot":Vector3(0,0,-37), "forma":"prisma", "tam":[0.43, 0.85, 0.17], "mat":"rojo"},
+{"padre":"iz", "pos":Vector3(-0.390,0.190,-0.100), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.065], "mat":"gas"},
+{"padre":"de", "pos":Vector3(0.390,0.190,-0.100), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.065], "mat":"gas"},
+{"padre":"iz", "pos":Vector3(-0.390,0.350,-0.100), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.065], "mat":"gas"},
+{"padre":"de", "pos":Vector3(0.390,0.350,-0.100), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.065], "mat":"gas"},
+{"padre":"iz", "pos":Vector3(-0.390,0.510,-0.100), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.065], "mat":"gas"},
+{"padre":"de", "pos":Vector3(0.390,0.510,-0.100), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.065], "mat":"gas"},
+{"padre":"cola", "pos":Vector3(0.000,0.000,0.320), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.22], "mat":"roca"},
+{"padre":"cola", "pos":Vector3(0.084,0.070,0.569), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.1925], "mat":"negro"},
+{"padre":"cola", "pos":Vector3(0.091,0.140,0.817), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.165], "mat":"roca"},
+{"padre":"cola", "pos":Vector3(0.014,0.210,1.066), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.1375], "mat":"negro"},
+{"padre":"cola", "pos":Vector3(-0.076,0.280,1.314), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.11], "mat":"roca"},
+{"padre":"cola", "pos":Vector3(-0.096,0.350,1.563), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.0825], "mat":"negro"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1, 0)

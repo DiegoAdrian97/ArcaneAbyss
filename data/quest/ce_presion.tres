@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ce_presion_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá dos carneros de tapón"
+count = 2
+type = &"kill"
+target = &"carnero_tapon"
+marker = &"ce_valvula"
+
+[sub_resource type="Resource" id="ce_presion_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Abrí la válvula de alivio"
+type = &"interact"
+target = &"accion_ce_presion"
+marker = &"ce_valvula"
+
+[sub_resource type="Resource" id="ce_presion_aire"]
+script = ExtResource("2_paso")
+id = &"aire"
+text = "Limpiá la entrada del filtro"
+type = &"interact"
+target = &"ce_aire"
+marker = &"ce_filtro"
+
+[sub_resource type="Resource" id="ce_presion_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Isaac"
+type = &"interact"
+target = &"charla_ce_isaac"
+marker = &"isaac"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"isaac"
+region = &"calcinadas"
+level = 73
+steps = Array[ExtResource("2_paso")]([SubResource("ce_presion_guardia"), SubResource("ce_presion_oficio"), SubResource("ce_presion_aire"), SubResource("ce_presion_volver")])
+rewards = {"xp": 22000, "resources": {"oro": 1833}}
+prerequisites = Array[StringName]([&"ce_temblor"])
+id = &"ce_presion"
+display_name = "El precio del calor"
+description = "Eliminá dos carneros en la válvula del noreste. Abrila y desatascá el filtro al sudeste antes de que vuelva a subir la presión."

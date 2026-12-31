@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ce_vuelo_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Patio de Señales"
+type = &"reach"
+target = &"ce_senales"
+marker = &"ce_senales"
+
+[sub_resource type="Resource" id="ce_vuelo_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Recogé la cometa de señales"
+type = &"interact"
+target = &"accion_ce_vuelo"
+marker = &"ce_senales"
+
+[sub_resource type="Resource" id="ce_vuelo_hilo"]
+script = ExtResource("2_paso")
+id = &"hilo"
+text = "Soltá la cometa en el pozo"
+type = &"interact"
+target = &"ce_hilo"
+marker = &"ce_pozos"
+
+[sub_resource type="Resource" id="ce_vuelo_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Iris"
+type = &"interact"
+target = &"charla_ce_iris"
+marker = &"iris"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"iris"
+region = &"calcinadas"
+level = 76
+steps = Array[ExtResource("2_paso")]([SubResource("ce_vuelo_llegar"), SubResource("ce_vuelo_oficio"), SubResource("ce_vuelo_hilo"), SubResource("ce_vuelo_volver")])
+rewards = {"xp": 22000, "resources": {"oro": 1833}}
+prerequisites = Array[StringName]([])
+id = &"ce_vuelo"
+display_name = "El cielo de abajo"
+description = "En el patio del sudoeste buscá la cometa. Alcanzá los pozos del este y soltala en la corriente que baja."

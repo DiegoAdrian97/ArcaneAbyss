@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/corona/caparazon.gd" id="1"]
+
+[node name="torre_latido" type="Node3D"]
+script = ExtResource("1")
+especie = &"torre_latido"
+altura = 1.51
+pulso = 2.36
+paso = [["iz", Vector3(0.0, 0.0, 32.0), 0.0, 1], ["de", Vector3(0.0, 0.0, 32.0), 0.125, 1], ["pecho", "p", Vector3(0.0, 0.06, 0.0), 0.25, 2]]
+poses = [{"iz": Vector3(0.0, 0.0, -71.0)}, {"de": Vector3(0.0, 0.0, 71.0)}, {"e:pecho": Vector3(1.0, 0.52, 1.0)}, {"e:pecho": Vector3(0.87, 1.55, 0.87)}]
+partes = Array[Dictionary]([
+{"padre":"pecho", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.81, 1.47, 0.77], "mat":"roca"},
+{"padre":"pecho", "pos":Vector3(0.000,0.990,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.83, 0.008, 0.73, 8], "mat":"rojo"},
+{"padre":"pecho", "pos":Vector3(0.000,-0.650,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.5226000000000001, 0.67], "mat":"laton"},
+{"padre":"pecho", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.5226000000000001, 0.67], "mat":"laton"},
+{"padre":"pecho", "pos":Vector3(0.000,0.660,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.5226000000000001, 0.67], "mat":"laton"},
+{"padre":"testa", "pos":Vector3(0.000,0.280,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"negro"},
+{"padre":"testa", "pos":Vector3(-0.135,0.324,-0.598), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.0546], "mat":"ascua"},
+{"padre":"testa", "pos":Vector3(0.135,0.324,-0.598), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.0546], "mat":"ascua"},
+{"padre":"testa", "pos":Vector3(-0.140,0.397,-0.588), "rot":Vector3(0,0,-18), "forma":"caja", "tam":[0.1794, 0.0364, 0.09], "mat":"negro"},
+{"padre":"testa", "pos":Vector3(0.140,0.397,-0.588), "rot":Vector3(0,0,18), "forma":"caja", "tam":[0.1794, 0.0364, 0.09], "mat":"negro"},
+{"padre":"iz", "pos":Vector3(-0.610,-0.410,0.000), "rot":Vector3(0,0,-180), "forma":"cono", "tam":[0.25, 0.008, 0.49, 8], "mat":"laton"},
+{"padre":"de", "pos":Vector3(0.610,-0.410,0.000), "rot":Vector3(0,0,180), "forma":"cono", "tam":[0.25, 0.008, 0.49, 8], "mat":"laton"},
+{"padre":"iz", "pos":Vector3(-0.610,-0.010,0.000), "rot":Vector3(0,0,-180), "forma":"cono", "tam":[0.25, 0.008, 0.49, 8], "mat":"laton"},
+{"padre":"de", "pos":Vector3(0.610,-0.010,0.000), "rot":Vector3(0,0,180), "forma":"cono", "tam":[0.25, 0.008, 0.49, 8], "mat":"laton"},
+{"padre":"iz", "pos":Vector3(-0.610,0.390,0.000), "rot":Vector3(0,0,-180), "forma":"cono", "tam":[0.25, 0.008, 0.49, 8], "mat":"laton"},
+{"padre":"de", "pos":Vector3(0.610,0.390,0.000), "rot":Vector3(0,0,180), "forma":"cono", "tam":[0.25, 0.008, 0.49, 8], "mat":"laton"},
+{"padre":"cola", "pos":Vector3(0.000,0.000,0.320), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.21], "mat":"ascua"},
+{"padre":"cola", "pos":Vector3(0.084,0.070,0.557), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.175], "mat":"negro"},
+{"padre":"cola", "pos":Vector3(0.091,0.140,0.795), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.14], "mat":"ascua"},
+{"padre":"cola", "pos":Vector3(0.014,0.210,1.032), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.105], "mat":"negro"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.51, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.51, 0)

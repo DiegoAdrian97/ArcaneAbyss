@@ -537,3 +537,32 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 768…1280, z 768…1280.
 | `ao_patio` | zona | (1472,3520) | La Aduana del Olvido: cinco cuartos, comedor y ventanilla |
 | `dalia` `edgar` `felisa` `omar` `rita` | NPC | `ao_patio` | dan `ao_rastro`, `ao_caja`, `ao_fallo`, `ao_forro`, `ao_surco`; Edgar lee el número en `ao_rastro` (`charla_ao_sello`), Omar y Rita declaran en `ao_fallo` (`charla_ao_testimonio`, marcas `ao_testimonio_omar` y `ao_testimonio_rita`) |
 | `ao_dalia1` `ao_dalia2` `ao_edgar1` `ao_edgar2` `ao_felisa1` `ao_felisa2` `ao_omar1` `ao_omar2` `ao_rita1` `ao_rita2` `ao_mesa1` `ao_mesa2` `ao_mesa3` `ao_mesa4` `ao_mesa5` `ao_olla` `ao_campana` `ao_puerta` `ao_pozo` | spot de rutina | `ao_patio` | |
+
+## La Corona de Escoria (Tierras Calcinadas)
+
+| ID | Tipo | (x,z) | Uso |
+|---|---|---|---|
+| `ce_sonda` | zona | (3392,-2880) | Sismógrafo de Hueso · grillo_sonda, mantis_caldera, perro_pumita |
+| `ce_valvula` | zona | (3648,-3008) | Válvula del Carnero · carnero_tapon, molino_azufre, caracol_toba |
+| `ce_puerta` | zona | (3648,-2880) | Puerta de los Fieles · alabardero_rojo, regente_colada, mascara_escoria |
+| `ce_puente` | zona | (3520,-2752) | Puente de las Cargas · hormiga_clavo, grua_febril |
+| `ce_corona` | zona | (3520,-2880) | La Corona de Escoria ·  |
+| `violeta` | vecino | La Corona de Escoria | `ce_violeta1`, `ce_violeta2`, `ce_temblor`, `accion_ce_temblor`, `charla_ce_violeta` |
+| `isaac` | vecino | La Corona de Escoria | `ce_isaac1`, `ce_isaac2`, `ce_presion`, `accion_ce_presion`, `charla_ce_isaac` |
+| `ada` | vecino | La Corona de Escoria | `ce_ada1`, `ce_ada2`, `ce_salida`, `accion_ce_salida`, `charla_ce_ada` |
+| `silvio` | vecino | La Corona de Escoria | `ce_silvio1`, `ce_silvio2`, `ce_carga`, `accion_ce_carga`, `charla_ce_silvio` |
+| `iris` | vecino | La Corona de Escoria | `ce_iris1`, `ce_iris2`, `ce_vuelo`, `accion_ce_vuelo`, `charla_ce_iris` |
+| `ce_senales` | zona | (3392,-2752) | Patio de Señales · cobra_humo, cometa_carbon |
+| `ce_mina` | zona | (3392,-3008) | Mina de Oro Falso · cabra_pirita, erizo_bomba |
+| `ce_pirita` | interacción | Mina de Oro Falso | Raspá la veta |
+| `ce_chimenea` | zona | (3520,-3008) | Chimenea de Guardia · buitre_yesca |
+| `ce_pulso` | interacción | Chimenea de Guardia | Apoyá la vara |
+| `ce_fosa` | zona | (3520,-2624) | Fosa del Capataz · pala_huerfana |
+| `ce_chapa` | interacción | Fosa del Capataz | Enterrá la chapa |
+| `ce_torre` | zona | (3776,-2880) | Atalaya del Relevo · torre_latido |
+| `ce_corte` | interacción | Atalaya del Relevo | Seccioná la cuerda |
+| `ce_filtro` | zona | (3648,-2752) | Cañaveral de Piedra · junco_basaltico |
+| `ce_aire` | interacción | Cañaveral de Piedra | Limpiá el filtro |
+| `ce_pozos` | zona | (3776,-2752) | Pozos de Vuelo · raya_termica |
+| `ce_hilo` | interacción | Pozos de Vuelo | Soltá la cometa |
+| `ce_alto` | interacción | La Corona | campana a 24 m de altura |
