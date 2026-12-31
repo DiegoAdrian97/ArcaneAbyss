@@ -11,7 +11,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Valle de Ceniza | `valle` | 2 de 8 |
 | Ciudad de las Agujas | `ciudad` | 2 de 8 |
 | Marjal de los Ecos | `marjal` | 2 de 8 |
-| Cordillera de Cristal | `cordillera` | 1 de 8 |
+| Cordillera de Cristal | `cordillera` | 2 de 8 |
 | Desierto de Cristal | `desierto_cristal` | 2 de 8 |
 | Cumbres Eternas | `cumbres_eternas` | 2 de 8 |
 | Pantano de las Almas | `pantano_almas` | 2 de 8 |
@@ -19,7 +19,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Tierras Calcinadas | `calcinadas` | 1 de 8 |
 | Reino Sumergido | `sumergido` | 2 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 2 de 8 |
-| **Total** | | 20 de 88 |
+| **Total** | | 21 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -41,7 +41,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
-| El Hielo Prometido | Cordillera de Cristal | (19, 16), (20, 16), (19, 17), (20, 17) x 768…1280, z 768…1280 | Claude | 2026-12-31 06:50 |
 
 ## Hechas
 
@@ -69,6 +68,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | El Alcázar Repartido | Archipiélago Celestial | 2026-12-31 | 824b38d | bloque (16…17, 25…26), x 0…512, z 3072…3584 → px 546…614, 853…921 |
 | Punta de Rieles | Ciudad de las Agujas | 2026-12-31 | 92f5398 | bloque (18…19, 22…23), x 512…1024, z 2304…2816 → px 614…683, 751…819 |
 | Los Señuelos | Marjal de los Ecos | 2026-12-31 | 6551c0ee | bloque (10…11, 16…17), x −1536…−1024, z 768…1280 → px 341…410, 546…614 |
+| El Hielo Prometido | Cordillera de Cristal | 2026-12-31 | 7db42f2f | bloque (19…20, 16…17), x 768…1280, z 768…1280 → px 648…717, 546…614 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -222,3 +222,12 @@ Pueblo del Marjal de los Ecos, bloque de 2 × 2 sectores. En el pantano el eco c
 - Misiones: `sn1_luz_de_enfrente`, `sn2_cuarenta_anillos`, `sn3_noche_del_reclamo` (cadena, con decisión) y `sns1_una_cana`, `sns2_que_pique_algo`.
 - Mecánica: reclamo. Lo pintado de ocre llama la atención y nunca pega; pega donde el piso ondula de verde agua.
 - Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: anguila de viruta, bote emboscado, cangrejo cepillo, carpa cuchara, carpincho de tablón, coipo formón, escopeta zancuda, ganso de trapo, garza plana, juncal andante, martín plomada, mosquito barreno, nasa hambrienta, pato señuelo, perro cobrador, rana trompo, reclamo ronco, tortuga tocón, trofeo ofendido, vecino sin pintar.
+
+## El Hielo Prometido
+Pueblo de cortadores de hielo de la Cordillera, bloque de 2 × 2 sectores. Hace treinta y un veranos prometieron cien barras por año para los chicos con fiebre del lazareto del bajo. La fiebre terminó hace treinta. Telésforo, el carrero, se enteró por una carta y no se animó a decirlo: vio al pueblo contento de servir para algo, inventó las firmas de los recibos y tiró el hielo en un barranco, donde el frío apretado se puso de pie. En la tranquera acampa hace un mes Bautista, uno de aquellos chicos, que vino a dar las gracias y no se anima a entrar. Al final se elige si la última carga vuelve a la laguna o si se hace helado para los chicos que crecieron.
+
+- Lugares: el pueblo con su muelle de carga, la oficina de tres paredes y el puesto de helados; la Nevera Grande; el Corte; la Tranquera Abierta; el Lazareto del Bajo; el Monte de Aserrín; la Mesa Helada, servida hace diecinueve años; el Termómetro Mayor; la Parada del Carrero y el Barranco de los Cajones.
+- Vecinos: Ildefonsa (capataza de corte), Rómulo (remitos), Hipólita (sorbetera), Telésforo (carrero), Bautista (el chico que se curó).
+- Misiones: `hp1_cien_barras`, `hp2_el_remito`, `hp3_fiebre_terminada` (cadena, con decisión) y `hps1_mil_doscientos_postres`, `hps2_una_cucharita`.
+- Mecánica: helada. El piso se escarcha por turnos y se descongela por turnos; cuando cruje, solo pega lo que sigue blanco. Lo mojado es seguro.
+- Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: abejorro granizo, alce serrador, armiño de aserrín, barquillo zancudo, bolsa de fiebre, budín temblón, carro hielero, dama de compresas, flamenco termómetro, foca barril, frasco de tos, glotón granizado, langostino pica, mamut nevera, narval punzón, oso escarchero, pangolín rallador, pingüino sifón, repartidor vacío, sorbetera loca.
