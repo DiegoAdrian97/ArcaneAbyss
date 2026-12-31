@@ -2722,3 +2722,190 @@ func ai_aduana() -> void:
 	cofre(premio(2), -2, -1)
 	brillo(0, -3, 2.5, 2, 8)
 	zona_mision("ai_aduana", "Aduana del Último Peso", 17)
+
+# Las Salinas del Llanto. Los piletones se asientan planos sobre el terreno.
+func _salinar(dx: float, dz: float, h: float, size: Vector3, mat: String, ang := 0.0) -> void:
+	var at := _en(dx, dz)
+	var parte := kit.block(size, mat)
+	parte.rotation.z = ang
+	kit.add(root, parte, at.x, at.y, 0, h, "Salinar")
+
+func _era(dx: float, dz: float, seca: bool) -> void:
+	for lado in [-1, 1]:
+		_salinar(dx+lado*2.1, dz, 0.24, Vector3(0.22, 0.52, 4.4), "piedra_rustica")
+		_salinar(dx, dz+lado*2.1, 0.24, Vector3(4, 0.52, 0.22), "piedra_rustica")
+	_salinar(dx, dz, 0.13, Vector3(4, 0.22, 4), "marmol_aguja" if seca else "cristal")
+	if seca:
+		for i in 4:
+			_salinar(dx, dz, 0.24+i*0.16, Vector3(2.9-i*0.72, 0.18, 2.6-i*0.7), "marmol_aguja")
+
+func _casa_cal(dx: float, dz: float, ang: float) -> void:
+	var c := Node3D.new()
+	for lado: float in [-1.0, 1.0]:
+		c.add_child(kit.block(Vector3(0.36, 3, 4.8), "revoque", Vector3(lado*2.5, 1.38, 0)), true)
+		c.add_child(kit.block(Vector3(1.5, 3, 0.33), "revoque", Vector3(lado*1.7, 1.38, -2.21)), true)
+		c.add_child(kit.block(Vector3(0.18, 2.35, 0.43), "madera_viga", Vector3(lado, 1.16, -2.27)), true)
+		c.add_child(kit.block(Vector3(0.17, 3.1, 0.17), "madera_viga", Vector3(lado*2, 1.4, -3.7)), true)
+	c.add_child(kit.block(Vector3(5, 3, 0.3), "revoque", Vector3(0,1.38,2.3)), true)
+	c.add_child(kit.block(Vector3(5.9, 0.3, 5.4), "madera_tabla", Vector3(0,3,0)), true)
+	c.add_child(kit.block(Vector3(4.4, 0.1, 1.7), "tela", Vector3(0,2.8,-3.1)), true)
+	c.add_child(kit.block(Vector3(4, 0.64, 0.9), "madera_viga", Vector3(0,0.31,1.51)), true)
+	var at := _en(dx,dz)
+	kit.add(root,c,at.x,at.y,ang,0,"CasaDeCal")
+	_sin_pasto(dx,dz,4)
+
+func sl_eras() -> void:
+	giro = 0.0
+	for i in 6:
+		_era(i%3*6-6, -5-floori(i/3.0)*6, i%2 == 0)
+	_salinar(-10, -6, 1.5, Vector3(0.2, 3.2, 0.2), "madera_viga", 0.38)
+	inscripcion("tablilla", 3, 2, "Eras de la Costra", "Primer corte para el pueblo. Segundo para la venta. Lo que queda abajo no se prueba.")
+	manada("sl_rastrillo_ciego", ["rastrillo_ciego"], 1, -6, 7, 3)
+	manada("sl_ostra_huerfana", ["ostra_huerfana"], 1, 7, 5, 3)
+	manada("sl_alfiler_rojo", ["alfiler_rojo"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_sl_grano", "accion_sl_grano", "herramientas", "Llená la pala con sal de la era", 0, -2, "Al probar el grano recordás el día en que aprendiste a silbar.")
+	zona_mision("sl_eras", "Eras de la Costra", 17)
+
+func sl_noria() -> void:
+	giro = 0.0
+	for i in 12:
+		var ang := TAU*i/12
+		_salinar(3.5*cos(ang), -6, 4+3.5*sin(ang), Vector3(0.8, 1.2, 0.92), "madera_tabla", ang)
+		if i < 6:
+			_salinar(0, -6, 4, Vector3(7, 0.19, 0.2), "bronce", ang)
+	_salinar(0, -6, 4, Vector3(0.48, 0.48, 4), "hierro")
+	for lado in [-1, 1]:
+		_salinar(0, -6+lado*1.4, 2, Vector3(0.45, 4.2, 0.45), "madera_viga")
+		_salinar(lado*5, -6, 0.5, Vector3(8, 1, 0.4), "piedra_rustica")
+	inscripcion("tablilla", 3, 2, "Noria de Agua Dulce", "No bebas de la tercera canaleta. El agua conoce tu nombre.")
+	manada("sl_noria_sedienta", ["noria_sedienta"], 1, -6, 7, 3)
+	manada("sl_cantaro_mudo", ["cantaro_mudo"], 1, 7, 5, 3)
+	manada("sl_sifon_vivo", ["sifon_vivo"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_sl_cauce", "accion_sl_cauce", "herramientas", "Desviá el agua al cauce viejo", 0, -2, "Bajo el musgo aparece la frase «una pena por casa, ni una alegría más».")
+	zona_mision("sl_noria", "Noria de Agua Dulce", 17)
+
+func sl_altar() -> void:
+	giro = 0.0
+	for i in 7:
+		var ang := PI*i/6
+		pon("columna_coral", 8*cos(ang), -4-7*sin(ang), ang, 0.9+0.2*sin(ang))
+	for i in 3:
+		_salinar(0, -7, i*0.36+0.18, Vector3(7-i*1.7, 0.36, 5-i), "marmol_aguja")
+	pon("ofrenda_mar", 0, -7, 0, 1, 1.08)
+	inscripcion("tablilla", 3, 2, "Altar de las Pupilas", "Las lágrimas de alegría se devuelven sin abrir.")
+	manada("sl_recaudador_lagrimas", ["recaudador_lagrimas"], 1, -6, 7, 3)
+	manada("sl_madre_salmuera", ["madre_salmuera"], 1, 7, 5, 3)
+	manada("sl_pez_exvoto", ["pez_exvoto"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_sl_deuda", "accion_sl_deuda", "herramientas", "Partí la vasija del tributo", 0, -2, "La vasija suelta un sollozo y después cientos de carcajadas.")
+	zona_mision("sl_altar", "Altar de las Pupilas", 17)
+
+func sl_loza() -> void:
+	giro = 0.0
+	for i in 3:
+		var bx := i*6-6
+		_salinar(bx, -7, 1.25, Vector3(4, 2.5, 3.5), "ladrillo_oscuro")
+		_salinar(bx, -7, 3.6, Vector3(1.1, 3, 1.1), "revoque")
+		_salinar(bx, -5.2, 0.73, Vector3(1.7, 1.46, 0.15), "obsidiana")
+		brillo(bx, -4.8, 1, 2, 4, Color("66ccff"))
+		humo(bx, -7, 5.2, 15, 1.0)
+	inscripcion("tablilla", 3, 2, "Horno del Azul", "El azul se saca del fuego cuando la arcilla suena como un vaso.")
+	manada("sl_salamanquesa_azul", ["salamanquesa_azul"], 1, -6, 7, 3)
+	manada("sl_caracola_tono", ["caracola_tono"], 1, 7, 5, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_sl_tono", "accion_sl_tono", "herramientas", "Afiná la fuente de loza", 0, -2, "La fuente devuelve una nota grave. A lo lejos responde una cuchara.")
+	zona_mision("sl_loza", "Horno del Azul", 17)
+
+func sl_salinas() -> void:
+	giro = 0.0
+	for i in 3:
+		_casa_cal(-11+i*11, -15, PI)
+	_casa_cal(-14, 5, -PI/2)
+	_casa_cal(14, 5, PI/2)
+	_era(0, 12, true)
+	pon("ofrenda_mar", 0, 0)
+	for lado in [-1, 1]:
+		pon("columna_coral", 4*lado, -5, 0, 0.6)
+		brillo(4*lado, -5, 2.3, 3, 9, Color("ffa955"))
+	inscripcion("tablilla", 3, 2, "Las Salinas del Llanto", "Un puñado por día, una pena por casa y la pala siempre mirando al mar.")
+	_punto("sl_salma1", 3.3, 7.3)
+	_punto("sl_salma2", 2.0, 4.4)
+	_vecino("salma", 3.3, 7.3)
+	_punto("sl_dario1", 8.0, -0.8)
+	_punto("sl_dario2", 4.8, -0.5)
+	_vecino("dario", 8.0, -0.8)
+	_punto("sl_irene1", 1.7, -7.8)
+	_punto("sl_irene2", 1.0, -4.7)
+	_vecino("irene", 1.7, -7.8)
+	_punto("sl_milo1", -6.9, -4.0)
+	_punto("sl_milo2", -4.1, -2.4)
+	_vecino("milo", -6.9, -4.0)
+	_punto("sl_yara1", -5.9, 5.4)
+	_punto("sl_yara2", -3.5, 3.2)
+	_vecino("yara", -5.9, 5.4)
+	zona_mision("sl_salinas", "Las Salinas del Llanto", 22)
+
+func sl_dedal() -> void:
+	giro = 0.0
+	for i in 3:
+		var bx := i*7-7
+		for lado in [-1,1]:
+			_salinar(bx+lado*2, -7, 1.7, Vector3(0.19, 3.5, 0.19), "bronce")
+		_salinar(bx, -7, 3.2, Vector3(5.5, 0.16, 3.8), "tela", (i-1)*0.16)
+		_salinar(bx, -7, 0.5, Vector3(4.2, 1, 1.5), "madera_tabla")
+		_salinar(bx, -7, 1.8, Vector3(0.09, 1.6, 0.09), "hierro")
+		_salinar(bx, -7, 2.46, Vector3(2.5, 0.12, 0.12), "bronce", 0.19)
+	inscripcion("tablilla", 3, 2, "Mercado del Dedal", "Remate al caer la tarde. Las prendas bordadas se entregan a quien reconozca el punto.")
+	manada("sl_ermitanio_dedal", ["ermitanio_dedal"], 1, -6, 7, 3)
+	manada("sl_pepino_marfil", ["pepino_marfil"], 1, 7, 5, 3)
+	manada("sl_estrella_manca", ["estrella_manca"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_sl_dedal", "accion_sl_dedal", "herramientas", "Recuperá el dedal de la balanza", 0, -2, "El interior de la plata conserva una hebra de lana verde.")
+	zona_mision("sl_dedal", "Mercado del Dedal", 17)
+
+func sl_escuela() -> void:
+	giro = 0.0
+	_salinar(0, -10, 2.1, Vector3(13, 4.2, 0.46), "revoque")
+	_salinar(0, -9.7, 2.4, Vector3(5, 2.5, 0.08), "obsidiana")
+	for i in 6:
+		_salinar(i%3*4-4, -7+floori(i/3.0)*3, 0.41, Vector3(2.7, 0.82, 0.9), "madera_tabla")
+	inscripcion("tablilla", 3, 2, "Escuela de Cal", "Escribí tu pena con tiza. El viento del este la corrige.")
+	manada("sl_pez_lagrima", ["pez_lagrima"], 1, -6, 7, 3)
+	manada("sl_manta_de_cal", ["manta_de_cal"], 1, 7, 5, 3)
+	manada("sl_esponja_fiebre", ["esponja_fiebre"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	zona_mision("sl_escuela", "Escuela de Cal", 17)
+
+func sl_coro() -> void:
+	giro = 0.0
+	for i in 9:
+		pon("columna_coral", i*2-8, -7, 0, 0.55+0.15*absf(i-4))
+		_salinar(i*2-8, -6, 1.5, Vector3(0.7, 3+sin(i), 0.44), "bronce")
+	pon("estatua_guardian", 0, -10, PI)
+	inscripcion("tablilla", 3, 2, "Coro de los Pólipos", "Cada columna canta el nombre de una familia que ya pagó.")
+	manada("sl_basilica_coral", ["basilica_coral"], 1, -6, 7, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	zona_mision("sl_coro", "Coro de los Pólipos", 17)
+
+func sl_cuentas() -> void:
+	giro = 0.0
+	_casa_cal(-9, -7, PI)
+	for i in 12:
+		var a := TAU*i/12
+		_salinar(3+cos(a)*4, -7+sin(a)*4, 0.52, Vector3(0.52, 1.04, 0.52), "marmol_aguja")
+	_salinar(3, -7, 1.47, Vector3(0.25, 3.5, 0.25), "bronce", 0.32)
+	inscripcion("tablilla", 3, 2, "Lonja del Minuto", "El sol le da cuerda al reloj. El bogavante pasa a cobrar.")
+	manada("sl_garrafa_perlas", ["garrafa_perlas"], 1, -6, 7, 3)
+	manada("sl_bogavante_reloj", ["bogavante_reloj"], 1, 7, 5, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	zona_mision("sl_cuentas", "Lonja del Minuto", 17)

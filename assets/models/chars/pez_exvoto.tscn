@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/salinas/cuerpo_salino.gd" id="1"]
+
+[node name="pez_exvoto" type="Node3D"]
+script = ExtResource("1")
+especie = &"pez_exvoto"
+altura_nucleo = 1.06
+respiracion = 2.15
+piezas = Array[Dictionary]([
+{"padre":"nucleo", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.46, 0.6], "mat":"plata"},
+{"padre":"izq", "pos":Vector3(-0.550,0.000,0.000), "rot":Vector3(69,0,24), "forma":"prisma", "tam":[0.62, 0.35, 0.07], "mat":"coral"},
+{"padre":"der", "pos":Vector3(0.550,0.000,0.000), "rot":Vector3(69,0,-24), "forma":"prisma", "tam":[0.62, 0.35, 0.07], "mat":"coral"},
+{"padre":"nucleo", "pos":Vector3(0.000,0.340,0.000), "rot":Vector3(0,0,0), "forma":"prisma", "tam":[0.13, 0.35, 0.47], "mat":"cal"},
+{"padre":"nucleo", "pos":Vector3(0.000,0.000,0.540), "rot":Vector3(-90,0,0), "forma":"prisma", "tam":[0.13, 0.73, 0.45], "mat":"nacar"},
+{"padre":"nucleo", "pos":Vector3(0.000,-0.330,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.12480000000000001, 0.16], "mat":"sol"},
+{"padre":"nucleo", "pos":Vector3(0.000,0.000,-0.410), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.085], "mat":"agua"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.06, -0.47)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.06, 0)

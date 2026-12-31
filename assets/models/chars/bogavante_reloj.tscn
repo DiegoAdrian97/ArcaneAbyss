@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/salinas/cuerpo_salino.gd" id="1"]
+
+[node name="bogavante_reloj" type="Node3D"]
+script = ExtResource("1")
+especie = &"bogavante_reloj"
+altura_nucleo = 0.51
+respiracion = 2.96
+piezas = Array[Dictionary]([
+{"padre":"nucleo", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(90,0,0), "forma":"capsula", "tam":[0.24, 1.09], "mat":"arcilla"},
+{"padre":"izq", "pos":Vector3(-0.280,-0.220,-0.220), "rot":Vector3(0,0,36), "forma":"caja", "tam":[0.47, 0.09, 0.09], "mat":"coral"},
+{"padre":"der", "pos":Vector3(0.280,-0.220,-0.220), "rot":Vector3(0,0,-36), "forma":"caja", "tam":[0.47, 0.09, 0.09], "mat":"coral"},
+{"padre":"izq", "pos":Vector3(-0.280,-0.220,-0.030), "rot":Vector3(0,0,36), "forma":"caja", "tam":[0.47, 0.09, 0.09], "mat":"coral"},
+{"padre":"der", "pos":Vector3(0.280,-0.220,-0.030), "rot":Vector3(0,0,-36), "forma":"caja", "tam":[0.47, 0.09, 0.09], "mat":"coral"},
+{"padre":"izq", "pos":Vector3(-0.280,-0.220,0.160), "rot":Vector3(0,0,36), "forma":"caja", "tam":[0.47, 0.09, 0.09], "mat":"coral"},
+{"padre":"der", "pos":Vector3(0.280,-0.220,0.160), "rot":Vector3(0,0,-36), "forma":"caja", "tam":[0.47, 0.09, 0.09], "mat":"coral"},
+{"padre":"izq", "pos":Vector3(-0.280,-0.220,0.350), "rot":Vector3(0,0,36), "forma":"caja", "tam":[0.47, 0.09, 0.09], "mat":"coral"},
+{"padre":"der", "pos":Vector3(0.280,-0.220,0.350), "rot":Vector3(0,0,-36), "forma":"caja", "tam":[0.47, 0.09, 0.09], "mat":"coral"},
+{"padre":"nucleo", "pos":Vector3(0.000,0.230,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.22619999999999998, 0.29], "mat":"plata"},
+{"padre":"izq", "pos":Vector3(-0.440,0.000,-0.580), "rot":Vector3(64,0,-34), "forma":"prisma", "tam":[0.31, 0.66, 0.19], "mat":"coral"},
+{"padre":"der", "pos":Vector3(0.440,0.000,-0.580), "rot":Vector3(64,0,34), "forma":"prisma", "tam":[0.31, 0.66, 0.19], "mat":"coral"},
+{"padre":"izq", "pos":Vector3(-0.250,0.210,-0.310), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.082], "mat":"sol"},
+{"padre":"der", "pos":Vector3(0.250,0.210,-0.310), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.082], "mat":"sol"},
+{"padre":"nucleo", "pos":Vector3(0.000,0.000,-0.410), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.085], "mat":"agua"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.51, -0.47)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.51, 0)

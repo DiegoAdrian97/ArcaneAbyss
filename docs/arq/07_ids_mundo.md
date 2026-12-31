@@ -261,3 +261,22 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 | `ai_velamen` | zona | (3115,4309) | Patio del Viento · gaviota_clavos, cometa_jarcia, vela_despierta |
 | `ai_osario` | zona | (3200,4309) | Costillar de Naves · carena_hueso |
 | `ai_aduana` | zona | (3285,4309) | Aduana del Último Peso · cajon_naufrago, boya_funebre |
+
+## Las Salinas del Llanto (Reino Sumergido)
+
+| ID | Tipo | (x,z) | Uso |
+|---|---|---|---|
+| `sl_eras` | zona | (-3797,3627) | Eras de la Costra · rastrillo_ciego, ostra_huerfana, alfiler_rojo |
+| `sl_noria` | zona | (-3712,3627) | Noria de Agua Dulce · noria_sedienta, cantaro_mudo, sifon_vivo |
+| `sl_altar` | zona | (-3627,3627) | Altar de las Pupilas · recaudador_lagrimas, madre_salmuera, pez_exvoto |
+| `sl_loza` | zona | (-3797,3712) | Horno del Azul · salamanquesa_azul, caracola_tono |
+| `sl_salinas` | zona | (-3712,3712) | Las Salinas del Llanto ·  |
+| `salma` | vecino | salinas | `sl_salma1`, `sl_salma2`, `sl_grano`, `accion_sl_grano`, `charla_sl_salma` |
+| `dario` | vecino | salinas | `sl_dario1`, `sl_dario2`, `sl_cauce`, `accion_sl_cauce`, `charla_sl_dario` |
+| `irene` | vecino | salinas | `sl_irene1`, `sl_irene2`, `sl_deuda`, `accion_sl_deuda`, `charla_sl_irene` |
+| `milo` | vecino | salinas | `sl_milo1`, `sl_milo2`, `sl_tono`, `accion_sl_tono`, `charla_sl_milo` |
+| `yara` | vecino | salinas | `sl_yara1`, `sl_yara2`, `sl_dedal`, `accion_sl_dedal`, `charla_sl_yara` |
+| `sl_dedal` | zona | (-3627,3712) | Mercado del Dedal · ermitanio_dedal, pepino_marfil, estrella_manca |
+| `sl_escuela` | zona | (-3797,3797) | Escuela de Cal · pez_lagrima, manta_de_cal, esponja_fiebre |
+| `sl_coro` | zona | (-3712,3797) | Coro de los Pólipos · basilica_coral |
+| `sl_cuentas` | zona | (-3627,3797) | Lonja del Minuto · garrafa_perlas, bogavante_reloj |

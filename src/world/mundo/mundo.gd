@@ -83,6 +83,16 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "ai_velamen", "x": 3115, "z": 4309, "b": "dimension_vacio", "r": 17, "y": 30.4},
 	{"t": "ai_osario", "x": 3200, "z": 4309, "b": "dimension_vacio", "r": 17, "y": 21.6},
 	{"t": "ai_aduana", "x": 3285, "z": 4309, "b": "dimension_vacio", "r": 17, "y": 19.6},
+	# Las Salinas del Llanto (1, 27)
+	{"t": "sl_eras", "x": -3797, "z": 3627, "b": "sumergido", "r": 17, "y": 7.7},
+	{"t": "sl_noria", "x": -3712, "z": 3627, "b": "sumergido", "r": 17, "y": 5.9},
+	{"t": "sl_altar", "x": -3627, "z": 3627, "b": "sumergido", "r": 17, "y": 4.3},
+	{"t": "sl_loza", "x": -3797, "z": 3712, "b": "sumergido", "r": 17, "y": 7.1},
+	{"t": "sl_salinas", "x": -3712, "z": 3712, "b": "sumergido", "r": 22, "y": 4.4},
+	{"t": "sl_dedal", "x": -3627, "z": 3712, "b": "sumergido", "r": 17, "y": 3.1},
+	{"t": "sl_escuela", "x": -3797, "z": 3797, "b": "sumergido", "r": 17, "y": 7.2},
+	{"t": "sl_coro", "x": -3712, "z": 3797, "b": "sumergido", "r": 17, "y": 4.2},
+	{"t": "sl_cuentas", "x": -3627, "z": 3797, "b": "sumergido", "r": 17, "y": 3.1},
 ]
 
 static var _datos: MundoData

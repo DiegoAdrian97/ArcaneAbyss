@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Irene", "text": "Hoy no cobro. Hoy lloro por mi cuenta.", "options": [{"text": "Rompí la vasija.", "next": "fin", "conditions": [{"type": "quest_step", "id": "sl_deuda", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "sl_deuda"}], "effects": []}, {"text": "¿Vos juntabas el tributo?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Irene", "text": "Yo juntaba las penas en una vasija. El pueblo podía dormir y a mí me quedaba trabajo. El recaudador cambió el trato a escondidas. Ahora se lleva hasta la risa.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "sl_deuda"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Irene", "text": "En el altar al noreste vencé al recaudador y a la Madre de la salmuera. Rompé la vasija. Si oís mi voz, dejala salir.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "sl_deuda"}], "effects": [{"type": "quest_start", "id": "sl_deuda"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Irene", "text": "Por primera vez lloré sin que alguien me contara las gotas. A la salida oí reír a la hija de Darío. Con eso me alcanza.", "options": [{"text": "Guardate la risa.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_sl_irene", "value": "interact"}]}]}])
+id = &"dlg_irene"
+display_name = "Irene"

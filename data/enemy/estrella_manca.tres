@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"estrella_manca"
+display_name = "Estrella manca"
+scene_path = "res://assets/models/chars/estrella_manca.tscn"
+description = "Le creció una mano de nácar donde le faltaba el quinto brazo."
+archetype = &"guardian"
+base_hp = 164.0
+base_damage = 11.0
+base_xp = 91.0
+armor = 12.0
+resists = Dictionary[StringName, float]({&"hielo": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 4.1
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_guardian"
+attacks = Array[Dictionary]([{"id": &"sl_garfio_de_nacar", "shape": &"marea", "frentes": [[0.0, 0.0, 72.0, 1.7, 0.0], [0.0, 0.0, 144.0, 1.7, 2.0]], "kind": &"melee", "anim": &"attack_a", "range": 2.9, "windup": 0.53, "recover": 0.59, "cooldown": 2.2, "damage_mult": 0.94, "element": &"fisico", "knockback": 4}, {"id": &"sl_estrella_partida", "shape": &"marea", "frentes": [[0.0, 0.0, 0.0, 3.0, 0.0], [0.0, 0.0, 72.0, 3.0, 2.0], [0.0, 0.0, 144.0, 3.0, 4.0], [2.0, -2.0, -45.0, 2.0, 7.0]], "kind": &"area", "anim": &"attack_b", "range": 11.5, "windup": 0.92, "recover": 0.95, "cooldown": 8.0, "damage_mult": 0.63, "element": &"fisico", "knockback": 4}])

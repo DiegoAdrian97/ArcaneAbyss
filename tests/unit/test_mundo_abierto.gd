@@ -279,7 +279,8 @@ func test_costra_negra() -> void:
 func _hallados(s: Node, barrio: String) -> Dictionary:
 	var found := {}
 	var sectors: Dictionary[Vector2i, bool] = {}
-	var barrios := {"astillero": ["ai_grada", "ai_anclaje", "ai_puente", "ai_rosa", "ai_astillero", "ai_campana", "ai_velamen", "ai_osario", "ai_aduana"],
+	var barrios := {"salinas": ["sl_eras", "sl_noria", "sl_altar", "sl_loza", "sl_salinas", "sl_dedal", "sl_escuela", "sl_coro", "sl_cuentas"],
+		"astillero": ["ai_grada", "ai_anclaje", "ai_puente", "ai_rosa", "ai_astillero", "ai_campana", "ai_velamen", "ai_osario", "ai_aduana"],
 		"alud": ["aldea_callados", "villa_enterrada", "campanario_callado", "lengua_alud", "corral_lana", "plaza_munecos", "la_cordada", "dientes_hielo", "aliento_alud"],
 		"eco": ["posta_eco", "carro_eco", "torre_eco", "archivo_eco", "prensa_eco", "apiario_eco", "corral_eco", "duelo_eco", "relevo_eco", "tribunal_eco"],
 		"turbal": ["aldea_turberos", "cortaderos_turba", "relicario_turba", "nido_cirios", "pozo_vejigas", "zanja_anguilas", "juncal_tejedores"],
@@ -364,4 +365,24 @@ func test_astillero_inverso() -> void:
 	eq(maniobras.size(), 40, "planes de ataque distintos")
 	_vecinos_y_misiones(found, ["lidia", "remo", "sila", "nadir", "maura"],
 		[&"ai_quilla", &"ai_lastre", &"ai_rol", &"ai_rumbo", &"ai_aire"])
+	s.free()
+
+
+func test_salinas_del_llanto() -> void:
+	var s := _armar(-3712, 3712)
+	var found := _hallados(s, "salinas")
+	var maniobras := {}
+	for id: StringName in [&"rastrillo_ciego", &"ostra_huerfana", &"alfiler_rojo", &"noria_sedienta", &"cantaro_mudo",
+			&"sifon_vivo", &"recaudador_lagrimas", &"madre_salmuera", &"pez_exvoto", &"salamanquesa_azul",
+			&"caracola_tono", &"ermitanio_dedal", &"pepino_marfil", &"estrella_manca", &"pez_lagrima",
+			&"manta_de_cal", &"esponja_fiebre", &"basilica_coral", &"garrafa_perlas", &"bogavante_reloj"]:
+		ok(found.has(id), "falta la criatura %s" % id)
+		var ficha := Database.get_def(&"enemy", id) as EnemyDefinition
+		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "cuerpo propio")
+		for ataque: Dictionary in ficha.attacks:
+			eq(ataque.shape, &"marea", "maniobra de las salinas")
+			maniobras[str(ataque.frentes)] = true
+	eq(maniobras.size(), 40, "planes de ataque distintos")
+	_vecinos_y_misiones(found, ["salma", "dario", "irene", "milo", "yara"],
+		[&"sl_grano", &"sl_cauce", &"sl_deuda", &"sl_tono", &"sl_dedal"])
 	s.free()

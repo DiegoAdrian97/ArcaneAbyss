@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Salma", "text": "Probá un grano y decime si a vos también te sabe a pera.", "options": [{"text": "La sal me hizo acordar a algo.", "next": "fin", "conditions": [{"type": "quest_step", "id": "sl_grano", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "sl_grano"}], "effects": []}, {"text": "¿Cuándo empezaste a palear?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Salma", "text": "Entré a la era con doce años. Mi abuela me pagaba en puñados de sal, uno por día. Guardé el primero bajo la lengua hasta llegar a casa. Me hizo un agujero que todavía tengo.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "sl_grano"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Salma", "text": "El rastrillo del noroeste encontró una capa dulce debajo de la costra. Sacalo de la era y traeme una palada sin mezclar.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "sl_grano"}], "effects": [{"type": "quest_start", "id": "sl_grano"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Salma", "text": "Son lágrimas de alegría. Darío juró que la noria sólo sacaba agua del pozo. Andá a preguntarle.", "options": [{"text": "Voy a buscar a Darío.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_sl_salma", "value": "interact"}]}]}])
+id = &"dlg_salma"
+display_name = "Salma"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Darío", "text": "Si el agua sube cantando, soltá el balde.", "options": [{"text": "Leí la compuerta.", "next": "fin", "conditions": [{"type": "quest_step", "id": "sl_cauce", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "sl_cauce"}], "effects": []}, {"text": "¿Quién abrió el canal?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Darío", "text": "Abrí otro canal cuando mi hija nació sin poder llorar. Saqué tres gotas de la piedra y se las di. La oí por primera vez esa misma noche. Ahora todos los chicos del pueblo se están quedando secos.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "sl_cauce"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Darío", "text": "La noria del norte se soltó del eje. Detenela y devolvé el agua al cauce viejo. Fijate qué lleva escrito la compuerta.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "sl_cauce"}], "effects": [{"type": "quest_start", "id": "sl_cauce"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Darío", "text": "Es el tributo del altar. No sabía leer entonces. Irene conoce al que venía a cobrarlo.", "options": [{"text": "Iré a verla.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_sl_dario", "value": "interact"}]}]}])
+id = &"dlg_dario"
+display_name = "Darío"

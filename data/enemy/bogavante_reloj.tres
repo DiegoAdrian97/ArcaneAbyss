@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"bogavante_reloj"
+display_name = "Bogavante de las horas"
+scene_path = "res://assets/models/chars/bogavante_reloj.tscn"
+description = "Da la hora con la pinza chica y la cobra con la grande."
+archetype = &"guardian"
+base_hp = 140.0
+base_damage = 13.0
+base_xp = 97.0
+armor = 12.0
+resists = Dictionary[StringName, float]({&"hielo": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 4.4
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_guardian"
+attacks = Array[Dictionary]([{"id": &"sl_minutero_de_roca", "shape": &"marea", "frentes": [[0.0, 0.0, 90.0, 1.5, 0.0], [0.0, 0.0, 0.0, 2.0, 4.0]], "kind": &"melee", "anim": &"attack_a", "range": 2.9, "windup": 0.53, "recover": 0.59, "cooldown": 2.2, "damage_mult": 0.94, "element": &"electricidad", "knockback": 5}, {"id": &"sl_hora_del_salitre", "shape": &"marea", "frentes": [[0.0, 0.0, 30.0, 3.0, 0.0], [0.0, 0.0, 60.0, 3.0, 2.0], [0.0, 0.0, 90.0, 3.0, 4.0], [0.0, 0.0, 120.0, 3.0, 6.0], [0.0, 0.0, 150.0, 3.0, 8.0], [0.0, 0.0, 0.0, 3.0, 10.0]], "kind": &"area", "anim": &"attack_b", "range": 11.5, "windup": 0.92, "recover": 0.95, "cooldown": 10.0, "damage_mult": 0.5, "element": &"electricidad", "knockback": 5}])

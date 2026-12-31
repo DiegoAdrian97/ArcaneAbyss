@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/salinas/cuerpo_salino.gd" id="1"]
+
+[node name="sifon_vivo" type="Node3D"]
+script = ExtResource("1")
+especie = &"sifon_vivo"
+altura_nucleo = 0.9
+respiracion = 1.94
+piezas = Array[Dictionary]([
+{"padre":"nucleo", "pos":Vector3(0.420,0.350,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"plata"},
+{"padre":"nucleo", "pos":Vector3(0.378,0.081,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"azul"},
+{"padre":"nucleo", "pos":Vector3(0.262,-0.135,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"plata"},
+{"padre":"nucleo", "pos":Vector3(0.093,-0.254,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"azul"},
+{"padre":"nucleo", "pos":Vector3(-0.093,-0.254,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"plata"},
+{"padre":"nucleo", "pos":Vector3(-0.262,-0.135,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"azul"},
+{"padre":"nucleo", "pos":Vector3(-0.378,0.081,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"plata"},
+{"padre":"nucleo", "pos":Vector3(-0.420,0.350,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"azul"},
+{"padre":"izq", "pos":Vector3(-0.420,0.480,0.000), "rot":Vector3(-39,0,0), "forma":"cono", "tam":[0.13, 0.32, 0.42, 10], "mat":"musgo"},
+{"padre":"der", "pos":Vector3(0.420,0.480,0.000), "rot":Vector3(-39,0,0), "forma":"cono", "tam":[0.13, 0.32, 0.42, 10], "mat":"musgo"},
+{"padre":"nucleo", "pos":Vector3(0.000,-0.370,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.13260000000000002, 0.17], "mat":"agua"},
+{"padre":"nucleo", "pos":Vector3(0.000,0.000,-0.410), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.085], "mat":"agua"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.9, -0.47)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.9, 0)

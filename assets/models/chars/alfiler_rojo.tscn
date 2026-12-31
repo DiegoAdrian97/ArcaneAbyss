@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/salinas/cuerpo_salino.gd" id="1"]
+
+[node name="alfiler_rojo" type="Node3D"]
+script = ExtResource("1")
+especie = &"alfiler_rojo"
+altura_nucleo = 1.07
+respiracion = 1.72
+piezas = Array[Dictionary]([
+{"padre":"nucleo", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,180), "forma":"cono", "tam":[0.127, 0.008, 1.68, 8], "mat":"coral"},
+{"padre":"nucleo", "pos":Vector3(0.000,0.700,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.1638, 0.21], "mat":"arcilla"},
+{"padre":"izq", "pos":Vector3(-0.260,-0.100,0.000), "rot":Vector3(0,0,0), "forma":"prisma", "tam":[0.48, 0.13, 0.08], "mat":"plata"},
+{"padre":"der", "pos":Vector3(0.260,-0.100,0.000), "rot":Vector3(0,0,0), "forma":"prisma", "tam":[0.48, 0.13, 0.08], "mat":"plata"},
+{"padre":"izq", "pos":Vector3(-0.260,0.060,0.000), "rot":Vector3(0,0,-14), "forma":"prisma", "tam":[0.48, 0.13, 0.08], "mat":"plata"},
+{"padre":"der", "pos":Vector3(0.260,0.060,0.000), "rot":Vector3(0,0,14), "forma":"prisma", "tam":[0.48, 0.13, 0.08], "mat":"plata"},
+{"padre":"izq", "pos":Vector3(-0.260,0.220,0.000), "rot":Vector3(0,0,-28), "forma":"prisma", "tam":[0.48, 0.13, 0.08], "mat":"plata"},
+{"padre":"der", "pos":Vector3(0.260,0.220,0.000), "rot":Vector3(0,0,28), "forma":"prisma", "tam":[0.48, 0.13, 0.08], "mat":"plata"},
+{"padre":"izq", "pos":Vector3(-0.260,0.380,0.000), "rot":Vector3(0,0,-42), "forma":"prisma", "tam":[0.48, 0.13, 0.08], "mat":"plata"},
+{"padre":"der", "pos":Vector3(0.260,0.380,0.000), "rot":Vector3(0,0,42), "forma":"prisma", "tam":[0.48, 0.13, 0.08], "mat":"plata"},
+{"padre":"nucleo", "pos":Vector3(0.000,0.000,-0.410), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.085], "mat":"agua"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.07, -0.47)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.07, 0)

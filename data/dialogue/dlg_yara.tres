@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Yara", "text": "No cierres el puño. La sal corta el hilo.", "options": [{"text": "Acá tenés el dedal.", "next": "fin", "conditions": [{"type": "quest_step", "id": "sl_dedal", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "sl_dedal"}], "effects": []}, {"text": "¿Cómo perdiste el dedal?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Yara", "text": "Mi madre dejó el dedal en prenda para comprarme un pasaje. Yo me bajé antes de que largaran amarras. Nunca le dije que no sabía nadar.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "sl_dedal"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Yara", "text": "Al este, en el mercado, un ermitaño se adueñó del dedal. Sacalo de la balanza y traeme la prenda antes de que la rematen.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "sl_dedal"}], "effects": [{"type": "quest_start", "id": "sl_dedal"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Yara", "text": "Mirá cómo me baila en el pulgar. Qué manos grandes tenía mi madre. Voy a bordar su nombre en el salvavidas.", "options": [{"text": "Que no se pierda.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_sl_yara", "value": "interact"}]}]}])
+id = &"dlg_yara"
+display_name = "Yara"
