@@ -31,9 +31,8 @@ func _run() -> void:
 	# El santuario de la otra región, sin pantalla de carga.
 	var back := player.global_position
 	await clear_around(player.global_position, 60.0) # en plena pelea el santuario no atiende, y cruzando puede haberse sumado alguien
-	await calm(60.0)
 	await teleport(back) # peleando pudo cruzarse
-	await calm(60.0)
+	await calm()
 	GameSession.world.shrines[&"ciudad/plaza"] = 1
 	for n: Node in get_tree().get_nodes_in_group(&"interactable"):
 		if n is Shrine and Region.id_of(n) == &"ciudad":

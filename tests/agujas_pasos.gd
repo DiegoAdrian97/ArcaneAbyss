@@ -132,9 +132,15 @@ func _all() -> void:
 
 	await _ask(&"ines", &"a12_ferro", "¿Quién manda en el fortín?", "Yo me ocupo.")
 	await teleport(zone("fortin_desertores") + Vector3(-6, 0.4, 0))
-	await frames(120)
-	var boss := enemies(&"capitan_ferro", zone("fortin_desertores"), 40.0)
-	check(not boss.is_empty(), "Ferro está en el fortín", step_id(&"a12_ferro"))
+	var boss: Array = []
+	var waited := 0
+	while boss.is_empty() and waited < 600: # su modelo se carga recién al llegar
+		await frames(30)
+		waited += 30
+		boss = enemies(&"capitan_ferro", zone("fortin_desertores"), 40.0)
+	print("      Ferro tardó %d cuadros" % waited)
+	check(not boss.is_empty(), "Ferro está en el fortín", "%s, enemigos %d, cerca %s" % [step_id(&"a12_ferro"),
+		get_tree().get_node_count_in_group(&"enemies"), foes_at(zone("fortin_desertores"), 60.0)])
 	if not boss.is_empty():
 		var ferro := boss[0] as Boss
 		ferro.start_fight(player.combatant)

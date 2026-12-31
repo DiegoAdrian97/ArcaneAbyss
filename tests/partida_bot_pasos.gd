@@ -5,6 +5,9 @@ extends Node
 
 const SLOT := 1
 const NEAR := 9.0
+## Los mismos dados en cada corrida: una falla se busca con la misma cripta y los mismos golpes. Lo que depende
+## del reloj (cargas en hilo) puede variar igual; otras criptas las recorre cripta_semillas.
+const SEMILLA := 7
 
 var player: Player:
 	get:
@@ -20,6 +23,9 @@ func _ready() -> void:
 	SettingsService.set(&"path", "user://test/settings.cfg")
 	SaveService.dir = "user://test/saves_bot"
 	SaveService.delete(SLOT)
+	seed(SEMILLA)
+	CombatResolver.rng.seed = SEMILLA
+	print("semilla ", SEMILLA)
 	_run.call_deferred()
 
 
@@ -89,7 +95,20 @@ func done_step(q: StringName, step: String) -> bool:
 
 func frames(n: int) -> void:
 	for i in n:
+		_wait_models()
 		await get_tree().physics_frame
+
+
+## Con --fixed-fps el juego corre más rápido que el reloj, pero los modelos se cargan en hilo: un enemigo tardaba
+## en aparecer muchos más cuadros que jugando. Mientras falte alguno, el cuadro lo espera (con tope).
+func _wait_models() -> void:
+	var left := 10
+	for path: String in Streaming._asked:
+		if Streaming._held.has(path):
+			continue
+		while left > 0 and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			OS.delay_msec(5)
+			left -= 1
 
 
 func press(bit: int, held: int = 2) -> void:
@@ -266,6 +285,8 @@ func use(node: Interactable, what: String) -> bool:
 				await walk_path(route(player.global_position, node.global_position), 0.9)
 		if flat_dist(player.global_position, node.global_position) > 2.6: # un vecino que va caminando
 			await walk_line(node.global_position, 1.6, 4.0)
+		if node is Shrine or node is Portal: # en pleno combate no atienden
+			await calm()
 		center = node.global_position + Vector3.UP * minf(node.use_size.y * 0.5, 0.8)
 		face(center)
 		await frames(3)
@@ -334,14 +355,18 @@ func foes_at(at: Vector3, radius: float) -> Array:
 ## Ataca con el arma hasta que el enemigo muera.
 func kill(e: Enemy, seconds: float = 40.0) -> bool:
 	var ticks := 0
+	var stuck := 0
 	while is_instance_valid(e) and not e.is_dead() and ticks < seconds * 60:
 		if player.dead:
 			return false
 		var at := e.global_position
 		if flat_dist(player.global_position, at) > 2.0:
-			if flat_dist(player.global_position, at) > 14.0 or absf(at.y - player.global_position.y) > 1.5:
+			if flat_dist(player.global_position, at) > 14.0 or absf(at.y - player.global_position.y) > 1.5 or stuck > 3:
 				await teleport(route(player.global_position, at)[-1] if route(player.global_position, at).size() > 0 else at)
+				stuck = 0
+			var was := player.global_position
 			await walk_line(at, 1.7, 0.5)
+			stuck = stuck + 1 if flat_dist(player.global_position, was) < 0.3 else 0 # una pared o el marco de una puerta
 			ticks += 30
 		if not is_instance_valid(e):
 			break
@@ -413,6 +438,12 @@ func loaded() -> void:
 		if not SceneRouter.busy and player:
 			break
 		await get_tree().process_frame
+	World.current.rng.seed = SEMILLA
+	# Las emboscadas y los jefes errantes caen al azar encima de cualquier paso; el resto del ciclo sigue andando.
+	if World.current.continent:
+		var cycles := World.current.continent.get_node(^"Ciclos")
+		cycles.set(&"event_wait", INF)
+		(cycles.get(&"rng") as RandomNumberGenerator).seed = SEMILLA
 	await frames(20)
 	# La navmesh se sincroniza en otro hilo; sin ventana el juego corre más rápido que eso.
 	var map := player.get_world_3d().navigation_map
@@ -646,14 +677,26 @@ func clear_around(at: Vector3, radius: float) -> void:
 			await kill(e)
 
 
-## Portales y santuarios no se usan en pleno combate, y alguno puede llegar mientras se espera.
-func calm(radius: float) -> void:
+## Espera a salir del combate peleando con quien lo mantiene (los mismos que cuenta World.enemy_engaged) y vuelve al lugar.
+## A los que patrullan no los busca: pueden estar detrás de una reja.
+func calm() -> void:
+	var from := player.global_position
 	for i in 900:
 		if not GameSession.in_combat:
-			break
+			return
 		if i % 60 == 59:
-			await clear_around(player.global_position, radius)
+			for e: Variant in enemies(&"", player.global_position, World.AGGRO_RANGE):
+				if is_instance_valid(e) and _engaged(e):
+					await kill(e)
+			if player.global_position.distance_to(from) > 1.0:
+				await teleport(from)
 		await frames(1)
+	print("      sigue el combate: ", foes_at(player.global_position, 40.0))
+
+
+func _engaged(e: Enemy) -> bool:
+	return e.state in [&"persecucion", &"ataque", &"recuperacion"] and (e.global_position.distance_to(player.global_position) < World.CLOSE_RANGE
+		or EnemyFx.clear_line(player.get_world_3d(), player.eye_position(), e.combatant.aim_point()))
 
 
 func pick_up(kind: StringName) -> void:
@@ -841,7 +884,6 @@ func m4_m5() -> void:
 	await reach(Q, "cripta_fractura")
 	await clear_around(pos_of("cripta_portal"), 20.0)
 	await frames(400)
-	await calm(20.0)
 	await use(interactable("cripta_portal"), "entrar a la cripta")
 	var fighting := GameSession.in_combat
 	await frames(10)
@@ -862,7 +904,6 @@ func m4_m5() -> void:
 	var there := dungeon.room_at(rest.global_position)
 	await to_room(dungeon.room_at(rest.global_position))
 	await clear_around(rest.global_position, 7.0)
-	await calm(8.0) # algún invocado que nos siguió desde otra sala
 	if dungeon.room_at(player.global_position) != there: # persiguiendo a un enemigo el bot salta por la navmesh, que cruza las rejas cerradas
 		await teleport(room_center(there))
 	await use(rest, "santuario de la cripta")
@@ -943,7 +984,6 @@ func boss_fight() -> void:
 	check(dungeon.get("_seals").is_empty(), "la arena se abre al ganar")
 	await frames(400)
 	var portal := dungeon_node(func(n: Node) -> bool: return n is Portal) as Interactable
-	await calm(20.0)
 	await use(portal, "portal de salida")
 	var fighting := GameSession.in_combat
 	await frames(10)
