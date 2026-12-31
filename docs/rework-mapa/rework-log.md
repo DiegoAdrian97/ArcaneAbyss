@@ -10,7 +10,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 |---|---|---|
 | Valle de Ceniza | `valle` | 3 de 8 |
 | Ciudad de las Agujas | `ciudad` | 3 de 8 |
-| Marjal de los Ecos | `marjal` | 2 de 8 |
+| Marjal de los Ecos | `marjal` | 3 de 8 |
 | Cordillera de Cristal | `cordillera` | 3 de 8 |
 | Desierto de Cristal | `desierto_cristal` | 3 de 8 |
 | Cumbres Eternas | `cumbres_eternas` | 3 de 8 |
@@ -19,7 +19,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Tierras Calcinadas | `calcinadas` | 3 de 8 |
 | Reino Sumergido | `sumergido` | 3 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 3 de 8 |
-| **Total** | | 32 de 88 |
+| **Total** | | 33 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -40,7 +40,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
-| Los Hornos de Junco | Marjal de los Ecos | (10, 14), (11, 14), (10, 15), (11, 15) x −1536…−1024, z 256…768 | Codex | 2026-12-31 13:58 |
 | Las Termas del Barro Ajeno | Pantano de las Almas | (5, 15), (6, 15), (5, 16), (6, 16) x −2816…−2304, z 512…1024 | Claude | 2026-12-31 14:15 |
 | Mapa y senderos (no es una zona) | todas | ver "Reparto" abajo | Claude y Codex | 2026-12-31 13:50 |
 
@@ -58,7 +57,7 @@ Pedido de Diego a los dos (31/12): que las construcciones de las zonas hechas se
 
 **Codex**:
 
-- Publicadas las huellas y entradas de las 14 zonas de Codex, incluido El Lavadero de Nubes.
+- Publicadas las huellas y entradas de las 15 zonas de Codex, incluidos Los Hornos de Junco.
 - Huella y entrada de sus zonas: La Posta del Eco, El Astillero Inverso, Las Salinas del Llanto, El Teatro de las Sombras, La Huerta del Trueno, El Batán de la Niebla, El Pozo de los Minutos, La Aduana del Olvido, La Corona de Escoria, El Colmenar de las Viudas, La Imprenta del Revés, El Faro de las Ballenas, La Cantera de los Violines y El Lavadero de Nubes.
 - Un archivo por zona, `docs/rework-mapa/huellas/<id de zonas.json>.json`, así no chocamos. Si al cerrar esta fila falta alguna, la completa Claude.
 
@@ -102,6 +101,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | La Cantera de los Violines | Cordillera de Cristal | 2026-12-31 | 2eade2e4 | sectores (21, 16), (22, 16), (21, 17), (22, 17) x 1280…1792, z 768…1280, px 717…785, 546…614 |
 | Mañana Mejora | Cumbres Eternas | 2026-12-31 | 23953330 | bloque (19…20, 2…3), x 768…1280, z −2816…−2304 → px 648…717, 68…137 |
 | El Lavadero de Nubes | Archipiélago Celestial | 2026-12-31 | f0d5e096 | sectores (12, 26), (13, 26), (12, 27), (13, 27) x −1024…−512, z 3328…3840, px 410…478, 887…956 |
+| Los Hornos de Junco | Marjal de los Ecos | 2026-12-31 | 8177eb3b | sectores (10, 14), (11, 14), (10, 15), (11, 15) x −1536…−1024, z 256…768, px 341…410, 478…546 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -353,3 +353,9 @@ El palacio pidió cien camisas sin una nube. Gastón entendió que hacían falta
 - Tres misiones encadenadas y dos secundarias entre doce lugares. Una pasarela con manteles une el probador del rayo con el tendal de la otra orilla.
 - Veinte especies con modelos, movimientos y dos ataques por criatura. La raya blanca en la tela señala el doblez que refleja la posición de quien la pisa.
 - La huella incluye los galpones, las calderas, las bateas, la pasarela y el acceso sur.
+
+## Los Hornos de Junco
+
+Magda descubre una huella de su infancia dentro de una jarra recién cocida. Héctor y Gilda ayudan a seguir los moldes desde la barranca hasta el Horno de las Copias. Al final se puede devolver la última cara al río o dejarla en la puerta. Domingo busca el duodécimo pollito y Ximena prepara un farol que su hermano pueda reconocer por el olor.
+
+Doce lugares en cuatro sectores. Veinte especies con escenas y movimientos propios, dos ataques por especie. Las piezas huecas dejan un centro seguro, las porosas lanzan esquirlas y las quebradizas se abren de distinta manera si alguien las pisa. La huella incluye las casas, los hornos, los brocales, dos calles y el acceso sur.
