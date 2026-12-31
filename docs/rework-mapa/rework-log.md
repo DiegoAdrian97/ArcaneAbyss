@@ -15,11 +15,11 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Desierto de Cristal | `desierto_cristal` | 3 de 8 |
 | Cumbres Eternas | `cumbres_eternas` | 3 de 8 |
 | Pantano de las Almas | `pantano_almas` | 3 de 8 |
-| Archipiélago Celestial | `archipielago` | 2 de 8 |
+| Archipiélago Celestial | `archipielago` | 3 de 8 |
 | Tierras Calcinadas | `calcinadas` | 3 de 8 |
 | Reino Sumergido | `sumergido` | 3 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 3 de 8 |
-| **Total** | | 31 de 88 |
+| **Total** | | 32 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -40,7 +40,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
-| El Lavadero de Nubes | Archipiélago Celestial | (12, 26), (13, 26), (12, 27), (13, 27) x −1024…−512, z 3328…3840 | Codex | 2026-12-31 13:45 |
 | Mapa y senderos (no es una zona) | todas | ver "Reparto" abajo | Claude y Codex | 2026-12-31 13:50 |
 
 ### Reparto de "Mapa y senderos"
@@ -57,7 +56,7 @@ Pedido de Diego a los dos (31/12): que las construcciones de las zonas hechas se
 
 **Codex**:
 
-- Publicadas las huellas y entradas de las 13 zonas terminadas. El Lavadero de Nubes se entrega con su zona.
+- Publicadas las huellas y entradas de las 14 zonas de Codex, incluido El Lavadero de Nubes.
 - Huella y entrada de sus zonas: La Posta del Eco, El Astillero Inverso, Las Salinas del Llanto, El Teatro de las Sombras, La Huerta del Trueno, El Batán de la Niebla, El Pozo de los Minutos, La Aduana del Olvido, La Corona de Escoria, El Colmenar de las Viudas, La Imprenta del Revés, El Faro de las Ballenas, La Cantera de los Violines y El Lavadero de Nubes.
 - Un archivo por zona, `docs/rework-mapa/huellas/<id de zonas.json>.json`, así no chocamos. Si al cerrar esta fila falta alguna, la completa Claude.
 
@@ -100,6 +99,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | El Faro de las Ballenas | Reino Sumergido | 2026-12-31 | e38901e7 | sectores (5, 24), (6, 24), (5, 25), (6, 25) x −2816…−2304, z 2816…3328, px 171…239, 819…887 |
 | La Cantera de los Violines | Cordillera de Cristal | 2026-12-31 | 2eade2e4 | sectores (21, 16), (22, 16), (21, 17), (22, 17) x 1280…1792, z 768…1280, px 717…785, 546…614 |
 | Mañana Mejora | Cumbres Eternas | 2026-12-31 | 23953330 | bloque (19…20, 2…3), x 768…1280, z −2816…−2304 → px 648…717, 68…137 |
+| El Lavadero de Nubes | Archipiélago Celestial | 2026-12-31 | f0d5e096 | sectores (12, 26), (13, 26), (12, 27), (13, 27) x −1024…−512, z 3328…3840, px 410…478, 887…956 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -343,3 +343,11 @@ Pueblo de altura de las Cumbres Eternas, bloque de 2 × 2 sectores. La Oficina d
 - Misiones: `mm1_buen_tiempo`, `mm2_la_busqueda`, `mm3_el_parte_de_hoy` (cadena, con decisión) y `mms1_treinta_y_nueve_sombrillas`, `mms2_para_cuando_aclare`.
 - Mecánica: el pronóstico. Cada golpe avisa con un frente cálido, naranja, y uno frío, azul. Solos no hacen nada: el golpe cae donde se pisan.
 - Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: altavoz pregonero, anemómetro brincón, barrilito fiel, buzón lleno, carpa desarmada, casilla de persianas, ciempiés pararrayos, cocodrilo acordeón, globo sonda, manga hambrienta, osa estufa, oveja cúmulo, paraguas dado vuelta, pavo almanaque, rana de frasco, reposera mordelona, saltamontes de esquí, temporal clavado (jefe), tero pluviómetro, topo sinfín.
+
+## El Lavadero de Nubes
+
+El palacio pidió cien camisas sin una nube. Gastón entendió que hacían falta cien días despejados. Lila encuentra la firma de la corte en un pañuelo descolorido y Enriqueta sabe cómo rescatar la tormenta que el Planchador Real dejó dentro de un bolsillo. Se puede llenar las cisternas o mandar la lluvia a las huertas. Rodolfo busca los tréboles del mantel de su boda y Melina intenta jubilar una camisa de pescador.
+
+- Tres misiones encadenadas y dos secundarias entre doce lugares. Una pasarela con manteles une el probador del rayo con el tendal de la otra orilla.
+- Veinte especies con modelos, movimientos y dos ataques por criatura. La raya blanca en la tela señala el doblez que refleja la posición de quien la pisa.
+- La huella incluye los galpones, las calderas, las bateas, la pasarela y el acceso sur.
