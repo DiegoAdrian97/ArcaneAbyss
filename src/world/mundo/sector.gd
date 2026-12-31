@@ -266,8 +266,12 @@ static func armar(d: MundoData, k: Vector2i) -> Sector:
 		s.add_child(aves_lv)
 	var veg := Vegetation.new()
 	veg.name = "Vegetation"
-	veg.data = _flora(d, t, k, c, kit)
+	var senda := _senda(k, Vector2(c.x - M, c.z - M), T, 1.0)[0]
+	veg.data = _flora(d, t, k, c, kit, senda)
 	s.add_child(veg)
+	for i in senda.size(): # recién ahora: la flora se reparte mirando el pasto de antes
+		if senda[i] > 0:
+			t.grass[i] = mini(t.grass[i], 255 - senda[i])
 	var grass := GrassField.new()
 	grass.name = "GrassField"
 	s.add_child(grass)
@@ -314,6 +318,28 @@ static func relieve(d: MundoData, k: Vector2i) -> PackedFloat32Array:
 			out[z * T + x] += _ruido.get_noise_2d(c.x - M + x, c.z - M + z) * 0.28
 	return out
 
+## Cuánto sendero (255 = pleno) y con qué capa hay en `n` x `n` muestras, una cada `paso` metros desde `o`.
+static func _senda(k: Vector2i, o: Vector2, n: int, paso: float) -> Array[PackedByteArray]:
+	const PLENO := 1.6
+	const FIN := 4.6
+	var cuanto := PackedByteArray()
+	var capa := PackedByteArray()
+	cuanto.resize(n * n)
+	capa.resize(n * n)
+	for tramo: Array in MundoData.senderos.get(k, []):
+		var a: Vector2 = tramo[1]
+		var b: Vector2 = tramo[2]
+		var lo := ((a.min(b) - o - Vector2.ONE * FIN) / paso).ceil().max(Vector2.ZERO)
+		var hi := ((a.max(b) - o + Vector2.ONE * FIN) / paso).floor().min(Vector2.ONE * (n - 1))
+		for z in range(int(lo.y), int(hi.y) + 1):
+			for x in range(int(lo.x), int(hi.x) + 1):
+				var at := o + Vector2(x, z) * paso
+				var v := roundi(255.0 * (1.0 - smoothstep(PLENO, FIN, at.distance_to(Geometry2D.get_closest_point_to_segment(at, a, b)))))
+				if v > cuanto[z * n + x]:
+					cuanto[z * n + x] = v
+					capa[z * n + x] = tramo[0]
+	return [cuanto, capa]
+
 static func _suelo(d: MundoData, k: Vector2i, c: Vector3, id: StringName) -> TerrainData:
 	var t := TerrainData.new()
 	t.size = T
@@ -331,6 +357,11 @@ static func _suelo(d: MundoData, k: Vector2i, c: Vector3, id: StringName) -> Ter
 		uses[ids[i] & 15] += mix[i] / 2
 	var order := range(16)
 	order.sort_custom(func(a: int, b: int) -> bool: return uses[a] > uses[b])
+	var sendas := _senda(k, Vector2(c.x - M - 3.5, c.z - M - 3.5), SRC, MundoData.PASO)
+	for i in sendas[0].size(): # la capa del sendero entra siempre, aunque sea en lugar de la menos usada
+		if sendas[0][i] > 0 and order.find(int(sendas[1][i])) > 7:
+			order.erase(int(sendas[1][i]))
+			order.insert(6, int(sendas[1][i]))
 	var slot := PackedInt32Array()
 	slot.resize(16)
 	slot.fill(-1)
@@ -358,6 +389,11 @@ static func _suelo(d: MundoData, k: Vector2i, c: Vector3, id: StringName) -> Ter
 			maps[b >> 2][i * 4 + (b & 3)] = part
 		elif a >= 0:
 			maps[a >> 2][i * 4 + (a & 3)] = 255
+		var s := sendas[0][i]
+		if s > 0:
+			var suya := slot[sendas[1][i]]
+			for m in 8:
+				maps[m >> 2][i * 4 + (m & 3)] = maps[m >> 2][i * 4 + (m & 3)] * (255 - s) / 255 + (s if m == suya else 0)
 	t.control_a = ImageTexture.create_from_image(Image.create_from_data(SRC, SRC, false, Image.FORMAT_RGBA8, maps[0]))
 	t.control_b = ImageTexture.create_from_image(Image.create_from_data(SRC, SRC, false, Image.FORMAT_RGBA8, maps[1]))
 	t.control_rect = Rect2(Vector2(c.x, c.z) - Vector2.ONE * (M + 5.5), Vector2.ONE * SRC * 4.0)
@@ -374,11 +410,12 @@ static func _suelo(d: MundoData, k: Vector2i, c: Vector3, id: StringName) -> Ter
 	var tint := PackedByteArray()
 	var kind := PackedByteArray()
 	var big_mix := _imagen(d.mezcla, wide, 70).get_data()
+	sendas = _senda(k, Vector2(c.x - M - 7.5, c.z - M - 7.5), 70, MundoData.PASO)
 	for i in big.size():
 		var v := big[i]
-		var col := (PALETA[v >> 4] as Color).lerp(PALETA[v & 15], big_mix[i] / 510.0)
+		var col := (PALETA[v >> 4] as Color).lerp(PALETA[v & 15], big_mix[i] / 510.0).lerp(PALETA[sendas[1][i]], sendas[0][i] / 255.0)
 		tint.append_array(PackedByteArray([mini(255, roundi(col.r / 0.29 * 127.0)), mini(255, roundi(col.g / 0.29 * 127.0)), mini(255, roundi(col.b / 0.165 * 127.0))]))
-		kind.append([0, 0, 0, 0, 0, 1, 0, 1, 3, 3, 1, 0, 1, 0, 0, 1][v >> 4])
+		kind.append([0, 0, 0, 0, 0, 1, 0, 1, 3, 3, 1, 0, 1, 0, 0, 1][sendas[1][i] if sendas[0][i] > 127 else v >> 4])
 	var rgb := Image.create_from_data(70, 70, false, Image.FORMAT_RGB8, tint)
 	t.tint = _fina(rgb, Image.INTERPOLATE_BILINEAR)
 	t.surface = _fina(Image.create_from_data(70, 70, false, Image.FORMAT_L8, kind), Image.INTERPOLATE_NEAREST)
@@ -458,7 +495,7 @@ static func _mojar(d: MundoData, t: TerrainData, c: Vector3) -> void:
 
 # --- Flora ---
 
-static func _flora(d: MundoData, t: TerrainData, k: Vector2i, c: Vector3, kit: RegionKit) -> VegData:
+static func _flora(d: MundoData, t: TerrainData, k: Vector2i, c: Vector3, kit: RegionKit, senda: PackedByteArray) -> VegData:
 	var out := VegData.new()
 	out.variada = true
 	var lists: Dictionary = kit.veg
@@ -466,7 +503,9 @@ static func _flora(d: MundoData, t: TerrainData, k: Vector2i, c: Vector3, kit: R
 	rng.seed = hash([k, 5])
 	var solid := not t.solid.is_empty()
 	var put := func(species: String, x: float, z: float, y: float, scale: float) -> void:
-		(lists.get_or_add(species, []) as Array).append_array([x, y, z, rng.randf() * TAU, scale])
+		var turn := rng.randf() * TAU # se sortea igual: lo que queda afuera del sendero no cambia de lugar
+		if senda[t.index_at(x, z)] == 0:
+			(lists.get_or_add(species, []) as Array).append_array([x, y, z, turn, scale])
 	var claros: Array[Vector3] = [] # x, z, radio de cada lugar: adentro no crece nada suelto
 	for dz in range(-1, 2):
 		for dx in range(-1, 2):

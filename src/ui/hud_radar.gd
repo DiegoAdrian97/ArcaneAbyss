@@ -47,6 +47,7 @@ func collect() -> void:
 		for def in Continent.built():
 			var path := "res://assets/regions/%s/%s.png" % [def.id, "mapa" if def.id == &"abismo" else "mapa_borde"]
 			_sheets[def.id] = load(path) if ResourceLoader.exists(path) else null
+		_sheets[&"trazos"] = load("res://assets/regions/continente/trazos.png") # caminos y construcciones, encima de todo
 	for n: Node in get_tree().get_nodes_in_group(&"interactable"):
 		if n is Shrine:
 			marks.append({"node": n, "kind": &"santuario"})
@@ -90,7 +91,7 @@ func _draw() -> void:
 	for id: StringName in _sheets:
 		if _sheets[id] == null:
 			continue
-		var whole := id == &"continente"
+		var whole := id in [&"continente", &"trazos"]
 		if (id == &"abismo") != (p.global_position.y > Continent.SKY):
 			continue
 		var o := Vector3(MundoData.X0, 0, MundoData.Z0) + Vector3(1, 0, 1) * MundoData.LADO * 0.5 if whole else Continent.origin_of(id)
@@ -110,7 +111,7 @@ func _draw() -> void:
 			for at: Vector2 in piece:
 				uvs.append(((at - mid).rotated(-turn) / scale_ + off) / (half * 2.0) + Vector2(0.5, 0.5))
 			if not Geometry2D.triangulate_polygon(piece).is_empty():
-				draw_colored_polygon(piece, Color(0.68, 0.66, 0.64) if id == &"abismo" else Color(0.42, 0.41, 0.4), uvs, _sheets[id])
+				draw_colored_polygon(piece, Color(0.68, 0.66, 0.64) if id == &"abismo" else Color(0.62, 0.61, 0.6) if id == &"trazos" else Color(0.42, 0.41, 0.4), uvs, _sheets[id])
 	for r: Rect2 in _rooms:
 		var quad := PackedVector2Array()
 		for corner: Vector2 in [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]:

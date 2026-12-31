@@ -1,15 +1,13 @@
-extends SceneTree
+extends Node
 ## Vuelca las piezas grandes de cada lugar de Mundo.FIJOS, tal como las arma el juego, a un JSON que lee huellas.py.
-## Uso: godot --headless --path . -s res://tools/mundo/huellas.gd -- salida.json
+## Uso: godot --headless --path . res://tools/mundo/huellas.tscn -- salida.json
 
-func _initialize() -> void:
-	_volcar.call_deferred()
-
-func _volcar() -> void:
+func _ready() -> void:
 	var out := {}
 	var d := Mundo.datos()
 	var suelos := {}
 	for p: Dictionary in Mundo.FIJOS:
+		print(p.t)
 		var k := Mundo.clave(p.x, p.z)
 		var c := Mundo.centro(k)
 		if not suelos.has(k):
@@ -27,7 +25,7 @@ func _volcar() -> void:
 	f.store_string(JSON.stringify(out))
 	f.close()
 	print("huellas: %d lugares" % out.size())
-	quit()
+	get_tree().quit()
 
 ## [clase, nombre, x, z, ancho, alto, fondo, rumbo, base sobre el suelo]: "s" = choca, "m" = se ve.
 func _piezas(n: Node, up: Transform3D, c: Vector3, kit: RegionKit, rows: Array) -> void:

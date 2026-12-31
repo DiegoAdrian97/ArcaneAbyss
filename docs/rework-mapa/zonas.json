@@ -5,8 +5,10 @@
   "region": "pantano_almas",
   "fecha": "2026-12-31",
   "commit": "8d6c76d",
-  "dibujar": false,
-  "nota": "Ya marcada en mapa-base.png (cuadrado rojo y nombre).",
+  "etiqueta_px": [
+   241,
+   529
+  ],
   "poligono_mundo": [
    [
     -2048,

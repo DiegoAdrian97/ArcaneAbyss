@@ -44,6 +44,7 @@ var _aloft := false
 func _init() -> void:
 	name = "lienzo"
 	clip_contents = true
+	texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS # de lejos, los senderos finos no se cortan
 	focus_mode = FOCUS_ALL
 	focus_entered.connect(queue_redraw)
 	focus_exited.connect(queue_redraw)
@@ -64,6 +65,8 @@ func _ready() -> void:
 			if (def.id == &"abismo") != _aloft:
 				continue
 			_sheet(def.id, Rect2(def.origin.x - def.half, def.origin.z - def.half, def.half * 2.0, def.half * 2.0))
+		if not _aloft: # caminos y construcciones: tools/mundo/senderos.py
+			_sheets.append([load("res://assets/regions/continente/trazos.png"), LAND])
 	refresh()
 
 func _sheet(id: String, area: Rect2) -> void:
