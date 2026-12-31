@@ -11,7 +11,7 @@ level_max = 32
 music = &"montana"
 ambience_day = Array[StringName]([&"montana"])
 ambience_night = Array[StringName]([&"montana"])
-enemies = Array[Dictionary]([{
+enemies = Array[Dictionary]([{"id": "polilla_resina", "weight": 0.64}, {"id": "cortador_veta", "weight": 0.64}, {"id": "mula_traste", "weight": 0.64}, {"id": "liron_caja", "weight": 0.64}, {"id": "cabra_voluta", "weight": 0.64}, {"id": "espejo_sierra", "weight": 0.64}, {"id": "duende_bisagra", "weight": 0.64}, {
 "id": "acechador_hielo",
 "weight": 3.0
 }, {

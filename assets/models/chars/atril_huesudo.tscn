@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/violines/talla.gd" id="1"]
+
+[node name="atril_huesudo" type="Node3D"]
+script = ExtResource("1")
+especie = &"atril_huesudo"
+altura = 0.914
+pulso = 1.90
+paso = [["pecho", Vector3(0.0, 0.0, 18.0), 0.0, 1], ["iz", Vector3(8.0, 0.0, 0.0), 0.125, 1], ["de", Vector3(-8.0, 0.0, 0.0), 0.25, 1]]
+poses = [{"pecho": Vector3(-44.0, 0.0, 18.0)}, {"pecho": Vector3(68.0, 0.0, -23.0), "p:pecho": Vector3(0.0, 0.0, -0.32)}, {"iz": Vector3(0.0, -62.0, 0.0)}, {"iz": Vector3(0.0, 96.0, 0.0), "de": Vector3(0.0, -42.0, 0.0)}]
+partes = Array[Dictionary]([
+{"padre":"pecho", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.108, 1.52, 0.108], "mat":"acero"},
+{"padre":"iz", "pos":Vector3(-0.269,-0.672,-0.167), "rot":Vector3(0,29,25), "forma":"caja", "tam":[0.696, 0.074, 0.093], "mat":"marfil"},
+{"padre":"de", "pos":Vector3(0.269,-0.672,-0.167), "rot":Vector3(0,-29,-25), "forma":"caja", "tam":[0.696, 0.074, 0.093], "mat":"marfil"},
+{"padre":"iz", "pos":Vector3(-0.269,-0.672,0.031), "rot":Vector3(0,-2,25), "forma":"caja", "tam":[0.696, 0.074, 0.093], "mat":"marfil"},
+{"padre":"de", "pos":Vector3(0.269,-0.672,0.031), "rot":Vector3(0,2,-25), "forma":"caja", "tam":[0.696, 0.074, 0.093], "mat":"marfil"},
+{"padre":"iz", "pos":Vector3(-0.269,-0.672,0.229), "rot":Vector3(0,-33,25), "forma":"caja", "tam":[0.696, 0.074, 0.093], "mat":"marfil"},
+{"padre":"de", "pos":Vector3(0.269,-0.672,0.229), "rot":Vector3(0,33,-25), "forma":"caja", "tam":[0.696, 0.074, 0.093], "mat":"marfil"},
+{"padre":"pecho", "pos":Vector3(0.000,0.410,-0.120), "rot":Vector3(-17,0,0), "forma":"caja", "tam":[1.13, 0.77, 0.083], "mat":"ebano"},
+{"padre":"iz", "pos":Vector3(-0.242,0.441,-0.224), "rot":Vector3(-17,0,-6), "forma":"caja", "tam":[0.469, 0.618, 0.034], "mat":"marfil"},
+{"padre":"de", "pos":Vector3(0.242,0.441,-0.224), "rot":Vector3(-17,0,6), "forma":"caja", "tam":[0.469, 0.618, 0.034], "mat":"marfil"},
+{"padre":"iz", "pos":Vector3(-0.241,0.558,-0.260), "rot":Vector3(0,0,-6), "forma":"caja", "tam":[0.362, 0.017, 0.02], "mat":"laca"},
+{"padre":"de", "pos":Vector3(0.241,0.558,-0.260), "rot":Vector3(0,0,6), "forma":"caja", "tam":[0.362, 0.017, 0.02], "mat":"laca"},
+{"padre":"iz", "pos":Vector3(-0.241,0.465,-0.234), "rot":Vector3(0,0,-6), "forma":"caja", "tam":[0.362, 0.017, 0.02], "mat":"laca"},
+{"padre":"de", "pos":Vector3(0.241,0.465,-0.234), "rot":Vector3(0,0,6), "forma":"caja", "tam":[0.362, 0.017, 0.02], "mat":"laca"},
+{"padre":"iz", "pos":Vector3(-0.241,0.372,-0.208), "rot":Vector3(0,0,-6), "forma":"caja", "tam":[0.362, 0.017, 0.02], "mat":"laca"},
+{"padre":"de", "pos":Vector3(0.241,0.372,-0.208), "rot":Vector3(0,0,6), "forma":"caja", "tam":[0.362, 0.017, 0.02], "mat":"laca"},
+{"padre":"iz", "pos":Vector3(-0.241,0.279,-0.182), "rot":Vector3(0,0,-6), "forma":"caja", "tam":[0.362, 0.017, 0.02], "mat":"laca"},
+{"padre":"de", "pos":Vector3(0.241,0.279,-0.182), "rot":Vector3(0,0,6), "forma":"caja", "tam":[0.362, 0.017, 0.02], "mat":"laca"},
+{"padre":"testa", "pos":Vector3(-0.137,0.082,-0.190), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"ebano"},
+{"padre":"testa", "pos":Vector3(0.137,0.082,-0.190), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"ebano"},
+{"padre":"testa", "pos":Vector3(-0.137,0.082,-0.239), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.03172], "mat":"azul"},
+{"padre":"testa", "pos":Vector3(0.137,0.082,-0.239), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.03172], "mat":"azul"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.914, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.914, 0)

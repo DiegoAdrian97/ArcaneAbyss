@@ -724,3 +724,30 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 768…1280, z 768…1280.
 | `fb_nacar` | interacción | Dique de Nácar | Probá el botón |
 | `fb_timon` | zona | (-2624,3264) | Muelle del Regreso · cangrejo_timon |
 | `fb_respuesta` | interacción | Muelle del Regreso | Dejá tu respuesta |
+
+## La Cantera de los Violines (Cordillera de Cristal)
+
+| ID | Tipo | (x,z) | Uso |
+|---|---|---|---|
+| `lv_veta` | zona | (1344,960) | Frente de las Vetas · topo_clavija, polilla_resina, cortador_veta |
+| `lv_torno` | zona | (1472,832) | Torno del Segundo Turno · mula_traste, grillo_crin, polea_rapaz |
+| `lv_foso` | zona | (1728,1088) | Foso del Director · peon_cuarzo, maestro_tallon, atril_huesudo |
+| `lv_barniz` | zona | (1472,1216) | Fogón de Laca · liron_caja, escoria_barniz |
+| `lv_cantera` | zona | (1472,960) | La Cantera de los Violines ·  |
+| `amalia` | vecino | La Cantera de los Violines | `lv_amalia1`, `lv_amalia2`, `lv_molde`, `accion_lv_molde`, `charla_lv_amalia` |
+| `roque` | vecino | La Cantera de los Violines | `lv_roque1`, `lv_roque2`, `lv_turno`, `accion_lv_turno`, `charla_lv_roque` |
+| `hilda` | vecino | La Cantera de los Violines | `lv_hilda1`, `lv_hilda2`, `lv_bis`, `accion_lv_bis`, `charla_lv_hilda` |
+| `oscar` | vecino | La Cantera de los Violines | `lv_oscar1`, `lv_oscar2`, `lv_laca`, `accion_lv_laca`, `charla_lv_oscar` |
+| `basilia` | vecino | La Cantera de los Violines | `lv_basilia1`, `lv_basilia2`, `lv_dedos`, `accion_lv_dedos`, `charla_lv_basilia` |
+| `lv_dedal` | zona | (1728,832) | Nidal de Plata · urraca_dedal, cabra_voluta |
+| `lv_arce` | zona | (1344,1088) | Secadero de Arce · oruga_viruta, zorro_alma |
+| `lv_molde_arce` | interacción | Secadero de Arce | Superponé el papel |
+| `lv_sierra` | zona | (1600,1088) | Patio del Serrucho · espejo_sierra |
+| `lv_tiza` | zona | (1600,960) | Pizarra de Cortes · rana_tiza |
+| `lv_lista` | interacción | Pizarra de Cortes | Leé la pizarra |
+| `lv_prensa` | zona | (1600,832) | Prensa Alta · buitre_prensa |
+| `lv_ajuste` | interacción | Prensa Alta | Ajustá el dedal |
+| `lv_caja` | zona | (1728,1216) | Depósito de Estuches · duende_bisagra |
+| `lv_mancha` | interacción | Depósito de Estuches | Compará la mancha |
+| `lv_puente` | zona | (1472,1088) | Puente de las Cuatro Cuerdas · ciervo_puente |
+| `lv_desarmar` | interacción | Puente de las Cuatro Cuerdas | Soltá las clavijas |

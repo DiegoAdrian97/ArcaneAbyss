@@ -22,7 +22,7 @@ const MARJAL := "res://assets/regions/marjal/models/%s.glb"
 const GENTE := {&"valle": ["taladro_miel", "zangano_ciego", "topillo_mecha", "urraca_alianza", "oruga_tul", "vencejo_ceniza", "liebre_brezo", "acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro", "acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro", "liebre_plica", "polilla_margen", "rastreador_lacre", "tintero_errante", "leon_rampante", "jabali_defensa", "mirleta_sembrada", "lis_errante", "avestruz_herradura"],
 	&"ciudad": ["rodillo_chico", "letra_fugitiva", "censor_bizco", "gorrion_anuncio", "calamar_prensa", "gusano_lomo", "diablillo_coma", "alabardero_laton", "bobinador", "saboteador_faro", "guardian_laton", "esbirro_oseo_laton", "espectro_laton", "candileja_fugaz", "percha_curva", "libreto_suelto", "boletero_cobre", "nudo_italiano", "zorra_manivela", "bicho_bolita", "pavo_boletos", "mono_pasamanos", "tranvia_cachorro", "pelicano_equipaje"],
 	&"marjal": ["acechador_pantano", "espectro_pantano", "invocador_pantano", "guardian_pantano", "hechicero_pantano", "cordero_vaho", "sapo_azulete", "golondrina_nudo", "ovillo_fatuo", "rata_jabon", "pato_senuelo", "rana_trompo", "mosquito_barreno", "coipo_formon", "reclamo_ronco", "carpincho_tablon"],
-	&"cordillera": ["acechador_hielo", "esbirro_oseo_hielo", "guardian_hielo", "hechicero_hielo", "espectro_hielo", "zorro_facetado",
+	&"cordillera": ["polilla_resina", "cortador_veta", "mula_traste", "liron_caja", "cabra_voluta", "espejo_sierra", "duende_bisagra", "acechador_hielo", "esbirro_oseo_hielo", "guardian_hielo", "hechicero_hielo", "espectro_hielo", "zorro_facetado",
 		"ciervo_vitral", "garza_escarcha", "polilla_aurora", "lupa_andante", "flamenco_termometro", "abejorro_granizo", "foca_barril",
 		"oso_escarchero", "langostino_pica", "alce_serrador"],
 	&"desierto_cristal": ["escarabajo_vidrio", "escarabajo_vidrio", "bandolero", "hechicero", "guardian", "vitralero", "alacran_sal",
@@ -18531,3 +18531,235 @@ func fb_timon() -> void:
 	brillo(0, -3, 2.5, 2, 8)
 	marca("fb_respuesta", "fb_respuesta", "herramientas", "Dejá tu respuesta", 1, -3, "La corriente se lleva el mensaje.")
 	zona_mision("fb_timon", "Muelle del Regreso", 17)
+
+# La Cantera de los Violines. El molde de Amalia fue ampliado hasta
+# servir como fachada del taller. Cada casa tiene un secadero abierto.
+func _molde_lv(dx: float, dz: float, ang: float, escala: float) -> void:
+	var n := Node3D.new()
+	for lado: float in [-1,1]:
+		n.add_child(kit.block(Vector3(0.48,3.2,0.75),"madera_viga",Vector3(lado*1.17,0,0)),true)
+	for i in 2:
+		var radio := 1.88-i*0.36
+		var tapa := kit.cylinder(radio,radio,0.79,"madera_tabla",Vector3(0,1.92+2.44*i,-0.4),24)
+		tapa.rotation.x = PI/2
+		n.add_child(tapa,true)
+		for lado: float in [-1,1]:
+			var oido := kit.cylinder(0.19,0.19,0.07,"hierro",Vector3(lado*0.86,2.34+i*1.48,0.39))
+			oido.rotation.x = PI/2
+			n.add_child(oido,true)
+	n.add_child(kit.box(Vector3(0.55,4.12,0.32),"madera_viga",Vector3(0,4.21,0.38)),true)
+	n.add_child(kit.box(Vector3(1.8,0.32,0.31),"revoque",Vector3(0,1.7,0.4)),true)
+	for i in 4:
+		var cuerda := Vector3((i-1.5)*0.12,1.82,0.72)
+		n.add_child(kit.box(Vector3(0.046,5.5+i*0.24,0.046),"cristal",cuerda),true)
+		n.add_child(kit.box(Vector3(0.98,0.134,0.26),"hierro",Vector3(0,7.26+i*0.24,0.55)),true)
+	n.scale = Vector3.ONE*escala
+	var p := _en(dx,dz)
+	kit.add(root,n,p.x,p.y,ang-giro,0,"Molde")
+
+func _prensa_lv(dx: float, dz: float, ang: float, altura: float) -> void:
+	var n := Node3D.new()
+	for lado: float in [-1,1]:
+		n.add_child(kit.block(Vector3(0.55,altura,0.84),"piedra_rustica",Vector3(2.1*lado,0,0)),true)
+	n.add_child(kit.block(Vector3(4.95,0.42,0.91),"madera_viga",Vector3.UP*altura),true)
+	n.add_child(kit.block(Vector3(3.75,0.91,1.23),"piedra_rustica"),true)
+	n.add_child(kit.box(Vector3(3.52,0.48,1.05),"hierro",Vector3.UP*1.8),true)
+	n.add_child(kit.cylinder(0.21,0.21,altura-1.16,"hierro",Vector3.UP*2.28),true)
+	n.add_child(kit.box(Vector3(2.9,0.13,0.16),"madera_viga",Vector3.UP*(altura+1.03)),true)
+	for i in 7:
+		n.add_child(kit.cylinder(0.31,0.25,0.12,"cristal",Vector3.UP*(2.28+i*(altura-2.28)/7)),true)
+	var p := _en(dx,dz)
+	kit.add(root,n,p.x,p.y,ang-giro,0,"Prensa")
+
+func _secadero_lv(dx: float, dz: float, ang: float, pisos: int) -> void:
+	var n := Node3D.new()
+	var alto := pisos*0.59+0.68
+	for lado: float in [-1,1]:
+		for fondo: float in [-1,1]:
+			n.add_child(kit.block(Vector3(0.31,alto,0.31),"madera_viga",Vector3(lado*2.31,0,fondo*1.12)),true)
+		for i in pisos:
+			n.add_child(kit.box(Vector3(0.31,0.14,2.55),"madera_viga",Vector3(lado*2.31,0.31+i*0.59,0)),true)
+	for i in pisos:
+		for j in 3:
+			n.add_child(kit.box(Vector3(5.16,0.26,0.57),"madera_tabla",Vector3(0,0.45+i*0.59,(j-1)*0.72)),true)
+	n.add_child(kit.block(Vector3(5.9,0.3,3.2),"ladrillo_oscuro",Vector3.UP*alto),true)
+	var p := _en(dx,dz)
+	kit.add(root,n,p.x,p.y,ang-giro,0,"Secadero")
+
+func _cuerda_lv(dx: float, dz: float, ang: float, largo: float) -> void:
+	var n := Node3D.new()
+	for lado: float in [-1,1]:
+		n.add_child(kit.block(Vector3(0.75,5.4,0.82),"piedra_rustica",Vector3(lado*largo/2,0,0)),true)
+		for i in 4:
+			n.add_child(kit.box(Vector3(1.12,0.2,1.08),"hierro",Vector3(lado*largo/2,3.1+i*0.59,0)),true)
+	for i in 4:
+		n.add_child(kit.box(Vector3(largo,0.067,0.068),"cristal",Vector3(0,3.19+i*0.59,0)),true)
+	var p := _en(dx,dz)
+	kit.add(root,n,p.x,p.y,ang-giro,0,"Tendido")
+
+func lv_veta() -> void:
+	giro = 0.31
+	for i in 5:
+		_molde_lv(i*3-6,-5-absf(i-2),0.24*(i-2),0.48+i*0.12)
+	inscripcion("letrero", 3, 2, "Frente de las Vetas", "El corte sigue el contorno de la primera caja.")
+	manada("lv_topo_clavija", ["topo_clavija"], 3, -8, 3, 3.5)
+	manada("lv_polilla_resina", ["polilla_resina"], 2, 4, 9, 3.5)
+	manada("lv_cortador_veta", ["cortador_veta"], 2, 8, -1, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_lv_molde", "accion_lv_molde", "herramientas", "Calcá la silueta de la veta", 0, -2, "En el cristal hay una firma al revés.")
+	zona_mision("lv_veta", "Frente de las Vetas", 17)
+
+func lv_torno() -> void:
+	giro = 1.1
+	_prensa_lv(0,-5,0,7)
+	_cuerda_lv(-6,-4,PI/2,8)
+	_secadero_lv(7,-6,0.5,4)
+	inscripcion("letrero", 3, 2, "Torno del Segundo Turno", "Girar sólo con el turno completo.")
+	manada("lv_mula_traste", ["mula_traste"], 3, -9, 6, 3.5)
+	manada("lv_grillo_crin", ["grillo_crin"], 2, 6, 8, 3.5)
+	manada("lv_polea_rapaz", ["polea_rapaz"], 3, 11, -1, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_lv_turno", "accion_lv_turno", "herramientas", "Desacoplá el tambor", 0, -2, "Sobre el tambor gira una lista de manos que ya no pueden fichar.")
+	zona_mision("lv_torno", "Torno del Segundo Turno", 17)
+
+func lv_foso() -> void:
+	giro = -0.2
+	for i in 7:
+		var a := (i-3)*0.41
+		_molde_lv(11*sin(a),-11*cos(a),-a,1.28-absf(i-3)*0.2)
+	_cuerda_lv(0,-5,0,12)
+	inscripcion("letrero", 3, 2, "Foso del Director", "Prohibido aplaudir hasta que baje la batuta.")
+	manada("lv_peon_cuarzo", ["peon_cuarzo"], 2, -5, 3, 3.5)
+	manada("lv_maestro_tallon", ["maestro_tallon", "peon_cuarzo"], 2, 0, 1, 3.5)
+	manada("lv_atril_huesudo", ["atril_huesudo"], 2, 5, 3, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_lv_bis", "accion_lv_bis", "herramientas", "Retirá la partitura del foso", 0, -2, "En el margen alguien escribió «otra vez» con polvo de cuarzo.")
+	zona_mision("lv_foso", "Foso del Director", 17)
+
+func lv_barniz() -> void:
+	giro = -0.84
+	_secadero_lv(-6,-6,0,3)
+	_secadero_lv(5,-6,0.43,5)
+	farol(0,-4)
+	farol(-1,-4)
+	inscripcion("letrero", 3, 2, "Fogón de Laca", "Una cebolla por cada seis tapas.")
+	manada("lv_liron_caja", ["liron_caja"], 4, -4, 9, 3.5)
+	manada("lv_escoria_barniz", ["escoria_barniz"], 2, 6, 6, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_lv_laca", "accion_lv_laca", "herramientas", "Destapá la olla de laca", 0, -2, "Bajo la tapa todavía queda una película dorada.")
+	zona_mision("lv_barniz", "Fogón de Laca", 17)
+
+func lv_cantera() -> void:
+	giro = 0.0
+	_molde_lv(0,-10,0,2.35)
+	for lado: float in [-1,1]:
+		_secadero_lv(lado*10,-7,-lado*0.74,6)
+		_prensa_lv(lado*12,2,PI/2,4.8)
+		_cuerda_lv(lado*7,11,0,8)
+		_molde_lv(lado*5,-8,0,0.65)
+	inscripcion("senales",-3,0,"Reglamento de la orquesta","No se descuenta del jornal el tiempo que dure el aplauso.")
+	inscripcion("letrero", 3, 2, "La Cantera de los Violines", "Se afina en el patio. Adentro duermen los del segundo turno.")
+	_punto("lv_amalia1", -6, -4)
+	_punto("lv_amalia2", -8, 3)
+	_vecino("amalia", -6, -4)
+	_punto("lv_roque1", 9, 1)
+	_punto("lv_roque2", 7, 6)
+	_vecino("roque", 9, 1)
+	_punto("lv_hilda1", 0, -5)
+	_punto("lv_hilda2", -2, 5)
+	_vecino("hilda", 0, -5)
+	_punto("lv_oscar1", -9, 1)
+	_punto("lv_oscar2", -4, 6)
+	_vecino("oscar", -9, 1)
+	_punto("lv_basilia1", 6, -4)
+	_punto("lv_basilia2", 4, 4)
+	_vecino("basilia", 6, -4)
+	zona_mision("lv_cantera", "La Cantera de los Violines", 22)
+
+func lv_dedal() -> void:
+	giro = 0.78
+	for i in 3:
+		_secadero_lv(-5+i*5,-6,PI/2,3+i*2)
+	_molde_lv(9,-5,0.78,0.42)
+	inscripcion("letrero", 3, 2, "Nidal de Plata", "No dejar nada que brille.")
+	manada("lv_urraca_dedal", ["urraca_dedal"], 3, -7, 6, 3.5)
+	manada("lv_cabra_voluta", ["cabra_voluta"], 2, 9, 2, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_lv_dedos", "accion_lv_dedos", "herramientas", "Recuperá el dedal izquierdo", 0, -2, "El dedal tiene grabado un sol con seis rayos.")
+	zona_mision("lv_dedal", "Nidal de Plata", 17)
+
+func lv_arce() -> void:
+	giro = 1.38
+	for i in 4:
+		_secadero_lv(i*6-9,-5-i,0,2+i)
+	_cuerda_lv(0,-11,0,14)
+	inscripcion("letrero", 3, 2, "Secadero de Arce", "Reposo mínimo de la madera, siete inviernos.")
+	manada("lv_oruga_viruta", ["oruga_viruta"], 3, -6, 7, 3.5)
+	manada("lv_zorro_alma", ["zorro_alma"], 2, 7, 3, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("lv_molde_arce", "lv_molde_arce", "herramientas", "Superponé el papel", 0, -3, "Hasta los agujeros de carcoma coinciden.")
+	zona_mision("lv_arce", "Secadero de Arce", 17)
+
+func lv_sierra() -> void:
+	giro = -0.66
+	_cuerda_lv(0,-7,0,15)
+	for i in 4:
+		_prensa_lv(i*4-6,-4,PI/2,3.5)
+	inscripcion("letrero", 3, 2, "Patio del Serrucho", "Serrar siempre a favor de la veta.")
+	manada("lv_espejo_sierra", ["espejo_sierra"], 4, -5, 6, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	zona_mision("lv_sierra", "Patio del Serrucho", 17)
+
+func lv_tiza() -> void:
+	giro = -0.25
+	_secadero_lv(0,-7,0,6)
+	inscripcion("senales",4,-3,"Horas extras","Primer turno de seis a seis. Segundo turno hasta que se retire el público.")
+	inscripcion("letrero", 3, 2, "Pizarra de Cortes", "Presentarse con las manos limpias.")
+	manada("lv_rana_tiza", ["rana_tiza"], 3, 6, 7, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("lv_lista", "lv_lista", "herramientas", "Leé la pizarra", 1, -3, "La mujer de Roque figura en todos los turnos.")
+	zona_mision("lv_tiza", "Pizarra de Cortes", 17)
+
+func lv_prensa() -> void:
+	giro = 0.52
+	_prensa_lv(0,-6,0,9)
+	for lado: float in [-1,1]:
+		_prensa_lv(lado*6,-4,-lado*0.5,5.5)
+	inscripcion("letrero", 3, 2, "Prensa Alta", "El tornillo baja un dedo por vuelta.")
+	manada("lv_buitre_prensa", ["buitre_prensa"], 2, 6, 5, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("lv_ajuste", "lv_ajuste", "herramientas", "Ajustá el dedal", 0, -4, "Un sol de seis rayos se imprime en la madera.")
+	zona_mision("lv_prensa", "Prensa Alta", 17)
+
+func lv_caja() -> void:
+	giro = -1.2
+	_secadero_lv(-6,-5,PI/2,7)
+	for i in 4:
+		_molde_lv(2*i,-6,0,0.37)
+	inscripcion("letrero", 3, 2, "Depósito de Estuches", "Cada estuche vuelve con una historia.")
+	manada("lv_duende_bisagra", ["duende_bisagra"], 4, -6, 5, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("lv_mancha", "lv_mancha", "herramientas", "Compará la mancha", 1, -3, "La laca vieja huele a humo.")
+	zona_mision("lv_caja", "Depósito de Estuches", 17)
+
+func lv_puente() -> void:
+	giro = 0.94
+	for i in 3:
+		_cuerda_lv(0,-4-i*3,0,12-i*2)
+	_molde_lv(-9,0,1.5,0.71)
+	inscripcion("letrero", 3, 2, "Puente de las Cuatro Cuerdas", "No cruzar durante el ensayo.")
+	manada("lv_ciervo_puente", ["ciervo_puente"], 3, 7, 7, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("lv_desarmar", "lv_desarmar", "herramientas", "Soltá las clavijas", 0, -3, "La última cuerda tiembla aunque ya está suelta.")
+	zona_mision("lv_puente", "Puente de las Cuatro Cuerdas", 17)

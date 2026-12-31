@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cordillera"
+dialogue = &"dlg_amalia"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "lv_amalia1"}, {"anim": "sit", "hour": 10, "point": "lv_amalia2"}, {"anim": "work", "hour": 16, "point": "lv_amalia1"}, {"anim": "idle", "hour": 22, "point": "lv_amalia2"}])
+greetings = {1: ["Mi primer violín tenía una abolladura en el costado. Ayer encontré la misma abolladura en la montaña."], "extra": [{"conditions": [{"type": "flag", "id": "lv_descanso", "value": true}], "lines": ["Hoy me salió un violín derecho. Lo dejé así, para variar."]}]}
+aspecto = {&"cara": &"isela", &"pelo": &"pelo_trenza", &"color": &"negro", &"barba": &"", &"canas": 0.12, &"sombrero": false}
+id = &"amalia"
+display_name = "Amalia la lutier"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cordillera"
+dialogue = &"dlg_hilda"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "lv_hilda1"}, {"anim": "sit", "hour": 10, "point": "lv_hilda2"}, {"anim": "work", "hour": 16, "point": "lv_hilda1"}, {"anim": "idle", "hour": 22, "point": "lv_hilda2"}])
+greetings = {1: ["Hace treinta años que aguanto el arco en alto. Si bajo el brazo, arranca otra vez."], "extra": [{"conditions": [{"type": "flag", "id": "lv_descanso", "value": true}], "lines": ["¿Me alcanzás una silla? Hace años que quiero tocar sentada."]}]}
+aspecto = {&"cara": &"eufemia", &"pelo": &"pelo_coleta", &"color": &"pelirrojo", &"barba": &"", &"canas": 0.92, &"sombrero": false}
+id = &"hilda"
+display_name = "Hilda la concertina"

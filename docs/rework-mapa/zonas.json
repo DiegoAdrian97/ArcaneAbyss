@@ -5408,5 +5408,52 @@
    248,
    850
   ]
+ },
+ {
+  "id": "lv_cantera",
+  "nombre": "La Cantera de los Violines",
+  "region": "cordillera",
+  "fecha": "2026-12-31",
+  "commit": "ver registro",
+  "poligono_mundo": [
+   [
+    1280,
+    768
+   ],
+   [
+    1792,
+    768
+   ],
+   [
+    1792,
+    1280
+   ],
+   [
+    1280,
+    1280
+   ]
+  ],
+  "poligono_px": [
+   [
+    717,
+    546
+   ],
+   [
+    785,
+    546
+   ],
+   [
+    785,
+    614
+   ],
+   [
+    717,
+    614
+   ]
+  ],
+  "etiqueta_px": [
+   793,
+   588
+  ]
  }
 ]

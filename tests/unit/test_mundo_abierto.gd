@@ -279,7 +279,8 @@ func test_costra_negra() -> void:
 func _hallados(s: Node, barrio: String) -> Dictionary:
 	var found := {}
 	var sectors: Dictionary[Vector2i, bool] = {}
-	var barrios := {"faro": ["fb_oido", "fb_boyas", "fb_varadero", "fb_socorro", "fb_faro", "fb_coral", "fb_cabos", "fb_carta", "fb_luz", "fb_tono", "fb_vela", "fb_timon"],
+	var barrios := {"violines": ["lv_veta", "lv_torno", "lv_foso", "lv_barniz", "lv_cantera", "lv_dedal", "lv_arce", "lv_sierra", "lv_tiza", "lv_prensa", "lv_caja", "lv_puente"],
+		"faro": ["fb_oido", "fb_boyas", "fb_varadero", "fb_socorro", "fb_faro", "fb_coral", "fb_cabos", "fb_carta", "fb_luz", "fb_tono", "fb_vela", "fb_timon"],
 		"imprenta": ["ir_quiosco", "ir_censura", "ir_rotativa", "ir_anuncios", "ir_patio", "ir_tinas", "ir_secado", "ir_lomos", "ir_placas", "ir_lupa", "ir_comas", "ir_cierre"],
 		"colmenar": ["cv_cajon", "cv_velas", "cv_panal", "cv_olmo", "cv_plaza", "cv_cardal", "cv_prensa", "cv_humo", "cv_tul", "cv_frasco", "cv_brezo", "cv_careta"],
 		"corona": ["ce_sonda", "ce_valvula", "ce_puerta", "ce_puente", "ce_corona", "ce_senales", "ce_mina", "ce_chimenea", "ce_fosa", "ce_torre", "ce_filtro", "ce_pozos"],
@@ -1023,3 +1024,29 @@ func test_faro_de_las_ballenas() -> void:
 	eq(maniobras.size(), 40, "planes de ataque distintos")
 	_vecinos_y_misiones(found, ["sira", "mateo", "noemi", "raul", "ema"],
 		[&"fb_oido", &"fb_cabo", &"fb_rumbo", &"fb_caja", &"fb_boton"])
+
+
+func test_cantera_de_los_violines() -> void:
+	var found := {}
+	for x in [1408, 1664]:
+		for z in [896, 1152]:
+			var sector := _armar(x, z)
+			_dentro(sector, found)
+			sector.free()
+	for p: Dictionary in Mundo.FIJOS:
+		if String(p.t).begins_with("lv_"):
+			ok(found.has(StringName(p.t)), "fuera de la Cantera: %s" % p.t)
+	var maniobras := {}
+	for id: StringName in [&"topo_clavija", &"polilla_resina", &"cortador_veta", &"mula_traste", &"grillo_crin",
+			&"polea_rapaz", &"peon_cuarzo", &"maestro_tallon", &"atril_huesudo", &"liron_caja",
+			&"escoria_barniz", &"urraca_dedal", &"cabra_voluta", &"oruga_viruta", &"zorro_alma",
+			&"espejo_sierra", &"rana_tiza", &"buitre_prensa", &"duende_bisagra", &"ciervo_puente"]:
+		ok(found.has(id), "falta la criatura %s" % id)
+		var ficha := Database.get_def(&"enemy", id) as EnemyDefinition
+		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "escena propia")
+		for ataque: Dictionary in ficha.attacks:
+			eq(ataque.shape, &"cordaje", "habilidad propia")
+			maniobras[str(ataque.id)] = true
+	eq(maniobras.size(), 40, "planes de ataque distintos")
+	_vecinos_y_misiones(found, ["amalia", "roque", "hilda", "oscar", "basilia"],
+		[&"lv_molde", &"lv_turno", &"lv_bis", &"lv_laca", &"lv_dedos"])

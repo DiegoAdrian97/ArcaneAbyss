@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="lv_molde_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Frente de las Vetas"
+type = &"reach"
+target = &"lv_veta"
+marker = &"lv_veta"
+
+[sub_resource type="Resource" id="lv_molde_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Calcá la silueta de la veta"
+type = &"interact"
+target = &"accion_lv_molde"
+marker = &"lv_veta"
+
+[sub_resource type="Resource" id="lv_molde_molde_arce"]
+script = ExtResource("2_paso")
+id = &"molde_arce"
+text = "Superponé el calco al molde"
+type = &"interact"
+target = &"lv_molde_arce"
+marker = &"lv_arce"
+
+[sub_resource type="Resource" id="lv_molde_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Amalia"
+type = &"interact"
+target = &"charla_lv_amalia"
+marker = &"amalia"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"amalia"
+region = &"cordillera"
+level = 26
+steps = Array[ExtResource("2_paso")]([SubResource("lv_molde_llegar"), SubResource("lv_molde_oficio"), SubResource("lv_molde_molde_arce"), SubResource("lv_molde_volver")])
+rewards = {"xp": 7900, "resources": {"oro": 658}}
+prerequisites = Array[StringName]([])
+id = &"lv_molde"
+display_name = "La piedra tiene cintura"
+description = "Sacá un calco en el frente oeste y comparalo con el molde del secadero del sudoeste. Fijate si las dos cinturas coinciden."

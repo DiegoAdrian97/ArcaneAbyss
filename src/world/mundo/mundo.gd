@@ -328,6 +328,19 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "fb_tono", "x": -2496, "z": 3008, "b": "sumergido", "r": 17, "y": 2.7},
 	{"t": "fb_vela", "x": -2368, "z": 3264, "b": "sumergido", "r": 17, "y": 2.9},
 	{"t": "fb_timon", "x": -2624, "z": 3264, "b": "sumergido", "r": 17, "y": 5.9},
+	# La Cantera de los Violines (21, 16)
+	{"t": "lv_veta", "x": 1344, "z": 960, "b": "cordillera", "r": 17, "y": 75.3},
+	{"t": "lv_torno", "x": 1472, "z": 832, "b": "cordillera", "r": 17, "y": 63.6},
+	{"t": "lv_foso", "x": 1728, "z": 1088, "b": "cordillera", "r": 17, "y": 44.2},
+	{"t": "lv_barniz", "x": 1472, "z": 1216, "b": "cordillera", "r": 17, "y": 64.2},
+	{"t": "lv_cantera", "x": 1472, "z": 960, "b": "cordillera", "r": 22, "y": 62.6},
+	{"t": "lv_dedal", "x": 1728, "z": 832, "b": "cordillera", "r": 17, "y": 56.2},
+	{"t": "lv_arce", "x": 1344, "z": 1088, "b": "cordillera", "r": 17, "y": 53.7},
+	{"t": "lv_sierra", "x": 1600, "z": 1088, "b": "cordillera", "r": 17, "y": 53.4},
+	{"t": "lv_tiza", "x": 1600, "z": 960, "b": "cordillera", "r": 17, "y": 55.5},
+	{"t": "lv_prensa", "x": 1600, "z": 832, "b": "cordillera", "r": 17, "y": 56.2},
+	{"t": "lv_caja", "x": 1728, "z": 1216, "b": "cordillera", "r": 17, "y": 45.5},
+	{"t": "lv_puente", "x": 1472, "z": 1088, "b": "cordillera", "r": 17, "y": 64.7},
 ]
 
 static var _datos: MundoData

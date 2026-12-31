@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="lv_dedos_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Nidal de Plata"
+type = &"reach"
+target = &"lv_dedal"
+marker = &"lv_dedal"
+
+[sub_resource type="Resource" id="lv_dedos_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Recuperá el dedal izquierdo"
+type = &"interact"
+target = &"accion_lv_dedos"
+marker = &"lv_dedal"
+
+[sub_resource type="Resource" id="lv_dedos_ajuste"]
+script = ExtResource("2_paso")
+id = &"ajuste"
+text = "Ajustá el dedal a la medida"
+type = &"interact"
+target = &"lv_ajuste"
+marker = &"lv_prensa"
+
+[sub_resource type="Resource" id="lv_dedos_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Basilia"
+type = &"interact"
+target = &"charla_lv_basilia"
+marker = &"basilia"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"basilia"
+region = &"cordillera"
+level = 30
+steps = Array[ExtResource("2_paso")]([SubResource("lv_dedos_llegar"), SubResource("lv_dedos_oficio"), SubResource("lv_dedos_ajuste"), SubResource("lv_dedos_volver")])
+rewards = {"xp": 7900, "resources": {"oro": 658}}
+prerequisites = Array[StringName]([])
+id = &"lv_dedos"
+display_name = "Una mano más"
+description = "Revisá el nidal del nordeste y ajustá el dedal en la prensa de al lado. La medida está tallada en el mango."

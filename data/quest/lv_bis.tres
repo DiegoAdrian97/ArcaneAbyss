@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="lv_bis_desarmar"]
+script = ExtResource("2_paso")
+id = &"desarmar"
+text = "Soltá las cuatro cuerdas"
+type = &"interact"
+target = &"lv_desarmar"
+marker = &"lv_puente"
+
+[sub_resource type="Resource" id="lv_bis_mando"]
+script = ExtResource("2_paso")
+id = &"mando"
+text = "Vencé al Maestro Tallón"
+type = &"kill"
+target = &"maestro_tallon"
+marker = &"lv_foso"
+
+[sub_resource type="Resource" id="lv_bis_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Retirá la partitura del foso"
+type = &"interact"
+target = &"accion_lv_bis"
+marker = &"lv_foso"
+
+[sub_resource type="Resource" id="lv_bis_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Escribí el final con Hilda"
+type = &"choice"
+options = Array[Dictionary]([{"id": "pausa", "text": "Escribí una pausa. Que elijan ellos.", "effects": [{"type": "flag", "id": "lv_pausa", "value": true}]}, {"id": "barra", "text": "Dos barras. Que termine acá.", "effects": [{"type": "flag", "id": "lv_barra", "value": true}]}])
+marker = &"hilda"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"hilda"
+region = &"cordillera"
+level = 28
+steps = Array[ExtResource("2_paso")]([SubResource("lv_bis_desarmar"), SubResource("lv_bis_mando"), SubResource("lv_bis_oficio"), SubResource("lv_bis_volver")])
+rewards = {"xp": 13900, "resources": {"oro": 658}, "flags": {"lv_descanso": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"lv_turno"])
+id = &"lv_bis"
+display_name = "El último bis"
+description = "Desmontá el puente al sur y vencé al Maestro Tallón en el foso del sudeste. Traé su partitura. Falta escribir cómo termina."

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="lv_turno_lista"]
+script = ExtResource("2_paso")
+id = &"lista"
+text = "Buscá la firma en la pizarra"
+type = &"interact"
+target = &"lv_lista"
+marker = &"lv_tiza"
+
+[sub_resource type="Resource" id="lv_turno_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Ahuyentá dos mulas de trastes"
+count = 2
+type = &"kill"
+target = &"mula_traste"
+marker = &"lv_torno"
+
+[sub_resource type="Resource" id="lv_turno_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Desacoplá el tambor"
+type = &"interact"
+target = &"accion_lv_turno"
+marker = &"lv_torno"
+
+[sub_resource type="Resource" id="lv_turno_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Roque"
+type = &"interact"
+target = &"charla_lv_roque"
+marker = &"roque"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"roque"
+region = &"cordillera"
+level = 27
+steps = Array[ExtResource("2_paso")]([SubResource("lv_turno_lista"), SubResource("lv_turno_guardia"), SubResource("lv_turno_oficio"), SubResource("lv_turno_volver")])
+rewards = {"xp": 7900, "resources": {"oro": 658}}
+prerequisites = Array[StringName]([&"lv_molde"])
+id = &"lv_turno"
+display_name = "Horas de piedra"
+description = "Leé la pizarra del este. Ahuyentá dos mulas junto al torno del norte y soltá el tambor. No dejes que llamen a mi mujer."
