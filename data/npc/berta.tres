@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"sumergido"
+dialogue = &"dlg_berta"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "salon_cabria"}, {"anim": "idle", "hour": 9, "point": "salon_barril"}, {"anim": "work", "hour": 11, "point": "salon_cabria"}, {"anim": "sit", "hour": 13, "point": "salon_mesa"}, {"anim": "walk", "hour": 16, "point": "salon_orilla"}, {"anim": "sit", "hour": 20, "point": "salon_fogon"}])
+greetings = {
+1: ["Hablá corto. Ahorro aire.", "No te apoyes en la campana. Está pensada para abajo, no para vos."],
+50: ["Te hice un nudo. Guardalo. Es de los que aguantan."],
+"extra": [{"conditions": [{"type": "flag", "id": "baile_terminado", "value": true}], "lines": ["Hoy bajé sin contar los minutos. Subí con hambre, nada más.", "Encontré un zapato izquierdo. Ya tengo once. Bailaban rarísimo."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.1,
+&"cara": &"eufemia",
+&"color": &"pelirrojo",
+&"pelo": &"pelo_corto",
+&"sombrero": false
+}
+id = &"berta"
+display_name = "Berta, la buza"

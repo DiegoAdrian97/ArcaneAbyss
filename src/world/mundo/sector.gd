@@ -159,6 +159,11 @@ static func armar(d: MundoData, k: Vector2i) -> Sector:
 		aves.name = "Fauna"
 		aves.flocks = PackedVector2Array([Vector2(-1648 - c.x, -928 - c.z), Vector2(-1568 - c.x, -816 - c.z)])
 		s.add_child(aves)
+	elif here.any(func(p: Dictionary) -> bool: return p.t == "pu_palacio"):
+		var aves := Fauna.new()
+		aves.name = "Fauna"
+		aves.flocks = PackedVector2Array([Vector2(-1648 - c.x, 4020 - c.z), Vector2(-1664 - c.x, 3884 - c.z)])
+		s.add_child(aves)
 	elif here.any(func(p: Dictionary) -> bool: return p.t == "cf_fuerte"):
 		var aves := Fauna.new()
 		aves.name = "Fauna"

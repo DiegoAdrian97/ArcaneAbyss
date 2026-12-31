@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"cangrejo_sopera"
+display_name = "Cangrejo de la sopera"
+description = "Heredó la sopera, la tapa y el cucharón. Sirve primero a los invitados y después se sirve a los invitados."
+archetype = &"guardian"
+base_hp = 214.0
+base_damage = 14.0
+base_xp = 94.0
+armor = 28.0
+resists = Dictionary[StringName, float]({&"fisico": 25.0, &"agua": 20.0, &"hielo": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/cangrejo_sopera.tscn"
+move_speed = 1.6
+run_speed = 4.6
+sight_range = 16.0
+sight_angle = 220.0
+hearing_range = 14.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 82.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"nucleo"])
+loot_table = &"arq_guardian"
+attacks = Array[Dictionary]([{"id": &"con_el_cucharon", "anim": &"attack_a", "kind": &"melee", "shape": &"resaca", "fx": &"cucharon", "range": 3.0, "arc": 110.0, "windup": 0.6, "recover": 0.95, "cooldown": 2.5, "damage_mult": 1.0, "element": &"fisico", "knockback": 4.0}, {"id": &"a_la_mesa", "anim": &"attack_b", "kind": &"distancia", "shape": &"resaca", "fx": &"sopa_servida", "range": 7.5, "radius": 7.5, "arco": 80.0, "windup": 0.95, "recover": 1.5, "cooldown": 10.5, "damage_mult": 0.85, "element": &"fuego", "knockback": 3.0, "statuses": [{"id": &"quemado", "seconds": 3.0, "potency": 0.0, "dps": 0.06}]}])

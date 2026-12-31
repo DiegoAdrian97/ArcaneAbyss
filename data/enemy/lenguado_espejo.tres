@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"lenguado_espejo"
+display_name = "Lenguado de espejo"
+description = "Chato, ovalado y con marco dorado. Las señoras se arreglaban el pelo en él. Él miraba y tomaba nota."
+archetype = &"hechicero"
+base_hp = 166.0
+base_damage = 13.0
+base_xp = 92.0
+armor = 10.0
+resists = Dictionary[StringName, float]({&"arcano": 35.0, &"fisico": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/lenguado_espejo.tscn"
+move_speed = 1.8
+run_speed = 5.0
+sight_range = 24.0
+sight_angle = 200.0
+hearing_range = 12.0
+attack_range = 3.2
+retreat_hp = 0.0
+poise = 40.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"nucleo"])
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"caida_de_panza", "anim": &"attack_a", "kind": &"melee", "shape": &"resaca", "fx": &"panzazo", "range": 3.4, "arc": 100.0, "windup": 0.6, "recover": 1.0, "cooldown": 2.4, "damage_mult": 1.0, "element": &"fisico", "knockback": 3.0}, {"id": &"lo_mismo_al_reves", "anim": &"attack_b", "kind": &"distancia", "shape": &"resaca", "fx": &"reflejo", "range": 10.0, "radius": 4.0, "windup": 0.95, "recover": 1.5, "cooldown": 11.0, "damage_mult": 0.85, "element": &"arcano", "knockback": 3.0}])

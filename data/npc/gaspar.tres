@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"sumergido"
+dialogue = &"dlg_gaspar"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 7, "point": "salon_regla"}, {"anim": "idle", "hour": 10, "point": "salon_remate"}, {"anim": "sit", "hour": 13, "point": "salon_mesa"}, {"anim": "work", "hour": 15, "point": "salon_tablero"}, {"anim": "idle", "hour": 18, "point": "salon_remate"}, {"anim": "walk", "hour": 20, "point": "salon_orilla"}])
+greetings = {
+1: ["¡Buenas, buenas! Tengo una tetera con medio pico, ¿escucho una oferta?", "La marea está en tres rayas y un dedo. El dedo lo cobro aparte."],
+50: ["A usted le hago precio de la casa. No tenemos casa, así que calcule."],
+"extra": [{"conditions": [{"type": "flag", "id": "baile_terminado", "value": true}], "lines": ["Anoté marea baja. ¡Baja! Tuve que pedir otra tiza para subrayarlo.", "Rematé la última cortina. La compró Berta, para hacerse una vela. Eso es reciclar tristeza."]}]
+}
+aspecto = {
+&"barba": &"barba_larga",
+&"canas": 0.6,
+&"cara": &"osvaldo",
+&"color": &"gris",
+&"pelo": &"pelo_corto",
+&"sombrero": true
+}
+id = &"gaspar"
+display_name = "Gaspar, tablero y remate"

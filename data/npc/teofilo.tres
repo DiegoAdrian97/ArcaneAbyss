@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"sumergido"
+dialogue = &"dlg_teofilo"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 7, "point": "salon_taller"}, {"anim": "work", "hour": 11, "point": "salon_arpa"}, {"anim": "sit", "hour": 13, "point": "salon_mesa"}, {"anim": "work", "hour": 16, "point": "salon_arpa"}, {"anim": "idle", "hour": 19, "point": "salon_orilla"}, {"anim": "sit", "hour": 22, "point": "salon_fogon"}])
+greetings = {
+1: ["Shh. ¿Escuchaste? Ese farol cuelga en si bemol.", "Pisaste una rama en fa. No pasa nada, es una buena nota."],
+50: ["Te reconozco por los pasos: re, re, la. Muy parejo, muy confiable."],
+"extra": [{"conditions": [{"type": "flag", "id": "baile_terminado", "value": true}], "lines": ["Afiné el arpa grande. Cuando terminé, aplaudió una rana.", "Estoy componiendo algo que termina. Es dificilísimo, no tengo costumbre."]}]
+}
+aspecto = {
+&"barba": &"barba_bigote",
+&"canas": 0.2,
+&"cara": &"lisandro",
+&"color": &"castano",
+&"pelo": &"pelo_corto",
+&"sombrero": false
+}
+id = &"teofilo"
+display_name = "Teófilo, el afinador"

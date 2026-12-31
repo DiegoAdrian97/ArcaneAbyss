@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"globo_polvera"
+display_name = "Pez globo polvera"
+description = "Se infló de vergüenza en el tocador y se le pegó la polvera. Cada vez que se asusta, empolva."
+archetype = &"bestia"
+base_hp = 150.0
+base_damage = 12.0
+base_xp = 84.0
+armor = 4.0
+resists = Dictionary[StringName, float]({&"veneno": 35.0, &"agua": 20.0, &"electricidad": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/globo_polvera.tscn"
+move_speed = 1.7
+run_speed = 4.6
+sight_range = 17.0
+sight_angle = 320.0
+hearing_range = 12.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 32.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"animal"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"nubecita_de_polvo", "anim": &"attack_a", "kind": &"melee", "shape": &"resaca", "fx": &"empolvada", "range": 3.0, "arc": 360.0, "windup": 0.5, "recover": 0.8, "cooldown": 2.1, "damage_mult": 0.8, "element": &"veneno", "knockback": 1.0, "statuses": [{"id": &"envenenado", "seconds": 3.0, "potency": 0.0, "dps": 0.07}]}, {"id": &"tos_general", "anim": &"attack_b", "kind": &"distancia", "shape": &"resaca", "fx": &"polvareda", "range": 9.0, "radius": 4.5, "ancho": 9.0, "windup": 0.95, "recover": 1.6, "cooldown": 11.0, "damage_mult": 0.8, "element": &"veneno", "knockback": 3.0}])

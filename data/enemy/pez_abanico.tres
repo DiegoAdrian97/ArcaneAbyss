@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"pez_abanico"
+display_name = "Pez abanico"
+description = "Abierto dice que sí, cerrado dice que no, y golpeado contra la palma dice cosas que no se repiten."
+archetype = &"esbirro"
+base_hp = 128.0
+base_damage = 12.0
+base_xp = 80.0
+armor = 4.0
+resists = Dictionary[StringName, float]({&"agua": 25.0, &"fuego": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/pez_abanico.tscn"
+move_speed = 2.8
+run_speed = 7.4
+sight_range = 20.0
+sight_angle = 260.0
+hearing_range = 14.0
+attack_range = 2.8
+retreat_hp = 0.0
+poise = 22.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"nucleo"])
+loot_table = &"arq_esbirro"
+attacks = Array[Dictionary]([{"id": &"abanicazo_en_la_cara", "anim": &"attack_a", "kind": &"melee", "shape": &"resaca", "fx": &"abanicazo", "range": 2.8, "arc": 130.0, "windup": 0.45, "recover": 0.7, "cooldown": 1.9, "damage_mult": 0.85, "element": &"fisico", "knockback": 4.0}, {"id": &"una_varilla_y_otra", "anim": &"attack_b", "kind": &"distancia", "shape": &"resaca", "fx": &"varillas", "range": 7.0, "radius": 7.0, "windup": 0.9, "recover": 1.4, "cooldown": 10.0, "damage_mult": 0.8, "element": &"agua", "knockback": 3.0}])

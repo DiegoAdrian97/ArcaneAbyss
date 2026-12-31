@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_pus1_cubiertos_0"]
+script = ExtResource("2_paso")
+id = &"cocinas"
+text = "Encontrá las Cocinas de la Loza Eterna, al sudoeste del palacio"
+type = &"reach"
+target = &"pu_cocinas"
+marker = &"pu_cocinas"
+
+[sub_resource type="Resource" id="Resource_pus1_cubiertos_1"]
+script = ExtResource("2_paso")
+id = &"cucharas"
+text = "Juntá las seis cucharas: cuatro en las cocinas, una en la calesita y una en el laberinto"
+type = &"interact"
+target = &"cuchara_plata"
+count = 6
+marker = &"pu_cocinas"
+
+[sub_resource type="Resource" id="Resource_pus1_cubiertos_2"]
+script = ExtResource("2_paso")
+id = &"soperas"
+text = "Rompé las soperas que caminan"
+type = &"kill"
+target = &"cangrejo_sopera"
+count = 4
+marker = &"pu_cocinas"
+
+[sub_resource type="Resource" id="Resource_pus1_cubiertos_3"]
+script = ExtResource("2_paso")
+id = &"gaspar"
+text = "Hacé ver las cucharas por Gaspar antes de entregarlas"
+type = &"interact"
+target = &"charla_gaspar_cucharas"
+marker = &"gaspar"
+
+[sub_resource type="Resource" id="Resource_pus1_cubiertos_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Dale las cucharas a Eufemia"
+type = &"interact"
+target = &"charla_eufemia_sopa"
+marker = &"eufemia"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"eufemia"
+region = &"sumergido"
+level = 84
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_pus1_cubiertos_0"), SubResource("Resource_pus1_cubiertos_1"), SubResource("Resource_pus1_cubiertos_2"), SubResource("Resource_pus1_cubiertos_3"), SubResource("Resource_pus1_cubiertos_4")])
+rewards = {"xp": 30000, "resources": {"oro": 2600}}
+prerequisites = Array[StringName]([])
+id = &"pus1_cubiertos"
+display_name = "Falta sal"
+description = "Eufemia cocina para veinte con las manos, porque los cubiertos de su abuela quedaron en las cocinas del palacio, custodiados por la vajilla."

@@ -428,6 +428,23 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x −1792…−1280, z −1
 | `fadrique` `gertrudis` `urraca` `jimena` `nuno` | NPC | castillo | dan `bl1`, `bl2`, `bl3`, `bls1`, `bls2`; Urraca lee el calco en `bl2` (`charla_urraca_calco`) y pide la decisión en `bl3` |
 | `blason_trono` `blason_mesa` `blason_campo` `blason_rey` `blason_fogon` `blason_cuadra` `blason_pozo` `blason_pinturas` `blason_banco` `blason_porton` `blason_heno` | spot de rutina | castillo | |
 
+## El Palacio de la Última Pieza (Reino Sumergido)
+Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x −1792…−1280, z 3840…4352. Palacio hundido en ruinas, tomado por la vajilla y los muebles; los cinco vecinos acampan afuera, al norte. Veinte criaturas con cuerpo armado en código (`src/enemies/ultima_pieza/cuerpo_salon.gd`) y golpes `resaca` (`resaca.gd`), cada uno con su `fx`: la ida turquesa empuja y la vuelta coral pega. Flag final `baile_terminado`; la decisión de `pu3_ultima_pieza` (`linda` o `nadie`) cambia la charla de Matilde. Sueltas por la región: `pez_abanico`, `copa_anemona`, `globo_polvera`, `raya_alfombra`, `medusa_mirinaque`.
+
+| id | tipo | (x,z) | uso |
+|---|---|---|---|
+| `pu_palacio` / `compas_vals` / `libro_visitas` / `atril_orquesta` | zona / interact ×3 / ×1 / ×1 | (−1648,4044) | núcleo; `pu1_invitacion`, `pu2_atriles`, `pu3_ultima_pieza`: 4 `lacayo_percha`, 2 `morsa_mayordomo`; además `pareja_vals`, `chelo_espada`, `arana_caireles`, `morena_cortina`, `armario_ballenato`; fauna propia |
+| `pu_campamento` | zona | (−1664,3900) | los cinco vecinos |
+| `pu_embarcadero` / `pedazo_invitacion` / `burbuja_aire` | zona / interact ×1 / ×3 | (−1519,3985) | `pu1_invitacion`, `pus2_aire`: `lenguado_espejo` |
+| `pu_guardarropa` / `pedazo_invitacion` / `abrigo_abuelo` | zona / interact ×1 / ×1 | (−1404,3930) | `pu1_invitacion`, `pu2_atriles` |
+| `pu_barca` / `atril_orquesta` | zona / interact ×2 | (−1316,4008) | `pu2_atriles`: `chelo_espada` |
+| `pu_glorieta` / `atril_orquesta` / `cuchara_plata` | zona / interact ×1 / ×1 | (−1444,4114) | `pu2_atriles`, `pus1_cubiertos`; calesita ladeada |
+| `pu_colina` / `pedazo_invitacion` | zona / interact ×1 | (−1484,4250) | `pu1_invitacion`, `pus2_aire` |
+| `pu_jardin` / `pedazo_invitacion` / `cuchara_plata` | zona / interact ×1 / ×1 | (−1600,4216) | `pu1_invitacion`, `pus1_cubiertos` |
+| `pu_cocinas` / `cuchara_plata` | zona / interact ×4 | (−1724,4160) | `pus1_cubiertos`: 7 `cangrejo_sopera`; además `tortuga_mesa`, `pulpo_candelabro` |
+| `matilde` `teofilo` `berta` `eufemia` `gaspar` | NPC | campamento | dan `pu1` y `pu3`, `pu2`, `pus2`, `pus1`; Gaspar da la marea en `pu2` y ve las cucharas en `pus1`; Matilde reconoce la risa en `pus2` |
+| `salon_palco` `salon_silla` `salon_tablero` `salon_remate` `salon_regla` `salon_taller` `salon_arpa` `salon_fogon` `salon_ollas` `salon_mesa` `salon_cabria` `salon_barril` `salon_orilla` `salon_catre` | spot de rutina | campamento | |
+
 ## La Aduana del Olvido (Dimensión del Vacío)
 
 | ID | Tipo | (x,z) | Uso |

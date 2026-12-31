@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_pu2_atriles_0"]
+script = ExtResource("2_paso")
+id = &"marea"
+text = "Preguntale a Gaspar qué tan baja está el agua"
+type = &"interact"
+target = &"charla_gaspar_marea"
+marker = &"gaspar"
+
+[sub_resource type="Resource" id="Resource_pu2_atriles_1"]
+script = ExtResource("2_paso")
+id = &"atriles"
+text = "Leé los atriles: dos en la barca, uno en la calesita y otro en el salón"
+type = &"interact"
+target = &"atril_orquesta"
+count = 4
+marker = &"pu_barca"
+
+[sub_resource type="Resource" id="Resource_pu2_atriles_2"]
+script = ExtResource("2_paso")
+id = &"chelos"
+text = "Desarmá a los chelos que usan el arco de espada"
+type = &"kill"
+target = &"chelo_espada"
+count = 2
+marker = &"pu_barca"
+
+[sub_resource type="Resource" id="Resource_pu2_atriles_3"]
+script = ExtResource("2_paso")
+id = &"abrigo"
+text = "Revisá el abrigo con olor a resina en el Guardarropa de los Ausentes"
+type = &"interact"
+target = &"abrigo_abuelo"
+marker = &"pu_guardarropa"
+
+[sub_resource type="Resource" id="Resource_pu2_atriles_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Llevale los papeles y la cuerda a Teófilo"
+type = &"interact"
+target = &"charla_teofilo_final"
+marker = &"teofilo"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"teofilo"
+region = &"sumergido"
+level = 85
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_pu2_atriles_0"), SubResource("Resource_pu2_atriles_1"), SubResource("Resource_pu2_atriles_2"), SubResource("Resource_pu2_atriles_3"), SubResource("Resource_pu2_atriles_4")])
+rewards = {"xp": 30000, "resources": {"oro": 2600}}
+prerequisites = Array[StringName]([&"pu1_invitacion"])
+id = &"pu2_atriles"
+display_name = "Hoy no"
+description = "El vals del palacio no tiene final: la partitura manda volver al principio. Pero una noche los once músicos frenaron a la vez, y alguno lo dejó anotado."

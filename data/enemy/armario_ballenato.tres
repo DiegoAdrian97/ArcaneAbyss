@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"armario_ballenato"
+display_name = "Ballenato ropero"
+description = "Se tragó el ropero de los invitados con ciento diez abrigos. Desde entonces no tiene frío, pero no puede bailar."
+archetype = &"guardian"
+base_hp = 286.0
+base_damage = 15.0
+base_xp = 112.0
+armor = 20.0
+resists = Dictionary[StringName, float]({&"agua": 35.0, &"hielo": 25.0, &"fuego": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/armario_ballenato.tscn"
+move_speed = 1.2
+run_speed = 3.4
+sight_range = 18.0
+sight_angle = 200.0
+hearing_range = 14.0
+attack_range = 3.6
+retreat_hp = 0.0
+poise = 120.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"nucleo"])
+loot_table = &"arq_guardian"
+attacks = Array[Dictionary]([{"id": &"de_par_en_par", "anim": &"attack_a", "kind": &"melee", "shape": &"resaca", "fx": &"puertas_abiertas", "range": 3.6, "arc": 150.0, "windup": 0.65, "recover": 1.1, "cooldown": 2.8, "damage_mult": 1.1, "element": &"fisico", "knockback": 5.0}, {"id": &"todos_los_abrigos", "anim": &"attack_b", "kind": &"distancia", "shape": &"resaca", "fx": &"guardarropa", "range": 8.0, "radius": 8.0, "arco": 76.0, "windup": 1.1, "recover": 1.8, "cooldown": 12.0, "damage_mult": 0.95, "element": &"agua", "knockback": 4.0}])

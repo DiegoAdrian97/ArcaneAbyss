@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"sumergido"
+dialogue = &"dlg_eufemia"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "salon_ollas"}, {"anim": "walk", "hour": 9, "point": "salon_barril"}, {"anim": "work", "hour": 11, "point": "salon_fogon"}, {"anim": "sit", "hour": 14, "point": "salon_mesa"}, {"anim": "work", "hour": 17, "point": "salon_ollas"}, {"anim": "sit", "hour": 21, "point": "salon_fogon"}])
+greetings = {
+1: ["¡Las manos! Mostrame las manos. Bueno, comé con la izquierda.", "Hay guiso. Ayer hubo guiso. Mañana te sorprendo: guiso."],
+50: ["Te aparté el fondito, que es lo más rico. No lo grites, que hay cinco en esta mesa y todos saben oler."],
+"extra": [{"conditions": [{"type": "flag", "id": "baile_terminado", "value": true}], "lines": ["Me falta un plato y no lo pienso buscar. Se fue bailando, que sea feliz.", "Hoy cociné para la gente que hay, no para la que podría venir. Sobró igual."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.5,
+&"cara": &"ramiro",
+&"color": &"ceniza",
+&"pelo": &"pelo_rodete",
+&"sombrero": true
+}
+id = &"eufemia"
+display_name = "Eufemia, la de las ollas"

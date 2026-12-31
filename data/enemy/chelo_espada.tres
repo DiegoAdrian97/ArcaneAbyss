@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"chelo_espada"
+display_name = "Pez espada del violonchelo"
+description = "Usa la espada de arco. Es el único de la orquesta que se quedó, y toca solo su parte."
+archetype = &"hechicero"
+base_hp = 168.0
+base_damage = 14.0
+base_xp = 94.0
+armor = 6.0
+resists = Dictionary[StringName, float]({&"agua": 30.0, &"hielo": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/chelo_espada.tscn"
+move_speed = 2.0
+run_speed = 5.8
+sight_range = 22.0
+sight_angle = 200.0
+hearing_range = 16.0
+attack_range = 4.2
+retreat_hp = 0.0
+poise = 40.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"nucleo"])
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"estocada_en_la", "anim": &"attack_a", "kind": &"melee", "shape": &"resaca", "fx": &"estocada_afinada", "range": 4.4, "arc": 50.0, "ancho": 1.3, "windup": 0.55, "recover": 0.85, "cooldown": 2.2, "damage_mult": 1.0, "element": &"fisico", "knockback": 3.0, "statuses": [{"id": &"sangrado", "seconds": 3.0, "potency": 0.0, "dps": 0.06}]}, {"id": &"arco_arriba_arco_abajo", "anim": &"attack_b", "kind": &"distancia", "shape": &"resaca", "fx": &"arco_y_vuelta", "range": 9.6, "radius": 3.0, "ancho": 3.4, "windup": 0.95, "recover": 1.5, "cooldown": 10.5, "damage_mult": 0.85, "element": &"arcano", "knockback": 3.0}])

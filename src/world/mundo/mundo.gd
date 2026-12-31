@@ -163,6 +163,16 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "cf_cuna", "x": -1872, "z": -2702, "b": "cumbres_eternas", "r": 16, "y": 93.1},
 	{"t": "cf_caido", "x": -2096, "z": -2650, "b": "cumbres_eternas", "r": 18, "y": 88.1},
 	{"t": "cf_botas", "x": -2252, "z": -2634, "b": "cumbres_eternas", "r": 15, "y": 95.8},
+	# El Palacio de la Última Pieza, bloque (9-10, 28-29), en el Reino Sumergido.
+	{"t": "pu_palacio", "x": -1648, "z": 4044, "b": "sumergido", "r": 46, "y": 2.4},
+	{"t": "pu_campamento", "x": -1664, "z": 3900, "b": "sumergido", "r": 20, "y": 3.3},
+	{"t": "pu_embarcadero", "x": -1519, "z": 3985, "b": "sumergido", "r": 16, "y": 2.4},
+	{"t": "pu_guardarropa", "x": -1404, "z": 3930, "b": "sumergido", "r": 16, "y": 2.75},
+	{"t": "pu_barca", "x": -1316, "z": 4008, "b": "sumergido", "r": 16, "y": 2.94},
+	{"t": "pu_glorieta", "x": -1444, "z": 4114, "b": "sumergido", "r": 16, "y": 2.95},
+	{"t": "pu_colina", "x": -1484, "z": 4250, "b": "sumergido", "r": 16, "y": 3.06},
+	{"t": "pu_jardin", "x": -1600, "z": 4216, "b": "sumergido", "r": 16, "y": 3.12},
+	{"t": "pu_cocinas", "x": -1724, "z": 4160, "b": "sumergido", "r": 15, "y": 2.95},
 	# La Aduana del Olvido (21–22, 26–27)
 	{"t": "ao_sello", "x": 1344, "z": 3392, "b": "dimension_vacio", "r": 17, "y": 35.3},
 	{"t": "ao_llaves", "x": 1600, "z": 3392, "b": "dimension_vacio", "r": 17, "y": 28},

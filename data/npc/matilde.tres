@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"sumergido"
+dialogue = &"dlg_matilde"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "salon_orilla"}, {"anim": "work", "hour": 9, "point": "salon_palco"}, {"anim": "sit", "hour": 12, "point": "salon_mesa"}, {"anim": "idle", "hour": 15, "point": "salon_silla"}, {"anim": "walk", "hour": 18, "point": "salon_orilla"}, {"anim": "sit", "hour": 21, "point": "salon_palco"}])
+greetings = {
+1: ["Límpiese los pies antes de entrar al campamento. Una invitada puede ser vieja, pero no abandonada.", "Si oye un vals, no lo tararee. Después no se va."],
+50: ["Le guardé una silla en el palco. Es la de la derecha, la que tiene vista."],
+"extra": [{"conditions": [{"type": "flag", "id": "baile_terminado", "value": true}], "lines": ["Hoy me levanté y no se oía nada. Me quedé en la cama escuchándolo.", "Fui a la orilla sin abrigo. Mamá me hubiera matado. ¡Qué lindo estaba!"]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 1.0,
+&"cara": &"carmela",
+&"color": &"blanco",
+&"pelo": &"pelo_corona",
+&"sombrero": false
+}
+id = &"matilde"
+display_name = "Doña Matilde"
