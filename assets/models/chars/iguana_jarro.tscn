@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/pozo/azofar.gd" id="1"]
+
+[node name="iguana_jarro" type="Node3D"]
+script = ExtResource("1")
+especie = &"iguana_jarro"
+eje = 0.66
+periodo = 1.95
+engranes = Array[Dictionary]([
+{"padre":"volante", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(90,0,0), "forma":"capsula", "tam":[0.32, 1.48], "mat":"barro"},
+{"padre":"tic", "pos":Vector3(-0.380,-0.160,-0.400), "rot":Vector3(0,0,24), "forma":"caja", "tam":[0.57, 0.15, 0.2], "mat":"oro"},
+{"padre":"tac", "pos":Vector3(0.380,-0.160,-0.400), "rot":Vector3(0,0,-24), "forma":"caja", "tam":[0.57, 0.15, 0.2], "mat":"oro"},
+{"padre":"tic", "pos":Vector3(-0.380,-0.160,0.390), "rot":Vector3(0,0,24), "forma":"caja", "tam":[0.57, 0.15, 0.2], "mat":"oro"},
+{"padre":"tac", "pos":Vector3(0.380,-0.160,0.390), "rot":Vector3(0,0,-24), "forma":"caja", "tam":[0.57, 0.15, 0.2], "mat":"oro"},
+{"padre":"volante", "pos":Vector3(0.000,0.450,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.24180000000000001, 0.31], "mat":"oro"},
+{"padre":"volante", "pos":Vector3(0.000,0.280,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.3], "mat":"gota"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.66, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.66, 0)

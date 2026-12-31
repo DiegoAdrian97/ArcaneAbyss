@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/pozo/azofar.gd" id="1"]
+
+[node name="acordeon_duna" type="Node3D"]
+script = ExtResource("1")
+especie = &"acordeon_duna"
+eje = 1.32
+periodo = 2.31
+engranes = Array[Dictionary]([
+{"padre":"tic", "pos":Vector3(-0.150,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.14, 0.82, 0.62], "mat":"lona"},
+{"padre":"tac", "pos":Vector3(0.150,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.14, 0.82, 0.62], "mat":"lona"},
+{"padre":"tic", "pos":Vector3(-0.350,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.14, 0.82, 0.62], "mat":"lona"},
+{"padre":"tac", "pos":Vector3(0.350,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.14, 0.82, 0.62], "mat":"lona"},
+{"padre":"tic", "pos":Vector3(-0.550,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.14, 0.82, 0.62], "mat":"lona"},
+{"padre":"tac", "pos":Vector3(0.550,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.14, 0.82, 0.62], "mat":"lona"},
+{"padre":"tic", "pos":Vector3(-0.690,-0.270,-0.270), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.18, 0.09, 0.31], "mat":"oro"},
+{"padre":"tac", "pos":Vector3(0.690,-0.270,-0.270), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.18, 0.09, 0.31], "mat":"oro"},
+{"padre":"tic", "pos":Vector3(-0.690,-0.130,-0.270), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.18, 0.09, 0.31], "mat":"oro"},
+{"padre":"tac", "pos":Vector3(0.690,-0.130,-0.270), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.18, 0.09, 0.31], "mat":"oro"},
+{"padre":"tic", "pos":Vector3(-0.690,0.010,-0.270), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.18, 0.09, 0.31], "mat":"oro"},
+{"padre":"tac", "pos":Vector3(0.690,0.010,-0.270), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.18, 0.09, 0.31], "mat":"oro"},
+{"padre":"tic", "pos":Vector3(-0.690,0.150,-0.270), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.18, 0.09, 0.31], "mat":"oro"},
+{"padre":"tac", "pos":Vector3(0.690,0.150,-0.270), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.18, 0.09, 0.31], "mat":"oro"},
+{"padre":"tic", "pos":Vector3(-0.690,0.290,-0.270), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.18, 0.09, 0.31], "mat":"oro"},
+{"padre":"tac", "pos":Vector3(0.690,0.290,-0.270), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.18, 0.09, 0.31], "mat":"oro"},
+{"padre":"volante", "pos":Vector3(0.000,0.000,-0.360), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.24180000000000001, 0.31], "mat":"oro"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.32, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.32, 0)

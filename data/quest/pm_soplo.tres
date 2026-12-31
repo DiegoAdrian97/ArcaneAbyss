@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="pm_soplo_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Calle de los Toldos"
+type = &"reach"
+target = &"pm_toldos"
+marker = &"pm_toldos"
+
+[sub_resource type="Resource" id="pm_soplo_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Abanico sediento»"
+type = &"kill"
+target = &"abanico_sed"
+marker = &"pm_toldos"
+
+[sub_resource type="Resource" id="pm_soplo_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Afiná la flauta al viento"
+type = &"interact"
+target = &"accion_pm_soplo"
+marker = &"pm_toldos"
+
+[sub_resource type="Resource" id="pm_soplo_tensar"]
+script = ExtResource("2_paso")
+id = &"tensar"
+text = "Tensá los toldos"
+type = &"interact"
+target = &"pm_tensar"
+marker = &"pm_toldos"
+
+[sub_resource type="Resource" id="pm_soplo_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Aníbal"
+type = &"interact"
+target = &"charla_pm_anibal"
+marker = &"anibal"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"anibal"
+region = &"desierto_cristal"
+level = 35
+steps = Array[ExtResource("2_paso")]([SubResource("pm_soplo_llegar"), SubResource("pm_soplo_guardia"), SubResource("pm_soplo_oficio"), SubResource("pm_soplo_tensar"), SubResource("pm_soplo_volver")])
+rewards = {"xp": 3950, "resources": {"oro": 329}}
+prerequisites = Array[StringName]([])
+id = &"pm_soplo"
+display_name = "Una canción a la sombra"
+description = "La calle del este tiene un abanico que roba el aire. Rompelo, afiná mi flauta y tensá los dos toldos para que el suelo vibre al tocar."

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/pozo/azofar.gd" id="1"]
+
+[node name="alacran_grifo" type="Node3D"]
+script = ExtResource("1")
+especie = &"alacran_grifo"
+eje = 0.71
+periodo = 2.00
+engranes = Array[Dictionary]([
+{"padre":"volante", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.74, 0.32, 0.93], "mat":"cobre"},
+{"padre":"volante", "pos":Vector3(0.000,0.000,0.350), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.19], "mat":"oro"},
+{"padre":"volante", "pos":Vector3(0.000,0.160,0.715), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.176], "mat":"oro"},
+{"padre":"volante", "pos":Vector3(0.000,0.320,0.917), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.162], "mat":"oro"},
+{"padre":"volante", "pos":Vector3(0.000,0.480,0.867), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.148], "mat":"oro"},
+{"padre":"volante", "pos":Vector3(0.000,0.640,0.587), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.134], "mat":"oro"},
+{"padre":"volante", "pos":Vector3(0.000,0.800,0.202), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.12], "mat":"oro"},
+{"padre":"volante", "pos":Vector3(0.000,0.800,0.050), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.13], "mat":"gota"},
+{"padre":"tic", "pos":Vector3(-0.480,0.000,-0.480), "rot":Vector3(0,0,0), "forma":"prisma", "tam":[0.5, 0.26, 0.69], "mat":"barro"},
+{"padre":"tac", "pos":Vector3(0.480,0.000,-0.480), "rot":Vector3(0,0,0), "forma":"prisma", "tam":[0.5, 0.26, 0.69], "mat":"barro"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.71, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.71, 0)

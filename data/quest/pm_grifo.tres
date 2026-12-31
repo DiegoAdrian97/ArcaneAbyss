@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="pm_grifo_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Alfar de los Grifos"
+type = &"reach"
+target = &"pm_jarros"
+marker = &"pm_jarros"
+
+[sub_resource type="Resource" id="pm_grifo_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Iguana de jarro»"
+type = &"kill"
+target = &"iguana_jarro"
+marker = &"pm_jarros"
+
+[sub_resource type="Resource" id="pm_grifo_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Tapá el jarro poroso"
+type = &"interact"
+target = &"accion_pm_grifo"
+marker = &"pm_jarros"
+
+[sub_resource type="Resource" id="pm_grifo_parra"]
+script = ExtResource("2_paso")
+id = &"parra"
+text = "Dejá la jarra en el lagar"
+type = &"interact"
+target = &"pm_parra"
+marker = &"pm_lagar"
+
+[sub_resource type="Resource" id="pm_grifo_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Maite"
+type = &"interact"
+target = &"charla_pm_maite"
+marker = &"maite"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"maite"
+region = &"desierto_cristal"
+level = 34
+steps = Array[ExtResource("2_paso")]([SubResource("pm_grifo_llegar"), SubResource("pm_grifo_guardia"), SubResource("pm_grifo_oficio"), SubResource("pm_grifo_parra"), SubResource("pm_grifo_volver")])
+rewards = {"xp": 3950, "resources": {"oro": 329}}
+prerequisites = Array[StringName]([])
+id = &"pm_grifo"
+display_name = "La sed de las piedras"
+description = "En el alfar del oeste quitá de en medio a la iguana y tapá la jarra. Llevala al lagar del suroeste y dejala bajo la parra."

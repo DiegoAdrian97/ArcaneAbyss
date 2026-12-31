@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/pozo/azofar.gd" id="1"]
+
+[node name="custodia_siesta" type="Node3D"]
+script = ExtResource("1")
+especie = &"custodia_siesta"
+eje = 1.21
+periodo = 1.79
+engranes = Array[Dictionary]([
+{"padre":"volante", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.62, 0.008, 1.65, 8], "mat":"barro"},
+{"padre":"volante", "pos":Vector3(0.000,0.470,-0.250), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.6, 0.09, 0.22], "mat":"sol"},
+{"padre":"tic", "pos":Vector3(-0.500,0.000,0.000), "rot":Vector3(0,0,-15), "forma":"caja", "tam":[0.39, 1.24, 0.12], "mat":"lona"},
+{"padre":"tac", "pos":Vector3(0.500,0.000,0.000), "rot":Vector3(0,0,15), "forma":"caja", "tam":[0.39, 1.24, 0.12], "mat":"lona"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.21, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.21, 0)

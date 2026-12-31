@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="pm_instante_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Cámara del Instante"
+type = &"reach"
+target = &"pm_reloj"
+marker = &"pm_reloj"
+
+[sub_resource type="Resource" id="pm_instante_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Custodia de la siesta»"
+type = &"kill"
+target = &"custodia_siesta"
+marker = &"pm_reloj"
+
+[sub_resource type="Resource" id="pm_instante_mando"]
+script = ExtResource("2_paso")
+id = &"mando"
+text = "Vencé a Rey de un instante"
+type = &"kill"
+target = &"rey_instante"
+marker = &"pm_reloj"
+
+[sub_resource type="Resource" id="pm_instante_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Retirá el cristal del reloj"
+type = &"interact"
+target = &"accion_pm_instante"
+marker = &"pm_reloj"
+
+[sub_resource type="Resource" id="pm_instante_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Decidí con Elisa el destino de las horas"
+type = &"choice"
+options = Array[Dictionary]([{"id": "reparto", "text": "Devolvé los minutos a las familias.", "effects": [{"type": "flag", "id": "pm_minutos_devueltos", "value": true}], "rewards": {"resources": {"oro": 400}}}, {"id": "agua", "text": "Que nadie tenga que pagar por el agua.", "effects": [{"type": "flag", "id": "pm_pozo_libre", "value": true}], "rewards": {"resources": {"oro": 200}}}])
+marker = &"elisa"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"elisa"
+region = &"desierto_cristal"
+level = 33
+steps = Array[ExtResource("2_paso")]([SubResource("pm_instante_llegar"), SubResource("pm_instante_guardia"), SubResource("pm_instante_mando"), SubResource("pm_instante_oficio"), SubResource("pm_instante_volver")])
+rewards = {"xp": 7900, "resources": {"oro": 329}, "flags": {"rey_depuesto": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"pm_pesos"])
+id = &"pm_instante"
+display_name = "El dueño de la tarde"
+description = "En la cámara del noreste derrotá a la custodia y al rey. Sacá el cristal y traémelo sin darlo vuelta. Vas a tener que elegir qué hacemos con las horas."

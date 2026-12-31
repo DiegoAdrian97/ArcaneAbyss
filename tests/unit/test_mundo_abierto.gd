@@ -279,7 +279,8 @@ func test_costra_negra() -> void:
 func _hallados(s: Node, barrio: String) -> Dictionary:
 	var found := {}
 	var sectors: Dictionary[Vector2i, bool] = {}
-	var barrios := {"batan": ["bn_esquila", "bn_mazos", "bn_manta", "bn_lavadero", "bn_aldea", "bn_aguja", "bn_secado", "bn_nombre", "bn_trama"],
+	var barrios := {"pozo": ["pm_boca", "pm_balanza", "pm_reloj", "pm_jarros", "pm_pozo", "pm_toldos", "pm_lagar", "pm_camino", "pm_ceca"],
+		"batan": ["bn_esquila", "bn_mazos", "bn_manta", "bn_lavadero", "bn_aldea", "bn_aguja", "bn_secado", "bn_nombre", "bn_trama"],
 		"huerta": ["ht_surco", "ht_cobre", "ht_silo", "ht_flor", "ht_huerta", "ht_tetera", "ht_parra", "ht_riego", "ht_hilo"],
 		"teatro": ["ts_luces", "ts_poleas", "ts_escena", "ts_ropa", "ts_teatro", "ts_foso", "ts_platea", "ts_ensayo", "ts_humo"],
 		"salinas": ["sl_eras", "sl_noria", "sl_altar", "sl_loza", "sl_salinas", "sl_dedal", "sl_escuela", "sl_coro", "sl_cuentas"],
@@ -448,4 +449,24 @@ func test_batan_de_la_niebla() -> void:
 	eq(maniobras.size(), 40, "planes de ataque distintos")
 	_vecinos_y_misiones(found, ["adela", "leon", "luna", "mica", "nico"],
 		[&"bn_lana", &"bn_mazos", &"bn_memoria", &"bn_azul", &"bn_zurcido"])
+	s.free()
+
+
+func test_pozo_de_los_minutos() -> void:
+	var s := _armar(3712, 1152)
+	var found := _hallados(s, "pozo")
+	var maniobras := {}
+	for id: StringName in [&"baldista", &"torno_solar", &"avispa_aljibe", &"pesador_ayer", &"escudilla_tiempo",
+			&"polvo_azul", &"custodia_siesta", &"rey_instante", &"escriba_duna", &"iguana_jarro",
+			&"alacran_grifo", &"abanico_sed", &"cuerda_danza", &"toldo_plegado", &"uva_piedra",
+			&"mirlo_ocre", &"acordeon_duna", &"alfombra_larga", &"lagarto_clepsidra", &"moneda_ultima"]:
+		ok(found.has(id), "falta la criatura %s" % id)
+		var ficha := Database.get_def(&"enemy", id) as EnemyDefinition
+		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "escena propia")
+		for ataque: Dictionary in ficha.attacks:
+			eq(ataque.shape, &"minutero", "habilidad propia")
+			maniobras[str(ataque.esfera)] = true
+	eq(maniobras.size(), 40, "planes de ataque distintos")
+	_vecinos_y_misiones(found, ["mora", "yago", "elisa", "maite", "anibal"],
+		[&"pm_asa", &"pm_pesos", &"pm_instante", &"pm_grifo", &"pm_soplo"])
 	s.free()

@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/pozo/azofar.gd" id="1"]
+
+[node name="rey_instante" type="Node3D"]
+script = ExtResource("1")
+especie = &"rey_instante"
+eje = 1.35
+periodo = 1.84
+engranes = Array[Dictionary]([
+{"padre":"volante", "pos":Vector3(0.000,0.220,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.44], "mat":"cobre"},
+{"padre":"volante", "pos":Vector3(0.000,0.570,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.33540000000000003, 0.43], "mat":"oro"},
+{"padre":"tic", "pos":Vector3(-0.130,0.730,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.12, 0.008, 0.54, 8], "mat":"oro"},
+{"padre":"tac", "pos":Vector3(0.130,0.730,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.12, 0.008, 0.54, 8], "mat":"oro"},
+{"padre":"tic", "pos":Vector3(-0.340,0.730,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.12, 0.008, 0.54, 8], "mat":"oro"},
+{"padre":"tac", "pos":Vector3(0.340,0.730,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.12, 0.008, 0.54, 8], "mat":"oro"},
+{"padre":"volante", "pos":Vector3(0.000,-0.270,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.68, 0.008, 0.97, 8], "mat":"lona"},
+{"padre":"tic", "pos":Vector3(-0.160,0.280,-0.420), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.08], "mat":"gota"},
+{"padre":"tac", "pos":Vector3(0.160,0.280,-0.420), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.08], "mat":"gota"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.35, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.35, 0)

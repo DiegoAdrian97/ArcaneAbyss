@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Aníbal", "text": "Escuchá los toldos. Cuando golpean juntos sé que es hora de tocar.", "options": [{"text": "Ya vibra el suelo.", "next": "fin", "conditions": [{"type": "quest_step", "id": "pm_soplo", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "pm_soplo"}], "effects": []}, {"text": "¿Cómo aprendió la canción?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Aníbal", "text": "Mi hermano oye con las manos. De chicos le ataba un hilo entre la flauta y la muñeca para que sintiera los cambios de nota. Ahora la plaza es grande y el hilo se corta.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "pm_soplo"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Aníbal", "text": "La calle del este tiene un abanico que roba el aire. Rompelo, afiná mi flauta y tensá los dos toldos para que el suelo vibre al tocar.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "pm_soplo"}], "effects": [{"type": "quest_start", "id": "pm_soplo"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Aníbal", "text": "Acaba de pedirme que toque otra. Lo sé porque me respondió con los talones.", "options": [{"text": "Tocá otra.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_pm_anibal", "value": "interact"}]}]}])
+id = &"dlg_anibal"
+display_name = "Aníbal"

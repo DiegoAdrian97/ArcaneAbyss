@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/pozo/azofar.gd" id="1"]
+
+[node name="torno_solar" type="Node3D"]
+script = ExtResource("1")
+especie = &"torno_solar"
+eje = 1.45
+periodo = 1.53
+engranes = Array[Dictionary]([
+{"padre":"volante", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[1.7, 0.21, 0.2], "mat":"cobre"},
+{"padre":"tic", "pos":Vector3(-0.260,0.000,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.4056, 0.52], "mat":"sol"},
+{"padre":"tac", "pos":Vector3(0.260,0.000,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.4056, 0.52], "mat":"sol"},
+{"padre":"tic", "pos":Vector3(-0.440,0.000,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.4056, 0.52], "mat":"sol"},
+{"padre":"tac", "pos":Vector3(0.440,0.000,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.4056, 0.52], "mat":"sol"},
+{"padre":"tic", "pos":Vector3(-0.610,0.000,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.4056, 0.52], "mat":"sol"},
+{"padre":"tac", "pos":Vector3(0.610,0.000,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.4056, 0.52], "mat":"sol"},
+{"padre":"tic", "pos":Vector3(-0.840,0.250,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.1, 0.7, 0.14], "mat":"oro"},
+{"padre":"tac", "pos":Vector3(0.840,0.250,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.1, 0.7, 0.14], "mat":"oro"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.45, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.45, 0)

@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/pozo/azofar.gd" id="1"]
+
+[node name="escudilla_tiempo" type="Node3D"]
+script = ExtResource("1")
+especie = &"escudilla_tiempo"
+eje = 0.86
+periodo = 1.69
+engranes = Array[Dictionary]([
+{"padre":"volante", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.27299999999999996, 0.35], "mat":"barro"},
+{"padre":"volante", "pos":Vector3(0.000,0.120,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.3666, 0.47], "mat":"barro"},
+{"padre":"volante", "pos":Vector3(0.000,0.240,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.4602, 0.59], "mat":"barro"},
+{"padre":"volante", "pos":Vector3(0.000,0.360,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.5538, 0.71], "mat":"barro"},
+{"padre":"volante", "pos":Vector3(0.000,0.310,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.37], "mat":"gota"},
+{"padre":"tic", "pos":Vector3(-0.720,0.340,0.000), "rot":Vector3(0,0,-24), "forma":"prisma", "tam":[0.4, 0.13, 0.23], "mat":"oro"},
+{"padre":"tac", "pos":Vector3(0.720,0.340,0.000), "rot":Vector3(0,0,24), "forma":"prisma", "tam":[0.4, 0.13, 0.23], "mat":"oro"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.86, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.86, 0)

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/pozo/azofar.gd" id="1"]
+
+[node name="polvo_azul" type="Node3D"]
+script = ExtResource("1")
+especie = &"polvo_azul"
+eje = 1.36
+periodo = 1.74
+engranes = Array[Dictionary]([
+{"padre":"tic", "pos":Vector3(-0.270,-0.600,0.400), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.05], "mat":"ala"},
+{"padre":"tac", "pos":Vector3(0.270,-0.600,0.400), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.05], "mat":"ala"},
+{"padre":"tic", "pos":Vector3(-0.413,-0.450,0.216), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.064], "mat":"ala"},
+{"padre":"tac", "pos":Vector3(0.413,-0.450,0.216), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.064], "mat":"ala"},
+{"padre":"tic", "pos":Vector3(-0.425,-0.300,-0.166), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.078], "mat":"ala"},
+{"padre":"tac", "pos":Vector3(0.425,-0.300,-0.166), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.078], "mat":"ala"},
+{"padre":"tic", "pos":Vector3(-0.294,-0.150,-0.396), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.092], "mat":"ala"},
+{"padre":"tac", "pos":Vector3(0.294,-0.150,-0.396), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.092], "mat":"ala"},
+{"padre":"tic", "pos":Vector3(-0.141,0.000,-0.261), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.10600000000000001], "mat":"ala"},
+{"padre":"tac", "pos":Vector3(0.141,0.000,-0.261), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.10600000000000001], "mat":"ala"},
+{"padre":"tic", "pos":Vector3(-0.107,0.150,0.113), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.12000000000000001], "mat":"ala"},
+{"padre":"tac", "pos":Vector3(0.107,0.150,0.113), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.12000000000000001], "mat":"ala"},
+{"padre":"tic", "pos":Vector3(-0.222,0.300,0.384), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.134], "mat":"ala"},
+{"padre":"tac", "pos":Vector3(0.222,0.300,0.384), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.134], "mat":"ala"},
+{"padre":"tic", "pos":Vector3(-0.382,0.450,0.302), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.14800000000000002], "mat":"ala"},
+{"padre":"tac", "pos":Vector3(0.382,0.450,0.302), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.14800000000000002], "mat":"ala"},
+{"padre":"tic", "pos":Vector3(-0.438,0.600,-0.058), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.162], "mat":"ala"},
+{"padre":"tac", "pos":Vector3(0.438,0.600,-0.058), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.162], "mat":"ala"},
+{"padre":"volante", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.3042, 0.39], "mat":"oro"},
+{"padre":"volante", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.17], "mat":"gota"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.36, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.36, 0)

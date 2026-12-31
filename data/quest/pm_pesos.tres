@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="pm_pesos_cuno"]
+script = ExtResource("2_paso")
+id = &"cuno"
+text = "Tomá una moneda sin fecha"
+type = &"interact"
+target = &"pm_cuno"
+marker = &"pm_ceca"
+
+[sub_resource type="Resource" id="pm_pesos_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Plaza de las Pesas"
+type = &"reach"
+target = &"pm_balanza"
+marker = &"pm_balanza"
+
+[sub_resource type="Resource" id="pm_pesos_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Pesador de ayer»"
+type = &"kill"
+target = &"pesador_ayer"
+marker = &"pm_balanza"
+
+[sub_resource type="Resource" id="pm_pesos_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Cambiá la pesa por la moneda"
+type = &"interact"
+target = &"accion_pm_pesos"
+marker = &"pm_balanza"
+
+[sub_resource type="Resource" id="pm_pesos_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Yago"
+type = &"interact"
+target = &"charla_pm_yago"
+marker = &"yago"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"yago"
+region = &"desierto_cristal"
+level = 32
+steps = Array[ExtResource("2_paso")]([SubResource("pm_pesos_cuno"), SubResource("pm_pesos_llegar"), SubResource("pm_pesos_guardia"), SubResource("pm_pesos_oficio"), SubResource("pm_pesos_volver")])
+rewards = {"xp": 3950, "resources": {"oro": 329}}
+prerequisites = Array[StringName]([&"pm_asa"])
+id = &"pm_pesos"
+display_name = "La balanza sin fiel"
+description = "Buscá una moneda sin fecha en la ceca sudeste. En la plaza del norte frená al pesador de ayer y ponela en la balanza."

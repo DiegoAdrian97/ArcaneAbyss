@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Mora", "text": "No me pidas dos baldes. Hoy cumplo años y me quiero quedar hasta que termine el día.", "options": [{"text": "El pañuelo se movió.", "next": "fin", "conditions": [{"type": "quest_step", "id": "pm_asa", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "pm_asa"}], "effects": []}, {"text": "¿Siempre fuiste aguatera?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Mora", "text": "Llevé agua a la casa de mis padres durante nueve veranos. Mi madre dice que me fui ayer. No sé cuál de las dos perdió el tiempo.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "pm_asa"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Mora", "text": "Tomá la cuerda de medir de la casa del sur. Derrotá al baldista en la boca del noroeste, atá un pañuelo al asa y medí la soga.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "pm_asa"}], "effects": [{"type": "quest_start", "id": "pm_asa"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Mora", "text": "Le falta un nudo por cada balde. Yago lleva la cuenta en la plaza de las pesas. Decile que esta vez pague él.", "options": [{"text": "Voy a ver a Yago.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_pm_mora", "value": "interact"}]}]}])
+id = &"dlg_mora"
+display_name = "Mora"

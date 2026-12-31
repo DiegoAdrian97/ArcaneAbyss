@@ -3493,3 +3493,187 @@ func bn_trama() -> void:
 	brillo(0, -3, 2.5, 2, 8)
 	marca("bn_lanzadera", "bn_lanzadera", "herramientas", "Tomar la lanzadera", 1, -3, "El hilo tira hacia el telar mayor.")
 	zona_mision("bn_trama", "Patio de las Lanzaderas", 17)
+
+# Las bocas del acuífero comparten el mecanismo que convierte agua en tiempo.
+func _brocal_pm(dx: float, dz: float, reloj := false) -> void:
+	var pozo := Node3D.new()
+	pozo.add_child(kit.cylinder(1.75,1.6,1.15,"revoque",Vector3.UP*0.52,16),true)
+	pozo.add_child(kit.solid(Vector3(2.9,1.15,2.9),Vector3.UP*0.52),true)
+	pozo.add_child(kit.cylinder(1.36,1.36,0.06,"cristal",Vector3.UP*1.12,16),true)
+	for lado in [-1.0,1.0]:
+		pozo.add_child(kit.box(Vector3(0.24,4,0.24),"madera_viga",Vector3(1.65*lado,2,0)),true)
+	pozo.add_child(kit.box(Vector3(4.4,0.32,0.32),"madera_viga",Vector3.UP*3.76),true)
+	if reloj:
+		for i in 12:
+			var a := TAU*i/12
+			pozo.add_child(kit.box(Vector3.ONE*0.28,"hierro",Vector3(1.1*sin(a),2.49+1.1*cos(a),0)),true)
+		var aguja := kit.box(Vector3(0.11,1.24,0.12),"cristal",Vector3(0.3,3,0.1))
+		aguja.rotation.z = -PI/6
+		pozo.add_child(aguja,true)
+	else:
+		pozo.add_child(kit.box(Vector3(0.06,1.6,0.06),"madera_viga",Vector3.UP*2.9),true)
+		pozo.add_child(kit.cylinder(0.32,0.45,0.68,"hierro",Vector3.UP*1.92,10),true)
+	var at := _en(dx,dz)
+	kit.add(root,pozo,at.x,at.y,0,0,"Brocal")
+
+func _parral_pm(dx: float, dz: float, uvas := false) -> void:
+	var arcos := Node3D.new()
+	for x in [-2.0,2.0]:
+		for z in [-3.0,3.0]:
+			var p := Vector3(x,1.65,z)
+			var dim := Vector3(0.2,3.4,0.2)
+			arcos.add_child(kit.box(dim,"madera_viga",p),true)
+			arcos.add_child(kit.solid(dim,p),true)
+	for i in 9:
+		var z := -3.0+0.75*i
+		arcos.add_child(kit.box(Vector3(4.6,0.13,0.35 if uvas else 0.79),"madera_viga" if uvas else "tela",Vector3(0,3.45-0.18*sin(i*PI/8),z)),true)
+		if uvas:
+			arcos.add_child(kit.cylinder(0.08,0.35,0.64,"cristal",Vector3(sin(i*4)*1.65,2.99,z),7),true)
+	var at := _en(dx,dz)
+	kit.add(root,arcos,at.x,at.y,0,0,"Parral" if uvas else "Toldo")
+
+func pm_boca() -> void:
+	giro = 0.0
+	_brocal_pm(0,-5)
+	_parral_pm(-6,-5)
+	inscripcion("letrero", 3, 2, "Boca de la Siesta", "Prohibido beber del balde mientras sube. La tasa se cobra dos veces.")
+	manada("pm_baldista", ["baldista"], 1, -6, 7, 3)
+	manada("pm_torno_solar", ["torno_solar"], 1, 7, 5, 3)
+	manada("pm_avispa_aljibe", ["avispa_aljibe"], 1, 10, 0, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_pm_asa", "accion_pm_asa", "herramientas", "Atá el pañuelo al asa", 0, -2, "Un hilo plateado sube del agua. La sombra del asa avanza un palmo.")
+	marca("pm_medida", "pm_medida", "herramientas", "Compará los nudos", -4, -3, "Falta exactamente un nudo por balde.")
+	zona_mision("pm_boca", "Boca de la Siesta", 17)
+
+func pm_balanza() -> void:
+	giro = 0.0
+	_brocal_pm(0,-6,true)
+	var fiel := Node3D.new()
+	fiel.add_child(kit.box(Vector3(6,0.18,0.2),"hierro",Vector3.UP*2.45),true)
+	fiel.add_child(kit.box(Vector3(0.24,3,0.24),"hierro",Vector3.UP*1.5),true)
+	for x in [-2.6,2.6]:
+		fiel.add_child(kit.cylinder(0.03,0.03,1.3,"hierro",Vector3(x,1.82,0)),true)
+		fiel.add_child(kit.cylinder(0.48,0.85,0.26,"hierro",Vector3(x,1.1,0)),true)
+	var at := _en(0,-3)
+	kit.add(root,fiel,at.x,at.y,0,0,"Romana")
+	inscripcion("letrero", 3, 2, "Plaza de las Pesas", "Un minuto de infancia pesa tanto como tres de vejez.")
+	manada("pm_pesador_ayer", ["pesador_ayer"], 1, -6, 7, 3)
+	manada("pm_escudilla_tiempo", ["escudilla_tiempo"], 1, 7, 5, 3)
+	manada("pm_polvo_azul", ["polvo_azul"], 1, 10, 0, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_pm_pesos", "accion_pm_pesos", "herramientas", "Cambiá la pesa por la moneda", 2, -2, "Los dos platillos se inclinan hacia el mismo lado.")
+	zona_mision("pm_balanza", "Plaza de las Pesas", 17)
+
+func pm_reloj() -> void:
+	giro = 0.0
+	_brocal_pm(0,-4,true)
+	for x in [-6,6]:
+		espejo_sol(x,-6,0,-4,1.8)
+	casa_adobe(0,-11,0,11,4,5)
+	inscripcion("letrero", 3, 2, "Cámara del Instante", "El rey vivirá mientras quede una sola familia con sed.")
+	manada("pm_custodia_siesta", ["custodia_siesta"], 1, -6, 7, 3)
+	manada("pm_rey_instante", ["rey_instante"], 1, 7, 5, 3)
+	manada("pm_escriba_duna", ["escriba_duna"], 1, 10, 0, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_pm_instante", "accion_pm_instante", "herramientas", "Retirá el cristal del reloj", 0, -2, "Bajo el cristal, miles de sombras diminutas esperan que alguien abra la mano.")
+	zona_mision("pm_reloj", "Cámara del Instante", 17)
+
+func pm_jarros() -> void:
+	giro = 0.0
+	casa_adobe(-6,-6,0)
+	for i in 6:
+		tinaja(i*1.6-2,-4,0.7+i*0.18)
+	inscripcion("letrero", 3, 2, "Alfar de los Grifos", "Maite sólo vende los jarros de a pares.")
+	manada("pm_iguana_jarro", ["iguana_jarro"], 1, -6, 7, 3)
+	manada("pm_alacran_grifo", ["alacran_grifo"], 1, 7, 5, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_pm_grifo", "accion_pm_grifo", "herramientas", "Tapá el jarro poroso", 1, -2, "El tapón ajusta. Ni una gota toca la arena.")
+	zona_mision("pm_jarros", "Alfar de los Grifos", 17)
+
+func pm_pozo() -> void:
+	giro = 0.0
+	_brocal_pm(0,0)
+	_parral_pm(9,1)
+	for x in [-10,0,10]:
+		casa_adobe(x,-11,0,7,5)
+		tinaja(x+3,-7)
+	casa_adobe(-12,1,PI/2)
+	casa_adobe(0,12,PI)
+	inscripcion("padron", -3, -2, "Padrón de nacimientos", "Mora figura nueve veces. Cada verano, con la misma edad.")
+	inscripcion("letrero", 3, 2, "El Pozo de los Minutos", "Cada casa cuelga un pañuelo en el torno al sacar agua. No quedan dos del mismo año.")
+	_punto("pm_mora1", -4, 0)
+	_punto("pm_mora2", -8, -5)
+	_vecino("mora", -4, 0)
+	_punto("pm_yago1", 0, -6)
+	_punto("pm_yago2", 6, -4)
+	_vecino("yago", 0, -6)
+	_punto("pm_elisa1", 5, 0)
+	_punto("pm_elisa2", 9, -5)
+	_vecino("elisa", 5, 0)
+	_punto("pm_maite1", -7, 3)
+	_punto("pm_maite2", -4, 7)
+	_vecino("maite", -7, 3)
+	_punto("pm_anibal1", 6, 6)
+	_punto("pm_anibal2", 9, 2)
+	_vecino("anibal", 6, 6)
+	zona_mision("pm_pozo", "El Pozo de los Minutos", 22)
+
+func pm_toldos() -> void:
+	giro = 0.0
+	for z in [-6,1,8]:
+		_parral_pm(0,z)
+		casa_adobe(-8,z,PI/2,5,4)
+	inscripcion("letrero", 3, 2, "Calle de los Toldos", "El último toldo hace de caja de resonancia.")
+	manada("pm_abanico_sed", ["abanico_sed"], 1, -6, 7, 3)
+	manada("pm_cuerda_danza", ["cuerda_danza"], 1, 7, 5, 3)
+	manada("pm_toldo_plegado", ["toldo_plegado"], 1, 10, 0, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_pm_soplo", "accion_pm_soplo", "herramientas", "Afiná la flauta al viento", 0, -1, "La primera nota levanta un remolino que recorre los toldos.")
+	marca("pm_tensar", "pm_tensar", "herramientas", "Tirá de la driza", 1, 4, "La arena tiembla bajo tus pies.")
+	zona_mision("pm_toldos", "Calle de los Toldos", 17)
+
+func pm_lagar() -> void:
+	giro = 0.0
+	_parral_pm(0,-4,true)
+	_parral_pm(6,-4,true)
+	for i in 4:
+		tinaja(-4,i*1.65-6,1.4)
+	inscripcion("letrero", 3, 2, "Lagar de Piedra", "En memoria del vendimiador que brindaba hasta con las piedras.")
+	manada("pm_uva_piedra", ["uva_piedra"], 1, -6, 7, 3)
+	manada("pm_mirlo_ocre", ["mirlo_ocre"], 1, 7, 5, 3)
+	manada("pm_acordeon_duna", ["acordeon_duna"], 1, 10, 0, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("pm_parra", "pm_parra", "herramientas", "Dejá la jarra", 0, -3, "Alguien brinda con vos.")
+	zona_mision("pm_lagar", "Lagar de Piedra", 17)
+
+func pm_camino() -> void:
+	giro = 0.0
+	casa_adobe(0,-7,0,12,5)
+	_parral_pm(5,0)
+	tinaja(-4,-3)
+	inscripcion("letrero", 3, 2, "Casa de las Leguas", "Se presta cuerda con un nudo por minuto.")
+	manada("pm_alfombra_larga", ["alfombra_larga"], 1, -6, 7, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("pm_soga", "pm_soga", "herramientas", "Recogé la cuerda", 0, -3, "Los nudos están separados por un palmo.")
+	zona_mision("pm_camino", "Casa de las Leguas", 17)
+
+func pm_ceca() -> void:
+	giro = 0.0
+	_brocal_pm(0,-5,true)
+	for x in [-6,6]:
+		casa_adobe(x,-9,0,5,4,4)
+		espejo_sol(x,-4,0,-2)
+	inscripcion("letrero", 3, 2, "Ceca de Arena", "Las piezas sin fecha no pagan tributo.")
+	manada("pm_lagarto_clepsidra", ["lagarto_clepsidra"], 1, -6, 7, 3)
+	manada("pm_moneda_ultima", ["moneda_ultima"], 1, 7, 5, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("pm_cuno", "pm_cuno", "herramientas", "Retirá la moneda", 0, -2, "La cara lisa no refleja el sol.")
+	zona_mision("pm_ceca", "Ceca de Arena", 17)

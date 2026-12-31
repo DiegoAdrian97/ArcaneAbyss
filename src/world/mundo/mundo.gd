@@ -123,6 +123,16 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "bn_secado", "x": -984, "z": 470, "b": "marjal", "r": 17, "y": 8.5},
 	{"t": "bn_nombre", "x": -896, "z": 470, "b": "marjal", "r": 17, "y": 9.2},
 	{"t": "bn_trama", "x": -810, "z": 470, "b": "marjal", "r": 17, "y": 8.72},
+	# El Pozo de los Minutos (30, 17)
+	{"t": "pm_boca", "x": 3628, "z": 1068, "b": "desierto_cristal", "r": 17, "y": 21.4},
+	{"t": "pm_balanza", "x": 3712, "z": 1068, "b": "desierto_cristal", "r": 17, "y": 21.7},
+	{"t": "pm_reloj", "x": 3796, "z": 1068, "b": "desierto_cristal", "r": 17, "y": 30.3},
+	{"t": "pm_jarros", "x": 3628, "z": 1152, "b": "desierto_cristal", "r": 17, "y": 27.8},
+	{"t": "pm_pozo", "x": 3712, "z": 1152, "b": "desierto_cristal", "r": 22, "y": 23},
+	{"t": "pm_toldos", "x": 3796, "z": 1152, "b": "desierto_cristal", "r": 17, "y": 29.1},
+	{"t": "pm_lagar", "x": 3628, "z": 1236, "b": "desierto_cristal", "r": 17, "y": 24.1},
+	{"t": "pm_camino", "x": 3712, "z": 1236, "b": "desierto_cristal", "r": 17, "y": 25.6},
+	{"t": "pm_ceca", "x": 3796, "z": 1236, "b": "desierto_cristal", "r": 17, "y": 35},
 ]
 
 static var _datos: MundoData

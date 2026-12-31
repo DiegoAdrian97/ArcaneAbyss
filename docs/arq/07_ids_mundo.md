@@ -345,3 +345,27 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 | `bn_lista` | interacción | Depósito de Estopa | Leer la lista de Adela |
 | `bn_trama` | zona | (-810,470) | Patio de las Lanzaderas · huso_espiral, lanzadera_rota |
 | `bn_lanzadera` | interacción | Patio de las Lanzaderas | Tomar la lanzadera |
+
+## El Pozo de los Minutos (Desierto de Cristal)
+
+| ID | Tipo | (x,z) | Uso |
+|---|---|---|---|
+| `pm_boca` | zona | (3628,1068) | Boca de la Siesta · baldista, torno_solar, avispa_aljibe |
+| `pm_medida` | interacción | Boca de la Siesta | Compará los nudos |
+| `pm_balanza` | zona | (3712,1068) | Plaza de las Pesas · pesador_ayer, escudilla_tiempo, polvo_azul |
+| `pm_reloj` | zona | (3796,1068) | Cámara del Instante · custodia_siesta, rey_instante, escriba_duna |
+| `pm_jarros` | zona | (3628,1152) | Alfar de los Grifos · iguana_jarro, alacran_grifo |
+| `pm_pozo` | zona | (3712,1152) | El Pozo de los Minutos ·  |
+| `mora` | vecino | El Pozo de los Minutos | `pm_mora1`, `pm_mora2`, `pm_asa`, `accion_pm_asa`, `charla_pm_mora` |
+| `yago` | vecino | El Pozo de los Minutos | `pm_yago1`, `pm_yago2`, `pm_pesos`, `accion_pm_pesos`, `charla_pm_yago` |
+| `elisa` | vecino | El Pozo de los Minutos | `pm_elisa1`, `pm_elisa2`, `pm_instante`, `accion_pm_instante`, `charla_pm_elisa` |
+| `maite` | vecino | El Pozo de los Minutos | `pm_maite1`, `pm_maite2`, `pm_grifo`, `accion_pm_grifo`, `charla_pm_maite` |
+| `anibal` | vecino | El Pozo de los Minutos | `pm_anibal1`, `pm_anibal2`, `pm_soplo`, `accion_pm_soplo`, `charla_pm_anibal` |
+| `pm_toldos` | zona | (3796,1152) | Calle de los Toldos · abanico_sed, cuerda_danza, toldo_plegado |
+| `pm_tensar` | interacción | Calle de los Toldos | Tirá de la driza |
+| `pm_lagar` | zona | (3628,1236) | Lagar de Piedra · uva_piedra, mirlo_ocre, acordeon_duna |
+| `pm_parra` | interacción | Lagar de Piedra | Dejá la jarra |
+| `pm_camino` | zona | (3712,1236) | Casa de las Leguas · alfombra_larga |
+| `pm_soga` | interacción | Casa de las Leguas | Recogé la cuerda |
+| `pm_ceca` | zona | (3796,1236) | Ceca de Arena · lagarto_clepsidra, moneda_ultima |
+| `pm_cuno` | interacción | Ceca de Arena | Retirá la moneda |

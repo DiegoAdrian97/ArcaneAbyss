@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Maite", "text": "Si el barro hace ruido cuando bebe es porque estaba muy solo.", "options": [{"text": "La jarra está bajo la parra.", "next": "fin", "conditions": [{"type": "quest_step", "id": "pm_grifo", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "pm_grifo"}], "effects": []}, {"text": "¿Por qué dos jarras?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Maite", "text": "Mi compañero vendimiaba al sur. Desde que murió pongo dos jarras a la sombra y siempre amanece una vacía. Quiero saber si el barro se la toma o si todavía puedo brindar con él.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "pm_grifo"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Maite", "text": "En el alfar del oeste quitá de en medio a la iguana y tapá la jarra. Llevala al lagar del suroeste y dejala bajo la parra.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "pm_grifo"}], "effects": [{"type": "quest_start", "id": "pm_grifo"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Maite", "text": "Hay dos marcas de labios. Una es mía. La otra la voy a dejar donde está.", "options": [{"text": "Salud por los dos.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_pm_maite", "value": "interact"}]}]}])
+id = &"dlg_maite"
+display_name = "Maite"

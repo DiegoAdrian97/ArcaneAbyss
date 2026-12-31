@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Yago", "text": "Los días largos se venden mejor por la mañana.", "options": [{"text": "Los platos apuntan al este.", "next": "fin", "conditions": [{"type": "quest_step", "id": "pm_pesos", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "pm_pesos"}], "effects": []}, {"text": "¿Quién te vendió ese minuto?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Yago", "text": "Mi padre murió cuando yo tenía siete años. Un hombre me vendió otro minuto con él. Nos quedamos los dos mirándonos sin saber qué decir. Llevo media vida juntando para comprar el siguiente.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "pm_pesos"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Yago", "text": "Buscá una moneda sin fecha en la ceca sudeste. En la plaza del norte frená al pesador de ayer y ponela en la balanza.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "pm_pesos"}], "effects": [{"type": "quest_start", "id": "pm_pesos"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Yago", "text": "La aguja señala la cámara. No hay un minuto guardado para mí, ¿verdad? Hablá con Elisa. Ella grabó el primer cuño.", "options": [{"text": "Voy a buscar a Elisa.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_pm_yago", "value": "interact"}]}]}])
+id = &"dlg_yago"
+display_name = "Yago"

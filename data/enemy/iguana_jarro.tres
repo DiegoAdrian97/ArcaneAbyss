@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"iguana_jarro"
+display_name = "Iguana de jarro"
+scene_path = "res://assets/models/chars/iguana_jarro.tscn"
+description = "Carga una alcuza fresca entre las escamas."
+archetype = &"hechicero"
+base_hp = 106.0
+base_damage = 11.0
+base_xp = 49.0
+armor = 16.0
+resists = Dictionary[StringName, float]({&"arcano": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 4.4
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"pm_cuello_de_alcuza", "shape": &"minutero", "esfera": "G A!", "kind": &"melee", "anim": &"attack_a", "range": 2.9, "windup": 0.49, "recover": 0.84, "cooldown": 2.85, "damage_mult": 0.61, "element": &"fuego", "knockback": 3}, {"id": &"pm_coletazo_poroso", "shape": &"minutero", "esfera": "K J I H +G", "kind": &"area", "anim": &"attack_b", "range": 10.0, "windup": 0.86, "recover": 1.45, "cooldown": 8.0, "damage_mult": 0.78, "element": &"fuego", "knockback": 3}])

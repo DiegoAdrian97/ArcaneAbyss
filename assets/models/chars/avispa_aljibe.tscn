@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/pozo/azofar.gd" id="1"]
+
+[node name="avispa_aljibe" type="Node3D"]
+script = ExtResource("1")
+especie = &"avispa_aljibe"
+eje = 1.32
+periodo = 1.58
+engranes = Array[Dictionary]([
+{"padre":"volante", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(90,0,0), "forma":"capsula", "tam":[0.24, 1.2], "mat":"oro"},
+{"padre":"tic", "pos":Vector3(-0.520,0.180,0.000), "rot":Vector3(0,0,-23), "forma":"prisma", "tam":[0.97, 0.07, 0.53], "mat":"ala"},
+{"padre":"tac", "pos":Vector3(0.520,0.180,0.000), "rot":Vector3(0,0,23), "forma":"prisma", "tam":[0.97, 0.07, 0.53], "mat":"ala"},
+{"padre":"volante", "pos":Vector3(0.000,0.000,0.850), "rot":Vector3(90,0,0), "forma":"cono", "tam":[0.14, 0.008, 0.72, 8], "mat":"barro"},
+{"padre":"tic", "pos":Vector3(-0.100,0.000,-0.540), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.1], "mat":"gota"},
+{"padre":"tac", "pos":Vector3(0.100,0.000,-0.540), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.1], "mat":"gota"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.32, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.32, 0)
