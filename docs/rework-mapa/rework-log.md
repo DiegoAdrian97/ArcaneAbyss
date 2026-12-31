@@ -28,6 +28,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sector (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | El Teatro de las Sombras | Ciudad de las Agujas | (15, 19) x −256…0, z 1536…1792 | Codex | 2026-12-31 00:23 |
+| El Mirador de las Lentes | Cordillera de Cristal | (21, 14) x 1280…1536, z 256…512 | Claude | 2026-12-31 00:27 |
 
 ## Hechas
 
