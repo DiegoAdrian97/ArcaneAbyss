@@ -31,7 +31,7 @@ Una por región, dentro de las 8 de cada una. Estado: libre, en curso o hecha. R
 | Tierras Calcinadas | ciudadela vertical alrededor de un cráter | La Corona de Escoria | en curso | Codex |
 | Desierto de Cristal | ciudad amurallada (la única ciudad) | | libre | |
 | Reino Sumergido | palacio hundido en ruinas | El Palacio de la Última Pieza | hecha | Claude |
-| Archipiélago Celestial | fortaleza en varias islas con puentes | | libre | |
+| Archipiélago Celestial | fortaleza en varias islas con puentes | El Alcázar Repartido | en curso | Claude |
 | Valle de Ceniza | castillo sobre una loma | El Castillo sin Blasón | hecha | Claude |
 
 ## En curso
@@ -41,6 +41,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
+| El Alcázar Repartido | Archipiélago Celestial | (16, 25), (17, 25), (16, 26), (17, 26) x 0…512, z 3072…3584 | Claude | 2026-12-31 04:30 |
 
 ## Hechas
 
