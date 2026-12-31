@@ -93,6 +93,7 @@ func _place_rooms() -> void:
 			if l.b == r.id:
 				used.append(l.sb)
 		_scatter(room, rng, used.map(func(s: int) -> Vector3: return socket_transform(r.id, s).origin))
+		_open_circles(room)
 		room.assemble(used)
 		rooms.append(room)
 		for x in (r.size as Vector2i).x:
@@ -103,6 +104,18 @@ func _place_rooms() -> void:
 				var l := light as DynamicLight
 				if l.light_color.b > l.light_color.g:
 					l.light_color = _stratum.accent_color
+
+## Entre las piedras del círculo pasa el jugador pero no la navmesh (radio 0,5): sin enlaces, adentro queda una isla.
+func _open_circles(room: RoomTemplate) -> void:
+	for c: Node in room.get_children():
+		var p := c as KitPiece
+		if p == null or p.piece != &"circulo_piedra" or p.transform.basis.y.length() < 0.5: # los aplastados se pisan
+			continue
+		for gap: Array in [[Vector3(0.9, 0, 0.37), Vector3(2.6, 0, 0.37)], [Vector3(-0.9, 0, 0.3), Vector3(-2.6, 0, 0.3)], [Vector3(0.04, 0, -0.9), Vector3(0.04, 0, -2.6)]]:
+			var link := NavigationLink3D.new()
+			link.start_position = p.transform * (gap[0] as Vector3)
+			link.end_position = p.transform * (gap[1] as Vector3)
+			room.add_child(link)
 
 ## Escombros y velas distintos en cada expedición.
 func _scatter(room: RoomTemplate, rng: RandomNumberGenerator, mouths: Array) -> void:
