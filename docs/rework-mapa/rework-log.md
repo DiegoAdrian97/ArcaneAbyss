@@ -32,7 +32,7 @@ Una por región, dentro de las 8 de cada una. Estado: libre, en curso o hecha. R
 | Desierto de Cristal | ciudad amurallada (la única ciudad) | | libre | |
 | Reino Sumergido | palacio hundido en ruinas | | libre | |
 | Archipiélago Celestial | fortaleza en varias islas con puentes | | libre | |
-| Valle de Ceniza | castillo sobre una loma | | libre | |
+| Valle de Ceniza | castillo sobre una loma | El Castillo sin Blasón | en curso | Claude |
 
 ## En curso
 
@@ -41,6 +41,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
+| El Castillo sin Blasón | Valle de Ceniza | (9, 8), (10, 8), (9, 9), (10, 9) x −1792…−1280, z −1280…−768 | Claude | 2026-12-31 03:09 |
 
 ## Hechas
 
