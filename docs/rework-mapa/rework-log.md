@@ -41,6 +41,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
+| Punta de Rieles | Ciudad de las Agujas | (18, 22), (19, 22), (18, 23), (19, 23) x 512…1024, z 2304…2816 | Claude | 2026-12-31 05:16 |
 
 ## Hechas
 
