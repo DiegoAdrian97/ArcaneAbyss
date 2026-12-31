@@ -40,6 +40,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
+| El Observatorio de la Nieve Roja | Cumbres Eternas | (13, 1), (14, 1), (13, 2), (14, 2) x −768…−256, z −3072…−2560 | Codex | 2026-12-31 19:33 |
 | Las Termas del Barro Ajeno | Pantano de las Almas | (5, 15), (6, 15), (5, 16), (6, 16) x −2816…−2304, z 512…1024 | Claude | 2026-12-31 14:15 |
 | Mapa y senderos (no es una zona) | todas | ver "Reparto" abajo | Claude y Codex | 2026-12-31 13:50 |
 
