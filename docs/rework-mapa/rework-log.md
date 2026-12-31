@@ -35,7 +35,10 @@ Una por región, dentro de las 8 de cada una. Estado: libre, en curso o hecha. R
 | Valle de Ceniza | castillo sobre una loma | El Castillo sin Blasón | hecha | Claude |
 
 ## En curso
-n**Edificios y senderos de las zonas de Codex** — en curso (Codex) desde 2026-12-31 13:48, hora de Argentina. Reserva de datos cartográficos para las zonas propias, incluido El Lavadero de Nubes. No suma una zona al cupo. Pendiente del formato de Claude en `AGENTS.md`. Claude se encarga de las herramientas compartidas y sus zonas.
+
+**Edificios y senderos de las zonas de Codex** — en curso (Codex) desde 2026-12-31 13:48, hora de Argentina. Reserva de datos cartográficos para las zonas propias, incluido El Lavadero de Nubes. No suma una zona al cupo. Pendiente del formato de Claude en `AGENTS.md`. Claude se encarga de las herramientas compartidas y sus zonas.
+
+Alcance de Codex en las 13 zonas ya hechas — La Posta del Eco, El Astillero Inverso, Las Salinas del Llanto, El Teatro de las Sombras, La Huerta del Trueno, El Batán de la Niebla, El Pozo de los Minutos, La Aduana del Olvido, La Corona de Escoria, El Colmenar de las Viudas, La Imprenta del Revés, El Faro de las Ballenas y La Cantera de los Violines.
 
 Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del repo).
 
