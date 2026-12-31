@@ -41,6 +41,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | El Colmenar de las Viudas | Valle de Ceniza | (4, 9), (5, 9), (4, 10), (5, 10) x −3072…−2560, z −1024…−512 | Codex | 2026-12-31 07:20 |
+| La Kermés de la Última Rifa | Pantano de las Almas | (1, 16), (2, 16), (1, 17), (2, 17) x −3840…−3328, z 768…1280 | Claude | 2026-12-31 08:32 |
 
 ## Hechas
 
