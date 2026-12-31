@@ -9,3 +9,14 @@ Codex y Claude trabajan a la vez en el rework del mapa, cada uno en una zona dis
 3. **Antes del push final:** hacé fetch y rebase sobre `origin/main`, sin force push, y conservá los cambios del otro. Si los dos tocaron un mismo archivo, quien llega segundo espera el push del otro e integra lo suyo encima. La versión del juego sube desde la que esté en `main`.
 4. **Al terminar:** pasá tu fila de "En curso" a "Hechas" con su commit, y actualizá `docs/rework-mapa/zonas.json` y `docs/rework-mapa/mapa-rework.png`.
 5. **Reservas ajenas:** no borres ni completes una reserva que no sea tuya.
+
+### Contenido mínimo por zona
+
+Rige desde ahora para toda zona nueva o ampliada. Referencia de tamaño: La Costra Negra (commit `bb13614`).
+
+- 5 NPC con diálogo.
+- 5 misiones: una cadena principal más secundarias.
+- 20 enemigos nuevos, cada uno con modelo o escena propia. No reutilices modelos existentes.
+- Construcciones e historia propias de la zona.
+
+Una zona que no llega al mínimo no pasa a "Hechas". Para ampliar una zona tuya que ya está en "Hechas", reservala igual en "En curso" (regla 2); su fila de "Hechas" queda como está hasta que termines.
