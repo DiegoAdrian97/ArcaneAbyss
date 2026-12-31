@@ -28,4 +28,4 @@ phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"cordillera"])
 loot_table = &"arq_esbirro"
-attacks = Array[Dictionary]([{"id": &"ml_chispas_dobles", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "L0 L180", "range": 4.0, "windup": 0.5, "recover": 0.7, "cooldown": 2.0, "damage_mult": 0.85, "element": &"fisico", "knockback": 1.5, "arc": 50.0}, {"id": &"ml_rebote_eje", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "Q90/Q-90", "range": 11.0, "windup": 0.9, "recover": 1.0, "cooldown": 8.0, "damage_mult": 0.75, "element": &"fisico", "knockback": 1.5}])
+attacks = Array[Dictionary]([{"id": &"ml_chispas_dobles", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "fx": &"chispas", "range": 4.0, "windup": 0.5, "recover": 0.7, "cooldown": 2.0, "damage_mult": 0.85, "element": &"fisico", "knockback": 1.5, "arc": 50.0}, {"id": &"ml_rebote_eje", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "fx": &"rebote", "range": 11.0, "windup": 0.9, "recover": 1.0, "cooldown": 8.0, "damage_mult": 0.75, "element": &"fisico", "knockback": 1.5}])

@@ -497,7 +497,7 @@ func test_mirador_de_las_lentes() -> void:
 			_dentro(s, found)
 			s.free()
 	eq(animales, 1, "lentes: animales en la aldea")
-	var trazos := {}
+	var golpes := {}
 	for id: StringName in [&"copia_tallador", &"copia_nino", &"lupa_andante", &"prisma_reptante", &"anteojo_largo",
 			&"polilla_aurora", &"cuarzo_bruto", &"muela_suelta", &"buril_saltarin", &"reflejo_tardio",
 			&"zorro_facetado", &"ciervo_vitral", &"halo_errante", &"ojo_buey", &"aurora_caida",
@@ -507,8 +507,8 @@ func test_mirador_de_las_lentes() -> void:
 		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "talla propia")
 		for ataque: Dictionary in ficha.attacks:
 			eq(ataque.shape, &"lente", "destello del mirador")
-			trazos[ataque.trazo] = true
-	eq(trazos.size(), 40, "trazos de ataque distintos")
+			golpes[ataque.fx] = true
+	eq(golpes.size(), 40, "golpes distintos")
 	_vecinos_y_misiones(found, ["genaro", "florinda", "socorro", "olimpia", "teodoro"],
 		[&"ml1_copias", &"ml2_cuaderno", &"ml3_velo", &"mls1_ojo", &"mls2_muelas"])
 

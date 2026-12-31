@@ -28,4 +28,4 @@ phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"cordillera"])
 loot_table = &"arq_bestia"
-attacks = Array[Dictionary]([{"id": &"ml_espectro_abierto", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "L-40 L-15 L15 L40", "range": 3.8, "windup": 0.55, "recover": 0.75, "cooldown": 2.1, "damage_mult": 0.8, "element": &"arcano", "knockback": 1.5, "arc": 90.0}, {"id": &"ml_dos_colores", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "Q60 Q-60", "range": 12.0, "windup": 1.0, "recover": 1.0, "cooldown": 8.0, "damage_mult": 0.75, "element": &"arcano", "knockback": 1.5}])
+attacks = Array[Dictionary]([{"id": &"ml_espectro_abierto", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "fx": &"abanico", "range": 3.8, "windup": 0.55, "recover": 0.75, "cooldown": 2.1, "damage_mult": 0.8, "element": &"arcano", "knockback": 1.5, "arc": 90.0}, {"id": &"ml_dos_colores", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "fx": &"espectro", "range": 12.0, "windup": 1.0, "recover": 1.0, "cooldown": 8.0, "damage_mult": 0.75, "element": &"arcano", "knockback": 1.5}])

@@ -28,4 +28,4 @@ phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"cordillera"])
 loot_table = &"arq_hechicero"
-attacks = Array[Dictionary]([{"id": &"ml_ojo_cerca", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "L0 E1.2", "range": 4.0, "windup": 0.6, "recover": 0.9, "cooldown": 2.4, "damage_mult": 0.85, "element": &"arcano", "knockback": 1.5, "arc": 30.0}, {"id": &"ml_tres_miradas", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "L0/L0/L0", "range": 18.0, "windup": 1.2, "recover": 1.0, "cooldown": 9.5, "damage_mult": 0.65, "element": &"arcano", "knockback": 1.5, "ancho": 0.9, "compas": 0.3}])
+attacks = Array[Dictionary]([{"id": &"ml_ojo_cerca", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "fx": &"empujon", "range": 4.0, "windup": 0.6, "recover": 0.9, "cooldown": 2.4, "damage_mult": 0.85, "element": &"arcano", "knockback": 1.5, "arc": 30.0}, {"id": &"ml_tres_miradas", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "fx": &"mira", "range": 18.0, "windup": 1.2, "recover": 1.0, "cooldown": 9.5, "damage_mult": 0.65, "element": &"arcano", "knockback": 1.5, "ancho": 0.9}])

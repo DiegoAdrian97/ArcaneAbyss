@@ -28,4 +28,4 @@ phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"cordillera"])
 loot_table = &"arq_hechicero"
-attacks = Array[Dictionary]([{"id": &"ml_halo_latido", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "E1.5/E2.5", "range": 3.0, "windup": 0.55, "recover": 0.8, "cooldown": 2.3, "damage_mult": 0.8, "element": &"electricidad", "knockback": 1.5, "arc": 360.0}, {"id": &"ml_halos_abiertos", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "A3.5/A5/A6.5", "range": 13.0, "windup": 1.0, "recover": 1.0, "cooldown": 9.0, "damage_mult": 0.7, "element": &"electricidad", "knockback": 1.5}])
+attacks = Array[Dictionary]([{"id": &"ml_halo_latido", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "fx": &"latido", "range": 3.0, "windup": 0.55, "recover": 0.8, "cooldown": 2.3, "damage_mult": 0.8, "element": &"electricidad", "knockback": 1.5, "arc": 360.0}, {"id": &"ml_halos_abiertos", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "fx": &"monedas", "range": 13.0, "windup": 1.0, "recover": 1.0, "cooldown": 9.0, "damage_mult": 0.7, "element": &"electricidad", "knockback": 1.5}])

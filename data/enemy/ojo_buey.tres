@@ -28,4 +28,4 @@ phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"cordillera"])
 loot_table = &"arq_guardian"
-attacks = Array[Dictionary]([{"id": &"ml_vidrio_redondo", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "C2", "range": 4.0, "windup": 0.6, "recover": 0.9, "cooldown": 2.5, "damage_mult": 0.9, "element": &"arcano", "knockback": 1.5, "arc": 40.0}, {"id": &"ml_seis_rayos", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "F6", "range": 12.0, "windup": 1.2, "recover": 1.1, "cooldown": 10.0, "damage_mult": 0.85, "element": &"arcano", "knockback": 1.5}])
+attacks = Array[Dictionary]([{"id": &"ml_vidrio_redondo", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "fx": &"ventanazo", "range": 4.0, "windup": 0.6, "recover": 0.9, "cooldown": 2.5, "damage_mult": 0.9, "element": &"arcano", "knockback": 1.5, "arc": 40.0}, {"id": &"ml_seis_rayos", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "fx": &"rayos", "range": 12.0, "windup": 1.2, "recover": 1.1, "cooldown": 10.0, "damage_mult": 0.85, "element": &"arcano", "knockback": 1.5}])

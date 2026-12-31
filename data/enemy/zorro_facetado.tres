@@ -28,4 +28,4 @@ phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"cordillera"])
 loot_table = &"arq_bestia"
-attacks = Array[Dictionary]([{"id": &"ml_mordida_cruzada", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "L-25 L25", "range": 3.4, "windup": 0.45, "recover": 0.7, "cooldown": 1.8, "damage_mult": 0.85, "element": &"hielo", "knockback": 1.5, "arc": 60.0}, {"id": &"ml_zigzag_facetado", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "Q20/Q-20/Q0", "range": 11.0, "windup": 0.9, "recover": 1.0, "cooldown": 8.0, "damage_mult": 0.7, "element": &"hielo", "knockback": 1.5}])
+attacks = Array[Dictionary]([{"id": &"ml_mordida_cruzada", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "fx": &"cruzada", "range": 3.4, "windup": 0.45, "recover": 0.7, "cooldown": 1.8, "damage_mult": 0.85, "element": &"hielo", "knockback": 1.5, "arc": 60.0}, {"id": &"ml_zigzag_facetado", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "fx": &"zigzag", "range": 11.0, "windup": 0.9, "recover": 1.0, "cooldown": 8.0, "damage_mult": 0.7, "element": &"hielo", "knockback": 1.5}])

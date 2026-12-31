@@ -28,4 +28,4 @@ phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"cordillera"])
 loot_table = &"arq_esbirro"
-attacks = Array[Dictionary]([{"id": &"ml_gota_cae", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "C2.4", "range": 4.5, "windup": 0.65, "recover": 0.8, "cooldown": 2.4, "damage_mult": 0.9, "element": &"hielo", "knockback": 1.5, "arc": 40.0}, {"id": &"ml_gotera", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "C1.2/C1.2/C1.2/C1.2", "range": 12.0, "windup": 0.9, "recover": 1.0, "cooldown": 8.5, "damage_mult": 0.55, "element": &"hielo", "knockback": 1.5, "compas": 0.3}])
+attacks = Array[Dictionary]([{"id": &"ml_gota_cae", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "fx": &"goterazo", "range": 4.5, "windup": 0.65, "recover": 0.8, "cooldown": 2.4, "damage_mult": 0.9, "element": &"hielo", "knockback": 1.5, "arc": 40.0}, {"id": &"ml_gotera", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "fx": &"gotera", "range": 12.0, "windup": 0.9, "recover": 1.0, "cooldown": 8.5, "damage_mult": 0.55, "element": &"hielo", "knockback": 1.5}])

@@ -28,4 +28,4 @@ phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"cordillera"])
 loot_table = &"arq_hechicero"
-attacks = Array[Dictionary]([{"id": &"ml_cinta_abierta", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "L90 L-90 E1", "range": 4.0, "windup": 0.6, "recover": 0.8, "cooldown": 2.3, "damage_mult": 0.85, "element": &"electricidad", "knockback": 1.5, "arc": 180.0}, {"id": &"ml_cielo_bajo", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "A3 F2/A6", "range": 12.0, "windup": 1.1, "recover": 1.0, "cooldown": 9.0, "damage_mult": 0.75, "element": &"electricidad", "knockback": 1.5}])
+attacks = Array[Dictionary]([{"id": &"ml_cinta_abierta", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "fx": &"cintas", "range": 4.0, "windup": 0.6, "recover": 0.8, "cooldown": 2.3, "damage_mult": 0.85, "element": &"electricidad", "knockback": 1.5, "arc": 180.0}, {"id": &"ml_cielo_bajo", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "fx": &"cortina", "range": 12.0, "windup": 1.1, "recover": 1.0, "cooldown": 9.0, "damage_mult": 0.75, "element": &"electricidad", "knockback": 1.5}])

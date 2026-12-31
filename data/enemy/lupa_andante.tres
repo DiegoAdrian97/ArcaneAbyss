@@ -28,4 +28,4 @@ phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"cordillera"])
 loot_table = &"arq_guardian"
-attacks = Array[Dictionary]([{"id": &"ml_foco_quemante", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "C1.6/C1.2", "range": 4.0, "windup": 0.7, "recover": 0.9, "cooldown": 2.6, "damage_mult": 0.95, "element": &"fuego", "knockback": 1.5, "arc": 40.0}, {"id": &"ml_haces_juntos", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "F3/F5", "range": 12.0, "windup": 1.1, "recover": 1.1, "cooldown": 9.0, "damage_mult": 0.8, "element": &"fuego", "knockback": 1.5}])
+attacks = Array[Dictionary]([{"id": &"ml_foco_quemante", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "fx": &"foco", "range": 4.0, "windup": 0.7, "recover": 0.9, "cooldown": 2.6, "damage_mult": 0.95, "element": &"fuego", "knockback": 1.5, "arc": 40.0}, {"id": &"ml_haces_juntos", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "fx": &"solar", "range": 12.0, "windup": 1.1, "recover": 1.1, "cooldown": 9.0, "damage_mult": 0.8, "element": &"fuego", "knockback": 1.5}])

@@ -28,4 +28,4 @@ phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"cordillera"])
 loot_table = &"arq_esbirro"
-attacks = Array[Dictionary]([{"id": &"ml_punzada", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "C1.4", "range": 3.6, "windup": 0.45, "recover": 0.7, "cooldown": 1.9, "damage_mult": 0.9, "element": &"fisico", "knockback": 1.5, "arc": 40.0}, {"id": &"ml_tres_saltos", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "C1/C1.4/C1.8", "range": 10.0, "windup": 0.9, "recover": 1.0, "cooldown": 8.5, "damage_mult": 0.8, "element": &"fisico", "knockback": 1.5}])
+attacks = Array[Dictionary]([{"id": &"ml_punzada", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "fx": &"punzadas", "range": 3.6, "windup": 0.45, "recover": 0.7, "cooldown": 1.9, "damage_mult": 0.9, "element": &"fisico", "knockback": 1.5, "arc": 40.0}, {"id": &"ml_tres_saltos", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "fx": &"grabado", "range": 10.0, "windup": 0.9, "recover": 1.0, "cooldown": 8.5, "damage_mult": 0.8, "element": &"fisico", "knockback": 1.5}])

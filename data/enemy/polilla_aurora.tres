@@ -28,4 +28,4 @@ phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"cordillera"])
 loot_table = &"arq_bestia"
-attacks = Array[Dictionary]([{"id": &"ml_anillo_verde", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "A2.2", "range": 4.5, "windup": 0.6, "recover": 0.8, "cooldown": 2.3, "damage_mult": 0.85, "element": &"electricidad", "knockback": 1.5, "arc": 360.0}, {"id": &"ml_aurora_cerrada", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "A4/A2.5/C1", "range": 12.0, "windup": 1.0, "recover": 1.0, "cooldown": 9.0, "damage_mult": 0.7, "element": &"electricidad", "knockback": 1.5}])
+attacks = Array[Dictionary]([{"id": &"ml_anillo_verde", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "fx": &"polvo", "range": 4.5, "windup": 0.6, "recover": 0.8, "cooldown": 2.3, "damage_mult": 0.85, "element": &"electricidad", "knockback": 1.5, "arc": 360.0}, {"id": &"ml_aurora_cerrada", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "fx": &"escamas", "range": 12.0, "windup": 1.0, "recover": 1.0, "cooldown": 9.0, "damage_mult": 0.7, "element": &"electricidad", "knockback": 1.5}])

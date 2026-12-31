@@ -28,4 +28,4 @@ phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"cordillera"])
 loot_table = &"arq_espectro"
-attacks = Array[Dictionary]([{"id": &"ml_un_segundo_tarde", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "M L0", "range": 6.0, "windup": 0.6, "recover": 0.8, "cooldown": 2.6, "damage_mult": 0.85, "element": &"arcano", "knockback": 1.5, "arc": 30.0}, {"id": &"ml_ida_y_vuelta", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "L0/M L0/L0", "range": 12.0, "windup": 1.0, "recover": 1.0, "cooldown": 9.0, "damage_mult": 0.7, "element": &"arcano", "knockback": 1.5}])
+attacks = Array[Dictionary]([{"id": &"ml_un_segundo_tarde", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "fx": &"retraso", "range": 6.0, "windup": 0.6, "recover": 0.8, "cooldown": 2.6, "damage_mult": 0.85, "element": &"arcano", "knockback": 1.5, "arc": 30.0}, {"id": &"ml_ida_y_vuelta", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "fx": &"vuelta", "range": 12.0, "windup": 1.0, "recover": 1.0, "cooldown": 9.0, "damage_mult": 0.7, "element": &"arcano", "knockback": 1.5}])

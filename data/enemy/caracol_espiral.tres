@@ -28,4 +28,4 @@ phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"cordillera"])
 loot_table = &"arq_guardian"
-attacks = Array[Dictionary]([{"id": &"ml_espiral_suelta", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "E1.3/E1.9/E2.5", "range": 3.0, "windup": 0.7, "recover": 0.9, "cooldown": 2.6, "damage_mult": 0.75, "element": &"arcano", "knockback": 1.5, "arc": 360.0}, {"id": &"ml_tres_brazos", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "L0 L120 L-120", "range": 11.0, "windup": 1.0, "recover": 1.0, "cooldown": 8.5, "damage_mult": 0.8, "element": &"arcano", "knockback": 1.5}])
+attacks = Array[Dictionary]([{"id": &"ml_espiral_suelta", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "fx": &"mazazo", "range": 3.0, "windup": 0.7, "recover": 0.9, "cooldown": 2.6, "damage_mult": 0.75, "element": &"arcano", "knockback": 1.5, "arc": 360.0}, {"id": &"ml_tres_brazos", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "fx": &"espiral", "range": 11.0, "windup": 1.0, "recover": 1.0, "cooldown": 8.5, "damage_mult": 0.8, "element": &"arcano", "knockback": 1.5}])

@@ -371,7 +371,7 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 | `pm_cuno` | interacción | Ceca de Arena | Retirá la moneda |
 
 ## El Mirador de las Lentes (Cordillera de Cristal)
-Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 1280…1792, z 256…768. Veinte criaturas con cuerpo de vidrio armado en código (`src/enemies/lentes/talla.gd`, sobre el de la Vidriera) y destellos `lente` (`destellos.gd`): cada ataque lleva su `trazo` propio (rayos, refracciones, focos, anillos, espejos). Flag final `lente_tapada`.
+Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 1280…1792, z 256…768. Veinte criaturas con cuerpo de vidrio armado en código, uno por especie con su andar y sus gestos (`src/enemies/lentes/talla.gd`, sobre el de la Costra) y golpes `lente` (`destellos.gd`): cada ataque lleva su `fx` propio, una función distinta por golpe (cortes, focos, rayos, cortinas, copias). Flag final `lente_tapada`.
 
 | id | tipo | (x,z) | uso |
 |---|---|---|---|
