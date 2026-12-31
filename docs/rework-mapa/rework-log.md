@@ -16,10 +16,10 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Cumbres Eternas | `cumbres_eternas` | 2 de 8 |
 | Pantano de las Almas | `pantano_almas` | 2 de 8 |
 | Archipiélago Celestial | `archipielago` | 2 de 8 |
-| Tierras Calcinadas | `calcinadas` | 1 de 8 |
+| Tierras Calcinadas | `calcinadas` | 2 de 8 |
 | Reino Sumergido | `sumergido` | 2 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 2 de 8 |
-| **Total** | | 21 de 88 |
+| **Total** | | 22 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -28,7 +28,7 @@ Una por región, dentro de las 8 de cada una. Estado: libre, en curso o hecha. R
 | región | formato | nombre | estado | quién |
 |---|---|---|---|---|
 | Cumbres Eternas | fortaleza de un solo cuerpo contra la montaña | El Contrafuerte | hecha | Claude |
-| Tierras Calcinadas | ciudadela vertical alrededor de un cráter | La Corona de Escoria | en curso | Codex |
+| Tierras Calcinadas | ciudadela vertical alrededor de un cráter | La Corona de Escoria | hecha | Codex |
 | Desierto de Cristal | ciudad amurallada (la única ciudad) | La Andariega | en curso | Claude |
 | Reino Sumergido | palacio hundido en ruinas | El Palacio de la Última Pieza | hecha | Claude |
 | Archipiélago Celestial | fortaleza en varias islas con puentes | El Alcázar Repartido | hecha | Claude |
@@ -40,7 +40,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
-| La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
 | La Andariega | Desierto de Cristal | (24, 17), (25, 17), (24, 18), (25, 18) x 2048…2560, z 1024…1536 | Claude | 2026-12-31 07:16 |
 
 ## Hechas
@@ -70,6 +69,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | Punta de Rieles | Ciudad de las Agujas | 2026-12-31 | 92f5398 | bloque (18…19, 22…23), x 512…1024, z 2304…2816 → px 614…683, 751…819 |
 | Los Señuelos | Marjal de los Ecos | 2026-12-31 | 6551c0ee | bloque (10…11, 16…17), x −1536…−1024, z 768…1280 → px 341…410, 546…614 |
 | El Hielo Prometido | Cordillera de Cristal | 2026-12-31 | 7db42f2f | bloque (19…20, 16…17), x 768…1280, z 768…1280 → px 648…717, 546…614 |
+| La Corona de Escoria | Tierras Calcinadas | 2026-12-31 | ccd8a136 | sectores (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560, px 990…1058, 34…102 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -232,3 +232,11 @@ Pueblo de cortadores de hielo de la Cordillera, bloque de 2 × 2 sectores. Hace 
 - Misiones: `hp1_cien_barras`, `hp2_el_remito`, `hp3_fiebre_terminada` (cadena, con decisión) y `hps1_mil_doscientos_postres`, `hps2_una_cucharita`.
 - Mecánica: helada. El piso se escarcha por turnos y se descongela por turnos; cuando cruje, solo pega lo que sigue blanco. Lo mojado es seguro.
 - Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: abejorro granizo, alce serrador, armiño de aserrín, barquillo zancudo, bolsa de fiebre, budín temblón, carro hielero, dama de compresas, flamenco termómetro, foca barril, frasco de tos, glotón granizado, langostino pica, mamut nevera, narval punzón, oso escarchero, pangolín rallador, pingüino sifón, repartidor vacío, sorbetera loca.
+
+## La Corona de Escoria
+
+Una ciudadela sobre un cráter de fundición. La entrada oriental lleva a tres rampas con descansos de ladrillo y hierro. La campana del rescate está 24 metros por encima del patio. Doce lugares se reparten en cuatro sectores, separados por 128 metros entre vecinos.
+
+Violeta identifica la señal de los mineros atrapados, Isaac devuelve el aire a las galerías y Ada abre la puerta del regente. Silvio busca una chapa de entierro e Iris manda estrellas a los pozos. Al rescatar a la cuadrilla cambian las conversaciones de los cinco vecinos.
+
+Veinte especies con escenas, ciclos de movimiento y poses propias. Cuarenta ataques combinan grietas, respiraderos que arrojan metralla, trampas que se activan al pisarlas y golpes dirigidos. Siete especies recorren también el resto de Tierras Calcinadas.
