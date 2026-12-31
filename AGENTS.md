@@ -34,6 +34,14 @@ Requisitos para toda zona nueva, de Codex o de Claude. Una zona que no los cumpl
 - **Misiones:** variá objetivos y cantidades. No siempre llegar, matar 1, tocar 1 y volver.
 - **Vecinos:** respuestas propias del jugador en cada charla, rutinas con actividades y diálogos que cambien al terminar la historia, leyendo las marcas que la zona guarda.
 
+### Lo que revisan las pruebas
+
+Comprobá estas tres reglas leyendo los datos antes del push final. Si una falla, la corrida "Pruebas" de GitHub sale en rojo.
+
+- **Cara propia para cada vecino:** la combinación de `cara`, `pelo`, `barba` y `color` del `aspecto` no puede ser igual a la de ningún otro archivo de `data/npc/`, tampoco de otras zonas. Cambiar solo `canas` o `sombrero` no alcanza. No uses una cara de `Rostro.DEL_JUGADOR`. Prueba: `test_every_neighbour_is_someone`, en `tests/unit/test_aspecto.gd`.
+- **Dos respuestas como mínimo:** cada nodo de cada diálogo lleva 2 opciones o más, también los de cierre, como `fin` y `libre`. Si las dos cierran lo mismo, tienen que llevar los mismos efectos, para que la misión avance con cualquiera. Solo se salvan los diálogos `nota_` y `pista_`. Prueba: `test_dialogues_have_no_dead_ends`, en `tests/unit/test_story.gd`.
+- **Tope de experiencia del Valle:** las misiones principales 1 a 5 más todas las de `region` `valle`, sin `path`, no repetibles y de nivel 20 o menos tienen que dejar al jugador entre nivel 17 y 22 solo con premios. El nivel 23 llega a los 64.034 de experiencia, y al 31/12/2026 esas misiones ya suman 63.378: quedan 655. Una zona nueva del Valle lleva misiones de nivel 21 o más, que no entran en la cuenta. Las demás regiones no tienen un tope que se pruebe. Prueba: `test_first_town_reaches_level_twenty`, en `tests/unit/test_story.gd`.
+
 ### Tamaño de la zona
 
 Rige para las zonas que se reserven desde ahora. Las hechas y las que ya están en curso no cambian.
