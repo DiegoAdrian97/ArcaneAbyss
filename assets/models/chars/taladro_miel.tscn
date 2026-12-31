@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/colmenar/cera.gd" id="1"]
+
+[node name="taladro_miel" type="Node3D"]
+script = ExtResource("1")
+especie = &"taladro_miel"
+altura = 0.71
+pulso = 1.53
+paso = [["testa", Vector3(0.0, 0.0, 76.0), 0.0, 1], ["iz", Vector3(22.0, 0.0, 0.0), 0.125, 1], ["de", Vector3(-22.0, 0.0, 0.0), 0.25, 1]]
+poses = [{"testa": Vector3(0.0, 0.0, -117.0)}, {"testa": Vector3(0.0, 0.0, 153.0), "p:testa": Vector3(0.0, 0.0, -0.68)}, {"pecho": Vector3(-22.0, 0.0, 0.0)}, {"pecho": Vector3(47.0, 0.0, 0.0), "p:pecho": Vector3(0.0, -0.32, -0.41)}]
+partes = Array[Dictionary]([
+{"padre":"pecho", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(90,0,0), "forma":"capsula", "tam":[0.26, 0.94], "mat":"rama"},
+{"padre":"iz", "pos":Vector3(-0.320,-0.160,-0.295), "rot":Vector3(12,0,32), "forma":"caja", "tam":[0.083, 0.33, 0.09], "mat":"luto"},
+{"padre":"de", "pos":Vector3(0.320,-0.160,-0.295), "rot":Vector3(12,0,-32), "forma":"caja", "tam":[0.083, 0.33, 0.09], "mat":"luto"},
+{"padre":"iz", "pos":Vector3(-0.410,-0.370,-0.295), "rot":Vector3(0,0,-12), "forma":"caja", "tam":[0.07, 0.19, 0.18], "mat":"cobre"},
+{"padre":"de", "pos":Vector3(0.410,-0.370,-0.295), "rot":Vector3(0,0,12), "forma":"caja", "tam":[0.07, 0.19, 0.18], "mat":"cobre"},
+{"padre":"iz", "pos":Vector3(-0.320,-0.160,0.000), "rot":Vector3(-12,0,32), "forma":"caja", "tam":[0.083, 0.33, 0.09], "mat":"luto"},
+{"padre":"de", "pos":Vector3(0.320,-0.160,0.000), "rot":Vector3(-12,0,-32), "forma":"caja", "tam":[0.083, 0.33, 0.09], "mat":"luto"},
+{"padre":"iz", "pos":Vector3(-0.410,-0.370,0.000), "rot":Vector3(0,0,-12), "forma":"caja", "tam":[0.07, 0.19, 0.18], "mat":"cobre"},
+{"padre":"de", "pos":Vector3(0.410,-0.370,0.000), "rot":Vector3(0,0,12), "forma":"caja", "tam":[0.07, 0.19, 0.18], "mat":"cobre"},
+{"padre":"iz", "pos":Vector3(-0.320,-0.160,0.295), "rot":Vector3(12,0,32), "forma":"caja", "tam":[0.083, 0.33, 0.09], "mat":"luto"},
+{"padre":"de", "pos":Vector3(0.320,-0.160,0.295), "rot":Vector3(12,0,-32), "forma":"caja", "tam":[0.083, 0.33, 0.09], "mat":"luto"},
+{"padre":"iz", "pos":Vector3(-0.410,-0.370,0.295), "rot":Vector3(0,0,-12), "forma":"caja", "tam":[0.07, 0.19, 0.18], "mat":"cobre"},
+{"padre":"de", "pos":Vector3(0.410,-0.370,0.295), "rot":Vector3(0,0,12), "forma":"caja", "tam":[0.07, 0.19, 0.18], "mat":"cobre"},
+{"padre":"testa", "pos":Vector3(0.000,0.060,-0.360), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.24], "mat":"cobre"},
+{"padre":"testa", "pos":Vector3(-0.134,0.091,-0.547), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.06], "mat":"luna"},
+{"padre":"testa", "pos":Vector3(0.134,0.091,-0.547), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.06], "mat":"luna"},
+{"padre":"testa", "pos":Vector3(-0.144,0.098,-0.590), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.025199999999999997], "mat":"luto"},
+{"padre":"testa", "pos":Vector3(0.144,0.098,-0.590), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.025199999999999997], "mat":"luto"},
+{"padre":"testa", "pos":Vector3(0.000,0.050,-0.910), "rot":Vector3(-90,0,0), "forma":"cono", "tam":[0.22, 0.008, 0.96, 8], "mat":"cobre"},
+{"padre":"testa", "pos":Vector3(0.000,0.050,-0.560), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.1716, 0.22], "mat":"miel"},
+{"padre":"testa", "pos":Vector3(0.000,0.050,-0.670), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.15132, 0.194], "mat":"miel"},
+{"padre":"testa", "pos":Vector3(0.000,0.050,-0.780), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.13104000000000002, 0.168], "mat":"miel"},
+{"padre":"testa", "pos":Vector3(0.000,0.050,-0.890), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.11076000000000001, 0.14200000000000002], "mat":"miel"},
+{"padre":"testa", "pos":Vector3(0.000,0.050,-1.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.09048, 0.116], "mat":"miel"},
+{"padre":"testa", "pos":Vector3(0.000,0.050,-1.110), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.0702, 0.09], "mat":"miel"},
+{"padre":"iz", "pos":Vector3(-0.360,0.170,0.190), "rot":Vector3(0,0,-12), "forma":"caja", "tam":[0.1, 0.12, 0.86], "mat":"luto"},
+{"padre":"de", "pos":Vector3(0.360,0.170,0.190), "rot":Vector3(0,0,12), "forma":"caja", "tam":[0.1, 0.12, 0.86], "mat":"luto"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.71, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.71, 0)

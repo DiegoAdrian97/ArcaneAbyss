@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/colmenar/cera.gd" id="1"]
+
+[node name="vencejo_ceniza" type="Node3D"]
+script = ExtResource("1")
+especie = &"vencejo_ceniza"
+altura = 1.99
+pulso = 2.26
+paso = [["iz", Vector3(0.0, 0.0, -28.0), 0.0, 4], ["de", Vector3(0.0, 0.0, 28.0), 0.125, 4], ["cola", Vector3(0.0, 27.0, 0.0), 0.25, 1], ["pecho", Vector3(5.0, 0.0, 21.0), 0.375, 1]]
+poses = [{"iz": Vector3(0.0, -76.0, 0.0)}, {"iz": Vector3(0.0, 57.0, 0.0), "pecho": Vector3(0.0, -38.0, 0.0)}, {"p:pecho": Vector3(0.0, 0.66, 0.0)}, {"pecho": Vector3(36.0, 0.0, 134.0), "p:pecho": Vector3(0.0, -0.88, 0.0)}]
+partes = Array[Dictionary]([
+{"padre":"pecho", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(90,0,0), "forma":"capsula", "tam":[0.17, 0.83], "mat":"luto"},
+{"padre":"testa", "pos":Vector3(0.000,0.050,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.17], "mat":"tul"},
+{"padre":"testa", "pos":Vector3(-0.095,0.072,-0.523), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.0425], "mat":"luna"},
+{"padre":"testa", "pos":Vector3(0.095,0.072,-0.523), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.0425], "mat":"luna"},
+{"padre":"testa", "pos":Vector3(-0.102,0.077,-0.553), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.01785], "mat":"luto"},
+{"padre":"testa", "pos":Vector3(0.102,0.077,-0.553), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.01785], "mat":"luto"},
+{"padre":"iz", "pos":Vector3(-0.310,0.000,0.000), "rot":Vector3(0,0,0), "forma":"prisma", "tam":[0.38, 0.08, 0.51], "mat":"tul"},
+{"padre":"de", "pos":Vector3(0.310,0.000,0.000), "rot":Vector3(0,0,0), "forma":"prisma", "tam":[0.38, 0.08, 0.51], "mat":"tul"},
+{"padre":"iz", "pos":Vector3(-0.470,0.107,0.052), "rot":Vector3(0,0,4), "forma":"prisma", "tam":[0.38, 0.08, 0.463], "mat":"luto"},
+{"padre":"de", "pos":Vector3(0.470,0.107,0.052), "rot":Vector3(0,0,-4), "forma":"prisma", "tam":[0.38, 0.08, 0.463], "mat":"luto"},
+{"padre":"iz", "pos":Vector3(-0.630,0.172,0.104), "rot":Vector3(0,0,8), "forma":"prisma", "tam":[0.38, 0.08, 0.41600000000000004], "mat":"tul"},
+{"padre":"de", "pos":Vector3(0.630,0.172,0.104), "rot":Vector3(0,0,-8), "forma":"prisma", "tam":[0.38, 0.08, 0.41600000000000004], "mat":"tul"},
+{"padre":"iz", "pos":Vector3(-0.790,0.169,0.156), "rot":Vector3(0,0,12), "forma":"prisma", "tam":[0.38, 0.08, 0.369], "mat":"luto"},
+{"padre":"de", "pos":Vector3(0.790,0.169,0.156), "rot":Vector3(0,0,-12), "forma":"prisma", "tam":[0.38, 0.08, 0.369], "mat":"luto"},
+{"padre":"iz", "pos":Vector3(-0.950,0.099,0.208), "rot":Vector3(0,0,16), "forma":"prisma", "tam":[0.38, 0.08, 0.322], "mat":"tul"},
+{"padre":"de", "pos":Vector3(0.950,0.099,0.208), "rot":Vector3(0,0,-16), "forma":"prisma", "tam":[0.38, 0.08, 0.322], "mat":"tul"},
+{"padre":"iz", "pos":Vector3(-1.110,-0.011,0.260), "rot":Vector3(0,0,20), "forma":"prisma", "tam":[0.38, 0.08, 0.275], "mat":"luto"},
+{"padre":"de", "pos":Vector3(1.110,-0.011,0.260), "rot":Vector3(0,0,-20), "forma":"prisma", "tam":[0.38, 0.08, 0.275], "mat":"luto"},
+{"padre":"cola", "pos":Vector3(-0.150,0.000,0.620), "rot":Vector3(0,-21,0), "forma":"caja", "tam":[0.11, 0.06, 0.84], "mat":"luto"},
+{"padre":"cola", "pos":Vector3(0.150,0.000,0.620), "rot":Vector3(0,21,0), "forma":"caja", "tam":[0.11, 0.06, 0.84], "mat":"luto"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.99, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.99, 0)

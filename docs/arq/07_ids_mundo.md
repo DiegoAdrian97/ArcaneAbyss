@@ -639,3 +639,32 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 768…1280, z 768…1280.
 | `ce_pozos` | zona | (3776,-2752) | Pozos de Vuelo · raya_termica |
 | `ce_hilo` | interacción | Pozos de Vuelo | Soltá la cometa |
 | `ce_alto` | interacción | La Corona | campana a 24 m de altura |
+
+## El Colmenar de las Viudas (Valle de Ceniza)
+
+| ID | Tipo | (x,z) | Uso |
+|---|---|---|---|
+| `cv_cajon` | zona | (-3008,-832) | Cajones del Luto · obrera_luto, taladro_miel, zangano_ciego |
+| `cv_velas` | zona | (-2880,-960) | Cerería de la Mecha Corta · topillo_mecha, cirio_tuerto, pinza_pabilo |
+| `cv_panal` | zona | (-2624,-832) | Panal de las Ausencias · dama_alveolo, madre_operculo, larva_reliquia |
+| `cv_olmo` | zona | (-2880,-704) | Olmo de los Anillos · urraca_alianza, nido_errante |
+| `cv_plaza` | zona | (-2880,-832) | El Colmenar de las Viudas ·  |
+| `selma` | vecino | El Colmenar de las Viudas | `cv_selma1`, `cv_selma2`, `cv_cera`, `accion_cv_cera`, `charla_cv_selma` |
+| `elvira` | vecino | El Colmenar de las Viudas | `cv_elvira1`, `cv_elvira2`, `cv_luz`, `accion_cv_luz`, `charla_cv_elvira` |
+| `nora` | vecino | El Colmenar de las Viudas | `cv_nora1`, `cv_nora2`, `cv_canto`, `accion_cv_canto`, `charla_cv_nora` |
+| `flavio` | vecino | El Colmenar de las Viudas | `cv_flavio1`, `cv_flavio2`, `cv_aro`, `accion_cv_aro`, `charla_cv_flavio` |
+| `delia` | vecino | El Colmenar de las Viudas | `cv_delia1`, `cv_delia2`, `cv_cardo`, `accion_cv_cardo`, `charla_cv_delia` |
+| `cv_cardal` | zona | (-2752,-704) | Cardal de los Gritos · cardo_mudo, oruga_tul |
+| `cv_prensa` | zona | (-3008,-960) | Prensa de la Primera Miel · sapo_melaza, azucarillo |
+| `cv_muestra` | interacción | Prensa de la Primera Miel | Recogé el primer goteo |
+| `cv_humo` | zona | (-2752,-960) | Patio de los Ahumadores · vencejo_ceniza |
+| `cv_ahumar` | interacción | Patio de los Ahumadores | Acercá la miel al humo |
+| `cv_tul` | zona | (-2880,-576) | Tendal de los Velos · huso_polen |
+| `cv_diente` | interacción | Tendal de los Velos | Revisá el bordado |
+| `cv_frasco` | zona | (-2752,-832) | Galería de los Frascos · tapon_corchero |
+| `cv_guardar` | interacción | Galería de los Frascos | Tapá el frasco |
+| `cv_brezo` | zona | (-2624,-704) | Bancal del Brezo · liebre_brezo |
+| `cv_liberar` | interacción | Bancal del Brezo | Destapá el frasco |
+| `cv_risa` | interacción | Bancal del Brezo | Sacudí el peine |
+| `cv_careta` | zona | (-3008,-704) | Taller de Caretas · escudo_apicola |
+| `cv_mascara` | interacción | Taller de Caretas | Tomá una careta |

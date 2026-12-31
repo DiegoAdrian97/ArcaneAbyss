@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/colmenar/cera.gd" id="1"]
+
+[node name="escudo_apicola" type="Node3D"]
+script = ExtResource("1")
+especie = &"escudo_apicola"
+altura = 1.45
+pulso = 2.47
+paso = [["pecho", Vector3(0.0, 32.0, 0.0), 0.0, 1], ["pecho", "p", Vector3(0.19, 0.08, 0.0), 0.125, 2], ["iz", Vector3(0.0, 0.0, 22.0), 0.25, 1], ["de", Vector3(0.0, 0.0, 22.0), 0.375, 1]]
+poses = [{"pecho": Vector3(0.0, -74.0, 0.0)}, {"pecho": Vector3(0.0, 57.0, 0.0), "p:pecho": Vector3(0.0, 0.0, -0.67)}, {"pecho": Vector3(82.0, 0.0, 0.0)}, {"pecho": Vector3(-15.0, 0.0, 0.0), "e:pecho": Vector3(1.38, 1.38, 0.9)}]
+partes = Array[Dictionary]([
+{"padre":"pecho", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.5772, 0.74], "mat":"cobre"},
+{"padre":"pecho", "pos":Vector3(0.000,0.000,0.140), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.5304000000000001, 0.68], "mat":"rama"},
+{"padre":"pecho", "pos":Vector3(-0.480,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.032, 0.728, 0.03], "mat":"tul"},
+{"padre":"pecho", "pos":Vector3(0.000,-0.480,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.728, 0.032, 0.03], "mat":"tul"},
+{"padre":"pecho", "pos":Vector3(-0.320,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.032, 1.018, 0.03], "mat":"tul"},
+{"padre":"pecho", "pos":Vector3(0.000,-0.320,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[1.018, 0.032, 0.03], "mat":"tul"},
+{"padre":"pecho", "pos":Vector3(-0.160,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.032, 1.192, 0.03], "mat":"tul"},
+{"padre":"pecho", "pos":Vector3(0.000,-0.160,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[1.192, 0.032, 0.03], "mat":"tul"},
+{"padre":"pecho", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.032, 1.25, 0.03], "mat":"tul"},
+{"padre":"pecho", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[1.25, 0.032, 0.03], "mat":"tul"},
+{"padre":"pecho", "pos":Vector3(0.160,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.032, 1.192, 0.03], "mat":"tul"},
+{"padre":"pecho", "pos":Vector3(0.000,0.160,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[1.192, 0.032, 0.03], "mat":"tul"},
+{"padre":"pecho", "pos":Vector3(0.320,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.032, 1.018, 0.03], "mat":"tul"},
+{"padre":"pecho", "pos":Vector3(0.000,0.320,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[1.018, 0.032, 0.03], "mat":"tul"},
+{"padre":"pecho", "pos":Vector3(0.480,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.032, 0.728, 0.03], "mat":"tul"},
+{"padre":"pecho", "pos":Vector3(0.000,0.480,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.728, 0.032, 0.03], "mat":"tul"},
+{"padre":"iz", "pos":Vector3(-0.730,0.000,0.000), "rot":Vector3(0,0,11), "forma":"prisma", "tam":[0.27, 0.65, 0.33], "mat":"cobre"},
+{"padre":"de", "pos":Vector3(0.730,0.000,0.000), "rot":Vector3(0,0,-11), "forma":"prisma", "tam":[0.27, 0.65, 0.33], "mat":"cobre"},
+{"padre":"testa", "pos":Vector3(0.000,0.060,0.120), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.34], "mat":"luto"},
+{"padre":"testa", "pos":Vector3(-0.190,0.104,-0.145), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.085], "mat":"luna"},
+{"padre":"testa", "pos":Vector3(0.190,0.104,-0.145), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.085], "mat":"luna"},
+{"padre":"testa", "pos":Vector3(-0.204,0.114,-0.206), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.0357], "mat":"luto"},
+{"padre":"testa", "pos":Vector3(0.204,0.114,-0.206), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.0357], "mat":"luto"},
+{"padre":"pecho", "pos":Vector3(0.000,0.760,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.13, 0.008, 0.42, 8], "mat":"miel"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.45, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.45, 0)

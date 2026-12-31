@@ -289,6 +289,19 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "ce_torre", "x": 3776, "z": -2880, "b": "calcinadas", "r": 17, "y": 35.8},
 	{"t": "ce_filtro", "x": 3648, "z": -2752, "b": "calcinadas", "r": 17, "y": 48},
 	{"t": "ce_pozos", "x": 3776, "z": -2752, "b": "calcinadas", "r": 17, "y": 45.6},
+	# El Colmenar de las Viudas (4, 9)
+	{"t": "cv_cajon", "x": -3008, "z": -832, "b": "valle", "r": 17, "y": 24.2},
+	{"t": "cv_velas", "x": -2880, "z": -960, "b": "valle", "r": 17, "y": 28.6},
+	{"t": "cv_panal", "x": -2624, "z": -832, "b": "valle", "r": 17, "y": 35.1},
+	{"t": "cv_olmo", "x": -2880, "z": -704, "b": "valle", "r": 17, "y": 27.4},
+	{"t": "cv_plaza", "x": -2880, "z": -832, "b": "valle", "r": 22, "y": 26.5},
+	{"t": "cv_cardal", "x": -2752, "z": -704, "b": "valle", "r": 17, "y": 32.7},
+	{"t": "cv_prensa", "x": -3008, "z": -960, "b": "valle", "r": 17, "y": 26.6},
+	{"t": "cv_humo", "x": -2752, "z": -960, "b": "valle", "r": 17, "y": 34.6},
+	{"t": "cv_tul", "x": -2880, "z": -576, "b": "valle", "r": 17, "y": 23},
+	{"t": "cv_frasco", "x": -2752, "z": -832, "b": "valle", "r": 17, "y": 32.1},
+	{"t": "cv_brezo", "x": -2624, "z": -704, "b": "valle", "r": 17, "y": 35.2},
+	{"t": "cv_careta", "x": -3008, "z": -704, "b": "valle", "r": 17, "y": 23.3},
 ]
 
 static var _datos: MundoData

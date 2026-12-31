@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="cv_aro_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Eliminá tres urracas de alianzas"
+count = 3
+type = &"kill"
+target = &"urraca_alianza"
+marker = &"cv_olmo"
+
+[sub_resource type="Resource" id="cv_aro_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Buscá el anillo de cobre"
+type = &"interact"
+target = &"accion_cv_aro"
+marker = &"cv_olmo"
+
+[sub_resource type="Resource" id="cv_aro_diente"]
+script = ExtResource("2_paso")
+id = &"diente"
+text = "Compará los dientes bordados"
+type = &"interact"
+target = &"cv_diente"
+marker = &"cv_tul"
+
+[sub_resource type="Resource" id="cv_aro_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Flavio"
+type = &"interact"
+target = &"charla_cv_flavio"
+marker = &"flavio"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"flavio"
+region = &"valle"
+level = 12
+steps = Array[ExtResource("2_paso")]([SubResource("cv_aro_guardia"), SubResource("cv_aro_oficio"), SubResource("cv_aro_diente"), SubResource("cv_aro_volver")])
+rewards = {"xp": 960, "resources": {"oro": 80}}
+prerequisites = Array[StringName]([])
+id = &"cv_aro"
+display_name = "Un par desparejo"
+description = "Espantá tres urracas en el olmo del sur. Buscá el aro de cobre y cotejalo con el grabado del velo en el tendal más al sur."

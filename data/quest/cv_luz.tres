@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="cv_luz_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá dos topillos de mecha"
+count = 2
+type = &"kill"
+target = &"topillo_mecha"
+marker = &"cv_velas"
+
+[sub_resource type="Resource" id="cv_luz_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Encendé la mecha trenzada"
+type = &"interact"
+target = &"accion_cv_luz"
+marker = &"cv_velas"
+
+[sub_resource type="Resource" id="cv_luz_guardar"]
+script = ExtResource("2_paso")
+id = &"guardar"
+text = "Tapá el frasco con la voz"
+type = &"interact"
+target = &"cv_guardar"
+marker = &"cv_frasco"
+
+[sub_resource type="Resource" id="cv_luz_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Elvira"
+type = &"interact"
+target = &"charla_cv_elvira"
+marker = &"elvira"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"elvira"
+region = &"valle"
+level = 10
+steps = Array[ExtResource("2_paso")]([SubResource("cv_luz_guardia"), SubResource("cv_luz_oficio"), SubResource("cv_luz_guardar"), SubResource("cv_luz_volver")])
+rewards = {"xp": 960, "resources": {"oro": 80}}
+prerequisites = Array[StringName]([&"cv_cera"])
+id = &"cv_luz"
+display_name = "Dos pulgadas de noche"
+description = "Quitá de en medio a dos topillos en la cerería del norte. Prendé una mecha y atrapá la voz en un frasco al este de la plaza."

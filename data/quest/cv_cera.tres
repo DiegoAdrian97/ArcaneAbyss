@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="cv_cera_muestra"]
+script = ExtResource("2_paso")
+id = &"muestra"
+text = "Llená la cuchara en la prensa"
+type = &"interact"
+target = &"cv_muestra"
+marker = &"cv_prensa"
+
+[sub_resource type="Resource" id="cv_cera_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Cajones del Luto"
+type = &"reach"
+target = &"cv_cajon"
+marker = &"cv_cajon"
+
+[sub_resource type="Resource" id="cv_cera_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Levantá la tapa del cajón azul"
+type = &"interact"
+target = &"accion_cv_cera"
+marker = &"cv_cajon"
+
+[sub_resource type="Resource" id="cv_cera_ahumar"]
+script = ExtResource("2_paso")
+id = &"ahumar"
+text = "Ahumá la muestra"
+type = &"interact"
+target = &"cv_ahumar"
+marker = &"cv_humo"
+
+[sub_resource type="Resource" id="cv_cera_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Selma"
+type = &"interact"
+target = &"charla_cv_selma"
+marker = &"selma"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"selma"
+region = &"valle"
+level = 9
+steps = Array[ExtResource("2_paso")]([SubResource("cv_cera_muestra"), SubResource("cv_cera_llegar"), SubResource("cv_cera_oficio"), SubResource("cv_cera_ahumar"), SubResource("cv_cera_volver")])
+rewards = {"xp": 960, "resources": {"oro": 80}}
+prerequisites = Array[StringName]([])
+id = &"cv_cera"
+display_name = "Una voz en el desayuno"
+description = "Sacá una muestra de la prensa del noroeste y comparala con el cajón azul del oeste. Probá si el humo del noreste la hace hablar."

@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="cv_canto_mascara"]
+script = ExtResource("2_paso")
+id = &"mascara"
+text = "Recogé la careta de malla"
+type = &"interact"
+target = &"cv_mascara"
+marker = &"cv_careta"
+
+[sub_resource type="Resource" id="cv_canto_mando"]
+script = ExtResource("2_paso")
+id = &"mando"
+text = "Vencé a Madre Opérculo"
+type = &"kill"
+target = &"madre_operculo"
+marker = &"cv_panal"
+
+[sub_resource type="Resource" id="cv_canto_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Destapá la celda mayor"
+type = &"interact"
+target = &"accion_cv_canto"
+marker = &"cv_panal"
+
+[sub_resource type="Resource" id="cv_canto_liberar"]
+script = ExtResource("2_paso")
+id = &"liberar"
+text = "Soltá las voces al viento"
+type = &"interact"
+target = &"cv_liberar"
+marker = &"cv_brezo"
+
+[sub_resource type="Resource" id="cv_canto_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Nora"
+type = &"interact"
+target = &"charla_cv_nora"
+marker = &"nora"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"nora"
+region = &"valle"
+level = 11
+steps = Array[ExtResource("2_paso")]([SubResource("cv_canto_mascara"), SubResource("cv_canto_mando"), SubResource("cv_canto_oficio"), SubResource("cv_canto_liberar"), SubResource("cv_canto_volver")])
+rewards = {"xp": 1920, "resources": {"oro": 80}, "flags": {"coro_libre": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"cv_luz"])
+id = &"cv_canto"
+display_name = "El coro de las vivas"
+description = "Buscá una máscara en el taller sudoeste. Vencé a la Madre en el panal del este y destapá la celda. Dejá que el viento del brezal se lleve las voces."

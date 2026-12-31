@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"cirio_tuerto"
+display_name = "Cirio tuerto"
+scene_path = "res://assets/models/chars/cirio_tuerto.tscn"
+description = "Se derrite de un lado cuando alguien miente."
+archetype = &"hechicero"
+base_hp = 67.0
+base_damage = 10.0
+base_xp = 16.0
+armor = 18.0
+resists = Dictionary[StringName, float]({&"fisico": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 4.4
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"cv_lagrima_caliente", "shape": &"enjambre", "kind": &"melee", "anim": &"attack_a", "range": 2.8, "windup": 0.53, "recover": 0.81, "cooldown": 2.8, "damage_mult": 0.54, "element": &"fisico", "knockback": 2}, {"id": &"cv_capilla_de_gotas", "shape": &"enjambre", "kind": &"area", "anim": &"attack_b", "range": 9.5, "windup": 0.9, "recover": 1.49, "cooldown": 9.0, "damage_mult": 0.73, "element": &"arcano", "knockback": 2}])

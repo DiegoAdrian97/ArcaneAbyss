@@ -19,7 +19,7 @@ const MARJAL := "res://assets/regions/marjal/models/%s.glb"
 ## sobre suelo parejo de radio `r`). Adentro de cada uno todo va en metros desde su centro, girado con el lugar.
 
 ## Quién anda suelto en cada zona. En el valle los de siempre van dos veces: los de la posta se cruzan una de cada cinco.
-const GENTE := {&"valle": ["acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro", "acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro", "liebre_plica", "polilla_margen", "rastreador_lacre", "tintero_errante", "leon_rampante", "jabali_defensa", "mirleta_sembrada", "lis_errante", "avestruz_herradura"],
+const GENTE := {&"valle": ["taladro_miel", "zangano_ciego", "topillo_mecha", "urraca_alianza", "oruga_tul", "vencejo_ceniza", "liebre_brezo", "acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro", "acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro", "liebre_plica", "polilla_margen", "rastreador_lacre", "tintero_errante", "leon_rampante", "jabali_defensa", "mirleta_sembrada", "lis_errante", "avestruz_herradura"],
 	&"ciudad": ["alabardero_laton", "bobinador", "saboteador_faro", "guardian_laton", "esbirro_oseo_laton", "espectro_laton", "candileja_fugaz", "percha_curva", "libreto_suelto", "boletero_cobre", "nudo_italiano", "zorra_manivela", "bicho_bolita", "pavo_boletos", "mono_pasamanos", "tranvia_cachorro", "pelicano_equipaje"],
 	&"marjal": ["acechador_pantano", "espectro_pantano", "invocador_pantano", "guardian_pantano", "hechicero_pantano", "cordero_vaho", "sapo_azulete", "golondrina_nudo", "ovillo_fatuo", "rata_jabon", "pato_senuelo", "rana_trompo", "mosquito_barreno", "coipo_formon", "reclamo_ronco", "carpincho_tablon"],
 	&"cordillera": ["acechador_hielo", "esbirro_oseo_hielo", "guardian_hielo", "hechicero_hielo", "espectro_hielo", "zorro_facetado",
@@ -17800,3 +17800,248 @@ func fv_polvorin() -> void:
 	cofre(premio(1), -8.6, 15.6, RegionKit.face(-8.6, 15.6, -6, 6))
 	plantas(["roca_e", "roca_f"], 4, 18.0, 21.0, 0.7, 1.0)
 	zona_mision("fv_polvorin", "El Polvorín del Alto", 26.0)
+
+# Las viudas identifican cada cajón por el número de alzas y el color de su piquera.
+func _cajon_cv(dx: float, dz: float, alzas: int, rumbo := 0.0, azul := false) -> void:
+	var n := Node3D.new()
+	for u: float in [-0.51,0.51]:
+		for v: float in [-0.38,0.38]:
+			n.add_child(kit.box(Vector3(0.13,0.52,0.13),"madera_viga",Vector3(u,0,v)),true)
+	for i in alzas:
+		var base := 0.52+i*0.44
+		n.add_child(kit.box(Vector3(1.3,0.4,1.02),"madera_tabla",Vector3.UP*base),true)
+		n.add_child(kit.box(Vector3(1.34,0.04,1.08),"hierro",Vector3.UP*(base+0.4)),true)
+		n.add_child(kit.box(Vector3(0.48,0.07,0.09),"hierro",Vector3(0,base+0.16,0.53)),true)
+		n.add_child(kit.box(Vector3(0.7,0.06,0.33),"cristal" if azul else "madera_viga",Vector3(0,base+0.1,0.65)),true)
+	var alto := 0.52+alzas*0.44
+	n.add_child(kit.box(Vector3(1.6,0.13,1.35),"madera_viga",Vector3.UP*alto),true)
+	n.add_child(kit.solid(Vector3(1.3,alto+0.13,1.02)),true)
+	var at := _en(dx,dz)
+	kit.add(root,n,at.x,at.y,rumbo-giro,0,"Colmena")
+
+func _galpon_cv(dx: float, dz: float, rumbo: float, velos := false) -> void:
+	var n := Node3D.new()
+	for i: float in [-3,0,3]:
+		for lado: float in [-2,2]:
+			n.add_child(kit.block(Vector3(0.26,3.3,0.26),"madera_viga",Vector3(i,0,lado)),true)
+		n.add_child(kit.box(Vector3(0.32,0.25,4.8),"madera_viga",Vector3(i,3.3,0)),true)
+	if velos:
+		for lado: float in [-1,1]:
+			n.add_child(kit.box(Vector3(6.5,0.06,0.06),"madera_viga",Vector3(0,3.1,lado*2)),true)
+			for k in 4:
+				n.add_child(kit.box(Vector3(1.18,2.26,0.06),"tela",Vector3(k*1.5-2.25,0.84,lado*2)),true)
+	else:
+		n.add_child(kit.block(Vector3(7.4,0.25,5.2),"madera_tabla",Vector3.UP*3.55),true)
+		for k in 6:
+			n.add_child(kit.box(Vector3(6,0.45,0.2),"madera_tabla",Vector3(0,0.49*k,-2)),true)
+		n.add_child(kit.solid(Vector3(6,2.94,0.2),Vector3(0,0,-2)),true)
+	var at := _en(dx,dz)
+	kit.add(root,n,at.x,at.y,rumbo-giro,0,"Secadero")
+
+func _mesa_cv(dx: float, dz: float, oficio: String, rumbo := 0.0) -> void:
+	var n := Node3D.new()
+	for lado: float in [-1,1]:
+		n.add_child(kit.box(Vector3(0.3,0.85,1.1),"madera_viga",Vector3(lado*1.37,0,0)),true)
+	n.add_child(kit.box(Vector3(3.5,0.14,1.3),"madera_tabla",Vector3.UP*0.85),true)
+	n.add_child(kit.solid(Vector3(3.5,0.99,1.3)),true)
+	match oficio:
+		"prensa":
+			for lado: float in [-1,1]:
+				n.add_child(kit.box(Vector3(0.23,2.2,0.25),"hierro",Vector3(lado,0.99,0)),true)
+			n.add_child(kit.box(Vector3(2.5,0.25,0.35),"hierro",Vector3.UP*3.19),true)
+			n.add_child(kit.cylinder(0.58,0.58,0.65,"madera_tabla",Vector3.UP*0.99,12),true)
+			n.add_child(kit.cylinder(0.13,0.13,2.2,"hierro",Vector3.UP*1.64),true)
+			n.add_child(kit.box(Vector3(1.7,0.13,0.14),"madera_viga",Vector3.UP*3.84),true)
+		"humo":
+			n.add_child(kit.cylinder(0.58,0.38,0.95,"hierro",Vector3.UP*0.99,10),true)
+			n.add_child(kit.cylinder(0.38,0.1,0.62,"hierro",Vector3.UP*1.94,10),true)
+			brillo(dx,dz,2.6,1.3,4,Color("ffb651"))
+		_:
+			for i in 6:
+				var pos := Vector3(i*0.5-1.25,0.99,0)
+				var vela := oficio == "velas"
+				var r := 0.08 if vela else 0.21
+				var h := 0.4+0.13*(i%3)
+				n.add_child(kit.cylinder(r,r,h,"revoque" if vela else "cristal",pos,8),true)
+				n.add_child(kit.cylinder(0.02 if vela else r,r*0.32 if vela else r,0.11,"madera_viga",pos+Vector3.UP*h,8),true)
+	var at := _en(dx,dz)
+	kit.add(root,n,at.x,at.y,rumbo-giro,0,"Obrador")
+
+func cv_cajon() -> void:
+	giro = 0.14
+	_cajon_cv(0,-4,4,0,true)
+	for i in 6:
+		_cajon_cv((i-3)*2.6,-8,2+i%3,0.13*i)
+	_galpon_cv(-7,-2,PI/2)
+	inscripcion("letrero", 3, 2, "Cajones del Luto", "Si la abeja trae hilo negro, ya sabe la noticia.")
+	manada("cv_obrera_luto", ["obrera_luto"], 3, -7, 6, 3.5)
+	manada("cv_taladro_miel", ["taladro_miel"], 2, 7, 7, 3.5)
+	manada("cv_zangano_ciego", ["zangano_ciego"], 2, 11, 1, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_cv_cera", "accion_cv_cera", "herramientas", "Levantá la tapa del cajón azul", 0, -2, "El cajón repite la última palabra que pronunciaste.")
+	zona_mision("cv_cajon", "Cajones del Luto", 17)
+
+func cv_velas() -> void:
+	giro = -0.79
+	_galpon_cv(0,-5,0)
+	_mesa_cv(0,-4,"velas")
+	for i in 3:
+		_mesa_cv(-6,-5+i*3,"velas",PI/2)
+	inscripcion("letrero", 3, 2, "Cerería de la Mecha Corta", "Las mechas se trenzan de a dos para que una voz le haga compañía a la otra.")
+	manada("cv_topillo_mecha", ["topillo_mecha"], 3, -9, 6, 3.5)
+	manada("cv_cirio_tuerto", ["cirio_tuerto"], 2, 6, 8, 3.5)
+	manada("cv_pinza_pabilo", ["pinza_pabilo"], 3, 11, -1, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_cv_luz", "accion_cv_luz", "herramientas", "Encendé la mecha trenzada", 0, -2, "La cera canta con la voz de una mujer medio dormida.")
+	zona_mision("cv_velas", "Cerería de la Mecha Corta", 17)
+
+func cv_panal() -> void:
+	giro = 0.45
+	for i in 11:
+		var a := (i+1)*TAU/12
+		_cajon_cv(sin(a)*9,cos(a)*9,4+i%4,a)
+	for i in 3:
+		_cajon_cv(2*i-2,-4,9-2*absi(i-1),0,i==1)
+	brillo(0,-4,4.7,3,9,Color("ffbd44"))
+	inscripcion("letrero", 3, 2, "Panal de las Ausencias", "Aquí dejaron sus nombres quienes querían ser recordados.")
+	manada("cv_dama_alveolo", ["dama_alveolo"], 2, -5, 3, 3.5)
+	manada("cv_madre_operculo", ["madre_operculo", "dama_alveolo"], 2, 0, 1, 3.5)
+	manada("cv_larva_reliquia", ["larva_reliquia"], 2, 5, 3, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_cv_canto", "accion_cv_canto", "herramientas", "Destapá la celda mayor", 0, -2, "La tapa se parte en seis. Un centenar de voces buscan la salida.")
+	zona_mision("cv_panal", "Panal de las Ausencias", 17)
+
+func cv_olmo() -> void:
+	giro = -0.2
+	planta("arbol_joven",0,-5,2.6)
+	for i in 5:
+		planta("tocon",-6+i*2.6,-7-absf(i-2),1.3)
+	_mesa_cv(-6,-3,"aros",0.5)
+	inscripcion("letrero", 3, 2, "Olmo de los Anillos", "El orfebre paga una moneda por cada aro que vuelva con su pareja.")
+	manada("cv_urraca_alianza", ["urraca_alianza"], 4, -10, 2, 3.5)
+	manada("cv_nido_errante", ["nido_errante"], 2, 6, 6, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_cv_aro", "accion_cv_aro", "herramientas", "Buscá el anillo de cobre", 0, -2, "El interior del aro tiene una pequeña muesca.")
+	zona_mision("cv_olmo", "Olmo de los Anillos", 17)
+
+func cv_plaza() -> void:
+	giro = 0.0
+	_galpon_cv(0,-10,0)
+	_mesa_cv(0,-9,"prensa")
+	for lado: float in [-1,1]:
+		_galpon_cv(lado*11,0,-lado*PI/2)
+		_mesa_cv(lado*10,0,"velas" if lado<0 else "frascos",-lado*PI/2)
+		for i in 3:
+			_cajon_cv(lado*(5+i*2.5),10,2+i,-lado*0.4)
+	_galpon_cv(0,14,PI,true)
+	inscripcion("regla",-2,3,"Aviso de duelo","Tres golpes en la tapa, el nombre de quien falta y un pedacito de camisa.")
+	inscripcion("letrero", 3, 2, "El Colmenar de las Viudas", "No servir miel hasta comprobar que las cucharas guardan silencio.")
+	_punto("cv_selma1", 5, 8)
+	_punto("cv_selma2", 0, 6)
+	_vecino("selma", 5, 8)
+	_punto("cv_elvira1", -8, 0)
+	_punto("cv_elvira2", -4, 0)
+	_vecino("elvira", -8, 0)
+	_punto("cv_nora1", 1, -7)
+	_punto("cv_nora2", 5, -4)
+	_vecino("nora", 1, -7)
+	_punto("cv_flavio1", -6, 8)
+	_punto("cv_flavio2", -4, 5)
+	_vecino("flavio", -6, 8)
+	_punto("cv_delia1", 8, 0)
+	_punto("cv_delia2", 4, 2)
+	_vecino("delia", 8, 0)
+	zona_mision("cv_plaza", "El Colmenar de las Viudas", 22)
+
+func cv_cardal() -> void:
+	giro = 1.2
+	for i in 7:
+		for k in 4:
+			planta("lavanda",i*1.6-5,-5-k,1.7)
+	_galpon_cv(-9,-4,0.5,true)
+	inscripcion("letrero", 3, 2, "Cardal de los Gritos", "En primavera hasta los cardos llaman a sus madres.")
+	manada("cv_cardo_mudo", ["cardo_mudo"], 3, -7, 6, 3.5)
+	manada("cv_oruga_tul", ["oruga_tul"], 2, 9, 2, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_cv_cardo", "accion_cv_cardo", "herramientas", "Peiná las flores del cardal", 0, -2, "El peine vibra como si le hicieran cosquillas.")
+	zona_mision("cv_cardal", "Cardal de los Gritos", 17)
+
+func cv_prensa() -> void:
+	giro = -1.05
+	_mesa_cv(0,-4,"prensa")
+	_mesa_cv(-5,-4,"frascos",0.6)
+	_mesa_cv(5,-4,"frascos",-0.6)
+	inscripcion("letrero", 3, 2, "Prensa de la Primera Miel", "Reservar el primer goteo para la escuela.")
+	manada("cv_sapo_melaza", ["sapo_melaza"], 3, -6, 7, 3.5)
+	manada("cv_azucarillo", ["azucarillo"], 2, 7, 3, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("cv_muestra", "cv_muestra", "herramientas", "Recogé el primer goteo", 0, -3, "La cuchara está tibia.")
+	zona_mision("cv_prensa", "Prensa de la Primera Miel", 17)
+
+func cv_humo() -> void:
+	giro = 0.7
+	for i in 4:
+		_mesa_cv(-6+i*4,-4-absf(i-1.5),"humo")
+	plantas(["helecho"],20,9,13)
+	inscripcion("letrero", 3, 2, "Patio de los Ahumadores", "Usar hojas verdes. Las secas hacen toser hasta a los recuerdos.")
+	manada("cv_vencejo_ceniza", ["vencejo_ceniza"], 4, -5, 6, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("cv_ahumar", "cv_ahumar", "herramientas", "Acercá la miel al humo", 1, -3, "Una tos ronca sacude la cuchara.")
+	zona_mision("cv_humo", "Patio de los Ahumadores", 17)
+
+func cv_tul() -> void:
+	giro = -0.4
+	for i in 3:
+		_galpon_cv(-6+6*i,-6,PI/4,true)
+	inscripcion("letrero", 3, 2, "Tendal de los Velos", "Un diente bordado por cada hijo.")
+	manada("cv_huso_polen", ["huso_polen"], 3, 6, 7, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("cv_diente", "cv_diente", "herramientas", "Revisá el bordado", 0, -3, "Son dos dientes de leche bordados en cobre.")
+	zona_mision("cv_tul", "Tendal de los Velos", 17)
+
+func cv_frasco() -> void:
+	giro = 1.6
+	for lado: float in [-1,1]:
+		_galpon_cv(lado*5,-3,-lado*PI/2)
+		_mesa_cv(lado*4,-3,"frascos",PI/2)
+	_mesa_cv(0,-7,"frascos")
+	inscripcion("letrero", 3, 2, "Galería de los Frascos", "Los frascos que cantan se guardan boca abajo.")
+	manada("cv_tapon_corchero", ["tapon_corchero"], 2, 6, 5, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("cv_guardar", "cv_guardar", "herramientas", "Tapá el frasco", 3, -2, "La voz se corta a mitad de una palabra.")
+	zona_mision("cv_frasco", "Galería de los Frascos", 17)
+
+func cv_brezo() -> void:
+	giro = -0.5
+	for i in 6:
+		for k in 5:
+			planta("lavanda",i*2-5,k*2-8,1.2)
+	planta("cerezo",7,-5,1.4)
+	inscripcion("letrero", 3, 2, "Bancal del Brezo", "Soltar los recuerdos a favor del viento.")
+	manada("cv_liebre_brezo", ["liebre_brezo"], 4, -6, 5, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("cv_liberar", "cv_liberar", "herramientas", "Destapá el frasco", 3, 1, "Las voces reconocen el camino a sus casas.")
+	marca("cv_risa", "cv_risa", "herramientas", "Sacudí el peine", -4, 1, "El brezo devuelve una carcajada y el chasquido de una cámara.")
+	zona_mision("cv_brezo", "Bancal del Brezo", 17)
+
+func cv_careta() -> void:
+	giro = 0.9
+	_galpon_cv(-3,-6,0.3)
+	_mesa_cv(-2,-5,"humo",0.3)
+	_galpon_cv(6,-5,PI/2,true)
+	inscripcion("letrero", 3, 2, "Taller de Caretas", "Las caretas se prestan de una generación a otra.")
+	manada("cv_escudo_apicola", ["escudo_apicola"], 3, 0, 8, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("cv_mascara", "cv_mascara", "herramientas", "Tomá una careta", -1, -4, "La malla huele a humo viejo.")
+	zona_mision("cv_careta", "Taller de Caretas", 17)

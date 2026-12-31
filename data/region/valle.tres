@@ -9,7 +9,7 @@ half = 384.0
 music = &"valle"
 ambience_day = Array[StringName]([&"bosque_dia", &"aldea"])
 ambience_night = Array[StringName]([&"bosque_noche"])
-enemies = Array[Dictionary]([{
+enemies = Array[Dictionary]([{"id": "taladro_miel", "weight": 0.64}, {"id": "zangano_ciego", "weight": 0.64}, {"id": "topillo_mecha", "weight": 0.64}, {"id": "urraca_alianza", "weight": 0.64}, {"id": "oruga_tul", "weight": 0.64}, {"id": "vencejo_ceniza", "weight": 0.64}, {"id": "liebre_brezo", "weight": 0.64}, {
 "id": "acechador",
 "weight": 5.0
 }, {

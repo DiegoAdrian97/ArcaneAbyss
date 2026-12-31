@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="cv_cardo_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Cardal de los Gritos"
+type = &"reach"
+target = &"cv_cardal"
+marker = &"cv_cardal"
+
+[sub_resource type="Resource" id="cv_cardo_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Peiná las flores del cardal"
+type = &"interact"
+target = &"accion_cv_cardo"
+marker = &"cv_cardal"
+
+[sub_resource type="Resource" id="cv_cardo_risa"]
+script = ExtResource("2_paso")
+id = &"risa"
+text = "Sacudí el peine entre los brezos"
+type = &"interact"
+target = &"cv_risa"
+marker = &"cv_brezo"
+
+[sub_resource type="Resource" id="cv_cardo_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Delia"
+type = &"interact"
+target = &"charla_cv_delia"
+marker = &"delia"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"delia"
+region = &"valle"
+level = 13
+steps = Array[ExtResource("2_paso")]([SubResource("cv_cardo_llegar"), SubResource("cv_cardo_oficio"), SubResource("cv_cardo_risa"), SubResource("cv_cardo_volver")])
+rewards = {"xp": 960, "resources": {"oro": 80}}
+prerequisites = Array[StringName]([])
+id = &"cv_cardo"
+display_name = "La risa de una espina"
+description = "Peiná las flores al sudeste y llevá el polvo al brezal del este. Ahí el viento separa las risas de los gritos."

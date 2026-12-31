@@ -16,6 +16,7 @@ const POZO := preload("res://src/enemies/pozo/minutero.gd")
 const LENTES := preload("res://src/enemies/lentes/destellos.gd")
 const ADUANA := preload("res://src/enemies/aduana/peaje.gd")
 const CORONA := preload("res://src/enemies/corona/erupcion.gd")
+const COLMENAR := preload("res://src/enemies/colmenar/enjambre.gd")
 const POSTAL := preload("res://src/enemies/eco/ataques_postales.gd")
 const CALCINADA := preload("res://src/enemies/calcinada_attacks.gd")
 const ALUD := preload("res://src/enemies/alud_attacks.gd")
@@ -913,6 +914,8 @@ func _make_telegraph(a: Dictionary, col: Color, w: float) -> Telegraph:
 			return ADUANA.telegraph(self, a, to, col, w)
 		&"erupcion":
 			return CORONA.telegraph(self, a, to, col, w)
+		&"enjambre":
+			return COLMENAR.telegraph(self, a, to, col, w)
 		&"postal":
 			return POSTAL.telegraph(self, a, to, col, w)
 		&"calcinada":
@@ -962,7 +965,7 @@ func _attacking(delta: float) -> void:
 		_desired = Vector3.ZERO
 		# La dirección se fija antes del impacto para que esquivar sirva.
 		if state_time < w * 0.7 and sh in [&"arc", &"lunge", &"charge", &"projectile", &"pantano", &"turbal", &"vidriera", &"calcinada", &"alud", &"lente", &"contrafuerte",
-				&"aparejo", &"marea", &"foco", &"circuito", &"recuerdo", &"minutero", &"peaje", &"erupcion", &"postal", &"blason", &"resaca", &"mitad", &"via", &"reclamo", &"helada", &"mudanza", &"siembra", &"estatuas", &"quema"] and target:
+				&"aparejo", &"marea", &"foco", &"circuito", &"recuerdo", &"minutero", &"peaje", &"erupcion", &"enjambre", &"postal", &"blason", &"resaca", &"mitad", &"via", &"reclamo", &"helada", &"mudanza", &"siembra", &"estatuas", &"quema"] and target:
 			_locked = target.world_position()
 			_turn_to(_locked, delta)
 			if _telegraph and sh != &"projectile":
