@@ -41,6 +41,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
+| El Mirador de las Lentes (correcciones de la revisión) | Cordillera de Cristal | (21, 14), (22, 14), (21, 15), (22, 15) x 1280…1792, z 256…768 | Claude | 2026-12-31 01:00 |
 
 ## Hechas
 
