@@ -267,20 +267,30 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 
 | ID | Tipo | (x,z) | Uso |
 |---|---|---|---|
-| `sl_eras` | zona | (-3797,3627) | Eras de la Costra · rastrillo_ciego, ostra_huerfana, alfiler_rojo |
-| `sl_noria` | zona | (-3712,3627) | Noria de Agua Dulce · noria_sedienta, cantaro_mudo, sifon_vivo |
-| `sl_altar` | zona | (-3627,3627) | Altar de las Pupilas · recaudador_lagrimas, madre_salmuera, pez_exvoto |
-| `sl_loza` | zona | (-3797,3712) | Horno del Azul · salamanquesa_azul, caracola_tono |
-| `sl_salinas` | zona | (-3712,3712) | Las Salinas del Llanto ·  |
-| `salma` | vecino | salinas | `sl_salma1`, `sl_salma2`, `sl_grano`, `accion_sl_grano`, `charla_sl_salma` |
-| `dario` | vecino | salinas | `sl_dario1`, `sl_dario2`, `sl_cauce`, `accion_sl_cauce`, `charla_sl_dario` |
-| `irene` | vecino | salinas | `sl_irene1`, `sl_irene2`, `sl_deuda`, `accion_sl_deuda`, `charla_sl_irene` |
-| `milo` | vecino | salinas | `sl_milo1`, `sl_milo2`, `sl_tono`, `accion_sl_tono`, `charla_sl_milo` |
-| `yara` | vecino | salinas | `sl_yara1`, `sl_yara2`, `sl_dedal`, `accion_sl_dedal`, `charla_sl_yara` |
-| `sl_dedal` | zona | (-3627,3712) | Mercado del Dedal · ermitanio_dedal, pepino_marfil, estrella_manca |
-| `sl_escuela` | zona | (-3797,3797) | Escuela de Cal · pez_lagrima, manta_de_cal, esponja_fiebre |
-| `sl_coro` | zona | (-3712,3797) | Coro de los Pólipos · basilica_coral |
-| `sl_cuentas` | zona | (-3627,3797) | Lonja del Minuto · garrafa_perlas, bogavante_reloj |
+| `sl_eras` | zona | (-3797,3627) | Eras de la Costra · manadas `sl_rastrillo_ciego`, `sl_ostra_huerfana` (con alfiler_rojo), `sl_alfiler_rojo` |
+| `sal_probada` ×3 `accion_sl_grano` | objetivos | eras | los tres cortes, la palada limpia |
+| `sl_noria` | zona | (-3712,3627) | Noria de Agua Dulce · manadas `sl_noria_sedienta`, `sl_cantaro_mudo` (con sifon_vivo), `sl_sifon_vivo` |
+| `accion_sl_cauce` | objetivo | noria | la compuerta del tercer canal |
+| `sl_altar` | zona | (-3627,3627) | Altar de las Pupilas · manadas `sl_pez_exvoto`, `sl_recaudador_lagrimas`, `sl_madre_salmuera` (con pez_exvoto) |
+| `accion_sl_deuda` | objetivo | altar | la vasija del tributo |
+| `sl_loza` | zona | (-3797,3712) | Horno del Azul · manadas `sl_salamanquesa_azul`, `sl_caracola_tono`, `sl_loza_mixta` |
+| `accion_sl_tono` | objetivo | hornos | la fuente sin afinar |
+| `sl_salinas` | zona | (-3712,3712) | Las Salinas del Llanto · el pueblo, sin manadas |
+| `salma` | vecino | salinas | `sl_salma1`, `sl_salma2`, `sl_salma3` (era), `sl_salma4` (asiento), `sl_grano`, `charla_sl_salma` |
+| `dario` | vecino | salinas | `sl_dario1`, `sl_dario2`, `sl_dario3` (pozo), `sl_dario4` (asiento), `sl_cauce`, `charla_sl_dario` |
+| `irene` | vecino | salinas | `sl_irene1`, `sl_irene2`, `sl_irene3` (velas), `sl_irene4` (asiento), `sl_deuda`, `charla_sl_irene` |
+| `milo` | vecino | salinas | `sl_milo1`, `sl_milo2`, `sl_milo3` (torno), `sl_milo4` (asiento), `sl_tono`, `charla_sl_milo` |
+| `yara` | vecino | salinas | `sl_yara1`, `sl_yara2`, `sl_yara3` (bastidor), `sl_yara4` (asiento), `sl_dedal`, `charla_sl_yara` |
+| `sl_dedal` | zona | (-3627,3712) | Mercado del Dedal · manadas `sl_ermitanio_dedal`, `sl_pepino_marfil`, `sl_estrella_manca` (con pepino_marfil) |
+| `prenda_bordada` ×3 `accion_sl_dedal` | objetivos | mercado | las prendas colgadas, el dedal en la balanza |
+| `sl_escuela` | zona | (-3797,3797) | Escuela de Cal · manadas `sl_pez_lagrima`, `sl_manta_de_cal`, `sl_esponja_fiebre` (con pez_lagrima) |
+| `abecedario_cal` | objetivo | escuela | el pizarrón que completa la frase de la compuerta |
+| `sl_coro` | zona | (-3712,3797) | Coro de los Pólipos · manadas `sl_basilica_coral`, `sl_coro_desafinado` (caracola_tono, pez_lagrima) |
+| `nombre_pagado` ×4 | objetivo | coro | las familias que ya pagaron |
+| `sl_cuentas` | zona | (-3627,3797) | Lonja del Minuto · manadas `sl_garrafa_perlas`, `sl_bogavante_reloj`, `sl_cuentas_mixta` |
+| `recibo_pasaje` | objetivo | lonja | el recibo del dedal empeñado |
+
+`sl_deuda` guarda la decisión con Irene (`casa` o `mar`) y, al cerrar, la marca `tributo_roto`.
 
 ## El Teatro de las Sombras (Ciudad de las Agujas)
 

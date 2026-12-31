@@ -3,20 +3,39 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
-[sub_resource type="Resource" id="sl_deuda_llegar"]
+[sub_resource type="Resource" id="sl_deuda_nombres"]
 script = ExtResource("2_paso")
-id = &"llegar"
-text = "Buscá el Altar de las Pupilas"
-type = &"reach"
-target = &"sl_altar"
+id = &"nombres"
+text = "Escuchá cuatro columnas del Coro de los Pólipos"
+type = &"interact"
+target = &"nombre_pagado"
+count = 4
+marker = &"sl_coro"
+
+[sub_resource type="Resource" id="sl_deuda_reparto"]
+script = ExtResource("2_paso")
+id = &"reparto"
+text = "Decidí con Irene qué se hace con lo que guarda la vasija"
+type = &"choice"
+options = Array[Dictionary]([{"id": "casa", "text": "Devolver cada pena y cada risa a su casa", "rewards": {"resources": {"esencia": 10}}, "effects": []}, {"id": "mar", "text": "Soltarlo todo al mar", "rewards": {"resources": {"mineral": 10}}, "effects": []}])
+marker = &"irene"
+
+[sub_resource type="Resource" id="sl_deuda_rezos"]
+script = ExtResource("2_paso")
+id = &"rezos"
+text = "Callá a los peces exvoto del altar"
+type = &"kill"
+target = &"pez_exvoto"
+count = 3
 marker = &"sl_altar"
 
 [sub_resource type="Resource" id="sl_deuda_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Recaudador de lágrimas»"
+text = "Vencé a los recaudadores de lágrimas"
 type = &"kill"
 target = &"recaudador_lagrimas"
+count = 2
 marker = &"sl_altar"
 
 [sub_resource type="Resource" id="sl_deuda_mando"]
@@ -49,9 +68,9 @@ act = 3
 giver = &"irene"
 region = &"sumergido"
 level = 80
-steps = Array[ExtResource("2_paso")]([SubResource("sl_deuda_llegar"), SubResource("sl_deuda_guardia"), SubResource("sl_deuda_mando"), SubResource("sl_deuda_oficio"), SubResource("sl_deuda_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("sl_deuda_nombres"), SubResource("sl_deuda_reparto"), SubResource("sl_deuda_rezos"), SubResource("sl_deuda_guardia"), SubResource("sl_deuda_mando"), SubResource("sl_deuda_oficio"), SubResource("sl_deuda_volver")])
 rewards = {"xp": 42000, "resources": {"oro": 2600}, "flags": {"tributo_roto": true}, "items": ["conjunto"]}
 prerequisites = Array[StringName]([&"sl_cauce"])
 id = &"sl_deuda"
 display_name = "Una pena por casa"
-description = "En el altar al noreste vencé al recaudador y a la Madre de la salmuera. Rompé la vasija. Si oís mi voz, dejala salir."
+description = "El recaudador cambió el trato: ya no cobra una pena por casa, cobra todo. Escuchá a los que pagaron, decidí con Irene y partí la vasija del altar."

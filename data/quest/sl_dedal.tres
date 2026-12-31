@@ -3,20 +3,38 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
-[sub_resource type="Resource" id="sl_dedal_llegar"]
+[sub_resource type="Resource" id="sl_dedal_irene"]
 script = ExtResource("2_paso")
-id = &"llegar"
-text = "Buscá el Mercado del Dedal"
-type = &"reach"
-target = &"sl_dedal"
-marker = &"sl_dedal"
+id = &"irene"
+text = "Preguntale a Irene por los remates"
+type = &"talk"
+target = &"irene"
+marker = &"irene"
+
+[sub_resource type="Resource" id="sl_dedal_recibo"]
+script = ExtResource("2_paso")
+id = &"recibo"
+text = "Buscá el recibo en la Lonja del Minuto"
+type = &"interact"
+target = &"recibo_pasaje"
+marker = &"sl_cuentas"
 
 [sub_resource type="Resource" id="sl_dedal_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Ermitaño de dedal»"
+text = "Echá a los ermitaños de dedal del mercado"
 type = &"kill"
 target = &"ermitanio_dedal"
+count = 3
+marker = &"sl_dedal"
+
+[sub_resource type="Resource" id="sl_dedal_punto"]
+script = ExtResource("2_paso")
+id = &"punto"
+text = "Reconocé el punto entre las prendas colgadas"
+type = &"interact"
+target = &"prenda_bordada"
+count = 3
 marker = &"sl_dedal"
 
 [sub_resource type="Resource" id="sl_dedal_oficio"]
@@ -41,9 +59,9 @@ act = 3
 giver = &"yara"
 region = &"sumergido"
 level = 82
-steps = Array[ExtResource("2_paso")]([SubResource("sl_dedal_llegar"), SubResource("sl_dedal_guardia"), SubResource("sl_dedal_oficio"), SubResource("sl_dedal_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("sl_dedal_irene"), SubResource("sl_dedal_recibo"), SubResource("sl_dedal_guardia"), SubResource("sl_dedal_punto"), SubResource("sl_dedal_oficio"), SubResource("sl_dedal_volver")])
 rewards = {"xp": 30000, "resources": {"oro": 2600}}
 prerequisites = Array[StringName]([])
 id = &"sl_dedal"
 display_name = "El dedo de plata"
-description = "Al este, en el mercado, un ermitaño se adueñó del dedal. Sacalo de la balanza y traeme la prenda antes de que la rematen."
+description = "El dedal de la madre de Yara está en el remate y hoy baja el martillo. Seguile el rastro a la prenda antes de que la vendan."

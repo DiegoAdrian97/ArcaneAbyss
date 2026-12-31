@@ -52,6 +52,8 @@ const SIZES := {
 	"aguja_boreal": [0.5, 1.9], "almirante_hueco": [0.55, 2.4], "ancla_hambre": [0.8, 2.7], "boya_funebre": [0.55, 2.65], "buzo_seco": [0.55, 2.2], "cabrestante_viudo": [0.85, 1.65], "cajon_naufrago": [0.5, 1.0],
 	"carena_hueso": [0.9, 2.3], "cometa_jarcia": [0.5, 2.7], "farol_abismal": [0.55, 2.4], "gaviota_clavos": [0.5, 2.0], "grillete_gemelo": [0.55, 1.05], "proa_huerfana": [0.9, 1.95], "raya_bodega": [0.7, 1.7],
 	"rosa_hendida": [0.6, 2.2], "sierra_sorda": [0.6, 1.15], "teredo_lunar": [0.5, 1.85], "timon_suelto": [0.65, 2.2], "vela_despierta": [0.65, 2.9], "vigia_inverso": [0.55, 3.05],
+	"alfiler_rojo": [0.4, 2.1], "basilica_coral": [1.0, 2.8], "bogavante_reloj": [0.6, 1.15], "cantaro_mudo": [0.65, 1.6], "caracola_tono": [0.55, 1.55], "ermitanio_dedal": [0.55, 1.1], "esponja_fiebre": [0.65, 1.65], "estrella_manca": [0.6, 1.9], "garrafa_perlas": [0.5, 1.6], "madre_salmuera": [0.8, 2.2],
+	"manta_de_cal": [0.9, 1.8], "noria_sedienta": [0.8, 2.45], "ostra_huerfana": [0.65, 0.9], "pepino_marfil": [0.5, 0.95], "pez_exvoto": [0.5, 1.9], "pez_lagrima": [0.5, 2.6], "rastrillo_ciego": [0.55, 1.6], "recaudador_lagrimas": [0.45, 2.6], "salamanquesa_azul": [0.5, 0.66], "sifon_vivo": [0.6, 1.55],
 }
 const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
 

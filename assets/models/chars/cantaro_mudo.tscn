@@ -1,28 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/salinas/cuerpo_salino.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/salinas/cuerpo_salino.gd" id="1_cuerpo"]
 
 [node name="cantaro_mudo" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"cantaro_mudo"
-altura_nucleo = 0.91
-respiracion = 1.86
-piezas = Array[Dictionary]([
-{"padre":"nucleo", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.41, 0.85], "mat":"arcilla"},
-{"padre":"nucleo", "pos":Vector3(0.000,0.390,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.27, 0.19, 0.56], "mat":"azul"},
-{"padre":"izq", "pos":Vector3(-0.400,0.240,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.1794, 0.23], "mat":"cal"},
-{"padre":"der", "pos":Vector3(0.400,0.240,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.1794, 0.23], "mat":"cal"},
-{"padre":"nucleo", "pos":Vector3(0.000,0.490,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.1872, 0.24], "mat":"nacar"},
-{"padre":"nucleo", "pos":Vector3(0.000,0.576,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.1872, 0.24], "mat":"nacar"},
-{"padre":"nucleo", "pos":Vector3(0.000,0.662,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.1872, 0.24], "mat":"nacar"},
-{"padre":"izq", "pos":Vector3(-0.190,-0.530,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.15, 0.44, 0.19], "mat":"arcilla"},
-{"padre":"der", "pos":Vector3(0.190,-0.530,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.15, 0.44, 0.19], "mat":"arcilla"},
-{"padre":"nucleo", "pos":Vector3(0.000,0.000,-0.410), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.085], "mat":"agua"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 0.91, -0.47)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -0.7)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 0.91, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)

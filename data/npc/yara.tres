@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"sumergido"
 dialogue = &"dlg_yara"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "sl_yara1"}, {"anim": "idle", "hour": 10, "point": "sl_yara2"}, {"anim": "idle", "hour": 16, "point": "sl_yara1"}, {"anim": "idle", "hour": 22, "point": "sl_yara2"}])
-greetings = {1: ["No cierres el puño. La sal corta el hilo."]}
+routine = Array[Dictionary]([{"anim": "sit", "hour": 5, "point": "sl_yara4"}, {"anim": "work", "hour": 8, "point": "sl_yara3"}, {"anim": "idle", "hour": 12, "point": "sl_yara2"}, {"anim": "work", "hour": 14, "point": "sl_yara3"}, {"anim": "idle", "hour": 18, "point": "sl_yara1"}, {"anim": "sit", "hour": 21, "point": "sl_yara4"}])
+greetings = {
+1: ["No cierres el puño. La sal corta el hilo.", "Quedate quieto, tenés una hebra suelta. Listo."],
+50: ["Tu nombre también entra en el salvavidas, si hago la letra chica."],
+"extra": [{"conditions": [{"type": "flag", "id": "tributo_roto", "value": true}], "lines": ["Hoy me metí hasta la cintura. Mañana, quién sabe."]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.0,

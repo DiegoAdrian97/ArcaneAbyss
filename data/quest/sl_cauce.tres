@@ -3,20 +3,22 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
-[sub_resource type="Resource" id="sl_cauce_llegar"]
+[sub_resource type="Resource" id="sl_cauce_madera"]
 script = ExtResource("2_paso")
-id = &"llegar"
-text = "Buscá la Noria de Agua Dulce"
-type = &"reach"
-target = &"sl_noria"
+id = &"madera"
+text = "Juntá madera para la compuerta"
+type = &"collect"
+target = &"madera"
+count = 4
 marker = &"sl_noria"
 
-[sub_resource type="Resource" id="sl_cauce_guardia"]
+[sub_resource type="Resource" id="sl_cauce_ruedas"]
 script = ExtResource("2_paso")
-id = &"guardia"
-text = "Derrotá al enemigo «Noria sedienta»"
+id = &"ruedas"
+text = "Pará a las norias sedientas"
 type = &"kill"
 target = &"noria_sedienta"
+count = 2
 marker = &"sl_noria"
 
 [sub_resource type="Resource" id="sl_cauce_oficio"]
@@ -27,10 +29,26 @@ type = &"interact"
 target = &"accion_sl_cauce"
 marker = &"sl_noria"
 
+[sub_resource type="Resource" id="sl_cauce_escuela"]
+script = ExtResource("2_paso")
+id = &"escuela"
+text = "Llevá la frase a la Escuela de Cal"
+type = &"reach"
+target = &"sl_escuela"
+marker = &"sl_escuela"
+
+[sub_resource type="Resource" id="sl_cauce_letras"]
+script = ExtResource("2_paso")
+id = &"letras"
+text = "Compará las letras con el pizarrón"
+type = &"interact"
+target = &"abecedario_cal"
+marker = &"sl_escuela"
+
 [sub_resource type="Resource" id="sl_cauce_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Darío"
+text = "Leele la frase a Darío"
 type = &"interact"
 target = &"charla_sl_dario"
 marker = &"dario"
@@ -41,9 +59,9 @@ act = 3
 giver = &"dario"
 region = &"sumergido"
 level = 79
-steps = Array[ExtResource("2_paso")]([SubResource("sl_cauce_llegar"), SubResource("sl_cauce_guardia"), SubResource("sl_cauce_oficio"), SubResource("sl_cauce_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("sl_cauce_madera"), SubResource("sl_cauce_ruedas"), SubResource("sl_cauce_oficio"), SubResource("sl_cauce_escuela"), SubResource("sl_cauce_letras"), SubResource("sl_cauce_volver")])
 rewards = {"xp": 30000, "resources": {"oro": 2600}}
 prerequisites = Array[StringName]([&"sl_grano"])
 id = &"sl_cauce"
 display_name = "El tercer canal"
-description = "La noria del norte se soltó del eje. Detenela y devolvé el agua al cauce viejo. Fijate qué lleva escrito la compuerta."
+description = "La noria del norte se soltó del eje y el tercer canal se lleva lo que no debe. Hace falta una compuerta nueva, y alguien que lea la vieja."

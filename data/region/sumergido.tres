@@ -14,4 +14,4 @@ music = &"pantano"
 ambience_day = Array[StringName]([&"pantano"])
 ambience_night = Array[StringName]([&"pantano"])
 weather = {"despejado": 2, "niebla": 1}
-enemies = Array[Dictionary]([{"id": "oraculo_arrecife", "weight": 1.0}])
+enemies = Array[Dictionary]([{"id": "oraculo_arrecife", "weight": 1.0}, {"id": "alfiler_rojo", "weight": 0.8}, {"id": "basilica_coral", "weight": 0.2}, {"id": "bogavante_reloj", "weight": 0.7}, {"id": "cantaro_mudo", "weight": 0.35}, {"id": "caracola_tono", "weight": 0.7}, {"id": "ermitanio_dedal", "weight": 0.9}, {"id": "esponja_fiebre", "weight": 0.5}, {"id": "estrella_manca", "weight": 0.7}, {"id": "garrafa_perlas", "weight": 0.6}, {"id": "madre_salmuera", "weight": 0.25}, {"id": "manta_de_cal", "weight": 0.6}, {"id": "noria_sedienta", "weight": 0.3}, {"id": "ostra_huerfana", "weight": 0.8}, {"id": "pepino_marfil", "weight": 0.7}, {"id": "pez_exvoto", "weight": 0.7}, {"id": "pez_lagrima", "weight": 0.7}, {"id": "rastrillo_ciego", "weight": 0.9}, {"id": "recaudador_lagrimas", "weight": 0.35}, {"id": "salamanquesa_azul", "weight": 1.0}, {"id": "sifon_vivo", "weight": 0.7}])

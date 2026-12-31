@@ -1,32 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/salinas/cuerpo_salino.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/salinas/cuerpo_salino.gd" id="1_cuerpo"]
 
 [node name="caracola_tono" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"caracola_tono"
-altura_nucleo = 0.75
-respiracion = 2.30
-piezas = Array[Dictionary]([
-{"padre":"nucleo", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.19], "mat":"nacar"},
-{"padre":"nucleo", "pos":Vector3(0.027,0.032,0.032), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.19], "mat":"coral"},
-{"padre":"nucleo", "pos":Vector3(-0.016,0.083,0.064), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.19], "mat":"nacar"},
-{"padre":"nucleo", "pos":Vector3(-0.110,0.061,0.096), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.19], "mat":"coral"},
-{"padre":"nucleo", "pos":Vector3(-0.156,-0.062,0.128), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.19], "mat":"nacar"},
-{"padre":"nucleo", "pos":Vector3(-0.065,-0.200,0.160), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.19], "mat":"coral"},
-{"padre":"nucleo", "pos":Vector3(0.135,-0.212,0.192), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.19], "mat":"nacar"},
-{"padre":"nucleo", "pos":Vector3(0.292,-0.036,0.224), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.19], "mat":"coral"},
-{"padre":"nucleo", "pos":Vector3(0.244,0.231,0.256), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.19], "mat":"nacar"},
-{"padre":"nucleo", "pos":Vector3(-0.025,0.377,0.288), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.19], "mat":"coral"},
-{"padre":"nucleo", "pos":Vector3(0.000,0.000,-0.400), "rot":Vector3(-90,0,0), "forma":"cono", "tam":[0.16, 0.44, 0.57, 14], "mat":"cal"},
-{"padre":"izq", "pos":Vector3(-0.480,0.000,0.100), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.13260000000000002, 0.17], "mat":"azul"},
-{"padre":"der", "pos":Vector3(0.480,0.000,0.100), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.13260000000000002, 0.17], "mat":"azul"},
-{"padre":"nucleo", "pos":Vector3(0.000,0.000,-0.410), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.085], "mat":"agua"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 0.75, -0.47)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.8)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 0.75, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)

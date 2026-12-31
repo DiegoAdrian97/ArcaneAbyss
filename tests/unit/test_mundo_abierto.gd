@@ -393,7 +393,7 @@ func test_salinas_del_llanto() -> void:
 		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "cuerpo propio")
 		for ataque: Dictionary in ficha.attacks:
 			eq(ataque.shape, &"marea", "maniobra de las salinas")
-			maniobras[str(ataque.frentes)] = true
+			maniobras[ataque.fx] = true
 	eq(maniobras.size(), 40, "planes de ataque distintos")
 	_vecinos_y_misiones(found, ["salma", "dario", "irene", "milo", "yara"],
 		[&"sl_grano", &"sl_cauce", &"sl_deuda", &"sl_tono", &"sl_dedal"])

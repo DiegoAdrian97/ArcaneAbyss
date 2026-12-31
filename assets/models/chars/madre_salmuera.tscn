@@ -1,42 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/salinas/cuerpo_salino.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/salinas/cuerpo_salino.gd" id="1_cuerpo"]
 
 [node name="madre_salmuera" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"madre_salmuera"
-altura_nucleo = 1.12
-respiracion = 2.08
-piezas = Array[Dictionary]([
-{"padre":"nucleo", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.41, 1.24], "mat":"azul"},
-{"padre":"nucleo", "pos":Vector3(0.000,0.520,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.39780000000000004, 0.51], "mat":"plata"},
-{"padre":"izq", "pos":Vector3(-0.230,0.400,0.020), "rot":Vector3(0,0,20), "forma":"cono", "tam":[0.13, 0.008, 1.05, 8], "mat":"nacar"},
-{"padre":"der", "pos":Vector3(0.230,0.400,0.020), "rot":Vector3(0,0,-20), "forma":"cono", "tam":[0.13, 0.008, 1.05, 8], "mat":"nacar"},
-{"padre":"izq", "pos":Vector3(-0.430,0.800,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"sol"},
-{"padre":"der", "pos":Vector3(0.430,0.800,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"sol"},
-{"padre":"izq", "pos":Vector3(-0.370,0.200,0.020), "rot":Vector3(0,0,36), "forma":"cono", "tam":[0.13, 0.008, 1.05, 8], "mat":"nacar"},
-{"padre":"der", "pos":Vector3(0.370,0.200,0.020), "rot":Vector3(0,0,-36), "forma":"cono", "tam":[0.13, 0.008, 1.05, 8], "mat":"nacar"},
-{"padre":"izq", "pos":Vector3(-0.516,0.640,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"sol"},
-{"padre":"der", "pos":Vector3(0.516,0.640,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"sol"},
-{"padre":"izq", "pos":Vector3(-0.510,0.000,0.020), "rot":Vector3(0,0,52), "forma":"cono", "tam":[0.13, 0.008, 1.05, 8], "mat":"nacar"},
-{"padre":"der", "pos":Vector3(0.510,0.000,0.020), "rot":Vector3(0,0,-52), "forma":"cono", "tam":[0.13, 0.008, 1.05, 8], "mat":"nacar"},
-{"padre":"izq", "pos":Vector3(-0.602,0.480,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"sol"},
-{"padre":"der", "pos":Vector3(0.602,0.480,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"sol"},
-{"padre":"izq", "pos":Vector3(-0.650,-0.200,0.020), "rot":Vector3(0,0,68), "forma":"cono", "tam":[0.13, 0.008, 1.05, 8], "mat":"nacar"},
-{"padre":"der", "pos":Vector3(0.650,-0.200,0.020), "rot":Vector3(0,0,-68), "forma":"cono", "tam":[0.13, 0.008, 1.05, 8], "mat":"nacar"},
-{"padre":"izq", "pos":Vector3(-0.688,0.320,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"sol"},
-{"padre":"der", "pos":Vector3(0.688,0.320,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"sol"},
-{"padre":"izq", "pos":Vector3(-0.790,-0.400,0.020), "rot":Vector3(0,0,84), "forma":"cono", "tam":[0.13, 0.008, 1.05, 8], "mat":"nacar"},
-{"padre":"der", "pos":Vector3(0.790,-0.400,0.020), "rot":Vector3(0,0,-84), "forma":"cono", "tam":[0.13, 0.008, 1.05, 8], "mat":"nacar"},
-{"padre":"izq", "pos":Vector3(-0.774,0.160,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"sol"},
-{"padre":"der", "pos":Vector3(0.774,0.160,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"sol"},
-{"padre":"nucleo", "pos":Vector3(0.000,0.610,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"coral"},
-{"padre":"nucleo", "pos":Vector3(0.000,0.000,-0.410), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.085], "mat":"agua"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 1.12, -0.47)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.6)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 1.12, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
