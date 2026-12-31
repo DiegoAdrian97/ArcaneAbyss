@@ -41,6 +41,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | El Colmenar de las Viudas | Valle de Ceniza | (4, 9), (5, 9), (4, 10), (5, 10) x −3072…−2560, z −1024…−512 | Codex | 2026-12-31 07:20 |
+| El Vivero de Huecos | Dimensión del Vacío | (28, 23), (29, 23), (28, 24), (29, 24) x 3072…3584, z 2560…3072 | Claude | 2026-12-31 07:56 |
 
 ## Hechas
 
