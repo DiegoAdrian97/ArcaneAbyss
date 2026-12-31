@@ -12,14 +12,14 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Ciudad de las Agujas | `ciudad` | 1 de 8 |
 | Marjal de los Ecos | `marjal` | 1 de 8 |
 | Cordillera de Cristal | `cordillera` | 0 de 8 |
-| Desierto de Cristal | `desierto_cristal` | 1 de 8 |
+| Desierto de Cristal | `desierto_cristal` | 2 de 8 |
 | Cumbres Eternas | `cumbres_eternas` | 1 de 8 |
 | Pantano de las Almas | `pantano_almas` | 2 de 8 |
 | Archipiélago Celestial | `archipielago` | 1 de 8 |
 | Tierras Calcinadas | `calcinadas` | 1 de 8 |
 | Reino Sumergido | `sumergido` | 1 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 1 de 8 |
-| **Total** | | 11 de 88 |
+| **Total** | | 12 de 88 |
 
 ## Ciudades y fortalezas
 
@@ -40,7 +40,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
-| El Pozo de los Minutos | Desierto de Cristal | (30, 17) x 3584…3840, z 1024…1280 | Codex | 2026-12-31 00:38 |
 | El Mirador de las Lentes | Cordillera de Cristal | (21, 14), (22, 14), (21, 15), (22, 15): x 1280…1792, z 256…768 | Claude | 2026-12-31 00:27 |
 
 ## Hechas
@@ -58,6 +57,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | El Teatro de las Sombras | Ciudad de las Agujas | 2026-12-31 | 467b092 | sector (15, 19), px 513…546, 649…681 |
 | La Huerta del Trueno | Archipiélago Celestial | 2026-12-31 | 1927b44 | sector (15, 28), px 518…545, 959…989 |
 | El Batán de la Niebla | Marjal de los Ecos | 2026-12-31 | 15c4cc5 | sector (12, 14), px 410…443, 479…511 |
+| El Pozo de los Minutos | Desierto de Cristal | 2026-12-31 | 5121ad0 | sector (30, 17), px 1025…1058, 582…613 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -139,3 +139,9 @@ En la majada aparecen trece ovejas cuando sólo hay doce. Adela pierde un día d
 - Adela, León y Luna investigan el vellón, frenan el batán y sueltan los hilos del telar mayor. Mica quiere teñir una tela del color del nacimiento de su hija. Nico necesita zurcir un bolsillo sin tapar la ventana de su nieto.
 - Galpones, majada, mazos hidráulicos, telar mayor, lavadero elevado, casa de los remiendos, tendederos, depósito y patio de lanzaderas.
 - Veinte especies de lana, madera y fieltro. Cuarenta tejidos de combate toman muestras del camino del jugador y atacan sus huellas, sus reflejos o sus costados.
+
+## El Pozo de los Minutos
+
+Mora descubre que el pozo cobra un minuto por balde. La cuerda de la Casa de las Leguas y la moneda sin fecha llevan a la balanza de Yago y al rey grabado por Elisa. Con el cristal recuperado se puede devolver el tiempo a las familias o dejar el agua libre hasta las lluvias.
+
+Maite busca una segunda huella en su jarra y Aníbal convierte la calle de toldos en un instrumento que se escucha con los pies. Nueve lugares, cinco vecinos, tres misiones encadenadas y dos secundarias. Veinte criaturas con escenas propias combaten con agujas que cambian de eje, se repliegan o dejan el centro libre.
