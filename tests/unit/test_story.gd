@@ -229,16 +229,17 @@ func test_first_town_reaches_level_twenty() -> void:
 	QuestService.check_auto_start()
 	for id: StringName in _main_ids().slice(0, 5):
 		_play(id)
-	for q: QuestDefinition in _quests():
-		if q.region == &"valle" and q.path == "" and not q.repeatable and QuestService.state(q.id) == &"":
+	var town := _quests().filter(func(q: QuestDefinition) -> bool: # La Posta del Eco también es del valle, pero es de nivel 21
+		return q.region == &"valle" and q.path == "" and q.level <= 20) # las de rama: test_ramas
+	for q: QuestDefinition in town:
+		if not q.repeatable and QuestService.state(q.id) == &"":
 			_before(q)
 			if QuestService.state(q.id) == &"":
 				_offered(q.id)
 			if QuestService.state(q.id) == &"activa":
 				_play(q.id)
-	for q: QuestDefinition in _quests():
-		if q.region == &"valle" and q.path == "": # las de rama: test_ramas
-			ok(q.repeatable or QuestService.state(q.id) == &"completada", "%s queda sin hacer" % q.id)
+	for q: QuestDefinition in town:
+		ok(q.repeatable or QuestService.state(q.id) == &"completada", "%s queda sin hacer" % q.id)
 	ok(GameSession.character.level >= 17 and GameSession.character.level <= 22, "solo con premios llega a %d" % GameSession.character.level)
 	for r: RuneDefinition in Database.all(&"rune"):
 		ok(GameSession.character.runes.has(r.id), "runa %s en el valle" % r.id)

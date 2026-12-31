@@ -52,7 +52,7 @@ static func telegraph(e: Enemy, a: Dictionary, to: Vector3, col: Color, w: float
 		&"bucle": return Telegraph.spawn(e, &"line", at - C._lado(dir.normalized()) * 3.8, C._lado(dir), 7.6, 3.4, col, w)
 		&"cerradura": return Telegraph.spawn(e, &"cone", base, dir, reach, 130.0, col, w)
 		&"visado": return Telegraph.spawn(e, &"line", at - dir.normalized() * 2.0 - C._lado(dir.normalized()) * 4.5, C._lado(dir), 9.0, 0.7, col, w)
-		&"estribillo": return Telegraph.spawn(e, &"line", at - dir.normalized() * 4.0, dir, 8.0, 9.0, col, w)
+		&"estribillo": return Telegraph.spawn(e, &"line", at - dir.normalized() * 3.0, dir, 8.0, 9.0, col, w)
 		&"expulsion": return Telegraph.spawn(e, &"circle", base, dir, 3.2, 0.0, col, w)
 		&"incendio": return Telegraph.spawn(e, &"circle", at, dir, 4.6, 0.0, col, w)
 		&"bolsillo": return Telegraph.spawn(e, &"line", at - dir.normalized() * 2.4, dir, 4.8, 4.8, col, w)
@@ -352,7 +352,7 @@ static func _visado(e: Enemy, a: Dictionary, locked: Vector3) -> void:
 static func _estribillo(e: Enemy, a: Dictionary, locked: Vector3) -> void:
 	var dir := V._dir(e, locked)
 	var lado := C._lado(dir)
-	var at := V._clamped(e, a, locked) - dir * 3.0 - lado * 4.5
+	var at := V._clamped(e, a, locked) - dir * 2.0 - lado * 4.5
 	var compas := [[0.5, 0], [1.0, 1], [2.05, 1], [2.55, 0]]
 	for q: Array in compas:
 		var golpe: float = q[0]
