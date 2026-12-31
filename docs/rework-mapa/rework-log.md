@@ -40,6 +40,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
+| Los Hornos de Junco | Marjal de los Ecos | (10, 14), (11, 14), (10, 15), (11, 15) x −1536…−1024, z 256…768 | Codex | 2026-12-31 13:58 |
 | Mapa y senderos (no es una zona) | todas | ver "Reparto" abajo | Claude y Codex | 2026-12-31 13:50 |
 
 ### Reparto de "Mapa y senderos"
