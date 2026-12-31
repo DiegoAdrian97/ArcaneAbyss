@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"empujador_hondo"
+display_name = "El que empuja de adentro"
+description = "Del otro lado también hay alguien sosteniendo la montaña. Hace fuerza para acá."
+archetype = &"espectro"
+base_hp = 248.0
+base_damage = 15.0
+base_xp = 98.0
+armor = 22.0
+resists = Dictionary[StringName, float]({&"oscuridad": 35.0, &"gravedad": 25.0, &"arcano": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/empujador_hondo.tscn"
+move_speed = 1.0
+run_speed = 2.8
+sight_range = 15.0
+sight_angle = 140.0
+hearing_range = 16.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 92.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_espectro"
+attacks = Array[Dictionary]([{"id": &"caer_como_puerta", "anim": &"attack_a", "kind": &"melee", "shape": &"contrafuerte", "fx": &"tapa", "range": 4.0, "arc": 90.0, "windup": 0.98, "recover": 1.0, "cooldown": 2.6, "damage_mult": 1.05, "element": &"fisico", "knockback": 4.0}, {"id": &"contraempuje", "anim": &"attack_b", "kind": &"distancia", "shape": &"contrafuerte", "fx": &"contraempuje", "range": 11.0, "radius": 1.4, "windup": 1.15, "recover": 1.2, "cooldown": 11.5, "damage_mult": 0.9, "element": &"gravedad", "knockback": 6.0}])

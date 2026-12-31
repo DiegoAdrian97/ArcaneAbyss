@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"ballesta_zancuda"
+display_name = "Ballesta zancuda"
+description = "Un arma de muralla que se cansó de esperar que alguien la girara."
+archetype = &"hechicero"
+base_hp = 134.0
+base_damage = 15.0
+base_xp = 80.0
+armor = 16.0
+resists = Dictionary[StringName, float]({&"fisico": 15.0, &"fuego": -30.0, &"hielo": 15.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/ballesta_zancuda.tscn"
+move_speed = 1.7
+run_speed = 4.4
+sight_range = 24.0
+sight_angle = 140.0
+hearing_range = 10.0
+attack_range = 9.5
+retreat_hp = 0.0
+poise = 40.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"tres_patas", "anim": &"attack_a", "kind": &"melee", "shape": &"contrafuerte", "fx": &"tripode", "range": 3.0, "arc": 120.0, "windup": 0.75, "recover": 0.8, "cooldown": 2.1, "damage_mult": 0.9, "element": &"fisico", "knockback": 2.0}, {"id": &"andanada_de_muralla", "anim": &"attack_b", "kind": &"distancia", "shape": &"contrafuerte", "fx": &"andanada", "range": 14.0, "radius": 2.0, "windup": 1.15, "recover": 1.1, "cooldown": 9.5, "damage_mult": 0.75, "element": &"fisico", "knockback": 3.0, "statuses": [{"id": &"sangrado", "seconds": 4.0, "potency": 0.0, "dps": 0.08}]}])

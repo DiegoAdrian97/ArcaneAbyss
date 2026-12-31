@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cumbres_eternas"
+dialogue = &"dlg_ciriaco"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "walk", "hour": 6, "point": "fuerte_patio"}, {"anim": "work", "hour": 9, "point": "fuerte_rueda"}, {"anim": "sit", "hour": 13, "point": "fuerte_rancho"}, {"anim": "idle", "hour": 15, "point": "fuerte_porton"}, {"anim": "idle", "hour": 20, "point": "fuerte_puntal"}, {"anim": "sit", "hour": 22, "point": "fuerte_brasero"}])
+greetings = {
+1: ["¡Alto! ¿Quién vive? ...¿Lo dije bien? Es la primera vez que viene alguien.", "Llevo once días empujando. La montaña no me saludó ni una vez."],
+50: ["Le conté a mi vieja de usted. En la carta usted mide dos metros."],
+"extra": [{"conditions": [{"type": "flag", "id": "guardia_relevada", "value": true}], "lines": ["Me ascendieron a cabo. No hay a quién cuidar, pero cabo soy."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"lisandro",
+&"color": &"castano",
+&"pelo": &"pelo_corto",
+&"sombrero": false
+}
+id = &"ciriaco"
+display_name = "Ciriaco, el recluta"

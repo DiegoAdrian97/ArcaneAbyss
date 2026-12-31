@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_co3_relevo_0"]
+script = ExtResource("2_paso")
+id = &"grieta"
+text = "Llegá hasta La Grieta, al pie de la pared"
+type = &"reach"
+target = &"cf_boca"
+marker = &"cf_boca"
+
+[sub_resource type="Resource" id="Resource_co3_relevo_1"]
+script = ExtResource("2_paso")
+id = &"empuje"
+text = "Frená a los que empujan de adentro"
+type = &"kill"
+target = &"empujador_hondo"
+count = 2
+marker = &"cf_boca"
+
+[sub_resource type="Resource" id="Resource_co3_relevo_2"]
+script = ExtResource("2_paso")
+id = &"perdidos"
+text = "Relevá a los centinelas que no reconocen a nadie"
+type = &"kill"
+target = &"centinela_perdido"
+count = 4
+marker = &"cf_boca"
+
+[sub_resource type="Resource" id="Resource_co3_relevo_3"]
+script = ExtResource("2_paso")
+id = &"turnos"
+text = "Tocá el fin de los tres turnos"
+type = &"interact"
+target = &"turno_cumplido"
+count = 3
+marker = &"cf_boca"
+
+[sub_resource type="Resource" id="Resource_co3_relevo_4"]
+script = ExtResource("2_paso")
+id = &"orden"
+text = "Clavá la orden de relevo donde la vean"
+type = &"interact"
+target = &"orden_relevo"
+marker = &"cf_boca"
+
+[sub_resource type="Resource" id="Resource_co3_relevo_5"]
+script = ExtResource("2_paso")
+id = &"soltar"
+text = "Aflojá los puntales del Contrafuerte"
+type = &"interact"
+target = &"soltar_puntal"
+count = 3
+marker = &"cf_fuerte"
+
+[sub_resource type="Resource" id="Resource_co3_relevo_6"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Hablá con Griselda"
+type = &"interact"
+target = &"charla_griselda_relevo"
+marker = &"griselda"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"griselda"
+region = &"cumbres_eternas"
+level = 46
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_co3_relevo_0"), SubResource("Resource_co3_relevo_1"), SubResource("Resource_co3_relevo_2"), SubResource("Resource_co3_relevo_3"), SubResource("Resource_co3_relevo_4"), SubResource("Resource_co3_relevo_5"), SubResource("Resource_co3_relevo_6")])
+rewards = {"xp": 22000, "resources": {"oro": 1400}, "items": ["cj_vela_invierno_amuleto"], "flags": {"guardia_relevada": true}}
+prerequisites = Array[StringName]([&"co2_santo_y_sena"])
+id = &"co3_relevo"
+display_name = "El relevo"
+description = "Hay cuarenta soldados adentro de la montaña, empujando para el otro lado. Llevan ciento doce años esperando que alguien les diga que ya está."

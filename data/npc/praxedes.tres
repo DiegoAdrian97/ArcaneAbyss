@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cumbres_eternas"
+dialogue = &"dlg_praxedes"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 7, "point": "fuerte_archivo"}, {"anim": "sit", "hour": 13, "point": "fuerte_rancho"}, {"anim": "work", "hour": 14, "point": "fuerte_archivo"}, {"anim": "idle", "hour": 18, "point": "fuerte_puntal"}, {"anim": "work", "hour": 20, "point": "fuerte_archivo"}])
+greetings = {
+1: ["Cuarenta mil partes diarios y en todos dice lo mismo: 'Sin novedad'. Mienten todos.", "Si va a tocar un papel, tóquelo por el margen."],
+50: ["Escribí su nombre en el libro de visitas. Es el único. Quedó precioso."],
+"extra": [{"conditions": [{"type": "flag", "id": "guardia_relevada", "value": true}], "lines": ["Hoy anoté una novedad. La primera. Me tembló la mano y no la pienso pasar en limpio."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.5,
+&"cara": &"carmela",
+&"color": &"blanco",
+&"pelo": &"pelo_corona",
+&"sombrero": false
+}
+id = &"praxedes"
+display_name = "Práxedes, la del archivo"

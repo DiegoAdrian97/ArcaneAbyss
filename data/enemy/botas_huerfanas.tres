@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"botas_huerfanas"
+display_name = "Botas huérfanas"
+description = "Un par que siguió marchando después de que el soldado se sentara."
+archetype = &"esbirro"
+base_hp = 62.0
+base_damage = 11.0
+base_xp = 46.0
+armor = 6.0
+resists = Dictionary[StringName, float]({&"hielo": 25.0, &"fisico": 10.0, &"fuego": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/botas_huerfanas.tscn"
+move_speed = 2.4
+run_speed = 6.2
+sight_range = 15.0
+sight_angle = 200.0
+hearing_range = 14.0
+attack_range = 2.4
+retreat_hp = 0.0
+poise = 20.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_esbirro"
+attacks = Array[Dictionary]([{"id": &"zapateo_corto", "anim": &"attack_a", "kind": &"melee", "shape": &"contrafuerte", "fx": &"zapateo", "range": 2.6, "arc": 120.0, "windup": 0.48, "recover": 0.5, "cooldown": 1.6, "damage_mult": 0.85, "element": &"fisico", "knockback": 1.0}, {"id": &"paso_redoblado", "anim": &"attack_b", "kind": &"distancia", "shape": &"contrafuerte", "fx": &"marcha", "range": 9.0, "radius": 1.0, "windup": 0.8, "recover": 1.6, "cooldown": 9.0, "damage_mult": 0.75, "element": &"fisico", "knockback": 2.0}])

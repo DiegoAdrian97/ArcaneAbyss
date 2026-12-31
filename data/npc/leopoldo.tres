@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cumbres_eternas"
+dialogue = &"dlg_leopoldo"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "fuerte_olla"}, {"anim": "idle", "hour": 10, "point": "fuerte_pozo"}, {"anim": "work", "hour": 11, "point": "fuerte_olla"}, {"anim": "sit", "hour": 15, "point": "fuerte_rancho"}, {"anim": "work", "hour": 18, "point": "fuerte_olla"}, {"anim": "sit", "hour": 22, "point": "fuerte_brasero"}])
+greetings = {
+1: ["Hay sopa. Ayer también. Mañana, si no se escapa la olla.", "El que empuja come dos veces. El que mira, revuelve."],
+50: ["A usted le sirvo de abajo, donde está lo bueno."],
+"extra": [{"conditions": [{"type": "flag", "id": "guardia_relevada", "value": true}], "lines": ["Hoy cociné para el doble. Los de adentro comen como si hiciera un siglo. Y sí."]}]
+}
+aspecto = {
+&"barba": &"barba_larga",
+&"canas": 0.2,
+&"cara": &"ramiro",
+&"color": &"pelirrojo",
+&"pelo": &"pelo_corto",
+&"sombrero": true
+}
+id = &"leopoldo"
+display_name = "Leopoldo, el ranchero"

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"quirquincho_canon"
+display_name = "Quirquincho de cañón"
+description = "Nació adentro de un cañón frío. Le quedó la costumbre de salir rápido."
+archetype = &"bestia"
+base_hp = 142.0
+base_damage = 14.0
+base_xp = 78.0
+armor = 32.0
+resists = Dictionary[StringName, float]({&"fisico": 35.0, &"fuego": 25.0, &"agua": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/quirquincho_canon.tscn"
+move_speed = 1.9
+run_speed = 5.8
+sight_range = 17.0
+sight_angle = 180.0
+hearing_range = 18.0
+attack_range = 2.8
+retreat_hp = 0.0
+poise = 50.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"bolita_y_vuelta", "anim": &"attack_a", "kind": &"melee", "shape": &"contrafuerte", "fx": &"bolita", "range": 3.6, "arc": 90.0, "windup": 0.65, "recover": 0.8, "cooldown": 2.2, "damage_mult": 0.9, "element": &"fisico", "knockback": 2.0}, {"id": &"tiro_por_elevacion", "anim": &"attack_b", "kind": &"distancia", "shape": &"contrafuerte", "fx": &"metralla", "range": 13.0, "radius": 2.2, "windup": 1.12, "recover": 1.0, "cooldown": 10.0, "damage_mult": 0.95, "element": &"fuego", "knockback": 7.0, "statuses": [{"id": &"quemado", "seconds": 3.0, "potency": 0.0, "dps": 0.1}]}])

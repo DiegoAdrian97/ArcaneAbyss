@@ -387,6 +387,23 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 1280…1792, z 256…768.
 | `genaro` `florinda` `socorro` `olimpia` `teodoro` | NPC | aldea | dan `ml1`, `ml2`, `ml3`, `mls1`, `mls2` |
 | `ml_muela` `ml_mesa` `ml_fogon` `ml_banco` `ml_tendedero` `ml_estante` `ml_pozo` `ml_camino` `ml_casa_socorro` `ml_tendedero_sur` | spot de rutina | aldea | |
 
+## El Contrafuerte (Cumbres Eternas)
+Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x −2304…−1792, z −3072…−2560. Fortaleza de un solo cuerpo, de espaldas al valle y abierta a la montaña, con adarve transitable y cinco puntales. Veinte criaturas con cuerpo armado en código (`src/enemies/contrafuerte/cuerpo_contrafuerte.gd`) y golpes `contrafuerte` (`contrafuerte_attacks.gd`), cada uno con su `fx` propio. Flag final `guardia_relevada`.
+
+| id | tipo | (x,z) | uso |
+|---|---|---|---|
+| `cf_fuerte` / `puntal_flojo` / `soltar_puntal` | lugar / interact ×4 / ×3 | (−2092,−2986) | núcleo; `co1_puntales`, `co3_relevo`; fauna propia; afuera 2 `gallo_diana` |
+| `cf_boca` / `turno_cumplido` / `orden_relevo` | zona / interact ×3 / ×1 | (−1856,−3004) | `co3_relevo`: 2 `empujador_hondo`, 4 `centinela_perdido`; además `murcielago_cerrojo` |
+| `cf_cantera` | zona | (−1884,−2860) | `co1_puntales`: 3 `hombro_cantera`, 2 `andamio_suelto`; además `ariete_escarabajo` |
+| `cf_garita` / `hoja_parte` / `plomada_vieja` | zona / interact ×2 / ×1 | (−2192,−2752) | `co2_santo_y_sena`; `caracol_garita`, `plomada_viva` |
+| `cf_polvorin` / `hoja_parte` / `raiz_sopa` | zona / interact ×2 / ×3 | (−2000,−2708) | `co2_santo_y_sena`: 2 `tambor_ordenes`; además `quirquincho_canon` |
+| `cf_potrero` / `raiz_sopa` | zona / interact ×3 | (−2112,−2836) | `cos1_rancho`: 3 `marmita_brava`; además `mula_canto` |
+| `cf_botas` / `bota_suelta` / `hoja_parte` | zona / interact ×7 / ×1 | (−2252,−2634) | `cos2_botas`: 5 de 6 `botas_huerfanas`; además `estandarte_jirones` |
+| `cf_cuna` | zona | (−1872,−2702) | `mariscal_pedestal`, `arco_andante` |
+| `cf_caido` | zona | (−2096,−2650) | `ballesta_zancuda`, `gato_tornillo`, `gargola_desague` |
+| `griselda` `praxedes` `leopoldo` `ciriaco` `casto` | NPC | fuerte | dan `co1` y `co3`, `co2`, `cos1`, `cos2`; Casto traduce el santo y seña en `co2` |
+| `fuerte_plomo` `fuerte_patio` `fuerte_porton` `fuerte_rueda` `fuerte_puntal` `fuerte_rancho` `fuerte_brasero` `fuerte_olla` `fuerte_pozo` `fuerte_archivo` | spot de rutina | fuerte | |
+
 ## La Aduana del Olvido (Dimensión del Vacío)
 
 | ID | Tipo | (x,z) | Uso |

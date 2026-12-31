@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"andamio_suelto"
+display_name = "Andamio suelto"
+description = "Se cansó de que lo desarmaran al terminar. Esta vez se fue antes de que terminaran."
+archetype = &"guardian"
+base_hp = 192.0
+base_damage = 14.0
+base_xp = 84.0
+armor = 12.0
+resists = Dictionary[StringName, float]({&"fisico": 10.0, &"hielo": 20.0, &"fuego": -40.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/andamio_suelto.tscn"
+move_speed = 1.6
+run_speed = 4.4
+sight_range = 18.0
+sight_angle = 180.0
+hearing_range = 10.0
+attack_range = 3.4
+retreat_hp = 0.0
+poise = 58.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_guardian"
+attacks = Array[Dictionary]([{"id": &"tablon_cruzado", "anim": &"attack_a", "kind": &"melee", "shape": &"contrafuerte", "fx": &"tablon", "range": 3.8, "arc": 120.0, "windup": 0.9, "recover": 0.85, "cooldown": 2.2, "damage_mult": 1.05, "element": &"fisico", "knockback": 4.0}, {"id": &"escalera_al_piso", "anim": &"attack_b", "kind": &"distancia", "shape": &"contrafuerte", "fx": &"escalera", "range": 12.0, "radius": 1.4, "windup": 1.15, "recover": 1.2, "cooldown": 10.5, "damage_mult": 0.8, "element": &"fisico", "knockback": 3.0}])

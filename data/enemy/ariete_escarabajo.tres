@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"ariete_escarabajo"
+display_name = "Ariete escarabajo"
+description = "Lo hicieron para abrir puertas. Las abrió todas. Ahora practica con las paredes."
+archetype = &"bestia"
+base_hp = 204.0
+base_damage = 15.0
+base_xp = 86.0
+armor = 30.0
+resists = Dictionary[StringName, float]({&"fisico": 30.0, &"fuego": -15.0, &"veneno": 15.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/ariete_escarabajo.tscn"
+move_speed = 2.0
+run_speed = 6.8
+sight_range = 16.0
+sight_angle = 120.0
+hearing_range = 12.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 72.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"topada_en_t", "anim": &"attack_a", "kind": &"melee", "shape": &"contrafuerte", "fx": &"topada", "range": 3.4, "arc": 70.0, "windup": 0.76, "recover": 0.9, "cooldown": 2.1, "damage_mult": 1.1, "element": &"fisico", "knockback": 8.0}, {"id": &"espinazo_de_grieta", "anim": &"attack_b", "kind": &"distancia", "shape": &"contrafuerte", "fx": &"espina", "range": 12.0, "radius": 1.4, "windup": 1.1, "recover": 1.0, "cooldown": 10.0, "damage_mult": 0.85, "element": &"fisico", "knockback": 5.0}])

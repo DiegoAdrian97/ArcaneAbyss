@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"gargola_desague"
+display_name = "Gárgola de desagüe"
+description = "Escupe el deshielo de cien inviernos. Lo que más la ofende es que le digan canilla."
+archetype = &"bestia"
+base_hp = 118.0
+base_damage = 13.0
+base_xp = 70.0
+armor = 10.0
+resists = Dictionary[StringName, float]({&"agua": 45.0, &"hielo": 30.0, &"electricidad": -35.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/gargola_desague.tscn"
+move_speed = 2.4
+run_speed = 6.2
+sight_range = 22.0
+sight_angle = 210.0
+hearing_range = 14.0
+attack_range = 2.6
+retreat_hp = 0.0
+poise = 28.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"picada_a_la_piedra", "anim": &"attack_a", "kind": &"melee", "shape": &"contrafuerte", "fx": &"picada", "range": 3.4, "arc": 90.0, "windup": 0.7, "recover": 0.7, "cooldown": 1.8, "damage_mult": 0.95, "element": &"fisico", "knockback": 2.0}, {"id": &"gotera_vieja", "anim": &"attack_b", "kind": &"distancia", "shape": &"contrafuerte", "fx": &"gotera", "range": 12.0, "radius": 2.0, "windup": 1.15, "recover": 1.0, "cooldown": 9.5, "damage_mult": 0.75, "element": &"agua", "knockback": 1.0, "statuses": [{"id": &"helado", "seconds": 3.0, "potency": 30.0}]}])

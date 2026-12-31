@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cumbres_eternas"
+dialogue = &"dlg_casto"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "fuerte_plomo"}, {"anim": "idle", "hour": 10, "point": "fuerte_patio"}, {"anim": "sit", "hour": 13, "point": "fuerte_rancho"}, {"anim": "work", "hour": 15, "point": "fuerte_plomo"}, {"anim": "sit", "hour": 22, "point": "fuerte_brasero"}])
+greetings = {
+1: ["Un dedo a la izquierda. Desde ayer. No me gusta la izquierda.", "No me tape el plomo, que lo estoy leyendo."],
+50: ["Usted camina derecho. No se lo digo a cualquiera."],
+"extra": [{"conditions": [{"type": "flag", "id": "guardia_relevada", "value": true}], "lines": ["El plomo cayó justo en la marca. Lo miré tres horas. Me aburrí. Qué maravilla."]}]
+}
+aspecto = {
+&"barba": &"barba_bigote",
+&"canas": 0.6,
+&"cara": &"osvaldo",
+&"color": &"gris",
+&"pelo": &"pelo_corto",
+&"sombrero": false
+}
+id = &"casto"
+display_name = "Sargento Casto, el del plomo"

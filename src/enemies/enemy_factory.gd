@@ -6,7 +6,7 @@ const MODEL := "res://assets/models/chars/%s.tscn"
 const ANIMS := "res://assets/models/chars/%s_anims.res"
 const WEAPON := "res://assets/models/armas/%s.glb"
 const WORLD_SCRIPT := "res://src/world/world.gd"
-## id base -> [radio, alto]
+## id base (primera palabra) o id entero -> [radio, alto]
 const SIZES := {
 	"rastreador": [0.43, 1.15],
 	"copista": [0.56, 2.05],
@@ -46,6 +46,9 @@ const SIZES := {
 	"muneco_alud": [0.6, 2.0], "trineo_astado": [0.75, 1.2], "abrigo_vacio": [0.4, 1.9], "cabra_cornisa": [0.5, 1.3], "buho_nival": [0.55, 1.7], "yak_cencerro": [0.8, 1.9], "liebre_sorda": [0.35, 0.9], "erizo_carambano": [0.5, 0.8], "oso_techo": [0.95, 2.6],
 	"soga_perdida": [0.45, 1.5], "esquiador_hondo": [0.45, 2.0], "campana_muda": [0.7, 2.1], "marmota_vigia": [0.35, 1.0], "gusano_nieve": [0.6, 2.2], "estufa_fria": [0.55, 1.9], "farol_errante": [0.4, 1.9],
 	"ovillo_agujas": [0.55, 1.3], "copo_errante": [0.6, 1.9], "ventisquero_manos": [0.9, 1.5], "cucu_helado": [0.5, 2.0],
+	"hombro_cantera": [0.85, 2.5], "gato_tornillo": [0.4, 1.4], "arco_andante": [0.9, 3.2], "gargola_desague": [0.55, 2.0], "caracol_garita": [0.6, 2.3], "mula_canto": [0.7, 2.0], "plomada_viva": [0.5, 2.4],
+	"ballesta_zancuda": [0.6, 1.8], "tambor_ordenes": [0.6, 1.7], "mariscal_pedestal": [0.6, 2.4], "ariete_escarabajo": [0.8, 1.0], "centinela_perdido": [0.45, 2.0], "gallo_diana": [0.45, 1.9], "marmita_brava": [0.6, 1.6],
+	"empujador_hondo": [0.8, 2.4], "botas_huerfanas": [0.35, 1.0], "andamio_suelto": [0.7, 2.3], "quirquincho_canon": [0.5, 1.2], "estandarte_jirones": [0.5, 2.6], "murcielago_cerrojo": [0.5, 2.1],
 }
 const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
 
@@ -86,7 +89,7 @@ static func spawn(id: StringName, level: int, pos: Vector3, opts: Dictionary = {
 	e.turn_speed = 8.0
 	e.quadruped = def.archetype == &"bestia"
 
-	var dims: Array = SIZES.get(String(id).get_slice("_", 0), [0.45, 1.85])
+	var dims: Array = SIZES.get(String(id), SIZES.get(String(id).get_slice("_", 0), [0.45, 1.85]))
 	var stature := def.model_scale
 	if not def.boss and e.uid != &"":
 		stature *= 0.94 + 0.01 * (hash(e.uid) % 13)

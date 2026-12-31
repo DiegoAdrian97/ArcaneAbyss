@@ -143,6 +143,16 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "ml_pulidero", "x": 1708, "z": 662, "b": "cordillera", "r": 17, "y": 60.1},
 	{"t": "ml_nido", "x": 1566, "z": 557, "b": "cordillera", "r": 17, "y": 88.4},
 	{"t": "ml_camposanto", "x": 1446, "z": 472, "b": "cordillera", "r": 15, "y": 59.5},
+	# El Contrafuerte, sectores (7, 1) a (8, 2), en las Cumbres Eternas.
+	{"t": "cf_fuerte", "x": -2092, "z": -2986, "b": "cumbres_eternas", "r": 44, "y": 84.5},
+	{"t": "cf_boca", "x": -1856, "z": -3004, "b": "cumbres_eternas", "r": 17, "y": 83.3},
+	{"t": "cf_cantera", "x": -1884, "z": -2860, "b": "cumbres_eternas", "r": 17, "y": 85.8},
+	{"t": "cf_potrero", "x": -2112, "z": -2836, "b": "cumbres_eternas", "r": 16, "y": 94.1},
+	{"t": "cf_garita", "x": -2192, "z": -2752, "b": "cumbres_eternas", "r": 16, "y": 100.0},
+	{"t": "cf_polvorin", "x": -2000, "z": -2708, "b": "cumbres_eternas", "r": 16, "y": 86.0},
+	{"t": "cf_cuna", "x": -1872, "z": -2702, "b": "cumbres_eternas", "r": 16, "y": 93.1},
+	{"t": "cf_caido", "x": -2096, "z": -2650, "b": "cumbres_eternas", "r": 18, "y": 88.1},
+	{"t": "cf_botas", "x": -2252, "z": -2634, "b": "cumbres_eternas", "r": 15, "y": 95.8},
 	# La Aduana del Olvido (21–22, 26–27)
 	{"t": "ao_sello", "x": 1344, "z": 3392, "b": "dimension_vacio", "r": 17, "y": 35.3},
 	{"t": "ao_llaves", "x": 1600, "z": 3392, "b": "dimension_vacio", "r": 17, "y": 28},

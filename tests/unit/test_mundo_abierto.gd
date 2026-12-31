@@ -281,6 +281,7 @@ func _hallados(s: Node, barrio: String) -> Dictionary:
 	var sectors: Dictionary[Vector2i, bool] = {}
 	var barrios := {"pozo": ["pm_boca", "pm_balanza", "pm_reloj", "pm_jarros", "pm_pozo", "pm_toldos", "pm_lagar", "pm_camino", "pm_ceca"],
 		"lentes": ["ml_aldea", "ml_taller", "ml_cantera", "ml_lago", "ml_lente", "ml_galeria", "ml_pulidero", "ml_nido", "ml_camposanto"],
+		"contrafuerte": ["cf_fuerte", "cf_boca", "cf_cantera", "cf_potrero", "cf_garita", "cf_polvorin", "cf_cuna", "cf_caido", "cf_botas"],
 		"aduana": ["ao_sello", "ao_llaves", "ao_juicio", "ao_sastre", "ao_patio", "ao_discos", "ao_canal", "ao_anden", "ao_paso", "ao_indice", "ao_horno", "ao_perchas"],
 		"batan": ["bn_esquila", "bn_mazos", "bn_manta", "bn_lavadero", "bn_aldea", "bn_aguja", "bn_secado", "bn_nombre", "bn_trama"],
 		"huerta": ["ht_surco", "ht_cobre", "ht_silo", "ht_flor", "ht_huerta", "ht_tetera", "ht_parra", "ht_riego", "ht_hilo"],
@@ -511,6 +512,39 @@ func test_mirador_de_las_lentes() -> void:
 	eq(golpes.size(), 40, "golpes distintos")
 	_vecinos_y_misiones(found, ["genaro", "florinda", "socorro", "olimpia", "teodoro"],
 		[&"ml1_copias", &"ml2_cuaderno", &"ml3_velo", &"mls1_ojo", &"mls2_muelas"])
+
+
+## El Contrafuerte: la fortaleza de las Cumbres y sus ocho lugares, en un bloque de 2 × 2.
+func test_contrafuerte() -> void:
+	for p: Dictionary in Mundo.FIJOS:
+		if String(p.t).begins_with("cf_"):
+			var k := Mundo.clave(p.x, p.z)
+			ok(k.x in [7, 8] and k.y in [1, 2], "%s: fuera del bloque" % p.t)
+	var found := {}
+	var animales := 0
+	for kx: int in [7, 8]:
+		for kz: int in [1, 2]:
+			var c := Mundo.centro(Vector2i(kx, kz))
+			var s := _armar(c.x, c.z)
+			if s.get_node_or_null(^"Fauna") != null:
+				animales += 1
+			_dentro(s, found)
+			s.free()
+	eq(animales, 1, "contrafuerte: aves en el fuerte")
+	var golpes := {}
+	for id: StringName in [&"hombro_cantera", &"gato_tornillo", &"arco_andante", &"gargola_desague", &"caracol_garita",
+			&"mula_canto", &"plomada_viva", &"ballesta_zancuda", &"tambor_ordenes", &"mariscal_pedestal",
+			&"ariete_escarabajo", &"centinela_perdido", &"gallo_diana", &"marmita_brava", &"empujador_hondo",
+			&"botas_huerfanas", &"andamio_suelto", &"quirquincho_canon", &"estandarte_jirones", &"murcielago_cerrojo"]:
+		ok(found.has(id), "falta la criatura %s" % id)
+		var ficha := Database.get_def(&"enemy", id) as EnemyDefinition
+		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "cuerpo propio")
+		for ataque: Dictionary in ficha.attacks:
+			eq(ataque.shape, &"contrafuerte", "golpe del contrafuerte")
+			golpes[ataque.fx] = true
+	eq(golpes.size(), 40, "golpes distintos")
+	_vecinos_y_misiones(found, ["griselda", "casto", "leopoldo", "ciriaco", "praxedes"],
+		[&"co1_puntales", &"co2_santo_y_sena", &"co3_relevo", &"cos1_rancho", &"cos2_botas"])
 
 
 func test_aduana_del_olvido() -> void:

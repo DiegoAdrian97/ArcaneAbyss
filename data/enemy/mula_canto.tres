@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"mula_canto"
+display_name = "Mula de canto rodado"
+description = "Subió piedra tantos años que ya no se nota dónde termina la carga y dónde empieza la mula."
+archetype = &"bestia"
+base_hp = 186.0
+base_damage = 14.0
+base_xp = 84.0
+armor = 20.0
+resists = Dictionary[StringName, float]({&"fisico": 20.0, &"hielo": 20.0, &"arcano": -10.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/mula_canto.tscn"
+move_speed = 1.8
+run_speed = 5.4
+sight_range = 17.0
+sight_angle = 200.0
+hearing_range = 15.0
+attack_range = 2.8
+retreat_hp = 0.0
+poise = 62.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"carga_ladeada", "anim": &"attack_a", "kind": &"melee", "shape": &"contrafuerte", "fx": &"ladeo", "range": 3.2, "arc": 150.0, "windup": 0.85, "recover": 0.8, "cooldown": 2.2, "damage_mult": 1.05, "element": &"fisico", "knockback": 4.0}, {"id": &"desbarranque", "anim": &"attack_b", "kind": &"distancia", "shape": &"contrafuerte", "fx": &"desbarranque", "range": 10.0, "radius": 1.2, "windup": 1.15, "recover": 1.1, "cooldown": 10.5, "damage_mult": 0.8, "element": &"fisico", "knockback": 4.0}])

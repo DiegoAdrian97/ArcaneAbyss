@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_co2_santo_y_sena_0"]
+script = ExtResource("2_paso")
+id = &"hojas"
+text = "Juntá las hojas del invierno noventa y dos"
+type = &"interact"
+target = &"hoja_parte"
+count = 5
+marker = &"cf_garita"
+
+[sub_resource type="Resource" id="Resource_co2_santo_y_sena_1"]
+script = ExtResource("2_paso")
+id = &"plomo"
+text = "Leé la seña grabada en el plomo de la garita"
+type = &"interact"
+target = &"plomada_vieja"
+marker = &"cf_garita"
+
+[sub_resource type="Resource" id="Resource_co2_santo_y_sena_2"]
+script = ExtResource("2_paso")
+id = &"tambores"
+text = "Callá a los tambores del Polvorín"
+type = &"kill"
+target = &"tambor_ordenes"
+count = 2
+marker = &"cf_polvorin"
+
+[sub_resource type="Resource" id="Resource_co2_santo_y_sena_3"]
+script = ExtResource("2_paso")
+id = &"casto"
+text = "Pedile a Casto la hoja que falta"
+type = &"interact"
+target = &"charla_casto_parte"
+marker = &"casto"
+
+[sub_resource type="Resource" id="Resource_co2_santo_y_sena_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Llevale todo a Práxedes"
+type = &"interact"
+target = &"charla_praxedes_sena"
+marker = &"praxedes"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"praxedes"
+region = &"cumbres_eternas"
+level = 44
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_co2_santo_y_sena_0"), SubResource("Resource_co2_santo_y_sena_1"), SubResource("Resource_co2_santo_y_sena_2"), SubResource("Resource_co2_santo_y_sena_3"), SubResource("Resource_co2_santo_y_sena_4")])
+rewards = {"xp": 18000, "resources": {"oro": 1100}}
+prerequisites = Array[StringName]([&"co1_puntales"])
+id = &"co2_santo_y_sena"
+display_name = "Santo y seña"
+description = "Falta un año entero en el archivo. Las hojas arrancadas todavía andan enganchadas por el campo."

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cumbres_eternas"
+dialogue = &"dlg_griselda"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "fuerte_puntal"}, {"anim": "work", "hour": 8, "point": "fuerte_rueda"}, {"anim": "sit", "hour": 13, "point": "fuerte_rancho"}, {"anim": "idle", "hour": 15, "point": "fuerte_patio"}, {"anim": "idle", "hour": 19, "point": "fuerte_porton"}, {"anim": "sit", "hour": 21, "point": "fuerte_brasero"}])
+greetings = {
+1: ["¿Usted empuja o viene de visita? Las dos cosas se pueden. A la vez, mejor.", "Acá no se vigila el valle. Se vigila la pared."],
+50: ["Le guardé un lugar en el tercer puntal. Es el que tiene mejor vista."],
+"extra": [{"conditions": [{"type": "flag", "id": "guardia_relevada", "value": true}], "lines": ["Ciento doce años al revés, capitana incluida. Duerma tranquilo. La montaña también."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.35,
+&"cara": &"eufemia",
+&"color": &"gris",
+&"pelo": &"pelo_rodete",
+&"sombrero": false
+}
+id = &"griselda"
+display_name = "Capitana Griselda"
