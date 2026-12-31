@@ -15,11 +15,11 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Desierto de Cristal | `desierto_cristal` | 2 de 8 |
 | Cumbres Eternas | `cumbres_eternas` | 2 de 8 |
 | Pantano de las Almas | `pantano_almas` | 2 de 8 |
-| Archipiélago Celestial | `archipielago` | 1 de 8 |
+| Archipiélago Celestial | `archipielago` | 2 de 8 |
 | Tierras Calcinadas | `calcinadas` | 1 de 8 |
 | Reino Sumergido | `sumergido` | 2 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 2 de 8 |
-| **Total** | | 17 de 88 |
+| **Total** | | 18 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -31,7 +31,7 @@ Una por región, dentro de las 8 de cada una. Estado: libre, en curso o hecha. R
 | Tierras Calcinadas | ciudadela vertical alrededor de un cráter | La Corona de Escoria | en curso | Codex |
 | Desierto de Cristal | ciudad amurallada (la única ciudad) | | libre | |
 | Reino Sumergido | palacio hundido en ruinas | El Palacio de la Última Pieza | hecha | Claude |
-| Archipiélago Celestial | fortaleza en varias islas con puentes | El Alcázar Repartido | en curso | Claude |
+| Archipiélago Celestial | fortaleza en varias islas con puentes | El Alcázar Repartido | hecha | Claude |
 | Valle de Ceniza | castillo sobre una loma | El Castillo sin Blasón | hecha | Claude |
 
 ## En curso
@@ -41,7 +41,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
-| El Alcázar Repartido | Archipiélago Celestial | (16, 25), (17, 25), (16, 26), (17, 26) x 0…512, z 3072…3584 | Claude | 2026-12-31 04:30 |
 
 ## Hechas
 
@@ -66,6 +65,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | El Contrafuerte | Cumbres Eternas | 2026-12-31 | 10c82ff | bloque (7…8, 1…2), x −2304…−1792, z −3072…−2560 → px 239…307, 34…102 |
 | El Castillo sin Blasón | Valle de Ceniza | 2026-12-31 | 0052958 | bloque (9…10, 8…9), x −1792…−1280, z −1280…−768 → px 307…375, 273…341 |
 | El Palacio de la Última Pieza | Reino Sumergido | 2026-12-31 | 31eda03 | bloque (9…10, 28…29), x −1792…−1280, z 3840…4352 → px 307…375, 956…1024 |
+| El Alcázar Repartido | Archipiélago Celestial | 2026-12-31 | 824b38d | bloque (16…17, 25…26), x 0…512, z 3072…3584 → px 546…614, 853…921 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -192,3 +192,12 @@ Fortaleza del Reino Sumergido, bloque de 2 × 2 sectores: un palacio hundido en 
 - Misiones: `pu1_invitacion`, `pu2_atriles`, `pu3_ultima_pieza` (cadena, con decisión) y `pus1_cubiertos`, `pus2_aire`.
 - Mecánica: resaca. Todo golpe sale y vuelve; la ida turquesa empuja y la vuelta coral pega.
 - Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: araña de caireles, armario ballenato, biombo caminante, caballito del trono, cangrejo sopera, chelo espada, copa anémona, globo polvera, lacayo de percha, langosta clavecín, lenguado espejo, medusa miriñaque, morena cortina, morsa mayordomo, nautilo gramófono, pareja de vals, pez abanico, pulpo candelabro, raya alfombra, tortuga mesa.
+
+## El Alcázar Repartido
+Fortaleza del Archipiélago Celestial, bloque de 2 × 2 sectores: un castillo partido en cuatro, un cuarto por isla, alrededor de una torre que quedó entera. Cuando murió el padre, los hermanos discutieron cada plato y cada puerta, y el partidor, don Amílcar, cortó todo con tiza y sierra: camas, mesas, campanas, la barca y la isla. La sierra se rindió en la torre, y desde entonces se llama el Indiviso. Renata hace puentes de noche y a cada uno le pone el nombre de una pelea. El testamento salió partido en cuatro renglones, y cada heredero leyó solo el suyo; juntos dicen otra cosa. Al final se borran las cuatro rayas de tiza y se lee entero, en voz alta, en la silla giratoria del padre.
+
+- Lugares: el Indiviso (la torre), el cuarto del norte, el del noreste (vacío), el del sur, la isla del medio, la Medianera, el Montón de los Restos, el aserradero del partidor y la Barca Partida. Puentes: la Olla, Hacete el Dormido, el Portazo y la Cebolla.
+- Vecinos: Doña Sabina (norte), Ramiro (sur), Renata (la de los puentes), Don Amílcar (partidor), Lisandro (mensajero).
+- Misiones: `rp1_media_palabra`, `rp2_no_cierra` (con decisión), `rp3_la_raya` (cadena) y `rps1_media_cama`, `rps2_acuse`.
+- Mecánica: mitad. Todo golpe marca dos puntos separados, en amarillo tiza, y el peligro es lo que queda entre los dos.
+- Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: alambrado errante, balanza zancuda, buey de yugo, caballo carretilla, carreta coja, ciempiés de tablones, colchón dividido, escalera huérfana, gallina de inventario, grulla de escritura, guante zurdo, hormiga de mudanza, llave sin puerta, media armadura, metro plegable, mojón caminante, murciélago paraguas, perro tironeado, puerta sin llave, torta repartida.
