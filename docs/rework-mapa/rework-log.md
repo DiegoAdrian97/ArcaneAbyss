@@ -17,9 +17,9 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Pantano de las Almas | `pantano_almas` | 2 de 8 |
 | Archipiélago Celestial | `archipielago` | 0 de 8 |
 | Tierras Calcinadas | `calcinadas` | 1 de 8 |
-| Reino Sumergido | `sumergido` | 0 de 8 |
+| Reino Sumergido | `sumergido` | 1 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 1 de 8 |
-| **Total** | | 7 de 88 |
+| **Total** | | 8 de 88 |
 
 ## En curso
 
@@ -27,7 +27,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sector (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
-| Las Salinas del Llanto | Reino Sumergido | (1, 27) x −3840…−3584, z 3584…3840 | Codex | 2026-12-31 00:18 |
 
 ## Hechas
 
@@ -40,6 +39,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | La Posta del Eco | Valle | 2026-12-31 | b045230 · ampliación ed3d3d0 | sector (4, 5), px 138…169, 172…204 |
 | Villa Callada | Cumbres Eternas | 2026-12-31 | a654cfb | sector x 256…512, z −1792…−1536 → contorno orgánico px 581…616, 205…238 |
 | El Astillero Inverso | Dimensión del Vacío | 2026-12-31 | 6f7575c | sector (28, 29), px 957…989, 991…1023 |
+| Las Salinas del Llanto | Reino Sumergido | 2026-12-31 | 840b22b | sector (1, 27), px 35…68, 922…954 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -89,3 +89,11 @@ Sila borró su nombre del rol para hacerle lugar a su hija. El barco perdió el 
 - Lidia, Remo y Sila ofrecen El árbol equivocado, Lo que pesa un nombre y Nadie queda en tierra. Nadir pide recuperar el rumbo y Maura liberar el aire que guardó para su hermano.
 - Los cinco camarotes rodean el contrapeso. Al norte están la grada, el pozo de las anclas y el puente. A los lados, la casa de los rumbos y la campana seca. Al sur, el patio de velas, el osario y la aduana.
 - Veinte especies propias. Cada una tiene dos maniobras con órdenes distintas de disparo desde los aparejos.
+
+## Las Salinas del Llanto
+
+La sal de la primera era sabe a fruta. Darío, para que su hija pudiera llorar, abrió un tercer canal y el altar empezó a quedarse también con las alegrías del pueblo.
+
+- Salma, Darío e Irene siguen el agua desde las eras hasta la vasija del tributo. Milo busca afinar la vajilla de su hermano y Yara quiere recuperar el dedal de su madre.
+- Cinco casas de cal, piletones, noria, altar, horno de loza, mercado, escuela, coro de coral y lonja con reloj de sol.
+- Veinte cuerpos de nácar, cal, barro y coral. Cuarenta maniobras de combate dibujan los frentes de cristalización antes de romperlos.
