@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/imprenta/tipo.gd" id="1"]
+
+[node name="campana_cierre" type="Node3D"]
+script = ExtResource("1")
+especie = &"campana_cierre"
+altura = 1.49
+pulso = 2.47
+paso = [["cola", Vector3(0.0, 0.0, 47.0), 0.0, 1], ["pecho", Vector3(0.0, 0.0, -14.0), 0.125, 1], ["pecho", "p", Vector3(0.0, 0.13, 0.0), 0.25, 2]]
+poses = [{"cola": Vector3(60.0, 0.0, 0.0)}, {"cola": Vector3(-91.0, 0.0, 0.0)}, {"pecho": Vector3(0.0, 0.0, 68.0)}, {"pecho": Vector3(0.0, 0.0, -68.0), "cola": Vector3(0.0, 0.0, 119.0)}]
+partes = Array[Dictionary]([
+{"padre":"pecho", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.64, 0.27, 1.07, 14], "mat":"cobre"},
+{"padre":"pecho", "pos":Vector3(0.000,-0.470,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.5616, 0.72], "mat":"plomo"},
+{"padre":"pecho", "pos":Vector3(0.000,0.610,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.2106, 0.27], "mat":"cobre"},
+{"padre":"testa", "pos":Vector3(-0.210,0.040,-0.410), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.099], "mat":"tinta"},
+{"padre":"testa", "pos":Vector3(0.210,0.040,-0.410), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.099], "mat":"tinta"},
+{"padre":"testa", "pos":Vector3(-0.210,0.040,-0.495), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.05643], "mat":"azul"},
+{"padre":"testa", "pos":Vector3(0.210,0.040,-0.495), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.05643], "mat":"azul"},
+{"padre":"testa", "pos":Vector3(-0.210,0.139,-0.468), "rot":Vector3(0,0,-18), "forma":"caja", "tam":[0.22374, 0.035, 0.045], "mat":"plomo"},
+{"padre":"testa", "pos":Vector3(0.210,0.139,-0.468), "rot":Vector3(0,0,18), "forma":"caja", "tam":[0.22374, 0.035, 0.045], "mat":"plomo"},
+{"padre":"cola", "pos":Vector3(0.000,-0.570,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.09, 0.57, 0.09], "mat":"tabla"},
+{"padre":"cola", "pos":Vector3(0.000,-0.890,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.19], "mat":"rojo"},
+{"padre":"iz", "pos":Vector3(-0.550,0.330,0.000), "rot":Vector3(0,0,-22), "forma":"caja", "tam":[0.53, 0.073, 0.12], "mat":"papel"},
+{"padre":"de", "pos":Vector3(0.550,0.330,0.000), "rot":Vector3(0,0,22), "forma":"caja", "tam":[0.53, 0.073, 0.12], "mat":"papel"},
+{"padre":"iz", "pos":Vector3(-0.690,0.200,0.000), "rot":Vector3(0,0,-22), "forma":"caja", "tam":[0.53, 0.073, 0.12], "mat":"papel"},
+{"padre":"de", "pos":Vector3(0.690,0.200,0.000), "rot":Vector3(0,0,22), "forma":"caja", "tam":[0.53, 0.073, 0.12], "mat":"papel"},
+{"padre":"iz", "pos":Vector3(-0.830,0.070,0.000), "rot":Vector3(0,0,-22), "forma":"caja", "tam":[0.53, 0.073, 0.12], "mat":"papel"},
+{"padre":"de", "pos":Vector3(0.830,0.070,0.000), "rot":Vector3(0,0,22), "forma":"caja", "tam":[0.53, 0.073, 0.12], "mat":"papel"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.49, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.49, 0)

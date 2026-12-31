@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ir_coma_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá dos censores bizcos"
+count = 2
+type = &"kill"
+target = &"censor_bizco"
+marker = &"ir_censura"
+
+[sub_resource type="Resource" id="ir_coma_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Sacá la orden de la bandeja"
+type = &"interact"
+target = &"accion_ir_coma"
+marker = &"ir_censura"
+
+[sub_resource type="Resource" id="ir_coma_signo"]
+script = ExtResource("2_paso")
+id = &"signo"
+text = "Retirá la coma de plomo"
+type = &"interact"
+target = &"ir_signo"
+marker = &"ir_comas"
+
+[sub_resource type="Resource" id="ir_coma_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Teo"
+type = &"interact"
+target = &"charla_ir_teo"
+marker = &"teo"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"teo"
+region = &"ciudad"
+level = 29
+steps = Array[ExtResource("2_paso")]([SubResource("ir_coma_guardia"), SubResource("ir_coma_oficio"), SubResource("ir_coma_signo"), SubResource("ir_coma_volver")])
+rewards = {"xp": 3200, "resources": {"oro": 266}}
+prerequisites = Array[StringName]([&"ir_edicion"])
+id = &"ir_coma"
+display_name = "Perdón imposible"
+description = "En la oficina del este desarmá dos censores y leé la orden de Olga. Recuperá la coma en la caja de signos al sur de la oficina."

@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ir_novela_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Tinas de Tinta"
+type = &"reach"
+target = &"ir_tinas"
+marker = &"ir_tinas"
+
+[sub_resource type="Resource" id="ir_novela_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Rescatá las páginas de la tina"
+type = &"interact"
+target = &"accion_ir_novela"
+marker = &"ir_tinas"
+
+[sub_resource type="Resource" id="ir_novela_coser"]
+script = ExtResource("2_paso")
+id = &"coser"
+text = "Cosé las páginas al lomo"
+type = &"interact"
+target = &"ir_coser"
+marker = &"ir_lomos"
+
+[sub_resource type="Resource" id="ir_novela_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Odila"
+type = &"interact"
+target = &"charla_ir_odila"
+marker = &"odila"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"odila"
+region = &"ciudad"
+level = 32
+steps = Array[ExtResource("2_paso")]([SubResource("ir_novela_llegar"), SubResource("ir_novela_oficio"), SubResource("ir_novela_coser"), SubResource("ir_novela_volver")])
+rewards = {"xp": 3200, "resources": {"oro": 266}}
+prerequisites = Array[StringName]([])
+id = &"ir_novela"
+display_name = "El capítulo trece"
+description = "Buscá en las tinas del sudeste las páginas que flotan y llevá el capítulo al taller del oeste para coserlo."

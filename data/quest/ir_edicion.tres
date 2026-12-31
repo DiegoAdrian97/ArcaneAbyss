@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ir_edicion_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Quiosco del Madrugador"
+type = &"reach"
+target = &"ir_quiosco"
+marker = &"ir_quiosco"
+
+[sub_resource type="Resource" id="ir_edicion_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Abrí el fajo del día siguiente"
+type = &"interact"
+target = &"accion_ir_edicion"
+marker = &"ir_quiosco"
+
+[sub_resource type="Resource" id="ir_edicion_secar"]
+script = ExtResource("2_paso")
+id = &"secar"
+text = "Secá la portada"
+type = &"interact"
+target = &"ir_secar"
+marker = &"ir_secado"
+
+[sub_resource type="Resource" id="ir_edicion_leer"]
+script = ExtResource("2_paso")
+id = &"leer"
+text = "Descifrá la marca de agua"
+type = &"interact"
+target = &"ir_leer"
+marker = &"ir_lupa"
+
+[sub_resource type="Resource" id="ir_edicion_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Olga"
+type = &"interact"
+target = &"charla_ir_olga"
+marker = &"olga"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"olga"
+region = &"ciudad"
+level = 28
+steps = Array[ExtResource("2_paso")]([SubResource("ir_edicion_llegar"), SubResource("ir_edicion_oficio"), SubResource("ir_edicion_secar"), SubResource("ir_edicion_leer"), SubResource("ir_edicion_volver")])
+rewards = {"xp": 3200, "resources": {"oro": 266}}
+prerequisites = Array[StringName]([])
+id = &"ir_edicion"
+display_name = "El robo de mañana"
+description = "Buscá el fajo de mañana en el quiosco noroeste. Secá una hoja al norte del patio y mirala a contraluz en la torre del nordeste."

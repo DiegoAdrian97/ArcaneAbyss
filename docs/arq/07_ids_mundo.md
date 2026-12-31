@@ -668,3 +668,31 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 768…1280, z 768…1280.
 | `cv_risa` | interacción | Bancal del Brezo | Sacudí el peine |
 | `cv_careta` | zona | (-3008,-704) | Taller de Caretas · escudo_apicola |
 | `cv_mascara` | interacción | Taller de Caretas | Tomá una careta |
+
+## La Imprenta del Revés (Ciudad de las Agujas)
+
+| ID | Tipo | (x,z) | Uso |
+|---|---|---|---|
+| `ir_quiosco` | zona | (-960,2368) | Quiosco del Madrugador · rata_gaceta, rodillo_chico, letra_fugitiva |
+| `ir_censura` | zona | (-704,2496) | Oficina de Tachas · censor_bizco, plumin_viudo, escarabajo_tipo |
+| `ir_rotativa` | zona | (-576,2624) | Rotativa del Espejo · celador_galera, editor_espejo, guillotina_papel |
+| `ir_anuncios` | zona | (-960,2624) | Plazoleta de Alquileres · gorrion_anuncio, poste_pregon |
+| `ir_patio` | zona | (-832,2496) | La Imprenta del Revés ·  |
+| `olga` | vecino | La Imprenta del Revés | `ir_olga1`, `ir_olga2`, `ir_edicion`, `accion_ir_edicion`, `charla_ir_olga` |
+| `teo` | vecino | La Imprenta del Revés | `ir_teo1`, `ir_teo2`, `ir_coma`, `accion_ir_coma`, `charla_ir_teo` |
+| `ursula` | vecino | La Imprenta del Revés | `ir_ursula1`, `ir_ursula2`, `ir_tirada`, `accion_ir_tirada`, `charla_ir_ursula` |
+| `abdon` | vecino | La Imprenta del Revés | `ir_abdon1`, `ir_abdon2`, `ir_cuarto`, `accion_ir_cuarto`, `charla_ir_abdon` |
+| `odila` | vecino | La Imprenta del Revés | `ir_odila1`, `ir_odila2`, `ir_novela`, `accion_ir_novela`, `charla_ir_odila` |
+| `ir_tinas` | zona | (-704,2752) | Tinas de Tinta · lagartija_tinta, calamar_prensa |
+| `ir_secado` | zona | (-832,2368) | Secadero de Cartas · abanico_cartas, sapo_secante |
+| `ir_secar` | interacción | Secadero de Cartas | Tendé el ejemplar |
+| `ir_lomos` | zona | (-960,2496) | Encuadernación del Puente · gusano_lomo |
+| `ir_coser` | interacción | Encuadernación del Puente | Pasá la aguja por el lomo |
+| `ir_placas` | zona | (-960,2752) | Galería de Negativos · arana_fotograbado |
+| `ir_foto` | interacción | Galería de Negativos | Revelá el negativo |
+| `ir_lupa` | zona | (-704,2368) | Torre de Lectura · lupa_marchante |
+| `ir_leer` | interacción | Torre de Lectura | Leé la marca de agua |
+| `ir_comas` | zona | (-704,2624) | Caja de los Signos · diablillo_coma |
+| `ir_signo` | interacción | Caja de los Signos | Sacá la coma |
+| `ir_cierre` | zona | (-832,2624) | Campanario del Reparto · campana_cierre |
+| `ir_tocar` | interacción | Campanario del Reparto | Tirá de la soga |

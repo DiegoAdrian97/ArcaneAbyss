@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"ciudad"
+dialogue = &"dlg_teo"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "ir_teo1"}, {"anim": "sit", "hour": 10, "point": "ir_teo2"}, {"anim": "work", "hour": 16, "point": "ir_teo1"}, {"anim": "idle", "hour": 22, "point": "ir_teo2"}])
+greetings = {1: ["Probá leer en voz alta sin respirar. Así suena la justicia de este barrio."], "extra": [{"conditions": [{"type": "flag", "id": "portada_libre", "value": true}], "lines": ["Le mandé la portada a mi hermano. Me respondió con un punto y aparte."]}]}
+aspecto = {
+&"barba": &"barba_corta",
+&"canas": 0.2,
+&"cara": &"ramiro",
+&"color": &"castano",
+&"pelo": &"pelo_atras",
+&"sombrero": false
+}
+id = &"teo"
+display_name = "Teo el cajista"

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"ciudad"
+dialogue = &"dlg_olga"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "ir_olga1"}, {"anim": "sit", "hour": 10, "point": "ir_olga2"}, {"anim": "work", "hour": 16, "point": "ir_olga1"}, {"anim": "idle", "hour": 22, "point": "ir_olga2"}])
+greetings = {1: ["¿Te vendo el diario de mañana? Si lo leés acá te hago precio."], "extra": [{"conditions": [{"type": "flag", "id": "portada_libre", "value": true}], "lines": ["Hoy me pidieron un autógrafo en la fe de erratas."]}]}
+aspecto = {
+&"barba": &"",
+&"canas": 0.35,
+&"cara": &"carmela",
+&"color": &"negro",
+&"pelo": &"pelo_rodete",
+&"sombrero": false
+}
+id = &"olga"
+display_name = "Olga la canillita"

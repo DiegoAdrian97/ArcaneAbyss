@@ -12,7 +12,7 @@ level_max = 45
 music = &"ciudad"
 ambience_day = Array[StringName]([&"ciudad"])
 ambience_night = Array[StringName]([&"ciudad"])
-enemies = Array[Dictionary]([{
+enemies = Array[Dictionary]([{"id": "rodillo_chico", "weight": 0.64}, {"id": "letra_fugitiva", "weight": 0.64}, {"id": "censor_bizco", "weight": 0.64}, {"id": "gorrion_anuncio", "weight": 0.64}, {"id": "calamar_prensa", "weight": 0.64}, {"id": "gusano_lomo", "weight": 0.64}, {"id": "diablillo_coma", "weight": 0.64}, {
 "id": "guardia_orden",
 "weight": 3.0
 }, {

@@ -302,6 +302,19 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "cv_frasco", "x": -2752, "z": -832, "b": "valle", "r": 17, "y": 32.1},
 	{"t": "cv_brezo", "x": -2624, "z": -704, "b": "valle", "r": 17, "y": 35.2},
 	{"t": "cv_careta", "x": -3008, "z": -704, "b": "valle", "r": 17, "y": 23.3},
+	# La Imprenta del Revés (12, 22)
+	{"t": "ir_quiosco", "x": -960, "z": 2368, "b": "ciudad", "r": 17, "y": 18.6},
+	{"t": "ir_censura", "x": -704, "z": 2496, "b": "ciudad", "r": 17, "y": 17.2},
+	{"t": "ir_rotativa", "x": -576, "z": 2624, "b": "ciudad", "r": 17, "y": 18.5},
+	{"t": "ir_anuncios", "x": -960, "z": 2624, "b": "ciudad", "r": 17, "y": 17.9},
+	{"t": "ir_patio", "x": -832, "z": 2496, "b": "ciudad", "r": 22, "y": 17.9},
+	{"t": "ir_tinas", "x": -704, "z": 2752, "b": "ciudad", "r": 17, "y": 22.5},
+	{"t": "ir_secado", "x": -832, "z": 2368, "b": "ciudad", "r": 17, "y": 17.6},
+	{"t": "ir_lomos", "x": -960, "z": 2496, "b": "ciudad", "r": 17, "y": 20.5},
+	{"t": "ir_placas", "x": -960, "z": 2752, "b": "ciudad", "r": 17, "y": 18.3},
+	{"t": "ir_lupa", "x": -704, "z": 2368, "b": "ciudad", "r": 17, "y": 16.2},
+	{"t": "ir_comas", "x": -704, "z": 2624, "b": "ciudad", "r": 17, "y": 19.2},
+	{"t": "ir_cierre", "x": -832, "z": 2624, "b": "ciudad", "r": 17, "y": 18.6},
 ]
 
 static var _datos: MundoData

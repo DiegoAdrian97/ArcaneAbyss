@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ir_tirada_mando"]
+script = ExtResource("2_paso")
+id = &"mando"
+text = "Vencé a Editor del espejo"
+type = &"kill"
+target = &"editor_espejo"
+marker = &"ir_rotativa"
+
+[sub_resource type="Resource" id="ir_tirada_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Invertí la plancha del fallo"
+type = &"interact"
+target = &"accion_ir_tirada"
+marker = &"ir_rotativa"
+
+[sub_resource type="Resource" id="ir_tirada_tocar"]
+script = ExtResource("2_paso")
+id = &"tocar"
+text = "Anunciá la edición corregida"
+type = &"interact"
+target = &"ir_tocar"
+marker = &"ir_cierre"
+
+[sub_resource type="Resource" id="ir_tirada_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Úrsula"
+type = &"interact"
+target = &"charla_ir_ursula"
+marker = &"ursula"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"ursula"
+region = &"ciudad"
+level = 30
+steps = Array[ExtResource("2_paso")]([SubResource("ir_tirada_mando"), SubResource("ir_tirada_oficio"), SubResource("ir_tirada_tocar"), SubResource("ir_tirada_volver")])
+rewards = {"xp": 6400, "resources": {"oro": 266}, "flags": {"portada_libre": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"ir_coma"])
+id = &"ir_tirada"
+display_name = "Fe de erratas"
+description = "Vencé al Editor junto a la rotativa del sudeste. Cambiá la coma, invertí la plancha y tocá la campana del reparto al sur del patio."

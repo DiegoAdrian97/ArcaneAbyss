@@ -20,7 +20,7 @@ const MARJAL := "res://assets/regions/marjal/models/%s.glb"
 
 ## Quién anda suelto en cada zona. En el valle los de siempre van dos veces: los de la posta se cruzan una de cada cinco.
 const GENTE := {&"valle": ["taladro_miel", "zangano_ciego", "topillo_mecha", "urraca_alianza", "oruga_tul", "vencejo_ceniza", "liebre_brezo", "acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro", "acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro", "liebre_plica", "polilla_margen", "rastreador_lacre", "tintero_errante", "leon_rampante", "jabali_defensa", "mirleta_sembrada", "lis_errante", "avestruz_herradura"],
-	&"ciudad": ["alabardero_laton", "bobinador", "saboteador_faro", "guardian_laton", "esbirro_oseo_laton", "espectro_laton", "candileja_fugaz", "percha_curva", "libreto_suelto", "boletero_cobre", "nudo_italiano", "zorra_manivela", "bicho_bolita", "pavo_boletos", "mono_pasamanos", "tranvia_cachorro", "pelicano_equipaje"],
+	&"ciudad": ["rodillo_chico", "letra_fugitiva", "censor_bizco", "gorrion_anuncio", "calamar_prensa", "gusano_lomo", "diablillo_coma", "alabardero_laton", "bobinador", "saboteador_faro", "guardian_laton", "esbirro_oseo_laton", "espectro_laton", "candileja_fugaz", "percha_curva", "libreto_suelto", "boletero_cobre", "nudo_italiano", "zorra_manivela", "bicho_bolita", "pavo_boletos", "mono_pasamanos", "tranvia_cachorro", "pelicano_equipaje"],
 	&"marjal": ["acechador_pantano", "espectro_pantano", "invocador_pantano", "guardian_pantano", "hechicero_pantano", "cordero_vaho", "sapo_azulete", "golondrina_nudo", "ovillo_fatuo", "rata_jabon", "pato_senuelo", "rana_trompo", "mosquito_barreno", "coipo_formon", "reclamo_ronco", "carpincho_tablon"],
 	&"cordillera": ["acechador_hielo", "esbirro_oseo_hielo", "guardian_hielo", "hechicero_hielo", "espectro_hielo", "zorro_facetado",
 		"ciervo_vitral", "garza_escarcha", "polilla_aurora", "lupa_andante", "flamenco_termometro", "abejorro_granizo", "foca_barril",
@@ -18045,3 +18045,245 @@ func cv_careta() -> void:
 	brillo(0, -3, 2.5, 2, 8)
 	marca("cv_mascara", "cv_mascara", "herramientas", "Tomá una careta", -1, -4, "La malla huele a humo viejo.")
 	zona_mision("cv_careta", "Taller de Caretas", 17)
+
+# El distrito imprime de noche. La rotativa se reconoce por sus dos cilindros
+# de latón y por el papel que sale por encima de la calle.
+func _rotativa_ir(dx: float, dz: float, rumbo: float, escala := 1.0) -> void:
+	var n := Node3D.new()
+	n.add_child(kit.block(Vector3(5.8,1,3.2),"piedra_rustica"),true)
+	for lado: float in [-1,1]:
+		n.add_child(kit.block(Vector3(0.55,5.8,2.4),"hierro",Vector3(lado*2.5,1,0)),true)
+		for h: float in [2.1,4.2]:
+			var tapa := kit.cylinder(1.15,1.15,0.24,"hierro",Vector3(lado*2.77,h,0),16)
+			tapa.rotation.z = -lado*PI/2
+			n.add_child(tapa,true)
+			for j in 8:
+				var a := TAU*j/8
+				n.add_child(kit.box(Vector3(0.18,0.17,0.17),"madera_tabla",Vector3(lado*2.99,h-0.085+sin(a)*0.84,cos(a)*0.84)),true)
+	for h: float in [2.1,4.2]:
+		var rodillo := kit.cylinder(1,1,4.6,"madera_viga" if h<3 else "hierro",Vector3(-2.3,h,0),24)
+		rodillo.rotation.z = -PI/2
+		n.add_child(rodillo,true)
+	n.add_child(kit.solid(Vector3(4.5,4.2,2),Vector3.UP),true)
+	n.add_child(kit.box(Vector3(5.8,0.5,2.7),"madera_viga",Vector3.UP*6.8),true)
+	n.add_child(kit.box(Vector3(3.9,0.06,3.3),"revoque",Vector3(0,3.12,1.5)),true)
+	for j in 6:
+		n.add_child(kit.box(Vector3(3.4-j*0.17,0.02,0.08),"hierro",Vector3(0,3.18,1.3+j*0.29)),true)
+	n.scale = Vector3.ONE*escala
+	var p := _en(dx,dz)
+	kit.add(root,n,p.x,p.y,rumbo-giro,0,"Rotativa")
+
+func _puesto_ir(dx: float, dz: float, rumbo: float, tipo: String) -> void:
+	var n := Node3D.new()
+	for lado: float in [-1,1]:
+		n.add_child(kit.block(Vector3(0.23,3.7,0.3),"madera_viga",Vector3(lado*2.4,0,0)),true)
+	n.add_child(kit.block(Vector3(5.6,0.25,1.8),"hierro",Vector3.UP*3.7),true)
+	if tipo == "tendal":
+		for h: float in [1.75,3.45]:
+			n.add_child(kit.box(Vector3(4.8,0.05,0.07),"madera_viga",Vector3.UP*h),true)
+			for k in 5:
+				var hoja := kit.box(Vector3(0.74,1.13,0.05),"tela",Vector3(k*0.9-1.8,h-1.13,0))
+				hoja.rotation.x = 0.08*sin(k)
+				n.add_child(hoja,true)
+	else:
+		n.add_child(kit.block(Vector3(4.68,3.7,0.18),"madera_tabla"),true)
+		for i in 4:
+			var u := i*1.08-1.62
+			var base := 1.4+cos(i)*0.23
+			n.add_child(kit.box(Vector3(0.99,1.65,0.06),"cristal" if tipo=="placa" else "revoque",Vector3(u,base,0.12)),true)
+			for j in 4:
+				n.add_child(kit.box(Vector3(0.76-0.09*j,0.08,0.03),"hierro",Vector3(u,base+1.36-j*0.31,0.17)),true)
+		if tipo == "venta":
+			n.add_child(kit.block(Vector3(4.7,1.1,1.2),"madera_viga",Vector3(0,0,0.7)),true)
+			for j in 4:
+				n.add_child(kit.box(Vector3(0.95,0.4-j*0.07,0.67),"revoque",Vector3(j*1.1-1.65,1.1,0.72)),true)
+	var p := _en(dx,dz)
+	kit.add(root,n,p.x,p.y,rumbo-giro,0,"Puesto")
+
+func _torre_ir(dx: float, dz: float, campana: bool) -> void:
+	var n := Node3D.new()
+	for lado: float in [-1,1]:
+		n.add_child(kit.block(Vector3(1,10,1.8),"piedra_rustica",Vector3(2.2*lado,0,0)),true)
+		for h in range(0,10,3):
+			n.add_child(kit.box(Vector3(1.25,0.35,2.2),"hierro",Vector3(2.2*lado,h,0)),true)
+	n.add_child(kit.block(Vector3(6,0.6,2.4),"madera_viga",Vector3.UP*10),true)
+	n.add_child(kit.cylinder(3.4,0.12,3.8,"hierro",Vector3.UP*10.6,6),true)
+	if campana:
+		n.add_child(kit.cylinder(1.6,0.58,2.8,"hierro",Vector3.UP*7.2,16),true)
+		n.add_child(kit.cylinder(0.12,0.12,5.9,"madera_viga",Vector3.UP*1.3,8),true)
+	else:
+		var lente := kit.cylinder(1.73,1.73,0.24,"cristal",Vector3(0,7.6,-0.12),24)
+		lente.rotation.x = PI/2
+		n.add_child(lente,true)
+		brillo(dx,dz,7.6,2,9,Color("a6d7ff"))
+	var p := _en(dx,dz)
+	kit.add(root,n,p.x,p.y,-giro,0,"Torre")
+
+func ir_quiosco() -> void:
+	giro = -0.4
+	_puesto_ir(0,-5,0,"venta")
+	_puesto_ir(-6,-2,1.3,"aviso")
+	farol(4,-4)
+	inscripcion("letrero", 3, 2, "Quiosco del Madrugador", "Los titulares se cobran por adelantado.")
+	manada("ir_rata_gaceta", ["rata_gaceta"], 3, -7, 6, 3.5)
+	manada("ir_rodillo_chico", ["rodillo_chico"], 2, 7, 7, 3.5)
+	manada("ir_letra_fugitiva", ["letra_fugitiva"], 2, 11, 1, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ir_edicion", "accion_ir_edicion", "herramientas", "Abrí el fajo del día siguiente", 0, -2, "Tu propia mano figura en el grabado de la detención.")
+	zona_mision("ir_quiosco", "Quiosco del Madrugador", 17)
+
+func ir_censura() -> void:
+	giro = 0.9
+	for i in 3:
+		_puesto_ir(i*5-5,-7,0,"aviso")
+	_rotativa_ir(0,-4,0,0.49)
+	inscripcion("letrero", 3, 2, "Oficina de Tachas", "Queda prohibido corregir las órdenes una vez impresas.")
+	manada("ir_censor_bizco", ["censor_bizco"], 3, -9, 6, 3.5)
+	manada("ir_plumin_viudo", ["plumin_viudo"], 2, 6, 8, 3.5)
+	manada("ir_escarabajo_tipo", ["escarabajo_tipo"], 3, 11, -1, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ir_coma", "accion_ir_coma", "herramientas", "Sacá la orden de la bandeja", 0, -2, "El papel dice «Liberarla no, detenerla».")
+	zona_mision("ir_censura", "Oficina de Tachas", 17)
+
+func ir_rotativa() -> void:
+	giro = -0.8
+	_rotativa_ir(0,-8,0,1.6)
+	for lado: float in [-1,1]:
+		_rotativa_ir(lado*9,-2,-lado*PI/2,0.82)
+		farol(lado*5,-3)
+	inscripcion("letrero", 3, 2, "Rotativa del Espejo", "La suerte de mañana se decide en este cilindro.")
+	manada("ir_celador_galera", ["celador_galera"], 2, -5, 3, 3.5)
+	manada("ir_editor_espejo", ["editor_espejo", "celador_galera"], 2, 0, 1, 3.5)
+	manada("ir_guillotina_papel", ["guillotina_papel"], 2, 5, 3, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ir_tirada", "accion_ir_tirada", "herramientas", "Invertí la plancha del fallo", 0, -2, "La cara de Olga desaparece de la columna de sucesos.")
+	zona_mision("ir_rotativa", "Rotativa del Espejo", 17)
+
+func ir_anuncios() -> void:
+	giro = 0.21
+	for i in 5:
+		var a := (i-2)*0.77
+		_puesto_ir(8*sin(a),-8*cos(a),-a,"aviso")
+	farol(0,-4)
+	inscripcion("letrero", 3, 2, "Plazoleta de Alquileres", "Toda ventana anunciada garantiza una vista del pasado.")
+	manada("ir_gorrion_anuncio", ["gorrion_anuncio"], 4, -7, 6, 3.5)
+	manada("ir_poste_pregon", ["poste_pregon"], 2, 6, 6, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ir_cuarto", "accion_ir_cuarto", "herramientas", "Despegá el anuncio del altillo", 0, -2, "En lugar de un precio dice «una tarde de verano».")
+	zona_mision("ir_anuncios", "Plazoleta de Alquileres", 17)
+
+func ir_patio() -> void:
+	giro = 0.0
+	_rotativa_ir(0,-12,0,0.84)
+	_puesto_ir(0,12,PI,"tendal")
+	for lado: float in [-1,1]:
+		_puesto_ir(lado*11,0,-lado*PI/2,"venta")
+		_puesto_ir(lado*9,8,-lado*2.3,"aviso")
+		farol(lado*5,-8)
+		farol(lado*4,7)
+	inscripcion("aviso", -3, 2, "Última hora", "La edición de mañana ya se agotó. Para reclamos, venga ayer.")
+	inscripcion("letrero", 3, 2, "La Imprenta del Revés", "Nuestro diario llega antes que la noticia.")
+	_punto("ir_olga1", -8, 0)
+	_punto("ir_olga2", -5, 4)
+	_vecino("olga", -8, 0)
+	_punto("ir_teo1", 4, -4)
+	_punto("ir_teo2", 6, 2)
+	_vecino("teo", 4, -4)
+	_punto("ir_ursula1", 0, -7)
+	_punto("ir_ursula2", -4, -5)
+	_vecino("ursula", 0, -7)
+	_punto("ir_abdon1", 8, 0)
+	_punto("ir_abdon2", 6, 6)
+	_vecino("abdon", 8, 0)
+	_punto("ir_odila1", -4, 6)
+	_punto("ir_odila2", 0, 9)
+	_vecino("odila", -4, 6)
+	zona_mision("ir_patio", "La Imprenta del Revés", 22)
+
+func ir_tinas() -> void:
+	giro = 0.33
+	for i in 6:
+		tinaja(i*2-5,-5-absf(i-2),1.36)
+	_puesto_ir(-7,0,PI/2,"tendal")
+	inscripcion("letrero", 3, 2, "Tinas de Tinta", "El negro de humo es para sucesos. Para novelas usamos azul.")
+	manada("ir_lagartija_tinta", ["lagartija_tinta"], 3, -7, 6, 3.5)
+	manada("ir_calamar_prensa", ["calamar_prensa"], 2, 9, 2, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ir_novela", "accion_ir_novela", "herramientas", "Rescatá las páginas de la tina", 0, -2, "El papel está húmedo pero todavía se lee el nombre del loro.")
+	zona_mision("ir_tinas", "Tinas de Tinta", 17)
+
+func ir_secado() -> void:
+	giro = -0.6
+	for i in 4:
+		_puesto_ir(-7+i*4,-5,PI/3,"tendal")
+	inscripcion("letrero", 3, 2, "Secadero de Cartas", "Colgar los pliegos con los delitos hacia abajo.")
+	manada("ir_abanico_cartas", ["abanico_cartas"], 3, -6, 7, 3.5)
+	manada("ir_sapo_secante", ["sapo_secante"], 2, 7, 3, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ir_secar", "ir_secar", "herramientas", "Tendé el ejemplar", 1, -3, "Se despegan dos hojas fundidas por la tinta.")
+	zona_mision("ir_secado", "Secadero de Cartas", 17)
+
+func ir_lomos() -> void:
+	giro = 1.4
+	_rotativa_ir(0,-5,0,0.58)
+	_puesto_ir(-6,-5,0.6,"venta")
+	_puesto_ir(7,-5,-0.6,"tendal")
+	inscripcion("letrero", 3, 2, "Encuadernación del Puente", "Se cosen vidas por entregas.")
+	manada("ir_gusano_lomo", ["gusano_lomo"], 4, -5, 6, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ir_coser", "ir_coser", "herramientas", "Pasá la aguja por el lomo", 0, -3, "El capítulo queda en su sitio.")
+	zona_mision("ir_lomos", "Encuadernación del Puente", 17)
+
+func ir_placas() -> void:
+	giro = 0.62
+	for lado: float in [-1,1]:
+		_puesto_ir(lado*4,-4,-lado*PI/2,"placa")
+	_puesto_ir(0,-8,0,"placa")
+	inscripcion("letrero", 3, 2, "Galería de Negativos", "La plata se acuerda de las casas demolidas.")
+	manada("ir_arana_fotograbado", ["arana_fotograbado"], 3, 6, 7, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ir_foto", "ir_foto", "herramientas", "Revelá el negativo", 2, -4, "La vela se refleja en una ventana.")
+	zona_mision("ir_placas", "Galería de Negativos", 17)
+
+func ir_lupa() -> void:
+	giro = 0.12
+	_torre_ir(0,-5,false)
+	_puesto_ir(0,-10,0,"tendal")
+	inscripcion("letrero", 3, 2, "Torre de Lectura", "Apuntar al cielo sólo en días nublados.")
+	manada("ir_lupa_marchante", ["lupa_marchante"], 2, 6, 5, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ir_leer", "ir_leer", "herramientas", "Leé la marca de agua", 0, -4, "El delito es el robo de una coma.")
+	zona_mision("ir_lupa", "Torre de Lectura", 17)
+
+func ir_comas() -> void:
+	giro = 1.2
+	_puesto_ir(0,-5,0,"venta")
+	for lado: float in [-1,1]:
+		_rotativa_ir(6*lado,-3,-lado*0.9,0.46)
+	inscripcion("letrero", 3, 2, "Caja de los Signos", "Se ruega devolver los signos de interrogación.")
+	manada("ir_diablillo_coma", ["diablillo_coma"], 4, -6, 5, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ir_signo", "ir_signo", "herramientas", "Sacá la coma", 1, -3, "Una viruta de plomo con forma de lágrima.")
+	zona_mision("ir_comas", "Caja de los Signos", 17)
+
+func ir_cierre() -> void:
+	giro = -1.4
+	_torre_ir(0,-4,true)
+	for i in 4:
+		farol(-6+i*4,-8)
+	inscripcion("letrero", 3, 2, "Campanario del Reparto", "Una campanada anula la tirada anterior.")
+	manada("ir_campana_cierre", ["campana_cierre"], 3, 0, 8, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ir_tocar", "ir_tocar", "herramientas", "Tirá de la soga", 0, -3, "La nueva edición sale a la calle.")
+	zona_mision("ir_cierre", "Campanario del Reparto", 17)

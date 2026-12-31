@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ir_cuarto_foto"]
+script = ExtResource("2_paso")
+id = &"foto"
+text = "Revelá la placa del altillo"
+type = &"interact"
+target = &"ir_foto"
+marker = &"ir_placas"
+
+[sub_resource type="Resource" id="ir_cuarto_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Eliminá tres gorriones de anuncios"
+count = 3
+type = &"kill"
+target = &"gorrion_anuncio"
+marker = &"ir_anuncios"
+
+[sub_resource type="Resource" id="ir_cuarto_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Despegá el anuncio del altillo"
+type = &"interact"
+target = &"accion_ir_cuarto"
+marker = &"ir_anuncios"
+
+[sub_resource type="Resource" id="ir_cuarto_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Abdón"
+type = &"interact"
+target = &"charla_ir_abdon"
+marker = &"abdon"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"abdon"
+region = &"ciudad"
+level = 31
+steps = Array[ExtResource("2_paso")]([SubResource("ir_cuarto_foto"), SubResource("ir_cuarto_guardia"), SubResource("ir_cuarto_oficio"), SubResource("ir_cuarto_volver")])
+rewards = {"xp": 3200, "resources": {"oro": 266}}
+prerequisites = Array[StringName]([])
+id = &"ir_cuarto"
+display_name = "Se alquila una ventana"
+description = "Buscá el negativo al sudoeste. Ahuyentá tres gorriones de la plazoleta al norte de la galería y traeme el anuncio."

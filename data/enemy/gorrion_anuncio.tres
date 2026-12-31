@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"gorrion_anuncio"
+display_name = "Gorrión de anuncios"
+scene_path = "res://assets/models/chars/gorrion_anuncio.tscn"
+description = "Construye nidos con ofertas de alquiler."
+archetype = &"hechicero"
+base_hp = 88.0
+base_damage = 11.0
+base_xp = 37.0
+armor = 16.0
+resists = Dictionary[StringName, float]({&"fisico": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 4.4
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ir_pico_de_aviso", "shape": &"tipografia", "kind": &"melee", "anim": &"attack_a", "range": 2.8, "windup": 0.53, "recover": 0.81, "cooldown": 2.8, "damage_mult": 0.54, "element": &"arcano", "knockback": 3}, {"id": &"ir_alquiler_de_aire", "shape": &"tipografia", "kind": &"area", "anim": &"attack_b", "range": 9.5, "windup": 0.9, "recover": 1.49, "cooldown": 8.0, "damage_mult": 0.73, "element": &"arcano", "knockback": 3}])
