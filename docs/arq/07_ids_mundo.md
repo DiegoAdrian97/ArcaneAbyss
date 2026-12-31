@@ -419,26 +419,17 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x −2304…−1792, z −3
 
 | ID | Tipo | (x,z) | Uso |
 |---|---|---|---|
-| `ao_sello` | zona | (1344,3392) | Garita del Lacre · lebrel_lacre, pasaporte_alado, mosca_rubrica |
-| `ao_llaves` | zona | (1600,3392) | Consigna de las Mil Llaves · ordenador_llaves, valija_viuda, candado_sordo |
-| `ao_juicio` | zona | (1728,3520) | Tribunal de Nadie · testigo_hueco, prefecto_nadie, ujier_pliegue |
-| `ao_sastre` | zona | (1344,3648) | Taller del Forro · canilla_hueso, sastre_bolsillo |
-| `ao_patio` | zona | (1472,3520) | La Aduana del Olvido ·  |
-| `dalia` | vecino | La Aduana del Olvido | `ao_dalia1`, `ao_dalia2`, `ao_rastro`, `accion_ao_rastro`, `charla_ao_dalia` |
-| `edgar` | vecino | La Aduana del Olvido | `ao_edgar1`, `ao_edgar2`, `ao_caja`, `accion_ao_caja`, `charla_ao_edgar` |
-| `felisa` | vecino | La Aduana del Olvido | `ao_felisa1`, `ao_felisa2`, `ao_fallo`, `accion_ao_fallo`, `charla_ao_felisa` |
-| `omar` | vecino | La Aduana del Olvido | `ao_omar1`, `ao_omar2`, `ao_forro`, `accion_ao_forro`, `charla_ao_omar` |
-| `rita` | vecino | La Aduana del Olvido | `ao_rita1`, `ao_rita2`, `ao_surco`, `accion_ao_surco`, `charla_ao_rita` |
-| `ao_discos` | zona | (1600,3648) | Fonoteca de las Partidas · gramofono_ciego, polilla_vinilo |
-| `ao_canal` | zona | (1472,3392) | Canal del Tintero · aguatero_tinta, cangrejo_sellos |
-| `ao_tinta` | interacción | Canal del Tintero | Mojá el papel |
-| `ao_anden` | zona | (1472,3776) | Andén sin Tren · farol_ausentes |
-| `ao_musica` | interacción | Andén sin Tren | Poné el disco |
-| `ao_paso` | zona | (1344,3520) | Paso de los Arrepentidos · torniquete_vivo |
-| `ao_cruce` | interacción | Paso de los Arrepentidos | Validá la lista |
-| `ao_indice` | zona | (1600,3520) | Índice de Nidos · buho_indice |
-| `ao_ficha` | interacción | Índice de Nidos | Sacá la ficha |
-| `ao_horno` | zona | (1728,3648) | Horno de las Actas · salamandra_folio |
-| `ao_quema` | interacción | Horno de las Actas | Quemá la orden |
-| `ao_perchas` | zona | (1472,3648) | Perchero de Invierno · boton_equipaje |
-| `ao_abrigo` | interacción | Perchero de Invierno | Descolgá la prenda |
+| `ao_sello` / `pera_mordida` / `accion_ao_rastro` | zona / interact ×3 / ×1 | (1344,3392) | Garita del Lacre, `ao_rastro`: 3 `lebrel_lacre`; además `pasaporte_alado`, `mosca_rubrica` |
+| `ao_llaves` / `llave_suelta` / `accion_ao_caja` | zona / interact ×4 / ×1 | (1600,3392) | Consigna de las Mil Llaves, `ao_caja`: 2 `ordenador_llaves`; además `candado_sordo`, `valija_viuda` |
+| `ao_juicio` / `accion_ao_fallo` | zona / interact | (1728,3520) | Tribunal de Nadie, `ao_fallo`: 3 `testigo_hueco`, 1 `prefecto_nadie`; además `ujier_pliegue` |
+| `ao_sastre` / `accion_ao_forro` | zona / interact | (1344,3648) | Taller del Forro, `ao_forro`: 2 `canilla_hueso`; además `sastre_bolsillo` |
+| `ao_discos` / `accion_ao_surco` | zona / interact | (1600,3648) | Fonoteca de las Partidas, `ao_surco`: 2 `gramofono_ciego`; además `polilla_vinilo` |
+| `ao_canal` / `ao_tinta` | zona / interact | (1472,3392) | Canal del Tintero, `ao_rastro`; `aguatero_tinta`, `cangrejo_sellos`, `mosca_rubrica` |
+| `ao_anden` / `senal_anden` / `ao_musica` | zona / interact ×3 / ×1 | (1472,3776) | Andén sin Tren, `ao_surco`: 2 `farol_ausentes`; además `valija_viuda` |
+| `ao_paso` / `ao_cruce` | zona / interact | (1344,3520) | Paso de los Arrepentidos, `ao_caja`; `torniquete_vivo`, `pasaporte_alado` |
+| `ao_indice` / `ao_ficha` | zona / interact | (1600,3520) | Índice de Nidos, `ao_caja`; `buho_indice`, `polilla_vinilo`, `cangrejo_sellos` |
+| `ao_horno` / `ao_quema` | zona / interact ×3 | (1728,3648) | Horno de las Actas, `ao_fallo`; `salamandra_folio`, `mosca_rubrica` |
+| `ao_perchas` / `ao_abrigo` | zona / interact ×3 | (1472,3648) | Perchero de Invierno, `ao_forro`: 4 `boton_equipaje`; además `sastre_bolsillo` |
+| `ao_patio` | zona | (1472,3520) | La Aduana del Olvido: cinco cuartos, comedor y ventanilla |
+| `dalia` `edgar` `felisa` `omar` `rita` | NPC | `ao_patio` | dan `ao_rastro`, `ao_caja`, `ao_fallo`, `ao_forro`, `ao_surco`; Edgar lee el número en `ao_rastro` (`charla_ao_sello`), Omar y Rita declaran en `ao_fallo` (`charla_ao_testimonio`, marcas `ao_testimonio_omar` y `ao_testimonio_rita`) |
+| `ao_dalia1` `ao_dalia2` `ao_edgar1` `ao_edgar2` `ao_felisa1` `ao_felisa2` `ao_omar1` `ao_omar2` `ao_rita1` `ao_rita2` `ao_mesa1` `ao_mesa2` `ao_mesa3` `ao_mesa4` `ao_mesa5` `ao_olla` `ao_campana` `ao_puerta` `ao_pozo` | spot de rutina | `ao_patio` | |

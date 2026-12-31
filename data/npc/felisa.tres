@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"dimension_vacio"
 dialogue = &"dlg_felisa"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "ao_felisa1"}, {"anim": "idle", "hour": 10, "point": "ao_felisa2"}, {"anim": "idle", "hour": 16, "point": "ao_felisa1"}, {"anim": "idle", "hour": 22, "point": "ao_felisa2"}])
-greetings = {1: ["Cada vez que gano un juicio alguien recupera una palabra."]}
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "ao_campana"}, {"anim": "work", "hour": 8, "point": "ao_felisa1"}, {"anim": "sit", "hour": 13, "point": "ao_mesa3"}, {"anim": "work", "hour": 15, "point": "ao_felisa1"}, {"anim": "idle", "hour": 20, "point": "ao_olla"}, {"anim": "sit", "hour": 22, "point": "ao_felisa2"}])
+greetings = {
+1: ["Cada vez que gano un juicio alguien recupera una palabra.", "No firmes nada. Ni aunque te presten la lapicera."],
+50: ["Si algún día te acusan de algo, no contestes hasta que yo llegue."],
+"extra": [{"conditions": [{"type": "flag", "id": "recuerdos_liberados", "value": true}], "lines": ["Volver, volví, volvería. Hoy estoy conjugando.", "El próximo, por favor. Con nombre y todo."]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.8,

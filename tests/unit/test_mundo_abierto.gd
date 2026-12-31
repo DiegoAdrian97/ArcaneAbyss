@@ -567,7 +567,7 @@ func test_aduana_del_olvido() -> void:
 		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "escena propia")
 		for ataque: Dictionary in ficha.attacks:
 			eq(ataque.shape, &"peaje", "habilidad propia")
-			maniobras[str(ataque.control)] = true
-	eq(maniobras.size(), 40, "planes de ataque distintos")
+			maniobras[ataque.fx] = true
+	eq(maniobras.size(), 40, "golpes distintos")
 	_vecinos_y_misiones(found, ["dalia", "edgar", "felisa", "omar", "rita"],
 		[&"ao_rastro", &"ao_caja", &"ao_fallo", &"ao_forro", &"ao_surco"])

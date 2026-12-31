@@ -1,28 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/aduana/legajo.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/aduana/legajo.gd" id="1_cuerpo"]
 
 [node name="lebrel_lacre" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"lebrel_lacre"
-alzada = 0.77
-vuelo = 1.48
-folios = Array[Dictionary]([
-{"padre":"lomo", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(90,0,0), "forma":"capsula", "tam":[0.28, 1.23], "mat":"lacre"},
-{"padre":"lomo", "pos":Vector3(0.000,0.230,-0.670), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.46, 0.39, 0.56], "mat":"lacre"},
-{"padre":"tapa", "pos":Vector3(-0.170,0.520,-0.580), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.14, 0.008, 0.42, 8], "mat":"sombra"},
-{"padre":"dorso", "pos":Vector3(0.170,0.520,-0.580), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.14, 0.008, 0.42, 8], "mat":"sombra"},
-{"padre":"tapa", "pos":Vector3(-0.230,-0.330,-0.390), "rot":Vector3(-16.77,0,0), "forma":"caja", "tam":[0.14, 0.67, 0.14], "mat":"sombra"},
-{"padre":"dorso", "pos":Vector3(0.230,-0.330,-0.390), "rot":Vector3(-16.77,0,0), "forma":"caja", "tam":[0.14, 0.67, 0.14], "mat":"sombra"},
-{"padre":"tapa", "pos":Vector3(-0.230,-0.330,0.410), "rot":Vector3(17.63,0,0), "forma":"caja", "tam":[0.14, 0.67, 0.14], "mat":"sombra"},
-{"padre":"dorso", "pos":Vector3(0.230,-0.330,0.410), "rot":Vector3(17.63,0,0), "forma":"caja", "tam":[0.14, 0.67, 0.14], "mat":"sombra"},
-{"padre":"tapa", "pos":Vector3(-0.140,0.280,-0.950), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.07], "mat":"firma"},
-{"padre":"dorso", "pos":Vector3(0.140,0.280,-0.950), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.07], "mat":"firma"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 0.77, -0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.01, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 0.77, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)

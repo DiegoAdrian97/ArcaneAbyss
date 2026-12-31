@@ -3,10 +3,28 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
-[sub_resource type="Resource" id="ao_surco_llegar"]
+[sub_resource type="Resource" id="ao_surco_senales"]
 script = ExtResource("2_paso")
-id = &"llegar"
-text = "Buscá el lugar llamado Fonoteca de las Partidas"
+id = &"senales"
+text = "Encendé las señales del Andén sin Tren"
+type = &"interact"
+target = &"senal_anden"
+count = 3
+marker = &"ao_anden"
+
+[sub_resource type="Resource" id="ao_surco_faroles"]
+script = ExtResource("2_paso")
+id = &"faroles"
+text = "Alejá a los faroles que esperan a los ausentes"
+type = &"kill"
+target = &"farol_ausentes"
+count = 2
+marker = &"ao_anden"
+
+[sub_resource type="Resource" id="ao_surco_fonoteca"]
+script = ExtResource("2_paso")
+id = &"fonoteca"
+text = "Encontrá la Fonoteca de las Partidas"
 type = &"reach"
 target = &"ao_discos"
 marker = &"ao_discos"
@@ -14,9 +32,10 @@ marker = &"ao_discos"
 [sub_resource type="Resource" id="ao_surco_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Gramófono ciego»"
+text = "Callá a los gramófonos ciegos"
 type = &"kill"
 target = &"gramofono_ciego"
+count = 2
 marker = &"ao_discos"
 
 [sub_resource type="Resource" id="ao_surco_oficio"]
@@ -30,15 +49,23 @@ marker = &"ao_discos"
 [sub_resource type="Resource" id="ao_surco_musica"]
 script = ExtResource("2_paso")
 id = &"musica"
-text = "Reproducí el disco"
+text = "Poné el disco en el andén"
 type = &"interact"
 target = &"ao_musica"
 marker = &"ao_anden"
 
+[sub_resource type="Resource" id="ao_surco_voz"]
+script = ExtResource("2_paso")
+id = &"voz"
+text = "Decidí con Rita qué hacer con la canción"
+type = &"choice"
+options = Array[Dictionary]([{"id": "patio", "text": "Que la oiga todo el patio", "effects": [], "rewards": {}}, {"id": "rita", "text": "Que la guarde Rita", "effects": [], "rewards": {}}])
+marker = &"rita"
+
 [sub_resource type="Resource" id="ao_surco_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Rita"
+text = "Hablá con Rita"
 type = &"interact"
 target = &"charla_ao_rita"
 marker = &"rita"
@@ -49,9 +76,9 @@ act = 3
 giver = &"rita"
 region = &"dimension_vacio"
 level = 90
-steps = Array[ExtResource("2_paso")]([SubResource("ao_surco_llegar"), SubResource("ao_surco_guardia"), SubResource("ao_surco_oficio"), SubResource("ao_surco_musica"), SubResource("ao_surco_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("ao_surco_senales"), SubResource("ao_surco_faroles"), SubResource("ao_surco_fonoteca"), SubResource("ao_surco_guardia"), SubResource("ao_surco_oficio"), SubResource("ao_surco_musica"), SubResource("ao_surco_voz"), SubResource("ao_surco_volver")])
 rewards = {"xp": 32000, "resources": {"oro": 2666}}
 prerequisites = Array[StringName]([])
 id = &"ao_surco"
 display_name = "La cara muda"
-description = "Silenciá al gramófono en la fonoteca sudeste. Invertí el disco y hacelo sonar en el andén del sur."
+description = "El padre de Rita cantó una sola vez, y ella grabó un tren encima. En la cara de atrás del disco grande todavía puede estar la voz."

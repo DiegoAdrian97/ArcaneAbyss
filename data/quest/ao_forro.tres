@@ -3,18 +3,28 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
+[sub_resource type="Resource" id="ao_forro_botones"]
+script = ExtResource("2_paso")
+id = &"botones"
+text = "Sacate de encima a los botones que cuidan las perchas"
+type = &"kill"
+target = &"boton_equipaje"
+count = 4
+marker = &"ao_perchas"
+
 [sub_resource type="Resource" id="ao_forro_abrigo"]
 script = ExtResource("2_paso")
 id = &"abrigo"
-text = "Recogé el abrigo"
+text = "Palpá los abrigos hasta dar con la manga helada"
 type = &"interact"
 target = &"ao_abrigo"
+count = 3
 marker = &"ao_perchas"
 
-[sub_resource type="Resource" id="ao_forro_llegar"]
+[sub_resource type="Resource" id="ao_forro_taller"]
 script = ExtResource("2_paso")
-id = &"llegar"
-text = "Buscá el lugar llamado Taller del Forro"
+id = &"taller"
+text = "Llevá el abrigo al Taller del Forro"
 type = &"reach"
 target = &"ao_sastre"
 marker = &"ao_sastre"
@@ -22,15 +32,16 @@ marker = &"ao_sastre"
 [sub_resource type="Resource" id="ao_forro_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Canilla de hueso»"
+text = "Corré a las canillas antes de que descosan todo"
 type = &"kill"
 target = &"canilla_hueso"
+count = 2
 marker = &"ao_sastre"
 
 [sub_resource type="Resource" id="ao_forro_oficio"]
 script = ExtResource("2_paso")
 id = &"oficio"
-text = "Descose el bolsillo interior"
+text = "Descosé el bolsillo interior"
 type = &"interact"
 target = &"accion_ao_forro"
 marker = &"ao_sastre"
@@ -38,7 +49,7 @@ marker = &"ao_sastre"
 [sub_resource type="Resource" id="ao_forro_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Omar"
+text = "Llevale la nevada a Omar"
 type = &"interact"
 target = &"charla_ao_omar"
 marker = &"omar"
@@ -49,9 +60,9 @@ act = 3
 giver = &"omar"
 region = &"dimension_vacio"
 level = 89
-steps = Array[ExtResource("2_paso")]([SubResource("ao_forro_abrigo"), SubResource("ao_forro_llegar"), SubResource("ao_forro_guardia"), SubResource("ao_forro_oficio"), SubResource("ao_forro_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("ao_forro_botones"), SubResource("ao_forro_abrigo"), SubResource("ao_forro_taller"), SubResource("ao_forro_guardia"), SubResource("ao_forro_oficio"), SubResource("ao_forro_volver")])
 rewards = {"xp": 32000, "resources": {"oro": 2666}}
 prerequisites = Array[StringName]([])
 id = &"ao_forro"
 display_name = "Un invierno en el bolsillo"
-description = "Recogé el abrigo en el perchero del sur. En el taller del sudoeste vencé a la canilla y abrí la costura."
+description = "Omar escondió una nevada en la manga de su hermana. El abrigo sigue colgado en el Perchero, entre los que nadie reclama."

@@ -199,3 +199,22 @@ func test_astillero_specials() -> void:
 			ok(e._make_telegraph(a, Color.RED, a.windup) != null, "aviso " + id)
 			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
 	eq(usados.size(), 40, "golpes sin repetir")
+
+## La Aduana del Olvido: veinte cuerpos distintos y cuarenta cobros distintos, dos por especie.
+func test_aduana_specials() -> void:
+	var usados := {}
+	for id: StringName in [&"lebrel_lacre", &"pasaporte_alado", &"mosca_rubrica", &"ordenador_llaves", &"valija_viuda",
+			&"candado_sordo", &"testigo_hueco", &"prefecto_nadie", &"ujier_pliegue", &"canilla_hueso",
+			&"sastre_bolsillo", &"gramofono_ciego", &"polilla_vinilo", &"aguatero_tinta", &"cangrejo_sellos",
+			&"farol_ausentes", &"torniquete_vivo", &"buho_indice", &"salamandra_folio", &"boton_equipaje"]:
+		var e := EnemyFactory.spawn(id, 88, Vector3.ZERO, {"parent": tree.root})
+		_nodes.append(e)
+		ok(e.model != null, "cuerpo " + id)
+		ok(e.model.find_children("*", "AnimationPlayer", true, false).size() > 0, "animado " + id)
+		var special: Array = e.def.attacks.filter(func(a: Dictionary) -> bool: return a.shape == &"peaje")
+		eq(special.size(), 2, "golpes propios " + id)
+		for a: Dictionary in special:
+			usados[a.fx] = true
+			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
+			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
+	eq(usados.size(), 40, "golpes sin repetir")

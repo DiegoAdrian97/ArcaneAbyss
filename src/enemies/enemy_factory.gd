@@ -54,6 +54,9 @@ const SIZES := {
 	"rosa_hendida": [0.6, 2.2], "sierra_sorda": [0.6, 1.15], "teredo_lunar": [0.5, 1.85], "timon_suelto": [0.65, 2.2], "vela_despierta": [0.65, 2.9], "vigia_inverso": [0.55, 3.05],
 	"alfiler_rojo": [0.4, 2.1], "basilica_coral": [1.0, 2.8], "bogavante_reloj": [0.6, 1.15], "cantaro_mudo": [0.65, 1.6], "caracola_tono": [0.55, 1.55], "ermitanio_dedal": [0.55, 1.1], "esponja_fiebre": [0.65, 1.65], "estrella_manca": [0.6, 1.9], "garrafa_perlas": [0.5, 1.6], "madre_salmuera": [0.8, 2.2],
 	"manta_de_cal": [0.9, 1.8], "noria_sedienta": [0.8, 2.45], "ostra_huerfana": [0.65, 0.9], "pepino_marfil": [0.5, 0.95], "pez_exvoto": [0.5, 1.9], "pez_lagrima": [0.5, 2.6], "rastrillo_ciego": [0.55, 1.6], "recaudador_lagrimas": [0.45, 2.6], "salamanquesa_azul": [0.5, 0.66], "sifon_vivo": [0.6, 1.55],
+	"aguatero_tinta": [0.6, 1.9], "boton_equipaje": [0.5, 2.2], "buho_indice": [0.55, 1.9], "candado_sordo": [0.7, 2.0], "cangrejo_sellos": [0.75, 1.2], "canilla_hueso": [0.45, 2.1], "farol_ausentes": [0.45, 2.1],
+	"gramofono_ciego": [0.5, 1.8], "lebrel_lacre": [0.45, 1.4], "mosca_rubrica": [0.5, 1.7], "ordenador_llaves": [0.45, 2.3], "pasaporte_alado": [0.5, 1.9], "polilla_vinilo": [0.55, 2.1], "prefecto_nadie": [0.65, 2.4],
+	"salamandra_folio": [0.6, 0.8], "sastre_bolsillo": [0.45, 2.0], "testigo_hueco": [0.5, 2.3], "torniquete_vivo": [0.65, 1.8], "ujier_pliegue": [0.45, 2.4], "valija_viuda": [0.6, 1.2],
 }
 const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
 

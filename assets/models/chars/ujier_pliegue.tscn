@@ -1,26 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/aduana/legajo.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/aduana/legajo.gd" id="1_cuerpo"]
 
 [node name="ujier_pliegue" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"ujier_pliegue"
-alzada = 1.11
-vuelo = 1.90
-folios = Array[Dictionary]([
-{"padre":"lomo", "pos":Vector3(0.000,-0.530,0.000), "rot":Vector3(32,0,0), "forma":"caja", "tam":[0.73, 0.22, 0.28], "mat":"tinta"},
-{"padre":"lomo", "pos":Vector3(0.000,-0.320,0.000), "rot":Vector3(-32,0,0), "forma":"caja", "tam":[0.73, 0.22, 0.28], "mat":"papel"},
-{"padre":"lomo", "pos":Vector3(0.000,-0.110,0.000), "rot":Vector3(32,0,0), "forma":"caja", "tam":[0.73, 0.22, 0.28], "mat":"tinta"},
-{"padre":"lomo", "pos":Vector3(0.000,0.100,0.000), "rot":Vector3(-32,0,0), "forma":"caja", "tam":[0.73, 0.22, 0.28], "mat":"papel"},
-{"padre":"lomo", "pos":Vector3(0.000,0.310,0.000), "rot":Vector3(32,0,0), "forma":"caja", "tam":[0.73, 0.22, 0.28], "mat":"tinta"},
-{"padre":"lomo", "pos":Vector3(0.000,0.520,0.000), "rot":Vector3(-32,0,0), "forma":"caja", "tam":[0.73, 0.22, 0.28], "mat":"papel"},
-{"padre":"tapa", "pos":Vector3(-0.520,0.140,0.000), "rot":Vector3(0,0,46), "forma":"caja", "tam":[0.68, 0.14, 0.13], "mat":"lacre"},
-{"padre":"dorso", "pos":Vector3(0.520,0.140,0.000), "rot":Vector3(0,0,-46), "forma":"caja", "tam":[0.68, 0.14, 0.13], "mat":"lacre"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 1.11, -0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.73, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 1.11, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)

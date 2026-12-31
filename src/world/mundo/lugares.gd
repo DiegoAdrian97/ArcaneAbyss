@@ -20,7 +20,7 @@ const GENTE := {&"valle": ["acechador", "bandolero", "bandolera", "fiera_monte",
 	&"archipielago": ["velero_nubes", "velero_nubes", "espectro", "hechicero", "guardian_musgo"],
 	&"calcinadas": ["sabueso_magma", "toro_ceniza", "esbirro_oseo", "hechicero", "pulga_ascua", "zorro_tizne", "salamandra_mecha", "carbonizado"],
 	&"sumergido": ["oraculo_arrecife", "oraculo_arrecife", "espectro_pantano", "guardian_pantano", "esbirro_oseo_pantano", "salamanquesa_azul", "salamanquesa_azul", "rastrillo_ciego", "rastrillo_ciego", "ermitanio_dedal", "ermitanio_dedal", "pez_lagrima", "pez_lagrima"],
-	&"dimension_vacio": ["fractura_viva", "fractura_viva", "acechador_vacio", "espectro_vacio", "invocador_vacio", "guardian_vacio", "gaviota_clavos", "sierra_sorda", "grillete_gemelo", "buzo_seco", "farol_abismal"]}
+	&"dimension_vacio": ["fractura_viva", "fractura_viva", "acechador_vacio", "espectro_vacio", "invocador_vacio", "guardian_vacio", "gaviota_clavos", "sierra_sorda", "grillete_gemelo", "buzo_seco", "farol_abismal", "pasaporte_alado", "valija_viuda", "candado_sordo", "farol_ausentes", "torniquete_vivo"]}
 ## Color de las luces de cada zona.
 const LUZ := {&"valle": "ffb060", &"ciudad": "ffc878", &"marjal": "8fe0a0", &"cordillera": "9fd8ff", &"desierto_cristal": "ffc375", &"cumbres_eternas": "b5deff",
 	&"pantano_almas": "67e48a", &"archipielago": "c4ffff", &"calcinadas": "ff6022", &"sumergido": "32e4db", &"dimension_vacio": "b080ff"}
@@ -4378,216 +4378,611 @@ func ml_camposanto() -> void:
 	cofre(premio(2), -11.0, -6.0, 0.8)
 	zona_mision("ml_camposanto", "El Camposanto Claro", 15.0)
 
-# Aduana. Las ventanillas se agrupan alrededor de arcos de inspección.
-func _pieza_ao(x: float, z: float, h: float, w: float, alto: float, fondo: float, mat := "hierro", inclinacion := 0.0) -> void:
-	var p := _en(x,z)
-	kit.add(root,_centrado(Vector3(w,alto,fondo), mat, inclinacion),p.x,p.y,0,h,"Aduana")
+# Aduana. Todo atiende hacia +Z: ventanillas, cajones y bocinas. El frente de cada pieza se gira con `rumbo`.
+func _pieza_ao(dx: float, dz: float, h: float, w: float, alto: float, fondo: float, mat := "hierro", inclinacion := 0.0) -> void:
+	_armazon_ao(_centrado(Vector3(w, alto, fondo), mat, inclinacion), dx, dz, 0.0, h)
 
-func _arco_ao(x: float, z: float, h := 5.0) -> void:
-	for lado in [-1,1]:
-		_pieza_ao(x+lado*3,z,h/2,0.8,h+1,1.2)
-		_pieza_ao(x+lado*1.5,z,h+0.8,4,0.65,1.1,"cristal",-lado*0.49)
-	_pieza_ao(x,z,h+1.5,1.6,1.6,1.6,"hierro",PI/4)
+## Lo que va armado junto cuelga de un solo nodo a la altura del suelo en su centro, y las patas se entierran para no quedar en el aire.
+func _armazon_ao(obra: Node3D, dx: float, dz: float, rumbo := 0.0, dy := 0.0) -> void:
+	var at := _en(dx, dz)
+	kit.add(root, obra, at.x, at.y, rumbo - giro, dy, "Aduana")
 
-func _fichero_ao(x: float, z: float, filas: int) -> void:
-	_pieza_ao(x,z,filas*0.58,5,filas*1.2,1.25,"madera_viga")
+## Un punto de adentro de una pieza girada, en metros del lugar.
+func _dentro_ao(dx: float, dz: float, rumbo: float, lx: float, lz: float) -> Vector2:
+	return Vector2(lx, lz).rotated(-rumbo) + Vector2(dx, dz)
+
+func _arco_ao(dx: float, dz: float, h := 5.0, rumbo := 0.0) -> void:
+	var arco := Node3D.new()
+	for lado: float in [-1.0, 1.0]:
+		arco.add_child(kit.block(Vector3(0.8, h + 1.6, 1.2), "hierro", Vector3(lado * 3.0, -1.1, 0)), true)
+		arco.add_child(kit.box(Vector3(1.1, 0.5, 1.5), "bronce", Vector3(lado * 3.0, h * 0.45, 0)), true)
+		var dintel := _centrado(Vector3(4, 0.65, 1.1), "cristal", -lado * 0.49)
+		dintel.position = Vector3(lado * 1.5, h + 0.8, 0)
+		arco.add_child(dintel, true)
+	var clave := _centrado(Vector3(1.6, 1.6, 1.6), "hierro", PI / 4)
+	clave.position.y = h + 1.5
+	arco.add_child(clave, true)
+	_armazon_ao(arco, dx, dz, rumbo)
+
+func _fichero_ao(dx: float, dz: float, filas: int, rumbo := 0.0) -> void:
+	var mueble := Node3D.new()
+	mueble.add_child(kit.block(Vector3(5, filas * 1.2 + 1.1, 1.25), "madera_viga", Vector3(0, -1.1, 0)), true)
+	mueble.add_child(kit.box(Vector3(5.3, 0.16, 1.5), "madera_tabla", Vector3(0, filas * 1.2, 0)), true)
 	for i in filas:
 		for j in 4:
-			_pieza_ao(x-1.8+j*1.2,z+0.63,i*1.2+0.57,1.1,1,0.16)
-			_pieza_ao(x-1.8+j*1.2,z+0.77,i*1.2+0.64,0.44,0.16,0.18,"cristal")
+			var sale := 0.55 if rng.randf() < 0.14 else 0.0 # el que quedó abierto, con las fichas asomando
+			var en := Vector3(j * 1.2 - 1.8, i * 1.2 + 0.07, 0.63 + sale)
+			mueble.add_child(kit.box(Vector3(1.1, 1.0, 0.16), "hierro", en), true)
+			mueble.add_child(kit.box(Vector3(0.44, 0.16, 0.18), "cristal", en + Vector3(0, 0.5, 0.14)), true)
+			if sale > 0.0:
+				mueble.add_child(kit.box(Vector3(0.96, 0.7, 0.5), "madera_tabla", en + Vector3(0, 0.1, -0.3)), true)
+				mueble.add_child(kit.box(Vector3(0.8, 0.28, 0.34), "tela", en + Vector3(0, 0.76, -0.28)), true)
+	_armazon_ao(mueble, dx, dz, rumbo)
 
-func _bocina_ao(x: float, z: float) -> void:
-	var p := _en(x,z)
+func _bocina_ao(dx: float, dz: float, rumbo := 0.0) -> void:
 	var voz := Node3D.new()
-	voz.add_child(kit.cylinder(0.65,0.18,2.4,"hierro",Vector3.ZERO,8),true)
-	var cono := kit.cylinder(0.16,1.15,1.8,"cristal",Vector3(0,2.3,0),12)
+	voz.add_child(kit.cylinder(0.65, 0.18, 2.8, "hierro", Vector3(0, -0.4, 0), 8), true)
+	var cono := kit.cylinder(0.16, 1.15, 1.8, "cristal", Vector3(0, 2.3, 0), 12)
 	cono.rotation.x = 1.1
-	voz.add_child(cono,true)
-	voz.add_child(kit.solid(Vector3(1,2.5,1)),true)
-	kit.add(root,voz,p.x,p.y,0,0,"Bocina")
+	voz.add_child(cono, true)
+	voz.add_child(kit.solid(Vector3(1, 2.5, 1)), true)
+	_armazon_ao(voz, dx, dz, rumbo)
+
+## Cuarto de retenido: puerta, ventanilla con reja para atender desde adentro, techo de teja, y la cama al fondo.
+func _cuarto_ao(dx: float, dz: float, rumbo: float) -> void:
+	var c := Node3D.new()
+	c.add_child(kit.block(Vector3(5.2, 4.0, 0.25), "revoque", Vector3(0, -1.0, -2.3)), true)
+	for lado: float in [-1.0, 1.0]:
+		c.add_child(kit.block(Vector3(0.25, 4.0, 4.8), "revoque", Vector3(lado * 2.5, -1.0, 0)), true)
+		c.add_child(kit.box(Vector3(0.34, 4.1, 0.34), "madera_viga", Vector3(lado * 2.5, -1.0, 2.35)), true)
+	c.add_child(kit.block(Vector3(0.3, 4.0, 0.25), "revoque", Vector3(0.1, -1.0, 2.3)), true)
+	c.add_child(kit.block(Vector3(2.2, 2.1, 0.25), "revoque", Vector3(1.35, -1.0, 2.3)), true) # de la ventanilla para abajo
+	c.add_child(kit.block(Vector3(5.0, 0.7, 0.25), "revoque", Vector3(0, 2.3, 2.3)), true)
+	c.add_child(kit.block(Vector3(2.4, 0.12, 0.9), "madera_tabla", Vector3(1.35, 1.1, 2.4)), true) # el mostrador
+	for i in 5:
+		c.add_child(kit.box(Vector3(0.05, 1.1, 0.05), "hierro", Vector3(0.55 + i * 0.4, 1.22, 2.3)), true)
+	c.add_child(kit.box(Vector3(0.7, 0.42, 0.08), "bronce", Vector3(-1.0, 2.44, 2.46)), true) # el número de turno
+	c.add_child(kit.box(Vector3(0.16, 0.26, 0.04), "hierro", Vector3(-1.0, 2.52, 2.51)), true)
+	c.add_child(kit.gable(5.4, 5.9, 1.6, "teja", Vector3(0, 3.0, 0)), true)
+	c.add_child(kit.solid(Vector3(5.2, 0.8, 4.8), Vector3(0, 3.0, 0)), true)
+	_armazon_ao(c, dx, dz, rumbo)
+	_sin_pasto(dx, dz, 4.0)
+	var luz_en := _dentro_ao(dx, dz, rumbo, 0.0, 0.0)
+	brillo(luz_en.x, luz_en.y, 2.2, 1.3, 6.5, Color("ffcf8a"))
+
+## Techo de teja sobre postes, sin paredes.
+func _cobertizo_ao(dx: float, dz: float, ancho: float, fondo: float, rumbo := 0.0) -> void:
+	var c := Node3D.new()
+	for lado: float in [-1.0, 1.0]:
+		for i in 3:
+			c.add_child(kit.block(Vector3(0.28, 4.4, 0.28), "madera_viga", Vector3((i - 1) * (ancho * 0.5 - 0.2), -1.2, lado * (fondo * 0.5 - 0.2))), true)
+		c.add_child(kit.box(Vector3(ancho, 0.26, 0.3), "madera_viga", Vector3(0, 3.0, lado * (fondo * 0.5 - 0.2))), true)
+	c.add_child(kit.gable(ancho + 0.8, fondo + 1.0, fondo * 0.26, "teja", Vector3(0, 3.2, 0)), true)
+	_armazon_ao(c, dx, dz, rumbo)
+	_sin_pasto(dx, dz, minf(ancho, fondo) * 0.5)
+
+## Vara con cosas colgadas: abrigos con mangas o, si no, paños y hojas.
+func _vara_ao(dx: float, dz: float, n: int, rumbo: float, mat := "tela", abrigos := true) -> void:
+	var vara := Node3D.new()
+	var largo := n * 1.15 + 0.5
+	for lado: float in [-1.0, 1.0]:
+		vara.add_child(kit.block(Vector3(0.2, 3.6, 0.2), "hierro", Vector3(lado * largo * 0.5, -1.0, 0)), true)
+	vara.add_child(kit.box(Vector3(largo + 0.3, 0.12, 0.12), "bronce", Vector3(0, 2.5, 0)), true)
+	for i in n:
+		var cuelga := Node3D.new()
+		cuelga.position = Vector3((i - (n - 1) * 0.5) * 1.15, 2.5, 0)
+		cuelga.rotation = Vector3(rng.randf_range(-0.12, 0.12), rng.randf_range(-0.25, 0.25), 0)
+		var alto := rng.randf_range(1.3, 1.8)
+		if abrigos:
+			cuelga.add_child(kit.box(Vector3(0.05, 0.25, 0.05), "hierro", Vector3(0, -0.22, 0)), true)
+			cuelga.add_child(kit.box(Vector3(0.74, alto, 0.26), ["tela", "cuero", "pelaje"][i % 3], Vector3(0, -0.25 - alto, 0)), true)
+			for lado: float in [-1.0, 1.0]:
+				var manga := _centrado(Vector3(0.2, alto * 0.75, 0.2), ["tela", "cuero", "pelaje"][i % 3], lado * 0.16)
+				manga.position = Vector3(lado * 0.46, -0.28 - alto * 0.38, 0)
+				cuelga.add_child(manga, true)
+			for j in 3:
+				cuelga.add_child(kit.box(Vector3(0.08, 0.08, 0.05), "bronce", Vector3(0, -0.6 - j * 0.32, 0.14)), true)
+		else:
+			cuelga.add_child(kit.box(Vector3(0.95, alto, 0.05), mat, Vector3(0, -alto, 0)), true)
+		vara.add_child(cuelga, true)
+	_armazon_ao(vara, dx, dz, rumbo)
+
+## Banco de espera: el que se sienta ya perdió el turno.
+func _banco_ao(dx: float, dz: float, largo: float, rumbo := 0.0) -> void:
+	var b := Node3D.new()
+	b.add_child(kit.block(Vector3(largo, 0.12, 0.6), "madera_tabla", Vector3(0, 0.45, 0)), true)
+	b.add_child(kit.block(Vector3(largo, 0.6, 0.1), "madera_tabla", Vector3(0, 0.57, -0.28)), true)
+	for lado: float in [-1.0, 1.0]:
+		b.add_child(kit.box(Vector3(0.14, 1.0, 0.5), "hierro", Vector3(lado * (largo * 0.5 - 0.2), -0.55, 0)), true)
+	_armazon_ao(b, dx, dz, rumbo)
 
 func ao_sello() -> void:
-	giro = 0.0
-	_arco_ao(0,-6)
-	_pieza_ao(0,-4,0.55,4,1.1,1.2,"madera_viga")
-	_pieza_ao(0,-4,2.7,0.6,2.6,0.6)
-	_pieza_ao(0,-4,1.6,1.3,0.32,1,"cristal")
-	inscripcion("letrero", 3, 2, "Garita del Lacre", "Las mordeduras del lebrel tienen valor de firma.")
-	manada("ao_lebrel_lacre", ["lebrel_lacre"], 1, -6, 7, 3)
-	manada("ao_pasaporte_alado", ["pasaporte_alado"], 1, 7, 5, 3)
-	manada("ao_mosca_rubrica", ["mosca_rubrica"], 1, 10, 0, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("accion_ao_rastro", "accion_ao_rastro", "herramientas", "Levantá la impresión en lacre", 0, -2, "Una pera mordida aparece en el papel.")
+	giro = 0.6
+	# Una fila que da tres vueltas para nadie. Al final muerden el papel: los lebreles duermen al costado, en casillas numeradas.
+	for i in 3:
+		pon("baranda", -1.4 if i % 2 == 0 else 1.4, 11.0 - i * 3.0)
+		pon("baranda", -3.4 if i % 2 == 0 else 3.4, 9.5 - i * 3.0, PI * 0.5, 0.7)
+	_arco_ao(0, 0.5, 5.0)
+	_cuarto_ao(8.4, 2.0, -PI * 0.5)
+	pon("mesa", 9.0, 0.2, PI * 0.5)
+	# La prensa del lacre.
+	_pieza_ao(-5, -0.5, 0.55, 4, 1.1, 1.2, "madera_viga")
+	_pieza_ao(-5, -0.5, 2.7, 0.6, 2.6, 0.6)
+	_pieza_ao(-5, -0.5, 1.6, 1.3, 0.32, 1, "cristal")
+	for q: Vector2 in [Vector2(-10.6, 4.4), Vector2(-11.4, 7.6), Vector2(-10.6, 10.8)]:
+		var casilla := Node3D.new()
+		for lado: float in [-1.0, 1.0]:
+			casilla.add_child(kit.block(Vector3(0.14, 1.5, 2.2), "madera_tabla", Vector3(lado * 0.9, -0.3, 0)), true)
+		casilla.add_child(kit.block(Vector3(1.9, 1.5, 0.14), "madera_tabla", Vector3(0, -0.3, -1.05)), true)
+		casilla.add_child(kit.gable(2.6, 2.3, 0.8, "teja", Vector3(0, 1.2, 0)), true)
+		casilla.add_child(kit.box(Vector3(0.36, 0.3, 0.06), "bronce", Vector3(0, 1.3, 1.16)), true)
+		_armazon_ao(casilla, q.x, q.y, PI * 0.5)
+	# El carro de las peras, volcado donde lo pararon.
+	pon("carro", 6.6, 9.4, 0.5)
+	for q: Vector2 in [Vector2(5.0, 11.4), Vector2(6.1, 12.0), Vector2(8.6, 11.2)]:
+		pon("caja", q.x, q.y, q.x * 1.7)
+	pon("costal", 4.6, 9.2, 0.8)
+	farol(3.6, 12.6)
+	farol(-7.4, 2.2)
+	brillo(-5, -0.5, 2.4, 2, 7, Color("ff6a5a"))
+	inscripcion("letrero", 1.6, 14.4, "Garita del Lacre", "Las mordeduras del lebrel tienen valor de firma.")
+	manada("ao_lebrel_lacre", ["lebrel_lacre"], 3, -7.4, 7.6, 3.5)
+	manada("ao_cola_volada", ["pasaporte_alado", "mosca_rubrica"], 4, 8.0, 8.0, 5.0)
+	manada("ao_mosca_rubrica", ["mosca_rubrica"], 2, 2.0, -5.0, 2.5)
+	cofre(premio(2), 10.1, 3.0, PI)
+	marca("pera_mordida_1", "pera_mordida", "huella", "Mirá la pera mordida", 4.0, 13.4, "Tres mordiscos chicos, de nena. El cuarto es de perro.")
+	marca("pera_mordida_2", "pera_mordida", "huella", "Mirá la pera mordida", -1.6, 8.0, "Esta hizo la fila entera. Tiene un número de turno clavado en el cabito.")
+	marca("pera_mordida_3", "pera_mordida", "huella", "Mirá la pera mordida", -9.0, 5.8, "El corazón de la pera está en el plato del lebrel, limpio. Al lado hay lacre fresco.")
+	marca("accion_ao_rastro", "accion_ao_rastro", "muestra", "Levantá la impresión en lacre", -5.0, 1.0, "Una pera mordida aparece en el papel. Debajo, un número de casillero.")
 	zona_mision("ao_sello", "Garita del Lacre", 17)
 
 func ao_llaves() -> void:
-	giro = 0.0
-	for x in [-6,0,6]:
-		_fichero_ao(x,-5,4)
-	_arco_ao(0,6)
-	inscripcion("letrero", 3, 2, "Consigna de las Mil Llaves", "Las llaves de los recuerdos se entregan a cambio de otro recuerdo.")
-	manada("ao_ordenador_llaves", ["ordenador_llaves"], 1, -6, 7, 3)
-	manada("ao_valija_viuda", ["valija_viuda"], 1, 7, 5, 3)
-	manada("ao_candado_sordo", ["candado_sordo"], 1, 10, 0, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("accion_ao_caja", "accion_ao_caja", "herramientas", "Abrí el casillero cero", 0, -2, "La lista de confiscaciones tiene más nombres que habitantes.")
+	giro = -0.35
+	# Cuatro paredes de casilleros se vigilan entre sí alrededor de una llave que no abre ninguno. El cero lo pusieron lejos, de penitencia.
+	_fichero_ao(7.0, 2.4, 5)
+	_fichero_ao(13.2, 7.8, 4, -PI * 0.5)
+	_fichero_ao(7.0, 13.6, 3, PI)
+	_arco_ao(0.2, 8.0, 5.0, PI * 0.5)
+	var llave := Node3D.new()
+	llave.add_child(kit.block(Vector3(0.5, 5.2, 0.5), "bronce", Vector3(0, -0.8, 0)), true)
+	llave.add_child(kit.box(Vector3(0.8, 0.3, 0.8), "oro", Vector3(0, 3.6, 0)), true)
+	for i in 10: # el ojo de la llave
+		var gajo := _centrado(Vector3(0.95, 0.42, 0.42), "bronce", TAU * i / 10.0 + PI * 0.5)
+		gajo.position = Vector3(cos(TAU * i / 10.0) * 1.2, 5.6 + sin(TAU * i / 10.0) * 1.2, 0)
+		llave.add_child(gajo, true)
+	for i in 3:
+		llave.add_child(kit.block(Vector3(1.3 - i % 2 * 0.5, 0.35, 0.4), "bronce", Vector3(0.7, 0.4 + i * 0.6, 0)), true)
+	_armazon_ao(llave, 7.0, 8.0, 0.5)
+	pon("umbral", 7.0, 8.0, 0.0, 1.3)
+	# El casillero cero.
+	var cero := Node3D.new()
+	cero.add_child(kit.block(Vector3(1.8, 3.2, 1.5), "hierro", Vector3(0, -0.8, 0)), true)
+	cero.add_child(kit.box(Vector3(1.4, 1.9, 0.14), "bronce", Vector3(0, 0.2, 0.75)), true)
+	for i in 8:
+		var gajo := _centrado(Vector3(0.24, 0.12, 0.1), "oro", TAU * i / 8.0 + PI * 0.5)
+		gajo.position = Vector3(cos(TAU * i / 8.0) * 0.26, 1.3 + sin(TAU * i / 8.0) * 0.36, 0.86)
+		cero.add_child(gajo, true)
+	_armazon_ao(cero, -12.0, 1.0, 0.7)
+	for i in 5: # la cadena que lo separa de los demás
+		_pieza_ao(-13.6 + i * 1.5, 4.6 - i * 0.7, 0.35, 0.16, 1.5, 0.16)
+	pon("baul", 3.2, 12.4, 0.8)
+	pon("caja", 10.8, 4.6, 0.3)
+	pon("barril", 11.7, 12.2)
+	farol(3.4, 4.6)
+	brillo(7.0, 8.0, 4.6, 2.4, 10)
+	brillo(-11.3, 2.2, 1.6, 1.4, 5, Color("ffcf6a"))
+	inscripcion("letrero", -3.4, 11.2, "Consigna de las Mil Llaves", "Las llaves de los recuerdos se entregan a cambio de otro recuerdo.")
+	manada("ao_ordenador_llaves", ["ordenador_llaves"], 2, 7.0, 7.4, 4.0)
+	manada("ao_candado_sordo", ["candado_sordo"], 3, -10.4, 5.6, 4.0)
+	manada("ao_valija_viuda", ["valija_viuda", "candado_sordo"], 2, -2.0, 14.0, 3.0)
+	cofre(premio(2), 11.2, 11.0, -2.2)
+	marca("llave_suelta_1", "llave_suelta", "engranaje", "Descolgá la llave", 4.6, 4.2, "Pesa como una casa chica. En el ojo dice «cocina».")
+	marca("llave_suelta_2", "llave_suelta", "engranaje", "Descolgá la llave", 11.6, 8.8, "Está tibia. Alguien la apretó hasta hace un rato.")
+	marca("llave_suelta_3", "llave_suelta", "engranaje", "Descolgá la llave", 5.4, 11.8, "Los dientes dibujan una cordillera. Falta un pico.")
+	marca("llave_suelta_4", "llave_suelta", "engranaje", "Descolgá la llave", -4.6, 7.0, "Es de juguete. Igual la confiscaron.")
+	marca("accion_ao_caja", "accion_ao_caja", "lista", "Abrí el casillero cero", -11.0, 2.6, "Sale una carcajada y se va volando. Queda la lista: tiene más nombres que habitantes.")
 	zona_mision("ao_llaves", "Consigna de las Mil Llaves", 17)
 
 func ao_juicio() -> void:
-	giro = 0.0
-	_arco_ao(0,-8,10)
-	_pieza_ao(0,-4,0.72,7,1.44,2,"piedra_rustica")
-	for lado in [-1,1]:
-		_bocina_ao(4*lado,-4)
-		for i in 4:
-			_pieza_ao(lado*6,-2+i*2,0.4,2,0.8,0.7,"madera_tabla")
-	inscripcion("letrero", 3, 2, "Tribunal de Nadie", "El prefecto se declara inocente de todo lo que no recuerda.")
-	manada("ao_testigo_hueco", ["testigo_hueco"], 1, -6, 7, 3)
-	manada("ao_prefecto_nadie", ["prefecto_nadie"], 1, 7, 5, 3)
-	manada("ao_ujier_pliegue", ["ujier_pliegue"], 1, 10, 0, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("accion_ao_fallo", "accion_ao_fallo", "herramientas", "Estampá la lista en el estrado", 0, -2, "El estrado pronuncia uno por uno los nombres confiscados.")
+	giro = -PI * 0.5
+	# El público se sienta en ronda y mira la jaula. El estrado mira para otro lado.
+	_arco_ao(0, -9, 10)
+	pon("estandarte", 0, -8.2, PI, 1.6, 10.6)
+	_pieza_ao(0, -5, 0.72, 7, 1.44, 2, "piedra_rustica")
+	_pieza_ao(0, -6.6, 0.45, 4, 0.9, 1.4, "piedra_rustica")
+	pon("trono", 0, -7.0, PI, 0.8, 0.86)
+	for lado: float in [-1.0, 1.0]:
+		_bocina_ao(5.2 * lado, -4.4, -lado * 0.8)
+		pon("estatua_llorona", 8.4 * lado, -7.4, -lado * 0.6)
+		pon("candelabro", 2.6 * lado, -5.0, 0.0, 0.8, 1.42)
+	pon("jaula", 0, 1.0, 0.4, 1.4, 3.3)
+	pon("umbral", 0, 1.0, 0.0, 1.2)
+	for fila in 3:
+		for i in 6:
+			var a := (i - 2.5) * 0.36 + (0.1 if i > 2 else -0.1)
+			var lejos := 8.0 + fila * 2.1
+			_banco_ao(sin(a) * lejos, -3.0 + cos(a) * lejos, 2.2 + fila * 0.4, a + PI)
+	brillo(0, -4.0, 3.2, 2.4, 10, Color("ffd68a"))
+	brillo(0, 1.0, 2.6, 1.4, 6)
+	farol(-11.8, 0.4)
+	farol(11.8, 0.4)
+	inscripcion("letrero", -2.4, 13.4, "Tribunal de Nadie", "El prefecto se declara inocente de todo lo que no recuerda.")
+	manada("ao_testigo_hueco", ["testigo_hueco"], 3, 0, 4.6, 6.0)
+	manada("ao_prefecto_nadie", ["prefecto_nadie", "ujier_pliegue"], 2, 0, -1.6, 2.5)
+	manada("ao_ujier_pliegue", ["ujier_pliegue"], 2, 11.0, -8.6, 3.0)
+	cofre(premio(2), 2.8, -12.4, PI)
+	marca("accion_ao_fallo", "accion_ao_fallo", "papeles", "Estampá la lista en el estrado", 0, -3.2, "El estrado pronuncia uno por uno los nombres confiscados. Nadie objeta.")
 	zona_mision("ao_juicio", "Tribunal de Nadie", 17)
 
 func ao_sastre() -> void:
-	giro = 0.0
-	_fichero_ao(-5,-6,2)
-	for x in [-2,2]:
-		_pieza_ao(x,-5,2,0.22,4.2,0.22)
-	_pieza_ao(0,-5,4,5,0.22,0.22)
+	giro = 1.2
+	# Bajo techo se corta y se cose. Afuera hacen cola los maniquíes, y al fondo está el bolsillo donde cabe un invierno.
+	_cobertizo_ao(-2.0, -3.0, 9.0, 6.0)
+	pon("mesa", -3.6, -3.0)
+	pon("mesa", -1.8, -3.0)
+	pon("banco_carpintero", 1.2, -4.2)
+	_vara_ao(-2.0, -5.0, 6, 0.0, "tela", false)
+	for i in 4: # carreteles
+		var hilo := Node3D.new()
+		hilo.add_child(kit.cylinder(0.42, 0.42, 0.12, "madera_tabla", Vector3.ZERO, 14), true)
+		hilo.add_child(kit.cylinder(0.3, 0.3, 0.7, ["tela", "nieve", "cuero", "oro"][i], Vector3(0, 0.12, 0), 14), true)
+		hilo.add_child(kit.cylinder(0.42, 0.42, 0.12, "madera_tabla", Vector3(0, 0.82, 0), 14), true)
+		_armazon_ao(hilo, -5.6 + i * 0.95, -0.9 + i % 2 * 0.5, i * 0.7)
+	_fichero_ao(4.4, -6.0, 2, -0.3)
+	for i in 5: # la cola, cada uno con la medida del que no volvió a buscar su traje
+		var d := Vector2(4.6 + i * 1.7, -0.4 + sin(i * 1.3) * 0.7)
+		pon("maniqui_base", d.x, d.y, i, 1.2)
+		pon("maniqui_poste", d.x, d.y, i, 1.5)
+		pon("maniqui_cabeza", d.x, d.y, i * 0.8, 1.4, 2.06)
+		var traje := Node3D.new()
+		traje.add_child(kit.box(Vector3(0.62, 0.75, 0.34), "tela" if i % 2 == 0 else "cuero", Vector3(0, 1.1, 0)), true)
+		traje.add_child(kit.box(Vector3(0.8, 0.18, 0.38), "tela", Vector3(0, 1.72, 0)), true)
+		if i != 3: # a este le falta la manga del copo
+			traje.add_child(kit.box(Vector3(0.17, 0.8, 0.2), "tela", Vector3(0.42, 0.98, 0)), true)
+		traje.add_child(kit.solid(Vector3(0.6, 1.9, 0.5)), true)
+		_armazon_ao(traje, d.x, d.y, i * 0.8)
+	# El bolsillo: boca arriba, con botón y puntadas, lleno de nieve.
+	var bolsillo := Node3D.new()
+	for lado: float in [-1.0, 1.0]:
+		var falda := _centrado(Vector3(0.3, 4.2, 4.4), "tela", lado * 0.2)
+		falda.position = Vector3(lado * 2.2, 0.8, 0)
+		bolsillo.add_child(falda, true)
+	bolsillo.add_child(kit.block(Vector3(4.6, 4.6, 0.3), "tela", Vector3(0, -1.2, -2.1)), true)
+	bolsillo.add_child(kit.block(Vector3(4.2, 2.6, 0.3), "tela", Vector3(0, -1.2, 2.1)), true)
+	bolsillo.add_child(kit.block(Vector3(4.0, 2.2, 4.0), "nieve", Vector3(0, -1.0, 0)), true)
+	bolsillo.add_child(kit.boulder(Vector3(3.6, 1.6, 3.4), "nieve", 2, Vector3(-0.2, 1.3, -0.2)), true)
+	var boton := kit.cylinder(0.5, 0.5, 0.16, "bronce", Vector3(0, 0.7, 2.26), 14)
+	boton.rotation.x = PI * 0.5
+	bolsillo.add_child(boton, true)
 	for i in 7:
-		_pieza_ao(i*0.45-1.35,-5,2.7,0.17,2.5,0.15,"tela",0.1)
-	inscripcion("letrero", 3, 2, "Taller del Forro", "Dobladillos con garantía contra deshielos.")
-	manada("ao_canilla_hueso", ["canilla_hueso"], 1, -6, 7, 3)
-	manada("ao_sastre_bolsillo", ["sastre_bolsillo"], 1, 7, 5, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("accion_ao_forro", "accion_ao_forro", "herramientas", "Descose el bolsillo interior", 0, -2, "Empieza a nevar dentro del bolsillo.")
+		bolsillo.add_child(kit.box(Vector3(0.34, 0.07, 0.06), "nieve", Vector3(i * 0.6 - 1.8, 1.24, 2.26)), true)
+	_armazon_ao(bolsillo, -11.0, 1.4, 0.9)
+	brillo(-2.0, -3.0, 2.6, 2, 8, Color("ffcf8a"))
+	brillo(-11.0, 1.4, 3.2, 1.8, 7, Color("bfe6ff"))
+	farol(8.6, 2.0)
+	inscripcion("letrero", 3.4, 2.0, "Taller del Forro", "Dobladillos con garantía contra deshielos.")
+	manada("ao_canilla_hueso", ["canilla_hueso"], 4, 0.6, 6.0, 5.0)
+	manada("ao_sastre_bolsillo", ["sastre_bolsillo", "canilla_hueso"], 2, -10.0, -4.4, 3.0)
+	cofre(premio(2), -5.4, -4.6, 0.4)
+	marca("accion_ao_forro", "accion_ao_forro", "herramientas", "Descosé el bolsillo interior", -8.4, 3.6, "Empieza a nevar dentro del bolsillo. Después, afuera, un poquito.")
 	zona_mision("ao_sastre", "Taller del Forro", 17)
 
 func ao_patio() -> void:
 	giro = 0.0
-	_arco_ao(0,-10,9)
-	_arco_ao(0,10,7)
-	for lado in [-1,1]:
-		_fichero_ao(lado*8,-6,3)
-		_bocina_ao(lado*6,7)
-		_pieza_ao(lado*9,0,0.6,2,1.2,8,"madera_tabla")
-		_pieza_ao(lado*9,0,4,5,0.3,10,"tela",lado*0.16)
-		for z in [-4,4]:
-			_pieza_ao(lado*10,z,2,0.4,4.7,0.4)
-	inscripcion("aviso", -3, 2, "Tarifa de entrada", "Se admite un recuerdo por persona. El resto será depositado en consigna.")
-	inscripcion("letrero", 3, 2, "La Aduana del Olvido", "Las personas sin nombre pasan primero.")
-	_punto("ao_dalia1", -6, 0)
-	_punto("ao_dalia2", -4, -4)
-	_vecino("dalia", -6, 0)
-	_punto("ao_edgar1", 6, -2)
-	_punto("ao_edgar2", 5, -5)
-	_vecino("edgar", 6, -2)
-	_punto("ao_felisa1", 0, -5)
-	_punto("ao_felisa2", 3, -3)
-	_vecino("felisa", 0, -5)
-	_punto("ao_omar1", -6, 4)
-	_punto("ao_omar2", -2, 6)
-	_vecino("omar", -6, 4)
-	_punto("ao_rita1", 5, 3)
-	_punto("ao_rita2", 4, 7)
-	_vecino("rita", 5, 3)
+	# Los que no pudieron pagar la entrada se quedaron a vivir en los cuartos de retenidos. Tres al fondo, uno por ala, y el comedor en el medio.
+	for c: Array in [[-14.8, -8.0, PI * 0.5], [-5.4, -15.8, 0.0], [0.0, -15.8, 0.0], [5.4, -15.8, 0.0], [15.0, -8.0, -PI * 0.5]]:
+		_cuarto_ao(c[0], c[1], c[2])
+		var rumbo: float = c[2]
+		var cama := _dentro_ao(c[0], c[1], rumbo, 1.55, -1.1)
+		pon("cama", cama.x, cama.y, rumbo + PI)
+		var baul := _dentro_ao(c[0], c[1], rumbo, -1.8, -1.85)
+		pon("baul", baul.x, baul.y, rumbo)
+	# Lo que cada uno trajo escondido: estantes de llaves, la caja de peras, los expedientes, los discos y las telas.
+	pon("estanteria", -16.75, -7.85, PI * 0.5)
+	pon("yunque", -13.2, -9.8, 0.4, 0.8)
+	pon("caja", -7.4, -15.2, 0.3)
+	pon("costal", -6.2, -17.6, 0.2, 0.8)
+	pon("estanteria", -0.3, -17.72)
+	pon("libros", -1.9, -15.6, 0.7)
+	_pieza_ao(3.4, -15.4, 0.5, 0.7, 1.0, 1.6, "madera_tabla") # la mesa del fonógrafo
+	var disco := Node3D.new()
+	disco.add_child(kit.cylinder(0.34, 0.34, 0.05, "obsidiana", Vector3(0, 1.0, 0.3), 14), true)
+	disco.add_child(kit.cylinder(0.06, 0.34, 0.6, "bronce", Vector3(0, 1.1, -0.35), 10), true)
+	_armazon_ao(disco, 3.4, -15.4)
+	pon("estanteria", 16.95, -8.25, -PI * 0.5)
+	pon("maniqui_base", 13.4, -6.0)
+	pon("maniqui_poste", 13.4, -6.0, 0.0, 1.4)
+	# El comedor de tránsito.
+	_cobertizo_ao(1.6, -6.0, 9.0, 6.4)
+	pon("mesa", 0.0, -6.0)
+	pon("mesa", 1.85, -6.0)
+	pon("velas", 0.9, -6.0, 0.0, 0.7, 1.05)
+	pon("olla", 5.0, -6.0)
+	pon("barril", 5.2, -4.2)
+	brillo(5.0, -6.0, 1.3, 1.7, 7, Color("ffb060"))
+	brillo(0.9, -6.0, 2.6, 1.8, 9, Color("ffcf8a"))
+	# La entrada, la ventanilla de despacho, la cola y los ficheros contra el barranco.
+	_arco_ao(-15.4, 1.0, 7, PI * 0.5)
+	_arco_ao(11.2, -14.6, 5, -PI * 0.25)
+	_pieza_ao(-9, -1.0, 0.6, 1.4, 1.2, 6.0, "madera_tabla")
+	_pieza_ao(-9.4, -1.0, 3.6, 4, 0.22, 7.4, "tela", 0.14)
+	for z_: float in [-4.4, 2.4]:
+		_pieza_ao(-8.0, z_, 1.8, 0.24, 4.4, 0.24)
+		_pieza_ao(-10.8, z_, 1.5, 0.24, 3.9, 0.24)
+	for i in 3:
+		_banco_ao(-4.6, -3.4 + i * 1.7, 2.6, -PI * 0.5)
+	_fichero_ao(-9.4, 4.8, 3, PI)
+	_fichero_ao(-3.8, 4.6, 4, PI)
+	_bocina_ao(7.6, -1.4, -PI * 0.5)
+	_bocina_ao(-9.6, -11.6, PI * 0.3)
+	_vara_ao(11.6, -3.2, 3, -PI * 0.5)
+	pon("campana", 8.6, -11.4, -0.6)
+	pon("pozo", -11.6, -13.6)
+	pon("lena", 7.6, -5.0, PI * 0.5)
+	banderines(Vector3(-8.0, 3.4, -4.4), Vector3(-2.6, 3.2, -8.8), 6)
+	for q: Vector2 in [Vector2(-12.4, -3.6), Vector2(3.2, -1.4), Vector2(8.4, -9.0)]:
+		farol(q.x, q.y)
+	inscripcion("aviso", -13.2, 3.6, "Tarifa de entrada", "Se admite un recuerdo por persona. El resto será depositado en consigna.")
+	inscripcion("letrero", -1.4, 1.6, "La Aduana del Olvido", "Las personas sin nombre pasan primero.")
+	for q: Array in [["ao_dalia1", -10.6, -1.0, -6.0, -1.0], ["ao_dalia2", -4.4, -14.6, -4.4, -11.0], ["ao_edgar1", -7.0, 3.0, -7.0, 6.0], ["ao_edgar2", -14.0, -8.9, -10.0, -8.9],
+			["ao_felisa1", -6.6, -1.7, -4.0, -1.7], ["ao_felisa2", 1.0, -14.6, 1.0, -11.0], ["ao_omar1", 10.2, -3.2, 13.0, -3.2], ["ao_omar2", 13.8, -6.8, 10.0, -6.8],
+			["ao_rita1", 5.8, -1.4, 9.0, -1.4], ["ao_rita2", 6.4, -14.6, 6.4, -11.0],
+			["ao_mesa1", -0.4, -7.9, 0.0, -6.0], ["ao_mesa2", 2.0, -7.9, 1.8, -6.0], ["ao_mesa3", -0.4, -4.1, 0.0, -6.0], ["ao_mesa4", 2.2, -4.1, 1.8, -6.0],
+			["ao_mesa5", 3.8, -7.9, 2.6, -6.0], ["ao_olla", 6.6, -6.6, 5.0, -6.0], ["ao_campana", 7.4, -10.0, 8.6, -11.4], ["ao_puerta", -12.6, 0.6, -16.0, 0.6], ["ao_pozo", -9.8, -13.8, -11.6, -13.6]]:
+		_punto(q[0], q[1], q[2], Vector2(q[3], q[4]))
+	_vecino("dalia", -10.6, -1.0)
+	_vecino("edgar", -7.0, 3.0)
+	_vecino("felisa", -6.6, -1.7)
+	_vecino("omar", 10.2, -3.2)
+	_vecino("rita", 5.8, -1.4)
 	zona_mision("ao_patio", "La Aduana del Olvido", 22)
 
 func ao_discos() -> void:
-	giro = 0.0
-	for x in [-5,0,5]:
-		_bocina_ao(x,-5)
-	_fichero_ao(0,-9,2)
-	inscripcion("letrero", 3, 2, "Fonoteca de las Partidas", "El silencio también ocupa espacio.")
-	manada("ao_gramofono_ciego", ["gramofono_ciego"], 1, -6, 7, 3)
-	manada("ao_polilla_vinilo", ["polilla_vinilo"], 1, 7, 5, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("accion_ao_surco", "accion_ao_surco", "herramientas", "Dale vuelta al disco", 0, -2, "El reverso tiene un surco que empieza en el centro.")
+	giro = 2.6
+	# Un tornamesa del tamaño de una pista de baile. Las bocinas subieron la loma para oír mejor y ya no bajan.
+	var plato := Node3D.new()
+	plato.add_child(kit.cylinder(3.5, 3.5, 2.6, "madera_viga", Vector3(0, -1.4, 0), 14), true)
+	plato.add_child(kit.solid(Vector3(5.6, 2.6, 5.6), Vector3(0, -1.4, 0)), true)
+	plato.add_child(kit.cylinder(3.2, 3.2, 0.12, "obsidiana", Vector3(0, 1.2, 0), 14), true)
+	for i in 3:
+		plato.add_child(kit.cylinder(2.8 - i * 0.6, 2.8 - i * 0.6, 0.02 + i * 0.012, "hierro" if i % 2 == 0 else "obsidiana", Vector3(0, 1.32, 0), 14), true)
+	plato.add_child(kit.cylinder(0.8, 0.8, 0.08, "oro", Vector3(0, 1.32, 0), 14), true)
+	plato.add_child(kit.cylinder(0.1, 0.06, 0.4, "bronce", Vector3(0, 1.4, 0), 8), true)
+	plato.add_child(kit.cylinder(0.5, 0.4, 3.4, "bronce", Vector3(4.2, -1.2, 0), 12), true)
+	var brazo := kit.box(Vector3(0.24, 0.24, 3.4), "bronce", Vector3(3.1, 1.9, 1.2))
+	brazo.rotation = Vector3(0.1, -0.75, 0)
+	plato.add_child(brazo, true)
+	plato.add_child(kit.cylinder(0.05, 0.2, 0.55, "cristal", Vector3(2.0, 1.36, 2.3), 8), true)
+	_armazon_ao(plato, -3.0, -1.6, 0.3)
+	_bocina_ao(2.6, 5.4, PI * 0.95)
+	_bocina_ao(-3.2, 7.0, PI)
+	_bocina_ao(-9.4, 5.6, PI * 0.85)
+	_fichero_ao(-11.2, -5.4, 2, PI * 0.5)
+	_fichero_ao(5.6, 0.6, 2, -PI * 0.55)
+	for i in 3: # butacas para los que venían a oír irse a alguien
+		pon("silla", -5.6 + i * 2.4, -6.8 + absf(i - 1) * 0.5, PI + (i - 1) * 0.25, 1.1)
+	brillo(-3.0, -1.6, 3.4, 2.6, 10)
+	brillo(-3.2, 5.6, 2.4, 1.4, 7, Color("ff9ad0"))
+	farol(2.4, -4.4)
+	inscripcion("letrero", 1.2, -8.4, "Fonoteca de las Partidas", "El silencio también ocupa espacio.")
+	manada("ao_gramofono_ciego", ["gramofono_ciego"], 2, 6.4, -5.2, 3.5)
+	manada("ao_polilla_vinilo", ["polilla_vinilo"], 4, -7.0, 10.6, 4.5)
+	manada("ao_fonoteca_baja", ["gramofono_ciego", "polilla_vinilo"], 2, -9.6, -10.0, 3.0)
+	cofre(premio(2), -13.4, -4.8, PI * 0.5)
+	recurso("esencia", 4.4, 9.8)
+	marca("accion_ao_surco", "accion_ao_surco", "torno", "Dale vuelta al disco", -0.4, -4.6, "El reverso tiene un surco que empieza en el centro. Va hacia afuera, como quien se va.")
 	zona_mision("ao_discos", "Fonoteca de las Partidas", 17)
 
 func ao_canal() -> void:
-	giro = 0.0
-	for z in [-6,-4]:
-		_pieza_ao(0,z,0.35,15,0.7,0.38)
-	_pieza_ao(0,-5,0.27,15,0.22,1.7,"cristal")
-	_arco_ao(-4,-5)
-	inscripcion("letrero", 3, 2, "Canal del Tintero", "La tinta procede de nombres tachados.")
-	manada("ao_aguatero_tinta", ["aguatero_tinta"], 1, -6, 7, 3)
-	manada("ao_cangrejo_sellos", ["cangrejo_sellos"], 1, 7, 5, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("ao_tinta", "ao_tinta", "herramientas", "Mojá el papel", 0, -3, "La tinta se aferra al papel.")
+	giro = PI
+	# La tinta baja del tintero grande, cuesta abajo y de esclusa en esclusa, hasta que ya no se lee.
+	for i in 10:
+		var tramo := Node3D.new()
+		for lado: float in [-1.0, 1.0]:
+			tramo.add_child(kit.block(Vector3(2.9, 1.7, 0.38), "piedra_rustica", Vector3(0, -1.0, lado * 1.05)), true)
+		tramo.add_child(kit.box(Vector3(2.9, 1.3, 1.75), "obsidiana", Vector3(0, -0.92, 0)), true)
+		if i % 3 == 1:
+			tramo.add_child(kit.block(Vector3(0.2, 1.9, 1.8), "hierro", Vector3(-1.3, -0.4, 0)), true)
+			tramo.add_child(kit.box(Vector3(0.36, 0.3, 2.6), "bronce", Vector3(-1.3, 1.5, 0)), true)
+		_armazon_ao(tramo, 10.4 - i * 2.8, -1.0)
+	var tintero := Node3D.new()
+	tintero.add_child(kit.cylinder(2.0, 1.7, 3.6, "cristal", Vector3(0, -1.0, 0), 14), true)
+	tintero.add_child(kit.cylinder(0.9, 1.1, 0.8, "bronce", Vector3(0, 2.6, 0), 14), true)
+	tintero.add_child(kit.solid(Vector3(3.2, 3.6, 3.2), Vector3(0, -1.0, 0)), true)
+	_armazon_ao(tintero, 13.6, -1.0)
+	pon("pluma_grande", 13.6, -1.0, 0.8, 4.0, 2.8)
+	_arco_ao(-5.4, -1.0, 5, PI * 0.5)
+	var puente := Node3D.new()
+	for lado: float in [-1.0, 1.0]:
+		puente.add_child(kit.block(Vector3(2.4, 1.5, 0.7), "piedra_rustica", Vector3(0, -1.0, lado * 1.7)), true)
+		puente.add_child(kit.block(Vector3(2.4, 1.2, 0.6), "piedra_rustica", Vector3(0, -1.0, lado * 2.3)), true)
+	puente.add_child(kit.block(Vector3(2.4, 0.22, 3.2), "madera_tabla", Vector3(0, 0.7, 0)), true)
+	_armazon_ao(puente, 2.6, -1.0)
+	_vara_ao(2.0, 5.4, 6, 0.15, "cera", false) # los pliegos lavados, puestos a secar sin nombre
+	_vara_ao(-4.8, 7.6, 4, -0.2, "cera", false)
+	pon("mesa", 7.4, 4.0, 0.3)
+	pon("barril", 9.0, 4.4)
+	pon("barril", 9.7, 3.5)
+	brillo(13.6, -1.0, 2.0, 2.2, 8)
+	brillo(-5.4, -1.0, 3.0, 1.6, 7)
+	farol(4.6, 2.4)
+	inscripcion("letrero", 9.6, 1.6, "Canal del Tintero", "La tinta procede de nombres tachados.")
+	manada("ao_aguatero_tinta", ["aguatero_tinta"], 2, 7.0, -6.4, 4.0)
+	manada("ao_cangrejo_sellos", ["cangrejo_sellos"], 4, -9.6, 3.6, 4.5)
+	manada("ao_tendedero", ["mosca_rubrica", "aguatero_tinta"], 3, -1.0, 11.0, 4.0)
+	cofre(premio(2), -10.6, -5.2, 0.3)
+	recurso("mineral", -3.0, -9.4)
+	marca("ao_tinta", "ao_tinta", "papeles", "Mojá el papel", 6.4, 0.9, "La tinta se aferra al papel. Donde había una mancha aparece una letra de mujer.")
 	zona_mision("ao_canal", "Canal del Tintero", 17)
 
 func ao_anden() -> void:
-	giro = 0.0
-	_bocina_ao(0,-5)
-	for z in [-10,-8]:
-		_pieza_ao(0,z,0.16,24,0.32,0.2)
-	for i in 13:
-		_pieza_ao(i*1.8-11,-9,0.08,0.5,0.16,4,"madera_viga")
-	inscripcion("letrero", 3, 2, "Andén sin Tren", "La vía termina en la última nota del silbato.")
-	manada("ao_farol_ausentes", ["farol_ausentes"], 1, -6, 7, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("ao_musica", "ao_musica", "herramientas", "Poné el disco", 0, -3, "Un silbato da paso a una voz de barítono.")
+	giro = PI * 0.5
+	# La vía acompaña la loma y sigue derecho donde la loma se termina. El tren también.
+	for i in 12:
+		var en := -15.0 + i * 2.4
+		var via := Node3D.new()
+		for lado: float in [-1.0, 1.0]:
+			via.add_child(kit.box(Vector3(2.5, 0.3, 0.2), "hierro", Vector3(0, 0.1, lado)), true)
+		for k in 2:
+			via.add_child(kit.box(Vector3(0.5, 0.5, 3.2), "madera_viga", Vector3(k * 1.2 - 0.6, -0.35, 0)), true)
+		_armazon_ao(via, en, -5.6, 0.0, 0.0 if en < 7.0 else _cota(6.6, -5.6) - _cota(en, -5.6))
+	var anden := Node3D.new()
+	anden.add_child(kit.block(Vector3(13, 2.4, 2.6), "piedra_rustica", Vector3(0, -1.9, 0)), true)
+	anden.add_child(kit.box(Vector3(13, 0.06, 0.4), "oro", Vector3(0, 0.5, -1.05)), true)
+	for i in 4:
+		anden.add_child(kit.block(Vector3(0.24, 3.3, 0.24), "hierro", Vector3(i * 3.6 - 5.4, 0.5, 0.8)), true)
+	anden.add_child(kit.gable(12.4, 3.4, 0.9, "teja", Vector3(0, 3.8, 0)), true)
+	for lado: float in [-1.0, 1.0]:
+		anden.add_child(kit.block(Vector3(2.6, 0.12, 0.6), "madera_tabla", Vector3(lado * 3.4, 0.95, 0.7)), true)
+		anden.add_child(kit.block(Vector3(2.6, 0.5, 0.3), "hierro", Vector3(lado * 3.4, 0.5, 0.7)), true)
+	var reloj := kit.cylinder(0.7, 0.7, 0.16, "nieve", Vector3(0, 3.1, 0.08), 14) # sin agujas: el tren siempre está por llegar
+	reloj.rotation.x = -PI * 0.5
+	anden.add_child(reloj, true)
+	anden.add_child(kit.box(Vector3(0.1, 0.6, 0.1), "hierro", Vector3(0, 3.6, 0)), true)
+	_armazon_ao(anden, -4.0, -1.8)
+	_bocina_ao(5.2, -1.6, PI * 0.5)
+	pon("baul", -11.6, -1.2, 0.4)
+	pon("caja", -12.4, -2.0, 1.1)
+	pon("farol_arcano", -13.8, -2.2)
+	brillo(-13.8, -2.2, 4.2, 2, 9, Color("ffd68a"))
+	brillo(-4.0, -1.8, 3.2, 1.6, 8, Color("ffd68a"))
+	brillo(9.0, -5.6, 1.4, 2.4, 9)
+	inscripcion("letrero", -9.0, 0.6, "Andén sin Tren", "La vía termina en la última nota del silbato.")
+	manada("ao_farol_ausentes", ["farol_ausentes"], 3, -9.0, -9.0, 3.5)
+	manada("ao_equipaje_solo", ["valija_viuda", "farol_ausentes"], 2, 4.0, -2.4, 2.2)
+	cofre(premio(2), -14.6, -7.8, 0.9)
+	marca("senal_anden_1", "senal_anden", "faro", "Encendé la señal", -11.6, -3.8, "La llama sale verde. Nadie sube.")
+	marca("senal_anden_2", "senal_anden", "faro", "Encendé la señal", -1.0, -7.8, "Esta sale ámbar. Los rieles zumban bajito.")
+	marca("senal_anden_3", "senal_anden", "faro", "Encendé la señal", 7.0, -3.6, "Roja, donde ya casi no hay suelo. Muy lejos, algo contesta.")
+	marca("ao_musica", "ao_musica", "alarma", "Poné el disco", 5.6, -3.2, "Un silbato da paso a una voz de barítono. Canta mal y no le importa.")
 	zona_mision("ao_anden", "Andén sin Tren", 17)
 
 func ao_paso() -> void:
-	giro = 0.0
-	for z in [-8,-4,5]:
-		_arco_ao(0,z)
-		_pieza_ao(1.9,z,1.15,2.3,0.25,0.25,"cristal",0.4)
-	inscripcion("letrero", 3, 2, "Paso de los Arrepentidos", "Para desandar el camino se requiere una copia sellada.")
-	manada("ao_torniquete_vivo", ["torniquete_vivo"], 1, -6, 7, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("ao_cruce", "ao_cruce", "herramientas", "Validá la lista", 0, -3, "El torniquete marca salida definitiva.")
+	giro = PI
+	# Dos carriles. El de ida se achica, el de vuelta está cerrado tres veces, y en el medio queda lo que la gente soltó para arrepentirse más liviana.
+	for i in 3:
+		var z_ := 10.0 - i * 6.0
+		_arco_ao(0, z_, 7.0 - i)
+		_pieza_ao(1.4, z_, 1.15, 2.4, 0.25, 0.25, "cristal", 0.4)
+		pon("reja", 5.0, z_)
+		_pieza_ao(6.6, z_, 1.6, 0.6, 4.0, 0.8, "piedra_rustica")
+	for i in 6:
+		pon("baranda", 6.8, 8.5 - i * 2.9, PI * 0.5, 0.72)
+	for q: Array in [["baul", -4.4, 7.4, 0.5], ["caja", -5.3, 6.5, 1.2], ["costal", -4.6, 5.6, 0.2], ["caja", -4.2, 1.6, 0.6], ["baul", -5.2, 0.8, 2.4], ["urna", -4.4, -0.2, 0.0]]:
+		pon(q[0], q[1], q[2], q[3])
+	pon("espejo", 0, -8.6, 0.0, 1.1) # para que cada cual vea quién es el que no vuelve
+	brillo(0, -7.4, 2.8, 2.2, 9)
+	farol(-3.9, 11.6)
+	farol(4.0, -1.0)
+	inscripcion("letrero", 3.9, 12.8, "Paso de los Arrepentidos", "Para desandar el camino se requiere una copia sellada.")
+	manada("ao_torniquete_vivo", ["torniquete_vivo"], 2, 0, 1.0, 2.6)
+	manada("ao_arrepentidos", ["torniquete_vivo", "pasaporte_alado"], 3, -8.0, 9.0, 4.5)
+	cofre("raro", 5.2, -5.4, PI)
+	recurso("esencia", 5.0, 5.0)
+	marca("ao_cruce", "ao_cruce", "torno", "Validá la lista", -1.4, -4.4, "El torniquete marca salida definitiva. Después lo piensa y marca regreso.")
 	zona_mision("ao_paso", "Paso de los Arrepentidos", 17)
 
 func ao_indice() -> void:
-	giro = 0.0
-	for i in 3:
-		_fichero_ao(-6+6*i,-6,3+i)
-		pon("cristal_b",-6+6*i,-9,0,1.6)
-	inscripcion("letrero", 3, 2, "Índice de Nidos", "El cero se archiva bajo la letra de su antiguo dueño.")
-	manada("ao_buho_indice", ["buho_indice"], 1, -6, 7, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("ao_ficha", "ao_ficha", "herramientas", "Sacá la ficha", 0, -4, "El cero tiene forma de boca abierta.")
+	giro = 0.4
+	# El índice se abre como un fichero de escritorio: seis hojas alrededor del eje. Los búhos anidan arriba y clasifican lo que cae.
+	for i in 6:
+		var a := TAU * i / 6.0
+		var filas := 3 + i % 3
+		_fichero_ao(cos(a) * 7.6, sin(a) * 7.6, filas, -a)
+		if i % 2 == 0:
+			pon("nido", cos(a) * 7.6, sin(a) * 7.6, a, 0.62, filas * 1.2 + 0.14)
+	var eje := Node3D.new()
+	eje.add_child(kit.cylinder(1.7, 1.4, 5.6, "madera_viga", Vector3(0, -0.6, 0), 14), true)
+	eje.add_child(kit.solid(Vector3(2.6, 5.6, 2.6), Vector3(0, -0.6, 0)), true)
+	for i in 4:
+		eje.add_child(kit.cylinder(1.78 - i * 0.07, 1.78 - i * 0.07, 0.16, "bronce", Vector3(0, 0.4 + i * 1.3, 0), 14), true)
+	_armazon_ao(eje, 0, 0)
+	pon("nido", 0, 0, 0.5, 1.1, 4.9)
+	pon("escalera_mano", 1.75, 0, -PI * 0.5)
+	for i in 9: # fichas que nadie reclamó
+		var d := Vector2.from_angle(i * 2.4) * (2.8 + i * 0.35)
+		_armazon_ao(kit.box(Vector3(0.5, 0.03, 0.34), "cera"), d.x, d.y, i * 1.1, 0.03)
+	brillo(0, 2.4, 2.2, 2.0, 9)
+	brillo(0, 0, 6.2, 1.8, 10, Color("ffd68a"))
+	farol(9.4, 6.2)
+	inscripcion("letrero", 11.6, 4.4, "Índice de Nidos", "El cero se archiva bajo la letra de su antiguo dueño.")
+	manada("ao_buho_indice", ["buho_indice"], 3, 0, 11.6, 4.0)
+	manada("ao_fichas_caidas", ["polilla_vinilo", "buho_indice"], 3, 10.6, -7.0, 3.5)
+	manada("ao_ronda_indice", ["cangrejo_sellos"], 2, -11.4, 0.0, 2.5)
+	cofre(premio(2), -4.0, -9.8, 0.4)
+	marca("ao_ficha", "ao_ficha", "lista", "Sacá la ficha", 0.4, 2.6, "El cero tiene forma de boca abierta. Está archivado en la R, de risa.")
 	zona_mision("ao_indice", "Índice de Nidos", 17)
 
 func ao_horno() -> void:
-	giro = 0.0
-	for x in [-3,3]:
-		_pieza_ao(x,-6,3,2,6,4,"piedra_rustica")
-	_pieza_ao(0,-6,5,6,3,4)
-	_pieza_ao(0,-7,1.8,4,3.6,1,"cristal")
-	brillo(0,-5,1,4,10)
-	inscripcion("letrero", 3, 2, "Horno de las Actas", "Alimentar sólo con originales. Las copias arden dos veces.")
-	manada("ao_salamandra_folio", ["salamandra_folio"], 1, -6, 7, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("ao_quema", "ao_quema", "herramientas", "Quemá la orden", 0, -4, "El humo pronuncia tu nombre y se dispersa.")
+	giro = 0.9
+	# Tres bocas: originales, copias y copias de las copias. La del medio nunca se apagó.
+	var horno := Node3D.new()
+	for lado: float in [-1.0, 1.0]:
+		horno.add_child(kit.block(Vector3(2, 7.4, 4), "piedra_rustica", Vector3(lado * 3.0, -1.4, 0)), true)
+	horno.add_child(kit.block(Vector3(6, 3, 4), "piedra_rustica", Vector3(0, 3.5, 0)), true)
+	horno.add_child(kit.block(Vector3(4, 5.0, 1), "cristal", Vector3(0, -1.4, -1.2)), true)
+	horno.add_child(kit.block(Vector3(2.6, 5.5, 2.6), "ladrillo_oscuro", Vector3(0, 6.5, -0.4)), true)
+	horno.add_child(kit.box(Vector3(3.0, 0.4, 3.0), "hierro", Vector3(0, 11.6, -0.4)), true)
+	for i in 5:
+		horno.add_child(kit.box(Vector3(0.14, 1.7, 0.14), "hierro", Vector3(i * 0.8 - 1.6, 0.0, 1.5)), true)
+	_armazon_ao(horno, -4.0, -8.2)
+	pon("fuego", -4.0, -7.6, 0.0, 1.8, 0.1)
+	humo(-4.0, -8.6, 12.0, 30, 1.6)
+	for q: Vector2 in [Vector2(-10.8, -5.6), Vector2(3.6, -7.6)]:
+		var boca := Node3D.new()
+		boca.add_child(kit.cylinder(1.9, 1.3, 3.6, "ladrillo_oscuro", Vector3(0, -1.0, 0), 14), true)
+		boca.add_child(kit.solid(Vector3(3.0, 3.6, 3.0), Vector3(0, -1.0, 0)), true)
+		boca.add_child(kit.box(Vector3(1.3, 1.1, 0.5), "hierro", Vector3(0, 0.5, 1.5)), true)
+		boca.add_child(kit.box(Vector3(0.9, 0.7, 0.12), "cristal", Vector3(0, 0.7, 1.72)), true)
+		boca.add_child(kit.cylinder(0.4, 0.34, 2.2, "hierro", Vector3(0, 2.6, 0), 10), true)
+		_armazon_ao(boca, q.x, q.y, 0.35 if q.x < 0.0 else -0.35)
+		brillo(q.x, q.y + 2.4, 1.2, 1.6, 6, Color("ff8a3a"))
+	for i in 7: # resmas que esperan turno
+		var resma := Node3D.new()
+		for k in 3 + i % 3:
+			resma.add_child(kit.box(Vector3(0.8, 0.22, 0.6), "cera" if k % 2 == 0 else "cuero", Vector3(sin(k * 2.0) * 0.05, k * 0.22 - 0.1, 0)), true)
+		_armazon_ao(resma, 0.4 + i % 4 * 1.05, -2.6 + int(i / 4.0) * 1.1, i * 0.5)
+	pon("carro", 5.2, -0.6, 2.6)
+	pon("lena", -8.0, -2.6, 0.3)
+	for i in 3: # ceniza de actas
+		_armazon_ao(kit.boulder(Vector3(2.2, 0.9, 1.8), "nieve", i + 3, Vector3.ZERO), -13.0 + i * 1.6, -0.6 + i * 1.7)
+	brillo(-4.0, -5.4, 1.4, 4, 10, Color("ff8a3a"))
+	farol(1.2, 1.0)
+	inscripcion("letrero", -5.6, 1.4, "Horno de las Actas", "Alimentar sólo con originales. Las copias arden dos veces.")
+	manada("ao_salamandra_folio", ["salamandra_folio"], 3, -3.0, -2.6, 3.5)
+	manada("ao_resmas", ["mosca_rubrica", "salamandra_folio"], 2, 8.0, 3.0, 2.5)
+	cofre(premio(2), 7.4, -7.4, -0.9)
+	marca("ao_quema_1", "ao_quema", "polvora", "Quemá la orden original", -4.0, -5.0, "El humo pronuncia tu nombre y se dispersa.")
+	marca("ao_quema_2", "ao_quema", "polvora", "Quemá la copia", -10.0, -3.4, "Arde dos veces, como avisaron. La segunda, con ganas.")
+	marca("ao_quema_3", "ao_quema", "polvora", "Quemá la copia de la copia", 2.8, -5.0, "Esta ya no decía nada. Igual hace un ruido de alivio.")
 	zona_mision("ao_horno", "Horno de las Actas", 17)
 
 func ao_perchas() -> void:
-	giro = 0.0
-	_arco_ao(0,-5)
-	_pieza_ao(0,-5,3.7,7,0.24,0.25)
-	for x in [-2,0,2]:
-		_pieza_ao(x,-5,2.4,1.3,2.5,0.3,"tela",x*0.14)
-	inscripcion("letrero", 3, 2, "Perchero de Invierno", "Un abrigo sin reclamar sigue siendo de quien tirita.")
-	manada("ao_boton_equipaje", ["boton_equipaje"], 1, -6, 7, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("ao_abrigo", "ao_abrigo", "herramientas", "Descolgá la prenda", 0, -3, "Los dedos se te pegan al botón helado.")
+	giro = PI * 0.5
+	# Las perchas subieron a la loma para que se vean desde lejos. Ninguna de las personas que las usaban miró para arriba.
+	_arco_ao(-4.6, 6.4, 4.5)
+	_vara_ao(-10.4, 8.0, 5, 0.35)
+	_vara_ao(-9.6, 12.2, 5, -0.2)
+	_vara_ao(-3.2, 11.0, 6, 0.1)
+	_vara_ao(2.0, 10.4, 3, 0.5)
+	_vara_ao(-2.6, 14.6, 4, -0.1)
+	# El gancho del borde: un solo abrigo, el más chico.
+	_vara_ao(0.4, 6.0, 1, -0.6)
+	pon("fogata", -6.4, 14.0) # apagada, con nieve arriba
+	_armazon_ao(kit.boulder(Vector3(1.5, 0.7, 1.4), "nieve", 4, Vector3(0, 0.45, 0)), -6.4, 14.0)
+	_banco_ao(-6.4, 16.0, 2.6, PI)
+	for i in 6:
+		_armazon_ao(kit.boulder(Vector3(2.6, 0.5, 2.0), "nieve", i, Vector3.ZERO), -11.0 + i * 2.4, 9.6 + sin(i * 2.1) * 2.6)
+	brillo(-5.0, 10.0, 2.8, 2.2, 11, Color("bfe6ff"))
+	brillo(0.4, 6.0, 2.2, 1.4, 5, Color("ffcf8a"))
+	farol(-7.0, 7.4)
+	inscripcion("letrero", -1.4, 7.8, "Perchero de Invierno", "Un abrigo sin reclamar sigue siendo de quien tirita.")
+	manada("ao_boton_equipaje", ["boton_equipaje"], 4, -7.0, 10.2, 4.0)
+	manada("ao_abrigos_ajenos", ["boton_equipaje", "sastre_bolsillo"], 2, 1.4, 13.2, 2.5)
+	cofre(premio(2), -11.8, 13.0, 2.4)
+	marca("ao_abrigo_1", "ao_abrigo", "carga", "Palpá el abrigo", -10.0, 9.2, "Bolsillo derecho: un boleto. Izquierdo: el mismo boleto, más viejo.")
+	marca("ao_abrigo_2", "ao_abrigo", "carga", "Palpá el abrigo", -2.6, 12.2, "Está tibio, y no hay nadie adentro. No es este.")
+	marca("ao_abrigo_3", "ao_abrigo", "carga", "Descolgá el abrigo chico", 0.0, 7.2, "Los dedos se te pegan al botón helado. Del puño cae un copo. Es este.")
 	zona_mision("ao_perchas", "Perchero de Invierno", 17)
 
 

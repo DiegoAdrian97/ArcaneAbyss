@@ -1,25 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/aduana/legajo.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/aduana/legajo.gd" id="1_cuerpo"]
 
 [node name="aguatero_tinta" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"aguatero_tinta"
-alzada = 1.09
-vuelo = 2.16
-folios = Array[Dictionary]([
-{"padre":"lomo", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.48], "mat":"tinta"},
-{"padre":"lomo", "pos":Vector3(0.000,0.420,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.2028, 0.26], "mat":"bronce"},
-{"padre":"lomo", "pos":Vector3(0.000,0.630,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[1.73, 0.09, 0.12], "mat":"papel"},
-{"padre":"tapa", "pos":Vector3(-0.780,0.270,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.22], "mat":"firma"},
-{"padre":"dorso", "pos":Vector3(0.780,0.270,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.22], "mat":"firma"},
-{"padre":"tapa", "pos":Vector3(-0.780,0.540,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.17, 0.008, 0.39, 8], "mat":"firma"},
-{"padre":"dorso", "pos":Vector3(0.780,0.540,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.17, 0.008, 0.39, 8], "mat":"firma"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 1.09, -0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 1.09, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)

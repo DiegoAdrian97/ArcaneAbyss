@@ -3,28 +3,38 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
+[sub_resource type="Resource" id="ao_caja_indice"]
+script = ExtResource("2_paso")
+id = &"indice"
+text = "Encontrá el Índice de Nidos"
+type = &"reach"
+target = &"ao_indice"
+marker = &"ao_indice"
+
 [sub_resource type="Resource" id="ao_caja_ficha"]
 script = ExtResource("2_paso")
 id = &"ficha"
-text = "Retirá la ficha cero"
+text = "Sacá la ficha del cero"
 type = &"interact"
 target = &"ao_ficha"
 marker = &"ao_indice"
 
-[sub_resource type="Resource" id="ao_caja_llegar"]
+[sub_resource type="Resource" id="ao_caja_llaves"]
 script = ExtResource("2_paso")
-id = &"llegar"
-text = "Buscá el lugar llamado Consigna de las Mil Llaves"
-type = &"reach"
-target = &"ao_llaves"
+id = &"llaves"
+text = "Juntá llaves sueltas en la Consigna"
+type = &"interact"
+target = &"llave_suelta"
+count = 4
 marker = &"ao_llaves"
 
 [sub_resource type="Resource" id="ao_caja_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Ordenador de llaves»"
+text = "Frená a los ordenadores antes de que las archiven"
 type = &"kill"
 target = &"ordenador_llaves"
+count = 2
 marker = &"ao_llaves"
 
 [sub_resource type="Resource" id="ao_caja_oficio"]
@@ -38,7 +48,7 @@ marker = &"ao_llaves"
 [sub_resource type="Resource" id="ao_caja_cruce"]
 script = ExtResource("2_paso")
 id = &"cruce"
-text = "Validá la lista al cruzar"
+text = "Validá la lista en el Paso de los Arrepentidos"
 type = &"interact"
 target = &"ao_cruce"
 marker = &"ao_paso"
@@ -46,7 +56,7 @@ marker = &"ao_paso"
 [sub_resource type="Resource" id="ao_caja_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Edgar"
+text = "Mostrale la lista a Edgar"
 type = &"interact"
 target = &"charla_ao_edgar"
 marker = &"edgar"
@@ -57,9 +67,9 @@ act = 3
 giver = &"edgar"
 region = &"dimension_vacio"
 level = 87
-steps = Array[ExtResource("2_paso")]([SubResource("ao_caja_ficha"), SubResource("ao_caja_llegar"), SubResource("ao_caja_guardia"), SubResource("ao_caja_oficio"), SubResource("ao_caja_cruce"), SubResource("ao_caja_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("ao_caja_indice"), SubResource("ao_caja_ficha"), SubResource("ao_caja_llaves"), SubResource("ao_caja_guardia"), SubResource("ao_caja_oficio"), SubResource("ao_caja_cruce"), SubResource("ao_caja_volver")])
 rewards = {"xp": 32000, "resources": {"oro": 2666}}
 prerequisites = Array[StringName]([&"ao_rastro"])
 id = &"ao_caja"
 display_name = "La casa número cero"
-description = "Buscá la ficha cero en el índice del este. Vencé al ordenador en la consigna del norte, abrí el casillero y cruzá el paso del oeste con la prueba."
+description = "El casillero cero no tiene cerradura: tiene hambre. Adentro están la lista de lo confiscado y la risa de la hija de Edgar."

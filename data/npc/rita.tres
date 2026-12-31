@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"dimension_vacio"
 dialogue = &"dlg_rita"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "ao_rita1"}, {"anim": "idle", "hour": 10, "point": "ao_rita2"}, {"anim": "idle", "hour": 16, "point": "ao_rita1"}, {"anim": "idle", "hour": 22, "point": "ao_rita2"}])
-greetings = {1: ["Mis discos tienen una cara para irse y otra para llegar."]}
+routine = Array[Dictionary]([{"anim": "idle", "hour": 7, "point": "ao_rita1"}, {"anim": "work", "hour": 9, "point": "ao_rita2"}, {"anim": "sit", "hour": 13, "point": "ao_mesa5"}, {"anim": "work", "hour": 15, "point": "ao_rita2"}, {"anim": "idle", "hour": 18, "point": "ao_rita1"}, {"anim": "sit", "hour": 21, "point": "ao_mesa5"}])
+greetings = {
+1: ["Mis discos tienen una cara para irse y otra para llegar.", "Pisá despacio, que estoy grabando el piso."],
+50: ["Tus pasos ya los conozco. Llegan antes que vos."],
+"extra": [{"conditions": [{"type": "flag", "id": "recuerdos_liberados", "value": true}], "lines": ["Hoy la bocina dijo un nombre y alguien contestó «acá».", "Estoy grabando llegadas. Hacé ruido con los pies."]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.0,
