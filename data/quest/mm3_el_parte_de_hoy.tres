@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_mm3_el_parte_de_hoy_0"]
+script = ExtResource("2_paso")
+id = &"altavoces"
+text = "Descolgá los cuatro altavoces de los molinos"
+type = &"interact"
+target = &"altavoz_molino"
+count = 4
+marker = &"mm_molinos"
+
+[sub_resource type="Resource" id="Resource_mm3_el_parte_de_hoy_1"]
+script = ExtResource("2_paso")
+id = &"decidir"
+text = "Decidí en la Oficina qué se lee esta noche"
+type = &"choice"
+options = Array[Dictionary]([{"id": "verdad", "text": "Que Primitivo lea el parte verdadero de aquella noche", "effects": [], "rewards": {}}, {"id": "nieves", "text": "Que Nieves dicte el parte de hoy", "effects": [], "rewards": {}}])
+marker = &"primitivo"
+
+[sub_resource type="Resource" id="Resource_mm3_el_parte_de_hoy_2"]
+script = ExtResource("2_paso")
+id = &"temporal"
+text = "Hacele frente al temporal clavado"
+type = &"kill"
+target = &"temporal_clavado"
+marker = &"mm_ojo"
+
+[sub_resource type="Resource" id="Resource_mm3_el_parte_de_hoy_3"]
+script = ExtResource("2_paso")
+id = &"pizarra"
+text = "Escribí el tiempo de hoy en la pizarra de la Oficina"
+type = &"interact"
+target = &"pizarra_parte"
+marker = &"mm_oficina"
+
+[sub_resource type="Resource" id="Resource_mm3_el_parte_de_hoy_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Ayudá a Nieves a cerrar la bufanda"
+type = &"interact"
+target = &"charla_nieves_bufanda"
+marker = &"nieves"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"nieves"
+region = &"cumbres_eternas"
+level = 46
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_mm3_el_parte_de_hoy_0"), SubResource("Resource_mm3_el_parte_de_hoy_1"), SubResource("Resource_mm3_el_parte_de_hoy_2"), SubResource("Resource_mm3_el_parte_de_hoy_3"), SubResource("Resource_mm3_el_parte_de_hoy_4")])
+rewards = {"xp": 22000, "resources": {"oro": 1400}, "flags": {"parte_de_hoy": true}, "items": ["cj_vela_invierno_amuleto"]}
+prerequisites = Array[StringName]([&"mm2_la_busqueda"])
+id = &"mm3_el_parte_de_hoy"
+display_name = "El parte de hoy"
+description = "Un temporal que obedece al pronóstico, un pronóstico que siempre dice mañana y una bufanda de veintitrés años. Alguien tiene que decir hoy."

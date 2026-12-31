@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cumbres_eternas"
+dialogue = &"dlg_nieves"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "sit", "hour": 7, "point": "parada_nieves1"}, {"anim": "walk", "hour": 10, "point": "parada_nieves2"}, {"anim": "work", "hour": 12, "point": "parada_nieves3"}, {"anim": "sit", "hour": 15, "point": "parada_nieves1"}, {"anim": "idle_b", "hour": 18, "point": "parada_nieves4"}, {"anim": "idle", "hour": 20, "point": "parada_nieves5"}])
+greetings = {
+1: ["Pase por arriba, no por abajo. La bufanda, digo. Está por todos lados.", "Abríguese. No, no me discuta. Abríguese."],
+50: ["Le hice un par de mitones. No son parte de la bufanda, no se asuste."],
+"extra": [{"conditions": [{"type": "flag", "id": "parte_de_hoy", "value": true}], "lines": ["Hoy no hice nada desde las nueve. Me salió bastante bien.", "¿Ve la bufanda del cerro? Sopla del norte. Mi marido, siempre puntual."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.7,
+&"cara": &"carmela",
+&"color": &"ceniza",
+&"pelo": &"pelo_melena",
+&"sombrero": false
+}
+id = &"nieves"
+display_name = "Nieves, la de la bufanda"

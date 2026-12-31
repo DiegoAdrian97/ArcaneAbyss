@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"barrilito_fiel"
+display_name = "Barrilito fiel"
+description = "Le ataron el barrilito al cuello y le dijeron «mañana salís». Es un perro. Lo sigue creyendo todas las mañanas."
+archetype = &"bestia"
+base_hp = 182.0
+base_damage = 14.0
+base_xp = 86.0
+armor = 12.0
+resists = Dictionary[StringName, float]({&"hielo": 55.0, &"fisico": 10.0, &"fuego": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/barrilito_fiel.tscn"
+move_speed = 1.7
+run_speed = 5.2
+sight_range = 18.0
+sight_angle = 170.0
+hearing_range = 12.0
+attack_range = 3.2
+retreat_hp = 0.0
+poise = 62.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"zarpa_y_barrilito", "anim": &"attack_a", "kind": &"melee", "shape": &"pronostico", "fx": &"zarpa_y_barrilito", "range": 3.4, "arc": 100.0, "windup": 0.6, "recover": 0.95, "cooldown": 2.5, "damage_mult": 1.0, "element": &"fisico", "knockback": 3.0}, {"id": &"sigan_al_perro", "anim": &"attack_b", "kind": &"distancia", "shape": &"pronostico", "fx": &"sigan_al_perro", "range": 12.0, "radius": 6.5, "windup": 1.0, "recover": 2.70, "cooldown": 12.0, "damage_mult": 0.9, "element": &"hielo", "knockback": 2.0}])

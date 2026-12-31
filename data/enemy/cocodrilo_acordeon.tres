@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"cocodrilo_acordeon"
+display_name = "Cocodrilo acordeón"
+description = "El acordeón de la fiesta de mañana. Lo dejaron afuera, se congeló a mitad de un vals y ahora termina la nota con los dientes."
+archetype = &"bestia"
+base_hp = 196.0
+base_damage = 14.0
+base_xp = 90.0
+armor = 18.0
+resists = Dictionary[StringName, float]({&"hielo": 40.0, &"fisico": 20.0, &"fuego": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/cocodrilo_acordeon.tscn"
+move_speed = 1.4
+run_speed = 4.6
+sight_range = 18.0
+sight_angle = 170.0
+hearing_range = 12.0
+attack_range = 3.2
+retreat_hp = 0.0
+poise = 66.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"mordida_en_compas", "anim": &"attack_a", "kind": &"melee", "shape": &"pronostico", "fx": &"mordida_en_compas", "range": 3.4, "arc": 60.0, "windup": 0.6, "recover": 1.25, "cooldown": 2.6, "damage_mult": 1.0, "element": &"fisico", "knockback": 2.0}, {"id": &"vals_estirado", "anim": &"attack_b", "kind": &"distancia", "shape": &"pronostico", "fx": &"vals_estirado", "range": 11.0, "radius": 11.4, "windup": 1.0, "recover": 3.10, "cooldown": 12.5, "damage_mult": 0.95, "element": &"hielo", "knockback": 2.5}])

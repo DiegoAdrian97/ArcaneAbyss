@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"casilla_de_persianas"
+display_name = "Casilla de persianas"
+description = "La casilla blanca donde se guarda la temperatura verdadera. Cierra las persianas cada vez que alguien se arrima a leerla."
+archetype = &"hechicero"
+base_hp = 160.0
+base_damage = 13.0
+base_xp = 84.0
+armor = 14.0
+resists = Dictionary[StringName, float]({&"hielo": 40.0, &"electricidad": 15.0, &"fuego": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/casilla_de_persianas.tscn"
+move_speed = 1.4
+run_speed = 4.2
+sight_range = 18.0
+sight_angle = 170.0
+hearing_range = 12.0
+attack_range = 3.2
+retreat_hp = 0.0
+poise = 50.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"portazo_de_persiana", "anim": &"attack_a", "kind": &"melee", "shape": &"pronostico", "fx": &"portazo_de_persiana", "range": 3.4, "arc": 120.0, "windup": 0.6, "recover": 1.10, "cooldown": 2.5, "damage_mult": 1.0, "element": &"fisico", "knockback": 2.0}, {"id": &"maxima_y_minima", "anim": &"attack_b", "kind": &"distancia", "shape": &"pronostico", "fx": &"maxima_y_minima", "range": 11.0, "radius": 11.0, "windup": 1.0, "recover": 2.90, "cooldown": 13.0, "damage_mult": 0.95, "element": &"electricidad", "knockback": 2.5}])

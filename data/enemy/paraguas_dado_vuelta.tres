@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"paraguas_dado_vuelta"
+display_name = "Paraguas dado vuelta"
+description = "Se dio vuelta en la primera ráfaga y aprendió a caminar con las varillas. Ya no cubre a nadie: junta."
+archetype = &"esbirro"
+base_hp = 122.0
+base_damage = 12.0
+base_xp = 64.0
+armor = 9.0
+resists = Dictionary[StringName, float]({&"hielo": 20.0, &"fisico": 10.0, &"fuego": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/paraguas_dado_vuelta.tscn"
+move_speed = 1.7
+run_speed = 5.2
+sight_range = 18.0
+sight_angle = 170.0
+hearing_range = 12.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 30.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_esbirro"
+attacks = Array[Dictionary]([{"id": &"cuatro_varillas", "anim": &"attack_a", "kind": &"melee", "shape": &"pronostico", "fx": &"cuatro_varillas", "range": 3.2, "arc": 66.0, "windup": 0.6, "recover": 0.90, "cooldown": 2.3, "damage_mult": 0.95, "element": &"fisico", "knockback": 1.5}, {"id": &"ocho_varillas_sueltas", "anim": &"attack_b", "kind": &"distancia", "shape": &"pronostico", "fx": &"ocho_varillas_sueltas", "range": 9.4, "radius": 9.5, "windup": 1.0, "recover": 2.80, "cooldown": 12.0, "damage_mult": 0.9, "element": &"hielo", "knockback": 2.5}])

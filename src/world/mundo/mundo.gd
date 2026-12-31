@@ -173,6 +173,17 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "pu_colina", "x": -1484, "z": 4250, "b": "sumergido", "r": 16, "y": 3.06},
 	{"t": "pu_jardin", "x": -1600, "z": 4216, "b": "sumergido", "r": 16, "y": 3.12},
 	{"t": "pu_cocinas", "x": -1724, "z": 4160, "b": "sumergido", "r": 15, "y": 2.95},
+	# Mañana Mejora, sectores (19, 2) a (20, 3), en las Cumbres Eternas.
+	{"t": "mm_oficina", "x": 920, "z": -2358, "b": "cumbres_eternas", "r": 30, "y": 148.9},
+	{"t": "mm_calle", "x": 978, "z": -2444, "b": "cumbres_eternas", "r": 22, "y": 141.2},
+	{"t": "mm_terraza", "x": 810, "z": -2342, "b": "cumbres_eternas", "r": 22, "y": 140.8},
+	{"t": "mm_fiesta", "x": 810, "z": -2456, "b": "cumbres_eternas", "r": 22, "y": 148.1},
+	{"t": "mm_parada", "x": 828, "z": -2588, "b": "cumbres_eternas", "r": 22, "y": 138.5},
+	{"t": "mm_globo", "x": 876, "z": -2690, "b": "cumbres_eternas", "r": 22, "y": 153.1},
+	{"t": "mm_busqueda", "x": 996, "z": -2720, "b": "cumbres_eternas", "r": 22, "y": 136.5},
+	{"t": "mm_ojo", "x": 1150, "z": -2620, "b": "cumbres_eternas", "r": 26, "y": 128.8},
+	{"t": "mm_pararrayos", "x": 1200, "z": -2462, "b": "cumbres_eternas", "r": 22, "y": 152.5},
+	{"t": "mm_molinos", "x": 1104, "z": -2492, "b": "cumbres_eternas", "r": 22, "y": 136.8},
 	# Fuego Viejo, sectores (28, 11) a (29, 12), en las Tierras Calcinadas.
 	{"t": "fv_cuartel", "x": 3248, "z": -288, "b": "calcinadas", "r": 30, "y": 35.7},
 	{"t": "fv_villa", "x": 3224, "z": -162, "b": "calcinadas", "r": 28, "y": 36.7},

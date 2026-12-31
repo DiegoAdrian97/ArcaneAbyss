@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"oveja_cumulo"
+display_name = "Oveja cúmulo"
+description = "Se escapó del rebaño de arriba. Pasta niebla, bala bajito y tiene los cuernos cargados."
+archetype = &"bestia"
+base_hp = 168.0
+base_damage = 13.0
+base_xp = 80.0
+armor = 14.0
+resists = Dictionary[StringName, float]({&"electricidad": 60.0, &"hielo": 20.0, &"fuego": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/oveja_cumulo.tscn"
+move_speed = 1.5
+run_speed = 4.8
+sight_range = 18.0
+sight_angle = 170.0
+hearing_range = 12.0
+attack_range = 3.4
+retreat_hp = 0.0
+poise = 56.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"tope_cargado", "anim": &"attack_a", "kind": &"melee", "shape": &"pronostico", "fx": &"tope_cargado", "range": 3.6, "arc": 60.0, "ancho": 1.8, "windup": 0.6, "recover": 1.00, "cooldown": 2.6, "damage_mult": 1.0, "element": &"electricidad", "knockback": 3.5}, {"id": &"cuento_de_ovejas", "anim": &"attack_b", "kind": &"distancia", "shape": &"pronostico", "fx": &"cuento_de_ovejas", "range": 11.0, "radius": 6.0, "windup": 1.0, "recover": 2.75, "cooldown": 12.0, "damage_mult": 0.9, "element": &"electricidad", "knockback": 2.0}])

@@ -221,6 +221,25 @@ func test_mitad_specials() -> void:
 	eq(usados.size(), 40, "golpes sin repetir")
 
 
+func test_pronostico_specials() -> void:
+	var usados := {}
+	for id: StringName in [&"anemometro_brincon", &"manga_hambrienta", &"rana_de_frasco", &"tero_pluviometro", &"paraguas_dado_vuelta",
+			&"oveja_cumulo", &"carpa_desarmada", &"barrilito_fiel", &"ciempies_pararrayos", &"reposera_mordelona",
+			&"cocodrilo_acordeon", &"altavoz_pregonero", &"buzon_lleno", &"saltamontes_esqui", &"globo_sonda",
+			&"topo_sinfin", &"osa_estufa", &"pavo_almanaque", &"casilla_de_persianas", &"temporal_clavado"]:
+		var e := EnemyFactory.spawn(id, 62, Vector3.ZERO, {"parent": tree.root})
+		_nodes.append(e)
+		ok(e.model != null, "cuerpo " + id)
+		ok(e.model.find_children("*", "AnimationPlayer", true, false).size() > 0, "animado " + id)
+		var special: Array = e.def.attacks.filter(func(a: Dictionary) -> bool: return a.shape == &"pronostico")
+		eq(special.size(), 2, "golpes propios " + id)
+		for a: Dictionary in special:
+			usados[a.fx] = true
+			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
+			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
+	eq(usados.size(), 40, "golpes sin repetir")
+
+
 func test_quema_specials() -> void:
 	var usados := {}
 	for id: StringName in [&"autobomba_desbocada", &"manguera_suelta", &"hidrante_guardian", &"casco_ermitano", &"cadena_baldes",

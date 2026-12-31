@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"ciempies_pararrayos"
+display_name = "Ciempiés pararrayos"
+description = "Cada segmento espera su propio rayo. Se arrastra juntando los que cayeron en otra parte."
+archetype = &"bestia"
+base_hp = 154.0
+base_damage = 13.0
+base_xp = 76.0
+armor = 20.0
+resists = Dictionary[StringName, float]({&"electricidad": 70.0, &"veneno": 20.0, &"fuego": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/ciempies_pararrayos.tscn"
+move_speed = 1.5
+run_speed = 4.6
+sight_range = 18.0
+sight_angle = 170.0
+hearing_range = 12.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 48.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"latigazo_a_tierra", "anim": &"attack_a", "kind": &"melee", "shape": &"pronostico", "fx": &"latigazo_a_tierra", "range": 3.2, "arc": 60.0, "ancho": 1.3, "windup": 0.6, "recover": 0.95, "cooldown": 2.4, "damage_mult": 1.0, "element": &"electricidad", "knockback": 2.0}, {"id": &"tres_varas", "anim": &"attack_b", "kind": &"distancia", "shape": &"pronostico", "fx": &"tres_varas", "range": 11.0, "radius": 5.5, "windup": 1.0, "recover": 3.05, "cooldown": 12.5, "damage_mult": 0.8, "element": &"electricidad", "knockback": 1.5}])

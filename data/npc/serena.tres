@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cumbres_eternas"
+dialogue = &"dlg_serena"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 7, "point": "parada_serena1"}, {"anim": "idle_b", "hour": 10, "point": "parada_serena2"}, {"anim": "sit", "hour": 12, "point": "parada_serena3"}, {"anim": "walk", "hour": 15, "point": "parada_serena4"}, {"anim": "work", "hour": 20, "point": "parada_serena1"}, {"anim": "idle", "hour": 22, "point": "parada_serena5"}])
+greetings = {
+1: ["Buenas tardes, estimada audien... Ay. Buenas tardes.", "Shh. Si digo eso cerca del micrófono, lo repite el valle entero."],
+50: ["Le reservé una silla en la cabina. No entra, pero está reservada."],
+"extra": [{"conditions": [{"type": "flag", "id": "parte_de_hoy", "value": true}], "lines": ["Hoy, sol. Y ahora, música. Bueno, un pájaro. Es lo que hay.", "Venga a las ocho. Hay cuento. Traiga su propia manta."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.3,
+&"cara": &"amina",
+&"color": &"caoba",
+&"pelo": &"pelo_largo",
+&"sombrero": false
+}
+id = &"serena"
+display_name = "Serena, la voz del parte"

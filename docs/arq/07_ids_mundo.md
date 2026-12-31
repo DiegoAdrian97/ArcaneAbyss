@@ -501,6 +501,25 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x −1536…−1024, z 768�
 | `domitila` `isidro` `nicasia` `eustaquio` `leonor` | NPC | `sn_pueblo` ×3, `sn_muelle`, `sn_taller` | dan `sn1` y `sn3`, `sns1`, —, `sns2`, `sn2` |
 | `parada_domitila1` `parada_domitila2` `parada_domitila3` `parada_domitila4` `parada_isidro1` `parada_isidro2` `parada_isidro3` `parada_isidro4` `parada_nicasia1` `parada_nicasia2` `parada_nicasia3` `parada_nicasia4` `parada_eustaquio1` `parada_eustaquio2` `parada_eustaquio3` `parada_eustaquio4` `parada_leonor1` `parada_leonor2` `parada_leonor3` `parada_leonor4` | spot de rutina | donde vive cada uno | |
 
+## Mañana Mejora (Cumbres Eternas)
+Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 768…1280, z −2816…−2304. Hace veintitrés años Lázaro subió con un globo sonda y avisó con la lámpara que no mejoraba; Primitivo guardó la señal y leyó al aire «mañana mejora», así que nadie salió a buscarlo. El temporal obedece los partes: sigue clavado a mitad de camino, y el pueblo vive esperando mañana. Veinte criaturas con cuerpo armado en código (`src/enemies/manana/cuerpo_manana.gd`) y golpes `pronostico` (`pronostico.gd`), cada uno con su `fx`: se pinta un frente naranja, cálido, y uno azul, frío, que solos no hacen nada; donde uno pisa al otro cae el golpe. Flag final `parte_de_hoy`, que cambia la charla de los cinco vecinos; `mm3_el_parte_de_hoy` tiene decisión (`verdad` o `nieves`). Sueltas por la región: `anemometro_brincon`, `rana_de_frasco`, `tero_pluviometro`, `oveja_cumulo`, `globo_sonda`, `topo_sinfin`, `saltamontes_esqui`.
+
+| id | tipo | (x,z) | uso |
+|---|---|---|---|
+| `mm_oficina` / `pizarra_parte` / `microfono_serena` | zona / interact ×1 / ×1 | (920,-2358) | la torre barómetro, la sala del parte y la cabina de Serena; `mm3`, `mms2`; `altavoz_pregonero`, `casilla_de_persianas` |
+| `mm_calle` | zona | (978,-2444) | la calle donde todo es para mañana; `mms1`: hierba; `barrilito_fiel`, `osa_estufa` |
+| `mm_terraza` / `instrumento_clavado` | zona / interact ×5 | (810,-2342) | los instrumentos clavados en buen tiempo; `mm1`: 3 `anemometro_brincon`; además `tero_pluviometro` |
+| `mm_fiesta` / `carta_aclare` / `sombrilla_amarilla` | zona / interact ×4 / ×1 | (810,-2456) | la fiesta de bienvenida, servida hace veintitrés años; `mms1`, `mms2`: 2 `cocodrilo_acordeon`; además `pavo_almanaque` |
+| `mm_parada` / `valija_cansada` | zona / interact ×3 | (828,-2588) | la parada del micro a la costa; `mms1`: 4 `paraguas_dado_vuelta`; además `reposera_mordelona` |
+| `mm_globo` / `libreta_lazaro` | zona / interact ×1 | (876,-2690) | la casilla del globo y la nube con forma de perro; `mm2`: 2 `rana_de_frasco`; además `globo_sonda` |
+| `mm_busqueda` / `estaca_soga` | zona / interact ×3 | (996,-2720) | el campamento de la búsqueda que no salió; `mm2`; `carpa_desarmada`, `topo_sinfin` |
+| `mm_ojo` | zona | (1150,-2620) | nueve rayos parados en ronda; `mm3`: 1 `temporal_clavado`; además `saltamontes_esqui` |
+| `mm_pararrayos` | zona | (1200,-2462) | los pararrayos que señalan el ojo; `mm1`; `ciempies_pararrayos`, `oveja_cumulo` |
+| `mm_molinos` / `altavoz_molino` | zona / interact ×4 | (1104,-2492) | los cuatro molinos y la usina; `mm3`, `mms2`: 2 `buzon_lleno`; además `manga_hambrienta` |
+| `abril` `primitivo` `nieves` `bonifacio` `serena` | NPC | `mm_terraza`, `mm_oficina`, `mm_calle`, `mm_parada`, `mm_oficina` | da `mm1`; cierra `mm1`, da `mm2` y puede llevar la decisión; cierra `mm2` y `mm3`, da `mm3`; `mms1`; `mms2` |
+| `parada_abril1` `parada_abril2` `parada_abril3` `parada_abril4` `parada_abril5` `parada_primitivo1` `parada_primitivo2` `parada_primitivo3` `parada_primitivo4` `parada_primitivo5` `parada_nieves1` `parada_nieves2` `parada_nieves3` `parada_nieves4` `parada_nieves5` `parada_bonifacio1` `parada_bonifacio2` `parada_bonifacio3` `parada_bonifacio4` `parada_bonifacio5` `parada_serena1` `parada_serena2` `parada_serena3` `parada_serena4` `parada_serena5` | spot de rutina | donde vive cada uno | |
+
+
 ## Fuego Viejo (Tierras Calcinadas)
 Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 3072…3584, z −512…0. Villa Retama se quemó hace cuarenta y un años sin víctimas; el pueblo se hizo cuartel de bomberos y sale todas las noches a las 3:10 a apagar nada, y cada uno de los cinco vecinos cree en secreto que el incendio fue culpa suya. Fue un rayo. Veinte criaturas con cuerpo armado en código (`src/enemies/fuego_viejo/cuerpo_fuego_viejo.gd`) y golpes `quema` (`quema.gd`), cada uno con su `fx`: lo que ya se quemó no se quema dos veces, así que la primera quema, anaranjada, deja ceniza gris, y la segunda, roja, arde en todos lados menos en la ceniza. Flag final `fuego_extinguido`, que cambia la charla de los cinco vecinos; `fv3_fuego_extinguido` tiene decisión. Sueltas por la región: `dalmata_hollin`, `pajaro_hacha`, `pava_silbadora`, `toscano_olvidado`, `canita_voladora`, `matafuegos_hormiguero`, `brasero_zancudo`.
 
