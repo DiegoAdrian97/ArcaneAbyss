@@ -13,13 +13,13 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Marjal de los Ecos | `marjal` | 2 de 8 |
 | Cordillera de Cristal | `cordillera` | 3 de 8 |
 | Desierto de Cristal | `desierto_cristal` | 3 de 8 |
-| Cumbres Eternas | `cumbres_eternas` | 2 de 8 |
+| Cumbres Eternas | `cumbres_eternas` | 3 de 8 |
 | Pantano de las Almas | `pantano_almas` | 3 de 8 |
 | Archipiélago Celestial | `archipielago` | 2 de 8 |
 | Tierras Calcinadas | `calcinadas` | 3 de 8 |
 | Reino Sumergido | `sumergido` | 3 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 3 de 8 |
-| **Total** | | 30 de 88 |
+| **Total** | | 31 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -45,7 +45,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | El Lavadero de Nubes | Archipiélago Celestial | (12, 26), (13, 26), (12, 27), (13, 27) x −1024…−512, z 3328…3840 | Codex | 2026-12-31 13:45 |
-| Mañana Mejora | Cumbres Eternas | (19, 2), (20, 2), (19, 3), (20, 3) x 768…1280, z −2816…−2304 | Claude | 2026-12-31 13:16 |
 | Mapa y senderos (no es una zona) | todas | ver "Reparto" abajo | Claude y Codex | 2026-12-31 13:50 |
 
 ### Reparto de "Mapa y senderos"
@@ -103,6 +102,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | La Imprenta del Revés | Ciudad de las Agujas | 2026-12-31 | eaa043b5 | sectores (12, 22), (13, 22), (12, 23), (13, 23) x −1024…−512, z 2304…2816, px 410…478, 751…819 |
 | El Faro de las Ballenas | Reino Sumergido | 2026-12-31 | e38901e7 | sectores (5, 24), (6, 24), (5, 25), (6, 25) x −2816…−2304, z 2816…3328, px 171…239, 819…887 |
 | La Cantera de los Violines | Cordillera de Cristal | 2026-12-31 | 2eade2e4 | sectores (21, 16), (22, 16), (21, 17), (22, 17) x 1280…1792, z 768…1280, px 717…785, 546…614 |
+| Mañana Mejora | Cumbres Eternas | 2026-12-31 | 23953330 | bloque (19…20, 2…3), x 768…1280, z −2816…−2304 → px 648…717, 68…137 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -337,3 +337,12 @@ En la Cordillera de Cristal, la montaña copia el primer violín de Amalia hasta
 - Tres misiones encadenadas y dos secundarias. Óscar busca el color del barniz de su padre y Basilia recupera un dedal hecho a medida.
 - Doce lugares, entre ellos el frente de extracción, los secaderos, el torno, la prensa, el puente de cuerdas y el foso del Maestro Tallón.
 - Veinte criaturas con escenas propias y cuarenta ataques. Las cuerdas golpean con más fuerza en el centro. Las de resina pueden aumentar el daño del segundo golpe según lo que se estire la unión.
+
+## Mañana Mejora
+Pueblo de altura de las Cumbres Eternas, bloque de 2 × 2 sectores. La Oficina del Tiempo publica todos los días el mismo parte, «mañana mejora», y el temporal obedece: hace veintitrés años que está clavado en el mismo sitio. Aquel día Lázaro subió con un globo sonda y avisó con la lámpara que no mejoraba; Primitivo recibió la señal, leyó en voz alta lo contrario y nadie salió a buscarlo. El pueblo vive con todo listo para cuando aclare. Al final se decide quién firma el parte de hoy, y ese ya no miente.
+
+- Lugares: la Oficina del Tiempo, la Calle de Mañana, la Terraza de los Instrumentos, la Fiesta de las Seis, la Parada de Mañana, la Casilla del Globo, la Búsqueda que No Salió, el Ojo del Temporal, el Bosque de Pararrayos, los Molinos de Mañana.
+- Vecinos: Abril, Primitivo, Nieves, Bonifacio y Serena.
+- Misiones: `mm1_buen_tiempo`, `mm2_la_busqueda`, `mm3_el_parte_de_hoy` (cadena, con decisión) y `mms1_treinta_y_nueve_sombrillas`, `mms2_para_cuando_aclare`.
+- Mecánica: el pronóstico. Cada golpe avisa con un frente cálido, naranja, y uno frío, azul. Solos no hacen nada: el golpe cae donde se pisan.
+- Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: altavoz pregonero, anemómetro brincón, barrilito fiel, buzón lleno, carpa desarmada, casilla de persianas, ciempiés pararrayos, cocodrilo acordeón, globo sonda, manga hambrienta, osa estufa, oveja cúmulo, paraguas dado vuelta, pavo almanaque, rana de frasco, reposera mordelona, saltamontes de esquí, temporal clavado (jefe), tero pluviómetro, topo sinfín.
