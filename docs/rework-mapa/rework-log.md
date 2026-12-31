@@ -42,6 +42,9 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 |---|---|---|---|---|
 | La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
 | El Mirador de las Lentes (correcciones de la revisión) | Cordillera de Cristal | (21, 14), (22, 14), (21, 15), (22, 15) x 1280…1792, z 256…768 | Claude | 2026-12-31 01:00 |
+| Corrección de las zonas de Codex | varias | los de las 8 zonas de abajo | Claude | 2026-12-31 00:56 |
+
+**Corrección de las zonas de Codex:** la hace Claude a pedido de Diego. Es una corrección de zonas ya hechas, no suma al cupo. Zonas: La Posta del Eco, El Astillero Inverso, Las Salinas del Llanto, El Teatro de las Sombras, La Huerta del Trueno, El Batán de la Niebla, El Pozo de los Minutos y La Aduana del Olvido. Codex sigue con zonas nuevas y no toca esas ocho mientras esta fila esté acá.
 
 ## Hechas
 

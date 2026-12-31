@@ -24,6 +24,16 @@ Rige desde ahora para toda zona nueva o ampliada. Referencia de cantidad de cont
 
 Una zona que no llega al mínimo no pasa a "Hechas". Para ampliar una zona tuya que ya está en "Hechas", reservala igual en "En curso" (regla 2); su fila de "Hechas" queda como está hasta que termines.
 
+### Calidad de cada zona
+
+Requisitos para toda zona nueva, de Codex o de Claude. Una zona que no los cumple no pasa a "Hechas".
+
+- **Construcciones apoyadas:** en `src/world/build/region_kit.gd`, `box`, `block`, `solid` y `cylinder` reciben la altura de la **base** de la pieza, no la del centro. No les pases `alto / 2`: la pieza queda en el aire. Paredes, columnas y colisiones van apoyadas en el piso, y los techos sobre las paredes.
+- **Enemigos:** movimientos y gestos de ataque propios por especie, no uno compartido por toda la zona. Ataques realmente distintos entre sí, no la misma función con otros números. Modelos con detalle.
+- **Lugares:** variá la distribución y la orientación de un lugar a otro. Poné grupos de 2 a 4 enemigos, no uno de cada uno. Algunas especies tienen que aparecer también sueltas por la región (`GENTE` en `src/world/mundo/lugares.gd` y `data/region/`).
+- **Misiones:** variá objetivos y cantidades. No siempre llegar, matar 1, tocar 1 y volver.
+- **Vecinos:** respuestas propias del jugador en cada charla, rutinas con actividades y diálogos que cambien al terminar la historia, leyendo las marcas que la zona guarda.
+
 ### Tamaño de la zona
 
 Rige para las zonas que se reserven desde ahora. Las hechas y las que ya están en curso no cambian.
