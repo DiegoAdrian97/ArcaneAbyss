@@ -70,7 +70,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | Los Señuelos | Marjal de los Ecos | 2026-12-31 | 6551c0ee | bloque (10…11, 16…17), x −1536…−1024, z 768…1280 → px 341…410, 546…614 |
 | El Hielo Prometido | Cordillera de Cristal | 2026-12-31 | 7db42f2f | bloque (19…20, 16…17), x 768…1280, z 768…1280 → px 648…717, 546…614 |
 | La Corona de Escoria | Tierras Calcinadas | 2026-12-31 | ccd8a136 | sectores (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560, px 990…1058, 34…102 |
-| La Andariega | Desierto de Cristal | 2026-12-31 | 489c9f89 · corrección b6ad21d6 | bloque (24…25, 17…18), x 2048…2560, z 1024…1536 → px 819…887, 580…648 |
+| La Andariega | Desierto de Cristal | 2026-12-31 | 489c9f86 · corrección b6ad21d6 | bloque (24…25, 17…18), x 2048…2560, z 1024…1536 → px 819…887, 580…648 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
