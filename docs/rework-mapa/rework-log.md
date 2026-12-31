@@ -8,7 +8,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 
 | región | id | hechas |
 |---|---|---|
-| Valle de Ceniza | `valle` | 1 de 8 |
+| Valle de Ceniza | `valle` | 2 de 8 |
 | Ciudad de las Agujas | `ciudad` | 1 de 8 |
 | Marjal de los Ecos | `marjal` | 1 de 8 |
 | Cordillera de Cristal | `cordillera` | 1 de 8 |
@@ -19,7 +19,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Tierras Calcinadas | `calcinadas` | 1 de 8 |
 | Reino Sumergido | `sumergido` | 1 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 2 de 8 |
-| **Total** | | 15 de 88 |
+| **Total** | | 16 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -32,7 +32,7 @@ Una por región, dentro de las 8 de cada una. Estado: libre, en curso o hecha. R
 | Desierto de Cristal | ciudad amurallada (la única ciudad) | | libre | |
 | Reino Sumergido | palacio hundido en ruinas | | libre | |
 | Archipiélago Celestial | fortaleza en varias islas con puentes | | libre | |
-| Valle de Ceniza | castillo sobre una loma | El Castillo sin Blasón | en curso | Claude |
+| Valle de Ceniza | castillo sobre una loma | El Castillo sin Blasón | hecha | Claude |
 
 ## En curso
 
@@ -41,7 +41,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
-| El Castillo sin Blasón | Valle de Ceniza | (9, 8), (10, 8), (9, 9), (10, 9) x −1792…−1280, z −1280…−768 | Claude | 2026-12-31 03:09 |
 
 ## Hechas
 
@@ -64,6 +63,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | El Mirador de las Lentes | Cordillera de Cristal | 2026-12-31 | 18c969b | bloque (21…22, 14…15), x 1280…1792, z 256…768 → px 715…787, 476…548 |
 | La Aduana del Olvido | Dimensión del Vacío | 2026-12-31 | 6de6677 · corrección 04d1fec | sectores (21, 26), (22, 26), (21, 27), (22, 27) x 1280…1792, z 3328…3840, px 717…785, 887…956 |
 | El Contrafuerte | Cumbres Eternas | 2026-12-31 | 10c82ff | bloque (7…8, 1…2), x −2304…−1792, z −3072…−2560 → px 239…307, 34…102 |
+| El Castillo sin Blasón | Valle de Ceniza | 2026-12-31 | 0052958 | bloque (9…10, 8…9), x −1792…−1280, z −1280…−768 → px 307…375, 273…341 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -173,3 +173,11 @@ Fortaleza de las Cumbres Eternas, bloque de 2 × 2 sectores en la punta norte. E
 - Vecinos: Capitana Griselda, Sargento Casto (el del plomo), Leopoldo (ranchero), Ciriaco (recluta), Práxedes (la del archivo).
 - Misiones: `co1_puntales`, `co2_santo_y_sena`, `co3_relevo` (cadena) y `cos1_rancho`, `cos2_botas`.
 - Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: andamio suelto, arco andante, ariete escarabajo, ballesta zancuda, botas huérfanas, caracol de garita, centinela sin relevo, el que empuja de adentro, estandarte hecho jirones, gallo de diana, gárgola de desagüe, gato mecánico, hombro de cantera, mariscal del pedestal, marmita brava, mula de canto rodado, murciélago de cerrojo, plomada viva, quirquincho de cañón, tambor de órdenes.
+
+## El Castillo sin Blasón
+Fortaleza del Valle de Ceniza, bloque de 2 × 2 sectores: un castillo sobre una loma, con planta de escudo, patio y tres casas afuera. A la condesa Urraca le devolvieron de la guerra el escudo sin una marca, y a su hijo Íñigo no. Esa noche mandó a Gertrudis a picar todos los blasones del castillo, y las figuras talladas, sin campo donde estar, bajaron por la escalera y se soltaron por el valle. En la lápida del hijo, Urraca había escrito que ojalá le hubieran dado un escudo vacío. En el patio hay uno dibujado en el piso: al final se elige si queda libre para que entre el que quiera o si se pinta con los oficios de la gente.
+
+- Lugares (a más de 100 m entre sí): el castillo, con adarve transitable, salón, patio y casas de puertas afuera; la liza; la cantería con los escudos picados; la tumba de Íñigo; las tinas de los cinco esmaltes; el yelmo caído; la halconera; el estanque de los cisnes; la encina.
+- Vecinos: Condesa Urraca, Fadrique (rey de armas), Gertrudis (cantera), Nuño (caballerizo), Jimena (la de las tinas).
+- Misiones: `bl1_sin_campo`, `bl2_el_cincel`, `bl3_un_campo` (cadena, con decisión) y `bls1_cinco_tinas`, `bls2_la_yegua`.
+- Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: águila de dos cabezas, árbol arrancado, avestruz de la herradura, bicha coronada, brazo armado, cisne encadenado, creciente volteado, delfín ondeado, grifo tenante, guiverno anudado, jabalí de defensa, león rampante, lis errante, mirleta sembrada, oso del collarín, pantera jironada, sol figurado, torre donjonada, unicornio de barda, yelmo de lambrequines.
