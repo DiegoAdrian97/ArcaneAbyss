@@ -249,6 +249,11 @@ static func armar(d: MundoData, k: Vector2i) -> Sector:
 		aves_ir.name = "Fauna"
 		aves_ir.flocks = PackedVector2Array([Vector2(-832 - c.x, 2496 - c.z), Vector2(-851 - c.x, 2492 - c.z)])
 		s.add_child(aves_ir)
+	elif here.any(func(p: Dictionary) -> bool: return p.t == "fb_faro"):
+		var aves_fb := Fauna.new()
+		aves_fb.name = "Fauna"
+		aves_fb.flocks = PackedVector2Array([Vector2(-2624 - c.x, 3008 - c.z), Vector2(-2611 - c.x, 3018 - c.z)])
+		s.add_child(aves_fb)
 	var veg := Vegetation.new()
 	veg.name = "Vegetation"
 	veg.data = _flora(d, t, k, c, kit)

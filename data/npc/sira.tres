@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"sumergido"
+dialogue = &"dlg_sira"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "fb_sira1"}, {"anim": "sit", "hour": 10, "point": "fb_sira2"}, {"anim": "work", "hour": 16, "point": "fb_sira1"}, {"anim": "idle", "hour": 22, "point": "fb_sira2"}])
+greetings = {1: ["Escuchá. La misma ballena llama desde los dos lados del faro."], "extra": [{"conditions": [{"type": "flag", "id": "canal_abierto", "value": true}], "lines": ["La cría ya toma aire al mismo tiempo que la madre."]}]}
+aspecto = {
+&"barba": &"",
+&"canas": 0.15,
+&"cara": &"amina",
+&"color": &"negro",
+&"pelo": &"pelo_coleta",
+&"sombrero": false
+}
+id = &"sira"
+display_name = "Sira la oyente"

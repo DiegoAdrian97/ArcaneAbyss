@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="fb_cabo_soga"]
+script = ExtResource("2_paso")
+id = &"soga"
+text = "Retirá una cuerda nueva"
+type = &"interact"
+target = &"fb_soga"
+marker = &"fb_cabos"
+
+[sub_resource type="Resource" id="fb_cabo_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá dos ratas de boya"
+count = 2
+type = &"kill"
+target = &"rata_boya"
+marker = &"fb_boyas"
+
+[sub_resource type="Resource" id="fb_cabo_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Aflojá el cabo de la boya"
+type = &"interact"
+target = &"accion_fb_cabo"
+marker = &"fb_boyas"
+
+[sub_resource type="Resource" id="fb_cabo_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Mateo"
+type = &"interact"
+target = &"charla_fb_mateo"
+marker = &"mateo"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"mateo"
+region = &"sumergido"
+level = 79
+steps = Array[ExtResource("2_paso")]([SubResource("fb_cabo_soga"), SubResource("fb_cabo_guardia"), SubResource("fb_cabo_oficio"), SubResource("fb_cabo_volver")])
+rewards = {"xp": 25300, "resources": {"oro": 2108}}
+prerequisites = Array[StringName]([&"fb_oido"])
+id = &"fb_cabo"
+display_name = "La séptima vuelta"
+description = "Buscá el cabo de repuesto al norte. Despejá dos ratas en la boya del nordeste y aflojá el nudo que está debajo del agua."

@@ -696,3 +696,31 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 768…1280, z 768…1280.
 | `ir_signo` | interacción | Caja de los Signos | Sacá la coma |
 | `ir_cierre` | zona | (-832,2624) | Campanario del Reparto · campana_cierre |
 | `ir_tocar` | interacción | Campanario del Reparto | Tirá de la soga |
+
+## El Faro de las Ballenas (Reino Sumergido)
+
+| ID | Tipo | (x,z) | Uso |
+|---|---|---|---|
+| `fb_oido` | zona | (-2752,3008) | Escucha del Oeste · arenque_badajo, vieira_oido, caracola_fuelle |
+| `fb_boyas` | zona | (-2496,2880) | Boya de los Tres Nudos · rata_boya, pulpo_morse, sierra_quilla |
+| `fb_varadero` | zona | (-2368,3136) | Varadero del Silbato · buzo_campana, patron_varadero, tiburon_remache |
+| `fb_socorro` | zona | (-2752,3264) | Caseta de Socorro · gaviota_naufragio, barril_andante |
+| `fb_faro` | zona | (-2624,3008) | El Faro de las Ballenas ·  |
+| `sira` | vecino | El Faro de las Ballenas | `fb_sira1`, `fb_sira2`, `fb_oido`, `accion_fb_oido`, `charla_fb_sira` |
+| `mateo` | vecino | El Faro de las Ballenas | `fb_mateo1`, `fb_mateo2`, `fb_cabo`, `accion_fb_cabo`, `charla_fb_mateo` |
+| `noemi` | vecino | El Faro de las Ballenas | `fb_noemi1`, `fb_noemi2`, `fb_rumbo`, `accion_fb_rumbo`, `charla_fb_noemi` |
+| `raul` | vecino | El Faro de las Ballenas | `fb_raul1`, `fb_raul2`, `fb_caja`, `accion_fb_caja`, `charla_fb_raul` |
+| `ema` | vecino | El Faro de las Ballenas | `fb_ema1`, `fb_ema2`, `fb_boton`, `accion_fb_boton`, `charla_fb_ema` |
+| `fb_coral` | zona | (-2496,3264) | Jardín de Botones · anemona_coralina, caballito_marfil |
+| `fb_cabos` | zona | (-2624,2880) | Cordelería del Estrecho · langosta_cuerda, manta_aceite |
+| `fb_soga` | interacción | Cordelería del Estrecho | Desenrollá un cabo |
+| `fb_carta` | zona | (-2624,3136) | Mesa de Derrotas · estrella_piloto |
+| `fb_mapa` | interacción | Mesa de Derrotas | Trazá la ruta |
+| `fb_luz` | zona | (-2752,3136) | Almacén de Mechas · pez_candela |
+| `fb_mecha` | interacción | Almacén de Mechas | Tomá la última mecha |
+| `fb_tono` | zona | (-2496,3008) | Afinador de Bajamar · medusa_diapason |
+| `fb_afinar` | interacción | Afinador de Bajamar | Afiná la bocina |
+| `fb_vela` | zona | (-2368,3264) | Dique de Nácar · ostra_velero |
+| `fb_nacar` | interacción | Dique de Nácar | Probá el botón |
+| `fb_timon` | zona | (-2624,3264) | Muelle del Regreso · cangrejo_timon |
+| `fb_carta` | interacción | Muelle del Regreso | Dejá tu respuesta |

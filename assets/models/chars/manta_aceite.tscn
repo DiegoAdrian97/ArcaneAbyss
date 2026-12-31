@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/faro/fauna.gd" id="1"]
+
+[node name="manta_aceite" type="Node3D"]
+script = ExtResource("1")
+especie = &"manta_aceite"
+altura = 1.49
+pulso = 2.21
+paso = [["iz", Vector3(0.0, 0.0, -28.0), 0.0, 1], ["de", Vector3(0.0, 0.0, 28.0), 0.125, 1], ["cola", Vector3(23.0, 0.0, 0.0), 0.25, 1], ["pecho", Vector3(8.0, 0.0, 0.0), 0.375, 1]]
+poses = [{"pecho": Vector3(0.0, 0.0, -54.0)}, {"pecho": Vector3(0.0, 0.0, 68.0), "iz": Vector3(0.0, 48.0, 0.0)}, {"cola": Vector3(-67.0, 0.0, 0.0), "pecho": Vector3(27.0, 0.0, 0.0)}, {"pecho": Vector3(-17.0, 0.0, 164.0)}]
+partes = Array[Dictionary]([
+{"padre":"pecho", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.372], "mat":"fondo"},
+{"padre":"iz", "pos":Vector3(-0.320,0.070,0.000), "rot":Vector3(0,-9,11), "forma":"caja", "tam":[0.22, 0.117, 1.13], "mat":"fondo"},
+{"padre":"de", "pos":Vector3(0.320,0.070,0.000), "rot":Vector3(0,9,-11), "forma":"caja", "tam":[0.22, 0.117, 1.13], "mat":"fondo"},
+{"padre":"iz", "pos":Vector3(-0.320,0.225,-0.220), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.037], "mat":"azul"},
+{"padre":"de", "pos":Vector3(0.320,0.225,-0.220), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.037], "mat":"azul"},
+{"padre":"iz", "pos":Vector3(-0.470,0.053,0.000), "rot":Vector3(0,-9,11), "forma":"caja", "tam":[0.22, 0.117, 0.9909999999999999], "mat":"fondo"},
+{"padre":"de", "pos":Vector3(0.470,0.053,0.000), "rot":Vector3(0,9,-11), "forma":"caja", "tam":[0.22, 0.117, 0.9909999999999999], "mat":"fondo"},
+{"padre":"iz", "pos":Vector3(-0.470,0.208,-0.186), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.037], "mat":"azul"},
+{"padre":"de", "pos":Vector3(0.470,0.208,-0.186), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.037], "mat":"azul"},
+{"padre":"iz", "pos":Vector3(-0.620,0.009,0.000), "rot":Vector3(0,-9,11), "forma":"caja", "tam":[0.22, 0.117, 0.8519999999999999], "mat":"fondo"},
+{"padre":"de", "pos":Vector3(0.620,0.009,0.000), "rot":Vector3(0,9,-11), "forma":"caja", "tam":[0.22, 0.117, 0.8519999999999999], "mat":"fondo"},
+{"padre":"iz", "pos":Vector3(-0.620,0.164,-0.152), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.037], "mat":"azul"},
+{"padre":"de", "pos":Vector3(0.620,0.164,-0.152), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.037], "mat":"azul"},
+{"padre":"iz", "pos":Vector3(-0.770,-0.039,0.000), "rot":Vector3(0,-9,11), "forma":"caja", "tam":[0.22, 0.117, 0.7129999999999999], "mat":"fondo"},
+{"padre":"de", "pos":Vector3(0.770,-0.039,0.000), "rot":Vector3(0,9,-11), "forma":"caja", "tam":[0.22, 0.117, 0.7129999999999999], "mat":"fondo"},
+{"padre":"iz", "pos":Vector3(-0.770,0.116,-0.118), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.037], "mat":"azul"},
+{"padre":"de", "pos":Vector3(0.770,0.116,-0.118), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.037], "mat":"azul"},
+{"padre":"iz", "pos":Vector3(-0.920,-0.068,0.000), "rot":Vector3(0,-9,11), "forma":"caja", "tam":[0.22, 0.117, 0.5739999999999998], "mat":"fondo"},
+{"padre":"de", "pos":Vector3(0.920,-0.068,0.000), "rot":Vector3(0,9,-11), "forma":"caja", "tam":[0.22, 0.117, 0.5739999999999998], "mat":"fondo"},
+{"padre":"iz", "pos":Vector3(-0.920,0.087,-0.084), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.037], "mat":"azul"},
+{"padre":"de", "pos":Vector3(0.920,0.087,-0.084), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.037], "mat":"azul"},
+{"padre":"iz", "pos":Vector3(-1.070,-0.063,0.000), "rot":Vector3(0,-9,11), "forma":"caja", "tam":[0.22, 0.117, 0.43499999999999983], "mat":"fondo"},
+{"padre":"de", "pos":Vector3(1.070,-0.063,0.000), "rot":Vector3(0,9,-11), "forma":"caja", "tam":[0.22, 0.117, 0.43499999999999983], "mat":"fondo"},
+{"padre":"iz", "pos":Vector3(-1.070,0.092,-0.050), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.037], "mat":"azul"},
+{"padre":"de", "pos":Vector3(1.070,0.092,-0.050), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.037], "mat":"azul"},
+{"padre":"iz", "pos":Vector3(-1.220,-0.027,0.000), "rot":Vector3(0,-9,11), "forma":"caja", "tam":[0.22, 0.117, 0.2959999999999998], "mat":"alga"},
+{"padre":"de", "pos":Vector3(1.220,-0.027,0.000), "rot":Vector3(0,9,-11), "forma":"caja", "tam":[0.22, 0.117, 0.2959999999999998], "mat":"alga"},
+{"padre":"iz", "pos":Vector3(-1.220,0.128,-0.016), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.037], "mat":"azul"},
+{"padre":"de", "pos":Vector3(1.220,0.128,-0.016), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.037], "mat":"azul"},
+{"padre":"testa", "pos":Vector3(-0.190,0.042,-0.380), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.063], "mat":"fondo"},
+{"padre":"testa", "pos":Vector3(0.190,0.042,-0.380), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.063], "mat":"fondo"},
+{"padre":"testa", "pos":Vector3(-0.190,0.042,-0.431), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.032760000000000004], "mat":"azul"},
+{"padre":"testa", "pos":Vector3(0.190,0.042,-0.431), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.032760000000000004], "mat":"azul"},
+{"padre":"cola", "pos":Vector3(0.000,0.000,1.060), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.046, 0.041, 1.73], "mat":"fondo"},
+{"padre":"cola", "pos":Vector3(0.000,0.000,1.860), "rot":Vector3(90,0,0), "forma":"cono", "tam":[0.07, 0.008, 0.48, 8], "mat":"coral"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.49, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.49, 0)

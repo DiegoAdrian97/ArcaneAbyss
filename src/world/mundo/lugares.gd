@@ -35,7 +35,7 @@ const GENTE := {&"valle": ["taladro_miel", "zangano_ciego", "topillo_mecha", "ur
 		"libelula_cirio", "sapo_vejiga", "anguila_lodo", "tejedor_juncos", "globo_rencoroso", "caballito_desbocado", "zancudo_feria", "sapo_tejero", "guirnalda_viva", "copo_pegajoso", "payaso_resorte"],
 	&"archipielago": ["velero_nubes", "velero_nubes", "espectro", "hechicero", "guardian_musgo", "rabanito_rayo", "abeja_cobre", "nube_semilla", "lima_rodante", "veleta_loca", "grulla_escritura", "hormiga_mudanza", "perro_tironeado", "murcielago_paraguas", "mojon_caminante", "caballo_carretilla"],
 	&"calcinadas": ["sabueso_magma", "toro_ceniza", "esbirro_oseo", "hechicero", "pulga_ascua", "zorro_tizne", "salamandra_mecha", "carbonizado", "grillo_sonda", "perro_pumita", "caracol_toba", "cometa_carbon", "cabra_pirita", "buitre_yesca", "raya_termica", "dalmata_hollin", "pajaro_hacha", "pava_silbadora", "toscano_olvidado", "canita_voladora", "matafuegos_hormiguero", "brasero_zancudo"],
-	&"sumergido": ["oraculo_arrecife", "oraculo_arrecife", "espectro_pantano", "guardian_pantano", "esbirro_oseo_pantano", "salamanquesa_azul", "salamanquesa_azul", "rastrillo_ciego", "rastrillo_ciego", "ermitanio_dedal", "ermitanio_dedal", "pez_lagrima", "pez_lagrima", "pez_abanico", "pez_abanico", "copa_anemona", "globo_polvera", "globo_polvera", "raya_alfombra", "medusa_mirinaque"],
+	&"sumergido": ["vieira_oido", "caracola_fuelle", "rata_boya", "gaviota_naufragio", "caballito_marfil", "estrella_piloto", "ostra_velero", "oraculo_arrecife", "oraculo_arrecife", "espectro_pantano", "guardian_pantano", "esbirro_oseo_pantano", "salamanquesa_azul", "salamanquesa_azul", "rastrillo_ciego", "rastrillo_ciego", "ermitanio_dedal", "ermitanio_dedal", "pez_lagrima", "pez_lagrima", "pez_abanico", "pez_abanico", "copa_anemona", "globo_polvera", "globo_polvera", "raya_alfombra", "medusa_mirinaque"],
 	&"dimension_vacio": ["fractura_viva", "fractura_viva", "acechador_vacio", "espectro_vacio", "invocador_vacio", "guardian_vacio", "gaviota_clavos", "sierra_sorda", "grillete_gemelo", "buzo_seco", "farol_abismal", "pasaporte_alado", "valija_viuda", "candado_sordo", "farol_ausentes", "torniquete_vivo",
 		"chancha_alcancia", "vizcacha_cuevera", "picaflor_sacabocado", "brocal_errante", "lamprea_flotante", "manzana_agusanada", "tucan_podador"]}
 ## Color de las luces de cada zona.
@@ -18287,3 +18287,247 @@ func ir_cierre() -> void:
 	brillo(0, -3, 2.5, 2, 8)
 	marca("ir_tocar", "ir_tocar", "herramientas", "Tirá de la soga", 0, -3, "La nueva edición sale a la calle.")
 	zona_mision("ir_cierre", "Campanario del Reparto", 17)
+
+# El Faro de las Ballenas. La linterna se arma al entrar en el árbol para
+# que la decisión se pueda leer también al volver de otro sector.
+func _linterna_fb() -> void:
+	var torre := Node3D.new()
+	for i in 5:
+		var radio := 4.6-i*0.5
+		var h := 4.0*i
+		torre.add_child(kit.cylinder(radio,radio-0.5,4,"revoque" if i%2 else "ladrillo_oscuro",Vector3.UP*h,24),true)
+		torre.add_child(kit.cylinder(radio+0.12,radio+0.12,0.18,"hierro",Vector3.UP*h,24),true)
+		torre.add_child(kit.solid(Vector3.ONE*0.01+Vector3(radio*1.64,4,radio*1.64),Vector3.UP*h),true)
+		for j in 4:
+			var a := j*PI/2
+			var ventana := kit.box(Vector3(0.81,1.4,0.29),"cristal",Vector3(sin(a)*(radio-0.2),h+1.3,cos(a)*(radio-0.2)))
+			ventana.rotation.y = a
+			torre.add_child(ventana,true)
+	torre.add_child(kit.cylinder(4.2,4.2,0.65,"piedra_rustica",Vector3.UP*20,24),true)
+	for i in 16:
+		var a := TAU*i/16
+		var dir := Vector3(sin(a),0,cos(a))
+		torre.add_child(kit.box(Vector3(0.14,1.25,0.14),"hierro",dir*3.94+Vector3.UP*20.65),true)
+		if i%2==0:
+			torre.add_child(kit.box(Vector3(0.19,4.5,0.19),"hierro",dir*2.3+Vector3.UP*20.65),true)
+	torre.add_child(kit.cylinder(3.3,0.2,3.6,"hierro",Vector3.UP*25.15,16),true)
+	torre.add_child(kit.cylinder(0.1,0.1,3,"madera_viga",Vector3.UP*28.75,8),true)
+	torre.add_child(kit.box(Vector3(2.7,1.2,0.06),"tela",Vector3(1.35,30.5,0)),true)
+	var senal := preload("res://src/world/build/senal_ballenas.gd").new()
+	senal.position = Vector3.UP*22.9
+	torre.add_child(senal,true)
+	kit.add(root,torre,x,z-10,0,0,"Faro")
+
+func _trompa_fb(dx: float, dz: float, ang: float, largo: float) -> void:
+	var n := Node3D.new()
+	n.add_child(kit.block(Vector3(1.4,0.65,1.5),"piedra_rustica"),true)
+	n.add_child(kit.cylinder(0.39,0.32,2.05,"hierro",Vector3.UP*0.65),true)
+	var cuerno := kit.cylinder(0.26,1.2,largo,"hierro",Vector3.UP*2.65,16)
+	cuerno.rotation.x = PI/2
+	n.add_child(cuerno,true)
+	var boca := kit.cylinder(1.26,1.26,0.17,"madera_viga",Vector3(0,2.65,largo),16)
+	boca.rotation.x = PI/2
+	n.add_child(boca,true)
+	var p := _en(dx,dz)
+	kit.add(root,n,p.x,p.y,ang-giro,0,"Trompa")
+
+func _taller_fb(dx: float, dz: float, ang: float, vela := false) -> void:
+	var n := Node3D.new()
+	for lado: float in [-1,1]:
+		for v: float in [-1,1]:
+			n.add_child(kit.block(Vector3(0.29,4.2,0.29),"madera_viga",Vector3(lado*3,0,v*2)),true)
+		n.add_child(kit.box(Vector3(6.5,0.3,0.31),"madera_viga",Vector3(0,4.2,lado*2)),true)
+	n.add_child(kit.block(Vector3(7.1,0.2,5.2),"madera_tabla",Vector3.UP*4.5),true)
+	if vela:
+		for i in 5:
+			n.add_child(kit.box(Vector3(1.12,3.6-0.48*i,0.09),"tela",Vector3(i*1.1-2.2,0.6+0.48*i,-2)),true)
+	else:
+		for i in 7:
+			n.add_child(kit.box(Vector3(6,0.56,0.18),"madera_tabla",Vector3(0,i*0.6,-2)),true)
+		n.add_child(kit.solid(Vector3(6,4.2,0.18),Vector3(0,0,-2)),true)
+		n.add_child(kit.block(Vector3(4.3,0.93,1.3),"madera_tabla",Vector3(0,0,0.24)),true)
+	var p := _en(dx,dz)
+	kit.add(root,n,p.x,p.y,ang-giro,0,"Taller")
+
+func _boya_fb(dx: float, dz: float, alto: float) -> void:
+	var n := Node3D.new()
+	n.add_child(kit.cylinder(0.94,0.7,0.81,"madera_tabla",Vector3.ZERO,12),true)
+	n.add_child(kit.solid(Vector3(1.4,0.81,1.4)),true)
+	n.add_child(kit.cylinder(0.14,0.14,alto,"hierro",Vector3.UP*0.81,8),true)
+	for i in 3:
+		n.add_child(kit.cylinder(0.44,0.44,0.18,"revoque",Vector3.UP*(0.81+alto-0.4*i),10),true)
+	n.add_child(kit.cylinder(0.23,0.18,0.42,"cristal",Vector3.UP*(alto+0.99),8),true)
+	var p := _en(dx,dz)
+	kit.add(root,n,p.x,p.y,0,0,"Boya")
+
+func fb_oido() -> void:
+	giro = 0.82
+	for i in 3:
+		_trompa_fb(i*5-5,-5,PI+(i-1)*0.72,3.2+i)
+	_taller_fb(-9,1,1.2,true)
+	inscripcion("letrero", 3, 2, "Escucha del Oeste", "Contá el silencio entre dos soplos.")
+	manada("fb_arenque_badajo", ["arenque_badajo"], 3, -7, 6, 3.5)
+	manada("fb_vieira_oido", ["vieira_oido"], 2, 7, 7, 3.5)
+	manada("fb_caracola_fuelle", ["caracola_fuelle"], 2, 11, 1, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_fb_oido", "accion_fb_oido", "herramientas", "Apoyá la oreja en el tubo", 0, -2, "Seis notas y el golpe sordo de una cadena.")
+	zona_mision("fb_oido", "Escucha del Oeste", 17)
+
+func fb_boyas() -> void:
+	giro = -0.36
+	_boya_fb(0,-4,4.7)
+	for i in range(1,6):
+		_boya_fb(sin(i*1.1)*8,-cos(i*1.1)*8,2+i*0.4)
+	inscripcion("letrero", 3, 2, "Boya de los Tres Nudos", "Siete vueltas para atar un engaño.")
+	manada("fb_rata_boya", ["rata_boya"], 3, -9, 6, 3.5)
+	manada("fb_pulpo_morse", ["pulpo_morse"], 2, 6, 8, 3.5)
+	manada("fb_sierra_quilla", ["sierra_quilla"], 3, 11, -1, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_fb_cabo", "accion_fb_cabo", "herramientas", "Aflojá el cabo de la boya", 0, -2, "La boya deja de cantar. La cadena tira hacia el varadero.")
+	zona_mision("fb_boyas", "Boya de los Tres Nudos", 17)
+
+func fb_varadero() -> void:
+	giro = -0.91
+	_trompa_fb(0,-5,PI,7.2)
+	for lado: float in [-1,1]:
+		_taller_fb(lado*8,-6,-lado*PI/3,true)
+		pon("barca",lado*10,2,-lado*0.4,1.15)
+		_boya_fb(lado*4,-4,5)
+	inscripcion("letrero", 3, 2, "Varadero del Silbato", "Prohibido devolver las crías al canal sin permiso del patrón.")
+	manada("fb_buzo_campana", ["buzo_campana"], 2, -5, 3, 3.5)
+	manada("fb_patron_varadero", ["patron_varadero", "buzo_campana"], 2, 0, 1, 3.5)
+	manada("fb_tiburon_remache", ["tiburon_remache"], 2, 5, 3, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_fb_rumbo", "accion_fb_rumbo", "herramientas", "Retirá la lengüeta del silbato", 0, -2, "La lengüeta tiene seis muescas y el nombre de una ballena.")
+	zona_mision("fb_varadero", "Varadero del Silbato", 17)
+
+func fb_socorro() -> void:
+	giro = 0.44
+	_taller_fb(0,-5,0)
+	pon("barca",7,-4,1.5)
+	farol(-5,-4)
+	inscripcion("letrero", 3, 2, "Caseta de Socorro", "Las instrucciones se leen una vez a flote.")
+	manada("fb_gaviota_naufragio", ["gaviota_naufragio"], 4, -8, 7, 3.5)
+	manada("fb_barril_andante", ["barril_andante"], 2, 6, 6, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_fb_caja", "accion_fb_caja", "herramientas", "Leé el fondo de la caja", 0, -2, "La letra inclinada sigue legible bajo la brea.")
+	zona_mision("fb_socorro", "Caseta de Socorro", 17)
+
+func fb_faro() -> void:
+	giro = 0.0
+	_linterna_fb()
+	for lado: float in [-1,1]:
+		_taller_fb(lado*12,0,-lado*PI/2)
+		_trompa_fb(lado*7,8,lado*0.57,4.3)
+		_boya_fb(lado*5,-5,3)
+	inscripcion("senales", -3, 1, "Libro de guardia", "Tres destellos azules para las crías. Ámbar continuo para el paso de los barcos.")
+	inscripcion("letrero", 3, 2, "El Faro de las Ballenas", "Las dos costas comparten un solo depósito de aceite.")
+	_punto("fb_sira1", -6, 6)
+	_punto("fb_sira2", -8, 2)
+	_vecino("sira", -6, 6)
+	_punto("fb_mateo1", 7, 5)
+	_punto("fb_mateo2", 5, 2)
+	_vecino("mateo", 7, 5)
+	_punto("fb_noemi1", 0, -4)
+	_punto("fb_noemi2", -3, -2)
+	_vecino("noemi", 0, -4)
+	_punto("fb_raul1", -8, -2)
+	_punto("fb_raul2", -4, 4)
+	_vecino("raul", -8, -2)
+	_punto("fb_ema1", 9, 0)
+	_punto("fb_ema2", 2, 6)
+	_vecino("ema", 9, 0)
+	zona_mision("fb_faro", "El Faro de las Ballenas", 22)
+
+func fb_coral() -> void:
+	giro = 1.7
+	for i in 5:
+		planta("juncos",i*2-4,-5,1.5)
+		_boya_fb(i*2-4,-7,1.3+0.3*i)
+	pon("barca",6,-4,0.4,0.74)
+	inscripcion("letrero", 3, 2, "Jardín de Botones", "Un botón por cada marinero que vuelva.")
+	manada("fb_anemona_coralina", ["anemona_coralina"], 3, -7, 6, 3.5)
+	manada("fb_caballito_marfil", ["caballito_marfil"], 2, 9, 2, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_fb_boton", "accion_fb_boton", "herramientas", "Buscá el botón tallado", 0, -2, "Hay una casita diminuta grabada en el reverso.")
+	zona_mision("fb_coral", "Jardín de Botones", 17)
+
+func fb_cabos() -> void:
+	giro = -0.16
+	for i in 3:
+		_taller_fb(-6+i*6,-6,0.45,true)
+	_boya_fb(1,-4,2)
+	inscripcion("letrero", 3, 2, "Cordelería del Estrecho", "No mezclar cabos de amarre con líneas de escucha.")
+	manada("fb_langosta_cuerda", ["langosta_cuerda"], 3, -6, 7, 3.5)
+	manada("fb_manta_aceite", ["manta_aceite"], 2, 7, 3, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("fb_soga", "fb_soga", "herramientas", "Desenrollá un cabo", 0, -3, "La fibra conserva el olor de la brea.")
+	zona_mision("fb_cabos", "Cordelería del Estrecho", 17)
+
+func fb_carta() -> void:
+	giro = 0.2
+	_taller_fb(0,-5,0)
+	for lado: float in [-1,1]:
+		_trompa_fb(lado*6,-3,lado*PI/2,2.7)
+	inscripcion("letrero", 3, 2, "Mesa de Derrotas", "Los barcos siguen la luz. Las ballenas siguen el aire.")
+	manada("fb_estrella_piloto", ["estrella_piloto"], 4, -5, 6, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("fb_mapa", "fb_mapa", "herramientas", "Trazá la ruta", 1, -3, "Las líneas se cruzan bajo la boya.")
+	zona_mision("fb_carta", "Mesa de Derrotas", 17)
+
+func fb_luz() -> void:
+	giro = 0.95
+	_taller_fb(-3,-6,0.5)
+	_taller_fb(5,-6,-0.4)
+	for i in 4:
+		farol(i*2-3,-3)
+	inscripcion("letrero", 3, 2, "Almacén de Mechas", "Guardar una mecha seca para el viaje de regreso.")
+	manada("fb_pez_candela", ["pez_candela"], 3, 6, 7, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("fb_mecha", "fb_mecha", "herramientas", "Tomá la última mecha", 0, -4, "Alcanza para guiar un solo paso.")
+	zona_mision("fb_luz", "Almacén de Mechas", 17)
+
+func fb_tono() -> void:
+	giro = -1.5
+	for i in 6:
+		_trompa_fb(i*3-7.5,-6,PI,1.6+i*0.71)
+	inscripcion("letrero", 3, 2, "Afinador de Bajamar", "El séptimo tubo es el oído del que escucha.")
+	manada("fb_medusa_diapason", ["medusa_diapason"], 2, 6, 5, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("fb_afinar", "fb_afinar", "herramientas", "Afiná la bocina", 1, -4, "El metal repite seis notas sin pausa.")
+	zona_mision("fb_tono", "Afinador de Bajamar", 17)
+
+func fb_vela() -> void:
+	giro = -0.55
+	_taller_fb(0,-6,0,true)
+	for lado: float in [-1,1]:
+		pon("barca",7*lado,-4,0.2*lado)
+		_boya_fb(3*lado,3,3.4)
+	inscripcion("letrero", 3, 2, "Dique de Nácar", "Las velas se remiendan del lado que mira a casa.")
+	manada("fb_ostra_velero", ["ostra_velero"], 4, -6, 5, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("fb_nacar", "fb_nacar", "herramientas", "Probá el botón", 0, -4, "El reflejo señala el tejado de Ema.")
+	zona_mision("fb_vela", "Dique de Nácar", 17)
+
+func fb_timon() -> void:
+	giro = 0.13
+	pon("barca",0,-6,PI/2)
+	for i in 4:
+		_boya_fb(i*4-6,-10,2.4)
+	_taller_fb(-8,0,PI/2,true)
+	inscripcion("letrero", 3, 2, "Muelle del Regreso", "Dejar aquí las respuestas a las cartas de socorro.")
+	manada("fb_cangrejo_timon", ["cangrejo_timon"], 3, 0, 8, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("fb_respuesta", "fb_respuesta", "herramientas", "Dejá tu respuesta", 1, -3, "La corriente se lleva el mensaje.")
+	zona_mision("fb_timon", "Muelle del Regreso", 17)

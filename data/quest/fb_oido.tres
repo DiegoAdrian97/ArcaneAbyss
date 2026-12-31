@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="fb_oido_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Escucha del Oeste"
+type = &"reach"
+target = &"fb_oido"
+marker = &"fb_oido"
+
+[sub_resource type="Resource" id="fb_oido_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Apoyá la oreja en el tubo"
+type = &"interact"
+target = &"accion_fb_oido"
+marker = &"fb_oido"
+
+[sub_resource type="Resource" id="fb_oido_afinar"]
+script = ExtResource("2_paso")
+id = &"afinar"
+text = "Compará las seis notas"
+type = &"interact"
+target = &"fb_afinar"
+marker = &"fb_tono"
+
+[sub_resource type="Resource" id="fb_oido_mapa"]
+script = ExtResource("2_paso")
+id = &"mapa"
+text = "Marcá el origen en la carta"
+type = &"interact"
+target = &"fb_mapa"
+marker = &"fb_carta"
+
+[sub_resource type="Resource" id="fb_oido_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Sira"
+type = &"interact"
+target = &"charla_fb_sira"
+marker = &"sira"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"sira"
+region = &"sumergido"
+level = 78
+steps = Array[ExtResource("2_paso")]([SubResource("fb_oido_llegar"), SubResource("fb_oido_oficio"), SubResource("fb_oido_afinar"), SubResource("fb_oido_mapa"), SubResource("fb_oido_volver")])
+rewards = {"xp": 25300, "resources": {"oro": 2108}}
+prerequisites = Array[StringName]([])
+id = &"fb_oido"
+display_name = "Dos madres en la niebla"
+description = "En la escucha del oeste tomá el ritmo de la llamada. Comparalo con el afinador del este y marcá la procedencia en la mesa del sur."

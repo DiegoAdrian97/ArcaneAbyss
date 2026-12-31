@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/faro/fauna.gd" id="1"]
+
+[node name="sierra_quilla" type="Node3D"]
+script = ExtResource("1")
+especie = &"sierra_quilla"
+altura = 0.92
+pulso = 1.74
+paso = [["pecho", Vector3(0.0, 13.0, -11.0), 0.0, 1], ["cola", Vector3(0.0, -37.0, 0.0), 0.125, 1], ["iz", Vector3(0.0, 0.0, 17.0), 0.25, 1], ["de", Vector3(0.0, 0.0, -17.0), 0.375, 1]]
+poses = [{"pecho": Vector3(0.0, 32.0, 0.0)}, {"pecho": Vector3(0.0, -39.0, 0.0), "p:pecho": Vector3(0.0, 0.0, -0.4)}, {"pecho": Vector3(-38.0, 0.0, 0.0)}, {"pecho": Vector3(26.0, 0.0, 38.0), "cola": Vector3(0.0, 64.0, 0.0)}]
+partes = Array[Dictionary]([
+{"padre":"pecho", "pos":Vector3(0.000,0.020,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.59, 0.29, 1.41], "mat":"alga"},
+{"padre":"cola", "pos":Vector3(0.000,-0.210,0.940), "rot":Vector3(-32,0,0), "forma":"prisma", "tam":[0.14, 0.53, 0.48], "mat":"hierro"},
+{"padre":"cola", "pos":Vector3(0.000,0.210,0.940), "rot":Vector3(32,0,0), "forma":"prisma", "tam":[0.14, 0.53, 0.48], "mat":"hierro"},
+{"padre":"pecho", "pos":Vector3(0.000,0.000,-1.130), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.21, 0.085, 1.18], "mat":"hierro"},
+{"padre":"iz", "pos":Vector3(-0.171,0.000,-0.680), "rot":Vector3(0,0,85), "forma":"cono", "tam":[0.055, 0.008, 0.2, 8], "mat":"nacar"},
+{"padre":"de", "pos":Vector3(0.171,0.000,-0.680), "rot":Vector3(0,0,-85), "forma":"cono", "tam":[0.055, 0.008, 0.2, 8], "mat":"nacar"},
+{"padre":"iz", "pos":Vector3(-0.171,0.000,-0.820), "rot":Vector3(0,0,85), "forma":"cono", "tam":[0.055, 0.008, 0.2, 8], "mat":"nacar"},
+{"padre":"de", "pos":Vector3(0.171,0.000,-0.820), "rot":Vector3(0,0,-85), "forma":"cono", "tam":[0.055, 0.008, 0.2, 8], "mat":"nacar"},
+{"padre":"iz", "pos":Vector3(-0.171,0.000,-0.960), "rot":Vector3(0,0,85), "forma":"cono", "tam":[0.055, 0.008, 0.2, 8], "mat":"nacar"},
+{"padre":"de", "pos":Vector3(0.171,0.000,-0.960), "rot":Vector3(0,0,-85), "forma":"cono", "tam":[0.055, 0.008, 0.2, 8], "mat":"nacar"},
+{"padre":"iz", "pos":Vector3(-0.171,0.000,-1.100), "rot":Vector3(0,0,85), "forma":"cono", "tam":[0.055, 0.008, 0.2, 8], "mat":"nacar"},
+{"padre":"de", "pos":Vector3(0.171,0.000,-1.100), "rot":Vector3(0,0,-85), "forma":"cono", "tam":[0.055, 0.008, 0.2, 8], "mat":"nacar"},
+{"padre":"iz", "pos":Vector3(-0.171,0.000,-1.240), "rot":Vector3(0,0,85), "forma":"cono", "tam":[0.055, 0.008, 0.2, 8], "mat":"nacar"},
+{"padre":"de", "pos":Vector3(0.171,0.000,-1.240), "rot":Vector3(0,0,-85), "forma":"cono", "tam":[0.055, 0.008, 0.2, 8], "mat":"nacar"},
+{"padre":"iz", "pos":Vector3(-0.171,0.000,-1.380), "rot":Vector3(0,0,85), "forma":"cono", "tam":[0.055, 0.008, 0.2, 8], "mat":"nacar"},
+{"padre":"de", "pos":Vector3(0.171,0.000,-1.380), "rot":Vector3(0,0,-85), "forma":"cono", "tam":[0.055, 0.008, 0.2, 8], "mat":"nacar"},
+{"padre":"iz", "pos":Vector3(-0.171,0.000,-1.520), "rot":Vector3(0,0,85), "forma":"cono", "tam":[0.055, 0.008, 0.2, 8], "mat":"nacar"},
+{"padre":"de", "pos":Vector3(0.171,0.000,-1.520), "rot":Vector3(0,0,-85), "forma":"cono", "tam":[0.055, 0.008, 0.2, 8], "mat":"nacar"},
+{"padre":"iz", "pos":Vector3(-0.171,0.000,-1.660), "rot":Vector3(0,0,85), "forma":"cono", "tam":[0.055, 0.008, 0.2, 8], "mat":"nacar"},
+{"padre":"de", "pos":Vector3(0.171,0.000,-1.660), "rot":Vector3(0,0,-85), "forma":"cono", "tam":[0.055, 0.008, 0.2, 8], "mat":"nacar"},
+{"padre":"iz", "pos":Vector3(-0.470,0.000,0.200), "rot":Vector3(0,0,-15), "forma":"prisma", "tam":[0.53, 0.135, 0.61], "mat":"laton"},
+{"padre":"de", "pos":Vector3(0.470,0.000,0.200), "rot":Vector3(0,0,15), "forma":"prisma", "tam":[0.53, 0.135, 0.61], "mat":"laton"},
+{"padre":"testa", "pos":Vector3(-0.160,0.160,-0.590), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.083], "mat":"fondo"},
+{"padre":"testa", "pos":Vector3(0.160,0.160,-0.590), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.083], "mat":"fondo"},
+{"padre":"testa", "pos":Vector3(-0.160,0.160,-0.657), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.043160000000000004], "mat":"azul"},
+{"padre":"testa", "pos":Vector3(0.160,0.160,-0.657), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.043160000000000004], "mat":"azul"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.92, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.92, 0)

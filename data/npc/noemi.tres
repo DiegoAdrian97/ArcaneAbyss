@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"sumergido"
+dialogue = &"dlg_noemi"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "fb_noemi1"}, {"anim": "sit", "hour": 10, "point": "fb_noemi2"}, {"anim": "work", "hour": 16, "point": "fb_noemi1"}, {"anim": "idle", "hour": 22, "point": "fb_noemi2"}])
+greetings = {1: ["Tengo aceite para una noche y dos entradas al canal."], "extra": [{"conditions": [{"type": "flag", "id": "canal_abierto", "value": true}], "lines": ["Las dos costas están a salvo. Ya puedo apagar el faro."]}]}
+aspecto = {
+&"barba": &"",
+&"canas": 0.25,
+&"cara": &"isela",
+&"color": &"caoba",
+&"pelo": &"pelo_rulos",
+&"sombrero": false
+}
+id = &"noemi"
+display_name = "Noemí la farera"

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"anemona_coralina"
+display_name = "Anémona coralina"
+scene_path = "res://assets/models/chars/anemona_coralina.tscn"
+description = "Colecciona los botones que caen al embarcar."
+archetype = &"hechicero"
+base_hp = 176.0
+base_damage = 13.0
+base_xp = 85.0
+armor = 20.0
+resists = Dictionary[StringName, float]({&"fisico": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 3.5
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"fb_boton_urticante", "shape": &"sonar", "kind": &"melee", "anim": &"attack_a", "range": 2.8, "windup": 0.53, "recover": 0.81, "cooldown": 2.8, "damage_mult": 0.54, "element": &"arcano", "knockback": 5}, {"id": &"fb_jardin_de_solapas", "shape": &"sonar", "kind": &"area", "anim": &"attack_b", "range": 9.5, "windup": 0.9, "recover": 1.49, "cooldown": 10.0, "damage_mult": 0.73, "element": &"arcano", "knockback": 5}])

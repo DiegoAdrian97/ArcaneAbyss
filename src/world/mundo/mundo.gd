@@ -315,6 +315,19 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "ir_lupa", "x": -704, "z": 2368, "b": "ciudad", "r": 17, "y": 16.2},
 	{"t": "ir_comas", "x": -704, "z": 2624, "b": "ciudad", "r": 17, "y": 19.2},
 	{"t": "ir_cierre", "x": -832, "z": 2624, "b": "ciudad", "r": 17, "y": 18.6},
+	# El Faro de las Ballenas (5, 24)
+	{"t": "fb_oido", "x": -2752, "z": 3008, "b": "sumergido", "r": 17, "y": 3.5},
+	{"t": "fb_boyas", "x": -2496, "z": 2880, "b": "sumergido", "r": 17, "y": 3},
+	{"t": "fb_varadero", "x": -2368, "z": 3136, "b": "sumergido", "r": 17, "y": 6.6},
+	{"t": "fb_socorro", "x": -2752, "z": 3264, "b": "sumergido", "r": 17, "y": 5},
+	{"t": "fb_faro", "x": -2624, "z": 3008, "b": "sumergido", "r": 22, "y": 4.8},
+	{"t": "fb_coral", "x": -2496, "z": 3264, "b": "sumergido", "r": 17, "y": 5.6},
+	{"t": "fb_cabos", "x": -2624, "z": 2880, "b": "sumergido", "r": 17, "y": 3.4},
+	{"t": "fb_carta", "x": -2624, "z": 3136, "b": "sumergido", "r": 17, "y": 4.1},
+	{"t": "fb_luz", "x": -2752, "z": 3136, "b": "sumergido", "r": 17, "y": 3.2},
+	{"t": "fb_tono", "x": -2496, "z": 3008, "b": "sumergido", "r": 17, "y": 2.7},
+	{"t": "fb_vela", "x": -2368, "z": 3264, "b": "sumergido", "r": 17, "y": 2.9},
+	{"t": "fb_timon", "x": -2624, "z": 3264, "b": "sumergido", "r": 17, "y": 5.9},
 ]
 
 static var _datos: MundoData

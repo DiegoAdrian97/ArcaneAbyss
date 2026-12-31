@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="fb_rumbo_mando"]
+script = ExtResource("2_paso")
+id = &"mando"
+text = "Vencé al patrón del varadero"
+type = &"kill"
+target = &"patron_varadero"
+marker = &"fb_varadero"
+
+[sub_resource type="Resource" id="fb_rumbo_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Retirá la lengüeta del silbato"
+type = &"interact"
+target = &"accion_fb_rumbo"
+marker = &"fb_varadero"
+
+[sub_resource type="Resource" id="fb_rumbo_mecha"]
+script = ExtResource("2_paso")
+id = &"mecha"
+text = "Buscá una mecha seca"
+type = &"interact"
+target = &"fb_mecha"
+marker = &"fb_luz"
+
+[sub_resource type="Resource" id="fb_rumbo_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Elegí la señal con Noemí"
+type = &"choice"
+options = Array[Dictionary]([{"id": "cria", "text": "Tres destellos para la cría.", "effects": [{"type": "flag", "id": "fb_cria", "value": true}], "rewards": {"resources": {"oro": 450}}}, {"id": "barco", "text": "Luz fija para el barco.", "effects": [{"type": "flag", "id": "fb_barco", "value": true}], "rewards": {"resources": {"oro": 600}}}])
+marker = &"noemi"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"noemi"
+region = &"sumergido"
+level = 80
+steps = Array[ExtResource("2_paso")]([SubResource("fb_rumbo_mando"), SubResource("fb_rumbo_oficio"), SubResource("fb_rumbo_mecha"), SubResource("fb_rumbo_volver")])
+rewards = {"xp": 50600, "resources": {"oro": 2108}, "flags": {"canal_abierto": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"fb_cabo"])
+id = &"fb_rumbo"
+display_name = "Una luz para dos costas"
+description = "Derrotá al patrón en el varadero del sudeste y desarmá el silbato. Traé una mecha del almacén sudoeste. Decidiremos qué paso alumbrar primero."
