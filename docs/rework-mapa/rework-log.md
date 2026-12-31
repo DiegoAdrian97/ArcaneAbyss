@@ -8,7 +8,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 
 | región | id | hechas |
 |---|---|---|
-| Valle de Ceniza | `valle` | 2 de 8 |
+| Valle de Ceniza | `valle` | 3 de 8 |
 | Ciudad de las Agujas | `ciudad` | 2 de 8 |
 | Marjal de los Ecos | `marjal` | 2 de 8 |
 | Cordillera de Cristal | `cordillera` | 2 de 8 |
@@ -19,7 +19,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Tierras Calcinadas | `calcinadas` | 3 de 8 |
 | Reino Sumergido | `sumergido` | 2 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 3 de 8 |
-| **Total** | | 26 de 88 |
+| **Total** | | 27 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -40,7 +40,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
-| El Colmenar de las Viudas | Valle de Ceniza | (4, 9), (5, 9), (4, 10), (5, 10) x −3072…−2560, z −1024…−512 | Codex | 2026-12-31 07:20 |
 | Mañana Mejora | Cumbres Eternas | (19, 2), (20, 2), (19, 3), (20, 3) x 768…1280, z −2816…−2304 | Claude | 2026-12-31 13:16 |
 
 ## Hechas
@@ -75,6 +74,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | El Vivero de Huecos | Dimensión del Vacío | 2026-12-31 | 43503517 | bloque (28…29, 23…24), x 3072…3584, z 2560…3072 → px 956…1024, 785…853 |
 | La Kermés de la Última Rifa | Pantano de las Almas | 2026-12-31 | e6239da6 | bloque (1…2, 16…17), x −3840…−3328, z 768…1280 → px 34…102, py 546…614 |
 | Fuego Viejo | Tierras Calcinadas | 2026-12-31 | 87ceb582 | bloque (28…29, 11…12), x 3072…3584, z −512…0 → px 956…1024, py 375…444 |
+| El Colmenar de las Viudas | Valle de Ceniza | 2026-12-31 | 06981097 | sectores (4, 9), (5, 9), (4, 10), (5, 10) x −3072…−2560, z −1024…−512, px 136…205, 307…375 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -282,3 +282,9 @@ Pueblo cuartel de las Tierras Calcinadas, bloque de 2 × 2 sectores. Villa Retam
 - Misiones: `fv1_sin_novedad`, `fv2_los_cinco_focos`, `fv3_fuego_extinguido` (cadena, con decisión) y `fvs1_arroz_con_leche`, `fvs2_una_sola_canita`.
 - Mecánica: la quema. Lo que ya se quemó no se quema dos veces: la primera marca, anaranjada, deja ceniza gris; la segunda, roja, arde en todos lados menos ahí.
 - Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: autobomba desbocada, brasero zancudo, cadena de baldes, caldera rinoceronte, cañita voladora, Casa Retama, casco ermitaño, cortina encendida, dálmata de hollín, fosforera rápida, hidrante guardián, manguera suelta, matafuegos hormiguero, olla rebalsada, pájaro hacha, palmatoria insomne, pava silbadora, plancha de brasas, sirena de manivela, toscano olvidado.
+
+## El Colmenar de las Viudas
+
+La miel repite las voces de quienes faltan. Selma investiga los cajones del luto, Elvira captura una voz en la cerería y Nora pide abrir la celda de la Madre Opérculo. Liberar el coro cambia las conversaciones de los cinco vecinos. Flavio busca dos alianzas y Delia intenta recuperar una carcajada.
+
+Doce lugares a 128 metros entre vecinos, desde la prensa y los ahumadores hasta el tendal de velos. Veinte especies con escenas, movimientos y gestos propios y cuarenta ataques. Los vuelos de polen pueden consumir las marcas de miel y algunas celdas sueltan un explorador si nadie las pisa. Siete especies recorren el Valle de Ceniza.
