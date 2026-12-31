@@ -676,6 +676,7 @@ func test_la_andariega() -> void:
 			_dentro(s, found)
 			s.free()
 	eq(animales, 1, "andariega: aves en un solo sector")
+	ok(Mundo.datos().agua_en(2156, 1456) < -100.0, "la ciudad no está en el agua")
 	var golpes := {}
 	for id: StringName in [&"jerbo_balde", &"dromedario_azotea", &"fenec_teja", &"hornero_nido", &"lombriz_desague",
 			&"saltamontes_escuadra", &"tero_estaca", &"muro_rezagado", &"capataz_primero", &"peon_arena",

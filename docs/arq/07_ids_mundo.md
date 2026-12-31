@@ -506,7 +506,7 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 2048…2560, z 1024…153
 
 | id | tipo | (x,z) | uso |
 |---|---|---|---|
-| `an_ciudad` / `cimiento_viejo` / `hilada_nueva` / `carretel` / `punta_cordel` | zona / interact ×3 / ×1 / ×1 / ×1 | (2156,1456) | murallas, Barrio de Adelante, plaza y Barrio de Atrás; `an1`, `an2`, `an3`; `hiena_escombro`, `fenec_teja`, `suricata_nivel`, `jerbo_balde` |
+| `an_ciudad` / `cimiento_viejo` / `hilada_nueva` / `carretel` / `punta_cordel` | zona / interact ×3 / ×1 / ×1 / ×1 | (2156,1456) | en el lecho de una laguna seca: murallas, Barrio de Adelante, plaza y Barrio de Atrás; `an1`, `an2`, `an3`; `hiena_escombro`, `fenec_teja`, `suricata_nivel`, `jerbo_balde` |
 | `an_primera` / `vara_puerta` / `ladrillo_fundadora` | zona / interact ×3 / ×1 | (2104,1360) | la Primera Plaza; `an2`; `an3`: 1 `capataz_primero`; además `peon_arena`, `jerbo_balde` |
 | `an_rastro` / `ladrillo_marcado` | zona / interact ×5 | (2330,1436) | el Rastro; `an1`: 4 `hiena_escombro`; además `muro_rezagado`, `dromedario_azotea` |
 | `an_cementerio` / `tumba_amaranta` | zona / interact ×1 | (2438,1504) | los Quietos; `an3`; `fuente_cansada`, `peon_arena`, `termita_viga` |

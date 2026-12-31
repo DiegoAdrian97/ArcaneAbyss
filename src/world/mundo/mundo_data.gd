@@ -12,6 +12,8 @@ const BASE_Y := -40.0
 const ESCALA := 0.01
 const N_AGUA := 1025 ## vértices de agua por lado, cada 8 m
 const N_ZONA := 1024
+## Lagunas secas (x, z, radio): el fondo sigue, el agua no. La Andariega está cruzando el lecho de esta.
+const SECAS: Array[Vector3] = [Vector3(2150, 1450, 100)]
 
 @export var zonas: PackedStringArray
 @export var alto: PackedByteArray ## u16: BASE_Y + v * ESCALA
@@ -47,6 +49,9 @@ func zona_en(x: float, z: float) -> StringName:
 
 ## Nivel del agua en ese punto; -INF si no hay.
 func agua_en(x: float, z: float) -> float:
+	for q: Vector3 in SECAS:
+		if Vector2(x - q.x, z - q.y).length() < q.z:
+			return -INF
 	var i := clampi(roundi((z - Z0) / 8.0), 0, N_AGUA - 1) * N_AGUA + clampi(roundi((x - X0) / 8.0), 0, N_AGUA - 1)
 	var v := agua.decode_u16(i * 2)
 	return BASE_Y + v * ESCALA if v > 0 else -INF
