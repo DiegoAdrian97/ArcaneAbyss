@@ -21,11 +21,24 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Dimensión del Vacío | `dimension_vacio` | 1 de 8 |
 | **Total** | | 11 de 88 |
 
+## Ciudades y fortalezas
+
+Una por región, dentro de las 8 de cada una. Estado: libre, en curso o hecha. Reglas en `AGENTS.md`.
+
+| región | idea | nombre | estado | quién |
+|---|---|---|---|---|
+| Cumbres Eternas | fortaleza de hielo y piedra | | libre | |
+| Tierras Calcinadas | ciudadela de obsidiana | | libre | |
+| Desierto de Cristal | ciudad amurallada | | libre | |
+| Reino Sumergido | ciudad hundida | | libre | |
+| Archipiélago Celestial | fortaleza flotante | | libre | |
+| Valle de Ceniza | castillo con su villa | | libre | |
+
 ## En curso
 
 Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del repo).
 
-| zona | región | sector (x, z) | quién | desde (hora de Argentina) |
+| zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | El Pozo de los Minutos | Desierto de Cristal | (30, 17) x 3584…3840, z 1024…1280 | Codex | 2026-12-31 00:38 |
 | El Mirador de las Lentes | Cordillera de Cristal | (21, 14), (22, 14), (21, 15), (22, 15): x 1280…1792, z 256…768 | Claude | 2026-12-31 00:27 |

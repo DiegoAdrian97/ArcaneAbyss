@@ -7,7 +7,7 @@ Codex y Claude trabajan a la vez en el rework del mapa, cada uno en una zona dis
 1. **Antes de elegir zona:** hacé `git fetch origin main` y leé el registro de `origin/main` (`git show origin/main:docs/rework-mapa/rework-log.md`). No elijas una zona que esté en "Hechas" o "En curso", ni un bloque que se superponga con alguno de esos (ver "Tamaño de la zona").
 2. **Reservá antes de empezar:** agregá tu fila en "En curso" con zona, región, sectores (los 4, o el rango x, z completo), quién sos (Codex o Claude) y desde cuándo (fecha y hora de Argentina). Pusheá solo ese archivo a `main`, con `[skip ci]` en el mensaje del commit. Si el push es rechazado, hacé fetch y rebase y volvé a leer el registro: si la zona ya fue tomada, elegí otra.
 3. **Antes del push final:** hacé fetch y rebase sobre `origin/main`, sin force push, y conservá los cambios del otro. Si los dos tocaron un mismo archivo, quien llega segundo espera el push del otro e integra lo suyo encima. La versión del juego sube desde la que esté en `main`.
-4. **Al terminar:** pasá tu fila de "En curso" a "Hechas" con su commit, y actualizá la tabla "Avance por región" del registro, `docs/rework-mapa/zonas.json` y `docs/rework-mapa/mapa-rework.png`.
+4. **Al terminar:** pasá tu fila de "En curso" a "Hechas" con su commit, y actualizá la tabla "Avance por región" del registro (y "Ciudades y fortalezas", si tu zona es una), `docs/rework-mapa/zonas.json` y `docs/rework-mapa/mapa-rework.png`.
    - El mapa es uno solo y lo comparten Codex y Claude. Ya hecho el fetch y el rebase, agregá tu zona a `zonas.json` conservando las del otro y redibujalo: `python3 docs/rework-mapa/dibujar.py docs/rework-mapa/mapa-base.png docs/rework-mapa/mapa-rework.png`.
    - No edites la imagen a mano. Si el PNG choca en un rebase, resolvé `zonas.json` y volvé a dibujar.
 5. **Reservas ajenas:** no borres ni completes una reserva que no sea tuya.
@@ -32,6 +32,25 @@ Rige para las zonas que se reserven desde ahora. Las hechas y las que ya están 
 - **Distancias:** entre 100 y 150 m de un lugar a otro, con terreno abierto en el medio. Repartí las guaridas por el bloque, no las amontones junto a la aldea.
 - **Regiones chicas** (Marjal, Cordillera, Archipiélago): si ya no queda un bloque libre de 2 × 2, usá 2 sectores vecinos; si tampoco hay, 1. Siempre tiene que quedar lugar para llegar a las 8 zonas de la región.
 - **Mapa:** en `zonas.json`, el contorno abarca el bloque entero.
+
+### Ciudades y fortalezas
+
+Además de las zonas comunes, el mapa suma 6 ciudades o fortalezas, una en cada una de estas regiones. La idea orienta, no obliga:
+
+- **Cumbres Eternas:** fortaleza de hielo y piedra.
+- **Tierras Calcinadas:** ciudadela de obsidiana.
+- **Desierto de Cristal:** ciudad amurallada.
+- **Reino Sumergido:** ciudad hundida.
+- **Archipiélago Celestial:** fortaleza flotante.
+- **Valle de Ceniza:** castillo con su villa.
+
+Cómo se hacen:
+
+- **Cupo y tamaño:** cada una es una de las 8 zonas de su región, no suma a las 88. Lleva el mismo bloque de 2 × 2 sectores y el mismo contenido mínimo. En el Archipiélago, reservá el bloque de 2 × 2 mientras quede uno libre.
+- **Núcleo:** grande y reconocible de lejos, con murallas o límite propio, puertas, calles, plaza, edificio principal y varios barrios o patios. Puede estar habitada, sitiada o tomada por enemigos. Dentro del núcleo no rige la distancia de 100 a 150 m entre lugares; afuera sí.
+- **Arquitectura:** propia del bioma, sin copiar la Ciudad de las Agujas.
+- **Rendimiento:** reutilizá las piezas de construcción dentro de la misma ciudad e instanciá lo repetido.
+- **Turno:** mientras la ciudad o fortaleza de una de esas 6 regiones esté libre, la próxima zona que se tome en esa región es esa. Reservala con la regla 2 y marcala también en la tabla "Ciudades y fortalezas" del registro.
 
 ### Cuántas zonas
 
