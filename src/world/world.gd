@@ -375,11 +375,14 @@ func _on_enemy_killed(info: Dictionary) -> void:
 	if reward != &"" and not Mounts.owned(reward) and rng.randf() < chance:
 		GameSession.set_flag(Mounts.flag(reward), true)
 		EventBus.toast.emit("Nueva montura · " + String(Mounts.DEFS[reward].kind), &"bien")
-	var loot := LootService.drop(info, rng, GameSession.world.region, GameSession.character.pity,
+	var shared: bool = info.has("loot") # de visita: lo que sorteó el anfitrión
+	var loot: Dictionary = info.loot if shared else LootService.drop(info, rng, GameSession.world.region, GameSession.character.pity,
 		GameSession.stats.get_stat(&"hallazgo_magico"), GameSession.stats.get_stat(&"oro_pct"))
-	if Expedition.active():
-		for id: StringName in loot.resources:
-			loot.resources[id] = roundi(loot.resources[id] * Expedition.reward_mult())
+	if not shared:
+		if Expedition.active():
+			for id: StringName in loot.resources:
+				loot.resources[id] = roundi(loot.resources[id] * Expedition.reward_mult())
+		Coop.trip.share_kill(info, loot)
 	spill(drops, info.get("pos", Vector3.ZERO) + Vector3(0, 0.6, 0), loot)
 
 ## Convierte {items, resources} en LootDrop. pos es local a parent; si hay World van a `drops`.

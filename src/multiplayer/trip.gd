@@ -20,7 +20,6 @@ func bind(party: Node, owner_: Node) -> void:
 	net.rewarded.connect(_reward)
 	net.shown.connect(_show)
 	EventBus.peer_hit.connect(_peer_hit)
-	EventBus.enemy_killed.connect(_killed)
 
 func _exit_tree() -> void:
 	_foe.free()
@@ -33,9 +32,24 @@ func _peer_hit(id: int, h: HitInfo) -> void:
 	if net.local_id == 1 and (src == null or src.faction == Combatant.Faction.ENEMY): # sin dueño: trampas y disparos de quien ya murió
 		net.send_hurt(id, [h.amount, String(h.element), h.direction, h.knockback, h.stagger, h.blockable, h.dodgeable, src.level if src else GameSession.character.level, h.statuses])
 
-func _killed(info: Dictionary) -> void:
+## La llama World después de sortear el botín: el invitado recibe el mismo, y cada uno junta su copia.
+func share_kill(info: Dictionary, loot: Dictionary) -> void:
 	if net.local_id == 1 and not net.viewers.is_empty():
-		net.send_kill(coop.zone, {"id": String(info.id), "level": int(info.level), "elite": bool(info.elite), "pos": info.pos, "uid": String(info.uid)})
+		var items: Array = loot.get("items", []).map(func(it: ItemInstance) -> Dictionary: return it.to_dict())
+		net.send_kill(coop.zone, {"id": String(info.id), "level": int(info.level), "elite": bool(info.elite), "pos": info.pos, "uid": String(info.uid),
+			"loot": {"items": items, "resources": loot.get("resources", {})}})
+
+## El botín que mandó el anfitrión, con identificadores propios para que las dos copias no se confundan al intercambiar.
+func _loot(data: Dictionary) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var items: Array[ItemInstance] = []
+	for row: Variant in data.get("items", []):
+		if row is Dictionary and Database.get_def(&"item", StringName(str(row.get("base_id", "")))):
+			var it := ItemInstance.from_dict(row)
+			it.uid = LootService.new_uid(rng)
+			items.append(it)
+	return {"items": items, "resources": data.get("resources", {})}
 
 func _process(delta: float) -> void:
 	_wait -= delta
@@ -195,8 +209,11 @@ func _reward(k: Dictionary) -> void:
 	if not d or not k.get("level") is int or not k.get("pos") is Vector3 or not k.pos.is_finite() or not is_instance_valid(World.current) or SceneRouter.busy:
 		return
 	var level := clampi(k.level, 1, GameSession.character.level + 5) # acompañar a alguien muy fuerte no sube veinte niveles de golpe
-	EventBus.enemy_killed.emit({"id": d.id, "level": level, "elite": k.get("elite") == true, "boss": d.boss, "pos": k.pos, "killer_class": GameSession.character.hero_class,
-		"uid": StringName(str(k.get("uid", ""))), "named": d.tags.has(&"con_nombre"), "archetype": d.archetype, "tags": d.tags})
+	var info := {"id": d.id, "level": level, "elite": k.get("elite") == true, "boss": d.boss, "pos": k.pos, "killer_class": GameSession.character.hero_class,
+		"uid": StringName(str(k.get("uid", ""))), "named": d.tags.has(&"con_nombre"), "archetype": d.archetype, "tags": d.tags}
+	if k.get("loot") is Dictionary:
+		info["loot"] = _loot(k.loot)
+	EventBus.enemy_killed.emit(info)
 
 func _show(kind: String, d: Array) -> void:
 	if not is_instance_valid(World.current) or not coop.shared.expires:
