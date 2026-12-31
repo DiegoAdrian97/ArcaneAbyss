@@ -17,9 +17,9 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Pantano de las Almas | `pantano_almas` | 3 de 8 |
 | Archipiélago Celestial | `archipielago` | 2 de 8 |
 | Tierras Calcinadas | `calcinadas` | 3 de 8 |
-| Reino Sumergido | `sumergido` | 2 de 8 |
+| Reino Sumergido | `sumergido` | 3 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 3 de 8 |
-| **Total** | | 28 de 88 |
+| **Total** | | 29 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -40,7 +40,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
-| El Faro de las Ballenas | Reino Sumergido | (5, 24), (6, 24), (5, 25), (6, 25) x −2816…−2304, z 2816…3328 | Codex | 2026-12-31 13:27 |
 | Mañana Mejora | Cumbres Eternas | (19, 2), (20, 2), (19, 3), (20, 3) x 768…1280, z −2816…−2304 | Claude | 2026-12-31 13:16 |
 
 ## Hechas
@@ -77,6 +76,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | Fuego Viejo | Tierras Calcinadas | 2026-12-31 | 87ceb582 | bloque (28…29, 11…12), x 3072…3584, z −512…0 → px 956…1024, py 375…444 |
 | El Colmenar de las Viudas | Valle de Ceniza | 2026-12-31 | 06981097 | sectores (4, 9), (5, 9), (4, 10), (5, 10) x −3072…−2560, z −1024…−512, px 136…205, 307…375 |
 | La Imprenta del Revés | Ciudad de las Agujas | 2026-12-31 | eaa043b5 | sectores (12, 22), (13, 22), (12, 23), (13, 23) x −1024…−512, z 2304…2816, px 410…478, 751…819 |
+| El Faro de las Ballenas | Reino Sumergido | 2026-12-31 | e38901e7 | sectores (5, 24), (6, 24), (5, 25), (6, 25) x −2816…−2304, z 2816…3328, px 171…239, 819…887 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -296,3 +296,10 @@ Doce lugares a 128 metros entre vecinos, desde la prensa y los ahumadores hasta 
 Olga vende el diario de mañana y encuentra su propia detención en la portada. Teo recupera una coma de plomo y Úrsula invierte la plancha para que la fe de erratas llegue a tiempo. Abdón reconoce una casa demolida en los avisos y Odila busca el capítulo que explica de dónde salió el loro.
 
 Doce lugares a 128 metros entre vecinos, con rotativas, puestos de venta, secaderos y dos torres. Cinco vecinos con rutinas y conversaciones que cambian al liberar la portada. Veinte criaturas con escenas y movimientos propios. Sus cuarenta ataques componen líneas de tinta, reservan blancos y giran o invierten el dibujo de la plancha entre golpes. Siete especies aparecen también en la región.
+
+## El Faro de las Ballenas
+
+En el Reino Sumergido una boya imita a una ballena para atraer a sus crías al varadero. Sira reconoce la falsa llamada porque nunca toma aire. Mateo tiene que admitir quién hizo el nudo. Noemí dispone de aceite para guiar un solo paso antes del amanecer. La torre conserva la elección entre tres destellos azules para la cría y luz ámbar fija para el barco.
+
+- La cadena de tres misiones recorre la escucha, el afinador, la mesa de derrotas, la cordelería, la boya, el varadero y el almacén. Raúl busca la última carta de su padre y Ema recupera un botón que señala su casa.
+- Doce lugares en cuatro sectores. Veinte especies con escena, movimientos y dos ataques propios por criatura. Las ondas azules hieren en el cruce y las ámbar se anulan entre sí.
