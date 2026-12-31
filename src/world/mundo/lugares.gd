@@ -35,7 +35,7 @@ const GENTE := {&"valle": ["taladro_miel", "zangano_ciego", "topillo_mecha", "ur
 		"anemometro_brincon", "rana_de_frasco", "tero_pluviometro", "oveja_cumulo", "globo_sonda", "topo_sinfin", "saltamontes_esqui"],
 	&"pantano_almas": ["jaulero", "sanguijuela_reina", "garza_hueso", "campanero_ahogado", "polilla_mortaja", "momio_turba", "cavaturba",
 		"libelula_cirio", "sapo_vejiga", "anguila_lodo", "tejedor_juncos", "globo_rencoroso", "caballito_desbocado", "zancudo_feria", "sapo_tejero", "guirnalda_viva", "copo_pegajoso", "payaso_resorte"],
-	&"archipielago": ["velero_nubes", "velero_nubes", "espectro", "hechicero", "guardian_musgo", "rabanito_rayo", "abeja_cobre", "nube_semilla", "lima_rodante", "veleta_loca", "grulla_escritura", "hormiga_mudanza", "perro_tironeado", "murcielago_paraguas", "mojon_caminante", "caballo_carretilla"],
+	&"archipielago": ["colibri_tinte", "sapo_tacho", "percha_garza", "lana_erizada", "gato_cesto", "bolsa_granizo", "mantel_fugitivo", "velero_nubes", "velero_nubes", "espectro", "hechicero", "guardian_musgo", "rabanito_rayo", "abeja_cobre", "nube_semilla", "lima_rodante", "veleta_loca", "grulla_escritura", "hormiga_mudanza", "perro_tironeado", "murcielago_paraguas", "mojon_caminante", "caballo_carretilla"],
 	&"calcinadas": ["sabueso_magma", "toro_ceniza", "esbirro_oseo", "hechicero", "pulga_ascua", "zorro_tizne", "salamandra_mecha", "carbonizado", "grillo_sonda", "perro_pumita", "caracol_toba", "cometa_carbon", "cabra_pirita", "buitre_yesca", "raya_termica", "dalmata_hollin", "pajaro_hacha", "pava_silbadora", "toscano_olvidado", "canita_voladora", "matafuegos_hormiguero", "brasero_zancudo"],
 	&"sumergido": ["vieira_oido", "caracola_fuelle", "rata_boya", "gaviota_naufragio", "caballito_marfil", "estrella_piloto", "ostra_velero", "oraculo_arrecife", "oraculo_arrecife", "espectro_pantano", "guardian_pantano", "esbirro_oseo_pantano", "salamanquesa_azul", "salamanquesa_azul", "rastrillo_ciego", "rastrillo_ciego", "ermitanio_dedal", "ermitanio_dedal", "pez_lagrima", "pez_lagrima", "pez_abanico", "pez_abanico", "copa_anemona", "globo_polvera", "globo_polvera", "raya_alfombra", "medusa_mirinaque"],
 	&"dimension_vacio": ["fractura_viva", "fractura_viva", "acechador_vacio", "espectro_vacio", "invocador_vacio", "guardian_vacio", "gaviota_clavos", "sierra_sorda", "grillete_gemelo", "buzo_seco", "farol_abismal", "pasaporte_alado", "valija_viuda", "candado_sordo", "farol_ausentes", "torniquete_vivo",
@@ -20127,3 +20127,241 @@ func mm_molinos() -> void:
 	cofre(premio(1), -4.4, 13.6, RegionKit.face(-4.4, 13.6, 0, 4))
 	plantas(["roca_e", "roca_f"], 4, 20.0, 22.0, 0.7, 1.0)
 	zona_mision("mm_molinos", "Los Molinos de Mañana", 22.0)
+
+# El Lavadero de Nubes. La caldera toma el vapor del depósito y mueve
+# los dos rodillos del galpón. El frente queda abierto al camino.
+func _tina_ln(dx: float, dz: float, radio: float, llena: bool) -> void:
+	var n := Node3D.new()
+	n.add_child(kit.cylinder(radio*0.88,radio,1.16,"bronce",Vector3.ZERO,16),true)
+	n.add_child(kit.solid(Vector3(radio*1.53,1.16,radio*1.53)),true)
+	n.add_child(kit.cylinder(radio,radio,0.04,"cristal" if llena else "hierro",Vector3.UP*1.16,16),true)
+	for i in 16:
+		var a := i*TAU/16
+		var borde := kit.box(Vector3(radio*0.414,0.23,0.19),"piedra_rustica",Vector3(sin(a)*radio,1.16,cos(a)*radio))
+		borde.rotation.y = a
+		n.add_child(borde,true)
+	var sitio := _en(dx,dz)
+	kit.add(root,n,sitio.x,sitio.y,0,0,"Batea")
+
+func _tendal_ln(dx: float, dz: float, ang: float, cantidad: int) -> void:
+	var n := Node3D.new()
+	var ancho := cantidad*1.52
+	for signo: float in [-1,1]:
+		n.add_child(kit.block(Vector3(0.21,4.21,0.23),"madera_viga",Vector3(signo*ancho/2,0,0)),true)
+	n.add_child(kit.box(Vector3(ancho,0.057,0.07),"paja",Vector3.UP*3.78),true)
+	for i in cantidad:
+		var centro := (i+0.5)*1.52-ancho/2
+		var largo := 1.27+0.27*(i%4)
+		var mat := "tela" if i%2 else "revoque"
+		n.add_child(kit.box(Vector3(1.28,largo,0.046),mat,Vector3(centro,3.8-largo,0)),true)
+		n.add_child(kit.box(Vector3(1.28,0.097,0.054),"ladrillo_oscuro",Vector3(centro,3.98-largo,0)),true)
+		for lado: float in [-1,1]:
+			n.add_child(kit.box(Vector3(0.086,0.29,0.097),"madera_tabla",Vector3(centro+lado*0.49,3.65,0)),true)
+	var sitio := _en(dx,dz)
+	kit.add(root,n,sitio.x,sitio.y,ang-giro,0,"Tendal")
+
+func _caldera_ln(dx: float,dz: float,ang: float,h: float) -> void:
+	var n := Node3D.new()
+	n.add_child(kit.block(Vector3(3.8,1.12,3.8),"ladrillo_oscuro"),true)
+	n.add_child(kit.cylinder(1.7,1.7,h,"bronce",Vector3.UP*1.12,16),true)
+	n.add_child(kit.solid(Vector3(2.66,h,2.66),Vector3.UP*1.12),true)
+	for i in 4:
+		n.add_child(kit.cylinder(1.8,1.8,0.21,"hierro",Vector3.UP*(1.12+i*h/4),16),true)
+	n.add_child(kit.cylinder(1.7,0.63,1.6,"bronce",Vector3.UP*(h+1.12),16),true)
+	n.add_child(kit.cylinder(0.63,0.62,3,"hierro",Vector3.UP*(h+2.72)),true)
+	n.add_child(kit.cylinder(0.85,0.85,0.24,"bronce",Vector3.UP*(h+5.72)),true)
+	for i in 7:
+		n.add_child(kit.box(Vector3(0.07,0.76,0.1),"hierro",Vector3((i-3)*0.185,0.17,1.92)),true)
+	var sitio := _en(dx,dz)
+	kit.add(root,n,sitio.x,sitio.y,ang-giro,0,"Caldera")
+
+func _galpon_ln(dx: float,dz: float,ang: float,rodillos: bool) -> void:
+	var n := Node3D.new()
+	for lado: float in [-1,1]:
+		for frente: float in [-1,1]:
+			n.add_child(kit.block(Vector3(0.46,5,0.51),"madera_viga",Vector3(lado*4,0,frente*2.66)),true)
+		n.add_child(kit.block(Vector3(0.26,2.5,5.3),"madera_tabla",Vector3(lado*4,0,0)),true)
+		n.add_child(kit.box(Vector3(0.49,0.34,5.86),"madera_viga",Vector3(lado*4,5,0)),true)
+	n.add_child(kit.block(Vector3(8.2,5,0.29),"madera_tabla",Vector3(0,0,-2.66)),true)
+	n.add_child(kit.block(Vector3(9.44,0.27,6.61),"ladrillo_oscuro",Vector3.UP*5.34),true)
+	for i in 5:
+		n.add_child(kit.box(Vector3(0.15,0.17,6.6),"bronce",Vector3((i-2)*2.1,5.61,0)),true)
+	if rodillos:
+		for signo: float in [-1,1]:
+			n.add_child(kit.block(Vector3(0.46,3.7,1.21),"hierro",Vector3(3*signo,0,0)),true)
+		for i in 2:
+			var cilindro := kit.cylinder(0.79,0.79,6,"bronce",Vector3(-3,1.05+1.6*i,0),16)
+			cilindro.rotation.z = -PI/2
+			n.add_child(cilindro,true)
+		n.add_child(kit.solid(Vector3(6,3.44,1.23)),true)
+		n.add_child(kit.box(Vector3(4.24,1.64,0.054),"tela",Vector3(0,0.18,0.81)),true)
+	var sitio := _en(dx,dz)
+	kit.add(root,n,sitio.x,sitio.y,ang-giro,0,"Lavadero")
+
+func ln_anil() -> void:
+	giro = -0.41
+	_tina_ln(0,-5,2.6,true)
+	for lado: float in [-1,1]:
+		_tina_ln(lado*6,-6,1.71,false)
+		_tendal_ln(lado*9,-2,PI/2,4)
+	inscripcion("letrero", 3, 2, "Pileta de Añil", "No enjuagar los mapas a contraviento.")
+	manada("ln_caracol_jabon", ["caracol_jabon"], 2, -7, 6, 3.5)
+	manada("ln_colibri_tinte", ["colibri_tinte"], 4, 2, 9, 3.5)
+	manada("ln_sapo_tacho", ["sapo_tacho"], 3, 9, 5, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ln_azul", "accion_ln_azul", "herramientas", "Sumergí la muestra en el añil", 0, -2, "El agua se vuelve blanca y el escudo empieza a asomar.")
+	zona_mision("ln_anil", "Pileta de Añil", 17)
+
+func ln_pinzas() -> void:
+	giro = 0.55
+	for i in 4:
+		_tendal_ln(i*5-7.5,-5,PI/2+0.14*i,5)
+	inscripcion("letrero", 3, 2, "Tendal de las Garzas", "Una pinza por manga. Dos si corre viento sur.")
+	manada("ln_percha_garza", ["percha_garza"], 3, -8, 4, 3.5)
+	manada("ln_raton_pinza", ["raton_pinza"], 3, 6, 8, 3.5)
+	manada("ln_tijera_viento", ["tijera_viento"], 2, 10, 2, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ln_pedido", "accion_ln_pedido", "herramientas", "Sacá el pedido del gancho", 0, -2, "La orden pide cien camisas blancas para el desfile.")
+	zona_mision("ln_pinzas", "Tendal de las Garzas", 17)
+
+func ln_plancha() -> void:
+	giro = -1.23
+	_galpon_ln(0,-7,0,true)
+	for lado: float in [-1,1]:
+		_caldera_ln(lado*8,-5,0,7)
+		_tendal_ln(lado*10,2,PI/2,6)
+	inscripcion("letrero", 3, 2, "Casa de la Plancha Real", "La ropa de gala tiene prioridad sobre la lluvia.")
+	manada("ln_perro_almidon", ["perro_almidon"], 3, -5, 3, 3.5)
+	manada("ln_planchador_real", ["planchador_real", "perro_almidon"], 2, 0, 1, 3.5)
+	manada("ln_cuello_duro", ["cuello_duro"], 2, 5, 3, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ln_lluvia", "accion_ln_lluvia", "herramientas", "Levantá la plancha", 0, -2, "La tela pesa tanto como una persona dormida.")
+	zona_mision("ln_plancha", "Casa de la Plancha Real", 17)
+
+func ln_lana() -> void:
+	giro = 1.08
+	_galpon_ln(-4,-6,0.31,false)
+	_tendal_ln(5,-5,-0.36,5)
+	_tina_ln(8,0,1.37,true)
+	inscripcion("letrero", 3, 2, "Peinadero de Lana", "Antes de cardar, quitar los tréboles.")
+	manada("ln_lana_erizada", ["lana_erizada"], 4, -4, 9, 3.5)
+	manada("ln_urraca_hebilla", ["urraca_hebilla"], 2, 6, 6, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ln_colcha", "accion_ln_colcha", "herramientas", "Destrabá el peine grande", 0, -2, "Una hebra verde se enrosca en tu muñeca.")
+	zona_mision("ln_lana", "Peinadero de Lana", 17)
+
+func ln_lavadero() -> void:
+	giro = 0.0
+	_galpon_ln(0,-10,0,true)
+	_caldera_ln(-7,-11,0,12)
+	_caldera_ln(7,-11,0,8)
+	for lado: float in [-1,1]:
+		_galpon_ln(14*lado,0,-lado*PI/2,false)
+		_tina_ln(lado*6,-3,2.18,true)
+		_tendal_ln(lado*9,10,0,7)
+	inscripcion("senales",-3,1,"Entregas del palacio","Cien camisas blancas. Ni una nube. Las manchas azules se descuentan del jornal.")
+	inscripcion("letrero", 3, 2, "El Lavadero de Nubes", "Se devuelve la ropa con el tiempo que traía.")
+	_punto("ln_lila1", -6, 1)
+	_punto("ln_lila2", -8, 4)
+	_vecino("lila", -6, 1)
+	_punto("ln_gaston1", 7, 1)
+	_punto("ln_gaston2", 8, 6)
+	_vecino("gaston", 7, 1)
+	_punto("ln_enriqueta1", 0, -5)
+	_punto("ln_enriqueta2", -4, 4)
+	_vecino("enriqueta", 0, -5)
+	_punto("ln_rodolfo1", -10, -2)
+	_punto("ln_rodolfo2", -6, 8)
+	_vecino("rodolfo", -10, -2)
+	_punto("ln_melina1", 10, -3)
+	_punto("ln_melina2", 4, 7)
+	_vecino("melina", 10, -3)
+	zona_mision("ln_lavadero", "El Lavadero de Nubes", 22)
+
+func ln_manga() -> void:
+	giro = -0.26
+	_galpon_ln(0,-6,0,false)
+	for i in 3:
+		_tendal_ln(-9+i*3,-4,PI/2,3)
+	inscripcion("letrero", 3, 2, "Taller de Puños", "Las mangas que vuelvan sin dueño quedan en depósito.")
+	manada("ln_pez_manga", ["pez_manga"], 2, -7, 6, 3.5)
+	manada("ln_gato_cesto", ["gato_cesto"], 3, 9, 2, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ln_pulso", "accion_ln_pulso", "herramientas", "Dale vuelta al puño", 0, -2, "La dirección tiene una flechita que apunta al mar.")
+	zona_mision("ln_manga", "Taller de Puños", 17)
+
+func ln_sal() -> void:
+	giro = 0.69
+	for i in 4:
+		_tina_ln(i*4-6,-6,1.43,false)
+	_tendal_ln(0,-10,0,9)
+	inscripcion("letrero", 3, 2, "Patio de Sal", "La sal hace aparecer las marcas de la corte.")
+	manada("ln_mariposa_sal", ["mariposa_sal"], 3, -6, 7, 3.5)
+	manada("ln_escoba_lluvia", ["escoba_lluvia"], 2, 7, 3, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ln_prueba", "ln_prueba", "herramientas", "Aplicá la sal", 1, -3, "Aparece la corona de la casa real.")
+	zona_mision("ln_sal", "Patio de Sal", 17)
+
+func ln_hielo() -> void:
+	giro = 1.28
+	_caldera_ln(-6,-4,0.92,4)
+	_tina_ln(0,-6,2.1,true)
+	_tina_ln(5,-4,1.61,true)
+	inscripcion("letrero", 3, 2, "Depósito de Granizo", "Reservar una piedra de hielo por bolsillo.")
+	manada("ln_bolsa_granizo", ["bolsa_granizo"], 3, -5, 6, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ln_abrir", "ln_abrir", "herramientas", "Abrí el saco", 1, -3, "El granizo enfría los rodillos.")
+	zona_mision("ln_hielo", "Depósito de Granizo", 17)
+
+func ln_vaho() -> void:
+	giro = -0.73
+	for i in 3:
+		_caldera_ln(i*5-5,-5-i,0,3+i*3)
+	inscripcion("letrero", 3, 2, "Conducto de Vaho", "Cerrar antes de descolgar la ropa.")
+	manada("ln_molinete_vaho", ["molinete_vaho"], 4, 6, 7, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ln_cerrar", "ln_cerrar", "herramientas", "Cerrá el escape", -1, -2, "Se calla el silbido de las chimeneas.")
+	zona_mision("ln_vaho", "Conducto de Vaho", 17)
+
+func ln_hilo() -> void:
+	giro = 0.07
+	_galpon_ln(5,-6,-0.25,false)
+	_tendal_ln(-5,-5,0.44,5)
+	farol(-3,-2)
+	inscripcion("letrero", 3, 2, "Zurcidero", "Los hilos de regreso se guardan enteros.")
+	manada("ln_comadreja_hilo", ["comadreja_hilo"], 2, 6, 5, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ln_direccion", "ln_direccion", "herramientas", "Retirá la dirección", 1, -3, "El hilo deja de tirar hacia el mar.")
+	zona_mision("ln_hilo", "Zurcidero", 17)
+
+func ln_mantel() -> void:
+	giro = 0.0
+	_tendal_ln(-3,-6,0,8)
+	_tendal_ln(-9,0,PI/2,6)
+	_puente_rp(Vector3(7,_cota(7,0)+0.09,0),Vector3(137,_cota(137,0)+0.09,0),2.8,"frazada")
+	inscripcion("letrero", 3, 2, "Tendal de la Otra Orilla", "Cruzar con el mantel doblado y las manos libres.")
+	manada("ln_mantel_fugitivo", ["mantel_fugitivo"], 3, -3, 7, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ln_trebol", "ln_trebol", "herramientas", "Compará los tréboles", -2, -4, "Cuatro cuadrados del mismo mantel.")
+	zona_mision("ln_mantel", "Tendal de la Otra Orilla", 17)
+
+func ln_rayo() -> void:
+	giro = 0.0
+	_galpon_ln(3,-7,-0.21,false)
+	_caldera_ln(-6,-6,0,6)
+	_tendal_ln(9,-1,PI/2,4)
+	inscripcion("letrero", 3, 2, "Probador del Rayo", "Descargar la electricidad de los uniformes al entrar.")
+	manada("ln_maniqui_rayo", ["maniqui_rayo"], 2, 5, 6, 3.5)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	zona_mision("ln_rayo", "Probador del Rayo", 17)

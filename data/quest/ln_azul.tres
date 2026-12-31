@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ln_azul_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Acercate a la pileta de añil"
+type = &"reach"
+target = &"ln_anil"
+marker = &"ln_anil"
+
+[sub_resource type="Resource" id="ln_azul_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Sumergí la muestra en el añil"
+type = &"interact"
+target = &"accion_ln_azul"
+marker = &"ln_anil"
+
+[sub_resource type="Resource" id="ln_azul_prueba"]
+script = ExtResource("2_paso")
+id = &"prueba"
+text = "Frotá la muestra con sal"
+type = &"interact"
+target = &"ln_prueba"
+marker = &"ln_sal"
+
+[sub_resource type="Resource" id="ln_azul_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Lila"
+type = &"interact"
+target = &"charla_ln_lila"
+marker = &"lila"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"lila"
+region = &"archipielago"
+level = 61
+steps = Array[ExtResource("2_paso")]([SubResource("ln_azul_llegar"), SubResource("ln_azul_oficio"), SubResource("ln_azul_prueba"), SubResource("ln_azul_volver")])
+rewards = {"xp": 18100, "resources": {"oro": 1508}}
+prerequisites = Array[StringName]([])
+id = &"ln_azul"
+display_name = "El agua destiñe"
+description = "Mojá el pañuelo en la pileta del noroeste. Pasalo por la sal al este de la pileta para saber qué le sacaron al agua."

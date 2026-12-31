@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"archipielago"
+dialogue = &"dlg_lila"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "ln_lila1"}, {"anim": "sit", "hour": 10, "point": "ln_lila2"}, {"anim": "work", "hour": 16, "point": "ln_lila1"}, {"anim": "idle", "hour": 22, "point": "ln_lila2"}])
+greetings = {1: ["Apretá este pañuelo. Si sale una gota te regalo la tintorería."], "extra": [{"conditions": [{"type": "flag", "id": "ln_agua", "value": true}], "lines": ["Mi hermano volvió con la cantimplora llena."]}]}
+aspecto = {&"cara": &"amina", &"pelo": &"pelo_melena", &"color": &"pelirrojo", &"barba": &"", &"canas": 0.07, &"sombrero": false}
+id = &"lila"
+display_name = "Lila la tintorera"

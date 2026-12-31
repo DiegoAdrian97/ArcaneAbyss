@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ln_pulso_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Entrá al taller de puños"
+type = &"reach"
+target = &"ln_manga"
+marker = &"ln_manga"
+
+[sub_resource type="Resource" id="ln_pulso_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Dale vuelta al puño"
+type = &"interact"
+target = &"accion_ln_pulso"
+marker = &"ln_manga"
+
+[sub_resource type="Resource" id="ln_pulso_direccion"]
+script = ExtResource("2_paso")
+id = &"direccion"
+text = "Descosé la dirección"
+type = &"interact"
+target = &"ln_direccion"
+marker = &"ln_hilo"
+
+[sub_resource type="Resource" id="ln_pulso_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Melina"
+type = &"interact"
+target = &"charla_ln_melina"
+marker = &"melina"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"melina"
+region = &"archipielago"
+level = 65
+steps = Array[ExtResource("2_paso")]([SubResource("ln_pulso_llegar"), SubResource("ln_pulso_oficio"), SubResource("ln_pulso_direccion"), SubResource("ln_pulso_volver")])
+rewards = {"xp": 18100, "resources": {"oro": 1508}}
+prerequisites = Array[StringName]([])
+id = &"ln_pulso"
+display_name = "Mar adentro"
+description = "Buscá la manga en el taller del sudeste. Pasá por el zurcidero al oeste del taller y descosé la dirección sin cortar el hilo."

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ln_pedido_cerrar"]
+script = ExtResource("2_paso")
+id = &"cerrar"
+text = "Cerrá el escape de vapor"
+type = &"interact"
+target = &"ln_cerrar"
+marker = &"ln_vaho"
+
+[sub_resource type="Resource" id="ln_pedido_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Ahuyentá dos garzas percha"
+count = 2
+type = &"kill"
+target = &"percha_garza"
+marker = &"ln_pinzas"
+
+[sub_resource type="Resource" id="ln_pedido_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Sacá el pedido del gancho"
+type = &"interact"
+target = &"accion_ln_pedido"
+marker = &"ln_pinzas"
+
+[sub_resource type="Resource" id="ln_pedido_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Gastón"
+type = &"interact"
+target = &"charla_ln_gaston"
+marker = &"gaston"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"gaston"
+region = &"archipielago"
+level = 62
+steps = Array[ExtResource("2_paso")]([SubResource("ln_pedido_cerrar"), SubResource("ln_pedido_guardia"), SubResource("ln_pedido_oficio"), SubResource("ln_pedido_volver")])
+rewards = {"xp": 18100, "resources": {"oro": 1508}}
+prerequisites = Array[StringName]([&"ln_azul"])
+id = &"ln_pedido"
+display_name = "La orden de buen tiempo"
+description = "Cerrá el conducto del este. Espantá a dos garzas del tendal del nordeste y descolgá la orden que llevan de un lado a otro."

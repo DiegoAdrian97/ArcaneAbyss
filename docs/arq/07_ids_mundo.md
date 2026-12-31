@@ -770,3 +770,30 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 768…1280, z 768…1280.
 | `lv_mancha` | interacción | Depósito de Estuches | Compará la mancha |
 | `lv_puente` | zona | (1472,1088) | Puente de las Cuatro Cuerdas · ciervo_puente |
 | `lv_desarmar` | interacción | Puente de las Cuatro Cuerdas | Soltá las clavijas |
+
+## El Lavadero de Nubes (Archipiélago Celestial)
+
+| ID | Tipo | (x,z) | Uso |
+|---|---|---|---|
+| `ln_anil` | zona | (-832,3392) | Pileta de Añil · caracol_jabon, colibri_tinte, sapo_tacho |
+| `ln_pinzas` | zona | (-576,3392) | Tendal de las Garzas · percha_garza, raton_pinza, tijera_viento |
+| `ln_plancha` | zona | (-576,3776) | Casa de la Plancha Real · perro_almidon, planchador_real, cuello_duro |
+| `ln_lana` | zona | (-816,3488) | Peinadero de Lana · lana_erizada, urraca_hebilla |
+| `ln_lavadero` | zona | (-704,3520) | El Lavadero de Nubes ·  |
+| `lila` | vecino | El Lavadero de Nubes | `ln_lila1`, `ln_lila2`, `ln_azul`, `accion_ln_azul`, `charla_ln_lila` |
+| `gaston` | vecino | El Lavadero de Nubes | `ln_gaston1`, `ln_gaston2`, `ln_pedido`, `accion_ln_pedido`, `charla_ln_gaston` |
+| `enriqueta` | vecino | El Lavadero de Nubes | `ln_enriqueta1`, `ln_enriqueta2`, `ln_lluvia`, `accion_ln_lluvia`, `charla_ln_enriqueta` |
+| `rodolfo` | vecino | El Lavadero de Nubes | `ln_rodolfo1`, `ln_rodolfo2`, `ln_colcha`, `accion_ln_colcha`, `charla_ln_rodolfo` |
+| `melina` | vecino | El Lavadero de Nubes | `ln_melina1`, `ln_melina2`, `ln_pulso`, `accion_ln_pulso`, `charla_ln_melina` |
+| `ln_manga` | zona | (-576,3648) | Taller de Puños · pez_manga, gato_cesto |
+| `ln_sal` | zona | (-704,3392) | Patio de Sal · mariposa_sal, escoba_lluvia |
+| `ln_prueba` | interacción | Patio de Sal | Aplicá la sal |
+| `ln_hielo` | zona | (-704,3776) | Depósito de Granizo · bolsa_granizo |
+| `ln_abrir` | interacción | Depósito de Granizo | Abrí el saco |
+| `ln_vaho` | zona | (-576,3520) | Conducto de Vaho · molinete_vaho |
+| `ln_cerrar` | interacción | Conducto de Vaho | Cerrá el escape |
+| `ln_hilo` | zona | (-704,3648) | Zurcidero · comadreja_hilo |
+| `ln_direccion` | interacción | Zurcidero | Retirá la dirección |
+| `ln_mantel` | zona | (-960,3776) | Tendal de la Otra Orilla · mantel_fugitivo |
+| `ln_trebol` | interacción | Tendal de la Otra Orilla | Compará los tréboles |
+| `ln_rayo` | zona | (-816,3776) | Probador del Rayo · maniqui_rayo |

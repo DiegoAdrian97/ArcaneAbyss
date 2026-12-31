@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"percha_garza"
+display_name = "Garza percha"
+scene_path = "res://assets/models/chars/percha_garza.tscn"
+description = "Recoge las prendas de quien se distrae junto al canal."
+archetype = &"hechicero"
+base_hp = 166.0
+base_damage = 13.0
+base_xp = 64.0
+armor = 16.0
+resists = Dictionary[StringName, float]({&"fisico": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 4.1
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ln_pico_de_gancho", "shape": &"colada", "kind": &"melee", "anim": &"attack_a", "range": 2.8, "windup": 0.51, "recover": 0.81, "cooldown": 2.8, "damage_mult": 0.54, "element": &"arcano", "knockback": 5}, {"id": &"ln_guardarropa_volador", "shape": &"colada", "kind": &"area", "anim": &"attack_b", "range": 9.5, "windup": 0.93, "recover": 1.49, "cooldown": 8.0, "damage_mult": 0.73, "element": &"arcano", "knockback": 5}])

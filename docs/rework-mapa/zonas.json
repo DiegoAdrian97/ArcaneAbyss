@@ -5502,5 +5502,52 @@
    640,
    150
   ]
+ },
+ {
+  "id": "ln_lavadero",
+  "nombre": "El Lavadero de Nubes",
+  "region": "archipielago",
+  "fecha": "2026-12-31",
+  "commit": "ver registro",
+  "poligono_mundo": [
+   [
+    -1024,
+    3328
+   ],
+   [
+    -512,
+    3328
+   ],
+   [
+    -512,
+    3840
+   ],
+   [
+    -1024,
+    3840
+   ]
+  ],
+  "poligono_px": [
+   [
+    410,
+    887
+   ],
+   [
+    478,
+    887
+   ],
+   [
+    478,
+    956
+   ],
+   [
+    410,
+    956
+   ]
+  ],
+  "etiqueta_px": [
+   190,
+   901
+  ]
  }
 ]

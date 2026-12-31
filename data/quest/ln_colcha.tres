@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ln_colcha_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Apartá tres vellones erizados"
+count = 3
+type = &"kill"
+target = &"lana_erizada"
+marker = &"ln_lana"
+
+[sub_resource type="Resource" id="ln_colcha_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Destrabá el peine grande"
+type = &"interact"
+target = &"accion_ln_colcha"
+marker = &"ln_lana"
+
+[sub_resource type="Resource" id="ln_colcha_trebol"]
+script = ExtResource("2_paso")
+id = &"trebol"
+text = "Compará la hebra con el mantel"
+type = &"interact"
+target = &"ln_trebol"
+marker = &"ln_mantel"
+
+[sub_resource type="Resource" id="ln_colcha_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Rodolfo"
+type = &"interact"
+target = &"charla_ln_rodolfo"
+marker = &"rodolfo"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"rodolfo"
+region = &"archipielago"
+level = 64
+steps = Array[ExtResource("2_paso")]([SubResource("ln_colcha_guardia"), SubResource("ln_colcha_oficio"), SubResource("ln_colcha_trebol"), SubResource("ln_colcha_volver")])
+rewards = {"xp": 18100, "resources": {"oro": 1508}}
+prerequisites = Array[StringName]([])
+id = &"ln_colcha"
+display_name = "Los cuadrados del mantel"
+description = "Apartá tres vellones del peinadero del oeste. Abrí el peine y llevá la lana por la pasarela al tendal del sudoeste para comparar el dibujo."

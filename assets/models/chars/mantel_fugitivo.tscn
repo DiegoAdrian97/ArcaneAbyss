@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/nubes/pliegues.gd" id="1"]
+
+[node name="mantel_fugitivo" type="Node3D"]
+script = ExtResource("1")
+especie = &"mantel_fugitivo"
+altura = 1.241
+pulso = 2.42
+paso = [["iz", Vector3(0.0, 0.0, 23.0), 0.0, 1], ["de", Vector3(0.0, 0.0, -13.0), 0.125, 1], ["pecho", Vector3(13.0, 0.0, 0.0), 0.25, 1], ["pecho", "p", Vector3(0.0, 0.23, 0.0), 0.375, 2]]
+poses = [{"iz": Vector3(0.0, 0.0, -79.0)}, {"iz": Vector3(0.0, 42.0, 51.0), "pecho": Vector3(0.0, 0.0, 37.0)}, {"e:pecho": Vector3(0.61, 1.0, 0.57)}, {"pecho": Vector3(0.0, 116.0, 0.0), "e:pecho": Vector3(1.43, 1.0, 1.4)}]
+partes = Array[Dictionary]([
+{"padre":"iz", "pos":Vector3(-0.096,0.145,0.000), "rot":Vector3(0,0,0.0), "forma":"caja", "tam":[0.214, 0.058, 1.41], "mat":"lino"},
+{"padre":"de", "pos":Vector3(0.096,0.145,0.000), "rot":Vector3(0,0,-0.0), "forma":"caja", "tam":[0.214, 0.058, 1.41], "mat":"lino"},
+{"padre":"iz", "pos":Vector3(-0.096,0.054,-0.697), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.07254000000000001, 0.093], "mat":"lino"},
+{"padre":"de", "pos":Vector3(0.096,0.054,-0.697), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.07254000000000001, 0.093], "mat":"lino"},
+{"padre":"iz", "pos":Vector3(-0.096,0.054,0.704), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.093, 0.234, 0.042], "mat":"anil"},
+{"padre":"de", "pos":Vector3(0.096,0.054,0.704), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.093, 0.234, 0.042], "mat":"anil"},
+{"padre":"iz", "pos":Vector3(-0.281,0.087,0.000), "rot":Vector3(0,0,10.939122802502654), "forma":"caja", "tam":[0.214, 0.058, 1.41], "mat":"fresa"},
+{"padre":"de", "pos":Vector3(0.281,0.087,0.000), "rot":Vector3(0,0,-10.939122802502654), "forma":"caja", "tam":[0.214, 0.058, 1.41], "mat":"fresa"},
+{"padre":"iz", "pos":Vector3(-0.281,-0.004,-0.697), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.07254000000000001, 0.093], "mat":"lino"},
+{"padre":"de", "pos":Vector3(0.281,-0.004,-0.697), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.07254000000000001, 0.093], "mat":"lino"},
+{"padre":"iz", "pos":Vector3(-0.281,-0.004,0.704), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.093, 0.234, 0.042], "mat":"anil"},
+{"padre":"de", "pos":Vector3(0.281,-0.004,0.704), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.093, 0.234, 0.042], "mat":"anil"},
+{"padre":"iz", "pos":Vector3(-0.466,-0.039,0.000), "rot":Vector3(0,0,11.820866548733862), "forma":"caja", "tam":[0.214, 0.058, 1.41], "mat":"lino"},
+{"padre":"de", "pos":Vector3(0.466,-0.039,0.000), "rot":Vector3(0,0,-11.820866548733862), "forma":"caja", "tam":[0.214, 0.058, 1.41], "mat":"lino"},
+{"padre":"iz", "pos":Vector3(-0.466,-0.130,-0.697), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.07254000000000001, 0.093], "mat":"lino"},
+{"padre":"de", "pos":Vector3(0.466,-0.130,-0.697), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.07254000000000001, 0.093], "mat":"lino"},
+{"padre":"iz", "pos":Vector3(-0.466,-0.130,0.704), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.093, 0.234, 0.042], "mat":"anil"},
+{"padre":"de", "pos":Vector3(0.466,-0.130,0.704), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.093, 0.234, 0.042], "mat":"anil"},
+{"padre":"iz", "pos":Vector3(-0.651,-0.135,0.000), "rot":Vector3(0,0,1.8345601047782738), "forma":"caja", "tam":[0.214, 0.058, 1.41], "mat":"fresa"},
+{"padre":"de", "pos":Vector3(0.651,-0.135,0.000), "rot":Vector3(0,0,-1.8345601047782738), "forma":"caja", "tam":[0.214, 0.058, 1.41], "mat":"fresa"},
+{"padre":"iz", "pos":Vector3(-0.651,-0.226,-0.697), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.07254000000000001, 0.093], "mat":"lino"},
+{"padre":"de", "pos":Vector3(0.651,-0.226,-0.697), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.07254000000000001, 0.093], "mat":"lino"},
+{"padre":"iz", "pos":Vector3(-0.651,-0.226,0.704), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.093, 0.234, 0.042], "mat":"anil"},
+{"padre":"de", "pos":Vector3(0.651,-0.226,0.704), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.093, 0.234, 0.042], "mat":"anil"},
+{"padre":"iz", "pos":Vector3(-0.836,-0.124,0.000), "rot":Vector3(0,0,-9.838432439003066), "forma":"caja", "tam":[0.214, 0.058, 1.41], "mat":"lino"},
+{"padre":"de", "pos":Vector3(0.836,-0.124,0.000), "rot":Vector3(0,0,9.838432439003066), "forma":"caja", "tam":[0.214, 0.058, 1.41], "mat":"lino"},
+{"padre":"iz", "pos":Vector3(-0.836,-0.215,-0.697), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.07254000000000001, 0.093], "mat":"lino"},
+{"padre":"de", "pos":Vector3(0.836,-0.215,-0.697), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.07254000000000001, 0.093], "mat":"lino"},
+{"padre":"iz", "pos":Vector3(-0.836,-0.215,0.704), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.093, 0.234, 0.042], "mat":"anil"},
+{"padre":"de", "pos":Vector3(0.836,-0.215,0.704), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.093, 0.234, 0.042], "mat":"anil"},
+{"padre":"iz", "pos":Vector3(-1.021,-0.014,0.000), "rot":Vector3(0,0,-12.4660155706208), "forma":"caja", "tam":[0.214, 0.058, 1.41], "mat":"fresa"},
+{"padre":"de", "pos":Vector3(1.021,-0.014,0.000), "rot":Vector3(0,0,12.4660155706208), "forma":"caja", "tam":[0.214, 0.058, 1.41], "mat":"fresa"},
+{"padre":"iz", "pos":Vector3(-1.021,-0.105,-0.697), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.07254000000000001, 0.093], "mat":"lino"},
+{"padre":"de", "pos":Vector3(1.021,-0.105,-0.697), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.07254000000000001, 0.093], "mat":"lino"},
+{"padre":"iz", "pos":Vector3(-1.021,-0.105,0.704), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.093, 0.234, 0.042], "mat":"anil"},
+{"padre":"de", "pos":Vector3(1.021,-0.105,0.704), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.093, 0.234, 0.042], "mat":"anil"},
+{"padre":"testa", "pos":Vector3(-0.094,0.088,-0.719), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.07], "mat":"anil"},
+{"padre":"testa", "pos":Vector3(0.094,0.088,-0.719), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.07], "mat":"anil"},
+{"padre":"testa", "pos":Vector3(-0.094,0.088,-0.776), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.0364], "mat":"azul"},
+{"padre":"testa", "pos":Vector3(0.094,0.088,-0.776), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.0364], "mat":"azul"},
+{"padre":"iz", "pos":Vector3(-0.824,-0.044,-0.716), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.07332, 0.094], "mat":"cobre"},
+{"padre":"de", "pos":Vector3(0.824,-0.044,-0.716), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.07332, 0.094], "mat":"cobre"},
+{"padre":"iz", "pos":Vector3(-0.824,-0.044,-0.716), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.06674], "mat":"fresa"},
+{"padre":"de", "pos":Vector3(0.824,-0.044,-0.716), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.06674], "mat":"fresa"},
+{"padre":"iz", "pos":Vector3(-0.824,-0.044,-0.781), "rot":Vector3(0,0,-38), "forma":"caja", "tam":[0.08084, 0.013160000000000002, 0.022], "mat":"lino"},
+{"padre":"de", "pos":Vector3(0.824,-0.044,-0.781), "rot":Vector3(0,0,38), "forma":"caja", "tam":[0.08084, 0.013160000000000002, 0.022], "mat":"lino"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.241, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.241, 0)

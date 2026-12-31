@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ln_lluvia_abrir"]
+script = ExtResource("2_paso")
+id = &"abrir"
+text = "Abrí el saco de hielo"
+type = &"interact"
+target = &"ln_abrir"
+marker = &"ln_hielo"
+
+[sub_resource type="Resource" id="ln_lluvia_mando"]
+script = ExtResource("2_paso")
+id = &"mando"
+text = "Vencé al Planchador Real"
+type = &"kill"
+target = &"planchador_real"
+marker = &"ln_plancha"
+
+[sub_resource type="Resource" id="ln_lluvia_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Levantá la plancha"
+type = &"interact"
+target = &"accion_ln_lluvia"
+marker = &"ln_plancha"
+
+[sub_resource type="Resource" id="ln_lluvia_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Elegí dónde soltar la lluvia"
+type = &"choice"
+options = Array[Dictionary]([{"id": "aljibe", "text": "Escurrila en las cisternas.", "effects": [{"type": "flag", "id": "ln_aljibe", "value": true}], "rewards": {}}, {"id": "huerta", "text": "Llevemos la nube a las huertas.", "effects": [{"type": "flag", "id": "ln_huerta", "value": true}], "rewards": {}}])
+marker = &"enriqueta"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"enriqueta"
+region = &"archipielago"
+level = 63
+steps = Array[ExtResource("2_paso")]([SubResource("ln_lluvia_abrir"), SubResource("ln_lluvia_mando"), SubResource("ln_lluvia_oficio"), SubResource("ln_lluvia_volver")])
+rewards = {"xp": 26500, "resources": {"oro": 1508}, "flags": {"ln_agua": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"ln_pedido"])
+id = &"ln_lluvia"
+display_name = "Una tormenta en el bolsillo"
+description = "Abrí el saco del granizo al sur. En la casa del sudeste vencé al Planchador Real y levantá la plancha. Traé la nube envuelta."

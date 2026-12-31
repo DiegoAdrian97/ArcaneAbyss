@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"mariposa_sal"
+display_name = "Mariposa de sal"
+scene_path = "res://assets/models/chars/mariposa_sal.tscn"
+description = "Bebe el sudor de la ropa de trabajo."
+archetype = &"hechicero"
+base_hp = 178.0
+base_damage = 11.0
+base_xp = 74.0
+armor = 12.0
+resists = Dictionary[StringName, float]({&"fisico": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 4.1
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ln_polvo_de_salina", "shape": &"colada", "kind": &"melee", "anim": &"attack_a", "range": 2.8, "windup": 0.51, "recover": 0.81, "cooldown": 2.8, "damage_mult": 0.54, "element": &"arcano", "knockback": 3}, {"id": &"ln_desecacion_de_alas", "shape": &"colada", "kind": &"area", "anim": &"attack_b", "range": 9.5, "windup": 0.93, "recover": 1.49, "cooldown": 9.0, "damage_mult": 0.73, "element": &"arcano", "knockback": 3}])

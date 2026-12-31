@@ -352,6 +352,19 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "lv_prensa", "x": 1600, "z": 832, "b": "cordillera", "r": 17, "y": 56.2},
 	{"t": "lv_caja", "x": 1728, "z": 1216, "b": "cordillera", "r": 17, "y": 45.5},
 	{"t": "lv_puente", "x": 1472, "z": 1088, "b": "cordillera", "r": 17, "y": 64.7},
+	# El Lavadero de Nubes (12, 26)
+	{"t": "ln_anil", "x": -832, "z": 3392, "b": "archipielago", "r": 17, "y": 34},
+	{"t": "ln_pinzas", "x": -576, "z": 3392, "b": "archipielago", "r": 17, "y": 19.8},
+	{"t": "ln_plancha", "x": -576, "z": 3776, "b": "archipielago", "r": 17, "y": 22.5},
+	{"t": "ln_lana", "x": -816, "z": 3488, "b": "archipielago", "r": 17, "y": 26.9},
+	{"t": "ln_lavadero", "x": -704, "z": 3520, "b": "archipielago", "r": 22, "y": 19.8},
+	{"t": "ln_manga", "x": -576, "z": 3648, "b": "archipielago", "r": 17, "y": 26.4},
+	{"t": "ln_sal", "x": -704, "z": 3392, "b": "archipielago", "r": 17, "y": 29.7},
+	{"t": "ln_hielo", "x": -704, "z": 3776, "b": "archipielago", "r": 17, "y": 20.1},
+	{"t": "ln_vaho", "x": -576, "z": 3520, "b": "archipielago", "r": 17, "y": 18.7},
+	{"t": "ln_hilo", "x": -704, "z": 3648, "b": "archipielago", "r": 17, "y": 18.3},
+	{"t": "ln_mantel", "x": -960, "z": 3776, "b": "archipielago", "r": 17, "y": 4.6},
+	{"t": "ln_rayo", "x": -816, "z": 3776, "b": "archipielago", "r": 17, "y": 19.1},
 ]
 
 static var _datos: MundoData
