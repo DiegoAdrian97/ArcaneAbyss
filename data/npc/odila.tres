@@ -12,9 +12,9 @@ greetings = {1: ["Si te ofrecen mi novela por entregas, contá primero las pági
 aspecto = {
 &"barba": &"",
 &"canas": 0.0,
-&"cara": &"mei",
-&"color": &"negro",
-&"pelo": &"pelo_trenza",
+&"cara": &"isela",
+&"color": &"ceniza",
+&"pelo": &"pelo_lado",
 &"sombrero": false
 }
 id = &"odila"

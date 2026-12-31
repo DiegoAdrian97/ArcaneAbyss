@@ -13,8 +13,8 @@ aspecto = {
 &"barba": &"",
 &"canas": 0.35,
 &"cara": &"carmela",
-&"color": &"negro",
-&"pelo": &"pelo_rodete",
+&"color": &"castano",
+&"pelo": &"pelo_coleta",
 &"sombrero": false
 }
 id = &"selma"

@@ -10,10 +10,10 @@ scene_path = "res://assets/models/chars/aldeano.tscn"
 routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "cv_flavio1"}, {"anim": "sit", "hour": 10, "point": "cv_flavio2"}, {"anim": "work", "hour": 16, "point": "cv_flavio1"}, {"anim": "idle", "hour": 22, "point": "cv_flavio2"}])
 greetings = {1: ["¿Te sobra un dedo? Necesito medir esta alianza y a mí ya no me entra."], "extra": [{"conditions": [{"type": "flag", "id": "coro_libre", "value": true}], "lines": ["Ahora puedo oír el metal cuando lo golpeo. Antes me contestaba."]}]}
 aspecto = {
-&"barba": &"barba_larga",
+&"barba": &"barba_candado",
 &"canas": 0.7,
-&"cara": &"osvaldo",
-&"color": &"ceniza",
+&"cara": &"tupac",
+&"color": &"negro",
 &"pelo": &"pelo_corto",
 &"sombrero": false
 }

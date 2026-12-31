@@ -12,8 +12,8 @@ greetings = {1: ["Cuando una abeja vuelve al panal baila para decir dónde estuv
 aspecto = {
 &"barba": &"",
 &"canas": 0.0,
-&"cara": &"mei",
-&"color": &"negro",
+&"cara": &"juana",
+&"color": &"castano_oscuro",
 &"pelo": &"pelo_trenza",
 &"sombrero": false
 }

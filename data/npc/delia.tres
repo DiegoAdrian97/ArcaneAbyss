@@ -12,9 +12,9 @@ greetings = {1: ["No te rías cerca de los cardos. Te dejan sin ganas de hacerlo
 aspecto = {
 &"barba": &"",
 &"canas": 0.35,
-&"cara": &"carmela",
-&"color": &"negro",
-&"pelo": &"pelo_rodete",
+&"cara": &"rita",
+&"color": &"miel",
+&"pelo": &"pelo_corona",
 &"sombrero": false
 }
 id = &"delia"

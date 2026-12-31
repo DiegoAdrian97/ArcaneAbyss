@@ -12893,7 +12893,7 @@ func ce_sonda() -> void:
 	_cabrestante_ce(0,-4,3,4)
 	yunque_enorme(0,-4,0,0.7)
 	for i in 5:
-		pon("cristal_b",-8,-6+i*2,0,0.5+i*0.21)
+		planta("cristal_b",-8,-6+i*2,0.5+i*0.21)
 	inscripcion("letrero", 3, 2, "Sismógrafo de Hueso", "Dos golpes son roca. Tres, un pedido de auxilio.")
 	manada("ce_grillo_sonda", ["grillo_sonda"], 2, -7, 6, 3.5)
 	manada("ce_mantis_caldera", ["mantis_caldera"], 3, 7, 7, 3.5)
@@ -12988,7 +12988,7 @@ func ce_senales() -> void:
 func ce_mina() -> void:
 	giro = -1.05
 	for i in 4:
-		pon("cristal_b",i*2-4,-5-i*0.6,0,1.8-i*0.2)
+		planta("cristal_b",i*2-4,-5-i*0.6,1.8-i*0.2)
 	_cabrestante_ce(-6,0,2.5,4)
 	inscripcion("letrero", 3, 2, "Mina de Oro Falso", "El oro de esta veta sólo sirve para escribir.")
 	manada("ce_cabra_pirita", ["cabra_pirita"], 3, -6, 7, 3.5)

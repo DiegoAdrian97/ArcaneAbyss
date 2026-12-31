@@ -12,8 +12,8 @@ greetings = {1: ["Quedan cien hojas antes de que salga el reparto."], "extra": [
 aspecto = {
 &"barba": &"",
 &"canas": 0.8,
-&"cara": &"eufemia",
-&"color": &"gris",
+&"cara": &"amina",
+&"color": &"negro",
 &"pelo": &"pelo_corona",
 &"sombrero": false
 }

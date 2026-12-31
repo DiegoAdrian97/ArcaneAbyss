@@ -12,9 +12,9 @@ greetings = {1: ["¿Te vendo el diario de mañana? Si lo leés acá te hago prec
 aspecto = {
 &"barba": &"",
 &"canas": 0.35,
-&"cara": &"carmela",
-&"color": &"negro",
-&"pelo": &"pelo_rodete",
+&"cara": &"sofia",
+&"color": &"pelirrojo",
+&"pelo": &"pelo_rulos",
 &"sombrero": false
 }
 id = &"olga"
