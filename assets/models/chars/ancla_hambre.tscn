@@ -1,26 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/astillero/casco.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/astillero/casco.gd" id="1_cuerpo"]
 
 [node name="ancla_hambre" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"ancla_hambre"
-calado = 1.16
-periodo = 2.07
-planos = Array[Dictionary]([
-{"padre":"quilla", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.17, 1.56, 0.18], "mat":"brea"},
-{"padre":"quilla", "pos":Vector3(0.000,0.870,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.1872, 0.24], "mat":"remache"},
-{"padre":"quilla", "pos":Vector3(0.000,0.420,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[1.05, 0.14, 0.14], "mat":"remache"},
-{"padre":"babor", "pos":Vector3(-0.160,-0.530,0.000), "rot":Vector3(0,0,-31), "forma":"caja", "tam":[0.87, 0.16, 0.2], "mat":"brea"},
-{"padre":"estribor", "pos":Vector3(0.160,-0.530,0.000), "rot":Vector3(0,0,31), "forma":"caja", "tam":[0.87, 0.16, 0.2], "mat":"brea"},
-{"padre":"babor", "pos":Vector3(-0.500,-0.240,0.000), "rot":Vector3(0,0,-10), "forma":"prisma", "tam":[0.48, 0.56, 0.13], "mat":"norte"},
-{"padre":"estribor", "pos":Vector3(0.500,-0.240,0.000), "rot":Vector3(0,0,10), "forma":"prisma", "tam":[0.48, 0.56, 0.13], "mat":"norte"},
-{"padre":"quilla", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.092], "mat":"norte"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 1.16, -0.53)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 1.16, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)

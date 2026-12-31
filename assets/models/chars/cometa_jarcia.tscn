@@ -1,27 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/astillero/casco.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/astillero/casco.gd" id="1_cuerpo"]
 
 [node name="cometa_jarcia" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"cometa_jarcia"
-calado = 1.47
-periodo = 2.70
-planos = Array[Dictionary]([
-{"padre":"babor", "pos":Vector3(-0.050,0.000,0.000), "rot":Vector3(0,0,12), "forma":"prisma", "tam":[0.48, 1.4, 0.08], "mat":"vela"},
-{"padre":"estribor", "pos":Vector3(0.050,0.000,0.000), "rot":Vector3(0,0,-12), "forma":"prisma", "tam":[0.48, 1.4, 0.08], "mat":"vela"},
-{"padre":"quilla", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.05, 1.6, 0.09], "mat":"remache"},
-{"padre":"quilla", "pos":Vector3(0.000,-0.700,0.000), "rot":Vector3(0,0,0), "forma":"prisma", "tam":[0.2, 0.17, 0.07], "mat":"alga"},
-{"padre":"quilla", "pos":Vector3(0.000,-0.810,0.160), "rot":Vector3(0,0,17), "forma":"prisma", "tam":[0.2, 0.17, 0.07], "mat":"sur"},
-{"padre":"quilla", "pos":Vector3(0.000,-0.920,0.320), "rot":Vector3(0,0,34), "forma":"prisma", "tam":[0.2, 0.17, 0.07], "mat":"alga"},
-{"padre":"quilla", "pos":Vector3(0.000,-1.030,0.480), "rot":Vector3(0,0,51), "forma":"prisma", "tam":[0.2, 0.17, 0.07], "mat":"sur"},
-{"padre":"quilla", "pos":Vector3(0.000,-1.140,0.640), "rot":Vector3(0,0,68), "forma":"prisma", "tam":[0.2, 0.17, 0.07], "mat":"alga"},
-{"padre":"quilla", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.092], "mat":"sur"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 1.47, -0.53)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 1.47, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)

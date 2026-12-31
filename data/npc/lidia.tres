@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"dimension_vacio"
 dialogue = &"dlg_lidia"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "ai_lidia1"}, {"anim": "idle", "hour": 10, "point": "ai_lidia2"}, {"anim": "idle", "hour": 16, "point": "ai_lidia1"}, {"anim": "idle", "hour": 22, "point": "ai_lidia2"}])
-greetings = {1: ["Afirmate al banco. Si la viruta te roza la frente, agarrate con las dos manos."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "ai_lidia1"}, {"anim": "idle", "hour": 11, "point": "ai_lidia2"}, {"anim": "sit", "hour": 13, "point": "ai_fogon1"}, {"anim": "work", "hour": 15, "point": "ai_lidia1"}, {"anim": "idle", "hour": 19, "point": "ai_viruta"}, {"anim": "sit", "hour": 21, "point": "ai_fogon1"}])
+greetings = {
+1: ["Afirmate al banco. Si la viruta te roza la frente, agarrate con las dos manos.", "Pasame los clavos. No, esos no: los que están en el techo."],
+50: ["Te guardé un retazo del árbol. Pesa menos que nada, así que atalo."],
+"extra": [{"conditions": [{"type": "flag", "id": "astillero_a_pique", "value": true}], "lines": ["La viruta cae. Barrí tres veces hoy, nada más que por gusto."]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.0,

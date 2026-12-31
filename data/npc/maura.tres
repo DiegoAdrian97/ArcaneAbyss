@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"dimension_vacio"
 dialogue = &"dlg_maura"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "ai_maura1"}, {"anim": "idle", "hour": 10, "point": "ai_maura2"}, {"anim": "idle", "hour": 16, "point": "ai_maura1"}, {"anim": "idle", "hour": 22, "point": "ai_maura2"}])
-greetings = {1: ["No gastes el aire en saludar. Contá hasta treinta."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "ai_maura1"}, {"anim": "idle", "hour": 10, "point": "ai_maura2"}, {"anim": "sit", "hour": 12, "point": "ai_maura2"}, {"anim": "work", "hour": 16, "point": "ai_maura1"}, {"anim": "idle", "hour": 20, "point": "ai_lidia2"}, {"anim": "sit", "hour": 22, "point": "ai_fogon2"}])
+greetings = {
+1: ["No gastes el aire en saludar. Contá hasta treinta.", "Hablá corto. Las palabras largas empañan la escafandra."],
+50: ["Con vos puedo gastar aire. Dale, contame algo largo."],
+"extra": [{"conditions": [{"type": "flag", "id": "astillero_a_pique", "value": true}], "lines": ["Salió una nube con forma de ola. La saludé por las dudas."]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.8,

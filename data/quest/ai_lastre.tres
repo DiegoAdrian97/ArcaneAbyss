@@ -3,23 +3,34 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
-[sub_resource type="Resource" id="ai_lastre_llegar"]
+[sub_resource type="Resource" id="Resource_ai_lastre_0"]
 script = ExtResource("2_paso")
-id = &"llegar"
-text = "Buscá Pozo de las Anclas"
-type = &"reach"
-target = &"ai_anclaje"
+id = &"lingotes"
+text = "Leé en voz alta los lingotes con nombre"
+type = &"interact"
+target = &"lingote_ai"
+count = 3
 marker = &"ai_anclaje"
 
-[sub_resource type="Resource" id="ai_lastre_guardia"]
+[sub_resource type="Resource" id="Resource_ai_lastre_1"]
+script = ExtResource("2_paso")
+id = &"grilletes"
+text = "Cortá los grilletes sueltos"
+type = &"kill"
+target = &"grillete_gemelo"
+count = 4
+marker = &"ai_anclaje"
+
+[sub_resource type="Resource" id="Resource_ai_lastre_2"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Cabrestante viudo»"
+text = "Frená a los cabrestantes que se tragaron el contrapeso"
 type = &"kill"
 target = &"cabrestante_viudo"
+count = 2
 marker = &"ai_anclaje"
 
-[sub_resource type="Resource" id="ai_lastre_oficio"]
+[sub_resource type="Resource" id="Resource_ai_lastre_3"]
 script = ExtResource("2_paso")
 id = &"oficio"
 text = "Dale vuelta a la pesa del pozo"
@@ -27,10 +38,10 @@ type = &"interact"
 target = &"accion_ai_lastre"
 marker = &"ai_anclaje"
 
-[sub_resource type="Resource" id="ai_lastre_volver"]
+[sub_resource type="Resource" id="Resource_ai_lastre_4"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Remo"
+text = "Decile a Remo qué nombre hay en el dorso"
 type = &"interact"
 target = &"charla_ai_remo"
 marker = &"remo"
@@ -41,9 +52,9 @@ act = 3
 giver = &"remo"
 region = &"dimension_vacio"
 level = 89
-steps = Array[ExtResource("2_paso")]([SubResource("ai_lastre_llegar"), SubResource("ai_lastre_guardia"), SubResource("ai_lastre_oficio"), SubResource("ai_lastre_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_ai_lastre_0"), SubResource("Resource_ai_lastre_1"), SubResource("Resource_ai_lastre_2"), SubResource("Resource_ai_lastre_3"), SubResource("Resource_ai_lastre_4")])
 rewards = {"xp": 36000, "resources": {"oro": 2600}}
 prerequisites = Array[StringName]([&"ai_quilla"])
 id = &"ai_lastre"
 display_name = "Lo que pesa un nombre"
-description = "El cabrestante se tragó el contrapeso. Está al norte, en el pozo. Frenalo y girá la pesa. Fijate en el nombre del dorso."
+description = "Las anclas del pozo, al norte, se hicieron con lingotes de gente que ya no está. Hay que leer los que quedan y ver qué nombre esconde la pesa."

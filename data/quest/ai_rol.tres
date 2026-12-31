@@ -3,23 +3,33 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
-[sub_resource type="Resource" id="ai_rol_llegar"]
+[sub_resource type="Resource" id="Resource_ai_rol_0"]
 script = ExtResource("2_paso")
 id = &"llegar"
-text = "Buscá Puente sin Capitán"
+text = "Buscá el Puente sin Capitán"
 type = &"reach"
 target = &"ai_puente"
 marker = &"ai_puente"
 
-[sub_resource type="Resource" id="ai_rol_guardia"]
+[sub_resource type="Resource" id="Resource_ai_rol_1"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Vigía inverso»"
+text = "Quitá del medio a los vigías inversos"
 type = &"kill"
 target = &"vigia_inverso"
+count = 3
 marker = &"ai_puente"
 
-[sub_resource type="Resource" id="ai_rol_mando"]
+[sub_resource type="Resource" id="Resource_ai_rol_2"]
+script = ExtResource("2_paso")
+id = &"nombres"
+text = "Copiá los nombres de las naves enterradas"
+type = &"interact"
+target = &"renglon_ai"
+count = 3
+marker = &"ai_osario"
+
+[sub_resource type="Resource" id="Resource_ai_rol_3"]
 script = ExtResource("2_paso")
 id = &"mando"
 text = "Vencé al Almirante hueco"
@@ -27,7 +37,7 @@ type = &"kill"
 target = &"almirante_hueco"
 marker = &"ai_puente"
 
-[sub_resource type="Resource" id="ai_rol_oficio"]
+[sub_resource type="Resource" id="Resource_ai_rol_4"]
 script = ExtResource("2_paso")
 id = &"oficio"
 text = "Volvé a inscribir a Sila en el rol"
@@ -35,10 +45,18 @@ type = &"interact"
 target = &"accion_ai_rol"
 marker = &"ai_puente"
 
-[sub_resource type="Resource" id="ai_rol_volver"]
+[sub_resource type="Resource" id="Resource_ai_rol_5"]
+script = ExtResource("2_paso")
+id = &"ultimo"
+text = "Decidí con Sila qué va en el último renglón"
+type = &"choice"
+options = Array[Dictionary]([{"id": "hija", "text": "El nombre de la hija, con todas las letras.", "effects": [], "rewards": {"resources": {"oro": 400}}}, {"id": "blanco", "text": "En blanco, para quien llegue tarde.", "effects": [], "rewards": {"resources": {"oro": 400}}}])
+marker = &"sila"
+
+[sub_resource type="Resource" id="Resource_ai_rol_6"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Sila"
+text = "Hablá con Sila"
 type = &"interact"
 target = &"charla_ai_sila"
 marker = &"sila"
@@ -49,9 +67,9 @@ act = 3
 giver = &"sila"
 region = &"dimension_vacio"
 level = 90
-steps = Array[ExtResource("2_paso")]([SubResource("ai_rol_llegar"), SubResource("ai_rol_guardia"), SubResource("ai_rol_mando"), SubResource("ai_rol_oficio"), SubResource("ai_rol_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_ai_rol_0"), SubResource("Resource_ai_rol_1"), SubResource("Resource_ai_rol_2"), SubResource("Resource_ai_rol_3"), SubResource("Resource_ai_rol_4"), SubResource("Resource_ai_rol_5"), SubResource("Resource_ai_rol_6")])
 rewards = {"xp": 50000, "resources": {"oro": 2600}, "flags": {"astillero_a_pique": true}, "items": ["conjunto"]}
 prerequisites = Array[StringName]([&"ai_lastre"])
 id = &"ai_rol"
 display_name = "Nadie queda en tierra"
-description = "En el puente al noreste hay un vigía que lee el rol al revés. Quitalo del medio, vencé al almirante y anotame otra vez. A mi hija la llevo a upa."
+description = "En el puente al noreste hay vigías que leen el rol al revés y un almirante sin nadie adentro. Sila quiere volver a la lista, con todos los que faltan."

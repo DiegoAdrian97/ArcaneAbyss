@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"dimension_vacio"
 dialogue = &"dlg_nadir"
 scene_path = "res://assets/models/chars/aldeano.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "ai_nadir1"}, {"anim": "idle", "hour": 10, "point": "ai_nadir2"}, {"anim": "idle", "hour": 16, "point": "ai_nadir1"}, {"anim": "idle", "hour": 22, "point": "ai_nadir2"}])
-greetings = {1: ["Vendí el norte por un plato de fruta. Era invierno, no me juzgues."]}
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "ai_nadir1"}, {"anim": "work", "hour": 9, "point": "ai_nadir2"}, {"anim": "sit", "hour": 13, "point": "ai_fogon3"}, {"anim": "idle_b", "hour": 14, "point": "ai_nadir2"}, {"anim": "idle", "hour": 18, "point": "ai_nadir1"}, {"anim": "sit", "hour": 20, "point": "ai_nadir2"}])
+greetings = {
+1: ["Vendí el norte por un plato de fruta. Era invierno, no me juzgues.", "¿Buscás una dirección? Tengo tres. La cuarta la empeñé."],
+50: ["A vos te presto el catalejo bueno. El otro solo muestra lo que ya pasó."],
+"extra": [{"conditions": [{"type": "flag", "id": "astillero_a_pique", "value": true}], "lines": ["Hoy el viento trajo una pera entera. Con hojita y todo."]}]
+}
 aspecto = {
 &"barba": &"barba_larga",
 &"canas": 0.7,

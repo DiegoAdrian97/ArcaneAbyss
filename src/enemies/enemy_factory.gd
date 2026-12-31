@@ -49,6 +49,9 @@ const SIZES := {
 	"hombro_cantera": [0.85, 2.5], "gato_tornillo": [0.4, 1.4], "arco_andante": [0.9, 3.2], "gargola_desague": [0.55, 2.0], "caracol_garita": [0.6, 2.3], "mula_canto": [0.7, 2.0], "plomada_viva": [0.5, 2.4],
 	"ballesta_zancuda": [0.6, 1.8], "tambor_ordenes": [0.6, 1.7], "mariscal_pedestal": [0.6, 2.4], "ariete_escarabajo": [0.8, 1.0], "centinela_perdido": [0.45, 2.0], "gallo_diana": [0.45, 1.9], "marmita_brava": [0.6, 1.6],
 	"empujador_hondo": [0.8, 2.4], "botas_huerfanas": [0.35, 1.0], "andamio_suelto": [0.7, 2.3], "quirquincho_canon": [0.5, 1.2], "estandarte_jirones": [0.5, 2.6], "murcielago_cerrojo": [0.5, 2.1],
+	"aguja_boreal": [0.5, 1.9], "almirante_hueco": [0.55, 2.4], "ancla_hambre": [0.8, 2.7], "boya_funebre": [0.55, 2.65], "buzo_seco": [0.55, 2.2], "cabrestante_viudo": [0.85, 1.65], "cajon_naufrago": [0.5, 1.0],
+	"carena_hueso": [0.9, 2.3], "cometa_jarcia": [0.5, 2.7], "farol_abismal": [0.55, 2.4], "gaviota_clavos": [0.5, 2.0], "grillete_gemelo": [0.55, 1.05], "proa_huerfana": [0.9, 1.95], "raya_bodega": [0.7, 1.7],
+	"rosa_hendida": [0.6, 2.2], "sierra_sorda": [0.6, 1.15], "teredo_lunar": [0.5, 1.85], "timon_suelto": [0.65, 2.2], "vela_despierta": [0.65, 2.9], "vigia_inverso": [0.55, 3.05],
 }
 const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
 

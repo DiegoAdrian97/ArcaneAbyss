@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"dimension_vacio"
 dialogue = &"dlg_sila"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "ai_sila1"}, {"anim": "idle", "hour": 10, "point": "ai_sila2"}, {"anim": "idle", "hour": 16, "point": "ai_sila1"}, {"anim": "idle", "hour": 22, "point": "ai_sila2"}])
-greetings = {1: ["Todo el mundo quiere volver. A mí me gustaría saber adónde."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 7, "point": "ai_sila1"}, {"anim": "idle", "hour": 11, "point": "ai_viruta"}, {"anim": "sit", "hour": 14, "point": "ai_fogon3"}, {"anim": "work", "hour": 16, "point": "ai_sila1"}, {"anim": "idle", "hour": 19, "point": "ai_sila2"}, {"anim": "sit", "hour": 22, "point": "ai_fogon3"}])
+greetings = {
+1: ["Todo el mundo quiere volver. A mí me gustaría saber adónde.", "Si venís a pedir pasaje, hacé la cola. Si venís a bajarte, también."],
+50: ["Subí cuando quieras. Para vos la planchada queda puesta."],
+"extra": [{"conditions": [{"type": "flag", "id": "astillero_a_pique", "value": true}], "lines": ["Capitana Sila, presente. Lo digo todas las mañanas, para que el barco se acostumbre."]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.35,

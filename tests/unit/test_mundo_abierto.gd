@@ -373,8 +373,8 @@ func test_astillero_inverso() -> void:
 		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "casco propio")
 		for ataque: Dictionary in ficha.attacks:
 			eq(ataque.shape, &"aparejo", "maniobra del astillero")
-			maniobras[ataque.plan] = true
-	eq(maniobras.size(), 40, "planes de ataque distintos")
+			maniobras[ataque.fx] = true
+	eq(maniobras.size(), 40, "maniobras distintas")
 	_vecinos_y_misiones(found, ["lidia", "remo", "sila", "nadir", "maura"],
 		[&"ai_quilla", &"ai_lastre", &"ai_rol", &"ai_rumbo", &"ai_aire"])
 	s.free()

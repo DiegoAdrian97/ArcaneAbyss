@@ -3,34 +3,45 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
-[sub_resource type="Resource" id="ai_aire_llegar"]
+[sub_resource type="Resource" id="Resource_ai_aire_0"]
 script = ExtResource("2_paso")
-id = &"llegar"
-text = "Buscá Campana Seca"
-type = &"reach"
-target = &"ai_campana"
-marker = &"ai_campana"
+id = &"frascos"
+text = "Recuperá el aire decomisado en la aduana"
+type = &"interact"
+target = &"frasco_ai"
+count = 5
+marker = &"ai_aduana"
 
-[sub_resource type="Resource" id="ai_aire_guardia"]
+[sub_resource type="Resource" id="Resource_ai_aire_1"]
+script = ExtResource("2_paso")
+id = &"parche"
+text = "Pedile a Lidia un parche para la manguera"
+type = &"interact"
+target = &"charla_ai_lidia_parche"
+marker = &"lidia"
+
+[sub_resource type="Resource" id="Resource_ai_aire_2"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Buzo seco»"
+text = "Sacá a los buzos sin cara de la campana"
 type = &"kill"
 target = &"buzo_seco"
+count = 3
 marker = &"ai_campana"
 
-[sub_resource type="Resource" id="ai_aire_oficio"]
+[sub_resource type="Resource" id="Resource_ai_aire_3"]
 script = ExtResource("2_paso")
 id = &"oficio"
-text = "Abrí la válvula de la campana"
+text = "Abrí las válvulas, de a una y contando"
 type = &"interact"
 target = &"accion_ai_aire"
+count = 3
 marker = &"ai_campana"
 
-[sub_resource type="Resource" id="ai_aire_volver"]
+[sub_resource type="Resource" id="Resource_ai_aire_4"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Maura"
+text = "Contale a Maura cuántas subieron"
 type = &"interact"
 target = &"charla_ai_maura"
 marker = &"maura"
@@ -41,9 +52,9 @@ act = 3
 giver = &"maura"
 region = &"dimension_vacio"
 level = 92
-steps = Array[ExtResource("2_paso")]([SubResource("ai_aire_llegar"), SubResource("ai_aire_guardia"), SubResource("ai_aire_oficio"), SubResource("ai_aire_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_ai_aire_0"), SubResource("Resource_ai_aire_1"), SubResource("Resource_ai_aire_2"), SubResource("Resource_ai_aire_3"), SubResource("Resource_ai_aire_4")])
 rewards = {"xp": 36000, "resources": {"oro": 2600}}
 prerequisites = Array[StringName]([])
 id = &"ai_aire"
 display_name = "Treinta bocanadas"
-description = "Al este, en la Campana Seca, un buzo sin cara se quedó con la válvula. Sacalo de ahí y abrila despacio, que salga todo."
+description = "El aire que Maura le guardó a su hermano sigue en la Campana Seca, al este. Antes de soltarlo hay que recuperar lo que decomisó la aduana."

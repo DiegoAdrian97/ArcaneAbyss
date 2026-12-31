@@ -1,44 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/astillero/casco.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/astillero/casco.gd" id="1_cuerpo"]
 
 [node name="carena_hueso" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"carena_hueso"
-calado = 1.18
-periodo = 2.81
-planos = Array[Dictionary]([
-{"padre":"quilla", "pos":Vector3(0.000,-0.420,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.16, 0.15, 1.81], "mat":"brea"},
-{"padre":"babor", "pos":Vector3(-0.100,0.000,-0.740), "rot":Vector3(0,0,23), "forma":"caja", "tam":[0.12, 1.15, 0.1], "mat":"hueso"},
-{"padre":"estribor", "pos":Vector3(0.100,0.000,-0.740), "rot":Vector3(0,0,-23), "forma":"caja", "tam":[0.12, 1.15, 0.1], "mat":"hueso"},
-{"padre":"babor", "pos":Vector3(-0.280,0.440,-0.740), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.064], "mat":"sur"},
-{"padre":"estribor", "pos":Vector3(0.280,0.440,-0.740), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.064], "mat":"sur"},
-{"padre":"babor", "pos":Vector3(-0.100,0.000,-0.460), "rot":Vector3(0,0,28), "forma":"caja", "tam":[0.12, 1.0599999999999998, 0.1], "mat":"hueso"},
-{"padre":"estribor", "pos":Vector3(0.100,0.000,-0.460), "rot":Vector3(0,0,-28), "forma":"caja", "tam":[0.12, 1.0599999999999998, 0.1], "mat":"hueso"},
-{"padre":"babor", "pos":Vector3(-0.280,0.385,-0.460), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.064], "mat":"sur"},
-{"padre":"estribor", "pos":Vector3(0.280,0.385,-0.460), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.064], "mat":"sur"},
-{"padre":"babor", "pos":Vector3(-0.100,0.000,-0.180), "rot":Vector3(0,0,33), "forma":"caja", "tam":[0.12, 0.97, 0.1], "mat":"hueso"},
-{"padre":"estribor", "pos":Vector3(0.100,0.000,-0.180), "rot":Vector3(0,0,-33), "forma":"caja", "tam":[0.12, 0.97, 0.1], "mat":"hueso"},
-{"padre":"babor", "pos":Vector3(-0.280,0.330,-0.180), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.064], "mat":"sur"},
-{"padre":"estribor", "pos":Vector3(0.280,0.330,-0.180), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.064], "mat":"sur"},
-{"padre":"babor", "pos":Vector3(-0.100,0.000,0.100), "rot":Vector3(0,0,38), "forma":"caja", "tam":[0.12, 0.8799999999999999, 0.1], "mat":"hueso"},
-{"padre":"estribor", "pos":Vector3(0.100,0.000,0.100), "rot":Vector3(0,0,-38), "forma":"caja", "tam":[0.12, 0.8799999999999999, 0.1], "mat":"hueso"},
-{"padre":"babor", "pos":Vector3(-0.280,0.275,0.100), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.064], "mat":"sur"},
-{"padre":"estribor", "pos":Vector3(0.280,0.275,0.100), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.064], "mat":"sur"},
-{"padre":"babor", "pos":Vector3(-0.100,0.000,0.380), "rot":Vector3(0,0,43), "forma":"caja", "tam":[0.12, 0.7899999999999999, 0.1], "mat":"hueso"},
-{"padre":"estribor", "pos":Vector3(0.100,0.000,0.380), "rot":Vector3(0,0,-43), "forma":"caja", "tam":[0.12, 0.7899999999999999, 0.1], "mat":"hueso"},
-{"padre":"babor", "pos":Vector3(-0.280,0.220,0.380), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.064], "mat":"sur"},
-{"padre":"estribor", "pos":Vector3(0.280,0.220,0.380), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.064], "mat":"sur"},
-{"padre":"babor", "pos":Vector3(-0.100,0.000,0.660), "rot":Vector3(0,0,48), "forma":"caja", "tam":[0.12, 0.7, 0.1], "mat":"hueso"},
-{"padre":"estribor", "pos":Vector3(0.100,0.000,0.660), "rot":Vector3(0,0,-48), "forma":"caja", "tam":[0.12, 0.7, 0.1], "mat":"hueso"},
-{"padre":"babor", "pos":Vector3(-0.280,0.165,0.660), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.064], "mat":"sur"},
-{"padre":"estribor", "pos":Vector3(0.280,0.165,0.660), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.064], "mat":"sur"},
-{"padre":"quilla", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.092], "mat":"sur"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 1.18, -0.53)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 1.18, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)

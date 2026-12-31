@@ -3,23 +3,33 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
-[sub_resource type="Resource" id="ai_rumbo_llegar"]
+[sub_resource type="Resource" id="Resource_ai_rumbo_0"]
 script = ExtResource("2_paso")
-id = &"llegar"
-text = "Buscá Casa de los Rumbos"
-type = &"reach"
-target = &"ai_rosa"
-marker = &"ai_rosa"
+id = &"vientos"
+text = "Soltá los vientos atados en las velas"
+type = &"interact"
+target = &"viento_ai"
+count = 5
+marker = &"ai_velamen"
 
-[sub_resource type="Resource" id="ai_rumbo_guardia"]
+[sub_resource type="Resource" id="Resource_ai_rumbo_1"]
+script = ExtResource("2_paso")
+id = &"norte"
+text = "Decidí con Nadir hacia dónde va a mirar la rosa"
+type = &"choice"
+options = Array[Dictionary]([{"id": "norte", "text": "Devolvele el norte a la rosa.", "effects": [], "rewards": {"resources": {"oro": 400}}}, {"id": "perales", "text": "Que apunte siempre a los perales.", "effects": [], "rewards": {"resources": {"oro": 400}}}])
+marker = &"nadir"
+
+[sub_resource type="Resource" id="Resource_ai_rumbo_2"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Aguja boreal»"
+text = "Bajá a las agujas boreales que no están de acuerdo"
 type = &"kill"
 target = &"aguja_boreal"
+count = 2
 marker = &"ai_rosa"
 
-[sub_resource type="Resource" id="ai_rumbo_oficio"]
+[sub_resource type="Resource" id="Resource_ai_rumbo_3"]
 script = ExtResource("2_paso")
 id = &"oficio"
 text = "Alineá la rosa con la muesca"
@@ -27,7 +37,7 @@ type = &"interact"
 target = &"accion_ai_rumbo"
 marker = &"ai_rosa"
 
-[sub_resource type="Resource" id="ai_rumbo_volver"]
+[sub_resource type="Resource" id="Resource_ai_rumbo_4"]
 script = ExtResource("2_paso")
 id = &"volver"
 text = "Volvé con Nadir"
@@ -41,9 +51,9 @@ act = 3
 giver = &"nadir"
 region = &"dimension_vacio"
 level = 91
-steps = Array[ExtResource("2_paso")]([SubResource("ai_rumbo_llegar"), SubResource("ai_rumbo_guardia"), SubResource("ai_rumbo_oficio"), SubResource("ai_rumbo_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_ai_rumbo_0"), SubResource("Resource_ai_rumbo_1"), SubResource("Resource_ai_rumbo_2"), SubResource("Resource_ai_rumbo_3"), SubResource("Resource_ai_rumbo_4")])
 rewards = {"xp": 36000, "resources": {"oro": 2600}}
 prerequisites = Array[StringName]([])
 id = &"ai_rumbo"
 display_name = "Donde crecen las peras"
-description = "La aguja boreal guarda la casa de los rumbos al oeste. Quebrala y girá la rosa hasta la muesca que hice de chico con una navaja."
+description = "Nadir vendió el norte y la rosa ya no gira. En el Patio del Viento, al sudoeste, hay cinco vientos atados que la pueden mover."

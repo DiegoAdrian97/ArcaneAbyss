@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"dimension_vacio"
 dialogue = &"dlg_remo"
 scene_path = "res://assets/models/chars/aldeano.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "ai_remo1"}, {"anim": "idle", "hour": 10, "point": "ai_remo2"}, {"anim": "idle", "hour": 16, "point": "ai_remo1"}, {"anim": "idle", "hour": 22, "point": "ai_remo2"}])
-greetings = {1: ["Mi padre pesaba nueve sacos de sal. Yo peso tres. Estoy tratando de recordar su cara."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "ai_remo1"}, {"anim": "idle", "hour": 10, "point": "ai_remo2"}, {"anim": "sit", "hour": 13, "point": "ai_fogon2"}, {"anim": "work", "hour": 15, "point": "ai_remo1"}, {"anim": "idle", "hour": 19, "point": "ai_cadenas"}, {"anim": "sit", "hour": 22, "point": "ai_remo2"}])
+greetings = {
+1: ["Mi padre pesaba nueve sacos de sal. Yo peso tres. Estoy tratando de recordar su cara.", "No te pares abajo de esa ancla. Ni arriba, si algún día se da el caso."],
+50: ["Te hice un lingote con tu nombre. Pesa una barbaridad. Alegrate."],
+"extra": [{"conditions": [{"type": "flag", "id": "astillero_a_pique", "value": true}], "lines": ["Volví a pesarme. Cuatro sacos. Debe ser el guiso."]}]
+}
 aspecto = {
 &"barba": &"barba_corta",
 &"canas": 0.2,

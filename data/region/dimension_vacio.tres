@@ -14,4 +14,4 @@ music = &"abismo"
 ambience_day = Array[StringName]([&"abismo"])
 ambience_night = Array[StringName]([&"abismo"])
 weather = {"despejado": 2, "niebla": 1}
-enemies = Array[Dictionary]([{"id": "fractura_viva", "weight": 1.0}])
+enemies = Array[Dictionary]([{"id": "fractura_viva", "weight": 1.0}, {"id": "aguja_boreal", "weight": 0.7}, {"id": "almirante_hueco", "weight": 0.4}, {"id": "ancla_hambre", "weight": 0.4}, {"id": "boya_funebre", "weight": 0.7}, {"id": "buzo_seco", "weight": 0.6}, {"id": "cabrestante_viudo", "weight": 0.5}, {"id": "cajon_naufrago", "weight": 0.9}, {"id": "carena_hueso", "weight": 0.4}, {"id": "cometa_jarcia", "weight": 0.9}, {"id": "farol_abismal", "weight": 0.7}, {"id": "gaviota_clavos", "weight": 1.0}, {"id": "grillete_gemelo", "weight": 1.0}, {"id": "proa_huerfana", "weight": 0.4}, {"id": "raya_bodega", "weight": 0.9}, {"id": "rosa_hendida", "weight": 0.7}, {"id": "sierra_sorda", "weight": 1.0}, {"id": "teredo_lunar", "weight": 0.8}, {"id": "timon_suelto", "weight": 0.7}, {"id": "vela_despierta", "weight": 0.7}, {"id": "vigia_inverso", "weight": 0.7}])

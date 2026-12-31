@@ -928,7 +928,8 @@ func _attacking(delta: float) -> void:
 	if not _released:
 		_desired = Vector3.ZERO
 		# La dirección se fija antes del impacto para que esquivar sirva.
-		if state_time < w * 0.7 and sh in [&"arc", &"lunge", &"charge", &"projectile", &"pantano", &"turbal", &"vidriera", &"calcinada", &"alud", &"lente", &"contrafuerte"] and target:
+		if state_time < w * 0.7 and sh in [&"arc", &"lunge", &"charge", &"projectile", &"pantano", &"turbal", &"vidriera", &"calcinada", &"alud", &"lente", &"contrafuerte",
+				&"aparejo", &"marea", &"foco", &"circuito", &"recuerdo", &"minutero", &"peaje", &"postal"] and target:
 			_locked = target.world_position()
 			_turn_to(_locked, delta)
 			if _telegraph and sh != &"projectile":

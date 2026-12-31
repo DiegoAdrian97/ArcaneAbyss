@@ -247,20 +247,21 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 
 | ID | Tipo | (x,z) | Uso |
 |---|---|---|---|
-| `ai_grada` | zona | (3115,4139) | Grada del Revés · proa_huerfana, teredo_lunar, sierra_sorda |
-| `ai_anclaje` | zona | (3200,4139) | Pozo de las Anclas · cabrestante_viudo, ancla_hambre, grillete_gemelo |
-| `ai_puente` | zona | (3285,4139) | Puente sin Capitán · vigia_inverso, almirante_hueco, timon_suelto |
-| `ai_rosa` | zona | (3115,4224) | Casa de los Rumbos · aguja_boreal, rosa_hendida |
-| `ai_astillero` | zona | (3200,4224) | El Astillero Inverso ·  |
-| `lidia` | vecino | astillero | `ai_lidia1`, `ai_lidia2`, `ai_quilla`, `accion_ai_quilla`, `charla_ai_lidia` |
-| `remo` | vecino | astillero | `ai_remo1`, `ai_remo2`, `ai_lastre`, `accion_ai_lastre`, `charla_ai_remo` |
-| `sila` | vecino | astillero | `ai_sila1`, `ai_sila2`, `ai_rol`, `accion_ai_rol`, `charla_ai_sila` |
-| `nadir` | vecino | astillero | `ai_nadir1`, `ai_nadir2`, `ai_rumbo`, `accion_ai_rumbo`, `charla_ai_nadir` |
-| `maura` | vecino | astillero | `ai_maura1`, `ai_maura2`, `ai_aire`, `accion_ai_aire`, `charla_ai_maura` |
-| `ai_campana` | zona | (3285,4224) | Campana Seca · buzo_seco, raya_bodega, farol_abismal |
-| `ai_velamen` | zona | (3115,4309) | Patio del Viento · gaviota_clavos, cometa_jarcia, vela_despierta |
-| `ai_osario` | zona | (3200,4309) | Costillar de Naves · carena_hueso |
-| `ai_aduana` | zona | (3285,4309) | Aduana del Último Peso · cajon_naufrago, boya_funebre |
+| `ai_astillero` | zona | (3200,4224) | aldea; taller bajo el casco dado vuelta, sin manadas |
+| `ai_grada` / `astilla_ai` | zona / interact ×4 | (3115,4139) | `ai_quilla`: 3 de 4 `teredo_lunar`, 1 de 2 `proa_huerfana`; además `sierra_sorda` |
+| `ai_anclaje` / `lingote_ai` / `accion_ai_lastre` | zona / interact ×3 / ×1 | (3200,4139) | `ai_lastre`: 4 `grillete_gemelo`, 2 `cabrestante_viudo`; además `ancla_hambre` |
+| `ai_puente` / `accion_ai_rol` | zona / interact ×1 | (3285,4139) | `ai_rol`: 3 `vigia_inverso`, 1 de 2 `almirante_hueco`; además `timon_suelto` |
+| `ai_osario` / `renglon_ai` | zona / interact ×3 | (3200,4309) | `ai_rol`; `carena_hueso` y la manada mixta `ai_carroneros` (`gaviota_clavos`, `teredo_lunar`) |
+| `ai_velamen` / `viento_ai` | zona / interact ×5 | (3115,4309) | `ai_rumbo`; `gaviota_clavos`, `cometa_jarcia`, `vela_despierta` |
+| `ai_rosa` / `accion_ai_rumbo` | zona / interact ×1 | (3115,4224) | `ai_rumbo`: 2 de 3 `aguja_boreal`; además `rosa_hendida` |
+| `ai_aduana` / `frasco_ai` | zona / interact ×5 | (3285,4309) | `ai_aire`; `cajon_naufrago`, `boya_funebre` con `raya_bodega` |
+| `ai_campana` / `accion_ai_aire` | zona / interact ×3 (`valvula_ai_1` a `3`) | (3285,4224) | `ai_aire`: 3 `buzo_seco`; además `raya_bodega`, `farol_abismal` |
+| `lidia` | vecino | astillero | da `ai_quilla`, cierra `charla_ai_lidia`; pone el parche de `ai_aire` (`charla_ai_lidia_parche`) |
+| `remo` | vecino | astillero | da `ai_lastre`, cierra `charla_ai_remo` |
+| `sila` | vecino | astillero | da `ai_rol`, cierra `charla_ai_sila`; decisión `ai_rol` = `hija` o `blanco`; marca `astillero_a_pique` |
+| `nadir` | vecino | astillero | da `ai_rumbo`, cierra `charla_ai_nadir`; decisión `ai_rumbo` = `norte` o `perales` |
+| `maura` | vecino | astillero | da `ai_aire`, cierra `charla_ai_maura`; prueba la astilla de `ai_quilla` (`charla_ai_maura_veta`) |
+| `ai_lidia1` `ai_lidia2` `ai_remo1` `ai_remo2` `ai_sila1` `ai_sila2` `ai_nadir1` `ai_nadir2` `ai_maura1` `ai_maura2` `ai_fogon1` `ai_fogon2` `ai_fogon3` `ai_viruta` `ai_cadenas` | spot de rutina | astillero | |
 
 ## Las Salinas del Llanto (Reino Sumergido)
 

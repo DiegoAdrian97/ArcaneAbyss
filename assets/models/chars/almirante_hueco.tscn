@@ -1,34 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/astillero/casco.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/astillero/casco.gd" id="1_cuerpo"]
 
 [node name="almirante_hueco" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"almirante_hueco"
-calado = 1.15
-periodo = 2.24
-planos = Array[Dictionary]([
-{"padre":"quilla", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.51, 0.33, 1.16], "mat":"alga"},
-{"padre":"quilla", "pos":Vector3(0.000,0.800,0.000), "rot":Vector3(0,0,0), "forma":"prisma", "tam":[1.1, 0.51, 0.33], "mat":"brea"},
-{"padre":"quilla", "pos":Vector3(0.000,0.510,-0.080), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.24], "mat":"hueso"},
-{"padre":"babor", "pos":Vector3(-0.290,0.370,-0.150), "rot":Vector3(0,0,14), "forma":"caja", "tam":[0.53, 0.06, 0.065], "mat":"remache"},
-{"padre":"estribor", "pos":Vector3(0.290,0.370,-0.150), "rot":Vector3(0,0,-14), "forma":"caja", "tam":[0.53, 0.06, 0.065], "mat":"remache"},
-{"padre":"babor", "pos":Vector3(-0.290,0.370,-0.045), "rot":Vector3(0,0,14), "forma":"caja", "tam":[0.53, 0.06, 0.065], "mat":"remache"},
-{"padre":"estribor", "pos":Vector3(0.290,0.370,-0.045), "rot":Vector3(0,0,-14), "forma":"caja", "tam":[0.53, 0.06, 0.065], "mat":"remache"},
-{"padre":"babor", "pos":Vector3(-0.290,0.370,0.060), "rot":Vector3(0,0,14), "forma":"caja", "tam":[0.53, 0.06, 0.065], "mat":"remache"},
-{"padre":"estribor", "pos":Vector3(0.290,0.370,0.060), "rot":Vector3(0,0,-14), "forma":"caja", "tam":[0.53, 0.06, 0.065], "mat":"remache"},
-{"padre":"babor", "pos":Vector3(-0.290,0.370,0.165), "rot":Vector3(0,0,14), "forma":"caja", "tam":[0.53, 0.06, 0.065], "mat":"remache"},
-{"padre":"estribor", "pos":Vector3(0.290,0.370,0.165), "rot":Vector3(0,0,-14), "forma":"caja", "tam":[0.53, 0.06, 0.065], "mat":"remache"},
-{"padre":"babor", "pos":Vector3(-0.340,-0.120,0.000), "rot":Vector3(0,0,-14), "forma":"caja", "tam":[0.16, 0.83, 0.21], "mat":"alga"},
-{"padre":"estribor", "pos":Vector3(0.340,-0.120,0.000), "rot":Vector3(0,0,14), "forma":"caja", "tam":[0.16, 0.83, 0.21], "mat":"alga"},
-{"padre":"babor", "pos":Vector3(0.030,-0.050,-0.430), "rot":Vector3(0,0,19), "forma":"caja", "tam":[0.04, 0.72, 0.05], "mat":"remache"},
-{"padre":"estribor", "pos":Vector3(-0.030,-0.050,-0.430), "rot":Vector3(0,0,-19), "forma":"caja", "tam":[0.04, 0.72, 0.05], "mat":"remache"},
-{"padre":"quilla", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.092], "mat":"sur"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 1.15, -0.53)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.73, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 1.15, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
