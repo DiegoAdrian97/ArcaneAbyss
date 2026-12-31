@@ -31,6 +31,7 @@ var _combo_left := 0.0
 var _attack_cd := 0.0
 var _hit_ids: Array[int] = []
 var _sparked := false
+var _chopped := false
 var _sweep_p := 0.0
 var _swing_dir := Vector3.RIGHT ## hacia dónde va la hoja: ahí salpica
 var _damage_mult := 1.0
@@ -284,6 +285,7 @@ func _start_swing(index: int) -> void:
 	_hit_ids.clear()
 	_mana_paid = false
 	_sparked = false
+	_chopped = false
 	_sweep_p = 0.0
 	_damage_mult = d[3]
 	# Sin resistencia se pega más lento, pero nunca se queda indefenso.
@@ -297,6 +299,7 @@ func _start_heavy() -> void:
 	_hit_ids.clear()
 	_mana_paid = false
 	_sparked = false
+	_chopped = false
 	_sweep_p = 0.0
 	_damage_mult = HEAVY[3] + 0.8 * charge
 	_speed = _attack_speed() * (1.0 if player.combatant.spend_stamina(HEAVY[4]) else 0.65)
@@ -358,14 +361,17 @@ func _sweep(arc: Array, from_p: float, to_p: float, heavy: bool) -> void:
 				var target := Player.find_combatant(res.collider)
 				if target and target != player.combatant and target.is_alive() and not target.uid in _hit_ids:
 					_melee_hit(target, eye + dir * reach, heavy)
-		if not _sparked:
+		if not _chopped:
 			var ray := PhysicsRayQueryParameters3D.create(eye, eye + dir * (float(reaches[-1]) - 0.2), 1, [player.get_rid()])
 			var wall := space.intersect_ray(ray)
 			# El piso no chispea: solo superficies verticales.
 			if not wall.is_empty() and absf((wall.normal as Vector3).y) < 0.7:
-				_sparked = true
 				var tree := Vegetation.tree_of(wall)
+				if tree.is_empty() and _sparked: # rozar una piedra no gasta el tajo: el árbol que sigue en el arco lo recibe
+					continue
+				_sparked = true
 				if not tree.is_empty():
+					_chopped = true
 					EnemyFx.impact(player, wall.position, wall.normal, &"madera", heavy)
 					((wall.collider as Node).get_parent() as Vegetation).chop(tree, player.global_position)
 					player.head.add_recoil(1.2)
