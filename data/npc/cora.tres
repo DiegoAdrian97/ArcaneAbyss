@@ -15,10 +15,10 @@ greetings = {
 }
 aspecto = {
 &"barba": &"",
-&"canas": 0.0,
-&"cara": &"mei",
+&"canas": 0.1,
+&"cara": &"amina",
 &"color": &"negro",
-&"pelo": &"pelo_trenza",
+&"pelo": &"pelo_corto",
 &"sombrero": false
 }
 id = &"cora"

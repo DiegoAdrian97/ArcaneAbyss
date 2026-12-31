@@ -14,11 +14,11 @@ greetings = {
 "extra": [{"conditions": [{"type": "flag", "id": "memorias_sueltas", "value": true}], "lines": ["Escuchá qué lindo. Nada.", "Mateo te manda saludos. ¡Mateo!"]}]
 }
 aspecto = {
-&"barba": &"barba_corta",
-&"canas": 0.2,
+&"barba": &"barba_larga",
+&"canas": 0.1,
 &"cara": &"ramiro",
-&"color": &"castano",
-&"pelo": &"pelo_atras",
+&"color": &"miel",
+&"pelo": &"pelo_melena",
 &"sombrero": false
 }
 id = &"leon"

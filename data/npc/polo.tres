@@ -14,11 +14,11 @@ greetings = {
 "extra": [{"conditions": [{"type": "flag", "id": "funcion_terminada", "value": true}], "lines": ["Hoy me duelen los dos pies. Qué alegría.", "Cosí un bolsillo secreto. No me acuerdo en qué."]}]
 }
 aspecto = {
-&"barba": &"barba_larga",
-&"canas": 0.7,
-&"cara": &"osvaldo",
-&"color": &"ceniza",
-&"pelo": &"pelo_corto",
+&"barba": &"",
+&"canas": 0.1,
+&"cara": &"bruno",
+&"color": &"caoba",
+&"pelo": &"pelo_rulos",
 &"sombrero": false
 }
 id = &"polo"

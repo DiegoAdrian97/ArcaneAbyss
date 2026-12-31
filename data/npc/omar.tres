@@ -14,11 +14,11 @@ greetings = {
 "extra": [{"conditions": [{"type": "flag", "id": "recuerdos_liberados", "value": true}], "lines": ["¡Qué frío hace! ¿No es hermoso?", "Hoy devolví seis abrigos. Uno me abrazó a mí."]}]
 }
 aspecto = {
-&"barba": &"barba_larga",
-&"canas": 0.7,
-&"cara": &"osvaldo",
-&"color": &"ceniza",
-&"pelo": &"pelo_corto",
+&"barba": &"barba_bigote",
+&"canas": 0.2,
+&"cara": &"lisandro",
+&"color": &"negro",
+&"pelo": &"pelo_lado",
 &"sombrero": false
 }
 id = &"omar"

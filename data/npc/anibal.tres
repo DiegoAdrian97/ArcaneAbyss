@@ -14,11 +14,11 @@ greetings = {
 "extra": [{"conditions": [{"type": "flag", "id": "rey_depuesto", "value": true}], "lines": ["Hoy tocamos hasta que se cansó el sol. Nadie pasó la gorra.", "Mi hermano aprendió a dar la hora con el pie."]}]
 }
 aspecto = {
-&"barba": &"barba_larga",
-&"canas": 0.7,
-&"cara": &"osvaldo",
-&"color": &"ceniza",
-&"pelo": &"pelo_corto",
+&"barba": &"",
+&"canas": 0.1,
+&"cara": &"tupac",
+&"color": &"negro",
+&"pelo": &"pelo_largo",
 &"sombrero": false
 }
 id = &"anibal"

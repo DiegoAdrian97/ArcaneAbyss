@@ -14,11 +14,11 @@ greetings = {
 "extra": [{"conditions": [{"type": "flag", "id": "lluvia_repartida", "value": true}], "lines": ["Con agua de lluvia nueva el té no necesita uva.", "Puse seis platos y se usaron los seis."]}]
 }
 aspecto = {
-&"barba": &"barba_corta",
+&"barba": &"barba_candado",
 &"canas": 0.2,
-&"cara": &"ramiro",
-&"color": &"castano",
-&"pelo": &"pelo_atras",
+&"cara": &"bruno",
+&"color": &"castano_oscuro",
+&"pelo": &"pelo_melena",
 &"sombrero": false
 }
 id = &"dante"

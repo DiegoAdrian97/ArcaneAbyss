@@ -14,11 +14,11 @@ greetings = {
 "extra": [{"conditions": [{"type": "flag", "id": "astillero_a_pique", "value": true}], "lines": ["Volví a pesarme. Cuatro sacos. Debe ser el guiso."]}]
 }
 aspecto = {
-&"barba": &"barba_corta",
-&"canas": 0.2,
-&"cara": &"ramiro",
-&"color": &"castano",
-&"pelo": &"pelo_atras",
+&"barba": &"barba_larga",
+&"canas": 0.3,
+&"cara": &"tupac",
+&"color": &"negro",
+&"pelo": &"pelo_rapado",
 &"sombrero": false
 }
 id = &"remo"

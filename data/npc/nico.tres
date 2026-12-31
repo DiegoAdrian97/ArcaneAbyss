@@ -14,10 +14,10 @@ greetings = {
 "extra": [{"conditions": [{"type": "flag", "id": "memorias_sueltas", "value": true}], "lines": ["Hoy remendé un domingo entero. Quedó como nuevo.", "Saludá para el bolsillo, que te están viendo."]}]
 }
 aspecto = {
-&"barba": &"barba_larga",
-&"canas": 0.7,
-&"cara": &"osvaldo",
-&"color": &"ceniza",
+&"barba": &"barba_bigote",
+&"canas": 0.9,
+&"cara": &"ceferino",
+&"color": &"blanco",
 &"pelo": &"pelo_corto",
 &"sombrero": false
 }

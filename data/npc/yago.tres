@@ -14,10 +14,10 @@ greetings = {
 "extra": [{"conditions": [{"type": "flag", "id": "rey_depuesto", "value": true}], "lines": ["¡Harina, sal, clavos! Todo con peso de verdad.", "Se me paró la romana. Me quedé un rato mirando, sin arreglarla."]}]
 }
 aspecto = {
-&"barba": &"barba_corta",
-&"canas": 0.2,
-&"cara": &"ramiro",
-&"color": &"castano",
+&"barba": &"barba_candado",
+&"canas": 0.5,
+&"cara": &"lisandro",
+&"color": &"ceniza",
 &"pelo": &"pelo_atras",
 &"sombrero": false
 }

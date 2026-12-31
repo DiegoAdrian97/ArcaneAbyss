@@ -17,8 +17,8 @@ aspecto = {
 &"barba": &"",
 &"canas": 0.35,
 &"cara": &"eufemia",
-&"color": &"gris",
-&"pelo": &"pelo_rodete",
+&"color": &"ceniza",
+&"pelo": &"pelo_coleta",
 &"sombrero": false
 }
 id = &"griselda"

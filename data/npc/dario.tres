@@ -14,10 +14,10 @@ greetings = {
 "extra": [{"conditions": [{"type": "flag", "id": "tributo_roto", "value": true}], "lines": ["P, o, z, o. ¡Pozo! ¿Viste? Y sin anteojos."]}]
 }
 aspecto = {
-&"barba": &"barba_larga",
-&"canas": 0.7,
-&"cara": &"osvaldo",
-&"color": &"ceniza",
+&"barba": &"barba_corta",
+&"canas": 0.2,
+&"cara": &"kofi",
+&"color": &"castano_oscuro",
 &"pelo": &"pelo_corto",
 &"sombrero": false
 }

@@ -14,10 +14,10 @@ greetings = {
 "extra": [{"conditions": [{"type": "flag", "id": "recuerdos_liberados", "value": true}], "lines": ["¡Shh! ¿La oíste? Se atraganta al final.", "Dejé el taller sin llave. Dormí mal, pero dormí."]}]
 }
 aspecto = {
-&"barba": &"barba_corta",
-&"canas": 0.2,
-&"cara": &"ramiro",
-&"color": &"castano",
+&"barba": &"barba_bigote",
+&"canas": 0.6,
+&"cara": &"wen",
+&"color": &"gris",
 &"pelo": &"pelo_atras",
 &"sombrero": false
 }

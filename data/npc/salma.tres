@@ -15,9 +15,9 @@ greetings = {
 }
 aspecto = {
 &"barba": &"",
-&"canas": 0.8,
-&"cara": &"eufemia",
-&"color": &"gris",
+&"canas": 0.6,
+&"cara": &"amina",
+&"color": &"ceniza",
 &"pelo": &"pelo_corona",
 &"sombrero": false
 }

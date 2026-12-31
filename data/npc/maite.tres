@@ -16,9 +16,9 @@ greetings = {
 aspecto = {
 &"barba": &"",
 &"canas": 0.0,
-&"cara": &"mei",
-&"color": &"negro",
-&"pelo": &"pelo_trenza",
+&"cara": &"rita",
+&"color": &"miel",
+&"pelo": &"pelo_rodete",
 &"sombrero": false
 }
 id = &"maite"
