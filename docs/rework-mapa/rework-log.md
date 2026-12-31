@@ -14,12 +14,12 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Cordillera de Cristal | `cordillera` | 2 de 8 |
 | Desierto de Cristal | `desierto_cristal` | 3 de 8 |
 | Cumbres Eternas | `cumbres_eternas` | 2 de 8 |
-| Pantano de las Almas | `pantano_almas` | 2 de 8 |
+| Pantano de las Almas | `pantano_almas` | 3 de 8 |
 | Archipiélago Celestial | `archipielago` | 2 de 8 |
 | Tierras Calcinadas | `calcinadas` | 2 de 8 |
 | Reino Sumergido | `sumergido` | 2 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 3 de 8 |
-| **Total** | | 24 de 88 |
+| **Total** | | 25 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -41,7 +41,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | El Colmenar de las Viudas | Valle de Ceniza | (4, 9), (5, 9), (4, 10), (5, 10) x −3072…−2560, z −1024…−512 | Codex | 2026-12-31 07:20 |
-| La Kermés de la Última Rifa | Pantano de las Almas | (1, 16), (2, 16), (1, 17), (2, 17) x −3840…−3328, z 768…1280 | Claude | 2026-12-31 08:32 |
 
 ## Hechas
 
@@ -73,6 +72,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | La Corona de Escoria | Tierras Calcinadas | 2026-12-31 | ccd8a136 | sectores (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560, px 990…1058, 34…102 |
 | La Andariega | Desierto de Cristal | 2026-12-31 | 489c9f86 · corrección b6ad21d6 | bloque (24…25, 17…18), x 2048…2560, z 1024…1536 → px 819…887, 580…648 |
 | El Vivero de Huecos | Dimensión del Vacío | 2026-12-31 | 43503517 | bloque (28…29, 23…24), x 3072…3584, z 2560…3072 → px 956…1024, 785…853 |
+| La Kermés de la Última Rifa | Pantano de las Almas | 2026-12-31 | e6239da6 | bloque (1…2, 16…17), x −3840…−3328, z 768…1280 → px 34…102, py 546…614 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -262,3 +262,12 @@ Vivero de la Dimensión del Vacío, bloque de 2 × 2 sectores. Todos los huecos 
 - Misiones: `hv1_semilla_de_nada`, `hv2_un_remedio_cada_uno`, `hv3_el_brocal` (cadena, con decisión) y `hvs1_tres_en_linea`, `hvs2_una_nota_menos`.
 - Mecánica: siembra. La semilla verde no lastima y se apaga si se la pisa a tiempo; la que nadie pisa se abre en un hueco violeta.
 - Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: almaciguera inquieta, bejín hinchado, bicho canuto, brocal errante, carpintero taladro, chancha alcancía, floripondio ronco, Hortelana Mayor, horma ratonera, jardinero sin cara, lamprea flotante, manzana agusanada, migala tapadera, nepente goloso, perforadora mordedora, picaflor sacabocado, quena enroscada, remolino de podas, tucán podador, vizcacha cuevera.
+
+## La Kermés de la Última Rifa
+Kermés del Pantano de las Almas, bloque de 2 × 2 sectores. Vino por una noche y se quedó sesenta años en el barro: nadie se va sin saber si ganó la rifa, y el sorteo se posterga siempre porque Ubaldo, el rifero, vendió los números sin tener premio. La caja con moño está vacía, y con tanta gente mirándola aprendió a morder. Al final se elige qué se canta: todos los números o ninguno. La calesita para y cada uno puede irse.
+
+- Lugares: la Boletería, los Carromatos, la Calesita (gira hasta el sorteo), el Tiro al Pato, la Vuelta al Mundo, la Carpa Mayor, la Pista de Autitos, el Tren Fantasma, el Sapo y la torre de fuerza, el Depósito de Premios.
+- Vecinos: Fausto, Ubaldo, Mirta, Herculano y Edelmira.
+- Misiones: `kr1_hoy_se_sortea`, `kr2_una_caja_con_monio`, `kr3_la_ultima_rifa` (cadena, con decisión) y `krs1_huelga_de_patos`, `krs2_no_nos_bajen`.
+- Mecánica: las estatuas. En la marca azul se salva el que se queda quieto, en la naranja el que se mueve, y la rosada pega siempre.
+- Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: autito chocador, caballito desbocado, cabezudo bailón, campanazo del forzudo, cartel asomado, copo pegajoso, globo rencoroso, guirnalda viva, gusano loco, mono platillero, pato de hojalata, payaso de resorte, peluche remendado, pez de bolsita, pochoclera furiosa, Premio Mayor, pulpo de sillas, ruleta tramposa, sapo tejero, zancudo de feria.
