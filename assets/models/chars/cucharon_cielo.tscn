@@ -1,24 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/huerta/fruto.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/huerta/fruto.gd" id="1_cuerpo"]
 
 [node name="cucharon_cielo" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"cucharon_cielo"
-altura = 0.87
-pulso = 2.46
-injertos = Array[Dictionary]([
-{"padre":"fruto", "pos":Vector3(0.000,-0.460,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.34, 0.35], "mat":"cobre"},
-{"padre":"fruto", "pos":Vector3(0.000,0.190,0.000), "rot":Vector3(0,0,-9), "forma":"caja", "tam":[0.13, 1.42, 0.12], "mat":"cobre"},
-{"padre":"oeste", "pos":Vector3(-0.390,0.230,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.13260000000000002, 0.17], "mat":"jugo"},
-{"padre":"este", "pos":Vector3(0.390,0.230,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.13260000000000002, 0.17], "mat":"jugo"},
-{"padre":"fruto", "pos":Vector3(0.130,0.880,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.10920000000000002, 0.14], "mat":"raiz"},
-{"padre":"fruto", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"jugo"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 0.87, -0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.69, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 0.87, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, 0)

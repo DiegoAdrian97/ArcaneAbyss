@@ -3,28 +3,29 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
-[sub_resource type="Resource" id="ht_polen_llegar"]
+[sub_resource type="Resource" id="ht_polen_oficio"]
 script = ExtResource("2_paso")
-id = &"llegar"
-text = "Andá a Cantero de Cobre"
-type = &"reach"
-target = &"ht_flor"
+id = &"oficio"
+text = "Sacudí el polen de la flor verde"
+type = &"interact"
+target = &"accion_ht_polen"
 marker = &"ht_flor"
 
 [sub_resource type="Resource" id="ht_polen_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Abeja de cobre»"
+text = "Alejá a las abejas de cobre"
 type = &"kill"
 target = &"abeja_cobre"
+count = 3
 marker = &"ht_flor"
 
-[sub_resource type="Resource" id="ht_polen_oficio"]
+[sub_resource type="Resource" id="ht_polen_color"]
 script = ExtResource("2_paso")
-id = &"oficio"
-text = "Sacudí el polen sobre la flor verde"
-type = &"interact"
-target = &"accion_ht_polen"
+id = &"color"
+text = "Decidí qué flor manda en el cruce"
+type = &"choice"
+options = Array[Dictionary]([{"id": "verde", "text": "La verde, que aguanta la sal", "effects": [], "rewards": {}}, {"id": "dorada", "text": "La dorada, que madruga", "effects": [], "rewards": {}}])
 marker = &"ht_flor"
 
 [sub_resource type="Resource" id="ht_polen_cruce"]
@@ -38,7 +39,7 @@ marker = &"ht_flor"
 [sub_resource type="Resource" id="ht_polen_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Nela"
+text = "Llevale el capullo a Nela"
 type = &"interact"
 target = &"charla_ht_nela"
 marker = &"nela"
@@ -49,9 +50,9 @@ act = 2
 giver = &"nela"
 region = &"archipielago"
 level = 62
-steps = Array[ExtResource("2_paso")]([SubResource("ht_polen_llegar"), SubResource("ht_polen_guardia"), SubResource("ht_polen_oficio"), SubResource("ht_polen_cruce"), SubResource("ht_polen_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("ht_polen_oficio"), SubResource("ht_polen_guardia"), SubResource("ht_polen_color"), SubResource("ht_polen_cruce"), SubResource("ht_polen_volver")])
 rewards = {"xp": 16300, "resources": {"oro": 1250}}
 prerequisites = Array[StringName]([])
 id = &"ht_polen"
 display_name = "Un jardín para dos"
-description = "En el cantero del oeste alejá a la abeja de cobre. Cruzá el polen de las dos flores. Una planta que se baste sola es todo lo que pido."
+description = "En el cantero del oeste sacudí la flor verde, alejá a las abejas de cobre y elegí cuál de las dos flores manda. Una planta que se baste sola es todo lo que pide Nela."

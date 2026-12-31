@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"archipielago"
 dialogue = &"dlg_tula"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "ht_tula1"}, {"anim": "idle", "hour": 10, "point": "ht_tula2"}, {"anim": "idle", "hour": 16, "point": "ht_tula1"}, {"anim": "idle", "hour": 22, "point": "ht_tula2"}])
-greetings = {1: ["Si se te eriza el pelo, soltá la pala. Los dientes de metal tienen mala memoria."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "ht_tula1"}, {"anim": "work", "hour": 10, "point": "ht_tula2"}, {"anim": "idle", "hour": 13, "point": "ht_pozo"}, {"anim": "work", "hour": 15, "point": "ht_tula1"}, {"anim": "sit", "hour": 18, "point": "ht_mesa1"}, {"anim": "idle", "hour": 21, "point": "ht_cerezo"}])
+greetings = {
+1: ["Si se te eriza el pelo, soltá la pala. Los dientes de metal tienen mala memoria.", "No pises los rieles. Hoy están de mal humor.", "Este gajo es de limón y ayer dio un zapato."],
+50: ["Te separé un gajo de los buenos. Plantalo con la luna de tu lado."],
+"extra": [{"conditions": [{"type": "flag", "id": "lluvia_repartida", "value": true}], "lines": ["Escuchá: nada silba. Bueno, casi nada.", "Tuve que comprar un paraguas. ¡Un paraguas!"]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.8,

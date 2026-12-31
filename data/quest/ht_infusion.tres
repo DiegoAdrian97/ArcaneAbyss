@@ -6,39 +6,50 @@
 [sub_resource type="Resource" id="ht_infusion_llegar"]
 script = ExtResource("2_paso")
 id = &"llegar"
-text = "Andá a Casa del Rocío"
+text = "Buscá la Casa del Rocío"
 type = &"reach"
 target = &"ht_tetera"
-marker = &"ht_tetera"
-
-[sub_resource type="Resource" id="ht_infusion_guardia"]
-script = ExtResource("2_paso")
-id = &"guardia"
-text = "Derrotá al enemigo «Taza de tempestad»"
-type = &"kill"
-target = &"taza_tempestad"
 marker = &"ht_tetera"
 
 [sub_resource type="Resource" id="ht_infusion_oficio"]
 script = ExtResource("2_paso")
 id = &"oficio"
-text = "Llená el cucharón con rocío"
+text = "Juntá rocío de las tres palanganas"
 type = &"interact"
 target = &"accion_ht_infusion"
+count = 3
+marker = &"ht_tetera"
+
+[sub_resource type="Resource" id="ht_infusion_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Calmá a dos tazas de tempestad"
+type = &"kill"
+target = &"taza_tempestad"
+count = 2
 marker = &"ht_tetera"
 
 [sub_resource type="Resource" id="ht_infusion_uva"]
 script = ExtResource("2_paso")
 id = &"uva"
-text = "Exprimí una uva del parral"
+text = "Exprimí dos uvas en el parral"
 type = &"interact"
 target = &"ht_uva"
+count = 2
 marker = &"ht_parra"
+
+[sub_resource type="Resource" id="ht_infusion_pan"]
+script = ExtResource("2_paso")
+id = &"pan"
+text = "Pedile a Tula el pan de las seis"
+type = &"interact"
+target = &"charla_ht_merienda"
+marker = &"tula"
 
 [sub_resource type="Resource" id="ht_infusion_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Dante"
+text = "Llevale todo a Dante antes de que silbe"
 type = &"interact"
 target = &"charla_ht_dante"
 marker = &"dante"
@@ -49,9 +60,9 @@ act = 2
 giver = &"dante"
 region = &"archipielago"
 level = 63
-steps = Array[ExtResource("2_paso")]([SubResource("ht_infusion_llegar"), SubResource("ht_infusion_guardia"), SubResource("ht_infusion_oficio"), SubResource("ht_infusion_uva"), SubResource("ht_infusion_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("ht_infusion_llegar"), SubResource("ht_infusion_oficio"), SubResource("ht_infusion_guardia"), SubResource("ht_infusion_uva"), SubResource("ht_infusion_pan"), SubResource("ht_infusion_volver")])
 rewards = {"xp": 16300, "resources": {"oro": 1250}}
 prerequisites = Array[StringName]([])
 id = &"ht_infusion"
 display_name = "El gusto de las seis"
-description = "En la casa del rocío al este se escapó una taza con tormenta adentro. Contenela y juntá una cucharada de rocío. Endulzala con una uva del parral, al suroeste."
+description = "Dante quiere el té de las seis: rocío de la Casa del Rocío, al este, dos uvas del parral, al suroeste, y el pan de Tula. Hay tazas sueltas con tormenta adentro."

@@ -14,4 +14,4 @@ music = &"montana"
 ambience_day = Array[StringName]([&"montana"])
 ambience_night = Array[StringName]([&"montana"])
 weather = {"despejado": 2, "niebla": 1}
-enemies = Array[Dictionary]([{"id": "velero_nubes", "weight": 1.0}])
+enemies = Array[Dictionary]([{"id": "velero_nubes", "weight": 1.0}, {"id": "abeja_cobre", "weight": 1.0}, {"id": "azadon_fugitivo", "weight": 0.8}, {"id": "barrilete_nimbo", "weight": 0.7}, {"id": "caldera_rocio", "weight": 0.4}, {"id": "comadreja_vid", "weight": 0.8}, {"id": "cucharon_cielo", "weight": 0.7}, {"id": "espantacielo", "weight": 0.4}, {"id": "espiga_granizo", "weight": 0.7}, {"id": "granero_errante", "weight": 0.4}, {"id": "lima_rodante", "weight": 0.9}, {"id": "nube_semilla", "weight": 0.9}, {"id": "oruga_siete", "weight": 0.5}, {"id": "pararrayos_tuerto", "weight": 0.7}, {"id": "pistilo_electrico", "weight": 0.7}, {"id": "poste_raices", "weight": 0.4}, {"id": "rabanito_rayo", "weight": 1.0}, {"id": "racimo_ojo", "weight": 0.8}, {"id": "regadera_noche", "weight": 0.7}, {"id": "taza_tempestad", "weight": 0.7}, {"id": "veleta_loca", "weight": 0.8}])

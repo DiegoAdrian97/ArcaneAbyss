@@ -1,26 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/huerta/fruto.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/huerta/fruto.gd" id="1_cuerpo"]
 
 [node name="caldera_rocio" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"caldera_rocio"
-altura = 0.73
-pulso = 2.52
-injertos = Array[Dictionary]([
-{"padre":"fruto", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.51], "mat":"cobre"},
-{"padre":"fruto", "pos":Vector3(0.000,0.260,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.39780000000000004, 0.51], "mat":"loza"},
-{"padre":"fruto", "pos":Vector3(0.000,0.580,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.14, 0.28, 0.14], "mat":"raiz"},
-{"padre":"oeste", "pos":Vector3(-0.510,0.130,0.000), "rot":Vector3(0,0,50), "forma":"cono", "tam":[0.15, 0.08, 0.67], "mat":"cobre"},
-{"padre":"este", "pos":Vector3(0.510,0.130,0.000), "rot":Vector3(0,0,-50), "forma":"cono", "tam":[0.15, 0.08, 0.67], "mat":"cobre"},
-{"padre":"oeste", "pos":Vector3(-0.780,0.360,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.137], "mat":"nube"},
-{"padre":"este", "pos":Vector3(0.780,0.360,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.137], "mat":"nube"},
-{"padre":"fruto", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"luz"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 0.73, -0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.51, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 0.73, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)

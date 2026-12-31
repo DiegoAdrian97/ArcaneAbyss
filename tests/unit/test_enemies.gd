@@ -218,3 +218,22 @@ func test_aduana_specials() -> void:
 			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
 			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
 	eq(usados.size(), 40, "golpes sin repetir")
+
+## La Huerta del Trueno: veinte frutos distintos y cuarenta circuitos distintos, dos por especie.
+func test_huerta_specials() -> void:
+	var usados := {}
+	for id: StringName in [&"rabanito_rayo", &"espiga_granizo", &"lima_rodante", &"pararrayos_tuerto", &"veleta_loca",
+			&"poste_raices", &"granero_errante", &"espantacielo", &"nube_semilla", &"abeja_cobre",
+			&"pistilo_electrico", &"taza_tempestad", &"cucharon_cielo", &"caldera_rocio", &"comadreja_vid",
+			&"oruga_siete", &"racimo_ojo", &"regadera_noche", &"azadon_fugitivo", &"barrilete_nimbo"]:
+		var e := EnemyFactory.spawn(id, 60, Vector3.ZERO, {"parent": tree.root})
+		_nodes.append(e)
+		ok(e.model != null, "cuerpo " + id)
+		ok(e.model.find_children("*", "AnimationPlayer", true, false).size() > 0, "animado " + id)
+		var special: Array = e.def.attacks.filter(func(a: Dictionary) -> bool: return a.shape == &"circuito")
+		eq(special.size(), 2, "golpes propios " + id)
+		for a: Dictionary in special:
+			usados[a.fx] = true
+			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
+			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
+	eq(usados.size(), 40, "golpes sin repetir")

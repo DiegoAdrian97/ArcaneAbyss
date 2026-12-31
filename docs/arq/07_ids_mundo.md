@@ -315,22 +315,32 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 ## La Huerta del Trueno (Archipiélago Celestial)
 
 | ID | Tipo | (x,z) | Uso |
-|---|---|---|
-| `ht_loza` `ht_salida` `ht_cruce` `ht_uva` `ht_llave` `ht_viento` | objetivos | cultivos | aislador, compuerta, polen, parral, riego, barriletes |
-| `ht_surco` | zona | (-128,3888) | Surcos de Invierno · rabanito_rayo, espiga_granizo, lima_rodante |
-| `ht_cobre` | zona | (-88,3908) | Bosque de Pararrayos · pararrayos_tuerto, veleta_loca, poste_raices |
-| `ht_silo` | zona | (-28,3908) | Granero de las Nubes · granero_errante, espantacielo, nube_semilla |
-| `ht_flor` | zona | (-188,3968) | Cantero de Cobre · abeja_cobre, pistilo_electrico |
-| `ht_huerta` | zona | (-88,3968) | La Huerta del Trueno ·  |
-| `tula` | vecino | huerta | `ht_tula1`, `ht_tula2`, `ht_brote`, `accion_ht_brote`, `charla_ht_tula` |
-| `siro` | vecino | huerta | `ht_siro1`, `ht_siro2`, `ht_cable`, `accion_ht_cable`, `charla_ht_siro` |
-| `cora` | vecino | huerta | `ht_cora1`, `ht_cora2`, `ht_techo`, `accion_ht_techo`, `charla_ht_cora` |
-| `nela` | vecino | huerta | `ht_nela1`, `ht_nela2`, `ht_polen`, `accion_ht_polen`, `charla_ht_nela` |
-| `dante` | vecino | huerta | `ht_dante1`, `ht_dante2`, `ht_infusion`, `accion_ht_infusion`, `charla_ht_dante` |
-| `ht_tetera` | zona | (-28,3988) | Casa del Rocío · taza_tempestad, cucharon_cielo, caldera_rocio |
-| `ht_parra` | zona | (-148,4048) | Parral de los Soles · comadreja_vid, oruga_siete, racimo_ojo |
-| `ht_riego` | zona | (-108,4028) | Riego de Medianoche · regadera_noche |
-| `ht_hilo` | zona | (-48,4068) | Loma de los Barriletes · azadon_fugitivo, barrilete_nimbo |
+|---|---|---|---|
+| `ht_huerta` | zona | (-88,3968) | La Huerta del Trueno · las casas, el embudo, el vivero, la mesa de las seis |
+| `ht_mesa1` … `ht_mesa5` `ht_pozo` `ht_cerezo` `ht_embudo` | puntos | huerta | merienda y paseos |
+| `tula` | vecino | huerta | `ht_tula1`, `ht_tula2` · da `ht_brote` · `charla_ht_tula`, `charla_ht_merienda` |
+| `siro` | vecino | huerta | `ht_siro1`, `ht_siro2` · da `ht_cable` · `charla_ht_siro` |
+| `cora` | vecino | huerta | `ht_cora1`, `ht_cora2` · da `ht_techo` · `charla_ht_cora` |
+| `nela` | vecino | huerta | `ht_nela1`, `ht_nela2` · da `ht_polen` · `charla_ht_nela` |
+| `dante` | vecino | huerta | `ht_dante1`, `ht_dante2` · da `ht_infusion` · `charla_ht_dante` |
+| `ht_surco` | zona | (-128,3888) | Surcos de Invierno · manadas `ht_rabanito_rayo`, `ht_espiga_granizo` (con rabanito_rayo), `ht_lima_rodante` |
+| `accion_ht_brote` ×3 | objetivo | surco | los injertos que se desentierran |
+| `ht_cobre` | zona | (-88,3908) | Bosque de Pararrayos · manadas `ht_pararrayos_tuerto`, `ht_veleta_loca` (con pararrayos_tuerto), `ht_poste_raices` |
+| `accion_ht_cable` ×2 `ht_loza` | objetivos | cobre | los postes que se aíslan y el último manguito |
+| `ht_silo` | zona | (-28,3908) | Granero de las Nubes · manadas `ht_granero_errante`, `ht_espantacielo` (con espiga_granizo), `ht_nube_semilla` |
+| `accion_ht_techo` `ht_salida` | objetivos | silo | compuertas de barlovento y de sotavento |
+| `ht_flor` | zona | (-188,3968) | Cantero de Cobre · manadas `ht_abeja_cobre`, `ht_pistilo_electrico` (con abeja_cobre), `ht_pistilo_bajo` |
+| `accion_ht_polen` `ht_cruce` | objetivos | flor | la flor verde y la dorada |
+| `ht_tetera` | zona | (-28,3988) | Casa del Rocío · manadas `ht_taza_tempestad`, `ht_cucharon_cielo` (con taza_tempestad), `ht_caldera_rocio` |
+| `accion_ht_infusion` ×3 | objetivo | tetera | las palanganas de rocío |
+| `ht_parra` | zona | (-148,4048) | Parral de los Soles · manadas `ht_comadreja_vid`, `ht_oruga_siete`, `ht_racimo_ojo` (con comadreja_vid) |
+| `ht_uva` ×2 | objetivo | parra | las uvas que se exprimen |
+| `ht_riego` | zona | (-108,4028) | Riego de Medianoche · manadas `ht_regadera_noche`, `ht_regadera_alta` (con nube_semilla) |
+| `ht_llave` | objetivo | riego | la llave del aljibe |
+| `ht_hilo` | zona | (-48,4068) | Loma de los Barriletes · manadas `ht_azadon_fugitivo`, `ht_barrilete_nimbo`, `ht_barrilete_alto` (con azadon_fugitivo, veleta_loca) |
+| `ht_viento` | objetivo | hilo | el carretel de los barriletes |
+
+`ht_brote` guarda qué se hizo con la raíz (`entera` o `abierta`), `ht_polen` la flor que manda (`verde` o `dorada`) y `ht_techo` el reparto (`secas` o `parejo`). Al cerrar, `ht_techo` deja la marca `lluvia_repartida`.
 
 ## El Batán de la Niebla (Marjal de los Ecos)
 

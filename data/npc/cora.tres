@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"archipielago"
 dialogue = &"dlg_cora"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "ht_cora1"}, {"anim": "idle", "hour": 10, "point": "ht_cora2"}, {"anim": "idle", "hour": 16, "point": "ht_cora1"}, {"anim": "idle", "hour": 22, "point": "ht_cora2"}])
-greetings = {1: ["Trajiste las botas limpias. Qué envidia. Acá adentro llueve hasta en los bolsillos."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "ht_cora1"}, {"anim": "idle", "hour": 9, "point": "ht_embudo"}, {"anim": "work", "hour": 12, "point": "ht_cora2"}, {"anim": "work", "hour": 15, "point": "ht_cora1"}, {"anim": "idle", "hour": 18, "point": "ht_mesa5"}, {"anim": "sit", "hour": 21, "point": "ht_embudo"}])
+greetings = {
+1: ["Trajiste las botas limpias. Qué envidia. Acá adentro llueve hasta en los bolsillos.", "Si oís gotear, no soy yo. Es la contabilidad.", "Todo saco de acá tiene dueño, y vive en otra isla."],
+50: ["Para vos no hay lista de espera. Llevate el saco de la derecha."],
+"extra": [{"conditions": [{"type": "flag", "id": "lluvia_repartida", "value": true}], "lines": ["Mirá qué nube más linda. No es mía.", "Hoy devolví tres sacos y me quedé con ninguno."]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.0,

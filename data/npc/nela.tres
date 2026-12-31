@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"archipielago"
 dialogue = &"dlg_nela"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "ht_nela1"}, {"anim": "idle", "hour": 10, "point": "ht_nela2"}, {"anim": "idle", "hour": 16, "point": "ht_nela1"}, {"anim": "idle", "hour": 22, "point": "ht_nela2"}])
-greetings = {1: ["¿Tenés una manga amarilla? La mía se la llevaron las abejas."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "ht_nela2"}, {"anim": "idle", "hour": 9, "point": "ht_nela1"}, {"anim": "work", "hour": 11, "point": "ht_nela2"}, {"anim": "idle", "hour": 16, "point": "ht_cerezo"}, {"anim": "sit", "hour": 18, "point": "ht_mesa2"}, {"anim": "work", "hour": 20, "point": "ht_nela2"}])
+greetings = {
+1: ["¿Tenés una manga amarilla? La mía se la llevaron las abejas.", "Sacudite antes de entrar. Traés polen de tres estaciones.", "No es alergia. Estoy saludando a una abeja."],
+50: ["Te puse tu nombre a una lavanda. Es la que se tuerce."],
+"extra": [{"conditions": [{"type": "flag", "id": "lluvia_repartida", "value": true}], "lines": ["Mi hermana pide más semillas. ¡Más!", "Las abejas me devolvieron la manga. Con miel."]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.35,

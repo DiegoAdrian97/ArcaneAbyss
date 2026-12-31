@@ -57,6 +57,9 @@ const SIZES := {
 	"aguatero_tinta": [0.6, 1.9], "boton_equipaje": [0.5, 2.2], "buho_indice": [0.55, 1.9], "candado_sordo": [0.7, 2.0], "cangrejo_sellos": [0.75, 1.2], "canilla_hueso": [0.45, 2.1], "farol_ausentes": [0.45, 2.1],
 	"gramofono_ciego": [0.5, 1.8], "lebrel_lacre": [0.45, 1.4], "mosca_rubrica": [0.5, 1.7], "ordenador_llaves": [0.45, 2.3], "pasaporte_alado": [0.5, 1.9], "polilla_vinilo": [0.55, 2.1], "prefecto_nadie": [0.65, 2.4],
 	"salamandra_folio": [0.6, 0.8], "sastre_bolsillo": [0.45, 2.0], "testigo_hueco": [0.5, 2.3], "torniquete_vivo": [0.65, 1.8], "ujier_pliegue": [0.45, 2.4], "valija_viuda": [0.6, 1.2],
+	"abeja_cobre": [0.45, 1.95], "azadon_fugitivo": [0.42, 2.1], "barrilete_nimbo": [0.55, 2.6], "caldera_rocio": [0.75, 2.1], "comadreja_vid": [0.5, 1.1], "cucharon_cielo": [0.45, 2.35], "espantacielo": [0.6, 2.55],
+	"espiga_granizo": [0.4, 2.35], "granero_errante": [1.0, 2.7], "lima_rodante": [0.6, 1.1], "nube_semilla": [0.4, 1.8], "oruga_siete": [0.6, 1.5], "pararrayos_tuerto": [0.5, 2.75], "pistilo_electrico": [0.55, 1.65],
+	"poste_raices": [0.65, 2.65], "rabanito_rayo": [0.4, 1.4], "racimo_ojo": [0.6, 1.35], "regadera_noche": [0.6, 1.45], "taza_tempestad": [0.52, 1.75], "veleta_loca": [0.55, 2.05],
 }
 const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
 

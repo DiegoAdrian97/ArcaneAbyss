@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="ht_cable_llegar"]
 script = ExtResource("2_paso")
 id = &"llegar"
-text = "Andá a Bosque de Pararrayos"
+text = "Entrá al Bosque de Pararrayos"
 type = &"reach"
 target = &"ht_cobre"
 marker = &"ht_cobre"
@@ -14,23 +14,34 @@ marker = &"ht_cobre"
 [sub_resource type="Resource" id="ht_cable_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Pararrayos tuerto»"
+text = "Bajá a los pararrayos tuertos"
 type = &"kill"
 target = &"pararrayos_tuerto"
+count = 2
 marker = &"ht_cobre"
 
 [sub_resource type="Resource" id="ht_cable_oficio"]
 script = ExtResource("2_paso")
 id = &"oficio"
-text = "Aislá el primer poste"
+text = "Aislá dos postes con loza"
 type = &"interact"
 target = &"accion_ht_cable"
+count = 2
+marker = &"ht_cobre"
+
+[sub_resource type="Resource" id="ht_cable_veletas"]
+script = ExtResource("2_paso")
+id = &"veletas"
+text = "Frená a las veletas que se quedaron sin viento eléctrico"
+type = &"kill"
+target = &"veleta_loca"
+count = 2
 marker = &"ht_cobre"
 
 [sub_resource type="Resource" id="ht_cable_aislar"]
 script = ExtResource("2_paso")
 id = &"aislar"
-text = "Aislá el último poste de la hilera"
+text = "Encajá el último manguito en el poste del fondo"
 type = &"interact"
 target = &"ht_loza"
 marker = &"ht_cobre"
@@ -38,7 +49,7 @@ marker = &"ht_cobre"
 [sub_resource type="Resource" id="ht_cable_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Siro"
+text = "Contale a Siro que bajaron los pájaros"
 type = &"interact"
 target = &"charla_ht_siro"
 marker = &"siro"
@@ -49,9 +60,9 @@ act = 2
 giver = &"siro"
 region = &"archipielago"
 level = 60
-steps = Array[ExtResource("2_paso")]([SubResource("ht_cable_llegar"), SubResource("ht_cable_guardia"), SubResource("ht_cable_oficio"), SubResource("ht_cable_aislar"), SubResource("ht_cable_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("ht_cable_llegar"), SubResource("ht_cable_guardia"), SubResource("ht_cable_oficio"), SubResource("ht_cable_veletas"), SubResource("ht_cable_aislar"), SubResource("ht_cable_volver")])
 rewards = {"xp": 16300, "resources": {"oro": 1250}}
 prerequisites = Array[StringName]([&"ht_brote"])
 id = &"ht_cable"
 display_name = "Pájaros a tierra"
-description = "Al norte, vencé al pararrayos tuerto y aislá los dos extremos del tendido. Usá los manguitos de loza. Si escuchás llover, no corras a buscar un balde."
+description = "Al norte, bajá a los pararrayos que llaman a la corriente y ponele loza a los postes. Usá los manguitos de Siro. Si escuchás llover, no corras a buscar un balde."

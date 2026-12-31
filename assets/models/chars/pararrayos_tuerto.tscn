@@ -1,26 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/huerta/fruto.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/huerta/fruto.gd" id="1_cuerpo"]
 
 [node name="pararrayos_tuerto" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"pararrayos_tuerto"
-altura = 1
-pulso = 1.97
-injertos = Array[Dictionary]([
-{"padre":"fruto", "pos":Vector3(0.000,0.310,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.18, 0.008, 1.23, 8], "mat":"cobre"},
-{"padre":"fruto", "pos":Vector3(0.000,-0.300,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.2808, 0.36], "mat":"loza"},
-{"padre":"fruto", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.2808, 0.36], "mat":"loza"},
-{"padre":"fruto", "pos":Vector3(0.000,0.300,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.2808, 0.36], "mat":"loza"},
-{"padre":"oeste", "pos":Vector3(-0.320,-0.450,0.000), "rot":Vector3(0,0,-32), "forma":"caja", "tam":[0.11, 0.82, 0.11], "mat":"cobre"},
-{"padre":"este", "pos":Vector3(0.320,-0.450,0.000), "rot":Vector3(0,0,32), "forma":"caja", "tam":[0.11, 0.82, 0.11], "mat":"cobre"},
-{"padre":"fruto", "pos":Vector3(0.000,0.160,-0.260), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.15], "mat":"luz"},
-{"padre":"fruto", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"luz"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 1, -0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.98, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)

@@ -1,31 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/huerta/fruto.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/huerta/fruto.gd" id="1_cuerpo"]
 
 [node name="pistilo_electrico" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"pistilo_electrico"
-altura = 0.98
-pulso = 2.35
-injertos = Array[Dictionary]([
-{"padre":"fruto", "pos":Vector3(0.000,-0.290,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.12, 1.14, 0.13], "mat":"brote"},
-{"padre":"fruto", "pos":Vector3(0.000,0.740,0.000), "rot":Vector3(0,0,0), "forma":"capsula", "tam":[0.13, 0.62], "mat":"calabaza"},
-{"padre":"fruto", "pos":Vector3(0.304,0.614,0.000), "rot":Vector3(0,0,-45), "forma":"capsula", "tam":[0.13, 0.62], "mat":"calabaza"},
-{"padre":"fruto", "pos":Vector3(0.430,0.310,0.000), "rot":Vector3(0,0,-90), "forma":"capsula", "tam":[0.13, 0.62], "mat":"calabaza"},
-{"padre":"fruto", "pos":Vector3(0.304,0.006,0.000), "rot":Vector3(0,0,-135), "forma":"capsula", "tam":[0.13, 0.62], "mat":"calabaza"},
-{"padre":"fruto", "pos":Vector3(0.000,-0.120,0.000), "rot":Vector3(0,0,-180), "forma":"capsula", "tam":[0.13, 0.62], "mat":"calabaza"},
-{"padre":"fruto", "pos":Vector3(-0.304,0.006,0.000), "rot":Vector3(0,0,-225), "forma":"capsula", "tam":[0.13, 0.62], "mat":"calabaza"},
-{"padre":"fruto", "pos":Vector3(-0.430,0.310,0.000), "rot":Vector3(0,0,-270), "forma":"capsula", "tam":[0.13, 0.62], "mat":"calabaza"},
-{"padre":"fruto", "pos":Vector3(-0.304,0.614,0.000), "rot":Vector3(0,0,-315), "forma":"capsula", "tam":[0.13, 0.62], "mat":"calabaza"},
-{"padre":"fruto", "pos":Vector3(0.000,0.300,-0.120), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"jugo"},
-{"padre":"oeste", "pos":Vector3(-0.280,-0.420,0.000), "rot":Vector3(0,0,-26), "forma":"prisma", "tam":[0.51, 0.19, 0.07], "mat":"brote"},
-{"padre":"este", "pos":Vector3(0.280,-0.420,0.000), "rot":Vector3(0,0,26), "forma":"prisma", "tam":[0.51, 0.19, 0.07], "mat":"brote"},
-{"padre":"fruto", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"jugo"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 0.98, -0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.19, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 0.98, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)

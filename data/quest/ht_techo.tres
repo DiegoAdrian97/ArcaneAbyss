@@ -14,7 +14,7 @@ marker = &"ht_hilo"
 [sub_resource type="Resource" id="ht_techo_llegar"]
 script = ExtResource("2_paso")
 id = &"llegar"
-text = "Andá a Granero de las Nubes"
+text = "Seguí el viento hasta el Granero de las Nubes"
 type = &"reach"
 target = &"ht_silo"
 marker = &"ht_silo"
@@ -22,17 +22,9 @@ marker = &"ht_silo"
 [sub_resource type="Resource" id="ht_techo_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Granero errante»"
+text = "Pará al granero errante"
 type = &"kill"
 target = &"granero_errante"
-marker = &"ht_silo"
-
-[sub_resource type="Resource" id="ht_techo_mando"]
-script = ExtResource("2_paso")
-id = &"mando"
-text = "Vencé al Espantacielo"
-type = &"kill"
-target = &"espantacielo"
 marker = &"ht_silo"
 
 [sub_resource type="Resource" id="ht_techo_oficio"]
@@ -41,6 +33,22 @@ id = &"oficio"
 text = "Abrí la compuerta de barlovento"
 type = &"interact"
 target = &"accion_ht_techo"
+marker = &"ht_silo"
+
+[sub_resource type="Resource" id="ht_techo_mando"]
+script = ExtResource("2_paso")
+id = &"mando"
+text = "Vencé al espantacielo antes de que cierre la otra"
+type = &"kill"
+target = &"espantacielo"
+marker = &"ht_silo"
+
+[sub_resource type="Resource" id="ht_techo_reparto"]
+script = ExtResource("2_paso")
+id = &"reparto"
+text = "Decidí cómo se reparte la lluvia"
+type = &"choice"
+options = Array[Dictionary]([{"id": "secas", "text": "Primero la isla más seca", "effects": [], "rewards": {}}, {"id": "parejo", "text": "Lo mismo para cada isla", "effects": [], "rewards": {}}])
 marker = &"ht_silo"
 
 [sub_resource type="Resource" id="ht_techo_salida"]
@@ -54,7 +62,7 @@ marker = &"ht_silo"
 [sub_resource type="Resource" id="ht_techo_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Cora"
+text = "Contale a Cora que ya llueve del otro lado"
 type = &"interact"
 target = &"charla_ht_cora"
 marker = &"cora"
@@ -65,9 +73,9 @@ act = 2
 giver = &"cora"
 region = &"archipielago"
 level = 61
-steps = Array[ExtResource("2_paso")]([SubResource("ht_techo_viento"), SubResource("ht_techo_llegar"), SubResource("ht_techo_guardia"), SubResource("ht_techo_mando"), SubResource("ht_techo_oficio"), SubResource("ht_techo_salida"), SubResource("ht_techo_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("ht_techo_viento"), SubResource("ht_techo_llegar"), SubResource("ht_techo_guardia"), SubResource("ht_techo_oficio"), SubResource("ht_techo_mando"), SubResource("ht_techo_reparto"), SubResource("ht_techo_salida"), SubResource("ht_techo_volver")])
 rewards = {"xp": 24800, "resources": {"oro": 1250}, "flags": {"lluvia_repartida": true}, "items": ["conjunto"]}
 prerequisites = Array[StringName]([&"ht_cable"])
 id = &"ht_techo"
 display_name = "El cielo repartido"
-description = "Soltá primero el barrilete que marca el viento al sudeste. En el granero del noreste pará al granero errante y al espantacielo. Abrí las dos compuertas. Esta vez llueve para todas las islas."
+description = "Soltá primero el barrilete que marca el viento, al sudeste. En el granero del noreste pará al granero errante y al espantacielo, y abrí las dos compuertas. Esta vez llueve para todas las islas."

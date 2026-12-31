@@ -433,7 +433,7 @@ func test_huerta_del_trueno() -> void:
 		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "fruto propio")
 		for ataque: Dictionary in ficha.attacks:
 			eq(ataque.shape, &"circuito", "circuito de la huerta")
-			maniobras[ataque.circuito] = true
+			maniobras[ataque.fx] = true
 	eq(maniobras.size(), 40, "planes de ataque distintos")
 	_vecinos_y_misiones(found, ["tula", "siro", "cora", "nela", "dante"],
 		[&"ht_brote", &"ht_cable", &"ht_techo", &"ht_polen", &"ht_infusion"])

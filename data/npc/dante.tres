@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"archipielago"
 dialogue = &"dlg_dante"
 scene_path = "res://assets/models/chars/aldeano.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "ht_dante1"}, {"anim": "idle", "hour": 10, "point": "ht_dante2"}, {"anim": "idle", "hour": 16, "point": "ht_dante1"}, {"anim": "idle", "hour": 22, "point": "ht_dante2"}])
-greetings = {1: ["A las seis se sirve la merienda, aunque el sol no sepa qué hora es."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "ht_dante2"}, {"anim": "work", "hour": 9, "point": "ht_dante1"}, {"anim": "sit", "hour": 13, "point": "ht_mesa3"}, {"anim": "work", "hour": 15, "point": "ht_dante1"}, {"anim": "idle", "hour": 18, "point": "ht_mesa3"}, {"anim": "sit", "hour": 20, "point": "ht_mesa3"}])
+greetings = {
+1: ["A las seis se sirve la merienda, aunque el sol no sepa qué hora es.", "El agua está por silbar. No me hagas perder la nota.", "Hay tostadas. Las del borde son para los que llegan tarde."],
+50: ["Tu taza es la que no tiene cachaduras. Costó encontrarla."],
+"extra": [{"conditions": [{"type": "flag", "id": "lluvia_repartida", "value": true}], "lines": ["Con agua de lluvia nueva el té no necesita uva.", "Puse seis platos y se usaron los seis."]}]
+}
 aspecto = {
 &"barba": &"barba_corta",
 &"canas": 0.2,

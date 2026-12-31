@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"archipielago"
 dialogue = &"dlg_siro"
 scene_path = "res://assets/models/chars/aldeano.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "ht_siro1"}, {"anim": "idle", "hour": 10, "point": "ht_siro2"}, {"anim": "idle", "hour": 16, "point": "ht_siro1"}, {"anim": "idle", "hour": 22, "point": "ht_siro2"}])
-greetings = {1: ["Las golondrinas no se electrocutan. Hoy vi una con las dos patas chamuscadas."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 7, "point": "ht_siro1"}, {"anim": "idle", "hour": 11, "point": "ht_siro2"}, {"anim": "sit", "hour": 13, "point": "ht_cerezo"}, {"anim": "work", "hour": 15, "point": "ht_siro1"}, {"anim": "sit", "hour": 18, "point": "ht_mesa4"}, {"anim": "idle", "hour": 21, "point": "ht_siro2"}])
+greetings = {
+1: ["Las golondrinas no se electrocutan. Hoy vi una con las dos patas chamuscadas.", "Hablame de costado, que si miro arriba me mareo.", "Hoy arreglé un techo. Lo bajaron, lo arreglé y lo subieron."],
+50: ["Te guardé un manguito de loza. Trae suerte y no trae corriente."],
+"extra": [{"conditions": [{"type": "flag", "id": "lluvia_repartida", "value": true}], "lines": ["Hoy subí a un banquito. No se lo cuentes a nadie.", "Las golondrinas volvieron con las patas limpias."]}]
+}
 aspecto = {
 &"barba": &"barba_larga",
 &"canas": 0.7,
