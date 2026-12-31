@@ -41,6 +41,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
+| Los Señuelos | Marjal de los Ecos | (10, 16), (11, 16), (10, 17), (11, 17) x −1536…−1024, z 768…1280 | Claude | 2026-12-31 05:56 |
 
 ## Hechas
 
