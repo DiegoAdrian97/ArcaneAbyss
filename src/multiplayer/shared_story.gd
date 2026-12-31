@@ -13,6 +13,7 @@ var revision := 0
 var stamp := 0
 var expires := 0
 var elapsed := 0.0
+var _followed := false
 
 func bind(channel: Node, owner_: Node) -> void:
 	net = channel
@@ -64,7 +65,11 @@ func _clear() -> void:
 
 func _process(delta: float) -> void:
 	if net.local_id>1:
-		if sheet and not following():
+		var now := following()
+		if now and not _followed: # las marcas pueden haber llegado antes que la vista de su mundo
+			changed.emit()
+		_followed = now
+		if sheet and not now:
 			_clear()
 		return
 	if net.local_id!=1 or coop.zone.is_empty() or not GameSession.character:

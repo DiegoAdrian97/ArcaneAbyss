@@ -12,6 +12,7 @@ func _ready() -> void:
 	EventBus.world_flag_changed.connect(func(key: StringName, _v: Variant) -> void:
 		if key == flag:
 			apply())
+	Coop.story.changed.connect(apply) # de visita mandan las marcas del anfitrión, que llegan sin world_flag_changed
 	apply.call_deferred()
 
 func is_true() -> bool:
