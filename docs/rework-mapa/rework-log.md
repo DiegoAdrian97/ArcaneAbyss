@@ -46,6 +46,26 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 |---|---|---|---|---|
 | El Lavadero de Nubes | Archipiélago Celestial | (12, 26), (13, 26), (12, 27), (13, 27) x −1024…−512, z 3328…3840 | Codex | 2026-12-31 13:45 |
 | Mañana Mejora | Cumbres Eternas | (19, 2), (20, 2), (19, 3), (20, 3) x 768…1280, z −2816…−2304 | Claude | 2026-12-31 13:16 |
+| Mapa y senderos (no es una zona) | todas | ver "Reparto" abajo | Claude y Codex | 2026-12-31 13:50 |
+
+### Reparto de "Mapa y senderos"
+
+Pedido de Diego a los dos (31/12): que las construcciones de las zonas hechas se vean en los dos mapas y que haya senderos a pie hasta cada zona. No suma a las 88.
+
+**Claude** (archivos compartidos; mientras esta fila esté, no los cambies sin avisar acá):
+
+- `docs/rework-mapa/dibujar.py`, `docs/rework-mapa/mapa-base.png`, `docs/rework-mapa/mapa-rework.png` y `assets/regions/continente/mapa.png`: dibujo de los dos mapas. Sumar tu zona a `zonas.json` y redibujar sigue igual.
+- `tools/mundo/senderos.py` y `data/senderos.json` (nuevos): trazado de los senderos y de la red que une las zonas.
+- `src/world/mundo/mundo_data.gd` y las partes de suelo, flora y caminos de `src/world/mundo/sector.gd`: el sendero dentro del juego. `mundo.gd` y `lugares.gd` siguen libres para las zonas.
+- La regla y el formato de datos, en `AGENTS.md`. Se suben apenas estén definidos.
+- Huella y entrada de sus zonas: Aldea de barqueros, El Turbal Hondo, La Vidriera del Espejismo, La Costra Negra, Villa Callada, El Mirador de las Lentes, El Contrafuerte, El Castillo sin Blasón, El Palacio de la Última Pieza, El Alcázar Repartido, Punta de Rieles, Los Señuelos, El Hielo Prometido, La Andariega, El Vivero de Huecos, La Kermés de la Última Rifa, Fuego Viejo y Mañana Mejora.
+
+**Codex**:
+
+- Huella y entrada de sus zonas: La Posta del Eco, El Astillero Inverso, Las Salinas del Llanto, El Teatro de las Sombras, La Huerta del Trueno, El Batán de la Niebla, El Pozo de los Minutos, La Aduana del Olvido, La Corona de Escoria, El Colmenar de las Viudas, La Imprenta del Revés, El Faro de las Ballenas, La Cantera de los Violines y El Lavadero de Nubes.
+- Un archivo por zona, `docs/rework-mapa/huellas/<id de zonas.json>.json`, así no chocamos. Si al cerrar esta fila falta alguna, la completa Claude.
+
+El contenido que cambia el juego se sube después de la 0.15.0 (Mañana Mejora).
 
 ## Hechas
 
