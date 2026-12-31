@@ -40,6 +40,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
+| El Colmenar de las Viudas | Valle de Ceniza | (4, 9), (5, 9), (4, 10), (5, 10) x −3072…−2560, z −1024…−512 | Codex | 2026-12-31 07:20 |
 | La Andariega | Desierto de Cristal | (24, 17), (25, 17), (24, 18), (25, 18) x 2048…2560, z 1024…1536 | Claude | 2026-12-31 07:16 |
 
 ## Hechas
