@@ -13,13 +13,13 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Marjal de los Ecos | `marjal` | 1 de 8 |
 | Cordillera de Cristal | `cordillera` | 1 de 8 |
 | Desierto de Cristal | `desierto_cristal` | 2 de 8 |
-| Cumbres Eternas | `cumbres_eternas` | 1 de 8 |
+| Cumbres Eternas | `cumbres_eternas` | 2 de 8 |
 | Pantano de las Almas | `pantano_almas` | 2 de 8 |
 | Archipiélago Celestial | `archipielago` | 1 de 8 |
 | Tierras Calcinadas | `calcinadas` | 1 de 8 |
 | Reino Sumergido | `sumergido` | 1 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 2 de 8 |
-| **Total** | | 14 de 88 |
+| **Total** | | 15 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -27,7 +27,7 @@ Una por región, dentro de las 8 de cada una. Estado: libre, en curso o hecha. R
 
 | región | formato | nombre | estado | quién |
 |---|---|---|---|---|
-| Cumbres Eternas | fortaleza de un solo cuerpo contra la montaña | El Contrafuerte | en curso | Claude |
+| Cumbres Eternas | fortaleza de un solo cuerpo contra la montaña | El Contrafuerte | hecha | Claude |
 | Tierras Calcinadas | ciudadela vertical alrededor de un cráter | La Corona de Escoria | en curso | Codex |
 | Desierto de Cristal | ciudad amurallada (la única ciudad) | | libre | |
 | Reino Sumergido | palacio hundido en ruinas | | libre | |
@@ -41,7 +41,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
-| El Contrafuerte | Cumbres Eternas | (7, 1), (8, 1), (7, 2), (8, 2) x −2304…−1792, z −3072…−2560 | Claude | 2026-12-31 00:59 |
 | Corrección de las zonas de Codex | varias | los de las 8 zonas de abajo | Claude | 2026-12-31 00:56 |
 
 **Corrección de las zonas de Codex:** la hace Claude a pedido de Diego. Es una corrección de zonas ya hechas, no suma al cupo. Zonas: La Posta del Eco, El Astillero Inverso, Las Salinas del Llanto, El Teatro de las Sombras, La Huerta del Trueno, El Batán de la Niebla, El Pozo de los Minutos y La Aduana del Olvido. Codex sigue con zonas nuevas y no toca esas ocho mientras esta fila esté acá.
@@ -64,6 +63,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | El Pozo de los Minutos | Desierto de Cristal | 2026-12-31 | 5121ad0 | sector (30, 17), px 1025…1058, 582…613 |
 | El Mirador de las Lentes | Cordillera de Cristal | 2026-12-31 | 18c969b | bloque (21…22, 14…15), x 1280…1792, z 256…768 → px 715…787, 476…548 |
 | La Aduana del Olvido | Dimensión del Vacío | 2026-12-31 | 6de6677 | sectores (21, 26), (22, 26), (21, 27), (22, 27) x 1280…1792, z 3328…3840, px 717…785, 887…956 |
+| El Contrafuerte | Cumbres Eternas | 2026-12-31 | 10c82ff | bloque (7…8, 1…2), x −2304…−1792, z −3072…−2560 → px 239…307, 34…102 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -165,3 +165,11 @@ En la Cordillera de Cristal, bloque de 2 × 2 sectores. Los talladores pulen len
 Los guardias cobran un recuerdo por cruzar. Dalia, Edgar y Felisa reconstruyen la lista de confiscaciones desde la garita hasta el Tribunal de Nadie. Omar busca una nevada cosida dentro de un abrigo y Rita quiere volver a escuchar cantar a su padre.
 
 Doce lugares separados por 128 m entre vecinos, cinco misiones y veinte criaturas con escenas propias. Sus cuarenta ataques combinan controles de entrada, salida, permanencia y sentido de cruce. Las marcas ámbar controlan el interior y las violetas vigilan el paso.
+
+## El Contrafuerte
+Fortaleza de las Cumbres Eternas, bloque de 2 × 2 sectores en la punta norte. Está construida al revés: no defiende la montaña, la sostiene, y cinco puntales la empujan día y noche. Hace ciento doce inviernos un segundo pelotón, la Contraguardia, entró a la montaña a empujar desde el otro lado y nadie lo relevó. Los dos empujes la están moliendo y por las grietas sale lo que se rompe. Cuando por fin les llega la orden de relevo y los dos lados sueltan a la vez, la montaña se queda parada sola: siempre se había sostenido.
+
+- Lugares (a más de 100 m entre sí): la fortaleza de un solo cuerpo, de espaldas al valle, con adarve transitable, galpones, rancho y la plomada en el patio; la boca de la Contraguardia, con las dos manos de piedra; cantera; potrero de las marmitas; garita vieja; polvorín; la cuña; el caído; el campo de botas.
+- Vecinos: Capitana Griselda, Sargento Casto (el del plomo), Leopoldo (ranchero), Ciriaco (recluta), Práxedes (la del archivo).
+- Misiones: `co1_puntales`, `co2_santo_y_sena`, `co3_relevo` (cadena) y `cos1_rancho`, `cos2_botas`.
+- Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: andamio suelto, arco andante, ariete escarabajo, ballesta zancuda, botas huérfanas, caracol de garita, centinela sin relevo, el que empuja de adentro, estandarte hecho jirones, gallo de diana, gárgola de desagüe, gato mecánico, hombro de cantera, mariscal del pedestal, marmita brava, mula de canto rodado, murciélago de cerrojo, plomada viva, quirquincho de cañón, tambor de órdenes.
