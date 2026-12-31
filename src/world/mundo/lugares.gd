@@ -9,7 +9,8 @@ const MARJAL := "res://assets/regions/marjal/models/%s.glb"
 const GENTE := {&"valle": ["acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro"],
 	&"ciudad": ["alabardero_laton", "bobinador", "saboteador_faro", "guardian_laton", "esbirro_oseo_laton", "espectro_laton"],
 	&"marjal": ["acechador_pantano", "espectro_pantano", "invocador_pantano", "guardian_pantano", "hechicero_pantano"],
-	&"cordillera": ["acechador_hielo", "esbirro_oseo_hielo", "guardian_hielo", "hechicero_hielo", "espectro_hielo"],
+	&"cordillera": ["acechador_hielo", "esbirro_oseo_hielo", "guardian_hielo", "hechicero_hielo", "espectro_hielo", "zorro_facetado",
+		"ciervo_vitral", "garza_escarcha", "polilla_aurora", "lupa_andante"],
 	&"desierto_cristal": ["escarabajo_vidrio", "escarabajo_vidrio", "bandolero", "hechicero", "guardian", "vitralero", "alacran_sal",
 		"culebra_duna", "cernicalo_espejo", "soplador_hueco", "cangrejo_anfora", "diapason_eco", "basilisco_cuarzo"],
 	&"cumbres_eternas": ["quebrantahielo", "acechador_hielo", "guardian_hielo", "espectro_hielo", "hechicero_hielo", "cabra_cornisa", "liebre_sorda", "buho_nival"],
@@ -3688,7 +3689,7 @@ func _vidrio_ml(padre: Node3D, r: float, at: Vector3, inclina := 0.0, rumbo := 0
 	eje.add_child(kit.cylinder(r, r, 0.08, mat, Vector3.ZERO, 20), true)
 	for i in 16: # el aro, en dieciséis tramos de bronce
 		var a := TAU * i / 16.0
-		var tramo := kit.box(Vector3(r * 0.42, 0.16, 0.16), "bronce", Vector3(cos(a) * r, 0.0, sin(a) * r))
+		var tramo := kit.box(Vector3(r * 0.42, 0.16, 0.16), "bronce", Vector3(cos(a) * r, -0.04, sin(a) * r))
 		tramo.rotation.y = -a + PI * 0.5
 		eje.add_child(tramo, true)
 	padre.add_child(eje, true)
@@ -3704,7 +3705,7 @@ func casa_tallador(dx: float, dz: float, rumbo: float, w := 6.0, d := 5.0) -> vo
 	for s: float in [-1.0, 1.0]: # el frente, con la puerta a un costado y la vidriera en el medio
 		casa.add_child(kit.box(Vector3(w * 0.5 - 0.7, h, 0.5), "piedra_tallada", Vector3(s * (w * 0.25 + 0.35), 0, -d * 0.5 + 0.25)), true)
 		casa.add_child(kit.solid(Vector3(w * 0.5 - 0.7, h, 0.5), Vector3(s * (w * 0.25 + 0.35), 0, -d * 0.5 + 0.25)), true)
-	casa.add_child(kit.box(Vector3(1.6, 0.6, 0.5), "madera_viga", Vector3(0, h - 0.3, -d * 0.5 + 0.25)), true)
+	casa.add_child(kit.box(Vector3(1.6, 0.6, 0.5), "madera_viga", Vector3(0, h - 0.6, -d * 0.5 + 0.25)), true)
 	_vidrio_ml(casa, 0.75, Vector3(-w * 0.25 - 0.35, 1.5, -d * 0.5 - 0.02))
 	casa.add_child(kit.gable(w + 0.8, d + 1.0, 1.9, "teja", Vector3(0, h, 0)), true)
 	casa.add_child(kit.gable(w + 0.9, d * 0.6, 1.92, "nieve", Vector3(0, h + 0.08, d * 0.2)), true)
@@ -3720,37 +3721,42 @@ func tendedero_ml(dx: float, dz: float, rumbo: float, n := 5) -> void:
 	var t := Node3D.new()
 	var largo := n * 0.9 + 0.6
 	for s: float in [-1.0, 1.0]:
-		t.add_child(kit.box(Vector3(0.16, 2.2, 0.16), "madera_viga", Vector3(s * largo * 0.5, 1.1, 0)), true)
+		t.add_child(kit.box(Vector3(0.16, 2.2, 0.16), "madera_viga", Vector3(s * largo * 0.5, 0.0, 0)), true)
 	t.add_child(kit.box(Vector3(largo, 0.1, 0.1), "madera_viga", Vector3(0, 2.1, 0)), true)
-	t.add_child(kit.solid(Vector3(largo, 2.2, 0.3), Vector3(0, 1.1, 0)), true)
+	t.add_child(kit.solid(Vector3(largo, 2.2, 0.3)), true)
 	for i in n:
-		_vidrio_ml(t, 0.3 + 0.06 * (i % 2), Vector3(-largo * 0.5 + 0.75 + i * 0.9, 1.55, 0), 0.0, 0.0, "hielo" if i % 3 == 2 else "cristal")
+		var rr := 0.3 + 0.06 * (i % 2)
+		var x := -largo * 0.5 + 0.75 + i * 0.9
+		_vidrio_ml(t, rr, Vector3(x, 1.55, 0), 0.0, 0.0, "hielo" if i % 3 == 2 else "cristal")
+		t.add_child(kit.box(Vector3(0.03, 2.1 - 1.55 - rr + 0.05, 0.03), "tela", Vector3(x, 1.55 + rr - 0.05, 0)), true) # el hilo
 	var at := _en(dx, dz)
 	kit.add(root, t, at.x, at.y, rumbo - giro, 0.0, "TendederoDeLentes")
 
 ## Muela de pulir parada en su eje, con el banco al lado.
 func muela_ml(dx: float, dz: float, rumbo: float, r := 1.0) -> void:
 	var m := Node3D.new()
-	var rueda := kit.cylinder(r, r, 0.35, "piedra_partida", Vector3(0, r + 0.3, 0), 18)
+	var rueda := kit.cylinder(r, r, 0.35, "piedra_partida", Vector3(0.175, r + 0.3, 0), 18) # acostada: crece hacia -x
 	rueda.rotation.z = PI * 0.5
 	m.add_child(rueda, true)
-	var eje := kit.cylinder(0.09, 0.09, 1.2, "hierro", Vector3(0, r + 0.3, 0), 8)
+	var eje := kit.cylinder(0.09, 0.09, 1.2, "hierro", Vector3(0.6, r + 0.3, 0), 8)
 	eje.rotation.z = PI * 0.5
 	m.add_child(eje, true)
 	for s: float in [-1.0, 1.0]:
-		m.add_child(kit.box(Vector3(0.2, r + 0.6, 0.4), "madera_viga", Vector3(s * 0.55, (r + 0.6) * 0.5, 0)), true)
-	m.add_child(kit.box(Vector3(1.6, 0.12, 0.7), "madera_tabla", Vector3(0, 0.8, -r - 0.6)), true)
-	m.add_child(kit.solid(Vector3(1.4, r * 2.0 + 0.3, 1.0), Vector3(0, r, 0)), true)
+		m.add_child(kit.box(Vector3(0.2, r + 0.6, 0.4), "madera_viga", Vector3(s * 0.55, 0.0, 0)), true)
+		for f: float in [-1.0, 1.0]: # patas del banco
+			m.add_child(kit.box(Vector3(0.1, 0.68, 0.1), "madera_viga", Vector3(s * 0.7, 0.0, -r - 0.6 + f * 0.28)), true)
+	m.add_child(kit.box(Vector3(1.6, 0.12, 0.7), "madera_tabla", Vector3(0, 0.68, -r - 0.6)), true)
+	m.add_child(kit.solid(Vector3(1.4, r * 2.0 + 0.3, 1.0)), true)
 	var at := _en(dx, dz)
 	kit.add(root, m, at.x, at.y, rumbo - giro, 0.0, "MuelaDePulir")
 
 ## Torre redonda de piedra con techo cónico de pizarra.
 func torre_ml(dx: float, dz: float, alto: float, r: float) -> void:
 	var t := Node3D.new()
-	t.add_child(kit.cylinder(r * 1.1, r, alto, "piedra_tallada", Vector3(0, alto * 0.5 - 0.6, 0), 14), true)
-	t.add_child(kit.cylinder(r * 1.3, 0.1, r * 1.6, "teja", Vector3(0, alto - 0.6 + r * 0.8, 0), 14), true)
-	t.add_child(kit.cylinder(r * 1.28, r * 0.9, 0.4, "nieve", Vector3(0, alto - 0.3, 0), 14), true)
-	t.add_child(kit.solid(Vector3(r * 1.6, alto, r * 1.6), Vector3(0, alto * 0.5 - 0.6, 0)), true)
+	t.add_child(kit.cylinder(r * 1.1, r, alto, "piedra_tallada", Vector3(0, -0.6, 0), 14), true)
+	t.add_child(kit.cylinder(r * 1.3, 0.1, r * 1.6, "teja", Vector3(0, alto - 0.6, 0), 14), true)
+	t.add_child(kit.cylinder(r * 1.22, r * 0.95, 0.3, "nieve", Vector3(0, alto - 0.5, 0), 14), true)
+	t.add_child(kit.solid(Vector3(r * 1.6, alto, r * 1.6), Vector3(0, -0.6, 0)), true)
 	var at := _en(dx, dz)
 	kit.add(root, t, at.x, at.y, 0.0, 0.0, "TorreMirador")
 
@@ -3758,24 +3764,25 @@ func torre_ml(dx: float, dz: float, alto: float, r: float) -> void:
 func gran_lente_ml(dx: float, dz: float, rumbo: float, r: float, rota := false) -> void:
 	var g := Node3D.new()
 	for s: float in [-1.0, 1.0]:
-		g.add_child(kit.box(Vector3(1.4, r * 1.5 + 1.0, 1.4), "piedra_tallada", Vector3(s * (r + 1.0), (r * 1.5 + 1.0) * 0.5 - 0.5, 0)), true)
-		g.add_child(kit.solid(Vector3(1.4, r * 1.5 + 1.0, 1.4), Vector3(s * (r + 1.0), (r * 1.5 + 1.0) * 0.5 - 0.5, 0)), true)
-		g.add_child(kit.box(Vector3(0.9, 0.5, 0.9), "bronce", Vector3(s * (r + 1.0), r * 1.5 + 0.7, 0)), true)
-	g.add_child(kit.box(Vector3(r * 2.0 + 2.4, 0.35, 0.35), "bronce", Vector3(0, r * 1.5 + 0.7, 0)), true)
+		g.add_child(kit.box(Vector3(1.4, r * 2.0 + 1.0, 1.4), "piedra_tallada", Vector3(s * (r + 1.0), -0.5, 0)), true)
+		g.add_child(kit.solid(Vector3(1.4, r * 2.0 + 1.0, 1.4), Vector3(s * (r + 1.0), -0.5, 0)), true)
+		g.add_child(kit.box(Vector3(0.9, 0.5, 0.9), "bronce", Vector3(s * (r + 1.0), r * 2.0 + 0.5, 0)), true)
+		g.add_child(kit.box(Vector3(0.5, 0.3, 0.3), "bronce", Vector3(s * (r + 0.05), r + 0.65, 0)), true) # el perno donde gira el vidrio
+	g.add_child(kit.box(Vector3(r * 2.0 + 2.4, 0.35, 0.35), "bronce", Vector3(0, r * 2.0 + 0.6, 0)), true)
 	if rota: # lo que dejó Ventura: el aro vacío y el vidrio en pedazos al pie
-		_vidrio_ml(g, r, Vector3(0, r * 1.5 - r + 0.7, 0), 0.6, 0.0, "obsidiana")
+		_vidrio_ml(g, r, Vector3(0, r + 0.8, 0), 0.6, 0.0, "obsidiana")
 		for i in 7:
 			g.add_child(kit.boulder(Vector3(1.0, 0.25, 0.8) * rng.randf_range(0.6, 1.4), "hielo", i, Vector3(rng.randf_range(-r, r), 0.0, rng.randf_range(-2.0, 2.0))), true)
 	else:
-		_vidrio_ml(g, r, Vector3(0, r * 1.5 - r + 0.7, 0), 0.6)
+		_vidrio_ml(g, r, Vector3(0, r + 0.8, 0), 0.6)
 	var at := _en(dx, dz)
 	kit.add(root, g, at.x, at.y, rumbo - giro, 0.0, "GranLente")
 
 ## Lápida de vidrio esmerilado: los talladores entierran a los suyos con una lente encima, para que miren el cielo.
 func lapida_ml(dx: float, dz: float, rumbo: float) -> void:
 	var l := Node3D.new()
-	l.add_child(kit.box(Vector3(0.9, 1.1, 0.18), "piedra_tallada", Vector3(0, 0.45, 0)), true)
-	_vidrio_ml(l, 0.24, Vector3(0, 0.75, -0.11))
+	l.add_child(kit.box(Vector3(0.9, 1.1, 0.18), "piedra_tallada", Vector3(0, -0.2, 0)), true)
+	_vidrio_ml(l, 0.24, Vector3(0, 0.55, -0.11))
 	l.add_child(kit.box(Vector3(1.0, 0.12, 1.9), "piedra_partida", Vector3(0, 0.0, 1.0)), true)
 	var at := _en(dx, dz)
 	kit.add(root, l, at.x, at.y, rumbo - giro, -0.1, "LapidaDeVidrio")
@@ -3867,7 +3874,7 @@ func ml_cantera() -> void:
 	marca("lente_tirada_2", "lente_tirada", "lente", "Levantar la lente tirada", 6.0, -6.0, "Otra cara. Ésta sonríe, como si le hubieran dicho que se quede quieta un segundo.")
 	marca("lente_tirada_3", "lente_tirada", "lente", "Levantar la lente tirada", -7.0, 9.0, "Esta lente está vacía. Lo que tenía adentro ya salió.")
 	manada("ml_copias_talladores", ["copia_tallador"], 3, -2.0, -2.0, 6.0)
-	manada("ml_cuarzos", ["cuarzo_bruto"], 1, -9.0, -7.0, 3.0)
+	manada("ml_cuarzos", ["cuarzo_bruto"], 2, -9.0, -7.0, 3.0)
 	manada("ml_prismas", ["prisma_reptante"], 2, 8.0, 0.0, 4.0)
 	inscripcion("tabla", 0.0, 11.0, "Cuenta de la cantera", "Benicio, catorce piedras. Benicio, doce. Benicio, nueve. Después la letra cambia y ya no hay más Benicio.")
 	recurso("esencia", 11.0, -8.0)
@@ -3879,7 +3886,7 @@ func ml_lago() -> void:
 	# El Ojo: la laguna redonda que dio nombre al pueblo. Helada, y abajo del hielo se mueven cosas claras.
 	var hielo := kit.cylinder(12.0, 12.0, 2.0, "hielo", Vector3.ZERO, 32)
 	var at := _en(0, 0)
-	kit.add(root, hielo, at.x, at.y, 0.0, -0.85, "ElOjo")
+	kit.add(root, hielo, at.x, at.y, 0.0, -1.92, "ElOjo") # base en el fondo: solo asoma la tapa
 	_sin_pasto(0, 0, 12.0)
 	for i in 3: # agujeros de pesca con su banquito
 		var a := TAU * i / 3.0 + 0.4
@@ -3915,7 +3922,7 @@ func ml_lente() -> void:
 	marca("velo_lente_3", "velo_lente", "estandarte", "Tender el velo sobre la lente", 0.0, -6.4, "Último velo, del lado de atrás. Arriba, la aurora sigue escribiendo y ya nadie la copia.")
 	manada("ml_ninos", ["copia_nino"], 2, -4.0, 9.0, 4.0)
 	manada("ml_marcos", ["marco_vacio"], 2, 5.0, 8.0, 4.0)
-	manada("ml_ojos", ["ojo_buey"], 1, -9.0, -6.0, 3.0)
+	manada("ml_ojos", ["ojo_buey"], 2, -9.0, -6.0, 3.0)
 	inscripcion("pilar", 4.8, -3.0, "Rayado en el pilar", "Vidrio mío, mostrame a Benicio una vez más. Una sola. Después te tapo.")
 	brillo(0.0, -3.0, 6.0, 1.6, 16.0, Color("6dffc4"))
 	recurso("esencia", -12.0, -4.0)
@@ -3928,10 +3935,10 @@ func ml_galeria() -> void:
 	for fila in 3:
 		for i in 5:
 			var g := Node3D.new()
-			g.add_child(kit.box(Vector3(0.2, 3.0, 0.2), "madera_viga", Vector3(-1.0, 1.5, 0)), true)
-			g.add_child(kit.box(Vector3(0.2, 3.0, 0.2), "madera_viga", Vector3(1.0, 1.5, 0)), true)
-			g.add_child(kit.box(Vector3(1.8, 2.6, 0.06), "cristal" if (fila + i) % 3 else "hielo", Vector3(0, 1.6, 0)), true)
-			g.add_child(kit.solid(Vector3(2.2, 3.0, 0.3), Vector3(0, 1.5, 0)), true)
+			g.add_child(kit.box(Vector3(0.2, 3.0, 0.2), "madera_viga", Vector3(-1.0, 0.0, 0)), true)
+			g.add_child(kit.box(Vector3(0.2, 3.0, 0.2), "madera_viga", Vector3(1.0, 0.0, 0)), true)
+			g.add_child(kit.box(Vector3(1.8, 2.6, 0.06), "cristal" if (fila + i) % 3 else "hielo", Vector3(0, 0.25, 0)), true)
+			g.add_child(kit.solid(Vector3(2.2, 3.0, 0.3)), true)
 			var at := _en(-8.0 + i * 4.0, -6.0 + fila * 6.0)
 			kit.add(root, g, at.x, at.y, (fila - 1) * 0.15 - giro, 0.0, "VidrioSecando")
 	pon("galpon", 0.0, -13.0, 0.0, 0.9)
@@ -3949,10 +3956,10 @@ func ml_pulidero() -> void:
 	giro = 0.0
 	# El molino de pulir de Teodoro: el arroyo mueve el eje y el eje mueve tres muelas. Ahora se mueven solas.
 	var casa := Node3D.new()
-	casa.add_child(kit.box(Vector3(7.0, 3.2, 5.0), "madera_tabla", Vector3(0, 1.0, 0)), true)
-	casa.add_child(kit.solid(Vector3(7.0, 3.2, 5.0), Vector3(0, 1.0, 0)), true)
-	casa.add_child(kit.gable(7.8, 6.0, 2.0, "teja", Vector3(0, 2.6, 0)), true)
-	var rueda := kit.cylinder(2.4, 2.4, 0.6, "madera_viga", Vector3(4.0, 1.4, 0), 16)
+	casa.add_child(kit.box(Vector3(7.0, 3.2, 5.0), "madera_tabla", Vector3(0, -0.2, 0)), true)
+	casa.add_child(kit.solid(Vector3(7.0, 3.2, 5.0), Vector3(0, -0.2, 0)), true)
+	casa.add_child(kit.gable(7.8, 6.0, 2.0, "teja", Vector3(0, 3.0, 0)), true)
+	var rueda := kit.cylinder(2.4, 2.4, 0.6, "madera_viga", Vector3(4.1, 2.0, 0), 16) # acostada: crece hacia -x, pegada a la pared
 	rueda.rotation.z = PI * 0.5
 	casa.add_child(rueda, true)
 	var at := _en(0, -6)
@@ -3984,7 +3991,7 @@ func ml_nido() -> void:
 	marca("campamento_ventura_1", "campamento_ventura", "papeles", "Leer lo último que escribió Ventura", -2.0, 1.6, "«Se deshace mirándola sin vidrio, con los ojos. Me quedo a mirarla hasta que se vayan todas. Si me ves de vidrio, no soy yo: el de verdad está mirando para arriba.»")
 	manada("ml_polillas", ["polilla_aurora"], 3, 4.0, -2.0, 6.0)
 	manada("ml_auroras", ["aurora_caida"], 2, -4.0, -6.0, 4.0)
-	manada("ml_ciervos", ["ciervo_vitral"], 1, 6.0, 6.0, 3.0)
+	manada("ml_ciervos", ["ciervo_vitral"], 2, 6.0, 6.0, 3.0)
 	brillo(0, 0, 9.0, 2.2, 22.0, Color("6dffc4"))
 	brillo(0, 0, 4.0, 1.2, 14.0, Color("c79bff"))
 	recurso("esencia", 8.0, -7.0)
@@ -4002,7 +4009,7 @@ func ml_camposanto() -> void:
 	pon("arbol_ahorcado", -12.0, 2.0, 0.6, 0.8)
 	inscripcion("lapida", 6.0, 3.6, "Benicio, hijo de Socorro", "Cortaba la piedra mejor que nadie. Se lo llevó la cantera. Miralo de día, que de noche la lente lo confunde.")
 	manada("ml_caracoles", ["caracol_espiral"], 2, -3.0, 9.0, 4.0)
-	manada("ml_lupas", ["lupa_andante"], 1, 9.0, -2.0, 3.0)
+	manada("ml_lupas", ["lupa_andante"], 2, 9.0, -2.0, 3.0)
 	brillo(6.0, 4.0, 1.4, 0.9, 6.0, Color("ffc46a"))
 	cofre(premio(2), -11.0, -6.0, 0.8)
 	zona_mision("ml_camposanto", "El Camposanto Claro", 15.0)
