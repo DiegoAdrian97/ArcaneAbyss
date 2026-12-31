@@ -27,6 +27,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sector (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
+| El Astillero Inverso | Dimensión del Vacío | (28, 29) x 3072…3328, z 4096…4352 | Codex | 2026-12-31 00:11 |
 | Villa Callada | Cumbres Eternas | (17, 6) x 256…512, z −1792…−1536 | Claude | 2026-12-30 23:42 |
 
 ## Hechas
