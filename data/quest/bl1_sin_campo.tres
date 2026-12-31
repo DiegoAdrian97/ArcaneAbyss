@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_bl1_sin_campo_0"]
+script = ExtResource("2_paso")
+id = &"leones"
+text = "Sacá del camino a los leones rampantes"
+type = &"kill"
+target = &"leon_rampante"
+count = 3
+marker = &"bl_castillo"
+
+[sub_resource type="Resource" id="Resource_bl1_sin_campo_1"]
+script = ExtResource("2_paso")
+id = &"escudos"
+text = "Palpá los escudos picados del castillo"
+type = &"interact"
+target = &"escudo_picado"
+count = 4
+marker = &"bl_castillo"
+
+[sub_resource type="Resource" id="Resource_bl1_sin_campo_2"]
+script = ExtResource("2_paso")
+id = &"cantera"
+text = "Buscá dónde terminaron los pedazos, al nordeste"
+type = &"reach"
+target = &"bl_canteria"
+marker = &"bl_canteria"
+
+[sub_resource type="Resource" id="Resource_bl1_sin_campo_3"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Contale a Fadrique que los huecos están tibios"
+type = &"interact"
+target = &"charla_fadrique_campo"
+marker = &"fadrique"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"fadrique"
+region = &"valle"
+level = 17
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_bl1_sin_campo_0"), SubResource("Resource_bl1_sin_campo_1"), SubResource("Resource_bl1_sin_campo_2"), SubResource("Resource_bl1_sin_campo_3")])
+rewards = {"xp": 1200, "resources": {"oro": 90}}
+prerequisites = Array[StringName]([])
+id = &"bl1_sin_campo"
+display_name = "Un león en la puerta"
+description = "La condesa mandó picar todos los escudos del castillo. Desde esa noche, lo que estaba tallado adentro anda por el campo."

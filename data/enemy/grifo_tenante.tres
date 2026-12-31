@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"grifo_tenante"
+display_name = "Grifo tenante"
+description = "Sostenía el escudo por el costado izquierdo. Del que sostenía el derecho nadie quiere hablar, y él menos."
+archetype = &"bestia"
+base_hp = 104.0
+base_damage = 12.0
+base_xp = 44.0
+armor = 10.0
+resists = Dictionary[StringName, float]({&"fisico": 15.0, &"gravedad": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/grifo_tenante.tscn"
+move_speed = 2.6
+run_speed = 7.0
+sight_range = 24.0
+sight_angle = 190.0
+hearing_range = 14.0
+attack_range = 3.4
+retreat_hp = 0.0
+poise = 42.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"animal"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"pica_y_cocea", "anim": &"attack_a", "kind": &"melee", "shape": &"blason", "fx": &"pico_y_coz", "range": 3.4, "arc": 120.0, "windup": 0.6, "recover": 0.9, "cooldown": 2.3, "damage_mult": 0.9, "element": &"fisico", "knockback": 3.0}, {"id": &"cuatro_cuarteles", "anim": &"attack_b", "kind": &"distancia", "shape": &"blason", "fx": &"cuartelado", "range": 11.0, "radius": 4.8, "windup": 1.0, "recover": 1.4, "cooldown": 10.5, "damage_mult": 0.85, "element": &"fisico", "knockback": 2.0}])

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"valle"
+dialogue = &"dlg_urraca"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "blason_porton"}, {"anim": "work", "hour": 9, "point": "blason_trono"}, {"anim": "sit", "hour": 13, "point": "blason_mesa"}, {"anim": "idle", "hour": 16, "point": "blason_campo"}, {"anim": "work", "hour": 18, "point": "blason_trono"}, {"anim": "sit", "hour": 21, "point": "blason_fogon"}])
+greetings = {
+1: ["Si viene por una audiencia, ya empezó. Si viene por el escudo, ya terminó.", "No mire las paredes. Mire el piso, que es lo que muerde."],
+50: ["Mandé que le guarden una silla en la sala. Es la que cojea, pero es la que está cerca del brasero."],
+"extra": [{"conditions": [{"type": "flag", "id": "campo_devuelto", "value": true}], "lines": ["Hoy crucé el patio en línea recta. Hacía nueve años que daba la vuelta.", "El león del portón me trajo una paloma. Le agradecí. La paloma, no tanto."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.7,
+&"cara": &"carmela",
+&"color": &"gris",
+&"pelo": &"pelo_corona",
+&"sombrero": false
+}
+id = &"urraca"
+display_name = "Condesa Urraca"

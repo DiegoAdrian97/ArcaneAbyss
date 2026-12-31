@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"leon_rampante"
+display_name = "León rampante"
+description = "Doscientos años parado en dos patas, con cara de malo, en el escudo del portón. Las otras dos todavía no sabe para qué son."
+archetype = &"bestia"
+base_hp = 112.0
+base_damage = 12.0
+base_xp = 44.0
+armor = 12.0
+resists = Dictionary[StringName, float]({&"fisico": 10.0, &"fuego": 15.0, &"agua": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/leon_rampante.tscn"
+move_speed = 2.4
+run_speed = 6.4
+sight_range = 20.0
+sight_angle = 170.0
+hearing_range = 14.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 48.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"animal"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"mano_mano_cuerpo", "anim": &"attack_a", "kind": &"melee", "shape": &"blason", "fx": &"zarpada_rampante", "range": 3.0, "arc": 150.0, "windup": 0.65, "recover": 1.0, "cooldown": 2.4, "damage_mult": 0.9, "element": &"fisico", "knockback": 2.0}, {"id": &"campo_partido", "anim": &"attack_b", "kind": &"distancia", "shape": &"blason", "fx": &"partido", "range": 10.0, "radius": 4.4, "windup": 1.0, "recover": 1.4, "cooldown": 10.0, "damage_mult": 0.85, "element": &"fisico", "knockback": 3.0}])

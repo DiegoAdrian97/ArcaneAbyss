@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"lis_errante"
+display_name = "Lis errante"
+description = "La flor del escudo más viejo. Camina despacio, abre a la mañana y no perdona a las abejas."
+archetype = &"hechicero"
+base_hp = 104.0
+base_damage = 11.0
+base_xp = 38.0
+armor = 6.0
+resists = Dictionary[StringName, float]({&"veneno": 30.0, &"agua": 20.0, &"fuego": -35.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/lis_errante.tscn"
+move_speed = 1.3
+run_speed = 3.6
+sight_range = 16.0
+sight_angle = 280.0
+hearing_range = 12.0
+attack_range = 3.2
+retreat_hp = 0.0
+poise = 34.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"nucleo"])
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"petalos_y_huecos", "anim": &"attack_a", "kind": &"melee", "shape": &"blason", "fx": &"corola", "range": 3.2, "arc": 170.0, "windup": 0.6, "recover": 0.9, "cooldown": 2.3, "damage_mult": 0.9, "element": &"veneno", "knockback": 1.0}, {"id": &"la_flor_entera", "anim": &"attack_b", "kind": &"distancia", "shape": &"blason", "fx": &"lis", "range": 11.0, "radius": 4.5, "windup": 1.0, "recover": 1.7, "cooldown": 11.0, "damage_mult": 0.8, "element": &"arcano", "knockback": 2.0}])

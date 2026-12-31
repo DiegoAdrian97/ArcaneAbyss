@@ -53,19 +53,8 @@ func _pintura(key: String) -> Material:
 func _andares() -> Dictionary:
 	return _pasear(especie)
 
-## Los gestos están escritos en segundos reales, con el golpe donde vence el aviso. Pero el enemigo estira cada animación según su
-## `windup`, así que acá se compensa: sin esto, los avisos cortos pegarían con el cuerpo antes de tiempo.
 func _golpes() -> Dictionary:
-	var gestos := _atacar(especie)
-	var ficha := load("res://data/enemy/%s.tres" % especie) as EnemyDefinition
-	for ataque: Dictionary in ficha.attacks:
-		var gesto: Array = gestos[String(ataque.anim)]
-		var aviso := EnemyAttacks.windup(ataque)
-		var claves: Array = []
-		for k: Array in gesto[1]:
-			claves.append([float(k[0]) / aviso, k[1]])
-		gestos[String(ataque.anim)] = [float(gesto[0]) / aviso, claves]
-	return gestos
+	return _al_aviso(_atacar(especie))
 
 
 # --- Piezas ---

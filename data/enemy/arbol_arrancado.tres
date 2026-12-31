@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"arbol_arrancado"
+display_name = "Árbol arrancado"
+description = "Así figura en el libro: 'de sinople, arrancado', que quiere decir con las raíces a la vista. Le dio vergüenza y salió a buscar tierra."
+archetype = &"guardian"
+base_hp = 188.0
+base_damage = 13.0
+base_xp = 52.0
+armor = 16.0
+resists = Dictionary[StringName, float]({&"agua": 30.0, &"veneno": 20.0, &"fuego": -40.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/arbol_arrancado.tscn"
+move_speed = 1.1
+run_speed = 3.0
+sight_range = 16.0
+sight_angle = 200.0
+hearing_range = 12.0
+attack_range = 3.2
+retreat_hp = 0.0
+poise = 96.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"nucleo"])
+loot_table = &"arq_guardian"
+attacks = Array[Dictionary]([{"id": &"cinco_raices", "anim": &"attack_a", "kind": &"melee", "shape": &"blason", "fx": &"raigones", "range": 3.2, "arc": 150.0, "windup": 0.7, "recover": 1.0, "cooldown": 2.6, "damage_mult": 1.0, "element": &"fisico", "knockback": 2.0}, {"id": &"tronco_y_ramas", "anim": &"attack_b", "kind": &"distancia", "shape": &"blason", "fx": &"arrancado", "range": 12.0, "radius": 3.0, "windup": 1.1, "recover": 1.6, "cooldown": 11.5, "damage_mult": 0.9, "element": &"veneno", "knockback": 2.0, "ancho": 6.0}])

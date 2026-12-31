@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"delfin_ondeado"
+display_name = "Delfín ondeado"
+description = "El que lo pintó no había visto nunca un delfín. El que lo ve ahora, tampoco."
+archetype = &"bestia"
+base_hp = 98.0
+base_damage = 11.0
+base_xp = 40.0
+armor = 6.0
+resists = Dictionary[StringName, float]({&"agua": 50.0, &"electricidad": -35.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/delfin_ondeado.tscn"
+move_speed = 2.2
+run_speed = 6.0
+sight_range = 18.0
+sight_angle = 220.0
+hearing_range = 14.0
+attack_range = 3.2
+retreat_hp = 0.0
+poise = 34.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"animal"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"vuelta_de_cola", "anim": &"attack_a", "kind": &"melee", "shape": &"blason", "fx": &"revolcada", "range": 3.2, "arc": 360.0, "windup": 0.6, "recover": 0.8, "cooldown": 2.2, "damage_mult": 0.85, "element": &"agua", "knockback": 2.0}, {"id": &"dos_olas_cruzadas", "anim": &"attack_b", "kind": &"distancia", "shape": &"blason", "fx": &"faja_ondeada", "range": 11.0, "radius": 5.0, "windup": 1.0, "recover": 1.4, "cooldown": 10.0, "damage_mult": 0.85, "element": &"agua", "knockback": 3.0}])

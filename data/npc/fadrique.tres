@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"valle"
+dialogue = &"dlg_fadrique"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 7, "point": "blason_rey"}, {"anim": "walk", "hour": 10, "point": "blason_campo"}, {"anim": "sit", "hour": 13, "point": "blason_mesa"}, {"anim": "work", "hour": 15, "point": "blason_rey"}, {"anim": "idle", "hour": 18, "point": "blason_porton"}, {"anim": "sit", "hour": 21, "point": "blason_fogon"}])
+greetings = {
+1: ["¡Anuncio a...! ¿A quién anuncio? Dígame algo, aunque sea un apodo.", "Rojo, azul, verde, púrpura, plata. Repítalo mientras corre. Ayuda."],
+50: ["Lo anoté en el registro como 'persona de a pie, digna de caballo'. Es muchísimo."],
+"extra": [{"conditions": [{"type": "flag", "id": "campo_devuelto", "value": true}], "lines": ["Volví a gritar en el portón. Se asustó medio valle. ¡Qué mañana!", "Tengo trabajo atrasado: hay que presentar a cada bestia por su nombre. La mirleta no se queda quieta."]}]
+}
+aspecto = {
+&"barba": &"barba_larga",
+&"canas": 0.8,
+&"cara": &"osvaldo",
+&"color": &"blanco",
+&"pelo": &"pelo_corto",
+&"sombrero": true
+}
+id = &"fadrique"
+display_name = "Fadrique, rey de armas"

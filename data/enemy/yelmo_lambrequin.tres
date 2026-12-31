@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"yelmo_lambrequin"
+display_name = "Yelmo de lambrequines"
+description = "Un yelmo de torneo con los trapos al viento. Adentro hay viento, nomás."
+archetype = &"espectro"
+base_hp = 108.0
+base_damage = 11.0
+base_xp = 44.0
+armor = 20.0
+resists = Dictionary[StringName, float]({&"oscuridad": 20.0, &"arcano": 15.0, &"fuego": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/yelmo_lambrequin.tscn"
+move_speed = 1.8
+run_speed = 5.0
+sight_range = 18.0
+sight_angle = 180.0
+hearing_range = 14.0
+attack_range = 3.8
+retreat_hp = 0.0
+poise = 40.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"nucleo"])
+loot_table = &"arq_espectro"
+attacks = Array[Dictionary]([{"id": &"cabezazo_y_cimera", "anim": &"attack_a", "kind": &"melee", "shape": &"blason", "fx": &"cimera", "range": 4.0, "arc": 70.0, "windup": 0.65, "recover": 0.8, "cooldown": 2.3, "damage_mult": 1.0, "element": &"fisico", "knockback": 3.0, "ancho": 1.2}, {"id": &"trapos_en_espiral", "anim": &"attack_b", "kind": &"distancia", "shape": &"blason", "fx": &"lambrequines", "range": 8.0, "radius": 2.0, "windup": 1.0, "recover": 2.0, "cooldown": 11.0, "damage_mult": 0.75, "element": &"arcano", "knockback": 1.0}])

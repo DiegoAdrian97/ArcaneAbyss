@@ -411,6 +411,23 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x −2304…−1792, z −3
 | `griselda` `praxedes` `leopoldo` `ciriaco` `casto` | NPC | fuerte | dan `co1` y `co3`, `co2`, `cos1`, `cos2`; Casto traduce el santo y seña en `co2` |
 | `fuerte_plomo` `fuerte_patio` `fuerte_porton` `fuerte_rueda` `fuerte_puntal` `fuerte_rancho` `fuerte_brasero` `fuerte_olla` `fuerte_pozo` `fuerte_archivo` | spot de rutina | fuerte | |
 
+## El Castillo sin Blasón (Valle de Ceniza)
+Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x −1792…−1280, z −1280…−768. Castillo con planta de escudo sobre una loma, patio y tres casas afuera. Veinte bestias heráldicas con cuerpo armado en código (`src/enemies/blason/cuerpo_blason.gd`) y golpes `blason` (`particiones.gd`), cada uno con su `fx`: lo pintado pega y el campo vacío es lugar seguro, siempre en el orden rojo, azul, verde, púrpura, plata. Flag final `campo_devuelto`; la decisión de `bl3_un_campo` (`libre` o `pintado`) cambia la charla de Urraca. Sueltas por la región: `leon_rampante`, `jabali_defensa`, `mirleta_sembrada`, `lis_errante`, `avestruz_herradura`.
+
+| id | tipo | (x,z) | uso |
+|---|---|---|---|
+| `bl_castillo` / `escudo_picado` / `piedra_color` | zona / interact ×4 / ×5 | (−1648,−920) | núcleo; `bl1_sin_campo`, `bl3_un_campo`; fauna propia; afuera 3 `leon_rampante` |
+| `bl_liza` / `huella_justa` / `yegua_nuno` | zona / interact ×3 / ×1 | (−1512,−996) | `bls2_la_yegua`: 3 `avestruz_herradura`; además `unicornio_barda`, `leon_rampante` |
+| `bl_canteria` / `cascote_escudo` | zona / interact ×5 | (−1500,−1160) | `bl1_sin_campo`, `bl2_el_cincel`: 3 `brazo_armado`; además `oso_collarin`, `torre_donjonada` |
+| `bl_tumba` / `lapida_hijo` | zona / interact | (−1408,−1072) | `bl2_el_cincel`; `guiverno_anudado`, `bicha_coronada`, `creciente_volteado` |
+| `bl_tinas` / `pigmento` | zona / interact ×5 | (−1488,−884) | `bls1_cinco_tinas`: 4 `mirleta_sembrada`; además `pantera_jironada`, `sol_figurado` |
+| `bl_yelmos` | zona | (−1364,−860) | `bl3_un_campo`: 3 `yelmo_lambrequin`, 2 `torre_donjonada`; además `brazo_armado` |
+| `bl_halconera` | zona | (−1456,−792) | `grifo_tenante`, `aguila_bicefala`, `mirleta_sembrada` |
+| `bl_estanque` | zona | (−1568,−816) | `delfin_ondeado`, `cisne_cadena`, `lis_errante` |
+| `bl_encina` | zona | (−1632,−1136) | `arbol_arrancado`, `jabali_defensa`, `lis_errante` |
+| `fadrique` `gertrudis` `urraca` `jimena` `nuno` | NPC | castillo | dan `bl1`, `bl2`, `bl3`, `bls1`, `bls2`; Urraca lee el calco en `bl2` (`charla_urraca_calco`) y pide la decisión en `bl3` |
+| `blason_trono` `blason_mesa` `blason_campo` `blason_rey` `blason_fogon` `blason_cuadra` `blason_pozo` `blason_pinturas` `blason_banco` `blason_porton` `blason_heno` | spot de rutina | castillo | |
+
 ## La Aduana del Olvido (Dimensión del Vacío)
 
 | ID | Tipo | (x,z) | Uso |

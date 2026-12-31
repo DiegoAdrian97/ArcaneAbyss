@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"valle"
+dialogue = &"dlg_jimena"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 7, "point": "blason_pinturas"}, {"anim": "idle", "hour": 11, "point": "blason_campo"}, {"anim": "sit", "hour": 13, "point": "blason_mesa"}, {"anim": "work", "hour": 15, "point": "blason_pinturas"}, {"anim": "walk", "hour": 18, "point": "blason_porton"}, {"anim": "sit", "hour": 21, "point": "blason_fogon"}])
+greetings = {
+1: ["¡No toques eso! Es púrpura. Ahora vos también.", "Tengo las uñas de cinco colores y ni una pared donde usarlos."],
+50: ["Mezclé un color con tu nombre. Es raro. Queda bien con todo."],
+"extra": [{"conditions": [{"type": "flag", "id": "campo_devuelto", "value": true}], "lines": ["Me pidieron un cartel, tres puertas y una vaca. La vaca no la pinto, la vaca se queja.", "Se me terminó el azul. ¿Sabés lo lindo que es decir eso?"]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"lisandro",
+&"color": &"pelirrojo",
+&"pelo": &"pelo_corona",
+&"sombrero": false
+}
+id = &"jimena"
+display_name = "Jimena, la de las tinas"

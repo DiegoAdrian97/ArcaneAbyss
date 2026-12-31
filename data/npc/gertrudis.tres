@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"valle"
+dialogue = &"dlg_gertrudis"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "blason_banco"}, {"anim": "idle", "hour": 11, "point": "blason_pozo"}, {"anim": "sit", "hour": 13, "point": "blason_mesa"}, {"anim": "work", "hour": 15, "point": "blason_banco"}, {"anim": "idle", "hour": 19, "point": "blason_campo"}, {"anim": "sit", "hour": 22, "point": "blason_fogon"}])
+greetings = {
+1: ["Hable fuerte. Ciento doce escudos en una noche dejan un zumbido.", "Este cincel no corta más. Hace nueve años que no lo afilo a propósito."],
+50: ["Le arreglé el escalón donde siempre tropieza. No diga nada, no me gusta el ruido."],
+"extra": [{"conditions": [{"type": "flag", "id": "campo_devuelto", "value": true}], "lines": ["Afilé el cincel. Me quedé mirándolo un rato largo y después me puse a trabajar.", "Estoy tallando una uña de león. La que faltaba. Nadie la va a notar y a mí me cambió la semana."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.3,
+&"cara": &"eufemia",
+&"color": &"castano",
+&"pelo": &"pelo_rodete",
+&"sombrero": false
+}
+id = &"gertrudis"
+display_name = "Gertrudis, la cantera"

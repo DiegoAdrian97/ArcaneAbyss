@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"unicornio_barda"
+display_name = "Unicornio de barda"
+description = "Lo vistieron para un torneo que se suspendió. Nadie se animó a decírselo."
+archetype = &"bestia"
+base_hp = 118.0
+base_damage = 12.0
+base_xp = 46.0
+armor = 16.0
+resists = Dictionary[StringName, float]({&"arcano": 25.0, &"oscuridad": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/unicornio_barda.tscn"
+move_speed = 2.8
+run_speed = 8.0
+sight_range = 22.0
+sight_angle = 200.0
+hearing_range = 16.0
+attack_range = 4.0
+retreat_hp = 0.0
+poise = 46.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"animal"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"estocada_y_barrida", "anim": &"attack_a", "kind": &"melee", "shape": &"blason", "fx": &"cornada_alta", "range": 4.2, "arc": 70.0, "windup": 0.6, "recover": 0.9, "cooldown": 2.4, "damage_mult": 0.95, "element": &"fisico", "knockback": 4.0, "ancho": 1.2}, {"id": &"la_calle_del_medio", "anim": &"attack_b", "kind": &"distancia", "shape": &"blason", "fx": &"palo_flancos", "range": 12.0, "radius": 3.2, "windup": 1.0, "recover": 1.4, "cooldown": 10.0, "damage_mult": 0.9, "element": &"arcano", "knockback": 4.0, "ancho": 6.4}])

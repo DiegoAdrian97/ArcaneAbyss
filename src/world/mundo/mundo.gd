@@ -143,6 +143,16 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "ml_pulidero", "x": 1708, "z": 662, "b": "cordillera", "r": 17, "y": 60.1},
 	{"t": "ml_nido", "x": 1566, "z": 557, "b": "cordillera", "r": 17, "y": 88.4},
 	{"t": "ml_camposanto", "x": 1446, "z": 472, "b": "cordillera", "r": 15, "y": 59.5},
+	# El Castillo sin Blasón, bloque (9-10, 8-9), en el Valle de Ceniza.
+	{"t": "bl_castillo", "x": -1648, "z": -920, "b": "valle", "r": 46, "y": 36.2},
+	{"t": "bl_liza", "x": -1512, "z": -996, "b": "valle", "r": 17, "y": 29.6},
+	{"t": "bl_canteria", "x": -1500, "z": -1160, "b": "valle", "r": 16, "y": 32.5},
+	{"t": "bl_tumba", "x": -1408, "z": -1072, "b": "valle", "r": 15, "y": 32.4},
+	{"t": "bl_tinas", "x": -1488, "z": -884, "b": "valle", "r": 16, "y": 30.2},
+	{"t": "bl_yelmos", "x": -1364, "z": -860, "b": "valle", "r": 16, "y": 32.5},
+	{"t": "bl_halconera", "x": -1456, "z": -792, "b": "valle", "r": 16, "y": 31.4},
+	{"t": "bl_estanque", "x": -1568, "z": -816, "b": "valle", "r": 16, "y": 29.6},
+	{"t": "bl_encina", "x": -1632, "z": -1136, "b": "valle", "r": 16, "y": 25.7},
 	# El Contrafuerte, sectores (7, 1) a (8, 2), en las Cumbres Eternas.
 	{"t": "cf_fuerte", "x": -2092, "z": -2986, "b": "cumbres_eternas", "r": 44, "y": 84.5},
 	{"t": "cf_boca", "x": -1856, "z": -3004, "b": "cumbres_eternas", "r": 17, "y": 83.3},
