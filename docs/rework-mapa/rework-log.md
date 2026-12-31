@@ -40,6 +40,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
+| El Lavadero de Nubes | Archipiélago Celestial | (12, 26), (13, 26), (12, 27), (13, 27) x −1024…−512, z 3328…3840 | Codex | 2026-12-31 13:45 |
 | Mañana Mejora | Cumbres Eternas | (19, 2), (20, 2), (19, 3), (20, 3) x 768…1280, z −2816…−2304 | Claude | 2026-12-31 13:16 |
 
 ## Hechas
