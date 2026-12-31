@@ -41,6 +41,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
+| El Hielo Prometido | Cordillera de Cristal | (19, 16), (20, 16), (19, 17), (20, 17) x 768…1280, z 768…1280 | Claude | 2026-12-31 06:50 |
 
 ## Hechas
 
