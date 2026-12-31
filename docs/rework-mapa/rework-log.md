@@ -29,7 +29,7 @@ Una por región, dentro de las 8 de cada una. Estado: libre, en curso o hecha. R
 |---|---|---|---|---|
 | Cumbres Eternas | fortaleza de un solo cuerpo contra la montaña | El Contrafuerte | hecha | Claude |
 | Tierras Calcinadas | ciudadela vertical alrededor de un cráter | La Corona de Escoria | en curso | Codex |
-| Desierto de Cristal | ciudad amurallada (la única ciudad) | | libre | |
+| Desierto de Cristal | ciudad amurallada (la única ciudad) | La Andariega | en curso | Claude |
 | Reino Sumergido | palacio hundido en ruinas | El Palacio de la Última Pieza | hecha | Claude |
 | Archipiélago Celestial | fortaleza en varias islas con puentes | El Alcázar Repartido | hecha | Claude |
 | Valle de Ceniza | castillo sobre una loma | El Castillo sin Blasón | hecha | Claude |
@@ -41,6 +41,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
+| La Andariega | Desierto de Cristal | (24, 17), (25, 17), (24, 18), (25, 18) x 2048…2560, z 1024…1536 | Claude | 2026-12-31 07:16 |
 
 ## Hechas
 
