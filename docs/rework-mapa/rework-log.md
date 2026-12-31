@@ -10,7 +10,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 |---|---|---|
 | Valle de Ceniza | `valle` | 2 de 8 |
 | Ciudad de las Agujas | `ciudad` | 2 de 8 |
-| Marjal de los Ecos | `marjal` | 1 de 8 |
+| Marjal de los Ecos | `marjal` | 2 de 8 |
 | Cordillera de Cristal | `cordillera` | 1 de 8 |
 | Desierto de Cristal | `desierto_cristal` | 2 de 8 |
 | Cumbres Eternas | `cumbres_eternas` | 2 de 8 |
@@ -19,7 +19,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Tierras Calcinadas | `calcinadas` | 1 de 8 |
 | Reino Sumergido | `sumergido` | 2 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 2 de 8 |
-| **Total** | | 19 de 88 |
+| **Total** | | 20 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -41,7 +41,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
-| Los Señuelos | Marjal de los Ecos | (10, 16), (11, 16), (10, 17), (11, 17) x −1536…−1024, z 768…1280 | Claude | 2026-12-31 05:56 |
 
 ## Hechas
 
@@ -68,6 +67,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | El Palacio de la Última Pieza | Reino Sumergido | 2026-12-31 | 31eda03 | bloque (9…10, 28…29), x −1792…−1280, z 3840…4352 → px 307…375, 956…1024 |
 | El Alcázar Repartido | Archipiélago Celestial | 2026-12-31 | 824b38d | bloque (16…17, 25…26), x 0…512, z 3072…3584 → px 546…614, 853…921 |
 | Punta de Rieles | Ciudad de las Agujas | 2026-12-31 | 92f5398 | bloque (18…19, 22…23), x 512…1024, z 2304…2816 → px 614…683, 751…819 |
+| Los Señuelos | Marjal de los Ecos | 2026-12-31 | 6551c0ee | bloque (10…11, 16…17), x −1536…−1024, z 768…1280 → px 341…410, 546…614 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -212,3 +212,12 @@ Barrio de la Ciudad de las Agujas, bloque de 2 × 2 sectores: el caserío que cr
 - Misiones: `pr1_ultima_parada`, `pr2_diecinueve_nombres`, `pr3_aca` (cadena, con decisión) y `prs1_ventana`, `prs2_cuaderno`.
 - Mecánica: vía. Primero se tienden rieles en el piso, que avisan y no lastiman; después corre un coche por ahí. Donde hay farol verde no pasa nadie.
 - Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: banco de espera, bicho bolita de chapa, cachorro de tranvía, carnero de tope, cigüeña trole, durmiente sonámbulo, elefante arenero, grillo del timbre, inspector sin nadie, jirafa de paso a nivel, mantis pantógrafo, mono de los pasamanos, pavo de los boletos, pelícano de equipajes, riel encabritado, rinoceronte quitapiedras, semáforo zancudo, víbora de cambio, yacaré pinza, zorra de manivela.
+
+## Los Señuelos
+Pueblo del Marjal de los Ecos, bloque de 2 × 2 sectores. En el pantano el eco contestaba con la voz de los que ya no estaban, desde el lado equivocado, y la gente se iba detrás. Hace cuarenta años, el tallador Zacarías Quiroz hizo un pueblo entero de tabla pintada, con ropa tendida, faroles y risas, para que la cosa llamara ahí, y los de verdad se fueron en bote, de noche y callados. Los de madera no saben que son el señuelo: creen que el pueblo de mentira es el otro, el abandonado de enfrente. Como tienen oreja de palo no siguen ningún eco, y sus faroles llevan cuarenta años devolviendo perdidos. Al final contestan más fuerte que el pantano para traer a Ismael, el nieto de la cocinera a la que Nicasia se parece, y se elige si se lee en la plaza el libro donde Quiroz los anotó o si queda cerrado en el atril.
+
+- Lugares: el pueblo de fachadas con su luna de tabla, el muelle sin pique, los puestos de caza, la Flota de patos de palo, el taller de Quiroz, la Orilla Vieja (el pueblo de verdad), el Monte Contado, el Gran Reclamo, el Descanso de Nadie y la Noche de los Botes.
+- Vecinos: Domitila (faroles), Isidro (barbero), Nicasia (fondera), Eustaquio (pescador), Leonor Quiroz (la hija del tallador, de carne y hueso).
+- Misiones: `sn1_luz_de_enfrente`, `sn2_cuarenta_anillos`, `sn3_noche_del_reclamo` (cadena, con decisión) y `sns1_una_cana`, `sns2_que_pique_algo`.
+- Mecánica: reclamo. Lo pintado de ocre llama la atención y nunca pega; pega donde el piso ondula de verde agua.
+- Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: anguila de viruta, bote emboscado, cangrejo cepillo, carpa cuchara, carpincho de tablón, coipo formón, escopeta zancuda, ganso de trapo, garza plana, juncal andante, martín plomada, mosquito barreno, nasa hambrienta, pato señuelo, perro cobrador, rana trompo, reclamo ronco, tortuga tocón, trofeo ofendido, vecino sin pintar.
