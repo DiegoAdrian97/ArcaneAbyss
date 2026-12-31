@@ -16,10 +16,10 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Cumbres Eternas | `cumbres_eternas` | 2 de 8 |
 | Pantano de las Almas | `pantano_almas` | 3 de 8 |
 | Archipiélago Celestial | `archipielago` | 2 de 8 |
-| Tierras Calcinadas | `calcinadas` | 2 de 8 |
+| Tierras Calcinadas | `calcinadas` | 3 de 8 |
 | Reino Sumergido | `sumergido` | 2 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 3 de 8 |
-| **Total** | | 25 de 88 |
+| **Total** | | 26 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -41,7 +41,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | El Colmenar de las Viudas | Valle de Ceniza | (4, 9), (5, 9), (4, 10), (5, 10) x −3072…−2560, z −1024…−512 | Codex | 2026-12-31 07:20 |
-| Fuego Viejo | Tierras Calcinadas | (28, 11), (29, 11), (28, 12), (29, 12) x 3072…3584, z −512…0 | Claude | 2026-12-31 09:10 |
 
 ## Hechas
 
@@ -74,6 +73,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | La Andariega | Desierto de Cristal | 2026-12-31 | 489c9f86 · corrección b6ad21d6 | bloque (24…25, 17…18), x 2048…2560, z 1024…1536 → px 819…887, 580…648 |
 | El Vivero de Huecos | Dimensión del Vacío | 2026-12-31 | 43503517 | bloque (28…29, 23…24), x 3072…3584, z 2560…3072 → px 956…1024, 785…853 |
 | La Kermés de la Última Rifa | Pantano de las Almas | 2026-12-31 | e6239da6 | bloque (1…2, 16…17), x −3840…−3328, z 768…1280 → px 34…102, py 546…614 |
+| Fuego Viejo | Tierras Calcinadas | 2026-12-31 | 87ceb582 | bloque (28…29, 11…12), x 3072…3584, z −512…0 → px 956…1024, py 375…444 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -272,3 +272,12 @@ Kermés del Pantano de las Almas, bloque de 2 × 2 sectores. Vino por una noche 
 - Misiones: `kr1_hoy_se_sortea`, `kr2_una_caja_con_monio`, `kr3_la_ultima_rifa` (cadena, con decisión) y `krs1_huelga_de_patos`, `krs2_no_nos_bajen`.
 - Mecánica: las estatuas. En la marca azul se salva el que se queda quieto, en la naranja el que se mueve, y la rosada pega siempre.
 - Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: autito chocador, caballito desbocado, cabezudo bailón, campanazo del forzudo, cartel asomado, copo pegajoso, globo rencoroso, guirnalda viva, gusano loco, mono platillero, pato de hojalata, payaso de resorte, peluche remendado, pez de bolsita, pochoclera furiosa, Premio Mayor, pulpo de sillas, ruleta tramposa, sapo tejero, zancudo de feria.
+
+## Fuego Viejo
+Pueblo cuartel de las Tierras Calcinadas, bloque de 2 × 2 sectores. Villa Retama se quemó hace cuarenta y un años y no murió nadie. Los vecinos fundaron un cuartel de bomberos que sale todas las noches a las 3:10 a apagar nada, y cada uno de los cinco cree en secreto que el incendio fue culpa suya. Fue un rayo sobre el tala. La última casa sigue ardiendo porque nadie firmó que el fuego se había extinguido; al final se decide cómo se lo dicen al pueblo y se toca la campana.
+
+- Lugares: el Cuartel, la Villa Vieja, la Plaza de los Hidrantes, el Secadero de Mangueras, el Campo de los Baldes, el Archivo de las Noches, la Torre de Práctica, el Tala Partido, la Última Casa, el Polvorín del Alto.
+- Vecinos: Obdulia, Eladio, Aparicio, Candela y Fulgencio.
+- Misiones: `fv1_sin_novedad`, `fv2_los_cinco_focos`, `fv3_fuego_extinguido` (cadena, con decisión) y `fvs1_arroz_con_leche`, `fvs2_una_sola_canita`.
+- Mecánica: la quema. Lo que ya se quemó no se quema dos veces: la primera marca, anaranjada, deja ceniza gris; la segunda, roja, arde en todos lados menos ahí.
+- Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: autobomba desbocada, brasero zancudo, cadena de baldes, caldera rinoceronte, cañita voladora, Casa Retama, casco ermitaño, cortina encendida, dálmata de hollín, fosforera rápida, hidrante guardián, manguera suelta, matafuegos hormiguero, olla rebalsada, pájaro hacha, palmatoria insomne, pava silbadora, plancha de brasas, sirena de manivela, toscano olvidado.
