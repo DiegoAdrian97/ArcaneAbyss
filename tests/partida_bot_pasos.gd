@@ -326,6 +326,11 @@ func enemies(id: StringName, around: Vector3, radius: float) -> Array:
 			and (id == &"" or e.def.id == id) and e.global_position.distance_to(around) < radius)
 
 
+## Quién hay cerca y qué hace, para el registro de una falla.
+func foes_at(at: Vector3, radius: float) -> Array:
+	return enemies(&"", at, radius).map(func(e: Enemy) -> String: return "%s %s a %.1f m, %s vida %.0f" % [e.def.id, e.state, e.global_position.distance_to(at), e.global_position.round(), e.combatant.health])
+
+
 ## Ataca con el arma hasta que el enemigo muera.
 func kill(e: Enemy, seconds: float = 40.0) -> bool:
 	var ticks := 0
@@ -795,8 +800,17 @@ func to_room(target: int) -> bool:
 				await frames(120)
 				check(s.is_open(), "cripta: abrir la reja con la llave")
 		var was := player.global_position
-		if not await walk_line(beyond, 0.6, 8.0):
+		var crossed: bool = await walk_line(beyond, 0.6, 8.0)
+		# Los de la sala que sigue salen a esperarte a la boca y la tapan: se los pelea, como cualquier jugador.
+		for again in 2:
+			if crossed or enemies(&"", mouth.origin, 4.0).is_empty():
+				break
+			await clear_around(mouth.origin, 4.0)
+			await walk_path(route(player.global_position, inside), 0.6)
+			crossed = await walk_line(beyond, 0.6, 8.0)
+		if not crossed:
 			bump()
+			print("      en la boca: ", foes_at(mouth.origin, 8.0))
 			print("      boca ", mouth.origin, " mira ", mouth.basis.z, " link ", l.a, "(", l.sa, ")-", l.b, "(", l.sb, ") roles ", dungeon.layout.rooms[l.a].get("role"), "/", dungeon.layout.rooms[l.b].get("role"), " tpl ", dungeon.layout.rooms[l.a].get("template"), "/", dungeon.layout.rooms[l.b].get("template"), " venía de ", was)
 			return check(false, "cripta: cruzar %d→%d" % [at, hop[1]], "trabado en %s" % player.global_position.round())
 		at = hop[1]

@@ -31,11 +31,9 @@ func _run() -> void:
 	# El santuario de la otra región, sin pantalla de carga.
 	var back := player.global_position
 	await clear_around(player.global_position, 60.0) # en plena pelea el santuario no atiende, y cruzando puede haberse sumado alguien
+	await calm(60.0)
 	await teleport(back) # peleando pudo cruzarse
-	for i in 900:
-		if not GameSession.in_combat:
-			break
-		await frames(1)
+	await calm(60.0)
 	GameSession.world.shrines[&"ciudad/plaza"] = 1
 	for n: Node in get_tree().get_nodes_in_group(&"interactable"):
 		if n is Shrine and Region.id_of(n) == &"ciudad":
@@ -43,7 +41,7 @@ func _run() -> void:
 			break
 	var there: Array = Shrine.travel_list().filter(func(s: Dictionary) -> bool: return s.region == &"ciudad")
 	var before := player
-	if check(there.size() == 1, "el santuario queda anotado en la ciudad", "%s, en combate %s" % [there, GameSession.in_combat]):
+	if check(there.size() == 1, "el santuario queda anotado en la ciudad", "%s, en combate %s, cerca %s" % [there, GameSession.in_combat, foes_at(player.global_position, 60.0)]):
 		World.current.travel(there[0].id)
 	await frames(30)
 	check(player == before and GameSession.world.region == &"ciudad", "viajar es al instante", String(GameSession.world.region))

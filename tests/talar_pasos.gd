@@ -28,6 +28,9 @@ func _run() -> void:
 		stand.y = World.current.level_root.call(&"height_at", stand.x, stand.z)
 		if absf(stand.y - trunk.y) > 0.8 or not enemies(&"", stand, 30.0).is_empty():
 			continue
+		# Un nido al lado todavía dormido despierta al llegar y su grupo pega y empuja entre golpe y golpe.
+		if get_tree().get_nodes_in_group(&"spawners").any(func(s: Node) -> bool: return flat_dist((s as Node3D).global_position, trunk) < 10.0):
+			continue
 		await teleport(stand)
 		await frames(40)
 		if flat_dist(player.global_position, trunk) > 2.2:
@@ -46,7 +49,7 @@ func _run() -> void:
 			await press(PlayerCommand.INTERACT if done % 2 == 0 else PlayerCommand.ATTACK)
 			await frames(45)
 		check(woods.is_felled(t), "árbol %d (%s, %s) cae %s" % [done, roundi(trunk.x), roundi(trunk.z), "con F" if done % 2 == 0 else "a espadazos"],
-			"golpes %d %s, a %.2f m, desnivel %.2f, escala %.2f, acción %s" % [t["hits"], swings, flat_dist(player.global_position, trunk), player.global_position.y - trunk.y, (t["xf"] as Transform3D).basis.get_scale().x, player.combat.action])
+			"golpes %d %s, a %.2f m, desnivel %.2f, escala %.2f, acción %s, cerca %s" % [t["hits"], swings, flat_dist(player.global_position, trunk), player.global_position.y - trunk.y, (t["xf"] as Transform3D).basis.get_scale().x, player.combat.action, foes_at(trunk, 12.0)])
 		cmd.yaw += PI
 		for k in 120:
 			if GameSession.resource(&"madera") > wood:
