@@ -202,6 +202,10 @@ func _story_host() -> void:
 	GameSession.set_flag(&"montura_caballo", true)
 	await teleport(Vector3(-24, World.ground_y(Vector3(-24, 0, 154)) + 0.2, 154)) # la plaza: la entrada es bajo techo y ahí no se monta
 	await frames(10)
+	for i in 60 * 12: # la pelea con el jefe dura 6 s más después del último golpe
+		if not GameSession.in_combat:
+			break
+		await frames(1)
 	player.riding.mount(&"caballo")
 	check(player.riding.active(), "el anfitrión monta", "pelea %s, %s" % [GameSession.in_combat, player.riding.why_not()])
 	Coop.net.say("monto")
