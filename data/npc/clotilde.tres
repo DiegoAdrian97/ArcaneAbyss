@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"pantano_almas"
+dialogue = &"dlg_clotilde"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "turberos_horno"}, {"anim": "work", "hour": 13, "point": "turberos_banco"}, {"anim": "work", "hour": 17, "point": "turberos_horno"}, {"anim": "sit", "hour": 21, "point": "turberos_fogata"}])
+greetings = {
+1: ["Cera de abeja de pantano. No preguntes qué abeja.", "Sin cirios no hay velorio, y sin velorio el muerto se queda mirando."],
+50: ["Te guardé el cirio más largo. Por si alguna vez te toca."]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.05,
+&"cara": &"mei",
+&"color": &"miel",
+&"pelo": &"pelo_coleta",
+&"sombrero": false
+}
+id = &"clotilde"
+display_name = "Clotilde"

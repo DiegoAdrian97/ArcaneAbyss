@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "options": [{"conditions": [{"type": "quest_step", "id": "tbs2_vejigas", "value": "volver"}], "effects": [], "next": "pozo_fin", "text": "El pozo está tapado."}, {"conditions": [{"type": "can_start", "id": "tbs2_vejigas"}], "effects": [], "next": "pide", "text": "¿Qué pasa con el pozo?"}, {"conditions": [], "effects": [], "next": "cavar", "text": "¿Por qué cavás tanto?"}, {"conditions": [], "effects": [], "next": "", "text": "Hasta luego."}], "speaker": "Eleuterio", "text": "Cuidado dónde pisás. Y no prendas nada cerca del pozo viejo."}, {"id": "cavar", "options": [{"conditions": [{"type": "can_start", "id": "tbs2_vejigas"}], "effects": [], "next": "pide", "text": "¿Qué pasó con el séptimo?"}, {"conditions": [], "effects": [], "next": "", "text": "Ánimo."}], "speaker": "Eleuterio", "text": "Porque el agua del turbal es marrón y sabe a muerto. Algún día voy a encontrar agua dulce. El séptimo casi."}, {"id": "pide", "options": [{"conditions": [{"type": "can_start", "id": "tbs2_vejigas"}], "effects": [{"type": "quest_start", "id": "tbs2_vejigas"}], "next": "", "text": "Yo lo tapo."}, {"conditions": [], "effects": [], "next": "", "text": "Ahora no."}], "speaker": "Eleuterio", "text": "Eructó. Gas de turba. Y detrás del gas vinieron los sapos: se llenan la garganta y lo escupen en burbujas. Hay que matarlos y tapar el pozo, al oeste del turbal."}, {"id": "pozo_fin", "options": [{"conditions": [], "effects": [{"type": "notify", "id": "charla_eleuterio_pozo", "value": "interact"}], "next": "", "text": "Suerte con el octavo."}, {"conditions": [], "effects": [{"type": "notify", "id": "charla_eleuterio_pozo", "value": "interact"}], "next": "", "text": "Buscá agua dulce."}], "speaker": "Eleuterio", "text": "Gracias. El octavo lo cavo lejos de ahí. Bien lejos."}])
+id = &"dlg_eleuterio"
+display_name = "Eleuterio"

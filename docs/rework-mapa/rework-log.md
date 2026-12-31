@@ -1,0 +1,18 @@
+# Rework del mapa
+
+Una zona por vez: misiones, vecinos, construcciones, historia y criaturas nuevas. Cada zona queda contorneada en rojo en `mapa-rework.png` (se dibuja sobre `mapa-base.png`, vista cenital de 1092×1092 px del mundo entero).
+
+Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 / 8192` (x, z en metros del mundo). Los contornos exactos, en mundo y en píxeles, están en `zonas.json`.
+
+| zona | región | fecha | commit | contorno (px, caja) |
+|---|---|---|---|---|
+| Aldea de barqueros | Pantano de las Almas | 2026-12-31 | 8d6c76d | sector x −2048…−1792, z 256…512 → px 273…307, 478…512 (ya marcada en `mapa-base.png`) |
+| El Turbal Hondo | Pantano de las Almas | 2026-12-31 | ver historial de este archivo | sector x −2048…−1792, z 1792…2048 → contorno orgánico px 269…309, 680…720 |
+
+## El Turbal Hondo
+Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
+
+- Construcciones: aldea de cinco casas de ladrillo de turba con techo de paja, horno de cera, secaderos y pilas de panes; cortaderos con bancales y tablones; relicario de la Hermandad con estacas de cera, lápidas y sarcófago; nido de cirios, pozo que eructa, zanja y juncal.
+- Vecinos: Rosaura (capataza), Hermano Odilón (Hermandad), Clotilde (cerera), Eleuterio (cava pozos), Don Baudilio (turbero viejo).
+- Misiones: `tb1_momios`, `tb2_relicario`, `tb3_silabas` (cadena) y `tbs1_cirios`, `tbs2_vejigas`.
+- Criaturas nuevas, con cuerpo y ataques propios: momio de turba, cavaturba, libélula cirio, sapo vejiga, anguila de lodo, tejedor de juncos.

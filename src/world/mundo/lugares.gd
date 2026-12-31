@@ -11,7 +11,8 @@ const GENTE := {&"valle": ["acechador", "bandolero", "bandolera", "fiera_monte",
 	&"cordillera": ["acechador_hielo", "esbirro_oseo_hielo", "guardian_hielo", "hechicero_hielo", "espectro_hielo"],
 	&"desierto_cristal": ["escarabajo_vidrio", "escarabajo_vidrio", "bandolero", "hechicero", "guardian"],
 	&"cumbres_eternas": ["quebrantahielo", "acechador_hielo", "guardian_hielo", "espectro_hielo", "hechicero_hielo"],
-	&"pantano_almas": ["jaulero", "sanguijuela_reina", "garza_hueso", "campanero_ahogado", "polilla_mortaja"],
+	&"pantano_almas": ["jaulero", "sanguijuela_reina", "garza_hueso", "campanero_ahogado", "polilla_mortaja", "momio_turba", "cavaturba",
+		"libelula_cirio", "sapo_vejiga", "anguila_lodo", "tejedor_juncos"],
 	&"archipielago": ["velero_nubes", "velero_nubes", "espectro", "hechicero", "guardian_musgo"],
 	&"calcinadas": ["sabueso_magma", "sabueso_magma", "toro_ceniza", "esbirro_oseo", "hechicero"],
 	&"sumergido": ["oraculo_arrecife", "oraculo_arrecife", "espectro_pantano", "guardian_pantano", "esbirro_oseo_pantano"],
@@ -29,6 +30,8 @@ const TITULOS := {"aguja": "La Aguja", "osamenta": "Los Huesos", "oasis": "El Oj
 	"fractura": "La Fractura", "obelisco": "El Obelisco", "jaula": "La Jaula", "mirada": "La Mirada", "torre": "La Torre", "granja": "La Granja", "posta": "La Posta",
 	"aldea_barqueros": "La Aldea de los Barqueros", "muelle_barqueros": "El Muelle", "jaulas_presas": "Las Jaulas", "campanario_ahogado": "La Campana Ahogada",
 	"claro_polillas": "El Claro de las Mortajas", "orilla_garzas": "La Orilla de Hueso", "charco_sanguijuelas": "El Charco Gordo",
+	"aldea_turberos": "El Turbal Hondo", "cortaderos_turba": "Los Cortaderos", "relicario_turba": "El Relicario de Turba", "nido_cirios": "El Nido de Cirios",
+	"pozo_vejigas": "El Pozo que Eructa", "zanja_anguilas": "La Zanja que Muerde", "juncal_tejedores": "El Juncal Trenzado",
 	"fortin": "El Fortín", "menhires": "Las Piedras", "ruina": "Las Ruinas", "tumbas": "Las Tumbas", "cristales": "El Cristalar", "lenadores": "El Claro de los Leñadores", "arboleda": "La Arboleda"}
 const DE := ["del Alba", "de la Ceniza", "del Viento", "de los Pasos", "del Silencio", "de la Vigilia", "del Último Farol", "de los Nombres",
 	"de la Sal", "del Eco", "de Tres Lunas", "del Viajero", "de la Espera", "del Cuervo", "de la Llama Quieta", "del Vado", "de Nadie", "de Ysra", "del Norte Falso", "del Juramento"]
@@ -773,6 +776,284 @@ func charco_sanguijuelas() -> void:
 	manada("aldea_sanguijuelas", ["sanguijuela_reina"], 3, 0.0, 0.0, 7.0)
 	recurso("esencia", -6.0, 4.0)
 	zona_mision("charco_sanguijuelas", "El Charco Gordo", 13.0)
+
+
+# --- El Turbal Hondo (sector a mano del Pantano, al sur de los barqueros) ---
+# Los turberos cortan la turba en bancales, la secan en pilas y la queman en el horno. Cortando hondo empezaron a salir
+# los ahogados que la Hermandad enterró ahí para que el pantano guardara lo que decían.
+
+## Casa de ladrillo de turba sobre zócalo de piedra, techo de paja y chimenea. El frente (-Z) mira a `rumbo`.
+func casa_turba(dx: float, dz: float, rumbo: float, w := 6.0, d := 5.0, h := 2.4) -> void:
+	var t := 0.55
+	var casa := Node3D.new()
+	var muro := func(size: Vector3, at: Vector3) -> void:
+		casa.add_child(kit.box(size, "ladrillo_oscuro", at), true)
+		casa.add_child(kit.solid(size, at), true)
+	casa.add_child(kit.box(Vector3(w + 0.3, 0.4, d + 0.3), "piedra_rustica", Vector3(0, -0.2, 0)), true)
+	muro.call(Vector3(w, h, t), Vector3(0, 0.2, d * 0.5 - t * 0.5))
+	for s: float in [-1.0, 1.0]:
+		muro.call(Vector3(t, h, d), Vector3(s * (w * 0.5 - t * 0.5), 0.2, 0))
+		muro.call(Vector3((w - 1.3) * 0.5, h, t), Vector3(s * (0.65 + (w - 1.3) * 0.25), 0.2, -d * 0.5 + t * 0.5))
+		for q: float in [-1.0, 1.0]:
+			casa.add_child(kit.cylinder(0.15, 0.12, h + 0.4, "madera_viga", Vector3(s * w * 0.5, 0.0, q * d * 0.5)), true)
+	casa.add_child(kit.box(Vector3(1.7, 0.42, t + 0.08), "madera_viga", Vector3(0, h - 0.22, -d * 0.5 + t * 0.5)), true)
+	casa.add_child(kit.box(Vector3(w + 0.4, 0.22, 0.22), "madera_viga", Vector3(0, h + 0.2, 0)), true)
+	casa.add_child(kit.gable(w + 1.0, d + 1.1, 1.8, "paja", Vector3(0, h + 0.2, 0)), true)
+	casa.add_child(kit.block(Vector3(0.75, 1.9, 0.75), "piedra_rustica", Vector3(w * 0.5 - 0.8, h - 0.1, d * 0.2)), true)
+	var at := _en(dx, dz)
+	kit.add(root, casa, at.x, at.y, rumbo - giro, 0.0, "CasaTurba")
+	var humero := Vector2(w * 0.5 - 0.8, d * 0.2).rotated(-rumbo) + Vector2(dx, dz)
+	humo(humero.x, humero.y, h + 1.9, 16, 0.8)
+	_sin_pasto(dx, dz, maxf(w, d) * 0.6)
+
+## Pila de panes de turba secándose, cruzados capa por capa.
+func pila_turba(dx: float, dz: float, rumbo: float, capas := 4) -> void:
+	var pila := Node3D.new()
+	for c in capas:
+		for i in 3:
+			var size := Vector3(1.1, 0.26, 0.34) if c % 2 == 0 else Vector3(0.34, 0.26, 1.1)
+			var off := (i - 1) * 0.38
+			var at := Vector3(0, c * 0.26, off) if c % 2 == 0 else Vector3(off, c * 0.26, 0)
+			pila.add_child(kit.box(size * Vector3(rng.randf_range(0.92, 1.05), 1, 1), "ladrillo_oscuro", at), true)
+	pila.add_child(kit.solid(Vector3(1.1, capas * 0.26, 1.1)), true)
+	var q := _en(dx, dz)
+	kit.add(root, pila, q.x, q.y, rumbo - giro, -0.04, "PilaTurba")
+
+## Secadero de turba: dos caballetes y tablas con panes encima.
+func secadero_turba(dx: float, dz: float, rumbo: float) -> void:
+	var s := Node3D.new()
+	for x_: float in [-1.6, 1.6]:
+		for z_: float in [-0.5, 0.5]:
+			s.add_child(kit.cylinder(0.08, 0.07, 1.2, "madera_viga", Vector3(x_, 0, z_)), true)
+	s.add_child(kit.box(Vector3(3.8, 0.08, 1.3), "madera_tabla", Vector3(0, 1.2, 0)), true)
+	for i in 7:
+		s.add_child(kit.box(Vector3(0.36, 0.22, 0.95), "ladrillo_oscuro", Vector3(-1.5 + i * 0.5, 1.28, rng.randf_range(-0.08, 0.08))), true)
+	s.add_child(kit.solid(Vector3(3.8, 1.3, 1.3)), true)
+	var q := _en(dx, dz)
+	kit.add(root, s, q.x, q.y, rumbo - giro, 0.0, "SecaderoTurba")
+
+## Horno redondo donde se quema la turba para hacer carbón de pantano.
+func horno_turba(dx: float, dz: float) -> void:
+	var h := Node3D.new()
+	h.add_child(kit.cylinder(1.7, 1.2, 2.3, "piedra_rustica", Vector3.ZERO, 14), true)
+	h.add_child(kit.cylinder(0.55, 0.45, 1.0, "piedra_rustica", Vector3(0, 2.3, 0), 10), true)
+	h.add_child(kit.box(Vector3(0.9, 0.9, 0.3), "hierro", Vector3(0, 0.15, -1.55)), true)
+	h.add_child(kit.solid(Vector3(2.8, 2.6, 2.8)), true)
+	var q := _en(dx, dz)
+	kit.add(root, h, q.x, q.y, -giro, 0.0, "HornoTurba")
+	humo(dx, dz, 3.3, 30, 1.2)
+	var boca := _en(dx, dz - 1.9)
+	kit.fire_light(root, Color(1.0, 0.45, 0.15), 2.2, 7.0, boca.x, boca.y, 0.6, true)
+
+## Bancal de turba: un escalón de turba cortada a pala, con la cara recta hacia la zanja.
+func bancal(dx: float, dz: float, rumbo: float, largo: float, alto := 0.8) -> void:
+	var b := Node3D.new()
+	b.add_child(kit.box(Vector3(largo, alto, 2.4), "ladrillo_oscuro", Vector3(0, -0.15, 0)), true)
+	b.add_child(kit.box(Vector3(largo * 0.96, 0.18, 2.2), "paja", Vector3(0, alto - 0.2, 0.05)), true)
+	b.add_child(kit.solid(Vector3(largo, alto - 0.1, 2.4), Vector3(0, -0.15, 0)), true)
+	var q := _en(dx, dz)
+	kit.add(root, b, q.x, q.y, rumbo - giro, 0.0, "Bancal")
+
+## Tablón tendido sobre el agua, de orilla a orilla.
+func tablon(dx: float, dz: float, rumbo: float, largo: float) -> void:
+	var t := Node3D.new()
+	t.add_child(kit.box(Vector3(0.9, 0.1, largo), "madera_tabla", Vector3(0, 0.12, 0)), true)
+	for i in int(largo / 1.6):
+		t.add_child(kit.box(Vector3(1.1, 0.08, 0.12), "madera_viga", Vector3(0, 0.2, -largo * 0.5 + 0.8 + i * 1.6)), true)
+	t.add_child(kit.solid(Vector3(0.9, 0.24, largo)), true)
+	var q := _en(dx, dz)
+	kit.add(root, t, q.x, q.y, rumbo - giro, 0.0, "Tablon")
+
+## Estaca con una lámpara de cera: los turberos marcan así dónde no se corta.
+func estaca_cera(dx: float, dz: float) -> void:
+	var e := Node3D.new()
+	e.add_child(kit.cylinder(0.07, 0.05, 1.5, "madera_viga"), true)
+	e.add_child(kit.cylinder(0.11, 0.1, 0.24, "cera", Vector3(0, 1.5, 0)), true)
+	var q := _en(dx, dz)
+	kit.add(root, e, q.x, q.y, rng.randf() * TAU, -0.2, "EstacaCera")
+	brillo(dx, dz, 1.9, 0.7, 4.0, Color("ffb347"))
+
+func aldea_turberos() -> void:
+	giro = 0.0
+	for q: Array in [[0, -17, 7.0, 5.5], [-16, -8, 6.0, 5.0], [15, -9, 6.4, 5.0], [-18, 9, 5.6, 4.8], [17, 10, 6.0, 5.2]]:
+		casa_turba(q[0], q[1], atan2(q[0], q[1]), q[2], q[3])
+	_sin_pasto(0, 0, 8.0)
+	fogata(0, 0)
+	horno_turba(-6.0, 15.0)
+	pon("olla", 1.4, -0.9)
+	pon("mesa", 5.4, 2.4, 0.3)
+	pon("silla", 5.6, 3.8, PI)
+	pon("banco_carpintero", -8.6, -2.4, PI * 0.5)
+	for q: Array in [["pico", -9.6, -1.0], ["azada", -9.4, -3.8], ["carro", 10.4, -2.0], ["costal", 8.8, -4.0],
+			["lena", -3.6, 13.0], ["barril", 12.0, 3.0], ["caja", -12.0, 2.4], ["costal", -12.6, 3.6]]:
+		pon(q[0], q[1], q[2], rng.randf() * TAU)
+	for q: Array in [[6, 13, 0.3], [11, 16, -0.4], [-13, 17, 0.9], [21, -1, 1.5], [-22, -1, 1.6], [3, 21, 0.1]]:
+		pila_turba(q[0], q[1], q[2], 3 + rng.randi() % 3)
+	secadero_turba(13.0, 1.0, 1.4)
+	secadero_turba(-13.5, -0.5, 1.7)
+	for q: Vector2 in [Vector2(-5, -8), Vector2(5, -8), Vector2(-4, 9), Vector2(8, 9), Vector2(0, 24), Vector2(-24, 14)]:
+		farol(q.x, q.y)
+	brillo(0, 0, 4.0, 1.2, 20.0, Color("ffb060"))
+	inscripcion("tabla", 3.6, -11.5, "La regla del turbal", "Se corta de a un bancal por vez. Lo que tiene cara se deja. Si habla, se tapa y se avisa a la Hermandad.")
+	_punto("turberos_fogata", -2.2, 2.4)
+	_punto("turberos_mesa", 7.0, 1.0, Vector2(5.4, 2.4))
+	_punto("turberos_horno", -6.0, 12.4, Vector2(-6, 15))
+	_punto("turberos_banco", -10.4, -2.4, Vector2(-8.6, -2.4))
+	_punto("turberos_secadero", 13.0, -1.0, Vector2(13, 1))
+	_punto("turberos_pilas", 8.5, 13.0, Vector2(6, 13))
+	_punto("turberos_tabla", 3.6, -9.6, Vector2(3.6, -11.5))
+	_punto("turberos_borde", -20.0, 4.0, Vector2(-30, 10))
+	_vecino("rosaura", 7.0, 1.0)
+	_vecino("odilon", 3.6, -9.6)
+	_vecino("clotilde", -6.0, 12.4)
+	_vecino("eleuterio", 13.0, -1.0)
+	_vecino("baudilio", -2.2, 2.4)
+	# Sauces y mangles alrededor: el turbal no tiene árboles en el medio, solo en el borde seco.
+	for i in 34:
+		var a := TAU * i / 34.0
+		var r := rng.randf_range(28.0, 35.0)
+		planta(["sauce", "arbol_mangle", "pino_cipres", "arbol_muerto_c"][i % 4], cos(a) * r, sin(a) * r, rng.randf_range(0.9, 1.35), -0.15)
+	plantas(["juncos", "helecho", "raiz_a", "tocon"], 80, 25.0, 38.0)
+	_maleza(380)
+	descubrir(26)
+
+func cortaderos_turba() -> void:
+	giro = 0.0
+	# Bancales escalonados con las zanjas de agua entre medio; dos tablones para cruzar.
+	for i in 5:
+		bancal(-1.0 + rng.randf_range(-0.6, 0.6), -11.0 + i * 5.2, 0.05 * (i - 2), rng.randf_range(15.0, 20.0), 0.7 + 0.12 * (i % 3))
+	tablon(-6.0, -5.6, 0.0, 3.2)
+	tablon(5.0, 4.8, 0.0, 3.2)
+	pila_turba(11.5, -12.0, 0.6)
+	pila_turba(12.2, -9.6, 1.1, 5)
+	secadero_turba(-12.0, 8.0, 1.5)
+	pon("carro", 12.0, 3.0, 2.0)
+	pon("pico", -8.0, -12.6, 0.4)
+	pon("azada", 7.0, 9.6, 1.2)
+	for q: Vector2 in [Vector2(-9.5, -1.0), Vector2(9.0, -3.0), Vector2(-2.0, 13.4)]:
+		estaca_cera(q.x, q.y)
+	marca("bancal_marcado_1", "bancal_marcado", "lapida", "Clavar la estaca", -9.0, -8.5, "La turba está tibia. Abajo algo respira.")
+	marca("bancal_marcado_2", "bancal_marcado", "lapida", "Clavar la estaca", 8.0, 2.0, "Una mano curtida asoma entre los panes.")
+	marca("bancal_marcado_3", "bancal_marcado", "lapida", "Clavar la estaca", -3.0, 11.0, "Alguien rasguñó desde adentro: «no termines».")
+	manada("turbal_cavaturbas", ["cavaturba"], 2, 0.0, -4.0, 8.0)
+	manada("turbal_momios_cortaderos", ["momio_turba"], 4, 2.0, 6.0, 7.0)
+	recurso("madera", -13.0, -6.0)
+	cofre("comun", 13.5, -6.0, -PI * 0.5)
+	plantas(["juncos"], 50, 4.0, 18.0, 0.8, 1.4)
+	zona_mision("cortaderos_turba", "Los Cortaderos", 17.0)
+
+func relicario_turba() -> void:
+	giro = 0.0
+	# Donde la Hermandad enterraba en la turba: un cerco de estacas, losas y el cajón que guarda las tablillas.
+	for i in 14:
+		var a := TAU * i / 14.0
+		var e := Node3D.new()
+		e.add_child(kit.cylinder(0.12, 0.06, 2.2 + rng.randf_range(-0.4, 0.4), "madera_viga"), true)
+		var q := _en(cos(a) * 11.0, sin(a) * 11.0)
+		kit.add(root, e, q.x, q.y, 0.0, -0.3, "Estaca").rotation = Vector3(rng.randf_range(-0.15, 0.15), 0, rng.randf_range(-0.15, 0.15))
+	for i in 6:
+		var a := TAU * i / 6.0 + 0.3
+		pon("losa_tumba", cos(a) * 6.0, sin(a) * 6.0, a, 1.0, -0.05)
+	pon("sarcofago", 0.0, 0.0, 0.0, 0.9, -0.2)
+	pon("sarcofago_tapa", 1.8, 0.8, 0.5, 0.9, -0.1)
+	pon("estatua_llorona", 0.0, -8.4, 0.0, 0.85)
+	pon("urna", -3.0, -3.0)
+	pon("urna", 3.2, -2.6, 1.0)
+	ronda(["velas"], 6, 3.4, 1.0, 0.2)
+	brillo(0, 0, 2.0, 2.0, 12.0, Color("ffb347"))
+	marca("momio_dormido_1", "momio_dormido", "tumba", "Leerle la tablilla", 6.0 * cos(0.3), 6.0 * sin(0.3), "«...ab...» El cuerpo suspira y se acomoda.")
+	marca("momio_dormido_2", "momio_dormido", "tumba", "Leerle la tablilla", 6.0 * cos(0.3 + TAU / 3.0), 6.0 * sin(0.3 + TAU / 3.0), "«...ys...» Se le cierra la boca, despacio.")
+	marca("momio_dormido_3", "momio_dormido", "tumba", "Leerle la tablilla", 6.0 * cos(0.3 + TAU * 2.0 / 3.0), 6.0 * sin(0.3 + TAU * 2.0 / 3.0), "«...mo...» Deja de rasguñar.")
+	manada("turbal_libelulas_relicario", ["libelula_cirio"], 4, 0.0, 4.0, 8.0)
+	manada("turbal_momios_relicario", ["momio_turba"], 2, -6.0, -4.0, 4.0)
+	inscripcion("lapida", 0.0, -6.6, "Relicario de la Hermandad", "Aquí guarda el pantano lo que dijeron. Que la turba no les deje terminar la frase hasta que sepamos qué quería decir.")
+	cofre("raro", 0.0, 9.0, PI)
+	plantas(["hongo_b", "hongo_c", "raiz_a"], 30, 4.0, 12.0)
+	zona_mision("relicario_turba", "El Relicario de Turba", 15.0)
+
+func nido_cirios() -> void:
+	giro = 0.0
+	# Las libélulas juntan aquí los cirios que roban de los velorios: un nido de cera chorreada sobre un tocón.
+	planta("tocon", 0.0, 0.0, 2.6)
+	for i in 9:
+		var a := TAU * i / 9.0
+		var c := Node3D.new()
+		var h := rng.randf_range(0.5, 1.4)
+		c.add_child(kit.cylinder(0.12, 0.1, h, "cera"), true)
+		c.add_child(kit.cylinder(0.24, 0.18, 0.12, "cera"), true)
+		var q := _en(cos(a) * rng.randf_range(1.5, 3.2), sin(a) * rng.randf_range(1.5, 3.2))
+		kit.add(root, c, q.x, q.y, 0.0, -0.1, "Cirio")
+	brillo(0, 0, 1.6, 2.6, 10.0, Color("ff9a3a"))
+	marca("cirio_robado_1", "cirio_robado", "luz", "Recuperar el cirio", 2.4, 1.0)
+	marca("cirio_robado_2", "cirio_robado", "luz", "Recuperar el cirio", -2.0, 2.2)
+	marca("cirio_robado_3", "cirio_robado", "luz", "Recuperar el cirio", 0.6, -2.8)
+	manada("turbal_libelulas_nido", ["libelula_cirio"], 5, 0.0, 0.0, 9.0)
+	plantas(["juncos", "nenufar"], 50, 3.0, 13.0, 0.9, 1.5)
+	recurso("esencia", -5.0, -5.0)
+	zona_mision("nido_cirios", "El Nido de Cirios", 13.0)
+
+func pozo_vejigas() -> void:
+	giro = 0.0
+	# Un pozo viejo que los turberos cavaron buscando agua dulce: encontraron gas, y el gas encontró sapos.
+	pon("pozo", 0.0, 0.0, 0.4)
+	pon("escombros", 3.0, 2.0, 1.0)
+	pon("malacate", -2.6, 0.2, 1.6)
+	for q: Vector2 in [Vector2(4, -4), Vector2(-5, 3), Vector2(1, 6)]:
+		humo(q.x, q.y, 0.0, 10, 0.7)
+	brillo(0, 0, 1.0, 1.6, 9.0, Color("d6f06a"))
+	marca("tapon_pozo", "tapon_pozo", "tumba", "Tapar el pozo", 0.0, -1.6, "El pozo eructa una última vez y se calla.")
+	manada("turbal_sapos", ["sapo_vejiga"], 3, 0.0, 4.0, 7.0)
+	plantas(["juncos", "nenufar"], 40, 3.0, 13.0)
+	recurso("hierba", 5.0, -6.0)
+	cofre(premio(2), -6.0, -4.0, 0.8)
+	zona_mision("pozo_vejigas", "El Pozo que Eructa", 13.0)
+
+func zanja_anguilas() -> void:
+	giro = 0.0
+	# Una zanja abandonada: los turberos dejaron de cortar cuando el barro empezó a morder.
+	bancal(0.0, -4.0, 0.2, 14.0, 0.6)
+	bancal(0.0, 4.5, 0.15, 12.0, 0.5)
+	tablon(-3.0, 0.2, 0.2, 4.0)
+	pon("carro", 6.0, -8.0, 2.6).rotation.z = 0.35
+	pon("pico", -6.0, -6.5, 0.9)
+	estaca_cera(7.0, 1.0)
+	marca("tablilla_zanja", "tablilla_zanja", "papeles", "Desenterrar la tablilla", 2.0, 0.6, "Plomo frío. Tiene grabada media palabra.")
+	manada("turbal_anguilas", ["anguila_lodo"], 3, 0.0, 0.0, 6.0)
+	plantas(["juncos"], 40, 2.0, 12.0)
+	recurso("esencia", -7.0, 4.0)
+	zona_mision("zanja_anguilas", "La Zanja que Muerde", 13.0)
+
+func juncal_tejedores() -> void:
+	giro = 0.0
+	# Un juncal tan alto que tapa el cielo. En el medio, los juncos están trenzados sobre algo.
+	plantas(["juncos"], 120, 1.5, 12.0, 1.3, 2.4)
+	for i in 5:
+		var a := TAU * i / 5.0
+		var arco := Node3D.new()
+		arco.add_child(kit.cylinder(0.25, 0.04, 3.4, "paja", Vector3.ZERO, 6), true)
+		var q := _en(cos(a) * 2.6, sin(a) * 2.6)
+		kit.add(root, arco, q.x, q.y, 0.0, -0.1, "Trenza").rotation = Vector3(cos(a) * 0.5, 0, -sin(a) * 0.5)
+	pon("huesos", 0.0, 0.0, 0.4)
+	brillo(0, 0, 1.4, 1.2, 8.0, Color("b8ff5a"))
+	marca("tablilla_juncal", "tablilla_juncal", "papeles", "Sacar la tablilla", 0.6, -0.8, "Estaba en la mano del muerto. La otra mitad de la palabra.")
+	manada("turbal_tejedores", ["tejedor_juncos"], 3, 0.0, 3.0, 7.0)
+	recurso("hierba", 6.0, 5.0)
+	zona_mision("juncal_tejedores", "El Juncal Trenzado", 13.0)
+
+## Lo que se mueve sin pelear en el turbal: pájaros, luciérnagas y algún ciervo en el borde seco.
+static func fauna_turbal(c: Vector3) -> Fauna:
+	var f := Fauna.new()
+	f.name = "Fauna"
+	var at := func(wx: float, wz: float) -> Vector2: return Vector2(wx - c.x, wz - c.z)
+	var herds: Array[Dictionary] = [{"at": at.call(-1860, 1805), "kind": &"ciervo", "n": 3, "r": 7.0}]
+	f.herds = herds
+	f.flocks = PackedVector2Array([at.call(-1960, 1900), at.call(-1880, 1960), at.call(-1990, 2000), at.call(-1830, 1880)])
+	f.damp = PackedVector2Array([at.call(-1950, 1930), at.call(-2000, 1905), at.call(-1880, 1950), at.call(-1820, 1930), at.call(-2030, 1860),
+		at.call(-1960, 1985), at.call(-1900, 1910)])
+	for q: Array in [[-1880, 1830], [-1990, 2030]]:
+		var v: Vector2 = at.call(q[0], q[1])
+		f.meadows.append(Vector3(v.x, v.y, 6.0))
+	return f
 
 
 # --- Archipiélago Celestial ---

@@ -93,3 +93,18 @@ func test_pantano_specials() -> void:
 			ok(a.fx in [&"tiron", &"sorbo", &"picotazos", &"anillos", &"espiral"], "fx " + id)
 			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
 			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
+
+
+## El Turbal Hondo: cuerpos armados en código, animados, y un golpe propio cada uno.
+func test_turbal_specials() -> void:
+	for id: StringName in [&"momio_turba", &"cavaturba", &"libelula_cirio", &"sapo_vejiga", &"anguila_lodo", &"tejedor_juncos"]:
+		var e := EnemyFactory.spawn(id, 50, Vector3.ZERO, {"parent": tree.root})
+		_nodes.append(e)
+		ok(e.model != null, "cuerpo " + id)
+		ok(e.model.find_children("*", "AnimationPlayer", true, false).size() > 0, "animado " + id)
+		var special: Array = e.def.attacks.filter(func(a: Dictionary) -> bool: return a.shape == &"turbal")
+		eq(special.size(), 1, "golpe propio " + id)
+		for a: Dictionary in special:
+			ok(a.fx in [&"lodazal", &"bola", &"cera", &"vejigas", &"emerge", &"red"], "fx " + id)
+			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
+			EnemyAttacks.release(e, a, Vector3(0, 0, -5))

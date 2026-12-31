@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"libelula_cirio"
+display_name = "Libélula cirio"
+description = "Libélula grande como un perro. La cola es un cirio de cera que gotea encendido: los turberos dicen que se llevó las velas de los velorios y nunca las devolvió."
+archetype = &"espectro"
+base_hp = 85.0
+base_damage = 11.0
+base_xp = 54.0
+armor = 0.0
+resists = Dictionary[StringName, float]({&"hielo": -30.0, &"fuego": 50.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/libelula_cirio.tscn"
+move_speed = 3.0
+run_speed = 4.6
+sight_range = 24.0
+sight_angle = 120.0
+hearing_range = 11.0
+attack_range = 9.0
+retreat_hp = 0.0
+poise = 20.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"pantano"])
+loot_table = &"arq_espectro"
+attacks = Array[Dictionary]([{"id": &"gotas_libelula", "anim": &"attack_a", "kind": &"distancia", "shape": &"projectile", "range": 14.0, "count": 3, "spread": 18.0, "speed": 13.0, "windup": 0.6, "recover": 0.6, "cooldown": 2.2, "damage_mult": 0.7, "element": &"fuego", "statuses": [{"id": &"quemado", "seconds": 3.0, "potency": 0.0, "dps": 0.1}]}, {"id": &"cera_libelula", "anim": &"attack_b", "kind": &"area", "shape": &"turbal", "fx": &"cera", "range": 15.0, "radius": 4.2, "count": 6, "windup": 1.0, "recover": 0.8, "cooldown": 8.0, "damage_mult": 1.1, "element": &"fuego", "statuses": [{"id": &"quemado", "seconds": 3.0, "potency": 0.0, "dps": 0.12}]}])

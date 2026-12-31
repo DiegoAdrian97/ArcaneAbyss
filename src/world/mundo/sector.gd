@@ -126,6 +126,8 @@ static func armar(d: MundoData, k: Vector2i) -> Sector:
 	_sueltos(kit, s, k, c, here)
 	if here.any(func(p: Dictionary) -> bool: return p.t == "aldea_barqueros"):
 		s.add_child(Lugares.fauna(c))
+	elif here.any(func(p: Dictionary) -> bool: return p.t == "aldea_turberos"):
+		s.add_child(Lugares.fauna_turbal(c))
 	var veg := Vegetation.new()
 	veg.name = "Vegetation"
 	veg.data = _flora(d, t, k, c, kit)

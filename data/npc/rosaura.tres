@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"pantano_almas"
+dialogue = &"dlg_rosaura"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "turberos_secadero"}, {"anim": "work", "hour": 11, "point": "turberos_mesa"}, {"anim": "work", "hour": 15, "point": "turberos_pilas"}, {"anim": "sit", "hour": 20, "point": "turberos_fogata"}])
+greetings = {
+1: ["Si vas a pisar la turba, pisá donde ya está cortada.", "Acá se vive de lo que el pantano tarda mil años en hacer."],
+50: ["Con vos cerca los bancales están quietos. Igual no te quedes mucho."],
+"extra": [{"conditions": [{"type": "flag", "id": "turbal_callado", "value": true}], "lines": ["Anoche cortamos un bancal entero y nadie salió de adentro."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.25,
+&"cara": &"juana",
+&"color": &"caoba",
+&"pelo": &"pelo_rodete",
+&"sombrero": false
+}
+id = &"rosaura"
+display_name = "Rosaura"

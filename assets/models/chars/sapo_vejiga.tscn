@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dc0pxa0brrpvi"]
+
+[ext_resource type="Script" uid="uid://bv4tsql1rc6mk" path="res://src/enemies/turbal/cuerpo_turbal.gd" id="1_cuerpo"]
+
+[node name="sapo_vejiga" type="Node3D"]
+script = ExtResource("1_cuerpo")
+especie = &"sapo_vejiga"
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, -0.85)
+
+[node name="centro" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)

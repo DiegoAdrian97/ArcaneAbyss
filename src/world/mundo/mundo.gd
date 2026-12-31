@@ -27,6 +27,14 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "cofre", "x": -1868, "z": 408, "b": "pantano_almas", "r": 5, "y": 10.9},
 	{"t": "tumbas", "x": -1815, "z": 325, "b": "pantano_almas", "r": 10, "y": 11.3},
 	{"t": "hongal", "x": -1822, "z": 494, "b": "pantano_almas", "r": 11, "y": 10.9},
+	# El Turbal Hondo, sector (-8, 7), al sur de los barqueros.
+	{"t": "aldea_turberos", "x": -1884, "z": 1836, "b": "pantano_almas", "r": 24, "y": 11.0},
+	{"t": "cortaderos_turba", "x": -1990, "z": 1878, "b": "pantano_almas", "r": 16, "y": 10.5},
+	{"t": "relicario_turba", "x": -1955, "z": 2024, "b": "pantano_almas", "r": 14, "y": 10.6},
+	{"t": "nido_cirios", "x": -1840, "z": 1948, "b": "pantano_almas", "r": 12, "y": 10.2},
+	{"t": "pozo_vejigas", "x": -2020, "z": 1958, "b": "pantano_almas", "r": 12, "y": 10.6},
+	{"t": "zanja_anguilas", "x": -1915, "z": 1930, "b": "pantano_almas", "r": 12, "y": 10.6},
+	{"t": "juncal_tejedores", "x": -1885, "z": 1988, "b": "pantano_almas", "r": 12, "y": 10.4},
 ]
 
 static var _datos: MundoData
@@ -55,6 +63,9 @@ static func datos() -> MundoData:
 static func info() -> Dictionary:
 	if _info.is_empty() and FileAccess.file_exists(INFO):
 		_info = JSON.parse_string(FileAccess.get_file_as_string(INFO))
+		# Lo hecho a mano manda: se saca lo repartido por mundo.py que se le pise encima.
+		_info.lugares = (_info.lugares as Array).filter(func(p: Dictionary) -> bool: return not FIJOS.any(
+			func(f: Dictionary) -> bool: return Vector2(f.x - p.x, f.z - p.z).length() < float(f.r) + float(p.r)))
 		_info.lugares.append_array(FIJOS)
 		for p: Dictionary in _info.lugares:
 			(_por_sector.get_or_add(clave(p.x, p.z), []) as Array).append(p)

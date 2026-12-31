@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_tb3_silabas_0"]
+script = ExtResource("2_paso")
+id = &"anguilas"
+text = "Matá a las anguilas de la zanja abandonada"
+type = &"kill"
+target = &"anguila_lodo"
+count = 3
+marker = &"zanja_anguilas"
+
+[sub_resource type="Resource" id="Resource_tb3_silabas_1"]
+script = ExtResource("2_paso")
+id = &"tablilla_zanja"
+text = "Desenterrá la tablilla de plomo de la zanja"
+type = &"interact"
+target = &"tablilla_zanja"
+marker = &"zanja_anguilas"
+
+[sub_resource type="Resource" id="Resource_tb3_silabas_2"]
+script = ExtResource("2_paso")
+id = &"tejedores"
+text = "Matá a los tejedores del juncal trenzado"
+type = &"kill"
+target = &"tejedor_juncos"
+count = 3
+marker = &"juncal_tejedores"
+
+[sub_resource type="Resource" id="Resource_tb3_silabas_3"]
+script = ExtResource("2_paso")
+id = &"tablilla_juncal"
+text = "Sacá la otra mitad de la tablilla del juncal"
+type = &"interact"
+target = &"tablilla_juncal"
+marker = &"juncal_tejedores"
+
+[sub_resource type="Resource" id="Resource_tb3_silabas_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Llevale las tablillas a Don Baudilio"
+type = &"interact"
+target = &"charla_baudilio_silabas"
+marker = &"baudilio"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"baudilio"
+region = &"pantano_almas"
+level = 53
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_tb3_silabas_0"), SubResource("Resource_tb3_silabas_1"), SubResource("Resource_tb3_silabas_2"), SubResource("Resource_tb3_silabas_3"), SubResource("Resource_tb3_silabas_4")])
+rewards = {"xp": 30000, "resources": {"oro": 2000}, "items": ["abismo"], "flags": {"turbal_callado": true}}
+prerequisites = Array[StringName]([&"tb2_relicario"])
+id = &"tb3_silabas"
+display_name = "La palabra partida"
+description = "Cada guardado repite una sílaba de la frase que el mago no terminó. Don Baudilio quiere saber qué palabra forman antes de que alguien la diga entera."

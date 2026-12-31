@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"cavaturba"
+display_name = "Cavaturba"
+description = "Escarabajo del tamaño de un carro que corta turba con la pala de la frente. Los turberos le copiaron el corte; él amasa lo que corta en bolas que hace rodar contra quien entra en su zanja."
+archetype = &"bestia"
+base_hp = 150.0
+base_damage = 14.0
+base_xp = 60.0
+armor = 30.0
+resists = Dictionary[StringName, float]({&"fuego": -20.0, &"fisico": 15.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/cavaturba.tscn"
+move_speed = 1.9
+run_speed = 3.4
+sight_range = 16.0
+sight_angle = 120.0
+hearing_range = 11.0
+attack_range = 3.2
+retreat_hp = 0.0
+poise = 70.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"pantano"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"embestida_cavaturba", "anim": &"attack_a", "kind": &"melee", "shape": &"lunge", "range": 6.0, "speed": 10.0, "windup": 0.7, "recover": 0.9, "cooldown": 4.5, "damage_mult": 1.2, "element": &"fisico", "knockback": 5.0}, {"id": &"bola_cavaturba", "anim": &"attack_b", "kind": &"distancia", "shape": &"turbal", "fx": &"bola", "range": 13.0, "radius": 1.2, "windup": 1.0, "recover": 0.9, "cooldown": 7.5, "damage_mult": 1.1, "element": &"fisico"}])

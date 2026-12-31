@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_tb1_momios_0"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Andá a los cortaderos, al oeste de la aldea de los turberos"
+type = &"reach"
+target = &"cortaderos_turba"
+marker = &"cortaderos_turba"
+
+[sub_resource type="Resource" id="Resource_tb1_momios_1"]
+script = ExtResource("2_paso")
+id = &"cavaturbas"
+text = "Matá a los cavaturbas que abrieron los bancales"
+type = &"kill"
+target = &"cavaturba"
+count = 2
+marker = &"cortaderos_turba"
+
+[sub_resource type="Resource" id="Resource_tb1_momios_2"]
+script = ExtResource("2_paso")
+id = &"momios"
+text = "Matá a los momios que salieron de la turba"
+type = &"kill"
+target = &"momio_turba"
+count = 4
+marker = &"cortaderos_turba"
+
+[sub_resource type="Resource" id="Resource_tb1_momios_3"]
+script = ExtResource("2_paso")
+id = &"estacas"
+text = "Clavá una estaca de cera en los tres bancales tibios"
+type = &"interact"
+target = &"bancal_marcado"
+count = 3
+marker = &"cortaderos_turba"
+
+[sub_resource type="Resource" id="Resource_tb1_momios_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Rosaura"
+type = &"interact"
+target = &"charla_rosaura_bancales"
+marker = &"rosaura"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"rosaura"
+region = &"pantano_almas"
+level = 48
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_tb1_momios_0"), SubResource("Resource_tb1_momios_1"), SubResource("Resource_tb1_momios_2"), SubResource("Resource_tb1_momios_3"), SubResource("Resource_tb1_momios_4")])
+rewards = {"xp": 18000, "resources": {"oro": 950}, "items": ["abismo"]}
+prerequisites = Array[StringName]([])
+id = &"tb1_momios"
+display_name = "Lo que sale de la turba"
+description = "Los turberos cortaron un bancal demasiado hondo. Lo que estaba guardado abajo se levantó y camina."

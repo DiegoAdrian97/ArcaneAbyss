@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"tejedor_juncos"
+display_name = "Tejedor de juncos"
+description = "Mantis tejida con juncos secos. Nadie sabe si alguien la tejió o si los juncos se trenzaron solos sobre un cuerpo del turbal. Siega con dos guadañas y tira redes desde lejos."
+archetype = &"guardian"
+base_hp = 150.0
+base_damage = 14.0
+base_xp = 64.0
+armor = 12.0
+resists = Dictionary[StringName, float]({&"fuego": -45.0, &"hielo": 20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/tejedor_juncos.tscn"
+move_speed = 2.0
+run_speed = 3.6
+sight_range = 20.0
+sight_angle = 120.0
+hearing_range = 11.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 60.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"pantano"])
+loot_table = &"arq_guardian"
+attacks = Array[Dictionary]([{"id": &"siega_tejedor", "anim": &"attack_a", "kind": &"melee", "shape": &"arc", "range": 3.2, "arc": 80.0, "windup": 0.6, "recover": 0.6, "cooldown": 1.4, "damage_mult": 0.9, "element": &"fisico", "statuses": [{"id": &"sangrado", "seconds": 4.0, "potency": 0.0, "dps": 0.08}]}, {"id": &"red_tejedor", "anim": &"attack_b", "kind": &"distancia", "shape": &"turbal", "fx": &"red", "range": 12.0, "radius": 0.9, "speed": 16.0, "stun": 1.1, "windup": 1.0, "recover": 0.9, "cooldown": 8.0, "damage_mult": 0.8, "element": &"fisico"}])

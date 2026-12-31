@@ -151,6 +151,21 @@ Lugares puestos a mano en `Mundo.FIJOS`, sector x −2048…−1792, z 256…512
 | `anacleta` `lucio` `benigno` `candelaria` `severino` | NPC | aldea (−1944,385) | dan `p1`, `ps1`, `ps2`, `p2`, `p3` |
 | `barqueros_fogata` `barqueros_mesa` `barqueros_redes` `barqueros_muelle` `barqueros_jaulas` `barqueros_puesto` `barqueros_lena` `barqueros_orilla` | spot de rutina | aldea | |
 
+## El Turbal Hondo (Pantano, mundo abierto)
+Lugares puestos a mano en `Mundo.FIJOS`, sector x −2048…−1792, z 1792…2048. Lo de `mundo.json` que se les pisa (las Ánimas del sector) se saca al cargar. Criaturas nuevas con cuerpo armado en código (`src/enemies/turbal/cuerpo_turbal.gd`) y golpe `turbal` (`turbal_attacks.gd`).
+
+| id | tipo | región / lugar | instancias y notas |
+|---|---|---|---|
+| `aldea_turberos` | lugar | aldea (−1884,1836) | casas de turba, horno de cera, secaderos; fauna propia |
+| `cortaderos_turba` / `bancal_marcado` | zona / interact ×3 | (−1990,1878) | `tb1_momios`: 2 `cavaturba`, 4 `momio_turba`; `bancal_marcado_1..3` |
+| `relicario_turba` / `momio_dormido` | zona / interact ×3 | (−1955,2024) | `tb2_relicario`: `libelula_cirio`, `momio_turba`; `momio_dormido_1..3` |
+| `nido_cirios` / `cirio_robado` | zona / interact ×3 | (−1840,1948) | `tbs1_cirios`: 5 `libelula_cirio`; `cirio_robado_1..3` |
+| `pozo_vejigas` / `tapon_pozo` | zona / interact | (−2020,1958) | `tbs2_vejigas`: 3 `sapo_vejiga` |
+| `zanja_anguilas` / `tablilla_zanja` | zona / interact | (−1915,1930) | `tb3_silabas`: 3 `anguila_lodo` |
+| `juncal_tejedores` / `tablilla_juncal` | zona / interact | (−1885,1988) | `tb3_silabas`: 3 `tejedor_juncos`; flag `turbal_callado` |
+| `rosaura` `odilon` `clotilde` `eleuterio` `baudilio` | NPC | aldea | dan `tb1`, `tb2`, `tbs1`, `tbs2`, `tb3` |
+| `turberos_fogata` `turberos_mesa` `turberos_horno` `turberos_banco` `turberos_secadero` `turberos_pilas` `turberos_tabla` `turberos_borde` | spot de rutina | aldea | |
+
 ## Cadenas de especialización
 36 misiones `r_<rama>_1..3` (niveles 20, 26, 32), de la especialización activa. Las da y las cierra el instructor de la clase; el cierre es un `interact` `charla_r_<rama>_<n>` que notifica su diálogo. Fuente: `tools/datos/historia/ramas/ramas.txt` (`historia.gd -- ramas`). La 3.ª da el flag `maestria_<rama>` (+50 % al premio de `FLOW`).
 Ramas (`<rama>`): `berserker` `centinela` `destripador` `alquimista_oscuro` `sombra` `maestro_de_ilusiones` `piromante` `criomante` `dominador` `gravitatorio` `curacion_y_soporte` `tanque`.

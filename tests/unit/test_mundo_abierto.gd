@@ -223,13 +223,39 @@ func test_el_agua_de_las_zonas_nuevas_tiene_material() -> void:
 
 ## La aldea de los barqueros: vecinos con sus puntos, objetivos de las misiones y las cinco manadas.
 func test_aldea_de_los_barqueros() -> void:
+	var s := _armar(Mundo.FIJOS[0].x, Mundo.FIJOS[0].z)
+	var found := _hallados(s, "barqueros")
+	for id: StringName in [&"jaulero", &"sanguijuela_reina", &"garza_hueso", &"campanero_ahogado", &"polilla_mortaja"]:
+		ok(found.has(id), "falta la manada de %s" % id)
+		ok(Database.get_def(&"enemy", id) != null, "%s: sin definición" % id)
+	_vecinos_y_misiones(found, ["anacleta", "lucio", "benigno", "candelaria", "severino"],
+		[&"p1_animas", &"p2_cuaderno", &"p3_raiz", &"ps1_redes", &"ps2_garzas"])
+	s.free()
+
+
+## El Turbal Hondo: la aldea de los turberos, sus cinco vecinos, misiones y las seis criaturas nuevas.
+func test_turbal_hondo() -> void:
+	var aldea: Dictionary = Mundo.FIJOS.filter(func(p: Dictionary) -> bool: return p.t == "aldea_turberos")[0]
+	var s := _armar(aldea.x, aldea.z)
+	var found := _hallados(s, "turbal")
+	for id: StringName in [&"momio_turba", &"cavaturba", &"libelula_cirio", &"sapo_vejiga", &"anguila_lodo", &"tejedor_juncos"]:
+		ok(found.has(id), "falta la manada de %s" % id)
+		ok(Database.get_def(&"enemy", id) != null, "%s: sin definición" % id)
+	_vecinos_y_misiones(found, ["rosaura", "odilon", "clotilde", "eleuterio", "baudilio"],
+		[&"tb1_momios", &"tb2_relicario", &"tb3_silabas", &"tbs1_cirios", &"tbs2_vejigas"])
+	s.free()
+
+
+## Todos los FIJOS de un barrio caen en un mismo sector, que se arma con fauna; devuelve lo que hay adentro.
+func _hallados(s: Node, barrio: String) -> Dictionary:
 	var found := {}
 	var sectors: Dictionary[Vector2i, bool] = {}
+	var turbal := ["aldea_turberos", "cortaderos_turba", "relicario_turba", "nido_cirios", "pozo_vejigas", "zanja_anguilas", "juncal_tejedores"]
 	for p: Dictionary in Mundo.FIJOS:
-		sectors[Mundo.clave(p.x, p.z)] = true
-	eq(sectors.size(), 1, "todo en un sector")
-	var s := _armar(Mundo.FIJOS[0].x, Mundo.FIJOS[0].z)
-	ok(s.get_node_or_null(^"Fauna") != null, "animales")
+		if (String(p.t) in turbal) == (barrio == "turbal"):
+			sectors[Mundo.clave(p.x, p.z)] = true
+	eq(sectors.size(), 1, "%s: todo en un sector" % barrio)
+	ok(s.get_node_or_null(^"Fauna") != null, "%s: animales" % barrio)
 	for n: Node in s.find_children("*", "", true, false):
 		if n is Npc:
 			found[(n as Npc).npc_id] = true
@@ -242,17 +268,17 @@ func test_aldea_de_los_barqueros() -> void:
 		elif n is EnemySpawner:
 			for e in (n as EnemySpawner).enemy_ids:
 				found[e] = true
-	for id: StringName in [&"jaulero", &"sanguijuela_reina", &"garza_hueso", &"campanero_ahogado", &"polilla_mortaja"]:
-		ok(found.has(id), "falta la manada de %s" % id)
-		ok(Database.get_def(&"enemy", id) != null, "%s: sin definición" % id)
-	for id: String in ["anacleta", "lucio", "benigno", "candelaria", "severino"]:
+	return found
+
+
+func _vecinos_y_misiones(found: Dictionary, vecinos: Array, misiones: Array) -> void:
+	for id: String in vecinos:
 		ok(found.has(StringName(id)), "falta %s" % id)
 		for r: Dictionary in (Database.get_def(&"npc", StringName(id)) as NpcDefinition).routine:
 			ok(found.has(StringName(r.point)), "%s: sin punto %s" % [id, r.point])
-	for q: StringName in [&"p1_animas", &"p2_cuaderno", &"p3_raiz", &"ps1_redes", &"ps2_garzas"]:
+	for q: StringName in misiones:
 		for step: QuestStep in (Database.get_def(&"quest", q) as QuestDefinition).steps:
 			if step.marker != &"":
 				ok(found.has(step.marker), "%s/%s: marcador %s" % [q, step.id, step.marker])
 			if step.type == &"interact" and not String(step.target).begins_with("charla_"):
 				ok(found.has(step.target), "%s/%s: objetivo %s" % [q, step.id, step.target])
-	s.free()

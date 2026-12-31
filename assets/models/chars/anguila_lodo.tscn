@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://fdox423cfgpb"]
+
+[ext_resource type="Script" uid="uid://bv4tsql1rc6mk" path="res://src/enemies/turbal/cuerpo_turbal.gd" id="1_cuerpo"]
+
+[node name="anguila_lodo" type="Node3D"]
+script = ExtResource("1_cuerpo")
+especie = &"anguila_lodo"
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -0.9)
+
+[node name="centro" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)

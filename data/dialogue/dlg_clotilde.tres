@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "options": [{"conditions": [{"type": "quest_step", "id": "tbs1_cirios", "value": "volver"}], "effects": [], "next": "cirios_fin", "text": "Traje los cirios."}, {"conditions": [{"type": "can_start", "id": "tbs1_cirios"}], "effects": [], "next": "pide", "text": "¿Quién te las robó?"}, {"conditions": [], "effects": [], "next": "velas", "text": "¿Para qué tantas velas?"}, {"conditions": [], "effects": [], "next": "", "text": "Suerte."}], "speaker": "Clotilde", "text": "Si venís por velas, no tengo. Me las robaron."}, {"id": "velas", "options": [{"conditions": [{"type": "can_start", "id": "tbs1_cirios"}], "effects": [], "next": "pide", "text": "¿Quién te las robó?"}, {"conditions": [], "effects": [], "next": "", "text": "Ya veo."}], "speaker": "Clotilde", "text": "Velorio sin cirio no es velorio. El muerto se queda mirando la puerta, esperando que alguien le alumbre la salida."}, {"id": "pide", "options": [{"conditions": [{"type": "can_start", "id": "tbs1_cirios"}], "effects": [{"type": "quest_start", "id": "tbs1_cirios"}], "next": "", "text": "Te los traigo."}, {"conditions": [], "effects": [], "next": "", "text": "Ahora no."}], "speaker": "Clotilde", "text": "Las libélulas. Les gusta la cera tibia. Hicieron un nido al este, en el agua honda, y se llevan todo lo que arde."}, {"id": "cirios_fin", "options": [{"conditions": [], "effects": [{"type": "notify", "id": "charla_clotilde_cirios", "value": "interact"}], "next": "", "text": "No digas eso."}, {"conditions": [], "effects": [{"type": "notify", "id": "charla_clotilde_cirios", "value": "interact"}], "next": "", "text": "Que alumbren."}], "speaker": "Clotilde", "text": "Tres. Alcanza para dos velorios y medio. El medio se lo dejo a Baudilio, que ya está en edad."}])
+id = &"dlg_clotilde"
+display_name = "Clotilde"

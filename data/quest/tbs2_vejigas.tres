@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_tbs2_vejigas_0"]
+script = ExtResource("2_paso")
+id = &"sapos"
+text = "Matá a los sapos vejiga del pozo viejo, al oeste"
+type = &"kill"
+target = &"sapo_vejiga"
+count = 3
+marker = &"pozo_vejigas"
+
+[sub_resource type="Resource" id="Resource_tbs2_vejigas_1"]
+script = ExtResource("2_paso")
+id = &"tapar"
+text = "Tapá el pozo"
+type = &"interact"
+target = &"tapon_pozo"
+marker = &"pozo_vejigas"
+
+[sub_resource type="Resource" id="Resource_tbs2_vejigas_2"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Avisale a Eleuterio"
+type = &"interact"
+target = &"charla_eleuterio_pozo"
+marker = &"eleuterio"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"eleuterio"
+region = &"pantano_almas"
+level = 49
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_tbs2_vejigas_0"), SubResource("Resource_tbs2_vejigas_1"), SubResource("Resource_tbs2_vejigas_2")])
+rewards = {"xp": 11000, "resources": {"oro": 700}}
+prerequisites = Array[StringName]([])
+id = &"tbs2_vejigas"
+display_name = "El pozo que eructa"
+description = "El séptimo pozo de Eleuterio no dio agua: dio gas, y el gas trajo sapos. Hay que taparlo."
