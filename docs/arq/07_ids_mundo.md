@@ -501,6 +501,24 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x −1536…−1024, z 768�
 | `domitila` `isidro` `nicasia` `eustaquio` `leonor` | NPC | `sn_pueblo` ×3, `sn_muelle`, `sn_taller` | dan `sn1` y `sn3`, `sns1`, —, `sns2`, `sn2` |
 | `parada_domitila1…4` `parada_isidro1…4` `parada_nicasia1…4` `parada_eustaquio1…4` `parada_leonor1…4` | spot de rutina | donde vive cada uno | |
 
+## La Andariega (Desierto de Cristal)
+Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 2048…2560, z 1024…1536. La ciudad amurallada del Desierto: cada noche cada vecino saca un ladrillo de atrás y lo pone adelante, y hace 211 años que camina en círculo sin saberlo. Veinte criaturas con cuerpo armado en código (`src/enemies/andariega/cuerpo_andariega.gd`) y golpes `mudanza` (`mudanza.gd`), cada uno con su `fx`: la marca de tiza camina y no lastima; pega solo donde se detiene y se pone color ladrillo. Flag final `andariega_vuelta_entera`, que cambia la charla de los cinco vecinos; `an3_la_vuelta_entera` tiene decisión (`quedarse` o `mar`). `ans1` y `ans2` tienen charla aparte si se empiezan con la historia ya terminada. Sueltas por la región: `jerbo_balde`, `fenec_teja`, `hiena_escombro`, `suricata_nivel`, `saltamontes_escuadra`, `tero_estaca`, `cardon_maceta`.
+
+| id | tipo | (x,z) | uso |
+|---|---|---|---|
+| `an_ciudad` / `cimiento_viejo` / `hilada_nueva` / `carretel` / `punta_cordel` | zona / interact ×3 / ×1 / ×1 / ×1 | (2156,1456) | murallas, Barrio de Adelante, plaza y Barrio de Atrás; `an1`, `an2`, `an3`; `hiena_escombro`, `fenec_teja`, `suricata_nivel`, `jerbo_balde` |
+| `an_primera` / `vara_puerta` / `ladrillo_fundadora` | zona / interact ×3 / ×1 | (2104,1360) | la Primera Plaza; `an2`; `an3`: 1 `capataz_primero`; además `peon_arena`, `jerbo_balde` |
+| `an_rastro` / `ladrillo_marcado` | zona / interact ×5 | (2330,1436) | el Rastro; `an1`: 4 `hiena_escombro`; además `muro_rezagado`, `dromedario_azotea` |
+| `an_cementerio` / `tumba_amaranta` | zona / interact ×1 | (2438,1504) | los Quietos; `an3`; `fuente_cansada`, `peon_arena`, `termita_viga` |
+| `an_quedada` / `vereda_quiteria` | zona / interact ×1 | (2534,1402) | Calle Larga 14, la casa que no se mudó; `ans1`; `cardon_maceta`, `fenec_teja` |
+| `an_mar` / `libro_muelle` | zona / interact ×1 | (2502,1310) | el Mar de Mentira, con faro y olas de tabla; `an3`; `jerbo_balde`, `fuente_cansada`, `termita_viga` |
+| `an_trastos` / `trasto_ajeno` / `mecedora_buena` | zona / interact ×3 / ×1 | (2330,1100) | la Loma de los Trastos; `ans1`: 3 `mecedora_dejada`; `ans2`: madera; además `cardon_maceta`, `termita_viga` |
+| `an_corte` / `greda_buena` | zona / interact ×3 | (2360,1308) | el Barrial; `ans2`: 3 `lombriz_desague`; además `hormiguero_rodillo`, `zaranda_hambrienta` |
+| `an_horno` / `nido_hornero` / `ladrillo_pisado` | zona / interact ×1 / ×3 | (2276,1254) | el Horno Viejo; `ans2`; `hornero_nido`, `cal_viva`, `batea_revuelta` |
+| `an_cordel` / `estaca_cordel` / `mira_curva` | zona / interact ×4 / ×1 | (2076,1254) | el Tendido; `an2`: 4 `tero_estaca`; además `saltamontes_escuadra`, `suricata_nivel` |
+| `eduviges` `meliton` `transito` `quiteria` `rosendo` | NPC | `an_ciudad` ×3, `an_quedada`, `an_horno` | dan `an1` y `an3`, `an2`, cierre de `an3`, `ans1`, `ans2` |
+| `parada_eduviges1…4` `parada_meliton1…4` `parada_transito1…5` `parada_quiteria1…5` `parada_rosendo1…5` | spot de rutina | donde vive cada uno | |
+
 ## El Hielo Prometido (Cordillera)
 Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 768…1280, z 768…1280. Un pueblo de cortadores de hielo que manda cien barras por verano a un lazareto que cerró hace treinta años. Veinte criaturas con cuerpo armado en código (`src/enemies/hielo/cuerpo_hielo.gd`) y golpes `helada` (`helada.gd`), cada uno con su `fx`: el piso se escarcha por turnos, se descongela por turnos, y al crujir solo pega lo que sigue blanco. Flag final `fiebre_terminada`, que cambia la charla de los cinco vecinos; `hp3_fiebre_terminada` tiene decisión (`laguna` o `convidar`). `hps1` y `hps2` tienen charla aparte si se empiezan con la historia ya terminada. Sueltas por la región: `flamenco_termometro`, `abejorro_granizo`, `foca_barril`, `oso_escarchero`, `langostino_pica`, `alce_serrador`.
 

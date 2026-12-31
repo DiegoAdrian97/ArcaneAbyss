@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_an1_cinco_ladrillos_0"]
+script = ExtResource("2_paso")
+id = &"marcados"
+text = "Levantá los cinco ladrillos marcados del Rastro"
+type = &"interact"
+target = &"ladrillo_marcado"
+count = 5
+marker = &"an_rastro"
+
+[sub_resource type="Resource" id="Resource_an1_cinco_ladrillos_1"]
+script = ExtResource("2_paso")
+id = &"hienas"
+text = "Corré a las hienas que revuelven el escombro"
+type = &"kill"
+target = &"hiena_escombro"
+count = 4
+marker = &"an_rastro"
+
+[sub_resource type="Resource" id="Resource_an1_cinco_ladrillos_2"]
+script = ExtResource("2_paso")
+id = &"transito"
+text = "Mostrale los cinco a Tránsito, en el Barrio de Atrás"
+type = &"interact"
+target = &"charla_transito_cinco"
+marker = &"transito"
+
+[sub_resource type="Resource" id="Resource_an1_cinco_ladrillos_3"]
+script = ExtResource("2_paso")
+id = &"hilada"
+text = "Poné los ladrillos en la hilada nueva"
+type = &"interact"
+target = &"hilada_nueva"
+marker = &"an_ciudad"
+
+[sub_resource type="Resource" id="Resource_an1_cinco_ladrillos_4"]
+script = ExtResource("2_paso")
+id = &"zanja"
+text = "Limpiá lo que apareció en la zanja, afuera de la Puerta de Mañana"
+type = &"interact"
+target = &"cimiento_viejo"
+count = 3
+marker = &"an_ciudad"
+
+[sub_resource type="Resource" id="Resource_an1_cinco_ladrillos_5"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Contale a Doña Eduviges"
+type = &"interact"
+target = &"charla_eduviges_cimiento"
+marker = &"eduviges"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"eduviges"
+region = &"desierto_cristal"
+level = 27
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_an1_cinco_ladrillos_0"), SubResource("Resource_an1_cinco_ladrillos_1"), SubResource("Resource_an1_cinco_ladrillos_2"), SubResource("Resource_an1_cinco_ladrillos_3"), SubResource("Resource_an1_cinco_ladrillos_4"), SubResource("Resource_an1_cinco_ladrillos_5")])
+rewards = {"xp": 9000, "resources": {"oro": 650}}
+prerequisites = Array[StringName]([])
+id = &"an1_cinco_ladrillos"
+display_name = "Cinco ladrillos"
+description = "La Andariega se muda un ladrillo por vecino, todas las noches, hacia el mar. En el camino se cayeron cinco, y en la zanja de adelante la pala hizo ruido a pared."

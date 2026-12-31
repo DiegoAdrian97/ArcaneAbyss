@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"desierto_cristal"
+dialogue = &"dlg_eduviges"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "parada_eduviges1"}, {"anim": "work", "hour": 9, "point": "parada_eduviges2"}, {"anim": "walk", "hour": 12, "point": "parada_eduviges3"}, {"anim": "sit", "hour": 14, "point": "parada_eduviges4"}, {"anim": "work", "hour": 16, "point": "parada_eduviges2"}, {"anim": "idle_b", "hour": 20, "point": "parada_eduviges1"}])
+greetings = {
+1: ["Correte del plomo, que estás haciendo sombra.", "Esa pared está torcida. Ya sé. La ciudad la endereza mañana."],
+50: ["Te guardé un ladrillo. No es un regalo, es una obligación. Acá es lo mismo."],
+"extra": [{"conditions": [{"type": "flag", "id": "andariega_vuelta_entera", "value": true}], "lines": ["Hoy puse una llave de arco y la miré todo el día. Nadie vino a llevársela.", "Me preguntaron cuándo termino. ¡Cuándo termino! Nunca me lo habían preguntado."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 1.0,
+&"cara": &"eufemia",
+&"color": &"blanco",
+&"pelo": &"pelo_rodete",
+&"sombrero": true
+}
+id = &"eduviges"
+display_name = "Doña Eduviges, alarifa mayor"

@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_an2_un_dedo_0"]
+script = ExtResource("2_paso")
+id = &"tendido"
+text = "Andá al Tendido, el campo de estacas"
+type = &"reach"
+target = &"an_cordel"
+marker = &"an_cordel"
+
+[sub_resource type="Resource" id="Resource_an2_un_dedo_1"]
+script = ExtResource("2_paso")
+id = &"teros"
+text = "Echá a los teros que desordenan las estacas"
+type = &"kill"
+target = &"tero_estaca"
+count = 4
+marker = &"an_cordel"
+
+[sub_resource type="Resource" id="Resource_an2_un_dedo_2"]
+script = ExtResource("2_paso")
+id = &"estacas"
+text = "Leé las muescas de cuatro estacas"
+type = &"interact"
+target = &"estaca_cordel"
+count = 4
+marker = &"an_cordel"
+
+[sub_resource type="Resource" id="Resource_an2_un_dedo_3"]
+script = ExtResource("2_paso")
+id = &"mira"
+text = "Mirá el tendido desde la mira"
+type = &"interact"
+target = &"mira_curva"
+marker = &"an_cordel"
+
+[sub_resource type="Resource" id="Resource_an2_un_dedo_4"]
+script = ExtResource("2_paso")
+id = &"puertas"
+text = "Medí las puertas de los cimientos adonde apunta el cordel"
+type = &"interact"
+target = &"vara_puerta"
+count = 3
+marker = &"an_primera"
+
+[sub_resource type="Resource" id="Resource_an2_un_dedo_5"]
+script = ExtResource("2_paso")
+id = &"carretel"
+text = "Mirá la cara de adentro del carretel, en la plaza"
+type = &"interact"
+target = &"carretel"
+marker = &"an_ciudad"
+
+[sub_resource type="Resource" id="Resource_an2_un_dedo_6"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Decíselo a Melitón"
+type = &"interact"
+target = &"charla_meliton_rueda"
+marker = &"meliton"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"meliton"
+region = &"desierto_cristal"
+level = 28
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_an2_un_dedo_0"), SubResource("Resource_an2_un_dedo_1"), SubResource("Resource_an2_un_dedo_2"), SubResource("Resource_an2_un_dedo_3"), SubResource("Resource_an2_un_dedo_4"), SubResource("Resource_an2_un_dedo_5"), SubResource("Resource_an2_un_dedo_6")])
+rewards = {"xp": 10000, "resources": {"oro": 750}}
+prerequisites = Array[StringName]([&"an1_cinco_ladrillos"])
+id = &"an2_un_dedo"
+display_name = "Un dedo a la izquierda"
+description = "Melitón lleva el cordel que guía a la ciudad y juró no decir una cosa. No juró tapar las estacas."

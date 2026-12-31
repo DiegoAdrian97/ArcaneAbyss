@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"saltamontes_escuadra"
+display_name = "Saltamontes escuadra"
+description = "Las escuadras del estudio de la fundadora. Los ángulos rectos los hacen con las piernas."
+archetype = &"esbirro"
+base_hp = 66.0
+base_damage = 14.0
+base_xp = 30.0
+armor = 2.0
+resists = Dictionary[StringName, float]({&"veneno": 20.0, &"fuego": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/saltamontes_escuadra.tscn"
+move_speed = 2.7
+run_speed = 7.8
+sight_range = 24.0
+sight_angle = 220.0
+hearing_range = 16.0
+attack_range = 3.6
+retreat_hp = 0.0
+poise = 10.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"desierto"])
+loot_table = &"arq_esbirro"
+attacks = Array[Dictionary]([{"id": &"compas_cerrado", "anim": &"attack_a", "kind": &"melee", "shape": &"mudanza", "fx": &"compas_cerrado", "range": 3.8, "arc": 90.0, "windup": 0.5, "recover": 1.10, "cooldown": 2.3, "damage_mult": 1.0, "element": &"fisico", "knockback": 1.5}, {"id": &"salto_a_escuadra", "anim": &"attack_b", "kind": &"distancia", "shape": &"mudanza", "fx": &"salto_a_escuadra", "range": 12.0, "radius": 1.1, "windup": 1.0, "recover": 2.30, "cooldown": 11.5, "damage_mult": 1.0, "element": &"fisico", "knockback": 2.0}])

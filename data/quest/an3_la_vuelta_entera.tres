@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_an3_la_vuelta_entera_0"]
+script = ExtResource("2_paso")
+id = &"tumba"
+text = "Asomate a la tumba de Amaranta Vara, en los Quietos"
+type = &"interact"
+target = &"tumba_amaranta"
+marker = &"an_cementerio"
+
+[sub_resource type="Resource" id="Resource_an3_la_vuelta_entera_1"]
+script = ExtResource("2_paso")
+id = &"libro"
+text = "Leé el libro de la capitanía, en el Mar de Mentira"
+type = &"interact"
+target = &"libro_muelle"
+marker = &"an_mar"
+
+[sub_resource type="Resource" id="Resource_an3_la_vuelta_entera_2"]
+script = ExtResource("2_paso")
+id = &"capataz"
+text = "Volteá al Capataz Primero, en la primera plaza"
+type = &"kill"
+target = &"capataz_primero"
+marker = &"an_primera"
+
+[sub_resource type="Resource" id="Resource_an3_la_vuelta_entera_3"]
+script = ExtResource("2_paso")
+id = &"ladrillo"
+text = "Leé el ladrillo de la fundadora, en el brocal del pozo"
+type = &"interact"
+target = &"ladrillo_fundadora"
+marker = &"an_primera"
+
+[sub_resource type="Resource" id="Resource_an3_la_vuelta_entera_4"]
+script = ExtResource("2_paso")
+id = &"decidir"
+text = "Decidí con Doña Eduviges qué hace la ciudad"
+type = &"choice"
+options = Array[Dictionary]([{"id": "quedarse", "text": "Quedarse en la primera plaza", "effects": [], "rewards": {}}, {"id": "mar", "text": "Enderezar el cordel hasta el mar", "effects": [], "rewards": {}}])
+marker = &"eduviges"
+
+[sub_resource type="Resource" id="Resource_an3_la_vuelta_entera_5"]
+script = ExtResource("2_paso")
+id = &"punta"
+text = "Atá la punta del cordel en la Puerta de Mañana"
+type = &"interact"
+target = &"punta_cordel"
+marker = &"an_ciudad"
+
+[sub_resource type="Resource" id="Resource_an3_la_vuelta_entera_6"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Avisale a Tránsito, que sigue desarmando"
+type = &"interact"
+target = &"charla_transito_final"
+marker = &"transito"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"eduviges"
+region = &"desierto_cristal"
+level = 30
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_an3_la_vuelta_entera_0"), SubResource("Resource_an3_la_vuelta_entera_1"), SubResource("Resource_an3_la_vuelta_entera_2"), SubResource("Resource_an3_la_vuelta_entera_3"), SubResource("Resource_an3_la_vuelta_entera_4"), SubResource("Resource_an3_la_vuelta_entera_5"), SubResource("Resource_an3_la_vuelta_entera_6")])
+rewards = {"xp": 13000, "resources": {"oro": 950}, "flags": {"andariega_vuelta_entera": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"an2_un_dedo"])
+id = &"an3_la_vuelta_entera"
+display_name = "La vuelta entera"
+description = "Doscientos once años caminando en círculo. Falta saber por qué Amaranta Vara torció el cordel, y qué hace una ciudad que llegó a donde empezó."

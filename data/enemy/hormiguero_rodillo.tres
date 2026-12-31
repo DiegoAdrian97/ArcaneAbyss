@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"hormiguero_rodillo"
+display_name = "Hormiguero de rodillo"
+description = "Aplanaba la calle nueva con el hocico. Las calles se mudaron y le quedó mucha arena por delante."
+archetype = &"bestia"
+base_hp = 128.0
+base_damage = 15.0
+base_xp = 44.0
+armor = 5.0
+resists = Dictionary[StringName, float]({&"fisico": 25.0, &"veneno": 20.0, &"fuego": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/hormiguero_rodillo.tscn"
+move_speed = 1.9
+run_speed = 5.8
+sight_range = 24.0
+sight_angle = 220.0
+hearing_range = 16.0
+attack_range = 3.8
+retreat_hp = 0.0
+poise = 34.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"desierto"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"rodillazo", "anim": &"attack_a", "kind": &"melee", "shape": &"mudanza", "fx": &"rodillazo", "range": 4.0, "arc": 60.0, "ancho": 2.0, "windup": 0.5, "recover": 1.50, "cooldown": 2.6, "damage_mult": 1.05, "element": &"fisico", "knockback": 4.0}, {"id": &"aplanar_la_cuadra", "anim": &"attack_b", "kind": &"distancia", "shape": &"mudanza", "fx": &"aplanar_la_cuadra", "range": 11.0, "radius": 3.0, "windup": 1.0, "recover": 2.70, "cooldown": 12.0, "damage_mult": 1.0, "element": &"fisico", "knockback": 3.5}])

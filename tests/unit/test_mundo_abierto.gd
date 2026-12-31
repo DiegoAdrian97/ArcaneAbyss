@@ -285,6 +285,7 @@ func _hallados(s: Node, barrio: String) -> Dictionary:
 		"blason": ["bl_castillo", "bl_liza", "bl_canteria", "bl_tumba", "bl_tinas", "bl_yelmos", "bl_halconera", "bl_estanque", "bl_encina"],
 		"resaca": ["pu_palacio", "pu_campamento", "pu_embarcadero", "pu_guardarropa", "pu_barca", "pu_glorieta", "pu_colina", "pu_jardin", "pu_cocinas"],
 		"mitad": ["rp_indiviso", "rp_norte", "rp_portazo", "rp_noreste", "rp_medio", "rp_sur", "rp_cebolla", "rp_medianera", "rp_restos", "rp_aserradero", "rp_barca"],
+		"mudanza": ["an_ciudad", "an_primera", "an_rastro", "an_cementerio", "an_quedada", "an_mar", "an_trastos", "an_corte", "an_horno", "an_cordel"],
 		"helada": ["hp_pueblo", "hp_camara", "hp_laguna", "hp_tranquera", "hp_lazareto", "hp_aserrin", "hp_postres", "hp_termometro", "hp_posta", "hp_barranco"],
 		"reclamo": ["sn_pueblo", "sn_muelle", "sn_puestos", "sn_campo", "sn_taller", "sn_orilla", "sn_tocones", "sn_reclamo", "sn_descanso", "sn_partida"],
 		"via": ["pr_punta", "pr_cochera", "pr_agujas", "pr_viaducto", "pr_mesa", "pr_subestacion", "pr_letreros", "pr_durmientes", "pr_oficina", "pr_curva", "pr_cruce"],
@@ -657,6 +658,38 @@ func test_alcazar_repartido() -> void:
 	eq(golpes.size(), 40, "golpes distintos")
 	_vecinos_y_misiones(found, ["sabina", "ramiro", "renata", "amilcar", "lisandro"],
 		[&"rp1_media_palabra", &"rp2_no_cierra", &"rp3_la_raya", &"rps1_media_cama", &"rps2_acuse"])
+
+
+func test_la_andariega() -> void:
+	for p: Dictionary in Mundo.FIJOS:
+		if String(p.t).begins_with("an_"):
+			var k := Mundo.clave(p.x, p.z)
+			ok(k.x in [24, 25] and k.y in [17, 18], "%s: fuera del bloque" % p.t)
+	var found := {}
+	var animales := 0
+	for kx: int in [24, 25]:
+		for kz: int in [17, 18]:
+			var c := Mundo.centro(Vector2i(kx, kz))
+			var s := _armar(c.x, c.z)
+			if s.get_node_or_null(^"Fauna") != null:
+				animales += 1
+			_dentro(s, found)
+			s.free()
+	eq(animales, 1, "andariega: aves en un solo sector")
+	var golpes := {}
+	for id: StringName in [&"jerbo_balde", &"dromedario_azotea", &"fenec_teja", &"hornero_nido", &"lombriz_desague",
+			&"saltamontes_escuadra", &"tero_estaca", &"muro_rezagado", &"capataz_primero", &"peon_arena",
+			&"zaranda_hambrienta", &"batea_revuelta", &"cal_viva", &"hiena_escombro", &"suricata_nivel",
+			&"hormiguero_rodillo", &"mecedora_dejada", &"fuente_cansada", &"cardon_maceta", &"termita_viga"]:
+		ok(found.has(id), "falta la criatura %s" % id)
+		var ficha := Database.get_def(&"enemy", id) as EnemyDefinition
+		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "cuerpo propio")
+		for ataque: Dictionary in ficha.attacks:
+			eq(ataque.shape, &"mudanza", "golpe de mudanza")
+			golpes[ataque.fx] = true
+	eq(golpes.size(), 40, "golpes distintos")
+	_vecinos_y_misiones(found, ["eduviges", "meliton", "transito", "quiteria", "rosendo"],
+		[&"an1_cinco_ladrillos", &"an2_un_dedo", &"an3_la_vuelta_entera", &"ans1_calle_larga_14", &"ans2_sin_escuadra"])
 
 
 func test_el_hielo_prometido() -> void:

@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_ans1_calle_larga_14_0"]
+script = ExtResource("2_paso")
+id = &"carteles"
+text = "Leé los cartelitos de la Loma de los Trastos"
+type = &"interact"
+target = &"trasto_ajeno"
+count = 3
+marker = &"an_trastos"
+
+[sub_resource type="Resource" id="Resource_ans1_calle_larga_14_1"]
+script = ExtResource("2_paso")
+id = &"mecedoras"
+text = "Calmá a las mecedoras que se hamacan solas"
+type = &"kill"
+target = &"mecedora_dejada"
+count = 3
+marker = &"an_trastos"
+
+[sub_resource type="Resource" id="Resource_ans1_calle_larga_14_2"]
+script = ExtResource("2_paso")
+id = &"buena"
+text = "Cargá la mecedora de respaldo floreado"
+type = &"interact"
+target = &"mecedora_buena"
+marker = &"an_trastos"
+
+[sub_resource type="Resource" id="Resource_ans1_calle_larga_14_3"]
+script = ExtResource("2_paso")
+id = &"rayas"
+text = "Apoyala sobre las dos rayas de la galería"
+type = &"interact"
+target = &"vereda_quiteria"
+marker = &"an_quedada"
+
+[sub_resource type="Resource" id="Resource_ans1_calle_larga_14_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Avisale a Quiteria"
+type = &"interact"
+target = &"charla_quiteria_final"
+marker = &"quiteria"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"quiteria"
+region = &"desierto_cristal"
+level = 27
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_ans1_calle_larga_14_0"), SubResource("Resource_ans1_calle_larga_14_1"), SubResource("Resource_ans1_calle_larga_14_2"), SubResource("Resource_ans1_calle_larga_14_3"), SubResource("Resource_ans1_calle_larga_14_4")])
+rewards = {"xp": 8500, "resources": {"oro": 600}}
+prerequisites = Array[StringName]([])
+id = &"ans1_calle_larga_14"
+display_name = "Calle Larga 14"
+description = "Quiteria no quiso mudarse, y la ciudad se fue sin ella y con su mecedora. Lleva treinta años parada."

@@ -173,6 +173,17 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "pu_colina", "x": -1484, "z": 4250, "b": "sumergido", "r": 16, "y": 3.06},
 	{"t": "pu_jardin", "x": -1600, "z": 4216, "b": "sumergido", "r": 16, "y": 3.12},
 	{"t": "pu_cocinas", "x": -1724, "z": 4160, "b": "sumergido", "r": 15, "y": 2.95},
+	# La Andariega, sectores (24, 17) a (25, 18), en el Desierto de Cristal.
+	{"t": "an_ciudad", "x": 2156, "z": 1456, "b": "desierto_cristal", "r": 62, "y": 25.7},
+	{"t": "an_primera", "x": 2104, "z": 1360, "b": "desierto_cristal", "r": 22, "y": 23.9},
+	{"t": "an_rastro", "x": 2330, "z": 1436, "b": "desierto_cristal", "r": 24, "y": 23.6},
+	{"t": "an_cementerio", "x": 2438, "z": 1504, "b": "desierto_cristal", "r": 22, "y": 23.6},
+	{"t": "an_quedada", "x": 2534, "z": 1402, "b": "desierto_cristal", "r": 20, "y": 21.0},
+	{"t": "an_mar", "x": 2502, "z": 1310, "b": "desierto_cristal", "r": 24, "y": 21.3},
+	{"t": "an_trastos", "x": 2330, "z": 1100, "b": "desierto_cristal", "r": 24, "y": 21.7},
+	{"t": "an_corte", "x": 2360, "z": 1308, "b": "desierto_cristal", "r": 24, "y": 22.9},
+	{"t": "an_horno", "x": 2276, "z": 1254, "b": "desierto_cristal", "r": 22, "y": 23.1},
+	{"t": "an_cordel", "x": 2076, "z": 1254, "b": "desierto_cristal", "r": 20, "y": 23.9},
 	# El Hielo Prometido, sectores (19, 16) a (20, 17), en la Cordillera de Cristal.
 	{"t": "hp_pueblo", "x": 886, "z": 988, "b": "cordillera", "r": 30, "y": 46.0},
 	{"t": "hp_camara", "x": 1072, "z": 994, "b": "cordillera", "r": 22, "y": 45.5},

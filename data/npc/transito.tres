@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"desierto_cristal"
+dialogue = &"dlg_transito"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "parada_transito1"}, {"anim": "work", "hour": 8, "point": "parada_transito5"}, {"anim": "walk", "hour": 11, "point": "parada_transito3"}, {"anim": "sit", "hour": 13, "point": "parada_transito4"}, {"anim": "work", "hour": 15, "point": "parada_transito2"}, {"anim": "idle", "hour": 20, "point": "parada_transito3"}])
+greetings = {
+1: ["¿Esa puerta es tuya? Entonces en diez minutos no está.", "Cuidado con el escalón. Lo que queda del escalón."],
+50: ["Te anoté en la cuadrilla. Sin sueldo, pero con apodo. Ya te vas a enterar."],
+"extra": [{"conditions": [{"type": "flag", "id": "andariega_vuelta_entera", "value": true}], "lines": ["Llevo una semana sin desarmar nada y me duelen músculos nuevos.", "Tengo una silla. Mía. Está en el mismo lugar que ayer."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.05,
+&"cara": &"sofia",
+&"color": &"negro",
+&"pelo": &"pelo_trenza",
+&"sombrero": false
+}
+id = &"transito"
+display_name = "Tránsito, jefa de la cuadrilla de atrás"

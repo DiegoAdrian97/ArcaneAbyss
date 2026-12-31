@@ -8,6 +8,7 @@ const REPARTO := preload("res://src/enemies/reparto/cuerpo_reparto.gd") ## las m
 const RIELES := preload("res://src/enemies/rieles/cuerpo_rieles.gd") ## los esmaltes y los hierros de Punta de Rieles
 const LINEA_CERO := preload("res://src/world/build/linea_cero.gd")
 const SENUELOS := preload("res://src/enemies/senuelos/cuerpo_senuelos.gd") ## las maderas pintadas de Los Señuelos
+const ANDARIEGA := preload("res://src/enemies/andariega/cuerpo_andariega.gd") ## los ladrillos, las cales y las lonas de La Andariega
 const HIELO := preload("res://src/enemies/hielo/cuerpo_hielo.gd") ## los hielos y las maderas del Hielo Prometido
 const MARJAL := "res://assets/regions/marjal/models/%s.glb"
 ## Los lugares del mundo abierto. `armar` elige el constructor por el tipo que viene en data/mundo.json (mundo.py los reparte
@@ -22,7 +23,8 @@ const GENTE := {&"valle": ["acechador", "bandolero", "bandolera", "fiera_monte",
 		"oso_escarchero", "langostino_pica", "alce_serrador"],
 	&"desierto_cristal": ["escarabajo_vidrio", "escarabajo_vidrio", "bandolero", "hechicero", "guardian", "vitralero", "alacran_sal",
 		"culebra_duna", "cernicalo_espejo", "soplador_hueco", "cangrejo_anfora", "diapason_eco", "basilisco_cuarzo",
-		"avispa_aljibe", "iguana_jarro", "lagarto_clepsidra", "mirlo_ocre", "escriba_duna"],
+		"avispa_aljibe", "iguana_jarro", "lagarto_clepsidra", "mirlo_ocre", "escriba_duna", "jerbo_balde", "fenec_teja", "hiena_escombro",
+		"suricata_nivel", "saltamontes_escuadra", "tero_estaca", "cardon_maceta"],
 	&"cumbres_eternas": ["quebrantahielo", "acechador_hielo", "guardian_hielo", "espectro_hielo", "hechicero_hielo", "cabra_cornisa", "liebre_sorda", "buho_nival",
 		"mula_canto", "ariete_escarabajo", "gato_tornillo", "quirquincho_canon", "gallo_diana"],
 	&"pantano_almas": ["jaulero", "sanguijuela_reina", "garza_hueso", "campanero_ahogado", "polilla_mortaja", "momio_turba", "cavaturba",
@@ -13050,3 +13052,1167 @@ func ce_pozos() -> void:
 	brillo(0, -3, 2.5, 2, 8)
 	marca("ce_hilo", "ce_hilo", "herramientas", "Soltá la cometa", 0, -3, "El hilo vuelve con un dibujo.")
 	zona_mision("ce_pozos", "Pozos de Vuelo", 17)
+
+# --- La Andariega (24–25, 17–18), Desierto de Cristal ---
+# Una ciudad que se muda: cada noche, cada vecino saca un ladrillo de atrás y lo pone adelante. Lo que quedó en el camino se cansó de esperar.
+
+func _pintar_an(mi: MeshInstance3D, color: String) -> MeshInstance3D:
+	mi.material_override = ANDARIEGA._material(color, ANDARIEGA.LUCES, ANDARIEGA.PINTURAS, "andariega_")
+	return mi
+
+func _caja_an(size: Vector3, color: String, at := Vector3.ZERO) -> MeshInstance3D:
+	var c := _pintar_an(kit.box(size, "madera_tabla", at), color)
+	if size.length() < 1.6: # la ciudad tiene cientos de piezas chicas: de lejos no se dibujan
+		c.visibility_range_end = 70.0
+	return c
+
+## Caja que además frena.
+func _bloque_an(obra: Node3D, size: Vector3, color: String, at := Vector3.ZERO) -> void:
+	obra.add_child(_caja_an(size, color, at), true)
+	obra.add_child(kit.solid(size, at), true)
+
+func _tubo_an(abajo: float, arriba: float, alto: float, color: String, at := Vector3.ZERO) -> MeshInstance3D:
+	return _pintar_an(kit.cylinder(abajo, arriba, alto, "madera_tabla", at, 14), color)
+
+## Tubo acostado a lo largo de X. `at` es su centro.
+func _rollo_an(r: float, largo: float, color: String, at: Vector3) -> MeshInstance3D:
+	var c := _tubo_an(r, r, largo, color, at + Vector3(largo * 0.5, 0, 0))
+	c.rotation.z = PI * 0.5
+	return c
+
+## Tapa redonda parada: va de `at` hacia +Z.
+func _tapa_an(r: float, grueso: float, color: String, at: Vector3) -> MeshInstance3D:
+	var c := _tubo_an(r, r, grueso, color, at)
+	c.rotation.x = PI * 0.5
+	return c
+
+## Pieza pintada y torcida: `at` es su centro.
+func _sesgo_an(obra: Node3D, size: Vector3, color: String, at: Vector3, gira: Vector3, choca := false) -> void:
+	_sesgo_pm(obra, size, "madera_tabla", at, gira, choca)
+	_pintar_an(obra.get_child(-1).get_child(0) as MeshInstance3D, color)
+
+## Palo, soga o cordel entre dos puntos.
+func _palo_an(obra: Node3D, a: Vector3, b: Vector3, grueso: float, color: String) -> void:
+	_soga_pm(obra, a, b, grueso)
+	_pintar_an(obra.get_child(-1) as MeshInstance3D, color)
+
+## Montón de arena, tierra o escombro, enterrado hasta la mitad.
+func _monton_an(dx: float, dz: float, w: float, alto: float, d: float, color := "arena", rumbo := 0.0) -> void:
+	_armazon_ao(_pintar_an(kit.boulder(Vector3(w, alto * 2.0, d), "paja", int(absf(dx * 7.0 + dz * 3.0))), color), dx, dz, rumbo, -0.05)
+
+## Cartel de tabla con dos patas. El texto mira a -Z.
+func _cartel_an(texto: String, size: Vector2, dx: float, dz: float, rumbo: float, color := "madera_azul", pixel := 0.0036) -> void:
+	var c := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		c.add_child(_caja_an(Vector3(0.12, size.y + 1.7, 0.12), "madera_osc", Vector3(s * (size.x * 0.5 - 0.2), -0.6, 0.08)), true)
+	c.add_child(_caja_an(Vector3(size.x, size.y, 0.08), color, Vector3(0, 1.0, 0)), true)
+	c.add_child(kit.solid(Vector3(size.x, size.y + 1.0, 0.24)), true)
+	_letra_pr(c, texto, Vector3(0, 1.0 + size.y * 0.5, -0.05), PI, pixel, Color("f6f0dc"))
+	_armazon_ao(c, dx, dz, rumbo)
+
+## Ladrillos apilados en trabas de a tres, una hilada para cada lado. `falta`: cuántos se llevaron de la última.
+func _pila_an(obra: Node3D, at: Vector3, rumbo: float, hiladas: int, falta := 0, color := "ladrillo") -> void:
+	var p_ := Node3D.new()
+	p_.position = at
+	p_.rotation.y = rumbo
+	for k in hiladas:
+		var f := Node3D.new()
+		f.position.y = k * 0.22
+		f.rotation.y = PI * 0.5 * (k % 2)
+		for i in 3:
+			if k == hiladas - 1 and i < falta:
+				continue
+			f.add_child(_caja_an(Vector3(0.96, 0.21, 0.29), color if (i + k) % 4 else "teja_osc", Vector3(0, 0, (i - 1) * 0.33)), true)
+		p_.add_child(f, true)
+	p_.add_child(kit.solid(Vector3(1.0, hiladas * 0.22, 1.0)), true)
+	obra.add_child(p_, true)
+
+## Carretilla de mudar casas: una rueda grande adelante y dos varas. Mira a -Z.
+func _carretilla_an(dx: float, dz: float, rumbo: float, carga := "") -> void:
+	var c := Node3D.new()
+	c.add_child(_pintar_an(_aro_pu(0.5, 0.09, "oro", Vector3(0, 0.5, -1.0), Vector3(0, 0, PI * 0.5)), "hierro"), true)
+	for k in 3:
+		_sesgo_an(c, Vector3(0.05, 0.96, 0.07), "madera_osc", Vector3(0, 0.5, -1.0), Vector3(k * PI / 3.0, 0, 0))
+	c.add_child(_rollo_an(0.06, 0.62, "hierro", Vector3(0, 0.5, -1.0)), true)
+	for s: float in [-1.0, 1.0]:
+		_palo_an(c, Vector3(s * 0.28, 0.5, -1.05), Vector3(s * 0.42, 0.78, 1.5), 0.08, "madera_vieja")
+		_palo_an(c, Vector3(s * 0.36, 0.62, 0.5), Vector3(s * 0.44, -0.1, 0.62), 0.08, "madera_osc")
+	c.add_child(_caja_an(Vector3(0.96, 0.07, 1.4), "madera_vieja", Vector3(0, 0.66, 0.0)), true)
+	for q: Array in [[Vector3(0.06, 0.3, 1.4), Vector3(-0.46, 0.7, 0)], [Vector3(0.06, 0.3, 1.4), Vector3(0.46, 0.7, 0)], [Vector3(0.96, 0.4, 0.06), Vector3(0, 0.7, -0.68)]]:
+		c.add_child(_caja_an(q[0], "madera_azul", q[1]), true)
+	if carga == "ladrillos":
+		_pila_an(c, Vector3(0, 0.72, 0.05), 0.0, 3, 1)
+	elif carga == "puerta":
+		_sesgo_an(c, Vector3(0.84, 1.9, 0.08), "madera_azul", Vector3(0, 1.3, 0.1), Vector3(0.95, 0, 0))
+	elif carga == "ventana":
+		_sesgo_an(c, Vector3(0.86, 0.9, 0.08), "cal", Vector3(0, 1.1, 0), Vector3(0.4, 0, 0))
+		_sesgo_an(c, Vector3(0.66, 0.7, 0.1), "azulejo", Vector3(0, 1.1, 0), Vector3(0.4, 0, 0))
+	elif carga == "planta":
+		c.add_child(_tubo_an(0.26, 0.36, 0.5, "cano", Vector3(0, 0.72, 0)), true)
+		c.add_child(_tubo_an(0.17, 0.14, 1.1, "cactus", Vector3(0, 1.2, 0)), true)
+	c.add_child(kit.solid(Vector3(1.0, 1.0, 2.0)), true)
+	_armazon_ao(c, dx, dz, rumbo)
+
+## Andamio de cañas de `pisos` pisos contra una pared: el largo va por X.
+func _andamio_an(dx: float, dz: float, rumbo: float, largo: float, pisos: int, escalera := true) -> void:
+	var a := Node3D.new()
+	for i in 3:
+		for s: float in [-1.0, 1.0]:
+			a.add_child(_tubo_an(0.06, 0.05, pisos * 1.7 + 1.3, "soga", Vector3((i - 1) * largo * 0.48, -0.5, s * 0.55)), true)
+	for k in pisos:
+		var y_ := (k + 1) * 1.7
+		for s: float in [-1.0, 1.0]:
+			a.add_child(_rollo_an(0.05, largo + 0.3, "soga", Vector3(0, y_ - 0.06, s * 0.55)), true)
+		for s: float in [-0.3, 0.25]:
+			a.add_child(_caja_an(Vector3(largo + 0.2 - 0.5 * (k % 2), 0.06, 0.5), "madera_vieja", Vector3(0.2 * (k % 2), y_, s)), true)
+	_palo_an(a, Vector3(-largo * 0.48, 0.1, -0.6), Vector3(largo * 0.48, pisos * 1.7, -0.6), 0.06, "soga")
+	if escalera:
+		for s: float in [-0.22, 0.22]:
+			_palo_an(a, Vector3(largo * 0.2 + s, -0.2, -1.4), Vector3(largo * 0.2 + s, 2.1, -0.6), 0.06, "madera_osc")
+		for k in 5:
+			a.add_child(_caja_an(Vector3(0.44, 0.05, 0.06), "madera_vieja", Vector3(largo * 0.2, 0.22 + k * 0.36, -1.27 + k * 0.13)), true)
+	a.add_child(kit.solid(Vector3(largo, 1.9, 1.1)), true)
+	_armazon_ao(a, dx, dz, rumbo)
+
+## Lienzo de muralla de `a` a `b`, un tramo por cada alto. Sigue el suelo de a escalones. Cero: ahí ya no queda pared.
+func _muralla_an(a: Vector2, b: Vector2, altos: Array, color := "adobe", almenas := true) -> void:
+	var n := altos.size()
+	var va := b - a
+	var largo := va.length() / n
+	for i in n:
+		var h: float = altos[i]
+		if h <= 0.0:
+			continue
+		var p0 := a.lerp(b, float(i) / n)
+		var p1 := a.lerp(b, float(i + 1) / n)
+		var c := a.lerp(b, (i + 0.5) / n)
+		var pie := minf(minf(_cota(p0.x, p0.y), _cota(p1.x, p1.y)), _cota(c.x, c.y)) - 0.9
+		var t := Node3D.new()
+		var g := 1.5 if h > 2.0 else 1.1
+		_bloque_an(t, Vector3(largo + 0.06, h + 0.9, g), color, Vector3.ZERO)
+		t.add_child(_caja_an(Vector3(largo + 0.02, 1.7, g + 0.34), "piedra", Vector3.ZERO), true)
+		if h > 2.6: # cada año puso su hilada, y se nota
+			t.add_child(_caja_an(Vector3(largo, 0.34, g + 0.07), "ladrillo" if i % 2 else "cal_vieja", Vector3(0, h * 0.5 + 0.4 * (i % 3), 0)), true)
+			t.add_child(_caja_an(Vector3(largo, 0.22, g + 0.07), "teja_osc" if i % 2 else "ladrillo", Vector3(0, h * 0.5 + 1.5, 0)), true)
+		if h > 4.4 and almenas:
+			t.add_child(_caja_an(Vector3(largo + 0.04, 0.2, g + 0.4), "cal_vieja", Vector3(0, h + 0.86, 0)), true)
+			for s: float in [-0.27, 0.27]:
+				t.add_child(_caja_an(Vector3(largo * 0.3, 0.85, g * 0.5), color, Vector3(s * largo, h + 1.04, 0)), true)
+		else: # la última hilada, sin terminar
+			for k in 3:
+				t.add_child(_caja_an(Vector3(largo * 0.2, 0.24, g * 0.7), "ladrillo" if k % 2 else color, Vector3((k - 1) * largo * 0.31, h + 0.88, 0.1 * (k - 1))), true)
+		_nivel_sn(t, c.x, c.y, pie, -va.angle())
+
+## Torre redonda de la muralla. `techo`: "tejas", "cupula" o "" si la están armando o desarmando.
+func _torreon_an(dx: float, dz: float, r: float, alto: float, techo: String, color := "adobe") -> void:
+	var pie := _cota(dx, dz)
+	for s: Vector2 in [Vector2(r, 0), Vector2(-r, 0), Vector2(0, r), Vector2(0, -r)]:
+		pie = minf(pie, _cota(dx + s.x, dz + s.y))
+	var t := Node3D.new()
+	t.add_child(_tubo_an(r * 1.12, r, alto + 0.9, color), true)
+	t.add_child(_tubo_an(r * 1.24, r * 1.16, 1.8, "piedra"), true)
+	for k in int(alto / 2.6):
+		t.add_child(_tubo_an(r * 1.09, r * 1.09, 0.26, "ladrillo" if k % 2 else "cal_vieja", Vector3(0, 2.6 + k * 2.2, 0)), true)
+	if techo == "tejas":
+		t.add_child(_tubo_an(r * 1.05, r * 1.28, 0.6, "cal_vieja", Vector3(0, alto + 0.6, 0)), true)
+		t.add_child(_tubo_an(r * 1.4, 0.06, r * 1.2, "teja", Vector3(0, alto + 1.2, 0)), true)
+	elif techo == "cupula":
+		t.add_child(_tubo_an(r * 1.05, r * 1.25, 0.6, "cal_vieja", Vector3(0, alto + 0.6, 0)), true)
+		for q: Array in [[1.0, 0.92, 0.0], [0.92, 0.7, 0.5], [0.7, 0.36, 1.0], [0.36, 0.05, 1.4]]:
+			t.add_child(_tubo_an(r * q[0], r * q[1], 0.54, "azulejo", Vector3(0, alto + 1.18 + q[2], 0)), true)
+		t.add_child(_tubo_an(0.05, 0.03, 0.9, "bronce", Vector3(0, alto + 3.0, 0)), true)
+	else:
+		for k in 5: # los dientes de la hilada a medio poner
+			var a := k * TAU / 5.0
+			t.add_child(_caja_an(Vector3(0.8, 0.3 + 0.24 * (k % 3), 0.5), "ladrillo", Vector3(cos(a) * r * 0.72, alto + 0.84, sin(a) * r * 0.72)), true)
+	if alto > 4.0:
+		for k in 3:
+			var a := k * TAU / 3.0 + 0.5
+			var ojo := _caja_an(Vector3(0.3, 1.0, 0.3), "hueco", Vector3(sin(a) * r * 0.96, alto - 1.4, cos(a) * r * 0.96))
+			ojo.rotation.y = a
+			t.add_child(ojo, true)
+	t.add_child(kit.solid(Vector3(r * 1.8, alto, r * 1.8)), true)
+	_nivel_sn(t, dx, dz, pie - 0.9)
+
+## Casa entera de la ciudad: paredes de ladrillos de muchos años, vigas que asoman y techo para vivir arriba. La puerta mira a -Z.
+## `vanos`: ["puerta", x, 0] o ["ventana", x, alto]; `remate`: "cupula", "viento", "tejas" o "ropa".
+func _casa_an(w: float, d: float, alto: float, color: String, remate: String, vanos: Array, dx: float, dz: float, rumbo: float) -> void:
+	var casa := Node3D.new()
+	_bloque_an(casa, Vector3(w + 0.3, 1.5, d + 0.3), "piedra", Vector3(0, -1.2, 0))
+	_bloque_an(casa, Vector3(w, alto, d), color, Vector3(0, 0.3, 0))
+	casa.add_child(_caja_an(Vector3(w + 0.06, 0.24, d + 0.06), "ladrillo", Vector3(0, 0.3 + alto * 0.72, 0)), true)
+	casa.add_child(_caja_an(Vector3(w + 0.06, 0.14, d + 0.06), "teja_osc", Vector3(0, 0.3 + alto * 0.14, 0)), true)
+	var y0 := 0.3 + alto
+	var z_ := -d * 0.5
+	for i in 4:
+		casa.add_child(_caja_an(Vector3(0.17, 0.17, d + 0.9), "madera_osc", Vector3(-w * 0.375 + i * w * 0.25, y0 - 0.42, 0)), true)
+	if remate == "tejas":
+		casa.add_child(_pintar_an(kit.gable(w, d, 1.7, "madera_tabla", Vector3(0, y0 - 0.02, 0)), color), true)
+		var falda := Vector2(d * 0.5 + 0.5, 1.7 * (d * 0.5 + 0.5) / (d * 0.5))
+		for s: float in [-1.0, 1.0]:
+			_sesgo_an(casa, Vector3(w + 0.8, 0.16, falda.length()), "teja", Vector3(0, y0 + 1.78 - falda.y * 0.5, s * falda.x * 0.5), Vector3(s * falda.angle(), 0, 0))
+	else:
+		for s: float in [-1.0, 1.0]: # el pretil
+			casa.add_child(_caja_an(Vector3(w + 0.1, 0.6, 0.26), color, Vector3(0, y0, s * (d * 0.5 - 0.1))), true)
+			casa.add_child(_caja_an(Vector3(0.26, 0.6, d - 0.3), color, Vector3(s * (w * 0.5 - 0.1), y0, 0)), true)
+			casa.add_child(_caja_an(Vector3(w + 0.24, 0.1, 0.4), "cal", Vector3(0, y0 + 0.58, s * (d * 0.5 - 0.1))), true)
+		casa.add_child(_caja_an(Vector3(w - 0.4, 0.08, d - 0.4), "barro_seco", Vector3(0, y0 - 0.01, 0)), true)
+	if remate == "cupula":
+		var r := minf(w, d) * 0.34
+		casa.add_child(_tubo_an(r * 1.1, r * 1.06, 0.8, "cal", Vector3(0, y0, 0)), true)
+		for q: Array in [[1.0, 0.93, 0.0], [0.93, 0.74, 0.3], [0.74, 0.44, 0.56], [0.44, 0.06, 0.78]]:
+			casa.add_child(_tubo_an(r * q[0], r * q[1], r * 0.32, "cal_vieja" if q[2] < 0.5 else "cal", Vector3(0, y0 + 0.78 + q[2] * r, 0)), true)
+		casa.add_child(_tubo_an(0.05, 0.03, 0.6, "bronce", Vector3(0, y0 + 0.74 + r * 1.08, 0)), true)
+	elif remate == "viento": # torre que caza el aire de arriba y lo baja a la cocina
+		var q := Vector3(w * 0.24, y0, d * 0.2)
+		_bloque_an(casa, Vector3(1.7, 3.2, 1.7), color, q)
+		for s: float in [-1.0, 1.0]:
+			for k: float in [-0.42, 0.0, 0.42]:
+				casa.add_child(_caja_an(Vector3(0.24, 1.3, 0.1), "hueco", q + Vector3(k, 1.6, s * 0.83)), true)
+				casa.add_child(_caja_an(Vector3(0.1, 1.3, 0.24), "hueco", q + Vector3(s * 0.83, 1.6, k)), true)
+		casa.add_child(_caja_an(Vector3(2.0, 0.2, 2.0), "cal", q + Vector3(0, 3.18, 0)), true)
+		casa.add_child(_rollo_an(0.05, 2.5, "madera_osc", q + Vector3(0, 1.3, 0)), true)
+	elif remate == "ropa":
+		for s: float in [-1.0, 1.0]:
+			casa.add_child(_tubo_an(0.06, 0.05, 2.0, "madera_osc", Vector3(s * w * 0.34, y0, 0.3)), true)
+		_palo_an(casa, Vector3(-w * 0.34, y0 + 1.9, 0.3), Vector3(w * 0.34, y0 + 1.9, 0.3), 0.03, "hilo")
+		for i in 4:
+			_sesgo_an(casa, Vector3(w * 0.13, 0.9 - 0.2 * (i % 2), 0.03), ["lienzo", "tela_roja", "indigo", "tela_flor"][i], Vector3((i - 1.5) * w * 0.155, y0 + 1.46 + 0.1 * (i % 2), 0.3), Vector3(0.12 * (i % 2), 0, 0))
+	for v: Array in vanos:
+		if v[0] == "puerta":
+			casa.add_child(_caja_an(Vector3(1.6, 2.0, 0.24), "cal", Vector3(v[1], 0.3, z_ - 0.04)), true)
+			casa.add_child(_tapa_an(0.8, 0.22, "cal", Vector3(v[1], 2.3, z_ - 0.15)), true)
+			casa.add_child(_caja_an(Vector3(1.14, 1.96, 0.1), "madera_azul", Vector3(v[1], 0.3, z_ - 0.17)), true)
+			casa.add_child(_tapa_an(0.57, 0.08, "madera_osc", Vector3(v[1], 2.28, z_ - 0.21)), true)
+			casa.add_child(_tubo_an(0.05, 0.05, 0.12, "bronce", Vector3(v[1] + 0.38, 1.2, z_ - 0.25)), true)
+			_bloque_an(casa, Vector3(1.8, 0.7, 0.8), "ladrillo", Vector3(v[1], -0.53, z_ - 0.45))
+		else:
+			var y_: float = v[2]
+			casa.add_child(_caja_an(Vector3(1.1, 1.3, 0.2), "cal", Vector3(v[1], y_, z_ - 0.03)), true)
+			casa.add_child(_caja_pr(Vector3(0.8, 1.0, 0.08), "ventana", Vector3(v[1], y_ + 0.15, z_ - 0.12)), true)
+			for k in 2:
+				casa.add_child(_caja_an(Vector3(0.05, 1.0, 0.05), "madera_osc", Vector3(v[1] - 0.14 + k * 0.28, y_ + 0.15, z_ - 0.18)), true)
+			for s: float in [-1.0, 1.0]:
+				casa.add_child(_caja_an(Vector3(0.4, 1.1, 0.07), "madera_azul", Vector3(v[1] + s * 0.76, y_ + 0.1, z_ - 0.05)), true)
+	_armazon_ao(casa, dx, dz, rumbo)
+	_sin_pasto(dx, dz, maxf(w, d) * 0.5 + 0.5)
+
+## Casa a medias: la están poniendo o se la están llevando. `h`: alto de [frente izquierdo, frente derecho, fondo, izquierda, derecha].
+## El hueco de la puerta mide siempre lo mismo, vara y cuarta: ahí se reconoce la mano de la ciudad.
+func _media_an(w: float, d: float, h: Array, color: String, dentro: String, dx: float, dz: float, rumbo: float) -> void:
+	var c := Node3D.new()
+	_bloque_an(c, Vector3(w + 0.3, 1.0, d + 0.3), "piedra", Vector3(0, -0.92, 0))
+	c.add_child(_caja_an(Vector3(w - 0.4, 0.04, d - 0.4), "barro_seco", Vector3(0, 0.07, 0)), true)
+	var pano_ := (w - 1.3) * 0.5
+	for q: Array in [[Vector3(pano_, h[0], 0.4), Vector3(-0.65 - pano_ * 0.5, 0.06, -d * 0.5 + 0.2)], [Vector3(pano_, h[1], 0.4), Vector3(0.65 + pano_ * 0.5, 0.06, -d * 0.5 + 0.2)],
+			[Vector3(w, h[2], 0.4), Vector3(0, 0.06, d * 0.5 - 0.2)], [Vector3(0.4, h[3], d - 0.8), Vector3(-w * 0.5 + 0.2, 0.06, 0)], [Vector3(0.4, h[4], d - 0.8), Vector3(w * 0.5 - 0.2, 0.06, 0)]]:
+		var s: Vector3 = q[0]
+		var en: Vector3 = q[1]
+		if s.y <= 0.0:
+			continue
+		_bloque_an(c, s, color, en)
+		var fino := s.x < s.z # las dos paredes de los costados
+		for k in 2: # dientes de la hilada
+			var corre := (k - 0.5) * (s.z if fino else s.x) * 0.5
+			c.add_child(_caja_an(Vector3(0.36 if fino else s.x * 0.3, 0.22, s.z * 0.3 if fino else 0.36), "ladrillo", en + Vector3(0.0 if fino else corre, s.y - 0.02, corre if fino else 0.0)), true)
+		if s.y > 1.4 and dentro != "": # el color que tenía la pieza, ahora a la vista
+			var hacia := Vector3(signf(-en.x) * 0.2 if fino else 0.0, 0.1, 0.0 if fino else signf(-en.z) * 0.2)
+			c.add_child(_caja_an(Vector3(0.05 if fino else s.x - 0.5, s.y - 0.5, s.z - 0.3 if fino else 0.05), dentro, en + hacia), true)
+	_armazon_ao(c, dx, dz, rumbo)
+	_sin_pasto(dx, dz, maxf(w, d) * 0.5)
+
+## Calle de baldosas largas, apenas levantadas: se notan las que ya mudaron.
+func _calle_an(puntos: Array, ancho := 2.6, salta := 0) -> void:
+	for j in puntos.size() - 1:
+		var a: Vector2 = puntos[j]
+		var b: Vector2 = puntos[j + 1]
+		var n := int(a.distance_to(b) / 2.3)
+		for i in n:
+			if salta > 0 and i % salta == salta - 1:
+				continue
+			var q := a.lerp(b, (i + 0.5) / n)
+			_armazon_ao(_caja_an(Vector3(2.16, 0.5, ancho - 0.3 * (i % 2)), "ladrillo" if i % 3 else "cal_vieja"), q.x, q.y, -(b - a).angle(), -0.43)
+
+## Puesto con toldo. Mira a -Z.
+func _puesto_an(dx: float, dz: float, rumbo: float, tela: String, cosas: Array) -> void:
+	var p_ := Node3D.new()
+	_bloque_an(p_, Vector3(2.8, 1.3, 0.9), "adobe", Vector3(0, -0.4, 0))
+	p_.add_child(_caja_an(Vector3(3.0, 0.08, 1.1), "madera_vieja", Vector3(0, 0.88, 0)), true)
+	for i in cosas.size():
+		p_.add_child(_tubo_an(0.2, 0.26, 0.22 + 0.1 * (i % 2), cosas[i], Vector3(-1.1 + i * 2.2 / maxf(cosas.size() - 1, 1), 0.95, 0)), true)
+	for s: float in [-1.0, 1.0]:
+		p_.add_child(_tubo_an(0.06, 0.05, 2.9, "madera_osc", Vector3(s * 1.45, -0.4, -1.1)), true)
+		p_.add_child(_tubo_an(0.06, 0.05, 3.3, "madera_osc", Vector3(s * 1.45, -0.4, 0.8)), true)
+	for i in 5:
+		_sesgo_an(p_, Vector3(0.64, 0.05, 2.5), tela if i % 2 == 0 else "lienzo", Vector3(-1.28 + i * 0.64, 2.68, -0.15), Vector3(-0.21, 0, 0))
+	_armazon_ao(p_, dx, dz, rumbo)
+
+func an_ciudad() -> void:
+	giro = -0.5
+	# La ciudad camina hacia -Z. Adelante la muralla crece, en el medio está entera, y atrás ya se la llevaron.
+	for q: Vector2 in [Vector2(0, 0), Vector2(0, -17), Vector2(0, -32), Vector2(0, 18), Vector2(0, 33), Vector2(-24, 0), Vector2(24, 0), Vector2(0, -50)]:
+		_sin_pasto(q.x, q.y, 9.0)
+	_muralla_an(Vector2(-30, -34), Vector2(-14, -43), [4.0, 3.2, 2.6], "ladrillo", false)
+	_muralla_an(Vector2(-14, -43), Vector2(-4.4, -43.6), [1.9, 1.3], "ladrillo", false)
+	_muralla_an(Vector2(4.4, -43.6), Vector2(14, -44), [0.9, 0.6], "ladrillo", false)
+	_muralla_an(Vector2(14, -44), Vector2(31, -33), [1.2, 2.2, 3.4], "ladrillo", false)
+	_muralla_an(Vector2(31, -33), Vector2(39, -14), [4.6, 5.2, 5.2], "adobe")
+	_muralla_an(Vector2(39, -14), Vector2(39, 10), [5.4, 5.4, 5.4, 5.4], "adobe")
+	_muralla_an(Vector2(39, 10), Vector2(31, 30), [5.4, 5.0, 4.2, 3.4], "barro_seco")
+	_muralla_an(Vector2(31, 30), Vector2(14, 42), [2.6, 1.6, 0.8, 0.0], "barro_seco", false)
+	_muralla_an(Vector2(-14, 43), Vector2(-31, 30), [0.0, 0.7, 1.8, 2.9], "barro_seco", false)
+	_muralla_an(Vector2(-31, 30), Vector2(-39, 10), [3.6, 4.6, 5.2, 5.4], "barro_seco")
+	_muralla_an(Vector2(-39, 10), Vector2(-38, -15), [5.4, 5.4, 5.4, 5.4], "adobe")
+	_muralla_an(Vector2(-38, -15), Vector2(-30, -34), [5.2, 5.0, 4.6], "adobe")
+	for q: Array in [[-38.0, -15.0, 2.6, 8.6, "tejas", "adobe"], [39.0, 10.0, 2.8, 8.0, "cupula", "adobe"], [39.0, -14.0, 1.7, 6.6, "tejas", "adobe"], [-39.0, 10.0, 1.7, 6.4, "tejas", "adobe"],
+			[-30.0, -34.0, 1.6, 4.6, "", "ladrillo"], [31.0, -33.0, 2.8, 5.8, "", "ladrillo"], [31.0, 30.0, 2.4, 3.4, "", "barro_seco"], [-31.0, 30.0, 1.7, 3.8, "", "barro_seco"],
+			[-14.0, -43.0, 1.3, 2.4, "", "ladrillo"], [14.0, -44.0, 1.2, 1.2, "", "ladrillo"]]:
+		_torreon_an(q[0], q[1], q[2], q[3], q[4], q[5])
+	# La Puerta de Mañana: dos jambas con andamio, y el arco esperando en el piso, numerado.
+	var maniana := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		_bloque_an(maniana, Vector3(1.9, 4.8 + s * 0.7, 1.9), "ladrillo", Vector3(s * 3.4, -0.9, 0))
+		maniana.add_child(_caja_an(Vector3(2.1, 0.3, 2.1), "cal", Vector3(s * 3.4, 2.4, 0)), true)
+	_palo_an(maniana, Vector3(-4.6, 4.0, 0.9), Vector3(4.6, 4.2, 0.9), 0.16, "madera_osc")
+	_palo_an(maniana, Vector3(0, 4.05, 0.9), Vector3(0, 2.2, 0.9), 0.05, "soga")
+	_sesgo_an(maniana, Vector3(0.9, 0.5, 0.7), "cal", Vector3(0, 2.0, 0.9), Vector3(0.1, 0.4, 0.1))
+	_armazon_ao(maniana, 0, -43.8)
+	_andamio_an(-3.6, -41.6, PI, 3.2, 2)
+	for i in 5:
+		_monton_an(5.0 + i * 1.3, -39.0 + 0.4 * (i % 2), 1.2, 0.4, 0.8, "cal", i * 0.7)
+	_cartel_an("PUERTA DE MAÑANA\n(EN OBRA DESDE SIEMPRE)", Vector2(3.6, 0.9), 6.6, -36.6, RegionKit.face(6.6, -36.6, 0, -28), "indigo", 0.0036)
+	marca("punta_cordel", "punta_cordel", "obra", "Atar la punta del cordel", 1.6, -42.0, "El nudo queda firme. Del otro lado, en la plaza, alguien tira una vez, para saludar.")
+	# La zanja de la hilada nueva, afuera: a un palmo apareció una pared que ya estaba.
+	for i in 6:
+		_monton_an(-9.0 + i * 3.6, -48.4 - 0.5 * (i % 2), 3.6, 0.55 + 0.15 * (i % 3), 1.5, "barro_mojado" if i % 2 else "arena")
+	var i_c := 0
+	for q: Array in [[-6.4, "Un cimiento viejo, justo abajo del nuevo. Encajan como dos manos."], [0.4, "El hueco de una puerta: vara y cuarta. Acá nadie más hace las puertas de vara y cuarta."], [7.0, "En la cal vieja hay una marca de pulgar. Los albañiles de La Andariega firman así."]]:
+		i_c += 1
+		var ci := Node3D.new()
+		_bloque_an(ci, Vector3(4.6, 1.0, 0.9), "piedra", Vector3(0, -0.72, 0))
+		for k in 4:
+			if k != i_c:
+				ci.add_child(_caja_an(Vector3(0.9, 0.2, 0.6), "teja_osc" if k % 2 else "barro_seco", Vector3(-1.6 + k * 1.05, 0.27, 0.06 * k)), true)
+		_armazon_ao(ci, q[0], -51.6, 0.04 * i_c)
+		marca("cimiento_viejo_%d" % i_c, "cimiento_viejo", "obra", "Limpiar el cimiento viejo", q[0], -53.2, q[1])
+	# El taller de la alarifa: la mesa con el plano de la ciudad entera, bajo una lona, pegado a la obra.
+	var taller := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		for k: float in [-1.0, 1.0]:
+			taller.add_child(_tubo_an(0.08, 0.06, 3.2 + 0.3 * k, "madera_osc", Vector3(s * 2.3, -0.4, k * 1.7)), true)
+	_sesgo_an(taller, Vector3(5.2, 0.06, 4.1), "tela_roja", Vector3(0, 2.8, 0), Vector3(-0.17, 0, 0))
+	taller.add_child(_caja_an(Vector3(2.8, 0.1, 1.5), "regla_madera", Vector3(0, 0.86, 0)), true)
+	for s: float in [-1.0, 1.0]:
+		taller.add_child(_caja_an(Vector3(0.12, 1.0, 1.2), "madera_osc", Vector3(s * 1.1, -0.12, 0)), true)
+	taller.add_child(_caja_an(Vector3(2.3, 0.02, 1.2), "lienzo", Vector3(0, 0.96, 0)), true)
+	for i in 9: # el plano, en maqueta: se corre todas las noches un dedo
+		taller.add_child(_caja_an(Vector3(0.18, 0.1 + 0.05 * (i % 3), 0.16), ["ladrillo", "adobe", "cal"][i % 3], Vector3(-0.8 + 0.4 * (i % 5), 0.97, -0.3 + 0.5 * int(i / 5.0))), true)
+	_palo_an(taller, Vector3(-1.1, 1.02, 0.1), Vector3(1.1, 1.02, 0.1), 0.02, "tela_roja")
+	taller.add_child(kit.solid(Vector3(2.8, 0.96, 1.5)), true)
+	_armazon_ao(taller, -9.4, -36.4, 0.3)
+	marca("hilada_nueva", "hilada_nueva", "obra", "Poner los ladrillos en la hilada nueva", 9.4, -41.4, "Los cinco calzan sin mezcla. Cada uno recuerda al de al lado.")
+	# Calles: la Larga cruza de puerta a puerta y conserva el nombre aunque ya no quede una baldosa de las primeras.
+	_calle_an([Vector2(0, -42), Vector2(-1.6, -28), Vector2(0, -11.4)], 3.0)
+	_calle_an([Vector2(0, 11.4), Vector2(1.8, 26)], 3.0)
+	_calle_an([Vector2(1.8, 26), Vector2(0, 42)], 3.0, 2)
+	_calle_an([Vector2(-11.4, 0), Vector2(-36, 0)], 2.4)
+	_calle_an([Vector2(11.4, 0), Vector2(36, 0)], 2.4)
+	# La plaza: el Carretel, con doscientos once años de cordel. La punta sale por arriba de la Puerta de Mañana.
+	var plaza := Node3D.new()
+	for q: Array in [[11.4, "ladrillo", 0.06], [8.2, "cal_vieja", 0.09], [4.6, "azulejo", 0.12]]:
+		plaza.add_child(_tubo_an(q[0], q[0], 0.7, q[1], Vector3(0, q[2] - 0.7, 0)), true)
+	for i in 2:
+		var tapa := kit.solid(Vector3(16.4, 0.7, 16.4), Vector3(0, -0.6, 0))
+		tapa.rotation.y = i * PI * 0.25
+		plaza.add_child(tapa, true)
+	for i in 12: # las doce varas del reloj de sol
+		var a := i * TAU / 12.0
+		var ra := _caja_an(Vector3(0.24, 0.05, 1.6), "teja_osc", Vector3(sin(a) * 6.6, 0.07, cos(a) * 6.6))
+		ra.rotation.y = a
+		plaza.add_child(ra, true)
+	_armazon_ao(plaza, 0, 0)
+	var carretel := Node3D.new()
+	_bloque_an(carretel, Vector3(4.4, 0.5, 2.6), "piedra", Vector3(0, 0.0, 0))
+	for s: float in [-1.0, 1.0]:
+		_palo_an(carretel, Vector3(s * 1.9, 0.4, 1.0), Vector3(s * 1.9, 2.5, 0), 0.26, "madera_osc")
+		_palo_an(carretel, Vector3(s * 1.9, 0.4, -1.0), Vector3(s * 1.9, 2.5, 0), 0.26, "madera_osc")
+		carretel.add_child(_rollo_an(1.75, 0.18, "madera_azul", Vector3(s * 1.45, 2.4, 0)), true)
+		carretel.add_child(_rollo_an(0.5, 0.26, "bronce", Vector3(s * 1.5, 2.4, 0)), true)
+	carretel.add_child(_rollo_an(0.16, 4.6, "hierro", Vector3(0, 2.4, 0)), true)
+	for k in 4:
+		carretel.add_child(_rollo_an(1.42 - 0.05 * (k % 2), 0.7, "soga" if k % 2 else "hilo", Vector3(-1.05 + k * 0.7, 2.4, 0)), true)
+	_palo_an(carretel, Vector3(2.3, 2.4, 0), Vector3(2.3, 1.6, 0.4), 0.14, "hierro")
+	carretel.add_child(_rollo_an(0.08, 0.6, "madera_vieja", Vector3(2.6, 1.6, 0.4)), true)
+	carretel.add_child(kit.solid(Vector3(3.4, 3.6, 3.0)), true)
+	_armazon_ao(carretel, 0, 0, 0.0, 0.08)
+	var cordel := Node3D.new()
+	var alto_c := [3.7, 6.2, 6.4, 6.0]
+	var va_c := [Vector2(0, -0.4), Vector2(3.0, -13), Vector2(1.4, -28), Vector2(3.4, -42.6)]
+	for i in 3:
+		var a: Vector2 = va_c[i]
+		var b: Vector2 = va_c[i + 1]
+		_palo_an(cordel, Vector3(a.x, alto_c[i], a.y), Vector3(b.x, alto_c[i + 1], b.y), 0.05, "tela_roja")
+		if i < 2:
+			cordel.add_child(_tubo_an(0.13, 0.08, alto_c[i + 1] + 1.0, "madera_osc", Vector3(b.x, -0.8, b.y)), true)
+			cordel.add_child(kit.solid(Vector3(0.3, 3.0, 0.3), Vector3(b.x, 0, b.y)), true)
+	cordel.add_child(_tubo_an(0.08, 0.06, 2.8, "madera_osc", Vector3(3.4, 3.3, -42.6)), true)
+	_armazon_ao(cordel, 0, 0)
+	marca("carretel", "carretel", "obra", "Mirar el cordel del carretel", -3.4, 1.8, "En la cara de adentro, donde nadie mira, el cordel está gastado siempre del mismo lado. Un cordel que va derecho se gasta parejo.", 0.1)
+	# El aljibe rodante y los puestos del mercado: acá hasta el agua viaja.
+	var aljibe := Node3D.new()
+	aljibe.add_child(_rollo_an(0.95, 3.0, "madera_vieja", Vector3(0, 1.7, 0)), true)
+	for k: float in [-1.1, 0.0, 1.1]:
+		aljibe.add_child(_rollo_an(0.99, 0.12, "hierro", Vector3(k, 1.7, 0)), true)
+	aljibe.add_child(_caja_an(Vector3(2.9, 0.18, 1.2), "madera_osc", Vector3(0, 0.66, 0)), true)
+	for s: float in [-1.0, 1.0]:
+		for k: float in [-1.0, 1.0]:
+			aljibe.add_child(_tapa_an(0.62, 0.14, "madera_azul", Vector3(s * 0.95, 0.6, k * 0.72 - 0.07)), true)
+	aljibe.add_child(_tubo_an(0.07, 0.07, 0.4, "bronce", Vector3(1.62, 1.0, 0)), true)
+	aljibe.add_child(_caja_an(Vector3(0.24, 0.1, 0.1), "bronce", Vector3(1.55, 1.34, 0)), true)
+	aljibe.add_child(kit.solid(Vector3(3.2, 2.6, 1.7)), true)
+	_armazon_ao(aljibe, 8.4, -6.0, 0.7, 0.04)
+	_puesto_an(-8.2, -6.6, RegionKit.face(-8.2, -6.6, 0, 0), "tela_roja", ["cano", "vidrio_verde", "cano", "flor"])
+	_puesto_an(-8.6, 6.6, RegionKit.face(-8.6, 6.6, 0, 0), "indigo", ["paja", "teja_viva", "paja", "verde"])
+	_puesto_an(8.4, 7.0, RegionKit.face(8.4, 7.0, 0, 0), "tela_flor", ["bronce", "cal", "bronce", "cal"])
+	# El medio: las casas enteras.
+	_casa_an(7.0, 6.0, 4.4, "adobe", "cupula", [["puerta", 0.0, 0], ["ventana", -2.4, 1.6], ["ventana", 2.4, 1.6]], -17.4, -9.2, RegionKit.face(-17.4, -9.2, 0, -2))
+	_casa_an(6.4, 6.0, 3.4, "rosado", "tejas", [["puerta", -1.5, 0], ["ventana", 1.5, 1.4]], -18.0, 9.8, RegionKit.face(-18.0, 9.8, -2, 0))
+	_casa_an(6.2, 6.8, 6.6, "cal", "viento", [["puerta", 1.4, 0], ["ventana", -1.6, 1.5], ["ventana", -1.6, 4.4], ["ventana", 1.4, 4.4]], 17.6, -10.0, RegionKit.face(17.6, -10.0, 2, 0))
+	_casa_an(7.4, 5.6, 4.0, "barro_seco", "ropa", [["ventana", -2.6, 1.5], ["puerta", 0.0, 0], ["ventana", 2.6, 1.5]], 18.0, 9.6, RegionKit.face(18.0, 9.6, 0, 2))
+	_casa_an(5.6, 6.0, 6.0, "adobe", "ropa", [["puerta", 0.0, 0], ["ventana", -1.3, 3.9], ["ventana", 1.3, 3.9]], -29.6, -7.2, PI)
+	_casa_an(6.0, 5.6, 3.6, "cal_vieja", "viento", [["puerta", -1.4, 0], ["ventana", 1.4, 1.4]], -29.8, 6.8, 0.0)
+	_casa_an(5.8, 5.8, 3.4, "rosado", "cupula", [["puerta", 1.3, 0], ["ventana", -1.4, 1.4]], 29.6, -7.0, PI)
+	_casa_an(6.0, 6.2, 5.6, "adobe", "tejas", [["puerta", 0.0, 0], ["ventana", -1.5, 3.6], ["ventana", 1.5, 3.6]], 30.0, 7.2, 0.0)
+	# El Barrio de Adelante: casas que están llegando.
+	_casa_an(5.4, 5.2, 3.2, "ladrillo", "ropa", [["puerta", -1.2, 0], ["ventana", 1.2, 1.3]], -9.8, -21.0, RegionKit.face(-9.8, -21.0, 0, -20))
+	_media_an(5.6, 5.0, [2.4, 1.9, 2.9, 2.9, 2.2], "ladrillo", "", 9.6, -20.6, RegionKit.face(9.6, -20.6, 0, -20))
+	_media_an(6.0, 5.4, [1.3, 0.8, 1.6, 1.9, 1.1], "ladrillo", "", -21.0, -24.0, RegionKit.face(-21.0, -24.0, -10, -28))
+	_media_an(6.4, 5.4, [0.4, 0.2, 0.6, 0.4, 0.2], "ladrillo", "", 20.6, -25.0, RegionKit.face(20.6, -25.0, 8, -28))
+	_andamio_an(12.6, -24.0, 2.0, 3.6, 2, false)
+	_andamio_an(-21.6, -20.2, 0.3, 4.0, 1, false)
+	# El Barrio de Atrás: casas que se están yendo. La de la cama hecha se va hoy.
+	_media_an(6.2, 5.6, [0.6, 2.6, 3.6, 2.9, 1.4], "barro_seco", "indigo", -11.4, 20.4, RegionKit.face(-11.4, 20.4, 0, 18))
+	_media_an(6.0, 5.4, [3.4, 3.4, 0.4, 1.4, 1.0], "adobe", "rosado", 12.6, 21.4, RegionKit.face(12.6, 21.4, 0, 20))
+	_media_an(5.6, 5.2, [0.2, 0.0, 1.8, 0.8, 0.0], "barro_seco", "cal", -21.8, 22.0, RegionKit.face(-21.8, 22.0, -12, 28))
+	_media_an(5.4, 5.0, [0.2, 0.3, 0.0, 0.2, 0.4], "barro_seco", "", 21.6, 23.6, RegionKit.face(21.6, 23.6, 10, 28))
+	_media_an(5.6, 5.0, [0.0, 0.2, 0.3, 0.0, 0.2], "barro_seco", "", -9.6, 33.0, RegionKit.face(-9.6, 33.0, 0, 33))
+	var r_a := RegionKit.face(-9.6, 33.0, 0, 33)
+	var cama := _dentro_ao(-9.6, 33.0, r_a, 1.3, 0.9)
+	pon("cama", cama.x, cama.y, r_a, 1.0, 0.1)
+	var ropero := _dentro_ao(-9.6, 33.0, r_a, -1.6, 1.5)
+	pon("estanteria", ropero.x, ropero.y, r_a, 0.9, 0.1)
+	var mesa := _dentro_ao(-21.8, 22.0, RegionKit.face(-21.8, 22.0, -12, 28), 0.6, 0.6)
+	pon("mesa", mesa.x, mesa.y, 0.6, 0.9, 0.1)
+	# Una puerta sola, con su marco: es lo último que se muda, por si alguien vuelve de noche.
+	var sola := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		_bloque_an(sola, Vector3(0.34, 2.9, 0.5), "cal", Vector3(s * 0.82, -0.6, 0))
+	sola.add_child(_caja_an(Vector3(2.1, 0.34, 0.54), "cal", Vector3(0, 2.28, 0)), true)
+	_sesgo_an(sola, Vector3(1.26, 2.2, 0.08), "madera_azul", Vector3(-0.3, 1.18, 0.5), Vector3(0, -0.9, 0))
+	sola.add_child(_caja_an(Vector3(1.8, 0.5, 0.9), "ladrillo", Vector3(0, -0.42, 0)), true)
+	_letra_pr(sola, "14 ½", Vector3(0, 2.45, -0.29), PI, 0.003, Color("2c3f8c"))
+	_armazon_ao(sola, 9.4, 32.6, RegionKit.face(9.4, 32.6, 0, 30))
+	# La Puerta de Ayer: el arco entero, sin una sola pared al lado.
+	var ayer := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		_bloque_an(ayer, Vector3(2.0, 6.0, 2.0), "barro_seco", Vector3(s * 3.6, -0.9, 0))
+		ayer.add_child(_caja_an(Vector3(2.3, 0.3, 2.3), "cal_vieja", Vector3(s * 3.6, 3.2, 0)), true)
+		_sesgo_an(ayer, Vector3(2.2, 0.8, 1.8), "ladrillo", Vector3(s * 2.0, 5.0, 0), Vector3(0, 0, s * -0.7), true)
+	ayer.add_child(_caja_an(Vector3(3.2, 0.9, 1.9), "cal", Vector3(0, 5.1, 0)), true)
+	ayer.add_child(kit.solid(Vector3(3.2, 0.9, 1.9), Vector3(0, 5.1, 0)), true)
+	_letra_pr(ayer, "PUERTA DE AYER", Vector3(0, 5.55, 0.97), 0.0, 0.0044, Color("6c4428"))
+	_letra_pr(ayer, "NO SE OLVIDE NADA", Vector3(0, 5.55, -0.97), PI, 0.0038, Color("6c4428"))
+	_armazon_ao(ayer, 0, 42.6)
+	# La fila de carretillas de la cuadrilla.
+	_carretilla_an(5.8, 27.4, 0.2, "ladrillos")
+	_carretilla_an(4.6, 34.8, -0.3, "puerta")
+	_carretilla_an(-4.4, 27.4, 0.4, "ventana")
+	_carretilla_an(-3.8, 38.4, 0.0, "planta")
+	_carretilla_an(-5.8, -14.8, -0.2, "ladrillos")
+	for q: Array in [[7.8, 25.2, 0.2, 5, 1], [16.4, 28.6, 0.7, 4, 0], [-16.0, 27.4, 1.1, 3, 2], [-5.6, -30.6, 0.4, 6, 0], [4.8, -31.4, 0.9, 5, 2], [12.4, -36.0, 0.2, 7, 1], [17.0, -32.2, 1.2, 4, 0]]:
+		var pila := Node3D.new()
+		_pila_an(pila, Vector3(0, -0.12, 0), 0.0, q[3], q[4], "ladrillo" if q[1] < 0.0 else "barro_seco")
+		_armazon_ao(pila, q[0], q[1], q[2])
+	_cartel_an("BARRIO DE ATRÁS\nHOY: CASAS 9 A 14 ½", Vector2(3.2, 0.9), -5.4, 14.6, RegionKit.face(-5.4, 14.6, 0, 4), "teja_osc", 0.0036)
+	_cartel_an("BARRIO DE ADELANTE\nBIENVENIDOS A MAÑANA", Vector2(3.4, 0.9), 5.4, -14.6, RegionKit.face(5.4, -14.6, 0, -4), "indigo", 0.0034)
+	pon("tablon_misiones", -4.4, -12.6, RegionKit.face(-4.4, -12.6, 0, 0))
+	pon("banco_carpintero", -14.0, -33.4, 0.5)
+	pon("silla", 4.8, 3.6, RegionKit.face(4.8, 3.6, 0, 0) + PI, 0.95, 0.1)
+	pon("barril", 9.8, -8.8, 0.4, 0.9)
+	fogata(-1.6, 30.2)
+	humo(-1.6, 30.2, 0.6, 14, 0.5)
+	for q: Array in [[-3.6, -9.8], [3.8, 9.6], [-11.8, -2.2], [12.0, 2.4], [-23.6, 2.0], [23.8, -2.0], [-3.8, -24.6], [2.6, -36.2], [4.4, 18.4], [-3.4, 41.0]]:
+		farol(q[0], q[1])
+	for q: Array in [["parada_eduviges1", -9.0, -34.0, -9.4, -36.4], ["parada_eduviges2", 7.6, -39.4, 9.4, -43.0], ["parada_eduviges3", -2.0, -36.6, 0.0, -43.8], ["parada_eduviges4", -5.4, -26.4, -9.8, -21.0],
+			["parada_transito1", 4.0, 26.8, 5.8, 27.4], ["parada_transito2", -5.4, 31.0, -9.6, 33.0], ["parada_transito3", 0.6, 38.0, 0.0, 42.6], ["parada_transito4", -0.2, 27.6, -1.6, 30.2], ["parada_transito5", 7.0, 21.2, 12.6, 21.4],
+			["parada_meliton1", 3.4, -1.0, 0.0, 0.0], ["parada_meliton2", 5.2, 3.0, 0.0, 0.0], ["parada_meliton3", 1.4, -11.2, 3.0, -13.0], ["parada_meliton4", -5.8, 4.6, -8.6, 6.6]]:
+		_punto_pr(q[0], q[1], q[2], q[3], q[4])
+	_vecino("eduviges", -6.2, -33.2)
+	_vecino("transito", 2.0, 24.4)
+	_vecino("meliton", 3.6, 1.2)
+	inscripcion("ordenanza", 3.6, -8.6, "La Ordenanza Única", "Cada vecino, cada noche, un ladrillo: de atrás, adelante. El que no pueda, uno chico. El que tenga dos manos libres, dos. Y así hasta el mar. — Amaranta Vara, año 1.")
+	inscripcion("censo", -5.4, 39.6, "Tiza en la Puerta de Ayer", "Salieron: 211 casas, 4 plazas, 1 muralla (la misma). Quedaron: Quiteria, que no quiso. Una mecedora, que nadie contó.")
+	manada("an_hienas_c", ["hiena_escombro"], 3, 10.0, 55.0, 2.4)
+	manada("an_fenec_c", ["fenec_teja"], 3, -46.0, -30.0, 2.4)
+	manada("an_suricatas_c", ["suricata_nivel"], 2, 51.0, 20.0, 2.2)
+	manada("an_jerbos_c", ["jerbo_balde"], 3, -50.0, 18.0, 2.4)
+	recurso("mineral", 44.6, -28.0)
+	recurso("madera", -33.0, 40.0)
+	recurso("hierba", 24.0, -47.0)
+	cofre(premio(3), 21.6, 24.6, RegionKit.face(21.6, 23.6, 10, 28), 0.12)
+	plantas(["roca_f", "roca_e", "arbol_muerto_c"], 14, 54.0, 60.0, 0.8, 1.3)
+	zona_mision("an_ciudad", "La Andariega", 50.0)
+
+func an_primera() -> void:
+	giro = 0.7
+	# La primera plaza: doscientos once años tapada. Los cimientos repiten, casa por casa, los de la ciudad de ahora.
+	_sin_pasto(0, 0, 10.0)
+	var ruedo := Node3D.new()
+	for i in 14:
+		if i == 5 or i == 9:
+			continue
+		var a := i * TAU / 14.0
+		var l := _caja_an(Vector3(2.0, 0.5, 1.3), "cal_vieja" if i % 2 else "ladrillo", Vector3(sin(a) * 4.8, -0.42 + 0.02 * (i % 3), cos(a) * 4.8))
+		l.rotation.y = a
+		ruedo.add_child(l, true)
+	# El pozo de Amaranta: brocal de ladrillo, cigüeñal y un balde nuevo de tan poco uso.
+	for i in 10:
+		var a := i * TAU / 10.0
+		var l := _caja_an(Vector3(0.84, 1.3, 0.4), "ladrillo" if i % 3 else "teja_osc", Vector3(sin(a) * 1.3, -0.5, cos(a) * 1.3))
+		l.rotation.y = a
+		ruedo.add_child(l, true)
+	ruedo.add_child(_tubo_an(1.2, 1.2, 0.5, "agua", Vector3(0, -0.1, 0)), true)
+	for s: float in [-1.0, 1.0]:
+		ruedo.add_child(_caja_an(Vector3(0.22, 3.0, 0.22), "madera_osc", Vector3(s * 1.7, -0.5, 0)), true)
+	ruedo.add_child(_rollo_an(0.14, 3.9, "madera_vieja", Vector3(0, 2.2, 0)), true)
+	ruedo.add_child(_rollo_an(0.2, 0.8, "soga", Vector3(0, 2.2, 0)), true)
+	_palo_an(ruedo, Vector3(0.1, 2.1, 0), Vector3(0.1, 1.24, 0), 0.04, "soga")
+	ruedo.add_child(_tubo_an(0.17, 0.22, 0.36, "madera_azul", Vector3(0.1, 0.9, 0)), true)
+	ruedo.add_child(kit.solid(Vector3(2.6, 0.8, 2.6)), true)
+	_armazon_ao(ruedo, 0, 0)
+	marca("ladrillo_fundadora", "ladrillo_fundadora", "obra", "Leer el ladrillo de la fundadora", 0.0, -2.4, "Es el primero de todos, y está escrito del lado de adentro: «No había mar. Había este pozo y dos familias de más, y la noche antes ya se habían contado los cuchillos. Les di un ladrillo a cada uno para tenerles las manos ocupadas. Torcí el cordel lo justo para que nadie viva hasta verlo. Si estás leyendo: ¿todavía se saludan?»")
+	# Los cimientos, a medio destapar.
+	_media_an(5.6, 5.0, [0.4, 0.6, 0.9, 0.5, 0.3], "barro_seco", "", -10.0, -4.6, RegionKit.face(-10.0, -4.6, 0, 0))
+	_media_an(5.0, 5.0, [0.7, 0.3, 0.4, 0.8, 1.2], "barro_seco", "", 9.4, -6.6, RegionKit.face(9.4, -6.6, 0, 0))
+	_media_an(6.2, 4.8, [0.3, 0.5, 1.4, 0.3, 0.9], "barro_seco", "", 2.4, 11.0, RegionKit.face(2.4, 11.0, 0, 0))
+	var i_v := 0
+	for q: Array in [[-10.0, -4.6, "Vara y cuarta. Igual que en la ciudad."], [9.4, -6.6, "Vara y cuarta otra vez. Y el escalón gastado en el mismo lugar, del lado izquierdo."], [2.4, 11.0, "Vara y cuarta. En la jamba hay un clavo para colgar un farol. Esta es la casa 14 ½."]]:
+		i_v += 1
+		var fr := _dentro_ao(q[0], q[1], RegionKit.face(q[0], q[1], 0, 0), 0.0, -3.3)
+		marca("vara_puerta_%d" % i_v, "vara_puerta", "obra", "Medir el hueco de la puerta", fr.x, fr.y, q[2])
+	for q: Array in [[-13.6, 2.4, 5.0, 1.3, 3.4], [13.4, 1.2, 4.4, 1.6, 5.6], [-5.0, 13.6, 6.0, 1.1, 3.4], [4.6, -13.8, 5.4, 1.4, 3.6], [-6.6, -11.4, 3.6, 0.8, 3.0]]:
+		_monton_an(q[0], q[1], q[2], q[3], q[4], "arena" if q[0] < 0.0 else "arena_clara", q[1])
+	# El arco del año 1, vencido, sostenido por la misma arena que lo tapaba.
+	var arco := Node3D.new()
+	_sesgo_an(arco, Vector3(0.9, 4.4, 0.9), "ladrillo", Vector3(-1.9, 1.5, 0), Vector3(0, 0, -0.12), true)
+	_sesgo_an(arco, Vector3(0.9, 3.0, 0.9), "ladrillo", Vector3(1.9, 0.9, 0), Vector3(0, 0, -0.16), true)
+	_sesgo_an(arco, Vector3(4.6, 0.7, 1.0), "cal_vieja", Vector3(0.2, 3.0, 0), Vector3(0, 0, -0.36))
+	_letra_pr(arco, "AÑO 1", Vector3(-1.62, 1.9, -0.47), PI, 0.0042, Color("f6f0dc"))
+	_armazon_ao(arco, -8.4, 8.4, RegionKit.face(-8.4, 8.4, 0, 0))
+	for q: Array in [[6.0, 4.6, 0.8, 3, 1], [-4.6, 6.0, 0.2, 2, 0]]:
+		var pila := Node3D.new()
+		_pila_an(pila, Vector3(0, -0.1, 0), 0.0, q[3], q[4], "teja_osc")
+		_armazon_ao(pila, q[0], q[1], q[2])
+	pon("escalera_mano", 11.8, 6.8, 1.0)
+	brillo(0, 0, 2.6, 1.2, 8.0, Color("bfe9e4"))
+	inscripcion("plano", -3.0, -7.0, "Cascote con un dibujo", "Una plaza, doce casas y una línea que sale de la plaza y se va. Atrás, con otra letra: «Mamá, la línea vuelve».")
+	manada("an_capataz_p", ["capataz_primero", "peon_arena"], 3, 0.6, 18.0, 1.6)
+	manada("an_peones_p", ["peon_arena"], 3, -16.6, -8.6, 2.0)
+	manada("an_jerbos_p", ["jerbo_balde"], 3, 16.0, -9.0, 2.0)
+	recurso("mineral", 16.4, 9.6)
+	recurso("esencia", -15.6, 11.0)
+	cofre(premio(2), 9.0, -7.4, RegionKit.face(9.4, -6.6, 0, 0), 0.1)
+	plantas(["roca_f", "roca_e", "arbol_muerto_c"], 8, 17.0, 21.0, 0.8, 1.2)
+	zona_mision("an_primera", "La Primera Plaza", 20.0)
+
+func an_rastro() -> void:
+	giro = 1.1
+	# El Rastro: por acá pasó la ciudad hace catorce años. Quedan los pisos, las huellas de las ruedas y una pared que no quiso venir.
+	_calle_an([Vector2(-22, 1.0), Vector2(-8, -1.4), Vector2(6, 0.6), Vector2(21, -2.4)], 2.4, 3)
+	for q: Array in [[-13.0, -9.6, 5.6, 5.0, 0.1], [-3.4, -11.0, 6.4, 5.4, -0.08], [8.6, -9.4, 5.0, 5.8, 0.06], [-8.6, 9.0, 6.0, 5.0, 3.2], [4.6, 10.6, 5.4, 5.4, 3.05]]:
+		var piso := Node3D.new() # el piso de una casa que ya vive en otro lado
+		_bloque_an(piso, Vector3(q[2], 0.9, q[3]), "barro_seco", Vector3(0, -0.82, 0))
+		for i in 3:
+			for j in 3:
+				if (i + j) % 2 == 0:
+					piso.add_child(_caja_an(Vector3(q[2] * 0.26, 0.03, q[3] * 0.26), "azulejo" if q[1] > 0.0 else "cal_vieja", Vector3((i - 1) * q[2] * 0.3, 0.07, (j - 1) * q[3] * 0.3)), true)
+		piso.add_child(_caja_an(Vector3(1.6, 0.6, 0.7), "ladrillo", Vector3(0, -0.48, -q[3] * 0.5 - 0.3)), true)
+		_armazon_ao(piso, q[0], q[1], q[4] + PI)
+	# Los surcos de las carretillas: dos rayas que nunca se cruzan, y van apenas torcidas.
+	for s: float in [-1.0, 1.0]:
+		for i in 12:
+			var x_ := -20.0 + i * 3.4
+			_armazon_ao(_caja_an(Vector3(3.2, 0.4, 0.2), "barro_mojado"), x_, 4.2 + s * 0.5 + 0.012 * x_ * x_ * 0.4, -0.01 * x_, -0.37)
+	# La pared que se quedó: un pedazo de muralla con su ventana, apuntalado por nadie.
+	_muralla_an(Vector2(12.4, 7.4), Vector2(18.0, 12.4), [3.4, 2.2], "barro_seco", false)
+	_andamio_an(11.4, 13.4, -0.72, 2.6, 1, false)
+	_media_an(5.4, 5.0, [1.8, 0.0, 2.6, 2.2, 0.0], "barro_seco", "azulejo", -16.4, 13.0 - 1.4, 2.6)
+	_carretilla_an(-2.0, 3.6, 1.7, "")
+	_carretilla_an(14.6, -3.8, -1.2, "ventana")
+	var i_l := 0
+	for q: Array in [[-13.0, -5.4, "Tiene tiza: «Casa 9, atrás, arriba». Se cayó de alguna carretilla."], [-3.0, -6.4, "Un ladrillo con un dibujo de chico: una casa con ruedas."], [9.4, -4.8, "Este lo mordieron. Los dientes son de hiena y de alguien más."],
+			[-7.4, 5.4, "Pesa más que los otros. Adentro suena una moneda."], [5.6, 6.4, "Dice: «Perdón, no pude más». La fecha es de una noche de mucho viento."]]:
+		i_l += 1
+		var la := Node3D.new()
+		_pila_an(la, Vector3(0, -0.1, 0), 0.0, 2, 2, "barro_seco")
+		_armazon_ao(la, q[0] + 0.9, q[1] + 0.3, i_l * 0.7)
+		marca("ladrillo_marcado_%d" % i_l, "ladrillo_marcado", "obra", "Levantar el ladrillo marcado", q[0], q[1], q[2])
+	_cartel_an("USTED ESTÁ AQUÍ\n(ESTUVO)", Vector2(2.8, 0.9), 1.6, -5.2, 0.4, "teja_osc", 0.004)
+	farol(-6.0, 1.8)
+	pon("silla", -4.6, -12.4, 0.6, 0.95, 0.1)
+	inscripcion("rastro", 4.0, 3.4, "Clavado en una estaca", "Avance del mes: un metro. Clima: arena. Novedades: ninguna, por suerte.")
+	manada("an_muros_r", ["muro_rezagado"], 2, 17.8, 4.0, 1.8)
+	manada("an_dromedarios_r", ["dromedario_azotea"], 2, -19.0, -6.0, 2.2)
+	manada("an_hienas_r", ["hiena_escombro"], 4, 2.4, -18.6, 2.4)
+	recurso("mineral", 17.8, -12.0)
+	recurso("madera", -5.0, 18.8)
+	cofre(premio(2), -16.2, 12.0, 2.6, 0.1)
+	plantas(["roca_f", "roca_e", "arbol_muerto_c"], 9, 19.0, 23.0, 0.8, 1.3)
+	zona_mision("an_rastro", "El Rastro", 22.0)
+
+func an_cementerio() -> void:
+	giro = -0.9
+	# Los Quietos: los únicos vecinos que no ponen ladrillo. A cada uno le dejaron un cordel atado, para que supiera por dónde siguieron.
+	_sin_pasto(0, 0, 13.0)
+	var poste := Node3D.new() # el palo de los cordeles
+	poste.add_child(_tubo_an(1.5, 1.2, 0.9, "piedra", Vector3(0, -0.6, 0)), true)
+	poste.add_child(_tubo_an(0.2, 0.13, 6.2, "madera_osc", Vector3(0, 0.2, 0)), true)
+	poste.add_child(_pintar_an(_aro_pu(0.55, 0.07, "oro", Vector3(0, 5.8, 0), Vector3.ZERO), "bronce"), true)
+	for k in 2:
+		_sesgo_an(poste, Vector3(1.1, 0.07, 0.07), "bronce", Vector3(0, 5.8, 0), Vector3(0, k * PI * 0.5, 0))
+	poste.add_child(kit.solid(Vector3(2.0, 2.4, 2.0)), true)
+	var i_t := 0
+	for f in 3:
+		for i in 5 + f * 2:
+			var a := i * TAU / (5 + f * 2) + f * 0.35
+			var r := 6.0 + f * 3.6
+			if absf(wrapf(a + PI * 0.5, -PI, PI)) < 0.3:
+				continue
+			i_t += 1
+			var px := cos(a) * r
+			var pz := sin(a) * r
+			var cara := RegionKit.face(px, pz, 0, 0)
+			var tumba := Node3D.new() # bóveda de media caña, de ladrillo, con puertita
+			var ancho := 1.0 + 0.16 * (i_t % 3)
+			_bloque_an(tumba, Vector3(ancho, 0.9, 2.0), "ladrillo" if i_t % 3 else "cal", Vector3(0, -0.4, 0))
+			tumba.add_child(_tapa_an(ancho * 0.5, 1.96, "cal" if i_t % 2 else "teja_viva", Vector3(0, 0.48, -0.98)), true)
+			tumba.add_child(_caja_an(Vector3(ancho * 0.5, 0.56, 0.06), "madera_azul", Vector3(0, 0.04, -1.02)), true)
+			tumba.add_child(_tubo_an(0.03, 0.03, 0.3, "bronce", Vector3(0, 0.96, -0.8)), true)
+			_armazon_ao(tumba, px, pz, cara)
+			if i_t % 2 == 0: # el cordel, de la tumba al palo
+				var punta := _dentro_ao(px, pz, cara, 0.0, -0.8)
+				_palo_an(poste, Vector3(punta.x, _cota(punta.x, punta.y) + 1.2, punta.y), Vector3(0, 5.7, 0), 0.03, "tela_roja" if i_t % 4 else "hilo")
+	_armazon_ao(poste, 0, 0)
+	# La tumba de Amaranta Vara, aparte y más grande. No hay nadie adentro: hay un molde de ladrillo.
+	var amaranta := Node3D.new()
+	_bloque_an(amaranta, Vector3(3.6, 1.1, 4.2), "piedra", Vector3(0, -0.7, 0))
+	_bloque_an(amaranta, Vector3(2.4, 1.3, 3.0), "cal", Vector3(0, 0.38, 0.2))
+	amaranta.add_child(_tapa_an(1.2, 2.9, "azulejo", Vector3(0, 1.66, -1.25)), true)
+	amaranta.add_child(_caja_an(Vector3(1.0, 1.1, 0.1), "hueco", Vector3(0, 0.42, -1.32)), true)
+	_sesgo_an(amaranta, Vector3(1.0, 1.1, 0.1), "madera_azul", Vector3(-0.86, 0.95, -1.62), Vector3(0, -0.8, 0))
+	_letra_pr(amaranta, "AMARANTA VARA\nLOS ESPERA ADELANTE", Vector3(0, 1.96, -1.27), PI, 0.0024, Color("f6f0dc"))
+	_armazon_ao(amaranta, 0.6, 18.0 - 2.0, 0.0)
+	marca("tumba_amaranta", "tumba_amaranta", "obra", "Asomarse a la tumba de la fundadora", 0.6, 12.6, "No hay huesos. Hay un molde de ladrillo, y en el fondo del molde, al revés, para que salga derecho: «el primero está en el brocal».")
+	# La tapia baja, con un portón que mira para donde se fueron.
+	for i in 16:
+		var a := i * TAU / 16.0
+		if absf(wrapf(a + PI * 0.5, -PI, PI)) < 0.35 or absf(wrapf(a - PI * 0.5, -PI, PI)) < 0.5:
+			continue
+		var ta := Node3D.new()
+		_bloque_an(ta, Vector3(5.4 if i % 5 else 3.0, 1.6, 0.44), "adobe" if i % 2 else "barro_seco", Vector3(0, -0.7, 0))
+		_armazon_ao(ta, cos(a) * 17.0, sin(a) * 17.0, -a + PI * 0.5)
+	for s: float in [-1.0, 1.0]:
+		_torreon_an(s * 3.0, -16.8, 0.7, 2.4, "cupula", "cal")
+	var campa := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		campa.add_child(_caja_an(Vector3(0.2, 3.4, 0.2), "madera_osc", Vector3(s * 0.8, -0.5, 0)), true)
+	campa.add_child(_caja_an(Vector3(2.1, 0.2, 0.26), "madera_osc", Vector3(0, 2.86, 0)), true)
+	campa.add_child(_tubo_an(0.42, 0.18, 0.7, "bronce", Vector3(0, 2.18, 0)), true)
+	campa.add_child(kit.solid(Vector3(1.8, 2.6, 0.4)), true)
+	_armazon_ao(campa, 7.0, -14.2, 0.4)
+	for q: Array in [[-4.6, -14.4], [10.6, 11.6], [-11.0, 11.0]]:
+		farol(q[0], q[1])
+	inscripcion("quietos", 4.8, -13.0, "Placa del portón", "Acá se quedan los Quietos. No están atrasados: están de licencia. Tiren del cordel una vez para saludar, dos para avisar que llegamos.")
+	manada("an_fuentes_z", ["fuente_cansada"], 2, -12.4, -16.6, 1.6)
+	manada("an_peones_z", ["peon_arena"], 4, 13.4, -15.0, 1.8)
+	manada("an_termitas_z", ["termita_viga"], 3, -1.0, 20.4, 1.4)
+	recurso("esencia", -20.2, 3.0)
+	recurso("hierba", 20.0, 4.0)
+	cofre(premio(2), 4.2, 15.6, PI * 0.5)
+	plantas(["roca_f", "roca_e", "arbol_muerto_c"], 8, 18.5, 21.0, 0.8, 1.1)
+	zona_mision("an_cementerio", "Los Quietos", 20.0)
+
+func an_quedada() -> void:
+	giro = 2.4
+	# La casa de Quiteria: la única que no se mudó. Alrededor, la ciudad se fue desarmando hasta que quedó sola en el medio de la calle.
+	for q: Vector2 in [Vector2(0, 0), Vector2(0, -8)]:
+		_sin_pasto(q.x, q.y, 8.0)
+	_casa_an(8.0, 6.4, 3.6, "cal", "tejas", [["ventana", -2.7, 1.4], ["puerta", 0.0, 0], ["ventana", 2.7, 1.4]], 0.0, 4.0, 0.0)
+	var galeria := Node3D.new() # la galería, con el lugar de la mecedora marcado en las baldosas
+	_bloque_an(galeria, Vector3(8.6, 1.0, 2.8), "ladrillo", Vector3(0, -0.86, 0))
+	for i in 4:
+		galeria.add_child(_tubo_an(0.11, 0.09, 3.0, "madera_azul", Vector3(-3.9 + i * 2.6, 0.1, -1.1)), true)
+	galeria.add_child(_caja_an(Vector3(8.3, 0.16, 0.16), "madera_osc", Vector3(0, 3.06, -1.1)), true)
+	_sesgo_an(galeria, Vector3(8.8, 0.12, 3.2), "teja", Vector3(0, 3.42, 0.1), Vector3(-0.2, 0, 0))
+	for s: float in [-1.0, 1.0]:
+		galeria.add_child(_caja_an(Vector3(0.08, 0.02, 1.2), "cal", Vector3(2.4 + s * 0.3, 0.14, -0.1)), true)
+	galeria.add_child(_tubo_an(0.24, 0.32, 0.5, "cano", Vector3(-3.4, 0.12, -0.6)), true)
+	galeria.add_child(_tubo_an(0.16, 0.12, 0.9, "cactus", Vector3(-3.4, 0.58, -0.6)), true)
+	galeria.add_child(_tubo_an(0.09, 0.02, 0.12, "flor", Vector3(-3.4, 1.46, -0.6)), true)
+	_armazon_ao(galeria, 0, -0.9)
+	# La vereda y la calle: catorce metros exactos. Después, arena.
+	_calle_an([Vector2(-7.0, -5.4), Vector2(7.0, -5.4)], 2.6)
+	var cartel := Node3D.new()
+	cartel.add_child(_tubo_an(0.08, 0.06, 3.6, "hierro", Vector3(0, -0.6, 0)), true)
+	cartel.add_child(_caja_an(Vector3(1.9, 0.44, 0.08), "indigo", Vector3(0, 2.4, 0)), true)
+	_letra_pr(cartel, "CALLE LARGA 14", Vector3(0, 2.62, -0.05), PI, 0.0029, Color("f6f0dc"))
+	_letra_pr(cartel, "CALLE LARGA 14", Vector3(0, 2.62, 0.05), 0.0, 0.0029, Color("f6f0dc"))
+	cartel.add_child(kit.solid(Vector3(0.3, 2.6, 0.3)), true)
+	_armazon_ao(cartel, -6.6, -7.4, 0.3)
+	# La huerta: tachos, un parral y una bomba de mano que ella sola sabe convencer.
+	for i in 8:
+		var ta := Node3D.new()
+		ta.add_child(_tubo_an(0.3, 0.42, 0.66, "cano" if i % 2 else "cano_osc", Vector3(0, -0.08, 0)), true)
+		ta.add_child(_tubo_an(0.15 + 0.03 * (i % 3), 0.1, 0.8 + 0.3 * (i % 3), "cactus" if i % 3 else "cactus_osc", Vector3(0, 0.5, 0)), true)
+		ta.add_child(_tubo_an(0.03, 0.12, 0.12, "flor", Vector3(0, 1.28 + 0.3 * (i % 3), 0)), true)
+		ta.add_child(kit.solid(Vector3(0.7, 1.2, 0.7)), true)
+		_armazon_ao(ta, 7.0 + (i % 4) * 1.5, 1.6 + int(i / 4.0) * 2.0, i * 0.8)
+	var parral := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		for k: float in [-1.0, 1.0]:
+			parral.add_child(_tubo_an(0.09, 0.07, 3.0, "madera_vieja", Vector3(s * 2.0, -0.5, k * 1.6)), true)
+		parral.add_child(_caja_an(Vector3(0.1, 0.12, 3.7), "madera_osc", Vector3(s * 2.0, 2.46, 0)), true)
+	for i in 5:
+		parral.add_child(_caja_an(Vector3(4.5, 0.08, 0.1), "madera_vieja", Vector3(0, 2.57, -1.6 + i * 0.8)), true)
+		parral.add_child(_pintar_an(kit.boulder(Vector3(1.9, 0.7, 1.2), "paja", i, Vector3(-1.4 + 0.7 * i, 2.7, -1.0 + 0.5 * i)), "verde"), true)
+	_armazon_ao(parral, -9.4, 3.4, 0.2)
+	pon("mesa", -9.4, 3.6, 0.2, 0.9)
+	pon("silla", -8.0, 2.8, 0.9, 0.95)
+	var bomba := Node3D.new()
+	_bloque_an(bomba, Vector3(1.1, 0.7, 1.1), "piedra", Vector3(0, -0.4, 0))
+	bomba.add_child(_tubo_an(0.16, 0.14, 1.1, "hierro", Vector3(0, 0.28, 0)), true)
+	_palo_an(bomba, Vector3(0, 1.3, 0.1), Vector3(0.1, 0.9, 0.9), 0.06, "hierro")
+	_palo_an(bomba, Vector3(0, 1.14, 0), Vector3(0, 1.02, -0.5), 0.09, "hierro")
+	bomba.add_child(_tubo_an(0.24, 0.3, 0.3, "madera_azul", Vector3(0, 0.29, -0.4)), true)
+	_armazon_ao(bomba, 6.6, -2.4, 0.5)
+	# El molde de la casa vecina: a los costados, los escalones de los que se fueron.
+	for q: Array in [[-13.4, -5.4], [13.0, -5.8], [-12.6, -10.2], [11.4, -10.6]]:
+		var esc := Node3D.new()
+		_bloque_an(esc, Vector3(1.8, 0.7, 0.9), "ladrillo", Vector3(0, -0.46, 0))
+		esc.add_child(_caja_an(Vector3(4.6, 0.4, 0.5), "barro_seco", Vector3(0, -0.28, 0.6 if q[1] > -8.0 else -0.6)), true)
+		_armazon_ao(esc, q[0], q[1], 0.05 * q[0] * 0.1)
+	farol(-3.8, -7.6)
+	farol(5.6, -7.4)
+	marca("vereda_quiteria", "vereda_quiteria", "obra", "Apoyar la mecedora en su lugar", 2.4, -3.4, "Los patines calzan en las dos rayas gastadas. Se hamaca sola una vez, como quien prueba el agua, y se queda quieta.")
+	inscripcion("lista", -2.8, -7.0, "Papel en la puerta, varias tintas", "Quiteria: mañana venimos por tu casa. ~ Quiteria: mañana sin falta. ~ Quiteria: te guardamos el 14. ~ Quiteria, ¿estás? ~ (Con otra letra:) Estoy.")
+	for q: Array in [["parada_quiteria1", 4.8, -4.6, 0.0, -30.0], ["parada_quiteria2", 5.4, -1.0, 7.0, 1.6], ["parada_quiteria3", -7.2, 0.6, -9.4, 3.4], ["parada_quiteria4", 5.0, -3.2, 6.6, -2.4], ["parada_quiteria5", -4.6, -5.6, -30.0, -5.6]]:
+		_punto_pr(q[0], q[1], q[2], q[3], q[4])
+	_vecino("quiteria", 0.8, -5.0)
+	manada("an_cardones_q", ["cardon_maceta"], 3, -7.0, 17.2, 1.8)
+	manada("an_fenec_q", ["fenec_teja"], 2, 10.0, 15.6, 1.8)
+	recurso("hierba", 13.6, 8.0)
+	recurso("hierba", -16.0, 6.0)
+	recurso("madera", 2.0, -17.6)
+	cofre(premio(2), -5.8, 9.6, 0.4)
+	plantas(["roca_f", "roca_e", "arbol_muerto_c"], 8, 16.0, 19.5, 0.8, 1.2)
+	zona_mision("an_quedada", "Calle Larga 14", 19.0)
+
+func an_mar() -> void:
+	giro = -1.9
+	# El Mar de Mentira: hace noventa años medio pueblo se cansó de caminar y se hizo un puerto acá mismo. No les faltó nada, salvo el agua.
+	var muelle := Node3D.new()
+	var piso := 0.9
+	for i in 12:
+		muelle.add_child(_caja_an(Vector3(3.2, 0.14, 1.36), "madera_vieja" if i % 3 else "madera_osc", Vector3(0.04 * (i % 2), piso - 0.14, 8.0 - i * 1.42)), true)
+	for s: float in [-1.0, 1.0]:
+		muelle.add_child(_caja_an(Vector3(0.2, 0.24, 17.0), "madera_osc", Vector3(s * 1.4, piso - 0.36, 0.2)), true)
+		for i in 5:
+			muelle.add_child(_tubo_an(0.17, 0.15, piso + (1.6 if i % 2 == 0 else 0.9), "madera_osc", Vector3(s * 1.62, -0.7, 8.0 - i * 3.9)), true)
+	muelle.add_child(kit.solid(Vector3(3.2, piso, 17.0), Vector3(0, 0, 0.2)), true)
+	_armazon_ao(muelle, 0, -3.0)
+	_escalon_sn(0, 6.1, 0.0, piso + _cota(0, -3.0), 2.6)
+	_escalon_sn(0, 6.7, 0.0, piso * 0.4 + _cota(0, -3.0), 2.6)
+	# Las olas: tablas recortadas y pintadas, en rieles. Alguien las movía con una manija.
+	for f in 4:
+		for i in 6:
+			var ola := Node3D.new()
+			var al := 0.7 + 0.14 * ((i + f) % 3)
+			ola.add_child(_caja_an(Vector3(2.9, al + 0.3, 0.12), "azulejo" if f % 2 else "indigo", Vector3(0, -0.3, 0)), true)
+			ola.add_child(_tapa_an(0.62, 0.1, "agua" if i % 2 else "azulejo", Vector3(-0.6, al - 0.06, -0.05)), true)
+			ola.add_child(_caja_an(Vector3(2.7, 0.08, 0.14), "cal", Vector3(0, al - 0.02, 0)), true)
+			ola.add_child(kit.solid(Vector3(2.9, al, 0.2)), true)
+			var x_ := -10.6 + i * 3.1 + 0.8 * (f % 2)
+			if absf(x_) > 3.6:
+				_armazon_ao(ola, x_, -7.6 - f * 2.5, 0.05 * (i - 2))
+	pon("barca", -5.0, -3.6, 0.3, 1.0, 0.1)
+	pon("barca", 6.2, -14.8, 2.2, 0.9, 0.1)
+	# El faro: ladrillo a franjas, y arriba una lámpara que todavía busca barcos.
+	var faro := Node3D.new()
+	faro.add_child(_tubo_an(3.0, 2.7, 1.3, "piedra", Vector3(0, -0.8, 0)), true)
+	for k in 5:
+		faro.add_child(_tubo_an(2.2 - k * 0.2, 2.02 - k * 0.2, 2.0, "tela_roja" if k % 2 else "cal", Vector3(0, 0.48 + k * 1.98, 0)), true)
+	faro.add_child(_tubo_an(1.1, 1.8, 0.5, "madera_osc", Vector3(0, 10.36, 0)), true)
+	for i in 8:
+		var a := i * TAU / 8.0
+		faro.add_child(_tubo_an(0.04, 0.04, 0.9, "hierro", Vector3(cos(a) * 1.66, 10.8, sin(a) * 1.66)), true)
+	faro.add_child(_pintar_an(_aro_pu(1.66, 0.05, "oro", Vector3(0, 11.7, 0), Vector3.ZERO), "hierro"), true)
+	faro.add_child(_tubo_an(0.8, 0.8, 1.5, "vidrio_verde", Vector3(0, 10.84, 0)), true)
+	faro.add_child(_tubo_an(0.34, 0.34, 0.8, "luz_calida", Vector3(0, 11.0, 0)), true)
+	faro.add_child(_tubo_an(1.1, 0.06, 1.0, "teja", Vector3(0, 12.3, 0)), true)
+	faro.add_child(_caja_an(Vector3(1.1, 2.0, 0.3), "madera_azul", Vector3(0, 0.46, -2.1)), true)
+	for q: Array in [[3.4, 0.5], [7.4, -0.6]]:
+		faro.add_child(_caja_an(Vector3(0.5, 0.9, 0.4), "hueco", Vector3(sin(q[1]) * 1.62, q[0], -cos(q[1]) * (1.82 - 0.08 * q[0]))), true)
+	faro.add_child(kit.solid(Vector3(3.8, 10.0, 3.8)), true)
+	_armazon_ao(faro, 11.6, 6.0, RegionKit.face(11.6, 6.0, 2, 8))
+	brillo(11.6, 6.0, 11.4, 2.6, 18.0, Color("ffdf9c"))
+	# Las sombrillas y las reposeras, en primera fila para ver llegar nada.
+	for i in 4:
+		var so := Node3D.new()
+		so.add_child(_tubo_an(0.05, 0.05, 2.9, "madera_vieja", Vector3(0, -0.5, 0)), true)
+		so.add_child(_tubo_an(1.5, 0.1, 0.6, ["tela_roja", "indigo", "tela_flor", "verde"][i], Vector3(0, 2.14, 0)), true)
+		so.add_child(kit.solid(Vector3(0.3, 2.0, 0.3)), true)
+		_armazon_ao(so, -14.0 + i * 2.9, 6.6 + 0.8 * (i % 2), 0.0)
+		var re := Node3D.new()
+		_sesgo_an(re, Vector3(0.7, 0.06, 1.1), "lienzo", Vector3(0, 0.34, -0.3), Vector3(0.12, 0, 0))
+		_sesgo_an(re, Vector3(0.7, 0.06, 0.9), "lienzo", Vector3(0, 0.62, 0.5), Vector3(-0.85, 0, 0))
+		for s: float in [-1.0, 1.0]:
+			_palo_an(re, Vector3(s * 0.36, -0.1, -0.7), Vector3(s * 0.36, 0.6, 0.6), 0.06, "madera_osc")
+			_palo_an(re, Vector3(s * 0.36, -0.1, 0.6), Vector3(s * 0.36, 0.5, -0.4), 0.06, "madera_osc")
+		re.add_child(kit.solid(Vector3(0.8, 0.6, 1.5)), true)
+		_armazon_ao(re, -12.8 + i * 2.9, 5.0 + 0.5 * (i % 2), 0.15 * (i - 1))
+	var caseta := Node3D.new() # la capitanía: una casilla de tablas con ventanilla
+	_bloque_an(caseta, Vector3(3.0, 2.8, 2.4), "madera_azul", Vector3(0, -0.3, 0))
+	caseta.add_child(_caja_an(Vector3(3.5, 0.14, 2.9), "cal", Vector3(0, 2.48, 0)), true)
+	caseta.add_child(_caja_an(Vector3(1.4, 0.9, 0.1), "hueco", Vector3(0, 1.1, -1.2)), true)
+	caseta.add_child(_caja_an(Vector3(1.8, 0.1, 0.5), "madera_vieja", Vector3(0, 1.02, -1.4)), true)
+	_letra_pr(caseta, "CAPITANÍA", Vector3(0, 2.24, -1.22), PI, 0.0036, Color("f6f0dc"))
+	_armazon_ao(caseta, 5.0, 11.6, RegionKit.face(5.0, 11.6, 0, 6))
+	var li := _dentro_ao(5.0, 11.6, RegionKit.face(5.0, 11.6, 0, 6), 0.0, -2.4)
+	marca("libro_muelle", "libro_muelle", "obra", "Leer el libro de entradas y salidas", li.x, li.y, "Salidas: ninguna. Entradas: la ciudad, una vez, de lejos. «Hoy se la vio pasar por el este. Ayer por el este. Hace cuarenta años, por el norte. Señor capitán: creo que nos está dando la vuelta.»")
+	_cartel_an("PROHIBIDO BAÑARSE\nSIN AGUA", Vector2(2.4, 0.9), -3.4, 9.6, 0.2, "tela_roja", 0.004)
+	pon("mastil", 14.4, -5.0, 0.4, 0.8)
+	inscripcion("olas", -4.0, 7.2, "Cartelito al lado de la manija", "Marea alta: 20 vueltas. Tormenta: 60. Los domingos, mar planchado, por los abuelos.")
+	manada("an_jerbos_m", ["jerbo_balde"], 4, 17.6, -11.0, 2.0)
+	manada("an_fuentes_m", ["fuente_cansada"], 2, -18.4, -4.4, 2.0)
+	manada("an_termitas_m", ["termita_viga"], 3, 1.6, -20.0, 2.0)
+	recurso("madera", -16.0, 13.0)
+	recurso("esencia", 18.8, 3.0)
+	cofre(premio(2), 0.0, -10.2, 0.0, piso - _cota(0.0, -10.2) + _cota(0.0, -3.0))
+	plantas(["roca_f", "roca_e", "arbol_muerto_c"], 8, 20.0, 23.0, 0.8, 1.2)
+	zona_mision("an_mar", "El Mar de Mentira", 22.0)
+
+func an_trastos() -> void:
+	giro = 0.35
+	# La Loma de los Trastos: todo lo que alguien dijo que volvía a buscar.
+	_sin_pasto(0, 0, 10.0)
+	_monton_an(0, 0.6, 15.0, 1.6, 12.0, "arena", 0.4)
+	var loma := Node3D.new()
+	# Los roperos, apilados como libros.
+	for q: Array in [[-3.4, 0.4, 0.0, 0.1, 0.3], [-1.2, 1.0, 1.2, -0.14, -0.4], [2.6, 0.5, 0.6, 0.2, 1.2], [0.4, 1.35, -0.9, 0.06, 0.1]]:
+		var ro := Node3D.new()
+		ro.position = Vector3(q[0], q[1], q[2])
+		ro.rotation = Vector3(0.05, q[4], q[3])
+		ro.add_child(_caja_an(Vector3(1.7, 2.2, 0.8), "madera_vieja" if q[0] < 0.0 else "madera_osc"), true)
+		ro.add_child(_caja_an(Vector3(1.9, 0.14, 0.94), "madera_osc", Vector3(0, 2.18, 0)), true)
+		for s: float in [-1.0, 1.0]:
+			ro.add_child(_caja_an(Vector3(0.76, 1.9, 0.06), "madera_azul" if q[1] > 0.9 else "regla_madera", Vector3(s * 0.41, 0.14, -0.41)), true)
+			ro.add_child(_tubo_an(0.03, 0.03, 0.16, "bronce", Vector3(s * 0.1, 1.05, -0.46)), true)
+		loma.add_child(ro, true)
+	# Una cama parada, un reloj sin hora, un baúl, colchones.
+	for q: Array in [[Vector3(4.6, 1.0, -1.6), Vector3(1.25, 0.5, 0.1)], [Vector3(-5.4, 0.9, 2.2), Vector3(0.12, 1.0, 0.1)]]:
+		var ca := Node3D.new()
+		ca.position = q[0]
+		ca.rotation = q[1]
+		ca.add_child(_caja_an(Vector3(1.2, 0.2, 2.1), "madera_osc"), true)
+		ca.add_child(_caja_an(Vector3(1.1, 0.24, 2.0), "lienzo", Vector3(0, 0.18, 0)), true)
+		for s: float in [-1.0, 1.0]:
+			ca.add_child(_caja_an(Vector3(1.2, 1.0 if s > 0.0 else 0.6, 0.1), "madera_vieja", Vector3(0, 0, s * 1.05)), true)
+		loma.add_child(ca, true)
+	var reloj := Node3D.new()
+	reloj.position = Vector3(-0.4, 1.0, -2.8)
+	reloj.rotation = Vector3(0.14, 0.2, -0.2)
+	reloj.add_child(_caja_an(Vector3(0.7, 2.6, 0.5), "madera_osc"), true)
+	reloj.add_child(_tapa_an(0.3, 0.06, "cal", Vector3(0, 2.14, -0.31)), true)
+	_sesgo_an(reloj, Vector3(0.04, 0.24, 0.03), "negro", Vector3(0.04, 2.24, -0.33), Vector3(0, 0, -0.4))
+	reloj.add_child(_caja_an(Vector3(0.4, 1.2, 0.04), "hueco", Vector3(0, 0.4, -0.26)), true)
+	reloj.add_child(_tapa_an(0.13, 0.03, "bronce", Vector3(0.05, 0.7, -0.3)), true)
+	loma.add_child(reloj, true)
+	for i in 7: # marcos, tablas y patas asomando
+		_sesgo_an(loma, Vector3(0.12, 2.0 + 0.2 * (i % 3), 0.12), "madera_osc" if i % 2 else "madera_vieja", Vector3(cos(i * 0.9) * 4.4, 1.0, sin(i * 0.9) * 3.4), Vector3(0.6 * sin(i * 0.9), 0, -0.6 * cos(i * 0.9)))
+	loma.add_child(kit.solid(Vector3(9.0, 2.0, 6.4)), true)
+	loma.add_child(kit.solid(Vector3(5.0, 4.0, 3.6)), true)
+	_armazon_ao(loma, 0, 0)
+	var mece := Node3D.new() # la mecedora buena: arriba de todo, mirando para el lado de la Calle Larga 14
+	for s: float in [-1.0, 1.0]:
+		for k in 3:
+			_sesgo_an(mece, Vector3(0.08, 0.08, 0.56), "madera_osc", Vector3(s * 0.32, 0.07 + 0.05 * absf(k - 1.0), (k - 1) * 0.5), Vector3((1 - k) * 0.2, 0, 0))
+		for z_: float in [-0.28, 0.3]:
+			mece.add_child(_caja_an(Vector3(0.07, 0.5, 0.07), "madera_vieja", Vector3(s * 0.32, 0.08, z_)), true)
+		mece.add_child(_caja_an(Vector3(0.09, 0.06, 0.8), "madera_vieja", Vector3(s * 0.34, 0.84, 0)), true)
+		mece.add_child(_caja_an(Vector3(0.06, 0.34, 0.06), "madera_vieja", Vector3(s * 0.34, 0.52, -0.32)), true)
+	mece.add_child(_caja_an(Vector3(0.72, 0.08, 0.74), "paja", Vector3(0, 0.52, 0)), true)
+	_sesgo_an(mece, Vector3(0.7, 1.1, 0.08), "tela_flor", Vector3(0, 1.06, 0.42), Vector3(0.16, 0, 0))
+	mece.add_child(kit.solid(Vector3(0.8, 1.2, 1.0)), true)
+	_armazon_ao(mece, 8.6, -7.0, RegionKit.face(8.6, -7.0, 20, 10), -0.02)
+	marca("mecedora_buena", "mecedora_buena", "obra", "Cargar la mecedora de Quiteria", 7.4, -8.2, "En el respaldo hay un nombre bordado y una mancha de té. Esta no se levantó con las otras. Estaba esperando a alguien en particular.")
+	# Lo que la gente dejó prolijo, con cartelito, para que el dueño lo encuentre rápido.
+	var i_t := 0
+	for q: Array in [[-9.0, -5.6, 0.6, "«De los Paredes. Volvemos el jueves.» No dice de qué año."], [-10.4, 4.6, 2.0, "Una caja de botones ordenados por color. Falta el azul entero."], [6.4, 9.0, 3.4, "Un tacho con un cardón seco. Las raíces salieron por abajo y caminaron un poco."]]:
+		i_t += 1
+		var ba := Node3D.new()
+		_bloque_an(ba, Vector3(1.3, 0.7, 0.8), "madera_azul" if i_t % 2 else "teja_osc", Vector3(0, -0.05, 0))
+		ba.add_child(_rollo_an(0.38, 1.28, "madera_vieja", Vector3(0, 0.62, 0)), true)
+		ba.add_child(_caja_an(Vector3(0.2, 0.24, 0.06), "bronce", Vector3(0, 0.46, -0.42)), true)
+		_sesgo_an(ba, Vector3(0.5, 0.3, 0.02), "lienzo", Vector3(0.3, 0.44, -0.42), Vector3(0, 0, 0.1))
+		_armazon_ao(ba, q[0], q[1], q[2])
+		var fr := _dentro_ao(q[0], q[1], q[2], 0.0, -1.4)
+		marca("trasto_ajeno_%d" % i_t, "trasto_ajeno", "obra", "Leer el cartelito", fr.x, fr.y, q[3])
+	for q: Array in [["silla", 5.6, -11.0, 0.4, 0.95], ["silla", 10.6, -3.6, 2.2, 0.95], ["baul", -6.6, 9.4, 1.0, 0.9], ["mesa", -11.6, -0.6, 0.8, 0.9], ["estanteria", 10.4, 4.2, 4.0, 0.9], ["rueda", -5.0, -9.6, 0.6, 0.9], ["olla", 3.2, 10.4, 0.2, 0.9]]:
+		pon(q[0], q[1], q[2], q[3], q[4])
+	_cartel_an("DEJE AQUÍ LO QUE\nVA A VOLVER A BUSCAR", Vector2(3.2, 0.9), -2.6, -12.4, 0.1, "madera_azul", 0.0036)
+	_carretilla_an(-13.0, -9.0, 0.9, "puerta")
+	farol(2.4, -12.0)
+	inscripcion("trastos", -3.0, 11.0, "Cuadernito colgado de un ropero", "Regla de la Loma: nada está perdido, está antes. Nada está roto, está después.")
+	manada("an_mecedoras_t", ["mecedora_dejada"], 4, 16.6, 6.0, 2.2)
+	manada("an_cardones_t", ["cardon_maceta"], 2, -17.6, 5.6, 2.0)
+	manada("an_termitas_t", ["termita_viga"], 2, 3.0, 19.0, 2.0)
+	recurso("madera", 17.0, -9.4)
+	recurso("madera", -13.8, 13.0)
+	cofre(premio(2), -7.6, -1.6, 1.4)
+	plantas(["roca_f", "roca_e", "arbol_muerto_c"], 9, 20.0, 23.0, 0.8, 1.2)
+	zona_mision("an_trastos", "La Loma de los Trastos", 22.0)
+
+func an_corte() -> void:
+	giro = -2.7
+	# El Barrial: de acá sale lo que todavía no es ciudad. Gradas de greda, un pisadero redondo y el tendal de adobes al sol.
+	_sin_pasto(-7, -4, 9.0)
+	_sin_pasto(9, 4, 8.0)
+	for f in 3: # las gradas donde se corta la greda, en media luna
+		for i in 7 - f:
+			var a := PI * 0.62 + (i + 0.5 * f) * 0.3
+			var g := Node3D.new()
+			_bloque_an(g, Vector3(2.9, 1.4 + f * 0.85, 1.9), ["barro_mojado", "cano_osc", "barro_seco"][f], Vector3(0, -0.8, 0))
+			if (i + f) % 2 == 0:
+				g.add_child(_caja_an(Vector3(2.5, 0.1, 1.5), "barro_mojado" if f else "cano_osc", Vector3(0.1, 0.58 + f * 0.85, 0)), true)
+			_armazon_ao(g, -4.0 + cos(a) * (8.2 + f * 1.8), -3.0 + sin(a) * (8.2 + f * 1.8), -a + PI * 0.5)
+	var charco := Node3D.new()
+	charco.add_child(_tubo_an(4.4, 4.2, 0.4, "barro_mojado", Vector3(0, -0.33, 0)), true)
+	charco.add_child(_tubo_an(2.9, 2.9, 0.1, "agua", Vector3(0.5, 0.02, 0.3)), true)
+	_armazon_ao(charco, -5.4, -4.4)
+	# La grúa de contrapeso: sube baldes de greda y baja albañiles.
+	var grua := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		_palo_an(grua, Vector3(s * 1.0, -0.4, 0.9), Vector3(0, 4.4, 0), 0.18, "madera_osc")
+		_palo_an(grua, Vector3(s * 1.0, -0.4, -0.9), Vector3(0, 4.4, 0), 0.18, "madera_osc")
+	_palo_an(grua, Vector3(-3.0, 3.4, 0), Vector3(4.6, 6.0, 0), 0.2, "madera_vieja")
+	grua.add_child(_pintar_an(kit.boulder(Vector3(1.5, 1.4, 1.3), "paja", 5, Vector3(-3.0, 3.0, 0)), "piedra"), true)
+	_palo_an(grua, Vector3(4.5, 5.9, 0), Vector3(4.5, 2.2, 0), 0.05, "soga")
+	grua.add_child(_tubo_an(0.34, 0.46, 0.6, "madera_azul", Vector3(4.5, 1.66, 0)), true)
+	grua.add_child(_tubo_an(0.42, 0.42, 0.06, "barro_mojado", Vector3(4.5, 2.2, 0)), true)
+	grua.add_child(kit.solid(Vector3(1.8, 3.0, 1.6)), true)
+	_armazon_ao(grua, -1.0, 3.4, 2.3)
+	# El pisadero: una noria con dos ruedas de carro que dan vueltas sobre el barro.
+	var noria := Node3D.new()
+	noria.add_child(_tubo_an(3.5, 3.4, 0.6, "ladrillo", Vector3(0, -0.4, 0)), true)
+	noria.add_child(_tubo_an(3.1, 3.1, 0.12, "barro_mojado", Vector3(0, 0.12, 0)), true)
+	noria.add_child(_tubo_an(0.2, 0.16, 1.7, "madera_osc", Vector3(0, 0.1, 0)), true)
+	noria.add_child(_rollo_an(0.11, 6.4, "madera_vieja", Vector3(0.6, 1.0, 0)), true)
+	for s: float in [-1.0, 1.0]:
+		noria.add_child(_pintar_an(_aro_pu(0.8, 0.12, "oro", Vector3(s * 1.8, 1.0, 0), Vector3(0, 0, PI * 0.5)), "madera_osc"), true)
+		for k in 3:
+			_sesgo_an(noria, Vector3(0.08, 1.56, 0.1), "madera_vieja", Vector3(s * 1.8, 1.0, 0), Vector3(k * PI / 3.0, 0, 0))
+	noria.add_child(kit.solid(Vector3(4.6, 1.4, 4.6)), true)
+	_armazon_ao(noria, 9.6, -7.4, 0.6)
+	# El tendal: adobes de canto, en damero. Los de la punta ya tienen huellas de alguien apurado.
+	for f in 5:
+		var hilera := Node3D.new()
+		for i in 8:
+			hilera.add_child(_caja_an(Vector3(0.62, 0.32, 0.3), "barro_seco" if f > 1 else "barro_mojado", Vector3(-3.6 + i * 1.02 + 0.3 * (f % 2), -0.06, 0)), true)
+		hilera.add_child(kit.solid(Vector3(8.0, 0.3, 0.3), Vector3(0, -0.06, 0)), true)
+		_armazon_ao(hilera, 9.6, 3.0 + f * 1.5, 0.06)
+	for q: Array in [[4.0, 9.8, 0.3, 5, 1], [15.0, 6.2, 1.1, 4, 0], [14.4, 1.2, 0.2, 3, 2]]:
+		var pila := Node3D.new()
+		_pila_an(pila, Vector3(0, -0.12, 0), 0.0, q[3], q[4], "barro_seco")
+		_armazon_ao(pila, q[0], q[1], q[2])
+	var i_b := 0
+	for q: Array in [[-9.6, -0.8, "Greda roja, sin piedras. Huele a lluvia de otro siglo."], [-8.4, -7.0, "Greda gris. Se pega a los dedos y no se quiere ir."], [-2.6, -10.0, "Greda blanca, casi cal. La que usan para las esquinas."]]:
+		i_b += 1
+		var ta := Node3D.new()
+		ta.add_child(_pintar_an(kit.boulder(Vector3(1.3, 0.9, 1.1), "paja", i_b), ["cano", "mezcla", "cal_vieja"][i_b - 1]), true)
+		_palo_an(ta, Vector3(0.1, 0.2, 0), Vector3(0.5, 1.5, 0.2), 0.05, "madera_osc")
+		_armazon_ao(ta, q[0] + 0.8, q[1] + 0.6)
+		marca("greda_buena_%d" % i_b, "greda_buena", "obra", "Sacar un pan de greda", q[0], q[1], q[2])
+	_carretilla_an(4.0, -3.0, 2.0, "")
+	pon("costal", 13.6, -3.0, 0.3)
+	pon("costal", 14.4, -2.2, 1.3)
+	_cartel_an("PISE FUERTE:\nESTO ES SU CASA", Vector2(2.6, 0.9), 4.6, -12.6, 0.3, "teja_osc", 0.004)
+	farol(3.2, 6.4)
+	inscripcion("barrial", 6.4, 1.0, "Escrito con el dedo en un adobe", "Este va para la casa 14 ½. Que le toque pared de cocina, que es la que más escucha.")
+	manada("an_lombrices_k", ["lombriz_desague"], 3, -18.4, -4.0, 2.2)
+	manada("an_hormigueros_k", ["hormiguero_rodillo"], 2, 17.6, 11.0, 2.0)
+	manada("an_zarandas_k", ["zaranda_hambrienta"], 3, 6.0, -19.4, 2.0)
+	recurso("mineral", -10.4, 12.4)
+	recurso("mineral", 18.8, -10.8)
+	cofre(premio(2), -6.6, -9.6 + 1.0, 0.8)
+	plantas(["roca_f", "roca_e", "arbol_muerto_c"], 9, 20.0, 23.0, 0.8, 1.3)
+	zona_mision("an_corte", "El Barrial", 22.0)
+
+func an_horno() -> void:
+	giro = 1.75
+	# El Horno Viejo: el único edificio que la ciudad deja donde está, porque nadie quiso cargarlo prendido.
+	_sin_pasto(0, 0, 11.0)
+	var horno := Node3D.new()
+	horno.add_child(_tubo_an(4.9, 4.6, 1.2, "piedra", Vector3(0, -0.7, 0)), true)
+	for q: Array in [[4.3, 4.1, 0.46, "ladrillo"], [4.1, 3.6, 1.5, "teja_osc"], [3.6, 2.9, 2.54, "ladrillo"], [2.9, 1.9, 3.58, "teja_osc"], [1.9, 1.2, 4.62, "ladrillo"]]:
+		horno.add_child(_tubo_an(q[0], q[1], 1.08, q[3], Vector3(0, q[2], 0)), true)
+	horno.add_child(_tubo_an(1.1, 0.8, 2.6, "cano_osc", Vector3(0, 5.66, 0)), true)
+	horno.add_child(_tubo_an(1.0, 1.0, 0.26, "hierro", Vector3(0, 7.9, 0)), true)
+	for i in 4: # cuatro bocas, y en todas hay fuego
+		var a := i * PI * 0.5
+		var boca := Node3D.new()
+		boca.rotation.y = a
+		boca.add_child(_caja_an(Vector3(2.0, 1.2, 1.4), "ladrillo", Vector3(0, 0.3, -3.9)), true)
+		boca.add_child(_tapa_an(1.0, 1.4, "ladrillo", Vector3(0, 1.5, -4.6)), true)
+		boca.add_child(_caja_an(Vector3(1.2, 1.1, 0.08), "brasa", Vector3(0, 0.4, -4.6)), true)
+		boca.add_child(_tapa_an(0.6, 0.08, "brasa", Vector3(0, 1.5, -4.65)), true)
+		boca.add_child(_caja_an(Vector3(1.4, 0.12, 0.5), "hierro", Vector3(0, 0.36, -4.8)), true)
+		horno.add_child(boca, true)
+	for i in 2:
+		var ch := kit.solid(Vector3(7.8, 4.0, 7.8))
+		ch.rotation.y = i * PI * 0.25
+		horno.add_child(ch, true)
+	_armazon_ao(horno, 0, 0, 0.3)
+	humo(0, 0, 8.2, 34, 1.6)
+	brillo(0, -6.0, 1.4, 2.4, 9.0, Color("ff9a4a"))
+	brillo(0, 6.0, 1.4, 2.0, 9.0, Color("ff9a4a"))
+	# El galpón: techo de cañas y todo lo que espera turno.
+	var galpon := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		for i in 3:
+			galpon.add_child(_tubo_an(0.14, 0.11, 3.5 + 0.8 * (s + 1.0) * 0.5, "madera_osc", Vector3((i - 1) * 3.6, -0.6, s * 1.9)), true)
+			galpon.add_child(kit.solid(Vector3(0.3, 2.4, 0.3), Vector3((i - 1) * 3.6, 0, s * 1.9)), true)
+		galpon.add_child(_caja_an(Vector3(7.8, 0.18, 0.18), "madera_osc", Vector3(0, 2.84 + 0.8 * (s + 1.0) * 0.5, s * 1.9)), true)
+	_sesgo_an(galpon, Vector3(8.6, 0.16, 5.4), "paja", Vector3(0, 3.5, 0), Vector3(-0.206, 0, 0))
+	for i in 4:
+		_pila_an(galpon, Vector3(-2.7 + i * 1.8, -0.1, 0.9), 0.0, 6 - i, i % 3)
+	_armazon_ao(galpon, -11.0, 3.6, RegionKit.face(-11.0, 3.6, -2, -2))
+	# El nido del hornero: la envidia de Rosendo. Está mejor hecho que el horno, y lo sabe.
+	var nido := Node3D.new()
+	nido.add_child(_tubo_an(0.26, 0.2, 3.6, "madera_osc", Vector3(0, -0.6, 0)), true)
+	nido.add_child(_tubo_an(0.9, 1.0, 0.24, "madera_vieja", Vector3(0, 2.9, 0)), true)
+	for q: Array in [[1.0, 1.24, 0.5, 3.1], [1.24, 1.16, 0.6, 3.58], [1.16, 0.74, 0.5, 4.16], [0.74, 0.1, 0.34, 4.64]]:
+		nido.add_child(_tubo_an(q[0], q[1], q[2], "barro_seco" if q[3] < 4.0 else "cano", Vector3(0, q[3], 0)), true)
+	nido.add_child(_tapa_an(0.44, 0.2, "hueco", Vector3(0.2, 3.8, -1.22)), true)
+	nido.add_child(kit.solid(Vector3(0.6, 4.0, 0.6)), true)
+	_armazon_ao(nido, 9.4, 7.0, RegionKit.face(9.4, 7.0, 4, 2))
+	marca("nido_hornero", "nido_hornero", "obra", "Mirar cómo está hecho el nido", 7.6, 5.4, "Barro, paja y paciencia: una pared curva adentro de otra pared curva, para que el viento se pierda. Ni una regla. Ni un plano. Ni un ángulo recto.")
+	# El patio de enfriar, con los ladrillos que salieron con visita.
+	var i_h := 0
+	for q: Array in [[7.4, -6.4, "Una patita de fénec, bien marcada. Cruzó corriendo cuando el barro estaba fresco."], [10.4, -2.6, "Un pie de chico, descalzo. Al lado, el del que lo corría."], [4.6, -9.8, "Una huella de rueda. Va para adelante y, dos ladrillos después, vuelve."]]:
+		i_h += 1
+		var ca := Node3D.new()
+		for i in 3:
+			for j in 3:
+				ca.add_child(_caja_an(Vector3(0.6, 0.28, 0.34), "ladrillo" if (i + j) % 2 else "teja_viva", Vector3((i - 1) * 0.68, -0.08, (j - 1) * 0.44)), true)
+		ca.add_child(_caja_an(Vector3(0.18, 0.03, 0.22), "teja_osc", Vector3(0.05, 0.195, 0.02)), true)
+		_armazon_ao(ca, q[0], q[1], i_h * 0.6)
+		marca("ladrillo_pisado_%d" % i_h, "ladrillo_pisado", "obra", "Apartar el ladrillo pisado", q[0] - 1.3, q[1] - 0.9, q[2])
+	pon("lena", -6.8, -7.2, 0.6)
+	pon("lena", -8.6, -5.8, 0.9)
+	pon("barril", -6.4, 6.6, 0.1, 0.95)
+	pon("banco_carpintero", -10.0, -2.6, 1.3)
+	_carretilla_an(-4.6, -9.4, 2.6, "ladrillos")
+	_cartel_an("HOY SE HORNEA.\nAYER TAMBIÉN.", Vector2(2.6, 0.9), 2.0, -11.6, 0.1, "teja_osc", 0.004)
+	farol(-3.4, 9.6)
+	inscripcion("horno", 4.4, 9.8, "Ladrillo clavado en la puerta del patio", "No se fía, no se presta, no se apura. Si sale torcido, se pone igual: la ciudad ya lo va a enderezar.")
+	for q: Array in [["parada_rosendo1", 1.4, -6.8, 0.0, 0.0], ["parada_rosendo2", -8.6, 0.8, -11.0, 3.6], ["parada_rosendo3", 5.4, 3.0, 9.4, 7.0], ["parada_rosendo4", -6.6, -4.6, -6.8, -7.2], ["parada_rosendo5", 4.6, -5.2, 7.4, -6.4]]:
+		_punto_pr(q[0], q[1], q[2], q[3], q[4])
+	_vecino("rosendo", 0.4, -8.2)
+	manada("an_horneros_h", ["hornero_nido"], 3, -2.0, 20.0, 1.8)
+	manada("an_cales_h", ["cal_viva"], 3, 16.6, 14.0, 1.8)
+	manada("an_bateas_h", ["batea_revuelta"], 2, 20.0, -9.0, 1.6)
+	recurso("madera", -16.4, -8.6)
+	recurso("mineral", -13.0, 15.0)
+	cofre(premio(2), -12.4, 6.6, 2.4)
+	plantas(["roca_f", "roca_e", "arbol_muerto_c"], 8, 18.0, 21.0, 0.8, 1.2)
+	zona_mision("an_horno", "El Horno Viejo", 20.0)
+
+func an_cordel() -> void:
+	giro = -0.2
+	# El Tendido: las estacas que marcan por dónde va a ir la ciudad. De a una parecen derechas; de arriba, no.
+	var tendido := Node3D.new()
+	var antes_ := Vector3.ZERO
+	var i_e := 0
+	for i in 9:
+		var t := -1.0 + i * 0.25
+		var p_ := Vector2(17.0 * t, -9.0 + 7.4 * t * t) # la curva que nadie dibujó en el plano
+		var y_ := _cota(p_.x, p_.y)
+		var arriba := Vector3(p_.x, y_ + 1.5, p_.y)
+		tendido.add_child(_caja_an(Vector3(0.16, 2.2, 0.16), "madera_vieja" if i % 2 else "madera_osc", Vector3(p_.x, y_ - 0.6, p_.y)), true)
+		tendido.add_child(_caja_an(Vector3(0.24, 0.16, 0.24), "tela_roja", Vector3(p_.x, y_ + 1.56, p_.y)), true)
+		tendido.add_child(_caja_an(Vector3(0.9, 0.3, 0.9), "cal", Vector3(p_.x, y_ - 0.24, p_.y)), true)
+		if i > 0:
+			_palo_an(tendido, antes_, arriba, 0.04, "tela_roja")
+		antes_ = arriba
+		if i % 2 == 0 and i < 8:
+			i_e += 1
+			marca("estaca_cordel_%d" % i_e, "estaca_cordel", "obra", "Leer la muesca de la estaca", p_.x, p_.y + 1.5, ["«Un dedo a la izquierda.» La letra es de Melitón.", "«Otro dedo a la izquierda. Nadie preguntó.»", "«Igual que papá. Igual que el abuelo. Un dedo.»", "Esta no tiene muesca. Tiene una raya de tiza que apunta a la ciudad, y atrás de la raya se ven unos ladrillos viejos asomando en la arena."][i_e - 1])
+	_armazon_ao(tendido, 0, 0)
+	# La mira: una torre de cañas para ver derecho.
+	var mira := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		for k: float in [-1.0, 1.0]:
+			_palo_an(mira, Vector3(s * 1.6, -0.5, k * 1.6), Vector3(s * 1.1, 5.2, k * 1.1), 0.16, "madera_osc")
+		_palo_an(mira, Vector3(s * 1.55, 0.2, -1.55), Vector3(s * 1.2, 4.2, 1.2), 0.07, "soga")
+		_palo_an(mira, Vector3(-1.55, 0.2, s * 1.55), Vector3(1.2, 4.2, s * 1.2), 0.07, "soga")
+	mira.add_child(_caja_an(Vector3(2.9, 0.14, 2.9), "madera_vieja", Vector3(0, 5.1, 0)), true)
+	for s: float in [-1.0, 1.0]:
+		mira.add_child(_caja_an(Vector3(2.9, 0.08, 0.08), "madera_osc", Vector3(0, 6.0, s * 1.4)), true)
+		mira.add_child(_caja_an(Vector3(0.08, 0.08, 2.9), "madera_osc", Vector3(s * 1.4, 6.0, 0)), true)
+		for k: float in [-1.0, 1.0]:
+			mira.add_child(_caja_an(Vector3(0.1, 1.0, 0.1), "madera_osc", Vector3(s * 1.4, 5.1, k * 1.4)), true)
+	mira.add_child(_tubo_an(0.07, 0.05, 1.3, "hierro", Vector3(0, 5.2, -0.8)), true)
+	_palo_an(mira, Vector3(0, 6.5, -0.2), Vector3(0, 6.6, -1.6), 0.18, "bronce")
+	for i in 11:
+		mira.add_child(_caja_an(Vector3(0.6, 0.06, 0.08), "madera_vieja", Vector3(0, 0.3 + i * 0.45, 1.66 - i * 0.045)), true)
+	for s: float in [-0.32, 0.32]:
+		_palo_an(mira, Vector3(s, -0.3, 1.74), Vector3(s, 5.2, 1.16), 0.07, "madera_osc")
+	mira.add_child(kit.solid(Vector3(3.0, 5.0, 3.0)), true)
+	_armazon_ao(mira, 2.4, 5.6, 0.2)
+	marca("mira_curva", "mira_curva", "obra", "Mirar el tendido desde el pie de la mira", 2.0, 2.2, "Con un ojo cerrado, las estacas dejan de ser una fila y son lo que son: un pedazo de rueda. Una rueda grandísima, con la ciudad en el borde.")
+	# La mesa de Melitón: plomadas, jalones y un compás que esconde bajo la lona.
+	var mesa := Node3D.new()
+	mesa.add_child(_caja_an(Vector3(2.4, 0.1, 1.2), "regla_madera", Vector3(0, 0.82, 0)), true)
+	for s: float in [-1.0, 1.0]:
+		_palo_an(mesa, Vector3(s * 0.9, -0.2, 0.5), Vector3(s * 0.9, 0.84, -0.4), 0.09, "madera_osc")
+		_palo_an(mesa, Vector3(s * 0.9, -0.2, -0.5), Vector3(s * 0.9, 0.84, 0.4), 0.09, "madera_osc")
+	mesa.add_child(_caja_an(Vector3(1.3, 0.16, 0.9), "arpillera", Vector3(-0.4, 0.92, 0)), true)
+	_palo_an(mesa, Vector3(0.5, 1.02, -0.3), Vector3(0.2, 0.98, 0.5), 0.05, "bronce")
+	_palo_an(mesa, Vector3(0.5, 1.02, -0.3), Vector3(0.9, 0.98, 0.4), 0.05, "bronce")
+	mesa.add_child(kit.solid(Vector3(2.4, 0.9, 1.2)), true)
+	_armazon_ao(mesa, -7.4, 4.4, 0.4)
+	for i in 5: # el atado de jalones, blanco y rojo
+		var ja := Node3D.new()
+		for k in 4:
+			ja.add_child(_tubo_an(0.05, 0.05, 0.62, "tela_roja" if k % 2 else "cal", Vector3(0, -0.4 + k * 0.6, 0)), true)
+		_armazon_ao(ja, 9.4 + 0.9 * i, 6.8 + 0.7 * (i % 2))
+	for q: Array in [[-10.6, 0.4, 1.0], [7.6, -0.8, 0.3]]:
+		var ov := Node3D.new() # ovillos de cordel del alto de una persona
+		ov.add_child(_rollo_an(0.7, 0.9, "hilo", Vector3(0, 0.62, 0)), true)
+		for s: float in [-1.0, 1.0]:
+			ov.add_child(_rollo_an(0.86, 0.1, "madera_azul", Vector3(s * 0.5, 0.72, 0)), true)
+		ov.add_child(kit.solid(Vector3(1.1, 1.5, 1.5)), true)
+		_armazon_ao(ov, q[0], q[1], q[2])
+	pon("tienda_lona", -4.4, 10.6, 2.8)
+	fogata(-0.8, 10.8)
+	farol(5.4, 1.4)
+	_cartel_an("AL MAR: DERECHO", Vector2(2.6, 0.6), 0.4, -13.4, 0.0, "indigo", 0.0044)
+	inscripcion("tendido", -9.4, 7.4, "Tapa de cuaderno de campo", "Oficio de cordelero: tensar, clavar, callar. (La última palabra la agregó otra mano.)")
+	manada("an_teros_d", ["tero_estaca"], 4, 14.6, -11.0, 1.8)
+	manada("an_saltamontes_d", ["saltamontes_escuadra"], 3, -15.0, -11.0, 1.6)
+	manada("an_suricatas_d", ["suricata_nivel"], 3, 13.2, 13.0, 1.6)
+	recurso("hierba", -16.6, 6.6)
+	recurso("madera", 17.6, 3.4)
+	cofre(premio(2), -6.6, 14.4, 0.6)
+	plantas(["roca_f", "roca_e", "arbol_muerto_c"], 7, 16.0, 19.5, 0.8, 1.2)
+	zona_mision("an_cordel", "El Tendido", 19.0)
