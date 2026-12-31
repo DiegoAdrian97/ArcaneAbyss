@@ -293,3 +293,24 @@ func test_teatro_specials() -> void:
 			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
 			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
 	eq(usados.size(), 40, "golpes sin repetir")
+
+func test_eco_specials() -> void:
+	var usados := {}
+	for id: StringName in [&"avispon_cera", &"babosa_miel", &"caracol_buzon", &"ciervo_timbres", &"cizalla_andante",
+			&"copista_hueco", &"corneja_luto", &"escribano_ciego", &"galgo_hilo", &"grillo_clave",
+			&"lechuza_actas", &"liebre_plica", &"mordaza_tipo", &"notario_final", &"panalero",
+			&"polilla_margen", &"rastreador_lacre", &"rueda_relevo", &"sello_real", &"sepulturero_sobres",
+			&"tintero_errante", &"velon_duelo"]:
+		var e := EnemyFactory.spawn(id, 22, Vector3.ZERO, {"parent": tree.root})
+		_nodes.append(e)
+		ok(e.model != null, "cuerpo " + id)
+		ok(e.model.find_children("*", "AnimationPlayer", true, false).size() > 0, "animado " + id)
+		var special: Array = e.def.attacks.filter(func(a: Dictionary) -> bool: return a.shape == &"postal")
+		eq(special.size(), 2, "golpes propios " + id)
+		for a: Dictionary in special:
+			usados[a.fx] = true
+			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
+			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
+	eq(usados.size(), 44, "golpes sin repetir")
+
+

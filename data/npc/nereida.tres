@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"valle"
 dialogue = &"dlg_nereida"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "eco_nereida1"}, {"anim": "idle", "hour": 13, "point": "eco_nereida2"}, {"anim": "idle", "hour": 20, "point": "eco_nereida1"}])
-greetings = {1: ["Mostrame los dedos. Si tenés tinta debajo de las uñas, todavía sos de los nuestros."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "eco_nereida1"}, {"anim": "idle", "hour": 11, "point": "eco_nereida2"}, {"anim": "work", "hour": 12, "point": "eco_nereida1"}, {"anim": "sit", "hour": 16, "point": "eco_nereida3"}, {"anim": "work", "hour": 18, "point": "eco_nereida1"}, {"anim": "sit", "hour": 21, "point": "eco_mesa3"}])
+greetings = {
+1: ["Mostrame los dedos. Si tenés tinta debajo de las uñas, todavía sos de los nuestros.", "No dobles la punta de la hoja. Se acuerda."],
+50: ["Te guardé un cuaderno en blanco. Cosido, no pegado."],
+"extra": [{"conditions": [{"type": "quest_state", "id": "eco_padron", "value": "completada"}], "lines": ["Escuchá. Nada. Llevo años esperando esta nada.", "Mañana abro la escuela. Traé hilo."]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.0,

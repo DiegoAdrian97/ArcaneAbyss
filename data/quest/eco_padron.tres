@@ -3,7 +3,16 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
-[sub_resource type="Resource" id="Resource_eco_padron_0"]
+[sub_resource type="Resource" id="eco_padron_puntadas"]
+script = ExtResource("2_paso")
+id = &"puntadas"
+text = "Buscá la puntada en el archivo, la imprenta, el camposanto y el pórtico"
+type = &"interact"
+target = &"puntada_eco"
+count = 4
+marker = &"archivo_eco"
+
+[sub_resource type="Resource" id="eco_padron_llegar"]
 script = ExtResource("2_paso")
 id = &"llegar"
 text = "Llegá al Tribunal del Porte, al noreste de la posta"
@@ -11,25 +20,23 @@ type = &"reach"
 target = &"tribunal_eco"
 marker = &"tribunal_eco"
 
-[sub_resource type="Resource" id="Resource_eco_padron_1"]
+[sub_resource type="Resource" id="eco_padron_defensores"]
 script = ExtResource("2_paso")
 id = &"defensores"
 text = "Derrotá al Notario del silencio"
 type = &"kill"
 target = &"notario_final"
-count = 1
 marker = &"tribunal_eco"
 
-[sub_resource type="Resource" id="Resource_eco_padron_3"]
+[sub_resource type="Resource" id="eco_padron_recoger"]
 script = ExtResource("2_paso")
 id = &"recoger"
 text = "Cosé la última página al padrón"
 type = &"interact"
 target = &"padron_eco"
-count = 1
 marker = &"tribunal_eco"
 
-[sub_resource type="Resource" id="Resource_eco_padron_4"]
+[sub_resource type="Resource" id="eco_padron_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
 text = "Volvé con Nereida"
@@ -43,9 +50,9 @@ act = 1
 giver = &"nereida"
 region = &"valle"
 level = 21
-steps = Array[ExtResource("2_paso")]([SubResource("Resource_eco_padron_0"), SubResource("Resource_eco_padron_1"), SubResource("Resource_eco_padron_3"), SubResource("Resource_eco_padron_4")])
+steps = Array[ExtResource("2_paso")]([SubResource("eco_padron_puntadas"), SubResource("eco_padron_llegar"), SubResource("eco_padron_defensores"), SubResource("eco_padron_recoger"), SubResource("eco_padron_volver")])
 rewards = {"xp": 1200, "resources": {"oro": 90}}
 prerequisites = Array[StringName]([&"eco_prensa"])
 id = &"eco_padron"
 display_name = "El nombre del remitente"
-description = "La prensa paró pero el notario sigue dictando. Seguí la cuesta al noreste, vencelo y cosé el padrón con las dos puntadas de la matriz. Dejá la aguja adentro."
+description = "La prensa paró, pero el notario sigue dictando. Los chicos dejaron la misma puntada en cuatro lugares del correo; con ella se cierra el padrón, en el tribunal del noreste. La aguja queda adentro."

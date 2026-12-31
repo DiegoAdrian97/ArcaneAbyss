@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"valle"
 dialogue = &"dlg_alda"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "eco_alda1"}, {"anim": "idle", "hour": 13, "point": "eco_alda2"}, {"anim": "idle", "hour": 20, "point": "eco_alda1"}])
-greetings = {1: ["Si escuchás tu nombre, quedate acá. Los perros también lo escuchan."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "eco_alda1"}, {"anim": "work", "hour": 9, "point": "eco_alda3"}, {"anim": "idle", "hour": 12, "point": "eco_alda2"}, {"anim": "sit", "hour": 13, "point": "eco_mesa1"}, {"anim": "work", "hour": 15, "point": "eco_alda1"}, {"anim": "sit", "hour": 20, "point": "eco_mesa1"}])
+greetings = {
+1: ["Si escuchás tu nombre, quedate acá. Los perros también lo escuchan.", "Esta carta pesa más que ayer. Nadie la abrió."],
+50: ["A vos no te cobro el porte. No se lo cuentes a los demás."],
+"extra": [{"conditions": [{"type": "quest_state", "id": "eco_padron", "value": "completada"}], "lines": ["Hoy pesé la saca dos veces. Pesa lo que tiene que pesar.", "Llegó una carta para vos. Es una cuenta, quedate en paz."]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.35,

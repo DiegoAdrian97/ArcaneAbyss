@@ -353,8 +353,15 @@ func test_alud_callado() -> void:
 func test_posta_eco() -> void:
 	var s := _armar(-3000, -1870)
 	var found := _hallados(s, "eco")
+	var golpes := {}
 	for id: StringName in [&"rastreador_lacre", &"copista_hueco", &"lechuza_actas", &"polilla_margen", &"escribano_ciego", &"cizalla_andante", &"tintero_errante", &"mordaza_tipo", &"avispon_cera", &"panalero", &"babosa_miel", &"ciervo_timbres", &"liebre_plica", &"galgo_hilo", &"corneja_luto", &"velon_duelo", &"sepulturero_sobres", &"rueda_relevo", &"caracol_buzon", &"grillo_clave", &"notario_final", &"sello_real"]:
-		ok(found.has(id) and Database.get_def(&"enemy", id) != null, "falta %s" % id)
+		ok(found.has(id), "falta %s" % id)
+		var ficha := Database.get_def(&"enemy", id) as EnemyDefinition
+		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "cuerpo propio")
+		for ataque: Dictionary in ficha.attacks:
+			eq(ataque.shape, &"postal", "golpe del correo")
+			golpes[ataque.fx] = true
+	eq(golpes.size(), 44, "golpes distintos")
 	_vecinos_y_misiones(found, ["alda", "beltran", "nereida", "cosme", "bruna"],
 		[&"eco_sacos", &"eco_prensa", &"eco_padron", &"eco_cera", &"eco_relevo"])
 	s.free()

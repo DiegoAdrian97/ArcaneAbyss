@@ -227,21 +227,25 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 
 | ID | Tipo | (x,z) | Uso |
 |---|---|---|---|
-| `posta_eco` | zona | (−3000,−1870) | Posada y establo |
-| `alda` | NPC | posta | `eco_alda1`, `eco_alda2`, entrega de `eco_sacos` por `charla_alda_eco` |
-| `beltran` | NPC | posta | `eco_beltran1`, `eco_beltran2`, entrega de `eco_prensa` por `charla_beltran_eco` |
-| `carro_eco` / `saca_eco` | zona / interact | (−2880,−1870) | `eco_sacos`, dos `rastreador_lacre` |
-| `torre_eco` / `matriz_eco` | zona / interact | (−2940,−1970) | `eco_prensa`, dos `copista_hueco` |
-| `archivo_eco` | zona | (-3032,-2010) | Archivo de las Ausencias · lechuza_actas, polilla_margen, escribano_ciego |
-| `prensa_eco` | zona | (-3032,-1945) | Imprenta de las Hojas · cizalla_andante, tintero_errante, mordaza_tipo |
-| `apiario_eco` | zona | (-2856,-1945) | Colmenas del Lacre · avispon_cera, panalero, babosa_miel |
-| `corral_eco` | zona | (-3032,-1819) | Corral de las Bridas · ciervo_timbres, liebre_plica, galgo_hilo |
-| `duelo_eco` | zona | (-2944,-1819) | Camposanto de Cartas · corneja_luto, velon_duelo, sepulturero_sobres |
-| `relevo_eco` | zona | (-2856,-1819) | Pórtico del Silbato · rueda_relevo, caracol_buzon, grillo_clave |
-| `tribunal_eco` | zona | (-2856,-2010) | Tribunal del Porte · notario_final, sello_real |
-| `nereida` | NPC | posta | `eco_nereida1`, `eco_nereida2`, `eco_padron`, `padron_eco`, `charla_nereida_eco` |
-| `bruna` | NPC | posta | `eco_bruna1`, `eco_bruna2`, `eco_relevo`, `brida_eco`, `charla_bruna_eco` |
-| `cosme` | NPC | posta | `eco_cosme1`, `eco_cosme2`, `eco_cera`, `reina_eco`, `charla_cosme_eco` |
+| `posta_eco` | zona | (−3000,−1870) | Posada, establo y talleres; mesa común `eco_mesa1`, `eco_mesa2`, `eco_mesa3` |
+| `alda` | NPC | posta | `eco_alda1`, `eco_alda2`, `eco_alda3`, `eco_sacos`, `charla_alda_eco` |
+| `beltran` | NPC | posta | `eco_beltran1`, `eco_beltran2`, `eco_beltran3`, `eco_prensa` (decisión `fundir`/`guardar`), `charla_beltran_eco` |
+| `nereida` | NPC | posta | `eco_nereida1`, `eco_nereida2`, `eco_nereida3`, `eco_padron`, `charla_nereida_eco`; lee la matriz en `eco_prensa` por `charla_signos_eco` |
+| `cosme` | NPC | posta | `eco_cosme1`, `eco_cosme2`, `eco_cosme3`, `eco_cera`, `charla_cosme_eco` |
+| `bruna` | NPC | posta | `eco_bruna1`, `eco_bruna2`, `eco_bruna3`, `eco_relevo`, `charla_bruna_eco` |
+| `carro_eco` / `carta_barro_eco` / `saca_eco` | zona / interact ×3 (`carta_barro_1` a `3`) / interact | (−2880,−1870) | `eco_sacos`: 3 `rastreador_lacre` de 4; además `galgo_hilo` |
+| `torre_eco` / `matriz_eco` | zona / interact | (−2940,−1970) | `eco_prensa`: 3 `copista_hueco`; además `tintero_errante`, `polilla_margen` |
+| `puntada_eco` | interact ×4 | `puntada_1` archivo, `puntada_2` imprenta, `puntada_3` camposanto, `puntada_4` pórtico | `eco_padron` |
+| `archivo_eco` | zona | (−3032,−2010) | Archivo de las Ausencias · `lechuza_actas`, `escribano_ciego`, `polilla_margen` |
+| `prensa_eco` | zona | (−3032,−1945) | Imprenta de las Hojas · `cizalla_andante`, `tintero_errante`, `mordaza_tipo` |
+| `apiario_eco` / `colmena_lacrada_eco` / `reina_eco` | zona / interact ×3 (`lacre_1` a `3`) / interact | (−2856,−1945) | Colmenas del Lacre, `eco_cera`: 4 `avispon_cera`, 2 `panalero`; además `babosa_miel` |
+| `corral_eco` / `brida_eco` | zona / interact | (−3032,−1819) | Corral de las Bridas, `eco_relevo`: 2 `ciervo_timbres` de 3; además `liebre_plica`, `galgo_hilo` |
+| `duelo_eco` | zona | (−2944,−1819) | Camposanto de Cartas · `corneja_luto`, `velon_duelo`, `sepulturero_sobres` |
+| `relevo_eco` / `silbato_eco` | zona / interact | (−2856,−1819) | Pórtico del Silbato, `eco_relevo` · `rueda_relevo`, `caracol_buzon`, `grillo_clave` |
+| `tribunal_eco` / `padron_eco` | zona / interact | (−2856,−2010) | Tribunal del Porte, `eco_padron`: 1 `notario_final`; además `sello_real`, `escribano_ciego`, `mordaza_tipo` |
+
+Lo que cambia después de la historia (charlas y saludos) mira `quest_state` de `eco_padron` en `completada`: la zona no guarda marca propia.
+Sueltos en el Valle: `liebre_plica`, `polilla_margen`, `rastreador_lacre`, `tintero_errante`.
 
 ## El Astillero Inverso (Dimensión del Vacío)
 

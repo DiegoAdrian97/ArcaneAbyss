@@ -8,28 +8,9 @@ const WEAPON := "res://assets/models/armas/%s.glb"
 const WORLD_SCRIPT := "res://src/world/world.gd"
 ## id base (primera palabra) o id entero -> [radio, alto]
 const SIZES := {
-	"rastreador": [0.43, 1.15],
-	"copista": [0.56, 2.05],
-	"lechuza": [0.43, 1.75],
 	"polilla": [0.43, 1.75],
-	"escribano": [0.56, 2.05],
-	"cizalla": [0.43, 1.15],
-	"tintero": [0.43, 1.15],
-	"mordaza": [0.56, 2.05],
-	"avispon": [0.43, 1.75],
-	"panalero": [0.56, 2.05],
-	"babosa": [0.43, 1.3],
 	"ciervo": [0.43, 1.15],
-	"liebre": [0.43, 1.15],
-	"galgo": [0.43, 1.15],
-	"corneja": [0.43, 1.75],
-	"velon": [0.43, 1.75],
-	"sepulturero": [0.56, 2.05],
-	"rueda": [0.56, 1.3],
 	"caracol": [0.56, 1.3],
-	"grillo": [0.43, 1.15],
-	"notario": [0.56, 2.05],
-	"sello": [0.56, 2.05],
 	"devorador": [1.1, 3.4],
 	"acechador": [0.55, 1.2], "guardian": [0.75, 2.4], "hechicero": [0.42, 1.9], "invocador": [0.45, 2.0],
 	"espectro": [0.45, 2.0], "esbirro": [0.33, 1.5], "guardia": [0.42, 1.85], "adepto": [0.4, 1.85],
@@ -68,6 +49,8 @@ const SIZES := {
 	"aplauso_hueco": [0.6, 1.5], "boletero_cobre": [0.5, 1.9], "candileja_fugaz": [0.4, 1.1], "clave_de_pico": [0.45, 2.2], "contrapeso_seda": [0.6, 2.0], "dama_abanico": [0.5, 2.1], "escotilla_mimo": [0.6, 0.9],
 	"fagot_viudo": [0.45, 2.1], "farandula_doble": [0.6, 1.8], "libreto_suelto": [0.5, 2.0], "mascara_humo": [0.5, 2.1], "monoculo_iris": [0.45, 1.6], "nudo_italiano": [0.5, 1.1], "percha_curva": [0.45, 2.2],
 	"platea_dentada": [0.75, 1.3], "primera_sombra": [0.55, 2.4], "sastre_mimbre": [0.5, 2.1], "telonero_roto": [0.55, 1.9], "timbal_parche": [0.65, 1.4], "tramoya_violin": [0.6, 2.8],
+	"avispon_cera": [0.45, 1.7], "babosa_miel": [0.6, 1.0], "caracol_buzon": [0.65, 1.35], "ciervo_timbres": [0.6, 2.2], "cizalla_andante": [0.55, 1.2], "copista_hueco": [0.6, 2.6], "corneja_luto": [0.42, 1.45], "escribano_ciego": [0.45, 1.95], "galgo_hilo": [0.42, 1.3], "grillo_clave": [0.5, 1.15], "lechuza_actas": [0.48, 1.95],
+	"liebre_plica": [0.36, 1.1], "mordaza_tipo": [0.65, 2.0], "notario_final": [0.6, 2.55], "panalero": [0.6, 1.95], "polilla_margen": [0.45, 1.95], "rastreador_lacre": [0.44, 1.0], "rueda_relevo": [0.6, 1.75], "sello_real": [0.6, 1.9], "sepulturero_sobres": [0.55, 2.1], "tintero_errante": [0.48, 1.2], "velon_duelo": [0.48, 1.95],
 }
 const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
 

@@ -6,8 +6,8 @@ const MARJAL := "res://assets/regions/marjal/models/%s.glb"
 ## Los lugares del mundo abierto. `armar` elige el constructor por el tipo que viene en data/mundo.json (mundo.py los reparte
 ## sobre suelo parejo de radio `r`). Adentro de cada uno todo va en metros desde su centro, girado con el lugar.
 
-## Quién anda suelto en cada zona.
-const GENTE := {&"valle": ["acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro"],
+## Quién anda suelto en cada zona. En el valle los de siempre van dos veces: los de la posta se cruzan una de cada cinco.
+const GENTE := {&"valle": ["acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro", "acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro", "liebre_plica", "polilla_margen", "rastreador_lacre", "tintero_errante"],
 	&"ciudad": ["alabardero_laton", "bobinador", "saboteador_faro", "guardian_laton", "esbirro_oseo_laton", "espectro_laton", "candileja_fugaz", "percha_curva", "libreto_suelto", "boletero_cobre", "nudo_italiano"],
 	&"marjal": ["acechador_pantano", "espectro_pantano", "invocador_pantano", "guardian_pantano", "hechicero_pantano", "cordero_vaho", "sapo_azulete", "golondrina_nudo", "ovillo_fatuo", "rata_jabon"],
 	&"cordillera": ["acechador_hielo", "esbirro_oseo_hielo", "guardian_hielo", "hechicero_hielo", "espectro_hielo", "zorro_facetado",
@@ -2376,64 +2376,52 @@ func jefe() -> void:
 	cofre("jefe", 0, -r + 7.0, PI)
 	kit.trigger(root, uid(), x, z, Vector3(p.r * 2.0, 20, p.r * 2.0), nombre())
 
-# La Posta del Eco
-func posta_eco() -> void:
-	giro = 0.0
-	_sin_pasto(0, 0, 11.0)
-	pon("taberna", 0, -6, PI)
-	pon("establo", -10, 3, PI * 0.5)
-	pon("carro", 9, 4, 1.2)
-	for lado in [-4, 4]:
-		pon("farol", lado, 5)
-		brillo(lado, 5, 2.3, 1.8, 8.0)
-	inscripcion("tabla", 0, 7, "Tarifa postal", "Una moneda por hoja. Dos por respuesta. Si la respuesta llega antes que la carta, avisale a Alda.")
-	_punto("eco_alda1", 5, 2, Vector2(9, 4))
-	_punto("eco_alda2", 2, 4)
-	_punto("eco_beltran1", -5, 2)
-	_punto("eco_beltran2", -2, 4)
-	_vecino("alda", 5, 2)
-	_vecino("beltran", -5, 2)
-	_casa_postal(-12, -11, PI, "archivo")
-	_casa_postal(12, -10, PI, "cera")
-	_casa_postal(13, 11, 0, "relevo")
-	_punto("eco_nereida1", -10, -5)
-	_punto("eco_nereida2", -2, 6)
-	_punto("eco_cosme1", 10, -4)
-	_punto("eco_cosme2", 5, -1)
-	_punto("eco_bruna1", 10, 8)
-	_punto("eco_bruna2", -6, 5)
-	_vecino("nereida", -10, -5)
-	_vecino("cosme", 10, -4)
-	_vecino("bruna", 10, 8)
-	zona_mision("posta_eco", "La Posta del Eco", 18)
+# La Posta del Eco. Las cartas que nadie contestó siguieron escribiéndose solas; cada lugar es una parada de ese correo.
+## `piezas`: [medida, material, base, giro en z]. El frente (−Z) mira hacia `rumbo`; el pie va hundido para que la ladera no lo descubra.
+## Con `fijo` las alturas se cuentan desde el centro del lugar y no desde el suelo de abajo: así calzan dos obras vecinas.
+func _obra_eco(dx: float, dz: float, rumbo: float, piezas: Array, fijo := false) -> void:
+	var obra := Node3D.new()
+	for q: Array in piezas:
+		var medida: Vector3 = q[0]
+		if q.size() > 3:
+			var torcida := _centrado(medida, q[1], q[3])
+			torcida.position = q[2] + Vector3.UP * medida.y * 0.5
+			obra.add_child(torcida, true)
+		else: # lo chico no traba el paso
+			obra.add_child(kit.block(medida, q[1], q[2]) if medida.length() > 1.5 else kit.box(medida, q[1], q[2]), true)
+	var at := _en(dx, dz)
+	kit.add(root, obra, at.x, at.y, rumbo - giro, -_cota(dx, dz) if fijo else 0.0, "ObraPostal")
 
-func carro_eco() -> void:
-	giro = 0.0
-	pon("carro", 0, -3, 1.1).rotate_z(1.4)
-	pon("barril", 4, -1)
-	pon("muro_b", -6, -4, 0.6)
-	marca("saca_eco", "saca_eco", "herramientas", "Abrir la saca", 0, 1, "Todas las cartas tienen el mismo sello. La cera sigue blanda.")
-	manada("eco_perros", ["rastreador_lacre"], 3, -5, 5, 5)
-	zona_mision("carro_eco", "El Carro Volcado", 18)
+## Hojas sueltas tiradas alrededor de un punto.
+func _hojas_eco(dx: float, dz: float, radio: float, n: int) -> void:
+	for i in n:
+		var a := rng.randf() * TAU
+		var r := sqrt(rng.randf()) * radio
+		var at := _en(dx + cos(a) * r, dz + sin(a) * r)
+		kit.add(root, kit.box(Vector3(0.3, 0.02, 0.21), "tela"), at.x, at.y, rng.randf() * TAU, 0.02, "Hoja")
 
-func torre_eco() -> void:
-	giro = 0.0
-	pon("torre", 0, -4)
-	for lado in [-1, 1]:
-		pon("muro_b", lado * 7, 3, lado * 0.6)
-		pon("farol", lado * 3, 2)
-		brillo(lado * 3, 2, 2.3, 1.5, 6)
-	inscripcion("tabla", -4, 6, "Libro de entregas", "Día primero, dos cartas. Día segundo, cuatro. Día décimo, se acabó el papel. Día undécimo, los árboles empezaron a andar.")
-	marca("matriz_eco", "matriz_eco", "herramientas", "Retirar la matriz", 0, 3, "Bajo la tinta hay dos nombres grabados con punta de compás.")
-	manada("eco_guardias", ["copista_hueco"], 2, 0, 8, 4)
-	zona_mision("torre_eco", "La Torre del Copista", 18)
+## Casillero de clasificar: un hueco por destinatario, y tabla para apoyar la saca.
+func _casillero_eco(dx: float, dz: float, rumbo: float, columnas: int, filas: int) -> void:
+	var ancho := columnas * 0.6
+	var piezas := [[Vector3(ancho + 0.2, filas * 0.5 + 1.95, 0.08), "madera_tabla", Vector3(0, -1.0, 0.29)],
+		[Vector3(ancho + 0.3, 0.1, 1.0), "madera_viga", Vector3(0, 0.8, -0.1)]]
+	for i in columnas + 1:
+		piezas.append([Vector3(0.06, filas * 0.5, 0.5), "madera_tabla", Vector3(i * 0.6 - ancho * 0.5, 0.9, 0)])
+	for i in filas:
+		piezas.append([Vector3(ancho + 0.06, 0.06, 0.52), "madera_tabla", Vector3(0, 1.34 + i * 0.5, 0)])
+		for j in columnas:
+			if rng.randf() < 0.75:
+				piezas.append([Vector3(0.4, [0.08, 0.2, 0.32][rng.randi() % 3], 0.4), "tela", Vector3(j * 0.6 + 0.3 - ancho * 0.5, 0.9 + i * 0.5, -0.04)])
+	for lado: float in [-1.0, 1.0]:
+		piezas.append([Vector3(0.14, 1.8, 0.6), "madera_viga", Vector3(lado * ancho * 0.5, -1.0, -0.1)])
+	_obra_eco(dx, dz, rumbo, piezas)
 
 # Talleres de la posta. Frente abierto hacia el camino y dos bancos de oficio.
 func _casa_postal(dx: float, dz: float, rumbo: float, oficio: String) -> void:
 	var casa := Node3D.new()
 	for lado: float in [-1.0, 1.0]:
-		casa.add_child(kit.block(Vector3(0.22, 3.2, 4.8), "madera_tabla", Vector3(lado*3, 0, 0)), true)
-		casa.add_child(kit.block(Vector3(1.1, 0.9, 3.5), "madera_viga", Vector3(lado*2, 0, 0)), true)
+		casa.add_child(kit.block(Vector3(0.22, 4.0, 4.8), "madera_tabla", Vector3(lado*3, -0.8, 0)), true)
+		casa.add_child(kit.block(Vector3(1.1, 1.7, 3.5), "madera_viga", Vector3(lado*2, -0.8, 0)), true)
 		for i in 4:
 			var pos := Vector3(lado*2, 0.9, i*0.8-1.2)
 			match oficio:
@@ -2444,116 +2432,359 @@ func _casa_postal(dx: float, dz: float, rumbo: float, oficio: String) -> void:
 					casa.add_child(kit.box(Vector3(0.31, 0.36+i*0.15, 0.31), "bronce", pos), true)
 				"relevo":
 					casa.add_child(kit.box(Vector3(0.19, 1.5, 0.12), "cuero", pos), true)
-	casa.add_child(kit.block(Vector3(6, 3.2, 0.21), "madera_tabla", Vector3(0, 0, 2.4)), true)
+	casa.add_child(kit.block(Vector3(6, 4.0, 0.21), "madera_tabla", Vector3(0, -0.8, 2.4)), true)
 	casa.add_child(kit.gable(7, 5.8, 1.7, "paja", Vector3(0, 3.2, 0)), true)
 	var at := _en(dx, dz)
 	kit.add(root, casa, at.x, at.y, rumbo - giro, 0, oficio)
 	_sin_pasto(dx, dz, 4)
 
-func _viga_eco(dx: float, dz: float, y: float, ancho: float, alto: float, largo: float, mat := "madera_viga") -> void:
-	var at := _en(dx, dz)
-	kit.add(root, _centrado(Vector3(ancho, alto, largo), mat), at.x, at.y, -giro, y, "VigaPostal")
+func posta_eco() -> void:
+	giro = 0.25
+	_sin_pasto(0, 2, 11.0)
+	pon("taberna", 0, -7, PI)
+	_casa_postal(-13.5, -6, -PI * 0.5, "archivo")
+	_casa_postal(13.5, -5, PI * 0.5, "cera")
+	_casa_postal(12.5, 9, 0.95, "relevo")
+	pon("establo", -10.5, 8, -0.92)
+	pon("heno", -13.4, 12.2, 0.5)
+	pon("pozo", -3.6, 13.4)
+	# Alda reparte de pie, y el carro espera a medio cargar.
+	_casillero_eco(6.8, 2.4, 1.24, 5, 4)
+	pon("carro", 5.4, 13.2, 0.3)
+	for q: Vector2 in [Vector2(3.6, 13.8), Vector2(4.2, 14.8), Vector2(7.8, 14.6)]:
+		pon("costal", q.x, q.y, q.x * 1.3)
+	# El brasero donde Beltrán quema las cartas viejas. Alrededor quedan las que no se animó.
+	pon("brasero", -6.2, 2.6)
+	brillo(-6.2, 2.6, 1.5, 2.0, 7.0, Color("ff9a4a"))
+	humo(-6.2, 2.6, 1.3, 8, 0.6)
+	_hojas_eco(-6.2, 2.6, 1.8, 9)
+	pon("mesa", 0.4, 8.6)
+	pon("libros", 0.7, 8.6, 0.4, 1.0, 0.86)
+	farol(3.4, -0.4)
+	farol(-3.6, 6.6)
+	farol(9.6, 13.4)
+	inscripcion("tabla", 2.0, 16.2, "Tarifa postal", "Una moneda por hoja. Dos por respuesta. Si la respuesta llega antes que la carta, avisale a Alda.")
+	for q: Array in [["eco_alda1", 5.4, 1.9, 6.8, 2.4], ["eco_alda2", 2.4, 3.4, 0, 9], ["eco_alda3", 4.4, 11.8, 5.4, 13.2],
+			["eco_beltran1", -5.0, 2.2, -6.2, 2.6], ["eco_beltran2", -2.4, 3.4, 2, -14], ["eco_beltran3", -3.4, 11.4, -3.6, 13.4],
+			["eco_nereida1", -12.5, -6.0, -12.9, -4], ["eco_nereida2", -8.8, -3.2, 0, 6], ["eco_nereida3", -2.6, 5.0, 4, 0],
+			["eco_cosme1", 12.5, -5.0, 12.9, -7], ["eco_cosme2", 8.6, -2.2, 15, -8], ["eco_cosme3", 9.6, -7.4, 0, 4],
+			["eco_bruna1", 11.7, 8.4, 13.7, 7.4], ["eco_bruna2", -6.6, 5.0, -10, 8], ["eco_bruna3", -5.6, 12.4, 3, 9],
+			["eco_mesa1", 0.4, 7.4, 0.4, 8.6], ["eco_mesa2", 0.4, 9.8, 0.4, 8.6], ["eco_mesa3", -1.2, 8.6, 0.4, 8.6]]:
+		_punto(q[0], q[1], q[2], Vector2(q[3], q[4]))
+	_vecino("alda", 5.4, 1.9)
+	_vecino("beltran", -5.0, 2.2)
+	_vecino("nereida", -12.5, -6.0)
+	_vecino("cosme", 12.5, -5.0)
+	_vecino("bruna", 11.7, 8.4)
+	zona_mision("posta_eco", "La Posta del Eco", 18)
+
+func carro_eco() -> void:
+	giro = 0.6
+	# Volcó de costado: la rueda salió para un lado, las yeguas para el otro.
+	pon("carro", 0, -3, 1.1, 1.0, 0.72).rotate_object_local(Vector3.RIGHT, 1.45)
+	pon("rueda", 5.4, -0.6, 0.4, 1.0, 0.12).rotate_object_local(Vector3.RIGHT, 1.5)
+	pon("barril", 4.0, -4.2)
+	pon("caja", -2.4, -5.0, 0.7)
+	pon("caja", 2.6, -5.6, 0.2)
+	for q: Vector2 in [Vector2(-1.9, -0.9), Vector2(2.9, -1.6), Vector2(-3.4, -2.8)]:
+		pon("costal", q.x, q.y, q.x)
+	_hojas_eco(0.5, 0, 6.5, 34)
+	# El mojón donde se cruzaron, y el poste con las riendas que Bruna cortó.
+	pon("menhir", -7.0, -6.4, 0.5, 0.8)
+	_obra_eco(-6.2, 3.6, 0.8, [[Vector3(0.24, 2.6, 0.24), "madera_viga", Vector3(0, -1.0, 0)],
+		[Vector3(0.09, 1.1, 0.05), "cuero", Vector3(0.18, 0.5, 0), 0.2], [Vector3(0.09, 0.7, 0.05), "cuero", Vector3(-0.17, 0.9, 0), -0.15],
+		[Vector3(0.36, 0.1, 0.36), "hierro", Vector3(0, 1.45, 0)]])
+	for lado: float in [-0.75, 0.75]: # los surcos de las ruedas, hasta donde se cortan
+		for i in 5:
+			_obra_eco(3.2 + i * 2.2, 5.0 + lado + i * 0.5, 0.0, [[Vector3(2.3, 0.24, 0.26), "barro", Vector3(0, -0.2, 0)]])
+	planta("arbol_muerto_a", -10.6, 0.8, 0.9)
+	plantas(["roca_a", "roca_d", "tocon"], 7, 10.0, 16.0, 0.5, 1.0)
+	farol(3.4, 1.2)
+	inscripcion("rotulo", -3.8, 1.2, "Rótulo de la saca", "Posta del Eco. Saca veintiuno. Contenido: lo que todavía no escribieron.")
+	marca("carta_barro_1", "carta_barro_eco", "papeles", "Levantar las cartas del barro", 7.6, 3.2, "«Llego el lunes. Guardame un lugar en el carro.» La fecha es del lunes que viene.")
+	marca("carta_barro_2", "carta_barro_eco", "papeles", "Levantar las cartas del barro", -7.8, -1.6, "Doce sobres para la misma casa. En esa casa no vive nadie desde el invierno.")
+	marca("carta_barro_3", "carta_barro_eco", "papeles", "Levantar las cartas del barro", 5.2, -8.4, "Una mancha de mate, redonda, en la misma esquina que las otras dos.")
+	marca("saca_eco", "saca_eco", "carga", "Abrir la saca", 0.8, -0.8, "Todas las cartas tienen el mismo sello: el de la posta. La cera sigue blanda.")
+	manada("eco_perros", ["rastreador_lacre"], 3, -4.5, 7.5, 4.5)
+	manada("eco_perros_loma", ["rastreador_lacre", "galgo_hilo"], 2, 9.0, -8.0, 3.0)
+	zona_mision("carro_eco", "El Carro Volcado", 18)
+
+func torre_eco() -> void:
+	giro = -0.5
+	_obra_eco(0.6, -5.0, 0.0, [[Vector3(9.4, 2.0, 8.2), "piedra_rustica", Vector3(0, -1.95, 0)]])
+	pon("torre", 0, -5, 0.0, 1.0, 0.1)
+	# La mesa donde el viejo copiaba para los que no sabían, y el banco de los que esperaban turno.
+	pon("mesa", -5.6, 2.6, 0.9)
+	pon("silla", -6.5, 1.6, 0.9 + PI)
+	pon("libros", -5.6, 2.6, 0.2, 1.0, 0.86)
+	pon("candelabro", -7.2, 3.6, 0.9, 0.8)
+	_banco_ao(-2.8, 5.2, 3.0, 2.6)
+	_vara_ao(6.8, 1.0, 5, 0.5, "tela", false)
+	_vara_ao(9.6, 4.6, 4, 0.9, "tela", false)
+	# Los troncos huecos de donde salieron caminando: adentro quedó el molde de alguien sentado a escribir.
+	for q: Vector3 in [Vector3(1.6, 8.6, 0.3), Vector3(-9.4, -2.2, 1.7), Vector3(9.8, -4.8, -1.0)]:
+		_obra_eco(q.x, q.y, q.z, [[Vector3(1.5, 3.2, 0.3), "corteza_muerta", Vector3(0, -0.9, 0.6)],
+			[Vector3(0.3, 2.7, 1.2), "corteza_muerta", Vector3(-0.72, -0.9, 0.05)], [Vector3(0.3, 2.2, 1.0), "corteza_muerta", Vector3(0.72, -0.9, 0.1)],
+			[Vector3(1.2, 1.3, 0.9), "madera_tabla", Vector3(0, -0.9, 0.05)], [Vector3(0.36, 0.36, 0.06), "bronce", Vector3(0, 1.5, 0.42)]])
+	plantas(["tocon", "tronco_caido"], 5, 12.0, 16.5, 0.6, 1.0)
+	_hojas_eco(-3, 5, 5.0, 16)
+	farol(-3.4, -0.4)
+	farol(4.6, 6.2)
+	brillo(-5.6, 2.6, 1.8, 1.2, 5.0)
+	inscripcion("tabla", 3.8, 1.6, "Libro de entregas", "Día primero, dos cartas. Día segundo, cuatro. Día décimo, se acabó el papel. Día undécimo, los árboles empezaron a andar.")
+	marca("matriz_eco", "matriz_eco", "engranaje", "Retirar la matriz", 0.2, 0.6, "Bajo la tinta hay dos signos grabados con punta de compás. No parecen iniciales.")
+	manada("eco_guardias", ["copista_hueco"], 3, 5.0, 10.0, 4.0)
+	manada("eco_borradores", ["tintero_errante", "polilla_margen"], 3, -11.0, 5.0, 3.5)
+	zona_mision("torre_eco", "La Torre del Copista", 18)
 
 func archivo_eco() -> void:
-	giro = 0.0
-	_casa_postal(-6, -7, PI, "archivo")
-	_casa_postal(6, -7, PI, "archivo")
-	for i in 5:
-		_viga_eco(-10, 2+i*1.7, 1, 1.2, 2, 1.2, "madera_tabla")
-	inscripcion("tabla", 3, -2, "Inventario", "Estante primero, los que esperan. Segundo, los que ya partieron. Al caer el sol hay que cambiar las cartas de estante.")
-	manada("eco_lechuza_actas", ["lechuza_actas"], 1, -6, 6, 3)
-	manada("eco_polilla_margen", ["polilla_margen"], 1, 5, 5, 3)
-	manada("eco_escribano_ciego", ["escribano_ciego"], 1, 9, -1, 3)
-	cofre(premio(3), -2, -2)
+	giro = 0.9
+	# Dos naves enfrentadas: a la izquierda los que esperan, a la derecha los que ya partieron.
+	_casa_postal(-8.0, -3.0, -PI * 0.5, "archivo")
+	_casa_postal(8.0, -3.0, PI * 0.5, "archivo")
+	for i in 3:
+		_casillero_eco(-3.4, -8.5 + i * 3.7, PI * 0.5, 4, 4)
+		_casillero_eco(3.4, -8.5 + i * 3.7, -PI * 0.5, 4, 4 - i)
+	pon("escalera_mano", -2.6, -4.8, PI * 0.5)
+	pon("estanteria", 0.6, -5.4, 0.5, 1.0, 0.24).rotate_object_local(Vector3.RIGHT, PI * 0.5)
+	_hojas_eco(0.4, -4.5, 3.0, 22)
+	# El gnomon: cuando la sombra cruza la raya, las cartas cambian de estante.
+	pon("piso_circular", 0, 5.6, 0.0, 0.42)
+	_obra_eco(0, 5.6, 0.4, [[Vector3(0.22, 3.6, 0.22), "bronce", Vector3(0, -0.8, 0), 0.18]])
+	for q: Vector2 in [Vector2(-11.6, 1.6), Vector2(-12.4, 2.8), Vector2(-11.2, 3.2)]:
+		pon("caja", q.x, q.y, q.y)
+	farol(0, -11.4)
+	farol(5.4, 5.2)
+	brillo(-8, -3, 2.3, 1.2, 6)
+	inscripcion("tabla", -3.2, 7.4, "Inventario", "Estante primero, los que esperan. Segundo, los que ya partieron. Al caer el sol hay que cambiar las cartas de estante.")
+	marca("puntada_1", "puntada_eco", "lista", "Buscar la puntada", 0.4, -9.4, "Un legajo cosido con hilo rojo, dos vueltas y un nudo. La puntada de quien no quería leer más.")
+	manada("eco_lechuza_actas", ["lechuza_actas"], 2, 0.5, 11.5, 3.5)
+	manada("eco_escribano_ciego", ["escribano_ciego"], 2, -10.5, 7.5, 3.0)
+	manada("eco_polilla_margen", ["polilla_margen", "escribano_ciego"], 4, 10.0, 6.0, 4.0)
+	cofre(premio(3), -8.9, -3.0, -PI * 0.5)
 	zona_mision("archivo_eco", "Archivo de las Ausencias", 17)
 
+## Prensa de tornillo. `alto` es dónde queda la viga de arriba.
+func _prensa_eco(dx: float, dz: float, rumbo: float, alto: float) -> void:
+	var piezas := [[Vector3(3.8, 0.45, 0.6), "madera_viga", Vector3(0, alto - 0.45, 0)], [Vector3(0.26, alto - 1.2, 0.26), "hierro", Vector3(0, 1.6, 0)],
+		[Vector3(2.5, 0.25, 1.7), "hierro", Vector3(0, 1.4, 0)], [Vector3(2.7, 2.0, 1.8), "piedra_rustica", Vector3(0, -1.0, 0)],
+		[Vector3(1.9, 0.06, 1.3), "tela", Vector3(0, 1.0, -0.1)], [Vector3(2.4, 0.12, 0.12), "madera_viga", Vector3(0.5, alto - 0.9, -0.2)]]
+	for lado: float in [-1.0, 1.0]:
+		piezas.append([Vector3(0.36, alto + 0.6, 0.44), "madera_viga", Vector3(lado * 1.55, -1.0, 0)])
+	_obra_eco(dx, dz, rumbo, piezas)
+
 func prensa_eco() -> void:
-	giro = 0.0
-	for xpr in [-6, 0, 6]:
-		for lado in [-1, 1]:
-			_viga_eco(xpr+lado*1.5, -5, 2, 0.34, 4, 0.42)
-		_viga_eco(xpr, -5, 3.9, 3.6, 0.4, 0.5)
-		_viga_eco(xpr, -5, 2.8, 0.25, 2, 0.25, "hierro")
-		_viga_eco(xpr, -5, 1.8, 2.5, 0.25, 1.7, "hierro")
-		_viga_eco(xpr, -5, 0.5, 2.7, 1, 1.8, "piedra_rustica")
-	inscripcion("tabla", 3, -2, "Parte del aprendiz", "La cizalla corta dos hojas aunque le dé una. Guardé la segunda. Esta mañana tenía mi firma.")
-	manada("eco_cizalla_andante", ["cizalla_andante"], 1, -6, 6, 3)
-	manada("eco_tintero_errante", ["tintero_errante"], 1, 5, 5, 3)
-	manada("eco_mordaza_tipo", ["mordaza_tipo"], 1, 9, -1, 3)
-	cofre(premio(3), -2, -2)
+	giro = -0.8
+	# Las dos chicas repiten lo que imprime la grande, y cada una le cambia una letra.
+	_prensa_eco(1.0, -7.5, PI, 5.6)
+	_prensa_eco(-8.6, -4.4, -2.2, 3.8)
+	_prensa_eco(9.6, -5.2, 2.3, 3.8)
+	_vara_ao(-4.2, -1.8, 5, 0.7, "tela", false)
+	_vara_ao(5.8, -1.2, 5, -0.6, "tela", false)
+	# La mesa de corte: dos pilas parejas y la cuchilla trabada.
+	_obra_eco(-6.8, 3.2, 1.2, [[Vector3(2.8, 1.9, 1.3), "madera_viga", Vector3(0, -1.0, 0)], [Vector3(0.8, 0.5, 0.9), "tela", Vector3(-0.8, 0.9, 0)],
+		[Vector3(0.8, 0.5, 0.9), "tela", Vector3(0.8, 0.9, 0)], [Vector3(0.14, 1.4, 1.5), "hierro", Vector3(0, 0.95, 0), 0.3]])
+	# Tipos de plomo caídos de la caja, del tamaño en que los oye el que duerme al lado.
+	for q: Array in [[3.4, 3.6, 0.4, 0.9], [4.6, 4.4, 1.5, 0.7], [2.4, 5.2, 2.3, 0.6]]:
+		_obra_eco(q[0], q[1], q[2], [[Vector3(q[3], q[3] + 0.3, q[3]), "hierro", Vector3(0, -0.3, 0)], [Vector3(q[3] * 0.6, 0.12, q[3] * 0.16), "bronce", Vector3(0, q[3], 0)],
+			[Vector3(q[3] * 0.16, 0.12, q[3] * 0.7), "bronce", Vector3(0.05, q[3], 0)]])
+	for q: Vector2 in [Vector2(4.6, -10.2), Vector2(5.5, -10.0), Vector2(5.0, -9.2)]:
+		pon("barril", q.x, q.y)
+	_hojas_eco(0, -2.5, 6.0, 30)
+	farol(-2.4, -8.6)
+	farol(8.6, 1.4)
+	brillo(1, -7.5, 2.8, 1.6, 8)
+	inscripcion("tabla", -2.6, 7.4, "Parte del aprendiz", "La cizalla corta dos hojas aunque le dé una. Guardé la segunda. Esta mañana tenía mi firma.")
+	marca("puntada_2", "puntada_eco", "muestra", "Buscar la puntada", 1.0, -5.2, "El frasco de tinta tiene hilo rojo en el cuello. Dos vueltas y un nudo: alguien quiso cerrar también esto.")
+	manada("eco_cizalla_andante", ["cizalla_andante"], 2, -10.5, 6.5, 3.0)
+	manada("eco_tintero_errante", ["tintero_errante", "cizalla_andante"], 4, 3.5, 10.5, 3.5)
+	manada("eco_mordaza_tipo", ["mordaza_tipo"], 2, 11.5, 4.5, 3.0)
+	cofre(premio(3), -4.6, -9.8, -2.7)
 	zona_mision("prensa_eco", "Imprenta de las Hojas", 17)
 
 func apiario_eco() -> void:
-	giro = 0.0
-	for i in 9:
-		var col := (i%3-1)*5
-		var fila := -4-floori(i/3.0)*3
-		_viga_eco(col, fila, 0.7, 1.6, 1.4, 1.4, "madera_tabla")
-		_viga_eco(col, fila, 1.46, 1.9, 0.16, 1.65, "bronce")
-		_viga_eco(col, fila+0.71, 0.75, 0.8, 0.12, 0.12, "hierro")
-	marca("reina_eco", "reina_eco", "herramientas", "Abrir la caja", 0, -2, "Una abeja con la corona de cera se posa en tu puño y parte hacia la posta.")
-	inscripcion("tabla", 3, -2, "Dedales de Cosme", "Romero para volver. Brezo para esperar. Si el dedal viene lleno de cera, abrí la caja antes de que anochezca.")
-	manada("eco_avispon_cera", ["avispon_cera"], 1, -6, 6, 3)
-	manada("eco_panalero", ["panalero"], 2, 5, 5, 3)
-	manada("eco_babosa_miel", ["babosa_miel"], 1, 9, -1, 3)
-	cofre(premio(3), -2, -2)
+	giro = 2.1
+	# Ocho colmenas en ronda y la caja de sellar en el medio: todas las piqueras miran a la reina.
+	for i in 8:
+		var a := TAU * i / 8.0 + 0.2
+		var lejos := 6.4 + (i % 2) * 1.2
+		var pisos := 2 + (i * 5) % 3
+		var piezas := [[Vector3(1.9, 0.16, 1.7), "bronce", Vector3(0, 0.6 + pisos * 0.55, 0)], [Vector3(0.8, 0.12, 0.16), "hierro", Vector3(0, 0.66, -0.74)]]
+		for lado: float in [-1.0, 1.0]:
+			piezas.append([Vector3(0.16, 1.7, 1.2), "madera_viga", Vector3(lado * 0.6, -1.0, 0)])
+		for j in pisos:
+			piezas.append([Vector3(1.6 - j * 0.1, 0.55, 1.4 - j * 0.08), "madera_tabla", Vector3(0, 0.6 + j * 0.55, 0)])
+			piezas.append([Vector3(0.14, 0.3 + j * 0.12, 0.08), "cera", Vector3(0.5 - j * 0.35, 0.62 + j * 0.55, -0.7 + j * 0.04)])
+		_obra_eco(cos(a) * lejos, sin(a) * lejos, atan2(cos(a), sin(a)), piezas)
+	var caja := [[Vector3(5.2, 1.2, 5.2), "piedra_rustica", Vector3(0, -1.15, 0)], [Vector3(5.2, 0.2, 1.4), "ladrillo_oscuro", Vector3(0, 2.5, 2.0)]]
+	for q: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+		caja.append([Vector3(0.24, 2.5, 0.24), "ladrillo_oscuro", Vector3(q.x * 2.35, 0, q.y * 2.35)])
+		caja.append([Vector3(0.4, 0.5, 0.4), "cera", Vector3(q.x * 2.35, 0, q.y * 2.35)])
+	_obra_eco(0, 0, 0.4, caja)
+	# El rincón de Cosme: la olla de la cera, los dedales y el romero para que sepan volver.
+	pon("banco_carpintero", -10.6, -6.8, -2.1)
+	pon("olla", -9.0, -8.6)
+	pon("velas", -10.6, -6.8, 0.0, 0.8, 0.86)
+	humo(-9.0, -8.6, 1.2, 8, 0.5)
+	plantas(["lavanda", "flor_b", "flor_a", "hierba_medicinal"], 60, 3.2, 15.0, 0.8, 1.3)
+	farol(-7.6, -10.4)
+	farol(3.4, 9.8)
+	brillo(0, 0, 1.6, 2.2, 7.0, Color("ffb84a"))
+	marca("reina_eco", "reina_eco", "nido", "Abrir la caja de sellar", 0, 0, "Una abeja con la corona de cera se posa en tu puño y parte hacia la posta.")
+	marca("lacre_1", "colmena_lacrada_eco", "frascos", "Sacar el lacre de la piquera", 3.4, 5.0, "Atrás del lacre, un zumbido finito. Sale una, te mira y sale otra.")
+	marca("lacre_2", "colmena_lacrada_eco", "frascos", "Sacar el lacre de la piquera", -5.0, 3.4, "En la cera hay un sello apretado con el pulgar. Dice «Devolver».")
+	marca("lacre_3", "colmena_lacrada_eco", "frascos", "Sacar el lacre de la piquera", 1.0, -4.7, "Cae un dedal vacío, todavía pegajoso. Huele a brezo: el de esperar.")
+	inscripcion("tabla", -7.0, 9.4, "Dedales de Cosme", "Romero para volver. Brezo para esperar. Si el dedal viene lleno de cera, abrí la caja antes de que anochezca.")
+	manada("eco_avispon_cera", ["avispon_cera"], 4, 9.5, 9.0, 4.0)
+	manada("eco_panalero", ["panalero"], 2, 1.5, -10.5, 3.0)
+	manada("eco_babosa_miel", ["babosa_miel", "avispon_cera"], 3, -11.5, 1.5, 2.5)
+	cofre(premio(3), 11.5, -4.0, 1.9)
 	zona_mision("apiario_eco", "Colmenas del Lacre", 17)
 
 func corral_eco() -> void:
-	giro = 0.0
-	for i in 7:
-		_viga_eco(-9+3*i, -6, 0.8, 0.19, 1.6, 0.19)
-	for h in [0.6, 1.2]:
-		_viga_eco(0, -6, h, 18, 0.15, 0.15)
-	pon("establo", -10, 1, PI*0.5)
-	marca("brida_eco", "brida_eco", "herramientas", "Soltar la brida", 0, -5, "El poste tiene marcas de dientes. A lo lejos relinchan dos yeguas.")
-	inscripcion("tabla", 3, -2, "Postillones", "Si escuchás dos timbres, cambiá la yunta. Si escuchás tres, cortá las riendas y corré.")
-	manada("eco_ciervo_timbres", ["ciervo_timbres"], 2, -6, 6, 3)
-	manada("eco_liebre_plica", ["liebre_plica"], 1, 5, 5, 3)
-	manada("eco_galgo_hilo", ["galgo_hilo"], 1, 9, -1, 3)
-	cofre(premio(3), -2, -2)
+	giro = 0.7
+	# El redondel de las yeguas: por el hueco del fondo se fueron las dos, y una volvió con la brida.
+	for i in 12:
+		var a := TAU * i / 12.0
+		if i in [3, 9]:
+			continue
+		var tramo := pon("cerca", cos(a) * 6.1, sin(a) * 6.1, -a - PI * 0.5)
+		if i in [8, 10]:
+			tramo.rotate_object_local(Vector3.RIGHT, 0.5 if i == 8 else -0.7)
+	pon("cerca_puerta", 1.4, 6.8, 0.7)
+	_obra_eco(0, -0.9, 0.3, [[Vector3(0.36, 3.4, 0.36), "madera_viga", Vector3(0, -1.0, 0)], [Vector3(0.5, 0.14, 0.5), "hierro", Vector3(0, 1.6, 0)],
+		[Vector3(0.1, 1.1, 0.06), "cuero", Vector3(0.28, 0.6, -0.1), 0.25], [Vector3(0.7, 0.1, 0.06), "cuero", Vector3(0.1, 1.2, -0.21), -0.3]])
+	# La percha de los timbres: dos para cambiar la yunta, el tercero para cortar y correr.
+	var percha := [[Vector3(4.4, 0.24, 0.24), "madera_viga", Vector3(0, 3.0, 0)]]
+	for lado: float in [-1.0, 1.0]:
+		percha.append([Vector3(0.26, 4.2, 0.26), "madera_viga", Vector3(lado * 2.0, -1.2, 0)])
+	for i in 3:
+		percha.append([Vector3(0.05, 0.5, 0.05), "cuero", Vector3(i * 1.2 - 1.2, 2.5, 0)])
+		percha.append([Vector3(0.5 + i * 0.1, 0.55, 0.5 + i * 0.1), "bronce", Vector3(i * 1.2 - 1.2, 1.95, 0)])
+		percha.append([Vector3(0.16, 0.2, 0.16), "hierro", Vector3(i * 1.2 - 1.2, 1.8, 0)])
+	_obra_eco(8.6, 3.4, 1.2, percha)
+	pon("establo", -11.0, 1.6, -1.42)
+	pon("heno", -7.6, 5.4, 0.3)
+	pon("heno", -8.6, 6.4, 1.2)
+	_obra_eco(3.4, -2.4, 0.9, [[Vector3(2.6, 1.6, 0.9), "madera_tabla", Vector3(0, -1.0, 0)], [Vector3(2.3, 0.05, 0.66), "cristal", Vector3(0, 0.58, 0)]])
+	pon("rueda", -6.4, -5.0, 0.4, 1.1, 0.1).rotate_object_local(Vector3.RIGHT, -0.4)
+	farol(-6.8, -1.8)
+	farol(4.0, 8.4)
+	marca("brida_eco", "brida_eco", "herramientas", "Soltar la brida", 0, 0.4, "El poste tiene marcas de dientes. A lo lejos relinchan dos yeguas.")
+	inscripcion("tabla", -2.6, 9.6, "Postillones", "Si escuchás dos timbres, cambiá la yunta. Si escuchás tres, cortá las riendas y corré.")
+	manada("eco_ciervo_timbres", ["ciervo_timbres"], 3, 10.5, -6.5, 4.0)
+	manada("eco_liebre_plica", ["liebre_plica"], 4, 9.5, 10.0, 3.5)
+	manada("eco_galgo_hilo", ["galgo_hilo", "liebre_plica"], 3, -3.0, -11.5, 3.0)
+	cofre(premio(3), -7.6, -8.0, -2.4)
 	zona_mision("corral_eco", "Corral de las Bridas", 17)
 
 func duelo_eco() -> void:
-	giro = 0.0
-	for lado in [-1, 1]:
-		for i in 5:
-			pon("tumba_a", lado*5, -9+i*2.4)
-			pon("farol", lado*6, -9+i*2.4)
-	pon("estatua_llorona", 0, -9)
-	inscripcion("tabla", 3, -2, "Sin destinatario", "Acá descansa lo que no nos animamos a decir. Si una carta echa raíces, dejala.")
-	manada("eco_corneja_luto", ["corneja_luto"], 1, -6, 6, 3)
-	manada("eco_velon_duelo", ["velon_duelo"], 1, 5, 5, 3)
-	manada("eco_sepulturero_sobres", ["sepulturero_sobres"], 1, 9, -1, 3)
-	cofre(premio(3), -2, -2)
+	giro = -0.3
+	# Tres filas en abanico alrededor de la que llora: las cartas se entierran mirando al que tendría que haberlas leído.
+	pon("estatua_llorona", 0, -8.0, PI, 1.3)
+	pon("losa_tumba", 0, -5.6)
+	for fila in 3:
+		var lejos := 6.0 + fila * 3.4
+		for i in 3 + fila * 2:
+			if fila == 2 and i in [2, 4] or fila == 0 and i == 1: # la del pozo abierto, la del brote y la de la puntada
+				continue
+			var a := lerpf(0.35, PI - 0.35, float(i) / (2 + fila * 2))
+			pon("tumba_b" if (i + fila) % 3 == 0 else "tumba_a", cos(a) * lejos, -8.0 + sin(a) * lejos, atan2(cos(a), sin(a)))
+			if (i + fila) % 2 == 0:
+				pon("velas", cos(a) * (lejos - 1.5), -8.0 + sin(a) * (lejos - 1.5))
+	# Una echó raíces, y el cartel pide que la dejen. La otra todavía espera carta.
+	planta("arbol_joven", -3.6, 4.2, 0.55)
+	_hojas_eco(-3.6, 4.2, 1.6, 14)
+	_obra_eco(4.4, 3.6, 0.5, [[Vector3(2.0, 0.5, 0.5), "barro", Vector3(0, -0.2, -1.1)], [Vector3(2.0, 0.5, 0.5), "barro", Vector3(0, -0.2, 1.1)],
+		[Vector3(0.5, 0.45, 1.8), "barro", Vector3(-1.0, -0.2, 0)], [Vector3(0.5, 0.45, 1.8), "barro", Vector3(1.0, -0.2, 0)],
+		[Vector3(1.6, 0.16, 1.8), "ladrillo_oscuro", Vector3(0, -0.1, 0)], [Vector3(1.0, 0.12, 0.6), "tela", Vector3(0.1, 0.05, 0)],
+		[Vector3(0.1, 1.9, 0.1), "madera_viga", Vector3(1.5, -0.2, -0.9), 0.25]])
+	for lado: float in [-1.0, 1.0]:
+		pon("urna", lado * 1.6, -7.2)
+		pon("cerca", 9.0 + lado * 1.7, 8.2 - lado * 1.85, 0.83)
+	pon("cerca_puerta", 9.0, 8.2, 0.83)
+	brillo(0, -6.4, 1.4, 1.6, 7.0)
+	farol(-6.6, 1.4)
+	farol(7.2, 6.6)
+	inscripcion("tabla", 8.4, 5.4, "Sin destinatario", "Acá descansa lo que no nos animamos a decir. Si una carta echa raíces, dejala.")
+	marca("puntada_3", "puntada_eco", "lapida", "Buscar la puntada", 0, -2.0, "En la piedra no hay nombre: hay dos vueltas de hilo rojo y un nudo, talladas. Las hicieron manos chicas.")
+	manada("eco_corneja_luto", ["corneja_luto"], 3, -9.5, 7.5, 4.0)
+	manada("eco_velon_duelo", ["velon_duelo"], 2, 9.5, -8.5, 3.0)
+	manada("eco_sepulturero_sobres", ["sepulturero_sobres", "velon_duelo"], 3, 1.0, 11.5, 3.0)
+	cofre(premio(3), -4.4, -10.8, -2.75)
 	zona_mision("duelo_eco", "Camposanto de Cartas", 17)
 
 func relevo_eco() -> void:
-	giro = 0.0
-	for lado in [-1, 1]:
-		_viga_eco(lado*4, -5, 3, 1, 6, 1, "piedra_rustica")
-		_viga_eco(lado*2, -5, 4.7, 0.5, 1.9, 0.5, "bronce")
-	_viga_eco(0, -5, 5.8, 10, 0.65, 1.4)
-	pon("carro", 9, -4, 0.6)
-	inscripcion("tabla", 3, -2, "Turno de noche", "Tres golpes cortos y una pausa. Si el grillo contesta desde adentro del buzón, no abras la portezuela.")
-	manada("eco_rueda_relevo", ["rueda_relevo"], 1, -6, 6, 3)
-	manada("eco_caracol_buzon", ["caracol_buzon"], 1, 5, 5, 3)
-	manada("eco_grillo_clave", ["grillo_clave"], 1, 9, -1, 3)
-	cofre(premio(3), -2, -2)
+	giro = 1.4
+	# El pórtico entero es un silbato: el viento entra por el caño de arriba y sale por los dos de bronce.
+	var portico := [[Vector3(11.0, 0.7, 1.5), "madera_viga", Vector3(0, 5.4, 0)], [Vector3(6.4, 0.9, 0.9), "bronce", Vector3(0, 6.1, 0)],
+		[Vector3(1.2, 0.5, 0.95), "hierro", Vector3(1.6, 6.75, 0)]]
+	for lado: float in [-1.0, 1.0]:
+		portico.append([Vector3(1.2, 7.0, 1.2), "piedra_rustica", Vector3(lado * 4.2, -1.6, 0)])
+		portico.append([Vector3(1.7, 1.9, 1.7), "piedra_rustica", Vector3(lado * 4.2, -1.4, 0)])
+		portico.append([Vector3(0.5, 1.9, 0.5), "bronce", Vector3(lado * 2.2, 3.5, 0)])
+		portico.append([Vector3(0.66, 0.2, 0.66), "bronce", Vector3(lado * 2.2, 3.4, 0)])
+	_obra_eco(0, -5.0, 0.0, portico)
+	# Buzón de paso, alto como una persona. La portezuela quedó entornada.
+	_obra_eco(-7.4, -1.4, -0.9, [[Vector3(1.7, 3.2, 1.3), "ladrillo_oscuro", Vector3(0, -1.0, 0)], [Vector3(2.0, 0.3, 1.6), "hierro", Vector3(0, 2.2, 0)],
+		[Vector3(1.1, 0.12, 0.1), "hierro", Vector3(0, 1.7, -0.65)], [Vector3(0.1, 1.0, 0.7), "bronce", Vector3(0.62, 0.3, -0.95)],
+		[Vector3(0.9, 0.5, 0.3), "tela", Vector3(0, 0.3, -0.6)]])
+	_hojas_eco(-6.4, -0.2, 1.6, 10)
+	# El mojón, gastado en redondo por la rueda que no encuentra el carro.
+	pon("menhir", 7.0, 2.4, 0.3, 0.9)
+	for i in 14:
+		var a := TAU * i / 14.0
+		_obra_eco(7.0 + cos(a) * 2.8, 2.4 + sin(a) * 2.8, -a - PI * 0.5, [[Vector3(1.3, 0.22, 0.24), "barro", Vector3(0, -0.17, 0)]])
+	pon("carro", 9.2, -7.6, 0.6).rotate_object_local(Vector3.BACK, -0.16)
+	pon("lena", 7.4, -9.8, 0.3)
+	_banco_ao(-3.6, 1.6, 2.6, -0.4)
+	farol(-3.0, -3.2)
+	farol(5.8, -3.4)
+	farol(-9.4, 1.2)
+	inscripcion("tabla", 3.0, 1.4, "Turno de noche", "Tres golpes cortos y una pausa. Si el grillo contesta desde adentro del buzón, no abras la portezuela.")
+	marca("silbato_eco", "silbato_eco", "alarma", "Colgar la brida y llamar", 0, -2.2, "Un golpe largo y dos cortos. Desde el bajo contestan dos relinchos, y ninguno tiene timbre.")
+	marca("puntada_4", "puntada_eco", "inscripcion", "Buscar la puntada", -1.6, -9.6, "Los nombres de los que partieron, y al pie dos vueltas y un nudo. Acá se despidieron de la escuela.")
+	manada("eco_rueda_relevo", ["rueda_relevo"], 2, 9.5, 9.0, 4.0)
+	manada("eco_caracol_buzon", ["caracol_buzon", "grillo_clave"], 2, -11.0, -6.5, 3.0)
+	manada("eco_grillo_clave", ["grillo_clave"], 3, -5.5, 10.5, 3.5)
+	cofre(premio(3), 12.4, -4.6, 1.93)
 	zona_mision("relevo_eco", "Pórtico del Silbato", 17)
 
 func tribunal_eco() -> void:
-	giro = 0.0
-	for i in 7:
-		_viga_eco(-9+i*3, -8, 2.6, 0.7, 5.2, 0.7, "piedra_rustica")
-	_viga_eco(0, -8, 5.3, 20, 0.7, 1.1, "piedra_rustica")
-	_viga_eco(0, -5, 0.55, 7, 1.1, 1.7)
-	_viga_eco(0, -5, 1.16, 1.6, 0.12, 0.92, "tela")
-	marca("padron_eco", "padron_eco", "herramientas", "Cerrar el padrón", 0, -3, "Al pasar la aguja, la última firma se borra. Queda el olor de dos cuadernos recién abiertos.")
-	inscripcion("tabla", 3, -2, "Edicto final", "Toda carta sin respuesta genera otra carta. Para anular la deuda hay que coser el último folio al primero.")
-	manada("eco_notario_final", ["notario_final"], 1, -6, 6, 3)
-	manada("eco_sello_real", ["sello_real"], 1, 5, 5, 3)
-	cofre(premio(3), -2, -2)
+	giro = -1.1
+	# Media rueda de pilares con el dintel siempre a la misma altura, aunque la loma se caiga: es lo único derecho del juicio.
+	for i in 8:
+		var a := lerpf(-PI + 0.25, -0.25, i / 7.0)
+		_obra_eco(cos(a) * 10.5, 1.0 + sin(a) * 10.5, atan2(cos(a), sin(a)), [[Vector3(0.9, 8.2, 0.9), "piedra_rustica", Vector3(0, -3.0, 0)],
+			[Vector3(1.4, 0.4, 1.4), "piedra_tallada", Vector3(0, 4.9, 0)]], true)
+		if i < 7:
+			var m := a + (PI - 0.5) / 14.0
+			_obra_eco(cos(m) * 10.25, 1.0 + sin(m) * 10.25, atan2(cos(m), sin(m)), [[Vector3(4.9, 0.7, 1.1), "piedra_tallada", Vector3(0, 5.3, 0)]], true)
+	# El estrado: tres gradas, el escritorio y el padrón abierto. Atrás, el trono donde nadie vio sentarse a nadie.
+	_obra_eco(0, -5.0, PI, [[Vector3(9.0, 1.6, 6.0), "piedra_rustica", Vector3(0, -1.3, 0)], [Vector3(7.6, 0.3, 4.8), "piedra_tallada", Vector3(0, 0.3, 0.4)],
+		[Vector3(4.6, 1.1, 1.2), "madera_viga", Vector3(0, 0.6, -0.8)], [Vector3(5.0, 0.12, 1.5), "madera_tabla", Vector3(0, 1.7, -0.8)],
+		[Vector3(0.95, 0.14, 1.1), "tela", Vector3(-0.5, 1.84, -0.8), 0.1], [Vector3(0.95, 0.14, 1.1), "tela", Vector3(0.5, 1.84, -0.8), -0.1],
+		[Vector3(2.2, 0.06, 1.3), "cuero", Vector3(0, 1.8, -0.8)]])
+	pon("trono", 0, -7.0, PI, 0.9, 0.6)
+	# La balanza pesa la carta contra la firma, y siempre gana la firma.
+	_obra_eco(6.6, -0.6, 0.7, [[Vector3(0.3, 4.4, 0.3), "bronce", Vector3(0, -1.0, 0)], [Vector3(3.2, 0.16, 0.16), "bronce", Vector3(0, 3.2, 0), -0.22],
+		[Vector3(0.05, 1.3, 0.05), "hierro", Vector3(-1.5, 2.3, 0)], [Vector3(0.05, 1.3, 0.05), "hierro", Vector3(1.5, 1.65, 0)],
+		[Vector3(0.95, 0.1, 0.95), "bronce", Vector3(-1.5, 2.2, 0)], [Vector3(0.95, 0.1, 0.95), "bronce", Vector3(1.5, 1.55, 0)],
+		[Vector3(0.5, 0.05, 0.36), "tela", Vector3(-1.5, 2.3, 0)], [Vector3(0.3, 0.5, 0.3), "hierro", Vector3(1.5, 1.65, 0)]])
+	for fila in 3: # los que vinieron a reclamar una respuesta
+		for lado: float in [-1.0, 1.0]:
+			_banco_ao(lado * (2.6 + fila * 0.3), 2.4 + fila * 2.0, 2.8, lado * 0.3 + PI)
+	pon("candelabro", -5.4, -2.4, PI)
+	pon("candelabro", 5.4, -2.4, PI)
+	brillo(0, -4.4, 3.4, 2.2, 10.0)
+	farol(-6.4, 2.6)
+	farol(6.8, 7.4)
+	marca("padron_eco", "padron_eco", "pluma", "Cerrar el padrón", 0, -1.3, "Al pasar la aguja, la última firma se borra. Queda el olor de dos cuadernos recién abiertos.")
+	inscripcion("tabla", -8.0, 5.6, "Edicto final", "Toda carta sin respuesta genera otra carta. Para anular la deuda hay que coser el último folio al primero.")
+	manada("eco_notario_final", ["notario_final", "sello_real"], 2, 0, 11.5, 3.0)
+	manada("eco_sello_real", ["sello_real"], 2, 11.5, 3.0, 2.5)
+	manada("eco_corte", ["escribano_ciego", "mordaza_tipo", "sello_real"], 3, -11.5, 0.5, 2.5)
+	cofre(premio(3), 3.9, -9.0, 2.73)
 	zona_mision("tribunal_eco", "Tribunal del Porte", 17)
 
 # El Astillero Inverso. Las cuadernas se abren hacia abajo y el lastre

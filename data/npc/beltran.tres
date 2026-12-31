@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"valle"
 dialogue = &"dlg_beltran"
 scene_path = "res://assets/models/chars/aldeano.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "eco_beltran1"}, {"anim": "idle", "hour": 13, "point": "eco_beltran2"}, {"anim": "idle", "hour": 20, "point": "eco_beltran1"}])
-greetings = {1: ["Las cartas viejas se queman. Esa era mi parte del trato."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "eco_beltran1"}, {"anim": "idle", "hour": 10, "point": "eco_beltran2"}, {"anim": "work", "hour": 12, "point": "eco_beltran3"}, {"anim": "sit", "hour": 14, "point": "eco_mesa2"}, {"anim": "work", "hour": 17, "point": "eco_beltran1"}, {"anim": "sit", "hour": 20, "point": "eco_mesa2"}])
+greetings = {
+1: ["Las cartas viejas se queman. Esa era mi parte del trato.", "No te arrimes a las que hacen humo negro. Son las que contestan."],
+50: ["Sentate. Hoy no tengo ganas de quemar nada."],
+"extra": [{"conditions": [{"type": "quest_state", "id": "eco_padron", "value": "completada"}], "lines": ["Dormí toda la noche. Me desperté asustado por eso.", "El fuego está para calentarse. Vení."]}]
+}
 aspecto = {
 &"barba": &"barba_corta",
 &"canas": 0.2,

@@ -3,36 +3,43 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
-[sub_resource type="Resource" id="Resource_eco_prensa_0"]
-script = ExtResource("2_paso")
-id = &"llegar"
-text = "Andá a la Torre del Copista al noreste"
-type = &"reach"
-target = &"torre_eco"
-marker = &"torre_eco"
-
-[sub_resource type="Resource" id="Resource_eco_prensa_1"]
+[sub_resource type="Resource" id="eco_prensa_defensores"]
 script = ExtResource("2_paso")
 id = &"defensores"
-text = "Derribá a dos copistas huecos"
+text = "Derribá a los copistas huecos de la torre, al noreste"
 type = &"kill"
 target = &"copista_hueco"
-count = 2
+count = 3
 marker = &"torre_eco"
 
-[sub_resource type="Resource" id="Resource_eco_prensa_3"]
+[sub_resource type="Resource" id="eco_prensa_recoger"]
 script = ExtResource("2_paso")
 id = &"recoger"
 text = "Retirá la matriz"
 type = &"interact"
 target = &"matriz_eco"
-count = 1
 marker = &"torre_eco"
 
-[sub_resource type="Resource" id="Resource_eco_prensa_4"]
+[sub_resource type="Resource" id="eco_prensa_signos"]
+script = ExtResource("2_paso")
+id = &"signos"
+text = "Mostrale los signos a Nereida, la encuadernadora"
+type = &"interact"
+target = &"charla_signos_eco"
+marker = &"nereida"
+
+[sub_resource type="Resource" id="eco_prensa_destino"]
+script = ExtResource("2_paso")
+id = &"destino"
+text = "Decidí con Beltrán qué hacer con la matriz"
+type = &"choice"
+options = Array[Dictionary]([{"id": "fundir", "text": "Fundirla, y que no copie más", "effects": [], "rewards": {}}, {"id": "guardar", "text": "Guardarla envuelta, con la carta", "effects": [], "rewards": {}}])
+marker = &"beltran"
+
+[sub_resource type="Resource" id="eco_prensa_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Beltrán"
+text = "Despedite de Beltrán"
 type = &"interact"
 target = &"charla_beltran_eco"
 marker = &"beltran"
@@ -43,9 +50,9 @@ act = 1
 giver = &"beltran"
 region = &"valle"
 level = 21
-steps = Array[ExtResource("2_paso")]([SubResource("Resource_eco_prensa_0"), SubResource("Resource_eco_prensa_1"), SubResource("Resource_eco_prensa_3"), SubResource("Resource_eco_prensa_4")])
+steps = Array[ExtResource("2_paso")]([SubResource("eco_prensa_defensores"), SubResource("eco_prensa_recoger"), SubResource("eco_prensa_signos"), SubResource("eco_prensa_destino"), SubResource("eco_prensa_volver")])
 rewards = {"xp": 2100, "resources": {"oro": 65}}
 prerequisites = Array[StringName]([&"eco_sacos"])
 id = &"eco_prensa"
 display_name = "La última copia"
-description = "En la torre al noreste hay dos copistas de corteza. Derribalos y sacá la matriz antes de que impriman otra voz."
+description = "La torre del noreste sigue copiando la carta del hijo de Beltrán. Hay que sacarle la matriz antes de que imprima otra voz, y averiguar qué dicen los dos signos del dorso."

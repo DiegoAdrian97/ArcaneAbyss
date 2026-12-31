@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"valle"
 dialogue = &"dlg_cosme"
 scene_path = "res://assets/models/chars/aldeano.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "eco_cosme1"}, {"anim": "idle", "hour": 13, "point": "eco_cosme2"}, {"anim": "idle", "hour": 20, "point": "eco_cosme1"}])
-greetings = {1: ["No te saques las abejas de la manga. Deciles adónde vas."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "eco_cosme1"}, {"anim": "idle", "hour": 10, "point": "eco_cosme2"}, {"anim": "sit", "hour": 12, "point": "eco_cosme3"}, {"anim": "work", "hour": 14, "point": "eco_cosme1"}, {"anim": "idle", "hour": 18, "point": "eco_cosme2"}, {"anim": "sit", "hour": 19, "point": "eco_cosme3"}])
+greetings = {
+1: ["No te saques las abejas de la manga. Deciles adónde vas.", "Hablá bajito, que están contando."],
+50: ["Preguntaron por vos. No me pasa ni a mí."],
+"extra": [{"conditions": [{"type": "quest_state", "id": "eco_cera", "value": "completada"}], "lines": ["Hoy el dedal trajo romero. Cierro temprano."]}, {"conditions": [{"type": "quest_state", "id": "eco_padron", "value": "completada"}], "lines": ["Ya no traen cartas en las patas. Traen polen, como corresponde."]}]
+}
 aspecto = {
 &"barba": &"barba_larga",
 &"canas": 0.7,

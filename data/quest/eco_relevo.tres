@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
-[sub_resource type="Resource" id="Resource_eco_relevo_0"]
+[sub_resource type="Resource" id="eco_relevo_llegar"]
 script = ExtResource("2_paso")
 id = &"llegar"
 text = "Andá al Corral de las Bridas, al suroeste"
@@ -11,25 +11,40 @@ type = &"reach"
 target = &"corral_eco"
 marker = &"corral_eco"
 
-[sub_resource type="Resource" id="Resource_eco_relevo_1"]
-script = ExtResource("2_paso")
-id = &"defensores"
-text = "Quitá del camino a dos ciervos de timbres"
-type = &"kill"
-target = &"ciervo_timbres"
-count = 2
-marker = &"corral_eco"
-
-[sub_resource type="Resource" id="Resource_eco_relevo_3"]
+[sub_resource type="Resource" id="eco_relevo_recoger"]
 script = ExtResource("2_paso")
 id = &"recoger"
 text = "Soltá la brida del poste"
 type = &"interact"
 target = &"brida_eco"
-count = 1
 marker = &"corral_eco"
 
-[sub_resource type="Resource" id="Resource_eco_relevo_4"]
+[sub_resource type="Resource" id="eco_relevo_defensores"]
+script = ExtResource("2_paso")
+id = &"defensores"
+text = "Callá a dos ciervos de timbres"
+type = &"kill"
+target = &"ciervo_timbres"
+count = 2
+marker = &"corral_eco"
+
+[sub_resource type="Resource" id="eco_relevo_portico"]
+script = ExtResource("2_paso")
+id = &"portico"
+text = "Llevá la brida al Pórtico del Silbato, al este"
+type = &"reach"
+target = &"relevo_eco"
+marker = &"relevo_eco"
+
+[sub_resource type="Resource" id="eco_relevo_silbato"]
+script = ExtResource("2_paso")
+id = &"silbato"
+text = "Colgá la brida y llamá a las yeguas"
+type = &"interact"
+target = &"silbato_eco"
+marker = &"relevo_eco"
+
+[sub_resource type="Resource" id="eco_relevo_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
 text = "Volvé con Bruna"
@@ -43,9 +58,9 @@ act = 1
 giver = &"bruna"
 region = &"valle"
 level = 21
-steps = Array[ExtResource("2_paso")]([SubResource("Resource_eco_relevo_0"), SubResource("Resource_eco_relevo_1"), SubResource("Resource_eco_relevo_3"), SubResource("Resource_eco_relevo_4")])
+steps = Array[ExtResource("2_paso")]([SubResource("eco_relevo_llegar"), SubResource("eco_relevo_recoger"), SubResource("eco_relevo_defensores"), SubResource("eco_relevo_portico"), SubResource("eco_relevo_silbato"), SubResource("eco_relevo_volver")])
 rewards = {"xp": 1200, "resources": {"oro": 90}}
 prerequisites = Array[StringName]([])
 id = &"eco_relevo"
 display_name = "El último silbato"
-description = "Al suroeste los ciervos llaman con los timbres de la diligencia. Apartá a dos y desatá la brida que dejé en el poste. Quiero que mis yeguas oigan mi silbato."
+description = "Los ciervos imitan los timbres de la diligencia y las yeguas de Bruna ya no saben a quién creerle. La brida quedó en el poste del corral, al suroeste; el silbato grande, en el pórtico del este."

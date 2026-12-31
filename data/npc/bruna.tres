@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"valle"
 dialogue = &"dlg_bruna"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "eco_bruna1"}, {"anim": "idle", "hour": 13, "point": "eco_bruna2"}, {"anim": "idle", "hour": 20, "point": "eco_bruna1"}])
-greetings = {1: ["Si un caballo llega solo, primero se lo riega. Después se pregunta."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "eco_bruna2"}, {"anim": "work", "hour": 9, "point": "eco_bruna1"}, {"anim": "idle", "hour": 12, "point": "eco_bruna2"}, {"anim": "sit", "hour": 14, "point": "eco_bruna3"}, {"anim": "work", "hour": 16, "point": "eco_bruna1"}, {"anim": "sit", "hour": 20, "point": "eco_bruna3"}])
+greetings = {
+1: ["Si un caballo llega solo, primero se lo riega. Después se pregunta.", "Si oís tres timbres, no corras. Esta semana, no."],
+50: ["A vos te prestaría una yegua. Ella tendría que estar de acuerdo."],
+"extra": [{"conditions": [{"type": "quest_state", "id": "eco_relevo", "value": "completada"}], "lines": ["Las yeguas te vieron venir antes que yo."]}, {"conditions": [{"type": "quest_state", "id": "eco_padron", "value": "completada"}], "lines": ["Un solo timbre y todos en su asiento. Así se viaja."]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.8,
