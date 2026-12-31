@@ -595,7 +595,7 @@ static func _lis(l: Array) -> void:
 	_q(l, "nudo", "raiz", Vector3(0, 0.86, 0), NULO, "cono", [0.2, 0.2, 0.16, 12], "oro", NULO, NULO, Vector3(1.5, 1, 1))
 	_q(l, "gema", "nudo", Vector3(0, 0, -0.2), NULO, "esfera", [0.07], "gules")
 	for k in 3: # abajo del nudo, las tres puntas en las que camina
-		var c := ["pie_i", "pie_m", "pie_d"][k]
+		var c: String = ["pie_i", "pie_m", "pie_d"][k]
 		_q(l, c, "nudo", Vector3(0.16 * (k - 1), -0.05, 0.08 if k == 1 else -0.02), Vector3(-10 if k == 1 else 6, 0, 22 * (k - 1)), "cono", [0.075, 0.13, 0.5, 8], "azur" if k != 1 else "oro", Vector3(0, -0.22, 0))
 		_q(l, "punta_%d" % k, c, Vector3(0, -0.44, 0), Vector3(0, 0, -30 * (k - 1)), "cono", [0.02, 0.078, 0.38, 8], "azur" if k != 1 else "oro", Vector3(0, -0.15, 0))
 	_q(l, "torso", "nudo", Vector3(0, 0.07, 0), NULO, "cono", [0.13, 0.27, 0.56, 10], "azur", Vector3(0, 0.26, 0), NULO, Vector3(1, 1, 0.62))
