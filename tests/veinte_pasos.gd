@@ -55,8 +55,11 @@ func _tell(who: StringName, q: StringName, ask: String, yes: String) -> void:
 
 func _to(id: String, q: StringName) -> void:
 	var step := step_id(q)
+	var now := QuestService.current_step(q)
+	var known: bool = now != null and now.type != &"reach" and GameSession.world.pois.has(StringName(id))
 	await teleport(zone(id) + Vector3(0, 0, 3))
-	await passed(q, step)
+	if not known: # persiguiendo a otro ya se pudo pasar por ahí: entonces el paso se dio solo al aceptar
+		await passed(q, step)
 	await frames(30)
 
 ## Usa los objetos de un paso, limpiando antes lo que haya alrededor.
