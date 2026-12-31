@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Perla", "text": "Ayer me sacaron del escenario a la fuerza. Hoy esa otra se llevó mi ropa y mi cara.", "options": [{"text": "Se terminó la función.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ts_bis", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ts_bis"}], "effects": []}, {"text": "¿Por qué salió tu sombra?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Perla", "text": "Le pedí a mi sombra que me cubriera una noche para ir al hospital a cantarle a la nena de Irina. Le gustó tanto el aplauso que me encerró dentro de la luna.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ts_bis"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Perla", "text": "En el camerino del sudeste queda mi máscara. Llevala al escenario del noreste. Acabá con el aplauso y con mi doble. Cuando quieras terminar la función, bajá el telón.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ts_bis"}], "effects": [{"type": "quest_start", "id": "ts_bis"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Perla", "text": "Ya no aplauden. Al fin voy a poder escuchar a la nena cantar el segundo verso. Nunca se lo enseñé y ya se lo sabe.", "options": [{"text": "Que cante para las dos.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ts_perla", "value": "interact"}]}]}])
+id = &"dlg_perla"
+display_name = "Perla"

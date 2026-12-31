@@ -280,3 +280,23 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 | `sl_escuela` | zona | (-3797,3797) | Escuela de Cal · pez_lagrima, manta_de_cal, esponja_fiebre |
 | `sl_coro` | zona | (-3712,3797) | Coro de los Pólipos · basilica_coral |
 | `sl_cuentas` | zona | (-3627,3797) | Lonja del Minuto · garrafa_perlas, bogavante_reloj |
+
+## El Teatro de las Sombras (Ciudad de las Agujas)
+
+| ID | Tipo | (x,z) | Uso |
+|---|---|---|---|
+| `ts_acotacion` `ts_lente` `ts_contrapeso` `ts_rostro` `ts_pulsos` | objetivos | distrito | ensayo, luces, poleas, humo, platea |
+| `ts_luces` | zona | (-211,1604) | Galería de Candilejas · candileja_fugaz, telonero_roto, farandula_doble |
+| `ts_poleas` | zona | (-156,1581) | Patio de Tramoya · tramoya_violin, contrapeso_seda, nudo_italiano |
+| `ts_escena` | zona | (-63,1588) | Escenario del Último Acto · aplauso_hueco, primera_sombra, dama_abanico |
+| `ts_ropa` | zona | (-207,1673) | Sastrería de Mimbre · sastre_mimbre, percha_curva |
+| `ts_teatro` | zona | (-121,1663) | El Teatro de las Sombras ·  |
+| `irina` | vecino | teatro | `ts_irina1`, `ts_irina2`, `ts_mecha`, `accion_ts_mecha`, `charla_ts_irina` |
+| `justo` | vecino | teatro | `ts_justo1`, `ts_justo2`, `ts_cuerda`, `accion_ts_cuerda`, `charla_ts_justo` |
+| `perla` | vecino | teatro | `ts_perla1`, `ts_perla2`, `ts_bis`, `accion_ts_bis`, `charla_ts_perla` |
+| `polo` | vecino | teatro | `ts_polo1`, `ts_polo2`, `ts_bota`, `accion_ts_bota`, `charla_ts_polo` |
+| `marta` | vecino | teatro | `ts_marta1`, `ts_marta2`, `ts_silencio`, `accion_ts_silencio`, `charla_ts_marta` |
+| `ts_foso` | zona | (-45,1643) | Foso de los Músicos · fagot_viudo, timbal_parche, clave_de_pico |
+| `ts_platea` | zona | (-194,1747) | Platea de las Viudas · platea_dentada, monoculo_iris, boletero_cobre |
+| `ts_ensayo` | zona | (-104,1743) | Sala de Ensayo · libreto_suelto |
+| `ts_humo` | zona | (-44,1720) | Camerino de Humo · escotilla_mimo, mascara_humo |

@@ -93,6 +93,16 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "sl_escuela", "x": -3797, "z": 3797, "b": "sumergido", "r": 17, "y": 7.2},
 	{"t": "sl_coro", "x": -3712, "z": 3797, "b": "sumergido", "r": 17, "y": 4.2},
 	{"t": "sl_cuentas", "x": -3627, "z": 3797, "b": "sumergido", "r": 17, "y": 3.1},
+	# El Teatro de las Sombras (15, 19)
+	{"t": "ts_luces", "x": -211, "z": 1604, "b": "ciudad", "r": 17, "y": 12.4},
+	{"t": "ts_poleas", "x": -156, "z": 1581, "b": "ciudad", "r": 17, "y": 10.8},
+	{"t": "ts_escena", "x": -63, "z": 1588, "b": "ciudad", "r": 17, "y": 7.7},
+	{"t": "ts_ropa", "x": -207, "z": 1673, "b": "ciudad", "r": 17, "y": 12.3},
+	{"t": "ts_teatro", "x": -121, "z": 1663, "b": "ciudad", "r": 22, "y": 11.9},
+	{"t": "ts_foso", "x": -45, "z": 1643, "b": "ciudad", "r": 17, "y": 8.9},
+	{"t": "ts_platea", "x": -194, "z": 1747, "b": "ciudad", "r": 17, "y": 11.6},
+	{"t": "ts_ensayo", "x": -104, "z": 1743, "b": "ciudad", "r": 17, "y": 11.2},
+	{"t": "ts_humo", "x": -44, "z": 1720, "b": "ciudad", "r": 17, "y": 11.1},
 ]
 
 static var _datos: MundoData

@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ts_bis_mascara"]
+script = ExtResource("2_paso")
+id = &"mascara"
+text = "Recogé la máscara de Perla en el camerino"
+type = &"interact"
+target = &"ts_rostro"
+marker = &"ts_humo"
+
+[sub_resource type="Resource" id="ts_bis_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Llegá al lugar llamado Escenario del Último Acto"
+type = &"reach"
+target = &"ts_escena"
+marker = &"ts_escena"
+
+[sub_resource type="Resource" id="ts_bis_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Aplauso hueco»"
+type = &"kill"
+target = &"aplauso_hueco"
+marker = &"ts_escena"
+
+[sub_resource type="Resource" id="ts_bis_mando"]
+script = ExtResource("2_paso")
+id = &"mando"
+text = "Vencé a la Primera sombra"
+type = &"kill"
+target = &"primera_sombra"
+marker = &"ts_escena"
+
+[sub_resource type="Resource" id="ts_bis_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Bajá el telón"
+type = &"interact"
+target = &"accion_ts_bis"
+marker = &"ts_escena"
+
+[sub_resource type="Resource" id="ts_bis_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Perla"
+type = &"interact"
+target = &"charla_ts_perla"
+marker = &"perla"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"perla"
+region = &"ciudad"
+level = 30
+steps = Array[ExtResource("2_paso")]([SubResource("ts_bis_mascara"), SubResource("ts_bis_llegar"), SubResource("ts_bis_guardia"), SubResource("ts_bis_mando"), SubResource("ts_bis_oficio"), SubResource("ts_bis_volver")])
+rewards = {"xp": 5400, "resources": {"oro": 280}, "flags": {"funcion_terminada": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"ts_cuerda"])
+id = &"ts_bis"
+display_name = "Una sola función"
+description = "En el camerino del sudeste queda mi máscara. Llevala al escenario del noreste. Acabá con el aplauso y con mi doble. Cuando quieras terminar la función, bajá el telón."

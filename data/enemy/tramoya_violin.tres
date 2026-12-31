@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"tramoya_violin"
+display_name = "Tramoya de violín"
+scene_path = "res://assets/models/chars/tramoya_violin.tscn"
+description = "Cada clavija tensa una cuerda del techo."
+archetype = &"hechicero"
+base_hp = 117.0
+base_damage = 13.0
+base_xp = 41.0
+armor = 16.0
+resists = Dictionary[StringName, float]({&"oscuridad": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 4.1
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ts_pizzicato_ciego", "shape": &"foco", "partitura": "70/1", "kind": &"melee", "anim": &"attack_a", "range": 3.25, "windup": 0.48, "recover": 0.83, "cooldown": 2.8, "damage_mult": 0.94, "element": &"fuego", "knockback": 4}, {"id": &"ts_quinta_oculta", "shape": &"foco", "partitura": "7/1/7/-0", "kind": &"area", "anim": &"attack_b", "range": 10.5, "windup": 0.85, "recover": 1.37, "cooldown": 7.0, "damage_mult": 0.61, "element": &"oscuridad", "knockback": 4}])

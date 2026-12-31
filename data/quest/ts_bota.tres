@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ts_bota_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Llegá al lugar llamado Sastrería de Mimbre"
+type = &"reach"
+target = &"ts_ropa"
+marker = &"ts_ropa"
+
+[sub_resource type="Resource" id="ts_bota_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Sastre de mimbre»"
+type = &"kill"
+target = &"sastre_mimbre"
+marker = &"ts_ropa"
+
+[sub_resource type="Resource" id="ts_bota_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Descosé la cinta del zapato"
+type = &"interact"
+target = &"accion_ts_bota"
+marker = &"ts_ropa"
+
+[sub_resource type="Resource" id="ts_bota_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Polo"
+type = &"interact"
+target = &"charla_ts_polo"
+marker = &"polo"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"polo"
+region = &"ciudad"
+level = 31
+steps = Array[ExtResource("2_paso")]([SubResource("ts_bota_llegar"), SubResource("ts_bota_guardia"), SubResource("ts_bota_oficio"), SubResource("ts_bota_volver")])
+rewards = {"xp": 3250, "resources": {"oro": 280}}
+prerequisites = Array[StringName]([])
+id = &"ts_bota"
+display_name = "Dos pies izquierdos"
+description = "Sacá al sastre del taller del oeste y descosé la cinta. No tires el hilo. Lo voy a usar para atar dos sillas al borde del escenario."

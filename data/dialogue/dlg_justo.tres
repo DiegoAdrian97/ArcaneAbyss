@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Justo", "text": "Hoy me tocó levantar un cielo con una mano. La otra la tengo ocupada sujetando el suelo.", "options": [{"text": "Solté la luna.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ts_cuerda", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ts_cuerda"}], "effects": []}, {"text": "¿Alguna vez volaste?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Justo", "text": "De chico quería volar. Mi padre me hizo un arnés y me subió por encima de los techos. Vi por la ventana cómo él mismo seguía allá abajo y su sombra subía a mi lado.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ts_cuerda"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Justo", "text": "En el patio del norte hay una tramoya que toca el violín. Parala y sujetá el cabo antes de soltar el contrapeso. Si lo hacés al revés, se cae la luna.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ts_cuerda"}], "effects": [{"type": "quest_start", "id": "ts_cuerda"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Justo", "text": "El cabo tiene un pelo trenzado. Es de Perla. La que salió a saludar ayer tenía el pelo corto.", "options": [{"text": "Busco a Perla.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ts_justo", "value": "interact"}]}]}])
+id = &"dlg_justo"
+display_name = "Justo"

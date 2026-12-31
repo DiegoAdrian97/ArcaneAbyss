@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/teatro/titere.gd" id="1"]
+
+[node name="telonero_roto" type="Node3D"]
+script = ExtResource("1")
+especie = &"telonero_roto"
+centro_y = 1.04
+compas = 1.43
+reparto = Array[Dictionary]([
+{"padre":"mano_i", "pos":Vector3(0.330,-0.120,-0.150), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.19, 1.36, 0.17], "mat":"terciopelo"},
+{"padre":"mano_d", "pos":Vector3(-0.330,-0.120,-0.150), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.19, 1.36, 0.17], "mat":"terciopelo"},
+{"padre":"mano_i", "pos":Vector3(0.160,-0.120,-0.010), "rot":Vector3(0,0,6), "forma":"caja", "tam":[0.19, 1.26, 0.17], "mat":"terciopelo"},
+{"padre":"mano_d", "pos":Vector3(-0.160,-0.120,-0.010), "rot":Vector3(0,0,-6), "forma":"caja", "tam":[0.19, 1.26, 0.17], "mat":"terciopelo"},
+{"padre":"mano_i", "pos":Vector3(-0.010,-0.120,-0.150), "rot":Vector3(0,0,12), "forma":"caja", "tam":[0.19, 1.1600000000000001, 0.17], "mat":"terciopelo"},
+{"padre":"mano_d", "pos":Vector3(0.010,-0.120,-0.150), "rot":Vector3(0,0,-12), "forma":"caja", "tam":[0.19, 1.1600000000000001, 0.17], "mat":"terciopelo"},
+{"padre":"mano_i", "pos":Vector3(-0.180,-0.120,-0.010), "rot":Vector3(0,0,18), "forma":"caja", "tam":[0.19, 1.06, 0.17], "mat":"terciopelo"},
+{"padre":"mano_d", "pos":Vector3(0.180,-0.120,-0.010), "rot":Vector3(0,0,-18), "forma":"caja", "tam":[0.19, 1.06, 0.17], "mat":"terciopelo"},
+{"padre":"tabla", "pos":Vector3(0.000,0.680,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[1.53, 0.12, 0.15], "mat":"laton"},
+{"padre":"tabla", "pos":Vector3(0.000,0.270,-0.120), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.13260000000000002, 0.17], "mat":"laton"},
+{"padre":"tabla", "pos":Vector3(0.000,0.000,-0.440), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.06], "mat":"ambar"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.04, -0.48)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.04, 0)

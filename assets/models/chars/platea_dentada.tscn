@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/teatro/titere.gd" id="1"]
+
+[node name="platea_dentada" type="Node3D"]
+script = ExtResource("1")
+especie = &"platea_dentada"
+centro_y = 0.88
+compas = 2.24
+reparto = Array[Dictionary]([
+{"padre":"tabla", "pos":Vector3(0.000,-0.150,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[1, 0.25, 0.79], "mat":"terciopelo"},
+{"padre":"tabla", "pos":Vector3(0.000,0.310,0.330), "rot":Vector3(14,0,0), "forma":"caja", "tam":[0.98, 0.83, 0.17], "mat":"terciopelo"},
+{"padre":"tabla", "pos":Vector3(-0.350,0.110,-0.280), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.07, 0.008, 0.29, 8], "mat":"marfil"},
+{"padre":"tabla", "pos":Vector3(-0.210,0.110,-0.280), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.07, 0.008, 0.29, 8], "mat":"marfil"},
+{"padre":"tabla", "pos":Vector3(-0.070,0.110,-0.280), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.07, 0.008, 0.29, 8], "mat":"marfil"},
+{"padre":"tabla", "pos":Vector3(0.070,0.110,-0.280), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.07, 0.008, 0.29, 8], "mat":"marfil"},
+{"padre":"tabla", "pos":Vector3(0.210,0.110,-0.280), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.07, 0.008, 0.29, 8], "mat":"marfil"},
+{"padre":"tabla", "pos":Vector3(0.350,0.110,-0.280), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.07, 0.008, 0.29, 8], "mat":"marfil"},
+{"padre":"mano_i", "pos":Vector3(-0.050,0.150,-0.150), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.11, 0.12, 0.89], "mat":"laton"},
+{"padre":"mano_d", "pos":Vector3(0.050,0.150,-0.150), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.11, 0.12, 0.89], "mat":"laton"},
+{"padre":"mano_i", "pos":Vector3(0.030,-0.500,-0.150), "rot":Vector3(0,0,-15), "forma":"caja", "tam":[0.08, 0.51, 0.13], "mat":"ebano"},
+{"padre":"mano_d", "pos":Vector3(-0.030,-0.500,-0.150), "rot":Vector3(0,0,15), "forma":"caja", "tam":[0.08, 0.51, 0.13], "mat":"ebano"},
+{"padre":"tabla", "pos":Vector3(0.000,0.000,-0.440), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.06], "mat":"azul"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.88, -0.48)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.88, 0)

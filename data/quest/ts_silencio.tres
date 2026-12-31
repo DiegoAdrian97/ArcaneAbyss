@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ts_silencio_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Llegá al lugar llamado Foso de los Músicos"
+type = &"reach"
+target = &"ts_foso"
+marker = &"ts_foso"
+
+[sub_resource type="Resource" id="ts_silencio_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Fagot viudo»"
+type = &"kill"
+target = &"fagot_viudo"
+marker = &"ts_foso"
+
+[sub_resource type="Resource" id="ts_silencio_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Guardá la batuta en el estuche"
+type = &"interact"
+target = &"accion_ts_silencio"
+marker = &"ts_foso"
+
+[sub_resource type="Resource" id="ts_silencio_compas"]
+script = ExtResource("2_paso")
+id = &"compas"
+text = "Contá los pulsos en la platea"
+type = &"interact"
+target = &"ts_pulsos"
+marker = &"ts_platea"
+
+[sub_resource type="Resource" id="ts_silencio_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Marta"
+type = &"interact"
+target = &"charla_ts_marta"
+marker = &"marta"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"marta"
+region = &"ciudad"
+level = 32
+steps = Array[ExtResource("2_paso")]([SubResource("ts_silencio_llegar"), SubResource("ts_silencio_guardia"), SubResource("ts_silencio_oficio"), SubResource("ts_silencio_compas"), SubResource("ts_silencio_volver")])
+rewards = {"xp": 3250, "resources": {"oro": 280}}
+prerequisites = Array[StringName]([])
+id = &"ts_silencio"
+display_name = "El compás de espera"
+description = "El fagot del foso al este sigue tocando solo. Cortale el aire y guardá mi batuta. Después andá a la platea del suroeste a contar cuatro pulsos."

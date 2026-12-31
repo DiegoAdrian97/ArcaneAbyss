@@ -2909,3 +2909,192 @@ func sl_cuentas() -> void:
 	cofre(premio(2), -2, -1)
 	brillo(0, -3, 2.5, 2, 8)
 	zona_mision("sl_cuentas", "Lonja del Minuto", 17)
+
+# El Teatro de las Sombras: escenario desmontable, tramoya y oficios de la compañía.
+func _tabla_ts(dx: float, dz: float, alto: float, lado: Vector3, mat := "madera_viga", giro_z := 0.0) -> void:
+	var at := _en(dx, dz)
+	var parte := kit.block(lado, mat)
+	parte.rotation.z = giro_z
+	kit.add(root, parte, at.x, at.y, 0, alto, "Bastidor")
+
+func _telar_ts(dx: float, dz: float, ancho: float, alto: float) -> void:
+	for lado in [-1,1]:
+		_tabla_ts(dx+ancho*lado, dz, alto/2, Vector3(0.5, alto+0.5, 0.5), "bronce")
+		_tabla_ts(dx+ancho*lado, dz, 0.6, Vector3(1.4, 1.3, 1.4), "marmol_aguja")
+	_tabla_ts(dx, dz, alto, Vector3(ancho*2+1.2, 0.48, 0.72))
+	_tabla_ts(dx, dz, alto+0.52, Vector3(ancho*2+2, 0.29, 0.95), "bronce")
+
+func _butaca_ts(dx: float, dz: float) -> void:
+	_tabla_ts(dx, dz, 0.28, Vector3(1.23, 0.58, 1.05), "cuero")
+	_tabla_ts(dx, dz+0.51, 0.92, Vector3(1.23, 1.12, 0.15), "madera_tabla")
+
+func _espejo_ts(dx: float, dz: float) -> void:
+	_tabla_ts(dx, dz, 1.75, Vector3(2.55, 3.52, 0.4), "bronce")
+	_tabla_ts(dx, dz+0.23, 1.72, Vector3(2.1, 3.02, 0.08), "cristal")
+	for lado in [-1, 1]:
+		brillo(dx+1.2*lado, dz+0.3, 2.7, 1.3, 3.5, Color("ffbc65"))
+
+func ts_luces() -> void:
+	giro = 0.0
+	_telar_ts(0, -8, 9, 5)
+	for i in 7:
+		var cx := (i-3)*2.4
+		_tabla_ts(cx, -7, 1.26, Vector3(0.21, 2.54, 0.21), "hierro")
+		_tabla_ts(cx, -7, 2.7, Vector3(1, 0.91, 1.3), "bronce")
+		brillo(cx, -6.2, 2.7, 2, 6, Color("ffac50") if i%2 else Color("85bfff"))
+	marca("ts_lente", "ts_lente", "herramientas", "Girar la lente derecha", 6, -4, "La luz se vuelve azul y los aplausos redoblan.")
+	inscripcion("tablilla", 3, 2, "Galería de Candilejas", "No alumbren las butacas durante el saludo.")
+	manada("ts_candileja_fugaz", ["candileja_fugaz"], 1, -6, 7, 3)
+	manada("ts_telonero_roto", ["telonero_roto"], 1, 7, 5, 3)
+	manada("ts_farandula_doble", ["farandula_doble"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ts_mecha", "accion_ts_mecha", "herramientas", "Girá la lente izquierda hacia las butacas", 0, -2, "Una columna de polvo cruza la platea. Sobre cada asiento vacío se dibuja una sombra.")
+	zona_mision("ts_luces", "Galería de Candilejas", 17)
+
+func ts_poleas() -> void:
+	giro = 0.0
+	for zt in [-10, -5]:
+		_telar_ts(0, zt, 7, 9)
+	for i in 5:
+		var alto := 2+i*1.05
+		_tabla_ts(-5+i*2.5, -6, (9+alto)/2.0, Vector3(0.08, 9-alto, 0.08), "cuero")
+		_tabla_ts(-5+i*2.5, -6, alto, Vector3(1.15, 1.42, 0.85), "hierro")
+	marca("ts_contrapeso", "ts_contrapeso", "herramientas", "Liberar la luna", -6, -3, "La luna roza el suelo. Alguien sale por la trampilla trasera.")
+	inscripcion("tablilla", 3, 2, "Patio de Tramoya", "Verificar siempre los nudos de la luna. La última vez se llevó a un actor.")
+	manada("ts_tramoya_violin", ["tramoya_violin"], 1, -6, 7, 3)
+	manada("ts_contrapeso_seda", ["contrapeso_seda"], 1, 7, 5, 3)
+	manada("ts_nudo_italiano", ["nudo_italiano"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ts_cuerda", "accion_ts_cuerda", "herramientas", "Fijá la cuerda al caballete", 0, -2, "La cuerda tira dos veces. Alguien contesta con los nudillos desde la luna de cartón.")
+	zona_mision("ts_poleas", "Patio de Tramoya", 17)
+
+func ts_escena() -> void:
+	giro = 0.0
+	_telar_ts(0, -8, 9, 8)
+	_tabla_ts(0, -8, 0.15, Vector3(18, 0.36, 7), "madera_tabla")
+	for lado in [-1,1]:
+		for i in 6:
+			_tabla_ts(lado*(5.6+i*0.55), -8+0.29*(i%2), 4.1, Vector3(0.59, 7.7, 0.36), "tela")
+		brillo(lado*4, -5, 1, 3, 10, Color("f25473"))
+	_tabla_ts(0, -10, 4, Vector3(9, 7.6, 0.16), "obsidiana")
+	inscripcion("tablilla", 3, 2, "Escenario del Último Acto", "Se ruega a las sombras salir junto con su dueño.")
+	manada("ts_aplauso_hueco", ["aplauso_hueco"], 1, -6, 7, 3)
+	manada("ts_primera_sombra", ["primera_sombra"], 1, 7, 5, 3)
+	manada("ts_dama_abanico", ["dama_abanico"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ts_bis", "accion_ts_bis", "herramientas", "Bajá el telón", 0, -2, "La sombra se encoge hasta encajar otra vez bajo los talones de Perla.")
+	zona_mision("ts_escena", "Escenario del Último Acto", 17)
+
+func ts_ropa() -> void:
+	giro = 0.0
+	_telar_ts(0, -7, 6, 4)
+	for i in 6:
+		_tabla_ts(i*2-5, -7, 2.7, Vector3(1.76, 2.46+i%3*0.3, 0.1), "cuero" if i%2 else "tela")
+	_espejo_ts(-9, -6)
+	_espejo_ts(9, -6)
+	inscripcion("tablilla", 3, 2, "Sastrería de Mimbre", "Un traje por actor. Los dobles traen el suyo.")
+	manada("ts_sastre_mimbre", ["sastre_mimbre"], 1, -6, 7, 3)
+	manada("ts_percha_curva", ["percha_curva"], 1, 7, 5, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ts_bota", "accion_ts_bota", "herramientas", "Descosé la cinta del zapato", 0, -2, "Las dos botas dejan de zapatear al mismo tiempo.")
+	zona_mision("ts_ropa", "Sastrería de Mimbre", 17)
+
+func ts_teatro() -> void:
+	giro = 0.0
+	_telar_ts(0, -13, 10, 7)
+	for lado in [-1,1]:
+		_telar_ts(14*lado, 5, 4, 4)
+		_tabla_ts(14*lado, 5, 4.5, Vector3(8.8, 0.32, 7), "madera_tabla")
+		_tabla_ts(14*lado, 2, 2.1, Vector3(8, 4.25, 0.22), "revoque")
+		_tabla_ts(14*lado, 7, 0.58, Vector3(6, 1.15, 1.2))
+		_tabla_ts(14*lado, 7, 1.97, Vector3(0.17, 1.88, 0.17), "bronce")
+		_tabla_ts(14*lado, 7, 2.92, Vector3(5.8, 0.21, 0.5))
+		_butaca_ts(lado*6, 12)
+		brillo(lado*8, -12, 4.7, 3, 12, Color("ffad6f"))
+	for i in 5:
+		_tabla_ts((i-2)*4, -14, 4.9, Vector3(3.1, 3.3, 0.15), "tela")
+		_tabla_ts((i-2)*4, -14, 4.9, Vector3(0.45, 2.3, 0.22), "bronce", (i-2)*0.32)
+	_tabla_ts(0, 0, 0.22, Vector3(5, 0.45, 2.4), "marmol_aguja")
+	inscripcion("tablilla", 3, 2, "El Teatro de las Sombras", "Última función. Por enfermedad de la protagonista se presenta su sombra.")
+	inscripcion("reglas", -3, 2, "Indicaciones para los extras", "Cuando el foco sea rojo, salí de la luz. Si el patio se pone violeta, buscá el haz verde o salí del círculo antes del golpe.")
+	_punto("ts_irina1", 2.1, 7.7)
+	_punto("ts_irina2", 1.3, 4.6)
+	_vecino("irina", 2.1, 7.7)
+	_punto("ts_justo1", 8.0, 0.4)
+	_punto("ts_justo2", 4.8, 0.2)
+	_vecino("justo", 8.0, 0.4)
+	_punto("ts_perla1", 2.9, -7.5)
+	_punto("ts_perla2", 1.7, -4.5)
+	_vecino("perla", 2.9, -7.5)
+	_punto("ts_polo1", -6.2, -5.0)
+	_punto("ts_polo2", -3.7, -3.0)
+	_vecino("polo", -6.2, -5.0)
+	_punto("ts_marta1", -6.7, 4.3)
+	_punto("ts_marta2", -4.0, 2.6)
+	_vecino("marta", -6.7, 4.3)
+	zona_mision("ts_teatro", "El Teatro de las Sombras", 22)
+
+func ts_foso() -> void:
+	giro = 0.0
+	for i in 9:
+		var alto := 1.6+0.85*absf(i-4)
+		_tabla_ts((i-4)*1.1, -10, alto/2, Vector3(0.83, alto, 0.76), "bronce")
+	for lado in [-1,1]:
+		for i in 3:
+			_butaca_ts((3+i*2)*lado,-4)
+			_tabla_ts((3+i*2)*lado,-5,0.64,Vector3(0.11,1.3,0.11),"hierro")
+			_tabla_ts((3+i*2)*lado,-5,1.34,Vector3(1.22,0.11,0.77),"madera_tabla")
+	inscripcion("tablilla", 3, 2, "Foso de los Músicos", "Compases de silencio a cargo del público.")
+	manada("ts_fagot_viudo", ["fagot_viudo"], 1, -6, 7, 3)
+	manada("ts_timbal_parche", ["timbal_parche"], 1, 7, 5, 3)
+	manada("ts_clave_de_pico", ["clave_de_pico"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ts_silencio", "accion_ts_silencio", "herramientas", "Guardá la batuta en el estuche", 0, -2, "Las partituras dejan de temblar. Por un instante se oye respirar al público.")
+	zona_mision("ts_foso", "Foso de los Músicos", 17)
+
+func ts_platea() -> void:
+	giro = 0.0
+	for lado in [-1,1]:
+		for i in 12:
+			_butaca_ts((2+i%4*1.65)*lado, -9+floori(i/4.0)*2.9)
+	marca("ts_pulsos", "ts_pulsos", "herramientas", "Marcar el compás", 0, -5, "Uno. Dos. Tres. La cuarta butaca cruje sin que nadie se siente.")
+	inscripcion("tablilla", 3, 2, "Platea de las Viudas", "Se prohíbe reservar asientos para difuntos.")
+	manada("ts_platea_dentada", ["platea_dentada"], 1, -6, 7, 3)
+	manada("ts_monoculo_iris", ["monoculo_iris"], 1, 7, 5, 3)
+	manada("ts_boletero_cobre", ["boletero_cobre"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	zona_mision("ts_platea", "Platea de las Viudas", 17)
+
+func ts_ensayo() -> void:
+	giro = 0.0
+	for i in 5:
+		_espejo_ts(-8+i*4,-9)
+	_tabla_ts(0,-6,0.49,Vector3(7,1,1.2))
+	_tabla_ts(0,-6,1.06,Vector3(0.8,0.1,0.7),"tela")
+	marca("ts_acotacion", "ts_acotacion", "herramientas", "Leer la acotación", 0, -4, "Primero luz ámbar a la izquierda. Luego, azul a la derecha. Nunca juntas.")
+	inscripcion("tablilla", 3, 2, "Sala de Ensayo", "El libreto se lee en voz baja. La última página todavía escucha.")
+	manada("ts_libreto_suelto", ["libreto_suelto"], 1, -6, 7, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	zona_mision("ts_ensayo", "Sala de Ensayo", 17)
+
+func ts_humo() -> void:
+	giro = 0.0
+	_telar_ts(0,-9,5,5)
+	_espejo_ts(0,-7)
+	for lado in [-1,1]:
+		humo(lado*4,-6,0.35,18,1.0)
+		_tabla_ts(lado*4,-6,0.28,Vector3(1.2,0.6,1.2),"hierro")
+	marca("ts_rostro", "ts_rostro", "herramientas", "Recoger la máscara", 0, -5, "Tiene el pelo corto. Del otro lado del espejo alguien se acomoda una trenza.")
+	inscripcion("tablilla", 3, 2, "Camerino de Humo", "Antes de salir, contar los reflejos. Si sobra uno, apagar la luz.")
+	manada("ts_escotilla_mimo", ["escotilla_mimo"], 1, -6, 7, 3)
+	manada("ts_mascara_humo", ["mascara_humo"], 1, 7, 5, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	zona_mision("ts_humo", "Camerino de Humo", 17)

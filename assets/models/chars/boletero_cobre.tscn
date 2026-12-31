@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/teatro/titere.gd" id="1"]
+
+[node name="boletero_cobre" type="Node3D"]
+script = ExtResource("1")
+especie = &"boletero_cobre"
+centro_y = 1.02
+compas = 2.36
+reparto = Array[Dictionary]([
+{"padre":"tabla", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.54, 0.95, 0.43], "mat":"laton"},
+{"padre":"tabla", "pos":Vector3(0.000,0.140,-0.220), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.36, 0.08, 0.05], "mat":"ebano"},
+{"padre":"tabla", "pos":Vector3(0.000,0.610,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.25], "mat":"ebano"},
+{"padre":"mano_i", "pos":Vector3(0.010,0.210,-0.150), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.12480000000000001, 0.16], "mat":"laton"},
+{"padre":"mano_d", "pos":Vector3(-0.010,0.210,-0.150), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.12480000000000001, 0.16], "mat":"laton"},
+{"padre":"mano_i", "pos":Vector3(0.010,-0.010,-0.150), "rot":Vector3(56,0,0), "forma":"toro", "tam":[0.12480000000000001, 0.16], "mat":"laton"},
+{"padre":"mano_d", "pos":Vector3(-0.010,-0.010,-0.150), "rot":Vector3(56,0,0), "forma":"toro", "tam":[0.12480000000000001, 0.16], "mat":"laton"},
+{"padre":"mano_i", "pos":Vector3(0.010,-0.230,-0.150), "rot":Vector3(112,0,0), "forma":"toro", "tam":[0.12480000000000001, 0.16], "mat":"laton"},
+{"padre":"mano_d", "pos":Vector3(-0.010,-0.230,-0.150), "rot":Vector3(112,0,0), "forma":"toro", "tam":[0.12480000000000001, 0.16], "mat":"laton"},
+{"padre":"tabla", "pos":Vector3(0.000,-0.510,-0.130), "rot":Vector3(0,0,180), "forma":"prisma", "tam":[0.48, 0.41, 0.06], "mat":"marfil"},
+{"padre":"tabla", "pos":Vector3(0.000,0.000,-0.440), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.06], "mat":"azul"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.02, -0.48)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.02, 0)

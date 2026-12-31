@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Marta", "text": "Uno, dos, tres… ¿Me escuchás? Se me perdió el cuatro.", "options": [{"text": "Conté cuatro.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ts_silencio", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ts_silencio"}], "effects": []}, {"text": "¿Quién toca de madrugada?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Marta", "text": "Mi orquesta se quedó sin trabajo cuando la ciudad prohibió el ruido de madrugada. Tocamos bajito, cada vez más, hasta que aprendimos a tocar en sueños. Hace seis noches que no despertamos al fagot.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ts_silencio"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Marta", "text": "El fagot del foso al este sigue tocando solo. Cortale el aire y guardá mi batuta. Después andá a la platea del suroeste a contar cuatro pulsos.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ts_silencio"}], "effects": [{"type": "quest_start", "id": "ts_silencio"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Marta", "text": "Ahí está el cuatro. Lo estabas marcando con el pie desde que llegaste. Ahora empieza el descanso.", "options": [{"text": "Buenas noches.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ts_marta", "value": "interact"}]}]}])
+id = &"dlg_marta"
+display_name = "Marta"

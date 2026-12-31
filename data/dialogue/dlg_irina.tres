@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Irina", "text": "Bajá la voz. El actor que no se acuerda de su letra necesita oír la mía.", "options": [{"text": "Vi las butacas vacías.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ts_mecha", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ts_mecha"}], "effects": []}, {"text": "¿Quién te pasa la letra?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Irina", "text": "Mi hija me leía la obra cuando me quedé ciega de un ojo. Anoche oí su voz en la galería. Estaba en casa, con fiebre.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ts_mecha"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Irina", "text": "Buscá el libreto de ensayo al sur. Dice cómo girar las dos lentes de la galería noroeste. Abrite paso entre las candilejas y encendé la sala. Quiero saber quién vino a vernos.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ts_mecha"}], "effects": [{"type": "quest_start", "id": "ts_mecha"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Irina", "text": "¿Todas las butacas vacías y los aplausos siguen? Buscá a Justo. Él maneja las cuerdas que bajan los decorados.", "options": [{"text": "Voy a ver a Justo.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ts_irina", "value": "interact"}]}]}])
+id = &"dlg_irina"
+display_name = "Irina"

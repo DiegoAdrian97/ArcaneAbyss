@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/teatro/titere.gd" id="1"]
+
+[node name="tramoya_violin" type="Node3D"]
+script = ExtResource("1")
+especie = &"tramoya_violin"
+centro_y = 1.01
+compas = 1.56
+reparto = Array[Dictionary]([
+{"padre":"tabla", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"terciopelo"},
+{"padre":"tabla", "pos":Vector3(0.000,-0.460,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.31], "mat":"terciopelo"},
+{"padre":"tabla", "pos":Vector3(0.000,0.160,-0.240), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.12, 1.52, 0.08], "mat":"ebano"},
+{"padre":"tabla", "pos":Vector3(-0.063,0.170,-0.310), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.012, 1.33, 0.014], "mat":"laton"},
+{"padre":"tabla", "pos":Vector3(-0.021,0.170,-0.310), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.012, 1.33, 0.014], "mat":"laton"},
+{"padre":"tabla", "pos":Vector3(0.021,0.170,-0.310), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.012, 1.33, 0.014], "mat":"laton"},
+{"padre":"tabla", "pos":Vector3(0.063,0.170,-0.310), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.012, 1.33, 0.014], "mat":"laton"},
+{"padre":"mano_i", "pos":Vector3(-0.000,0.170,-0.150), "rot":Vector3(0,0,24), "forma":"caja", "tam":[0.044, 1.55, 0.051], "mat":"marfil"},
+{"padre":"mano_d", "pos":Vector3(0.000,0.170,-0.150), "rot":Vector3(0,0,-24), "forma":"caja", "tam":[0.044, 1.55, 0.051], "mat":"marfil"},
+{"padre":"tabla", "pos":Vector3(0.000,0.000,-0.440), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.06], "mat":"ambar"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.01, -0.48)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.01, 0)

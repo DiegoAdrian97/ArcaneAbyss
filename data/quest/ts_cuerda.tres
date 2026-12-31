@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ts_cuerda_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Llegá al lugar llamado Patio de Tramoya"
+type = &"reach"
+target = &"ts_poleas"
+marker = &"ts_poleas"
+
+[sub_resource type="Resource" id="ts_cuerda_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Tramoya de violín»"
+type = &"kill"
+target = &"tramoya_violin"
+marker = &"ts_poleas"
+
+[sub_resource type="Resource" id="ts_cuerda_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Fijá la cuerda al caballete"
+type = &"interact"
+target = &"accion_ts_cuerda"
+marker = &"ts_poleas"
+
+[sub_resource type="Resource" id="ts_cuerda_soltar"]
+script = ExtResource("2_paso")
+id = &"soltar"
+text = "Soltá el contrapeso de la luna"
+type = &"interact"
+target = &"ts_contrapeso"
+marker = &"ts_poleas"
+
+[sub_resource type="Resource" id="ts_cuerda_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Justo"
+type = &"interact"
+target = &"charla_ts_justo"
+marker = &"justo"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"justo"
+region = &"ciudad"
+level = 29
+steps = Array[ExtResource("2_paso")]([SubResource("ts_cuerda_llegar"), SubResource("ts_cuerda_guardia"), SubResource("ts_cuerda_oficio"), SubResource("ts_cuerda_soltar"), SubResource("ts_cuerda_volver")])
+rewards = {"xp": 3250, "resources": {"oro": 280}}
+prerequisites = Array[StringName]([&"ts_mecha"])
+id = &"ts_cuerda"
+display_name = "Peso de una ausencia"
+description = "En el patio del norte hay una tramoya que toca el violín. Parala y sujetá el cabo antes de soltar el contrapeso. Si lo hacés al revés, se cae la luna."

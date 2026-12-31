@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/teatro/titere.gd" id="1"]
+
+[node name="fagot_viudo" type="Node3D"]
+script = ExtResource("1")
+especie = &"fagot_viudo"
+centro_y = 1.03
+compas = 2.05
+reparto = Array[Dictionary]([
+{"padre":"mano_i", "pos":Vector3(0.240,0.030,-0.150), "rot":Vector3(0,0,13), "forma":"cono", "tam":[0.12, 0.24, 1.47, 12], "mat":"ebano"},
+{"padre":"mano_d", "pos":Vector3(-0.240,0.030,-0.150), "rot":Vector3(0,0,-13), "forma":"cono", "tam":[0.12, 0.24, 1.47, 12], "mat":"ebano"},
+{"padre":"mano_i", "pos":Vector3(0.280,-0.290,-0.320), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.059], "mat":"laton"},
+{"padre":"mano_d", "pos":Vector3(-0.280,-0.290,-0.320), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.059], "mat":"laton"},
+{"padre":"mano_i", "pos":Vector3(0.243,-0.070,-0.320), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.059], "mat":"laton"},
+{"padre":"mano_d", "pos":Vector3(-0.243,-0.070,-0.320), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.059], "mat":"laton"},
+{"padre":"mano_i", "pos":Vector3(0.206,0.150,-0.320), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.059], "mat":"laton"},
+{"padre":"mano_d", "pos":Vector3(-0.206,0.150,-0.320), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.059], "mat":"laton"},
+{"padre":"mano_i", "pos":Vector3(0.169,0.370,-0.320), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.059], "mat":"laton"},
+{"padre":"mano_d", "pos":Vector3(-0.169,0.370,-0.320), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.059], "mat":"laton"},
+{"padre":"tabla", "pos":Vector3(0.000,-0.550,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.1872, 0.24], "mat":"terciopelo"},
+{"padre":"tabla", "pos":Vector3(0.000,0.000,-0.440), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.06], "mat":"ambar"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.03, -0.48)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.03, 0)

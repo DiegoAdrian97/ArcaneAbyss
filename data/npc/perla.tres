@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"ciudad"
+dialogue = &"dlg_perla"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "ts_perla1"}, {"anim": "idle", "hour": 10, "point": "ts_perla2"}, {"anim": "idle", "hour": 16, "point": "ts_perla1"}, {"anim": "idle", "hour": 22, "point": "ts_perla2"}])
+greetings = {1: ["Ayer me sacaron del escenario a la fuerza. Hoy esa otra se llevó mi ropa y mi cara."]}
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"mei",
+&"color": &"negro",
+&"pelo": &"pelo_trenza",
+&"sombrero": false
+}
+id = &"perla"
+display_name = "Perla la actriz"

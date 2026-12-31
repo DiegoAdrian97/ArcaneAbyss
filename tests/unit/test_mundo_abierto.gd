@@ -279,7 +279,8 @@ func test_costra_negra() -> void:
 func _hallados(s: Node, barrio: String) -> Dictionary:
 	var found := {}
 	var sectors: Dictionary[Vector2i, bool] = {}
-	var barrios := {"salinas": ["sl_eras", "sl_noria", "sl_altar", "sl_loza", "sl_salinas", "sl_dedal", "sl_escuela", "sl_coro", "sl_cuentas"],
+	var barrios := {"teatro": ["ts_luces", "ts_poleas", "ts_escena", "ts_ropa", "ts_teatro", "ts_foso", "ts_platea", "ts_ensayo", "ts_humo"],
+		"salinas": ["sl_eras", "sl_noria", "sl_altar", "sl_loza", "sl_salinas", "sl_dedal", "sl_escuela", "sl_coro", "sl_cuentas"],
 		"astillero": ["ai_grada", "ai_anclaje", "ai_puente", "ai_rosa", "ai_astillero", "ai_campana", "ai_velamen", "ai_osario", "ai_aduana"],
 		"alud": ["aldea_callados", "villa_enterrada", "campanario_callado", "lengua_alud", "corral_lana", "plaza_munecos", "la_cordada", "dientes_hielo", "aliento_alud"],
 		"eco": ["posta_eco", "carro_eco", "torre_eco", "archivo_eco", "prensa_eco", "apiario_eco", "corral_eco", "duelo_eco", "relevo_eco", "tribunal_eco"],
@@ -385,4 +386,24 @@ func test_salinas_del_llanto() -> void:
 	eq(maniobras.size(), 40, "planes de ataque distintos")
 	_vecinos_y_misiones(found, ["salma", "dario", "irene", "milo", "yara"],
 		[&"sl_grano", &"sl_cauce", &"sl_deuda", &"sl_tono", &"sl_dedal"])
+	s.free()
+
+
+func test_teatro_de_las_sombras() -> void:
+	var s := _armar(-121, 1663)
+	var found := _hallados(s, "teatro")
+	var maniobras := {}
+	for id: StringName in [&"candileja_fugaz", &"telonero_roto", &"farandula_doble", &"tramoya_violin", &"contrapeso_seda",
+			&"nudo_italiano", &"aplauso_hueco", &"primera_sombra", &"dama_abanico", &"sastre_mimbre",
+			&"percha_curva", &"fagot_viudo", &"timbal_parche", &"clave_de_pico", &"platea_dentada",
+			&"monoculo_iris", &"boletero_cobre", &"libreto_suelto", &"escotilla_mimo", &"mascara_humo"]:
+		ok(found.has(id), "falta la criatura %s" % id)
+		var ficha := Database.get_def(&"enemy", id) as EnemyDefinition
+		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "títere propio")
+		for ataque: Dictionary in ficha.attacks:
+			eq(ataque.shape, &"foco", "maniobra del teatro")
+			maniobras[ataque.partitura] = true
+	eq(maniobras.size(), 40, "planes de ataque distintos")
+	_vecinos_y_misiones(found, ["irina", "justo", "perla", "polo", "marta"],
+		[&"ts_mecha", &"ts_cuerda", &"ts_bis", &"ts_bota", &"ts_silencio"])
 	s.free()

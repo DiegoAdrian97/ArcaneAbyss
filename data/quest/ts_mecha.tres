@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ts_mecha_partitura"]
+script = ExtResource("2_paso")
+id = &"partitura"
+text = "Leé el libreto de ensayo al sur"
+type = &"interact"
+target = &"ts_acotacion"
+marker = &"ts_ensayo"
+
+[sub_resource type="Resource" id="ts_mecha_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Llegá al lugar llamado Galería de Candilejas"
+type = &"reach"
+target = &"ts_luces"
+marker = &"ts_luces"
+
+[sub_resource type="Resource" id="ts_mecha_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Candileja fugaz»"
+type = &"kill"
+target = &"candileja_fugaz"
+marker = &"ts_luces"
+
+[sub_resource type="Resource" id="ts_mecha_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Girá la lente izquierda hacia las butacas"
+type = &"interact"
+target = &"accion_ts_mecha"
+marker = &"ts_luces"
+
+[sub_resource type="Resource" id="ts_mecha_segunda"]
+script = ExtResource("2_paso")
+id = &"segunda"
+text = "Ajustá la lente derecha"
+type = &"interact"
+target = &"ts_lente"
+marker = &"ts_luces"
+
+[sub_resource type="Resource" id="ts_mecha_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Irina"
+type = &"interact"
+target = &"charla_ts_irina"
+marker = &"irina"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"irina"
+region = &"ciudad"
+level = 28
+steps = Array[ExtResource("2_paso")]([SubResource("ts_mecha_partitura"), SubResource("ts_mecha_llegar"), SubResource("ts_mecha_guardia"), SubResource("ts_mecha_oficio"), SubResource("ts_mecha_segunda"), SubResource("ts_mecha_volver")])
+rewards = {"xp": 3250, "resources": {"oro": 280}}
+prerequisites = Array[StringName]([])
+id = &"ts_mecha"
+display_name = "Las luces de sala"
+description = "Buscá el libreto de ensayo al sur. Dice cómo girar las dos lentes de la galería noroeste. Abrite paso entre las candilejas y encendé la sala. Quiero saber quién vino a vernos."

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/teatro/titere.gd" id="1"]
+
+[node name="libreto_suelto" type="Node3D"]
+script = ExtResource("1")
+especie = &"libreto_suelto"
+centro_y = 0.96
+compas = 2.42
+reparto = Array[Dictionary]([
+{"padre":"tabla", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.16, 1.1, 0.21], "mat":"terciopelo"},
+{"padre":"mano_i", "pos":Vector3(0.050,0.000,-0.150), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.78, 0.91, 0.04], "mat":"marfil"},
+{"padre":"mano_d", "pos":Vector3(-0.050,0.000,-0.150), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.78, 0.91, 0.04], "mat":"marfil"},
+{"padre":"mano_i", "pos":Vector3(0.050,0.000,-0.060), "rot":Vector3(0,-10,-6), "forma":"caja", "tam":[0.78, 0.91, 0.04], "mat":"marfil"},
+{"padre":"mano_d", "pos":Vector3(-0.050,0.000,-0.060), "rot":Vector3(0,10,6), "forma":"caja", "tam":[0.78, 0.91, 0.04], "mat":"marfil"},
+{"padre":"mano_i", "pos":Vector3(0.050,0.000,0.030), "rot":Vector3(0,-20,-12), "forma":"caja", "tam":[0.78, 0.91, 0.04], "mat":"marfil"},
+{"padre":"mano_d", "pos":Vector3(-0.050,0.000,0.030), "rot":Vector3(0,20,12), "forma":"caja", "tam":[0.78, 0.91, 0.04], "mat":"marfil"},
+{"padre":"mano_i", "pos":Vector3(0.050,0.000,0.120), "rot":Vector3(0,-30,-18), "forma":"caja", "tam":[0.78, 0.91, 0.04], "mat":"marfil"},
+{"padre":"mano_d", "pos":Vector3(-0.050,0.000,0.120), "rot":Vector3(0,30,18), "forma":"caja", "tam":[0.78, 0.91, 0.04], "mat":"marfil"},
+{"padre":"mano_i", "pos":Vector3(0.050,0.000,0.210), "rot":Vector3(0,-40,-24), "forma":"caja", "tam":[0.78, 0.91, 0.04], "mat":"marfil"},
+{"padre":"mano_d", "pos":Vector3(-0.050,0.000,0.210), "rot":Vector3(0,40,24), "forma":"caja", "tam":[0.78, 0.91, 0.04], "mat":"marfil"},
+{"padre":"mano_i", "pos":Vector3(0.020,0.240,-0.190), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.48, 0.03, 0.05], "mat":"ebano"},
+{"padre":"mano_d", "pos":Vector3(-0.020,0.240,-0.190), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.48, 0.03, 0.05], "mat":"ebano"},
+{"padre":"mano_i", "pos":Vector3(0.020,0.080,-0.190), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.48, 0.03, 0.05], "mat":"ebano"},
+{"padre":"mano_d", "pos":Vector3(-0.020,0.080,-0.190), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.48, 0.03, 0.05], "mat":"ebano"},
+{"padre":"mano_i", "pos":Vector3(0.020,-0.080,-0.190), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.48, 0.03, 0.05], "mat":"ebano"},
+{"padre":"mano_d", "pos":Vector3(-0.020,-0.080,-0.190), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.48, 0.03, 0.05], "mat":"ebano"},
+{"padre":"mano_i", "pos":Vector3(0.020,-0.240,-0.190), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.48, 0.03, 0.05], "mat":"ebano"},
+{"padre":"mano_d", "pos":Vector3(-0.020,-0.240,-0.190), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.48, 0.03, 0.05], "mat":"ebano"},
+{"padre":"tabla", "pos":Vector3(0.000,0.000,-0.440), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.06], "mat":"ambar"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.96, -0.48)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.96, 0)

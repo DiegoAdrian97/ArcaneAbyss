@@ -85,7 +85,7 @@ func test_counts_and_references() -> void:
 	var contracts := _quests().filter(func(q: QuestDefinition) -> bool: return q.repeatable)
 	eq(mains.size(), 14, "principales")
 	eq(contracts.size(), 20, "contratos")
-	eq(_quests().size() - mains.size() - contracts.size(), 90 + 36, "secundarias y de rama")
+	eq(_quests().size() - mains.size() - contracts.size(), 95 + 36, "secundarias y de rama")
 	for q: QuestDefinition in _quests():
 		var ids := {}
 		for s: QuestStep in q.steps:

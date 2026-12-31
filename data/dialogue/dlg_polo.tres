@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Polo", "text": "Probate estas botas. No, esperá. ¿Vos también tenés dos pies izquierdos?", "options": [{"text": "Las botas ya pararon.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ts_bota", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ts_bota"}], "effects": []}, {"text": "¿Para quién son las botas?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Polo", "text": "Mi compañero bailaba conmigo hasta que la rodilla dijo basta. Le hice una bota que bailara por él. El sastre de mimbre leyó mal el molde y ahora las dos me siguen a mí.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ts_bota"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Polo", "text": "Sacá al sastre del taller del oeste y descosé la cinta. No tires el hilo. Lo voy a usar para atar dos sillas al borde del escenario.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ts_bota"}], "effects": [{"type": "quest_start", "id": "ts_bota"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Polo", "text": "Ya pusimos las sillas. Esta noche vamos a bailar sentados.", "options": [{"text": "Guarden una silla más.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ts_polo", "value": "interact"}]}]}])
+id = &"dlg_polo"
+display_name = "Polo"

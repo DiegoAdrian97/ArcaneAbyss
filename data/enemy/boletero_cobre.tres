@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"boletero_cobre"
+display_name = "Boletero de cobre"
+scene_path = "res://assets/models/chars/boletero_cobre.tscn"
+description = "Da el vuelto en minutos de vida."
+archetype = &"hechicero"
+base_hp = 110.0
+base_damage = 10.0
+base_xp = 54.0
+armor = 18.0
+resists = Dictionary[StringName, float]({&"oscuridad": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 3.5
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ts_cambio_de_mano", "shape": &"foco", "partitura": "7/01", "kind": &"melee", "anim": &"attack_a", "range": 3.25, "windup": 0.48, "recover": 0.83, "cooldown": 2.8, "damage_mult": 0.94, "element": &"fuego", "knockback": 1}, {"id": &"ts_entrada_doble", "shape": &"foco", "partitura": "012/456/-37", "kind": &"area", "anim": &"attack_b", "range": 10.5, "windup": 0.85, "recover": 1.37, "cooldown": 8.0, "damage_mult": 0.73, "element": &"oscuridad", "knockback": 1}])
