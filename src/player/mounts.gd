@@ -2,7 +2,7 @@ class_name Mounts
 extends RefCounted
 ## Las monturas: qué hace distinta a cada una. Se consiguen por misión y dejan el flag `montura_<id>`.
 
-## Las que se consiguen hoy. El buey y la pantera están hechos y esperan su lugar más adelante en la historia.
+## Las que se consiguen hoy.
 const IDS: Array[StringName] = [&"caballo", &"grifo", &"buey", &"pantera"]
 const ART := "res://data/monturas_arte.json" ## asiento y metros por ciclo de cada animación (tools/arte/criaturas)
 const SCENE := "res://assets/models/chars/%s.tscn"

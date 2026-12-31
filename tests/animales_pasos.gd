@@ -54,8 +54,11 @@ func _animal(q: StringName, uid: String, id: StringName) -> void:
 		if interactable(uid) and interactable(uid).enabled:
 			break
 		await frames(1)
+	await clear_around(pos_of(uid), 60.0) # con pelea cerca el animal suelto se guarda solo
+	GameSession.set_in_combat(false)
 	await _touch(q, [uid])
-	check(Mounts.owned(id) and is_instance_valid(player.riding.actor) and player.riding.actor.id == id, "%s: ya es tuyo" % id)
+	check(Mounts.owned(id) and is_instance_valid(player.riding.actor) and player.riding.actor.id == id, "%s: ya es tuyo" % id,
+		"suyo %s, suelto %s, pelea %s" % [Mounts.owned(id), is_instance_valid(player.riding.actor), GameSession.in_combat])
 	if is_instance_valid(player.riding.actor):
 		await teleport(player.riding.actor.global_position + Vector3(1.8, 0.3, 0))
 		for i in 60 * 20: # recién terminó la pelea: hasta que no pasa, no se monta

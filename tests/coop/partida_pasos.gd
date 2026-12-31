@@ -200,8 +200,10 @@ func _story_host() -> void:
 	check(await _hear("afuera", 90), "salen juntos")
 	await frames(60)
 	GameSession.set_flag(&"montura_caballo", true)
+	await teleport(Vector3(-24, World.ground_y(Vector3(-24, 0, 154)) + 0.2, 154)) # la plaza: la entrada es bajo techo y ahí no se monta
+	await frames(10)
 	player.riding.mount(&"caballo")
-	check(player.riding.active(), "el anfitrión monta")
+	check(player.riding.active(), "el anfitrión monta", "pelea %s, %s" % [GameSession.in_combat, player.riding.why_not()])
 	Coop.net.say("monto")
 	check(await _hear("te veo", 30), "el invitado ve la montura")
 	player.riding.dismount()

@@ -36,7 +36,9 @@ func _held_rays() -> void:
 		check(is_instance_valid(player.caster.channel) and low > rest + 0.05, "%s: la mano sigue arriba" % element, "mano %.2f, reposo %.2f, rayo %s" % [low, rest, is_instance_valid(player.caster.channel)])
 		cmd.buttons &= ~PlayerCommand.SKILL_Q
 		await frames(60)
-		check(not is_instance_valid(player.caster.channel) and absf(hand.pos.y - rest) < 0.04, "%s: al soltar, baja y se corta" % element, "mano %.2f" % hand.pos.y)
+		# Recién lanzado sigue alerta: baja a la guardia de ese momento, no a la de calma de antes de lanzar.
+		var guard: Vector3 = (player.viewmodel.call(&"_base", hand) as Array)[0]
+		check(not is_instance_valid(player.caster.channel) and absf(hand.pos.y - guard.y) < 0.04, "%s: al soltar, baja y se corta" % element, "mano %.2f, guardia %.2f" % [hand.pos.y, guard.y])
 		# Toque corto: suelta antes de que salga.
 		player.combatant.refill()
 		player.caster.cooldowns.clear()

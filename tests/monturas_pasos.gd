@@ -2,7 +2,14 @@ extends "res://tests/partida_bot_pasos.gd"
 ## Llamar, montar y andar en las dos; volar del valle a la ciudad, chocar con el borde del mapa, aterrizar, guardar en el aire.
 ##   T=500 tools/gd run --fixed-fps 60 -s res://tests/monturas.gd
 
+var _peace := true ## el mundo abierto tiene enemigos sobre el camino: un golpe te baja y en pelea no viene nadie
+
+func _calm(n: Node) -> void:
+	if _peace and n is Enemy:
+		n.queue_free.call_deferred()
+
 func _run() -> void:
+	get_tree().node_added.connect(_calm)
 	GameSession.new_game(SLOT, "Monturas", &"normal")
 	GameSession.character.level = 26
 	GameSession.world.flags[&"paso_agujas"] = true
@@ -13,6 +20,8 @@ func _run() -> void:
 			break
 		await get_tree().process_frame
 	buff()
+	for n: Node in get_tree().get_nodes_in_group(&"enemies"):
+		n.queue_free()
 	await teleport(Vector3(0, World.ground_y(Vector3(0, 0, 252)), 252))
 	player.riding.tap()
 	await frames(5)
@@ -20,7 +29,7 @@ func _run() -> void:
 	for id in Mounts.IDS:
 		GameSession.set_flag(Mounts.flag(id), true)
 	var speeds := {}
-	check(Mounts.IDS == ([&"caballo", &"grifo"] as Array[StringName]), "por ahora, el caballo y el grifo")
+	check(Mounts.IDS == ([&"caballo", &"grifo", &"buey", &"pantera"] as Array[StringName]), "las cuatro monturas")
 	for id: StringName in Mounts.IDS:
 		await _get_on(id)
 		speeds[id] = await _gallop(id)
@@ -46,7 +55,9 @@ func _get_on(id: StringName) -> void:
 			break
 	var a := player.riding.actor
 	check(is_instance_valid(a) and a.id == id and a.global_position.distance_to(player.global_position) < 5.0, "%s: viene al silbar" % id,
-		"a %.1f m" % a.global_position.distance_to(player.global_position) if is_instance_valid(a) else "no hay")
+		"a %.1f m" % a.global_position.distance_to(player.global_position) if is_instance_valid(a) else "no hay: pelea %s, %s" % [GameSession.in_combat, player.riding.why_not()])
+	if not is_instance_valid(a):
+		return
 	face(a.global_position + Vector3.UP * 1.0)
 	await frames(4)
 	var ready := player.interactor.target is Interactable and (player.interactor.target as Interactable).prompt.begins_with("Montar")
@@ -106,6 +117,7 @@ func _charge() -> void:
 func _no_fighting() -> void:
 	await teleport(Vector3(0, World.ground_y(Vector3(0, 0, 252)), 252))
 	await _get_on(&"caballo")
+	_peace = false
 	var e := EnemyFactory.spawn(&"guardian", 20, player.global_position + Vector3(0, 0, 9))
 	e.combatant.stats.set_base(&"vida_max", 100000.0)
 	e.combatant.refill()
@@ -140,6 +152,7 @@ func _no_fighting() -> void:
 		await frames(20)
 		check(not player.riding.active(), "ni te podés subir a la que está al lado")
 	e.queue_free()
+	_peace = true
 	GameSession.set_in_combat(false)
 	await frames(5)
 
@@ -195,8 +208,7 @@ func _fly() -> void:
 	player.combatant.refill()
 	cmd.yaw = PI
 	cmd.pitch = 0.25
-	cmd.move = Vector2(0, 1)
-	cmd.buttons |= PlayerCommand.SPRINT
+	cmd.move = Vector2(0, 1) # sin Correr: en vuelo es planear
 	var t := 0
 	while t < 60 * 75 and player.global_position.z < 928.0:
 		await frames(1)
@@ -208,24 +220,30 @@ func _fly() -> void:
 	var snap := SaveService.snapshot()
 	var y: float = GameSession.world.position.y
 	check(y < 40.0 and player.global_position.y > 60.0, "guardar volando guarda el piso", "%.0f y %.0f" % [y, player.global_position.y])
-	# Contra los cuatro bordes y el techo, a fondo y diez segundos.
-	for side: Array in [[PI, "sur"], [PI / 2.0, "oeste"], [-PI / 2.0, "este"], [0.0, "norte"]]:
-		await _to_air(Vector3(0, 90, 928 if side[1] != "norte" else 0))
+	# Contra los cuatro bordes del mundo, arrancando a 60 m de cada uno, y el techo.
+	var lo := Vector2(MundoData.X0, MundoData.Z0) + Vector2.ONE * (Mundo.BORDE + Continent.EDGE)
+	var hi := lo + Vector2.ONE * (MundoData.LADO - 2.0 * (Mundo.BORDE + Continent.EDGE))
+	for side: Array in [[PI, "sur", Vector3(0, 90, hi.y - 60)], [PI / 2.0, "oeste", Vector3(lo.x + 60, 90, 928)],
+			[-PI / 2.0, "este", Vector3(hi.x - 60, 90, 928)], [0.0, "norte", Vector3(0, 90, lo.y + 60)]]:
+		await _to_air(side[2])
 		cmd.yaw = side[0]
 		cmd.pitch = 0.0
+		cmd.buttons = 0
 		cmd.move = Vector2(0, 1)
-		cmd.buttons = PlayerCommand.SPRINT
-		await frames(60 * 50)
+		await frames(60 * 15)
 		var p := player.global_position
-		check(absf(p.x) < 544.0 and p.z > -384.0 and p.z < 1472.0, "no se sale por el %s" % side[1], str(p.round()))
+		var left: float = World.current.continent.edge(p).left
+		check(left > -1.0 and left < 40.0, "no se sale por el %s" % side[1], str(p.round()))
 	cmd.pitch = 1.2
 	cmd.buttons = PlayerCommand.JUMP | PlayerCommand.SPRINT
 	await frames(60 * 12)
 	check(player.global_position.y < Mounts.CEILING + 8.0, "ni por arriba", "%.0f m" % player.global_position.y)
 	# Aterriza en la plaza y se baja.
-	await _to_air(Vector3(0, 60, 928 - 50))
 	cmd.buttons = 0
+	cmd.move = Vector2.ZERO
 	cmd.pitch = 0.0
+	await _to_air(Vector3(0, 60, 928 - 50))
+	await frames(600) # volvemos de lejos: que se arme el piso
 	cmd.move = Vector2(0, -1)
 	for i in 60 * 20:
 		await frames(1)

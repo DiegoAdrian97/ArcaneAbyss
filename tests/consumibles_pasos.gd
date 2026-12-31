@@ -39,7 +39,7 @@ func _run() -> void:
 	check(shot != null and player.combatant.mana < mana, "la Q gasta maná", "%.0f -> %.0f" % [mana, player.combatant.mana])
 	var from := shot.global_position if shot else Vector3.ZERO
 	var far := 0.0
-	while is_instance_valid(shot) and not shot.is_queued_for_deletion():
+	while is_instance_valid(shot) and shot.is_inside_tree() and not shot.is_queued_for_deletion(): # se reutiliza: sale del árbol sin borrarse
 		far = maxf(far, shot.global_position.distance_to(from))
 		await frames(1)
 	check(far > 18.0 and far < 26.0, "el fuego se apaga a unos 24 m", "%.1f m" % far)

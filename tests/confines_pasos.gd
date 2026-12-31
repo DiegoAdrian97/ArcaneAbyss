@@ -42,6 +42,7 @@ func _valley() -> void:
 	await _touch(&"v21_girasoles", ["espantapajaros_trigal"])
 	if step_id(&"v21_girasoles") == "huesos":
 		await _hunt_at(&"v21_girasoles", &"esbirro_oseo", pos_of("espantapajaros_trigal"), 40.0)
+	await clear_around(npc(&"hilario").global_position, 60.0) # los huesos que sobran lo tienen asustado
 	await _tell_node(&"hilario", &"v21_girasoles", ["Sobre el espantapájaros.", "Dejale el sombrero. Cuidaba lo que había abajo."])
 
 	await _ask_node(&"amparo", &"v22_costillar", ["¿Te falta algo?", "Te los consigo."])

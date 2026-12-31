@@ -266,7 +266,7 @@ func say(text: String, mark: String = "") -> bool:
 		if b.text.contains(text):
 			var n := int(b.text.get_slice(".", 0))
 			if mark != "":
-				check(b.text.contains(mark + "  "), "marca %s en '%s'" % [mark, text], b.text)
+				check(b.tooltip_text == ("Misión nueva" if mark == "!" else "Avanza tu misión"), "marca %s en '%s'" % [mark, text], b.tooltip_text)
 			sent = 0
 			# Mantenida un rato, como una tecla de verdad.
 			await key((KEY_0 + n) as Key, 15)

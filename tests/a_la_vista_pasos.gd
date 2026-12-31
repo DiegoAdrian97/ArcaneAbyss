@@ -58,8 +58,12 @@ func _look_at(e: Enemy, room: String) -> void:
 			print("PARED ", e.def.id, " ", room, " ", e.global_position.snappedf(0.01), " ", e.home.snappedf(0.01), " ", e.state, " ", (hits[0].collider as Node).get_path() if hits else "")
 	elif space.intersect_ray(PhysicsRayQueryParameters3D.create(e.global_position + Vector3.UP, e.global_position + Vector3.DOWN * 4.0, 1)).is_empty():
 		why = "sin piso debajo"
-	for m in EnemyFx.meshes(e.model):
-		if m.transparency > 0.5 or not m.is_visible_in_tree():
+	# Las caras, tocas y barbas que no tocaron quedan ocultas (Variedad): cuentan solo las mallas que se dibujan.
+	var shown := EnemyFx.meshes(e.model).filter(func(m: MeshInstance3D) -> bool: return m.is_visible_in_tree())
+	if shown.is_empty():
+		why = "invisible (ninguna malla a la vista)"
+	for m: MeshInstance3D in shown:
+		if m.transparency > 0.5:
 			why = "casi invisible (transparencia %.2f)" % m.transparency
 	if why != "":
 		var key := "%s: %s" % [e.def.id, why]

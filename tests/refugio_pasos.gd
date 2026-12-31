@@ -53,13 +53,17 @@ func _mounted(home: Vector3) -> void:
 			who = n as Npc
 	var at := who.global_position + (home - who.global_position).normalized() * 3.0
 	await teleport(_on_floor(at))
+	for n: Node in get_tree().get_nodes_in_group(&"enemies"): # con pelea cerca no te habla («¡Ahora no!»): la cantera tiene
+		n.queue_free()
+	await frames(3)
+	GameSession.set_in_combat(false)
 	player.riding.mount(&"caballo")
 	await frames(40)
 	face(who.global_position + Vector3.UP * 1.3)
 	await frames(6)
 	await press(PlayerCommand.INTERACT)
 	await frames(6)
-	check(UiManager.current == &"dialogo" and player.riding.active(), "montado se habla con %s" % who.def.display_name, "%s, a %.1f m, mira %s" % [UiManager.current, flat_dist(player.global_position, who.global_position), player.interactor.target])
+	check(UiManager.current == &"dialogo" and player.riding.active(), "montado se habla con %s" % who.def.display_name, "%s, a %.1f m, mira %s, ánimo %s" % [UiManager.current, flat_dist(player.global_position, who.global_position), player.interactor.target, who.mood()])
 	UiManager.close()
 	await frames(5)
 	var tried := 0

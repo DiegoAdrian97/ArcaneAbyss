@@ -34,6 +34,9 @@ func _run() -> void:
 			continue # barranca: resbaló
 		var wood := GameSession.resource(&"madera")
 		for i in 3:
+			if flat_dist(player.global_position, trunk) > 2.2:
+				await teleport(stand) # en la ladera se va deslizando entre golpe y golpe
+				await frames(10)
 			face(trunk + Vector3.UP * 1.3)
 			await frames(4)
 			if i == 0 and done == 0:
