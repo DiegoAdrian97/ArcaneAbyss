@@ -9,7 +9,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | región | id | hechas |
 |---|---|---|
 | Valle de Ceniza | `valle` | 2 de 8 |
-| Ciudad de las Agujas | `ciudad` | 1 de 8 |
+| Ciudad de las Agujas | `ciudad` | 2 de 8 |
 | Marjal de los Ecos | `marjal` | 1 de 8 |
 | Cordillera de Cristal | `cordillera` | 1 de 8 |
 | Desierto de Cristal | `desierto_cristal` | 2 de 8 |
@@ -19,7 +19,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Tierras Calcinadas | `calcinadas` | 1 de 8 |
 | Reino Sumergido | `sumergido` | 2 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 2 de 8 |
-| **Total** | | 18 de 88 |
+| **Total** | | 19 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -41,7 +41,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
-| Punta de Rieles | Ciudad de las Agujas | (18, 22), (19, 22), (18, 23), (19, 23) x 512…1024, z 2304…2816 | Claude | 2026-12-31 05:16 |
 
 ## Hechas
 
@@ -67,6 +66,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | El Castillo sin Blasón | Valle de Ceniza | 2026-12-31 | 0052958 | bloque (9…10, 8…9), x −1792…−1280, z −1280…−768 → px 307…375, 273…341 |
 | El Palacio de la Última Pieza | Reino Sumergido | 2026-12-31 | 31eda03 | bloque (9…10, 28…29), x −1792…−1280, z 3840…4352 → px 307…375, 956…1024 |
 | El Alcázar Repartido | Archipiélago Celestial | 2026-12-31 | 824b38d | bloque (16…17, 25…26), x 0…512, z 3072…3584 → px 546…614, 853…921 |
+| Punta de Rieles | Ciudad de las Agujas | 2026-12-31 | 92f5398 | bloque (18…19, 22…23), x 512…1024, z 2304…2816 → px 614…683, 751…819 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -202,3 +202,12 @@ Fortaleza del Archipiélago Celestial, bloque de 2 × 2 sectores: un castillo pa
 - Misiones: `rp1_media_palabra`, `rp2_no_cierra` (con decisión), `rp3_la_raya` (cadena) y `rps1_media_cama`, `rps2_acuse`.
 - Mecánica: mitad. Todo golpe marca dos puntos separados, en amarillo tiza, y el peligro es lo que queda entre los dos.
 - Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: alambrado errante, balanza zancuda, buey de yugo, caballo carretilla, carreta coja, ciempiés de tablones, colchón dividido, escalera huérfana, gallina de inventario, grulla de escritura, guante zurdo, hormiga de mudanza, llave sin puerta, media armadura, metro plegable, mojón caminante, murciélago paraguas, perro tironeado, puerta sin llave, torta repartida.
+
+## Punta de Rieles
+Barrio de la Ciudad de las Agujas, bloque de 2 × 2 sectores: el caserío que creció donde se terminan la tierra y la vía. La Línea Cero pasa todas las noches llena de vecinos que vuelven del trabajo y hace diecinueve años que no frena, porque el reglamento dice que el coche para solo donde hay un nombre, y en el barrio se pelearon por diecinueve. En el plano, la ingeniera había dejado escrito que esa parada la nombran los que bajan. Los pasajeros la gritan todas las noches por la ventana y todos creían que saludaban: se llama Acá. Al final el tranvía frena y bajan el marido de Hortensia, con la bisagra que salió a comprar, y Lucía, la hija de la guardagujas, que sigue teniendo nueve años.
+
+- Lugares: el andén con la plaza y las casas (la punta), la cochera vieja, las agujas, el viaducto sin terminar, la mesa giratoria, la usina, la loma de los nombres tachados, el campo de durmientes, la oficina de la compañía, la Curva del Saludo y el paso a nivel. El tranvía se mueve por la vía y se detiene al terminar la historia.
+- Vecinos: Don Remigio (jefe de estación), Doña Hortensia (la que tira viandas), Wenceslao (letrista), Casiana (guardagujas), Pilar (la que cuenta ventanas).
+- Misiones: `pr1_ultima_parada`, `pr2_diecinueve_nombres`, `pr3_aca` (cadena, con decisión) y `prs1_ventana`, `prs2_cuaderno`.
+- Mecánica: vía. Primero se tienden rieles en el piso, que avisan y no lastiman; después corre un coche por ahí. Donde hay farol verde no pasa nadie.
+- Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: banco de espera, bicho bolita de chapa, cachorro de tranvía, carnero de tope, cigüeña trole, durmiente sonámbulo, elefante arenero, grillo del timbre, inspector sin nadie, jirafa de paso a nivel, mantis pantógrafo, mono de los pasamanos, pavo de los boletos, pelícano de equipajes, riel encabritado, rinoceronte quitapiedras, semáforo zancudo, víbora de cambio, yacaré pinza, zorra de manivela.
