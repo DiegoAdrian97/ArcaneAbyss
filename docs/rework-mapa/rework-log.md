@@ -27,6 +27,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sector (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
+| El Batán de la Niebla | Marjal de los Ecos | (12, 14) x −1024…−768, z 256…512 | Codex | 2026-12-31 00:33 |
 | El Mirador de las Lentes | Cordillera de Cristal | (21, 14) x 1280…1536, z 256…512 | Claude | 2026-12-31 00:27 |
 
 ## Hechas
