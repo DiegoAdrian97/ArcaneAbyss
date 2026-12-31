@@ -51,6 +51,34 @@ Rige para las zonas que se reserven desde ahora. Las hechas y las que ya están 
 - **Regiones chicas** (Marjal, Cordillera, Archipiélago): si ya no queda un bloque libre de 2 × 2, usá 2 sectores vecinos; si tampoco hay, 1. Siempre tiene que quedar lugar para llegar a las 8 zonas de la región.
 - **Mapa:** en `zonas.json`, el contorno abarca el bloque entero.
 
+### Construcciones y senderos en el mapa
+
+Pedido de Diego (31/12/2026): toda zona hecha tiene que verse en los dos mapas (el del juego y `mapa-rework.png`) con sus construcciones, y se tiene que poder llegar a pie por un sendero.
+
+Cada zona lleva un archivo `docs/rework-mapa/huellas/<id de zonas.json>.json`. Las medidas van en metros del mundo (las mismas x, z de `FIJOS`), con un decimal:
+
+```json
+{
+  "id": "posta_eco",
+  "casas": [[-3000.0, -1870.0, 8.0, 6.0, 0.52]],
+  "torres": [[-2940.0, -1970.0, 4.0]],
+  "muros": [[[-3020.0, -1890.0], [-3020.0, -1850.0], [-2980.0, -1850.0]]],
+  "calles": [[[-3010.0, -1870.0], [-2990.0, -1862.0]]],
+  "entradas": [[-2984.0, -1858.0]]
+}
+```
+
+- **casas:** x, z del centro, ancho (eje X local), fondo (eje Z local) y rumbo en radianes, igual al `rotation.y` de Godot. Entra cualquier edificio de planta recta.
+- **torres:** x, z y radio. Todo lo de planta redonda: torres, silos, pozos grandes, hornos.
+- **muros:** líneas de murallas, cercos, muelles, puentes y vías.
+- **calles:** líneas de las calles o pasarelas propias que ya existen en el lugar. No agregues calles que en el juego no están.
+- **entradas:** uno o más puntos libres, sin nada encima, donde termina el sendero. Es optativo: si falta, el sendero llega al borde del lugar principal.
+- Solo construcciones que existan en `lugares.gd`. No van muebles, carteles, piedras, plantas ni nada de menos de 2 m de lado.
+- Ojo con el giro: `Lugares` rota cada lugar con `giro`, así que pasá las coordenadas ya giradas: `Vector2(x, z) + Vector2(dx, dz).rotated(giro)`, y rumbo `rumbo - giro`.
+- Las listas vacías se pueden omitir.
+
+Los senderos no se dibujan a mano: los calcula una herramienta a partir de `FIJOS`, `zonas.json` y las huellas, evitando agua honda, pendientes y construcciones. La herramienta y su comando se suben después de la 0.15.0; hasta entonces alcanza con el archivo de huella.
+
 ### Fortalezas y ciudad
 
 De las 88 zonas, 6 son un lugar grande propio de su bioma: cinco fortalezas de formatos distintos y una sola ciudad, una en cada una de estas regiones.
