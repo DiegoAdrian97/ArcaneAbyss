@@ -18,8 +18,8 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Archipiélago Celestial | `archipielago` | 1 de 8 |
 | Tierras Calcinadas | `calcinadas` | 1 de 8 |
 | Reino Sumergido | `sumergido` | 1 de 8 |
-| Dimensión del Vacío | `dimension_vacio` | 1 de 8 |
-| **Total** | | 13 de 88 |
+| Dimensión del Vacío | `dimension_vacio` | 2 de 8 |
+| **Total** | | 14 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -40,7 +40,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
-| La Aduana del Olvido | Dimensión del Vacío | (21, 26), (22, 26), (21, 27), (22, 27) x 1280…1792, z 3328…3840 | Codex | 2026-12-31 00:44 |
 
 ## Hechas
 
@@ -59,6 +58,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | El Batán de la Niebla | Marjal de los Ecos | 2026-12-31 | 15c4cc5 | sector (12, 14), px 410…443, 479…511 |
 | El Pozo de los Minutos | Desierto de Cristal | 2026-12-31 | 5121ad0 | sector (30, 17), px 1025…1058, 582…613 |
 | El Mirador de las Lentes | Cordillera de Cristal | 2026-12-31 | 18c969b | bloque (21…22, 14…15), x 1280…1792, z 256…768 → px 715…787, 476…548 |
+| La Aduana del Olvido | Dimensión del Vacío | 2026-12-31 | 6de6677 | sectores (21, 26), (22, 26), (21, 27), (22, 27) x 1280…1792, z 3328…3840, px 717…785, 887…956 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -154,3 +154,9 @@ En la Cordillera de Cristal, bloque de 2 × 2 sectores. Los talladores pulen len
 - Vecinos: Genaro (pulidor), Florinda (la del cuaderno), Socorro (armó la lente), Olimpia (pescadora del Ojo), Teodoro (pulidero).
 - Misiones: `ml1_copias`, `ml2_cuaderno`, `ml3_velo` (cadena) y `mls1_ojo`, `mls2_muelas`.
 - Criaturas nuevas (20), con cuerpo de vidrio y dos destellos propios cada una: copia del tallador, copia del niño, lupa andante, prisma reptante, anteojo largo, polilla de aurora, cuarzo bruto, muela suelta, buril saltarín, reflejo tardío, zorro facetado, ciervo vitral, halo errante, ojo de buey, aurora caída, gota lente, caracol espiral, garza de escarcha, velo pulidor, marco vacío.
+
+## La Aduana del Olvido
+
+Los guardias cobran un recuerdo por cruzar. Dalia, Edgar y Felisa reconstruyen la lista de confiscaciones desde la garita hasta el Tribunal de Nadie. Omar busca una nevada cosida dentro de un abrigo y Rita quiere volver a escuchar cantar a su padre.
+
+Doce lugares separados por 128 m entre vecinos, cinco misiones y veinte criaturas con escenas propias. Sus cuarenta ataques combinan controles de entrada, salida, permanencia y sentido de cruce. Las marcas ámbar controlan el interior y las violetas vigilan el paso.
