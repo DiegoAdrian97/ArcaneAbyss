@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"ciervo_vitral"
+display_name = "Ciervo vitral"
+description = "Tiene astas de vitral y, entre las astas, un sol de cuarzo. Cuando baja la cabeza, el sol baja con él."
+archetype = &"bestia"
+base_hp = 140.0
+base_damage = 15.0
+base_xp = 82.0
+armor = 9.0
+resists = Dictionary[StringName, float]({&"arcano": 25.0, &"hielo": 15.0, &"fisico": -10.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/ciervo_vitral.tscn"
+move_speed = 2.2
+run_speed = 6.0
+sight_range = 18.0
+sight_angle = 150.0
+hearing_range = 12.0
+attack_range = 3.8
+retreat_hp = 0.0
+poise = 36.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cordillera"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"ml_astas_de_vitral", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "L-35 L0 L35 E1.4", "range": 3.8, "windup": 0.65, "recover": 0.9, "cooldown": 2.4, "damage_mult": 0.95, "element": &"arcano", "knockback": 2.5, "arc": 80.0}, {"id": &"ml_sol_entre_astas", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "F4 A5", "range": 12.0, "windup": 1.1, "recover": 1.1, "cooldown": 9.5, "damage_mult": 0.8, "element": &"arcano", "knockback": 1.5}])

@@ -3677,3 +3677,332 @@ func pm_ceca() -> void:
 	brillo(0, -3, 2.5, 2, 8)
 	marca("pm_cuno", "pm_cuno", "herramientas", "Retirá la moneda", 0, -2, "La cara lisa no refleja el sol.")
 	zona_mision("pm_ceca", "Ceca de Arena", 17)
+
+# --- El Mirador de las Lentes (Cordillera de Cristal): talladores de lentes y la Gran Lente que copia lo que mira ---
+
+## Disco de vidrio parado, con aro de bronce: una lente de verdad, del tamaño que se pida.
+func _vidrio_ml(padre: Node3D, r: float, at: Vector3, inclina := 0.0, rumbo := 0.0, mat := "cristal") -> void:
+	var eje := Node3D.new()
+	eje.position = at
+	eje.rotation = Vector3(PI * 0.5 - inclina, rumbo, 0.0)
+	eje.add_child(kit.cylinder(r, r, 0.08, mat, Vector3.ZERO, 20), true)
+	for i in 16: # el aro, en dieciséis tramos de bronce
+		var a := TAU * i / 16.0
+		var tramo := kit.box(Vector3(r * 0.42, 0.16, 0.16), "bronce", Vector3(cos(a) * r, 0.0, sin(a) * r))
+		tramo.rotation.y = -a + PI * 0.5
+		eje.add_child(tramo, true)
+	padre.add_child(eje, true)
+
+## Casa de tallador: piedra baja, techo de teja con nieve y, en el frente, la ventana redonda que es su vidriera.
+func casa_tallador(dx: float, dz: float, rumbo: float, w := 6.0, d := 5.0) -> void:
+	var h := 2.6
+	var casa := Node3D.new()
+	casa.add_child(kit.box(Vector3(w + 0.6, 1.2, d + 0.6), "piedra_rustica", Vector3(0, -1.0, 0)), true)
+	for q: Array in [[Vector3(w, h, 0.5), Vector3(0, 0, d * 0.5 - 0.25)], [Vector3(0.5, h, d), Vector3(-w * 0.5 + 0.25, 0, 0)], [Vector3(0.5, h, d), Vector3(w * 0.5 - 0.25, 0, 0)]]:
+		casa.add_child(kit.box(q[0], "piedra_tallada", q[1]), true)
+		casa.add_child(kit.solid(q[0], q[1]), true)
+	for s: float in [-1.0, 1.0]: # el frente, con la puerta a un costado y la vidriera en el medio
+		casa.add_child(kit.box(Vector3(w * 0.5 - 0.7, h, 0.5), "piedra_tallada", Vector3(s * (w * 0.25 + 0.35), 0, -d * 0.5 + 0.25)), true)
+		casa.add_child(kit.solid(Vector3(w * 0.5 - 0.7, h, 0.5), Vector3(s * (w * 0.25 + 0.35), 0, -d * 0.5 + 0.25)), true)
+	casa.add_child(kit.box(Vector3(1.6, 0.6, 0.5), "madera_viga", Vector3(0, h - 0.3, -d * 0.5 + 0.25)), true)
+	_vidrio_ml(casa, 0.75, Vector3(-w * 0.25 - 0.35, 1.5, -d * 0.5 - 0.02))
+	casa.add_child(kit.gable(w + 0.8, d + 1.0, 1.9, "teja", Vector3(0, h, 0)), true)
+	casa.add_child(kit.gable(w + 0.9, d * 0.6, 1.92, "nieve", Vector3(0, h + 0.08, d * 0.2)), true)
+	casa.add_child(kit.cylinder(0.3, 0.26, 2.2, "piedra_rustica", Vector3(w * 0.3, h + 0.7, d * 0.25), 8), true)
+	var at := _en(dx, dz)
+	kit.add(root, casa, at.x, at.y, rumbo - giro, 0.0, "CasaTallador")
+	var tiro := Vector2(w * 0.3, d * 0.25).rotated(-rumbo) + Vector2(dx, dz)
+	humo(tiro.x, tiro.y, h + 1.9, 10, 0.6)
+	_sin_pasto(dx, dz, maxf(w, d) * 0.6)
+
+## Tendedero de lentes: un travesaño con discos colgados, como ropa al sol.
+func tendedero_ml(dx: float, dz: float, rumbo: float, n := 5) -> void:
+	var t := Node3D.new()
+	var largo := n * 0.9 + 0.6
+	for s: float in [-1.0, 1.0]:
+		t.add_child(kit.box(Vector3(0.16, 2.2, 0.16), "madera_viga", Vector3(s * largo * 0.5, 1.1, 0)), true)
+	t.add_child(kit.box(Vector3(largo, 0.1, 0.1), "madera_viga", Vector3(0, 2.1, 0)), true)
+	t.add_child(kit.solid(Vector3(largo, 2.2, 0.3), Vector3(0, 1.1, 0)), true)
+	for i in n:
+		_vidrio_ml(t, 0.3 + 0.06 * (i % 2), Vector3(-largo * 0.5 + 0.75 + i * 0.9, 1.55, 0), 0.0, 0.0, "hielo" if i % 3 == 2 else "cristal")
+	var at := _en(dx, dz)
+	kit.add(root, t, at.x, at.y, rumbo - giro, 0.0, "TendederoDeLentes")
+
+## Muela de pulir parada en su eje, con el banco al lado.
+func muela_ml(dx: float, dz: float, rumbo: float, r := 1.0) -> void:
+	var m := Node3D.new()
+	var rueda := kit.cylinder(r, r, 0.35, "piedra_partida", Vector3(0, r + 0.3, 0), 18)
+	rueda.rotation.z = PI * 0.5
+	m.add_child(rueda, true)
+	var eje := kit.cylinder(0.09, 0.09, 1.2, "hierro", Vector3(0, r + 0.3, 0), 8)
+	eje.rotation.z = PI * 0.5
+	m.add_child(eje, true)
+	for s: float in [-1.0, 1.0]:
+		m.add_child(kit.box(Vector3(0.2, r + 0.6, 0.4), "madera_viga", Vector3(s * 0.55, (r + 0.6) * 0.5, 0)), true)
+	m.add_child(kit.box(Vector3(1.6, 0.12, 0.7), "madera_tabla", Vector3(0, 0.8, -r - 0.6)), true)
+	m.add_child(kit.solid(Vector3(1.4, r * 2.0 + 0.3, 1.0), Vector3(0, r, 0)), true)
+	var at := _en(dx, dz)
+	kit.add(root, m, at.x, at.y, rumbo - giro, 0.0, "MuelaDePulir")
+
+## Torre redonda de piedra con techo cónico de pizarra.
+func torre_ml(dx: float, dz: float, alto: float, r: float) -> void:
+	var t := Node3D.new()
+	t.add_child(kit.cylinder(r * 1.1, r, alto, "piedra_tallada", Vector3(0, alto * 0.5 - 0.6, 0), 14), true)
+	t.add_child(kit.cylinder(r * 1.3, 0.1, r * 1.6, "teja", Vector3(0, alto - 0.6 + r * 0.8, 0), 14), true)
+	t.add_child(kit.cylinder(r * 1.28, r * 0.9, 0.4, "nieve", Vector3(0, alto - 0.3, 0), 14), true)
+	t.add_child(kit.solid(Vector3(r * 1.6, alto, r * 1.6), Vector3(0, alto * 0.5 - 0.6, 0)), true)
+	var at := _en(dx, dz)
+	kit.add(root, t, at.x, at.y, 0.0, 0.0, "TorreMirador")
+
+## La Gran Lente: dos pilares, la horca de bronce y el vidrio grande, inclinado hacia donde sale la aurora.
+func gran_lente_ml(dx: float, dz: float, rumbo: float, r: float, rota := false) -> void:
+	var g := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		g.add_child(kit.box(Vector3(1.4, r * 1.5 + 1.0, 1.4), "piedra_tallada", Vector3(s * (r + 1.0), (r * 1.5 + 1.0) * 0.5 - 0.5, 0)), true)
+		g.add_child(kit.solid(Vector3(1.4, r * 1.5 + 1.0, 1.4), Vector3(s * (r + 1.0), (r * 1.5 + 1.0) * 0.5 - 0.5, 0)), true)
+		g.add_child(kit.box(Vector3(0.9, 0.5, 0.9), "bronce", Vector3(s * (r + 1.0), r * 1.5 + 0.7, 0)), true)
+	g.add_child(kit.box(Vector3(r * 2.0 + 2.4, 0.35, 0.35), "bronce", Vector3(0, r * 1.5 + 0.7, 0)), true)
+	if rota: # lo que dejó Ventura: el aro vacío y el vidrio en pedazos al pie
+		_vidrio_ml(g, r, Vector3(0, r * 1.5 - r + 0.7, 0), 0.6, 0.0, "obsidiana")
+		for i in 7:
+			g.add_child(kit.boulder(Vector3(1.0, 0.25, 0.8) * rng.randf_range(0.6, 1.4), "hielo", i, Vector3(rng.randf_range(-r, r), 0.0, rng.randf_range(-2.0, 2.0))), true)
+	else:
+		_vidrio_ml(g, r, Vector3(0, r * 1.5 - r + 0.7, 0), 0.6)
+	var at := _en(dx, dz)
+	kit.add(root, g, at.x, at.y, rumbo - giro, 0.0, "GranLente")
+
+## Lápida de vidrio esmerilado: los talladores entierran a los suyos con una lente encima, para que miren el cielo.
+func lapida_ml(dx: float, dz: float, rumbo: float) -> void:
+	var l := Node3D.new()
+	l.add_child(kit.box(Vector3(0.9, 1.1, 0.18), "piedra_tallada", Vector3(0, 0.45, 0)), true)
+	_vidrio_ml(l, 0.24, Vector3(0, 0.75, -0.11))
+	l.add_child(kit.box(Vector3(1.0, 0.12, 1.9), "piedra_partida", Vector3(0, 0.0, 1.0)), true)
+	var at := _en(dx, dz)
+	kit.add(root, l, at.x, at.y, rumbo - giro, -0.1, "LapidaDeVidrio")
+
+func ml_aldea() -> void:
+	giro = 0.0
+	# Ronda abierta al este, hacia el taller: las vidrieras de las casas miran todas al centro, donde se pule.
+	for q: Array in [[-15, -9, 6.2, 5.0, 1.0], [-17, 6, 6.0, 5.2, 2.0], [-6, 17, 5.8, 5.0, 2.9], [8, 16, 6.4, 5.0, -2.6], [-3, -18, 6.0, 5.2, 0.1], [11, -14, 5.6, 4.8, -0.6]]:
+		casa_tallador(q[0], q[1], q[4], q[2], q[3])
+	_sin_pasto(0, 0, 9.0)
+	muela_ml(0.0, 0.0, 0.3, 1.2)
+	tendedero_ml(-6.5, 5.5, 0.9)
+	tendedero_ml(6.0, 6.0, -0.8, 4)
+	tendedero_ml(-6.0, -6.5, 2.4, 6)
+	pon("banco_carpintero", 3.4, -3.6, 0.5)
+	pon("mesa", -3.6, -1.6, 1.2)
+	pon("silla", -4.6, -0.4, 2.6)
+	pon("silla", -2.4, -0.6, -0.4)
+	pon("estanteria", 12.4, -9.6, -0.8)
+	pon("pozo", 13.0, 4.0)
+	fogata(4.0, 10.0)
+	pon("silla", 2.4, 11.4, 2.8)
+	pon("silla", 5.8, 11.6, 3.6)
+	for q: Array in [["caja", -12.4, -2.4], ["barril", -10.6, 10.6], ["costal", 9.6, -6.0], ["herramientas", 2.0, -5.2], ["lena", -1.0, 13.6], ["carro", 16.0, -2.0], ["baul", -14.0, 1.6]]:
+		pon(q[0], q[1], q[2], rng.randf() * TAU)
+	for q: Vector2 in [Vector2(-9, -12), Vector2(10, -10), Vector2(-12, 11), Vector2(12, 11), Vector2(17, 2)]:
+		farol(q.x, q.y)
+	brillo(0, 0, 4.0, 1.2, 18.0)
+	inscripcion("regla", 6.0, -1.0, "La regla del Mirador", "La aurora se mira con los ojos. Nunca por vidrio. Ni por el vidrio de una ventana: por eso de noche cerramos los postigos.")
+	_punto("ml_muela", 1.6, -1.8, Vector2(0, 0))
+	_punto("ml_mesa", -3.4, -0.4, Vector2(-3.6, -1.6))
+	_punto("ml_fogon", 3.2, 8.6, Vector2(4, 10))
+	_punto("ml_banco", 3.0, -2.4, Vector2(3.4, -3.6))
+	_punto("ml_tendedero", -5.4, 4.4, Vector2(-6.5, 5.5))
+	_punto("ml_estante", 11.0, -8.4, Vector2(12.4, -9.6))
+	_punto("ml_pozo", 11.4, 4.4, Vector2(13, 4))
+	_punto("ml_camino", 15.4, 1.0, Vector2(30, 0))
+	_punto("ml_casa_socorro", -4.6, -15.2, Vector2(-3, -18))
+	_punto("ml_tendedero_sur", -4.8, -5.4, Vector2(-6, -6.5))
+	_vecino("genaro", 1.6, -1.8)
+	_vecino("florinda", 11.0, -8.4)
+	_vecino("socorro", -4.6, -15.2)
+	_vecino("olimpia", 3.2, 8.6)
+	_vecino("teodoro", 3.0, -2.4)
+	plantas(["pino_nevado_a", "pino_nevado_b", "roca_helada_a", "cristal_c"], 20, 26.0, 34.0, 0.7, 1.3)
+	descubrir(24)
+	zona_mision("ml_aldea", "El Mirador de las Lentes", 24.0)
+
+func ml_taller() -> void:
+	giro = 0.0
+	# El taller de Ventura: la casa más grande, con la torre desde donde probaba las lentes. Desde que se fue, nadie entra.
+	casa_tallador(0.0, 2.0, PI, 8.0, 6.0)
+	torre_ml(6.0, -2.0, 9.0, 2.0)
+	tendedero_ml(-6.0, -5.0, 0.4, 3)
+	muela_ml(-7.0, 4.0, 1.4, 0.8)
+	pon("mesa_alquimia", -2.4, -4.4, 0.2)
+	pon("estanteria", 2.4, -4.6, PI)
+	pon("escombros", 9.0, 4.0, 0.6)
+	pon("cartel", -4.0, -9.0, 0.1)
+	for i in 6: # lentes de prueba, todas partidas con el mismo golpe
+		var at := _en(rng.randf_range(-6.0, 6.0), rng.randf_range(-9.0, -5.0))
+		kit.add(root, kit.boulder(Vector3(0.6, 0.12, 0.5), "hielo", i), at.x, at.y, rng.randf() * TAU, 0.05, "LentePartida")
+	marca("pagina_ventura_1", "pagina_ventura", "papeles", "Leer la página del cuaderno", -2.4, -3.6, "«Probé con el cielo de marzo. La aurora no trae letras: trae caras. La de la Florinda, la del Genaro. Las mías, siete.»")
+	marca("pagina_ventura_2", "pagina_ventura", "papeles", "Leer la página del cuaderno", 2.6, -3.8, "«Lo que la lente mira, la lente se lo queda. A la mañana encontré en la nieve un Genaro de vidrio puliendo nada.»")
+	marca("pagina_ventura_3", "pagina_ventura", "papeles", "Leer la página del cuaderno", 7.4, 0.4, "«La voy a romper. Si la arma alguien, que la tape: un vidrio tapado no mira. Me voy al nido a ver si se puede deshacer lo hecho.»")
+	manada("ml_buriles", ["buril_saltarin"], 2, -6.0, 8.0, 4.0)
+	manada("ml_reflejos", ["reflejo_tardio"], 2, 4.0, 8.0, 4.0)
+	inscripcion("puerta", 0.0, -2.0, "En la puerta, con tiza", "No miren adentro por la ventana. Ventura.")
+	brillo(6.0, -2.0, 8.4, 1.0, 10.0, Color("9fd8ff"))
+	cofre(premio(2), -6.0, 1.0, 1.2)
+	zona_mision("ml_taller", "El Taller de Ventura", 17.0)
+
+func ml_cantera() -> void:
+	giro = 0.0
+	# De acá sale el cuarzo. La pared del oeste está cortada en escalones; en el fondo quedó la piedra que nadie quiso.
+	for q: Array in [[-14, -4, 1.4, 1.3], [-13, 7, 1.7, 1.1], [-6, -14, 0.2, 1.2], [8, -14, -0.4, 1.0]]:
+		risco(q[0], q[1], q[2], q[3])
+	plantas(["cristal_gigante"], 3, 6.0, 11.0, 0.8, 1.3)
+	plantas(["cristal_a", "cristal_b", "cristal_c"], 18, 4.0, 13.0, 0.6, 1.6)
+	pon("malacate", -8.0, 0.0, 1.5)
+	pon("carro", 3.0, 4.0, 0.7)
+	pon("pico", 4.4, 5.6, 2.0)
+	pon("pico", -2.0, -6.4, 0.6)
+	pon("escalera_mano", -11.0, -8.0, 1.2, 1.0, -0.4)
+	pon("caja", 5.6, 2.4, 0.3)
+	muela_ml(9.0, 6.0, -0.9, 0.7)
+	fogata(1.0, 9.0)
+	marca("lente_tirada_1", "lente_tirada", "lente", "Levantar la lente tirada", -4.0, 2.0, "Está tallada a mano. Mirándola de canto se ve la cara de un tallador, con los ojos cerrados.")
+	marca("lente_tirada_2", "lente_tirada", "lente", "Levantar la lente tirada", 6.0, -6.0, "Otra cara. Ésta sonríe, como si le hubieran dicho que se quede quieta un segundo.")
+	marca("lente_tirada_3", "lente_tirada", "lente", "Levantar la lente tirada", -7.0, 9.0, "Esta lente está vacía. Lo que tenía adentro ya salió.")
+	manada("ml_copias_talladores", ["copia_tallador"], 3, -2.0, -2.0, 6.0)
+	manada("ml_cuarzos", ["cuarzo_bruto"], 1, -9.0, -7.0, 3.0)
+	manada("ml_prismas", ["prisma_reptante"], 2, 8.0, 0.0, 4.0)
+	inscripcion("tabla", 0.0, 11.0, "Cuenta de la cantera", "Benicio, catorce piedras. Benicio, doce. Benicio, nueve. Después la letra cambia y ya no hay más Benicio.")
+	recurso("esencia", 11.0, -8.0)
+	cofre(premio(2), -12.0, 2.0, 1.4)
+	zona_mision("ml_cantera", "La Cantera de Cuarzo", 17.0)
+
+func ml_lago() -> void:
+	giro = 0.0
+	# El Ojo: la laguna redonda que dio nombre al pueblo. Helada, y abajo del hielo se mueven cosas claras.
+	var hielo := kit.cylinder(12.0, 12.0, 2.0, "hielo", Vector3.ZERO, 32)
+	var at := _en(0, 0)
+	kit.add(root, hielo, at.x, at.y, 0.0, -0.85, "ElOjo")
+	_sin_pasto(0, 0, 12.0)
+	for i in 3: # agujeros de pesca con su banquito
+		var a := TAU * i / 3.0 + 0.4
+		pon("silla", cos(a) * 7.0 + 1.0, sin(a) * 7.0, -a)
+	pon("barca", 13.6, 3.0, 1.2, 0.9, -0.2)
+	pon("costal", 14.0, -2.0, 0.4)
+	pon("cerca", -15.0, 4.0, 1.5)
+	tendedero_ml(-14.0, -6.0, 1.2, 3)
+	marca("agujero_ojo_1", "agujero_ojo", "fisura", "Tapar el agujero con nieve", 6.0, 3.0, "Abajo, una cara de vidrio mira para arriba. Cuando la tapás, se le cierran los ojos.")
+	marca("agujero_ojo_2", "agujero_ojo", "fisura", "Tapar el agujero con nieve", -5.0, 5.4, "Un pescado de cuarzo da vueltas. Se aburre y se va.")
+	marca("agujero_ojo_3", "agujero_ojo", "fisura", "Tapar el agujero con nieve", -1.0, -7.0, "El último está tibio, como si alguien hubiera respirado ahí abajo hace un momento.")
+	manada("ml_garzas", ["garza_escarcha"], 2, 3.0, -3.0, 6.0)
+	manada("ml_gotas", ["gota_lente"], 3, -4.0, 0.0, 6.0)
+	manada("ml_zorros", ["zorro_facetado"], 2, 14.0, -8.0, 4.0)
+	inscripcion("tabla", 14.6, 6.0, "Cartel de Olimpia", "Se pesca con la boca cerrada. Si algo te mira desde abajo, no le contestes.")
+	brillo(0, 0, 0.6, 0.8, 16.0, Color("9fe8ff"))
+	plantas(["pino_nevado_a", "roca_helada_c"], 10, 14.5, 16.5, 0.6, 1.1)
+	zona_mision("ml_lago", "El Ojo", 17.0)
+
+func ml_lente() -> void:
+	giro = 0.0
+	# Arriba de la loma, de cara al norte: la Gran Lente. Alguien juntó los pedazos y la armó otra vez, con resina y paciencia.
+	gran_lente_ml(0.0, -3.0, PI, 3.6)
+	torre_ml(-10.0, 4.0, 7.0, 2.2)
+	pon("escalinata", 0.0, 7.0, PI, 0.8)
+	pon("mesa_alquimia", 8.0, 3.0, -1.2)
+	pon("velas", 8.0, 3.0, 0.0, 0.8, 0.9)
+	pon("baul", 9.6, 5.4, 2.2)
+	for i in 3: # los velos de Socorro, doblados al lado del pilar
+		pon("costal", -5.6 + i * 0.9, 2.6, rng.randf() * TAU, 0.7)
+	marca("velo_lente_1", "velo_lente", "estandarte", "Tender el velo sobre la lente", -3.4, -1.2, "La tela se pega al vidrio por el frío. Del otro lado algo deja de mirarte.")
+	marca("velo_lente_2", "velo_lente", "estandarte", "Tender el velo sobre la lente", 3.4, -1.4, "Segundo velo. La lente se pone opaca, como un ojo cansado.")
+	marca("velo_lente_3", "velo_lente", "estandarte", "Tender el velo sobre la lente", 0.0, -6.4, "Último velo, del lado de atrás. Arriba, la aurora sigue escribiendo y ya nadie la copia.")
+	manada("ml_ninos", ["copia_nino"], 2, -4.0, 9.0, 4.0)
+	manada("ml_marcos", ["marco_vacio"], 2, 5.0, 8.0, 4.0)
+	manada("ml_ojos", ["ojo_buey"], 1, -9.0, -6.0, 3.0)
+	inscripcion("pilar", 4.8, -3.0, "Rayado en el pilar", "Vidrio mío, mostrame a Benicio una vez más. Una sola. Después te tapo.")
+	brillo(0.0, -3.0, 6.0, 1.6, 16.0, Color("6dffc4"))
+	recurso("esencia", -12.0, -4.0)
+	cofre("raro", 11.0, -6.0, -0.8)
+	zona_mision("ml_lente", "La Gran Lente", 20.0)
+
+func ml_galeria() -> void:
+	giro = 0.0
+	# La galería donde se secaban las lentes grandes antes de venderlas: filas de vidrios parados. Ahí salieron las primeras copias.
+	for fila in 3:
+		for i in 5:
+			var g := Node3D.new()
+			g.add_child(kit.box(Vector3(0.2, 3.0, 0.2), "madera_viga", Vector3(-1.0, 1.5, 0)), true)
+			g.add_child(kit.box(Vector3(0.2, 3.0, 0.2), "madera_viga", Vector3(1.0, 1.5, 0)), true)
+			g.add_child(kit.box(Vector3(1.8, 2.6, 0.06), "cristal" if (fila + i) % 3 else "hielo", Vector3(0, 1.6, 0)), true)
+			g.add_child(kit.solid(Vector3(2.2, 3.0, 0.3), Vector3(0, 1.5, 0)), true)
+			var at := _en(-8.0 + i * 4.0, -6.0 + fila * 6.0)
+			kit.add(root, g, at.x, at.y, (fila - 1) * 0.15 - giro, 0.0, "VidrioSecando")
+	pon("galpon", 0.0, -13.0, 0.0, 0.9)
+	pon("escombros", 9.0, 9.0, 1.2)
+	pon("caja", -9.0, 10.0, 0.4)
+	manada("ml_velos", ["velo_pulidor"], 2, -4.0, 3.0, 4.0)
+	manada("ml_halos", ["halo_errante"], 2, 6.0, -3.0, 4.0)
+	manada("ml_anteojos", ["anteojo_largo"], 2, 0.0, 10.0, 4.0)
+	inscripcion("tabla", -11.0, -1.0, "Pedido de la Ciudad", "Veinte lentes de anteojo, cuatro de catalejo, una de faro. Que no miren el cielo mientras secan.")
+	brillo(0, 0, 3.0, 1.0, 14.0, Color("c79bff"))
+	cofre(premio(3), 10.0, -9.0, -0.4)
+	zona_mision("ml_galeria", "La Galería de los Vidrios", 17.0)
+
+func ml_pulidero() -> void:
+	giro = 0.0
+	# El molino de pulir de Teodoro: el arroyo mueve el eje y el eje mueve tres muelas. Ahora se mueven solas.
+	var casa := Node3D.new()
+	casa.add_child(kit.box(Vector3(7.0, 3.2, 5.0), "madera_tabla", Vector3(0, 1.0, 0)), true)
+	casa.add_child(kit.solid(Vector3(7.0, 3.2, 5.0), Vector3(0, 1.0, 0)), true)
+	casa.add_child(kit.gable(7.8, 6.0, 2.0, "teja", Vector3(0, 2.6, 0)), true)
+	var rueda := kit.cylinder(2.4, 2.4, 0.6, "madera_viga", Vector3(4.0, 1.4, 0), 16)
+	rueda.rotation.z = PI * 0.5
+	casa.add_child(rueda, true)
+	var at := _en(0, -6)
+	kit.add(root, casa, at.x, at.y, 0.2 - giro, 0.0, "MolinoDePulir")
+	_sin_pasto(0, -6, 5.0)
+	for q: Vector3 in [Vector3(-6, 3, 0.4), Vector3(0, 5, 0.0), Vector3(6, 3, -0.4)]:
+		muela_ml(q.x, q.y, q.z, 0.9)
+	pon("barril", -8.0, -3.0, 0.5)
+	pon("caja", 8.6, -2.6, 1.1)
+	marca("eje_pulidero_1", "eje_pulidero", "torno", "Trabar el eje con una cuña", -6.0, 1.4, "La muela da media vuelta más, de puro empecinada, y se queda quieta.")
+	marca("eje_pulidero_2", "eje_pulidero", "torno", "Trabar el eje con una cuña", 0.0, 3.4, "Chirría. Escupe una chispa. Se rinde.")
+	marca("eje_pulidero_3", "eje_pulidero", "torno", "Trabar el eje con una cuña", 6.0, 1.4, "La tercera tenía tallado un nombre en el borde: Benicio. Teodoro no la quiso tirar.")
+	manada("ml_muelas", ["muela_suelta"], 3, 0.0, 8.0, 6.0)
+	inscripcion("tabla", -3.0, -10.0, "En la puerta del molino", "Las muelas se paran de noche. Si de noche andan, no son mías.")
+	recurso("madera", 9.0, 8.0)
+	cofre(premio(2), -9.0, 7.0, 0.6)
+	zona_mision("ml_pulidero", "El Pulidero", 17.0)
+
+func ml_nido() -> void:
+	giro = 0.0
+	# En lo más alto, la aurora baja hasta tocar la piedra. Ventura armó acá su última carpa, entre agujas de cuarzo.
+	for i in 9:
+		var a := TAU * i / 9.0
+		colmillo_hielo(cos(a) * 11.0, sin(a) * 11.0, rng.randf_range(5.0, 9.0), rng.randf_range(0.5, 0.9), rng.randf_range(-0.2, 0.2), a)
+	plantas(["cristal_gigante"], 2, 3.0, 6.0, 0.9, 1.2)
+	pon("tienda_lona", -3.0, 3.0, 0.8, 0.9)
+	pon("baul", -1.4, 4.6, 2.0)
+	fogata(-5.0, 5.4)
+	marca("campamento_ventura_1", "campamento_ventura", "papeles", "Leer lo último que escribió Ventura", -2.0, 1.6, "«Se deshace mirándola sin vidrio, con los ojos. Me quedo a mirarla hasta que se vayan todas. Si me ves de vidrio, no soy yo: el de verdad está mirando para arriba.»")
+	manada("ml_polillas", ["polilla_aurora"], 3, 4.0, -2.0, 6.0)
+	manada("ml_auroras", ["aurora_caida"], 2, -4.0, -6.0, 4.0)
+	manada("ml_ciervos", ["ciervo_vitral"], 1, 6.0, 6.0, 3.0)
+	brillo(0, 0, 9.0, 2.2, 22.0, Color("6dffc4"))
+	brillo(0, 0, 4.0, 1.2, 14.0, Color("c79bff"))
+	recurso("esencia", 8.0, -7.0)
+	zona_mision("ml_nido", "El Nido de Auroras", 17.0)
+
+func ml_camposanto() -> void:
+	giro = 0.0
+	# Los talladores se entierran con una lente encima, mirando el cielo. La de Benicio es la única que alguien limpia todos los días.
+	for fila in 3:
+		for i in 4:
+			lapida_ml(-6.0 + i * 4.0, -6.0 + fila * 5.0, PI + rng.randf_range(-0.1, 0.1))
+	for q: Vector2 in [Vector2(-10, -10), Vector2(10, -10), Vector2(10, 10), Vector2(-10, 10)]:
+		pon("cerca", q.x, q.y, atan2(q.y, q.x))
+	pon("velas", 6.0, 4.4, 0.0, 0.7)
+	pon("arbol_ahorcado", -12.0, 2.0, 0.6, 0.8)
+	inscripcion("lapida", 6.0, 3.6, "Benicio, hijo de Socorro", "Cortaba la piedra mejor que nadie. Se lo llevó la cantera. Miralo de día, que de noche la lente lo confunde.")
+	manada("ml_caracoles", ["caracol_espiral"], 2, -3.0, 9.0, 4.0)
+	manada("ml_lupas", ["lupa_andante"], 1, 9.0, -2.0, 3.0)
+	brillo(6.0, 4.0, 1.4, 0.9, 6.0, Color("ffc46a"))
+	cofre(premio(2), -11.0, -6.0, 0.8)
+	zona_mision("ml_camposanto", "El Camposanto Claro", 15.0)

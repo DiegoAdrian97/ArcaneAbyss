@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/lentes/talla.gd" id="1_talla"]
+
+[node name="anteojo_largo" type="Node3D"]
+script = ExtResource("1_talla")
+especie = &"anteojo_largo"
+altura = 1.2
+cabeza = Vector3(0, 0.35, 0)
+patas = 4
+abre = 0.25
+vidrio = "laton"
+facetas = Array[Dictionary]([{"padre": "nucleo", "pos": Vector3(0, 0.05, 0), "rot": Vector3(0, 0, 0), "forma": "esfera", "tam": [0.16], "mat": "laton"},
+{"padre": "cabeza", "pos": Vector3(0, 0, 0.2), "rot": Vector3(90, 0, 0), "forma": "cono", "tam": [0.12, 0.08, 0.9, 12], "mat": "laton"},
+{"padre": "cabeza", "pos": Vector3(0, 0, 0.45), "rot": Vector3(90, 0, 0), "forma": "cono", "tam": [0.08, 0.08, 0.2, 12], "mat": "marco"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.55, -0.5)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.2, 0)

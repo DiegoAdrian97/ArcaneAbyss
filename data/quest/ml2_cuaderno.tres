@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_ml2_cuaderno_0"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Subí al taller de Ventura, al este del pueblo"
+type = &"reach"
+target = &"ml_taller"
+marker = &"ml_taller"
+
+[sub_resource type="Resource" id="Resource_ml2_cuaderno_1"]
+script = ExtResource("2_paso")
+id = &"reflejos"
+text = "Espantá a los reflejos que copian todo tarde"
+type = &"kill"
+target = &"reflejo_tardio"
+count = 2
+marker = &"ml_taller"
+
+[sub_resource type="Resource" id="Resource_ml2_cuaderno_2"]
+script = ExtResource("2_paso")
+id = &"paginas"
+text = "Leé las páginas sueltas del cuaderno"
+type = &"interact"
+target = &"pagina_ventura"
+count = 3
+marker = &"ml_taller"
+
+[sub_resource type="Resource" id="Resource_ml2_cuaderno_3"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Florinda"
+type = &"interact"
+target = &"charla_florinda_cuaderno"
+marker = &"florinda"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"florinda"
+region = &"cordillera"
+level = 28
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_ml2_cuaderno_0"), SubResource("Resource_ml2_cuaderno_1"), SubResource("Resource_ml2_cuaderno_2"), SubResource("Resource_ml2_cuaderno_3")])
+rewards = {"xp": 10000, "resources": {"oro": 750}}
+prerequisites = Array[StringName]([&"ml1_copias"])
+id = &"ml2_cuaderno"
+display_name = "El cuaderno de Ventura"
+description = "Ventura talló la Gran Lente para leer la aurora y desapareció. Florinda quiere saber por qué, y Ventura escribía todo."

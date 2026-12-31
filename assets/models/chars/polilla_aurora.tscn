@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/lentes/talla.gd" id="1_talla"]
+
+[node name="polilla_aurora" type="Node3D"]
+script = ExtResource("1_talla")
+especie = &"polilla_aurora"
+altura = 1.6
+cabeza = Vector3(0, 0.1, -0.25)
+patas = 0
+paso = 0.9
+vidrio = "aurora"
+facetas = Array[Dictionary]([{"padre": "nucleo", "pos": Vector3(0, 0, 0), "rot": Vector3(90, 0, 0), "forma": "capsula", "tam": [0.1, 0.5], "mat": "humo"},
+{"padre": "nucleo", "pos": Vector3(-0.45, 0.05, 0), "rot": Vector3(0, 0, 12), "forma": "caja", "tam": [0.8, 0.02, 0.5], "mat": "aurora"},
+{"padre": "nucleo", "pos": Vector3(0.45, 0.05, 0), "rot": Vector3(0, 0, -12), "forma": "caja", "tam": [0.8, 0.02, 0.5], "mat": "aurora"},
+{"padre": "cabeza", "pos": Vector3(-0.06, 0.1, 0), "rot": Vector3(-30, 0, 15), "forma": "cono", "tam": [0.005, 0.01, 0.3, 4], "mat": "verde"},
+{"padre": "cabeza", "pos": Vector3(0.06, 0.1, 0), "rot": Vector3(-30, 0, -15), "forma": "cono", "tam": [0.005, 0.01, 0.3, 4], "mat": "verde"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.7, -0.5)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.6, 0)

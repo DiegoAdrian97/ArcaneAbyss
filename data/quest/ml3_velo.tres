@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_ml3_velo_0"]
+script = ExtResource("2_paso")
+id = &"nido"
+text = "Andá al Nido de Auroras, al noreste"
+type = &"reach"
+target = &"ml_nido"
+marker = &"ml_nido"
+
+[sub_resource type="Resource" id="Resource_ml3_velo_1"]
+script = ExtResource("2_paso")
+id = &"campamento"
+text = "Leé lo último que escribió Ventura"
+type = &"interact"
+target = &"campamento_ventura"
+marker = &"ml_nido"
+
+[sub_resource type="Resource" id="Resource_ml3_velo_2"]
+script = ExtResource("2_paso")
+id = &"lente"
+text = "Subí a la loma de la Gran Lente"
+type = &"reach"
+target = &"ml_lente"
+marker = &"ml_lente"
+
+[sub_resource type="Resource" id="Resource_ml3_velo_3"]
+script = ExtResource("2_paso")
+id = &"marcos"
+text = "Rompé los marcos vacíos que la custodian"
+type = &"kill"
+target = &"marco_vacio"
+count = 2
+marker = &"ml_lente"
+
+[sub_resource type="Resource" id="Resource_ml3_velo_4"]
+script = ExtResource("2_paso")
+id = &"velos"
+text = "Tendé los tres velos sobre la lente"
+type = &"interact"
+target = &"velo_lente"
+count = 3
+marker = &"ml_lente"
+
+[sub_resource type="Resource" id="Resource_ml3_velo_5"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Socorro"
+type = &"interact"
+target = &"charla_socorro_velo"
+marker = &"socorro"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"socorro"
+region = &"cordillera"
+level = 30
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_ml3_velo_0"), SubResource("Resource_ml3_velo_1"), SubResource("Resource_ml3_velo_2"), SubResource("Resource_ml3_velo_3"), SubResource("Resource_ml3_velo_4"), SubResource("Resource_ml3_velo_5")])
+rewards = {"xp": 13000, "resources": {"oro": 950}, "flags": {"lente_tapada": true}}
+prerequisites = Array[StringName]([&"ml2_cuaderno"])
+id = &"ml3_velo"
+display_name = "Un vidrio tapado no mira"
+description = "Socorro volvió a armar la Gran Lente para ver a su hijo muerto. Ventura dejó escrito cómo deshacerlo: la aurora se mira con los ojos, nunca por vidrio."

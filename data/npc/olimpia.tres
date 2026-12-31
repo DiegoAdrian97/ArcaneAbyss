@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cordillera"
+dialogue = &"dlg_olimpia"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "ml_pozo"}, {"anim": "work", "hour": 8, "point": "ml_camino"}, {"anim": "sit", "hour": 13, "point": "ml_fogon"}, {"anim": "work", "hour": 16, "point": "ml_camino"}, {"anim": "sit", "hour": 21, "point": "ml_fogon"}])
+greetings = {
+1: ["En el Ojo pesco truchas. Algunas son de carne. Las otras las devuelvo.", "El lago se llama el Ojo porque mira. Así de simple."],
+50: ["Te traje una trucha de las de carne. Fijate igual, por las dudas."],
+"extra": [{"conditions": [{"type": "flag", "id": "lente_tapada", "value": true}], "lines": ["Ya no salen caras del hielo. Las truchas están contentas. Yo también."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.1,
+&"cara": &"juana",
+&"color": &"castano_oscuro",
+&"pelo": &"pelo_rulos",
+&"sombrero": true
+}
+id = &"olimpia"
+display_name = "Olimpia, la pescadora del Ojo"

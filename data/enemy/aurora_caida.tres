@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"aurora_caida"
+display_name = "Aurora caída"
+description = "Una tira de aurora que se enganchó en la lente y se cortó. Se mueve como una cinta en el agua."
+archetype = &"hechicero"
+base_hp = 80.0
+base_damage = 13.0
+base_xp = 64.0
+armor = 2.0
+resists = Dictionary[StringName, float]({&"electricidad": 35.0, &"hielo": 10.0, &"fisico": -10.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/aurora_caida.tscn"
+move_speed = 2.2
+run_speed = 5.0
+sight_range = 18.0
+sight_angle = 150.0
+hearing_range = 12.0
+attack_range = 4.0
+retreat_hp = 0.0
+poise = 22.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cordillera"])
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ml_cinta_abierta", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "L90 L-90 E1", "range": 4.0, "windup": 0.6, "recover": 0.8, "cooldown": 2.3, "damage_mult": 0.85, "element": &"electricidad", "knockback": 1.5, "arc": 180.0}, {"id": &"ml_cielo_bajo", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "A3 F2/A6", "range": 12.0, "windup": 1.1, "recover": 1.0, "cooldown": 9.0, "damage_mult": 0.75, "element": &"electricidad", "knockback": 1.5}])

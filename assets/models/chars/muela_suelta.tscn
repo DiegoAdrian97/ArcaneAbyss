@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/lentes/talla.gd" id="1_talla"]
+
+[node name="muela_suelta" type="Node3D"]
+script = ExtResource("1_talla")
+especie = &"muela_suelta"
+altura = 0.75
+cabeza = Vector3(0, 0, -0.06)
+patas = 0
+paso = 0.7
+vidrio = "piedra"
+facetas = Array[Dictionary]([{"padre": "nucleo", "pos": Vector3(0, 0, 0), "rot": Vector3(0, 0, 90), "forma": "cono", "tam": [0.7, 0.7, 0.24, 20], "mat": "piedra"},
+{"padre": "nucleo", "pos": Vector3(0, 0, 0), "rot": Vector3(0, 0, 90), "forma": "cono", "tam": [0.12, 0.12, 0.4, 8], "mat": "hierro"},
+{"padre": "nucleo", "pos": Vector3(0, 0, 0), "rot": Vector3(0, 0, 90), "forma": "toro", "tam": [0.68, 0.74], "mat": "hierro"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.75, -0.5)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.75, 0)

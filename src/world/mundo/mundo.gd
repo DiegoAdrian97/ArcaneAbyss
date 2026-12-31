@@ -133,6 +133,16 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "pm_lagar", "x": 3628, "z": 1236, "b": "desierto_cristal", "r": 17, "y": 24.1},
 	{"t": "pm_camino", "x": 3712, "z": 1236, "b": "desierto_cristal", "r": 17, "y": 25.6},
 	{"t": "pm_ceca", "x": 3796, "z": 1236, "b": "desierto_cristal", "r": 17, "y": 35},
+	# El Mirador de las Lentes, sectores (21, 14) a (22, 15), en la Cordillera de Cristal.
+	{"t": "ml_aldea", "x": 1356, "z": 280, "b": "cordillera", "r": 24, "y": 50.1},
+	{"t": "ml_taller", "x": 1456, "z": 342, "b": "cordillera", "r": 17, "y": 56.9},
+	{"t": "ml_cantera", "x": 1314, "z": 410, "b": "cordillera", "r": 17, "y": 43.5},
+	{"t": "ml_lago", "x": 1414, "z": 590, "b": "cordillera", "r": 17, "y": 55.6},
+	{"t": "ml_lente", "x": 1584, "z": 400, "b": "cordillera", "r": 20, "y": 81.8},
+	{"t": "ml_galeria", "x": 1744, "z": 394, "b": "cordillera", "r": 17, "y": 64.3},
+	{"t": "ml_pulidero", "x": 1708, "z": 662, "b": "cordillera", "r": 17, "y": 60.1},
+	{"t": "ml_nido", "x": 1566, "z": 557, "b": "cordillera", "r": 17, "y": 88.4},
+	{"t": "ml_camposanto", "x": 1446, "z": 472, "b": "cordillera", "r": 15, "y": 59.5},
 ]
 
 static var _datos: MundoData

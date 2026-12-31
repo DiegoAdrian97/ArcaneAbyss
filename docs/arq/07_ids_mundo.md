@@ -369,3 +369,20 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 | `pm_soga` | interacción | Casa de las Leguas | Recogé la cuerda |
 | `pm_ceca` | zona | (3796,1236) | Ceca de Arena · lagarto_clepsidra, moneda_ultima |
 | `pm_cuno` | interacción | Ceca de Arena | Retirá la moneda |
+
+## El Mirador de las Lentes (Cordillera de Cristal)
+Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 1280…1792, z 256…768. Veinte criaturas con cuerpo de vidrio armado en código (`src/enemies/lentes/talla.gd`, sobre el de la Vidriera) y destellos `lente` (`destellos.gd`): cada ataque lleva su `trazo` propio (rayos, refracciones, focos, anillos, espejos). Flag final `lente_tapada`.
+
+| id | tipo | (x,z) | uso |
+|---|---|---|---|
+| `ml_aldea` | lugar | (1356,280) | casas de talladores, muela, tendederos de lentes; fauna propia |
+| `ml_cantera` / `lente_tirada` | zona / interact ×3 | (1314,410) | `ml1_copias`: 2 `copia_tallador`; además `cuarzo_bruto`, `prisma_reptante`; `lente_tirada_1..3` |
+| `ml_taller` / `pagina_ventura` | zona / interact ×3 | (1456,342) | `ml2_cuaderno`: 2 `reflejo_tardio`; además `buril_saltarin`; `pagina_ventura_1..3` |
+| `ml_nido` / `campamento_ventura` | zona / interact | (1566,557) | `ml3_velo`; `polilla_aurora`, `aurora_caida`, `ciervo_vitral` |
+| `ml_lente` / `velo_lente` | zona / interact ×3 | (1584,400) | `ml3_velo`: 2 `marco_vacio`; además `copia_nino`, `ojo_buey`; `velo_lente_1..3`; flag `lente_tapada` |
+| `ml_lago` / `agujero_ojo` | zona / interact ×3 | (1414,590) | `mls1_ojo`: 2 `garza_escarcha`; además `gota_lente`, `zorro_facetado` |
+| `ml_pulidero` / `eje_pulidero` | zona / interact ×3 | (1708,662) | `mls2_muelas`: 2 `muela_suelta`; `eje_pulidero_1..3` |
+| `ml_galeria` | zona | (1744,394) | `velo_pulidor`, `halo_errante`, `anteojo_largo` |
+| `ml_camposanto` | zona | (1446,472) | `caracol_espiral`, `lupa_andante` |
+| `genaro` `florinda` `socorro` `olimpia` `teodoro` | NPC | aldea | dan `ml1`, `ml2`, `ml3`, `mls1`, `mls2` |
+| `ml_muela` `ml_mesa` `ml_fogon` `ml_banco` `ml_tendedero` `ml_estante` `ml_pozo` `ml_camino` `ml_casa_socorro` `ml_tendedero_sur` | spot de rutina | aldea | |

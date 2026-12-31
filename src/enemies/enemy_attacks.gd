@@ -1,7 +1,7 @@
 class_name EnemyAttacks
 extends RefCounted
 ## Ataques dirigidos por datos (EnemyDefinition.attacks). Claves:
-## id anim kind(melee|distancia|area|invocacion) shape(arc|lunge|charge|projectile|beam|area|nova|summon|teleport|shield|heal|custom+fn|pantano+fx|turbal+fx|vidriera+fx|calcinada+fx|alud+fx)
+## id anim kind(melee|distancia|area|invocacion) shape(arc|lunge|charge|projectile|beam|area|nova|summon|teleport|shield|heal|custom+fn|pantano+fx|turbal+fx|vidriera+fx|calcinada+fx|alud+fx|lente+trazo)
 ## damage_mult windup active recover cooldown range min_range radius arc element statuses stagger knockback
 ## blockable dodgeable count spread speed splash linger pull weight min_diff pressed(solo si lo presionan).
 
@@ -13,6 +13,7 @@ const TEATRO := preload("res://src/enemies/teatro/focos.gd")
 const HUERTA := preload("res://src/enemies/huerta/circuito.gd")
 const BATAN := preload("res://src/enemies/batan/recuerdos.gd")
 const POZO := preload("res://src/enemies/pozo/minutero.gd")
+const LENTES := preload("res://src/enemies/lentes/destellos.gd")
 const POSTAL := preload("res://src/enemies/eco/ataques_postales.gd")
 const CALCINADA := preload("res://src/enemies/calcinada_attacks.gd")
 const ALUD := preload("res://src/enemies/alud_attacks.gd")
@@ -105,6 +106,8 @@ static func release(e: Enemy, a: Dictionary, locked: Vector3) -> void:
 			BATAN.release(e, a, locked)
 		&"minutero":
 			POZO.release(e, a, locked)
+		&"lente":
+			LENTES.release(e, a, locked)
 		&"postal":
 			POSTAL.release(e, a, locked)
 		&"calcinada":

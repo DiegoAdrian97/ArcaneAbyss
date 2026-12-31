@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"muela_suelta"
+display_name = "Muela suelta"
+description = "La rueda de pulir del molino de Teodoro. Se soltó del eje y sigue girando, tirando chispas para los dos lados."
+archetype = &"esbirro"
+base_hp = 92.0
+base_damage = 12.0
+base_xp = 58.0
+armor = 10.0
+resists = Dictionary[StringName, float]({&"fisico": 25.0, &"fuego": 10.0, &"electricidad": -15.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/muela_suelta.tscn"
+move_speed = 2.6
+run_speed = 6.0
+sight_range = 18.0
+sight_angle = 150.0
+hearing_range = 12.0
+attack_range = 4.0
+retreat_hp = 0.0
+poise = 38.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cordillera"])
+loot_table = &"arq_esbirro"
+attacks = Array[Dictionary]([{"id": &"ml_chispas_dobles", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "L0 L180", "range": 4.0, "windup": 0.5, "recover": 0.7, "cooldown": 2.0, "damage_mult": 0.85, "element": &"fisico", "knockback": 1.5, "arc": 50.0}, {"id": &"ml_rebote_eje", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "Q90/Q-90", "range": 11.0, "windup": 0.9, "recover": 1.0, "cooldown": 8.0, "damage_mult": 0.75, "element": &"fisico", "knockback": 1.5}])

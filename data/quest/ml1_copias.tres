@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_ml1_copias_0"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Subí a La Cantera de Cuarzo, al sur del pueblo"
+type = &"reach"
+target = &"ml_cantera"
+marker = &"ml_cantera"
+
+[sub_resource type="Resource" id="Resource_ml1_copias_1"]
+script = ExtResource("2_paso")
+id = &"copias"
+text = "Rompé las copias de los talladores"
+type = &"kill"
+target = &"copia_tallador"
+count = 2
+marker = &"ml_cantera"
+
+[sub_resource type="Resource" id="Resource_ml1_copias_2"]
+script = ExtResource("2_paso")
+id = &"lentes"
+text = "Juntá las lentes tiradas con caras adentro"
+type = &"interact"
+target = &"lente_tirada"
+count = 3
+marker = &"ml_cantera"
+
+[sub_resource type="Resource" id="Resource_ml1_copias_3"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Genaro"
+type = &"interact"
+target = &"charla_genaro_copias"
+marker = &"genaro"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"genaro"
+region = &"cordillera"
+level = 27
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_ml1_copias_0"), SubResource("Resource_ml1_copias_1"), SubResource("Resource_ml1_copias_2"), SubResource("Resource_ml1_copias_3")])
+rewards = {"xp": 9000, "resources": {"oro": 650}}
+prerequisites = Array[StringName]([])
+id = &"ml1_copias"
+display_name = "Las caras de la cantera"
+description = "En El Mirador de las Lentes, la piedra de la cantera baja de vidrio con la cara de los talladores. Genaro no quiere preguntar de dónde salen."

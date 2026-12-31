@@ -280,6 +280,7 @@ func _hallados(s: Node, barrio: String) -> Dictionary:
 	var found := {}
 	var sectors: Dictionary[Vector2i, bool] = {}
 	var barrios := {"pozo": ["pm_boca", "pm_balanza", "pm_reloj", "pm_jarros", "pm_pozo", "pm_toldos", "pm_lagar", "pm_camino", "pm_ceca"],
+		"lentes": ["ml_aldea", "ml_taller", "ml_cantera", "ml_lago", "ml_lente", "ml_galeria", "ml_pulidero", "ml_nido", "ml_camposanto"],
 		"batan": ["bn_esquila", "bn_mazos", "bn_manta", "bn_lavadero", "bn_aldea", "bn_aguja", "bn_secado", "bn_nombre", "bn_trama"],
 		"huerta": ["ht_surco", "ht_cobre", "ht_silo", "ht_flor", "ht_huerta", "ht_tetera", "ht_parra", "ht_riego", "ht_hilo"],
 		"teatro": ["ts_luces", "ts_poleas", "ts_escena", "ts_ropa", "ts_teatro", "ts_foso", "ts_platea", "ts_ensayo", "ts_humo"],
@@ -299,6 +300,11 @@ func _hallados(s: Node, barrio: String) -> Dictionary:
 			sectors[Mundo.clave(p.x, p.z)] = true
 	eq(sectors.size(), 1, "%s: todo en un sector" % barrio)
 	ok(s.get_node_or_null(^"Fauna") != null, "%s: animales" % barrio)
+	return _dentro(s, found)
+
+
+## Suma a `found` los vecinos, llegadas, marcas, objetivos y manadas que hay en un sector armado.
+func _dentro(s: Node, found: Dictionary) -> Dictionary:
 	for n: Node in s.find_children("*", "", true, false):
 		if n is Npc:
 			found[(n as Npc).npc_id] = true
@@ -470,3 +476,37 @@ func test_pozo_de_los_minutos() -> void:
 	_vecinos_y_misiones(found, ["mora", "yago", "elisa", "maite", "anibal"],
 		[&"pm_asa", &"pm_pesos", &"pm_instante", &"pm_grifo", &"pm_soplo"])
 	s.free()
+
+
+## El Mirador de las Lentes: un bloque de 2 x 2 sectores con nueve lugares, cinco vecinos,
+## cinco misiones y veinte criaturas de vidrio, cada una con su cuerpo y sus dos destellos.
+func test_mirador_de_las_lentes() -> void:
+	for p: Dictionary in Mundo.FIJOS:
+		if String(p.t).begins_with("ml_"):
+			var k := Mundo.clave(p.x, p.z)
+			ok(k.x in [21, 22] and k.y in [14, 15], "%s: fuera del bloque" % p.t)
+	var found := {}
+	var animales := 0
+	for kx: int in [21, 22]:
+		for kz: int in [14, 15]:
+			var c := Mundo.centro(Vector2i(kx, kz))
+			var s := _armar(c.x, c.z)
+			if s.get_node_or_null(^"Fauna") != null:
+				animales += 1
+			_dentro(s, found)
+			s.free()
+	eq(animales, 1, "lentes: animales en la aldea")
+	var trazos := {}
+	for id: StringName in [&"copia_tallador", &"copia_nino", &"lupa_andante", &"prisma_reptante", &"anteojo_largo",
+			&"polilla_aurora", &"cuarzo_bruto", &"muela_suelta", &"buril_saltarin", &"reflejo_tardio",
+			&"zorro_facetado", &"ciervo_vitral", &"halo_errante", &"ojo_buey", &"aurora_caida",
+			&"gota_lente", &"caracol_espiral", &"garza_escarcha", &"velo_pulidor", &"marco_vacio"]:
+		ok(found.has(id), "falta la criatura %s" % id)
+		var ficha := Database.get_def(&"enemy", id) as EnemyDefinition
+		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "talla propia")
+		for ataque: Dictionary in ficha.attacks:
+			eq(ataque.shape, &"lente", "destello del mirador")
+			trazos[ataque.trazo] = true
+	eq(trazos.size(), 40, "trazos de ataque distintos")
+	_vecinos_y_misiones(found, ["genaro", "florinda", "socorro", "olimpia", "teodoro"],
+		[&"ml1_copias", &"ml2_cuaderno", &"ml3_velo", &"mls1_ojo", &"mls2_muelas"])

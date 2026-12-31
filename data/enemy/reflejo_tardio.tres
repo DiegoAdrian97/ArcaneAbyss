@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"reflejo_tardio"
+display_name = "Reflejo tardío"
+description = "Hace lo que hiciste hace un segundo. Lo malo es que hace un segundo estabas mirando para el otro lado."
+archetype = &"espectro"
+base_hp = 84.0
+base_damage = 13.0
+base_xp = 60.0
+armor = 4.0
+resists = Dictionary[StringName, float]({&"arcano": 35.0, &"oscuridad": 10.0, &"fisico": -15.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/reflejo_tardio.tscn"
+move_speed = 2.0
+run_speed = 4.8
+sight_range = 18.0
+sight_angle = 150.0
+hearing_range = 12.0
+attack_range = 6.0
+retreat_hp = 0.0
+poise = 26.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cordillera"])
+loot_table = &"arq_espectro"
+attacks = Array[Dictionary]([{"id": &"ml_un_segundo_tarde", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "M L0", "range": 6.0, "windup": 0.6, "recover": 0.8, "cooldown": 2.6, "damage_mult": 0.85, "element": &"arcano", "knockback": 1.5, "arc": 30.0}, {"id": &"ml_ida_y_vuelta", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "L0/M L0/L0", "range": 12.0, "windup": 1.0, "recover": 1.0, "cooldown": 9.0, "damage_mult": 0.7, "element": &"arcano", "knockback": 1.5}])

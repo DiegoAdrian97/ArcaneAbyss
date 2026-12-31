@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/lentes/talla.gd" id="1_talla"]
+
+[node name="caracol_espiral" type="Node3D"]
+script = ExtResource("1_talla")
+especie = &"caracol_espiral"
+altura = 0.4
+cabeza = Vector3(0, 0.1, -0.55)
+patas = 0
+paso = 2.4
+vidrio = "cuarzo"
+facetas = Array[Dictionary]([{"padre": "nucleo", "pos": Vector3(0, -0.2, -0.1), "rot": Vector3(90, 0, 0), "forma": "capsula", "tam": [0.2, 1.1], "mat": "humo"},
+{"padre": "nucleo", "pos": Vector3(0, 0.3, 0.15), "rot": Vector3(0, 0, 90), "forma": "toro", "tam": [0.15, 0.45], "mat": "cuarzo"},
+{"padre": "nucleo", "pos": Vector3(0, 0.3, 0.15), "rot": Vector3(0, 0, 90), "forma": "toro", "tam": [0.05, 0.22], "mat": "lila"},
+{"padre": "cabeza", "pos": Vector3(-0.05, 0.15, 0), "rot": Vector3(0, 0, 0), "forma": "cono", "tam": [0.02, 0.01, 0.25, 4], "mat": "luz"},
+{"padre": "cabeza", "pos": Vector3(0.05, 0.15, 0), "rot": Vector3(0, 0, 0), "forma": "cono", "tam": [0.02, 0.01, 0.25, 4], "mat": "luz"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.5, -0.5)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.4, 0)

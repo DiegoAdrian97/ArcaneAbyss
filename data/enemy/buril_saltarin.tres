@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"buril_saltarin"
+display_name = "Buril saltarín"
+description = "Una herramienta de grabar que aprendió a saltar. Cada salto es más largo, y cada vez cae más cerca."
+archetype = &"esbirro"
+base_hp = 66.0
+base_damage = 13.0
+base_xp = 50.0
+armor = 6.0
+resists = Dictionary[StringName, float]({&"fisico": 20.0, &"arcano": 10.0, &"hielo": -15.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/buril_saltarin.tscn"
+move_speed = 2.2
+run_speed = 5.8
+sight_range = 18.0
+sight_angle = 150.0
+hearing_range = 12.0
+attack_range = 3.6
+retreat_hp = 0.0
+poise = 30.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cordillera"])
+loot_table = &"arq_esbirro"
+attacks = Array[Dictionary]([{"id": &"ml_punzada", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "C1.4", "range": 3.6, "windup": 0.45, "recover": 0.7, "cooldown": 1.9, "damage_mult": 0.9, "element": &"fisico", "knockback": 1.5, "arc": 40.0}, {"id": &"ml_tres_saltos", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "C1/C1.4/C1.8", "range": 10.0, "windup": 0.9, "recover": 1.0, "cooldown": 8.5, "damage_mult": 0.8, "element": &"fisico", "knockback": 1.5}])

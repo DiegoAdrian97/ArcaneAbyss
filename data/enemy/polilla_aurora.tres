@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"polilla_aurora"
+display_name = "Polilla de aurora"
+description = "Se comió un pedazo de aurora y le quedó en las alas. Donde se posa, el aire hace un anillo verde."
+archetype = &"bestia"
+base_hp = 70.0
+base_damage = 11.0
+base_xp = 52.0
+armor = 2.0
+resists = Dictionary[StringName, float]({&"electricidad": 30.0, &"arcano": 10.0, &"fuego": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/polilla_aurora.tscn"
+move_speed = 2.4
+run_speed = 5.4
+sight_range = 18.0
+sight_angle = 150.0
+hearing_range = 12.0
+attack_range = 4.5
+retreat_hp = 0.0
+poise = 22.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cordillera"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"ml_anillo_verde", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "A2.2", "range": 4.5, "windup": 0.6, "recover": 0.8, "cooldown": 2.3, "damage_mult": 0.85, "element": &"electricidad", "knockback": 1.5, "arc": 360.0}, {"id": &"ml_aurora_cerrada", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "A4/A2.5/C1", "range": 12.0, "windup": 1.0, "recover": 1.0, "cooldown": 9.0, "damage_mult": 0.7, "element": &"electricidad", "knockback": 1.5}])

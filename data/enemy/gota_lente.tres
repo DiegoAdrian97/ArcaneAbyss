@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"gota_lente"
+display_name = "Gota lente"
+description = "Una gota de agua de la laguna que se congeló redonda y aprendió a enfocar. Cae sobre la gente desde arriba."
+archetype = &"esbirro"
+base_hp = 58.0
+base_damage = 11.0
+base_xp = 46.0
+armor = 2.0
+resists = Dictionary[StringName, float]({&"hielo": 30.0, &"agua": 20.0, &"fuego": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/gota_lente.tscn"
+move_speed = 2.0
+run_speed = 5.0
+sight_range = 18.0
+sight_angle = 150.0
+hearing_range = 12.0
+attack_range = 4.5
+retreat_hp = 0.0
+poise = 22.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cordillera"])
+loot_table = &"arq_esbirro"
+attacks = Array[Dictionary]([{"id": &"ml_gota_cae", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "C2.4", "range": 4.5, "windup": 0.65, "recover": 0.8, "cooldown": 2.4, "damage_mult": 0.9, "element": &"hielo", "knockback": 1.5, "arc": 40.0}, {"id": &"ml_gotera", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "C1.2/C1.2/C1.2/C1.2", "range": 12.0, "windup": 0.9, "recover": 1.0, "cooldown": 8.5, "damage_mult": 0.55, "element": &"hielo", "knockback": 1.5, "compas": 0.3}])

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"lupa_andante"
+display_name = "Lupa andante"
+description = "Una lente de mano del tamaño de una puerta, con el mango hecho patas. Busca algo que quemar al sol, aunque sea de noche."
+archetype = &"guardian"
+base_hp = 150.0
+base_damage = 15.0
+base_xp = 88.0
+armor = 12.0
+resists = Dictionary[StringName, float]({&"fuego": 30.0, &"arcano": 15.0, &"hielo": -15.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/lupa_andante.tscn"
+move_speed = 1.4
+run_speed = 3.6
+sight_range = 18.0
+sight_angle = 150.0
+hearing_range = 12.0
+attack_range = 4.0
+retreat_hp = 0.0
+poise = 42.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cordillera"])
+loot_table = &"arq_guardian"
+attacks = Array[Dictionary]([{"id": &"ml_foco_quemante", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "C1.6/C1.2", "range": 4.0, "windup": 0.7, "recover": 0.9, "cooldown": 2.6, "damage_mult": 0.95, "element": &"fuego", "knockback": 1.5, "arc": 40.0}, {"id": &"ml_haces_juntos", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "F3/F5", "range": 12.0, "windup": 1.1, "recover": 1.1, "cooldown": 9.0, "damage_mult": 0.8, "element": &"fuego", "knockback": 1.5}])

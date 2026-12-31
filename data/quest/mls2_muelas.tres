@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_mls2_muelas_0"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Bajá al Pulidero, al sudeste"
+type = &"reach"
+target = &"ml_pulidero"
+marker = &"ml_pulidero"
+
+[sub_resource type="Resource" id="Resource_mls2_muelas_1"]
+script = ExtResource("2_paso")
+id = &"muelas"
+text = "Pará las muelas que ruedan sueltas"
+type = &"kill"
+target = &"muela_suelta"
+count = 2
+marker = &"ml_pulidero"
+
+[sub_resource type="Resource" id="Resource_mls2_muelas_2"]
+script = ExtResource("2_paso")
+id = &"ejes"
+text = "Trabá los tres ejes con cuñas"
+type = &"interact"
+target = &"eje_pulidero"
+count = 3
+marker = &"ml_pulidero"
+
+[sub_resource type="Resource" id="Resource_mls2_muelas_3"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Teodoro"
+type = &"interact"
+target = &"charla_teodoro_muelas"
+marker = &"teodoro"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"teodoro"
+region = &"cordillera"
+level = 28
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_mls2_muelas_0"), SubResource("Resource_mls2_muelas_1"), SubResource("Resource_mls2_muelas_2"), SubResource("Resource_mls2_muelas_3")])
+rewards = {"xp": 9500, "resources": {"oro": 700}}
+prerequisites = Array[StringName]([])
+id = &"mls2_muelas"
+display_name = "Las muelas sueltas"
+description = "En el Pulidero las muelas se soltaron de sus ejes y ruedan buscando qué pulir. Teodoro no quiere bajar a pararlas."

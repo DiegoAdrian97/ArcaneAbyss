@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"anteojo_largo"
+display_name = "Anteojo largo"
+description = "Un catalejo parado en cuatro patas de trípode. Ve lejos, pega lejos y no entiende por qué te acercás."
+archetype = &"hechicero"
+base_hp = 86.0
+base_damage = 14.0
+base_xp = 66.0
+armor = 4.0
+resists = Dictionary[StringName, float]({&"arcano": 25.0, &"hielo": 10.0, &"fisico": -15.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/anteojo_largo.tscn"
+move_speed = 1.3
+run_speed = 3.4
+sight_range = 18.0
+sight_angle = 150.0
+hearing_range = 12.0
+attack_range = 4.0
+retreat_hp = 0.0
+poise = 26.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cordillera"])
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ml_ojo_cerca", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "L0 E1.2", "range": 4.0, "windup": 0.6, "recover": 0.9, "cooldown": 2.4, "damage_mult": 0.85, "element": &"arcano", "knockback": 1.5, "arc": 30.0}, {"id": &"ml_tres_miradas", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "L0/L0/L0", "range": 18.0, "windup": 1.2, "recover": 1.0, "cooldown": 9.5, "damage_mult": 0.65, "element": &"arcano", "knockback": 1.5, "ancho": 0.9, "compas": 0.3}])

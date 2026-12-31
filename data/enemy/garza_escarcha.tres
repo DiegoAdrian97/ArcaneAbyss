@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"garza_escarcha"
+display_name = "Garza de escarcha"
+description = "Pesca en el Ojo, la laguna helada, con un pico de vidrio. Lo que pesca no se lo come: lo guarda."
+archetype = &"bestia"
+base_hp = 94.0
+base_damage = 14.0
+base_xp = 64.0
+armor = 4.0
+resists = Dictionary[StringName, float]({&"hielo": 30.0, &"agua": 15.0, &"electricidad": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/garza_escarcha.tscn"
+move_speed = 2.0
+run_speed = 5.6
+sight_range = 18.0
+sight_angle = 150.0
+hearing_range = 12.0
+attack_range = 4.5
+retreat_hp = 0.0
+poise = 26.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cordillera"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"ml_picotazo_de_vidrio", "anim": &"attack_a", "kind": &"melee", "shape": &"lente", "trazo": "L0", "range": 4.5, "windup": 0.4, "recover": 0.7, "cooldown": 1.8, "damage_mult": 0.95, "element": &"hielo", "knockback": 1.5, "ancho": 0.8, "arc": 20.0}, {"id": &"ml_pesca_quebrada", "anim": &"attack_b", "kind": &"distancia", "shape": &"lente", "trazo": "Q-15/Q15/Q-15", "range": 12.0, "windup": 1.0, "recover": 1.0, "cooldown": 8.5, "damage_mult": 0.7, "element": &"hielo", "knockback": 1.5}])
