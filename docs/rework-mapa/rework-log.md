@@ -9,7 +9,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | región | id | hechas |
 |---|---|---|
 | Valle de Ceniza | `valle` | 1 de 8 |
-| Ciudad de las Agujas | `ciudad` | 0 de 8 |
+| Ciudad de las Agujas | `ciudad` | 1 de 8 |
 | Marjal de los Ecos | `marjal` | 0 de 8 |
 | Cordillera de Cristal | `cordillera` | 0 de 8 |
 | Desierto de Cristal | `desierto_cristal` | 1 de 8 |
@@ -19,7 +19,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Tierras Calcinadas | `calcinadas` | 1 de 8 |
 | Reino Sumergido | `sumergido` | 1 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 1 de 8 |
-| **Total** | | 8 de 88 |
+| **Total** | | 9 de 88 |
 
 ## En curso
 
@@ -27,7 +27,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sector (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
-| El Teatro de las Sombras | Ciudad de las Agujas | (15, 19) x −256…0, z 1536…1792 | Codex | 2026-12-31 00:23 |
 | El Mirador de las Lentes | Cordillera de Cristal | (21, 14) x 1280…1536, z 256…512 | Claude | 2026-12-31 00:27 |
 
 ## Hechas
@@ -42,6 +41,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | Villa Callada | Cumbres Eternas | 2026-12-31 | a654cfb | sector x 256…512, z −1792…−1536 → contorno orgánico px 581…616, 205…238 |
 | El Astillero Inverso | Dimensión del Vacío | 2026-12-31 | 6f7575c | sector (28, 29), px 957…989, 991…1023 |
 | Las Salinas del Llanto | Reino Sumergido | 2026-12-31 | 840b22b | sector (1, 27), px 35…68, 922…954 |
+| El Teatro de las Sombras | Ciudad de las Agujas | 2026-12-31 | 467b092 | sector (15, 19), px 513…546, 649…681 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -99,3 +99,11 @@ La sal de la primera era sabe a fruta. Darío, para que su hija pudiera llorar, 
 - Salma, Darío e Irene siguen el agua desde las eras hasta la vasija del tributo. Milo busca afinar la vajilla de su hermano y Yara quiere recuperar el dedal de su madre.
 - Cinco casas de cal, piletones, noria, altar, horno de loza, mercado, escuela, coro de coral y lonja con reloj de sol.
 - Veinte cuerpos de nácar, cal, barro y coral. Cuarenta maniobras de combate dibujan los frentes de cristalización antes de romperlos.
+
+## El Teatro de las Sombras
+
+Perla pidió a su sombra que la cubriera una sola noche para visitar a una nena enferma. A la sombra le gustaron tanto los aplausos que se quedó con el papel y encerró a Perla en la luna de cartón.
+
+- Irina investiga la sala vacía, Justo baja la luna y Perla recupera su máscara y su lugar en escena. Polo busca unos zapatos para bailar sentado y Marta necesita el cuarto pulso de un compás.
+- Fachada con boleterías, sala de ensayo, platea, camerino, sastrería, patio de tramoya, foso, galería de luces y escenario.
+- Veinte títeres con cuerpos propios y cuarenta secuencias de focos. El rojo quema. Dentro del círculo violeta los haces verdes protegen de la sombra.
