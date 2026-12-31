@@ -13,13 +13,13 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Marjal de los Ecos | `marjal` | 0 de 8 |
 | Cordillera de Cristal | `cordillera` | 0 de 8 |
 | Desierto de Cristal | `desierto_cristal` | 1 de 8 |
-| Cumbres Eternas | `cumbres_eternas` | 0 de 8 |
+| Cumbres Eternas | `cumbres_eternas` | 1 de 8 |
 | Pantano de las Almas | `pantano_almas` | 2 de 8 |
 | Archipiélago Celestial | `archipielago` | 0 de 8 |
 | Tierras Calcinadas | `calcinadas` | 1 de 8 |
 | Reino Sumergido | `sumergido` | 0 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 0 de 8 |
-| **Total** | | 5 de 88 |
+| **Total** | | 6 de 88 |
 
 ## En curso
 
@@ -28,7 +28,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sector (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | El Astillero Inverso | Dimensión del Vacío | (28, 29) x 3072…3328, z 4096…4352 | Codex | 2026-12-31 00:11 |
-| Villa Callada | Cumbres Eternas | (17, 6) x 256…512, z −1792…−1536 | Claude | 2026-12-30 23:42 |
 
 ## Hechas
 
@@ -39,6 +38,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | La Vidriera del Espejismo | Desierto de Cristal | 2026-12-31 | 7d944eb | sector x 1792…2048, z 1792…2048 → contorno orgánico px 784…823, 680…717 |
 | La Costra Negra | Tierras Calcinadas | 2026-12-31 | bb13614 | sector x 2560…2816, z −1536…−1280 → contorno orgánico px 886…921, 237…275 |
 | La Posta del Eco | Valle | 2026-12-31 | b045230 · ampliación ed3d3d0 | sector (4, 5), px 138…169, 172…204 |
+| Villa Callada | Cumbres Eternas | 2026-12-31 | a654cfb | sector x 256…512, z −1792…−1536 → contorno orgánico px 581…616, 205…238 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -72,3 +72,11 @@ Al noroeste del valle, una prensa copia cartas de los muertos. Alda reconoce la 
 - Nereida cierra la cadena en el Tribunal del Porte con El nombre del remitente (`eco_padron`). Cosme rescata a su reina en Una reina sin domicilio (`eco_cera`) y Bruna busca las riendas de su padre en El último silbato (`eco_relevo`).
 - La ampliación incorpora tres talleres, el archivo, la imprenta, el apiario, el corral, el camposanto, el pórtico y el tribunal.
 - Hay 22 especies con escena y cuerpo propios, incluidos el rastreador y el copista originales. Las 44 impresiones de combate tienen trazos y secuencias propios. El papel en blanco deja espacio para esquivar.
+
+## Villa Callada
+En las Cumbres Eternas. Hace cuarenta inviernos el alud tapó la villa vieja la noche en que sonó la campana, y los que quedaron viven encima, hablando con trapos de colores: creen que el ruido lo trajo. El libro del campanero dice otra cosa: a las nueve y diez se abrió la cornisa, a las nueve y once tocó. Baldomero no llamó al alud, avisó, y así se salvaron nueve casas.
+
+- Construcciones: aldea de seis casas de tronco con puerta de manta, mástil de hablar con banderines, telar y muro de nieve a pala; la Villa de Abajo, de la que asoman techos y chimeneas; la campana con bufanda; la punta del alud con el pinar acostado; corral de lana; plaza de los muñecos; pared con cordada; campo de carámbanos; la boca por donde respira la montaña.
+- Vecinos: Olegario, Eudosia, Nicanor, Etelvina, Crisanta.
+- Misiones: `cu1_umbrales`, `cu2_libro`, `cu3_toque` (cadena) y `cus1_clavos`, `cus2_vellon`.
+- Veinte criaturas nuevas, cada una con cuerpo y dos ataques propios: muñeco del alud, trineo astado, abrigo vacío, cabra de cornisa, búho nival, yak de cencerro, liebre sorda, erizo de carámbano, oso de techo, soga perdida, esquiador hondo, campana muda, marmota vigía, gusano de nieve, estufa fría, farol errante, ovillo de agujas, copo errante, ventisquero de manos, cucú helado.
