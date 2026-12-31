@@ -102,9 +102,9 @@ func _guest(code: String) -> void:
 			hit[0] += 1)
 	for i in 12:
 		var near := Vector3.INF
+		var bait: Vector3 = Coop.net.poses[1][2] + FAR # el que sostiene el anfitrión, no otro que ande a la misma distancia
 		for r: Node3D in Coop.shared.replicas.values():
-			var host: Vector3 = Coop.net.poses[1][2]
-			if absf(r.global_position.distance_to(host) - 62.0) < absf(near.distance_to(host) - 62.0) or not near.is_finite():
+			if not near.is_finite() or flat_dist(r.global_position, bait) < flat_dist(near, bait):
 				near = r.global_position
 		if not near.is_finite():
 			print("      sin réplicas, vence en ", Coop.shared.expires - Time.get_ticks_msec(), " a ", player.global_position.distance_to(Coop.net.poses[1][2]))
@@ -114,6 +114,7 @@ func _guest(code: String) -> void:
 		face(near + Vector3.UP)
 		await press(PlayerCommand.ATTACK, 4)
 		await frames(30)
+	print("      golpes ", hit[0])
 	check(hit[0] > 0, "sus golpes pegan", str(hit[0]))
 	check(player.global_position.distance_to(Coop.net.poses[1][2]) > 50.0, "a más de 50 m del anfitrión", str(player.global_position.distance_to(Coop.net.poses[1][2])))
 	Coop.net.peer.host.destroy()
@@ -129,9 +130,11 @@ func _guest(code: String) -> void:
 	await frames(80)
 	check(get_tree().get_nodes_in_group(&"enemies").all(func(n: Node) -> bool: return not n is Enemy or not (n as Enemy).combatant.has_meta("coop_suspended")), "sus enemigos vuelven a ser suyos")
 
+const FAR := Vector3(-62, 0, 0)
+
 ## A 62 m del anfitrión, sobre el suelo.
 func _far() -> Vector3:
-	var p := player.global_position + Vector3(-62, 0, 0)
+	var p := player.global_position + FAR
 	return Vector3(p.x, World.ground_y(p), p.z)
 
 var _heard := ""
@@ -202,10 +205,7 @@ func _story_host() -> void:
 	GameSession.set_flag(&"montura_caballo", true)
 	await teleport(Vector3(-24, World.ground_y(Vector3(-24, 0, 154)) + 0.2, 154)) # la plaza: la entrada es bajo techo y ahí no se monta
 	await frames(10)
-	for i in 60 * 12: # la pelea con el jefe dura 6 s más después del último golpe
-		if not GameSession.in_combat:
-			break
-		await frames(1)
+	await calm() # la pelea con el jefe dura 6 s más después del último golpe
 	player.riding.mount(&"caballo")
 	check(player.riding.active(), "el anfitrión monta", "pelea %s, %s" % [GameSession.in_combat, player.riding.why_not()])
 	Coop.net.say("monto")
