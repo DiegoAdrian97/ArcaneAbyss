@@ -27,6 +27,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sector (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
+| Las Salinas del Llanto | Reino Sumergido | (1, 27) x −3840…−3584, z 3584…3840 | Codex | 2026-12-31 00:18 |
 
 ## Hechas
 
