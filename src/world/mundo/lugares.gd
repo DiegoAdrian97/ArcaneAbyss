@@ -1,6 +1,7 @@
 extends RefCounted
 const Spot := preload("res://src/world/build/poi_marjal_spot.gd")
 const ALUD := preload("res://src/enemies/alud/cuerpo_alud.gd") ## las lanas teñidas de Villa Callada
+const FIELTRO := preload("res://src/enemies/batan/fieltro.gd") ## los paños teñidos del Batán
 const MARJAL := "res://assets/regions/marjal/models/%s.glb"
 ## Los lugares del mundo abierto. `armar` elige el constructor por el tipo que viene en data/mundo.json (mundo.py los reparte
 ## sobre suelo parejo de radio `r`). Adentro de cada uno todo va en metros desde su centro, girado con el lugar.
@@ -8,7 +9,8 @@ const MARJAL := "res://assets/regions/marjal/models/%s.glb"
 ## Quién anda suelto en cada zona.
 const GENTE := {&"valle": ["acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro"],
 	&"ciudad": ["alabardero_laton", "bobinador", "saboteador_faro", "guardian_laton", "esbirro_oseo_laton", "espectro_laton"],
-	&"marjal": ["acechador_pantano", "espectro_pantano", "invocador_pantano", "guardian_pantano", "hechicero_pantano"],
+	&"marjal": ["acechador_pantano", "espectro_pantano", "invocador_pantano", "guardian_pantano", "hechicero_pantano",
+		"cordero_vaho", "sapo_azulete", "golondrina_nudo", "ovillo_fatuo", "rata_jabon"],
 	&"cordillera": ["acechador_hielo", "esbirro_oseo_hielo", "guardian_hielo", "hechicero_hielo", "espectro_hielo", "zorro_facetado",
 		"ciervo_vitral", "garza_escarcha", "polilla_aurora", "lupa_andante"],
 	&"desierto_cristal": ["escarabajo_vidrio", "escarabajo_vidrio", "bandolero", "hechicero", "guardian", "vitralero", "alacran_sal",
@@ -4002,202 +4004,471 @@ func ht_hilo() -> void:
 	manada("ht_barrilete_alto", ["barrilete_nimbo", "azadon_fugitivo", "veleta_loca"], 3, 5.4, 12.0, 2.6)
 	zona_mision("ht_hilo", "Loma de los Barriletes", 17)
 
-# Batán: tinas de teñido, tendales y telares al alcance del camino.
+# Batán: tinas de teñido, tendales y telares al alcance del camino. Lo armado gira con `rumbo` y las patas van enterradas.
 func _viga_bn(dx: float, dz: float, h: float, dim: Vector3, mat := "madera_viga", ang := 0.0) -> void:
-	var at := _en(dx,dz)
-	kit.add(root,_centrado(dim, mat, ang),at.x,at.y,0,h,"Batan")
+	_armazon_ao(_centrado(dim, mat, ang), dx, dz, 0.0, h)
+
+## Paños, hilos y ovillos teñidos con los mismos colores que las criaturas que salieron de ellos.
+func _tenir_bn(mi: MeshInstance3D, color: String) -> MeshInstance3D:
+	mi.material_override = FIELTRO._material(color, FIELTRO.LUCES, FIELTRO.PINTURAS, "batan_")
+	return mi
 
 func _tina_bn(dx: float, dz: float, color: Color) -> void:
 	var tina := Node3D.new()
-	tina.add_child(kit.cylinder(1.4,1.68,1.2,"madera_tabla",Vector3.ZERO,14),true)
-	tina.add_child(kit.solid(Vector3(2.62,1.2,2.62)),true)
-	tina.add_child(kit.cylinder(1.56,1.56,0.08,"cristal",Vector3.UP*1.16,14),true)
+	tina.add_child(kit.cylinder(1.35, 1.68, 1.5, "madera_tabla", Vector3(0, -0.3, 0), 14), true)
+	tina.add_child(kit.solid(Vector3(2.62, 1.2, 2.62)), true)
+	tina.add_child(kit.cylinder(1.56, 1.56, 0.08, "cristal", Vector3.UP * 1.16, 14), true)
 	for i in 14:
-		var a := TAU*i/14
-		tina.add_child(kit.box(Vector3(0.12,1.35,0.12),"hierro",Vector3(1.56*sin(a),0,1.56*cos(a))),true)
-	var at := _en(dx,dz)
-	kit.add(root,tina,at.x,at.y,0,0,"Tina")
-	brillo(dx,dz,1.48,2.1,5.4,color)
+		var a := TAU * i / 14
+		tina.add_child(kit.box(Vector3(0.12, 1.65, 0.12), "hierro", Vector3(1.56 * sin(a), -0.3, 1.56 * cos(a))), true)
+	_armazon_ao(tina, dx, dz)
+	brillo(dx, dz, 1.48, 2.1, 5.4, color)
 
-func _telar_bn(dx: float, dz: float, ancho: float, alto: float) -> void:
-	for lado in [-1,1]:
-		_viga_bn(dx+lado*ancho*0.5,dz,alto/2,Vector3(0.32,alto,0.42))
-		_viga_bn(dx+lado*ancho*0.5,dz,0.26,Vector3(0.62,0.52,2.1))
-	for h in [0.65,alto-0.18]:
-		_viga_bn(dx,dz,h,Vector3(ancho+0.8,0.26,0.32),"madera_tabla")
+func _telar_bn(dx: float, dz: float, ancho: float, alto: float, rumbo := 0.0, pano := "fieltro_crudo") -> void:
+	var telar := Node3D.new()
+	for lado: float in [-1.0, 1.0]:
+		telar.add_child(kit.block(Vector3(0.32, alto + 0.8, 0.42), "madera_viga", Vector3(lado * ancho * 0.5, -0.8, 0)), true)
+		telar.add_child(kit.block(Vector3(0.62, 1.1, 2.1), "madera_viga", Vector3(lado * ancho * 0.5, -0.6, 0)), true)
+	for h: float in [0.52, alto - 0.31]:
+		telar.add_child(kit.block(Vector3(ancho + 0.8, 0.26, 0.32), "madera_tabla", Vector3(0, h, 0)), true)
 	for i in 13:
-		_viga_bn(dx+(i-6)*ancho/14,dz,alto/2+0.21,Vector3(0.046,alto-0.94,0.06),"tela")
-	_viga_bn(dx,dz+0.1,1.38,Vector3(ancho*0.88,1.36,0.08),"tela")
+		telar.add_child(_tenir_bn(kit.box(Vector3(0.046, alto - 0.94, 0.06), "tela", Vector3((i - 6) * ancho / 14, 0.68, 0)), "hilo"), true)
+	telar.add_child(_tenir_bn(kit.box(Vector3(ancho * 0.88, 1.36, 0.08), "tela", Vector3(0, 0.7, 0.1)), pano), true)
+	telar.add_child(kit.solid(Vector3(ancho, alto, 0.2)), true)
+	var rodillo := _tenir_bn(kit.cylinder(0.17, 0.17, ancho, "madera_tabla"), pano) # el paño terminado, apoyado en las patas
+	rodillo.position = Vector3(ancho * 0.5, 0.66, 0.6)
+	rodillo.rotation.z = PI * 0.5
+	telar.add_child(rodillo, true)
+	_armazon_ao(telar, dx, dz, rumbo)
 
-func _galpon_bn(dx: float, dz: float, ang: float) -> void:
+## Galpón abierto: el frente mira a −Z y el mostrador va contra la pared del fondo.
+func _galpon_bn(dx: float, dz: float, rumbo: float) -> void:
 	var n := Node3D.new()
-	for lado in [-1,1]:
-		n.add_child(kit.block(Vector3(0.26,3.2,5.8),"madera_tabla",Vector3(lado*3,0,0)),true)
-		n.add_child(kit.block(Vector3(0.24,3.2,0.24),"madera_viga",Vector3(lado*2.9,0,-3.9)),true)
-		n.add_child(kit.block(Vector3(1.65,3.2,0.28),"madera_tabla",Vector3(lado*2.18,0,-2.69)),true)
-	n.add_child(kit.block(Vector3(6,3.2,0.26),"madera_viga",Vector3(0,0,2.85)),true)
-	n.add_child(kit.gable(7.4,8.6,2.15,"paja",Vector3(0,3.2,-0.5)),true)
-	n.add_child(kit.block(Vector3(4.4,0.88,1.1),"madera_tabla",Vector3(0,0,1.77)),true)
-	var at := _en(dx,dz)
-	kit.add(root,n,at.x,at.y,ang,0,"Galpon")
-	_sin_pasto(dx,dz,4.2)
+	for lado: float in [-1.0, 1.0]:
+		n.add_child(kit.block(Vector3(0.26, 3.8, 5.8), "madera_tabla", Vector3(lado * 3, -0.6, 0)), true)
+		n.add_child(kit.block(Vector3(0.24, 3.8, 0.24), "madera_viga", Vector3(lado * 2.9, -0.6, -3.9)), true)
+		n.add_child(kit.block(Vector3(1.65, 3.8, 0.28), "madera_tabla", Vector3(lado * 2.18, -0.6, -2.69)), true)
+	n.add_child(kit.block(Vector3(6, 3.8, 0.26), "madera_viga", Vector3(0, -0.6, 2.85)), true)
+	n.add_child(kit.gable(7.4, 8.6, 2.15, "paja", Vector3(0, 3.2, -0.5)), true)
+	n.add_child(kit.block(Vector3(4.4, 1.18, 1.1), "madera_tabla", Vector3(0, -0.3, 1.77)), true)
+	_armazon_ao(n, dx, dz, rumbo)
+	_sin_pasto(dx, dz, 4.2)
+
+## Soga entre dos postes con paños que llegan casi al piso: tapan la vista y dejan pasar.
+func _tendal_bn(dx: float, dz: float, n: int, rumbo: float, colores: Array, alto := 3.0) -> void:
+	var tendal := Node3D.new()
+	var largo := n * 2.1 + 0.6
+	for lado: float in [-1.0, 1.0]:
+		tendal.add_child(kit.block(Vector3(0.2, alto + 1.2, 0.2), "madera_viga", Vector3(lado * largo * 0.5, -1.0, 0)), true)
+	tendal.add_child(_tenir_bn(kit.box(Vector3(largo, 0.06, 0.06), "paja", Vector3(0, alto - 0.03, 0)), "cordel"), true)
+	for i in n:
+		var pano := Node3D.new()
+		pano.position = Vector3((i - (n - 1) * 0.5) * 2.1, alto, 0)
+		pano.rotation.x = rng.randf_range(-0.14, 0.14)
+		var cae := alto - rng.randf_range(0.45, 0.9)
+		pano.add_child(_tenir_bn(kit.box(Vector3(1.8, cae, 0.06), "tela", Vector3(0, -cae, 0)), colores[i % colores.size()]), true)
+		tendal.add_child(pano, true)
+	_armazon_ao(tendal, dx, dz, rumbo)
+
+## Fardos de estopa en pirámide, cada uno con el papelito de su casa.
+func _fardos_bn(dx: float, dz: float, rumbo: float, filas: int) -> void:
+	var pila := Node3D.new()
+	for fila in filas:
+		for i in filas - fila:
+			var at := Vector3((i - (filas - fila - 1) * 0.5) * 1.8, fila * 1.1 - 0.15, 0)
+			pila.add_child(kit.block(Vector3(1.7, 1.1, 1.2), "paja", at), true)
+			for lado: float in [-0.5, 0.5]:
+				pila.add_child(kit.box(Vector3(0.14, 1.12, 1.26), "cuero", at + Vector3(lado, 0, 0)), true)
+			pila.add_child(_tenir_bn(kit.box(Vector3(0.34, 0.24, 0.06), "tela", at + Vector3(0, 0.45, 0.6)), "papel"), true)
+	_armazon_ao(pila, dx, dz, rumbo)
+
+func _ovillo_bn(dx: float, dz: float, r: float, color: String) -> void:
+	var ovillo := Node3D.new()
+	var bola := MeshInstance3D.new()
+	var esfera := SphereMesh.new()
+	esfera.radius = r
+	esfera.height = r * 2.0
+	esfera.radial_segments = 20
+	esfera.rings = 10
+	bola.mesh = esfera
+	ovillo.add_child(_tenir_bn(bola, color), true)
+	for i in 3:
+		var vuelta := Node3D.new()
+		vuelta.rotation = Vector3(i * 1.0, i * 0.7, 0.5)
+		vuelta.add_child(_tenir_bn(kit.cylinder(r * 1.03, r * 1.03, r * 0.16, "paja", Vector3(0, -r * 0.08, 0), 14), color), true)
+		ovillo.add_child(vuelta, true)
+	ovillo.add_child(kit.solid(Vector3.ONE * r * 1.4, Vector3(0, -r * 0.7, 0)), true)
+	_armazon_ao(ovillo, dx, dz, rng.randf() * TAU, r * 0.9)
+
+## Hilo tirante entre dos puntos del lugar.
+func _hilo_bn(a: Vector3, b: Vector3, color: String) -> void:
+	var hilo := Node3D.new()
+	var largo := a.distance_to(b)
+	var tramo := _tenir_bn(kit.box(Vector3(0.05, 0.05, largo), "paja"), color)
+	tramo.rotation.x = -asin((b.y - a.y) / largo)
+	hilo.add_child(tramo, true)
+	_armazon_ao(hilo, (a.x + b.x) * 0.5, (a.z + b.z) * 0.5, RegionKit.face(b.x, b.z, a.x, a.z), (a.y + b.y) * 0.5)
+
+## Mazo colgado sobre su pila de piedra. Sin cabeza, el mango quedó esperando.
+func _mazo_bn(dx: float, dz: float, rumbo: float, cabeza := true) -> void:
+	var mazo := Node3D.new()
+	mazo.add_child(kit.block(Vector3(2.4, 1.16, 2.2), "piedra_rustica", Vector3(0, -0.4, 0)), true)
+	mazo.add_child(_tenir_bn(kit.box(Vector3(1.9, 0.14, 1.5), "tela", Vector3(0, 0.76, 0)), "fieltro_crudo"), true)
+	for lado: float in [-1.0, 1.0]:
+		mazo.add_child(kit.block(Vector3(0.24, 4.1, 0.3), "madera_viga", Vector3(lado * 1.4, -0.6, 0)), true)
+	mazo.add_child(kit.box(Vector3(3.1, 0.28, 0.32), "madera_viga", Vector3(0, 3.36, 0)), true)
+	mazo.add_child(kit.box(Vector3(0.28, 1.9, 0.35), "madera_viga", Vector3(0, 1.6, 0)), true)
+	if cabeza:
+		mazo.add_child(kit.block(Vector3(1.5, 0.95, 1.3), "madera_tabla", Vector3(0, 0.88, 0)), true)
+		mazo.add_child(_tenir_bn(kit.box(Vector3(1.56, 0.3, 1.36), "tela", Vector3(0, 0.88, 0)), "fieltro_rojo"), true)
+	_armazon_ao(mazo, dx, dz, rumbo)
 
 func bn_esquila() -> void:
-	giro = 0.0
-	for i in 7:
-		_viga_bn(i*3-9,-7,0.9,Vector3(0.21,2,0.21))
-	for h in [0.6,1.4]:
-		_viga_bn(0,-7,h,Vector3(18,0.15,0.16))
-	_galpon_bn(-7,-11,PI)
-	marjal("secadero",6,-10)
-	inscripcion("letrero", 3, 2, "Majada del Norte", "El rebaño se cuenta dos veces. Si no coinciden, cobrale el pasto al más chico.")
-	manada("bn_cordero_vaho", ["cordero_vaho"], 1, -6, 7, 3)
-	manada("bn_esquila_larga", ["esquila_larga"], 1, 7, 5, 3)
-	manada("bn_tijereta_lana", ["tijereta_lana"], 1, 10, 0, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("accion_bn_lana", "accion_bn_lana", "herramientas", "Separá el vellón más tibio", 0, -4, "Una gota de lluvia se escapa de la lana y sube hacia el molino.")
+	giro = -0.8
+	# Un corral redondo con doce tramos de cerca y una tranquera: uno por oveja. La que sobra entra igual.
+	for i in 13:
+		var a := TAU * i / 13 + PI * 0.5
+		if i > 0:
+			pon("cerca", 2.6 + cos(a) * 6.7, -3.6 + sin(a) * 6.7, -a - PI * 0.5, 1.0, -0.08)
+	pon("cerca_puerta", 0.8, 4.0, 1.3) # la tranquera quedó abierta
+	pon("mesa", 2.6, -3.6, 0.5)
+	pon("herramientas", 5.6, -7.0, -0.6)
+	for q: Array in [[0.4, -6.4, 0.7, "lana"], [1.6, -7.2, 0.5, "lana"], [5.2, -1.6, 0.6, "lana_gris"]]:
+		_ovillo_bn(q[0], q[1], q[2], q[3])
+	_galpon_bn(-10.4, -4.2, -PI * 0.5)
+	pon("heno", -8.4, -2.2, 0.2)
+	pon("costal", -10.8, -2.2, 1.2)
+	marjal("secadero", -8.6, 3.4, 0.5)
+	pon("heno", 10.8, -7.6, PI * 0.5)
+	pon("carro", 11.6, 3.6, 1.9)
+	plantas(["juncos"], 14, 13.0, 16.5)
+	farol(-1.2, 4.6)
+	brillo(-10.4, -4.2, 2.4, 1.6, 7)
+	brillo(2.6, -3.6, 2.6, 1.8, 9, Color("dfe9ee"))
+	inscripcion("letrero", 6.4, 5.4, "Majada del Norte", "El rebaño se cuenta dos veces. Si no coinciden, cobrale el pasto al más chico.")
+	manada("bn_cordero_vaho", ["cordero_vaho"], 4, 2.6, -1.4, 3.5)
+	manada("bn_esquila_larga", ["esquila_larga", "tijereta_lana"], 4, -3.4, 10.0, 4.5)
+	manada("bn_tijereta_lana", ["tijereta_lana", "cordero_vaho"], 2, 12.0, -1.6, 3.0)
+	cofre(premio(2), -10.8, -6.1, -PI * 0.5)
+	marca("bn_cencerro_1", "bn_cencerro", "badajo", "Contar el cencerro", -4.0, -5.6, "Suena grave. Esta se quedó siempre cerca.")
+	marca("bn_cencerro_2", "bn_cencerro", "badajo", "Contar el cencerro", 1.2, -10.8, "Adentro hay un trébol seco, puesto de tope.")
+	marca("bn_cencerro_3", "bn_cencerro", "badajo", "Contar el cencerro", 9.4, -4.8, "Tiene un tajo. Es la que saltaba la cerca.")
+	marca("bn_cencerro_4", "bn_cencerro", "badajo", "Contar el cencerro", 6.9, 2.4, "Está caliente y no hay ninguna oveja atada.")
+	marca("accion_bn_lana", "accion_bn_lana", "herramientas", "Separá el vellón más tibio", 3.4, -5.4, "Una gota de lluvia se escapa de la lana y sube hacia el molino.")
 	zona_mision("bn_esquila", "Majada del Norte", 17)
 
 func bn_mazos() -> void:
-	giro = 0.0
+	giro = 0.4
+	# El canal mueve la rueda, la rueda el eje y el eje los mazos. Al del medio le falta la cabeza: salió a caminar.
+	for i in 6:
+		var tramo := Node3D.new()
+		for lado: float in [-1.0, 1.0]:
+			tramo.add_child(kit.block(Vector3(0.38, 1.35, 2.9), "piedra_rustica", Vector3(lado * 1.05, -0.6, 0)), true)
+		tramo.add_child(_tenir_bn(kit.box(Vector3(1.75, 1.0, 2.9), "cristal", Vector3(0, -0.45, 0)), "agua_honda"), true)
+		_armazon_ao(tramo, -7.0, -12.4 + i * 2.8)
+	for z_: float in [-14.0, 3.2]:
+		_viga_bn(-7.0, z_, 0.55, Vector3(2.5, 2.1, 0.24), "madera_tabla")
+	var rueda := Node3D.new()
 	for i in 10:
-		var a := i*TAU/10
-		_viga_bn(-6+cos(a)*3,-8,3.6+sin(a)*3,Vector3(0.85,1.77,1.16),"madera_tabla",a)
-		if i<5:
-			_viga_bn(-6,-8,3.6,Vector3(6,0.17,0.3),"madera_viga",a)
-	_viga_bn(0,-8,3.6,Vector3(15,0.46,0.46),"hierro")
+		var rayo := Node3D.new()
+		rayo.position.y = 3.5
+		rayo.rotation.x = TAU * i / 10
+		rayo.add_child(kit.box(Vector3(0.17, 2.6, 0.24), "madera_viga"), true)
+		rayo.add_child(kit.box(Vector3(1.4, 1.0, 0.16), "madera_tabla", Vector3(0, 2.0, 0)), true)
+		for lado: float in [-0.62, 0.62]:
+			rayo.add_child(kit.box(Vector3(0.14, 0.24, 1.66), "madera_viga", Vector3(lado, 2.3, 0)), true)
+		rueda.add_child(rayo, true)
+	rueda.add_child(kit.solid(Vector3(1.4, 5.4, 4.4), Vector3(0, 0.6, 0)), true)
+	_armazon_ao(rueda, -7.0, -6.8)
+	_viga_bn(0.0, -6.8, 3.5, Vector3(18.4, 0.3, 0.3), "hierro")
+	_viga_bn(-9.0, -6.8, 1.4, Vector3(0.4, 4.4, 0.6))
 	for i in 3:
-		_viga_bn(i*3,-8,2.36,Vector3(0.28,3.6,0.35))
-		_viga_bn(i*3,-8,1.11,Vector3(1.9,1.42,1.6),"madera_tabla")
-		_viga_bn(i*3,-8,0.41,Vector3(2.4,0.76,2.2),"piedra_rustica")
-	inscripcion("letrero", 3, 2, "Batán Viejo", "Un golpe por cada invierno. Después se cierra el canal.")
-	manada("bn_mazo_tierno", ["mazo_tierno"], 1, -6, 7, 3)
-	manada("bn_leva_de_molino", ["leva_de_molino"], 1, 7, 5, 3)
-	manada("bn_rata_jabon", ["rata_jabon"], 1, 10, 0, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("accion_bn_mazos", "accion_bn_mazos", "herramientas", "Calzá el mazo de fieltro", 0, -5, "Bajo el mazo quedan las marcas de dos manos pequeñas.")
-	marca("bn_palanca", "bn_palanca", "herramientas", "Cerrar el canal", 7, -5, "La rueda se queda quieta y alguien pronuncia el nombre de Mateo.")
+		_mazo_bn(-1.6 + i * 4.6, -6.8, 0.0, i != 1)
+	_fardos_bn(10.6, -12.4, 0.3, 2)
+	pon("banco_carpintero", 1.0, -11.4, 0.1)
+	pon("barril", -3.8, -10.2)
+	pon("malacate", -10.6, 1.4, 1.2)
+	_tendal_bn(3.6, 13.4, 4, 0.15, ["fieltro_gris", "fieltro_crudo"], 2.6)
+	farol(-4.4, 1.6)
+	brillo(-7.0, -6.8, 3.0, 1.7, 8, Color("6fb2c8"))
+	brillo(3.0, -5.0, 3.0, 2.0, 9)
+	inscripcion("letrero", -3.4, 5.8, "Batán Viejo", "Un golpe por cada invierno. Después se cierra el canal.")
+	manada("bn_mazo_tierno", ["mazo_tierno"], 3, 9.6, 2.6, 4.5)
+	manada("bn_leva_de_molino", ["leva_de_molino", "rata_jabon"], 4, 1.0, 7.6, 4.0)
+	manada("bn_levas_del_canal", ["leva_de_molino"], 2, -12.8, -3.6, 2.5)
+	cofre(premio(2), 13.0, -8.6, -0.7)
+	recurso("mineral", 14.4, -3.0)
+	marca("bn_huella_1", "bn_huella", "huella", "Seguir la pisada", 5.4, -3.2, "Marcas de fieltro, redondas, saliendo de la pila.")
+	marca("bn_huella_2", "bn_huella", "huella", "Seguir la pisada", 7.6, -1.0, "Acá se paró. Alguien le habló bajito.")
+	marca("bn_huella_3", "bn_huella", "huella", "Seguir la pisada", 5.0, 1.8, "Dos pasos de más, y al lado, los de un chico descalzo.")
+	marca("accion_bn_mazos", "accion_bn_mazos", "herramientas", "Calzá el mazo de fieltro", 3.0, -5.0, "Bajo el mazo quedan las marcas de dos manos pequeñas.")
+	marca("bn_palanca", "bn_palanca", "torno", "Cerrar el canal", -10.2, -11.4, "La rueda se queda quieta y alguien pronuncia el nombre de Mateo.")
 	zona_mision("bn_mazos", "Batán Viejo", 17)
 
 func bn_manta() -> void:
-	giro = 0.0
-	_telar_bn(0,-7,14,7.4)
+	giro = 0.78
+	# El telar mira al pueblo. De la manta sale un hilo por casa, y en la punta de cada hilo hay un invierno enroscado.
+	_telar_bn(0, -7, 14, 7.4, 0.0, "fieltro_azul")
 	for i in 5:
-		_viga_bn(i*2.4-4.8,-6.5,3.46,Vector3(2.21,4+0.5*sin(i),0.17),"tela")
-		brillo(i*2.4-4.8,-6,3.5,1.3,4,Color("8dfda3"))
-	inscripcion("letrero", 3, 2, "Telar Mayor", "Zurcir de adentro hacia afuera para que los sueños encuentren la puerta.")
-	manada("bn_manton_viuda", ["manton_viuda"], 1, -6, 7, 3)
-	manada("bn_devanadora_madre", ["devanadora_madre"], 1, 7, 5, 3)
-	manada("bn_ovillo_fatuo", ["ovillo_fatuo"], 1, 10, 0, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("accion_bn_memoria", "accion_bn_memoria", "herramientas", "Abrí el primer orillo", -6, -4, "Salen voces de una cocina. El hilo del otro borde todavía está tenso.")
-	marca("bn_borde", "bn_borde", "herramientas", "Abrir el orillo derecho", 6, -4, "Cada ovillo rueda hasta la puerta de una casa.")
+		_viga_bn(i * 2.4 - 4.8, -6.76, 5.05, Vector3(2.21, 4.2 + 0.5 * sin(i), 0.17), "tela")
+		brillo(i * 2.4 - 4.8, -6, 3.5, 1.3, 4, Color("8dfda3"))
+	for q: Array in [[-13.2, 2.4, 0.9, "fieltro_rojo"], [-8.6, 7.6, 0.6, "fieltro_verde"], [-2.2, 11.4, 1.1, "lana"], [4.4, 11.8, 0.7, "fieltro_rosa"], [9.8, 7.8, 0.85, "fieltro_azul"], [13.6, 1.8, 0.6, "lana_parda"]]:
+		_ovillo_bn(q[0], q[1], q[2], q[3])
+		var alto: float = q[2]
+		_hilo_bn(Vector3(clampf(float(q[0]) * 0.5, -6.0, 6.0), 4.4, -6.65), Vector3(q[0], alto * 1.7, q[1]), "hilo_nieve")
+	pon("cama", -11.6, -5.0, 0.9)
+	pon("silla", -9.8, -3.8, 2.4)
+	pon("velas", 9.6, -8.6)
+	pon("escalera_mano", 5.4, -7.5, PI)
+	inscripcion("letrero", -5.8, 14.0, "Telar Mayor", "Zurcir de adentro hacia afuera para que los sueños encuentren la puerta.")
+	manada("bn_manton_viuda", ["manton_viuda"], 3, 0, 3.4, 5.0)
+	manada("bn_devanadora_madre", ["devanadora_madre", "ovillo_fatuo"], 2, 1.0, -12.6, 2.5)
+	manada("bn_ovillo_fatuo", ["ovillo_fatuo"], 4, 10.4, 2.6, 3.5)
+	cofre(premio(2), -4.6, -10.4, PI)
+	marca("accion_bn_memoria", "accion_bn_memoria", "herramientas", "Abrí el primer orillo", -7.6, -4.6, "Salen voces de una cocina. El hilo del otro borde todavía está tenso.")
+	marca("bn_borde", "bn_borde", "corazon", "Abrir el orillo derecho", 7.6, -4.6, "Cada ovillo rueda hasta la puerta de una casa.")
 	zona_mision("bn_manta", "Telar Mayor", 17)
 
 func bn_lavadero() -> void:
-	giro = 0.0
-	tarima(0,-8,15,5,0.24)
-	_tina_bn(-5,-7,Color("8be9ff"))
-	_tina_bn(5,-7,Color("4338cf"))
-	marjal("bote",-10,-5,0.4)
-	inscripcion("letrero", 3, 2, "Lavadero Azul", "Azul de las seis menos cuarto. No dejar al sol.")
-	manada("bn_lavandera_agua", ["lavandera_agua"], 1, -6, 7, 3)
-	manada("bn_sapo_azulete", ["sapo_azulete"], 1, 7, 5, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("accion_bn_azul", "accion_bn_azul", "herramientas", "Recogé una muestra del baño claro", -5, -4, "El paño se vuelve celeste. Todavía le falta un poco de noche.")
-	marca("bn_oscuro", "bn_oscuro", "herramientas", "Agregar el último azul", 5, -4, "La tela guarda el color exacto del cielo de las seis menos cuarto.")
+	giro = -PI * 0.5
+	# La tarima da la espalda al agua. En la soga larga está el muestrario de Mica: cada paño, un cuarto de hora más tarde.
+	tarima(0, -8, 15, 5, 0.24)
+	_tina_bn(-5, -7, Color("8be9ff"))
+	_tina_bn(5, -7, Color("4338cf"))
+	marjal("bote", -12.4, -10.8, 0.4)
+	var pileta := Node3D.new()
+	for lado: float in [-1.0, 1.0]:
+		pileta.add_child(kit.block(Vector3(8.0, 1.4, 0.34), "piedra_rustica", Vector3(0, -0.6, lado * 1.1)), true)
+		pileta.add_child(kit.block(Vector3(0.34, 1.4, 2.2), "piedra_rustica", Vector3(lado * 3.84, -0.6, 0)), true)
+	pileta.add_child(_tenir_bn(kit.box(Vector3(7.4, 1.1, 1.9), "cristal", Vector3(0, -0.5, 0)), "agua"), true)
+	for i in 4: # las tablas de fregar, una por hermana
+		var tabla := kit.box(Vector3(0.7, 1.0, 0.08), "madera_tabla", Vector3(-2.7 + i * 1.8, 0.35, 0.8))
+		tabla.rotation.x = -0.5
+		pileta.add_child(tabla, true)
+	_armazon_ao(pileta, 3.4, 1.4, 0.2)
+	_tendal_bn(-3.0, 10.6, 6, 0.1, ["sabana", "espuma", "pluma_clara", "hilo_azul", "sapo_azul", "fieltro_azul"], 2.8)
+	pon("barril", -8.6, -6.2)
+	pon("costal", 8.6, -8.6, 0.8)
+	pon("caja", 9.0, -7.0, 0.3)
+	plantas(["juncos", "nenufar"], 12, 13.5, 16.5)
+	farol(-1.8, -4.4)
+	brillo(3.4, 1.4, 1.4, 1.5, 7, Color("8be9ff"))
+	inscripcion("letrero", 9.8, 5.6, "Lavadero Azul", "Azul de las seis menos cuarto. No dejar al sol.")
+	manada("bn_lavandera_agua", ["lavandera_agua"], 3, -8.4, 2.0, 4.5)
+	manada("bn_sapo_azulete", ["sapo_azulete"], 4, 11.4, -2.0, 3.5)
+	manada("bn_ratas_del_lavadero", ["rata_jabon", "sapo_azulete"], 3, 4.0, 6.4, 3.0)
+	manada("bn_espuma", ["rata_jabon"], 2, -8.0, 13.0, 2.5)
+	cofre(premio(2), -0.2, -9.4, 0.0, 0.24)
+	marca("bn_anil_1", "bn_anil", "frascos", "Juntar el añil", 7.4, 3.2, "Un terrón de azul, mordido por un sapo.")
+	marca("bn_anil_2", "bn_anil", "frascos", "Juntar el añil", -7.4, -1.2, "Mancha los dedos. Va a tardar años en irse.")
+	marca("bn_anil_3", "bn_anil", "frascos", "Juntar el añil", 12.6, -8.0, "Alguien lo envolvió en un pañuelo con iniciales.")
+	marca("bn_anil_4", "bn_anil", "frascos", "Juntar el añil", -11.6, 6.6, "Está seco por fuera. Adentro sigue siendo de tarde.")
+	marca("accion_bn_azul", "accion_bn_azul", "muestra", "Recogé una muestra del baño claro", -5, -4, "El paño se vuelve celeste. Todavía le falta un poco de noche.")
+	marca("bn_oscuro", "bn_oscuro", "muestra", "Agregar el último azul", 5, -4, "La tela guarda el color exacto del cielo de las seis menos cuarto.")
 	zona_mision("bn_lavadero", "Lavadero Azul", 17)
 
 func bn_aldea() -> void:
 	giro = 0.0
-	_galpon_bn(-12,-12,PI*0.75)
-	_galpon_bn(0,-14,PI)
-	_galpon_bn(12,-12,-PI*0.75)
-	_galpon_bn(-14,6,-PI/2)
-	_galpon_bn(14,6,PI/2)
-	_telar_bn(0,11,6,3.7)
-	_tina_bn(0,0,Color("a3eaba"))
-	for lado in [-1,1]:
-		farol(lado*6,8)
-		marjal("secadero",lado*9,12)
-	inscripcion("letrero", 3, 2, "El Batán de la Niebla", "Cada casa entrega un ovillo con su nombre. Los hilos de los chicos se devuelven sin lavar.")
-	_punto("bn_adela1", -7, -5)
-	_punto("bn_adela2", -4, -4)
-	_vecino("adela", -7, -5)
-	_punto("bn_leon1", 2, -7)
-	_punto("bn_leon2", 5, -5)
-	_vecino("leon", 2, -7)
-	_punto("bn_luna1", 7, 5)
-	_punto("bn_luna2", 4, 8)
-	_vecino("luna", 7, 5)
-	_punto("bn_mica1", -8, 4)
-	_punto("bn_mica2", -4, 5)
-	_vecino("mica", -8, 4)
-	_punto("bn_nico1", 7, -4)
-	_punto("bn_nico2", 4, 0)
-	_vecino("nico", 7, -4)
+	# Cinco galpones alrededor de la tina donde cada casa deja su ovillo. Se duerme al fondo y se trabaja en la puerta.
+	for c: Array in [[-12.0, -12.0, -PI * 0.75], [0.0, -14.0, PI], [12.0, -12.0, PI * 0.75], [-14.0, 6.0, -PI * 0.5], [14.0, 6.0, PI * 0.5]]:
+		_galpon_bn(c[0], c[1], c[2])
+		var rumbo: float = c[2]
+		var cama := _dentro_ao(c[0], c[1], rumbo, -2.0, -0.4)
+		pon("cama", cama.x, cama.y, rumbo)
+		var baul := _dentro_ao(c[0], c[1], rumbo, 2.2, -1.9)
+		pon("baul", baul.x, baul.y, rumbo + PI * 0.5)
+	_telar_bn(0, 13, 6, 3.7, PI, "fieltro_rosa")
+	_tina_bn(0, 0, Color("a3eaba"))
+	for q: Array in [[-2.4, -1.4, 0.34, "fieltro_rojo"], [-2.7, 0.2, 0.28, "fieltro_verde"], [2.4, -1.2, 0.3, "hilo_azul"], [2.7, 0.4, 0.36, "lana"], [1.6, -2.4, 0.26, "fieltro_rosa"]]:
+		_ovillo_bn(q[0], q[1], q[2], q[3])
+	# Adela: el heno, los costales de lana y una cerca que nadie salta.
+	pon("heno", -5.2, -12.8, 0.3)
+	pon("costal", -7.2, -14.2, 0.9)
+	for i in 3:
+		pon("cerca", -13.6 + i * 3.3, -5.2, 0.0)
+	# León: un mazo chico, para probar los paños con dos golpes y ni uno más.
+	_mazo_bn(6.0, -8.6, 0.3)
+	pon("herramientas", 4.6, -12.4, -0.4)
+	# Mica: su tina propia y tres muestras al viento. Nico: el abrigo del nieto, en un maniquí.
+	_tina_bn(-7.4, 1.8, Color("6f86ff"))
+	_tendal_bn(-15.6, -1.4, 3, PI * 0.5, ["hilo_azul", "pluma_clara", "fieltro_azul"], 2.6)
+	pon("maniqui_base", 7.4, 7.2)
+	pon("maniqui_poste", 7.4, 7.2, 0.0, 1.2)
+	var abrigo := Node3D.new()
+	abrigo.add_child(_tenir_bn(kit.box(Vector3(0.9, 1.1, 0.42), "tela", Vector3(0, 0.45, 0)), "fieltro_pardo"), true)
+	for lado: float in [-1.0, 1.0]:
+		var manga := _tenir_bn(kit.box(Vector3(0.26, 1.35, 0.28), "tela", Vector3(lado * 0.72, 0.14, 0)), "fieltro_pardo")
+		manga.rotation.z = lado * 0.16
+		abrigo.add_child(manga, true)
+	_armazon_ao(abrigo, 7.4, 7.2, 0.4)
+	pon("banco_carpintero", 14.2, -1.4, PI * 0.5)
+	# La mesa de todos: después del batán se cena temprano, para alcanzar a contar lo que se soñó.
+	pon("mesa", -1.0, 6.2)
+	pon("mesa", 0.85, 6.2)
+	pon("velas", 0.0, 6.2, 0.0, 0.7, 1.05)
+	pon("olla", 4.0, 6.2)
+	pon("lena", 5.8, 4.2, 0.6)
+	pon("pozo", 8.6, -2.6)
+	brillo(0.0, 6.2, 2.6, 1.8, 9, Color("ffcf8a"))
+	brillo(4.0, 6.2, 1.3, 1.6, 7, Color("ffb060"))
+	banderines(Vector3(-9.6, 3.2, -9.0), Vector3(-3.0, 3.2, -10.0), 7)
+	banderines(Vector3(9.6, 3.2, -9.0), Vector3(3.0, 3.2, -10.0), 7)
+	for lado: float in [-1.0, 1.0]:
+		farol(lado * 6, 10)
+		marjal("secadero", lado * 9, 14)
+	farol(-3.6, -7.0)
+	inscripcion("letrero", 3.8, 16.4, "El Batán de la Niebla", "Cada casa entrega un ovillo con su nombre. Los hilos de los chicos se devuelven sin lavar.")
+	for q: Array in [["bn_adela1", -5.6, -10.9, -5.2, -12.8], ["bn_adela2", -9.4, -6.6, -9.4, -4.0], ["bn_leon1", 6.6, -6.2, 6.0, -8.6], ["bn_leon2", 0.4, -14.2, 0.4, -17.0],
+			["bn_luna1", 0.0, 10.8, 0.0, 13.0], ["bn_luna2", 9.0, -9.0, 5.0, -5.0], ["bn_mica1", -9.2, 3.8, -7.4, 1.8], ["bn_mica2", -13.6, -1.4, -16.0, -1.4],
+			["bn_nico1", 8.6, 5.6, 7.4, 7.2], ["bn_nico2", 12.8, -1.4, 15.0, -1.4],
+			["bn_mesa1", -1.4, 4.3, -1.0, 6.2], ["bn_mesa2", 1.2, 4.3, 0.8, 6.2], ["bn_mesa3", -1.4, 8.1, -1.0, 6.2], ["bn_mesa4", 1.2, 8.1, 0.8, 6.2],
+			["bn_mesa5", -3.2, 6.2, -1.0, 6.2], ["bn_olla", 4.6, 7.8, 4.0, 6.2], ["bn_pozo", 6.4, -2.6, 8.6, -2.6], ["bn_tina", -1.8, -3.2, 0.0, 0.0], ["bn_camino", 0.6, 17.4, 0.6, 24.0]]:
+		_punto(q[0], q[1], q[2], Vector2(q[3], q[4]))
+	_vecino("adela", -5.6, -10.9)
+	_vecino("leon", 6.6, -6.2)
+	_vecino("luna", 0.0, 10.8)
+	_vecino("mica", -9.2, 3.8)
+	_vecino("nico", 8.6, 5.6)
 	zona_mision("bn_aldea", "El Batán de la Niebla", 22)
 
 func bn_aguja() -> void:
-	giro = 0.0
-	_galpon_bn(0,-9,PI)
-	for lado in [-1,1]:
-		_telar_bn(lado*8,-7,3.4,3.6)
-		_viga_bn(lado*7,-3,0.51,Vector3(3.7,1.05,1.55),"madera_tabla")
-	inscripcion("letrero", 3, 2, "Casa de los Remiendos", "Se zurcen puños, codos y recuerdos de infancia.")
-	manada("bn_alfiletero_erizo", ["alfiletero_erizo"], 1, -6, 7, 3)
-	manada("bn_bobina_mellada", ["bobina_mellada"], 1, 7, 5, 3)
-	manada("bn_costurero_flaco", ["costurero_flaco"], 1, 10, 0, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("accion_bn_zurcido", "accion_bn_zurcido", "herramientas", "Sacá la aguja de hueso", -6, -1, "La aguja tiene un ojo grande como una avellana.")
+	giro = PI * 0.5
+	# El primer abrigo de Nico, el que salió grande de verdad: el cuerpo hace de carpa y las mangas, de túnel.
+	var abrigo := Node3D.new()
+	for lado: float in [-1.0, 1.0]:
+		var pano := Node3D.new()
+		pano.position.y = 4.1
+		pano.rotation.x = lado * 0.45
+		pano.add_child(kit.solid(Vector3(6.0, 4.9, 0.16), Vector3(0, -4.9, 0)), true)
+		pano.add_child(_tenir_bn(kit.box(Vector3(6.0, 4.9, 0.16), "tela", Vector3(0, -4.9, 0)), "fieltro_pardo"), true)
+		for i in 3:
+			pano.add_child(_tenir_bn(kit.box(Vector3(0.9, 0.7, 0.24), "tela", Vector3(-1.8 + i * 1.7, -1.6 - i * 0.9, 0)), ["fieltro_verde", "fieltro_rojo", "arpillera"][i]), true)
+			var boton := kit.cylinder(0.24, 0.24, 0.36, "bronce", Vector3(0.4, -1.0 - i * 1.1, -0.18), 14)
+			boton.rotation.x = PI * 0.5
+			pano.add_child(boton, true)
+		abrigo.add_child(pano, true)
+		for pared: float in [-1.0, 1.0]:
+			abrigo.add_child(kit.solid(Vector3(4.6, 2.4, 0.18), Vector3(lado * 5.0, -0.6, pared * 1.0)), true)
+			abrigo.add_child(_tenir_bn(kit.box(Vector3(4.6, 2.4, 0.18), "tela", Vector3(lado * 5.0, -0.6, pared * 1.0)), "fieltro_pardo"), true)
+			abrigo.add_child(_tenir_bn(kit.box(Vector3(0.7, 2.5, 0.3), "tela", Vector3(lado * 7.1, -0.6, pared * 1.05)), "fieltro_rojo"), true)
+		abrigo.add_child(kit.solid(Vector3(4.6, 0.18, 2.2), Vector3(lado * 5.0, 1.8, 0)), true)
+		abrigo.add_child(_tenir_bn(kit.box(Vector3(4.6, 0.18, 2.2), "tela", Vector3(lado * 5.0, 1.8, 0)), "fieltro_pardo"), true)
+		abrigo.add_child(_tenir_bn(kit.box(Vector3(0.7, 0.3, 2.4), "tela", Vector3(lado * 7.1, 1.8, 0)), "fieltro_rojo"), true)
+	abrigo.add_child(_tenir_bn(kit.box(Vector3(6.2, 0.3, 0.5), "tela", Vector3(0, 3.95, 0)), "fieltro_rojo"), true)
+	_armazon_ao(abrigo, -3.0, -3.4, 0.25)
+	_sin_pasto(-3.0, -3.4, 5.0)
+	_galpon_bn(9.6, -9.4, PI * 0.8)
+	_telar_bn(-11.4, 8.4, 3.4, 3.6, 2.2, "arpillera")
+	_telar_bn(12.8, 4.4, 3.4, 3.6, -PI * 0.5, "fieltro_verde")
+	_viga_bn(1.8, 4.2, 0.3, Vector3(3.7, 1.5, 1.55), "madera_tabla")
+	pon("libros", 1.0, 4.2, 0.6, 1.0, 1.05)
+	pon("maniqui_base", 5.2, 1.4)
+	pon("maniqui_poste", 5.2, 1.4, 0.0, 1.4)
+	var estante := _dentro_ao(9.6, -9.4, PI * 0.8, -2.55, 0.0)
+	pon("estanteria", estante.x, estante.y, PI * 1.3)
+	farol(4.8, 6.6)
+	brillo(-3.0, -3.4, 1.8, 1.8, 8, Color("ffcf8a"))
+	brillo(9.6, -9.4, 2.2, 1.4, 7)
+	inscripcion("letrero", -1.6, 7.4, "Casa de los Remiendos", "Se zurcen puños, codos y recuerdos de infancia.")
+	manada("bn_alfiletero_erizo", ["alfiletero_erizo"], 4, 6.4, 11.2, 4.0)
+	manada("bn_bobina_mellada", ["bobina_mellada", "costurero_flaco"], 4, 2.6, -11.6, 3.0)
+	manada("bn_costurero_flaco", ["costurero_flaco"], 2, -8.6, -12.2, 3.0)
+	cofre(premio(2), -7.6, -2.2, 0.25 + PI * 0.5)
+	marca("accion_bn_zurcido", "accion_bn_zurcido", "herramientas", "Sacá la aguja de hueso", -3.0, -3.4, "La aguja tiene un ojo grande como una avellana.")
 	zona_mision("bn_aguja", "Casa de los Remiendos", 17)
 
 func bn_secado() -> void:
-	giro = 0.0
+	giro = -2.4
+	# Calles de sábanas. El viento las cambia de lugar, así que nadie sabe del todo qué hay a la vuelta.
 	for i in 6:
-		var bx := i*3-7.5
-		marjal("pilote",bx,-7,0,Vector3(1,4,1))
-		if i<5:
-			_viga_bn(bx+1.5,-7,2.31,Vector3(2.72,2.2+0.5*sin(i),0.078),"tela",0.12*sin(i))
-	_viga_bn(0,-7,3.57,Vector3(15.6,0.075,0.08),"cuero")
-	inscripcion("letrero", 3, 2, "Tendederos del Sur", "Prohibido secar penas junto a ropa de bebé.")
-	manada("bn_golondrina_nudo", ["golondrina_nudo"], 1, -6, 7, 3)
-	manada("bn_sabanon", ["sabanon"], 1, 7, 5, 3)
-	manada("bn_sombrero_fieltro", ["sombrero_fieltro"], 1, 10, 0, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("bn_ventana", "bn_ventana", "herramientas", "Coser el marco", 0, -5, "Una cara diminuta asoma por la ventana y sonríe.")
+		var bx := i * 3 - 7.5
+		marjal("pilote", bx, -7, 0, Vector3(1, 4.4, 1), -0.4)
+		if i < 5:
+			_viga_bn(bx + 1.5, -7, 2.31, Vector3(2.72, 2.2 + 0.5 * sin(i), 0.078), "tela", 0.12 * sin(i))
+	_viga_bn(0, -7, 3.57, Vector3(15.6, 0.075, 0.08), "cuero")
+	_tendal_bn(-6.2, -1.6, 4, 0.2, ["sabana", "sabana", "fieltro_gris"])
+	_tendal_bn(6.6, 0.4, 4, -0.15, ["fieltro_rosa", "sabana", "sabana"])
+	_tendal_bn(-2.0, 6.2, 5, 0.05, ["sabana", "fieltro_crudo"], 3.3)
+	_tendal_bn(10.8, 8.4, 2, 1.2, ["luto"], 3.3) # las penas, aparte, como pide el cartel
+	for x_: float in [-13.4, -8.4]:
+		marjal("pilote", x_, 9.6, 0, Vector3(1, 2.0, 1), -0.2)
+	banderines(Vector3(-13.4, 1.75, 9.6), Vector3(-8.4, 1.75, 9.6), 8) # la ropa de bebé
+	var marco := Node3D.new() # el bastidor donde Nico estira los bolsillos
+	for lado: float in [-1.0, 1.0]:
+		marco.add_child(kit.block(Vector3(0.18, 3.2, 0.18), "madera_viga", Vector3(lado * 0.95, -0.7, 0)), true)
+	for h: float in [0.7, 2.3]:
+		marco.add_child(kit.box(Vector3(2.1, 0.16, 0.16), "madera_viga", Vector3(0, h, 0)), true)
+	for q: Array in [[-0.62, 0.86, 0.5, 1.44], [0.62, 0.86, 0.5, 1.44], [0.0, 0.86, 0.74, 0.42], [0.0, 1.86, 0.74, 0.44]]:
+		marco.add_child(_tenir_bn(kit.box(Vector3(q[2], q[3], 0.05), "tela", Vector3(q[0], q[1], 0)), "fieltro_pardo"), true)
+	_armazon_ao(marco, 1.6, -12.4)
+	pon("costal", -4.4, -9.6, 0.4)
+	pon("barril", 8.8, -9.4)
+	farol(1.4, 2.6)
+	brillo(1.6, -11.6, 2.2, 1.6, 6, Color("ffcf8a"))
+	brillo(-6.2, 2.0, 2.6, 1.6, 9)
+	inscripcion("letrero", 3.0, 10.6, "Tendederos del Sur", "Prohibido secar penas junto a ropa de bebé.")
+	manada("bn_golondrina_nudo", ["golondrina_nudo"], 4, 0.6, -3.6, 4.0)
+	manada("bn_sabanon", ["sabanon", "sombrero_fieltro"], 2, 11.6, 3.4, 2.5)
+	manada("bn_sombrero_fieltro", ["sombrero_fieltro"], 3, -8.0, 3.0, 3.0)
+	manada("bn_calle_del_fondo", ["sabanon", "golondrina_nudo"], 2, -10.4, -10.4, 3.0)
+	cofre(premio(2), 13.6, -5.0, -1.2)
+	marca("bn_tendido_1", "bn_tendido", "estandarte", "Colgar el paño", -1.4, -1.2, "El paño toma aire. Por un momento parece una vela.")
+	marca("bn_tendido_2", "bn_tendido", "estandarte", "Colgar el paño", 5.4, 5.0, "Un pájaro de cordel se posa, elige el azul y se va.")
+	marca("bn_tendido_3", "bn_tendido", "estandarte", "Colgar el paño", -11.6, 1.2, "Gotea. Donde cae la gota el pasto queda de tarde.")
+	marca("bn_ventana", "bn_ventana", "herramientas", "Coser el marco", 1.6, -10.8, "Una cara diminuta asoma por la ventana y sonríe.")
 	zona_mision("bn_secado", "Tendederos del Sur", 17)
 
 func bn_nombre() -> void:
-	giro = 0.0
-	_galpon_bn(-6,-8,PI)
-	for i in 6:
-		_viga_bn(3+i%3*2,-6-floori(i/3.0)*2.5,0.79,Vector3(1.7,1.61,1.85),"paja")
-		_viga_bn(3+i%3*2,-6-floori(i/3.0)*2.5,0.79,Vector3(0.19,1.69,1.92),"cuero")
-	inscripcion("letrero", 3, 2, "Depósito de Estopa", "Si le falta un nombre al fardo buscá adentro.")
-	manada("bn_estopa_blanda", ["estopa_blanda"], 1, -6, 7, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("bn_lista", "bn_lista", "herramientas", "Leer la lista de Adela", 2, -4, "Doce ovejas. La decimotercera línea es una fecha de entierro.")
+	giro = 2.8
+	# Los fardos cierran el paso en caracol: para llegar al libro hay que pasar por delante de todos los nombres.
+	_galpon_bn(-6, -8, PI)
+	pon("libros", -6.8, -9.8, 0.4, 1.0, 0.88)
+	pon("estanteria", -8.4, -7.6, PI * 0.5)
+	for q: Array in [[2.6, -9.4, 0.0, 3], [9.6, -5.4, PI * 0.5, 3], [7.2, 2.4, -0.35, 2], [0.2, 2.2, 0.2, 2], [-10.6, 1.6, PI * 0.5, 2], [12.6, 6.4, 1.1, 1]]:
+		_fardos_bn(q[0], q[1], q[2], q[3])
+	pon("heno", 3.6, -2.6, 0.8) # un fardo abierto a los apurones: alguien buscaba el suyo
+	pon("heno", 5.0, -3.6, -0.4, 0.8)
+	pon("carro", -4.6, 7.0, 0.5)
+	pon("malacate", 5.4, -11.8, 0.3)
+	marjal("hongos", -13.0, 6.0, 0.7)
+	farol(-2.2, -4.0)
+	brillo(-6, -8, 2.2, 1.6, 7)
+	brillo(5.0, -4.6, 2.2, 1.4, 8)
+	inscripcion("letrero", -0.8, -4.6, "Depósito de Estopa", "Si le falta un nombre al fardo buscá adentro.")
+	manada("bn_estopa_blanda", ["estopa_blanda"], 4, 4.4, -5.6, 3.0)
+	manada("bn_estopa_del_patio", ["estopa_blanda", "bobina_mellada"], 2, 9.6, 9.8, 3.0)
+	manada("bn_agujas_perdidas", ["alfiletero_erizo", "tijereta_lana"], 3, -4.4, 12.0, 4.0)
+	cofre(premio(2), 11.8, -9.8, -0.6)
+	marca("bn_lista", "bn_lista", "lista", "Leer la lista de Adela", -4.8, -7.8, "Doce ovejas. La decimotercera línea es una fecha de entierro.")
 	zona_mision("bn_nombre", "Depósito de Estopa", 17)
 
 func bn_trama() -> void:
-	giro = 0.0
+	giro = 2.36
+	# Tres telares en ronda tejen entre todos una sola tela. Los hilos cruzan por arriba y se juntan en el poste.
+	_viga_bn(0, 0, 1.9, Vector3(0.4, 5.8, 0.4))
 	for i in 3:
-		_telar_bn(i*6-6,-8,4,3.3+i*0.41)
-	_viga_bn(0,-4.8,0.54,Vector3(9,1.07,1.12),"madera_tabla")
-	inscripcion("letrero", 3, 2, "Patio de las Lanzaderas", "Aceitar con agua de niebla y hacer pasar la punta por la izquierda.")
-	manada("bn_huso_espiral", ["huso_espiral"], 1, -6, 7, 3)
-	manada("bn_lanzadera_rota", ["lanzadera_rota"], 1, 7, 5, 3)
-	cofre(premio(2), -2, 1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("bn_lanzadera", "bn_lanzadera", "herramientas", "Tomar la lanzadera", 1, -3, "El hilo tira hacia el telar mayor.")
+		var a := TAU * i / 3 + 0.5
+		var alto := 3.3 + i * 0.41
+		_telar_bn(cos(a) * 9.4, sin(a) * 9.4, 4.4, alto, -a - PI * 0.5, ["fieltro_rojo", "fieltro_verde", "fieltro_azul"][i])
+		for k: float in [-1.0, 0.0, 1.0]:
+			_hilo_bn(Vector3(0, 4.7, 0), Vector3(cos(a) * 9.4 - sin(a) * k * 1.8, alto - 0.1, sin(a) * 9.4 + cos(a) * k * 1.8), ["hilo_rojo", "hilo", "hilo_azul"][i])
+	for q: Array in [[2.2, 0.6, 0.45, "hilo_rojo"], [-1.4, 1.9, 0.4, "hilo_azul"], [-1.8, -1.6, 0.5, "hilo"]]:
+		_ovillo_bn(q[0], q[1], q[2], q[3])
+	_viga_bn(-11.6, -5.6, 0.3, Vector3(1.12, 1.5, 6.0), "madera_tabla")
+	pon("silla", -9.8, -4.4, -PI * 0.5)
+	pon("silla", -9.8, -7.0, -PI * 0.5)
+	pon("barril", 5.0, -10.8)
+	pon("rueda", -13.2, 2.6, 0.9)
+	farol(6.4, -3.2)
+	farol(-6.0, -9.8)
+	brillo(0, 0, 3.4, 2.0, 10, Color("bcffef"))
+	inscripcion("letrero", -9.6, 0.4, "Patio de las Lanzaderas", "Aceitar con agua de niebla y hacer pasar la punta por la izquierda.")
+	manada("bn_huso_espiral", ["huso_espiral"], 3, 3.6, -7.0, 3.5)
+	manada("bn_lanzadera_rota", ["lanzadera_rota"], 4, 1.6, 6.4, 4.0)
+	manada("bn_trama_cruzada", ["huso_espiral", "lanzadera_rota"], 2, 13.4, -3.4, 2.5)
+	cofre(premio(2), -5.6, 13.0, 2.6)
+	recurso("esencia", 12.0, 9.6)
+	marca("bn_lanzadera", "bn_lanzadera", "engranaje", "Tomar la lanzadera", 0.9, -1.1, "El hilo tira hacia el telar mayor.")
 	zona_mision("bn_trama", "Patio de las Lanzaderas", 17)
 
 # Las bocas del acuífero comparten el mecanismo que convierte agua en tiempo.

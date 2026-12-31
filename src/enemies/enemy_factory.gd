@@ -60,6 +60,9 @@ const SIZES := {
 	"abeja_cobre": [0.45, 1.95], "azadon_fugitivo": [0.42, 2.1], "barrilete_nimbo": [0.55, 2.6], "caldera_rocio": [0.75, 2.1], "comadreja_vid": [0.5, 1.1], "cucharon_cielo": [0.45, 2.35], "espantacielo": [0.6, 2.55],
 	"espiga_granizo": [0.4, 2.35], "granero_errante": [1.0, 2.7], "lima_rodante": [0.6, 1.1], "nube_semilla": [0.4, 1.8], "oruga_siete": [0.6, 1.5], "pararrayos_tuerto": [0.5, 2.75], "pistilo_electrico": [0.55, 1.65],
 	"poste_raices": [0.65, 2.65], "rabanito_rayo": [0.4, 1.4], "racimo_ojo": [0.6, 1.35], "regadera_noche": [0.6, 1.45], "taza_tempestad": [0.52, 1.75], "veleta_loca": [0.55, 2.05],
+	"alfiletero_erizo": [0.52, 1.1], "bobina_mellada": [0.62, 1.36], "cordero_vaho": [0.38, 1.2], "costurero_flaco": [0.42, 1.75], "devanadora_madre": [0.55, 2.25], "esquila_larga": [0.4, 2.25], "estopa_blanda": [0.55, 1.05],
+	"golondrina_nudo": [0.5, 1.76], "huso_espiral": [0.45, 2.25], "lanzadera_rota": [0.5, 0.98], "lavandera_agua": [0.48, 1.8], "leva_de_molino": [0.55, 2.1], "manton_viuda": [0.6, 1.95], "mazo_tierno": [0.58, 1.45],
+	"ovillo_fatuo": [0.48, 1.3], "rata_jabon": [0.32, 0.75], "sabanon": [0.62, 2.05], "sapo_azulete": [0.58, 1.05], "sombrero_fieltro": [0.6, 1.2], "tijereta_lana": [0.45, 1.4],
 }
 const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
 

@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="bn_azul_llegar"]
 script = ExtResource("2_paso")
 id = &"llegar"
-text = "Buscá el lugar llamado Lavadero Azul"
+text = "Buscá el Lavadero Azul"
 type = &"reach"
 target = &"bn_lavadero"
 marker = &"bn_lavadero"
@@ -14,15 +14,25 @@ marker = &"bn_lavadero"
 [sub_resource type="Resource" id="bn_azul_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Lavandera de agua»"
+text = "Sacá a las lavanderas de las cubas"
 type = &"kill"
 target = &"lavandera_agua"
+count = 2
+marker = &"bn_lavadero"
+
+[sub_resource type="Resource" id="bn_azul_anil"]
+script = ExtResource("2_paso")
+id = &"anil"
+text = "Juntá terrones de añil"
+type = &"interact"
+target = &"bn_anil"
+count = 4
 marker = &"bn_lavadero"
 
 [sub_resource type="Resource" id="bn_azul_oficio"]
 script = ExtResource("2_paso")
 id = &"oficio"
-text = "Recogé una muestra del baño claro"
+text = "Pasá el paño por el baño claro"
 type = &"interact"
 target = &"accion_bn_azul"
 marker = &"bn_lavadero"
@@ -35,10 +45,19 @@ type = &"interact"
 target = &"bn_oscuro"
 marker = &"bn_lavadero"
 
+[sub_resource type="Resource" id="bn_azul_tender"]
+script = ExtResource("2_paso")
+id = &"tender"
+text = "Colgá el paño en los Tendederos del Sur"
+type = &"interact"
+target = &"bn_tendido"
+count = 3
+marker = &"bn_secado"
+
 [sub_resource type="Resource" id="bn_azul_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Mica"
+text = "Llevale el paño a Mica"
 type = &"interact"
 target = &"charla_bn_mica"
 marker = &"mica"
@@ -49,9 +68,9 @@ act = 1
 giver = &"mica"
 region = &"marjal"
 level = 19
-steps = Array[ExtResource("2_paso")]([SubResource("bn_azul_llegar"), SubResource("bn_azul_guardia"), SubResource("bn_azul_oficio"), SubResource("bn_azul_oscuro"), SubResource("bn_azul_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("bn_azul_llegar"), SubResource("bn_azul_guardia"), SubResource("bn_azul_anil"), SubResource("bn_azul_oficio"), SubResource("bn_azul_oscuro"), SubResource("bn_azul_tender"), SubResource("bn_azul_volver")])
 rewards = {"xp": 950, "resources": {"oro": 79}}
 prerequisites = Array[StringName]([])
 id = &"bn_azul"
 display_name = "El azul de la tarde"
-description = "En el lavadero del oeste la lavandera se adueñó de las cubas. Recuperalas y mezclá el baño claro con la última gota del oscuro."
+description = "La hija de Mica se va de viaje y se lleva un paño del color de la tarde en que nació. Falta un cuarto de hora de azul, y las cubas del lavadero tienen dueñas nuevas."

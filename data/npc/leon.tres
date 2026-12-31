@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"marjal"
 dialogue = &"dlg_leon"
 scene_path = "res://assets/models/chars/aldeano.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "bn_leon1"}, {"anim": "idle", "hour": 10, "point": "bn_leon2"}, {"anim": "idle", "hour": 16, "point": "bn_leon1"}, {"anim": "idle", "hour": 22, "point": "bn_leon2"}])
-greetings = {1: ["A esta hora el molino debería estar callado. Contá los golpes."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "bn_leon1"}, {"anim": "idle", "hour": 11, "point": "bn_leon2"}, {"anim": "sit", "hour": 13, "point": "bn_mesa2"}, {"anim": "work", "hour": 15, "point": "bn_leon1"}, {"anim": "idle", "hour": 19, "point": "bn_olla"}, {"anim": "sit", "hour": 21, "point": "bn_mesa2"}])
+greetings = {
+1: ["Cuarenta y uno… cuarenta y dos. ¿Ves? Siempre dos de más.", "Hablame entre golpe y golpe."],
+50: ["Tu nombre lo tengo anotado en la viga. Por si acaso."],
+"extra": [{"conditions": [{"type": "flag", "id": "memorias_sueltas", "value": true}], "lines": ["Escuchá qué lindo. Nada.", "Mateo te manda saludos. ¡Mateo!"]}]
+}
 aspecto = {
 &"barba": &"barba_corta",
 &"canas": 0.2,

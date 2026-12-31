@@ -453,7 +453,7 @@ func test_batan_de_la_niebla() -> void:
 		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "escena propia")
 		for ataque: Dictionary in ficha.attacks:
 			eq(ataque.shape, &"recuerdo", "habilidad propia")
-			maniobras[str(ataque.tejido)] = true
+			maniobras[ataque.fx] = true
 	eq(maniobras.size(), 40, "planes de ataque distintos")
 	_vecinos_y_misiones(found, ["adela", "leon", "luna", "mica", "nico"],
 		[&"bn_lana", &"bn_mazos", &"bn_memoria", &"bn_azul", &"bn_zurcido"])

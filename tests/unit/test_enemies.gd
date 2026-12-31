@@ -237,3 +237,22 @@ func test_huerta_specials() -> void:
 			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
 			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
 	eq(usados.size(), 40, "golpes sin repetir")
+
+## El Batán de la Niebla: veinte cuerpos distintos y cuarenta recuerdos distintos, dos por especie.
+func test_batan_specials() -> void:
+	var usados := {}
+	for id: StringName in [&"cordero_vaho", &"esquila_larga", &"tijereta_lana", &"mazo_tierno", &"leva_de_molino",
+			&"rata_jabon", &"manton_viuda", &"devanadora_madre", &"ovillo_fatuo", &"lavandera_agua",
+			&"sapo_azulete", &"alfiletero_erizo", &"bobina_mellada", &"costurero_flaco", &"golondrina_nudo",
+			&"sabanon", &"sombrero_fieltro", &"estopa_blanda", &"huso_espiral", &"lanzadera_rota"]:
+		var e := EnemyFactory.spawn(id, 17, Vector3.ZERO, {"parent": tree.root})
+		_nodes.append(e)
+		ok(e.model != null, "cuerpo " + id)
+		ok(e.model.find_children("*", "AnimationPlayer", true, false).size() > 0, "animado " + id)
+		var special: Array = e.def.attacks.filter(func(a: Dictionary) -> bool: return a.shape == &"recuerdo")
+		eq(special.size(), 2, "golpes propios " + id)
+		for a: Dictionary in special:
+			usados[a.fx] = true
+			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
+			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
+	eq(usados.size(), 40, "golpes sin repetir")

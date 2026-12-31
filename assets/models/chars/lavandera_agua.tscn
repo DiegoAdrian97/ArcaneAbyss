@@ -1,26 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/batan/fieltro.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/batan/fieltro.gd" id="1_cuerpo"]
 
 [node name="lavandera_agua" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"lavandera_agua"
-nivel = 1.02
-tension = 1.95
-fibras = Array[Dictionary]([
-{"padre":"trama", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.37, 0.25, 1.32, 7], "mat":"niebla"},
-{"padre":"cabo_a", "pos":Vector3(-0.390,0.000,0.000), "rot":Vector3(0,0,-17), "forma":"caja", "tam":[0.26, 0.77, 0.23], "mat":"tinte"},
-{"padre":"cabo_b", "pos":Vector3(0.390,0.000,0.000), "rot":Vector3(0,0,17), "forma":"caja", "tam":[0.26, 0.77, 0.23], "mat":"tinte"},
-{"padre":"cabo_a", "pos":Vector3(-0.560,-0.260,-0.320), "rot":Vector3(24,0,0), "forma":"caja", "tam":[0.18, 0.19, 0.79], "mat":"junco"},
-{"padre":"cabo_b", "pos":Vector3(0.560,-0.260,-0.320), "rot":Vector3(24,0,0), "forma":"caja", "tam":[0.18, 0.19, 0.79], "mat":"junco"},
-{"padre":"trama", "pos":Vector3(0.000,0.650,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.26520000000000005, 0.34], "mat":"lana"},
-{"padre":"trama", "pos":Vector3(0.000,0.580,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.22], "mat":"tinte"},
-{"padre":"trama", "pos":Vector3(0.000,0.000,-0.430), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.078], "mat":"fuego"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 1.02, -0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 1.02, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

@@ -1,26 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/batan/fieltro.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/batan/fieltro.gd" id="1_cuerpo"]
 
 [node name="sabanon" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"sabanon"
-nivel = 0.61
-tension = 2.26
-fibras = Array[Dictionary]([
-{"padre":"trama", "pos":Vector3(0.000,-0.220,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.37], "mat":"niebla"},
-{"padre":"trama", "pos":Vector3(0.000,-0.010,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.303], "mat":"pardo"},
-{"padre":"trama", "pos":Vector3(0.000,0.200,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.236], "mat":"niebla"},
-{"padre":"cabo_a", "pos":Vector3(-0.270,-0.230,0.000), "rot":Vector3(0,0,-28), "forma":"prisma", "tam":[0.24, 0.51, 0.26], "mat":"tinte"},
-{"padre":"cabo_b", "pos":Vector3(0.270,-0.230,0.000), "rot":Vector3(0,0,28), "forma":"prisma", "tam":[0.24, 0.51, 0.26], "mat":"tinte"},
-{"padre":"cabo_a", "pos":Vector3(-0.120,0.330,-0.180), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.066], "mat":"verde"},
-{"padre":"cabo_b", "pos":Vector3(0.120,0.330,-0.180), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.066], "mat":"verde"},
-{"padre":"trama", "pos":Vector3(0.000,0.000,-0.430), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.078], "mat":"fuego"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 0.61, -0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.48, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 0.61, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)

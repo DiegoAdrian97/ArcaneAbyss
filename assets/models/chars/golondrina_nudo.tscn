@@ -1,31 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/batan/fieltro.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/batan/fieltro.gd" id="1_cuerpo"]
 
 [node name="golondrina_nudo" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"golondrina_nudo"
-nivel = 1.24
-tension = 2.21
-fibras = Array[Dictionary]([
-{"padre":"trama", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(90,0,0), "forma":"capsula", "tam":[0.15, 0.67], "mat":"tinte"},
-{"padre":"cabo_a", "pos":Vector3(-0.530,0.000,-0.240), "rot":Vector3(84,0,-21), "forma":"prisma", "tam":[0.97, 0.26, 0.05], "mat":"lana"},
-{"padre":"cabo_b", "pos":Vector3(0.530,0.000,-0.240), "rot":Vector3(84,0,21), "forma":"prisma", "tam":[0.97, 0.26, 0.05], "mat":"lana"},
-{"padre":"cabo_a", "pos":Vector3(-0.480,0.000,-0.120), "rot":Vector3(84,0,-21), "forma":"prisma", "tam":[0.87, 0.26, 0.05], "mat":"pardo"},
-{"padre":"cabo_b", "pos":Vector3(0.480,0.000,-0.120), "rot":Vector3(84,0,21), "forma":"prisma", "tam":[0.87, 0.26, 0.05], "mat":"pardo"},
-{"padre":"cabo_a", "pos":Vector3(-0.430,0.000,0.000), "rot":Vector3(84,0,-21), "forma":"prisma", "tam":[0.77, 0.26, 0.05], "mat":"lana"},
-{"padre":"cabo_b", "pos":Vector3(0.430,0.000,0.000), "rot":Vector3(84,0,21), "forma":"prisma", "tam":[0.77, 0.26, 0.05], "mat":"lana"},
-{"padre":"cabo_a", "pos":Vector3(-0.380,0.000,0.120), "rot":Vector3(84,0,-21), "forma":"prisma", "tam":[0.6699999999999999, 0.26, 0.05], "mat":"pardo"},
-{"padre":"cabo_b", "pos":Vector3(0.380,0.000,0.120), "rot":Vector3(84,0,21), "forma":"prisma", "tam":[0.6699999999999999, 0.26, 0.05], "mat":"pardo"},
-{"padre":"trama", "pos":Vector3(0.000,-0.150,-0.380), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.11699999999999999, 0.15], "mat":"hilo"},
-{"padre":"cabo_a", "pos":Vector3(-0.140,0.000,0.470), "rot":Vector3(103,0,0), "forma":"cono", "tam":[0.075, 0.008, 0.56, 8], "mat":"pardo"},
-{"padre":"cabo_b", "pos":Vector3(0.140,0.000,0.470), "rot":Vector3(103,0,0), "forma":"cono", "tam":[0.075, 0.008, 0.56, 8], "mat":"pardo"},
-{"padre":"trama", "pos":Vector3(0.000,0.000,-0.430), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.078], "mat":"verde"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 1.24, -0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.27, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 1.24, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)

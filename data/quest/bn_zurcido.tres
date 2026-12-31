@@ -3,20 +3,22 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
-[sub_resource type="Resource" id="bn_zurcido_llegar"]
-script = ExtResource("2_paso")
-id = &"llegar"
-text = "Buscá el lugar llamado Casa de los Remiendos"
-type = &"reach"
-target = &"bn_aguja"
-marker = &"bn_aguja"
-
 [sub_resource type="Resource" id="bn_zurcido_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Alfiletero erizo»"
+text = "Corré a los alfileteros de la Casa de los Remiendos"
 type = &"kill"
 target = &"alfiletero_erizo"
+count = 3
+marker = &"bn_aguja"
+
+[sub_resource type="Resource" id="bn_zurcido_botones"]
+script = ExtResource("2_paso")
+id = &"botones"
+text = "Recuperá los botones que guardan los costureros"
+type = &"kill"
+target = &"costurero_flaco"
+count = 2
 marker = &"bn_aguja"
 
 [sub_resource type="Resource" id="bn_zurcido_oficio"]
@@ -27,10 +29,26 @@ type = &"interact"
 target = &"accion_bn_zurcido"
 marker = &"bn_aguja"
 
+[sub_resource type="Resource" id="bn_zurcido_hebra"]
+script = ExtResource("2_paso")
+id = &"hebra"
+text = "Pedile a Luna una hebra que no tape"
+type = &"interact"
+target = &"charla_bn_hebra"
+marker = &"luna"
+
+[sub_resource type="Resource" id="bn_zurcido_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Llevá el bolsillo a los Tendederos del Sur"
+type = &"reach"
+target = &"bn_secado"
+marker = &"bn_secado"
+
 [sub_resource type="Resource" id="bn_zurcido_ventana"]
 script = ExtResource("2_paso")
 id = &"ventana"
-text = "Enmarcá el bolsillo en el tendedero"
+text = "Cosé el marco en el bastidor"
 type = &"interact"
 target = &"bn_ventana"
 marker = &"bn_secado"
@@ -49,9 +67,9 @@ act = 1
 giver = &"nico"
 region = &"marjal"
 level = 20
-steps = Array[ExtResource("2_paso")]([SubResource("bn_zurcido_llegar"), SubResource("bn_zurcido_guardia"), SubResource("bn_zurcido_oficio"), SubResource("bn_zurcido_ventana"), SubResource("bn_zurcido_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("bn_zurcido_guardia"), SubResource("bn_zurcido_botones"), SubResource("bn_zurcido_oficio"), SubResource("bn_zurcido_hebra"), SubResource("bn_zurcido_llegar"), SubResource("bn_zurcido_ventana"), SubResource("bn_zurcido_volver")])
 rewards = {"xp": 950, "resources": {"oro": 79}}
 prerequisites = Array[StringName]([])
 id = &"bn_zurcido"
 display_name = "Una ventana en el bolsillo"
-description = "En la casa de remiendos al este vencé al erizo y rescatá la aguja. En los tendederos al suroeste cosé un marco alrededor del agujero, sin cerrarlo."
+description = "El nieto de Nico mira la lluvia por el agujero de un bolsillo. No hay que cerrarlo: hay que ponerle marco, con aguja de hueso y una hebra que no tape la vista."

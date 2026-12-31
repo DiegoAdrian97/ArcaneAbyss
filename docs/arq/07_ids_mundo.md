@@ -346,26 +346,17 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 
 | ID | Tipo | (x,z) | Uso |
 |---|---|---|---|
-| `bn_esquila` | zona | (-984,303) | Majada del Norte · cordero_vaho, esquila_larga, tijereta_lana |
-| `bn_mazos` | zona | (-896,303) | Batán Viejo · mazo_tierno, leva_de_molino, rata_jabon |
-| `bn_palanca` | interacción | Batán Viejo | Cerrar el canal |
-| `bn_manta` | zona | (-810,303) | Telar Mayor · manton_viuda, devanadora_madre, ovillo_fatuo |
-| `bn_borde` | interacción | Telar Mayor | Abrir el orillo derecho |
-| `bn_lavadero` | zona | (-984,384) | Lavadero Azul · lavandera_agua, sapo_azulete |
-| `bn_oscuro` | interacción | Lavadero Azul | Agregar el último azul |
-| `bn_aldea` | zona | (-896,384) | El Batán de la Niebla ·  |
-| `adela` | vecino | El Batán de la Niebla | `bn_adela1`, `bn_adela2`, `bn_lana`, `accion_bn_lana`, `charla_bn_adela` |
-| `leon` | vecino | El Batán de la Niebla | `bn_leon1`, `bn_leon2`, `bn_mazos`, `accion_bn_mazos`, `charla_bn_leon` |
-| `luna` | vecino | El Batán de la Niebla | `bn_luna1`, `bn_luna2`, `bn_memoria`, `accion_bn_memoria`, `charla_bn_luna` |
-| `mica` | vecino | El Batán de la Niebla | `bn_mica1`, `bn_mica2`, `bn_azul`, `accion_bn_azul`, `charla_bn_mica` |
-| `nico` | vecino | El Batán de la Niebla | `bn_nico1`, `bn_nico2`, `bn_zurcido`, `accion_bn_zurcido`, `charla_bn_nico` |
-| `bn_aguja` | zona | (-810,384) | Casa de los Remiendos · alfiletero_erizo, bobina_mellada, costurero_flaco |
-| `bn_secado` | zona | (-984,470) | Tendederos del Sur · golondrina_nudo, sabanon, sombrero_fieltro |
-| `bn_ventana` | interacción | Tendederos del Sur | Coser el marco |
-| `bn_nombre` | zona | (-896,470) | Depósito de Estopa · estopa_blanda |
-| `bn_lista` | interacción | Depósito de Estopa | Leer la lista de Adela |
-| `bn_trama` | zona | (-810,470) | Patio de las Lanzaderas · huso_espiral, lanzadera_rota |
-| `bn_lanzadera` | interacción | Patio de las Lanzaderas | Tomar la lanzadera |
+| `bn_nombre` / `bn_lista` | zona / interact | (-896,470) | Depósito de Estopa, `bn_lana`; `estopa_blanda`, `bobina_mellada`, `alfiletero_erizo`, `tijereta_lana` |
+| `bn_esquila` / `bn_cencerro` / `accion_bn_lana` | zona / interact ×4 / ×1 | (-984,303) | Majada del Norte, `bn_lana`: 3 `cordero_vaho`; además `esquila_larga`, `tijereta_lana` |
+| `bn_mazos` / `bn_huella` / `accion_bn_mazos` / `bn_palanca` | zona / interact ×3 / ×1 / ×1 | (-896,303) | Batán Viejo, `bn_mazos`: 3 `mazo_tierno`, 2 `leva_de_molino`; además `rata_jabon` |
+| `bn_trama` / `bn_lanzadera` | zona / interact | (-810,470) | Patio de las Lanzaderas, `bn_memoria`; `huso_espiral`, `lanzadera_rota` |
+| `bn_manta` / `accion_bn_memoria` / `bn_borde` | zona / interact / interact | (-810,303) | Telar Mayor, `bn_memoria`: 2 `manton_viuda`, 1 `devanadora_madre`; además `ovillo_fatuo` |
+| `bn_lavadero` / `bn_anil` / `accion_bn_azul` / `bn_oscuro` | zona / interact ×4 / ×1 / ×1 | (-984,384) | Lavadero Azul, `bn_azul`: 2 `lavandera_agua`; además `sapo_azulete`, `rata_jabon` |
+| `bn_secado` / `bn_tendido` / `bn_ventana` | zona / interact ×3 / ×1 | (-984,470) | Tendederos del Sur, `bn_azul` y `bn_zurcido`; `golondrina_nudo`, `sabanon`, `sombrero_fieltro` |
+| `bn_aguja` / `accion_bn_zurcido` | zona / interact | (-810,384) | Casa de los Remiendos, `bn_zurcido`: 3 `alfiletero_erizo`, 2 `costurero_flaco`; además `bobina_mellada` |
+| `bn_aldea` | zona | (-896,384) | El Batán de la Niebla: cinco galpones, la tina de los ovillos y la mesa de todos |
+| `adela` `leon` `luna` `mica` `nico` | NPC | `bn_aldea` | dan `bn_lana`, `bn_mazos`, `bn_memoria`, `bn_azul`, `bn_zurcido` y las cierran con `charla_bn_<vecino>`; Adela, León y Mica dan su hilo en `bn_memoria` (`charla_bn_hilos`, marcas `bn_hilo_<vecino>`) y Luna la hebra en `bn_zurcido` (`charla_bn_hebra`). `bn_memoria` deja `memorias_sueltas` |
+| `bn_adela1` `bn_adela2` `bn_leon1` `bn_leon2` `bn_luna1` `bn_luna2` `bn_mica1` `bn_mica2` `bn_nico1` `bn_nico2` `bn_mesa1` `bn_mesa2` `bn_mesa3` `bn_mesa4` `bn_mesa5` `bn_olla` `bn_pozo` `bn_tina` `bn_camino` | spot de rutina | `bn_aldea` | |
 
 ## El Pozo de los Minutos (Desierto de Cristal)
 

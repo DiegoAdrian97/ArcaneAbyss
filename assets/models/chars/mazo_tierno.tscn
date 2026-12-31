@@ -1,25 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/batan/fieltro.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/batan/fieltro.gd" id="1_cuerpo"]
 
 [node name="mazo_tierno" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"mazo_tierno"
-nivel = 0.98
-tension = 1.64
-fibras = Array[Dictionary]([
-{"padre":"trama", "pos":Vector3(0.000,0.370,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[1.31, 0.53, 0.56], "mat":"lana"},
-{"padre":"trama", "pos":Vector3(0.000,-0.120,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.2, 1.47, 0.2], "mat":"junco"},
-{"padre":"cabo_a", "pos":Vector3(-0.560,0.370,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.11, 0.61, 0.64], "mat":"carda"},
-{"padre":"cabo_b", "pos":Vector3(0.560,0.370,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.11, 0.61, 0.64], "mat":"carda"},
-{"padre":"cabo_a", "pos":Vector3(-0.280,-0.570,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.17], "mat":"pardo"},
-{"padre":"cabo_b", "pos":Vector3(0.280,-0.570,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.17], "mat":"pardo"},
-{"padre":"trama", "pos":Vector3(0.000,0.000,-0.430), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.078], "mat":"fuego"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 0.98, -0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 0.98, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)

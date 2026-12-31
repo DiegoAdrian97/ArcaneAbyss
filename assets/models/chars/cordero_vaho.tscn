@@ -1,36 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/batan/fieltro.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/batan/fieltro.gd" id="1_cuerpo"]
 
 [node name="cordero_vaho" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"cordero_vaho"
-nivel = 0.67
-tension = 1.48
-fibras = Array[Dictionary]([
-{"padre":"cabo_a", "pos":Vector3(-0.160,0.040,-0.400), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"lana"},
-{"padre":"cabo_b", "pos":Vector3(0.160,0.040,-0.400), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"lana"},
-{"padre":"cabo_a", "pos":Vector3(-0.160,0.040,-0.190), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"lana"},
-{"padre":"cabo_b", "pos":Vector3(0.160,0.040,-0.190), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"lana"},
-{"padre":"cabo_a", "pos":Vector3(-0.160,0.040,0.020), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"lana"},
-{"padre":"cabo_b", "pos":Vector3(0.160,0.040,0.020), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"lana"},
-{"padre":"cabo_a", "pos":Vector3(-0.160,0.040,0.230), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"lana"},
-{"padre":"cabo_b", "pos":Vector3(0.160,0.040,0.230), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"lana"},
-{"padre":"cabo_a", "pos":Vector3(-0.160,0.040,0.440), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"lana"},
-{"padre":"cabo_b", "pos":Vector3(0.160,0.040,0.440), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"lana"},
-{"padre":"trama", "pos":Vector3(0.000,0.140,-0.610), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.22], "mat":"pardo"},
-{"padre":"cabo_a", "pos":Vector3(-0.200,-0.320,-0.260), "rot":Vector3(0,0,-4), "forma":"caja", "tam":[0.11, 0.53, 0.12], "mat":"junco"},
-{"padre":"cabo_b", "pos":Vector3(0.200,-0.320,-0.260), "rot":Vector3(0,0,4), "forma":"caja", "tam":[0.11, 0.53, 0.12], "mat":"junco"},
-{"padre":"cabo_a", "pos":Vector3(-0.200,-0.320,0.260), "rot":Vector3(0,0,-4), "forma":"caja", "tam":[0.11, 0.53, 0.12], "mat":"junco"},
-{"padre":"cabo_b", "pos":Vector3(0.200,-0.320,0.260), "rot":Vector3(0,0,4), "forma":"caja", "tam":[0.11, 0.53, 0.12], "mat":"junco"},
-{"padre":"cabo_a", "pos":Vector3(-0.250,0.230,-0.570), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.10920000000000002, 0.14], "mat":"niebla"},
-{"padre":"cabo_b", "pos":Vector3(0.250,0.230,-0.570), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.10920000000000002, 0.14], "mat":"niebla"},
-{"padre":"trama", "pos":Vector3(0.000,0.000,-0.430), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.078], "mat":"verde"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 0.67, -0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 0.67, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)

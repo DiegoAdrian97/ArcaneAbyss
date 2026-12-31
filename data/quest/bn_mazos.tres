@@ -6,17 +6,36 @@
 [sub_resource type="Resource" id="bn_mazos_llegar"]
 script = ExtResource("2_paso")
 id = &"llegar"
-text = "Buscá el lugar llamado Batán Viejo"
+text = "Buscá el Batán Viejo"
 type = &"reach"
 target = &"bn_mazos"
+marker = &"bn_mazos"
+
+[sub_resource type="Resource" id="bn_mazos_huellas"]
+script = ExtResource("2_paso")
+id = &"huellas"
+text = "Seguí las pisadas del mazo que falta"
+type = &"interact"
+target = &"bn_huella"
+count = 3
 marker = &"bn_mazos"
 
 [sub_resource type="Resource" id="bn_mazos_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Mazo tierno»"
+text = "Volteá a los mazos tiernos"
 type = &"kill"
 target = &"mazo_tierno"
+count = 3
+marker = &"bn_mazos"
+
+[sub_resource type="Resource" id="bn_mazos_levas"]
+script = ExtResource("2_paso")
+id = &"levas"
+text = "Frená a las levas que los empujan"
+type = &"kill"
+target = &"leva_de_molino"
+count = 2
 marker = &"bn_mazos"
 
 [sub_resource type="Resource" id="bn_mazos_oficio"]
@@ -30,7 +49,7 @@ marker = &"bn_mazos"
 [sub_resource type="Resource" id="bn_mazos_palanca"]
 script = ExtResource("2_paso")
 id = &"palanca"
-text = "Cerrá la toma del molino"
+text = "Cerrá el agua del otro lado del canal"
 type = &"interact"
 target = &"bn_palanca"
 marker = &"bn_mazos"
@@ -49,9 +68,9 @@ act = 1
 giver = &"leon"
 region = &"marjal"
 level = 17
-steps = Array[ExtResource("2_paso")]([SubResource("bn_mazos_llegar"), SubResource("bn_mazos_guardia"), SubResource("bn_mazos_oficio"), SubResource("bn_mazos_palanca"), SubResource("bn_mazos_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("bn_mazos_llegar"), SubResource("bn_mazos_huellas"), SubResource("bn_mazos_guardia"), SubResource("bn_mazos_levas"), SubResource("bn_mazos_oficio"), SubResource("bn_mazos_palanca"), SubResource("bn_mazos_volver")])
 rewards = {"xp": 950, "resources": {"oro": 79}}
 prerequisites = Array[StringName]([&"bn_lana"])
 id = &"bn_mazos"
 display_name = "Dos golpes de más"
-description = "En el batán viejo al norte hay un mazo que salió a caminar. Derribalo, calzá la cabeza de fieltro y cerrá el agua con la palanca del otro lado."
+description = "León le dio dos golpes de más a una manta y perdió el nombre de su hermano. En el batán viejo, un mazo salió a caminar y los otros siguen contando mal."
