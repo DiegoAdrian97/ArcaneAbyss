@@ -11,7 +11,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Valle de Ceniza | `valle` | 3 de 8 |
 | Ciudad de las Agujas | `ciudad` | 3 de 8 |
 | Marjal de los Ecos | `marjal` | 2 de 8 |
-| Cordillera de Cristal | `cordillera` | 2 de 8 |
+| Cordillera de Cristal | `cordillera` | 3 de 8 |
 | Desierto de Cristal | `desierto_cristal` | 3 de 8 |
 | Cumbres Eternas | `cumbres_eternas` | 2 de 8 |
 | Pantano de las Almas | `pantano_almas` | 3 de 8 |
@@ -19,7 +19,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Tierras Calcinadas | `calcinadas` | 3 de 8 |
 | Reino Sumergido | `sumergido` | 3 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 3 de 8 |
-| **Total** | | 29 de 88 |
+| **Total** | | 30 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -40,7 +40,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
-| La Cantera de los Violines | Cordillera de Cristal | (21, 16), (22, 16), (21, 17), (22, 17) x 1280…1792, z 768…1280 | Codex | 2026-12-31 13:36 |
 | Mañana Mejora | Cumbres Eternas | (19, 2), (20, 2), (19, 3), (20, 3) x 768…1280, z −2816…−2304 | Claude | 2026-12-31 13:16 |
 
 ## Hechas
@@ -78,6 +77,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | El Colmenar de las Viudas | Valle de Ceniza | 2026-12-31 | 06981097 | sectores (4, 9), (5, 9), (4, 10), (5, 10) x −3072…−2560, z −1024…−512, px 136…205, 307…375 |
 | La Imprenta del Revés | Ciudad de las Agujas | 2026-12-31 | eaa043b5 | sectores (12, 22), (13, 22), (12, 23), (13, 23) x −1024…−512, z 2304…2816, px 410…478, 751…819 |
 | El Faro de las Ballenas | Reino Sumergido | 2026-12-31 | e38901e7 | sectores (5, 24), (6, 24), (5, 25), (6, 25) x −2816…−2304, z 2816…3328, px 171…239, 819…887 |
+| La Cantera de los Violines | Cordillera de Cristal | 2026-12-31 | 2eade2e4 | sectores (21, 16), (22, 16), (21, 17), (22, 17) x 1280…1792, z 768…1280, px 717…785, 546…614 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -304,3 +304,11 @@ En el Reino Sumergido una boya imita a una ballena para atraer a sus crías al v
 
 - La cadena de tres misiones recorre la escucha, el afinador, la mesa de derrotas, la cordelería, la boya, el varadero y el almacén. Raúl busca la última carta de su padre y Ema recupera un botón que señala su casa.
 - Doce lugares en cuatro sectores. Veinte especies con escena, movimientos y dos ataques propios por criatura. Las ondas azules hieren en el cruce y las ámbar se anulan entre sí.
+
+## La Cantera de los Violines
+
+En la Cordillera de Cristal, la montaña copia el primer violín de Amalia hasta en los agujeros de carcoma. Roque descubre que los jornaleros del segundo turno son músicos muertos. Hilda sigue sosteniendo el arco para evitar que la orquesta tenga que tocar otra noche. Al final se puede escribir una pausa que les permita volver por voluntad propia o una doble barra que termine la obra.
+
+- Tres misiones encadenadas y dos secundarias. Óscar busca el color del barniz de su padre y Basilia recupera un dedal hecho a medida.
+- Doce lugares, entre ellos el frente de extracción, los secaderos, el torno, la prensa, el puente de cuerdas y el foso del Maestro Tallón.
+- Veinte criaturas con escenas propias y cuarenta ataques. Las cuerdas golpean con más fuerza en el centro. Las de resina pueden aumentar el daño del segundo golpe según lo que se estire la unión.
