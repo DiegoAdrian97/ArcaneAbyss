@@ -11,6 +11,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sector (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | Villa Callada | Cumbres Eternas | (17, 6) x 256…512, z −1792…−1536 | Claude | 2026-12-30 23:42 |
+| La Posta del Eco (ampliación) | Valle | (4, 5) | Codex | 2026-12-30 23:57 |
 
 ## Hechas
 
