@@ -12,6 +12,10 @@ func _run() -> void:
 	await SceneRouter.start_game(0)
 	await loaded()
 	buff()
+	# Las emboscadas y los jefes del mundo bajan del caballo a cualquiera: acá se miden los caminos.
+	World.current.continent.get_node(^"Ciclos").process_mode = Node.PROCESS_MODE_DISABLED
+	player.combatant.damaged.connect(func(hit: HitInfo, _r: HitResult) -> void:
+		print("GOLPE %s %s en %s" % [hit.source.get_path() if hit.source else "nadie", hit.tags, player.global_position.round()]))
 	for d: Node in get_tree().get_nodes_in_group(&"spawners"):
 		d.queue_free()
 	for e: Node in get_tree().get_nodes_in_group(&"enemies"):

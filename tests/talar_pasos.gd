@@ -24,7 +24,7 @@ func _run() -> void:
 		trunk = (t["xf"] as Transform3D).origin
 		if absf(trunk.x) > 210 or absf(trunk.z) > 210:
 			continue
-		var stand := trunk + Vector3(1.9, 0, 0.4)
+		var stand := trunk + Vector3(1.6, 0, 0.4) # con margen: en la ladera se desliza un poco
 		stand.y = World.current.level_root.call(&"height_at", stand.x, stand.z)
 		if absf(stand.y - trunk.y) > 0.8 or not enemies(&"", stand, 30.0).is_empty():
 			continue
@@ -35,7 +35,7 @@ func _run() -> void:
 		var wood := GameSession.resource(&"madera")
 		var swings := [] # a qué distancia salió cada golpe y cuántos llevaba el árbol
 		for i in 3:
-			if flat_dist(player.global_position, trunk) > 2.0: # la espada llega a 1,9 m
+			if flat_dist(player.global_position, trunk) > 1.8: # la espada llega a 1,9 m
 				await teleport(stand) # en la ladera se va deslizando entre golpe y golpe
 				await frames(10)
 			face(trunk + Vector3.UP * 1.3)

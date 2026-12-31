@@ -641,6 +641,16 @@ func clear_around(at: Vector3, radius: float) -> void:
 			await kill(e)
 
 
+## Portales y santuarios no se usan en pleno combate, y alguno puede llegar mientras se espera.
+func calm(radius: float) -> void:
+	for i in 900:
+		if not GameSession.in_combat:
+			break
+		if i % 60 == 59:
+			await clear_around(player.global_position, radius)
+		await frames(1)
+
+
 func pick_up(kind: StringName) -> void:
 	await frames(60)
 	for d: Node in World.current.drops.get_children():
@@ -817,12 +827,7 @@ func m4_m5() -> void:
 	await reach(Q, "cripta_fractura")
 	await clear_around(pos_of("cripta_portal"), 20.0)
 	await frames(400)
-	for i in 900: # el portal no se cruza en pleno combate, y alguno puede llegar mientras espera
-		if not GameSession.in_combat:
-			break
-		if i % 60 == 59:
-			await clear_around(player.global_position, 20.0)
-		await frames(1)
+	await calm(20.0)
 	await use(interactable("cripta_portal"), "entrar a la cripta")
 	var fighting := GameSession.in_combat
 	await frames(10)
@@ -843,12 +848,7 @@ func m4_m5() -> void:
 	var there := dungeon.room_at(rest.global_position)
 	await to_room(dungeon.room_at(rest.global_position))
 	await clear_around(rest.global_position, 7.0)
-	for i in 900:
-		if not GameSession.in_combat:
-			break
-		if i % 60 == 59: # algún invocado que nos siguió desde otra sala
-			await clear_around(player.global_position, 8.0)
-		await frames(1)
+	await calm(8.0) # algún invocado que nos siguió desde otra sala
 	if dungeon.room_at(player.global_position) != there: # persiguiendo a un enemigo el bot salta por la navmesh, que cruza las rejas cerradas
 		await teleport(room_center(there))
 	await use(rest, "santuario de la cripta")
@@ -929,10 +929,13 @@ func boss_fight() -> void:
 	check(dungeon.get("_seals").is_empty(), "la arena se abre al ganar")
 	await frames(400)
 	var portal := dungeon_node(func(n: Node) -> bool: return n is Portal) as Interactable
+	await calm(20.0)
 	await use(portal, "portal de salida")
+	var fighting := GameSession.in_combat
 	await frames(10)
 	await loaded()
-	check(World.current.level_root is Region and GameSession.world.region == &"valle", "de vuelta en el valle")
+	check(World.current.level_root is Region and GameSession.world.region == &"valle", "de vuelta en el valle", "en combate %s, región %s, portal en %s, cerca %s" % [fighting, GameSession.world.region,
+		portal.global_position if is_instance_valid(portal) else null, enemies(&"", player.global_position, 40.0).map(func(e: Enemy) -> String: return "%s %s a %.1f m" % [e.def.id, e.state, e.global_position.distance_to(player.global_position)])])
 	await talk(&"ysra", ["Sobre lo del bosque.", "El Custodio cayó.", "Voy a volver."], "m5 contar a Ysra")
 	await passed(Q, "informar")
 	check(QuestService.state(Q) == &"completada", "Acto I completo")

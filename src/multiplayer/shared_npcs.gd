@@ -145,8 +145,9 @@ func _receive(feature: String,action: String,data: Dictionary) -> void:
 
 func clear() -> void:
 	for state: Array in saved.values():
-		var n: Npc = state[0]
-		if is_instance_valid(n):
+		# Al cambiar de zona la anterior ya salió del mundo y espera a borrarse: no hay rutina que devolverle.
+		if is_instance_valid(state[0]) and (state[0] as Npc).is_inside_tree():
+			var n: Npc = state[0]
 			n.remove_meta("coop_remote")
 			n.remove_meta("coop_shadow")
 			n.global_transform = state[1]
