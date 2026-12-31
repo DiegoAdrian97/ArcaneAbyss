@@ -13,6 +13,7 @@ class_name EnemyDefinition
 extends Resource
 var id := &"lobo"
 var boss := false
+var display_name := "Lobo"
 FIXTURE
 cat > "$stage/enemy.gd" <<'FIXTURE'
 class_name Enemy

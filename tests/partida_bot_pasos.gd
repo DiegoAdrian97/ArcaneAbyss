@@ -67,7 +67,10 @@ func _foto_paso(nombre: String) -> void:
 		return
 	await RenderingServer.frame_post_draw
 	_fotos += 1
-	get_tree().root.get_texture().get_image().save_jpg(a[0].path_join("%02d_%s.jpg" % [_fotos, nombre]), 0.85)
+	var img := get_tree().root.get_texture().get_image()
+	if img == null: # driver dummy: no hay nada dibujado
+		return
+	img.save_jpg(a[0].path_join("%02d_%s.jpg" % [_fotos, nombre]), 0.85)
 
 
 func done_step(q: StringName, step: String) -> bool:
@@ -488,7 +491,8 @@ func flasks() -> void:
 	await use(table, "abrir los frascos")
 	var had := GameSession.character.runes.duplicate()
 	var loadout := GameSession.character.loadout.duplicate()
-	for n in SpellFactory.ELEMENTS.size():
+	var mine := TalentService.elements_of(GameSession.character.hero_class)
+	for n in mine.size():
 		var screen := UiManager._screen.find_child("probar", true, false) as Button
 		if n > 0:
 			(UiManager._screen.find_child("seguir", true, false) as Button).pressed.emit()
@@ -498,7 +502,7 @@ func flasks() -> void:
 		screen.pressed.emit()
 		await frames(5)
 		var element := table.lent
-		check(element == SpellFactory.ELEMENTS[n] and not UiManager.is_open(), "prestado: %s" % element)
+		check(element == mine[n] and not UiManager.is_open(), "prestado: %s" % element)
 		var dummy := interactable("muneco_practica")
 		await teleport(dummy.global_position + Vector3(-1.5, 0.2, -4.0))
 		for shot in 8:

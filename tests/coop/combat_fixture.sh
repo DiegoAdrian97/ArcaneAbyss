@@ -86,10 +86,66 @@ static func build(_a,b,_c,_d,_e)->SpellSpec:
 	s.form=b
 	return s
 static func shared_cooldown(_s):return 0.25
+const ELEMENTS=[&"fuego"]
+GD
+# Lo que party/combat/native_spells nombran y estas pruebas no ejercitan.
+printf 'static func valid(m: Variant) -> bool:\n\treturn m is Array and m.is_empty()\n' >"$stage/src/multiplayer/mount_mirror.gd"
+cat > "$stage/coop.gd" <<'GD'
+extends Node
+class Duel:
+	var pair:=[]
+	func fighting(_id)->bool:return false
+	func unit(_id)->Combatant:return null
+	func allowed(_a,_b)->bool:return false
+class Rescue:
+	var deadlines:={}
+var duel:=Duel.new()
+var rescue:=Rescue.new()
+var actors:={}
+GD
+cat > "$stage/caster.gd" <<'GD'
+class_name SpellCaster
+extends Node
+var combatant:Combatant
+GD
+cat > "$stage/body.gd" <<'GD'
+class_name PlayerBody
+extends Node3D
+func technique(_s):pass
+func swing(_a,_b):pass
+GD
+cat > "$stage/vfx.gd" <<'GD'
+class_name SpellVfx
+static func spark(_a):pass
+static func projectile(_s)->Node3D:return Node3D.new()
+GD
+cat > "$stage/ribbon.gd" <<'GD'
+class_name VfxRibbon
+extends Node3D
+func _init(_e=null,_o={}):pass
+func add(_a,_b,_c,_d):pass
+GD
+cat > "$stage/audio.gd" <<'GD'
+class_name AudioService
+static func play(_a,_b):pass
+GD
+cat > "$stage/meshes.gd" <<'GD'
+class_name ViewmodelMeshes
+static func arrow()->MeshInstance3D:return MeshInstance3D.new()
+GD
+cat > "$stage/util.gd" <<'GD'
+class_name MagicUtil
+static func sfx(_a,_b):pass
+GD
+cat > "$stage/item_def.gd" <<'GD'
+class_name ItemDefinition
+extends Resource
+var element:=&"fisico"
 GD
 cat >>"$stage/project.godot" <<'GD'
 GameSession="*res://session.gd"
 EventBus="*res://bus.gd"
 SceneRouter="*res://router.gd"
+Coop="*res://coop.gd"
 GD
 cp src/multiplayer/combat.gd "$stage/"

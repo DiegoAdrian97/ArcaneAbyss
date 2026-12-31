@@ -15,7 +15,7 @@ signal coop_ultimate(c,id,origin,dir)
 signal peer_gain(id,hp,mp)
 signal coop_visual(s,k,a,b,r)
 GD
-echo "func flag(_a,_b):return false" >>session.gd
+echo "func own_flag(_a,_b):return false" >>session.gd
 sed -i "/^class Kit:/a\\	static func path_for(_c)->String:return \\\"\\\"\\n	static func slug(_p):return _p" spells.gd
 echo "class_name Firma
 static func impacto(a,b,c):return false" >firma.gd
@@ -90,7 +90,6 @@ static func make(c,d,e,t):
 	h.amount=d
 	return h' >>hit.gd
 sed -i 's/_d,_e)/_d,_e=null)/' spells.gd
-echo 'const ELEMENTS=[&"fuego"]' >>spells.gd
 cat > caster.gd <<'GD'
 class_name SpellCaster
 extends Node
@@ -124,6 +123,7 @@ echo 'class_name SpellVfx
 class Art:
 	static func play(a,b,c,d,e):pass
 static func heal_burst(a):pass
+static func spark(a):pass
 static func salida(a,b,c):pass
 static func impact(a,b,c):pass
 static func explosion(a,b,c):pass

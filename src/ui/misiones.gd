@@ -612,9 +612,9 @@ static func reward_text(r: Dictionary) -> String:
 		if StringName(i) in LootService.GIFTS:
 			parts.append("equipo raro o pieza de conjunto (25 % desde nivel 4)")
 			continue
-		var d := Database.get_def(&"item", StringName(i)) as ItemDefinition
+		var d: Def = Database.get_def(&"item", StringName(i))
 		if d == null:
-			d = Database.get_def(&"legendary", StringName(i)) as Def
+			d = Database.get_def(&"legendary", StringName(i))
 		parts.append(d.display_name if d else String(i).capitalize())
 	for i: Variant in r.get("runes", []):
 		var d := Database.get_def(&"rune", StringName(i)) as RuneDefinition

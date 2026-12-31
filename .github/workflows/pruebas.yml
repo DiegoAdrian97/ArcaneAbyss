@@ -10,8 +10,35 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  GODOT_VERSION: 4.8-stable
+
 jobs:
+  # Importa una sola vez y deja .godot en la caché; la matriz la restaura y solo reimporta lo que cambió.
+  importar:
+    name: importar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: .godot
+          key: godot-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**') }}
+          restore-keys: godot-${{ env.GODOT_VERSION }}-
+      - name: Godot
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          base=Godot_v${GODOT_VERSION}_linux.x86_64
+          curl -fsSL --retry 3 -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/$base.zip
+          unzip -q /tmp/godot.zip -d /tmp && sudo install -m755 /tmp/$base /usr/local/bin/godot
+      - name: Importar
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: timeout 1800 godot --headless --path . --import > /tmp/import.log 2>&1 || { tail -40 /tmp/import.log; exit 1; }
+
   prueba:
+    needs: importar
     name: ${{ matrix.nombre }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -58,7 +85,6 @@ jobs:
           - { nombre: "manos: talar", cmd: "bash -o pipefail tools/gd manos -- talar" }
           - { nombre: "manos: veinte", cmd: "bash -o pipefail tools/gd manos -- veinte" }
     env:
-      GODOT_VERSION: 4.8-stable
       T: "4800"
       WS_DIR: /tmp/ws
     steps:
@@ -70,7 +96,7 @@ jobs:
           unzip -q /tmp/godot.zip -d /tmp && sudo install -m755 /tmp/$base /usr/local/bin/godot
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xauth >/dev/null
           npm install --silent --prefix /tmp/ws ws
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: .godot
           key: godot-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**') }}
