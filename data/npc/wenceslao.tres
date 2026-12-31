@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"ciudad"
+dialogue = &"dlg_wenceslao"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 8, "point": "parada_wenceslao1"}, {"anim": "idle", "hour": 11, "point": "parada_wenceslao3"}, {"anim": "sit", "hour": 13, "point": "parada_wenceslao2"}, {"anim": "work", "hour": 15, "point": "parada_wenceslao1"}, {"anim": "walk", "hour": 18, "point": "parada_wenceslao4"}, {"anim": "sit", "hour": 21, "point": "parada_wenceslao2"}])
+greetings = {
+1: ["No toques ese, que está fresco. Lo pinté hace once años, pero acá hay humedad.", "¿Tu nombre cómo se escribe? No me lo digas. Me dan ganas de tacharlo."],
+50: ["Te pinté una letra. Una sola, la primera. No quería apurarme."],
+"extra": [{"conditions": [{"type": "flag", "id": "parada_aca", "value": true}], "lines": ["Me pidieron un cartel que diga «Pan». Lo entregué y lo colgaron. Así nomás, sin asamblea.", "Ayer pasé el día sin tachar nada. Se me acalambró la mano igual."]}]
+}
+aspecto = {
+&"barba": &"barba_candado",
+&"canas": 0.2,
+&"cara": &"tupac",
+&"color": &"castano_oscuro",
+&"pelo": &"pelo_largo",
+&"sombrero": false
+}
+id = &"wenceslao"
+display_name = "Wenceslao, letrista"

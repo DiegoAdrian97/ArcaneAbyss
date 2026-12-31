@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"pavo_boletos"
+display_name = "Pavo de los boletos"
+description = "Abre la cola y son nueve boletos de ida. El de vuelta se lo pica al que pregunta."
+archetype = &"esbirro"
+base_hp = 150.0
+base_damage = 10.0
+base_xp = 62.0
+armor = 5.0
+resists = Dictionary[StringName, float]({&"arcano": 20.0, &"veneno": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/pavo_boletos.tscn"
+move_speed = 2.6
+run_speed = 6.0
+sight_range = 20.0
+sight_angle = 240.0
+hearing_range = 14.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 14.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"ciudad"])
+loot_table = &"arq_esbirro"
+attacks = Array[Dictionary]([{"id": &"cinco_agujeritos", "anim": &"attack_a", "kind": &"melee", "shape": &"via", "fx": &"cinco_agujeritos", "range": 3.2, "arc": 120.0, "windup": 0.4, "recover": 1.15, "cooldown": 2.1, "damage_mult": 0.9, "element": &"fisico", "knockback": 1.0}, {"id": &"talonario", "anim": &"attack_b", "kind": &"distancia", "shape": &"via", "fx": &"talonario", "range": 10.5, "radius": 3.0, "windup": 0.95, "recover": 2.55, "cooldown": 10.5, "damage_mult": 0.85, "element": &"arcano", "knockback": 1.5}])

@@ -173,6 +173,18 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "pu_colina", "x": -1484, "z": 4250, "b": "sumergido", "r": 16, "y": 3.06},
 	{"t": "pu_jardin", "x": -1600, "z": 4216, "b": "sumergido", "r": 16, "y": 3.12},
 	{"t": "pu_cocinas", "x": -1724, "z": 4160, "b": "sumergido", "r": 15, "y": 2.95},
+	# Punta de Rieles, sectores (18, 22) a (19, 23), en la Ciudad de las Agujas.
+	{"t": "pr_punta", "x": 716, "z": 2600, "b": "ciudad", "r": 30, "y": 18.7},
+	{"t": "pr_cochera", "x": 850, "z": 2405, "b": "ciudad", "r": 26, "y": 14.6},
+	{"t": "pr_agujas", "x": 960, "z": 2500, "b": "ciudad", "r": 24, "y": 15.0},
+	{"t": "pr_viaducto", "x": 566, "z": 2452, "b": "ciudad", "r": 26, "y": 19.7},
+	{"t": "pr_mesa", "x": 940, "z": 2752, "b": "ciudad", "r": 24, "y": 16.8},
+	{"t": "pr_subestacion", "x": 556, "z": 2655, "b": "ciudad", "r": 22, "y": 17.5},
+	{"t": "pr_letreros", "x": 636, "z": 2350, "b": "ciudad", "r": 20, "y": 18.7},
+	{"t": "pr_durmientes", "x": 812, "z": 2756, "b": "ciudad", "r": 20, "y": 17.2},
+	{"t": "pr_oficina", "x": 742, "z": 2332, "b": "ciudad", "r": 20, "y": 15.6},
+	{"t": "pr_curva", "x": 640, "z": 2752, "b": "ciudad", "r": 24, "y": 19.5},
+	{"t": "pr_cruce", "x": 905, "z": 2588, "b": "ciudad", "r": 18, "y": 15.5},
 	# El Alcázar Repartido, sectores (16, 25) a (17, 26), en el Archipiélago Celestial.
 	{"t": "rp_indiviso", "x": 235, "z": 3160, "b": "archipielago", "r": 18, "y": 1.3},
 	{"t": "rp_norte", "x": 38, "z": 3117, "b": "archipielago", "r": 22, "y": 19.1},

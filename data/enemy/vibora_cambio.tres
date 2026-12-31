@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"vibora_cambio"
+display_name = "Víbora de cambio"
+description = "Tiene la lengua partida como un desvío. Con una punta invita y con la otra se queda mirando."
+archetype = &"hechicero"
+base_hp = 152.0
+base_damage = 12.0
+base_xp = 71.0
+armor = 5.0
+resists = Dictionary[StringName, float]({&"veneno": 30.0, &"hielo": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/vibora_cambio.tscn"
+move_speed = 2.6
+run_speed = 5.8
+sight_range = 24.0
+sight_angle = 220.0
+hearing_range = 16.0
+attack_range = 3.8
+retreat_hp = 0.0
+poise = 16.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"ciudad"])
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"lengua_de_agujas", "anim": &"attack_a", "kind": &"melee", "shape": &"via", "fx": &"lengua_de_agujas", "range": 4.2, "arc": 50.0, "ancho": 1.4, "windup": 0.5, "recover": 1.25, "cooldown": 2.3, "damage_mult": 0.9, "element": &"veneno", "knockback": 1.5}, {"id": &"cambio_de_agujas", "anim": &"attack_b", "kind": &"distancia", "shape": &"via", "fx": &"cambio_de_agujas", "range": 11.0, "radius": 4.5, "windup": 0.95, "recover": 2.75, "cooldown": 11.0, "damage_mult": 0.9, "element": &"fisico", "knockback": 3.0}])

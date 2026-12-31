@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"ciudad"
+dialogue = &"dlg_remigio"
+scene_path = "res://assets/models/chars/erudito.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "parada_remigio1"}, {"anim": "walk", "hour": 9, "point": "parada_remigio3"}, {"anim": "sit", "hour": 12, "point": "parada_remigio2"}, {"anim": "work", "hour": 15, "point": "parada_remigio1"}, {"anim": "idle", "hour": 19, "point": "parada_remigio4"}, {"anim": "sit", "hour": 22, "point": "parada_remigio2"}])
+greetings = {
+1: ["Andén uno. No hay otro, pero me gusta anunciarlo.", "El próximo coche no para. Se lo digo con diecinueve años de experiencia."],
+50: ["A usted le vendo el de vuelta sin cargo. No se acostumbre."],
+"extra": [{"conditions": [{"type": "flag", "id": "parada_aca", "value": true}], "lines": ["Hoy piqué cuarenta y un boletos. Tengo el pulgar hecho una uva.", "Llegó con dos minutos de atraso y nadie lo notó. ¡Un atraso! Qué lujo."]}]
+}
+aspecto = {
+&"barba": &"barba_bigote",
+&"canas": 0.9,
+&"cara": &"ceferino",
+&"color": &"blanco",
+&"pelo": &"pelo_costados",
+&"sombrero": true
+}
+id = &"remigio"
+display_name = "Don Remigio, jefe de estación"

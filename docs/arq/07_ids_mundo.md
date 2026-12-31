@@ -464,6 +464,25 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 0…512, z 3072…3584. U
 | `sabina` `ramiro` `renata` `amilcar` `lisandro` | NPC | `rp_norte`, `rp_sur`, `rp_medio`, `rp_aserradero`, `rp_medio` | dan `rp1`, `rps1`, `rp3`, `rp2`, `rps2` |
 | `reparto_fogon` `reparto_media_mesa` `reparto_ventana` `reparto_campana_norte` `reparto_huerta` `reparto_mate` `reparto_porton` `reparto_campana_sur` `reparto_media_cama` `reparto_banco` `reparto_cabecera` `reparto_fogata` `reparto_tablones` `reparto_casilla` `reparto_silla` `reparto_pizarra` `reparto_sierra` `reparto_taburete` `reparto_linde` | spot de rutina | cuartos, isla del medio y aserradero | |
 
+## Punta de Rieles (Ciudad de las Agujas)
+Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 512…1024, z 2304…2816. Un barrio que creció donde se termina la tierra y la vía. La Línea Cero (`src/world/build/linea_cero.gd`, un tranvía con script: el batcher lo saltea) pasa llena de vecinos y no frena hasta que la parada tiene nombre. Veinte criaturas con cuerpo armado en código (`src/enemies/rieles/cuerpo_rieles.gd`) y golpes `via` (`via.gd`), cada uno con su `fx`: se tienden rieles que avisan, después corre un coche por ahí, y donde hay farol verde no pasa nada. Flag final `parada_aca`, que frena el tranvía y cambia la charla de los cinco vecinos; `pr3_aca` tiene decisión (`aca` o `todos`), que cambia lo pintado en el cartel. `prs1` y `prs2` tienen charla aparte si se empiezan con la parada ya puesta. Sueltas por la región: `mono_pasamanos`, `pelicano_equipaje`, `bicho_bolita`, `pavo_boletos`, `zorra_manivela`, `tranvia_cachorro`.
+
+| id | tipo | (x,z) | uso |
+|---|---|---|---|
+| `pr_punta` / `farol_parada` / `cartel_aca` / `canasto_via` | zona / interact ×1 / ×1 / ×1 | (716,2600) | el andén, la plaza y las casas; `pr1`, `pr3_aca`, `prs1_ventana`; 3 `grillo_timbre`, 4 `bicho_bolita` |
+| `pr_cochera` / `articulo_uno` / `abrigo_catorce` / `cuenta_tiza` | zona / interact ×1 c/u | (850,2405) | `pr1_ultima_parada`: 3 `inspector_linterna`; `prs2_cuaderno`; además `tranvia_cachorro`, `mono_pasamanos` |
+| `pr_agujas` / `palanca_ramal` | zona / interact ×1 | (960,2500) | casilla de Casiana; `pr3_aca`: 2 `semaforo_zancudo`; además `vibora_cambio`, `zorra_manivela` |
+| `pr_viaducto` / `cuenta_tiza` | zona / interact ×1 (arriba) | (566,2452) | `prs2_cuaderno`: 3 `banco_espera`; además `carnero_tope`, `ciguena_trole` |
+| `pr_mesa` / `palanca_ramal` | zona / interact ×1 | (940,2752) | mesa giratoria; `pr3_aca`; `rino_quitapiedras`, `riel_encabritado`, `yacare_pinza` |
+| `pr_subestacion` / `palanca_ramal` / `cuenta_tiza` | zona / interact ×1 / ×1 | (556,2655) | la usina; `pr3_aca`, `prs2_cuaderno`; `mantis_pantografo`, `ciguena_trole`, `grillo_timbre` |
+| `pr_letreros` / `nombre_tachado` | zona / interact ×5 | (636,2350) | la loma de los nombres; `pr2_diecinueve_nombres`: 4 `pavo_boletos`; además `mono_pasamanos` |
+| `pr_durmientes` / `vianda_perdida` | zona / interact ×1 | (812,2756) | `prs1_ventana`; `durmiente_sonambulo`, `yacare_pinza`, `zorra_manivela` |
+| `pr_oficina` / `plano_ingeniera` | zona / interact ×1 | (742,2332) | oficina de la compañía; `pr2_diecinueve_nombres`; `inspector_linterna`, `pavo_boletos`, `banco_espera` |
+| `pr_curva` / `farol_parada` / `vianda_perdida` | zona / interact ×1 / ×1 | (640,2752) | la Curva del Saludo; `pr1`, `prs1_ventana`: 4 `pelicano_equipaje`; además `elefante_arenero`, `bicho_bolita` |
+| `pr_cruce` / `farol_parada` / `vianda_perdida` / `cuenta_tiza` | zona / interact ×1 c/u | (905,2588) | paso a nivel; `pr1`, `prs1`, `prs2`; `pr3_aca`: 2 `semaforo_zancudo`; además `jirafa_barrera`, `carnero_tope` |
+| `remigio` `hortensia` `wenceslao` `casiana` `pilar` | NPC | `pr_punta`, `pr_punta`, `pr_letreros`, `pr_agujas`, `pr_curva` | dan `pr1`, `prs1`, `pr2`, `pr3`, `prs2` |
+| `parada_remigio1…4` `parada_hortensia1…4` `parada_wenceslao1…4` `parada_casiana1…4` `parada_pilar1…4` | spot de rutina | donde vive cada uno | |
+
 ## La Aduana del Olvido (Dimensión del Vacío)
 
 | ID | Tipo | (x,z) | Uso |

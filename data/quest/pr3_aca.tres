@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_pr3_aca_0"]
+script = ExtResource("2_paso")
+id = &"semaforos"
+text = "Apartá a los semáforos zancudos que desvían el coche"
+type = &"kill"
+target = &"semaforo_zancudo"
+count = 3
+marker = &"pr_agujas"
+
+[sub_resource type="Resource" id="Resource_pr3_aca_1"]
+script = ExtResource("2_paso")
+id = &"palancas"
+text = "Trabá las tres palancas: las agujas, la mesa giratoria y la usina"
+type = &"interact"
+target = &"palanca_ramal"
+count = 3
+marker = &"pr_mesa"
+
+[sub_resource type="Resource" id="Resource_pr3_aca_2"]
+script = ExtResource("2_paso")
+id = &"decidir"
+text = "Decidí con Wenceslao qué se pinta en el cartel"
+type = &"choice"
+options = Array[Dictionary]([{"id": "aca", "text": "Pintar solo «Acá»", "effects": [], "rewards": {}}, {"id": "todos", "text": "Pintar «Acá» y los diecinueve nombres abajo", "effects": [], "rewards": {}}])
+marker = &"wenceslao"
+
+[sub_resource type="Resource" id="Resource_pr3_aca_3"]
+script = ExtResource("2_paso")
+id = &"pintar"
+text = "Pintá el cartel del andén"
+type = &"interact"
+target = &"cartel_aca"
+marker = &"pr_punta"
+
+[sub_resource type="Resource" id="Resource_pr3_aca_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Avisale a Casiana, en las agujas"
+type = &"interact"
+target = &"charla_casiana_final"
+marker = &"casiana"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"casiana"
+region = &"ciudad"
+level = 29
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_pr3_aca_0"), SubResource("Resource_pr3_aca_1"), SubResource("Resource_pr3_aca_2"), SubResource("Resource_pr3_aca_3"), SubResource("Resource_pr3_aca_4")])
+rewards = {"xp": 4900, "resources": {"oro": 460}, "flags": {"parada_aca": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"pr2_diecinueve_nombres"])
+id = &"pr3_aca"
+display_name = "Acá"
+description = "No saludaban: le decían al coche dónde bajan. La parada tuvo nombre desde la primera noche, y nadie del barrio lo había entendido."

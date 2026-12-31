@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_prs2_cuaderno_0"]
+script = ExtResource("2_paso")
+id = &"cuentas"
+text = "Copiá las cuatro cuentas: el cruce, la cochera, el viaducto y la usina"
+type = &"interact"
+target = &"cuenta_tiza"
+count = 4
+marker = &"pr_viaducto"
+
+[sub_resource type="Resource" id="Resource_prs2_cuaderno_1"]
+script = ExtResource("2_paso")
+id = &"abrigo"
+text = "Revisá el estante de lo olvidado en la cochera"
+type = &"interact"
+target = &"abrigo_catorce"
+marker = &"pr_cochera"
+
+[sub_resource type="Resource" id="Resource_prs2_cuaderno_2"]
+script = ExtResource("2_paso")
+id = &"bancos"
+text = "Sacá del camino a los bancos de espera"
+type = &"kill"
+target = &"banco_espera"
+count = 3
+marker = &"pr_viaducto"
+
+[sub_resource type="Resource" id="Resource_prs2_cuaderno_3"]
+script = ExtResource("2_paso")
+id = &"casiana"
+text = "Entregale la hoja a Casiana"
+type = &"interact"
+target = &"charla_casiana_hoja"
+marker = &"casiana"
+
+[sub_resource type="Resource" id="Resource_prs2_cuaderno_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Pilar"
+type = &"interact"
+target = &"charla_pilar_final"
+marker = &"pilar"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"pilar"
+region = &"ciudad"
+level = 28
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_prs2_cuaderno_0"), SubResource("Resource_prs2_cuaderno_1"), SubResource("Resource_prs2_cuaderno_2"), SubResource("Resource_prs2_cuaderno_3"), SubResource("Resource_prs2_cuaderno_4")])
+rewards = {"xp": 2900, "resources": {"oro": 260}}
+prerequisites = Array[StringName]([])
+id = &"prs2_cuaderno"
+display_name = "Asiento catorce"
+description = "Pilar cuenta las ventanas del tranvía todas las noches. Son veintiocho, y la raya de la catorce siempre le sale más corta."

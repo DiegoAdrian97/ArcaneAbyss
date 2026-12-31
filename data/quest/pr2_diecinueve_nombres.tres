@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_pr2_diecinueve_nombres_0"]
+script = ExtResource("2_paso")
+id = &"nombres"
+text = "Leé cinco nombres tachados en la loma"
+type = &"interact"
+target = &"nombre_tachado"
+count = 5
+marker = &"pr_letreros"
+
+[sub_resource type="Resource" id="Resource_pr2_diecinueve_nombres_1"]
+script = ExtResource("2_paso")
+id = &"pavos"
+text = "Espantá a los pavos que picotean boletos"
+type = &"kill"
+target = &"pavo_boletos"
+count = 3
+marker = &"pr_letreros"
+
+[sub_resource type="Resource" id="Resource_pr2_diecinueve_nombres_2"]
+script = ExtResource("2_paso")
+id = &"plano"
+text = "Buscá el plano de la ingeniera en la oficina de la compañía"
+type = &"interact"
+target = &"plano_ingeniera"
+marker = &"pr_oficina"
+
+[sub_resource type="Resource" id="Resource_pr2_diecinueve_nombres_3"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Llevale la nota del plano a Wenceslao"
+type = &"interact"
+target = &"charla_wenceslao_final"
+marker = &"wenceslao"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"wenceslao"
+region = &"ciudad"
+level = 28
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_pr2_diecinueve_nombres_0"), SubResource("Resource_pr2_diecinueve_nombres_1"), SubResource("Resource_pr2_diecinueve_nombres_2"), SubResource("Resource_pr2_diecinueve_nombres_3")])
+rewards = {"xp": 2900, "resources": {"oro": 260}}
+prerequisites = Array[StringName]([&"pr1_ultima_parada"])
+id = &"pr2_diecinueve_nombres"
+display_name = "Los diecinueve nombres"
+description = "Wenceslao pintó diecinueve nombres para la parada, y los tachó a todos. Los plantó en la loma con el motivo escrito atrás. En la oficina de la compañía tiene que estar el plano original."

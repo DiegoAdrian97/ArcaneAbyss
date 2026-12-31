@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_pr1_ultima_parada_0"]
+script = ExtResource("2_paso")
+id = &"curva"
+text = "Mirá la vía desde la Curva del Saludo"
+type = &"reach"
+target = &"pr_curva"
+marker = &"pr_curva"
+
+[sub_resource type="Resource" id="Resource_pr1_ultima_parada_1"]
+script = ExtResource("2_paso")
+id = &"faroles"
+text = "Encendé los tres faroles: el andén, el paso a nivel y la curva"
+type = &"interact"
+target = &"farol_parada"
+count = 3
+marker = &"pr_punta"
+
+[sub_resource type="Resource" id="Resource_pr1_ultima_parada_2"]
+script = ExtResource("2_paso")
+id = &"inspectores"
+text = "Sacá del medio a los inspectores que apagan las luces"
+type = &"kill"
+target = &"inspector_linterna"
+count = 2
+marker = &"pr_cochera"
+
+[sub_resource type="Resource" id="Resource_pr1_ultima_parada_3"]
+script = ExtResource("2_paso")
+id = &"articulo"
+text = "Leé el reglamento en la pared de la cochera vieja"
+type = &"interact"
+target = &"articulo_uno"
+marker = &"pr_cochera"
+
+[sub_resource type="Resource" id="Resource_pr1_ultima_parada_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Contale a don Remigio qué dice el artículo uno"
+type = &"interact"
+target = &"charla_remigio_final"
+marker = &"remigio"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"remigio"
+region = &"ciudad"
+level = 27
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_pr1_ultima_parada_0"), SubResource("Resource_pr1_ultima_parada_1"), SubResource("Resource_pr1_ultima_parada_2"), SubResource("Resource_pr1_ultima_parada_3"), SubResource("Resource_pr1_ultima_parada_4")])
+rewards = {"xp": 2900, "resources": {"oro": 260}}
+prerequisites = Array[StringName]([])
+id = &"pr1_ultima_parada"
+display_name = "La última parada"
+description = "La Línea Cero pasa todas las noches por Punta de Rieles, llena de gente del barrio que vuelve a casa, y no frena nunca. Don Remigio sospecha que el andén no se ve."

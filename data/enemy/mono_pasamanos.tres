@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"mono_pasamanos"
+display_name = "Mono de los pasamanos"
+description = "Viajó parado toda la vida y no suelta. Hace trasbordo en el aire, con boleto combinado."
+archetype = &"esbirro"
+base_hp = 154.0
+base_damage = 12.0
+base_xp = 68.0
+armor = 5.0
+resists = Dictionary[StringName, float]({&"gravedad": 25.0, &"veneno": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/mono_pasamanos.tscn"
+move_speed = 2.8
+run_speed = 7.4
+sight_range = 22.0
+sight_angle = 240.0
+hearing_range = 18.0
+attack_range = 3.4
+retreat_hp = 0.0
+poise = 18.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"ciudad"])
+loot_table = &"arq_esbirro"
+attacks = Array[Dictionary]([{"id": &"molinete", "anim": &"attack_a", "kind": &"melee", "shape": &"via", "fx": &"molinete", "range": 3.4, "arc": 360.0, "windup": 0.45, "recover": 1.3, "cooldown": 2.3, "damage_mult": 0.9, "element": &"fisico", "knockback": 2.0}, {"id": &"trasbordo", "anim": &"attack_b", "kind": &"distancia", "shape": &"via", "fx": &"trasbordo", "range": 9.5, "radius": 4.6, "windup": 0.9, "recover": 2.7, "cooldown": 10.5, "damage_mult": 0.85, "element": &"fisico", "knockback": 2.5}])

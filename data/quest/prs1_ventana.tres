@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_prs1_ventana_0"]
+script = ExtResource("2_paso")
+id = &"pelicanos"
+text = "Hacé que los pelícanos de equipaje larguen la comida"
+type = &"kill"
+target = &"pelicano_equipaje"
+count = 3
+marker = &"pr_curva"
+
+[sub_resource type="Resource" id="Resource_prs1_ventana_1"]
+script = ExtResource("2_paso")
+id = &"hierba"
+text = "Juntá hierba fresca para el relleno"
+type = &"collect"
+target = &"hierba"
+count = 4
+marker = &"pr_curva"
+
+[sub_resource type="Resource" id="Resource_prs1_ventana_2"]
+script = ExtResource("2_paso")
+id = &"viandas"
+text = "Recuperá las viandas: la curva, los durmientes y el paso a nivel"
+type = &"interact"
+target = &"vianda_perdida"
+count = 3
+marker = &"pr_durmientes"
+
+[sub_resource type="Resource" id="Resource_prs1_ventana_3"]
+script = ExtResource("2_paso")
+id = &"gancho"
+text = "Colgá la vianda en el gancho de la vía"
+type = &"interact"
+target = &"canasto_via"
+marker = &"pr_punta"
+
+[sub_resource type="Resource" id="Resource_prs1_ventana_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Contale a doña Hortensia cómo era la mano"
+type = &"interact"
+target = &"charla_hortensia_final"
+marker = &"hortensia"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"hortensia"
+region = &"ciudad"
+level = 27
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_prs1_ventana_0"), SubResource("Resource_prs1_ventana_1"), SubResource("Resource_prs1_ventana_2"), SubResource("Resource_prs1_ventana_3"), SubResource("Resource_prs1_ventana_4")])
+rewards = {"xp": 2900, "resources": {"oro": 260}}
+prerequisites = Array[StringName]([])
+id = &"prs1_ventana"
+display_name = "Ventana ocho"
+description = "Hortensia le tira la cena a su marido por la ventana del tranvía desde hace diecinueve años. Los pelícanos de equipaje se la abarajan en el aire."

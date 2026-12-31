@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"semaforo_zancudo"
+display_name = "Semáforo zancudo"
+description = "Un brazo dice que pase y el otro que espere. El que le hace caso a los dos no llega nunca."
+archetype = &"guardian"
+base_hp = 176.0
+base_damage = 12.0
+base_xp = 75.0
+armor = 10.0
+resists = Dictionary[StringName, float]({&"fisico": 15.0, &"electricidad": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/semaforo_zancudo.tscn"
+move_speed = 2.0
+run_speed = 5.2
+sight_range = 28.0
+sight_angle = 240.0
+hearing_range = 12.0
+attack_range = 3.8
+retreat_hp = 0.0
+poise = 28.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"ciudad"])
+loot_table = &"arq_guardian"
+attacks = Array[Dictionary]([{"id": &"brazo_caido", "anim": &"attack_a", "kind": &"melee", "shape": &"via", "fx": &"brazo_caido", "range": 3.8, "arc": 140.0, "windup": 0.55, "recover": 1.4, "cooldown": 2.6, "damage_mult": 0.95, "element": &"fisico", "knockback": 2.5}, {"id": &"tres_vias", "anim": &"attack_b", "kind": &"distancia", "shape": &"via", "fx": &"tres_vias", "range": 10.0, "radius": 4.0, "windup": 1.0, "recover": 2.8, "cooldown": 11.5, "damage_mult": 0.9, "element": &"fisico", "knockback": 3.0}])

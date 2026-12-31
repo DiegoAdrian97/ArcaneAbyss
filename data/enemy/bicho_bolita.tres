@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"bicho_bolita"
+display_name = "Bicho bolita de chapa"
+description = "Se cierra y queda hecho rueda. Es lo más cerca que estuvo de tener un tranvía propio."
+archetype = &"esbirro"
+base_hp = 168.0
+base_damage = 11.0
+base_xp = 65.0
+armor = 13.0
+resists = Dictionary[StringName, float]({&"fisico": 30.0, &"electricidad": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/bicho_bolita.tscn"
+move_speed = 2.6
+run_speed = 6.6
+sight_range = 16.0
+sight_angle = 260.0
+hearing_range = 18.0
+attack_range = 3.6
+retreat_hp = 0.0
+poise = 26.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"ciudad"])
+loot_table = &"arq_esbirro"
+attacks = Array[Dictionary]([{"id": &"rodada_corta", "anim": &"attack_a", "kind": &"melee", "shape": &"via", "fx": &"rodada_corta", "range": 4.2, "arc": 60.0, "ancho": 2.6, "windup": 0.5, "recover": 1.3, "cooldown": 2.4, "damage_mult": 0.95, "element": &"fisico", "knockback": 2.5}, {"id": &"via_caracol", "anim": &"attack_b", "kind": &"distancia", "shape": &"via", "fx": &"via_caracol", "range": 9.5, "radius": 5.6, "windup": 0.95, "recover": 2.85, "cooldown": 11.0, "damage_mult": 0.9, "element": &"fisico", "knockback": 2.5}])

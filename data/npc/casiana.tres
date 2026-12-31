@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"ciudad"
+dialogue = &"dlg_casiana"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "parada_casiana1"}, {"anim": "walk", "hour": 9, "point": "parada_casiana4"}, {"anim": "work", "hour": 12, "point": "parada_casiana3"}, {"anim": "sit", "hour": 15, "point": "parada_casiana2"}, {"anim": "work", "hour": 18, "point": "parada_casiana1"}, {"anim": "sit", "hour": 23, "point": "parada_casiana2"}])
+greetings = {
+1: ["Ese pie. Sacalo de la vía. Gracias.", "Si oís un clac, soy yo. Si oís dos, corré."],
+50: ["Podés tocar la palanca verde. Las otras no. La verde no hace nada."],
+"extra": [{"conditions": [{"type": "flag", "id": "parada_aca", "value": true}], "lines": ["Lucía quiere manejar la palanca roja. Le dije que a los diez.", "Anoche dormí con el tranvía parado. No sabés el silencio."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.4,
+&"cara": &"rita",
+&"color": &"negro",
+&"pelo": &"pelo_trenza",
+&"sombrero": true
+}
+id = &"casiana"
+display_name = "Casiana, guardagujas"

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"rino_quitapiedras"
+display_name = "Rinoceronte quitapiedras"
+description = "Va adelante para que no haya nada adelante. Hace diecinueve años que no aparece lo de atrás."
+archetype = &"guardian"
+base_hp = 192.0
+base_damage = 13.0
+base_xp = 79.0
+armor = 14.0
+resists = Dictionary[StringName, float]({&"fisico": 25.0, &"veneno": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/rino_quitapiedras.tscn"
+move_speed = 2.0
+run_speed = 6.6
+sight_range = 18.0
+sight_angle = 170.0
+hearing_range = 14.0
+attack_range = 3.8
+retreat_hp = 0.0
+poise = 44.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"ciudad"])
+loot_table = &"arq_guardian"
+attacks = Array[Dictionary]([{"id": &"cuna_quitapiedras", "anim": &"attack_a", "kind": &"melee", "shape": &"via", "fx": &"cuna_quitapiedras", "range": 4.0, "arc": 90.0, "windup": 0.6, "recover": 1.35, "cooldown": 2.6, "damage_mult": 1.0, "element": &"fisico", "knockback": 4.0}, {"id": &"via_despejada", "anim": &"attack_b", "kind": &"distancia", "shape": &"via", "fx": &"via_despejada", "range": 10.0, "radius": 4.0, "windup": 1.0, "recover": 2.4, "cooldown": 11.0, "damage_mult": 0.95, "element": &"fisico", "knockback": 4.0}])

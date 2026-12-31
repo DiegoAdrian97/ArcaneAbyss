@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"grillo_timbre"
+display_name = "Grillo del timbre"
+description = "Toca el timbre en todas las paradas, incluso en las que no hay. Sobre todo en las que no hay."
+archetype = &"hechicero"
+base_hp = 148.0
+base_damage = 11.0
+base_xp = 66.0
+armor = 5.0
+resists = Dictionary[StringName, float]({&"arcano": 25.0, &"fuego": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/grillo_timbre.tscn"
+move_speed = 2.6
+run_speed = 7.0
+sight_range = 22.0
+sight_angle = 320.0
+hearing_range = 24.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 14.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"ciudad"])
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"din_don", "anim": &"attack_a", "kind": &"melee", "shape": &"via", "fx": &"din_don", "range": 3.4, "arc": 360.0, "windup": 0.4, "recover": 1.4, "cooldown": 2.4, "damage_mult": 0.85, "element": &"arcano", "knockback": 1.5}, {"id": &"para_en_todas", "anim": &"attack_b", "kind": &"distancia", "shape": &"via", "fx": &"para_en_todas", "range": 10.0, "radius": 3.0, "windup": 0.95, "recover": 2.95, "cooldown": 11.5, "damage_mult": 0.85, "element": &"arcano", "knockback": 2.5}])
