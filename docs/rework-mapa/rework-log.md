@@ -11,7 +11,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sector (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | Villa Callada | Cumbres Eternas | (17, 6) x 256…512, z −1792…−1536 | Claude | 2026-12-30 23:42 |
-| La Posta del Eco | Valle | (4, 5) x −3072…−2816, z −2048…−1792 | Codex | 2026-12-30 23:52 |
 
 ## Hechas
 
@@ -21,6 +20,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | El Turbal Hondo | Pantano de las Almas | 2026-12-31 | fc79b48 | sector x −2048…−1792, z 1792…2048 → contorno orgánico px 269…309, 680…720 |
 | La Vidriera del Espejismo | Desierto de Cristal | 2026-12-31 | 7d944eb | sector x 1792…2048, z 1792…2048 → contorno orgánico px 784…823, 680…717 |
 | La Costra Negra | Tierras Calcinadas | 2026-12-31 | bb13614 | sector x 2560…2816, z −1536…−1280 → contorno orgánico px 886…921, 237…275 |
+| La Posta del Eco | Valle | 2026-12-31 | b045230 | sector (4, 5), px 141…167, 176…200 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -45,3 +45,10 @@ En las Tierras Calcinadas. Los fundidores abren la costra de lava a barreta y cu
 - Vecinos: Leocadia (moldera), Hermógenes (fuellero), Casimiro (maestro de colada), Ignacia (cenizas y ungüentos), Petrona (cuida el pozo).
 - Misiones: `cn1_moldes`, `cn2_fuelles`, `cn3_yunque` (cadena) y `cns1_huevos`, `cns2_velo`.
 - Veinte criaturas nuevas, cada una con cuerpo y ataque propios: yunquero, vagoneta hambrienta, crisolero, pulga de ascua, moldero, fuelle vivo, imantado, salamandra de mecha, buitre de ceniza, tenazón, esmeril loco, zorro de tizne, tortuga de costra, carbonizado, araña clavera, medusa de escoria, cigarra de fragua, novia de hollín, ciempiés eslabón, topo de basalto.
+
+## La Posta del Eco
+Al noroeste del valle, una prensa copia cartas de los muertos. Alda reconoce la letra de su hermana y Beltrán confiesa que guardó la última carta de su hijo.
+
+- La taberna y el establo forman la posta. Al este está el carro volcado y al noreste la torre del copista.
+- Alda ofrece Correo sin dueño (`eco_sacos`). Al devolverle la saca se habilita La última copia (`eco_prensa`) con Beltrán.
+- Los rastreadores de lacre saltan a corta distancia. Los copistas huecos empujan a los intrusos y lanzan tinta venenosa. Usan los modelos de la fiera del monte y el guardián de musgo.
