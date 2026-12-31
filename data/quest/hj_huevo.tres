@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="hj_huevo_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Apartá tres patos de tizne"
+count = 3
+type = &"kill"
+target = &"pato_tizne"
+marker = &"hj_nido"
+
+[sub_resource type="Resource" id="hj_huevo_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Revisá el hueco del nido"
+type = &"interact"
+target = &"accion_hj_huevo"
+marker = &"hj_nido"
+
+[sub_resource type="Resource" id="hj_huevo_teja"]
+script = ExtResource("2_paso")
+id = &"teja"
+text = "Levantá la teja floja"
+type = &"interact"
+target = &"hj_teja"
+marker = &"hj_sauce"
+
+[sub_resource type="Resource" id="hj_huevo_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Domingo"
+type = &"interact"
+target = &"charla_hj_domingo"
+marker = &"domingo"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"domingo"
+region = &"marjal"
+level = 20
+steps = Array[ExtResource("2_paso")]([SubResource("hj_huevo_guardia"), SubResource("hj_huevo_oficio"), SubResource("hj_huevo_teja"), SubResource("hj_huevo_volver")])
+rewards = {"xp": 3200, "resources": {"oro": 266}}
+prerequisites = Array[StringName]([])
+id = &"hj_huevo"
+display_name = "Una docena menos uno"
+description = "Alejá tres patos del brasero al sur y mirá en el nido. Después levantá la teja floja en el tejar del sudeste."

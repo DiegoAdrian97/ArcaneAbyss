@@ -22,7 +22,7 @@ const MARJAL := "res://assets/regions/marjal/models/%s.glb"
 ## Quién anda suelto en cada zona. En el valle los de siempre van dos veces: los de la posta se cruzan una de cada cinco.
 const GENTE := {&"valle": ["taladro_miel", "zangano_ciego", "topillo_mecha", "urraca_alianza", "oruga_tul", "vencejo_ceniza", "liebre_brezo", "acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro", "acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro", "liebre_plica", "polilla_margen", "rastreador_lacre", "tintero_errante", "leon_rampante", "jabali_defensa", "mirleta_sembrada", "lis_errante", "avestruz_herradura"],
 	&"ciudad": ["rodillo_chico", "letra_fugitiva", "censor_bizco", "gorrion_anuncio", "calamar_prensa", "gusano_lomo", "diablillo_coma", "alabardero_laton", "bobinador", "saboteador_faro", "guardian_laton", "esbirro_oseo_laton", "espectro_laton", "candileja_fugaz", "percha_curva", "libreto_suelto", "boletero_cobre", "nudo_italiano", "zorra_manivela", "bicho_bolita", "pavo_boletos", "mono_pasamanos", "tranvia_cachorro", "pelicano_equipaje"],
-	&"marjal": ["acechador_pantano", "espectro_pantano", "invocador_pantano", "guardian_pantano", "hechicero_pantano", "cordero_vaho", "sapo_azulete", "golondrina_nudo", "ovillo_fatuo", "rata_jabon", "pato_senuelo", "rana_trompo", "mosquito_barreno", "coipo_formon", "reclamo_ronco", "carpincho_tablon"],
+	&"marjal": ["babosa_engobe", "libelula_torno", "cuis_molde", "pato_tizne", "polilla_sarmiento", "ratona_esmalte", "garza_alambre", "acechador_pantano", "espectro_pantano", "invocador_pantano", "guardian_pantano", "hechicero_pantano", "cordero_vaho", "sapo_azulete", "golondrina_nudo", "ovillo_fatuo", "rata_jabon", "pato_senuelo", "rana_trompo", "mosquito_barreno", "coipo_formon", "reclamo_ronco", "carpincho_tablon"],
 	&"cordillera": ["polilla_resina", "cortador_veta", "mula_traste", "liron_caja", "cabra_voluta", "espejo_sierra", "duende_bisagra", "acechador_hielo", "esbirro_oseo_hielo", "guardian_hielo", "hechicero_hielo", "espectro_hielo", "zorro_facetado",
 		"ciervo_vitral", "garza_escarcha", "polilla_aurora", "lupa_andante", "flamenco_termometro", "abejorro_granizo", "foca_barril",
 		"oso_escarchero", "langostino_pica", "alce_serrador"],
@@ -20365,3 +20365,239 @@ func ln_rayo() -> void:
 	cofre(premio(2), -2, 1)
 	brillo(0, -3, 2.5, 2, 8)
 	zona_mision("ln_rayo", "Probador del Rayo", 17)
+
+# Los Hornos de Junco. La boca del horno siempre queda del lado de la
+# plataforma de carga. En los bajos se eleva la base por encima del agua.
+func _horno_hj(dx: float, dz: float, ang: float, radio: float, alto: float) -> void:
+	var piso := _tablado_sn(dx,dz,2*radio+1.4,2*radio+1.6,ang,0.19)
+	var n := Node3D.new()
+	n.add_child(kit.cylinder(radio,radio,2.8,"ladrillo_oscuro",Vector3.ZERO,20),true)
+	n.add_child(kit.solid(Vector3(radio*1.55,2.8,radio*1.55)),true)
+	for i in 3:
+		n.add_child(kit.cylinder(radio+0.06,radio+0.06,0.13,"hierro",Vector3.UP*(0.21+1.16*i),20),true)
+	n.add_child(kit.cylinder(radio,0.81,1.9,"ladrillo_oscuro",Vector3.UP*2.8,20),true)
+	n.add_child(kit.cylinder(0.81,0.57,alto,"revoque",Vector3.UP*4.7,12),true)
+	n.add_child(kit.cylinder(0.72,0.72,0.31,"ladrillo_oscuro",Vector3.UP*(4.7+alto),12),true)
+	n.add_child(kit.box(Vector3(1.42,1.47,0.17),"obsidiana",Vector3(0,0.16,radio)),true)
+	for j in 9:
+		var a := PI*j/8
+		var arco := kit.box(Vector3(0.38,0.39,0.43),"piedra_rustica",Vector3(cos(a)*0.89,1.31+sin(a)*0.83,radio))
+		arco.rotation.z = a
+		n.add_child(arco,true)
+	for s: float in [-1,1]:
+		n.add_child(kit.box(Vector3(0.34,1.31,0.41),"piedra_rustica",Vector3(s*0.89,0,radio)),true)
+		for i in 3:
+			n.add_child(kit.box(Vector3(0.18,0.17,0.7),"madera_viga",Vector3(s*(0.12+i*0.19),0.19,radio+0.2)),true)
+	_nivel_sn(n,dx,dz,piso,ang)
+	var boca := _dentro_ao(dx,dz,ang,0,radio+0.66)
+	brillo(boca.x,boca.y,piso+0.78-_cota(boca.x,boca.y),2.3,6,Color("ff7227"))
+	humo(dx,dz,piso+5+alto-_cota(dx,dz),9,0.67)
+
+func _tinajas_hj(dx: float, dz: float, ang: float, azul := false) -> void:
+	var piso := _tablado_sn(dx,dz,7.2,5.2,ang,0.23)
+	var n := Node3D.new()
+	for lado: float in [-1,1]:
+		for fondo: float in [-1,1]:
+			n.add_child(kit.block(Vector3(0.28,3.95,0.28),"madera_viga",Vector3(lado*3.15,0,fondo*2.17)),true)
+		n.add_child(kit.box(Vector3(6.7,0.21,0.32),"madera_viga",Vector3(0,3.95,lado*2.17)),true)
+	n.add_child(kit.block(Vector3(6.53,3.95,0.18),"madera_tabla",Vector3(0,0,-2.17)),true)
+	n.add_child(kit.gable(7.7,5.9,1.92,"paja",Vector3.UP*4.16),true)
+	for j in 2:
+		var h := 0.67+j*1.19
+		n.add_child(kit.block(Vector3(6.3,0.15,1.1),"madera_tabla",Vector3(0,h,-1.6)),true)
+		for i in 6:
+			var pie := Vector3(i-2.5,h+0.15,-1.61)
+			var mat := "cristal" if azul and i%2 else "ladrillo_oscuro"
+			n.add_child(kit.cylinder(0.22,0.39,0.43,mat,pie),true)
+			n.add_child(kit.cylinder(0.39,0.17,0.36,mat,pie+Vector3.UP*0.43),true)
+			n.add_child(kit.cylinder(0.22,0.22,0.12,"revoque",pie+Vector3.UP*0.79),true)
+	_nivel_sn(n,dx,dz,piso,ang)
+	var umbral := _dentro_ao(dx,dz,ang,0,2.86)
+	_escalon_sn(umbral.x,umbral.y,ang,piso,3.2)
+
+func _brocal_hj(dx: float,dz: float,ang: float) -> void:
+	var piso := _tablado_sn(dx,dz,5,5,ang,0.18)
+	var n := Node3D.new()
+	for i in 14:
+		var a := TAU*i/14
+		var borde := kit.block(Vector3(0.73,1.06,0.42),"piedra_rustica",Vector3(1.58*sin(a),0,1.58*cos(a)))
+		borde.rotation.y = a
+		n.add_child(borde,true)
+	n.add_child(kit.cylinder(1.43,1.43,0.18,"cristal",Vector3.UP*0.34),true)
+	for lado: float in [-1,1]:
+		n.add_child(kit.block(Vector3(0.27,4.52,0.27),"madera_viga",Vector3(lado*1.99,0,0)),true)
+	n.add_child(kit.box(Vector3(4.48,0.26,0.28),"madera_viga",Vector3.UP*4.52),true)
+	n.add_child(kit.cylinder(0.035,0.035,2.72,"paja",Vector3.UP*1.8),true)
+	n.add_child(kit.cylinder(0.34,0.42,0.61,"bronce",Vector3.UP*1.8),true)
+	_nivel_sn(n,dx,dz,piso,ang)
+
+func _barro_hj(dx: float,dz: float) -> float:
+	return maxf(0,8.04-root.position.y-_cota(dx,dz))
+
+func hj_greda() -> void:
+	giro = -0.34
+	_brocal_hj(-6, -5, 0.6)
+	_tinajas_hj(4, -6, -0.4)
+	inscripcion("letrero", 3, 2, "Barranca de Greda", "No amasar la tierra que recuerde nombres.")
+	manada("hj_babosa_engobe", ["babosa_engobe"], 3, -9, 3, 3.1)
+	manada("hj_libelula_torno", ["libelula_torno"], 3, -1, 8, 3.1)
+	manada("hj_pez_sello", ["pez_sello"], 2, 8, 4, 3.1)
+	cofre(premio(2), -2, 1, 0, _barro_hj(-2,1))
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_hj_palma", "accion_hj_palma", "herramientas", "Sacá una placa de greda", 0, -2, "La placa tiene las marcas de una uña partida.", _barro_hj(0,-2))
+	zona_mision("hj_greda", "Barranca de Greda", 17)
+
+func hj_pozo() -> void:
+	giro = 1.18
+	_brocal_hj(0, -6, 0)
+	_brocal_hj(7, -3, -0.7)
+	_brocal_hj(-7, -3, 0.7)
+	inscripcion("letrero", 3, 2, "Pozo de los Sellos", "Un balde de agua por un retrato.")
+	manada("hj_ciguenal_barro", ["ciguenal_barro"], 3, -7, 6, 3.1)
+	manada("hj_cuis_molde", ["cuis_molde"], 4, 1, 9, 3.1)
+	manada("hj_cangrejo_asa", ["cangrejo_asa"], 2, 10, 4, 3.1)
+	cofre(premio(2), -2, 1, 0, _barro_hj(-2,1))
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_hj_balde", "accion_hj_balde", "herramientas", "Invertí el contrapeso", 0, -2, "Del balde cae una cara sin ojos. La boca silba.", _barro_hj(0,-2))
+	zona_mision("hj_pozo", "Pozo de los Sellos", 17)
+
+func hj_horno() -> void:
+	giro = 0.47
+	_horno_hj(0, -9, 0, 4.25, 10)
+	_horno_hj(8, -5, -0.84, 2.2, 3)
+	_horno_hj(-8, -5, 0.84, 2.2, 3)
+	inscripcion("letrero", 3, 2, "Horno de las Copias", "No abrir hasta que deje de hablar.")
+	manada("hj_larva_humero", ["larva_humero"], 2, -8, 4, 3.1)
+	manada("hj_alfarero_ciego", ["alfarero_ciego", "larva_humero"], 2, 0, 2, 3.1)
+	manada("hj_tinaja_cienpies", ["tinaja_cienpies"], 2, 7, 6, 3.1)
+	cofre(premio(2), -2, 1, 0, _barro_hj(-2,1))
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_hj_rostro", "accion_hj_rostro", "herramientas", "Sacá la cara del horno", 0, -2, "La cara todavía está tibia. Mueve los labios sin hablar.", _barro_hj(0,-2))
+	zona_mision("hj_horno", "Horno de las Copias", 17)
+
+func hj_nido() -> void:
+	giro = -1.13
+	_horno_hj(-4, -5, 0.47, 2.25, 1.5)
+	_tinajas_hj(5, -5, -0.33)
+	pon("nido",0,-3,0,1.3)
+	inscripcion("letrero", 3, 2, "Brasero del Pato", "No mezclar cascarones con tejas.")
+	manada("hj_pato_tizne", ["pato_tizne"], 4, -5, 7, 3.1)
+	manada("hj_rana_ocho", ["rana_ocho"], 3, 6, 3, 3.1)
+	cofre(premio(2), -2, 1, 0, _barro_hj(-2,1))
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_hj_huevo", "accion_hj_huevo", "herramientas", "Revisá el hueco del nido", 0, -2, "Un caminito de hollín sale rumbo al tejar.", _barro_hj(0,-2))
+	zona_mision("hj_nido", "Brasero del Pato", 17)
+
+func hj_junco() -> void:
+	giro = 0.0
+	_horno_hj(0, -11, 0, 3.8, 8)
+	_tinajas_hj(-12, -6, 1.18)
+	_tinajas_hj(12, -6, -1.18, true)
+	_tinajas_hj(-12, 6, 1.91)
+	_tinajas_hj(12, 6, -1.91, true)
+	_brocal_hj(0, 9, 0)
+	_senda_sn([Vector2(5,18),Vector2(5,7),Vector2(0,2),Vector2(0,-6)],2.3)
+	_senda_sn([Vector2(-9,0),Vector2(9,0)],2.4)
+	inscripcion("senales",-4,0,"Orden del gremio","Los moldes se devuelven a sus dueños. Prohibido sacar caras del pozo.")
+	inscripcion("letrero", 3, 2, "Los Hornos de Junco", "Cada casa se reconoce por las marcas de las manos.")
+	_punto("hj_magda1", -8, -5)
+	_punto("hj_magda2", -6, 1)
+	_vecino("magda", -8, -5)
+	_punto("hj_hector1", 3, 8)
+	_punto("hj_hector2", 6, 4)
+	_vecino("hector", 3, 8)
+	_punto("hj_gilda1", 0, -5)
+	_punto("hj_gilda2", -5, -3)
+	_vecino("gilda", 0, -5)
+	_punto("hj_domingo1", -8, 5)
+	_punto("hj_domingo2", -3, 7)
+	_vecino("domingo", -8, 5)
+	_punto("hj_ximena1", 8, -5)
+	_punto("hj_ximena2", 8, 4)
+	_vecino("ximena", 8, -5)
+	zona_mision("hj_junco", "Los Hornos de Junco", 22)
+
+func hj_azul() -> void:
+	giro = -0.49
+	_tinajas_hj(0, -6, 0, true)
+	_tinajas_hj(-9, -1, 1.44, true)
+	_horno_hj(8, -3, -0.92, 2, 4)
+	inscripcion("letrero", 3, 2, "Casa del Azul", "Reservar un frasco de azul para la vuelta.")
+	manada("hj_polilla_sarmiento", ["polilla_sarmiento"], 3, -6, 6, 3.1)
+	manada("hj_ratona_esmalte", ["ratona_esmalte"], 2, 7, 5, 3.1)
+	cofre(premio(2), -2, 1, 0, _barro_hj(-2,1))
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_hj_farol", "accion_hj_farol", "herramientas", "Separá el esmalte del fondo", 0, -2, "Una gota azul perfuma toda la sala.", _barro_hj(0,-2))
+	zona_mision("hj_azul", "Casa del Azul", 17)
+
+func hj_semilla() -> void:
+	giro = 0.8
+	_brocal_hj(-3, -5, 0.7)
+	_brocal_hj(4, -7, 0)
+	_tinajas_hj(9, -1, -1.57)
+	inscripcion("letrero", 3, 2, "Patio de Macetas", "Los dientes se plantan con la raíz hacia arriba.")
+	manada("hj_maceta_mandibula", ["maceta_mandibula"], 2, -8, 4, 3.1)
+	manada("hj_aguila_crisol", ["aguila_crisol"], 3, 2, 8, 3.1)
+	cofre(premio(2), -2, 1, 0, _barro_hj(-2,1))
+	brillo(0, -3, 2.5, 2, 8)
+	zona_mision("hj_semilla", "Patio de Macetas", 17)
+
+func hj_silbo() -> void:
+	giro = 1.66
+	_tinajas_hj(-5, -6, 0.15)
+	_tinajas_hj(5, -6, -0.15)
+	banderines(Vector3(-5,3,-3),Vector3(5,3,-3),9)
+	inscripcion("letrero", 3, 2, "Secadero de Ocarinas", "Si silba sin aire, tapar los agujeros.")
+	manada("hj_escarabajo_silbo", ["escarabajo_silbo"], 4, 7, 4, 3.1)
+	cofre(premio(2), -2, 1, 0, _barro_hj(-2,1))
+	brillo(0, -3, 2.5, 2, 8)
+	marca("hj_ocarina", "hj_ocarina", "herramientas", "Probá la ocarina", 1, -2, "Se oye un silbido en el pozo.", _barro_hj(1,-2))
+	zona_mision("hj_silbo", "Secadero de Ocarinas", 17)
+
+func hj_hilo() -> void:
+	giro = -0.03
+	_tinajas_hj(-6, -3, 1.08)
+	_brocal_hj(1, -6, 0)
+	inscripcion("letrero", 3, 2, "Torno del Canal", "Girar siempre hacia el lado del pulgar.")
+	manada("hj_garza_alambre", ["garza_alambre"], 3, -1, 8, 3.1)
+	cofre(premio(2), -2, 1, 0, _barro_hj(-2,1))
+	brillo(0, -3, 2.5, 2, 8)
+	marca("hj_girar", "hj_girar", "herramientas", "Calzá la placa", 0, -3, "El pulgar está a la izquierda.", _barro_hj(0,-3))
+	zona_mision("hj_hilo", "Torno del Canal", 17)
+
+func hj_luz() -> void:
+	giro = -0.62
+	_horno_hj(0, -6, 0, 2.2, 5)
+	_tinajas_hj(8, -5, -0.5, true)
+	for i in 5:
+		farol(i*2-5,-2)
+	inscripcion("letrero", 3, 2, "Patio de Faroles", "Una luz por cada bote que regrese.")
+	manada("hj_jarra_luciernaga", ["jarra_luciernaga"], 3, -7, 4, 3.1)
+	cofre(premio(2), -2, 1, 0, _barro_hj(-2,1))
+	brillo(0, -3, 2.5, 2, 8)
+	marca("hj_mecha", "hj_mecha", "herramientas", "Probá la luz", 2, -2, "Un perfume cítrico sale del farol.", _barro_hj(2,-2))
+	zona_mision("hj_luz", "Patio de Faroles", 17)
+
+func hj_fuelle() -> void:
+	giro = 2.63
+	_horno_hj(-7, -6, 1, 2, 2)
+	_horno_hj(0, -6, 0, 2, 4)
+	_horno_hj(7, -6, -1, 2, 6)
+	inscripcion("letrero", 3, 2, "Sala de Soplado", "No soplar con la boca del horno abierta.")
+	manada("hj_nutria_fuelle", ["nutria_fuelle"], 2, 5, 7, 3.1)
+	cofre(premio(2), -2, 1, 0, _barro_hj(-2,1))
+	brillo(0, -3, 2.5, 2, 8)
+	marca("hj_aire", "hj_aire", "herramientas", "Aflojá el fuelle", 1, -2, "El horno deja de respirar.", _barro_hj(1,-2))
+	zona_mision("hj_fuelle", "Sala de Soplado", 17)
+
+func hj_sauce() -> void:
+	giro = 0.17
+	_horno_hj(6, -6, -0.32, 2.7, 3)
+	_tinajas_hj(-4, -4, 0.52)
+	planta("arbol_muerto_a",-9,1,1.45)
+	inscripcion("letrero", 3, 2, "Tejar del Sauce", "Dejar un hueco en cada techo para los patos.")
+	manada("hj_sauce_tejas", ["sauce_tejas"], 4, -6, 6, 3.1)
+	cofre(premio(2), -2, 1, 0, _barro_hj(-2,1))
+	brillo(0, -3, 2.5, 2, 8)
+	marca("hj_teja", "hj_teja", "herramientas", "Buscá al pollito", 2, -3, "Doce huellas. Una sube a la rama.", _barro_hj(2,-3))
+	zona_mision("hj_sauce", "Tejar del Sauce", 17)

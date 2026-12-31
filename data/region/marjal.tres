@@ -12,7 +12,7 @@ level_max = 22
 music = &"pantano"
 ambience_day = Array[StringName]([&"pantano"])
 ambience_night = Array[StringName]([&"pantano"])
-enemies = Array[Dictionary]([{
+enemies = Array[Dictionary]([{"id": "babosa_engobe", "weight": 0.63}, {"id": "libelula_torno", "weight": 0.63}, {"id": "cuis_molde", "weight": 0.63}, {"id": "pato_tizne", "weight": 0.63}, {"id": "polilla_sarmiento", "weight": 0.63}, {"id": "ratona_esmalte", "weight": 0.63}, {"id": "garza_alambre", "weight": 0.63}, {
 "id": "acechador_pantano",
 "weight": 4.0
 }, {

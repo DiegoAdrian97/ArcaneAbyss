@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="hj_palma_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Barranca de Greda"
+type = &"reach"
+target = &"hj_greda"
+marker = &"hj_greda"
+
+[sub_resource type="Resource" id="hj_palma_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Sacá una placa de greda"
+type = &"interact"
+target = &"accion_hj_palma"
+marker = &"hj_greda"
+
+[sub_resource type="Resource" id="hj_palma_girar"]
+script = ExtResource("2_paso")
+id = &"girar"
+text = "Ajustá la placa al torno"
+type = &"interact"
+target = &"hj_girar"
+marker = &"hj_hilo"
+
+[sub_resource type="Resource" id="hj_palma_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Magda"
+type = &"interact"
+target = &"charla_hj_magda"
+marker = &"magda"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"magda"
+region = &"marjal"
+level = 17
+steps = Array[ExtResource("2_paso")]([SubResource("hj_palma_llegar"), SubResource("hj_palma_oficio"), SubResource("hj_palma_girar"), SubResource("hj_palma_volver")])
+rewards = {"xp": 3200, "resources": {"oro": 266}}
+prerequisites = Array[StringName]([])
+id = &"hj_palma"
+display_name = "La mano de abajo"
+description = "Andá a la barranca del nordeste y sacá una placa. Llevá la impresión al torno del este. Quiero saber de qué lado está el pulgar."

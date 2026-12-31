@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="hj_balde_ocarina"]
+script = ExtResource("2_paso")
+id = &"ocarina"
+text = "Llevate la ocarina de prueba"
+type = &"interact"
+target = &"hj_ocarina"
+marker = &"hj_silbo"
+
+[sub_resource type="Resource" id="hj_balde_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Ahuyentá dos cigüeñales de barro"
+count = 2
+type = &"kill"
+target = &"ciguenal_barro"
+marker = &"hj_pozo"
+
+[sub_resource type="Resource" id="hj_balde_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Invertí el contrapeso"
+type = &"interact"
+target = &"accion_hj_balde"
+marker = &"hj_pozo"
+
+[sub_resource type="Resource" id="hj_balde_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Héctor"
+type = &"interact"
+target = &"charla_hj_hector"
+marker = &"hector"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"hector"
+region = &"marjal"
+level = 18
+steps = Array[ExtResource("2_paso")]([SubResource("hj_balde_ocarina"), SubResource("hj_balde_guardia"), SubResource("hj_balde_oficio"), SubResource("hj_balde_volver")])
+rewards = {"xp": 3200, "resources": {"oro": 266}}
+prerequisites = Array[StringName]([&"hj_palma"])
+id = &"hj_balde"
+display_name = "Lo que sube con el agua"
+description = "Recogé la ocarina del secadero al nordeste y frená dos cigüeñales junto al pozo, más al este. Invertí el contrapeso para que baje el balde vacío."

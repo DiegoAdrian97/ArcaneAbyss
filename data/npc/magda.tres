@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"marjal"
+dialogue = &"dlg_magda"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "hj_magda1"}, {"anim": "sit", "hour": 10, "point": "hj_magda2"}, {"anim": "work", "hour": 16, "point": "hj_magda1"}, {"anim": "idle", "hour": 22, "point": "hj_magda2"}])
+greetings = {1: ["Mirá mi mano. Ahora mirá la huella que hay dentro de esta jarra. Hasta la cicatriz es igual."], "extra": [{"conditions": [{"type": "flag", "id": "hj_cocido", "value": true}], "lines": ["Volví a meter la mano en la greda. Esta vez elegí yo."]}]}
+aspecto = {&"cara": &"mei", &"pelo": &"pelo_coleta", &"color": &"ceniza", &"barba": &"", &"canas": 0.12, &"sombrero": false}
+id = &"magda"
+display_name = "Magda la barrera"

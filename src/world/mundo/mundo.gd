@@ -365,6 +365,19 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "ln_hilo", "x": -704, "z": 3648, "b": "archipielago", "r": 17, "y": 18.3},
 	{"t": "ln_mantel", "x": -960, "z": 3776, "b": "archipielago", "r": 17, "y": 4.6},
 	{"t": "ln_rayo", "x": -816, "z": 3776, "b": "archipielago", "r": 17, "y": 19.1},
+	# Los Hornos de Junco (10, 14)
+	{"t": "hj_greda", "x": -1360, "z": 304, "b": "marjal", "r": 17, "y": 8.7},
+	{"t": "hj_pozo", "x": -1088, "z": 304, "b": "marjal", "r": 17, "y": 8.0},
+	{"t": "hj_horno", "x": -1192, "z": 672, "b": "marjal", "r": 17, "y": 8.5},
+	{"t": "hj_nido", "x": -1472, "z": 560, "b": "marjal", "r": 17, "y": 8.6},
+	{"t": "hj_junco", "x": -1472, "z": 432, "b": "marjal", "r": 22, "y": 8.3},
+	{"t": "hj_azul", "x": -1096, "z": 544, "b": "marjal", "r": 17, "y": 8.5},
+	{"t": "hj_semilla", "x": -1496, "z": 304, "b": "marjal", "r": 17, "y": 10.4},
+	{"t": "hj_silbo", "x": -1224, "z": 304, "b": "marjal", "r": 17, "y": 7.5},
+	{"t": "hj_hilo", "x": -1360, "z": 432, "b": "marjal", "r": 17, "y": 7.9},
+	{"t": "hj_luz", "x": -1360, "z": 560, "b": "marjal", "r": 17, "y": 7.9},
+	{"t": "hj_fuelle", "x": -1088, "z": 432, "b": "marjal", "r": 17, "y": 7.3},
+	{"t": "hj_sauce", "x": -1360, "z": 672, "b": "marjal", "r": 17, "y": 8.5},
 ]
 
 static var _datos: MundoData

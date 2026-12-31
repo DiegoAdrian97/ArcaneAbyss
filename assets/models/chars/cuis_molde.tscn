@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/junco/arcilla.gd" id="1"]
+
+[node name="cuis_molde" type="Node3D"]
+script = ExtResource("1")
+especie = &"cuis_molde"
+altura = 0.49
+pulso = 1.69
+paso = [["iz", Vector3(28.0, 0.0, 0.0), 0.0, 1], ["de", Vector3(-28.0, 0.0, 0.0), 0.125, 1], ["pecho", Vector3(7.0, 0.0, 0.0), 0.25, 1]]
+poses = [{"iz": Vector3(0.0, 0.0, 34.0), "de": Vector3(0.0, 0.0, -34.0)}, {"pecho": Vector3(-22.0, 0.0, 0.0), "iz": Vector3(0.0, -31.0, 0.0), "de": Vector3(0.0, 31.0, 0.0)}, {"e:pecho": Vector3(1.33, 0.68, 1.0)}, {"p:pecho": Vector3(0.0, 0.5, -0.2)}]
+partes = Array[Dictionary]([
+{"padre":"pecho", "pos":Vector3(0.000,0.000,0.160), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.43], "mat":"pelo"},
+{"padre":"pecho", "pos":Vector3(0.000,0.030,-0.300), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.32], "mat":"pelo"},
+{"padre":"iz", "pos":Vector3(-0.350,0.020,0.120), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.24180000000000001, 0.31], "mat":"caña"},
+{"padre":"de", "pos":Vector3(0.350,0.020,0.120), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.24180000000000001, 0.31], "mat":"caña"},
+{"padre":"iz", "pos":Vector3(-0.350,0.020,0.120), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.1794, 0.22999999999999998], "mat":"caña"},
+{"padre":"de", "pos":Vector3(0.350,0.020,0.120), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.1794, 0.22999999999999998], "mat":"caña"},
+{"padre":"iz", "pos":Vector3(-0.350,0.020,0.120), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.11699999999999999, 0.15], "mat":"caña"},
+{"padre":"de", "pos":Vector3(0.350,0.020,0.120), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.11699999999999999, 0.15], "mat":"caña"},
+{"padre":"iz", "pos":Vector3(-0.240,0.290,-0.230), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.14], "mat":"greda"},
+{"padre":"de", "pos":Vector3(0.240,0.290,-0.230), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.14], "mat":"greda"},
+{"padre":"iz", "pos":Vector3(-0.220,-0.310,-0.210), "rot":Vector3(0,0,-16), "forma":"caja", "tam":[0.072, 0.35, 0.095], "mat":"pelo"},
+{"padre":"de", "pos":Vector3(0.220,-0.310,-0.210), "rot":Vector3(0,0,16), "forma":"caja", "tam":[0.072, 0.35, 0.095], "mat":"pelo"},
+{"padre":"iz", "pos":Vector3(-0.266,-0.464,-0.210), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.097], "mat":"tizne"},
+{"padre":"de", "pos":Vector3(0.266,-0.464,-0.210), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.097], "mat":"tizne"},
+{"padre":"iz", "pos":Vector3(-0.220,-0.310,0.280), "rot":Vector3(0,0,-16), "forma":"caja", "tam":[0.072, 0.35, 0.095], "mat":"pelo"},
+{"padre":"de", "pos":Vector3(0.220,-0.310,0.280), "rot":Vector3(0,0,16), "forma":"caja", "tam":[0.072, 0.35, 0.095], "mat":"pelo"},
+{"padre":"iz", "pos":Vector3(-0.266,-0.464,0.280), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.097], "mat":"tizne"},
+{"padre":"de", "pos":Vector3(0.266,-0.464,0.280), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.097], "mat":"tizne"},
+{"padre":"iz", "pos":Vector3(-0.049,-0.060,-0.610), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.083, 0.15, 0.05], "mat":"caña"},
+{"padre":"de", "pos":Vector3(0.049,-0.060,-0.610), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.083, 0.15, 0.05], "mat":"caña"},
+{"padre":"testa", "pos":Vector3(-0.160,0.105,-0.540), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.065], "mat":"tizne"},
+{"padre":"testa", "pos":Vector3(0.160,0.105,-0.540), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.065], "mat":"tizne"},
+{"padre":"testa", "pos":Vector3(-0.160,0.105,-0.593), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.033800000000000004], "mat":"azul"},
+{"padre":"testa", "pos":Vector3(0.160,0.105,-0.593), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.033800000000000004], "mat":"azul"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.49, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.49, 0)

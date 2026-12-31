@@ -797,3 +797,30 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 768…1280, z 768…1280.
 | `ln_mantel` | zona | (-960,3776) | Tendal de la Otra Orilla · mantel_fugitivo |
 | `ln_trebol` | interacción | Tendal de la Otra Orilla | Compará los tréboles |
 | `ln_rayo` | zona | (-816,3776) | Probador del Rayo · maniqui_rayo |
+
+## Los Hornos de Junco (Marjal de los Ecos)
+
+| ID | Tipo | (x,z) | Uso |
+|---|---|---|---|
+| `hj_greda` | zona | (-1360,304) | Barranca de Greda · babosa_engobe, libelula_torno, pez_sello |
+| `hj_pozo` | zona | (-1088,304) | Pozo de los Sellos · ciguenal_barro, cuis_molde, cangrejo_asa |
+| `hj_horno` | zona | (-1192,672) | Horno de las Copias · larva_humero, alfarero_ciego, tinaja_cienpies |
+| `hj_nido` | zona | (-1472,560) | Brasero del Pato · pato_tizne, rana_ocho |
+| `hj_junco` | zona | (-1472,432) | Los Hornos de Junco · caserío alfarero |
+| `magda` | vecino | Los Hornos de Junco | `hj_magda1`, `hj_magda2`, `hj_palma`, `accion_hj_palma`, `charla_hj_magda` |
+| `hector` | vecino | Los Hornos de Junco | `hj_hector1`, `hj_hector2`, `hj_balde`, `accion_hj_balde`, `charla_hj_hector` |
+| `gilda` | vecino | Los Hornos de Junco | `hj_gilda1`, `hj_gilda2`, `hj_rostro`, `accion_hj_rostro`, `charla_hj_gilda` |
+| `domingo` | vecino | Los Hornos de Junco | `hj_domingo1`, `hj_domingo2`, `hj_huevo`, `accion_hj_huevo`, `charla_hj_domingo` |
+| `ximena` | vecino | Los Hornos de Junco | `hj_ximena1`, `hj_ximena2`, `hj_farol`, `accion_hj_farol`, `charla_hj_ximena` |
+| `hj_azul` | zona | (-1096,544) | Casa del Azul · polilla_sarmiento, ratona_esmalte |
+| `hj_semilla` | zona | (-1496,304) | Patio de Macetas · maceta_mandibula, aguila_crisol |
+| `hj_silbo` | zona | (-1224,304) | Secadero de Ocarinas · escarabajo_silbo |
+| `hj_ocarina` | interacción | Secadero de Ocarinas | Probá la ocarina |
+| `hj_hilo` | zona | (-1360,432) | Torno del Canal · garza_alambre |
+| `hj_girar` | interacción | Torno del Canal | Calzá la placa |
+| `hj_luz` | zona | (-1360,560) | Patio de Faroles · jarra_luciernaga |
+| `hj_mecha` | interacción | Patio de Faroles | Probá la luz |
+| `hj_fuelle` | zona | (-1088,432) | Sala de Soplado · nutria_fuelle |
+| `hj_aire` | interacción | Sala de Soplado | Aflojá el fuelle |
+| `hj_sauce` | zona | (-1360,672) | Tejar del Sauce · sauce_tejas |
+| `hj_teja` | interacción | Tejar del Sauce | Buscá al pollito |

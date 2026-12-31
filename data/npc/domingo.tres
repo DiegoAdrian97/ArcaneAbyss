@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"marjal"
+dialogue = &"dlg_domingo"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "hj_domingo1"}, {"anim": "sit", "hour": 10, "point": "hj_domingo2"}, {"anim": "work", "hour": 16, "point": "hj_domingo1"}, {"anim": "idle", "hour": 22, "point": "hj_domingo2"}])
+greetings = {1: ["Once pollitos, doce cascarones. No pienso entregar otro techo sin resolver la cuenta."], "extra": [{"conditions": [{"type": "flag", "id": "hj_cocido", "value": true}], "lines": ["Ahora tengo doce inspectores de techos."]}]}
+aspecto = {&"cara": &"ramiro", &"pelo": &"pelo_lado", &"color": &"pelirrojo", &"barba": &"barba_bigote", &"canas": 0.4, &"sombrero": false}
+id = &"domingo"
+display_name = "Domingo el tejero"

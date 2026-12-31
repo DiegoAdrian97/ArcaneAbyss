@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"larva_humero"
+display_name = "Larva de humero"
+scene_path = "res://assets/models/chars/larva_humero.tscn"
+description = "Excava túneles en las chimeneas encendidas."
+archetype = &"hechicero"
+base_hp = 96.0
+base_damage = 12.0
+base_xp = 27.0
+armor = 10.0
+resists = Dictionary[StringName, float]({&"fisico": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 3.5
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"hj_hocico_de_hollin", "shape": &"coccion", "kind": &"melee", "anim": &"attack_a", "range": 2.8, "windup": 0.51, "recover": 0.81, "cooldown": 2.8, "damage_mult": 0.54, "element": &"fisico", "knockback": 4}, {"id": &"hj_galerias_de_tiro", "shape": &"coccion", "kind": &"area", "anim": &"attack_b", "range": 9.5, "windup": 0.93, "recover": 1.49, "cooldown": 8.0, "damage_mult": 0.73, "element": &"arcano", "knockback": 4}])

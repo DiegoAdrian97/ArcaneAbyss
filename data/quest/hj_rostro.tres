@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="hj_rostro_aire"]
+script = ExtResource("2_paso")
+id = &"aire"
+text = "Soltá la válvula del fuelle"
+type = &"interact"
+target = &"hj_aire"
+marker = &"hj_fuelle"
+
+[sub_resource type="Resource" id="hj_rostro_mando"]
+script = ExtResource("2_paso")
+id = &"mando"
+text = "Vencé al Alfarero ciego"
+type = &"kill"
+target = &"alfarero_ciego"
+marker = &"hj_horno"
+
+[sub_resource type="Resource" id="hj_rostro_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Sacá la cara del horno"
+type = &"interact"
+target = &"accion_hj_rostro"
+marker = &"hj_horno"
+
+[sub_resource type="Resource" id="hj_rostro_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Decidí el destino de la cara con Gilda"
+type = &"choice"
+options = Array[Dictionary]([{"id": "rio", "text": "Devolvamos la arcilla al río.", "rewards": {}, "effects": [{"type": "flag", "id": "hj_rio", "value": true}]}, {"id": "puerta", "text": "Que se quede en la puerta.", "rewards": {}, "effects": [{"type": "flag", "id": "hj_puerta", "value": true}]}])
+marker = &"gilda"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"gilda"
+region = &"marjal"
+level = 19
+steps = Array[ExtResource("2_paso")]([SubResource("hj_rostro_aire"), SubResource("hj_rostro_mando"), SubResource("hj_rostro_oficio"), SubResource("hj_rostro_volver")])
+rewards = {"xp": 5100, "resources": {"oro": 266}, "flags": {"hj_cocido": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"hj_balde"])
+id = &"hj_rostro"
+display_name = "La última hornada"
+description = "Desconectá el fuelle de la sala oriental. Al sudeste vencé al Alfarero ciego y sacá su cara del horno antes de que endurezca."

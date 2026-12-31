@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="hj_farol_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Casa del Azul"
+type = &"reach"
+target = &"hj_azul"
+marker = &"hj_azul"
+
+[sub_resource type="Resource" id="hj_farol_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Separá el esmalte del fondo"
+type = &"interact"
+target = &"accion_hj_farol"
+marker = &"hj_azul"
+
+[sub_resource type="Resource" id="hj_farol_mecha"]
+script = ExtResource("2_paso")
+id = &"mecha"
+text = "Encendé la muestra"
+type = &"interact"
+target = &"hj_mecha"
+marker = &"hj_luz"
+
+[sub_resource type="Resource" id="hj_farol_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Ximena"
+type = &"interact"
+target = &"charla_hj_ximena"
+marker = &"ximena"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"ximena"
+region = &"marjal"
+level = 21
+steps = Array[ExtResource("2_paso")]([SubResource("hj_farol_llegar"), SubResource("hj_farol_oficio"), SubResource("hj_farol_mecha"), SubResource("hj_farol_volver")])
+rewards = {"xp": 3200, "resources": {"oro": 266}}
+prerequisites = Array[StringName]([])
+id = &"hj_farol"
+display_name = "Azul de cocina"
+description = "Sacá la última cucharada del depósito de la Casa del Azul al este. Encendé una muestra en el Patio de Faroles de regreso."

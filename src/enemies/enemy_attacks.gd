@@ -21,6 +21,7 @@ const IMPRENTA := preload("res://src/enemies/imprenta/plancha.gd")
 const FARO := preload("res://src/enemies/faro/canto.gd")
 const VIOLINES := preload("res://src/enemies/violines/tension.gd")
 const NUBES := preload("res://src/enemies/nubes/colada.gd")
+const JUNCO := preload("res://src/enemies/junco/coccion.gd")
 const POSTAL := preload("res://src/enemies/eco/ataques_postales.gd")
 const CALCINADA := preload("res://src/enemies/calcinada_attacks.gd")
 const ALUD := preload("res://src/enemies/alud_attacks.gd")
@@ -141,6 +142,8 @@ static func release(e: Enemy, a: Dictionary, locked: Vector3) -> void:
 			VIOLINES.release(e, a, locked)
 		&"colada":
 			NUBES.release(e, a, locked)
+		&"coccion":
+			JUNCO.release(e, a, locked)
 		&"postal":
 			POSTAL.release(e, a, locked)
 		&"calcinada":
