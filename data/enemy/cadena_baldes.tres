@@ -28,4 +28,4 @@ phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"calcinadas"])
 loot_table = &"arq_bestia"
-attacks = Array[Dictionary]([{"id": &"baldazo_de_brasa", "anim": &"attack_a", "kind": &"melee", "shape": &"quema", "fx": &"baldazo_de_brasa", "range": 3.6, "arc": 70.0, "windup": 0.5, "recover": 1.00, "cooldown": 2.6, "damage_mult": 1.0, "element": &"fuego", "knockback": 2.0}, {"id": &"pasamanos", "anim": &"attack_b", "kind": &"distancia", "shape": &"quema", "fx": &"pasamanos", "range": 9.0, "radius": 9.0, "windup": 1.0, "recover": 3.05, "cooldown": 12.5, "damage_mult": 0.95, "element": &"fuego", "knockback": 2.5}])
+attacks = Array[Dictionary]([{"id": &"baldazo_de_brasa", "anim": &"attack_a", "kind": &"melee", "shape": &"quema", "fx": &"baldazo_de_brasa", "range": 3.6, "arc": 70.0, "windup": 0.6, "recover": 1.00, "cooldown": 2.6, "damage_mult": 1.0, "element": &"fuego", "knockback": 2.0}, {"id": &"pasamanos", "anim": &"attack_b", "kind": &"distancia", "shape": &"quema", "fx": &"pasamanos", "range": 9.0, "radius": 9.0, "windup": 1.0, "recover": 3.05, "cooldown": 12.5, "damage_mult": 0.95, "element": &"fuego", "knockback": 2.5}])

@@ -517,7 +517,7 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 3072…3584, z −512…0
 | `fv_casa` | zona | (3416,-152) | la última casa, que sigue ardiendo; `fv3`: 1 `casa_retama`; además `caldera_rinoceronte`, `cortina_encendida` |
 | `fv_polvorin` / `cajon_polvora` | zona / interact ×3 | (3516,-72) | el polvorín y el castillo de fuegos; `fvs2`: 4 `canita_voladora`; además `autobomba_desbocada`, `casco_ermitano` |
 | `obdulia` `eladio` `aparicio` `candela` `fulgencio` | NPC | `fv_cuartel` | dan `fv1`, `fvs1`, `fv2`, `fv3` y `fvs2`; `obdulia` también cierra `fv3` y lleva la decisión |
-| `parada_obdulia1…5` `parada_eladio1…5` `parada_aparicio1…5` `parada_candela1…5` `parada_fulgencio1…5` | spot de rutina | `fv_cuartel` | |
+| `parada_obdulia1` `parada_obdulia2` `parada_obdulia3` `parada_obdulia4` `parada_obdulia5` `parada_eladio1` `parada_eladio2` `parada_eladio3` `parada_eladio4` `parada_eladio5` `parada_aparicio1` `parada_aparicio2` `parada_aparicio3` `parada_aparicio4` `parada_aparicio5` `parada_candela1` `parada_candela2` `parada_candela3` `parada_candela4` `parada_candela5` `parada_fulgencio1` `parada_fulgencio2` `parada_fulgencio3` `parada_fulgencio4` `parada_fulgencio5` | spot de rutina | `fv_cuartel` | |
 
 
 ## La Kermés de la Última Rifa (Pantano de las Almas)
