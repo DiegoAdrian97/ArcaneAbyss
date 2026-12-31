@@ -8,6 +8,8 @@ Codex y Claude trabajan a la vez en el rework del mapa, cada uno en una zona dis
 2. **Reservá antes de empezar:** agregá tu fila en "En curso" con zona, región, sector (x, z), quién sos (Codex o Claude) y desde cuándo (fecha y hora de Argentina). Pusheá solo ese archivo a `main`, con `[skip ci]` en el mensaje del commit. Si el push es rechazado, hacé fetch y rebase y volvé a leer el registro: si la zona ya fue tomada, elegí otra.
 3. **Antes del push final:** hacé fetch y rebase sobre `origin/main`, sin force push, y conservá los cambios del otro. Si los dos tocaron un mismo archivo, quien llega segundo espera el push del otro e integra lo suyo encima. La versión del juego sube desde la que esté en `main`.
 4. **Al terminar:** pasá tu fila de "En curso" a "Hechas" con su commit, y actualizá la tabla "Avance por región" del registro, `docs/rework-mapa/zonas.json` y `docs/rework-mapa/mapa-rework.png`.
+   - El mapa es uno solo y lo comparten Codex y Claude. Ya hecho el fetch y el rebase, agregá tu zona a `zonas.json` conservando las del otro y redibujalo: `python3 docs/rework-mapa/dibujar.py docs/rework-mapa/mapa-base.png docs/rework-mapa/mapa-rework.png`.
+   - No edites la imagen a mano. Si el PNG choca en un rebase, resolvé `zonas.json` y volvé a dibujar.
 5. **Reservas ajenas:** no borres ni completes una reserva que no sea tuya.
 
 ### Contenido mínimo por zona
