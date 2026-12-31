@@ -104,7 +104,11 @@ func _profile() -> Dictionary:
 		var item: ItemInstance = c.equipment.get(key)
 		if item and String(item.base_id).is_valid_identifier():
 			gear.append([String(key),String(item.base_id),String(item.rarity)])
-	return {"gear":gear,"name":String(c.name).strip_escapes().left(32),"level":c.level,"hero":String(c.hero_class)}
+	var look := {}
+	for key: Variant in c.look:
+		if c.look[key] is String or c.look[key] is StringName:
+			look[String(key)] = String(c.look[key])
+	return {"gear":gear,"look":look,"name":String(c.name).strip_escapes().left(32),"level":c.level,"hero":String(c.hero_class)}
 
 func _dress(body: PlayerBody, gear: Array) -> void:
 	var equipment := {}
@@ -257,6 +261,7 @@ func _process(delta: float) -> void:
 			body = PlayerBody.new()
 			add_child(body)
 			body.manual_animation() # los gestos se suman después de avanzar el clip
+			body.set_look(net.members[id].get("look",{})) # la cara y el pelo que eligió al crearse
 			_dress(body,net.members[id].gear)
 			var plate := preload("res://src/ui/party_plate.gd").new()
 			body.add_child(plate)

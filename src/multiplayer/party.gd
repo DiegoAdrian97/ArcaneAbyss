@@ -10,7 +10,7 @@ signal dropped ## se cortó sin que nadie se fuera: conviene volver a entrar
 signal ended ## el anfitrión cerró la sala o nos sacó
 signal notice(line: String)
 
-const VERSION := "coop-10" # subirlo cuando cambien los mensajes: Windows y Mac se entienden si coincide
+const VERSION := "coop-11" # subirlo cuando cambien los mensajes: Windows y Mac se entienden si coincide
 const PORT := 27481
 const Keys := preload("res://src/multiplayer/invite.gd")
 var members := {}
@@ -179,8 +179,14 @@ func start(address: String, data: Dictionary, hosting: bool, port := PORT, room 
 	return OK
 
 func _valid(d: Dictionary) -> bool:
-	if d.size() != 4 or not d.get("gear") is Array or d.gear.size() > 7:
+	if d.size() != (5 if d.has("look") else 4) or not d.get("gear") is Array or d.gear.size() > 7:
 		return false
+	if d.has("look"): # la apariencia: solo textos cortos; Rostro descarta lo que no conozca
+		if not d.look is Dictionary or d.look.size() > 8:
+			return false
+		for key: Variant in d.look:
+			if not key is String or not d.look[key] is String or key.length() > 32 or d.look[key].length() > 32:
+				return false
 	for piece: Variant in d.gear:
 		if not piece is Array or piece.size() != 3:
 			return false
