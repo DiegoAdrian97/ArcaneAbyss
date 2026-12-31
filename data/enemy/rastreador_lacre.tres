@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"rastreador_lacre"
+display_name = "Rastreador de lacre"
+archetype = &"bestia"
+base_hp = 74.0
+base_damage = 10.0
+base_xp = 24.0
+armor = 0.0
+resists = Dictionary[StringName, float]({&"fuego": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/fiera_montaraz.tscn"
+model_scale = 0.88
+move_speed = 2.0
+run_speed = 5.4
+sight_range = 22.0
+sight_angle = 130.0
+hearing_range = 18.0
+attack_range = 2.0
+retreat_hp = 0.0
+poise = 34.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"animal"])
+attacks = Array[Dictionary]([{"id": &"desgarro", "shape": &"arc", "kind": &"melee", "anim": &"attack_a", "damage_mult": 0.85, "windup": 0.45, "recover": 0.5, "cooldown": 1.5, "range": 2.2, "element": &"fisico", "arc": 100, "statuses": [{"id": &"sangrado", "seconds": 4.0, "potency": 0.0, "dps": 0.12}]}, {"id": &"salto", "shape": &"lunge", "kind": &"melee", "anim": &"attack_b", "damage_mult": 1.3, "windup": 0.6, "recover": 1.0, "cooldown": 3.2, "range": 6.5, "element": &"fisico", "min_range": 3.0, "speed": 15.0, "active": 0.5, "knockback": 3.0}])
+description = "Sigue el olor de las cartas abiertas. Salta de cerca y vuelve a morder."
+loot_table = &"arq_bestia"

@@ -204,3 +204,13 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 
 ## Enemigos usados por pasos
 `acechador` `guardian` `esbirro_oseo` `custodio` `madre_ecos` `coloso_prismatico` `archimaga_selene` `gran_inquisidor` `primer_arcanista` `espectro` `acechador_colmillo` `espectro_campanero` `guardian_primero` `invocador_viuda` `capitan_ferro` `guardia_orden` `adepto_circulo` `espectro_vacio` `espectro_pantano` `acechador_hielo` `guardian_hielo` `hechicero` `invocador` (y "élite" para `contrato_elite`). Cadenas de especialización: además `bandolero` `bruto_camino` `toro_ceniza` `fiera_monte` `guardian_musgo`.
+
+## La Posta del Eco (Valle)
+
+| ID | Tipo | (x,z) | Uso |
+|---|---|---|---|
+| `posta_eco` | zona | (−3000,−1870) | Posada y establo |
+| `alda` | NPC | posta | `eco_alda1`, `eco_alda2`, entrega de `eco_sacos` por `charla_alda_eco` |
+| `beltran` | NPC | posta | `eco_beltran1`, `eco_beltran2`, entrega de `eco_prensa` por `charla_beltran_eco` |
+| `carro_eco` / `saca_eco` | zona / interact | (−2880,−1870) | `eco_sacos`, dos `rastreador_lacre` |
+| `torre_eco` / `matriz_eco` | zona / interact | (−2940,−1970) | `eco_prensa`, dos `copista_hueco` |

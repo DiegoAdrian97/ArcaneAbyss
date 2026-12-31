@@ -1939,3 +1939,43 @@ func jefe() -> void:
 	boss.elite_chance = 0.0
 	cofre("jefe", 0, -r + 7.0, PI)
 	kit.trigger(root, uid(), x, z, Vector3(p.r * 2.0, 20, p.r * 2.0), nombre())
+
+# La Posta del Eco
+func posta_eco() -> void:
+	giro = 0.0
+	_sin_pasto(0, 0, 11.0)
+	pon("taberna", 0, -6, PI)
+	pon("establo", -10, 3, PI * 0.5)
+	pon("carro", 9, 4, 1.2)
+	for lado in [-4, 4]:
+		pon("farol", lado, 5)
+		brillo(lado, 5, 2.3, 1.8, 8.0)
+	inscripcion("tabla", 0, 7, "Tarifa postal", "Una moneda por hoja. Dos por respuesta. Si la respuesta llega antes que la carta, avisale a Alda.")
+	_punto("eco_alda1", 5, 2, Vector2(9, 4))
+	_punto("eco_alda2", 2, 4)
+	_punto("eco_beltran1", -5, 2)
+	_punto("eco_beltran2", -2, 4)
+	_vecino("alda", 5, 2)
+	_vecino("beltran", -5, 2)
+	zona_mision("posta_eco", "La Posta del Eco", 18)
+
+func carro_eco() -> void:
+	giro = 0.0
+	pon("carro", 0, -3, 1.1).rotate_z(1.4)
+	pon("barril", 4, -1)
+	pon("muro_b", -6, -4, 0.6)
+	marca("saca_eco", "saca_eco", "herramientas", "Abrir la saca", 0, 1, "Todas las cartas tienen el mismo sello. La cera sigue blanda.")
+	manada("eco_perros", ["rastreador_lacre"], 3, -5, 5, 5)
+	zona_mision("carro_eco", "El Carro Volcado", 18)
+
+func torre_eco() -> void:
+	giro = 0.0
+	pon("torre", 0, -4)
+	for lado in [-1, 1]:
+		pon("muro_b", lado * 7, 3, lado * 0.6)
+		pon("farol", lado * 3, 2)
+		brillo(lado * 3, 2, 2.3, 1.5, 6)
+	inscripcion("tabla", -4, 6, "Libro de entregas", "Día primero, dos cartas. Día segundo, cuatro. Día décimo, se acabó el papel. Día undécimo, los árboles empezaron a andar.")
+	marca("matriz_eco", "matriz_eco", "herramientas", "Retirar la matriz", 0, 3, "Bajo la tinta hay dos nombres grabados con punta de compás.")
+	manada("eco_guardias", ["copista_hueco"], 2, 0, 8, 4)
+	zona_mision("torre_eco", "La Torre del Copista", 18)

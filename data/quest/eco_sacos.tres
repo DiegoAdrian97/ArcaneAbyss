@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_eco_sacos_0"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Andá al Carro Volcado al este"
+type = &"reach"
+target = &"carro_eco"
+marker = &"carro_eco"
+
+[sub_resource type="Resource" id="Resource_eco_sacos_1"]
+script = ExtResource("2_paso")
+id = &"defensores"
+text = "Eliminá a dos rastreadores de lacre"
+type = &"kill"
+target = &"rastreador_lacre"
+count = 2
+marker = &"carro_eco"
+
+[sub_resource type="Resource" id="Resource_eco_sacos_3"]
+script = ExtResource("2_paso")
+id = &"recoger"
+text = "Recogé la saca"
+type = &"interact"
+target = &"saca_eco"
+count = 1
+marker = &"carro_eco"
+
+[sub_resource type="Resource" id="Resource_eco_sacos_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Alda"
+type = &"interact"
+target = &"charla_alda_eco"
+marker = &"alda"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"alda"
+region = &"valle"
+level = 21
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_eco_sacos_0"), SubResource("Resource_eco_sacos_1"), SubResource("Resource_eco_sacos_3"), SubResource("Resource_eco_sacos_4")])
+rewards = {"xp": 2100, "resources": {"oro": 65}}
+prerequisites = Array[StringName]([])
+id = &"eco_sacos"
+display_name = "Correo sin dueño"
+description = "Los rastreadores huelen el lacre. Ahuyentá a dos y traé la saca del carro volcado al este. Quiero ver de dónde salió esa carta."

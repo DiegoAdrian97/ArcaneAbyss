@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Alda", "text": "Si escuchás tu nombre, quedate acá. Los perros también lo escuchan.", "options": [{"text": "Traje lo que me pediste.", "next": "fin", "conditions": [{"type": "quest_step", "id": "eco_sacos", "value": "volver"}], "effects": []}, {"text": "¿Qué puedo hacer?", "next": "pide", "conditions": [{"type": "can_start", "id": "eco_sacos"}], "effects": []}, {"text": "¿Qué pasa con las cartas?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Alda", "text": "A mi hermana la enterramos en invierno. El lunes me escribió para pedirme que le guarde un sitio en el carro. Reconocí la letra. Hasta la mancha del mate era la misma.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "eco_sacos"}], "effects": []}, {"text": "Entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Alda", "text": "Los rastreadores huelen el lacre. Ahuyentá a dos y traé la saca del carro volcado al este. Quiero ver de dónde salió esa carta.", "options": [{"text": "Voy en camino.", "next": "", "conditions": [{"type": "can_start", "id": "eco_sacos"}], "effects": [{"type": "quest_start", "id": "eco_sacos"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Alda", "text": "¡Tiene nuestro sello! El viejo de la torre copiaba cartas para los que no sabían escribir. Beltrán guarda la llave.", "options": [{"text": "Que tengas buen viaje.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_alda_eco", "value": "interact"}]}]}])
+id = &"dlg_alda"
+display_name = "Alda"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Beltrán", "text": "Las cartas viejas se queman. Esa era mi parte del trato.", "options": [{"text": "Traje lo que me pediste.", "next": "fin", "conditions": [{"type": "quest_step", "id": "eco_prensa", "value": "volver"}], "effects": []}, {"text": "¿Qué puedo hacer?", "next": "pide", "conditions": [{"type": "can_start", "id": "eco_prensa"}], "effects": []}, {"text": "¿Qué pasa con las cartas?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Beltrán", "text": "Guardé la de mi hijo. La pasé por la prensa una vez, para tener dos. Ahora cada noche la torre me manda otra. Ayer llegó una en la que me pedía salir.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "eco_prensa"}], "effects": []}, {"text": "Entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Beltrán", "text": "En la torre al noreste hay dos copistas de corteza. Derribalos y sacá la matriz antes de que impriman otra voz.", "options": [{"text": "Voy en camino.", "next": "", "conditions": [{"type": "can_start", "id": "eco_prensa"}], "effects": [{"type": "quest_start", "id": "eco_prensa"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Beltrán", "text": "Hay dos letras en el dorso. Mi hijo y la hermana de Alda estudiaban juntos. Voy a llevarle la matriz. Esta vez voy en persona.", "options": [{"text": "Que tengas buen viaje.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_beltran_eco", "value": "interact"}]}]}])
+id = &"dlg_beltran"
+display_name = "Beltrán"

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_eco_prensa_0"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Andá a la Torre del Copista al noreste"
+type = &"reach"
+target = &"torre_eco"
+marker = &"torre_eco"
+
+[sub_resource type="Resource" id="Resource_eco_prensa_1"]
+script = ExtResource("2_paso")
+id = &"defensores"
+text = "Derribá a dos copistas huecos"
+type = &"kill"
+target = &"copista_hueco"
+count = 2
+marker = &"torre_eco"
+
+[sub_resource type="Resource" id="Resource_eco_prensa_3"]
+script = ExtResource("2_paso")
+id = &"recoger"
+text = "Retirá la matriz"
+type = &"interact"
+target = &"matriz_eco"
+count = 1
+marker = &"torre_eco"
+
+[sub_resource type="Resource" id="Resource_eco_prensa_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Beltrán"
+type = &"interact"
+target = &"charla_beltran_eco"
+marker = &"beltran"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"beltran"
+region = &"valle"
+level = 21
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_eco_prensa_0"), SubResource("Resource_eco_prensa_1"), SubResource("Resource_eco_prensa_3"), SubResource("Resource_eco_prensa_4")])
+rewards = {"xp": 2100, "resources": {"oro": 65}}
+prerequisites = Array[StringName]([&"eco_sacos"])
+id = &"eco_prensa"
+display_name = "La última copia"
+description = "En la torre al noreste hay dos copistas de corteza. Derribalos y sacá la matriz antes de que impriman otra voz."

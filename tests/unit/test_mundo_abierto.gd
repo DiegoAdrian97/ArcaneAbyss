@@ -279,7 +279,8 @@ func test_costra_negra() -> void:
 func _hallados(s: Node, barrio: String) -> Dictionary:
 	var found := {}
 	var sectors: Dictionary[Vector2i, bool] = {}
-	var barrios := {"turbal": ["aldea_turberos", "cortaderos_turba", "relicario_turba", "nido_cirios", "pozo_vejigas", "zanja_anguilas", "juncal_tejedores"],
+	var barrios := {"eco": ["posta_eco", "carro_eco", "torre_eco"],
+		"turbal": ["aldea_turberos", "cortaderos_turba", "relicario_turba", "nido_cirios", "pozo_vejigas", "zanja_anguilas", "juncal_tejedores"],
 		"vidriera": ["aldea_vidrieros", "horno_sol", "osario_cantor", "aguja_cantora", "taller_hundido", "caravana_enterrada"],
 		"costra": ["aldea_fundidores", "patio_moldes", "yunque_mayor", "colada_vieja", "fuelles_muertos", "cenizal_hondo", "escorial", "chimeneas_hollin", "boca_durmiente"]}
 	for p: Dictionary in Mundo.FIJOS:
@@ -317,3 +318,12 @@ func _vecinos_y_misiones(found: Dictionary, vecinos: Array, misiones: Array) -> 
 				ok(found.has(step.marker), "%s/%s: marcador %s" % [q, step.id, step.marker])
 			if step.type == &"interact" and not String(step.target).begins_with("charla_"):
 				ok(found.has(step.target), "%s/%s: objetivo %s" % [q, step.id, step.target])
+
+
+func test_posta_eco() -> void:
+	var s := _armar(-3000, -1870)
+	var found := _hallados(s, "eco")
+	for id: StringName in [&"rastreador_lacre", &"copista_hueco"]:
+		ok(found.has(id) and Database.get_def(&"enemy", id) != null, "falta %s" % id)
+	_vecinos_y_misiones(found, ["alda", "beltran"], [&"eco_sacos", &"eco_prensa"])
+	s.free()

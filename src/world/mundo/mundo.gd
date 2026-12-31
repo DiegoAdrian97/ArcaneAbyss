@@ -52,6 +52,10 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "escorial", "x": 2776, "z": -1398, "b": "calcinadas", "r": 15, "y": 36.6},
 	{"t": "chimeneas_hollin", "x": 2636, "z": -1336, "b": "calcinadas", "r": 12, "y": 32.2},
 	{"t": "boca_durmiente", "x": 2784, "z": -1452, "b": "calcinadas", "r": 16, "y": 37.0},
+	# La Posta del Eco, sector (4, 5).
+	{"t": "posta_eco", "x": -3000, "z": -1870, "b": "valle", "r": 20, "y": 24.3},
+	{"t": "carro_eco", "x": -2880, "z": -1870, "b": "valle", "r": 18, "y": 18.6},
+	{"t": "torre_eco", "x": -2940, "z": -1970, "b": "valle", "r": 18, "y": 27.0},
 ]
 
 static var _datos: MundoData
