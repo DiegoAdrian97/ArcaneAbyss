@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Rita", "text": "Mis discos tienen una cara para irse y otra para llegar.", "options": [{"text": "Escuché la canción.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ao_surco", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ao_surco"}], "effects": []}, {"text": "¿Por qué grabás trenes?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Rita", "text": "Mi padre era guarda. Grabé sus silbatos para estudiar música y borré sin querer la única vez que lo oí cantar.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ao_surco"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Rita", "text": "Silenciá al gramófono en la fonoteca sudeste. Invertí el disco y hacelo sonar en el andén del sur.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ao_surco"}], "effects": [{"type": "quest_start", "id": "ao_surco"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Rita", "text": "¡Ese desafinado es él! Siempre se comía la nota alta. Ahora me acuerdo de la letra entera.", "options": [{"text": "Cantala conmigo.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ao_rita", "value": "interact"}]}]}])
+id = &"dlg_rita"
+display_name = "Rita"

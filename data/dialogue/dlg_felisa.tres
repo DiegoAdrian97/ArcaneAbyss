@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Felisa", "text": "Cada vez que gano un juicio alguien recupera una palabra.", "options": [{"text": "Ya no cobran peaje.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ao_fallo", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ao_fallo"}], "effects": []}, {"text": "¿Qué te costó defenderlos?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Felisa", "text": "Defendí a un pasajero sin papeles y el tribunal me quitó el verbo volver. Me llevó seis años aprender a decirlo de nuevo.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ao_fallo"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Felisa", "text": "En el tribunal del este derrotá al testigo y al prefecto. Publicá la lista y quemá la orden de cobro en el horno del sur.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ao_fallo"}], "effects": [{"type": "quest_start", "id": "ao_fallo"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Felisa", "text": "Me acuerdo del camino a casa. Ahora que puedo volver, quiero quedarme a defender a quienes aún esperan.", "options": [{"text": "Contá conmigo.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ao_felisa", "value": "interact"}]}]}])
+id = &"dlg_felisa"
+display_name = "Felisa"

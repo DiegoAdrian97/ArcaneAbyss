@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/aduana/legajo.gd" id="1"]
+
+[node name="gramofono_ciego" type="Node3D"]
+script = ExtResource("1")
+especie = &"gramofono_ciego"
+alzada = 1.13
+vuelo = 2.05
+folios = Array[Dictionary]([
+{"padre":"lomo", "pos":Vector3(0.000,0.330,-0.120), "rot":Vector3(-61,0,0), "forma":"cono", "tam":[0.17, 0.7, 0.88, 12], "mat":"bronce"},
+{"padre":"lomo", "pos":Vector3(0.000,-0.390,0.100), "rot":Vector3(0,0,0), "forma":"caja", "tam":[1, 0.48, 0.91], "mat":"lacre"},
+{"padre":"tapa", "pos":Vector3(-0.480,-0.310,0.100), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.24180000000000001, 0.31], "mat":"tinta"},
+{"padre":"dorso", "pos":Vector3(0.480,-0.310,0.100), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.24180000000000001, 0.31], "mat":"tinta"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.13, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.13, 0)

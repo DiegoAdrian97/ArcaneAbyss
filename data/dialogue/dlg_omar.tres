@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Omar", "text": "Hay abrigos tan pesados que todavía caminan solos.", "options": [{"text": "Está nevando.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ao_forro", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ao_forro"}], "effects": []}, {"text": "¿Para quién es el abrigo?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Omar", "text": "Escondí una nevada en la manga de mi hermana para que conociera el invierno. En la frontera se lo llevaron todo, hasta el frío de las manos.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ao_forro"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Omar", "text": "Recogé el abrigo en el perchero del sur. En el taller del sudoeste vencé a la canilla y abrí la costura.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ao_forro"}], "effects": [{"type": "quest_start", "id": "ao_forro"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Omar", "text": "Ese copo en tu ceja es de mi pueblo. Le voy a mandar el abrigo en una caja de hielo.", "options": [{"text": "Que le llegue a tiempo.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ao_omar", "value": "interact"}]}]}])
+id = &"dlg_omar"
+display_name = "Omar"

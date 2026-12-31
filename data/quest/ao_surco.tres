@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ao_surco_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Fonoteca de las Partidas"
+type = &"reach"
+target = &"ao_discos"
+marker = &"ao_discos"
+
+[sub_resource type="Resource" id="ao_surco_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Gramófono ciego»"
+type = &"kill"
+target = &"gramofono_ciego"
+marker = &"ao_discos"
+
+[sub_resource type="Resource" id="ao_surco_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Dale vuelta al disco"
+type = &"interact"
+target = &"accion_ao_surco"
+marker = &"ao_discos"
+
+[sub_resource type="Resource" id="ao_surco_musica"]
+script = ExtResource("2_paso")
+id = &"musica"
+text = "Reproducí el disco"
+type = &"interact"
+target = &"ao_musica"
+marker = &"ao_anden"
+
+[sub_resource type="Resource" id="ao_surco_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Rita"
+type = &"interact"
+target = &"charla_ao_rita"
+marker = &"rita"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"rita"
+region = &"dimension_vacio"
+level = 90
+steps = Array[ExtResource("2_paso")]([SubResource("ao_surco_llegar"), SubResource("ao_surco_guardia"), SubResource("ao_surco_oficio"), SubResource("ao_surco_musica"), SubResource("ao_surco_volver")])
+rewards = {"xp": 32000, "resources": {"oro": 2666}}
+prerequisites = Array[StringName]([])
+id = &"ao_surco"
+display_name = "La cara muda"
+description = "Silenciá al gramófono en la fonoteca sudeste. Invertí el disco y hacelo sonar en el andén del sur."

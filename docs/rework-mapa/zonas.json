@@ -4656,5 +4656,52 @@
    792,
    512
   ]
+ },
+ {
+  "id": "ao_patio",
+  "nombre": "La Aduana del Olvido",
+  "region": "dimension_vacio",
+  "fecha": "2026-12-31",
+  "commit": "ver registro",
+  "poligono_mundo": [
+   [
+    1280,
+    3328
+   ],
+   [
+    1792,
+    3328
+   ],
+   [
+    1792,
+    3840
+   ],
+   [
+    1280,
+    3840
+   ]
+  ],
+  "poligono_px": [
+   [
+    717,
+    887
+   ],
+   [
+    785,
+    887
+   ],
+   [
+    785,
+    956
+   ],
+   [
+    717,
+    956
+   ]
+  ],
+  "etiqueta_px": [
+   795,
+   919
+  ]
  }
 ]

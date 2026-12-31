@@ -14,6 +14,7 @@ const HUERTA := preload("res://src/enemies/huerta/circuito.gd")
 const BATAN := preload("res://src/enemies/batan/recuerdos.gd")
 const POZO := preload("res://src/enemies/pozo/minutero.gd")
 const LENTES := preload("res://src/enemies/lentes/destellos.gd")
+const ADUANA := preload("res://src/enemies/aduana/peaje.gd")
 const POSTAL := preload("res://src/enemies/eco/ataques_postales.gd")
 const CALCINADA := preload("res://src/enemies/calcinada_attacks.gd")
 const ALUD := preload("res://src/enemies/alud_attacks.gd")
@@ -108,6 +109,8 @@ static func release(e: Enemy, a: Dictionary, locked: Vector3) -> void:
 			POZO.release(e, a, locked)
 		&"lente":
 			LENTES.release(e, a, locked)
+		&"peaje":
+			ADUANA.release(e, a, locked)
 		&"postal":
 			POSTAL.release(e, a, locked)
 		&"calcinada":

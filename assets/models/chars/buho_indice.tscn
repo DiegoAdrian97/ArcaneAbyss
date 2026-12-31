@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/aduana/legajo.gd" id="1"]
+
+[node name="buho_indice" type="Node3D"]
+script = ExtResource("1")
+especie = &"buho_indice"
+alzada = 1.64
+vuelo = 2.36
+folios = Array[Dictionary]([
+{"padre":"lomo", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"capsula", "tam":[0.43, 1.24], "mat":"papel"},
+{"padre":"tapa", "pos":Vector3(-0.220,0.300,-0.360), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.1716, 0.22], "mat":"tinta"},
+{"padre":"dorso", "pos":Vector3(0.220,0.300,-0.360), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.1716, 0.22], "mat":"tinta"},
+{"padre":"tapa", "pos":Vector3(-0.220,0.300,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.09], "mat":"luz"},
+{"padre":"dorso", "pos":Vector3(0.220,0.300,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.09], "mat":"luz"},
+{"padre":"lomo", "pos":Vector3(0.000,0.140,-0.510), "rot":Vector3(-62,0,0), "forma":"cono", "tam":[0.09, 0.008, 0.29, 8], "mat":"bronce"},
+{"padre":"tapa", "pos":Vector3(-0.480,0.000,0.000), "rot":Vector3(0,0,-23), "forma":"prisma", "tam":[0.38, 0.91, 0.12], "mat":"sombra"},
+{"padre":"dorso", "pos":Vector3(0.480,0.000,0.000), "rot":Vector3(0,0,23), "forma":"prisma", "tam":[0.38, 0.91, 0.12], "mat":"sombra"},
+{"padre":"tapa", "pos":Vector3(-0.600,0.000,0.120), "rot":Vector3(0,0,-23), "forma":"prisma", "tam":[0.38, 0.91, 0.12], "mat":"sombra"},
+{"padre":"dorso", "pos":Vector3(0.600,0.000,0.120), "rot":Vector3(0,0,23), "forma":"prisma", "tam":[0.38, 0.91, 0.12], "mat":"sombra"},
+{"padre":"tapa", "pos":Vector3(-0.720,0.000,0.240), "rot":Vector3(0,0,-23), "forma":"prisma", "tam":[0.38, 0.91, 0.12], "mat":"sombra"},
+{"padre":"dorso", "pos":Vector3(0.720,0.000,0.240), "rot":Vector3(0,0,23), "forma":"prisma", "tam":[0.38, 0.91, 0.12], "mat":"sombra"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.64, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.64, 0)

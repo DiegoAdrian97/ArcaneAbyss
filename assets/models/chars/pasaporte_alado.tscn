@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/aduana/legajo.gd" id="1"]
+
+[node name="pasaporte_alado" type="Node3D"]
+script = ExtResource("1")
+especie = &"pasaporte_alado"
+alzada = 1.32
+vuelo = 1.53
+folios = Array[Dictionary]([
+{"padre":"lomo", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.14, 0.13, 1.08], "mat":"lacre"},
+{"padre":"tapa", "pos":Vector3(-0.410,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.81, 0.04, 1], "mat":"tinta"},
+{"padre":"dorso", "pos":Vector3(0.410,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.81, 0.04, 1], "mat":"tinta"},
+{"padre":"tapa", "pos":Vector3(-0.410,0.070,0.000), "rot":Vector3(0,0,-8), "forma":"caja", "tam":[0.81, 0.04, 1], "mat":"papel"},
+{"padre":"dorso", "pos":Vector3(0.410,0.070,0.000), "rot":Vector3(0,0,8), "forma":"caja", "tam":[0.81, 0.04, 1], "mat":"papel"},
+{"padre":"tapa", "pos":Vector3(-0.410,0.140,0.000), "rot":Vector3(0,0,-16), "forma":"caja", "tam":[0.81, 0.04, 1], "mat":"papel"},
+{"padre":"dorso", "pos":Vector3(0.410,0.140,0.000), "rot":Vector3(0,0,16), "forma":"caja", "tam":[0.81, 0.04, 1], "mat":"papel"},
+{"padre":"tapa", "pos":Vector3(-0.410,0.210,0.000), "rot":Vector3(0,0,-24), "forma":"caja", "tam":[0.81, 0.04, 1], "mat":"papel"},
+{"padre":"dorso", "pos":Vector3(0.410,0.210,0.000), "rot":Vector3(0,0,24), "forma":"caja", "tam":[0.81, 0.04, 1], "mat":"papel"},
+{"padre":"tapa", "pos":Vector3(-0.420,0.380,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.1482, 0.19], "mat":"lacre"},
+{"padre":"dorso", "pos":Vector3(0.420,0.380,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.1482, 0.19], "mat":"lacre"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.32, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.32, 0)

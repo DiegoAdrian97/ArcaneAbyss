@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Dalia", "text": "¿Algo para declarar? Si te acordás de tu nombre, bajá la voz.", "options": [{"text": "El sello tiene una pera.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ao_rastro", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ao_rastro"}], "effects": []}, {"text": "¿Cómo cruzaste?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Dalia", "text": "Llegué de contrabando en una caja de peras. Mi madre puso mi nombre en el remito. Fue el primer documento que la aduana me quitó.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ao_rastro"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Dalia", "text": "Mojá un papel en el canal del norte. En la garita noroeste vencé al lebrel y copiá el sello. Quiero saber qué me cobraron.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ao_rastro"}], "effects": [{"type": "quest_start", "id": "ao_rastro"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Dalia", "text": "Dice «un recuerdo de infancia». Y abajo está el número del casillero de Edgar.", "options": [{"text": "Voy a la consigna.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ao_dalia", "value": "interact"}]}]}])
+id = &"dlg_dalia"
+display_name = "Dalia"

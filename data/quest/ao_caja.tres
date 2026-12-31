@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ao_caja_ficha"]
+script = ExtResource("2_paso")
+id = &"ficha"
+text = "Retirá la ficha cero"
+type = &"interact"
+target = &"ao_ficha"
+marker = &"ao_indice"
+
+[sub_resource type="Resource" id="ao_caja_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Consigna de las Mil Llaves"
+type = &"reach"
+target = &"ao_llaves"
+marker = &"ao_llaves"
+
+[sub_resource type="Resource" id="ao_caja_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Ordenador de llaves»"
+type = &"kill"
+target = &"ordenador_llaves"
+marker = &"ao_llaves"
+
+[sub_resource type="Resource" id="ao_caja_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Abrí el casillero cero"
+type = &"interact"
+target = &"accion_ao_caja"
+marker = &"ao_llaves"
+
+[sub_resource type="Resource" id="ao_caja_cruce"]
+script = ExtResource("2_paso")
+id = &"cruce"
+text = "Validá la lista al cruzar"
+type = &"interact"
+target = &"ao_cruce"
+marker = &"ao_paso"
+
+[sub_resource type="Resource" id="ao_caja_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Edgar"
+type = &"interact"
+target = &"charla_ao_edgar"
+marker = &"edgar"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"edgar"
+region = &"dimension_vacio"
+level = 87
+steps = Array[ExtResource("2_paso")]([SubResource("ao_caja_ficha"), SubResource("ao_caja_llegar"), SubResource("ao_caja_guardia"), SubResource("ao_caja_oficio"), SubResource("ao_caja_cruce"), SubResource("ao_caja_volver")])
+rewards = {"xp": 32000, "resources": {"oro": 2666}}
+prerequisites = Array[StringName]([&"ao_rastro"])
+id = &"ao_caja"
+display_name = "La casa número cero"
+description = "Buscá la ficha cero en el índice del este. Vencé al ordenador en la consigna del norte, abrí el casillero y cruzá el paso del oeste con la prueba."

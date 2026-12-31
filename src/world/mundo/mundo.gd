@@ -143,6 +143,19 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "ml_pulidero", "x": 1708, "z": 662, "b": "cordillera", "r": 17, "y": 60.1},
 	{"t": "ml_nido", "x": 1566, "z": 557, "b": "cordillera", "r": 17, "y": 88.4},
 	{"t": "ml_camposanto", "x": 1446, "z": 472, "b": "cordillera", "r": 15, "y": 59.5},
+	# La Aduana del Olvido (21–22, 26–27)
+	{"t": "ao_sello", "x": 1344, "z": 3392, "b": "dimension_vacio", "r": 17, "y": 35.3},
+	{"t": "ao_llaves", "x": 1600, "z": 3392, "b": "dimension_vacio", "r": 17, "y": 28},
+	{"t": "ao_juicio", "x": 1728, "z": 3520, "b": "dimension_vacio", "r": 17, "y": 37.9},
+	{"t": "ao_sastre", "x": 1344, "z": 3648, "b": "dimension_vacio", "r": 17, "y": 35.8},
+	{"t": "ao_patio", "x": 1472, "z": 3520, "b": "dimension_vacio", "r": 22, "y": 38.5},
+	{"t": "ao_discos", "x": 1600, "z": 3648, "b": "dimension_vacio", "r": 17, "y": 42.8},
+	{"t": "ao_canal", "x": 1472, "z": 3392, "b": "dimension_vacio", "r": 17, "y": 38.2},
+	{"t": "ao_anden", "x": 1472, "z": 3776, "b": "dimension_vacio", "r": 17, "y": 35.5},
+	{"t": "ao_paso", "x": 1344, "z": 3520, "b": "dimension_vacio", "r": 17, "y": 30.4},
+	{"t": "ao_indice", "x": 1600, "z": 3520, "b": "dimension_vacio", "r": 17, "y": 37.9},
+	{"t": "ao_horno", "x": 1728, "z": 3648, "b": "dimension_vacio", "r": 17, "y": 43.4},
+	{"t": "ao_perchas", "x": 1472, "z": 3648, "b": "dimension_vacio", "r": 17, "y": 40.6},
 ]
 
 static var _datos: MundoData

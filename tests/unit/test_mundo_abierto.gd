@@ -281,6 +281,7 @@ func _hallados(s: Node, barrio: String) -> Dictionary:
 	var sectors: Dictionary[Vector2i, bool] = {}
 	var barrios := {"pozo": ["pm_boca", "pm_balanza", "pm_reloj", "pm_jarros", "pm_pozo", "pm_toldos", "pm_lagar", "pm_camino", "pm_ceca"],
 		"lentes": ["ml_aldea", "ml_taller", "ml_cantera", "ml_lago", "ml_lente", "ml_galeria", "ml_pulidero", "ml_nido", "ml_camposanto"],
+		"aduana": ["ao_sello", "ao_llaves", "ao_juicio", "ao_sastre", "ao_patio", "ao_discos", "ao_canal", "ao_anden", "ao_paso", "ao_indice", "ao_horno", "ao_perchas"],
 		"batan": ["bn_esquila", "bn_mazos", "bn_manta", "bn_lavadero", "bn_aldea", "bn_aguja", "bn_secado", "bn_nombre", "bn_trama"],
 		"huerta": ["ht_surco", "ht_cobre", "ht_silo", "ht_flor", "ht_huerta", "ht_tetera", "ht_parra", "ht_riego", "ht_hilo"],
 		"teatro": ["ts_luces", "ts_poleas", "ts_escena", "ts_ropa", "ts_teatro", "ts_foso", "ts_platea", "ts_ensayo", "ts_humo"],
@@ -510,3 +511,29 @@ func test_mirador_de_las_lentes() -> void:
 	eq(trazos.size(), 40, "trazos de ataque distintos")
 	_vecinos_y_misiones(found, ["genaro", "florinda", "socorro", "olimpia", "teodoro"],
 		[&"ml1_copias", &"ml2_cuaderno", &"ml3_velo", &"mls1_ojo", &"mls2_muelas"])
+
+
+func test_aduana_del_olvido() -> void:
+	var found := {}
+	for x in [1408,1664]:
+		for z in [3456,3712]:
+			var sector := _armar(x,z)
+			_dentro(sector,found)
+			sector.free()
+	for p: Dictionary in Mundo.FIJOS:
+		if String(p.t).begins_with("ao_"):
+			ok(found.has(StringName(p.t)), "fuera del bloque: %s" % p.t)
+	var maniobras := {}
+	for id: StringName in [&"lebrel_lacre", &"pasaporte_alado", &"mosca_rubrica", &"ordenador_llaves", &"valija_viuda",
+			&"candado_sordo", &"testigo_hueco", &"prefecto_nadie", &"ujier_pliegue", &"canilla_hueso",
+			&"sastre_bolsillo", &"gramofono_ciego", &"polilla_vinilo", &"aguatero_tinta", &"cangrejo_sellos",
+			&"farol_ausentes", &"torniquete_vivo", &"buho_indice", &"salamandra_folio", &"boton_equipaje"]:
+		ok(found.has(id), "falta la criatura %s" % id)
+		var ficha := Database.get_def(&"enemy", id) as EnemyDefinition
+		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "escena propia")
+		for ataque: Dictionary in ficha.attacks:
+			eq(ataque.shape, &"peaje", "habilidad propia")
+			maniobras[str(ataque.control)] = true
+	eq(maniobras.size(), 40, "planes de ataque distintos")
+	_vecinos_y_misiones(found, ["dalia", "edgar", "felisa", "omar", "rita"],
+		[&"ao_rastro", &"ao_caja", &"ao_fallo", &"ao_forro", &"ao_surco"])

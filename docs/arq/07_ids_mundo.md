@@ -386,3 +386,31 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 1280…1792, z 256…768.
 | `ml_camposanto` | zona | (1446,472) | `caracol_espiral`, `lupa_andante` |
 | `genaro` `florinda` `socorro` `olimpia` `teodoro` | NPC | aldea | dan `ml1`, `ml2`, `ml3`, `mls1`, `mls2` |
 | `ml_muela` `ml_mesa` `ml_fogon` `ml_banco` `ml_tendedero` `ml_estante` `ml_pozo` `ml_camino` `ml_casa_socorro` `ml_tendedero_sur` | spot de rutina | aldea | |
+
+## La Aduana del Olvido (Dimensión del Vacío)
+
+| ID | Tipo | (x,z) | Uso |
+|---|---|---|---|
+| `ao_sello` | zona | (1344,3392) | Garita del Lacre · lebrel_lacre, pasaporte_alado, mosca_rubrica |
+| `ao_llaves` | zona | (1600,3392) | Consigna de las Mil Llaves · ordenador_llaves, valija_viuda, candado_sordo |
+| `ao_juicio` | zona | (1728,3520) | Tribunal de Nadie · testigo_hueco, prefecto_nadie, ujier_pliegue |
+| `ao_sastre` | zona | (1344,3648) | Taller del Forro · canilla_hueso, sastre_bolsillo |
+| `ao_patio` | zona | (1472,3520) | La Aduana del Olvido ·  |
+| `dalia` | vecino | La Aduana del Olvido | `ao_dalia1`, `ao_dalia2`, `ao_rastro`, `accion_ao_rastro`, `charla_ao_dalia` |
+| `edgar` | vecino | La Aduana del Olvido | `ao_edgar1`, `ao_edgar2`, `ao_caja`, `accion_ao_caja`, `charla_ao_edgar` |
+| `felisa` | vecino | La Aduana del Olvido | `ao_felisa1`, `ao_felisa2`, `ao_fallo`, `accion_ao_fallo`, `charla_ao_felisa` |
+| `omar` | vecino | La Aduana del Olvido | `ao_omar1`, `ao_omar2`, `ao_forro`, `accion_ao_forro`, `charla_ao_omar` |
+| `rita` | vecino | La Aduana del Olvido | `ao_rita1`, `ao_rita2`, `ao_surco`, `accion_ao_surco`, `charla_ao_rita` |
+| `ao_discos` | zona | (1600,3648) | Fonoteca de las Partidas · gramofono_ciego, polilla_vinilo |
+| `ao_canal` | zona | (1472,3392) | Canal del Tintero · aguatero_tinta, cangrejo_sellos |
+| `ao_tinta` | interacción | Canal del Tintero | Mojá el papel |
+| `ao_anden` | zona | (1472,3776) | Andén sin Tren · farol_ausentes |
+| `ao_musica` | interacción | Andén sin Tren | Poné el disco |
+| `ao_paso` | zona | (1344,3520) | Paso de los Arrepentidos · torniquete_vivo |
+| `ao_cruce` | interacción | Paso de los Arrepentidos | Validá la lista |
+| `ao_indice` | zona | (1600,3520) | Índice de Nidos · buho_indice |
+| `ao_ficha` | interacción | Índice de Nidos | Sacá la ficha |
+| `ao_horno` | zona | (1728,3648) | Horno de las Actas · salamandra_folio |
+| `ao_quema` | interacción | Horno de las Actas | Quemá la orden |
+| `ao_perchas` | zona | (1472,3648) | Perchero de Invierno · boton_equipaje |
+| `ao_abrigo` | interacción | Perchero de Invierno | Descolgá la prenda |

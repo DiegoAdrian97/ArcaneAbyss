@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/aduana/legajo.gd" id="1"]
+
+[node name="salamandra_folio" type="Node3D"]
+script = ExtResource("1")
+especie = &"salamandra_folio"
+alzada = 0.47
+vuelo = 2.42
+folios = Array[Dictionary]([
+{"padre":"lomo", "pos":Vector3(0.000,0.000,-0.710), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.65, 0.19, 0.32], "mat":"papel"},
+{"padre":"lomo", "pos":Vector3(0.093,0.040,-0.470), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.5800000000000001, 0.19, 0.32], "mat":"lacre"},
+{"padre":"lomo", "pos":Vector3(0.100,0.080,-0.230), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.51, 0.19, 0.32], "mat":"papel"},
+{"padre":"lomo", "pos":Vector3(0.016,0.120,0.010), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.44, 0.19, 0.32], "mat":"lacre"},
+{"padre":"lomo", "pos":Vector3(-0.083,0.160,0.250), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.37, 0.19, 0.32], "mat":"papel"},
+{"padre":"lomo", "pos":Vector3(-0.105,0.200,0.490), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.3, 0.19, 0.32], "mat":"lacre"},
+{"padre":"lomo", "pos":Vector3(-0.031,0.240,0.730), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.22999999999999998, 0.19, 0.32], "mat":"papel"},
+{"padre":"lomo", "pos":Vector3(0.072,0.280,0.970), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.15999999999999998, 0.19, 0.32], "mat":"lacre"},
+{"padre":"tapa", "pos":Vector3(-0.370,-0.070,-0.480), "rot":Vector3(0,0,18), "forma":"prisma", "tam":[0.46, 0.12, 0.31], "mat":"tinta"},
+{"padre":"dorso", "pos":Vector3(0.370,-0.070,-0.480), "rot":Vector3(0,0,-18), "forma":"prisma", "tam":[0.46, 0.12, 0.31], "mat":"tinta"},
+{"padre":"tapa", "pos":Vector3(-0.370,-0.070,0.210), "rot":Vector3(0,0,18), "forma":"prisma", "tam":[0.46, 0.12, 0.31], "mat":"tinta"},
+{"padre":"dorso", "pos":Vector3(0.370,-0.070,0.210), "rot":Vector3(0,0,-18), "forma":"prisma", "tam":[0.46, 0.12, 0.31], "mat":"tinta"},
+{"padre":"tapa", "pos":Vector3(-0.170,0.090,-0.840), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.08], "mat":"luz"},
+{"padre":"dorso", "pos":Vector3(0.170,0.090,-0.840), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.08], "mat":"luz"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.47, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.47, 0)

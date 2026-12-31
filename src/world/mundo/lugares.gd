@@ -4006,3 +4006,217 @@ func ml_camposanto() -> void:
 	brillo(6.0, 4.0, 1.4, 0.9, 6.0, Color("ffc46a"))
 	cofre(premio(2), -11.0, -6.0, 0.8)
 	zona_mision("ml_camposanto", "El Camposanto Claro", 15.0)
+
+# Aduana. Las ventanillas se agrupan alrededor de arcos de inspección.
+func _pieza_ao(x: float, z: float, h: float, w: float, alto: float, fondo: float, mat := "hierro", inclinacion := 0.0) -> void:
+	var p := _en(x,z)
+	var pieza := kit.block(Vector3(w,alto,fondo),mat)
+	pieza.rotation.z = inclinacion
+	kit.add(root,pieza,p.x,p.y,0,h,"Aduana")
+
+func _arco_ao(x: float, z: float, h := 5.0) -> void:
+	for lado in [-1,1]:
+		_pieza_ao(x+lado*3,z,h/2,0.8,h+1,1.2)
+		_pieza_ao(x+lado*1.5,z,h+0.8,4,0.65,1.1,"cristal",-lado*0.49)
+	_pieza_ao(x,z,h+1.5,1.6,1.6,1.6,"hierro",PI/4)
+
+func _fichero_ao(x: float, z: float, filas: int) -> void:
+	_pieza_ao(x,z,filas*0.58,5,filas*1.2,1.25,"madera_viga")
+	for i in filas:
+		for j in 4:
+			_pieza_ao(x-1.8+j*1.2,z+0.63,i*1.2+0.57,1.1,1,0.16)
+			_pieza_ao(x-1.8+j*1.2,z+0.77,i*1.2+0.64,0.44,0.16,0.18,"cristal")
+
+func _bocina_ao(x: float, z: float) -> void:
+	var p := _en(x,z)
+	var voz := Node3D.new()
+	voz.add_child(kit.cylinder(0.65,0.18,2.4,"hierro",Vector3.UP*1.2,8),true)
+	var cono := kit.cylinder(0.16,1.15,1.8,"cristal",Vector3(0,2.7,0.65),12)
+	cono.rotation.x = 1.1
+	voz.add_child(cono,true)
+	voz.add_child(kit.solid(Vector3(1,2.5,1),Vector3.UP*1.25),true)
+	kit.add(root,voz,p.x,p.y,0,0,"Bocina")
+
+func ao_sello() -> void:
+	giro = 0.0
+	_arco_ao(0,-6)
+	_pieza_ao(0,-4,0.55,4,1.1,1.2,"madera_viga")
+	_pieza_ao(0,-4,2.7,0.6,2.6,0.6)
+	_pieza_ao(0,-4,1.6,1.3,0.32,1,"cristal")
+	inscripcion("letrero", 3, 2, "Garita del Lacre", "Las mordeduras del lebrel tienen valor de firma.")
+	manada("ao_lebrel_lacre", ["lebrel_lacre"], 1, -6, 7, 3)
+	manada("ao_pasaporte_alado", ["pasaporte_alado"], 1, 7, 5, 3)
+	manada("ao_mosca_rubrica", ["mosca_rubrica"], 1, 10, 0, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ao_rastro", "accion_ao_rastro", "herramientas", "Levantá la impresión en lacre", 0, -2, "Una pera mordida aparece en el papel.")
+	zona_mision("ao_sello", "Garita del Lacre", 17)
+
+func ao_llaves() -> void:
+	giro = 0.0
+	for x in [-6,0,6]:
+		_fichero_ao(x,-5,4)
+	_arco_ao(0,6)
+	inscripcion("letrero", 3, 2, "Consigna de las Mil Llaves", "Las llaves de los recuerdos se entregan a cambio de otro recuerdo.")
+	manada("ao_ordenador_llaves", ["ordenador_llaves"], 1, -6, 7, 3)
+	manada("ao_valija_viuda", ["valija_viuda"], 1, 7, 5, 3)
+	manada("ao_candado_sordo", ["candado_sordo"], 1, 10, 0, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ao_caja", "accion_ao_caja", "herramientas", "Abrí el casillero cero", 0, -2, "La lista de confiscaciones tiene más nombres que habitantes.")
+	zona_mision("ao_llaves", "Consigna de las Mil Llaves", 17)
+
+func ao_juicio() -> void:
+	giro = 0.0
+	_arco_ao(0,-8,10)
+	_pieza_ao(0,-4,0.72,7,1.44,2,"piedra_rustica")
+	for lado in [-1,1]:
+		_bocina_ao(4*lado,-4)
+		for i in 4:
+			_pieza_ao(lado*6,-2+i*2,0.4,2,0.8,0.7,"madera_tabla")
+	inscripcion("letrero", 3, 2, "Tribunal de Nadie", "El prefecto se declara inocente de todo lo que no recuerda.")
+	manada("ao_testigo_hueco", ["testigo_hueco"], 1, -6, 7, 3)
+	manada("ao_prefecto_nadie", ["prefecto_nadie"], 1, 7, 5, 3)
+	manada("ao_ujier_pliegue", ["ujier_pliegue"], 1, 10, 0, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ao_fallo", "accion_ao_fallo", "herramientas", "Estampá la lista en el estrado", 0, -2, "El estrado pronuncia uno por uno los nombres confiscados.")
+	zona_mision("ao_juicio", "Tribunal de Nadie", 17)
+
+func ao_sastre() -> void:
+	giro = 0.0
+	_fichero_ao(-5,-6,2)
+	for x in [-2,2]:
+		_pieza_ao(x,-5,2,0.22,4.2,0.22)
+	_pieza_ao(0,-5,4,5,0.22,0.22)
+	for i in 7:
+		_pieza_ao(i*0.45-1.35,-5,2.7,0.17,2.5,0.15,"tela",0.1)
+	inscripcion("letrero", 3, 2, "Taller del Forro", "Dobladillos con garantía contra deshielos.")
+	manada("ao_canilla_hueso", ["canilla_hueso"], 1, -6, 7, 3)
+	manada("ao_sastre_bolsillo", ["sastre_bolsillo"], 1, 7, 5, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ao_forro", "accion_ao_forro", "herramientas", "Descose el bolsillo interior", 0, -2, "Empieza a nevar dentro del bolsillo.")
+	zona_mision("ao_sastre", "Taller del Forro", 17)
+
+func ao_patio() -> void:
+	giro = 0.0
+	_arco_ao(0,-10,9)
+	_arco_ao(0,10,7)
+	for lado in [-1,1]:
+		_fichero_ao(lado*8,-6,3)
+		_bocina_ao(lado*6,7)
+		_pieza_ao(lado*9,0,0.6,2,1.2,8,"madera_tabla")
+		_pieza_ao(lado*9,0,4,5,0.3,10,"tela",lado*0.16)
+		for z in [-4,4]:
+			_pieza_ao(lado*10,z,2,0.4,4.7,0.4)
+	inscripcion("aviso", -3, 2, "Tarifa de entrada", "Se admite un recuerdo por persona. El resto será depositado en consigna.")
+	inscripcion("letrero", 3, 2, "La Aduana del Olvido", "Las personas sin nombre pasan primero.")
+	_punto("ao_dalia1", -6, 0)
+	_punto("ao_dalia2", -4, -4)
+	_vecino("dalia", -6, 0)
+	_punto("ao_edgar1", 6, -2)
+	_punto("ao_edgar2", 5, -5)
+	_vecino("edgar", 6, -2)
+	_punto("ao_felisa1", 0, -5)
+	_punto("ao_felisa2", 3, -3)
+	_vecino("felisa", 0, -5)
+	_punto("ao_omar1", -6, 4)
+	_punto("ao_omar2", -2, 6)
+	_vecino("omar", -6, 4)
+	_punto("ao_rita1", 5, 3)
+	_punto("ao_rita2", 4, 7)
+	_vecino("rita", 5, 3)
+	zona_mision("ao_patio", "La Aduana del Olvido", 22)
+
+func ao_discos() -> void:
+	giro = 0.0
+	for x in [-5,0,5]:
+		_bocina_ao(x,-5)
+	_fichero_ao(0,-9,2)
+	inscripcion("letrero", 3, 2, "Fonoteca de las Partidas", "El silencio también ocupa espacio.")
+	manada("ao_gramofono_ciego", ["gramofono_ciego"], 1, -6, 7, 3)
+	manada("ao_polilla_vinilo", ["polilla_vinilo"], 1, 7, 5, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ao_surco", "accion_ao_surco", "herramientas", "Dale vuelta al disco", 0, -2, "El reverso tiene un surco que empieza en el centro.")
+	zona_mision("ao_discos", "Fonoteca de las Partidas", 17)
+
+func ao_canal() -> void:
+	giro = 0.0
+	for z in [-6,-4]:
+		_pieza_ao(0,z,0.35,15,0.7,0.38)
+	_pieza_ao(0,-5,0.27,15,0.22,1.7,"cristal")
+	_arco_ao(-4,-5)
+	inscripcion("letrero", 3, 2, "Canal del Tintero", "La tinta procede de nombres tachados.")
+	manada("ao_aguatero_tinta", ["aguatero_tinta"], 1, -6, 7, 3)
+	manada("ao_cangrejo_sellos", ["cangrejo_sellos"], 1, 7, 5, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ao_tinta", "ao_tinta", "herramientas", "Mojá el papel", 0, -3, "La tinta se aferra al papel.")
+	zona_mision("ao_canal", "Canal del Tintero", 17)
+
+func ao_anden() -> void:
+	giro = 0.0
+	_bocina_ao(0,-5)
+	for z in [-10,-8]:
+		_pieza_ao(0,z,0.16,24,0.32,0.2)
+	for i in 13:
+		_pieza_ao(i*1.8-11,-9,0.08,0.5,0.16,4,"madera_viga")
+	inscripcion("letrero", 3, 2, "Andén sin Tren", "La vía termina en la última nota del silbato.")
+	manada("ao_farol_ausentes", ["farol_ausentes"], 1, -6, 7, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ao_musica", "ao_musica", "herramientas", "Poné el disco", 0, -3, "Un silbato da paso a una voz de barítono.")
+	zona_mision("ao_anden", "Andén sin Tren", 17)
+
+func ao_paso() -> void:
+	giro = 0.0
+	for z in [-8,-4,5]:
+		_arco_ao(0,z)
+		_pieza_ao(1.9,z,1.15,2.3,0.25,0.25,"cristal",0.4)
+	inscripcion("letrero", 3, 2, "Paso de los Arrepentidos", "Para desandar el camino se requiere una copia sellada.")
+	manada("ao_torniquete_vivo", ["torniquete_vivo"], 1, -6, 7, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ao_cruce", "ao_cruce", "herramientas", "Validá la lista", 0, -3, "El torniquete marca salida definitiva.")
+	zona_mision("ao_paso", "Paso de los Arrepentidos", 17)
+
+func ao_indice() -> void:
+	giro = 0.0
+	for i in 3:
+		_fichero_ao(-6+6*i,-6,3+i)
+		pon("cristal_b",-6+6*i,-9,0,1.6)
+	inscripcion("letrero", 3, 2, "Índice de Nidos", "El cero se archiva bajo la letra de su antiguo dueño.")
+	manada("ao_buho_indice", ["buho_indice"], 1, -6, 7, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ao_ficha", "ao_ficha", "herramientas", "Sacá la ficha", 0, -4, "El cero tiene forma de boca abierta.")
+	zona_mision("ao_indice", "Índice de Nidos", 17)
+
+func ao_horno() -> void:
+	giro = 0.0
+	for x in [-3,3]:
+		_pieza_ao(x,-6,3,2,6,4,"piedra_rustica")
+	_pieza_ao(0,-6,5,6,3,4)
+	_pieza_ao(0,-7,1.8,4,3.6,1,"cristal")
+	brillo(0,-5,1,4,10)
+	inscripcion("letrero", 3, 2, "Horno de las Actas", "Alimentar sólo con originales. Las copias arden dos veces.")
+	manada("ao_salamandra_folio", ["salamandra_folio"], 1, -6, 7, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ao_quema", "ao_quema", "herramientas", "Quemá la orden", 0, -4, "El humo pronuncia tu nombre y se dispersa.")
+	zona_mision("ao_horno", "Horno de las Actas", 17)
+
+func ao_perchas() -> void:
+	giro = 0.0
+	_arco_ao(0,-5)
+	_pieza_ao(0,-5,3.7,7,0.24,0.25)
+	for x in [-2,0,2]:
+		_pieza_ao(x,-5,2.4,1.3,2.5,0.3,"tela",x*0.14)
+	inscripcion("letrero", 3, 2, "Perchero de Invierno", "Un abrigo sin reclamar sigue siendo de quien tirita.")
+	manada("ao_boton_equipaje", ["boton_equipaje"], 1, -6, 7, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("ao_abrigo", "ao_abrigo", "herramientas", "Descolgá la prenda", 0, -3, "Los dedos se te pegan al botón helado.")
+	zona_mision("ao_perchas", "Perchero de Invierno", 17)

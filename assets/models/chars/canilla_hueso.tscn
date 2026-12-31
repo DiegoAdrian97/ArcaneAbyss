@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/aduana/legajo.gd" id="1"]
+
+[node name="canilla_hueso" type="Node3D"]
+script = ExtResource("1")
+especie = &"canilla_hueso"
+alzada = 1.24
+vuelo = 1.95
+folios = Array[Dictionary]([
+{"padre":"lomo", "pos":Vector3(0.000,-0.570,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.3666, 0.47], "mat":"papel"},
+{"padre":"lomo", "pos":Vector3(0.000,0.570,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.3666, 0.47], "mat":"papel"},
+{"padre":"lomo", "pos":Vector3(0.000,-0.420,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.24180000000000001, 0.31], "mat":"lacre"},
+{"padre":"lomo", "pos":Vector3(0.000,-0.280,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.24180000000000001, 0.31], "mat":"lacre"},
+{"padre":"lomo", "pos":Vector3(0.000,-0.140,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.24180000000000001, 0.31], "mat":"lacre"},
+{"padre":"lomo", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.24180000000000001, 0.31], "mat":"lacre"},
+{"padre":"lomo", "pos":Vector3(0.000,0.140,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.24180000000000001, 0.31], "mat":"lacre"},
+{"padre":"lomo", "pos":Vector3(0.000,0.280,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.24180000000000001, 0.31], "mat":"lacre"},
+{"padre":"lomo", "pos":Vector3(0.000,0.420,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.24180000000000001, 0.31], "mat":"lacre"},
+{"padre":"tapa", "pos":Vector3(-0.490,0.000,0.000), "rot":Vector3(0,0,-22), "forma":"caja", "tam":[0.06, 1.78, 0.07], "mat":"bronce"},
+{"padre":"dorso", "pos":Vector3(0.490,0.000,0.000), "rot":Vector3(0,0,22), "forma":"caja", "tam":[0.06, 1.78, 0.07], "mat":"bronce"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.24, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.24, 0)

@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ao_fallo_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Tribunal de Nadie"
+type = &"reach"
+target = &"ao_juicio"
+marker = &"ao_juicio"
+
+[sub_resource type="Resource" id="ao_fallo_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Testigo hueco»"
+type = &"kill"
+target = &"testigo_hueco"
+marker = &"ao_juicio"
+
+[sub_resource type="Resource" id="ao_fallo_mando"]
+script = ExtResource("2_paso")
+id = &"mando"
+text = "Vencé a Prefecto Nadie"
+type = &"kill"
+target = &"prefecto_nadie"
+marker = &"ao_juicio"
+
+[sub_resource type="Resource" id="ao_fallo_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Estampá la lista en el estrado"
+type = &"interact"
+target = &"accion_ao_fallo"
+marker = &"ao_juicio"
+
+[sub_resource type="Resource" id="ao_fallo_quema"]
+script = ExtResource("2_paso")
+id = &"quema"
+text = "Quemá la orden de cobro"
+type = &"interact"
+target = &"ao_quema"
+marker = &"ao_horno"
+
+[sub_resource type="Resource" id="ao_fallo_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Felisa"
+type = &"interact"
+target = &"charla_ao_felisa"
+marker = &"felisa"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"felisa"
+region = &"dimension_vacio"
+level = 88
+steps = Array[ExtResource("2_paso")]([SubResource("ao_fallo_llegar"), SubResource("ao_fallo_guardia"), SubResource("ao_fallo_mando"), SubResource("ao_fallo_oficio"), SubResource("ao_fallo_quema"), SubResource("ao_fallo_volver")])
+rewards = {"xp": 64000, "resources": {"oro": 2666}, "flags": {"recuerdos_liberados": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"ao_caja"])
+id = &"ao_fallo"
+display_name = "El juicio de Nadie"
+description = "En el tribunal del este derrotá al testigo y al prefecto. Publicá la lista y quemá la orden de cobro en el horno del sur."

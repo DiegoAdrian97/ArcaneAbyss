@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"salamandra_folio"
+display_name = "Salamandra de folio"
+scene_path = "res://assets/models/chars/salamandra_folio.tscn"
+description = "Quema las actas en las que figura su nombre."
+archetype = &"hechicero"
+base_hp = 166.0
+base_damage = 12.0
+base_xp = 97.0
+armor = 10.0
+resists = Dictionary[StringName, float]({&"gravedad": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 4.1
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ao_cola_de_ceniza", "shape": &"peaje", "control": "Sa Eu", "kind": &"melee", "anim": &"attack_a", "range": 3.1, "windup": 0.45, "recover": 0.78, "cooldown": 2.74, "damage_mult": 0.68, "element": &"fisico", "knockback": 4}, {"id": &"ao_incendio_selectivo", "shape": &"peaje", "control": "Sa Fv/Su Dp/Sp", "kind": &"area", "anim": &"attack_b", "range": 11.0, "windup": 0.79, "recover": 1.65, "cooldown": 8.0, "damage_mult": 0.83, "element": &"fisico", "knockback": 4}])

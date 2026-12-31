@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ao_rastro_tinta"]
+script = ExtResource("2_paso")
+id = &"tinta"
+text = "Empapá el papel"
+type = &"interact"
+target = &"ao_tinta"
+marker = &"ao_canal"
+
+[sub_resource type="Resource" id="ao_rastro_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Garita del Lacre"
+type = &"reach"
+target = &"ao_sello"
+marker = &"ao_sello"
+
+[sub_resource type="Resource" id="ao_rastro_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Lebrel de lacre»"
+type = &"kill"
+target = &"lebrel_lacre"
+marker = &"ao_sello"
+
+[sub_resource type="Resource" id="ao_rastro_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Levantá la impresión en lacre"
+type = &"interact"
+target = &"accion_ao_rastro"
+marker = &"ao_sello"
+
+[sub_resource type="Resource" id="ao_rastro_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Dalia"
+type = &"interact"
+target = &"charla_ao_dalia"
+marker = &"dalia"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"dalia"
+region = &"dimension_vacio"
+level = 86
+steps = Array[ExtResource("2_paso")]([SubResource("ao_rastro_tinta"), SubResource("ao_rastro_llegar"), SubResource("ao_rastro_guardia"), SubResource("ao_rastro_oficio"), SubResource("ao_rastro_volver")])
+rewards = {"xp": 32000, "resources": {"oro": 2666}}
+prerequisites = Array[StringName]([])
+id = &"ao_rastro"
+display_name = "Mercadería sin dueño"
+description = "Mojá un papel en el canal del norte. En la garita noroeste vencé al lebrel y copiá el sello. Quiero saber qué me cobraron."

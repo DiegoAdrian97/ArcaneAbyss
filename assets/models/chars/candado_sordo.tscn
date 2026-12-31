@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/aduana/legajo.gd" id="1"]
+
+[node name="candado_sordo" type="Node3D"]
+script = ExtResource("1")
+especie = &"candado_sordo"
+alzada = 1.1
+vuelo = 1.74
+folios = Array[Dictionary]([
+{"padre":"lomo", "pos":Vector3(0.000,0.290,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.41340000000000005, 0.53], "mat":"tinta"},
+{"padre":"lomo", "pos":Vector3(0.000,-0.280,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[1.12, 0.67, 0.51], "mat":"bronce"},
+{"padre":"lomo", "pos":Vector3(0.000,-0.210,-0.280), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.13], "mat":"sombra"},
+{"padre":"tapa", "pos":Vector3(-0.520,-0.270,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.25, 0.8, 0.58], "mat":"lacre"},
+{"padre":"dorso", "pos":Vector3(0.520,-0.270,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.25, 0.8, 0.58], "mat":"lacre"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.1, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.1, 0)

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Edgar", "text": "Sé dónde vive cada llave. A veces hasta me dejan entrar.", "options": [{"text": "Traje la lista.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ao_caja", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ao_caja"}], "effects": []}, {"text": "¿Qué llave te falta?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Edgar", "text": "Me pagaron para hacer una llave imposible de copiar. La hice con la forma de la risa de mi hija. Ahora ni yo puedo reproducirla.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ao_caja"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Edgar", "text": "Buscá la ficha cero en el índice del este. Vencé al ordenador en la consigna del norte, abrí el casillero y cruzá el paso del oeste con la prueba.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ao_caja"}], "effects": [{"type": "quest_start", "id": "ao_caja"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Edgar", "text": "La risa salió volando. La reconocería en cualquier parte. Felisa puede usar esa lista contra el prefecto.", "options": [{"text": "Se lo diré a Felisa.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ao_edgar", "value": "interact"}]}]}])
+id = &"dlg_edgar"
+display_name = "Edgar"

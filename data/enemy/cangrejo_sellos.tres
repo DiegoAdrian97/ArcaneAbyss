@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"cangrejo_sellos"
+display_name = "Cangrejo de sellos"
+scene_path = "res://assets/models/chars/cangrejo_sellos.tscn"
+description = "Cada pinza imprime una provincia diferente."
+archetype = &"hechicero"
+base_hp = 190.0
+base_damage = 12.0
+base_xp = 93.0
+armor = 14.0
+resists = Dictionary[StringName, float]({&"gravedad": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 4.4
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ao_timbre_bajo", "shape": &"peaje", "control": "Fa Di", "kind": &"melee", "anim": &"attack_a", "range": 3.1, "windup": 0.45, "recover": 0.78, "cooldown": 2.74, "damage_mult": 0.68, "element": &"fisico", "knockback": 4}, {"id": &"ao_frontera_doble", "shape": &"peaje", "control": "Dc Dd Sa/Rc Rd Sb", "kind": &"area", "anim": &"attack_b", "range": 11.0, "windup": 0.79, "recover": 1.65, "cooldown": 10.0, "damage_mult": 0.83, "element": &"fisico", "knockback": 4}])

@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/aduana/legajo.gd" id="1"]
+
+[node name="polilla_vinilo" type="Node3D"]
+script = ExtResource("1")
+especie = &"polilla_vinilo"
+alzada = 1.48
+vuelo = 2.10
+folios = Array[Dictionary]([
+{"padre":"lomo", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.19, 0.84, 0.19], "mat":"lacre"},
+{"padre":"tapa", "pos":Vector3(-0.490,0.130,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.39780000000000004, 0.51], "mat":"tinta"},
+{"padre":"dorso", "pos":Vector3(0.490,0.130,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.39780000000000004, 0.51], "mat":"tinta"},
+{"padre":"tapa", "pos":Vector3(-0.490,0.130,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.3042, 0.39], "mat":"firma"},
+{"padre":"dorso", "pos":Vector3(0.490,0.130,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.3042, 0.39], "mat":"firma"},
+{"padre":"tapa", "pos":Vector3(-0.490,0.130,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.2106, 0.27], "mat":"tinta"},
+{"padre":"dorso", "pos":Vector3(0.490,0.130,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.2106, 0.27], "mat":"tinta"},
+{"padre":"tapa", "pos":Vector3(-0.340,-0.370,0.000), "rot":Vector3(0,0,-27), "forma":"prisma", "tam":[0.46, 0.39, 0.12], "mat":"papel"},
+{"padre":"dorso", "pos":Vector3(0.340,-0.370,0.000), "rot":Vector3(0,0,27), "forma":"prisma", "tam":[0.46, 0.39, 0.12], "mat":"papel"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.48, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.48, 0)

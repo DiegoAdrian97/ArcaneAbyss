@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"canilla_hueso"
+display_name = "Canilla de hueso"
+scene_path = "res://assets/models/chars/canilla_hueso.tscn"
+description = "Enrolla las voces perdidas en carretes de marfil."
+archetype = &"hechicero"
+base_hp = 160.0
+base_damage = 11.0
+base_xp = 88.0
+armor = 16.0
+resists = Dictionary[StringName, float]({&"gravedad": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 4.4
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ao_tiron_de_hebra", "shape": &"peaje", "control": "Sc Fq", "kind": &"melee", "anim": &"attack_a", "range": 3.1, "windup": 0.45, "recover": 0.78, "cooldown": 2.74, "damage_mult": 0.68, "element": &"arcano", "knockback": 3}, {"id": &"ao_huso_inverso", "shape": &"peaje", "control": "Fc Du/Sq Rp", "kind": &"area", "anim": &"attack_b", "range": 11.0, "windup": 0.79, "recover": 1.65, "cooldown": 8.0, "damage_mult": 0.83, "element": &"arcano", "knockback": 3}])

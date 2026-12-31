@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"ujier_pliegue"
+display_name = "Ujier del pliegue"
+scene_path = "res://assets/models/chars/ujier_pliegue.tscn"
+description = "Dobla el espacio para colarse primero en cualquier fila."
+archetype = &"hechicero"
+base_hp = 154.0
+base_damage = 10.0
+base_xp = 87.0
+armor = 14.0
+resists = Dictionary[StringName, float]({&"gravedad": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 4.1
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ao_codazo_de_cola", "shape": &"peaje", "control": "Sd Di", "kind": &"melee", "anim": &"attack_a", "range": 3.1, "windup": 0.45, "recover": 0.78, "cooldown": 2.74, "damage_mult": 0.68, "element": &"gravedad", "knockback": 2}, {"id": &"ao_pasillo_doblado", "shape": &"peaje", "control": "Ri Dj Sa/Sb/Fb", "kind": &"area", "anim": &"attack_b", "range": 11.0, "windup": 0.79, "recover": 1.65, "cooldown": 10.0, "damage_mult": 0.83, "element": &"gravedad", "knockback": 2}])

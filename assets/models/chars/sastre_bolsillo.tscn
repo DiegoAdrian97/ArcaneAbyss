@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/aduana/legajo.gd" id="1"]
+
+[node name="sastre_bolsillo" type="Node3D"]
+script = ExtResource("1")
+especie = &"sastre_bolsillo"
+alzada = 1.16
+vuelo = 2.00
+folios = Array[Dictionary]([
+{"padre":"lomo", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.81, 1.17, 0.32], "mat":"sombra"},
+{"padre":"tapa", "pos":Vector3(-0.190,0.350,-0.220), "rot":Vector3(0,0,-23), "forma":"prisma", "tam":[0.41, 0.65, 0.12], "mat":"papel"},
+{"padre":"dorso", "pos":Vector3(0.190,0.350,-0.220), "rot":Vector3(0,0,23), "forma":"prisma", "tam":[0.41, 0.65, 0.12], "mat":"papel"},
+{"padre":"tapa", "pos":Vector3(-0.590,-0.320,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.1482, 0.19], "mat":"bronce"},
+{"padre":"dorso", "pos":Vector3(0.590,-0.320,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.1482, 0.19], "mat":"bronce"},
+{"padre":"tapa", "pos":Vector3(-0.380,0.120,0.000), "rot":Vector3(0,0,-27), "forma":"caja", "tam":[0.1, 1.2, 0.08], "mat":"bronce"},
+{"padre":"dorso", "pos":Vector3(0.380,0.120,0.000), "rot":Vector3(0,0,27), "forma":"caja", "tam":[0.1, 1.2, 0.08], "mat":"bronce"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.16, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.16, 0)

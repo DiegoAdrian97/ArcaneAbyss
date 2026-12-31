@@ -14,6 +14,7 @@ const HUERTA := preload("res://src/enemies/huerta/circuito.gd")
 const BATAN := preload("res://src/enemies/batan/recuerdos.gd")
 const POZO := preload("res://src/enemies/pozo/minutero.gd")
 const LENTES := preload("res://src/enemies/lentes/destellos.gd")
+const ADUANA := preload("res://src/enemies/aduana/peaje.gd")
 const POSTAL := preload("res://src/enemies/eco/ataques_postales.gd")
 const CALCINADA := preload("res://src/enemies/calcinada_attacks.gd")
 const ALUD := preload("res://src/enemies/alud_attacks.gd")
@@ -896,6 +897,8 @@ func _make_telegraph(a: Dictionary, col: Color, w: float) -> Telegraph:
 			return POZO.telegraph(self, a, to, col, w)
 		&"lente":
 			return LENTES.telegraph(self, a, to, col, w)
+		&"peaje":
+			return ADUANA.telegraph(self, a, to, col, w)
 		&"postal":
 			return POSTAL.telegraph(self, a, to, col, w)
 		&"calcinada":
