@@ -41,6 +41,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | El Colmenar de las Viudas | Valle de Ceniza | (4, 9), (5, 9), (4, 10), (5, 10) x −3072…−2560, z −1024…−512 | Codex | 2026-12-31 07:20 |
+| Fuego Viejo | Tierras Calcinadas | (28, 11), (29, 11), (28, 12), (29, 12) x 3072…3584, z −512…0 | Claude | 2026-12-31 09:10 |
 
 ## Hechas
 
