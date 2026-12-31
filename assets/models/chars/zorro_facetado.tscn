@@ -5,24 +5,13 @@
 [node name="zorro_facetado" type="Node3D"]
 script = ExtResource("1_talla")
 especie = &"zorro_facetado"
-altura = 0.5
-cabeza = Vector3(0, 0.15, -0.45)
-patas = 4
-abre = 0.18
-paso = 1
-vidrio = "escarcha"
-facetas = Array[Dictionary]([{"padre": "nucleo", "pos": Vector3(0, 0.05, 0), "rot": Vector3(0, 0, 0), "forma": "prisma", "tam": [0.3, 0.3, 0.8], "mat": "escarcha"},
-{"padre": "cabeza", "pos": Vector3(0, 0, 0), "rot": Vector3(90, 0, 0), "forma": "prisma", "tam": [0.22, 0.2, 0.3], "mat": "escarcha"},
-{"padre": "cabeza", "pos": Vector3(-0.07, 0.14, 0.05), "rot": Vector3(0, 0, 0), "forma": "cono", "tam": [0.05, 0, 0.14, 4], "mat": "cuarzo"},
-{"padre": "cabeza", "pos": Vector3(0.07, 0.14, 0.05), "rot": Vector3(0, 0, 0), "forma": "cono", "tam": [0.05, 0, 0.14, 4], "mat": "cuarzo"},
-{"padre": "nucleo", "pos": Vector3(0, 0.1, 0.55), "rot": Vector3(-60, 0, 0), "forma": "cono", "tam": [0.1, 0.03, 0.5, 6], "mat": "pelo"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 0.65, -0.5)
+position = Vector3(0, 0.85, -0.55)
 
 [node name="centro" type="Marker3D" parent="."]
 position = Vector3(0, 0.5, 0)

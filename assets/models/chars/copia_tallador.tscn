@@ -5,24 +5,13 @@
 [node name="copia_tallador" type="Node3D"]
 script = ExtResource("1_talla")
 especie = &"copia_tallador"
-altura = 0.95
-cabeza = Vector3(0, 0.55, -0.05)
-patas = 2
-abre = 0.16
-vidrio = "cuarzo"
-facetas = Array[Dictionary]([{"padre": "nucleo", "pos": Vector3(0, 0.15, 0), "rot": Vector3(0, 0, 0), "forma": "caja", "tam": [0.46, 0.62, 0.26], "mat": "cuarzo"},
-{"padre": "nucleo", "pos": Vector3(0, -0.05, -0.15), "rot": Vector3(0, 0, 0), "forma": "caja", "tam": [0.4, 0.55, 0.04], "mat": "tela"},
-{"padre": "cabeza", "pos": Vector3(0, 0, 0), "rot": Vector3(0, 0, 0), "forma": "esfera", "tam": [0.17], "mat": "cuarzo"},
-{"padre": "nucleo", "pos": Vector3(-0.3, 0.1, -0.1), "rot": Vector3(30, 0, -10), "forma": "cono", "tam": [0.03, 0.05, 0.55, 6], "mat": "cuarzo"},
-{"padre": "nucleo", "pos": Vector3(0.3, 0.1, -0.15), "rot": Vector3(55, 0, 10), "forma": "cono", "tam": [0.03, 0.05, 0.55, 6], "mat": "cuarzo"},
-{"padre": "nucleo", "pos": Vector3(0.33, -0.12, -0.38), "rot": Vector3(90, 0, 0), "forma": "cono", "tam": [0, 0.02, 0.22, 6], "mat": "luz"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 1.5, -0.5)
+position = Vector3(0, 1.62, -0.3)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 0.95, 0)
+position = Vector3(0, 1.2, 0)
