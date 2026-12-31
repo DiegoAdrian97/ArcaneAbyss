@@ -105,7 +105,7 @@ func _level() -> void:
 		w.level_root.add_child(t)
 		GameSession.world.pois[t.reach_id] = true
 	GameSession.world.pois.erase(&"cripta_fractura")
-	for s: Array in [["santuario_rescoldo", "Santuario de Rescoldo", -11.5, 156.5], ["santuario_cruce", "Santuario del Cruce", 27, 25]]:
+	for s: Array in [["santuario_rescoldo", "Santuario de Rescoldo", -11.5, 156.5], ["santuario_cruce", "Santuario del Cruce", 29.4, 22.65]]:
 		GameSession.world.shrines[StringName(s[0])] = true
 		GameSession.set_flag(StringName("santuario:" + s[0]), {"nombre": s[1], "region": "valle", "pos": [s[2], 0, s[3]]})
 	var player := CharacterBody3D.new()

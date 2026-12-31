@@ -172,7 +172,7 @@ static func _dos_espolones(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r:
 	var l := C._lado(dir)
 	for k in 2:
 		var s := 1.0 if k == 0 else -1.0
-		R._tira(e, a, 0.4 * k, LADRILLO, o + l * s * 1.1, R._gira(dir, 32.0 * s), r, 0.7, 0.7, {}, -l * s)
+		R._tira(e, a, 0.4 * k, LADRILLO, o + l * s * 1.5, R._gira(dir, 32.0 * s), r, 0.7, 0.7, {}, -l * s)
 
 ## Muro: junta los puntales de los dos lados y, con lo que haya quedado en el medio, se deja caer de cara.
 static func _abrazo_de_puntales(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:

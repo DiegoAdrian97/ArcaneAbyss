@@ -42,7 +42,7 @@ _surfaces = [{
 [node name="Cruce" type="Node3D" unique_id=1198822605]
 
 [node name="santuario_cruce" type="Area3D" parent="." unique_id=1032389895]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6234226, -0.060653687, 4.447153)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, -0.042, 2.65)
 script = ExtResource("1_lswaf")
 shrine_name = "Santuario del Cruce"
 uid = &"valle/santuario_cruce"

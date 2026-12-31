@@ -175,12 +175,12 @@ static func _beso_de_ventosa(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3) 
 	for k in 3:
 		R._charco(e, a, 0.26 * k, BOCA, o + dir * 2.0, 1.45 - 0.4 * k, 0.35 + 0.15 * k, {}, -dir)
 
-## Bejín: aplasta con la panza y el aire se le escapa por cuatro costuras, en cruz.
+## Bejín: aplasta con la panza y el aire se le escapa por cuatro costuras, en cruz: una para adelante. Entre dos costuras no llega.
 static func _panza_de_aire(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:
 	R._charco(e, a, 0.0, BOCA, o, 1.6, 0.75)
 	var ya := {}
 	for k in 4:
-		R._gajo(e, a, 0.44, BOCA, o, R._gira(dir, 45.0 + 90.0 * k), r, 44.0, 0.6, ya)
+		R._gajo(e, a, 0.44, BOCA, o, R._gira(dir, 90.0 * k), r, 44.0, 0.6, ya)
 
 ## Almaciguera: cae con todo el cajón y después riega la vereda de un costado, cuatro chorritos seguidos.
 static func _cajonazo_y_riego(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:
@@ -236,12 +236,13 @@ static func _mordisco_de_familia(e: Enemy, a: Dictionary, o: Vector3, dir: Vecto
 		R._tira(e, a, 0.22 * k, BOCA, o, va, largo - 0.5, 0.5, 0.3)
 		R._charco(e, a, 0.22 * k + 0.12, BOCA, o + va * largo, 0.65, 0.5, {}, -va)
 
-## Perforadora: dos agujeros a la vez, siempre a la misma distancia. Avanza un renglón y perfora otra vez. En el medio no toca.
+## Perforadora: dos agujeros a la vez, siempre a la misma distancia. Avanza un renglón, se le corre la
+## hoja medio paso y perfora otra vez: el medio, que la primera vez no toca, lo muerde la segunda.
 static func _dos_agujeros(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3) -> void:
-	var l := C._lado(dir)
+	var l := C._lado(dir) * (1.0 if randf() < 0.5 else -1.0)
 	for k in 2:
 		for s: float in [-1.0, 1.0]:
-			R._charco(e, a, 0.42 * k, BOCA, o + dir * (1.5 + 1.6 * k) + l * s * 1.15, 0.8, 0.75)
+			R._charco(e, a, 0.42 * k, BOCA, o + dir * (1.5 + 1.6 * k) + l * (s + k) * 1.15, 0.8, 0.75)
 
 ## Remolino: barre una vuelta completa y en cada octavo se abre un poco más, como un caracol.
 static func _barrida_en_caracol(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:

@@ -140,7 +140,7 @@ func _physics_process(delta: float) -> void:
 			if _spawn_one(i, true):
 				_wait = 0.03
 				return
-	elif far > FAR:
+	elif far > FAR or far > NEAR and get_tree().get_node_count_in_group(&"enemies") >= CROWD: # si no entran más, los de atrás dejan el lugar
 		for e: Enemy in alive:
 			if Coop.nearest(e.global_position, e.global_position.distance_to(p.global_position)) > NEAR:
 				e.queue_free()

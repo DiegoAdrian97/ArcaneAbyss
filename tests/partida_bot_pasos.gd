@@ -817,10 +817,18 @@ func m4_m5() -> void:
 	await reach(Q, "cripta_fractura")
 	await clear_around(pos_of("cripta_portal"), 20.0)
 	await frames(400)
+	for i in 900: # el portal no se cruza en pleno combate, y alguno puede llegar mientras espera
+		if not GameSession.in_combat:
+			break
+		if i % 60 == 59:
+			await clear_around(player.global_position, 20.0)
+		await frames(1)
 	await use(interactable("cripta_portal"), "entrar a la cripta")
+	var fighting := GameSession.in_combat
 	await frames(10)
 	await loaded()
-	if not check(dungeon != null and not dungeon.layout.is_empty(), "cripta generada"):
+	if not check(dungeon != null and not dungeon.layout.is_empty(), "cripta generada", "en combate %s, misión %s, cerca %s" % [fighting, QuestService.state(Q),
+			enemies(&"", player.global_position, 40.0).map(func(e: Enemy) -> String: return "%s %s a %.1f m" % [e.def.id, e.state, e.global_position.distance_to(player.global_position)])]):
 		return
 	buff()
 	var ids: Dictionary = dungeon.layout.ids

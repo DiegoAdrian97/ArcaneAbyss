@@ -185,7 +185,7 @@ static func _mecha_de_frente(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, 
 
 ## Vecino: tacha con el pincel grande. Dos trazos en cruz, y una gota que cae tarde donde se cruzan.
 static func _pincelada_cruzada(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:
-	var medio := o + dir * r * 0.55
+	var medio := o + dir * r * 0.8
 	for k in 2:
 		var d := R._gira(dir, 52.0 * (1.0 if k == 0 else -1.0))
 		R._tira(e, a, 0.26 * k, ONDA, medio - d * 1.8, d, 3.6, 0.8, 0.6)
@@ -231,7 +231,7 @@ static func _apretar_la_prensa(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3
 
 ## Carpincho: empuja con el morro, educadamente, y se acuesta de costado sin mirar quién estaba.
 static func _tablon_de_costado(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:
-	R._charco(e, a, 0.0, ONDA, o + dir * r * 0.55, 0.95, 0.6, {}, dir)
+	R._charco(e, a, 0.0, ONDA, o + dir * r * 0.65, 1.2, 0.6, {}, dir)
 	var l := C._lado(dir) * _lado_al_azar()
 	R._tira(e, a, 0.6, ONDA, o - dir * 1.5 + l * 1.2, dir, 3.4, 2.2, 0.95, {}, l)
 

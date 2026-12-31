@@ -222,7 +222,7 @@ static func _cenit(e: Enemy, a: Dictionary, o: Vector3, r: float) -> void:
 static func _dos_puntas(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3) -> void:
 	_roel(e, a, 0.0, 0, o + _gira(dir, -42.0) * 2.2, 0.95, 0.8)
 	_roel(e, a, 0.35, 1, o + _gira(dir, 42.0) * 2.2, 0.95, 0.8)
-	_roel(e, a, 0.7, 2, o + dir * 1.4, 1.1, 0.7)
+	_roel(e, a, 0.7, 2, o + dir * 1.9, 1.1, 0.7)
 
 ## Avestruz de herradura: un pie y el otro.
 static func _patada_doble(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:

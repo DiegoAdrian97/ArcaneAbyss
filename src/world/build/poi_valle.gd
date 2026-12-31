@@ -86,8 +86,8 @@ func puente() -> Node3D:
 
 func cruce() -> Node3D:
 	var p := _poi("Cruce", 20, 20)
-	kit.shrine(p, "cruce", "Santuario del Cruce", 27, 25)
-	clear(27, 25, 2.5)
+	kit.shrine(p, "cruce", "Santuario del Cruce", 29.4, 22.65) # a un costado: su base no pisa el camino a la mina
+	clear(29.4, 22.65, 2.5)
 	sign_post(p, 24.5, 15.5, [["Cripta ↑", 10, -200], ["Atalaya", 135, -25], ["Fractura", -95, -35], ["Rescoldo", -20, 150], ["Mina", 95, 85]])
 	lantern(p, 16, 26)
 	lantern(p, 24, 10)

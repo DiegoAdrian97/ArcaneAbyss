@@ -46,6 +46,8 @@ var _glide := false
 var _air := 0.0 ## 0 en tierra, 1 volando: el cuerpo gira alrededor de las patas o de los ojos del jinete
 var _slope := Vector3.UP
 var _was_floor := true
+var _jumped := false ## en el aire por un salto y no por una loma
+var _glued := false ## este paso va pegado al piso
 var _left := Vector3.ZERO ## de dónde despegó
 var _warned := 0.0
 var _eye := Player.EYE_HEIGHT
@@ -349,14 +351,18 @@ func _run(cmd: PlayerCommand, pressed: int, def: Dictionary, delta: float, contr
 	player.velocity.x = dir.x * pace
 	player.velocity.z = dir.z * pace
 	player.velocity += player.get_gravity() * delta
+	if on_floor and player.velocity.y <= 0.0:
+		_jumped = false
 	if pressed & PlayerCommand.JUMP and control > 0.0:
+		_jumped = _jumped or on_floor or id == &"grifo"
 		if id == &"grifo":
 			_take_off()
 		elif on_floor:
 			player.velocity.y = def.jump
 			look.once(&"jump")
 			AudioService.play(&"salto")
-	if on_floor and player.velocity.y <= 0.0:
+	_glued = on_floor and not _jumped
+	if _glued: # en cada paso: subiendo la velocidad también va para arriba, y eso no es un salto
 		player._step_up(delta, STEP)
 		_climb(dir)
 	_slope = _slope.lerp(player.get_floor_normal() if on_floor else Vector3.UP, 1.0 - exp(-7.0 * delta)).normalized()
@@ -373,7 +379,8 @@ func _climb(dir: Vector3) -> void:
 	var here := player.global_position
 	var ground := World.ground_y(here)
 	if absf(ground - here.y) < 0.5: # la cuesta que viene, no la que ya pasó
-		rise = maxf(rise, (World.ground_y(here + dir * 0.7) - ground) / 0.7)
+		for ahead: float in [0.25, 0.5, 0.75]:
+			rise = maxf(rise, (World.ground_y(here + dir * ahead) - ground) / ahead)
 	player.velocity.y = clampf(rise, -1.2, 1.2) * pace - (2.0 if rise <= 0.0 else 0.0)
 
 ## Mira adelante como un animal: si hay un tronco o una piedra en el camino, lo rodea por el lado más libre.
@@ -389,6 +396,8 @@ func _way_round() -> float:
 
 ## Después de mover: contra una pared no se sigue corriendo en el lugar.
 func moved(delta: float) -> void:
+	if _glued and not flying and not player.is_on_floor(): # al coronar una loma no sale volando
+		player.apply_floor_snap()
 	var flat := Vector2(player.velocity.x, player.velocity.z)
 	if not flying and absf(pace) > 1.0 and player.is_on_wall():
 		var head_on := maxf(0.0, player.get_wall_normal().dot(Basis(Vector3.UP, heading).z)) # de refilón no frena

@@ -12,6 +12,8 @@ func test_tope_y_turnos() -> void:
 	var most := 0
 	for f in 120:
 		var turns := 0
+		AiBudget._roll(frame + f)
+		AiBudget.limit = AiBudget.MAX_US # el tope no puede depender de los cuadros de la máquina que prueba
 		for i in waited.size():
 			waited[i] += 1.0 / 60.0
 			if AiBudget.grant(i == 0, waited[i], frame + f):

@@ -8,6 +8,7 @@ func _run() -> void:
 	GameSession.new_game(0, "Galope", &"normal")
 	GameSession.character.level = 60
 	GameSession.world.region = where
+	GameSession.world.flags[&"paso_agujas"] = true # si no, el camino del sur termina en el derrumbe
 	await SceneRouter.start_game(0)
 	await loaded()
 	buff()

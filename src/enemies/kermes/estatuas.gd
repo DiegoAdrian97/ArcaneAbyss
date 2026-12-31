@@ -74,8 +74,9 @@ static func telegraph(e: Enemy, a: Dictionary, to: Vector3, col: Color, w: float
 		&"cabezazo_de_caja", &"topetazo_con_rebote", &"rueda_de_canto", &"lengua_con_ficha", &"mordida_electrica":
 			return Telegraph.spawn(e, &"line", o, dir, reach, float(a.get("ancho", 1.4)), col, w)
 		&"caida_y_picotazo": return Telegraph.spawn(e, &"line", o - C._lado(dir) * 2.4, C._lado(dir), 4.8, 1.3, col, w)
-		&"panzazo_y_rebote", &"estacazo_y_baston", &"dos_chapuzones", &"mazazo_en_la_base", &"tres_platillazos", &"pedir_upa", &"cabezazo_y_cachete":
+		&"panzazo_y_rebote", &"estacazo_y_baston", &"dos_chapuzones", &"mazazo_en_la_base", &"tres_platillazos", &"cabezazo_y_cachete":
 			return Telegraph.spawn(e, &"circle", o + dir * 1.8, dir, 1.4, 0.0, col, w)
+		&"pedir_upa": return Telegraph.spawn(e, &"circle", o + dir * 0.6, dir, 1.7, 0.0, col, w)
 		&"sillas_al_vuelo": return Telegraph.spawn(e, &"circle", o, dir, reach, 0.0, col, w)
 		&"pinchadura", &"luces_en_serie", &"cuatro_zancadas", &"pista_libre":
 			return Telegraph.spawn(e, &"line", o, dir, reach, 0.5, HUECO, w)
@@ -253,7 +254,7 @@ static func _pedir_upa(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3) -> voi
 	R._charco(e, a, 0.0, FIJA, o + dir * 0.6, 1.7, 0.7)
 	var ya := {}
 	for s: float in [-1.0, 1.0]:
-		R._tira(e, a, 0.36, FIJA, o + dir * 2.0 + l * 2.8 * s, -l * s, 2.8, 1.5, 0.75, ya, -l * s)
+		R._tira(e, a, 0.36, FIJA, o + dir * 2.6 + l * 2.8 * s, -l * s, 2.8, 1.5, 0.75, ya, -l * s)
 
 ## Premio: las dos cintas se cruzan en equis, como en el paquete, y la tapa baja donde se cruzaron.
 static func _cinta_y_tapa(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:
