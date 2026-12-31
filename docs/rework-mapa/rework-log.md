@@ -10,7 +10,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 |---|---|---|
 | Valle de Ceniza | `valle` | 1 de 8 |
 | Ciudad de las Agujas | `ciudad` | 1 de 8 |
-| Marjal de los Ecos | `marjal` | 0 de 8 |
+| Marjal de los Ecos | `marjal` | 1 de 8 |
 | Cordillera de Cristal | `cordillera` | 0 de 8 |
 | Desierto de Cristal | `desierto_cristal` | 1 de 8 |
 | Cumbres Eternas | `cumbres_eternas` | 1 de 8 |
@@ -19,7 +19,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Tierras Calcinadas | `calcinadas` | 1 de 8 |
 | Reino Sumergido | `sumergido` | 1 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 1 de 8 |
-| **Total** | | 10 de 88 |
+| **Total** | | 11 de 88 |
 
 ## En curso
 
@@ -27,7 +27,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sector (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
-| El Batán de la Niebla | Marjal de los Ecos | (12, 14) x −1024…−768, z 256…512 | Codex | 2026-12-31 00:33 |
 | El Mirador de las Lentes | Cordillera de Cristal | (21, 14) x 1280…1536, z 256…512 | Claude | 2026-12-31 00:27 |
 
 ## Hechas
@@ -44,6 +43,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | Las Salinas del Llanto | Reino Sumergido | 2026-12-31 | 840b22b | sector (1, 27), px 35…68, 922…954 |
 | El Teatro de las Sombras | Ciudad de las Agujas | 2026-12-31 | 467b092 | sector (15, 19), px 513…546, 649…681 |
 | La Huerta del Trueno | Archipiélago Celestial | 2026-12-31 | 1927b44 | sector (15, 28), px 518…545, 959…989 |
+| El Batán de la Niebla | Marjal de los Ecos | 2026-12-31 | 15c4cc5 | sector (12, 14), px 410…443, 479…511 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -117,3 +117,11 @@ Tula injertó una nube en un rábano. La tormenta subió por los cables de Siro 
 - Tula, Siro y Cora devuelven el agua a los vecinos. Nela quiere mandar una planta a su hermana y Dante sirve el té del viejo ferrocarril.
 - Cinco refugios en la meseta, semilleros, tendido de cobre, graneros, cantero, destilería de rocío, parral, canal elevado y loma de los barriletes.
 - Veinte criaturas con órganos propios y cuarenta circuitos de descarga. Los avisos indican el orden en el que la chispa pasa de un borne a otro.
+
+## El Batán de la Niebla
+
+En la majada aparecen trece ovejas cuando sólo hay doce. Adela pierde un día de su vida cada vez que cuenta el rebaño. Los mazos del molino han metido los recuerdos del pueblo en una sola manta.
+
+- Adela, León y Luna investigan el vellón, frenan el batán y sueltan los hilos del telar mayor. Mica quiere teñir una tela del color del nacimiento de su hija. Nico necesita zurcir un bolsillo sin tapar la ventana de su nieto.
+- Galpones, majada, mazos hidráulicos, telar mayor, lavadero elevado, casa de los remiendos, tendederos, depósito y patio de lanzaderas.
+- Veinte especies de lana, madera y fieltro. Cuarenta tejidos de combate toman muestras del camino del jugador y atacan sus huellas, sus reflejos o sus costados.
