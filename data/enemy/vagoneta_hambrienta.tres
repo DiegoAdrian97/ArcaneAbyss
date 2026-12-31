@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"vagoneta_hambrienta"
+display_name = "Vagoneta hambrienta"
+description = "Una vagoneta de mineral que aprendió a morder. Donde ella pasa, hay vías."
+archetype = &"guardian"
+base_hp = 190.0
+base_damage = 14.0
+base_xp = 84.0
+armor = 24.0
+resists = Dictionary[StringName, float]({&"fuego": 40.0, &"hielo": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/vagoneta_hambrienta.tscn"
+move_speed = 1.6
+run_speed = 4.6
+sight_range = 16.0
+sight_angle = 130.0
+hearing_range = 11.0
+attack_range = 2.6
+retreat_hp = 0.0
+poise = 75.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"calcinadas"])
+loot_table = &"arq_guardian"
+attacks = Array[Dictionary]([{"id": &"mordisco_vagoneta", "anim": &"attack_a", "kind": &"melee", "shape": &"lunge", "range": 9.0, "min_range": 2.0, "speed": 14.0, "active": 0.45, "windup": 0.75, "recover": 0.8, "cooldown": 2.2, "damage_mult": 1.1, "element": &"fisico", "knockback": 6.0}, {"id": &"riel_vagoneta", "anim": &"attack_b", "kind": &"distancia", "shape": &"calcinada", "fx": &"riel", "range": 13.0, "radius": 0.9, "windup": 1.0, "recover": 1.0, "cooldown": 9.0, "damage_mult": 0.9, "element": &"fuego", "statuses": [{"id": &"quemado", "seconds": 3.0, "potency": 0.0, "dps": 0.1}]}])

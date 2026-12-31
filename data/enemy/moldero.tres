@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"moldero"
+display_name = "Moldero"
+description = "Un molde que se llenó solo y se abrió desde adentro. Estampa el piso buscando la forma que le falta."
+archetype = &"guardian"
+base_hp = 210.0
+base_damage = 14.0
+base_xp = 88.0
+armor = 26.0
+resists = Dictionary[StringName, float]({&"fuego": 40.0, &"hielo": -15.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/moldero.tscn"
+move_speed = 1.3
+run_speed = 2.8
+sight_range = 16.0
+sight_angle = 130.0
+hearing_range = 11.0
+attack_range = 2.9
+retreat_hp = 0.0
+poise = 85.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"calcinadas"])
+loot_table = &"arq_guardian"
+attacks = Array[Dictionary]([{"id": &"palmada_molde", "anim": &"attack_a", "kind": &"melee", "shape": &"arc", "range": 3.2, "arc": 120.0, "windup": 0.9, "recover": 0.8, "cooldown": 1.8, "damage_mult": 1.1, "element": &"fisico", "knockback": 4.0}, {"id": &"tablero_moldero", "anim": &"attack_b", "kind": &"distancia", "shape": &"calcinada", "fx": &"tablero", "range": 12.0, "radius": 1.1, "windup": 1.2, "recover": 1.0, "cooldown": 10.0, "damage_mult": 0.9, "element": &"fisico"}])

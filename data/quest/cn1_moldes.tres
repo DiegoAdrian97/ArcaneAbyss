@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_cn1_moldes_0"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Andá al Patio de los Moldes, al noreste de la Costra Negra"
+type = &"reach"
+target = &"patio_moldes"
+marker = &"patio_moldes"
+
+[sub_resource type="Resource" id="Resource_cn1_moldes_1"]
+script = ExtResource("2_paso")
+id = &"molderos"
+text = "Rompé a los molderos que ya salieron"
+type = &"kill"
+target = &"moldero"
+count = 2
+marker = &"patio_moldes"
+
+[sub_resource type="Resource" id="Resource_cn1_moldes_2"]
+script = ExtResource("2_paso")
+id = &"crisoleros"
+text = "Volcá a los crisoleros que llenan los moldes"
+type = &"kill"
+target = &"crisolero"
+count = 2
+marker = &"patio_moldes"
+
+[sub_resource type="Resource" id="Resource_cn1_moldes_3"]
+script = ExtResource("2_paso")
+id = &"moldes"
+text = "Partí los moldes que todavía están cerrados"
+type = &"interact"
+target = &"molde_cerrado"
+count = 3
+marker = &"patio_moldes"
+
+[sub_resource type="Resource" id="Resource_cn1_moldes_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Leocadia"
+type = &"interact"
+target = &"charla_leocadia_moldes"
+marker = &"leocadia"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"leocadia"
+region = &"calcinadas"
+level = 66
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_cn1_moldes_0"), SubResource("Resource_cn1_moldes_1"), SubResource("Resource_cn1_moldes_2"), SubResource("Resource_cn1_moldes_3"), SubResource("Resource_cn1_moldes_4")])
+rewards = {"xp": 24000, "resources": {"oro": 1500}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([])
+id = &"cn1_moldes"
+display_name = "Lo que se llenó solo"
+description = "Leocadia dejó veinte moldes vacíos en el patio viejo del herrero. Esta mañana diecisiete estaban vacíos y tres, tibios."

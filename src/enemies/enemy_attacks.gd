@@ -1,12 +1,13 @@
 class_name EnemyAttacks
 extends RefCounted
 ## Ataques dirigidos por datos (EnemyDefinition.attacks). Claves:
-## id anim kind(melee|distancia|area|invocacion) shape(arc|lunge|charge|projectile|beam|area|nova|summon|teleport|shield|heal|custom+fn|pantano+fx|turbal+fx|vidriera+fx)
+## id anim kind(melee|distancia|area|invocacion) shape(arc|lunge|charge|projectile|beam|area|nova|summon|teleport|shield|heal|custom+fn|pantano+fx|turbal+fx|vidriera+fx|calcinada+fx)
 ## damage_mult windup active recover cooldown range min_range radius arc element statuses stagger knockback
 ## blockable dodgeable count spread speed splash linger pull weight min_diff pressed(solo si lo presionan).
 
 const TURBAL := preload("res://src/enemies/turbal_attacks.gd")
 const VIDRIERA := preload("res://src/enemies/vidriera_attacks.gd")
+const CALCINADA := preload("res://src/enemies/calcinada_attacks.gd")
 const MIN_STRONG_WINDUP := 0.6
 const SUPPORT_SHAPES: Array[StringName] = [&"teleport", &"shield", &"heal"]
 
@@ -84,6 +85,8 @@ static func release(e: Enemy, a: Dictionary, locked: Vector3) -> void:
 			TURBAL.release(e, a, locked)
 		&"vidriera":
 			VIDRIERA.release(e, a, locked)
+		&"calcinada":
+			CALCINADA.release(e, a, locked)
 		&"projectile":
 			var n := int(a.get("count", 1))
 			var aim := locked + Vector3.UP * 1.0

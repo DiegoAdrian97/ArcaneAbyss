@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"yunquero"
+display_name = "Yunquero"
+description = "Lleva el yunque en la espalda porque nadie le dijo dónde dejarlo. Cuando lo revolea, mirá tu sombra, no a él."
+archetype = &"guardian"
+base_hp = 230.0
+base_damage = 15.0
+base_xp = 96.0
+armor = 30.0
+resists = Dictionary[StringName, float]({&"fuego": 40.0, &"hielo": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/yunquero.tscn"
+move_speed = 1.3
+run_speed = 2.4
+sight_range = 16.0
+sight_angle = 130.0
+hearing_range = 11.0
+attack_range = 2.9
+retreat_hp = 0.0
+poise = 95.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"calcinadas"])
+loot_table = &"arq_guardian"
+attacks = Array[Dictionary]([{"id": &"mazazo_yunque", "anim": &"attack_a", "kind": &"melee", "shape": &"arc", "range": 3.2, "arc": 100.0, "windup": 0.95, "recover": 0.8, "cooldown": 1.8, "damage_mult": 1.2, "element": &"fisico", "knockback": 6.0}, {"id": &"caida_yunquero", "anim": &"attack_b", "kind": &"distancia", "shape": &"calcinada", "fx": &"caida", "range": 15.0, "radius": 2.4, "windup": 1.1, "recover": 1.0, "cooldown": 10.0, "damage_mult": 1.1, "element": &"fisico"}])

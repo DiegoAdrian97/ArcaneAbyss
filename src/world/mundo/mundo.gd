@@ -42,6 +42,16 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "aguja_cantora", "x": 1832, "z": 1810, "b": "desierto_cristal", "r": 16, "y": 29.0},
 	{"t": "taller_hundido", "x": 1955, "z": 2008, "b": "desierto_cristal", "r": 13, "y": 30.0},
 	{"t": "caravana_enterrada", "x": 1830, "z": 1905, "b": "desierto_cristal", "r": 15, "y": 28.0},
+	# La Costra Negra, sector (26, 7), en las Tierras Calcinadas.
+	{"t": "aldea_fundidores", "x": 2600, "z": -1372, "b": "calcinadas", "r": 26, "y": 33.0},
+	{"t": "patio_moldes", "x": 2679, "z": -1465, "b": "calcinadas", "r": 16, "y": 36.5},
+	{"t": "yunque_mayor", "x": 2676, "z": -1318, "b": "calcinadas", "r": 18, "y": 31.3},
+	{"t": "colada_vieja", "x": 2696, "z": -1395, "b": "calcinadas", "r": 16, "y": 34.0},
+	{"t": "fuelles_muertos", "x": 2626, "z": -1436, "b": "calcinadas", "r": 14, "y": 34.5},
+	{"t": "cenizal_hondo", "x": 2736, "z": -1440, "b": "calcinadas", "r": 17, "y": 35.6},
+	{"t": "escorial", "x": 2776, "z": -1398, "b": "calcinadas", "r": 15, "y": 36.6},
+	{"t": "chimeneas_hollin", "x": 2636, "z": -1336, "b": "calcinadas", "r": 12, "y": 32.2},
+	{"t": "boca_durmiente", "x": 2784, "z": -1452, "b": "calcinadas", "r": 16, "y": 37.0},
 ]
 
 static var _datos: MundoData

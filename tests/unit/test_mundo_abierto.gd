@@ -260,12 +260,28 @@ func test_vidriera_del_espejismo() -> void:
 	s.free()
 
 
+## La Costra Negra: la aldea de los fundidores, sus cinco vecinos, misiones y las veinte criaturas nuevas.
+func test_costra_negra() -> void:
+	var aldea: Dictionary = Mundo.FIJOS.filter(func(p: Dictionary) -> bool: return p.t == "aldea_fundidores")[0]
+	var s := _armar(aldea.x, aldea.z)
+	var found := _hallados(s, "costra")
+	for id: StringName in [&"yunquero", &"vagoneta_hambrienta", &"crisolero", &"pulga_ascua", &"moldero", &"fuelle_vivo", &"imantado",
+			&"salamandra_mecha", &"buitre_ceniza", &"tenazon", &"esmeril_loco", &"zorro_tizne", &"tortuga_costra", &"carbonizado",
+			&"arana_clavera", &"medusa_escoria", &"cigarra_fragua", &"novia_hollin", &"ciempies_eslabon", &"topo_basalto"]:
+		ok(found.has(id), "falta la manada de %s" % id)
+		ok(Database.get_def(&"enemy", id) != null, "%s: sin definición" % id)
+	_vecinos_y_misiones(found, ["leocadia", "hermogenes", "casimiro", "ignacia", "petrona"],
+		[&"cn1_moldes", &"cn2_fuelles", &"cn3_yunque", &"cns1_huevos", &"cns2_velo"])
+	s.free()
+
+
 ## Todos los FIJOS de un barrio caen en un mismo sector, que se arma con fauna; devuelve lo que hay adentro.
 func _hallados(s: Node, barrio: String) -> Dictionary:
 	var found := {}
 	var sectors: Dictionary[Vector2i, bool] = {}
 	var barrios := {"turbal": ["aldea_turberos", "cortaderos_turba", "relicario_turba", "nido_cirios", "pozo_vejigas", "zanja_anguilas", "juncal_tejedores"],
-		"vidriera": ["aldea_vidrieros", "horno_sol", "osario_cantor", "aguja_cantora", "taller_hundido", "caravana_enterrada"]}
+		"vidriera": ["aldea_vidrieros", "horno_sol", "osario_cantor", "aguja_cantora", "taller_hundido", "caravana_enterrada"],
+		"costra": ["aldea_fundidores", "patio_moldes", "yunque_mayor", "colada_vieja", "fuelles_muertos", "cenizal_hondo", "escorial", "chimeneas_hollin", "boca_durmiente"]}
 	for p: Dictionary in Mundo.FIJOS:
 		var de := "barqueros"
 		for b: String in barrios:

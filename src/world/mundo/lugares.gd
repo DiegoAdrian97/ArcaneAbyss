@@ -15,7 +15,7 @@ const GENTE := {&"valle": ["acechador", "bandolero", "bandolera", "fiera_monte",
 	&"pantano_almas": ["jaulero", "sanguijuela_reina", "garza_hueso", "campanero_ahogado", "polilla_mortaja", "momio_turba", "cavaturba",
 		"libelula_cirio", "sapo_vejiga", "anguila_lodo", "tejedor_juncos"],
 	&"archipielago": ["velero_nubes", "velero_nubes", "espectro", "hechicero", "guardian_musgo"],
-	&"calcinadas": ["sabueso_magma", "sabueso_magma", "toro_ceniza", "esbirro_oseo", "hechicero"],
+	&"calcinadas": ["sabueso_magma", "toro_ceniza", "esbirro_oseo", "hechicero", "pulga_ascua", "zorro_tizne", "salamandra_mecha", "carbonizado"],
 	&"sumergido": ["oraculo_arrecife", "oraculo_arrecife", "espectro_pantano", "guardian_pantano", "esbirro_oseo_pantano"],
 	&"dimension_vacio": ["fractura_viva", "fractura_viva", "acechador_vacio", "espectro_vacio", "invocador_vacio", "guardian_vacio"]}
 ## Color de las luces de cada zona.
@@ -35,6 +35,9 @@ const TITULOS := {"aguja": "La Aguja", "osamenta": "Los Huesos", "oasis": "El Oj
 	"pozo_vejigas": "El Pozo que Eructa", "zanja_anguilas": "La Zanja que Muerde", "juncal_tejedores": "El Juncal Trenzado",
 	"aldea_vidrieros": "La Vidriera del Espejismo", "horno_sol": "El Horno de Sol", "osario_cantor": "El Osario Cantor", "aguja_cantora": "La Aguja Cantora",
 	"taller_hundido": "El Taller Hundido", "caravana_enterrada": "La Caravana Enterrada",
+	"aldea_fundidores": "La Costra Negra", "yunque_mayor": "El Yunque Mayor", "patio_moldes": "El Patio de los Moldes", "colada_vieja": "La Colada Vieja",
+	"fuelles_muertos": "Los Fuelles Muertos", "cenizal_hondo": "El Cenizal Hondo", "escorial": "El Escorial", "chimeneas_hollin": "Las Chimeneas de Hollín",
+	"boca_durmiente": "La Boca del Durmiente",
 	"fortin": "El Fortín", "menhires": "Las Piedras", "ruina": "Las Ruinas", "tumbas": "Las Tumbas", "cristales": "El Cristalar", "lenadores": "El Claro de los Leñadores", "arboleda": "La Arboleda"}
 const DE := ["del Alba", "de la Ceniza", "del Viento", "de los Pasos", "del Silencio", "de la Vigilia", "del Último Farol", "de los Nombres",
 	"de la Sal", "del Eco", "de Tres Lunas", "del Viajero", "de la Espera", "del Cuervo", "de la Llama Quieta", "del Vado", "de Nadie", "de Ysra", "del Norte Falso", "del Juramento"]
@@ -1354,6 +1357,383 @@ static func fauna_vidriera(c: Vector3) -> Fauna:
 	f.flocks = PackedVector2Array([at.call(1905, 1930), at.call(1840, 1810), at.call(2000, 2000), at.call(1960, 1860)])
 	return f
 
+
+# --- La Costra Negra (sector a mano de las Tierras Calcinadas) ---
+# Los fundidores abren la costra de lava a barreta y cuelan hierro con lo que corre abajo. Debajo duerme el herrero enorme
+# que dejó la forja a medias. Casimiro pinchó una vena más honda: era de esa forja, y los moldes viejos se llenaron solos.
+
+## Casa de basalto: muros que se abren hacia el pie, techo de losas a dos aguas sujeto con zunchos y tiro de hierro.
+func casa_basalto(dx: float, dz: float, rumbo: float, w := 6.0, d := 5.0, h := 2.5) -> void:
+	var t := 0.7
+	var casa := Node3D.new()
+	var muro := func(size: Vector3, at: Vector3) -> void:
+		casa.add_child(kit.box(size, "piedra_partida", at), true)
+		casa.add_child(kit.solid(size, at), true)
+	casa.add_child(kit.box(Vector3(w + 0.7, 1.3, d + 0.7), "roca", Vector3(0, -1.0, 0)), true)
+	muro.call(Vector3(w, h, t), Vector3(0, 0.2, d * 0.5 - t * 0.5))
+	for s: float in [-1.0, 1.0]:
+		muro.call(Vector3(t, h, d), Vector3(s * (w * 0.5 - t * 0.5), 0.2, 0))
+		muro.call(Vector3((w - 1.4) * 0.5, h, t), Vector3(s * (0.7 + (w - 1.4) * 0.25), 0.2, -d * 0.5 + t * 0.5))
+		for q: float in [-1.0, 1.0]: # columnas de basalto en las esquinas, de seis caras
+			casa.add_child(kit.cylinder(0.62, 0.46, h + 0.5, "obsidiana", Vector3(s * w * 0.5, -0.3, q * d * 0.5), 8), true)
+	casa.add_child(kit.box(Vector3(1.9, 0.4, t + 0.12), "hierro", Vector3(0, h - 0.2, -d * 0.5 + t * 0.5)), true)
+	casa.add_child(kit.gable(w + 0.9, d + 1.0, 1.5, "roca", Vector3(0, h + 0.2, 0)), true)
+	for s: float in [-0.35, 0.0, 0.35]:
+		casa.add_child(kit.gable(w + 1.0, 0.16, 1.56, "hierro", Vector3(0, h + 0.2, d * s)), true)
+	casa.add_child(kit.cylinder(0.24, 0.2, 2.4, "hierro", Vector3(w * 0.28, h + 0.6, d * 0.22), 8), true)
+	casa.add_child(kit.cylinder(0.2, 0.36, 0.25, "hierro", Vector3(w * 0.28, h + 3.0, d * 0.22), 8), true)
+	var at := _en(dx, dz)
+	kit.add(root, casa, at.x, at.y, rumbo - giro, 0.0, "CasaBasalto")
+	var tiro := Vector2(w * 0.28, d * 0.22).rotated(-rumbo) + Vector2(dx, dz)
+	humo(tiro.x, tiro.y, h + 3.3, 12, 0.7)
+	_sin_pasto(dx, dz, maxf(w, d) * 0.6)
+
+## Lava a la vista: el charco del kit al tamaño pedido. Quema solo a tamaño entero, que es lo que mide el Ardor.
+func pozo_lava(dx: float, dz: float, escala := 1.0) -> void:
+	pon("charco_lava", dx, dz, rng.randf() * TAU, escala)
+	brillo(dx, dz, 1.6, 3.0 * escala, 12.0 * escala + 2.0, Color("ff6a22"))
+	if escala >= 1.0:
+		var at := _en(dx, dz)
+		kit.add(root, Ardor.new(), at.x, at.y, 0.0, 0.0, "Ardor")
+
+## Canal de colada: batea de losas con el hierro ya frío adentro, sobre dos pies de piedra.
+func canal(dx: float, dz: float, rumbo: float, largo := 6.0, alto := 1.2, vivo := false) -> void:
+	var c := Node3D.new()
+	c.add_child(kit.box(Vector3(1.3, 0.2, largo), "ladrillo_oscuro", Vector3(0, alto, 0)), true)
+	for s: float in [-1.0, 1.0]:
+		c.add_child(kit.box(Vector3(0.22, 0.5, largo), "ladrillo_oscuro", Vector3(s * 0.6, alto + 0.1, 0)), true)
+		c.add_child(kit.box(Vector3(0.5, alto + 0.6, 0.5), "piedra_partida", Vector3(0, -0.6, s * largo * 0.36)), true)
+	c.add_child(kit.box(Vector3(0.95, 0.12, largo * 0.98), "hierro", Vector3(0, alto + 0.2, 0)), true)
+	c.add_child(kit.solid(Vector3(1.4, alto + 0.6, largo)), true)
+	var at := _en(dx, dz)
+	kit.add(root, c, at.x, at.y, rumbo - giro, 0.0, "Canal")
+	if vivo:
+		brillo(dx, dz, alto + 0.9, 2.0, 7.0, Color("ff7a2a"))
+
+## Molde del herrero: dos valvas de arena apelmazada con su marco de hierro. Abierto muestra el hueco de lo que faltó colar.
+func molde(dx: float, dz: float, rumbo: float, escala := 1.0, abierto := true) -> void:
+	var m := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		var valva := Node3D.new()
+		valva.add_child(kit.box(Vector3(2.4, 2.8, 0.7) * escala, "revoque"), true)
+		valva.add_child(kit.box(Vector3(2.7, 0.22, 0.9) * escala, "hierro", Vector3(0, 0.3, 0) * escala), true)
+		valva.add_child(kit.box(Vector3(2.7, 0.22, 0.9) * escala, "hierro", Vector3(0, 2.3, 0) * escala), true)
+		# El hueco: cabeza, torso y piernas en negativo.
+		for q: Array in [[Vector3(0.5, 0.5, 0.1), Vector3(0, 2.0, 0)], [Vector3(1.1, 0.9, 0.1), Vector3(0, 1.05, 0)], [Vector3(0.35, 0.8, 0.1), Vector3(-0.3, 0.25, 0)], [Vector3(0.35, 0.8, 0.1), Vector3(0.3, 0.25, 0)]]:
+			valva.add_child(kit.box(q[0] * escala, "obsidiana", (q[1] + Vector3(0, 0, -s * 0.33)) * escala), true)
+		valva.position = Vector3(0, -0.15, s * (0.36 if not abierto else 1.1) * escala)
+		valva.rotation.x = (s * 0.42) if abierto else 0.0
+		m.add_child(valva, true)
+	if not abierto:
+		m.add_child(kit.cylinder(0.25 * escala, 0.45 * escala, 0.5 * escala, "hierro", Vector3(0, 2.6 * escala, 0), 10), true)
+	m.add_child(kit.solid(Vector3(2.6, 2.6, 3.0 if abierto else 1.6) * escala), true)
+	var at := _en(dx, dz)
+	kit.add(root, m, at.x, at.y, rumbo - giro, 0.0, "Molde")
+
+## Yunque de alguien enorme: pie, cintura, mesa y los dos cuernos, a la escala de una casa.
+func yunque_enorme(dx: float, dz: float, rumbo: float, escala := 1.0) -> void:
+	var y := Node3D.new()
+	y.add_child(kit.box(Vector3(5.6, 1.6, 4.2) * escala, "hierro", Vector3(0, -0.8, 0)), true)
+	y.add_child(kit.cylinder(2.3 * escala, 1.2 * escala, 1.4 * escala, "hierro", Vector3(0, 0.6, 0) * escala, 14), true)
+	y.add_child(kit.cylinder(1.2 * escala, 1.9 * escala, 1.2 * escala, "hierro", Vector3(0, 1.9, 0) * escala, 14), true)
+	y.add_child(kit.box(Vector3(6.4, 1.5, 3.0) * escala, "hierro", Vector3(0, 3.0, 0) * escala), true)
+	var cuerno := kit.cylinder(1.25 * escala, 0.18 * escala, 4.0 * escala, "hierro", Vector3(3.1, 3.85, 0) * escala, 14)
+	cuerno.rotation.z = -PI * 0.5 + 0.1
+	y.add_child(cuerno, true)
+	y.add_child(kit.box(Vector3(1.6, 0.8, 2.2) * escala, "hierro", Vector3(-3.8, 3.6, 0) * escala), true)
+	y.add_child(kit.solid(Vector3(5.6, 2.8, 4.2) * escala, Vector3(0, -0.8, 0)), true)
+	y.add_child(kit.solid(Vector3(8.0, 1.6, 3.0) * escala, Vector3(0, 3.0, 0) * escala), true)
+	var at := _en(dx, dz)
+	kit.add(root, y, at.x, at.y, rumbo - giro, 0.0, "YunqueEnorme")
+
+## Fuelle grande: dos tapas de madera, el pellejo plegado en el medio y la tobera de hierro hacia -Z.
+func fuelle_grande(dx: float, dz: float, rumbo: float, escala := 1.0) -> void:
+	var f := Node3D.new()
+	f.add_child(kit.box(Vector3(2.6, 0.2, 4.0) * escala, "madera_tabla", Vector3(0, 0.5, 0) * escala), true)
+	for i in 4:
+		f.add_child(kit.box(Vector3(2.5 - (i % 2) * 0.4, 0.3, 3.7 - (i % 2) * 0.4) * escala, "cuero", Vector3(0, 0.7 + i * 0.3, 0.05) * escala), true)
+	var tapa := kit.box(Vector3(2.6, 0.2, 4.0) * escala, "madera_tabla", Vector3(0, 1.9, 0.05) * escala)
+	tapa.rotation.x = -0.1
+	f.add_child(tapa, true)
+	var tobera := kit.cylinder(0.45 * escala, 0.16 * escala, 1.6 * escala, "hierro", Vector3(0, 1.0, -1.9) * escala, 10)
+	tobera.rotation.x = -PI * 0.5
+	f.add_child(tobera, true)
+	for s: float in [-1.0, 1.0]:
+		f.add_child(kit.box(Vector3(0.3, 1.4, 0.3) * escala, "madera_viga", Vector3(s * 1.4, -0.5, 0.6) * escala), true)
+	f.add_child(kit.solid(Vector3(2.7, 2.1, 4.0) * escala), true)
+	var at := _en(dx, dz)
+	kit.add(root, f, at.x, at.y, rumbo - giro, 0.0, "FuelleGrande")
+
+## Racimo de columnas de basalto, de seis caras y alturas distintas.
+func basaltos(dx: float, dz: float, n := 9, alto := 3.0) -> void:
+	var b := Node3D.new()
+	for i in n:
+		var a := i * 2.4
+		var r := 0.62 * sqrt(float(i))
+		var h := alto * rng.randf_range(0.45, 1.0) * (1.0 - r * 0.12)
+		b.add_child(kit.cylinder(0.56, 0.52, h + 0.6, "obsidiana" if i % 3 == 0 else "roca", Vector3(cos(a) * r * 1.5, -0.6, sin(a) * r * 1.5), 8), true)
+	b.add_child(kit.solid(Vector3(2.6, alto * 0.6, 2.6)), true)
+	var at := _en(dx, dz)
+	kit.add(root, b, at.x, at.y, rng.randf() * TAU, 0.0, "Basaltos")
+
+## Placa de costra levantada, apoyada en canto: se ve lo que hay abajo.
+func costra(dx: float, dz: float, rumbo: float, ancho := 3.0) -> void:
+	var c := Node3D.new()
+	var placa := kit.box(Vector3(ancho, 0.45, ancho * 0.8), "obsidiana", Vector3(0, -0.2, 0))
+	placa.rotation = Vector3(0.35, 0.0, rng.randf_range(-0.12, 0.12))
+	c.add_child(placa, true)
+	c.add_child(kit.solid(Vector3(ancho * 0.9, 0.7, ancho * 0.7), Vector3(0, -0.2, 0)), true)
+	var at := _en(dx, dz)
+	kit.add(root, c, at.x, at.y, rumbo - giro, 0.0, "Costra")
+
+func aldea_fundidores() -> void:
+	giro = 0.0
+	# Las casas no hacen plaza redonda: siguen la vena, que cruza la aldea en diagonal.
+	for q: Array in [[-13, -15, 6.6, 5.2, 0.7], [3, -19, 5.8, 5.0, 0.1], [17, -12, 6.2, 5.4, -0.8], [-19, 3, 6.0, 5.0, 1.5], [15, 12, 7.0, 5.6, -2.4], [-8, 18, 5.6, 4.8, 2.8]]:
+		casa_basalto(q[0], q[1], q[4] + PI, q[2], q[3])
+	_sin_pasto(0, 0, 10.0)
+	# La boca de colada: un charco chico con brocal, dos canales y los moldes del día.
+	pozo_lava(0.0, 0.0, 0.42)
+	for i in 10:
+		var a := TAU * i / 10.0
+		if i % 5 != 0:
+			var brocal := kit.block(Vector3(1.4, 0.7, 0.5), "ladrillo_oscuro")
+			var q := _en(cos(a) * 2.9, sin(a) * 2.9)
+			kit.add(root, brocal, q.x, q.y, -a - PI * 0.5, -0.1, "Brocal")
+	canal(5.4, 0.0, PI * 0.5, 5.0, 0.5, true)
+	canal(-5.4, 0.0, PI * 0.5, 5.0, 0.5)
+	molde(9.6, 0.4, PI * 0.5, 0.45)
+	molde(-9.6, 1.6, 1.2, 0.45, false)
+	fuelle_grande(1.0, 6.2, 0.1, 0.7)
+	pon("yunque", -4.6, -5.0, 0.6)
+	pon("forja", -7.6, -6.6, 0.7)
+	pon("herramientas", -3.0, -7.4, 0.2)
+	pon("mesa", 7.6, -5.4, 0.4)
+	pon("silla", 7.0, -4.0, PI)
+	pon("puesto_mercado", 9.0, 7.0, -1.9)
+	pon("pozo", -13.0, -4.0)
+	pon("mesa_alquimia", -12.6, 9.6, 1.4)
+	for q: Array in [["barril", 10.8, 5.0], ["caja", 10.0, 9.4], ["costal", -10.8, 11.4], ["lena", -5.8, 12.8], ["carro", 5.0, 14.8], ["rueda", 7.0, 16.6],
+			["caja", 1.4, -14.0], ["barril", -1.0, -14.6], ["costal", 12.0, -7.6], ["olla", -2.4, 11.0]]:
+		pon(q[0], q[1], q[2], rng.randf() * TAU)
+	fogata(-4.0, 10.0)
+	for q: Vector2 in [Vector2(-6, -11), Vector2(8, -13), Vector2(-14, -9), Vector2(11, 3), Vector2(-3, 15), Vector2(22, 1)]:
+		farol(q.x, q.y)
+	brillo(0, 0, 4.5, 1.2, 22.0, Color("ff9050"))
+	inscripcion("tabla", 3.6, -11.6, "Lo que se funde en la Costra", "Se abre de día y se tapa antes de dormir. No se pisa la costra de noche si suena hueca. Si el molde ya está lleno cuando llegás, no lo abras: no lo llenaste vos.")
+	_punto("fundidores_boca", -3.8, 2.8, Vector2(0, 0))
+	_punto("fundidores_yunque", -3.2, -4.0, Vector2(-4.6, -5))
+	_punto("fundidores_moldes", 9.2, 2.4, Vector2(9.6, 0.4))
+	_punto("fundidores_fuelle", 3.2, 6.8, Vector2(1, 6.2))
+	_punto("fundidores_mesa", 9.2, -4.4, Vector2(7.6, -5.4))
+	_punto("fundidores_hierbas", -11.0, 9.2, Vector2(-12.6, 9.6))
+	_punto("fundidores_puesto", 7.4, 7.6, Vector2(9, 7))
+	_punto("fundidores_pozo", -11.2, -3.4, Vector2(-13, -4))
+	_punto("fundidores_fogon", -5.4, 8.8, Vector2(-4, 10))
+	_vecino("casimiro", -3.8, 2.8)
+	_vecino("leocadia", 9.2, 2.4)
+	_vecino("hermogenes", 3.2, 6.8)
+	_vecino("ignacia", -11.0, 9.2)
+	_vecino("petrona", -11.2, -3.4)
+	# El borde: basaltos y costra quebrada donde la aldea se termina, con claros para salir.
+	for q: Vector2 in [Vector2(-26, -10), Vector2(-24, 14), Vector2(26, -4), Vector2(24, 20), Vector2(-4, 28), Vector2(12, -27)]:
+		basaltos(q.x, q.y, 7 + rng.randi() % 5, rng.randf_range(2.0, 3.6))
+	for i in 5:
+		var a := 0.5 + i * 1.25
+		costra(cos(a) * 25.0, sin(a) * 25.0, rng.randf() * TAU, rng.randf_range(2.4, 3.6))
+	plantas(["arbol_muerto_b", "roca_f", "roca_e", "tocon", "roca_b"], 26, 27.0, 38.0, 0.7, 1.4)
+	descubrir(26)
+
+func patio_moldes() -> void:
+	giro = 0.0
+	# Los moldes que dejó el herrero, en fila torcida. Los cerrados están tibios. Tres ya se abrieron desde adentro.
+	for q: Array in [[-9, -6, 0.3, 1.5, true], [-1, -8, 0.0, 1.8, false], [8, -6, -0.4, 1.4, true], [10, 4, -1.5, 1.6, false], [-10, 5, 1.4, 1.3, true]]:
+		molde(q[0], q[1], q[2], q[3], q[4])
+	molde(3.0, 10.5, 2.9, 1.1)
+	canal(-4.6, 1.0, 0.5, 8.0, 0.8)
+	canal(3.8, -1.4, -0.7, 6.0, 1.0, true)
+	pozo_lava(0.0, 3.0, 0.6)
+	pon("cadena", -6.0, -9.0, 0.4)
+	pon("herramientas", 5.6, 7.6, 2.0)
+	for q: Vector2 in [Vector2(-5, 12), Vector2(12, 10), Vector2(-14, -9)]:
+		costra(q.x, q.y, rng.randf() * TAU, rng.randf_range(1.4, 2.4))
+	plantas(["roca_f", "roca_e"], 10, 13.0, 17.0, 0.5, 1.0)
+	marca("molde_cerrado_1", "molde_cerrado", "herramientas", "Partir el molde", -1.0, -5.4, "La arena se abre como pan. Adentro, una mano a medio hacer.")
+	marca("molde_cerrado_2", "molde_cerrado", "herramientas", "Partir el molde", 7.6, 4.0, "Sale un suspiro caliente. El hueco tenía cara.")
+	marca("molde_cerrado_3", "molde_cerrado", "herramientas", "Partir el molde", -8.0, 7.6, "Este todavía estaba líquido. Mejor ahora que mañana.")
+	manada("costra_molderos", ["moldero"], 2, -2.0, -2.0, 6.0)
+	manada("costra_crisoleros", ["crisolero"], 2, 5.0, 1.0, 6.0)
+	cofre(premio(2), 11.0, -9.0, -0.6)
+	recurso("mineral", -12.0, -1.0)
+	zona_mision("patio_moldes", "El Patio de los Moldes", 16.0)
+
+func yunque_mayor() -> void:
+	giro = 0.0
+	# El yunque del que duerme, con su martillo caído al lado. Los fundidores llaman tres golpes a "se terminó el día".
+	yunque_enorme(0.0, -2.0, 0.35, 1.25)
+	var martillo := Node3D.new()
+	var cabeza := kit.box(Vector3(2.6, 2.4, 4.6), "hierro", Vector3(0, -0.4, 0))
+	cabeza.rotation = Vector3(0.1, 0.0, 0.22)
+	martillo.add_child(cabeza, true)
+	martillo.add_child(kit.solid(Vector3(2.8, 2.2, 4.6), Vector3(0, -0.4, 0)), true)
+	for i in 3:
+		var cabo := kit.cylinder(0.46, 0.44, 3.4, "madera_viga", Vector3(1.0 + i * 3.2, 0.9 - i * 0.25, 0), 10)
+		cabo.rotation.z = -PI * 0.5 - 0.08
+		martillo.add_child(cabo, true)
+	martillo.add_child(kit.solid(Vector3(9.6, 1.1, 1.0), Vector3(5.8, 0.0, 0)), true)
+	var at := _en(-5.0, 9.0)
+	kit.add(root, martillo, at.x, at.y, -0.25, 0.0, "MartilloCaido")
+	for q: Array in [[-11, -9, 11, 4.4], [11, -9, 9, 3.6], [-13, 3, 7, 2.6], [13, 5, 8, 3.0]]:
+		basaltos(q[0], q[1], q[2], q[3])
+	pozo_lava(9.0, 11.0, 0.5)
+	brillo(0, 0, 6.5, 2.4, 18.0, Color("ff8a40"))
+	marca("golpe_yunque_1", "golpe_yunque", "badajo", "Golpear el yunque", -4.6, -6.4, "El primero no suena: se siente en los dientes.")
+	marca("golpe_yunque_2", "golpe_yunque", "badajo", "Golpear el yunque", 6.4, -4.6, "El segundo hace callar a los fuelles, allá lejos.")
+	marca("golpe_yunque_3", "golpe_yunque", "badajo", "Golpear el yunque", 0.6, 3.0, "Tercero. Abajo, alguien suelta la tenaza y suspira.")
+	manada("costra_yunqueros", ["yunquero"], 2, 0.0, 6.0, 6.0)
+	manada("costra_tenazones", ["tenazon"], 2, 8.0, 1.0, 5.0)
+	inscripcion("lapida", -8.0, 2.0, "Escrito con cincel, muy arriba", "Vuelvo cuando enfríe.")
+	cofre("raro", -9.0, -4.0, 0.8)
+	zona_mision("yunque_mayor", "El Yunque Mayor", 18.0)
+
+func colada_vieja() -> void:
+	giro = 0.0
+	# El canal del herrero, ancho como un camino. Baja en escalones quebrados y todavía gotea en la punta.
+	for i in 4:
+		canal(-9.0 + i * 5.6, -6.0 + i * 3.4, 1.03, 6.6, 2.2 - i * 0.55, i == 3)
+	pozo_lava(11.0, 8.0, 1.0)
+	for s: float in [-1.0, 1.0]:
+		var riel := _en(-4.0 + s * 0.7, 8.0)
+		kit.add(root, kit.box(Vector3(0.16, 0.18, 11.0), "hierro"), riel.x, riel.y, 0.0, 0.0, "Riel")
+	for i in 5:
+		var q := _en(-4.0, 13.0 - i * 2.2)
+		kit.add(root, kit.box(Vector3(2.2, 0.14, 0.4), "madera_viga"), q.x, q.y, rng.randf_range(-0.08, 0.08), -0.06, "Durmiente")
+	pon("carro", -7.6, 8.0, 0.9).rotation.z = 0.5
+	pon("malacate", 2.0, 11.0, 0.4)
+	basaltos(-13.0, 2.0, 8, 2.8)
+	basaltos(4.0, -12.0, 10, 3.4)
+	manada("costra_vagonetas", ["vagoneta_hambrienta"], 2, -4.0, 6.0, 6.0)
+	manada("costra_salamandras", ["salamandra_mecha"], 2, 6.0, 1.0, 6.0)
+	manada("costra_medusas", ["medusa_escoria"], 2, 1.0, -9.0, 5.0)
+	recurso("mineral", -10.0, -10.0)
+	recurso("esencia", 5.0, 12.0)
+	cofre(premio(2), 12.0, -3.0, -1.2)
+	zona_mision("colada_vieja", "La Colada Vieja", 16.0)
+
+func fuelles_muertos() -> void:
+	giro = 0.0
+	# Los fuelles del herrero, en media luna, apuntando a un hogar apagado. Alguno se infla cuando no mirás.
+	pon("forja_magma", 0.0, -1.0, 0.4, 0.55)
+	for i in 5:
+		var a := PI * 0.12 + PI * 0.76 * i / 4.0
+		var q := Vector2(cos(a), sin(a)) * 8.6
+		fuelle_grande(q.x, q.y, RegionKit.face(q.x, q.y, 0.0, -1.0), 1.0 + 0.18 * (i % 3))
+	marca("valvula_fuelle_1", "valvula_fuelle", "torno", "Cerrar la válvula", -7.4, 1.0, "Un soplido largo, como el de quien se sienta.")
+	marca("valvula_fuelle_2", "valvula_fuelle", "torno", "Cerrar la válvula", 1.7, 4.6, "El cuero se afloja. Tenía el pulso acelerado.")
+	marca("valvula_fuelle_3", "valvula_fuelle", "torno", "Cerrar la válvula", 7.4, 1.0, "Silencio. Recién ahora se nota cuánto ruido había.")
+	manada("costra_fuelles", ["fuelle_vivo"], 3, 0.0, 3.0, 6.0)
+	manada("costra_esmeriles", ["esmeril_loco"], 2, -4.0, -7.0, 5.0)
+	manada("costra_cigarras", ["cigarra_fragua"], 2, 7.0, -6.0, 5.0)
+	pon("rueda", -6.0, -8.0, 0.5, 1.4)
+	humo(0.0, -1.0, 4.0, 18, 1.2)
+	basaltos(-11.0, -5.0, 7, 2.4)
+	cofre(premio(2), 9.6, -8.4, -0.9)
+	zona_mision("fuelles_muertos", "Los Fuelles Muertos", 14.0)
+
+func cenizal_hondo() -> void:
+	giro = 0.0
+	# Donde el viento junta la ceniza de la forja: un monte quemado en pie y gente que no llegó a salir.
+	plantas(["arbol_muerto_a", "arbol_muerto_b", "arbol_muerto_c", "tocon", "tronco_caido"], 26, 4.0, 17.0, 0.8, 1.5)
+	for q: Array in [[-5.0, -4.0, 0.4], [4.0, 6.0, 2.0], [8.0, -5.0, -0.8]]:
+		pon("carro" if q[0] > 0.0 else "tienda_lona", q[0], q[1], q[2]).rotation.z = 0.35
+	pon("costillar", -8.0, 8.0, 0.7, 0.8)
+	for i in 6:
+		costra(cos(i * 1.05) * 11.0, sin(i * 1.05) * 11.0, rng.randf() * TAU, rng.randf_range(1.6, 2.8))
+	humo(-4.0, 3.0, 0.4, 16, 2.0)
+	humo(6.0, 0.0, 0.4, 16, 2.0)
+	brillo(0, 0, 1.2, 1.4, 12.0, Color("ff5a20"))
+	manada("costra_carbonizados", ["carbonizado"], 3, -2.0, 1.0, 7.0)
+	manada("costra_buitres", ["buitre_ceniza"], 2, 6.0, -8.0, 6.0)
+	manada("costra_zorros", ["zorro_tizne"], 2, -9.0, -7.0, 6.0)
+	inscripcion("tabla", 1.0, -9.0, "Tabla quemada a medias", "…no era lluvia. El que lea esto, que no mire para arriba: que corra para el costado.")
+	recurso("esencia", 2.0, 11.0)
+	cofre(premio(2), -11.0, 1.0, 1.2)
+	zona_mision("cenizal_hondo", "El Cenizal Hondo", 17.0)
+
+func escorial() -> void:
+	giro = 0.0
+	# La pila de escoria del herrero: lo que se tira también cría. Las tortugas ponen acá porque el suelo empolla solo.
+	for i in 14:
+		var a := i * 2.4
+		var r := 1.6 * sqrt(float(i))
+		var b := kit.boulder(Vector3(2.6, 1.8, 2.4) * rng.randf_range(0.7, 1.3), "obsidiana" if i % 2 == 0 else "hierro", i)
+		var q := _en(cos(a) * r, sin(a) * r)
+		b.add_child(kit.solid(Vector3(1.8, 1.4, 1.8), Vector3(0, -0.7, 0)), true)
+		kit.add(root, b, q.x, q.y, rng.randf() * TAU, 0.3 + maxf(0.0, 1.6 - r * 0.35), "Escoria")
+	for q: Vector2 in [Vector2(-9, 3), Vector2(6, 8.6), Vector2(8.6, -6)]:
+		for i in 6:
+			var a := TAU * i / 6.0
+			planta("roca_f", q.x + cos(a) * 1.3, q.y + sin(a) * 1.3, 0.35)
+		brillo(q.x, q.y, 0.6, 1.0, 4.0, Color("ff7a30"))
+	marca("huevo_costra_1", "huevo_costra", "nido", "Tapar los huevos con ceniza", -9.0, 3.0, "Están calientes y laten despacio. La ceniza los calma.")
+	marca("huevo_costra_2", "huevo_costra", "nido", "Tapar los huevos con ceniza", 6.0, 8.6, "Uno se mueve. Todavía no, chiquito.")
+	marca("huevo_costra_3", "huevo_costra", "nido", "Tapar los huevos con ceniza", 8.6, -6.0, "Faltaba uno. Ahora hay marcas de eslabones en la tierra.")
+	manada("costra_tortugas", ["tortuga_costra"], 2, -8.0, -6.0, 5.0)
+	manada("costra_ciempies", ["ciempies_eslabon"], 2, 9.0, 1.0, 6.0)
+	manada("costra_pulgas", ["pulga_ascua"], 4, 0.0, 10.0, 6.0)
+	recurso("mineral", -6.0, 9.6)
+	recurso("mineral", 3.0, -10.4)
+	cofre(premio(2), -11.0, -1.4, 1.5)
+	zona_mision("escorial", "El Escorial", 15.0)
+
+func chimeneas_hollin() -> void:
+	giro = 0.0
+	# Cinco tiros de la forja de abajo salen por acá. En el hollín que juntan se casó alguien que no debía.
+	for q: Array in [[0, -4, 1.1, 7.0], [-5, 1, 0.8, 5.0], [5, 0, 0.9, 5.8], [-2, 6, 0.7, 4.2], [4, 6, 0.6, 3.4]]:
+		var c := Node3D.new()
+		c.add_child(kit.cylinder(q[2] * 1.7, q[2], q[3] * 0.55, "ladrillo_oscuro", Vector3(0, -0.4, 0), 14), true)
+		c.add_child(kit.cylinder(q[2], q[2] * 0.85, q[3] * 0.5, "ladrillo_oscuro", Vector3(0, q[3] * 0.55 - 0.45, 0), 14), true)
+		c.add_child(kit.cylinder(q[2] * 1.05, q[2] * 1.05, 0.3, "hierro", Vector3(0, q[3] * 0.55 - 0.5, 0), 14), true)
+		c.add_child(kit.cylinder(q[2] * 0.85, q[2] * 1.15, 0.4, "hierro", Vector3(0, q[3] - 0.45, 0), 14), true)
+		c.add_child(kit.solid(Vector3(q[2] * 2.6, q[3], q[2] * 2.6), Vector3(0, -0.4, 0)), true)
+		var at := _en(q[0], q[1])
+		kit.add(root, c, at.x, at.y, 0.0, 0.0, "Chimenea")
+		humo(q[0], q[1], q[3], 16, q[2])
+	pon("altar", 0.0, 1.6, 0.0, 0.8)
+	pon("velas", 1.6, 1.4)
+	pon("velas", -1.6, 1.6)
+	marca("velo_quemado", "velo_quemado", "estandarte", "Descolgar el velo", 0.0, 3.4, "No se quemó nunca. Pesa como si alguien lo tuviera puesto.")
+	manada("costra_novias", ["novia_hollin"], 2, 0.0, 9.0, 4.0)
+	manada("costra_aranas", ["arana_clavera"], 2, -8.0, -4.0, 4.0)
+	cofre("comun", 7.6, -5.4, -0.8)
+	zona_mision("chimeneas_hollin", "Las Chimeneas de Hollín", 12.0)
+
+func boca_durmiente() -> void:
+	giro = 0.0
+	# El agujero que da a la forja de abajo. Casimiro la pinchó desde acá y nunca se lo dijo a nadie.
+	pon("boca_gruta", 0.0, 8.0, PI, 1.1)
+	pozo_lava(0.0, -1.0, 1.0)
+	for q: Array in [[-8, 4, 12, 4.8], [8, 4, 11, 4.2], [-11, -6, 8, 2.8], [11, -5, 9, 3.4]]:
+		basaltos(q[0], q[1], q[2], q[3])
+	for a: float in [0.3, 2.7, 3.6, 5.7]:
+		costra(cos(a) * 7.4, sin(a) * 7.4 - 1.0, a, 2.6)
+	pon("malacate", -5.6, -8.0, 0.8)
+	pon("herramientas", 5.0, -9.0, 0.4)
+	marca("vena_honda", "vena_honda", "fisura", "Tapar la vena", 0.0, -8.0, "La barreta entra justo en el agujero. La luz de abajo se apaga como una lámpara a la que alguien le baja la mecha.")
+	manada("costra_topos", ["topo_basalto"], 2, 0.0, -10.0, 5.0)
+	manada("costra_imantados", ["imantado"], 2, 9.0, -9.0, 4.0)
+	inscripcion("tabla", -3.0, -11.0, "Marca de barreta", "C.: tres varas más abajo que el abuelo. Corre roja como nunca. No decirle a Leocadia.")
+	recurso("esencia", 10.0, 0.0)
+	cofre("raro", -9.6, -1.0, 1.4)
+	zona_mision("boca_durmiente", "La Boca del Durmiente", 16.0)
+
+## Lo que se mueve sin pelear en la Costra: pájaros de ceniza sobre la aldea, el cenizal y las chimeneas.
+static func fauna_costra(c: Vector3) -> Fauna:
+	var f := Fauna.new()
+	f.name = "Fauna"
+	var at := func(wx: float, wz: float) -> Vector2: return Vector2(wx - c.x, wz - c.z)
+	f.flocks = PackedVector2Array([at.call(2600, -1372), at.call(2736, -1440), at.call(2636, -1336)])
+	return f
 
 # --- Archipiélago Celestial ---
 

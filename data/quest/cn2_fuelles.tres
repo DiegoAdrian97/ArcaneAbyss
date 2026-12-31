@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_cn2_fuelles_0"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Andá a los Fuelles Muertos, al norte de la aldea"
+type = &"reach"
+target = &"fuelles_muertos"
+marker = &"fuelles_muertos"
+
+[sub_resource type="Resource" id="Resource_cn2_fuelles_1"]
+script = ExtResource("2_paso")
+id = &"vivos"
+text = "Desinflá a los fuelles vivos"
+type = &"kill"
+target = &"fuelle_vivo"
+count = 3
+marker = &"fuelles_muertos"
+
+[sub_resource type="Resource" id="Resource_cn2_fuelles_2"]
+script = ExtResource("2_paso")
+id = &"esmeriles"
+text = "Pará a los esmeriles locos"
+type = &"kill"
+target = &"esmeril_loco"
+count = 2
+marker = &"fuelles_muertos"
+
+[sub_resource type="Resource" id="Resource_cn2_fuelles_3"]
+script = ExtResource("2_paso")
+id = &"valvulas"
+text = "Cerrá las tres válvulas"
+type = &"interact"
+target = &"valvula_fuelle"
+count = 3
+marker = &"fuelles_muertos"
+
+[sub_resource type="Resource" id="Resource_cn2_fuelles_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Hermógenes"
+type = &"interact"
+target = &"charla_hermogenes_fuelles"
+marker = &"hermogenes"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"hermogenes"
+region = &"calcinadas"
+level = 68
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_cn2_fuelles_0"), SubResource("Resource_cn2_fuelles_1"), SubResource("Resource_cn2_fuelles_2"), SubResource("Resource_cn2_fuelles_3"), SubResource("Resource_cn2_fuelles_4")])
+rewards = {"xp": 30000, "resources": {"oro": 1900}}
+prerequisites = Array[StringName]([&"cn1_moldes"])
+id = &"cn2_fuelles"
+display_name = "Alguien está avivando"
+description = "Los moldes no se llenan sin fuego, y el fuego no crece sin aire. Hermógenes escucha respirar a los fuelles viejos desde su cama."

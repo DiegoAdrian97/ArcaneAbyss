@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_cn3_yunque_0"]
+script = ExtResource("2_paso")
+id = &"boca"
+text = "Llegá a la Boca del Durmiente, al noreste"
+type = &"reach"
+target = &"boca_durmiente"
+marker = &"boca_durmiente"
+
+[sub_resource type="Resource" id="Resource_cn3_yunque_1"]
+script = ExtResource("2_paso")
+id = &"topos"
+text = "Echá a los topos de basalto que ensanchan la vena"
+type = &"kill"
+target = &"topo_basalto"
+count = 2
+marker = &"boca_durmiente"
+
+[sub_resource type="Resource" id="Resource_cn3_yunque_2"]
+script = ExtResource("2_paso")
+id = &"vena"
+text = "Tapá la vena honda"
+type = &"interact"
+target = &"vena_honda"
+marker = &"boca_durmiente"
+
+[sub_resource type="Resource" id="Resource_cn3_yunque_3"]
+script = ExtResource("2_paso")
+id = &"yunqueros"
+text = "En el Yunque Mayor, sacá a los yunqueros del medio"
+type = &"kill"
+target = &"yunquero"
+count = 2
+marker = &"yunque_mayor"
+
+[sub_resource type="Resource" id="Resource_cn3_yunque_4"]
+script = ExtResource("2_paso")
+id = &"golpes"
+text = "Dá los tres golpes de fin de jornada"
+type = &"interact"
+target = &"golpe_yunque"
+count = 3
+marker = &"yunque_mayor"
+
+[sub_resource type="Resource" id="Resource_cn3_yunque_5"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Casimiro"
+type = &"interact"
+target = &"charla_casimiro_yunque"
+marker = &"casimiro"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"casimiro"
+region = &"calcinadas"
+level = 70
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_cn3_yunque_0"), SubResource("Resource_cn3_yunque_1"), SubResource("Resource_cn3_yunque_2"), SubResource("Resource_cn3_yunque_3"), SubResource("Resource_cn3_yunque_4"), SubResource("Resource_cn3_yunque_5")])
+rewards = {"xp": 42000, "resources": {"oro": 2800}, "items": ["cj_ceniza_viva_amuleto"], "flags": {"costra_callada": true}}
+prerequisites = Array[StringName]([&"cn2_fuelles"])
+id = &"cn3_yunque"
+display_name = "Vuelvo cuando enfríe"
+description = "Casimiro confesó: la vena que pinchó no era de la tierra, era de la forja del que duerme. Hay que taparla y avisarle, en su idioma, que se terminó el día."

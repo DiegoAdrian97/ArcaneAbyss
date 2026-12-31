@@ -180,6 +180,23 @@ Lugares puestos a mano en `Mundo.FIJOS`, sector x 1792…2048, z 1792…2048. Lo
 | `celestina` `abundio` `eusebia` `filomena` `saturnino` | NPC | aldea | dan `vd1`, `vd2`, `vd3`, `vds1`, `vds2` |
 | `vidrieros_pozo` `vidrieros_puesto` `vidrieros_mesa` `vidrieros_horno` `vidrieros_espejos` `vidrieros_banco` `vidrieros_sombra` `vidrieros_fogon` `vidrieros_tabla` | spot de rutina | aldea | |
 
+## La Costra Negra (Tierras Calcinadas, mundo abierto)
+Lugares puestos a mano en `Mundo.FIJOS`, sector x 2560…2816, z −1536…−1280. La torre de `mundo.json` que se pisa con el patio se saca al cargar. Veinte criaturas con cuerpo armado en código (`src/enemies/calcinada/cuerpo_calcinada.gd`, sobre el de la Vidriera) y golpe `calcinada` (`calcinada_attacks.gd`), un `fx` por especie.
+
+| id | tipo | región / lugar | instancias y notas |
+|---|---|---|---|
+| `aldea_fundidores` | lugar | aldea (2600,−1372) | casas de basalto, boca de colada con canales y moldes; fauna propia |
+| `patio_moldes` / `molde_cerrado` | zona / interact ×3 | (2679,−1465) | `cn1_moldes`: 2 `moldero`, 2 `crisolero`; `molde_cerrado_1..3` |
+| `fuelles_muertos` / `valvula_fuelle` | zona / interact ×3 | (2626,−1436) | `cn2_fuelles`: 3 `fuelle_vivo`, 2 `esmeril_loco`; además `cigarra_fragua`; `valvula_fuelle_1..3` |
+| `boca_durmiente` / `vena_honda` | zona / interact | (2784,−1452) | `cn3_yunque`: 2 `topo_basalto`; además `imantado` |
+| `yunque_mayor` / `golpe_yunque` | zona / interact ×3 | (2676,−1318) | `cn3_yunque`: 2 `yunquero`; además `tenazon`; `golpe_yunque_1..3`; flag `costra_callada` |
+| `escorial` / `huevo_costra` | zona / interact ×3 | (2776,−1398) | `cns1_huevos`: 2 `ciempies_eslabon`; además `tortuga_costra`, `pulga_ascua`; `huevo_costra_1..3` |
+| `chimeneas_hollin` / `velo_quemado` | zona / interact | (2636,−1336) | `cns2_velo`: 2 `novia_hollin`; además `arana_clavera` |
+| `colada_vieja` | zona | (2696,−1395) | `vagoneta_hambrienta`, `salamandra_mecha`, `medusa_escoria` |
+| `cenizal_hondo` | zona | (2736,−1440) | `carbonizado`, `buitre_ceniza`, `zorro_tizne` |
+| `leocadia` `hermogenes` `casimiro` `ignacia` `petrona` | NPC | aldea | dan `cn1`, `cn2`, `cn3`, `cns1`, `cns2` |
+| `fundidores_boca` `fundidores_yunque` `fundidores_moldes` `fundidores_fuelle` `fundidores_mesa` `fundidores_hierbas` `fundidores_puesto` `fundidores_pozo` `fundidores_fogon` | spot de rutina | aldea | |
+
 ## Cadenas de especialización
 36 misiones `r_<rama>_1..3` (niveles 20, 26, 32), de la especialización activa. Las da y las cierra el instructor de la clase; el cierre es un `interact` `charla_r_<rama>_<n>` que notifica su diálogo. Fuente: `tools/datos/historia/ramas/ramas.txt` (`historia.gd -- ramas`). La 3.ª da el flag `maestria_<rama>` (+50 % al premio de `FLOW`).
 Ramas (`<rama>`): `berserker` `centinela` `destripador` `alquimista_oscuro` `sombra` `maestro_de_ilusiones` `piromante` `criomante` `dominador` `gravitatorio` `curacion_y_soporte` `tanque`.

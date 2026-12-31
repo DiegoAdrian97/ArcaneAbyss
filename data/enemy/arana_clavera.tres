@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"arana_clavera"
+display_name = "Araña clavera"
+description = "Teje con alambre al rojo y clavos de vía. Si ves tres clavos, ya estás adentro."
+archetype = &"bestia"
+base_hp = 155.0
+base_damage = 13.0
+base_xp = 76.0
+armor = 16.0
+resists = Dictionary[StringName, float]({&"fuego": 40.0, &"hielo": -10.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/arana_clavera.tscn"
+move_speed = 1.7
+run_speed = 4.4
+sight_range = 16.0
+sight_angle = 130.0
+hearing_range = 11.0
+attack_range = 2.6
+retreat_hp = 0.0
+poise = 50.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"calcinadas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"clavada_arana", "anim": &"attack_a", "kind": &"melee", "shape": &"lunge", "range": 7.0, "min_range": 2.0, "speed": 14.0, "active": 0.45, "windup": 0.6, "recover": 0.8, "cooldown": 2.2, "damage_mult": 1.0, "element": &"fisico", "knockback": 1.0}, {"id": &"triangulo_arana", "anim": &"attack_b", "kind": &"distancia", "shape": &"calcinada", "fx": &"triangulo", "range": 13.0, "radius": 1.0, "windup": 1.0, "recover": 1.0, "cooldown": 9.0, "damage_mult": 0.8, "element": &"fuego", "statuses": [{"id": &"sangrado", "seconds": 4.0, "potency": 0.0, "dps": 0.08}]}])

@@ -55,7 +55,7 @@ func armar() -> void:
 	_hecho = true
 	set_meta(&"cuerpo_nuevo", true)
 	set_meta(&"cuerpo_regional", true)
-	var piezas := receta(especie)
+	var piezas := _piezas()
 	var nodos: Dictionary = {"": self}
 	for pz: Dictionary in piezas:
 		var art := Node3D.new()
@@ -73,7 +73,7 @@ func armar() -> void:
 			mi.position = pz.off
 			mi.rotation_degrees = pz.mrot
 			mi.scale = pz.esc
-			mi.material_override = _material(pz.mat)
+			mi.material_override = _pintura(pz.mat)
 			mi.visible = not pz.get("oculta", false)
 			art.add_child(mi)
 	var player := get_node_or_null(^"AnimationPlayer") as AnimationPlayer
@@ -85,6 +85,21 @@ func armar() -> void:
 		player.add_animation_library(&"", _libro())
 	if player.has_animation(&"idle"):
 		player.play(&"idle")
+
+
+# --- Lo propio de cada barrio: cuerpo_calcinada.gd hereda de acá y cambia solo esto ---
+
+func _piezas() -> Array:
+	return receta(especie)
+
+func _pintura(key: String) -> Material:
+	return _material(key, BRILLOS, MATERIALES, "vidriera_")
+
+func _andares() -> Dictionary:
+	return _ciclos(especie)
+
+func _golpes() -> Dictionary:
+	return _poses(especie)
 
 
 # --- Piezas ---
@@ -145,20 +160,20 @@ static func _malla(kind: String, s: Array) -> Mesh:
 	return m
 
 
-static func _material(key: String) -> Material:
-	if _mats.has(key):
-		return _mats[key]
+static func _material(key: String, brillos: Dictionary, materiales: Dictionary, prefijo: String) -> Material:
+	if _mats.has(prefijo + key):
+		return _mats[prefijo + key]
 	var m := StandardMaterial3D.new()
-	m.resource_name = "vidriera_" + key
-	if BRILLOS.has(key):
-		var b: Array = BRILLOS[key]
+	m.resource_name = prefijo + key
+	if brillos.has(key):
+		var b: Array = brillos[key]
 		m.albedo_color = Color(String(b[0]))
 		m.emission_enabled = true
 		m.emission = Color(String(b[0]))
 		m.emission_energy_multiplier = b[1]
 		m.roughness = 0.4
 	else:
-		var d: Array = MATERIALES[key]
+		var d: Array = materiales[key]
 		m.albedo_color = Color(String(d[1]))
 		m.roughness = d[2]
 		m.metallic = d[5] if d.size() > 5 else 0.0
@@ -176,7 +191,7 @@ static func _material(key: String) -> Material:
 			m.cull_mode = BaseMaterial3D.CULL_DISABLED
 			m.rim_enabled = true
 			m.rim = 0.6
-	_mats[key] = m
+	_mats[prefijo + key] = m
 	return m
 
 
@@ -562,10 +577,15 @@ static func _poses(id: StringName) -> Dictionary:
 			o["attack_a"] = [1.2, [[0.0, {}], [0.55, {"cuello": Vector3(-20, 0, 0), "cabeza": Vector3(-20, 0, 0)}], [0.72, {"cuello": Vector3(25, 0, 0), "mandibula": Vector3(35, 0, 0), "p:cuerpo": Vector3(0, 0, -0.25)}], [1.2, {}]]]
 			o["attack_b"] = [1.9, [[0.0, {}], [0.9, {"cuello": Vector3(-30, -40, 0), "cabeza": Vector3(-10, 0, 0), "e:ojo_i": Vector3(1.6, 1.6, 1.6), "e:ojo_d": Vector3(1.6, 1.6, 1.6)}],
 				[1.3, {"cuello": Vector3(-30, 40, 0)}], [1.9, {}]]]
-	o["hit"] = [0.4, [[0.0, {}], [0.1, {hit: Vector3(14, 0, 6)}], [0.4, {}]]]
-	o["stagger"] = [0.9, [[0.0, {}], [0.2, {hit: Vector3(22, 0, -10), "p:raiz": Vector3(0, -0.05, 0.1)}], [0.6, {hit: Vector3(10, 0, 8)}], [0.9, {}]]]
 	var cae := Vector3(0, -1.4, 0) if id == &"cernicalo_espejo" else Vector3(0, -0.15, 0)
 	var echa := Vector3(0, 0, 80) if id in [&"alacran_sal", &"cangrejo_anfora", &"basilisco_cuarzo"] else Vector3(-80, 0, 0)
+	return _comunes(o, hit, cae, echa)
+
+
+## Lo que hacen todas igual: recibir, tambalear, caer, aparecer y provocar.
+static func _comunes(o: Dictionary, hit: String, cae: Vector3, echa: Vector3) -> Dictionary:
+	o["hit"] = [0.4, [[0.0, {}], [0.1, {hit: Vector3(14, 0, 6)}], [0.4, {}]]]
+	o["stagger"] = [0.9, [[0.0, {}], [0.2, {hit: Vector3(22, 0, -10), "p:raiz": Vector3(0, -0.05, 0.1)}], [0.6, {hit: Vector3(10, 0, 8)}], [0.9, {}]]]
 	o["death"] = [1.4, [[0.0, {}], [0.3, {hit: Vector3(18, 0, 10)}], [1.0, {"raiz": echa, "p:raiz": cae}], [1.4, {"raiz": echa, "p:raiz": cae + Vector3(0, -0.12, 0)}]]]
 	o["spawn"] = [1.2, [[0.0, {"p:raiz": Vector3(0, -1.8, 0)}], [0.8, {"p:raiz": Vector3(0, 0.08, 0)}], [1.2, {}]]]
 	o["taunt"] = [1.6, [[0.0, {}], [0.5, {hit: Vector3(-20, 0, 0)}], [0.8, {hit: Vector3(-25, 12, 0)}], [1.1, {hit: Vector3(-25, -12, 0)}], [1.6, {}]]]
@@ -577,11 +597,11 @@ func _libro() -> AnimationLibrary:
 		return _libros[especie]
 	var lib := AnimationLibrary.new()
 	var hechas := {} ## nombre -> [Animation, pistas por articulación]
-	var ciclos := _ciclos(especie)
+	var ciclos := _andares()
 	for nombre: String in ciclos:
 		var cache := {}
 		hechas[nombre] = [_ciclo(ciclos[nombre][0], ciclos[nombre][1], cache), cache]
-	var poses := _poses(especie)
+	var poses := _golpes()
 	for nombre: String in poses:
 		var cache := {}
 		hechas[nombre] = [_clave(poses[nombre][0], poses[nombre][1], cache), cache]

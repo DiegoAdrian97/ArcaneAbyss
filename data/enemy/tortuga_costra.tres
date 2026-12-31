@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"tortuga_costra"
+display_name = "Tortuga de costra"
+description = "Tiene un volcán chico en la espalda. Cuando se encoge, el único lugar fresco es al lado de ella."
+archetype = &"bestia"
+base_hp = 230.0
+base_damage = 14.0
+base_xp = 92.0
+armor = 30.0
+resists = Dictionary[StringName, float]({&"fuego": 40.0, &"hielo": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/tortuga_costra.tscn"
+move_speed = 0.9
+run_speed = 1.8
+sight_range = 16.0
+sight_angle = 130.0
+hearing_range = 11.0
+attack_range = 2.7
+retreat_hp = 0.0
+poise = 95.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"calcinadas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"cabezazo_costra", "anim": &"attack_a", "kind": &"melee", "shape": &"arc", "range": 3.0, "arc": 90.0, "windup": 0.9, "recover": 0.8, "cooldown": 1.8, "damage_mult": 1.1, "element": &"fisico", "knockback": 5.0}, {"id": &"refugio_tortuga", "anim": &"attack_b", "kind": &"distancia", "shape": &"calcinada", "fx": &"refugio", "range": 9.0, "radius": 1.8, "windup": 1.3, "recover": 1.0, "cooldown": 10.0, "damage_mult": 1.0, "element": &"fuego", "statuses": [{"id": &"quemado", "seconds": 3.0, "potency": 0.0, "dps": 0.1}]}])

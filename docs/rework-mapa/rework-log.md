@@ -8,7 +8,8 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 |---|---|---|---|---|
 | Aldea de barqueros | Pantano de las Almas | 2026-12-31 | 8d6c76d | sector x −2048…−1792, z 256…512 → px 273…307, 478…512 (ya marcada en `mapa-base.png`) |
 | El Turbal Hondo | Pantano de las Almas | 2026-12-31 | fc79b48 | sector x −2048…−1792, z 1792…2048 → contorno orgánico px 269…309, 680…720 |
-| La Vidriera del Espejismo | Desierto de Cristal | 2026-12-31 | ver historial de este archivo | sector x 1792…2048, z 1792…2048 → contorno orgánico px 784…823, 680…717 |
+| La Vidriera del Espejismo | Desierto de Cristal | 2026-12-31 | 7d944eb | sector x 1792…2048, z 1792…2048 → contorno orgánico px 784…823, 680…717 |
+| La Costra Negra | Tierras Calcinadas | 2026-12-31 | ver historial de este archivo | sector x 2560…2816, z −1536…−1280 → contorno orgánico px 886…921, 237…275 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -25,3 +26,11 @@ En el Desierto de Cristal. Los vidrieros funden arena con espejos de sol; la mej
 - Vecinos: Celestina, Abundio, Eusebia, Filomena, Saturnino.
 - Misiones: `vd1_espejos`, `vd2_arena`, `vd3_cantora` (cadena) y `vds1_cana`, `vds2_anforas`.
 - Criaturas nuevas, con cuerpo y ataques propios: vitralero, alacrán de sal, culebra de duna, cernícalo espejo, soplador hueco, cangrejo ánfora, diapasón de eco, basilisco de cuarzo.
+
+## La Costra Negra
+En las Tierras Calcinadas. Los fundidores abren la costra de lava a barreta y cuelan hierro con lo que corre abajo. Debajo está la forja de un herrero enorme que se durmió a mitad de la jornada. Casimiro pinchó tres varas más hondo que su abuelo, dio con el crisol de esa forja y la despertó: los moldes viejos se llenan solos y lo que sale camina. Regla de la aldea: "no se pisa la costra de noche si suena hueca".
+
+- Construcciones: aldea de seis casas de basalto con techo de losas y zunchos, siguiendo la vena; boca de colada con canales, moldes y fuelle; patio de moldes gigantes; Yunque Mayor con el martillo caído; Colada Vieja con canal en escalones y vías; media luna de fuelles muertos; cenizal; escorial con nidos; chimeneas de hollín con altar; Boca del Durmiente.
+- Vecinos: Leocadia (moldera), Hermógenes (fuellero), Casimiro (maestro de colada), Ignacia (cenizas y ungüentos), Petrona (cuida el pozo).
+- Misiones: `cn1_moldes`, `cn2_fuelles`, `cn3_yunque` (cadena) y `cns1_huevos`, `cns2_velo`.
+- Veinte criaturas nuevas, cada una con cuerpo y ataque propios: yunquero, vagoneta hambrienta, crisolero, pulga de ascua, moldero, fuelle vivo, imantado, salamandra de mecha, buitre de ceniza, tenazón, esmeril loco, zorro de tizne, tortuga de costra, carbonizado, araña clavera, medusa de escoria, cigarra de fragua, novia de hollín, ciempiés eslabón, topo de basalto.

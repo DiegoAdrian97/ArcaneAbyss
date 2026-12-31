@@ -123,3 +123,22 @@ func test_vidriera_specials() -> void:
 			ok(a.fx in [&"prisma", &"cruz", &"remolino", &"pinza", &"burbuja", &"anforas", &"notas", &"barrido"], "fx " + id)
 			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
 			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
+
+
+## La Costra Negra: veinte cuerpos distintos y veinte golpes distintos.
+func test_calcinada_specials() -> void:
+	var usados := {}
+	for id: StringName in [&"yunquero", &"vagoneta_hambrienta", &"crisolero", &"pulga_ascua", &"moldero", &"fuelle_vivo", &"imantado",
+			&"salamandra_mecha", &"buitre_ceniza", &"tenazon", &"esmeril_loco", &"zorro_tizne", &"tortuga_costra", &"carbonizado",
+			&"arana_clavera", &"medusa_escoria", &"cigarra_fragua", &"novia_hollin", &"ciempies_eslabon", &"topo_basalto"]:
+		var e := EnemyFactory.spawn(id, 70, Vector3.ZERO, {"parent": tree.root})
+		_nodes.append(e)
+		ok(e.model != null, "cuerpo " + id)
+		ok(e.model.find_children("*", "AnimationPlayer", true, false).size() > 0, "animado " + id)
+		var special: Array = e.def.attacks.filter(func(a: Dictionary) -> bool: return a.shape == &"calcinada")
+		eq(special.size(), 1, "golpe propio " + id)
+		for a: Dictionary in special:
+			usados[a.fx] = true
+			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
+			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
+	eq(usados.size(), 20, "golpes sin repetir")

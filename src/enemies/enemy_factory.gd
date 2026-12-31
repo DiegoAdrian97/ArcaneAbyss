@@ -17,6 +17,10 @@ const SIZES := {
 	"momio": [0.42, 1.8], "cavaturba": [0.75, 1.45], "libelula": [0.45, 1.9], "sapo": [0.75, 1.4], "anguila": [0.5, 2.7], "tejedor": [0.45, 2.0],
 	"vitralero": [0.45, 2.4], "alacran": [0.7, 1.0], "culebra": [0.5, 2.1], "cernicalo": [0.45, 1.9], "soplador": [0.45, 2.4],
 	"cangrejo": [0.6, 1.1], "diapason": [0.45, 2.3], "basilisco": [0.75, 1.1],
+	"yunquero": [0.6, 2.2], "vagoneta": [0.7, 1.4], "crisolero": [0.6, 1.8], "pulga": [0.4, 0.95], "moldero": [0.5, 2.3],
+	"fuelle": [0.55, 1.35], "imantado": [0.55, 1.8], "salamandra": [0.5, 0.9], "buitre": [0.45, 2.0], "tenazon": [0.45, 2.4],
+	"esmeril": [0.6, 1.65], "zorro": [0.4, 1.0], "tortuga": [0.9, 1.25], "carbonizado": [0.4, 1.85], "arana": [0.6, 1.1],
+	"medusa": [0.5, 1.9], "cigarra": [0.5, 1.0], "novia": [0.45, 1.95], "ciempies": [0.5, 1.1], "topo": [0.6, 0.95],
 }
 const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
 

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"calcinadas"
+dialogue = &"dlg_leocadia"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "fundidores_moldes"}, {"anim": "idle", "hour": 11, "point": "fundidores_mesa"}, {"anim": "sit", "hour": 15, "point": "fundidores_fogon"}, {"anim": "idle", "hour": 18, "point": "fundidores_moldes"}, {"anim": "sit", "hour": 22, "point": "fundidores_fogon"}])
+greetings = {
+1: ["Un molde es una promesa. Lo malo es cuando la cumple otro.", "No apoyes la mano ahí. Ahí tampoco. Mejor ponelas en los bolsillos."],
+50: ["Si el molde ya está lleno cuando llegás, no lo abras: no lo llenaste vos."],
+"extra": [{"conditions": [{"type": "flag", "id": "costra_callada", "value": true}], "lines": ["Los moldes amanecen vacíos otra vez. Nunca pensé que eso me iba a poner contenta."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.35,
+&"cara": &"carmela",
+&"color": &"negro",
+&"pelo": &"pelo_rodete",
+&"sombrero": false
+}
+id = &"leocadia"
+display_name = "Leocadia la moldera"

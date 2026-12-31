@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"novia_hollin"
+display_name = "Novia de hollín"
+description = "El velo no es tela. Se acerca despacio, y lo que la sigue se acerca más despacio todavía."
+archetype = &"espectro"
+base_hp = 150.0
+base_damage = 14.0
+base_xp = 86.0
+armor = 6.0
+resists = Dictionary[StringName, float]({&"fuego": 40.0, &"hielo": -10.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/novia_hollin.tscn"
+move_speed = 1.3
+run_speed = 3.0
+sight_range = 16.0
+sight_angle = 130.0
+hearing_range = 11.0
+attack_range = 2.5
+retreat_hp = 0.0
+poise = 40.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"calcinadas"])
+loot_table = &"arq_espectro"
+attacks = Array[Dictionary]([{"id": &"caricia_hollin", "anim": &"attack_a", "kind": &"melee", "shape": &"arc", "range": 2.8, "arc": 120.0, "windup": 0.75, "recover": 0.8, "cooldown": 1.8, "damage_mult": 1.0, "element": &"fisico", "knockback": 0.0}, {"id": &"nube_novia", "anim": &"attack_b", "kind": &"distancia", "shape": &"calcinada", "fx": &"nube", "range": 14.0, "radius": 2.0, "windup": 1.0, "recover": 1.0, "cooldown": 11.0, "damage_mult": 0.8, "element": &"veneno", "statuses": [{"id": &"envenenado", "seconds": 4.0, "potency": 0.0, "dps": 0.08}]}])

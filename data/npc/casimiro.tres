@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"calcinadas"
+dialogue = &"dlg_casimiro"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "fundidores_boca"}, {"anim": "idle", "hour": 10, "point": "fundidores_yunque"}, {"anim": "idle", "hour": 14, "point": "fundidores_boca"}, {"anim": "idle", "hour": 18, "point": "fundidores_puesto"}, {"anim": "sit", "hour": 22, "point": "fundidores_fogon"}])
+greetings = {
+1: ["Mirá qué rojo corre. Nunca corrió tan rojo. No, por nada, digo nomás.", "La barreta se clava en ángulo. Si va derecha, la que te clava es ella."],
+50: ["Tres varas más abajo que mi abuelo. Nadie llegó tan hondo. ...No me hagas caso."],
+"extra": [{"conditions": [{"type": "flag", "id": "costra_callada", "value": true}], "lines": ["Tapé la boca de mi vena con mis propias manos. Ahora corre menos hierro y duermo más."]}]
+}
+aspecto = {
+&"barba": &"barba_corta",
+&"canas": 0.2,
+&"cara": &"ramiro",
+&"color": &"castano",
+&"pelo": &"pelo_atras",
+&"sombrero": false
+}
+id = &"casimiro"
+display_name = "Maestro Casimiro"

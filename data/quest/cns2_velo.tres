@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_cns2_velo_0"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Andá a las Chimeneas de Hollín, al sureste"
+type = &"reach"
+target = &"chimeneas_hollin"
+marker = &"chimeneas_hollin"
+
+[sub_resource type="Resource" id="Resource_cns2_velo_1"]
+script = ExtResource("2_paso")
+id = &"novias"
+text = "Deshacé a las novias de hollín"
+type = &"kill"
+target = &"novia_hollin"
+count = 2
+marker = &"chimeneas_hollin"
+
+[sub_resource type="Resource" id="Resource_cns2_velo_2"]
+script = ExtResource("2_paso")
+id = &"velo"
+text = "Descolgá el velo del altar"
+type = &"interact"
+target = &"velo_quemado"
+marker = &"chimeneas_hollin"
+
+[sub_resource type="Resource" id="Resource_cns2_velo_3"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Petrona"
+type = &"interact"
+target = &"charla_petrona_velo"
+marker = &"petrona"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"petrona"
+region = &"calcinadas"
+level = 67
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_cns2_velo_0"), SubResource("Resource_cns2_velo_1"), SubResource("Resource_cns2_velo_2"), SubResource("Resource_cns2_velo_3")])
+rewards = {"xp": 25000, "resources": {"oro": 1600}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([])
+id = &"cns2_velo"
+display_name = "El velo que no se quemó"
+description = "La hermana de Petrona se casó con el fuego, dice ella. Lo que quedó sube y baja por las chimeneas, buscando a quien la mire de frente."
