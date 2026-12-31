@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Nico", "text": "Si vas a meter la mano en el bolsillo, avisá antes. Mi nieto está mirando por el agujero.", "options": [{"text": "Hice una ventana.", "next": "fin", "conditions": [{"type": "quest_step", "id": "bn_zurcido", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "bn_zurcido"}], "effects": []}, {"text": "¿De quién es el abrigo?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Nico", "text": "Le hice un abrigo tan grande que usaba las mangas de túnel. No quiero cerrarle el bolsillo del todo. Dice que es su ventana para cuando llueve.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "bn_zurcido"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Nico", "text": "En la casa de remiendos al este vencé al erizo y rescatá la aguja. En los tendederos al suroeste cosé un marco alrededor del agujero, sin cerrarlo.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "bn_zurcido"}], "effects": [{"type": "quest_start", "id": "bn_zurcido"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Nico", "text": "Es la ventana más chica del pueblo. Desde ahí se ve el mundo entero si uno tiene la paciencia de girar.", "options": [{"text": "Que disfrute la vista.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_bn_nico", "value": "interact"}]}]}])
+id = &"dlg_nico"
+display_name = "Nico"

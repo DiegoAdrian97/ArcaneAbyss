@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"marjal"
+dialogue = &"dlg_adela"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "bn_adela1"}, {"anim": "idle", "hour": 10, "point": "bn_adela2"}, {"anim": "idle", "hour": 16, "point": "bn_adela1"}, {"anim": "idle", "hour": 22, "point": "bn_adela2"}])
+greetings = {1: ["Acá todos contamos ovejas para despertarnos. Antes de dormir da miedo."]}
+aspecto = {
+&"barba": &"",
+&"canas": 0.0,
+&"cara": &"mei",
+&"color": &"negro",
+&"pelo": &"pelo_trenza",
+&"sombrero": false
+}
+id = &"adela"
+display_name = "Adela la esquiladora"

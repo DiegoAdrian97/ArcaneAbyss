@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="bn_mazos_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Batán Viejo"
+type = &"reach"
+target = &"bn_mazos"
+marker = &"bn_mazos"
+
+[sub_resource type="Resource" id="bn_mazos_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Mazo tierno»"
+type = &"kill"
+target = &"mazo_tierno"
+marker = &"bn_mazos"
+
+[sub_resource type="Resource" id="bn_mazos_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Calzá el mazo de fieltro"
+type = &"interact"
+target = &"accion_bn_mazos"
+marker = &"bn_mazos"
+
+[sub_resource type="Resource" id="bn_mazos_palanca"]
+script = ExtResource("2_paso")
+id = &"palanca"
+text = "Cerrá la toma del molino"
+type = &"interact"
+target = &"bn_palanca"
+marker = &"bn_mazos"
+
+[sub_resource type="Resource" id="bn_mazos_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con León"
+type = &"interact"
+target = &"charla_bn_leon"
+marker = &"leon"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"leon"
+region = &"marjal"
+level = 17
+steps = Array[ExtResource("2_paso")]([SubResource("bn_mazos_llegar"), SubResource("bn_mazos_guardia"), SubResource("bn_mazos_oficio"), SubResource("bn_mazos_palanca"), SubResource("bn_mazos_volver")])
+rewards = {"xp": 950, "resources": {"oro": 79}}
+prerequisites = Array[StringName]([&"bn_lana"])
+id = &"bn_mazos"
+display_name = "Dos golpes de más"
+description = "En el batán viejo al norte hay un mazo que salió a caminar. Derribalo, calzá la cabeza de fieltro y cerrá el agua con la palanca del otro lado."

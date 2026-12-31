@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "León", "text": "A esta hora el molino debería estar callado. Contá los golpes.", "options": [{"text": "El agua se detuvo.", "next": "fin", "conditions": [{"type": "quest_step", "id": "bn_mazos", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "bn_mazos"}], "effects": []}, {"text": "¿A quién le hiciste la manta?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "León", "text": "Cada golpe del mazo deja la manta más apretada. Cuando enfermó mi hermano quise hacerle la más abrigada del mundo. Di dos golpes más de lo que decía el libro y se me fue su nombre.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "bn_mazos"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "León", "text": "En el batán viejo al norte hay un mazo que salió a caminar. Derribalo, calzá la cabeza de fieltro y cerrá el agua con la palanca del otro lado.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "bn_mazos"}], "effects": [{"type": "quest_start", "id": "bn_mazos"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "León", "text": "¡Mateo! Se llama Mateo. La manta que le hice está en el telar de Luna. Antes de ir, preguntale qué sueña cuando la usa.", "options": [{"text": "Le preguntaré a Luna.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_bn_leon", "value": "interact"}]}]}])
+id = &"dlg_leon"
+display_name = "León"

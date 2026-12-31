@@ -4,7 +4,7 @@ config_version=5
 
 config/name="Arcane: Abyss"
 config/description="RPG de fantasía oscura en primera persona"
-config/version="0.13.18"
+config/version="0.13.19"
 run/main_scene="res://scenes/boot.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="ArcaneAbyss"

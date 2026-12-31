@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="bn_azul_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Lavadero Azul"
+type = &"reach"
+target = &"bn_lavadero"
+marker = &"bn_lavadero"
+
+[sub_resource type="Resource" id="bn_azul_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Lavandera de agua»"
+type = &"kill"
+target = &"lavandera_agua"
+marker = &"bn_lavadero"
+
+[sub_resource type="Resource" id="bn_azul_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Recogé una muestra del baño claro"
+type = &"interact"
+target = &"accion_bn_azul"
+marker = &"bn_lavadero"
+
+[sub_resource type="Resource" id="bn_azul_oscuro"]
+script = ExtResource("2_paso")
+id = &"oscuro"
+text = "Teñí el paño en la cuba oscura"
+type = &"interact"
+target = &"bn_oscuro"
+marker = &"bn_lavadero"
+
+[sub_resource type="Resource" id="bn_azul_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Mica"
+type = &"interact"
+target = &"charla_bn_mica"
+marker = &"mica"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"mica"
+region = &"marjal"
+level = 19
+steps = Array[ExtResource("2_paso")]([SubResource("bn_azul_llegar"), SubResource("bn_azul_guardia"), SubResource("bn_azul_oficio"), SubResource("bn_azul_oscuro"), SubResource("bn_azul_volver")])
+rewards = {"xp": 950, "resources": {"oro": 79}}
+prerequisites = Array[StringName]([])
+id = &"bn_azul"
+display_name = "El azul de la tarde"
+description = "En el lavadero del oeste la lavandera se adueñó de las cubas. Recuperalas y mezclá el baño claro con la última gota del oscuro."

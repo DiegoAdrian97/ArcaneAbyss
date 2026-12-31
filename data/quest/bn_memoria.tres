@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="bn_memoria_lanzadera"]
+script = ExtResource("2_paso")
+id = &"lanzadera"
+text = "Buscá la lanzadera del sudeste"
+type = &"interact"
+target = &"bn_lanzadera"
+marker = &"bn_trama"
+
+[sub_resource type="Resource" id="bn_memoria_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Telar Mayor"
+type = &"reach"
+target = &"bn_manta"
+marker = &"bn_manta"
+
+[sub_resource type="Resource" id="bn_memoria_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Mantón de viuda»"
+type = &"kill"
+target = &"manton_viuda"
+marker = &"bn_manta"
+
+[sub_resource type="Resource" id="bn_memoria_mando"]
+script = ExtResource("2_paso")
+id = &"mando"
+text = "Vencé a la Devanadora madre"
+type = &"kill"
+target = &"devanadora_madre"
+marker = &"bn_manta"
+
+[sub_resource type="Resource" id="bn_memoria_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Abrí el primer orillo"
+type = &"interact"
+target = &"accion_bn_memoria"
+marker = &"bn_manta"
+
+[sub_resource type="Resource" id="bn_memoria_borde"]
+script = ExtResource("2_paso")
+id = &"borde"
+text = "Abrí el orillo que queda"
+type = &"interact"
+target = &"bn_borde"
+marker = &"bn_manta"
+
+[sub_resource type="Resource" id="bn_memoria_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Luna"
+type = &"interact"
+target = &"charla_bn_luna"
+marker = &"luna"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"luna"
+region = &"marjal"
+level = 18
+steps = Array[ExtResource("2_paso")]([SubResource("bn_memoria_lanzadera"), SubResource("bn_memoria_llegar"), SubResource("bn_memoria_guardia"), SubResource("bn_memoria_mando"), SubResource("bn_memoria_oficio"), SubResource("bn_memoria_borde"), SubResource("bn_memoria_volver")])
+rewards = {"xp": 1900, "resources": {"oro": 79}, "flags": {"memorias_sueltas": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"bn_mazos"])
+id = &"bn_memoria"
+display_name = "Hasta el último invierno"
+description = "Traé la lanzadera del patio sudeste al telar mayor del noreste. Vencé al mantón y a la devanadora. Abrí ambos orillos y dejá que cada familia reconozca su hilo."

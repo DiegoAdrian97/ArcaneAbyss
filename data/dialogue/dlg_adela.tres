@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Adela", "text": "Acá todos contamos ovejas para despertarnos. Antes de dormir da miedo.", "options": [{"text": "El vellón está mojado.", "next": "fin", "conditions": [{"type": "quest_step", "id": "bn_lana", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "bn_lana"}], "effects": []}, {"text": "¿Por qué contás las ovejas?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Adela", "text": "Mi viejo me dejó doce ovejas. Cada vez que las cuento hay trece y me olvido de un día de mi vida. Hoy ya no me acuerdo si su entierro fue con lluvia o con sol.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "bn_lana"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Adela", "text": "Buscá mi lista en el depósito del sur. En la majada del noroeste hay un cordero de vaho. Apartalo y separá su vellón del resto.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "bn_lana"}], "effects": [{"type": "quest_start", "id": "bn_lana"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Adela", "text": "Escuchá. Se oye lluvia dentro de la lana. El mazo del batán fue el último en tocarla. Buscá a León, que sabe pararlo.", "options": [{"text": "Voy a ver a León.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_bn_adela", "value": "interact"}]}]}])
+id = &"dlg_adela"
+display_name = "Adela"

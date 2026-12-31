@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"marjal"
+dialogue = &"dlg_nico"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "bn_nico1"}, {"anim": "idle", "hour": 10, "point": "bn_nico2"}, {"anim": "idle", "hour": 16, "point": "bn_nico1"}, {"anim": "idle", "hour": 22, "point": "bn_nico2"}])
+greetings = {1: ["Si vas a meter la mano en el bolsillo, avisá antes. Mi nieto está mirando por el agujero."]}
+aspecto = {
+&"barba": &"barba_larga",
+&"canas": 0.7,
+&"cara": &"osvaldo",
+&"color": &"ceniza",
+&"pelo": &"pelo_corto",
+&"sombrero": false
+}
+id = &"nico"
+display_name = "Nico el zurcidor"

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/batan/fieltro.gd" id="1"]
+
+[node name="costurero_flaco" type="Node3D"]
+script = ExtResource("1")
+especie = &"costurero_flaco"
+nivel = 1.12
+tension = 2.16
+fibras = Array[Dictionary]([
+{"padre":"trama", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.58, 0.44, 0.46], "mat":"junco"},
+{"padre":"trama", "pos":Vector3(0.000,0.390,0.240), "rot":Vector3(54,0,0), "forma":"caja", "tam":[0.62, 0.14, 0.47], "mat":"junco"},
+{"padre":"cabo_a", "pos":Vector3(-0.200,-0.560,0.000), "rot":Vector3(0,0,-9), "forma":"caja", "tam":[0.08, 0.93, 0.09], "mat":"carda"},
+{"padre":"cabo_b", "pos":Vector3(0.200,-0.560,0.000), "rot":Vector3(0,0,9), "forma":"caja", "tam":[0.08, 0.93, 0.09], "mat":"carda"},
+{"padre":"cabo_a", "pos":Vector3(-0.460,0.050,0.000), "rot":Vector3(0,0,-14), "forma":"caja", "tam":[0.34, 0.08, 0.08], "mat":"hilo"},
+{"padre":"cabo_b", "pos":Vector3(0.460,0.050,0.000), "rot":Vector3(0,0,14), "forma":"caja", "tam":[0.34, 0.08, 0.08], "mat":"hilo"},
+{"padre":"trama", "pos":Vector3(-0.160,0.230,-0.080), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.095], "mat":"tinte"},
+{"padre":"trama", "pos":Vector3(0.000,0.230,-0.080), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.095], "mat":"tinte"},
+{"padre":"trama", "pos":Vector3(0.160,0.230,-0.080), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.095], "mat":"tinte"},
+{"padre":"trama", "pos":Vector3(0.000,0.000,-0.430), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.078], "mat":"fuego"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.12, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.12, 0)

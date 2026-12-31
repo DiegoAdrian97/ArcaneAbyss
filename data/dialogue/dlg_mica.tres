@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Mica", "text": "A vos te quedaría bien el azul de las seis menos cuarto. El de las seis ya es muy oscuro.", "options": [{"text": "Terminé el baño.", "next": "fin", "conditions": [{"type": "quest_step", "id": "bn_azul", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "bn_azul"}], "effects": []}, {"text": "¿Para quién es el paño?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Mica", "text": "Mi hija se va de viaje. Quiero que se lleve el color del cielo de la tarde en que nació. Tengo el paño pero me falta un poquito de luz.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "bn_azul"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Mica", "text": "En el lavadero del oeste la lavandera se adueñó de las cubas. Recuperalas y mezclá el baño claro con la última gota del oscuro.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "bn_azul"}], "effects": [{"type": "quest_start", "id": "bn_azul"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Mica", "text": "Ni una nube. Así estaba el cielo. Le voy a coser dos bolsillos para que me traiga pedacitos de otros lugares.", "options": [{"text": "Buen viaje para ella.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_bn_mica", "value": "interact"}]}]}])
+id = &"dlg_mica"
+display_name = "Mica"

@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/batan/fieltro.gd" id="1"]
+
+[node name="estopa_blanda" type="Node3D"]
+script = ExtResource("1")
+especie = &"estopa_blanda"
+nivel = 0.72
+tension = 2.36
+fibras = Array[Dictionary]([
+{"padre":"cabo_a", "pos":Vector3(-0.000,0.000,0.000), "rot":Vector3(0,0,-12), "forma":"capsula", "tam":[0.064, 0.85], "mat":"pardo"},
+{"padre":"cabo_b", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,12), "forma":"capsula", "tam":[0.064, 0.85], "mat":"pardo"},
+{"padre":"cabo_a", "pos":Vector3(-0.090,0.000,0.050), "rot":Vector3(9,0,-8), "forma":"capsula", "tam":[0.064, 0.7534634842323094], "mat":"lana"},
+{"padre":"cabo_b", "pos":Vector3(0.090,0.000,0.050), "rot":Vector3(9,0,8), "forma":"capsula", "tam":[0.064, 0.7534634842323094], "mat":"lana"},
+{"padre":"cabo_a", "pos":Vector3(-0.180,0.000,0.055), "rot":Vector3(18,0,-4), "forma":"capsula", "tam":[0.064, 0.5526091643251001], "mat":"pardo"},
+{"padre":"cabo_b", "pos":Vector3(0.180,0.000,0.055), "rot":Vector3(18,0,4), "forma":"capsula", "tam":[0.064, 0.5526091643251001], "mat":"pardo"},
+{"padre":"cabo_a", "pos":Vector3(-0.270,0.000,0.008), "rot":Vector3(27,0,0), "forma":"capsula", "tam":[0.064, 0.4321015757139065], "mat":"lana"},
+{"padre":"cabo_b", "pos":Vector3(0.270,0.000,0.008), "rot":Vector3(27,0,0), "forma":"capsula", "tam":[0.064, 0.4321015757139065], "mat":"lana"},
+{"padre":"cabo_a", "pos":Vector3(-0.360,0.000,-0.045), "rot":Vector3(36,0,4), "forma":"capsula", "tam":[0.064, 0.5027348396186415], "mat":"pardo"},
+{"padre":"cabo_b", "pos":Vector3(0.360,0.000,-0.045), "rot":Vector3(36,0,-4), "forma":"capsula", "tam":[0.064, 0.5027348396186415], "mat":"pardo"},
+{"padre":"cabo_a", "pos":Vector3(-0.450,0.000,-0.058), "rot":Vector3(45,0,8), "forma":"capsula", "tam":[0.064, 0.6995690589472775], "mat":"lana"},
+{"padre":"cabo_b", "pos":Vector3(0.450,0.000,-0.058), "rot":Vector3(45,0,-8), "forma":"capsula", "tam":[0.064, 0.6995690589472775], "mat":"lana"},
+{"padre":"cabo_a", "pos":Vector3(-0.540,0.000,-0.017), "rot":Vector3(54,0,12), "forma":"capsula", "tam":[0.064, 0.8416357601965768], "mat":"pardo"},
+{"padre":"cabo_b", "pos":Vector3(0.540,0.000,-0.017), "rot":Vector3(54,0,-12), "forma":"capsula", "tam":[0.064, 0.8416357601965768], "mat":"pardo"},
+{"padre":"trama", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[1.11, 0.14, 0.36], "mat":"hilo"},
+{"padre":"trama", "pos":Vector3(0.000,0.000,-0.430), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.078], "mat":"fuego"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.72, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.72, 0)

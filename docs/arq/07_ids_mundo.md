@@ -320,3 +320,28 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 | `ht_parra` | zona | (-148,4048) | Parral de los Soles · comadreja_vid, oruga_siete, racimo_ojo |
 | `ht_riego` | zona | (-108,4028) | Riego de Medianoche · regadera_noche |
 | `ht_hilo` | zona | (-48,4068) | Loma de los Barriletes · azadon_fugitivo, barrilete_nimbo |
+
+## El Batán de la Niebla (Marjal de los Ecos)
+
+| ID | Tipo | (x,z) | Uso |
+|---|---|---|---|
+| `bn_esquila` | zona | (-984,303) | Majada del Norte · cordero_vaho, esquila_larga, tijereta_lana |
+| `bn_mazos` | zona | (-896,303) | Batán Viejo · mazo_tierno, leva_de_molino, rata_jabon |
+| `bn_palanca` | interacción | Batán Viejo | Cerrar el canal |
+| `bn_manta` | zona | (-810,303) | Telar Mayor · manton_viuda, devanadora_madre, ovillo_fatuo |
+| `bn_borde` | interacción | Telar Mayor | Abrir el orillo derecho |
+| `bn_lavadero` | zona | (-984,384) | Lavadero Azul · lavandera_agua, sapo_azulete |
+| `bn_oscuro` | interacción | Lavadero Azul | Agregar el último azul |
+| `bn_aldea` | zona | (-896,384) | El Batán de la Niebla ·  |
+| `adela` | vecino | El Batán de la Niebla | `bn_adela1`, `bn_adela2`, `bn_lana`, `accion_bn_lana`, `charla_bn_adela` |
+| `leon` | vecino | El Batán de la Niebla | `bn_leon1`, `bn_leon2`, `bn_mazos`, `accion_bn_mazos`, `charla_bn_leon` |
+| `luna` | vecino | El Batán de la Niebla | `bn_luna1`, `bn_luna2`, `bn_memoria`, `accion_bn_memoria`, `charla_bn_luna` |
+| `mica` | vecino | El Batán de la Niebla | `bn_mica1`, `bn_mica2`, `bn_azul`, `accion_bn_azul`, `charla_bn_mica` |
+| `nico` | vecino | El Batán de la Niebla | `bn_nico1`, `bn_nico2`, `bn_zurcido`, `accion_bn_zurcido`, `charla_bn_nico` |
+| `bn_aguja` | zona | (-810,384) | Casa de los Remiendos · alfiletero_erizo, bobina_mellada, costurero_flaco |
+| `bn_secado` | zona | (-984,470) | Tendederos del Sur · golondrina_nudo, sabanon, sombrero_fieltro |
+| `bn_ventana` | interacción | Tendederos del Sur | Coser el marco |
+| `bn_nombre` | zona | (-896,470) | Depósito de Estopa · estopa_blanda |
+| `bn_lista` | interacción | Depósito de Estopa | Leer la lista de Adela |
+| `bn_trama` | zona | (-810,470) | Patio de las Lanzaderas · huso_espiral, lanzadera_rota |
+| `bn_lanzadera` | interacción | Patio de las Lanzaderas | Tomar la lanzadera |

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/batan/fieltro.gd" id="1"]
+
+[node name="ovillo_fatuo" type="Node3D"]
+script = ExtResource("1")
+especie = &"ovillo_fatuo"
+nivel = 0.72
+tension = 1.90
+fibras = Array[Dictionary]([
+{"padre":"trama", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.42], "mat":"hilo"},
+{"padre":"trama", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.3666, 0.47], "mat":"pardo"},
+{"padre":"trama", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(30,0,0), "forma":"toro", "tam":[0.3666, 0.47], "mat":"lana"},
+{"padre":"trama", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(60,0,0), "forma":"toro", "tam":[0.3666, 0.47], "mat":"pardo"},
+{"padre":"trama", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.3666, 0.47], "mat":"lana"},
+{"padre":"trama", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(120,0,0), "forma":"toro", "tam":[0.3666, 0.47], "mat":"pardo"},
+{"padre":"trama", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(150,0,0), "forma":"toro", "tam":[0.3666, 0.47], "mat":"lana"},
+{"padre":"cabo_a", "pos":Vector3(-0.540,0.000,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.145], "mat":"verde"},
+{"padre":"cabo_b", "pos":Vector3(0.540,0.000,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.145], "mat":"verde"},
+{"padre":"trama", "pos":Vector3(0.000,0.000,-0.430), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.078], "mat":"verde"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.72, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.72, 0)

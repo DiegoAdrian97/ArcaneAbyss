@@ -113,6 +113,16 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "ht_parra", "x": -148, "z": 4048, "b": "archipielago", "r": 17, "y": 18},
 	{"t": "ht_riego", "x": -108, "z": 4028, "b": "archipielago", "r": 17, "y": 22},
 	{"t": "ht_hilo", "x": -48, "z": 4068, "b": "archipielago", "r": 17, "y": 25},
+	# El Batán de la Niebla (12, 14)
+	{"t": "bn_esquila", "x": -984, "z": 303, "b": "marjal", "r": 17, "y": 9},
+	{"t": "bn_mazos", "x": -896, "z": 303, "b": "marjal", "r": 17, "y": 9.8},
+	{"t": "bn_manta", "x": -810, "z": 303, "b": "marjal", "r": 17, "y": 10.7},
+	{"t": "bn_lavadero", "x": -984, "z": 384, "b": "marjal", "r": 17, "y": 8.3},
+	{"t": "bn_aldea", "x": -896, "z": 384, "b": "marjal", "r": 22, "y": 9.2},
+	{"t": "bn_aguja", "x": -810, "z": 384, "b": "marjal", "r": 17, "y": 9.55},
+	{"t": "bn_secado", "x": -984, "z": 470, "b": "marjal", "r": 17, "y": 8.5},
+	{"t": "bn_nombre", "x": -896, "z": 470, "b": "marjal", "r": 17, "y": 9.2},
+	{"t": "bn_trama", "x": -810, "z": 470, "b": "marjal", "r": 17, "y": 8.72},
 ]
 
 static var _datos: MundoData

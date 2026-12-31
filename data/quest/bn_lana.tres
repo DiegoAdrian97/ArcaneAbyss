@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="bn_lana_lista"]
+script = ExtResource("2_paso")
+id = &"lista"
+text = "Recogé la lista de Adela al sur"
+type = &"interact"
+target = &"bn_lista"
+marker = &"bn_nombre"
+
+[sub_resource type="Resource" id="bn_lana_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá el lugar llamado Majada del Norte"
+type = &"reach"
+target = &"bn_esquila"
+marker = &"bn_esquila"
+
+[sub_resource type="Resource" id="bn_lana_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Cordero de vaho»"
+type = &"kill"
+target = &"cordero_vaho"
+marker = &"bn_esquila"
+
+[sub_resource type="Resource" id="bn_lana_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Separá el vellón más tibio"
+type = &"interact"
+target = &"accion_bn_lana"
+marker = &"bn_esquila"
+
+[sub_resource type="Resource" id="bn_lana_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Adela"
+type = &"interact"
+target = &"charla_bn_adela"
+marker = &"adela"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"adela"
+region = &"marjal"
+level = 16
+steps = Array[ExtResource("2_paso")]([SubResource("bn_lana_lista"), SubResource("bn_lana_llegar"), SubResource("bn_lana_guardia"), SubResource("bn_lana_oficio"), SubResource("bn_lana_volver")])
+rewards = {"xp": 950, "resources": {"oro": 79}}
+prerequisites = Array[StringName]([])
+id = &"bn_lana"
+display_name = "La oveja número trece"
+description = "Buscá mi lista en el depósito del sur. En la majada del noroeste hay un cordero de vaho. Apartalo y separá su vellón del resto."

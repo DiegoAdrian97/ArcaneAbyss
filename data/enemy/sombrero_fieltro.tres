@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"sombrero_fieltro"
+display_name = "Sombrero de fieltro"
+scene_path = "res://assets/models/chars/sombrero_fieltro.tscn"
+description = "Se pone encima de todo el que piense demasiado."
+archetype = &"hechicero"
+base_hp = 76.0
+base_damage = 10.0
+base_xp = 42.0
+armor = 18.0
+resists = Dictionary[StringName, float]({&"arcano": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 3.5
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"bn_visera_de_golpe", "shape": &"recuerdo", "tejido": "D -A", "kind": &"melee", "anim": &"attack_a", "range": 2.9, "windup": 0.52, "recover": 0.8, "cooldown": 2.84, "damage_mult": 0.58, "element": &"arcano", "knockback": 2}, {"id": &"bn_copa_ciega", "shape": &"recuerdo", "tejido": "d A +D -D A", "kind": &"area", "anim": &"attack_b", "range": 10.0, "windup": 0.87, "recover": 1.32, "cooldown": 9.0, "damage_mult": 0.73, "element": &"arcano", "knockback": 2}])

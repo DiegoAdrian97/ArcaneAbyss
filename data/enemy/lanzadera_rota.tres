@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"lanzadera_rota"
+display_name = "Lanzadera rota"
+scene_path = "res://assets/models/chars/lanzadera_rota.tscn"
+description = "Al perder el telar encontró una urdimbre en los cañaverales."
+archetype = &"hechicero"
+base_hp = 94.0
+base_damage = 13.0
+base_xp = 45.0
+armor = 12.0
+resists = Dictionary[StringName, float]({&"arcano": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 4.4
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"bn_salto_de_trama", "shape": &"recuerdo", "tejido": "A c", "kind": &"melee", "anim": &"attack_a", "range": 2.9, "windup": 0.52, "recover": 0.8, "cooldown": 2.84, "damage_mult": 0.58, "element": &"oscuridad", "knockback": 5}, {"id": &"bn_cana_partida", "shape": &"recuerdo", "tejido": "D -B A +C d", "kind": &"area", "anim": &"attack_b", "range": 10.0, "windup": 0.87, "recover": 1.32, "cooldown": 9.0, "damage_mult": 0.73, "element": &"oscuridad", "knockback": 5}])

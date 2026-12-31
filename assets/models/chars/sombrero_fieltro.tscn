@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/batan/fieltro.gd" id="1"]
+
+[node name="sombrero_fieltro" type="Node3D"]
+script = ExtResource("1")
+especie = &"sombrero_fieltro"
+nivel = 0.97
+tension = 2.31
+fibras = Array[Dictionary]([
+{"padre":"trama", "pos":Vector3(0.000,0.240,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.42, 0.31, 0.57, 16], "mat":"pardo"},
+{"padre":"trama", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.76, 0.76, 0.078, 18], "mat":"pardo"},
+{"padre":"trama", "pos":Vector3(0.000,0.080,0.000), "rot":Vector3(0,0,0), "forma":"toro", "tam":[0.33540000000000003, 0.43], "mat":"hilo"},
+{"padre":"cabo_a", "pos":Vector3(-0.340,-0.310,0.140), "rot":Vector3(0,0,-12), "forma":"capsula", "tam":[0.064, 0.67], "mat":"niebla"},
+{"padre":"cabo_b", "pos":Vector3(0.340,-0.310,0.140), "rot":Vector3(0,0,12), "forma":"capsula", "tam":[0.064, 0.67], "mat":"niebla"},
+{"padre":"trama", "pos":Vector3(0.000,0.000,-0.430), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.078], "mat":"verde"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.97, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.97, 0)

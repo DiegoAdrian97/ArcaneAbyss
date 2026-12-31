@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"tijereta_lana"
+display_name = "Tijereta lanuda"
+scene_path = "res://assets/models/chars/tijereta_lana.tscn"
+description = "Separa la lana del recuerdo antes de que llegue el esquilador."
+archetype = &"hechicero"
+base_hp = 88.0
+base_damage = 12.0
+base_xp = 28.0
+armor = 14.0
+resists = Dictionary[StringName, float]({&"arcano": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 3.8
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"bn_pellizco_de_oveja", "shape": &"recuerdo", "tejido": "-A +A D", "kind": &"melee", "anim": &"attack_a", "range": 2.9, "windup": 0.52, "recover": 0.8, "cooldown": 2.84, "damage_mult": 0.58, "element": &"fisico", "knockback": 4}, {"id": &"bn_corte_de_vellon", "shape": &"recuerdo", "tejido": "++B --B +C -C D", "kind": &"area", "anim": &"attack_b", "range": 10.0, "windup": 0.87, "recover": 1.32, "cooldown": 10.0, "damage_mult": 0.73, "element": &"fisico", "knockback": 4}])

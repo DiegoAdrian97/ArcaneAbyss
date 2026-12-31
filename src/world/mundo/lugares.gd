@@ -3293,3 +3293,203 @@ func ht_hilo() -> void:
 	cofre(premio(2), -2, -1)
 	brillo(0, -3, 2.5, 2, 8)
 	zona_mision("ht_hilo", "Loma de los Barriletes", 17)
+
+# Batán: tinas de teñido, tendales y telares al alcance del camino.
+func _viga_bn(dx: float, dz: float, h: float, dim: Vector3, mat := "madera_viga", ang := 0.0) -> void:
+	var at := _en(dx,dz)
+	var n := kit.block(dim,mat)
+	n.rotation.z = ang
+	kit.add(root,n,at.x,at.y,0,h,"Batan")
+
+func _tina_bn(dx: float, dz: float, color: Color) -> void:
+	var tina := Node3D.new()
+	tina.add_child(kit.cylinder(1.4,1.68,1.2,"madera_tabla",Vector3.UP*0.52,14),true)
+	tina.add_child(kit.solid(Vector3(2.62,1.2,2.62),Vector3.UP*0.52),true)
+	tina.add_child(kit.cylinder(1.56,1.56,0.08,"cristal",Vector3.UP*1.16,14),true)
+	for i in 14:
+		var a := TAU*i/14
+		tina.add_child(kit.box(Vector3(0.12,1.35,0.12),"hierro",Vector3(1.56*sin(a),0.56,1.56*cos(a))),true)
+	var at := _en(dx,dz)
+	kit.add(root,tina,at.x,at.y,0,0,"Tina")
+	brillo(dx,dz,1.48,2.1,5.4,color)
+
+func _telar_bn(dx: float, dz: float, ancho: float, alto: float) -> void:
+	for lado in [-1,1]:
+		_viga_bn(dx+lado*ancho*0.5,dz,alto/2,Vector3(0.32,alto,0.42))
+		_viga_bn(dx+lado*ancho*0.5,dz,0.26,Vector3(0.62,0.52,2.1))
+	for h in [0.65,alto-0.18]:
+		_viga_bn(dx,dz,h,Vector3(ancho+0.8,0.26,0.32),"madera_tabla")
+	for i in 13:
+		_viga_bn(dx+(i-6)*ancho/14,dz,alto/2+0.21,Vector3(0.046,alto-0.94,0.06),"tela")
+	_viga_bn(dx,dz+0.1,1.38,Vector3(ancho*0.88,1.36,0.08),"tela")
+
+func _galpon_bn(dx: float, dz: float, ang: float) -> void:
+	var n := Node3D.new()
+	for lado in [-1,1]:
+		n.add_child(kit.block(Vector3(0.26,3.2,5.8),"madera_tabla",Vector3(lado*3,1.42,0)),true)
+		n.add_child(kit.block(Vector3(0.24,3.2,0.24),"madera_viga",Vector3(lado*2.9,1.42,-3.9)),true)
+		n.add_child(kit.block(Vector3(1.65,2.95,0.28),"madera_tabla",Vector3(lado*2.18,1.4,-2.69)),true)
+	n.add_child(kit.block(Vector3(6,3,0.26),"madera_viga",Vector3(0,1.45,2.85)),true)
+	n.add_child(kit.gable(7.4,8.6,2.15,"paja",Vector3(0,3,-0.5)),true)
+	n.add_child(kit.block(Vector3(4.4,0.88,1.1),"madera_tabla",Vector3(0,0.41,1.77)),true)
+	var at := _en(dx,dz)
+	kit.add(root,n,at.x,at.y,ang,0,"Galpon")
+	_sin_pasto(dx,dz,4.2)
+
+func bn_esquila() -> void:
+	giro = 0.0
+	for i in 7:
+		_viga_bn(i*3-9,-7,0.9,Vector3(0.21,2,0.21))
+	for h in [0.6,1.4]:
+		_viga_bn(0,-7,h,Vector3(18,0.15,0.16))
+	_galpon_bn(-7,-11,PI)
+	marjal("secadero",6,-10)
+	inscripcion("letrero", 3, 2, "Majada del Norte", "El rebaño se cuenta dos veces. Si no coinciden, cobrale el pasto al más chico.")
+	manada("bn_cordero_vaho", ["cordero_vaho"], 1, -6, 7, 3)
+	manada("bn_esquila_larga", ["esquila_larga"], 1, 7, 5, 3)
+	manada("bn_tijereta_lana", ["tijereta_lana"], 1, 10, 0, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_bn_lana", "accion_bn_lana", "herramientas", "Separá el vellón más tibio", 0, -4, "Una gota de lluvia se escapa de la lana y sube hacia el molino.")
+	zona_mision("bn_esquila", "Majada del Norte", 17)
+
+func bn_mazos() -> void:
+	giro = 0.0
+	for i in 10:
+		var a := i*TAU/10
+		_viga_bn(-6+cos(a)*3,-8,3.6+sin(a)*3,Vector3(0.85,1.77,1.16),"madera_tabla",a)
+		if i<5:
+			_viga_bn(-6,-8,3.6,Vector3(6,0.17,0.3),"madera_viga",a)
+	_viga_bn(0,-8,3.6,Vector3(15,0.46,0.46),"hierro")
+	for i in 3:
+		_viga_bn(i*3,-8,2.36,Vector3(0.28,3.6,0.35))
+		_viga_bn(i*3,-8,1.11,Vector3(1.9,1.42,1.6),"madera_tabla")
+		_viga_bn(i*3,-8,0.41,Vector3(2.4,0.76,2.2),"piedra_rustica")
+	inscripcion("letrero", 3, 2, "Batán Viejo", "Un golpe por cada invierno. Después se cierra el canal.")
+	manada("bn_mazo_tierno", ["mazo_tierno"], 1, -6, 7, 3)
+	manada("bn_leva_de_molino", ["leva_de_molino"], 1, 7, 5, 3)
+	manada("bn_rata_jabon", ["rata_jabon"], 1, 10, 0, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_bn_mazos", "accion_bn_mazos", "herramientas", "Calzá el mazo de fieltro", 0, -5, "Bajo el mazo quedan las marcas de dos manos pequeñas.")
+	marca("bn_palanca", "bn_palanca", "herramientas", "Cerrar el canal", 7, -5, "La rueda se queda quieta y alguien pronuncia el nombre de Mateo.")
+	zona_mision("bn_mazos", "Batán Viejo", 17)
+
+func bn_manta() -> void:
+	giro = 0.0
+	_telar_bn(0,-7,14,7.4)
+	for i in 5:
+		_viga_bn(i*2.4-4.8,-6.5,3.46,Vector3(2.21,4+0.5*sin(i),0.17),"tela")
+		brillo(i*2.4-4.8,-6,3.5,1.3,4,Color("8dfda3"))
+	inscripcion("letrero", 3, 2, "Telar Mayor", "Zurcir de adentro hacia afuera para que los sueños encuentren la puerta.")
+	manada("bn_manton_viuda", ["manton_viuda"], 1, -6, 7, 3)
+	manada("bn_devanadora_madre", ["devanadora_madre"], 1, 7, 5, 3)
+	manada("bn_ovillo_fatuo", ["ovillo_fatuo"], 1, 10, 0, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_bn_memoria", "accion_bn_memoria", "herramientas", "Abrí el primer orillo", -6, -4, "Salen voces de una cocina. El hilo del otro borde todavía está tenso.")
+	marca("bn_borde", "bn_borde", "herramientas", "Abrir el orillo derecho", 6, -4, "Cada ovillo rueda hasta la puerta de una casa.")
+	zona_mision("bn_manta", "Telar Mayor", 17)
+
+func bn_lavadero() -> void:
+	giro = 0.0
+	tarima(0,-8,15,5,0.24)
+	_tina_bn(-5,-7,Color("8be9ff"))
+	_tina_bn(5,-7,Color("4338cf"))
+	marjal("bote",-10,-5,0.4)
+	inscripcion("letrero", 3, 2, "Lavadero Azul", "Azul de las seis menos cuarto. No dejar al sol.")
+	manada("bn_lavandera_agua", ["lavandera_agua"], 1, -6, 7, 3)
+	manada("bn_sapo_azulete", ["sapo_azulete"], 1, 7, 5, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_bn_azul", "accion_bn_azul", "herramientas", "Recogé una muestra del baño claro", -5, -4, "El paño se vuelve celeste. Todavía le falta un poco de noche.")
+	marca("bn_oscuro", "bn_oscuro", "herramientas", "Agregar el último azul", 5, -4, "La tela guarda el color exacto del cielo de las seis menos cuarto.")
+	zona_mision("bn_lavadero", "Lavadero Azul", 17)
+
+func bn_aldea() -> void:
+	giro = 0.0
+	_galpon_bn(-12,-12,PI*0.75)
+	_galpon_bn(0,-14,PI)
+	_galpon_bn(12,-12,-PI*0.75)
+	_galpon_bn(-14,6,-PI/2)
+	_galpon_bn(14,6,PI/2)
+	_telar_bn(0,11,6,3.7)
+	_tina_bn(0,0,Color("a3eaba"))
+	for lado in [-1,1]:
+		farol(lado*6,8)
+		marjal("secadero",lado*9,12)
+	inscripcion("letrero", 3, 2, "El Batán de la Niebla", "Cada casa entrega un ovillo con su nombre. Los hilos de los chicos se devuelven sin lavar.")
+	_punto("bn_adela1", -7, -5)
+	_punto("bn_adela2", -4, -4)
+	_vecino("adela", -7, -5)
+	_punto("bn_leon1", 2, -7)
+	_punto("bn_leon2", 5, -5)
+	_vecino("leon", 2, -7)
+	_punto("bn_luna1", 7, 5)
+	_punto("bn_luna2", 4, 8)
+	_vecino("luna", 7, 5)
+	_punto("bn_mica1", -8, 4)
+	_punto("bn_mica2", -4, 5)
+	_vecino("mica", -8, 4)
+	_punto("bn_nico1", 7, -4)
+	_punto("bn_nico2", 4, 0)
+	_vecino("nico", 7, -4)
+	zona_mision("bn_aldea", "El Batán de la Niebla", 22)
+
+func bn_aguja() -> void:
+	giro = 0.0
+	_galpon_bn(0,-9,PI)
+	for lado in [-1,1]:
+		_telar_bn(lado*8,-7,3.4,3.6)
+		_viga_bn(lado*7,-3,0.51,Vector3(3.7,1.05,1.55),"madera_tabla")
+	inscripcion("letrero", 3, 2, "Casa de los Remiendos", "Se zurcen puños, codos y recuerdos de infancia.")
+	manada("bn_alfiletero_erizo", ["alfiletero_erizo"], 1, -6, 7, 3)
+	manada("bn_bobina_mellada", ["bobina_mellada"], 1, 7, 5, 3)
+	manada("bn_costurero_flaco", ["costurero_flaco"], 1, 10, 0, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_bn_zurcido", "accion_bn_zurcido", "herramientas", "Sacá la aguja de hueso", -6, -1, "La aguja tiene un ojo grande como una avellana.")
+	zona_mision("bn_aguja", "Casa de los Remiendos", 17)
+
+func bn_secado() -> void:
+	giro = 0.0
+	for i in 6:
+		var bx := i*3-7.5
+		marjal("pilote",bx,-7,0,Vector3(1,4,1))
+		if i<5:
+			_viga_bn(bx+1.5,-7,2.31,Vector3(2.72,2.2+0.5*sin(i),0.078),"tela",0.12*sin(i))
+	_viga_bn(0,-7,3.57,Vector3(15.6,0.075,0.08),"cuero")
+	inscripcion("letrero", 3, 2, "Tendederos del Sur", "Prohibido secar penas junto a ropa de bebé.")
+	manada("bn_golondrina_nudo", ["golondrina_nudo"], 1, -6, 7, 3)
+	manada("bn_sabanon", ["sabanon"], 1, 7, 5, 3)
+	manada("bn_sombrero_fieltro", ["sombrero_fieltro"], 1, 10, 0, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("bn_ventana", "bn_ventana", "herramientas", "Coser el marco", 0, -5, "Una cara diminuta asoma por la ventana y sonríe.")
+	zona_mision("bn_secado", "Tendederos del Sur", 17)
+
+func bn_nombre() -> void:
+	giro = 0.0
+	_galpon_bn(-6,-8,PI)
+	for i in 6:
+		_viga_bn(3+i%3*2,-6-floori(i/3.0)*2.5,0.79,Vector3(1.7,1.61,1.85),"paja")
+		_viga_bn(3+i%3*2,-6-floori(i/3.0)*2.5,0.79,Vector3(0.19,1.69,1.92),"cuero")
+	inscripcion("letrero", 3, 2, "Depósito de Estopa", "Si le falta un nombre al fardo buscá adentro.")
+	manada("bn_estopa_blanda", ["estopa_blanda"], 1, -6, 7, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("bn_lista", "bn_lista", "herramientas", "Leer la lista de Adela", 2, -4, "Doce ovejas. La decimotercera línea es una fecha de entierro.")
+	zona_mision("bn_nombre", "Depósito de Estopa", 17)
+
+func bn_trama() -> void:
+	giro = 0.0
+	for i in 3:
+		_telar_bn(i*6-6,-8,4,3.3+i*0.41)
+	_viga_bn(0,-4.8,0.54,Vector3(9,1.07,1.12),"madera_tabla")
+	inscripcion("letrero", 3, 2, "Patio de las Lanzaderas", "Aceitar con agua de niebla y hacer pasar la punta por la izquierda.")
+	manada("bn_huso_espiral", ["huso_espiral"], 1, -6, 7, 3)
+	manada("bn_lanzadera_rota", ["lanzadera_rota"], 1, 7, 5, 3)
+	cofre(premio(2), -2, 1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("bn_lanzadera", "bn_lanzadera", "herramientas", "Tomar la lanzadera", 1, -3, "El hilo tira hacia el telar mayor.")
+	zona_mision("bn_trama", "Patio de las Lanzaderas", 17)

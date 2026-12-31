@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Luna", "text": "Dormí dos horas. Soñé treinta inviernos y en todos tenía una familia diferente.", "options": [{"text": "Ya están sueltos los hilos.", "next": "fin", "conditions": [{"type": "quest_step", "id": "bn_memoria", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "bn_memoria"}], "effects": []}, {"text": "¿Qué soñás con la manta?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Luna", "text": "Cuando llegué al pueblo no conocía a nadie. Encontré esa manta y por primera vez tuve recuerdos de una casa llena. Comprenderás por qué tardé tanto en devolverla.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "bn_memoria"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Luna", "text": "Traé la lanzadera del patio sudeste al telar mayor del noreste. Vencé al mantón y a la devanadora. Abrí ambos orillos y dejá que cada familia reconozca su hilo.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "bn_memoria"}], "effects": [{"type": "quest_start", "id": "bn_memoria"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Luna", "text": "Hoy vuelvo a dormir sola. Adela me invitó a esquilar al amanecer. Es el primer recuerdo que sé que es mío.", "options": [{"text": "Que descanses.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_bn_luna", "value": "interact"}]}]}])
+id = &"dlg_luna"
+display_name = "Luna"
