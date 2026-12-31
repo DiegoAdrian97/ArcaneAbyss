@@ -17,9 +17,9 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Pantano de las Almas | `pantano_almas` | 2 de 8 |
 | Archipiélago Celestial | `archipielago` | 1 de 8 |
 | Tierras Calcinadas | `calcinadas` | 1 de 8 |
-| Reino Sumergido | `sumergido` | 1 de 8 |
+| Reino Sumergido | `sumergido` | 2 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 2 de 8 |
-| **Total** | | 16 de 88 |
+| **Total** | | 17 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -30,7 +30,7 @@ Una por región, dentro de las 8 de cada una. Estado: libre, en curso o hecha. R
 | Cumbres Eternas | fortaleza de un solo cuerpo contra la montaña | El Contrafuerte | hecha | Claude |
 | Tierras Calcinadas | ciudadela vertical alrededor de un cráter | La Corona de Escoria | en curso | Codex |
 | Desierto de Cristal | ciudad amurallada (la única ciudad) | | libre | |
-| Reino Sumergido | palacio hundido en ruinas | El Palacio de la Última Pieza | en curso | Claude |
+| Reino Sumergido | palacio hundido en ruinas | El Palacio de la Última Pieza | hecha | Claude |
 | Archipiélago Celestial | fortaleza en varias islas con puentes | | libre | |
 | Valle de Ceniza | castillo sobre una loma | El Castillo sin Blasón | hecha | Claude |
 
@@ -41,7 +41,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
-| El Palacio de la Última Pieza | Reino Sumergido | (9, 28), (10, 28), (9, 29), (10, 29) x −1792…−1280, z 3840…4352 | Claude | 2026-12-31 03:52 |
 
 ## Hechas
 
@@ -65,6 +64,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | La Aduana del Olvido | Dimensión del Vacío | 2026-12-31 | 6de6677 · corrección 04d1fec | sectores (21, 26), (22, 26), (21, 27), (22, 27) x 1280…1792, z 3328…3840, px 717…785, 887…956 |
 | El Contrafuerte | Cumbres Eternas | 2026-12-31 | 10c82ff | bloque (7…8, 1…2), x −2304…−1792, z −3072…−2560 → px 239…307, 34…102 |
 | El Castillo sin Blasón | Valle de Ceniza | 2026-12-31 | 0052958 | bloque (9…10, 8…9), x −1792…−1280, z −1280…−768 → px 307…375, 273…341 |
+| El Palacio de la Última Pieza | Reino Sumergido | 2026-12-31 | 31eda03 | bloque (9…10, 28…29), x −1792…−1280, z 3840…4352 → px 307…375, 956…1024 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -182,3 +182,12 @@ Fortaleza del Valle de Ceniza, bloque de 2 × 2 sectores: un castillo sobre una 
 - Vecinos: Condesa Urraca, Fadrique (rey de armas), Gertrudis (cantera), Nuño (caballerizo), Jimena (la de las tinas).
 - Misiones: `bl1_sin_campo`, `bl2_el_cincel`, `bl3_un_campo` (cadena, con decisión) y `bls1_cinco_tinas`, `bls2_la_yegua`.
 - Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: águila de dos cabezas, árbol arrancado, avestruz de la herradura, bicha coronada, brazo armado, cisne encadenado, creciente volteado, delfín ondeado, grifo tenante, guiverno anudado, jabalí de defensa, león rampante, lis errante, mirleta sembrada, oso del collarín, pantera jironada, sol figurado, torre donjonada, unicornio de barda, yelmo de lambrequines.
+
+## El Palacio de la Última Pieza
+Fortaleza del Reino Sumergido, bloque de 2 × 2 sectores: un palacio hundido en ruinas, sin población estable, tomado por los muebles, la vajilla y los bichos del mar. La reina pidió prestado el fondo del mar hasta que terminara el baile, y no lo dejó terminar: los músicos tocaron treinta años, hasta que frenaron todos juntos y el mar les regaló una marea para irse. Ella se quedó y les enseñó a bailar a las sillas. El mar es educado y espera a la altura de los tobillos hace setenta años, porque una fiesta termina cuando se despide el último invitado, y falta Matilde, la hija de la reina. Se entra con invitación, se bailan los tres compases y se firma por ella en el libro de visitas; se elige qué dice ese renglón.
+
+- Lugares: el palacio (rotonda con la cúpula en costillas, sala del trono, torre de las mareas inclinada, ala este y dos brazos de columnas) y, a más de 100 m entre sí, el campamento de los invitados, el embarcadero de gala, el guardarropa de los ausentes, la barca de la orquesta, la calesita ladeada, la colina de las sillas, el laberinto de los novios y las cocinas de la loza.
+- Vecinos (acampan afuera): Doña Matilde, Teófilo (afinador), Berta (buza), Eufemia (cocinera), Gaspar (tablero de mareas y remates).
+- Misiones: `pu1_invitacion`, `pu2_atriles`, `pu3_ultima_pieza` (cadena, con decisión) y `pus1_cubiertos`, `pus2_aire`.
+- Mecánica: resaca. Todo golpe sale y vuelve; la ida turquesa empuja y la vuelta coral pega.
+- Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: araña de caireles, armario ballenato, biombo caminante, caballito del trono, cangrejo sopera, chelo espada, copa anémona, globo polvera, lacayo de percha, langosta clavecín, lenguado espejo, medusa miriñaque, morena cortina, morsa mayordomo, nautilo gramófono, pareja de vals, pez abanico, pulpo candelabro, raya alfombra, tortuga mesa.
