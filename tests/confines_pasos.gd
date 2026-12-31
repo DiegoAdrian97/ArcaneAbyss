@@ -18,11 +18,12 @@ func _run() -> void:
 	GameSession.character.attr[&"destreza"] = 1500
 	GameSession.rebuild_stats()
 	player.combatant.refill()
-	InventoryService.add(LootService.make_item(&"espada_acero", 20))
+	InventoryService.add(LootService.make_item(&"espada_acero", 20 if town else 10)) # con más nivel que el jugador no se puede empuñar
 	for it: ItemInstance in GameSession.character.inventory:
 		if it.base_id == &"espada_acero":
 			InventoryService.equip(it.uid)
 			break
+	check(player.combat.weapon_kind() == &"espada", "con la espada en la mano") # si no, una recompensa al azar ocupa la mano
 	if town:
 		await _town()
 	else:
