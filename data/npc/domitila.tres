@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"marjal"
+dialogue = &"dlg_domitila"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "parada_domitila3"}, {"anim": "walk", "hour": 9, "point": "parada_domitila4"}, {"anim": "sit", "hour": 12, "point": "parada_domitila2"}, {"anim": "work", "hour": 16, "point": "parada_domitila1"}, {"anim": "work", "hour": 19, "point": "parada_domitila3"}, {"anim": "idle", "hour": 22, "point": "parada_domitila1"}])
+greetings = {
+1: ["Cuidado con la cabeza, que estoy bajando la luna.", "No te apoyes en esa pared. En ninguna, mejor."],
+50: ["Te dejé un farol prendido del lado del camino. No es nada, me sobraba mecha."],
+"extra": [{"conditions": [{"type": "flag", "id": "senuelos_saben", "value": true}], "lines": ["Anoche vinieron dos. Les abrimos la puerta de mentira y entraron igual.", "Hoy me lijé la mano. Leonor dice que quedé como nueva. Nueva nunca fui."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.5,
+&"cara": &"isela",
+&"color": &"caoba",
+&"pelo": &"pelo_rodete",
+&"sombrero": false
+}
+id = &"domitila"
+display_name = "Domitila, la de los faroles"

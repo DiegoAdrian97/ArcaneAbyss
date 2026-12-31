@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"marjal"
+dialogue = &"dlg_eustaquio"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "parada_eustaquio1"}, {"anim": "work", "hour": 9, "point": "parada_eustaquio2"}, {"anim": "walk", "hour": 12, "point": "parada_eustaquio4"}, {"anim": "sit", "hour": 14, "point": "parada_eustaquio3"}, {"anim": "work", "hour": 17, "point": "parada_eustaquio1"}, {"anim": "idle", "hour": 21, "point": "parada_eustaquio4"}])
+greetings = {
+1: ["Shh. Hoy pican. Lo dije ayer también, pero hoy lo digo mejor.", "No corras por las tablas. Se asustan los peces y me asusto yo."],
+50: ["Te anoté una caña. La tercera de la izquierda. Es tuya aunque no vengas."],
+"extra": [{"conditions": [{"type": "flag", "id": "senuelos_saben", "value": true}], "lines": ["Pesqué uno. Lo devolví. Era un conocido.", "Ahora sé que soy de palo. Mejor: si me caigo, floto."]}]
+}
+aspecto = {
+&"barba": &"barba_larga",
+&"canas": 0.8,
+&"cara": &"osvaldo",
+&"color": &"gris",
+&"pelo": &"pelo_costados",
+&"sombrero": true
+}
+id = &"eustaquio"
+display_name = "Eustaquio, pescador"

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"mosquito_barreno"
+display_name = "Mosquito barreno"
+description = "Zumba en un lado y agujerea en el otro. La manivela se la da él mismo."
+archetype = &"bestia"
+base_hp = 60.0
+base_damage = 11.0
+base_xp = 27.0
+armor = 3.0
+resists = Dictionary[StringName, float]({&"fisico": 10.0, &"electricidad": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/mosquito_barreno.tscn"
+move_speed = 3.0
+run_speed = 7.0
+sight_range = 22.0
+sight_angle = 280.0
+hearing_range = 18.0
+attack_range = 3.6
+retreat_hp = 0.0
+poise = 10.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"marjal"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"mecha_de_frente", "anim": &"attack_a", "kind": &"melee", "shape": &"reclamo", "fx": &"mecha_de_frente", "range": 3.8, "arc": 40.0, "ancho": 0.6, "windup": 0.5, "recover": 1.3, "cooldown": 2.3, "damage_mult": 0.9, "element": &"fisico", "knockback": 0.5}, {"id": &"zumbido_de_otro", "anim": &"attack_b", "kind": &"distancia", "shape": &"reclamo", "fx": &"zumbido_de_otro", "range": 11.0, "radius": 1.7, "windup": 0.95, "recover": 2.85, "cooldown": 11.0, "damage_mult": 0.85, "element": &"veneno", "knockback": 0.5}])

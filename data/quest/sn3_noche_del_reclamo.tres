@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_sn3_noche_del_reclamo_0"]
+script = ExtResource("2_paso")
+id = &"canas"
+text = "Buscá las dos lengüetas de caña: en los puestos de caza y en la Flota"
+type = &"interact"
+target = &"lengueta_cana"
+count = 2
+marker = &"sn_puestos"
+
+[sub_resource type="Resource" id="Resource_sn3_noche_del_reclamo_1"]
+script = ExtResource("2_paso")
+id = &"reclamos"
+text = "Sacá a los reclamos roncos que tomaron el Gran Reclamo"
+type = &"kill"
+target = &"reclamo_ronco"
+count = 3
+marker = &"sn_reclamo"
+
+[sub_resource type="Resource" id="Resource_sn3_noche_del_reclamo_2"]
+script = ExtResource("2_paso")
+id = &"soplar"
+text = "Soplá el Gran Reclamo"
+type = &"interact"
+target = &"gran_reclamo"
+marker = &"sn_reclamo"
+
+[sub_resource type="Resource" id="Resource_sn3_noche_del_reclamo_3"]
+script = ExtResource("2_paso")
+id = &"anguilas"
+text = "Limpiá de anguilas de viruta el embarcadero viejo"
+type = &"kill"
+target = &"anguila_viruta"
+count = 3
+marker = &"sn_partida"
+
+[sub_resource type="Resource" id="Resource_sn3_noche_del_reclamo_4"]
+script = ExtResource("2_paso")
+id = &"bote"
+text = "Atajá el bote de Ismael"
+type = &"interact"
+target = &"amarra_bote"
+marker = &"sn_partida"
+
+[sub_resource type="Resource" id="Resource_sn3_noche_del_reclamo_5"]
+script = ExtResource("2_paso")
+id = &"decidir"
+text = "Decidí con Leonor qué se hace con el libro de tallas"
+type = &"choice"
+options = Array[Dictionary]([{"id": "leer", "text": "Leer el libro de tallas en la plaza", "effects": [], "rewards": {}}, {"id": "guardar", "text": "Dejarlo cerrado en el atril, para quien pregunte", "effects": [], "rewards": {}}])
+marker = &"leonor"
+
+[sub_resource type="Resource" id="Resource_sn3_noche_del_reclamo_6"]
+script = ExtResource("2_paso")
+id = &"atril"
+text = "Dejá el libro en el atril de la plaza"
+type = &"interact"
+target = &"libro_atril"
+marker = &"sn_pueblo"
+
+[sub_resource type="Resource" id="Resource_sn3_noche_del_reclamo_7"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Hablá con Domitila"
+type = &"interact"
+target = &"charla_domitila_final"
+marker = &"domitila"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"domitila"
+region = &"marjal"
+level = 19
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_sn3_noche_del_reclamo_0"), SubResource("Resource_sn3_noche_del_reclamo_1"), SubResource("Resource_sn3_noche_del_reclamo_2"), SubResource("Resource_sn3_noche_del_reclamo_3"), SubResource("Resource_sn3_noche_del_reclamo_4"), SubResource("Resource_sn3_noche_del_reclamo_5"), SubResource("Resource_sn3_noche_del_reclamo_6"), SubResource("Resource_sn3_noche_del_reclamo_7")])
+rewards = {"xp": 1900, "resources": {"oro": 79}, "flags": {"senuelos_saben": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"sn2_cuarenta_anillos"])
+id = &"sn3_noche_del_reclamo"
+display_name = "La noche del reclamo"
+description = "Un muchacho rema hacia lo hondo detrás de la voz de su abuela. La voz es la de Nicasia, pero no la dice Nicasia. Hay que hablar más fuerte que el eco."

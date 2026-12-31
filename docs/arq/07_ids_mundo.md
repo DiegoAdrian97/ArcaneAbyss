@@ -483,6 +483,24 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 512…1024, z 2304…2816
 | `remigio` `hortensia` `wenceslao` `casiana` `pilar` | NPC | `pr_punta`, `pr_punta`, `pr_letreros`, `pr_agujas`, `pr_curva` | dan `pr1`, `prs1`, `pr2`, `pr3`, `prs2` |
 | `parada_remigio1…4` `parada_hortensia1…4` `parada_wenceslao1…4` `parada_casiana1…4` `parada_pilar1…4` | spot de rutina | donde vive cada uno | |
 
+## Los Señuelos (Marjal de los Ecos)
+Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x −1536…−1024, z 768…1280. Un pueblo de tabla pintada, hecho para que el eco llamara ahí, y el pueblo de verdad abandonado enfrente. Veinte criaturas con cuerpo armado en código (`src/enemies/senuelos/cuerpo_senuelos.gd`) y golpes `reclamo` (`reclamo.gd`), cada uno con su `fx`: marcan de ocre un lugar donde no pega nada y pegan donde el piso ondula de verde agua. Flag final `senuelos_saben`, que cambia la charla de los cinco vecinos; `sn3_noche_del_reclamo` tiene decisión (`leer` o `guardar`). `sns1` y `sns2` tienen charla aparte si se empiezan con la historia ya terminada. Sueltas por la región: `pato_senuelo`, `rana_trompo`, `reclamo_ronco`, `carpincho_tablon`, `coipo_formon`, `mosquito_barreno`.
+
+| id | tipo | (x,z) | uso |
+|---|---|---|---|
+| `sn_pueblo` / `libro_atril` | zona / interact ×1 | (−1410,890) | la calle de fachadas y la luna de tabla; `sn3`; 3 `rana_trompo`, 2 `carpincho_tablon` |
+| `sn_muelle` / `linea_muelle` / `tirar_linea` | zona / interact ×3 / ×1 | (−1490,800) | muelle de Eustaquio; `sns2`: 4 `carpa_cuchara`, 4 maderas; además `nasa_hambrienta`, `martin_plomada` |
+| `sn_puestos` / `lengueta_cana` | zona / interact ×1 | (−1258,808) | puestos de caza; `sn3`; `sns1`: 4 `perro_cobrador`; además `escopeta_zancuda`, `bote_emboscado` |
+| `sn_campo` / `lengueta_cana` | zona / interact ×1 | (−1148,872) | la Flota; `sn3`; `pato_senuelo`, `ganso_trapo`, `garza_plana` |
+| `sn_taller` | zona | (−1303,1002) | galpón de Quiroz, casa y farol de Leonor; `cangrejo_cepillo`, `mosquito_barreno` |
+| `sn_orilla` / `cosa_gastada` / `espejo_barberia` | zona / interact ×4 / ×1 | (−1228,1066) | la Orilla Vieja; `sn1`: 4 `vecino_sin_pintar`; `sns1`; además `carpincho_tablon`, `perro_cobrador` |
+| `sn_tocones` / `tronco_contado` | zona / interact ×5 | (−1482,1000) | el Monte Contado; `sn2`: 4 `coipo_formon`; además `tortuga_tocon`, `mosquito_barreno` |
+| `sn_reclamo` / `gran_reclamo` | zona / interact ×1 (tarima) | (−1400,1130) | el Gran Reclamo; `sn3`: 4 `reclamo_ronco`; además `juncal_andante`, `mosquito_barreno` |
+| `sn_descanso` / `libro_tallas` | zona / interact ×1 | (−1482,1222) | el Descanso de Nadie; `sn2`; `trofeo_ofendido`, `tortuga_tocon`, `garza_plana` |
+| `sn_partida` / `amarra_bote` / `anzuelo_viejo` | zona / interact ×1 / ×1 | (−1098,1098) | la Noche de los Botes; `sn3`: 4 `anguila_viruta`; `sns2`; además `juncal_andante`, `bote_emboscado` |
+| `domitila` `isidro` `nicasia` `eustaquio` `leonor` | NPC | `sn_pueblo` ×3, `sn_muelle`, `sn_taller` | dan `sn1` y `sn3`, `sns1`, —, `sns2`, `sn2` |
+| `parada_domitila1…4` `parada_isidro1…4` `parada_nicasia1…4` `parada_eustaquio1…4` `parada_leonor1…4` | spot de rutina | donde vive cada uno | |
+
 ## La Aduana del Olvido (Dimensión del Vacío)
 
 | ID | Tipo | (x,z) | Uso |

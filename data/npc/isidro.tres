@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"marjal"
+dialogue = &"dlg_isidro"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 8, "point": "parada_isidro1"}, {"anim": "idle", "hour": 11, "point": "parada_isidro2"}, {"anim": "walk", "hour": 13, "point": "parada_isidro3"}, {"anim": "work", "hour": 15, "point": "parada_isidro1"}, {"anim": "idle", "hour": 18, "point": "parada_isidro4"}, {"anim": "sit", "hour": 21, "point": "parada_isidro2"}])
+greetings = {
+1: ["Pase, no hay espera. No hubo nunca.", "Lindo pelo. Se nota que le hace caso omiso."],
+50: ["A usted le guardo el sillón. No es que se lo disputen."],
+"extra": [{"conditions": [{"type": "flag", "id": "senuelos_saben", "value": true}], "lines": ["Le corté el pelo a un perdido. Se me cayó un mechón al piso y lo miré una hora.", "Ahora ofrezco lijado y cera. Volvieron todos los clientes. Los catorce."]}]
+}
+aspecto = {
+&"barba": &"barba_bigote",
+&"canas": 0.0,
+&"cara": &"kofi",
+&"color": &"negro",
+&"pelo": &"pelo_atras",
+&"sombrero": false
+}
+id = &"isidro"
+display_name = "Isidro, barbero"

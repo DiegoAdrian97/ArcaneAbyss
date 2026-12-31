@@ -173,6 +173,17 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "pu_colina", "x": -1484, "z": 4250, "b": "sumergido", "r": 16, "y": 3.06},
 	{"t": "pu_jardin", "x": -1600, "z": 4216, "b": "sumergido", "r": 16, "y": 3.12},
 	{"t": "pu_cocinas", "x": -1724, "z": 4160, "b": "sumergido", "r": 15, "y": 2.95},
+	# Los Señuelos, sectores (10, 16) a (11, 17), en el Marjal de los Ecos.
+	{"t": "sn_pueblo", "x": -1410, "z": 890, "b": "marjal", "r": 30, "y": 8.1},
+	{"t": "sn_muelle", "x": -1490, "z": 800, "b": "marjal", "r": 20, "y": 7.7},
+	{"t": "sn_puestos", "x": -1258, "z": 808, "b": "marjal", "r": 21, "y": 7.6},
+	{"t": "sn_campo", "x": -1148, "z": 872, "b": "marjal", "r": 21, "y": 7.8},
+	{"t": "sn_taller", "x": -1303, "z": 1002, "b": "marjal", "r": 20, "y": 8.5},
+	{"t": "sn_orilla", "x": -1228, "z": 1066, "b": "marjal", "r": 28, "y": 8.8},
+	{"t": "sn_tocones", "x": -1482, "z": 1000, "b": "marjal", "r": 22, "y": 8.4},
+	{"t": "sn_reclamo", "x": -1400, "z": 1130, "b": "marjal", "r": 22, "y": 8.4},
+	{"t": "sn_descanso", "x": -1482, "z": 1222, "b": "marjal", "r": 20, "y": 8.9},
+	{"t": "sn_partida", "x": -1098, "z": 1098, "b": "marjal", "r": 22, "y": 8.0},
 	# Punta de Rieles, sectores (18, 22) a (19, 23), en la Ciudad de las Agujas.
 	{"t": "pr_punta", "x": 716, "z": 2600, "b": "ciudad", "r": 30, "y": 18.7},
 	{"t": "pr_cochera", "x": 850, "z": 2405, "b": "ciudad", "r": 26, "y": 14.6},

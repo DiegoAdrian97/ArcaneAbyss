@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"escopeta_zancuda"
+display_name = "Escopeta zancuda"
+description = "Se quedó sin cartuchos y sin cazador. Le quedaron las ganas y las patas."
+archetype = &"hechicero"
+base_hp = 86.0
+base_damage = 14.0
+base_xp = 37.0
+armor = 7.0
+resists = Dictionary[StringName, float]({&"fisico": 20.0, &"electricidad": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/escopeta_zancuda.tscn"
+move_speed = 2.2
+run_speed = 5.4
+sight_range = 30.0
+sight_angle = 180.0
+hearing_range = 14.0
+attack_range = 3.8
+retreat_hp = 0.0
+poise = 20.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"marjal"])
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"cano_y_culata", "anim": &"attack_a", "kind": &"melee", "shape": &"reclamo", "fx": &"cano_y_culata", "range": 3.8, "arc": 60.0, "ancho": 0.8, "windup": 0.5, "recover": 1.3, "cooldown": 2.4, "damage_mult": 1.0, "element": &"fisico", "knockback": 3.0}, {"id": &"perdigonada", "anim": &"attack_b", "kind": &"distancia", "shape": &"reclamo", "fx": &"perdigonada", "range": 12.0, "radius": 2.0, "windup": 1.0, "recover": 2.4, "cooldown": 10.5, "damage_mult": 0.9, "element": &"fuego", "knockback": 1.5}])
