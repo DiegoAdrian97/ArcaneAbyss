@@ -1,0 +1,58 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+sectores con sendero: 472
+(1, 16) pantano_almas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[13, 3, 5, 6, 0, 1, 2, 4] > [13, 3, 5, 6, 0, 1, 2, 4]", "franja": 2275, "plantas_sacadas": 56, "plantas_distintas": 2 }
+(2, 11) pantano_almas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[3, 13, 1, 0, 6, 2, 4, 5] > [3, 13, 1, 0, 6, 2, 4, 5]", "franja": 0, "plantas_sacadas": 0, "plantas_distintas": 0 }
+(2, 20) sumergido ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[3, 13, 14, 15, 6, 5, 0, 1] > [3, 13, 14, 15, 6, 5, 2, 0]", "franja": 1296, "plantas_sacadas": 2, "plantas_distintas": 0 }
+(2, 29) sumergido ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[14, 15, 6, 0, 1, 2, 3, 4] > [14, 15, 6, 0, 1, 2, 3, 4]", "franja": 2423, "plantas_sacadas": 24, "plantas_distintas": 0 }
+(3, 18) pantano_almas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[3, 13, 6, 0, 1, 2, 4, 5] > [3, 13, 6, 0, 1, 2, 4, 5]", "franja": 4041, "plantas_sacadas": 50, "plantas_distintas": 0 }
+(4, 6) valle ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[0, 1, 6, 11, 8, 2, 3, 4] > [0, 1, 6, 11, 8, 2, 3, 4]", "franja": 2566, "plantas_sacadas": 101, "plantas_distintas": 0 }
+(4, 27) sumergido ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[14, 6, 15, 2, 0, 1, 3, 4] > [14, 6, 15, 2, 0, 1, 3, 4]", "franja": 3247, "plantas_sacadas": 45, "plantas_distintas": 0 }
+(5, 10) valle MAL { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 1, "capas": "[1, 0, 4, 13, 11, 15, 6, 3] > [1, 0, 4, 13, 11, 15, 2, 6]", "franja": 4007, "plantas_sacadas": 40, "plantas_distintas": 0 }
+(5, 24) sumergido ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[15, 14, 13, 6, 3, 0, 1, 2] > [15, 14, 13, 6, 3, 0, 1, 2]", "franja": 5218, "plantas_sacadas": 18, "plantas_distintas": 0 }
+(6, 7) valle ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[1, 0, 11, 2, 8, 6, 15, 4] > [1, 0, 11, 2, 8, 6, 15, 4]", "franja": 980, "plantas_sacadas": 5, "plantas_distintas": 0 }
+(6, 20) pantano_almas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[3, 13, 6, 14, 0, 1, 2, 4] > [3, 13, 6, 14, 0, 1, 2, 4]", "franja": 28, "plantas_sacadas": 0, "plantas_distintas": 0 }
+(7, 12) pantano_almas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[1, 3, 0, 13, 15, 6, 11, 2] > [1, 3, 0, 13, 15, 6, 11, 2]", "franja": 672, "plantas_sacadas": 5, "plantas_distintas": 0 }
+(7, 29) sumergido ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[14, 6, 15, 0, 1, 2, 3, 4] > [14, 6, 15, 0, 1, 2, 3, 4]", "franja": 2364, "plantas_sacadas": 33, "plantas_distintas": 0 }
+(8, 20) pantano_almas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[3, 13, 6, 15, 0, 1, 2, 4] > [3, 13, 6, 15, 0, 1, 2, 4]", "franja": 5533, "plantas_sacadas": 207, "plantas_distintas": 137 }
+(9, 1) cumbres_eternas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[8, 10, 1, 0, 2, 3, 4, 5] > [8, 10, 1, 0, 2, 3, 4, 5]", "franja": 0, "plantas_sacadas": 0, "plantas_distintas": 0 }
+(9, 16) pantano_almas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[3, 13, 11, 15, 6, 0, 1, 2] > [3, 13, 11, 15, 6, 0, 1, 2]", "franja": 0, "plantas_sacadas": 0, "plantas_distintas": 0 }
+(10, 2) cumbres_eternas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[8, 10, 6, 1, 0, 2, 3, 4] > [8, 10, 6, 1, 0, 2, 3, 4]", "franja": 2843, "plantas_sacadas": 23, "plantas_distintas": 0 }
+(10, 17) marjal ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[3, 11, 13, 6, 0, 1, 2, 4] > [3, 11, 13, 6, 0, 1, 2, 4]", "franja": 4104, "plantas_sacadas": 93, "plantas_distintas": 2 }
+(11, 2) cumbres_eternas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[8, 10, 9, 6, 1, 0, 2, 3] > [8, 10, 9, 6, 1, 0, 2, 3]", "franja": 1179, "plantas_sacadas": 6, "plantas_distintas": 0 }
+(11, 18) ciudad ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[3, 1, 11, 0, 13, 2, 6, 4] > [3, 1, 11, 0, 13, 2, 6, 4]", "franja": 510, "plantas_sacadas": 7, "plantas_distintas": 0 }
+(12, 8) valle MAL { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 8, "capas": "[1, 0, 8, 4, 11, 6, 9, 10] > [1, 0, 8, 4, 11, 6, 2, 9]", "franja": 2266, "plantas_sacadas": 26, "plantas_distintas": 3 }
+(12, 23) ciudad MAL { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 42, "capas": "[1, 0, 11, 14, 6, 13, 4, 3] > [1, 0, 11, 14, 6, 13, 2, 4]", "franja": 3202, "plantas_sacadas": 46, "plantas_distintas": 0 }
+(13, 13) valle ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[1, 0, 3, 11, 2, 6, 15, 4] > [1, 0, 3, 11, 2, 6, 15, 4]", "franja": 550, "plantas_sacadas": 3, "plantas_distintas": 0 }
+(14, 4) cumbres_eternas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[8, 10, 2, 6, 9, 0, 1, 3] > [8, 10, 2, 6, 9, 0, 1, 3]", "franja": 1110, "plantas_sacadas": 18, "plantas_distintas": 0 }
+(14, 24) archipielago ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[1, 6, 11, 5, 0, 2, 3, 4] > [1, 6, 11, 5, 0, 2, 3, 4]", "franja": 0, "plantas_sacadas": 0, "plantas_distintas": 0 }
+(15, 11) valle ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[0, 1, 11, 4, 2, 5, 15, 3] > [0, 1, 11, 4, 2, 5, 15, 3]", "franja": 484, "plantas_sacadas": 11, "plantas_distintas": 0 }
+(16, 1) cumbres_eternas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[8, 10, 9, 6, 0, 1, 2, 3] > [8, 10, 9, 6, 0, 1, 2, 3]", "franja": 199, "plantas_sacadas": 0, "plantas_distintas": 0 }
+(16, 24) archipielago ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[1, 6, 5, 11, 0, 2, 3, 4] > [1, 6, 5, 11, 0, 2, 3, 4]", "franja": 429, "plantas_sacadas": 6, "plantas_distintas": 0 }
+(17, 10) valle ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[1, 3, 8, 11, 0, 6, 2, 4] > [1, 3, 8, 11, 0, 6, 2, 4]", "franja": 4590, "plantas_sacadas": 47, "plantas_distintas": 2 }
+(17, 26) archipielago ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[1, 11, 6, 5, 0, 2, 3, 4] > [1, 11, 6, 5, 0, 2, 3, 4]", "franja": 2674, "plantas_sacadas": 60, "plantas_distintas": 0 }
+(18, 19) ciudad ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[1, 0, 8, 11, 6, 4, 2, 3] > [1, 0, 8, 11, 6, 4, 2, 3]", "franja": 2409, "plantas_sacadas": 53, "plantas_distintas": 0 }
+(19, 18) cordillera ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[0, 8, 10, 1, 5, 2, 4, 6] > [0, 8, 10, 1, 5, 2, 4, 6]", "franja": 1111, "plantas_sacadas": 14, "plantas_distintas": 0 }
+(20, 6) cumbres_eternas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[8, 10, 2, 12, 0, 6, 1, 4] > [8, 10, 2, 12, 0, 6, 1, 4]", "franja": 596, "plantas_sacadas": 4, "plantas_distintas": 0 }
+(20, 17) cordillera ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[8, 10, 6, 0, 9, 1, 14, 2] > [8, 10, 6, 0, 9, 1, 14, 2]", "franja": 3221, "plantas_sacadas": 63, "plantas_distintas": 2 }
+(21, 1) cumbres_eternas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[8, 10, 9, 0, 1, 2, 3, 4] > [8, 10, 9, 0, 1, 2, 6, 3]", "franja": 555, "plantas_sacadas": 1, "plantas_distintas": 0 }
+(21, 10) valle ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[0, 1, 4, 12, 6, 11, 15, 2] > [0, 1, 4, 12, 6, 11, 15, 2]", "franja": 429, "plantas_sacadas": 14, "plantas_distintas": 0 }
+(21, 21) ciudad ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[0, 14, 1, 2, 6, 11, 5, 4] > [0, 14, 1, 2, 6, 11, 5, 4]", "franja": 2298, "plantas_sacadas": 47, "plantas_distintas": 0 }
+(22, 3) cumbres_eternas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[8, 10, 9, 4, 12, 6, 0, 1] > [8, 10, 9, 4, 12, 6, 0, 1]", "franja": 3686, "plantas_sacadas": 45, "plantas_distintas": 0 }
+(22, 19) desierto_cristal MAL { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 16, "capas": "[14, 8, 6, 0, 2, 1, 5, 10] > [14, 8, 6, 0, 2, 1, 15, 5]", "franja": 2033, "plantas_sacadas": 30, "plantas_distintas": 0 }
+(23, 11) calcinadas MAL { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 51, "capas": "[12, 14, 1, 4, 0, 2, 5, 6] > [12, 14, 1, 4, 0, 2, 15, 5]", "franja": 1606, "plantas_sacadas": 21, "plantas_distintas": 0 }
+(23, 21) desierto_cristal ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[14, 5, 6, 1, 12, 0, 2, 3] > [14, 5, 6, 1, 12, 0, 15, 2]", "franja": 2650, "plantas_sacadas": 12, "plantas_distintas": 0 }
+(24, 4) calcinadas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[8, 12, 4, 10, 6, 0, 1, 2] > [8, 12, 4, 10, 6, 0, 1, 2]", "franja": 2351, "plantas_sacadas": 32, "plantas_distintas": 0 }
+(24, 17) desierto_cristal ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[14, 8, 6, 0, 1, 2, 3, 4] > [14, 8, 6, 0, 1, 2, 15, 3]", "franja": 614, "plantas_sacadas": 7, "plantas_distintas": 0 }
+(25, 4) calcinadas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[12, 4, 10, 8, 6, 0, 1, 2] > [12, 4, 10, 8, 6, 0, 1, 2]", "franja": 0, "plantas_sacadas": 0, "plantas_distintas": 0 }
+(25, 24) dimension_vacio ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[12, 14, 4, 6, 0, 1, 2, 3] > [12, 14, 4, 6, 0, 1, 2, 3]", "franja": 1215, "plantas_sacadas": 6, "plantas_distintas": 0 }
+(26, 14) desierto_cristal ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[14, 6, 12, 4, 5, 8, 10, 0] > [14, 6, 12, 4, 5, 8, 10, 0]", "franja": 0, "plantas_sacadas": 0, "plantas_distintas": 0 }
+(26, 28) dimension_vacio ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[12, 4, 14, 6, 0, 1, 2, 3] > [12, 4, 14, 6, 0, 1, 2, 3]", "franja": 2399, "plantas_sacadas": 26, "plantas_distintas": 0 }
+(27, 15) desierto_cristal ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[14, 6, 5, 12, 4, 0, 1, 2] > [14, 6, 5, 12, 4, 0, 15, 1]", "franja": 825, "plantas_sacadas": 13, "plantas_distintas": 0 }
+(27, 26) dimension_vacio ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[4, 12, 14, 6, 2, 0, 1, 3] > [4, 12, 14, 6, 2, 0, 1, 3]", "franja": 3518, "plantas_sacadas": 30, "plantas_distintas": 0 }
+(28, 12) calcinadas ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[4, 12, 14, 6, 0, 1, 2, 3] > [4, 12, 14, 6, 0, 1, 2, 3]", "franja": 3508, "plantas_sacadas": 22, "plantas_distintas": 0 }
+(28, 29) dimension_vacio ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[12, 14, 4, 6, 0, 1, 2, 3] > [12, 14, 4, 6, 0, 1, 2, 3]", "franja": 6007, "plantas_sacadas": 68, "plantas_distintas": 0 }
+(29, 20) desierto_cristal ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[14, 6, 4, 5, 12, 0, 1, 2] > [14, 6, 4, 5, 12, 0, 15, 1]", "franja": 2860, "plantas_sacadas": 9, "plantas_distintas": 0 }
+(30, 18) desierto_cristal ok { "alto": 0, "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": "[14, 5, 6, 12, 0, 1, 2, 3] > [14, 5, 6, 12, 0, 1, 15, 2]", "franja": 429, "plantas_sacadas": 6, "plantas_distintas": 0 }
+RESUMEN: 53 sectores, 5 con cambios fuera de la franja, 123 ms por sector
+ui compila: true (2048.0, 2048.0)
