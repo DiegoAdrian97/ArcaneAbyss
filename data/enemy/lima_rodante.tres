@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"lima_rodante"
+display_name = "Lima rodante"
+scene_path = "res://assets/models/chars/lima_rodante.tscn"
+description = "La acidez le abrió un surco por donde entra el cielo."
+archetype = &"hechicero"
+base_hp = 152.0
+base_damage = 12.0
+base_xp = 62.0
+armor = 14.0
+resists = Dictionary[StringName, float]({&"electricidad": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 3.8
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ht_gajo_de_luz", "shape": &"circuito", "circuito": "307", "kind": &"melee", "anim": &"attack_a", "range": 3.0, "windup": 0.52, "recover": 0.71, "cooldown": 2.24, "damage_mult": 0.74, "element": &"electricidad", "knockback": 3}, {"id": &"ht_piel_amarga", "shape": &"circuito", "circuito": "123408", "kind": &"distancia", "anim": &"attack_b", "range": 12.0, "windup": 0.93, "recover": 1.44, "cooldown": 9.0, "damage_mult": 0.92, "element": &"electricidad", "knockback": 3}])

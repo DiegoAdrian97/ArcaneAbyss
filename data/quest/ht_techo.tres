@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ht_techo_viento"]
+script = ExtResource("2_paso")
+id = &"viento"
+text = "Soltá el hilo del barrilete"
+type = &"interact"
+target = &"ht_viento"
+marker = &"ht_hilo"
+
+[sub_resource type="Resource" id="ht_techo_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Andá a Granero de las Nubes"
+type = &"reach"
+target = &"ht_silo"
+marker = &"ht_silo"
+
+[sub_resource type="Resource" id="ht_techo_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Granero errante»"
+type = &"kill"
+target = &"granero_errante"
+marker = &"ht_silo"
+
+[sub_resource type="Resource" id="ht_techo_mando"]
+script = ExtResource("2_paso")
+id = &"mando"
+text = "Vencé al Espantacielo"
+type = &"kill"
+target = &"espantacielo"
+marker = &"ht_silo"
+
+[sub_resource type="Resource" id="ht_techo_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Abrí la compuerta de barlovento"
+type = &"interact"
+target = &"accion_ht_techo"
+marker = &"ht_silo"
+
+[sub_resource type="Resource" id="ht_techo_salida"]
+script = ExtResource("2_paso")
+id = &"salida"
+text = "Abrí la compuerta de sotavento"
+type = &"interact"
+target = &"ht_salida"
+marker = &"ht_silo"
+
+[sub_resource type="Resource" id="ht_techo_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Cora"
+type = &"interact"
+target = &"charla_ht_cora"
+marker = &"cora"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"cora"
+region = &"archipielago"
+level = 61
+steps = Array[ExtResource("2_paso")]([SubResource("ht_techo_viento"), SubResource("ht_techo_llegar"), SubResource("ht_techo_guardia"), SubResource("ht_techo_mando"), SubResource("ht_techo_oficio"), SubResource("ht_techo_salida"), SubResource("ht_techo_volver")])
+rewards = {"xp": 24800, "resources": {"oro": 1250}, "flags": {"lluvia_repartida": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"ht_cable"])
+id = &"ht_techo"
+display_name = "El cielo repartido"
+description = "Soltá primero el barrilete que marca el viento al sudeste. En el granero del noreste pará al granero errante y al espantacielo. Abrí las dos compuertas. Esta vez llueve para todas las islas."

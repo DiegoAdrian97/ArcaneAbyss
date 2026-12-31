@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"archipielago"
+dialogue = &"dlg_dante"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "ht_dante1"}, {"anim": "idle", "hour": 10, "point": "ht_dante2"}, {"anim": "idle", "hour": 16, "point": "ht_dante1"}, {"anim": "idle", "hour": 22, "point": "ht_dante2"}])
+greetings = {1: ["A las seis se sirve la merienda, aunque el sol no sepa qué hora es."]}
+aspecto = {
+&"barba": &"barba_corta",
+&"canas": 0.2,
+&"cara": &"ramiro",
+&"color": &"castano",
+&"pelo": &"pelo_atras",
+&"sombrero": false
+}
+id = &"dante"
+display_name = "Dante el cocinero"

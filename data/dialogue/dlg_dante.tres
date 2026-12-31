@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Dante", "text": "A las seis se sirve la merienda, aunque el sol no sepa qué hora es.", "options": [{"text": "El té está listo.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ht_infusion", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ht_infusion"}], "effects": []}, {"text": "¿Por qué silba la tetera?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Dante", "text": "Aprendí a cocinar en un tren. La caldera silbaba justo cuando estaba listo el té. El día que levantaron las vías me traje el silbato en el bolsillo y se lo puse a la tetera.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ht_infusion"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Dante", "text": "En la casa del rocío al este se escapó una taza con tormenta adentro. Contenela y juntá una cucharada de rocío. Endulzala con una uva del parral, al suroeste.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ht_infusion"}], "effects": [{"type": "quest_start", "id": "ht_infusion"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Dante", "text": "Primero el silbato y ahora ese perfume. Si cierro los ojos puedo contar los durmientes. Servite otra taza.", "options": [{"text": "Gracias por el té.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ht_dante", "value": "interact"}]}]}])
+id = &"dlg_dante"
+display_name = "Dante"

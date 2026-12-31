@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Tula", "text": "Si se te eriza el pelo, soltá la pala. Los dientes de metal tienen mala memoria.", "options": [{"text": "La raíz está seca.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ht_brote", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ht_brote"}], "effects": []}, {"text": "¿Qué injertaste?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Tula", "text": "Mi abuelo me enseñó a injertar peras en manzanos. Yo injerté una nube en un rábano. Quería que lloviera bajo tierra y no se nos mojara la ropa.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ht_brote"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Tula", "text": "Traé la llave del riego de medianoche al sur. Después subí a los surcos del noroeste, arrancá el rábano de rayo y probá la raíz en la acequia.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ht_brote"}], "effects": [{"type": "quest_start", "id": "ht_brote"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Tula", "text": "Está seca por dentro. La tormenta subió por los alambres de Siro. Pedile que se saque los guantes para tocar la tierra.", "options": [{"text": "Le aviso a Siro.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ht_tula", "value": "interact"}]}]}])
+id = &"dlg_tula"
+display_name = "Tula"

@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ht_cable_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Andá a Bosque de Pararrayos"
+type = &"reach"
+target = &"ht_cobre"
+marker = &"ht_cobre"
+
+[sub_resource type="Resource" id="ht_cable_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Pararrayos tuerto»"
+type = &"kill"
+target = &"pararrayos_tuerto"
+marker = &"ht_cobre"
+
+[sub_resource type="Resource" id="ht_cable_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Aislá el primer poste"
+type = &"interact"
+target = &"accion_ht_cable"
+marker = &"ht_cobre"
+
+[sub_resource type="Resource" id="ht_cable_aislar"]
+script = ExtResource("2_paso")
+id = &"aislar"
+text = "Aislá el último poste de la hilera"
+type = &"interact"
+target = &"ht_loza"
+marker = &"ht_cobre"
+
+[sub_resource type="Resource" id="ht_cable_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Siro"
+type = &"interact"
+target = &"charla_ht_siro"
+marker = &"siro"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"siro"
+region = &"archipielago"
+level = 60
+steps = Array[ExtResource("2_paso")]([SubResource("ht_cable_llegar"), SubResource("ht_cable_guardia"), SubResource("ht_cable_oficio"), SubResource("ht_cable_aislar"), SubResource("ht_cable_volver")])
+rewards = {"xp": 16300, "resources": {"oro": 1250}}
+prerequisites = Array[StringName]([&"ht_brote"])
+id = &"ht_cable"
+display_name = "Pájaros a tierra"
+description = "Al norte, vencé al pararrayos tuerto y aislá los dos extremos del tendido. Usá los manguitos de loza. Si escuchás llover, no corras a buscar un balde."

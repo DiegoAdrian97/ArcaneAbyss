@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ht_brote_riego"]
+script = ExtResource("2_paso")
+id = &"riego"
+text = "Buscá la llave del riego al sur"
+type = &"interact"
+target = &"ht_llave"
+marker = &"ht_riego"
+
+[sub_resource type="Resource" id="ht_brote_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Andá a Surcos de Invierno"
+type = &"reach"
+target = &"ht_surco"
+marker = &"ht_surco"
+
+[sub_resource type="Resource" id="ht_brote_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Rábano de rayo»"
+type = &"kill"
+target = &"rabanito_rayo"
+marker = &"ht_surco"
+
+[sub_resource type="Resource" id="ht_brote_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Desenterrá el primer injerto"
+type = &"interact"
+target = &"accion_ht_brote"
+marker = &"ht_surco"
+
+[sub_resource type="Resource" id="ht_brote_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Tula"
+type = &"interact"
+target = &"charla_ht_tula"
+marker = &"tula"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"tula"
+region = &"archipielago"
+level = 59
+steps = Array[ExtResource("2_paso")]([SubResource("ht_brote_riego"), SubResource("ht_brote_llegar"), SubResource("ht_brote_guardia"), SubResource("ht_brote_oficio"), SubResource("ht_brote_volver")])
+rewards = {"xp": 16300, "resources": {"oro": 1250}}
+prerequisites = Array[StringName]([])
+id = &"ht_brote"
+display_name = "La raíz que silba"
+description = "Traé la llave del riego de medianoche al sur. Después subí a los surcos del noroeste, arrancá el rábano de rayo y probá la raíz en la acequia."

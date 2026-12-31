@@ -3098,3 +3098,198 @@ func ts_humo() -> void:
 	cofre(premio(2), -2, -1)
 	brillo(0, -3, 2.5, 2, 8)
 	zona_mision("ts_humo", "Camerino de Humo", 17)
+
+# La Huerta del Trueno. La estructura de los silos conserva el agua en altura.
+func _soporte_ht(dx: float, dz: float, alto: float, medida: Vector3, mat := "madera_viga") -> void:
+	var at := _en(dx,dz)
+	kit.add(root, kit.block(medida, mat), at.x, at.y, 0, alto, "SoporteHuerta")
+
+func _silo_ht(dx: float, dz: float, r: float, alto: float) -> void:
+	var n := Node3D.new()
+	n.add_child(kit.cylinder(r, r, alto, "madera_tabla", Vector3.UP*alto*0.5, 16), true)
+	n.add_child(kit.solid(Vector3(r*1.65, alto, r*1.65), Vector3.UP*alto*0.5), true)
+	for h in [0.2, alto*0.48, alto-0.18]:
+		n.add_child(kit.cylinder(r+0.1, r+0.1, 0.22, "hierro", Vector3.UP*h, 16), true)
+	n.add_child(kit.cylinder(r+0.45, 0.21, r, "bronce", Vector3.UP*(alto+r*0.5), 16), true)
+	n.add_child(kit.box(Vector3(0.15, 2.4, 0.15), "bronce", Vector3.UP*(alto+r)), true)
+	var at := _en(dx,dz)
+	kit.add(root, n, at.x, at.y, 0, 0, "Granero")
+	brillo(dx,dz,alto+r+1.2,2,7,Color("83dfff"))
+
+func _semillero_ht(dx: float, dz: float, flor: String) -> void:
+	for lado in [-1,1]:
+		_soporte_ht(dx+lado*0.98,dz,0.14,Vector3(0.16,0.36,6.4),"madera_tabla")
+		_soporte_ht(dx,dz+lado*3.15,0.14,Vector3(2,0.36,0.14),"madera_tabla")
+	for j in 5:
+		planta(flor, dx, dz+j*1.18-2.36, 1.36)
+
+func _refugio_ht(dx: float, dz: float, ang: float) -> void:
+	var n := Node3D.new()
+	for lado in [-1,1]:
+		n.add_child(kit.block(Vector3(0.28, 3, 5.5), "madera_tabla", Vector3(lado*2.61,1.32,0)), true)
+		n.add_child(kit.block(Vector3(1.36, 2.9, 0.24), "revoque", Vector3(lado*1.87,1.31,-2.61)), true)
+		n.add_child(kit.block(Vector3(0.25, 3.12, 0.25), "madera_viga", Vector3(lado*2.5,1.34,-3.69)), true)
+	n.add_child(kit.block(Vector3(5,3,0.24),"revoque",Vector3(0,1.34,2.61)),true)
+	n.add_child(kit.gable(6.7,7.4,2.2,"paja",Vector3(0,2.85,-0.56)),true)
+	n.add_child(kit.block(Vector3(3.8,0.9,1.1),"madera_viga",Vector3(0,0.44,1.52)),true)
+	var at := _en(dx,dz)
+	kit.add(root,n,at.x,at.y,ang,0,"Refugio")
+	_sin_pasto(dx,dz,4)
+
+func ht_surco() -> void:
+	giro = 0.0
+	for i in 5:
+		_semillero_ht(-8+i*4, -8, "lavanda" if i%2 else "flor_a")
+	for lado in [-1,1]:
+		_soporte_ht(lado*4, -3, 0.19, Vector3(6,0.38,0.27),"bronce")
+	inscripcion("tablilla", 3, 2, "Surcos de Invierno", "El injerto se planta con tormenta. La cosecha se hace con botas de goma.")
+	manada("ht_rabanito_rayo", ["rabanito_rayo"], 1, -6, 7, 3)
+	manada("ht_espiga_granizo", ["espiga_granizo"], 1, 7, 5, 3)
+	manada("ht_lima_rodante", ["lima_rodante"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ht_brote", "accion_ht_brote", "herramientas", "Desenterrá el primer injerto", 0, -2, "Una chispa sube por el mango de la pala y señala el norte.")
+	zona_mision("ht_surco", "Surcos de Invierno", 17)
+
+func ht_cobre() -> void:
+	giro = 0.0
+	for i in 8:
+		var h := 4.3+i%3*1.7
+		var dx := -9+i*2.5
+		_soporte_ht(dx,-6,h/2,Vector3(0.24,h,0.24),"bronce")
+		_soporte_ht(dx,-6,h-0.9,Vector3(1.64,0.14,0.2),"hierro")
+		brillo(dx,-6,h,1.8,5,Color("65c8ff"))
+	marca("ht_loza","ht_loza","herramientas","Encajar el manguito de loza",8,-4,"El último alambre deja de cantar.")
+	inscripcion("tablilla", 3, 2, "Bosque de Pararrayos", "Prohibido colgar camisas de los cables.")
+	manada("ht_pararrayos_tuerto", ["pararrayos_tuerto"], 1, -6, 7, 3)
+	manada("ht_veleta_loca", ["veleta_loca"], 1, 7, 5, 3)
+	manada("ht_poste_raices", ["poste_raices"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ht_cable", "accion_ht_cable", "herramientas", "Aislá el primer poste", -9, -4, "La loza se pone tibia. Una golondrina se anima a bajar.")
+	zona_mision("ht_cobre", "Bosque de Pararrayos", 17)
+
+func ht_silo() -> void:
+	giro = 0.0
+	_silo_ht(-6,-8,3,10)
+	_silo_ht(6,-8,3,12)
+	_soporte_ht(0,-8,7.8,Vector3(12,0.72,1.28),"bronce")
+	for lado in [-1,1]:
+		_soporte_ht(lado*5,-4.8,1.1,Vector3(2,2.3,0.5),"hierro")
+	marca("ht_salida","ht_salida","herramientas","Abrir la salida",6,-3,"Una nube cruza el estrecho y empieza a llover sobre los otros cerros.")
+	inscripcion("tablilla", 3, 2, "Granero de las Nubes", "Devolver una lluvia por cada isla vecina.")
+	manada("ht_granero_errante", ["granero_errante"], 1, -6, 7, 3)
+	manada("ht_espantacielo", ["espantacielo"], 1, 7, 5, 3)
+	manada("ht_nube_semilla", ["nube_semilla"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ht_techo", "accion_ht_techo", "herramientas", "Abrí la compuerta de barlovento", -6, -3, "Un río de vapor sale de la boca del silo. Todavía hay presión en la otra puerta.")
+	zona_mision("ht_silo", "Granero de las Nubes", 17)
+
+func ht_flor() -> void:
+	giro = 0.0
+	_semillero_ht(-5,-6,"flor_a")
+	_semillero_ht(5,-6,"girasol")
+	planta("cerezo",0,-8,1.2)
+	brillo(-4,-4,1,1.6,5,Color("7aff66"))
+	brillo(5,-4,1,1.6,5,Color("ffbf42"))
+	marca("ht_cruce","ht_cruce","herramientas","Cruzar el polen",5,-2,"Los pétalos se cierran alrededor de la hebra.")
+	inscripcion("tablilla", 3, 2, "Cantero de Cobre", "De la verde a la dorada. El revés se hace en otoño.")
+	manada("ht_abeja_cobre", ["abeja_cobre"], 1, -6, 7, 3)
+	manada("ht_pistilo_electrico", ["pistilo_electrico"], 1, 7, 5, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ht_polen", "accion_ht_polen", "herramientas", "Sacudí el polen sobre la flor verde", -5, -2, "Una hebra azul queda pegada al guante.")
+	zona_mision("ht_flor", "Cantero de Cobre", 17)
+
+func ht_huerta() -> void:
+	giro = 0.0
+	_refugio_ht(-12,-12,PI*0.75)
+	_refugio_ht(0,-14,PI)
+	_refugio_ht(12,-12,-PI*0.75)
+	_refugio_ht(-14,6,-PI*0.5)
+	_refugio_ht(14,6,PI*0.5)
+	for lado in [-1,1]:
+		_semillero_ht(6*lado,12,"girasol")
+	_silo_ht(0,0,1.86,4)
+	plantas(["flor_a","lavanda"],20,17,21,0.5,1.2)
+	inscripcion("tablilla", 3, 2, "La Huerta del Trueno", "Si la cosecha truena, no muerdas la raíz.")
+	_punto("ht_tula1", 3.0, 7.4)
+	_punto("ht_tula2", 1.8, 4.4)
+	_vecino("tula", 3.0, 7.4)
+	_punto("ht_siro1", 8.0, -0.6)
+	_punto("ht_siro2", 4.8, -0.4)
+	_vecino("siro", 8.0, -0.6)
+	_punto("ht_cora1", 1.9, -7.8)
+	_punto("ht_cora2", 1.1, -4.7)
+	_vecino("cora", 1.9, -7.8)
+	_punto("ht_nela1", -6.8, -4.2)
+	_punto("ht_nela2", -4.1, -2.5)
+	_vecino("nela", -6.8, -4.2)
+	_punto("ht_dante1", -6.1, 5.2)
+	_punto("ht_dante2", -3.7, 3.1)
+	_vecino("dante", -6.1, 5.2)
+	zona_mision("ht_huerta", "La Huerta del Trueno", 22)
+
+func ht_tetera() -> void:
+	giro = 0.0
+	_refugio_ht(-6,-8,PI)
+	_silo_ht(6,-7,2,3)
+	_soporte_ht(1,-6,1,Vector3(6,0.45,0.5),"bronce")
+	for i in 3:
+		humo(3+i,-5,1.1,12,0.7)
+	inscripcion("tablilla", 3, 2, "Casa del Rocío", "El primer vapor es para las flores. El segundo se sirve con pan.")
+	manada("ht_taza_tempestad", ["taza_tempestad"], 1, -6, 7, 3)
+	manada("ht_cucharon_cielo", ["cucharon_cielo"], 1, 7, 5, 3)
+	manada("ht_caldera_rocio", ["caldera_rocio"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ht_infusion", "accion_ht_infusion", "herramientas", "Llená el cucharón con rocío", 4, -3, "El metal se empaña. El rocío tiene olor a pasto recién cortado.")
+	zona_mision("ht_tetera", "Casa del Rocío", 17)
+
+func ht_parra() -> void:
+	giro = 0.0
+	for lado in [-1,1]:
+		for i in 4:
+			_soporte_ht(i*4-6,-7+lado*2,1.65,Vector3(0.22,3.4,0.22))
+		_soporte_ht(0,-7+lado*2,3.3,Vector3(13,0.24,0.28))
+	for i in 7:
+		_soporte_ht(i*2-6,-7,3.42,Vector3(0.21,0.2,5))
+		planta("lavanda",i*2-6,-7,1.25,2.2)
+	marca("ht_uva","ht_uva","herramientas","Exprimir la uva",0,-3,"Una gota violeta cambia el color de toda la taza.")
+	inscripcion("tablilla", 3, 2, "Parral de los Soles", "Una uva por taza. Dos si llueve.")
+	manada("ht_comadreja_vid", ["comadreja_vid"], 1, -6, 7, 3)
+	manada("ht_oruga_siete", ["oruga_siete"], 1, 7, 5, 3)
+	manada("ht_racimo_ojo", ["racimo_ojo"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	zona_mision("ht_parra", "Parral de los Soles", 17)
+
+func ht_riego() -> void:
+	giro = 0.0
+	for i in 4:
+		_soporte_ht(i*4-6,-7,1.3,Vector3(1.08,2.6,1.08),"piedra_rustica")
+	_soporte_ht(0,-7,2.68,Vector3(15,0.32,0.75),"bronce")
+	_soporte_ht(0,-4,1.5,Vector3(0.36,3,0.36),"bronce")
+	marca("ht_llave","ht_llave","herramientas","Retirar la llave",0,-3,"La llave está cubierta de escarcha.")
+	inscripcion("tablilla", 3, 2, "Riego de Medianoche", "Cerrar antes del alba. Las estrellas no saben nadar.")
+	manada("ht_regadera_noche", ["regadera_noche"], 1, -6, 7, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	zona_mision("ht_riego", "Riego de Medianoche", 17)
+
+func ht_hilo() -> void:
+	giro = 0.0
+	for i in 5:
+		_soporte_ht(i*3-6,-6,3+i*0.43,Vector3(0.08,6+i*0.86,0.08),"cuero")
+		var at := _en(i*3-6,-6)
+		var cometa := kit.box(Vector3(1.7,1.7,0.16),"tela")
+		cometa.rotation.z = PI/4
+		kit.add(root,cometa,at.x,at.y,0,6+i*0.86,"Barrilete")
+	marca("ht_viento","ht_viento","herramientas","Soltar el hilo",0,-4,"La cola del barrilete se estira hacia el granero.")
+	inscripcion("tablilla", 3, 2, "Loma de los Barriletes", "Para saber dónde llueve mañana, cortá el hilo hoy.")
+	manada("ht_azadon_fugitivo", ["azadon_fugitivo"], 1, -6, 7, 3)
+	manada("ht_barrilete_nimbo", ["barrilete_nimbo"], 1, 7, 5, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	zona_mision("ht_hilo", "Loma de los Barriletes", 17)

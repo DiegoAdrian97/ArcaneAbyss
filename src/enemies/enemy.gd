@@ -10,6 +10,7 @@ const VIDRIERA := preload("res://src/enemies/vidriera_attacks.gd")
 const ASTILLERO := preload("res://src/enemies/astillero/maniobras.gd")
 const SALINAS := preload("res://src/enemies/salinas/mareas.gd")
 const TEATRO := preload("res://src/enemies/teatro/focos.gd")
+const HUERTA := preload("res://src/enemies/huerta/circuito.gd")
 const POSTAL := preload("res://src/enemies/eco/ataques_postales.gd")
 const CALCINADA := preload("res://src/enemies/calcinada_attacks.gd")
 const ALUD := preload("res://src/enemies/alud_attacks.gd")
@@ -884,6 +885,8 @@ func _make_telegraph(a: Dictionary, col: Color, w: float) -> Telegraph:
 			return SALINAS.telegraph(self, a, to, col, w)
 		&"foco":
 			return TEATRO.telegraph(self, a, to, col, w)
+		&"circuito":
+			return HUERTA.telegraph(self, a, to, col, w)
 		&"postal":
 			return POSTAL.telegraph(self, a, to, col, w)
 		&"calcinada":

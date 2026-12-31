@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/huerta/fruto.gd" id="1"]
+
+[node name="veleta_loca" type="Node3D"]
+script = ExtResource("1")
+especie = &"veleta_loca"
+altura = 1.06
+pulso = 2.02
+injertos = Array[Dictionary]([
+{"padre":"fruto", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.081, 1.86, 0.081], "mat":"cobre"},
+{"padre":"fruto", "pos":Vector3(0.000,0.280,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[1.68, 0.09, 0.091], "mat":"raiz"},
+{"padre":"fruto", "pos":Vector3(0.000,0.450,0.000), "rot":Vector3(0,0,0), "forma":"prisma", "tam":[0.89, 0.73, 0.12], "mat":"calabaza"},
+{"padre":"oeste", "pos":Vector3(-0.660,0.330,0.000), "rot":Vector3(0,0,90), "forma":"prisma", "tam":[0.55, 0.57, 0.09], "mat":"cobre"},
+{"padre":"este", "pos":Vector3(0.660,0.330,0.000), "rot":Vector3(0,0,-90), "forma":"prisma", "tam":[0.55, 0.57, 0.09], "mat":"cobre"},
+{"padre":"fruto", "pos":Vector3(0.000,-0.350,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.22], "mat":"luz"},
+{"padre":"fruto", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"jugo"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.06, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.06, 0)

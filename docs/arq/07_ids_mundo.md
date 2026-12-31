@@ -300,3 +300,23 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 | `ts_platea` | zona | (-194,1747) | Platea de las Viudas · platea_dentada, monoculo_iris, boletero_cobre |
 | `ts_ensayo` | zona | (-104,1743) | Sala de Ensayo · libreto_suelto |
 | `ts_humo` | zona | (-44,1720) | Camerino de Humo · escotilla_mimo, mascara_humo |
+
+## La Huerta del Trueno (Archipiélago Celestial)
+
+| ID | Tipo | (x,z) | Uso |
+|---|---|---|
+| `ht_loza` `ht_salida` `ht_cruce` `ht_uva` `ht_llave` `ht_viento` | objetivos | cultivos | aislador, compuerta, polen, parral, riego, barriletes |
+| `ht_surco` | zona | (-128,3888) | Surcos de Invierno · rabanito_rayo, espiga_granizo, lima_rodante |
+| `ht_cobre` | zona | (-88,3908) | Bosque de Pararrayos · pararrayos_tuerto, veleta_loca, poste_raices |
+| `ht_silo` | zona | (-28,3908) | Granero de las Nubes · granero_errante, espantacielo, nube_semilla |
+| `ht_flor` | zona | (-188,3968) | Cantero de Cobre · abeja_cobre, pistilo_electrico |
+| `ht_huerta` | zona | (-88,3968) | La Huerta del Trueno ·  |
+| `tula` | vecino | huerta | `ht_tula1`, `ht_tula2`, `ht_brote`, `accion_ht_brote`, `charla_ht_tula` |
+| `siro` | vecino | huerta | `ht_siro1`, `ht_siro2`, `ht_cable`, `accion_ht_cable`, `charla_ht_siro` |
+| `cora` | vecino | huerta | `ht_cora1`, `ht_cora2`, `ht_techo`, `accion_ht_techo`, `charla_ht_cora` |
+| `nela` | vecino | huerta | `ht_nela1`, `ht_nela2`, `ht_polen`, `accion_ht_polen`, `charla_ht_nela` |
+| `dante` | vecino | huerta | `ht_dante1`, `ht_dante2`, `ht_infusion`, `accion_ht_infusion`, `charla_ht_dante` |
+| `ht_tetera` | zona | (-28,3988) | Casa del Rocío · taza_tempestad, cucharon_cielo, caldera_rocio |
+| `ht_parra` | zona | (-148,4048) | Parral de los Soles · comadreja_vid, oruga_siete, racimo_ojo |
+| `ht_riego` | zona | (-108,4028) | Riego de Medianoche · regadera_noche |
+| `ht_hilo` | zona | (-48,4068) | Loma de los Barriletes · azadon_fugitivo, barrilete_nimbo |

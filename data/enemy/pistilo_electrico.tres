@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"pistilo_electrico"
+display_name = "Pistilo eléctrico"
+scene_path = "res://assets/models/chars/pistilo_electrico.tscn"
+description = "La flor se cierra si se le acerca algo de hierro."
+archetype = &"hechicero"
+base_hp = 152.0
+base_damage = 12.0
+base_xp = 70.0
+armor = 18.0
+resists = Dictionary[StringName, float]({&"electricidad": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 3.2
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ht_pistilo_de_bronce", "shape": &"circuito", "circuito": "801", "kind": &"melee", "anim": &"attack_a", "range": 3.0, "windup": 0.52, "recover": 0.71, "cooldown": 2.24, "damage_mult": 0.74, "element": &"electricidad", "knockback": 2}, {"id": &"ht_caliz_de_corriente", "shape": &"circuito", "circuito": "78012", "kind": &"distancia", "anim": &"attack_b", "range": 12.0, "windup": 0.93, "recover": 1.44, "cooldown": 9.0, "damage_mult": 0.92, "element": &"electricidad", "knockback": 2}])

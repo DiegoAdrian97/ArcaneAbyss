@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Cora", "text": "Trajiste las botas limpias. Qué envidia. Acá adentro llueve hasta en los bolsillos.", "options": [{"text": "Se abrieron las compuertas.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ht_techo", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ht_techo"}], "effects": []}, {"text": "¿Por qué encerraste la lluvia?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Cora", "text": "Cobré un saco de grano por cada tormenta que guardé. El primer año salvé al pueblo del hambre. El segundo vi desde el techo cómo se secaban las islas vecinas. No bajé a avisar.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ht_techo"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Cora", "text": "Soltá primero el barrilete que marca el viento al sudeste. En el granero del noreste pará al granero errante y al espantacielo. Abrí las dos compuertas. Esta vez llueve para todas las islas.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ht_techo"}], "effects": [{"type": "quest_start", "id": "ht_techo"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Cora", "text": "La primera gota me dio justo en el ojo. La segunda ya estaba del otro lado del canal. Mañana cruzo con los sacos que todavía les debo.", "options": [{"text": "Buen viaje.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ht_cora", "value": "interact"}]}]}])
+id = &"dlg_cora"
+display_name = "Cora"

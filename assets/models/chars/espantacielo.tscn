@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/huerta/fruto.gd" id="1"]
+
+[node name="espantacielo" type="Node3D"]
+script = ExtResource("1")
+especie = &"espantacielo"
+altura = 1.19
+pulso = 2.19
+injertos = Array[Dictionary]([
+{"padre":"fruto", "pos":Vector3(0.000,-0.150,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.12, 1.9, 0.12], "mat":"raiz"},
+{"padre":"fruto", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.44, 0.26, 0.85, 9], "mat":"ciruela"},
+{"padre":"oeste", "pos":Vector3(-0.570,0.220,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.84, 0.14, 0.14], "mat":"raiz"},
+{"padre":"este", "pos":Vector3(0.570,0.220,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.84, 0.14, 0.14], "mat":"raiz"},
+{"padre":"oeste", "pos":Vector3(-0.780,0.130,0.000), "rot":Vector3(0,0,115), "forma":"cono", "tam":[0.062, 0.008, 0.56, 8], "mat":"paja"},
+{"padre":"este", "pos":Vector3(0.780,0.130,0.000), "rot":Vector3(0,0,-115), "forma":"cono", "tam":[0.062, 0.008, 0.56, 8], "mat":"paja"},
+{"padre":"oeste", "pos":Vector3(-0.780,0.130,0.080), "rot":Vector3(0,0,107), "forma":"cono", "tam":[0.062, 0.008, 0.56, 8], "mat":"paja"},
+{"padre":"este", "pos":Vector3(0.780,0.130,0.080), "rot":Vector3(0,0,-107), "forma":"cono", "tam":[0.062, 0.008, 0.56, 8], "mat":"paja"},
+{"padre":"oeste", "pos":Vector3(-0.780,0.130,0.160), "rot":Vector3(0,0,99), "forma":"cono", "tam":[0.062, 0.008, 0.56, 8], "mat":"paja"},
+{"padre":"este", "pos":Vector3(0.780,0.130,0.160), "rot":Vector3(0,0,-99), "forma":"cono", "tam":[0.062, 0.008, 0.56, 8], "mat":"paja"},
+{"padre":"oeste", "pos":Vector3(-0.780,0.130,0.240), "rot":Vector3(0,0,91), "forma":"cono", "tam":[0.062, 0.008, 0.56, 8], "mat":"paja"},
+{"padre":"este", "pos":Vector3(0.780,0.130,0.240), "rot":Vector3(0,0,-91), "forma":"cono", "tam":[0.062, 0.008, 0.56, 8], "mat":"paja"},
+{"padre":"fruto", "pos":Vector3(0.000,0.590,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.27], "mat":"calabaza"},
+{"padre":"fruto", "pos":Vector3(0.000,0.890,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.52, 0.09, 0.34], "mat":"paja"},
+{"padre":"fruto", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"luz"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.19, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.19, 0)

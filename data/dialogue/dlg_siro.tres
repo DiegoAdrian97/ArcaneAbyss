@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Siro", "text": "Las golondrinas no se electrocutan. Hoy vi una con las dos patas chamuscadas.", "options": [{"text": "Ya bajaron los pájaros.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ht_cable", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ht_cable"}], "effects": []}, {"text": "¿Quién plantó los postes?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Siro", "text": "Desde que me caí del techo sólo trabajo a ras del piso. Les hice un bosque de postes a los pájaros para que bajaran a visitarme. Alguien conectó el último al granero.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ht_cable"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Siro", "text": "Al norte, vencé al pararrayos tuerto y aislá los dos extremos del tendido. Usá los manguitos de loza. Si escuchás llover, no corras a buscar un balde.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ht_cable"}], "effects": [{"type": "quest_start", "id": "ht_cable"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Siro", "text": "Oigo lluvia contra chapa desde adentro del silo. Cora tiene la llave del techo. Yo le prometí a mi vieja que no subía otra vez.", "options": [{"text": "Cora sabrá qué hacer.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ht_siro", "value": "interact"}]}]}])
+id = &"dlg_siro"
+display_name = "Siro"

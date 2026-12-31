@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ht_infusion_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Andá a Casa del Rocío"
+type = &"reach"
+target = &"ht_tetera"
+marker = &"ht_tetera"
+
+[sub_resource type="Resource" id="ht_infusion_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Taza de tempestad»"
+type = &"kill"
+target = &"taza_tempestad"
+marker = &"ht_tetera"
+
+[sub_resource type="Resource" id="ht_infusion_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Llená el cucharón con rocío"
+type = &"interact"
+target = &"accion_ht_infusion"
+marker = &"ht_tetera"
+
+[sub_resource type="Resource" id="ht_infusion_uva"]
+script = ExtResource("2_paso")
+id = &"uva"
+text = "Exprimí una uva del parral"
+type = &"interact"
+target = &"ht_uva"
+marker = &"ht_parra"
+
+[sub_resource type="Resource" id="ht_infusion_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Dante"
+type = &"interact"
+target = &"charla_ht_dante"
+marker = &"dante"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"dante"
+region = &"archipielago"
+level = 63
+steps = Array[ExtResource("2_paso")]([SubResource("ht_infusion_llegar"), SubResource("ht_infusion_guardia"), SubResource("ht_infusion_oficio"), SubResource("ht_infusion_uva"), SubResource("ht_infusion_volver")])
+rewards = {"xp": 16300, "resources": {"oro": 1250}}
+prerequisites = Array[StringName]([])
+id = &"ht_infusion"
+display_name = "El gusto de las seis"
+description = "En la casa del rocío al este se escapó una taza con tormenta adentro. Contenela y juntá una cucharada de rocío. Endulzala con una uva del parral, al suroeste."

@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ht_polen_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Andá a Cantero de Cobre"
+type = &"reach"
+target = &"ht_flor"
+marker = &"ht_flor"
+
+[sub_resource type="Resource" id="ht_polen_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Abeja de cobre»"
+type = &"kill"
+target = &"abeja_cobre"
+marker = &"ht_flor"
+
+[sub_resource type="Resource" id="ht_polen_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Sacudí el polen sobre la flor verde"
+type = &"interact"
+target = &"accion_ht_polen"
+marker = &"ht_flor"
+
+[sub_resource type="Resource" id="ht_polen_cruce"]
+script = ExtResource("2_paso")
+id = &"cruce"
+text = "Llevá la hebra a la flor dorada"
+type = &"interact"
+target = &"ht_cruce"
+marker = &"ht_flor"
+
+[sub_resource type="Resource" id="ht_polen_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Nela"
+type = &"interact"
+target = &"charla_ht_nela"
+marker = &"nela"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"nela"
+region = &"archipielago"
+level = 62
+steps = Array[ExtResource("2_paso")]([SubResource("ht_polen_llegar"), SubResource("ht_polen_guardia"), SubResource("ht_polen_oficio"), SubResource("ht_polen_cruce"), SubResource("ht_polen_volver")])
+rewards = {"xp": 16300, "resources": {"oro": 1250}}
+prerequisites = Array[StringName]([])
+id = &"ht_polen"
+display_name = "Un jardín para dos"
+description = "En el cantero del oeste alejá a la abeja de cobre. Cruzá el polen de las dos flores. Una planta que se baste sola es todo lo que pido."

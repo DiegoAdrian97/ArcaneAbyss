@@ -103,6 +103,16 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "ts_platea", "x": -194, "z": 1747, "b": "ciudad", "r": 17, "y": 11.6},
 	{"t": "ts_ensayo", "x": -104, "z": 1743, "b": "ciudad", "r": 17, "y": 11.2},
 	{"t": "ts_humo", "x": -44, "z": 1720, "b": "ciudad", "r": 17, "y": 11.1},
+	# La Huerta del Trueno (15, 28)
+	{"t": "ht_surco", "x": -128, "z": 3888, "b": "archipielago", "r": 17, "y": 21},
+	{"t": "ht_cobre", "x": -88, "z": 3908, "b": "archipielago", "r": 17, "y": 21},
+	{"t": "ht_silo", "x": -28, "z": 3908, "b": "archipielago", "r": 17, "y": 21},
+	{"t": "ht_flor", "x": -188, "z": 3968, "b": "archipielago", "r": 17, "y": 18},
+	{"t": "ht_huerta", "x": -88, "z": 3968, "b": "archipielago", "r": 22, "y": 19},
+	{"t": "ht_tetera", "x": -28, "z": 3988, "b": "archipielago", "r": 17, "y": 22},
+	{"t": "ht_parra", "x": -148, "z": 4048, "b": "archipielago", "r": 17, "y": 18},
+	{"t": "ht_riego", "x": -108, "z": 4028, "b": "archipielago", "r": 17, "y": 22},
+	{"t": "ht_hilo", "x": -48, "z": 4068, "b": "archipielago", "r": 17, "y": 25},
 ]
 
 static var _datos: MundoData

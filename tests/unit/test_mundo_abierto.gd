@@ -279,7 +279,8 @@ func test_costra_negra() -> void:
 func _hallados(s: Node, barrio: String) -> Dictionary:
 	var found := {}
 	var sectors: Dictionary[Vector2i, bool] = {}
-	var barrios := {"teatro": ["ts_luces", "ts_poleas", "ts_escena", "ts_ropa", "ts_teatro", "ts_foso", "ts_platea", "ts_ensayo", "ts_humo"],
+	var barrios := {"huerta": ["ht_surco", "ht_cobre", "ht_silo", "ht_flor", "ht_huerta", "ht_tetera", "ht_parra", "ht_riego", "ht_hilo"],
+		"teatro": ["ts_luces", "ts_poleas", "ts_escena", "ts_ropa", "ts_teatro", "ts_foso", "ts_platea", "ts_ensayo", "ts_humo"],
 		"salinas": ["sl_eras", "sl_noria", "sl_altar", "sl_loza", "sl_salinas", "sl_dedal", "sl_escuela", "sl_coro", "sl_cuentas"],
 		"astillero": ["ai_grada", "ai_anclaje", "ai_puente", "ai_rosa", "ai_astillero", "ai_campana", "ai_velamen", "ai_osario", "ai_aduana"],
 		"alud": ["aldea_callados", "villa_enterrada", "campanario_callado", "lengua_alud", "corral_lana", "plaza_munecos", "la_cordada", "dientes_hielo", "aliento_alud"],
@@ -406,4 +407,24 @@ func test_teatro_de_las_sombras() -> void:
 	eq(maniobras.size(), 40, "planes de ataque distintos")
 	_vecinos_y_misiones(found, ["irina", "justo", "perla", "polo", "marta"],
 		[&"ts_mecha", &"ts_cuerda", &"ts_bis", &"ts_bota", &"ts_silencio"])
+	s.free()
+
+
+func test_huerta_del_trueno() -> void:
+	var s := _armar(-88, 3968)
+	var found := _hallados(s, "huerta")
+	var maniobras := {}
+	for id: StringName in [&"rabanito_rayo", &"espiga_granizo", &"lima_rodante", &"pararrayos_tuerto", &"veleta_loca",
+			&"poste_raices", &"granero_errante", &"espantacielo", &"nube_semilla", &"abeja_cobre",
+			&"pistilo_electrico", &"taza_tempestad", &"cucharon_cielo", &"caldera_rocio", &"comadreja_vid",
+			&"oruga_siete", &"racimo_ojo", &"regadera_noche", &"azadon_fugitivo", &"barrilete_nimbo"]:
+		ok(found.has(id), "falta la criatura %s" % id)
+		var ficha := Database.get_def(&"enemy", id) as EnemyDefinition
+		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "fruto propio")
+		for ataque: Dictionary in ficha.attacks:
+			eq(ataque.shape, &"circuito", "circuito de la huerta")
+			maniobras[ataque.circuito] = true
+	eq(maniobras.size(), 40, "planes de ataque distintos")
+	_vecinos_y_misiones(found, ["tula", "siro", "cora", "nela", "dante"],
+		[&"ht_brote", &"ht_cable", &"ht_techo", &"ht_polen", &"ht_infusion"])
 	s.free()

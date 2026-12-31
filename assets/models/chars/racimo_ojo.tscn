@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/huerta/fruto.gd" id="1"]
+
+[node name="racimo_ojo" type="Node3D"]
+script = ExtResource("1")
+especie = &"racimo_ojo"
+altura = 0.92
+pulso = 2.68
+injertos = Array[Dictionary]([
+{"padre":"fruto", "pos":Vector3(-0.390,0.280,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"ciruela"},
+{"padre":"fruto", "pos":Vector3(-0.390,0.280,-0.130), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.056], "mat":"luz"},
+{"padre":"fruto", "pos":Vector3(-0.130,0.280,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"ciruela"},
+{"padre":"fruto", "pos":Vector3(-0.130,0.280,-0.130), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.056], "mat":"luz"},
+{"padre":"fruto", "pos":Vector3(0.130,0.280,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"ciruela"},
+{"padre":"fruto", "pos":Vector3(0.130,0.280,-0.130), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.056], "mat":"luz"},
+{"padre":"fruto", "pos":Vector3(0.390,0.280,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"ciruela"},
+{"padre":"fruto", "pos":Vector3(0.390,0.280,-0.130), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.056], "mat":"luz"},
+{"padre":"fruto", "pos":Vector3(-0.260,0.040,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"ciruela"},
+{"padre":"fruto", "pos":Vector3(-0.260,0.040,-0.130), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.056], "mat":"luz"},
+{"padre":"fruto", "pos":Vector3(0.000,0.040,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"ciruela"},
+{"padre":"fruto", "pos":Vector3(0.000,0.040,-0.130), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.056], "mat":"luz"},
+{"padre":"fruto", "pos":Vector3(0.260,0.040,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"ciruela"},
+{"padre":"fruto", "pos":Vector3(0.260,0.040,-0.130), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.056], "mat":"luz"},
+{"padre":"fruto", "pos":Vector3(-0.130,-0.200,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"ciruela"},
+{"padre":"fruto", "pos":Vector3(-0.130,-0.200,-0.130), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.056], "mat":"luz"},
+{"padre":"fruto", "pos":Vector3(0.130,-0.200,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"ciruela"},
+{"padre":"fruto", "pos":Vector3(0.130,-0.200,-0.130), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.056], "mat":"luz"},
+{"padre":"fruto", "pos":Vector3(0.000,-0.440,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.155], "mat":"ciruela"},
+{"padre":"fruto", "pos":Vector3(0.000,-0.440,-0.130), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.056], "mat":"luz"},
+{"padre":"oeste", "pos":Vector3(-0.290,0.550,0.000), "rot":Vector3(0,0,-9), "forma":"prisma", "tam":[0.68, 0.25, 0.15], "mat":"brote"},
+{"padre":"este", "pos":Vector3(0.290,0.550,0.000), "rot":Vector3(0,0,9), "forma":"prisma", "tam":[0.68, 0.25, 0.15], "mat":"brote"},
+{"padre":"fruto", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"jugo"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.92, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.92, 0)

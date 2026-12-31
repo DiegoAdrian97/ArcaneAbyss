@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"taza_tempestad"
+display_name = "Taza de tempestad"
+scene_path = "res://assets/models/chars/taza_tempestad.tscn"
+description = "El té de verano se enfrió antes de tocar la mesa."
+archetype = &"hechicero"
+base_hp = 160.0
+base_damage = 13.0
+base_xp = 71.0
+armor = 20.0
+resists = Dictionary[StringName, float]({&"electricidad": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 3.5
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ht_sorbo_de_nube", "shape": &"circuito", "circuito": "105", "kind": &"melee", "anim": &"attack_a", "range": 3.0, "windup": 0.52, "recover": 0.71, "cooldown": 2.24, "damage_mult": 0.74, "element": &"electricidad", "knockback": 3}, {"id": &"ht_torbellino_de_te", "shape": &"circuito", "circuito": "123450", "kind": &"distancia", "anim": &"attack_b", "range": 12.0, "windup": 0.93, "recover": 1.44, "cooldown": 10.0, "damage_mult": 0.92, "element": &"electricidad", "knockback": 3}])

@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/huerta/fruto.gd" id="1"]
+
+[node name="nube_semilla" type="Node3D"]
+script = ExtResource("1")
+especie = &"nube_semilla"
+altura = 0.94
+pulso = 2.24
+injertos = Array[Dictionary]([
+{"padre":"fruto", "pos":Vector3(0.300,0.000,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.22], "mat":"nube"},
+{"padre":"fruto", "pos":Vector3(0.162,0.210,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.22], "mat":"nube"},
+{"padre":"fruto", "pos":Vector3(-0.125,0.227,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.22], "mat":"nube"},
+{"padre":"fruto", "pos":Vector3(-0.297,0.035,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.22], "mat":"nube"},
+{"padre":"fruto", "pos":Vector3(-0.196,-0.189,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.22], "mat":"nube"},
+{"padre":"fruto", "pos":Vector3(0.085,-0.240,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.22], "mat":"nube"},
+{"padre":"fruto", "pos":Vector3(0.288,-0.070,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.22], "mat":"nube"},
+{"padre":"fruto", "pos":Vector3(0.000,0.000,-0.190), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.17], "mat":"jugo"},
+{"padre":"oeste", "pos":Vector3(-0.420,-0.420,0.000), "rot":Vector3(0,0,22), "forma":"prisma", "tam":[0.16, 0.5, 0.06], "mat":"luz"},
+{"padre":"este", "pos":Vector3(0.420,-0.420,0.000), "rot":Vector3(0,0,-22), "forma":"prisma", "tam":[0.16, 0.5, 0.06], "mat":"luz"},
+{"padre":"fruto", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"jugo"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.94, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.94, 0)

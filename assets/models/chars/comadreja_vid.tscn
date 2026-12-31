@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/huerta/fruto.gd" id="1"]
+
+[node name="comadreja_vid" type="Node3D"]
+script = ExtResource("1")
+especie = &"comadreja_vid"
+altura = 0.56
+pulso = 2.57
+injertos = Array[Dictionary]([
+{"padre":"fruto", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(90,0,0), "forma":"capsula", "tam":[0.21, 1.02], "mat":"ciruela"},
+{"padre":"fruto", "pos":Vector3(0.000,0.160,-0.490), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.23], "mat":"paja"},
+{"padre":"oeste", "pos":Vector3(-0.130,0.380,-0.450), "rot":Vector3(0,0,16), "forma":"prisma", "tam":[0.16, 0.28, 0.12], "mat":"ciruela"},
+{"padre":"este", "pos":Vector3(0.130,0.380,-0.450), "rot":Vector3(0,0,-16), "forma":"prisma", "tam":[0.16, 0.28, 0.12], "mat":"ciruela"},
+{"padre":"oeste", "pos":Vector3(-0.190,-0.190,-0.280), "rot":Vector3(0,0,-7), "forma":"caja", "tam":[0.14, 0.47, 0.13], "mat":"raiz"},
+{"padre":"este", "pos":Vector3(0.190,-0.190,-0.280), "rot":Vector3(0,0,7), "forma":"caja", "tam":[0.14, 0.47, 0.13], "mat":"raiz"},
+{"padre":"oeste", "pos":Vector3(-0.190,-0.190,0.280), "rot":Vector3(0,0,-7), "forma":"caja", "tam":[0.14, 0.47, 0.13], "mat":"raiz"},
+{"padre":"este", "pos":Vector3(0.190,-0.190,0.280), "rot":Vector3(0,0,7), "forma":"caja", "tam":[0.14, 0.47, 0.13], "mat":"raiz"},
+{"padre":"fruto", "pos":Vector3(0.000,0.250,0.620), "rot":Vector3(90,0,0), "forma":"toro", "tam":[0.2574, 0.33], "mat":"brote"},
+{"padre":"fruto", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"jugo"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.56, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.56, 0)

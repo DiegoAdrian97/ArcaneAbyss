@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Nela", "text": "¿Tenés una manga amarilla? La mía se la llevaron las abejas.", "options": [{"text": "Crucé las flores.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ht_polen", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ht_polen"}], "effects": []}, {"text": "¿Para quién son las flores?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Nela", "text": "Mi hermana vive en una isla sin flores. Hace años que le mando semillas por correo, pero no hay abeja que cruce hasta allá. Se me ocurrió enseñarle a la planta a darse la mano sola.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ht_polen"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Nela", "text": "En el cantero del oeste alejá a la abeja de cobre. Cruzá el polen de las dos flores. Una planta que se baste sola es todo lo que pido.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ht_polen"}], "effects": [{"type": "quest_start", "id": "ht_polen"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Nela", "text": "¡Ya cerró el capullo! Si mandamos dos, además de bastarse se van a hacer compañía.", "options": [{"text": "Guardá dos semillas.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ht_nela", "value": "interact"}]}]}])
+id = &"dlg_nela"
+display_name = "Nela"

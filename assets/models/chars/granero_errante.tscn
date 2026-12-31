@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/huerta/fruto.gd" id="1"]
+
+[node name="granero_errante" type="Node3D"]
+script = ExtResource("1")
+especie = &"granero_errante"
+altura = 1.08
+pulso = 2.13
+injertos = Array[Dictionary]([
+{"padre":"fruto", "pos":Vector3(0.000,0.090,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.99, 0.98, 0.94], "mat":"raiz"},
+{"padre":"fruto", "pos":Vector3(0.000,0.780,0.000), "rot":Vector3(0,0,0), "forma":"prisma", "tam":[1.35, 0.54, 1.13], "mat":"paja"},
+{"padre":"oeste", "pos":Vector3(-0.320,-0.650,0.000), "rot":Vector3(0,0,-8), "forma":"caja", "tam":[0.2, 0.71, 0.44], "mat":"cobre"},
+{"padre":"este", "pos":Vector3(0.320,-0.650,0.000), "rot":Vector3(0,0,8), "forma":"caja", "tam":[0.2, 0.71, 0.44], "mat":"cobre"},
+{"padre":"fruto", "pos":Vector3(0.000,0.050,-0.500), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.52, 0.62, 0.1], "mat":"paja"},
+{"padre":"fruto", "pos":Vector3(0.000,0.070,-0.580), "rot":Vector3(0,0,-36), "forma":"caja", "tam":[0.06, 0.76, 0.08], "mat":"raiz"},
+{"padre":"fruto", "pos":Vector3(0.000,0.070,-0.580), "rot":Vector3(0,0,36), "forma":"caja", "tam":[0.06, 0.76, 0.08], "mat":"raiz"},
+{"padre":"fruto", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"jugo"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.08, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.08, 0)

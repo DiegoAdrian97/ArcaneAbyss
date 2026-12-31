@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/huerta/fruto.gd" id="1"]
+
+[node name="rabanito_rayo" type="Node3D"]
+script = ExtResource("1")
+especie = &"rabanito_rayo"
+altura = 0.84
+pulso = 1.80
+injertos = Array[Dictionary]([
+{"padre":"fruto", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.39, 0.83], "mat":"ciruela"},
+{"padre":"fruto", "pos":Vector3(0.000,-0.480,0.000), "rot":Vector3(0,0,180), "forma":"cono", "tam":[0.19, 0.008, 0.63, 8], "mat":"loza"},
+{"padre":"oeste", "pos":Vector3(-0.130,0.530,0.000), "rot":Vector3(0,0,16), "forma":"prisma", "tam":[0.24, 0.72, 0.1], "mat":"brote"},
+{"padre":"este", "pos":Vector3(0.130,0.530,0.000), "rot":Vector3(0,0,-16), "forma":"prisma", "tam":[0.24, 0.72, 0.1], "mat":"brote"},
+{"padre":"oeste", "pos":Vector3(-0.210,0.530,0.100), "rot":Vector3(0,0,30), "forma":"prisma", "tam":[0.24, 0.72, 0.1], "mat":"brote"},
+{"padre":"este", "pos":Vector3(0.210,0.530,0.100), "rot":Vector3(0,0,-30), "forma":"prisma", "tam":[0.24, 0.72, 0.1], "mat":"brote"},
+{"padre":"oeste", "pos":Vector3(-0.290,0.530,0.200), "rot":Vector3(0,0,44), "forma":"prisma", "tam":[0.24, 0.72, 0.1], "mat":"brote"},
+{"padre":"este", "pos":Vector3(0.290,0.530,0.200), "rot":Vector3(0,0,-44), "forma":"prisma", "tam":[0.24, 0.72, 0.1], "mat":"brote"},
+{"padre":"oeste", "pos":Vector3(-0.170,0.020,-0.370), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.055], "mat":"jugo"},
+{"padre":"este", "pos":Vector3(0.170,0.020,-0.370), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.055], "mat":"jugo"},
+{"padre":"fruto", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"jugo"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.84, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.84, 0)

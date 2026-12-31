@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"espantacielo"
+display_name = "Espantacielo"
+scene_path = "res://assets/models/chars/espantacielo.tscn"
+description = "Su sombrero está lleno de cielos azules arrancados a otras islas."
+archetype = &"hechicero"
+base_hp = 192.0
+base_damage = 13.0
+base_xp = 67.0
+armor = 12.0
+resists = Dictionary[StringName, float]({&"electricidad": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 3.8
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ht_manga_de_trigo", "shape": &"circuito", "circuito": "108", "kind": &"melee", "anim": &"attack_a", "range": 3.0, "windup": 0.52, "recover": 0.71, "cooldown": 2.24, "damage_mult": 0.74, "element": &"electricidad", "knockback": 2}, {"id": &"ht_temporal_cautivo", "shape": &"circuito", "circuito": "814062", "kind": &"distancia", "anim": &"attack_b", "range": 12.0, "windup": 0.93, "recover": 1.44, "cooldown": 10.0, "damage_mult": 0.92, "element": &"electricidad", "knockback": 2}])

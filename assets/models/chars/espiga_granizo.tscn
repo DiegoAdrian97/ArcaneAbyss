@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/huerta/fruto.gd" id="1"]
+
+[node name="espiga_granizo" type="Node3D"]
+script = ExtResource("1")
+especie = &"espiga_granizo"
+altura = 0.95
+pulso = 1.85
+injertos = Array[Dictionary]([
+{"padre":"fruto", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.095, 1.72, 0.096], "mat":"brote"},
+{"padre":"oeste", "pos":Vector3(-0.110,-0.080,0.000), "rot":Vector3(0,0,35), "forma":"capsula", "tam":[0.088, 0.39], "mat":"paja"},
+{"padre":"este", "pos":Vector3(0.110,-0.080,0.000), "rot":Vector3(0,0,-35), "forma":"capsula", "tam":[0.088, 0.39], "mat":"paja"},
+{"padre":"oeste", "pos":Vector3(-0.110,0.090,0.000), "rot":Vector3(0,0,35), "forma":"capsula", "tam":[0.088, 0.39], "mat":"paja"},
+{"padre":"este", "pos":Vector3(0.110,0.090,0.000), "rot":Vector3(0,0,-35), "forma":"capsula", "tam":[0.088, 0.39], "mat":"paja"},
+{"padre":"oeste", "pos":Vector3(-0.110,0.260,0.000), "rot":Vector3(0,0,35), "forma":"capsula", "tam":[0.088, 0.39], "mat":"paja"},
+{"padre":"este", "pos":Vector3(0.110,0.260,0.000), "rot":Vector3(0,0,-35), "forma":"capsula", "tam":[0.088, 0.39], "mat":"paja"},
+{"padre":"oeste", "pos":Vector3(-0.110,0.430,0.000), "rot":Vector3(0,0,35), "forma":"capsula", "tam":[0.088, 0.39], "mat":"paja"},
+{"padre":"este", "pos":Vector3(0.110,0.430,0.000), "rot":Vector3(0,0,-35), "forma":"capsula", "tam":[0.088, 0.39], "mat":"paja"},
+{"padre":"oeste", "pos":Vector3(-0.110,0.600,0.000), "rot":Vector3(0,0,35), "forma":"capsula", "tam":[0.088, 0.39], "mat":"paja"},
+{"padre":"este", "pos":Vector3(0.110,0.600,0.000), "rot":Vector3(0,0,-35), "forma":"capsula", "tam":[0.088, 0.39], "mat":"paja"},
+{"padre":"oeste", "pos":Vector3(-0.340,-0.550,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.107], "mat":"luz"},
+{"padre":"este", "pos":Vector3(0.340,-0.550,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.107], "mat":"luz"},
+{"padre":"oeste", "pos":Vector3(-0.340,-0.370,0.100), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.107], "mat":"luz"},
+{"padre":"este", "pos":Vector3(0.340,-0.370,0.100), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.107], "mat":"luz"},
+{"padre":"oeste", "pos":Vector3(-0.340,-0.190,0.200), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.107], "mat":"luz"},
+{"padre":"este", "pos":Vector3(0.340,-0.190,0.200), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.107], "mat":"luz"},
+{"padre":"fruto", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.061], "mat":"luz"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.95, -0.46)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.95, 0)
