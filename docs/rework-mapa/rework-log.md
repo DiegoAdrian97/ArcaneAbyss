@@ -28,7 +28,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sector (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | El Pozo de los Minutos | Desierto de Cristal | (30, 17) x 3584…3840, z 1024…1280 | Codex | 2026-12-31 00:38 |
-| El Mirador de las Lentes | Cordillera de Cristal | (21, 14) x 1280…1536, z 256…512 | Claude | 2026-12-31 00:27 |
+| El Mirador de las Lentes | Cordillera de Cristal | (21, 14), (22, 14), (21, 15), (22, 15): x 1280…1792, z 256…768 | Claude | 2026-12-31 00:27 |
 
 ## Hechas
 
