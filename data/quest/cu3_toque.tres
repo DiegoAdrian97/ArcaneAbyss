@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_cu3_toque_0"]
+script = ExtResource("2_paso")
+id = &"lengua"
+text = "Andá a La Lengua del Alud, al norte"
+type = &"reach"
+target = &"lengua_alud"
+marker = &"lengua_alud"
+
+[sub_resource type="Resource" id="Resource_cu3_toque_1"]
+script = ExtResource("2_paso")
+id = &"gusanos"
+text = "Echá a los gusanos que aflojan la nieve"
+type = &"kill"
+target = &"gusano_nieve"
+count = 2
+marker = &"lengua_alud"
+
+[sub_resource type="Resource" id="Resource_cu3_toque_2"]
+script = ExtResource("2_paso")
+id = &"nudos"
+text = "Desatá los tres nudos de la bufanda"
+type = &"interact"
+target = &"nudo_bufanda"
+count = 3
+marker = &"campanario_callado"
+
+[sub_resource type="Resource" id="Resource_cu3_toque_3"]
+script = ExtResource("2_paso")
+id = &"toque"
+text = "Tocá la campana. Una sola vez"
+type = &"interact"
+target = &"toque_callado"
+marker = &"campanario_callado"
+
+[sub_resource type="Resource" id="Resource_cu3_toque_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Eudosia"
+type = &"interact"
+target = &"charla_eudosia_toque"
+marker = &"eudosia"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"eudosia"
+region = &"cumbres_eternas"
+level = 44
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_cu3_toque_0"), SubResource("Resource_cu3_toque_1"), SubResource("Resource_cu3_toque_2"), SubResource("Resource_cu3_toque_3"), SubResource("Resource_cu3_toque_4")])
+rewards = {"xp": 21000, "resources": {"oro": 1300}, "items": ["cj_vela_invierno_amuleto"], "flags": {"campana_suelta": true}}
+prerequisites = Array[StringName]([&"cu2_libro"])
+id = &"cu3_toque"
+display_name = "Un solo toque"
+description = "La campana no trajo la nieve: la vio venir y avisó. Falta que Villa Callada la oiga sin salir corriendo."

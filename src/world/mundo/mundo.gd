@@ -63,6 +63,16 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "duelo_eco", "x": -2944, "z": -1819, "b": "valle", "r": 17, "y": 22.7},
 	{"t": "relevo_eco", "x": -2856, "z": -1819, "b": "valle", "r": 17, "y": 17.2},
 	{"t": "tribunal_eco", "x": -2856, "z": -2010, "b": "valle", "r": 17, "y": 27.8},
+	# Villa Callada, sector (17, 6), en las Cumbres Eternas.
+	{"t": "aldea_callados", "x": 334, "z": -1606, "b": "cumbres_eternas", "r": 26, "y": 120.9},
+	{"t": "villa_enterrada", "x": 344, "z": -1666, "b": "cumbres_eternas", "r": 18, "y": 122.6},
+	{"t": "campanario_callado", "x": 436, "z": -1570, "b": "cumbres_eternas", "r": 14, "y": 123.3},
+	{"t": "lengua_alud", "x": 348, "z": -1722, "b": "cumbres_eternas", "r": 17, "y": 125.3},
+	{"t": "corral_lana", "x": 440, "z": -1634, "b": "cumbres_eternas", "r": 15, "y": 125.4},
+	{"t": "plaza_munecos", "x": 288, "z": -1650, "b": "cumbres_eternas", "r": 13, "y": 123.3},
+	{"t": "la_cordada", "x": 495, "z": -1701, "b": "cumbres_eternas", "r": 14, "y": 139.6},
+	{"t": "dientes_hielo", "x": 408, "z": -1716, "b": "cumbres_eternas", "r": 14, "y": 127.4},
+	{"t": "aliento_alud", "x": 300, "z": -1764, "b": "cumbres_eternas", "r": 14, "y": 135.2},
 ]
 
 static var _datos: MundoData

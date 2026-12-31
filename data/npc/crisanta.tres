@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cumbres_eternas"
+dialogue = &"dlg_crisanta"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "callados_tunel"}, {"anim": "sit", "hour": 12, "point": "callados_estufa"}, {"anim": "idle", "hour": 15, "point": "callados_tunel"}, {"anim": "sit", "hour": 20, "point": "callados_fogon"}, {"anim": "sit", "hour": 22, "point": "callados_estufa"}])
+greetings = {
+1: ["¿Pisaste el techo de alguien? Fijate. Acá abajo hay nueve casas.", "Cavo de mañana. De tarde la nieve me lo devuelve todo. Vamos empatadas."],
+50: ["Encontré una taza con tu nombre. No es tuya. Igual te la quería contar."],
+"extra": [{"conditions": [{"type": "flag", "id": "campana_suelta", "value": true}], "lines": ["Desde el toque, la nieve se queda donde la dejo. Voy ganando."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.05,
+&"cara": &"juana",
+&"color": &"castano_oscuro",
+&"pelo": &"pelo_rulos",
+&"sombrero": false
+}
+id = &"crisanta"
+display_name = "Crisanta, la que cava"

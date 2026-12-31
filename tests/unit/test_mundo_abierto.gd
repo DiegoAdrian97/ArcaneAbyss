@@ -279,7 +279,8 @@ func test_costra_negra() -> void:
 func _hallados(s: Node, barrio: String) -> Dictionary:
 	var found := {}
 	var sectors: Dictionary[Vector2i, bool] = {}
-	var barrios := {"eco": ["posta_eco", "carro_eco", "torre_eco", "archivo_eco", "prensa_eco", "apiario_eco", "corral_eco", "duelo_eco", "relevo_eco", "tribunal_eco"],
+	var barrios := {"alud": ["aldea_callados", "villa_enterrada", "campanario_callado", "lengua_alud", "corral_lana", "plaza_munecos", "la_cordada", "dientes_hielo", "aliento_alud"],
+		"eco": ["posta_eco", "carro_eco", "torre_eco", "archivo_eco", "prensa_eco", "apiario_eco", "corral_eco", "duelo_eco", "relevo_eco", "tribunal_eco"],
 		"turbal": ["aldea_turberos", "cortaderos_turba", "relicario_turba", "nido_cirios", "pozo_vejigas", "zanja_anguilas", "juncal_tejedores"],
 		"vidriera": ["aldea_vidrieros", "horno_sol", "osario_cantor", "aguja_cantora", "taller_hundido", "caravana_enterrada"],
 		"costra": ["aldea_fundidores", "patio_moldes", "yunque_mayor", "colada_vieja", "fuelles_muertos", "cenizal_hondo", "escorial", "chimeneas_hollin", "boca_durmiente"]}
@@ -318,6 +319,21 @@ func _vecinos_y_misiones(found: Dictionary, vecinos: Array, misiones: Array) -> 
 				ok(found.has(step.marker), "%s/%s: marcador %s" % [q, step.id, step.marker])
 			if step.type == &"interact" and not String(step.target).begins_with("charla_"):
 				ok(found.has(step.target), "%s/%s: objetivo %s" % [q, step.id, step.target])
+
+
+## Villa Callada: cinco vecinos, cinco misiones y las veinte criaturas que bajó el alud.
+func test_alud_callado() -> void:
+	var aldea: Dictionary = Mundo.FIJOS.filter(func(p: Dictionary) -> bool: return p.t == "aldea_callados")[0]
+	var s := _armar(aldea.x, aldea.z)
+	var found := _hallados(s, "alud")
+	for id: StringName in [&"muneco_alud", &"trineo_astado", &"abrigo_vacio", &"cabra_cornisa", &"buho_nival",
+			&"yak_cencerro", &"liebre_sorda", &"erizo_carambano", &"oso_techo", &"soga_perdida",
+			&"esquiador_hondo", &"campana_muda", &"marmota_vigia", &"gusano_nieve", &"estufa_fria",
+			&"farol_errante", &"ovillo_agujas", &"copo_errante", &"ventisquero_manos", &"cucu_helado"]:
+		ok(found.has(id) and Database.get_def(&"enemy", id) != null, "falta la manada de %s" % id)
+	_vecinos_y_misiones(found, ["olegario", "eudosia", "nicanor", "etelvina", "crisanta"],
+		[&"cu1_umbrales", &"cu2_libro", &"cu3_toque", &"cus1_clavos", &"cus2_vellon"])
+	s.free()
 
 
 func test_posta_eco() -> void:

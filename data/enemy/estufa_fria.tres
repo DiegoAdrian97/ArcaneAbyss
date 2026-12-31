@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"estufa_fria"
+display_name = "Estufa fría"
+description = "Calentó cuarenta inviernos. El que la apagó no volvió, así que ahora ella sale a buscar."
+archetype = &"guardian"
+base_hp = 186.0
+base_damage = 13.0
+base_xp = 82.0
+armor = 26.0
+resists = Dictionary[StringName, float]({&"hielo": 55.0, &"fuego": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/estufa_fria.tscn"
+move_speed = 1.1
+run_speed = 2.9
+sight_range = 15.0
+sight_angle = 140.0
+hearing_range = 9.0
+attack_range = 2.8
+retreat_hp = 0.0
+poise = 78.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_guardian"
+attacks = Array[Dictionary]([{"id": &"portazo_hierro", "anim": &"attack_a", "kind": &"melee", "shape": &"alud", "fx": &"portazo", "range": 3.0, "arc": 85.0, "windup": 0.8, "recover": 0.85, "cooldown": 2.0, "damage_mult": 1.1, "element": &"fisico", "knockback": 5.0}, {"id": &"tiraje_frio", "anim": &"attack_b", "kind": &"distancia", "shape": &"alud", "fx": &"tiraje", "range": 9.0, "radius": 1.3, "windup": 1.1, "recover": 1.1, "cooldown": 9.5, "damage_mult": 0.8, "element": &"hielo", "arc": 70.0, "statuses": [{"id": &"helado", "seconds": 3.0, "potency": 40.0}]}])

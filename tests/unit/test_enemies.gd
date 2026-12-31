@@ -142,3 +142,22 @@ func test_calcinada_specials() -> void:
 			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
 			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
 	eq(usados.size(), 20, "golpes sin repetir")
+
+## Villa Callada: veinte cuerpos distintos y cuarenta golpes distintos, dos por especie.
+func test_alud_specials() -> void:
+	var usados := {}
+	for id: StringName in [&"muneco_alud", &"trineo_astado", &"abrigo_vacio", &"cabra_cornisa", &"buho_nival",
+			&"yak_cencerro", &"liebre_sorda", &"erizo_carambano", &"oso_techo", &"soga_perdida",
+			&"esquiador_hondo", &"campana_muda", &"marmota_vigia", &"gusano_nieve", &"estufa_fria",
+			&"farol_errante", &"ovillo_agujas", &"copo_errante", &"ventisquero_manos", &"cucu_helado"]:
+		var e := EnemyFactory.spawn(id, 45, Vector3.ZERO, {"parent": tree.root})
+		_nodes.append(e)
+		ok(e.model != null, "cuerpo " + id)
+		ok(e.model.find_children("*", "AnimationPlayer", true, false).size() > 0, "animado " + id)
+		var special: Array = e.def.attacks.filter(func(a: Dictionary) -> bool: return a.shape == &"alud")
+		eq(special.size(), 2, "golpes propios " + id)
+		for a: Dictionary in special:
+			usados[a.fx] = true
+			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
+			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
+	eq(usados.size(), 40, "golpes sin repetir")

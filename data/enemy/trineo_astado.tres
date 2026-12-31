@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"trineo_astado"
+display_name = "Trineo astado"
+description = "Tiró de una familia hasta la puerta. Sigue bajando la misma cuesta, sin familia y sin puerta."
+archetype = &"bestia"
+base_hp = 142.0
+base_damage = 13.0
+base_xp = 70.0
+armor = 12.0
+resists = Dictionary[StringName, float]({&"hielo": 30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/trineo_astado.tscn"
+move_speed = 2.0
+run_speed = 6.0
+sight_range = 18.0
+sight_angle = 120.0
+hearing_range = 10.0
+attack_range = 2.8
+retreat_hp = 0.0
+poise = 55.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"embestida_patin", "anim": &"attack_a", "kind": &"melee", "shape": &"alud", "fx": &"derrape", "range": 9.5, "min_range": 2.0, "windup": 0.8, "recover": 0.95, "cooldown": 3.0, "damage_mult": 1.1, "element": &"fisico", "knockback": 6.0}, {"id": &"pista_helada", "anim": &"attack_b", "kind": &"distancia", "shape": &"alud", "fx": &"pista", "range": 13.0, "radius": 1.3, "windup": 0.9, "recover": 1.0, "cooldown": 9.5, "damage_mult": 0.7, "element": &"hielo", "statuses": [{"id": &"helado", "seconds": 2.5, "potency": 30.0}]}])

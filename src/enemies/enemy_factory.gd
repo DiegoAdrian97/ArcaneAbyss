@@ -43,6 +43,9 @@ const SIZES := {
 	"fuelle": [0.55, 1.35], "imantado": [0.55, 1.8], "salamandra": [0.5, 0.9], "buitre": [0.45, 2.0], "tenazon": [0.45, 2.4],
 	"esmeril": [0.6, 1.65], "zorro": [0.4, 1.0], "tortuga": [0.9, 1.25], "carbonizado": [0.4, 1.85], "arana": [0.6, 1.1],
 	"medusa": [0.5, 1.9], "cigarra": [0.5, 1.0], "novia": [0.45, 1.95], "ciempies": [0.5, 1.1], "topo": [0.6, 0.95],
+	"muneco_alud": [0.6, 2.0], "trineo_astado": [0.75, 1.2], "abrigo_vacio": [0.4, 1.9], "cabra_cornisa": [0.5, 1.3], "buho_nival": [0.55, 1.7], "yak_cencerro": [0.8, 1.9], "liebre_sorda": [0.35, 0.9], "erizo_carambano": [0.5, 0.8], "oso_techo": [0.95, 2.6],
+	"soga_perdida": [0.45, 1.5], "esquiador_hondo": [0.45, 2.0], "campana_muda": [0.7, 2.1], "marmota_vigia": [0.35, 1.0], "gusano_nieve": [0.6, 2.2], "estufa_fria": [0.55, 1.9], "farol_errante": [0.4, 1.9],
+	"ovillo_agujas": [0.55, 1.3], "copo_errante": [0.6, 1.9], "ventisquero_manos": [0.9, 1.5], "cucu_helado": [0.5, 2.0],
 }
 const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
 

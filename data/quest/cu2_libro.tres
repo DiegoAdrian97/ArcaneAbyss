@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_cu2_libro_0"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Subí hasta La Campana con Bufanda, al este"
+type = &"reach"
+target = &"campanario_callado"
+marker = &"campanario_callado"
+
+[sub_resource type="Resource" id="Resource_cu2_libro_1"]
+script = ExtResource("2_paso")
+id = &"muda"
+text = "Hacé callar del todo a la campana muda"
+type = &"kill"
+target = &"campana_muda"
+marker = &"campanario_callado"
+
+[sub_resource type="Resource" id="Resource_cu2_libro_2"]
+script = ExtResource("2_paso")
+id = &"libro"
+text = "Buscá el libro del campanero"
+type = &"interact"
+target = &"libro_campanero"
+marker = &"campanario_callado"
+
+[sub_resource type="Resource" id="Resource_cu2_libro_3"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Llevale el libro a Eudosia"
+type = &"interact"
+target = &"charla_eudosia_libro"
+marker = &"eudosia"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"eudosia"
+region = &"cumbres_eternas"
+level = 42
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_cu2_libro_0"), SubResource("Resource_cu2_libro_1"), SubResource("Resource_cu2_libro_2"), SubResource("Resource_cu2_libro_3")])
+rewards = {"xp": 16000, "resources": {"oro": 950}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"cu1_umbrales"])
+id = &"cu2_libro"
+display_name = "La campana con bufanda"
+description = "A Eudosia le enseñaron que la campana de su abuelo tiró la montaña. El libro del campanero quedó arriba y nadie quiso leerlo."

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/alud/cuerpo_alud.gd" id="1_cuerpo"]
+
+[node name="muneco_alud" type="Node3D"]
+script = ExtResource("1_cuerpo")
+especie = &"muneco_alud"
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.5)
+
+[node name="centro" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)

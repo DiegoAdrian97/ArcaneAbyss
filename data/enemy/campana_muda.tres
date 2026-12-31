@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"campana_muda"
+display_name = "Campana muda"
+description = "La hicieron con el bronce que sobró. Donde ella pasa no se oye ni el miedo."
+archetype = &"invocador"
+base_hp = 168.0
+base_damage = 13.0
+base_xp = 84.0
+armor = 22.0
+resists = Dictionary[StringName, float]({&"hielo": 30.0, &"arcano": 20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/campana_muda.tscn"
+move_speed = 1.1
+run_speed = 2.8
+sight_range = 18.0
+sight_angle = 200.0
+hearing_range = 20.0
+attack_range = 2.8
+retreat_hp = 0.0
+poise = 70.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_invocador"
+attacks = Array[Dictionary]([{"id": &"faldon_bronce", "anim": &"attack_a", "kind": &"melee", "shape": &"alud", "fx": &"faldon", "range": 3.0, "windup": 0.9, "recover": 0.9, "cooldown": 2.2, "damage_mult": 1.05, "element": &"fisico", "knockback": 5.0}, {"id": &"hueco_silencio", "anim": &"attack_b", "kind": &"distancia", "shape": &"alud", "fx": &"silencio", "range": 13.0, "radius": 1.5, "windup": 1.2, "recover": 1.0, "cooldown": 10.0, "damage_mult": 0.9, "element": &"arcano"}])

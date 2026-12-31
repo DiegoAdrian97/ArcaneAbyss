@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cumbres_eternas"
+dialogue = &"dlg_nicanor"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "callados_sogas"}, {"anim": "sit", "hour": 12, "point": "callados_mesa"}, {"anim": "idle", "hour": 15, "point": "callados_sogas"}, {"anim": "sit", "hour": 20, "point": "callados_fogon"}, {"anim": "idle", "hour": 22, "point": "callados_sogas"}])
+greetings = {
+1: ["Una soga buena no cruje. Una mala, tampoco: se corta callada.", "Si subís, atate. Si no tenés a quién atarte, atate igual."],
+50: ["Te hice un nudo que no se me ocurre cómo desatar. Es un elogio."],
+"extra": [{"conditions": [{"type": "flag", "id": "campana_suelta", "value": true}], "lines": ["Oí la campana desde arriba. Casi me suelto a aplaudir."]}]
+}
+aspecto = {
+&"barba": &"barba_larga",
+&"canas": 0.15,
+&"cara": &"tupac",
+&"color": &"castano",
+&"pelo": &"pelo_melena",
+&"sombrero": false
+}
+id = &"nicanor"
+display_name = "Nicanor el cordelero"

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cumbres_eternas"
+dialogue = &"dlg_olegario"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "callados_mastil"}, {"anim": "sit", "hour": 11, "point": "callados_mesa"}, {"anim": "idle", "hour": 15, "point": "callados_mastil"}, {"anim": "sit", "hour": 19, "point": "callados_fogon"}, {"anim": "sit", "hour": 22, "point": "callados_mesa"}])
+greetings = {
+1: ["Más bajito. Así. Esto es Villa Callada: se entra en puntas de pie.", "El banderín verde quiere decir hola. El rojo, que corras. No hay más."],
+50: ["Ya caminás sin que cruja. Eso acá es un apellido."],
+"extra": [{"conditions": [{"type": "flag", "id": "campana_suelta", "value": true}], "lines": ["Hoy lo dije en voz alta. «Buen día.» No se cayó nada."]}]
+}
+aspecto = {
+&"barba": &"barba_larga",
+&"canas": 0.7,
+&"cara": &"ceferino",
+&"color": &"gris",
+&"pelo": &"pelo_corto",
+&"sombrero": true
+}
+id = &"olegario"
+display_name = "Olegario, el de los banderines"

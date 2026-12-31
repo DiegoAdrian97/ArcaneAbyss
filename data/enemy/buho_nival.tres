@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"buho_nival"
+display_name = "Búho nival"
+description = "No hace ruido al volar. En Villa Callada lo saludan sacándose la gorra."
+archetype = &"bestia"
+base_hp = 104.0
+base_damage = 13.0
+base_xp = 68.0
+armor = 3.0
+resists = Dictionary[StringName, float]({&"hielo": 30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/buho_nival.tscn"
+move_speed = 2.2
+run_speed = 6.0
+sight_range = 24.0
+sight_angle = 200.0
+hearing_range = 18.0
+attack_range = 2.4
+retreat_hp = 0.2
+poise = 24.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"garra_muda", "anim": &"attack_a", "kind": &"melee", "shape": &"alud", "fx": &"garras", "range": 8.0, "min_range": 2.0, "windup": 0.6, "recover": 0.9, "cooldown": 2.4, "damage_mult": 1.0, "element": &"fisico", "knockback": 1.0}, {"id": &"sombra_buho", "anim": &"attack_b", "kind": &"distancia", "shape": &"alud", "fx": &"acecho", "range": 14.0, "radius": 1.7, "windup": 1.1, "recover": 1.1, "cooldown": 10.0, "damage_mult": 1.1, "element": &"fisico"}])

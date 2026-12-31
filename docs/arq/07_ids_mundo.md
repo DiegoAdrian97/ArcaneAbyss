@@ -197,6 +197,24 @@ Lugares puestos a mano en `Mundo.FIJOS`, sector x 2560…2816, z −1536…−12
 | `leocadia` `hermogenes` `casimiro` `ignacia` `petrona` | NPC | aldea | dan `cn1`, `cn2`, `cn3`, `cns1`, `cns2` |
 | `fundidores_boca` `fundidores_yunque` `fundidores_moldes` `fundidores_fuelle` `fundidores_mesa` `fundidores_hierbas` `fundidores_puesto` `fundidores_pozo` `fundidores_fogon` | spot de rutina | aldea | |
 
+## Villa Callada (Cumbres Eternas, mundo abierto)
+Lugares puestos a mano en `Mundo.FIJOS`, sector x 256…512, z −1792…−1536. Veinte criaturas con cuerpo armado en código (`src/enemies/alud/cuerpo_alud.gd`, sobre el de la Costra Negra) y golpes `alud` (`alud_attacks.gd`), dos `fx` por especie. Las lanas teñidas de los edificios salen de los mismos materiales.
+
+| id | tipo | región / lugar | instancias y notas |
+|---|---|---|---|
+| `aldea_callados` | lugar | aldea (334,−1606) | casas de tronco con puerta de manta, mástil de hablar con banderines; fauna propia |
+| `villa_enterrada` / `umbral_alud` | zona / interact ×3 | (344,−1666) | `cu1_umbrales`: 2 `abrigo_vacio`; además `estufa_fria`, `ventisquero_manos`; `umbral_alud_1..3` |
+| `campanario_callado` / `libro_campanero` | zona / interact | (436,−1570) | `cu2_libro`: 1 `campana_muda`; además `cucu_helado` |
+| `campanario_callado` / `nudo_bufanda` `toque_callado` | interact ×3 y ×1 | (436,−1570) | `cu3_toque`; `nudo_bufanda_1..3`; flag `campana_suelta` |
+| `lengua_alud` | zona | (348,−1722) | `cu3_toque`: 2 `gusano_nieve`; además `trineo_astado`, `esquiador_hondo` |
+| `la_cordada` / `clavo_cordada` | zona / interact ×3 | (495,−1701) | `cus1_clavos`: 2 `soga_perdida`; además `cabra_cornisa`; `clavo_cordada_1..3` |
+| `corral_lana` / `vellon_yak` | zona / interact ×3 | (440,−1634) | `cus2_vellon`: 2 `yak_cencerro`; además `ovillo_agujas`; `vellon_yak_1..3` |
+| `plaza_munecos` | zona | (288,−1650) | `muneco_alud`, `liebre_sorda` |
+| `dientes_hielo` | zona | (408,−1716) | `erizo_carambano`, `copo_errante`, `buho_nival` |
+| `aliento_alud` | zona | (300,−1764) | `oso_techo`, `marmota_vigia`, `farol_errante` |
+| `olegario` `eudosia` `nicanor` `etelvina` `crisanta` | NPC | aldea | dan `cu1`, `cu2` y `cu3`, `cus1`, `cus2`; Crisanta cuenta lo del túnel |
+| `callados_mastil` `callados_mesa` `callados_fogon` `callados_casa` `callados_campanita` `callados_estufa` `callados_sogas` `callados_telar` `callados_pozo` `callados_tunel` | spot de rutina | aldea | |
+
 ## Cadenas de especialización
 36 misiones `r_<rama>_1..3` (niveles 20, 26, 32), de la especialización activa. Las da y las cierra el instructor de la clase; el cierre es un `interact` `charla_r_<rama>_<n>` que notifica su diálogo. Fuente: `tools/datos/historia/ramas/ramas.txt` (`historia.gd -- ramas`). La 3.ª da el flag `maestria_<rama>` (+50 % al premio de `FLOW`).
 Ramas (`<rama>`): `berserker` `centinela` `destripador` `alquimista_oscuro` `sombra` `maestro_de_ilusiones` `piromante` `criomante` `dominador` `gravitatorio` `curacion_y_soporte` `tanque`.

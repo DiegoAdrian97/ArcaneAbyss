@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"gusano_nieve"
+display_name = "Gusano del ventisquero"
+description = "Los túneles por donde respira la nieve los hizo él. El Aliento es el más viejo."
+archetype = &"bestia"
+base_hp = 176.0
+base_damage = 14.0
+base_xp = 80.0
+armor = 12.0
+resists = Dictionary[StringName, float]({&"hielo": 45.0, &"fuego": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/gusano_nieve.tscn"
+move_speed = 1.3
+run_speed = 4.0
+sight_range = 14.0
+sight_angle = 360.0
+hearing_range = 20.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 64.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"bocado_ventisquero", "anim": &"attack_a", "kind": &"melee", "shape": &"alud", "fx": &"bocado", "range": 7.5, "min_range": 2.0, "windup": 0.75, "recover": 0.95, "cooldown": 2.6, "damage_mult": 1.1, "element": &"fisico", "knockback": 3.0}, {"id": &"mandibula_nieve", "anim": &"attack_b", "kind": &"distancia", "shape": &"alud", "fx": &"mandibula", "range": 10.0, "radius": 1.5, "windup": 1.0, "recover": 1.1, "cooldown": 9.5, "damage_mult": 1.0, "element": &"fisico", "knockback": 4.0}])

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_cus2_vellon_0"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Andá al Corral de Lana, al este"
+type = &"reach"
+target = &"corral_lana"
+marker = &"corral_lana"
+
+[sub_resource type="Resource" id="Resource_cus2_vellon_1"]
+script = ExtResource("2_paso")
+id = &"yaks"
+text = "Corré a los yaks del cencerro"
+type = &"kill"
+target = &"yak_cencerro"
+count = 2
+marker = &"corral_lana"
+
+[sub_resource type="Resource" id="Resource_cus2_vellon_2"]
+script = ExtResource("2_paso")
+id = &"vellon"
+text = "Juntá los tres vellones de los postes"
+type = &"interact"
+target = &"vellon_yak"
+count = 3
+marker = &"corral_lana"
+
+[sub_resource type="Resource" id="Resource_cus2_vellon_3"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Llevale la lana a Etelvina"
+type = &"interact"
+target = &"charla_etelvina_vellon"
+marker = &"etelvina"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"etelvina"
+region = &"cumbres_eternas"
+level = 41
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_cus2_vellon_0"), SubResource("Resource_cus2_vellon_1"), SubResource("Resource_cus2_vellon_2"), SubResource("Resource_cus2_vellon_3")])
+rewards = {"xp": 13000, "resources": {"oro": 800}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([])
+id = &"cus2_vellon"
+display_name = "Lana de bicho enojado"
+description = "Etelvina abrigó todo lo que hace ruido en el pueblo y se quedó sin lana. Los yaks no piensan colaborar."

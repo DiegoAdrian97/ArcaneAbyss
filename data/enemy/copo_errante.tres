@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"copo_errante"
+display_name = "Copo errante"
+description = "No hay dos iguales. Este sabe que es el único y no lo perdona."
+archetype = &"hechicero"
+base_hp = 106.0
+base_damage = 13.0
+base_xp = 74.0
+armor = 3.0
+resists = Dictionary[StringName, float]({&"hielo": 60.0, &"fuego": -40.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/copo_errante.tscn"
+move_speed = 1.6
+run_speed = 4.2
+sight_range = 21.0
+sight_angle = 240.0
+hearing_range = 12.0
+attack_range = 9.0
+retreat_hp = 0.0
+poise = 22.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"esquirlas_copo", "anim": &"attack_a", "kind": &"distancia", "shape": &"alud", "fx": &"cortina", "range": 12.0, "windup": 0.85, "recover": 0.75, "cooldown": 2.8, "damage_mult": 0.7, "element": &"hielo"}, {"id": &"cristal_seis", "anim": &"attack_b", "kind": &"distancia", "shape": &"alud", "fx": &"cristaliza", "range": 11.0, "radius": 1.2, "windup": 1.1, "recover": 1.0, "cooldown": 10.0, "damage_mult": 0.85, "element": &"hielo", "statuses": [{"id": &"helado", "seconds": 3.0, "potency": 35.0}]}])

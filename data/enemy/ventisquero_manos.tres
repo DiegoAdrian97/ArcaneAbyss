@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"ventisquero_manos"
+display_name = "Ventisquero con manos"
+description = "La nieve guardó las manos de los que cavaban. Todavía cavan."
+archetype = &"invocador"
+base_hp = 194.0
+base_damage = 14.0
+base_xp = 86.0
+armor = 14.0
+resists = Dictionary[StringName, float]({&"hielo": 50.0, &"fuego": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/ventisquero_manos.tscn"
+move_speed = 1.0
+run_speed = 2.6
+sight_range = 15.0
+sight_angle = 300.0
+hearing_range = 16.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 74.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_invocador"
+attacks = Array[Dictionary]([{"id": &"manotazo_hondo", "anim": &"attack_a", "kind": &"melee", "shape": &"alud", "fx": &"palma", "range": 3.4, "arc": 150.0, "windup": 0.9, "recover": 0.9, "cooldown": 2.0, "damage_mult": 1.1, "element": &"hielo", "knockback": 2.0}, {"id": &"nieve_acumulada", "anim": &"attack_b", "kind": &"distancia", "shape": &"alud", "fx": &"acumula", "range": 10.0, "radius": 1.5, "windup": 1.2, "recover": 1.1, "cooldown": 11.0, "damage_mult": 0.9, "element": &"hielo", "statuses": [{"id": &"helado", "seconds": 4.0, "potency": 45.0}]}])

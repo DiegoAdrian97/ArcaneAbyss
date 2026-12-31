@@ -1,5 +1,6 @@
 extends RefCounted
 const Spot := preload("res://src/world/build/poi_marjal_spot.gd")
+const ALUD := preload("res://src/enemies/alud/cuerpo_alud.gd") ## las lanas teñidas de Villa Callada
 const MARJAL := "res://assets/regions/marjal/models/%s.glb"
 ## Los lugares del mundo abierto. `armar` elige el constructor por el tipo que viene en data/mundo.json (mundo.py los reparte
 ## sobre suelo parejo de radio `r`). Adentro de cada uno todo va en metros desde su centro, girado con el lugar.
@@ -11,7 +12,7 @@ const GENTE := {&"valle": ["acechador", "bandolero", "bandolera", "fiera_monte",
 	&"cordillera": ["acechador_hielo", "esbirro_oseo_hielo", "guardian_hielo", "hechicero_hielo", "espectro_hielo"],
 	&"desierto_cristal": ["escarabajo_vidrio", "escarabajo_vidrio", "bandolero", "hechicero", "guardian", "vitralero", "alacran_sal",
 		"culebra_duna", "cernicalo_espejo", "soplador_hueco", "cangrejo_anfora", "diapason_eco", "basilisco_cuarzo"],
-	&"cumbres_eternas": ["quebrantahielo", "acechador_hielo", "guardian_hielo", "espectro_hielo", "hechicero_hielo"],
+	&"cumbres_eternas": ["quebrantahielo", "acechador_hielo", "guardian_hielo", "espectro_hielo", "hechicero_hielo", "cabra_cornisa", "liebre_sorda", "buho_nival"],
 	&"pantano_almas": ["jaulero", "sanguijuela_reina", "garza_hueso", "campanero_ahogado", "polilla_mortaja", "momio_turba", "cavaturba",
 		"libelula_cirio", "sapo_vejiga", "anguila_lodo", "tejedor_juncos"],
 	&"archipielago": ["velero_nubes", "velero_nubes", "espectro", "hechicero", "guardian_musgo"],
@@ -38,6 +39,8 @@ const TITULOS := {"aguja": "La Aguja", "osamenta": "Los Huesos", "oasis": "El Oj
 	"aldea_fundidores": "La Costra Negra", "yunque_mayor": "El Yunque Mayor", "patio_moldes": "El Patio de los Moldes", "colada_vieja": "La Colada Vieja",
 	"fuelles_muertos": "Los Fuelles Muertos", "cenizal_hondo": "El Cenizal Hondo", "escorial": "El Escorial", "chimeneas_hollin": "Las Chimeneas de Hollín",
 	"boca_durmiente": "La Boca del Durmiente",
+	"aldea_callados": "Villa Callada", "villa_enterrada": "La Villa de Abajo", "campanario_callado": "La Campana con Bufanda", "lengua_alud": "La Lengua del Alud",
+	"corral_lana": "El Corral de Lana", "plaza_munecos": "La Plaza de los Muñecos", "la_cordada": "La Cordada", "dientes_hielo": "Los Dientes", "aliento_alud": "El Aliento",
 	"fortin": "El Fortín", "menhires": "Las Piedras", "ruina": "Las Ruinas", "tumbas": "Las Tumbas", "cristales": "El Cristalar", "lenadores": "El Claro de los Leñadores", "arboleda": "La Arboleda"}
 const DE := ["del Alba", "de la Ceniza", "del Viento", "de los Pasos", "del Silencio", "de la Vigilia", "del Último Farol", "de los Nombres",
 	"de la Sal", "del Eco", "de Tres Lunas", "del Viajero", "de la Espera", "del Cuervo", "de la Llama Quieta", "del Vado", "de Nadie", "de Ysra", "del Norte Falso", "del Juramento"]
@@ -1734,6 +1737,428 @@ static func fauna_costra(c: Vector3) -> Fauna:
 	var at := func(wx: float, wz: float) -> Vector2: return Vector2(wx - c.x, wz - c.z)
 	f.flocks = PackedVector2Array([at.call(2600, -1372), at.call(2736, -1440), at.call(2636, -1336)])
 	return f
+
+# --- Villa Callada (Cumbres Eternas): una aldea que susurra encima del pueblo que tapó el alud ---
+
+## Paño de color sobre una pieza: lana teñida, la misma tela de los que andan por la nieve.
+func _lana(mi: MeshInstance3D, color: String) -> MeshInstance3D:
+	mi.material_override = ALUD._material(color, ALUD.LUCES, ALUD.PINTURAS, "alud_")
+	return mi
+
+## Lomo de nieve corrida: varias piedras de nieve hundidas, más altas en el medio.
+func ventisquero(dx: float, dz: float, rumbo: float, largo := 8.0, alto := 1.6) -> void:
+	var lomo := Node3D.new()
+	for i in 5:
+		var t := (i - 2) / 2.0
+		var g := (1.0 - t * t * 0.55)
+		lomo.add_child(kit.boulder(Vector3(largo * 0.42, alto * 2.0 * g, alto * 2.4 * g), "nieve", rng.randi() % 60, Vector3(t * largo * 0.4, alto * 0.05, rng.randf_range(-0.4, 0.4))), true)
+	lomo.add_child(kit.solid(Vector3(largo * 0.8, alto * 0.7, alto * 1.2), Vector3(0, 0, 0)), true)
+	var at := _en(dx, dz)
+	kit.add(root, lomo, at.x, at.y, rumbo - giro, -0.1, "Ventisquero")
+
+## Casa de Villa Callada: baja, de tronco sobre piedra, con el techo muy empinado, nieve encima y trapos en las bisagras.
+func casa_callada(dx: float, dz: float, rumbo: float, w := 6.0, d := 5.0, lana := "lana_roja") -> void:
+	var h := 2.3
+	var t := 0.5
+	var casa := Node3D.new()
+	var muro := func(size: Vector3, at: Vector3) -> void:
+		casa.add_child(kit.box(Vector3(size.x + 0.12, 0.7, size.z + 0.12), "piedra_rustica", at), true)
+		for i in 4: # troncos acostados, uno más salido que otro
+			casa.add_child(kit.box(Vector3(size.x, (size.y - 0.7) / 4.0 - 0.03, size.z + 0.08 * (i % 2)), "madera_viga", at + Vector3(0, 0.7 + i * (size.y - 0.7) / 4.0, 0)), true)
+		casa.add_child(kit.solid(size, at), true)
+	casa.add_child(kit.box(Vector3(w + 0.8, 1.3, d + 0.8), "roca_helada", Vector3(0, -1.1, 0)), true)
+	muro.call(Vector3(w, h, t), Vector3(0, 0.2, d * 0.5 - t * 0.5))
+	for s: float in [-1.0, 1.0]:
+		muro.call(Vector3(t, h, d - t * 2.0), Vector3(s * (w * 0.5 - t * 0.5), 0.2, 0))
+		muro.call(Vector3((w - 1.4) * 0.5, h, t), Vector3(s * (0.7 + (w - 1.4) * 0.25), 0.2, -d * 0.5 + t * 0.5))
+		casa.add_child(_lana(kit.box(Vector3(0.1, 0.5, t + 0.14), "tela", Vector3(s * 0.72, 1.1, -d * 0.5 + t * 0.5)), lana), true) # burletes
+	casa.add_child(kit.box(Vector3(1.9, 0.3, t + 0.2), "madera_viga", Vector3(0, h - 0.1, -d * 0.5 + t * 0.5)), true)
+	casa.add_child(_lana(kit.box(Vector3(1.36, 1.5, 0.06), "tela", Vector3(0, 0.65, -d * 0.5 + 0.1)), lana), true) # la puerta es una manta: no golpea
+	casa.add_child(kit.gable(w + 0.9, d + 1.2, 2.6, "madera_tabla", Vector3(0, h + 0.2, 0)), true)
+	casa.add_child(kit.gable(w + 1.1, d + 0.7, 2.62, "nieve", Vector3(0, h + 0.42, 0)), true)
+	casa.add_child(kit.cylinder(0.34, 0.28, 2.6, "piedra_rustica", Vector3(w * 0.28, h + 0.8, d * 0.2), 8), true)
+	casa.add_child(kit.cylinder(0.4, 0.3, 0.28, "nieve", Vector3(w * 0.28, h + 3.38, d * 0.2), 8), true)
+	var at := _en(dx, dz)
+	kit.add(root, casa, at.x, at.y, rumbo - giro, 0.0, "CasaCallada")
+	var tiro := Vector2(w * 0.28, d * 0.2).rotated(-rumbo) + Vector2(dx, dz)
+	humo(tiro.x, tiro.y, h + 3.7, 12, 0.7)
+	_sin_pasto(dx, dz, maxf(w, d) * 0.6)
+
+## Casa de la villa vieja: asoman el techo y el último metro de pared, ladeados por la nieve que empujó.
+func casa_enterrada(dx: float, dz: float, rumbo: float, w := 6.0, d := 5.0, asoma := 0.9, ladeo := 0.12) -> void:
+	var casa := Node3D.new()
+	casa.add_child(kit.box(Vector3(w, asoma + 1.6, d), "piedra_partida", Vector3(0, -1.6, 0)), true)
+	casa.add_child(kit.gable(w + 0.8, d + 1.0, 2.1, "teja", Vector3(0, asoma, 0)), true)
+	casa.add_child(kit.gable(w * 0.62, d + 0.6, 1.5, "nieve", Vector3(-w * 0.2, asoma + 0.76, 0)), true)
+	casa.add_child(kit.box(Vector3(0.9, 1.5, 0.9), "ladrillo_oscuro", Vector3(w * 0.3, asoma + 0.8, 0)), true)
+	casa.add_child(kit.solid(Vector3(w, asoma + 1.0, d), Vector3(0, -0.4, 0)), true)
+	casa.add_child(kit.solid(Vector3(w, 1.4, d * 0.4), Vector3(0, asoma + 0.6, 0)), true)
+	casa.rotation = Vector3(ladeo * 0.6, 0.0, ladeo)
+	var fuera := Node3D.new()
+	fuera.add_child(casa, true)
+	var at := _en(dx, dz)
+	kit.add(root, fuera, at.x, at.y, rumbo - giro, 0.0, "CasaEnterrada")
+	_sin_pasto(dx, dz, maxf(w, d) * 0.6)
+
+## Muñeco de nieve de verdad, de los que se quedan quietos.
+func muneco_nieve(dx: float, dz: float, rumbo: float, escala := 1.0, lana := "lana_roja") -> void:
+	var m := Node3D.new()
+	m.add_child(kit.boulder(Vector3(1.2, 1.1, 1.2), "nieve", rng.randi() % 60, Vector3(0, 0.4, 0)), true)
+	m.add_child(kit.boulder(Vector3(0.86, 0.8, 0.86), "nieve", rng.randi() % 60, Vector3(0, 1.15, 0)), true)
+	m.add_child(kit.boulder(Vector3(0.6, 0.58, 0.6), "nieve", rng.randi() % 60, Vector3(0, 1.7, 0)), true)
+	m.add_child(_lana(kit.cylinder(0.33, 0.29, 0.16, "tela", Vector3(0, 1.36, 0), 8), lana), true)
+	m.add_child(_lana(kit.box(Vector3(0.16, 0.6, 0.06), "tela", Vector3(0.16, 0.85, -0.42)), lana), true)
+	for s: float in [-1.0, 1.0]:
+		m.add_child(kit.box(Vector3(0.07, 0.07, 0.05), "obsidiana", Vector3(s * 0.11, 1.74, -0.28)), true)
+		var brazo := kit.cylinder(0.035, 0.02, 0.8, "corteza_muerta", Vector3(s * 0.32, 1.2, 0), 8)
+		brazo.rotation.z = -s * 1.0
+		m.add_child(brazo, true)
+	m.add_child(kit.solid(Vector3(0.9, 1.9, 0.9)), true)
+	m.scale = Vector3.ONE * escala
+	var at := _en(dx, dz)
+	kit.add(root, m, at.x, at.y, rumbo - giro, 0.0, "MunecoDeNieve")
+
+## Colmillo de hielo clavado en el piso, del grueso de un árbol.
+func colmillo_hielo(dx: float, dz: float, alto: float, r: float, inclina := 0.0, hacia := 0.0) -> void:
+	var c := Node3D.new()
+	var eje := Node3D.new()
+	eje.rotation.x = inclina
+	eje.add_child(kit.cylinder(r * 1.25, r * 0.8, alto * 0.45, "hielo", Vector3(0, -0.5, 0), 8), true)
+	eje.add_child(kit.cylinder(r * 0.8, 0.05, alto * 0.62, "hielo", Vector3(0, alto * 0.45 - 0.52, 0), 8), true)
+	eje.add_child(kit.solid(Vector3(r * 1.7, alto * 0.7, r * 1.7), Vector3(0, -0.4, 0)), true)
+	c.add_child(eje, true)
+	c.add_child(kit.boulder(Vector3(r * 3.4, r * 1.6, r * 3.4), "nieve", rng.randi() % 60, Vector3.ZERO), true)
+	var at := _en(dx, dz)
+	kit.add(root, c, at.x, at.y, hacia - giro, 0.0, "ColmilloDeHielo")
+
+## Campana grande en su horca de vigas; con bufanda si todavía le tienen miedo.
+func campana_abrigada(dx: float, dz: float, rumbo: float, escala := 1.0) -> void:
+	var c := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		c.add_child(kit.box(Vector3(0.5, 5.2, 0.5), "madera_viga", Vector3(s * 2.3, -0.4, 0)), true)
+		c.add_child(kit.solid(Vector3(0.6, 5.2, 0.6), Vector3(s * 2.3, -0.4, 0)), true)
+		var puntal := kit.box(Vector3(0.3, 3.4, 0.3), "madera_viga", Vector3(s * 2.3, -0.2, 1.7))
+		puntal.rotation.x = -0.5
+		c.add_child(puntal, true)
+	c.add_child(kit.box(Vector3(5.8, 0.55, 0.6), "madera_viga", Vector3(0, 4.7, 0)), true)
+	c.add_child(kit.gable(6.4, 1.8, 0.9, "nieve", Vector3(0, 5.2, 0)), true)
+	# El bronce, en cuatro anillos que se abren hacia la boca.
+	var y := 1.5
+	for q: Array in [[1.32, 1.12, 0.5], [1.12, 0.92, 0.7], [0.92, 0.78, 0.7], [0.78, 0.4, 0.55]]:
+		c.add_child(kit.cylinder(q[0], q[1], q[2], "bronce", Vector3(0, y, 0), 14), true)
+		y += float(q[2])
+	c.add_child(kit.box(Vector3(0.3, 0.9, 0.3), "hierro", Vector3(0, 3.9, 0)), true)
+	for i in 3: # la bufanda de Eudosia: tres vueltas y las puntas colgando
+		c.add_child(_lana(kit.cylinder(1.24 - i * 0.14, 1.18 - i * 0.14, 0.34, "tela", Vector3(0, 2.0 + i * 0.52, 0), 14), "lana_roja" if i % 2 == 0 else "lana_mostaza"), true)
+	for s: float in [-0.3, 0.35]:
+		c.add_child(_lana(kit.box(Vector3(0.42, 1.7, 0.08), "tela", Vector3(s, 0.5, -1.26)), "lana_roja" if s < 0.0 else "lana_mostaza"), true)
+	c.scale = Vector3.ONE * escala
+	var at := _en(dx, dz)
+	kit.add(root, c, at.x, at.y, rumbo - giro, 0.0, "CampanaAbrigada")
+
+## Soga tendida entre dos puntos, con banderines de lana colgando.
+func banderines(a: Vector3, b: Vector3, n: int) -> void:
+	var tira := Node3D.new()
+	var largo := a.distance_to(b)
+	tira.add_child(kit.box(Vector3(0.05, 0.05, largo), "paja"), true)
+	for i in n:
+		var t := (i + 0.5) / n - 0.5
+		tira.add_child(_lana(kit.box(Vector3(0.03, 0.42, 0.34), "tela", Vector3(0, -0.42, t * largo)), ["pano_verde", "lana_mostaza", "lana_roja", "lana_azul"][i % 4]), true)
+	var at := _en((a.x + b.x) * 0.5, (a.z + b.z) * 0.5)
+	tira.rotation.x = -asin((b.y - a.y) / largo)
+	var fuera := Node3D.new()
+	fuera.add_child(tira, true)
+	kit.add(root, fuera, at.x, at.y, RegionKit.face(b.x, b.z, a.x, a.z) - giro, (a.y + b.y) * 0.5, "Banderines")
+
+## Pared de roca helada, parada para el lado que se pide.
+func risco(dx: float, dz: float, rumbo: float, escala: float) -> void:
+	var at := _en(dx, dz)
+	kit.scatter("acantilado_helado", at.x, at.y, escala, fposmod(rumbo - giro, TAU), -0.6)
+
+func poste_callado(dx: float, dz: float, alto: float) -> void:
+	var poste := kit.cylinder(0.14, 0.1, alto + 0.3, "madera_viga", Vector3.ZERO, 8)
+	poste.add_child(kit.solid(Vector3(0.3, alto, 0.3)), true)
+	var at := _en(dx, dz)
+	kit.add(root, poste, at.x, at.y, 0.0, -0.3, "Poste")
+
+func aldea_callados() -> void:
+	giro = 0.0
+	# Herradura abierta al sur, de espaldas a la montaña: las puertas miran para donde se corre.
+	for q: Array in [[-17, 9, 6.0, 5.0, 1.75, "lana_azul"], [-18, -5, 6.6, 5.2, 1.35, "lana_roja"], [-9, -17, 5.6, 5.0, 0.45, "lana_mostaza"], [5, -19, 6.8, 5.4, -0.2, "pano_verde"], [17, -9, 6.0, 5.0, -1.0, "lana_roja"], [19, 6, 5.6, 4.8, -1.7, "lana_azul"]]:
+		casa_callada(q[0], q[1], q[4] + PI, q[2], q[3], q[5])
+	_sin_pasto(0, 0, 10.0)
+	# El mástil de hablar: cuatro sogas de banderines hasta los postes.
+	var palo := kit.cylinder(0.24, 0.14, 7.4, "madera_viga", Vector3.ZERO, 10)
+	palo.add_child(kit.solid(Vector3(0.5, 7.0, 0.5)), true)
+	palo.add_child(_lana(kit.box(Vector3(0.05, 0.9, 1.5), "tela", Vector3(0, 6.2, 0.8)), "pano_verde"), true)
+	var centro := _en(0, 0)
+	kit.add(root, palo, centro.x, centro.y, 0.0, -0.4, "MastilDeHablar")
+	for q: Vector2 in [Vector2(-9, -8), Vector2(9, -9), Vector2(10, 9), Vector2(-9, 10)]:
+		poste_callado(q.x, q.y, 3.4)
+		banderines(Vector3(0, 6.0, 0), Vector3(q.x, 3.0, q.y), 9)
+	# El hueco de Crisanta: la chimenea de una casa de abajo, abierta como un pozo.
+	casa_enterrada(11.0, 17.0, 0.5, 5.4, 4.6, 0.3, -0.1)
+	ventisquero(16.0, 14.0, 0.9, 6.0, 1.2)
+	pon("escalera_mano", 7.6, 14.6, 0.5, 0.8, -0.8)
+	pon("herramientas", 6.6, 16.4, 2.2)
+	# El telar de Etelvina y la lana al aire.
+	for i in 2:
+		poste_callado(-14.0, 14.0 + i * 2.2, 2.2)
+		poste_callado(-7.4, 15.4 + i * 2.2, 2.2)
+		banderines(Vector3(-14.0, 2.0, 14.0 + i * 2.2), Vector3(-7.4, 2.0, 15.4 + i * 2.2), 6)
+	for q: Vector3 in [Vector3(-14.0, 14.0, 0.7), Vector3(-7.4, 15.4, 0.6), Vector3(-10.6, 18.4, 0.9)]:
+		var vellon := kit.boulder(Vector3(1.1, 0.8, 1.0) * (q.z + 0.4), "pelaje", rng.randi() % 60)
+		var at := _en(q.x, q.y)
+		kit.add(root, _lana(vellon, "lana_cruda"), at.x, at.y, rng.randf() * TAU, 0.25, "Vellon")
+	pon("banco_carpintero", -5.6, -11.6, 0.4)
+	pon("mesa", 7.2, -3.2, 0.3)
+	pon("silla", 6.4, -1.8, PI)
+	pon("silla", 8.4, -4.6, 0.4)
+	pon("pozo", -12.0, 3.0)
+	pon("forja", 13.0, 1.4, -1.4, 0.8)
+	pon("silla", 11.0, 2.8, 0.8)
+	for q: Array in [["lena", -13.4, -11.6], ["lena", 12.6, -14.4], ["barril", 14.0, -2.8], ["caja", -14.4, -0.6], ["costal", -12.4, 12.0], ["baul", 1.6, -14.8],
+			["olla", 1.4, 9.6], ["carro", 4.4, 12.4], ["pico", 8.8, 18.6]]:
+		pon(q[0], q[1], q[2], rng.randf() * TAU)
+	fogata(-1.0, 8.0)
+	pon("silla", -2.8, 8.6, 1.2)
+	pon("silla", 0.4, 10.4, 3.4)
+	for q: Vector2 in [Vector2(-7, -9.5), Vector2(8, -13), Vector2(-13, -1), Vector2(14, 5), Vector2(-5, 17), Vector2(3, 22)]:
+		farol(q.x, q.y)
+	brillo(0, 0, 4.5, 1.0, 20.0)
+	inscripcion("tabla", 2.8, 20.0, "Lo que se dice sin voz", "Verde: hola. Amarillo: hola, pero cuidado. Azul: se necesita una mano. Rojo: corré, y corré para el costado. Si no ves ninguno, es que estamos durmiendo. Dejanos.")
+	_punto("callados_mastil", -1.6, 1.4, Vector2(0, 0))
+	_punto("callados_mesa", 6.0, -3.0, Vector2(7.2, -3.2))
+	_punto("callados_fogon", -2.4, 6.6, Vector2(-1, 8))
+	_punto("callados_casa", 2.4, -13.4, Vector2(0, 0))
+	_punto("callados_campanita", 9.6, -7.0, Vector2(20, -12))
+	_punto("callados_estufa", 11.4, 1.6, Vector2(13, 1.4))
+	_punto("callados_sogas", -5.0, -10.2, Vector2(-5.6, -11.6))
+	_punto("callados_telar", -10.0, 13.2, Vector2(-10.6, 16.0))
+	_punto("callados_pozo", -10.4, 3.4, Vector2(-12, 3))
+	_punto("callados_tunel", 7.4, 13.0, Vector2(10, 16))
+	_vecino("olegario", -1.6, 1.4)
+	_vecino("eudosia", 9.6, -7.0)
+	_vecino("nicanor", -5.0, -10.2)
+	_vecino("etelvina", -10.0, 13.2)
+	_vecino("crisanta", 7.4, 13.0)
+	# Al norte, un lomo alto que hicieron a pala: la próxima que lo intente va a tener que saltar.
+	for i in 6:
+		var a := PI * 1.12 + PI * 0.76 * i / 5.0
+		ventisquero(cos(a) * 26.0, sin(a) * 26.0, -a - PI * 0.5, 11.0, rng.randf_range(1.8, 2.8))
+	plantas(["pino_nevado_a", "pino_nevado_b", "roca_helada_a", "roca_helada_c", "pino_nevado_b"], 24, 30.0, 39.0, 0.7, 1.3)
+	descubrir(26)
+
+func villa_enterrada() -> void:
+	giro = 0.0
+	# El pueblo de antes. De unas casas quedan los techos, de otras la chimenea, y todas las puertas abren para afuera.
+	for q: Array in [[-10, -7, 0.4, 6.4, 5.0, 1.2, 0.14], [1, -10, -0.2, 5.6, 4.6, 0.5, -0.18], [11, -5, -0.9, 6.0, 5.2, 0.8, 0.1], [-12, 5, 1.3, 5.4, 4.6, 0.2, 0.22], [10, 8, 2.4, 6.2, 5.0, 1.0, -0.12]]:
+		casa_enterrada(q[0], q[1], q[2], q[3], q[4], q[5], q[6])
+	for q: Array in [[-4, -14, 0.2, 9.0, 1.8], [15, 1, 1.7, 8.0, 1.4], [-15, -1, 1.4, 8.0, 1.6], [0, 14, -0.1, 7.0, 1.0]]:
+		ventisquero(q[0], q[1], q[2], q[3], q[4])
+	pon("cama", -3.4, 5.4, 0.7, 1.0, -0.2)
+	pon("mesa", 3.0, 3.4, 0.3)
+	pon("silla", 3.0, 4.8, 3.3)
+	pon("silla", 4.4, 2.8, -1.2)
+	pon("olla", 3.0, 3.4, 0.0, 0.6, 0.86)
+	pon("baul", -6.0, 9.6, 2.2)
+	pon("rueda", 6.6, -12.0, 1.0, 1.1, -0.2)
+	pon("estanteria", -6.8, -1.6, 1.9, 0.9, -0.5).rotation.z = 0.16
+	marca("umbral_alud_1", "umbral_alud", "faro", "Encender el brasero del umbral", -6.2, -4.4, "La madera está seca. Alguien la dejó lista esa noche.")
+	marca("umbral_alud_2", "umbral_alud", "faro", "Encender el brasero del umbral", 7.2, -2.4, "Adentro, algo que golpeaba deja de golpear.")
+	marca("umbral_alud_3", "umbral_alud", "faro", "Encender el brasero del umbral", 6.0, 5.6, "La luz llega hasta la mesa. Ahí se queda, como si la esperaran.")
+	manada("alud_abrigos", ["abrigo_vacio"], 3, -1.0, 0.0, 7.0)
+	manada("alud_estufas", ["estufa_fria"], 2, -9.0, 10.0, 5.0)
+	manada("alud_ventisqueros", ["ventisquero_manos"], 2, 12.0, -12.0, 5.0)
+	inscripcion("lapida", -1.6, 9.4, "Escrito con carbón en una puerta", "Suena la campana. Salimos todos por acá. El perro primero.")
+	brillo(0, 0, 3.0, 0.9, 16.0, Color("7fb4e8"))
+	recurso("madera", -13.4, 10.0)
+	cofre(premio(2), 1.0, -5.6, 0.1)
+	zona_mision("villa_enterrada", "La Villa de Abajo", 18.0)
+
+func campanario_callado() -> void:
+	giro = 0.0
+	# Bajaron la campana de la torre rota y la colgaron acá, a la altura de los brazos, para poder abrigarla.
+	campana_abrigada(0.0, -2.0, 0.15)
+	pon("torre", -7.6, -7.0, 0.5, 0.75, -0.4)
+	pon("muro_b", 7.0, -7.6, -0.4, 0.9)
+	pon("escombros", -3.6, -8.4, 1.2)
+	pon("escalinata", 0.0, 6.4, 0.0, 0.7)
+	pon("mesa", 6.4, 2.0, -0.7)
+	pon("velas", 6.4, 2.0, 0.0, 0.8, 0.86)
+	pon("silla", 5.4, 3.2, 2.4)
+	for i in 7: # lo que no entró en la campana: ovillos
+		var ovillo := kit.boulder(Vector3.ONE * rng.randf_range(0.4, 0.8), "pelaje", i)
+		var at := _en(-4.4 + rng.randf_range(-1.4, 1.4), 2.4 + rng.randf_range(-1.6, 1.6))
+		kit.add(root, _lana(ovillo, ["lana_roja", "lana_mostaza", "lana_cruda"][i % 3]), at.x, at.y, rng.randf() * TAU, 0.15, "Ovillo")
+	ventisquero(-1.0, -12.0, 0.1, 10.0, 2.2)
+	ventisquero(11.0, -2.0, 1.4, 7.0, 1.4)
+	marca("nudo_bufanda_1", "nudo_bufanda", "estandarte", "Desatar el nudo", -2.9, 0.8, "El primero es de cuando era chica. Está flojo: lo hizo llorando.")
+	marca("nudo_bufanda_2", "nudo_bufanda", "estandarte", "Desatar el nudo", 2.9, 0.6, "El segundo está apretado con las dos manos. Año de mal invierno.")
+	marca("nudo_bufanda_3", "nudo_bufanda", "estandarte", "Desatar el nudo", 1.8, -5.4, "El tercero es de esta semana. Todavía huele a jabón.")
+	marca("toque_callado_1", "toque_callado", "alarma", "Tirar de la soga, una vez", -6.4, -1.6, "La chica le avisa a la grande. La grande contesta. La montaña escucha hasta el final y no dice nada.")
+	marca("libro_campanero_1", "libro_campanero", "papeles", "Sacar el libro del campanero", 7.6, 0.2, "«Nueve y diez.» La letra tiembla. «Nueve y once.» La letra ya no tiembla.")
+	manada("alud_campanas", ["campana_muda"], 2, 1.0, 8.0, 4.0)
+	manada("alud_cucus", ["cucu_helado"], 2, -9.0, 5.0, 4.0)
+	inscripcion("lapida", 3.4, 8.6, "Baldomero, campanero", "Tocó. Que cada uno piense lo que quiera.")
+	recurso("esencia", -11.0, -2.0)
+	cofre("raro", 9.6, -9.6, -0.7)
+	zona_mision("campanario_callado", "La Campana con Bufanda", 15.0)
+
+func lengua_alud() -> void:
+	giro = 0.0
+	# Hasta acá llegó. La punta del alud quedó dura, con el pinar entero acostado adentro.
+	for i in 9:
+		var a := -2.4 + i * 0.6
+		var at := _en(cos(a) * rng.randf_range(2.0, 9.0), -4.0 + sin(a) * 7.0)
+		var bloque := kit.boulder(Vector3(4.2, 2.6, 3.6) * rng.randf_range(0.7, 1.25), "hielo_suelo" if i % 3 == 0 else "nieve", i)
+		bloque.add_child(kit.solid(Vector3(2.8, 1.5, 2.4), Vector3(0, -0.8, 0)), true)
+		kit.add(root, bloque, at.x, at.y, rng.randf() * TAU, 0.3, "BloqueDeAlud")
+	for i in 8:
+		planta("tronco_caido" if i % 4 != 3 else "tocon", rng.randf_range(-13, 13), rng.randf_range(-11, 9), rng.randf_range(0.8, 1.3), 0.1)
+	ventisquero(-9.0, 8.0, 0.5, 9.0, 1.5)
+	ventisquero(8.0, 10.0, -0.4, 9.0, 1.3)
+	pon("carro", 6.0, 5.0, 2.2, 1.0, -0.4).rotation.z = 0.5
+	pon("rueda", 3.6, 7.6, 0.6)
+	pon("cerca", -5.0, 11.0, 0.3, 1.0, -0.4)
+	manada("alud_gusanos", ["gusano_nieve"], 3, 0.0, 2.0, 7.0)
+	manada("alud_trineos", ["trineo_astado"], 2, 11.0, -6.0, 5.0)
+	manada("alud_esquiadores", ["esquiador_hondo"], 2, -11.0, -6.0, 5.0)
+	inscripcion("tabla", -2.0, 12.6, "Estaca con una fecha", "Se detuvo acá. No fue por nosotros. Se cansó.")
+	recurso("madera", 12.0, 3.0)
+	recurso("mineral", -13.0, 2.0)
+	cofre(premio(2), 2.0, -12.4, 0.0)
+	zona_mision("lengua_alud", "La Lengua del Alud", 17.0)
+
+func corral_lana() -> void:
+	giro = 0.0
+	# El corral se quedó sin puerta y sin pastor. La lana quedó en los postes, hecha nudos por el viento.
+	for i in 19:
+		if i in [4, 5, 12]:
+			continue
+		var a := TAU * i / 19.0
+		pon("cerca", cos(a) * 10.4, sin(a) * 9.2, -a - PI * 0.5 + rng.randf_range(-0.12, 0.12), 1.0, -0.1)
+	pon("cerca_puerta", cos(TAU * 4.5 / 19.0) * 11.4, sin(TAU * 4.5 / 19.0) * 10.6, 1.1).rotation.x = 1.4
+	pon("establo", 0.0, -12.8, 0.0, 0.7)
+	for q: Array in [["heno", -5.0, -5.4], ["heno", -3.2, -6.4], ["heno", 6.0, -5.0], ["olla", 3.6, 2.6], ["barril", 8.0, -8.4], ["costal", -8.4, -7.0]]:
+		pon(q[0], q[1], q[2], rng.randf() * TAU)
+	for i in 12:
+		var a := rng.randf() * TAU
+		var mata := kit.boulder(Vector3(0.7, 0.4, 0.6) * rng.randf_range(0.7, 1.5), "pelaje", i)
+		var at := _en(cos(a) * rng.randf_range(3.0, 9.6), sin(a) * rng.randf_range(3.0, 8.6))
+		kit.add(root, _lana(mata, "lana_cruda"), at.x, at.y, rng.randf() * TAU, 0.12, "MataDeLana")
+	marca("vellon_yak_1", "vellon_yak", "carga", "Juntar el vellón", -9.0, 2.4, "Tibio todavía. Se rascó hace un rato.")
+	marca("vellon_yak_2", "vellon_yak", "carga", "Juntar el vellón", 4.0, 7.4, "Pesa como un perro dormido.")
+	marca("vellon_yak_3", "vellon_yak", "carga", "Juntar el vellón", 8.6, -2.0, "Adentro hay un cencerro. Lleno de nieve, claro.")
+	manada("alud_yaks", ["yak_cencerro"], 3, 0.0, 0.0, 6.0)
+	manada("alud_ovillos", ["ovillo_agujas"], 2, -9.0, 9.0, 4.0)
+	inscripcion("tabla", 6.4, 12.0, "Tabla del pastor", "Son cuarenta y uno. Si contás cuarenta y dos, no te apures en contar de nuevo.")
+	recurso("hierba", -12.0, -3.0)
+	cofre("comun", 5.4, -11.0, PI)
+	zona_mision("corral_lana", "El Corral de Lana", 15.0)
+
+func plaza_munecos() -> void:
+	giro = 0.0
+	# Uno por cada chico del pueblo de abajo. Los hicieron en ronda; ahora todos miran para la montaña.
+	for i in 11:
+		var a := TAU * i / 11.0
+		var q := Vector2(cos(a) * (6.6 + 1.4 * (i % 3)), sin(a) * (6.0 + 1.2 * (i % 2)))
+		muneco_nieve(q.x, q.y, 0.08 * (i % 5) - 0.16, rng.randf_range(0.7, 1.15), ["lana_roja", "lana_azul", "lana_mostaza", "pano_verde"][i % 4])
+	pon("losa_redonda", 0.0, 0.0, 0.0, 1.2, -0.05)
+	planta("tocon", 0.0, 0.0, 0.8)
+	for q: Vector2 in [Vector2(-11, -5), Vector2(10, 7)]:
+		ventisquero(q.x, q.y, 0.9, 6.0, 1.1)
+	plantas(["pino_nevado_b", "roca_helada_a"], 7, 11.5, 13.0, 0.5, 0.9)
+	manada("alud_munecos", ["muneco_alud"], 3, 2.0, -3.0, 6.0)
+	manada("alud_liebres", ["liebre_sorda"], 3, -3.0, 6.0, 6.0)
+	inscripcion("tabla", 1.8, 2.8, "Papel atado con lana", "El que se va a dormir le pone la bufanda al suyo, así no se queda solo mirando.")
+	brillo(0, 0, 2.6, 0.8, 12.0)
+	cofre("comun", -8.4, 7.4, 0.8)
+	zona_mision("plaza_munecos", "La Plaza de los Muñecos", 13.0)
+
+func la_cordada() -> void:
+	giro = 0.0
+	# Una pared con clavos viejos y las sogas puestas. Las sogas se mueven más que el viento.
+	for q: Array in [[-7.0, -8.8, 0.2, 0.75], [0.4, -9.8, -0.1, 0.9], [8.0, -8.2, -0.3, 0.7]]:
+		risco(q[0], q[1], q[2], q[3])
+	for q: Array in [[Vector3(-6.0, 5.4, -5.6), Vector3(-3.0, 0.3, 1.0)], [Vector3(1.0, 6.2, -6.0), Vector3(2.4, 0.3, 2.6)], [Vector3(7.0, 5.0, -5.0), Vector3(6.6, 0.3, 3.0)], [Vector3(-6.0, 4.6, -5.6), Vector3(7.0, 4.4, -5.0)]]:
+		var a: Vector3 = q[0]
+		var b: Vector3 = q[1]
+		var at := _en(a.x, a.z)
+		var pie := _en(b.x, b.z)
+		b.y += kit.y(pie.x, pie.y) - kit.y(at.x, at.y) # la pared está en cuesta: la punta llega al piso de verdad
+		var tramo := Node3D.new()
+		var soga := kit.cylinder(0.06, 0.06, a.distance_to(b), "paja", Vector3.ZERO, 8)
+		soga.basis = Basis(Quaternion(Vector3.UP, (b - a).normalized()))
+		tramo.add_child(soga, true)
+		kit.add(root, tramo, at.x, at.y, -giro, a.y, "SogaTendida")
+	pon("tienda_lona", -8.4, 5.0, 0.8, 0.9)
+	pon("caja", -5.6, 6.8, 0.3)
+	pon("pico", -6.4, 4.0, 1.2)
+	pon("cadena", 4.6, -3.8, 0.4)
+	fogata(-4.4, 8.2)
+	for q: Vector2 in [Vector2(9.6, 6.0), Vector2(-11.0, -2.0)]:
+		ventisquero(q.x, q.y, 0.6, 6.0, 1.2)
+	marca("clavo_cordada_1", "clavo_cordada", "herramientas", "Sacar el clavo viejo", -4.6, -3.0, "Sale con un quejido. La soga más cercana se afloja y baja la cabeza.")
+	marca("clavo_cordada_2", "clavo_cordada", "herramientas", "Sacar el clavo viejo", 1.6, -4.0, "Tiene una N grabada. Y otra letra que alguien raspó.")
+	marca("clavo_cordada_3", "clavo_cordada", "herramientas", "Sacar el clavo viejo", 7.0, -2.2, "El último. Arriba, muy arriba, algo se suelta y no cae.")
+	manada("alud_sogas", ["soga_perdida"], 3, 1.0, 2.0, 6.0)
+	manada("alud_cabras", ["cabra_cornisa"], 3, 9.0, -1.0, 5.0)
+	inscripcion("lapida", -1.4, 6.6, "Cuatro nombres y un espacio", "El quinto está vivo. No le guarden el lugar.")
+	recurso("mineral", -10.6, -6.0)
+	cofre(premio(2), 10.0, 2.0, -1.4)
+	zona_mision("la_cordada", "La Cordada", 14.0)
+
+func dientes_hielo() -> void:
+	giro = 0.0
+	# Carámbanos caídos de punta, del alto de una casa. Suenan, y por eso nadie viene.
+	for i in 13:
+		var a := i * 2.4
+		var r := 4.0 + 2.4 * sqrt(float(i))
+		colmillo_hielo(cos(a) * r, sin(a) * r, rng.randf_range(2.6, 6.4), rng.randf_range(0.35, 0.75), rng.randf_range(0.0, 0.3), rng.randf() * TAU)
+	pon("altar_hielo", 0.0, 0.0, 0.3, 0.6)
+	plantas(["cristal_c", "roca_helada_b", "roca_helada_c"], 12, 10.0, 13.0, 0.4, 0.9)
+	brillo(0, 0, 2.4, 1.4, 14.0, Color("8fd2ff"))
+	manada("alud_erizos", ["erizo_carambano"], 3, 3.0, 3.0, 6.0)
+	manada("alud_copos", ["copo_errante"], 2, -5.0, -4.0, 5.0)
+	manada("alud_buhos", ["buho_nival"], 2, 6.0, -8.0, 5.0)
+	recurso("esencia", -4.4, 9.0)
+	recurso("mineral", 10.6, 4.0)
+	cofre(premio(2), -10.0, 1.6, 1.4)
+	zona_mision("dientes_hielo", "Los Dientes", 14.0)
+
+func aliento_alud() -> void:
+	giro = 0.0
+	# La boca por donde respira la montaña. Sale aire tibio con olor a sopa: debajo hay cocinas.
+	pon("boca_gruta", 0.0, -8.0, PI, 0.8)
+	for q: Array in [[-9.4, -8.6, 0.4, 0.7], [9.6, -8.2, -0.5, 0.65]]:
+		risco(q[0], q[1], q[2], q[3])
+	casa_enterrada(-7.4, 6.4, 1.0, 5.0, 4.4, 0.4, 0.2)
+	humo(0.0, -3.4, 0.8, 24, 2.2)
+	humo(3.0, -1.0, 0.2, 10, 1.0)
+	colmillo_hielo(-4.8, -2.4, 3.4, 0.4, 0.1, 0.6)
+	colmillo_hielo(4.9, -2.2, 2.8, 0.36, 0.12, -0.8)
+	pon("huesos", 3.8, 4.6, 1.0)
+	pon("puerta_hoja", 6.6, 7.0, 0.6, 1.0, 0.1).rotation.x = -1.4
+	planta("tocon", 1.4, 8.4)
+	ventisquero(9.6, 2.0, 1.4, 6.0, 1.2)
+	brillo(0, -7.0, 1.8, 1.4, 10.0, Color("ffcf90"))
+	manada("alud_osos", ["oso_techo"], 1, 0.0, 3.0, 4.0)
+	manada("alud_marmotas", ["marmota_vigia"], 3, 7.0, 6.0, 5.0)
+	manada("alud_faroles", ["farol_errante"], 2, -8.0, 0.0, 5.0)
+	inscripcion("tabla", 2.6, 6.2, "Cartel hecho con una tapa de olla", "Inspira: no entres. Espira: tampoco.")
+	recurso("esencia", -11.0, -2.0)
+	cofre("raro", 0.0, -9.6, 0.0)
+	zona_mision("aliento_alud", "El Aliento", 14.0)
+
+## Lo que vuela por la zona: grajos sobre la aldea y sobre la villa vieja.
+static func fauna_alud(c: Vector3) -> Fauna:
+	var f := Fauna.new()
+	f.name = "Fauna"
+	var at := func(wx: float, wz: float) -> Vector2: return Vector2(wx - c.x, wz - c.z)
+	f.flocks = PackedVector2Array([at.call(334, -1606), at.call(440, -1634), at.call(348, -1722)])
+	return f
+
 
 # --- Archipiélago Celestial ---
 

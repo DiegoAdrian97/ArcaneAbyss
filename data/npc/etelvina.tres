@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cumbres_eternas"
+dialogue = &"dlg_etelvina"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "callados_telar"}, {"anim": "idle", "hour": 11, "point": "callados_pozo"}, {"anim": "idle", "hour": 14, "point": "callados_telar"}, {"anim": "sit", "hour": 19, "point": "callados_fogon"}, {"anim": "idle", "hour": 22, "point": "callados_telar"}])
+greetings = {
+1: ["Envolvé esas botas o no des un paso más. Tengo un par de tu número.", "Todo lo que suena en este pueblo lo abrigué yo. Hasta las cucharas."],
+50: ["Te guardé la lana de adelante, la que no pica. No la guardo para cualquiera."],
+"extra": [{"conditions": [{"type": "flag", "id": "campana_suelta", "value": true}], "lines": ["Me sobran cuarenta cucharas abrigadas. ¿Querés una?"]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.3,
+&"cara": &"isela",
+&"color": &"castano",
+&"pelo": &"pelo_corona",
+&"sombrero": false
+}
+id = &"etelvina"
+display_name = "Etelvina, la de la lana"

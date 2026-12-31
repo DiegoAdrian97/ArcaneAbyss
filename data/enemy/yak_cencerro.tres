@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"yak_cencerro"
+display_name = "Yak del cencerro"
+description = "El cencerro está lleno de nieve y no suena. Él insiste."
+archetype = &"bestia"
+base_hp = 205.0
+base_damage = 14.0
+base_xp = 82.0
+armor = 16.0
+resists = Dictionary[StringName, float]({&"hielo": 40.0, &"fuego": -15.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/yak_cencerro.tscn"
+move_speed = 1.4
+run_speed = 4.6
+sight_range = 15.0
+sight_angle = 120.0
+hearing_range = 11.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 80.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"cornada_lanuda", "anim": &"attack_a", "kind": &"melee", "shape": &"alud", "fx": &"cuernos", "range": 3.2, "arc": 95.0, "windup": 0.85, "recover": 0.85, "cooldown": 2.0, "damage_mult": 1.15, "element": &"fisico", "knockback": 6.0}, {"id": &"estampida_blanca", "anim": &"attack_b", "kind": &"distancia", "shape": &"alud", "fx": &"estampida", "range": 12.0, "radius": 1.6, "windup": 1.1, "recover": 1.1, "cooldown": 10.0, "damage_mult": 0.9, "element": &"fisico", "knockback": 5.0}])

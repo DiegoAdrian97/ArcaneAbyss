@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"erizo_carambano"
+display_name = "Erizo de carámbanos"
+description = "Duerme colgado de los techos. Cuando se cae, ya es tarde para los dos."
+archetype = &"bestia"
+base_hp = 116.0
+base_damage = 12.0
+base_xp = 64.0
+armor = 18.0
+resists = Dictionary[StringName, float]({&"hielo": 50.0, &"fuego": -35.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/erizo_carambano.tscn"
+move_speed = 1.6
+run_speed = 4.2
+sight_range = 14.0
+sight_angle = 200.0
+hearing_range = 10.0
+attack_range = 2.2
+retreat_hp = 0.0
+poise = 40.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"rodada_erizo", "anim": &"attack_a", "kind": &"melee", "shape": &"alud", "fx": &"rodada", "range": 7.0, "min_range": 2.0, "windup": 0.7, "recover": 0.9, "cooldown": 2.6, "damage_mult": 0.95, "element": &"fisico", "knockback": 2.0}, {"id": &"puas_ida_vuelta", "anim": &"attack_b", "kind": &"distancia", "shape": &"alud", "fx": &"puas", "range": 9.0, "radius": 1.1, "windup": 1.0, "recover": 0.9, "cooldown": 8.5, "damage_mult": 0.7, "element": &"hielo", "statuses": [{"id": &"sangrado", "seconds": 4.0, "potency": 12.0}]}])

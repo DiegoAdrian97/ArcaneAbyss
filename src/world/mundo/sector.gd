@@ -132,6 +132,8 @@ static func armar(d: MundoData, k: Vector2i) -> Sector:
 		s.add_child(Lugares.fauna_vidriera(c))
 	elif here.any(func(p: Dictionary) -> bool: return p.t == "aldea_fundidores"):
 		s.add_child(Lugares.fauna_costra(c))
+	elif here.any(func(p: Dictionary) -> bool: return p.t == "aldea_callados"):
+		s.add_child(Lugares.fauna_alud(c))
 	elif here.any(func(p: Dictionary) -> bool: return p.t == "posta_eco"):
 		var fauna := Fauna.new()
 		fauna.name = "Fauna"
