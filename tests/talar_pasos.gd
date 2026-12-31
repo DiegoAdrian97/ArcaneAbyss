@@ -33,18 +33,20 @@ func _run() -> void:
 		if flat_dist(player.global_position, trunk) > 2.2:
 			continue # barranca: resbaló
 		var wood := GameSession.resource(&"madera")
+		var swings := [] # a qué distancia salió cada golpe y cuántos llevaba el árbol
 		for i in 3:
-			if flat_dist(player.global_position, trunk) > 2.2:
+			if flat_dist(player.global_position, trunk) > 2.0: # la espada llega a 1,9 m
 				await teleport(stand) # en la ladera se va deslizando entre golpe y golpe
 				await frames(10)
 			face(trunk + Vector3.UP * 1.3)
 			await frames(4)
+			swings.append("%.2f m/%d/%s" % [flat_dist(player.global_position, trunk), t["hits"], player.combat.action])
 			if i == 0 and done == 0:
 				check(player.interactor.target != null and String(player.interactor.target.get("prompt")).begins_with("Talar"), "el árbol muestra «Talar»")
 			await press(PlayerCommand.INTERACT if done % 2 == 0 else PlayerCommand.ATTACK)
 			await frames(45)
 		check(woods.is_felled(t), "árbol %d (%s, %s) cae %s" % [done, roundi(trunk.x), roundi(trunk.z), "con F" if done % 2 == 0 else "a espadazos"],
-			"golpes %d, a %.2f m, desnivel %.2f, escala %.2f, acción %s" % [t["hits"], flat_dist(player.global_position, trunk), player.global_position.y - trunk.y, (t["xf"] as Transform3D).basis.get_scale().x, player.combat.action])
+			"golpes %d %s, a %.2f m, desnivel %.2f, escala %.2f, acción %s" % [t["hits"], swings, flat_dist(player.global_position, trunk), player.global_position.y - trunk.y, (t["xf"] as Transform3D).basis.get_scale().x, player.combat.action])
 		cmd.yaw += PI
 		for k in 120:
 			if GameSession.resource(&"madera") > wood:
