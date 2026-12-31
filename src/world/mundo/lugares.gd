@@ -1,4 +1,6 @@
 extends RefCounted
+const Spot := preload("res://src/world/build/poi_marjal_spot.gd")
+const MARJAL := "res://assets/regions/marjal/models/%s.glb"
 ## Los lugares del mundo abierto. `armar` elige el constructor por el tipo que viene en data/mundo.json (mundo.py los reparte
 ## sobre suelo parejo de radio `r`). Adentro de cada uno todo va en metros desde su centro, girado con el lugar.
 
@@ -9,7 +11,7 @@ const GENTE := {&"valle": ["acechador", "bandolero", "bandolera", "fiera_monte",
 	&"cordillera": ["acechador_hielo", "esbirro_oseo_hielo", "guardian_hielo", "hechicero_hielo", "espectro_hielo"],
 	&"desierto_cristal": ["escarabajo_vidrio", "escarabajo_vidrio", "bandolero", "hechicero", "guardian"],
 	&"cumbres_eternas": ["quebrantahielo", "acechador_hielo", "guardian_hielo", "espectro_hielo", "hechicero_hielo"],
-	&"pantano_almas": ["anima_lodo", "anima_lodo", "espectro_pantano", "invocador_pantano", "guardian_pantano"],
+	&"pantano_almas": ["jaulero", "sanguijuela_reina", "garza_hueso", "campanero_ahogado", "polilla_mortaja"],
 	&"archipielago": ["velero_nubes", "velero_nubes", "espectro", "hechicero", "guardian_musgo"],
 	&"calcinadas": ["sabueso_magma", "sabueso_magma", "toro_ceniza", "esbirro_oseo", "hechicero"],
 	&"sumergido": ["oraculo_arrecife", "oraculo_arrecife", "espectro_pantano", "guardian_pantano", "esbirro_oseo_pantano"],
@@ -25,6 +27,8 @@ const TITULOS := {"aguja": "La Aguja", "osamenta": "Los Huesos", "oasis": "El Oj
 	"barcas": "El Varadero", "isla_flotante": "La Isla Suelta", "jardin": "El Jardín", "arco_cielo": "El Arco", "espejos": "Los Espejos", "fumarola": "La Fumarola",
 	"forja": "La Forja", "lava": "La Boca de Lava", "cupula": "La Cúpula", "columnata": "La Columnata", "naufragio": "El Naufragio", "ofrenda": "La Ofrenda",
 	"fractura": "La Fractura", "obelisco": "El Obelisco", "jaula": "La Jaula", "mirada": "La Mirada", "torre": "La Torre", "granja": "La Granja", "posta": "La Posta",
+	"aldea_barqueros": "La Aldea de los Barqueros", "muelle_barqueros": "El Muelle", "jaulas_presas": "Las Jaulas", "campanario_ahogado": "La Campana Ahogada",
+	"claro_polillas": "El Claro de las Mortajas", "orilla_garzas": "La Orilla de Hueso", "charco_sanguijuelas": "El Charco Gordo",
 	"fortin": "El Fortín", "menhires": "Las Piedras", "ruina": "Las Ruinas", "tumbas": "Las Tumbas", "cristales": "El Cristalar", "lenadores": "El Claro de los Leñadores", "arboleda": "La Arboleda"}
 const DE := ["del Alba", "de la Ceniza", "del Viento", "de los Pasos", "del Silencio", "de la Vigilia", "del Último Farol", "de los Nombres",
 	"de la Sal", "del Eco", "de Tres Lunas", "del Viajero", "de la Espera", "del Cuervo", "de la Llama Quieta", "del Vado", "de Nadie", "de Ysra", "del Norte Falso", "del Juramento"]
@@ -489,6 +493,286 @@ func ahorcados() -> void:
 	cofre(premio(2), 0, -4.4, PI)
 	gente(3, 0, 6.0, 5.0)
 	descubrir(11)
+
+
+# --- La aldea de los barqueros (sector a mano del Pantano) ---
+
+## Modelo del Marjal (pilote, tablado, bote, secadero), a una altura sobre el suelo.
+func marjal(modelo: String, dx: float, dz: float, rumbo := 0.0, medida := Vector3.ONE, dy := 0.0) -> Node3D:
+	var at := _en(dx, dz)
+	var n := (load(MARJAL % modelo) as PackedScene).instantiate() as Node3D
+	n.scale = medida
+	return kit.add(root, n, at.x, at.y, rumbo - giro, dy, modelo)
+
+## Plataforma de w × d con pilotes; `alto` es lo de arriba, sobre el suelo del centro.
+func tarima(dx: float, dz: float, w: float, d: float, alto: float) -> void:
+	var at := _en(dx, dz)
+	var top := kit.y(at.x, at.y) + alto
+	marjal("tablado", dx, dz, 0.0, Vector3(w / 4.0, 1, d / 4.0), alto)
+	kit.add(root, kit.solid(Vector3(w, 0.22, d)), at.x, at.y, -giro, alto - 0.22, "Piso")
+	for sx: float in [-0.45, 0.45]:
+		for sz: float in [-0.45, 0.45]:
+			var q := _en(dx + sx * w, dz + sz * d)
+			var h := top - kit.y(q.x, q.y) + 0.2
+			if h > 0.3:
+				marjal("pilote", dx + sx * w, dz + sz * d, 0.0, Vector3(1.4, h, 1.4), -0.3)
+
+## Casa sobre pilotes mirando al centro de la aldea, con su escalera y su farol.
+func palafito(modelo: String, dx: float, dz: float, escala: float) -> void:
+	var rumbo := atan2(dx, dz)
+	var frente := -Vector2(dx, dz).normalized()
+	tarima(dx, dz, 6.4, 6.0, 1.3)
+	pon(modelo, dx, dz, rumbo, escala, 1.35)
+	pon("escalera_mano", dx + frente.x * 3.6, dz + frente.y * 3.6, rumbo, 0.55, -0.1)
+	farol(dx + frente.x * 4.4 + frente.y * 2.0, dz + frente.y * 4.4 - frente.x * 2.0)
+
+func farol(dx: float, dz: float) -> void:
+	var at := _en(dx, dz)
+	kit.add(root, Lantern.new(), at.x, at.y, -giro, 0.0, "Farol")
+
+## Jaula de ánima colgada de un poste.
+func jaula_colgada(dx: float, dz: float, encendida := true) -> void:
+	marjal("pilote", dx, dz, 0.0, Vector3(1.3, 3.8, 1.3), -0.1)
+	marjal("pilote", dx, dz, 0.0, Vector3(0.8, 1.2, 0.8), 3.6).rotation.z = -PI * 0.5
+	pon("cadena", dx + 1.1, dz, 0.0, 0.22, 3.6)
+	pon("jaula", dx + 1.1, dz, 0.0, 1.0, 3.15)
+	if encendida:
+		brillo(dx + 1.1, dz, 2.0, 0.9, 5.0, Color("67e48a"))
+
+func inscripcion(id: String, dx: float, dz: float, titulo_: String, texto: String) -> void:
+	var at := _en(dx, dz)
+	var i := Inscription.new()
+	i.title = titulo_
+	i.text = texto
+	kit.interact(root, i, uid() + "/" + id, at.x, at.y, -giro)
+
+## Objetivo de misión: `id` es la instancia, `objetivo` lo que pide el paso.
+func marca(id: String, objetivo: String, look: String, cartel: String, dx: float, dz: float, eco := "") -> void:
+	var at := _en(dx, dz)
+	var q := Spot.new()
+	q.look = look
+	q.quest_id = StringName(objetivo)
+	q.label = cartel
+	q.echo = eco
+	kit.interact(root, q, id, at.x, at.y, -giro)
+
+## Grupo de un solo lugar con los enemigos pedidos.
+func manada(id: String, quienes: Array, n: int, dx: float, dz: float, radio := 6.0) -> void:
+	var at := _en(dx, dz)
+	kit.spawner(root, id, at.x, at.y, quienes, n, nivel.x, nivel.y, radio).elite_chance = 0.08
+
+## Zona con nombre propio: la que las misiones piden alcanzar.
+func zona_mision(id: String, titulo_: String, radio: float) -> void:
+	kit.trigger(root, id, x, z, Vector3(radio * 2.0, 14.0, radio * 2.0), titulo_)
+
+## Un vecino y los puntos de su rutina (los puntos van antes: los busca al entrar al árbol).
+func _punto(nombre_: String, dx: float, dz: float, mira := Vector2.ZERO) -> void:
+	var at := _en(dx, dz)
+	var m := Marker3D.new()
+	kit.add(root, m, at.x, at.y, RegionKit.face(dx, dz, mira.x, mira.y), 0.05, nombre_)
+	m.add_to_group(&"spots", true)
+
+func _vecino(id: String, dx: float, dz: float) -> void:
+	var at := _en(dx, dz)
+	var n := Npc.new()
+	n.npc_id = StringName(id)
+	kit.add(root, n, at.x, at.y, 0.0, 0.1, "Npc_" + id)
+
+## Sin pasto bajo lo construido.
+func _sin_pasto(dx: float, dz: float, r: float) -> void:
+	for j in range(-int(r), int(r) + 1):
+		for i in range(-int(r), int(r) + 1):
+			if i * i + j * j <= r * r:
+				var at := _en(dx + i, dz + j)
+				kit.data.grass[kit.data.index_at(at.x, at.y)] = 0
+
+func aldea_barqueros() -> void:
+	giro = 0.0
+	for q: Array in [["casa_c", 0, -19, 0.66], ["casa_a", -17, -11, 0.58], ["casa_b", 17, -11, 0.54], ["casa_c", -21, 7, 0.62], ["casa_a", 20, 7, 0.55]]:
+		palafito(q[0], q[1], q[2], q[3])
+		_sin_pasto(q[1], q[2], 4.0)
+	_sin_pasto(0, 0, 9.0)
+	fogata(0, 0)
+	fogata(-11, 15)
+	pon("olla", 1.6, -0.8)
+	pon("mesa", 5.0, 2.6, 0.4)
+	pon("silla", 5.2, 4.0, PI)
+	pon("silla", 3.4, 2.0, -1.1)
+	pon("puesto_mercado", -9.0, -3.0, PI * 0.5)
+	for q: Array in [["barril", -8.4, 0.6], ["barril", -9.4, 1.2], ["caja", -7.6, -6.0], ["caja", 9.0, -3.0], ["costal", 8.2, -4.4], ["lena", -4.6, -6.0],
+			["barril", 13.0, 3.6], ["caja", 12.4, 5.0], ["costal", -15.0, 1.6], ["lena", 9.0, 15.0]]:
+		pon(q[0], q[1], q[2], rng.randf() * TAU)
+	# Redes secándose y los botes en seco.
+	for q: Array in [[-15, 17, 0.5], [-8, 21, 0.1], [13, 18, -0.4], [17, 16, -1.0]]:
+		marjal("secadero", q[0], q[1], q[2])
+	pon("barca", 9.0, 22.0, 1.2)
+	pon("barca", -20.0, 18.0, 2.0).rotation.z = 2.9
+	for q: Vector2 in [Vector2(9, -10), Vector2(-9, -13), Vector2(11, 11)]:
+		jaula_colgada(q.x, q.y)
+	for q: Vector2 in [Vector2(-5, -9), Vector2(5, -9), Vector2(-4, 11), Vector2(4, 11), Vector2(2.5, 19), Vector2(-2.5, -25), Vector2(2.5, -31)]:
+		farol(q.x, q.y)
+	brillo(0, 0, 4.0, 1.2, 20.0, Color("ffb060"))
+	inscripcion("tabla", -4.0, -13.0, "La tabla de la aldea", "Se cruza de día. Se paga al bajar. Al que venga con jaula no se lo cruza.")
+	_punto("barqueros_fogata", -2.4, 2.2)
+	_punto("barqueros_mesa", 6.8, 1.0, Vector2(5, 2.6))
+	_punto("barqueros_redes", -9.0, 18.0, Vector2(-8, 21))
+	_punto("barqueros_muelle", 1.2, 23.0, Vector2(0, 40))
+	_punto("barqueros_jaulas", 9.5, -7.5, Vector2(10, -10))
+	_punto("barqueros_puesto", -11.2, -3.0, Vector2(0, -3))
+	_punto("barqueros_lena", -5.8, -4.0, Vector2(-4.6, -6))
+	_punto("barqueros_orilla", -13.0, 13.0, Vector2(-11, 15))
+	_vecino("anacleta", -2.4, 2.2)
+	_vecino("lucio", 1.2, 23.0)
+	_vecino("benigno", -9.0, 18.0)
+	_vecino("candelaria", 9.5, -7.5)
+	_vecino("severino", -11.2, -3.0)
+	# Monte alrededor, para que la aldea no quede en un baldío.
+	for i in 40:
+		var a := TAU * i / 40.0
+		if sin(a) > 0.75: # la bajada al muelle
+			continue
+		var r := rng.randf_range(28.0, 36.0)
+		planta(["sauce", "arbol_mangle", "pino_cipres", "arbol_muerto_b"][i % 4], cos(a) * r, sin(a) * r, rng.randf_range(0.9, 1.4), -0.15)
+	plantas(["juncos", "helecho", "hongo_c", "raiz_a"], 90, 26.0, 40.0)
+	_maleza(420)
+	descubrir(26)
+
+## Matas en todo el sector, afuera de los lugares.
+func _maleza(n: int) -> void:
+	for i in n:
+		var q := Vector2(rng.randf_range(-126, 126), rng.randf_range(-126, 126))
+		var wx: float = q.x - x + float(p.x)
+		var wz: float = q.y - z + float(p.z)
+		if Mundo.FIJOS.any(func(f: Dictionary) -> bool: return Vector2(f.x - wx, f.z - wz).length() < float(f.r)):
+			continue
+		var wet := kit.data.surface[kit.data.index_at(q.x, q.y)] == 4
+		var especie: String = "juncos" if wet else ["helecho", "hongo_b", "hongo_c", "juncos", "raiz_a", "tocon"][rng.randi() % 6]
+		kit.scatter(especie, q.x, q.y, rng.randf_range(0.8, 1.5), -1.0, -0.05)
+
+## Lo que se mueve sin pelear: ciervos, pájaros y luciérnagas del sector de la aldea.
+static func fauna(c: Vector3) -> Fauna:
+	var f := Fauna.new()
+	f.name = "Fauna"
+	var at := func(wx: float, wz: float) -> Vector2: return Vector2(wx - c.x, wz - c.z)
+	var herds: Array[Dictionary] = [{"at": at.call(-1890, 275), "kind": &"ciervo", "n": 4, "r": 8.0}, {"at": at.call(-2025, 300), "kind": &"ciervo", "n": 3, "r": 7.0}]
+	f.herds = herds
+	f.flocks = PackedVector2Array([at.call(-1975, 412), at.call(-1900, 395), at.call(-1880, 300), at.call(-1990, 330)])
+	f.damp = PackedVector2Array([at.call(-1944, 405), at.call(-1975, 425), at.call(-1910, 425), at.call(-2015, 430), at.call(-1850, 440), at.call(-1832, 372), at.call(-1900, 340)])
+	for q: Array in [[-1944, 365], [-1896, 334], [-1975, 300]]:
+		var v: Vector2 = at.call(q[0], q[1])
+		f.meadows.append(Vector3(v.x, v.y, 7.0))
+	return f
+
+func muelle_barqueros() -> void:
+	giro = 0.0
+	var agua := Mundo.datos().agua_en(p.x, p.z)
+	var top := maxf(agua, 10.4) + 0.45
+	var tramo := func(dx: float, dz: float, w: float, d: float) -> void:
+		var at := _en(dx, dz)
+		tarima(dx, dz, w, d, top - kit.y(at.x, at.y))
+	for i in 9:
+		tramo.call(0.0, -18.0 + i * 4.0, 3.2, 4.0)
+	tramo.call(-4.0, 18.0, 4.8, 4.0)
+	tramo.call(0.0, 18.0, 3.2, 4.0)
+	tramo.call(4.0, 18.0, 4.8, 4.0)
+	# Rampa desde la orilla.
+	var from := _en(0, -23.0)
+	var rise := top - kit.y(from.x, from.y)
+	var rampa := marjal("pasarela", 0.0, -21.5, -PI * 0.5, Vector3(0.78, 1, 1.2))
+	rampa.position.y = top - rise * 0.5 - root.position.y
+	rampa.rotation.z = atan2(rise, 3.0) # +X del modelo mira hacia el muelle
+	var cuesta := Node3D.new()
+	cuesta.basis = Basis.from_euler(Vector3(0, -PI * 0.5, atan2(rise, 3.0)))
+	cuesta.add_child(kit.solid(Vector3(Vector2(3.0, rise).length(), 0.2, 3.1), Vector3(0, -0.2, 0)))
+	cuesta.position = rampa.position
+	root.add_child(cuesta)
+	for q: Array in [[-3.0, 8.0, 0.1], [3.2, 2.0, -0.15], [-7.5, 17.0, 1.4], [3.4, 14.0, 0.3], [9.0, 12.0, 2.2]]:
+		var at := _en(q[0], q[1])
+		pon("barca", q[0], q[1], q[2], 1.0, maxf(agua, 10.4) - 0.1 - kit.y(at.x, at.y))
+	for q: Vector2 in [Vector2(1.9, -6.0), Vector2(-1.9, 8.0), Vector2(5.8, 19.4)]:
+		var at := _en(q.x, q.y)
+		var base := top - kit.y(at.x, at.y)
+		marjal("pilote", q.x, q.y, 0.0, Vector3(1.0, 2.2, 1.0), base)
+		pon("velas", q.x, q.y, 0.0, 0.8, base + 2.2)
+		brillo(q.x, q.y, base + 2.6, 1.4, 9.0, Color("ffb060"))
+	plantas(["juncos"], 40, 7.0, 20.0)
+	plantas(["nenufar"], 14, 6.0, 18.0)
+	zona_mision("muelle_barqueros", "El Muelle", 14.0)
+
+## Donde alguien guarda ánimas: la tienda, las jaulas y su cuaderno.
+func jaulas_presas() -> void:
+	giro = 0.0
+	pon("tienda_lona", -6.0, -5.0, 0.7)
+	fogata(1.0, -2.0)
+	for q: Vector2 in [Vector2(6, -6), Vector2(8, 2), Vector2(2, 8), Vector2(-7, 5)]:
+		jaula_colgada(q.x, q.y)
+	pon("jaula_circular", -1.0, 4.0, 0.3, 0.7)
+	pon("carro", -8.0, -0.6, 1.2)
+	marca("jaula_anima_1", "jaula_anima", "luz", "Abrir la jaula", 6.8, -4.2, "«¿Ya cruzamos? Yo pagué.»")
+	marca("jaula_anima_2", "jaula_anima", "luz", "Abrir la jaula", 7.4, 4.0, "«Me llamaba de otra manera. No me la acuerdo.»")
+	marca("jaula_anima_3", "jaula_anima", "luz", "Abrir la jaula", -5.6, 6.4, "«No me sueltes todavía. Allá no hay nada abierto.»")
+	marca("cuaderno_jaulero", "cuaderno_jaulero", "papeles", "Tomar el cuaderno", -3.8, -3.0)
+	manada("aldea_jauleros", ["jaulero"], 3, 0.0, 2.0, 7.0)
+	cofre("raro", -8.4, -7.4, 0.8)
+	plantas(["arbol_muerto_c", "arbol_muerto_b"], 8, 13.0, 19.0, 0.9, 1.3)
+	zona_mision("jaulas_barqueros", "Las Jaulas", 15.0)
+
+func campanario_ahogado() -> void:
+	giro = 0.0
+	marjal("pilote", -1.4, 0.0, 0.0, Vector3(2.6, 3.4, 2.6), -0.2)
+	marjal("pilote", 1.4, 0.0, 0.0, Vector3(2.6, 3.4, 2.6), -0.2)
+	marjal("pilote", -1.7, 0.0, 0.0, Vector3(1.8, 3.4, 1.8), 3.0).rotation.z = -PI * 0.5
+	pon("campana", 0.0, 0.0, 0.0, 1.0, 0.5)
+	pon("muro_a", -2.0, -7.5)
+	pon("muro_b", 7.0, -2.0, -PI * 0.5)
+	pon("columna_caida", -6.0, 3.0, 0.9)
+	for i in 5:
+		pon(["tumba_a", "tumba_b"][i % 2], -6.0 + i * 3.0, 7.5 + (i % 2), rng.randf_range(-0.3, 0.3))
+	brillo(0, 0, 2.6, 2.4, 13.0)
+	manada("aldea_campaneros", ["campanero_ahogado"], 3, 0.0, 4.0)
+	manada("aldea_campaneros_polillas", ["campanero_ahogado", "polilla_mortaja"], 3, -10.0, -4.0, 4.0)
+	recurso("esencia", 5.0, 4.6)
+	cofre("comun", 1.0, -5.8, PI)
+	inscripcion("lapida", -4.0, -5.0, "Bajo la campana", "Tocaba para que las ánimas supieran dónde estaba la orilla. El último campanero siguió tocando bajo el agua.")
+	zona_mision("campanario_ahogado", "La Campana Ahogada", 14.0)
+
+func claro_polillas() -> void:
+	pon("arbol_ahorcado", 0, 0)
+	ronda(["velas"], 7, 4.6, 1.0, 0.4)
+	pon("calaveras", 2.6, 2.2)
+	pon("huesos", -3.0, 1.4, 0.8)
+	brillo(0, 0, 3.0, 1.8, 12.0, Color("d9f0e0"))
+	manada("aldea_polillas", ["polilla_mortaja"], 5, 0.0, 0.0, 8.0)
+	plantas(["hongo_b", "hongo_c"], 30, 3.0, 11.0, 0.9, 1.9)
+	recurso("hierba", -5.0, -4.0)
+	cofre(premio(2), 0, -5.0, PI)
+	zona_mision("claro_polillas", "El Claro de las Mortajas", 13.0)
+
+func orilla_garzas() -> void:
+	pon("barca", -3.0, 2.0, 0.8).rotation.z = 0.6
+	pon("huesos", 1.0, -1.0)
+	pon("huesos", 4.0, 3.0, 2.0)
+	pon("calaveras", -1.0, -4.0, 1.0)
+	plantas(["juncos"], 45, 3.0, 13.0, 0.9, 1.6)
+	brillo(0, 0, 1.6, 1.2, 9.0)
+	manada("aldea_garzas", ["garza_hueso"], 4, 0.0, 0.0, 8.0)
+	recurso("hierba", 5.0, -3.0)
+	recurso("madera", -6.0, -3.0)
+	zona_mision("orilla_garzas", "La Orilla de Hueso", 13.0)
+
+func charco_sanguijuelas() -> void:
+	giro = 0.0
+	marjal("secadero", -4.0, -6.0, 0.3)
+	pon("barca", 4.0, -4.0, 2.2)
+	pon("caja", -2.0, -5.0, 0.6)
+	plantas(["juncos", "nenufar"], 40, 2.0, 12.0, 0.9, 1.5)
+	brillo(0, 0, 1.4, 1.4, 10.0, Color("8fe0a0"))
+	marca("red_hundida_1", "red_hundida", "carga", "Sacar la red", -5.0, -2.0)
+	marca("red_hundida_2", "red_hundida", "carga", "Sacar la red", 2.0, 3.0)
+	marca("red_hundida_3", "red_hundida", "carga", "Sacar la red", 6.0, -7.0)
+	manada("aldea_sanguijuelas", ["sanguijuela_reina"], 3, 0.0, 0.0, 7.0)
+	recurso("esencia", -6.0, 4.0)
+	zona_mision("charco_sanguijuelas", "El Charco Gordo", 13.0)
 
 
 # --- Archipiélago Celestial ---

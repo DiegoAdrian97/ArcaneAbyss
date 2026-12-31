@@ -12,6 +12,22 @@ const LADOS := 32
 const MARGEN := 40.0
 const SOLTAR := 170.0
 const BORDE := 150.0 ## metros desde el fin del mapa donde está la pared
+## Lugares puestos a mano, además de los que reparte mundo.py (no tocan el relieve: van sobre suelo ya parejo).
+## Primer sector poblado del Pantano: la aldea de los barqueros, x -2048…-1792, z 256…512. `e` = enemigos de la guarida.
+const FIJOS: Array[Dictionary] = [
+	{"t": "aldea_barqueros", "x": -1944, "z": 385, "b": "pantano_almas", "r": 27, "y": 12.3},
+	{"t": "muelle_barqueros", "x": -1944, "z": 430, "b": "pantano_almas", "r": 17, "y": 10.6},
+	{"t": "jaulas_presas", "x": -2022, "z": 356, "b": "pantano_almas", "r": 13, "y": 13.6},
+	{"t": "campanario_ahogado", "x": -1850, "z": 295, "b": "pantano_almas", "r": 13, "y": 11.9},
+	{"t": "claro_polillas", "x": -1832, "z": 372, "b": "pantano_almas", "r": 12, "y": 11.0},
+	{"t": "orilla_garzas", "x": -1852, "z": 448, "b": "pantano_almas", "r": 12, "y": 10.7},
+	{"t": "charco_sanguijuelas", "x": -2022, "z": 436, "b": "pantano_almas", "r": 12, "y": 10.7},
+	{"t": "veta", "x": -1893, "z": 292, "b": "pantano_almas", "r": 7, "y": 12.6},
+	{"t": "menhires", "x": -1896, "z": 334, "b": "pantano_almas", "r": 9, "y": 12.3},
+	{"t": "cofre", "x": -1868, "z": 408, "b": "pantano_almas", "r": 5, "y": 10.9},
+	{"t": "tumbas", "x": -1815, "z": 325, "b": "pantano_almas", "r": 10, "y": 11.3},
+	{"t": "hongal", "x": -1822, "z": 494, "b": "pantano_almas", "r": 11, "y": 10.9},
+]
 
 static var _datos: MundoData
 static var _info: Dictionary = {}
@@ -39,6 +55,7 @@ static func datos() -> MundoData:
 static func info() -> Dictionary:
 	if _info.is_empty() and FileAccess.file_exists(INFO):
 		_info = JSON.parse_string(FileAccess.get_file_as_string(INFO))
+		_info.lugares.append_array(FIJOS)
 		for p: Dictionary in _info.lugares:
 			(_por_sector.get_or_add(clave(p.x, p.z), []) as Array).append(p)
 	return _info

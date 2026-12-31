@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_p2_cuaderno_0"]
+script = ExtResource("2_paso")
+id = &"campana"
+text = "Callá a los campaneros ahogados en la campana del este"
+type = &"kill"
+target = &"campanero_ahogado"
+count = 2
+marker = &"campanario_ahogado"
+
+[sub_resource type="Resource" id="Resource_p2_cuaderno_1"]
+script = ExtResource("2_paso")
+id = &"cuaderno"
+text = "Recogé el cuaderno en el campamento de las jaulas"
+type = &"interact"
+target = &"cuaderno_jaulero"
+marker = &"jaulas_barqueros"
+
+[sub_resource type="Resource" id="Resource_p2_cuaderno_2"]
+script = ExtResource("2_paso")
+id = &"mortajas"
+text = "Matá a las polillas mortaja del claro"
+type = &"kill"
+target = &"polilla_mortaja"
+count = 4
+marker = &"claro_polillas"
+
+[sub_resource type="Resource" id="Resource_p2_cuaderno_3"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Leéle el cuaderno a Severino en la aldea"
+type = &"interact"
+target = &"charla_severino_cuaderno"
+marker = &"severino"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"candelaria"
+region = &"pantano_almas"
+level = 52
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_p2_cuaderno_0"), SubResource("Resource_p2_cuaderno_1"), SubResource("Resource_p2_cuaderno_2"), SubResource("Resource_p2_cuaderno_3")])
+rewards = {"xp": 22000, "resources": {"oro": 1200}, "items": ["abismo"]}
+prerequisites = Array[StringName]([&"p1_animas"])
+id = &"p2_cuaderno"
+display_name = "Las dos columnas"
+description = "Candelaria lleva la cuenta de los que cruzan. El que enjaula ánimas también."

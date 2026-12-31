@@ -9,6 +9,8 @@ Un solo mapa de 8192 × 8192 m (X −4096…4096, Z −3328…4864) sin murallas
 - Valle, Ciudad, Marjal y Cordillera siguen hechas a mano en su cuadrado; lo demás se arma jugando: `Mundo` (hijo de `Continent`) pide sectores de 256 m a `Sector.armar`, en otro hilo (~0,1 s cada uno). Flora por zona: `Sector.FLORA`. Constructores de lugares: `lugares.gd` (una función por tipo). Hitos de Blender: `tools/arte/mundo.py`.
 - `World.level_root` es el pedazo que se pisa (zona a mano o sector); `GameSession.world.region`, la zona. `Continent.at` da la zona de un punto, `at_mano` solo las hechas a mano, `under` el nodo cargado. El Abismo flota a 900 m (`Continent.SKY`).
 
+Lugares a mano en el mundo abierto: `Mundo.FIJOS` (se suman a los de `mundo.json`, no tocan el relieve). Primero: la aldea de los barqueros del Pantano (x −2048…−1792, z 256…512).
+
 ## Canal de construcción
 1. `tools/mundo/terreno.py <region>` (offline, numpy/C): relieve a mano (valles, mesetas de POI, cauces, senderos por splines) + ruido + erosión hidráulica → `assets/regions/<id>/`: `altura.res`, `control_a.png control_b.png` (pesos de 8 capas), `senderos.json`, `dispersion.res` (especie, posición, rotación, escala), `mapa.png` (mapa ilustrado 1024² para la UI), `poi.json`.
 2. `src/world/build/region_builder.gd` (se corre headless): arma `scenes/regions/<id>.tscn` con mallas de terreno por trozos de 32 m con 4 LOD y faldones, HeightMapShape3D, MultiMesh de vegetación por celdas de 64 m y LOD, colisión de árboles y rocas, instancias de POI, spawners, navmesh horneada (guardada como recurso), zonas de audio. Escenas abribles y editables en el editor.

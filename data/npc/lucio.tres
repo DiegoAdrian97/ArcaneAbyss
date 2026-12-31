@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"pantano_almas"
+dialogue = &"dlg_lucio"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "barqueros_muelle"}, {"anim": "work", "hour": 13, "point": "barqueros_redes"}, {"anim": "sit", "hour": 20, "point": "barqueros_fogata"}])
+greetings = {
+1: ["Si venís a cruzar, hoy no. El fondo está inquieto.", "Cuidado con la tabla floja. La arreglo mañana, hace un año."],
+50: ["Con vos en la barca ni me piden el pasaje."]
+}
+aspecto = {
+&"barba": &"barba_corta",
+&"canas": 0.0,
+&"cara": &"tupac",
+&"color": &"negro",
+&"pelo": &"pelo_coleta",
+&"sombrero": false
+}
+id = &"lucio"
+display_name = "Lucio, el remero"

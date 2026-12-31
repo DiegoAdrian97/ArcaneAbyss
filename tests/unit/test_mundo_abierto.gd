@@ -219,3 +219,40 @@ func test_el_agua_de_las_zonas_nuevas_tiene_material() -> void:
 	MaterialLibrary.apply(s)
 	ok(mi.get_surface_override_material(0) is ShaderMaterial, "lámina sin material de agua")
 	s.free()
+
+
+## La aldea de los barqueros: vecinos con sus puntos, objetivos de las misiones y las cinco manadas.
+func test_aldea_de_los_barqueros() -> void:
+	var found := {}
+	var sectors: Dictionary[Vector2i, bool] = {}
+	for p: Dictionary in Mundo.FIJOS:
+		sectors[Mundo.clave(p.x, p.z)] = true
+	eq(sectors.size(), 1, "todo en un sector")
+	var s := _armar(Mundo.FIJOS[0].x, Mundo.FIJOS[0].z)
+	ok(s.get_node_or_null(^"Fauna") != null, "animales")
+	for n: Node in s.find_children("*", "", true, false):
+		if n is Npc:
+			found[(n as Npc).npc_id] = true
+		elif n is TriggerZone:
+			found[(n as TriggerZone).reach_id] = true
+		elif n is Marker3D:
+			found[StringName(n.name)] = true
+		elif n is QuestSpot:
+			found[(n as QuestSpot).quest_id] = true
+		elif n is EnemySpawner:
+			for e in (n as EnemySpawner).enemy_ids:
+				found[e] = true
+	for id: StringName in [&"jaulero", &"sanguijuela_reina", &"garza_hueso", &"campanero_ahogado", &"polilla_mortaja"]:
+		ok(found.has(id), "falta la manada de %s" % id)
+		ok(Database.get_def(&"enemy", id) != null, "%s: sin definición" % id)
+	for id: String in ["anacleta", "lucio", "benigno", "candelaria", "severino"]:
+		ok(found.has(StringName(id)), "falta %s" % id)
+		for r: Dictionary in (Database.get_def(&"npc", StringName(id)) as NpcDefinition).routine:
+			ok(found.has(StringName(r.point)), "%s: sin punto %s" % [id, r.point])
+	for q: StringName in [&"p1_animas", &"p2_cuaderno", &"p3_raiz", &"ps1_redes", &"ps2_garzas"]:
+		for step: QuestStep in (Database.get_def(&"quest", q) as QuestDefinition).steps:
+			if step.marker != &"":
+				ok(found.has(step.marker), "%s/%s: marcador %s" % [q, step.id, step.marker])
+			if step.type == &"interact" and not String(step.target).begins_with("charla_"):
+				ok(found.has(step.target), "%s/%s: objetivo %s" % [q, step.id, step.target])
+	s.free()

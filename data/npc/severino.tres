@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"pantano_almas"
+dialogue = &"dlg_severino"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "barqueros_lena"}, {"anim": "idle", "hour": 12, "point": "barqueros_puesto"}, {"anim": "work", "hour": 17, "point": "barqueros_lena"}, {"anim": "sit", "hour": 22, "point": "barqueros_fogata"}])
+greetings = {
+1: ["Leña verde, todo verde. Acá ni la madera se muere bien.", "Yo ya no remo. Miro."],
+50: ["Pensé que no iba a ver a alguien como vos. Hubiera preferido no verlo."]
+}
+aspecto = {
+&"barba": &"barba_bigote",
+&"canas": 0.5,
+&"cara": &"osvaldo",
+&"color": &"ceniza",
+&"pelo": &"pelo_lado",
+&"sombrero": false
+}
+id = &"severino"
+display_name = "Severino"

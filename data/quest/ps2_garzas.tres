@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_ps2_garzas_0"]
+script = ExtResource("2_paso")
+id = &"garzas"
+text = "Matá a las garzas de hueso de la orilla sudeste"
+type = &"kill"
+target = &"garza_hueso"
+count = 4
+marker = &"orilla_garzas"
+
+[sub_resource type="Resource" id="Resource_ps2_garzas_1"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Avisale a Benigno"
+type = &"interact"
+target = &"charla_benigno_garzas"
+marker = &"benigno"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"benigno"
+region = &"pantano_almas"
+level = 49
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_ps2_garzas_0"), SubResource("Resource_ps2_garzas_1")])
+rewards = {"xp": 12000, "resources": {"oro": 750}}
+prerequisites = Array[StringName]([])
+id = &"ps2_garzas"
+display_name = "Pescadoras de hueso"
+description = "Las garzas de la orilla pescan ánimas antes de que lleguen al muelle."

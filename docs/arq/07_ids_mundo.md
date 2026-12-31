@@ -137,6 +137,20 @@
 `nota_01` huerta de Rescoldo · `nota_02` pozo · `nota_03` Mina Vieja · `nota_04` Primera Fractura · `nota_05` campamento de Nara · `nota_06` Atalaya Rota · `nota_07` muralla de la Ciudad · `nota_08` biblioteca · `nota_09` sede de la Liga · `nota_10` mercado · `nota_11` muelle de Palafitos · `nota_12` Capilla Hundida · `nota_13` Alambique · `nota_14` Refugio de Escarcha · `nota_15` campamento de la expedición · `nota_16` cristales a afinar · `nota_17` Galerías de Hueso · `nota_18` Forja Dormida · `nota_19` Ciudad Invertida · `nota_20` El Vacío.
 Pistas: `pista_santuario` campana · `pista_ermita` Ermita Hundida · `pista_torre` Atalaya · `pista_tronco` orilla del Pardo (atajo del tronco) · `pista_reja` Atalaya · `pista_cuervos` cofre oculto (tres cuervos) · `pista_pared` cripta (pared ilusoria) · `pista_abismo` El Vacío.
 
+## Aldea de los Barqueros (Pantano, mundo abierto)
+Lugares puestos a mano en `Mundo.FIJOS`, sector x −2048…−1792, z 256…512.
+
+| id | tipo | región / lugar | instancias y notas |
+|---|---|---|---|
+| `muelle_barqueros` | zona | aldea (−1944,430) | |
+| `jaulas_barqueros` / `jaula_anima` / `cuaderno_jaulero` | reach / interact ×3 / interact | (−2022,356) | `p1_animas`, `p2_cuaderno`; `jaula_anima_1..3`; 3 `jaulero` |
+| `campanario_ahogado` | zona | (−1850,295) | `p2_cuaderno`: `campanero_ahogado` |
+| `claro_polillas` | zona | (−1832,372) | `p2_cuaderno`: `polilla_mortaja` |
+| `charco_sanguijuelas` / `red_hundida` | zona / interact ×3 | (−2022,436) | `ps1_redes`: `sanguijuela_reina`; `red_hundida_1..3` |
+| `orilla_garzas` | zona | (−1852,448) | `ps2_garzas`: `garza_hueso` |
+| `anacleta` `lucio` `benigno` `candelaria` `severino` | NPC | aldea (−1944,385) | dan `p1`, `ps1`, `ps2`, `p2`, `p3` |
+| `barqueros_fogata` `barqueros_mesa` `barqueros_redes` `barqueros_muelle` `barqueros_jaulas` `barqueros_puesto` `barqueros_lena` `barqueros_orilla` | spot de rutina | aldea | |
+
 ## Cadenas de especialización
 36 misiones `r_<rama>_1..3` (niveles 20, 26, 32), de la especialización activa. Las da y las cierra el instructor de la clase; el cierre es un `interact` `charla_r_<rama>_<n>` que notifica su diálogo. Fuente: `tools/datos/historia/ramas/ramas.txt` (`historia.gd -- ramas`). La 3.ª da el flag `maestria_<rama>` (+50 % al premio de `FLOW`).
 Ramas (`<rama>`): `berserker` `centinela` `destripador` `alquimista_oscuro` `sombra` `maestro_de_ilusiones` `piromante` `criomante` `dominador` `gravitatorio` `curacion_y_soporte` `tanque`.

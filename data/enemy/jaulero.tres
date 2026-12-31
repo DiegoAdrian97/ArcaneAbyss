@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"jaulero"
+display_name = "El Jaulero"
+description = "Carcelero del Pantano de las Almas. Lleva un ánima enjaulada a la espalda y arrastra a sus presas con el garfio."
+archetype = &"guardian"
+base_hp = 170.0
+base_damage = 13.0
+base_xp = 62.0
+armor = 20.0
+resists = Dictionary[StringName, float]({&"fuego": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/jaulero.tscn"
+move_speed = 1.6
+run_speed = 2.6
+sight_range = 18.0
+sight_angle = 120.0
+hearing_range = 11.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 75.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"pantano"])
+loot_table = &"arq_guardian"
+attacks = Array[Dictionary]([{"id": &"golpe_jaulero", "anim": &"attack_a", "kind": &"melee", "shape": &"arc", "range": 3.4, "arc": 100.0, "windup": 0.8, "recover": 0.7, "cooldown": 1.6, "damage_mult": 1.0, "element": &"fisico"}, {"id": &"tiron_jaulero", "anim": &"attack_b", "kind": &"distancia", "shape": &"pantano", "fx": &"tiron", "range": 11.0, "radius": 1.6, "windup": 1.0, "recover": 0.8, "cooldown": 7.0, "damage_mult": 0.9, "element": &"fisico"}])

@@ -442,9 +442,10 @@ func _on_hurt(hit: HitInfo, result: HitResult) -> void:
 		var local := Basis(Vector3.UP, -look_yaw) * hit.direction.slide(Vector3.UP).normalized()
 		head.hit_from(local, strength)
 		viewmodel.hit_from(local, strength * 3.0)
-	if hit.knockback <= 0.0 or hit.tags.has(&"dot"):
+	if hit.knockback == 0.0 or hit.tags.has(&"dot"):
 		return
-	_knock = hit.direction.slide(Vector3.UP).normalized() * minf(hit.knockback, 8.0) * (0.4 if result.blocked else 1.0)
+	# Negativo: arrastre hacia el que pega (sin dar vuelta la dirección, para que el escudo siga mirando bien).
+	_knock = hit.direction.slide(Vector3.UP).normalized() * clampf(hit.knockback, -24.0, 8.0) * (0.4 if result.blocked else 1.0)
 
 ## Empuje recibido y atracción (gravedad), aparte de la velocidad propia.
 func _apply_forces(delta: float) -> void:

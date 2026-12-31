@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/sanguijuela_reina.glb" id="1_wxcep"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/sanguijuela_reina_albedo.png" id="2_jvd7e"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/sanguijuela_reina_orm.png" id="3_ncn65"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/sanguijuela_reina_emis.png" id="4_k3dyi"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/sanguijuela_reina_normal.png" id="5_bppyh"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/sanguijuela_reina_anims.res" id="6_d0ymu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jfrh0"]
+cull_mode = 2
+albedo_texture = ExtResource("2_jvd7e")
+metallic = 1.0
+metallic_texture = ExtResource("3_ncn65")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_ncn65")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 4.0
+emission_texture = ExtResource("4_k3dyi")
+normal_enabled = true
+normal_texture = ExtResource("5_bppyh")
+ao_enabled = true
+ao_texture = ExtResource("3_ncn65")
+
+[node name="sanguijuela_reina" type="Node3D" unique_id=478548703]
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="modelo" parent="." unique_id=1640840481 instance=ExtResource("1_wxcep")]
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1640840481, 648178529) index="0" unique_id=173775357]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_jfrh0")
+
+[node name="sanguijuela_reina" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1640840481, 648178529) index="1" unique_id=278388754]
+surface_material_override/0 = SubResource("StandardMaterial3D_jfrh0")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1640840481, 648178529) index="2" unique_id=290414793]
+bone_name = "labio_r"
+bone_idx = 12
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1640840481, 648178529) index="3" unique_id=777281427]
+bone_name = "labio_l"
+bone_idx = 11
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=102664558]
+libraries/ = ExtResource("6_d0ymu")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=740326441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1274, -0.968)
+
+[node name="centro" type="Marker3D" parent="." unique_id=661032147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[editable path="modelo"]

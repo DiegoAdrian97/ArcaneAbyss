@@ -1,7 +1,7 @@
 class_name EnemyAttacks
 extends RefCounted
 ## Ataques dirigidos por datos (EnemyDefinition.attacks). Claves:
-## id anim kind(melee|distancia|area|invocacion) shape(arc|lunge|charge|projectile|beam|area|nova|summon|teleport|shield|heal|custom+fn)
+## id anim kind(melee|distancia|area|invocacion) shape(arc|lunge|charge|projectile|beam|area|nova|summon|teleport|shield|heal|custom+fn|pantano+fx)
 ## damage_mult windup active recover cooldown range min_range radius arc element statuses stagger knockback
 ## blockable dodgeable count spread speed splash linger pull weight min_diff pressed(solo si lo presionan).
 
@@ -76,6 +76,8 @@ static func release(e: Enemy, a: Dictionary, locked: Vector3) -> void:
 	match shape(a):
 		&"arc":
 			arc(e, a)
+		&"pantano":
+			PantanoAttacks.release(e, a, locked)
 		&"projectile":
 			var n := int(a.get("count", 1))
 			var aim := locked + Vector3.UP * 1.0

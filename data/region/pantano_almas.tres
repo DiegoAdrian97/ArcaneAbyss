@@ -14,4 +14,4 @@ music = &"pantano"
 ambience_day = Array[StringName]([&"pantano"])
 ambience_night = Array[StringName]([&"pantano"])
 weather = {"despejado": 2, "niebla": 1}
-enemies = Array[Dictionary]([{"id": "anima_lodo", "weight": 1.0}])
+enemies = Array[Dictionary]([{"id": "jaulero", "weight": 1.0}, {"id": "sanguijuela_reina", "weight": 1.0}, {"id": "garza_hueso", "weight": 1.0}, {"id": "campanero_ahogado", "weight": 1.0}, {"id": "polilla_mortaja", "weight": 1.0}])

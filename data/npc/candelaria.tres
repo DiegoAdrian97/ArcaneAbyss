@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"pantano_almas"
+dialogue = &"dlg_candelaria"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "barqueros_jaulas"}, {"anim": "work", "hour": 11, "point": "barqueros_mesa"}, {"anim": "idle", "hour": 18, "point": "barqueros_jaulas"}, {"anim": "idle", "hour": 23, "point": "barqueros_puesto"}])
+greetings = {
+1: ["Nombre no me digas. Primero mirá si ya lo tengo anotado.", "Hoy van cuarenta y tres que no cruzaron."],
+50: ["Tu nombre está en la primera hoja. Con letra de hace siglos."]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.1,
+&"cara": &"isela",
+&"color": &"castano_oscuro",
+&"pelo": &"pelo_trenza",
+&"sombrero": false
+}
+id = &"candelaria"
+display_name = "Candelaria, la del registro"

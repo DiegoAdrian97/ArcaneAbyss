@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_p1_animas_0"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá las jaulas al oeste de la aldea, junto al camino"
+type = &"reach"
+target = &"jaulas_barqueros"
+marker = &"jaulas_barqueros"
+
+[sub_resource type="Resource" id="Resource_p1_animas_1"]
+script = ExtResource("2_paso")
+id = &"abrir"
+text = "Abrí las tres jaulas con ánimas"
+type = &"interact"
+target = &"jaula_anima"
+count = 3
+marker = &"jaulas_barqueros"
+
+[sub_resource type="Resource" id="Resource_p1_animas_2"]
+script = ExtResource("2_paso")
+id = &"jauleros"
+text = "Matá a los jauleros que las cuidan"
+type = &"kill"
+target = &"jaulero"
+count = 3
+marker = &"jaulas_barqueros"
+
+[sub_resource type="Resource" id="Resource_p1_animas_3"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Doña Anacleta"
+type = &"interact"
+target = &"charla_anacleta_jaulas"
+marker = &"anacleta"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"anacleta"
+region = &"pantano_almas"
+level = 46
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_p1_animas_0"), SubResource("Resource_p1_animas_1"), SubResource("Resource_p1_animas_2"), SubResource("Resource_p1_animas_3")])
+rewards = {"xp": 17000, "resources": {"oro": 900}, "items": ["abismo"]}
+prerequisites = Array[StringName]([])
+id = &"p1_animas"
+display_name = "Ánimas que no cruzan"
+description = "En la aldea de los barqueros faltan muertos. No se fueron: alguien los guarda."

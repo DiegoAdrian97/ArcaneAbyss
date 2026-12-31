@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "options": [{"conditions": [{"type": "quest_step", "id": "ps1_redes", "value": "volver"}], "effects": [], "next": "fin", "text": "Ya saqué las redes."}, {"conditions": [{"type": "can_start", "id": "ps1_redes"}], "effects": [], "next": "pide", "text": "¿Qué tiene el fondo?"}, {"conditions": [], "effects": [], "next": "precio", "text": "¿Cuánto sale cruzar?"}, {"conditions": [], "effects": [], "next": "", "text": "Otro día."}], "speaker": "Lucio", "text": "Hoy no se cruza."}, {"id": "precio", "options": [{"conditions": [], "effects": [], "next": "caro", "text": "Es caro."}, {"conditions": [], "effects": [], "next": "", "text": "Me parece justo."}], "speaker": "Lucio", "text": "Una moneda por ánima. Vivos, dos: se mueven más."}, {"id": "caro", "options": [{"conditions": [{"type": "can_start", "id": "ps1_redes"}], "effects": [], "next": "pide", "text": "¿Sanguijuelas?"}, {"conditions": [], "effects": [], "next": "", "text": "Prefiero la barca."}], "speaker": "Lucio", "text": "Nadá, entonces. Las sanguijuelas cobran menos al principio."}, {"id": "pide", "options": [{"conditions": [{"type": "can_start", "id": "ps1_redes"}], "effects": [{"type": "quest_start", "id": "ps1_redes"}], "next": "", "text": "Te las traigo."}, {"conditions": [], "effects": [], "next": "", "text": "No es para mí."}], "speaker": "Lucio", "text": "Unas gordas como cabrillas, en el charco del oeste. Se me comieron el sustento: tres redes en el barro."}, {"id": "fin", "options": [{"conditions": [], "effects": [{"type": "notify", "id": "charla_lucio_redes", "value": "interact"}], "next": "", "text": "Gracias."}, {"conditions": [], "effects": [{"type": "notify", "id": "charla_lucio_redes", "value": "interact"}], "next": "", "text": "Cuidalas."}], "speaker": "Lucio", "text": "Están mordidas, pero son mías. Esta noche se come. Tomá, lo que junté de propinas."}])
+id = &"dlg_lucio"
+display_name = "Lucio"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "options": [{"conditions": [{"type": "can_start", "id": "p2_cuaderno"}], "effects": [], "next": "pide", "text": "¿Cuántas faltan?"}, {"conditions": [], "effects": [], "next": "libro", "text": "¿Qué anotás?"}, {"conditions": [], "effects": [], "next": "", "text": "Nada, pasaba."}], "speaker": "Candelaria", "text": "Nombre."}, {"id": "libro", "options": [{"conditions": [], "effects": [], "next": "ahora", "text": "¿Y ahora?"}, {"conditions": [], "effects": [], "next": "", "text": "Seguí tranquila."}], "speaker": "Candelaria", "text": "Quién llega y quién cruza. Antes las dos columnas daban igual."}, {"id": "ahora", "options": [{"conditions": [{"type": "can_start", "id": "p2_cuaderno"}], "effects": [], "next": "pide", "text": "¿Puedo ayudar?"}, {"conditions": [], "effects": [], "next": "", "text": "Ojalá aparezcan."}], "speaker": "Candelaria", "text": "Ahora sobra una columna. Alguien se queda con lo que falta."}, {"id": "pide", "options": [{"conditions": [{"type": "can_start", "id": "p2_cuaderno"}], "effects": [{"type": "quest_start", "id": "p2_cuaderno"}], "next": "", "text": "Voy."}, {"conditions": [], "effects": [], "next": "", "text": "Después."}], "speaker": "Candelaria", "text": "Quien las enjaula también anota. Los campaneros del este lo oyeron pasar, y las polillas le siguen el rastro. Traé su cuaderno y leéselo a Severino."}])
+id = &"dlg_candelaria"
+display_name = "Candelaria"

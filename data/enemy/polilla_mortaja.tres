@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"polilla_mortaja"
+display_name = "Polilla mortaja"
+description = "Vuela envuelta en sudarios arrancados a los ahogados. Sus ojos arden entre la niebla."
+archetype = &"espectro"
+base_hp = 90.0
+base_damage = 10.0
+base_xp = 52.0
+armor = 0.0
+resists = Dictionary[StringName, float]({&"fuego": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/polilla_mortaja.tscn"
+move_speed = 2.6
+run_speed = 4.0
+sight_range = 22.0
+sight_angle = 160.0
+hearing_range = 12.0
+attack_range = 2.4
+retreat_hp = 0.0
+poise = 25.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"pantano"])
+loot_table = &"arq_espectro"
+attacks = Array[Dictionary]([{"id": &"zarpazo_polilla", "anim": &"attack_a", "kind": &"melee", "shape": &"arc", "range": 2.8, "arc": 100.0, "windup": 0.65, "recover": 0.6, "cooldown": 1.3, "damage_mult": 0.9, "element": &"fisico"}, {"id": &"espiral_polilla", "anim": &"attack_b", "kind": &"distancia", "shape": &"pantano", "fx": &"espiral", "range": 16.0, "radius": 2.5, "windup": 1.0, "recover": 0.8, "cooldown": 6.5, "damage_mult": 1.1, "element": &"veneno"}])

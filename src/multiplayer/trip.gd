@@ -180,7 +180,7 @@ func _hurt(d: Array) -> void:
 	var h := HitInfo.make(_foe, minf(d[0], c.max_health() * 4.0), StringName(d[1]), [&"melee"])
 	h.direction = d[2]
 	h.position = c.aim_point()
-	h.knockback = clampf(d[3], -20.0, 20.0)
+	h.knockback = clampf(d[3], -24.0, 20.0)
 	h.stagger = clampf(d[4], 0.0, 200.0)
 	h.blockable = d[5]
 	h.dodgeable = d[6]
@@ -208,6 +208,9 @@ func _show(kind: String, d: Array) -> void:
 		"disparo":
 			if d.size() == 4 and d[0] is Vector3 and d[1] is Vector3 and d[2] is String and d[3] is bool and d[0].is_finite() and d[1].is_finite() and d[1].length() > 0.1:
 				EnemyProjectile.fire(World.current, null, d[0], d[1], minf(d[1].length(), 100.0), 0.0, StringName(d[2]), {"ghost": true, "arrow": d[3]})
+		"anillo":
+			if d.size() == 3 and d[0] is Vector3 and d[1] is float and d[2] is float and d[0].is_finite():
+				PantanoAttacks.ring(World.current, d[0], clampf(d[1], 0.0, 40.0), clampf(d[2], 0.1, 40.0))
 		"rayo":
 			if d.size() == 4 and d[0] is Vector3 and d[1] is Vector3 and d[2] is String and d[3] is float and d[0].is_finite() and d[1].is_finite():
 				EnemyAttacks.beam_visual(World.current, d[0], d[1], StringName(d[2]), clampf(d[3], 0.01, 3.0))

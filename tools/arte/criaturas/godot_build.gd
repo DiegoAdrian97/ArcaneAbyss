@@ -7,7 +7,8 @@ const Clips := preload("res://tools/arte/personajes/clips.gd")
 ## Cuerpos hechos para una región: regional.gd no los reemplaza por su versión armada en código.
 const REGIONALES := ["ariete_cornisa", "aguja_nevero", "mantarraya_ventisca", "baluarte_cuarzo", "optico_glaciar", "pastor_cumbres",
 	"mandibula_turba", "cangrejero_limo", "farol_ahogados", "sauce_devorador", "sembradora_esporas", "nodriza_manglar",
-	"segador_grietas", "mano_errante", "manto_umbral", "carcelero_sima", "cartografo_fin", "heraldo_sima"]
+	"segador_grietas", "mano_errante", "manto_umbral", "carcelero_sima", "cartografo_fin", "heraldo_sima",
+	"jaulero", "sanguijuela_reina", "garza_hueso", "campanero_ahogado", "polilla_mortaja"]
 
 func _init() -> void:
 	for id: String in OS.get_cmdline_user_args():

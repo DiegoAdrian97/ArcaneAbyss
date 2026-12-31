@@ -80,3 +80,16 @@ func test_dead_is_not_controlled() -> void:
 	ok(e.controlled(), "dominado")
 	e.state = &"muerte"
 	ok(not e.controlled(), "muerto ya no")
+
+## Los cinco golpes del pantano: existen en los datos y se ejecutan sin error sobre la criatura.
+func test_pantano_specials() -> void:
+	for id: StringName in [&"jaulero", &"sanguijuela_reina", &"garza_hueso", &"campanero_ahogado", &"polilla_mortaja"]:
+		var e := EnemyFactory.spawn(id, 45, Vector3.ZERO, {"parent": tree.root})
+		_nodes.append(e)
+		ok(e.model != null, "cuerpo " + id)
+		var special: Array = e.def.attacks.filter(func(a: Dictionary) -> bool: return a.shape == &"pantano")
+		eq(special.size(), 1, "golpe propio " + id)
+		for a: Dictionary in special:
+			ok(a.fx in [&"tiron", &"sorbo", &"picotazos", &"anillos", &"espiral"], "fx " + id)
+			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
+			EnemyAttacks.release(e, a, Vector3(0, 0, -5))

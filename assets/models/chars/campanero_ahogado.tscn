@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/chars/campanero_ahogado.glb" id="1_8efid"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/campanero_ahogado_albedo.png" id="2_2b0is"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/campanero_ahogado_orm.png" id="3_hx4bp"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/campanero_ahogado_emis.png" id="4_5sknf"]
+[ext_resource type="Texture2D" path="res://assets/models/chars/campanero_ahogado_normal.png" id="5_f1jw3"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/chars/campanero_ahogado_anims.res" id="6_m0t2h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qmm0r"]
+cull_mode = 2
+albedo_texture = ExtResource("2_2b0is")
+metallic = 1.0
+metallic_texture = ExtResource("3_hx4bp")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_hx4bp")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 4.5
+emission_texture = ExtResource("4_5sknf")
+normal_enabled = true
+normal_texture = ExtResource("5_f1jw3")
+ao_enabled = true
+ao_texture = ExtResource("3_hx4bp")
+
+[node name="campanero_ahogado" type="Node3D" unique_id=576415227]
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="modelo" parent="." unique_id=1534414507 instance=ExtResource("1_8efid")]
+
+[node name="campanero_ahogado" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1534414507, 1234078400) index="0" unique_id=1090637305]
+surface_material_override/0 = SubResource("StandardMaterial3D_qmm0r")
+
+[node name="elite" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1534414507, 1234078400) index="1" unique_id=548780514]
+visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_qmm0r")
+
+[node name="mano_der" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1534414507, 1234078400) index="2" unique_id=864266506]
+bone_name = "badajo2"
+bone_idx = 4
+
+[node name="mano_izq" type="BoneAttachment3D" parent="modelo/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1534414507, 1234078400) index="3" unique_id=1482220817]
+bone_name = "head"
+bone_idx = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=23144543]
+libraries/ = ExtResource("6_m0t2h")
+
+[node name="boca_conjuro" type="Marker3D" parent="." unique_id=456748977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.5)
+
+[node name="centro" type="Marker3D" parent="." unique_id=1871112988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+
+[editable path="modelo"]
