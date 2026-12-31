@@ -3,18 +3,28 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
-[sub_resource type="Resource" id="ts_mecha_partitura"]
+[sub_resource type="Resource" id="ts_mecha_hojas"]
 script = ExtResource("2_paso")
-id = &"partitura"
-text = "Leé el libreto de ensayo al sur"
+id = &"hojas"
+text = "Juntá las hojas marcadas en la Sala de Ensayo"
 type = &"interact"
 target = &"ts_acotacion"
+count = 3
+marker = &"ts_ensayo"
+
+[sub_resource type="Resource" id="ts_mecha_libretos"]
+script = ExtResource("2_paso")
+id = &"libretos"
+text = "Hacé callar a los libretos sueltos"
+type = &"kill"
+target = &"libreto_suelto"
+count = 3
 marker = &"ts_ensayo"
 
 [sub_resource type="Resource" id="ts_mecha_llegar"]
 script = ExtResource("2_paso")
 id = &"llegar"
-text = "Llegá al lugar llamado Galería de Candilejas"
+text = "Subí a la Galería de Candilejas"
 type = &"reach"
 target = &"ts_luces"
 marker = &"ts_luces"
@@ -22,15 +32,16 @@ marker = &"ts_luces"
 [sub_resource type="Resource" id="ts_mecha_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Candileja fugaz»"
+text = "Apagá a las candilejas que se escaparon"
 type = &"kill"
 target = &"candileja_fugaz"
+count = 4
 marker = &"ts_luces"
 
 [sub_resource type="Resource" id="ts_mecha_oficio"]
 script = ExtResource("2_paso")
 id = &"oficio"
-text = "Girá la lente izquierda hacia las butacas"
+text = "Girá la lente ámbar hacia las butacas"
 type = &"interact"
 target = &"accion_ts_mecha"
 marker = &"ts_luces"
@@ -38,7 +49,7 @@ marker = &"ts_luces"
 [sub_resource type="Resource" id="ts_mecha_segunda"]
 script = ExtResource("2_paso")
 id = &"segunda"
-text = "Ajustá la lente derecha"
+text = "Girá la lente azul"
 type = &"interact"
 target = &"ts_lente"
 marker = &"ts_luces"
@@ -46,7 +57,7 @@ marker = &"ts_luces"
 [sub_resource type="Resource" id="ts_mecha_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Irina"
+text = "Contale a Irina qué pasó con las luces"
 type = &"interact"
 target = &"charla_ts_irina"
 marker = &"irina"
@@ -57,9 +68,9 @@ act = 2
 giver = &"irina"
 region = &"ciudad"
 level = 28
-steps = Array[ExtResource("2_paso")]([SubResource("ts_mecha_partitura"), SubResource("ts_mecha_llegar"), SubResource("ts_mecha_guardia"), SubResource("ts_mecha_oficio"), SubResource("ts_mecha_segunda"), SubResource("ts_mecha_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("ts_mecha_hojas"), SubResource("ts_mecha_libretos"), SubResource("ts_mecha_llegar"), SubResource("ts_mecha_guardia"), SubResource("ts_mecha_oficio"), SubResource("ts_mecha_segunda"), SubResource("ts_mecha_volver")])
 rewards = {"xp": 3250, "resources": {"oro": 280}}
 prerequisites = Array[StringName]([])
 id = &"ts_mecha"
 display_name = "Las luces de sala"
-description = "Buscá el libreto de ensayo al sur. Dice cómo girar las dos lentes de la galería noroeste. Abrite paso entre las candilejas y encendé la sala. Quiero saber quién vino a vernos."
+description = "La hija de Irina marcó las luces de la obra en tres hojas. Las hojas se volaron, las lámparas andan sueltas y alguien ensaya en la galería con la voz de la nena."

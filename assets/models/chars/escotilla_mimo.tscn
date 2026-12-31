@@ -1,31 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/teatro/titere.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/teatro/titere.gd" id="1_cuerpo"]
 
 [node name="escotilla_mimo" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"escotilla_mimo"
-centro_y = 0.79
-compas = 2.49
-reparto = Array[Dictionary]([
-{"padre":"mano_i", "pos":Vector3(0.100,-0.400,-0.020), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.67, 0.23, 0.15], "mat":"ebano"},
-{"padre":"mano_d", "pos":Vector3(-0.100,-0.400,-0.020), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.67, 0.23, 0.15], "mat":"ebano"},
-{"padre":"mano_i", "pos":Vector3(0.100,-0.140,-0.020), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.67, 0.23, 0.15], "mat":"ebano"},
-{"padre":"mano_d", "pos":Vector3(-0.100,-0.140,-0.020), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.67, 0.23, 0.15], "mat":"ebano"},
-{"padre":"mano_i", "pos":Vector3(0.100,0.120,-0.020), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.67, 0.23, 0.15], "mat":"ebano"},
-{"padre":"mano_d", "pos":Vector3(-0.100,0.120,-0.020), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.67, 0.23, 0.15], "mat":"ebano"},
-{"padre":"mano_i", "pos":Vector3(0.100,0.380,-0.020), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.67, 0.23, 0.15], "mat":"ebano"},
-{"padre":"mano_d", "pos":Vector3(-0.100,0.380,-0.020), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.67, 0.23, 0.15], "mat":"ebano"},
-{"padre":"mano_i", "pos":Vector3(-0.190,0.000,-0.150), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.07, 1.15, 0.14], "mat":"laton"},
-{"padre":"mano_d", "pos":Vector3(0.190,0.000,-0.150), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.07, 1.15, 0.14], "mat":"laton"},
-{"padre":"tabla", "pos":Vector3(0.000,0.080,-0.060), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.27], "mat":"marfil"},
-{"padre":"tabla", "pos":Vector3(0.000,-0.014,-0.320), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.2, 0.037, 0.039], "mat":"ebano"},
-{"padre":"tabla", "pos":Vector3(0.000,0.000,-0.440), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.06], "mat":"azul"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 0.79, -0.48)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 0.79, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)

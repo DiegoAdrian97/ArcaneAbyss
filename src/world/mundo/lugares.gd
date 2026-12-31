@@ -8,9 +8,8 @@ const MARJAL := "res://assets/regions/marjal/models/%s.glb"
 
 ## Quién anda suelto en cada zona.
 const GENTE := {&"valle": ["acechador", "bandolero", "bandolera", "fiera_monte", "esbirro_oseo", "toro_ceniza", "guardian_musgo", "espectro"],
-	&"ciudad": ["alabardero_laton", "bobinador", "saboteador_faro", "guardian_laton", "esbirro_oseo_laton", "espectro_laton"],
-	&"marjal": ["acechador_pantano", "espectro_pantano", "invocador_pantano", "guardian_pantano", "hechicero_pantano",
-		"cordero_vaho", "sapo_azulete", "golondrina_nudo", "ovillo_fatuo", "rata_jabon"],
+	&"ciudad": ["alabardero_laton", "bobinador", "saboteador_faro", "guardian_laton", "esbirro_oseo_laton", "espectro_laton", "candileja_fugaz", "percha_curva", "libreto_suelto", "boletero_cobre", "nudo_italiano"],
+	&"marjal": ["acechador_pantano", "espectro_pantano", "invocador_pantano", "guardian_pantano", "hechicero_pantano", "cordero_vaho", "sapo_azulete", "golondrina_nudo", "ovillo_fatuo", "rata_jabon"],
 	&"cordillera": ["acechador_hielo", "esbirro_oseo_hielo", "guardian_hielo", "hechicero_hielo", "espectro_hielo", "zorro_facetado",
 		"ciervo_vitral", "garza_escarcha", "polilla_aurora", "lupa_andante"],
 	&"desierto_cristal": ["escarabajo_vidrio", "escarabajo_vidrio", "bandolero", "hechicero", "guardian", "vitralero", "alacran_sal",
@@ -3282,191 +3281,699 @@ func sl_cuentas() -> void:
 	cofre(premio(2), -9.0, -6.6, PI)
 	zona_mision("sl_cuentas", "Lonja del Minuto", 17)
 
-# El Teatro de las Sombras: escenario desmontable, tramoya y oficios de la compañía.
-func _tabla_ts(dx: float, dz: float, alto: float, lado: Vector3, mat := "madera_viga", giro_z := 0.0) -> void:
+# El Teatro de las Sombras. La compañía nunca desarmó la gira: cada lugar es un pedazo del mismo teatro, repartido por la ciudad.
+func _armar_ts(obra: Node3D, dx: float, dz: float, rumbo := 0.0, dy := 0.0) -> void:
 	var at := _en(dx, dz)
-	kit.add(root, _centrado(lado, mat, giro_z), at.x, at.y, 0, alto, "Bastidor")
+	kit.add(root, obra, at.x, at.y, rumbo - giro, dy, "Teatro")
 
-func _telar_ts(dx: float, dz: float, ancho: float, alto: float) -> void:
-	for lado in [-1,1]:
-		_tabla_ts(dx+ancho*lado, dz, alto/2, Vector3(0.5, alto+0.5, 0.5), "bronce")
-		_tabla_ts(dx+ancho*lado, dz, 0.6, Vector3(1.4, 1.3, 1.4), "marmol_aguja")
-	_tabla_ts(dx, dz, alto, Vector3(ancho*2+1.2, 0.48, 0.72))
-	_tabla_ts(dx, dz, alto+0.52, Vector3(ancho*2+2, 0.29, 0.95), "bronce")
+## Boca de escena: dos postes, viga y remate. Las patas se entierran para que no floten en la loma.
+func _boca_ts(dx: float, dz: float, ancho: float, alto: float, rumbo := 0.0) -> void:
+	var boca := Node3D.new()
+	for lado: float in [-1.0, 1.0]:
+		boca.add_child(kit.block(Vector3(0.5, alto + 1.6, 0.5), "bronce", Vector3(lado * ancho * 0.5, -1.6, 0)), true)
+		boca.add_child(kit.block(Vector3(1.2, 2.2, 1.2), "marmol_aguja", Vector3(lado * ancho * 0.5, -1.6, 0)), true)
+	boca.add_child(kit.block(Vector3(ancho + 1.2, 0.48, 0.72), "madera_viga", Vector3(0, alto, 0)), true)
+	boca.add_child(kit.box(Vector3(ancho + 2.0, 0.28, 0.95), "bronce", Vector3(0, alto + 0.48, 0)), true)
+	_armar_ts(boca, dx, dz, rumbo)
 
-func _butaca_ts(dx: float, dz: float) -> void:
-	_tabla_ts(dx, dz, 0.28, Vector3(1.23, 0.58, 1.05), "cuero")
-	_tabla_ts(dx, dz+0.51, 0.92, Vector3(1.23, 1.12, 0.15), "madera_tabla")
+## Paño colgado, con sus pliegues.
+func _telon_ts(dx: float, dz: float, ancho: float, alto: float, rumbo := 0.0, mat := "tela") -> void:
+	var telon := Node3D.new()
+	var pliegues := ceili(ancho / 0.6)
+	for i in pliegues:
+		telon.add_child(kit.box(Vector3(ancho / pliegues + 0.08, alto + 0.8, 0.2), mat, Vector3((i + 0.5) * ancho / pliegues - ancho * 0.5, -0.8, 0.13 if i % 2 == 0 else -0.13)), true)
+	telon.add_child(kit.solid(Vector3(ancho, alto + 0.8, 0.45), Vector3(0, -0.8, 0)), true)
+	_armar_ts(telon, dx, dz, rumbo)
 
-func _espejo_ts(dx: float, dz: float) -> void:
-	_tabla_ts(dx, dz, 1.75, Vector3(2.55, 3.52, 0.4), "bronce")
-	_tabla_ts(dx, dz+0.23, 1.72, Vector3(2.1, 3.02, 0.08), "cristal")
-	for lado in [-1, 1]:
-		brillo(dx+1.2*lado, dz+0.3, 2.7, 1.3, 3.5, Color("ffbc65"))
+## Butaca de platea: mira hacia -Z. Con `luto`, alguien la dejó reservada.
+func _butaca_ts(dx: float, dz: float, rumbo := 0.0, luto := false) -> void:
+	var b := Node3D.new()
+	b.add_child(kit.block(Vector3(0.86, 0.2, 0.8), "cuero", Vector3(0, 0.36, 0)), true)
+	b.add_child(kit.block(Vector3(0.92, 1.45, 0.16), "cuero", Vector3(0, -0.1, 0.44)), true)
+	for lado: float in [-1.0, 1.0]:
+		b.add_child(kit.box(Vector3(0.14, 1.1, 0.8), "madera_viga", Vector3(lado * 0.48, -0.42, 0.02)), true)
+	if luto:
+		b.add_child(kit.box(Vector3(0.24, 0.98, 0.22), "obsidiana", Vector3(0.12, 0.4, 0.44)), true)
+	_armar_ts(b, dx, dz, rumbo)
+
+## Espejo de pie, con marco de bronce y sus bombitas. El vidrio mira hacia +Z.
+func _espejo_ts(dx: float, dz: float, rumbo := 0.0) -> void:
+	var e := Node3D.new()
+	e.add_child(kit.block(Vector3(2.5, 4.1, 0.3), "bronce", Vector3(0, -0.5, -0.1)), true)
+	e.add_child(kit.box(Vector3(2.0, 3.0, 0.1), "cristal", Vector3(0, 0.35, 0.05)), true)
+	for i in 5:
+		for lado: float in [-1.0, 1.0]:
+			e.add_child(kit.box(Vector3(0.14, 0.14, 0.14), "oro", Vector3(lado * 1.12, 0.5 + i * 0.65, 0.1)), true)
+	_armar_ts(e, dx, dz, rumbo)
+
+## Candilejas en fila sobre su canaleta. Alumbran hacia -Z.
+func _candilejas_ts(dx: float, dz: float, n: int, rumbo := 0.0, dy := 0.0) -> void:
+	var fila := Node3D.new()
+	fila.add_child(kit.box(Vector3(n * 0.9, 0.6, 0.42), "hierro", Vector3(0, -0.4, 0)), true)
+	for i in n:
+		var pantalla := kit.cylinder(0.34, 0.26, 0.1, "bronce", Vector3((i - (n - 1) * 0.5) * 0.9, 0.42, 0.18), 12)
+		pantalla.rotation.x = -PI * 0.42
+		fila.add_child(pantalla, true)
+		fila.add_child(kit.cylinder(0.05, 0.02, 0.22, "oro", Vector3((i - (n - 1) * 0.5) * 0.9, 0.2, -0.02), 6), true)
+	_armar_ts(fila, dx, dz, rumbo, dy)
+	brillo(dx, dz, dy + 0.8, 1.6, minf(n * 1.2, 9.0), Color("ffb35c"))
+
+## Reflector colgado o de pie: apunta hacia -Z y un poco para abajo.
+func _reflector_ts(dx: float, dz: float, dy: float, rumbo: float, color: Color, pie := false) -> void:
+	var r := Node3D.new()
+	var tacho := Node3D.new()
+	tacho.rotation.x = -PI * 0.5 - 0.35
+	tacho.add_child(kit.cylinder(0.3, 0.42, 0.9, "hierro", Vector3(0, -0.4, 0), 12), true)
+	tacho.add_child(kit.cylinder(0.36, 0.36, 0.06, "cristal", Vector3(0, 0.5, 0), 12), true)
+	r.add_child(tacho, true)
+	if pie:
+		r.add_child(kit.block(Vector3(0.14, dy + 0.8, 0.14), "hierro", Vector3(0, -dy - 0.8, 0)), true)
+		for i in 3:
+			var pata := kit.box(Vector3(0.09, 1.1, 0.09), "hierro", Vector3(sin(TAU * i / 3.0) * 0.4, -dy - 0.3, cos(TAU * i / 3.0) * 0.4))
+			pata.rotation = Vector3(-0.5 * cos(TAU * i / 3.0), 0, 0.5 * sin(TAU * i / 3.0))
+			r.add_child(pata, true)
+	else:
+		r.add_child(kit.box(Vector3(0.1, 0.7, 0.1), "hierro", Vector3(0, 0.1, 0)), true)
+	_armar_ts(r, dx, dz, rumbo, dy)
+	var cae := _dentro_ao(dx, dz, rumbo, 0, -1.6)
+	brillo(cae.x, cae.y, dy - 0.6, 1.8, 7, color)
+
+## Atril con la partitura abierta: el que lee mira hacia -Z.
+func _atril_ts(dx: float, dz: float, rumbo := 0.0) -> void:
+	var a := Node3D.new()
+	a.add_child(kit.block(Vector3(0.1, 1.5, 0.1), "hierro", Vector3(0, -0.5, 0)), true)
+	var tabla := Node3D.new()
+	tabla.position.y = 1.0
+	tabla.rotation.x = -0.45
+	tabla.add_child(kit.box(Vector3(0.72, 0.5, 0.05), "madera_tabla"), true)
+	for lado: float in [-1.0, 1.0]:
+		tabla.add_child(kit.box(Vector3(0.3, 0.42, 0.02), "cera", Vector3(lado * 0.16, 0.04, 0.045)), true)
+	a.add_child(tabla, true)
+	_armar_ts(a, dx, dz, rumbo)
+
+## Puesto de la compañía: fondo, dos costados y toldo. Abierto hacia +Z.
+func _puesto_ts(dx: float, dz: float, rumbo: float, toldo := "tela") -> void:
+	var p_ := Node3D.new()
+	p_.add_child(kit.block(Vector3(5.0, 3.9, 0.22), "madera_tabla", Vector3(0, -1.0, -1.7)), true)
+	for lado: float in [-1.0, 1.0]:
+		p_.add_child(kit.block(Vector3(0.22, 3.6, 2.6), "madera_tabla", Vector3(lado * 2.4, -1.0, -0.4)), true)
+		p_.add_child(kit.block(Vector3(0.26, 3.7, 0.26), "madera_viga", Vector3(lado * 2.4, -1.0, 1.6)), true)
+	var techo := _centrado(Vector3(5.6, 0.12, 4.2), toldo)
+	techo.position = Vector3(0, 2.85, 0)
+	techo.rotation.x = 0.09
+	p_.add_child(techo, true)
+	for i in 7: # la guarda del toldo
+		p_.add_child(kit.box(Vector3(0.74, 0.42, 0.06), toldo if i % 2 == 0 else "cera", Vector3((i - 3) * 0.8, 2.2, 2.05)), true)
+	_armar_ts(p_, dx, dz, rumbo)
+	_sin_pasto(dx, dz, 2.6)
+	brillo(dx, dz, 2.1, 1.3, 6, Color("ffcf8a"))
+
+## Calesita de trajes: cuelgan de un aro y dan la cara para afuera.
+func _calesita_ts(dx: float, dz: float, n: int, rumbo := 0.0) -> void:
+	var c := Node3D.new()
+	c.add_child(kit.block(Vector3(0.24, 4.2, 0.24), "hierro", Vector3(0, -1.0, 0)), true)
+	c.add_child(kit.cylinder(1.5, 1.5, 0.1, "bronce", Vector3(0, 2.7, 0), 14), true)
+	for i in n:
+		var traje := Node3D.new()
+		traje.rotation.y = TAU * i / n
+		var mat: String = ["tela", "cuero", "plumas", "cera"][i % 4]
+		traje.add_child(kit.box(Vector3(0.05, 0.3, 0.05), "hierro", Vector3(0, 2.4, 1.36)), true)
+		traje.add_child(kit.box(Vector3(0.8, 0.14, 0.26), mat, Vector3(0, 2.26, 1.36)), true)
+		traje.add_child(kit.box(Vector3(0.5, 0.75, 0.24), mat, Vector3(0, 1.52, 1.36)), true)
+		traje.add_child(kit.cylinder(0.42, 0.22, 0.95 + 0.12 * (i % 3), mat, Vector3(0, 0.6 - 0.12 * (i % 3), 1.36), 10), true)
+		c.add_child(traje, true)
+	c.add_child(kit.solid(Vector3(2.4, 2.6, 2.4), Vector3(0, 0.2, 0)), true)
+	_armar_ts(c, dx, dz, rumbo)
 
 func ts_luces() -> void:
-	giro = 0.0
-	_telar_ts(0, -8, 9, 5)
+	giro = 0.5
+	# El puente de luces se vino abajo de un lado y nadie lo apagó. Desde entonces alumbra a los que miran.
+	_boca_ts(0, -8.2, 13.0, 4.8)
+	for i in 5:
+		_reflector_ts((i - 2) * 2.3, -8.2, 4.1 + _cota(0, -8.2) - _cota((i - 2) * 2.3, -8.2), PI, Color("ffac50") if i % 2 == 0 else Color("85bfff"))
+	var puente := Node3D.new() # el tramo caído
+	for lado: float in [-1.0, 1.0]:
+		puente.add_child(kit.block(Vector3(7.6, 0.9, 0.18), "hierro", Vector3(0, -0.6, lado * 0.6)), true)
 	for i in 7:
-		var cx := (i-3)*2.4
-		_tabla_ts(cx, -7, 1.26, Vector3(0.21, 2.54, 0.21), "hierro")
-		_tabla_ts(cx, -7, 2.7, Vector3(1, 0.91, 1.3), "bronce")
-		brillo(cx, -6.2, 2.7, 2, 6, Color("ffac50") if i%2 else Color("85bfff"))
-	marca("ts_lente", "ts_lente", "herramientas", "Girar la lente derecha", 6, -4, "La luz se vuelve azul y los aplausos redoblan.")
-	inscripcion("tablilla", 3, 2, "Galería de Candilejas", "No alumbren las butacas durante el saludo.")
-	manada("ts_candileja_fugaz", ["candileja_fugaz"], 1, -6, 7, 3)
-	manada("ts_telonero_roto", ["telonero_roto"], 1, 7, 5, 3)
-	manada("ts_farandula_doble", ["farandula_doble"], 1, 10, 0, 3)
-	cofre(premio(2), -2, -1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("accion_ts_mecha", "accion_ts_mecha", "herramientas", "Girá la lente izquierda hacia las butacas", 0, -2, "Una columna de polvo cruza la platea. Sobre cada asiento vacío se dibuja una sombra.")
+		var riel := kit.box(Vector3(0.12, 0.12, 1.5), "bronce", Vector3((i - 3) * 1.15, 0.24, 0))
+		riel.rotation.y = 0.5 if i % 2 == 0 else -0.5
+		puente.add_child(riel, true)
+	_armar_ts(puente, -10.2, 1.0, 1.25)
+	_reflector_ts(-8.6, 3.2, 0.5, 2.2, Color("ffac50"))
+	# Las dos lentes: la ámbar tiene que barrer primero.
+	for lado: float in [-1.0, 1.0]:
+		var lente := Node3D.new()
+		lente.add_child(kit.block(Vector3(0.9, 1.7, 0.7), "madera_viga", Vector3(0, -0.9, 0)), true)
+		for i in 10:
+			var gajo := _centrado(Vector3(0.74, 0.2, 0.34), "bronce", TAU * i / 10.0 + PI * 0.5)
+			gajo.position = Vector3(cos(TAU * i / 10.0) * 1.05, 1.9 + sin(TAU * i / 10.0) * 1.05, 0)
+			lente.add_child(gajo, true)
+		var vidrio := kit.cylinder(1.0, 1.0, 0.12, "cera" if lado < 0.0 else "cristal", Vector3(0, 1.9, 0.06), 14)
+		vidrio.rotation.x = -PI * 0.5
+		lente.add_child(vidrio, true)
+		_armar_ts(lente, lado * 3.8, -2.6, lado * 0.25)
+		brillo(lado * 3.8, -1.2, 2.0, 2.0, 6, Color("ffac50") if lado < 0.0 else Color("85bfff"))
+	_candilejas_ts(0.4, 4.0, 7, PI)
+	for i in 5: # el público de la galería: cinco butacas que nadie pagó
+		_butaca_ts(0.4 + (i - 2) * 1.6, 8.6 - absf(i - 2) * 0.55, (i - 2) * 0.16)
+	pon("escalera_mano", 5.9, -7.2, 0.3)
+	pon("caja", 8.2, -5.6, 0.4)
+	pon("caja", 8.9, -4.8, 1.1)
+	pon("barril", -7.6, -5.8)
+	farol(7.2, 9.6)
+	inscripcion("tablilla", 5.8, 5.0, "Galería de Candilejas", "No alumbren las butacas durante el saludo.")
+	manada("ts_candileja_fugaz", ["candileja_fugaz"], 4, -7.6, 9.4, 4.0)
+	manada("ts_telonero_roto", ["telonero_roto", "farandula_doble"], 3, 10.4, -9.4, 3.0)
+	manada("ts_farandula_doble", ["farandula_doble"], 2, 12.0, 3.0, 2.5)
+	cofre(premio(2), -5.4, -10.6, 0.3)
+	marca("accion_ts_mecha", "accion_ts_mecha", "lente", "Girá la lente ámbar hacia las butacas", -3.4, -0.9, "Una columna de polvo cruza la platea. Sobre cada asiento vacío se dibuja una sombra.")
+	marca("ts_lente", "ts_lente", "faro", "Girá la lente azul", 3.4, -0.9, "La luz se vuelve azul y los aplausos redoblan. Vienen de arriba.")
 	zona_mision("ts_luces", "Galería de Candilejas", 17)
 
 func ts_poleas() -> void:
-	giro = 0.0
-	for zt in [-10, -5]:
-		_telar_ts(0, zt, 7, 9)
-	for i in 5:
-		var alto := 2+i*1.05
-		_tabla_ts(-5+i*2.5, -6, (9+alto)/2.0, Vector3(0.08, 9-alto, 0.08), "cuero")
-		_tabla_ts(-5+i*2.5, -6, alto, Vector3(1.15, 1.42, 0.85), "hierro")
-	marca("ts_contrapeso", "ts_contrapeso", "herramientas", "Liberar la luna", -6, -3, "La luna roza el suelo. Alguien sale por la trampilla trasera.")
-	inscripcion("tablilla", 3, 2, "Patio de Tramoya", "Verificar siempre los nudos de la luna. La última vez se llevó a un actor.")
-	manada("ts_tramoya_violin", ["tramoya_violin"], 1, -6, 7, 3)
-	manada("ts_contrapeso_seda", ["contrapeso_seda"], 1, 7, 5, 3)
-	manada("ts_nudo_italiano", ["nudo_italiano"], 1, 10, 0, 3)
-	cofre(premio(2), -2, -1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("accion_ts_cuerda", "accion_ts_cuerda", "herramientas", "Fijá la cuerda al caballete", 0, -2, "La cuerda tira dos veces. Alguien contesta con los nudillos desde la luna de cartón.")
+	giro = -0.6
+	# La luna de cartón cuelga de cuatro sogas, y cada soga tiene su nudo. Todo lo demás está para que no se note que pesa.
+	var luna := Node3D.new()
+	for ex: float in [-1.0, 1.0]:
+		for ez: float in [-1.0, 1.0]:
+			luna.add_child(kit.block(Vector3(0.45, 10.6, 0.45), "madera_viga", Vector3(ex * 4.2, -2.6, ez * 4.2)), true)
+			luna.add_child(kit.cylinder(0.44, 0.44, 0.46, "paja", Vector3(ex * 4.2, 1.0, ez * 4.2), 10), true) # el nudo
+		luna.add_child(kit.box(Vector3(0.4, 0.45, 9.4), "madera_viga", Vector3(ex * 4.2, 8.0, 0)), true)
+		luna.add_child(kit.box(Vector3(0.09, 2.6, 0.09), "paja", Vector3(ex * 1.3, 5.9, 0)), true)
+	luna.add_child(kit.box(Vector3(9.4, 0.4, 0.4), "madera_viga", Vector3(0, 8.4, 0)), true)
+	var cara := Node3D.new()
+	cara.position = Vector3(0, 4.3, 0)
+	cara.rotation = Vector3(PI * 0.5 - 0.12, 0, 0.1)
+	cara.add_child(kit.cylinder(2.3, 2.3, 0.4, "hueso", Vector3(0, -0.2, 0), 14), true)
+	for q: Array in [[-0.8, -0.7, 0.5], [0.9, -0.2, 0.34], [0.2, -1.4, 0.26]]:
+		cara.add_child(kit.cylinder(q[2], q[2], 0.05, "revoque", Vector3(q[0], 0.19, q[1]), 12), true)
+	cara.add_child(kit.box(Vector3(0.9, 0.08, 1.3), "madera_tabla", Vector3(-0.1, 0.17, 1.1)), true) # la trampilla
+	luna.add_child(cara, true)
+	_armar_ts(luna, 0, 0)
+	pon("escalera_mano", -4.2, -3.6, PI, 1.3)
+	# Los contrapesos, cada uno a la altura de lo que sostiene.
+	_boca_ts(-10.0, 3.6, 6.2, 6.0, PI * 0.5)
+	for i in 4:
+		var bolsa := Node3D.new()
+		bolsa.add_child(kit.box(Vector3(0.07, 5.0 - i * 0.9, 0.07), "paja", Vector3(0, 1.0, 0)), true)
+		bolsa.add_child(kit.cylinder(0.42, 0.3, 1.05, "tela", Vector3.ZERO, 10), true)
+		bolsa.add_child(kit.cylinder(0.33, 0.33, 0.12, "hierro", Vector3(0, 1.0, 0), 10), true)
+		_armar_ts(bolsa, -10.0, 5.6 - i * 1.3, i * 0.6, 0.35 + i * 0.9 + _cota(-10.0, 3.6) - _cota(-10.0, 5.6 - i * 1.3))
+	# El caballete donde se ata el cabo.
+	var caballete := Node3D.new()
+	for lado: float in [-1.0, 1.0]:
+		for abre: float in [-1.0, 1.0]:
+			var pata := _centrado(Vector3(0.18, 2.6, 0.18), "madera_viga", abre * 0.3)
+			pata.position = Vector3(abre * -0.42, 0.3, lado * 1.1)
+			caballete.add_child(pata, true)
+	caballete.add_child(kit.block(Vector3(0.3, 0.3, 2.9), "madera_viga", Vector3(0, 1.4, 0)), true)
+	caballete.add_child(kit.cylinder(0.3, 0.3, 0.5, "paja", Vector3(0, 1.3, 0), 10), true)
+	_armar_ts(caballete, 7.0, -7.0, 0.5)
+	pon("malacate", 2.4, -9.6, 0.2)
+	pon("caja", -6.4, -7.4, 0.6)
+	pon("costal", -7.2, -6.6, 1.4)
+	pon("costal", -12.2, 6.2, 0.3)
+	brillo(0, 2.2, 3.4, 2.4, 10, Color("dfe8ff"))
+	brillo(0, -2.4, 5.0, 1.6, 8, Color("dfe8ff"))
+	farol(6.4, 6.6)
+	farol(-6.6, -2.0)
+	inscripcion("tablilla", 1.0, 7.4, "Patio de Tramoya", "Verificar siempre los nudos de la luna. La última vez se llevó a un actor.")
+	manada("ts_tramoya_violin", ["tramoya_violin"], 2, -2.4, 11.4, 3.5)
+	manada("ts_contrapeso_seda", ["contrapeso_seda", "nudo_italiano"], 3, -6.4, -11.4, 3.0)
+	manada("ts_nudo_italiano", ["nudo_italiano"], 4, 11.6, 1.0, 3.5)
+	cofre(premio(2), 9.8, -9.6, -0.8)
+	marca("nudo_luna_1", "nudo_luna", "runa", "Revisá el nudo", -5.3, 5.0, "Este es de Justo: doble vuelta y un tirón. No se movió en años.")
+	marca("nudo_luna_2", "nudo_luna", "runa", "Revisá el nudo", 5.4, 3.6, "Está tibio. Algo se frotó contra la soga toda la noche.")
+	marca("nudo_luna_3", "nudo_luna", "runa", "Revisá el nudo", 3.8, -5.4, "Lo ataron al revés. Es el nudo de alguien que miraba desde arriba.")
+	marca("nudo_luna_4", "nudo_luna", "runa", "Revisá el nudo", -5.4, -4.6, "Entre las hebras hay un pelo trenzado, con una cinta verde.")
+	marca("accion_ts_cuerda", "accion_ts_cuerda", "torno", "Fijá la cuerda al caballete", 5.6, -6.0, "La cuerda tira dos veces. Alguien contesta con los nudillos desde la luna de cartón.")
+	marca("ts_contrapeso", "ts_contrapeso", "carga", "Soltá el contrapeso", -8.2, 3.4, "La luna roza el suelo. Alguien sale por la trampilla trasera.")
 	zona_mision("ts_poleas", "Patio de Tramoya", 17)
 
 func ts_escena() -> void:
-	giro = 0.0
-	_telar_ts(0, -8, 9, 8)
-	_tabla_ts(0, -8, 0.15, Vector3(18, 0.36, 7), "madera_tabla")
-	for lado in [-1,1]:
-		for i in 6:
-			_tabla_ts(lado*(5.6+i*0.55), -8+0.29*(i%2), 4.1, Vector3(0.59, 7.7, 0.36), "tela")
-		brillo(lado*4, -5, 1, 3, 10, Color("f25473"))
-	_tabla_ts(0, -10, 4, Vector3(9, 7.6, 0.16), "obsidiana")
-	inscripcion("tablilla", 3, 2, "Escenario del Último Acto", "Se ruega a las sombras salir junto con su dueño.")
-	manada("ts_aplauso_hueco", ["aplauso_hueco"], 1, -6, 7, 3)
-	manada("ts_primera_sombra", ["primera_sombra"], 1, 7, 5, 3)
-	manada("ts_dama_abanico", ["dama_abanico"], 1, 10, 0, 3)
-	cofre(premio(2), -2, -1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("accion_ts_bis", "accion_ts_bis", "herramientas", "Bajá el telón", 0, -2, "La sombra se encoge hasta encajar otra vez bajo los talones de Perla.")
+	giro = 3.3
+	# El único escenario entero. La loma hace de paraíso: desde arriba aplaude gente que no vino.
+	var tablas := Node3D.new()
+	tablas.add_child(kit.block(Vector3(14.4, 2.0, 7.4), "madera_tabla", Vector3(0, -1.3, 0)), true)
+	tablas.add_child(kit.block(Vector3(3.2, 1.65, 0.7), "madera_viga", Vector3(0, -1.3, 4.0)), true) # el escalón
+	tablas.add_child(kit.box(Vector3(1.5, 0.06, 1.5), "hierro", Vector3(3.6, 0.7, 0.4)), true) # el escotillón
+	tablas.add_child(kit.block(Vector3(13.0, 7.2, 0.2), "obsidiana", Vector3(0, -1.0, -3.4)), true)
+	for i in 9: # la ciudad pintada, más linda que la de afuera
+		var alto := 1.6 + absf(sin(i * 1.7)) * 2.4
+		tablas.add_child(kit.box(Vector3(0.95, alto, 0.12), "marmol_aguja", Vector3((i - 4) * 1.3, 0.7, -3.26)), true)
+		tablas.add_child(kit.box(Vector3(0.18, 0.3, 0.06), "oro", Vector3((i - 4) * 1.3 + 0.15, 0.7 + alto * 0.6, -3.18)), true)
+	var sol := kit.cylinder(0.9, 0.9, 0.1, "hueso", Vector3(-3.4, 4.9, -3.26), 14)
+	sol.rotation.x = PI * 0.5
+	tablas.add_child(sol, true)
+	_armar_ts(tablas, 0, -7.4)
+	_boca_ts(0, -4.2, 16.2, 7.2)
+	_telon_ts(-6.0, -5.0, 2.8, 6.9)
+	_telon_ts(6.0, -5.0, 2.8, 6.9)
+	var bambalina := Node3D.new()
+	for i in 13:
+		bambalina.add_child(kit.box(Vector3(1.2, 1.1 + 0.35 * absf(i - 6) / 6.0, 0.2), "tela", Vector3((i - 6) * 1.16, 6.15 - 0.35 * absf(i - 6) / 6.0, 0.1 if i % 2 == 0 else -0.1)), true)
+	_armar_ts(bambalina, 0, -4.5)
+	for lado: float in [-4.0, 4.0]:
+		_candilejas_ts(lado, -4.0, 4, 0.0, 0.7 + _cota(0, -7.4) - _cota(lado, -4.0))
+	brillo(0, -7.0, 4.2, 2.6, 10, Color("f25473"))
+	# El torno del telón, a un costado, y los ramos que tiraron.
+	pon("malacate", 10.0, -4.6, -PI * 0.5)
+	pon("cadena", 8.5, -4.1, 0.0, 1.6, 7.0)
+	for q: Vector2 in [Vector2(-2.2, -1.6), Vector2(2.8, -0.9), Vector2(1.0, 0.4)]:
+		var ramo := Node3D.new()
+		ramo.add_child(kit.cylinder(0.05, 0.2, 0.55, "paja", Vector3.ZERO, 8), true)
+		ramo.add_child(kit.boulder(Vector3(0.5, 0.34, 0.5), "musgo", 1, Vector3(0, 0.62, 0)), true)
+		ramo.rotation.x = 1.35
+		var tirado := Node3D.new()
+		tirado.add_child(ramo, true)
+		_armar_ts(tirado, q.x, q.y, q.x * 1.9, 0.18)
+	for i in 4: # las sillas de la primera fila, tumbadas de tanto pararse
+		pon("silla", -9.0 + i * 1.5, 1.4 + (i % 2) * 0.7, i * 1.3)
+	pon("candelabro", -8.9, -2.6)
+	farol(5.6, 4.4)
+	farol(-10.8, 3.8)
+	inscripcion("tablilla", -4.6, 3.8, "Escenario del Último Acto", "Se ruega a las sombras salir junto con su dueño.")
+	manada("ts_aplauso_hueco", ["aplauso_hueco"], 4, -6.4, 9.4, 4.0)
+	manada("ts_primera_sombra", ["primera_sombra", "dama_abanico"], 2, 1.4, 3.6, 2.2)
+	manada("ts_dama_abanico", ["dama_abanico"], 3, 10.4, 7.0, 3.5)
+	cofre(premio(2), -5.2, -12.8, PI)
+	marca("accion_ts_bis", "accion_ts_bis", "badajo", "Bajá el telón", 8.6, -2.4, "La sombra se encoge hasta encajar otra vez bajo los talones de Perla.")
 	zona_mision("ts_escena", "Escenario del Último Acto", 17)
 
 func ts_ropa() -> void:
-	giro = 0.0
-	_telar_ts(0, -7, 6, 4)
-	for i in 6:
-		_tabla_ts(i*2-5, -7, 2.7, Vector3(1.76, 2.46+i%3*0.3, 0.1), "cuero" if i%2 else "tela")
-	_espejo_ts(-9, -6)
-	_espejo_ts(9, -6)
-	inscripcion("tablilla", 3, 2, "Sastrería de Mimbre", "Un traje por actor. Los dobles traen el suyo.")
-	manada("ts_sastre_mimbre", ["sastre_mimbre"], 1, -6, 7, 3)
-	manada("ts_percha_curva", ["percha_curva"], 1, 7, 5, 3)
-	cofre(premio(2), -2, -1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("accion_ts_bota", "accion_ts_bota", "herramientas", "Descosé la cinta del zapato", 0, -2, "Las dos botas dejan de zapatear al mismo tiempo.")
+	giro = -0.9
+	# En el medio quedó el molde grande, el primero que se tejió. Los trajes dan vueltas alrededor y las tijeras montan guardia.
+	var horma := Node3D.new()
+	horma.add_child(kit.block(Vector3(0.36, 6.0, 0.36), "madera_viga", Vector3(0, -1.2, 0)), true)
+	for i in 9:
+		var ancho: float = [1.05, 1.2, 1.1, 0.85, 0.7, 0.85, 1.05, 1.1, 0.7][i]
+		horma.add_child(kit.cylinder(ancho, ancho, 0.14, "paja", Vector3(0, 0.7 + i * 0.44, 0), 14), true)
+	for i in 8:
+		var a := TAU * i / 8.0
+		horma.add_child(kit.box(Vector3(0.09, 1.2, 0.09), "paja", Vector3(sin(a) * 1.12, 0.7, cos(a) * 1.12)), true)
+		horma.add_child(kit.box(Vector3(0.09, 1.1, 0.09), "paja", Vector3(sin(a) * 0.78, 1.95, cos(a) * 0.78)), true)
+		horma.add_child(kit.box(Vector3(0.09, 1.0, 0.09), "paja", Vector3(sin(a) * 1.04, 3.1, cos(a) * 1.04)), true)
+	horma.add_child(kit.boulder(Vector3(0.8, 1.0, 0.8), "paja", 0, Vector3(0, 5.2, 0)), true)
+	for lado: float in [-1.0, 1.0]: # la cinta de medir, a medio cruzar
+		horma.add_child(kit.box(Vector3(0.12, 2.4, 0.05), "oro", Vector3(lado * 0.5, 1.7, 1.14)), true)
+	horma.add_child(kit.solid(Vector3(1.8, 4.6, 1.8)), true)
+	_armar_ts(horma, 0.6, -1.4, 0.3)
+	brillo(0.6, 0.6, 3.4, 2.0, 8, Color("ffcf8a"))
+	_calesita_ts(-7.6, 4.0, 7)
+	_calesita_ts(-8.8, -4.6, 6, 0.4)
+	_calesita_ts(8.6, 8.2, 5, 0.9)
+	# La mesa de corte y las tijeras clavadas en el piso.
+	pon("mesa", 5.6, -7.4)
+	pon("mesa", 7.4, -7.4)
+	for i in 4:
+		var rollo := kit.cylinder(0.16, 0.16, 1.5, ["tela", "cuero", "cera", "paja"][i], Vector3.ZERO, 10)
+		rollo.rotation = Vector3(PI * 0.5, 0, 0)
+		var sobre := Node3D.new()
+		sobre.add_child(rollo, true)
+		_armar_ts(sobre, 5.2 + i * 0.4, -8.1, 0.1 * i, 1.24)
+	var tijeras := Node3D.new()
+	for lado: float in [-1.0, 1.0]:
+		var hoja := _centrado(Vector3(0.42, 5.2, 0.12), "hierro", lado * 0.3)
+		hoja.position = Vector3(lado * 0.3, 1.0, lado * 0.08)
+		tijeras.add_child(hoja, true)
+		for i in 8:
+			var gajo := _centrado(Vector3(0.44, 0.16, 0.18), "bronce", TAU * i / 8.0 + PI * 0.5)
+			gajo.position = Vector3(-lado * 0.72 + cos(TAU * i / 8.0) * 0.5, 3.8 + sin(TAU * i / 8.0) * 0.5, lado * 0.08)
+			tijeras.add_child(gajo, true)
+	_armar_ts(tijeras, 10.6, -2.6, -0.7)
+	_espejo_ts(11.6, 2.8, -PI * 0.5)
+	# Las dos izquierdas, en su tarima.
+	var tablado := Node3D.new()
+	tablado.add_child(kit.block(Vector3(2.4, 1.0, 1.7), "madera_viga", Vector3(0, -0.7, 0)), true)
+	for lado: float in [-1.0, 1.0]:
+		var bota := Node3D.new()
+		bota.position = Vector3(lado * 0.52, 0.3, 0)
+		bota.rotation = Vector3(0, 0.25 * lado, -0.08)
+		bota.add_child(kit.box(Vector3(0.34, 0.24, 0.95), "cuero", Vector3(0, 0.05, -0.18)), true)
+		bota.add_child(kit.box(Vector3(0.3, 0.1, 0.26), "madera_viga", Vector3(0, -0.02, 0.2)), true)
+		bota.add_child(kit.cylinder(0.17, 0.24, 0.85, "cuero", Vector3(0, 0.26, 0.12), 10), true)
+		bota.add_child(kit.cylinder(0.26, 0.26, 0.1, "tela", Vector3(0, 0.86, 0.12), 10), true)
+		tablado.add_child(bota, true)
+	_armar_ts(tablado, 3.4, 5.6, 0.5)
+	brillo(3.4, 5.6, 2.2, 1.6, 5)
+	farol(-4.4, -9.4)
+	farol(6.6, 1.8)
+	inscripcion("tablilla", -2.6, 11.8, "Sastrería de Mimbre", "Un traje por actor. Los dobles traen el suyo.")
+	manada("ts_percha_curva", ["percha_curva"], 4, -11.4, 0.0, 3.0)
+	manada("ts_sastre_mimbre", ["sastre_mimbre"], 2, 3.4, 11.4, 3.0)
+	manada("ts_costura", ["sastre_mimbre", "percha_curva"], 2, 0.6, -10.6, 2.5)
+	cofre(premio(2), 9.2, -9.4, -0.5)
+	marca("pisada_bota_1", "pisada_bota", "huella", "Mirá la pisada", -4.4, 7.4, "Un pie izquierdo. Al lado, otro izquierdo. El talón marca el tres.")
+	marca("pisada_bota_2", "pisada_bota", "huella", "Mirá la pisada", -5.2, -0.6, "Acá giraron juntas. Hay una raya de bastón que ya no las sigue.")
+	marca("pisada_bota_3", "pisada_bota", "huella", "Mirá la pisada", 3.0, -5.2, "Las pisadas suben a la mesa de corte y bajan del otro lado, siempre a tiempo.")
+	marca("accion_ts_bota", "accion_ts_bota", "corazon", "Descosé la cinta del zapato", 2.4, 7.4, "Las dos botas dejan de zapatear al mismo tiempo.")
 	zona_mision("ts_ropa", "Sastrería de Mimbre", 17)
 
 func ts_teatro() -> void:
-	giro = 0.0
-	_telar_ts(0, -13, 10, 7)
-	for lado in [-1,1]:
-		_telar_ts(14*lado, 5, 4, 4)
-		_tabla_ts(14*lado, 5, 4.5, Vector3(8.8, 0.32, 7), "madera_tabla")
-		_tabla_ts(14*lado, 2, 2.1, Vector3(8, 4.25, 0.22), "revoque")
-		_tabla_ts(14*lado, 7, 0.58, Vector3(6, 1.15, 1.2))
-		_tabla_ts(14*lado, 7, 1.97, Vector3(0.17, 1.88, 0.17), "bronce")
-		_tabla_ts(14*lado, 7, 2.92, Vector3(5.8, 0.21, 0.5))
-		_butaca_ts(lado*6, 12)
-		brillo(lado*8, -12, 4.7, 3, 12, Color("ffad6f"))
-	for i in 5:
-		_tabla_ts((i-2)*4, -14, 4.9, Vector3(3.1, 3.3, 0.15), "tela")
-		_tabla_ts((i-2)*4, -14, 4.9, Vector3(0.45, 2.3, 0.22), "bronce", (i-2)*0.32)
-	_tabla_ts(0, 0, 0.22, Vector3(5, 0.45, 2.4), "marmol_aguja")
-	inscripcion("tablilla", 3, 2, "El Teatro de las Sombras", "Última función. Por enfermedad de la protagonista se presenta su sombra.")
-	inscripcion("reglas", -3, 2, "Indicaciones para los extras", "Cuando el foco sea rojo, salí de la luz. Si el patio se pone violeta, buscá el haz verde o salí del círculo antes del golpe.")
-	_punto("ts_irina1", 2.1, 7.7)
-	_punto("ts_irina2", 1.3, 4.6)
-	_vecino("irina", 2.1, 7.7)
-	_punto("ts_justo1", 8.0, 0.4)
-	_punto("ts_justo2", 4.8, 0.2)
-	_vecino("justo", 8.0, 0.4)
-	_punto("ts_perla1", 2.9, -7.5)
-	_punto("ts_perla2", 1.7, -4.5)
-	_vecino("perla", 2.9, -7.5)
-	_punto("ts_polo1", -6.2, -5.0)
-	_punto("ts_polo2", -3.7, -3.0)
-	_vecino("polo", -6.2, -5.0)
-	_punto("ts_marta1", -6.7, 4.3)
-	_punto("ts_marta2", -4.0, 2.6)
-	_vecino("marta", -6.7, 4.3)
+	giro = -0.3
+	# La fachada mira a la plaza y la plaza es el camarín de todos: cada oficio tiene su puesto y comen en la misma mesa.
+	_boca_ts(0, -14.0, 15.0, 7.0)
+	var frente := Node3D.new()
+	frente.add_child(kit.block(Vector3(14.6, 8.4, 0.4), "revoque", Vector3(0, -1.6, -1.0)), true)
+	for lado: float in [-1.0, 1.0]:
+		frente.add_child(kit.box(Vector3(1.4, 4.4, 0.14), "madera_viga", Vector3(lado * 0.75, -1.2, -0.75)), true)
+		frente.add_child(kit.box(Vector3(0.1, 0.5, 0.12), "oro", Vector3(lado * 0.2, 1.0, -0.64)), true)
+		for i in 2: # los carteles de las funciones que no se dieron
+			frente.add_child(kit.box(Vector3(1.5, 2.2, 0.08), "cera" if i == 0 else "tela", Vector3(lado * (3.0 + i * 2.2), 0.7, -0.76)), true)
+			frente.add_child(kit.box(Vector3(0.8, 1.1, 0.1), "obsidiana", Vector3(lado * (3.0 + i * 2.2), 1.0, -0.74)), true)
+	frente.add_child(kit.block(Vector3(7.0, 0.3, 2.8), "bronce", Vector3(0, 3.9, 0.6)), true) # la marquesina
+	for i in 9:
+		frente.add_child(kit.cylinder(0.12, 0.12, 0.16, "oro", Vector3((i - 4) * 0.8, 3.76, 1.8), 8), true)
+	frente.add_child(kit.block(Vector3(5.0, 1.65, 1.6), "marmol_aguja", Vector3(0, -1.5, 0)), true) # el umbral
+	for lado: float in [-1.0, 1.0]: # la que ríe y la que llora
+		var mascara := Node3D.new()
+		mascara.position = Vector3(lado * 1.1, 5.7, -0.72)
+		mascara.rotation.z = lado * -0.16
+		var cara := kit.cylinder(0.85, 0.85, 0.16, "oro" if lado > 0.0 else "hierro", Vector3(0, 0, -0.08), 14)
+		cara.rotation.x = PI * 0.5
+		mascara.add_child(cara, true)
+		for ojo: float in [-1.0, 1.0]:
+			mascara.add_child(kit.box(Vector3(0.28, 0.14, 0.08), "obsidiana", Vector3(ojo * 0.32, 0.16, 0.06)), true)
+			var boca := _centrado(Vector3(0.42, 0.12, 0.08), "obsidiana", ojo * lado * 0.45)
+			boca.position = Vector3(ojo * 0.18, -0.34, 0.09)
+			mascara.add_child(boca, true)
+		frente.add_child(mascara, true)
+	_armar_ts(frente, 0, -14.0)
+	brillo(0, -11.8, 3.2, 2.8, 12, Color("ffad6f"))
+	pon("silla", -3.6, -11.6, PI)
+	pon("silla", -4.4, -11.6, PI)
+	pon("piso_circular", 0, -1.6, 0, 1.0, 0.02)
+	_sin_pasto(0, -1.6, 5.0)
+	# La concha de Irina, sacada del escenario. Desde adentro se le oye la voz a cualquiera.
+	var concha := Node3D.new()
+	concha.add_child(kit.block(Vector3(3.4, 0.9, 2.2), "madera_tabla", Vector3(0, -0.8, 0)), true)
+	for i in 7:
+		var a := PI * i / 6.0
+		var gajo := _centrado(Vector3(0.95, 0.16, 2.0 + 0.5 * sin(a)), "tela" if i % 2 == 0 else "cuero", a + PI * 0.5)
+		gajo.position = Vector3(cos(a) * 1.6, 0.3 + sin(a) * 1.7, 0)
+		concha.add_child(gajo, true)
+	concha.add_child(kit.block(Vector3(3.0, 1.9, 0.16), "madera_tabla", Vector3(0, -0.1, -0.95)), true)
+	concha.add_child(kit.box(Vector3(0.8, 0.5, 0.5), "madera_viga", Vector3(0, 0.1, 0.2)), true)
+	concha.add_child(kit.box(Vector3(0.6, 0.06, 0.4), "cera", Vector3(0, 0.6, 0.2)), true)
+	_armar_ts(concha, -9.6, -7.4, 0.85)
+	brillo(-8.8, -6.6, 1.6, 1.4, 5, Color("ffcf8a"))
+	# La torre de Justo: su cielo de repuesto, colgado bajito.
+	_boca_ts(10.8, -8.0, 5.2, 6.0, -0.75)
+	for i in 3:
+		var nube := Node3D.new()
+		nube.add_child(kit.box(Vector3(0.07, 3.4 - i * 0.8, 0.07), "paja", Vector3(0, 0.4, 0)), true)
+		nube.add_child(kit.boulder(Vector3(1.5, 0.8, 0.5), "nieve", i, Vector3(0, 0.2, 0)), true)
+		var en := _dentro_ao(10.8, -8.0, -0.75, (i - 1) * 1.5, 0)
+		_armar_ts(nube, en.x, en.y, -0.75, 2.4 + i * 0.8 + _cota(10.8, -8.0) - _cota(en.x, en.y))
+	pon("malacate", 13.2, -4.6, -1.2)
+	pon("costal", 8.0, -10.2, 0.4)
+	# El camarín de Perla y la ropería de Polo, enfrentados.
+	_puesto_ts(14.2, 3.0, -PI * 0.5)
+	_puesto_ts(-14.2, 3.6, PI * 0.5, "cuero")
+	pon("mesa", 15.2, 3.0, PI * 0.5)
+	var tocador := Node3D.new()
+	tocador.add_child(kit.box(Vector3(1.3, 1.2, 0.1), "bronce"), true)
+	tocador.add_child(kit.box(Vector3(1.05, 0.95, 0.06), "cristal", Vector3(0, 0.12, 0.05)), true)
+	for i in 4:
+		for lado: float in [-1.0, 1.0]:
+			tocador.add_child(kit.box(Vector3(0.09, 0.09, 0.09), "oro", Vector3(lado * 0.59, 0.15 + i * 0.3, 0.08)), true)
+	_armar_ts(tocador, 15.5, 3.0, -PI * 0.5, 1.08)
+	pon("baul", 15.0, 1.2, -PI * 0.5)
+	for i in 4: # los trajes en arreglo
+		var colgado := Node3D.new()
+		var mat: String = ["tela", "plumas", "cera", "cuero"][i]
+		colgado.add_child(kit.box(Vector3(0.62, 0.7, 0.2), mat, Vector3(0, 1.4, 0)), true)
+		colgado.add_child(kit.cylinder(0.36, 0.2, 0.9, mat, Vector3(0, 0.52, 0), 10), true)
+		_armar_ts(colgado, -15.5, 5.0 - i * 0.85, PI * 0.5)
+	_armar_ts(kit.box(Vector3(4.7, 0.08, 0.08), "bronce"), -15.5, 3.6, PI * 0.5, 2.1)
+	pon("mesa", -13.2, 5.2, 0.0, 0.8)
+	pon("maniqui_base", -13.0, 1.8, 0.0, 1.2)
+	pon("maniqui_poste", -13.0, 1.8, 0.0, 1.5)
+	# El podio de Marta, con tres atriles que la esperan.
+	var podio := Node3D.new()
+	podio.add_child(kit.block(Vector3(1.8, 1.3, 1.5), "madera_viga", Vector3(0, -1.0, 0)), true)
+	podio.add_child(kit.box(Vector3(1.9, 0.08, 1.6), "bronce", Vector3(0, 0.24, 0)), true)
+	_armar_ts(podio, -4.6, 12.0)
+	for i in 3:
+		_atril_ts(-6.8 + i * 2.2, 14.6 + absf(i - 1) * -0.5, (i - 1) * 0.4)
+	# La mesa larga.
+	pon("mesa", 5.6, 9.8)
+	pon("mesa", 7.4, 9.8)
+	pon("velas", 6.5, 9.8, 0.0, 0.7, 1.05)
+	for lado: float in [-1.0, 1.0]:
+		for fondo: float in [-1.0, 1.0]:
+			_armar_ts(kit.block(Vector3(0.2, 4.2, 0.2), "madera_viga"), 6.5 + lado * 4.2, 9.8 + fondo * 3.0, 0.0, -1.1)
+	var lona := _centrado(Vector3(9.0, 0.1, 6.6), "tela")
+	lona.rotation.x = 0.05
+	_armar_ts(lona, 6.5, 9.8, 0.0, 3.0)
+	brillo(6.5, 9.8, 2.5, 1.8, 8, Color("ffcf8a"))
+	for q: Vector2 in [Vector2(-5.4, -10.4), Vector2(6.2, -5.4), Vector2(-8.8, 8.8), Vector2(9.6, 5.4)]:
+		farol(q.x, q.y)
+	inscripcion("tablilla", 4.6, -10.6, "El Teatro de las Sombras", "Última función. Por enfermedad de la protagonista se presenta su sombra.")
+	inscripcion("reglas", -1.6, 5.6, "Indicaciones para los extras", "Cuando el foco sea rojo, salí de la luz. Si el patio se pone violeta, buscá el haz verde o salí del círculo antes del golpe.")
+	for q: Array in [["ts_irina1", -7.9, -5.9, -9.6, -7.4], ["ts_irina2", -3.4, -5.0, 0.0, -14.0], ["ts_justo1", 9.0, -6.2, 10.8, -8.0], ["ts_justo2", 12.2, -2.2, 6.0, -2.0],
+			["ts_marta1", -4.6, 10.2, -4.6, 14.0], ["ts_marta2", -0.6, 9.4, 4.0, 4.0], ["ts_perla1", 13.4, 3.0, 16.0, 3.0], ["ts_perla2", 2.4, -4.4, 0.0, -14.0],
+			["ts_polo1", -13.2, 3.6, -16.0, 3.6], ["ts_polo2", -9.4, 5.6, -4.0, 2.0], ["ts_marquesina", 1.8, -10.0, 0.0, -14.0],
+			["ts_mesa1", 4.6, 7.9, 5.0, 9.8], ["ts_mesa2", 6.6, 7.9, 6.6, 9.8], ["ts_mesa3", 4.6, 11.7, 5.0, 9.8], ["ts_mesa4", 6.6, 11.7, 6.6, 9.8], ["ts_mesa5", 9.4, 9.8, 7.4, 9.8]]:
+		_punto(q[0], q[1], q[2], Vector2(q[3], q[4]))
+	_vecino("irina", -7.9, -5.9)
+	_vecino("justo", 9.0, -6.2)
+	_vecino("marta", -4.6, 10.2)
+	_vecino("perla", 13.4, 3.0)
+	_vecino("polo", -13.2, 3.6)
 	zona_mision("ts_teatro", "El Teatro de las Sombras", 22)
 
 func ts_foso() -> void:
-	giro = 0.0
-	for i in 9:
-		var alto := 1.6+0.85*absf(i-4)
-		_tabla_ts((i-4)*1.1, -10, alto/2, Vector3(0.83, alto, 0.76), "bronce")
-	for lado in [-1,1]:
-		for i in 3:
-			_butaca_ts((3+i*2)*lado,-4)
-			_tabla_ts((3+i*2)*lado,-5,0.64,Vector3(0.11,1.3,0.11),"hierro")
-			_tabla_ts((3+i*2)*lado,-5,1.34,Vector3(1.22,0.11,0.77),"madera_tabla")
-	inscripcion("tablilla", 3, 2, "Foso de los Músicos", "Compases de silencio a cargo del público.")
-	manada("ts_fagot_viudo", ["fagot_viudo"], 1, -6, 7, 3)
-	manada("ts_timbal_parche", ["timbal_parche"], 1, 7, 5, 3)
-	manada("ts_clave_de_pico", ["clave_de_pico"], 1, 10, 0, 3)
-	cofre(premio(2), -2, -1)
-	brillo(0, -3, 2.5, 2, 8)
-	marca("accion_ts_silencio", "accion_ts_silencio", "herramientas", "Guardá la batuta en el estuche", 0, -2, "Las partituras dejan de temblar. Por un instante se oye respirar al público.")
+	giro = 2.7
+	# La orquesta se durmió en la mitad de una nota. El órgano la sigue sosteniendo para que nadie se despierte de golpe.
+	var organo := Node3D.new()
+	organo.add_child(kit.block(Vector3(9.2, 2.9, 1.5), "madera_viga", Vector3(0, -1.2, 0)), true)
+	for i in 13:
+		var alto := 2.2 + 0.62 * absf(i - 6)
+		organo.add_child(kit.cylinder(0.27, 0.32, alto, "bronce", Vector3((i - 6) * 0.68, 1.7, 0), 12), true)
+		organo.add_child(kit.box(Vector3(0.26, 0.14, 0.06), "obsidiana", Vector3((i - 6) * 0.68, 2.1, 0.3)), true)
+	organo.add_child(kit.solid(Vector3(8.8, 3.0, 0.8), Vector3(0, 1.7, 0)), true)
+	organo.add_child(kit.block(Vector3(3.0, 0.2, 0.8), "madera_tabla", Vector3(0, 0.9, 1.0)), true)
+	for i in 12:
+		organo.add_child(kit.box(Vector3(0.2, 0.06, 0.5), "hueso" if i % 3 != 1 else "obsidiana", Vector3((i - 5.5) * 0.23, 1.1, 1.05)), true)
+	_armar_ts(organo, 0, -9.0)
+	brillo(0, -7.0, 2.4, 2.2, 9, Color("ffb35c"))
+	# Dos filas de sillas en abanico alrededor del podio.
+	var podio := Node3D.new()
+	podio.add_child(kit.block(Vector3(1.8, 1.4, 1.5), "madera_viga", Vector3(0, -1.0, 0)), true)
+	_armar_ts(podio, 0, 5.0)
+	for fila in 2:
+		var n := 4 + fila
+		var lejos := 4.4 + fila * 2.6
+		for i in n:
+			var a := (i - (n - 1) * 0.5) * (0.62 if fila == 0 else 0.44)
+			pon("silla", sin(a) * lejos, 5.0 - cos(a) * lejos, PI - a + 0.1 * sin(i * 3.0))
+			_atril_ts(sin(a) * (lejos - 1.0), 5.0 - cos(a) * (lejos - 1.0), PI - a)
+	# El bombo grande y los timbales, que no caben en ninguna fila.
+	var bombo := Node3D.new()
+	var aro := kit.cylinder(1.5, 1.5, 1.1, "madera_tabla", Vector3(0, 1.3, -0.55), 14)
+	aro.rotation.x = PI * 0.5
+	bombo.add_child(aro, true)
+	for lado: float in [-1.0, 1.0]:
+		var parche := kit.cylinder(1.4, 1.4, 0.06, "cera", Vector3(0, 1.3, lado * 0.58 - 0.03), 14)
+		parche.rotation.x = PI * 0.5
+		bombo.add_child(parche, true)
+		bombo.add_child(kit.box(Vector3(0.2, 1.4, 1.2), "madera_viga", Vector3(lado * 1.0, -0.8, 0)), true)
+	bombo.add_child(kit.solid(Vector3(2.8, 3.0, 1.2), Vector3(0, -0.2, 0)), true)
+	_armar_ts(bombo, 8.6, -4.4, -0.7)
+	for i in 3:
+		var timbal := Node3D.new()
+		timbal.add_child(kit.cylinder(0.3, 0.66, 0.8, "bronce", Vector3(0, 0.35, 0), 14), true)
+		timbal.add_child(kit.cylinder(0.68, 0.68, 0.06, "cera", Vector3(0, 1.14, 0), 14), true)
+		timbal.add_child(kit.block(Vector3(0.5, 1.3, 0.5), "hierro", Vector3(0, -0.8, 0)), true)
+		_armar_ts(timbal, -7.4 - i * 1.3, -5.4 + i * 1.2)
+	farol(-6.2, 6.4)
+	farol(5.6, 7.2)
+	inscripcion("tablilla", 3.4, 9.6, "Foso de los Músicos", "Compases de silencio a cargo del público.")
+	manada("ts_fagot_viudo", ["fagot_viudo"], 3, -8.6, 9.6, 3.5)
+	manada("ts_timbal_parche", ["timbal_parche"], 2, -12.0, -1.0, 2.5)
+	manada("ts_clave_de_pico", ["clave_de_pico"], 3, 11.4, 4.0, 3.5)
+	manada("ts_ensayo_foso", ["timbal_parche", "clave_de_pico"], 2, 10.4, -9.6, 2.5)
+	cofre(premio(2), -3.4, -11.4, PI)
+	marca("atril_foso_1", "atril_foso", "papeles", "Cerrá el atril", -4.6, 3.0, "La partitura dice «silencio» diecisiete veces. La última está subrayada.")
+	marca("atril_foso_2", "atril_foso", "papeles", "Cerrá el atril", 0.0, 2.8, "El violín ronca en la. Los demás le hacen los acordes.")
+	marca("atril_foso_3", "atril_foso", "papeles", "Cerrá el atril", 4.6, 3.0, "Alguien anotó, con letra dormida: «No despertar al del bombo. Hace que duerme».")
+	marca("accion_ts_silencio", "accion_ts_silencio", "vela", "Guardá la batuta en el estuche", 0.0, 6.8, "Las partituras dejan de temblar. Por un instante se oye respirar al público.")
 	zona_mision("ts_foso", "Foso de los Músicos", 17)
 
 func ts_platea() -> void:
-	giro = 0.0
-	for lado in [-1,1]:
-		for i in 12:
-			_butaca_ts((2+i%4*1.65)*lado, -9+floori(i/4.0)*2.9)
-	marca("ts_pulsos", "ts_pulsos", "herramientas", "Marcar el compás", 0, -5, "Uno. Dos. Tres. La cuarta butaca cruje sin que nadie se siente.")
-	inscripcion("tablilla", 3, 2, "Platea de las Viudas", "Se prohíbe reservar asientos para difuntos.")
-	manada("ts_platea_dentada", ["platea_dentada"], 1, -6, 7, 3)
-	manada("ts_monoculo_iris", ["monoculo_iris"], 1, 7, 5, 3)
-	manada("ts_boletero_cobre", ["boletero_cobre"], 1, 10, 0, 3)
-	cofre(premio(2), -2, -1)
-	brillo(0, -3, 2.5, 2, 8)
+	giro = 1.0
+	# Una platea entera sin escenario. Las viudas pagaron abono para dos y las butacas aprendieron a cuidar el lugar.
+	for fila in 3:
+		var lejos := 8.6 + fila * 2.3
+		for i in 8:
+			var a := ((i - 3.5) * 1.32 + (1.0 if i > 3 else -1.0)) / lejos
+			if fila == 2 and i == 6: # la que arrancaron
+				continue
+			_butaca_ts(sin(a) * lejos, -10.4 + cos(a) * lejos, a, (i * 3 + fila * 5) % 7 == 0)
+	_candilejas_ts(0, -8.2, 6)
+	var corona := Node3D.new() # la corona que dejaron donde iba el escenario
+	corona.add_child(kit.block(Vector3(0.5, 1.7, 0.5), "marmol_aguja", Vector3(0, -0.8, 0)), true)
+	for i in 10:
+		var gajo := _centrado(Vector3(0.52, 0.26, 0.26), "musgo", TAU * i / 10.0 + PI * 0.5)
+		gajo.position = Vector3(cos(TAU * i / 10.0) * 0.7, 1.7 + sin(TAU * i / 10.0) * 0.7, 0)
+		corona.add_child(gajo, true)
+	corona.add_child(kit.box(Vector3(1.6, 0.2, 0.08), "tela", Vector3(0, 1.0, 0.16)), true)
+	_armar_ts(corona, 0, -11.0)
+	for lado: float in [-1.0, 1.0]: # los palcos: el de los prismáticos y el que nunca se abrió
+		var palco := Node3D.new()
+		palco.add_child(kit.block(Vector3(3.8, 3.2, 2.6), "revoque", Vector3(0, -1.2, 0)), true)
+		palco.add_child(kit.box(Vector3(4.1, 0.2, 2.9), "bronce", Vector3(0, 2.0, 0)), true)
+		palco.add_child(kit.block(Vector3(3.8, 0.8, 0.2), "tela", Vector3(0, 2.2, 1.25)), true)
+		palco.add_child(kit.block(Vector3(3.8, 3.2, 0.2), "revoque", Vector3(0, 2.0, -1.2)), true)
+		for borde: float in [-1.0, 1.0]:
+			palco.add_child(kit.block(Vector3(0.24, 3.2, 2.6), "madera_viga", Vector3(borde * 1.8, 2.0, 0)), true)
+		palco.add_child(kit.gable(4.4, 3.4, 1.0, "teja", Vector3(0, 5.2, 0)), true)
+		if lado > 0.0:
+			palco.add_child(kit.box(Vector3(3.4, 2.4, 0.14), "tela", Vector3(0, 2.8, 1.0)), true)
+		_armar_ts(palco, lado * 11.4, -5.6, -lado * 2.0)
+	brillo(-10.4, -4.8, 3.6, 1.6, 7, Color("d7b8ff"))
+	# La boletería, de espaldas a la platea.
+	var caseta := Node3D.new()
+	caseta.add_child(kit.block(Vector3(2.4, 2.2, 2.0), "madera_tabla", Vector3(0, -1.0, 0)), true)
+	for lado: float in [-1.0, 1.0]:
+		caseta.add_child(kit.block(Vector3(0.24, 1.3, 2.0), "madera_viga", Vector3(lado * 1.08, 1.2, 0)), true)
+	caseta.add_child(kit.block(Vector3(2.4, 1.3, 0.2), "madera_tabla", Vector3(0, 1.2, -0.9)), true)
+	caseta.add_child(kit.box(Vector3(2.7, 0.1, 0.6), "bronce", Vector3(0, 1.2, 1.1)), true)
+	for i in 4:
+		caseta.add_child(kit.box(Vector3(0.05, 1.2, 0.05), "bronce", Vector3((i - 1.5) * 0.45, 1.3, 0.9)), true)
+	caseta.add_child(kit.gable(2.9, 2.6, 0.9, "teja", Vector3(0, 2.5, 0)), true)
+	_armar_ts(caseta, 6.8, 9.2, 0.3)
+	brillo(7.2, 10.8, 2.0, 1.5, 6, Color("ffcf8a"))
+	pon("baranda", 4.4, 11.8, PI * 0.5, 0.7)
+	farol(-7.4, 5.6)
+	inscripcion("tablilla", 3.4, 7.6, "Platea de las Viudas", "Se prohíbe reservar asientos para difuntos.")
+	manada("ts_platea_dentada", ["platea_dentada"], 4, -6.4, 10.0, 3.5)
+	manada("ts_monoculo_iris", ["monoculo_iris"], 2, -7.4, -11.8, 2.5)
+	manada("ts_boletero_cobre", ["boletero_cobre", "monoculo_iris"], 3, 11.6, 3.0, 3.0)
+	cofre(premio(2), 8.6, 7.2, 1.2)
+	marca("pulso_1", "ts_pulsos", "badajo", "Marcá el compás", 0.0, -3.4, "Uno. La butaca se hunde un poco, como si alguien se acomodara.")
+	marca("pulso_2", "ts_pulsos", "badajo", "Marcá el compás", -6.6, -1.4, "Dos. En la fila de atrás alguien pide silencio.")
+	marca("pulso_3", "ts_pulsos", "badajo", "Marcá el compás", 6.4, -0.8, "Tres. Un programa se cae de una falda que no está.")
+	marca("pulso_4", "ts_pulsos", "badajo", "Marcá el compás", 0.0, 4.0, "Cuatro. No fuiste vos. Crujió sola, justo a tiempo.")
 	zona_mision("ts_platea", "Platea de las Viudas", 17)
 
 func ts_ensayo() -> void:
-	giro = 0.0
+	giro = -0.25
+	# Se ensaya contra los espejos. El que repite bien la escena se va a casa; el reflejo se queda practicando.
 	for i in 5:
-		_espejo_ts(-8+i*4,-9)
-	_tabla_ts(0,-6,0.49,Vector3(7,1,1.2))
-	_tabla_ts(0,-6,1.06,Vector3(0.8,0.1,0.7),"tela")
-	marca("ts_acotacion", "ts_acotacion", "herramientas", "Leer la acotación", 0, -4, "Primero luz ámbar a la izquierda. Luego, azul a la derecha. Nunca juntas.")
-	inscripcion("tablilla", 3, 2, "Sala de Ensayo", "El libreto se lee en voz baja. La última página todavía escucha.")
-	manada("ts_libreto_suelto", ["libreto_suelto"], 1, -6, 7, 3)
-	cofre(premio(2), -2, -1)
-	brillo(0, -3, 2.5, 2, 8)
+		var a := (i - 2) * 0.56
+		_espejo_ts(sin(a) * 8.6, 1.0 - cos(a) * 8.6, -a)
+	brillo(0, -5.0, 2.8, 2.4, 10, Color("ffbc65"))
+	var marcas := [[0.0, -2.6], [-2.6, -0.4], [2.8, 0.2], [0.6, 2.2]]
+	for q: Array in marcas: # las cruces de cinta: acá se para cada uno
+		for lado: float in [-1.0, 1.0]:
+			_armar_ts(kit.box(Vector3(0.7, 0.05, 0.12), "oro"), q[0], q[1], lado * PI * 0.25, 0.01)
+	pon("muneco", -2.6, -0.4, 2.6)
+	pon("muneco", 2.8, 0.2, -2.7)
+	for i in 3: # el tercero no llegó a tener cuerpo
+		pon(["maniqui_base", "maniqui_poste", "maniqui_cabeza"][i], 0.6, 2.2, 0.0, [1.2, 1.5, 1.4][i], 2.06 if i == 2 else 0.0)
+	# El piano de ensayo, vertical y de mal humor.
+	var piano := Node3D.new()
+	piano.add_child(kit.block(Vector3(2.2, 2.3, 0.7), "madera_viga", Vector3(0, -0.6, 0)), true)
+	piano.add_child(kit.block(Vector3(2.1, 0.2, 0.5), "madera_viga", Vector3(0, 0.72, 0.55)), true)
+	for i in 14:
+		piano.add_child(kit.box(Vector3(0.12, 0.05, 0.38), "hueso" if i % 3 != 1 else "obsidiana", Vector3((i - 6.5) * 0.14, 0.92, 0.56)), true)
+	piano.add_child(kit.box(Vector3(0.7, 0.44, 0.05), "cera", Vector3(0.1, 1.15, 0.38)), true)
+	for lado: float in [-1.0, 1.0]:
+		piano.add_child(kit.box(Vector3(0.14, 1.2, 0.14), "madera_viga", Vector3(lado * 0.95, -0.45, 0.72)), true)
+	_armar_ts(piano, 8.8, 4.2, -PI * 0.5 - 0.3)
+	pon("silla", 7.2, 4.8, -PI * 0.5 - 0.3)
+	# La mesa del que dirige, tapada de versiones.
+	pon("mesa", -3.8, 6.2, 0.2)
+	pon("libros", -4.3, 6.2, 0.4, 1.0, 1.05)
+	pon("silla", -4.0, 7.6, 0.2)
+	pon("silla", -2.4, 7.2, 0.6)
+	for q: Vector2 in [Vector2(-6.2, 5.4), Vector2(-5.8, 7.6), Vector2(5.0, 6.8)]: # las pilas de libretos
+		var pila := Node3D.new()
+		for i in 6:
+			var tomo := kit.box(Vector3(0.62, 0.16, 0.46), "cera" if i % 2 == 0 else "cuero", Vector3(sin(i * 2.0 + q.x) * 0.06, i * 0.16 - 0.2, 0))
+			tomo.rotation.y = sin(i * 1.7 + q.y) * 0.4
+			pila.add_child(tomo, true)
+		pila.add_child(kit.solid(Vector3(0.6, 0.86, 0.5)), true)
+		_armar_ts(pila, q.x, q.y, q.x)
+	farol(4.0, 9.6)
+	farol(-9.6, 0.4)
+	inscripcion("tablilla", 1.4, 9.2, "Sala de Ensayo", "El libreto se lee en voz baja. La última página todavía escucha.")
+	manada("ts_libreto_suelto", ["libreto_suelto"], 4, -11.4, 8.0, 3.5)
+	manada("ts_lectura", ["farandula_doble", "libreto_suelto"], 3, 11.6, -3.4, 3.0)
+	cofre("raro", 1.4, -10.0, PI)
+	recurso("esencia", -11.2, -6.4)
+	marca("ts_acotacion_1", "ts_acotacion", "pluma", "Levantá la hoja", -5.2, 4.2, "Ámbar a la izquierda, antes de que entre nadie. Al margen hay un dibujo de un sol con pestañas.")
+	marca("ts_acotacion_2", "ts_acotacion", "pluma", "Levantá la hoja", 3.0, -4.2, "Azul a la derecha, cuando el actor miente. Está escrito con crayón, sin salirse del renglón.")
+	marca("ts_acotacion_3", "ts_acotacion", "pluma", "Levantá la hoja", 6.8, 7.4, "Nunca juntas. Si se cruzan, el que miente se ve.")
 	zona_mision("ts_ensayo", "Sala de Ensayo", 17)
 
 func ts_humo() -> void:
-	giro = 0.0
-	_telar_ts(0,-9,5,5)
-	_espejo_ts(0,-7)
-	for lado in [-1,1]:
-		humo(lado*4,-6,0.35,18,1.0)
-		_tabla_ts(lado*4,-6,0.28,Vector3(1.2,0.6,1.2),"hierro")
-	marca("ts_rostro", "ts_rostro", "herramientas", "Recoger la máscara", 0, -5, "Tiene el pelo corto. Del otro lado del espejo alguien se acomoda una trenza.")
-	inscripcion("tablilla", 3, 2, "Camerino de Humo", "Antes de salir, contar los reflejos. Si sobra uno, apagar la luz.")
-	manada("ts_escotilla_mimo", ["escotilla_mimo"], 1, -6, 7, 3)
-	manada("ts_mascara_humo", ["mascara_humo"], 1, 7, 5, 3)
-	cofre(premio(2), -2, -1)
-	brillo(0, -3, 2.5, 2, 8)
+	giro = 1.9
+	# Los carromatos formaron ronda con los espejos para adentro. El humo es el que usaban para desaparecer; a uno le salió bien.
+	for q: Array in [[-8.4, -3.8, 1.1], [7.8, -5.4, -0.8]]:
+		var carro := Node3D.new()
+		carro.add_child(kit.block(Vector3(4.6, 2.1, 2.2), "madera_tabla", Vector3(0, 0.75, 0)), true)
+		carro.add_child(kit.block(Vector3(4.0, 1.4, 1.2), "madera_viga", Vector3(0, -0.6, 0)), true)
+		carro.add_child(kit.gable(5.0, 2.7, 0.9, "tela", Vector3(0, 2.85, 0)), true)
+		carro.add_child(kit.box(Vector3(0.9, 1.7, 0.08), "madera_viga", Vector3(-1.2, 0.85, 1.12)), true)
+		carro.add_child(kit.box(Vector3(1.3, 0.9, 0.08), "cristal", Vector3(0.9, 1.5, 1.12)), true)
+		carro.add_child(kit.box(Vector3(1.5, 0.1, 0.24), "bronce", Vector3(0.9, 1.4, 1.18)), true)
+		carro.add_child(kit.block(Vector3(1.1, 1.0, 0.7), "madera_viga", Vector3(-1.2, -0.6, 1.4)), true)
+		_armar_ts(carro, q[0], q[1], q[2])
+		for borde: float in [-1.0, 1.0]:
+			for lado: float in [-1.0, 1.0]:
+				var rueda := _dentro_ao(q[0], q[1], q[2], borde * 1.6, lado * 1.22)
+				pon("rueda", rueda.x, rueda.y, q[2], 1.0)
+		var puerta := _dentro_ao(q[0], q[1], q[2], 0.9, 2.0)
+		brillo(puerta.x, puerta.y, 2.2, 1.5, 6, Color("ffbc65"))
+	for i in 3: # los tocadores
+		var a := (i - 1) * 0.42
+		var en := Vector2(sin(a) * 9.0 - 0.4, 0.6 - cos(a) * 9.0)
+		pon("mesa", en.x, en.y, -a, 0.9)
+		var luna := Node3D.new()
+		luna.add_child(kit.box(Vector3(1.2, 1.3, 0.1), "bronce", Vector3(0, 0, -0.25)), true)
+		luna.add_child(kit.box(Vector3(0.95, 1.05, 0.06), "cristal" if i != 1 else "obsidiana", Vector3(0, 0.12, -0.19)), true) # el del medio ya no refleja
+		for k in 4:
+			for lado: float in [-1.0, 1.0]:
+				luna.add_child(kit.box(Vector3(0.09, 0.09, 0.09), "oro", Vector3(lado * 0.54, 0.16 + k * 0.32, -0.16)), true)
+		_armar_ts(luna, en.x, en.y, -a, 0.97)
+	brillo(-0.4, -7.2, 2.0, 1.8, 7, Color("ffbc65"))
+	# El panel de las caras. Falta una.
+	var panel := Node3D.new()
+	for lado: float in [-1.0, 1.0]:
+		panel.add_child(kit.block(Vector3(0.2, 3.8, 0.2), "madera_viga", Vector3(lado * 1.9, -1.0, 0)), true)
+	panel.add_child(kit.block(Vector3(3.8, 1.9, 0.14), "tela", Vector3(0, 0.8, 0)), true)
+	for i in 8:
+		if i == 5:
+			continue
+		var cara := Node3D.new()
+		cara.position = Vector3((i % 4 - 1.5) * 0.88, 2.2 - floori(i / 4.0) * 0.9, 0.1)
+		cara.rotation.z = sin(i * 2.3) * 0.2
+		var ovalo := kit.cylinder(0.3, 0.3, 0.1, ["hueso", "cera", "bronce"][i % 3], Vector3(0, 0, -0.04), 12)
+		ovalo.rotation.x = PI * 0.5
+		ovalo.scale.z = 1.3
+		cara.add_child(ovalo, true)
+		for ojo: float in [-1.0, 1.0]:
+			cara.add_child(kit.box(Vector3(0.12, 0.06, 0.05), "obsidiana", Vector3(ojo * 0.12, 0.04, 0.05)), true)
+		panel.add_child(cara, true)
+	_armar_ts(panel, 0.6, -2.6)
+	for q: Vector2 in [Vector2(-3.8, -5.2), Vector2(4.2, -1.2), Vector2(-4.4, 2.8)]: # los tachos de humo
+		var tacho := Node3D.new()
+		tacho.add_child(kit.cylinder(0.42, 0.55, 1.1, "hierro", Vector3(0, -0.5, 0), 12), true)
+		tacho.add_child(kit.solid(Vector3(0.8, 1.1, 0.8), Vector3(0, -0.5, 0)), true)
+		_armar_ts(tacho, q.x, q.y)
+		humo(q.x, q.y, 0.6, 18, 1.0)
+	pon("baul", 5.0, -8.6, 0.6)
+	pon("baul", -5.6, -8.4, -0.3)
+	farol(7.6, 1.4)
+	inscripcion("tablilla", -7.2, 3.8, "Camerino de Humo", "Antes de salir, contar los reflejos. Si sobra uno, apagar la luz.")
+	manada("ts_escotilla_mimo", ["escotilla_mimo"], 4, 2.6, 9.0, 4.0)
+	manada("ts_mascara_humo", ["mascara_humo"], 3, -10.8, 7.6, 3.0)
+	manada("ts_camarin_doble", ["dama_abanico", "mascara_humo"], 2, 12.6, 1.6, 2.5)
+	cofre(premio(2), -0.4, -11.0, 0.2)
+	marca("ts_rostro", "ts_rostro", "muestra", "Recogé la máscara", 0.2, -1.2, "Tiene el pelo corto. Del otro lado del espejo alguien se acomoda una trenza.")
 	zona_mision("ts_humo", "Camerino de Humo", 17)
 
 # La Huerta del Trueno. La estructura de los silos conserva el agua en altura.

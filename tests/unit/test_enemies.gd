@@ -274,3 +274,22 @@ func test_pozo_specials() -> void:
 			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
 			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
 	eq(usados.size(), 40, "golpes sin repetir")
+
+## El Teatro de las Sombras: veinte títeres distintos y cuarenta cuadros de luces, dos por especie.
+func test_teatro_specials() -> void:
+	var usados := {}
+	for id: StringName in [&"candileja_fugaz", &"telonero_roto", &"farandula_doble", &"tramoya_violin", &"contrapeso_seda",
+			&"nudo_italiano", &"aplauso_hueco", &"primera_sombra", &"dama_abanico", &"sastre_mimbre",
+			&"percha_curva", &"fagot_viudo", &"timbal_parche", &"clave_de_pico", &"platea_dentada",
+			&"monoculo_iris", &"boletero_cobre", &"libreto_suelto", &"escotilla_mimo", &"mascara_humo"]:
+		var e := EnemyFactory.spawn(id, 30, Vector3.ZERO, {"parent": tree.root})
+		_nodes.append(e)
+		ok(e.model != null, "cuerpo " + id)
+		ok(e.model.find_children("*", "AnimationPlayer", true, false).size() > 0, "animado " + id)
+		var special: Array = e.def.attacks.filter(func(a: Dictionary) -> bool: return a.shape == &"foco")
+		eq(special.size(), 2, "golpes propios " + id)
+		for a: Dictionary in special:
+			usados[a.fx] = true
+			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
+			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
+	eq(usados.size(), 40, "golpes sin repetir")

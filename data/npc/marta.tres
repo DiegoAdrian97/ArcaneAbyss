@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"ciudad"
 dialogue = &"dlg_marta"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "ts_marta1"}, {"anim": "idle", "hour": 10, "point": "ts_marta2"}, {"anim": "idle", "hour": 16, "point": "ts_marta1"}, {"anim": "idle", "hour": 22, "point": "ts_marta2"}])
-greetings = {1: ["Uno, dos, tres… ¿Me escuchás? Se me perdió el cuatro."]}
+routine = Array[Dictionary]([{"anim": "idle", "hour": 7, "point": "ts_marta2"}, {"anim": "work", "hour": 9, "point": "ts_marta1"}, {"anim": "sit", "hour": 13, "point": "ts_mesa3"}, {"anim": "work", "hour": 15, "point": "ts_marta1"}, {"anim": "sit", "hour": 19, "point": "ts_mesa3"}, {"anim": "idle", "hour": 21, "point": "ts_marta2"}])
+greetings = {
+1: ["Uno, dos, tres… ¿Me escuchás? Se me perdió el cuatro.", "Caminás en dos por cuatro. No es un reproche."],
+50: ["Llegaste a tempo. No sabés lo raro que es eso."],
+"extra": [{"conditions": [{"type": "flag", "id": "funcion_terminada", "value": true}], "lines": ["Uno, dos, tres, cuatro. Qué número más lindo.", "El fagot pidió una silla con respaldo. Está exigente."]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.8,

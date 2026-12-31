@@ -296,21 +296,19 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 
 | ID | Tipo | (x,z) | Uso |
 |---|---|---|---|
-| `ts_acotacion` `ts_lente` `ts_contrapeso` `ts_rostro` `ts_pulsos` | objetivos | distrito | ensayo, luces, poleas, humo, platea |
-| `ts_luces` | zona | (-211,1604) | Galería de Candilejas · candileja_fugaz, telonero_roto, farandula_doble |
-| `ts_poleas` | zona | (-156,1581) | Patio de Tramoya · tramoya_violin, contrapeso_seda, nudo_italiano |
-| `ts_escena` | zona | (-63,1588) | Escenario del Último Acto · aplauso_hueco, primera_sombra, dama_abanico |
-| `ts_ropa` | zona | (-207,1673) | Sastrería de Mimbre · sastre_mimbre, percha_curva |
-| `ts_teatro` | zona | (-121,1663) | El Teatro de las Sombras ·  |
-| `irina` | vecino | teatro | `ts_irina1`, `ts_irina2`, `ts_mecha`, `accion_ts_mecha`, `charla_ts_irina` |
-| `justo` | vecino | teatro | `ts_justo1`, `ts_justo2`, `ts_cuerda`, `accion_ts_cuerda`, `charla_ts_justo` |
-| `perla` | vecino | teatro | `ts_perla1`, `ts_perla2`, `ts_bis`, `accion_ts_bis`, `charla_ts_perla` |
-| `polo` | vecino | teatro | `ts_polo1`, `ts_polo2`, `ts_bota`, `accion_ts_bota`, `charla_ts_polo` |
-| `marta` | vecino | teatro | `ts_marta1`, `ts_marta2`, `ts_silencio`, `accion_ts_silencio`, `charla_ts_marta` |
-| `ts_foso` | zona | (-45,1643) | Foso de los Músicos · fagot_viudo, timbal_parche, clave_de_pico |
-| `ts_platea` | zona | (-194,1747) | Platea de las Viudas · platea_dentada, monoculo_iris, boletero_cobre |
-| `ts_ensayo` | zona | (-104,1743) | Sala de Ensayo · libreto_suelto |
-| `ts_humo` | zona | (-44,1720) | Camerino de Humo · escotilla_mimo, mascara_humo |
+| `ts_luces` / `accion_ts_mecha` / `ts_lente` | zona / interact / interact | (-211,1604) | Galería de Candilejas, `ts_mecha`: 4 `candileja_fugaz`; además `telonero_roto`, `farandula_doble` |
+| `ts_poleas` / `nudo_luna` / `accion_ts_cuerda` / `ts_contrapeso` | zona / interact ×4 / ×1 / ×1 | (-156,1581) | Patio de Tramoya, `ts_cuerda`: 2 `tramoya_violin`; además `contrapeso_seda`, `nudo_italiano` |
+| `ts_escena` / `accion_ts_bis` | zona / interact | (-63,1588) | Escenario del Último Acto, `ts_bis`: 4 `aplauso_hueco`, 1 `primera_sombra`; además `dama_abanico` |
+| `ts_ropa` / `pisada_bota` / `accion_ts_bota` | zona / interact ×3 / ×1 | (-207,1673) | Sastrería de Mimbre, `ts_bota`: 4 `percha_curva`, 2 `sastre_mimbre` |
+| `ts_foso` / `atril_foso` / `accion_ts_silencio` | zona / interact ×3 / ×1 | (-45,1643) | Foso de los Músicos, `ts_silencio`: 2 `fagot_viudo`; además `timbal_parche`, `clave_de_pico` |
+| `ts_platea` / `ts_pulsos` | zona / interact ×4 | (-194,1747) | Platea de las Viudas, `ts_silencio`: 3 `platea_dentada`; además `monoculo_iris`, `boletero_cobre` |
+| `ts_ensayo` / `ts_acotacion` | zona / interact ×3 | (-104,1743) | Sala de Ensayo, `ts_mecha`: 3 `libreto_suelto`; además `farandula_doble` |
+| `ts_humo` / `ts_rostro` | zona / interact | (-44,1720) | Camerino de Humo, `ts_bis`: 3 `escotilla_mimo`; además `mascara_humo`, `dama_abanico` |
+| `ts_teatro` | zona | (-121,1663) | El Teatro de las Sombras: fachada, cinco puestos y la mesa larga |
+| `irina` `justo` `perla` `polo` `marta` | NPC | `ts_teatro` | dan `ts_mecha`, `ts_cuerda`, `ts_bis`, `ts_bota`, `ts_silencio`; Polo reconoce la trenza en `ts_cuerda` (`charla_ts_trenza`) y Marta da el vals en `ts_bota` (`charla_ts_vals`) |
+| `ts_irina1` `ts_irina2` `ts_justo1` `ts_justo2` `ts_perla1` `ts_perla2` `ts_polo1` `ts_polo2` `ts_marta1` `ts_marta2` `ts_marquesina` `ts_mesa1` `ts_mesa2` `ts_mesa3` `ts_mesa4` `ts_mesa5` | spot de rutina | `ts_teatro` | |
+
+`ts_bis` guarda la decisión con Perla (`saludo` o `corte`) y, al cerrar, la marca `funcion_terminada`. `ts_silencio` guarda la decisión con Marta (`palmada` o `sueno`).
 
 ## La Huerta del Trueno (Archipiélago Celestial)
 

@@ -3,34 +3,53 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
-[sub_resource type="Resource" id="ts_bota_llegar"]
+[sub_resource type="Resource" id="ts_bota_pisadas"]
 script = ExtResource("2_paso")
-id = &"llegar"
-text = "Llegá al lugar llamado Sastrería de Mimbre"
-type = &"reach"
-target = &"ts_ropa"
+id = &"pisadas"
+text = "Seguí las pisadas por la Sastrería de Mimbre"
+type = &"interact"
+target = &"pisada_bota"
+count = 3
+marker = &"ts_ropa"
+
+[sub_resource type="Resource" id="ts_bota_perchas"]
+script = ExtResource("2_paso")
+id = &"perchas"
+text = "Sacate de encima a las perchas"
+type = &"kill"
+target = &"percha_curva"
+count = 4
 marker = &"ts_ropa"
 
 [sub_resource type="Resource" id="ts_bota_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Sastre de mimbre»"
+text = "Frená a los sastres de mimbre"
 type = &"kill"
 target = &"sastre_mimbre"
+count = 2
 marker = &"ts_ropa"
 
 [sub_resource type="Resource" id="ts_bota_oficio"]
 script = ExtResource("2_paso")
 id = &"oficio"
-text = "Descosé la cinta del zapato"
+text = "Descosé la cinta de las botas"
 type = &"interact"
 target = &"accion_ts_bota"
 marker = &"ts_ropa"
 
+[sub_resource type="Resource" id="ts_bota_vals"]
+script = ExtResource("2_paso")
+id = &"vals"
+text = "Pedile a Marta un vals lento"
+type = &"interact"
+target = &"charla_ts_vals"
+marker = &"marta"
+
 [sub_resource type="Resource" id="ts_bota_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Polo"
+text = "Llevale el hilo a Polo"
 type = &"interact"
 target = &"charla_ts_polo"
 marker = &"polo"
@@ -41,9 +60,9 @@ act = 2
 giver = &"polo"
 region = &"ciudad"
 level = 31
-steps = Array[ExtResource("2_paso")]([SubResource("ts_bota_llegar"), SubResource("ts_bota_guardia"), SubResource("ts_bota_oficio"), SubResource("ts_bota_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("ts_bota_pisadas"), SubResource("ts_bota_perchas"), SubResource("ts_bota_guardia"), SubResource("ts_bota_oficio"), SubResource("ts_bota_vals"), SubResource("ts_bota_volver")])
 rewards = {"xp": 3250, "resources": {"oro": 280}}
 prerequisites = Array[StringName]([])
 id = &"ts_bota"
 display_name = "Dos pies izquierdos"
-description = "Sacá al sastre del taller del oeste y descosé la cinta. No tires el hilo. Lo voy a usar para atar dos sillas al borde del escenario."
+description = "Polo cosió una bota para que Ernesto pudiera seguir bailando. El sastre de mimbre hizo otra igual, del mismo pie, y ninguna de las dos quiere parar."

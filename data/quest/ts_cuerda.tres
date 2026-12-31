@@ -3,26 +3,28 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
-[sub_resource type="Resource" id="ts_cuerda_llegar"]
+[sub_resource type="Resource" id="ts_cuerda_nudos"]
 script = ExtResource("2_paso")
-id = &"llegar"
-text = "Llegá al lugar llamado Patio de Tramoya"
-type = &"reach"
-target = &"ts_poleas"
+id = &"nudos"
+text = "Revisá los nudos de la luna"
+type = &"interact"
+target = &"nudo_luna"
+count = 4
 marker = &"ts_poleas"
 
 [sub_resource type="Resource" id="ts_cuerda_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Tramoya de violín»"
+text = "Corré a las tramoyas que cambian las sogas"
 type = &"kill"
 target = &"tramoya_violin"
+count = 2
 marker = &"ts_poleas"
 
 [sub_resource type="Resource" id="ts_cuerda_oficio"]
 script = ExtResource("2_paso")
 id = &"oficio"
-text = "Fijá la cuerda al caballete"
+text = "Fijá el cabo al caballete"
 type = &"interact"
 target = &"accion_ts_cuerda"
 marker = &"ts_poleas"
@@ -30,15 +32,23 @@ marker = &"ts_poleas"
 [sub_resource type="Resource" id="ts_cuerda_soltar"]
 script = ExtResource("2_paso")
 id = &"soltar"
-text = "Soltá el contrapeso de la luna"
+text = "Soltá el contrapeso"
 type = &"interact"
 target = &"ts_contrapeso"
 marker = &"ts_poleas"
 
+[sub_resource type="Resource" id="ts_cuerda_trenza"]
+script = ExtResource("2_paso")
+id = &"trenza"
+text = "Preguntale a Polo de quién es el pelo de la soga"
+type = &"interact"
+target = &"charla_ts_trenza"
+marker = &"polo"
+
 [sub_resource type="Resource" id="ts_cuerda_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Justo"
+text = "Decile a Justo quién estaba en la luna"
 type = &"interact"
 target = &"charla_ts_justo"
 marker = &"justo"
@@ -49,9 +59,9 @@ act = 2
 giver = &"justo"
 region = &"ciudad"
 level = 29
-steps = Array[ExtResource("2_paso")]([SubResource("ts_cuerda_llegar"), SubResource("ts_cuerda_guardia"), SubResource("ts_cuerda_oficio"), SubResource("ts_cuerda_soltar"), SubResource("ts_cuerda_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("ts_cuerda_nudos"), SubResource("ts_cuerda_guardia"), SubResource("ts_cuerda_oficio"), SubResource("ts_cuerda_soltar"), SubResource("ts_cuerda_trenza"), SubResource("ts_cuerda_volver")])
 rewards = {"xp": 3250, "resources": {"oro": 280}}
 prerequisites = Array[StringName]([&"ts_mecha"])
 id = &"ts_cuerda"
 display_name = "Peso de una ausencia"
-description = "En el patio del norte hay una tramoya que toca el violín. Parala y sujetá el cabo antes de soltar el contrapeso. Si lo hacés al revés, se cae la luna."
+description = "La luna de cartón pesa de más y golpea desde adentro. Justo quiere bajarla sin que se caiga, y saber a quién colgaron con ella."

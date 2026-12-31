@@ -65,6 +65,9 @@ const SIZES := {
 	"ovillo_fatuo": [0.48, 1.3], "rata_jabon": [0.32, 0.75], "sabanon": [0.62, 2.05], "sapo_azulete": [0.58, 1.05], "sombrero_fieltro": [0.6, 1.2], "tijereta_lana": [0.45, 1.4],
 	"abanico_sed": [0.55, 2.2], "acordeon_duna": [0.5, 1.2], "alacran_grifo": [0.6, 1.4], "alfombra_larga": [0.5, 1.5], "avispa_aljibe": [0.45, 1.9], "baldista": [0.5, 2.1], "cuerda_danza": [0.45, 2.4], "custodia_siesta": [0.7, 2.5], "escriba_duna": [0.45, 2.1], "escudilla_tiempo": [0.5, 1.3],
 	"iguana_jarro": [0.6, 1.0], "lagarto_clepsidra": [0.5, 2.0], "mirlo_ocre": [0.45, 1.7], "moneda_ultima": [0.6, 2.2], "pesador_ayer": [0.6, 2.4], "polvo_azul": [0.55, 1.9], "rey_instante": [0.65, 2.3], "toldo_plegado": [0.6, 1.8], "torno_solar": [0.65, 1.9], "uva_piedra": [0.65, 1.9],
+	"aplauso_hueco": [0.6, 1.5], "boletero_cobre": [0.5, 1.9], "candileja_fugaz": [0.4, 1.1], "clave_de_pico": [0.45, 2.2], "contrapeso_seda": [0.6, 2.0], "dama_abanico": [0.5, 2.1], "escotilla_mimo": [0.6, 0.9],
+	"fagot_viudo": [0.45, 2.1], "farandula_doble": [0.6, 1.8], "libreto_suelto": [0.5, 2.0], "mascara_humo": [0.5, 2.1], "monoculo_iris": [0.45, 1.6], "nudo_italiano": [0.5, 1.1], "percha_curva": [0.45, 2.2],
+	"platea_dentada": [0.75, 1.3], "primera_sombra": [0.55, 2.4], "sastre_mimbre": [0.5, 2.1], "telonero_roto": [0.55, 1.9], "timbal_parche": [0.65, 1.4], "tramoya_violin": [0.6, 2.8],
 }
 const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
 

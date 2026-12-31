@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"ciudad"
 dialogue = &"dlg_irina"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "ts_irina1"}, {"anim": "idle", "hour": 10, "point": "ts_irina2"}, {"anim": "idle", "hour": 16, "point": "ts_irina1"}, {"anim": "idle", "hour": 22, "point": "ts_irina2"}])
-greetings = {1: ["Bajá la voz. El actor que no se acuerda de su letra necesita oír la mía."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "ts_irina1"}, {"anim": "sit", "hour": 11, "point": "ts_mesa1"}, {"anim": "work", "hour": 13, "point": "ts_irina1"}, {"anim": "idle", "hour": 17, "point": "ts_irina2"}, {"anim": "work", "hour": 19, "point": "ts_irina1"}, {"anim": "sit", "hour": 22, "point": "ts_mesa1"}])
+greetings = {
+1: ["Bajá la voz. El actor que no se acuerda de su letra necesita oír la mía.", "Si te quedás en blanco, mirame la boca."],
+50: ["A vos ya te sé los silencios de memoria."],
+"extra": [{"conditions": [{"type": "flag", "id": "funcion_terminada", "value": true}], "lines": ["Hoy no soplé ni una vez. Se la sabían toda.", "Shh. La nena está leyendo sola."]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.35,

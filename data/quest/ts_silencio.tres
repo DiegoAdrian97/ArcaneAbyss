@@ -6,17 +6,27 @@
 [sub_resource type="Resource" id="ts_silencio_llegar"]
 script = ExtResource("2_paso")
 id = &"llegar"
-text = "Llegá al lugar llamado Foso de los Músicos"
+text = "Bajá al Foso de los Músicos"
 type = &"reach"
 target = &"ts_foso"
+marker = &"ts_foso"
+
+[sub_resource type="Resource" id="ts_silencio_atriles"]
+script = ExtResource("2_paso")
+id = &"atriles"
+text = "Cerrá los atriles que siguen abiertos"
+type = &"interact"
+target = &"atril_foso"
+count = 3
 marker = &"ts_foso"
 
 [sub_resource type="Resource" id="ts_silencio_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Fagot viudo»"
+text = "Callá a los fagotes viudos"
 type = &"kill"
 target = &"fagot_viudo"
+count = 2
 marker = &"ts_foso"
 
 [sub_resource type="Resource" id="ts_silencio_oficio"]
@@ -27,18 +37,36 @@ type = &"interact"
 target = &"accion_ts_silencio"
 marker = &"ts_foso"
 
+[sub_resource type="Resource" id="ts_silencio_platea"]
+script = ExtResource("2_paso")
+id = &"platea"
+text = "Corré a las butacas que muerden"
+type = &"kill"
+target = &"platea_dentada"
+count = 3
+marker = &"ts_platea"
+
 [sub_resource type="Resource" id="ts_silencio_compas"]
 script = ExtResource("2_paso")
 id = &"compas"
-text = "Contá los pulsos en la platea"
+text = "Marcá el compás en cuatro butacas"
 type = &"interact"
 target = &"ts_pulsos"
+count = 4
 marker = &"ts_platea"
+
+[sub_resource type="Resource" id="ts_silencio_entrada"]
+script = ExtResource("2_paso")
+id = &"entrada"
+text = "Decidí con Marta qué hacer con la orquesta"
+type = &"choice"
+options = Array[Dictionary]([{"id": "palmada", "text": "Despertarlos de una palmada", "effects": [], "rewards": {}}, {"id": "sueno", "text": "Dejarlos terminar el sueño", "effects": [], "rewards": {}}])
+marker = &"marta"
 
 [sub_resource type="Resource" id="ts_silencio_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Marta"
+text = "Hablá con Marta"
 type = &"interact"
 target = &"charla_ts_marta"
 marker = &"marta"
@@ -49,9 +77,9 @@ act = 2
 giver = &"marta"
 region = &"ciudad"
 level = 32
-steps = Array[ExtResource("2_paso")]([SubResource("ts_silencio_llegar"), SubResource("ts_silencio_guardia"), SubResource("ts_silencio_oficio"), SubResource("ts_silencio_compas"), SubResource("ts_silencio_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("ts_silencio_llegar"), SubResource("ts_silencio_atriles"), SubResource("ts_silencio_guardia"), SubResource("ts_silencio_oficio"), SubResource("ts_silencio_platea"), SubResource("ts_silencio_compas"), SubResource("ts_silencio_entrada"), SubResource("ts_silencio_volver")])
 rewards = {"xp": 3250, "resources": {"oro": 280}}
 prerequisites = Array[StringName]([])
 id = &"ts_silencio"
 display_name = "El compás de espera"
-description = "El fagot del foso al este sigue tocando solo. Cortale el aire y guardá mi batuta. Después andá a la platea del suroeste a contar cuatro pulsos."
+description = "La orquesta aprendió a tocar dormida para que no la multaran por el ruido. Hace seis noches que el fagot no se despierta, y a Marta se le perdió el cuatro."

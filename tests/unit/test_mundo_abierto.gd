@@ -413,7 +413,7 @@ func test_teatro_de_las_sombras() -> void:
 		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "títere propio")
 		for ataque: Dictionary in ficha.attacks:
 			eq(ataque.shape, &"foco", "maniobra del teatro")
-			maniobras[ataque.partitura] = true
+			maniobras[ataque.fx] = true
 	eq(maniobras.size(), 40, "planes de ataque distintos")
 	_vecinos_y_misiones(found, ["irina", "justo", "perla", "polo", "marta"],
 		[&"ts_mecha", &"ts_cuerda", &"ts_bis", &"ts_bota", &"ts_silencio"])

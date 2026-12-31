@@ -6,15 +6,32 @@
 [sub_resource type="Resource" id="ts_bis_mascara"]
 script = ExtResource("2_paso")
 id = &"mascara"
-text = "Recogé la máscara de Perla en el camerino"
+text = "Recogé la máscara de Perla en el Camerino de Humo"
 type = &"interact"
 target = &"ts_rostro"
 marker = &"ts_humo"
 
+[sub_resource type="Resource" id="ts_bis_trampas"]
+script = ExtResource("2_paso")
+id = &"trampas"
+text = "Levantá a las escotillas que fingen ser piso"
+type = &"kill"
+target = &"escotilla_mimo"
+count = 3
+marker = &"ts_humo"
+
+[sub_resource type="Resource" id="ts_bis_trato"]
+script = ExtResource("2_paso")
+id = &"trato"
+text = "Decidí con Perla cómo se despide su sombra"
+type = &"choice"
+options = Array[Dictionary]([{"id": "saludo", "text": "Que salude una vez y vuelva a casa", "effects": [], "rewards": {}}, {"id": "corte", "text": "Que le bajen el telón en la mitad de una frase", "effects": [], "rewards": {}}])
+marker = &"perla"
+
 [sub_resource type="Resource" id="ts_bis_llegar"]
 script = ExtResource("2_paso")
 id = &"llegar"
-text = "Llegá al lugar llamado Escenario del Último Acto"
+text = "Entrá al Escenario del Último Acto"
 type = &"reach"
 target = &"ts_escena"
 marker = &"ts_escena"
@@ -22,9 +39,10 @@ marker = &"ts_escena"
 [sub_resource type="Resource" id="ts_bis_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Aplauso hueco»"
+text = "Callá los aplausos huecos"
 type = &"kill"
 target = &"aplauso_hueco"
+count = 4
 marker = &"ts_escena"
 
 [sub_resource type="Resource" id="ts_bis_mando"]
@@ -46,7 +64,7 @@ marker = &"ts_escena"
 [sub_resource type="Resource" id="ts_bis_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Perla"
+text = "Contale a Perla cómo terminó la función"
 type = &"interact"
 target = &"charla_ts_perla"
 marker = &"perla"
@@ -57,9 +75,9 @@ act = 2
 giver = &"perla"
 region = &"ciudad"
 level = 30
-steps = Array[ExtResource("2_paso")]([SubResource("ts_bis_mascara"), SubResource("ts_bis_llegar"), SubResource("ts_bis_guardia"), SubResource("ts_bis_mando"), SubResource("ts_bis_oficio"), SubResource("ts_bis_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("ts_bis_mascara"), SubResource("ts_bis_trampas"), SubResource("ts_bis_trato"), SubResource("ts_bis_llegar"), SubResource("ts_bis_guardia"), SubResource("ts_bis_mando"), SubResource("ts_bis_oficio"), SubResource("ts_bis_volver")])
 rewards = {"xp": 5400, "resources": {"oro": 280}, "flags": {"funcion_terminada": true}, "items": ["conjunto"]}
 prerequisites = Array[StringName]([&"ts_cuerda"])
 id = &"ts_bis"
 display_name = "Una sola función"
-description = "En el camerino del sudeste queda mi máscara. Llevala al escenario del noreste. Acabá con el aplauso y con mi doble. Cuando quieras terminar la función, bajá el telón."
+description = "La sombra de Perla la encerró en la luna y salió a actuar en su lugar. Falta recuperar una máscara, resolver cómo termina la obra y bajar el telón."
