@@ -15,6 +15,8 @@ func _ready() -> void:
 	for q: QuestDefinition in Database.all(&"quest"):
 		if q.region != region:
 			continue
+		if String(q.giver).begins_with("instructor_"):
+			await _instructor(q.giver)
 		for k in q.steps.size():
 			var s: QuestStep = q.steps[k]
 			# Con el paso en curso: los objetos de misión se habilitan recién ahí.
@@ -55,6 +57,8 @@ func _ready() -> void:
 	for n: Node in goals:
 		if (region == &"valle" and not n is ResourceNode) or Region.id_of(n) != region: # la vecina puede estar cargada
 			continue
+		if Region.of(n) is Sector: # la tierra de alrededor tiene su grilla aparte, sin unir a la navmesh de la zona
+			continue
 		var ask := NavigationPathQueryParameters3D.new() # sin el tope de polígonos: cruza el mapa entero
 		ask.map = map
 		ask.start_position = from
@@ -70,6 +74,19 @@ func _ready() -> void:
 			print("INALCANZABLE ", n.name, " ", at.round(), " queda a %.1f, en %s" % [short, "-" if path.is_empty() else str(path[-1])])
 	print("lugares: %d fallas" % bad)
 	get_tree().quit(1 if bad else 0)
+
+## En el mundo solo está el instructor de la clase del jugador: se cambia de clase para marcar sus misiones.
+func _instructor(id: StringName) -> void:
+	var trial := get_tree().get_first_node_in_group(&"class_trial") as ClassTrial
+	if is_instance_valid(trial.instructor):
+		if trial.instructor.npc_id == id:
+			return
+		trial.instructor.free()
+		trial._dummy.free()
+	GameSession.character.hero_class = String(id).trim_prefix("instructor_").capitalize()
+	trial._spawn_instructor()
+	await get_tree().physics_frame
+	QuestPlaces.forget()
 
 ## Las tres cabezas con precio, una por una: muerta una, la marca pasa a otra que siga viva.
 func _heads() -> int:

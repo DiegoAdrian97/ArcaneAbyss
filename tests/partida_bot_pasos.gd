@@ -682,7 +682,7 @@ func s4() -> void:
 	await talk(&"ysra", ["¿Precisás algo?", "Junto lo del invierno.", "Hecho."], "s4 pedido de Ysra")
 	await chop_wood(20)
 	var herbs := get_tree().get_nodes_in_group(&"interactable").filter(func(n: Node) -> bool:
-		return n is ResourceNode and (n as ResourceNode).kind == "hierba")
+		return n is ResourceNode and (n as ResourceNode).kind == "hierba" and not Region.of(n) is Sector)
 	for n: ResourceNode in herbs:
 		if GameSession.resource(&"hierba") >= 8:
 			break

@@ -162,8 +162,7 @@ func _all() -> void:
 	await _tell(&"ines", &"a12_ferro", "Ferro cayó.", "La puerta me sirve.")
 
 	await _ask(&"vera", &"a13_bajada", "¿El ascensor aguanta?", "Bajo yo.")
-	await teleport(pos_of("ascensor_portal") + Vector3(0, 0.3, 1.0))
-	await use(interactable("ascensor_portal"), "el ascensor abre la expedición")
+	await _lift()
 	check(UiManager.current == &"expedicion", "pantalla de expedición", str(UiManager.current))
 
 func _ask_node(who: StringName, q: StringName, lines: Array) -> void:
@@ -176,3 +175,14 @@ func _tell_node(who: StringName, q: StringName, lines: Array) -> void:
 	await talk(who, lines, "%s: se entrega a %s" % [q, who])
 	check(QuestService.state(q) == &"completada", "%s: completa" % q, step_id(q))
 	_levels.append(GameSession.character.level)
+
+## El ascensor del pozo lleva al Umbral del Abismo; el estrato se elige en el umbral de allá.
+func _lift() -> void:
+	if GameSession.world.region == &"ciudad":
+		await teleport(pos_of("ascensor_portal") + Vector3(0, 0.3, 1.0))
+		await use(interactable("ascensor_portal"), "el ascensor")
+		await frames(10)
+		await loaded()
+		check(GameSession.world.region == &"abismo", "el ascensor baja al Abismo", String(GameSession.world.region))
+	await teleport(pos_of("ascensor_portal") + Vector3(0, 0.3, 1.0))
+	await use(interactable("ascensor_portal"), "el umbral abre la expedición")

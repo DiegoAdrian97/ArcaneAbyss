@@ -295,6 +295,8 @@ func travel(shrine_uid: StringName) -> bool:
 			var here: bool = is_instance_valid(continent.under(s.pos)) if continent else level_root is StubRegion
 			if is_instance_valid(player) and here:
 				player.place(Transform3D(player.global_basis, beside(shrine_pos(s.id, s.pos))))
+				if continent:
+					continent.arrive(player.global_position)
 			else:
 				SceneRouter.goto_region(s.region, StringName(Shrine.KEY + shrine_uid))
 			return true

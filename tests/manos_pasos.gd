@@ -45,6 +45,7 @@ func _run() -> void:
 	DisplayServer.window_move_to_foreground()
 	check(DisplayServer.get_name() != "headless", "hay ventana y mouse capturable")
 	GameSession.new_game(SLOT, "Manos", &"normal")
+	GameSession.character.hero_class = "Guerrero" # como sale del menú: sin clase no hay instructor
 	await SceneRouter.start_game(SLOT)
 	await loaded()
 	# Un jugador nuevo primero pasea: nada de lo que haga antes de tiempo puede trabar el tutorial.

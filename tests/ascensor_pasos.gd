@@ -31,13 +31,13 @@ func _run() -> void:
 	await save_reload()
 	await SceneRouter.start_game(SLOT)
 	await loaded()
-	check(dungeon != null and GameSession.world.region == &"ciudad", "cargar adentro devuelve al estrato")
+	check(dungeon != null and GameSession.world.region == &"abismo", "cargar adentro devuelve al estrato")
 
 	await _die()
 	check(not player.dead and World.current != null, "revive en algún lado sano")
 	print("      tras morir: ", World.current.level_root.name, " región ", GameSession.world.region, " expedición ", Expedition.active())
 	if dungeon == null or World.current.level_root is Region:
-		check(GameSession.world.region == &"ciudad", "y si es afuera, en la ciudad")
+		check(GameSession.world.region == &"abismo", "y si es afuera, en el Umbral")
 		await _down()
 	await _leave()
 	await _down()
@@ -54,9 +54,15 @@ func _run() -> void:
 	await use(dungeon_node(func(n: Node) -> bool: return n is Portal) as Interactable, "portal de salida")
 	await frames(10)
 	await loaded()
-	check(World.current.level_root is Region and GameSession.world.region == &"ciudad", "el portal devuelve a la ciudad", String(GameSession.world.region))
-	check(flat_dist(player.global_position, pos_of("ascensor_portal")) < 30.0, "en la plaza del pozo", str(player.global_position.round()))
+	check(World.current.level_root is Region and GameSession.world.region == &"abismo", "el portal devuelve al Umbral", String(GameSession.world.region))
 	check(not Expedition.active(), "la expedición terminó")
+	await _calm()
+	await teleport(pos_of("subir_ciudad") + Vector3(0, 0.3, -1.5))
+	await use(interactable("subir_ciudad"), "subir a las Agujas")
+	await frames(10)
+	await loaded()
+	check(GameSession.world.region == &"ciudad", "se sube a la ciudad", String(GameSession.world.region))
+	check(flat_dist(player.global_position, pos_of("ascensor_portal")) < 30.0, "en la plaza del pozo", str(player.global_position.round()))
 	await _tell(&"vera", &"a13_bajada", "Anda. Rechina un poco.", "La próxima bajás vos.")
 
 	print("ascensor: %d bien, %d fallas" % [passes, fails.size()])
@@ -64,8 +70,7 @@ func _run() -> void:
 	get_tree().quit(1 if fails else 0)
 
 func _down() -> void:
-	await teleport(pos_of("ascensor_portal") + Vector3(0, 0.3, 1.0))
-	await use(interactable("ascensor_portal"), "el ascensor")
+	await _lift()
 	if not check(UiManager.current == &"expedicion", "pantalla de expedición", str(UiManager.current)):
 		return
 	(UiManager.get("_screen") as Node).call(&"enter")
@@ -94,7 +99,7 @@ func _leave() -> void:
 		(found[-1] as Button).pressed.emit()
 		await frames(5)
 	await loaded()
-	check(World.current.level_root is Region and GameSession.world.region == &"ciudad" and not Expedition.active(), "abandonar devuelve a la ciudad")
+	check(World.current.level_root is Region and GameSession.world.region == &"abismo" and not Expedition.active(), "abandonar devuelve al Umbral")
 	check(Shrine.travel_list().all(func(s: Dictionary) -> bool: return not String(s.id).begins_with("exp")), "los santuarios de abajo no quedan en el mapa")
 
 func _die() -> void:

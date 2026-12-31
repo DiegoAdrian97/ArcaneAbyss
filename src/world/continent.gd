@@ -465,6 +465,11 @@ static func under_id() -> StringName:
 	var root := World.current.level_root as Region if is_instance_valid(World.current) else null
 	return &"" if root == null or root is Sector else root.region_id
 
+## Viaje al instante: no hay frontera por la que dudar, la zona cambia ya.
+func arrive(pos: Vector3) -> void:
+	_stay = SETTLE
+	_stand(pos)
+
 ## Cambia el pedazo de mapa que se pisa y, si se quedó en otra zona, la anuncia.
 func _stand(pos: Vector3) -> void:
 	var root := under(pos)

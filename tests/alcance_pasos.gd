@@ -4,7 +4,8 @@ extends "res://tests/partida_bot_pasos.gd"
 ##   T=500 tools/gd run --fixed-fps 60 -s res://tests/alcance.gd -- [valle|ciudad]
 
 ## Se llega trepando, saltando o en elevador: la navmesh no lo sabe.
-const TREPAR := ["runa_hielo_atalaya", "runa_electricidad_torre", "secreto_elevador", "secreto_risco", "secreto_catarata"]
+const TREPAR := ["runa_hielo_atalaya", "runa_electricidad_torre", "secreto_elevador", "secreto_risco", "secreto_catarata",
+	"espada_mesa"] # adentro de lo de Ysra: la navmesh no entra, se cruza la puerta (lo prueba la partida del bot)
 
 func _run() -> void:
 	var id := StringName(OS.get_cmdline_user_args()[0]) if not OS.get_cmdline_user_args().is_empty() else &"valle"

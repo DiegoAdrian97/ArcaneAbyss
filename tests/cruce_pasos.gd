@@ -41,7 +41,7 @@ func _run() -> void:
 	await frames(30)
 	check(player == before and GameSession.world.region == &"ciudad", "viajar es al instante", String(GameSession.world.region))
 	var e := c.edge(Vector3(0, 60, 1000))
-	check(absf(e.left - (1472 - 7 - 1000)) < 0.1 and e.back == Vector3(0, 0, -1), "borde sur", str(e))
+	check(absf(e.left - (MundoData.Z0 + MundoData.LADO - Mundo.BORDE - Continent.EDGE - 1000)) < 0.1 and e.back == Vector3(0, 0, -1), "borde sur", str(e))
 	check(c.edge(Vector3(0, 60, 384)).left > 200.0, "entre las dos no hay borde", str(c.edge(Vector3(0, 60, 384))))
 	# Entrar a una mazmorra con la vecina a medio armar no deja nada colgado.
 	for wait: int in [1, 40, 160]:
