@@ -130,10 +130,10 @@ static func _cano_y_culata(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r:
 		for s: float in [-1.0, 1.0]:
 			R._charco(e, a, 0.55 + 0.1 * k, ONDA, o + R._gira(dir, s * (150.0 - 42.0 * k)) * 1.9, 0.8, 0.6, ya)
 
-## Bote: los cuatro remos, en el orden en que le salen: adelante, atrás, adelante, atrás, siempre cruzados.
+## Bote: los cuatro remos, en el orden en que le salen: adelante, atrás, adelante, atrás. El primero va derecho y los otros cruzados.
 static func _cuatro_remos(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:
 	for k in 4:
-		var d := R._gira(dir, [38.0, -142.0, -38.0, 142.0][k])
+		var d := R._gira(dir, [8.0, -142.0, -38.0, 142.0][k])
 		R._tira(e, a, 0.2 * k, ONDA, o + d * 0.7, d, r - 0.7, 1.1, 0.65)
 
 ## Reclamo: tres graznidos. El primero sale finito y llega lejos; el último es puro ruido y no llega a nada.

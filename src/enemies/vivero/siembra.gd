@@ -244,12 +244,12 @@ static func _dos_agujeros(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3) -> 
 		for s: float in [-1.0, 1.0]:
 			R._charco(e, a, 0.42 * k, BOCA, o + dir * (1.5 + 1.6 * k) + l * (s + k) * 1.15, 0.8, 0.75)
 
-## Remolino: barre una vuelta completa y en cada octavo se abre un poco más, como un caracol.
+## Remolino: barre una vuelta completa y en cada octavo se abre un poco más, como un caracol. Cierra adelante, con todo el largo.
 static func _barrida_en_caracol(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:
 	var ya := {}
 	var s := _mano()
-	for k in 8:
-		R._gajo(e, a, 0.08 * k, BOCA, o, R._gira(dir, 45.0 * k * s), lerpf(1.5, r, k / 7.0), 48.0, 0.85, ya)
+	for k in 9:
+		R._gajo(e, a, 0.08 * k, BOCA, o, R._gira(dir, 45.0 * k * s), lerpf(1.5, r, k / 8.0), 48.0, 0.85, ya)
 
 
 # --- De lejos: se siembra ---

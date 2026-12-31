@@ -394,7 +394,7 @@ static func _de_cerca(e: Enemy, a: Dictionary, at: Vector3, dir: Vector3) -> voi
 				_trazo(e, a, base + dir * 0.5 + corre, base + dir * reach + corre, 1.2 if k < 2 else 2.4, 0.05 + 0.3 * k, 0.45 + 0.15 * k)
 		&"pliego": # da vuelta la hoja: media vuelta de un lado, y la otra mitad cuando la pasa
 			for k in 2:
-				_tajada(e, a, base, lado * (1.0 - 2.0 * k), reach, 176.0, 0.08 + 0.55 * k, 0.8)
+				_tajada(e, a, base, lado * (1.0 - 2.0 * k), reach, 196.0 - 20.0 * k, 0.08 + 0.55 * k, 0.8)
 		&"alveolo": # el puño deja la celda del medio, y las seis de alrededor se marcan solas
 			_estampa(e, a, base + dir * 2.2, 0.05, 0.8, 0.95)
 			for k in 6:

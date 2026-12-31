@@ -69,7 +69,9 @@ static func telegraph(e: Enemy, a: Dictionary, to: Vector3, col: Color, w: float
 		&"cabezada", &"dos_topes", &"chispa_de_vuelta", &"rombo_articulado", &"rodada_corta", &"trompa_de_arena", &"fleje", &"lengua_de_agujas":
 			return Telegraph.spawn(e, &"line", o, dir, reach, float(a.get("ancho", 1.4)), col, w)
 		&"din_don", &"molinete": return Telegraph.spawn(e, &"circle", o, dir, reach, 0.0, col, w)
-		&"asiento_libre", &"bajar_barrera":
+		&"bajar_barrera":
+			return Telegraph.spawn(e, &"line", o + dir * reach * 0.75 - C._lado(dir) * 2.7, C._lado(dir), 5.4, 2.2, col, w)
+		&"asiento_libre":
 			var l := C._lado(dir)
 			return Telegraph.spawn(e, &"line", o + dir * reach * 0.62 - l * 2.7, l, 5.4, 1.5, col, w)
 		&"brazo_caido":
@@ -295,7 +297,7 @@ static func _bajar_barrera(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r:
 	var l := C._lado(dir)
 	var ya := {}
 	for k in 3:
-		R._tira(e, a, 0.13 * k, COCHE, o + dir * r * 0.62 + l * (1.8 * k - 2.7), l, 1.8, 0.9, 0.95, ya, -dir)
+		R._tira(e, a, 0.13 * k, COCHE, o + dir * r * 0.75 + l * (1.8 * k - 2.7), l, 1.8, 2.2, 0.95, ya, -dir)
 
 ## Yacaré: muerde y gira sobre sí mismo, como con cualquier presa, aunque la presa sea un riel.
 static func _mordida_de_riel(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:

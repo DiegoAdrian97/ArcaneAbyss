@@ -471,7 +471,7 @@ static func _de_cerca(e: Enemy, a: Dictionary, locked: Vector3, cobrado: Diction
 			_ronda(e, a, at, 1.2, 2.3, 0.25, 0.9, cobrado)
 			_disco(e, a, at, 1.2, 0.75, 0.9, cobrado)
 		&"flecos": # cinco hilachas desparejas, cada una con su largo y su demora
-			for f: Array in [[-50.0, 2.6, 0.0], [12.0, 3.0, 0.0], [-22.0, reach, 0.16], [34.0, 3.4, 0.3], [56.0, 2.4, 0.44]]:
+			for f: Array in [[-50.0, 2.6, 0.0], [4.0, reach, 0.0], [-22.0, reach, 0.16], [34.0, 3.4, 0.3], [56.0, 2.4, 0.44]]:
 				_tira(e, a, base, base + dir.rotated(Vector3.UP, deg_to_rad(float(f[0]))) * float(f[1]), 0.8, float(f[2]), 0.7, cobrado)
 		&"lazada": # una oreja del moño, la otra, y el nudo
 			_disco(e, a, at + lado * 1.35, 1.0, 0.2, 0.7, cobrado)
@@ -479,7 +479,7 @@ static func _de_cerca(e: Enemy, a: Dictionary, locked: Vector3, cobrado: Diction
 			_disco(e, a, at, 0.85, 0.78, 1.0, cobrado)
 		&"espiral": # la punta marca una espiral que se abre
 			for k in 8:
-				_disco(e, a, base + dir.rotated(Vector3.UP, 0.85 * k) * (0.9 + 0.32 * k), 0.8, 0.12 * k, 0.65, cobrado)
+				_disco(e, a, base + dir.rotated(Vector3.UP, TAU * k / 7.0) * (0.9 + 0.32 * k), 1.0 + 0.04 * k, 0.12 * k, 0.65, cobrado)
 		&"ida_vuelta": # pasa por un carril y vuelve por el otro
 			_tira(e, a, base + lado * 0.75, base + lado * 0.75 + dir * reach, 1.5, 0.0, 0.85, cobrado)
 			_tira(e, a, base - lado * 0.75 + dir * reach, base - lado * 0.75, 1.5, 0.45, 0.85, cobrado)
@@ -500,9 +500,10 @@ static func _de_cerca(e: Enemy, a: Dictionary, locked: Vector3, cobrado: Diction
 			for k in 4:
 				var grieta := dir.rotated(Vector3.UP, PI * 0.25 + PI * 0.5 * k)
 				_tira(e, a, at + grieta * 1.5, at + grieta * 4.0, 0.7, 0.65, 0.5, cobrado)
-		&"vuelta_ascua": # da una vuelta alrededor del blanco: el que no se mueve no se quema
+		&"vuelta_ascua": # da una vuelta alrededor del blanco y se deja caer en el medio
 			for k in 7:
 				_disco(e, a, _vuelta(at, TAU * k / 7.0, 2.0), 0.85, 0.25 + 0.13 * k, 0.7, cobrado)
+			_disco(e, a, at, 0.9, 1.35, 0.7, cobrado)
 		&"patinada": # se va de costado en cada baldosa: zigzag
 			var previo := base
 			for k in 3:
@@ -510,7 +511,7 @@ static func _de_cerca(e: Enemy, a: Dictionary, locked: Vector3, cobrado: Diction
 				_tira(e, a, previo, sigue, 1.1, 0.17 * k, 0.75, cobrado)
 				previo = sigue
 		&"talon": # pisa adelante para que lo rodees, y el talonazo sale para atrás
-			_tira(e, a, base, base + dir * 2.4, 1.8, 0.0, 0.8, cobrado)
+			_tira(e, a, base, base + dir * reach, 1.8, 0.0, 0.8, cobrado)
 			_gajo(e, a, base, -dir, 0.0, reach, 170.0, 0.45, 1.0, cobrado)
 		&"lengua": # la lengua trae, la boca espera
 			var tiron: Dictionary = a.duplicate()

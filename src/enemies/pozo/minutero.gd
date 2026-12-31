@@ -443,16 +443,16 @@ static func _de_cerca(e: Enemy, a: Dictionary, locked: Vector3) -> void:
 		&"ras": # la taza boca abajo muerde alrededor y los cascos saltan a las ocho puntas
 			_marca(e, a, golpes, &"circle", base, dir, 1.7, 0.0, 0.05, 0.75)
 			for k in 8:
-				_marca(e, a, golpes, &"circle", base + dir.rotated(Vector3.UP, TAU * (k + 0.5) / 8.0) * 2.8, dir, 0.55, 0.0, 0.45, 0.6)
+				_marca(e, a, golpes, &"circle", base + dir.rotated(Vector3.UP, TAU * k / 8.0) * 2.35, dir, 0.75, 0.0, 0.45, 0.6)
 		&"alcuza": # sirve de lejos a cerca un chorro de aceite prendido, y lo servido queda ardiendo
 			for k in 3:
 				C._area(e, a, base + dir * (3.2 - 1.0 * k), 0.08 + 0.14 * k, 0.55, {"radius": 1.05 - 0.25 * k, "linger": 1.5, "tick": 0.75, "knockback": 0.0})
 		&"arena": # muerde, deja caer la arena, y la segunda dentellada es más larga y más ancha
 			_marca(e, a, golpes, &"cone", base, dir, 2.4, 70.0, 0.05, 0.6)
 			V._later(e, 0.35, func() -> void: _marca(e, a, golpes, &"cone", base, V._dir(e, C._ahora(e, a, locked)), 3.6, 110.0, 0.6, 0.9))
-		&"silbo": # el silbo sale en ve por los dos agujeros: frente al pico no suena
+		&"silbo": # el silbo sale por los dos agujeros y se cruza adelante: a los costados del pico no suena
 			for s: float in [-1.0, 1.0]:
-				_marca(e, a, golpes, &"line", base + lado * s * 0.5, dir.rotated(Vector3.UP, deg_to_rad(-24.0 * s)), reach + 1.0, 1.1, 0.08, 0.9)
+				_marca(e, a, golpes, &"line", base + lado * s * 0.5, dir.rotated(Vector3.UP, deg_to_rad(13.0 * s)), reach + 1.0, 1.1, 0.08, 0.9)
 		&"canto": # de canto es un hilo; después se acuesta hacia el lado para el que te corriste
 			_marca(e, a, golpes, &"line", base, dir, 3.6, 0.6, 0.05, 0.7)
 			V._later(e, 0.22, func() -> void:

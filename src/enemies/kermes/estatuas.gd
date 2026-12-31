@@ -132,7 +132,7 @@ static func _uno_u_otro(n: int) -> Color:
 static func _dos_manos_dos_patas(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:
 	var ya := {}
 	for s: float in [-1.0, 1.0]:
-		R._charco(e, a, 0.0, FIJA, o + dir * 1.8 + C._lado(dir) * s * 0.7, 0.9, 0.8, ya, dir)
+		R._charco(e, a, 0.0, FIJA, o + dir * 2.3 + C._lado(dir) * s * 0.7, 1.2, 0.8, ya, dir)
 	R._gajo(e, a, 0.42, FIJA, o, -dir, r + 0.4, 62.0, 0.95)
 
 ## Pato: se cae de costado sobre el que está al lado y después vuelve parado, con el pico bien derecho.

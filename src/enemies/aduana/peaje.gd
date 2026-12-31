@@ -454,10 +454,11 @@ static func _de_cerca(e: Enemy, a: Dictionary, locked: Vector3) -> void:
 			for k in 3:
 				var tiro := dir.rotated(Vector3.UP, deg_to_rad(28.0 * (k - 1)))
 				C._area(e, a, base + tiro * (reach if k == 1 else reach * 0.65), 0.08 + 0.09 * k, 0.7, {"radius": 0.95, "linger": 1.5 if k == 1 else 0.0, "tick": 0.7})
-		&"ojal": # la aguja entra por los cuatro agujeros, en cruz: primero una diagonal y después la otra
+		&"ojal": # la aguja entra por los cuatro agujeros, en cruz: primero una diagonal, después la otra, y el nudo en el medio
 			for k in 4:
 				var ojo := _ronda(at, _rumbo(dir) + PI / 4.0 + PI * k + (PI / 2.0 if k > 1 else 0.0), 1.05)
 				C._area(e, a, ojo, 0.1 if k < 2 else 0.5, 0.6, {"radius": 0.7})
+			C._area(e, a, at, 0.9, 0.6, {"radius": 0.6})
 		&"ordinal": # primera, segunda y tercera: cada garra llega un poco más lejos que la anterior
 			for k in 3:
 				_franja(e, a, base + lado * (k - 1) * 1.0, dir, 1.8 + 0.8 * k, 0.9, 0.08 + 0.22 * k, 0.6)
@@ -473,10 +474,11 @@ static func _de_cerca(e: Enemy, a: Dictionary, locked: Vector3) -> void:
 			_franja(e, a, base, dir, reach, 0.9, 0.08, 0.35)
 			C._area(e, a, base + dir * 0.8, 0.15, 0.1, {"radius": reach, "pull": 7.0, "knockback": 0.0})
 			C._area(e, a, base + dir * 1.2, 0.7, 0.8, {"radius": 1.3})
-		&"vacante": # alumbra los dos costados, donde todavía no hay nadie: esquivar de lado es lo que esperaba
+		&"vacante": # alumbra los dos costados, donde todavía no hay nadie: esquivar de lado es lo que esperaba. Después apunta al que se quedó
 			for s: float in [-1.0, 1.0]:
 				EnemyAttacks.beam_visual(e, e.cast_point(), at + lado * s * 1.9, &"fuego", 0.05)
 				C._area(e, a, at + lado * s * 1.9, 0.12, 0.95, {"radius": 1.15})
+			C._area(e, a, at, 0.8, 0.7, {"radius": 0.75})
 		&"pua": # raya tres veces: a un lado, al otro, y derecho al medio
 			for k in 3:
 				_franja(e, a, base, dir.rotated(Vector3.UP, deg_to_rad([-22.0, 22.0, 0.0][k])), reach, 0.7, 0.06 + 0.2 * k, 0.55)

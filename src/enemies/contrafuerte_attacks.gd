@@ -362,6 +362,7 @@ static func _de_cerca(e: Enemy, a: Dictionary, locked: Vector3) -> void:
 				_marca(e, a, dir, (lejos - 1.4) * (k + 1) / 3.0, 0.0, 0.08 + 0.06 * k, 0.7, 0.35)
 			for k in 7:
 				C._area(e, a, _ronda(at, Vector3.FORWARD.signed_angle_to(-dir, Vector3.UP) + mano * TAU * k / 7.0, 1.4), 0.3 + 0.07 * k, 0.4, {"radius": 0.65})
+			C._area(e, a, at, 1.0, 0.6, {"radius": 0.8})
 		&"lanzazos": # tres lanzazos en abanico: a un lado, al otro y al medio
 			for n in 3:
 				var d := dir.rotated(Vector3.UP, deg_to_rad([24.0, -24.0, 0.0][n]))

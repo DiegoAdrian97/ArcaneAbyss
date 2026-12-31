@@ -207,11 +207,11 @@ static func _cimera(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float)
 	_roel(e, a, 0.0, 0, o + dir * 1.3, 1.1, 0.9)
 	_palo(e, a, 0.35, 1, o + dir * 1.8, dir, r - 1.8, 0.9, 0.7)
 
-## Cisne encadenado: abre las alas y saca de encima lo que tiene a los lados. De frente, donde está el pico, no llega.
+## Cisne encadenado: abre las alas y saca de encima lo que tiene a los lados y adelante. Por la espalda, donde está la cadena, no llega.
 static func _aletada(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:
 	var ya := {}
 	for s: float in [-1.0, 1.0]:
-		_cuna(e, a, 0.0, 0, o, _gira(dir, 80.0 * s), r, 95.0, 1.0, ya)
+		_cuna(e, a, 0.0, 0, o, _gira(dir, 60.0 * s), r, 124.0, 1.0, ya)
 
 ## Sol figurado: quema debajo, y la corona sale hacia afuera.
 static func _cenit(e: Enemy, a: Dictionary, o: Vector3, r: float) -> void:

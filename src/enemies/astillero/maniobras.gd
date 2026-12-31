@@ -399,7 +399,7 @@ static func _de_cerca(e: Enemy, a: Dictionary, locked: Vector3) -> void:
 			for n in 2:
 				var s := mano if n == 0 else -mano
 				for k in 2:
-					_marca(e, a, dir, reach * (0.45 + 0.4 * k), s * (0.9 + 0.3 * k), 0.1 + 0.3 * n + 0.05 * k, 0.9, 0.4, {"linger": 1.0, "tick": 0.5})
+					_marca(e, a, dir, reach * (0.45 + 0.42 * k), s * 0.7, 0.1 + 0.3 * n + 0.05 * k, 0.9, 0.4, {"linger": 1.0, "tick": 0.5})
 		&"punta_este": # siempre entra por el este, mire para donde mire
 			for k in 4:
 				C._area(e, a, at + Vector3.RIGHT * (1.8 - 1.0 * k), 0.12 + 0.06 * k, 0.5, {"radius": 0.7 - 0.08 * k})

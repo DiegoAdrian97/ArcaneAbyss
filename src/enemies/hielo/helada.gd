@@ -158,7 +158,7 @@ static func _varas_del_carro(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, 
 	var ya := {}
 	for s: float in [-1.0, 1.0]:
 		R._tira(e, a, 0.0, HIELO, o + l * s * 0.9, dir, r, 0.55, 0.8, ya)
-	R._tira(e, a, 0.42, HIELO, o - dir * 0.2, dir, r * 0.72, 1.2, 0.8)
+	R._tira(e, a, 0.42, HIELO, o - dir * 0.2, dir, r + 0.2, 1.2, 0.8)
 
 ## Alce: mete la sierra, la trae y la vuelve a meter. El diente corta también cuando vuelve.
 static func _aserrada(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:
@@ -188,7 +188,7 @@ static func _colmillos_de_gancho(e: Enemy, a: Dictionary, o: Vector3, dir: Vecto
 		var ya := {}
 		for s: float in [-1.0, 1.0]:
 			var d := R._gira(dir, (58.0 - 34.0 * k) * s)
-			R._gajo(e, a, 0.22 * k, HIELO, o, d, r, 34.0, 0.6, ya, -1.0)
+			R._gajo(e, a, 0.22 * k, HIELO, o, d, r, 34.0 + 18.0 * k, 0.6, ya, -1.0)
 	for s: float in [-1.0, 1.0]:
 		R._charco(e, a, 0.85 + 0.12 * s, HIELO, o + dir * 1.6 + C._lado(dir) * s * 1.1, 1.25, 0.55)
 
@@ -246,7 +246,7 @@ static func _temblor_de_plato(e: Enemy, a: Dictionary, o: Vector3, _dir: Vector3
 	R._aro(e, a, 0.3, HIELO, o, 1.5, 2.6, 0.45, -1.0)
 	R._charco(e, a, 0.62, HIELO, o, 2.1, 0.5)
 
-## Armiño: tres tiros en diagonal, a los costados del que tiene enfrente, y el cuarto derecho.
+## Armiño: tres tiros en diagonal, a los costados del que tiene enfrente, y el cuarto vuelve derecho por el medio.
 static func _zigzag_corto(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3) -> void:
 	var s := _mano()
 	var p := o
@@ -255,7 +255,7 @@ static func _zigzag_corto(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3) -> 
 		R._tira(e, a, 0.13 * k, HIELO, p, d, 1.7, 0.6, 0.4)
 		p += d * 1.6
 		s = -s
-	R._tira(e, a, 0.5, HIELO, p, -dir, 2.6, 0.6, 0.45, {}, -dir)
+	R._tira(e, a, 0.5, HIELO, o + dir * 3.9, -dir, 2.6, 0.6, 0.45, {}, -dir)
 
 
 # --- Con placas ---

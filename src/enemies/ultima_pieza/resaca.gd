@@ -195,7 +195,7 @@ static func _asiento_real(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3) -> 
 	var l := C._lado(dir)
 	var ya := {}
 	for s: float in [-1.0, 1.0]:
-		_tira(e, a, 0.35, VUELTA, o + l * s * 1.3, dir, 2.8, 0.8, 0.7, ya)
+		_tira(e, a, 0.35, VUELTA, o + l * s * 0.65, dir, 3.2, 0.8, 0.7, ya)
 
 ## Langosta clavecín: un acorde con cada pinza, el grave abierto y el agudo cerrado.
 static func _dos_acordes(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3) -> void:

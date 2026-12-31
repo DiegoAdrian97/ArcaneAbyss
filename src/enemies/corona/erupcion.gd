@@ -94,7 +94,7 @@ func _abrir(p: Vector3) -> void:
 			for i in 4:
 				_boca(p-f*i,0.77,0.6+0.15*i,l if i%2 else -l,true)
 		&"ce_garfio_febril":
-			_corte(o+l*0.7,f,3.5,1.1,0.29)
+			_corte(o+l*0.5,f,3.5,1.1,0.29)
 			_corte(o+f*3+l,-l,3.1,1,0.51)
 		&"ce_descarga_suspendida":
 			_boca(p,2.55,0.87)
