@@ -100,10 +100,11 @@ var ult_charge:=0.0
 var casts:=0
 var ults:=0
 func _overcharge()->Dictionary:return {"mult":2.0}
-func cast(s,a,b,m):
+func cast(s,a,b,m)->bool:
 	casts+=1
 	channel=Node.new()
 	add_child(channel)
+	return true
 func cast_ultimate(a,b,id):ults+=1
 func set_aim(a,b):pass
 func stop_channel():

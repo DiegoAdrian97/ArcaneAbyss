@@ -36,7 +36,7 @@ func _run() -> void:
 ## Al lado del vecino y sin nadie persiguiéndonos.
 func _visit(who: StringName) -> void:
 	for i in 8:
-		await teleport(npc(who).global_position + Vector3(1.6, 0, 1.0))
+		await teleport(npc(who).global_position + Vector3(1.6, 0.6, 1.0)) # de arriba: al lado puede haber un fogón
 		await frames(60)
 		if npc(who).mood() != &"miedo":
 			return

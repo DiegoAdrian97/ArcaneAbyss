@@ -28,6 +28,7 @@ func _run() -> void:
 						var other: int = l.b if end[0] == l.a else l.a
 						var where := "%s boca %d umbral con %s" % [dungeon.layout.rooms[end[0]].template, end[1], dungeon.layout.rooms[other].template]
 						if (in_.is_empty() or in_[-1].distance_to(from) > 1.5) and not cut.has(where):
+							_mesh_near(foot, where)
 							cut[where] = "semilla %d sala %d: parado a %.1f / %.1f de la boca %s corta en %s" % [s, end[0], off, side, mouth.origin.snappedf(0.1), in_[-1].snappedf(0.1) if in_.size() else Vector3.ZERO]
 				var path := route(from, to)
 				var last: Vector3 = path[-1] if path.size() else from
@@ -39,3 +40,16 @@ func _run() -> void:
 		check(false, k, cut[k])
 	print("PUERTAS: %d criptas, %d bocas sin camino" % [seeds.size(), cut.size()])
 	get_tree().quit(1 if cut else 0)
+
+## La malla alrededor del corte, para ver en el registro dónde se separan los polígonos.
+func _mesh_near(at: Vector3, where: String) -> void:
+	var nm := dungeon.navigation.navigation_mesh
+	var points := nm.vertices
+	var low := Vector3.INF
+	for v: Vector3 in points:
+		low = low.min(v)
+	print("MALLA %s: parado en %s, mínimo %s" % [where, at, low])
+	for i in nm.get_polygon_count():
+		var ring := Array(nm.get_polygon(i)).map(func(k: int) -> Vector3: return points[k])
+		if ring.any(func(v: Vector3) -> bool: return v.distance_to(at) < 3.0):
+			print("  polígono %d: %s" % [i, ring.map(func(v: Vector3) -> Vector3: return v.snappedf(0.001))])

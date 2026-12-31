@@ -55,6 +55,9 @@ func _mounted(home: Vector3) -> void:
 	await teleport(_on_floor(at))
 	for n: Node in get_tree().get_nodes_in_group(&"enemies"): # con pelea cerca no te habla («¡Ahora no!»): la cantera tiene
 		n.queue_free()
+	get_tree().node_added.connect(func(n: Node) -> void: # y al llegar pueden aparecer más
+		if n is Enemy:
+			n.queue_free.call_deferred())
 	await frames(3)
 	GameSession.set_in_combat(false)
 	player.riding.mount(&"caballo")

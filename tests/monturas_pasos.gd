@@ -223,9 +223,11 @@ func _fly() -> void:
 	# Contra los cuatro bordes del mundo, arrancando a 60 m de cada uno, y el techo.
 	var lo := Vector2(MundoData.X0, MundoData.Z0) + Vector2.ONE * (Mundo.BORDE + Continent.EDGE)
 	var hi := lo + Vector2.ONE * (MundoData.LADO - 2.0 * (Mundo.BORDE + Continent.EDGE))
-	for side: Array in [[PI, "sur", Vector3(0, 90, hi.y - 60)], [PI / 2.0, "oeste", Vector3(lo.x + 60, 90, 928)],
-			[-PI / 2.0, "este", Vector3(hi.x - 60, 90, 928)], [0.0, "norte", Vector3(0, 90, lo.y + 60)]]:
-		await _to_air(side[2])
+	for side: Array in [[PI, "sur", Vector3(0, 0, hi.y)], [PI / 2.0, "oeste", Vector3(lo.x, 0, 928)],
+			[-PI / 2.0, "este", Vector3(hi.x, 0, 928)], [0.0, "norte", Vector3(0, 0, lo.y)]]:
+		var rim: Vector3 = side[2]
+		rim.y = World.ground_y(rim) + 60.0 # en los bordes hay sierra: la ladera sube hacia afuera
+		await _to_air(rim + Basis(Vector3.UP, side[0]).z * 60.0)
 		cmd.yaw = side[0]
 		cmd.pitch = 0.0
 		cmd.buttons = 0
@@ -234,6 +236,8 @@ func _fly() -> void:
 		var p := player.global_position
 		var left: float = World.current.continent.edge(p).left
 		check(left > -1.0 and left < 40.0, "no se sale por el %s" % side[1], str(p.round()))
+	cmd.move = Vector2(0, 1)
+	await _to_air(Vector3(0, 140, 878)) # sobre la ciudad: en la sierra el techo sube con el suelo
 	cmd.pitch = 1.2
 	cmd.buttons = PlayerCommand.JUMP | PlayerCommand.SPRINT
 	await frames(60 * 12)
@@ -243,7 +247,7 @@ func _fly() -> void:
 	cmd.move = Vector2.ZERO
 	cmd.pitch = 0.0
 	await _to_air(Vector3(0, 60, 928 - 50))
-	await frames(600) # volvemos de lejos: que se arme el piso
+	await _floor_ready()
 	cmd.move = Vector2(0, -1)
 	for i in 60 * 20:
 		await frames(1)
@@ -262,6 +266,15 @@ func _fly() -> void:
 	await frames(600) # el grifo que se va, se va volando
 	var loose := World.current.actors.get_children().filter(func(n: Node) -> bool: return n is MountActor and not n.is_queued_for_deletion())
 	check(not player.riding.active() and loose.size() == 1 and (loose[0] as MountActor).id == &"caballo", "el que se gana es el que queda", str(loose.size()))
+
+## Volvemos de lejos: que se arme el piso. Se carga en otro hilo y sin ventana los cuadros corren más rápido que eso.
+func _floor_ready() -> void:
+	for i in 600:
+		if World.current.continent.under(player.global_position) != null:
+			break
+		OS.delay_msec(50)
+		await frames(1)
+	await frames(30)
 
 func _to_air(at: Vector3) -> void:
 	player.global_position = at
