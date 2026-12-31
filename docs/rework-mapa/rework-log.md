@@ -41,6 +41,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | El Colmenar de las Viudas | Valle de Ceniza | (4, 9), (5, 9), (4, 10), (5, 10) x −3072…−2560, z −1024…−512 | Codex | 2026-12-31 07:20 |
+| Mañana Mejora | Cumbres Eternas | (19, 2), (20, 2), (19, 3), (20, 3) x 768…1280, z −2816…−2304 | Claude | 2026-12-31 13:16 |
 
 ## Hechas
 
