@@ -12868,7 +12868,7 @@ func _cabrestante_ce(dx: float, dz: float, ancho: float, alto: float) -> void:
 		n.add_child(kit.block(Vector3(0.65,alto,0.75),"hierro",Vector3(ancho*lado,0,0)),true)
 	n.add_child(kit.block(Vector3(2*ancho+1,0.55,0.8),"madera_viga",Vector3.UP*alto),true)
 	for lado in [-1,1]:
-		var px := lado*ancho*0.52
+		var px: float = lado*ancho*0.52
 		n.add_child(kit.cylinder(0.065,0.065,alto*0.54,"hierro",Vector3(px,alto*0.46,0)),true)
 		n.add_child(kit.cylinder(0.55,0.3,1,"ladrillo_oscuro",Vector3(px,alto*0.46-1,0)),true)
 	var p := _en(dx,dz)
@@ -12879,7 +12879,7 @@ func _tiro_ce(dx: float, dz: float, alto: float) -> void:
 	n.add_child(kit.cylinder(2.1,1.2,alto,"ladrillo_oscuro",Vector3.ZERO,12),true)
 	n.add_child(kit.solid(Vector3(3,alto,3)),true)
 	for cota in [0.0,0.4,0.8,1.0]:
-		var r := 2.3-cota*0.9
+		var r: float = 2.3-cota*0.9
 		n.add_child(kit.cylinder(r,r,0.36,"hierro",Vector3.UP*alto*cota,12),true)
 	var p := _en(dx,dz)
 	kit.add(root,n,p.x,p.y,-giro,0,"Respiradero")
