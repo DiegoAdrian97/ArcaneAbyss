@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"escalera_huerfana"
+display_name = "Escalera huérfana"
+description = "Se quedó sin piso de arriba. Le ofrece el primer peldaño a cualquiera y al segundo se cierra."
+archetype = &"espectro"
+base_hp = 160.0
+base_damage = 12.0
+base_xp = 71.0
+armor = 6.0
+resists = Dictionary[StringName, float]({&"fuego": -25.0, &"gravedad": 20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/escalera_huerfana.tscn"
+move_speed = 2.4
+run_speed = 5.4
+sight_range = 22.0
+sight_angle = 200.0
+hearing_range = 14.0
+attack_range = 3.2
+retreat_hp = 0.0
+poise = 20.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"archipielago"])
+loot_table = &"arq_espectro"
+attacks = Array[Dictionary]([{"id": &"peldanos", "anim": &"attack_a", "kind": &"melee", "shape": &"mitad", "fx": &"peldanos", "range": 4.0, "arc": 60.0, "ancho": 2.0, "windup": 0.55, "recover": 1.25, "cooldown": 2.4, "damage_mult": 0.95, "element": &"fisico", "knockback": 2.0}, {"id": &"desplome", "anim": &"attack_b", "kind": &"distancia", "shape": &"mitad", "fx": &"desplome", "range": 9.0, "radius": 5.0, "windup": 1.0, "recover": 2.6, "cooldown": 11.0, "damage_mult": 0.95, "element": &"fisico", "knockback": 3.0}])

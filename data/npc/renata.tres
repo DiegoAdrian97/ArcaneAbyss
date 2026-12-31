@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"archipielago"
+dialogue = &"dlg_renata"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 7, "point": "reparto_banco"}, {"anim": "walk", "hour": 10, "point": "reparto_cabecera"}, {"anim": "sit", "hour": 13, "point": "reparto_fogata"}, {"anim": "work", "hour": 15, "point": "reparto_tablones"}, {"anim": "idle", "hour": 19, "point": "reparto_cabecera"}, {"anim": "sit", "hour": 22, "point": "reparto_fogata"}])
+greetings = {
+1: ["Los puentes son de día un delito y de noche una costumbre.", "Cuidado con el tercer tablón. No es que esté flojo, es que me salió torcido y lo quiero."],
+50: ["Te puse el nombre a un clavo. Es el que sostiene todo, no te agrandes."],
+"extra": [{"conditions": [{"type": "flag", "id": "raya_borrada", "value": true}], "lines": ["Hoy cruzó tanta gente que tuve que poner baranda. ¡Baranda! Yo, que hacía cosas clandestinas.", "El puente del sur cruje distinto. Cruje como una casa."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.05,
+&"cara": &"sofia",
+&"color": &"castano",
+&"pelo": &"pelo_coleta",
+&"sombrero": false
+}
+id = &"renata"
+display_name = "Renata, la de los puentes"

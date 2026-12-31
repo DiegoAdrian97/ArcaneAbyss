@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"murcielago_paraguas"
+display_name = "Murciélago paraguas"
+description = "El paraguas grande se partió al medio y cada mitad aprendió a volar. Donde se abre, del otro lado llueve."
+archetype = &"hechicero"
+base_hp = 146.0
+base_damage = 11.0
+base_xp = 67.0
+armor = 4.0
+resists = Dictionary[StringName, float]({&"hielo": 25.0, &"electricidad": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/murcielago_paraguas.tscn"
+move_speed = 2.8
+run_speed = 6.8
+sight_range = 26.0
+sight_angle = 240.0
+hearing_range = 20.0
+attack_range = 3.2
+retreat_hp = 0.0
+poise = 12.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"archipielago"])
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"paraguazo", "anim": &"attack_a", "kind": &"melee", "shape": &"mitad", "fx": &"paraguazo", "range": 3.8, "arc": 50.0, "windup": 0.5, "recover": 1.1, "cooldown": 2.2, "damage_mult": 0.95, "element": &"fisico", "knockback": 2.0}, {"id": &"aguacero_partido", "anim": &"attack_b", "kind": &"distancia", "shape": &"mitad", "fx": &"aguacero_partido", "range": 10.0, "radius": 5.2, "windup": 0.95, "recover": 2.85, "cooldown": 11.0, "damage_mult": 0.9, "element": &"hielo", "knockback": 1.5}])

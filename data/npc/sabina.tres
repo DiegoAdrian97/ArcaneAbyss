@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"archipielago"
+dialogue = &"dlg_sabina"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "reparto_fogon"}, {"anim": "sit", "hour": 9, "point": "reparto_media_mesa"}, {"anim": "work", "hour": 12, "point": "reparto_fogon"}, {"anim": "idle", "hour": 15, "point": "reparto_ventana"}, {"anim": "walk", "hour": 18, "point": "reparto_campana_norte"}, {"anim": "sit", "hour": 21, "point": "reparto_media_mesa"}])
+greetings = {
+1: ["No me pise la raya. Bueno, ya la pisó.", "Si viene del sur, no me cuente cómo está. Está flaco, ¿no?"],
+50: ["Le dejé media torta tapada. La otra media usted sabe dónde está."],
+"extra": [{"conditions": [{"type": "flag", "id": "raya_borrada", "value": true}], "lines": ["Hoy la mesa tiene cuatro patas. Me pasé el desayuno mirándola.", "Vino mi hermano a pedirme sal. Tiene sal. Vino igual."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.9,
+&"cara": &"juana",
+&"color": &"gris",
+&"pelo": &"pelo_rodete",
+&"sombrero": false
+}
+id = &"sabina"
+display_name = "Doña Sabina"

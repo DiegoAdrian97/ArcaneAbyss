@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"torta_repartida"
+display_name = "Torta repartida"
+description = "Es la torta del último cumpleaños que festejaron juntos. Le falta una porción y sabe quién se la comió."
+archetype = &"esbirro"
+base_hp = 176.0
+base_damage = 11.0
+base_xp = 68.0
+armor = 6.0
+resists = Dictionary[StringName, float]({&"hielo": -20.0, &"veneno": 25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/torta_repartida.tscn"
+move_speed = 2.0
+run_speed = 4.4
+sight_range = 18.0
+sight_angle = 220.0
+hearing_range = 12.0
+attack_range = 2.8
+retreat_hp = 0.0
+poise = 26.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"archipielago"])
+loot_table = &"arq_esbirro"
+attacks = Array[Dictionary]([{"id": &"porcion", "anim": &"attack_a", "kind": &"melee", "shape": &"mitad", "fx": &"porcion", "range": 3.2, "arc": 60.0, "windup": 0.5, "recover": 1.2, "cooldown": 2.3, "damage_mult": 1.0, "element": &"fisico", "knockback": 2.0}, {"id": &"reparto_justo", "anim": &"attack_b", "kind": &"area", "shape": &"mitad", "fx": &"reparto_justo", "range": 7.0, "radius": 7.0, "windup": 1.0, "recover": 2.4, "cooldown": 12.0, "damage_mult": 0.95, "element": &"veneno", "knockback": 2.0}])

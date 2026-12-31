@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_rp3_la_raya_0"]
+script = ExtResource("2_paso")
+id = &"mojones"
+text = "Apartá a los mojones que vuelven a marcar el límite en la Medianera"
+type = &"kill"
+target = &"mojon_caminante"
+count = 4
+marker = &"rp_medianera"
+
+[sub_resource type="Resource" id="Resource_rp3_la_raya_1"]
+script = ExtResource("2_paso")
+id = &"rayas"
+text = "Borrá la raya de tiza en la entrada de los cuatro puentes"
+type = &"interact"
+target = &"raya_tiza"
+count = 4
+marker = &"rp_indiviso"
+
+[sub_resource type="Resource" id="Resource_rp3_la_raya_2"]
+script = ExtResource("2_paso")
+id = &"sabina"
+text = "Pedile a Sabina que suba a la torre con su papel"
+type = &"interact"
+target = &"charla_sabina_cruza"
+marker = &"sabina"
+
+[sub_resource type="Resource" id="Resource_rp3_la_raya_3"]
+script = ExtResource("2_paso")
+id = &"ramiro"
+text = "Avisale a Ramiro que su hermana va en camino"
+type = &"interact"
+target = &"charla_ramiro_cruza"
+marker = &"ramiro"
+
+[sub_resource type="Resource" id="Resource_rp3_la_raya_4"]
+script = ExtResource("2_paso")
+id = &"subir"
+text = "Subí al Indiviso y escuchá la lectura"
+type = &"interact"
+target = &"silla_giratoria"
+marker = &"rp_indiviso"
+
+[sub_resource type="Resource" id="Resource_rp3_la_raya_5"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Contale a Renata cómo terminó"
+type = &"interact"
+target = &"charla_renata_final"
+marker = &"renata"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"renata"
+region = &"archipielago"
+level = 67
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_rp3_la_raya_0"), SubResource("Resource_rp3_la_raya_1"), SubResource("Resource_rp3_la_raya_2"), SubResource("Resource_rp3_la_raya_3"), SubResource("Resource_rp3_la_raya_4"), SubResource("Resource_rp3_la_raya_5")])
+rewards = {"xp": 24800, "resources": {"oro": 1250}, "flags": {"raya_borrada": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"rp2_no_cierra"])
+id = &"rp3_la_raya"
+display_name = "La raya"
+description = "Los puentes pasan por arriba de la tiza, pero la tiza sigue ahí. Sin la raya, las cuatro islas serían una sola con agua en el medio."

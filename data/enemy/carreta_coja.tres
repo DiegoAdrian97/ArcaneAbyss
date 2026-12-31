@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"carreta_coja"
+display_name = "Carreta coja"
+description = "Una rueda propia y un palo donde iba la otra. Carga derecho y siempre termina doblando para el mismo lado."
+archetype = &"bestia"
+base_hp = 184.0
+base_damage = 13.0
+base_xp = 76.0
+armor = 10.0
+resists = Dictionary[StringName, float]({&"fisico": 15.0, &"fuego": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/carreta_coja.tscn"
+move_speed = 2.4
+run_speed = 6.6
+sight_range = 20.0
+sight_angle = 180.0
+hearing_range = 12.0
+attack_range = 3.6
+retreat_hp = 0.0
+poise = 32.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"archipielago"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"atropello_cojo", "anim": &"attack_a", "kind": &"melee", "shape": &"mitad", "fx": &"atropello_cojo", "range": 4.0, "arc": 60.0, "windup": 0.6, "recover": 1.3, "cooldown": 2.6, "damage_mult": 1.0, "element": &"fisico", "knockback": 4.0}, {"id": &"rueda_perdida", "anim": &"attack_b", "kind": &"distancia", "shape": &"mitad", "fx": &"rueda_perdida", "range": 9.5, "radius": 2.0, "windup": 0.9, "recover": 2.7, "cooldown": 10.5, "damage_mult": 0.95, "element": &"fisico", "knockback": 3.0}])

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"gallina_inventario"
+display_name = "Gallina de inventario"
+description = "Contó las cosas del Alcázar cuando estaban todas. Desde entonces no le cierra, y picotea lo que no le cierra."
+archetype = &"esbirro"
+base_hp = 150.0
+base_damage = 10.0
+base_xp = 61.0
+armor = 5.0
+resists = Dictionary[StringName, float]({&"arcano": 20.0, &"oscuridad": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/gallina_inventario.tscn"
+move_speed = 2.8
+run_speed = 6.4
+sight_range = 20.0
+sight_angle = 260.0
+hearing_range = 14.0
+attack_range = 2.8
+retreat_hp = 0.0
+poise = 14.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"archipielago"])
+loot_table = &"arq_esbirro"
+attacks = Array[Dictionary]([{"id": &"picoteo_contable", "anim": &"attack_a", "kind": &"melee", "shape": &"mitad", "fx": &"picoteo_contable", "range": 3.2, "arc": 70.0, "windup": 0.4, "recover": 1.2, "cooldown": 2.0, "damage_mult": 0.95, "element": &"fisico", "knockback": 1.0}, {"id": &"debe_y_haber", "anim": &"attack_b", "kind": &"distancia", "shape": &"mitad", "fx": &"debe_y_haber", "range": 9.5, "radius": 5.0, "windup": 0.9, "recover": 3.5, "cooldown": 11.5, "damage_mult": 0.95, "element": &"arcano", "knockback": 2.0}])

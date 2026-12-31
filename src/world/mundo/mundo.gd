@@ -173,6 +173,18 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "pu_colina", "x": -1484, "z": 4250, "b": "sumergido", "r": 16, "y": 3.06},
 	{"t": "pu_jardin", "x": -1600, "z": 4216, "b": "sumergido", "r": 16, "y": 3.12},
 	{"t": "pu_cocinas", "x": -1724, "z": 4160, "b": "sumergido", "r": 15, "y": 2.95},
+	# El Alcázar Repartido, sectores (16, 25) a (17, 26), en el Archipiélago Celestial.
+	{"t": "rp_indiviso", "x": 235, "z": 3160, "b": "archipielago", "r": 18, "y": 1.3},
+	{"t": "rp_norte", "x": 38, "z": 3117, "b": "archipielago", "r": 22, "y": 19.1},
+	{"t": "rp_portazo", "x": 384, "z": 3084, "b": "archipielago", "r": 11, "y": 28.7},
+	{"t": "rp_noreste", "x": 460, "z": 3092, "b": "archipielago", "r": 20, "y": 29.8},
+	{"t": "rp_medio", "x": 118, "z": 3354, "b": "archipielago", "r": 30, "y": 25.9},
+	{"t": "rp_sur", "x": 38, "z": 3508, "b": "archipielago", "r": 22, "y": 28.4},
+	{"t": "rp_cebolla", "x": 25, "z": 3412, "b": "archipielago", "r": 11, "y": 23.7},
+	{"t": "rp_medianera", "x": 334, "z": 3246, "b": "archipielago", "r": 17, "y": 1.4},
+	{"t": "rp_restos", "x": 430, "z": 3372, "b": "archipielago", "r": 15, "y": 29.7},
+	{"t": "rp_aserradero", "x": 385, "z": 3510, "b": "archipielago", "r": 21, "y": 30.2},
+	{"t": "rp_barca", "x": 185, "z": 3471, "b": "archipielago", "r": 15, "y": 2.6},
 	# La Aduana del Olvido (21–22, 26–27)
 	{"t": "ao_sello", "x": 1344, "z": 3392, "b": "dimension_vacio", "r": 17, "y": 35.3},
 	{"t": "ao_llaves", "x": 1600, "z": 3392, "b": "dimension_vacio", "r": 17, "y": 28},

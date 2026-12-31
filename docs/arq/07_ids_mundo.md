@@ -445,6 +445,25 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x −1792…−1280, z 3840
 | `matilde` `teofilo` `berta` `eufemia` `gaspar` | NPC | campamento | dan `pu1` y `pu3`, `pu2`, `pus2`, `pus1`; Gaspar da la marea en `pu2` y ve las cucharas en `pus1`; Matilde reconoce la risa en `pus2` |
 | `salon_palco` `salon_silla` `salon_tablero` `salon_remate` `salon_regla` `salon_taller` `salon_arpa` `salon_fogon` `salon_ollas` `salon_mesa` `salon_cabria` `salon_barril` `salon_orilla` `salon_catre` | spot de rutina | campamento | |
 
+## El Alcázar Repartido (Archipiélago Celestial)
+Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 0…512, z 3072…3584. Un castillo serruchado en cuatro por una herencia, un cuarto por isla, con la torre entera en el medio y cuatro puentes. Veinte criaturas con cuerpo armado en código (`src/enemies/reparto/cuerpo_reparto.gd`) y golpes `mitad` (`mitad.gd`), cada uno con su `fx`: aparecen dos marcas amarillas separadas y pega lo que queda entre las dos. Flag final `raya_borrada`, que cambia la charla de los cinco vecinos; `rp2_no_cierra` tiene decisión (`juntos` o `ramiro`). Sueltas por la región: `grulla_escritura`, `hormiga_mudanza`, `perro_tironeado`, `murcielago_paraguas`, `mojon_caminante`, `caballo_carretilla`. La altura del suelo se corta en el borde del sector: cada lugar va entero dentro del suyo.
+
+| id | tipo | (x,z) | uso |
+|---|---|---|---|
+| `rp_indiviso` / `raya_tiza` / `silla_giratoria` | zona / interact ×2 / ×1 | (235,3160) | la torre; `rp1_media_palabra`, `rp3_la_raya`; arma los puentes la Olla (norte) y Hacete el Dormido (medio); 2 `media_armadura`, 2 `balanza_zancuda`, 3 `murcielago_paraguas` |
+| `rp_norte` / `media_campana` / `sobre_volado` / `vellon_lana` | zona / interact ×1 / ×1 / ×1 | (38,3117) | cuarto de Sabina; `rp1_media_palabra`: 3 `media_armadura`; además `llave_sin_puerta`, `gallina_inventario` |
+| `rp_noreste` / `papel_ofelia` | zona / interact ×1 | (460,3092) | cuarto vacío de Ofelia; `rp2_no_cierra`; `puerta_sin_llave`, `murcielago_paraguas`, `escalera_huerfana` |
+| `rp_portazo` / `raya_tiza` | zona / interact ×1 | (384,3084) | cabecera y puente del este (el Portazo); 2 `llave_sin_puerta` |
+| `rp_medio` / `raya_tiza` | zona / interact ×1 | (118,3354) | isla de Renata y Lisandro; `rp3_la_raya`; `ciempies_tablones`, `perro_tironeado`, `hormiga_mudanza` |
+| `rp_sur` / `media_campana` | zona / interact ×1 | (38,3508) | cuarto de Ramiro; `rp1_media_palabra`; `torta_repartida`, `guante_zurdo`, `buey_yugo` |
+| `rp_cebolla` | zona | (25,3412) | puente del sur (la Cebolla); 2 `alambrado_errante` |
+| `rp_medianera` / `torno_hilo` / `sobre_volado` | zona / interact ×1 / ×1 | (334,3246) | `rp3_la_raya`: 6 `mojon_caminante`; `rp2_no_cierra`, `rps2_acuse`; además `alambrado_errante` |
+| `rp_restos` / `vellon_lana` / `sobre_volado` | zona / interact ×4 / ×1 | (430,3372) | `rps1_media_cama`: 5 `colchon_dividido`; `rps2_acuse`: 4 `grulla_escritura`; además `carreta_coja`, `caballo_carretilla` |
+| `rp_aserradero` / `torno_hilo` | zona / interact ×1 | (385,3510) | aserradero de Amílcar; `rp2_no_cierra`: 4 `metro_plegable`; además `balanza_zancuda`, `ciempies_tablones` |
+| `rp_barca` / `torno_hilo` / `sobre_volado` | zona / interact ×1 / ×1 | (185,3471) | `rp2_no_cierra`, `rps1_media_cama`, `rps2_acuse`: 3 `grulla_escritura`; además `llave_sin_puerta`, `perro_tironeado` |
+| `sabina` `ramiro` `renata` `amilcar` `lisandro` | NPC | `rp_norte`, `rp_sur`, `rp_medio`, `rp_aserradero`, `rp_medio` | dan `rp1`, `rps1`, `rp3`, `rp2`, `rps2` |
+| `reparto_fogon` `reparto_media_mesa` `reparto_ventana` `reparto_campana_norte` `reparto_huerta` `reparto_mate` `reparto_porton` `reparto_campana_sur` `reparto_media_cama` `reparto_banco` `reparto_cabecera` `reparto_fogata` `reparto_tablones` `reparto_casilla` `reparto_silla` `reparto_pizarra` `reparto_sierra` `reparto_taburete` `reparto_linde` | spot de rutina | cuartos, isla del medio y aserradero | |
+
 ## La Aduana del Olvido (Dimensión del Vacío)
 
 | ID | Tipo | (x,z) | Uso |

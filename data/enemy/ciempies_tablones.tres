@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"ciempies_tablones"
+display_name = "Ciempiés de tablones"
+description = "Los tablones que Renata deja cortados se le escapan de noche en fila. Buscan un río para acostarse encima."
+archetype = &"bestia"
+base_hp = 180.0
+base_damage = 12.0
+base_xp = 74.0
+armor = 9.0
+resists = Dictionary[StringName, float]({&"veneno": 30.0, &"fuego": -35.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/ciempies_tablones.tscn"
+move_speed = 2.6
+run_speed = 6.2
+sight_range = 20.0
+sight_angle = 220.0
+hearing_range = 16.0
+attack_range = 3.6
+retreat_hp = 0.0
+poise = 24.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"archipielago"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"tablazos", "anim": &"attack_a", "kind": &"melee", "shape": &"mitad", "fx": &"tablazos", "range": 4.0, "arc": 60.0, "ancho": 3.0, "windup": 0.55, "recover": 1.25, "cooldown": 2.4, "damage_mult": 0.8, "element": &"fisico", "knockback": 2.0}, {"id": &"puente_tendido", "anim": &"attack_b", "kind": &"distancia", "shape": &"mitad", "fx": &"puente_tendido", "range": 9.5, "radius": 5.2, "windup": 1.0, "recover": 2.8, "cooldown": 11.0, "damage_mult": 0.9, "element": &"fisico", "knockback": 2.5}])

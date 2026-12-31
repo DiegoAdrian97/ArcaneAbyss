@@ -4,7 +4,7 @@ extends Interactable
 
 @export_enum("fractura", "runa", "herramientas", "luz", "altar", "espada", "fisura", "mastil", "tumba", "lapida", "carga",
 	"inscripcion", "faro", "alarma", "badajo", "guarida", "corazon", "torno", "barril", "vela", "polvora", "detonador", "lente", "lista",
-	"frascos", "engranaje", "muestra", "estandarte", "papeles", "telescopio", "huella", "pluma", "corral", "nido", "jaula", "caballo", "grifo") var look: String = "runa"
+	"frascos", "engranaje", "muestra", "estandarte", "papeles", "telescopio", "huella", "pluma", "corral", "nido", "jaula", "caballo", "grifo", "tiza", "vellon", "obra") var look: String = "runa"
 @export var tutorial: StringName ## notifies this tutorial_action too
 
 const PROMPTS := {"fractura": "Tocar la fractura", "runa": "Tomar la runa", "herramientas": "Recoger las herramientas",
@@ -16,11 +16,12 @@ const PROMPTS := {"fractura": "Tocar la fractura", "runa": "Tomar la runa", "her
 	"lente": "Girar la lente", "lista": "Tomar la lista", "frascos": "Decomisar los frascos", "engranaje": "Tomar el engranaje",
 	"muestra": "Juntar una muestra", "estandarte": "Bajar el estandarte", "papeles": "Recoger los papeles", "telescopio": "Mirar por el telescopio",
 	"huella": "Mirar la huella", "pluma": "Levantar la pluma", "corral": "Arreglar el corral", "nido": "Cuidar el nido",
-	"jaula": "Abrir la jaula", "caballo": "Acercar la mano", "grifo": "Ofrecer la mano"}
+	"jaula": "Abrir la jaula", "caballo": "Acercar la mano", "grifo": "Ofrecer la mano",
+	"tiza": "Borrar la tiza", "vellon": "Juntar el vellón", "obra": "Usar"}
 ## Lo que se lleva puesto: suena a bolsillo.
-const PICKED := ["pluma", "herramientas", "espada", "carga", "badajo", "barril", "lista", "frascos", "engranaje", "papeles", "muestra"]
+const PICKED := ["vellon", "pluma", "herramientas", "espada", "carga", "badajo", "barril", "lista", "frascos", "engranaje", "papeles", "muestra"]
 ## Lo que desaparece al usarlo; el resto queda en el lugar.
-const GONE := ["huella", "pluma", "caballo", "grifo", "espada", "herramientas", "luz", "runa", "fisura", "carga", "badajo", "corazon", "barril", "lista", "frascos", "engranaje", "papeles", "muestra", "estandarte"]
+const GONE := ["tiza", "vellon", "huella", "pluma", "caballo", "grifo", "espada", "herramientas", "luz", "runa", "fisura", "carga", "badajo", "corazon", "barril", "lista", "frascos", "engranaje", "papeles", "muestra", "estandarte"]
 ## Lo que recién aparece encendido o puesto al usarlo.
 const LIGHTS_UP := ["corral", "faro", "mastil", "vela", "polvora", "lente", "torno"]
 
@@ -173,6 +174,33 @@ func _setup() -> void:
 			Props.add_mesh(_visual, "jaula_circular")
 			_visual.add_child(Props.light(Color(0.6, 0.9, 0.5), 1.2, 6.0, Vector3(0, 1.4, 0)))
 			use_size = Vector3(4.2, 2.2, 4.2)
+		"obra": # el lugar ya la construyó: acá va solo el uso
+			pass
+		"tiza":
+			var chalk := Props.material(Color(1.0, 0.88, 0.45), 0.6)
+			for i in 5: # la raya, repasada tantas veces que quedó con escalones
+				var stroke := MeshInstance3D.new()
+				var slab := BoxMesh.new()
+				slab.size = Vector3(1.1, 0.12, 0.42 - 0.05 * (i % 2))
+				stroke.mesh = slab
+				stroke.material_override = chalk
+				stroke.position = Vector3(-1.9 + i * 0.95, 0.03, 0.05 * sin(i * 2.4))
+				_visual.add_child(stroke)
+			_visual.add_child(Props.light(Color(1.0, 0.88, 0.5), 1.0, 5.0, Vector3(0, 0.8, 0)))
+		"vellon":
+			var wool := Props.material(Color(0.93, 0.9, 0.82))
+			for i in 5:
+				var tuft := MeshInstance3D.new()
+				var ball := SphereMesh.new()
+				ball.radius = 0.24 - 0.02 * i
+				ball.height = 0.36
+				ball.radial_segments = 10
+				ball.rings = 5
+				tuft.mesh = ball
+				tuft.material_override = wool
+				tuft.position = Vector3(cos(i * 2.4) * 0.22, 0.14 + 0.05 * (i % 3), sin(i * 2.4) * 0.22) if i > 0 else Vector3(0, 0.3, 0)
+				_visual.add_child(tuft)
+			_visual.add_child(Props.light(Color(1.0, 0.95, 0.85), 0.8, 4.0, Vector3(0, 0.9, 0)))
 		"caballo", "grifo":
 			use_size = Vector3(1.6, 2.0, 2.6)
 			_visual.add_child(Props.light(Color(1.0, 0.85, 0.6), 1.0, 7.0, Vector3(0, 2.4, 0)))

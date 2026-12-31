@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"buey_yugo"
+display_name = "Buey de yugo"
+description = "Tira de un yugo de dos y mira siempre para el lado vacío. Cada surco lo hace dos veces, una por el hermano."
+archetype = &"bestia"
+base_hp = 192.0
+base_damage = 13.0
+base_xp = 79.0
+armor = 9.0
+resists = Dictionary[StringName, float]({&"hielo": 20.0, &"electricidad": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/buey_yugo.tscn"
+move_speed = 2.0
+run_speed = 5.8
+sight_range = 20.0
+sight_angle = 200.0
+hearing_range = 16.0
+attack_range = 3.6
+retreat_hp = 0.0
+poise = 38.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"archipielago"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"yugo", "anim": &"attack_a", "kind": &"melee", "shape": &"mitad", "fx": &"yugo", "range": 4.0, "arc": 70.0, "ancho": 2.8, "windup": 0.65, "recover": 1.35, "cooldown": 2.6, "damage_mult": 1.05, "element": &"fisico", "knockback": 4.0}, {"id": &"arada_doble", "anim": &"attack_b", "kind": &"distancia", "shape": &"mitad", "fx": &"arada_doble", "range": 9.0, "radius": 8.0, "windup": 1.05, "recover": 2.95, "cooldown": 12.0, "damage_mult": 0.95, "element": &"fisico", "knockback": 3.0}])

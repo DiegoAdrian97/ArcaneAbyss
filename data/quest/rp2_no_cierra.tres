@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_rp2_no_cierra_0"]
+script = ExtResource("2_paso")
+id = &"orden"
+text = "Decidí con Amílcar en qué orden se lee el testamento"
+type = &"choice"
+options = Array[Dictionary]([{"id": "juntos", "text": "Que lo lean los dos a la vez", "effects": [], "rewards": {}}, {"id": "ramiro", "text": "Que empiece Ramiro y Sabina escuche", "effects": [], "rewards": {}}])
+marker = &"amilcar"
+
+[sub_resource type="Resource" id="Resource_rp2_no_cierra_1"]
+script = ExtResource("2_paso")
+id = &"tornos"
+text = "Aflojá los tres tornos del hilo: el aserradero, la medianera y la barca"
+type = &"interact"
+target = &"torno_hilo"
+count = 3
+marker = &"rp_aserradero"
+
+[sub_resource type="Resource" id="Resource_rp2_no_cierra_2"]
+script = ExtResource("2_paso")
+id = &"metros"
+text = "Sacate de encima a los metros plegables que vienen a medirte"
+type = &"kill"
+target = &"metro_plegable"
+count = 3
+marker = &"rp_aserradero"
+
+[sub_resource type="Resource" id="Resource_rp2_no_cierra_3"]
+script = ExtResource("2_paso")
+id = &"ofelia"
+text = "Buscá el cuarto de hoja que Ofelia dejó en el noreste"
+type = &"interact"
+target = &"papel_ofelia"
+marker = &"rp_noreste"
+
+[sub_resource type="Resource" id="Resource_rp2_no_cierra_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Llevale el papel a don Amílcar"
+type = &"interact"
+target = &"charla_amilcar_final"
+marker = &"amilcar"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"amilcar"
+region = &"archipielago"
+level = 64
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_rp2_no_cierra_0"), SubResource("Resource_rp2_no_cierra_1"), SubResource("Resource_rp2_no_cierra_2"), SubResource("Resource_rp2_no_cierra_3"), SubResource("Resource_rp2_no_cierra_4")])
+rewards = {"xp": 16300, "resources": {"oro": 1250}}
+prerequisites = Array[StringName]([&"rp1_media_palabra"])
+id = &"rp2_no_cierra"
+display_name = "La cuenta que no cierra"
+description = "El partidor leyó el testamento entero antes de cortarlo, y lo cortó igual. Quiere aflojar los hilos del reparto y que los hermanos lean la hoja completa."

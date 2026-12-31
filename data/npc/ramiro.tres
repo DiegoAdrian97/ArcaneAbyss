@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"archipielago"
+dialogue = &"dlg_ramiro"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "reparto_huerta"}, {"anim": "sit", "hour": 8, "point": "reparto_mate"}, {"anim": "idle", "hour": 11, "point": "reparto_porton"}, {"anim": "work", "hour": 14, "point": "reparto_huerta"}, {"anim": "walk", "hour": 18, "point": "reparto_campana_sur"}, {"anim": "sit", "hour": 21, "point": "reparto_media_cama"}])
+greetings = {
+1: ["Pasá, pasá. La puerta está, lo que no hay es llave.", "¿Te mandó ella? No me contestes. ¿Te mandó ella?"],
+50: ["Ya conozco tus pasos en el puente. Pisás los tablones pares."],
+"extra": [{"conditions": [{"type": "flag", "id": "raya_borrada", "value": true}], "lines": ["Dormí ocho horas del lado izquierdo. No sabés lo que es el lado izquierdo.", "Sabina me corrigió la forma de cortar la cebolla. Cuarenta años extrañando que me retaran."]}]
+}
+aspecto = {
+&"barba": &"barba_corta",
+&"canas": 0.8,
+&"cara": &"ceferino",
+&"color": &"gris",
+&"pelo": &"pelo_costados",
+&"sombrero": true
+}
+id = &"ramiro"
+display_name = "Ramiro, el del sur"
