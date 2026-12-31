@@ -28,4 +28,4 @@ phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"marjal"])
 loot_table = &"arq_bestia"
-attacks = Array[Dictionary]([{"id": &"picada_a_plomo", "anim": &"attack_a", "kind": &"melee", "shape": &"reclamo", "fx": &"picada_a_plomo", "range": 3.6, "arc": 60.0, "windup": 0.5, "recover": 1.1, "cooldown": 2.1, "damage_mult": 1.0, "element": &"fisico", "knockback": 2.0}, {"id": &"la_vertical", "anim": &"attack_b", "kind": &"distancia", "shape": &"reclamo", "fx": &"la_vertical", "range": 11.0, "radius": 1.4, "windup": 1.0, "recover": 2.4, "cooldown": 11.0, "damage_mult": 0.95, "element": &"hielo", "knockback": 3.0}])
+attacks = Array[Dictionary]([{"id": &"picada_a_plomo", "anim": &"attack_a", "kind": &"melee", "shape": &"reclamo", "fx": &"picada_a_plomo", "range": 3.6, "arc": 60.0, "windup": 0.6, "recover": 1.1, "cooldown": 2.1, "damage_mult": 1.0, "element": &"fisico", "knockback": 2.0}, {"id": &"la_vertical", "anim": &"attack_b", "kind": &"distancia", "shape": &"reclamo", "fx": &"la_vertical", "range": 11.0, "radius": 1.4, "windup": 1.0, "recover": 2.4, "cooldown": 11.0, "damage_mult": 0.95, "element": &"hielo", "knockback": 3.0}])

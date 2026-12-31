@@ -17,7 +17,7 @@ aspecto = {
 &"barba": &"barba_corta",
 &"canas": 0.7,
 &"cara": &"osvaldo",
-&"color": &"castano",
+&"color": &"castano_oscuro",
 &"pelo": &"pelo_costados",
 &"sombrero": false
 }

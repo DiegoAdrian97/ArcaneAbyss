@@ -17,7 +17,7 @@ aspecto = {
 &"barba": &"barba_candado",
 &"canas": 0.6,
 &"cara": &"lisandro",
-&"color": &"ceniza",
+&"color": &"castano_oscuro",
 &"pelo": &"pelo_atras",
 &"sombrero": true
 }

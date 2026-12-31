@@ -28,4 +28,4 @@ phases = Array[float]([])
 summons = Array[StringName]([])
 tags = Array[StringName]([&"archipielago"])
 loot_table = &"arq_esbirro"
-attacks = Array[Dictionary]([{"id": &"porcion", "anim": &"attack_a", "kind": &"melee", "shape": &"mitad", "fx": &"porcion", "range": 3.2, "arc": 60.0, "windup": 0.5, "recover": 1.2, "cooldown": 2.3, "damage_mult": 1.0, "element": &"fisico", "knockback": 2.0}, {"id": &"reparto_justo", "anim": &"attack_b", "kind": &"area", "shape": &"mitad", "fx": &"reparto_justo", "range": 7.0, "radius": 7.0, "windup": 1.0, "recover": 2.4, "cooldown": 12.0, "damage_mult": 0.95, "element": &"veneno", "knockback": 2.0}])
+attacks = Array[Dictionary]([{"id": &"porcion", "anim": &"attack_a", "kind": &"melee", "shape": &"mitad", "fx": &"porcion", "range": 3.2, "arc": 60.0, "windup": 0.6, "recover": 1.2, "cooldown": 2.3, "damage_mult": 1.0, "element": &"fisico", "knockback": 2.0}, {"id": &"reparto_justo", "anim": &"attack_b", "kind": &"area", "shape": &"mitad", "fx": &"reparto_justo", "range": 7.0, "radius": 7.0, "windup": 1.0, "recover": 2.4, "cooldown": 12.0, "damage_mult": 0.95, "element": &"veneno", "knockback": 2.0}])

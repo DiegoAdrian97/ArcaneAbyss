@@ -17,7 +17,7 @@ aspecto = {
 &"barba": &"",
 &"canas": 0.55,
 &"cara": &"rita",
-&"color": &"castano",
+&"color": &"castano_oscuro",
 &"pelo": &"pelo_rodete",
 &"sombrero": false
 }
