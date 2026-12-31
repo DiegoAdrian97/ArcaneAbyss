@@ -5,6 +5,7 @@ extends RefCounted
 ## Un lugar es {id, name: String, node: Node3D, pos: Vector2 (x, z), poi: bool}; {} = no está en este nivel.
 
 const UiMap := preload("res://src/ui/mapa.gd")
+const Lugares := preload("res://src/world/mundo/lugares.gd")
 ## Los lugares que no están en este nivel se vuelven a buscar como mucho cada tanto: recorrer el árbol cuesta.
 const RETRY_SECONDS := 15.0
 const AREA := 35.0 ## Hasta dónde llega el lugar de un paso de pelea, en metros.
@@ -45,6 +46,41 @@ static func _live(id: StringName, hit: Dictionary) -> Dictionary:
 	var at: Vector3 = (hit.node as Node3D).global_position
 	return {"id": id, "name": hit.name, "node": hit.node, "pos": Vector2(at.x, at.z), "poi": hit.poi}
 
+## Los sectores se arman recién al acercarse: un lugar fijo de esta región se señala igual, por sus coordenadas.
+## Un vecino sin cargar se busca en la aldea (el lugar más grande) de la zona a la que manda su misión.
+## shortcut: una sola aldea a menos de 400 m; si dos zonas quedan pegadas, anotar la aldea en FIJOS.
+static func _far(id: StringName) -> Dictionary:
+	var land := World.current.continent if is_instance_valid(World.current) else null
+	if land == null or id == &"":
+		return {}
+	var spot := _fixed(id)
+	var label: String = Lugares.TITULOS.get(String(id), "Lugar de la misión")
+	var who := Database.get_def(&"npc", id) as NpcDefinition
+	if spot.is_empty() and who:
+		label = who.display_name
+		for q: QuestDefinition in Database.all(&"quest"):
+			if q.giver != id or q.steps.is_empty():
+				continue
+			var near := _fixed(q.steps[0].marker)
+			for f: Dictionary in Mundo.FIJOS:
+				if not near.is_empty() and f.b == near.b and Vector2(f.x - near.x, f.z - near.z).length() < 400.0 and (spot.is_empty() or f.r > spot.r):
+					spot = f
+	if spot.is_empty():
+		return {}
+	var at := land.get_node_or_null("Lejos_" + id) as Marker3D
+	if at == null:
+		at = Marker3D.new()
+		at.name = "Lejos_" + id
+		at.position = Vector3(spot.x, spot.y, spot.z)
+		land.add_child(at)
+	return _live(id, {"name": label, "node": at, "poi": false})
+
+static func _fixed(id: StringName) -> Dictionary:
+	for f: Dictionary in Mundo.FIJOS:
+		if f.t == String(id) and f.b == String(GameSession.world.region):
+			return f
+	return {}
+
 ## Dónde se cumple el paso actual de una misión activa.
 static func objective(quest: StringName) -> Dictionary:
 	var step := QuestService.current_step(quest)
@@ -83,6 +119,8 @@ static func of_step(step: QuestStep) -> Dictionary:
 		if not nearest.is_empty():
 			return nearest
 	var area := find(step.marker)
+	if area.is_empty():
+		area = _far(step.marker)
 	var label: String = area.get("name", "")
 	var at: Vector3 = (area.node as Node3D).global_position if not area.is_empty() else Vector3.INF
 	var place := {}
