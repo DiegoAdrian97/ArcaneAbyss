@@ -50,8 +50,9 @@ func _host(code: String) -> void:
 	if not check(e != null, "hay un enemigo"):
 		return
 	await teleport(e.global_position + Vector3(4, 0.3, 0))
-	var full := e.combatant.health
-	print("      enemigo ", e.def.id, " vida ", full)
+	# En proporción: cuando entra el invitado, la vida de los enemigos sube a la mitad más y en puntos parecería intacto.
+	var full := e.combatant.health / e.combatant.max_health()
+	print("      enemigo ", e.def.id, " vida ", e.combatant.health, " de ", e.combatant.max_health())
 	var t := Time.get_ticks_msec()
 	var least := full
 	var hurt := false
@@ -59,11 +60,12 @@ func _host(code: String) -> void:
 		await frames(2)
 		if is_instance_valid(e) and not e.combatant.dead:
 			e.global_position = _far() # lejos y quieto, para apuntarle
-			least = minf(least, e.combatant.health)
+			least = minf(least, e.combatant.health / e.combatant.max_health())
 		else:
 			least = 0.0
-		hurt = hurt or least < full
-	check(hurt, "el invitado lastima al enemigo de verdad", "%.0f de %.0f" % [least, full])
+		hurt = hurt or least < full - 0.001
+	print("      al enemigo le quedó %.2f, ahora %s" % [least, "%.0f de %.0f" % [e.combatant.health, e.combatant.max_health()] if is_instance_valid(e) else "ya no está"])
+	check(hurt, "el invitado lastima al enemigo de verdad", "%.2f de %.2f" % [least, full])
 	await _story_host()
 	Coop.link.leave()
 	await frames(80)
