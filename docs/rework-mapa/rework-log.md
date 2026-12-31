@@ -12,14 +12,14 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Ciudad de las Agujas | `ciudad` | 2 de 8 |
 | Marjal de los Ecos | `marjal` | 2 de 8 |
 | Cordillera de Cristal | `cordillera` | 2 de 8 |
-| Desierto de Cristal | `desierto_cristal` | 2 de 8 |
+| Desierto de Cristal | `desierto_cristal` | 3 de 8 |
 | Cumbres Eternas | `cumbres_eternas` | 2 de 8 |
 | Pantano de las Almas | `pantano_almas` | 2 de 8 |
 | Archipiélago Celestial | `archipielago` | 2 de 8 |
 | Tierras Calcinadas | `calcinadas` | 2 de 8 |
 | Reino Sumergido | `sumergido` | 2 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 2 de 8 |
-| **Total** | | 22 de 88 |
+| **Total** | | 23 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -29,7 +29,7 @@ Una por región, dentro de las 8 de cada una. Estado: libre, en curso o hecha. R
 |---|---|---|---|---|
 | Cumbres Eternas | fortaleza de un solo cuerpo contra la montaña | El Contrafuerte | hecha | Claude |
 | Tierras Calcinadas | ciudadela vertical alrededor de un cráter | La Corona de Escoria | hecha | Codex |
-| Desierto de Cristal | ciudad amurallada (la única ciudad) | La Andariega | en curso | Claude |
+| Desierto de Cristal | ciudad amurallada (la única ciudad) | La Andariega | hecha | Claude |
 | Reino Sumergido | palacio hundido en ruinas | El Palacio de la Última Pieza | hecha | Claude |
 | Archipiélago Celestial | fortaleza en varias islas con puentes | El Alcázar Repartido | hecha | Claude |
 | Valle de Ceniza | castillo sobre una loma | El Castillo sin Blasón | hecha | Claude |
@@ -41,7 +41,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | El Colmenar de las Viudas | Valle de Ceniza | (4, 9), (5, 9), (4, 10), (5, 10) x −3072…−2560, z −1024…−512 | Codex | 2026-12-31 07:20 |
-| La Andariega | Desierto de Cristal | (24, 17), (25, 17), (24, 18), (25, 18) x 2048…2560, z 1024…1536 | Claude | 2026-12-31 07:16 |
 
 ## Hechas
 
@@ -71,6 +70,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | Los Señuelos | Marjal de los Ecos | 2026-12-31 | 6551c0ee | bloque (10…11, 16…17), x −1536…−1024, z 768…1280 → px 341…410, 546…614 |
 | El Hielo Prometido | Cordillera de Cristal | 2026-12-31 | 7db42f2f | bloque (19…20, 16…17), x 768…1280, z 768…1280 → px 648…717, 546…614 |
 | La Corona de Escoria | Tierras Calcinadas | 2026-12-31 | ccd8a136 | sectores (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560, px 990…1058, 34…102 |
+| La Andariega | Desierto de Cristal | 2026-12-31 | 489c9f89 · corrección b6ad21d6 | bloque (24…25, 17…18), x 2048…2560, z 1024…1536 → px 819…887, 580…648 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -241,3 +241,13 @@ Una ciudadela sobre un cráter de fundición. La entrada oriental lleva a tres r
 Violeta identifica la señal de los mineros atrapados, Isaac devuelve el aire a las galerías y Ada abre la puerta del regente. Silvio busca una chapa de entierro e Iris manda estrellas a los pozos. Al rescatar a la cuadrilla cambian las conversaciones de los cinco vecinos.
 
 Veinte especies con escenas, ciclos de movimiento y poses propias. Cuarenta ataques combinan grietas, respiraderos que arrojan metralla, trampas que se activan al pisarlas y golpes dirigidos. Siete especies recorren también el resto de Tierras Calcinadas.
+
+## La Andariega
+La ciudad amurallada del Desierto de Cristal, bloque de 2 × 2 sectores. Hace 211 años que se muda: cada noche, cada vecino saca un ladrillo de la muralla de atrás y lo pone en la de adelante, camino del mar que prometió la fundadora, Amaranta Vara. Al abrir la zanja de adelante encuentran un cimiento con sus propias puertas: caminan en círculo y están por llegar a su primera plaza. Melitón, el del cordel, lo sabía, como su padre y su abuelo. El ladrillo de la fundadora explica por qué: no había mar, había un pozo y dos familias a punto de matarse, y les dio algo que cargar. Al final se elige si la ciudad se queda o si endereza el cordel hasta el mar de verdad.
+
+- Lugares: la ciudad, con la Puerta de Mañana en obra, el Barrio de Adelante, la plaza del Carretel, el Barrio de Atrás a medio desarmar y la Puerta de Ayer; la Primera Plaza; el Rastro; los Quietos (cementerio); Calle Larga 14, la casa que no se mudó; el Mar de Mentira, con olas de tabla y faro; la Loma de los Trastos; el Barrial; el Horno Viejo y el Tendido de estacas.
+- Vecinos: Doña Eduviges (alarifa mayor), Melitón (el del cordel), Tránsito (cuadrilla de atrás), Quiteria (la que no vino), Rosendo (ladrillero).
+- Misiones: `an1_cinco_ladrillos`, `an2_un_dedo`, `an3_la_vuelta_entera` (cadena, con decisión) y `ans1_calle_larga_14`, `ans2_sin_escuadra`.
+- La ciudad está en el lecho de una laguna seca (`MundoData.SECAS`).
+- Mecánica: mudanza. La marca de tiza camina por el piso y no lastima; pega solo donde se detiene y se pone color ladrillo.
+- Criaturas nuevas (20), con cuerpo, movimiento y dos ataques propios cada una: batea revuelta, cal viva, Capataz Primero, cardón maceta, dromedario azotea, fenec teja, fuente cansada, hiena del escombro, hormiguero rodillo, hornero nido, jerbo balde, lombriz de desagüe, mecedora dejada, muro rezagado, peón de arena, saltamontes escuadra, suricata nivel, termita viga, tero estaca, zaranda hambrienta.
