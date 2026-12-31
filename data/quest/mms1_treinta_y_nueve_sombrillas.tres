@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_mms1_treinta_y_nueve_sombrillas_0"]
+script = ExtResource("2_paso")
+id = &"valijas"
+text = "Traé las tres valijas que se fueron de la parada"
+type = &"interact"
+target = &"valija_cansada"
+count = 3
+marker = &"mm_parada"
+
+[sub_resource type="Resource" id="Resource_mms1_treinta_y_nueve_sombrillas_1"]
+script = ExtResource("2_paso")
+id = &"patota"
+text = "Calmá a los paraguas dados vuelta"
+type = &"kill"
+target = &"paraguas_dado_vuelta"
+count = 4
+marker = &"mm_parada"
+
+[sub_resource type="Resource" id="Resource_mms1_treinta_y_nueve_sombrillas_2"]
+script = ExtResource("2_paso")
+id = &"hierba"
+text = "Juntá dos ramitas de hierba de la nieve"
+type = &"collect"
+target = &"hierba"
+count = 2
+marker = &"mm_calle"
+
+[sub_resource type="Resource" id="Resource_mms1_treinta_y_nueve_sombrillas_3"]
+script = ExtResource("2_paso")
+id = &"amarilla"
+text = "Plantá la sombrilla amarilla en la mesa de la fiesta"
+type = &"interact"
+target = &"sombrilla_amarilla"
+marker = &"mm_fiesta"
+
+[sub_resource type="Resource" id="Resource_mms1_treinta_y_nueve_sombrillas_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Contale a Bonifacio cómo quedó"
+type = &"interact"
+target = &"charla_bonifacio_sombrilla"
+marker = &"bonifacio"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"bonifacio"
+region = &"cumbres_eternas"
+level = 41
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_mms1_treinta_y_nueve_sombrillas_0"), SubResource("Resource_mms1_treinta_y_nueve_sombrillas_1"), SubResource("Resource_mms1_treinta_y_nueve_sombrillas_2"), SubResource("Resource_mms1_treinta_y_nueve_sombrillas_3"), SubResource("Resource_mms1_treinta_y_nueve_sombrillas_4")])
+rewards = {"xp": 13000, "resources": {"oro": 800}}
+prerequisites = Array[StringName]([])
+id = &"mms1_treinta_y_nueve_sombrillas"
+display_name = "Treinta y nueve sombrillas"
+description = "Bonifacio llegó a vender sombrillas la mañana del último sol. Mañana se va. Lo dice con la valija en la mano desde hace veintitrés años."

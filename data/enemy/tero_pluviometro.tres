@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"tero_pluviometro"
+display_name = "Tero pluviómetro"
+description = "Junta en el tubo lo que llovió y lo grita a la hora de la siesta. Como siempre llueve, siempre es la hora de la siesta."
+archetype = &"bestia"
+base_hp = 112.0
+base_damage = 11.0
+base_xp = 60.0
+armor = 5.0
+resists = Dictionary[StringName, float]({&"hielo": 20.0, &"electricidad": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/tero_pluviometro.tscn"
+move_speed = 1.9
+run_speed = 6.0
+sight_range = 18.0
+sight_angle = 170.0
+hearing_range = 12.0
+attack_range = 2.8
+retreat_hp = 0.0
+poise = 25.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cumbres_eternas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"espolonazo", "anim": &"attack_a", "kind": &"melee", "shape": &"pronostico", "fx": &"espolonazo", "range": 3.0, "arc": 70.0, "windup": 0.6, "recover": 0.80, "cooldown": 2.1, "damage_mult": 0.95, "element": &"fisico", "knockback": 1.5}, {"id": &"tantos_milimetros", "anim": &"attack_b", "kind": &"distancia", "shape": &"pronostico", "fx": &"tantos_milimetros", "range": 11.0, "radius": 3.2, "windup": 1.0, "recover": 3.00, "cooldown": 12.0, "damage_mult": 0.85, "element": &"hielo", "knockback": 1.5}])

@@ -1,7 +1,7 @@
 class_name EnemyAttacks
 extends RefCounted
 ## Ataques dirigidos por datos (EnemyDefinition.attacks). Claves:
-## id anim kind(melee|distancia|area|invocacion) shape(arc|lunge|charge|projectile|beam|area|nova|summon|teleport|shield|heal|custom+fn|pantano+fx|turbal+fx|vidriera+fx|calcinada+fx|alud+fx|lente+trazo|contrafuerte+fx|blason+fx|resaca+fx|mitad+fx|via+fx|reclamo+fx|helada+fx|mudanza+fx|siembra+fx|estatuas+fx|quema+fx)
+## id anim kind(melee|distancia|area|invocacion) shape(arc|lunge|charge|projectile|beam|area|nova|summon|teleport|shield|heal|custom+fn|pantano+fx|turbal+fx|vidriera+fx|calcinada+fx|alud+fx|lente+trazo|contrafuerte+fx|blason+fx|resaca+fx|mitad+fx|via+fx|reclamo+fx|helada+fx|mudanza+fx|siembra+fx|estatuas+fx|quema+fx|pronostico+fx)
 ## damage_mult windup active recover cooldown range min_range radius arc element statuses stagger knockback
 ## blockable dodgeable count spread speed splash linger pull weight min_diff pressed(solo si lo presionan).
 
@@ -34,6 +34,7 @@ const MUDANZA := preload("res://src/enemies/andariega/mudanza.gd")
 const SIEMBRA := preload("res://src/enemies/vivero/siembra.gd")
 const ESTATUAS := preload("res://src/enemies/kermes/estatuas.gd")
 const QUEMA := preload("res://src/enemies/fuego_viejo/quema.gd")
+const PRONOSTICO := preload("res://src/enemies/manana/pronostico.gd")
 const MIN_STRONG_WINDUP := 0.6
 const SUPPORT_SHAPES: Array[StringName] = [&"teleport", &"shield", &"heal"]
 
@@ -165,6 +166,8 @@ static func release(e: Enemy, a: Dictionary, locked: Vector3) -> void:
 			ESTATUAS.release(e, a, locked)
 		&"quema":
 			QUEMA.release(e, a, locked)
+		&"pronostico":
+			PRONOSTICO.release(e, a, locked)
 		&"projectile":
 			var n := int(a.get("count", 1))
 			var aim := locked + Vector3.UP * 1.0

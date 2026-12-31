@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cumbres_eternas"
+dialogue = &"dlg_primitivo"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "parada_primitivo1"}, {"anim": "walk", "hour": 8, "point": "parada_primitivo2"}, {"anim": "work", "hour": 10, "point": "parada_primitivo3"}, {"anim": "sit", "hour": 13, "point": "parada_primitivo4"}, {"anim": "idle", "hour": 16, "point": "parada_primitivo5"}, {"anim": "work", "hour": 19, "point": "parada_primitivo1"}])
+greetings = {
+1: ["Mañana mejora. Disculpe. Buenos días, quise decir.", "Los instrumentos no se tocan. Están rotos. Todos. Hace mucho."],
+50: ["A usted le digo la verdad: hoy está feo. Qué raro se siente."],
+"extra": [{"conditions": [{"type": "flag", "id": "parte_de_hoy", "value": true}], "lines": ["¿El pronóstico? Asómese. Sí, a la ventana. Ése es.", "Hoy no sé si llueve. ¡No sé! Qué descanso."]}]
+}
+aspecto = {
+&"barba": &"barba_bigote",
+&"canas": 0.95,
+&"cara": &"osvaldo",
+&"color": &"blanco",
+&"pelo": &"pelo_corona",
+&"sombrero": false
+}
+id = &"primitivo"
+display_name = "Primitivo, jefe de la Oficina"

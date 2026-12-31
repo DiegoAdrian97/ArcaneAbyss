@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_mm2_la_busqueda_0"]
+script = ExtResource("2_paso")
+id = &"estacas"
+text = "Clavá de nuevo las tres estacas de la soga guía"
+type = &"interact"
+target = &"estaca_soga"
+count = 3
+marker = &"mm_busqueda"
+
+[sub_resource type="Resource" id="Resource_mm2_la_busqueda_1"]
+script = ExtResource("2_paso")
+id = &"casilla"
+text = "Seguí la soga hasta la casilla del globo"
+type = &"reach"
+target = &"mm_globo"
+marker = &"mm_globo"
+
+[sub_resource type="Resource" id="Resource_mm2_la_busqueda_2"]
+script = ExtResource("2_paso")
+id = &"ranas"
+text = "Sacá las ranas de frasco que anidaron en la casilla"
+type = &"kill"
+target = &"rana_de_frasco"
+count = 2
+marker = &"mm_globo"
+
+[sub_resource type="Resource" id="Resource_mm2_la_busqueda_3"]
+script = ExtResource("2_paso")
+id = &"libreta"
+text = "Buscá lo que haya dejado escrito Lázaro"
+type = &"interact"
+target = &"libreta_lazaro"
+marker = &"mm_globo"
+
+[sub_resource type="Resource" id="Resource_mm2_la_busqueda_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Llevale la libreta a Nieves"
+type = &"interact"
+target = &"charla_nieves_libreta"
+marker = &"nieves"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"primitivo"
+region = &"cumbres_eternas"
+level = 43
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_mm2_la_busqueda_0"), SubResource("Resource_mm2_la_busqueda_1"), SubResource("Resource_mm2_la_busqueda_2"), SubResource("Resource_mm2_la_busqueda_3"), SubResource("Resource_mm2_la_busqueda_4")])
+rewards = {"xp": 16500, "resources": {"oro": 1050}}
+prerequisites = Array[StringName]([&"mm1_buen_tiempo"])
+id = &"mm2_la_busqueda"
+display_name = "La búsqueda que no salió"
+description = "Catorce personas iban a salir de noche a buscar a Lázaro. El parte dijo que convenía esperar a mañana. El campamento sigue armado."
