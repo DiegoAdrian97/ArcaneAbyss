@@ -17,13 +17,13 @@ func _ready() -> void:
 			continue
 		var c := Mundo.centro(k)
 		MundoData.senderos = vacio
-		var sin := Sector.armar(d, k)
+		var antes := Sector.armar(d, k)
 		MundoData.senderos = todos
 		var t0 := Time.get_ticks_msec()
-		var con := Sector.armar(d, k)
+		var luego := Sector.armar(d, k)
 		tiempo += Time.get_ticks_msec() - t0
-		var a: TerrainData = (sin.get_node(^"Terrain") as Terrain).data
-		var b: TerrainData = (con.get_node(^"Terrain") as Terrain).data
+		var a: TerrainData = (antes.get_node(^"Terrain") as Terrain).data
+		var b: TerrainData = (luego.get_node(^"Terrain") as Terrain).data
 		var senda: PackedByteArray = Sector._senda(k, Vector2(c.x - 128, c.z - 128), 257, 1.0)[0]
 		var r := {"alto": int(a.heights != b.heights), "pasto": 0, "suena": 0, "tinte": 0, "suelo": 0, "capas": 0, "franja": 0}
 		var ancha := Sector._senda(k, Vector2(c.x - 128, c.z - 128), 257, 1.0)
@@ -47,8 +47,8 @@ func _ready() -> void:
 					r.suelo += 1
 		r.capas = "%s > %s" % [a.layers, b.layers]
 		# La flora: lo que falta estaba en la franja, lo demás quedó igual.
-		var va: VegData = (sin.get_node(^"Vegetation") as Vegetation).data
-		var vb: VegData = (con.get_node(^"Vegetation") as Vegetation).data
+		var va: VegData = (antes.get_node(^"Vegetation") as Vegetation).data
+		var vb: VegData = (luego.get_node(^"Vegetation") as Vegetation).data
 		var faltan := 0
 		var corridas := 0
 		for e: Variant in va.instances:
@@ -68,8 +68,8 @@ func _ready() -> void:
 		malos += int(mal)
 		hechos += 1
 		print(k, " ", d.zona_en(c.x, c.z), " ", "MAL " if mal else "ok ", r)
-		sin.free()
-		con.free()
+		antes.free()
+		luego.free()
 	print("RESUMEN: %d sectores, %d con cambios fuera de la franja, %d ms por sector" % [hechos, malos, tiempo / maxi(hechos, 1)])
 	var ui := load("res://src/ui/region_map.gd")
 	var radar := load("res://src/ui/hud_radar.gd")
