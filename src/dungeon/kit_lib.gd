@@ -26,7 +26,8 @@ static func parts(id: StringName) -> Dictionary:
 	if id in [&"muro", &"muro_danado", &"muro_arco_ciego"]:
 		out.shapes.append([KitFallback.box_points(Vector3(0, 2.5, 0), Vector3(4, 5, 0.24)), false])
 	# Mantener los huecos de las puertas y la curvatura de las bóvedas.
-	if (out.shapes.is_empty() and id != &"fuego") or id in [&"techo_boveda", &"techo_plano"]:
+	# La veta es un dibujo: con colisión, la que trepa al lado de una boca la dejaba sin paso.
+	if (out.shapes.is_empty() and not id in [&"fuego", &"grieta"]) or id in [&"techo_boveda", &"techo_plano"]:
 		for part: Array in out.meshes:
 			var faces := (part[0] as Mesh).get_faces()
 			if not faces.is_empty():
