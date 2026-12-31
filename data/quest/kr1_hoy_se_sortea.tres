@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_kr1_hoy_se_sortea_0"]
+script = ExtResource("2_paso")
+id = &"afiches"
+text = "Leé los cinco afiches del sorteo"
+type = &"interact"
+target = &"afiche_sorteo"
+count = 5
+marker = &"kr_boleteria"
+
+[sub_resource type="Resource" id="Resource_kr1_hoy_se_sortea_1"]
+script = ExtResource("2_paso")
+id = &"monos"
+text = "Espantá a los monos que los vuelven a pegar"
+type = &"kill"
+target = &"mono_platillero"
+count = 4
+marker = &"kr_boleteria"
+
+[sub_resource type="Resource" id="Resource_kr1_hoy_se_sortea_2"]
+script = ExtResource("2_paso")
+id = &"carromatos"
+text = "Cruzá la kermés hasta los carromatos"
+type = &"reach"
+target = &"kr_carromatos"
+marker = &"kr_carromatos"
+
+[sub_resource type="Resource" id="Resource_kr1_hoy_se_sortea_3"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Preguntale a Ubaldo qué se sortea"
+type = &"interact"
+target = &"charla_ubaldo_sorteo"
+marker = &"ubaldo"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"fausto"
+region = &"pantano_almas"
+level = 50
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_kr1_hoy_se_sortea_0"), SubResource("Resource_kr1_hoy_se_sortea_1"), SubResource("Resource_kr1_hoy_se_sortea_2"), SubResource("Resource_kr1_hoy_se_sortea_3")])
+rewards = {"xp": 19000, "resources": {"oro": 1000}, "items": ["abismo"]}
+prerequisites = Array[StringName]([])
+id = &"kr1_hoy_se_sortea"
+display_name = "Hoy se sortea"
+description = "Una kermés que vino por una noche lleva sesenta años en el barro. Nadie se va, porque todos tienen un número y nadie sabe todavía si ganó."

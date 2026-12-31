@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"pantano_almas"
+dialogue = &"dlg_ubaldo"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "idle_b", "hour": 7, "point": "parada_ubaldo1"}, {"anim": "work", "hour": 10, "point": "parada_ubaldo2"}, {"anim": "walk", "hour": 12, "point": "parada_ubaldo3"}, {"anim": "sit", "hour": 15, "point": "parada_ubaldo4"}, {"anim": "work", "hour": 18, "point": "parada_ubaldo1"}, {"anim": "idle", "hour": 22, "point": "parada_ubaldo5"}])
+greetings = {
+1: ["¡Últimos números! ¡Los últimos de verdad, no como los de ayer!", "Tiene cara de cuarenta y siete. Lástima que ya lo vendí."],
+50: ["Le guardé el número que le gusta. No me diga cuál es, que se gasta."],
+"extra": [{"conditions": [{"type": "flag", "id": "kermes_rifa_sorteada", "value": true}], "lines": ["¡Hoy no se sortea nada! Qué frase hermosa. ¡Hoy no se sortea nada!", "Dormí ocho horas. La última vez que dormí ocho horas había tranvías."]}]
+}
+aspecto = {
+&"barba": &"barba_candado",
+&"canas": 0.8,
+&"cara": &"bruno",
+&"color": &"gris",
+&"pelo": &"pelo_atras",
+&"sombrero": true
+}
+id = &"ubaldo"
+display_name = "Ubaldo, el rifero"

@@ -173,6 +173,17 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "pu_colina", "x": -1484, "z": 4250, "b": "sumergido", "r": 16, "y": 3.06},
 	{"t": "pu_jardin", "x": -1600, "z": 4216, "b": "sumergido", "r": 16, "y": 3.12},
 	{"t": "pu_cocinas", "x": -1724, "z": 4160, "b": "sumergido", "r": 15, "y": 2.95},
+	# La Kermés de la Última Rifa, sectores (1, 16) a (2, 17), en el Pantano de las Almas.
+	{"t": "kr_boleteria", "x": -3366, "z": 818, "b": "pantano_almas", "r": 24, "y": 18.1},
+	{"t": "kr_carromatos", "x": -3552, "z": 840, "b": "pantano_almas", "r": 30, "y": 18.4},
+	{"t": "kr_calesita", "x": -3666, "z": 992, "b": "pantano_almas", "r": 30, "y": 15.2},
+	{"t": "kr_tiro", "x": -3708, "z": 806, "b": "pantano_almas", "r": 24, "y": 14.0},
+	{"t": "kr_vuelta", "x": -3440, "z": 936, "b": "pantano_almas", "r": 30, "y": 21.8},
+	{"t": "kr_carpa", "x": -3440, "z": 1236, "b": "pantano_almas", "r": 30, "y": 10.8},
+	{"t": "kr_autitos", "x": -3534, "z": 1180, "b": "pantano_almas", "r": 28, "y": 11.4},
+	{"t": "kr_tunel", "x": -3624, "z": 1090, "b": "pantano_almas", "r": 28, "y": 14.9},
+	{"t": "kr_sapo", "x": -3732, "z": 1110, "b": "pantano_almas", "r": 24, "y": 13.3},
+	{"t": "kr_deposito", "x": -3410, "z": 1104, "b": "pantano_almas", "r": 22, "y": 13.8},
 	# El Vivero de Huecos, sectores (28, 23) a (29, 24), en la Dimensión del Vacío.
 	{"t": "vh_vivero", "x": 3258, "z": 2914, "b": "dimension_vacio", "r": 30, "y": 37.1},
 	{"t": "vh_almacigos", "x": 3372, "z": 2950, "b": "dimension_vacio", "r": 24, "y": 37.4},

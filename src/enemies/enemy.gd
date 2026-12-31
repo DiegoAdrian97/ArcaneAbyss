@@ -28,6 +28,7 @@ const RECLAMO := preload("res://src/enemies/senuelos/reclamo.gd")
 const HELADA := preload("res://src/enemies/hielo/helada.gd")
 const MUDANZA := preload("res://src/enemies/andariega/mudanza.gd")
 const SIEMBRA := preload("res://src/enemies/vivero/siembra.gd")
+const ESTATUAS := preload("res://src/enemies/kermes/estatuas.gd")
 const HELD := 0.15 ## Lo que camina un enemigo mientras la gravedad lo tiene agarrado.
 const STATES: Array[StringName] = [&"aparicion", &"patrulla", &"alerta", &"persecucion", &"ataque", &"recuperacion", &"retirada", &"aturdido", &"muerte"]
 const GRAVITY := 16.0
@@ -935,6 +936,8 @@ func _make_telegraph(a: Dictionary, col: Color, w: float) -> Telegraph:
 			return MUDANZA.telegraph(self, a, to, col, w)
 		&"siembra":
 			return SIEMBRA.telegraph(self, a, to, col, w)
+		&"estatuas":
+			return ESTATUAS.telegraph(self, a, to, col, w)
 		&"arc":
 			return Telegraph.spawn(self, &"cone", global_position, to, reach + 0.3, float(a.get("arc", 100.0)), col, w)
 		&"lunge", &"charge":
@@ -956,7 +959,7 @@ func _attacking(delta: float) -> void:
 		_desired = Vector3.ZERO
 		# La dirección se fija antes del impacto para que esquivar sirva.
 		if state_time < w * 0.7 and sh in [&"arc", &"lunge", &"charge", &"projectile", &"pantano", &"turbal", &"vidriera", &"calcinada", &"alud", &"lente", &"contrafuerte",
-				&"aparejo", &"marea", &"foco", &"circuito", &"recuerdo", &"minutero", &"peaje", &"erupcion", &"postal", &"blason", &"resaca", &"mitad", &"via", &"reclamo", &"helada", &"mudanza", &"siembra"] and target:
+				&"aparejo", &"marea", &"foco", &"circuito", &"recuerdo", &"minutero", &"peaje", &"erupcion", &"postal", &"blason", &"resaca", &"mitad", &"via", &"reclamo", &"helada", &"mudanza", &"siembra", &"estatuas"] and target:
 			_locked = target.world_position()
 			_turn_to(_locked, delta)
 			if _telegraph and sh != &"projectile":

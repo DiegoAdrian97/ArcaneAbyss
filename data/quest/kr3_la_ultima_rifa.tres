@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_kr3_la_ultima_rifa_0"]
+script = ExtResource("2_paso")
+id = &"llaves"
+text = "Cortá las tres llaves de la pista de autitos"
+type = &"interact"
+target = &"llave_corriente"
+count = 3
+marker = &"kr_autitos"
+
+[sub_resource type="Resource" id="Resource_kr3_la_ultima_rifa_1"]
+script = ExtResource("2_paso")
+id = &"freno"
+text = "Bajá el freno de la calesita"
+type = &"interact"
+target = &"freno_calesita"
+marker = &"kr_calesita"
+
+[sub_resource type="Resource" id="Resource_kr3_la_ultima_rifa_2"]
+script = ExtResource("2_paso")
+id = &"bolillas"
+text = "Sacá las cuatro bolillas que se tragó el sapo"
+type = &"interact"
+target = &"bolilla_tragada"
+count = 4
+marker = &"kr_sapo"
+
+[sub_resource type="Resource" id="Resource_kr3_la_ultima_rifa_3"]
+script = ExtResource("2_paso")
+id = &"premio"
+text = "Abrí al Premio Mayor"
+type = &"kill"
+target = &"premio_mayor"
+marker = &"kr_carpa"
+
+[sub_resource type="Resource" id="Resource_kr3_la_ultima_rifa_4"]
+script = ExtResource("2_paso")
+id = &"decidir"
+text = "Decidí con Ubaldo qué se sortea"
+type = &"choice"
+options = Array[Dictionary]([{"id": "todos", "text": "Cantar todos los números: que ganen los mil", "effects": [], "rewards": {}}, {"id": "nadie", "text": "Decir la verdad: no hay premio, y el portón está abierto", "effects": [], "rewards": {}}])
+marker = &"ubaldo"
+
+[sub_resource type="Resource" id="Resource_kr3_la_ultima_rifa_5"]
+script = ExtResource("2_paso")
+id = &"manija"
+text = "Girá el bolillero en la Carpa Mayor"
+type = &"interact"
+target = &"manija_bolillero"
+marker = &"kr_carpa"
+
+[sub_resource type="Resource" id="Resource_kr3_la_ultima_rifa_6"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Andá a ver el portón de salida"
+type = &"interact"
+target = &"charla_fausto_salida"
+marker = &"fausto"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"mirta"
+region = &"pantano_almas"
+level = 57
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_kr3_la_ultima_rifa_0"), SubResource("Resource_kr3_la_ultima_rifa_1"), SubResource("Resource_kr3_la_ultima_rifa_2"), SubResource("Resource_kr3_la_ultima_rifa_3"), SubResource("Resource_kr3_la_ultima_rifa_4"), SubResource("Resource_kr3_la_ultima_rifa_5"), SubResource("Resource_kr3_la_ultima_rifa_6")])
+rewards = {"xp": 32000, "resources": {"oro": 2200}, "flags": {"kermes_rifa_sorteada": true}, "items": ["abismo_entero"]}
+prerequisites = Array[StringName]([&"kr2_una_caja_con_monio"])
+id = &"kr3_la_ultima_rifa"
+display_name = "La última rifa"
+description = "Para que se sortee algo tiene que parar la música. Hay que cortar la corriente, bajar el freno, encontrar las bolillas y ponerse delante de un premio que no tiene nada adentro."

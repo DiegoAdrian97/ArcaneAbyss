@@ -501,6 +501,24 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x −1536…−1024, z 768�
 | `domitila` `isidro` `nicasia` `eustaquio` `leonor` | NPC | `sn_pueblo` ×3, `sn_muelle`, `sn_taller` | dan `sn1` y `sn3`, `sns1`, —, `sns2`, `sn2` |
 | `parada_domitila1…4` `parada_isidro1…4` `parada_nicasia1…4` `parada_eustaquio1…4` `parada_leonor1…4` | spot de rutina | donde vive cada uno | |
 
+## La Kermés de la Última Rifa (Pantano de las Almas)
+Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x −3840…−3328, z 768…1280. Una kermés que vino por una noche y se quedó sesenta años en el barro: nadie se va sin saber si ganó la rifa, y no había premio. Veinte criaturas con cuerpo armado en código (`src/enemies/kermes/cuerpo_kermes.gd`) y golpes `estatuas` (`estatuas.gd`), cada uno con su `fx`: en la marca azul se salva el que se queda quieto, en la naranja el que se mueve, y la rosada pega siempre. Flag final `kermes_rifa_sorteada`, que cambia la charla de los cinco vecinos y para la calesita (`src/world/mundo/gira.gd`); `kr3_la_ultima_rifa` tiene decisión (`todos` o `nadie`). `krs1` y `krs2` tienen charla aparte si se empiezan con la historia ya terminada. Sueltas por la región: `globo_rencoroso`, `caballito_desbocado`, `zancudo_feria`, `sapo_tejero`, `guirnalda_viva`, `copo_pegajoso`, `payaso_resorte`.
+
+| id | tipo | (x,z) | uso |
+|---|---|---|---|
+| `kr_boleteria` / `afiche_sorteo` | zona / interact ×5 | (-3366,818) | la boca de entrada y el portón de salida; `kr1`: 4 `mono_platillero`; además `cartel_asomado` |
+| `kr_carromatos` | zona | (-3552,840) | la aldea de carromatos hundidos; `kr1`; `guirnalda_viva`, `payaso_resorte` |
+| `kr_calesita` / `freno_calesita` | zona / interact ×1 | (-3666,992) | la calesita, que gira hasta el sorteo; `kr3`; `caballito_desbocado`, `copo_pegajoso` |
+| `kr_tiro` / `pliego_patos` / `nido_pato` | zona / interact ×1 / ×3 | (-3708,806) | el tiro al blanco; `krs1`: 5 `pato_hojalata`, hierba; además `pochoclera_furiosa` |
+| `kr_vuelta` / `papelito_vuelta` / `motor_vuelta` / `canasta_vuelta` | zona / interact ×4 / ×1 / ×1 | (-3440,936) | la vuelta al mundo parada; `krs2`: 2 `zancudo_feria`; además `pulpo_sillas`, `globo_rencoroso` |
+| `kr_carpa` / `manija_bolillero` | zona / interact ×1 | (-3440,1236) | la carpa mayor y el bolillero; `kr3`: 1 `premio_mayor`; además `cabezudo_bailon`, `ruleta_tramposa` |
+| `kr_autitos` / `llave_corriente` | zona / interact ×3 | (-3534,1180) | la pista de autitos; `kr3`; `autito_chocador`, `campanazo_forzudo`, `guirnalda_viva` |
+| `kr_tunel` / `cinta_perdida` | zona / interact ×6 | (-3624,1090) | el Tren Fantasma; `kr2`; `gusano_loco`, `cartel_asomado`, `globo_rencoroso` |
+| `kr_sapo` / `bolilla_tragada` | zona / interact ×4 | (-3732,1110) | el juego del sapo y la torre de fuerza; `kr3`; `sapo_tejero`, `campanazo_forzudo`, `pez_bolsita` |
+| `kr_deposito` / `caja_mayor` | zona / interact ×1 | (-3410,1104) | el galpón de los premios; `kr2`: 2 `peluche_remendado`; además `payaso_resorte` |
+| `fausto` `ubaldo` `mirta` `herculano` `edelmira` | NPC | `kr_boleteria`, `kr_carromatos`, `kr_calesita`, `kr_carromatos` ×2 | da `kr1` y cierra `kr3`; cierra `kr1`, da `kr2` y la decisión; da `kr3` y `krs2`; `krs1`; cierra `kr2` |
+| `parada_fausto1…5` `parada_ubaldo1…5` `parada_mirta1…5` `parada_herculano1…5` `parada_edelmira1…5` | spot de rutina | donde vive cada uno | |
+
 ## El Vivero de Huecos (Dimensión del Vacío)
 Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 3072…3584, z 2560…3072. Todo hueco del mundo (el pozo, el ojal, el ojo de la cerradura, el bolsillo) se siembra acá y se vende con su borde. Bernarda plantó uno sin borde, la falta de su hija, y se comió medio invernadero. Veinte criaturas con cuerpo armado en código (`src/enemies/vivero/cuerpo_vivero.gd`) y golpes `siembra` (`siembra.gd`), cada uno con su `fx`: la semilla verde se apaga si se la pisa a tiempo; la que nadie pisa se abre en hueco violeta y pega. Flag final `vivero_brocal_puesto`, que cambia la charla de los cinco vecinos; `hv3_el_brocal` tiene decisión (`balde` o `silla`). `hvs1` y `hvs2` tienen charla aparte si se empiezan con la historia ya terminada. Sueltas por la región: `chancha_alcancia`, `vizcacha_cuevera`, `picaflor_sacabocado`, `brocal_errante`, `lamprea_flotante`, `manzana_agusanada`, `tucan_podador`.
 

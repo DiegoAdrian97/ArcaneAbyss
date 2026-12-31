@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"ruleta_tramposa"
+display_name = "Ruleta tramposa"
+description = "Tiene seis números y un clavito que los conoce a todos. El trece no está pintado, pero sale siempre."
+archetype = &"hechicero"
+base_hp = 96.0
+base_damage = 14.0
+base_xp = 38.0
+armor = 5.0
+resists = Dictionary[StringName, float]({&"fisico": 20.0, &"electricidad": 15.0, &"fuego": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/ruleta_tramposa.tscn"
+move_speed = 2.3
+run_speed = 6.4
+sight_range = 24.0
+sight_angle = 220.0
+hearing_range = 16.0
+attack_range = 4.6
+retreat_hp = 0.0
+poise = 20.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"pantano_almas"])
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"rueda_de_canto", "anim": &"attack_a", "kind": &"melee", "shape": &"estatuas", "fx": &"rueda_de_canto", "range": 4.8, "arc": 60.0, "ancho": 0.8, "windup": 0.5, "recover": 1.10, "cooldown": 2.4, "damage_mult": 1.0, "element": &"fisico", "knockback": 2.0}, {"id": &"siempre_el_trece", "anim": &"attack_b", "kind": &"distancia", "shape": &"estatuas", "fx": &"siempre_el_trece", "range": 11.0, "radius": 5.2, "windup": 1.0, "recover": 2.70, "cooldown": 12.5, "damage_mult": 0.95, "element": &"fisico", "knockback": 2.0}])

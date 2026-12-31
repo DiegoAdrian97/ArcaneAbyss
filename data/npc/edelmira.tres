@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"pantano_almas"
+dialogue = &"dlg_edelmira"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "sit", "hour": 7, "point": "parada_edelmira1"}, {"anim": "idle", "hour": 10, "point": "parada_edelmira2"}, {"anim": "walk", "hour": 12, "point": "parada_edelmira3"}, {"anim": "work", "hour": 14, "point": "parada_edelmira4"}, {"anim": "sit", "hour": 17, "point": "parada_edelmira1"}, {"anim": "idle_b", "hour": 22, "point": "parada_edelmira5"}])
+greetings = {
+1: ["Veo un viaje. Llegaste hace un ratito.", "No me digas tu nombre. ¿Ves? Ya me lo dijiste antes. Lo sé porque fue antes."],
+50: ["Veo que volviste. Esa no tiene mérito, pero me gustó verla."],
+"extra": [{"conditions": [{"type": "flag", "id": "kermes_rifa_sorteada", "value": true}], "lines": ["Me preguntaron por el futuro y contesté. ¡Me salió bien! Dije que iba a llover en el pantano.", "La bola está de franco. Se lo ganó."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 1.0,
+&"cara": &"sofia",
+&"color": &"blanco",
+&"pelo": &"pelo_melena",
+&"sombrero": false
+}
+id = &"edelmira"
+display_name = "Edelmira, adivina del pasado"

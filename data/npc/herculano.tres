@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"pantano_almas"
+dialogue = &"dlg_herculano"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "sit", "hour": 6, "point": "parada_herculano1"}, {"anim": "work", "hour": 8, "point": "parada_herculano2"}, {"anim": "walk", "hour": 11, "point": "parada_herculano3"}, {"anim": "sit", "hour": 13, "point": "parada_herculano4"}, {"anim": "work", "hour": 16, "point": "parada_herculano5"}, {"anim": "sit", "hour": 20, "point": "parada_herculano1"}])
+greetings = {
+1: ["Permiso. Perdón. Permiso. Es que ocupo.", "Si necesitás que levante algo, pedímelo. Si necesitás que lo rompa, no."],
+50: ["Te tejí una bufanda. Me salió para mí. Dale tres vueltas."],
+"extra": [{"conditions": [{"type": "flag", "id": "kermes_rifa_sorteada", "value": true}], "lines": ["Ayer dejé que me ganara un pato a la pulseada. Bueno. Dejar, dejar...", "Tengo las manos ocupadas con lana. Es la mejor manera de tenerlas."]}]
+}
+aspecto = {
+&"barba": &"barba_bigote",
+&"canas": 0.9,
+&"cara": &"ramiro",
+&"color": &"blanco",
+&"pelo": &"pelo_rapado",
+&"sombrero": false
+}
+id = &"herculano"
+display_name = "Herculano, forzudo jubilado"

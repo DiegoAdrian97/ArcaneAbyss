@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"gusano_loco"
+display_name = "Gusano loco"
+description = "La vía se la llevó el barro. Él sigue haciendo el ocho de memoria, y cada vez le sale más grande."
+archetype = &"bestia"
+base_hp = 120.0
+base_damage = 15.0
+base_xp = 42.0
+armor = 5.0
+resists = Dictionary[StringName, float]({&"fisico": 15.0, &"hielo": 20.0, &"fuego": -25.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/gusano_loco.tscn"
+move_speed = 2.9
+run_speed = 7.8
+sight_range = 24.0
+sight_angle = 220.0
+hearing_range = 16.0
+attack_range = 4.4
+retreat_hp = 0.0
+poise = 28.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"pantano_almas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"coletazo_de_vagones", "anim": &"attack_a", "kind": &"melee", "shape": &"estatuas", "fx": &"coletazo_de_vagones", "range": 4.6, "arc": 150.0, "windup": 0.5, "recover": 1.20, "cooldown": 2.6, "damage_mult": 1.0, "element": &"fisico", "knockback": 3.0}, {"id": &"ocho_sin_via", "anim": &"attack_b", "kind": &"distancia", "shape": &"estatuas", "fx": &"ocho_sin_via", "range": 11.0, "radius": 5.4, "windup": 1.0, "recover": 2.80, "cooldown": 12.5, "damage_mult": 0.95, "element": &"fisico", "knockback": 2.0}])

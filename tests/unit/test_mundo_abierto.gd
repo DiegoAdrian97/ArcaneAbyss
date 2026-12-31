@@ -285,6 +285,7 @@ func _hallados(s: Node, barrio: String) -> Dictionary:
 		"blason": ["bl_castillo", "bl_liza", "bl_canteria", "bl_tumba", "bl_tinas", "bl_yelmos", "bl_halconera", "bl_estanque", "bl_encina"],
 		"resaca": ["pu_palacio", "pu_campamento", "pu_embarcadero", "pu_guardarropa", "pu_barca", "pu_glorieta", "pu_colina", "pu_jardin", "pu_cocinas"],
 		"mitad": ["rp_indiviso", "rp_norte", "rp_portazo", "rp_noreste", "rp_medio", "rp_sur", "rp_cebolla", "rp_medianera", "rp_restos", "rp_aserradero", "rp_barca"],
+		"estatuas": ["kr_boleteria", "kr_carromatos", "kr_calesita", "kr_tiro", "kr_vuelta", "kr_carpa", "kr_autitos", "kr_tunel", "kr_sapo", "kr_deposito"],
 		"siembra": ["vh_vivero", "vh_almacigos", "vh_invernadero", "vh_cerraduras", "vh_ojalera", "vh_hoyo", "vh_brocales", "vh_tapones", "vh_compostera", "vh_canas"],
 		"mudanza": ["an_ciudad", "an_primera", "an_rastro", "an_cementerio", "an_quedada", "an_mar", "an_trastos", "an_corte", "an_horno", "an_cordel"],
 		"helada": ["hp_pueblo", "hp_camara", "hp_laguna", "hp_tranquera", "hp_lazareto", "hp_aserrin", "hp_postres", "hp_termometro", "hp_posta", "hp_barranco"],
@@ -659,6 +660,39 @@ func test_alcazar_repartido() -> void:
 	eq(golpes.size(), 40, "golpes distintos")
 	_vecinos_y_misiones(found, ["sabina", "ramiro", "renata", "amilcar", "lisandro"],
 		[&"rp1_media_palabra", &"rp2_no_cierra", &"rp3_la_raya", &"rps1_media_cama", &"rps2_acuse"])
+
+
+func test_la_kermes_de_la_ultima_rifa() -> void:
+	for p: Dictionary in Mundo.FIJOS:
+		if String(p.t).begins_with("kr_"):
+			var k := Mundo.clave(p.x, p.z)
+			ok(k.x in [1, 2] and k.y in [16, 17], "%s: fuera del bloque" % p.t)
+	var found := {}
+	var animales := 0
+	for kx: int in [1, 2]:
+		for kz: int in [16, 17]:
+			var c := Mundo.centro(Vector2i(kx, kz))
+			var s := _armar(c.x, c.z)
+			if s.get_node_or_null(^"Fauna") != null:
+				animales += 1
+			_dentro(s, found)
+			s.free()
+	eq(animales, 1, "kermés: aves en un solo sector")
+	ok(Mundo.datos().agua_en(-3552, 840) < -100.0, "la kermés no está en el agua")
+	var golpes := {}
+	for id: StringName in [&"caballito_desbocado", &"pato_hojalata", &"globo_rencoroso", &"copo_pegajoso", &"pochoclera_furiosa",
+			&"payaso_resorte", &"zancudo_feria", &"pulpo_sillas", &"autito_chocador", &"ruleta_tramposa",
+			&"cabezudo_bailon", &"pez_bolsita", &"sapo_tejero", &"gusano_loco", &"campanazo_forzudo",
+			&"guirnalda_viva", &"cartel_asomado", &"mono_platillero", &"peluche_remendado", &"premio_mayor"]:
+		ok(found.has(id), "falta la criatura %s" % id)
+		var ficha := Database.get_def(&"enemy", id) as EnemyDefinition
+		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "cuerpo propio")
+		for ataque: Dictionary in ficha.attacks:
+			eq(ataque.shape, &"estatuas", "golpe de estatuas")
+			golpes[ataque.fx] = true
+	eq(golpes.size(), 40, "golpes distintos")
+	_vecinos_y_misiones(found, ["fausto", "ubaldo", "mirta", "herculano", "edelmira"],
+		[&"kr1_hoy_se_sortea", &"kr2_una_caja_con_monio", &"kr3_la_ultima_rifa", &"krs1_huelga_de_patos", &"krs2_no_nos_bajen"])
 
 
 func test_el_vivero_de_huecos() -> void:

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_kr2_una_caja_con_monio_0"]
+script = ExtResource("2_paso")
+id = &"peluches"
+text = "Hacete lugar entre los dos peluches remendados"
+type = &"kill"
+target = &"peluche_remendado"
+count = 2
+marker = &"kr_deposito"
+
+[sub_resource type="Resource" id="Resource_kr2_una_caja_con_monio_1"]
+script = ExtResource("2_paso")
+id = &"caja"
+text = "Abrí el lugar donde estaba el Premio Mayor"
+type = &"interact"
+target = &"caja_mayor"
+marker = &"kr_deposito"
+
+[sub_resource type="Resource" id="Resource_kr2_una_caja_con_monio_2"]
+script = ExtResource("2_paso")
+id = &"cintas"
+text = "Seguí la cinta del moño por el Tren Fantasma"
+type = &"interact"
+target = &"cinta_perdida"
+count = 6
+marker = &"kr_tunel"
+
+[sub_resource type="Resource" id="Resource_kr2_una_caja_con_monio_3"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Llevale las seis cintas a Edelmira"
+type = &"interact"
+target = &"charla_edelmira_pasado"
+marker = &"edelmira"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"ubaldo"
+region = &"pantano_almas"
+level = 53
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_kr2_una_caja_con_monio_0"), SubResource("Resource_kr2_una_caja_con_monio_1"), SubResource("Resource_kr2_una_caja_con_monio_2"), SubResource("Resource_kr2_una_caja_con_monio_3")])
+rewards = {"xp": 23000, "resources": {"oro": 1400}, "items": ["abismo"]}
+prerequisites = Array[StringName]([&"kr1_hoy_se_sortea"])
+id = &"kr2_una_caja_con_monio"
+display_name = "Una caja con moño"
+description = "El Premio Mayor es una caja envuelta con mucho cuidado y nada adentro. Estaba en el depósito, y cada vez que alguien dice «mañana» ocupa un poco más de lugar."

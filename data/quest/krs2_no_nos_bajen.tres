@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_krs2_no_nos_bajen_0"]
+script = ExtResource("2_paso")
+id = &"papelitos"
+text = "Juntá los papelitos que tiran desde arriba"
+type = &"interact"
+target = &"papelito_vuelta"
+count = 4
+marker = &"kr_vuelta"
+
+[sub_resource type="Resource" id="Resource_krs2_no_nos_bajen_1"]
+script = ExtResource("2_paso")
+id = &"zancudos"
+text = "Bajá a los zancudos que no dejan arrimarse"
+type = &"kill"
+target = &"zancudo_feria"
+count = 2
+marker = &"kr_vuelta"
+
+[sub_resource type="Resource" id="Resource_krs2_no_nos_bajen_2"]
+script = ExtResource("2_paso")
+id = &"motor"
+text = "Revisá el motor quemado"
+type = &"interact"
+target = &"motor_vuelta"
+marker = &"kr_vuelta"
+
+[sub_resource type="Resource" id="Resource_krs2_no_nos_bajen_3"]
+script = ExtResource("2_paso")
+id = &"canasta"
+text = "Mandales la cena con la polea"
+type = &"interact"
+target = &"canasta_vuelta"
+marker = &"kr_vuelta"
+
+[sub_resource type="Resource" id="Resource_krs2_no_nos_bajen_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Contale a Mirta lo que escribieron"
+type = &"interact"
+target = &"charla_mirta_vuelta"
+marker = &"mirta"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"mirta"
+region = &"pantano_almas"
+level = 52
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_krs2_no_nos_bajen_0"), SubResource("Resource_krs2_no_nos_bajen_1"), SubResource("Resource_krs2_no_nos_bajen_2"), SubResource("Resource_krs2_no_nos_bajen_3"), SubResource("Resource_krs2_no_nos_bajen_4")])
+rewards = {"xp": 13000, "resources": {"oro": 820}, "items": ["abismo"]}
+prerequisites = Array[StringName]([])
+id = &"krs2_no_nos_bajen"
+display_name = "No nos bajen"
+description = "La primera noche se quemó el motor de la vuelta al mundo con dos recién conocidos arriba de todo. Tiran papelitos, y nadie los junta."
