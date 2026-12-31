@@ -17,14 +17,16 @@ func _run() -> void:
 		e.queue_free()
 	GameSession.set_flag(Mounts.flag(&"caballo"), true)
 	var region := World.current.continent.regions[where]
-	var roads: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tools/mundo/out/%s/senderos.json" % where))
+	var roads := _roads(where)
+	check(not roads.is_empty(), "hay caminos para galopar en %s" % where)
 	var stops := 0
 	var metres := 0.0
 	for road: String in roads:
-		var pts: Array = roads[road].points
+		var pts: PackedVector2Array = roads[road]
 		if pts.size() < 25:
 			continue
-		var at := region.position + Vector3(pts[3][0], pts[3][1], pts[3][2])
+		var at := region.position + Vector3(pts[3].x, 0, pts[3].y)
+		at.y = World.ground_y(at)
 		player.riding.dismount(true)
 		await teleport(at)
 		GameSession.set_in_combat(false)
@@ -34,11 +36,11 @@ func _run() -> void:
 		var was := player.global_position
 		var top := 0.0
 		for i in 60 * 60:
-			while near < pts.size() - 1 and flat_dist(player.global_position, region.position + Vector3(pts[near][0], 0, pts[near][2])) < 7.0:
+			while near < pts.size() - 1 and flat_dist(player.global_position, region.position + Vector3(pts[near].x, 0, pts[near].y)) < 7.0:
 				near += 1
 			if near >= pts.size() - 4:
 				break
-			face(region.position + Vector3(pts[near][0], pts[near][1] + 1.7, pts[near][2]))
+			face(region.position + Vector3(pts[near].x, 0, pts[near].y))
 			cmd.pitch = 0.0
 			cmd.move = Vector2(0, 1)
 			cmd.buttons = PlayerCommand.SPRINT
@@ -58,4 +60,27 @@ func _run() -> void:
 			was = player.global_position
 		cmd.move = Vector2.ZERO
 	print("galope %s: %.0f m, %d frenazos" % [where, metres, stops])
-	get_tree().quit(1 if stops else 0)
+	get_tree().quit(1 if stops or roads.is_empty() else 0)
+
+## Los caminos tal como los traza tools/mundo/terreno.py (la misma curva, un punto cada 2 m): lo que hornea en
+## tools/mundo/out no se sube al repo.
+func _roads(where: StringName) -> Dictionary:
+	var out := {}
+	var line := RegEx.create_from_string("\"(\\w+)\": \\([\\d.]+, \\[(.*)\\]\\)")
+	var pair := RegEx.create_from_string("\\((-?[\\d.]+), (-?[\\d.]+)\\)")
+	var layout := FileAccess.get_file_as_string("res://tools/mundo/%s.py" % where)
+	for road in line.search_all(layout.get_slice("\nROADS = {", 1).get_slice("\n}", 0)):
+		var p := PackedVector2Array()
+		for q in pair.search_all(road.get_string(2)):
+			p.append(Vector2(q.get_string(1).to_float(), q.get_string(2).to_float()))
+		var n := p.size()
+		var pts := PackedVector2Array()
+		for i in n - 1:
+			var pre := p[i - 1] if i > 0 else 2.0 * p[0] - p[1]
+			var post := p[i + 2] if i + 2 < n else 2.0 * p[n - 1] - p[n - 2]
+			var steps := maxi(int(p[i].distance_to(p[i + 1]) / 2.1), 1)
+			for k in steps:
+				pts.append(p[i].cubic_interpolate(p[i + 1], pre, post, float(k) / steps))
+		pts.append(p[n - 1])
+		out[road.get_string(1)] = pts
+	return out

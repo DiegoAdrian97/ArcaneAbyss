@@ -42,6 +42,7 @@ func _run() -> void:
 	print("gente ", life._walkers.size(), ", corrillos ", life._groups.size(), ", locales visitados ", visited.size(), "/", life._shops.size(),
 		", ", snappedf((Time.get_ticks_msec() - t0) / float(total), 0.01), " ms por cuadro")
 	var looks := {}
+	var civilians := 0
 	for w in life._walkers:
 		var near := life._ground(w.global_position)
 		if near.distance_to(w.global_position) > 0.9:
@@ -50,8 +51,10 @@ func _run() -> void:
 		if w.is_physics_processing() and not is_inf(w.busy) and float(walked[w]) < 25.0:
 			bad += 1
 			print("FALLA ", w.body, " casi no caminó: ", snappedf(walked[w], 0.1), " en ", (w.global_position - life.global_position).snappedf(0.1))
-		looks["%s/%s/%s" % [w.aspect[&"cara"], w.aspect[&"pelo"], w.aspect[&"color"]]] = true
-	if looks.size() < life._walkers.size() - 1 or visited.size() < 8:
+		if w.body != &"guardia": # los guardias van de uniforme: todos con la misma cara
+			civilians += 1
+			looks["%s/%s/%s" % [w.aspect[&"cara"], w.aspect[&"pelo"], w.aspect[&"color"]]] = true
+	if looks.size() < civilians - 1 or visited.size() < 8:
 		bad += 1
 		print("FALLA caras repetidas o locales sin clientes: ", looks.size(), " ", visited.keys())
 	for w in life._walkers: # los pies en el piso, no en la malla de navegación
