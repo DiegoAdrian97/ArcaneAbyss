@@ -553,6 +553,13 @@ func jaula_colgada(dx: float, dz: float, encendida := true) -> void:
 	if encendida:
 		brillo(dx + 1.1, dz, 2.0, 0.9, 5.0, Color("67e48a"))
 
+## Bloque con su colisión puesto por el centro: gira sobre su medio y no sobre la base.
+func _centrado(size: Vector3, mat: String, giro_z := 0.0) -> Node3D:
+	var eje := Node3D.new()
+	eje.rotation.z = giro_z
+	eje.add_child(kit.block(size, mat, Vector3(0, -size.y * 0.5, 0)), true)
+	return eje
+
 func inscripcion(id: String, dx: float, dz: float, titulo_: String, texto: String) -> void:
 	var at := _en(dx, dz)
 	var i := Inscription.new()
@@ -2423,28 +2430,27 @@ func torre_eco() -> void:
 func _casa_postal(dx: float, dz: float, rumbo: float, oficio: String) -> void:
 	var casa := Node3D.new()
 	for lado: float in [-1.0, 1.0]:
-		casa.add_child(kit.block(Vector3(0.22, 3.2, 4.8), "madera_tabla", Vector3(lado*3, 1.4, 0)), true)
-		casa.add_child(kit.block(Vector3(1.1, 0.9, 3.5), "madera_viga", Vector3(lado*2, 0.43, 0)), true)
+		casa.add_child(kit.block(Vector3(0.22, 3.2, 4.8), "madera_tabla", Vector3(lado*3, 0, 0)), true)
+		casa.add_child(kit.block(Vector3(1.1, 0.9, 3.5), "madera_viga", Vector3(lado*2, 0, 0)), true)
 		for i in 4:
-			var pos := Vector3(lado*2, 1.1, i*0.8-1.2)
+			var pos := Vector3(lado*2, 0.9, i*0.8-1.2)
 			match oficio:
 				"archivo":
 					for j in 3:
 						casa.add_child(kit.box(Vector3(0.7, 0.1, 0.48), "tela", pos + Vector3.UP*j*0.14), true)
 				"cera":
-					casa.add_child(kit.box(Vector3(0.31, 0.36+i*0.15, 0.31), "bronce", pos + Vector3.UP*i*0.075), true)
+					casa.add_child(kit.box(Vector3(0.31, 0.36+i*0.15, 0.31), "bronce", pos), true)
 				"relevo":
-					casa.add_child(kit.box(Vector3(0.19, 1.5, 0.12), "cuero", pos + Vector3.UP*0.56), true)
-	casa.add_child(kit.block(Vector3(6, 3.1, 0.21), "madera_tabla", Vector3(0, 1.4, 2.4)), true)
-	casa.add_child(kit.gable(7, 5.8, 1.7, "paja", Vector3(0, 3, 0)), true)
+					casa.add_child(kit.box(Vector3(0.19, 1.5, 0.12), "cuero", pos), true)
+	casa.add_child(kit.block(Vector3(6, 3.2, 0.21), "madera_tabla", Vector3(0, 0, 2.4)), true)
+	casa.add_child(kit.gable(7, 5.8, 1.7, "paja", Vector3(0, 3.2, 0)), true)
 	var at := _en(dx, dz)
 	kit.add(root, casa, at.x, at.y, rumbo - giro, 0, oficio)
 	_sin_pasto(dx, dz, 4)
 
 func _viga_eco(dx: float, dz: float, y: float, ancho: float, alto: float, largo: float, mat := "madera_viga") -> void:
 	var at := _en(dx, dz)
-	var pieza := kit.block(Vector3(ancho, alto, largo), mat, Vector3(0, y, 0))
-	kit.add(root, pieza, at.x, at.y, -giro, y, "VigaPostal")
+	kit.add(root, _centrado(Vector3(ancho, alto, largo), mat), at.x, at.y, -giro, y, "VigaPostal")
 
 func archivo_eco() -> void:
 	giro = 0.0
@@ -2552,9 +2558,7 @@ func tribunal_eco() -> void:
 # queda sobre la cabeza, igual que la nave que intentan recuperar.
 func _madero_ai(dx: float, dz: float, h: float, size: Vector3, material: String, balanceo := 0.0) -> void:
 	var at := _en(dx, dz)
-	var tabla := kit.block(size, material, Vector3.ZERO)
-	tabla.rotation.z = balanceo
-	kit.add(root, tabla, at.x, at.y, 0, h, "Astillero")
+	kit.add(root, _centrado(size, material, balanceo), at.x, at.y, 0, h, "Astillero")
 
 func _cuaderna_ai(dx: float, dz: float, ancho: float, alto: float) -> void:
 	for lado: float in [-1.0, 1.0]:
@@ -2565,13 +2569,13 @@ func _cuaderna_ai(dx: float, dz: float, ancho: float, alto: float) -> void:
 func _camarote_ai(dx: float, dz: float, ang: float) -> void:
 	var cab := Node3D.new()
 	for lado: float in [-1.0, 1.0]:
-		cab.add_child(kit.block(Vector3(0.26, 3.2, 4), "madera_tabla", Vector3(lado*2.4, 1.45, 0)), true)
-		var ala := kit.block(Vector3(3.2, 0.28, 5.1), "hierro", Vector3(lado*1.35, 3.5, 0))
-		ala.rotation.z = -lado*0.42
+		cab.add_child(kit.block(Vector3(0.26, 3.2, 4), "madera_tabla", Vector3(lado*2.4, 0, 0)), true)
+		var ala := _centrado(Vector3(3.2, 0.28, 5.1), "hierro", -lado*0.42)
+		ala.position = Vector3(lado*1.35, 3.82, 0)
 		cab.add_child(ala, true)
-		cab.add_child(kit.block(Vector3(1.5, 0.45, 2), "madera_viga", Vector3(lado*1.54, 0.25, 0.8)), true)
-	cab.add_child(kit.block(Vector3(5, 3.2, 0.32), "madera_tabla", Vector3(0, 1.5, 2)), true)
-	cab.add_child(kit.block(Vector3(0.5, 0.56, 6), "bronce", Vector3(0, 4.18, 0)), true)
+		cab.add_child(kit.block(Vector3(1.5, 0.45, 2), "madera_viga", Vector3(lado*1.54, 0, 0.8)), true)
+	cab.add_child(kit.block(Vector3(5, 3.2, 0.32), "madera_tabla", Vector3(0, 0, 2)), true)
+	cab.add_child(kit.block(Vector3(0.5, 0.56, 6), "bronce", Vector3(0, 4.2, 0)), true)
 	var at := _en(dx, dz)
 	kit.add(root, cab, at.x, at.y, ang, 0, "Camarote")
 	_sin_pasto(dx, dz, 4)
@@ -2728,9 +2732,7 @@ func ai_aduana() -> void:
 # Las Salinas del Llanto. Los piletones se asientan planos sobre el terreno.
 func _salinar(dx: float, dz: float, h: float, size: Vector3, mat: String, ang := 0.0) -> void:
 	var at := _en(dx, dz)
-	var parte := kit.block(size, mat)
-	parte.rotation.z = ang
-	kit.add(root, parte, at.x, at.y, 0, h, "Salinar")
+	kit.add(root, _centrado(size, mat, ang), at.x, at.y, 0, h, "Salinar")
 
 func _era(dx: float, dz: float, seca: bool) -> void:
 	for lado in [-1, 1]:
@@ -2744,14 +2746,14 @@ func _era(dx: float, dz: float, seca: bool) -> void:
 func _casa_cal(dx: float, dz: float, ang: float) -> void:
 	var c := Node3D.new()
 	for lado: float in [-1.0, 1.0]:
-		c.add_child(kit.block(Vector3(0.36, 3, 4.8), "revoque", Vector3(lado*2.5, 1.38, 0)), true)
-		c.add_child(kit.block(Vector3(1.5, 3, 0.33), "revoque", Vector3(lado*1.7, 1.38, -2.21)), true)
-		c.add_child(kit.block(Vector3(0.18, 2.35, 0.43), "madera_viga", Vector3(lado, 1.16, -2.27)), true)
-		c.add_child(kit.block(Vector3(0.17, 3.1, 0.17), "madera_viga", Vector3(lado*2, 1.4, -3.7)), true)
-	c.add_child(kit.block(Vector3(5, 3, 0.3), "revoque", Vector3(0,1.38,2.3)), true)
+		c.add_child(kit.block(Vector3(0.36, 3, 4.8), "revoque", Vector3(lado*2.5, 0, 0)), true)
+		c.add_child(kit.block(Vector3(1.5, 3, 0.33), "revoque", Vector3(lado*1.7, 0, -2.21)), true)
+		c.add_child(kit.block(Vector3(0.18, 2.35, 0.43), "madera_viga", Vector3(lado, 0, -2.27)), true)
+		c.add_child(kit.block(Vector3(0.17, 2.7, 0.17), "madera_viga", Vector3(lado*2, 0, -3.7)), true)
+	c.add_child(kit.block(Vector3(5, 3, 0.3), "revoque", Vector3(0,0,2.3)), true)
 	c.add_child(kit.block(Vector3(5.9, 0.3, 5.4), "madera_tabla", Vector3(0,3,0)), true)
-	c.add_child(kit.block(Vector3(4.4, 0.1, 1.7), "tela", Vector3(0,2.8,-3.1)), true)
-	c.add_child(kit.block(Vector3(4, 0.64, 0.9), "madera_viga", Vector3(0,0.31,1.51)), true)
+	c.add_child(kit.block(Vector3(4.4, 0.1, 1.7), "tela", Vector3(0,2.7,-3.1)), true)
+	c.add_child(kit.block(Vector3(4, 0.64, 0.9), "madera_viga", Vector3(0,0,1.51)), true)
 	var at := _en(dx,dz)
 	kit.add(root,c,at.x,at.y,ang,0,"CasaDeCal")
 	_sin_pasto(dx,dz,4)
@@ -2915,9 +2917,7 @@ func sl_cuentas() -> void:
 # El Teatro de las Sombras: escenario desmontable, tramoya y oficios de la compañía.
 func _tabla_ts(dx: float, dz: float, alto: float, lado: Vector3, mat := "madera_viga", giro_z := 0.0) -> void:
 	var at := _en(dx, dz)
-	var parte := kit.block(lado, mat)
-	parte.rotation.z = giro_z
-	kit.add(root, parte, at.x, at.y, 0, alto, "Bastidor")
+	kit.add(root, _centrado(lado, mat, giro_z), at.x, at.y, 0, alto, "Bastidor")
 
 func _telar_ts(dx: float, dz: float, ancho: float, alto: float) -> void:
 	for lado in [-1,1]:
@@ -3104,16 +3104,16 @@ func ts_humo() -> void:
 # La Huerta del Trueno. La estructura de los silos conserva el agua en altura.
 func _soporte_ht(dx: float, dz: float, alto: float, medida: Vector3, mat := "madera_viga") -> void:
 	var at := _en(dx,dz)
-	kit.add(root, kit.block(medida, mat), at.x, at.y, 0, alto, "SoporteHuerta")
+	kit.add(root, _centrado(medida, mat), at.x, at.y, 0, alto, "SoporteHuerta")
 
 func _silo_ht(dx: float, dz: float, r: float, alto: float) -> void:
 	var n := Node3D.new()
-	n.add_child(kit.cylinder(r, r, alto, "madera_tabla", Vector3.UP*alto*0.5, 16), true)
-	n.add_child(kit.solid(Vector3(r*1.65, alto, r*1.65), Vector3.UP*alto*0.5), true)
-	for h in [0.2, alto*0.48, alto-0.18]:
+	n.add_child(kit.cylinder(r, r, alto, "madera_tabla", Vector3.ZERO, 16), true)
+	n.add_child(kit.solid(Vector3(r*1.65, alto, r*1.65)), true)
+	for h in [0.1, alto*0.48, alto-0.3]:
 		n.add_child(kit.cylinder(r+0.1, r+0.1, 0.22, "hierro", Vector3.UP*h, 16), true)
-	n.add_child(kit.cylinder(r+0.45, 0.21, r, "bronce", Vector3.UP*(alto+r*0.5), 16), true)
-	n.add_child(kit.box(Vector3(0.15, 2.4, 0.15), "bronce", Vector3.UP*(alto+r)), true)
+	n.add_child(kit.cylinder(r+0.45, 0.21, r, "bronce", Vector3.UP*alto, 16), true)
+	n.add_child(kit.box(Vector3(0.15, 2.4, 0.15), "bronce", Vector3.UP*(alto+r-0.1)), true)
 	var at := _en(dx,dz)
 	kit.add(root, n, at.x, at.y, 0, 0, "Granero")
 	brillo(dx,dz,alto+r+1.2,2,7,Color("83dfff"))
@@ -3128,12 +3128,12 @@ func _semillero_ht(dx: float, dz: float, flor: String) -> void:
 func _refugio_ht(dx: float, dz: float, ang: float) -> void:
 	var n := Node3D.new()
 	for lado in [-1,1]:
-		n.add_child(kit.block(Vector3(0.28, 3, 5.5), "madera_tabla", Vector3(lado*2.61,1.32,0)), true)
-		n.add_child(kit.block(Vector3(1.36, 2.9, 0.24), "revoque", Vector3(lado*1.87,1.31,-2.61)), true)
-		n.add_child(kit.block(Vector3(0.25, 3.12, 0.25), "madera_viga", Vector3(lado*2.5,1.34,-3.69)), true)
-	n.add_child(kit.block(Vector3(5,3,0.24),"revoque",Vector3(0,1.34,2.61)),true)
-	n.add_child(kit.gable(6.7,7.4,2.2,"paja",Vector3(0,2.85,-0.56)),true)
-	n.add_child(kit.block(Vector3(3.8,0.9,1.1),"madera_viga",Vector3(0,0.44,1.52)),true)
+		n.add_child(kit.block(Vector3(0.28, 3, 5.5), "madera_tabla", Vector3(lado*2.61,0,0)), true)
+		n.add_child(kit.block(Vector3(1.36, 3, 0.24), "revoque", Vector3(lado*1.87,0,-2.61)), true)
+		n.add_child(kit.block(Vector3(0.25, 3, 0.25), "madera_viga", Vector3(lado*2.5,0,-3.69)), true)
+	n.add_child(kit.block(Vector3(5,3,0.24),"revoque",Vector3(0,0,2.61)),true)
+	n.add_child(kit.gable(6.7,7.4,2.2,"paja",Vector3(0,3,-0.56)),true)
+	n.add_child(kit.block(Vector3(3.8,0.9,1.1),"madera_viga",Vector3(0,0,1.52)),true)
 	var at := _en(dx,dz)
 	kit.add(root,n,at.x,at.y,ang,0,"Refugio")
 	_sin_pasto(dx,dz,4)
@@ -3299,18 +3299,16 @@ func ht_hilo() -> void:
 # Batán: tinas de teñido, tendales y telares al alcance del camino.
 func _viga_bn(dx: float, dz: float, h: float, dim: Vector3, mat := "madera_viga", ang := 0.0) -> void:
 	var at := _en(dx,dz)
-	var n := kit.block(dim,mat)
-	n.rotation.z = ang
-	kit.add(root,n,at.x,at.y,0,h,"Batan")
+	kit.add(root,_centrado(dim, mat, ang),at.x,at.y,0,h,"Batan")
 
 func _tina_bn(dx: float, dz: float, color: Color) -> void:
 	var tina := Node3D.new()
-	tina.add_child(kit.cylinder(1.4,1.68,1.2,"madera_tabla",Vector3.UP*0.52,14),true)
-	tina.add_child(kit.solid(Vector3(2.62,1.2,2.62),Vector3.UP*0.52),true)
+	tina.add_child(kit.cylinder(1.4,1.68,1.2,"madera_tabla",Vector3.ZERO,14),true)
+	tina.add_child(kit.solid(Vector3(2.62,1.2,2.62)),true)
 	tina.add_child(kit.cylinder(1.56,1.56,0.08,"cristal",Vector3.UP*1.16,14),true)
 	for i in 14:
 		var a := TAU*i/14
-		tina.add_child(kit.box(Vector3(0.12,1.35,0.12),"hierro",Vector3(1.56*sin(a),0.56,1.56*cos(a))),true)
+		tina.add_child(kit.box(Vector3(0.12,1.35,0.12),"hierro",Vector3(1.56*sin(a),0,1.56*cos(a))),true)
 	var at := _en(dx,dz)
 	kit.add(root,tina,at.x,at.y,0,0,"Tina")
 	brillo(dx,dz,1.48,2.1,5.4,color)
@@ -3328,12 +3326,12 @@ func _telar_bn(dx: float, dz: float, ancho: float, alto: float) -> void:
 func _galpon_bn(dx: float, dz: float, ang: float) -> void:
 	var n := Node3D.new()
 	for lado in [-1,1]:
-		n.add_child(kit.block(Vector3(0.26,3.2,5.8),"madera_tabla",Vector3(lado*3,1.42,0)),true)
-		n.add_child(kit.block(Vector3(0.24,3.2,0.24),"madera_viga",Vector3(lado*2.9,1.42,-3.9)),true)
-		n.add_child(kit.block(Vector3(1.65,2.95,0.28),"madera_tabla",Vector3(lado*2.18,1.4,-2.69)),true)
-	n.add_child(kit.block(Vector3(6,3,0.26),"madera_viga",Vector3(0,1.45,2.85)),true)
-	n.add_child(kit.gable(7.4,8.6,2.15,"paja",Vector3(0,3,-0.5)),true)
-	n.add_child(kit.block(Vector3(4.4,0.88,1.1),"madera_tabla",Vector3(0,0.41,1.77)),true)
+		n.add_child(kit.block(Vector3(0.26,3.2,5.8),"madera_tabla",Vector3(lado*3,0,0)),true)
+		n.add_child(kit.block(Vector3(0.24,3.2,0.24),"madera_viga",Vector3(lado*2.9,0,-3.9)),true)
+		n.add_child(kit.block(Vector3(1.65,3.2,0.28),"madera_tabla",Vector3(lado*2.18,0,-2.69)),true)
+	n.add_child(kit.block(Vector3(6,3.2,0.26),"madera_viga",Vector3(0,0,2.85)),true)
+	n.add_child(kit.gable(7.4,8.6,2.15,"paja",Vector3(0,3.2,-0.5)),true)
+	n.add_child(kit.block(Vector3(4.4,0.88,1.1),"madera_tabla",Vector3(0,0,1.77)),true)
 	var at := _en(dx,dz)
 	kit.add(root,n,at.x,at.y,ang,0,"Galpon")
 	_sin_pasto(dx,dz,4.2)
@@ -3499,22 +3497,22 @@ func bn_trama() -> void:
 # Las bocas del acuífero comparten el mecanismo que convierte agua en tiempo.
 func _brocal_pm(dx: float, dz: float, reloj := false) -> void:
 	var pozo := Node3D.new()
-	pozo.add_child(kit.cylinder(1.75,1.6,1.15,"revoque",Vector3.UP*0.52,16),true)
-	pozo.add_child(kit.solid(Vector3(2.9,1.15,2.9),Vector3.UP*0.52),true)
+	pozo.add_child(kit.cylinder(1.75,1.6,1.15,"revoque",Vector3.ZERO,16),true)
+	pozo.add_child(kit.solid(Vector3(2.9,1.15,2.9)),true)
 	pozo.add_child(kit.cylinder(1.36,1.36,0.06,"cristal",Vector3.UP*1.12,16),true)
 	for lado in [-1.0,1.0]:
-		pozo.add_child(kit.box(Vector3(0.24,4,0.24),"madera_viga",Vector3(1.65*lado,2,0)),true)
+		pozo.add_child(kit.box(Vector3(0.24,4,0.24),"madera_viga",Vector3(1.65*lado,0,0)),true)
 	pozo.add_child(kit.box(Vector3(4.4,0.32,0.32),"madera_viga",Vector3.UP*3.76),true)
 	if reloj:
 		for i in 12:
 			var a := TAU*i/12
 			pozo.add_child(kit.box(Vector3.ONE*0.28,"hierro",Vector3(1.1*sin(a),2.49+1.1*cos(a),0)),true)
-		var aguja := kit.box(Vector3(0.11,1.24,0.12),"cristal",Vector3(0.3,3,0.1))
+		var aguja := kit.box(Vector3(0.11,1.24,0.12),"cristal",Vector3(0,2.6,0.1))
 		aguja.rotation.z = -PI/6
 		pozo.add_child(aguja,true)
 	else:
-		pozo.add_child(kit.box(Vector3(0.06,1.6,0.06),"madera_viga",Vector3.UP*2.9),true)
-		pozo.add_child(kit.cylinder(0.32,0.45,0.68,"hierro",Vector3.UP*1.92,10),true)
+		pozo.add_child(kit.box(Vector3(0.06,1.6,0.06),"madera_viga",Vector3.UP*2.2),true)
+		pozo.add_child(kit.cylinder(0.32,0.45,0.68,"hierro",Vector3.UP*1.6,10),true)
 	var at := _en(dx,dz)
 	kit.add(root,pozo,at.x,at.y,0,0,"Brocal")
 
@@ -3522,7 +3520,7 @@ func _parral_pm(dx: float, dz: float, uvas := false) -> void:
 	var arcos := Node3D.new()
 	for x in [-2.0,2.0]:
 		for z in [-3.0,3.0]:
-			var p := Vector3(x,1.65,z)
+			var p := Vector3(x,0,z)
 			var dim := Vector3(0.2,3.4,0.2)
 			arcos.add_child(kit.box(dim,"madera_viga",p),true)
 			arcos.add_child(kit.solid(dim,p),true)
@@ -3530,7 +3528,7 @@ func _parral_pm(dx: float, dz: float, uvas := false) -> void:
 		var z := -3.0+0.75*i
 		arcos.add_child(kit.box(Vector3(4.6,0.13,0.35 if uvas else 0.79),"madera_viga" if uvas else "tela",Vector3(0,3.45-0.18*sin(i*PI/8),z)),true)
 		if uvas:
-			arcos.add_child(kit.cylinder(0.08,0.35,0.64,"cristal",Vector3(sin(i*4)*1.65,2.99,z),7),true)
+			arcos.add_child(kit.cylinder(0.08,0.35,0.64,"cristal",Vector3(sin(i*4)*1.65,2.75,z),7),true)
 	var at := _en(dx,dz)
 	kit.add(root,arcos,at.x,at.y,0,0,"Parral" if uvas else "Toldo")
 
@@ -3553,10 +3551,10 @@ func pm_balanza() -> void:
 	_brocal_pm(0,-6,true)
 	var fiel := Node3D.new()
 	fiel.add_child(kit.box(Vector3(6,0.18,0.2),"hierro",Vector3.UP*2.45),true)
-	fiel.add_child(kit.box(Vector3(0.24,3,0.24),"hierro",Vector3.UP*1.5),true)
+	fiel.add_child(kit.box(Vector3(0.24,3,0.24),"hierro",Vector3.ZERO),true)
 	for x in [-2.6,2.6]:
-		fiel.add_child(kit.cylinder(0.03,0.03,1.3,"hierro",Vector3(x,1.82,0)),true)
-		fiel.add_child(kit.cylinder(0.48,0.85,0.26,"hierro",Vector3(x,1.1,0)),true)
+		fiel.add_child(kit.cylinder(0.03,0.03,1.3,"hierro",Vector3(x,1.17,0)),true)
+		fiel.add_child(kit.cylinder(0.48,0.85,0.26,"hierro",Vector3(x,0.92,0)),true)
 	var at := _en(0,-3)
 	kit.add(root,fiel,at.x,at.y,0,0,"Romana")
 	inscripcion("letrero", 3, 2, "Plaza de las Pesas", "Un minuto de infancia pesa tanto como tres de vejez.")
@@ -4018,9 +4016,7 @@ func ml_camposanto() -> void:
 # Aduana. Las ventanillas se agrupan alrededor de arcos de inspección.
 func _pieza_ao(x: float, z: float, h: float, w: float, alto: float, fondo: float, mat := "hierro", inclinacion := 0.0) -> void:
 	var p := _en(x,z)
-	var pieza := kit.block(Vector3(w,alto,fondo),mat)
-	pieza.rotation.z = inclinacion
-	kit.add(root,pieza,p.x,p.y,0,h,"Aduana")
+	kit.add(root,_centrado(Vector3(w,alto,fondo), mat, inclinacion),p.x,p.y,0,h,"Aduana")
 
 func _arco_ao(x: float, z: float, h := 5.0) -> void:
 	for lado in [-1,1]:
@@ -4038,11 +4034,11 @@ func _fichero_ao(x: float, z: float, filas: int) -> void:
 func _bocina_ao(x: float, z: float) -> void:
 	var p := _en(x,z)
 	var voz := Node3D.new()
-	voz.add_child(kit.cylinder(0.65,0.18,2.4,"hierro",Vector3.UP*1.2,8),true)
-	var cono := kit.cylinder(0.16,1.15,1.8,"cristal",Vector3(0,2.7,0.65),12)
+	voz.add_child(kit.cylinder(0.65,0.18,2.4,"hierro",Vector3.ZERO,8),true)
+	var cono := kit.cylinder(0.16,1.15,1.8,"cristal",Vector3(0,2.3,0),12)
 	cono.rotation.x = 1.1
 	voz.add_child(cono,true)
-	voz.add_child(kit.solid(Vector3(1,2.5,1),Vector3.UP*1.25),true)
+	voz.add_child(kit.solid(Vector3(1,2.5,1)),true)
 	kit.add(root,voz,p.x,p.y,0,0,"Bocina")
 
 func ao_sello() -> void:
