@@ -284,6 +284,7 @@ func _hallados(s: Node, barrio: String) -> Dictionary:
 		"blason": ["bl_castillo", "bl_liza", "bl_canteria", "bl_tumba", "bl_tinas", "bl_yelmos", "bl_halconera", "bl_estanque", "bl_encina"],
 		"resaca": ["pu_palacio", "pu_campamento", "pu_embarcadero", "pu_guardarropa", "pu_barca", "pu_glorieta", "pu_colina", "pu_jardin", "pu_cocinas"],
 		"mitad": ["rp_indiviso", "rp_norte", "rp_portazo", "rp_noreste", "rp_medio", "rp_sur", "rp_cebolla", "rp_medianera", "rp_restos", "rp_aserradero", "rp_barca"],
+		"helada": ["hp_pueblo", "hp_camara", "hp_laguna", "hp_tranquera", "hp_lazareto", "hp_aserrin", "hp_postres", "hp_termometro", "hp_posta", "hp_barranco"],
 		"reclamo": ["sn_pueblo", "sn_muelle", "sn_puestos", "sn_campo", "sn_taller", "sn_orilla", "sn_tocones", "sn_reclamo", "sn_descanso", "sn_partida"],
 		"via": ["pr_punta", "pr_cochera", "pr_agujas", "pr_viaducto", "pr_mesa", "pr_subestacion", "pr_letreros", "pr_durmientes", "pr_oficina", "pr_curva", "pr_cruce"],
 		"contrafuerte": ["cf_fuerte", "cf_boca", "cf_cantera", "cf_potrero", "cf_garita", "cf_polvorin", "cf_cuna", "cf_caido", "cf_botas"],
@@ -655,6 +656,38 @@ func test_alcazar_repartido() -> void:
 	eq(golpes.size(), 40, "golpes distintos")
 	_vecinos_y_misiones(found, ["sabina", "ramiro", "renata", "amilcar", "lisandro"],
 		[&"rp1_media_palabra", &"rp2_no_cierra", &"rp3_la_raya", &"rps1_media_cama", &"rps2_acuse"])
+
+
+func test_el_hielo_prometido() -> void:
+	for p: Dictionary in Mundo.FIJOS:
+		if String(p.t).begins_with("hp_"):
+			var k := Mundo.clave(p.x, p.z)
+			ok(k.x in [19, 20] and k.y in [16, 17], "%s: fuera del bloque" % p.t)
+	var found := {}
+	var animales := 0
+	for kx: int in [19, 20]:
+		for kz: int in [16, 17]:
+			var c := Mundo.centro(Vector2i(kx, kz))
+			var s := _armar(c.x, c.z)
+			if s.get_node_or_null(^"Fauna") != null:
+				animales += 1
+			_dentro(s, found)
+			s.free()
+	eq(animales, 1, "hielo: aves en un solo sector")
+	var golpes := {}
+	for id: StringName in [&"pinguino_sifon", &"flamenco_termometro", &"alce_serrador", &"narval_punzon", &"foca_barril",
+			&"oso_escarchero", &"langostino_pica", &"repartidor_vacio", &"abejorro_granizo", &"barquillo_zancudo",
+			&"bolsa_fiebre", &"dama_compresas", &"frasco_tos", &"armino_aserrin", &"pangolin_rallador",
+			&"sorbetera_loca", &"gloton_granizado", &"budin_temblon", &"mamut_nevera", &"carro_hielero"]:
+		ok(found.has(id), "falta la criatura %s" % id)
+		var ficha := Database.get_def(&"enemy", id) as EnemyDefinition
+		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "cuerpo propio")
+		for ataque: Dictionary in ficha.attacks:
+			eq(ataque.shape, &"helada", "golpe de helada")
+			golpes[ataque.fx] = true
+	eq(golpes.size(), 40, "golpes distintos")
+	_vecinos_y_misiones(found, ["ildefonsa", "romulo", "hipolita", "telesforo", "bautista"],
+		[&"hp1_cien_barras", &"hp2_el_remito", &"hp3_fiebre_terminada", &"hps1_mil_doscientos_postres", &"hps2_una_cucharita"])
 
 
 func test_los_senuelos() -> void:

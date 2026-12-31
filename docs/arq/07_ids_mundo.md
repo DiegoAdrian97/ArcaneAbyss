@@ -501,6 +501,24 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x −1536…−1024, z 768�
 | `domitila` `isidro` `nicasia` `eustaquio` `leonor` | NPC | `sn_pueblo` ×3, `sn_muelle`, `sn_taller` | dan `sn1` y `sn3`, `sns1`, —, `sns2`, `sn2` |
 | `parada_domitila1…4` `parada_isidro1…4` `parada_nicasia1…4` `parada_eustaquio1…4` `parada_leonor1…4` | spot de rutina | donde vive cada uno | |
 
+## El Hielo Prometido (Cordillera)
+Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 768…1280, z 768…1280. Un pueblo de cortadores de hielo que manda cien barras por verano a un lazareto que cerró hace treinta años. Veinte criaturas con cuerpo armado en código (`src/enemies/hielo/cuerpo_hielo.gd`) y golpes `helada` (`helada.gd`), cada uno con su `fx`: el piso se escarcha por turnos, se descongela por turnos, y al crujir solo pega lo que sigue blanco. Flag final `fiebre_terminada`, que cambia la charla de los cinco vecinos; `hp3_fiebre_terminada` tiene decisión (`laguna` o `convidar`). `hps1` y `hps2` tienen charla aparte si se empiezan con la historia ya terminada. Sueltas por la región: `flamenco_termometro`, `abejorro_granizo`, `foca_barril`, `oso_escarchero`, `langostino_pica`, `alce_serrador`.
+
+| id | tipo | (x,z) | uso |
+|---|---|---|---|
+| `hp_pueblo` / `remito` / `ultima_carga` | zona / interact ×3 / ×1 | (886,988) | muelle de carga, oficina de tres paredes y puesto de helados; `hp2`, `hp3`; `pinguino_sifon`, `flamenco_termometro` |
+| `hp_camara` / `fila_nevera` | zona / interact ×4 | (1072,994) | la Nevera Grande; `hp1`; `oso_escarchero`, `langostino_pica`, `repartidor_vacio` |
+| `hp_laguna` / `barra_cortada` | zona / interact ×3 | (934,1120) | el Corte; `hp1`: 3 `alce_serrador`; además `narval_punzon`, `foca_barril` |
+| `hp_tranquera` | zona | (1054,1110) | la Tranquera Abierta, campamento de Bautista; `abejorro_granizo`, `barquillo_zancudo` |
+| `hp_lazareto` / `marca_altura` | zona / interact ×1 | (1084,1216) | el Lazareto del Bajo; `hp3`; `bolsa_fiebre`, `dama_compresas`, `frasco_tos`; hierba |
+| `hp_aserrin` / `cucharita_perdida` | zona / interact ×5 | (820,1120) | el Monte de Aserrín; `hps2`: 3 `armino_aserrin`; además `pangolin_rallador`, `sorbetera_loca` |
+| `hp_postres` / `molde_postre` | zona / interact ×3 | (872,1230) | la Mesa Helada; `hps1`: 4 `gloton_granizado`; además `budin_temblon`; hierba |
+| `hp_termometro` / `termometro_mayor` | zona / interact ×1 | (1216,802) | el Termómetro Mayor; `hps2`; `flamenco_termometro`, `abejorro_granizo` |
+| `hp_posta` / `huella_carro` | zona / interact ×4 | (1162,934) | la Parada del Carrero; `hp2`; `barquillo_zancudo`, `pinguino_sifon` |
+| `hp_barranco` / `carta_lazareto` | zona / interact ×1 | (1222,1078) | el Barranco de los Cajones; `hp2`: 3 `carro_hielero`; `hp3`: 2 `mamut_nevera`; además `oso_escarchero` |
+| `ildefonsa` `romulo` `hipolita` `telesforo` `bautista` | NPC | `hp_pueblo` ×3, `hp_posta`, `hp_tranquera` | dan `hp1`, `hp2`, `hps1`, `hp3`, `hps2` |
+| `parada_ildefonsa1…4` `parada_romulo1…4` `parada_hipolita1…4` `parada_telesforo1…4` `parada_bautista1…4` | spot de rutina | donde vive cada uno | |
+
 ## La Aduana del Olvido (Dimensión del Vacío)
 
 | ID | Tipo | (x,z) | Uso |

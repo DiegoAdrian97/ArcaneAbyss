@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"oso_escarchero"
+display_name = "Oso escarchero"
+description = "Durmió treinta inviernos encima de los cajones y la escarcha le creció sobre el pelo."
+archetype = &"bestia"
+base_hp = 128.0
+base_damage = 16.0
+base_xp = 46.0
+armor = 5.0
+resists = Dictionary[StringName, float]({&"hielo": 45.0, &"fuego": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/oso_escarchero.tscn"
+move_speed = 2.5
+run_speed = 6.4
+sight_range = 24.0
+sight_angle = 220.0
+hearing_range = 16.0
+attack_range = 3.6
+retreat_hp = 0.0
+poise = 30.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"cordillera"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"zarpa_y_zarpa", "anim": &"attack_a", "kind": &"melee", "shape": &"helada", "fx": &"zarpa_y_zarpa", "range": 3.8, "arc": 150.0, "windup": 0.5, "recover": 1.50, "cooldown": 2.6, "damage_mult": 1.05, "element": &"fisico", "knockback": 3.0}, {"id": &"ronda_de_osera", "anim": &"attack_b", "kind": &"distancia", "shape": &"helada", "fx": &"ronda_de_osera", "range": 6.5, "radius": 5.2, "windup": 1.0, "recover": 2.40, "cooldown": 11.5, "damage_mult": 1.0, "element": &"hielo", "knockback": 3.0}])

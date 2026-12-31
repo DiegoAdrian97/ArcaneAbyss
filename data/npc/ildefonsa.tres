@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cordillera"
+dialogue = &"dlg_ildefonsa"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "parada_ildefonsa2"}, {"anim": "work", "hour": 9, "point": "parada_ildefonsa1"}, {"anim": "sit", "hour": 13, "point": "parada_ildefonsa4"}, {"anim": "walk", "hour": 15, "point": "parada_ildefonsa3"}, {"anim": "work", "hour": 17, "point": "parada_ildefonsa1"}, {"anim": "idle", "hour": 21, "point": "parada_ildefonsa4"}])
+greetings = {
+1: ["Atención abajo, que viene barra.", "Si vas a hablar, hablá cargando. Acá las manos no se guardan."],
+50: ["Te puse una barra con tu nombre. La vas a ver enseguida, es la torcida."],
+"extra": [{"conditions": [{"type": "flag", "id": "fiebre_terminada", "value": true}], "lines": ["Hoy corté veinte y paré. ¡Paré! Todavía me tiembla el brazo de la sorpresa.", "Llegaron tres del bajo a comer. Uno trae anteojos. ¡Un chico mío con anteojos!"]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.6,
+&"cara": &"eufemia",
+&"color": &"castano",
+&"pelo": &"pelo_trenza",
+&"sombrero": false
+}
+id = &"ildefonsa"
+display_name = "Ildefonsa, capataza de corte"

@@ -173,6 +173,17 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "pu_colina", "x": -1484, "z": 4250, "b": "sumergido", "r": 16, "y": 3.06},
 	{"t": "pu_jardin", "x": -1600, "z": 4216, "b": "sumergido", "r": 16, "y": 3.12},
 	{"t": "pu_cocinas", "x": -1724, "z": 4160, "b": "sumergido", "r": 15, "y": 2.95},
+	# El Hielo Prometido, sectores (19, 16) a (20, 17), en la Cordillera de Cristal.
+	{"t": "hp_pueblo", "x": 886, "z": 988, "b": "cordillera", "r": 30, "y": 46.0},
+	{"t": "hp_camara", "x": 1072, "z": 994, "b": "cordillera", "r": 22, "y": 45.5},
+	{"t": "hp_laguna", "x": 934, "z": 1120, "b": "cordillera", "r": 24, "y": 21.5},
+	{"t": "hp_tranquera", "x": 1054, "z": 1110, "b": "cordillera", "r": 18, "y": 24.0},
+	{"t": "hp_lazareto", "x": 1084, "z": 1216, "b": "cordillera", "r": 22, "y": 22.3},
+	{"t": "hp_aserrin", "x": 820, "z": 1120, "b": "cordillera", "r": 20, "y": 24.5},
+	{"t": "hp_postres", "x": 872, "z": 1230, "b": "cordillera", "r": 20, "y": 23.4},
+	{"t": "hp_termometro", "x": 1216, "z": 802, "b": "cordillera", "r": 18, "y": 96.3},
+	{"t": "hp_posta", "x": 1162, "z": 934, "b": "cordillera", "r": 18, "y": 63.9},
+	{"t": "hp_barranco", "x": 1222, "z": 1078, "b": "cordillera", "r": 22, "y": 42.4},
 	# Los Señuelos, sectores (10, 16) a (11, 17), en el Marjal de los Ecos.
 	{"t": "sn_pueblo", "x": -1410, "z": 890, "b": "marjal", "r": 30, "y": 8.1},
 	{"t": "sn_muelle", "x": -1490, "z": 800, "b": "marjal", "r": 20, "y": 7.7},

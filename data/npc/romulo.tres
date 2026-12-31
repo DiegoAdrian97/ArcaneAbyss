@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cordillera"
+dialogue = &"dlg_romulo"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 7, "point": "parada_romulo1"}, {"anim": "walk", "hour": 10, "point": "parada_romulo3"}, {"anim": "work", "hour": 11, "point": "parada_romulo4"}, {"anim": "sit", "hour": 14, "point": "parada_romulo2"}, {"anim": "work", "hour": 16, "point": "parada_romulo1"}, {"anim": "idle", "hour": 20, "point": "parada_romulo2"}])
+greetings = {
+1: ["Sin remito no existe. Lo siento, no lo inventé yo. Bueno, sí.", "No toques esa pila. Está ordenada por tristeza."],
+50: ["Te abrí una carpeta. Tiene una sola hoja y dice «de confianza»."],
+"extra": [{"conditions": [{"type": "flag", "id": "fiebre_terminada", "value": true}], "lines": ["Archivé treinta años bajo la letra P. De «piedad». Discutí conmigo una semana.", "Una señora del bajo me firmó un recibo de verdad. Le pedí que lo firmara dos veces."]}]
+}
+aspecto = {
+&"barba": &"barba_candado",
+&"canas": 0.4,
+&"cara": &"tupac",
+&"color": &"negro",
+&"pelo": &"pelo_lado",
+&"sombrero": false
+}
+id = &"romulo"
+display_name = "Rómulo, de Remitos"

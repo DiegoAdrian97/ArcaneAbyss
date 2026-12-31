@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cordillera"
+dialogue = &"dlg_hipolita"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 8, "point": "parada_hipolita1"}, {"anim": "work", "hour": 11, "point": "parada_hipolita2"}, {"anim": "walk", "hour": 13, "point": "parada_hipolita4"}, {"anim": "sit", "hour": 15, "point": "parada_hipolita3"}, {"anim": "work", "hour": 17, "point": "parada_hipolita1"}, {"anim": "idle", "hour": 21, "point": "parada_hipolita2"}])
+greetings = {
+1: ["¡Probá este! No me digas qué es, que yo tampoco sé.", "Con nieve hasta la rodilla y nadie quiere helado. ¡Gente rara!"],
+50: ["Le puse tu nombre a un gusto. Es ácido, pero uno se encariña."],
+"extra": [{"conditions": [{"type": "flag", "id": "fiebre_terminada", "value": true}], "lines": ["¡Fila! ¡Me hicieron fila! Eran cuatro y dos estaban perdidos, pero fila al fin.", "Un señor de cuarenta y pico repitió tres veces y lloró en la segunda. De limón."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.1,
+&"cara": &"sofia",
+&"color": &"pelirrojo",
+&"pelo": &"pelo_rodete",
+&"sombrero": true
+}
+id = &"hipolita"
+display_name = "Hipólita, sorbetera"

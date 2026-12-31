@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_hp2_el_remito_0"]
+script = ExtResource("2_paso")
+id = &"remitos"
+text = "Mirá las firmas de tres remitos en la oficina"
+type = &"interact"
+target = &"remito"
+count = 3
+marker = &"hp_pueblo"
+
+[sub_resource type="Resource" id="Resource_hp2_el_remito_1"]
+script = ExtResource("2_paso")
+id = &"telesforo"
+text = "Preguntale a Telésforo por las firmas"
+type = &"interact"
+target = &"charla_telesforo_remito"
+marker = &"telesforo"
+
+[sub_resource type="Resource" id="Resource_hp2_el_remito_2"]
+script = ExtResource("2_paso")
+id = &"huella"
+text = "Seguí la huella del carro desde la parada"
+type = &"interact"
+target = &"huella_carro"
+count = 4
+marker = &"hp_posta"
+
+[sub_resource type="Resource" id="Resource_hp2_el_remito_3"]
+script = ExtResource("2_paso")
+id = &"carros"
+text = "Frená a los carros que tiran solos en el barranco"
+type = &"kill"
+target = &"carro_hielero"
+count = 3
+marker = &"hp_barranco"
+
+[sub_resource type="Resource" id="Resource_hp2_el_remito_4"]
+script = ExtResource("2_paso")
+id = &"carta"
+text = "Buscá abajo del asiento del carro roto"
+type = &"interact"
+target = &"carta_lazareto"
+marker = &"hp_barranco"
+
+[sub_resource type="Resource" id="Resource_hp2_el_remito_5"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Llevale la carta a Rómulo"
+type = &"interact"
+target = &"charla_romulo_carta"
+marker = &"romulo"
+
+[resource]
+script = ExtResource("1_mision")
+act = 2
+giver = &"romulo"
+region = &"cordillera"
+level = 28
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_hp2_el_remito_0"), SubResource("Resource_hp2_el_remito_1"), SubResource("Resource_hp2_el_remito_2"), SubResource("Resource_hp2_el_remito_3"), SubResource("Resource_hp2_el_remito_4"), SubResource("Resource_hp2_el_remito_5")])
+rewards = {"xp": 10000, "resources": {"oro": 750}}
+prerequisites = Array[StringName]([&"hp1_cien_barras"])
+id = &"hp2_el_remito"
+display_name = "Recibido, gracias"
+description = "Sobra hielo que figura como entregado. Rómulo guarda treinta y un años de recibos firmados y no se anima a mirarlos bien."
