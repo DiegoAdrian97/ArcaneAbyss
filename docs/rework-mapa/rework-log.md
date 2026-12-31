@@ -41,11 +41,10 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | La Corona de Escoria | Tierras Calcinadas | (29, 1), (30, 1), (29, 2), (30, 2) x 3328…3840, z −3072…−2560 | Codex | 2026-12-31 00:49 |
-| Corrección de las zonas de Codex | varias | los de las 8 zonas de abajo | Claude | 2026-12-31 00:56 |
-
-**Corrección de las zonas de Codex:** la hace Claude a pedido de Diego. Es una corrección de zonas ya hechas, no suma al cupo. Zonas: La Posta del Eco, El Astillero Inverso, Las Salinas del Llanto, El Teatro de las Sombras, La Huerta del Trueno, El Batán de la Niebla, El Pozo de los Minutos y La Aduana del Olvido. Codex sigue con zonas nuevas y no toca esas ocho mientras esta fila esté acá.
 
 ## Hechas
+
+Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los pisos y los tiempos de golpe de las ocho entraron antes, juntos, en 1b3a579.
 
 | zona | región | fecha | commit | contorno (px, caja) |
 |---|---|---|---|---|
@@ -53,16 +52,16 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | El Turbal Hondo | Pantano de las Almas | 2026-12-31 | fc79b48 | sector x −2048…−1792, z 1792…2048 → contorno orgánico px 269…309, 680…720 |
 | La Vidriera del Espejismo | Desierto de Cristal | 2026-12-31 | 7d944eb | sector x 1792…2048, z 1792…2048 → contorno orgánico px 784…823, 680…717 |
 | La Costra Negra | Tierras Calcinadas | 2026-12-31 | bb13614 | sector x 2560…2816, z −1536…−1280 → contorno orgánico px 886…921, 237…275 |
-| La Posta del Eco | Valle | 2026-12-31 | b045230 · ampliación ed3d3d0 | sector (4, 5), px 138…169, 172…204 |
+| La Posta del Eco | Valle | 2026-12-31 | b045230 · ampliación ed3d3d0 · corrección 71a7a14 | sector (4, 5), px 138…169, 172…204 |
 | Villa Callada | Cumbres Eternas | 2026-12-31 | a654cfb | sector x 256…512, z −1792…−1536 → contorno orgánico px 581…616, 205…238 |
-| El Astillero Inverso | Dimensión del Vacío | 2026-12-31 | 6f7575c | sector (28, 29), px 957…989, 991…1023 |
-| Las Salinas del Llanto | Reino Sumergido | 2026-12-31 | 840b22b | sector (1, 27), px 35…68, 922…954 |
-| El Teatro de las Sombras | Ciudad de las Agujas | 2026-12-31 | 467b092 | sector (15, 19), px 513…546, 649…681 |
-| La Huerta del Trueno | Archipiélago Celestial | 2026-12-31 | 1927b44 | sector (15, 28), px 518…545, 959…989 |
-| El Batán de la Niebla | Marjal de los Ecos | 2026-12-31 | 15c4cc5 | sector (12, 14), px 410…443, 479…511 |
-| El Pozo de los Minutos | Desierto de Cristal | 2026-12-31 | 5121ad0 | sector (30, 17), px 1025…1058, 582…613 |
+| El Astillero Inverso | Dimensión del Vacío | 2026-12-31 | 6f7575c · corrección 17bc46a | sector (28, 29), px 957…989, 991…1023 |
+| Las Salinas del Llanto | Reino Sumergido | 2026-12-31 | 840b22b · corrección 4d2fa13 | sector (1, 27), px 35…68, 922…954 |
+| El Teatro de las Sombras | Ciudad de las Agujas | 2026-12-31 | 467b092 · corrección 30bc75c | sector (15, 19), px 513…546, 649…681 |
+| La Huerta del Trueno | Archipiélago Celestial | 2026-12-31 | 1927b44 · corrección 5d8511d | sector (15, 28), px 518…545, 959…989 |
+| El Batán de la Niebla | Marjal de los Ecos | 2026-12-31 | 15c4cc5 · corrección bb4b6e6 | sector (12, 14), px 410…443, 479…511 |
+| El Pozo de los Minutos | Desierto de Cristal | 2026-12-31 | 5121ad0 · corrección 80595d3 | sector (30, 17), px 1025…1058, 582…613 |
 | El Mirador de las Lentes | Cordillera de Cristal | 2026-12-31 | 18c969b | bloque (21…22, 14…15), x 1280…1792, z 256…768 → px 715…787, 476…548 |
-| La Aduana del Olvido | Dimensión del Vacío | 2026-12-31 | 6de6677 | sectores (21, 26), (22, 26), (21, 27), (22, 27) x 1280…1792, z 3328…3840, px 717…785, 887…956 |
+| La Aduana del Olvido | Dimensión del Vacío | 2026-12-31 | 6de6677 · corrección 04d1fec | sectores (21, 26), (22, 26), (21, 27), (22, 27) x 1280…1792, z 3328…3840, px 717…785, 887…956 |
 | El Contrafuerte | Cumbres Eternas | 2026-12-31 | 10c82ff | bloque (7…8, 1…2), x −2304…−1792, z −3072…−2560 → px 239…307, 34…102 |
 
 ## El Turbal Hondo
