@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Nereida", "text": "Mostrame los dedos. Si tenés tinta debajo de las uñas, todavía sos de los nuestros.", "options": [{"text": "Ya está hecho.", "next": "fin", "conditions": [{"type": "quest_step", "id": "eco_padron", "value": "volver"}], "effects": []}, {"text": "¿Qué puedo hacer?", "next": "pide", "conditions": [{"type": "can_start", "id": "eco_padron"}], "effects": []}, {"text": "¿Cómo llegaste a esto?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Nereida", "text": "Yo les enseñé a escribir a los dos chicos. Beltrán cree que esos signos son iniciales. Son puntadas. Les enseñé a cerrar un libro cuando ya no querían leer más.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "eco_padron"}], "effects": []}, {"text": "Entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Nereida", "text": "La prensa paró pero el notario sigue dictando. Seguí la cuesta al noreste, vencelo y cosé el padrón con las dos puntadas de la matriz. Dejá la aguja adentro.", "options": [{"text": "Voy en camino.", "next": "", "conditions": [{"type": "can_start", "id": "eco_padron"}], "effects": [{"type": "quest_start", "id": "eco_padron"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Nereida", "text": "¿Oís el silencio? Por fin. Voy a escribirles una carta a los chicos. Esta me la quedo yo.", "options": [{"text": "Nos vemos en la posta.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_nereida_eco", "value": "interact"}]}]}])
+id = &"dlg_nereida"
+display_name = "Nereida"

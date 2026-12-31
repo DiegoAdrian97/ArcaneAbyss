@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"tintero_errante"
+display_name = "Tintero errante"
+archetype = &"bestia"
+base_hp = 74
+base_damage = 10
+base_xp = 36
+armor = 0.0
+resists = Dictionary[StringName, float]({&"fuego": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/tintero_errante.tscn"
+model_scale = 1.0
+move_speed = 2.0
+run_speed = 4.4
+sight_range = 15
+sight_angle = 130.0
+hearing_range = 10
+attack_range = 2.0
+retreat_hp = 0.0
+poise = 34.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"animal"])
+attacks = Array[Dictionary]([{"id": &"salpicon", "shape": &"postal", "kind": &"melee", "anim": &"attack_a", "range": 2.5, "windup": 0.46, "recover": 0.53, "cooldown": 1.85, "damage_mult": 0.65, "element": &"electricidad", "trazo": "...../..1../.22../...../.....", "residuo": 0.65}, {"id": &"mancha_capilar", "shape": &"postal", "kind": &"distancia", "anim": &"attack_b", "range": 10.0, "windup": 0.85, "recover": 0.86, "cooldown": 7.0, "damage_mult": 0.7, "element": &"electricidad", "trazo": "..1../..2../..3.5/.4.4./.....", "residuo": 1.25}])
+description = "Le pusieron patas para que no se volcara. Ahora vuelca a los demás."
+loot_table = &"arq_bestia"

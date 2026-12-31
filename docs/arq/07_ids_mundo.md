@@ -214,3 +214,13 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 | `beltran` | NPC | posta | `eco_beltran1`, `eco_beltran2`, entrega de `eco_prensa` por `charla_beltran_eco` |
 | `carro_eco` / `saca_eco` | zona / interact | (−2880,−1870) | `eco_sacos`, dos `rastreador_lacre` |
 | `torre_eco` / `matriz_eco` | zona / interact | (−2940,−1970) | `eco_prensa`, dos `copista_hueco` |
+| `archivo_eco` | zona | (-3032,-2010) | Archivo de las Ausencias · lechuza_actas, polilla_margen, escribano_ciego |
+| `prensa_eco` | zona | (-3032,-1945) | Imprenta de las Hojas · cizalla_andante, tintero_errante, mordaza_tipo |
+| `apiario_eco` | zona | (-2856,-1945) | Colmenas del Lacre · avispon_cera, panalero, babosa_miel |
+| `corral_eco` | zona | (-3032,-1819) | Corral de las Bridas · ciervo_timbres, liebre_plica, galgo_hilo |
+| `duelo_eco` | zona | (-2944,-1819) | Camposanto de Cartas · corneja_luto, velon_duelo, sepulturero_sobres |
+| `relevo_eco` | zona | (-2856,-1819) | Pórtico del Silbato · rueda_relevo, caracol_buzon, grillo_clave |
+| `tribunal_eco` | zona | (-2856,-2010) | Tribunal del Porte · notario_final, sello_real |
+| `nereida` | NPC | posta | `eco_nereida1`, `eco_nereida2`, `eco_padron`, `padron_eco`, `charla_nereida_eco` |
+| `bruna` | NPC | posta | `eco_bruna1`, `eco_bruna2`, `eco_relevo`, `brida_eco`, `charla_bruna_eco` |
+| `cosme` | NPC | posta | `eco_cosme1`, `eco_cosme2`, `eco_cera`, `reina_eco`, `charla_cosme_eco` |

@@ -1957,6 +1957,18 @@ func posta_eco() -> void:
 	_punto("eco_beltran2", -2, 4)
 	_vecino("alda", 5, 2)
 	_vecino("beltran", -5, 2)
+	_casa_postal(-12, -11, PI, "archivo")
+	_casa_postal(12, -10, PI, "cera")
+	_casa_postal(13, 11, 0, "relevo")
+	_punto("eco_nereida1", -10, -5)
+	_punto("eco_nereida2", -2, 6)
+	_punto("eco_cosme1", 10, -4)
+	_punto("eco_cosme2", 5, -1)
+	_punto("eco_bruna1", 10, 8)
+	_punto("eco_bruna2", -6, 5)
+	_vecino("nereida", -10, -5)
+	_vecino("cosme", 10, -4)
+	_vecino("bruna", 10, 8)
 	zona_mision("posta_eco", "La Posta del Eco", 18)
 
 func carro_eco() -> void:
@@ -1979,3 +1991,132 @@ func torre_eco() -> void:
 	marca("matriz_eco", "matriz_eco", "herramientas", "Retirar la matriz", 0, 3, "Bajo la tinta hay dos nombres grabados con punta de compás.")
 	manada("eco_guardias", ["copista_hueco"], 2, 0, 8, 4)
 	zona_mision("torre_eco", "La Torre del Copista", 18)
+
+# Talleres de la posta. Frente abierto hacia el camino y dos bancos de oficio.
+func _casa_postal(dx: float, dz: float, rumbo: float, oficio: String) -> void:
+	var casa := Node3D.new()
+	for lado: float in [-1.0, 1.0]:
+		casa.add_child(kit.block(Vector3(0.22, 3.2, 4.8), "madera_tabla", Vector3(lado*3, 1.4, 0)), true)
+		casa.add_child(kit.block(Vector3(1.1, 0.9, 3.5), "madera_viga", Vector3(lado*2, 0.43, 0)), true)
+		for i in 4:
+			var pos := Vector3(lado*2, 1.1, i*0.8-1.2)
+			match oficio:
+				"archivo":
+					for j in 3:
+						casa.add_child(kit.box(Vector3(0.7, 0.1, 0.48), "tela", pos + Vector3.UP*j*0.14), true)
+				"cera":
+					casa.add_child(kit.box(Vector3(0.31, 0.36+i*0.15, 0.31), "bronce", pos + Vector3.UP*i*0.075), true)
+				"relevo":
+					casa.add_child(kit.box(Vector3(0.19, 1.5, 0.12), "cuero", pos + Vector3.UP*0.56), true)
+	casa.add_child(kit.block(Vector3(6, 3.1, 0.21), "madera_tabla", Vector3(0, 1.4, 2.4)), true)
+	casa.add_child(kit.gable(7, 5.8, 1.7, "paja", Vector3(0, 3, 0)), true)
+	var at := _en(dx, dz)
+	kit.add(root, casa, at.x, at.y, rumbo - giro, 0, oficio)
+	_sin_pasto(dx, dz, 4)
+
+func _viga_eco(dx: float, dz: float, y: float, ancho: float, alto: float, largo: float, mat := "madera_viga") -> void:
+	var at := _en(dx, dz)
+	var pieza := kit.block(Vector3(ancho, alto, largo), mat, Vector3(0, y, 0))
+	kit.add(root, pieza, at.x, at.y, -giro, y, "VigaPostal")
+
+func archivo_eco() -> void:
+	giro = 0.0
+	_casa_postal(-6, -7, PI, "archivo")
+	_casa_postal(6, -7, PI, "archivo")
+	for i in 5:
+		_viga_eco(-10, 2+i*1.7, 1, 1.2, 2, 1.2, "madera_tabla")
+	inscripcion("tabla", 3, -2, "Inventario", "Estante primero, los que esperan. Segundo, los que ya partieron. Al caer el sol hay que cambiar las cartas de estante.")
+	manada("eco_lechuza_actas", ["lechuza_actas"], 1, -6, 6, 3)
+	manada("eco_polilla_margen", ["polilla_margen"], 1, 5, 5, 3)
+	manada("eco_escribano_ciego", ["escribano_ciego"], 1, 9, -1, 3)
+	cofre(premio(3), -2, -2)
+	zona_mision("archivo_eco", "Archivo de las Ausencias", 17)
+
+func prensa_eco() -> void:
+	giro = 0.0
+	for xpr in [-6, 0, 6]:
+		for lado in [-1, 1]:
+			_viga_eco(xpr+lado*1.5, -5, 2, 0.34, 4, 0.42)
+		_viga_eco(xpr, -5, 3.9, 3.6, 0.4, 0.5)
+		_viga_eco(xpr, -5, 2.8, 0.25, 2, 0.25, "hierro")
+		_viga_eco(xpr, -5, 1.8, 2.5, 0.25, 1.7, "hierro")
+		_viga_eco(xpr, -5, 0.5, 2.7, 1, 1.8, "piedra_rustica")
+	inscripcion("tabla", 3, -2, "Parte del aprendiz", "La cizalla corta dos hojas aunque le dé una. Guardé la segunda. Esta mañana tenía mi firma.")
+	manada("eco_cizalla_andante", ["cizalla_andante"], 1, -6, 6, 3)
+	manada("eco_tintero_errante", ["tintero_errante"], 1, 5, 5, 3)
+	manada("eco_mordaza_tipo", ["mordaza_tipo"], 1, 9, -1, 3)
+	cofre(premio(3), -2, -2)
+	zona_mision("prensa_eco", "Imprenta de las Hojas", 17)
+
+func apiario_eco() -> void:
+	giro = 0.0
+	for i in 9:
+		var col := (i%3-1)*5
+		var fila := -4-floori(i/3.0)*3
+		_viga_eco(col, fila, 0.7, 1.6, 1.4, 1.4, "madera_tabla")
+		_viga_eco(col, fila, 1.46, 1.9, 0.16, 1.65, "bronce")
+		_viga_eco(col, fila+0.71, 0.75, 0.8, 0.12, 0.12, "hierro")
+	marca("reina_eco", "reina_eco", "herramientas", "Abrir la caja", 0, -2, "Una abeja con la corona de cera se posa en tu puño y parte hacia la posta.")
+	inscripcion("tabla", 3, -2, "Dedales de Cosme", "Romero para volver. Brezo para esperar. Si el dedal viene lleno de cera, abrí la caja antes de que anochezca.")
+	manada("eco_avispon_cera", ["avispon_cera"], 1, -6, 6, 3)
+	manada("eco_panalero", ["panalero"], 2, 5, 5, 3)
+	manada("eco_babosa_miel", ["babosa_miel"], 1, 9, -1, 3)
+	cofre(premio(3), -2, -2)
+	zona_mision("apiario_eco", "Colmenas del Lacre", 17)
+
+func corral_eco() -> void:
+	giro = 0.0
+	for i in 7:
+		_viga_eco(-9+3*i, -6, 0.8, 0.19, 1.6, 0.19)
+	for h in [0.6, 1.2]:
+		_viga_eco(0, -6, h, 18, 0.15, 0.15)
+	pon("establo", -10, 1, PI*0.5)
+	marca("brida_eco", "brida_eco", "herramientas", "Soltar la brida", 0, -5, "El poste tiene marcas de dientes. A lo lejos relinchan dos yeguas.")
+	inscripcion("tabla", 3, -2, "Postillones", "Si escuchás dos timbres, cambiá la yunta. Si escuchás tres, cortá las riendas y corré.")
+	manada("eco_ciervo_timbres", ["ciervo_timbres"], 2, -6, 6, 3)
+	manada("eco_liebre_plica", ["liebre_plica"], 1, 5, 5, 3)
+	manada("eco_galgo_hilo", ["galgo_hilo"], 1, 9, -1, 3)
+	cofre(premio(3), -2, -2)
+	zona_mision("corral_eco", "Corral de las Bridas", 17)
+
+func duelo_eco() -> void:
+	giro = 0.0
+	for lado in [-1, 1]:
+		for i in 5:
+			pon("tumba_a", lado*5, -9+i*2.4)
+			pon("farol", lado*6, -9+i*2.4)
+	pon("estatua_llorona", 0, -9)
+	inscripcion("tabla", 3, -2, "Sin destinatario", "Acá descansa lo que no nos animamos a decir. Si una carta echa raíces, dejala.")
+	manada("eco_corneja_luto", ["corneja_luto"], 1, -6, 6, 3)
+	manada("eco_velon_duelo", ["velon_duelo"], 1, 5, 5, 3)
+	manada("eco_sepulturero_sobres", ["sepulturero_sobres"], 1, 9, -1, 3)
+	cofre(premio(3), -2, -2)
+	zona_mision("duelo_eco", "Camposanto de Cartas", 17)
+
+func relevo_eco() -> void:
+	giro = 0.0
+	for lado in [-1, 1]:
+		_viga_eco(lado*4, -5, 3, 1, 6, 1, "piedra_rustica")
+		_viga_eco(lado*2, -5, 4.7, 0.5, 1.9, 0.5, "bronce")
+	_viga_eco(0, -5, 5.8, 10, 0.65, 1.4)
+	pon("carro", 9, -4, 0.6)
+	inscripcion("tabla", 3, -2, "Turno de noche", "Tres golpes cortos y una pausa. Si el grillo contesta desde adentro del buzón, no abras la portezuela.")
+	manada("eco_rueda_relevo", ["rueda_relevo"], 1, -6, 6, 3)
+	manada("eco_caracol_buzon", ["caracol_buzon"], 1, 5, 5, 3)
+	manada("eco_grillo_clave", ["grillo_clave"], 1, 9, -1, 3)
+	cofre(premio(3), -2, -2)
+	zona_mision("relevo_eco", "Pórtico del Silbato", 17)
+
+func tribunal_eco() -> void:
+	giro = 0.0
+	for i in 7:
+		_viga_eco(-9+i*3, -8, 2.6, 0.7, 5.2, 0.7, "piedra_rustica")
+	_viga_eco(0, -8, 5.3, 20, 0.7, 1.1, "piedra_rustica")
+	_viga_eco(0, -5, 0.55, 7, 1.1, 1.7)
+	_viga_eco(0, -5, 1.16, 1.6, 0.12, 0.92, "tela")
+	marca("padron_eco", "padron_eco", "herramientas", "Cerrar el padrón", 0, -3, "Al pasar la aguja, la última firma se borra. Queda el olor de dos cuadernos recién abiertos.")
+	inscripcion("tabla", 3, -2, "Edicto final", "Toda carta sin respuesta genera otra carta. Para anular la deuda hay que coser el último folio al primero.")
+	manada("eco_notario_final", ["notario_final"], 1, -6, 6, 3)
+	manada("eco_sello_real", ["sello_real"], 1, 5, 5, 3)
+	cofre(premio(3), -2, -2)
+	zona_mision("tribunal_eco", "Tribunal del Porte", 17)

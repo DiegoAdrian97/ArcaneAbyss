@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"valle"
+dialogue = &"dlg_bruna"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 6, "point": "eco_bruna1"}, {"anim": "idle", "hour": 13, "point": "eco_bruna2"}, {"anim": "idle", "hour": 20, "point": "eco_bruna1"}])
+greetings = {1: ["Si un caballo llega solo, primero se lo riega. Después se pregunta."]}
+aspecto = {
+&"barba": &"",
+&"canas": 0.8,
+&"cara": &"eufemia",
+&"color": &"gris",
+&"pelo": &"pelo_corona",
+&"sombrero": false
+}
+id = &"bruna"
+display_name = "Bruna la postillona"

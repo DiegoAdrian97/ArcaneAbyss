@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Cosme", "text": "No te saques las abejas de la manga. Deciles adónde vas.", "options": [{"text": "Ya está hecho.", "next": "fin", "conditions": [{"type": "quest_step", "id": "eco_cera", "value": "volver"}], "effects": []}, {"text": "¿Qué puedo hacer?", "next": "pide", "conditions": [{"type": "can_start", "id": "eco_cera"}], "effects": []}, {"text": "¿Cómo llegaste a esto?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Cosme", "text": "A falta de palomas, entrené a mis abejas para repartir recados. Mi mujer, que vive a dos cerros de acá, me contestaba con un dedal de miel. Hace tres días volvió el dedal lleno de lacre.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "eco_cera"}], "effects": []}, {"text": "Entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Cosme", "text": "Los panaleros encerraron a la reina en una caja de sellar, al sudeste de la torre. Sacá a los dos de en medio y levantá la tapa. Ella sabe volver.", "options": [{"text": "Voy en camino.", "next": "", "conditions": [{"type": "can_start", "id": "eco_cera"}], "effects": [{"type": "quest_start", "id": "eco_cera"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Cosme", "text": "¡Mirá la manga! Me trajo un dedal. Dos flores de romero adentro. Quiere que vuelva para la cena.", "options": [{"text": "Nos vemos en la posta.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_cosme_eco", "value": "interact"}]}]}])
+id = &"dlg_cosme"
+display_name = "Cosme"

@@ -56,6 +56,13 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "posta_eco", "x": -3000, "z": -1870, "b": "valle", "r": 20, "y": 24.3},
 	{"t": "carro_eco", "x": -2880, "z": -1870, "b": "valle", "r": 18, "y": 18.6},
 	{"t": "torre_eco", "x": -2940, "z": -1970, "b": "valle", "r": 18, "y": 27.0},
+	{"t": "archivo_eco", "x": -3032, "z": -2010, "b": "valle", "r": 17, "y": 29.2},
+	{"t": "prensa_eco", "x": -3032, "z": -1945, "b": "valle", "r": 17, "y": 26.9},
+	{"t": "apiario_eco", "x": -2856, "z": -1945, "b": "valle", "r": 17, "y": 21.8},
+	{"t": "corral_eco", "x": -3032, "z": -1819, "b": "valle", "r": 17, "y": 29.1},
+	{"t": "duelo_eco", "x": -2944, "z": -1819, "b": "valle", "r": 17, "y": 22.7},
+	{"t": "relevo_eco", "x": -2856, "z": -1819, "b": "valle", "r": 17, "y": 17.2},
+	{"t": "tribunal_eco", "x": -2856, "z": -2010, "b": "valle", "r": 17, "y": 27.8},
 ]
 
 static var _datos: MundoData

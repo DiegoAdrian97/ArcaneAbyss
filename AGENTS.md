@@ -19,6 +19,7 @@ Rige desde ahora para toda zona nueva o ampliada. Referencia de tamaño: La Cost
 - 5 NPC con diálogo.
 - 5 misiones: una cadena principal más secundarias.
 - 20 enemigos nuevos, cada uno con modelo o escena propia. No reutilices modelos existentes.
+- En cada rework, incluidos los de ampliación, diseñá habilidades y ataques nuevos para cada enemigo. No recicles ataques o habilidades existentes ni los repitas entre especies. Darles otro nombre o variar solo sus estadísticas no alcanza.
 - Construcciones e historia propias de la zona.
 
 Una zona que no llega al mínimo no pasa a "Hechas". Para ampliar una zona tuya que ya está en "Hechas", reservala igual en "En curso" (regla 2); su fila de "Hechas" queda como está hasta que termines.

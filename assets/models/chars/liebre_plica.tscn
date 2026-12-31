@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/eco/cuerpo_eco.gd" id="1"]
+
+[node name="liebre_plica" type="Node3D"]
+script = ExtResource("1")
+especie = &"liebre_plica"
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.92, -0.45)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.63, 0)

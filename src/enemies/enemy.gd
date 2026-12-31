@@ -7,6 +7,7 @@ signal state_changed(state: StringName)
 
 const TURBAL := preload("res://src/enemies/turbal_attacks.gd")
 const VIDRIERA := preload("res://src/enemies/vidriera_attacks.gd")
+const POSTAL := preload("res://src/enemies/eco/ataques_postales.gd")
 const CALCINADA := preload("res://src/enemies/calcinada_attacks.gd")
 const HELD := 0.15 ## Lo que camina un enemigo mientras la gravedad lo tiene agarrado.
 const STATES: Array[StringName] = [&"aparicion", &"patrulla", &"alerta", &"persecucion", &"ataque", &"recuperacion", &"retirada", &"aturdido", &"muerte"]
@@ -873,6 +874,8 @@ func _make_telegraph(a: Dictionary, col: Color, w: float) -> Telegraph:
 			return TURBAL.telegraph(self, a, to, col, w)
 		&"vidriera":
 			return VIDRIERA.telegraph(self, a, to, col, w)
+		&"postal":
+			return POSTAL.telegraph(self, a, to, col, w)
 		&"calcinada":
 			return CALCINADA.telegraph(self, a, to, col, w)
 		&"arc":

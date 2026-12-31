@@ -279,7 +279,7 @@ func test_costra_negra() -> void:
 func _hallados(s: Node, barrio: String) -> Dictionary:
 	var found := {}
 	var sectors: Dictionary[Vector2i, bool] = {}
-	var barrios := {"eco": ["posta_eco", "carro_eco", "torre_eco"],
+	var barrios := {"eco": ["posta_eco", "carro_eco", "torre_eco", "archivo_eco", "prensa_eco", "apiario_eco", "corral_eco", "duelo_eco", "relevo_eco", "tribunal_eco"],
 		"turbal": ["aldea_turberos", "cortaderos_turba", "relicario_turba", "nido_cirios", "pozo_vejigas", "zanja_anguilas", "juncal_tejedores"],
 		"vidriera": ["aldea_vidrieros", "horno_sol", "osario_cantor", "aguja_cantora", "taller_hundido", "caravana_enterrada"],
 		"costra": ["aldea_fundidores", "patio_moldes", "yunque_mayor", "colada_vieja", "fuelles_muertos", "cenizal_hondo", "escorial", "chimeneas_hollin", "boca_durmiente"]}
@@ -323,7 +323,8 @@ func _vecinos_y_misiones(found: Dictionary, vecinos: Array, misiones: Array) -> 
 func test_posta_eco() -> void:
 	var s := _armar(-3000, -1870)
 	var found := _hallados(s, "eco")
-	for id: StringName in [&"rastreador_lacre", &"copista_hueco"]:
+	for id: StringName in [&"rastreador_lacre", &"copista_hueco", &"lechuza_actas", &"polilla_margen", &"escribano_ciego", &"cizalla_andante", &"tintero_errante", &"mordaza_tipo", &"avispon_cera", &"panalero", &"babosa_miel", &"ciervo_timbres", &"liebre_plica", &"galgo_hilo", &"corneja_luto", &"velon_duelo", &"sepulturero_sobres", &"rueda_relevo", &"caracol_buzon", &"grillo_clave", &"notario_final", &"sello_real"]:
 		ok(found.has(id) and Database.get_def(&"enemy", id) != null, "falta %s" % id)
-	_vecinos_y_misiones(found, ["alda", "beltran"], [&"eco_sacos", &"eco_prensa"])
+	_vecinos_y_misiones(found, ["alda", "beltran", "nereida", "cosme", "bruna"],
+		[&"eco_sacos", &"eco_prensa", &"eco_padron", &"eco_cera", &"eco_relevo"])
 	s.free()

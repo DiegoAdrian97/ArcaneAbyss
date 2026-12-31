@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Bruna", "text": "Si un caballo llega solo, primero se lo riega. Después se pregunta.", "options": [{"text": "Ya está hecho.", "next": "fin", "conditions": [{"type": "quest_step", "id": "eco_relevo", "value": "volver"}], "effects": []}, {"text": "¿Qué puedo hacer?", "next": "pide", "conditions": [{"type": "can_start", "id": "eco_relevo"}], "effects": []}, {"text": "¿Cómo llegaste a esto?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Bruna", "text": "Una noche perdí la diligencia en el barro. Corté las riendas para salvar a las yeguas. Una volvió con la brida de mi padre entre los dientes. Él llevaba veinte años muerto.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "eco_relevo"}], "effects": []}, {"text": "Entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Bruna", "text": "Al suroeste los ciervos llaman con los timbres de la diligencia. Apartá a dos y desatá la brida que dejé en el poste. Quiero que mis yeguas oigan mi silbato.", "options": [{"text": "Voy en camino.", "next": "", "conditions": [{"type": "can_start", "id": "eco_relevo"}], "effects": [{"type": "quest_start", "id": "eco_relevo"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Bruna", "text": "Una oreja para atrás y otra para adelante. Así me escuchaban de potrancas. Ya me reconocen.", "options": [{"text": "Nos vemos en la posta.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_bruna_eco", "value": "interact"}]}]}])
+id = &"dlg_bruna"
+display_name = "Bruna"
