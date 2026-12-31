@@ -4,12 +4,22 @@ Una zona por vez: misiones, vecinos, construcciones, historia y criaturas nuevas
 
 Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 / 8192` (x, z en metros del mundo). Los contornos exactos, en mundo y en píxeles, están en `zonas.json`.
 
+## En curso
+
+Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del repo).
+
+| zona | región | sector (x, z) | quién | desde (hora de Argentina) |
+|---|---|---|---|---|
+| Villa Callada | Cumbres Eternas | a completar por la tarea de la zona 4 | Claude | 2026-12-30 23:42 |
+
+## Hechas
+
 | zona | región | fecha | commit | contorno (px, caja) |
 |---|---|---|---|---|
 | Aldea de barqueros | Pantano de las Almas | 2026-12-31 | 8d6c76d | sector x −2048…−1792, z 256…512 → px 273…307, 478…512 (ya marcada en `mapa-base.png`) |
 | El Turbal Hondo | Pantano de las Almas | 2026-12-31 | fc79b48 | sector x −2048…−1792, z 1792…2048 → contorno orgánico px 269…309, 680…720 |
 | La Vidriera del Espejismo | Desierto de Cristal | 2026-12-31 | 7d944eb | sector x 1792…2048, z 1792…2048 → contorno orgánico px 784…823, 680…717 |
-| La Costra Negra | Tierras Calcinadas | 2026-12-31 | ver historial de este archivo | sector x 2560…2816, z −1536…−1280 → contorno orgánico px 886…921, 237…275 |
+| La Costra Negra | Tierras Calcinadas | 2026-12-31 | bb13614 | sector x 2560…2816, z −1536…−1280 → contorno orgánico px 886…921, 237…275 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
