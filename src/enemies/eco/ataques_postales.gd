@@ -58,7 +58,7 @@ static func telegraph(e: Enemy, a: Dictionary, to: Vector3, col: Color, w: float
 		&"clave": return Telegraph.spawn(e, &"line", base, dir, reach, 8.6, col, w)
 		&"lectura": return Telegraph.spawn(e, &"line", at + dir * 2.0 - lado * 3.2, lado, 6.4, 1.6, col, w)
 		&"plica": return Telegraph.spawn(e, &"line", at - lado * 2.6, lado, 5.2, 3.6, col, w)
-		&"fecha": return Telegraph.spawn(e, &"line", at - lado * 3.0, lado, 6.0, 4.5, col, w)
+		&"fecha": return Telegraph.spawn(e, &"line", at - lado * 3.0 - dir * 0.5, lado, 6.0, 4.5, col, w)
 		&"tachado": return Telegraph.spawn(e, &"circle", at, dir, 4.2, 0.0, col, w)
 		&"celdas": return Telegraph.spawn(e, &"cone", base, dir, 6.4, 56.0, col, w)
 		&"margen": return Telegraph.spawn(e, &"line", at - dir * 2.0, dir, 4.0, 4.0, col, w)
@@ -81,7 +81,7 @@ static func telegraph(e: Enemy, a: Dictionary, to: Vector3, col: Color, w: float
 		&"llamador": return Telegraph.spawn(e, &"circle", base + dir * 2.0, dir, 0.9, 0.0, col, w)
 		&"garras": return Telegraph.spawn(e, &"circle", base + dir * 2.8, dir, 0.8, 0.0, col, w)
 		&"sobresalto": return Telegraph.spawn(e, &"circle", base, dir, 1.6, 0.0, col, w)
-		&"mastica": return Telegraph.spawn(e, &"line", base + dir * 0.5, dir, 2.6, 2.6, col, w)
+		&"mastica": return Telegraph.spawn(e, &"line", base + dir * 0.5, dir, reach - 0.5, 2.6, col, w)
 		&"pliego": return Telegraph.spawn(e, &"circle", base, dir, reach, 0.0, col, w)
 		&"alveolo": return Telegraph.spawn(e, &"circle", base + dir * 2.2, dir, 2.1, 0.0, col, w)
 		&"borde": return Telegraph.spawn(e, &"line", base + dir * 0.4, dir, 3.0, 3.6, col, w)
@@ -257,7 +257,7 @@ static func _plica(e: Enemy, a: Dictionary, at: Vector3, dir: Vector3) -> void:
 ## Mordaza: arma seis tipos a la vista, uno por uno, y como imprime al revés el último que puso es el primero que cae.
 static func _fecha(e: Enemy, a: Dictionary, at: Vector3, dir: Vector3) -> void:
 	for k in 6:
-		var tipo := at + C._lado(dir) * 2.05 * (k % 3 - 1) + dir * (1.15 - 2.3 * (k / 3))
+		var tipo := at + C._lado(dir) * 2.05 * (k % 3 - 1) + dir * (0.65 - 2.3 * (k / 3))
 		V._later(e, 0.14 * k, func() -> void: _trazo(e, a, tipo - dir * 1.05, tipo + dir * 1.05, 1.9, 1.95 - 0.36 * k, 0.8))
 
 ## Notario: tacha cuatro veces tu renglón, cada vez desde otra hoja del padrón, y donde termina cada tachadura despierta un nombre.
@@ -391,7 +391,7 @@ static func _de_cerca(e: Enemy, a: Dictionary, at: Vector3, dir: Vector3) -> voi
 		&"mastica": # muerde con las muelas de un lado, con las del otro, y después con todas
 			for k in 3:
 				var corre: Vector3 = lado * [-0.7, 0.7, 0.0][k]
-				_trazo(e, a, base + dir * 0.5 + corre, base + dir * 3.1 + corre, 1.2 if k < 2 else 2.4, 0.05 + 0.3 * k, 0.45 + 0.15 * k)
+				_trazo(e, a, base + dir * 0.5 + corre, base + dir * reach + corre, 1.2 if k < 2 else 2.4, 0.05 + 0.3 * k, 0.45 + 0.15 * k)
 		&"pliego": # da vuelta la hoja: media vuelta de un lado, y la otra mitad cuando la pasa
 			for k in 2:
 				_tajada(e, a, base, lado * (1.0 - 2.0 * k), reach, 176.0, 0.08 + 0.55 * k, 0.8)

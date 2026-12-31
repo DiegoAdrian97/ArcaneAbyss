@@ -319,7 +319,7 @@ Sueltos en el Valle: `liebre_plica`, `polilla_margen`, `rastreador_lacre`, `tint
 | ID | Tipo | (x,z) | Uso |
 |---|---|---|---|
 | `ht_huerta` | zona | (-88,3968) | La Huerta del Trueno · las casas, el embudo, el vivero, la mesa de las seis |
-| `ht_mesa1` … `ht_mesa5` `ht_pozo` `ht_cerezo` `ht_embudo` | puntos | huerta | merienda y paseos |
+| `ht_mesa1` `ht_mesa2` `ht_mesa3` `ht_mesa4` `ht_mesa5` `ht_pozo` `ht_cerezo` `ht_embudo` | puntos | huerta | merienda y paseos |
 | `tula` | vecino | huerta | `ht_tula1`, `ht_tula2` · da `ht_brote` · `charla_ht_tula`, `charla_ht_merienda` |
 | `siro` | vecino | huerta | `ht_siro1`, `ht_siro2` · da `ht_cable` · `charla_ht_siro` |
 | `cora` | vecino | huerta | `ht_cora1`, `ht_cora2` · da `ht_techo` · `charla_ht_cora` |
@@ -375,7 +375,7 @@ Veinte criaturas con cuerpo propio (`src/enemies/pozo/azofar.gd`) y golpes `minu
 | `pm_ceca` / `pm_cuno` | zona / interact ×4 | (3796,1236) | Ceca de Arena, `pm_pesos`; `lagarto_clepsidra`, `moneda_ultima` |
 | `pm_pozo` / `pm_panuelo` | zona / interact ×3 | (3712,1152) | El Pozo de los Minutos: cinco casas, el brocal y la sombra de todos; `pm_asa` |
 | `mora` `yago` `elisa` `maite` `anibal` | NPC | `pm_pozo` | dan `pm_asa`, `pm_pesos`, `pm_instante`, `pm_grifo`, `pm_soplo`; Elisa reconoce el cuño en `pm_pesos` (`charla_pm_cuno`); Mora, Yago y Maite regalan una hora en `pm_instante` (`charla_pm_hora`, marcas `pm_hora_mora`, `pm_hora_yago`, `pm_hora_maite`) |
-| `pm_mora1…3` `pm_yago1…3` `pm_elisa1…3` `pm_maite1…3` `pm_anibal1…3` `pm_mesa1…5` `pm_olla` `pm_sombra` | spot de rutina | `pm_pozo` | |
+| `pm_mora1` `pm_mora2` `pm_mora3` `pm_yago1` `pm_yago2` `pm_yago3` `pm_elisa1` `pm_elisa2` `pm_elisa3` `pm_maite1` `pm_maite2` `pm_maite3` `pm_anibal1` `pm_anibal2` `pm_anibal3` `pm_mesa1` `pm_mesa2` `pm_mesa3` `pm_mesa4` `pm_mesa5` `pm_olla` `pm_sombra` | spot de rutina | `pm_pozo` | |
 
 ## El Mirador de las Lentes (Cordillera de Cristal)
 Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 1280…1792, z 256…768. Veinte criaturas con cuerpo de vidrio armado en código, uno por especie con su andar y sus gestos (`src/enemies/lentes/talla.gd`, sobre el de la Costra) y golpes `lente` (`destellos.gd`): cada ataque lleva su `fx` propio, una función distinta por golpe (cortes, focos, rayos, cortinas, copias). Flag final `lente_tapada`.
