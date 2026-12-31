@@ -40,6 +40,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
+| La Aduana del Olvido | Dimensión del Vacío | (21, 26), (22, 26), (21, 27), (22, 27) x 1280…1792, z 3328…3840 | Codex | 2026-12-31 00:44 |
 | El Mirador de las Lentes | Cordillera de Cristal | (21, 14), (22, 14), (21, 15), (22, 15): x 1280…1792, z 256…768 | Claude | 2026-12-31 00:27 |
 
 ## Hechas
