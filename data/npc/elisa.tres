@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"desierto_cristal"
 dialogue = &"dlg_elisa"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "pm_elisa1"}, {"anim": "idle", "hour": 10, "point": "pm_elisa2"}, {"anim": "idle", "hour": 16, "point": "pm_elisa1"}, {"anim": "idle", "hour": 22, "point": "pm_elisa2"}])
-greetings = {1: ["No te pongas delante del reloj. Cuando da la hora sale el rey y exige reverencias."], "extra": [{"conditions": [{"type": "flag", "id": "pm_minutos_devueltos", "value": true}], "lines": ["Yago se pasó su minuto entero abrazado a su padre."]}, {"conditions": [{"type": "flag", "id": "pm_pozo_libre", "value": true}], "lines": ["Mora llenó tres cántaros y sigue siendo la misma hora."]}]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "pm_elisa1"}, {"anim": "idle", "hour": 10, "point": "pm_elisa2"}, {"anim": "sit", "hour": 13, "point": "pm_mesa3"}, {"anim": "work", "hour": 16, "point": "pm_elisa1"}, {"anim": "idle", "hour": 19, "point": "pm_elisa3"}, {"anim": "idle", "hour": 22, "point": "pm_elisa2"}])
+greetings = {
+1: ["No te pongas delante del reloj. Cuando da la hora sale el rey y exige reverencias.", "Una letra mal grabada se corrige. Una cara, no."],
+50: ["Te hice una ficha con tu perfil. No vale nada, pero saliste bien."],
+"extra": [{"conditions": [{"type": "flag", "id": "rey_depuesto", "value": true}], "lines": ["Hoy dio las doce y nadie se agachó."]}, {"conditions": [{"type": "flag", "id": "pm_minutos_devueltos", "value": true}], "lines": ["Yago se pasó su minuto entero abrazado a su padre."]}, {"conditions": [{"type": "flag", "id": "pm_pozo_libre", "value": true}], "lines": ["Mora llenó tres cántaros y sigue siendo la misma hora."]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.8,

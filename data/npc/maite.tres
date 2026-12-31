@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"desierto_cristal"
 dialogue = &"dlg_maite"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "pm_maite1"}, {"anim": "idle", "hour": 10, "point": "pm_maite2"}, {"anim": "idle", "hour": 16, "point": "pm_maite1"}, {"anim": "idle", "hour": 22, "point": "pm_maite2"}])
-greetings = {1: ["Si el barro hace ruido cuando bebe es porque estaba muy solo."]}
+routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "pm_maite2"}, {"anim": "work", "hour": 8, "point": "pm_maite1"}, {"anim": "sit", "hour": 13, "point": "pm_mesa4"}, {"anim": "work", "hour": 15, "point": "pm_maite1"}, {"anim": "idle", "hour": 18, "point": "pm_maite3"}, {"anim": "sit", "hour": 21, "point": "pm_mesa4"}])
+greetings = {
+1: ["Si el barro hace ruido cuando bebe es porque estaba muy solo.", "No vendo de a uno. Después se quejan de noche."],
+50: ["Sentate. La otra jarra está servida."],
+"extra": [{"conditions": [{"type": "flag", "id": "rey_depuesto", "value": true}], "lines": ["Vendí un jarro solo. Me miró raro, pero se fue contento.", "El horno tarda lo que tarda. Qué descanso."]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.0,

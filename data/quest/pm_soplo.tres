@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="pm_soplo_llegar"]
 script = ExtResource("2_paso")
 id = &"llegar"
-text = "Buscá el lugar llamado Calle de los Toldos"
+text = "Buscá la Calle de los Toldos"
 type = &"reach"
 target = &"pm_toldos"
 marker = &"pm_toldos"
@@ -14,9 +14,28 @@ marker = &"pm_toldos"
 [sub_resource type="Resource" id="pm_soplo_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Abanico sediento»"
+text = "Rompé los abanicos que se roban el aire"
 type = &"kill"
 target = &"abanico_sed"
+count = 2
+marker = &"pm_toldos"
+
+[sub_resource type="Resource" id="pm_soplo_tensar"]
+script = ExtResource("2_paso")
+id = &"tensar"
+text = "Tirá de las tres drizas"
+type = &"interact"
+target = &"pm_tensar"
+count = 3
+marker = &"pm_toldos"
+
+[sub_resource type="Resource" id="pm_soplo_cuerdas"]
+script = ExtResource("2_paso")
+id = &"cuerdas"
+text = "Pará a las cuerdas que bailan a destiempo"
+type = &"kill"
+target = &"cuerda_danza"
+count = 3
 marker = &"pm_toldos"
 
 [sub_resource type="Resource" id="pm_soplo_oficio"]
@@ -27,18 +46,18 @@ type = &"interact"
 target = &"accion_pm_soplo"
 marker = &"pm_toldos"
 
-[sub_resource type="Resource" id="pm_soplo_tensar"]
+[sub_resource type="Resource" id="pm_soplo_cancion"]
 script = ExtResource("2_paso")
-id = &"tensar"
-text = "Tensá los toldos"
-type = &"interact"
-target = &"pm_tensar"
-marker = &"pm_toldos"
+id = &"cancion"
+text = "Elegí con Aníbal qué tocar"
+type = &"choice"
+options = Array[Dictionary]([{"id": "lenta", "text": "La lenta, la de cuando eran chicos.", "effects": [], "rewards": {}}, {"id": "nueva", "text": "La nueva, que no escuchó nadie.", "effects": [], "rewards": {}}])
+marker = &"anibal"
 
 [sub_resource type="Resource" id="pm_soplo_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Aníbal"
+text = "Preguntale a Aníbal qué dijo su hermano"
 type = &"interact"
 target = &"charla_pm_anibal"
 marker = &"anibal"
@@ -49,9 +68,9 @@ act = 2
 giver = &"anibal"
 region = &"desierto_cristal"
 level = 35
-steps = Array[ExtResource("2_paso")]([SubResource("pm_soplo_llegar"), SubResource("pm_soplo_guardia"), SubResource("pm_soplo_oficio"), SubResource("pm_soplo_tensar"), SubResource("pm_soplo_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("pm_soplo_llegar"), SubResource("pm_soplo_guardia"), SubResource("pm_soplo_tensar"), SubResource("pm_soplo_cuerdas"), SubResource("pm_soplo_oficio"), SubResource("pm_soplo_cancion"), SubResource("pm_soplo_volver")])
 rewards = {"xp": 3950, "resources": {"oro": 329}}
 prerequisites = Array[StringName]([])
 id = &"pm_soplo"
 display_name = "Una canción a la sombra"
-description = "La calle del este tiene un abanico que roba el aire. Rompelo, afiná mi flauta y tensá los dos toldos para que el suelo vibre al tocar."
+description = "El hermano de Aníbal oye con las manos, y el hilo que los unía ya no alcanza. Si la calle entera vibra, el suelo puede hacer de hilo."

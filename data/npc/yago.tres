@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"desierto_cristal"
 dialogue = &"dlg_yago"
 scene_path = "res://assets/models/chars/aldeano.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "pm_yago1"}, {"anim": "idle", "hour": 10, "point": "pm_yago2"}, {"anim": "idle", "hour": 16, "point": "pm_yago1"}, {"anim": "idle", "hour": 22, "point": "pm_yago2"}])
-greetings = {1: ["Los días largos se venden mejor por la mañana."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "pm_yago1"}, {"anim": "idle", "hour": 11, "point": "pm_yago2"}, {"anim": "sit", "hour": 13, "point": "pm_mesa2"}, {"anim": "work", "hour": 15, "point": "pm_yago1"}, {"anim": "idle", "hour": 18, "point": "pm_yago3"}, {"anim": "sit", "hour": 21, "point": "pm_mesa2"}])
+greetings = {
+1: ["Los días largos se venden mejor por la mañana.", "No toques el plato, que después me falta un martes."],
+50: ["A vos no te cobro. Pero no lo digas fuerte."],
+"extra": [{"conditions": [{"type": "flag", "id": "rey_depuesto", "value": true}], "lines": ["¡Harina, sal, clavos! Todo con peso de verdad.", "Se me paró la romana. Me quedé un rato mirando, sin arreglarla."]}]
+}
 aspecto = {
 &"barba": &"barba_corta",
 &"canas": 0.2,

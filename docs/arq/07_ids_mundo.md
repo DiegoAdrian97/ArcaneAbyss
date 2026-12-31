@@ -359,28 +359,21 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 | `bn_adela1` `bn_adela2` `bn_leon1` `bn_leon2` `bn_luna1` `bn_luna2` `bn_mica1` `bn_mica2` `bn_nico1` `bn_nico2` `bn_mesa1` `bn_mesa2` `bn_mesa3` `bn_mesa4` `bn_mesa5` `bn_olla` `bn_pozo` `bn_tina` `bn_camino` | spot de rutina | `bn_aldea` | |
 
 ## El Pozo de los Minutos (Desierto de Cristal)
+Veinte criaturas con cuerpo propio (`src/enemies/pozo/azofar.gd`) y golpes `minutero` (`minutero.gd`): cada ataque lleva su `fx`, una manera distinta de mover las agujas. Flag final `rey_depuesto`; la elección deja `pm_minutos_devueltos` o `pm_pozo_libre`.
 
 | ID | Tipo | (x,z) | Uso |
 |---|---|---|---|
-| `pm_boca` | zona | (3628,1068) | Boca de la Siesta · baldista, torno_solar, avispa_aljibe |
-| `pm_medida` | interacción | Boca de la Siesta | Compará los nudos |
-| `pm_balanza` | zona | (3712,1068) | Plaza de las Pesas · pesador_ayer, escudilla_tiempo, polvo_azul |
-| `pm_reloj` | zona | (3796,1068) | Cámara del Instante · custodia_siesta, rey_instante, escriba_duna |
-| `pm_jarros` | zona | (3628,1152) | Alfar de los Grifos · iguana_jarro, alacran_grifo |
-| `pm_pozo` | zona | (3712,1152) | El Pozo de los Minutos ·  |
-| `mora` | vecino | El Pozo de los Minutos | `pm_mora1`, `pm_mora2`, `pm_asa`, `accion_pm_asa`, `charla_pm_mora` |
-| `yago` | vecino | El Pozo de los Minutos | `pm_yago1`, `pm_yago2`, `pm_pesos`, `accion_pm_pesos`, `charla_pm_yago` |
-| `elisa` | vecino | El Pozo de los Minutos | `pm_elisa1`, `pm_elisa2`, `pm_instante`, `accion_pm_instante`, `charla_pm_elisa` |
-| `maite` | vecino | El Pozo de los Minutos | `pm_maite1`, `pm_maite2`, `pm_grifo`, `accion_pm_grifo`, `charla_pm_maite` |
-| `anibal` | vecino | El Pozo de los Minutos | `pm_anibal1`, `pm_anibal2`, `pm_soplo`, `accion_pm_soplo`, `charla_pm_anibal` |
-| `pm_toldos` | zona | (3796,1152) | Calle de los Toldos · abanico_sed, cuerda_danza, toldo_plegado |
-| `pm_tensar` | interacción | Calle de los Toldos | Tirá de la driza |
-| `pm_lagar` | zona | (3628,1236) | Lagar de Piedra · uva_piedra, mirlo_ocre, acordeon_duna |
-| `pm_parra` | interacción | Lagar de Piedra | Dejá la jarra |
-| `pm_camino` | zona | (3712,1236) | Casa de las Leguas · alfombra_larga |
-| `pm_soga` | interacción | Casa de las Leguas | Recogé la cuerda |
-| `pm_ceca` | zona | (3796,1236) | Ceca de Arena · lagarto_clepsidra, moneda_ultima |
-| `pm_cuno` | interacción | Ceca de Arena | Retirá la moneda |
+| `pm_boca` / `accion_pm_asa` / `pm_medida` | zona / interact ×1 / ×2 | (3628,1068) | Boca de la Siesta, `pm_asa`: 3 `baldista`; además `torno_solar`, `avispa_aljibe` |
+| `pm_balanza` / `accion_pm_pesos` | zona / interact | (3712,1068) | Plaza de las Pesas, `pm_pesos`: 2 `pesador_ayer`; además `escudilla_tiempo`, `polvo_azul` |
+| `pm_reloj` / `pm_aguja` / `accion_pm_instante` | zona / interact ×3 / ×1 | (3796,1068) | Cámara del Instante, `pm_instante`: 2 `custodia_siesta`, 1 `rey_instante`; además `escriba_duna`, `polvo_azul` |
+| `pm_jarros` / `pm_jarro` / `accion_pm_grifo` | zona / interact ×3 / ×1 | (3628,1152) | Alfar de los Grifos, `pm_grifo`: 4 `iguana_jarro`; además `alacran_grifo` |
+| `pm_toldos` / `pm_tensar` / `accion_pm_soplo` | zona / interact ×3 / ×1 | (3796,1152) | Calle de los Toldos, `pm_soplo`: 2 `abanico_sed`, 3 `cuerda_danza`; además `toldo_plegado` |
+| `pm_lagar` / `pm_parra` | zona / interact | (3628,1236) | Lagar de Piedra, `pm_grifo`: 3 `mirlo_ocre`; además `uva_piedra`, `acordeon_duna` |
+| `pm_camino` / `pm_soga` | zona / interact | (3712,1236) | Casa de las Leguas, `pm_asa`; `alfombra_larga`, `escriba_duna` |
+| `pm_ceca` / `pm_cuno` | zona / interact ×4 | (3796,1236) | Ceca de Arena, `pm_pesos`; `lagarto_clepsidra`, `moneda_ultima` |
+| `pm_pozo` / `pm_panuelo` | zona / interact ×3 | (3712,1152) | El Pozo de los Minutos: cinco casas, el brocal y la sombra de todos; `pm_asa` |
+| `mora` `yago` `elisa` `maite` `anibal` | NPC | `pm_pozo` | dan `pm_asa`, `pm_pesos`, `pm_instante`, `pm_grifo`, `pm_soplo`; Elisa reconoce el cuño en `pm_pesos` (`charla_pm_cuno`); Mora, Yago y Maite regalan una hora en `pm_instante` (`charla_pm_hora`, marcas `pm_hora_mora`, `pm_hora_yago`, `pm_hora_maite`) |
+| `pm_mora1…3` `pm_yago1…3` `pm_elisa1…3` `pm_maite1…3` `pm_anibal1…3` `pm_mesa1…5` `pm_olla` `pm_sombra` | spot de rutina | `pm_pozo` | |
 
 ## El Mirador de las Lentes (Cordillera de Cristal)
 Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 1280…1792, z 256…768. Veinte criaturas con cuerpo de vidrio armado en código, uno por especie con su andar y sus gestos (`src/enemies/lentes/talla.gd`, sobre el de la Costra) y golpes `lente` (`destellos.gd`): cada ataque lleva su `fx` propio, una función distinta por golpe (cortes, focos, rayos, cortinas, copias). Flag final `lente_tapada`.

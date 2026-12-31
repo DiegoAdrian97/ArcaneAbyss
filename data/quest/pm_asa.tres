@@ -3,28 +3,30 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
+[sub_resource type="Resource" id="pm_asa_panuelos"]
+script = ExtResource("2_paso")
+id = &"panuelos"
+text = "Mirá los pañuelos de Mora que quedaron en la plaza"
+type = &"interact"
+target = &"pm_panuelo"
+count = 3
+marker = &"pm_pozo"
+
 [sub_resource type="Resource" id="pm_asa_soga"]
 script = ExtResource("2_paso")
 id = &"soga"
-text = "Pedí la cuerda de medir al sur"
+text = "Pedí la cuerda de medir en la Casa de las Leguas"
 type = &"interact"
 target = &"pm_soga"
 marker = &"pm_camino"
 
-[sub_resource type="Resource" id="pm_asa_llegar"]
-script = ExtResource("2_paso")
-id = &"llegar"
-text = "Buscá el lugar llamado Boca de la Siesta"
-type = &"reach"
-target = &"pm_boca"
-marker = &"pm_boca"
-
 [sub_resource type="Resource" id="pm_asa_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Baldista»"
+text = "Corré a los baldistas de la Boca de la Siesta"
 type = &"kill"
 target = &"baldista"
+count = 3
 marker = &"pm_boca"
 
 [sub_resource type="Resource" id="pm_asa_oficio"]
@@ -38,15 +40,16 @@ marker = &"pm_boca"
 [sub_resource type="Resource" id="pm_asa_medida"]
 script = ExtResource("2_paso")
 id = &"medida"
-text = "Medí la soga en el poste"
+text = "Compará los nudos del poste con los del brocal"
 type = &"interact"
 target = &"pm_medida"
+count = 2
 marker = &"pm_boca"
 
 [sub_resource type="Resource" id="pm_asa_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Mora"
+text = "Contale a Mora cuántos nudos faltan"
 type = &"interact"
 target = &"charla_pm_mora"
 marker = &"mora"
@@ -57,9 +60,9 @@ act = 2
 giver = &"mora"
 region = &"desierto_cristal"
 level = 31
-steps = Array[ExtResource("2_paso")]([SubResource("pm_asa_soga"), SubResource("pm_asa_llegar"), SubResource("pm_asa_guardia"), SubResource("pm_asa_oficio"), SubResource("pm_asa_medida"), SubResource("pm_asa_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("pm_asa_panuelos"), SubResource("pm_asa_soga"), SubResource("pm_asa_guardia"), SubResource("pm_asa_oficio"), SubResource("pm_asa_medida"), SubResource("pm_asa_volver")])
 rewards = {"xp": 3950, "resources": {"oro": 329}}
 prerequisites = Array[StringName]([])
 id = &"pm_asa"
 display_name = "Un minuto por balde"
-description = "Tomá la cuerda de medir de la casa del sur. Derrotá al baldista en la boca del noroeste, atá un pañuelo al asa y medí la soga."
+description = "Mora cumplió los mismos años nueve veces. Los pañuelos, la soga y los nudos dicen lo mismo: por cada balde que sube, a alguien le falta un minuto."

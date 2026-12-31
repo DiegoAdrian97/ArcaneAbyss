@@ -1,27 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/pozo/azofar.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/pozo/azofar.gd" id="1_cuerpo"]
 
 [node name="lagarto_clepsidra" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"lagarto_clepsidra"
-eje = 0.87
-periodo = 2.42
-engranes = Array[Dictionary]([
-{"padre":"volante", "pos":Vector3(0.000,-0.270,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.35, 0.008, 0.57, 8], "mat":"ala"},
-{"padre":"volante", "pos":Vector3(0.000,0.270,0.000), "rot":Vector3(180,0,0), "forma":"cono", "tam":[0.35, 0.008, 0.57, 8], "mat":"ala"},
-{"padre":"volante", "pos":Vector3(0.000,-0.270,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.21], "mat":"sol"},
-{"padre":"volante", "pos":Vector3(0.000,-0.180,-0.540), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.23], "mat":"cobre"},
-{"padre":"tic", "pos":Vector3(-0.410,-0.380,-0.260), "rot":Vector3(0,0,35), "forma":"prisma", "tam":[0.46, 0.22, 0.32], "mat":"barro"},
-{"padre":"tac", "pos":Vector3(0.410,-0.380,-0.260), "rot":Vector3(0,0,-35), "forma":"prisma", "tam":[0.46, 0.22, 0.32], "mat":"barro"},
-{"padre":"tic", "pos":Vector3(-0.410,-0.380,0.260), "rot":Vector3(0,0,35), "forma":"prisma", "tam":[0.46, 0.22, 0.32], "mat":"barro"},
-{"padre":"tac", "pos":Vector3(0.410,-0.380,0.260), "rot":Vector3(0,0,-35), "forma":"prisma", "tam":[0.46, 0.22, 0.32], "mat":"barro"},
-{"padre":"volante", "pos":Vector3(0.000,-0.270,0.750), "rot":Vector3(90,0,0), "forma":"cono", "tam":[0.19, 0.008, 1.1, 8], "mat":"oro"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 0.87, -0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 0.87, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)

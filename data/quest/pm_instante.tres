@@ -3,10 +3,19 @@
 [ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
 [ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
 
+[sub_resource type="Resource" id="pm_instante_horas"]
+script = ExtResource("2_paso")
+id = &"horas"
+text = "Pediles una hora a Mora, a Yago y a Maite"
+type = &"interact"
+target = &"charla_pm_hora"
+count = 3
+marker = &"pm_pozo"
+
 [sub_resource type="Resource" id="pm_instante_llegar"]
 script = ExtResource("2_paso")
 id = &"llegar"
-text = "Buscá el lugar llamado Cámara del Instante"
+text = "Subí a la Cámara del Instante"
 type = &"reach"
 target = &"pm_reloj"
 marker = &"pm_reloj"
@@ -14,15 +23,25 @@ marker = &"pm_reloj"
 [sub_resource type="Resource" id="pm_instante_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Custodia de la siesta»"
+text = "Vencé a las custodias de la siesta"
 type = &"kill"
 target = &"custodia_siesta"
+count = 2
+marker = &"pm_reloj"
+
+[sub_resource type="Resource" id="pm_instante_agujas"]
+script = ExtResource("2_paso")
+id = &"agujas"
+text = "Trabá las tres agujas con las horas regaladas"
+type = &"interact"
+target = &"pm_aguja"
+count = 3
 marker = &"pm_reloj"
 
 [sub_resource type="Resource" id="pm_instante_mando"]
 script = ExtResource("2_paso")
 id = &"mando"
-text = "Vencé a Rey de un instante"
+text = "Vencé al Rey de un instante"
 type = &"kill"
 target = &"rey_instante"
 marker = &"pm_reloj"
@@ -49,9 +68,9 @@ act = 2
 giver = &"elisa"
 region = &"desierto_cristal"
 level = 33
-steps = Array[ExtResource("2_paso")]([SubResource("pm_instante_llegar"), SubResource("pm_instante_guardia"), SubResource("pm_instante_mando"), SubResource("pm_instante_oficio"), SubResource("pm_instante_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("pm_instante_horas"), SubResource("pm_instante_llegar"), SubResource("pm_instante_guardia"), SubResource("pm_instante_agujas"), SubResource("pm_instante_mando"), SubResource("pm_instante_oficio"), SubResource("pm_instante_volver")])
 rewards = {"xp": 7900, "resources": {"oro": 329}, "flags": {"rey_depuesto": true}, "items": ["conjunto"]}
 prerequisites = Array[StringName]([&"pm_pesos"])
 id = &"pm_instante"
 display_name = "El dueño de la tarde"
-description = "En la cámara del noreste derrotá a la custodia y al rey. Sacá el cristal y traémelo sin darlo vuelta. Vas a tener que elegir qué hacemos con las horas."
+description = "El rey de la moneda vive de las horas que cobra. Elisa cree que tres horas regaladas alcanzan para trabarle el reloj."

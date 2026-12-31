@@ -1,27 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/enemies/pozo/azofar.gd" id="1"]
+[ext_resource type="Script" path="res://src/enemies/pozo/azofar.gd" id="1_cuerpo"]
 
 [node name="uva_piedra" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("1_cuerpo")
 especie = &"uva_piedra"
-eje = 1.14
-periodo = 2.21
-engranes = Array[Dictionary]([
-{"padre":"tic", "pos":Vector3(-0.060,-0.440,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"barro"},
-{"padre":"tac", "pos":Vector3(0.060,-0.440,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"barro"},
-{"padre":"tic", "pos":Vector3(-0.230,-0.100,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"barro"},
-{"padre":"tac", "pos":Vector3(0.230,-0.100,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"barro"},
-{"padre":"tic", "pos":Vector3(-0.400,0.240,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"barro"},
-{"padre":"tac", "pos":Vector3(0.400,0.240,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.26], "mat":"barro"},
-{"padre":"volante", "pos":Vector3(0.000,0.210,-0.310), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.28], "mat":"gota"},
-{"padre":"tic", "pos":Vector3(-0.290,0.660,0.000), "rot":Vector3(0,0,-26), "forma":"prisma", "tam":[0.56, 0.13, 0.44], "mat":"lona"},
-{"padre":"tac", "pos":Vector3(0.290,0.660,0.000), "rot":Vector3(0,0,26), "forma":"prisma", "tam":[0.56, 0.13, 0.44], "mat":"lona"}])
 metadata/cuerpo_nuevo = true
 metadata/cuerpo_regional = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
 [node name="boca_conjuro" type="Marker3D" parent="."]
-position = Vector3(0, 1.14, -0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, -0.5)
 
 [node name="centro" type="Marker3D" parent="."]
-position = Vector3(0, 1.14, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)

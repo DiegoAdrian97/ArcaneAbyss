@@ -7,8 +7,12 @@ script = ExtResource("1_npc")
 region = &"desierto_cristal"
 dialogue = &"dlg_mora"
 scene_path = "res://assets/models/chars/aldeana.tscn"
-routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "pm_mora1"}, {"anim": "idle", "hour": 10, "point": "pm_mora2"}, {"anim": "idle", "hour": 16, "point": "pm_mora1"}, {"anim": "idle", "hour": 22, "point": "pm_mora2"}])
-greetings = {1: ["No me pidas dos baldes. Hoy cumplo años y me quiero quedar hasta que termine el día."]}
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "pm_mora1"}, {"anim": "idle", "hour": 9, "point": "pm_mora2"}, {"anim": "sit", "hour": 13, "point": "pm_mesa1"}, {"anim": "work", "hour": 15, "point": "pm_mora1"}, {"anim": "idle", "hour": 19, "point": "pm_olla"}, {"anim": "sit", "hour": 21, "point": "pm_mora3"}])
+greetings = {
+1: ["No me pidas dos baldes. Hoy cumplo años y me quiero quedar hasta que termine el día.", "Si ves un pañuelo con una M, no lo levantes. Sirve para saber cuánto falta."],
+50: ["Te guardé una vela. De las nueve, es la que menos se apaga."],
+"extra": [{"conditions": [{"type": "flag", "id": "rey_depuesto", "value": true}], "lines": ["Treinta y uno y tres días. Los estoy contando en voz alta.", "Llevate dos baldes. Llevate tres, si te dan los brazos."]}]
+}
 aspecto = {
 &"barba": &"",
 &"canas": 0.35,

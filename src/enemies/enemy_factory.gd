@@ -63,6 +63,8 @@ const SIZES := {
 	"alfiletero_erizo": [0.52, 1.1], "bobina_mellada": [0.62, 1.36], "cordero_vaho": [0.38, 1.2], "costurero_flaco": [0.42, 1.75], "devanadora_madre": [0.55, 2.25], "esquila_larga": [0.4, 2.25], "estopa_blanda": [0.55, 1.05],
 	"golondrina_nudo": [0.5, 1.76], "huso_espiral": [0.45, 2.25], "lanzadera_rota": [0.5, 0.98], "lavandera_agua": [0.48, 1.8], "leva_de_molino": [0.55, 2.1], "manton_viuda": [0.6, 1.95], "mazo_tierno": [0.58, 1.45],
 	"ovillo_fatuo": [0.48, 1.3], "rata_jabon": [0.32, 0.75], "sabanon": [0.62, 2.05], "sapo_azulete": [0.58, 1.05], "sombrero_fieltro": [0.6, 1.2], "tijereta_lana": [0.45, 1.4],
+	"abanico_sed": [0.55, 2.2], "acordeon_duna": [0.5, 1.2], "alacran_grifo": [0.6, 1.4], "alfombra_larga": [0.5, 1.5], "avispa_aljibe": [0.45, 1.9], "baldista": [0.5, 2.1], "cuerda_danza": [0.45, 2.4], "custodia_siesta": [0.7, 2.5], "escriba_duna": [0.45, 2.1], "escudilla_tiempo": [0.5, 1.3],
+	"iguana_jarro": [0.6, 1.0], "lagarto_clepsidra": [0.5, 2.0], "mirlo_ocre": [0.45, 1.7], "moneda_ultima": [0.6, 2.2], "pesador_ayer": [0.6, 2.4], "polvo_azul": [0.55, 1.9], "rey_instante": [0.65, 2.3], "toldo_plegado": [0.6, 1.8], "torno_solar": [0.65, 1.9], "uva_piedra": [0.65, 1.9],
 }
 const TINTS := {&"pantano": Color(0.25, 0.6, 0.1), &"hielo": Color(0.35, 0.75, 1.0), &"vacio": Color(0.5, 0.1, 0.9)}
 

@@ -473,7 +473,7 @@ func test_pozo_de_los_minutos() -> void:
 		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "escena propia")
 		for ataque: Dictionary in ficha.attacks:
 			eq(ataque.shape, &"minutero", "habilidad propia")
-			maniobras[str(ataque.esfera)] = true
+			maniobras[ataque.fx] = true
 	eq(maniobras.size(), 40, "planes de ataque distintos")
 	_vecinos_y_misiones(found, ["mora", "yago", "elisa", "maite", "anibal"],
 		[&"pm_asa", &"pm_pesos", &"pm_instante", &"pm_grifo", &"pm_soplo"])

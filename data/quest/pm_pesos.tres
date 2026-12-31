@@ -6,15 +6,16 @@
 [sub_resource type="Resource" id="pm_pesos_cuno"]
 script = ExtResource("2_paso")
 id = &"cuno"
-text = "Tomá una moneda sin fecha"
+text = "Juntá monedas sin fecha en la Ceca de Arena"
 type = &"interact"
 target = &"pm_cuno"
+count = 4
 marker = &"pm_ceca"
 
 [sub_resource type="Resource" id="pm_pesos_llegar"]
 script = ExtResource("2_paso")
 id = &"llegar"
-text = "Buscá el lugar llamado Plaza de las Pesas"
+text = "Subí a la Plaza de las Pesas"
 type = &"reach"
 target = &"pm_balanza"
 marker = &"pm_balanza"
@@ -22,9 +23,10 @@ marker = &"pm_balanza"
 [sub_resource type="Resource" id="pm_pesos_guardia"]
 script = ExtResource("2_paso")
 id = &"guardia"
-text = "Derrotá al enemigo «Pesador de ayer»"
+text = "Frená a los pesadores de ayer"
 type = &"kill"
 target = &"pesador_ayer"
+count = 2
 marker = &"pm_balanza"
 
 [sub_resource type="Resource" id="pm_pesos_oficio"]
@@ -35,10 +37,18 @@ type = &"interact"
 target = &"accion_pm_pesos"
 marker = &"pm_balanza"
 
+[sub_resource type="Resource" id="pm_pesos_grabadora"]
+script = ExtResource("2_paso")
+id = &"grabadora"
+text = "Mostrale el cuño a Elisa"
+type = &"interact"
+target = &"charla_pm_cuno"
+marker = &"elisa"
+
 [sub_resource type="Resource" id="pm_pesos_volver"]
 script = ExtResource("2_paso")
 id = &"volver"
-text = "Volvé con Yago"
+text = "Decile a Yago adónde señala la aguja"
 type = &"interact"
 target = &"charla_pm_yago"
 marker = &"yago"
@@ -49,9 +59,9 @@ act = 2
 giver = &"yago"
 region = &"desierto_cristal"
 level = 32
-steps = Array[ExtResource("2_paso")]([SubResource("pm_pesos_cuno"), SubResource("pm_pesos_llegar"), SubResource("pm_pesos_guardia"), SubResource("pm_pesos_oficio"), SubResource("pm_pesos_volver")])
+steps = Array[ExtResource("2_paso")]([SubResource("pm_pesos_cuno"), SubResource("pm_pesos_llegar"), SubResource("pm_pesos_guardia"), SubResource("pm_pesos_oficio"), SubResource("pm_pesos_grabadora"), SubResource("pm_pesos_volver")])
 rewards = {"xp": 3950, "resources": {"oro": 329}}
 prerequisites = Array[StringName]([&"pm_asa"])
 id = &"pm_pesos"
 display_name = "La balanza sin fiel"
-description = "Buscá una moneda sin fecha en la ceca sudeste. En la plaza del norte frená al pesador de ayer y ponela en la balanza."
+description = "Yago quiere saber si en algún lado hay un minuto guardado para él. Con una moneda sin fecha, la romana no puede mentir."
