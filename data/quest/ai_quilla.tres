@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ai_quilla_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá Grada del Revés"
+type = &"reach"
+target = &"ai_grada"
+marker = &"ai_grada"
+
+[sub_resource type="Resource" id="ai_quilla_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Proa huérfana»"
+type = &"kill"
+target = &"proa_huerfana"
+marker = &"ai_grada"
+
+[sub_resource type="Resource" id="ai_quilla_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Levantá una astilla de la quilla"
+type = &"interact"
+target = &"accion_ai_quilla"
+marker = &"ai_grada"
+
+[sub_resource type="Resource" id="ai_quilla_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Lidia"
+type = &"interact"
+target = &"charla_ai_lidia"
+marker = &"lidia"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"lidia"
+region = &"dimension_vacio"
+level = 88
+steps = Array[ExtResource("2_paso")]([SubResource("ai_quilla_llegar"), SubResource("ai_quilla_guardia"), SubResource("ai_quilla_oficio"), SubResource("ai_quilla_volver")])
+rewards = {"xp": 36000, "resources": {"oro": 2600}}
+prerequisites = Array[StringName]([])
+id = &"ai_quilla"
+display_name = "El árbol equivocado"
+description = "Al noroeste, en la grada, la proa se arrancó sola. Reducila y sacá una astilla de la quilla para ver de qué lado están las raíces."

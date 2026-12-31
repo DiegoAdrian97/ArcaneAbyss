@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ai_rol_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá Puente sin Capitán"
+type = &"reach"
+target = &"ai_puente"
+marker = &"ai_puente"
+
+[sub_resource type="Resource" id="ai_rol_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Vigía inverso»"
+type = &"kill"
+target = &"vigia_inverso"
+marker = &"ai_puente"
+
+[sub_resource type="Resource" id="ai_rol_mando"]
+script = ExtResource("2_paso")
+id = &"mando"
+text = "Vencé al Almirante hueco"
+type = &"kill"
+target = &"almirante_hueco"
+marker = &"ai_puente"
+
+[sub_resource type="Resource" id="ai_rol_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Volvé a inscribir a Sila en el rol"
+type = &"interact"
+target = &"accion_ai_rol"
+marker = &"ai_puente"
+
+[sub_resource type="Resource" id="ai_rol_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Sila"
+type = &"interact"
+target = &"charla_ai_sila"
+marker = &"sila"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"sila"
+region = &"dimension_vacio"
+level = 90
+steps = Array[ExtResource("2_paso")]([SubResource("ai_rol_llegar"), SubResource("ai_rol_guardia"), SubResource("ai_rol_mando"), SubResource("ai_rol_oficio"), SubResource("ai_rol_volver")])
+rewards = {"xp": 50000, "resources": {"oro": 2600}, "flags": {"astillero_a_pique": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"ai_lastre"])
+id = &"ai_rol"
+display_name = "Nadie queda en tierra"
+description = "En el puente al noreste hay un vigía que lee el rol al revés. Quitalo del medio, vencé al almirante y anotame otra vez. A mi hija la llevo a upa."

@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ai_lastre_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá Pozo de las Anclas"
+type = &"reach"
+target = &"ai_anclaje"
+marker = &"ai_anclaje"
+
+[sub_resource type="Resource" id="ai_lastre_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Cabrestante viudo»"
+type = &"kill"
+target = &"cabrestante_viudo"
+marker = &"ai_anclaje"
+
+[sub_resource type="Resource" id="ai_lastre_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Dale vuelta a la pesa del pozo"
+type = &"interact"
+target = &"accion_ai_lastre"
+marker = &"ai_anclaje"
+
+[sub_resource type="Resource" id="ai_lastre_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Remo"
+type = &"interact"
+target = &"charla_ai_remo"
+marker = &"remo"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"remo"
+region = &"dimension_vacio"
+level = 89
+steps = Array[ExtResource("2_paso")]([SubResource("ai_lastre_llegar"), SubResource("ai_lastre_guardia"), SubResource("ai_lastre_oficio"), SubResource("ai_lastre_volver")])
+rewards = {"xp": 36000, "resources": {"oro": 2600}}
+prerequisites = Array[StringName]([&"ai_quilla"])
+id = &"ai_lastre"
+display_name = "Lo que pesa un nombre"
+description = "El cabrestante se tragó el contrapeso. Está al norte, en el pozo. Frenalo y girá la pesa. Fijate en el nombre del dorso."

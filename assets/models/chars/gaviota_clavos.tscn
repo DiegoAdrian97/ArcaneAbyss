@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/astillero/casco.gd" id="1"]
+
+[node name="gaviota_clavos" type="Node3D"]
+script = ExtResource("1")
+especie = &"gaviota_clavos"
+calado = 1.36
+periodo = 2.64
+planos = Array[Dictionary]([
+{"padre":"quilla", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.24, 0.51], "mat":"hueso"},
+{"padre":"quilla", "pos":Vector3(0.000,0.070,-0.430), "rot":Vector3(-90,0,0), "forma":"cono", "tam":[0.09, 0.008, 0.51, 8], "mat":"remache"},
+{"padre":"babor", "pos":Vector3(-0.440,0.160,-0.270), "rot":Vector3(0,0,78), "forma":"cono", "tam":[0.11, 0.008, 1.04, 8], "mat":"hueso"},
+{"padre":"estribor", "pos":Vector3(0.440,0.160,-0.270), "rot":Vector3(0,0,-78), "forma":"cono", "tam":[0.11, 0.008, 1.04, 8], "mat":"hueso"},
+{"padre":"babor", "pos":Vector3(-0.440,0.160,-0.130), "rot":Vector3(0,0,70), "forma":"cono", "tam":[0.11, 0.008, 0.9400000000000001, 8], "mat":"brea"},
+{"padre":"estribor", "pos":Vector3(0.440,0.160,-0.130), "rot":Vector3(0,0,-70), "forma":"cono", "tam":[0.11, 0.008, 0.9400000000000001, 8], "mat":"brea"},
+{"padre":"babor", "pos":Vector3(-0.440,0.160,0.010), "rot":Vector3(0,0,62), "forma":"cono", "tam":[0.11, 0.008, 0.8400000000000001, 8], "mat":"hueso"},
+{"padre":"estribor", "pos":Vector3(0.440,0.160,0.010), "rot":Vector3(0,0,-62), "forma":"cono", "tam":[0.11, 0.008, 0.8400000000000001, 8], "mat":"hueso"},
+{"padre":"babor", "pos":Vector3(-0.440,0.160,0.150), "rot":Vector3(0,0,54), "forma":"cono", "tam":[0.11, 0.008, 0.74, 8], "mat":"brea"},
+{"padre":"estribor", "pos":Vector3(0.440,0.160,0.150), "rot":Vector3(0,0,-54), "forma":"cono", "tam":[0.11, 0.008, 0.74, 8], "mat":"brea"},
+{"padre":"babor", "pos":Vector3(-0.440,0.160,0.290), "rot":Vector3(0,0,46), "forma":"cono", "tam":[0.11, 0.008, 0.64, 8], "mat":"hueso"},
+{"padre":"estribor", "pos":Vector3(0.440,0.160,0.290), "rot":Vector3(0,0,-46), "forma":"cono", "tam":[0.11, 0.008, 0.64, 8], "mat":"hueso"},
+{"padre":"quilla", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.092], "mat":"norte"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.36, -0.53)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.36, 0)

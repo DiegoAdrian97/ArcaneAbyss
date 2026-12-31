@@ -7,6 +7,7 @@ extends RefCounted
 
 const TURBAL := preload("res://src/enemies/turbal_attacks.gd")
 const VIDRIERA := preload("res://src/enemies/vidriera_attacks.gd")
+const ASTILLERO := preload("res://src/enemies/astillero/maniobras.gd")
 const POSTAL := preload("res://src/enemies/eco/ataques_postales.gd")
 const CALCINADA := preload("res://src/enemies/calcinada_attacks.gd")
 const ALUD := preload("res://src/enemies/alud_attacks.gd")
@@ -87,6 +88,8 @@ static func release(e: Enemy, a: Dictionary, locked: Vector3) -> void:
 			TURBAL.release(e, a, locked)
 		&"vidriera":
 			VIDRIERA.release(e, a, locked)
+		&"aparejo":
+			ASTILLERO.release(e, a, locked)
 		&"postal":
 			POSTAL.release(e, a, locked)
 		&"calcinada":

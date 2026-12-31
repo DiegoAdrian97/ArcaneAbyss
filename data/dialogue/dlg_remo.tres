@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Remo", "text": "Mi padre pesaba nueve sacos de sal. Yo peso tres. Estoy tratando de recordar su cara.", "options": [{"text": "La pesa dice Sila.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ai_lastre", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ai_lastre"}], "effects": []}, {"text": "¿Para qué pesás a la gente?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Remo", "text": "Grabábamos el nombre de cada pasajero en un lingote. Cuando se moría, el lingote quedaba liviano. Vendí los vacíos para hacer las anclas.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ai_lastre"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Remo", "text": "El cabrestante se tragó el contrapeso. Está al norte, en el pozo. Frenalo y girá la pesa. Fijate en el nombre del dorso.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ai_lastre"}], "effects": [{"type": "quest_start", "id": "ai_lastre"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Remo", "text": "Sila. La capitana está viva, la vi anoche. ¿Quién la borró del rol? Andá a buscarla.", "options": [{"text": "Voy a hablar con ella.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ai_remo", "value": "interact"}]}]}])
+id = &"dlg_remo"
+display_name = "Remo"

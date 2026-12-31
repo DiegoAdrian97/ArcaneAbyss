@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/astillero/casco.gd" id="1"]
+
+[node name="rosa_hendida" type="Node3D"]
+script = ExtResource("1")
+especie = &"rosa_hendida"
+calado = 1.17
+periodo = 2.41
+planos = Array[Dictionary]([
+{"padre":"quilla", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.29], "mat":"brea"},
+{"padre":"quilla", "pos":Vector3(0.000,0.540,0.000), "rot":Vector3(0,0,0), "forma":"cono", "tam":[0.17, 0.008, 0.62, 8], "mat":"hueso"},
+{"padre":"quilla", "pos":Vector3(0.382,0.382,0.000), "rot":Vector3(0,0,-45), "forma":"cono", "tam":[0.17, 0.008, 0.62, 8], "mat":"sur"},
+{"padre":"quilla", "pos":Vector3(0.540,0.000,0.000), "rot":Vector3(0,0,-90), "forma":"cono", "tam":[0.17, 0.008, 0.62, 8], "mat":"hueso"},
+{"padre":"quilla", "pos":Vector3(0.382,-0.382,0.000), "rot":Vector3(0,0,-135), "forma":"cono", "tam":[0.17, 0.008, 0.62, 8], "mat":"sur"},
+{"padre":"quilla", "pos":Vector3(0.000,-0.540,0.000), "rot":Vector3(0,0,-180), "forma":"cono", "tam":[0.17, 0.008, 0.62, 8], "mat":"hueso"},
+{"padre":"babor", "pos":Vector3(-0.310,-0.230,0.000), "rot":Vector3(0,0,120), "forma":"prisma", "tam":[0.59, 0.49, 0.17], "mat":"alga"},
+{"padre":"estribor", "pos":Vector3(0.310,-0.230,0.000), "rot":Vector3(0,0,-120), "forma":"prisma", "tam":[0.59, 0.49, 0.17], "mat":"alga"},
+{"padre":"quilla", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.092], "mat":"norte"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.17, -0.53)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.17, 0)

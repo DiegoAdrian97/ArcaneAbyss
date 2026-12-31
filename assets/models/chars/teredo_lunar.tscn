@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/astillero/casco.gd" id="1"]
+
+[node name="teredo_lunar" type="Node3D"]
+script = ExtResource("1")
+especie = &"teredo_lunar"
+calado = 0.85
+periodo = 1.90
+planos = Array[Dictionary]([
+{"padre":"quilla", "pos":Vector3(0.000,-0.280,-0.540), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.24], "mat":"hueso"},
+{"padre":"quilla", "pos":Vector3(0.151,-0.190,-0.360), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.22299999999999998], "mat":"alga"},
+{"padre":"quilla", "pos":Vector3(0.164,-0.100,-0.180), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.206], "mat":"hueso"},
+{"padre":"quilla", "pos":Vector3(0.025,-0.010,0.000), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.189], "mat":"alga"},
+{"padre":"quilla", "pos":Vector3(-0.136,0.080,0.180), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.172], "mat":"hueso"},
+{"padre":"quilla", "pos":Vector3(-0.173,0.170,0.360), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.15499999999999997], "mat":"alga"},
+{"padre":"quilla", "pos":Vector3(-0.050,0.260,0.540), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.13799999999999998], "mat":"hueso"},
+{"padre":"quilla", "pos":Vector3(0.118,0.350,0.720), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.12099999999999998], "mat":"alga"},
+{"padre":"quilla", "pos":Vector3(0.000,-0.260,-0.920), "rot":Vector3(-90,0,0), "forma":"cono", "tam":[0.21, 0.008, 0.65, 8], "mat":"remache"},
+{"padre":"babor", "pos":Vector3(-0.170,0.000,0.000), "rot":Vector3(0,0,40), "forma":"prisma", "tam":[0.54, 0.29, 0.1], "mat":"sur"},
+{"padre":"estribor", "pos":Vector3(0.170,0.000,0.000), "rot":Vector3(0,0,-40), "forma":"prisma", "tam":[0.54, 0.29, 0.1], "mat":"sur"},
+{"padre":"quilla", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.092], "mat":"sur"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 0.85, -0.53)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 0.85, 0)

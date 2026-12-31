@@ -73,6 +73,16 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "la_cordada", "x": 495, "z": -1701, "b": "cumbres_eternas", "r": 14, "y": 139.6},
 	{"t": "dientes_hielo", "x": 408, "z": -1716, "b": "cumbres_eternas", "r": 14, "y": 127.4},
 	{"t": "aliento_alud", "x": 300, "z": -1764, "b": "cumbres_eternas", "r": 14, "y": 135.2},
+	# El Astillero Inverso (28, 29)
+	{"t": "ai_grada", "x": 3115, "z": 4139, "b": "dimension_vacio", "r": 17, "y": 26},
+	{"t": "ai_anclaje", "x": 3200, "z": 4139, "b": "dimension_vacio", "r": 17, "y": 25.1},
+	{"t": "ai_puente", "x": 3285, "z": 4139, "b": "dimension_vacio", "r": 17, "y": 20},
+	{"t": "ai_rosa", "x": 3115, "z": 4224, "b": "dimension_vacio", "r": 17, "y": 24.4},
+	{"t": "ai_astillero", "x": 3200, "z": 4224, "b": "dimension_vacio", "r": 22, "y": 21.6},
+	{"t": "ai_campana", "x": 3285, "z": 4224, "b": "dimension_vacio", "r": 17, "y": 19.6},
+	{"t": "ai_velamen", "x": 3115, "z": 4309, "b": "dimension_vacio", "r": 17, "y": 30.4},
+	{"t": "ai_osario", "x": 3200, "z": 4309, "b": "dimension_vacio", "r": 17, "y": 21.6},
+	{"t": "ai_aduana", "x": 3285, "z": 4309, "b": "dimension_vacio", "r": 17, "y": 19.6},
 ]
 
 static var _datos: MundoData

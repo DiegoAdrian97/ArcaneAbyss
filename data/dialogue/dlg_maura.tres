@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Maura", "text": "No gastes el aire en saludar. Contá hasta treinta.", "options": [{"text": "Conté las treinta.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ai_aire", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ai_aire"}], "effects": []}, {"text": "¿Por qué treinta?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Maura", "text": "Cuando mi hermano quedó abajo, le guardé aire en una campana. El mar se fue antes de que yo pudiera bajar y el aire todavía espera.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ai_aire"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Maura", "text": "Al este, en la Campana Seca, un buzo sin cara se quedó con la válvula. Sacalo de ahí y abrila despacio, que salga todo.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ai_aire"}], "effects": [{"type": "quest_start", "id": "ai_aire"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Maura", "text": "Escuché treinta burbujas. La última se rió igual que él. Gracias por quedarte a contar.", "options": [{"text": "Respirá.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ai_maura", "value": "interact"}]}]}])
+id = &"dlg_maura"
+display_name = "Maura"

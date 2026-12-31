@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Lidia", "text": "Afirmate al banco. Si la viruta te roza la frente, agarrate con las dos manos.", "options": [{"text": "La madera está viva.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ai_quilla", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ai_quilla"}], "effects": []}, {"text": "¿De dónde salió la madera?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Lidia", "text": "Corté el último árbol de mi isla para traer a mi gente hasta acá. Le prometí a mi vieja que con la misma madera los iba a llevar de vuelta. Hoy el barco se soltó de los puntales.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ai_quilla"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Lidia", "text": "Al noroeste, en la grada, la proa se arrancó sola. Reducila y sacá una astilla de la quilla para ver de qué lado están las raíces.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ai_quilla"}], "effects": [{"type": "quest_start", "id": "ai_quilla"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Lidia", "text": "La savia corre hacia las estrellas. Remo hizo las anclas. Preguntale por qué no aguantan.", "options": [{"text": "Voy a ver a Remo.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ai_lidia", "value": "interact"}]}]}])
+id = &"dlg_lidia"
+display_name = "Lidia"

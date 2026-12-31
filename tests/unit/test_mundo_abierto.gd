@@ -279,7 +279,8 @@ func test_costra_negra() -> void:
 func _hallados(s: Node, barrio: String) -> Dictionary:
 	var found := {}
 	var sectors: Dictionary[Vector2i, bool] = {}
-	var barrios := {"alud": ["aldea_callados", "villa_enterrada", "campanario_callado", "lengua_alud", "corral_lana", "plaza_munecos", "la_cordada", "dientes_hielo", "aliento_alud"],
+	var barrios := {"astillero": ["ai_grada", "ai_anclaje", "ai_puente", "ai_rosa", "ai_astillero", "ai_campana", "ai_velamen", "ai_osario", "ai_aduana"],
+		"alud": ["aldea_callados", "villa_enterrada", "campanario_callado", "lengua_alud", "corral_lana", "plaza_munecos", "la_cordada", "dientes_hielo", "aliento_alud"],
 		"eco": ["posta_eco", "carro_eco", "torre_eco", "archivo_eco", "prensa_eco", "apiario_eco", "corral_eco", "duelo_eco", "relevo_eco", "tribunal_eco"],
 		"turbal": ["aldea_turberos", "cortaderos_turba", "relicario_turba", "nido_cirios", "pozo_vejigas", "zanja_anguilas", "juncal_tejedores"],
 		"vidriera": ["aldea_vidrieros", "horno_sol", "osario_cantor", "aguja_cantora", "taller_hundido", "caravana_enterrada"],
@@ -343,4 +344,24 @@ func test_posta_eco() -> void:
 		ok(found.has(id) and Database.get_def(&"enemy", id) != null, "falta %s" % id)
 	_vecinos_y_misiones(found, ["alda", "beltran", "nereida", "cosme", "bruna"],
 		[&"eco_sacos", &"eco_prensa", &"eco_padron", &"eco_cera", &"eco_relevo"])
+	s.free()
+
+
+func test_astillero_inverso() -> void:
+	var s := _armar(3200, 4224)
+	var found := _hallados(s, "astillero")
+	var maniobras := {}
+	for id: StringName in [&"proa_huerfana", &"teredo_lunar", &"sierra_sorda", &"cabrestante_viudo", &"ancla_hambre",
+			&"grillete_gemelo", &"vigia_inverso", &"almirante_hueco", &"timon_suelto", &"aguja_boreal",
+			&"rosa_hendida", &"buzo_seco", &"raya_bodega", &"farol_abismal", &"gaviota_clavos",
+			&"cometa_jarcia", &"vela_despierta", &"carena_hueso", &"cajon_naufrago", &"boya_funebre"]:
+		ok(found.has(id), "falta la criatura %s" % id)
+		var ficha := Database.get_def(&"enemy", id) as EnemyDefinition
+		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "casco propio")
+		for ataque: Dictionary in ficha.attacks:
+			eq(ataque.shape, &"aparejo", "maniobra del astillero")
+			maniobras[ataque.plan] = true
+	eq(maniobras.size(), 40, "planes de ataque distintos")
+	_vecinos_y_misiones(found, ["lidia", "remo", "sila", "nadir", "maura"],
+		[&"ai_quilla", &"ai_lastre", &"ai_rol", &"ai_rumbo", &"ai_aire"])
 	s.free()

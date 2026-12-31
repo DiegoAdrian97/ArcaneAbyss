@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"carena_hueso"
+display_name = "Carena de hueso"
+scene_path = "res://assets/models/chars/carena_hueso.tscn"
+description = "El esqueleto de una nave que nunca tocó el agua."
+archetype = &"hechicero"
+base_hp = 167.0
+base_damage = 11.0
+base_xp = 95.0
+armor = 20.0
+resists = Dictionary[StringName, float]({&"gravedad": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 3.8
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ai_costilla_honda", "shape": &"aparejo", "plan": "T/O", "kind": &"melee", "anim": &"attack_a", "range": 4.0, "radius": 0.55, "speed": 14.0, "windup": 0.61, "recover": 0.72, "cooldown": 2.1, "damage_mult": 1.08, "element": &"hielo", "knockback": 3}, {"id": &"ai_quebranto", "shape": &"aparejo", "plan": "P/F/E/T", "kind": &"distancia", "anim": &"attack_b", "range": 14.0, "radius": 0.55, "speed": 14.0, "windup": 1.02, "recover": 1.12, "cooldown": 8.0, "damage_mult": 0.66, "element": &"hielo", "knockback": 3}])

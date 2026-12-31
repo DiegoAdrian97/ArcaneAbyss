@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Sila", "text": "Todo el mundo quiere volver. A mí me gustaría saber adónde.", "options": [{"text": "Ya estás en el rol.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ai_rol", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ai_rol"}], "effects": []}, {"text": "¿Quién te borró?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Sila", "text": "Yo misma me borré. Nos sobraba una persona para el viaje. Si me dejaba el barco, al menos iba a ver partir a mi hija. Lo que vino a ocupar mi lugar no sabe navegar.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ai_rol"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Sila", "text": "En el puente al noreste hay un vigía que lee el rol al revés. Quitalo del medio, vencé al almirante y anotame otra vez. A mi hija la llevo a upa.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ai_rol"}], "effects": [{"type": "quest_start", "id": "ai_rol"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Sila", "text": "Mirá la viruta. Cae. Cae de verdad. Voy a barrer toda la cubierta aunque me lleve la noche entera.", "options": [{"text": "Te ayudo a barrer.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ai_sila", "value": "interact"}]}]}])
+id = &"dlg_sila"
+display_name = "Sila"

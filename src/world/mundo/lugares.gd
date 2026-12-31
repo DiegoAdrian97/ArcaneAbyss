@@ -2545,3 +2545,180 @@ func tribunal_eco() -> void:
 	manada("eco_sello_real", ["sello_real"], 1, 5, 5, 3)
 	cofre(premio(3), -2, -2)
 	zona_mision("tribunal_eco", "Tribunal del Porte", 17)
+
+# El Astillero Inverso. Las cuadernas se abren hacia abajo y el lastre
+# queda sobre la cabeza, igual que la nave que intentan recuperar.
+func _madero_ai(dx: float, dz: float, h: float, size: Vector3, material: String, balanceo := 0.0) -> void:
+	var at := _en(dx, dz)
+	var tabla := kit.block(size, material, Vector3.ZERO)
+	tabla.rotation.z = balanceo
+	kit.add(root, tabla, at.x, at.y, 0, h, "Astillero")
+
+func _cuaderna_ai(dx: float, dz: float, ancho: float, alto: float) -> void:
+	for lado: float in [-1.0, 1.0]:
+		_madero_ai(dx+lado*ancho, dz, alto*0.46, Vector3(0.38, alto*1.14, 0.48), "madera_viga", lado*0.26)
+		_madero_ai(dx+lado*(ancho+0.22), dz, 0.55, Vector3(1.2, 1.1, 1.1), "hierro")
+	_madero_ai(dx, dz, alto, Vector3(ancho*2, 0.38, 0.52), "bronce")
+
+func _camarote_ai(dx: float, dz: float, ang: float) -> void:
+	var cab := Node3D.new()
+	for lado: float in [-1.0, 1.0]:
+		cab.add_child(kit.block(Vector3(0.26, 3.2, 4), "madera_tabla", Vector3(lado*2.4, 1.45, 0)), true)
+		var ala := kit.block(Vector3(3.2, 0.28, 5.1), "hierro", Vector3(lado*1.35, 3.5, 0))
+		ala.rotation.z = -lado*0.42
+		cab.add_child(ala, true)
+		cab.add_child(kit.block(Vector3(1.5, 0.45, 2), "madera_viga", Vector3(lado*1.54, 0.25, 0.8)), true)
+	cab.add_child(kit.block(Vector3(5, 3.2, 0.32), "madera_tabla", Vector3(0, 1.5, 2)), true)
+	cab.add_child(kit.block(Vector3(0.5, 0.56, 6), "bronce", Vector3(0, 4.18, 0)), true)
+	var at := _en(dx, dz)
+	kit.add(root, cab, at.x, at.y, ang, 0, "Camarote")
+	_sin_pasto(dx, dz, 4)
+
+func ai_grada() -> void:
+	giro = 0.0
+	for i in 6:
+		_cuaderna_ai(0, -10+i*2, 2.5+i*0.4, 4+i*0.45)
+	_madero_ai(0, -5, 6.7, Vector3(0.65, 0.8, 14), "madera_viga")
+	pon("cristal_b", 0, -6, 0, 1.5)
+	inscripcion("bitacora", 3, 2, "Grada del Revés", "La quilla quiere volver al cielo. No usen sogas, que ya se llevó dos aprendices.")
+	manada("ai_proa_huerfana", ["proa_huerfana"], 1, -5, 6, 3)
+	manada("ai_teredo_lunar", ["teredo_lunar"], 1, 6, 6, 3)
+	manada("ai_sierra_sorda", ["sierra_sorda"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ai_quilla", "accion_ai_quilla", "herramientas", "Levantá una astilla de la quilla", 0, -2, "La astilla se te pega al guante por arriba. La veta late como un pulso.")
+	zona_mision("ai_grada", "Grada del Revés", 17)
+
+func ai_anclaje() -> void:
+	giro = 0.0
+	for lado in [-1, 1]:
+		_madero_ai(lado*4, -5, 4, Vector3(0.55, 8, 0.55), "hierro")
+		_madero_ai(lado*2, -5, 5, Vector3(0.13, 5.7, 0.13), "bronce")
+		_madero_ai(lado*2, -5, 2.7, Vector3(1.45, 1.4, 1.45), "hierro")
+	_madero_ai(0, -5, 7.8, Vector3(10, 0.6, 0.72), "madera_viga")
+	pon("circulo_piedra", 0, -5)
+	inscripcion("bitacora", 3, 2, "Pozo de las Anclas", "Al embarcar, escribí tu nombre. Al bajar, tachalo. No te equivoques de renglón.")
+	manada("ai_cabrestante_viudo", ["cabrestante_viudo"], 1, -5, 6, 3)
+	manada("ai_ancla_hambre", ["ancla_hambre"], 1, 6, 6, 3)
+	manada("ai_grillete_gemelo", ["grillete_gemelo"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ai_lastre", "accion_ai_lastre", "herramientas", "Dale vuelta a la pesa del pozo", 0, -2, "Aparece el nombre de Sila. La balanza marca cero.")
+	zona_mision("ai_anclaje", "Pozo de las Anclas", 17)
+
+func ai_puente() -> void:
+	giro = 0.0
+	_cuaderna_ai(0, -8, 6, 5)
+	for i in 7:
+		_madero_ai((i-3)*1.7, -7, 2+0.34*absf(i-3), Vector3(1.5, 4, 0.22), "madera_tabla")
+	_madero_ai(0, -4, 0.57, Vector3(6, 1.14, 1.6), "madera_viga")
+	_madero_ai(0, -4, 1.22, Vector3(1, 0.15, 0.84), "tela")
+	pon("ojo_vacio", 0, -7, 0, 1.4)
+	inscripcion("bitacora", 3, 2, "Puente sin Capitán", "Queda prohibido navegar con dos capitanes. También queda prohibido navegar sin ninguno.")
+	manada("ai_vigia_inverso", ["vigia_inverso"], 1, -5, 6, 3)
+	manada("ai_almirante_hueco", ["almirante_hueco"], 1, 6, 6, 3)
+	manada("ai_timon_suelto", ["timon_suelto"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ai_rol", "accion_ai_rol", "herramientas", "Volvé a inscribir a Sila en el rol", 0, -2, "La tinta entra en la veta. Una lluvia de clavos golpea la cubierta.")
+	zona_mision("ai_puente", "Puente sin Capitán", 17)
+
+func ai_rosa() -> void:
+	giro = 0.0
+	for i in 8:
+		var ang := i*PI/4
+		_madero_ai(cos(ang)*5, -5+sin(ang)*5, 1.5 if i == 6 else 0.45, Vector3(0.5, 3 if i == 6 else 0.9, 0.5), "bronce")
+	pon("circulo_piedra", 0, -5)
+	_madero_ai(0, -5, 2.6, Vector3(6, 0.22, 0.3), "hierro", 0.4)
+	inscripcion("bitacora", 3, 2, "Casa de los Rumbos", "Las peras maduran al oeste. El norte no es asunto nuestro.")
+	manada("ai_aguja_boreal", ["aguja_boreal"], 1, -5, 6, 3)
+	manada("ai_rosa_hendida", ["rosa_hendida"], 1, 6, 6, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ai_rumbo", "accion_ai_rumbo", "herramientas", "Alineá la rosa con la muesca", 0, -2, "Del eje sale olor a pera recién cortada.")
+	zona_mision("ai_rosa", "Casa de los Rumbos", 17)
+
+func ai_astillero() -> void:
+	giro = 0.0
+	for i in 5:
+		var ang := TAU*i/5
+		_camarote_ai(sin(ang)*15, cos(ang)*15, ang)
+	_cuaderna_ai(0, 0, 4, 6)
+	_madero_ai(0, 0, 4.9, Vector3(0.18, 2.2, 0.18), "hierro")
+	_madero_ai(0, 0, 3.8, Vector3(2, 0.32, 0.55), "bronce")
+	brillo(0, 0, 3.4, 3.0, 13.0, Color("75eeff"))
+	inscripcion("bitacora", 3, 2, "El Astillero Inverso", "La viruta sirve de plomada. Cuando cae al suelo se puede zarpar. Cuando sube, atate.")
+	_punto("ai_lidia1", 0.0, 9.0)
+	_punto("ai_lidia2", 0.0, 5.4)
+	_vecino("lidia", 0.0, 9.0)
+	_punto("ai_remo1", 8.6, 2.8)
+	_punto("ai_remo2", 5.2, 1.7)
+	_vecino("remo", 8.6, 2.8)
+	_punto("ai_sila1", 5.3, -7.3)
+	_punto("ai_sila2", 3.2, -4.4)
+	_vecino("sila", 5.3, -7.3)
+	_punto("ai_nadir1", -5.3, -7.3)
+	_punto("ai_nadir2", -3.2, -4.4)
+	_vecino("nadir", -5.3, -7.3)
+	_punto("ai_maura1", -8.6, 2.8)
+	_punto("ai_maura2", -5.2, 1.7)
+	_vecino("maura", -8.6, 2.8)
+	zona_mision("ai_astillero", "El Astillero Inverso", 22)
+
+func ai_campana() -> void:
+	giro = 0.0
+	_cuaderna_ai(0, -6, 4, 7)
+	for i in 6:
+		var ang := TAU*i/6
+		_madero_ai(cos(ang)*1.9, -6+sin(ang)*1.9, 3.7, Vector3(1.05, 4.6, 1.05), "bronce", -cos(ang)*0.22)
+	_madero_ai(0, -6, 5.9, Vector3(4, 0.4, 4), "hierro")
+	brillo(0, -6, 1.6, 4, 9, Color("66ccff"))
+	inscripcion("bitacora", 3, 2, "Campana Seca", "Una campanada por cada diez bocanadas. No toquen la cuarta.")
+	manada("ai_buzo_seco", ["buzo_seco"], 1, -5, 6, 3)
+	manada("ai_raya_bodega", ["raya_bodega"], 1, 6, 6, 3)
+	manada("ai_farol_abismal", ["farol_abismal"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	marca("accion_ai_aire", "accion_ai_aire", "herramientas", "Abrí la válvula de la campana", 0, -2, "Treinta burbujas suben con el sonido del oleaje.")
+	zona_mision("ai_campana", "Campana Seca", 17)
+
+func ai_velamen() -> void:
+	giro = 0.0
+	for i in 4:
+		_madero_ai(i*5-7.5, -6, 4, Vector3(0.27, 8, 0.27), "madera_viga")
+		if i < 3:
+			_madero_ai(i*5-5, -6, 4.8, Vector3(4.6, 4, 0.09), "tela", (i-1)*0.2)
+	_madero_ai(0, -6, 7.5, Vector3(16, 0.22, 0.26), "bronce")
+	inscripcion("bitacora", 3, 2, "Patio del Viento", "Las velas se secan de noche. De día le roban el viento a los que respiran.")
+	manada("ai_gaviota_clavos", ["gaviota_clavos"], 1, -5, 6, 3)
+	manada("ai_cometa_jarcia", ["cometa_jarcia"], 1, 6, 6, 3)
+	manada("ai_vela_despierta", ["vela_despierta"], 1, 10, 0, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	zona_mision("ai_velamen", "Patio del Viento", 17)
+
+func ai_osario() -> void:
+	giro = 0.0
+	for i in 7:
+		_madero_ai(-9+i*3, -5, 1.7, Vector3(0.4, 4.8, 0.47), "madera_viga", (i-3)*0.28)
+	pon("fractura_marco", 0, -9)
+	recurso("esencia", -5, -2)
+	inscripcion("bitacora", 3, 2, "Costillar de Naves", "Las naves varadas se entierran de pie. Así ocupan menos mar.")
+	manada("ai_carena_hueso", ["carena_hueso"], 1, -5, 6, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	zona_mision("ai_osario", "Costillar de Naves", 17)
+
+func ai_aduana() -> void:
+	giro = 0.0
+	_camarote_ai(-8, -6, PI)
+	_camarote_ai(8, -6, PI)
+	for i in 5:
+		_madero_ai(i*1.6-3.2, -6, 0.74, Vector3(1.42, 1.5, 1.4), "madera_tabla")
+	pon("jaula_vacio", 0, -9)
+	inscripcion("bitacora", 3, 2, "Aduana del Último Peso", "Todo pasajero tiene derecho a una sombra. Las demás se pagan por separado.")
+	manada("ai_cajon_naufrago", ["cajon_naufrago"], 1, -5, 6, 3)
+	manada("ai_boya_funebre", ["boya_funebre"], 1, 6, 6, 3)
+	cofre(premio(2), -2, -1)
+	brillo(0, -3, 2.5, 2, 8)
+	zona_mision("ai_aduana", "Aduana del Último Peso", 17)

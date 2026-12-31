@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/astillero/casco.gd" id="1"]
+
+[node name="vela_despierta" type="Node3D"]
+script = ExtResource("1")
+especie = &"vela_despierta"
+calado = 1.21
+periodo = 2.75
+planos = Array[Dictionary]([
+{"padre":"quilla", "pos":Vector3(0.000,0.000,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.08, 1.91, 0.1], "mat":"casco"},
+{"padre":"quilla", "pos":Vector3(0.000,0.680,0.000), "rot":Vector3(0,0,0), "forma":"caja", "tam":[1.46, 0.08, 0.08], "mat":"remache"},
+{"padre":"babor", "pos":Vector3(-0.180,0.480,-0.000), "rot":Vector3(36,0,0), "forma":"caja", "tam":[0.66, 0.285, 0.05], "mat":"vela"},
+{"padre":"estribor", "pos":Vector3(0.180,0.480,-0.000), "rot":Vector3(36,0,0), "forma":"caja", "tam":[0.66, 0.285, 0.05], "mat":"vela"},
+{"padre":"babor", "pos":Vector3(-0.180,0.240,-0.220), "rot":Vector3(18,0,0), "forma":"caja", "tam":[0.66, 0.285, 0.05], "mat":"vela"},
+{"padre":"estribor", "pos":Vector3(0.180,0.240,-0.220), "rot":Vector3(18,0,0), "forma":"caja", "tam":[0.66, 0.285, 0.05], "mat":"vela"},
+{"padre":"babor", "pos":Vector3(-0.180,0.000,-0.320), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.66, 0.285, 0.05], "mat":"vela"},
+{"padre":"estribor", "pos":Vector3(0.180,0.000,-0.320), "rot":Vector3(0,0,0), "forma":"caja", "tam":[0.66, 0.285, 0.05], "mat":"vela"},
+{"padre":"babor", "pos":Vector3(-0.180,-0.240,-0.243), "rot":Vector3(-18,0,0), "forma":"caja", "tam":[0.66, 0.285, 0.05], "mat":"vela"},
+{"padre":"estribor", "pos":Vector3(0.180,-0.240,-0.243), "rot":Vector3(-18,0,0), "forma":"caja", "tam":[0.66, 0.285, 0.05], "mat":"vela"},
+{"padre":"babor", "pos":Vector3(-0.180,-0.480,-0.032), "rot":Vector3(-36,0,0), "forma":"caja", "tam":[0.66, 0.285, 0.05], "mat":"vela"},
+{"padre":"estribor", "pos":Vector3(0.180,-0.480,-0.032), "rot":Vector3(-36,0,0), "forma":"caja", "tam":[0.66, 0.285, 0.05], "mat":"vela"},
+{"padre":"babor", "pos":Vector3(-0.230,-0.650,0.000), "rot":Vector3(0,0,-180), "forma":"prisma", "tam":[0.36, 0.44, 0.07], "mat":"alga"},
+{"padre":"estribor", "pos":Vector3(0.230,-0.650,0.000), "rot":Vector3(0,0,180), "forma":"prisma", "tam":[0.36, 0.44, 0.07], "mat":"alga"},
+{"padre":"quilla", "pos":Vector3(0.000,0.000,-0.390), "rot":Vector3(0,0,0), "forma":"esfera", "tam":[0.092], "mat":"norte"}])
+metadata/cuerpo_nuevo = true
+metadata/cuerpo_regional = true
+
+[node name="boca_conjuro" type="Marker3D" parent="."]
+position = Vector3(0, 1.21, -0.53)
+
+[node name="centro" type="Marker3D" parent="."]
+position = Vector3(0, 1.21, 0)

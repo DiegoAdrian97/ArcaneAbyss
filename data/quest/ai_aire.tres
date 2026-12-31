@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="ai_aire_llegar"]
+script = ExtResource("2_paso")
+id = &"llegar"
+text = "Buscá Campana Seca"
+type = &"reach"
+target = &"ai_campana"
+marker = &"ai_campana"
+
+[sub_resource type="Resource" id="ai_aire_guardia"]
+script = ExtResource("2_paso")
+id = &"guardia"
+text = "Derrotá al enemigo «Buzo seco»"
+type = &"kill"
+target = &"buzo_seco"
+marker = &"ai_campana"
+
+[sub_resource type="Resource" id="ai_aire_oficio"]
+script = ExtResource("2_paso")
+id = &"oficio"
+text = "Abrí la válvula de la campana"
+type = &"interact"
+target = &"accion_ai_aire"
+marker = &"ai_campana"
+
+[sub_resource type="Resource" id="ai_aire_volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Maura"
+type = &"interact"
+target = &"charla_ai_maura"
+marker = &"maura"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"maura"
+region = &"dimension_vacio"
+level = 92
+steps = Array[ExtResource("2_paso")]([SubResource("ai_aire_llegar"), SubResource("ai_aire_guardia"), SubResource("ai_aire_oficio"), SubResource("ai_aire_volver")])
+rewards = {"xp": 36000, "resources": {"oro": 2600}}
+prerequisites = Array[StringName]([])
+id = &"ai_aire"
+display_name = "Treinta bocanadas"
+description = "Al este, en la Campana Seca, un buzo sin cara se quedó con la válvula. Sacalo de ahí y abrila despacio, que salga todo."

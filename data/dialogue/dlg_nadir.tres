@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/dialogue_definition.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+start = &"inicio"
+nodes = Array[Dictionary]([{"id": "inicio", "speaker": "Nadir", "text": "Vendí el norte por un plato de fruta. Era invierno, no me juzgues.", "options": [{"text": "Encontré la muesca.", "next": "fin", "conditions": [{"type": "quest_step", "id": "ai_rumbo", "value": "volver"}], "effects": []}, {"text": "¿Te doy una mano?", "next": "pide", "conditions": [{"type": "can_start", "id": "ai_rumbo"}], "effects": []}, {"text": "¿Cómo volvías a casa?", "next": "lore", "conditions": [], "effects": []}, {"text": "Hasta luego.", "next": "", "conditions": [], "effects": []}]}, {"id": "lore", "speaker": "Nadir", "text": "Mi padre plantó un peral a cada lado del canal. Aprendí a entrar al puerto por el perfume antes de aprender a mirar las estrellas.", "options": [{"text": "Quiero ayudar.", "next": "pide", "conditions": [{"type": "can_start", "id": "ai_rumbo"}], "effects": []}, {"text": "Ya entiendo.", "next": "", "conditions": [], "effects": []}]}, {"id": "pide", "speaker": "Nadir", "text": "La aguja boreal guarda la casa de los rumbos al oeste. Quebrala y girá la rosa hasta la muesca que hice de chico con una navaja.", "options": [{"text": "Voy para allá.", "next": "", "conditions": [{"type": "can_start", "id": "ai_rumbo"}], "effects": [{"type": "quest_start", "id": "ai_rumbo"}]}, {"text": "Después.", "next": "", "conditions": [], "effects": []}]}, {"id": "fin", "speaker": "Nadir", "text": "Es por allá. ¿Sentís? Este año maduraron temprano.", "options": [{"text": "Guardame una.", "next": "", "conditions": [], "effects": [{"type": "notify", "id": "charla_ai_nadir", "value": "interact"}]}]}])
+id = &"dlg_nadir"
+display_name = "Nadir"

@@ -242,3 +242,22 @@ Zonas que usan como `reach` o marcador: `torre_cuervos` `templo_frio` `carbonero
 | `nereida` | NPC | posta | `eco_nereida1`, `eco_nereida2`, `eco_padron`, `padron_eco`, `charla_nereida_eco` |
 | `bruna` | NPC | posta | `eco_bruna1`, `eco_bruna2`, `eco_relevo`, `brida_eco`, `charla_bruna_eco` |
 | `cosme` | NPC | posta | `eco_cosme1`, `eco_cosme2`, `eco_cera`, `reina_eco`, `charla_cosme_eco` |
+
+## El Astillero Inverso (Dimensión del Vacío)
+
+| ID | Tipo | (x,z) | Uso |
+|---|---|---|---|
+| `ai_grada` | zona | (3115,4139) | Grada del Revés · proa_huerfana, teredo_lunar, sierra_sorda |
+| `ai_anclaje` | zona | (3200,4139) | Pozo de las Anclas · cabrestante_viudo, ancla_hambre, grillete_gemelo |
+| `ai_puente` | zona | (3285,4139) | Puente sin Capitán · vigia_inverso, almirante_hueco, timon_suelto |
+| `ai_rosa` | zona | (3115,4224) | Casa de los Rumbos · aguja_boreal, rosa_hendida |
+| `ai_astillero` | zona | (3200,4224) | El Astillero Inverso ·  |
+| `lidia` | vecino | astillero | `ai_lidia1`, `ai_lidia2`, `ai_quilla`, `accion_ai_quilla`, `charla_ai_lidia` |
+| `remo` | vecino | astillero | `ai_remo1`, `ai_remo2`, `ai_lastre`, `accion_ai_lastre`, `charla_ai_remo` |
+| `sila` | vecino | astillero | `ai_sila1`, `ai_sila2`, `ai_rol`, `accion_ai_rol`, `charla_ai_sila` |
+| `nadir` | vecino | astillero | `ai_nadir1`, `ai_nadir2`, `ai_rumbo`, `accion_ai_rumbo`, `charla_ai_nadir` |
+| `maura` | vecino | astillero | `ai_maura1`, `ai_maura2`, `ai_aire`, `accion_ai_aire`, `charla_ai_maura` |
+| `ai_campana` | zona | (3285,4224) | Campana Seca · buzo_seco, raya_bodega, farol_abismal |
+| `ai_velamen` | zona | (3115,4309) | Patio del Viento · gaviota_clavos, cometa_jarcia, vela_despierta |
+| `ai_osario` | zona | (3200,4309) | Costillar de Naves · carena_hueso |
+| `ai_aduana` | zona | (3285,4309) | Aduana del Último Peso · cajon_naufrago, boya_funebre |

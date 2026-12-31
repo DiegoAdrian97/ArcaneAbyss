@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"boya_funebre"
+display_name = "Boya fúnebre"
+scene_path = "res://assets/models/chars/boya_funebre.tscn"
+description = "Suena por cada tripulante que sube sin barco."
+archetype = &"hechicero"
+base_hp = 185.0
+base_damage = 13.0
+base_xp = 97.0
+armor = 12.0
+resists = Dictionary[StringName, float]({&"gravedad": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 4.4
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ai_golpe_de_duelo", "shape": &"aparejo", "plan": "A/O", "kind": &"melee", "anim": &"attack_a", "range": 4.0, "radius": 0.55, "speed": 10.0, "windup": 0.61, "recover": 0.72, "cooldown": 2.1, "damage_mult": 1.08, "element": &"fisico", "knockback": 5}, {"id": &"ai_naufragio_alto", "shape": &"aparejo", "plan": "O/A/BS", "kind": &"distancia", "anim": &"attack_b", "range": 14.0, "radius": 0.55, "speed": 10.0, "windup": 1.02, "recover": 1.12, "cooldown": 7.0, "damage_mult": 0.66, "element": &"fisico", "knockback": 5}])

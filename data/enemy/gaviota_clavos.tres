@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"gaviota_clavos"
+display_name = "Gaviota de clavos"
+scene_path = "res://assets/models/chars/gaviota_clavos.tscn"
+description = "Hace el nido con las puntas que faltan en cubierta."
+archetype = &"hechicero"
+base_hp = 212.0
+base_damage = 12.0
+base_xp = 92.0
+armor = 14.0
+resists = Dictionary[StringName, float]({&"gravedad": 25.0, &"fuego": -12.0})
+move_speed = 1.8
+run_speed = 4.4
+sight_range = 18.0
+attack_range = 3.6
+elite_allowed = true
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"ai_pico_remache", "shape": &"aparejo", "plan": "E/F", "kind": &"melee", "anim": &"attack_a", "range": 4.0, "radius": 0.55, "speed": 11.0, "windup": 0.61, "recover": 0.72, "cooldown": 2.1, "damage_mult": 1.08, "element": &"fisico", "knockback": 4}, {"id": &"ai_nido_ferrico", "shape": &"aparejo", "plan": "O/LE/RP", "kind": &"distancia", "anim": &"attack_b", "range": 14.0, "radius": 0.55, "speed": 11.0, "windup": 1.02, "recover": 1.12, "cooldown": 8.0, "damage_mult": 0.57, "element": &"fisico", "knockback": 4}])
