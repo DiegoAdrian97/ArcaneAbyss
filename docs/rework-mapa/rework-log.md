@@ -11,7 +11,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Valle de Ceniza | `valle` | 1 de 8 |
 | Ciudad de las Agujas | `ciudad` | 1 de 8 |
 | Marjal de los Ecos | `marjal` | 1 de 8 |
-| Cordillera de Cristal | `cordillera` | 0 de 8 |
+| Cordillera de Cristal | `cordillera` | 1 de 8 |
 | Desierto de Cristal | `desierto_cristal` | 2 de 8 |
 | Cumbres Eternas | `cumbres_eternas` | 1 de 8 |
 | Pantano de las Almas | `pantano_almas` | 2 de 8 |
@@ -19,7 +19,7 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Tierras Calcinadas | `calcinadas` | 1 de 8 |
 | Reino Sumergido | `sumergido` | 1 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 1 de 8 |
-| **Total** | | 12 de 88 |
+| **Total** | | 13 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -41,7 +41,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
 | La Aduana del Olvido | Dimensión del Vacío | (21, 26), (22, 26), (21, 27), (22, 27) x 1280…1792, z 3328…3840 | Codex | 2026-12-31 00:44 |
-| El Mirador de las Lentes | Cordillera de Cristal | (21, 14), (22, 14), (21, 15), (22, 15): x 1280…1792, z 256…768 | Claude | 2026-12-31 00:27 |
 
 ## Hechas
 
@@ -59,6 +58,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | La Huerta del Trueno | Archipiélago Celestial | 2026-12-31 | 1927b44 | sector (15, 28), px 518…545, 959…989 |
 | El Batán de la Niebla | Marjal de los Ecos | 2026-12-31 | 15c4cc5 | sector (12, 14), px 410…443, 479…511 |
 | El Pozo de los Minutos | Desierto de Cristal | 2026-12-31 | 5121ad0 | sector (30, 17), px 1025…1058, 582…613 |
+| El Mirador de las Lentes | Cordillera de Cristal | 2026-12-31 | 18c969b | bloque (21…22, 14…15), x 1280…1792, z 256…768 → px 715…787, 476…548 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -146,3 +146,11 @@ En la majada aparecen trece ovejas cuando sólo hay doce. Adela pierde un día d
 Mora descubre que el pozo cobra un minuto por balde. La cuerda de la Casa de las Leguas y la moneda sin fecha llevan a la balanza de Yago y al rey grabado por Elisa. Con el cristal recuperado se puede devolver el tiempo a las familias o dejar el agua libre hasta las lluvias.
 
 Maite busca una segunda huella en su jarra y Aníbal convierte la calle de toldos en un instrumento que se escucha con los pies. Nueve lugares, cinco vecinos, tres misiones encadenadas y dos secundarias. Veinte criaturas con escenas propias combaten con agujas que cambian de eje, se repliegan o dejan el centro libre.
+
+## El Mirador de las Lentes
+En la Cordillera de Cristal, bloque de 2 × 2 sectores. Los talladores pulen lentes desde siempre con una regla: la aurora se mira con los ojos, nunca por vidrio. Ventura talló la Gran Lente para leer la aurora y la aurora escribió caras: lo que la lente mira, se lo queda, y baja de vidrio. Ventura la rompió y se fue al nido de auroras; Socorro la volvió a armar para ver a su hijo Benicio, muerto en la cantera.
+
+- Lugares (a 100–150 m entre sí): aldea de talladores con muela, tendederos de lentes y estante de anteojos; cantera de cuarzo; taller de Ventura; la Gran Lente en la loma; el Ojo, lago helado; galería de los vidrios; pulidero de muelas; nido de auroras con el campamento de Ventura; camposanto claro.
+- Vecinos: Genaro (pulidor), Florinda (la del cuaderno), Socorro (armó la lente), Olimpia (pescadora del Ojo), Teodoro (pulidero).
+- Misiones: `ml1_copias`, `ml2_cuaderno`, `ml3_velo` (cadena) y `mls1_ojo`, `mls2_muelas`.
+- Criaturas nuevas (20), con cuerpo de vidrio y dos destellos propios cada una: copia del tallador, copia del niño, lupa andante, prisma reptante, anteojo largo, polilla de aurora, cuarzo bruto, muela suelta, buril saltarín, reflejo tardío, zorro facetado, ciervo vitral, halo errante, ojo de buey, aurora caída, gota lente, caracol espiral, garza de escarcha, velo pulidor, marco vacío.
