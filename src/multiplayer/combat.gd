@@ -178,7 +178,9 @@ func _step(shot: Dictionary,delta: float) -> bool:
 	shot.elapsed = minf(shot.time,shot.elapsed+delta)
 	var next := a.lerp(b,shot.elapsed/shot.time) if projectile else b
 	var targets := []
-	for n in get_tree().get_nodes_in_group(&"enemies"):
+	var dueling: bool = native != null and Coop.duel.fighting(shot.id)
+	# Un enemigo ajeno al duelo no debe consumir el disparo del invitado.
+	for n in ([] if dueling else get_tree().get_nodes_in_group(&"enemies")):
 		var e := n as Enemy
 		if not e or e.combatant.dead or not e.is_visible_in_tree():
 			continue
@@ -188,7 +190,7 @@ func _step(shot: Dictionary,delta: float) -> bool:
 		if near.distance_to(point) > radius or _wall(near,point).distance_to(point) > 0.1:
 			continue
 		targets.append([point.distance_squared_to(last),e.combatant,point])
-	if native and Coop.duel.fighting(shot.id):
+	if dueling:
 		var caster: SpellCaster = native.get_caster(shot.id)
 		if caster:
 			for other: int in Coop.duel.pair:

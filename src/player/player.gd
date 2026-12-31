@@ -93,7 +93,10 @@ var velo: VeloSigilo ## aspecto de fantasma en sigilo
 @onready var interactor: Interactor = $Interactor
 @onready var combat: CombatController = $Combat
 
+const DUEL_LAYER := 30
+
 func _ready() -> void:
+	set_collision_mask_value(DUEL_LAYER,true)
 	add_to_group(&"player")
 	GameSession.player = self
 	combatant.setup(GameSession.stats, GameSession.character.level, Combatant.Faction.PLAYER)

@@ -387,11 +387,11 @@ func _roster(data: Dictionary) -> void:
 			poses.erase(id)
 	changed.emit()
 
-func send_pose(zone: String, pos: Vector3, yaw: float, health: float, motion: int, sheathed := false, mount: Array = []) -> void:
+func send_pose(zone: String, pos: Vector3, yaw: float, health: float, motion: int, sheathed := false, mount: Array = [], cloaked := false) -> void:
 	if not local_id:
 		return
 	serial += 1
-	var packet := [serial, zone, pos, yaw, health, motion, sheathed, mount]
+	var packet := [serial, zone, pos, yaw, health, motion, sheathed, mount, cloaked]
 	if local_id == 1:
 		_accept(1, packet)
 	else:
@@ -415,7 +415,7 @@ func _submit(packet: Array) -> void:
 		_accept(multiplayer.get_remote_sender_id(),packet)
 
 func _accept(id: int, p: Array) -> void:
-	if not _allowed(id,"pose",20) or p.size() != 8:
+	if not _allowed(id,"pose",20) or p.size() not in [8,9] or (p.size()==9 and not p[8] is bool):
 		return
 	if not (p[0] is int and p[1] is String and p[2] is Vector3 and p[3] is float and p[4] is float and p[5] is int):
 		return

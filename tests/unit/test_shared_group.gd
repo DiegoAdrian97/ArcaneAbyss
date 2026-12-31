@@ -101,6 +101,13 @@ func test_only_the_duel_pair_can_damage() -> void:
 	Coop.net.local_id = 1
 	Coop.duel.pair.assign([1,2])
 	ok(MagicUtil.can_hit(a,b),"la pareja puede golpearse")
+	ok(Coop.duel.rival(2) and not Coop.duel.rival(3),"solo el rival bloquea el paso")
+	var remote_hp := b.health
+	b.receive(HitInfo.make(a,10,&"fisico"))
+	ok(b.health<remote_hp,"el anfitrión daña al invitado en la simulación del duelo")
+	var local_hp := a.health
+	a.receive(HitInfo.make(b,10,&"fisico"))
+	ok(a.health<local_hp,"el invitado daña al anfitrión")
 	ok(not MagicUtil.can_hit(observer,a),"observador no puede golpear")
 	ok(not MagicUtil.can_hit(a,observer),"luchador no puede golpear al observador")
 	var before := a.health
@@ -110,6 +117,29 @@ func test_only_the_duel_pair_can_damage() -> void:
 	ok(MagicUtil.can_support(a,a),"puede usar su autocuración")
 	Coop.duel.pair.clear()
 	ok(not MagicUtil.can_hit(a,b),"termina el permiso PvP")
+
+func test_guest_duel_visibility_and_collision() -> void:
+	var pose := [1,"valle",Vector3.RIGHT,0.0,1.0,0,false,[],true]
+	_player_at()
+	Coop.net.local_id = 2
+	Coop.duel.pair.assign([2,3])
+	Coop.net.poses[3] = pose
+	var previous_zone := Coop.zone
+	Coop.zone = "valle"
+	Coop._physics_process(0.0)
+	ok(Coop.duel.concealed(3,pose),"el rival en sigilo desaparece")
+	ok(Coop.duel_body.get_collision_layer_value(Player.DUEL_LAYER),"el sigilo conserva la colisión")
+	pose[8] = false
+	ok(not Coop.duel.concealed(3,pose),"al salir del sigilo reaparece")
+	pose[8] = true
+	Coop.net.local_id = 1
+	ok(not Coop.duel.concealed(3,pose),"el anfitrión espectador sigue viendo al grupo")
+	Coop.net.local_id = 2
+	Coop.duel.pair.clear()
+	Coop._physics_process(0.0)
+	eq(Coop.duel_body.collision_layer,0,"el fin del duelo desactiva la colisión")
+	ok(not Coop.duel.concealed(3,pose),"en cooperativo vuelve a verse")
+	Coop.zone = previous_zone
 
 func test_group_hud_and_red_plates_load() -> void:
 	var hud := preload("res://src/ui/party_hud.gd").new()

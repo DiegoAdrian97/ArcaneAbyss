@@ -27,6 +27,12 @@ func id_of(c: Combatant) -> int:
 func fighting(id: int) -> bool:
 	return id in pair
 
+func rival(id: int) -> bool:
+	return pair.size()==2 and net.local_id!=id and fighting(net.local_id) and fighting(id)
+
+func concealed(id: int, pose: Array) -> bool:
+	return rival(id) and pose.size()>8 and pose[8]
+
 func allowed(a: Combatant,b: Combatant) -> bool:
 	var x := id_of(a)
 	var y := id_of(b)
@@ -38,7 +44,7 @@ func isolated(a: Combatant,b: Combatant) -> bool:
 	return (fighting(id_of(a)) or fighting(id_of(b))) and not allowed(a,b)
 
 func unit(id: int) -> Combatant:
-	if id==1:
+	if id==net.local_id:
 		return GameSession.player_combatant()
 	var caster: SpellCaster = coop.native.get_caster(id)
 	return caster.combatant if caster else null

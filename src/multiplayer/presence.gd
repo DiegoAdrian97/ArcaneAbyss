@@ -171,6 +171,36 @@ func _mark(id: int, point: Vector3, region: String) -> void:
 	if is_instance_valid(tag) and marks.get(id) == tag:
 		_remove(marks,id)
 
+# El cuerpo visual se interpola y puede estar oculto o montado. La cápsula
+# sigue la posición física del rival en ambas máquinas, incluso entre invitados.
+var duel_body: StaticBody3D
+
+func _physics_process(_delta: float) -> void:
+	if net.local_id and not zone.is_empty() and is_instance_valid(GameSession.player):
+		for id: int in duel.pair:
+			if not duel.rival(id) or not net.poses.has(id):
+				continue
+			var pose: Array = net.poses[id]
+			if pose[1]!=zone or pose[4]<=0:
+				continue
+			if not duel_body:
+				duel_body = StaticBody3D.new()
+				duel_body.collision_mask = 0
+				duel_body.collision_layer = 0
+				var shape := CollisionShape3D.new()
+				var capsule := CapsuleShape3D.new()
+				capsule.radius = 0.35
+				capsule.height = 1.8
+				shape.shape = capsule
+				shape.position.y = 0.9
+				duel_body.add_child(shape)
+				add_child(duel_body)
+			duel_body.global_position = pose[2]
+			duel_body.set_collision_layer_value(Player.DUEL_LAYER,true)
+			return
+	if duel_body:
+		duel_body.collision_layer = 0
+
 func _process(delta: float) -> void:
 	if not net.peer and not link.busy:
 		if trip.helping() and get_tree().current_scene and get_tree().current_scene.scene_file_path == SceneRouter.WORLD:
@@ -212,7 +242,7 @@ func _process(delta: float) -> void:
 			var speed := player.velocity.length()
 			var motion := 3 if not player.is_on_floor() else (2 if speed > 2.3 else (1 if speed > 0.2 else 0))
 			var hp := clampf(player.combatant.health / maxf(1,player.combatant.max_health()),0,1)
-			net.send_pose(zone,player.global_position,player.body.global_rotation.y,hp,motion,player.body.sheathed,MountMirror.state(player))
+			net.send_pose(zone,player.global_position,player.body.global_rotation.y,hp,motion,player.body.sheathed,MountMirror.state(player),VeloSigilo.activo(player.combatant))
 		_update_hud(player)
 	for id: int in net.poses:
 		if id == net.local_id:
@@ -234,6 +264,8 @@ func _process(delta: float) -> void:
 			actors[id] = body
 			body.global_position = target
 			body.rotation.y = packet[3]
+		# Ocultar también el equipo y la placa. La colisión es independiente.
+		body.visible = not duel.concealed(id,packet)
 		body.sheathed = packet.size()>6 and packet[6]
 		var mounted := MountMirror.show(body,packet[7] if packet.size()>7 else [],delta)
 		var weight := 1.0 - exp(-18.0 * delta)

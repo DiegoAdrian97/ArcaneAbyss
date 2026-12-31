@@ -157,7 +157,13 @@ func forward() -> Vector3:
 
 func receive(hit: HitInfo) -> HitResult:
 	hit.target = self
-	if peer_id: # el golpe se resuelve en la PC de ese jugador, con su esquiva y su bloqueo
+	# En duelo el anfitrión conserva ambas vidas y decide el golpe final.
+	# Solo los golpes de mundo se delegan a la PC del invitado.
+	if peer_id and Coop.duel.fighting(peer_id):
+		if not Coop.duel.allowed(hit.source,self):
+			return HitResult.new()
+		return CombatResolver.resolve(hit)
+	if peer_id:
 		EventBus.peer_hit.emit(peer_id, hit)
 		return HitResult.new()
 	return CombatResolver.resolve(hit)
