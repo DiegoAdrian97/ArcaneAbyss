@@ -21,18 +21,18 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Dimensión del Vacío | `dimension_vacio` | 1 de 8 |
 | **Total** | | 12 de 88 |
 
-## Ciudades y fortalezas
+## Fortalezas y ciudad
 
 Una por región, dentro de las 8 de cada una. Estado: libre, en curso o hecha. Reglas en `AGENTS.md`.
 
-| región | idea | nombre | estado | quién |
+| región | formato | nombre | estado | quién |
 |---|---|---|---|---|
-| Cumbres Eternas | fortaleza de hielo y piedra | | libre | |
-| Tierras Calcinadas | ciudadela de obsidiana | | libre | |
-| Desierto de Cristal | ciudad amurallada | | libre | |
-| Reino Sumergido | ciudad hundida | | libre | |
-| Archipiélago Celestial | fortaleza flotante | | libre | |
-| Valle de Ceniza | castillo con su villa | | libre | |
+| Cumbres Eternas | fortaleza de un solo cuerpo contra la montaña | | libre | |
+| Tierras Calcinadas | ciudadela vertical alrededor de un cráter | | libre | |
+| Desierto de Cristal | ciudad amurallada (la única ciudad) | | libre | |
+| Reino Sumergido | palacio hundido en ruinas | | libre | |
+| Archipiélago Celestial | fortaleza en varias islas con puentes | | libre | |
+| Valle de Ceniza | castillo sobre una loma | | libre | |
 
 ## En curso
 
