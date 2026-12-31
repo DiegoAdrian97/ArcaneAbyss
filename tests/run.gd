@@ -1,5 +1,6 @@
 extends SceneTree
 ## Ejecuta los métodos test_* de tests/unit/test_*.gd. Sale con 1 si algo falla.
+## Argumento: parte del nombre de un archivo, o "2/3" = la segunda de tres tandas (así las reparte el workflow).
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -14,9 +15,12 @@ func _run() -> void:
 	var total := 0
 	var failed := 0
 	var files := Array(DirAccess.get_files_at("res://tests/unit"))
+	files = files.filter(func(f: String) -> bool: return f.begins_with("test_") and f.ends_with(".gd"))
 	files.sort()
-	for f: String in files:
-		if not (f.begins_with("test_") and f.ends_with(".gd")) or (not filter.is_empty() and not filter[0] in f):
+	var part: PackedStringArray = filter[0].split("/") if not filter.is_empty() and "/" in filter[0] else PackedStringArray()
+	for i in files.size():
+		var f: String = files[i]
+		if i % int(part[1]) != int(part[0]) - 1 if part else (not filter.is_empty() and not filter[0] in f):
 			continue
 		var script := load("res://tests/unit/" + f) as GDScript
 		if script == null or not script.can_instantiate():

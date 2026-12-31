@@ -41,13 +41,15 @@ jobs:
     needs: importar
     name: ${{ matrix.nombre }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         include:
           - { nombre: "compila todo", cmd: "bash tools/gd check" }
-          - { nombre: "unitarias (enemigos, mundo, historia y el resto)", cmd: "bash tools/gd run -s res://tests/run.gd" }
+          - { nombre: "unitarias 1 de 3", cmd: "bash tools/gd run -s res://tests/run.gd -- 1/3" }
+          - { nombre: "unitarias 2 de 3", cmd: "bash tools/gd run -s res://tests/run.gd -- 2/3" }
+          - { nombre: "unitarias 3 de 3", cmd: "bash tools/gd run -s res://tests/run.gd -- 3/3" }
           - { nombre: "cooperativo: partida", cmd: "bash tests/coop/partida.sh" }
           - { nombre: "cooperativo: enlace", cmd: "bash tests/coop/enlace.sh" }
           - { nombre: "cooperativo: grupo", cmd: "bash tests/coop/grupo.sh" }
@@ -85,7 +87,7 @@ jobs:
           - { nombre: "manos: talar", cmd: "bash -o pipefail tools/gd manos -- talar" }
           - { nombre: "manos: veinte", cmd: "bash -o pipefail tools/gd manos -- veinte" }
     env:
-      T: "4800"
+      T: "1200" # la más larga tarda unos 6 minutos: lo que pase de 20 está trabado
       WS_DIR: /tmp/ws
     steps:
       - uses: actions/checkout@v4
@@ -104,10 +106,28 @@ jobs:
       - name: Importar
         run: timeout 1800 godot --headless --path . --import > /tmp/import.log 2>&1 || { tail -40 /tmp/import.log; exit 1; }
       - name: Prueba
+        env:
+          CMD: ${{ matrix.cmd }}
         run: |
           set +e
-          ( ${{ matrix.cmd }} ) 2>&1 | tee /tmp/prueba.log
-          codigo=${PIPESTATUS[0]}
+          setsid bash -c "$CMD" > >(tee /tmp/prueba.log) 2>&1 &
+          pid=$!
+          # Una prueba que se cae con un SCRIPT ERROR deja a Godot abierto sin hacer nada. Si después del error
+          # pasan 3 minutos sin nada nuevo se corta, y queda en rojo igual. El aviso de la cámara no es avance.
+          antes=-1; quieta=0
+          while kill -0 $pid 2>/dev/null; do
+            sleep 5
+            ahora=$(grep -cvE "Interpolated Camera3D|camera_3d.cpp" /tmp/prueba.log)
+            if [ "$ahora" = "$antes" ]; then quieta=$((quieta + 5)); else quieta=0; antes=$ahora; fi
+            if [ $quieta -ge 180 ] && grep -q "SCRIPT ERROR" /tmp/prueba.log; then
+              echo "::error::quedó trabada después de un SCRIPT ERROR: cortada"
+              pkill -KILL -s $pid
+              break
+            fi
+          done
+          wait $pid
+          codigo=$?
+          sleep 1 # que tee termine de escribir
           grep -q "SCRIPT ERROR" /tmp/prueba.log && codigo=1
           if [ $codigo -ne 0 ]; then
             # Las anotaciones se leen por la API sin bajar el log entero.
