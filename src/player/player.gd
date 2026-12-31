@@ -168,7 +168,7 @@ func slope() -> float:
 func _process(_delta: float) -> void:
 	winded = move_toward(winded, 1.0 if sprinting and velocity.length_squared() > 9.0 else 0.0, _delta * (0.18 if sprinting else 0.22))
 	body.visible = not dead and not transformed()
-	if dead or riding.active(): # montado lo ubica Riding, en la silla
+	if dead or riding.seated(): # montado lo ubica Riding, en la silla
 		return
 	body.looking_back = false
 	var difference := wrapf(look_yaw-_body_yaw,-PI,PI)
@@ -232,9 +232,9 @@ func step_length() -> float:
 
 ## La llama la cámara al terminar su cuadro: primero la animación, después el cuerpo bajo el ojo.
 func place_body(delta: float) -> void:
-	body.motion(delta, velocity, is_on_floor() and not riding.active() and not dead)
+	body.motion(delta, velocity, is_on_floor() and not riding.seated() and not dead)
 	body.advance(delta)
-	if not dead and not riding.active():
+	if not dead and not riding.seated():
 		body.follow_eye(head.global_position, look_yaw)
 		if not body.first_person and is_on_floor():
 			body.plant_feet(delta, get_rid())
@@ -302,6 +302,7 @@ func apply_command(cmd: PlayerCommand, delta: float) -> void:
 	look_yaw = cmd.yaw
 	look_pitch = clampf(cmd.pitch, riding.lowest(), PlayerInput.PITCH_LIMIT)
 	rotation.y = look_yaw
+	riding.sync_seat()
 	riding.key(pressed & PlayerCommand.MOUNT != 0, released & PlayerCommand.MOUNT != 0, cmd.has(PlayerCommand.MOUNT), delta)
 	riding.check_shelter(delta)
 	var hands := riding.hands(cmd)
@@ -309,7 +310,11 @@ func apply_command(cmd: PlayerCommand, delta: float) -> void:
 		viewmodel.draw()
 	_side_input = cmd.move.x
 	combat.update(hands, pressed & hands.buttons, released, delta)
-	if riding.active():
+	if riding.carried():
+		_dash_left = 0.0
+		riding.ride_along()
+		_fall_speed = 0.0
+	elif riding.active():
 		_dash_left = 0.0
 		_ride(cmd, pressed, delta)
 	else:
@@ -336,7 +341,7 @@ var _dash_velocity := Vector3.ZERO
 var _side_input := 0.0
 
 func can_dash() -> bool:
-	return not dead and not riding.active() and is_on_floor() and dodge_left <= 0.0 and _dash_left <= 0.0 and combatant.speed_mult() > 0.0
+	return not dead and not riding.seated() and is_on_floor() and dodge_left <= 0.0 and _dash_left <= 0.0 and combatant.speed_mult() > 0.0
 
 func start_dash(distance: Vector2) -> void:
 	if not can_dash():

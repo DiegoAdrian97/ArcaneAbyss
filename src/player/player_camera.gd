@@ -107,7 +107,7 @@ func _process(delta: float) -> void:
 	var local_vel := Basis(Vector3.UP, -player.look_yaw) * player.velocity
 	var moving := player.is_on_floor() and player.dodge_left <= 0.0
 	var amount := clampf(Vector2(local_vel.x, local_vel.z).length() / Player.WALK, 0.0, 1.4) if moving else 0.0
-	if player.riding.active():
+	if player.riding.seated():
 		amount = 0.0 # montado mueve el lomo, no los pasos
 	_bob = lerpf(_bob, amount, 1.0 - exp(-10.0 * delta))
 	var phase := player.stride * PI
@@ -149,7 +149,7 @@ func _update_view(delta: float) -> void:
 	_framing = move_toward(_framing,1.0 if third_person else 0.0,delta*4.5)
 	_side = lerpf(_side,shoulder,1.0-exp(-10.0*delta))
 	if _framing > 0.0 and not player.dead:
-		var mounted := player.riding.active()
+		var mounted := player.riding.seated()
 		var follow := zoom_distance + (2.6 if mounted else 0.0)
 		if mounted and player.riding.flying:
 			follow += clampf(player.velocity.length()/16.0,0.0,1.5)
@@ -181,7 +181,7 @@ func _update_view(delta: float) -> void:
 	var close := offset == Vector3.ZERO
 	if player.body.first_person != close:
 		player.body.first_person = close
-		player.viewmodel.visible = close and not player.transformed() and not player.dead and not player.riding.active()
+		player.viewmodel.visible = close and not player.transformed() and not player.dead and not player.riding.seated()
 
 func _on_shake(strength: float, seconds: float) -> void:
 	_trauma = clampf(maxf(_trauma, strength), 0.0, 1.0)

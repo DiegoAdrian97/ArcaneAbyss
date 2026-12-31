@@ -19,12 +19,15 @@ const LOST := 60.0
 const STEP := 0.75
 const WIND := 26.0 ## metros antes del borde en que el viento empieza a empujar
 const HOVER_SINK := 5.0
+const PILLION := 0.5 ## el acompañante va esto más atrás que el dueño
 
 var id: StringName = &""
 var flying := false
 var heading := 0.0 ## hacia dónde va el animal; la mirada es libre
 var pace := 0.0 ## m/s para adelante
 var look: MountLook
+var _driver := 0 ## cooperativo: en la montura de quién voy de acompañante (0 = de nadie)
+var _driver_mount: StringName = &""
 ## Si ya se borró, null: en la versión instalada tocar algo borrado cierra el juego.
 var actor: MountActor: ## suelto en el mundo
 	get:
@@ -65,7 +68,9 @@ var _thud := 0.0 ## cuánto se hunde la silla por el golpe
 func _ready() -> void:
 	player.combatant.damaged.connect(_on_hurt)
 	EventBus.combat_state_changed.connect(_combat_changed)
-	EventBus.player_died.connect(func() -> void: dismount(true))
+	EventBus.player_died.connect(func() -> void:
+		step_off()
+		dismount(true))
 	EventBus.equipment_changed.connect(func(_s: StringName) -> void: _chip())
 
 func _exit_tree() -> void:
@@ -75,13 +80,21 @@ func _exit_tree() -> void:
 func active() -> bool:
 	return id != &""
 
+## De acompañante: no maneja, solo mira.
+func carried() -> bool:
+	return _driver != 0
+
+## Arriba de un animal, propio o ajeno.
+func seated() -> bool:
+	return active() or carried()
+
 ## Altura de los ojos sobre el piso; sube y baja de a poco.
 func eye_height() -> float:
 	return _eye
 
 ## Hasta dónde se puede mirar para abajo. Girado hacia la grupa el cuello no da para verse la propia espalda: se ven el anca y el camino.
 func lowest() -> float:
-	if not active():
+	if not seated():
 		return -PlayerInput.PITCH_LIMIT
 	return lerpf(-PlayerInput.PITCH_LIMIT, -0.5, smoothstep(0.6, 1.3, absf(angle_difference(heading, player.look_yaw))))
 
@@ -104,8 +117,12 @@ func key(pressed: bool, released: bool, held: bool, delta: float) -> void:
 		tap()
 
 func tap() -> void:
-	if active():
+	if carried():
+		_ask_off()
+	elif active():
 		dismount()
+	elif _join() != 0:
+		Coop.net.ask_ride(_join())
 	elif is_instance_valid(actor) and actor.global_position.distance_to(player.global_position) < REACH + actor.reach() and _in_sight(actor):
 		mount(actor.id)
 	else:
@@ -135,6 +152,8 @@ func _combat_changed(on: bool) -> void:
 		actor = null
 
 func check_shelter(delta: float) -> void:
+	if carried():
+		return
 	if GameSession.in_combat and not active():
 		_combat_changed(true)
 		return
@@ -197,7 +216,7 @@ func adopt(which: StringName, with: MountLook, at: Vector3, yaw: float) -> void:
 # ---------------- Subir y bajar ----------------
 
 func mount(which: StringName, from: MountActor = null) -> void:
-	if active() or player.dead or _under_roof():
+	if seated() or player.dead or _under_roof():
 		return
 	if GameSession.in_combat:
 		EventBus.toast.emit("En plena pelea no se monta.", &"mal")
@@ -289,9 +308,116 @@ func _set_body(shape: Shape3D) -> void:
 
 ## Cualquier daño te baja, sea cual sea el animal. En el aire no: se aguanta hasta tocar tierra. La caída propia no cuenta.
 func _on_hurt(hit: HitInfo, r: HitResult) -> void:
+	if carried() and not _high() and r.final > 0.0 and not hit.tags.has(&"caida"):
+		step_off()
+		EventBus.toast.emit("Te bajaron de la montura.", &"mal")
 	if active() and not flying and r.final > 0.0 and not hit.tags.has(&"caida"):
 		dismount(true)
 		EventBus.toast.emit("Te bajaron de la montura.", &"mal")
+
+# ---------------- Acompañante (cooperativo) ----------------
+
+## El animal en el que va montado otro jugador, como se ve en esta PC.
+static func look_of(who: int) -> MountLook:
+	var other := Coop.actors.get(who) as PlayerBody
+	if not is_instance_valid(other) or not other.reins or not other.has_meta("mount"):
+		return null
+	return other.get_meta("mount") as MountLook
+
+## El compañero montado que está cerca, a la vista y con el asiento libre; 0 si no hay.
+func _join() -> int:
+	if not Coop.net.local_id or player.dead:
+		return 0
+	var ahead := -Basis(Vector3.UP, player.look_yaw).z
+	for who: int in Coop.actors:
+		var beast := look_of(who)
+		if beast == null or who in Coop.net.rides.values() or Coop.net.rides.has(who):
+			continue
+		var to := (beast.global_position - player.global_position).slide(Vector3.UP)
+		if to.length() > REACH or ahead.dot(to.normalized()) < 0.5:
+			continue
+		var ray := PhysicsRayQueryParameters3D.create(player.eye_position(), beast.global_position + Vector3.UP * 1.2, 1, [player.get_rid()])
+		if player.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
+			return who
+	return 0
+
+func _high() -> bool:
+	var ground := World.ground_y(player.global_position)
+	return is_finite(ground) and player.global_position.y - ground > 2.5
+
+func _ask_off() -> void:
+	if _high():
+		EventBus.toast.emit("Bajá a tierra primero.", &"mal")
+		return
+	Coop.net.ask_ride(0)
+
+## Sigue lo que dice el anfitrión: sube o baja cuando cambia el reparto de asientos.
+func sync_seat() -> void:
+	var want: int = Coop.net.rides.get(Coop.net.local_id, 0) if Coop.net.local_id else 0
+	if want != 0 and (active() or player.dead or look_of(want) == null):
+		Coop.net.ask_ride(0)
+		want = 0
+	if want == _driver:
+		return
+	if carried():
+		_step_down()
+	if want != 0:
+		_board(want)
+
+func _board(who: int) -> void:
+	if is_instance_valid(actor):
+		actor.queue_free()
+		actor = null
+	_driver = who
+	_driver_mount = look_of(who).id
+	_left = player.global_position
+	_dip = 0.0
+	_rise = 0.0
+	player.sprinting = false
+	player.velocity = Vector3.ZERO
+	player.combat.cancel()
+	EventBus.toast.emit("Vas atrás. %s te baja." % UiKit.key_label(&"montura"), &"info")
+	mounted.emit(_driver_mount)
+
+## Bajarse por una causa propia (golpe, caída, viaje): se avisa al anfitrión.
+func step_off() -> void:
+	if carried():
+		Coop.net.ask_ride(0)
+		Coop.net.rides.erase(Coop.net.local_id)
+		_step_down()
+
+func _step_down() -> void:
+	_driver = 0
+	player.body.reins = false
+	player.body.looking_back = false
+	player.body.rotation = Vector3(0, player.body.rotation.y, 0)
+	player.velocity = Vector3.ZERO
+	if _high(): # el dueño se fue en pleno vuelo: se cae sin lastimarse
+		player.combatant.procs[&"pluma"] = player.combatant.clock + 60.0
+	else:
+		var side := Basis(Vector3.UP, heading).x * (float(Mounts.DEFS[_driver_mount].radius) + 0.75)
+		for s: float in [-1.0, 1.0]:
+			if not player.test_move(player.global_transform, side * s):
+				player.global_position += side * s
+				break
+	dismounted.emit()
+
+func ride_along() -> void:
+	var beast := look_of(_driver)
+	if beast == null:
+		step_off()
+		return
+	heading = beast.global_rotation.y
+	player.global_position = beast.global_position + beast.global_basis.z.slide(Vector3.UP).normalized() * PILLION
+	player.velocity = Vector3.ZERO
+
+## Sienta a un acompañante detrás de la silla; vale para el propio y para los que se ven.
+static func sit_behind(body: PlayerBody, beast: MountLook) -> void:
+	var saddle := beast.global_transform * beast.saddle()
+	var lean := beast.global_basis.orthonormalized().slerp(saddle.basis.orthonormalized(), 0.6)
+	body.ride(beast.id, beast.clip() == &"run", beast.cycle() if beast.clip() == &"run" else -1.0)
+	body.reins = true
+	body.global_transform = Transform3D(lean, saddle.origin + lean.z * PILLION - lean * Vector3(0, HIPS, PlayerBody.ATRAS - CANTLE))
 
 # ---------------- Andar ----------------
 
@@ -530,7 +656,11 @@ func _process(delta: float) -> void:
 	var goal := Player.EYE_HEIGHT
 	if active():
 		goal = Mounts.seat(id).y + EYE
+	elif carried():
+		goal = Mounts.seat(_driver_mount).y + EYE
 	_eye = lerpf(_eye, goal, 1.0 - exp(-7.0 * delta))
+	if carried() and look_of(_driver) != null:
+		sit_behind(player.body, look_of(_driver))
 	if not active() or not is_instance_valid(look):
 		return
 	var at := player.head.body_position()
@@ -618,6 +748,9 @@ func _chip() -> void:
 ## Dónde guardar la partida: en el aire, el piso de abajo si se puede estar parado ahí; si no, donde despegó.
 func save_position() -> Vector3:
 	var p := player.global_position
+	if carried():
+		var floor_y := World.ground_y(p)
+		return Vector3(p.x, floor_y + 0.1, p.z) if is_finite(floor_y) and floor_y >= 0.0 else _left
 	if not flying:
 		return p
 	var ground := World.ground_y(p)
@@ -628,6 +761,10 @@ func save_position() -> Vector3:
 
 ## Montado las manos van en las riendas. Si se pide pelear, baja y pelea en el mismo movimiento; en el aire no, que es una caída.
 func hands(cmd: PlayerCommand) -> PlayerCommand:
+	if carried():
+		var still := PlayerCommand.from_dict(cmd.to_dict())
+		still.buttons &= ~FIGHT
+		return still
 	if not active():
 		return cmd
 	if cmd.buttons & FIGHT and not flying:

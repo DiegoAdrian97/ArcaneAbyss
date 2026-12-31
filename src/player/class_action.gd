@@ -186,7 +186,7 @@ func cycle() -> void:
 		_notice("Forma elegida · "+FORMS[chosen])
 
 func use() -> void:
-	if p.dead or p.riding.active() or c.speed_mult() <= 0 or c.benchmark_protected or p.caster.recovery > 0:
+	if p.dead or p.riding.seated() or c.speed_mult() <= 0 or c.benchmark_protected or p.caster.recovery > 0:
 		return
 	if form != "":
 		end_form()
@@ -354,7 +354,7 @@ func _physics_process(delta: float) -> void:
 		if not UiManager.is_open():
 			use()
 	if form != "":
-		if p.dead or p.riding.active() or c.clock >= active_until or (form == "Águila" and pulse <= 0 and (not is_instance_valid(World.current) or not World.current.continent or p.riding._under_roof())):
+		if p.dead or p.riding.seated() or c.clock >= active_until or (form == "Águila" and pulse <= 0 and (not is_instance_valid(World.current) or not World.current.continent or p.riding._under_roof())):
 			end_form()
 		else:
 			pulse -= delta
@@ -398,7 +398,7 @@ func _cast(s: SpellSpec, source: Combatant) -> void:
 ## Solo lo que está pasando: forma, ventana activa, marca o recarga. En reposo no hay nada en pantalla.
 func _hint() -> void:
 	label.hide()
-	if p.dead or p.riding.active() or UiManager.is_open() or c.benchmark_protected or not LESSONS.has(c.hero_class):
+	if p.dead or p.riding.seated() or UiManager.is_open() or c.benchmark_protected or not LESSONS.has(c.hero_class):
 		return
 	var lines := PackedStringArray()
 	var prey := _target(3.2)

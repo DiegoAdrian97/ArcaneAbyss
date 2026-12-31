@@ -731,6 +731,7 @@ func _corriente(p: Player, step: float) -> void:
 	if _hundido < AGUANTE:
 		return
 	_hundido = 0.0
+	p.riding.step_off()
 	if p.riding.active():
 		p.riding.dismount()
 	var back := _orilla if _orilla.is_finite() else Vector3(at.x, level + 1.0, at.z)

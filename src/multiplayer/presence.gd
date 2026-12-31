@@ -269,7 +269,14 @@ func _process(delta: float) -> void:
 		body.sheathed = packet.size()>6 and packet[6]
 		var mounted := MountMirror.show(body,packet[7] if packet.size()>7 else [],delta)
 		var weight := 1.0 - exp(-18.0 * delta)
-		if not mounted:
+		var mount: MountLook
+		if net.rides.has(id): # va de acompañante: se sienta en el animal del dueño
+			var driver: int = net.rides[id]
+			mount = player.riding.look if driver == net.local_id else Riding.look_of(driver)
+		if is_instance_valid(mount):
+			Riding.sit_behind(body,mount)
+			body.advance(delta)
+		elif not mounted:
 			body.global_position = target if body.global_position.distance_to(target) > 6 else body.global_position.lerp(target,weight)
 			body.rotation.y = lerp_angle(body.rotation.y,packet[3],weight)
 			body.play([&"idle",&"walk",&"run",&"jump"][packet[5]])

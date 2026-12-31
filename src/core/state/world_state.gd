@@ -12,6 +12,10 @@ var _hour := 9.0
 var _day := 1
 func _shared() -> bool:
 	return is_instance_valid(Coop) and Coop.story and self==GameSession.world and Coop.story.under_host_sky()
+## De visita, la hora y el clima son los del anfitrión.
+func hosted_sky() -> bool:
+	return _shared()
+
 var hour: float:
 	get:
 		return float(Coop.story.environment.get("hour",_hour)) if _shared() else _hour

@@ -10,11 +10,13 @@ signal dropped ## se cortó sin que nadie se fuera: conviene volver a entrar
 signal ended ## el anfitrión cerró la sala o nos sacó
 signal notice(line: String)
 
-const VERSION := "coop-9" # subirlo cuando cambien los mensajes: Windows y Mac se entienden si coincide
+const VERSION := "coop-10" # subirlo cuando cambien los mensajes: Windows y Mac se entienden si coincide
 const PORT := 27481
 const Keys := preload("res://src/multiplayer/invite.gd")
 var members := {}
 var poses := {}
+var rides := {} ## pasajero -> dueño de la montura; lo decide el anfitrión
+const SEAT_REACH := 6.0
 var status := "Sin conexión"
 var peer: ENetMultiplayerPeer
 var local_id := 0
@@ -132,6 +134,7 @@ func stop(reason := "Sin conexión") -> void:
 	last_frame = 0
 	frame_no = 0
 	poses.clear()
+	rides.clear()
 	tale = {}
 	pending.clear()
 	rates.clear()
@@ -195,6 +198,8 @@ func _process(_delta: float) -> void:
 		if pending[id] < now:
 			pending.erase(id)
 			peer.disconnect_peer(id)
+	if local_id == 1:
+		_check_rides(now)
 	for seat: String in _saved.keys():
 		if _saved[seat].until < now:
 			_saved.erase(seat)
@@ -352,6 +357,10 @@ func _forget(id: int) -> void:
 	_nonces.erase(id)
 	poses.erase(id)
 	rates.erase(id)
+	for passenger: int in rides.keys():
+		if passenger == id or rides[passenger] == id:
+			rides.erase(passenger)
+	_send_rides.call_deferred()
 
 func _departed(id: int) -> void:
 	_forget(id)
@@ -371,6 +380,7 @@ func _publish() -> void:
 	for id: int in members:
 		if id != 1 and _alive(id):
 			_roster.rpc_id(id,members)
+	_send_rides()
 	changed.emit()
 
 @rpc("authority","call_remote","reliable")
@@ -700,3 +710,63 @@ func tell_group(target: int, feature: String, action: String, data := {}) -> voi
 func _group_tell(feature: String, action: String, data: Dictionary) -> void:
 	if feature in ["rescue","trade","scene","story","duel"] and var_to_bytes(data).size()<=(262144 if feature in ["scene","story"] else 49152):
 		group_update.emit(feature,action,data)
+
+# --- Asiento trasero ---
+
+## Pedir subir a la montura de `driver`; 0 = bajarse.
+func ask_ride(driver: int) -> void:
+	if local_id == 1:
+		_ride(1, driver)
+	elif local_id > 1:
+		_ride_ask.rpc_id(1, driver)
+
+@rpc("any_peer","call_remote","reliable",4)
+func _ride_ask(driver: int) -> void:
+	if local_id == 1:
+		_ride(multiplayer.get_remote_sender_id(), driver)
+
+func _ride(id: int, driver: int) -> void:
+	if driver == 0:
+		if rides.erase(id):
+			_send_rides()
+		return
+	if id == driver or rides.has(id) or rides.has(driver) or id in rides.values() or driver in rides.values():
+		return
+	if not _can_share(id, driver) or _mounted(id) or (poses[id][2] as Vector3).distance_to(poses[driver][2]) > SEAT_REACH:
+		return
+	rides[id] = driver
+	_send_rides()
+
+func _mounted(id: int) -> bool:
+	var mount: Array = poses[id][7]
+	return not mount.is_empty() and mount[1]
+
+## Los dos en la sala, en el mismo lugar, en pie, y el dueño montado.
+func _can_share(passenger: int, driver: int) -> bool:
+	for id: int in [passenger, driver]:
+		if not members.has(id) or not poses.has(id) or poses[id][1] == "" or poses[id][4] <= 0.0:
+			return false
+	return poses[passenger][1] == poses[driver][1] and _mounted(driver)
+
+func _check_rides(now: int) -> void:
+	var changes := false
+	for passenger: int in rides.keys():
+		var driver: int = rides[passenger]
+		var lost := driver != 1 and now - int(pose_time.get(driver, 0)) > 3000
+		if lost or not _can_share(passenger, driver):
+			rides.erase(passenger)
+			changes = true
+	if changes:
+		_send_rides()
+
+func _send_rides() -> void:
+	if local_id != 1:
+		return
+	for id: int in members:
+		if id != 1 and _alive(id):
+			_rides.rpc_id(id, rides)
+
+@rpc("authority","call_remote","reliable",4)
+func _rides(data: Dictionary) -> void:
+	if _trusted:
+		rides = data

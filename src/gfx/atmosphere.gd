@@ -241,7 +241,9 @@ func set_weather(id: StringName, seconds: float = 8.0) -> void:
 	if _weather_blend and _weather_blend.is_valid():
 		_weather_blend.kill()
 	var requested := id
-	if not SettingsService.get_value(&"video", &"dynamic_weather"):
+	var host := _world()
+	var visiting: bool = host != null and host.has_method(&"hosted_sky") and host.call(&"hosted_sky")
+	if not visiting and not SettingsService.get_value(&"video", &"dynamic_weather"):
 		id = &"despejado"
 		seconds = 0.0
 		_flash = 0.0

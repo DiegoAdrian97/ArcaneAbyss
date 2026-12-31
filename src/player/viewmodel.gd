@@ -716,7 +716,7 @@ static func wall_fold(distance: float) -> float:
 
 func _process(delta: float) -> void:
 	global_transform = player.head.global_transform
-	visible = player.body.first_person and not player.transformed() and not player.dead and not player.riding.active() # montado se ven las manos del cuerpo, en las riendas
+	visible = player.body.first_person and not player.transformed() and not player.dead and not player.riding.seated() # montado se ven las manos del cuerpo, en las riendas
 	_time += delta
 	_cast_timer = maxf(0.0,_cast_timer-delta)
 	var k := 1.0 - exp(-12.0 * delta)

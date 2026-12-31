@@ -100,6 +100,7 @@ func _show_detail() -> void:
 		var p := GameSession.player as Player
 		UiManager.close()
 		if is_instance_valid(p):
+			p.riding.step_off()
 			if p.riding.active():
 				p.riding.dismount()
 			if not p.riding.active():

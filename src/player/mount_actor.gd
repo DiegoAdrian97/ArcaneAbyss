@@ -81,6 +81,7 @@ static func _make(which: StringName, with: MountLook, who: Player, at: Vector3, 
 
 func _handles() -> void:
 	_use = Interactable.new()
+	_use.local = true
 	_use.uid = StringName("montura/%s" % id)
 	_use.prompt = "Montar a %s" % Mounts.DEFS[id].name
 	_use.use_size = Vector3(1.6, 2.0, 1.9)
@@ -88,6 +89,7 @@ func _handles() -> void:
 	add_child(_use)
 	_use.used.connect(func(_p: Node) -> void: player.riding.mount(id, self))
 	_head = Interactable.new()
+	_head.local = true
 	_head.uid = StringName("montura/%s/cabeza" % id)
 	_head.prompt = "Acariciar a %s" % Mounts.DEFS[id].name
 	_head.use_size = Vector3(0.8, 0.9, 0.8)
@@ -97,6 +99,7 @@ func _handles() -> void:
 	if id == &"buey": # las alforjas: el baúl de siempre, a mano
 		var bags := Stash.new()
 		bags.bags = true
+		bags.local = true
 		bags.uid = &"montura/alforjas"
 		bags.position = Vector3(0, 0.2, 1.35)
 		add_child(bags)

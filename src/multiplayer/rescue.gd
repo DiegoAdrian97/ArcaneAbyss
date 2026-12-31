@@ -66,6 +66,7 @@ func intercept(c: Combatant, amount: float) -> bool:
 	if p:
 		p.combat.cancel()
 		p.caster.stop_channel()
+		p.riding.step_off()
 		if p.riding.active():
 			p.riding.dismount(true,true)
 	net.ask_group("rescue","down",{})

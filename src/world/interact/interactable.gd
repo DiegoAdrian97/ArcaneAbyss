@@ -12,6 +12,7 @@ signal used(player: Node)
 ## Caja de uso; debe envolver al sólido para que el rayo la toque primero.
 @export var use_size: Vector3 = Vector3(1.2, 1.4, 1.2)
 var use_sound: StringName = &""
+var local := false ## de cada jugador (su montura): de visita se usa acá, no en la partida del anfitrión
 
 func _ready() -> void:
 	collision_layer = 1 << 5
@@ -38,7 +39,7 @@ func _use(_player: Node) -> bool:
 	return true
 
 func interact(player: Node) -> void:
-	if Coop.story.following():
+	if Coop.story.following() and not local:
 		if get_parent() is Npc:
 			Coop.story.command("open_dialogue",{"npc":String((get_parent() as Npc).npc_id)})
 		else:

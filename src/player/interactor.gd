@@ -33,6 +33,9 @@ func refocus() -> void:
 func interact() -> void:
 	if not is_instance_valid(target):
 		return
+	if player.riding.carried() and not Riding.from_saddle(target):
+		EventBus.toast.emit("Bajá de la montura primero.", &"info")
+		return
 	if player.riding.active() and not Riding.from_saddle(target): # baja y lo hace
 		if player.riding.flying:
 			EventBus.toast.emit("Bajá a tierra primero.", &"mal")
