@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"calcinadas"
+dialogue = &"dlg_fulgencio"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 6, "point": "parada_fulgencio1"}, {"anim": "work", "hour": 9, "point": "parada_fulgencio2"}, {"anim": "sit", "hour": 12, "point": "parada_fulgencio3"}, {"anim": "walk", "hour": 15, "point": "parada_fulgencio4"}, {"anim": "work", "hour": 17, "point": "parada_fulgencio1"}, {"anim": "idle_b", "hour": 22, "point": "parada_fulgencio5"}])
+greetings = {
+1: ["Balde que no pierde, balde que no trabajó. Dame, que te lo miro.", "No aplaudas fuerte, haceme el favor. Me tiro cuerpo a tierra."],
+50: ["Te remendé la cantimplora. No estaba rota. Ahora tampoco."],
+"extra": [{"conditions": [{"type": "flag", "id": "fuego_extinguido", "value": true}], "lines": ["Estoy haciendo una que dibuja un perro. Me sale una mesa. Una mesa hermosa, en el cielo.", "¡PUM! Ja. Lo dije con la boca. ¿Viste que no pasa nada?"]}]
+}
+aspecto = {
+&"barba": &"barba_candado",
+&"canas": 0.8,
+&"cara": &"kofi",
+&"color": &"ceniza",
+&"pelo": &"pelo_rulos",
+&"sombrero": false
+}
+id = &"fulgencio"
+display_name = "Fulgencio, remendón de baldes"

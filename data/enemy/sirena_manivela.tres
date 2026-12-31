@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"sirena_manivela"
+display_name = "Sirena a manivela"
+description = "La sirena vieja de la Villa. Tocó tanto esa noche que se bajó del poste para ir casa por casa."
+archetype = &"hechicero"
+base_hp = 155.0
+base_damage = 14.0
+base_xp = 82.0
+armor = 22.0
+resists = Dictionary[StringName, float]({&"fuego": 40.0, &"electricidad": 20.0, &"fisico": -20.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/sirena_manivela.tscn"
+move_speed = 1.5
+run_speed = 4.4
+sight_range = 18.0
+sight_angle = 170.0
+hearing_range = 12.0
+attack_range = 3.0
+retreat_hp = 0.0
+poise = 48.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"calcinadas"])
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"vuelta_de_manija", "anim": &"attack_a", "kind": &"melee", "shape": &"quema", "fx": &"vuelta_de_manija", "range": 3.2, "arc": 170.0, "windup": 0.5, "recover": 0.95, "cooldown": 2.5, "damage_mult": 1.0, "element": &"fisico", "knockback": 2.5}, {"id": &"tres_y_diez", "anim": &"attack_b", "kind": &"distancia", "shape": &"quema", "fx": &"tres_y_diez", "range": 9.5, "radius": 10.5, "windup": 1.0, "recover": 3.17, "cooldown": 13.0, "damage_mult": 0.95, "element": &"fuego", "knockback": 2.5}])

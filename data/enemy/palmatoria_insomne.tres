@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"palmatoria_insomne"
+display_name = "Palmatoria insomne"
+description = "Alguien le puso el apagador con cuidado y se fue a dormir. Ella no. Ella se quedó pensando si lo había puesto bien."
+archetype = &"espectro"
+base_hp = 132.0
+base_damage = 14.0
+base_xp = 74.0
+armor = 8.0
+resists = Dictionary[StringName, float]({&"fuego": 35.0, &"fisico": 15.0, &"hielo": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/palmatoria_insomne.tscn"
+move_speed = 1.5
+run_speed = 4.4
+sight_range = 18.0
+sight_angle = 170.0
+hearing_range = 12.0
+attack_range = 4.4
+retreat_hp = 0.0
+poise = 34.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"calcinadas"])
+loot_table = &"arq_espectro"
+attacks = Array[Dictionary]([{"id": &"fosforazo", "anim": &"attack_a", "kind": &"melee", "shape": &"quema", "fx": &"fosforazo", "range": 4.6, "arc": 50.0, "ancho": 0.8, "windup": 0.5, "recover": 0.95, "cooldown": 2.3, "damage_mult": 1.0, "element": &"fuego", "knockback": 1.5}, {"id": &"once_paginas", "anim": &"attack_b", "kind": &"distancia", "shape": &"quema", "fx": &"once_paginas", "range": 11.0, "radius": 6.6, "windup": 1.0, "recover": 3.05, "cooldown": 12.5, "damage_mult": 0.9, "element": &"fuego", "knockback": 2.0}])

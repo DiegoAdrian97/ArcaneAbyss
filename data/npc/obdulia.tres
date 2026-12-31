@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"calcinadas"
+dialogue = &"dlg_obdulia"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 5, "point": "parada_obdulia1"}, {"anim": "work", "hour": 8, "point": "parada_obdulia2"}, {"anim": "walk", "hour": 11, "point": "parada_obdulia3"}, {"anim": "idle_b", "hour": 13, "point": "parada_obdulia4"}, {"anim": "work", "hour": 16, "point": "parada_obdulia2"}, {"anim": "sit", "hour": 21, "point": "parada_obdulia5"}])
+greetings = {
+1: ["Si huele a quemado, avise. Si no huele a nada, avise también, que es sospechoso.", "Las botas, siempre con la boca para arriba. Un pie apurado no pregunta."],
+50: ["Le asigné un casco. Tiene su nombre. Escrito con tiza, no se agrande."],
+"extra": [{"conditions": [{"type": "flag", "id": "fuego_extinguido", "value": true}], "lines": ["Dormí descalza. Pisé el piso a la mañana y estaba frío. ¡Qué cosa el piso!", "Planché una camisa. Una. Despacio. Quedó horrible."]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.85,
+&"cara": &"eufemia",
+&"color": &"gris",
+&"pelo": &"pelo_rodete",
+&"sombrero": false
+}
+id = &"obdulia"
+display_name = "Obdulia, la comandanta"

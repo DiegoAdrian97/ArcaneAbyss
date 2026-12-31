@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"calcinadas"
+dialogue = &"dlg_aparicio"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "idle_b", "hour": 3, "point": "parada_aparicio1"}, {"anim": "sit", "hour": 7, "point": "parada_aparicio2"}, {"anim": "work", "hour": 10, "point": "parada_aparicio3"}, {"anim": "walk", "hour": 13, "point": "parada_aparicio4"}, {"anim": "sit", "hour": 16, "point": "parada_aparicio5"}, {"anim": "idle", "hour": 20, "point": "parada_aparicio1"}])
+greetings = {
+1: ["¿Eh? Hable de este lado. El otro se lo llevó la sirena.", "Tres y diez. Siempre son casi las tres y diez."],
+50: ["A usted lo escucho hasta con el oído malo."],
+"extra": [{"conditions": [{"type": "flag", "id": "fuego_extinguido", "value": true}], "lines": ["Anoche a las tres y diez me desperté solo. Escuché un grillo. Un maleducado, precioso.", "Dejé el toscano. Bueno, dejé de buscarlo, que era peor."]}]
+}
+aspecto = {
+&"barba": &"barba_larga",
+&"canas": 0.95,
+&"cara": &"lisandro",
+&"color": &"blanco",
+&"pelo": &"pelo_costados",
+&"sombrero": true
+}
+id = &"aparicio"
+display_name = "Aparicio, el de la sirena"

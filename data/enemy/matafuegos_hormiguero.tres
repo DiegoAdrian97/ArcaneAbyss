@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"matafuegos_hormiguero"
+display_name = "Matafuegos hormiguero"
+description = "Come fuego como otros comen hormigas. Venció en marzo del noventa y uno, y desde entonces le cae pesado."
+archetype = &"bestia"
+base_hp = 190.0
+base_damage = 13.0
+base_xp = 86.0
+armor = 22.0
+resists = Dictionary[StringName, float]({&"fuego": 70.0, &"veneno": 20.0, &"electricidad": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/matafuegos_hormiguero.tscn"
+move_speed = 1.4
+run_speed = 4.0
+sight_range = 18.0
+sight_angle = 170.0
+hearing_range = 12.0
+attack_range = 4.2
+retreat_hp = 0.0
+poise = 66.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"calcinadas"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"lenguetazo", "anim": &"attack_a", "kind": &"melee", "shape": &"quema", "fx": &"lenguetazo", "range": 4.4, "arc": 60.0, "ancho": 0.9, "windup": 0.5, "recover": 0.90, "cooldown": 2.4, "damage_mult": 1.0, "element": &"fisico", "knockback": 2.0}, {"id": &"descarga_vencida", "anim": &"attack_b", "kind": &"distancia", "shape": &"quema", "fx": &"descarga_vencida", "range": 9.6, "radius": 9.6, "windup": 1.0, "recover": 3.05, "cooldown": 12.5, "damage_mult": 0.95, "element": &"fuego", "knockback": 3.0}])

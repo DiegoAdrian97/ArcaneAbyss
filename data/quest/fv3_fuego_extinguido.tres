@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_fv3_fuego_extinguido_0"]
+script = ExtResource("2_paso")
+id = &"cajones"
+text = "Abrí los tres cajones trabados del archivo"
+type = &"interact"
+target = &"cajon_trabado"
+count = 3
+marker = &"fv_archivo"
+
+[sub_resource type="Resource" id="Resource_fv3_fuego_extinguido_1"]
+script = ExtResource("2_paso")
+id = &"bocas"
+text = "Abrí las cuatro bocas de la plaza de los hidrantes"
+type = &"interact"
+target = &"boca_hidrante"
+count = 4
+marker = &"fv_plaza"
+
+[sub_resource type="Resource" id="Resource_fv3_fuego_extinguido_2"]
+script = ExtResource("2_paso")
+id = &"casa"
+text = "Apagá la última casa"
+type = &"kill"
+target = &"casa_retama"
+marker = &"fv_casa"
+
+[sub_resource type="Resource" id="Resource_fv3_fuego_extinguido_3"]
+script = ExtResource("2_paso")
+id = &"decidir"
+text = "Decidí con Obdulia cómo se lo dicen al pueblo"
+type = &"choice"
+options = Array[Dictionary]([{"id": "rayo", "text": "Leer el parte: fue el rayo, y ninguno de los cinco", "effects": [], "rewards": {}}, {"id": "confesar", "text": "Que cada uno cuente su culpa antes de leer nada", "effects": [], "rewards": {}}])
+marker = &"obdulia"
+
+[sub_resource type="Resource" id="Resource_fv3_fuego_extinguido_4"]
+script = ExtResource("2_paso")
+id = &"campana"
+text = "Tocá la campana de fuego extinguido"
+type = &"interact"
+target = &"campana_extinguido"
+marker = &"fv_cuartel"
+
+[sub_resource type="Resource" id="Resource_fv3_fuego_extinguido_5"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Ayudá a Obdulia con las botas"
+type = &"interact"
+target = &"charla_obdulia_botas"
+marker = &"obdulia"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"candela"
+region = &"calcinadas"
+level = 73
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_fv3_fuego_extinguido_0"), SubResource("Resource_fv3_fuego_extinguido_1"), SubResource("Resource_fv3_fuego_extinguido_2"), SubResource("Resource_fv3_fuego_extinguido_3"), SubResource("Resource_fv3_fuego_extinguido_4"), SubResource("Resource_fv3_fuego_extinguido_5")])
+rewards = {"xp": 43000, "resources": {"oro": 2850}, "flags": {"fuego_extinguido": true}, "items": ["conjunto", "abismo_entero"]}
+prerequisites = Array[StringName]([&"fv2_los_cinco_focos"])
+id = &"fv3_fuego_extinguido"
+display_name = "Fuego extinguido"
+description = "Un incendio termina cuando alguien escribe que terminó. Falta el parte de aquella noche, falta agua, y falta apagar la última casa."

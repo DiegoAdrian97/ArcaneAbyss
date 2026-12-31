@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"calcinadas"
+dialogue = &"dlg_candela"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 7, "point": "parada_candela1"}, {"anim": "sit", "hour": 10, "point": "parada_candela2"}, {"anim": "walk", "hour": 12, "point": "parada_candela3"}, {"anim": "work", "hour": 14, "point": "parada_candela4"}, {"anim": "idle", "hour": 18, "point": "parada_candela5"}, {"anim": "sit", "hour": 22, "point": "parada_candela2"}])
+greetings = {
+1: ["Hora de llegada, motivo y si trae fósforos. Es para el parte.", "Sin novedad. Lo escribo tan rápido que ya me sale una rayita."],
+50: ["Usted figura en el parte de hoy. Como novedad. La primera."],
+"extra": [{"conditions": [{"type": "flag", "id": "fuego_extinguido", "value": true}], "lines": ["Hoy leí hasta tarde. Con farol. Se terminó el aceite y me fui a dormir, y listo, eso era todo.", "Tuve que comprar tinta. Pasan cosas todos los días, ¿vio?"]}]
+}
+aspecto = {
+&"barba": &"",
+&"canas": 0.25,
+&"cara": &"isela",
+&"color": &"negro",
+&"pelo": &"pelo_coleta",
+&"sombrero": false
+}
+id = &"candela"
+display_name = "Candela, archivera de la guardia"

@@ -501,6 +501,25 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x −1536…−1024, z 768�
 | `domitila` `isidro` `nicasia` `eustaquio` `leonor` | NPC | `sn_pueblo` ×3, `sn_muelle`, `sn_taller` | dan `sn1` y `sn3`, `sns1`, —, `sns2`, `sn2` |
 | `parada_domitila1…4` `parada_isidro1…4` `parada_nicasia1…4` `parada_eustaquio1…4` `parada_leonor1…4` | spot de rutina | donde vive cada uno | |
 
+## Fuego Viejo (Tierras Calcinadas)
+Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 3072…3584, z −512…0. Villa Retama se quemó hace cuarenta y un años sin víctimas; el pueblo se hizo cuartel de bomberos y sale todas las noches a las 3:10 a apagar nada, y cada uno de los cinco vecinos cree en secreto que el incendio fue culpa suya. Fue un rayo. Veinte criaturas con cuerpo armado en código (`src/enemies/fuego_viejo/cuerpo_fuego_viejo.gd`) y golpes `quema` (`quema.gd`), cada uno con su `fx`: lo que ya se quemó no se quema dos veces, así que la primera quema, anaranjada, deja ceniza gris, y la segunda, roja, arde en todos lados menos en la ceniza. Flag final `fuego_extinguido`, que cambia la charla de los cinco vecinos; `fv3_fuego_extinguido` tiene decisión. Sueltas por la región: `dalmata_hollin`, `pajaro_hacha`, `pava_silbadora`, `toscano_olvidado`, `canita_voladora`, `matafuegos_hormiguero`, `brasero_zancudo`.
+
+| id | tipo | (x,z) | uso |
+|---|---|---|---|
+| `fv_cuartel` / `parte_guardia` / `hornalla_medio` / `campana_extinguido` | zona / interact ×4 / ×1 / ×1 | (3248,-288) | el cuartel y las casas con caño; `fv1`, `fvs1`, `fv3`; `casco_ermitano` |
+| `fv_villa` / `foco_apagado` | zona / interact ×5 | (3224,-162) | la Villa vieja, en ruinas; `fv1`, `fv2`: 2 `palmatoria_insomne`; además `cortina_encendida`, `toscano_olvidado`, `plancha_brasas`, `pava_silbadora` |
+| `fv_plaza` / `boca_hidrante` | zona / interact ×4 | (3136,-96) | la plaza de los hidrantes; `fv3`; `hidrante_guardian`, `matafuegos_hormiguero`, `autobomba_desbocada` |
+| `fv_secadero` | zona | (3228,-444) | el secadero de mangueras; `fv1`: 3 `manguera_suelta`; además `sirena_manivela`, `dalmata_hollin` |
+| `fv_baldes` | zona | (3428,-308) | la cadena de baldes, que nunca se cortó; `fvs1`: 3 `olla_rebalsada`, hierba; además `cadena_baldes`, `pava_silbadora` |
+| `fv_archivo` / `cajon_trabado` | zona / interact ×3 | (3408,-472) | cuarenta y un años de partes; `fv3`; `fosforera_rapida`, `pajaro_hacha`, `plancha_brasas` |
+| `fv_torre` / `mecha_torre` | zona / interact ×1 | (3552,-444) | la torre de práctica; `fvs2`; `pajaro_hacha`, `caldera_rinoceronte`, `sirena_manivela` |
+| `fv_tala` / `tala_partido` | zona / interact ×1 | (3528,-224) | el tala que partió el rayo; `fv2`; `brasero_zancudo`, `fosforera_rapida`, `toscano_olvidado` |
+| `fv_casa` | zona | (3416,-152) | la última casa, que sigue ardiendo; `fv3`: 1 `casa_retama`; además `caldera_rinoceronte`, `cortina_encendida` |
+| `fv_polvorin` / `cajon_polvora` | zona / interact ×3 | (3516,-72) | el polvorín y el castillo de fuegos; `fvs2`: 4 `canita_voladora`; además `autobomba_desbocada`, `casco_ermitano` |
+| `obdulia` `eladio` `aparicio` `candela` `fulgencio` | NPC | `fv_cuartel` | dan `fv1`, `fvs1`, `fv2`, `fv3` y `fvs2`; `obdulia` también cierra `fv3` y lleva la decisión |
+| `parada_obdulia1…5` `parada_eladio1…5` `parada_aparicio1…5` `parada_candela1…5` `parada_fulgencio1…5` | spot de rutina | `fv_cuartel` | |
+
+
 ## La Kermés de la Última Rifa (Pantano de las Almas)
 Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x −3840…−3328, z 768…1280. Una kermés que vino por una noche y se quedó sesenta años en el barro: nadie se va sin saber si ganó la rifa, y no había premio. Veinte criaturas con cuerpo armado en código (`src/enemies/kermes/cuerpo_kermes.gd`) y golpes `estatuas` (`estatuas.gd`), cada uno con su `fx`: en la marca azul se salva el que se queda quieto, en la naranja el que se mueve, y la rosada pega siempre. Flag final `kermes_rifa_sorteada`, que cambia la charla de los cinco vecinos y para la calesita (`src/world/mundo/gira.gd`); `kr3_la_ultima_rifa` tiene decisión (`todos` o `nadie`). `krs1` y `krs2` tienen charla aparte si se empiezan con la historia ya terminada. Sueltas por la región: `globo_rencoroso`, `caballito_desbocado`, `zancudo_feria`, `sapo_tejero`, `guirnalda_viva`, `copo_pegajoso`, `payaso_resorte`.
 

@@ -173,6 +173,17 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "pu_colina", "x": -1484, "z": 4250, "b": "sumergido", "r": 16, "y": 3.06},
 	{"t": "pu_jardin", "x": -1600, "z": 4216, "b": "sumergido", "r": 16, "y": 3.12},
 	{"t": "pu_cocinas", "x": -1724, "z": 4160, "b": "sumergido", "r": 15, "y": 2.95},
+	# Fuego Viejo, sectores (28, 11) a (29, 12), en las Tierras Calcinadas.
+	{"t": "fv_cuartel", "x": 3248, "z": -288, "b": "calcinadas", "r": 30, "y": 35.7},
+	{"t": "fv_villa", "x": 3224, "z": -162, "b": "calcinadas", "r": 28, "y": 36.7},
+	{"t": "fv_plaza", "x": 3136, "z": -96, "b": "calcinadas", "r": 24, "y": 48.6},
+	{"t": "fv_secadero", "x": 3228, "z": -444, "b": "calcinadas", "r": 30, "y": 36.1},
+	{"t": "fv_baldes", "x": 3428, "z": -308, "b": "calcinadas", "r": 28, "y": 47.9},
+	{"t": "fv_archivo", "x": 3408, "z": -472, "b": "calcinadas", "r": 30, "y": 48.8},
+	{"t": "fv_torre", "x": 3552, "z": -444, "b": "calcinadas", "r": 28, "y": 61.1},
+	{"t": "fv_tala", "x": 3528, "z": -224, "b": "calcinadas", "r": 26, "y": 60.6},
+	{"t": "fv_casa", "x": 3416, "z": -152, "b": "calcinadas", "r": 28, "y": 49.1},
+	{"t": "fv_polvorin", "x": 3516, "z": -72, "b": "calcinadas", "r": 26, "y": 60.1},
 	# La Kermés de la Última Rifa, sectores (1, 16) a (2, 17), en el Pantano de las Almas.
 	{"t": "kr_boleteria", "x": -3366, "z": 818, "b": "pantano_almas", "r": 24, "y": 18.1},
 	{"t": "kr_carromatos", "x": -3552, "z": 840, "b": "pantano_almas", "r": 30, "y": 18.4},
