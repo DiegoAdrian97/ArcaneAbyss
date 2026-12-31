@@ -4,6 +4,23 @@ Una zona por vez: misiones, vecinos, construcciones, historia y criaturas nuevas
 
 Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 / 8192` (x, z en metros del mundo). Los contornos exactos, en mundo y en píxeles, están en `zonas.json`.
 
+## Avance por región
+
+| región | id | hechas |
+|---|---|---|
+| Valle de Ceniza | `valle` | 1 de 8 |
+| Ciudad de las Agujas | `ciudad` | 0 de 8 |
+| Marjal de los Ecos | `marjal` | 0 de 8 |
+| Cordillera de Cristal | `cordillera` | 0 de 8 |
+| Desierto de Cristal | `desierto_cristal` | 1 de 8 |
+| Cumbres Eternas | `cumbres_eternas` | 0 de 8 |
+| Pantano de las Almas | `pantano_almas` | 2 de 8 |
+| Archipiélago Celestial | `archipielago` | 0 de 8 |
+| Tierras Calcinadas | `calcinadas` | 1 de 8 |
+| Reino Sumergido | `sumergido` | 0 de 8 |
+| Dimensión del Vacío | `dimension_vacio` | 0 de 8 |
+| **Total** | | 5 de 88 |
+
 ## En curso
 
 Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del repo).
