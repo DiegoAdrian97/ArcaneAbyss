@@ -32,7 +32,7 @@ script = ExtResource("2_paso")
 id = &"volver"
 text = "Escribí el final con Hilda"
 type = &"choice"
-options = Array[Dictionary]([{"id": "pausa", "text": "Escribí una pausa. Que elijan ellos.", "effects": [{"type": "flag", "id": "lv_pausa", "value": true}]}, {"id": "barra", "text": "Dos barras. Que termine acá.", "effects": [{"type": "flag", "id": "lv_barra", "value": true}]}])
+options = Array[Dictionary]([{"id": "pausa", "text": "Escribí una pausa. Que elijan ellos.", "effects": [{"type": "flag", "id": "lv_pausa", "value": true}], "rewards": {}}, {"id": "barra", "text": "Dos barras. Que termine acá.", "effects": [{"type": "flag", "id": "lv_barra", "value": true}], "rewards": {}}])
 marker = &"hilda"
 
 [resource]

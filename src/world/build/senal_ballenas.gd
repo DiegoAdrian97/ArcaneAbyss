@@ -15,9 +15,9 @@ func _ready() -> void:
 	esfera.height = 2.96
 	_linterna.mesh = esfera
 	var vidrio := StandardMaterial3D.new()
-	vidrio.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	vidrio.emission_enabled = true
 	vidrio.emission_energy_multiplier = 3.0
+	MaterialLibrary.relieve(vidrio, "cristal", true)
 	_linterna.material_override = vidrio
 	add_child(_linterna)
 	EventBus.world_flag_changed.connect(_cambiar)
