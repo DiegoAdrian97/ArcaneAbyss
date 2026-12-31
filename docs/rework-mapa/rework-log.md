@@ -40,6 +40,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
+| El Faro de las Ballenas | Reino Sumergido | (5, 24), (6, 24), (5, 25), (6, 25) x −2816…−2304, z 2816…3328 | Codex | 2026-12-31 13:27 |
 | Mañana Mejora | Cumbres Eternas | (19, 2), (20, 2), (19, 3), (20, 3) x 768…1280, z −2816…−2304 | Claude | 2026-12-31 13:16 |
 
 ## Hechas
