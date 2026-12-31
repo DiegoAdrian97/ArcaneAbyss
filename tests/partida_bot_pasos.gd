@@ -291,9 +291,9 @@ func talk(id: StringName, choices: Array, what: String) -> bool:
 	var who := npc(id)
 	if who == null:
 		return check(false, what, "no está el NPC " + id)
-	if GameSession.in_combat:
-		await clear_around(player.global_position, 36.0)
 	for i in 900:
+		if GameSession.in_combat and i % 120 == 0: # puede llegar otro mientras espera
+			await clear_around(player.global_position, 36.0)
 		if not who.walking and not GameSession.in_combat:
 			break
 		await frames(1)
