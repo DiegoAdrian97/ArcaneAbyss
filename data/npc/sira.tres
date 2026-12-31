@@ -14,7 +14,7 @@ aspecto = {
 &"canas": 0.15,
 &"cara": &"amina",
 &"color": &"negro",
-&"pelo": &"pelo_coleta",
+&"pelo": &"pelo_rulos",
 &"sombrero": false
 }
 id = &"sira"

@@ -723,4 +723,4 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 768…1280, z 768…1280.
 | `fb_vela` | zona | (-2368,3264) | Dique de Nácar · ostra_velero |
 | `fb_nacar` | interacción | Dique de Nácar | Probá el botón |
 | `fb_timon` | zona | (-2624,3264) | Muelle del Regreso · cangrejo_timon |
-| `fb_carta` | interacción | Muelle del Regreso | Dejá tu respuesta |
+| `fb_respuesta` | interacción | Muelle del Regreso | Dejá tu respuesta |
