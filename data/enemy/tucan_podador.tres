@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"tucan_podador"
+display_name = "Tucán podador"
+description = "Corta lo que sobra. Nunca le explicaron qué era lo que sobraba."
+archetype = &"esbirro"
+base_hp = 74.0
+base_damage = 15.0
+base_xp = 32.0
+armor = 2.0
+resists = Dictionary[StringName, float]({&"veneno": 20.0, &"fisico": 10.0, &"hielo": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/tucan_podador.tscn"
+move_speed = 2.9
+run_speed = 7.6
+sight_range = 24.0
+sight_angle = 220.0
+hearing_range = 16.0
+attack_range = 3.6
+retreat_hp = 0.0
+poise = 12.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"dimension_vacio"])
+loot_table = &"arq_esbirro"
+attacks = Array[Dictionary]([{"id": &"dos_tijeretazos", "anim": &"attack_a", "kind": &"melee", "shape": &"siembra", "fx": &"dos_tijeretazos", "range": 3.8, "arc": 80.0, "windup": 0.5, "recover": 1.10, "cooldown": 2.3, "damage_mult": 1.0, "element": &"fisico", "knockback": 1.5}, {"id": &"poda_en_cruz", "anim": &"attack_b", "kind": &"distancia", "shape": &"siembra", "fx": &"poda_en_cruz", "range": 12.0, "radius": 4.2, "windup": 1.0, "recover": 2.30, "cooldown": 11.5, "damage_mult": 1.0, "element": &"fisico", "knockback": 2.5}])

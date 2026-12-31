@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_hv3_el_brocal_0"]
+script = ExtResource("2_paso")
+id = &"puntada"
+text = "Aprendé la puntada en los tres bastidores de la Ojalera"
+type = &"interact"
+target = &"puntada_ojal"
+count = 3
+marker = &"vh_ojalera"
+
+[sub_resource type="Resource" id="Resource_hv3_el_brocal_1"]
+script = ExtResource("2_paso")
+id = &"piedras"
+text = "Pedile una piedra a cinco brocales vencidos"
+type = &"interact"
+target = &"piedra_prestada"
+count = 5
+marker = &"vh_brocales"
+
+[sub_resource type="Resource" id="Resource_hv3_el_brocal_2"]
+script = ExtResource("2_paso")
+id = &"hortelana"
+text = "Hacé descansar a la Hortelana Mayor"
+type = &"kill"
+target = &"hortelana_mayor"
+marker = &"vh_hoyo"
+
+[sub_resource type="Resource" id="Resource_hv3_el_brocal_3"]
+script = ExtResource("2_paso")
+id = &"borde"
+text = "Poné y cosé los tres tramos del borde"
+type = &"interact"
+target = &"brocal_nuevo"
+count = 3
+marker = &"vh_hoyo"
+
+[sub_resource type="Resource" id="Resource_hv3_el_brocal_4"]
+script = ExtResource("2_paso")
+id = &"decidir"
+text = "Decidí con Bernarda qué va en el brocal"
+type = &"choice"
+options = Array[Dictionary]([{"id": "balde", "text": "Colgar el balde: que el Hoyo sea un aljibe", "effects": [], "rewards": {}}, {"id": "silla", "text": "Dejar la silla vacía al lado del borde", "effects": [], "rewards": {}}])
+marker = &"bernarda"
+
+[sub_resource type="Resource" id="Resource_hv3_el_brocal_5"]
+script = ExtResource("2_paso")
+id = &"boca"
+text = "Dejalo puesto en el borde del Hoyo"
+type = &"interact"
+target = &"boca_hoyo"
+marker = &"vh_hoyo"
+
+[sub_resource type="Resource" id="Resource_hv3_el_brocal_6"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Contale a Ovidio, que lo quería tapar"
+type = &"interact"
+target = &"charla_ovidio_final"
+marker = &"ovidio"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"bernarda"
+region = &"dimension_vacio"
+level = 91
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_hv3_el_brocal_0"), SubResource("Resource_hv3_el_brocal_1"), SubResource("Resource_hv3_el_brocal_2"), SubResource("Resource_hv3_el_brocal_3"), SubResource("Resource_hv3_el_brocal_4"), SubResource("Resource_hv3_el_brocal_5"), SubResource("Resource_hv3_el_brocal_6")])
+rewards = {"xp": 64000, "resources": {"oro": 2666}, "flags": {"vivero_brocal_puesto": true}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([&"hv2_un_remedio_cada_uno"])
+id = &"hv3_el_brocal"
+display_name = "El brocal"
+description = "Un hueco no se tapa: se le pone borde. Hacen falta una puntada, piedras de pozos que ya no están, y convencer a unos guantes de que dejen de sembrar."

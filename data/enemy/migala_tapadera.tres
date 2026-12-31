@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"migala_tapadera"
+display_name = "Migala tapadera"
+description = "Vivía detrás de una puerta redonda. Se llevó la puerta, por las dudas."
+archetype = &"bestia"
+base_hp = 98.0
+base_damage = 15.0
+base_xp = 38.0
+armor = 5.0
+resists = Dictionary[StringName, float]({&"veneno": 40.0, &"fisico": 10.0, &"fuego": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/migala_tapadera.tscn"
+move_speed = 2.7
+run_speed = 7.2
+sight_range = 24.0
+sight_angle = 220.0
+hearing_range = 16.0
+attack_range = 3.4
+retreat_hp = 0.0
+poise = 20.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"dimension_vacio"])
+loot_table = &"arq_bestia"
+attacks = Array[Dictionary]([{"id": &"portazo_de_tapa", "anim": &"attack_a", "kind": &"melee", "shape": &"siembra", "fx": &"portazo_de_tapa", "range": 3.6, "arc": 180.0, "windup": 0.5, "recover": 1.30, "cooldown": 2.4, "damage_mult": 1.0, "element": &"fisico", "knockback": 2.5}, {"id": &"puertitas_en_ronda", "anim": &"attack_b", "kind": &"distancia", "shape": &"siembra", "fx": &"puertitas_en_ronda", "range": 11.0, "radius": 3.6, "windup": 1.0, "recover": 2.50, "cooldown": 12.0, "damage_mult": 0.95, "element": &"fisico", "knockback": 2.0}])

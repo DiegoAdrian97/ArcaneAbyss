@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"dimension_vacio"
+dialogue = &"dlg_pancracio"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "idle", "hour": 7, "point": "parada_pancracio1"}, {"anim": "work", "hour": 9, "point": "parada_pancracio3"}, {"anim": "walk", "hour": 12, "point": "parada_pancracio4"}, {"anim": "sit", "hour": 15, "point": "parada_pancracio2"}, {"anim": "work", "hour": 18, "point": "parada_pancracio5"}, {"anim": "idle_b", "hour": 22, "point": "parada_pancracio1"}])
+greetings = {
+1: ["Alto. ¿Viene a abrir, a cerrar o a mirar? Mirar es gratis y es lo peor.", "Contraseña. No importa cuál, me gusta que la gente piense una."],
+50: ["Pase. Usted no necesita contraseña. Dígala igual, si quiere."],
+"extra": [{"conditions": [{"type": "flag", "id": "vivero_brocal_puesto", "value": true}], "lines": ["Hoy dejé una puerta abierta, a propósito. No entró nadie. No pasa nada.", "Me tomé la tarde libre. La primera. Me la pasé preguntando si todo estaba bien."]}]
+}
+aspecto = {
+&"barba": &"barba_candado",
+&"canas": 0.6,
+&"cara": &"lisandro",
+&"color": &"ceniza",
+&"pelo": &"pelo_atras",
+&"sombrero": true
+}
+id = &"pancracio"
+display_name = "Pancracio, guardián de los ojos de cerradura"

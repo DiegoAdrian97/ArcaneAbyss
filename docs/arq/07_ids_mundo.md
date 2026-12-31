@@ -501,6 +501,24 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x −1536…−1024, z 768�
 | `domitila` `isidro` `nicasia` `eustaquio` `leonor` | NPC | `sn_pueblo` ×3, `sn_muelle`, `sn_taller` | dan `sn1` y `sn3`, `sns1`, —, `sns2`, `sn2` |
 | `parada_domitila1…4` `parada_isidro1…4` `parada_nicasia1…4` `parada_eustaquio1…4` `parada_leonor1…4` | spot de rutina | donde vive cada uno | |
 
+## El Vivero de Huecos (Dimensión del Vacío)
+Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 3072…3584, z 2560…3072. Todo hueco del mundo (el pozo, el ojal, el ojo de la cerradura, el bolsillo) se siembra acá y se vende con su borde. Bernarda plantó uno sin borde, la falta de su hija, y se comió medio invernadero. Veinte criaturas con cuerpo armado en código (`src/enemies/vivero/cuerpo_vivero.gd`) y golpes `siembra` (`siembra.gd`), cada uno con su `fx`: la semilla verde se apaga si se la pisa a tiempo; la que nadie pisa se abre en hueco violeta y pega. Flag final `vivero_brocal_puesto`, que cambia la charla de los cinco vecinos; `hv3_el_brocal` tiene decisión (`balde` o `silla`). `hvs1` y `hvs2` tienen charla aparte si se empiezan con la historia ya terminada. Sueltas por la región: `chancha_alcancia`, `vizcacha_cuevera`, `picaflor_sacabocado`, `brocal_errante`, `lamprea_flotante`, `manzana_agusanada`, `tucan_podador`.
+
+| id | tipo | (x,z) | uso |
+|---|---|---|---|
+| `vh_vivero` / `costurero_jovita` | zona / interact ×1 | (3258,2914) | la Regadera, las casas maceta y los talleres; `hvs1`; `chancha_alcancia`, `vizcacha_cuevera` |
+| `vh_almacigos` / `hueco_suelto` | zona / interact ×4 | (3372,2950) | las camas de repique; `hv1`: 3 `bejin_hinchado`; además `almaciguera_inquieta`, `manzana_agusanada` |
+| `vh_invernadero` / `raiz_madre` | zona / interact ×1 | (3276,2758) | el Invernadero Grande, la mitad que quedó; `hv1`; `nepente_goloso`, `floripondio_ronco`, `picaflor_sacabocado` |
+| `vh_cerraduras` / `ojo_cerradura` / `cerradura_grande` | zona / interact ×4 / ×1 | (3168,2966) | el huerto en abanico y la garita candado; `hv2`; `hvs1`: 2 `horma_ratonera`; además `tucan_podador`, `chancha_alcancia` |
+| `vh_ojalera` / `puntada_ojal` | zona / interact ×3 | (3100,2750) | el sobretodo del gigante y los bastidores; `hv3`; `perforadora_mordedora`, `migala_tapadera`, `picaflor_sacabocado` |
+| `vh_hoyo` / `remedio_tirado` / `medida_hoyo` / `brocal_nuevo` / `boca_hoyo` | zona / interact ×3 / ×1 / ×3 / ×1 | (3390,2692) | el Hoyo Madre; `hv2`; `hv3`: 1 `hortelana_mayor`; además `jardinero_sin_cara`, `lamprea_flotante`, `remolino_podas` |
+| `vh_brocales` / `piedra_prestada` | zona / interact ×5 | (3534,2722) | el potrero de los pozos secos; `hv3`; `brocal_errante`, `lamprea_flotante`, `vizcacha_cuevera` |
+| `vh_tapones` / `tapon_grande` | zona / interact ×1 | (3474,2962) | alcornoques y el Tapón con ruedas; `hv2`: 4 `carpintero_taladro`; `hvs2`: madera; además `horma_ratonera`, `jardinero_sin_cara` |
+| `vh_compostera` / `llave_perdida` | zona / interact ×1 | (3104,2884) | los cajones de huecos fallados; `hvs1`; `remolino_podas`, `manzana_agusanada`, `bejin_hinchado` |
+| `vh_canas` / `cana_muda` / `nota_alma` | zona / interact ×3 / ×1 | (3236,2644) | el órgano de diecisiete cañas; `hvs2`: 4 `bicho_canuto`; además `quena_enroscada`, `tucan_podador` |
+| `bernarda` `jovita` `evelio` `ovidio` `pancracio` | NPC | `vh_vivero` ×3, `vh_tapones`, `vh_cerraduras` | dan `hv3`; cierre de `hv2`; `hv1` y `hvs2`; `hv2` y cierre de `hv3`; `hvs1` |
+| `parada_bernarda1…5` `parada_jovita1…5` `parada_evelio1…5` `parada_ovidio1…5` `parada_pancracio1…5` | spot de rutina | donde vive cada uno | |
+
 ## La Andariega (Desierto de Cristal)
 Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 2048…2560, z 1024…1536. La ciudad amurallada del Desierto: cada noche cada vecino saca un ladrillo de atrás y lo pone adelante, y hace 211 años que camina en círculo sin saberlo. Veinte criaturas con cuerpo armado en código (`src/enemies/andariega/cuerpo_andariega.gd`) y golpes `mudanza` (`mudanza.gd`), cada uno con su `fx`: la marca de tiza camina y no lastima; pega solo donde se detiene y se pone color ladrillo. Flag final `andariega_vuelta_entera`, que cambia la charla de los cinco vecinos; `an3_la_vuelta_entera` tiene decisión (`quedarse` o `mar`). `ans1` y `ans2` tienen charla aparte si se empiezan con la historia ya terminada. Sueltas por la región: `jerbo_balde`, `fenec_teja`, `hiena_escombro`, `suricata_nivel`, `saltamontes_escuadra`, `tero_estaca`, `cardon_maceta`.
 

@@ -9,6 +9,7 @@ const RIELES := preload("res://src/enemies/rieles/cuerpo_rieles.gd") ## los esma
 const LINEA_CERO := preload("res://src/world/build/linea_cero.gd")
 const SENUELOS := preload("res://src/enemies/senuelos/cuerpo_senuelos.gd") ## las maderas pintadas de Los Señuelos
 const ANDARIEGA := preload("res://src/enemies/andariega/cuerpo_andariega.gd") ## los ladrillos, las cales y las lonas de La Andariega
+const VIVERO := preload("res://src/enemies/vivero/cuerpo_vivero.gd") ## los barros, los vidrios y los bordes de El Vivero de Huecos
 const HIELO := preload("res://src/enemies/hielo/cuerpo_hielo.gd") ## los hielos y las maderas del Hielo Prometido
 const MARJAL := "res://assets/regions/marjal/models/%s.glb"
 ## Los lugares del mundo abierto. `armar` elige el constructor por el tipo que viene en data/mundo.json (mundo.py los reparte
@@ -32,7 +33,8 @@ const GENTE := {&"valle": ["acechador", "bandolero", "bandolera", "fiera_monte",
 	&"archipielago": ["velero_nubes", "velero_nubes", "espectro", "hechicero", "guardian_musgo", "rabanito_rayo", "abeja_cobre", "nube_semilla", "lima_rodante", "veleta_loca", "grulla_escritura", "hormiga_mudanza", "perro_tironeado", "murcielago_paraguas", "mojon_caminante", "caballo_carretilla"],
 	&"calcinadas": ["sabueso_magma", "toro_ceniza", "esbirro_oseo", "hechicero", "pulga_ascua", "zorro_tizne", "salamandra_mecha", "carbonizado", "grillo_sonda", "perro_pumita", "caracol_toba", "cometa_carbon", "cabra_pirita", "buitre_yesca", "raya_termica"],
 	&"sumergido": ["oraculo_arrecife", "oraculo_arrecife", "espectro_pantano", "guardian_pantano", "esbirro_oseo_pantano", "salamanquesa_azul", "salamanquesa_azul", "rastrillo_ciego", "rastrillo_ciego", "ermitanio_dedal", "ermitanio_dedal", "pez_lagrima", "pez_lagrima", "pez_abanico", "pez_abanico", "copa_anemona", "globo_polvera", "globo_polvera", "raya_alfombra", "medusa_mirinaque"],
-	&"dimension_vacio": ["fractura_viva", "fractura_viva", "acechador_vacio", "espectro_vacio", "invocador_vacio", "guardian_vacio", "gaviota_clavos", "sierra_sorda", "grillete_gemelo", "buzo_seco", "farol_abismal", "pasaporte_alado", "valija_viuda", "candado_sordo", "farol_ausentes", "torniquete_vivo"]}
+	&"dimension_vacio": ["fractura_viva", "fractura_viva", "acechador_vacio", "espectro_vacio", "invocador_vacio", "guardian_vacio", "gaviota_clavos", "sierra_sorda", "grillete_gemelo", "buzo_seco", "farol_abismal", "pasaporte_alado", "valija_viuda", "candado_sordo", "farol_ausentes", "torniquete_vivo",
+		"chancha_alcancia", "vizcacha_cuevera", "picaflor_sacabocado", "brocal_errante", "lamprea_flotante", "manzana_agusanada", "tucan_podador"]}
 ## Color de las luces de cada zona.
 const LUZ := {&"valle": "ffb060", &"ciudad": "ffc878", &"marjal": "8fe0a0", &"cordillera": "9fd8ff", &"desierto_cristal": "ffc375", &"cumbres_eternas": "b5deff",
 	&"pantano_almas": "67e48a", &"archipielago": "c4ffff", &"calcinadas": "ff6022", &"sumergido": "32e4db", &"dimension_vacio": "b080ff"}
@@ -14216,3 +14218,1152 @@ func an_cordel() -> void:
 	cofre(premio(2), -6.6, 14.4, 0.6)
 	plantas(["roca_f", "roca_e", "arbol_muerto_c"], 7, 16.0, 19.5, 0.8, 1.2)
 	zona_mision("an_cordel", "El Tendido", 19.0)
+
+
+# --- El Vivero de Huecos (28–29, 23–24), Dimensión del Vacío ---
+# Todo hueco del mundo (el pozo, el ojal, el ojo de la cerradura, el bolsillo) nació acá de semilla y se vendió con su borde puesto. Uno se plantó sin borde.
+
+func _pintar_vh(mi: MeshInstance3D, color: String) -> MeshInstance3D:
+	mi.material_override = VIVERO._material(color, VIVERO.LUCES, VIVERO.PINTURAS, "vivero_")
+	return mi
+
+func _caja_vh(size: Vector3, color: String, at := Vector3.ZERO) -> MeshInstance3D:
+	var c := _pintar_vh(kit.box(size, "madera_tabla", at), color)
+	if size.length() < 1.6: # lo chico no se dibuja de lejos
+		c.visibility_range_end = 70.0
+	return c
+
+## Caja que además frena.
+func _bloque_vh(obra: Node3D, size: Vector3, color: String, at := Vector3.ZERO) -> void:
+	obra.add_child(_caja_vh(size, color, at), true)
+	obra.add_child(kit.solid(size, at), true)
+
+func _tubo_vh(abajo: float, arriba: float, alto: float, color: String, at := Vector3.ZERO) -> MeshInstance3D:
+	return _pintar_vh(kit.cylinder(abajo, arriba, alto, "madera_tabla", at, 16), color)
+
+## Tubo acostado a lo largo de X. `at` es su centro.
+func _rollo_vh(r: float, largo: float, color: String, at: Vector3) -> MeshInstance3D:
+	var c := _tubo_vh(r, r, largo, color, at + Vector3(largo * 0.5, 0, 0))
+	c.rotation.z = PI * 0.5
+	return c
+
+## Tapa redonda parada: va de `at` hacia +Z.
+func _tapa_vh(r: float, grueso: float, color: String, at: Vector3) -> MeshInstance3D:
+	var c := _tubo_vh(r, r, grueso, color, at)
+	c.rotation.x = PI * 0.5
+	return c
+
+## Aro de caño: acostado si no se lo gira.
+func _aro_vh(r: float, grueso: float, color: String, at := Vector3.ZERO, gira := Vector3.ZERO) -> MeshInstance3D:
+	return _pintar_vh(_aro_pu(r, grueso, "oro", at, gira), color)
+
+## Pieza pintada y torcida: `at` es su centro.
+func _sesgo_vh(obra: Node3D, size: Vector3, color: String, at: Vector3, gira: Vector3, choca := false) -> void:
+	_sesgo_pm(obra, size, "madera_tabla", at, gira, choca)
+	_pintar_vh(obra.get_child(-1).get_child(0) as MeshInstance3D, color)
+
+## Palo, hilo o raíz entre dos puntos.
+func _palo_vh(obra: Node3D, a: Vector3, b: Vector3, grueso: float, color: String) -> void:
+	_soga_pm(obra, a, b, grueso)
+	_pintar_vh(obra.get_child(-1) as MeshInstance3D, color)
+
+## Montón de tierra o de lo que sea, enterrado hasta la mitad.
+func _monton_vh(dx: float, dz: float, w: float, alto: float, d: float, color := "tierra_negra", rumbo := 0.0) -> void:
+	_armazon_ao(_pintar_vh(kit.boulder(Vector3(w, alto * 2.0, d), "paja", int(absf(dx * 5.0 + dz * 11.0))), color), dx, dz, rumbo, -0.05)
+
+## Etiqueta de vivero: una estaca y una chapa. El texto mira a -Z.
+func _etiqueta_vh(texto: String, size: Vector2, dx: float, dz: float, rumbo: float, color := "cal", pixel := 0.0036) -> void:
+	var c := Node3D.new()
+	c.add_child(_caja_vh(Vector3(0.16, size.y + 1.5, 0.1), "madera_osc", Vector3(0, -0.6, 0.08)), true)
+	c.add_child(_caja_vh(Vector3(size.x, size.y, 0.07), color, Vector3(0, 0.9, 0)), true)
+	c.add_child(_caja_vh(Vector3(size.x + 0.12, 0.08, 0.12), "teja_osc", Vector3(0, 0.9 + size.y, 0)), true)
+	c.add_child(kit.solid(Vector3(minf(size.x, 1.2), size.y + 0.9, 0.24)), true)
+	_letra_pr(c, texto, Vector3(0, 0.9 + size.y * 0.5, -0.05), PI, pixel, Color("2c2030") if color == "cal" or color == "papel" else Color("f6f0dc"))
+	_armazon_ao(c, dx, dz, rumbo)
+
+## Ronda de piezas iguales alrededor de un centro, cada una de costado al radio. Va de la pieza `desde` hasta `hasta`, de `n` que darían la vuelta.
+func _ronda_vh(obra: Node3D, r: float, n: int, size: Vector3, color: String, otro: String, alto: float, desde := 0, hasta := 0) -> void:
+	for i in range(desde, hasta if hasta > 0 else n):
+		var a := i * TAU / n
+		var p_ := _caja_vh(size, color if i % 3 else otro, Vector3(cos(a) * r, alto, sin(a) * r))
+		p_.rotation.y = -a - PI * 0.5
+		obra.add_child(p_, true)
+
+## Hueco acostado en el piso: el borde y lo que no hay adentro.
+func _hueco_vh(obra: Node3D, r: float, at: Vector3, borde := "teja_viva", grueso := 0.06) -> void:
+	obra.add_child(_tubo_vh(r, r, 0.03, "hueco", at), true)
+	obra.add_child(_aro_vh(r, grueso, borde, at + Vector3(0, 0.03, 0)), true)
+
+## Maceta de barro. Adentro crece un hueco, un brote o nada. `r` es el de la boca.
+func _maceta_vh(obra: Node3D, at: Vector3, r: float, alto: float, crece := "hueco", color := "teja_viva") -> void:
+	obra.add_child(_tubo_vh(r * 0.68, r * 0.94, alto * 0.8, color, at), true)
+	obra.add_child(_tubo_vh(r * 1.06, r * 1.08, alto * 0.22, color, at + Vector3(0, alto * 0.78, 0)), true)
+	obra.add_child(_tubo_vh(r * 0.92, r * 0.92, 0.03, "tierra_negra", at + Vector3(0, alto * 0.985, 0)), true)
+	if crece == "hueco":
+		_hueco_vh(obra, r * 0.48, at + Vector3(0, alto + 0.01, 0), "borde", r * 0.07)
+	elif crece == "brote":
+		for k in 3:
+			var a := k * TAU / 3.0
+			_palo_vh(obra, at + Vector3(0, alto, 0), at + Vector3(cos(a) * r * 0.7, alto + r * (1.3 + 0.3 * k), sin(a) * r * 0.7), r * 0.12, "brote")
+			obra.add_child(_aro_vh(r * 0.26, r * 0.08, "borde", at + Vector3(cos(a) * r * 0.7, alto + r * (1.52 + 0.3 * k), sin(a) * r * 0.7), Vector3(PI * 0.5, a, 0)), true)
+
+## Casa maceta: una maceta gigante dada vuelta. El humo sale por el agujero de abajo, que ahora es el de arriba. La puerta redonda mira a -Z.
+func _casa_vh(r: float, alto: float, color: String, puerta: String, ventanas: Array, dx: float, dz: float, rumbo: float) -> void:
+	var c := Node3D.new()
+	c.add_child(_tubo_vh(r * 1.1, r * 1.08, alto * 0.24 + 0.6, color, Vector3(0, -0.6, 0)), true)
+	c.add_child(_tubo_vh(r, r * 0.74, alto * 0.78, color, Vector3(0, alto * 0.22, 0)), true)
+	c.add_child(_tubo_vh(r * 0.78, r * 0.76, 0.16, "teja_osc", Vector3(0, alto - 0.04, 0)), true)
+	c.add_child(_tubo_vh(r * 0.18, r * 0.18, 0.05, "hueco", Vector3(0, alto + 0.1, 0)), true)
+	c.add_child(_aro_vh(r * 0.2, 0.07, "lata", Vector3(0, alto + 0.14, 0)), true)
+	for k in 2: # las marcas del torno
+		c.add_child(_tubo_vh(r * (0.93 - 0.1 * k), r * (0.92 - 0.1 * k), 0.1, "teja_osc", Vector3(0, alto * (0.5 + 0.26 * k), 0)), true)
+	var z_ := -r * 1.02
+	_bloque_vh(c, Vector3(2.7, 2.6, 0.9), color, Vector3(0, -0.3, z_ + 0.12))
+	c.add_child(_tapa_vh(1.32, 0.94, color, Vector3(0, 1.5, z_ - 0.36)), true)
+	c.add_child(_tapa_vh(1.02, 0.1, "hueco", Vector3(0, 1.3, z_ - 0.42)), true)
+	c.add_child(_aro_vh(1.08, 0.12, "madera_osc", Vector3(0, 1.3, z_ - 0.42), Vector3(PI * 0.5, 0, 0)), true)
+	# La hoja, redonda, abierta contra la pared.
+	var hoja := Node3D.new()
+	hoja.position = Vector3(-1.1, 1.3, z_ - 0.4)
+	hoja.rotation.y = 0.7
+	hoja.add_child(_tapa_vh(1.0, 0.12, puerta, Vector3(-1.0, 0, -0.06)), true)
+	hoja.add_child(_aro_vh(0.18, 0.05, "bronce", Vector3(-1.62, 0, -0.1), Vector3(PI * 0.5, 0, 0)), true)
+	for s: float in [-0.5, 0.5]:
+		hoja.add_child(_caja_vh(Vector3(1.6, 0.12, 0.05), "hierro", Vector3(-0.85, s, -0.1)), true)
+	c.add_child(hoja, true)
+	_bloque_vh(c, Vector3(2.0, 0.5, 0.8), "piedra", Vector3(0, -0.38, z_ - 0.7))
+	for v: Array in ventanas: # [ángulo desde la puerta, alto, radio]
+		var a: float = v[0]
+		var y_: float = v[1]
+		var rv: float = v[2]
+		var ra := r * (1.0 - 0.26 * (y_ - alto * 0.22) / (alto * 0.78)) - 0.06
+		var ojo := Node3D.new()
+		ojo.position = Vector3(sin(a) * ra, y_, -cos(a) * ra)
+		ojo.rotation.y = -a
+		ojo.add_child(_tapa_vh(rv, 0.16, "llama", Vector3(0, 0, -0.12)), true)
+		ojo.add_child(_aro_vh(rv, 0.09, "madera_osc", Vector3(0, 0, -0.12), Vector3(PI * 0.5, 0, 0)), true)
+		ojo.add_child(_caja_vh(Vector3(rv * 2.0, 0.06, 0.06), "madera_osc", Vector3(0, -0.03, -0.16)), true)
+		ojo.add_child(_caja_vh(Vector3(0.06, rv * 2.0, 0.06), "madera_osc", Vector3(0, -rv, -0.16)), true)
+		c.add_child(ojo, true)
+	c.add_child(kit.solid(Vector3(r * 1.75, alto, r * 1.75)), true)
+	var chi := kit.solid(Vector3(r * 1.5, alto, r * 1.5))
+	chi.rotation.y = PI * 0.25
+	c.add_child(chi, true)
+	_armazon_ao(c, dx, dz, rumbo)
+	_sin_pasto(dx, dz, r + 1.0)
+
+## Camino de tejas partidas.
+func _caminito_vh(puntos: Array, ancho := 1.8) -> void:
+	var k := 0
+	for j in puntos.size() - 1:
+		var a: Vector2 = puntos[j]
+		var b: Vector2 = puntos[j + 1]
+		var n := int(a.distance_to(b) / 1.25)
+		for i in n:
+			var q := a.lerp(b, (i + 0.5) / n)
+			k += 1
+			_armazon_ao(_caja_vh(Vector3(1.05, 0.5, ancho * (0.7 + 0.1 * (k * 5 % 4))), "teja_osc" if k * 3 % 5 < 2 else "teja_viva"), q.x, q.y, -(b - a).angle() + 0.09 * (k * 7 % 5 - 2), -0.44)
+
+func vh_vivero() -> void:
+	giro = 0.35
+	for q: Vector2 in [Vector2(0, 0), Vector2(0, -14), Vector2(12, 0), Vector2(-12, 0), Vector2(0, 12)]:
+		_sin_pasto(q.x, q.y, 7.0)
+	# La Regadera: cuelga de tres palos y riega sola. Debajo, la pileta donde se prueban los huecos recién repicados.
+	var rega := Node3D.new()
+	for k in 3:
+		var a := k * TAU / 3.0 + 0.5
+		_palo_vh(rega, Vector3(cos(a) * 4.0, -0.6, sin(a) * 4.0), Vector3(cos(a) * -0.3, 7.8, sin(a) * -0.3), 0.3, "madera_osc")
+		_palo_vh(rega, Vector3(cos(a) * 2.9, 1.8, sin(a) * 2.9), Vector3(cos(a + TAU / 3.0) * 2.9, 1.8, sin(a + TAU / 3.0) * 2.9), 0.12, "madera_vieja")
+		var frena := kit.solid(Vector3(0.6, 2.2, 0.6), Vector3(cos(a) * 3.7, 0, sin(a) * 3.7))
+		rega.add_child(frena, true)
+	_palo_vh(rega, Vector3(0, 7.6, 0), Vector3(0, 5.9, 0), 0.1, "soga")
+	rega.add_child(_aro_vh(0.74, 0.09, "esmalte_osc", Vector3(0, 5.25, 0), Vector3(PI * 0.5, 0, 0)), true)
+	rega.add_child(_tubo_vh(1.05, 0.9, 1.7, "esmalte", Vector3(0, 3.5, 0)), true)
+	rega.add_child(_tubo_vh(1.12, 1.12, 0.14, "esmalte_osc", Vector3(0, 3.44, 0)), true)
+	rega.add_child(_tubo_vh(0.96, 0.96, 0.12, "esmalte_osc", Vector3(0, 5.14, 0)), true)
+	_palo_vh(rega, Vector3(0.8, 3.9, 0), Vector3(2.3, 5.0, 0), 0.26, "esmalte")
+	_sesgo_vh(rega, Vector3(0.24, 0.86, 0.86), "lata", Vector3(2.42, 5.08, 0), Vector3(0, 0, 0.63))
+	rega.add_child(_aro_vh(0.7, 0.09, "esmalte_osc", Vector3(-1.05, 4.4, 0), Vector3(PI * 0.5, 0, 0)), true)
+	for k in 4: # el chorro
+		_palo_vh(rega, Vector3(2.5 + 0.05 * k, 4.95 + 0.1 * (k % 2), -0.27 + 0.18 * k), Vector3(1.5 + 0.35 * k, 0.5, -0.5 + 0.34 * k), 0.03, "ala")
+	rega.add_child(_tubo_vh(2.1, 2.5, 0.75, "teja_viva", Vector3(1.4, -0.15, 0)), true)
+	rega.add_child(_tubo_vh(2.62, 2.62, 0.2, "teja_osc", Vector3(1.4, 0.5, 0)), true)
+	rega.add_child(_tubo_vh(2.3, 2.3, 0.04, "hueco", Vector3(1.4, 0.68, 0)), true)
+	rega.add_child(_aro_vh(2.3, 0.07, "borde", Vector3(1.4, 0.7, 0)), true)
+	rega.add_child(kit.solid(Vector3(4.2, 0.9, 4.2), Vector3(1.4, 0, 0)), true)
+	_armazon_ao(rega, 0, 0)
+	brillo(1.4, 0, 1.6, 1.8, 9.0, Color("a45cff"))
+	# Las casas: macetas dadas vuelta. La más chica está acostada y es el galpón de las palas.
+	_casa_vh(3.5, 5.2, "teja_viva", "esmalte", [[1.1, 2.4, 0.5], [-1.2, 2.6, 0.42], [2.6, 3.4, 0.36]], -15.0, -9.0, RegionKit.face(-15.0, -9.0, -2, -3))
+	_casa_vh(2.8, 4.2, "loza_rosa", "indigo", [[1.3, 2.0, 0.44], [-2.0, 2.4, 0.36]], -17.4, 5.4, RegionKit.face(-17.4, 5.4, -3, 1))
+	_casa_vh(3.2, 6.4, "teja_viva", "lona_verde", [[1.0, 2.3, 0.4], [-1.1, 3.6, 0.4], [1.9, 4.8, 0.32]], -7.6, 17.0, RegionKit.face(-7.6, 17.0, 0, 5))
+	_casa_vh(3.8, 4.6, "teja_osc", "naranja", [[1.15, 2.2, 0.52], [-1.15, 2.2, 0.52], [3.1, 2.8, 0.4]], 11.4, 15.6, RegionKit.face(11.4, 15.6, 3, 4))
+	humo(-15.0, -9.0, 5.3, 16, 0.5)
+	humo(11.4, 15.6, 4.7, 16, 0.5)
+	var galpon := Node3D.new()
+	galpon.add_child(_tapa_vh(2.0, 3.8, "teja_viva", Vector3(0, 1.5, -1.6)), true)
+	galpon.add_child(_tapa_vh(2.26, 0.9, "teja_osc", Vector3(0, 1.5, -2.4)), true)
+	galpon.add_child(_tapa_vh(1.86, 0.1, "hueco", Vector3(0, 1.5, -2.45)), true)
+	for k in 3:
+		_palo_vh(galpon, Vector3(-1.2 + k * 1.1, -0.3, -2.9), Vector3(-1.0 + k * 0.9, 2.2 + 0.3 * (k % 2), -2.5), 0.08, "madera_vieja")
+		galpon.add_child(_caja_vh(Vector3(0.36, 0.5, 0.06), "hierro", Vector3(-1.2 + k * 1.1, -0.16, -2.92)), true)
+	galpon.add_child(kit.solid(Vector3(4.2, 3.4, 4.4), Vector3(0, 0, -0.2)), true)
+	_armazon_ao(galpon, 19.6, -4.0, RegionKit.face(19.6, -4.0, 8, -4))
+	# El Semillero: un mueble de cajoncitos del alto de un árbol. En cada uno hay un puñado de nada, clasificado.
+	var semi := Node3D.new()
+	_bloque_vh(semi, Vector3(6.6, 5.6, 1.5), "madera_osc", Vector3(0, -0.4, 0))
+	semi.add_child(_caja_vh(Vector3(7.2, 0.24, 2.1), "madera_vieja", Vector3(0, 5.2, 0)), true)
+	for i in 8:
+		for j in 6:
+			semi.add_child(_caja_vh(Vector3(0.68, 0.66, 0.1), ["madera_vieja", "cana_osc", "cana_clara"][(i * 2 + j * 3) % 3], Vector3(-2.8 + i * 0.8, 0.34 + j * 0.78, -0.8)), true)
+			semi.add_child(_tapa_vh(0.09, 0.06, "bronce" if (i + j) % 4 else "borde", Vector3(-2.8 + i * 0.8, 0.67 + j * 0.78, -0.88)), true)
+	for s: float in [-0.3, 0.3]:
+		_palo_vh(semi, Vector3(1.7 + s, -0.2, -2.0), Vector3(1.7 + s, 5.3, -0.95), 0.1, "madera_vieja")
+	for k in 9:
+		semi.add_child(_caja_vh(Vector3(0.6, 0.06, 0.12), "madera_vieja", Vector3(1.7, 0.36 + k * 0.52, -1.93 + k * 0.1)), true)
+	_armazon_ao(semi, 17.4, 6.4, RegionKit.face(17.4, 6.4, 4, 2))
+	# La mesa de repicar da media vuelta a la plaza.
+	var mesa := Node3D.new()
+	for i in 6:
+		var a := 2.05 + i * 0.36
+		var tramo := Node3D.new()
+		tramo.position = Vector3(cos(a) * 9.4, 0, sin(a) * 9.4)
+		tramo.rotation.y = -a - PI * 0.5
+		_bloque_vh(tramo, Vector3(3.3, 0.12, 1.1), "madera_vieja", Vector3(0, 0.84, 0))
+		for s: float in [-1.0, 1.0]:
+			tramo.add_child(_caja_vh(Vector3(0.14, 1.2, 0.9), "madera_osc", Vector3(s * 1.2, -0.34, 0)), true)
+		for k in 3:
+			_maceta_vh(tramo, Vector3(-1.0 + k, 0.96, 0.1 * (k % 2)), 0.26 + 0.05 * ((i + k) % 3), 0.4, "hueco" if (i + k) % 3 else "brote", "teja_viva" if k % 2 else "loza")
+		mesa.add_child(tramo, true)
+	_armazon_ao(mesa, 0, 0)
+	# El taller de Jovita: un toldo, la mesa de coser y el costurero que habla.
+	var taller := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		for k: float in [-1.0, 1.0]:
+			taller.add_child(_tubo_vh(0.09, 0.07, 3.3 - 0.3 * k, "madera_osc", Vector3(s * 2.5, -0.4, k * 1.8)), true)
+	_sesgo_vh(taller, Vector3(5.8, 0.06, 4.6), "pollera", Vector3(0, 2.9, 0), Vector3(0.16, 0, 0))
+	for k in 4: # el toldo tiene ojales en la orilla, y por cada uno pasa una cinta
+		taller.add_child(_aro_vh(0.2, 0.05, "lana_roja", Vector3(-2.1 + k * 1.4, 2.5, 2.24), Vector3(0.16, 0, 0)), true)
+	taller.add_child(_caja_vh(Vector3(2.9, 0.1, 1.3), "madera_vieja", Vector3(0, 0.84, 0.3)), true)
+	for s: float in [-1.0, 1.0]:
+		taller.add_child(_caja_vh(Vector3(0.14, 1.1, 1.1), "madera_osc", Vector3(s * 1.2, -0.24, 0.3)), true)
+	taller.add_child(_caja_vh(Vector3(1.6, 0.06, 0.9), "indigo", Vector3(0.4, 0.94, 0.3)), true)
+	for k in 3:
+		taller.add_child(_rollo_vh(0.13, 0.3, ["lana_roja", "polen", "lana_verde"][k], Vector3(-1.1, 1.06, 0.0 + k * 0.32)), true)
+	taller.add_child(kit.solid(Vector3(2.9, 0.95, 1.3), Vector3(0, 0, 0.3)), true)
+	_armazon_ao(taller, 7.6, -12.0, RegionKit.face(7.6, -12.0, 2, -3))
+	var cost := Node3D.new()
+	_bloque_vh(cost, Vector3(1.3, 0.9, 0.8), "cana_osc", Vector3(0, -0.08, 0))
+	cost.add_child(_caja_vh(Vector3(1.4, 0.1, 0.9), "madera_osc", Vector3(0, 0.82, 0)), true)
+	cost.add_child(_caja_vh(Vector3(0.42, 0.56, 0.06), "bronce", Vector3(0, 0.16, -0.42)), true)
+	cost.add_child(_tapa_vh(0.1, 0.05, "hueco", Vector3(0, 0.52, -0.46)), true)
+	cost.add_child(_caja_vh(Vector3(0.08, 0.24, 0.05), "hueco", Vector3(0, 0.24, -0.44)), true)
+	_armazon_ao(cost, 11.6, -9.6, RegionKit.face(11.6, -9.6, 3, -3))
+	marca("costurero_jovita", "costurero_jovita", "obra", "Mirar la cerradura del costurero", 10.2, -8.5, "Del otro lado de la cerradura hay luz de farol, una mesa con un tatetí a medio jugar y una mano manchada de grasa que espera su turno.")
+	# El mostrador de la entrada: muestras. Se pide por el borde, no por el agujero.
+	var most := Node3D.new()
+	_bloque_vh(most, Vector3(5.2, 1.5, 1.0), "madera_vieja", Vector3(0, -0.5, 0))
+	most.add_child(_caja_vh(Vector3(5.5, 0.1, 1.3), "madera_osc", Vector3(0, 1.0, 0)), true)
+	for k in 5:
+		_maceta_vh(most, Vector3(-2.1 + k * 1.05, 1.1, 0), 0.34, 0.42, "hueco", ["loza", "teja_viva", "esmalte", "loza_rosa", "teja_osc"][k])
+	_armazon_ao(most, 6.8, -20.6, RegionKit.face(6.8, -20.6, 3, -29))
+	var arco := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		_maceta_vh(arco, Vector3(s * 3.4, -0.2, 0), 1.0, 1.5, "nada", "teja_viva")
+		arco.add_child(kit.solid(Vector3(1.8, 1.4, 1.8), Vector3(s * 3.4, 0, 0)), true)
+	for i in 8: # una planta de aro que se dejó guiar
+		var a := i * PI / 8.0
+		var b := (i + 1) * PI / 8.0
+		_palo_vh(arco, Vector3(cos(a) * 3.4, 1.2 + sin(a) * 3.8, 0), Vector3(cos(b) * 3.4, 1.2 + sin(b) * 3.8, 0), 0.24, "hoja_osc")
+		if i % 2:
+			arco.add_child(_aro_vh(0.34, 0.08, "borde", Vector3(cos(a) * 3.75, 1.2 + sin(a) * 4.15, 0), Vector3(PI * 0.5, 0, 0)), true)
+	arco.add_child(_caja_vh(Vector3(3.9, 0.95, 0.12), "cal", Vector3(0, 3.7, -0.1)), true)
+	for s: float in [-1.5, 1.5]:
+		_palo_vh(arco, Vector3(s, 4.6, -0.06), Vector3(s, 4.75, 0), 0.06, "soga")
+	_letra_pr(arco, "VIVERO DE HUECOS\nSE VENDEN CON BORDE", Vector3(0, 4.18, -0.18), PI, 0.0052, Color("2c2030"))
+	_armazon_ao(arco, 0, -26.4)
+	_caminito_vh([Vector2(0, -26), Vector2(-0.6, -14), Vector2(0.6, -5.4)], 2.2)
+	_caminito_vh([Vector2(-5.0, -2.6), Vector2(-10.4, -6.2)])
+	_caminito_vh([Vector2(3.0, 5.0), Vector2(8.6, 10.6)])
+	# El banco de Bernarda, de espaldas a la plaza. Mira para el lado del invernadero grande.
+	var banco := Node3D.new()
+	_bloque_vh(banco, Vector3(2.4, 0.12, 0.7), "madera_vieja", Vector3(0, 0.44, 0))
+	banco.add_child(_caja_vh(Vector3(2.4, 0.6, 0.1), "madera_vieja", Vector3(0, 0.66, 0.36)), true)
+	for s: float in [-1.0, 1.0]:
+		banco.add_child(_caja_vh(Vector3(0.14, 1.5, 0.76), "madera_osc", Vector3(s * 1.0, -0.36, 0.04)), true)
+	_maceta_vh(banco, Vector3(1.9, -0.05, 0.1), 0.4, 0.6, "nada", "loza")
+	_armazon_ao(banco, -7.6, -19.0, 0.0)
+	pon("carro", 15.6, -14.6, 2.0)
+	pon("herramientas", 15.8, -1.0, 1.2)
+	pon("costal", 13.6, 3.6, 0.4)
+	pon("costal", 13.0, 4.7, 1.9, 0.9)
+	farol(-3.4, -9.6)
+	farol(6.0, 6.6)
+	farol(-10.6, 2.2)
+	farol(3.2, -23.4)
+	inscripcion("reglas", 3.4, -17.0, "Reglamento, pintado en una maceta", "1. Ningún hueco sale sin borde. 2. Un hueco sin borde no es un hueco: es algo que falta. 3. No se riega de noche. 4. (Tachado.) 4. No se planta por tristeza.")
+	for q: Array in [["parada_bernarda1", -7.6, -20.2, -7.6, -30.0], ["parada_bernarda2", -5.4, 5.0, -4.3, 8.4], ["parada_bernarda3", 13.4, 7.4, 17.4, 6.4], ["parada_bernarda4", -10.2, -7.6, -15.0, -9.0], ["parada_bernarda5", -1.8, -23.0, 0.0, -30.0],
+			["parada_jovita1", 7.2, -10.2, 7.8, -13.0], ["parada_jovita2", 4.6, -18.4, 6.8, -20.6], ["parada_jovita3", -12.2, 4.2, -17.4, 5.4], ["parada_jovita4", 3.6, 2.8, 1.4, 0.0], ["parada_jovita5", 9.6, -6.6, 11.6, -9.6],
+			["parada_evelio1", -7.6, -1.0, -10.0, -0.6], ["parada_evelio2", 14.6, -4.0, 19.6, -4.0], ["parada_evelio3", 12.8, 9.8, 17.4, 6.4], ["parada_evelio4", -4.4, 11.4, -7.6, 17.0], ["parada_evelio5", 0.6, -12.0, 0.0, 0.0]]:
+		_punto_pr(q[0], q[1], q[2], q[3], q[4])
+	_vecino("bernarda", -9.4, -21.4)
+	_vecino("jovita", 5.2, -9.0)
+	_vecino("evelio", -6.2, 1.6)
+	manada("vh_chanchas_v", ["chancha_alcancia"], 2, 24.0, -17.5, 1.6)
+	manada("vh_vizcachas_v", ["vizcacha_cuevera"], 3, -25.4, 14.0, 1.8)
+	recurso("hierba", 22.4, 15.0)
+	recurso("esencia", -23.6, -14.0)
+	cofre(premio(1), 23.0, 1.6, RegionKit.face(23.0, 1.6, 10, 0))
+	plantas(["roca_f", "roca_e"], 6, 26.0, 29.0, 0.7, 1.0)
+	zona_mision("vh_vivero", "El Vivero de Huecos", 30.0)
+
+func vh_almacigos() -> void:
+	giro = -0.6
+	# Seis camas en espiga. En cada una, el mismo hueco a distinta edad: los de adelante, para vender; los del fondo, para esperar.
+	var i_c := 0
+	for q: Array in [[-10.4, -8.6, 0.5, "ojal", "OJALES"], [-2.6, -12.6, 0.5, "bolsillo", "BOLSILLOS"], [-12.6, 2.2, 0.5, "cerradura", "CERRADURAS"], [-4.4, -2.0, 0.5, "pozo", "POZOS\n(NO REGAR)"], [3.6, -6.2, 0.5, "madriguera", "MADRIGUERAS"], [-6.0, 9.2, 0.5, "bostezo", "BOSTEZOS\n(CONTAGIAN)"]]:
+		i_c += 1
+		var c := Node3D.new()
+		c.add_child(_caja_vh(Vector3(5.6, 0.9, 2.0), "tierra_negra", Vector3(0, -0.52, 0)), true)
+		for s: float in [-1.0, 1.0]:
+			c.add_child(_caja_vh(Vector3(5.9, 1.05, 0.14), "madera_vieja", Vector3(0, -0.52, s * 1.05)), true)
+			c.add_child(_caja_vh(Vector3(0.14, 1.05, 2.1), "madera_osc", Vector3(s * 2.9, -0.52, 0)), true)
+		c.add_child(kit.solid(Vector3(5.9, 0.5, 2.2)), true)
+		for i in 5:
+			for j in 2:
+				var at := Vector3(-2.1 + i * 1.05, 0.38, -0.46 + j * 0.92)
+				var t := 0.5 + 0.1 * i # crecen a lo largo de la cama
+				match q[3]:
+					"ojal":
+						c.add_child(_caja_vh(Vector3(0.62 * t, 0.03, 0.12), "hueco", at), true)
+						c.add_child(_caja_vh(Vector3(0.74 * t, 0.02, 0.24), ["lana_roja", "polen", "lana_verde"][(i + j) % 3], at), true)
+					"bolsillo":
+						c.add_child(_caja_vh(Vector3(0.62 * t, 0.7 * t, 0.16), "indigo" if (i + j) % 2 else "arpillera", at + Vector3(0, -0.1, 0)), true)
+						c.add_child(_caja_vh(Vector3(0.5 * t, 0.03, 0.09), "hueco", at + Vector3(0, 0.7 * t - 0.11, 0)), true)
+					"cerradura":
+						c.add_child(_caja_vh(Vector3(0.44 * t, 0.8 * t, 0.08), "bronce" if j else "lata", at + Vector3(0, -0.1, 0)), true)
+						c.add_child(_tapa_vh(0.09 * t, 0.04, "hueco", at + Vector3(0, 0.5 * t - 0.1, -0.06)), true)
+						c.add_child(_caja_vh(Vector3(0.07 * t, 0.24 * t, 0.04), "hueco", at + Vector3(0, 0.24 * t - 0.1, -0.04)), true)
+					"pozo":
+						c.add_child(_tubo_vh(0.36 * t, 0.36 * t, 0.36 * t, "piedra", at + Vector3(0, -0.05, 0)), true)
+						c.add_child(_tubo_vh(0.26 * t, 0.26 * t, 0.03, "hueco", at + Vector3(0, 0.36 * t - 0.06, 0)), true)
+					"madriguera":
+						_sesgo_vh(c, Vector3(0.8 * t, 0.46 * t, 0.8 * t), "musgo", at + Vector3(0, 0.02, 0.06), Vector3(-0.35, 0.3 * i, 0))
+						c.add_child(_tapa_vh(0.17 * t, 0.1, "hueco", at + Vector3(0, 0.14 * t, -0.46 * t)), true)
+					_:
+						c.add_child(_aro_vh(0.24 * t, 0.07 * t, "rosado", at + Vector3(0, 0.05, 0)), true)
+						c.add_child(_tubo_vh(0.22 * t, 0.22 * t, 0.04, "hueco", at + Vector3(0, 0.0, 0)), true)
+		_armazon_ao(c, q[0], q[1], q[2])
+		var cartel := _dentro_ao(q[0], q[1], q[2], -3.7, -0.8)
+		_etiqueta_vh(q[4], Vector2(1.5, 0.6), cartel.x, cartel.y, q[2], "cal", 0.0028)
+	# La media sombra, sobre los que se queman.
+	var sombra := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		for k in 3:
+			sombra.add_child(_tubo_vh(0.09, 0.07, 3.4, "madera_osc", Vector3((k - 1) * 3.6, -0.5, s * 2.2)), true)
+		_palo_vh(sombra, Vector3(-4.0, 2.86, s * 2.2), Vector3(4.0, 2.86, s * 2.2), 0.08, "soga")
+	for k in 4:
+		_sesgo_vh(sombra, Vector3(1.7, 0.04, 4.7), "lona_verde" if k % 2 else "arpillera", Vector3(-3.0 + k * 2.0, 2.9, 0), Vector3(0, 0, 0.05 - 0.1 * (k % 2)))
+	_armazon_ao(sombra, -4.4, -2.0, 0.5)
+	# El tanque de agua oscura, con su manguera.
+	var tanque := Node3D.new()
+	for k in 4:
+		var a := k * TAU / 4.0 + 0.4
+		_palo_vh(tanque, Vector3(cos(a) * 1.5, -0.5, sin(a) * 1.5), Vector3(cos(a) * 1.1, 3.0, sin(a) * 1.1), 0.18, "madera_osc")
+	tanque.add_child(_tubo_vh(1.6, 1.6, 0.16, "madera_vieja", Vector3(0, 2.94, 0)), true)
+	tanque.add_child(_tubo_vh(1.4, 1.4, 2.2, "lata", Vector3(0, 3.1, 0)), true)
+	for k in 3:
+		tanque.add_child(_tubo_vh(1.44, 1.44, 0.08, "hierro", Vector3(0, 3.3 + k * 0.8, 0)), true)
+	tanque.add_child(_tubo_vh(1.5, 0.1, 0.8, "teja_osc", Vector3(0, 5.3, 0)), true)
+	_palo_vh(tanque, Vector3(1.3, 3.3, 0), Vector3(1.9, 1.2, -0.4), 0.12, "goma")
+	_palo_vh(tanque, Vector3(1.9, 1.2, -0.4), Vector3(2.4, -0.05, -1.4), 0.12, "goma")
+	_palo_vh(tanque, Vector3(2.4, 0.03, -1.4), Vector3(1.0, 0.03, -3.6), 0.12, "goma")
+	tanque.add_child(kit.solid(Vector3(2.8, 3.0, 2.8)), true)
+	_armazon_ao(tanque, 11.6, 4.6, 0.3)
+	# Los que nacieron sin que nadie los plantara: en el camino, sin borde, con luz.
+	var i_h := 0
+	for q: Array in [[2.4, 2.2, 0.8, "Un hueco del tamaño de una silla. Alrededor el pasto está gastado, como si alguien se hubiera sentado mucho tiempo."], [8.6, -11.6, 0.6, "Uno chico y alto, para apoyar una valija."], [4.6, 11.4, 0.9, "Este tiene la forma de dos platos en una mesa. A uno no lo usaron."], [-15.2, -4.2, 0.7, "Un hueco angosto, parado, con altura de persona. Del otro lado no hay nada y sin embargo dan ganas de correrse para dejar pasar."]]:
+		i_h += 1
+		var h := Node3D.new()
+		h.add_child(_tubo_vh(q[2] * 1.5, q[2] * 1.1, 0.3, "tierra_negra", Vector3(0, -0.2, 0)), true)
+		_hueco_vh(h, q[2], Vector3(0, 0.1, 0), "borde", 0.05)
+		for k in 5:
+			var a := k * TAU / 5.0 + i_h
+			_palo_vh(h, Vector3(cos(a) * q[2] * 0.9, 0.1, sin(a) * q[2] * 0.9), Vector3(cos(a) * q[2] * 1.7, 0.0, sin(a) * q[2] * 1.7), 0.09, "raiz_c")
+		_armazon_ao(h, q[0], q[1], i_h * 1.1)
+		marca("hueco_suelto_%d" % i_h, "hueco_suelto", "obra", "Marcar el hueco suelto", q[0] + 0.3, q[1] - q[2] - 0.8, q[3])
+	var cobert := Node3D.new() # la casilla del regador
+	_bloque_vh(cobert, Vector3(3.4, 2.7, 2.6), "madera_vieja", Vector3(0, -0.4, 0))
+	cobert.add_child(_pintar_vh(kit.gable(3.4, 2.6, 1.1, "madera_tabla", Vector3(0, 2.28, 0)), "madera_vieja"), true)
+	for s: float in [-1.0, 1.0]:
+		_sesgo_vh(cobert, Vector3(3.9, 0.12, 1.9), "lata", Vector3(0, 2.86, s * 0.78), Vector3(s * 0.7, 0, 0))
+	cobert.add_child(_caja_vh(Vector3(1.0, 1.9, 0.1), "esmalte_osc", Vector3(-0.6, 0.02, -1.32)), true)
+	cobert.add_child(_tapa_vh(0.3, 0.1, "hueco", Vector3(0.95, 1.4, -1.36)), true)
+	cobert.add_child(_aro_vh(0.32, 0.06, "cal", Vector3(0.95, 1.4, -1.36), Vector3(PI * 0.5, 0, 0)), true)
+	_armazon_ao(cobert, 13.8, -4.6, RegionKit.face(13.8, -4.6, 2, -2))
+	pon("barril", 11.2, -6.6, 0.4)
+	pon("herramientas", 9.8, -2.2, 0.8)
+	farol(0.6, -9.6)
+	farol(-9.6, 5.4)
+	inscripcion("almacigos", 0.0, 6.4, "Pizarra del repicador", "Hoy: repicar bostezos. Ayer: repicar bostezos (me dormí). Sueltos: 1, 2, 3, 4... Otra vez con forma de alguien. No decirle a Bernarda.")
+	manada("vh_bejines_a", ["bejin_hinchado"], 3, 12.6, 14.0, 1.8)
+	manada("vh_almacigueras_a", ["almaciguera_inquieta"], 2, -16.6, 11.6, 1.6)
+	manada("vh_manzanas_a", ["manzana_agusanada"], 3, 4.0, -19.4, 1.8)
+	recurso("hierba", -18.6, -7.4)
+	recurso("hierba", 19.6, 2.4)
+	cofre(premio(2), 16.4, -8.6, RegionKit.face(16.4, -8.6, 4, -4))
+	plantas(["roca_f", "roca_e"], 6, 19.5, 23.0, 0.7, 1.1)
+	zona_mision("vh_almacigos", "Los Almácigos", 24.0)
+
+## Costilla de invernadero: medio aro de hierro parado en X. `cae` la inclina a lo largo de Z y `falta` le saca tramos del final.
+func _costilla_vh(obra: Node3D, r: float, z_: float, base: float, cae := 0.0, falta := 0) -> void:
+	for i in 9 - falta:
+		var a := i * PI / 9.0
+		var b := (i + 1) * PI / 9.0
+		_palo_vh(obra, Vector3(cos(a) * r, base + sin(a) * r * 0.86, z_ + cae * sin(a)), Vector3(cos(b) * r, base + sin(b) * r * 0.86, z_ + cae * sin(b)), 0.16, "esmalte" if absf(cae) < 0.1 else "hierro")
+
+func vh_invernadero() -> void:
+	giro = 0.0
+	for q: Vector2 in [Vector2(0, -10), Vector2(0, 0), Vector2(0, 10)]:
+		_sin_pasto(q.x, q.y, 8.0)
+	# El invernadero grande: veintiocho metros de vidrio. La punta norte se fue para adentro del Hoyo; lo que quedó está inclinado hacia allá.
+	var nave := Node3D.new()
+	var r := 6.6
+	for i in 9:
+		_costilla_vh(nave, r, 13.0 - i * 3.2, 1.0 if i < 6 else 0.8 - 0.35 * (i - 6), [0.0, 0.0, 0.0, 0.0, 0.0, -0.5, -1.3, -2.3, -3.2][i], [0, 0, 0, 0, 0, 0, 2, 4, 6][i])
+	for s: float in [-1.0, 1.0]:
+		for k in 8: # el zócalo de ladrillo sigue hasta donde aguantó
+			var h := 1.05 if k < 6 else 0.9 - 0.28 * (k - 6)
+			_bloque_vh(nave, Vector3(0.5, h + 0.6, 3.2), "teja_viva" if k % 2 else "teja_osc", Vector3(s * r, -0.6, 11.4 - k * 3.2))
+		for k in 5: # largueros
+			for a: float in [0.7, 1.25]:
+				_palo_vh(nave, Vector3(s * cos(a) * r, 1.0 + sin(a) * r * 0.86, 13.0 - k * 3.2), Vector3(s * cos(a) * r, 1.0 + sin(a) * r * 0.86, 9.8 - k * 3.2 + (-0.45 if k == 4 else 0.0)), 0.09, "esmalte")
+		for k in 5: # los vidrios que quedan
+			for j in 3:
+				if (k * 3 + j * 2 + int(s)) % 5 == 0:
+					continue
+				var a := (j + 0.5) * PI / 6.6
+				_sesgo_vh(nave, Vector3(0.05, r * 0.4, 3.0), "ala" if (k + j) % 3 else "membrana_v", Vector3(s * cos(a) * r * 0.985, 1.0 + sin(a) * r * 0.845, 11.4 - k * 3.2), Vector3(0, 0, s * a * 0.98))
+	_palo_vh(nave, Vector3(0, 1.0 + r * 0.86 - 0.08, 13.0), Vector3(0, 1.0 + r * 0.86 - 0.08, -2.9), 0.16, "esmalte_osc")
+	# El frente sur, con la puerta doble abierta.
+	for s: float in [-1.0, 1.0]:
+		_bloque_vh(nave, Vector3(4.6, 1.6, 0.4), "teja_viva", Vector3(s * 4.2, -0.6, 13.1))
+		nave.add_child(_caja_vh(Vector3(0.24, 4.2, 0.3), "esmalte_osc", Vector3(s * 1.8, -0.4, 13.1)), true)
+		for k in 2:
+			nave.add_child(_caja_vh(Vector3(0.12, 3.4 - 1.5 * k, 0.14), "esmalte", Vector3(s * (3.2 + k * 1.6), 0.95, 13.1)), true)
+		_sesgo_vh(nave, Vector3(1.6, 3.0, 0.08), "ala", Vector3(s * 2.2, 1.7, 14.0), Vector3(0, s * 1.2, 0))
+	nave.add_child(_caja_vh(Vector3(4.2, 0.3, 0.34), "esmalte_osc", Vector3(0, 3.7, 13.1)), true)
+	nave.add_child(_caja_vh(Vector3(9.0, 0.14, 0.2), "esmalte", Vector3(0, 4.35, 13.05)), true)
+	nave.add_child(_caja_vh(Vector3(0.14, 2.8, 0.2), "esmalte", Vector3(0, 3.95, 13.05)), true)
+	_armazon_ao(nave, 0, 0)
+	_caminito_vh([Vector2(0, 21), Vector2(0, 13), Vector2(0, 0)], 2.0)
+	# Adentro: mesadas con lo que quedó plantado.
+	for q: Array in [[-3.9, 8.6, 0], [3.9, 6.4, 1], [-3.9, 1.4, 2], [3.9, -1.0, 3]]:
+		var me := Node3D.new()
+		_bloque_vh(me, Vector3(1.3, 0.12, 4.0), "madera_vieja", Vector3(0, 0.86, 0))
+		for s: float in [-1.0, 1.0]:
+			me.add_child(_caja_vh(Vector3(1.1, 1.2, 0.14), "madera_osc", Vector3(0, -0.34, s * 1.6)), true)
+		for k in 4:
+			if (k + int(q[2])) % 4 != 3:
+				_maceta_vh(me, Vector3(0.1 * (k % 2), 0.98, -1.4 + k * 0.92), 0.3 + 0.05 * (k % 2), 0.46, "brote" if (k + int(q[2])) % 2 else "hueco", ["teja_viva", "loza", "esmalte", "teja_osc"][(k + int(q[2])) % 4])
+		_armazon_ao(me, q[0], q[1], 0.0)
+	# La raíz madre entra por el piso, cruza toda la nave y se va por la punta rota.
+	var raiz := Node3D.new()
+	var antes_ := Vector3(-1.6, -0.3, 6.0)
+	for i in 11:
+		var p_ := Vector2(1.5 * sin(i * 0.9) - 0.4, 4.6 - i * 2.5)
+		var sig := Vector3(p_.x, _cota(p_.x, p_.y) + 0.24 + 0.22 * (i % 2), p_.y)
+		_palo_vh(raiz, antes_, sig, 0.34 + 0.05 * i, "raiz_c")
+		raiz.add_child(_pintar_vh(kit.boulder(Vector3(1.1 + 0.12 * i, 0.9 + 0.1 * i, 1.1 + 0.12 * i), "paja", i, sig), "raiz_c"), true)
+		if i % 2:
+			_palo_vh(raiz, sig, Vector3(sig.x + 2.2 * signf(sin(i * 0.9)), _cota(sig.x + 2.2 * signf(sin(i * 0.9)), sig.z - 1.6) - 0.1, sig.z - 1.6), 0.2, "raiz_c")
+		antes_ = sig
+	_armazon_ao(raiz, 0, 0, 0.0, -_cota(0, 0))
+	marca("raiz_madre", "raiz_madre", "obra", "Seguir la raíz con la mano", 2.6, -9.4, "Es una sola raíz. Los cuatro huecos sueltos del almácigo cuelgan de ella, como papas. Va para el norte, cuesta abajo, hacia lo que se comió la otra mitad del invernadero.")
+	# Lo que se cayó y nadie levantó.
+	for q: Array in [[-5.2, -16.0, 0.9, 0.5], [5.4, -18.4, -0.7, 0.8], [-8.6, -21.0, 0.3, 1.1]]:
+		var tr := Node3D.new()
+		_costilla_vh(tr, 3.0, 0.0, -1.2, 0.6, 3)
+		_armazon_ao(tr, q[0], q[1], q[2])
+	for k in 7:
+		var vi := Node3D.new()
+		_sesgo_vh(vi, Vector3(1.3 + 0.3 * (k % 3), 0.05, 0.9), "ala" if k % 2 else "membrana_v", Vector3(0, 0.16, 0), Vector3(0.16, 0, 0.1 * (k % 3 - 1)))
+		_armazon_ao(vi, -4.5 + 1.7 * k, -14.6 - 1.6 * (k * 3 % 4), k * 0.9)
+	# La silla de regar de Bernarda, donde la dejó.
+	pon("silla", 1.8, 8.8, 0.7)
+	var delantal := Node3D.new()
+	delantal.add_child(_caja_vh(Vector3(0.1, 2.0, 0.1), "madera_osc", Vector3(0, -0.2, 0)), true)
+	_sesgo_vh(delantal, Vector3(0.7, 1.0, 0.05), "lino", Vector3(0, 1.3, -0.1), Vector3(0.08, 0, 0))
+	delantal.add_child(_caja_vh(Vector3(0.6, 0.08, 0.1), "madera_osc", Vector3(0, 1.72, -0.03)), true)
+	_armazon_ao(delantal, 2.6, 11.0, 0.5)
+	pon("barril", 9.0, 12.0, 0.2)
+	pon("herramientas", -9.0, 9.6, 1.1)
+	farol(-3.2, 16.4)
+	farol(9.2, 1.4)
+	_etiqueta_vh("INVERNADERO GRANDE\n(LA MITAD)", Vector2(2.6, 0.8), 4.6, 17.0, RegionKit.face(4.6, 17.0, 1, 26), "cal", 0.0036)
+	inscripcion("invernadero", -2.2, 11.0, "Libro de siembra, abierto en la última hoja", "Letra de Bernarda: «Lunes. Uno de aljibe, tres de botón. Martes. Nada. Miércoles. Uno del tamaño de Alma, contra la pared del norte. Sin borde: que quede como quedó.»")
+	manada("vh_nepentes_i", ["nepente_goloso"], 3, 16.6, -9.0, 1.8)
+	manada("vh_floripondios_i", ["floripondio_ronco"], 2, -16.0, -6.0, 1.6)
+	manada("vh_picaflores_i", ["picaflor_sacabocado"], 3, 15.6, 14.0, 1.8)
+	recurso("hierba", -18.0, 10.0)
+	recurso("esencia", 11.6, -20.6)
+	cofre(premio(2), -4.4, -6.0, PI * 0.5)
+	plantas(["roca_f", "roca_e", "arbol_muerto_c"], 7, 25.0, 29.0, 0.8, 1.2)
+	zona_mision("vh_invernadero", "El Invernadero Grande", 30.0)
+
+## Planta de cerraduras, guiada en espaldera entre dos postes: tronco, brazos y las chapas colgando como fruta.
+func _espaldera_vh(largo: float, pisos: int, dx: float, dz: float, rumbo: float) -> void:
+	var e := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		e.add_child(_caja_vh(Vector3(0.18, pisos * 0.9 + 1.4, 0.18), "madera_osc", Vector3(s * largo * 0.5, -0.5, 0)), true)
+	e.add_child(_tubo_vh(0.2, 0.12, pisos * 0.9 + 0.6, "raiz_c", Vector3(0, -0.4, 0)), true)
+	for k in pisos:
+		var y_ := 0.75 + k * 0.9
+		e.add_child(_rollo_vh(0.025, largo, "hierro", Vector3(0, y_ + 0.12, 0.05)), true)
+		for s: float in [-1.0, 1.0]:
+			_palo_vh(e, Vector3(0, y_ - 0.2, 0), Vector3(s * largo * 0.44, y_ + 0.08, 0), 0.12 - 0.02 * k, "raiz_c")
+			for i in 2:
+				var x_ := s * largo * (0.15 + 0.19 * i)
+				var en := Vector3(x_, y_ - 0.62, -0.08)
+				e.add_child(_caja_vh(Vector3(0.34, 0.56, 0.07), ["bronce", "lata", "hierro", "oro"][(k * 2 + i + int(s > 0.0)) % 4], en), true)
+				e.add_child(_tapa_vh(0.07, 0.04, "hueco", en + Vector3(0, 0.36, -0.07)), true)
+				e.add_child(_caja_vh(Vector3(0.06, 0.18, 0.04), "hueco", en + Vector3(0, 0.17, -0.05)), true)
+				e.add_child(_caja_vh(Vector3(0.3, 0.05, 0.2), "hoja_osc", en + Vector3(0.12, 0.62, 0)), true)
+	e.add_child(kit.solid(Vector3(largo, 1.9, 0.5)), true)
+	_armazon_ao(e, dx, dz, rumbo)
+
+func vh_cerraduras() -> void:
+	giro = 0.9
+	# El huerto está en abanico: las hileras apuntan todas a la garita, para que Pancracio vigile sin levantarse.
+	for q: Array in [[-0.95, 11.0, 5.0, 3], [-0.95, 17.0, 5.0, 2], [-0.35, 10.0, 4.6, 2], [-0.35, 16.0, 5.0, 3], [0.3, 11.4, 5.0, 3], [0.3, 17.6, 4.6, 2], [0.95, 10.4, 4.6, 2]]:
+		var a: float = q[0]
+		var d: float = q[1]
+		_espaldera_vh(q[2], q[3], sin(a) * d, -cos(a) * d + 5.0, PI * 0.5 - a)
+	# La garita es un candado: cuerpo de chapa, arco de hierro y la puerta en el ojo.
+	var candado := Node3D.new()
+	_bloque_vh(candado, Vector3(5.4, 4.0, 3.6), "bronce", Vector3(0, -0.4, 0))
+	for y_: float in [0.1, 3.3]:
+		candado.add_child(_caja_vh(Vector3(5.56, 0.24, 3.76), "oro", Vector3(0, y_, 0)), true)
+	for i in 10: # el arco
+		var a := i * PI / 10.0
+		var b := (i + 1) * PI / 10.0
+		_palo_vh(candado, Vector3(cos(a) * 1.8, 4.5 + sin(a) * 1.9, 0), Vector3(cos(b) * 1.8, 4.5 + sin(b) * 1.9, 0), 0.52, "acero")
+	for s: float in [-1.0, 1.0]:
+		candado.add_child(_tubo_vh(0.3, 0.28, 1.1, "acero", Vector3(s * 1.8, 3.5, 0)), true)
+	candado.add_child(_tapa_vh(0.92, 0.1, "hueco", Vector3(0, 2.0, -1.88)), true)
+	candado.add_child(_aro_vh(0.96, 0.1, "hierro", Vector3(0, 2.0, -1.86), Vector3(PI * 0.5, 0, 0)), true)
+	_sesgo_vh(candado, Vector3(1.1, 1.9, 0.1), "hueco", Vector3(0, 0.95, -1.84), Vector3.ZERO)
+	for s: float in [-1.0, 1.0]:
+		candado.add_child(_caja_vh(Vector3(0.12, 1.75, 0.16), "hierro", Vector3(s * 0.6, 0, -1.84)), true)
+		candado.add_child(_tapa_vh(0.34, 0.08, "llama", Vector3(s * 1.9, 2.3, -1.85)), true)
+		candado.add_child(_aro_vh(0.36, 0.07, "hierro", Vector3(s * 1.9, 2.3, -1.85), Vector3(PI * 0.5, 0, 0)), true)
+	_bloque_vh(candado, Vector3(2.0, 0.6, 0.8), "piedra", Vector3(0, -0.46, -2.2))
+	_armazon_ao(candado, 0.0, 9.4)
+	_sin_pasto(0.0, 9.4, 4.0)
+	# Cuatro puertas sueltas, sin pared: el ojo de cada una da a otro lado.
+	var i_p := 0
+	for q: Array in [[-13.6, 6.4, 1.9, "esmalte", "Un faro, a la hora de la siesta. El farero duerme con el gato en la cara."], [-9.6, 14.0, 2.7, "teja_viva", "Una cocina. Alguien puso dos platos, sacó uno, lo volvió a poner."], [9.8, 12.6, -2.6, "indigo", "Una calle con lluvia. Un perro mira para este lado y mueve la cola."], [14.0, 5.0, -1.8, "lona_verde", "Unas manos que cosen. La izquierda tiene un dedal de lata. Se detienen, buscan lápiz y dibujan una cruz en un tatetí."]]:
+		i_p += 1
+		var pu := Node3D.new()
+		for s: float in [-1.0, 1.0]:
+			pu.add_child(_caja_vh(Vector3(0.22, 3.2, 0.3), "madera_osc", Vector3(s * 0.86, -0.5, 0)), true)
+		pu.add_child(_caja_vh(Vector3(2.2, 0.26, 0.36), "madera_osc", Vector3(0, 2.66, 0)), true)
+		pu.add_child(_caja_vh(Vector3(1.5, 2.66, 0.12), q[3], Vector3(0, 0.02, 0)), true)
+		for k in 2:
+			pu.add_child(_caja_vh(Vector3(1.1, 0.9, 0.05), "madera_vieja", Vector3(0, 0.26 + k * 1.24, -0.07)), true)
+		pu.add_child(_caja_vh(Vector3(0.26, 0.46, 0.08), "bronce", Vector3(0.54, 1.1, -0.1)), true)
+		pu.add_child(_tapa_vh(0.06, 0.04, "borde", Vector3(0.54, 1.38, -0.16)), true)
+		pu.add_child(_caja_vh(Vector3(0.05, 0.16, 0.04), "hueco", Vector3(0.54, 1.17, -0.14)), true)
+		_bloque_vh(pu, Vector3(2.0, 0.4, 0.9), "piedra_osc", Vector3(0, -0.34, 0))
+		pu.add_child(kit.solid(Vector3(1.9, 2.6, 0.3)), true)
+		_armazon_ao(pu, q[0], q[1], q[2])
+		var ante := _dentro_ao(q[0], q[1], q[2], 0.4, -1.3)
+		marca("ojo_cerradura_%d" % i_p, "ojo_cerradura", "obra", "Espiar por la cerradura", ante.x, ante.y, q[4])
+	# La mesita del tatetí, contra la última puerta.
+	var mesita := Node3D.new()
+	mesita.add_child(_tubo_vh(0.5, 0.5, 0.08, "madera_vieja", Vector3(0, 0.74, 0)), true)
+	mesita.add_child(_tubo_vh(0.1, 0.08, 1.0, "madera_osc", Vector3(0, -0.2, 0)), true)
+	mesita.add_child(_caja_vh(Vector3(0.5, 0.02, 0.5), "papel", Vector3(0, 0.82, 0)), true)
+	for k in 2:
+		mesita.add_child(_caja_vh(Vector3(0.4, 0.02, 0.02), "indigo", Vector3(0, 0.835, -0.07 + 0.14 * k)), true)
+		mesita.add_child(_caja_vh(Vector3(0.02, 0.02, 0.4), "indigo", Vector3(-0.07 + 0.14 * k, 0.835, 0)), true)
+	mesita.add_child(kit.solid(Vector3(0.8, 0.8, 0.8)), true)
+	_armazon_ao(mesita, 11.0, 6.4, 0.3)
+	# La cerradura grande, premio del último concurso: nadie tiene puerta donde ponerla.
+	var gran := Node3D.new()
+	_bloque_vh(gran, Vector3(2.4, 0.9, 1.3), "madera_vieja", Vector3(0, -0.4, 0))
+	_sesgo_vh(gran, Vector3(1.9, 2.8, 0.34), "oro", Vector3(0, 1.8, 0.1), Vector3(-0.14, 0, 0))
+	_sesgo_vh(gran, Vector3(2.06, 0.2, 0.44), "bronce", Vector3(0, 3.1, -0.08), Vector3(-0.14, 0, 0))
+	_sesgo_vh(gran, Vector3(2.06, 0.2, 0.44), "bronce", Vector3(0, 0.62, 0.27), Vector3(-0.14, 0, 0))
+	gran.add_child(_tapa_vh(0.36, 0.12, "hueco", Vector3(0, 2.1, -0.18)), true)
+	_sesgo_vh(gran, Vector3(0.3, 0.9, 0.1), "hueco", Vector3(0, 1.5, -0.06), Vector3(-0.14, 0, 0))
+	_armazon_ao(gran, -5.6, 7.8, RegionKit.face(-5.6, 7.8, -3, -2))
+	marca("cerradura_grande", "cerradura_grande", "obra", "Pedir prestada la cerradura grande", -5.2, 6.0, "Pesa como una puerta. Tiene una etiqueta: PRIMER PREMIO. NO CIERRA NADA.")
+	pon("banco_carpintero", 5.2, 7.4, -0.5)
+	pon("baul", -3.4, 12.4, 0.3)
+	farol(3.8, 5.4)
+	farol(-10.8, 2.6)
+	_etiqueta_vh("HUERTO DE CERRADURAS\nPROHIBIDO PROBAR LLAVES", Vector2(3.0, 0.8), 3.4, -15.4, RegionKit.face(3.4, -15.4, 6, -24), "indigo", 0.0036)
+	inscripcion("huerto", 5.2, 2.0, "Tablita de la garita", "Turno de vigilancia: Pancracio. Relevo: Pancracio. Novedades: una puerta golpeó desde adentro. Le dije que pase. No pasó.")
+	for q: Array in [["parada_pancracio1", 0.0, 5.4, 0.0, -10.0], ["parada_pancracio2", 11.4, 4.6, 14.0, 5.0], ["parada_pancracio3", 4.6, 5.8, 5.2, 7.4], ["parada_pancracio4", -0.6, -1.4, -3.4, -4.4], ["parada_pancracio5", -6.8, 11.0, -9.6, 14.0]]:
+		_punto_pr(q[0], q[1], q[2], q[3], q[4])
+	_vecino("pancracio", 2.0, 4.4)
+	manada("vh_hormas_c", ["horma_ratonera"], 3, -18.0, -7.0, 1.6)
+	manada("vh_tucanes_c", ["tucan_podador"], 3, 16.0, -13.0, 1.6)
+	manada("vh_chanchas_c", ["chancha_alcancia"], 2, -3.0, -20.6, 1.4)
+	recurso("mineral", 19.6, -3.0)
+	recurso("mineral", -18.6, 10.0)
+	cofre(premio(2), 3.8, 14.0, PI)
+	plantas(["roca_f", "roca_e"], 5, 20.0, 23.0, 0.7, 1.1)
+	zona_mision("vh_cerraduras", "El Huerto de Cerraduras", 24.0)
+
+func vh_ojalera() -> void:
+	giro = -0.3
+	# El sobretodo de un gigante que lo encargó y no volvió. Cuelga de su percha, con los ojales a la altura de las personas para poder coserlos.
+	var abrigo := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		_palo_vh(abrigo, Vector3(s * 9.4, -0.8, 1.6), Vector3(s * 8.0, 11.4, 0), 0.5, "madera_osc")
+		_palo_vh(abrigo, Vector3(s * 7.2, -0.8, 3.4), Vector3(s * 8.0, 11.2, 0), 0.4, "madera_osc")
+		_palo_vh(abrigo, Vector3(s * 0.6, 12.4, 0), Vector3(s * 5.6, 9.9, 0), 0.5, "madera_vieja") # la percha
+		abrigo.add_child(kit.solid(Vector3(1.4, 3.0, 2.6), Vector3(s * 8.6, 0, 2.2)), true)
+		for k in 4: # cada delantero cae en cuatro paños que se ensanchan
+			_sesgo_vh(abrigo, Vector3(1.55, 9.6, 0.24), "lana_verde" if k % 2 else "lona_verde", Vector3(s * (0.85 + k * 1.36), 5.2 - 0.22 * k, -0.2 + 0.24 * (k % 2)), Vector3(0.03, 0, s * (0.02 + 0.022 * k)))
+		# Manga, solapa y el bolsillo.
+		_sesgo_vh(abrigo, Vector3(1.7, 7.4, 1.0), "lona_verde", Vector3(s * 6.5, 6.3, 0.1), Vector3(0, 0, s * 0.16))
+		_sesgo_vh(abrigo, Vector3(1.9, 0.7, 1.2), "pollera", Vector3(s * 7.05, 2.9, 0.1), Vector3(0, 0, s * 0.16))
+		_sesgo_vh(abrigo, Vector3(1.3, 3.4, 0.2), "pollera", Vector3(s * 1.2, 8.1, -0.42), Vector3(0.04, 0, s * -0.3))
+		_sesgo_vh(abrigo, Vector3(2.3, 2.3, 0.2), "lona_verde", Vector3(s * 3.4, 3.0, -0.34), Vector3(0.03, 0, s * 0.03))
+		_sesgo_vh(abrigo, Vector3(2.5, 0.5, 0.26), "pollera", Vector3(s * 3.4, 4.2, -0.34), Vector3(0.03, 0, s * 0.03))
+	abrigo.add_child(_rollo_vh(0.3, 17.0, "madera_vieja", Vector3(0, 11.3, 0)), true)
+	abrigo.add_child(_aro_vh(0.9, 0.14, "hierro", Vector3(0, 13.0, 0), Vector3(PI * 0.5, 0, 0)), true)
+	abrigo.add_child(_tubo_vh(1.5, 1.2, 1.1, "pollera", Vector3(0, 9.6, 0.1)), true)
+	for k in 5: # ojales de un lado, botones del otro
+		var y_ := 1.5 + k * 1.5
+		abrigo.add_child(_caja_vh(Vector3(0.9, 0.18, 0.08), "hueco", Vector3(-0.8, y_, -0.36)), true)
+		abrigo.add_child(_caja_vh(Vector3(1.14, 0.42, 0.06), ["lana_roja", "polen", "naranja", "loza_rosa", "borde"][k], Vector3(-0.8, y_ - 0.12, -0.345)), true)
+		if k != 1: # falta uno, y todos saben cuál
+			abrigo.add_child(_tapa_vh(0.42, 0.16, "cuerno", Vector3(0.9, y_ + 0.1, -0.5)), true)
+			abrigo.add_child(_tapa_vh(0.08, 0.04, "hueco", Vector3(0.78, y_ + 0.1, -0.52)), true)
+			abrigo.add_child(_tapa_vh(0.08, 0.04, "hueco", Vector3(1.02, y_ + 0.1, -0.52)), true)
+	abrigo.add_child(kit.solid(Vector3(11.6, 9.0, 0.9)), true)
+	_armazon_ao(abrigo, 0, 8.6)
+	_sin_pasto(0, 7.0, 7.0)
+	# Tres bastidores altos como puertas, cada uno con un ojal en una etapa.
+	var i_b := 0
+	for q: Array in [[-10.0, -3.4, -0.7, "lino", "lana_roja", "El tajo está hecho y nada más. Si alguien tira de la tela, se sigue abriendo solo."], [0.4, -8.6, 0.0, "seda", "polen", "La mitad está cosida. Donde hay hilo, el tajo se quedó quieto. Donde no hay, creció un dedo desde ayer."], [10.4, -2.6, 0.8, "arpillera", "lana_verde", "Terminado: puntada, nudo, puntada, nudo, toda la vuelta. El hueco sigue ahí. Ahora sirve para que pase algo."]]:
+		i_b += 1
+		var ba := Node3D.new()
+		ba.add_child(_tapa_vh(1.5, 0.06, q[3], Vector3(0, 1.8, -0.03)), true)
+		ba.add_child(_aro_vh(1.52, 0.12, "cana_osc", Vector3(0, 1.8, 0), Vector3(PI * 0.5, 0, 0)), true)
+		ba.add_child(_caja_vh(Vector3(1.5, 0.24, 0.05), "hueco", Vector3(0, 1.7, -0.07)), true)
+		var cosidas: int = [0, 8, 14][i_b - 1]
+		for k in cosidas:
+			var t := k * TAU / 14.0
+			_sesgo_vh(ba, Vector3(0.09, 0.3, 0.06), q[4], Vector3(cos(t) * 0.84, 1.82 + sin(t) * 0.22, -0.08), Vector3(0, 0, t + PI * 0.5))
+		for s: float in [-1.0, 1.0]:
+			_palo_vh(ba, Vector3(s * 1.3, -0.4, 0.7), Vector3(s * 1.36, 2.3, 0.02), 0.13, "madera_osc")
+			_palo_vh(ba, Vector3(s * 1.3, -0.4, -0.4), Vector3(s * 1.36, 1.3, 0.02), 0.13, "madera_osc")
+		ba.add_child(kit.solid(Vector3(2.9, 3.2, 0.5)), true)
+		_armazon_ao(ba, q[0], q[1], q[2])
+		var ante := _dentro_ao(q[0], q[1], q[2], 0.0, -1.5)
+		marca("puntada_ojal_%d" % i_b, "puntada_ojal", "obra", "Mirar cómo está cosido", ante.x, ante.y, q[5])
+	# Herramientas a la medida del cliente: la aguja clavada, la tijera, los carreteles y el dedal que hace de casilla.
+	var agujon := Node3D.new()
+	_palo_vh(agujon, Vector3(0, -0.8, 0), Vector3(1.5, 6.6, 0.4), 0.26, "acero")
+	agujon.add_child(_aro_vh(0.36, 0.1, "acero", Vector3(1.62, 7.1, 0.43), Vector3(PI * 0.5, 0, -0.2)), true)
+	_palo_vh(agujon, Vector3(1.62, 6.9, 0.43), Vector3(4.6, 1.3, -0.6), 0.09, "lana_roja")
+	agujon.add_child(kit.solid(Vector3(0.6, 2.6, 0.6)), true)
+	_armazon_ao(agujon, -13.4, 4.0)
+	for q: Array in [[-8.8, 3.2, "lana_roja", 0.4], [12.8, 7.2, "polen", 1.2], [15.4, 4.2, "indigo", 0.1]]:
+		var ca := Node3D.new()
+		ca.add_child(_tubo_vh(0.7, 0.7, 1.7, q[2], Vector3(0, 0, 0)), true)
+		for y_: float in [-0.3, 1.5]:
+			ca.add_child(_tubo_vh(1.05, 1.05, 0.3, "madera_vieja", Vector3(0, y_, 0)), true)
+		ca.add_child(_tubo_vh(0.2, 0.2, 0.04, "hueco", Vector3(0, 1.79, 0)), true)
+		ca.add_child(kit.solid(Vector3(1.8, 1.8, 1.8)), true)
+		_armazon_ao(ca, q[0], q[1], q[3])
+	var tijera := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		_palo_vh(tijera, Vector3(s * 0.7, 0.28, 2.6), Vector3(s * -0.8, 0.34, -2.8), 0.34, "acero")
+		tijera.add_child(_aro_vh(0.7, 0.16, "esmalte", Vector3(s * 0.95, 0.24, 3.4)), true)
+	tijera.add_child(_tubo_vh(0.24, 0.24, 0.6, "bronce", Vector3(0, 0.0, 0.1)), true)
+	tijera.add_child(kit.solid(Vector3(1.6, 0.5, 5.0)), true)
+	_armazon_ao(tijera, 3.8, 1.4, 0.9)
+	var dedal := Node3D.new()
+	dedal.add_child(_tubo_vh(1.9, 1.5, 2.9, "lata", Vector3(0, -0.4, 0)), true)
+	dedal.add_child(_tubo_vh(2.0, 2.0, 0.24, "acero", Vector3(0, -0.1, 0)), true)
+	dedal.add_child(_tubo_vh(1.5, 0.7, 0.6, "lata", Vector3(0, 2.48, 0)), true)
+	for i in 9:
+		for j in 3:
+			var a := (i + 0.5 * (j % 2)) * TAU / 9.0
+			if j < 2 and absf(wrapf(a - PI * 1.5, -PI, PI)) < 0.6:
+				continue
+			var ra := 1.72 - 0.1 * j
+			dedal.add_child(_pintar_vh(kit.cylinder(0.12, 0.12, 0.1, "madera_tabla", Vector3(cos(a) * ra, 0.8 + j * 0.62, sin(a) * ra), 8), "hierro"), true)
+	_bloque_vh(dedal, Vector3(1.1, 1.9, 0.3), "madera_osc", Vector3(0, -0.1, -1.72))
+	dedal.add_child(_caja_vh(Vector3(0.8, 1.7, 0.06), "hueco", Vector3(0, 0, -1.88)), true)
+	dedal.add_child(kit.solid(Vector3(3.0, 2.8, 3.0)), true)
+	_armazon_ao(dedal, -16.6, -4.0, RegionKit.face(-16.6, -4.0, -8, -6))
+	pon("costal", 7.6, 4.8, 0.7)
+	pon("escalera_mano", -4.6, 7.4, 0.0)
+	farol(-5.4, 1.8)
+	farol(6.6, -5.8)
+	_etiqueta_vh("OJALERA\nSE COSEN BORDES", Vector2(2.4, 0.8), 3.8, -14.6, RegionKit.face(3.8, -14.6, 1, -24), "pollera", 0.0044)
+	inscripcion("ojalera", -5.8, -9.4, "Nota prendida con un alfiler de dos metros", "Señor: su abrigo está listo desde hace nueve años. Le falta un botón, que se nos perdió. No se lo cobramos. Si vuelve, tosa, así lo oímos.")
+	manada("vh_perforadoras_j", ["perforadora_mordedora"], 3, 18.0, -9.0, 1.6)
+	manada("vh_migalas_j", ["migala_tapadera"], 3, -14.6, -15.0, 1.6)
+	manada("vh_picaflores_j", ["picaflor_sacabocado"], 3, 1.0, 19.6, 1.8)
+	recurso("hierba", -20.6, 8.0)
+	recurso("madera", 20.4, 9.6)
+	cofre(premio(2), 0.0, 11.4, PI)
+	plantas(["roca_f", "roca_e"], 6, 23.0, 26.5, 0.8, 1.1)
+	zona_mision("vh_ojalera", "La Ojalera", 28.0)
+
+func vh_hoyo() -> void:
+	giro = 0.5
+	# El Hoyo Madre: la falta de Alma, plantada sin borde. Está corrido al norte; del lado sur queda el playón donde siembra la Hortelana.
+	var c := Vector2(0, -7.0)
+	_sin_pasto(c.x, c.y, 12.0)
+	_sin_pasto(0, 13.0, 7.0)
+	var hoyo := Node3D.new()
+	var piso := _cota(c.x, c.y)
+	for q: Array in [[8.2, "hueco", 0.1], [8.6, "tierra_negra", 0.02]]:
+		hoyo.add_child(_tubo_vh(q[0], q[0], 1.0, q[1], Vector3(0, float(q[2]) - 1.0 + 0.1, 0)), true)
+	for k in 3: # adentro se ven otros bordes, cada vez más abajo
+		hoyo.add_child(_aro_vh(6.4 - k * 2.0, 0.09 - 0.02 * k, "borde", Vector3(0.5 * k, 0.2, -0.4 * k)), true)
+	for i in 22: # la tierra levantada alrededor, partida en tajadas
+		var a := i * TAU / 22.0
+		var alto := 0.95 + 0.35 * sin(i * 2.4)
+		var t := Node3D.new()
+		t.position = Vector3(cos(a) * 9.0, _cota(c.x + cos(a) * 9.0, c.y + sin(a) * 9.0) - piso, sin(a) * 9.0)
+		t.rotation.y = -a - PI * 0.5
+		_sesgo_vh(t, Vector3(2.9, 0.7, 2.3), "tierra_negra" if i % 3 else "musgo", Vector3(0, alto * 0.42, 0.0), Vector3(-0.5, 0, 0.07 * (i % 3 - 1)))
+		t.add_child(kit.solid(Vector3(2.7, alto, 1.5)), true)
+		if i % 4 == 1: # raíces cortadas que cuelgan hacia adentro
+			_palo_vh(t, Vector3(0.3, 0.5, 0.4), Vector3(0.1, 0.75, -1.4), 0.24, "raiz_c")
+			_palo_vh(t, Vector3(0.1, 0.75, -1.4), Vector3(-0.3, 0.14, -2.2), 0.16, "raiz_c")
+		hoyo.add_child(t, true)
+	_armazon_ao(hoyo, c.x, c.y)
+	brillo(c.x, c.y, 2.2, 3.0, 16.0, Color("a45cff"))
+	# La otra mitad del invernadero: las costillas entraron de cabeza y ahí se quedaron.
+	for q: Array in [[-7.4, -14.6, 0.75, 0.5, 5.0], [5.6, -16.2, -0.5, 0.42, 4.2], [10.4, -10.4, -1.25, 0.55, 3.6]]:
+		var co := Node3D.new()
+		var peso := Node3D.new()
+		peso.rotation.x = q[3]
+		_costilla_vh(peso, q[4], 0.0, -0.9)
+		for k in 3:
+			var a := 0.6 + k * 0.9
+			_sesgo_vh(peso, Vector3(1.5, 0.05, 1.7), "ala", Vector3(cos(a) * float(q[4]), -0.9 + sin(a) * float(q[4]) * 0.86, 0.7), Vector3(0, 0, a - PI * 0.5))
+		co.add_child(peso, true)
+		_armazon_ao(co, q[0], q[1], q[2])
+	# En la orilla quedan las cosas que cada uno trajo para llenarlo.
+	var corcho := Node3D.new()
+	corcho.add_child(_tubo_vh(0.9, 1.2, 1.7, "corcho", Vector3(0, -0.1, 0)), true)
+	corcho.add_child(_aro_vh(1.02, 0.07, "hierro", Vector3(0, 0.8, 0)), true)
+	corcho.add_child(kit.solid(Vector3(1.9, 1.6, 1.9)), true)
+	_armazon_ao(corcho, -10.6, -0.4, 0.4)
+	var cadena := Node3D.new()
+	for k in 6:
+		cadena.add_child(_aro_vh(0.34, 0.08, "hierro", Vector3(k * 0.52, 0.1 + 0.05 * (k % 2), 0.12 * (k % 3)), Vector3(0.5 * (k % 2), 0, 0)), true)
+	_armazon_ao(cadena, 9.4, 2.8, 0.6)
+	_monton_vh(-3.4, 5.0, 2.6, 0.7, 1.8, "hoja_seca", 0.3)
+	_monton_vh(-5.0, 5.6, 1.7, 0.5, 1.4, "pulpa", 0.9)
+	marca("remedio_corcho", "remedio_tirado", "obra", "Tirar el tapón de corcho", -8.6, 1.6, "Entra justo. Durante un segundo no hay Hoyo. Después el corcho baja como un barco, y el Hoyo queda dos dedos más ancho.")
+	marca("remedio_llave", "remedio_tirado", "obra", "Tirar la cerradura grande", 7.6, 3.6, "La cerradura gira sola, clac, y se cierra. Del otro lado algo abre. El Hoyo queda un paso más ancho.")
+	marca("remedio_abono", "remedio_tirado", "obra", "Tirar la carretilla de abono", -1.6, 5.4, "El abono le hace bien. Es lo peor que podía pasar. El Hoyo pega un estirón, contento.")
+	var estaca := Node3D.new()
+	estaca.add_child(_caja_vh(Vector3(0.16, 1.9, 0.16), "madera_osc", Vector3(0, -0.5, 0)), true)
+	estaca.add_child(_rollo_vh(0.16, 0.34, "lana_roja", Vector3(0, 1.24, -0.14)), true)
+	for k in 4: # hasta dónde llegaba, semana por semana
+		estaca.add_child(_caja_vh(Vector3(0.5, 0.05, 0.03), "cal", Vector3(0, 0.3 + k * 0.22, -0.1)), true)
+	_armazon_ao(estaca, 4.0, 5.2, 0.2)
+	marca("medida_hoyo", "medida_hoyo", "obra", "Rodear el Hoyo con el hilo", 3.4, 6.4, "El hilo da la vuelta y falta un palmo. Medís de nuevo: faltan dos. Pero donde el hilo rojo quedó tirante, apoyado en la tierra, la orilla no se movió.")
+	# Tres tramos del borde nuevo, donde la tierra ya afloja.
+	var i_n := 0
+	for q: Array in [[-0.42, "Las piedras de otros pozos calzan entre sí como si se conocieran."], [0.0, "Puntada, piedra, puntada, piedra. La tierra deja de caer."], [0.42, "La última entra de canto. El Hoyo suspira y, por primera vez, tiene tamaño."]]:
+		i_n += 1
+		var a: float = q[0]
+		var en := c + Vector2(sin(a), cos(a)) * 10.8
+		var pi := Node3D.new()
+		for k in 4:
+			pi.add_child(_caja_vh(Vector3(0.62, 0.36, 0.44), "piedra" if k % 2 else "teja_viva", Vector3(-0.7 + 0.68 * (k % 3), -0.06 + 0.34 * int(k / 3.0), 0)), true)
+		var al_lado := en + Vector2(cos(a), -sin(a)) * 1.7
+		_armazon_ao(pi, al_lado.x, al_lado.y, a)
+		marca("brocal_nuevo_%d" % i_n, "brocal_nuevo", "obra", "Poner y coser un tramo del borde", en.x, en.y + 0.4, q[1])
+	marca("boca_hoyo", "boca_hoyo", "obra", "Dejar en el borde lo que se decidió", 1.4, 4.6, "Queda bien puesto. El Hoyo no lo toca. Lo mira, si es que un hoyo mira.")
+	# Los canteros de la Hortelana: siembra sin levantar la cabeza, en surcos derechos, siempre el mismo hueco.
+	for j in 3:
+		for i in 4:
+			var h := Node3D.new()
+			h.add_child(_tubo_vh(0.8, 0.6, 0.26, "tierra_negra", Vector3(0, -0.16, 0)), true)
+			_hueco_vh(h, 0.4, Vector3(0, 0.1, 0), "borde", 0.04)
+			_armazon_ao(h, 8.6 + i * 2.4, 9.8 + j * 2.6)
+	var espanta := Node3D.new() # su sombrero de repuesto
+	espanta.add_child(_caja_vh(Vector3(0.14, 2.6, 0.14), "madera_osc", Vector3(0, -0.4, 0)), true)
+	espanta.add_child(_caja_vh(Vector3(1.7, 0.12, 0.12), "madera_osc", Vector3(0, 1.5, 0)), true)
+	espanta.add_child(_caja_vh(Vector3(0.9, 1.1, 0.2), "lino", Vector3(0, 0.62, 0)), true)
+	espanta.add_child(_tubo_vh(0.8, 0.76, 0.06, "paja", Vector3(0, 2.16, 0)), true)
+	espanta.add_child(_tubo_vh(0.36, 0.28, 0.4, "paja", Vector3(0, 2.2, 0)), true)
+	espanta.add_child(kit.solid(Vector3(0.5, 2.4, 0.4)), true)
+	_armazon_ao(espanta, 7.0, 16.6, 0.4)
+	pon("silla", 6.2, 7.0, 0.4)
+	pon("carro", -13.6, 8.6, 1.0)
+	farol(-6.4, 9.6)
+	farol(12.8, 5.6)
+	_etiqueta_vh("NO TIRAR NADA.\nEN SERIO.", Vector2(2.2, 0.8), -3.2, 9.2, RegionKit.face(-3.2, 9.2, 0, 20), "teja_osc", 0.0046)
+	inscripcion("hoyo", 1.0, 9.0, "Etiqueta de vivero, atada a una estaca", "Especie: falta de una persona. Sembrado por: Bernarda. Riego: no necesita. Borde: (en blanco). Y abajo, en otra letra: «No es un pozo, no te caés. Te quedás mirando, que es peor.»")
+	manada("vh_hortelana_h", ["hortelana_mayor", "jardinero_sin_cara"], 3, -4.6, 18.6, 1.6)
+	manada("vh_lampreas_h", ["lamprea_flotante"], 3, 19.0, -9.0, 1.8)
+	manada("vh_remolinos_h", ["remolino_podas"], 2, -20.0, -4.0, 1.6)
+	recurso("esencia", 16.6, 2.4)
+	recurso("esencia", -15.0, -15.6)
+	cofre(premio(3), 14.4, -17.6, RegionKit.face(14.4, -17.6, 6, -10))
+	plantas(["roca_f", "roca_e", "arbol_muerto_c"], 7, 25.0, 29.0, 0.8, 1.2)
+	zona_mision("vh_hoyo", "El Hoyo Madre", 28.0)
+
+## Brocal vencido: el borde de un pozo que ya no está. `clase`: "piedra", "teja", "tabla" o "loza". `cae` lo deja de costado.
+func _brocal_vh(r: float, alto: float, clase: String, dx: float, dz: float, rumbo: float, cae := false) -> void:
+	var b := Node3D.new()
+	var cu := Node3D.new()
+	var par: Array = {"piedra": ["piedra", "piedra_osc"], "teja": ["teja_viva", "teja_osc"], "tabla": ["madera_vieja", "madera_osc"], "loza": ["loza", "esmalte"]}[clase]
+	var n := 12
+	var filas := maxi(1, int(alto / 0.42))
+	for k in filas:
+		for i in n:
+			if clase == "tabla" and k > 0:
+				continue
+			var a := (i + 0.5 * (k % 2)) * TAU / n
+			var pz := _caja_vh(Vector3(TAU * r / n * 1.06, alto if clase == "tabla" else alto / filas, 0.34), par[(i + k) % 2], Vector3(cos(a) * r, k * alto / filas, sin(a) * r))
+			pz.rotation.y = -a - PI * 0.5
+			cu.add_child(pz, true)
+	if clase == "tabla":
+		for y_: float in [0.24, 0.76]:
+			cu.add_child(_aro_vh(r + 0.2, 0.05, "hierro", Vector3(0, alto * y_, 0)), true)
+	else:
+		cu.add_child(_aro_vh(r, 0.24, par[1], Vector3(0, alto, 0)), true)
+	if cae:
+		cu.rotation.x = PI * 0.5
+		cu.position = Vector3(0, r + 0.1, -alto * 0.5)
+		cu.add_child(kit.solid(Vector3(r * 2.0, alto, r * 2.0)), true)
+	else:
+		cu.position.y = -0.12
+		cu.add_child(_tubo_vh(r * 0.98, r * 0.98, 0.04, "musgo", Vector3(0, alto * 0.3, 0)), true)
+		cu.add_child(kit.solid(Vector3(r * 1.85, alto, r * 1.85)), true)
+	b.add_child(cu, true)
+	_armazon_ao(b, dx, dz, rumbo)
+
+func vh_brocales() -> void:
+	giro = 1.2
+	# El potrero de los brocales: cuando un pozo se seca, el agujero se va y el borde queda. Los traen acá porque da pena tirarlos.
+	for q: Array in [[1.2, 0.9, "piedra", -9.4, -7.0, 0.3, false], [0.95, 0.8, "teja", -2.6, -10.8, 1.1, false], [1.4, 1.1, "loza", 6.0, -8.4, 0.2, false], [1.1, 1.0, "tabla", 11.6, -0.6, 0.7, false], [1.25, 0.85, "piedra", -10.4, 5.0, 0.9, false],
+			[1.5, 0.9, "teja", -3.4, 0.4, 0.6, true], [1.0, 0.7, "loza", 14.4, 8.8, -0.8, true], [0.9, 0.7, "tabla", -15.8, -1.0, 0.3, true], [1.2, 0.8, "piedra", 3.4, -16.4, 1.4, true], [0.8, 0.6, "teja", -5.6, 14.8, 0.2, false]]:
+		_brocal_vh(q[0], q[1], q[2], q[3], q[4], q[5], q[6])
+	var i_b := 0
+	for q: Array in [[-9.4, -7.0, 1.9, "«Pozo de los Aguirre. Dio agua cuarenta años y una noche, un zapato.»"], [-2.6, -10.8, 1.7, "«Aquí pedían deseos. Se concedió uno: que hubiera pozo.»"], [6.0, -8.4, 2.1, "«Aljibe del hospital. El eco contestaba mejor que los médicos.»"], [11.6, -0.6, 1.8, "«Pozo de obra. Lo cavaron por error. Fue el mejor.»"], [-10.4, 5.0, 1.95, "«Se secó esperando. No fue culpa de nadie.»"]]:
+		i_b += 1
+		var hacia := (Vector2(0, 2) - Vector2(q[0], q[1])).normalized() * float(q[2])
+		marca("piedra_prestada_%d" % i_b, "piedra_prestada", "obra", "Pedirle una piedra al brocal", float(q[0]) + hacia.x, float(q[1]) + hacia.y, q[3])
+	# La torre de brocales apilados: el pocero los guarda como quien guarda platos.
+	var pila := Node3D.new()
+	for k in 5:
+		var pr := 1.5 - 0.13 * k
+		pila.add_child(_tubo_vh(pr, pr * 0.97, 0.78, ["piedra", "teja_viva", "loza", "piedra_osc", "teja_osc"][k], Vector3(0.1 * (k % 2), -0.2 + k * 0.76, 0.08 * (k % 3))), true)
+		pila.add_child(_aro_vh(pr * 0.96, 0.12, ["piedra_osc", "teja_osc", "esmalte", "piedra", "teja_viva"][k], Vector3(0.1 * (k % 2), 0.54 + k * 0.76, 0.08 * (k % 3))), true)
+	pila.add_child(_tubo_vh(0.8, 0.8, 0.05, "hueco", Vector3(0, 3.6, 0)), true)
+	pila.add_child(kit.solid(Vector3(2.6, 3.6, 2.6)), true)
+	_armazon_ao(pila, 6.6, 11.4)
+	# El malacate, para subirlos.
+	var grua := Node3D.new()
+	for k in 3:
+		var a := k * TAU / 3.0 + 0.2
+		_palo_vh(grua, Vector3(cos(a) * 2.6, -0.6, sin(a) * 2.6), Vector3(cos(a) * -0.24, 5.6, sin(a) * -0.24), 0.22, "madera_osc")
+		grua.add_child(kit.solid(Vector3(0.5, 2.0, 0.5), Vector3(cos(a) * 2.3, 0, sin(a) * 2.3)), true)
+	grua.add_child(_rollo_vh(0.2, 0.7, "hierro", Vector3(0, 5.2, 0)), true)
+	_palo_vh(grua, Vector3(0.1, 5.2, 0), Vector3(0.1, 2.5, 0), 0.07, "soga")
+	grua.add_child(_aro_vh(0.78, 0.2, "piedra", Vector3(0.1, 1.75, 0), Vector3(PI * 0.5, 0.4, 0)), true)
+	_armazon_ao(grua, 4.4, 2.2, 0.4)
+	var pared := Node3D.new() # la casilla del pocero, hecha con medios brocales
+	for k in 4:
+		for i in 7:
+			var a := PI + i * PI / 6.0 # media vuelta; el otro lado queda abierto
+			var pz := _caja_vh(Vector3(1.34, 0.72, 0.4), "piedra" if (i + k) % 3 else "teja_viva", Vector3(cos(a) * 2.5, -0.3 + k * 0.7, -sin(a) * 2.5))
+			pz.rotation.y = a - PI * 0.5
+			pared.add_child(pz, true)
+	for s: float in [-1.0, 1.0]:
+		pared.add_child(kit.solid(Vector3(0.6, 2.4, 2.2), Vector3(s * 2.3, 0, 1.0)), true)
+	pared.add_child(kit.solid(Vector3(4.0, 2.4, 0.6), Vector3(0, 0, 2.3)), true)
+	_sesgo_vh(pared, Vector3(6.0, 0.18, 4.2), "paja", Vector3(0, 2.62, 0.7), Vector3(0.1, 0, 0))
+	for s: float in [-1.0, 1.0]:
+		pared.add_child(_tubo_vh(0.1, 0.08, 3.2, "madera_osc", Vector3(s * 2.6, -0.4, -1.1)), true)
+	_armazon_ao(pared, -14.6, 11.4, RegionKit.face(-14.6, 11.4, -4, 2))
+	pon("cama", -14.9, 11.9, RegionKit.face(-14.6, 11.4, -4, 2) + PI * 0.5, 0.9)
+	pon("costal", -10.8, 12.6, 0.3)
+	pon("carro", 13.6, -8.0, 2.6)
+	fogata(-8.4, 9.4)
+	farol(1.0, -5.8)
+	farol(9.4, 6.0)
+	_etiqueta_vh("BROCALES VENCIDOS\nTODAVÍA SIRVEN", Vector2(2.6, 0.8), -0.6, -18.6, RegionKit.face(-0.6, -18.6, 0, -28), "cal", 0.0038)
+	inscripcion("brocales", 1.8, 7.0, "Lista del pocero, en una piedra", "Entraron: 214 bordes. Salieron: 0. Un señor preguntó qué hay adentro de un brocal sin pozo. Le dije: lugar.")
+	manada("vh_brocales_b", ["brocal_errante"], 3, 18.6, 1.4, 1.6)
+	manada("vh_lampreas_b", ["lamprea_flotante"], 2, -18.4, -9.6, 1.6)
+	manada("vh_vizcachas_b", ["vizcacha_cuevera"], 3, 6.0, 19.4, 1.6)
+	recurso("mineral", -17.4, 4.6)
+	recurso("mineral", 11.0, -15.6)
+	cofre(premio(2), -15.4, 13.4, RegionKit.face(-14.6, 11.4, -4, 2))
+	plantas(["roca_f", "roca_e"], 7, 20.0, 23.0, 0.8, 1.2)
+	zona_mision("vh_brocales", "El Potrero de los Brocales", 24.0)
+
+## Alcornoque: tronco pelado hasta donde llega el brazo y copa oscura.
+func _alcornoque_vh(dx: float, dz: float, alto: float, pelado: float, rumbo: float) -> void:
+	var t := Node3D.new()
+	t.add_child(_tubo_vh(0.62, 0.5, pelado + 0.6, "naranja", Vector3(0, -0.6, 0)), true)
+	t.add_child(_tubo_vh(0.74, 0.56, alto - pelado, "corcho", Vector3(0, pelado, 0)), true)
+	for k in 4:
+		var a := k * TAU / 4.0 + 0.4
+		var en := Vector3(cos(a) * 1.7, alto + 0.9 + 0.4 * (k % 2), sin(a) * 1.7)
+		_palo_vh(t, Vector3(0, alto - 0.5, 0), en, 0.34, "corcho")
+		t.add_child(_pintar_vh(kit.boulder(Vector3(4.0, 2.7, 3.8), "paja", k + int(absf(dx)), en + Vector3(0, 0.4, 0)), "hoja_osc" if k % 2 else "musgo"), true)
+	t.add_child(kit.solid(Vector3(1.1, alto, 1.1)), true)
+	_armazon_ao(t, dx, dz, rumbo)
+
+func vh_tapones() -> void:
+	giro = -1.1
+	for q: Array in [[-11.6, -6.6, 3.8, 2.2, 0.0], [-6.4, -13.4, 4.4, 2.6, 0.8], [-14.0, 3.4, 3.4, 0.4, 1.7], [12.6, -9.0, 4.0, 1.8, 2.2], [4.0, -15.6, 3.6, 2.2, 0.5], [14.8, 4.8, 4.2, 2.6, 1.1]]:
+		_alcornoque_vh(q[0], q[1], q[2], q[3], q[4])
+	# La casa de Ovidio es media pipa de vino: un barril acostado con puerta en la tapa.
+	var pipa := Node3D.new()
+	pipa.add_child(_tapa_vh(2.7, 6.0, "madera_vieja", Vector3(0, 1.7, -3.0)), true)
+	for k in 4:
+		pipa.add_child(_tapa_vh(2.8, 0.26, "hierro", Vector3(0, 1.7, [-2.8, -1.1, 0.9, 2.6][k])), true)
+	pipa.add_child(_tapa_vh(2.45, 0.12, "madera_osc", Vector3(0, 1.7, -3.08)), true)
+	_bloque_vh(pipa, Vector3(1.3, 2.3, 0.2), "esmalte", Vector3(0, 0.1, -3.16))
+	pipa.add_child(_aro_vh(0.14, 0.04, "bronce", Vector3(0.4, 1.2, -3.2), Vector3(PI * 0.5, 0, 0)), true)
+	for s: float in [-1.0, 1.0]:
+		pipa.add_child(_tapa_vh(0.36, 0.06, "llama", Vector3(s * 1.4, 2.2, -3.13)), true)
+		pipa.add_child(_aro_vh(0.38, 0.07, "corcho", Vector3(s * 1.4, 2.2, -3.13), Vector3(PI * 0.5, 0, 0)), true)
+		pipa.add_child(_caja_vh(Vector3(0.8, 1.3, 5.6), "madera_osc", Vector3(s * 2.2, -0.7, 0)), true)
+	pipa.add_child(_tubo_vh(0.3, 0.26, 1.2, "teja_osc", Vector3(0.7, 4.1, 1.2)), true)
+	pipa.add_child(_tubo_vh(0.3, 0.38, 0.5, "corcho", Vector3(0.7, 5.2, 1.2)), true)
+	_bloque_vh(pipa, Vector3(1.7, 0.6, 0.7), "piedra", Vector3(0, -0.5, -3.5))
+	pipa.add_child(kit.solid(Vector3(5.0, 4.2, 5.9)), true)
+	_armazon_ao(pipa, 7.4, 9.6, RegionKit.face(7.4, 9.6, 0, 0))
+	# El banco de tallar, con tapones para todo: botellas, orejas, volcanes chicos.
+	var ta := Node3D.new()
+	_bloque_vh(ta, Vector3(4.4, 0.16, 1.2), "madera_vieja", Vector3(0, 0.82, 0))
+	for s: float in [-1.0, 1.0]:
+		ta.add_child(_caja_vh(Vector3(0.2, 1.3, 1.0), "madera_osc", Vector3(s * 1.8, -0.44, 0)), true)
+	for k in 6:
+		ta.add_child(_tubo_vh(0.08 + 0.045 * k, 0.12 + 0.05 * k, 0.2 + 0.08 * k, "corcho", Vector3(-1.9 + k * 0.66, 0.98, 0.1 * (k % 2))), true)
+	_sesgo_vh(ta, Vector3(0.7, 0.05, 0.14), "acero", Vector3(1.9, 1.02, -0.3), Vector3(0, 0.6, 0))
+	_armazon_ao(ta, -2.6, 5.8, RegionKit.face(-2.6, 5.8, 0, -4))
+	# El Tapón: dos años de trabajo sobre una zorra de madera.
+	var gran := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		gran.add_child(_caja_vh(Vector3(0.3, 0.3, 5.6), "madera_osc", Vector3(s * 1.1, 0.5, 0)), true)
+		for k: float in [-1.0, 1.0]:
+			gran.add_child(_rollo_vh(0.55, 0.24, "madera_vieja", Vector3(s * 1.45, 0.44, k * 1.9)), true)
+			gran.add_child(_rollo_vh(0.14, 0.3, "hueco", Vector3(s * 1.45, 0.44, k * 1.9)), true)
+	for k in 5:
+		gran.add_child(_caja_vh(Vector3(2.7, 0.12, 0.7), "madera_vieja", Vector3(0, 0.78, -2.1 + k * 1.05)), true)
+	gran.add_child(_tubo_vh(1.5, 2.1, 2.9, "corcho", Vector3(0, 0.88, 0)), true)
+	for k in 2:
+		gran.add_child(_aro_vh(1.72 + 0.26 * k, 0.09, "hierro", Vector3(0, 1.7 + 1.2 * k, 0)), true)
+	gran.add_child(_aro_vh(0.5, 0.1, "bronce", Vector3(0, 4.1, 0), Vector3(PI * 0.5, 0, 0)), true)
+	gran.add_child(kit.solid(Vector3(3.2, 3.6, 4.6)), true)
+	_armazon_ao(gran, 1.6, -6.0, 0.9)
+	marca("tapon_grande", "tapon_grande", "obra", "Sacarle las cuñas al Tapón", -1.4, -4.4, "La zorra cruje y empieza a rodar para el norte. Ovidio se tapa los ojos con dos corchos.")
+	# Planchas de corteza secándose, apoyadas de a dos, como cartas.
+	for q: Array in [[-7.8, 10.0, 0.4], [-10.4, 8.0, 0.9], [2.0, 14.6, 1.5]]:
+		var pl := Node3D.new()
+		for s: float in [-1.0, 1.0]:
+			_sesgo_vh(pl, Vector3(2.2, 2.0, 0.16), "corcho", Vector3(0, 0.84, s * 0.44), Vector3(s * -0.46, 0, 0))
+		pl.add_child(kit.solid(Vector3(2.0, 1.4, 1.2)), true)
+		_armazon_ao(pl, q[0], q[1], q[2])
+	pon("barril", 2.6, 9.8, 0.3)
+	pon("barril", 2.8, 11.2, 1.0, 0.9)
+	pon("escalera_mano", -11.0, -5.4, 0.8)
+	humo(6.6, 10.4, 5.8, 14, 0.4)
+	farol(-5.6, 2.6)
+	farol(5.4, 2.4)
+	_etiqueta_vh("TAPONES OVIDIO\nTODO SE PUEDE TAPAR", Vector2(2.8, 0.8), 8.6, -14.0, RegionKit.face(8.6, -14.0, 12, -22), "teja_osc", 0.004)
+	inscripcion("tapones", 4.8, 3.8, "Cuaderno de pedidos de Ovidio", "Un volcán (chico). Una gotera. Una boca, de parte de la cuñada. El Hoyo: medida 6 pasos. Corrección: 7. Corrección: 8. Corrección: es a propósito, me está cargando.")
+	for q: Array in [["parada_ovidio1", -1.8, 4.0, -2.6, 5.8], ["parada_ovidio2", 0.4, -1.8, 1.6, -6.0], ["parada_ovidio3", 2.4, 5.4, 7.4, 9.6], ["parada_ovidio4", -7.0, -1.2, -11.6, -6.6], ["parada_ovidio5", -8.8, 7.0, -10.4, 8.0]]:
+		_punto_pr(q[0], q[1], q[2], q[3], q[4])
+	_vecino("ovidio", 0.4, 2.2)
+	manada("vh_carpinteros_t", ["carpintero_taladro"], 4, -10.0, -17.0, 1.6)
+	manada("vh_hormas_t", ["horma_ratonera"], 2, 17.0, -4.0, 1.4)
+	manada("vh_jardineros_t", ["jardinero_sin_cara"], 2, 18.4, 7.0, 1.2)
+	recurso("madera", 9.6, -12.6)
+	recurso("madera", -17.8, 0.4)
+	cofre(premio(2), 11.8, 13.6, RegionKit.face(7.4, 9.6, 0, 0))
+	plantas(["roca_f", "roca_e"], 5, 17.0, 19.5, 0.7, 1.0)
+	zona_mision("vh_tapones", "Los Tapones de Ovidio", 20.0)
+
+func vh_compostera() -> void:
+	giro = 0.4
+	# Donde se pudren los huecos fallados. Todo lo que hay acá tiene agujeros, y ninguno es bueno.
+	for q: Array in [[-9.6, -5.0, 0.7, "queso", "medias"], [-1.0, -10.4, 0.05, "hoja_seca", "botas"], [8.4, -6.6, -0.65, "tierra_negra", "coladores"]]:
+		var ca := Node3D.new() # cajón de tablas, abierto adelante
+		for k in 5:
+			var y_ := -0.4 + k * 0.52
+			ca.add_child(_caja_vh(Vector3(5.6, 0.4, 0.14), "madera_vieja" if k % 2 else "madera_osc", Vector3(0, y_, -2.0)), true)
+			for s: float in [-1.0, 1.0]:
+				ca.add_child(_caja_vh(Vector3(0.14, 0.4, 4.0), "madera_osc" if k % 2 else "madera_vieja", Vector3(s * 2.8, y_, 0)), true)
+		for s: float in [-1.0, 1.0]:
+			for k: float in [-1.0, 1.0]:
+				ca.add_child(_caja_vh(Vector3(0.24, 2.9, 0.24), "madera_osc", Vector3(s * 2.8, -0.5, k * 2.0)), true)
+			ca.add_child(kit.solid(Vector3(0.3, 2.2, 4.0), Vector3(s * 2.8, 0, 0)), true)
+		ca.add_child(kit.solid(Vector3(5.6, 2.2, 0.3), Vector3(0, 0, -2.0)), true)
+		ca.add_child(_pintar_vh(kit.boulder(Vector3(6.6, 4.0, 4.4), "paja", int(absf(q[0])), Vector3(0, 0.0, -0.4)), q[3]), true)
+		for k in 9: # los agujeros, a la vista
+			var a := k * 0.7
+			var en := Vector3(-1.7 + 0.43 * k, 0.75 + 0.42 * sin(k * 1.9), 0.55 - 0.25 * (k % 3))
+			ca.add_child(_pintar_vh(kit.boulder(Vector3(0.7, 0.6, 0.7), "paja", k, en), "queso_osc" if q[3] == "queso" else "hueco"), true)
+			if q[4] == "coladores" and k % 3 == 0:
+				ca.add_child(_tapa_vh(0.42, 0.12, "lata", en + Vector3(0, 0.2, 0.2)), true)
+				ca.add_child(_tapa_vh(0.12, 0.05, "hueco", en + Vector3(0, 0.2, 0.31)), true)
+			elif q[4] == "botas" and k % 3 == 0:
+				_sesgo_vh(ca, Vector3(0.3, 0.7, 0.3), "cuero", en + Vector3(0, 0.3, 0.1), Vector3(0.2, a, 0.3))
+				_sesgo_vh(ca, Vector3(0.3, 0.24, 0.6), "cuero", en + Vector3(0, 0.0, 0.3), Vector3(0.2, 0, 0.1))
+			elif q[4] == "medias" and k % 3 == 0:
+				_sesgo_vh(ca, Vector3(0.26, 0.9, 0.1), ["lana_roja", "lana_verde", "polen"][int(k / 3.0)], en + Vector3(0, 0.34, 0.1), Vector3(0.3, 0, 0.4 - 0.1 * k))
+		_armazon_ao(ca, q[0], q[1], q[2])
+		humo(q[0], q[1], 2.0, 12, 1.2)
+	# La zaranda: por acá pasa todo antes de volver a ser tierra.
+	var za := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		_palo_vh(za, Vector3(s * 1.5, -0.5, -1.0), Vector3(s * 1.5, 2.8, 0.2), 0.16, "madera_osc")
+		_palo_vh(za, Vector3(s * 1.5, -0.5, 1.4), Vector3(s * 1.5, 2.8, 0.2), 0.16, "madera_osc")
+		_sesgo_vh(za, Vector3(0.14, 0.3, 3.4), "madera_vieja", Vector3(s * 1.2, 1.3, 0.1), Vector3(0.42, 0, 0))
+	_palo_vh(za, Vector3(-1.6, 2.7, 0.2), Vector3(1.6, 2.7, 0.2), 0.16, "madera_osc")
+	for k in 7:
+		_sesgo_vh(za, Vector3(2.4, 0.05, 0.06), "hierro", Vector3(0, 1.3 + (k - 3) * 0.2, 0.1 - (k - 3) * 0.45), Vector3(0.42, 0, 0))
+		_sesgo_vh(za, Vector3(0.05, 0.05, 3.2), "hierro", Vector3(-1.05 + k * 0.35, 1.32, 0.1), Vector3(0.42, 0, 0))
+	for s: float in [-1.0, 1.0]:
+		_palo_vh(za, Vector3(s * 1.2, 2.7, 0.2), Vector3(s * 1.2, 1.5, -0.3), 0.05, "soga")
+	za.add_child(kit.solid(Vector3(3.0, 1.6, 2.4), Vector3(0, 0, 0.2)), true)
+	_armazon_ao(za, 2.2, 6.4, 0.5)
+	_monton_vh(2.8, 9.2, 3.2, 0.9, 2.6, "tierra_negra", 0.4)
+	_monton_vh(-6.6, 7.4, 2.6, 0.7, 2.2, "hoja_seca", 1.0)
+	# Un tendedero de cosas agujereadas que alguien no se animó a tirar.
+	var te := Node3D.new()
+	for s: float in [-1.0, 1.0]:
+		te.add_child(_tubo_vh(0.1, 0.08, 3.0, "madera_osc", Vector3(s * 3.6, -0.5, 0)), true)
+	_palo_vh(te, Vector3(-3.6, 2.4, 0), Vector3(3.6, 2.4, 0), 0.04, "soga")
+	for k in 6:
+		var al := 0.8 + 0.25 * (k % 3)
+		te.add_child(_caja_vh(Vector3(0.62, al, 0.05), ["camisa", "indigo", "lana_roja", "lino", "pollera", "arpillera"][k], Vector3(-2.8 + k * 1.1, 2.42 - al, 0)), true)
+		te.add_child(_tapa_vh(0.1 + 0.03 * (k % 3), 0.08, "hueco", Vector3(-2.7 + k * 1.1, 2.42 - al * 0.6, -0.04)), true)
+	_armazon_ao(te, -12.0, 6.6, 1.0)
+	var red := Node3D.new() # la red de pescar, el único agujero honrado
+	for s: float in [-1.0, 1.0]:
+		red.add_child(_tubo_vh(0.1, 0.08, 3.1, "madera_osc", Vector3(s * 2.0, -0.5, 0)), true)
+	for k in 6:
+		_palo_vh(red, Vector3(-2.0, 0.3 + k * 0.4, 0), Vector3(2.0, 0.2 + k * 0.42, 0), 0.035, "soga")
+		_palo_vh(red, Vector3(-1.6 + k * 0.64, 0.2, 0), Vector3(-1.6 + k * 0.64, 2.4, 0), 0.035, "soga")
+	_armazon_ao(red, 12.4, 5.0, -0.8)
+	marca("llave_perdida", "llave_perdida", "obra", "Buscar la llave entre los bolsillos rotos", -7.4, -1.4, "En el quinto bolsillo no hay llave. Hay papelitos enrollados, cientos, con partidas de tatetí. Y la llave está abajo de todos, envuelta en el último: «¿Seguimos mañana?»")
+	pon("carro", 7.4, 9.0, 0.7)
+	pon("barril", 13.6, -2.0, 0.6)
+	pon("herramientas", 5.2, 2.6, 1.9)
+	farol(-4.0, 1.6)
+	farol(9.4, 1.6)
+	_etiqueta_vh("COMPOSTERA\nHUECOS FALLADOS", Vector2(2.2, 0.8), 3.4, 14.4, RegionKit.face(3.4, 14.4, 0, 24), "teja_osc", 0.004)
+	inscripcion("compostera", 0.4, 1.2, "Cartel de la compostera", "Acá van: medias, bolsillos rotos, promesas con agujeros, quesos (no comer), coladores. No van: huecos de personas. Ya sabemos por qué.")
+	manada("vh_remolinos_p", ["remolino_podas"], 3, 17.4, -9.6, 1.6)
+	manada("vh_manzanas_p", ["manzana_agusanada"], 3, -17.6, -6.0, 1.6)
+	manada("vh_bejines_p", ["bejin_hinchado"], 3, 11.6, 16.0, 1.6)
+	recurso("hierba", -18.8, 3.0)
+	recurso("esencia", 18.8, 3.6)
+	cofre(premio(2), -0.6, -15.4, PI)
+	plantas(["roca_f", "roca_e"], 6, 20.0, 23.0, 0.8, 1.1)
+	zona_mision("vh_compostera", "La Compostera", 24.0)
+
+func vh_canas() -> void:
+	giro = -0.8
+	# El Órgano: cañas huecas plantadas en media rueda, de la más gruesa a la más fina. Toca el viento, y toca lo que quiere.
+	var organo := Node3D.new()
+	for i in 17:
+		var a := 0.25 + i * (PI - 0.5) / 16.0
+		var rc := 0.5 - 0.018 * i
+		var alto := 8.6 - 0.36 * i
+		var en := Vector3(cos(a) * 8.6, 0, sin(a) * 8.6)
+		en.y = _cota(en.x, en.z + 1.0) - _cota(0, 1.0) - 0.6
+		var muda := i == 3 or i == 8 or i == 13
+		organo.add_child(_tubo_vh(rc, rc * 0.94, alto + 0.6, "cana_osc" if i % 2 else "cana_clara", en), true)
+		organo.add_child(_tubo_vh(rc * 0.8, rc * 0.8, 0.04, "hueco", en + Vector3(0, alto + 0.58, 0)), true)
+		for k in int(alto / 1.7):
+			organo.add_child(_tubo_vh(rc * 1.08, rc * 1.08, 0.12, "madera_osc", en + Vector3(0, 1.9 + k * 1.6, 0)), true)
+		var boca := Node3D.new() # la boca de cada caña mira al medio
+		boca.position = en
+		boca.rotation.y = PI * 0.5 - a
+		boca.add_child(_caja_vh(Vector3(rc * 1.1, 0.3, 0.2), "musgo" if muda else "hueco", Vector3(0, 1.5, -rc * 0.92)), true)
+		_sesgo_vh(boca, Vector3(rc * 1.2, 0.1, 0.3), "madera_vieja", Vector3(0, 1.4, -rc * 0.98), Vector3(-0.4, 0, 0))
+		organo.add_child(boca, true)
+		organo.add_child(kit.solid(Vector3(rc * 1.8, 3.0, rc * 1.8), en + Vector3(0, 0.6, 0)), true)
+	for i in 16: # el atado de soga que las tiene juntas
+		var a := 0.25 + i * (PI - 0.5) / 16.0
+		var b := 0.25 + (i + 1) * (PI - 0.5) / 16.0
+		_palo_vh(organo, Vector3(cos(a) * 8.1, 2.5, sin(a) * 8.1), Vector3(cos(b) * 8.1, 2.5, sin(b) * 8.1), 0.12, "soga")
+	_armazon_ao(organo, 0, 1.0)
+	_sin_pasto(0, 2.0, 9.0)
+	var i_m := 0
+	for i: int in [3, 8, 13]:
+		i_m += 1
+		var a := 0.25 + i * (PI - 0.5) / 16.0
+		marca("cana_muda_%d" % i_m, "cana_muda", "obra", "Destapar la caña", cos(a) * 7.0, 1.0 + sin(a) * 7.0, ["Un nido de trapos. La caña bosteza y suelta un sol grave que se siente en las muelas.", "Un guante de jardinería metido a presión. Sale con un fa que sorprende a todos, sobre todo al fa.", "Un puñado de semillas verdes que alguien guardó y olvidó. La nota sale limpia, chiquita, como recién lavada."][i_m - 1])
+	# La consola: fuelle, pedales y una banqueta para dos.
+	var con := Node3D.new()
+	_bloque_vh(con, Vector3(2.8, 1.3, 1.0), "madera_vieja", Vector3(0, -0.3, 0))
+	con.add_child(_caja_vh(Vector3(2.6, 0.08, 0.5), "madera_osc", Vector3(0, 0.96, -0.6)), true)
+	for k in 13:
+		con.add_child(_caja_vh(Vector3(0.15, 0.06, 0.42), "cal" if k % 3 else "tela_osc", Vector3(-1.14 + k * 0.19, 1.03, -0.62)), true)
+	for k in 3:
+		_sesgo_vh(con, Vector3(0.3, 0.06, 0.5), "bronce", Vector3(-0.5 + k * 0.5, 0.12, -0.74), Vector3(-0.3, 0, 0))
+	con.add_child(_caja_vh(Vector3(1.6, 0.9, 0.08), "papel", Vector3(0, 1.0, -0.1)), true)
+	for k in 5: # la partitura no tiene notas: tiene agujeros
+		con.add_child(_tapa_vh(0.06, 0.04, "hueco", Vector3(-0.6 + k * 0.3, 1.3 + 0.14 * (k * 2 % 3), -0.13)), true)
+	for s: float in [-1.0, 1.0]: # los fuelles
+		for k in 4:
+			con.add_child(_caja_vh(Vector3(0.9 - 0.06 * (k % 2), 0.2, 1.1 - 0.06 * (k % 2)), "cuero" if k % 2 else "madera_osc", Vector3(s * 1.95, -0.1 + k * 0.2, 0.1)), true)
+	_armazon_ao(con, 0, -1.2)
+	var ban := Node3D.new()
+	_bloque_vh(ban, Vector3(1.9, 0.12, 0.6), "madera_vieja", Vector3(0, 0.44, 0))
+	for s: float in [-1.0, 1.0]:
+		ban.add_child(_caja_vh(Vector3(0.12, 0.9, 0.5), "madera_osc", Vector3(s * 0.75, -0.4, 0)), true)
+	_armazon_ao(ban, 0, -3.2)
+	marca("nota_alma", "nota_alma", "obra", "Tocar la nota que falta", 1.7, -2.6, "Una tecla sola tiene el esmalte gastado, siempre del mismo dedo. La nota sale un poco baja. Todo el vivero se queda quieto. Después alguien, lejos, la silba.")
+	# El cañaveral de repuesto y el fueguito de curar cañas.
+	for i in 14:
+		var en := Vector2(-15.0 + 2.1 * (i % 5) + 0.6 * (i % 2), -9.0 - 1.8 * int(i / 5.0))
+		var ca := Node3D.new()
+		ca.rotation.x = 0.0
+		_palo_vh(ca, Vector3(0, -0.5, 0), Vector3(0.3 * (i % 3 - 1), 3.6 + 0.7 * (i % 4), 0.3 * (i % 2)), 0.17, "brote" if i % 3 else "cana_clara")
+		for k in 3:
+			_sesgo_vh(ca, Vector3(1.0, 0.03, 0.16), "brote", Vector3(0.1 * (i % 3 - 1) + 0.3 * (k - 1), 1.8 + 0.7 * k, 0.1), Vector3(0, i * 1.3 + k * 2.0, 0.4 * (k % 2 * 2 - 1)))
+		_armazon_ao(ca, en.x, en.y)
+	for q: Array in [[7.6, -8.6, 0.5], [9.8, -6.0, 1.3]]: # caballetes con cañas a medio agujerear
+		var cb := Node3D.new()
+		for s: float in [-1.0, 1.0]:
+			_palo_vh(cb, Vector3(s * 1.0, -0.3, -0.4), Vector3(s * 1.0, 0.9, 0.15), 0.1, "madera_osc")
+			_palo_vh(cb, Vector3(s * 1.0, -0.3, 0.4), Vector3(s * 1.0, 0.9, -0.15), 0.1, "madera_osc")
+		cb.add_child(_rollo_vh(0.2, 3.2, "cana_clara", Vector3(0, 0.98, 0)), true)
+		for k in 5:
+			cb.add_child(_tubo_vh(0.07, 0.07, 0.04, "hueco", Vector3(-1.0 + k * 0.5, 1.16, 0)), true)
+		cb.add_child(kit.solid(Vector3(3.2, 1.0, 0.8)), true)
+		_armazon_ao(cb, q[0], q[1], q[2])
+	fogata(4.2, -10.6)
+	pon("lena", 2.6, -12.4, 0.5)
+	pon("tienda_lona", 11.6, -11.6, RegionKit.face(11.6, -11.6, 4, -10))
+	farol(-5.6, -4.2)
+	farol(5.6, -4.2)
+	_etiqueta_vh("ÓRGANO DE CAÑAS HUECAS\nSI SUENA, DÉJELO", Vector2(3.0, 0.8), -5.4, -15.6, RegionKit.face(-5.4, -15.6, -4, -24), "indigo", 0.0036)
+	inscripcion("organo", 3.4, -6.2, "Papel clavado en el atril", "Afinación: la hace Alma, los martes. (Los martes siguientes no hay nada escrito. Son ciento cuatro martes.)")
+	manada("vh_canutos_o", ["bicho_canuto"], 4, -16.0, 6.4, 1.8)
+	manada("vh_quenas_o", ["quena_enroscada"], 3, 15.8, 6.0, 1.6)
+	manada("vh_tucanes_o", ["tucan_podador"], 3, 1.0, 17.6, 1.8)
+	recurso("madera", -18.0, -3.4)
+	recurso("hierba", 16.4, -4.8)
+	cofre(premio(2), 14.0, -13.4, RegionKit.face(14.0, -13.4, 4, -10))
+	plantas(["roca_f", "roca_e"], 6, 18.0, 21.0, 0.8, 1.1)
+	zona_mision("vh_canas", "El Órgano de Cañas", 22.0)

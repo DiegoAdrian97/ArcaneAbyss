@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_hv1_semilla_de_nada_0"]
+script = ExtResource("2_paso")
+id = &"sueltos"
+text = "Marcá los cuatro huecos sueltos de los almácigos"
+type = &"interact"
+target = &"hueco_suelto"
+count = 4
+marker = &"vh_almacigos"
+
+[sub_resource type="Resource" id="Resource_hv1_semilla_de_nada_1"]
+script = ExtResource("2_paso")
+id = &"bejines"
+text = "Reventá a los bejines que los desparraman"
+type = &"kill"
+target = &"bejin_hinchado"
+count = 3
+marker = &"vh_almacigos"
+
+[sub_resource type="Resource" id="Resource_hv1_semilla_de_nada_2"]
+script = ExtResource("2_paso")
+id = &"raiz"
+text = "Seguí la raíz por adentro del Invernadero Grande"
+type = &"interact"
+target = &"raiz_madre"
+marker = &"vh_invernadero"
+
+[sub_resource type="Resource" id="Resource_hv1_semilla_de_nada_3"]
+script = ExtResource("2_paso")
+id = &"hoyo"
+text = "Andá hasta donde termina la raíz"
+type = &"reach"
+target = &"vh_hoyo"
+marker = &"vh_hoyo"
+
+[sub_resource type="Resource" id="Resource_hv1_semilla_de_nada_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Hablá con Bernarda, con cuidado"
+type = &"interact"
+target = &"charla_bernarda_raiz"
+marker = &"bernarda"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"evelio"
+region = &"dimension_vacio"
+level = 87
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_hv1_semilla_de_nada_0"), SubResource("Resource_hv1_semilla_de_nada_1"), SubResource("Resource_hv1_semilla_de_nada_2"), SubResource("Resource_hv1_semilla_de_nada_3"), SubResource("Resource_hv1_semilla_de_nada_4")])
+rewards = {"xp": 32000, "resources": {"oro": 2600}}
+prerequisites = Array[StringName]([])
+id = &"hv1_semilla_de_nada"
+display_name = "Semilla de nada"
+description = "En el vivero donde nacen todos los huecos del mundo aparecen algunos que nadie plantó. No tienen borde, y tienen forma de cosas que alguien dejó de usar."

@@ -173,6 +173,17 @@ const FIJOS: Array[Dictionary] = [
 	{"t": "pu_colina", "x": -1484, "z": 4250, "b": "sumergido", "r": 16, "y": 3.06},
 	{"t": "pu_jardin", "x": -1600, "z": 4216, "b": "sumergido", "r": 16, "y": 3.12},
 	{"t": "pu_cocinas", "x": -1724, "z": 4160, "b": "sumergido", "r": 15, "y": 2.95},
+	# El Vivero de Huecos, sectores (28, 23) a (29, 24), en la Dimensión del Vacío.
+	{"t": "vh_vivero", "x": 3258, "z": 2914, "b": "dimension_vacio", "r": 30, "y": 37.1},
+	{"t": "vh_almacigos", "x": 3372, "z": 2950, "b": "dimension_vacio", "r": 24, "y": 37.4},
+	{"t": "vh_invernadero", "x": 3276, "z": 2758, "b": "dimension_vacio", "r": 30, "y": 45.9},
+	{"t": "vh_cerraduras", "x": 3168, "z": 2966, "b": "dimension_vacio", "r": 24, "y": 38.4},
+	{"t": "vh_ojalera", "x": 3100, "z": 2750, "b": "dimension_vacio", "r": 28, "y": 47.1},
+	{"t": "vh_hoyo", "x": 3390, "z": 2692, "b": "dimension_vacio", "r": 30, "y": 32.6},
+	{"t": "vh_brocales", "x": 3534, "z": 2722, "b": "dimension_vacio", "r": 24, "y": 47.6},
+	{"t": "vh_tapones", "x": 3474, "z": 2962, "b": "dimension_vacio", "r": 20, "y": 36.6},
+	{"t": "vh_compostera", "x": 3104, "z": 2884, "b": "dimension_vacio", "r": 24, "y": 46.8},
+	{"t": "vh_canas", "x": 3236, "z": 2644, "b": "dimension_vacio", "r": 22, "y": 45.6},
 	# La Andariega, sectores (24, 17) a (25, 18), en el Desierto de Cristal.
 	{"t": "an_ciudad", "x": 2156, "z": 1456, "b": "desierto_cristal", "r": 62, "y": 25.7},
 	{"t": "an_primera", "x": 2104, "z": 1360, "b": "desierto_cristal", "r": 22, "y": 23.9},

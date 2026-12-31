@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"quena_enroscada"
+display_name = "Quena enroscada"
+description = "Una caña con siete agujeros que se cansó de que la soplaran otros. Ahora elige ella la canción."
+archetype = &"hechicero"
+base_hp = 80.0
+base_damage = 14.0
+base_xp = 34.0
+armor = 2.0
+resists = Dictionary[StringName, float]({&"fisico": 15.0, &"veneno": 25.0, &"fuego": -35.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/quena_enroscada.tscn"
+move_speed = 2.6
+run_speed = 6.8
+sight_range = 24.0
+sight_angle = 220.0
+hearing_range = 16.0
+attack_range = 4.0
+retreat_hp = 0.0
+poise = 12.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"dimension_vacio"])
+loot_table = &"arq_hechicero"
+attacks = Array[Dictionary]([{"id": &"siete_notas", "anim": &"attack_a", "kind": &"melee", "shape": &"siembra", "fx": &"siete_notas", "range": 4.2, "arc": 70.0, "windup": 0.5, "recover": 1.30, "cooldown": 2.3, "damage_mult": 0.95, "element": &"fisico", "knockback": 1.5}, {"id": &"digitacion", "anim": &"attack_b", "kind": &"distancia", "shape": &"siembra", "fx": &"digitacion", "range": 12.0, "radius": 1.2, "windup": 1.0, "recover": 2.50, "cooldown": 11.5, "damage_mult": 1.0, "element": &"fisico", "knockback": 2.0}])

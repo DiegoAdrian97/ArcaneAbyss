@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_hvs2_una_nota_menos_0"]
+script = ExtResource("2_paso")
+id = &"canutos"
+text = "Echá a los bichos canuto de las cañas"
+type = &"kill"
+target = &"bicho_canuto"
+count = 4
+marker = &"vh_canas"
+
+[sub_resource type="Resource" id="Resource_hvs2_una_nota_menos_1"]
+script = ExtResource("2_paso")
+id = &"mudas"
+text = "Destapá las tres cañas mudas"
+type = &"interact"
+target = &"cana_muda"
+count = 3
+marker = &"vh_canas"
+
+[sub_resource type="Resource" id="Resource_hvs2_una_nota_menos_2"]
+script = ExtResource("2_paso")
+id = &"madera"
+text = "Juntá madera para calzar el fuelle"
+type = &"collect"
+target = &"madera"
+count = 2
+marker = &"vh_tapones"
+
+[sub_resource type="Resource" id="Resource_hvs2_una_nota_menos_3"]
+script = ExtResource("2_paso")
+id = &"nota"
+text = "Sentate a la izquierda y tocá la nota que falta"
+type = &"interact"
+target = &"nota_alma"
+marker = &"vh_canas"
+
+[sub_resource type="Resource" id="Resource_hvs2_una_nota_menos_4"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Contale a Evelio"
+type = &"interact"
+target = &"charla_evelio_final"
+marker = &"evelio"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"evelio"
+region = &"dimension_vacio"
+level = 88
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_hvs2_una_nota_menos_0"), SubResource("Resource_hvs2_una_nota_menos_1"), SubResource("Resource_hvs2_una_nota_menos_2"), SubResource("Resource_hvs2_una_nota_menos_3"), SubResource("Resource_hvs2_una_nota_menos_4")])
+rewards = {"xp": 33000, "resources": {"oro": 2620}, "items": ["conjunto"]}
+prerequisites = Array[StringName]([])
+id = &"hvs2_una_nota_menos"
+display_name = "Una nota menos"
+description = "El órgano de cañas huecas lo afinaba Alma, los martes. Quedaron tres cañas mudas y una nota que Evelio no encuentra."

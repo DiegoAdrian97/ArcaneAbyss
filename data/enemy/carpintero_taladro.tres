@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"carpintero_taladro"
+display_name = "Carpintero taladro"
+description = "Hacía casas para otros pájaros. Los pájaros se fueron y a él no le avisaron que parara."
+archetype = &"esbirro"
+base_hp = 68.0
+base_damage = 14.0
+base_xp = 32.0
+armor = 2.0
+resists = Dictionary[StringName, float]({&"electricidad": 20.0, &"fisico": 10.0, &"hielo": -30.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/carpintero_taladro.tscn"
+move_speed = 3.0
+run_speed = 7.8
+sight_range = 24.0
+sight_angle = 220.0
+hearing_range = 16.0
+attack_range = 4.0
+retreat_hp = 0.0
+poise = 10.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"dimension_vacio"])
+loot_table = &"arq_esbirro"
+attacks = Array[Dictionary]([{"id": &"barrenar", "anim": &"attack_a", "kind": &"melee", "shape": &"siembra", "fx": &"barrenar", "range": 4.2, "arc": 50.0, "ancho": 0.6, "windup": 0.5, "recover": 1.20, "cooldown": 2.2, "damage_mult": 1.0, "element": &"fisico", "knockback": 1.5}, {"id": &"viruta_en_espiral", "anim": &"attack_b", "kind": &"distancia", "shape": &"siembra", "fx": &"viruta_en_espiral", "range": 12.0, "radius": 0.8, "windup": 1.0, "recover": 2.40, "cooldown": 11.5, "damage_mult": 0.95, "element": &"fisico", "knockback": 1.5}])

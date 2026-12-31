@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"lamprea_flotante"
+display_name = "Lamprea flotante"
+description = "Es una boca redonda con un cuerpo atrás, para tener a dónde mandar lo que chupa."
+archetype = &"espectro"
+base_hp = 82.0
+base_damage = 14.0
+base_xp = 36.0
+armor = 2.0
+resists = Dictionary[StringName, float]({&"hielo": 30.0, &"veneno": 20.0, &"electricidad": -35.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/lamprea_flotante.tscn"
+move_speed = 2.8
+run_speed = 7.0
+sight_range = 24.0
+sight_angle = 220.0
+hearing_range = 16.0
+attack_range = 3.4
+retreat_hp = 0.0
+poise = 14.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"dimension_vacio"])
+loot_table = &"arq_espectro"
+attacks = Array[Dictionary]([{"id": &"beso_de_ventosa", "anim": &"attack_a", "kind": &"melee", "shape": &"siembra", "fx": &"beso_de_ventosa", "range": 3.6, "arc": 70.0, "windup": 0.5, "recover": 1.20, "cooldown": 2.4, "damage_mult": 1.0, "element": &"veneno", "knockback": 1.0}, {"id": &"ojal_que_corre", "anim": &"attack_b", "kind": &"distancia", "shape": &"siembra", "fx": &"ojal_que_corre", "range": 12.0, "radius": 2.7, "windup": 1.0, "recover": 2.30, "cooldown": 11.5, "damage_mult": 1.05, "element": &"veneno", "knockback": 2.0}])

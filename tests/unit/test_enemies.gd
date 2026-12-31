@@ -221,6 +221,25 @@ func test_mitad_specials() -> void:
 	eq(usados.size(), 40, "golpes sin repetir")
 
 
+func test_siembra_specials() -> void:
+	var usados := {}
+	for id: StringName in [&"chancha_alcancia", &"quena_enroscada", &"horma_ratonera", &"tucan_podador", &"picaflor_sacabocado",
+			&"brocal_errante", &"vizcacha_cuevera", &"migala_tapadera", &"lamprea_flotante", &"bejin_hinchado",
+			&"almaciguera_inquieta", &"jardinero_sin_cara", &"hortelana_mayor", &"nepente_goloso", &"floripondio_ronco",
+			&"bicho_canuto", &"carpintero_taladro", &"manzana_agusanada", &"perforadora_mordedora", &"remolino_podas"]:
+		var e := EnemyFactory.spawn(id, 62, Vector3.ZERO, {"parent": tree.root})
+		_nodes.append(e)
+		ok(e.model != null, "cuerpo " + id)
+		ok(e.model.find_children("*", "AnimationPlayer", true, false).size() > 0, "animado " + id)
+		var special: Array = e.def.attacks.filter(func(a: Dictionary) -> bool: return a.shape == &"siembra")
+		eq(special.size(), 2, "golpes propios " + id)
+		for a: Dictionary in special:
+			usados[a.fx] = true
+			ok(e._make_telegraph(a, Color.RED, 0.6) != null, "aviso " + id)
+			EnemyAttacks.release(e, a, Vector3(0, 0, -5))
+	eq(usados.size(), 40, "golpes sin repetir")
+
+
 func test_mudanza_specials() -> void:
 	var usados := {}
 	for id: StringName in [&"jerbo_balde", &"dromedario_azotea", &"fenec_teja", &"hornero_nido", &"lombriz_desague",

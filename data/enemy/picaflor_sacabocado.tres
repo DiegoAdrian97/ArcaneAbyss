@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/enemy_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"picaflor_sacabocado"
+display_name = "Picaflor sacabocado"
+description = "No busca néctar: busca el centro de las cosas, y se lo lleva puesto en un redondelito."
+archetype = &"esbirro"
+base_hp = 54.0
+base_damage = 13.0
+base_xp = 28.0
+armor = 0.0
+resists = Dictionary[StringName, float]({&"veneno": 25.0, &"electricidad": -35.0})
+boss = false
+elite_allowed = true
+scene_path = "res://assets/models/chars/picaflor_sacabocado.tscn"
+move_speed = 3.8
+run_speed = 8.8
+sight_range = 24.0
+sight_angle = 220.0
+hearing_range = 16.0
+attack_range = 3.2
+retreat_hp = 0.0
+poise = 4.0
+phases = Array[float]([])
+summons = Array[StringName]([])
+tags = Array[StringName]([&"dimension_vacio"])
+loot_table = &"arq_esbirro"
+attacks = Array[Dictionary]([{"id": &"tres_sacabocados", "anim": &"attack_a", "kind": &"melee", "shape": &"siembra", "fx": &"tres_sacabocados", "range": 3.4, "arc": 70.0, "windup": 0.5, "recover": 0.90, "cooldown": 2.1, "damage_mult": 0.95, "element": &"fisico", "knockback": 1.0}, {"id": &"confeti", "anim": &"attack_b", "kind": &"distancia", "shape": &"siembra", "fx": &"confeti", "range": 12.0, "radius": 1.15, "windup": 1.0, "recover": 2.20, "cooldown": 11.0, "damage_mult": 1.0, "element": &"fisico", "knockback": 1.5}])

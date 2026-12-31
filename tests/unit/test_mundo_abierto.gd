@@ -285,6 +285,7 @@ func _hallados(s: Node, barrio: String) -> Dictionary:
 		"blason": ["bl_castillo", "bl_liza", "bl_canteria", "bl_tumba", "bl_tinas", "bl_yelmos", "bl_halconera", "bl_estanque", "bl_encina"],
 		"resaca": ["pu_palacio", "pu_campamento", "pu_embarcadero", "pu_guardarropa", "pu_barca", "pu_glorieta", "pu_colina", "pu_jardin", "pu_cocinas"],
 		"mitad": ["rp_indiviso", "rp_norte", "rp_portazo", "rp_noreste", "rp_medio", "rp_sur", "rp_cebolla", "rp_medianera", "rp_restos", "rp_aserradero", "rp_barca"],
+		"siembra": ["vh_vivero", "vh_almacigos", "vh_invernadero", "vh_cerraduras", "vh_ojalera", "vh_hoyo", "vh_brocales", "vh_tapones", "vh_compostera", "vh_canas"],
 		"mudanza": ["an_ciudad", "an_primera", "an_rastro", "an_cementerio", "an_quedada", "an_mar", "an_trastos", "an_corte", "an_horno", "an_cordel"],
 		"helada": ["hp_pueblo", "hp_camara", "hp_laguna", "hp_tranquera", "hp_lazareto", "hp_aserrin", "hp_postres", "hp_termometro", "hp_posta", "hp_barranco"],
 		"reclamo": ["sn_pueblo", "sn_muelle", "sn_puestos", "sn_campo", "sn_taller", "sn_orilla", "sn_tocones", "sn_reclamo", "sn_descanso", "sn_partida"],
@@ -658,6 +659,39 @@ func test_alcazar_repartido() -> void:
 	eq(golpes.size(), 40, "golpes distintos")
 	_vecinos_y_misiones(found, ["sabina", "ramiro", "renata", "amilcar", "lisandro"],
 		[&"rp1_media_palabra", &"rp2_no_cierra", &"rp3_la_raya", &"rps1_media_cama", &"rps2_acuse"])
+
+
+func test_el_vivero_de_huecos() -> void:
+	for p: Dictionary in Mundo.FIJOS:
+		if String(p.t).begins_with("vh_"):
+			var k := Mundo.clave(p.x, p.z)
+			ok(k.x in [28, 29] and k.y in [23, 24], "%s: fuera del bloque" % p.t)
+	var found := {}
+	var animales := 0
+	for kx: int in [28, 29]:
+		for kz: int in [23, 24]:
+			var c := Mundo.centro(Vector2i(kx, kz))
+			var s := _armar(c.x, c.z)
+			if s.get_node_or_null(^"Fauna") != null:
+				animales += 1
+			_dentro(s, found)
+			s.free()
+	eq(animales, 1, "vivero: aves en un solo sector")
+	ok(Mundo.datos().agua_en(3258, 2914) < -100.0, "el vivero no está en el agua")
+	var golpes := {}
+	for id: StringName in [&"chancha_alcancia", &"quena_enroscada", &"horma_ratonera", &"tucan_podador", &"picaflor_sacabocado",
+			&"brocal_errante", &"vizcacha_cuevera", &"migala_tapadera", &"lamprea_flotante", &"bejin_hinchado",
+			&"almaciguera_inquieta", &"jardinero_sin_cara", &"hortelana_mayor", &"nepente_goloso", &"floripondio_ronco",
+			&"bicho_canuto", &"carpintero_taladro", &"manzana_agusanada", &"perforadora_mordedora", &"remolino_podas"]:
+		ok(found.has(id), "falta la criatura %s" % id)
+		var ficha := Database.get_def(&"enemy", id) as EnemyDefinition
+		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "cuerpo propio")
+		for ataque: Dictionary in ficha.attacks:
+			eq(ataque.shape, &"siembra", "golpe de siembra")
+			golpes[ataque.fx] = true
+	eq(golpes.size(), 40, "golpes distintos")
+	_vecinos_y_misiones(found, ["bernarda", "jovita", "evelio", "ovidio", "pancracio"],
+		[&"hv1_semilla_de_nada", &"hv2_un_remedio_cada_uno", &"hv3_el_brocal", &"hvs1_tres_en_linea", &"hvs2_una_nota_menos"])
 
 
 func test_la_andariega() -> void:

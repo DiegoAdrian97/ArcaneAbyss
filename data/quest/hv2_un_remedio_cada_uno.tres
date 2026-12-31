@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="Resource_hv2_un_remedio_cada_uno_0"]
+script = ExtResource("2_paso")
+id = &"carpinteros"
+text = "Bajá a los carpinteros que agujerean los tapones"
+type = &"kill"
+target = &"carpintero_taladro"
+count = 4
+marker = &"vh_tapones"
+
+[sub_resource type="Resource" id="Resource_hv2_un_remedio_cada_uno_1"]
+script = ExtResource("2_paso")
+id = &"tapon"
+text = "Sacale las cuñas al Tapón de Ovidio"
+type = &"interact"
+target = &"tapon_grande"
+marker = &"vh_tapones"
+
+[sub_resource type="Resource" id="Resource_hv2_un_remedio_cada_uno_2"]
+script = ExtResource("2_paso")
+id = &"cerradura"
+text = "Pedí prestada la cerradura grande, en el Huerto"
+type = &"interact"
+target = &"cerradura_grande"
+marker = &"vh_cerraduras"
+
+[sub_resource type="Resource" id="Resource_hv2_un_remedio_cada_uno_3"]
+script = ExtResource("2_paso")
+id = &"remedios"
+text = "Tirá los tres remedios al Hoyo: corcho, llave y abono"
+type = &"interact"
+target = &"remedio_tirado"
+count = 3
+marker = &"vh_hoyo"
+
+[sub_resource type="Resource" id="Resource_hv2_un_remedio_cada_uno_4"]
+script = ExtResource("2_paso")
+id = &"medida"
+text = "Medí la vuelta del Hoyo con el hilo rojo"
+type = &"interact"
+target = &"medida_hoyo"
+marker = &"vh_hoyo"
+
+[sub_resource type="Resource" id="Resource_hv2_un_remedio_cada_uno_5"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Contale la medida a Jovita"
+type = &"interact"
+target = &"charla_jovita_borde"
+marker = &"jovita"
+
+[resource]
+script = ExtResource("1_mision")
+act = 3
+giver = &"ovidio"
+region = &"dimension_vacio"
+level = 88
+steps = Array[ExtResource("2_paso")]([SubResource("Resource_hv2_un_remedio_cada_uno_0"), SubResource("Resource_hv2_un_remedio_cada_uno_1"), SubResource("Resource_hv2_un_remedio_cada_uno_2"), SubResource("Resource_hv2_un_remedio_cada_uno_3"), SubResource("Resource_hv2_un_remedio_cada_uno_4"), SubResource("Resource_hv2_un_remedio_cada_uno_5")])
+rewards = {"xp": 34000, "resources": {"oro": 2640}}
+prerequisites = Array[StringName]([&"hv1_semilla_de_nada"])
+id = &"hv2_un_remedio_cada_uno"
+display_name = "Un remedio cada uno"
+description = "Todos en el vivero saben cómo se arregla el Hoyo, y ninguno se anima a probarlo. Ovidio propone empezar por el corcho."
