@@ -18,8 +18,8 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Archipiélago Celestial | `archipielago` | 0 de 8 |
 | Tierras Calcinadas | `calcinadas` | 1 de 8 |
 | Reino Sumergido | `sumergido` | 0 de 8 |
-| Dimensión del Vacío | `dimension_vacio` | 0 de 8 |
-| **Total** | | 6 de 88 |
+| Dimensión del Vacío | `dimension_vacio` | 1 de 8 |
+| **Total** | | 7 de 88 |
 
 ## En curso
 
@@ -27,7 +27,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sector (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
-| El Astillero Inverso | Dimensión del Vacío | (28, 29) x 3072…3328, z 4096…4352 | Codex | 2026-12-31 00:11 |
 
 ## Hechas
 
@@ -39,6 +38,7 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 | La Costra Negra | Tierras Calcinadas | 2026-12-31 | bb13614 | sector x 2560…2816, z −1536…−1280 → contorno orgánico px 886…921, 237…275 |
 | La Posta del Eco | Valle | 2026-12-31 | b045230 · ampliación ed3d3d0 | sector (4, 5), px 138…169, 172…204 |
 | Villa Callada | Cumbres Eternas | 2026-12-31 | a654cfb | sector x 256…512, z −1792…−1536 → contorno orgánico px 581…616, 205…238 |
+| El Astillero Inverso | Dimensión del Vacío | 2026-12-31 | 6f7575c | sector (28, 29), px 957…989, 991…1023 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -80,3 +80,11 @@ En las Cumbres Eternas. Hace cuarenta inviernos el alud tapó la villa vieja la 
 - Vecinos: Olegario, Eudosia, Nicanor, Etelvina, Crisanta.
 - Misiones: `cu1_umbrales`, `cu2_libro`, `cu3_toque` (cadena) y `cus1_clavos`, `cus2_vellon`.
 - Veinte criaturas nuevas, cada una con cuerpo y dos ataques propios: muñeco del alud, trineo astado, abrigo vacío, cabra de cornisa, búho nival, yak de cencerro, liebre sorda, erizo de carámbano, oso de techo, soga perdida, esquiador hondo, campana muda, marmota vigía, gusano de nieve, estufa fría, farol errante, ovillo de agujas, copo errante, ventisquero de manos, cucú helado.
+
+## El Astillero Inverso
+
+Sila borró su nombre del rol para hacerle lugar a su hija. El barco perdió el peso de su capitana y ahora cae hacia el cielo. La tripulación se ata a los bancos mientras busca cómo bajarlo.
+
+- Lidia, Remo y Sila ofrecen El árbol equivocado, Lo que pesa un nombre y Nadie queda en tierra. Nadir pide recuperar el rumbo y Maura liberar el aire que guardó para su hermano.
+- Los cinco camarotes rodean el contrapeso. Al norte están la grada, el pozo de las anclas y el puente. A los lados, la casa de los rumbos y la campana seca. Al sur, el patio de velas, el osario y la aduana.
+- Veinte especies propias. Cada una tiene dos maniobras con órdenes distintas de disparo desde los aparejos.
