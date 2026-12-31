@@ -284,6 +284,19 @@ func _process(delta: float) -> void:
 		if body.has_meta("party_plate"):
 			body.get_meta("party_plate").update_info(net.members[id].name,packet[4],duel.fighting(id))
 
+## Los compañeros que están en el mismo lugar, para el radar y el mapa: {pos, yaw, name}.
+func teammates() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if not net.local_id or zone.is_empty():
+		return out
+	for id: int in net.poses:
+		if id == net.local_id or not net.members.has(id):
+			continue
+		var pose: Array = net.poses[id]
+		if pose[1] == zone and not duel.concealed(id, pose):
+			out.append({"pos": pose[2], "yaw": pose[3], "name": net.members[id].name})
+	return out
+
 func _update_hud(player: Player) -> void:
 	hud.visible = not UiManager.is_open() and not zone.is_empty()
 	var rows := PackedStringArray()

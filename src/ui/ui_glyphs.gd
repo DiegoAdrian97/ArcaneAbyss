@@ -262,11 +262,20 @@ static func diamond(ci: CanvasItem, center: Vector2, r: float, color: Color, fil
 
 ## Marca de lugar, igual en brújula, radar, mapa y sobre la gente. kind: vos | mision | entrega | ofrece | santuario | lugar | enemigo.
 ## Dorado = alguien te habla (! ofrece, ? entrega). Magenta = ahí se hace.
+const COMPA := Color("7ce8db")
+
 static func mark(ci: CanvasItem, kind: StringName, at: Vector2, r: float, yaw := 0.0, alpha := 1.0) -> void:
 	var ink := Color(UiKit.OBSIDIAN, alpha)
 	var bone := Color(UiKit.BONE, alpha)
 	var gold := Color(QUEST_GOLD, alpha)
 	match kind:
+		&"compa": # la misma flecha que "vos", en el color del grupo
+			var f := Vector2(-sin(yaw), -cos(yaw))
+			var s := f.orthogonal()
+			var pts := PackedVector2Array([at + f * r * 1.5, at - f * r + s * r, at - f * r * 0.3, at - f * r - s * r])
+			ci.draw_colored_polygon(pts, Color(COMPA, alpha))
+			pts.append(pts[0])
+			ci.draw_polyline(pts, ink, 2.0, true)
 		&"vos":
 			var f := Vector2(-sin(yaw), -cos(yaw))
 			var s := f.orthogonal()

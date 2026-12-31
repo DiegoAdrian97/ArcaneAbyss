@@ -107,8 +107,11 @@ func _fill() -> void:
 				_map.center_on(Vector2(s.pos.x, s.pos.z)))
 		col.add_child(b)
 	col.add_child(UiKit.title("Referencias", UiKit.BODY + 2))
-	for kind: Array in [[&"vos", "Vos"], [&"mision", "Ahí se hace"], [&"entrega", "Ahí se entrega"], [&"ofrece", "Tiene algo para pedirte"],
-			[&"santuario", "Santuario"], [&"lugar", "Lugar descubierto"]]:
+	var kinds: Array = [[&"vos", "Vos"], [&"mision", "Ahí se hace"], [&"entrega", "Ahí se entrega"], [&"ofrece", "Tiene algo para pedirte"],
+			[&"santuario", "Santuario"], [&"lugar", "Lugar descubierto"]]
+	if Coop.net.local_id:
+		kinds.insert(1, [&"compa", "Compañeros"])
+	for kind: Array in kinds:
 		var line := UiKit.hbox(10)
 		line.add_child(UiIcon.new(func(ci: CanvasItem, c: Vector2, r: float) -> void: UiGlyphs.mark(ci, kind[0], c, r * 0.55), 30.0))
 		line.add_child(UiKit.wrap_label(kind[1], UiKit.SMALL, UiKit.ASH))

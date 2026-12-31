@@ -146,4 +146,10 @@ func _draw() -> void:
 			draw_arc(at, 5.0, 0, TAU, 16, UiKit.BAD, 2.0, true)
 		else:
 			UiGlyphs.mark(self, m.kind, at, 5.0 if m.kind == &"enemigo" else 7.5)
+	for mate: Dictionary in Coop.teammates(): # lejos se queda en el borde, marcando para dónde está
+		var at3: Vector3 = mate.pos
+		if (at3.y > Continent.SKY) != (p.global_position.y > Continent.SKY):
+			continue
+		var off := (Vector2(at3.x, at3.z) - me).rotated(turn) * scale_
+		UiGlyphs.mark(self, &"compa", mid + off.limit_length(radius - 12.0), 7.0, float(mate.yaw) - turn)
 	UiGlyphs.mark(self, &"vos", mid, 7.0, yaw - turn)

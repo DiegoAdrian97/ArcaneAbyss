@@ -109,7 +109,7 @@ func refresh() -> void:
 	for id in ids:
 		if id != focus:
 			marks.append_array(marks_of(id).filter(func(m: Dictionary) -> bool: return not m.later))
-	set_process(focus != &"")
+	set_process(focus != &"" or Coop.net.local_id > 0)
 	queue_redraw()
 
 ## Marks quest `id` and glides until the player and its place fit.
@@ -285,6 +285,11 @@ func _draw() -> void:
 		var t := sin(Time.get_ticks_msec() / 1000.0 * 2.4)
 		draw_arc(_to_px(ring.pos), 34.0 + 4.0 * t, 0.0, TAU, 48, Color(UiGlyphs.QUEST_GOLD if ring.kind != &"mision" else UiKit.FRACTURE, 0.6 + 0.25 * t), 2.5, true)
 		_occupy(_to_px(ring.pos), 34.0)
+	for mate: Dictionary in Coop.teammates():
+		if (mate.pos.y > Continent.SKY) == _aloft:
+			var at := _to_px(Vector2(mate.pos.x, mate.pos.z))
+			UiGlyphs.mark(self, &"compa", at, 11.0, mate.yaw)
+			_label(at, 14.0, mate.name, UiGlyphs.COMPA, true)
 	if _player():
 		var p := _player().global_position
 		UiGlyphs.mark(self, &"vos", _to_px(Vector2(p.x, p.z)), 11.0, _player().global_rotation.y)
