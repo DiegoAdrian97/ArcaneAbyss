@@ -210,16 +210,16 @@ static func _enrosque_corto(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3) -
 		R._charco(e, a, 0.05 * k, ONDA, o + R._gira(dir, 45.0 * k * s) * 2.5, 0.85, 0.75, ya, R._gira(dir, (45.0 * k + 90.0) * s))
 	R._charco(e, a, 0.72, ONDA, o, 1.5, 0.6)
 
-## Trofeo: embiste con la cornamenta torcida. Cada asta se abre en dos y las puntas de afuera llegan después.
+## Trofeo: embiste con la cornamenta torcida. Cada asta se abre en dos: las puntas de adentro se cruzan adelante y las de afuera abren el paso.
 static func _cornamenta_colgada(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:
 	var ya := {}
 	var puntas := {}
 	for s: float in [-1.0, 1.0]:
-		var d := R._gira(dir, 20.0 * s)
+		var d := R._gira(dir, 14.0 * s)
 		var horqueta := o + d * r * 0.6
 		R._tira(e, a, 0.0, ONDA, o, d, r * 0.6, 0.65, 0.8, ya)
-		for q: float in [0.0, 46.0]:
-			R._tira(e, a, 0.24, ONDA, horqueta, R._gira(dir, (6.0 + q) * s), r * 0.5, 0.5, 0.6, puntas, dir)
+		for q: float in [-20.0, 52.0]:
+			R._tira(e, a, 0.24, ONDA, horqueta, R._gira(dir, q * s), r * 0.5, 0.5, 0.6, puntas, dir)
 
 ## Cangrejo: las dos prensas arriman desde los costados, dan una vuelta de tornillo, y otra.
 static func _apretar_la_prensa(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:

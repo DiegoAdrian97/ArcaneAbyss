@@ -235,6 +235,7 @@ func _combat_cycles() -> void:
 	var ids: Array = Database.all(&"enemy").filter(func(d: EnemyDefinition) -> bool: return not d.boss).map(func(d: EnemyDefinition) -> StringName: return d.id)
 	for id: StringName in ids:
 		await clear()
+		seed(hash(String(id))) # hay golpes con hueco al azar: que cada corrida mida lo mismo
 		_spawn_dummy(Vector3.ZERO)
 		var e := spawn(id, Vector3(0, 0, 8))
 		e.engage(player)

@@ -281,7 +281,7 @@ static func _molinete(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3) -> void
 	for k in 5:
 		var ya := {}
 		for s: float in [-1.0, 1.0]:
-			R._charco(e, a, 0.17 * k, COCHE, o + R._gira(dir, 45.0 * k) * 2.1 * s, 0.85, 0.42, ya, R._gira(dir, 45.0 * k + 90.0) * s)
+			R._charco(e, a, 0.17 * k, COCHE, o + R._gira(dir, 45.0 * k) * 2.2 * s, 0.95, 0.42, ya, R._gira(dir, 45.0 * k + 90.0) * s)
 
 ## Pelícano: cierra el pico de golpe, y del golpe se le vuelan tres valijas alrededor.
 static func _valijazo(e: Enemy, a: Dictionary, o: Vector3, dir: Vector3, r: float) -> void:

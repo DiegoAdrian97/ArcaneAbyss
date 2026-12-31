@@ -210,6 +210,21 @@ func bump() -> void:
 		print("      choca en ", hit.get_position(), " normal ", hit.get_normal(), " con ", node.name, " [", what, "]")
 
 
+## Peleando se puede quedar parado arriba de un mueble (un sarcófago): la tapa es una isla de la navmesh, sin camino a ningún lado.
+## Se baja caminando, como un jugador. Un corte de verdad en la sala sigue fallando: no hay camino tampoco desde abajo.
+func get_down(to: Vector3) -> void:
+	for n in 3:
+		var path := route(player.global_position, to)
+		if path.is_empty() or flat_dist(path[-1], to) <= 3.5 or flat_dist(path[-1], player.global_position) > 3.0:
+			return
+		var top := player.global_position
+		var away := Vector3(to.x - top.x, 0.0, to.z - top.z).normalized().rotated(Vector3.UP, TAU * n / 3.0)
+		await walk_line(top + away * 4.0, 0.5, 1.5)
+		await frames(20)
+		if player.global_position.y < top.y - 0.3:
+			print("      estaba arriba de algo en ", top.round(), ", bajó a ", player.global_position.round())
+
+
 ## Va hasta `near` metros de un punto: camino completo por navmesh, salto al tramo final y caminata.
 func go(to: Vector3, near: float = 1.6, what: String = "") -> bool:
 	# La navmesh no entra a lo de Ysra: se sale y se entra por la puerta, como el jugador.
@@ -221,9 +236,11 @@ func go(to: Vector3, near: float = 1.6, what: String = "") -> bool:
 			await go(house_point(1.1, -4.6, to.y), 0.6, what)
 			await door(true)
 		return await walk_line(to, near) or check(false, "caminar " + what, "trabado dentro de la casa")
+	await get_down(to)
 	var path := route(player.global_position, to)
 	if path.is_empty() or flat_dist(path[-1], to) > 3.5:
-		return check(false, "camino " + what, "sin camino a %s (corta en %s)" % [to.round(), "-" if path.is_empty() else str(path[-1].round())])
+		return check(false, "camino " + what, "sin camino a %s (corta en %s)%s" % [to.round(), "-" if path.is_empty() else str(path[-1].round()),
+			", cripta %s" % dungeon.layout.get("seed", "?") if dungeon else ""])
 	var left := 0.0
 	for i in range(path.size() - 1, 0, -1):
 		var seg := path[i].distance_to(path[i - 1])
@@ -833,6 +850,7 @@ func to_room(target: int) -> bool:
 			if way.size() > 1 and flat_dist(way[-1], inside) < 1.5:
 				break
 			await frames(20)
+		await get_down(inside)
 		if not await walk_path(route(player.global_position, inside), 0.6) or flat_dist(player.global_position, inside) > 2.5:
 			return check(false, "cripta: llegar a la puerta %d→%d" % [at, hop[1]], "%s" % inside.round())
 		for s: ShortcutDoor in dungeon.locks:
