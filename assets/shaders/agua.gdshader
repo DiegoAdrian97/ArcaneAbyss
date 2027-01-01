@@ -35,48 +35,63 @@ float scene_depth(vec2 suv, mat4 inv_proj) {
 }
 
 void fragment() {
-	float t = TIME * (1.0 - hielo);
-	vec2 uv = w_pos.xz * olas_escala;
-	vec2 n1 = texture(normal_olas, uv + flujo * t * 2.0).rg;
-	vec2 n2 = texture(normal_olas, uv * 2.3 - flujo.yx * t * 3.1 + 0.4).rg;
-	vec2 n = (n1 + n2 - 1.0) * olas_fuerza;
-	if (g_humedad > 0.3 && hielo < 0.5) {
-		n += (texture(normal_olas, w_pos.xz * 0.9 + vec2(TIME * 0.9, -TIME * 1.1)).rg - 0.5) * (g_humedad - 0.3) * 0.7;
+	// Cámara ortográfica del Map Baker (CAMERA_HEIGHT). La profundidad
+	// distingue la costa sin leer el reflejo ni la pantalla del jugador.
+	if (PROJECTION_MATRIX[3][3] > 0.5 && abs(CAMERA_POSITION_WORLD.y - 3000.0) < 0.5) {
+		float depth_m = max(scene_depth(SCREEN_UV, INV_PROJECTION_MATRIX) + VERTEX.z, 0.0);
+		float deep = 1.0 - exp(-depth_m / max(claridad, 0.01));
+		vec3 water = mix(color_somero, color_profundo, deep * 0.85);
+		vec3 ice = mix(color_somero, color_espuma, 0.28);
+		ALBEDO = mix(water, ice, hielo);
+		NORMAL = normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+		EMISSION = vec3(0.0);
+		ROUGHNESS = 1.0;
+		SPECULAR = 0.0;
+		ALPHA = smoothstep(0.0, 0.12, depth_m);
+	} else {
+		float t = TIME * (1.0 - hielo);
+		vec2 uv = w_pos.xz * olas_escala;
+		vec2 n1 = texture(normal_olas, uv + flujo * t * 2.0).rg;
+		vec2 n2 = texture(normal_olas, uv * 2.3 - flujo.yx * t * 3.1 + 0.4).rg;
+		vec2 n = (n1 + n2 - 1.0) * olas_fuerza;
+		if (g_humedad > 0.3 && hielo < 0.5) {
+			n += (texture(normal_olas, w_pos.xz * 0.9 + vec2(TIME * 0.9, -TIME * 1.1)).rg - 0.5) * (g_humedad - 0.3) * 0.7;
+		}
+		float surface_z = -VERTEX.z;
+		float wd = max(scene_depth(SCREEN_UV, INV_PROJECTION_MATRIX) - surface_z, 0.0);
+		vec2 ruv = SCREEN_UV + n * refraccion * clamp(wd, 0.0, 1.0);
+		float rd = scene_depth(ruv, INV_PROJECTION_MATRIX) - surface_z;
+		if (rd < 0.0) {
+			ruv = SCREEN_UV;
+			rd = wd;
+		}
+		float absorb = 1.0 - exp(-max(rd, 0.0) / claridad);
+		vec3 under = textureLod(pantalla, ruv, hielo * 3.0).rgb;
+		vec3 body = region_tint(mix(color_somero, color_profundo, absorb), 0.25);
+		float foam_n = ruido(w_pos.xz * 0.7 + flujo * t * 6.0).a;
+		float shore = wd / max(espuma_ancho, 0.001);
+		float wash = 0.86 + 0.14 * sin(t * 1.8 + foam_n * 5.0);
+		float foam = (1.0 - smoothstep(0.0, wash, shore))
+			* smoothstep(0.35, 0.65, foam_n + (1.0 - smoothstep(0.0, 0.35, shore)) * 0.5);
+		if (hielo > 0.0) {
+			float cracks = 1.0 - smoothstep(0.0, 0.035, abs(ruido(w_pos.xz * 0.17).r - ruido(w_pos.xz * 0.11 + 0.5).g));
+			foam = max(foam, cracks * 0.6);
+			body = mix(body, color_somero * 1.6, smoothstep(0.4, 0.7, ruido(w_pos.xz * 0.06).b) * 0.6);
+		}
+		NORMAL = normalize((VIEW_MATRIX * vec4(n.x, 1.0, n.y, 0.0)).xyz) * (FRONT_FACING ? 1.0 : -1.0);
+		float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
+		float see = (1.0 - absorb) * (1.0 - fres) * (1.0 - foam);
+		ALBEDO = mix(body * (1.0 - see), color_espuma, foam);
+		EMISSION = under * mix(vec3(1.0), color_somero * 2.5, clamp(absorb * 1.5, 0.0, 1.0)) * see;
+		ROUGHNESS = mix(mix(rugosidad, 0.18, hielo), 0.7, foam);
+		SPECULAR = 0.55;
+		float espejo = reflejo_fuerza * (1.0 - smoothstep(0.3, 0.9, abs(w_pos.y - reflejo_y))) * (FRONT_FACING ? 1.0 : 0.0) * (1.0 - foam);
+		if (espejo > 0.0) {
+			vec2 muv = clamp(vec2(SCREEN_UV.x, 1.0 - SCREEN_UV.y) + n * mix(0.07, 0.02, hielo), vec2(0.002), vec2(0.998));
+			float brillo = mix(0.03, 1.0, pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 5.0));
+			EMISSION += textureLod(reflejo_tex, muv, 0.0).rgb * brillo * espejo * mix(1.0, 0.7, hielo);
+			SPECULAR *= 1.0 - espejo * 0.85; // el cielo ya viene en el espejo
+		}
+		ALPHA = smoothstep(0.0, 0.06, wd);
 	}
-	float surface_z = -VERTEX.z;
-	float wd = max(scene_depth(SCREEN_UV, INV_PROJECTION_MATRIX) - surface_z, 0.0);
-	vec2 ruv = SCREEN_UV + n * refraccion * clamp(wd, 0.0, 1.0);
-	float rd = scene_depth(ruv, INV_PROJECTION_MATRIX) - surface_z;
-	if (rd < 0.0) {
-		ruv = SCREEN_UV;
-		rd = wd;
-	}
-	float absorb = 1.0 - exp(-max(rd, 0.0) / claridad);
-	vec3 under = textureLod(pantalla, ruv, hielo * 3.0).rgb;
-	vec3 body = region_tint(mix(color_somero, color_profundo, absorb), 0.25);
-	float foam_n = ruido(w_pos.xz * 0.7 + flujo * t * 6.0).a;
-	float shore = wd / max(espuma_ancho, 0.001);
-	float wash = 0.86 + 0.14 * sin(t * 1.8 + foam_n * 5.0);
-	float foam = (1.0 - smoothstep(0.0, wash, shore))
-		* smoothstep(0.35, 0.65, foam_n + (1.0 - smoothstep(0.0, 0.35, shore)) * 0.5);
-	if (hielo > 0.0) {
-		float cracks = 1.0 - smoothstep(0.0, 0.035, abs(ruido(w_pos.xz * 0.17).r - ruido(w_pos.xz * 0.11 + 0.5).g));
-		foam = max(foam, cracks * 0.6);
-		body = mix(body, color_somero * 1.6, smoothstep(0.4, 0.7, ruido(w_pos.xz * 0.06).b) * 0.6);
-	}
-	NORMAL = normalize((VIEW_MATRIX * vec4(n.x, 1.0, n.y, 0.0)).xyz) * (FRONT_FACING ? 1.0 : -1.0);
-	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
-	float see = (1.0 - absorb) * (1.0 - fres) * (1.0 - foam);
-	ALBEDO = mix(body * (1.0 - see), color_espuma, foam);
-	EMISSION = under * mix(vec3(1.0), color_somero * 2.5, clamp(absorb * 1.5, 0.0, 1.0)) * see;
-	ROUGHNESS = mix(mix(rugosidad, 0.18, hielo), 0.7, foam);
-	SPECULAR = 0.55;
-	float espejo = reflejo_fuerza * (1.0 - smoothstep(0.3, 0.9, abs(w_pos.y - reflejo_y))) * (FRONT_FACING ? 1.0 : 0.0) * (1.0 - foam);
-	if (espejo > 0.0) {
-		vec2 muv = clamp(vec2(SCREEN_UV.x, 1.0 - SCREEN_UV.y) + n * mix(0.07, 0.02, hielo), vec2(0.002), vec2(0.998));
-		float brillo = mix(0.03, 1.0, pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 5.0));
-		EMISSION += textureLod(reflejo_tex, muv, 0.0).rgb * brillo * espejo * mix(1.0, 0.7, hielo);
-		SPECULAR *= 1.0 - espejo * 0.85; // el cielo ya viene en el espejo
-	}
-	ALPHA = smoothstep(0.0, 0.06, wd);
 }

@@ -125,6 +125,9 @@ func tile_path(x: int, z: int) -> String:
 	]
 
 func _disable_visibility_limits(root: Node) -> void:
+	# El suelo necesita sus rangos para elegir un solo nivel por parcela.
+	if root is Terrain:
+		return
 
 	for child in root.get_children():
 

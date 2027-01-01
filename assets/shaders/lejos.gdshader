@@ -36,6 +36,12 @@ void fragment() {
 	float d = distance(mundo, CAMERA_POSITION_WORLD);
 	float banco = texture(g_ruido, mundo.xz / 520.0 + TIME * vec2(0.0016, 0.0007)).r;
 	float jiron = smoothstep(0.44, 0.68, banco) * smoothstep(430.0, 850.0, d) * (1.0 - smoothstep(4.0, 60.0, mundo.y)) * 0.85;
+	// La distancia a la cámara aérea no representa la distancia al horizonte.
+	if (PROJECTION_MATRIX[3][3] > 0.5 && abs(CAMERA_POSITION_WORLD.y - 3000.0) < 0.5) {
+		jiron = 0.0;
+		ROUGHNESS = 1.0;
+		SPECULAR = 0.0;
+	}
 	ALBEDO *= 1.0 - jiron;
 	EMISSION = g_niebla.rgb * jiron;
 	ROUGHNESS = mix(ROUGHNESS, 1.0, jiron);
