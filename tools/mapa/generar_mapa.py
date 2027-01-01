@@ -1,0 +1,72 @@
+"""Genera las tres escalas del mapa satelital de Arcane Abyss con Pillow."""
+import argparse
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+FILTRO = Image.Resampling.LANCZOS
+
+
+def generar(origen: Path, salida: Path) -> None:
+    if not origen.is_dir():
+        raise ValueError(f"No existe la carpeta {origen}")
+    if origen.resolve() == (salida / "sectores").resolve():
+        raise ValueError("Usá una carpeta de origen distinta de la salida.")
+
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    # Preparar todo fuera de assets/maps para no publicar datos incompletos
+    # cuando falta un sector o hay una captura dañada.
+    with TemporaryDirectory(dir=salida.parent) as tmp:
+        base = Path(tmp)
+        for carpeta in ("continente", "regiones", "sectores"):
+            (base / carpeta).mkdir()
+        mapa = Image.new("RGB", (4096, 4096))
+        for rz in range(4):
+            for rx in range(4):
+                # Una región cartográfica cubre 4 por 4 capturas.
+                region = Image.new("RGB", (4096, 4096))
+                for dz in range(4):
+                    for dx in range(4):
+                        x, z = rx * 4 + dx, rz * 4 + dz
+                        nombre = f"tile_{x:02d}_{z:02d}.png"
+                        copia = base / "sectores" / nombre
+                        copia.write_bytes((origen / nombre).read_bytes())
+                        try:
+                            with Image.open(copia) as img:
+                                if img.format != "PNG" or img.size != (1024, 1024):
+                                    raise ValueError(f"{img.format} {img.size}, se esperaba PNG 1024x1024")
+                                img.verify()
+                            with Image.open(copia) as img:
+                                region.paste(img.convert("RGB"), (dx * 1024, dz * 1024))
+                        except Exception as error:
+                            raise ValueError(f"Revisá {nombre} ({error})") from error
+                region.resize((2048, 2048), FILTRO).save(
+                    base / "regiones" / f"region_{rx:02d}_{rz:02d}.png"
+                )
+                mapa.paste(region.resize((1024, 1024), FILTRO), (rx * 1024, rz * 1024))
+                print(f"Regiones procesadas {rz * 4 + rx + 1}/16", flush=True)
+        mapa.save(base / "continente" / "mapa.png")
+        for carpeta in ("sectores", "regiones", "continente"):
+            destino = salida / carpeta
+            destino.mkdir(parents=True, exist_ok=True)
+            for png in (base / carpeta).glob("*.png"):
+                png.replace(destino / png.name)
+    print("Listo. 256 sectores, 16 regiones y 1 continente.")
+    print(salida / "continente" / "mapa.png")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--origen", type=Path, help="Carpeta con los 256 PNG del Map Baker")
+    args = parser.parse_args()
+    if args.origen is None:
+        if not os.getenv("APPDATA"):
+            parser.error("Indicá la carpeta de capturas con --origen.")
+        args.origen = Path(os.environ["APPDATA"]) / "ArcaneAbyss/map_baker/sectores"
+    try:
+        generar(args.origen, ROOT / "assets/maps")
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"Error al generar el mapa. {error}")
