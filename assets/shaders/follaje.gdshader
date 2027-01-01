@@ -41,7 +41,9 @@ void vertex() {
 	VERTEX += dir * (sway * 0.6 + gust * g_viento.w) * w * 0.22;
 	VERTEX += vec3(1.0, 0.6, 1.0) * sin(TIME * 5.5 + dot(VERTEX, vec3(3.1, 2.3, 4.7))) * (0.012 + 0.023 * gust) * w;
 	}
-	if (fin > 0.0) {
+	// El Map Baker ya seleccionó una sola malla por celda.
+	bool mapa_aereo = PROJECTION_MATRIX[3][3] > 0.5 && abs(CAMERA_POSITION_WORLD.y - 3000.0) < 0.5;
+	if (fin > 0.0 && !mapa_aereo) {
 		VERTEX = mix(root, VERTEX, 1.0 - smoothstep(fin * 0.78, fin, distance(root, CAMERA_POSITION_WORLD)));
 	}
 	w_pos = VERTEX;
