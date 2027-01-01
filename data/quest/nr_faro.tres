@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="paso0"]
+script = ExtResource("2_paso")
+id = &"paso0"
+text = "Leé el código"
+type = &"interact"
+target = &"nr_faro0"
+count = 1
+marker = &"nr_techo"
+
+[sub_resource type="Resource" id="paso1"]
+script = ExtResource("2_paso")
+id = &"paso1"
+text = "Derrotá a un custodio del ocaso"
+type = &"kill"
+target = &"custodio_ocaso"
+count = 1
+marker = &"nr_eje"
+
+[sub_resource type="Resource" id="paso2"]
+script = ExtResource("2_paso")
+id = &"paso2"
+text = "Cerrá el obturador tres veces"
+type = &"interact"
+target = &"nr_faro2"
+count = 1
+marker = &"nr_eje"
+
+[sub_resource type="Resource" id="volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Ilda"
+type = &"interact"
+target = &"charla_nr_ilda"
+count = 1
+marker = &"ilda"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"ilda"
+region = &"cumbres_eternas"
+level = 40
+steps = Array[ExtResource("2_paso")]([SubResource("paso0"), SubResource("paso1"), SubResource("paso2"), SubResource("volver")])
+rewards = {"xp": 9200, "resources": {"oro": 390}, "flags": {"nr_recibido": true}}
+prerequisites = Array[StringName]([&"nr_lente"])
+id = &"nr_faro"
+display_name = "Acuse de recibo"
+description = "Buscá el código del techo. Vencé al custodio en el Eje de la Noche y usá el obturador para contestar."

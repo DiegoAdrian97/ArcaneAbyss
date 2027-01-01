@@ -21,6 +21,7 @@ const IMPRENTA := preload("res://src/enemies/imprenta/plancha.gd")
 const FARO := preload("res://src/enemies/faro/canto.gd")
 const VIOLINES := preload("res://src/enemies/violines/tension.gd")
 const NUBES := preload("res://src/enemies/nubes/colada.gd")
+const CENIT := preload("res://src/enemies/cenit/optica.gd")
 const JUNCO := preload("res://src/enemies/junco/coccion.gd")
 const POSTAL := preload("res://src/enemies/eco/ataques_postales.gd")
 const CALCINADA := preload("res://src/enemies/calcinada_attacks.gd")
@@ -930,6 +931,8 @@ func _make_telegraph(a: Dictionary, col: Color, w: float) -> Telegraph:
 			return VIOLINES.telegraph(self, a, to, col, w)
 		&"colada":
 			return NUBES.telegraph(self, a, to, col, w)
+		&"cenit":
+			return CENIT.telegraph(self, a, to, col, w)
 		&"coccion":
 			return JUNCO.telegraph(self, a, to, col, w)
 		&"postal":
@@ -983,7 +986,7 @@ func _attacking(delta: float) -> void:
 		_desired = Vector3.ZERO
 		# La dirección se fija antes del impacto para que esquivar sirva.
 		if state_time < w * 0.7 and sh in [&"arc", &"lunge", &"charge", &"projectile", &"pantano", &"turbal", &"vidriera", &"calcinada", &"alud", &"lente", &"contrafuerte",
-				&"aparejo", &"marea", &"foco", &"circuito", &"recuerdo", &"minutero", &"peaje", &"erupcion", &"enjambre", &"tipografia", &"sonar", &"cordaje", &"colada", &"coccion", &"postal", &"blason", &"resaca", &"mitad", &"via", &"reclamo", &"helada", &"mudanza", &"siembra", &"estatuas", &"quema", &"pronostico"] and target:
+				&"aparejo", &"marea", &"foco", &"circuito", &"recuerdo", &"minutero", &"peaje", &"erupcion", &"enjambre", &"tipografia", &"sonar", &"cordaje", &"colada", &"cenit", &"coccion", &"postal", &"blason", &"resaca", &"mitad", &"via", &"reclamo", &"helada", &"mudanza", &"siembra", &"estatuas", &"quema", &"pronostico"] and target:
 			_locked = target.world_position()
 			_turn_to(_locked, delta)
 			if _telegraph and sh != &"projectile":

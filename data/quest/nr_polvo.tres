@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="paso0"]
+script = ExtResource("2_paso")
+id = &"paso0"
+text = "Sacudí la criba"
+type = &"interact"
+target = &"nr_polvo0"
+count = 1
+marker = &"nr_criba"
+
+[sub_resource type="Resource" id="paso1"]
+script = ExtResource("2_paso")
+id = &"paso1"
+text = "Probá la aguja"
+type = &"interact"
+target = &"nr_polvo1"
+count = 1
+marker = &"nr_aguja"
+
+[sub_resource type="Resource" id="volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Elva"
+type = &"interact"
+target = &"charla_nr_elva"
+count = 1
+marker = &"elva"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"elva"
+region = &"cumbres_eternas"
+level = 38
+steps = Array[ExtResource("2_paso")]([SubResource("paso0"), SubResource("paso1"), SubResource("volver")])
+rewards = {"xp": 6500, "resources": {"oro": 390}}
+prerequisites = Array[StringName]([])
+id = &"nr_polvo"
+display_name = "Polvo bajo llave"
+description = "Sacudí la criba del oeste y acercá el polvo a la aguja. Si se pega, tenemos metal en el cielo."

@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/cenit/astros.gd" id="1"]
+
+[node name="ibis_declinacion" type="Node3D"]
+script = ExtResource("1")
+especie = &"ibis_declinacion"
+altura = 0.85
+pulso = 1.54
+paso = [["iz",Vector3(20,0,0),0.0,1],["de",Vector3(20,0,0),0.5,1],["testa",Vector3(22,18,0),0.25,1]]
+poses = [{"testa": Vector3(-22,-18,0), "iz": Vector3(20,0,0)}, {"testa": Vector3(39.6,32.4,0.0), "iz": Vector3(-20,0,0)}, {"iz": Vector3(0,0,-20), "de": Vector3(0,0,20), "testa": Vector3(18,0,22)}, {"iz": Vector3(0,20,22), "de": Vector3(0,-20,-22), "testa": Vector3(-18,0,-22)}]
+partes = Array[Dictionary]([
+{"padre":"pecho","pos":Vector3(0,0,0),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.34, 0.81],"mat":"tizne"},
+{"padre":"testa","pos":Vector3(0,0.14,-0.34),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.235, 0.39],"mat":"tizne"},
+{"padre":"testa","pos":Vector3(0,0.15,-0.555),"rot":Vector3(90,0,0),"forma":"toro","tam":[0.09, 0.136],"mat":"ocre"},
+{"padre":"testa","pos":Vector3(0,0.15,-0.57),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.085],"mat":"rojo"},
+{"padre":"iz","pos":Vector3(-0.23,-0.383,0.0),"rot":Vector3(0,0,-9),"forma":"capsula","tam":[0.066, 0.7905],"mat":"tizne"},
+{"padre":"iz","pos":Vector3(-0.29,-0.79,-0.04),"rot":Vector3(0,0,0),"forma":"caja","tam":[0.15, 0.11, 0.23],"mat":"ocre"},
+{"padre":"pecho","pos":Vector3(-0.29,0.1,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"pecho","pos":Vector3(-0.29,0.038,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"pecho","pos":Vector3(-0.29,-0.024,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"testa","pos":Vector3(-0.035,0.01,-0.76),"rot":Vector3(-112,0,0),"forma":"cono","tam":[0.066, 0.008, 0.66],"mat":"esmalte"},
+{"padre":"de","pos":Vector3(0.23,-0.383,0.0),"rot":Vector3(0,0,9),"forma":"capsula","tam":[0.066, 0.7905],"mat":"tizne"},
+{"padre":"de","pos":Vector3(0.29,-0.79,-0.04),"rot":Vector3(0,0,0),"forma":"caja","tam":[0.15, 0.11, 0.23],"mat":"ocre"},
+{"padre":"pecho","pos":Vector3(0.29,0.1,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"pecho","pos":Vector3(0.29,0.038,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"pecho","pos":Vector3(0.29,-0.024,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"testa","pos":Vector3(0.035,0.01,-0.76),"rot":Vector3(-112,0,0),"forma":"cono","tam":[0.066, 0.008, 0.66],"mat":"esmalte"}
+])

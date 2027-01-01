@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/quest_definition.gd" id="1_mision"]
+[ext_resource type="Script" path="res://src/core/defs/quest_step.gd" id="2_paso"]
+
+[sub_resource type="Resource" id="paso0"]
+script = ExtResource("2_paso")
+id = &"paso0"
+text = "Derrotá a dos polillas de objetivo"
+type = &"kill"
+target = &"polilla_objetivo"
+count = 2
+marker = &"nr_vidrio"
+
+[sub_resource type="Resource" id="paso1"]
+script = ExtResource("2_paso")
+id = &"paso1"
+text = "Retirá la lente"
+type = &"interact"
+target = &"nr_lente1"
+count = 1
+marker = &"nr_vidrio"
+
+[sub_resource type="Resource" id="paso2"]
+script = ExtResource("2_paso")
+id = &"paso2"
+text = "Encajá la lente"
+type = &"interact"
+target = &"nr_lente2"
+count = 1
+marker = &"nr_foco"
+
+[sub_resource type="Resource" id="volver"]
+script = ExtResource("2_paso")
+id = &"volver"
+text = "Volvé con Sixto"
+type = &"interact"
+target = &"charla_nr_sixto"
+count = 1
+marker = &"sixto"
+
+[resource]
+script = ExtResource("1_mision")
+act = 1
+giver = &"sixto"
+region = &"cumbres_eternas"
+level = 39
+steps = Array[ExtResource("2_paso")]([SubResource("paso0"), SubResource("paso1"), SubResource("paso2"), SubResource("volver")])
+rewards = {"xp": 7400, "resources": {"oro": 390}}
+prerequisites = Array[StringName]([&"nr_polvo"])
+id = &"nr_lente"
+display_name = "Once mil días"
+description = "Despejá la vidriería de dos polillas y buscá la lente. En el Foco del Norte hay una montura vacía."

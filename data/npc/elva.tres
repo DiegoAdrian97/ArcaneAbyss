@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cumbres_eternas"
+dialogue = &"dlg_elva"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 5, "point": "nr_elva1"}, {"anim": "sit", "hour": 11, "point": "nr_elva2"}, {"anim": "work", "hour": 17, "point": "nr_elva1"}, {"anim": "idle", "hour": 23, "point": "nr_elva2"}])
+greetings = {1: ["Esta mañana cayó nieve roja dentro del cajón. Dormí con la llave en la boca."], "extra": [{"conditions": [{"type": "flag", "id": "nr_recibido", "value": true}], "lines": ["Los copos se aclararon de golpe. Dejé uno rojo en el cajón para que me crean."]}]}
+aspecto = {&"cara": &"mei", &"pelo": &"pelo_atras", &"barba": &"", &"color": &"blanco"}
+id = &"elva"
+display_name = "Elva la nivóloga"

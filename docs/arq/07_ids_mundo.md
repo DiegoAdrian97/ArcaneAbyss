@@ -824,3 +824,34 @@ Lugares en `Mundo.FIJOS`, bloque de 2 × 2 sectores, x 768…1280, z 768…1280.
 | `hj_aire` | interacción | Sala de Soplado | Aflojá el fuelle |
 | `hj_sauce` | zona | (-1360,672) | Tejar del Sauce · sauce_tejas |
 | `hj_teja` | interacción | Tejar del Sauce | Buscá al pollito |
+
+## Observatorio de la Nieve Roja
+
+| ID | Tipo | Lugar | Acción |
+|---|---|---|---|
+| `nr_cielo` | zona | (-588,-2852) | Observatorio de la Nieve Roja |
+| `nr_criba` | zona | (-720,-2908) | Criba del Oeste |
+| `nr_polvo0` | interacción | Criba del Oeste | Sacudí la criba |
+| `nr_aguja` | zona | (-472,-2856) | Aguja de Cobre |
+| `nr_polvo1` | interacción | Aguja de Cobre | Probá la aguja |
+| `nr_vidrio` | zona | (-420,-2980) | Vidriería Polar |
+| `nr_lente1` | interacción | Vidriería Polar | Retirá la lente |
+| `nr_foco` | zona | (-548,-2980) | Foco del Norte |
+| `nr_lente2` | interacción | Foco del Norte | Encajá la lente |
+| `nr_techo` | zona | (-292,-2908) | Techo del Mundo |
+| `nr_faro0` | interacción | Techo del Mundo | Leé el código |
+| `nr_nudo` | zona | (-568,-2732) | Nudo de Rescate |
+| `nr_soga1` | interacción | Nudo de Rescate | Desatá el cabo |
+| `nr_taza` | zona | (-420,-2732) | La Última Taza |
+| `nr_te0` | interacción | La Última Taza | Recogé la taza |
+| `nr_plazoleta` | zona | (-316,-2728) | Plaza de los Grados |
+| `nr_pozo` | zona | (-560,-2628) | Pozo de Luz |
+| `nr_te1` | interacción | Pozo de Luz | Llená la taza |
+| `nr_escala` | zona | (-456,-2628) | Escala Sorda |
+| `nr_eje` | zona | (-684,-2604) | Eje de la Noche |
+| `nr_faro2` | interacción | Eje de la Noche | Cerrá el obturador tres veces |
+| `elva` | vecino | `nr_elva1`, `nr_elva2` | `nr_polvo`, `charla_nr_elva` |
+| `sixto` | vecino | `nr_sixto1`, `nr_sixto2` | `nr_lente`, `charla_nr_sixto` |
+| `ilda` | vecino | `nr_ilda1`, `nr_ilda2` | `nr_faro`, `charla_nr_ilda` |
+| `edmundo` | vecino | `nr_edmundo1`, `nr_edmundo2` | `nr_soga`, `charla_nr_edmundo` |
+| `silvina` | vecino | `nr_silvina1`, `nr_silvina2` | `nr_te`, `charla_nr_silvina` |

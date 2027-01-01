@@ -30,7 +30,7 @@ const GENTE := {&"valle": ["taladro_miel", "zangano_ciego", "topillo_mecha", "ur
 		"culebra_duna", "cernicalo_espejo", "soplador_hueco", "cangrejo_anfora", "diapason_eco", "basilisco_cuarzo",
 		"avispa_aljibe", "iguana_jarro", "lagarto_clepsidra", "mirlo_ocre", "escriba_duna", "jerbo_balde", "fenec_teja", "hiena_escombro",
 		"suricata_nivel", "saltamontes_escuadra", "tero_estaca", "cardon_maceta"],
-	&"cumbres_eternas": ["quebrantahielo", "acechador_hielo", "guardian_hielo", "espectro_hielo", "hechicero_hielo", "cabra_cornisa", "liebre_sorda", "buho_nival",
+	&"cumbres_eternas": ["topo_imantado", "ibis_declinacion", "polilla_objetivo", "pez_halo", "quebrantahielo", "acechador_hielo", "guardian_hielo", "espectro_hielo", "hechicero_hielo", "cabra_cornisa", "liebre_sorda", "buho_nival",
 		"mula_canto", "ariete_escarabajo", "gato_tornillo", "quirquincho_canon", "gallo_diana",
 		"anemometro_brincon", "rana_de_frasco", "tero_pluviometro", "oveja_cumulo", "globo_sonda", "topo_sinfin", "saltamontes_esqui"],
 	&"pantano_almas": ["jaulero", "sanguijuela_reina", "garza_hueso", "campanero_ahogado", "polilla_mortaja", "momio_turba", "cavaturba",
@@ -114,7 +114,24 @@ static func ficha(lugar: Dictionary) -> String:
 func nombre(base := "") -> String:
 	return titulo(p, base)
 
+const NOMBRES_NR := {
+	"nr_cielo": "Observatorio de la Nieve Roja",
+	"nr_criba": "Criba del Oeste",
+	"nr_aguja": "Aguja de Cobre",
+	"nr_vidrio": "Vidriería Polar",
+	"nr_foco": "Foco del Norte",
+	"nr_techo": "Techo del Mundo",
+	"nr_nudo": "Nudo de Rescate",
+	"nr_taza": "La Última Taza",
+	"nr_plazoleta": "Plaza de los Grados",
+	"nr_pozo": "Pozo de Luz",
+	"nr_escala": "Escala Sorda",
+	"nr_eje": "Eje de la Noche",
+}
+
 static func titulo(lugar: Dictionary, base := "") -> String:
+	if NOMBRES_NR.has(lugar.t):
+		return NOMBRES_NR[lugar.t]
 	if lugar.t == "jefe":
 		return "Dominio de " + (Database.get_def(&"enemy", StringName(JEFES[lugar.j])) as EnemyDefinition).display_name
 	return "%s %s" % [base if base != "" else String(TITULOS.get(lugar.t, "Lugar")), DE[absi(hash([lugar.x, lugar.z])) % DE.size()]]
@@ -20601,3 +20618,188 @@ func hj_sauce() -> void:
 	brillo(0, -3, 2.5, 2, 8)
 	marca("hj_teja", "hj_teja", "herramientas", "Buscá al pollito", 2, -3, "Doce huellas. Una sube a la rama.", _barro_hj(2,-3))
 	zona_mision("hj_sauce", "Tejar del Sauce", 17)
+
+## Nieve roja: sobre la cimentación de mampostería gira el marco del objetivo.
+func _objetivo_nr(dx: float, dz: float, radio: float, alto: float, rumbo: float) -> void:
+	var n := Node3D.new()
+	var r := radio
+	var base := _cota(dx,dz)
+	var bajo := base
+	for i in 8:
+		var borde := Vector2.RIGHT.rotated(TAU*i/8)*r
+		var c := _cota(dx+borde.x,dz+borde.y)
+		base = maxf(base,c)
+		bajo = minf(bajo,c)
+	var fondo := base-bajo+0.35
+	n.add_child(kit.cylinder(r,r,alto+fondo,"piedra_rustica",Vector3.DOWN*fondo,16),true)
+	n.add_child(kit.solid(Vector3(1.76*r,alto+fondo,1.76*r),Vector3.DOWN*fondo),true)
+	for i in 3:
+		n.add_child(kit.cylinder(r+0.14,r+0.14,0.16,"hierro",Vector3.UP*(alto*i/2),16),true)
+	for lado: float in [-1,1]:
+		n.add_child(kit.box(Vector3(0.22,r,0.36),"hierro",Vector3(lado*r*0.56,alto,0)),true)
+	for i in 12:
+		var a := TAU*i/12
+		var aro := kit.box(Vector3(r*0.34,0.15,0.42),"madera_viga")
+		aro.rotation.z = a
+		aro.position = Vector3(-sin(a)*r*0.56,alto+r*(1+0.56*cos(a)),0)
+		n.add_child(aro,true)
+	var lente := kit.cylinder(r*0.51,r*0.51,0.16,"obsidiana",Vector3.ZERO,20)
+	lente.rotation.x = PI/2
+	lente.position = Vector3(0,alto+r,-0.08)
+	n.add_child(lente,true)
+	_nivel_sn(n,dx,dz,base,rumbo)
+	brillo(dx,dz,base+alto+r-_cota(dx,dz),1.4,5,Color("f13e43"))
+
+func _caseta_nr(dx: float, dz: float, rumbo: float) -> void:
+	var piso := _tablado_sn(dx,dz,5.6,4.6,rumbo)
+	var n := Node3D.new()
+	for s: float in [-1,1]:
+		n.add_child(kit.box(Vector3(0.23,2.8,4),"madera_viga",Vector3(s*2.38,0,0)),true)
+		n.add_child(kit.solid(Vector3(0.23,2.8,4),Vector3(s*2.38,0,0)),true)
+		for i in 3:
+			n.add_child(kit.box(Vector3(0.32,2.8,0.24),"hierro",Vector3(s*2.38,0,i*1.88-1.88)),true)
+	n.add_child(kit.box(Vector3(5,2.8,0.21),"tabla",Vector3(0,0,-1.89)),true)
+	n.add_child(kit.solid(Vector3(5,2.8,0.21),Vector3(0,0,-1.89)),true)
+	n.add_child(kit.box(Vector3(5.5,0.32,4.48),"piedra_rustica",Vector3.UP*2.8),true)
+	n.add_child(kit.solid(Vector3(5.5,0.32,4.48),Vector3.UP*2.8),true)
+	for i in 5:
+		n.add_child(kit.box(Vector3(0.12,0.41+i*0.14,0.12),"hierro",Vector3(i*0.44-0.88,3.12,0)),true)
+	_nivel_sn(n,dx,dz,piso,rumbo)
+
+func nr_cielo() -> void:
+	giro = 0.0
+	_objetivo_nr(0,-11,4.0,7.0,0)
+	_caseta_nr(-12,-6,1.1)
+	_caseta_nr(-12,6,1.95)
+	_caseta_nr(12,-6,-1.1)
+	_caseta_nr(12,6,-1.95)
+	_punto("nr_elva1",-7,-5)
+	_punto("nr_elva2",-4,1)
+	_vecino("elva",-7,-5)
+	_punto("nr_sixto1",7,-5)
+	_punto("nr_sixto2",5,-1)
+	_vecino("sixto",7,-5)
+	_punto("nr_ilda1",0,-4)
+	_punto("nr_ilda2",3,-4)
+	_vecino("ilda",0,-4)
+	_punto("nr_edmundo1",-7,6)
+	_punto("nr_edmundo2",-3,7)
+	_vecino("edmundo",-7,6)
+	_punto("nr_silvina1",7,6)
+	_punto("nr_silvina2",4,3)
+	_vecino("silvina",7,6)
+	inscripcion("letrero",3,0,"Observatorio de la Nieve Roja","El cielo se observa de a dos. Quien mira por el tubo no ve venir la tormenta.")
+	zona_mision("nr_cielo","Observatorio de la Nieve Roja",22)
+
+func nr_criba() -> void:
+	giro = 0.8
+	_caseta_nr(-6,-6,0.45)
+	_objetivo_nr(6,-6,1.5,2,-0.61)
+	manada("nr_topo_imantado",["topo_imantado"],2,-6,5,2.9)
+	manada("nr_liebre_brujula",["liebre_brujula"],3,7,6,2.9)
+	marca("nr_polvo0","nr_polvo0","herramientas","Sacudí la criba",0,-2,"El polvo gira incluso a cubierto.")
+	inscripcion("letrero",3,0,"Criba del Oeste","Devolvé el tamiz limpio antes de que hiele.")
+	zona_mision("nr_criba","Criba del Oeste",17)
+
+func nr_aguja() -> void:
+	giro = -1.1
+	_objetivo_nr(-6,-6,2.3,5,0.9)
+	_objetivo_nr(6,-6,1.5,3,-0.61)
+	manada("nr_ibis_declinacion",["ibis_declinacion"],2,-5,6,2.9)
+	manada("nr_caracol_azimut",["caracol_azimut"],3,6,5,2.9)
+	marca("nr_polvo1","nr_polvo1","herramientas","Probá la aguja",0,-2,"Las virutas señalan el norte.")
+	cofre(premio(3),-2,0)
+	inscripcion("letrero",3,0,"Aguja de Cobre","Quitate los anillos antes de tocar la punta.")
+	zona_mision("nr_aguja","Aguja de Cobre",17)
+
+func nr_vidrio() -> void:
+	giro = 0.15
+	_caseta_nr(-6,-6,0.45)
+	_caseta_nr(7,-5,-0.83)
+	manada("nr_polilla_objetivo",["polilla_objetivo"],2,-4,7,2.9)
+	manada("nr_mantis_bisel",["mantis_bisel"],3,7,4,2.9)
+	marca("nr_lente1","nr_lente1","herramientas","Retirá la lente",0,-2,"El vidrio conserva el calor del taller.")
+	inscripcion("letrero",3,0,"Vidriería Polar","Cada lente se entrega envuelta en lana.")
+	zona_mision("nr_vidrio","Vidriería Polar",17)
+
+func nr_foco() -> void:
+	giro = 2.35
+	_objetivo_nr(-6,-6,2.3,3,0.9)
+	_objetivo_nr(6,-6,1.5,2,-0.61)
+	manada("nr_pez_halo",["pez_halo"],2,-7,8,2.9)
+	manada("nr_milano_fotometro",["milano_fotometro"],3,6,7,2.9)
+	marca("nr_lente2","nr_lente2","herramientas","Encajá la lente",0,-2,"La luz dibuja una ventana en la nieve.")
+	inscripcion("letrero",3,0,"Foco del Norte","Prohibido apuntar al refugio.")
+	zona_mision("nr_foco","Foco del Norte",17)
+
+func nr_techo() -> void:
+	giro = -0.72
+	_objetivo_nr(0,-9,2.1,4,0)
+	_caseta_nr(7,-5,-0.83)
+	manada("nr_ciervo_cenit",["ciervo_cenit"],2,-6,4,2.9)
+	manada("nr_cabra_orbita",["cabra_orbita"],3,7,6,2.9)
+	marca("nr_faro0","nr_faro0","herramientas","Leé el código",0,-2,"Tres pulsos largos para confirmar la recepción.")
+	cofre(premio(3),-2,0)
+	inscripcion("letrero",3,0,"Techo del Mundo","Tres largos para dar por recibido.")
+	zona_mision("nr_techo","Techo del Mundo",17)
+
+func nr_nudo() -> void:
+	giro = 1.45
+	_caseta_nr(-6,-6,0.45)
+	_caseta_nr(7,-5,-0.83)
+	manada("nr_tejedora_cota",["tejedora_cota"],3,-5,5,2.9)
+	manada("nr_escorpion_mensura",["escorpion_mensura"],3,6,5,2.9)
+	marca("nr_soga1","nr_soga1","herramientas","Desatá el cabo",0,-2,"El poste deja de vibrar.")
+	inscripcion("letrero",3,0,"Nudo de Rescate","Una persona por cuerda.")
+	zona_mision("nr_nudo","Nudo de Rescate",17)
+
+func nr_taza() -> void:
+	giro = 2.9
+	_caseta_nr(-6,-6,0.45)
+	_objetivo_nr(6,-6,1.5,2,-0.61)
+	manada("nr_marmota_tetera",["marmota_tetera"],2,-4,6,2.9)
+	manada("nr_erizo_termico",["erizo_termico"],3,7,4,2.9)
+	marca("nr_te0","nr_te0","herramientas","Recogé la taza",0,-2,"En el fondo hay un mapa diminuto.")
+	inscripcion("letrero",3,0,"La Última Taza","Si no hay té, dejá agua.")
+	zona_mision("nr_taza","La Última Taza",17)
+
+func nr_plazoleta() -> void:
+	giro = -2.3
+	_objetivo_nr(-6,-6,2.3,3,0.9)
+	_objetivo_nr(0,-9,2.1,4,0)
+	_objetivo_nr(6,-6,1.5,3,-0.61)
+	manada("nr_medusa_polar",["medusa_polar"],2,-7,7,2.9)
+	manada("nr_gallo_minutero",["gallo_minutero"],3,6,7,2.9)
+	cofre(premio(3),-2,0)
+	inscripcion("letrero",3,0,"Plaza de los Grados","El norte se mide dos veces.")
+	zona_mision("nr_plazoleta","Plaza de los Grados",17)
+
+func nr_pozo() -> void:
+	giro = 0.4
+	_objetivo_nr(0,-9,2.1,2,0)
+	_caseta_nr(7,-5,-0.83)
+	manada("nr_sierpe_diafragma",["sierpe_diafragma"],2,-6,8,2.9)
+	marca("nr_te1","nr_te1","herramientas","Llená la taza",0,-2,"El calor revela un camino de tinta.")
+	inscripcion("letrero",3,0,"Pozo de Luz","No bebas el reflejo.")
+	zona_mision("nr_pozo","Pozo de Luz",17)
+
+func nr_escala() -> void:
+	giro = -1.72
+	_caseta_nr(-6,-6,0.45)
+	_objetivo_nr(6,-6,1.5,2,-0.61)
+	manada("nr_lobo_paralaje",["lobo_paralaje"],3,-5,4,2.9)
+	cofre(premio(3),-2,0)
+	inscripcion("letrero",3,0,"Escala Sorda","Cada muesca vale un invierno.")
+	zona_mision("nr_escala","Escala Sorda",17)
+
+func nr_eje() -> void:
+	giro = 1.1
+	_objetivo_nr(-6,-6,2.3,6,0.9)
+	_objetivo_nr(0,-9,2.1,4,0)
+	_objetivo_nr(6,-6,1.5,3,-0.61)
+	manada("nr_centinela_meridiano",["centinela_meridiano"],2,-4,5,2.9)
+	manada("nr_custodio_ocaso",["custodio_ocaso"],3,7,4,2.9)
+	marca("nr_faro2","nr_faro2","herramientas","Cerrá el obturador tres veces",0,-2,"Una luz distante se apaga.")
+	cofre(premio(3),-2,0)
+	inscripcion("letrero",3,0,"Eje de la Noche","Al cerrar, contá hasta tres.")
+	zona_mision("nr_eje","Eje de la Noche",17)

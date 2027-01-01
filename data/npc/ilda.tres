@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cumbres_eternas"
+dialogue = &"dlg_ilda"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 7, "point": "nr_ilda1"}, {"anim": "sit", "hour": 13, "point": "nr_ilda2"}, {"anim": "work", "hour": 19, "point": "nr_ilda1"}, {"anim": "idle", "hour": 23, "point": "nr_ilda2"}])
+greetings = {1: ["Un destello pedía víveres. Dos, un médico. Hace tres noches que cuento miles."], "extra": [{"conditions": [{"type": "flag", "id": "nr_recibido", "value": true}], "lines": ["Anoche vi las estrellas por primera vez desde que murió mi hermana."]}]}
+aspecto = {&"cara": &"mei", &"pelo": &"pelo_atras", &"barba": &"", &"color": &"caoba"}
+id = &"ilda"
+display_name = "Ilda la guardiana"

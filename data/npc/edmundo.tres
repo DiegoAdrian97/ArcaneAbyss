@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cumbres_eternas"
+dialogue = &"dlg_edmundo"
+scene_path = "res://assets/models/chars/aldeano.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 8, "point": "nr_edmundo1"}, {"anim": "sit", "hour": 14, "point": "nr_edmundo2"}, {"anim": "work", "hour": 20, "point": "nr_edmundo1"}, {"anim": "idle", "hour": 23, "point": "nr_edmundo2"}])
+greetings = {1: ["Mi cuerda de rescate se sacude aunque no haya viento."], "extra": [{"conditions": [{"type": "flag", "id": "nr_recibido", "value": true}], "lines": ["Sin los reflejos rojos puedo distinguir una mano de una pata desde acá."]}]}
+aspecto = {&"cara": &"bruno", &"pelo": &"pelo_atras", &"barba": &"barba_bigote", &"color": &"caoba"}
+id = &"edmundo"
+display_name = "Edmundo el soguero"

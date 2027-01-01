@@ -279,7 +279,8 @@ func test_costra_negra() -> void:
 func _hallados(s: Node, barrio: String) -> Dictionary:
 	var found := {}
 	var sectors: Dictionary[Vector2i, bool] = {}
-	var barrios := {"junco": ["hj_greda", "hj_pozo", "hj_horno", "hj_nido", "hj_junco", "hj_azul", "hj_semilla", "hj_silbo", "hj_hilo", "hj_luz", "hj_fuelle", "hj_sauce"],
+	var barrios := {"cenit": ["nr_cielo", "nr_criba", "nr_aguja", "nr_vidrio", "nr_foco", "nr_techo", "nr_nudo", "nr_taza", "nr_plazoleta", "nr_pozo", "nr_escala", "nr_eje"],
+		"junco": ["hj_greda", "hj_pozo", "hj_horno", "hj_nido", "hj_junco", "hj_azul", "hj_semilla", "hj_silbo", "hj_hilo", "hj_luz", "hj_fuelle", "hj_sauce"],
 		"nubes": ["ln_anil", "ln_pinzas", "ln_plancha", "ln_lana", "ln_lavadero", "ln_manga", "ln_sal", "ln_hielo", "ln_vaho", "ln_hilo", "ln_mantel", "ln_rayo"],
 		"violines": ["lv_veta", "lv_torno", "lv_foso", "lv_barniz", "lv_cantera", "lv_dedal", "lv_arce", "lv_sierra", "lv_tiza", "lv_prensa", "lv_caja", "lv_puente"],
 		"faro": ["fb_oido", "fb_boyas", "fb_varadero", "fb_socorro", "fb_faro", "fb_coral", "fb_cabos", "fb_carta", "fb_luz", "fb_tono", "fb_vela", "fb_timon"],
@@ -1150,3 +1151,32 @@ func test_hitos_del_mapa() -> void:
 	for kind: String in ["ciudad", "fortaleza"]:
 		var icon := RegionMap._icons.get(kind) as Texture2D
 		ok(icon != null and icon.get_width() == 15, kind + ": textura")
+
+func test_observatorio_nr() -> void:
+	RegionMap._load_landmarks()
+	eq(RegionMap._landmarks.get("nr_cielo", {}).get("kind", ""), "observatorio", "símbolo del observatorio")
+	var found := {}
+	for x in [-640, -384]:
+		for z in [-2944, -2688]:
+			var sector := _armar(x, z)
+			_dentro(sector, found)
+			sector.free()
+	for p: Dictionary in Mundo.FIJOS:
+		if String(p.t).begins_with("nr_"):
+			ok(found.has(StringName(p.t)), "fuera de Observatorio: %s" % p.t)
+	var maniobras := {}
+	for id: StringName in [&"topo_imantado", &"liebre_brujula", &"ibis_declinacion", &"caracol_azimut", &"polilla_objetivo", &"mantis_bisel", &"pez_halo", &"milano_fotometro", &"ciervo_cenit", &"cabra_orbita", &"tejedora_cota", &"escorpion_mensura", &"marmota_tetera", &"erizo_termico", &"medusa_polar", &"gallo_minutero", &"sierpe_diafragma", &"lobo_paralaje", &"centinela_meridiano", &"custodio_ocaso"]:
+		ok(found.has(id), "falta la criatura %s" % id)
+		var ficha := Database.get_def(&"enemy", id) as EnemyDefinition
+		eq(ficha.scene_path, "res://assets/models/chars/%s.tscn" % id, "escena propia")
+		var modelo := (load(ficha.scene_path) as PackedScene).instantiate()
+		modelo.call("armar")
+		var anim := modelo.get_node(^"AnimationPlayer") as AnimationPlayer
+		for clip in ["walk", "run", "attack_a", "attack_b"]:
+			ok(anim.has_animation(clip), "%s: falta %s" % [id, clip])
+		modelo.free()
+		for ataque: Dictionary in ficha.attacks:
+			eq(ataque.shape, &"cenit", "habilidad propia")
+			maniobras[str(ataque.id)] = true
+	eq(maniobras.size(), 40, "planes de ataque distintos")
+	_vecinos_y_misiones(found, ["elva", "sixto", "ilda", "edmundo", "silvina"], ["nr_polvo", "nr_lente", "nr_faro", "nr_soga", "nr_te"])

@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/cenit/astros.gd" id="1"]
+
+[node name="tejedora_cota" type="Node3D"]
+script = ExtResource("1")
+especie = &"tejedora_cota"
+altura = 0.38
+pulso = 1.218
+paso = [["iz",Vector3(34,0,0),0.0,1],["de",Vector3(34,0,0),0.5,1],["pecho",Vector3(8,-25,12),0.25,1]]
+poses = [{"pecho": Vector3(-8,25,-12), "iz": Vector3(34,0,0)}, {"pecho": Vector3(14.4,-45.0,21.6), "iz": Vector3(-34,0,0)}, {"iz": Vector3(0,0,-34), "de": Vector3(0,0,34), "pecho": Vector3(-25,12,8)}, {"iz": Vector3(0,34,8), "de": Vector3(0,-34,-8), "pecho": Vector3(25,-12,-8)}]
+partes = Array[Dictionary]([
+{"padre":"pecho","pos":Vector3(0,0,0),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.34, 0.49],"mat":"pelo"},
+{"padre":"testa","pos":Vector3(0,0.14,-0.34),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.235, 0.39],"mat":"pelo"},
+{"padre":"testa","pos":Vector3(0,0.15,-0.555),"rot":Vector3(90,0,0),"forma":"toro","tam":[0.09, 0.136],"mat":"ocre"},
+{"padre":"testa","pos":Vector3(0,0.15,-0.57),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.085],"mat":"rojo"},
+{"padre":"iz","pos":Vector3(-0.23,-0.171,-0.36),"rot":Vector3(0,0,-9),"forma":"capsula","tam":[0.066, 0.35340000000000005],"mat":"tizne"},
+{"padre":"iz","pos":Vector3(-0.29,-0.32,-0.4),"rot":Vector3(0,0,0),"forma":"caja","tam":[0.15, 0.11, 0.23],"mat":"ocre"},
+{"padre":"iz","pos":Vector3(-0.23,-0.171,-0.12),"rot":Vector3(0,0,-9),"forma":"capsula","tam":[0.066, 0.35340000000000005],"mat":"tizne"},
+{"padre":"iz","pos":Vector3(-0.29,-0.32,-0.16),"rot":Vector3(0,0,0),"forma":"caja","tam":[0.15, 0.11, 0.23],"mat":"ocre"},
+{"padre":"iz","pos":Vector3(-0.23,-0.171,0.12),"rot":Vector3(0,0,-9),"forma":"capsula","tam":[0.066, 0.35340000000000005],"mat":"tizne"},
+{"padre":"iz","pos":Vector3(-0.29,-0.32,0.08),"rot":Vector3(0,0,0),"forma":"caja","tam":[0.15, 0.11, 0.23],"mat":"ocre"},
+{"padre":"iz","pos":Vector3(-0.23,-0.171,0.36),"rot":Vector3(0,0,-9),"forma":"capsula","tam":[0.066, 0.35340000000000005],"mat":"tizne"},
+{"padre":"iz","pos":Vector3(-0.29,-0.32,0.32),"rot":Vector3(0,0,0),"forma":"caja","tam":[0.15, 0.11, 0.23],"mat":"ocre"},
+{"padre":"pecho","pos":Vector3(-0.29,0.1,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"pecho","pos":Vector3(-0.29,0.038,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"pecho","pos":Vector3(-0.29,-0.024,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"iz","pos":Vector3(-0.36,0.06,-0.23),"rot":Vector3(0,0,30),"forma":"caja","tam":[0.42, 0.045, 0.045],"mat":"esmalte"},
+{"padre":"iz","pos":Vector3(-0.36,0.06,-0.06),"rot":Vector3(0,0,12),"forma":"caja","tam":[0.42, 0.045, 0.045],"mat":"esmalte"},
+{"padre":"iz","pos":Vector3(-0.36,0.06,0.11),"rot":Vector3(0,0,-6),"forma":"caja","tam":[0.42, 0.045, 0.045],"mat":"esmalte"},
+{"padre":"iz","pos":Vector3(-0.36,0.06,0.28),"rot":Vector3(0,0,-24),"forma":"caja","tam":[0.42, 0.045, 0.045],"mat":"esmalte"},
+{"padre":"de","pos":Vector3(0.23,-0.171,-0.36),"rot":Vector3(0,0,9),"forma":"capsula","tam":[0.066, 0.35340000000000005],"mat":"tizne"},
+{"padre":"de","pos":Vector3(0.29,-0.32,-0.4),"rot":Vector3(0,0,0),"forma":"caja","tam":[0.15, 0.11, 0.23],"mat":"ocre"},
+{"padre":"de","pos":Vector3(0.23,-0.171,-0.12),"rot":Vector3(0,0,9),"forma":"capsula","tam":[0.066, 0.35340000000000005],"mat":"tizne"},
+{"padre":"de","pos":Vector3(0.29,-0.32,-0.16),"rot":Vector3(0,0,0),"forma":"caja","tam":[0.15, 0.11, 0.23],"mat":"ocre"},
+{"padre":"de","pos":Vector3(0.23,-0.171,0.12),"rot":Vector3(0,0,9),"forma":"capsula","tam":[0.066, 0.35340000000000005],"mat":"tizne"},
+{"padre":"de","pos":Vector3(0.29,-0.32,0.08),"rot":Vector3(0,0,0),"forma":"caja","tam":[0.15, 0.11, 0.23],"mat":"ocre"},
+{"padre":"de","pos":Vector3(0.23,-0.171,0.36),"rot":Vector3(0,0,9),"forma":"capsula","tam":[0.066, 0.35340000000000005],"mat":"tizne"},
+{"padre":"de","pos":Vector3(0.29,-0.32,0.32),"rot":Vector3(0,0,0),"forma":"caja","tam":[0.15, 0.11, 0.23],"mat":"ocre"},
+{"padre":"pecho","pos":Vector3(0.29,0.1,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"pecho","pos":Vector3(0.29,0.038,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"pecho","pos":Vector3(0.29,-0.024,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"de","pos":Vector3(0.36,0.06,-0.23),"rot":Vector3(0,0,-30),"forma":"caja","tam":[0.42, 0.045, 0.045],"mat":"esmalte"},
+{"padre":"de","pos":Vector3(0.36,0.06,-0.06),"rot":Vector3(0,0,-12),"forma":"caja","tam":[0.42, 0.045, 0.045],"mat":"esmalte"},
+{"padre":"de","pos":Vector3(0.36,0.06,0.11),"rot":Vector3(0,0,6),"forma":"caja","tam":[0.42, 0.045, 0.045],"mat":"esmalte"},
+{"padre":"de","pos":Vector3(0.36,0.06,0.28),"rot":Vector3(0,0,24),"forma":"caja","tam":[0.42, 0.045, 0.045],"mat":"esmalte"}
+])

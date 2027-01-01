@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/cenit/astros.gd" id="1"]
+
+[node name="caracol_azimut" type="Node3D"]
+script = ExtResource("1")
+especie = &"caracol_azimut"
+altura = 0.34
+pulso = 1.839
+paso = [["iz",Vector3(0,0,7),0.0,1],["de",Vector3(0,0,7),0.5,1],["cola",Vector3(0,32,16),0.25,1]]
+poses = [{"cola": Vector3(0,-32,-16), "iz": Vector3(7,0,0)}, {"cola": Vector3(0.0,57.6,28.8), "iz": Vector3(-7,0,0)}, {"iz": Vector3(0,0,-7), "de": Vector3(0,0,7), "cola": Vector3(32,16,0)}, {"iz": Vector3(0,7,0), "de": Vector3(0,-7,0), "cola": Vector3(-32,-16,0)}]
+partes = Array[Dictionary]([
+{"padre":"pecho","pos":Vector3(0,0,0),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.34, 0.49],"mat":"alambre"},
+{"padre":"testa","pos":Vector3(0,0.14,-0.34),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.235, 0.39],"mat":"alambre"},
+{"padre":"testa","pos":Vector3(0,0.15,-0.555),"rot":Vector3(90,0,0),"forma":"toro","tam":[0.09, 0.136],"mat":"ocre"},
+{"padre":"testa","pos":Vector3(0,0.15,-0.57),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.085],"mat":"rojo"},
+{"padre":"pecho","pos":Vector3(-0.29,0.1,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"pecho","pos":Vector3(-0.29,0.038,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"pecho","pos":Vector3(-0.29,-0.024,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"cola","pos":Vector3(-0.0,0.32,0.13),"rot":Vector3(0,0,90),"forma":"toro","tam":[0.33, 0.41],"mat":"ocre"},
+{"padre":"cola","pos":Vector3(-0.08,0.32,0.13),"rot":Vector3(0,0,90),"forma":"toro","tam":[0.25, 0.32999999999999996],"mat":"ocre"},
+{"padre":"cola","pos":Vector3(-0.16,0.32,0.13),"rot":Vector3(0,0,90),"forma":"toro","tam":[0.17, 0.24999999999999997],"mat":"ocre"},
+{"padre":"cola","pos":Vector3(-0.24,0.32,0.13),"rot":Vector3(0,0,90),"forma":"toro","tam":[0.09000000000000002, 0.16999999999999998],"mat":"ocre"},
+{"padre":"pecho","pos":Vector3(0.29,0.1,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"pecho","pos":Vector3(0.29,0.038,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"pecho","pos":Vector3(0.29,-0.024,0.11),"rot":Vector3(0,0,0),"forma":"esfera","tam":[0.044],"mat":"azul"},
+{"padre":"cola","pos":Vector3(0.0,0.32,0.13),"rot":Vector3(0,0,90),"forma":"toro","tam":[0.33, 0.41],"mat":"ocre"},
+{"padre":"cola","pos":Vector3(0.08,0.32,0.13),"rot":Vector3(0,0,90),"forma":"toro","tam":[0.25, 0.32999999999999996],"mat":"ocre"},
+{"padre":"cola","pos":Vector3(0.16,0.32,0.13),"rot":Vector3(0,0,90),"forma":"toro","tam":[0.17, 0.24999999999999997],"mat":"ocre"},
+{"padre":"cola","pos":Vector3(0.24,0.32,0.13),"rot":Vector3(0,0,90),"forma":"toro","tam":[0.09000000000000002, 0.16999999999999998],"mat":"ocre"}
+])

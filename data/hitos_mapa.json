@@ -5,7 +5,8 @@
     "cf_fuerte": "fortaleza",
     "ce_corona": "fortaleza",
     "pu_palacio": "fortaleza",
-    "rp_indiviso": "fortaleza"
+    "rp_indiviso": "fortaleza",
+    "nr_cielo": "observatorio"
   },
   "ciudad": [
     ".......#.......",
@@ -40,5 +41,22 @@
     ".#wwwg###gwww#.",
     "#ggggg###ggggg#",
     "###############"
+  ],
+  "observatorio": [
+    "..........###..",
+    ".........#ww##.",
+    "........#gwwg#.",
+    ".......#gggg#..",
+    "......#gggg#...",
+    ".....#gwwg#....",
+    "....#ggwg#.....",
+    "...#gggg#......",
+    "..#gw###.......",
+    "...##gg#.......",
+    "....#ggg#......",
+    "...#gw#wg#.....",
+    "..#gg###gg#....",
+    ".###.....###...",
+    "..............."
   ]
 }

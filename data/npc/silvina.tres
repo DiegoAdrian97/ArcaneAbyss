@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/core/defs/npc_definition.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+region = &"cumbres_eternas"
+dialogue = &"dlg_silvina"
+scene_path = "res://assets/models/chars/aldeana.tscn"
+routine = Array[Dictionary]([{"anim": "work", "hour": 9, "point": "nr_silvina1"}, {"anim": "sit", "hour": 15, "point": "nr_silvina2"}, {"anim": "work", "hour": 21, "point": "nr_silvina1"}, {"anim": "idle", "hour": 23, "point": "nr_silvina2"}])
+greetings = {1: ["Mi padre dejó una taza puesta para el primer viajero que cruzara el paso."], "extra": [{"conditions": [{"type": "flag", "id": "nr_recibido", "value": true}], "lines": ["El té volvió a tener color de té. Ya puedo distinguirlo del caldo."]}]}
+aspecto = {&"cara": &"mei", &"pelo": &"pelo_atras", &"barba": &"", &"color": &"castano"}
+id = &"silvina"
+display_name = "Silvina la cocinera"
