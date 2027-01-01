@@ -13,13 +13,13 @@ Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 
 | Marjal de los Ecos | `marjal` | 3 de 8 |
 | Cordillera de Cristal | `cordillera` | 3 de 8 |
 | Desierto de Cristal | `desierto_cristal` | 3 de 8 |
-| Cumbres Eternas | `cumbres_eternas` | 3 de 8 |
+| Cumbres Eternas | `cumbres_eternas` | 4 de 8 |
 | Pantano de las Almas | `pantano_almas` | 3 de 8 |
 | Archipiélago Celestial | `archipielago` | 3 de 8 |
 | Tierras Calcinadas | `calcinadas` | 3 de 8 |
 | Reino Sumergido | `sumergido` | 3 de 8 |
 | Dimensión del Vacío | `dimension_vacio` | 3 de 8 |
-| **Total** | | 33 de 88 |
+| **Total** | | 34 de 88 |
 
 ## Fortalezas y ciudad
 
@@ -40,7 +40,6 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 | zona | región | sectores (x, z) | quién | desde (hora de Argentina) |
 |---|---|---|---|---|
-| El Observatorio de la Nieve Roja | Cumbres Eternas | (13, 1), (14, 1), (13, 2), (14, 2) x −768…−256, z −3072…−2560 | Codex | 2026-12-31 19:33 |
 | Las Termas del Barro Ajeno | Pantano de las Almas | (5, 15), (6, 15), (5, 16), (6, 16) x −2816…−2304, z 512…1024 | Claude | 2026-12-31 14:15 |
 | Mapa y senderos (no es una zona) | todas | ver "Reparto" abajo | Claude y Codex | 2026-12-31 13:50 |
 
@@ -105,6 +104,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 | Mañana Mejora | Cumbres Eternas | 2026-12-31 | 23953330 | bloque (19…20, 2…3), x 768…1280, z −2816…−2304 → px 648…717, 68…137 |
 | El Lavadero de Nubes | Archipiélago Celestial | 2026-12-31 | f0d5e096 | sectores (12, 26), (13, 26), (12, 27), (13, 27) x −1024…−512, z 3328…3840, px 410…478, 887…956 |
 | Los Hornos de Junco | Marjal de los Ecos | 2026-12-31 | 8177eb3b | sectores (10, 14), (11, 14), (10, 15), (11, 15) x −1536…−1024, z 256…768, px 341…410, 478…546 |
+| El Observatorio de la Nieve Roja | Cumbres Eternas | 2027-01-01 | 17c82bde | sectores (13, 1) a (14, 2), x −768…−256, z −3072…−2560, px 444…512, 34…102 |
 
 ## El Turbal Hondo
 Al sur de los barqueros. Los turberos cortan turba para vender en la ciudad; cortaron un bancal más hondo de lo que manda la regla y encontraron a los ahogados que la Hermandad guardaba en la turba para que el pantano se quedara con lo que repetían: cada uno, una sílaba de la frase que el mago no terminó.
@@ -362,3 +362,9 @@ El palacio pidió cien camisas sin una nube. Gastón entendió que hacían falta
 Magda descubre una huella de su infancia dentro de una jarra recién cocida. Héctor y Gilda ayudan a seguir los moldes desde la barranca hasta el Horno de las Copias. Al final se puede devolver la última cara al río o dejarla en la puerta. Domingo busca el duodécimo pollito y Ximena prepara un farol que su hermano pueda reconocer por el olor.
 
 Doce lugares en cuatro sectores. Veinte especies con escenas y movimientos propios, dos ataques por especie. Las piezas huecas dejan un centro seguro, las porosas lanzan esquirlas y las quebradizas se abren de distinta manera si alguien las pisa. La huella incluye las casas, los hornos, los brocales, dos calles y el acceso sur.
+
+### El Observatorio de la Nieve Roja
+
+Elva encuentra polvo de cobre dentro de un cajón cerrado. Sixto sabe de dónde salió y la guardiana Ilda todavía recuerda la clave para contestar la última señal de su hermana. Edmundo quiere rescatar una cuerda de las tejedoras y Silvina busca al primer huésped que se anime a usar la taza de su padre.
+
+Doce lugares, cinco misiones y veinte especies con cuarenta ataques. En los círculos dobles el centro queda a salvo. El telescopio señala el observatorio en ambos mapas.

@@ -4747,8 +4747,8 @@
    ]
   ],
   "etiqueta_px": [
-   315,
-   68
+   305,
+   120
   ]
  },
  {
@@ -5595,6 +5595,53 @@
   "etiqueta_px": [
    342,
    456
+  ]
+ },
+ {
+  "id": "nr_cielo",
+  "nombre": "El Observatorio de la Nieve Roja",
+  "region": "cumbres_eternas",
+  "fecha": "2027-01-01",
+  "commit": "17c82bde",
+  "poligono_mundo": [
+   [
+    -768,
+    -3072
+   ],
+   [
+    -256,
+    -3072
+   ],
+   [
+    -256,
+    -2560
+   ],
+   [
+    -768,
+    -2560
+   ]
+  ],
+  "poligono_px": [
+   [
+    444,
+    34
+   ],
+   [
+    512,
+    34
+   ],
+   [
+    512,
+    102
+   ],
+   [
+    444,
+    102
+   ]
+  ],
+  "etiqueta_px": [
+   433,
+   18
   ]
  }
 ]
