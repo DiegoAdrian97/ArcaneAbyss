@@ -205,6 +205,35 @@ func _scale() -> float:
 func _to_px(world_xz: Vector2) -> Vector2:
 	return size / 2.0 + (world_xz - center) * _scale()
 
+## Convierte una posición del mapa en coordenadas del mundo.
+func _to_world(pixel: Vector2) -> Vector2:
+	return center + (pixel - size / 2.0) / _scale()
+
+
+## Devuelve las coordenadas del mundo bajo el mouse.
+func teleport_target() -> Vector2:
+	if not is_visible_in_tree():
+		return Vector2.INF
+
+	if not _dungeon.is_empty():
+		return Vector2.INF
+
+	var mouse := get_local_mouse_position()
+
+	if not Rect2(Vector2.ZERO, size).has_point(mouse):
+		return Vector2.INF
+
+	if _scale() <= 0.0:
+		return Vector2.INF
+
+	var target := _to_world(mouse)
+
+	if not LAND.has_point(target):
+		return Vector2.INF
+
+	return target
+
+	
 func _process(_delta: float) -> void:
 	queue_redraw() # el aro respira
 

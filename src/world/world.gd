@@ -284,6 +284,50 @@ func beside(pos: Vector3) -> Vector3:
 	var blind := pos + Vector3(0, 0.1, 1.5)
 	return Vector3(blind.x, maxf(blind.y, ground_y(blind) + 0.1), blind.z)
 
+## Teletransporte libre desde el mapa del mundo.
+func teleport_to_map(target: Vector2) -> bool:
+	if not is_instance_valid(player):
+		return false
+
+	if not is_instance_valid(continent):
+		return false
+
+	if not target.is_finite():
+		return false
+
+	if Expedition.active():
+		return false
+
+	var destination := Vector3(
+		target.x,
+		0.0,
+		target.y
+	)
+
+	var terrain_y := ground_y(destination)
+
+	if not is_finite(terrain_y):
+		return false
+
+	destination.y = terrain_y + 1.0
+
+	UiManager.close()
+
+	player.velocity = Vector3.ZERO
+
+	player.place(
+		Transform3D(
+			player.global_basis,
+			destination
+		)
+	)
+
+	continent.arrive(player.global_position)
+
+	player.reset_physics_interpolation()
+
+	return true
+
 ## Viaje rápido a un santuario activo.
 func travel(shrine_uid: StringName) -> bool:
 	if GameSession.in_combat:

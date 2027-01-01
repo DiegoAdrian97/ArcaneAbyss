@@ -119,6 +119,7 @@ func _fill() -> void:
 	hint("Rueda  + −", "Acercar")
 	hint("Arrastrar  ←↑↓→", "Mover")
 	hint("C", "Centrar")
+	hint("Ctrl + Shift + T", "Teletransportar")
 
 func _first_focus() -> Control:
 	return _map
@@ -126,3 +127,39 @@ func _first_focus() -> Control:
 func _travel(id: StringName) -> void:
 	if not World.current.travel(id):
 		U.fail("No se puede viajar ahora.")
+
+func _input(event: InputEvent) -> void:
+	if UiManager.current != &"mapa":
+		return
+
+	if not is_instance_valid(_map):
+		return
+
+	var key := event as InputEventKey
+
+	if key == null:
+		return
+
+	if not key.pressed or key.echo:
+		return
+
+	if key.keycode != KEY_T:
+		return
+
+	if not key.ctrl_pressed or not key.shift_pressed:
+		return
+
+	get_viewport().set_input_as_handled()
+
+	var target := _map.teleport_target()
+
+	if not target.is_finite():
+		U.fail("Destino no válido.")
+		return
+
+	var world := World.current
+
+	if not is_instance_valid(world):
+		return
+
+	world.teleport_to_map.call_deferred(target)
