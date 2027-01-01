@@ -45,6 +45,7 @@ var _snow: GPUParticles3D
 var _ash: GPUParticles3D
 var _motes: GPUParticles3D
 var _leaves: GPUParticles3D
+var _map_visibility: Dictionary = {}
 var _wet := 0.0
 var _whispers := 0.0
 var _shadow_base := 70.0
@@ -307,7 +308,7 @@ func _update(delta: float) -> void:
 	var dusk := 1.0 - smoothstep(0.02, 0.45, absf(elev))
 	var night := 1.0 - smoothstep(-0.16, 0.05, elev)
 	var moon_dir := Vector3(-cos(sun_angle) * 0.6, maxf(0.45, -sin(sun_angle) * 0.8), -0.5).normalized()
-	var cloud := clampf(region.nubes + _w[0], 0.0, 1.0)
+	var cloud := 0.0 if baking else clampf(region.nubes + _w[0], 0.0, 1.0)
 	_roof_clock -= delta
 	if _roof_clock <= 0.0:
 		_roof_clock = 0.25
@@ -345,7 +346,7 @@ func _update(delta: float) -> void:
 	var horizon := base_horizon.lerp(region.horizonte_ocaso, dusk * 0.9)
 	var middle := base_horizon.lerp(zenith, 0.45).lerp(region.medio_ocaso, dusk * 0.85)
 	var opposite := base_horizon.lerp(Color(0.33, 0.34, 0.52), dusk * 0.8)
-	var overcast := clampf(1.0 - _w[3], 0.0, 1.0)
+	var overcast := 0.0 if baking else clampf(1.0 - _w[3], 0.0, 1.0)
 	_overcast = overcast
 	var grey := Color(0.3, 0.32, 0.36) * lerpf(0.22, 1.0, day)
 	zenith = zenith.lerp(grey * 0.8, overcast * 0.75)
@@ -376,7 +377,7 @@ func _update(delta: float) -> void:
 	var fill := 1.0 if indoor else lerpf(1.7, 1.0, smoothstep(0.1, 0.45, elev))
 	var energy := region.ambiente_energia * fill * lerpf(1.0, 1.2, overcast)
 	env.ambient_light_color = ambient.lerp(ROOF_AMBIENT, _roof)
-	env.ambient_light_energy = lerpf(energy, maxf(energy, 1.0), _roof) + _flash * 1.2
+	env.ambient_light_energy = lerpf(energy, maxf(energy, 1.0), _roof) + (0.0 if baking else _flash * 1.2)
 	var fog := region.niebla_color
 	if not indoor:
 		fog = region.niebla_color * lerpf(0.3, 1.0, day)
@@ -411,7 +412,7 @@ func _update(delta: float) -> void:
 		var distance := clampf(float(SettingsService.get_value(&"video", &"view_distance")), 240.0, 600.0)
 		if cam and cam.far != distance:
 			cam.far = distance
-		_niebla_exterior(distance, alto, fog)
+		_niebla_exterior(distance, alto, fog, light_hour)
 	# Thin air at noon, thicker shafts when the sun is low.
 	env.volumetric_fog_density = region.volumetrica * _w[2] * (1.0 if indoor else lerpf(1.0, 0.45, smoothstep(0.2, 0.6, elev)))
 	env.volumetric_fog_albedo = region.volumetrica_albedo
@@ -434,19 +435,19 @@ func _update(delta: float) -> void:
 	# Weather, surfaces, particles
 	var target_wet := maxf(region.humedad, _w[7])
 	_wet = move_toward(_wet, target_wet, delta * (0.12 if target_wet > _wet else 0.009))
-	var outdoor := 0.0 if indoor else 1.0
+	var outdoor := 0.0 if baking or indoor else 1.0
 	var wind := maxf(region.viento + _w[8], 0.05)
 	var seconds := Time.get_ticks_msec() * 0.001
 	var gust := smoothstep(-0.85, 0.85, sin(seconds * 0.43) + sin(seconds * 0.91) * 0.36)
 	var breeze := Vector2.from_angle(0.53 + 0.23 * sin(seconds * 0.094))
-	RenderingServer.global_shader_parameter_set(&"g_humedad", _wet)
+	RenderingServer.global_shader_parameter_set(&"g_humedad", 0.0 if baking else _wet)
 	var phase := Estacion.fase(date, light_hour)
 	# En invierno la nieve se junta en pasto, copas y techos; bajo techo no.
 	var winter := Estacion.peso(phase, 3) * 0.55 * outdoor * (1.0 - _roof) * (1.0 - region.ceniza)
 	RenderingServer.global_shader_parameter_set(&"g_nieve", clampf(maxf(region.nieve, winter) + minf(_w[5], WEATHER[clima][5]) * outdoor * 0.4, 0.0, 1.0))
 	RenderingServer.global_shader_parameter_set(&"g_ceniza", clampf(region.ceniza + _w[6] * outdoor * 0.45, 0.0, 1.0))
 	RenderingServer.global_shader_parameter_set(&"g_musgo", region.musgo)
-	RenderingServer.global_shader_parameter_set(&"g_viento", Vector4(breeze.x, breeze.y, wind, gust * wind))
+	RenderingServer.global_shader_parameter_set(&"g_viento", Vector4(1, 0, 0, 0) if baking else Vector4(breeze.x, breeze.y, wind, gust * wind))
 	RenderingServer.global_shader_parameter_set(&"g_tiempo_dia", light_hour)
 	_wind = breeze * wind * (0.6 + gust * 0.8)
 	RenderingServer.global_shader_parameter_set(&"g_color_region", Color(region.color_region, 1.0 if indoor else phase))
@@ -462,7 +463,7 @@ func _update(delta: float) -> void:
 	_drive(_snow, _w[5] * outdoor, center + Vector3(0, 6, 0))
 	_drive(_ash, maxf(_w[6], region.ceniza_aire * (1.0 - _roof)) * outdoor, center + Vector3(0, 4, 0))
 	_season_leaves(season)
-	_leaves.visible = not indoor and altitude < 16.0 and region_id in [&"valle", &"ciudad", &"marjal"] and _w[5] < 0.3 and season != 3
+	_leaves.visible = not baking and not indoor and altitude < 16.0 and region_id in [&"valle", &"ciudad", &"marjal"] and _w[5] < 0.3 and season != 3
 	if _leaves.visible:
 		var drift := Vector3(breeze.x, 0, breeze.y)
 		var pm := _leaves.process_material as ParticleProcessMaterial
@@ -474,7 +475,7 @@ func _update(delta: float) -> void:
 		_drive(_leaves, amount, center - drift * 6.0 + Vector3.UP * 4.5)
 	else:
 		_leaves.emitting = false
-	_drive(_motes, region.motas * (1.0 - _w[4] * outdoor), center + Vector3(0, 0.5, 0))
+	_drive(_motes, 0.0 if baking else region.motas * (1.0 - _w[4] * outdoor), center + Vector3(0, 0.5, 0))
 	var player := _player()
 	var player_pos := Vector3(0, -1000, 0)
 	if player != null:
@@ -484,13 +485,26 @@ func _update(delta: float) -> void:
 	RenderingServer.global_shader_parameter_set(&"g_jugador_pos", player_pos)
 
 	RenderingServer.global_shader_parameter_set(&"g_niebla", Color(env.fog_light_color, _w[4] * outdoor))
-	_update_lightning(delta, outdoor)
+	# Conservar el pronóstico y su transición. Ocultar también las partículas
+	# ya emitidas y los relámpagos que estaban activos al iniciar la captura.
+	_map_weather_mask(baking)
+	if baking:
+		env.fog_density = 0.0
+		env.fog_height_density = 0.0
+		env.volumetric_fog_density = 0.0
+		_sky_mat.set_shader_parameter(&"niebla_alto", 0.0)
+		_flash = move_toward(_flash, 0.0, delta * 3.5)
+		_flash_light.visible = false
+		_flash_light.light_energy = 0.0
+		_sky_mat.set_shader_parameter(&"destello", 0.0)
+	else:
+		_update_lightning(delta, outdoor)
 	_update_post(delta, player)
 
 
 ## Niebla por distancia que llega al 100 % antes del corte de la cámara, y el mismo color en el cielo
 ## (cielo.gdshader) y en los jirones de la malla lejana (lejos.gdshader).
-func _niebla_exterior(corte: float, alto: float, color: Color) -> void:
+func _niebla_exterior(corte: float, alto: float, color: Color, light_hour: float) -> void:
 	var fin := lerpf(corte*0.93,98.0,_whispers)
 	var dawn := smoothstep(4.0, 6.0, light_hour) * (1.0 - smoothstep(6.5, 9.5, light_hour))
 	var densidad := region.niebla_densidad * _w[1] * (1.0 + dawn * (0.22 + 0.3 * _wet) * (1.0 - alto))
@@ -574,6 +588,17 @@ func _covered(from: Vector3) -> bool:
 
 static func _ray(space: PhysicsDirectSpaceState3D, from: Vector3, offset: Vector3, skip: Array[RID]) -> Dictionary:
 	return space.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + offset, 1, skip))
+
+
+func _map_weather_mask(baking: bool) -> void:
+	if baking and _map_visibility.is_empty():
+		for particles: GPUParticles3D in [_rain, _snow, _ash, _motes]:
+			_map_visibility[particles] = particles.visible
+			particles.hide()
+	elif not baking and not _map_visibility.is_empty():
+		for particles: GPUParticles3D in _map_visibility:
+			particles.visible = _map_visibility[particles]
+		_map_visibility.clear()
 
 
 func _update_lightning(delta: float, outdoor: float) -> void:
