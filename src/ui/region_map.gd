@@ -65,6 +65,7 @@ var _tween: Tween
 var _used: Array[Rect2] = []
 var _aloft := false
 var _satellite := false
+var _map_detail := preload("res://src/ui/map_tiles.gd").new()
 
 func _init() -> void:
 	name = "lienzo"
@@ -286,6 +287,8 @@ func _draw() -> void:
 	for sheet: Array in _sheets:
 		var area: Rect2 = sheet[1]
 		draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false, Color.WHITE if (_aloft or _satellite) else Color(0.8, 0.8, 0.8))
+	if _satellite:
+		_map_detail.paint(self, LAND, center, s)
 	if _dungeon.is_empty() and not _aloft and zoom < 0.25:
 		# Debajo de misiones y compañeros, incluso al alejar hasta ver el continente.
 		var side := clampf(22.0 + s * 8.0, 22.0, 34.0)
