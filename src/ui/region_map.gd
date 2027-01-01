@@ -10,6 +10,8 @@ const UiMap := preload("res://src/ui/mapa.gd")
 const SPAN := 512.0
 ## The whole world (tools/mundo/mundo.py): x, z, width, height.
 const LAND := Rect2(MundoData.X0, MundoData.Z0, MundoData.LADO, MundoData.LADO)
+const SATELLITE_PATH := "res://assets/maps/continente/mapa.png"
+const USE_SATELLITE := true
 const FAR := 0.0625 ## zoom with all of it in view
 const Lugares := preload("res://src/world/mundo/lugares.gd")
 
@@ -62,6 +64,7 @@ var _press := Vector2.INF
 var _tween: Tween
 var _used: Array[Rect2] = []
 var _aloft := false
+var _satellite := false
 
 func _init() -> void:
 	name = "lienzo"
@@ -79,15 +82,27 @@ func _ready() -> void:
 	_dungeon = root.call(&"layout_map") if root and root.has_method(&"layout_map") else {}
 	_places = UiMap.places(root)
 	_aloft = GameSession.world.region == &"abismo"
-	if _dungeon.is_empty():
-		if not _aloft: # el Abismo flota arriba de otra tierra: se mira solo
-			_load_landmarks()
-			_sheet("continente", LAND)
-		for def in Continent.built():
-			if (def.id == &"abismo") != _aloft:
-				continue
-			_sheet(def.id, Rect2(def.origin.x - def.half, def.origin.z - def.half, def.half * 2.0, def.half * 2.0))
+	_load_background()
 	refresh()
+
+
+func _load_background() -> void:
+	if not _dungeon.is_empty():
+		return
+	if not _aloft:
+		_load_landmarks()
+		if USE_SATELLITE and ResourceLoader.exists(SATELLITE_PATH, "Texture2D"):
+			var aerial := load(SATELLITE_PATH) as Texture2D
+			if aerial != null and aerial.get_width() > 0 and aerial.get_width() == aerial.get_height():
+				# Usar la misma transformación que los hitos, sin cubrirla con el mapa anterior.
+				_sheets.append([aerial, LAND])
+				_satellite = true
+				return
+		_sheet("continente", LAND)
+	for def in Continent.built():
+		if (def.id == &"abismo") != _aloft:
+			continue
+		_sheet(def.id, Rect2(def.origin.x - def.half, def.origin.z - def.half, def.half * 2.0, def.half * 2.0))
 
 func _sheet(id: String, area: Rect2) -> void:
 	var path := "res://assets/regions/%s/%s.png" % [id, "mapa" if id in ["continente", "abismo"] else "mapa_borde"] # con la silueta fundida
@@ -270,7 +285,7 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), UiKit.OBSIDIAN)
 	for sheet: Array in _sheets:
 		var area: Rect2 = sheet[1]
-		draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false, Color.WHITE if _aloft else Color(0.8, 0.8, 0.8))
+		draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false, Color.WHITE if (_aloft or _satellite) else Color(0.8, 0.8, 0.8))
 	if _dungeon.is_empty() and not _aloft and zoom < 0.25:
 		# Debajo de misiones y compañeros, incluso al alejar hasta ver el continente.
 		var side := clampf(22.0 + s * 8.0, 22.0, 34.0)
