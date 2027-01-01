@@ -515,13 +515,13 @@ func _input(event: InputEvent) -> void:
 
 	match event.keycode:
 
-		KEY_F9:
+		KEY_F, KEY_F9:
 
 			get_viewport().set_input_as_handled()
 
 			_start_map_baker.call_deferred(false)
 
-		KEY_F10:
+		KEY_G, KEY_F10:
 
 			get_viewport().set_input_as_handled()
 

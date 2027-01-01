@@ -444,13 +444,16 @@ func _update(delta: float) -> void:
 	var phase := Estacion.fase(date, light_hour)
 	# En invierno la nieve se junta en pasto, copas y techos; bajo techo no.
 	var winter := Estacion.peso(phase, 3) * 0.55 * outdoor * (1.0 - _roof) * (1.0 - region.ceniza)
-	RenderingServer.global_shader_parameter_set(&"g_nieve", clampf(maxf(region.nieve, winter) + minf(_w[5], WEATHER[clima][5]) * outdoor * 0.4, 0.0, 1.0))
-	RenderingServer.global_shader_parameter_set(&"g_ceniza", clampf(region.ceniza + _w[6] * outdoor * 0.45, 0.0, 1.0))
-	RenderingServer.global_shader_parameter_set(&"g_musgo", region.musgo)
+	RenderingServer.global_shader_parameter_set(&"g_nieve", 0.0 if baking else clampf(maxf(region.nieve, winter) + minf(_w[5], WEATHER[clima][5]) * outdoor * 0.4, 0.0, 1.0))
+	RenderingServer.global_shader_parameter_set(&"g_ceniza", 0.0 if baking else clampf(region.ceniza + _w[6] * outdoor * 0.45, 0.0, 1.0))
+	RenderingServer.global_shader_parameter_set(&"g_musgo", 0.0 if baking else region.musgo)
 	RenderingServer.global_shader_parameter_set(&"g_viento", Vector4(1, 0, 0, 0) if baking else Vector4(breeze.x, breeze.y, wind, gust * wind))
 	RenderingServer.global_shader_parameter_set(&"g_tiempo_dia", light_hour)
 	_wind = breeze * wind * (0.6 + gust * 0.8)
-	RenderingServer.global_shader_parameter_set(&"g_color_region", Color(region.color_region, 1.0 if indoor else phase))
+	# El bioma de la cámara del jugador no debe teñir el continente entero.
+	# Gris lineal 0.5 para el uniforme source_color y fase de verano constante.
+	var tint := Color(0.5, 0.5, 0.5, 1.0).linear_to_srgb() if baking else Color(region.color_region, 1.0 if indoor else phase)
+	RenderingServer.global_shader_parameter_set(&"g_color_region", tint)
 	_announce_season()
 	var center := cam.global_position if cam != null else global_position
 	var forward := -cam.global_basis.z if cam != null else Vector3.FORWARD
