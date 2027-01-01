@@ -298,6 +298,13 @@ const VOICES := {"devorador": "arcanista", "guardia": "inquisidor", "capitan": "
 
 func sound_id(kind: String) -> String:
 	var base := String(def.id).get_slice("_", 0)
+	if not def.attacks.is_empty() and def.attacks[0].get("shape") == &"cenit":
+		match base:
+			"ciervo", "cabra", "centinela": base = "guardian"
+			"medusa", "sierpe", "pez": base = "espectro"
+			"lobo", "topo", "liebre", "mantis", "milano": base = "acechador"
+			"custodio": pass
+			_: base = "hechicero"
 	base = VOICES.get(base, base)
 	return "%s_%s" % [base, kind]
 

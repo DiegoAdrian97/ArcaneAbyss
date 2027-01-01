@@ -20,4 +20,4 @@ sight_range = 18.0
 attack_range = 3.6
 elite_allowed = true
 loot_table = &"arq_hechicero"
-attacks = Array[Dictionary]([{"id": &"nr_testarazo", "shape": &"cenit", "kind": &"melee", "anim": &"attack_a", "range": 2.8, "windup": 0.51, "recover": 0.81, "cooldown": 2.8, "damage_mult": 0.54, "element": &"fisico", "knockback": 2}, {"id": &"nr_satelite", "shape": &"cenit", "kind": &"area", "anim": &"attack_b", "range": 9.5, "windup": 0.93, "recover": 1.49, "cooldown": 8.0, "damage_mult": 0.73, "element": &"hielo", "knockback": 2}])
+attacks = Array[Dictionary]([{"id": &"nr_testarazo", "shape": &"cenit", "kind": &"melee", "anim": &"attack_a", "range": 2.8, "windup": 0.51, "recover": 0.81, "cooldown": 2.8, "damage_mult": 0.54, "element": &"hielo", "knockback": 2}, {"id": &"nr_satelite", "shape": &"cenit", "kind": &"area", "anim": &"attack_b", "range": 9.5, "windup": 0.93, "recover": 1.49, "cooldown": 8.0, "damage_mult": 0.73, "element": &"hielo", "knockback": 2}])

@@ -72,10 +72,11 @@ func _observar(p: Vector3) -> void:
 			_eco(p,0.64)
 		&"nr_cornada":
 			for b in [-1,1]:
-				_arco(m,l*b,1.55,1.8,3,0.24)
+				_arco(p,l*b,1.55,1.8,3,0.24)
+			_polo(p,0.74,0.46)
 		&"nr_corona":
-			_arco(o,f,2.6,TAU,10,0.42)
-			_polo(o,1.2,0.92)
+			_arco(p,f,2.6,TAU,10,0.42)
+			_polo(p,1.2,0.92)
 		&"nr_testarazo":
 			_polo(p,1.4,0.26)
 			_rayo(p,f)
@@ -123,10 +124,10 @@ func _observar(p: Vector3) -> void:
 			_rayo(p,-f)
 		&"nr_iris":
 			_arco(p,-l,1.1,PI,4,0.26)
-			_arco(p,l,1.1,PI,4,0.54)
+			_arco(p,l,0.62,PI,4,0.54)
 		&"nr_muda":
 			for i in 5:
-				_polo(o.lerp(p,i*0.25),1.64,0.22+i*0.18,true)
+				_polo(o.lerp(p,i*0.25),1.64,0.22+i*0.18,i<4)
 		&"nr_mordida":
 			for b in [-1,1]:
 				_polo(p+f*b,1.15,0.3)
@@ -155,7 +156,9 @@ func _arco(p: Vector3, eje: Vector3, r: float, apertura: float, cantidad: int, d
 		_polo(p+eje.rotated(Vector3.UP,apertura*(float(i)/pasos-0.5))*r,0.79,demora)
 
 func _eco(p: Vector3, demora: float) -> void:
-	autor.create_tween().tween_interval(demora).finished.connect(_repetir.bind(p))
+	var reloj := autor.create_tween()
+	reloj.tween_interval(demora)
+	reloj.tween_callback(_repetir.bind(p))
 
 func _repetir(p: Vector3) -> void:
 	if not autor.is_dead():
@@ -166,7 +169,9 @@ func _repetir(p: Vector3) -> void:
 
 func _rayo(p: Vector3, dir: Vector3) -> void:
 	Telegraph.spawn(autor,&"line",p,dir,5.4,0.23,Color("c2edff"),0.35,true)
-	autor.create_tween().tween_interval(0.35).finished.connect(_disparo.bind(p,dir))
+	var reloj := autor.create_tween()
+	reloj.tween_interval(0.35)
+	reloj.tween_callback(_disparo.bind(p,dir))
 
 func _disparo(p: Vector3, dir: Vector3) -> void:
 	if not autor.is_dead():
@@ -177,7 +182,9 @@ func _polo(p: Vector3, r: float, demora: float, hueco := false) -> void:
 	if hueco:
 		Telegraph.spawn(autor,&"circle",p,Vector3.FORWARD,centro,0,Color.WHITE,demora,true)
 	Telegraph.spawn(autor,&"circle",p,Vector3.FORWARD,r,0,Color("e94255"),demora,true)
-	autor.create_tween().tween_interval(demora).finished.connect(_pulso.bind(p,r,centro))
+	var reloj := autor.create_tween()
+	reloj.tween_interval(demora)
+	reloj.tween_callback(_pulso.bind(p,r,centro))
 
 func _pulso(p: Vector3, r: float, centro: float) -> void:
 	if autor.is_dead():
