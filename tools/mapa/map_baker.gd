@@ -16,7 +16,7 @@ const CAMERA_HEIGHT := 3000.0
 # Margen de carga alrededor de cada captura.
 const LOAD_MARGIN := 128.0
 
-const OUTPUT := "user://map_baker/sectores/"
+const OUTPUT := "user://map_baker/uniforme_v1/sectores/"
 
 var viewport: SubViewport
 var camera: Camera3D
@@ -108,6 +108,7 @@ func _configure_environment() -> void:
 
 	environment.glow_enabled = false
 
+	environment.tonemap_exposure = 1.0
 	environment.tonemap_mode = \
 		Environment.TONE_MAPPER_LINEAR
 
@@ -285,7 +286,22 @@ func capture_tile(x: int, z: int, test := false) -> Error:
 
 	var path := directory.path_join(tile_path(x, z).get_file())
 
-	return image.save_png(path)
+	# Una interrupción no debe dejar un PNG parcial con nombre definitivo.
+	var tmp := path + ".part.png"
+	error = image.save_png(tmp)
+	if error != OK:
+		return error
+	if not _valid_tile(tmp):
+		return ERR_FILE_CORRUPT
+	return DirAccess.rename_absolute(tmp, path)
+
+
+func _valid_tile(path: String) -> bool:
+	if not FileAccess.file_exists(path):
+		return false
+	var img := Image.new()
+	return img.load(path) == OK and img.get_size() == Vector2i(TILE_RESOLUTION, TILE_RESOLUTION)
+
 
 func begin_bake() -> bool:
 
@@ -362,7 +378,7 @@ func bake_all(skip_existing := true) -> void:
 
 			var path := tile_path(x, z)
 
-			if skip_existing and FileAccess.file_exists(path):
+			if skip_existing and _valid_tile(path):
 
 				completed += 1
 
@@ -375,6 +391,7 @@ func bake_all(skip_existing := true) -> void:
 
 				continue
 
+			print("Map Baker: iniciando ", path)
 			var result := await capture_tile(x, z)
 
 			if result != OK:
@@ -392,6 +409,13 @@ func bake_all(skip_existing := true) -> void:
 				return
 
 			completed += 1
+			# Dejar que Godot retire las instancias del sector antes de cargar el siguiente.
+			await get_tree().process_frame
+			if completed % 16 == 0:
+				print("Map Baker: fila %d, nodos %d, memoria estática %.1f MiB" % [
+					z, Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
+					Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0])
+				await get_tree().process_frame
 
 			print(
 				"Map Baker: %d/%d (%.1f%%)" % [
