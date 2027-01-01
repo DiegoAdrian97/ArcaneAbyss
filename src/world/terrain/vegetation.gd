@@ -347,6 +347,8 @@ func _add_species(m: Dictionary, list: PackedFloat32Array, species: String) -> v
 		boxes[cell] = packed[3]
 		near_mm[cell] = [_batch(holder, lods[0], packed, 0.0, cls[0], cls[4] and proxy == null),
 			_batch(holder, lods[1] if lods[1] != null else lods[0], packed, cls[0], cls[1], cls[4] and m["class"] != "medio" and proxy == null)]
+		# Una sola representación 3D por celda, también para rocas y acantilados.
+		near_mm[cell][1].set_meta(&"map_baker_middle", true)
 		if proxy != null:
 			var shade := _batch(holder, proxy, packed, 0.0, 48.0, true)
 			shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
