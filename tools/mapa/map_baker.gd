@@ -16,7 +16,7 @@ const CAMERA_HEIGHT := 3000.0
 # Margen de carga alrededor de cada captura.
 const LOAD_MARGIN := 128.0
 
-const OUTPUT := "res://assets/maps/sectores/"
+const OUTPUT := "user://map_baker/sectores/"
 
 var viewport: SubViewport
 var camera: Camera3D
@@ -303,7 +303,7 @@ func bake_test(x: int, z: int) -> void:
 
 		print(
 			"Captura guardada: ",
-			tile_path(x, z)
+			ProjectSettings.globalize_path(tile_path(x, z))
 		)
 
 	else:
