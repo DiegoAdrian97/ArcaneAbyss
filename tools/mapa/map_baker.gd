@@ -178,7 +178,6 @@ func capture_tile(x: int, z: int) -> Error:
 
 	# Ocultar personajes y efectos temporales.
 	_hide_dynamic_objects(continent)
-	_disable_visibility_limits(continent)
 
 	# Desactivar limites de visibilidad.
 	_disable_visibility_limits(continent)
@@ -275,18 +274,18 @@ func begin_bake() -> bool:
 
 
 func end_bake() -> void:
+	_restore_dynamic_objects()
+	_restore_visibility_limits()
 
 	World.stream = previous_stream
-	_restore_visibility_limits()
-	if is_instance_valid(continent):
 
+	if is_instance_valid(continent):
 		continent.map_baking = false
 
 		if is_instance_valid(continent.mundo):
 			continent.mundo.map_baking = false
-    _restore_dynamic_objects()
-	baking = false
 
+	baking = false
 
 func bake_test(x: int, z: int) -> void:
 

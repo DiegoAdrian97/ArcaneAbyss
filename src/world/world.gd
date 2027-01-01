@@ -10,10 +10,10 @@ const CLOSE_RANGE := 6.0
 const WAKE_DIST := 74.0 ## más cerca que esto se despiertan los dormidos a la vista
 const BEHIND_DIST := 45.0 ## a tu espalda y más lejos que esto tampoco se simulan (ya no dan sombra)
 const MAP_BAKER_ENABLED := true
+
 var continent: Continent
-const MAP_BAKER_SCRIPT = preload(
-	"res://tools/mapa/map_baker.gd"
-)
+
+const MAP_BAKER_PATH := "res://tools/mapa/map_baker.gd"
 
 var _map_baker: Node
 
@@ -454,16 +454,24 @@ static func spill(parent: Node, pos: Vector3, loot: Dictionary) -> Array[LootDro
 	return out
 
 
+
 func _get_map_baker() -> Node:
 
 	if not MAP_BAKER_ENABLED:
 		return null
+
 	if not is_instance_valid(continent):
 		return null
 
 	if not is_instance_valid(_map_baker):
 
-		_map_baker = MAP_BAKER_SCRIPT.new()
+		var script := load(MAP_BAKER_PATH) as Script
+
+		if script == null:
+			push_error("No se pudo cargar Map Baker.")
+			return null
+
+		_map_baker = script.new()
 
 		add_child(_map_baker)
 
