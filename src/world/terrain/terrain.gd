@@ -49,11 +49,11 @@ func build() -> void:
 				for x in range(0, n, level[0]):
 					if _holed(x, z, level[0], n):
 						continue
-					_piece(TerrainBaker.block(data, x * CHUNK, z * CHUNK, level[0] * CHUNK, level[1]), mat, x, z, level[0], level[2], 0.0)
+					_piece(TerrainBaker.block(data, x * CHUNK, z * CHUNK, level[0] * CHUNK, level[1]), mat, x, z, level[0], level[2])
 	_side = n
 	_mat = mat
 	for i in data.meshes.size():
-		_coarse.append(null if data.meshes[i] == null else _piece(data.meshes[i], mat, i % n, i / n, 1, 0.0, 0.0))
+		_coarse.append(null if data.meshes[i] == null else _piece(data.meshes[i], mat, i % n, i / n, 1, 0.0))
 	var tile := data.size - 1 if data.size <= 2 * TILE + 1 else TILE
 	for z in range(0, data.size - 1, tile):
 		for x in range(0, data.size - 1, tile):
@@ -89,6 +89,9 @@ func _solid(x: int, z: int, wide: int, deep: int) -> StaticBody3D:
 
 ## ¿Ese bloque pisa una zona hecha a mano? Entonces no va, y sus trozos se dibujan sueltos.
 func _holed(x: int, z: int, side: int, n: int) -> bool:
+	# En bordes parciales quedan activas las piezas menores.
+	if x + side > n or z + side > n:
+		return true
 	if data.holes.is_empty():
 		return false
 	for dz in side:
@@ -98,19 +101,21 @@ func _holed(x: int, z: int, side: int, n: int) -> bool:
 	return false
 
 
-func _piece(mesh: Mesh, mat: Material, x: int, z: int, side: int, begin: float, end: float) -> MeshInstance3D:
+func _piece(mesh: Mesh, mat: Material, x: int, z: int, side: int, begin: float, fine := false) -> MeshInstance3D:
 	var half := (data.size - 1) * 0.5
 	var mi := MeshInstance3D.new()
-	mi.name = "T%d_%d_%d%s" % [side, x, z, "b" if side == 1 and end > 0.0 else ""]
+	mi.name = "T%d_%d_%d%s" % [side, x, z, "b" if fine else ""]
 	mi.mesh = mesh
 	mi.material_override = mat
 	mi.position = Vector3((x + side * 0.5) * CHUNK - half, 0, (z + side * 0.5) * CHUNK - half)
 	mi.visibility_range_begin = begin
-	mi.visibility_range_end = end
 	if side > 1:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var up := side * 2
-	if up <= int(BLOCKS[0][0]) and not _holed(x / up * up, z / up * up, up, (data.size - 1) / CHUNK):
+	if fine:
+		# Usar una sola decisión de distancia para las dos mallas de 32 m.
+		mi.visibility_parent = NodePath("../T1_%d_%d" % [x, z])
+	elif up <= int(BLOCKS[0][0]) and not _holed(x / up * up, z / up * up, up, (data.size - 1) / CHUNK):
 		mi.visibility_parent = NodePath("../T%d_%d_%d" % [up, x / up * up, z / up * up])
 	add_child(mi)
 	return mi
@@ -181,7 +186,7 @@ func _serve() -> void:
 	_task = -1
 	for k in _cooking.size():
 		var i := _cooking[k]
-		_fine[i] = _piece(_cooked[k], _mat, i % _side, i / _side, 1, 0.0, NEAR)
+		_fine[i] = _piece(_cooked[k], _mat, i % _side, i / _side, 1, 0.0, true)
 		_coarse[i].visibility_range_begin = NEAR
 	_cooked.clear()
 
