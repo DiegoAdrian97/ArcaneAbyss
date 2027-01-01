@@ -10,6 +10,14 @@ const CLOSE_RANGE := 6.0
 const WAKE_DIST := 74.0 ## más cerca que esto se despiertan los dormidos a la vista
 const BEHIND_DIST := 45.0 ## a tu espalda y más lejos que esto tampoco se simulan (ya no dan sombra)
 
+var continent: Continent
+const MAP_BAKER_SCRIPT = preload(
+	"res://tools/mapa/map_baker.gd"
+)
+
+var _map_baker: Node
+
+
 static var current: World
 ## Las capturas lo apagan: precalentar todos los efectos no entra en la memoria de una máquina sin placa.
 static var warm := true
@@ -444,3 +452,74 @@ static func spill(parent: Node, pos: Vector3, loot: Dictionary) -> Array[LootDro
 		if int(res[id]) > 0:
 			out.append(LootDrop.spawn(into, pos, LootDrop.of_resource(id, int(res[id]))))
 	return out
+
+
+func _get_map_baker() -> Node:
+
+	if not OS.is_debug_build():
+		return null
+
+	if not is_instance_valid(continent):
+		return null
+
+	if not is_instance_valid(_map_baker):
+
+		_map_baker = MAP_BAKER_SCRIPT.new()
+
+		add_child(_map_baker)
+
+		_map_baker.setup(continent)
+
+	return _map_baker
+
+
+func _start_map_baker(full: bool) -> void:
+
+	var baker := _get_map_baker()
+
+	if baker == null:
+		return
+
+	if baker.baking:
+		return
+
+	if full:
+
+		await baker.bake_all(true)
+
+	else:
+
+		# Ciudad de las Agujas.
+		await baker.bake_test(8, 8)
+
+
+func _input(event: InputEvent) -> void:
+
+	if not OS.is_debug_build():
+		return
+
+	if not event is InputEventKey:
+		return
+
+	if not event.pressed or event.echo:
+		return
+
+	if not event.ctrl_pressed:
+		return
+
+	if not event.shift_pressed:
+		return
+
+	match event.keycode:
+
+		KEY_F9:
+
+			get_viewport().set_input_as_handled()
+
+			_start_map_baker.call_deferred(false)
+
+		KEY_F10:
+
+			get_viewport().set_input_as_handled()
+
+			_start_map_baker.call_deferred(true)
