@@ -295,8 +295,13 @@ func _update(delta: float) -> void:
 	_advance_hour(delta)
 	var cam := get_viewport().get_camera_3d()
 	var indoor := region.interior
-	var sun_angle := (hora - 6.0) / 12.0 * PI
-	var sun_dir := Vector3(cos(sun_angle), sin(sun_angle) * region.sol_alto, 0.42).normalized()
+	# La hora de la partida sigue avanzando. Solo se fija la luz del mundo compartido.
+	var world_node := World.current
+	var baking := is_instance_valid(world_node) and is_instance_valid(world_node.continent) \
+		and world_node.continent.map_baking and world_node.continent.is_ancestor_of(self)
+	var light_hour := 12.0 if baking else hora
+	var sun_angle := (light_hour - 6.0) / 12.0 * PI
+	var sun_dir := Vector3(cos(sun_angle), sin(sun_angle) * (1.0 if baking else region.sol_alto), 0.42).normalized()
 	var elev := sun_dir.y
 	var day := smoothstep(-0.05, 0.3, elev)
 	var dusk := 1.0 - smoothstep(0.02, 0.45, absf(elev))
@@ -317,10 +322,15 @@ func _update(delta: float) -> void:
 	var calendar := _world()
 	var date := int(calendar.get("day")) if calendar else 1
 	var season := Estacion.de(date)
-	var eclipse := (1.0 - smoothstep(0.15, 0.95, absf(hora - 12.0))) if date % 7 == 0 and not indoor else 0.0
+	var eclipse := (1.0 - smoothstep(0.15, 0.95, absf(hora - 12.0))) if not baking and date % 7 == 0 and not indoor else 0.0
 	var tone: Color = [Color("f3fff1"), Color("fff2dd"), Color("ffca92"), Color("c2dcff")][season]
 	sun_color = sun_color.lerp(tone, 0.16 * day)
 	sun_energy *= 1.0 - 0.91 * eclipse
+	if baking:
+		# Sin tinte estacional, eclipse ni atenuación solar por nubes.
+		sun_energy = 1.0
+		sun_color = Color.WHITE
+		moon_energy = 0.0
 	sun.directional_shadow_fade_start = SHADOW_FADE
 	moon.directional_shadow_fade_start = SHADOW_FADE
 	_sky_mat.set_shader_parameter(&"eclipse", eclipse)
@@ -430,14 +440,14 @@ func _update(delta: float) -> void:
 	var gust := smoothstep(-0.85, 0.85, sin(seconds * 0.43) + sin(seconds * 0.91) * 0.36)
 	var breeze := Vector2.from_angle(0.53 + 0.23 * sin(seconds * 0.094))
 	RenderingServer.global_shader_parameter_set(&"g_humedad", _wet)
-	var phase := Estacion.fase(date, hora)
+	var phase := Estacion.fase(date, light_hour)
 	# En invierno la nieve se junta en pasto, copas y techos; bajo techo no.
 	var winter := Estacion.peso(phase, 3) * 0.55 * outdoor * (1.0 - _roof) * (1.0 - region.ceniza)
 	RenderingServer.global_shader_parameter_set(&"g_nieve", clampf(maxf(region.nieve, winter) + minf(_w[5], WEATHER[clima][5]) * outdoor * 0.4, 0.0, 1.0))
 	RenderingServer.global_shader_parameter_set(&"g_ceniza", clampf(region.ceniza + _w[6] * outdoor * 0.45, 0.0, 1.0))
 	RenderingServer.global_shader_parameter_set(&"g_musgo", region.musgo)
 	RenderingServer.global_shader_parameter_set(&"g_viento", Vector4(breeze.x, breeze.y, wind, gust * wind))
-	RenderingServer.global_shader_parameter_set(&"g_tiempo_dia", hora)
+	RenderingServer.global_shader_parameter_set(&"g_tiempo_dia", light_hour)
 	_wind = breeze * wind * (0.6 + gust * 0.8)
 	RenderingServer.global_shader_parameter_set(&"g_color_region", Color(region.color_region, 1.0 if indoor else phase))
 	_announce_season()
@@ -482,7 +492,7 @@ func _update(delta: float) -> void:
 ## (cielo.gdshader) y en los jirones de la malla lejana (lejos.gdshader).
 func _niebla_exterior(corte: float, alto: float, color: Color) -> void:
 	var fin := lerpf(corte*0.93,98.0,_whispers)
-	var dawn := smoothstep(4.0, 6.0, hora) * (1.0 - smoothstep(6.5, 9.5, hora))
+	var dawn := smoothstep(4.0, 6.0, light_hour) * (1.0 - smoothstep(6.5, 9.5, light_hour))
 	var densidad := region.niebla_densidad * _w[1] * (1.0 + dawn * (0.22 + 0.3 * _wet) * (1.0 - alto))
 	# Desde el suelo: la curva que se parece a la exponencial de siempre a 200 m, sin pasarse a 50 m.
 	var suelo := maxf(_curva(densidad, minf(200.0, fin * 0.4), fin), _curva(densidad, minf(50.0, fin * 0.1), fin))
