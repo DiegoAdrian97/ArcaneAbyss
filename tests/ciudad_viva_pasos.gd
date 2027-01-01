@@ -35,8 +35,11 @@ func _run() -> void:
 			var w: Passerby = life._taken[id]
 			if w.arrived():
 				visited[id] = true
+		# Muestrear también durante la marcha, no sólo en la posición final.
 		if i % 30 == 0:
 			for w in life._walkers:
+				if w._speed > 0.0:
+					bad += _check_floor(w)
 				walked[w] = float(walked.get(w, 0.0)) + (w.global_position.distance_to(last[w]) if last.has(w) else 0.0)
 				last[w] = w.global_position
 	print("gente ", life._walkers.size(), ", corrillos ", life._groups.size(), ", locales visitados ", visited.size(), "/", life._shops.size(),
@@ -58,12 +61,7 @@ func _run() -> void:
 		bad += 1
 		print("FALLA caras repetidas o locales sin clientes: ", looks.size(), " ", visited.keys())
 	for w in life._walkers: # los pies en el piso, no en la malla de navegación
-		var from := w.global_position + Vector3.UP * 0.7
-		var hit := w.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 1.7, 1, [w.get_rid()]))
-		var feet: float = w.global_position.y + w._model.position.y
-		if w.is_physics_processing() and not hit.is_empty() and hit.collider is StaticBody3D and absf(feet - hit.position.y) > 0.12:
-			bad += 1
-			print("FALLA ", w.body, " a ", snappedf(feet - hit.position.y, 0.01), " m del piso")
+		bad += _check_floor(w)
 	# Adentro de una caja que tapa, el mundo de afuera desaparece: nadie puede estar parado en una.
 	var boxes := get_tree().root.find_children("*", "OccluderInstance3D", true, false).filter(func(o: Node) -> bool: return (o as OccluderInstance3D).occluder is BoxOccluder3D)
 	for spot: Node3D in get_tree().get_nodes_in_group(&"spots") + get_tree().get_nodes_in_group(&"npcs") + life.get_children():
@@ -99,3 +97,12 @@ func _reached(from: Vector3, to: Vector3) -> bool:
 	var out := NavigationPathQueryResult3D.new()
 	NavigationServer3D.query_path(ask, out)
 	return not out.path.is_empty() and out.path[-1].distance_to(to) < 0.5
+
+func _check_floor(w: Passerby) -> int:
+	var from := w.global_position + Vector3.UP * 0.7
+	var hit := w.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 1.7, 1, [w.get_rid()]))
+	var feet: float = w.global_position.y + w._model.position.y
+	if w.is_physics_processing() and not hit.is_empty() and hit.collider is StaticBody3D and absf(feet - hit.position.y) > 0.12:
+		print("FALLA ", w.body, " a ", snappedf(feet - hit.position.y, 0.01), " m del piso")
+		return 1
+	return 0

@@ -90,7 +90,10 @@ func _physics_process(delta: float) -> void:
 	var p := GameSession.player as Node3D
 	var gap := p.global_position - global_position if is_instance_valid(p) else Vector3.INF
 	_give_way(gap, delta)
+	_walk(delta, gap)
 	_stand(delta)
+
+func _walk(delta: float, gap: Vector3) -> void:
 	while not arrived() and (path[_step] - global_position).slide(Vector3.UP).length() < 0.22:
 		_step += 1
 	if arrived():
@@ -157,13 +160,15 @@ func _separation(dir: Vector3) -> Vector3:
 ## Los pies en el piso de verdad, sea adoquín, escalón o vereda.
 func _stand(delta: float) -> void:
 	_look_down -= delta
-	if _look_down <= 0.0:
-		_look_down = 0.12 if not arrived() else 0.6
+	if _speed > 0.0 or _look_down <= 0.0:
+		_look_down = 0.6
 		var ray := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 0.7, global_position + Vector3.DOWN * 1.0, 1, [get_rid()])
 		var hit := get_world_3d().direct_space_state.intersect_ray(ray)
 		if not hit.is_empty() and not hit.collider is CharacterBody3D and not hit.collider is AnimatableBody3D:
 			_drop = float(hit.position.y) - global_position.y
-	_model.position.y = move_toward(_model.position.y, _drop, delta * 1.5)
+	# Acompañar el escalón en el mismo paso y suavizar los últimos centímetros.
+	var offset := clampf(_model.position.y - _drop, -0.08, 0.08)
+	_model.position.y = _drop + move_toward(offset, 0.0, delta * 1.5)
 
 ## Cuánto le queda en el aire (para las pruebas).
 func hover() -> float:
