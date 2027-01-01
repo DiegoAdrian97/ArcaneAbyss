@@ -2,14 +2,50 @@
 Uso: python3 dibujar.py mapa-base.png mapa-rework.png"""
 import json, os, sys
 from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+
+sys.path.insert(
+    0,
+    str(ROOT / "tools/mundo")
+)
+
+from cartografia import dibujar_construcciones
 from PIL import Image, ImageDraw, ImageFont
 base, out_paths = sys.argv[1], sys.argv[2:]
 zonas = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "zonas.json"), encoding="utf-8"))
 im = Image.open(base).convert("RGB")
+
 W = 4
-big = im.resize((im.width * W, im.height * W), Image.LANCZOS)
+
+big = im.resize(
+    (im.width * W, im.height * W),
+    Image.LANCZOS
+)
+
+big = dibujar_construcciones(
+    big,
+    x0=-4096,
+    z0=-3328,
+    lado=8192
+)
+
 d = ImageDraw.Draw(big)
-font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 17 * W)
+font = None
+
+for font_path in [
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "C:/Windows/Fonts/arialbd.ttf",
+    "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
+]:
+    try:
+        font = ImageFont.truetype(font_path, 17 * W)
+        break
+    except OSError:
+        continue
+
+if font is None:
+    font = ImageFont.load_default(size=17 * W)
+
 for z in zonas:
     if not z.get("dibujar", True):
         continue

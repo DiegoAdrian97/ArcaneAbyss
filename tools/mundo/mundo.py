@@ -11,7 +11,7 @@ import subprocess
 import numpy as np
 from PIL import Image
 from scipy import ndimage
-
+from cartografia import dibujar_construcciones
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.abspath(os.path.join(AQUI, "../.."))
 OUT = os.path.join(AQUI, "out/mundo")
@@ -580,6 +580,14 @@ for r, (cx, cz, half) in MANO.items():
     vv = chico(velo * 255)[..., None] / 255
     base_[v] = base_[v] * (1 - vv) + chico(p) * vv
 mapa = Image.fromarray(np.clip(base_, 0, 255).astype(np.uint8))
+mapa = dibujar_construcciones(mapa)
+
+mapa.save(
+    os.path.join(
+        RAIZ,
+        "assets/regions/continente/mapa.png"
+    )
+)
 mapa.save(os.path.join(RAIZ, "assets/regions/continente/mapa.png"))
 print("alturas %.1f..%.1f" % (h.min(), h.max()), "agua %.1f%%" % (bajo_agua.mean() * 100), ">45°: %.1f%%" % ((pend > 45).mean() * 100))
 

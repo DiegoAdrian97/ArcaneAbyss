@@ -233,7 +233,7 @@ func teleport_target() -> Vector2:
 
 	return target
 
-	
+
 func _process(_delta: float) -> void:
 	queue_redraw() # el aro respira
 
@@ -271,7 +271,7 @@ func _draw() -> void:
 	for sheet: Array in _sheets:
 		var area: Rect2 = sheet[1]
 		draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false, Color.WHITE if _aloft else Color(0.8, 0.8, 0.8))
-	if _dungeon.is_empty() and not _aloft:
+	if _dungeon.is_empty() and not _aloft and zoom < 0.25:
 		# Debajo de misiones y compañeros, incluso al alejar hasta ver el continente.
 		var side := clampf(22.0 + s * 8.0, 22.0, 34.0)
 		for landmark: Dictionary in _landmarks.values():
