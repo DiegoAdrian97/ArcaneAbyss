@@ -11,7 +11,6 @@ const WAKE_DIST := 74.0 ## más cerca que esto se despiertan los dormidos a la v
 const BEHIND_DIST := 45.0 ## a tu espalda y más lejos que esto tampoco se simulan (ya no dan sombra)
 const MAP_BAKER_ENABLED := true
 
-var continent: Continent
 
 const MAP_BAKER_PATH := "res://tools/mapa/map_baker.gd"
 
