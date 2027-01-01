@@ -1,6 +1,7 @@
 """Dibuja mapa-rework.png: contorno rojo y nombre de cada zona de zonas.json sobre mapa-base.png.
 Uso: python3 dibujar.py mapa-base.png mapa-rework.png"""
 import json, os, sys
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 base, out_paths = sys.argv[1], sys.argv[2:]
 zonas = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "zonas.json"), encoding="utf-8"))
@@ -16,6 +17,30 @@ for z in zonas:
     d.line(pts + [pts[0], pts[1]], fill=(230, 20, 20), width=int(3.5 * W), joint="curve")
     lx, ly = z["etiqueta_px"]
     d.text((lx * W, ly * W), z["nombre"], font=font, fill=(235, 25, 25), stroke_width=2 * W, stroke_fill=(10, 10, 10), anchor="lm")
+
+# Los hitos usan los mismos símbolos y las mismas posiciones que el mapa del juego.
+root = Path(__file__).resolve().parents[2]
+hitos = json.loads((root / "data/hitos_mapa.json").read_text(encoding="utf-8"))
+fuente = (root / "src/world/mundo/mundo.gd").read_text(encoding="utf-8")
+pendientes = set(hitos["lugares"])
+for linea in fuente.split("const FIJOS:", 1)[1].split("\n]", 1)[0].splitlines():
+    if not any(f'"t": "{nombre}"' in linea for nombre in pendientes):
+        continue
+    lugar = json.JSONDecoder().raw_decode(linea.strip())[0]
+    tipo = hitos["lugares"][lugar["t"]]
+    pendientes.remove(lugar["t"])
+    x = (lugar["x"] + 4096) * im.width * W / 8192
+    y = (lugar["z"] + 3328) * im.height * W / 8192
+    colores = {"#": "#17151c", "w": "#fff6da", "g": "#ffab38" if tipo == "ciudad" else "#90bcd4"}
+    for fila, celdas in enumerate(hitos[tipo]):
+        for col, celda in enumerate(celdas):
+            if celda != ".":
+                a = round(x + (col - 7.5) * 2 * W)
+                b = round(y + (fila - 7.5) * 2 * W)
+                d.rectangle((a, b, a + 2 * W - 1, b + 2 * W - 1), fill=colores[celda])
+if pendientes:
+    raise ValueError(f"Faltan ubicaciones de hitos: {pendientes}")
+
 im = big.resize(im.size, Image.LANCZOS)
 for p in out_paths:
     im.save(p, optimize=True)

@@ -13,6 +13,28 @@ const LAND := Rect2(MundoData.X0, MundoData.Z0, MundoData.LADO, MundoData.LADO)
 const FAR := 0.0625 ## zoom with all of it in view
 const Lugares := preload("res://src/world/mundo/lugares.gd")
 
+static var _icons: Dictionary = {}
+static var _landmarks: Dictionary = {}
+
+static func _load_landmarks() -> void:
+	if not _icons.is_empty():
+		return
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/hitos_mapa.json"))
+	for p: Dictionary in Mundo.FIJOS:
+		if not data.lugares.has(p.t):
+			continue
+		var kind: String = data.lugares[p.t]
+		_landmarks[p.t] = {"pos": Vector2(p.x, p.z), "kind": kind}
+		if _icons.has(kind):
+			continue
+		var colors := {"#": Color("17151c"), "w": Color("fff6da"), "g": Color("ffab38" if kind == "ciudad" else "90bcd4")}
+		var pixels: Array = data[kind]
+		var icon := Image.create_empty(pixels.size(), pixels.size(), false, Image.FORMAT_RGBA8)
+		for y in pixels.size():
+			for x in pixels.size():
+				icon.set_pixel(x, y, colors.get(pixels[y][x], Color.TRANSPARENT))
+		_icons[kind] = ImageTexture.create_from_image(icon)
+
 var focus: StringName
 ## Line written over the bottom of the map (why there is no mark, "Terminada").
 var caption := "":
@@ -59,6 +81,7 @@ func _ready() -> void:
 	_aloft = GameSession.world.region == &"abismo"
 	if _dungeon.is_empty():
 		if not _aloft: # el Abismo flota arriba de otra tierra: se mira solo
+			_load_landmarks()
 			_sheet("continente", LAND)
 		for def in Continent.built():
 			if (def.id == &"abismo") != _aloft:
@@ -219,6 +242,15 @@ func _draw() -> void:
 	for sheet: Array in _sheets:
 		var area: Rect2 = sheet[1]
 		draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false, Color.WHITE if _aloft else Color(0.8, 0.8, 0.8))
+	if _dungeon.is_empty() and not _aloft:
+		# Debajo de misiones y compañeros, incluso al alejar hasta ver el continente.
+		var side := clampf(22.0 + s * 8.0, 22.0, 34.0)
+		for landmark: Dictionary in _landmarks.values():
+			var center_px := _to_px(landmark.pos)
+			var bounds := Rect2(center_px - Vector2.ONE * side * 0.5, Vector2.ONE * side)
+			if bounds.intersects(Rect2(Vector2.ZERO, size)):
+				draw_texture_rect(_icons[landmark.kind], bounds, false)
+				_occupy(center_px, side * 0.5)
 	if _sheets.is_empty() and _dungeon.is_empty():
 		_label(size / 2.0, 20.0, "Nadie dibujó este lugar.", UiKit.ASH, true)
 	for r: Dictionary in _dungeon.get("rooms", []):
@@ -262,7 +294,8 @@ func _draw() -> void:
 		for p: Dictionary in Mundo.info().lugares:
 			var at := _to_px(Vector2(p.x, p.z))
 			if view.has_point(at) and GameSession.world.pois.has(StringName(Lugares.ficha(p))):
-				UiGlyphs.mark(self, &"lugar", at, 8.0 if s > 0.6 else 5.0)
+				if not _landmarks.has(p.t):
+					UiGlyphs.mark(self, &"lugar", at, 8.0 if s > 0.6 else 5.0)
 				if s > 0.6:
 					_occupy(at, 8.0)
 					pois.append({"pos": Vector2(p.x, p.z), "name": Lugares.titulo(p)})

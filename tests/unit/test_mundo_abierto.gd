@@ -1138,3 +1138,15 @@ func test_hornos_de_junco() -> void:
 	eq(maniobras.size(), 40, "planes de ataque distintos")
 	_vecinos_y_misiones(found, ["magda", "hector", "gilda", "domingo", "ximena"],
 		[&"hj_palma", &"hj_balde", &"hj_rostro", &"hj_huevo", &"hj_farol"])
+
+
+func test_hitos_del_mapa() -> void:
+	RegionMap._load_landmarks()
+	var expected := ["an_ciudad", "bl_castillo", "cf_fuerte", "ce_corona", "pu_palacio", "rp_indiviso"]
+	for id: String in expected:
+		var mark: Dictionary = RegionMap._landmarks.get(id, {})
+		ok(mark.get("kind", "") == ("ciudad" if id == "an_ciudad" else "fortaleza"), id + ": símbolo")
+		ok(RegionMap.LAND.has_point(mark.get("pos", Vector2.INF)), id + ": dentro del mapa")
+	for kind: String in ["ciudad", "fortaleza"]:
+		var icon := RegionMap._icons.get(kind) as Texture2D
+		ok(icon != null and icon.get_width() == 15, kind + ": textura")

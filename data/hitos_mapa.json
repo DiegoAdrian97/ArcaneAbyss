@@ -1,0 +1,44 @@
+{
+  "lugares": {
+    "an_ciudad": "ciudad",
+    "bl_castillo": "fortaleza",
+    "cf_fuerte": "fortaleza",
+    "ce_corona": "fortaleza",
+    "pu_palacio": "fortaleza",
+    "rp_indiviso": "fortaleza"
+  },
+  "ciudad": [
+    ".......#.......",
+    "......#g#......",
+    ".....#ggg#.....",
+    "....#ggggg#....",
+    "...#.#####.#...",
+    "..#g##w#w##g#..",
+    ".#ggg#w#w#ggg#.",
+    "#ggggg###ggggg#",
+    ".#####ggg#####.",
+    ".#w##ggggg##w#.",
+    ".#ww#######ww#.",
+    ".#w#wgggggw#w#.",
+    ".#wwww###wwww#.",
+    ".#gggg###gggg#.",
+    ".#############."
+  ],
+  "fortaleza": [
+    ".....##.##.....",
+    ".....#www#.....",
+    ".....#w#w#.....",
+    "##.#.#w#w#.#.##",
+    "#wwwww###wwwww#",
+    "#ggggggggggggg#",
+    ".#www#####www#.",
+    ".#w#w#www#w#w#.",
+    ".#w#w#w#w#w#w#.",
+    ".#www#####www#.",
+    ".#wgwgggggwgw#.",
+    ".#wwwg###gwww#.",
+    ".#wwwg###gwww#.",
+    "#ggggg###ggggg#",
+    "###############"
+  ]
+}

@@ -48,6 +48,8 @@ Zonas reservadas. Antes de elegir una, leé las reglas en `AGENTS.md` (raíz del
 
 Pedido de Diego a los dos (31/12): que las construcciones de las zonas hechas se vean en los dos mapas y que haya senderos a pie hasta cada zona. No suma a las 88.
 
+**Actualización del 01/01/2027.** Codex actualizó `dibujar.py` y `mapa-rework.png`. La ciudad se identifica por sus techos dorados y las cinco fortalezas por torres azules. El mapa del juego y el PNG usan los símbolos de `data/hitos_mapa.json` y las coordenadas de `Mundo.FIJOS`. Los símbolos indican ubicación, sin representar la planta ni los caminos. El reparto de abajo queda como referencia histórica.
+
 **Claude** (archivos compartidos; mientras esta fila esté, no los cambies sin avisar acá):
 
 - `docs/rework-mapa/dibujar.py`, `docs/rework-mapa/mapa-base.png`, `docs/rework-mapa/mapa-rework.png` y `assets/regions/continente/mapa.png`: dibujo de los dos mapas. Sumar tu zona a `zonas.json` y redibujar sigue igual.
