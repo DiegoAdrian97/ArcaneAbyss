@@ -397,6 +397,7 @@ static var _info: Dictionary = {}
 static var _por_sector: Dictionary[Vector2i, Array] = {}
 
 var sectores: Dictionary[Vector2i, Sector] = {}
+var map_baking := false
 var _hilo: Thread
 var _viene: Array[Sector] = []
 var _sueltos: Array[Array] = []
@@ -586,6 +587,64 @@ func alrededor(at: Vector3, reach := 90.0) -> Sector:
 			await _traer(k, true)
 	return sector_en(at.x, at.z)
 
+func prepare_map_area(area: Rect2) -> bool:
+	await _modelos()
+
+	var wanted: Array[Vector2i] = []
+
+	var first := clave(
+		area.position.x,
+		area.position.y
+	)
+
+	var last := clave(
+		area.end.x - 0.01,
+		area.end.y - 0.01
+	)
+
+	for z in range(first.y, last.y + 1):
+		for x in range(first.x, last.x + 1):
+
+			var k := Vector2i(x, z)
+
+			if not dentro(k):
+				continue
+
+			if Sector.vacio(k):
+				continue
+
+			wanted.append(k)
+
+	while _ocupado:
+		await get_tree().process_frame
+
+	# Cargar todos los sectores necesarios.
+	for k in wanted:
+		if not sectores.has(k):
+			await _traer(k, true)
+
+		if not sectores.has(k):
+			return false
+
+	# Liberar sectores que ya no necesitamos.
+	for key in sectores.keys():
+
+		var k: Vector2i = key
+
+		if k not in wanted:
+
+			if is_instance_valid(World.current):
+				if World.current.level_root == sectores[k]:
+					continue
+
+			await _soltar(k)
+
+	marcar()
+
+	await get_tree().process_frame
+
+	return true
+
 ## Los hilos no pueden pelearse por las cachés de modelos: las especies se cargan antes, de a una.
 func _modelos() -> void:
 	for plantilla: String in ["plantilla_fuste_8", "plantilla_fuste_14"]:
@@ -699,6 +758,8 @@ func _exit_tree() -> void:
 	_viene.clear()
 
 func _physics_process(delta: float) -> void:
+	if map_baking:
+		return
 	_tick -= delta
 	if _tick > 0.0:
 		return

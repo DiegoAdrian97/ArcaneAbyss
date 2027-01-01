@@ -34,7 +34,7 @@ var release_far := Medidor.pedido() == ""
 var textures := TextureStream.new()
 var _streaming := false ## ya se llamó a bring_neighbours
 var _busy := false
-
+var map_baking := false
 var regions: Dictionary[StringName, Region] = {}
 var _held: Dictionary[String, Resource] = {}
 var _models: Dictionary[StringName, Array] = {} ## región -> modelos que trajo
@@ -186,6 +186,66 @@ func _slice() -> float:
 static func _view() -> float:
 	return clampf(float(SettingsService.get_value(&"video", &"view_distance")), 240, 600)
 
+func prepare_map_area(area: Rect2) -> bool:
+
+	while _busy or _worker != null:
+		await get_tree().process_frame
+
+	var wanted: Array[StringName] = []
+
+	# Cargar regiones construidas manualmente.
+	for def in built():
+
+		# El Abismo tiene su propio mapa.
+		if def.id == &"abismo":
+			continue
+
+		var region_area := Rect2(
+			Vector2(
+				def.origin.x - def.half,
+				def.origin.z - def.half
+			),
+			Vector2.ONE * def.half * 2.0
+		)
+
+		if not region_area.intersects(area):
+			continue
+
+		wanted.append(def.id)
+
+		if not regions.has(def.id):
+
+			await _stream_in(def.id)
+
+			if not regions.has(def.id):
+				return false
+
+	# Liberar regiones fuera de la captura.
+	for key in regions.keys():
+
+		var id: StringName = key
+
+		if id in wanted:
+			continue
+
+		if is_instance_valid(World.current):
+			if World.current.level_root == regions[id]:
+				continue
+
+		await release(id)
+
+	# Cargar los sectores procedurales.
+	var success := await mundo.prepare_map_area(area)
+
+	if not success:
+		return false
+
+	mundo.marcar()
+
+	await get_tree().process_frame
+
+	return true
+	
 ## Trae las regiones cercanas que faltan, una por vez.
 func bring_neighbours() -> void:
 	_streaming = true
@@ -429,6 +489,8 @@ func _load(path: String, requested := false) -> void:
 		_held[path] = ResourceLoader.load_threaded_get(path)
 
 func _physics_process(delta: float) -> void:
+	if map_baking:
+		return
 	_tick -= delta
 	if _tick > 0.0:
 		return
