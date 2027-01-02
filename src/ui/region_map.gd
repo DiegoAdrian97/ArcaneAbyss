@@ -313,8 +313,9 @@ func refresh() -> void:
 	for id in ids:
 		if id != focus:
 			marks.append_array(marks_of(id).filter(func(m: Dictionary) -> bool: return not m.later))
-	# Las misiones aceptadas conservan su objetivo, los ofrecimientos requieren una visita.
-	if _atlas and not _all_visible():
+	# El diario puede señalar una oferta elegida sin revelar terreno. En el mapa
+	# general, solo anunciar ofertas donde el personaje ya estuvo.
+	if focus == &"" and _atlas and not _all_visible():
 		marks = marks.filter(func(m: Dictionary) -> bool: return m.kind != &"ofrece" or _atlas.state(m.pos) == 2)
 	set_process(focus != &"" or Coop.net.local_id > 0 or _atlas != null)
 	queue_redraw()
