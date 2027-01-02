@@ -14,6 +14,22 @@ env:
   GODOT_VERSION: 4.8-stable
 
 jobs:
+  cartografia:
+    name: Cartografía y pruebas Python
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "Pillow>=10.1,<14"
+      - name: Comprobar scripts y ejecutar pruebas sin GPU
+        run: |
+          python -m py_compile tools/mapa/generar_mapa.py docs/rework-mapa/dibujar.py
+          test -s tests/python/test_cartografia_integracion.py
+          python -m unittest discover -s tests/python -v
+
   # Importa una sola vez y deja .godot en la caché; la matriz la restaura y solo reimporta lo que cambió.
   importar:
     name: importar
