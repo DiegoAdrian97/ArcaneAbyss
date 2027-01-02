@@ -5,8 +5,8 @@
   "region": "pantano_almas",
   "fecha": "2026-12-31",
   "commit": "8d6c76d",
-  "dibujar": false,
-  "nota": "Ya marcada en mapa-base.png (cuadrado rojo y nombre).",
+  "dibujar": true,
+  "nota": "Contorno generado por dibujar.py sobre la base satelital.",
   "poligono_mundo": [
    [
     -2048,
@@ -42,6 +42,10 @@
     273.0,
     511.875
    ]
+  ],
+  "etiqueta_px": [
+   82,
+   495
   ]
  },
  {

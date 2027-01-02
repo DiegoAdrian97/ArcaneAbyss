@@ -482,9 +482,36 @@ func apply_impostor(species: String) -> void:
 ## Se conserva el MultiMesh que ya recibe las transformaciones de tala y rebrote.
 func _set_card(d: MultiMeshInstance3D, on: bool) -> void:
 	var silhouette := d.get_meta(&"silueta") as MultiMesh
+	var target := (d.get_meta(&"impostor") if on else silhouette) as MultiMesh
+
+	var parent_path := d.visibility_parent
+	var dependents: Array[MultiMeshInstance3D] = []
+	var paths: Array[NodePath] = []
+
+	if d.is_inside_tree():
+		for b in _blocks:
+			if b[0] != d:
+				continue
+			for part: MultiMeshInstance3D in b[1]:
+				dependents.append(part)
+				paths.append(part.visibility_parent)
+				part.visibility_parent = NodePath("")
+			break
+
+		d.visibility_parent = NodePath("")
+
 	if d.has_meta(&"sombra_copa"):
-		silhouette.mesh = d.get_meta(&"sombra_copa" if on else &"sombra_original")
-	d.multimesh = d.get_meta(&"impostor") if on else silhouette
+		var shadow := d.get_meta(&"sombra_copa" if on else &"sombra_original") as Mesh
+		if silhouette.mesh != shadow:
+			silhouette.mesh = shadow
+
+	if d.multimesh != target:
+		d.multimesh = target
+
+	if d.is_inside_tree():
+		d.visibility_parent = parent_path
+		for i in dependents.size():
+			dependents[i].visibility_parent = paths[i]
 
 ## Para medir: vuelve a la silueta y a las distancias de antes.
 func use_impostors(on: bool) -> void:

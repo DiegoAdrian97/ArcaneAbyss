@@ -3,7 +3,7 @@ import argparse
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
-
+import hashlib
 from PIL import Image, ImageChops, ImageDraw, ImageStat
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -66,6 +66,34 @@ def validar(origen: Path) -> None:
         raise ValueError("Escaneo incompleto. Revisá informe.txt y reanudá el Map Baker.")
 
 
+MARCADOR_PENDIENTE = ".actualizacion_pendiente.tmp"
+
+
+def actualizacion_pendiente(salida: Path) -> bool:
+    return (salida / MARCADOR_PENDIENTE).exists()
+
+
+def publicar_mapas(base: Path, salida: Path) -> None:
+    """Publica las imagenes y conserva un marcador si falla."""
+    salida.mkdir(parents=True, exist_ok=True)
+
+    marcador = salida / MARCADOR_PENDIENTE
+
+    with marcador.open("w", encoding="utf-8") as archivo:
+        archivo.write("Actualizacion cartografica pendiente\n")
+        archivo.flush()
+        os.fsync(archivo.fileno())
+
+    for carpeta in ("sectores", "regiones", "continente"):
+        destino = salida / carpeta
+        destino.mkdir(parents=True, exist_ok=True)
+
+        for png in sorted((base / carpeta).glob("*.png")):
+            png.replace(destino / png.name)
+
+    marcador.unlink()
+
+
 def generar(origen: Path, salida: Path) -> None:
     if not origen.is_dir():
         raise ValueError(f"No existe la carpeta {origen}")
@@ -105,28 +133,242 @@ def generar(origen: Path, salida: Path) -> None:
                 mapa.paste(region.resize((1024, 1024), FILTRO), (rx * 1024, rz * 1024))
                 print(f"Regiones procesadas {rz * 4 + rx + 1}/16", flush=True)
         mapa.save(base / "continente" / "mapa.png")
-        for carpeta in ("sectores", "regiones", "continente"):
-            destino = salida / carpeta
-            destino.mkdir(parents=True, exist_ok=True)
-            for png in (base / carpeta).glob("*.png"):
-                png.replace(destino / png.name)
+        publicar_mapas(base, salida)
     print("Listo. 256 sectores, 16 regiones y 1 continente.")
     print(salida / "continente" / "mapa.png")
 
 
+def hash_archivo(path: Path) -> str:
+    """Calcula SHA-256 sin cargar el archivo completo en memoria."""
+    sha = hashlib.sha256()
+
+    with path.open("rb") as archivo:
+        for bloque in iter(lambda: archivo.read(1024 * 1024), b""):
+            sha.update(bloque)
+
+    return sha.hexdigest()
+
+
+def png_valido(path: Path, size: tuple) -> bool:
+    """Comprueba formato, dimensiones e integridad."""
+    try:
+        with Image.open(path) as img:
+            if img.format != "PNG" or img.size != size:
+                return False
+
+            img.verify()
+
+        return True
+
+    except (OSError, ValueError, SyntaxError):
+        return False
+
+
+def detectar_cambios(origen: Path, salida: Path) -> set:
+    """Identifica los mosaicos nuevos o modificados."""
+    cambios = set()
+
+    for z in range(16):
+        for x in range(16):
+            nombre = f"tile_{x:02d}_{z:02d}.png"
+
+            fuente = origen / nombre
+            destino = salida / "sectores" / nombre
+
+            if not png_valido(fuente, (1024, 1024)):
+                raise ValueError(
+                    f"Mosaico de origen invalido: {nombre}"
+                )
+
+            if not destino.is_file():
+                cambios.add((x, z))
+                continue
+
+            if hash_archivo(fuente) != hash_archivo(destino):
+                cambios.add((x, z))
+
+    return cambios
+
+
+def regiones_afectadas(cambios: set) -> set:
+    """Convierte coordenadas de sectores en regiones."""
+    return {
+        (x // 4, z // 4)
+        for x, z in cambios
+    }
+
+
+def base_cartografica_valida(salida: Path) -> bool:
+    """Comprueba que exista una base para actualizar."""
+    if not png_valido(
+        salida / "continente" / "mapa.png",
+        (4096, 4096)
+    ):
+        return False
+
+    for rz in range(4):
+        for rx in range(4):
+            path = (
+                salida / "regiones"
+                / f"region_{rx:02d}_{rz:02d}.png"
+            )
+
+            if not png_valido(path, (2048, 2048)):
+                return False
+
+    return True
+
+
+def generar_incremental(origen: Path, salida: Path) -> None:
+    """Actualiza exclusivamente los sectores y regiones afectados."""
+
+    if not origen.is_dir():
+        raise ValueError(f"No existe la carpeta {origen}")
+
+    if origen.resolve() == (salida / "sectores").resolve():
+        raise ValueError(
+            "El origen debe ser distinto de la salida."
+        )
+
+    if actualizacion_pendiente(salida):
+        print("Actualizacion interrumpida. Reconstruyendo mapa completo.")
+        generar(origen, salida)
+        return
+
+    if not base_cartografica_valida(salida):
+        print("Base incompleta. Ejecutando generacion completa.")
+        generar(origen, salida)
+        return
+
+    cambios = detectar_cambios(origen, salida)
+
+    if not cambios:
+        print("No se detectaron cambios cartograficos.")
+        return
+
+    regiones = regiones_afectadas(cambios)
+
+    print(f"Sectores modificados: {len(cambios)}/256")
+    print(f"Regiones afectadas: {len(regiones)}/16")
+
+    with TemporaryDirectory(dir=salida.parent) as tmp:
+        base = Path(tmp)
+
+        for carpeta in ("continente", "regiones", "sectores"):
+            (base / carpeta).mkdir()
+
+        with Image.open(
+            salida / "continente" / "mapa.png"
+        ) as original:
+            mapa = original.convert("RGB")
+
+        # Preparar los sectores modificados.
+        for x, z in sorted(cambios):
+            nombre = f"tile_{x:02d}_{z:02d}.png"
+
+            (base / "sectores" / nombre).write_bytes(
+                (origen / nombre).read_bytes()
+            )
+
+        # Reconstruir exclusivamente las regiones afectadas.
+        for rx, rz in sorted(regiones):
+            region = Image.new("RGB", (4096, 4096))
+
+            for dz in range(4):
+                for dx in range(4):
+                    x = rx * 4 + dx
+                    z = rz * 4 + dz
+
+                    nombre = f"tile_{x:02d}_{z:02d}.png"
+
+                    with Image.open(origen / nombre) as img:
+                        region.paste(
+                            img.convert("RGB"),
+                            (dx * 1024, dz * 1024)
+                        )
+
+            region.resize(
+                (2048, 2048),
+                FILTRO
+            ).save(
+                base / "regiones"
+                / f"region_{rx:02d}_{rz:02d}.png"
+            )
+
+            # Actualizar la porcion correspondiente del continente.
+            mapa.paste(
+                region.resize((1024, 1024), FILTRO),
+                (rx * 1024, rz * 1024)
+            )
+
+            print(f"Region actualizada: {rx}, {rz}")
+
+        mapa.save(base / "continente" / "mapa.png")
+
+        # Publicar solo despues de preparar todas las imagenes.
+        publicar_mapas(base, salida)
+
+    print("ACTUALIZACION INCREMENTAL FINALIZADA")
+    print(f"Sectores actualizados: {len(cambios)}")
+    print(f"Regiones actualizadas: {len(regiones)}")
+    print("Continente actualizado.")
+
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--origen", type=Path, help="Carpeta con los 256 PNG del Map Baker")
-    parser.add_argument("--validar", action="store_true", help="Revisar PNG y uniones sin publicar mapas")
+
+    parser.add_argument(
+        "--origen",
+        type=Path,
+        help="Carpeta con los 256 PNG del Map Baker"
+    )
+
+    modos = parser.add_mutually_exclusive_group()
+
+    modos.add_argument(
+        "--validar",
+        action="store_true",
+        help="Revisar PNG y uniones sin publicar mapas"
+    )
+
+    modos.add_argument(
+        "--incremental",
+        action="store_true",
+        help="Actualizar solo los mosaicos modificados"
+    )
+
     args = parser.parse_args()
+
     if args.origen is None:
         if not os.getenv("APPDATA"):
-            parser.error("Indicá la carpeta de capturas con --origen.")
-        args.origen = Path(os.environ["APPDATA"]) / "ArcaneAbyss/map_baker/uniforme_v1/sectores"
+            parser.error(
+                "Indica la carpeta de capturas con --origen."
+            )
+
+        args.origen = (
+            Path(os.environ["APPDATA"])
+            / "ArcaneAbyss/map_baker/uniforme_v1/sectores"
+        )
+
     try:
         if args.validar:
             validar(args.origen)
+
+        elif args.incremental:
+            generar_incremental(
+                args.origen,
+                ROOT / "assets/maps"
+            )
+
         else:
-            generar(args.origen, ROOT / "assets/maps")
+            generar(
+                args.origen,
+                ROOT / "assets/maps"
+            )
+
     except (OSError, ValueError) as error:
-        raise SystemExit(f"Error al generar el mapa. {error}")
+        raise SystemExit(
+            f"Error al generar el mapa. {error}"
+        )
+

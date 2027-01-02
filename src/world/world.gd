@@ -499,6 +499,31 @@ func _start_map_baker(full: bool) -> void:
 		await baker.bake_test(8, 8)
 
 
+func _start_map_baker_area(area: Rect2) -> Error:
+	var baker := _get_map_baker()
+
+	if baker == null:
+		return ERR_UNAVAILABLE
+
+	if baker.baking:
+		return ERR_BUSY
+
+	var result: Error = await baker.bake_area(area)
+	return result
+
+
+func _start_map_baker_full_refresh() -> void:
+	var baker := _get_map_baker()
+
+	if baker == null:
+		return
+
+	if baker.baking:
+		return
+
+	await baker.bake_all(false)
+
+
 func _input(event: InputEvent) -> void:
 
 	if not event is InputEventKey:

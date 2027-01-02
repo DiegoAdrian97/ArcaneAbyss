@@ -1,8 +1,23 @@
 # Rework del mapa
 
-Una zona por vez: misiones, vecinos, construcciones, historia y criaturas nuevas. Cada zona queda contorneada en rojo en `mapa-rework.png` (se dibuja sobre `mapa-base.png`, vista cenital de 1092×1092 px del mundo entero).
+Una zona por vez: misiones, vecinos, construcciones, historia y criaturas nuevas. Cada zona queda contorneada en rojo en `mapa-rework.png` (se dibuja sobre `mapa-base.png`, vista cenital satelital de 4096×4096 px del mundo entero).
 
-Píxel en la imagen: `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 / 8192` (x, z en metros del mundo). Los contornos exactos, en mundo y en píxeles, están en `zonas.json`.
+Coordenadas de referencia de zonas.json (1092×1092): `px = (x + 4096) · 1092 / 8192`, `py = (z + 3328) · 1092 / 8192` (x, z en metros del mundo). Los contornos exactos, en mundo y en píxeles, están en `zonas.json`.
+
+### Cartografía satelital - 01/01/2027
+
+- Base generada mediante Map Baker con geometría real.
+- Continente de 4096×4096 píxeles.
+- 16 regiones y 256 sectores.
+- Cada sector representa 512×512 metros.
+- zonas.json conserva la referencia de 1092×1092.
+- dibujar.py adapta automáticamente los polígonos.
+- Coordenada horizontal final = (x + 4096) / 2.
+- Coordenada vertical final = (z + 3328) / 2.
+- mapa-rework.png es exclusivamente para seguimiento interno.
+- El mapa del jugador permanece libre de marcas internas.
+- Actualizar las capturas al modificar terreno o construcciones.
+- Regenerar el continente al finalizar el rework mundial.
 
 ## Avance por región
 
@@ -71,7 +86,7 @@ Las ocho corregidas por Claude llevan al lado el commit de la corrección. Los p
 
 | zona | región | fecha | commit | contorno (px, caja) |
 |---|---|---|---|---|
-| Aldea de barqueros | Pantano de las Almas | 2026-12-31 | 8d6c76d | sector x −2048…−1792, z 256…512 → px 273…307, 478…512 (ya marcada en `mapa-base.png`) |
+| Aldea de barqueros | Pantano de las Almas | 2026-12-31 | 8d6c76d | sector x −2048…−1792, z 256…512 → px 273…307, 478…512 (marcada automáticamente por `dibujar.py`) |
 | El Turbal Hondo | Pantano de las Almas | 2026-12-31 | fc79b48 | sector x −2048…−1792, z 1792…2048 → contorno orgánico px 269…309, 680…720 |
 | La Vidriera del Espejismo | Desierto de Cristal | 2026-12-31 | 7d944eb | sector x 1792…2048, z 1792…2048 → contorno orgánico px 784…823, 680…717 |
 | La Costra Negra | Tierras Calcinadas | 2026-12-31 | bb13614 | sector x 2560…2816, z −1536…−1280 → contorno orgánico px 886…921, 237…275 |

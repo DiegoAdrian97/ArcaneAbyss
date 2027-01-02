@@ -1,16 +1,19 @@
-# Reglas para agentes (Codex y Claude)
+# Reglas para agentes
 
-Codex y Claude trabajan a la vez en el rework del mapa, cada uno en una zona distinta. El registro compartido es `docs/rework-mapa/rework-log.md`: ahí se lee qué zonas están tomadas y ahí se anota la propia.
+El registro oficial del rework del mundo es `docs/rework-mapa/rework-log.md`.
+
+Actualmente no hay agentes trabajando simultaneamente. No se requieren reservas previas ni commits exclusivos de reserva.
 
 ## Rework del mapa
 
-1. **Antes de elegir zona:** hacé `git fetch origin main` y leé el registro de `origin/main` (`git show origin/main:docs/rework-mapa/rework-log.md`). No elijas una zona que esté en "Hechas" o "En curso", ni un bloque que se superponga con alguno de esos (ver "Tamaño de la zona").
-2. **Reservá antes de empezar:** agregá tu fila en "En curso" con zona, región, sectores (los 4, o el rango x, z completo), quién sos (Codex o Claude) y desde cuándo (fecha y hora de Argentina). Pusheá solo ese archivo a `main`, con `[skip ci]` en el mensaje del commit. Si el push es rechazado, hacé fetch y rebase y volvé a leer el registro: si la zona ya fue tomada, elegí otra.
-3. **Antes del push final:** hacé fetch y rebase sobre `origin/main`, sin force push, y conservá los cambios del otro. Si los dos tocaron un mismo archivo, quien llega segundo espera el push del otro e integra lo suyo encima. La versión del juego sube desde la que esté en `main`.
-4. **Al terminar:** pasá tu fila de "En curso" a "Hechas" con su commit, y actualizá la tabla "Avance por región" del registro (y "Fortalezas y ciudad", si tu zona es una), `docs/rework-mapa/zonas.json` y `docs/rework-mapa/mapa-rework.png`.
-   - El mapa es uno solo y lo comparten Codex y Claude. Ya hecho el fetch y el rebase, agregá tu zona a `zonas.json` conservando las del otro y redibujalo: `python3 docs/rework-mapa/dibujar.py docs/rework-mapa/mapa-base.png docs/rework-mapa/mapa-rework.png`.
-   - No edites la imagen a mano. Si el PNG choca en un rebase, resolvé `zonas.json` y volvé a dibujar.
-5. **Reservas ajenas:** no borres ni completes una reserva que no sea tuya.
+1. **Antes de elegir zona:** ejecutar `git fetch origin main` y consultar el registro actualizado. No repetir zonas terminadas, salvo ampliaciones planificadas, ni superponer bloques.
+2. **Antes de empezar:** identificar la region, zona, sectores y coordenadas reales del area. Respetar los cupos y prioridades del plan.
+3. **Antes del push:** integrar los cambios de `origin/main`, sin force push y sin descartar trabajo ajeno. Ejecutar las pruebas correspondientes.
+4. **Al terminar:** actualizar el registro, el avance por region, la tabla de fortalezas y ciudad cuando corresponda, `zonas.json` y `mapa-rework.png`.
+5. **Despues del push:** comprobar que el workflow Pruebas correspondiente al commit publicado termine correctamente en todos sus jobs.
+6. **Si falla alguna prueba:** corregirla, volver a ejecutar las pruebas y publicar la correccion. No comenzar otra zona hasta que el workflow este completamente aprobado.
+7. No utilizar `[skip ci]` en commits de rework, correcciones o actualizaciones cartograficas.
+8. Si no se puede consultar GitHub Actions, detener el avance e informar que la validacion remota esta pendiente.
 
 ### Contenido mínimo por zona
 
@@ -22,7 +25,7 @@ Rige desde ahora para toda zona nueva o ampliada. Referencia de cantidad de cont
 - En cada rework, incluidos los de ampliación, diseñá habilidades y ataques nuevos para cada enemigo. No recicles ataques o habilidades existentes ni los repitas entre especies. Darles otro nombre o variar solo sus estadísticas no alcanza.
 - Construcciones e historia propias de la zona.
 
-Una zona que no llega al mínimo no pasa a "Hechas". Para ampliar una zona tuya que ya está en "Hechas", reservala igual en "En curso" (regla 2); su fila de "Hechas" queda como está hasta que termines.
+Una zona que no llega al mínimo no pasa a "Hechas". Para ampliar una zona existente, conservar su registro hasta finalizar la ampliacion. No incrementar el cupo de zonas.
 
 ### Calidad de cada zona
 
@@ -44,7 +47,7 @@ Comprobá estas tres reglas leyendo los datos antes del push final. Si una falla
 
 ### Tamaño de la zona
 
-Rige para las zonas que se reserven desde ahora. Las hechas y las que ya están en curso no cambian.
+Rige para las nuevas zonas del rework. Las hechas y las que ya están en curso no cambian.
 
 - **Bloque:** cada zona nueva ocupa 2 × 2 sectores (512 × 512 m), los 4 libres y de la misma región. El contenido mínimo no cambia: se reparte en todo el bloque, no se duplica.
 - **Distancias:** entre 100 y 150 m de un lugar a otro, con terreno abierto en el medio. Repartí las guaridas por el bloque, no las amontones junto a la aldea.
@@ -53,31 +56,18 @@ Rige para las zonas que se reserven desde ahora. Las hechas y las que ya están 
 
 ### Construcciones y senderos en el mapa
 
-Pedido de Diego (31/12/2026): toda zona hecha tiene que verse en los dos mapas (el del juego y `mapa-rework.png`) con sus construcciones, y se tiene que poder llegar a pie por un sendero.
+Toda zona terminada debe ser reconocible en el mapa del jugador y en el mapa interno de seguimiento.
 
-Cada zona lleva un archivo `docs/rework-mapa/huellas/<id de zonas.json>.json`. Las medidas van en metros del mundo (las mismas x, z de `FIJOS`), con un decimal:
+- Las ciudades, fortalezas, edificios, murallas y caminos deben existir fisicamente en el mundo.
+- Cada zona debe contar con un acceso transitable a pie, conectado con la red de caminos cuando corresponda.
+- Los caminos deben evitar agua profunda, pendientes intransitables y construcciones.
+- La cartografia se obtiene mediante capturas reales del Map Baker.
+- No dibujar edificios, ciudades ni caminos ficticios sobre las imagenes del mapa.
+- No es obligatorio crear planos o huellas manuales para representar construcciones.
+- Conservar las huellas existentes si alguna herramienta o sistema del juego depende de ellas.
+- El mapa interno debe mostrar las construcciones reales y las marcas de avance del rework.
+- El mapa del jugador nunca debe contener marcas internas de desarrollo.
 
-```json
-{
-  "id": "posta_eco",
-  "casas": [[-3000.0, -1870.0, 8.0, 6.0, 0.52]],
-  "torres": [[-2940.0, -1970.0, 4.0]],
-  "muros": [[[-3020.0, -1890.0], [-3020.0, -1850.0], [-2980.0, -1850.0]]],
-  "calles": [[[-3010.0, -1870.0], [-2990.0, -1862.0]]],
-  "entradas": [[-2984.0, -1858.0]]
-}
-```
-
-- **casas:** x, z del centro, ancho (eje X local), fondo (eje Z local) y rumbo en radianes, igual al `rotation.y` de Godot. Entra cualquier edificio de planta recta.
-- **torres:** x, z y radio. Todo lo de planta redonda: torres, silos, pozos grandes, hornos.
-- **muros:** líneas de murallas, cercos, muelles, puentes y vías.
-- **calles:** líneas de las calles o pasarelas propias que ya existen en el lugar. No agregues calles que en el juego no están.
-- **entradas:** uno o más puntos libres, sin nada encima, donde termina el sendero. Es optativo: si falta, el sendero llega al borde del lugar principal.
-- Solo construcciones que existan en `lugares.gd`. No van muebles, carteles, piedras, plantas ni nada de menos de 2 m de lado.
-- Ojo con el giro: `Lugares` rota cada lugar con `giro`, así que pasá las coordenadas ya giradas: `Vector2(x, z) + Vector2(dx, dz).rotated(giro)`, y rumbo `rumbo - giro`.
-- Las listas vacías se pueden omitir.
-
-Los senderos no se dibujan a mano: los calcula una herramienta a partir de `FIJOS`, `zonas.json` y las huellas, evitando agua honda, pendientes y construcciones. La herramienta y su comando se suben después de la 0.15.0; hasta entonces alcanza con el archivo de huella.
 
 ### Fortalezas y ciudad
 
@@ -93,16 +83,108 @@ De las 88 zonas, 6 son un lugar grande propio de su bioma: cinco fortalezas de f
 Común a las 6:
 
 - **Núcleo:** grande, que se reconozca de lejos, y con un formato distinto al de las otras cinco. Dentro del núcleo no rige la distancia de 100 a 150 m entre lugares; afuera sí.
-- **Cupo y tamaño:** cada una es una de las 8 zonas de su región, no suma a las 88. Lleva el mismo bloque de 2 × 2 sectores y el mismo contenido mínimo. En el Archipiélago, reservá el bloque de 2 × 2 mientras quede uno libre.
+- **Cupo y tamaño:** cada una es una de las 8 zonas de su región, no suma a las 88. Lleva el mismo bloque de 2 × 2 sectores y el mismo contenido mínimo. En el Archipiélago, utiliza un bloque de 2 × 2 mientras quede uno libre.
 - **Arquitectura:** propia del bioma, sin copiar la Ciudad de las Agujas.
 - **Rendimiento:** reutilizá las piezas de construcción dentro del mismo lugar e instanciá lo repetido.
-- **Turno:** mientras la fortaleza o ciudad de una de esas 6 regiones esté libre, la próxima zona que se tome en esa región es esa. Reservala con la regla 2 y marcala también en la tabla "Fortalezas y ciudad" del registro.
+- **Turno:** mientras la fortaleza o ciudad de una de esas 6 regiones esté libre, la próxima zona que se tome en esa región es esa. Registrala tambien en la tabla "Fortalezas y ciudad".
 
 ### Cuántas zonas
 
-El rework termina con 8 zonas en cada una de las 11 regiones: 88 en total, entre Codex y Claude.
+El rework termina con 8 zonas en cada una de las 11 regiones: 88 en total.
 
 - **Regiones** (id en `data/mundo.json`): `valle`, `ciudad`, `marjal`, `cordillera`, `desierto_cristal`, `cumbres_eternas`, `pantano_almas`, `archipielago`, `calcinadas`, `sumergido`, `dimension_vacio`.
 - **Cupo:** 8 por región, contando "Hechas" y "En curso". No lo pases. Ampliar una zona existente no suma.
 - **Al elegir:** tomá la región con menos zonas (hechas más en curso) y, dentro de ella, un bloque libre lo más separado posible de los ya usados.
 - **Final:** cuando las 11 regiones tengan 8 en "Hechas", el rework está terminado. No empieces otra zona.
+
+## Mantenimiento de la cartografía del mundo
+
+El mapa del jugador debe mantenerse sincronizado con la geografía real del mundo.
+
+### Regeneración parcial
+
+Cuando un rework modifique el terreno, caminos, ciudades, fortalezas, vegetación, ríos, lagos u otros elementos geográficos visibles:
+
+- Identificar las coordenadas reales de toda el área modificada.
+- Incluir las zonas adyacentes afectadas por las modificaciones.
+- Regenerar únicamente los mosaicos afectados mediante `bake_area()`.
+- Conservar los mosaicos que no hayan sido modificados.
+- Actualizar los sectores, regiones y continente mediante el generador incremental.
+- Actualizar `docs/rework-mapa/mapa-base.png`.
+- Regenerar `docs/rework-mapa/mapa-rework.png`.
+- Verificar que las marcas de desarrollo no aparezcan en el mapa del jugador.
+
+No regenerar la cartografía por modificaciones exclusivamente relacionadas con combate, habilidades, estadísticas, diálogos o misiones que no alteren la geografía.
+
+### Regeneración completa
+
+Realizar una regeneración completa mediante `bake_all(false)` cuando:
+
+- Se finalice el rework de las 88 zonas del mundo.
+- Se modifiquen globalmente los biomas o el terreno.
+- Se modifique el sistema de renderizado cartográfico.
+- Se cambien las dimensiones o coordenadas del continente.
+- Se detecten inconsistencias generalizadas entre mosaicos.
+
+### Validación
+
+Las capturas deben realizarse en una partida descartable y sin cooperativo.
+
+Después de cada actualización cartográfica, ejecutar las pruebas correspondientes, subir los cambios y verificar que todos los tests del workflow de GitHub hayan finalizado correctamente antes de continuar con otra zona.
+
+Si el agente no dispone de un entorno gráfico compatible con Godot, debe informar que la captura cartográfica está pendiente. No debe inventar capturas ni declarar que el mapa está actualizado sin haberlo comprobado.
+
+El mapa de seguimiento es exclusivamente una herramienta de desarrollo y nunca debe utilizarse como mapa del jugador.
+
+### Comandos oficiales de cartografia
+
+Ejecutar desde la raiz del proyecto con la version de Godot correspondiente.
+
+Captura parcial:
+
+    godot --path . -- --map-bake-area X Z ANCHO ALTO
+
+Las coordenadas corresponden a metros reales del mundo.
+Incluir toda la superficie modificada y los sectores vecinos afectados.
+
+Publicacion incremental:
+
+    python tools/mapa/generar_mapa.py --incremental
+
+Captura completa:
+
+    godot --path . -- --map-bake-full
+    python tools/mapa/generar_mapa.py
+
+Reanudar capturas faltantes o invalidas:
+
+    godot --path . -- --map-bake-resume
+
+La reanudacion no garantiza actualizar mosaicos antiguos validos.
+Para una renovacion completa utilizar el modo full.
+
+Validacion cartografica:
+
+    python tools/mapa/generar_mapa.py --validar
+    python -m unittest discover -s tests/python -v
+
+Actualizar el mapa interno:
+
+1. Copiar assets/maps/continente/mapa.png a docs/rework-mapa/mapa-base.png.
+2. Actualizar zonas.json y el registro de avance.
+3. Ejecutar:
+
+    python docs/rework-mapa/dibujar.py docs/rework-mapa/mapa-base.png docs/rework-mapa/mapa-rework.png
+
+### Seguridad cartografica
+
+- No ejecutar dos capturas simultaneamente.
+- No ejecutar dos generadores Python simultaneamente.
+- No generar mapas mientras Godot captura mosaicos.
+- Si una publicacion se interrumpe, ejecutar nuevamente el generador incremental.
+- No eliminar manualmente el marcador de actualizacion pendiente.
+- En Windows, utilizar tools/mapa/recuperar_bloqueo.ps1 para recuperar bloqueos abandonados, con Godot cerrado.
+- No utilizar partidas personales ni sesiones cooperativas para capturar mapas.
+- No publicar capturas incompletas, corruptas o visualmente incorrectas.
+- Agregar tests de regresion al modificar los sistemas cartograficos.
+- Realizar las pruebas graficas y de rendimiento con una GPU compatible.

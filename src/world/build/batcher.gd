@@ -156,7 +156,7 @@ static func _united(mi: MeshInstance3D, copy: bool) -> Mesh:
 
 static func _find(mi: MeshInstance3D, mats: Array, copy: bool) -> Mesh:
 	var id := _id_of(mi, mats)
-	if id != "" and Atlas.material() != null and _shelf().has(id):
+	if not recording and id != "" and Atlas.material() != null and _shelf().has(id):
 		var e: Dictionary = _shelf()[id]
 		if not e.unida and (not copy or e.propia):
 			return mi.mesh if copy else null

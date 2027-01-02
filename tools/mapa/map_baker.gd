@@ -17,6 +17,7 @@ const CAMERA_HEIGHT := 3000.0
 const LOAD_MARGIN := 128.0
 
 const OUTPUT := "user://map_baker/uniforme_v1/sectores/"
+const LOCK_DIR := "user://map_baker/capture.lock"
 
 var viewport: SubViewport
 var camera: Camera3D
@@ -25,7 +26,8 @@ var continent: Continent
 var snapshot: Node3D
 var baking := false
 var previous_stream := true
-
+var owns_bake_lock := false
+var bake_lock_path := LOCK_DIR
 
 func setup(land: Continent) -> void:
 
@@ -303,12 +305,120 @@ func _valid_tile(path: String) -> bool:
 	return img.load(path) == OK and img.get_size() == Vector2i(TILE_RESOLUTION, TILE_RESOLUTION)
 
 
-func begin_bake() -> bool:
+func _bake_lock_status() -> String:
+	var path := ProjectSettings.globalize_path(bake_lock_path)
 
+	if not DirAccess.dir_exists_absolute(path):
+		return "available"
+
+	var owner_path := path.path_join("owner.txt")
+
+	if not FileAccess.file_exists(owner_path):
+		return "unknown"
+
+	var content := FileAccess.get_file_as_string(owner_path).strip_edges()
+
+	if not content.is_valid_int():
+		return "unknown"
+
+	var pid := content.to_int()
+
+	if pid <= 0:
+		return "unknown"
+
+	if pid == OS.get_process_id():
+		return "active"
+
+	if OS.is_process_running(pid):
+		return "active"
+
+	return "possibly_abandoned"
+
+
+func _acquire_bake_lock() -> bool:
+	if owns_bake_lock:
+		return false
+
+	var path := ProjectSettings.globalize_path(bake_lock_path)
+
+	var parent_error := DirAccess.make_dir_recursive_absolute(
+		path.get_base_dir()
+	)
+
+	if parent_error != OK:
+		push_error("Map Baker: no se pudo preparar el bloqueo.")
+		return false
+
+	var result := DirAccess.make_dir_absolute(path)
+
+	
+	if result != OK:
+		var status := _bake_lock_status()
+
+		match status:
+			"active":
+				push_warning("Map Baker: otra captura tiene el bloqueo.")
+
+			"possibly_abandoned":
+				push_warning("Map Baker: posible bloqueo abandonado: " + path)
+
+			"unknown":
+				push_warning("Map Baker: propietario del bloqueo desconocido: " + path)
+
+			_:
+				push_warning("Map Baker: bloqueo inaccesible: " + path)
+
+		return false
+
+
+	owns_bake_lock = true
+
+	var owner := FileAccess.open(
+		path.path_join("owner.txt"),
+		FileAccess.WRITE
+	)
+
+	if owner == null:
+		_release_bake_lock()
+		push_error("Map Baker: no se pudo registrar el propietario.")
+		return false
+
+	owner.store_string(str(OS.get_process_id()))
+	owner.close()
+
+	return true
+
+
+func _release_bake_lock() -> void:
+	if not owns_bake_lock:
+		return
+
+	var path := ProjectSettings.globalize_path(bake_lock_path)
+	var owner_path := path.path_join("owner.txt")
+
+	if FileAccess.file_exists(owner_path):
+		DirAccess.remove_absolute(owner_path)
+
+	var result := DirAccess.remove_absolute(path)
+
+	if result != OK:
+		push_warning("Map Baker: no se pudo eliminar el bloqueo.")
+
+	owns_bake_lock = false
+
+
+
+func begin_bake() -> bool:
 	if baking:
 		return false
 
 	if not is_instance_valid(continent):
+		return false
+
+	if not is_instance_valid(continent.mundo):
+		return false
+
+	if not _acquire_bake_lock():
 		return false
 
 	baking = true
@@ -324,22 +434,27 @@ func begin_bake() -> bool:
 
 
 func _exit_tree() -> void:
-	if baking:
+	if baking or owns_bake_lock:
 		end_bake()
 
 
+
 func end_bake() -> void:
-	_clear_snapshot()
+	if baking:
+		_clear_snapshot()
 
-	World.stream = previous_stream
+		World.stream = previous_stream
 
-	if is_instance_valid(continent):
-		continent.map_baking = false
+		if is_instance_valid(continent):
+			continent.map_baking = false
 
-		if is_instance_valid(continent.mundo):
-			continent.mundo.map_baking = false
+			if is_instance_valid(continent.mundo):
+				continent.mundo.map_baking = false
 
-	baking = false
+		baking = false
+
+	_release_bake_lock()
+
 
 func bake_test(x: int, z: int) -> void:
 
@@ -365,92 +480,115 @@ func bake_test(x: int, z: int) -> void:
 		)
 
 
-func bake_all(skip_existing := true) -> void:
-
+func bake_all(skip_existing := true) -> Error:
 	if not begin_bake():
-		return
+		return ERR_BUSY
 
 	var total := TILE_COUNT * TILE_COUNT
 	var completed := 0
+	var captured := 0
+	var skipped := 0
 
 	for z in range(TILE_COUNT):
 		for x in range(TILE_COUNT):
+			if skip_existing and _valid_tile(tile_path(x, z)):
+				skipped += 1
+			else:
+				var result := await capture_tile(x, z)
 
-			var path := tile_path(x, z)
+				if result != OK:
+					end_bake()
+					push_error(
+						"Map Baker: error en mosaico %d,%d: %s"
+						% [x, z, result]
+					)
+					return result
 
-			if skip_existing and _valid_tile(path):
-
-				completed += 1
-
-				print(
-					"Mosaico existente: ",
-					completed,
-					"/",
-					total
-				)
-
-				continue
-
-			print("Map Baker: iniciando ", path)
-			var result := await capture_tile(x, z)
-
-			if result != OK:
-
-				push_error(
-					"Error en mosaico %d, %d: %s" % [
-						x,
-						z,
-						result
-					]
-				)
-
-				end_bake()
-
-				return
+				captured += 1
 
 			completed += 1
-			# Dejar que Godot retire las instancias del sector antes de cargar el siguiente.
-			await get_tree().process_frame
-			if completed % 16 == 0:
-				print("Map Baker: fila %d, nodos %d, memoria estática %.1f MiB" % [
-					z, Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
-					Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0])
-				await get_tree().process_frame
 
 			print(
-				"Map Baker: %d/%d (%.1f%%)" % [
-					completed,
-					total,
-					100.0 * completed / total
-				]
+				"Map Baker: %d/%d (%.1f%%)"
+				% [completed, total, 100.0 * completed / total]
 			)
+
+			await get_tree().process_frame
 
 	end_bake()
 
-	print("MAP BAKER FINALIZADO")
+	print("MAP BAKER: GENERACION COMPLETADA")
+	print("Mosaicos capturados: ", captured)
+	print("Mosaicos conservados: ", skipped)
+
+	return OK
 
 
-func bake_area(area: Rect2) -> void:
 
-	if not begin_bake():
-		return
+func tiles_for_area(area: Rect2) -> Array[Vector2i]:
+	var tiles: Array[Vector2i] = []
+
+	if not area.position.is_finite() or not area.size.is_finite():
+		return tiles
+
+	if area.size.x <= 0.0 or area.size.y <= 0.0:
+		return tiles
 
 	for z in range(TILE_COUNT):
 		for x in range(TILE_COUNT):
+			if tile_area(x, z).intersects(area):
+				tiles.append(Vector2i(x, z))
 
-			if not tile_area(x, z).intersects(area):
-				continue
+	return tiles
 
-			var result := await capture_tile(x, z)
 
-			if result != OK:
+func bake_area(area: Rect2) -> Error:
+	var tiles := tiles_for_area(area)
 
-				push_error("Error al regenerar zona.")
+	if tiles.is_empty():
+		push_error("Map Baker: area invalida o fuera del continente.")
+		return ERR_INVALID_PARAMETER
 
-				end_bake()
+	if not begin_bake():
+		return ERR_BUSY
 
-				return
+	var completed := 0
+	var total := tiles.size()
+
+	print("Map Baker: regeneracion parcial.")
+	print("Area: ", area)
+	print("Mosaicos afectados: ", total)
+
+	for tile in tiles:
+		print("Regenerando mosaico: ", tile)
+
+		var result := await capture_tile(tile.x, tile.y)
+
+		if result != OK:
+			end_bake()
+			push_error(
+				"Error al regenerar mosaico %s: %s" % [
+					tile,
+					result
+				]
+			)
+			return result
+
+		completed += 1
+
+		print(
+			"Map Baker: %d/%d (%.1f%%)" % [
+				completed,
+				total,
+				100.0 * completed / total
+			]
+		)
+
+		await get_tree().process_frame
 
 	end_bake()
 
-	print("Zona regenerada.")
+	print("MAP BAKER: ZONA REGENERADA")
+
+	return OK
+
