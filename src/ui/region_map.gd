@@ -3,6 +3,7 @@ extends Control
 ## Map canvas (surface texture or dungeon rooms): player, places, shrines and quest marks, with zoom and pan.
 ## With `focus` set it frames that quest; without it, shows every active quest and offer.
 
+signal survey_changed
 signal quest_clicked(id: StringName)
 
 const UiMap := preload("res://src/ui/mapa.gd")
@@ -45,12 +46,12 @@ var caption := "":
 var zoom := 1.0:
 	set(v):
 		zoom = v
-		queue_redraw()
+		_redraw_view()
 ## World position (x, z) under the canvas centre.
 var center := Vector2.ZERO:
 	set(v):
 		center = v
-		queue_redraw()
+		_redraw_view()
 ## {quest, kind, pos, label, later}: what is drawn for quests; the focused one first.
 var marks: Array[Dictionary] = []
 
@@ -66,12 +67,142 @@ var _aloft := false
 var _satellite := false
 var _map_detail := preload("res://src/ui/map_tiles.gd").new()
 
+var _paper: Control
+var _fog: ShaderMaterial
+var _mask: ImageTexture
+var _revision := -1
+var _fade: Tween
+var _atlas: WorldState.Survey
+
+
+func _preview() -> bool:
+	return is_instance_valid(World.current) and World.current.map_preview()
+
+
+func _all_visible() -> bool:
+	return _preview() and World.current.preview_all
+
+
+func _setup_paper() -> void:
+	var base := ColorRect.new()
+	base.color = UiKit.OBSIDIAN
+	base.mouse_filter = MOUSE_FILTER_IGNORE
+	base.show_behind_parent = true
+	add_child(base)
+	base.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_paper = Control.new()
+	_paper.mouse_filter = MOUSE_FILTER_IGNORE
+	_paper.show_behind_parent = true
+	add_child(_paper)
+	_paper.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_paper.draw.connect(_draw_paper)
+	if _dungeon.is_empty():
+		_atlas = GameSession.world.atlas(_aloft)
+		var d := Mundo.datos()
+		_atlas.index_map(d.zona if d and not _aloft else PackedByteArray())
+		_fog = ShaderMaterial.new()
+		_fog.shader = preload("res://assets/shaders/map_fog.gdshader")
+		_sync_mask()
+
+
+func _sync_mask() -> void:
+	if not _atlas or not is_visible_in_tree():
+		return
+	_paper.material = null if _all_visible() else _fog
+	if _revision != _atlas.revision:
+		var image := Image.create_from_data(512, 2048, false, Image.FORMAT_R8, _atlas.bits)
+		var prior := _mask
+		_mask = ImageTexture.create_from_image(image)
+		_fog.set_shader_parameter(&"survey", _mask)
+		_fog.set_shader_parameter(&"previous", prior if prior else _mask)
+		if _fade:
+			_fade.kill()
+		if prior:
+			_fog.set_shader_parameter(&"fade", 0.0)
+			_fade = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+			_fade.tween_property(_fog, "shader_parameter/fade", 1.0, 0.3)
+		else:
+			_fog.set_shader_parameter(&"fade", 1.0)
+		_revision = _atlas.revision
+		survey_changed.emit()
+	_paper.queue_redraw()
+
+
+func _draw_paper() -> void:
+	var s := _scale()
+	if s <= 0.0 or _sheets.is_empty():
+		return
+	if _fog:
+		_fog.set_shader_parameter(&"origin", _to_px(LAND.position))
+		_fog.set_shader_parameter(&"ppm", s)
+	for sheet: Array in _sheets:
+		var area: Rect2 = sheet[1]
+		_paper.draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false, Color.WHITE if (_aloft or _satellite) else Color(0.8, 0.8, 0.8))
+	if _satellite:
+		_map_detail.paint(_paper, LAND, center, s, null if _all_visible() else _atlas)
+
+
+func _redraw_view() -> void:
+	if _paper:
+		_paper.queue_redraw()
+	queue_redraw()
+
+
+func _grid() -> void:
+	for i in 33:
+		var a := LAND.position + Vector2(i * 256, 0)
+		var b := LAND.position + Vector2(0, i * 256)
+		draw_line(_to_px(a), _to_px(a + Vector2(0, 8192)), Color(1,1,1,0.3))
+		draw_line(_to_px(b), _to_px(b + Vector2(8192, 0)), Color(1,1,1,0.3))
+	for polygon in _outlines:
+		var points := PackedVector2Array()
+		for p in polygon:
+			points.append(_to_px(Vector2(p[0], p[1])))
+		if points.size() >= 3:
+			points.append(points[0])
+			draw_polyline(points, Color.TOMATO, 2.0)
+
+
+var _outlines: Array = []
+
+
+func preview_key(code: Key) -> bool:
+	if not _preview() or not _atlas:
+		return false
+	match code:
+		KEY_F6:
+			World.current.preview_grid = not World.current.preview_grid
+			var path := "res://docs/rework-mapa/zonas.json"
+			if _outlines.is_empty() and FileAccess.file_exists(path):
+				for zone: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(path)):
+					_outlines.append(zone.poligono_mundo)
+		KEY_F7:
+			World.current.preview_all = not World.current.preview_all
+		KEY_F8:
+			World.current.preview_all = false
+			_atlas = WorldState.Survey.new()
+			_atlas.index_map(PackedByteArray())
+			if _aloft:
+				GameSession.world.sky_map = _atlas
+			else:
+				GameSession.world.surface_map = _atlas
+			_revision = -1
+			_mask = null
+			_map_detail._clear()
+		_:
+			return false
+	_sync_mask()
+	refresh()
+	return true
+
+
 func _init() -> void:
 	name = "lienzo"
 	clip_contents = true
 	focus_mode = FOCUS_ALL
 	focus_entered.connect(queue_redraw)
 	focus_exited.connect(queue_redraw)
+	resized.connect(_redraw_view)
 	resized.connect(func() -> void:
 		if not _manual:
 			recenter(false))
@@ -82,6 +213,7 @@ func _ready() -> void:
 	_dungeon = root.call(&"layout_map") if root and root.has_method(&"layout_map") else {}
 	_places = UiMap.places(root)
 	_aloft = GameSession.world.region == &"abismo"
+	_setup_paper()
 	_map_detail.background_loaded.connect(_background_ready)
 	visibility_changed.connect(_background_visibility)
 	tree_exiting.connect(_release_background)
@@ -90,7 +222,13 @@ func _ready() -> void:
 
 
 func _release_background() -> void:
+	if _fog:
+		_fog.set_shader_parameter(&"survey", null)
+		_fog.set_shader_parameter(&"previous", null)
+		_mask = null
+		_revision = -1
 	_sheets.clear()
+	_redraw_view()
 	_satellite = false
 
 
@@ -98,6 +236,7 @@ func _background_visibility() -> void:
 	if not is_visible_in_tree():
 		_release_background()
 	elif _sheets.is_empty():
+		_sync_mask()
 		_load_background()
 
 
@@ -109,7 +248,7 @@ func _background_ready(aerial: Texture2D) -> void:
 		_satellite = true
 	else:
 		_legacy_background()
-	queue_redraw()
+	_redraw_view()
 
 
 func _load_background() -> void:
@@ -174,7 +313,10 @@ func refresh() -> void:
 	for id in ids:
 		if id != focus:
 			marks.append_array(marks_of(id).filter(func(m: Dictionary) -> bool: return not m.later))
-	set_process(focus != &"" or Coop.net.local_id > 0)
+	# Las misiones aceptadas conservan su objetivo, los ofrecimientos requieren una visita.
+	if _atlas and not _all_visible():
+		marks = marks.filter(func(m: Dictionary) -> bool: return m.kind != &"ofrece" or _atlas.state(m.pos) == 2)
+	set_process(focus != &"" or Coop.net.local_id > 0 or _atlas != null)
 	queue_redraw()
 
 ## Marks quest `id` and glides until the player and its place fit.
@@ -292,7 +434,13 @@ func _target_at(mouse: Vector2) -> Vector2:
 
 
 func _process(_delta: float) -> void:
-	queue_redraw() # el aro respira
+	if not is_visible_in_tree():
+		return
+	if _atlas and (_revision != _atlas.revision or (_paper.material == null) != _all_visible()):
+		_sync_mask()
+		refresh()
+	if focus != &"" or Coop.net.local_id > 0:
+		queue_redraw() # el aro respira
 
 ## Writes `text` next to `at` where it covers nothing. `force` writes it even if crowded.
 func _label(at: Vector2, r: float, text: String, color: Color, force := false) -> void:
@@ -324,19 +472,17 @@ func _occupy(at: Vector2, r: float) -> void:
 func _draw() -> void:
 	var s := _scale()
 	_used.clear()
-	draw_rect(Rect2(Vector2.ZERO, size), UiKit.OBSIDIAN)
 	if _map_detail.is_loading_background():
 		_label(size / 2.0, 20.0, "Cargando mapa…", UiKit.ASH, true)
 		return
-	for sheet: Array in _sheets:
-		var area: Rect2 = sheet[1]
-		draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false, Color.WHITE if (_aloft or _satellite) else Color(0.8, 0.8, 0.8))
-	if _satellite:
-		_map_detail.paint(self, LAND, center, s)
+	if _preview() and World.current.preview_grid and not _aloft and _dungeon.is_empty():
+		_grid()
 	if _dungeon.is_empty() and not _aloft:
 		# Debajo de misiones y compañeros, incluso al alejar hasta ver el continente.
 		var side := clampf(30.0 - s * 4.0, 16.0, 30.0)
 		for landmark: Dictionary in _landmarks.values():
+			if not _all_visible() and _atlas.state(landmark.pos) < (1 if landmark.kind in ["ciudad", "fortaleza"] else 2):
+				continue
 			var center_px := _to_px(landmark.pos)
 			# De cerca, dejar visible la geometría; el pie del icono apunta al lugar.
 			var icon_center := center_px - Vector2(0, side * 0.5) if s > 0.5 else center_px
@@ -423,15 +569,18 @@ func _draw() -> void:
 	if zoom < 0.6 and _dungeon.is_empty() and not _aloft: # de lejos se leen las tierras, no los lugares
 		var level := GameSession.character.level
 		for id: StringName in Mundo.centros():
+			var progress := _atlas.region_percent(id, Mundo.datos())
+			if progress <= 0.0 and not _all_visible():
+				continue
 			var def := Database.get_def(&"region", id) as RegionDefinition
 			var text: String = UiKit.REGION_NAMES.get(id, def.display_name)
-			_label(_to_px(Mundo.centros()[id]), 0.0, text + ("" if level >= def.level_min else " · Nv. %d" % def.level_min), UiKit.BONE if level >= def.level_min else UiKit.ASH, true)
+			_label(_to_px(Mundo.centros()[id]), 0.0, text + " · %.1f%%" % progress + ("" if level >= def.level_min else " · Nv. %d" % def.level_min), UiKit.BONE if level >= def.level_min else UiKit.ASH, true)
 	# Etiquetas, por importancia: la enfocada, las demás misiones, los lugares.
 	for m: Dictionary in marks:
 		if focus == &"" or m.quest == focus:
 			var color := UiKit.FRACTURE.lightened(0.35) if m.kind == &"mision" else UiGlyphs.QUEST_GOLD
 			_label(_to_px(m.pos), 36.0 if not ring.is_empty() and m == ring else 14.0, m.label, Color(color, 0.75 if m.later else 1.0), m.quest == focus and not m.later)
-	if _dungeon.is_empty() and not _aloft and s > 0.3:
+	if _dungeon.is_empty() and not _aloft and s > 0.3 and (_all_visible() or _atlas.state(Vector2(-136, -196)) == 2):
 		var valley := Continent.origin_of(&"valle")
 		var woods := _to_px(Vector2(valley.x-136,valley.z-196))
 		draw_circle(woods,94.0*s,Color(0.3,0.8,0.76,0.13))

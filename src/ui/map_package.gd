@@ -12,6 +12,10 @@ static func _valid(path: String, side: int) -> bool:
 
 
 static func verify() -> bool:
+	var fog := load("res://assets/shaders/map_fog.gdshader") as Shader
+	if fog == null or not fog.get_shader_uniform_list().any(func(u: Dictionary) -> bool: return u.name == "survey"):
+		push_error("Falta el shader de exploración o su máscara")
+		return false
 	if not _valid(Tiles.CONTINENT, 4096):
 		return false
 	for count: int in [4, 16]:
