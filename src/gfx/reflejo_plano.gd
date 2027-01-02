@@ -6,7 +6,7 @@ extends Node
 const GROUP := &"agua_plana"
 const SIN_REFLEJO := 1 << 19 ## capa de lo que el espejo no dibuja: el agua misma, el pasto y el sol con sombras. Las cámaras solo miran las capas 0 a 19
 const SOLO_REFLEJO := 1 << 20 ## el sol sin sombras del espejo
-const WATERS: Array[StringName] = [&"agua", &"agua_rio", &"agua_pantano", &"agua_hielo"]
+const WATERS: Array[StringName] = [&"agua", &"agua_rio", &"agua_pantano", &"agua_hielo", &"agua_biomas"]
 const REACH := 90.0
 const FAR := 220.0
 

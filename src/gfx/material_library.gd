@@ -256,7 +256,7 @@ static func _build(n: String) -> Material:
 			return shader_material("lava")
 		"pasto":
 			return shader_material("pasto")
-		"agua", "agua_rio", "agua_pantano", "agua_hielo":
+		"agua", "agua_rio", "agua_pantano", "agua_hielo", "agua_biomas":
 			return water(StringName(n))
 	return null
 
@@ -345,21 +345,33 @@ static func water(preset: StringName) -> ShaderMaterial:
 		img.generate_mipmaps()
 		_waves = ImageTexture.create_from_image(img)
 	m.set_shader_parameter(&"normal_olas", _waves)
-	var p: Dictionary = {}
+	if preset == &"agua_biomas":
+		m.set_shader_parameter(&"mezclar_biomas", true)
+		for tipo: String in ["rio", "pantano", "hielo"]:
+			var params := _water_params(StringName("agua_" + tipo))
+			for key: String in params:
+				if key != "hielo":
+					m.set_shader_parameter(tipo + "_" + key, params[key])
+	else:
+		var params := _water_params(preset)
+		for key: String in params:
+			m.set_shader_parameter(key, params[key])
+	return m
+
+
+static func _water_params(preset: StringName) -> Dictionary:
 	match preset:
 		&"agua_pantano":
-			p = {"color_somero": Color("2a331c"), "color_profundo": Color("070b04"), "color_espuma": Color("6f7a4a"),
+			return {"color_somero": Color("2a331c"), "color_profundo": Color("070b04"), "color_espuma": Color("6f7a4a"),
 				"claridad": 0.6, "olas_fuerza": 0.16, "flujo": Vector2(0.004, 0.003), "espuma_ancho": 0.25,
 				"refraccion": 0.01, "rugosidad": 0.1}
 		&"agua_rio":
-			p = {"color_somero": Color("3f625c"), "color_profundo": Color("0c2430"), "claridad": 1.8,
+			return {"color_somero": Color("3f625c"), "color_profundo": Color("0c2430"), "claridad": 1.8,
 				"olas_fuerza": 0.65, "flujo": Vector2(0.09, 0.02), "espuma_ancho": 0.5}
 		&"agua_hielo":
-			p = {"color_somero": Color("7aa9bd"), "color_profundo": Color("14374c"), "color_espuma": Color("c8dbe6"),
+			return {"color_somero": Color("7aa9bd"), "color_profundo": Color("14374c"), "color_espuma": Color("c8dbe6"),
 				"claridad": 1.2, "olas_fuerza": 0.12, "hielo": 1.0, "espuma_ancho": 0.4}
-	for k: String in p:
-		m.set_shader_parameter(k, p[k])
-	return m
+	return {}
 
 
 static func _foliage(n: String) -> ShaderMaterial:

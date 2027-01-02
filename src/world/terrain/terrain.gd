@@ -42,6 +42,15 @@ func build() -> void:
 	var mat := MaterialLibrary.terrain_material(data.control_a, data.control_b, data.layers,
 		Vector2(home.x, home.z) - Vector2.ONE * ((data.size - 1) * 0.5 + 0.5), Vector2.ONE * data.size) if data.control_rect.size == Vector2.ZERO \
 		else MaterialLibrary.terrain_material(data.control_a, data.control_b, data.layers, data.control_rect.position, data.control_rect.size, data.cliff)
+	if not data.extra_controls.is_empty():
+		mat.set_shader_parameter(&"capas_extra", data.extra_layers)
+		mat.set_shader_parameter(&"control2", data.extra_controls[0])
+		mat.set_shader_parameter(&"control3", data.extra_controls[1])
+		mat.set_shader_parameter(&"usar_extra", true)
+	if data.cliff_blend != null:
+		mat.set_shader_parameter(&"mezclar_roca", true)
+		mat.set_shader_parameter(&"pesos_roca", data.cliff_blend)
+		mat.set_shader_parameter(&"centro_roca", Vector2(home.x, home.z))
 	var n := (data.size - 1) / CHUNK
 	if not data.meshes.is_empty():
 		for level: Array in BLOCKS: # de mayor a menor: cada nodo cuelga del bloque que lo contiene
