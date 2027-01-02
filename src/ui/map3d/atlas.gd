@@ -16,6 +16,26 @@ var pitch := deg_to_rad(55.0)
 var exaggeration := 1.5
 var step := 0
 var height_tex: ImageTexture
+var sky: TerrainData
+var area := LAND
+var survey: Texture2D
+var revealed := false
+
+
+func set_survey(mask: Texture2D, show_all: bool) -> void:
+	survey = mask
+	revealed = show_all
+	ground.set_shader_parameter("survey", mask)
+	ground.set_shader_parameter("show_all", show_all)
+
+
+func set_sky(data: TerrainData, bounds: Rect2) -> void:
+	sky = data
+	area = bounds
+	var image := Image.create_from_data(data.size, data.size, false, Image.FORMAT_RF, data.heights.to_byte_array())
+	ground.set_shader_parameter("sky_height", ImageTexture.create_from_image(image))
+	ground.set_shader_parameter("sky_layer", true)
+	ground.set_shader_parameter("bounds", Vector4(area.position.x,area.position.y,area.size.x,area.size.y))
 
 
 func setup(data: MundoData, satellite: Texture2D) -> void:
@@ -37,6 +57,10 @@ func setup(data: MundoData, satellite: Texture2D) -> void:
 	height_tex = ImageTexture.create_from_image(Image.create_from_data(2048, 2048, false, Image.FORMAT_RG8, data.alto))
 	ground.set_shader_parameter("heights", height_tex)
 	ground.set_shader_parameter("satellite", satellite)
+	if data.agua.size() == 1025 * 1025 * 2:
+		var levels := Image.create_from_data(1025,1025,false,Image.FORMAT_RG8,data.agua)
+		ground.set_shader_parameter("levels", ImageTexture.create_from_image(levels))
+		ground.set_shader_parameter("wet", true)
 
 
 static func grid(spacing: int) -> ArrayMesh:
@@ -61,7 +85,13 @@ static func grid(spacing: int) -> ArrayMesh:
 
 
 func height(p: Vector2) -> float:
-	return world_data.alto_en(p.x, p.y) * exaggeration
+	if sky:
+		var local := p - area.get_center()
+		return sky.height_at(local.x, local.y) * exaggeration
+	var h := world_data.alto_en(p.x, p.y)
+	if not world_data.agua.is_empty():
+		h = maxf(h, world_data.agua_en(p.x, p.y))
+	return h * exaggeration
 
 
 func pan(delta: Vector2) -> Vector2:
@@ -108,6 +138,9 @@ func sync(at: Vector2, scale_px: float) -> void:
 	var radius := extent / sin(pitch) + 420.0 / tan(pitch)
 	var first := Vector2i(((at - LAND.position - Vector2.ONE * radius) / TILE).floor()).clampi(0, 16)
 	var end := Vector2i(((at - LAND.position + Vector2.ONE * radius) / TILE).ceil()).clampi(0, 16)
+	if sky:
+		first = first.max(Vector2i(((area.position - LAND.position) / TILE).floor()))
+		end = end.min(Vector2i(((area.end - LAND.position) / TILE).ceil())).max(first)
 	var rect := Rect2i(first, end - first)
 	for key: Vector2i in patches.keys():
 		if not rect.has_point(key):
