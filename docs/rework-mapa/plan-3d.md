@@ -2,13 +2,13 @@
 
 ## Punto de reanudación
 
-A integrada. B conserva la superficie del agua en todo momento. El Abismo usa su propio relieve y máscara. Sigue C, geometría y ambiente.
+A y B integradas en las PR #18 y #19. C usa mallas lejanas existentes, rutas y vegetación por densidad. Sigue D, controles e interacción.
 
 ## Checklist de implementación
 
 - [x] A · 1–5. Mundo aislado, datos de altura, malla a cinco resoluciones, vista satelital y cámara. La captura limpia se integra con el generador de E.
 - [x] B · 6–9. Máscaras por personaje, niebla, superficie del agua y capas elevadas.
-- [ ] C · 10–13. Edificios, vegetación, caminos, puentes e iluminación.
+- [x] C · 10–13. Edificios, vegetación, caminos, puentes e iluminación.
 - [ ] D · 14–15. Marcadores, misiones, cooperativo, selección y viaje. Habilitar el cambio de vista al jugador.
 - [ ] E · 16–18. Presupuestos, detalle incremental, captura limpia, herramientas de desarrollo.
 - [ ] F · 19–21. Pruebas de integración, paquete y reglas de mantenimiento.

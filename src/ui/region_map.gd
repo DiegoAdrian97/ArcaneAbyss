@@ -92,12 +92,26 @@ func toggle_relief() -> bool:
 			return false
 		relief.set_sky(terrain.data, _sheets[0][1])
 	relief.set_survey(_mask, _all_visible())
+	var origins := {}
+	for id: String in ["valle","ciudad","marjal","cordillera","abismo"]:
+		if (id == "abismo") == _aloft:
+			var origin := Continent.origin_of(StringName(id))
+			origin.y = 0.0
+			origins[id] = origin
+	relief.populate(origins, [] if _aloft else Mundo.info().get("caminos", []), _known_patch)
 	add_child(relief)
 	relief.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	_paper.hide()
 	_manual = true
 	_redraw_view()
 	return true
+
+
+func _known_patch(pos: Vector2) -> bool:
+	if _all_visible():
+		return true
+	var tile := Vector2i(((pos - LAND.position)/512).floor())
+	return LAND.has_point(pos) and _atlas.detail_at(tile.x,tile.y,true)
 
 
 var _paper: Control

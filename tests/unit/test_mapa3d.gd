@@ -49,3 +49,16 @@ func test_capas() -> void:
 	a.set_sky(sky, Rect2(-4,-4,8,8))
 	eq(a.height(Vector2.ZERO), 18.0, "Relieve propio del Abismo")
 	a.free()
+
+
+func test_escenario() -> void:
+	var d := MundoData.new()
+	d.alto.resize(2048*2048*2)
+	d.agua.resize(1025*1025*2)
+	var scene := Atlas.Scenery.new()
+	scene.configure(d, {}, [["ruta", [[0,0],[12,12],[20,30]]]], func(_p: Vector2) -> bool: return false)
+	scene.update_view(Vector2.ZERO,500.0,false)
+	ok(scene.queue.is_empty(), "Sin detalle en lo desconocido")
+	ok(scene.detail.shader.get_shader_uniform_list().size() >= 3, "Niebla también en edificios")
+	ok(scene.get_child(-1) is MultiMeshInstance3D,"Senderos agrupados")
+	scene.free()

@@ -20,6 +20,16 @@ var sky: TerrainData
 var area := LAND
 var survey: Texture2D
 var revealed := false
+const Scenery = preload("res://src/ui/map3d/scenery.gd")
+var scenery: Scenery
+
+
+func populate(origins: Dictionary, roads: Array, known: Callable) -> void:
+	scenery = Scenery.new()
+	view.add_child(scenery)
+	scenery.configure(world_data, origins, roads, known)
+	set_survey(survey, revealed)
+
 
 
 func set_survey(mask: Texture2D, show_all: bool) -> void:
@@ -27,6 +37,12 @@ func set_survey(mask: Texture2D, show_all: bool) -> void:
 	revealed = show_all
 	ground.set_shader_parameter("survey", mask)
 	ground.set_shader_parameter("show_all", show_all)
+	if scenery:
+		scenery.detail.set_shader_parameter("survey", mask)
+		scenery.detail.set_shader_parameter("show_all", show_all)
+		scenery.last = Vector3.INF
+		if size.x > 0:
+			scenery.update_view(pivot,size.length()/ppm,sky != null)
 
 
 func set_sky(data: TerrainData, bounds: Rect2) -> void:
@@ -165,3 +181,6 @@ func sync(at: Vector2, scale_px: float) -> void:
 			if patches[key].mesh != grids[next]:
 				patches[key].mesh = grids[next]
 	step = next
+	if scenery:
+		scenery.detail.set_shader_parameter("vertical",exaggeration)
+		scenery.update_view(pivot,size.length()/ppm,sky != null)
