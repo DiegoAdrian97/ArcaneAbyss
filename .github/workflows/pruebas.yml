@@ -29,6 +29,14 @@ jobs:
           python -m py_compile tools/mapa/generar_mapa.py docs/rework-mapa/dibujar.py
           test -s tests/python/test_cartografia_integracion.py
           python -m unittest discover -s tests/python -v
+      - name: Revisar las 480 uniones publicadas
+        run: python tools/mapa/generar_mapa.py --validar --origen assets/maps/sectores --informe "$RUNNER_TEMP/cartografia"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: revision-cartografia
+          path: ${{ runner.temp }}/cartografia/
+          retention-days: 7
 
   # Importa una sola vez y deja .godot en la caché; la matriz la restaura y solo reimporta lo que cambió.
   importar:
@@ -62,6 +70,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - nombre: "mapa: verificar 273 texturas"
+            cmd: >-
+              godot --headless --path . --quit-after 120 --log-file /tmp/mapas.log -- --verify-map-package
+              && grep -Fq "MAP_PACKAGE_OK 273/273" /tmp/mapas.log
           - { nombre: "compila todo", cmd: "bash tools/gd check" }
           - { nombre: "unitarias 1 de 3", cmd: "bash tools/gd run -s res://tests/run.gd -- 1/3" }
           - { nombre: "unitarias 2 de 3", cmd: "bash tools/gd run -s res://tests/run.gd -- 2/3" }

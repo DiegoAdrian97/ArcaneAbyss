@@ -120,6 +120,17 @@ def build(play, log):
         run_engine([*godot, "--export-release", "Windows", game], log, env)
         if not game.is_file() or not game.with_suffix(".pck").is_file():
             raise RuntimeError("Godot no generó el ejecutable y su archivo PCK.")
+        print("Verificando las 273 texturas desde el PCK con perfil limpio…", flush=True)
+        clean = env.copy()
+        for key in ("APPDATA", "LOCALAPPDATA"):
+            profile = work / "perfil-limpio" / key
+            profile.mkdir(parents=True)
+            clean[key] = str(profile)
+        check_log = work / "mapas.log"
+        run_engine([game, "--headless", "--quit-after", "120", "--log-file", check_log,
+                    "--", "--verify-map-package"], log, clean)
+        if "MAP_PACKAGE_OK 273/273" not in check_log.read_text(encoding="utf-8", errors="replace"):
+            raise RuntimeError("La verificación de cartografía del PCK no terminó.")
         print("Comprobando el arranque sin ventana…", flush=True)
         run_engine([game, "--headless", "--quit-after", "120", "--log-file", work / "startup.log"], log, env)
 

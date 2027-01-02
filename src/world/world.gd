@@ -9,7 +9,7 @@ const AGGRO_RANGE := 35.0
 const CLOSE_RANGE := 6.0
 const WAKE_DIST := 74.0 ## más cerca que esto se despiertan los dormidos a la vista
 const BEHIND_DIST := 45.0 ## a tu espalda y más lejos que esto tampoco se simulan (ya no dan sombra)
-const MAP_BAKER_ENABLED := true
+var _map_hotkeys := OS.has_feature("editor") and OS.get_cmdline_user_args().has("--map-baker-hotkeys")
 
 
 const MAP_BAKER_PATH := "res://tools/mapa/map_baker.gd"
@@ -456,7 +456,7 @@ static func spill(parent: Node, pos: Vector3, loot: Dictionary) -> Array[LootDro
 
 func _get_map_baker() -> Node:
 
-	if not MAP_BAKER_ENABLED:
+	if not OS.has_feature("editor") or Coop.net.local_id > 0:
 		return null
 
 	if not is_instance_valid(continent):
@@ -525,6 +525,8 @@ func _start_map_baker_full_refresh() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if not _map_hotkeys or Coop.net.local_id > 0:
+		return
 
 	if not event is InputEventKey:
 		return
