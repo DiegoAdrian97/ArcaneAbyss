@@ -79,10 +79,19 @@ func toggle_relief() -> bool:
 		_paper.show()
 		_redraw_view()
 		return true
-	if not _all_visible() or not _satellite or _sheets.is_empty() or not Mundo.datos():
+	if not _preview() or not (_satellite or _aloft) or _sheets.is_empty() or not Mundo.datos() or not _mask:
 		return false
 	relief = Atlas3D.new()
 	relief.setup(Mundo.datos(), _sheets[0][0])
+	if _aloft:
+		var region := World.current.level_root
+		var terrain := region.get_node_or_null("Terrain") as Terrain if region else null
+		if not terrain or not terrain.data:
+			relief.free()
+			relief = null
+			return false
+		relief.set_sky(terrain.data, _sheets[0][1])
+	relief.set_survey(_mask, _all_visible())
 	add_child(relief)
 	relief.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	_paper.hide()
@@ -149,6 +158,8 @@ func _sync_mask() -> void:
 			_fog.set_shader_parameter(&"fade", 1.0)
 		_revision = _atlas.revision
 		survey_changed.emit()
+	if relief:
+		relief.set_survey(_mask, _all_visible())
 	_paper.queue_redraw()
 
 
@@ -217,8 +228,6 @@ func preview_key(code: Key) -> bool:
 			_map_detail._clear()
 		_:
 			return false
-	if relief and not _all_visible():
-		toggle_relief()
 	_sync_mask()
 	refresh()
 	return true
@@ -472,9 +481,6 @@ func _process(_delta: float) -> void:
 	if not is_visible_in_tree():
 		return
 	if relief:
-		if not _all_visible():
-			toggle_relief()
-			return
 		var move := Vector2(int(Input.is_physical_key_pressed(KEY_D)) - int(Input.is_physical_key_pressed(KEY_A)), int(Input.is_physical_key_pressed(KEY_S)) - int(Input.is_physical_key_pressed(KEY_W)))
 		var turn := int(Input.is_physical_key_pressed(KEY_E)) - int(Input.is_physical_key_pressed(KEY_Q))
 		if move != Vector2.ZERO or turn:

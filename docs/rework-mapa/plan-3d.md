@@ -2,12 +2,12 @@
 
 ## Punto de reanudación
 
-[PR #17](https://github.com/DiegoAdrian97/ArcaneAbyss/pull/17) integrada. La primera entrega habilita el relieve en la vista de desarrollo. Se mantiene el mapa 2D en partidas normales hasta completar la niebla y la interacción.
+A integrada. B conserva la superficie del agua en todo momento. El Abismo usa su propio relieve y máscara. Sigue C, geometría y ambiente.
 
 ## Checklist de implementación
 
 - [x] A · 1–5. Mundo aislado, datos de altura, malla a cinco resoluciones, vista satelital y cámara. La captura limpia se integra con el generador de E.
-- [ ] B · 6–9. Máscaras por personaje, niebla, agua, vista submarina y capas elevadas.
+- [x] B · 6–9. Máscaras por personaje, niebla, superficie del agua y capas elevadas.
 - [ ] C · 10–13. Edificios, vegetación, caminos, puentes e iluminación.
 - [ ] D · 14–15. Marcadores, misiones, cooperativo, selección y viaje. Habilitar el cambio de vista al jugador.
 - [ ] E · 16–18. Presupuestos, detalle incremental, captura limpia, herramientas de desarrollo.

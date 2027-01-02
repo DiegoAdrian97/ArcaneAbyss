@@ -137,7 +137,7 @@ func _fill() -> void:
 	hint("Arrastrar  ←↑↓→", "Mover")
 	hint("C", "Centrar")
 	if is_instance_valid(world) and world.map_preview():
-		hint("Tab", "Relieve con F7")
+		hint("Tab", "Relieve")
 		hint("Ctrl + Shift + T", "Teletransportar")
 		hint("F6 / F7 / F8", "Zonas / Revelar / Reiniciar")
 

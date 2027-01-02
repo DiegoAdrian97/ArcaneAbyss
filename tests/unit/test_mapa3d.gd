@@ -28,3 +28,24 @@ func test_camara() -> void:
 		ok(a.patches.size() * 2 * (512 / a.step) ** 2 <= 500000, "Presupuesto")
 	ok(a.ground.shader.get_shader_uniform_list().size() >= 3, "Shader de terreno")
 	a.free()
+
+
+func test_capas() -> void:
+	var a := Atlas.new()
+	var d := MundoData.new()
+	d.alto.resize(2048 * 2048 * 2)
+	d.agua.resize(1025 * 1025 * 2)
+	d.agua.fill(20)
+	var tex := ImageTexture.create_from_image(Image.create_empty(8,8,false,Image.FORMAT_R8))
+	a.setup(d, tex)
+	a.set_survey(tex, false)
+	ok(not a.ground.get_shader_parameter("show_all"), "Sin revelar")
+	var water := a.height(Vector2.ZERO)
+	ok(is_equal_approx(water, d.agua_en(0,0)*1.5), "Solo superficie del agua")
+	var sky := TerrainData.new()
+	sky.size = 9
+	sky.heights.resize(81)
+	sky.heights.fill(12)
+	a.set_sky(sky, Rect2(-4,-4,8,8))
+	eq(a.height(Vector2.ZERO), 18.0, "Relieve propio del Abismo")
+	a.free()
