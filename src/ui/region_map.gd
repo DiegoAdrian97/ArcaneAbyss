@@ -229,6 +229,15 @@ func set_zoom(z: float) -> void:
 	_take_over()
 	zoom = clampf(z, FAR if _dungeon.is_empty() else 1.0, 6.0)
 
+## Mantener el punto del mundo bajo el cursor incluso al cambiar de escala de detalle.
+func zoom_at(pixel: Vector2, value: float) -> void:
+	if _scale() <= 0.0:
+		return
+	var before := _to_world(pixel)
+	set_zoom(value)
+	center += before - _to_world(pixel)
+
+
 func _take_over() -> void:
 	_manual = true
 	if _tween:
@@ -260,7 +269,10 @@ func teleport_target() -> Vector2:
 	if not _dungeon.is_empty():
 		return Vector2.INF
 
-	var mouse := get_local_mouse_position()
+	return _target_at(get_local_mouse_position())
+
+
+func _target_at(mouse: Vector2) -> Vector2:
 
 	if not Rect2(Vector2.ZERO, size).has_point(mouse):
 		return Vector2.INF
@@ -270,7 +282,10 @@ func teleport_target() -> Vector2:
 
 	var target := _to_world(mouse)
 
-	if not LAND.has_point(target):
+	if _aloft:
+		if _sheets.is_empty() or not (_sheets[0][1] as Rect2).has_point(target):
+			return Vector2.INF
+	elif not LAND.has_point(target):
 		return Vector2.INF
 
 	return target
@@ -318,15 +333,17 @@ func _draw() -> void:
 		draw_texture_rect(sheet[0], Rect2(_to_px(area.position), area.size * s), false, Color.WHITE if (_aloft or _satellite) else Color(0.8, 0.8, 0.8))
 	if _satellite:
 		_map_detail.paint(self, LAND, center, s)
-	if _dungeon.is_empty() and not _aloft and zoom < 0.25:
+	if _dungeon.is_empty() and not _aloft:
 		# Debajo de misiones y compañeros, incluso al alejar hasta ver el continente.
-		var side := clampf(22.0 + s * 8.0, 22.0, 34.0)
+		var side := clampf(30.0 - s * 4.0, 16.0, 30.0)
 		for landmark: Dictionary in _landmarks.values():
 			var center_px := _to_px(landmark.pos)
-			var bounds := Rect2(center_px - Vector2.ONE * side * 0.5, Vector2.ONE * side)
+			# De cerca, dejar visible la geometría; el pie del icono apunta al lugar.
+			var icon_center := center_px - Vector2(0, side * 0.5) if s > 0.5 else center_px
+			var bounds := Rect2(icon_center - Vector2.ONE * side * 0.5, Vector2.ONE * side)
 			if bounds.intersects(Rect2(Vector2.ZERO, size)):
 				draw_texture_rect(_icons[landmark.kind], bounds, false)
-				_occupy(center_px, side * 0.5)
+				_occupy(icon_center, side * 0.5)
 	if _sheets.is_empty() and _dungeon.is_empty():
 		_label(size / 2.0, 20.0, "Nadie dibujó este lugar.", UiKit.ASH, true)
 	for r: Dictionary in _dungeon.get("rooms", []):
@@ -360,7 +377,7 @@ func _draw() -> void:
 	var pois: Array[Dictionary] = []
 	for id: StringName in _places:
 		var m: Dictionary = _places[id]
-		if s > 0.6 and m.poi and GameSession.world.pois.has(id) and not (m.node as Node).get_parent().has_meta(&"lugar") and not marks.any(func(q: Dictionary) -> bool: return q.pos.distance_to(m.pos) < 3.0):
+		if s > 0.6 and m.poi and is_instance_valid(m.node) and (m.node as Node).is_inside_tree() and GameSession.world.pois.has(id) and not (m.node as Node).get_parent().has_meta(&"lugar") and not marks.any(func(q: Dictionary) -> bool: return q.pos.distance_to(m.pos) < 3.0):
 			UiGlyphs.mark(self, &"lugar", _to_px(m.pos), 8.0)
 			_occupy(_to_px(m.pos), 8.0)
 			pois.append(m)
@@ -441,7 +458,7 @@ func _gui_input(event: InputEvent) -> void:
 	var mm := event as InputEventMouseMotion
 	var pan := Input.get_vector(&"ui_left", &"ui_right", &"ui_up", &"ui_down") if event is InputEventKey else Vector2.ZERO
 	if mb and mb.pressed and mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
-		set_zoom(zoom * (1.2 if mb.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.2))
+		zoom_at(mb.position, zoom * (1.2 if mb.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.2))
 	elif mb and mb.button_index == MOUSE_BUTTON_LEFT:
 		if mb.pressed:
 			_press = mb.position

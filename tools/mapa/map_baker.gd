@@ -203,6 +203,9 @@ func _invisible_surface() -> Material:
 
 
 func _collect(node: Node, area: Rect2) -> void:
+	# La región aérea puede seguir cargada por ser el nivel activo.
+	if node is Region and (node as Region).region_id == &"abismo":
+		return
 	if node is CharacterBody3D or node is RigidBody3D or node is GPUParticles3D or node is CPUParticles3D or node is Viewport:
 		return
 	if node.is_in_group(&"map_baker_exclude") or node.is_in_group(&"enemies") or node.is_in_group(&"atmosfera"):
@@ -237,6 +240,9 @@ func capture_tile(x: int, z: int, test := false) -> Error:
 
 	if x >= TILE_COUNT or z >= TILE_COUNT:
 		return ERR_INVALID_PARAMETER
+
+	if not baking or not is_instance_valid(continent) or not is_instance_valid(viewport) or not is_instance_valid(camera):
+		return ERR_UNCONFIGURED
 
 	var area := tile_area(x, z)
 
@@ -274,7 +280,7 @@ func capture_tile(x: int, z: int, test := false) -> Error:
 	var image := viewport.get_texture().get_image()
 	_clear_snapshot()
 
-	if image == null or image.is_empty():
+	if image == null or image.is_empty() or image.get_size() != Vector2i(TILE_RESOLUTION, TILE_RESOLUTION):
 		return ERR_CANT_CREATE
 
 	var directory := ProjectSettings.globalize_path("user://map_baker/pruebas/" if test else OUTPUT)
@@ -416,6 +422,9 @@ func begin_bake() -> bool:
 		return false
 
 	if not is_instance_valid(continent.mundo):
+		return false
+
+	if continent.map_baking or continent.mundo.map_baking:
 		return false
 
 	if not _acquire_bake_lock():
