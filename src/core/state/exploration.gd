@@ -6,6 +6,9 @@ const STRIDE := SIDE >> 2
 const BYTES := SIDE * STRIDE
 const ORIGIN := Vector2(-4096, -3328)
 const LAND := Rect2(ORIGIN, Vector2(8192, 8192))
+# La cola comprimida conserva los contadores. Si se mueven los biomas,
+# reconstruirlos una vez desde la máscara, sin perder ninguna visita.
+const META := 8 + 256 + 16 + 256 * 4
 const SEEN := 1
 const VISITED := 2
 const SHARE := 80.0
@@ -19,6 +22,7 @@ var _regional := PackedByteArray()
 var _last: Dictionary = {}
 var _saved := ""
 var _indexed := true
+var _zone_hash := 0
 var _totals := PackedInt32Array()
 
 
@@ -61,9 +65,19 @@ func index_map(zones: PackedByteArray) -> void:
 		_detail.resize(256)
 		_regional.resize(16)
 		regions.resize(256)
+		_zone_hash = hash(zones)
 	if _indexed:
 		return
 	_indexed = true
+	var current := hash(zones)
+	if current == _zone_hash:
+		return
+	_zone_hash = current
+	_saved = ""
+	visited = 0
+	regions.fill(0)
+	_detail.fill(0)
+	_regional.fill(0)
 	for i in bits.size():
 		var b := bits[i]
 		if not (b & 170):
@@ -134,7 +148,14 @@ func region_percent(id: StringName, d: MundoData) -> float:
 
 func encode() -> String:
 	if _saved.is_empty() and not bits.is_empty():
-		_saved = Marshalls.raw_to_base64(bits.compress(FileAccess.COMPRESSION_ZSTD))
+		var payload := bits.duplicate()
+		payload.resize(BYTES + 8)
+		payload.encode_u32(BYTES, _zone_hash)
+		payload.encode_u32(BYTES + 4, visited)
+		payload.append_array(_detail)
+		payload.append_array(_regional)
+		payload.append_array(regions.to_byte_array())
+		_saved = Marshalls.raw_to_base64(payload.compress(FileAccess.COMPRESSION_ZSTD))
 	return _saved
 
 
@@ -144,12 +165,25 @@ func restore(value: Variant) -> void:
 	var raw := Marshalls.base64_to_raw(value)
 	if raw.is_empty():
 		return
-	var decoded := raw.decompress(BYTES, FileAccess.COMPRESSION_ZSTD)
-	if decoded.size() != BYTES:
+	var decoded := raw.decompress(BYTES + META, FileAccess.COMPRESSION_ZSTD)
+	# Primera versión de la niebla: únicamente la máscara, sin contadores.
+	if decoded.size() == BYTES:
+		bits = decoded
+		_detail.resize(256)
+		_regional.resize(16)
+		regions.resize(256)
+		_zone_hash = -1
+		_indexed = false
+		revision += 1
 		return
-	bits = decoded
-	_detail.resize(256)
-	_regional.resize(16)
-	regions.resize(256)
+	if decoded.size() != BYTES + META or decoded.decode_u32(BYTES + 4) > SIDE * SIDE:
+		return
+	bits = decoded.slice(0, BYTES)
+	_zone_hash = decoded.decode_u32(BYTES)
+	visited = decoded.decode_u32(BYTES + 4)
+	_detail = decoded.slice(BYTES + 8, BYTES + 264)
+	_regional = decoded.slice(BYTES + 264, BYTES + 280)
+	regions = decoded.slice(BYTES + 280).to_int32_array()
+	_saved = value
 	_indexed = false
 	revision += 1
