@@ -62,6 +62,13 @@ func test_regiones_y_guardado() -> void:
 	eq(b.regions, a.regions, "Recuento por región")
 	ok(b.detail_at(0, 0, true), "Recuperar detalle")
 	ok(b.percent() > 0 and b.percent() < 1, "Progreso del continente")
+	var c := Survey.new()
+	c.restore(a.encode())
+	data.zona.fill(0)
+	c.index_map(data.zona)
+	eq(c.regions[0], a.visited, "Recontar si cambian los límites del bioma")
+	eq(c.regions[1], 0, "Sin porcentajes viejos")
+	eq(c.bits, a.bits, "Conservar lo explorado después del rework")
 
 
 func test_incremental_equivale_a_discos_completos() -> void:
