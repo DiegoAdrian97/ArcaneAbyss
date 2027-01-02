@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode cull_back, diffuse_burley;
 #include "res://assets/shaders/comun.gdshaderinc"
-// Heightmap terrain: control0/1 RGBA = weights of the 8 region layers; only the 3 heaviest are sampled.
+// Heightmap terrain: up to 16 layers in procedural sectors; only the 3 heaviest are sampled.
 // Terrain mesh must not be rotated. Vertex colour R = vegetation shade / AO.
 
 uniform sampler2DArray terreno_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -10,7 +10,15 @@ uniform sampler2DArray terreno_orm : filter_linear_mipmap, repeat_enable;
 uniform sampler2D control0 : hint_default_black, filter_linear, repeat_disable;
 uniform sampler2D control1 : hint_default_transparent, filter_linear, repeat_disable;
 uniform int capas[8];
+uniform bool usar_extra = false;
+uniform sampler2D control2 : hint_default_transparent, filter_linear, repeat_disable;
+uniform sampler2D control3 : hint_default_transparent, filter_linear, repeat_disable;
+uniform int capas_extra[8];
 uniform int capa_acantilado = 5;
+uniform bool mezclar_roca = false;
+uniform sampler2D pesos_roca : filter_linear, repeat_disable;
+uniform vec2 centro_roca;
+varying vec3 mezcla_roca;
 uniform vec2 terreno_origen = vec2(-128.0);
 uniform vec2 terreno_tam = vec2(256.0);
 uniform float metros_por_textura = 3.0;
@@ -21,16 +29,29 @@ varying vec3 w_nor;
 void vertex() {
 	w_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	w_nor = normalize(MODEL_NORMAL_MATRIX * NORMAL);
+	mezcla_roca = vec3(1.0, 0.0, 0.0);
+	if (mezclar_roca) {
+		// Centrar los extremos de los 256 m en los texeles 0 y 32.
+		vec2 texel = (w_pos.xz - centro_roca) / 8.0 + 16.5;
+		mezcla_roca = textureLod(pesos_roca, texel / 33.0, 0.0).rgb;
+	}
 }
 
 void fragment() {
 	vec2 cuv = (w_pos.xz - terreno_origen) / terreno_tam;
 	vec4 c0 = texture(control0, cuv);
 	vec4 c1 = texture(control1, cuv);
-	float w[8] = { c0.r, c0.g, c0.b, c0.a, c1.r, c1.g, c1.b, c1.a };
+	vec4 c2 = vec4(0.0);
+	vec4 c3 = vec4(0.0);
+	if (usar_extra) {
+		c2 = texture(control2, cuv);
+		c3 = texture(control3, cuv);
+	}
+	float w[16] = { c0.r, c0.g, c0.b, c0.a, c1.r, c1.g, c1.b, c1.a,
+		c2.r, c2.g, c2.b, c2.a, c3.r, c3.g, c3.b, c3.a };
 	ivec3 id = ivec3(0);
 	vec3 wt = vec3(0.0);
-	for (int i = 0; i < 8; i++) {
+	for (int i = 0; i < (usar_extra ? 16 : 8); i++) {
 		if (w[i] > wt.x) {
 			wt = vec3(w[i], wt.x, wt.y);
 			id = ivec3(i, id.x, id.y);
@@ -43,6 +64,10 @@ void fragment() {
 		}
 	}
 	if (wt.x <= 0.01) wt.x = 1.0;
+	for (int i = 0; i < 3; i++) {
+		int slot = id[i];
+		id[i] = slot < 8 ? capas[slot] : capas_extra[slot - 8];
+	}
 
 	vec2 uv = w_pos.xz / metros_por_textura;
 	// Gentle warp so straight tile rows never line up.
@@ -63,9 +88,9 @@ void fragment() {
 	for (int k = 0; k < 3; k++) {
 		hs[k] = -10.0;
 		if (wt[k] > 0.01) {
-			vec3 t = vec3(uv, float(capas[id[k]]));
+			vec3 t = vec3(uv, float(id[k]));
 			// Cobble sits a bit darker than the pale source set.
-			als[k] = textureGrad(terreno_albedo, t, dx, dy).rgb * (capas[id[k]] == 7 ? 0.8 : 1.0);
+			als[k] = textureGrad(terreno_albedo, t, dx, dy).rgb * (id[k] == 7 ? 0.8 : 1.0);
 			orms[k] = textureGrad(terreno_orm, t, dx, dy).rgb;
 			nrms[k] = textureGrad(terreno_normal, t, dx, dy).rg * 2.0 - 1.0;
 			hs[k] = wt[k] * 1.6 + orms[k].b * 0.7;
@@ -91,7 +116,7 @@ void fragment() {
 	float dominance = smoothstep(0.0, 0.32, wt.x - wt.y);
 	vec3 big = alb;
 	if (far_mix * dominance > 0.0) {
-		big = textureGrad(terreno_albedo, vec3(uv.yx * 0.17, float(capas[id.x])), dx.yx * 0.17, dy.yx * 0.17).rgb;
+		big = textureGrad(terreno_albedo, vec3(uv.yx * 0.17, float(id.x)), dx.yx * 0.17, dy.yx * 0.17).rgb;
 	}
 	// Solo modular valor: un cambio de capa dominante no debe cambiar el color a distancia.
 	float lightness = dot(big, vec3(0.2126, 0.7152, 0.0722));
@@ -109,12 +134,21 @@ void fragment() {
 	if (cliff > 0.001) {
 		vec2 bw = pow(abs(n.xz), vec2(4.0));
 		bw /= max(bw.x + bw.y, 0.001);
-		vec3 px = vec3(ux, float(capa_acantilado));
-		vec3 pz = vec3(uz, float(capa_acantilado));
-		vec3 ca = textureGrad(terreno_albedo, px, ddx_x, ddy_x).rgb * bw.x + textureGrad(terreno_albedo, pz, ddx_z, ddy_z).rgb * bw.y;
-		vec2 tx = textureGrad(terreno_normal, px, ddx_x, ddy_x).rg * 2.0 - 1.0;
-		vec2 tz = textureGrad(terreno_normal, pz, ddx_z, ddy_z).rg * 2.0 - 1.0;
-		vec3 co = textureGrad(terreno_orm, px, ddx_x, ddy_x).rgb * bw.x + textureGrad(terreno_orm, pz, ddx_z, ddy_z).rgb * bw.y;
+		vec3 ca = vec3(0.0);
+		vec3 co = vec3(0.0);
+		vec2 tx = vec2(0.0);
+		vec2 tz = vec2(0.0);
+		vec3 pesos = mezcla_roca / max(dot(mezcla_roca, vec3(1.0)), 0.001);
+		vec3 capas_roca = mezclar_roca ? vec3(5.0, 10.0, 12.0) : vec3(float(capa_acantilado));
+		for (int i = 0; i < 3; i++) {
+			if (pesos[i] <= 0.0) continue;
+			vec3 px = vec3(ux, capas_roca[i]);
+			vec3 pz = vec3(uz, capas_roca[i]);
+			ca += pesos[i] * (textureGrad(terreno_albedo, px, ddx_x, ddy_x).rgb * bw.x + textureGrad(terreno_albedo, pz, ddx_z, ddy_z).rgb * bw.y);
+			tx += pesos[i] * (textureGrad(terreno_normal, px, ddx_x, ddy_x).rg * 2.0 - 1.0);
+			tz += pesos[i] * (textureGrad(terreno_normal, pz, ddx_z, ddy_z).rg * 2.0 - 1.0);
+			co += pesos[i] * (textureGrad(terreno_orm, px, ddx_x, ddy_x).rgb * bw.x + textureGrad(terreno_orm, pz, ddx_z, ddy_z).rgb * bw.y);
+		}
 		vec3 n_side = normalize(n + vec3(0.0, tx.y, tx.x) * bw.x + vec3(tz.x, tz.y, 0.0) * bw.y);
 		// Horizontal strata give cliffs a readable, painted structure.
 		float strata = ruido(vec2(w_pos.y * 0.09, (w_pos.x + w_pos.z) * 0.006)).r;

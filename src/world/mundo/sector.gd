@@ -10,7 +10,6 @@ const Lugares := preload("res://src/world/mundo/lugares.gd")
 ## Zonas hechas a mano: centro x, z y medio lado.
 const MANO: Dictionary[StringName, Vector3] = {&"valle": Vector3(0, 0, 384), &"ciudad": Vector3(0, 928, 544),
 	&"marjal": Vector3(-800, 928, 256), &"cordillera": Vector3(800, 928, 256)}
-const PARECIDA: Array[int] = [1, 0, 6, 0, 12, 6, 5, 15, 9, 10, 5, 1, 4, 3, 6, 5]
 const ACANTILADO := {&"cordillera": 10, &"cumbres_eternas": 10, &"calcinadas": 12, &"dimension_vacio": 12}
 const AGUA := {&"marjal": "agua_pantano", &"pantano_almas": "agua_pantano", &"cordillera": "agua_hielo", &"cumbres_eternas": "agua_hielo",
 	&"archipielago": "agua_rio", &"sumergido": "agua"}
@@ -314,16 +313,7 @@ static func relieve(d: MundoData, k: Vector2i) -> PackedFloat32Array:
 			out[z * T + x] += _ruido.get_noise_2d(c.x - M + x, c.z - M + z) * 0.28
 	return out
 
-static func _suelo(d: MundoData, k: Vector2i, c: Vector3, id: StringName) -> TerrainData:
-	var t := TerrainData.new()
-	t.size = T
-	t.heights = relieve(d, k)
-	_coser(d, t, c)
-	# Capas: las ocho más usadas del sector.
-	var from := k * 64 - Vector2i(1, 1)
-	const SRC := 66
-	var ids := _imagen(d.suelo, from, SRC).get_data()
-	var mix := _imagen(d.mezcla, from, SRC).get_data()
+static func _controles(t: TerrainData, ids: PackedByteArray, mix: PackedByteArray, side: int) -> void:
 	var uses := PackedInt32Array()
 	uses.resize(16)
 	for i in ids.size():
@@ -338,16 +328,15 @@ static func _suelo(d: MundoData, k: Vector2i, c: Vector3, id: StringName) -> Ter
 	for i in 8:
 		t.layers.append(order[i])
 		slot[order[i]] = i
-	for v in 16: # la que no entró se dibuja con la más parecida: sin esto se ve la línea entre dos sectores
-		var like := v
-		for hop in 6:
-			if slot[v] >= 0:
-				break
-			like = PARECIDA[like]
-			slot[v] = slot[like]
 	var maps: Array[PackedByteArray] = [PackedByteArray(), PackedByteArray()]
+	if uses[order[8]] > 0:
+		for i in range(8, 16):
+			t.extra_layers.append(order[i])
+			slot[order[i]] = i
+		maps.append(PackedByteArray())
+		maps.append(PackedByteArray())
 	for m in maps.size():
-		maps[m].resize(SRC * SRC * 4)
+		maps[m].resize(side * side * 4)
 	for i in ids.size():
 		var a := slot[ids[i] >> 4]
 		var b := slot[ids[i] & 15]
@@ -358,10 +347,34 @@ static func _suelo(d: MundoData, k: Vector2i, c: Vector3, id: StringName) -> Ter
 			maps[b >> 2][i * 4 + (b & 3)] = part
 		elif a >= 0:
 			maps[a >> 2][i * 4 + (a & 3)] = 255
-	t.control_a = ImageTexture.create_from_image(Image.create_from_data(SRC, SRC, false, Image.FORMAT_RGBA8, maps[0]))
-	t.control_b = ImageTexture.create_from_image(Image.create_from_data(SRC, SRC, false, Image.FORMAT_RGBA8, maps[1]))
+	t.control_a = ImageTexture.create_from_image(Image.create_from_data(side, side, false, Image.FORMAT_RGBA8, maps[0]))
+	t.control_b = ImageTexture.create_from_image(Image.create_from_data(side, side, false, Image.FORMAT_RGBA8, maps[1]))
+	if maps.size() == 4:
+		for i in [2, 3]:
+			t.extra_controls.append(ImageTexture.create_from_image(Image.create_from_data(side, side, false, Image.FORMAT_RGBA8, maps[i])))
+
+
+static func _suelo(d: MundoData, k: Vector2i, c: Vector3, id: StringName) -> TerrainData:
+	var t := TerrainData.new()
+	t.size = T
+	t.heights = relieve(d, k)
+	_coser(d, t, c)
+	# Conservar también los materiales minoritarios que cruzan hacia el vecino.
+	var from := k * 64 - Vector2i(1, 1)
+	const SRC := 66
+	var ids := _imagen(d.suelo, from, SRC).get_data()
+	var mix := _imagen(d.mezcla, from, SRC).get_data()
+	_controles(t, ids, mix, SRC)
 	t.control_rect = Rect2(Vector2(c.x, c.z) - Vector2.ONE * (M + 5.5), Vector2.ONE * SRC * 4.0)
 	t.cliff = ACANTILADO.get(id, 5)
+	var palette := _paleta_bioma(d, c, false)
+	if palette.count(palette[4]) != palette.size():
+		# Una muestra cada ocho metros. La primera y la última son comunes al vecino.
+		var mask := Image.create_empty(33, 33, false, Image.FORMAT_RGB8)
+		for z in 33:
+			for x in 33:
+				mask.set_pixel(x, z, _pesos_bioma(palette, x * 8 - M, z * 8 - M))
+		t.cliff_blend = ImageTexture.create_from_image(mask)
 	var wide := k * 64 - Vector2i(2, 2)
 	t.grass = _fina(_imagen(d.pasto, wide, 70), Image.INTERPOLATE_BILINEAR)
 	var shade := _imagen(d.bosque, wide, 70)
@@ -474,12 +487,19 @@ static func _flora(d: MundoData, t: TerrainData, k: Vector2i, c: Vector3, kit: R
 				var q := Vector3(p.x - c.x, p.z - c.z, p.r)
 				if absf(q.x) < M + q.z and absf(q.y) < M + q.z:
 					claros.append(q)
-	# [separación, clase]
-	for pass_: Array in [[5.6, "arbol"], [5.2, "mata"], [15.0, "roca"]]:
+	# Completar al final las celdas parciales del este y sur, con otra semilla.
+	# No desplazar los árboles existentes: su posición identifica las talas guardadas.
+	const TREE_GAP := 5.6
+	for pass_: Array in [[TREE_GAP, "arbol"], [5.2, "mata"], [15.0, "roca"], [TREE_GAP, "arbol", true]]:
 		var gap: float = pass_[0]
+		var edge := pass_.size() == 3
 		var n := int(T / gap)
+		if edge:
+			rng.seed = hash([k, 5, "borde"])
+			n = ceili(2.0 * M / gap)
 		for iz in n:
-			for ix in n:
+			var first := n - 1 if edge and iz < n - 1 else 0
+			for ix in range(first, n):
 				var x := (ix + rng.randf()) * gap - M
 				var z := (iz + rng.randf()) * gap - M
 				var roll := rng.randf()
@@ -496,9 +516,13 @@ static func _flora(d: MundoData, t: TerrainData, k: Vector2i, c: Vector3, kit: R
 				var wx := c.x + x
 				var wz := c.z + z
 				var cell := clampi(int((wz - MundoData.Z0) / 4.0), 0, MundoData.N - 1) * MundoData.N + clampi(int((wx - MundoData.X0) / 4.0), 0, MundoData.N - 1)
+				if edge and (d.bosque[cell] == 0 or (d.suelo[cell] >> 4) in [2, 7] or ((d.suelo[cell] & 15) in [2, 7] and d.mezcla[cell] > 0)):
+					continue
 				var wood := d.bosque[cell] / 255.0
 				var i := t.index_at(x, z)
 				if solid and is_nan(t.solid[i]):
+					continue
+				if edge and (t.surface[i] == 4 or t.normal_at(x, z).y < 0.8):
 					continue
 				var y := t.heights[i]
 				var table: Dictionary = FLORA[_flora_de(d, wx, wz, rng.randf() + rng.randf() - 1.0, rng.randf() + rng.randf() - 1.0)]
@@ -555,6 +579,45 @@ static func _elegir(rows: Array, rng: RandomNumberGenerator) -> Array:
 
 # --- Agua y caminos ---
 
+# Los cuatro canales del color de vértice son pesos, no colores de pantalla.
+const AGUA_PESOS := {
+	"agua_rio": Color(1, 0, 0, 0),
+	"agua_pantano": Color(0, 1, 0, 0),
+	"agua_hielo": Color(0, 0, 1, 0),
+	"agua": Color(0, 0, 0, 1)
+}
+const ROCA_PESOS := {5: Color(1, 0, 0), 10: Color(0, 1, 0), 12: Color(0, 0, 1)}
+const FRANJA_BIOMA := 48.0 # metros a cada lado del límite, seis pasos de la malla
+
+
+## Consultar los centros reales incluso si los sectores vecinos no están cargados.
+## Extender el último sector en el perímetro del continente.
+static func _paleta_bioma(d: MundoData, c: Vector3, agua: bool) -> PackedColorArray:
+	var palette := PackedColorArray()
+	for dz in range(-1, 2):
+		for dx in range(-1, 2):
+			var x := clampf(c.x + dx * M * 2, MundoData.X0 + M, MundoData.X0 + MundoData.LADO - M)
+			var z := clampf(c.z + dz * M * 2, MundoData.Z0 + M, MundoData.Z0 + MundoData.LADO - M)
+			var zone := d.zona_en(x, z)
+			if agua:
+				palette.append(AGUA_PESOS[AGUA.get(zone, "agua_rio")])
+			else:
+				palette.append(ROCA_PESOS[ACANTILADO.get(zone, 5)])
+	return palette
+
+
+## Coordenadas locales desde el centro. Los dos lados comparten el mismo peso
+## en el borde y las cuatro esquinas convergen en la misma mezcla.
+static func _pesos_bioma(palette: PackedColorArray, x: float, z: float) -> Color:
+	var u := smoothstep(M - FRANJA_BIOMA, M + FRANJA_BIOMA, absf(x))
+	var v := smoothstep(M - FRANJA_BIOMA, M + FRANJA_BIOMA, absf(z))
+	var dx := -1 if x < 0 else 1
+	var dz := -3 if z < 0 else 3
+	var here := palette[4].lerp(palette[4 + dx], u)
+	var other := palette[4 + dz].lerp(palette[4 + dx + dz], u)
+	return here.lerp(other, v)
+
+
 static func _agua(d: MundoData, t: TerrainData, c: Vector3, id: StringName) -> Node3D:
 	const PASO := 8
 	const N := 33
@@ -567,6 +630,15 @@ static func _agua(d: MundoData, t: TerrainData, c: Vector3, id: StringName) -> N
 			any = any or v > -100.0
 	if not any:
 		return null
+	var palette := _paleta_bioma(d, c, true)
+	var blend := palette.count(palette[4]) != palette.size()
+	var weights := PackedColorArray()
+	var colors := PackedColorArray()
+	if blend:
+		weights.resize(N * N)
+		for z in N:
+			for x in N:
+				weights[z*N+x] = _pesos_bioma(palette, x * PASO - M, z * PASO - M)
 	var verts := PackedVector3Array()
 	var normals := PackedVector3Array()
 	var indices := PackedInt32Array()
@@ -587,6 +659,8 @@ static func _agua(d: MundoData, t: TerrainData, c: Vector3, id: StringName) -> N
 			for i in 4:
 				verts.append(Vector3(x * PASO + (i & 1) * PASO - M, levels[q[i]] - 0.03, z * PASO + (i >> 1) * PASO - M))
 				normals.append(Vector3.UP)
+				if blend:
+					colors.append(weights[q[i]])
 			indices.append_array(PackedInt32Array([a, a + 1, a + 2, a + 1, a + 3, a + 2]))
 	if verts.is_empty():
 		return null
@@ -595,12 +669,14 @@ static func _agua(d: MundoData, t: TerrainData, c: Vector3, id: StringName) -> N
 	arrays[Mesh.ARRAY_VERTEX] = verts
 	arrays[Mesh.ARRAY_NORMAL] = normals
 	arrays[Mesh.ARRAY_INDEX] = indices
+	if blend:
+		arrays[Mesh.ARRAY_COLOR] = colors
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	var mi := MeshInstance3D.new()
 	mi.name = "Lamina"
 	mi.mesh = mesh
-	mesh.surface_set_name(0, AGUA.get(id, "agua_rio")) # MaterialLibrary viste cada superficie por su nombre
+	mesh.surface_set_name(0, "agua_biomas" if blend else AGUA.get(id, "agua_rio")) # MaterialLibrary viste cada superficie por su nombre
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var group := Node3D.new()
 	group.name = "Agua"

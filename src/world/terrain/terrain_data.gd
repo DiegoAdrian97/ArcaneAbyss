@@ -17,6 +17,9 @@ var holes: PackedByteArray
 var solid: PackedFloat32Array
 var control_rect := Rect2()
 var cliff := 5
+var cliff_blend: Texture2D
+var extra_layers := PackedInt32Array()
+var extra_controls: Array[Texture2D] = []
 @export var meshes: Array[ArrayMesh] ## la de media distancia de cada sector; la de cerca la arma Terrain al acercarse
 
 
