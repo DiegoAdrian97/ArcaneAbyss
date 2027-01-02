@@ -137,6 +137,7 @@ func _fill() -> void:
 	hint("Arrastrar  ←↑↓→", "Mover")
 	hint("C", "Centrar")
 	if is_instance_valid(world) and world.map_preview():
+		hint("Tab", "Relieve con F7")
 		hint("Ctrl + Shift + T", "Teletransportar")
 		hint("F6 / F7 / F8", "Zonas / Revelar / Reiniciar")
 
@@ -162,6 +163,15 @@ func _input(event: InputEvent) -> void:
 	if not key.pressed or key.echo:
 		return
 
+	if key.keycode == KEY_TAB and _map.toggle_relief():
+		get_viewport().set_input_as_handled()
+		return
+	if key.keycode == KEY_R and _map.relief:
+		_map.relief.yaw = 0.0
+		_map.relief.pitch = deg_to_rad(55)
+		_map._redraw_view()
+		get_viewport().set_input_as_handled()
+		return
 	if _map.preview_key(key.keycode):
 		get_viewport().set_input_as_handled()
 		return
