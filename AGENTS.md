@@ -188,3 +188,11 @@ Actualizar el mapa interno:
 - No publicar capturas incompletas, corruptas o visualmente incorrectas.
 - Agregar tests de regresion al modificar los sistemas cartograficos.
 - Realizar las pruebas graficas y de rendimiento con una GPU compatible.
+
+### Control antes de publicar el mapa
+
+- Para un cambio local, capturar con `--map-bake-area` y publicar con `--incremental`. Al completar las 88 zonas, usar `--map-bake-full` y generar de nuevo las tres escalas. El modo de reanudación conserva las capturas válidas aunque estén desactualizadas.
+- Las capturas por línea de comandos requieren el ejecutable del editor con el proyecto fuente. Los atajos de captura solo se habilitan al arrancar con `-- --map-baker-hotkeys` en el editor y sin cooperativo. Nunca habilitarlos en una partida personal.
+- Revisar los PNG publicados con `python tools/mapa/generar_mapa.py --validar --origen assets/maps/sectores --informe build/revision-mapa`. En CI consultar el artefacto `revision-cartografia`. Revisar las uniones enumeradas en el informe actual, aunque una revisión anterior haya encontrado un cambio de bioma en el mismo lugar.
+- Comparar los dos lados del corte con la geometría y los materiales reales. Ver `docs/rework-mapa/revision-uniones.md`. Recapturar solo los sectores con errores confirmados. No retocar los píxeles ni ocultar alertas.
+- Versionar las texturas y sus .import. El instalador debe verificar 273 texturas con sus dimensiones desde el PCK en un perfil nuevo antes de comprimirlo. Si falla, corregir la exportación sin copiar capturas a AppData.

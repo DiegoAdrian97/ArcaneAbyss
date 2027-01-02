@@ -10,12 +10,38 @@ ROOT = Path(__file__).resolve().parents[2]
 FILTRO = Image.Resampling.LANCZOS
 
 
-def validar(origen: Path) -> None:
+def perfil_union(a: Image.Image, b: Image.Image) -> str:
+    """Diferencia firmada de luminancia en 16 tramos, en la dirección del recorrido."""
+    izq = a.convert("L").tobytes()
+    der = b.convert("L").tobytes()
+    if len(izq) != 1024 or len(der) != 1024:
+        raise ValueError("El borde debe medir 1024 píxeles")
+    perfil = [(sum(der[i:i+64]) - sum(izq[i:i+64])) / 64 for i in range(0, 1024, 64)]
+    uniforme = min(perfil) > 6 or max(perfil) < -6
+    tipo = "revisar iluminación global" if uniforme else "contraste localizado o mixto"
+    return tipo + " | delta Y " + " ".join(f"{d:+.0f}" for d in perfil)
+
+
+def recorte_union(origen: Path, destino: Path, x: int, z: int, dx: int, dz: int) -> None:
+    """Dos franjas reales, sin líneas sobre los píxeles que se deben inspeccionar."""
+    corte = Image.new("RGB", (1024, 192))
+    for i, (cx, cz) in enumerate(((x-dx, z-dz), (x, z))):
+        with Image.open(origen / f"tile_{cx:02d}_{cz:02d}.png") as img:
+            inicio = 928 if i == 0 else 0
+            if dx:
+                franja = img.crop((inicio, 0, inicio+96, 1024)).transpose(Image.Transpose.TRANSPOSE)
+            else:
+                franja = img.crop((0, inicio, 1024, inicio+96))
+            corte.paste(franja, (0, 96*i))
+    corte.save(destino)
+
+
+def validar(origen: Path, informe: Path | None = None) -> None:
     """Inspección no destructiva. Las alertas visuales requieren revisión humana."""
     if not origen.is_dir():
         raise ValueError(f"No existe la carpeta {origen}")
-    informe = origen.parent / "revision"
-    informe.mkdir(exist_ok=True)
+    informe = informe or origen.parent / "revision"
+    informe.mkdir(parents=True, exist_ok=True)
     vista = Image.new("RGB", (2048, 2048), "magenta")
     bordes = {}
     alertas, errores, lineas = [], [], []
@@ -53,7 +79,9 @@ def validar(origen: Path) -> None:
                 local = (salto(a, b) + salto(c, d)) / 2
                 lineas.append(f"{x-dx},{z-dz} -> {x},{z}  salto {cambio:.1f}  entorno {local:.1f}")
                 if cambio > local * 1.8 + 6:
-                    alertas.append(lineas[-1])
+                    archivo = f"union_{x-dx:02d}_{z-dz:02d}_{x:02d}_{z:02d}.png"
+                    recorte_union(origen, informe / archivo, x, z, dx, dz)
+                    alertas.append(f"{lineas[-1]} | {perfil_union(b, c)} | {archivo}")
                     ImageDraw.Draw(vista).line((128*x, 128*z, 128*(x+dz), 128*(z+dx)), "red", 3)
     resumen = f"{256-len(errores)}/256 PNG válidos, {len(lineas)}/480 uniones, {len(alertas)} alertas"
     vista.save(informe / "revision.png")
@@ -338,7 +366,10 @@ if __name__ == "__main__":
         help="Actualizar solo los mosaicos modificados"
     )
 
+    parser.add_argument("--informe", type=Path, help="Directorio para diagnósticos de --validar")
     args = parser.parse_args()
+    if args.informe and not args.validar:
+        parser.error("--informe requiere --validar")
 
     if args.origen is None:
         if not os.getenv("APPDATA"):
@@ -353,7 +384,7 @@ if __name__ == "__main__":
 
     try:
         if args.validar:
-            validar(args.origen)
+            validar(args.origen, args.informe)
 
         elif args.incremental:
             generar_incremental(
