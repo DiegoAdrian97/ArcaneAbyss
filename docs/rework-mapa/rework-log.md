@@ -44,10 +44,42 @@ Una por región, dentro de las 8 de cada una. Estado: libre, en curso o hecha. R
 |---|---|---|---|---|
 | Cumbres Eternas | fortaleza de un solo cuerpo contra la montaña | El Contrafuerte | hecha | Claude |
 | Tierras Calcinadas | ciudadela vertical alrededor de un cráter | La Corona de Escoria | hecha | Codex |
-| Desierto de Cristal | ciudad amurallada (la única ciudad) | La Andariega | hecha | Claude |
+| Desierto de Cristal | ciudad amurallada | La Andariega | hecha | Claude |
 | Reino Sumergido | palacio hundido en ruinas | El Palacio de la Última Pieza | hecha | Claude |
 | Archipiélago Celestial | fortaleza en varias islas con puentes | El Alcázar Repartido | hecha | Claude |
 | Valle de Ceniza | castillo sobre una loma | El Castillo sin Blasón | hecha | Claude |
+
+## Ciudades nuevas
+
+Reserva del 02/01/2027. De las 54 zonas por completar, ocho quedan destinadas a dos ciudades adicionales y 46 a otros trabajos, incluidas Las Termas del Barro Ajeno. Se mantienen las 88 zonas. Ciudad de las Agujas y La Andariega se conservan. Los nombres y el reparto son propuestas. Cada responsable confirma al iniciar su primer distrito. Mientras tanto, ambos bloques permanecen reservados.
+
+Los intervalos de sectores son inclusivos y corresponden a la cuadrícula del mundo de 256 m. Cada fila ocupa 512 × 512 m. Las coordenadas en metros usan extremo superior excluido. Consultá las reglas de ciudades de `AGENTS.md` antes de empezar.
+
+### Valle de Ceniza · La Ciudad de las Compuertas
+
+Responsable propuesto **Codex**. Sectores X 9–12, Z 10–13. En metros X [−1792, −768), Z [−768, 256). Con las tres zonas hechas quedan siete cupos comprometidos y uno libre.
+
+Una ciudad de canales, talleres y puentes. La desaparición de los obreros que regulaban las compuertas enfrenta a los gremios con el concejo. La decisión sobre el reparto de agua cambia el trabajo y los diálogos en los cuatro barrios.
+
+| Distrito | X | Z | Estado |
+|---|---|---|---|
+| V1 · Puerta de las Caravanas | 9–10 | 10–11 | Reservado |
+| V2 · Plaza del Concejo | 11–12 | 10–11 | Reservado |
+| V3 · Talleres del Cauce | 9–10 | 12–13 | Reservado |
+| V4 · Barrio de las Esclusas | 11–12 | 12–13 | Reservado |
+
+### Cumbres Eternas · La Ciudad de las Brasas Altas
+
+Responsable propuesto **Claude**. Sectores X 12–15, Z 4–7. En metros X [−1024, 0), Z [−2304, −1280). Con las cuatro zonas hechas quedan comprometidos los ocho cupos de la región.
+
+Una ciudad escalonada con galerías cubiertas, hornos comunales y ascensores de carga. Una falsificación en el registro de combustible deja barrios enteros sin calefacción. La investigación conecta el mercado, los hornos y el archivo con las familias que controlan los pasos de montaña.
+
+| Distrito | X | Z | Estado |
+|---|---|---|---|
+| C1 · Mercado de los Pasos | 12–13 | 4–5 | Reservado |
+| C2 · Archivo de Invierno | 14–15 | 4–5 | Reservado |
+| C3 · Hornos Comunales | 12–13 | 6–7 | Reservado |
+| C4 · Terrazas del Ascensor | 14–15 | 6–7 | Reservado |
 
 ## En curso
 

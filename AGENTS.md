@@ -2,7 +2,7 @@
 
 El registro oficial del rework del mundo es `docs/rework-mapa/rework-log.md`.
 
-Actualmente no hay agentes trabajando simultaneamente. No se requieren reservas previas ni commits exclusivos de reserva.
+Antes de elegir un bloque, Codex y Claude deben leer las reservas urbanas y las zonas en curso del registro oficial en la última versión de `main`. Los ocho distritos reservados tienen prioridad sobre las reglas generales de selección. Para trabajar en paralelo, anotá el responsable y el inicio del distrito en el registro compartido antes de construir.
 
 ## Rework del mapa
 
@@ -71,9 +71,9 @@ Toda zona terminada debe ser reconocible en el mapa del jugador y en el mapa int
 
 ### Fortalezas y ciudad
 
-De las 88 zonas, 6 son un lugar grande propio de su bioma: cinco fortalezas de formatos distintos y una sola ciudad, una en cada una de estas regiones.
+El plan original incluye cinco fortalezas y La Andariega. Estas seis zonas se conservan y son independientes de las dos ciudades nuevas.
 
-- **Desierto de Cristal:** la única ciudad. Amurallada, con calles, plaza y barrios.
+- **Desierto de Cristal:** La Andariega. Amurallada, con calles, plaza y barrios.
 - **Valle de Ceniza:** castillo sobre una loma, con patio y pocas casas afuera.
 - **Cumbres Eternas:** fortaleza de un solo cuerpo contra la montaña, sin calles, con salas y adarves.
 - **Tierras Calcinadas:** ciudadela vertical alrededor de un cráter, en niveles unidos por rampas.
@@ -88,13 +88,23 @@ Común a las 6:
 - **Rendimiento:** reutilizá las piezas de construcción dentro del mismo lugar e instanciá lo repetido.
 - **Turno:** mientras la fortaleza o ciudad de una de esas 6 regiones esté libre, la próxima zona que se tome en esa región es esa. Registrala tambien en la tabla "Fortalezas y ciudad".
 
+### Dos ciudades nuevas de cuatro distritos cada una
+
+Las reservas de [Ciudades nuevas](docs/rework-mapa/rework-log.md#ciudades-nuevas) son obligatorias. Excluí sus 32 sectores de toda selección ordinaria. Si surge una incompatibilidad de terreno, acordá y registrá un bloque sustituto completo antes de liberar el anterior. Un cambio de responsable nunca libera cupos para otro uso.
+
+- Cada ciudad ocupa cuatro zonas contiguas en cuadrado. Diseñá la planta completa, accesos, alturas, calles, plazas, servicios y trama antes de construir el primer distrito. Comprobá en Godot el relieve, agua, rutas y lugares preexistentes. Conservá su acceso.
+- Usá Ciudad de las Agujas como referencia de escala, densidad, barrios habitados y actividad. Cada ciudad tendrá arquitectura del bioma, un perfil reconocible, comercio, servicios, interiores accesibles, vecinos con rutinas y una historia propia con consecuencias en los cuatro barrios y vínculos con la historia del mundo.
+- Cada distrito cumple por separado todos los mínimos de zona. En el núcleo urbano se permiten calles densas y barrios contiguos. Situá los encuentros hostiles en exteriores, subsuelos o áreas de conflicto sin convertir los servicios en zonas de combate. En el Valle respetá el límite de experiencia.
+- Verificá cruces de distrito a pie, colisiones, continuidad de calles, rendimiento y misiones entre barrios. Actualizá la cartografía al construir. Al terminar la ciudad, incorporá un único hito urbano en ambos mapas.
+- Cada distrito pasa de reservado a en curso y luego a hecho en la misma fila del registro. Contalo una sola vez. Cada ciudad queda terminada al completar sus cuatro distritos y validar su recorrido y desenlace conjunto.
+
 ### Cuántas zonas
 
 El rework termina con 8 zonas en cada una de las 11 regiones: 88 en total.
 
 - **Regiones** (id en `data/mundo.json`): `valle`, `ciudad`, `marjal`, `cordillera`, `desierto_cristal`, `cumbres_eternas`, `pantano_almas`, `archipielago`, `calcinadas`, `sumergido`, `dimension_vacio`.
-- **Cupo:** 8 por región, contando "Hechas" y "En curso". No lo pases. Ampliar una zona existente no suma.
-- **Al elegir:** tomá la región con menos zonas (hechas más en curso) y, dentro de ella, un bloque libre lo más separado posible de los ya usados.
+- **Cupo:** 8 por región, contando hechas, en curso y reservas urbanas pendientes. No lo pases. Ampliar una zona existente no suma.
+- **Al elegir una zona ordinaria:** tomá la región con menos cupos ocupados (incluidas reservas urbanas) y, dentro de ella, un bloque libre lo más separado posible de los ya usados.
 - **Final:** cuando las 11 regiones tengan 8 en "Hechas", el rework está terminado. No empieces otra zona.
 
 ## Mantenimiento de la cartografía del mundo
