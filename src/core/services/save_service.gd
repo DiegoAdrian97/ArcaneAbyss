@@ -12,6 +12,8 @@ var autosave_enabled := true
 var _timer := 0.0
 
 func _ready() -> void:
+	if OS.has_feature("editor") and OS.get_cmdline_user_args().has("--map-preview"):
+		dir = "user://test/map-preview/saves"
 	EventBus.shrine_activated.connect(func(_id: StringName) -> void: autosave.call_deferred())
 	EventBus.region_entered.connect(func(_id: StringName) -> void: autosave.call_deferred())
 

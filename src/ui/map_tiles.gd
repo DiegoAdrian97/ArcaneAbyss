@@ -133,7 +133,13 @@ func _poll(tree: SceneTree, owner_ref: WeakRef) -> void:
 	keep_alive._polling = false
 
 
-func paint(canvas: Control, land: Rect2, center: Vector2, ppm: float) -> void:
+var _revision := -2
+
+func paint(canvas: Control, land: Rect2, center: Vector2, ppm: float, atlas: WorldState.Survey = null) -> void:
+	var rev := atlas.revision if atlas else -1
+	if rev != _revision:
+		_revision = rev
+		_dirty = true
 	if not _watching:
 		canvas.visibility_changed.connect(_visibility_changed.bind(weakref(canvas)))
 		canvas.tree_exiting.connect(_clear)
@@ -166,7 +172,8 @@ func paint(canvas: Control, land: Rect2, center: Vector2, ppm: float) -> void:
 	var candidates: Array[Vector2i] = []
 	for z in range(first.y, last.y):
 		for x in range(first.x, last.x):
-			candidates.append(Vector2i(x, z))
+			if atlas == null or atlas.detail_at(x, z, detailed):
+				candidates.append(Vector2i(x, z))
 	var middle := (canvas.size * 0.5 - origin) / span - Vector2.ONE * 0.5
 	var limit := mini(MAX_DETAILS, floori(float(DETAIL_BUDGET) / _bytes(pattern % [0, 0], null)))
 	if candidates.size() > limit:

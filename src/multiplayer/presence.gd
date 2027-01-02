@@ -299,7 +299,7 @@ func teammates() -> Array[Dictionary]:
 			continue
 		var pose: Array = net.poses[id]
 		if pose[1] == zone and not duel.concealed(id, pose):
-			out.append({"pos": pose[2], "yaw": pose[3], "name": net.members[id].name})
+			out.append({"peer": id, "pos": pose[2], "yaw": pose[3], "name": net.members[id].name})
 	return out
 
 func _update_hud(player: Player) -> void:

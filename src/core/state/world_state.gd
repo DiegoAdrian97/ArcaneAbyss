@@ -52,6 +52,15 @@ var merchant_day: Dictionary = {}
 var expedition: Dictionary = {&"active": false, &"seed": 0, &"stratum": 0, &"depth": 0, &"modifiers": [], &"started": 0}
 var max_depth: int = 0
 
+const Survey := preload("res://src/core/state/exploration.gd")
+var surface_map := Survey.new()
+var sky_map := Survey.new()
+
+
+func atlas(aloft: bool) -> Survey:
+	return sky_map if aloft else surface_map
+
+
 func to_dict() -> Dictionary:
 	var d := {}
 	for p in PLAIN:
@@ -59,6 +68,8 @@ func to_dict() -> Dictionary:
 	d["hour"] = _hour
 	d["day"] = _day
 	d["position"] = JsonUtil.to_json(position)
+	if not surface_map.bits.is_empty() or not sky_map.bits.is_empty():
+		d["exploration_v1"] = [surface_map.encode(), sky_map.encode()]
 	return d
 
 static func from_dict(d: Dictionary) -> WorldState:
@@ -78,6 +89,10 @@ static func from_dict(d: Dictionary) -> WorldState:
 			TYPE_STRING_NAME:
 				w.set(p, StringName(d[key]))
 	w.position = JsonUtil.vec3(d.get("position"))
+	var maps: Variant = d.get("exploration_v1")
+	if maps is Array and maps.size() == 2:
+		w.surface_map.restore(maps[0])
+		w.sky_map.restore(maps[1])
 	if w.expedition.has(&"modifiers"):
 		w.expedition[&"modifiers"] = (w.expedition[&"modifiers"] as Array).map(func(m: Variant) -> StringName: return StringName(m))
 	return w

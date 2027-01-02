@@ -206,3 +206,11 @@ Actualizar el mapa interno:
 - Revisar los PNG publicados con `python tools/mapa/generar_mapa.py --validar --origen assets/maps/sectores --informe build/revision-mapa`. En CI consultar el artefacto `revision-cartografia`. Revisar las uniones enumeradas en el informe actual, aunque una revisión anterior haya encontrado un cambio de bioma en el mismo lugar.
 - Comparar los dos lados del corte con la geometría y los materiales reales. Ver `docs/rework-mapa/revision-uniones.md`. Recapturar solo los sectores con errores confirmados. No retocar los píxeles ni ocultar alertas.
 - Versionar las texturas y sus .import. El instalador debe verificar 273 texturas con sus dimensiones desde el PCK en un perfil nuevo antes de comprimirlo. Si falla, corregir la exportación sin copiar capturas a AppData.
+
+### Exploración gradual del mapa
+
+- Las máscaras de superficie y Abismo pertenecen al personaje en WorldState. No compartirlas con la partida anfitriona ni copiar activaciones de santuarios. Las mazmorras conservan su mapa de salas.
+- Conservar origen, extensión, formato y precisión de las máscaras al actualizar sectores. Las capturas y los PNG del instalador siempre contienen el mundo completo. La niebla se aplica en la interfaz y no se hornea.
+- Registrar los nuevos hitos físicos en Mundo.FIJOS y data/hitos_mapa.json. Las ciudades y fortalezas aparecen al avistarlas. El resto de los lugares exige descubrimiento propio. Comprobar misiones y marcadores con la niebla activa.
+- Para inspeccionar el juego desde el editor usar `godot --path . -- --map-preview`, con ranuras separadas en user://test/map-preview/saves y sin cooperativo. En el mapa, F6 alterna cuadrícula y polígonos, F7 alterna la visibilidad completa, F8 reinicia la exploración de la capa de prueba actual y Ctrl+Shift+T permite el salto libre. No habilitar estas opciones en exportaciones.
+- Ejecutar `godot --headless --path . -s res://tests/run.gd -- test_exploracion` y verificar el paquete con `--verify-map-package`. El workflow incluye la suite por descubrimiento automático. Revisar en GPU el borde animado de la niebla a tres escalas, el cambio de capa y las sesiones cooperativas cercanas y lejanas.

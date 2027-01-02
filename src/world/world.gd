@@ -104,7 +104,64 @@ func _ready() -> void:
 	build_mode.name = "BuildMode"
 	add_child(build_mode)
 
+var _survey_timer := 0.0
+var _lookouts: Array[Dictionary] = []
+var preview_all := false
+var preview_grid := false
+
+
+func map_preview() -> bool:
+	return OS.has_feature("editor") and SaveService.dir == "user://test/map-preview/saves" and Coop.net.local_id == 0
+
+
+static func map_bounds(aloft: bool) -> Rect2:
+	if not aloft:
+		return WorldState.Survey.LAND
+	var origin := Continent.origin_of(&"abismo")
+	var half := Region.half_of(&"abismo")
+	return Rect2(Vector2(origin.x, origin.z) - Vector2.ONE * half, Vector2.ONE * half * 2.0)
+
+
+func _survey_position() -> void:
+	if not is_instance_valid(continent) or continent.map_baking or not stream or not is_instance_valid(player):
+		return
+	if not player.is_inside_tree() or player.dead or not player.riding or Expedition.active():
+		return
+	var pos := player.global_position
+	var sky := GameSession.world.region == &"abismo"
+	if sky != (pos.y > Continent.SKY):
+		return
+	var d := Mundo.datos()
+	if d == null:
+		return
+	var bounds := map_bounds(sky)
+	var atlas := GameSession.world.atlas(sky)
+	var zones := PackedByteArray() if sky else d.zona
+	var at := Vector2(pos.x, pos.z)
+	var lookout := false
+	if not sky and not player.riding.seated() and player.is_on_floor():
+		if _lookouts.is_empty():
+			for place: Dictionary in Mundo.FIJOS:
+				if place.t in ["nr_cielo", "ml_lente", "torre_eco", "fv_torre", "ce_torre"]:
+					_lookouts.append(place)
+		for p in _lookouts:
+			if at.distance_squared_to(Vector2(p.x, p.z)) <= 144.0 and absf(pos.y - p.y) < 35.0:
+				lookout = true
+				break
+	var radius := WorldState.Survey.radius(player.riding.seated(), player.riding.flying, lookout)
+	atlas.reveal(at, radius, zones, 0, bounds)
+	# Solo la posición actual de aliados presentes, nunca sus guardados ni sus santuarios.
+	for mate: Dictionary in Coop.teammates():
+		var other: Vector3 = mate.pos
+		if WorldState.Survey.nearby(pos, other, Continent.SKY):
+			atlas.reveal(Vector2(other.x, other.z), 100, zones, mate.peer, bounds)
+
+
 func _physics_process(delta: float) -> void:
+	_survey_timer -= delta
+	if _survey_timer <= 0.0 and not SceneRouter.busy:
+		_survey_timer = 0.35
+		_survey_position()
 	_poll_sleepers(delta)
 	_aggro_timer -= delta
 	if _aggro_timer <= 0.0:
@@ -220,6 +277,7 @@ func load_region(id: StringName, entry: StringName = &"inicio") -> void:
 	else:
 		LootDrop.restore(drops, String(id))
 	spawn_player(at)
+	_survey_position()
 	_update_ambience()
 	await _warm_up()
 	if continent and stream:
@@ -293,6 +351,8 @@ func beside(pos: Vector3) -> Vector3:
 
 ## Teletransporte libre desde el mapa del mundo.
 func teleport_to_map(target: Vector2) -> bool:
+	if not map_preview():
+		return false
 	if not is_instance_valid(player):
 		return false
 

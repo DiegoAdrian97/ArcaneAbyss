@@ -85,6 +85,23 @@ func _fill() -> void:
 	if root and root.has_method(&"layout_map"):
 		where = "Bajo tierra"
 	col.add_child(UiKit.wrap_label(where, UiKit.H3, UiKit.BONE, 0.0, UiKit.display()))
+	if not (root and root.has_method(&"layout_map")):
+		var progress := UiKit.wrap_label("", UiKit.SMALL, UiKit.ASH)
+		col.add_child(progress)
+		var update := func() -> void:
+			var sky := region == &"abismo"
+			var atlas := GameSession.world.atlas(sky)
+			if sky:
+				progress.text = "Abismo explorado · %.2f%%" % atlas.percent(roundi(World.map_bounds(true).get_area() / 16.0))
+			else:
+				progress.text = "Continente · %.2f%%    Región · %.2f%%" % [atlas.percent(), atlas.region_percent(region, Mundo.datos())]
+				var lines := PackedStringArray()
+				for id: StringName in Mundo.centros():
+					lines.append("%s · %.2f%%" % [UiKit.REGION_NAMES.get(id, id), atlas.region_percent(id, Mundo.datos())])
+				progress.tooltip_text = "\n".join(lines)
+				progress.mouse_filter = MOUSE_FILTER_PASS
+		_map.survey_changed.connect(update)
+		update.call()
 	col.add_child(UiKit.title("Santuarios", UiKit.BODY + 2))
 	var shrines := Shrine.travel_list()
 	if shrines.is_empty():
@@ -119,7 +136,9 @@ func _fill() -> void:
 	hint("Rueda  + −", "Acercar")
 	hint("Arrastrar  ←↑↓→", "Mover")
 	hint("C", "Centrar")
-	hint("Ctrl + Shift + T", "Teletransportar")
+	if is_instance_valid(world) and world.map_preview():
+		hint("Ctrl + Shift + T", "Teletransportar")
+		hint("F6 / F7 / F8", "Zonas / Revelar / Reiniciar")
 
 func _first_focus() -> Control:
 	return _map
@@ -143,6 +162,11 @@ func _input(event: InputEvent) -> void:
 	if not key.pressed or key.echo:
 		return
 
+	if _map.preview_key(key.keycode):
+		get_viewport().set_input_as_handled()
+		return
+	if not is_instance_valid(World.current) or not World.current.map_preview():
+		return
 	if key.keycode != KEY_T:
 		return
 
