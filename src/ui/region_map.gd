@@ -50,7 +50,7 @@ var zoom := 1.0:
 ## World position (x, z) under the canvas centre.
 var center := Vector2.ZERO:
 	set(v):
-		center = v
+		center = v.clamp(LAND.position, LAND.end) if relief else v
 		_redraw_view()
 ## {quest, kind, pos, label, later}: what is drawn for quests; the focused one first.
 var marks: Array[Dictionary] = []
@@ -66,6 +66,30 @@ var _used: Array[Rect2] = []
 var _aloft := false
 var _satellite := false
 var _map_detail := preload("res://src/ui/map_tiles.gd").new()
+
+const Atlas3D = preload("res://src/ui/map3d/atlas.gd")
+var relief: Atlas3D
+
+
+func toggle_relief() -> bool:
+	if relief:
+		relief.hide()
+		relief.queue_free()
+		relief = null
+		_paper.show()
+		_redraw_view()
+		return true
+	if not _all_visible() or not _satellite or _sheets.is_empty() or not Mundo.datos():
+		return false
+	relief = Atlas3D.new()
+	relief.setup(Mundo.datos(), _sheets[0][0])
+	add_child(relief)
+	relief.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_paper.hide()
+	_manual = true
+	_redraw_view()
+	return true
+
 
 var _paper: Control
 var _fog: ShaderMaterial
@@ -143,6 +167,8 @@ func _draw_paper() -> void:
 
 
 func _redraw_view() -> void:
+	if relief:
+		relief.sync(center, _scale())
 	if _paper:
 		_paper.queue_redraw()
 	queue_redraw()
@@ -191,6 +217,8 @@ func preview_key(code: Key) -> bool:
 			_map_detail._clear()
 		_:
 			return false
+	if relief and not _all_visible():
+		toggle_relief()
 	_sync_mask()
 	refresh()
 	return true
@@ -222,6 +250,8 @@ func _ready() -> void:
 
 
 func _release_background() -> void:
+	if relief:
+		toggle_relief()
 	if _fog:
 		_fog.set_shader_parameter(&"survey", null)
 		_fog.set_shader_parameter(&"previous", null)
@@ -397,10 +427,14 @@ func _scale() -> float:
 	return _base_scale() * zoom
 
 func _to_px(world_xz: Vector2) -> Vector2:
+	if relief:
+		return relief.project(world_xz)
 	return size / 2.0 + (world_xz - center) * _scale()
 
 ## Convierte una posición del mapa en coordenadas del mundo.
 func _to_world(pixel: Vector2) -> Vector2:
+	if relief:
+		return relief.pick(pixel)
 	return center + (pixel - size / 2.0) / _scale()
 
 
@@ -437,6 +471,15 @@ func _target_at(mouse: Vector2) -> Vector2:
 func _process(_delta: float) -> void:
 	if not is_visible_in_tree():
 		return
+	if relief:
+		if not _all_visible():
+			toggle_relief()
+			return
+		var move := Vector2(int(Input.is_physical_key_pressed(KEY_D)) - int(Input.is_physical_key_pressed(KEY_A)), int(Input.is_physical_key_pressed(KEY_S)) - int(Input.is_physical_key_pressed(KEY_W)))
+		var turn := int(Input.is_physical_key_pressed(KEY_E)) - int(Input.is_physical_key_pressed(KEY_Q))
+		if move != Vector2.ZERO or turn:
+			relief.yaw += turn * _delta
+			center_on(center + relief.pan(move.normalized() * 460.0 * _delta))
 	if _atlas and (_revision != _atlas.revision or (_paper.material == null) != _all_visible()):
 		_sync_mask()
 		refresh()
@@ -607,7 +650,13 @@ func _gui_input(event: InputEvent) -> void:
 	var mb := event as InputEventMouseButton
 	var mm := event as InputEventMouseMotion
 	var pan := Input.get_vector(&"ui_left", &"ui_right", &"ui_up", &"ui_down") if event is InputEventKey else Vector2.ZERO
-	if mb and mb.pressed and mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+	if relief and mm and mm.button_mask & MOUSE_BUTTON_MASK_RIGHT:
+		relief.yaw -= mm.relative.x * 0.006
+		relief.pitch = clampf(relief.pitch + mm.relative.y * 0.006, deg_to_rad(20), PI / 2)
+		_redraw_view()
+	elif relief and mb and mb.pressed and mb.double_click and mb.button_index == MOUSE_BUTTON_LEFT:
+		center_on(relief.pick(mb.position))
+	elif mb and mb.pressed and mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 		zoom_at(mb.position, zoom * (1.2 if mb.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.2))
 	elif mb and mb.button_index == MOUSE_BUTTON_LEFT:
 		if mb.pressed:
@@ -616,7 +665,7 @@ func _gui_input(event: InputEvent) -> void:
 			click(mb.position)
 		return
 	elif mm and mm.button_mask & MOUSE_BUTTON_MASK_LEFT:
-		center_on(center - mm.relative / _scale())
+		center_on(center - (relief.pan(mm.relative) if relief else mm.relative / _scale()))
 	elif pan != Vector2.ZERO:
 		center_on(center + pan * 60.0 / _scale())
 	else:
