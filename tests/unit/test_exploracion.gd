@@ -54,6 +54,11 @@ func test_regiones_y_guardado() -> void:
 	var a := Survey.new()
 	a.reveal(Survey.ORIGIN, 100, data.zona)
 	eq(a.region_percent(&"ciudad", data), 100.0, "Cuatro celdas de la región")
+	var legacy := Survey.new()
+	legacy.restore(Marshalls.raw_to_base64(a.bits.compress(FileAccess.COMPRESSION_ZSTD)))
+	legacy.index_map(data.zona)
+	eq(legacy.bits, a.bits, "Leer partidas de la primera versión de la niebla")
+	eq(legacy.visited, a.visited, "Reconstruir contadores ausentes")
 	var b := Survey.new()
 	b.restore(a.encode())
 	b.index_map(data.zona)
@@ -62,6 +67,13 @@ func test_regiones_y_guardado() -> void:
 	eq(b.regions, a.regions, "Recuento por región")
 	ok(b.detail_at(0, 0, true), "Recuperar detalle")
 	ok(b.percent() > 0 and b.percent() < 1, "Progreso del continente")
+	var c := Survey.new()
+	c.restore(a.encode())
+	data.zona.fill(0)
+	c.index_map(data.zona)
+	eq(c.regions[0], a.visited, "Recontar si cambian los límites del bioma")
+	eq(c.regions[1], 0, "Sin porcentajes viejos")
+	eq(c.bits, a.bits, "Conservar lo explorado después del rework")
 
 
 func test_incremental_equivale_a_discos_completos() -> void:
