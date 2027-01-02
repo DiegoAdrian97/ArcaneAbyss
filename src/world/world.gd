@@ -311,9 +311,18 @@ func teleport_to_map(target: Vector2) -> bool:
 		target.y
 	)
 
-	var terrain_y := ground_y(destination)
-
-	if not is_finite(terrain_y):
+	# Abismo y superficie comparten X/Z. La altura no debe depender del orden de carga.
+	var aloft := GameSession.world.region == &"abismo"
+	if aloft:
+		destination.y = Continent.origin_of(&"abismo").y
+	elif not Rect2(MundoData.X0, MundoData.Z0, MundoData.LADO, MundoData.LADO).has_point(target):
+		return false
+	var region_id := Continent.at_mano(destination)
+	var region: Region = continent.regions.get(region_id)
+	if aloft and (region_id != &"abismo" or not is_instance_valid(region)):
+		return false
+	var terrain_y := region.height_at(target.x, target.y) if is_instance_valid(region) else continent.mundo.height_at(target.x, target.y)
+	if not is_finite(terrain_y) or (terrain_y > Continent.SKY) != aloft:
 		return false
 
 	destination.y = terrain_y + 1.0

@@ -31,6 +31,8 @@ jobs:
           python -m unittest discover -s tests/python -v
       - name: Revisar las 480 uniones publicadas
         run: python tools/mapa/generar_mapa.py --validar --origen assets/maps/sectores --informe "$RUNNER_TEMP/cartografia"
+      - name: Contrastar las tres escalas y recortar los hitos reales
+        run: python tools/mapa/verificar_escalas.py --salida "$RUNNER_TEMP/cartografia/hitos.png"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
